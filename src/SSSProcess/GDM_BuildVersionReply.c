@@ -6,10 +6,6 @@ int GCFCreator_Create(void *resp, char **msg);
 int GCFStruct_FreeGCFStruct(void *resp);
 int GDM_AppendVersionList(void *resp, const char *name, void *list, unsigned int n) __asm__("FUN_080514ec");
 
-extern const char str_defVersionList[] __asm__("s_0811c3d0");
-extern const char str_needVersionList[] __asm__("s_0811c3e4");
-extern const char str_getversionError[] __asm__("s_0811c3f8");
-
 int GDM_BuildVersionReply(char **reply, void *req, void *def, unsigned int ndef, void *need, unsigned int nneed,
                           const char *status) __asm__("FUN_08052b04");
 
@@ -25,11 +21,11 @@ int GDM_BuildVersionReply(char **reply, void *req, void *def, unsigned int ndef,
     } else if (GCFStruct_CreateRespHeader(req, &resp) != 0) {
         ret = 4;
     } else {
-        if (GDM_AppendVersionList(resp, str_defVersionList, def, ndef) != 0)
+        if (GDM_AppendVersionList(resp, "def_version_list", def, ndef) != 0)
             ret = 4;
-        else if (GDM_AppendVersionList(resp, str_needVersionList, need, nneed) != 0)
+        else if (GDM_AppendVersionList(resp, "need_version_list", need, nneed) != 0)
             ret = 4;
-        if (GCFStruct_AppendIdentFV(resp, str_getversionError, status) != 0)
+        if (GCFStruct_AppendIdentFV(resp, "getversion_error", status) != 0)
             ret = 4;
         if (ret == 0) {
             if (GCFCreator_Create(resp, &msg) != 0)

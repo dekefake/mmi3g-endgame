@@ -14,9 +14,6 @@ int GcfGdm_SendError(struct GdmChan *c, int src, int code, int arg) __asm__("FUN
 int GCFParse_Parse(void *parser, const char *msg, void **gcf);
 int GCFParse_FreeGCFStruct(void *parser, void *gcf);
 
-extern const char msg_invalidHandle[] __asm__("s_0811bd24");
-extern const char msg_parseFailed[] __asm__("s_0811bd34");
-
 void GcfGdm_ChanConfig(struct GdmChan *c, const char *msg) __asm__("FUN_0804bcb0");
 
 void GcfGdm_ChanConfig(struct GdmChan *c, const char *msg)
@@ -26,12 +23,12 @@ void GcfGdm_ChanConfig(struct GdmChan *c, const char *msg)
     void *ctx;
 
     if (c == 0 || msg == 0) {
-        GcfGdm_Error(c, msg_invalidHandle);
+        GcfGdm_Error(c, "Invalide handle");
     } else {
         ctx = c->ctx;
         GcfGdm_GetParser(ctx, &parser);
         if (GCFParse_Parse(parser, msg, &gcf) != 0) {
-            GcfGdm_Error(c, msg_parseFailed);
+            GcfGdm_Error(c, "Failed to parse CTRL CNFG message");
         } else {
             GcfGdm_ApplyConfig(ctx, gcf);
             if (GCFParse_FreeGCFStruct(parser, gcf) != 0)

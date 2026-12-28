@@ -4,9 +4,6 @@
 int prompterExtractOTDFileNamePath(struct PromptInst *inst, const unsigned char *config, dynstring_t **name,
                                    dynstring_t **path) __asm__("FUN_0805433c");
 
-extern char s_0811ccf4[], s_0811cd38[], s_0811cd80[], s_0811cdc8[], s_0811ce10[], s_0811ce58[], s_0811ce9c[],
-    s_0811cee0[], s_0811cf18[], s_0811cf60[], s_0811cfa4[], s_0811cfe8[], s_0811d024[], s_0811d068[], s_0811d06c[];
-
 int prompterExtractOTDFileNamePath(struct PromptInst *inst, const unsigned char *config, dynstring_t **name,
                                    dynstring_t **path)
 {
@@ -18,19 +15,24 @@ int prompterExtractOTDFileNamePath(struct PromptInst *inst, const unsigned char 
     if (inst == 0 || inst->cdispatcher == 0) {
         ret = 6;
     } else if (config == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0811ccf4);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterExtractOTDFileNamePath: Invalid parameter pOTDConfigString");
         ret = 6;
     } else if (name == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0811cd38);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterExtractOTDFileNamePath: Invalid parameter ppDynStrOTDFilename");
         ret = 6;
     } else if (*name != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0811cd80);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterExtractOTDFileNamePath: Invalid parameter *ppDynStrOTDFilename");
         ret = 6;
     } else if (path == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0811cdc8);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterExtractOTDFileNamePath: Invalid parameter ppDynStrOTDFilepath");
         ret = 6;
     } else if (*path != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0811ce10);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterExtractOTDFileNamePath: Invalid parameter *ppDynStrOTDFilepath");
         ret = 6;
     } else {
         len = StarRec_PAL_strlen((const char *)config);
@@ -39,7 +41,8 @@ int prompterExtractOTDFileNamePath(struct PromptInst *inst, const unsigned char 
             && config[len - 4] == '.') {
             len--;
             if (dynstring_init(name) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0811ce58);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterExtractOTDFileNamePath: dynstring_init() filename failed");
                 ret = 9;
             } else {
                 while (done != 1 && config[len] != '/' && config[len] != '\\') {
@@ -48,48 +51,58 @@ int prompterExtractOTDFileNamePath(struct PromptInst *inst, const unsigned char 
                     } else {
                         if (dynstring_append(*name, (const char *)config) != 0) {
                             ret = 9;
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_0811ce9c);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterExtractOTDFileNamePath: dynstring_append() filename failed");
                         }
                         done = 1;
                     }
                 }
                 if (len != 0) {
                     if (dynstring_append(*name, (const char *)config + len + 1) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0811ce9c);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterExtractOTDFileNamePath: dynstring_append() filename failed");
                         ret = 9;
                     } else {
                         dir = internStarRec_PAL_calloc(len + 2, 1);
                         if (dir == 0) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_0811cee0);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterExtractOTDFileNamePath: Can not allocate memory");
                             ret = 9;
                         } else if (StarRec_PAL_strncpy(dir, (const char *)config, len + 1) == 0) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_0811cf18);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterExtractOTDFileNamePath: Copy filepath to local string failed");
                             ret = 9;
                         } else if (dynstring_init(path) != 0) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_0811cf60);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterExtractOTDFileNamePath: dynstring_init() filepath failed");
                             ret = 9;
                         } else if (dynstring_append(*path, dir) != 0) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_0811cfa4);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterExtractOTDFileNamePath: Copy filepath to dynstring failed");
                             ret = 9;
                         }
                         if (dir != 0)
                             internStarRec_PAL_free(dir);
                     }
                 } else if (config[0] == '/' || config[0] == '\\') {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0811cfe8);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterExtractOTDFileNamePath: Only separator in filepath");
                     ret = 9;
                 }
             }
         } else if (len > 1) {
             if (dynstring_init(path) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0811cf60);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterExtractOTDFileNamePath: dynstring_init() filepath failed");
                 ret = 9;
             } else if (dynstring_append(*path, (const char *)config) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0811d024);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterExtractOTDFileNamePath: dynstring_append() filepath failed");
                 ret = 9;
             } else if (config[len - 1] != '\\' && config[len - 1] != '/') {
-                if (dynstring_append(*path, s_0811d068) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0811d06c);
+                if (dynstring_append(*path, "/") != 0) {
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterExtractOTDFileNamePath: dynstring_append() filepath separator failed");
                     ret = 9;
                 }
             }

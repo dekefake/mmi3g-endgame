@@ -4,8 +4,6 @@
 int Svox_PrepareText(struct Svox *svox, int type, const char *text, char **out, unsigned int *size)
     __asm__("FUN_080e1524");
 
-extern char s_081652d4[], s_081652dc[];
-
 int Svox_PrepareText(struct Svox *svox, int type, const char *text, char **out, unsigned int *size)
 {
     int ret = 0;
@@ -18,7 +16,7 @@ int Svox_PrepareText(struct Svox *svox, int type, const char *text, char **out, 
     } else {
         switch (type) {
         case 1:
-            if (StarRec_PAL_strncpy(svox->item, s_081652d4, 4) == 0) {
+            if (StarRec_PAL_strncpy(svox->item, "ITEM", 4) == 0) {
                 ret = 1;
             } else {
                 *out = svox->item;
@@ -42,7 +40,7 @@ int Svox_PrepareText(struct Svox *svox, int type, const char *text, char **out, 
                 } else {
                     svox->text = buf;
                     svox->textSize = len;
-                    p = StarRec_PAL_strncpy(svox->text, s_081652dc, 4);
+                    p = StarRec_PAL_strncpy(svox->text, "STR_", 4);
                     if (p != 0)
                         p = StarRec_PAL_strcpy(svox->text + 4, text);
                     if (p == 0) {
@@ -55,7 +53,7 @@ int Svox_PrepareText(struct Svox *svox, int type, const char *text, char **out, 
                         *size = svox->textSize;
                     }
                 }
-            } else if (StarRec_PAL_strncpy(svox->item, s_081652dc, 4) == 0 ||
+            } else if (StarRec_PAL_strncpy(svox->item, "STR_", 4) == 0 ||
                        StarRec_PAL_strcpy(svox->item + 4, text) == 0) {
                 ret = 1;
             } else {

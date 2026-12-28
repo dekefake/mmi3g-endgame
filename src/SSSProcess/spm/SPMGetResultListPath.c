@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "response.h"
 
-extern char s_08148db8[];
-
 int SPMGetResultListPath(void *cdispatcher, const char *key, const char *name, const char *file,
                          char **path) __asm__("FUN_08078c64");
 
@@ -26,7 +24,7 @@ int SPMGetResultListPath(void *cdispatcher, const char *key, const char *name, c
         ret = 0;
     } else {
         *path = str;
-        if (CDispatcher_GetSvcConfig(cdispatcher, s_08148db8, key, &config) != 0) {
+        if (CDispatcher_GetSvcConfig(cdispatcher, "SpellmatcherService", key, &config) != 0) {
             ret = 0;
         } else if (config == 0 || config->type != 5) {
             ret = 0;

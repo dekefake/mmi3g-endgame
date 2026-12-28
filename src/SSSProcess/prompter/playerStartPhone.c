@@ -7,9 +7,13 @@ int prompterAddSubdir2Filename(struct PromptInst *inst, const char *name, char *
 int playerSendErrorMsg2Router(struct PromptInst *inst, const char *first, const char *second) __asm__("FUN_08061880");
 int playerPlayFile(const char *filename, struct PromptInst *inst) __asm__("FUN_08063730");
 int playerStartWait(int pause, struct PromptInst *inst) __asm__("FUN_080641f4");
-extern const unsigned short s_0817f636[];
-extern const unsigned short s_0817f642[];
-extern const unsigned short s_0817f64e[];
+
+struct PromptTexts prompt_texts = {
+    { 0 },
+    { 'r', 'a', 'u', 't', 'e', 0 },
+    { 's', 't', 'e', 'r', 'n', 0 },
+    { 'p', 'l', 'u', 's', 0 },
+};
 
 union PlayParam {
     struct {
@@ -21,10 +25,6 @@ union PlayParam {
 };
 
 int playerStartPhone(union PlayParam *param, struct PromptInst *inst) __asm__("FUN_08064be8");
-
-extern char s_081343a0[], s_08134428[], s_0813444c[], s_081344a8[], s_08135760[], s_08135794[], s_081357d8[],
-    s_0813582c[], s_08135870[], s_081358ac[], s_081358ec[], s_08135930[], s_08135970[], s_081359b0[], s_081359f0[],
-    s_08135a28[], s_08135a4c[], s_08135a70[], s_08135a94[], s_08135ac8[];
 
 int playerStartPhone(union PlayParam *param, struct PromptInst *inst)
 {
@@ -44,34 +44,37 @@ int playerStartPhone(union PlayParam *param, struct PromptInst *inst)
     if (inst == 0 || inst->cdispatcher == 0) {
         ret = 1;
     } else if (param == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08135760);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompt: playerStartPhone(), invalid parameter param");
         ret = 1;
     } else {
         if (param->phone.string == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08135794);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerStartPhone(), invalid parameter param->phone.string");
             ret = 1;
         } else if (inst->shutdownMutex == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081357d8);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerStartPhone(), invalid parameter pPromptInstHdl->pPromptShutdownMutex");
             ret = 1;
         } else if (param->phone.digits != 1 && param->phone.digits != 2) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0813582c);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerStartPhone(), invalid parameter param->phone.digits");
             ret = 1;
         } else {
             start = param->phone.string;
             while (*param->phone.string != 0 && !stop) {
                 switch (*param->phone.string) {
                 case '+':
-                    token = s_0817f64e;
+                    token = prompt_texts.plus;
                     param->phone.string++;
                     play = 1;
                     break;
                 case '*':
-                    token = s_0817f642;
+                    token = prompt_texts.star;
                     param->phone.string++;
                     play = 1;
                     break;
                 case '#':
-                    token = s_0817f636;
+                    token = prompt_texts.pound;
                     param->phone.string++;
                     play = 1;
                     break;
@@ -96,59 +99,71 @@ int playerStartPhone(union PlayParam *param, struct PromptInst *inst)
                     break;
                 }
                 if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08135870);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerStartPhone(), StarRec_PAL_MutexWait() failed");
                 }
                 if (inst->shutdownRunning == 1 || inst->f252 == 1 || inst->aborted == 1) {
                     if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_081358ac);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompt: playerStartPhone(), StarRec_PAL_MutexSignal() failed");
                     }
                     stop = 1;
                     if (inst->f92 != 0) {
                         if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_081358ec);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompt: playerStartPhone(), playerRemoveLastSetMarkerLL() failed !");
                         }
                         inst->f92 = 0;
                     }
                 } else {
                     if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_081358ac);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompt: playerStartPhone(), StarRec_PAL_MutexSignal() failed");
                     }
                     if (play == 1) {
                         count = 0;
                         if (convertPRSTRING2GCFString(token, &text) != 1) {
                             ret = 4;
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_08135930);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompt: playerStartPhone(), convertPRSTRING2GCFString() failed");
                             if (inst->f92 != 0) {
                                 if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_081358ec);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompt: playerStartPhone(), playerRemoveLastSetMarkerLL() failed !");
                                 }
                                 inst->f92 = 0;
                             }
                         } else {
                             if (prompterAddSubdir2Filename(inst, text, &subName) != 1) {
                                 ret = 4;
-                                CDispatcher_SendError2Router(inst->cdispatcher, s_08135970);
+                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                    "prompt: playerStartPhone(), prompterAddSubdir2Filename() failed");
                                 if (inst->f92 != 0) {
                                     if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                                        CDispatcher_SendError2Router(inst->cdispatcher, s_081358ec);
+                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                            "prompt: playerStartPhone(), playerRemoveLastSetMarkerLL() failed !");
                                     }
                                     inst->f92 = 0;
                                 }
-                            } else if (SS_GetMemoPath(inst->cdispatcher, s_081343a0, subName, &subPath) != 1) {
+                            } else if (SS_GetMemoPath(inst->cdispatcher, "prompt_dirname", subName, &subPath) != 1) {
                                 ret = 4;
-                                CDispatcher_SendError2Router(inst->cdispatcher, s_081359b0);
+                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                    "prompt: playerStartPhone(), SS_GetPromptPath() subdir failed");
                                 if (inst->f92 != 0) {
                                     if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                                        CDispatcher_SendError2Router(inst->cdispatcher, s_081358ec);
+                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                            "prompt: playerStartPhone(), playerRemoveLastSetMarkerLL() failed !");
                                     }
                                     inst->f92 = 0;
                                 }
-                            } else if (SS_GetMemoPath(inst->cdispatcher, s_081343a0, text, &path) != 1) {
+                            } else if (SS_GetMemoPath(inst->cdispatcher, "prompt_dirname", text, &path) != 1) {
                                 ret = 4;
-                                CDispatcher_SendError2Router(inst->cdispatcher, s_081359f0);
+                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                    "prompt: playerStartPhone(), SS_GetPromptPath() failed");
                                 if (inst->f92 != 0) {
                                     if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                                        CDispatcher_SendError2Router(inst->cdispatcher, s_081358ec);
+                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                            "prompt: playerStartPhone(), playerRemoveLastSetMarkerLL() failed !");
                                     }
                                     inst->f92 = 0;
                                 }
@@ -157,38 +172,48 @@ int playerStartPhone(union PlayParam *param, struct PromptInst *inst)
                                 if (ret == 3) {
                                     ret = playerPlayFile(path, inst);
                                     if (ret == 3) {
-                                        if (playerSendErrorMsg2Router(inst, s_08134428, text) != 0) {
-                                            CDispatcher_SendError2Router(inst->cdispatcher, s_0813444c);
+                                        if (playerSendErrorMsg2Router(inst, "prompt: Can not open prompt file ",
+                                            text) != 0) {
+                                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                                "prompt: Can not open prompt file");
                                         }
                                         if (inst->f180 == 1) {
                                             dynstring_t *ds = 0;
 
                                             if (dynstring_init(&ds) != 0) {
-                                                CDispatcher_SendError2Router(inst->cdispatcher, s_08135a28);
-                                            } else if (dynstring_append(ds, s_081344a8, text) != 0) {
-                                                CDispatcher_SendError2Router(inst->cdispatcher, s_08135a4c);
+                                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                                    "prompt: dynstring_init() failed !");
+                                            } else if (dynstring_append(ds, "Prompter can not open file=\"%s\"",
+                                                text) != 0) {
+                                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                                    "prompt: dynstring_append() failed !");
                                             }
                                             CDispatcher_SendInfo2Router(inst->cdispatcher, ds->str);
                                             if (ds != 0) {
                                                 if (dynstring_deInit(&ds) != 0) {
-                                                    CDispatcher_SendError2Router(inst->cdispatcher, s_08135a70);
+                                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                                        "prompt: dynstring_deInit() failed !");
                                                 }
                                             }
                                         }
                                         ret = 0;
                                         if (inst->f92 != 0) {
                                             if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                                                CDispatcher_SendError2Router(inst->cdispatcher, s_081358ec);
+                                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                                    "prompt: playerStartPhone(), playerRemoveLastSetMarkerLL() failed "
+                                                    "!");
                                             }
                                             inst->f92 = 0;
                                         }
                                     }
                                 }
                                 if (ret != 0) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_08135a94);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompt: playerStartPhone(), playerPlayFile() failed");
                                     if (inst->f92 != 0) {
                                         if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                                            CDispatcher_SendError2Router(inst->cdispatcher, s_081358ec);
+                                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                                "prompt: playerStartPhone(), playerRemoveLastSetMarkerLL() failed !");
                                         }
                                         inst->f92 = 0;
                                     }
@@ -210,24 +235,29 @@ int playerStartPhone(union PlayParam *param, struct PromptInst *inst)
                         digits[2] = 0;
                         if (param->phone.pause > 0 && *param->phone.string != 0) {
                             if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
-                                CDispatcher_SendError2Router(inst->cdispatcher, s_08135870);
+                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                    "prompt: playerStartPhone(), StarRec_PAL_MutexWait() failed");
                             }
                             if (inst->shutdownRunning != 1 && inst->f252 != 1 && inst->aborted != 1) {
                                 if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_081358ac);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompt: playerStartPhone(), StarRec_PAL_MutexSignal() failed");
                                 }
                                 if (playerStartWait(param->phone.pause, inst) != 0) {
                                     ret = 4;
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_08135ac8);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompt: playerStartPhone(), playerStartWait() failed !");
                                 }
                             } else {
                                 stop = 1;
                                 if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_081358ac);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompt: playerStartPhone(), StarRec_PAL_MutexSignal() failed");
                                 }
                                 if (inst->f92 != 0) {
                                     if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                                        CDispatcher_SendError2Router(inst->cdispatcher, s_081358ec);
+                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                            "prompt: playerStartPhone(), playerRemoveLastSetMarkerLL() failed !");
                                     }
                                     inst->f92 = 0;
                                 }

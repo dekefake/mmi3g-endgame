@@ -3,8 +3,6 @@
 #include "result.h"
 #include "response.h"
 
-extern char s_08149904[], s_08149908[], s_08149910[], s_0814991c[], s_0814997c[], s_0814998c[];
-
 void *internStarRec_PAL_calloc(unsigned count, unsigned size);
 void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned size);
 int StarRec_PAL_strcmp(const char *a, const char *b);
@@ -62,7 +60,7 @@ int SPMMatch_AddResults(struct SPMMatcher *matcher, struct SPMResultItem **items
     ret = 1;
     i = 0;
     if (matcher != 0 && items != 0 && resp != 0) {
-        if (GCFStruct_InitFV(&list, s_0814997c) != 0) {
+        if (GCFStruct_InitFV(&list, "match_results") != 0) {
             matcher->state = 4;
             matcher->error = 6;
             ret = 0;
@@ -99,9 +97,9 @@ int SPMMatch_AddResults(struct SPMMatcher *matcher, struct SPMResultItem **items
                             matcher->state = 4;
                             matcher->error = 6;
                             ret = 0;
-                        } else if (StarRec_PAL_strcmp(str, s_08149904) == 0) {
+                        } else if (StarRec_PAL_strcmp(str, "Pho") == 0) {
                             phonetic = 1;
-                        } else if (StarRec_PAL_strcmp(str, s_08149908) == 0) {
+                        } else if (StarRec_PAL_strcmp(str, "Pseudo") == 0) {
                             phonetic = 1;
                         }
                     }
@@ -187,7 +185,7 @@ int SPMMatch_AddResults(struct SPMMatcher *matcher, struct SPMResultItem **items
                 list = 0;
             }
             if (ret == 1) {
-                if (GCFStruct_InitFV(&confidence, s_0814998c) != 0) {
+                if (GCFStruct_InitFV(&confidence, "match_confidence") != 0) {
                     matcher->state = 4;
                     matcher->error = 6;
                     ret = 0;
@@ -203,11 +201,11 @@ int SPMMatch_AddResults(struct SPMMatcher *matcher, struct SPMResultItem **items
                     matcher->error = 6;
                     confidence = 0;
                     ret = 0;
-                } else if (GCFStruct_InitFV(&error, s_08149910) != 0) {
+                } else if (GCFStruct_InitFV(&error, "spm_error") != 0) {
                     matcher->state = 4;
                     matcher->error = 6;
                     ret = 0;
-                } else if (GCFStruct_SetFV_Value(error, 1, s_0814991c) != 0) {
+                } else if (GCFStruct_SetFV_Value(error, 1, "SPM_OK") != 0) {
                     GCFStruct_FreeFV(error);
                     matcher->state = 4;
                     matcher->error = 6;

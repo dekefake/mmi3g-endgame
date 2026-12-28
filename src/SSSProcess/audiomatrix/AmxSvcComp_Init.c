@@ -30,16 +30,6 @@ int AudioMatrix_StartMatrix(void *matrix) __asm__("FUN_080f6c60");
 int AmxSvcComp_Init(struct AmxSvcComp **pcomp, void *cdispatcher, void *configMgr,
                     struct AmxModule *params) __asm__("FUN_0806e908");
 
-extern char s_0813f184[], s_08140858[], s_0814088c[], s_081408c4[], s_081408f4[], s_08140900[], s_08140940[],
-    s_08140980[], s_081409c8[], s_08140a38[], s_08140a7c[], s_08140abc[], s_08140b00[], s_08140b38[], s_08140b7c[],
-    s_08140bc0[], s_08140c08[], s_08140c18[], s_08140c50[], s_08140c94[], s_08140cd4[], s_08140d24[], s_08140d68[],
-    s_08140dac[], s_08140df0[], s_08140e38[], s_08140e78[], s_08140ebc[], s_08140f00[], s_08140f48[], s_08140f94[],
-    s_08140fd8[], s_0814101c[], s_08141060[], s_081410a8[], s_081410ec[], s_08141130[], s_08141178[], s_081411b0[],
-    s_081411fc[], s_08141240[], s_0814128c[], s_081412d0[], s_08141314[], s_0814134c[], s_08141398[], s_081413d8[],
-    s_081413e8[], s_08141428[], s_08141438[], s_0814144c[], s_0814147c[], s_081414b0[], s_081414ec[], s_08141508[],
-    s_0814154c[], s_08141560[], s_0814156c[], s_081415c4[], s_081415c8[], s_081415e0[], s_081415fc[], s_0814163c[],
-    s_081416b4[], s_081416cc[], s_08141718[], s_08141754[], s_0814179c[], s_081417d8[];
-
 static inline int sAmxSvcComp_SetConfigModeList(struct AmxSvcComp *comp, void *configMgr)
 {
     int ret = 0;
@@ -54,15 +44,16 @@ static inline int sAmxSvcComp_SetConfigModeList(struct AmxSvcComp *comp, void *c
     unsigned int i;
 
     len = StarRec_PAL_strlen(comp->module->name);
-    len += StarRec_PAL_strlen(s_081408f4);
+    len += StarRec_PAL_strlen("_AmxMode");
     prefix = internStarRec_PAL_calloc(len + 1, 1);
     if (prefix == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_08140900);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "sAmxSvcComp_SetConfigModeList(): StarRec_PAL_calloc() failed.");
         ret = 6;
     } else {
         StarRec_PAL_strncpy(prefix, comp->module->name, StarRec_PAL_strlen(comp->module->name));
-        StarRec_PAL_strncpy(prefix + StarRec_PAL_strlen(comp->module->name), s_081408f4,
-                            StarRec_PAL_strlen(s_081408f4));
+        StarRec_PAL_strncpy(prefix + StarRec_PAL_strlen(comp->module->name), "_AmxMode",
+                            StarRec_PAL_strlen("_AmxMode"));
         elem = 0;
         do {
             key = 0;
@@ -70,19 +61,22 @@ static inline int sAmxSvcComp_SetConfigModeList(struct AmxSvcComp *comp, void *c
             err = ConfigMgr_GetKeyElem(configMgr, prefix, elem, &key, &len);
             if (err != 0) {
                 if (err != 9) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08140940);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "sAmxSvcComp_SetConfigModeList(): ConfigMgr_GetKeyElem() failed.");
                     ret = 2;
                 }
             } else {
                 data = internStarRec_PAL_calloc(1, sizeof(*data));
                 if (data == 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08140900);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "sAmxSvcComp_SetConfigModeList(): StarRec_PAL_calloc() failed.");
                     ret = 6;
                 } else {
                     data->f8[1] = 0;
                     data->name = internStarRec_PAL_calloc(len + 1, 1);
                     if (data->name == 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08140900);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "sAmxSvcComp_SetConfigModeList(): StarRec_PAL_calloc() failed.");
                         ret = 6;
                     } else {
                         StarRec_PAL_strncpy(data->name, key, len);
@@ -93,19 +87,22 @@ static inline int sAmxSvcComp_SetConfigModeList(struct AmxSvcComp *comp, void *c
                             err = ConfigMgr_GetValueStringElem(configMgr, prefix, data->name, i, &key, &len);
                             if (err != 0) {
                                 if (err != 9) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_08140980);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "sAmxSvcComp_SetConfigModeList(): ConfigMgr_GetValueStringElem() failed.");
                                     ret = 2;
                                 }
                             } else {
                                 if (i % 2 == 0)
                                     link = internStarRec_PAL_calloc(1, sizeof(*link));
                                 if (link == 0) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_08140900);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "sAmxSvcComp_SetConfigModeList(): StarRec_PAL_calloc() failed.");
                                     ret = 2;
                                 } else {
                                     str = internStarRec_PAL_calloc(len + 1, 1);
                                     if (str == 0) {
-                                        CDispatcher_SendError2Router(comp->cdispatcher, s_08140900);
+                                        CDispatcher_SendError2Router(comp->cdispatcher,
+                                            "sAmxSvcComp_SetConfigModeList(): StarRec_PAL_calloc() failed.");
                                         ret = 6;
                                     } else {
                                         StarRec_PAL_strncpy(str, key, len);
@@ -125,7 +122,9 @@ static inline int sAmxSvcComp_SetConfigModeList(struct AmxSvcComp *comp, void *c
                         }
                         if (err == 9 && ret == 0) {
                             if (i % 2 == 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_081409c8);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "sAmxSvcComp_SetConfigModeList(): audiomatrix modes of configuration file includes "
+                                    "invalid number of channels.");
                                 ret = 2;
                             } else {
                                 data->next = comp->modeData;
@@ -181,13 +180,15 @@ static inline int sAmxSvcComp_SetDefaultModeList(struct AmxSvcComp *comp)
             if (found == 0) {
                 data = internStarRec_PAL_calloc(1, sizeof(*data));
                 if (data == 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08140a7c);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "sAmxSvcComp_SetDefaultModeList(): StarRec_PAL_calloc() failed.");
                     ret = 6;
                 } else {
                     data->f8[1] = 0;
                     data->name = internStarRec_PAL_calloc(StarRec_PAL_strlen(mode->name) + 1, 1);
                     if (data->name == 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08140a7c);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "sAmxSvcComp_SetDefaultModeList(): StarRec_PAL_calloc() failed.");
                         ret = 6;
                     } else {
                         StarRec_PAL_strncpy(data->name, mode->name, StarRec_PAL_strlen(mode->name));
@@ -195,15 +196,18 @@ static inline int sAmxSvcComp_SetDefaultModeList(struct AmxSvcComp *comp)
                         while (def != 0 && def->input != 0 && ret == 0) {
                             link = internStarRec_PAL_calloc(1, sizeof(*link));
                             if (link == 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_08140a7c);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "sAmxSvcComp_SetDefaultModeList(): StarRec_PAL_calloc() failed.");
                                 ret = 6;
                             } else if ((link->input =
                                             internStarRec_PAL_calloc(StarRec_PAL_strlen(def->input) + 1, 1)) == 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_08140a7c);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "sAmxSvcComp_SetDefaultModeList(): StarRec_PAL_calloc() failed.");
                                 ret = 6;
                             } else if ((link->output =
                                             internStarRec_PAL_calloc(StarRec_PAL_strlen(def->output) + 1, 1)) == 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_08140a7c);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "sAmxSvcComp_SetDefaultModeList(): StarRec_PAL_calloc() failed.");
                                 ret = 6;
                             } else {
                                 StarRec_PAL_strncpy(link->input, def->input, StarRec_PAL_strlen(def->input));
@@ -246,11 +250,13 @@ static inline int sAmxSvcComp_SetModeData(struct AmxSvcComp *comp, void *configM
     if (comp == 0) {
         ret = 1;
     } else if ((ret = sAmxSvcComp_SetConfigModeList(comp, configMgr)) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_08140a38);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "sAmxSvcComp_GetModeData(): sAmxSvcComp_SetConfigModeList() failed.");
     } else {
         ret = sAmxSvcComp_SetDefaultModeList(comp);
         if (ret != 0)
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08140abc);
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "sAmxSvcComp_GetModeData(): AmxSvcComp_SetDefaultModeList() failed.");
     }
     return ret;
 }
@@ -264,27 +270,34 @@ static inline int sAmxSvcComp_ConfigGetStringElem(struct AmxSvcComp *comp, void 
     int err;
 
     if (comp == 0) {
-        CDC_ThrowMsg(0, s_08140f94, s_0813f184, 419, 1, 1);
+        CDC_ThrowMsg(0, "sAmxSvcComp_ConfigGetStringElem(): invalid parameter \"pAmxSvcComp\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 419, 1, 1);
         ret = 1;
     } else if (configMgr == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08140fd8, s_0813f184, 425, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_ConfigGetStringElem(): invalid parameter \"pConfigMgr\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 425, 1, 1);
         ret = 1;
     } else if (prefix == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_0814101c, s_0813f184, 431, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_ConfigGetStringElem(): invalid parameter \"pPrefixName\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 431, 1, 1);
         ret = 1;
     } else if (*prefix == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08141060, s_0813f184, 437, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_ConfigGetStringElem(): invalid parameter \"(*pPrefixName)\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 437, 1, 1);
         ret = 1;
     } else if (key == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_081410a8, s_0813f184, 443, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_ConfigGetStringElem(): invalid parameter \"pKeyName\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 443, 1, 1);
         ret = 1;
     } else if (*key == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_081410ec, s_0813f184, 449, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_ConfigGetStringElem(): invalid parameter \"(*pKeyName)\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 449, 1, 1);
         ret = 1;
     } else if (str == 0) {
         ret = 1;
     } else if (*str != 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08141130, s_0813f184, 461, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_ConfigGetStringElem(): invalid parameter \"(*ppStrElem)\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 461, 1, 1);
         ret = 1;
     } else {
         err = ConfigMgr_GetValueStringElem(configMgr, prefix, key, elem, &value, &len);
@@ -292,7 +305,8 @@ static inline int sAmxSvcComp_ConfigGetStringElem(struct AmxSvcComp *comp, void 
         case 0:
             *str = internStarRec_PAL_calloc(len + 1, 1);
             if (*str == 0) {
-                CDC_ThrowMsg(comp->cdispatcher, s_08141178, s_0813f184, 491, 1, 1);
+                CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_ConfigGetStringElem(): no memory available.",
+                    "sss/SW/audiomatrix/amxsvccomp.c", 491, 1, 1);
                 ret = 6;
             } else {
                 StarRec_PAL_strncpy(*str, value, len);
@@ -302,7 +316,9 @@ static inline int sAmxSvcComp_ConfigGetStringElem(struct AmxSvcComp *comp, void 
             ret = 3;
             break;
         default:
-            CDC_ThrowMsg(comp->cdispatcher, s_081411b0, s_0813f184, 511, 1, 1);
+            CDC_ThrowMsg(comp->cdispatcher,
+                "sAmxSvcComp_ConfigGetStringElem(): ConfigMgr_GetValueStringElem() failed.",
+                "sss/SW/audiomatrix/amxsvccomp.c", 511, 1, 1);
             ret = 2;
             break;
         }
@@ -322,31 +338,40 @@ static inline int sAmxSvcComp_CreateModeNameList(struct AmxSvcComp *comp, void *
     int elem;
 
     if (comp == 0) {
-        CDC_ThrowMsg(0, s_08140d24, s_0813f184, 591, 1, 1);
+        CDC_ThrowMsg(0, "sAmxSvcComp_CreateModeNameList(): invalid parameter \"pAmxSvcComp\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 591, 1, 1);
         ret = 1;
     } else if (configMgr == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08140d68, s_0813f184, 597, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateModeNameList(): invalid parameter \"pConfigMgr\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 597, 1, 1);
         ret = 1;
     } else if (prefix == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08140dac, s_0813f184, 603, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateModeNameList(): invalid parameter \"pPrefixName\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 603, 1, 1);
         ret = 1;
     } else if (*prefix == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08140df0, s_0813f184, 609, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateModeNameList(): invalid parameter \"(*pPrefixName)\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 609, 1, 1);
         ret = 1;
     } else if (key == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08140e38, s_0813f184, 615, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateModeNameList(): invalid parameter \"pKeyName\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 615, 1, 1);
         ret = 1;
     } else if (*key == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08140e78, s_0813f184, 621, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateModeNameList(): invalid parameter \"(*pKeyName)\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 621, 1, 1);
         ret = 1;
     } else if (refModes == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08140ebc, s_0813f184, 627, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateModeNameList(): invalid parameter \"pRefModeList\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 627, 1, 1);
         ret = 1;
     } else if (list == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08140f00, s_0813f184, 633, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateModeNameList(): invalid parameter \"ppModeNameList\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 633, 1, 1);
         ret = 1;
     } else if (*list != 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08140f48, s_0813f184, 639, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateModeNameList(): invalid parameter \"(*ppModeNameList)\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 639, 1, 1);
         ret = 1;
     } else {
         elem = 0;
@@ -355,26 +380,35 @@ static inline int sAmxSvcComp_CreateModeNameList(struct AmxSvcComp *comp, void *
             if (ret != 0) {
                 if (ret == 3) {
                     if (elem == 0) {
-                        CDC_ThrowMsg(comp->cdispatcher, s_081411fc, s_0813f184, 665, 1, 1);
+                        CDC_ThrowMsg(comp->cdispatcher,
+                            "sAmxSvcComp_CreateModeNameList(): incomplete multi mode definition.",
+                            "sss/SW/audiomatrix/amxsvccomp.c", 665, 1, 1);
                     } else {
                         ret = 0;
                         done = 1;
                     }
                 } else {
-                    CDC_ThrowMsg(comp->cdispatcher, s_08141240, s_0813f184, 677, 1, 1);
+                    CDC_ThrowMsg(comp->cdispatcher,
+                        "sAmxSvcComp_CreateModeNameList(): sAmxSvcComp_ConfigGetStringElem() failed.",
+                        "sss/SW/audiomatrix/amxsvccomp.c", 677, 1, 1);
                 }
             }
             if (ret == 0 && done != 1) {
                 ret = sAmxSvcComp_GetModeData(comp, str, &data);
                 if (ret != 0) {
                     if (ret == 3)
-                        CDC_ThrowMsg(comp->cdispatcher, s_0814128c, s_0813f184, 692, 1, 1);
+                        CDC_ThrowMsg(comp->cdispatcher,
+                            "sAmxSvcComp_CreateModeNameList(): invalid multi mode definition.",
+                            "sss/SW/audiomatrix/amxsvccomp.c", 692, 1, 1);
                     else
-                        CDC_ThrowMsg(comp->cdispatcher, s_081412d0, s_0813f184, 696, 1, 1);
+                        CDC_ThrowMsg(comp->cdispatcher,
+                            "sAmxSvcComp_CreateModeNameList(): sAmxSvcComp_GetModeData() failed.",
+                            "sss/SW/audiomatrix/amxsvccomp.c", 696, 1, 1);
                 } else {
                     entry = internStarRec_PAL_calloc(1, sizeof(*entry));
                     if (entry == 0) {
-                        CDC_ThrowMsg(comp->cdispatcher, s_08141314, s_0813f184, 712, 1, 1);
+                        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateModeNameList(): no memory available.",
+                            "sss/SW/audiomatrix/amxsvccomp.c", 712, 1, 1);
                         ret = 6;
                     } else {
                         entry->name = str;
@@ -415,57 +449,71 @@ static inline int sAmxSvcComp_CreateMultiModeList(struct AmxSvcComp *comp, void 
     unsigned int len = 0;
 
     if (comp == 0) {
-        CDC_ThrowMsg(0, s_08140b38, s_0813f184, 1417, 1, 1);
+        CDC_ThrowMsg(0, "sAmxSvcComp_CreateMultiModeList(): invalid parameter \"pAmxSvcComp\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 1417, 1, 1);
         ret = 1;
     } else if (configMgr == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08140b7c, s_0813f184, 1423, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateMultiModeList(): invalid parameter \"pConfigMgr\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 1423, 1, 1);
         ret = 1;
     } else if (modes == 0) {
-        CDC_ThrowMsg(comp->cdispatcher, s_08140bc0, s_0813f184, 1429, 1, 1);
+        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateMultiModeList(): invalid parameter \"pAmxModeList\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 1429, 1, 1);
         ret = 1;
     } else {
         len = StarRec_PAL_strlen(comp->module->name);
-        len += StarRec_PAL_strlen(s_08140c08);
+        len += StarRec_PAL_strlen("_AmxMultiMode");
         prefix = internStarRec_PAL_calloc(len + 1, 1);
         if (prefix == 0) {
-            CDC_ThrowMsg(comp->cdispatcher, s_08140c18, s_0813f184, 1448, 1, 1);
+            CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateMultiModeList(): no memory available.",
+                "sss/SW/audiomatrix/amxsvccomp.c", 1448, 1, 1);
             ret = 6;
         } else {
             StarRec_PAL_strncpy(prefix, comp->module->name, StarRec_PAL_strlen(comp->module->name));
-            StarRec_PAL_strncpy(prefix + StarRec_PAL_strlen(comp->module->name), s_08140c08,
-                                StarRec_PAL_strlen(s_08140c08));
+            StarRec_PAL_strncpy(prefix + StarRec_PAL_strlen(comp->module->name), "_AmxMultiMode",
+                                StarRec_PAL_strlen("_AmxMultiMode"));
             elem = 0;
             do {
                 key = 0;
                 len = 0;
                 err = ConfigMgr_GetKeyElem(configMgr, prefix, elem, &key, &len);
                 if (err != 0 && err != 9) {
-                    CDC_ThrowMsg(comp->cdispatcher, s_08140c50, s_0813f184, 1478, 1, 1);
+                    CDC_ThrowMsg(comp->cdispatcher,
+                        "sAmxSvcComp_CreateMultiModeList(): ConfigMgr_GetKeyElem() failed.",
+                        "sss/SW/audiomatrix/amxsvccomp.c", 1478, 1, 1);
                     ret = 2;
                 }
                 if (err == 0) {
                     mode = internStarRec_PAL_calloc(1, sizeof(*mode));
                     if (mode == 0) {
-                        CDC_ThrowMsg(comp->cdispatcher, s_08140c18, s_0813f184, 1494, 1, 1);
+                        CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateMultiModeList(): no memory available.",
+                            "sss/SW/audiomatrix/amxsvccomp.c", 1494, 1, 1);
                         ret = 6;
                     } else {
                         mode->name = internStarRec_PAL_calloc(len + 1, 1);
                         if (mode->name == 0) {
-                            CDC_ThrowMsg(comp->cdispatcher, s_08140c18, s_0813f184, 1510, 1, 1);
+                            CDC_ThrowMsg(comp->cdispatcher, "sAmxSvcComp_CreateMultiModeList(): no memory available.",
+                                "sss/SW/audiomatrix/amxsvccomp.c", 1510, 1, 1);
                             ret = 6;
                         } else {
                             StarRec_PAL_strncpy(mode->name, key, len);
                             if (sAmxSvcComp_GetMultiMode(comp, mode->name, &multi) != 3) {
-                                CDC_ThrowMsg(comp->cdispatcher, s_08140c94, s_0813f184, 1530, 1, 1);
+                                CDC_ThrowMsg(comp->cdispatcher,
+                                    "sAmxSvcComp_CreateMultiModeList(): multi mode already exists.",
+                                    "sss/SW/audiomatrix/amxsvccomp.c", 1530, 1, 1);
                                 ret = 2;
                             } else if (sAmxSvcComp_GetModeData(comp, mode->name, &data) != 3) {
-                                CDC_ThrowMsg(comp->cdispatcher, s_08140cd4, s_0813f184, 1538, 1, 1);
+                                CDC_ThrowMsg(comp->cdispatcher,
+                                    "sAmxSvcComp_CreateMultiModeList(): multi mode already exists as single mode.",
+                                    "sss/SW/audiomatrix/amxsvccomp.c", 1538, 1, 1);
                                 ret = 2;
                             } else {
                                 ret = sAmxSvcComp_CreateModeNameList(comp, configMgr, prefix, mode->name, modes,
                                                                      &mode->modes);
                                 if (ret != 0) {
-                                    CDC_ThrowMsg(comp->cdispatcher, s_0814134c, s_0813f184, 1556, 1, 1);
+                                    CDC_ThrowMsg(comp->cdispatcher,
+                                        "sAmxSvcComp_CreateMultiModeList(): sAmxSvcComp_CreateModeNameList() failed.",
+                                        "sss/SW/audiomatrix/amxsvccomp.c", 1556, 1, 1);
                                 } else {
                                     mode->next = comp->multiModes;
                                     comp->multiModes = mode;
@@ -500,25 +548,38 @@ static inline int sAmxSvcComp_RegisterSvcCallCbs(struct AmxSvcComp *comp)
 {
     int ret = 0;
 
-    if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->module->name, s_081414ec, s_08141508, s_081414b0,
+    if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->module->name, "AudioMatrix_SetModeLayer",
+        "mode_name:STRING, set_option:[AUDIOMATRIX_SET, AUDIOMATRIX_RESET]",
+        "error:[AudioMatrix_Error_None, AudioMatrix_Error_Default]",
                                        sAmxSvcComp_CbSetModeLayer, comp) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081416cc);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "sAmxSvcComp_RegisterSvcCallCbs(): CDispatcher_AddCallMsgListener() failed.");
         ret = 1;
-    } else if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->module->name, s_0814154c, s_08141560, s_081414b0,
+    } else if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->module->name, "AudioMatrix_SetMode",
+        "mode:STRING", "error:[AudioMatrix_Error_None, AudioMatrix_Error_Default]",
                                               sAmxSvcComp_CbSetMode, comp) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081416cc);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "sAmxSvcComp_RegisterSvcCallCbs(): CDispatcher_AddCallMsgListener() failed.");
         ret = 1;
-    } else if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->module->name, s_081415c8, s_081415c4, s_0814156c,
+    } else if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->module->name, "AudioMatrix_GetNodes", "",
+        "node_list:LIST (2) OF STRING, error:[AudioMatrix_Error_None, AudioMatrix_Error_Default]",
                                               sAmxSvcComp_CbGetNodes, comp) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081416cc);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "sAmxSvcComp_RegisterSvcCallCbs(): CDispatcher_AddCallMsgListener() failed.");
         ret = 1;
-    } else if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->module->name, s_081415e0, s_081415fc, s_081414b0,
+    } else if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->module->name, "AudioMatrix_SetMonitoring",
+        "channel_name_list:LIST (1) OF STRING, msg_lost_mon_cycle:INT",
+        "error:[AudioMatrix_Error_None, AudioMatrix_Error_Default]",
                                               sAmxSvcComp_CbSetMonitoring, comp) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081416cc);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "sAmxSvcComp_RegisterSvcCallCbs(): CDispatcher_AddCallMsgListener() failed.");
         ret = 1;
-    } else if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->module->name, s_081416b4, s_081415c4, s_0814163c,
+    } else if (CDispatcher_AddCallMsgListener(comp->cdispatcher, comp->module->name, "AudioMatrix_GetVersion", "",
+        "def_version_list:LIST(2) OF STRING,need_version_list:LIST(2) OF "
+        "STRING,getversion_error:[SSS_TIMEOUT,SSS_OK,SSS_ERROR]",
                                               sAmxSvcComp_CbGetVersion, comp) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081416cc);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "sAmxSvcComp_RegisterSvcCallCbs(): CDispatcher_AddCallMsgListener() failed.");
         ret = 1;
     }
     return ret;
@@ -529,7 +590,8 @@ static inline int sAmxSvcComp_RegisterSvcCtrlCbs(struct AmxSvcComp *comp)
     int ret = 0;
 
     if (CDispatcher_AddCtrlMsgListener(comp->cdispatcher, comp->module->name, 12, Prompt_778, comp) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_08141754);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "sAmxSvcComp_RegisterSvcCtrlCbs(): CDispatcher_AddSvcCtrlCb() failed.");
         ret = 1;
     }
     return ret;
@@ -548,51 +610,60 @@ int AmxSvcComp_Init(struct AmxSvcComp **pcomp, void *cdispatcher, void *configMg
     } else if (cdispatcher == 0) {
         ret = 1;
     } else if (configMgr == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_08140858);
+        CDispatcher_SendError2Router(cdispatcher, "AmxSvcComp_Init(): invalid parameter 'pConfigMgr'.");
         ret = 1;
     } else if (params == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0814088c);
+        CDispatcher_SendError2Router(cdispatcher, "AmxSvcComp_Init(): invalid parameter 'pSvcCompParams'.");
         ret = 1;
     } else {
         comp = internStarRec_PAL_calloc(1, sizeof(*comp));
         if (comp == 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_081408c4);
+            CDispatcher_SendError2Router(cdispatcher, "AmxSvcComp_Init(): StarRec_PAL_calloc() failed.");
             ret = 1;
         } else {
             comp->cdispatcher = cdispatcher;
             comp->module = params;
             if (sAmxSvcComp_SetModeData(comp, configMgr) != 0) {
-                CDispatcher_SendError2Router(cdispatcher, s_08140b00);
+                CDispatcher_SendError2Router(cdispatcher, "AmxSvcComp_Init(): sAmxSvcComp_SetModeData() failed.");
                 ret = 1;
             } else if (sAmxSvcComp_CreateMultiModeList(comp, configMgr, comp->modeData) != 0) {
-                CDispatcher_SendError2Router(cdispatcher, s_08141398);
+                CDispatcher_SendError2Router(cdispatcher,
+                    "AmxSvcComp_Init(): sAmxSvcComp_CreateMultiModeList() failed.");
                 ret = 1;
-            } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->module->name, s_081413d8, 0, 512, 512000,
+            } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->module->name, "Amx_MemPoolSize", 0, 512,
+                512000,
                                                         51200, &poolSize) != 0) {
-                CDispatcher_SendError2Router(cdispatcher, s_081413e8);
+                CDispatcher_SendError2Router(cdispatcher,
+                    "AmxSvcComp_Init(): ConfigMgr_GetValueIntegerElemDef() failed.");
                 ret = 1;
-            } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->module->name, s_08141428, 0, 512, 51200, 5120,
+            } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->module->name, "Amx_MemIncSize", 0, 512, 51200,
+                5120,
                                                         &incSize) != 0) {
-                CDispatcher_SendError2Router(cdispatcher, s_081413e8);
+                CDispatcher_SendError2Router(cdispatcher,
+                    "AmxSvcComp_Init(): ConfigMgr_GetValueIntegerElemDef() failed.");
                 ret = 1;
-            } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->module->name, s_08141438, 0, 10, 100000, 1000,
+            } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->module->name, "Amx_MsgQueueDepth", 0, 10,
+                100000, 1000,
                                                         &depth) != 0) {
-                CDispatcher_SendError2Router(cdispatcher, s_081413e8);
+                CDispatcher_SendError2Router(cdispatcher,
+                    "AmxSvcComp_Init(): ConfigMgr_GetValueIntegerElemDef() failed.");
                 ret = 1;
             } else if (AudioMatrix_Create(comp, comp->modeData, poolSize, incSize, depth) != 0) {
-                CDispatcher_SendError2Router(cdispatcher, s_0814144c);
+                CDispatcher_SendError2Router(cdispatcher, "AmxSvcComp_Init(): AudioMatrix_Init() failed.");
                 ret = 1;
             } else if (AudioMatrix_StartMatrix(comp->matrix) != 0) {
-                CDispatcher_SendError2Router(cdispatcher, s_0814147c);
+                CDispatcher_SendError2Router(cdispatcher, "AmxSvcComp_Init(): AudioMatrix_RunMatrix() failed.");
                 ret = 1;
             } else if (sAmxSvcComp_RegisterSvcCallCbs(comp) != 0) {
-                CDispatcher_SendError2Router(cdispatcher, s_08141718);
+                CDispatcher_SendError2Router(cdispatcher,
+                    "AmxSvcComp_Init(): sAmxSvcComp_RegisterSvcCallCbs() failed.");
                 ret = 1;
             } else if (sAmxSvcComp_RegisterSvcCtrlCbs(comp) != 0) {
-                CDispatcher_SendError2Router(cdispatcher, s_0814179c);
+                CDispatcher_SendError2Router(cdispatcher,
+                    "AmxSvcComp_Init(): sAmxSvcComp_RegisterSvcCtrlCbs() failed.");
                 ret = 1;
             } else if (StarRec_PAL_MutexInit(&comp->mutex) != 0) {
-                CDispatcher_SendError2Router(cdispatcher, s_081417d8);
+                CDispatcher_SendError2Router(cdispatcher, "AmxSvcComp_Init(): StarRec_PAL_MutexInit() failed.");
                 ret = 1;
             } else {
                 *pcomp = comp;

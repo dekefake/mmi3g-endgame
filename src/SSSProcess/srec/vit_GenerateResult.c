@@ -25,11 +25,9 @@ void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int star
 int Confidence_Compute(int model, struct SrecSegmentStats *stats, int nstates) __asm__("FUN_0810caa0");
 int vit_GenerateResult(struct SrecPhon *phon) __asm__("FUN_080c78c8");
 
-extern char s_081617b8[];
-
 int vit_GenerateResult(struct SrecPhon *phon)
 {
-    const char *function = s_081617b8;
+    const char *function = "vit_GenerateResult";
     int error = 0;
     struct SrecLexicon *lexicon = phon->lexicon;
     struct SrecModels *models = phon->models;

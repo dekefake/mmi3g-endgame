@@ -52,11 +52,6 @@ int GcfGdm_ChanInit(struct GdmChan *c, int state) __asm__("FUN_0804bba0");
 int GcfGdm_ChanSendRack(struct GdmChan *c) __asm__("FUN_0804bb14");
 void GcfGdm_ChanConfig(struct GdmChan *c, const char *msg) __asm__("FUN_0804bcb0");
 
-extern const char str_any[] __asm__("s_0811bd58");
-extern const char str_GDM_[] __asm__("s_0811bd5c");
-extern const char str_DDS_Debugger[] __asm__("s_0811bd64");
-extern const char fmt_bufferFull[] __asm__("s_0811bd74");
-
 int GcfGdm_ChanDispatch(struct GdmChan *c, const char *msg) __asm__("FUN_0804bd50");
 
 int GcfGdm_ChanDispatch(struct GdmChan *c, const char *msg)
@@ -84,7 +79,7 @@ int GcfGdm_ChanDispatch(struct GdmChan *c, const char *msg)
         } else {
             if (hdr->type == 5
                 && (StarRec_PAL_strncmp(*name, hdr->target, StarRec_PAL_strlen(*name)) == 0
-                    || StarRec_PAL_strncmp(str_any, hdr->target, 1) == 0)) {
+                    || StarRec_PAL_strncmp("*", hdr->target, 1) == 0)) {
                 switch (hdr->cmd) {
                 case 10:
                     if (GcfGdm_ChanInit(c, 1) != 0)
@@ -100,8 +95,8 @@ int GcfGdm_ChanDispatch(struct GdmChan *c, const char *msg)
                 }
                 if (ret == 0 && disp->fn(disp, msg) != 0)
                     ret = 4;
-            } else if (((hdr->type == 1 || hdr->type == 3) && StarRec_PAL_strncmp(str_GDM_, *hdr->name, 4) == 0)
-                       || (hdr->type == 2 && StarRec_PAL_strncmp(str_DDS_Debugger, *hdr->sender, 12) == 0)) {
+            } else if (((hdr->type == 1 || hdr->type == 3) && StarRec_PAL_strncmp("GDM_", *hdr->name, 4) == 0)
+                       || (hdr->type == 2 && StarRec_PAL_strncmp("DDS_Debugger", *hdr->sender, 12) == 0)) {
                 if (MsgQueue_SendMsg(queue, msg, 255) != 0)
                     ret = 4;
             } else if (MsgQueue_GetStatus(queue, &st) != 0) {
@@ -110,7 +105,8 @@ int GcfGdm_ChanDispatch(struct GdmChan *c, const char *msg)
                 if (dynstring_init(&ds) != 0) {
                     ret = 4;
                 } else {
-                    if (dynstring_append(ds, fmt_bufferFull, msg) != 0 || GcfGdm_Error(c, ds->str) != 0
+                    if (dynstring_append(ds, "Buffering capacity exhausted. Dropping message:\"%s\"",
+                        msg) != 0 || GcfGdm_Error(c, ds->str) != 0
                         || disp->fn(disp, msg) != 0)
                         ret = 4;
                     if (dynstring_deInit(&ds) != 0)

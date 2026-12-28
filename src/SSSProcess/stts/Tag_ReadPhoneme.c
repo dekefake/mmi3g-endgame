@@ -3,8 +3,6 @@
 
 int Tag_ReadPhoneme(char *alphabet, char *ph, char *body, const char **pos) __asm__("FUN_080e0cfc");
 
-extern char s_0816524c[], s_0816521c[], s_08165228[], s_0816523c[], s_08165248[];
-
 int Tag_ReadPhoneme(char *alphabet, char *ph, char *body, const char **pos)
 {
     int ret = 0;
@@ -19,7 +17,7 @@ int Tag_ReadPhoneme(char *alphabet, char *ph, char *body, const char **pos)
     *ph = 0;
     *alphabet = 0;
     count = 0;
-    if (Tag_Match(s_0816524c, &p) != 0) {
+    if (Tag_Match("phoneme", &p) != 0) {
         ret = 1;
     } else {
         do {
@@ -30,7 +28,7 @@ int Tag_ReadPhoneme(char *alphabet, char *ph, char *body, const char **pos)
             } else {
                 switch (id) {
                 case 3:
-                    if (count > 1 || Tag_ReadAttribute(s_0816521c, alphabet, &p) != 0) {
+                    if (count > 1 || Tag_ReadAttribute("alphabet", alphabet, &p) != 0) {
                         ret = 1;
                     } else if (Tag_IsClose(p) == 0) {
                         if (havePh == 1)
@@ -42,7 +40,7 @@ int Tag_ReadPhoneme(char *alphabet, char *ph, char *body, const char **pos)
                     }
                     break;
                 case 5:
-                    if (count > 1 || Tag_ReadIdAttribute(s_08165228, ph, &p) != 0) {
+                    if (count > 1 || Tag_ReadIdAttribute("ph", ph, &p) != 0) {
                         ret = 1;
                     } else if (Tag_IsClose(p) == 0) {
                         done = 1;
@@ -58,10 +56,10 @@ int Tag_ReadPhoneme(char *alphabet, char *ph, char *body, const char **pos)
             }
         } while ((done ^ 1) & (ret ^ 1));
         if (done & (ret ^ 1)) {
-            StarRec_PAL_sprintf(end, s_0816523c, s_0816524c);
-            if (Tag_SkipSpace(&p) != 0 || Tag_Match(s_08165248, &p) != 0)
+            StarRec_PAL_sprintf(end, "</%s", "phoneme");
+            if (Tag_SkipSpace(&p) != 0 || Tag_Match(">", &p) != 0)
                 ret = 1;
-            else if (Tag_CopyUntil(end, body, &p) != 0 || Tag_SkipSpace(&p) != 0 || Tag_Match(s_08165248, &p) != 0)
+            else if (Tag_CopyUntil(end, body, &p) != 0 || Tag_SkipSpace(&p) != 0 || Tag_Match(">", &p) != 0)
                 ret = 1;
             else
                 *pos = p;

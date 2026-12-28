@@ -7,7 +7,7 @@ struct SearchInput {
     int nsymbols;
 };
 
-extern int d_0817fe64;
+extern int chartRule_once;
 
 void Chart_Start(struct Chart *chart, struct SearchInput *input, int a, int b, int c, int d) __asm__("FUN_0810f468");
 
@@ -17,18 +17,18 @@ void Chart_Start(struct Chart *chart, struct SearchInput *input, int a, int b, i
         do {
             if (chart->error == 0)
                 chart->error = 3;
-        } while (d_0817fe64);
+        } while (chartRule_once);
         return;
     }
     chart->info = (struct GrammarInfo *)input;
     chart->used = bitarray_new(input->nsymbols);
     if (chart->used == 0) {
-        CHART_FAIL(chart, d_0817fe64);
+        CHART_FAIL(chart, chartRule_once);
         return;
     }
     chart->active = bitarray_new(input->nrules);
     if (chart->active == 0) {
-        CHART_FAIL(chart, d_0817fe64);
+        CHART_FAIL(chart, chartRule_once);
         return;
     }
     chart->f136[0] = a;
@@ -39,5 +39,5 @@ void Chart_Start(struct Chart *chart, struct SearchInput *input, int a, int b, i
         Chart_InitSymbols(chart);
         if (chart->error != 0)
             return;
-    } while (d_0817fe64);
+    } while (chartRule_once);
 }

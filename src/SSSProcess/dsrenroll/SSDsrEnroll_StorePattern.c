@@ -15,8 +15,6 @@ int SSVERulePatternList_SetIncompleteEncodedVEPrompt(void *list, const char *nam
 int SSVERulePatternList_RemoveVEPrompt(void *list, const char *name) __asm__("FUN_08070c50");
 int StarRec_EncoderMgr_Abort(void *mgr, const char *name) __asm__("FUN_0809ee24");
 
-extern char s_08136290[];
-
 int SSDsrEnroll_StorePattern(struct SSDsrEnroll *enroll, int number, const char *rulename) __asm__("FUN_080655f4");
 
 int SSDsrEnroll_StorePattern(struct SSDsrEnroll *enroll, int number, const char *rulename)
@@ -58,7 +56,7 @@ int SSDsrEnroll_StorePattern(struct SSDsrEnroll *enroll, int number, const char 
                 ret = 0;
             else if (StarRec_PAL_strcpy(path, fileName) == 0)
                 ret = 0;
-            else if (StarRec_PAL_strcat(path, s_08136290) == 0)
+            else if (StarRec_PAL_strcat(path, ".") == 0)
                 ret = 0;
             else if (StarRec_PAL_strcat(path, enroll->extension) == 0)
                 ret = 0;

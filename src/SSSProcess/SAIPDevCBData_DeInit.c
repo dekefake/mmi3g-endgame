@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saip.h"
 
-extern const char msg_paco[] __asm__("s_08176758");
-extern const char msg_src[] __asm__("s_08176788");
-
 unsigned int PaCo_DeInit(void **paco, void **msg);
 int SAIPSrcData_DeInitList(void **list) __asm__("FUN_0809a9e4");
 
@@ -26,7 +23,7 @@ int SAIPDevCBData_DeInit(struct SAIPDevCBData **pd)
             do {
                 r = PaCo_DeInit(&(*pd)->paco, &msg);
                 if (r > 1) {
-                    SAIP_TraceError((*pd)->trace, 0, (*pd)->instId, msg_paco);
+                    SAIP_TraceError((*pd)->trace, 0, (*pd)->instId, "SAIPDevCBData_DeInit(): PaCo_DeInit() failed.");
                     ret = 3;
                 }
             } while (r == 1 && ret == 1);
@@ -34,7 +31,8 @@ int SAIPDevCBData_DeInit(struct SAIPDevCBData **pd)
         if ((*pd)->srcList != 0) {
             ret = SAIPSrcData_DeInitList(&(*pd)->srcList);
             if (ret != 1) {
-                SAIP_TraceError((*pd)->trace, 0, (*pd)->instId, msg_src);
+                SAIP_TraceError((*pd)->trace, 0, (*pd)->instId,
+                    "SAIPDevCBData_DeInit(): SAIPSrcData_DeInitList() failed.");
                 ret = 3;
             }
         }

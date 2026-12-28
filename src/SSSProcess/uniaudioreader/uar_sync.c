@@ -3,7 +3,6 @@
 
 #define UAR_FILE "sss/SW/uniaudioreader/uar_sync.c"
 
-
 int uarSyncInit(struct uarSync **syncHandle, int count)
 {
     int ret = 1;

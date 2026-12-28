@@ -11,11 +11,6 @@ int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const 
 struct PromptDomain *prompterGetPreProcDataDomainArrayElem(struct PromptInst *inst,
                                                            const char *domain) __asm__("FUN_080547d4");
 
-extern char s_08128744[], s_081287bc[], s_08128964[], s_08129a10[], s_0812aa1c[], s_0812aa54[], s_0812aa84[],
-    s_0812aac0[], s_0812aaf4[], s_0812aafc[], s_0812ab3c[], s_0812ab80[], s_0812abc0[], s_0812abf0[], s_0812ac28[],
-    s_0812ac64[], s_0812aca8[], s_0812ace8[], s_0812ad38[], s_0812ad70[], s_0812adac[], s_0812ae08[], s_0812ae64[],
-    s_0812ae7c[], s_0812aedc[];
-
 static inline int prompterSendTTSDomainFlushResp(void *cdispatcher, struct GCFStruct *gcf, const char *status)
 {
     int ret = 1;
@@ -23,13 +18,16 @@ static inline int prompterSendTTSDomainFlushResp(void *cdispatcher, struct GCFSt
     if (cdispatcher == 0) {
         ret = 6;
     } else if (gcf == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812adac);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_TTSDomainFlush: prompterSendTTSDomainFlushResp(), invalid parameter pRespGCFStruct !");
         ret = 6;
     } else if (status == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812ae08);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_TTSDomainFlush: prompterSendTTSDomainFlushResp(), invalid parameter pErrorValue !");
         ret = 6;
-    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, s_0812ae64, status) != 1) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812ae7c);
+    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, "ttsdomainflush_error", status) != 1) {
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_TTSDomainFlush: prompterSendTTSDomainFlushResp(), can't create and send response message");
         ret = 9;
     }
     return ret;
@@ -46,7 +44,7 @@ int prompterTTSDomainFlush(void *arg, struct GCFStruct *gcf)
     const char *domain = 0;
     int *handle = 0;
     int mismatch = 0;
-    const char *status = s_08128744;
+    const char *status = "PROMPTER_ERROR";
     int ret = 0;
     struct PromptDomain *elem;
     unsigned int i;
@@ -58,47 +56,54 @@ int prompterTTSDomainFlush(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812aa1c);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterTTSDomainFlush: Invalid parameter pGCFStruct");
             ret = 1;
         } else if (gcf->type != 1) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812aa54);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterTTSDomainFlush: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812aa54);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterTTSDomainFlush: Invalid message type");
             ret = 1;
         } else {
-            if (GCFStruct_GetString(gcf, s_081287bc, &domain) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812aa84);
+            if (GCFStruct_GetString(gcf, "domain", &domain) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterTTSDomainFlush: GCFStruct_GetString() domain failed");
             } else if (StarRec_PAL_strlen(domain) == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812aac0);
-            } else if (GCFStruct_GetInteger(gcf, s_0812aaf4, &handle) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812aafc);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterTTSDomainFlush: Invalid parameter domain");
+            } else if (GCFStruct_GetInteger(gcf, "handle", &handle) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterTTSDomainFlush: GCFStruct_GetInteger() handle failed");
             } else if (*handle < -1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812ab3c);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterTTSDomainFlush: Invalid parameter handle (value to small)");
             } else if (prompterGetPrompterInstance(comp, domain, &inst, &name) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812ab80);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterTTSDomainFlush: prompterGetPrompterInstance() failed");
             } else if (inst == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812abc0);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterTTSDomainFlush: Invalid prompt instance");
             } else {
                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812abf0);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterTTSDomainFlush: StarRec_PAL_MutexWait() failed");
                 }
                 if (inst->runningDomain == 0 || StarRec_PAL_strcmp(inst->runningDomain, domain) != 0)
                     mismatch = 1;
                 if (inst->running == 1 && mismatch == 0) {
-                    status = s_08129a10;
+                    status = "PROMPTER_RUNNING";
                 } else {
                     elem = prompterGetPreProcDataDomainArrayElem(inst, domain);
                     if (elem == 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812ac28);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterTTSDomainFlush: prompterGetDomainArrayElem() failed");
                     } else if (elem->count != 0) {
                         if (*handle == -1) {
-                        status = s_08128964;
+                        status = "PROMPTER_OK";
                         for (i = 0; i < elem->count; i++) {
                             if (elem->handles[i].f0 != 2) {
                                 if (elem->handles[i].f4 == 0) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812ac64);
-                                    status = s_08128744;
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "prompterTTSDomainFlush: There are no prepared data for this handle");
+                                    status = "PROMPTER_ERROR";
                                 } else {
                                     elem->handles[i].f0 = 0;
                                     internStarRec_PAL_free(elem->handles[i].f4);
@@ -108,29 +113,35 @@ int prompterTTSDomainFlush(void *arg, struct GCFStruct *gcf)
                             }
                         }
                     } else if (elem->count <= *handle) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812aca8);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterTTSDomainFlush: Invalid parameter handle (value to big)");
                     } else if (elem->handles[*handle].f0 != 2) {
-                        CDispatcher_SendInfo2Router(comp->cdispatcher, s_0812ace8);
-                        status = s_08128964;
+                        CDispatcher_SendInfo2Router(comp->cdispatcher,
+                            "prompterTTSDomainFlush: There is no prepared message set for the used handle");
+                        status = "PROMPTER_OK";
                     } else if (elem->handles[*handle].f4 == 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812ac64);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterTTSDomainFlush: There are no prepared data for this handle");
                     } else {
                         elem->handles[*handle].f0 = 0;
                         internStarRec_PAL_free(elem->handles[*handle].f4);
                         elem->handles[*handle].f4 = 0;
                         elem->handles[*handle].f8 = 0;
-                        status = s_08128964;
+                        status = "PROMPTER_OK";
                         }
                     } else {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812ad38);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterTTSDomainFlush: Invalid value for handle count");
                     }
                 }
                 if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812ad70);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterTTSDomainFlush: StarRec_PAL_MutexSignal() failed");
                 }
             }
             if (prompterSendTTSDomainFlushResp(comp->cdispatcher, resp, status) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812aedc);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayTTSDomainPrepare: Unable to send response message");
                 GCFStruct_FreeGCFStruct(resp);
                 ret = 1;
             }

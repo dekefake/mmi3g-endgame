@@ -40,14 +40,14 @@ struct dev_ctp {
     unsigned iov_len;
 };
 
-int graph_dcmd_4(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079320");
-int graph_dcmd_4b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_080793c0");
-int graph_dcmd_f(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079460");
-int graph_dcmd_10(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079480");
-int graph_dcmd_11(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o) __asm__("FUN_080794a0");
-int graph_dcmd_11b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o) __asm__("FUN_08079500");
+int dcmd_getresource(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079320");
+int dcmd_getresource_ctrl(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_080793c0");
+int dcmd_settransition(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079460");
+int dcmd_gettransition(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079480");
+int dcmd_geterror(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o) __asm__("FUN_080794a0");
+int dcmd_geterror_ctrl(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o) __asm__("FUN_08079500");
 
-int graph_dcmd_4(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getresource(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
     struct dev_hdr *p = &msg->h;
@@ -73,7 +73,7 @@ int graph_dcmd_4(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct 
     return -1;
 }
 
-int graph_dcmd_4b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getresource_ctrl(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_hdr *p = &msg->h;
     struct dev_hdr *in = p;
@@ -98,21 +98,21 @@ int graph_dcmd_4b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct
     return -1;
 }
 
-int graph_dcmd_f(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_settransition(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_hdr *p = &msg->h;
 
     return ops->fn[16](o->h, p);
 }
 
-int graph_dcmd_10(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_gettransition(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_hdr *p = &msg->h;
 
     return ops->fn[17](o->h, p);
 }
 
-int graph_dcmd_11(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o)
+int dcmd_geterror(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o)
 {
     struct dattr *attr = o->attr;
 
@@ -127,7 +127,7 @@ int graph_dcmd_11(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct
     return 22;
 }
 
-int graph_dcmd_11b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o)
+int dcmd_geterror_ctrl(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o)
 {
     struct dattr *attr = o->attr;
 

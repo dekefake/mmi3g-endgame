@@ -9,7 +9,7 @@ struct o640_l { char p[640]; int f; };
 struct o644_l { char p[644]; int f; };
 struct o648_l { char p[648]; int f; };
 struct s40 { char b[40]; };
-int FUN_0804a6ec();
+int internStarRec_PAL_realloc();
 int FUN_080b2478();
 int FUN_080b24b0();
 int FUN_0810ced0();
@@ -54,7 +54,7 @@ L80b6bd8:
         goto L80b6bd8;
     }
     if (v24 == 1) {
-        v32 = FUN_0804a6ec(((struct o640_l *)v0)->f, (v28 * 2));
+        v32 = internStarRec_PAL_realloc(((struct o640_l *)v0)->f, (v28 * 2));
         if (v32 != 0) {
             ((struct o640_l *)v0)->f = v32;
             ((struct o648_l *)v0)->f = v28;

@@ -2,7 +2,6 @@
 
 int CDispatcher_SendError2Router(void *disp, const char *msg);
 int FUN_0805b004();
-extern char s_08129f34[], s_08129f90[], s_08129fe8[], s_08129ffc[];
 
 int prompterSendPlayVoiceMemoResp(void *resp, void *disp, void *err) __asm__("FUN_0805c140");
 
@@ -13,13 +12,16 @@ int prompterSendPlayVoiceMemoResp(void *resp, void *disp, void *err)
     if (disp == 0)
         r = 6;
     else if (resp == 0) {
-        CDispatcher_SendError2Router(disp, s_08129f34);
+        CDispatcher_SendError2Router(disp,
+            "prompt_PlayVoiceMemo: prompterSendPlayVoiceMemoResp(), invalid parameter pRespGCFStruct !");
         r = 6;
     } else if (err == 0) {
-        CDispatcher_SendError2Router(disp, s_08129f90);
+        CDispatcher_SendError2Router(disp,
+            "prompt_PlayVoiceMemo: prompterSendPlayVoiceMemoResp(), invalid parameter pErrorValue !");
         r = 6;
-    } else if (FUN_0805b004(disp, resp, s_08129fe8, err) != 1) {
-        CDispatcher_SendError2Router(disp, s_08129ffc);
+    } else if (FUN_0805b004(disp, resp, "playvoicememo_error", err) != 1) {
+        CDispatcher_SendError2Router(disp,
+            "prompt_PlayVoiceMemo: prompterSendPlayVoiceMemoResp(), can't create and send response message");
         r = 9;
     }
     return r;

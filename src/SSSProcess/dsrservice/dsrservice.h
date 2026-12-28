@@ -66,7 +66,7 @@ struct DsrGrammar {
     const char *name;
     int id;
     int loaded;
-    int f12;
+    int (*send)();
 };
 
 struct SSDsr {

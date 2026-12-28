@@ -4,38 +4,36 @@
 int Srec_SetSpeaker(void *srec, int speaker, void *data) __asm__("FUN_080b94f4");
 int DsrF_SetSpeaker(int handle, int speaker, void *data) __asm__("FUN_080b1a50");
 
-extern char s_0815f680[], s_08160c5c[], s_08160d50[], s_08160d6c[], s_08160d88[], s_08160d9c[];
-
 int DsrF_SetSpeaker(int handle, int speaker, void *data)
 {
     int ret = DsrF_CheckState(handle, 4, DSR_END_STATES);
 
     if (ret == 0) {
         if (speaker < 0) {
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160c5c);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: negative speaker identifier");
             ret = 5;
         } else {
             switch (Srec_SetSpeaker(DSR_handles[handle]->srec, speaker, data)) {
             case 0:
                 break;
             case -1:
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160d50);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: unknown data type");
                 ret = 45;
                 break;
             case -2:
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160d6c);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: unsupported version");
                 ret = 46;
                 break;
             case -3:
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160d88);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: data corrupt");
                 ret = 47;
                 break;
             case -4:
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160d9c);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: data do not match classifier");
                 ret = 48;
                 break;
             case -5:
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f680);
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not enough memory");
                 ret = 9;
                 break;
             default:

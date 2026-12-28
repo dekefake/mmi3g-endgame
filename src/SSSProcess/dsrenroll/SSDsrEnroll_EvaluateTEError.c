@@ -4,8 +4,6 @@
 int SSDsrEnroll_EvaluateTEError(struct SSDsrEnroll *enroll, int error, const char *msg,
                                 int *abort) __asm__("FUN_080659d4");
 
-extern char s_08136294[], s_08136298[], s_081362d4[], s_0813630c[], s_08136344[], s_0813634c[];
-
 int SSDsrEnroll_EvaluateTEError(struct SSDsrEnroll *enroll, int error, const char *msg, int *abort)
 {
     int ret = 1;
@@ -25,16 +23,18 @@ int SSDsrEnroll_EvaluateTEError(struct SSDsrEnroll *enroll, int error, const cha
                     if (enroll->ignoredErrors[i] == error) {
                         if (enroll->f108 == 1) {
                             CDispatcher_SendError2Router(enroll->cdispatcher, msg);
-                            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136294,
+                            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR",
                                                   DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
-                                CDispatcher_SendError2Router(enroll->cdispatcher, s_08136298);
+                                CDispatcher_SendError2Router(enroll->cdispatcher,
+                                    "SSDsrEnroll_EvaluateTEError(), SSDsr_SetErrorMsg() failed");
                             }
                             *abort = 0;
                         } else {
                             CDispatcher_SendError2Router(enroll->cdispatcher, msg);
-                            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136294,
+                            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR",
                                                   DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
-                                CDispatcher_SendError2Router(enroll->cdispatcher, s_08136298);
+                                CDispatcher_SendError2Router(enroll->cdispatcher,
+                                    "SSDsrEnroll_EvaluateTEError(), SSDsr_SetErrorMsg() failed");
                             }
                         }
                         i = enroll->numIgnoredErrors;
@@ -42,34 +42,40 @@ int SSDsrEnroll_EvaluateTEError(struct SSDsrEnroll *enroll, int error, const cha
                     }
                 }
                 if (!found)   {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_0813630c);
-                    if (SSDsr_SetErrorMsg(enroll->dsr, s_08136344, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
-                        CDispatcher_SendError2Router(enroll->cdispatcher, s_0813634c);
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "SSDsrEnroll_EvaluateTEError(), TE error not ignored !");
+                    if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
+                        CDispatcher_SendError2Router(enroll->cdispatcher,
+                            "SSDsrEnroll_EvaluateTEError: SSDsr_SetErrorMsg() failed");
                     }
                     ret = 0;
                 }
          ret = 0;   } else {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_081362d4);
+                CDispatcher_SendError2Router(enroll->cdispatcher,
+                    "SSDsrEnroll_EvaluateTEError, Invalid TE error array !");
                 ret = 0;
             }
         } else if (error == 50 || error == 60 || error == 61 || error == 56 || error == 66 || error == 67 ||
                    error == 70 || error == 5) {
             if (enroll->f108 == 1) {
                 CDispatcher_SendError2Router(enroll->cdispatcher, msg);
-                if (SSDsr_SetErrorMsg(enroll->dsr, s_08136294, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_08136298);
+                if (SSDsr_SetErrorMsg(enroll->dsr, "DSR", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "SSDsrEnroll_EvaluateTEError(), SSDsr_SetErrorMsg() failed");
                 }
                 *abort = 0;
             } else {
                 CDispatcher_SendInfo2Router(enroll->cdispatcher, msg);
-                if (SSDsr_SetErrorMsg(enroll->dsr, s_08136294, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
-                    CDispatcher_SendError2Router(enroll->cdispatcher, s_08136298);
+                if (SSDsr_SetErrorMsg(enroll->dsr, "DSR", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
+                    CDispatcher_SendError2Router(enroll->cdispatcher,
+                        "SSDsrEnroll_EvaluateTEError(), SSDsr_SetErrorMsg() failed");
                 }
             }
         } else {
-            CDispatcher_SendError2Router(enroll->cdispatcher, s_0813630c);
-            if (SSDsr_SetErrorMsg(enroll->dsr, s_08136344, DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
-                CDispatcher_SendError2Router(enroll->cdispatcher, s_0813634c);
+            CDispatcher_SendError2Router(enroll->cdispatcher, "SSDsrEnroll_EvaluateTEError(), TE error not ignored !");
+            if (SSDsr_SetErrorMsg(enroll->dsr, "DSR ", DSR_GetErrorText(SSDsr_GetF12(enroll->dsr))) != 1) {
+                CDispatcher_SendError2Router(enroll->cdispatcher,
+                    "SSDsrEnroll_EvaluateTEError: SSDsr_SetErrorMsg() failed");
             }
             ret = 0;
         }

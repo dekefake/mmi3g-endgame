@@ -62,21 +62,18 @@ void STTS_FireText(char *text, void *callback) __asm__("FUN_080dcc70");
 void *DecoderTts_Thread(void *arg) __asm__("FUN_080db738");
 int DecoderTts_Create(struct DecoderTts **out, struct TtsCodecConfig *config) __asm__("FUN_080dbc5c");
 
-extern void *d_0817f9f0;
-extern int d_0817f9ec;
-extern char s_08164848[], s_08164a48[];
+void *stts_engine = 0;
+int stts_users = 0;
 
 int DecoderTts_Create(struct DecoderTts **out, struct TtsCodecConfig *config)
 {
     struct DecoderTts *codec = 0;
     int ret = 0;
-    char text[512];
+    char text[512] = "SampleRate";
     struct CodecRates *rates;
     int err;
     int n;
 
-    memcpy(text, s_08164848, 11);
-    memset(text + 11, 0, sizeof(text) - 11);
     if (out == 0 || config == 0) {
         ret = 1;
     } else {
@@ -110,23 +107,23 @@ int DecoderTts_Create(struct DecoderTts **out, struct TtsCodecConfig *config)
                 if (codec->buffer == 0) {
                     ret = 5;
                 } else {
-                    if (d_0817f9f0 == 0) {
-                        err = STTS_CreateEngine(codec->config->name, codec->config->type, &d_0817f9f0);
+                    if (stts_engine == 0) {
+                        err = STTS_CreateEngine(codec->config->name, codec->config->type, &stts_engine);
                         if (err != 0)
                             ret = err == 7 ? 3 : 10;
                     }
                     if (ret == 0) {
                         if (codec->config->voice != 0 && codec->config->voice[0] != 0) {
-                            switch (STTS_Open(codec->config->voice, d_0817f9f0, &codec->stts)) {
+                            switch (STTS_Open(codec->config->voice, stts_engine, &codec->stts)) {
                             case 0:
-                                d_0817f9ec++;
-                                if (STTS_SetCallback(d_0817f9f0, codec->stts, STTS_FireText, codec) != 0) {
+                                stts_users++;
+                                if (STTS_SetCallback(stts_engine, codec->stts, STTS_FireText, codec) != 0) {
                                     ret = 10;
-                                } else if (STTS_GetOptions(d_0817f9f0, codec->stts, text, sizeof(text)) != 0) {
+                                } else if (STTS_GetOptions(stts_engine, codec->stts, text, sizeof(text)) != 0) {
                                     ret = 10;
                                 } else {
-                                    n = StarRec_PAL_strlen(s_08164848);
-                                    if (StarRec_PAL_strncmp(text, s_08164848, n) == 0 && text[n] == '=') {
+                                    n = StarRec_PAL_strlen("SampleRate");
+                                    if (StarRec_PAL_strncmp(text, "SampleRate", n) == 0 && text[n] == '=') {
                                         n++;
                                         if (strtoi(text + n, StarRec_PAL_strlen(text + n),
                                                    &codec->rates->input) != 1)
@@ -156,7 +153,7 @@ int DecoderTts_Create(struct DecoderTts **out, struct TtsCodecConfig *config)
                                 || StarRec_PAL_MutexInit(&codec->textMutex) != 0
                                 || StarRec_PAL_SemaInit(&codec->done, 0) != 0
                                 || MsgQueue_Init(&codec->queue, codec->config->queueSize) != 0
-                                || StarRec_PAL_ThreadInit(&codec->thread, s_08164a48, 3) != 0
+                                || StarRec_PAL_ThreadInit(&codec->thread, "DecoderTTS_DecoderThread", 3) != 0
                                 || StarRec_PAL_ThreadCreate(codec->thread, DecoderTts_Thread, codec) != 0
                                 || StarRec_PAL_SemaWait(codec->started) != 0 || codec->threaded != 1)
                                 ret = 10;
@@ -172,14 +169,14 @@ int DecoderTts_Create(struct DecoderTts **out, struct TtsCodecConfig *config)
         if (codec != 0) {
             if (codec->text != 0)
                 internStarRec_PAL_free(codec->text);
-            if (d_0817f9f0 != 0) {
+            if (stts_engine != 0) {
                 if (codec->stts != 0) {
-                    STTS_Release(d_0817f9f0, codec->stts);
-                    d_0817f9ec--;
+                    STTS_Release(stts_engine, codec->stts);
+                    stts_users--;
                 }
-                if (d_0817f9ec == 0) {
-                    STTS_FreeEngine(d_0817f9f0);
-                    d_0817f9f0 = 0;
+                if (stts_users == 0) {
+                    STTS_FreeEngine(stts_engine);
+                    stts_engine = 0;
                 }
             }
             if (codec->mutex != 0)

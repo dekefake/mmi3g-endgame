@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_0815aab8[], s_0815aaec[], s_0815ab48[], s_0815ab80[], s_0815abcc[], s_0815ac08[], s_0815ac3c[],
-    s_0815ac78[], s_0815acac[], s_0815ace0[], s_0815ad18[];
-
 void SAIP_AmxPreModeSwitchCB(void *data, const char *modeName)
 {
     struct Saip *saip = data;
@@ -20,11 +17,12 @@ void SAIP_AmxPreModeSwitchCB(void *data, const char *modeName)
     SAIP_GetName(saip, &name);
     res = SAIP_GetModeType(saip, modeName, &mode);
     if (res != 1)
-        SAIP_SendError(saip, s_0815aab8);
+        SAIP_SendError(saip, "saip_AmxPreModeSwitchCB():SAIP_CheckMode() failed.");
     else {
         switch (mode) {
         case 0:
-            SAIP_SendInfo(saip, s_0815aaec);
+            SAIP_SendInfo(saip,
+                "saip_AmxPreModeSwitchCB(): SAIP unknown mode; closing audio devices; stop audio processing.");
             mode = 1;
             go = 1;
             break;
@@ -38,35 +36,35 @@ void SAIP_AmxPreModeSwitchCB(void *data, const char *modeName)
         if (go == 1) {
             ret = SAIP_WaitSAIPMutex(saip);
             if (ret != 1)
-                SAIP_SendError(saip, s_0815ab48);
+                SAIP_SendError(saip, "saip_AmxPreModeSwitchCB: SAIP_WaitSAIPMutex() failed.");
             else {
                 if (SaipEventLists_Send(saip->events, saip, 0, saip->state) != 1)
-                    SAIP_SendError(saip, s_0815ab80);
+                    SAIP_SendError(saip, "saip_AmxPreModeSwitchCB: SAIPEvent_SendEvent(SAIP_PRE_MODE_SWITCH) failed.");
                 if (SAIP_SendEndMsgToAMX(saip) != 1)
-                    SAIP_SendError(saip, s_0815abcc);
+                    SAIP_SendError(saip, "saip_AmxPreModeSwitchCB():SAIP_SendEndMsgToAMX() failed.");
                 ret = SAIP_DeInitMode(saip);
                 if (ret != 1)
-                    SAIP_SendError(saip, s_0815ac08);
+                    SAIP_SendError(saip, "saip_AmxPreModeSwitchCB():SAIP_DeInitMode() failed.");
                 if (mode == 1) {
                     if (SAIP_SetOperationMode(saip, 1) != 1) {
-                        SAIP_SendError(saip, s_0815ac3c);
+                        SAIP_SendError(saip, "saip_AmxPreModeSwitchCB():SAIP_SetOperationMode() failed.");
                         ret = 3;
                     }
                 } else if (res == 1) {
                     ret = SAIP_InitMode(saip, modeName);
                     if (ret != 1) {
-                        SAIP_SendError(saip, s_0815ac78);
+                        SAIP_SendError(saip, "saip_AmxPreModeSwitchCB: SAIP_InitMode() failed.");
                         if (SAIP_DeInitMode(saip) != 1)
-                            SAIP_SendError(saip, s_0815acac);
+                            SAIP_SendError(saip, "saip_AmxPreModeSwitchCB: SAIP_DeInitMode() failed.");
                     }
                 }
             }
             if (ret == 1 && mode != 1) {
                 if (SAIP_SetDebugModes(saip) != 1)
-                    SAIP_SendError(saip, s_0815ace0);
+                    SAIP_SendError(saip, "saip_AmxPreModeSwitchCB(): SAIP_SetDebugModes() failed.");
             }
             if (SAIP_SignalSAIPMutex(saip) != 1)
-                SAIP_SendError(saip, s_0815ad18);
+                SAIP_SendError(saip, "saip_AmxPreModeSwitchCB: SAIP_SignalSAIPMutex() failed.");
         }
     }
 }

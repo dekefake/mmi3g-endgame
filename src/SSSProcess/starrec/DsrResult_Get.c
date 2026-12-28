@@ -16,8 +16,6 @@ struct DsrResult {
     int inVoc;
 };
 
-extern char s_081601bc[], s_081601cc[], s_081601dc[], s_08160204[];
-
 int uint2dezstr(unsigned int value, char *dest);
 int DsrResult_Get(unsigned int handle, unsigned int index, int param, void *value) __asm__("FUN_080ae600");
 
@@ -38,9 +36,9 @@ int DsrResult_Get(unsigned int handle, unsigned int index, int param, void *valu
         return 2;
     }
     if (index >= ((struct DsrResult *)(*dsr)->f540[105])->count) {
-        message = StarRec_PAL_strcpy((*dsr)->message, s_081601bc);
+        message = StarRec_PAL_strcpy((*dsr)->message, "alternative ");
         uint2dezstr(index, message + StarRec_PAL_strlen(message));
-        StarRec_PAL_strcat(message, s_081601cc);
+        StarRec_PAL_strcat(message, " out of range");
         DsrParam_MutexSignal((*dsr)->mutex);
         return 6;
     }
@@ -71,7 +69,7 @@ int DsrResult_Get(unsigned int handle, unsigned int index, int param, void *valu
         if (index == 0) {
             *(int *)value = RESULT(handle)->inVoc;
         } else {
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081601dc);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "InVoc Score not defined for Alternative");
             ret = 5;
         }
         break;
@@ -79,7 +77,7 @@ int DsrResult_Get(unsigned int handle, unsigned int index, int param, void *valu
         *(int *)value = RESULT(handle)->f44[index];
         break;
     default:
-        StarRec_PAL_strcpy((*dsr)->message, s_08160204);
+        StarRec_PAL_strcpy((*dsr)->message, "invalid parameter");
         ret = 5;
         break;
     }

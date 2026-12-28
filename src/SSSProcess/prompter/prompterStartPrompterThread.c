@@ -9,9 +9,6 @@ int StarRecUniConv_XToUTF8(void *conv, const void *in, char **out, unsigned int 
 int prompterWcsCmp(const unsigned short *a, const unsigned short *b) __asm__("FUN_08057478");
 int prompterSetResetAMXMode(struct PromptInst *inst, int option) __asm__("FUN_08054a6c");
 
-extern char s_0812209c[], s_081220ac[], s_08122108[], s_08122158[], s_081221a0[], s_081221f0[], s_08122230[],
-    s_08122274[], s_081222bc[], s_081222f4[], s_0812233c[], s_08122380[], s_081223c8[], s_08122408[], s_0812244c[];
-
 static inline int prompterGetPromptID(struct PromptInst *inst, const unsigned short *name)
 {
     struct PromptText *entry;
@@ -59,34 +56,42 @@ int prompterStartPrompterThread(struct PromptInst *inst, const char *conceptName
     } else if (inst->cdispatcher == 0) {
         ret = 6;
     } else if (inst->userlevelMutex == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081220ac);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: prompterStartPrompterThread(), invalid parameter pPromptInstHdl->pUserlevelMutex");
         ret = 6;
     } else if (inst->queue == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08122108);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: prompterStartPrompterThread(), invalid parameter pPromptInstHdl->pQueue");
         ret = 6;
     } else if (conceptName == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08122158);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: prompterStartPrompterThread(), invalid parameter conceptName");
         ret = 6;
     } else if (params == 0 && numParams > 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081221a0);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: prompterStartPrompterThread(), invalid parameter params or numParams");
         ret = 6;
     } else if (params != 0 && numParams <= 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081221a0);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: prompterStartPrompterThread(), invalid parameter params or numParams");
         ret = 6;
     } else {
         msg = internStarRec_PAL_calloc(1, sizeof(*msg));
         if (msg == 0) {
             ret = 9;
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081221f0);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: prompterStartPrompterThread(), can not allocate memory");
         } else {
-            if (StarRecUniConv_Init(&conv, s_0812209c, 0, 0, 0) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08122230);
+            if (StarRecUniConv_Init(&conv, "ISO-10646-UCS-2", 0, 0, 0) != 0) {
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: prompterStartPrompterThread(), StarRecUniConv_Init() failed");
                 ret = 9;
             } else if (StarRecUniConv_UTF8ToX(conv, conceptName, &name, &len) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08122274);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: prompterStartPrompterThread(), StarRecUniConv_UTF8ToX() failed");
                 ret = 9;
             } else if (len == 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_081222bc);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompt: startPrompterThread(), invalid string length");
                 ret = 9;
             } else {
                 msg->promptId = prompterGetPromptID(inst, name);
@@ -98,11 +103,13 @@ int prompterStartPrompterThread(struct PromptInst *inst, const char *conceptName
             if (conv != 0) {
                 if (StarRecUniConv_Deinit(&conv) != 0) {
                     ret = 9;
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_081222f4);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: prompterStartPrompterThread(), StarRecUniConv_Deinit() failed");
                 }
             }
             if (msg->promptId < 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0812233c);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: prompterStartPrompterThread(), prompterGetPromptID() failed");
                 ret = 9;
             } else {
                 msg->id = 2;
@@ -115,20 +122,24 @@ int prompterStartPrompterThread(struct PromptInst *inst, const char *conceptName
                 msg->userlevel = inst->userlevel;
                 StarRec_PAL_MutexSignal(inst->userlevelMutex);
                 if (prompterSetResetAMXMode(inst, 1) != 1) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08122380);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: prompterStartPrompterThread(), prompterSetResetAMXMode() failed");
                     ret = 9;
                 } else {
                     rc = MsgQueue_SendMsg(inst->queue, msg, 256);
                     if (rc != 0) {
                         if (rc == 4) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_081223c8);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompt: prompterStartPrompterThread(),  message queue is full");
                             ret = 10;
                         } else {
                             ret = 9;
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_08122408);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompt: prompterStartPrompterThread(), MsgQueue_SendMsg() failed");
                         }
                         if (prompterSetResetAMXMode(inst, 0) != 1) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_0812244c);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompt: prompterStartPrompterThread(), prompterSetResetAMXMode() reset failed");
                         }
                     }
                 }

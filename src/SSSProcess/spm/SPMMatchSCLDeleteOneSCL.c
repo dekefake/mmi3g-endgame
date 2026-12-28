@@ -8,8 +8,6 @@ int SCLList_Delete(void *list, const char *name) __asm__("FUN_080842a8");
 int SPMMatch_TracerDeleteElem(struct SPMMatcher *matcher, const char *object, const char *name)
     __asm__("FUN_0807c874");
 
-extern char s_08149898[], s_0814a33c[], s_0814a350[], s_0814a38c[], s_0814a39c[], s_0814a3d4[], s_0814a414[];
-
 int SPMMatchSCLDeleteOneSCL(struct SPMMatcher *matcher, const char *name, int temporary)
 {
     char *path = 0;
@@ -18,10 +16,10 @@ int SPMMatchSCLDeleteOneSCL(struct SPMMatcher *matcher, const char *name, int te
 
     if (matcher == 0 || name == 0)
         return 6;
-    if (SPMGetPath(matcher->cdispatcher, s_0814a33c, name, &path) != 1) {
+    if (SPMGetPath(matcher->cdispatcher, "convertlist_dirname", name, &path) != 1) {
         SPMCheck_FreePath(matcher->cdispatcher, &path);
         CDispatcher_SendError2Router(matcher->cdispatcher,
-                                     s_0814a350);
+                                     "SPMMatchSCLDeleteOneSCL: SPMGetSCLPath(convert_list) failed");
         ret = 6;
     }
     if (ret == 1) {
@@ -30,10 +28,10 @@ int SPMMatchSCLDeleteOneSCL(struct SPMMatcher *matcher, const char *name, int te
             r = StarRec_PAL_remove(path);
         if (r == 0) {
             SPMCheck_FreePath(matcher->cdispatcher, &path);
-            r = SPMMatch_TracerDeleteElem(matcher, s_0814a38c, name);
+            r = SPMMatch_TracerDeleteElem(matcher, "SCL_Persistent", name);
             if (r != 0 && r != 2) {
                 CDispatcher_SendError2Router(matcher->cdispatcher,
-                                             s_0814a3d4);
+                                             "SPMMatchSCLDeleteOneSCL: TracerDeleteElem(convert_list) failed");
                 ret = 6;
             }
         } else if (r == 4) {
@@ -42,19 +40,19 @@ int SPMMatchSCLDeleteOneSCL(struct SPMMatcher *matcher, const char *name, int te
                 ret = 4;
             } else if (SCLList_Delete(matcher->lists, name) != 1) {
                 CDispatcher_SendError2Router(matcher->cdispatcher,
-                                             s_0814a39c);
+                                             "SPMMatchSCLDeleteOneSCL: SPMSCLBuffDeleteList() failed");
                 ret = 6;
             } else {
-                r = SPMMatch_TracerDeleteElem(matcher, s_08149898, name);
+                r = SPMMatch_TracerDeleteElem(matcher, "SCL_Temp", name);
                 if (r != 0 && r != 2) {
                     CDispatcher_SendError2Router(matcher->cdispatcher,
-                                                 s_0814a3d4);
+                                                 "SPMMatchSCLDeleteOneSCL: TracerDeleteElem(convert_list) failed");
                     ret = 6;
                 }
             }
         } else {
             SPMCheck_FreePath(matcher->cdispatcher, &path);
-            CDispatcher_SendError2Router(matcher->cdispatcher, s_0814a414);
+            CDispatcher_SendError2Router(matcher->cdispatcher, "SPMMatchSCLDeleteOneSCL: StarRec_PAL_remove() failed");
             ret = 6;
         }
     }

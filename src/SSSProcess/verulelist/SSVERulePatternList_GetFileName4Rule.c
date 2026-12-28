@@ -8,10 +8,6 @@ int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename,
     __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 
-extern char s_081428a0[], s_081428e4[], s_0814292c[], s_08142970[], s_081429b8[], s_081429c0[], s_08142a04[],
-    s_08142a4c[], s_08142a94[], s_08142ae4[], s_08142b20[], s_08142b68[], s_08142bc4[], s_08142c0c[], s_08142c10[],
-    s_08142c54[], s_08142c94[], s_08142ca0[], s_08142cb0[];
-
 int SSVERulePatternList_GetFileName4Rule(struct VERulePatternList *handle, int number, const char *rulename,
                                          char **fileName) __asm__("FUN_080703f0");
 
@@ -37,16 +33,20 @@ int SSVERulePatternList_GetFileName4Rule(struct VERulePatternList *handle, int n
         if (list->cdispatcher == 0) {
             ret = 1;
         } else if (rulename == 0) {
-            CDispatcher_SendError2Router(list->cdispatcher, s_081428a0);
+            CDispatcher_SendError2Router(list->cdispatcher,
+                "SSVERulePatternList_GetFileName4Rule(): invalid parameter rulename.");
             ret = 1;
         } else if (number < 0) {
-            CDispatcher_SendError2Router(list->cdispatcher, s_081428e4);
+            CDispatcher_SendError2Router(list->cdispatcher,
+                "SSVERulePatternList_GetFileName4Rule(): invalid parameter pattern_nr.");
             ret = 1;
         } else if (fileName == 0) {
-            CDispatcher_SendError2Router(list->cdispatcher, s_0814292c);
+            CDispatcher_SendError2Router(list->cdispatcher,
+                "SSVERulePatternList_GetFileName4Rule(): invalid parameter fileName.");
             ret = 1;
         } else if (*fileName != 0) {
-            CDispatcher_SendError2Router(list->cdispatcher, s_08142970);
+            CDispatcher_SendError2Router(list->cdispatcher,
+                "SSVERulePatternList_GetFileName4Rule(): invalid parameter (*fileName).");
             ret = 1;
         } else {
             struct VERulePatternList *owner;
@@ -64,16 +64,19 @@ int SSVERulePatternList_GetFileName4Rule(struct VERulePatternList *handle, int n
                     ret = 1;
                 else if (rulename == 0)
                     ret = 1;
-                else if (StarRec_PAL_strncmp(rulename, s_081429b8, 7) != 0) {
+                else if (StarRec_PAL_strncmp(rulename, "@voice:", 7) != 0) {
                     prefixed = internStarRec_PAL_malloc(StarRec_PAL_strlen(name) + 8);
                     if (prefixed == 0) {
-                        CDispatcher_SendError2Router(owner->cdispatcher, s_081429c0);
+                        CDispatcher_SendError2Router(owner->cdispatcher,
+                            "SSVERulePatternList_GetFileName4Rule(): Can not allocate memory.");
                         ret = 1;
-                    } else if (StarRec_PAL_strcpy(prefixed, s_081429b8) == 0) {
-                        CDispatcher_SendError2Router(owner->cdispatcher, s_08142a04);
+                    } else if (StarRec_PAL_strcpy(prefixed, "@voice:") == 0) {
+                        CDispatcher_SendError2Router(owner->cdispatcher,
+                            "SSVERulePatternList_GetFileName4Rule(): StarRec_PAL_strcpy() failed.");
                         ret = 1;
                     } else if (StarRec_PAL_strcat(prefixed, name) == 0) {
-                        CDispatcher_SendError2Router(list->cdispatcher, s_08142a4c);
+                        CDispatcher_SendError2Router(list->cdispatcher,
+                            "SSVERulePatternList_GetFileName4Rule(): StarRec_PAL_strcat() failed.");
                         ret = 1;
                     } else {
                         rulename = prefixed;
@@ -83,7 +86,8 @@ int SSVERulePatternList_GetFileName4Rule(struct VERulePatternList *handle, int n
             if (ret != 1) {
                 patternfile = SSVERulePatternList_GetPatternfile4VERule(list, rulename);
                 if (patternfile == 0) {
-                    CDispatcher_SendError2Router(list->cdispatcher, s_08142a94);
+                    CDispatcher_SendError2Router(list->cdispatcher,
+                        "SSVERulePatternList_GetFileName4Rule(): pPatternfileName reference not found.");
                     ret = 1;
                 } else {
                     len = StarRec_PAL_strlen(patternfile);
@@ -97,34 +101,44 @@ int SSVERulePatternList_GetFileName4Rule(struct VERulePatternList *handle, int n
                         extLen = 0;
                     baseLen = len - extLen;
                     if ((dot = itostr(number, &numStr)) != 1) {
-                        CDispatcher_SendError2Router(list->cdispatcher, s_08142ae4);
+                        CDispatcher_SendError2Router(list->cdispatcher,
+                            "SSVERulePatternList_GetFileName4Rule(): itostr() failed.");
                         ret = 1;
                     } else if (numStr == 0) {
-                        CDispatcher_SendError2Router(list->cdispatcher, s_08142b20);
+                        CDispatcher_SendError2Router(list->cdispatcher,
+                            "SSVERulePatternList_GetFileName4Rule(): invalid string pattern number.");
                         ret = 1;
                     } else if ((buf = internStarRec_PAL_malloc((baseLen += StarRec_PAL_strlen(numStr)) + 2)) == 0) {
-                        CDispatcher_SendError2Router(list->cdispatcher, s_08142b68);
+                        CDispatcher_SendError2Router(list->cdispatcher,
+                            "SSVERulePatternList_GetFileName4Rule(): Can not allocated memory for the file name "
+                            "string.");
                         ret = 1;
                     } else if (StarRec_PAL_strncpy(buf, patternfile, len - extLen) == 0) {
-                        CDispatcher_SendError2Router(list->cdispatcher, s_08142bc4);
+                        CDispatcher_SendError2Router(list->cdispatcher,
+                            "SSVERulePatternList_GetFileName4Rule(): StarRec_PAL_strncpy() failed.");
                         ret = 1;
                     } else {
                         buf[len - extLen] = 0;
-                        if (StarRec_PAL_strcat(buf, s_08142c0c) == 0 || StarRec_PAL_strcat(buf, numStr) == 0) {
-                            CDispatcher_SendError2Router(list->cdispatcher, s_08142a4c);
+                        if (StarRec_PAL_strcat(buf, "_") == 0 || StarRec_PAL_strcat(buf, numStr) == 0) {
+                            CDispatcher_SendError2Router(list->cdispatcher,
+                                "SSVERulePatternList_GetFileName4Rule(): StarRec_PAL_strcat() failed.");
                             ret = 1;
-                        } else if (StarRec_PAL_strncmp(rulename, s_081429b8, 7) != 0) {
-                            CDispatcher_SendError2Router(list->cdispatcher, s_08142c10);
+                        } else if (StarRec_PAL_strncmp(rulename, "@voice:", 7) != 0) {
+                            CDispatcher_SendError2Router(list->cdispatcher,
+                                "SSVERulePatternList_GetFileName4Rule(): rulename is not a VE rule.");
                             ret = 1;
                         } else {
                             category = rulename + 7;
                             if (category == 0) {
-                                CDispatcher_SendError2Router(list->cdispatcher, s_08142c54);
+                                CDispatcher_SendError2Router(list->cdispatcher,
+                                    "SSVERulePatternList_GetFileName4Rule(): VE category not found.");
                                 ret = 1;
-                            } else if (SS_GetCatFilePath(list->cdispatcher, s_08142c94, s_08142ca0, category, buf,
+                            } else if (SS_GetCatFilePath(list->cdispatcher, "ve_dirname", "ve_cat_dirnames", category,
+                                buf,
                                                          fileName) != 1
-                                       && SS_GetFilePath(list->cdispatcher, s_08142c94, buf, fileName) != 1) {
-                                CDispatcher_SendError2Router(list->cdispatcher, s_08142cb0);
+                                       && SS_GetFilePath(list->cdispatcher, "ve_dirname", buf, fileName) != 1) {
+                                CDispatcher_SendError2Router(list->cdispatcher,
+                                    "SSVERulePatternList_GetFileName4Rule(): Unable to get full VE filepath.");
                                 ret = 1;
                                 if (*fileName != 0)
                                     SS_FreePath(*fileName);

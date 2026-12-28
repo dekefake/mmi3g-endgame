@@ -8,10 +8,6 @@ int SPMGetResultListPath(void *cdispatcher, const char *key, const char *name, c
 void SPMCheck_FreePath(void *cdispatcher, char **path) __asm__("FUN_08078e28");
 int SPM_ResultListDeleteCB(void *data, struct GCFStruct *msg) __asm__("FUN_08074894");
 
-extern char s_08145e4c[], s_08145f90[], s_08145f9c[], s_08145fa8[], s_08146dd4[], s_08146e18[], s_08146e24[],
-    s_08146e68[], s_08146e7c[], s_08146eb0[], s_08146edc[], s_08146ee4[], s_08146f18[], s_08146f20[], s_08146f28[],
-    s_08146f5c[], s_08146f68[];
-
 static inline int TracerDeleteElem(struct SPM *spm, const char *name)
 {
     int ret = 0;
@@ -27,7 +23,7 @@ static inline int TracerDeleteElem(struct SPM *spm, const char *name)
             ret = 1;
             locked = 0;
         } else {
-            ret = Tracer_DeleteElem(spm->tracer, s_08146f5c, name);
+            ret = Tracer_DeleteElem(spm->tracer, "ResFiles", name);
         }
         valid = spm != 0;
         if (locked & valid) {
@@ -55,23 +51,25 @@ int SPM_ResultListDeleteCB(void *data, struct GCFStruct *msg)
         failed = 1;
     } else if (msg->type != 1) {
         failed = 1;
-    } else if (GCFStruct_GetString(msg, s_08145e4c, &name) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146dd4);
+    } else if (GCFStruct_GetString(msg, "result_list", &name) != 0) {
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "SPM_ResultListDeleteCB: GCFStruct_GetString(convert_list) failed");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             ret = 1;
         ret = 0;
         failed = 1;
-    } else if (GCFStruct_GetIdentifier(msg, s_08146e18, &type) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146e24);
+    } else if (GCFStruct_GetIdentifier(msg, "file_type", &type) != 0) {
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "SPM_ResultListDeleteCB: GCFStruct_GetIdentifier(file_type) failed");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             ret = 1;
         ret = 0;
         failed = 1;
-    } else if (StarRec_PAL_strcmp(type, s_08145f90) == 0) {
+    } else if (StarRec_PAL_strcmp(type, "SPM_RES_TEF") == 0) {
         fileType = 0;
-    } else if (StarRec_PAL_strcmp(type, s_08145f9c) == 0) {
+    } else if (StarRec_PAL_strcmp(type, "SPM_RES_TXT") == 0) {
         fileType = 1;
-    } else if (StarRec_PAL_strcmp(type, s_08145fa8) == 0) {
+    } else if (StarRec_PAL_strcmp(type, "SPM_RES_SML") == 0) {
         fileType = 2;
     } else {
         if (BuildAndSendSimpleResp(spm->cdispatcher, 4, msg) != 1)
@@ -80,21 +78,22 @@ int SPM_ResultListDeleteCB(void *data, struct GCFStruct *msg)
         failed = 1;
     }
     if (failed == 0 && spm != 0) {
-        if (SPMGetResultListPath(spm->cdispatcher, s_08146e68, type, name, &path) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08146e7c);
+        if (SPMGetResultListPath(spm->cdispatcher, "resultlist_dirname", type, name, &path) != 1) {
+            CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ResultListDeleteCB: SPMGetResultListPath failed");
             if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
                 ret = 1;
             ret = 0;
             failed = 1;
         } else if (dynstring_init(&text) != 0) {
             BuildAndSendSimpleResp(spm->cdispatcher, 6, msg);
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08146eb0);
+            CDispatcher_SendError2Router(spm->cdispatcher, "ERROR SPM_Init(): dynstring_init() failed.");
             return 1;
         } else {
             switch (fileType) {
             case 0:
-                if (dynstring_append(text, s_08146edc, name) != 0) {
-                    CDispatcher_SendError2Router(spm->cdispatcher, s_08146ee4);
+                if (dynstring_append(text, "TEF_%s", name) != 0) {
+                    CDispatcher_SendError2Router(spm->cdispatcher,
+                        "SPM_ResultListDeleteCB: StarRec_PAL_sprintf failed");
                     if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
                         ret = 1;
                     ret = 0;
@@ -102,8 +101,9 @@ int SPM_ResultListDeleteCB(void *data, struct GCFStruct *msg)
                 }
                 break;
             case 1:
-                if (dynstring_append(text, s_08146f18, name) != 0) {
-                    CDispatcher_SendError2Router(spm->cdispatcher, s_08146ee4);
+                if (dynstring_append(text, "TXT_%s", name) != 0) {
+                    CDispatcher_SendError2Router(spm->cdispatcher,
+                        "SPM_ResultListDeleteCB: StarRec_PAL_sprintf failed");
                     if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
                         ret = 1;
                     ret = 0;
@@ -111,8 +111,9 @@ int SPM_ResultListDeleteCB(void *data, struct GCFStruct *msg)
                 }
                 break;
             case 2:
-                if (dynstring_append(text, s_08146f20, name) != 0) {
-                    CDispatcher_SendError2Router(spm->cdispatcher, s_08146ee4);
+                if (dynstring_append(text, "SML_%s", name) != 0) {
+                    CDispatcher_SendError2Router(spm->cdispatcher,
+                        "SPM_ResultListDeleteCB: StarRec_PAL_sprintf failed");
                     if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
                         ret = 1;
                     ret = 0;
@@ -120,7 +121,7 @@ int SPM_ResultListDeleteCB(void *data, struct GCFStruct *msg)
                 }
                 break;
             default:
-                CDispatcher_SendError2Router(spm->cdispatcher, s_08146f28);
+                CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ResultListDeleteCB: invalid result file type");
                 if (BuildAndSendSimpleResp(spm->cdispatcher, 4, msg) != 1)
                     ret = 1;
                 ret = 0;
@@ -131,7 +132,7 @@ int SPM_ResultListDeleteCB(void *data, struct GCFStruct *msg)
         if (failed == 0 && text != 0) {
             r = TracerDeleteElem(spm, *text);
             if (r != 0 && r != 2) {
-                CDispatcher_SendError2Router(spm->cdispatcher, s_08146f68);
+                CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ResultListDeleteCB: TracerDeleteElem() failed");
                 if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
                     ret = 1;
                 ret = 0;

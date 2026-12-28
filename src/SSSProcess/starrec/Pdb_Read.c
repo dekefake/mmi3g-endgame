@@ -16,8 +16,6 @@ struct Pdb {
     int handle;
 };
 
-extern const char s_0815e95c[];
-
 int StarRec_PAL_memcmp(const void *a, const void *b, unsigned int size);
 int DsrF_SetData(int handle, int kind, void *data, short count) __asm__("FUN_080ad950");
 int Pdb_Read(struct Pdb *pdb, char *in, unsigned int size) __asm__("FUN_080a4c74");
@@ -41,7 +39,7 @@ int Pdb_Read(struct Pdb *pdb, char *in, unsigned int size)
     if (pdb->handle < 0)
         return 4;
     head = 8;
-    if (size < head || StarRec_PAL_memcmp(in, s_0815e95c, 7) != 0)
+    if (size < head || StarRec_PAL_memcmp(in, "PDB1.0", 7) != 0)
         return 2;
     n = in[7];
     entry = (short *)(in + head);

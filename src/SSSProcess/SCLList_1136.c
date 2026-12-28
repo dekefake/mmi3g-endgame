@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int FUN_08048e6c();
+int StarRec_PAL_AudioOut_EndOfStream();
 
 int SCLList_1136(int a0) __asm__("FUN_08092938");
 
@@ -18,7 +18,7 @@ L2:
     if ((F(a0, 12, int) == 0))
         goto L4;
     F(a0, 64, int) = 0;
-    t2 = FUN_08048e6c(t1);
+    t2 = StarRec_PAL_AudioOut_EndOfStream(t1);
     if ((t2 == 0))
         goto L5;
 L4:

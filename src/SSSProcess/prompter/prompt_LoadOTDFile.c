@@ -11,34 +11,28 @@ int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const 
 int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName,
                     const char *filePath) __asm__("FUN_08057904");
 
-extern char s_08128744[], s_08128964[], s_08129a10[], s_0812cea4[], s_0812ced4[], s_0812cf00[], s_0812cf34[],
-    s_0812cf70[], s_0812cf98[], s_0812cfcc[], s_0812d004[], s_0812d010[], s_0812d044[], s_0812d098[], s_0812d0d0[],
-    s_0812d100[], s_0812d118[], s_0812d148[], s_0812d17c[], s_0812d1ac[], s_0812d1dc[], s_0812d20c[], s_0812d240[],
-    s_0812d288[], s_0812d2e0[], s_0812d334[], s_0812d344[], s_0812d3a0[];
-
-extern char s_0811e534[];
-
 static inline const char *prompterLoadOTDFile(struct PromptInst *inst, const unsigned char *file)
 {
-    const char *status = s_08128964;
+    const char *status = "PROMPTER_OK";
     char *dir;
     unsigned int len;
     int done = 0;
 
     if (inst == 0 || inst->cdispatcher == 0) {
-        status = s_08128744;
+        status = "PROMPTER_ERROR";
     } else if (inst->f160 == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0812d044);
-        status = s_08128744;
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadOTDFile: Passed parameter pPromptInstHdl->pDynStrOTDFilepath invalid");
+        status = "PROMPTER_ERROR";
     } else if (file == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0812d098);
-        status = s_08128744;
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTDFile: Passed parameter pOTDFile invalid");
+        status = "PROMPTER_ERROR";
     } else {
         len = StarRec_PAL_strlen((const char *)file);
         if (len > 4) {
             if (prompterLoadOTD(inst, file, inst->f160->str) != 1) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0812d0d0);
-                status = s_0812d100;
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTDFile: prompterLoadOTD() failed");
+                status = "PROMPTER_ERROR_LOAD_OTD";
             } else {
                 len--;
                 while (done != 1 && file[len] != '/' && file[len] != 92) {
@@ -50,27 +44,32 @@ static inline const char *prompterLoadOTDFile(struct PromptInst *inst, const uns
                 if (len > 1) {
                     dir = internStarRec_PAL_calloc(len + 2, 1);
                     if (dir == 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812d118);
-                        status = s_08128744;
+                        CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTDFile: Can not allocate memory");
+                        status = "PROMPTER_ERROR";
                     } else if (StarRec_PAL_strncpy(dir, (const char *)file, len + 1) == 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812d148);
-                        status = s_08128744;
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterLoadOTDFile: StarRec_PAL_strncpy() failed");
+                        status = "PROMPTER_ERROR";
                     } else if (inst->subdir == 0) {
                         if (dynstring_init(&inst->subdir) != 0) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_0812d17c);
-                            status = s_08128744;
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterLoadOTDFile: dynstring_init() failed");
+                            status = "PROMPTER_ERROR";
                         } else if (dynstring_append(inst->subdir, dir) != 0) {
                             dynstring_deInit(&inst->subdir);
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_0812d1dc);
-                            status = s_08128744;
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterLoadOTDFile: dynstring_append() failed");
+                            status = "PROMPTER_ERROR";
                         }
                     } else if (dynstring_reset(inst->subdir) != 0) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812d1ac);
-                        status = s_08128744;
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterLoadOTDFile: dynstring_reset() failed");
+                        status = "PROMPTER_ERROR";
                     } else if (dynstring_append(inst->subdir, dir) != 0) {
                         dynstring_deInit(&inst->subdir);
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_0812d1dc);
-                        status = s_08128744;
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterLoadOTDFile: dynstring_append() failed");
+                        status = "PROMPTER_ERROR";
                     }
                     if (dir != 0)
                         internStarRec_PAL_free(dir);
@@ -79,8 +78,8 @@ static inline const char *prompterLoadOTDFile(struct PromptInst *inst, const uns
                 }
             }
         } else {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0812d20c);
-            status = s_08128744;
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTDFile: Invalid OTD-filename length");
+            status = "PROMPTER_ERROR";
         }
     }
     return status;
@@ -93,13 +92,16 @@ static inline int prompterSendLoadOTDFileResp(void *cdispatcher, struct GCFStruc
     if (cdispatcher == 0) {
         ret = 6;
     } else if (gcf == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812d288);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_LoadOTDFile: prompterSendLoadOTDFileResp(), invalid parameter pRespGCFStruct !");
         ret = 6;
     } else if (status == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812d2e0);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_LoadOTDFile: prompterSendLoadOTDFileResp(), invalid parameter pErrorValue !");
         ret = 6;
-    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, s_0812d334, status) != 1) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812d344);
+    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, "loadotd_error", status) != 1) {
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_LoadOTDFile: prompterSendLoadOTDFileResp(), can't create and send response message");
         ret = 9;
     }
     return ret;
@@ -116,7 +118,7 @@ int prompt_LoadOTDFile(void *arg, struct GCFStruct *gcf)
     const char *name = 0;
     int mismatch = 0;
     int ret = 0;
-    const char *status = s_08128744;
+    const char *status = "PROMPTER_ERROR";
 
     if (arg == 0) {
         ret = 1;
@@ -125,49 +127,55 @@ int prompt_LoadOTDFile(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812cea4);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompt_LoadOTDFile: Invalid parameter pGCFStrct");
             ret = 1;
         } else if (gcf->type != 1) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812ced4);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompt_LoadOTDFile: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812cf00);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompt_LoadOTDFile: Can't create response header");
             ret = 1;
         } else {
-            if (prompterGetPrompterInstance(comp, s_0811e534, &inst, &name) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812cf34);
+            if (prompterGetPrompterInstance(comp, "SDS", &inst, &name) != 1) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompt_LoadOTDFile: prompterGetPrompterInstance() failed");
             } else if (inst == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812cf70);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompt_LoadOTDFile: Invalid domain name");
             } else {
                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812cf98);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompt_LoadOTDFile: StarRec_PAL_MutexWait() failed");
                 }
                 if (inst->runningDomain == 0)
                     mismatch = 1;
-                else if (StarRec_PAL_strcmp(inst->runningDomain, s_0811e534) != 0)
+                else if (StarRec_PAL_strcmp(inst->runningDomain, "SDS") != 0)
                     mismatch = 1;
                 if (inst->running == 1 && mismatch == 0) {
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812cfcc);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompt_LoadOTDFile: StarRec_PAL_MutexSignal() failed");
                     }
-                    status = s_08129a10;
+                    status = "PROMPTER_RUNNING";
                 } else {
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812cfcc);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompt_LoadOTDFile: StarRec_PAL_MutexSignal() failed");
                     }
-                    if (GCFStruct_GetString(gcf, s_0812d004, &file) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812d010);
+                    if (GCFStruct_GetString(gcf, "otd_file", &file) != 0) {
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompt_LoadOTDFile: Can not get parameter otd_file");
                     } else {
                         status = prompterLoadOTDFile(inst, (const unsigned char *)file);
                         if (status == 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812d240);
-                            status = s_08128744;
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompt_LoadOTDFile: Invalid return value of prompterCheckOTDFileData()");
+                            status = "PROMPTER_ERROR";
                         }
                     }
                 }
             }
             if (prompterSendLoadOTDFileResp(comp->cdispatcher, resp, status) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812d3a0);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompt_LoadOTDFile: Can not send response message");
                 GCFStruct_FreeGCFStruct(resp);
                 ret = 1;
             }

@@ -31,8 +31,20 @@ struct wp_src {
     int (*size)(void *cookie, int *n, int *len);
 };
 
-extern int wav_msadpcm_coef[] __asm__("d_08224ed4");
-extern int wav_msadpcm_adapt[] __asm__("d_08224f0c");
+static int wav_msadpcm_coef[14] = {
+    256, 0,
+    512, -256,
+    0, 0,
+    192, 64,
+    240, 0,
+    460, -208,
+    392, -232,
+};
+
+static int wav_msadpcm_adapt[16] = {
+    230, 230, 230, 230, 307, 409, 512, 614,
+    768, 614, 512, 409, 307, 230, 230, 230,
+};
 
 int MmfAllocateMraPool(void **pool, int n, int count);
 

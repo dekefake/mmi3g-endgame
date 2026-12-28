@@ -5,8 +5,6 @@ void internStarRec_PAL_free(void *p);
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
 int GcfGdm_SetString(char **dst, const char *src) __asm__("FUN_0804d948");
 
-extern const char str_initData[] __asm__("s_0811bff0");
-
 int GcfGdm_GetInitPath(char **dst, void *cfg, const char *key) __asm__("FUN_0804da60");
 
 int GcfGdm_GetInitPath(char **dst, void *cfg, const char *key)
@@ -21,7 +19,7 @@ int GcfGdm_GetInitPath(char **dst, void *cfg, const char *key)
     if (dst == 0 || cfg == 0 || key == 0) {
         ret = 1;
     } else {
-        err = ConfigMgr_GetValueStringElem(cfg, str_initData, key, 0, &value, &len);
+        err = ConfigMgr_GetValueStringElem(cfg, "GCFGDM_InitData", key, 0, &value, &len);
         if (err == 0 && len != 0) {
             p = internStarRec_PAL_malloc(len + 1);
             if (p != 0) {

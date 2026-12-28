@@ -3,8 +3,6 @@
 
 int prompterWaitForMessage(struct PromptInst *inst, unsigned int *id) __asm__("FUN_080560bc");
 
-extern char s_08120da4[], s_08120de8[], s_08120e1c[];
-
 int prompterWaitForMessage(struct PromptInst *inst, unsigned int *id)
 {
     int ret = 1;
@@ -13,15 +11,16 @@ int prompterWaitForMessage(struct PromptInst *inst, unsigned int *id)
     if (inst == 0 || inst->cdispatcher == 0) {
         ret = 6;
     } else if (inst->queue == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08120da4);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterWaitForMessage: Invalid parameter pPromptInstHdl->pQueue");
         ret = 6;
     } else if (id == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08120de8);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterWaitForMessage: Invalid parameter pMsgID");
         ret = 6;
     } else {
         if (MsgQueue_ReceiveMsg(inst->queue, &msg) != 0) {
             ret = 9;
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08120e1c);
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterWaitForMessage: Invalid parameter message");
         }
         *id = msg->id;
         internStarRec_PAL_free(msg);

@@ -8,8 +8,6 @@ int DsrPhase_GetF4(struct SrecPhase *phase) __asm__("FUN_0810b4cc");
 void Srec_ScaleToInt(const void *in, int *out, int count, struct SrecScale scale) __asm__("FUN_080c13a0");
 int Srec_SetStage(struct Srec *srec, int stage, unsigned short size, unsigned char *data) __asm__("FUN_080c0790");
 
-extern char s_08161744[], s_08161758[], s_08161770[];
-
 int Srec_SetStage(struct Srec *srec, int stage, unsigned short size, unsigned char *data)
 {
     int count;
@@ -19,7 +17,7 @@ int Srec_SetStage(struct Srec *srec, int stage, unsigned short size, unsigned ch
     struct SrecScale scale;
 
     if (*data++ != (unsigned char)stage) {
-        StarRec_PAL_strcpy(srec->message, s_08161744);
+        StarRec_PAL_strcpy(srec->message, "incorrect data type");
         return -64;
     }
     srec->search->current->state = *data++;
@@ -52,7 +50,7 @@ int Srec_SetStage(struct Srec *srec, int stage, unsigned short size, unsigned ch
         break;
     }
     if (size != expected || *data != count) {
-        StarRec_PAL_strcpy(srec->message, s_08161758);
+        StarRec_PAL_strcpy(srec->message, "incorrect data length");
         return -65;
     }
     data++;
@@ -66,7 +64,7 @@ int Srec_SetStage(struct Srec *srec, int stage, unsigned short size, unsigned ch
             scale.factor = 1024;
             Srec_ScaleToInt(data, srec->search->current->values, count, scale);
         } else {
-            StarRec_PAL_strcpy(srec->message, s_08161770);
+            StarRec_PAL_strcpy(srec->message, "incorrect data scaling");
             return -66;
         }
         break;
@@ -78,7 +76,7 @@ int Srec_SetStage(struct Srec *srec, int stage, unsigned short size, unsigned ch
             scale.factor = 256;
             Srec_ScaleToInt(data, srec->f224, count, scale);
         } else {
-            StarRec_PAL_strcpy(srec->message, s_08161770);
+            StarRec_PAL_strcpy(srec->message, "incorrect data scaling");
             return -66;
         }
         break;
@@ -90,7 +88,7 @@ int Srec_SetStage(struct Srec *srec, int stage, unsigned short size, unsigned ch
             scale.factor = 256;
             Srec_ScaleToInt(data, srec->f232, count, scale);
         } else {
-            StarRec_PAL_strcpy(srec->message, s_08161770);
+            StarRec_PAL_strcpy(srec->message, "incorrect data scaling");
             return -66;
         }
         break;
@@ -102,7 +100,7 @@ int Srec_SetStage(struct Srec *srec, int stage, unsigned short size, unsigned ch
             scale.factor = 512;
             Srec_ScaleToInt(data, srec->f240, count, scale);
         } else {
-            StarRec_PAL_strcpy(srec->message, s_08161770);
+            StarRec_PAL_strcpy(srec->message, "incorrect data scaling");
             return -66;
         }
         break;
@@ -121,7 +119,7 @@ int Srec_SetStage(struct Srec *srec, int stage, unsigned short size, unsigned ch
             Srec_ScaleToInt(data, srec->voices->candidates.bestScores, count, scale);
             Srec_ScaleToInt(data, srec->voices->candidates.scores, count, scale);
         } else {
-            StarRec_PAL_strcpy(srec->message, s_08161770);
+            StarRec_PAL_strcpy(srec->message, "incorrect data scaling");
             return -66;
         }
         break;
@@ -139,7 +137,7 @@ int Srec_SetStage(struct Srec *srec, int stage, unsigned short size, unsigned ch
             Srec_ScaleToInt(data, srec->voices->candidates.scores, count, scale);
             data += count * 4;
         } else {
-            StarRec_PAL_strcpy(srec->message, s_08161770);
+            StarRec_PAL_strcpy(srec->message, "incorrect data scaling");
             return -66;
         }
         StarRec_PAL_memcpy(srec->voices->candidates.bestIds, data, count * 2);

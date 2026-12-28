@@ -7,11 +7,6 @@ struct GCFMessage;
 struct StarRecIoFile;
 struct StarRecTEF;
 
-extern char d_08149900[], s_081498dc[], s_081498e4[], s_081498f0[], s_08149904[], s_08149908[], s_08149544[],
-    s_081499a0[], s_081499c8[], s_081499d4[], s_081499e8[], s_081499f8[], s_08149a00[], s_08149a14[], s_08149a40[],
-    s_08149a4c[], s_08149a54[], s_08149a64[], s_08149a6c[], s_08149a78[], s_08149a80[], s_08149a88[], s_08149ab8[],
-    s_08149ac0[], s_08149af0[], s_08149b20[], s_08149b60[];
-
 int CDispatcher_SendError2Router(void *cdispatcher, const char *msg);
 int StarRec_IoFileCRCInit(struct StarRecIoFile **file, const char *name, int mode, int flags);
 int StarRec_IoFileClose(struct StarRecIoFile **file);
@@ -129,25 +124,25 @@ static inline int storeText(struct SPMMatcher *matcher, const char *file, const 
         } else if (encoding == 0) {
             if (SPMResult_GetList(matcher->result, &list) != 1) {
                 ret = 6;
-            } else if (StarRec_PAL_strcmp(list, s_081498e4) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "ISO_8859-1") == 0) {
                 encoding = 1;
-            } else if (StarRec_PAL_strcmp(list, s_08149a40) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "ISO-8859-1") == 0) {
                 encoding = 1;
-            } else if (StarRec_PAL_strcmp(list, s_08149a4c) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "latin1") == 0) {
                 encoding = 1;
-            } else if (StarRec_PAL_strcmp(list, s_08149a54) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "ISO_8859-1:1987") == 0) {
                 encoding = 1;
-            } else if (StarRec_PAL_strcmp(list, s_081498dc) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "UTF-8") == 0) {
                 encoding = 3;
-            } else if (StarRec_PAL_strcmp(list, s_08149a64) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "UTF8") == 0) {
                 encoding = 3;
-            } else if (StarRec_PAL_strcmp(list, s_081498f0) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "ISO-10646-UCS-2") == 0) {
                 encoding = 2;
-            } else if (StarRec_PAL_strcmp(list, s_08149a6c) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "csUnicode") == 0) {
                 encoding = 2;
-            } else if (StarRec_PAL_strcmp(list, s_08149a78) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "UCS-2") == 0) {
                 encoding = 2;
-            } else if (StarRec_PAL_strcmp(list, s_08149a80) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "UCS2") == 0) {
                 encoding = 2;
             } else {
                 ret = 6;
@@ -162,7 +157,7 @@ static inline int storeText(struct SPMMatcher *matcher, const char *file, const 
                         ret = 6;
                     }
                     if (ret == 1) {
-                        if (StarRecUniConv_Init(&matcher->uniConv, s_081498e4, 0, 0, 0) != 0)
+                        if (StarRecUniConv_Init(&matcher->uniConv, "ISO_8859-1", 0, 0, 0) != 0)
                             ret = 6;
                         else
                             matcher->f60 = 1;
@@ -176,7 +171,7 @@ static inline int storeText(struct SPMMatcher *matcher, const char *file, const 
                         matcher->f60 = 0;
                     }
                     if (ret == 1) {
-                        if (StarRecUniConv_Init(&matcher->uniConv, s_081498f0, 0, 0, 0) != 0)
+                        if (StarRecUniConv_Init(&matcher->uniConv, "ISO-10646-UCS-2", 0, 0, 0) != 0)
                             ret = 6;
                         else
                             matcher->f60 = 2;
@@ -227,7 +222,7 @@ static inline int storeText(struct SPMMatcher *matcher, const char *file, const 
             i = 0;
             while (i < n && ret == 1 && strings != 0) {
                 str = strings[i];
-                if (StarRec_PAL_strcmp(str, d_08149900) != 0) {
+                if (StarRec_PAL_strcmp(str, "") != 0) {
                     if (SPMMatch_ConvertString(matcher, str, encoding, &line) != 1)
                         ret = 6;
                     else if (encoding == 2) {
@@ -285,25 +280,25 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
         } else if (encoding == 0) {
             if (SPMResult_GetList(matcher->result, &list) != 1) {
                 ret = 6;
-            } else if (StarRec_PAL_strcmp(list, s_081498e4) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "ISO_8859-1") == 0) {
                 encoding = 1;
-            } else if (StarRec_PAL_strcmp(list, s_08149a40) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "ISO-8859-1") == 0) {
                 encoding = 1;
-            } else if (StarRec_PAL_strcmp(list, s_08149a4c) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "latin1") == 0) {
                 encoding = 1;
-            } else if (StarRec_PAL_strcmp(list, s_08149a54) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "ISO_8859-1:1987") == 0) {
                 encoding = 1;
-            } else if (StarRec_PAL_strcmp(list, s_081498dc) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "UTF-8") == 0) {
                 encoding = 3;
-            } else if (StarRec_PAL_strcmp(list, s_08149a64) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "UTF8") == 0) {
                 encoding = 3;
-            } else if (StarRec_PAL_strcmp(list, s_081498f0) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "ISO-10646-UCS-2") == 0) {
                 encoding = 2;
-            } else if (StarRec_PAL_strcmp(list, s_08149a6c) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "csUnicode") == 0) {
                 encoding = 2;
-            } else if (StarRec_PAL_strcmp(list, s_08149a78) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "UCS-2") == 0) {
                 encoding = 2;
-            } else if (StarRec_PAL_strcmp(list, s_08149a80) == 0) {
+            } else if (StarRec_PAL_strcmp(list, "UCS2") == 0) {
                 encoding = 2;
             } else {
                 ret = 6;
@@ -318,7 +313,7 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
                         matcher->f60 = 0;
                     }
                     if (ret == 1) {
-                        if (StarRecUniConv_Init(&matcher->uniConv, s_081498e4, 0, 0, 0) != 0)
+                        if (StarRecUniConv_Init(&matcher->uniConv, "ISO_8859-1", 0, 0, 0) != 0)
                             ret = 6;
                         else
                             matcher->f60 = 1;
@@ -332,7 +327,7 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
                         matcher->f60 = 0;
                     }
                     if (ret == 1) {
-                        if (StarRecUniConv_Init(&matcher->uniConv, s_081498f0, 0, 0, 0) != 0)
+                        if (StarRecUniConv_Init(&matcher->uniConv, "ISO-10646-UCS-2", 0, 0, 0) != 0)
                             ret = 6;
                         else
                             matcher->f60 = 2;
@@ -353,9 +348,9 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
         if (ret == 1) {
             if (SPMResult_GetEntry(matcher->result, column, &str, &marked) != 1)
                 ret = 6;
-            else if (StarRec_PAL_strcmp(str, s_08149904) == 0)
+            else if (StarRec_PAL_strcmp(str, "Pho") == 0)
                 joined = 1;
-            else if (StarRec_PAL_strcmp(str, s_08149908) == 0)
+            else if (StarRec_PAL_strcmp(str, "Pseudo") == 0)
                 joined = 1;
         }
         if (ret == 1) {
@@ -413,7 +408,7 @@ static inline int storeMultiText(struct SPMMatcher *matcher, const char *file, c
             i = 0;
             while (i < n && ret == 1 && strings != 0) {
                 str = strings[i];
-                if (StarRec_PAL_strcmp(str, d_08149900) != 0) {
+                if (StarRec_PAL_strcmp(str, "") != 0) {
                     if (SPMMatch_ConvertString(matcher, str, encoding, &line) != 1)
                         ret = 6;
                     else if (encoding == 2) {
@@ -483,20 +478,20 @@ static inline int storeTef(struct SPMMatcher *matcher, const char *file, const c
         ret = 6;
     else if (SPMResult_GetHeader(matcher->result, &list, &language, &region, &separator) != 1)
         ret = 6;
-    else if (SPMResult_FindEntry(matcher->result, s_08149ab8, &ortho, &type) != 1)
+    else if (SPMResult_FindEntry(matcher->result, "Ortho", &ortho, &type) != 1)
         ret = 6;
-    else if (SPMResult_FindEntry(matcher->result, s_08149904, &pho, &type) != 1)
+    else if (SPMResult_FindEntry(matcher->result, "Pho", &pho, &type) != 1)
         noPho = 1;
     if (ret == 1) {
         switch (encoding) {
         case 3:
-            charset = s_081498dc;
+            charset = "UTF-8";
             break;
         case 1:
-            charset = s_081498e4;
+            charset = "ISO_8859-1";
             break;
         case 2:
-            charset = s_081498f0;
+            charset = "ISO-10646-UCS-2";
             break;
         case 0:
             charset = list;
@@ -508,7 +503,7 @@ static inline int storeTef(struct SPMMatcher *matcher, const char *file, const c
     }
     if (ret == 1) {
         if (region == 0) {
-            if (StarRecTEF_SetHeaderInformation(tef, charset, language, d_08149900, 10, separator) != 0)
+            if (StarRecTEF_SetHeaderInformation(tef, charset, language, "", 10, separator) != 0)
                 ret = 6;
         } else {
             if (StarRecTEF_SetHeaderInformation(tef, charset, language, region, 10, separator) != 0)
@@ -536,7 +531,7 @@ static inline int storeTef(struct SPMMatcher *matcher, const char *file, const c
                     ret = 6;
                 if (ret == 1) {
                     if (noPho == 1) {
-                        if (StarRecTEF_SetTEFData2(tef, i, orthoStr, d_08149900) != 0)
+                        if (StarRecTEF_SetTEFData2(tef, i, orthoStr, "") != 0)
                             ret = 6;
                         else
                             i++;
@@ -585,7 +580,7 @@ static inline int storeMultiTef(struct SPMMatcher *matcher, const char *file, co
     int noPho = 0;
     long noPseudo = 0;
     int marked = 0;
-    const char *empty = d_08149900;
+    const char *empty = "";
     unsigned line = 0;
     struct StarRecTEF *tef = 0;
     int type;
@@ -601,22 +596,22 @@ static inline int storeMultiTef(struct SPMMatcher *matcher, const char *file, co
         ret = 6;
     else if (SPMResult_GetHeader(matcher->result, &list, &language, &region, &separator) != 1)
         ret = 6;
-    else if (SPMResult_FindEntry(matcher->result, s_08149544, &dbid, &type) != 1)
+    else if (SPMResult_FindEntry(matcher->result, "DBID", &dbid, &type) != 1)
         ret = 6;
-    else if (SPMResult_FindEntry(matcher->result, s_08149904, &pho, &type) != 1)
+    else if (SPMResult_FindEntry(matcher->result, "Pho", &pho, &type) != 1)
         noPho = 1;
     if (ret == 1) {
-        if (SPMResult_FindEntry(matcher->result, s_08149908, &pseudo, &type) != 1)
+        if (SPMResult_FindEntry(matcher->result, "Pseudo", &pseudo, &type) != 1)
             noPseudo = 1;
         switch (encoding) {
         case 3:
-            charset = s_081498dc;
+            charset = "UTF-8";
             break;
         case 1:
-            charset = s_081498e4;
+            charset = "ISO_8859-1";
             break;
         case 2:
-            charset = s_081498f0;
+            charset = "ISO-10646-UCS-2";
             break;
         case 0:
             charset = list;
@@ -628,7 +623,7 @@ static inline int storeMultiTef(struct SPMMatcher *matcher, const char *file, co
     }
     if (ret == 1) {
         if (region == 0) {
-            if (StarRecTEF_SetHeaderInformation33(tef, charset, language, d_08149900, 10, 13, separator) != 0)
+            if (StarRecTEF_SetHeaderInformation33(tef, charset, language, "", 10, 13, separator) != 0)
                 ret = 6;
         } else {
             if (StarRecTEF_SetHeaderInformation33(tef, charset, language, region, 10, 13, separator) != 0)
@@ -741,24 +736,24 @@ int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFM
         err = 6;
         ok = 0;
     } else if (ready == 0) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_081499a0);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherGetResult(): empty result buffer");
         err = 6;
         ok = 0;
     } else if (matcher->handle == 0) {
         return 0;
-    } else if (SPMMsgGetStringParam(s_081499c8, msg, &file) != 1) {
+    } else if (SPMMsgGetStringParam("result_list", msg, &file) != 1) {
         err = 6;
         ok = 0;
-    } else if (SPMMsgGetStringParam(s_081499d4, msg, &name) != 1) {
+    } else if (SPMMsgGetStringParam("result_list_name", msg, &name) != 1) {
         err = 6;
         ok = 0;
-    } else if (SPMMsgGetStringParam(s_081499e8, msg, &columnName) != 1) {
+    } else if (SPMMsgGetStringParam("result_column", msg, &columnName) != 1) {
         err = 6;
         ok = 0;
-    } else if (SPMMsgGetIntParam(s_081499f8, msg, (int *)&nRes) != 1) {
+    } else if (SPMMsgGetIntParam("nRes", msg, (int *)&nRes) != 1) {
         err = 6;
         ok = 0;
-    } else if (SPMMsgGetIntParam(s_08149a00, msg, &listType) != 1) {
+    } else if (SPMMsgGetIntParam("result_list_type", msg, &listType) != 1) {
         err = 6;
         ok = 0;
     } else if (SPMResult_GetCount(matcher->result, &count) != 1) {
@@ -818,18 +813,18 @@ int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFM
             }
         }
     }
-    if (ok == 1 && matcher != 0 && StarRec_PAL_strcmp(d_08149900, name) != 0) {
+    if (ok == 1 && matcher != 0 && StarRec_PAL_strcmp("", name) != 0) {
         encoding = SPMCheck_GetF52(matcher);
         switch (listType) {
         case 1:
             if (SPMResult_FindEntry(matcher->result, columnName, &column, &type) != 1) {
                 err = 6;
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08149a14);
+                CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherGetResult(): invalid result column");
                 ok = 0;
             } else {
                 err = storeTxtResults(matcher, file, name, column, items, encoding);
                 if (err != 1) {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_08149a88);
+                    CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherGetResult(): StoreTxtResults() failed.");
                     ok = 0;
                 }
             }
@@ -837,14 +832,14 @@ int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFM
         case 0:
             err = storeTefResults(matcher, file, name, items, encoding);
             if (err != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08149ac0);
+                CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherGetResult(): StoreTefResults() failed");
                 ok = 0;
             }
             break;
         case 2:
             err = SPMMatch_WriteSML(matcher, file, name, items, encoding);
             if (err != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08149af0);
+                CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherGetResult(): StoreSMLResults() failed");
                 ok = 0;
             }
             break;
@@ -858,21 +853,23 @@ int MatcherGetResult(struct SPMMatcher *matcher, struct SPMMsg *msg, struct GCFM
         if (limit != 0) {
             if (SPMResult_FindEntry(matcher->result, columnName, &column, &type) != 1) {
                 err = 6;
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08149a14);
+                CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherGetResult(): invalid result column");
                 ok = 0;
             }
         }
         if (ok == 1) {
             if (SPMMatch_AddResults(matcher, items, limit, column, count, resp) != 1) {
                 err = 6;
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08149b20);
+                CDispatcher_SendError2Router(matcher->cdispatcher,
+                    "MatcherGetResult(): SPMMatchSetMatchResRespGCFStruct() failed.");
                 ok = 0;
             }
         }
     }
     if (ok != 1 && matcher != 0) {
         if (SPMAddErrorResult(resp, err) != 1) {
-            CDispatcher_SendError2Router(matcher->cdispatcher, s_08149b60);
+            CDispatcher_SendError2Router(matcher->cdispatcher,
+                "MatcherGetResult(): SPMMatchSetMatchResRespGCFStruct(error) failed.");
             ok = 0;
         } else {
             ok = 1;

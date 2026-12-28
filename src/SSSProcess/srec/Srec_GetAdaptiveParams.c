@@ -14,8 +14,6 @@ int Srec_GetSaveSize(struct Srec *srec) __asm__("FUN_080b56a4");
 struct SrecHeader Srec_MakeHeader(const unsigned char *data, int size) __asm__("FUN_080b5564");
 int Srec_GetAdaptiveParams(struct Srec *srec, unsigned char *data) __asm__("FUN_080b5a38");
 
-extern char s_08161120[], s_081611ec[], s_081614d0[], s_081614e4[], s_081614f8[], s_081614fc[];
-
 int Srec_GetAdaptiveParams(struct Srec *srec, unsigned char *data)
 {
     struct SrecAdaptive *out = (struct SrecAdaptive *)data;
@@ -47,20 +45,20 @@ int Srec_GetAdaptiveParams(struct Srec *srec, unsigned char *data)
     out->f68 = srec->f692;
     out->f80 = DsrPhase_GetF24(srec->phase2);
     out->count = count;
-    error = ident_get(srec->ident, s_08161120, &out->add, &length);
+    error = ident_get(srec->ident, "ADD", &out->add, &length);
     if (error) {
-        StarRec_PAL_strcpy(srec->message, s_081614d0);
+        StarRec_PAL_strcpy(srec->message, "cannot find ADD-Id");
         return 21;
     }
-    error = ident_get(srec->ident, s_081611ec, &out->inv, &length);
+    error = ident_get(srec->ident, "INV", &out->inv, &length);
     if (error) {
-        StarRec_PAL_strcpy(srec->message, s_081614e4);
+        StarRec_PAL_strcpy(srec->message, "cannot find INV-Id");
         return 21;
     }
     if (Srec_IsTrainingReady(srec) == 1) {
-        error = ident_get(srec->ident, s_081614f8, &out->ptv, &length);
+        error = ident_get(srec->ident, "PTV", &out->ptv, &length);
         if (error) {
-            StarRec_PAL_strcpy(srec->message, s_081614fc);
+            StarRec_PAL_strcpy(srec->message, "cannot find PTV-Id");
             return 21;
         }
     } else {

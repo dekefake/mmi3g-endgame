@@ -9,7 +9,7 @@
         call; \
         if ((chart)->error != 0) \
             return result; \
-    } while (chartRetry)
+    } while (chartRule_once)
 
 struct Word {
     int from;
@@ -44,7 +44,7 @@ struct ParseResult {
     short complete;
 };
 
-extern int chartRetry __asm__("d_0817fe64");
+extern int chartRule_once;
 
 void *internStarRec_PAL_realloc(void *p, int size);
 void Chart_StartPhase(struct Chart *chart) __asm__("FUN_0810f76c");

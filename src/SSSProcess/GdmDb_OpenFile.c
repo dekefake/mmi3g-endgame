@@ -18,8 +18,6 @@ int GdmDb_ReadHeader(struct GdmDb *db, void *bs) __asm__("FUN_080e4fc4");
 int GdmDb_ReadTables(struct GdmDb *db, void *bs) __asm__("FUN_080e5d58");
 int GdmDb_Free(struct GdmDb **pdb) __asm__("FUN_08052d1c");
 
-extern const char str_pMpStructurePool[] __asm__("s_0811c40c");
-
 int GdmDb_OpenFile(struct GdmDb **out, const char *path) __asm__("FUN_08052f5c");
 
 int GdmDb_OpenFile(struct GdmDb **out, const char *path)
@@ -36,7 +34,7 @@ int GdmDb_OpenFile(struct GdmDb **out, const char *path)
         if (db == 0) {
             ret = 1;
         } else {
-            if ((db->mem = mempool_newpool(32, 1000, 1, str_pMpStructurePool)) == 0
+            if ((db->mem = mempool_newpool(32, 1000, 1, "pMpStructurePool")) == 0
                 || (db->strings = stringpool_new()) == 0) {
                 ret = 1;
             } else {

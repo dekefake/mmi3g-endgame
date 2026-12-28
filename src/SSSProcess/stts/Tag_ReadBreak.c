@@ -3,8 +3,6 @@
 
 int Tag_ReadBreak(char *strength, char *time, const char **pos) __asm__("FUN_080e0efc");
 
-extern char s_08165254[], s_08165208[], s_08165210[], s_0816525c[];
-
 int Tag_ReadBreak(char *strength, char *time, const char **pos)
 {
     int ret = 0;
@@ -15,7 +13,7 @@ int Tag_ReadBreak(char *strength, char *time, const char **pos)
     int id = 0;
     int haveTime = 0;
 
-    if (strength == 0 || time == 0 || Tag_Match(s_08165254, &p) != 0) {
+    if (strength == 0 || time == 0 || Tag_Match("break", &p) != 0) {
         ret = 1;
     } else {
         *strength = 0;
@@ -28,7 +26,7 @@ int Tag_ReadBreak(char *strength, char *time, const char **pos)
             } else {
                 switch (id) {
                 case 2:
-                    if (count > 1 || Tag_ReadAttribute(s_08165210, strength, &p) != 0)
+                    if (count > 1 || Tag_ReadAttribute("strength", strength, &p) != 0)
                         ret = 1;
                     else if (Tag_IsEmptyClose(p) == 0) {
                         if (haveTime == 1)
@@ -40,7 +38,7 @@ int Tag_ReadBreak(char *strength, char *time, const char **pos)
                     }
                     break;
                 case 1:
-                    if (count > 1 || Tag_ReadAttribute(s_08165208, time, &p) != 0) {
+                    if (count > 1 || Tag_ReadAttribute("time", time, &p) != 0) {
                         ret = 1;
                     } else if (Tag_IsEmptyClose(p) == 0) {
                         done = 1;
@@ -56,7 +54,7 @@ int Tag_ReadBreak(char *strength, char *time, const char **pos)
             }
         } while ((done ^ 1) & (ret ^ 1));
         if (done & (ret ^ 1)) {
-            if (Tag_SkipSpace(&p) != 0 || Tag_Match(s_0816525c, &p) != 0)
+            if (Tag_SkipSpace(&p) != 0 || Tag_Match("/>", &p) != 0)
                 ret = 1;
             else
                 *pos = p;

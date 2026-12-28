@@ -33,7 +33,7 @@ struct StarRecSpanSet {
     struct SearchArc *arcs;
 };
 
-extern int d_0817fe14;
+extern int searchNet_once;
 
 void StarRecNet_FreeNames(void **names) __asm__("FUN_081026a8");
 void Phones_AddLength(struct StarRecTree *tree, struct StarRecSpanSet *spans, int *nodes, int *arcs)
@@ -108,7 +108,7 @@ int StarRecNet_Build(void *models, struct StarRecNet *net, struct StarRecSpanSet
         node->begin = header[0];
         end = header[1];
         node->end = end;
-    } while (d_0817fe14 != 0);
+    } while (searchNet_once != 0);
     search->count = 1;
     n = tree->root;
     narcs = 0;

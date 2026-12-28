@@ -1,32 +1,31 @@
 08077220 src/mme-becker/main.c -gcc=2.95 -qnx -O1 -fno-function-cse -fno-delayed-branch
 08077240 src/mme-becker/fildes_streamer_init.c -gcc=2.95 -qnx -O1 -fno-function-cse -fno-delayed-branch
 08077280 src/mme-becker/fildes_open.c .rodata=081dbfdc -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin
-08077500 src/mme-becker/fildes_streamer.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
+08077500 src/mme-becker/fildes_streamer.c .rodata=081dc028 .data=08224b7c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 080777c0 src/mme-becker/stream_reader_init.c -gcc=2.95 -qnx -O1 -fno-function-cse -fno-delayed-branch
 08077800 src/mme-becker/reader_ops.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 08077880 src/mme-becker/reader_ops2.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 080779e0 src/mme-becker/reader_seek.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
-08077ae0 src/mme-becker/stream_reader.c .rodata=081dc078 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
+08077ae0 src/mme-becker/stream_reader.c .rodata=081dc078 .data=08224bd4 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 08077ee0 src/mme-becker/stream_reader_pad.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 08077fa0 src/mme-becker/stream_reader_next_buffer.c .rodata=081dc0d0 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 080789e0 src/mme-becker/stream_reader_connect.c .rodata=081dc284 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 08078ac0 src/mme-becker/stream_reader_ops.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
-08078c40 src/mme-becker/stream_reader_state.c .rodata=081dc29c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
+08078c40 src/mme-becker/stream_reader_state.c .rodata=081dc29c .data=08224bd8 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 080790a0 src/mme-becker/wav_parser_init.c -gcc=2.95 -qnx -O1 -fno-function-cse -fno-delayed-branch
-080790e0 src/mme-becker/wav_parser_create.c .rodata=081dc438 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
-080792c0 src/mme-becker/wav_parser.c .rodata=081dc45c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
-08079a80 src/mme-becker/wav_pad.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
-08079e00 src/mme-becker/wav_codec.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
+080790e0 src/mme-becker/wav_parser.c .rodata=081dc388 .data=08224cc4 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
+08079a80 src/mme-becker/wav_pad.c .data=08224cf0 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
+08079e00 src/mme-becker/wav_codec.c .data=08224d10 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 08079f00 src/mme-becker/wav_ima_block.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin
-0807a0a0 src/mme-becker/wav_adpcm.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
+0807a0a0 src/mme-becker/wav_adpcm.c .data=08224ed4 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0807a3e0 src/mme-becker/wav_parser_process.c .rodata=081dc4c8 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0807a9a0 src/mme-becker/wav_parser_get_state.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0807a9c0 src/mme-becker/wav_set_position.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0807aa40 src/mme-becker/wav_time.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0807aca0 src/mme-becker/wav_stream.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
-0807b5a0 src/mme-becker/wav_iface.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
+0807b5a0 src/mme-becker/wav_iface.c .rodata=081dc534 .data=08224f4c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0807b760 src/mme-becker/gsm_decompress.c -gcc=2.95 -qnx -O2 -fno-delayed-branch -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
-0807b8e0 src/libgsm/gsm_create.c -gcc=2.95 -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
+0807b8e0 src/libgsm/gsm_create.c .rodata=081dc658 -gcc=2.95 -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
 0807b980 .cache/libgsm-1.0.10/src/gsm_decode.c -gcc=2.95 -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
 0807c900 .cache/libgsm-1.0.10/src/gsm_destroy.c -gcc=2.95 -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
 0807c920 .cache/libgsm-1.0.10/src/gsm_option.c -gcc=2.95 -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
@@ -121,34 +120,35 @@
 08109be0 src/mme-becker/mp4v2/atom_video.cpp .rodata=081f6048 .data=08227b28 .gnu.linkonce.d._vt.12MP4VideoAtom=08227b38 -gcc=2.95 -qnx -fno-delayed-branch -fno-exceptions -fcheck-new -fhonor-std -fno-builtin -filepath=/home/builder/cruisecontrol-bin/projects/mediaware_12.7/svn/lib/mmedia/filters/parsers/mp4_parser -linkonce=_._12MP4VideoAtom,__tf12MP4VideoAtom,_vt.12MP4VideoAtom
 0810a020 src/mme-becker/mp4v2/atom_vmhd.cpp .rodata=081f61a4 .gnu.linkonce.d._vt.11MP4VmhdAtom=08227b88 -gcc=2.95 -qnx -fno-delayed-branch -fno-exceptions -fcheck-new -fhonor-std -fno-builtin -filepath=/home/builder/cruisecontrol-bin/projects/mediaware_12.7/svn/lib/mmedia/filters/parsers/mp4_parser -linkonce=_._11MP4VmhdAtom,__tf11MP4VmhdAtom,_vt.11MP4VmhdAtom
 0810a1a0 src/mme-becker/mpega_parser_init.c -gcc=2.95 -qnx -O1 -fno-function-cse -fno-delayed-branch
+v_08227bd8 src/mme-becker/mpega_tables.c .rodata=081f62b8 .data=08227bd8 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch -nopad
 0810a1e0 src/mme-becker/mpega_parser_util.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810a320 src/mme-becker/mpega_frame_bitrate.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810a400 src/mme-becker/mpega_frame_bytes.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810a540 src/mme-becker/mpega_xing_parse.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0810a6e0 src/mme-becker/mpega_destroy.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
-0810a7c0 src/mme-becker/mpega_create.c .rodata=081f6b5c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0810a7c0 src/mme-becker/mpega_create.c .rodata=081f6b5c .data=08227e28 -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0810a980 src/mme-becker/mpega_scansize.c .rodata=081f6b8c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
-0810aa00 src/mme-becker/mpega_probe.c .rodata=081f6be4 -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0810aa00 src/mme-becker/mpega_probe.c .rodata=081f6be4 .data=08227e2c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0810acc0 src/mme-becker/mpega_scan_frames.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810b120 src/mme-becker/mpega_count_frames.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810b1a0 src/mme-becker/mpega_sync_frame_size.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810b280 src/mme-becker/mpega_find_header.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810b4e0 src/mme-becker/mpega_memdup.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810b540 src/mme-becker/mpega_tags_free.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
-0810b5e0 src/mme-becker/mpega_genre.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
-0810b9e0 src/mme-becker/mpega_parse_id3v2.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin
-0810c520 src/mme-becker/mpega_parse_id3v22.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin
+0810b5e0 src/mme-becker/mpega_genre.c .rodata=081f6c08 .data=08227e38 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
+0810b9e0 src/mme-becker/mpega_parse_id3v2.c .rodata=081f6d68 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin
+0810c520 src/mme-becker/mpega_parse_id3v22.c .rodata=081f6d9c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin
 0810cd20 src/mme-becker/mpega_parse_id3v1.c .rodata=081f6da8 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810d2a0 src/mme-becker/mpega_parse_frames.c .rodata=081f6dac -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810d980 src/mme-becker/mpega_scan.c .rodata=081f6dec -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810dec0 src/mme-becker/mpega_read_metadata.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
-0810e000 src/mme-becker/mpega_iface.c .rodata=081f6ea4 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
+0810e000 src/mme-becker/mpega_iface.c .rodata=081f6ea4 .data=08227ef0 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810e2e0 src/mme-becker/mpega_parser_start.c .rodata=081f6eb8 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810eda0 src/mme-becker/mpega_pad.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810f0c0 src/mme-becker/mpega_parser_process.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-defer-pop
 0810f740 src/mme-becker/mpega_time.c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0810faa0 src/mme-becker/mpega_stream.c .rodata=081f6f3c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
-08110460 src/mme-becker/mpega_parser_ifaces.c .rodata=081f6f80 -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
+08110460 src/mme-becker/mpega_parser_ifaces.c .rodata=081f6f80 .data=08227f1c -gcc=2.95 -qnx -O2 -fno-function-cse -fno-delayed-branch
 08110620 src/mme-becker/plss_none.c -gcc=2.95 -qnx -O1 -fno-function-cse -fno-delayed-branch
 08110680 src/mme-becker/plss_m3u.c .rodata=081f7110 -gcc=2.95 -qnx -O1 -fno-function-cse -fno-delayed-branch
 08110cc0 src/mme-becker/plss_pls.c .rodata=081f72c4 -gcc=2.95 -qnx -O1 -fno-function-cse -fno-delayed-branch
@@ -461,3 +461,180 @@
 08147160 src/gnencode/crc_32.c .data=082298f0 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=updateCRC32
 08147360 src/gnencode/md5.c .data=08229cf0 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=MD5Init,Transform
 08160fa0 src/gnencode/tea.c -gcc=2.95 -qnx -O -fno-delayed-branch -redefine-sym=tea_code=FUN_08160fa0 -leaf=tea_swap
+08118280 src/dvdmeta/dvdmetadata.cpp .rodata=081f8b00 .data=0822807c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
+08119540 src/dvdmeta/amg.cpp .rodata=081f8bbc -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
+0811b660 src/dvdmeta/ats.cpp .rodata=081f9374 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
+0811c1e0 src/dvdmeta/tableread.cpp -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
+0811c580 src/dvdmeta/vmg.cpp .rodata=081f952c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
+0811d080 src/dvdmeta/vts.cpp -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
+08168180 src/gracenote/part2/gnerr.c .rodata=081fd958 .data=0822b094 -gcc=2.95 -qnx -O0 -fno-delayed-branch
+08168740 src/gracenote/part2/gn_ctype.c -gcc=2.95 -qnx -O0 -fno-delayed-branch
+08168aa0 src/gracenote/part2/gn_version.c .rodata=081ff1c8 -gcc=2.95 -qnx -O0 -fno-delayed-branch
+08168b20 src/gracenote/part2/gnfs.c .data=0822b8f4 .rodata=081ff228 -gcc=2.95 -qnx -O0 -fno-delayed-branch
+0816aa20 src/gracenote/part2/gnlog.c -gcc=2.95 -qnx -O0 -fno-delayed-branch
+0816acc0 src/gracenote/part2/gnmem.c .data=0822b8fc -gcc=2.95 -qnx -O0 -fno-delayed-branch
+0816afc0 src/gracenote/part2/gncomm_native.c -gcc=2.95 -qnx -O0 -fno-delayed-branch
+0816b740 src/gracenote/part2/gn_stdlib.c -gcc=2.95 -qnx -O0 -fno-delayed-branch
+08158da0 src/gracenote/part2/db/dbi_index.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+08159bc0 src/gracenote/part2/db/dbi_btree.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_08159bc0,FUN_08159fa0,FUN_0815a280
+0815a640 src/gracenote/part2/db/dbi_update.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0815ad20 src/gracenote/part2/db/dbi_fetch.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_0815b420
+0815b900 src/gracenote/part2/db/dbi_balance.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_0815b900
+08157080 src/gracenote/part2/db/dbi_cache.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=_dbi_dump_index,_dbi_check_hash_block,_dbi_check_hash_blocks,FUN_08158000
+08155240 src/gracenote/part2/db/dbi_hash.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=_dbi_get_hash_block_valid_size,_dbi_get_hash_block_total_size,_dbi_get_hash_block_valid,_dbi_is_hash_block,_dbi_get_hash_entry_offset
+081467c0 src/gracenote/part2/gn_dvd_video_data.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_dvd_video_data_convert_dvd,gn_dvd_video_data_release_tui,gn_dvd_video_data_release_dvd
+08146060 src/gracenote/part2/gn_dataencode.c .rodata=081fba14 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_081467a0
+08146820 src/gracenote/part2/gn_dyn_buf.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_dyn_buf_get_data,gn_dyn_buf_get_length
+08146b40 src/gracenote/part2/gnencode_utf8.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gnencode_write_UTF8
+08146c60 src/gracenote/part2/gnencode_hex.c .rodata=081fba40 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+08146d80 src/gracenote/part2/gnencode_base64.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gnencode_base64_decode_size,FUN_08146f80,gnencode_base64_encode_size
+08147220 src/gracenote/part2/gnencode_endian.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gnencode_endian16_at,gnencode_endian32_at
+08152980 src/gracenote/part2/gn_random.c .rodata=081fc660 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_random_unlock_random_seed,_uint32_to_be_array,_be_array_to_uint32
+08154520 src/gracenote/part2/toc_from_storage.c -gcc=nto2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+081546c0 src/gracenote/part2/toc_text.c .rodata=081fc6c0 -gcc=nto2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+081549e0 src/gracenote/part2/zip.c .rodata=081fc6d8 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0815eda0 src/gracenote/part2/gn_compress.c .rodata=081fc88c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+08161400 src/gracenote/part2/gnmltc_error.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gnmltc_map_miniltc_error
+08163520 src/gracenote/part2/hash_data.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+08153fe0 src/gracenote/part2/toc_to_storage.c -gcc=nto2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0815dc20 src/gracenote/part2/gncomm_http.c .rodata=081fc7f0 .data=08229ea4 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gncomm_HTTP_cancel,gncomm_HTTP_is_cancelled,gncomm_HTTP_get_status
+0814f3e0 src/gracenote/part2/gn_lsdb.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gnls_db_xformkey
+0814fda0 src/gracenote/part2/gn_odu.c .data=08229d84 .rodata=081fc518 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_odu_query_availability,gn_odu_shutdown
+08147f40 src/gracenote/part2/gn_gcsp_album_lookup.c .rodata=081fbe8c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814f1e0 src/gracenote/part2/gn_gcsp_breakdown.c .rodata=081fc500 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814b220 src/gracenote/part2/gn_gcsp_dvd_lookup.c .rodata=081fc124 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+081490c0 src/gracenote/part2/gn_gcsp_dvd_video.c .rodata=081fbf84 .data=08229d30 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814db00 src/gracenote/part2/gn_gcsp_encode.c .rodata=081fc444 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814b780 src/gracenote/part2/gn_gcsp_hello.c .rodata=081fc19c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814bb60 src/gracenote/part2/gn_gcsp_link_lookup.c .rodata=081fc1c0 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814bfa0 src/gracenote/part2/gn_gcsp_list_lookup.c .rodata=081fc254 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814c3a0 src/gracenote/part2/gn_gcsp_popularity.c .rodata=081fc280 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814c6a0 src/gracenote/part2/gn_gcsp_register.c .rodata=081fc2e0 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_GCSP_IsRegistered
+0814e5c0 src/gracenote/part2/gn_gcsp_transact.c .rodata=081fc464 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814e7a0 src/gracenote/part2/gn_gcsp_validate_request.c .rodata=081fc470 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814ec00 src/gracenote/part2/gn_gcsp_validation.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_GCSP_validate_validation
+08158100 src/gracenote/part2/db/dbi_free_list.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_08158140,FUN_08158740,_dbi_get_free_space,FUN_08158c20,FUN_08158d60,FUN_08158d80
+0815f2a0 src/gracenote/part2/gn_crypt2_decrypt_size.c .rodata=081fc894 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0815f620 src/gracenote/part2/gn_crypt2_encrypt_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt2_encrypt_size
+0815f9c0 src/gracenote/part2/gn_crypt2_key_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt2_private_key_size,gn_crypt2_public_key_size
+08160020 src/gracenote/part2/gn_crypt3_decrypt_size.c .rodata=081fc8d8 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+08160480 src/gracenote/part2/gn_crypt3_encrypt_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt3_encrypt_size
+081604e0 src/gracenote/part2/gn_crypt3_key_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt3_private_key_size,gn_crypt3_public_key_size
+08160700 src/gracenote/part2/gn_crypt4_decrypt_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt4_decrypt_size
+081608a0 src/gracenote/part2/gn_crypt4_encrypt_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt4_encrypt_size
+0814cc40 src/gracenote/part2/gn_gcsp_headers.c .rodata=081fc320 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814e220 src/gracenote/part2/gn_gcsp_failure.c .rodata=081fc44c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+081210e0 src/gracenote/edb.c .data=082282e8 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnedb_shutdown,gnedb_get_upd_handle,gnedb_set_upd_handle,_edb_check_status_handle,_edb_check_status_cookie,gnedb_get_selector,_edb_search_open_dbs
+081218e0 src/gracenote/edb_im_create_state.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=edb_im_set_update_state,edb_im_set_update_state_2,gn_edbim_set_filedb_handle,gn_edbim_get_db_handle,gn_edbim_get_file_handle,gn_edbim_set_create_call,gn_edbim_set_open_call,edb_im_get_db_handles,edb_im_get_cantadb_upd_handle
+081225e0 src/gracenote/edbim.c .rodata=081fa7e8 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08122880,FUN_08123160
+08123d00 src/gracenote/album_data.c .rodata=081fa8a8 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_album_data_get_album_tuid,gn_album_data_get_album_tuid_tag,gn_album_data_get_track_tuid,gn_album_data_get_track_tuid_tag,gn_album_data_get_album_title,gn_album_data_get_language_id,gn_album_data_get_revision,gn_album_data_get_album_artist,gn_album_data_get_album_year,gn_album_data_get_album_artist_type,gn_album_data_get_primary_album_artist_era,gn_album_data_get_album_artist_era_array_size,gn_album_data_get_album_artist_era_by_index,gn_album_data_get_album_artist_origin,gn_album_data_get_album_track_count,gn_album_data_get_album_track_array_size,gn_album_data_get_album_track,gn_album_data_get_album_popularity,gn_album_data_get_track_ordinal,gn_album_data_get_track_title,gn_album_data_get_track_artist,gn_album_data_get_track_artist_type,gn_album_data_get_primary_track_artist_era,gn_album_data_get_track_artist_era_array_size,gn_album_data_get_track_artist_era_by_index,gn_album_data_get_track_artist_origin,gn_album_data_get_track_popularity,gn_album_data_get_track_year,gn_album_data_get_genre_name,gn_album_data_get_genre_id,gn_album_data_get_album_ptitle,gn_album_data_get_album_partist,gn_album_data_get_track_ptitle,gn_album_data_get_track_partist,gn_album_data_get_album_xid_array_size,gn_album_data_get_album_xid_by_index,gn_album_data_get_track_xid_array_size,gn_album_data_get_track_xid_by_index,gn_album_data_get_xid_id_string,gn_album_data_get_xid_token,gn_album_data_get_xid_data_source,gn_album_data_get_xid_data_type,gn_album_data_get_artist_type_name,gn_album_data_get_artist_era_name,gn_album_data_get_artist_origin_name,gn_album_data_get_album_label,gn_album_data_get_album_disc_in_set,gn_album_data_get_album_total_in_set,gn_album_data_get_title_array,gn_album_data_track_get_title_array,gn_album_data_title_array_get_size,gn_album_data_title_array_get_element,gn_album_data_title_get_display_string,gn_album_data_title_get_display_type,gn_album_data_get_artist_name_array,gn_album_data_track_get_artist_name_array,gn_album_data_name_array_get_size,gn_album_data_name_array_get_element,gn_album_data_name_get_display_string,gn_album_data_name_get_display_type,gn_album_data_get_credit_array,gn_album_data_track_get_credit_array,gn_album_data_credit_array_get_size,gn_album_data_credit_array_get_element,gn_album_data_credit_is_featured,gn_album_data_credit_get_name,gn_album_data_credit_get_role_id,gn_album_data_credit_get_role_name
+08127160 src/gracenote/ecddb.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_ECDDB_convert_string,gn_ECDDB_convert_string_attr,gn_ECDDB_convert_title,gn_ECDDB_convert_name,gn_ECDDB_convert_genre,gn_ECDDB_convert_tui_id,gn_ECDDB_convert_tui_id_tag,gn_ECDDB_convert_track_ordinality,gn_ECDDB_convert_track,gn_ECDDB_convert_data_revision,gn_ECDDB_convert_year,gn_ECDDB_convert_language,gn_ECDDB_convert_mediaclick_ID,gn_ECDDB_convert_track_count,gn_ECDDB_convert_track_array,gn_ECDDB_convert_track_phonetic_array,gn_ECDDB_convert_album,gn_ECDDB_convert_album_phonetic,gn_ECDDB_convert_and_add_phonetic_data_if_exists
+081273c0 src/gracenote/ext_data.c .rodata=081fa8c0 -gcc=2.95 -qnx -O -fno-delayed-branch
+08127d00 src/gracenote/ext_data_parse.c -gcc=2.95 -qnx -O -fno-delayed-branch
+08127fc0 src/gracenote/credit.c .rodata=081fa90c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08128960,FUN_08128ba0
+08128d20 src/gracenote/gcsp.c .rodata=081fa954 -gcc=2.95 -qnx -O -fno-delayed-branch
+0812b7e0 src/gracenote/list.c .rodata=081faeac -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_lists_query_availability,gn_list_info_select,gn_list_get_list_selectors,gn_list_element_get_id,gn_list_element_get_name,gn_list_element_get_description,gn_list_element_get_ordinal,gn_list_element_get_children_internal,gn_list_element_get_parents,gn_list_element_get_aspect,gn_list_element_get_descriptor_type_id,gn_list_element_get_era_range,gn_list_element_get_pop_range,gn_list_element_get_v2_genre_info,FUN_0812dbe0,gn_get_list_info,gn_get_map_info,FUN_0812fde0
+081302e0 src/gracenote/gnllu_query_availability.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnllu_query_availability
+08130440 src/gracenote/gnllu_shutdown.c -gcc=2.95 -qnx -O -fno-delayed-branch
+081307a0 src/gracenote/gnllu.c .rodata=081fb030 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnllu_has_album_match,gnllu_get_album_match_index,gnllu_get_match_count,FUN_08131680
+08131940 src/gracenote/result_mgr.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnResultMgr_clear,gnResultMgr_get_result_ptr,gnResultMgr_set_sort_spec,gnResultMgr_sort
+08131c40 src/gracenote/uxml.c -gcc=2.95 -qnx -O -fno-delayed-branch
+081329a0 src/gracenote/param_get_string.c .rodata=081fb1cc -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08132b20,gnsys_init_playlist,gnsys_shutdown_playlist,gn_get_playlist_mgr,gn_get_playlist_results,gn_set_playlist_results
+081332e0 src/gracenote/gnsys_shutdown_local_lookups.c -gcc=2.95 -qnx -O -fno-delayed-branch
+08133960 src/gracenote/init.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnsys_init_local_updates,gnsys_shutdown_local_updates
+081342e0 src/gracenote/xmltag.c .rodata=081fb24c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=GetXMLTagAttrCount,GetXMLTagAttrName,GetXMLTagAttrValue,GetXMLSubTagCount,GetXMLSubTag,GetXMLSiblingTag,AddXMLSubTag,GetXMLTagData,GetXMLTagName,SetMapXMLTagName,SetMapXMLAttrName,SetMapXMLAttrValue,FUN_08135620,FUN_08135640,FUN_08135660,gn_bufcmp
+08135880 src/gracenote/gnolu_query_availability.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnolu_query_availability,gnolu_initialize
+08135bc0 src/gracenote/gnolu_shutdown.c .rodata=081fb274 -gcc=2.95 -qnx -O -fno-delayed-branch
+08136400 src/gracenote/olu_init_http_request.c .rodata=081fb288 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=_search_open_olcs,gnolu_cancel_lookup
+08136de0 src/gracenote/olu.c .rodata=081fb31c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnolu_get_link_data,gnolu_get_album_data,gnolu_set_pop_params,gnolu_set_list_params,gnolu_get_last_lookup_type,gnolu_get_dvd_video_match_by_index,gnolu_select_dvd_video_match_by_index,FUN_08138480
+08138680 src/gracenote/olu_reset.c -gcc=2.95 -qnx -O -fno-delayed-branch
+08138980 src/gracenote/olu_free_validation.c -gcc=2.95 -qnx -O -fno-delayed-branch
+081389c0 src/gracenote/xmlparse.c .rodata=081fb460 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08138b20
+081396c0 src/gracenote/xmlrender.c .rodata=081fb490 -gcc=2.95 -qnx -O -fno-delayed-branch
+08139cc0 src/gracenote/get_build_date.c .rodata=081fb5ac -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_get_build_date,gn_get_build_time
+08139d40 src/gracenote/build.c .rodata=081fb5c4 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_get_eCDDB_version,gnsys_self_check,gnsys_recover,gnsys_reset
+08139dc0 src/gracenote/gntlu.c -gcc=2.95 -qnx -O -fno-delayed-branch
+0813a6a0 src/gracenote/results.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnllu_result_rank,gnllu_result_source,gnllu_result_recog_info,gnllu_result_recog_id
+0813acc0 src/gracenote/store_toc.c -gcc=2.95 -qnx -O -fno-delayed-branch
+0813b280 src/gracenote/crypt_get_free_form_padding.c -gcc=2.95 -qnx -O -fno-delayed-branch
+0813bfc0 src/gracenote/crypt_map_TEA128_error.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=crypt_map_TEA128_error,gn_crypt_online_init
+0813c500 src/gracenote/crypt.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=crypt_get_private_key_size
+0813cb00 src/gracenote/crypt_get_encrypted_size.c -gcc=2.95 -qnx -O -fno-delayed-branch
+0813d0a0 src/gracenote/db.c .rodata=081fb780 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=db_configure,db_get_cfg,db_initialize,db_shutdown,db_get_params,db_get_userdata_offset,db_get_user_info,db_set_user_info,db_get_free_allocation,db_compact,db_release,db_set_buffer,db_system_endianness,db_endianness,db_validate_record,db_compare_records,db_record_data_length,db_record_data,db_record_key_length,db_record_key,db_swap32,db_swap16
+0813f280 src/gracenote/dbio.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=_dbio_nuke_cache,_db2fs_mode,_fs2db_error
+0813f740 src/gracenote/dbi.c .rodata=081fb788 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08140d40
+08140f20 src/gracenote/cachex_db_error.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08140f20,gncachex_query_availability
+08141620 src/gracenote/cachex.c .rodata=081fb834 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_081417a0
+08142fa0 src/gracenote/edblookup.c .rodata=081fb9ac -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=check_index_crc_db,reset_index_crc,crc32_file,fvals2fval,fval2fvals
+081442e0 src/gracenote/cdcache.c -gcc=2.95 -qnx -O -fno-delayed-branch
+081446e0 src/gracenote/comm.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_081446e0,FUN_08144740,gncomm_get_connect_timeout,gncomm_get_transfer_timeout,gncomm_set_connect_timeout,gncomm_set_transfer_timeout,gncomm_query_availability
+08144e40 src/gracenote/conf.c .rodata=081fb9c4 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnconf_query_availability,gnconf_initialize,gnconf_get_str_element
+08082c20 src/wmadec/asf/compare_string.c
+08082e00 src/wmadec/asf/next_payload.c
+08083320 src/wmadec/asf/file_create.c
+08083a60 src/wmadec/asf/file_info.c
+080842a0 src/wmadec/asf/file_pcm.c
+08084860 src/wmadec/asf/file_free.c
+08084a00 src/wmadec/asf/byte_swap.c
+08084aa0 src/wmadec/asf/debug_message.c
+08084b20 src/wmadec/asf/buffer.c .rodata=081dd1bc
+08084c80 src/wmadec/asf/load_header.c
+08085160 src/wmadec/asf/load_properties.c
+08086820 src/wmadec/asf/load_license_store.c
+08086ec0 src/wmadec/asf/get_marker.c
+080878c0 src/wmadec/asf/read_field.c
+08090f60 src/wmadec/bitstream_init.c
+080911c0 src/wmadec/bitstream.c
+08091ae0 src/wmadec/format.c
+08092060 src/wmadec/memory.c
+080921a0 src/wmadec/buffer_filter.c
+080924e0 src/wmadec/scale_delay.c
+080927c0 src/wmadec/downmix_free.c
+08092f40 src/wmadec/downmix.c
+08093440 src/wmadec/frame_size.c
+08093600 src/wmadec/drc_levels.c
+08093a80 src/wmadec/drc_options.c
+08093e80 src/wmadec/drc_scale.c
+08094200 src/wmadec/drc_unquant.c
+080883e0 src/wmadec/decoder_new.c
+08088aa0 src/wmadec/lms_select.c
+080893a0 src/wmadec/decoder_reset.c .rodata=081dd294
+08089a40 src/wmadec/decode.c
+0808a8e0 src/wmadec/resample.c
+0808af80 src/wmadec/get_pcm.c
+0808caa0 src/wmadec/reader_reset.c
+0808cae0 src/wmadec/reconfigure.c
+0808da00 src/wmadec/resample_mask.c
+0808dde0 src/wmadec/bark_matrix.c
+0808ea20 src/wmadec/channel_groups.c
+0808fe40 src/wmadec/window_start.c
+08090140 src/wmadec/quant_step.c
+0808bba0 src/wmadec/subframe_config.c
+0808cc00 src/wmadec/channel_mix.c
+0808d540 src/wmadec/channel_downmix.c
+0808daa0 src/wmadec/channel_transform.c
+0808dc80 src/wmadec/decode_drc.c
+0808fa40 src/wmadec/subframe_recon.c
+08090300 src/wmadec/discard.c
+08085f20 src/wmadec/asf/load_description.c
+08086460 src/wmadec/asf/load_extended.c
+08086980 src/wmadec/asf/load_marker.c
+08086f80 src/wmadec/asf/load_metadata.c
+08087980 src/wmadec/asf/packet_header.c
+08087f60 src/wmadec/asf/payload_header.c
+08083400 src/wmadec/asf/file_init.c .rodata=081dcf90
+08087600 src/wmadec/asf/parse_header.c
+0808b540 src/wmadec/decode_subframe.c
+0808c9c0 src/wmadec/adapt_subframe.c
+0808ccc0 src/wmadec/downmix_matrix.c
+0808a080 src/wmadec/decode_data.c
+080905a0 src/wmadec/inverse_channel_transform.c
+08088ae0 src/wmadec/decoder_init.c .rodata=081dd28c
+08092880 src/wmadec/downmix_init.c
+08084080 src/wmadec/asf/file_decode.c
+08087380 src/wmadec/asf/load_clock.c
+08094020 src/wmadec/drc_scale_tables.c
+080843c0 src/wmadec/asf/file_input.c
+08083d60 src/wmadec/asf/file_seek.c
+080888e0 src/wmadec/check_params.c
+08090fc0 src/wmadec/bitstream_attach.c

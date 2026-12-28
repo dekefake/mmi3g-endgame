@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=2.95 -O1 */
+/* asmtree-cflags: -gcc=2.95 -O1 -fno-common */
 /* asmtree-syms: pthread_mutex_lock=0x08045c48 pthread_mutex_unlock=0x08045a5c malloc=0x08045300 realloc=0x080457d4 strchr=0x08045d50 exit=0x08045c78 strcmp=0x08045a50 optarg=0x083805a8 */
 struct reader {
     char pad[0x30];
@@ -15,21 +15,13 @@ struct obj_queue {
     int pending;
 };
 
-struct node;
-
 struct opt_key {
     const char *name;
     const char *attr;
 };
 
+struct node;
 extern char *optarg;
-extern const char msg_no_memory[] __asm__("s_082a1100");
-extern const char msg_bad_option[] __asm__("s_082a110c");
-extern const char str_one[] __asm__("s_082a1120");
-extern const char msg_cant_change[] __asm__("s_082a1124");
-extern const char msg_no_setting[] __asm__("s_082a1144");
-
-#define got_signal (*(int *)0x08380800)
 
 int pthread_mutex_lock(void *m);
 int pthread_mutex_unlock(void *m);
@@ -44,7 +36,6 @@ void blk_queue_trim(struct obj_queue *q) __asm__("FUN_0807ad40");
 struct node *node_find(struct node *n, const char *name, const char *attr, const char *value) __asm__("FUN_08078300");
 int node_set_attr(struct node *n, const char *name, const char *value) __asm__("FUN_08077f60");
 char *node_get_attr(struct node *n, const char *name) __asm__("FUN_080781c0");
-
 void obj_lock(struct obj_queue *q) __asm__("FUN_0807ba00");
 void obj_unlock(struct obj_queue *q) __asm__("FUN_0807ba40");
 void out_of_memory(void) __asm__("FUN_0807bac0");
@@ -52,6 +43,8 @@ void *xmalloc(unsigned n) __asm__("FUN_0807bb00");
 void *xrealloc(void *p, unsigned n) __asm__("FUN_0807bb40");
 void on_signal(int signo) __asm__("FUN_0807bb80");
 void parse_setting(char c, struct node *root, const struct opt_key *key) __asm__("FUN_0807bba0");
+
+int got_signal __asm__("d_08380800");
 
 void obj_lock(struct obj_queue *q)
 {
@@ -80,7 +73,7 @@ void obj_unlock(struct obj_queue *q)
 
 void out_of_memory(void)
 {
-    io_log(0, 1, msg_no_memory);
+    io_log(0, 1, "No memory");
 }
 
 void *xmalloc(unsigned n)
@@ -122,7 +115,7 @@ void parse_setting(char c, struct node *root, const struct opt_key *key)
     } else {
         comma = strchr(arg, ',');
         if (comma == 0) {
-            io_log(0, 1, msg_bad_option, c, arg);
+            io_log(0, 1, "bad option (-%c %s)", c, arg);
             exit(1);
         }
         *comma = 0;
@@ -133,9 +126,9 @@ void parse_setting(char c, struct node *root, const struct opt_key *key)
         *eq = 0;
         value = eq + 1;
     } else
-        value = (char *)str_one;
+        value = (char *)"1";
     if (attr && strcmp(attr, name) == 0) {
-        io_log(0, 1, msg_cant_change, attr);
+        io_log(0, 1, "can't change the \"%s\" attribute", attr);
         exit(1);
     }
     n = node_find(root, key->name, attr, arg);
@@ -148,7 +141,7 @@ void parse_setting(char c, struct node *root, const struct opt_key *key)
     if (comma)
         *comma = ',';
     if (bad) {
-        io_log(0, 1, msg_no_setting, c, arg);
+        io_log(0, 1, "no such setting (-%c %s)", c, arg);
         exit(1);
     }
 }

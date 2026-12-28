@@ -23,20 +23,6 @@ void OTD_FreeConceptStringArray(unsigned short ***list) __asm__("FUN_080e611c");
 int prompterCheckOTD(struct PromptInst *inst, const char *file, char **project, char **cpd, char **language,
                      char **country, const char *checkPrompts) __asm__("FUN_0805a1a0");
 
-extern char s_08123298[], s_08126b18[], s_08126b70[], s_08126bd0[], s_08126c0c[], s_08126c54[], s_08126c9c[],
-    s_08126ce0[], s_08126d24[], s_08126d6c[], s_08126db8[], s_08126e00[], s_08126e48[], s_08126e84[], s_08126ec8[],
-    s_08126f04[], s_08126f4c[], s_08126f8c[], s_08126fc0[], s_08126ff8[], s_08127030[], s_08127060[], s_08127094[],
-    s_081270d0[], s_0812710c[], s_08127140[], s_08127184[], s_081271d4[], s_08127210[], s_08127258[], s_08127298[],
-    s_081272dc[], s_0812731c[], s_08127364[], s_0812739c[], s_081273e0[], s_08127414[], s_08127454[], s_08127494[],
-    s_081274dc[], s_08127528[], s_0812752c[], s_0812757c[], s_081275c4[], s_081275c8[], s_0812761c[], s_0812765c[],
-    s_081276a4[], s_081276f4[], s_08127730[], s_08127784[], s_081277c4[], s_08127808[], s_0812784c[], s_0812789c[],
-    s_081278ec[], s_0812793c[], s_0812798c[], s_081279d0[], s_081279d8[], s_08127a1c[], s_08127a60[], s_08127a9c[],
-    s_08127ad8[], s_08127b20[], s_08127b78[], s_08127bb0[], s_08127bf0[], s_08127c40[], s_08127c94[], s_08127cd8[],
-    s_08127d24[], s_08127d74[], s_08127dc4[], s_08127e18[], s_08127e70[], s_08127ec0[], s_08127f10[], s_08127f68[],
-    s_08127fc0[], s_08128024[], s_0812806c[], s_081280b4[], s_081280f0[], s_0812812c[], s_0812816c[], s_0812817c[],
-    s_081281b8[], s_081281ec[], s_08128224[], s_0812825c[], s_08128294[], s_081282d4[], s_08128314[], s_0812835c[],
-    s_081283a8[], s_081283e8[], s_08128430[];
-
 static inline int prompterLoadProjectVersionData(struct PromptInst *inst, void *bstr, char **project, int length)
 {
     int i = 0;
@@ -45,22 +31,26 @@ static inline int prompterLoadProjectVersionData(struct PromptInst *inst, void *
     if (inst->cdispatcher == 0) {
         ret = 6;
     } else if (bstr == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127140);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadProjectVersionData: Passed parameter pBinStream invalid");
         ret = 6;
     } else if (*project != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127184);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadProjectVersionData: Passed parameter *ppOTDProjectVersion invalid");
         ret = 6;
     } else if (length <= 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081271d4);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadProjectVersionData: Invalid project ID length");
         ret = 9;
     } else if ((*project = internStarRec_PAL_calloc(length + 1, 1)) == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127210);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadProjectVersionData: Can not allocate memory for project ID");
         ret = 9;
     } else {
         for (; i < length; i++) {
             if (StarRec_BStrReadChar(bstr, *project + i) != 0) {
                 ret = 9;
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08127258);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterLoadProjectVersionData: StarRec_BStrReadChar() failed");
                 i = length;
             }
         }
@@ -89,43 +79,53 @@ static inline int prompterLoadCPDVersionData(struct PromptInst *inst, void *bstr
     if (inst->cdispatcher == 0) {
         ret = 6;
     } else if (bstr == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081272dc);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadCPDVersionData: Passed parameter pBinStream invalid");
         ret = 6;
     } else if (*cpd != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0812731c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadCPDVersionData: Passed parameter *ppOTDCpdVersion invalid");
         ret = 6;
     } else if (StarRec_BStrReadChar(bstr, (char *)&main) != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0812739c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadCPDVersionData: StarRec_BStrReadChar() CPD main failed");
         ret = 9;
     } else if (itostr(main, &mainText) != 1) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127364);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadCPDVersionData: itostr() CPD main failed");
         ret = 9;
     } else if (StarRec_BStrReadChar(bstr, (char *)&sub) != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0812739c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadCPDVersionData: StarRec_BStrReadChar() CPD main failed");
         ret = 9;
     } else if (itostr(sub, &subText) != 1) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081273e0);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadCPDVersionData: itostr() CPD sub failed");
         ret = 9;
     } else if ((mainLength = StarRec_PAL_strlen(mainText)) <= 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127414);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadCPDVersionData: Invalid length of CPD main string");
         ret = 9;
     } else if ((subLength = StarRec_PAL_strlen(subText)) <= 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127454);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadCPDVersionData: Invalid length of CPD sub string");
         ret = 9;
     } else if ((*cpd = version = internStarRec_PAL_calloc((length = mainLength + subLength) + 4, 1)) == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127494);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadCPDVersionData: Can not allocate memory for CPD version ID");
         ret = 9;
     } else if (StarRec_PAL_strcpy(version, mainText) == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081274dc);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadCPDVersionData: StarRec_PAL_strcpy() CPD main version number");
         ret = 9;
-    } else if (StarRec_PAL_strcat(*cpd, s_08127528) == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0812752c);
+    } else if (StarRec_PAL_strcat(*cpd, ".") == 0) {
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadCPDVersionData: StarRec_PAL_strcat() CPD version ID first separator");
         ret = 9;
     } else if (StarRec_PAL_strcat(*cpd, subText) == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0812757c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadCPDVersionData: StarRec_PAL_strcat() CPD sub version number");
         ret = 9;
-    } else if (StarRec_PAL_strcat(*cpd, s_081275c4) == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081275c8);
+    } else if (StarRec_PAL_strcat(*cpd, ".0") == 0) {
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadCPDVersionData: StarRec_PAL_strcat() CPD version ID second separator");
         ret = 9;
     }
     if (mainText != 0) {
@@ -155,22 +155,26 @@ static inline int prompterLoadLanguageVersionData(struct PromptInst *inst, void 
     if (inst->cdispatcher == 0) {
         ret = 6;
     } else if (bstr == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0812765c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadLanguageVersionData: Passed parameter pBinStream invalid");
         ret = 6;
     } else if (*language != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081276a4);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadLanguageVersionData: Passed parameter *ppOTDLanguageVersion invalid");
         ret = 6;
     } else if (length <= 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081276f4);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadLanguageVersionData: Invalid language ID length");
         ret = 9;
     } else if ((*language = internStarRec_PAL_calloc(3, 1)) == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127730);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadLanguageVersionData: Can not allocate memory for language version ID");
         ret = 9;
     } else {
         for (; i < length; i++) {
             if (StarRec_BStrReadChar(bstr, *language + i) != 0) {
                 ret = 9;
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08127784);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterLoadLanguageVersionData: StarRec_BStrReadChar() failed");
                 i = length;
             }
         }
@@ -191,20 +195,25 @@ static inline int prompterLoadCountryVersionData(struct PromptInst *inst, void *
     if (inst->cdispatcher == 0) {
         ret = 6;
     } else if (bstr == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127808);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadCountryVersionData: Passed parameter pBinStream invalid");
         ret = 6;
     } else if (*country != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_0812784c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterLoadCountryVersionData: Passed parameter *ppOTDCountryVersion invalid");
         ret = 6;
     } else {
         if ((*country = internStarRec_PAL_calloc(3, 1)) == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0812789c);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterLoadCountryVersionData: Can not allocate memory for country version ID");
             ret = 9;
         } else if (StarRec_BStrReadChar(bstr, *country) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081278ec);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterLoadCountryVersionData: StarRec_BStrReadChar() first country ID failed");
             ret = 9;
         } else if (StarRec_BStrReadChar(bstr, *country + 1) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0812793c);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterLoadCountryVersionData: StarRec_BStrReadChar() second country ID failed");
             ret = 9;
         } else {
             (*country)[2] = 0;
@@ -234,27 +243,36 @@ static inline int prompterCheckPromptFile(struct PromptInst *inst, unsigned shor
 
     if (inst != 0 && inst->cdispatcher != 0) {
         if (inst->f16 == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08127f10);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCheckPromptFile: Passed parameter pPromptInstHdl->pDecoderLinkedListhdl invalid");
         } else if (inst->params == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08127f68);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCheckPromptFile: Passed parameter pPromptInstHdl->pPrompterCompParams invalid");
         } else if (inst->params->decoders == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08127fc0);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCheckPromptFile: Passed parameter pPromptInstHdl->pPrompterCompParams->decoderList invalid");
         } else if (strings == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08128024);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCheckPromptFile: Passed parameter ppOTDFileStringArray invalid");
         } else if (*strings == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0812806c);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCheckPromptFile: Passed parameter *ppOTDFileStringArray invalid");
         } else if (fileId < 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081280b4);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCheckPromptFile: Passed parameter iFileID invalid");
         } else if (convertPRSTRING2GCFString(strings[fileId], &name) != 1) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081280f0);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCheckPromptFile: convertPRSTRING2GCFString() failed");
         } else if (prompterAddSubdir2Filename(inst, name, &subName) != 1) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0812812c);
-        } else if (SS_GetMemoPath(inst->cdispatcher, s_0812816c, subName, &subPath) != 1) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0812817c);
-        } else if (SS_GetMemoPath(inst->cdispatcher, s_0812816c, name, &path) != 1) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081281b8);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCheckPromptFile: PrompterAddSubdir2Filename() failed");
+        } else if (SS_GetMemoPath(inst->cdispatcher, "prompt_dirname", subName, &subPath) != 1) {
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCheckPromptFile: SS_GetPromptPath() subdir failed");
+        } else if (SS_GetMemoPath(inst->cdispatcher, "prompt_dirname", name, &path) != 1) {
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckPromptFile: SS_GetPromptPath() failed");
         } else if (StarRec_LL_getFirst((void *)inst->f16, &decoder) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081281ec);
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckPromptFile: StarRec_LL_getFirst() failed");
             decoder = 0;
         } else {
             while (found == 0 && decoder != 0) {
@@ -268,7 +286,8 @@ static inline int prompterCheckPromptFile(struct PromptInst *inst, unsigned shor
                             found = 1;
                             ret = 1;
                             if (StarRec_IoFileClose(&io) != 0) {
-                                CDispatcher_SendError2Router(inst->cdispatcher, s_08128224);
+                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                    "prompterCheckPromptFile: StarRec_IoFileClose() failed !");
                                 ret = 0;
                             }
                         }
@@ -277,13 +296,15 @@ static inline int prompterCheckPromptFile(struct PromptInst *inst, unsigned shor
                 decoder = 0;
                 err = StarRec_LL_getNext((void *)inst->f16, &decoder);
                 if (err != 0 && err != 3) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_081281ec);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCheckPromptFile: StarRec_LL_getFirst() failed");
                     ret = 0;
                 }
             }
             if (found != 1) {
-                if (prompterSendInfo(inst, s_0812825c, name) != 1) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08128294);
+                if (prompterSendInfo(inst, "prompterCheckPromptFile: Can not find the prompt file ", name) != 1) {
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCheckPromptFile: prompterSendInfoMsg2Router() failed");
                 }
             }
         }
@@ -324,80 +345,103 @@ static inline int prompterCheckOTDFilePrompts(struct PromptInst *inst, void *bst
     if (inst->cdispatcher == 0) {
         ret = 6;
     } else if (bstr == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081279d8);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFilePrompts: Passed parameter pBinStream invalid");
         ret = 6;
     } else if (OTD_LoadConceptStringArray(bstr, &strings, 0x46494c45) != 1) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127a1c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFilePrompts: OTD_LoadConceptStringArray() failed");
         ret = 9;
     } else if (StarRec_BStrFindBlock(bstr, 0x434e5054, &sectionLength) != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127a60);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckOTDFilePrompts: StarRec_BStrFindBlock() failed");
         ret = 9;
     } else if (sectionLength <= 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127a9c);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckOTDFilePrompts: Invalid concept section length");
         ret = 9;
     } else if (prompterReadOTDLine(bstr, &line, &concepts) != 1) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127ad8);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFilePrompts: Read line with number of concepts failed");
         ret = 9;
     } else if (line != 2) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08127b20);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFilePrompts: Invalid instruction line identifier for number of concepts");
         ret = 9;
     } else if (concepts != 0) {
         if (concepts < 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08127b78);
+            CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckOTDFilePrompts: Invalid number of concepts");
             ret = 9;
         } else {
             while (c < concepts && ret == 1) {
                 if (prompterReadOTDLine(bstr, &line, &concept) != 1) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08127bb0);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCheckOTDFilePrompts: Read line with concept ID failed");
                     ret = 9;
                 } else if (line != 19) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08127bf0);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCheckOTDFilePrompts: Invalid instruction line identifier for concept ID");
                     ret = 9;
                 } else if (StarRec_BStrReadInt32(bstr, &blockLength) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08127c40);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCheckOTDFilePrompts: Read the length of the current concept block failed");
                     ret = 9;
                 } else if (prompterReadOTDLine(bstr, &line, &concept) != 1) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08127c94);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCheckOTDFilePrompts: Read the next instruction line failed");
                     ret = 9;
                 } else {
                     if (line == 12) {
                         if (prompterReadOTDLine(bstr, &line, &concept) != 1) {
                             ret = 9;
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_08127cd8);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterCheckOTDFilePrompts: Read the level mask instruction line failed");
                         }
                     }
                     if (ret == 1) {
                         if (line != 1) {
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_08127d24);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompterCheckOTDFilePrompts: Invalid instruction line identifier for level mask");
                             ret = 9;
                         } else {
                             do {
                                 if (StarRec_BStrReadInt32(bstr, &blockLength) != 0) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_08127d74);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompterCheckOTDFilePrompts: Read the length of the current level block "
+                                        "failed");
                                     ret = 9;
                                 } else if (prompterReadOTDLine(bstr, &line, &alternatives) != 1) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_08127c94);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompterCheckOTDFilePrompts: Read the next instruction line failed");
                                     ret = 9;
                                 } else if (line != 3) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_08127dc4);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompterCheckOTDFilePrompts: Invalid instruction line identifier for "
+                                        "alternative");
                                     ret = 9;
                                 } else {
                                     while (a < alternatives && ret == 1) {
                                         if (StarRec_BStrReadInt32(bstr, &entries) != 0) {
-                                            CDispatcher_SendError2Router(inst->cdispatcher, s_08127e18);
+                                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                                "prompterCheckOTDFilePrompts: Read the length of the current "
+                                                "alternative block failed");
                                             ret = 9;
                                         } else if (entries == 0 || (entries & 3) != 0) {
-                                            CDispatcher_SendError2Router(inst->cdispatcher, s_08127e70);
+                                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                                "prompterCheckOTDFilePrompts: Invalid length of the current "
+                                                "alternative block");
                                             ret = 9;
                                         } else {
                                             entries = entries / 4;
                                             while (e < entries && ret == 1) {
                                                 if (prompterReadOTDLine(bstr, &line, &fileId) != 1) {
-                                                    CDispatcher_SendError2Router(inst->cdispatcher, s_08127ec0);
+                                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                                        "prompterCheckOTDFilePrompts: Read the alternative entry "
+                                                        "instruction line failed");
                                                     ret = 9;
                                                 } else if (line == 4) {
                                                     if (prompterCheckPromptFile(inst, strings, fileId) != 1) {
-                                                        CDispatcher_SendError2Router(inst->cdispatcher, s_081282d4);
+                                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                                            "prompterCheckOTDFilePrompts: PrompterCheckPromptFiles() "
+                                                            "failed");
                                                         ret = 9;
                                                     }
                                                 }
@@ -410,10 +454,12 @@ static inline int prompterCheckOTDFilePrompts(struct PromptInst *inst, void *bst
                                     a = 0;
                                 }
                                 if (prompterReadOTDLine(bstr, &line, &concept) != 1) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_08128314);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompterCheckOTDFilePrompts: Read the level end instruction line failed");
                                     ret = 9;
                                 } else if (line > 1) {
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_0812835c);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompterCheckOTDFilePrompts: Invalid instruction line identifier for level");
                                     ret = 9;
                                 }
                             } while (line != 0 && ret == 1);
@@ -451,49 +497,61 @@ int prompterCheckOTD(struct PromptInst *inst, const char *file, char **project, 
     } else if (inst->cdispatcher == 0) {
         ret = 6;
     } else if (inst->params == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126b18);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFileData: Passed parameter pPromptInstHdl->pPrompterCompParams invalid");
         ret = 6;
     } else if (inst->params->svcName == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126b70);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFileData: Passed parameter pPromptInstHdl->pPrompterCompParams->svcName invalid");
         ret = 6;
     } else if (file == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126bd0);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckOTDFileData: Passed parameter pOTDFile invalid");
         ret = 6;
     } else if (project == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126c0c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFileData: Passed parameter ppOTDProjectVersion invalid");
         ret = 6;
     } else if (*project != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126c54);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFileData: Passed parameter *ppOTDProjectVersion invalid");
         ret = 6;
     } else if (cpd == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126c9c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFileData: Passed parameter ppOTDCpdVersion invalid");
         ret = 6;
     } else if (*cpd != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126ce0);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFileData: Passed parameter *ppOTDCpdVersion invalid");
         ret = 6;
     } else if (language == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126d24);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFileData: Passed parameter ppOTDLanguageVersion invalid");
         ret = 6;
     } else if (*language != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126d6c);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFileData: Passed parameter *ppOTDLanguageVersion invalid");
         ret = 6;
     } else if (country == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126db8);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFileData: Passed parameter ppOTDCountryVersion invalid");
         ret = 6;
     } else if (*country != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126e00);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFileData: Passed parameter *ppOTDCountryVersion invalid");
         ret = 6;
-    } else if (CDispatcher_GetSvcConfig(inst->cdispatcher, inst->params->svcName, s_08123298, &config) != 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126e48);
+    } else if (CDispatcher_GetSvcConfig(inst->cdispatcher, inst->params->svcName, "otdfile", &config) != 0) {
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckOTDFileData: CDispatcher_GetSvcConfig() failed");
         ret = 9;
     } else if (config == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126e84);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFileData: No OTD-file default name entry defined");
         ret = 9;
     } else if (config->value == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126ec8);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckOTDFileData: No OTD-file default name found");
         ret = 9;
     } else if ((dirLength = StarRec_PAL_strlen(config->value)) == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08126f04);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompterCheckOTDFileData: Invalid length of the default OTD-file name");
         ret = 9;
     } else {
         i = dirLength;
@@ -508,30 +566,35 @@ int prompterCheckOTD(struct PromptInst *inst, const char *file, char **project, 
         }
         nameLength = StarRec_PAL_strlen(file);
         if (nameLength == 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08126f4c);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompterCheckOTDFileData: Invalid length of the OTD-file name");
             ret = 9;
         } else {
             path = internStarRec_PAL_calloc(nameLength + dirLength + 1, 1);
             if (path == 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08126f8c);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckOTDFileData: Can not allocate memory");
                 ret = 9;
             } else if (StarRec_PAL_strncpy(path, config->value, dirLength) == 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08126fc0);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterCheckOTDFileData: StarRec_PAL_strcpy() failed.");
                 ret = 9;
             } else if (StarRec_PAL_strcat(path, file) == 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08126ff8);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterCheckOTDFileData: StarRec_PAL_strcat() failed");
                 ret = 9;
             } else if (StarRec_IoFileCRCInit(&io, path, 0, 2) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08127030);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckOTDFileData: Can not open OTD-file");
                 ret = 9;
             } else if (StarRec_BStrOpen(&bstr, io, 0, 0x4f544430, 1) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08127060);
+                CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckOTDFileData: StarRec_BStrOpen() failed");
                 ret = 9;
             } else if (StarRec_BStrFindBlock(bstr, 0x5652534e, &sectionLength) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08127094);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterCheckOTDFileData: StarRec_BStrFindBlock() failed");
                 ret = 9;
             } else if (sectionLength <= 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_081270d0);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompterCheckOTDFileData: Invalid version section length");
                 ret = 9;
             } else {
                 if (sectionLength == 11) {
@@ -541,23 +604,28 @@ int prompterCheckOTD(struct PromptInst *inst, const char *file, char **project, 
                     languageLength = 2;
                     projectLength = 5;
                 } else {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0812710c);
+                    CDispatcher_SendError2Router(inst->cdispatcher, "prompterCheckOTDFileData: invalid section length");
                 }
                 if (prompterLoadProjectVersionData(inst, bstr, project, projectLength) != 1) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08127298);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCheckOTDFileData: prompterLoadProjectVersionData() failed");
                     ret = 9;
                 } else if (prompterLoadCPDVersionData(inst, bstr, cpd) != 1) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0812761c);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCheckOTDFileData: prompterLoadCPDVersionData() failed");
                     ret = 9;
                 } else if (prompterLoadLanguageVersionData(inst, bstr, language, languageLength) != 1) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_081277c4);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCheckOTDFileData: prompterLoadLanguageVersionData() failed");
                     ret = 9;
                 } else if (prompterLoadCountryVersionData(inst, bstr, country) != 1) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_0812798c);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompterCheckOTDFileData: prompterLoadCountryVersionData() failed");
                     ret = 9;
-                } else if (StarRec_PAL_strcmp(checkPrompts, s_081279d0) == 0) {
+                } else if (StarRec_PAL_strcmp(checkPrompts, "true") == 0) {
                     if (prompterCheckOTDFilePrompts(inst, bstr) != 1) {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_081283a8);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompterCheckOTDFileData: prompterCheckOTDFilePrompts() failed");
                         ret = 9;
                     }
                 }
@@ -567,12 +635,14 @@ int prompterCheckOTD(struct PromptInst *inst, const char *file, char **project, 
             }
             if (bstr != 0) {
                 if (StarRec_BStrClose(&bstr) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_081283e8);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt_CheckOTD: prompterCheckOTDFileData, StarRec_BStrClose() failed");
                 }
             }
             if (io != 0) {
                 if (StarRec_IoFileClose(&io) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08128430);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt_CheckOTD: prompterCheckOTDFileData, StarRec_IoFileClose() failed");
                 }
             }
         }

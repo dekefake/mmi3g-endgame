@@ -1,12 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "recorder.h"
 
-extern char s_0814acec[], s_08152db0[], s_08152df0[], s_08152e30[], s_08152e70[], s_08152eb4[], s_08152ef8[],
-    s_08152f3c[], s_08152f84[], s_08152fc4[], s_08153000[], s_0815303c[], s_0815308c[], s_081530c4[], s_08153100[],
-    s_08153140[], s_08153144[], s_0815318c[], s_081531d8[], s_08153224[], s_0815326c[], s_081532b8[], s_08153304[],
-    s_08153360[], s_081533b0[], s_08153400[], s_0815343c[], s_0815348c[], s_081534d8[], s_08153524[], s_0815355c[],
-    s_081535a8[], s_081535e4[];
-
 static inline int sRecorder_PersDataGetMemoAttributes(struct sRecorder *rec, const char *name, char **group,
                                                       char **dec, int *time)
 {
@@ -22,25 +16,33 @@ static inline int sRecorder_PersDataGetMemoAttributes(struct sRecorder *rec, con
     int end;
 
     if (rec == 0) {
-        CDC_ThrowMsg(0, s_08153144, s_0814acec, 3358, 1, 1);
+        CDC_ThrowMsg(0, "sRecorder_PersDataGetMemoAttributes(): invalid parameter \"pRecorder\".",
+            "sss/SW/memorecorder/recorder.c", 3358, 1, 1);
         ret = 1;
     } else if (*name == 0) {
-        CDC_ThrowMsg(rec->cdispatcher, s_0815318c, s_0814acec, 3370, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "sRecorder_PersDataGetMemoAttributes(): invalid parameter \"(*pMemoName)\".",
+            "sss/SW/memorecorder/recorder.c", 3370, 1, 1);
         ret = 1;
     } else if (*group != 0) {
-        CDC_ThrowMsg(0, s_081531d8, s_0814acec, 3382, 1, 1);
+        CDC_ThrowMsg(0, "sRecorder_PersDataGetMemoAttributes(): invalid parameter \"(*ppMemoGroup)\".",
+            "sss/SW/memorecorder/recorder.c", 3382, 1, 1);
         ret = 1;
     } else if (dec == 0) {
-        CDC_ThrowMsg(0, s_08153224, s_0814acec, 3388, 1, 1);
+        CDC_ThrowMsg(0, "sRecorder_PersDataGetMemoAttributes(): invalid parameter \"ppMemoDec\".",
+            "sss/SW/memorecorder/recorder.c", 3388, 1, 1);
         ret = 1;
     } else if (*dec != 0) {
-        CDC_ThrowMsg(0, s_0815326c, s_0814acec, 3394, 1, 1);
+        CDC_ThrowMsg(0, "sRecorder_PersDataGetMemoAttributes(): invalid parameter \"(*ppMemoDec)\".",
+            "sss/SW/memorecorder/recorder.c", 3394, 1, 1);
         ret = 1;
     } else if (*time != 0) {
-        CDC_ThrowMsg(0, s_081532b8, s_0814acec, 3406, 1, 1);
+        CDC_ThrowMsg(0, "sRecorder_PersDataGetMemoAttributes(): invalid parameter \"(*pMemoTime)\".",
+            "sss/SW/memorecorder/recorder.c", 3406, 1, 1);
         ret = 1;
     } else if (rec->persDataConfigMgr == 0) {
-        CDC_ThrowMsg(rec->cdispatcher, s_08153304, s_0814acec, 3412, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher,
+            "sRecorder_PersDataGetMemoAttributes(): invalid parameter \"pRecorder->pPersDataConfigMgr\".",
+            "sss/SW/memorecorder/recorder.c", 3412, 1, 1);
         ret = 1;
     } else {
         i = 0;
@@ -58,22 +60,30 @@ static inline int sRecorder_PersDataGetMemoAttributes(struct sRecorder *rec, con
                     case 0:
                         if (StarRec_PAL_strcmp(name, key) == 0) {
                             if (ConfigMgr_GetValueIntegerElem(rec->persDataConfigMgr, prefix, key, 1, time) != 0) {
-                                CDC_ThrowMsg(rec->cdispatcher, s_08153360, s_0814acec, 3452, 1, 1);
+                                CDC_ThrowMsg(rec->cdispatcher,
+                                    "sRecorder_PersDataGetMemoAttributes(): ConfigMgr_GetValueIntegerElem() failed.",
+                                    "sss/SW/memorecorder/recorder.c", 3452, 1, 1);
                                 ret = 7;
                             } else if (ConfigMgr_GetValueStringElem(rec->persDataConfigMgr, prefix, key, 0, &value,
                                                                     &valueLen) != 0) {
-                                CDC_ThrowMsg(rec->cdispatcher, s_081533b0, s_0814acec, 3463, 1, 1);
+                                CDC_ThrowMsg(rec->cdispatcher,
+                                    "sRecorder_PersDataGetMemoAttributes(): ConfigMgr_GetValueStringElem() failed.",
+                                    "sss/SW/memorecorder/recorder.c", 3463, 1, 1);
                                 ret = 7;
                             } else {
                                 *dec = internStarRec_PAL_calloc(valueLen + 1, 1);
                                 if (*dec == 0) {
-                                    CDC_ThrowMsg(rec->cdispatcher, s_08153400, s_0814acec, 3473, 1, 1);
+                                    CDC_ThrowMsg(rec->cdispatcher,
+                                        "sRecorder_PersDataGetMemoAttributes(): no memory available.",
+                                        "sss/SW/memorecorder/recorder.c", 3473, 1, 1);
                                     ret = 2;
                                 } else {
                                     StarRec_PAL_strncpy(*dec, value, valueLen);
                                     *group = internStarRec_PAL_calloc(prefixLen + 1, 1);
                                     if (*group == 0) {
-                                        CDC_ThrowMsg(rec->cdispatcher, s_08153400, s_0814acec, 3486, 1, 1);
+                                        CDC_ThrowMsg(rec->cdispatcher,
+                                            "sRecorder_PersDataGetMemoAttributes(): no memory available.",
+                                            "sss/SW/memorecorder/recorder.c", 3486, 1, 1);
                                         ret = 2;
                                     } else {
                                         StarRec_PAL_strncpy(*group, prefix, prefixLen);
@@ -88,7 +98,9 @@ static inline int sRecorder_PersDataGetMemoAttributes(struct sRecorder *rec, con
                         result = 0;
                         break;
                     default:
-                        CDC_ThrowMsg(rec->cdispatcher, s_0815343c, s_0814acec, 3510, 1, 1);
+                        CDC_ThrowMsg(rec->cdispatcher,
+                            "sRecorder_PersDataGetMemoAttributes(): sRecorder_PersDataMemoGetName() failed.",
+                            "sss/SW/memorecorder/recorder.c", 3510, 1, 1);
                         ret = 7;
                         break;
                     }
@@ -98,7 +110,9 @@ static inline int sRecorder_PersDataGetMemoAttributes(struct sRecorder *rec, con
             case 9:
                 break;
             default:
-                CDC_ThrowMsg(rec->cdispatcher, s_0815348c, s_0814acec, 3522, 1, 1);
+                CDC_ThrowMsg(rec->cdispatcher,
+                    "sRecorder_PersDataGetMemoAttributes(): ConfigMgr_GetPrefixElem() failed.",
+                    "sss/SW/memorecorder/recorder.c", 3522, 1, 1);
                 ret = 7;
                 break;
             }
@@ -130,36 +144,46 @@ int Recorder_MemoAccessRequest(void *param, const char *name, const char **dec, 
     int time = 0;
 
     if (rec == 0) {
-        CDC_ThrowMsg(0, s_08152db0, s_0814acec, 12818, 1, 1);
+        CDC_ThrowMsg(0, "Recorder_MemoAccessRequest(): invalid parameter \"pvRecorder\".",
+            "sss/SW/memorecorder/recorder.c", 12818, 1, 1);
         ret = 1;
     } else if (name == 0) {
-        CDC_ThrowMsg(rec->cdispatcher, s_08152df0, s_0814acec, 12824, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): invalid parameter \"pMemoName\".",
+            "sss/SW/memorecorder/recorder.c", 12824, 1, 1);
         ret = 1;
     } else if (*name == 0) {
-        CDC_ThrowMsg(rec->cdispatcher, s_08152e30, s_0814acec, 12830, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): invalid parameter \"(*pMemoName)\".",
+            "sss/SW/memorecorder/recorder.c", 12830, 1, 1);
         ret = 1;
     } else if (dec == 0) {
-        CDC_ThrowMsg(rec->cdispatcher, s_08152e70, s_0814acec, 12836, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): invalid parameter \"ppMemoDecName\".",
+            "sss/SW/memorecorder/recorder.c", 12836, 1, 1);
         ret = 1;
     } else if (*dec != 0) {
-        CDC_ThrowMsg(rec->cdispatcher, s_08152eb4, s_0814acec, 12842, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): invalid parameter \"(*ppMemoDecName)\".",
+            "sss/SW/memorecorder/recorder.c", 12842, 1, 1);
         ret = 1;
     } else if (file == 0) {
-        CDC_ThrowMsg(rec->cdispatcher, s_08152ef8, s_0814acec, 12848, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): invalid parameter \"ppMemoIoHandle\".",
+            "sss/SW/memorecorder/recorder.c", 12848, 1, 1);
         ret = 1;
     } else if (*file != 0) {
-        CDC_ThrowMsg(rec->cdispatcher, s_08152f3c, s_0814acec, 12854, 1, 1);
+        CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): invalid parameter \"(*ppMemoIoHandle)\".",
+            "sss/SW/memorecorder/recorder.c", 12854, 1, 1);
         ret = 1;
     } else {
         if (StarRec_PAL_MutexWait(rec->mutex) != 0) {
-            CDC_ThrowMsg(rec->cdispatcher, s_08152f84, s_0814acec, 12863, 1, 1);
+            CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): StarRec_PAL_MutexWait() failed.",
+                "sss/SW/memorecorder/recorder.c", 12863, 1, 1);
             ret = 7;
         } else {
             if (rec->memoFileHandle != 0 || rec->memoMemHandle != 0) {
-                CDC_ThrowMsg(rec->cdispatcher, s_08152fc4, s_0814acec, 12874, 1, 1);
+                CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): a memo is already accessed.",
+                    "sss/SW/memorecorder/recorder.c", 12874, 1, 1);
                 ret = 7;
             } else if (sRecorder_CopyString(rec, name, &rec->memoInUse) != 0) {
-                CDC_ThrowMsg(rec->cdispatcher, s_08153000, s_0814acec, 12883, 1, 1);
+                CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): StarRec_IoFileInit() failed.",
+                    "sss/SW/memorecorder/recorder.c", 12883, 1, 1);
                 ret = 7;
             } else {
                 if (rec->memoName != 0 && StarRec_PAL_strcmp(rec->memoName, name) == 0) {
@@ -168,20 +192,27 @@ int Recorder_MemoAccessRequest(void *param, const char *name, const char **dec, 
                     } else {
                         stored = 0;
                         if (rec->state != 4 && rec->state != 5) {
-                            CDC_ThrowMsg(rec->cdispatcher, s_0815303c, s_0814acec, 12910, 1, 1);
+                            CDC_ThrowMsg(rec->cdispatcher,
+                                "Recorder_MemoAccessRequest(): requested memo is already recording audio data.",
+                                "sss/SW/memorecorder/recorder.c", 12910, 1, 1);
                             ret = 7;
                         } else if (rec->audio.buffer == 0 || rec->audio.samplesDone == 0) {
-                            CDC_ThrowMsg(rec->cdispatcher, s_0815308c, s_0814acec, 12917, 1, 1);
+                            CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): invalid encoding memory.",
+                                "sss/SW/memorecorder/recorder.c", 12917, 1, 1);
                             ret = 7;
                         } else if (StarRec_IoMemInit(&rec->memoMemHandle, rec->audio.buffer, rec->audio.samplesDone,
                                                      rec->audio.samplesDone, 0, 2) != 0) {
-                            CDC_ThrowMsg(rec->cdispatcher, s_081530c4, s_0814acec, 12929, 1, 1);
+                            CDC_ThrowMsg(rec->cdispatcher,
+                                "Recorder_MemoAccessRequest(): StarRec_IoMemInit() failed.",
+                                "sss/SW/memorecorder/recorder.c", 12929, 1, 1);
                             ret = 7;
                         } else if (StarRec_PAL_SemaWait(rec->semaCallback) != 0) {
-                            CDC_ThrowMsg(rec->cdispatcher, s_08153100, s_0814acec, 12936, 1, 1);
+                            CDC_ThrowMsg(rec->cdispatcher,
+                                "Recorder_MemoAccessRequest(): StarRec_PAL_SemaWait() failed.",
+                                "sss/SW/memorecorder/recorder.c", 12936, 1, 1);
                             ret = 7;
                         } else {
-                            *dec = s_08153140;
+                            *dec = "pcm";
                             *file = rec->memoMemHandle;
                         }
                     }
@@ -189,23 +220,31 @@ int Recorder_MemoAccessRequest(void *param, const char *name, const char **dec, 
                 if (ret == 0 && stored == 1) {
                     ret = sRecorder_PersDataGetMemoAttributes(rec, name, &group, &rec->memoDec, &time);
                     if (ret != 0) {
-                        CDC_ThrowMsg(rec->cdispatcher, s_081534d8, s_0814acec, 12962, 1, 1);
+                        CDC_ThrowMsg(rec->cdispatcher,
+                            "Recorder_MemoAccessRequest(): sRecorder_PersDataGetMemoAttributes() failed.",
+                            "sss/SW/memorecorder/recorder.c", 12962, 1, 1);
                     } else if (dynstring_init(&str) != 0) {
-                        CDC_ThrowMsg(rec->cdispatcher, s_08153524, s_0814acec, 12968, 1, 1);
+                        CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): dynstring_init() failed.",
+                            "sss/SW/memorecorder/recorder.c", 12968, 1, 1);
                         ret = 7;
                     } else {
                         ret = sRecorder_PersDataMemoGetFileName(rec, group, name, str);
                         if (ret != 0) {
-                            CDC_ThrowMsg(rec->cdispatcher, s_0815355c, s_0814acec, 12979, 1, 1);
+                            CDC_ThrowMsg(rec->cdispatcher,
+                                "Recorder_MemoAccessRequest(): sRecorder_PersDataMemoGetFileName() failed.",
+                                "sss/SW/memorecorder/recorder.c", 12979, 1, 1);
                         } else if (StarRec_IoFileInit(&rec->memoFileHandle, *str, 0, 2) != 0) {
-                            CDC_ThrowMsg(rec->cdispatcher, s_08153000, s_0814acec, 12988, 1, 1);
+                            CDC_ThrowMsg(rec->cdispatcher,
+                                "Recorder_MemoAccessRequest(): StarRec_IoFileInit() failed.",
+                                "sss/SW/memorecorder/recorder.c", 12988, 1, 1);
                             ret = 7;
                         } else {
                             *dec = rec->memoDec;
                             *file = rec->memoFileHandle;
                         }
                         if (dynstring_deInit(&str) != 0) {
-                            CDC_ThrowMsg(rec->cdispatcher, s_081535a8, s_0814acec, 13004, 1, 1);
+                            CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): dynstring_deInit() failed.",
+                                "sss/SW/memorecorder/recorder.c", 13004, 1, 1);
                             ret = 7;
                         }
                     }
@@ -232,7 +271,8 @@ int Recorder_MemoAccessRequest(void *param, const char *name, const char **dec, 
                 }
             }
             if (StarRec_PAL_MutexSignal(rec->mutex) != 0) {
-                CDC_ThrowMsg(rec->cdispatcher, s_081535e4, s_0814acec, 13049, 1, 1);
+                CDC_ThrowMsg(rec->cdispatcher, "Recorder_MemoAccessRequest(): StarRec_PAL_MutexSignal() failed.",
+                    "sss/SW/memorecorder/recorder.c", 13049, 1, 1);
                 ret = 7;
             }
         }

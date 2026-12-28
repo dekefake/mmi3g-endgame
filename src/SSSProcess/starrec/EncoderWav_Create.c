@@ -16,8 +16,6 @@ int MsgQueue_DeInit(void *queue);
 void *EncoderWav_Thread(void *arg) __asm__("FUN_080a0164");
 int EncoderWav_Create(struct EncoderWav **out, struct EncoderWavConfig *config) __asm__("FUN_080a0870");
 
-extern char s_0815e830[];
-
 int EncoderWav_Create(struct EncoderWav **out, struct EncoderWavConfig *config)
 {
     int ret = 0;
@@ -69,7 +67,7 @@ int EncoderWav_Create(struct EncoderWav **out, struct EncoderWavConfig *config)
                         ret = 8;
                     else if (MsgQueue_Init(codec, codec->config->queueSize) != 0)
                         ret = 8;
-                    else if (StarRec_PAL_ThreadInit(&codec->thread, s_0815e830, 3) != 0)
+                    else if (StarRec_PAL_ThreadInit(&codec->thread, "EncoderWav_EncoderThread", 3) != 0)
                         ret = 8;
                     else if (StarRec_PAL_ThreadCreate(codec->thread, EncoderWav_Thread, codec) != 0)
                         ret = 8;

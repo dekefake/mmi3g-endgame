@@ -44,6 +44,7 @@
 - `iofs-ipod.so`: iPod filesystem driver
 - `iofs-hbextdrive.so`: External MOST drive filesystem driver
 - `libmmfilter.so.1`: io-media filter support library
+- `io-media-generic`: 3G Basic media playback engine
 - `libqdb_cldr.so.1`: QDB CLDR collation
 - `libthirdparty_qdb_icu_3_5.so`: QDB ICU collation and conversion
 - `libmldr.so`: Harman ATAPI/CAM media loader
@@ -96,3 +97,4 @@
 - `dev-mv2trace`: MV2 trace resource manager
 - `ndr`: navigation dead reckoning server
 - `PSSBSSProcess`: phone and Bluetooth services process
+- `SSSProcess`: speech recognition and text-to-speech process

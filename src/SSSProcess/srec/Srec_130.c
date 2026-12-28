@@ -5,7 +5,7 @@ struct o4_l { char p[4]; int f; };
 struct o76_l { char p[76]; int f; };
 struct o8_l { char p[8]; int f; };
 struct s12 { char b[12]; };
-int FUN_080496d8();
+int bitarray_tst();
 
 int Srec_130(int v0, int v4) __asm__("FUN_080c1610");
 
@@ -28,7 +28,7 @@ int Srec_130(int v0, int v4)
     v20 = ((struct o4_l *)((struct o4_l *)v8)->f)->f;
     v24 = ((struct o4_l *)v8)->f;
 L80c166a:
-    if ((FUN_080496d8(v24, v28) == 0) && ((unsigned)v28 < (unsigned)v20)) {
+    if ((bitarray_tst(v24, v28) == 0) && ((unsigned)v28 < (unsigned)v20)) {
         v28 = (v28 + 1);
         v16 = ((struct o8_l *)(int)((struct s12 *)v12 + v16))->f;
         goto L80c166a;

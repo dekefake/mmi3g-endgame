@@ -44,7 +44,7 @@ struct xnode *xdoc_new(void) __asm__("FUN_0807f300");
 int xdoc_free(struct xnode *d) __asm__("FUN_0807f340");
 void xml_set_error_handler(void (*fn)(const char *msg)) __asm__("FUN_0807f380");
 
-#define xml_error_handler (*(void (**)(const char *))0x08380988)
+extern void (*xml_error_handler)(const char *) __asm__("d_08380988");
 
 struct xnode *xnode_new(int type)
 {

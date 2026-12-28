@@ -44,8 +44,8 @@ struct LangSet {
     int disabled;
 };
 
-extern int Lex_debug __asm__("d_08180bd0");
-extern int LangSet_last __asm__("d_0817fe24");
+extern int trace_steps;
+extern int Lex_log;
 
 void *internStarRec_PAL_malloc(int size);
 char *StarRec_PAL_strcat(char *dst, const char *src);
@@ -72,7 +72,7 @@ static inline unsigned short LangSet_Create(struct LangSet **out)
     *out = set;
     set->carts = 0;
     set->models = 0;
-    LangSet_last = 0;
+    Lex_log = 0;
     return 0;
 }
 
@@ -289,7 +289,7 @@ int LangSet_Read(int fd, int size, struct LangSet **out)
     if (err != 0)
         goto done;
     set = *out;
-    if (Lex_debug)
+    if (trace_steps)
         Lex_Trace("Reading G2P block from ARD file with %d bytes...\n", size);
     err = NetFile_ReadItems(fd, 0, 1, tag, 8);
     if (err != 0)

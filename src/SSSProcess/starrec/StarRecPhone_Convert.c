@@ -1,11 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 
-extern const char xsampa_longs[] __asm__("s_08179ee0");
-extern const char xsampa_vowels[] __asm__("s_08179ec4");
-extern const char xsampa_nasals[] __asm__("s_08179ed0");
-
 int Utf8_Next(const char **in, unsigned int *code) __asm__("FUN_081130cc");
 int StarRecPhone_Convert(char *to, const char *text, int language) __asm__("FUN_0810063c");
+
+const char phoneBeforeRhotic[] = "9:AEIOUYaou";
+const char phoneBeforeNasal[] = "69AEOaeijoulw@";
+const char phoneBeforeLong[] = "23AEOQUaeioruy@9'";
+const char *const phoneModifiers[7] = {":", phoneBeforeLong, "~", phoneBeforeNasal, "r", phoneBeforeRhotic, 0};
 
 #define XSAMPA_UNKNOWN (-0xffff)
 
@@ -144,7 +145,7 @@ int StarRecPhone_Convert(char *to, const char *text, int language)
                 if (p[-1] == 't')
                     p[-1] = symbol;
             } else if (symbol == ':') {
-                s = xsampa_longs;
+                s = phoneBeforeLong;
                 while (*s != 0) {
                     int c = *s++;
 
@@ -177,7 +178,7 @@ int StarRecPhone_Convert(char *to, const char *text, int language)
                     *p++ = symbol;
                 } else {
                     *p = symbol;
-                    s = xsampa_vowels;
+                    s = phoneBeforeRhotic;
                     while (*s != 0) {
                         if (*s++ == p[-1]) {
                             *p = '6';
@@ -187,7 +188,7 @@ int StarRecPhone_Convert(char *to, const char *text, int language)
                     p++;
                 }
             } else if (symbol == '~') {
-                s = xsampa_nasals;
+                s = phoneBeforeNasal;
                 while (*s != 0) {
                     int c = *s++;
 

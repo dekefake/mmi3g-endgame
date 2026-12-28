@@ -35,8 +35,6 @@ struct SPMConvert {
     char **text;
 };
 
-extern char s_0814888c[];
-
 int StarRec_PAL_MutexInit(void **mutex);
 int StarRec_PAL_SemaInit(void **sema, int count);
 int StarRec_PAL_ThreadInit(void **thread, const char *name, int priority);
@@ -125,7 +123,7 @@ struct SPMConvert *SPMConvert_Create(int queueSize, void *lists, void *cdispatch
     } else if (StarRec_PAL_MutexInit(&conv->abortMutex) != 0) {
         SPMConvert_Destroy(&conv);
         return 0;
-    } else if (StarRec_PAL_ThreadInit(&conv->thread, s_0814888c, 3) != 0) {
+    } else if (StarRec_PAL_ThreadInit(&conv->thread, "SPMConvertThread", 3) != 0) {
         SPMConvert_Destroy(&conv);
         return 0;
     } else if (StarRec_PAL_ThreadCreate(conv->thread, SPMConvertThread, conv) != 0) {

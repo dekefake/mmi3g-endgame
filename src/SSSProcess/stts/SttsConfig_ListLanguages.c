@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_081651ac[], s_081651ec[], s_081651f4[];
-
 int ConfigMgr_GetPrefixElem(void *mgr, int elem, const char **text, unsigned int *size);
 int SttsConfig_FindBinFile(struct SttsConfig *config, int *found) __asm__("FUN_080df7a4");
 int StarRec_PAL_strcmp(const char *a, const char *b);
@@ -43,14 +41,14 @@ int SttsConfig_ListLanguages(struct SttsConfig *config, char *list, int size)
     language = languages[0];
     while (ret == 0 && (err = ConfigMgr_GetPrefixElem(config->mgr, elem, &text, &textSize)) == 0) {
         elem++;
-        if (StarRec_PAL_strncmp(s_081651ec, text, 5) != 0)
+        if (StarRec_PAL_strncmp("STTS_", text, 5) != 0)
             continue;
         nvoices++;
         if (dynstring_reset(config->voice) != 0 || dynstring_nappend(config->voice, text, textSize) != 0) {
             ret = 1;
             continue;
         }
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, s_081651ac, &value, &length);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "Lang", &value, &length);
         if (err == 0) {
             ret = SttsConfig_GetSynthesizer(config, 0, &type);
             if (ret == 0) {
@@ -88,7 +86,7 @@ int SttsConfig_ListLanguages(struct SttsConfig *config, char *list, int size)
             if (out > list + size - 7)
                 ret = 1;
             else
-                out += StarRec_PAL_sprintf(out, s_081651f4, languages[i]);
+                out += StarRec_PAL_sprintf(out, "%s ", languages[i]);
         }
         if (out > list) {
             out--;

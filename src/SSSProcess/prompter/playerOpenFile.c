@@ -6,8 +6,6 @@ void *internStarRec_PAL_malloc(unsigned int size);
 
 int playerOpenFile(const char *path, const char *ext, void **file) __asm__("FUN_08061b24");
 
-extern char s_08131c6c[];
-
 int playerOpenFile(const char *path, const char *ext, void **file)
 {
     int ret = 0;
@@ -33,7 +31,7 @@ int playerOpenFile(const char *path, const char *ext, void **file)
             ret = 2;
         } else if (StarRec_PAL_strcpy(name, path) == 0) {
             ret = 4;
-        } else if (StarRec_PAL_strcat(name, s_08131c6c) == 0) {
+        } else if (StarRec_PAL_strcat(name, ".") == 0) {
             ret = 4;
         } else if (StarRec_PAL_strcat(name, ext) == 0) {
             ret = 4;

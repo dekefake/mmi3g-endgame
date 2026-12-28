@@ -22,7 +22,7 @@ struct StarRecInfo {
     int dims[3];
 };
 
-extern struct StarRecFile *StarRecFile_slots[] __asm__("d_081809c8");
+struct StarRecFile *StarRecFile_slots[64];
 
 int read_i4(int slot, void *data);
 int read_ni1(int slot, void *data, int count);

@@ -34,10 +34,9 @@ struct Phonetizer {
     void *lexicon;
 };
 
-extern int pnet_trace __asm__("d_08180bd0");
-extern int pnet_once __asm__("d_0817fe2c");
-extern char pnet_text[] __asm__("d_08180be8");
-extern const char s_0817a68c[], s_0817a6a0[], s_0817a628[];
+extern int trace_steps;
+int pnet_once = 1;
+extern char PNet_utf8[];
 
 int PNet_ToUtf8(const unsigned short *text, int begin, int end) __asm__("FUN_0810947c");
 int LexFind_Get(void *lexicon, const unsigned short *text, int len, int *found, unsigned short *mask,
@@ -61,18 +60,18 @@ int PNet_LookUp(struct Phonetizer *self, struct PNetText *net, struct PNetArc *f
     flags = 0;
     right = 0;
     whole = 0;
-    if (pnet_trace)
+    if (trace_steps)
         PNet_ToUtf8(net->text, first->begin, last->end);
     ret = LexFind_Get(self->lexicon, net->text + first->begin, last->end - first->begin, &found, &mask, &right, &whole,
                       &flags, net->options);
     if (ret != 0) {
         PNet_ToUtf8(net->text, first->begin, last->end);
-        StarRec_PAL_strcpy(net->message, s_0817a68c);
-        if (StarRec_PAL_strlen(pnet_text) <= 461)
-            StarRec_PAL_strcat(net->message, pnet_text);
+        StarRec_PAL_strcpy(net->message, "Error looking up \"");
+        if (StarRec_PAL_strlen(PNet_utf8) <= 461)
+            StarRec_PAL_strcat(net->message, PNet_utf8);
         else
-            StarRec_PAL_strcat(net->message, s_0817a6a0);
-        StarRec_PAL_strcat(net->message, s_0817a628);
+            StarRec_PAL_strcat(net->message, "(((TOO LONG)))");
+        StarRec_PAL_strcat(net->message, "\"");
     } else {
         if (found) {
             if (whole) {

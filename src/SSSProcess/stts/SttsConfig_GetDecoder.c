@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_08165200[];
-
 static inline int TagName_IsValid(const struct TagName *entry)
 {
     if (entry->name != 0)
@@ -27,7 +25,7 @@ int SttsConfig_GetDecoder(struct SttsConfig *config, int elem, struct DynString 
         ret = 1;
     } else if (config->decoders == 0) {
         ret = 2;
-    } else if (ConfigMgr_GetValueStringElem(config->mgr, config->voice->name, s_08165200, elem, &value, &size) != 0) {
+    } else if (ConfigMgr_GetValueStringElem(config->mgr, config->voice->name, "decoder", elem, &value, &size) != 0) {
         ret = 1;
     } else if (dynstring_reset(name) != 0) {
         ret = 1;

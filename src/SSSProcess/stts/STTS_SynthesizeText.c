@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_0816503c[], s_0816505c[], s_08165084[];
-
 static inline int Utf8_Get(const char **in, unsigned int *out)
 {
     unsigned int min;
@@ -68,7 +66,7 @@ int STTS_SynthesizeText(const char *text, void *handle, struct Stts *stts, void 
         return 0;
     if (stts->type == 1 || stts->type == STTS_TYPE_SVOX) {
         if (STTS_ConvertText(stts, text, stts->converted) != 0) {
-            STTS_Trace(s_0816503c);
+            STTS_Trace("STTSTag_ParseText() failed\n.");
         } else if (stts->converted->text != 0) {
             text = stts->converted->text;
         } else {
@@ -88,7 +86,7 @@ int STTS_SynthesizeText(const char *text, void *handle, struct Stts *stts, void 
         while (*in != 0) {
             err = Utf8_Get(&in, &c);
             if (!err)
-                return STTS_Trace(s_08165084);
+                return STTS_Trace("Corrupt UTF8 input\n");
             c = Text_ToAnsi(c);
             if (c > 0xff)
                 c = ' ';
@@ -98,7 +96,7 @@ int STTS_SynthesizeText(const char *text, void *handle, struct Stts *stts, void 
         text = out;
     }
     if (stts->type != STTS_TYPE_SVOX)
-        return STTS_Trace(s_0816505c);
+        return STTS_Trace("STTS_Synthesize: unsupported tts_type");
     ret = Svox_SynthString(stts->svox, text);
     if (ret == 0) {
         if (StarRec_PAL_MutexWait(stts->mutex) != 0) {

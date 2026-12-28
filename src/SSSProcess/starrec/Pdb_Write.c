@@ -34,8 +34,6 @@ struct PdbHeader {
     struct PdbEntry entries[1];
 };
 
-extern const char s_0815e95c[];
-
 void *StarRec_PAL_memcpy(void *dest, const void *src, unsigned int size);
 int sseGetData(void *source, int type, int offset, int *size, void *data);
 int Pdb_Write(struct Pdb *pdb, char *out) __asm__("FUN_080a4b40");
@@ -61,7 +59,7 @@ int Pdb_Write(struct Pdb *pdb, char *out)
         if (sseGetData(pdb->source, 1, 0, &size, &data) != 0)
             return 4;
     }
-    StarRec_PAL_memcpy(out, s_0815e95c, 7);
+    StarRec_PAL_memcpy(out, "PDB1.0", 7);
     out[7] = pdb->nentries;
     pos = pdb->nentries * 4 + 8;
     entry = (short *)(out + 8);

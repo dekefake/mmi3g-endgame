@@ -40,10 +40,6 @@ int MatcherPrepare(struct SPMMatcher *matcher, const char *name, struct SCLFile 
                    int section) __asm__("FUN_08078f34");
 int MatcherPrepareOneSCL(struct SPMMatcher *matcher, const char *path, const char *name) __asm__("FUN_0807bb70");
 
-extern char s_0814957c[], s_081495a8[], s_08148ed0[], s_08148ef8[], s_08148f50[], s_081495e0[], s_08149608[],
-    s_08148f7c[], s_08149634[], s_0814966c[], s_08149698[], s_081496c4[], s_081496f0[], s_08149720[], s_08149750[],
-    s_0814977c[], s_081497b0[], s_081497e4[], s_0814982c[], s_08149830[], s_08149864[], s_08149898[], s_081498a4[];
-
 static inline int MatcherPrepare_Version2(struct SPMMatcher *matcher, const char *name, struct SCLFile *file,
                                           struct SCL **scl)
 {
@@ -67,7 +63,7 @@ static inline int MatcherPrepare_Version2(struct SPMMatcher *matcher, const char
         matcher->state = 3;
         matcher->error = 3;
     } else if (SCLFile_GetData(file, &data, &size, 0) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08148ed0);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SCLGetContent() failed");
         matcher->state = 4;
         matcher->error = 6;
         ret = 0;
@@ -77,7 +73,7 @@ static inline int MatcherPrepare_Version2(struct SPMMatcher *matcher, const char
         internStarRec_PAL_free(data);
         data = 0;
     } else if (SCLFile_GetTitle(file, &title, 0) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08148ef8);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SCLGetSMLName() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
@@ -90,14 +86,14 @@ static inline int MatcherPrepare_Version2(struct SPMMatcher *matcher, const char
         data = 0;
         ret = 0;
     } else if (SCLFile_GetMaxLength(file, &maxLength, 0) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08148f50);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SCLGetMaxStrLen() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
         data = 0;
         ret = 0;
     } else if (SCLFile_GetEntries(file, &entries) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_081495e0);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SCLGetEntryCnt() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
@@ -109,13 +105,13 @@ static inline int MatcherPrepare_Version2(struct SPMMatcher *matcher, const char
         internStarRec_PAL_free(data);
         data = 0;
     } else if (SCLFile_GetIndex(file, &index, &indexCount) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149608);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SCLGetIndexArray() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
         data = 0;
     } else if (SCLFile_GetCollation(file, &column, 0) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08148f7c);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepare: SCLGetConvertCol() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
@@ -244,7 +240,7 @@ static inline int MatcherPrepareSML(struct SPMMatcher *matcher, const char *name
         matcher->state = 3;
         matcher->error = 3;
     } else if (SCLFile_GetData(file, &data, &size, 0) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_0814966c);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepareSML: SCLGetContent() failed");
         matcher->state = 4;
         matcher->error = 6;
         ret = 0;
@@ -254,7 +250,7 @@ static inline int MatcherPrepareSML(struct SPMMatcher *matcher, const char *name
         internStarRec_PAL_free(data);
         data = 0;
     } else if (SCLFile_GetTitle(file, (char **)&title, 0) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149698);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepareSML: SCLGetSMLName() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
@@ -267,28 +263,28 @@ static inline int MatcherPrepareSML(struct SPMMatcher *matcher, const char *name
         data = 0;
         ret = 0;
     } else if (SCLFile_GetMaxLength(file, &maxLength, 0) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_081496c4);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepareSML: SCLGetMaxStrLen() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
         data = 0;
         ret = 0;
     } else if (SCLFile_GetWordCount(file, &words, 0) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_081496f0);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepareSML: SCLGetSCLEntryCnt() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
         data = 0;
         ret = 0;
     } else if (SCLFile_GetCollation(file, &column, 0) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149720);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepareSML: SCLGetConvertCol() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
         data = 0;
         ret = 0;
     } else if (SCLFile_GetEntries(file, &entries) != 1) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_08149750);
+        CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepareSML: SCLGetSMLSize() failed");
         matcher->state = 4;
         matcher->error = 6;
         internStarRec_PAL_free(data);
@@ -395,7 +391,8 @@ static inline int MatcherPrepare2LCS(struct SPMMatcher *matcher, const char *nam
     if (matcher == 0 || file == 0 || name == 0) {
         ret = 0;
     } else if (matcher->multiList != 0) {
-        CDispatcher_SendError2Router(matcher->cdispatcher, s_081497e4);
+        CDispatcher_SendError2Router(matcher->cdispatcher,
+            "MatcherPrepareOneSCL: Only one Two List file can be loaded at one time.");
         matcher->state = 4;
         matcher->error = 6;
         ret = 0;
@@ -434,7 +431,7 @@ static inline int MatcherPrepare2LCS(struct SPMMatcher *matcher, const char *nam
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;
-            } else if (StarRec_PAL_strcat(matcher->multiList->names[i], s_0814982c) == 0) {
+            } else if (StarRec_PAL_strcat(matcher->multiList->names[i], "<") == 0) {
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;
@@ -449,7 +446,8 @@ static inline int MatcherPrepare2LCS(struct SPMMatcher *matcher, const char *nam
                     ret = 0;
                 }
             } else if (MatcherPrepare(matcher, matcher->multiList->names[i], file, &scls[i - 1], i) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, s_08149830);
+                CDispatcher_SendError2Router(matcher->cdispatcher,
+                    "MatcherPrepareOneSCL: MatcherPrepare2List() failed");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;
@@ -477,7 +475,7 @@ int MatcherPrepareOneSCL(struct SPMMatcher *matcher, const char *path, const cha
         ret = 0;
     } else {
         if (SCLFile_Open(path, &file, &temporary, &mode, &section, matcher->lists, matcher->cdispatcher) == 0) {
-            CDispatcher_SendError2Router(matcher->cdispatcher, s_0814957c);
+            CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherPrepareOneSCL: SCLListOpen() failed");
             if (matcher->state != 4) {
                 matcher->state = 4;
                 matcher->error = 6;
@@ -486,7 +484,8 @@ int MatcherPrepareOneSCL(struct SPMMatcher *matcher, const char *path, const cha
         } else if (temporary == 1) {
             matcher->state = 4;
             matcher->error = 6;
-            CDispatcher_SendError2Router(matcher->cdispatcher, s_081495a8);
+            CDispatcher_SendError2Router(matcher->cdispatcher,
+                "MatcherPrepareOneSCL: temporary list to prepare; error.");
             ret = 0;
         } else if (matcher->abort == 1) {
             matcher->state = 3;
@@ -498,25 +497,29 @@ int MatcherPrepareOneSCL(struct SPMMatcher *matcher, const char *path, const cha
             switch (version) {
             case 2:
                 if (MatcherPrepare_Version2(matcher, name, file, scls) != 1) {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_08149634);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "MatcherPrepareOneSCL: MatcherPrepare_Version2() failed");
                     ret = 0;
                 }
                 break;
             case 3:
                 if (MatcherPrepareSML(matcher, name, file, scls) != 1) {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_0814977c);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "MatcherPrepareOneSCL: MatcherPrepareSML() failed");
                     ret = 0;
                 }
                 break;
             case 4:
                 if (MatcherPrepare(matcher, name, file, scls, section) != 1) {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_081497b0);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "MatcherPrepareOneSCL: MatcherPrepareDBID() failed");
                     ret = 0;
                 }
                 break;
             case 5:
                 if (MatcherPrepare2LCS(matcher, name, file, scls, &count) != 1) {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, s_08149864);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "MatcherPrepareOneSCL: MatcherPrepare2LCS() failed");
                     ret = 0;
                 }
                 break;
@@ -535,9 +538,9 @@ int MatcherPrepareOneSCL(struct SPMMatcher *matcher, const char *path, const cha
                     ret = 0;
                 }
                 if (ret == 1 && matcher->abort == 0) {
-                    n = SPMMatch_TracerAddElem(matcher, s_08149898, name, size);
+                    n = SPMMatch_TracerAddElem(matcher, "SCL_Temp", name, size);
                     if (n == 4 || n == 5) {
-                        CDispatcher_SendError2Router(matcher->cdispatcher, s_081498a4);
+                        CDispatcher_SendError2Router(matcher->cdispatcher, "StoreSCL(): tracer limits exceeded.");
                         matcher->state = 4;
                         matcher->error = 5;
                         ret = 0;

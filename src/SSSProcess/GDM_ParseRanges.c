@@ -28,14 +28,6 @@ int GDM_BuildResult(struct Gdm *g, struct GcfNode *n, void **out) __asm__("FUN_0
 void GDM_SetLastError(struct Gdm *g, int code, int src) __asm__("FUN_0804f2bc");
 void GDM_AppendError(struct Gdm *g, const char *s) __asm__("FUN_0804f424");
 
-extern const char str_start[] __asm__("s_0811c16c");
-extern const char str_end[] __asm__("s_0811c174");
-extern const char str_conf[] __asm__("s_0811c178");
-extern const char str_fv[] __asm__("s_0811c180");
-extern const char str_toFv[] __asm__("s_0811c184");
-extern const char str_fromFv[] __asm__("s_0811c18c");
-extern const char str_listError[] __asm__("s_0811c194");
-
 int GDM_ParseRanges(struct Gdm *g, struct GcfNode *msg, struct GdmRangeList **out) __asm__("FUN_0804fa24");
 
 static int CountNodes(struct GcfNode *l)
@@ -78,16 +70,16 @@ int GDM_ParseRanges(struct Gdm *g, struct GcfNode *msg, struct GdmRangeList **ou
                     *out = o;
                     for (i = 0; i < cnt && ret == 0; i++, e = e->next) {
                         it = &o->items[i];
-                        ret = GDM_GetIntField(g, str_start, &it->start, e);
+                        ret = GDM_GetIntField(g, "start", &it->start, e);
                         if (ret == 0)
-                            ret = GDM_GetIntField(g, str_end, &it->end, e);
+                            ret = GDM_GetIntField(g, "end", &it->end, e);
                         if (ret == 0)
-                            ret = GDM_GetIntField(g, str_conf, &it->conf, e);
+                            ret = GDM_GetIntField(g, "conf", &it->conf, e);
                         if (ret == 0) {
                             node = 0;
-                            r = GCFStruct_GetNextFV4Name(e->value, str_fv, &node);
+                            r = GCFStruct_GetNextFV4Name(e->value, "fv", &node);
                             if (r != 0) {
-                                GDM_AppendError(g, str_toFv);
+                                GDM_AppendError(g, "->fv");
                                 if (r == 4)
                                     GDM_SetLastError(g, 19, 4);
                                 else
@@ -96,14 +88,14 @@ int GDM_ParseRanges(struct Gdm *g, struct GcfNode *msg, struct GdmRangeList **ou
                             } else {
                                 link = &it->results;
                                 if (node->type != 5) {
-                                    GDM_AppendError(g, str_toFv);
+                                    GDM_AppendError(g, "->fv");
                                     GDM_SetLastError(g, 21, 0);
                                     ret = 18;
                                 } else {
                                     for (p = node->value; p != 0 && ret == 0; ) {
                                         ret = GDM_BuildResult(g, p, link);
                                         if (ret != 0) {
-                                            GDM_AppendError(g, str_fromFv);
+                                            GDM_AppendError(g, "<-fv");
                                             ret = 24;
                                         } else {
                                             link = (void **)((char *)*link + 12);
@@ -116,7 +108,7 @@ int GDM_ParseRanges(struct Gdm *g, struct GcfNode *msg, struct GdmRangeList **ou
                     }
                 }
             } else {
-                GDM_AppendError(g, str_listError);
+                GDM_AppendError(g, " (list error)");
                 ret = 18;
                 GDM_SetLastError(g, 21, 0);
             }

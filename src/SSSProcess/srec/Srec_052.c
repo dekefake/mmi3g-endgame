@@ -5,9 +5,8 @@ struct o248_l { char p[248]; int f; };
 struct o80_l { char p[80]; int f; };
 struct o84_l { char p[84]; int f; };
 struct o96_l { char p[96]; int f; };
-extern char s_08161564[];
-int FUN_08048248();
-int FUN_0804acf0();
+int StarRec_PAL_strncmp();
+int atoi();
 int FUN_080b2742();
 int FUN_080b7958();
 int FUN_080bedf0();
@@ -57,9 +56,9 @@ L80b9996:
         v32 = (v32 + -1);
         v44 = 0;
         v48 = FUN_080bedf0(v0, *(int *)(int)((int *)(*(int *)(int)((int *)((struct o96_l *)((struct o248_l *)v0)->f)->f + v28)) + v32));
-        if (FUN_08048248(v48, (int)s_08161564, 12) == 0) {
+        if (StarRec_PAL_strncmp(v48, (int)"@voice:+vt+[", 12) == 0) {
             v52 = (v48 + 12);
-            v40 = FUN_0804acf0(v52);
+            v40 = atoi(v52);
             v40 = (v40 - v64);
             if (((v40 >= 0) && (v40 < v12)) && (*(int *)(int)((int *)v4 + v40) > *(int *)(int)((int *)((struct o120_l *)((struct o248_l *)v0)->f)->f + v28))) {
                 *(int *)(int)((int *)v4 + v40) = *(int *)(int)((int *)((struct o120_l *)((struct o248_l *)v0)->f)->f + v28);

@@ -35,17 +35,12 @@ struct mm_resolve {
     int x64;
 };
 
-extern const char msg_unlink_destroy[] __asm__("s_082a13c4");
-extern const char msg_unlink_keep[] __asm__("s_082a13e0");
-extern const char msg_unlink[] __asm__("s_082a1404");
-
 int iofunc_attr_unlock(void *attr);
 int iofunc_unlink(void *ctp, void *msg, void *attr, void *dattr, void *info);
 char *strerror(int e);
 void io_log(const char *module, int level, const char *fmt, ...) __asm__("FUN_0807c420");
 int mm_resolve(struct mm_resolve *r) __asm__("FUN_0807cb80");
 void obj_unlink(struct mm_object *o) __asm__("FUN_0807cdc0");
-
 int mm_unlink(void *ctp, struct mm_unlink_msg *msg, void *handle, void *reserved) __asm__("FUN_0807d100");
 
 int mm_unlink(void *ctp, struct mm_unlink_msg *msg, void *handle, void *reserved)
@@ -74,7 +69,7 @@ int mm_unlink(void *ctp, struct mm_unlink_msg *msg, void *handle, void *reserved
                 if (e == 0) {
                     attr->namelen = 0;
                     if (attr->nlink == 0) {
-                        io_log(0, 7, msg_unlink_destroy, msg->path);
+                        io_log(0, 7, "unlink( '%s' ): destroying", msg->path);
                         iofunc_attr_unlock(attr);
                         obj_unlink(attr);
                         return 0;
@@ -87,6 +82,6 @@ int mm_unlink(void *ctp, struct mm_unlink_msg *msg, void *handle, void *reserved
             iofunc_attr_unlock(dattr);
         }
     }
-    io_log(0, 7, msg_unlink, msg->path, e ? strerror(e) : msg_unlink_keep);
+    io_log(0, 7, "unlink( '%s' ): %s", msg->path, e ? strerror(e) : "success, keeping the unlinked file");
     return e;
 }

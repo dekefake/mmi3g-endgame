@@ -23,9 +23,10 @@ source. Links with ld 2.16.1. Harman's code is GCC 3.4.4 `-Os -fdelayed-branch -
 
 ## mme-becker
 
-All in-scope MME code is built from source; only proprietary third-party code with no source stays in asm: Gracenote
-(`gn*`, `_dbi_*`, `uXML*`, `db_*`), the WMA decoder/parser (`prv*`, `audec*`, `msaudio*`) and the DVD-IFO metadata
-library (`dvdMetaData*`, `dvdA*`). Links with ld 2.15 `-E`. MME code is QNX GCC 2.95 `-O1 -fno-function-cse
+All MME code is built from source, and so are Gracenote's library (`src/gracenote`) and the first half of the WMA decoder and ASF parser
+(`src/wmadec`). Open: the WMA decoder's second half (08094280-080a7da0), the parked functions of the first and Gracenote's `gn_encrypt`,
+`gn_decrypt` and `gn_crypt2_*`-`gn_crypt4_*`. Code that loads, builds or holds keys, client IDs or licences stays in asm for good
+(`research/mme-becker.md`). Links with ld 2.15 `-E`. MME code is QNX GCC 2.95 `-O1 -fno-function-cse
 -fno-delayed-branch`; each cobjects line carries its data section addresses.
 
 ## io-media-nvidia
@@ -35,20 +36,6 @@ All code is built from source. Strings, tables and vtables no source defines and
 still read from the firmware file.
 Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-pointer`, `wms_control` 3.3.5 `-O2`
 (`research/WHOLE-BINARY.md` section 3).
-
-## io-media-generic
-
-QNX's io-media with its stock graph modules, on the 3G Basic only (`make bnav io-media-generic-verify`). What it shares
-with `io-media-nvidia` and mme-becker builds from their sources (`src/io-media/`). Its own graph modules (track players,
-track copier, file writers, `cdda_parser`, `queue_filter`, `wms_streamer`) stay asm and are not planned. Links with ld 2.15,
-GCC 2.95 (`research/io-media-generic.md`).
-
-## SSSProcess
-
-The speech services process (`usr/bin/SSSProcess`), C, about 2270 functions: GCF services, audio matrix, memo
-recorder, uni audio reader. It links from firmware asm with `tools/linkasm.py` (`hashorder split`); C objects go into
-`layout/SSSProcess.cobjects` one function at a time. Looks like PSSBSSProcess's GCC 3.4.4 `-Os -fno-gcse` and shares
-its `main.c` skeleton (`research/SSSProcess.md`).
 
 ## pci-sh7785
 

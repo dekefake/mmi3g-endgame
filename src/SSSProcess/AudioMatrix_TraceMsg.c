@@ -41,5 +41,5 @@ void AudioMatrix_TraceMsg(struct AmxMatrix *m, const char *name, AmxTraceFn cb, 
         break;
     }
     if (err == 0)
-        cb(str_AMX, n, 0, 0, str_CH, name, data);
+        cb("AMX ", n, 0, 0, "CH", name, data);
 }

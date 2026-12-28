@@ -8,7 +8,6 @@ struct ConceptParam {
 };
 
 void *internStarRec_PAL_realloc(void *p, unsigned int size);
-extern unsigned short d_0817f634[];
 
 int prompter_GetDisplayText(struct PromptInst *inst, int id, struct ConceptParam **params,
                             void **text) __asm__("FUN_080615f0");
@@ -121,7 +120,7 @@ int prompter_GetDisplayText(struct PromptInst *inst, int id, struct ConceptParam
                                         } else {
                                             switch (params[value]->type) {
                                             case 0:
-                                                src = d_0817f634;
+                                                src = prompt_texts.none;
                                                 break;
                                             case 2:
                                                 src = params[value]->data;

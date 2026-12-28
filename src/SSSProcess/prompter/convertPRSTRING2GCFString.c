@@ -5,8 +5,6 @@ int StarRecUniConv_Init(void **conv, const char *charset, int a, int b, int c);
 int StarRecUniConv_Deinit(void **conv);
 int StarRecUniConv_XToUTF8(void *conv, const void *in, char **out, unsigned int *len);
 
-extern char s_08131c5c[];
-
 int convertPRSTRING2GCFString(const unsigned short *in, char **out)
 {
     int ret;
@@ -22,7 +20,7 @@ int convertPRSTRING2GCFString(const unsigned short *in, char **out)
     } else {
         len = 0;
         conv = 0;
-        if (StarRecUniConv_Init(&conv, s_08131c5c, 0, 0, 0) != 0) {
+        if (StarRecUniConv_Init(&conv, "ISO-10646-UCS-2", 0, 0, 0) != 0) {
             ret = 0;
         } else if (StarRecUniConv_XToUTF8(conv, in, out, &len) != 0) {
             ret = 0;

@@ -16,8 +16,6 @@ int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n);
 int IdNames_Get(struct IdNames *names, int id, char **name) __asm__("FUN_080ada44");
 
-extern char s_08160114[];
-
 int IdNames_Get(struct IdNames *names, int id, char **name)
 {
     char text[20];
@@ -55,7 +53,7 @@ int IdNames_Get(struct IdNames *names, int id, char **name)
                     names->names = added;
                 else
                     prev->next = added;
-                StarRec_PAL_sprintf(text, s_08160114, id);
+                StarRec_PAL_sprintf(text, "%i", id);
                 copy = internStarRec_PAL_calloc(StarRec_PAL_strlen(text) + 1, 1);
                 added->name = copy;
                 if (copy == 0) {

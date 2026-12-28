@@ -11,12 +11,6 @@ int prompterSendPlayTTSResp(struct GCFStruct *gcf, void *cdispatcher, const char
 
 int prompt_PlayTTS(void *arg, struct GCFStruct *gcf) __asm__("FUN_0805bae4");
 
-extern char s_08128744[], s_081297c0[], s_081297ec[], s_08129814[], s_08129844[], s_0812987c[], s_081298a0[],
-    s_081298d0[], s_08129904[], s_08129910[], s_08129938[], s_08129968[], s_081299a4[], s_081299ec[], s_08129a10[],
-    s_08129a24[], s_08129a60[];
-
-extern char s_0811e534[];
-
 int prompt_PlayTTS(void *arg, struct GCFStruct *gcf)
 {
     struct PromptComp *comp = 0;
@@ -34,77 +28,87 @@ int prompt_PlayTTS(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_081297c0);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompt_PlayTTS: Invalid parameter pGCFStrct");
             ret = 1;
         } else if (gcf->type != 1) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_081297ec);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompt_PlayTTS: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08129814);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompt_PlayTTS: Can't create response header");
             ret = 1;
         } else {
-            if (prompterGetPrompterInstance(comp, s_0811e534, &inst, &domain) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_08129844);
-                status = s_08128744;
+            if (prompterGetPrompterInstance(comp, "SDS", &inst, &domain) != 1) {
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompt_PlayTTS: prompterGetPrompterInstance() failed");
+                status = "PROMPTER_ERROR";
             } else if (inst == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812987c);
-                status = s_08128744;
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompt_PlayTTS: Invalid domain name");
+                status = "PROMPTER_ERROR";
             } else {
                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_081298a0);
+                    CDispatcher_SendError2Router(comp->cdispatcher, "prompt_PlayTTS: StarRec_PAL_MutexWait() failed");
                 }
                 if (inst->running == 1) {
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_081298d0);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompt_PlayTTS: StarRec_PAL_MutexSignal() failed");
                     }
-                    status = s_08129a10;
+                    status = "PROMPTER_RUNNING";
                 } else {
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_081298d0);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompt_PlayTTS: StarRec_PAL_MutexSignal() failed");
                     }
-                    if (GCFStruct_GetString(gcf, s_08129904, &text) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08129910);
-                        status = s_08128744;
+                    if (GCFStruct_GetString(gcf, "tts_string", &text) != 0) {
+                        CDispatcher_SendError2Router(comp->cdispatcher, "prompt_PlayTTS: Can not get TTS string");
+                        status = "PROMPTER_ERROR";
                     } else if (StarRec_PAL_strlen(text) == 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_08129938);
-                        status = s_08128744;
+                        CDispatcher_SendError2Router(comp->cdispatcher, "prompt_PlayTTS: Invalid parameter tts_string");
+                        status = "PROMPTER_ERROR";
                     } else {
                         if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_081298a0);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompt_PlayTTS: StarRec_PAL_MutexWait() failed");
                         }
                         if (inst->gcf != 0 || inst->runningDomain != 0 || inst->running == 1) {
                             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_081298d0);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompt_PlayTTS: StarRec_PAL_MutexSignal() failed");
                             }
                             if (inst->gcf != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_08129968);
-                                status = s_08128744;
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompt_PlayTTS: pPromptInstHdl->pRespGCFStruct is not NULL");
+                                status = "PROMPTER_ERROR";
                             } else if (inst->runningDomain != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_081299a4);
-                                status = s_08128744;
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompt_PlayTTS: pPromptInstHdl->pRunningPromptDomainString is not NULL");
+                                status = "PROMPTER_ERROR";
                             } else {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_081299ec);
-                                status = s_08129a10;
+                                CDispatcher_SendError2Router(comp->cdispatcher, "prompt_PlayTTS: Prompt running yet");
+                                status = "PROMPTER_RUNNING";
                             }
                         } else {
                             inst->running = 1;
                             inst->gcf = resp;
                             inst->runningDomain = domain;
                             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_081298d0);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompt_PlayTTS: StarRec_PAL_MutexSignal() failed");
                             }
                             if (prompterPlay_StartPrompterThread(inst, 3, text, StarRec_PAL_strlen(text) + 1, 0) != 1) {
                                 inst->gcf = 0;
                                 inst->runningDomain = 0;
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_08129a24);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompt_PlayTTS: prompterPlay_StartPrompterThread() failed");
                                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_081298a0);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "prompt_PlayTTS: StarRec_PAL_MutexWait() failed");
                                 }
                                 inst->running = 0;
                                 if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_081298d0);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "prompt_PlayTTS: StarRec_PAL_MutexSignal() failed");
                                 }
-                                status = s_08128744;
+                                status = "PROMPTER_ERROR";
                             }
                         }
                     }
@@ -112,7 +116,7 @@ int prompt_PlayTTS(void *arg, struct GCFStruct *gcf)
             }
             if (status != 0) {
                 if (prompterSendPlayTTSResp(resp, comp->cdispatcher, status) != 1) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_08129a60);
+                    CDispatcher_SendError2Router(comp->cdispatcher, "prompt_PlayTTS: Unable to send response message");
                     GCFStruct_FreeGCFStruct(resp);
                     ret = 1;
                 }

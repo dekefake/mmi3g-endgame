@@ -13,8 +13,6 @@ void *internStarRec_PAL_malloc(unsigned int n);
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
 int MsgQueue_SendMsg(void *queue, void *msg, int prio);
 
-extern const char str_sendRack[] __asm__("s_0811bcdc");
-
 int GcfGdm_ChanSendRack(struct GdmChan *c) __asm__("FUN_0804bb14");
 
 int GcfGdm_ChanSendRack(struct GdmChan *c)
@@ -29,9 +27,10 @@ int GcfGdm_ChanSendRack(struct GdmChan *c)
     } else if (GcfGdm_GetQueue(c->ctx, &queue) != 0) {
         ret = 4;
     } else {
-        n = StarRec_PAL_strlen(str_sendRack) + 1;
+        n = StarRec_PAL_strlen("INTERNAL_SEND_RACK;") + 1;
         msg = internStarRec_PAL_malloc(n);
-        if (msg == 0 || StarRec_PAL_strncpy(msg, str_sendRack, n) == 0 || MsgQueue_SendMsg(queue, msg, 0x100) != 0)
+        if (msg == 0 || StarRec_PAL_strncpy(msg, "INTERNAL_SEND_RACK;", n) == 0 || MsgQueue_SendMsg(queue, msg,
+            0x100) != 0)
             ret = 4;
     }
     return ret;

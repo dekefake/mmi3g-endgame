@@ -18,9 +18,6 @@ void *internStarRec_PAL_malloc(unsigned int size);
 char *StarRec_PAL_strcpy(char *dst, const char *src);
 char *StarRec_PAL_strcat(char *dst, const char *src);
 
-extern char d_0813ef31[], s_0813ed18[], s_0813ed48[], s_0813ed7c[], s_0813eda8[], s_0813edd8[], s_0813ee04[],
-    s_0813ee14[], s_0813ee4c[], s_0813ee7c[], s_0813eea4[], s_0813eed0[], s_0813ef00[], s_0813ef38[], s_0813ef6c[];
-
 static inline int isSep(unsigned char c)
 {
     return c == '\\' || c == '/';
@@ -41,24 +38,25 @@ int SS_GetCatFilePath(void *cdispatcher, const char *dirname, const char *cat_di
     if (cdispatcher == 0) {
         ret = 0;
     } else if (dirname == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0813ed18);
+        CDispatcher_SendError2Router(cdispatcher, "SS_GetCatFilePath(), invalid parameter dirname");
         ret = 0;
     } else if (cat_dirname == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0813ed48);
+        CDispatcher_SendError2Router(cdispatcher, "SS_GetCatFilePath(), invalid parameter cat_dirname");
         ret = 0;
     } else if (cat == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0813ed7c);
+        CDispatcher_SendError2Router(cdispatcher, "SS_GetCatFilePath(), invalid parameter cat");
         ret = 0;
     } else if (filename == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0813eda8);
+        CDispatcher_SendError2Router(cdispatcher, "SS_GetCatFilePath(), invalid parameter filename");
         ret = 0;
     } else if (path == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0813edd8);
+        CDispatcher_SendError2Router(cdispatcher, "SS_GetCatFilePath(), invalid parameter path");
         ret = 0;
     } else {
         *path = 0;
-        if (CDispatcher_GetSvcConfig(cdispatcher, s_0813ee04, cat_dirname, &cfg) != 0 || cfg == 0 || cfg->type != 5) {
-            CDispatcher_SendError2Router(cdispatcher, s_0813ee14);
+        if (CDispatcher_GetSvcConfig(cdispatcher, "SpeechService", cat_dirname,
+            &cfg) != 0 || cfg == 0 || cfg->type != 5) {
+            CDispatcher_SendError2Router(cdispatcher, "SS_GetCatFilePath(), CDispatcher_GetSvcConfig() failed");
             ret = 0;
         } else {
             cfg = cfg->u.child;
@@ -75,7 +73,7 @@ int SS_GetCatFilePath(void *cdispatcher, const char *dirname, const char *cat_di
                         }
                     }
                 } else {
-                    CDispatcher_SendError2Router(cdispatcher, s_0813ee4c);
+                    CDispatcher_SendError2Router(cdispatcher, "SS_GetCatFilePath(), Invalid feature value type");
                     ret = 0;
                     found = 1;
                 }
@@ -84,26 +82,28 @@ int SS_GetCatFilePath(void *cdispatcher, const char *dirname, const char *cat_di
             }
             if (ret == 1) {
                 if (cfg == 0) {
-                    if (CDispatcher_GetSvcConfig(cdispatcher, s_0813ee04, dirname, &cfg) != 0 || cfg == 0 ||
+                    if (CDispatcher_GetSvcConfig(cdispatcher, "SpeechService", dirname, &cfg) != 0 || cfg == 0 ||
                         cfg->type != 2) {
-                        CDispatcher_SendError2Router(cdispatcher, s_0813ee14);
+                        CDispatcher_SendError2Router(cdispatcher,
+                            "SS_GetCatFilePath(), CDispatcher_GetSvcConfig() failed");
                         ret = 0;
                     }
                 }
                 if (ret == 1) {
                     if (cfg == 0) {
-                        CDispatcher_SendError2Router(cdispatcher, s_0813ee7c);
+                        CDispatcher_SendError2Router(cdispatcher, "SS_GetCatFilePath(), Invalid feature");
                         ret = 0;
                     } else if ((dir = cfg->u.str) == 0) {
-                        CDispatcher_SendError2Router(cdispatcher, s_0813eea4);
+                        CDispatcher_SendError2Router(cdispatcher, "SS_GetCatFilePath(), Invalid feature string");
                         ret = 0;
                     } else {
                         *path = internStarRec_PAL_malloc(StarRec_PAL_strlen(dir) + StarRec_PAL_strlen(filename) + 2);
                         if (*path == 0) {
-                            CDispatcher_SendError2Router(cdispatcher, s_0813eed0);
+                            CDispatcher_SendError2Router(cdispatcher, "SS_GetCatFilePath(), Can not allocate memory");
                             ret = 0;
                         } else if (StarRec_PAL_strcpy(*path, dir) == 0) {
-                            CDispatcher_SendError2Router(cdispatcher, s_0813ef00);
+                            CDispatcher_SendError2Router(cdispatcher,
+                                "SS_GetCatFilePath(), StarRec_PAL_strcpy() failed");
                             ret = 0;
                         } else {
                             len = StarRec_PAL_strlen(dir);
@@ -111,33 +111,39 @@ int SS_GetCatFilePath(void *cdispatcher, const char *dirname, const char *cat_di
                                 if (isSep((*path)[len - 1])) {
                                     if (isSep(filename[0])) {
                                         if (StarRec_PAL_strcat(*path, filename + 1) == 0) {
-                                            CDispatcher_SendError2Router(cdispatcher, s_0813ef38);
+                                            CDispatcher_SendError2Router(cdispatcher,
+                                                "SS_GetCatFilePath(), StarRec_PAL_strcat() failed");
                                             ret = 0;
                                         }
                                     } else {
                                         if (StarRec_PAL_strcat(*path, filename) == 0) {
-                                            CDispatcher_SendError2Router(cdispatcher, s_0813ef38);
+                                            CDispatcher_SendError2Router(cdispatcher,
+                                                "SS_GetCatFilePath(), StarRec_PAL_strcat() failed");
                                             ret = 0;
                                         }
                                     }
                                 } else {
                                     if (isSep(filename[0])) {
                                         if (StarRec_PAL_strcat(*path, filename) == 0) {
-                                            CDispatcher_SendError2Router(cdispatcher, s_0813ef38);
+                                            CDispatcher_SendError2Router(cdispatcher,
+                                                "SS_GetCatFilePath(), StarRec_PAL_strcat() failed");
                                             ret = 0;
                                         }
                                     } else {
-                                        if (StarRec_PAL_strcat(*path, d_0813ef31 + 3) == 0) {
-                                            CDispatcher_SendError2Router(cdispatcher, s_0813ef38);
+                                        if (StarRec_PAL_strcat(*path, "/") == 0) {
+                                            CDispatcher_SendError2Router(cdispatcher,
+                                                "SS_GetCatFilePath(), StarRec_PAL_strcat() failed");
                                             ret = 0;
                                         } else if (StarRec_PAL_strcat(*path, filename) == 0) {
-                                            CDispatcher_SendError2Router(cdispatcher, s_0813ef38);
+                                            CDispatcher_SendError2Router(cdispatcher,
+                                                "SS_GetCatFilePath(), StarRec_PAL_strcat() failed");
                                             ret = 0;
                                         }
                                     }
                                 }
                             } else {
-                                CDispatcher_SendError2Router(cdispatcher, s_0813ef6c);
+                                CDispatcher_SendError2Router(cdispatcher,
+                                    "SS_GetCatFilePath(), Invalid filepath length");
                                 ret = 0;
                             }
                         }

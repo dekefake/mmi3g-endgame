@@ -80,24 +80,6 @@ int SPMCompareInts(const unsigned *a, const unsigned *b) __asm__("FUN_0807a78c")
 int SPMCompareStringPtrs(const char **a, const char **b) __asm__("FUN_0807a7f4");
 int SPMSortStrings(const char **strings, unsigned count) __asm__("FUN_0807a7bc");
 
-const char str_dbid[] __asm__("s_08149544") = "DBID";
-const char msg_noResults[] __asm__("s_08149514") = "WriteResToBuffer(): Spellm returned no results.";
-const char msg_twoListStep4[] __asm__("s_081494dc") = "MatcherMatchOneSCL: Spellm_TwoListMatch_Step4() failed.";
-const char msg_twoListStep2[] __asm__("s_081494a4") = "MatcherMatchOneSCL: Spellm_TwoListMatch_Step2() failed.";
-const char fmt_matchListError[] __asm__("s_08149464") =
-    "MatcherMatchOneSCL(): Spellm_MatchList() failed with error %d.\n";
-const char msg_matchList[] __asm__("s_08149434") = "MatcherMatchOneSCL: Spellm_MatchList() failed.";
-const char msg_setTLMHandle[] __asm__("s_08149400") = "MatcherMatchOneSCL: Spellm_SetTLMHandle() failed.";
-const char msg_sclGetContent[] __asm__("s_081493d4") = "MatcherMatchOneSCL: SCLGetContent() failed.";
-const char msg_sclVersion[] __asm__("s_08149364") =
-    "MatcherMatchOneSCL: current SCL version doesn't corresponds to the SCL version used for the previous "
-    "matching.";
-const char msg_sclListOpen[] __asm__("s_08149338") = "MatcherMatchOneSCL: SCLListOpen() failed.";
-const char msg_smlLine[] __asm__("s_081492f0") =
-    "ResBufferUpdateSML: SMLFileGetLineAtIndex() for a previous file needed";
-const char msg_smlVersion2Line[] __asm__("s_081492a0") =
-    "ResBufferUpdateSML_Version2: SMLFileGetLineAtIndex() for a previous file needed";
-
 static inline int ResBufferUpdateSML_Version2(struct SPMMatcher *matcher, struct SPMMatchEntry *entries, int count,
                                               struct SCLFile *file)
 {
@@ -152,7 +134,8 @@ static inline int ResBufferUpdateSML_Version2(struct SPMMatcher *matcher, struct
                     line = entries[i].index - firstIndex - 1;
                     ret = SPMMatch_SeekLine(sml, index[line]);
                 } else {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, msg_smlVersion2Line);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ResBufferUpdateSML_Version2: SMLFileGetLineAtIndex() for a previous file needed");
                     ret = 0;
                 }
                 if (ret == 1) {
@@ -251,7 +234,8 @@ static inline int ResBufferUpdateSML(struct SPMMatcher *matcher, struct SPMMatch
                     line |= p[3];
                     ret = SPMMatch_SeekLine(sml, line);
                 } else {
-                    CDispatcher_SendError2Router(matcher->cdispatcher, msg_smlLine);
+                    CDispatcher_SendError2Router(matcher->cdispatcher,
+                        "ResBufferUpdateSML: SMLFileGetLineAtIndex() for a previous file needed");
                     ret = 0;
                 }
                 if (ret == 1) {
@@ -673,11 +657,11 @@ static inline int SPMMatch_InitDBIDResult(struct SPMMatcher *matcher, struct SCL
         else
             ret = SPMResult_SetEntry(matcher->result, 0, str, 0) == 1;
         if (ret == 1) {
-            len = StarRec_PAL_strlen(str_dbid);
+            len = StarRec_PAL_strlen("DBID");
             str = internStarRec_PAL_calloc(len + 1, 1);
             if (str == 0)
                 ret = 0;
-            else if (StarRec_PAL_memcpy(str, str_dbid, len) == 0)
+            else if (StarRec_PAL_memcpy(str, "DBID", len) == 0)
                 ret = 0;
             else
                 ret = SPMResult_SetEntry(matcher->result, 1, str, 0) == 1;
@@ -950,7 +934,7 @@ static inline int WriteResToBuffer(struct SPMMatcher *matcher, struct SCLFile *f
             }
         }
         if (count == 0)
-            CDispatcher_SendInfo2Router(matcher->cdispatcher, msg_noResults);
+            CDispatcher_SendInfo2Router(matcher->cdispatcher, "WriteResToBuffer(): Spellm returned no results.");
         if (SPMMatch_SortEntries(entries, count) != 1) {
             ret = 0;
         } else if (SPMResult_GetF28(matcher->result, &resultMode) != 1) {
@@ -997,7 +981,7 @@ int MatcherMatchOneSCL(struct SPMMatcher *matcher, const char *name, int mode)
     if (matcher != 0 && matcher->state != 3) {
         if ((rc = SCLFile_Open(name, &file, &temporary, &matcher->f112[0], &section, matcher->lists,
                                matcher->cdispatcher)) == 0) {
-            CDispatcher_SendError2Router(matcher->cdispatcher, msg_sclListOpen);
+            CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherMatchOneSCL: SCLListOpen() failed.");
             if (matcher->state != 4) {
                 matcher->state = 4;
                 matcher->error = 6;
@@ -1009,7 +993,9 @@ int MatcherMatchOneSCL(struct SPMMatcher *matcher, const char *name, int mode)
             ret = 0;
         } else if (matcher->f112[1] != 0) {
             if (version != matcher->f112[1]) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, msg_sclVersion);
+                CDispatcher_SendError2Router(matcher->cdispatcher,
+                    "MatcherMatchOneSCL: current SCL version doesn't corresponds to the SCL version used for the "
+                    "previous matching.");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;
@@ -1021,7 +1007,7 @@ int MatcherMatchOneSCL(struct SPMMatcher *matcher, const char *name, int mode)
         }
         if (ret == 1) {
             if ((rc = SCLFile_GetData(file, &data, &size, section)) != 1) {
-                CDispatcher_SendError2Router(matcher->cdispatcher, msg_sclGetContent);
+                CDispatcher_SendError2Router(matcher->cdispatcher, "MatcherMatchOneSCL: SCLGetContent() failed.");
                 matcher->state = 4;
                 matcher->error = 6;
                 ret = 0;
@@ -1034,7 +1020,8 @@ int MatcherMatchOneSCL(struct SPMMatcher *matcher, const char *name, int mode)
                 if (mode == 2) {
                     spellm = matcher->multiList->spellm;
                     if (Spellm_SetTLMHandle(spellm, matcher->multiList->twoListMatch) != 0) {
-                        CDispatcher_SendError2Router(matcher->cdispatcher, msg_setTLMHandle);
+                        CDispatcher_SendError2Router(matcher->cdispatcher,
+                            "MatcherMatchOneSCL: Spellm_SetTLMHandle() failed.");
                         matcher->state = 4;
                         matcher->error = 6;
                         ret = 0;
@@ -1051,9 +1038,10 @@ int MatcherMatchOneSCL(struct SPMMatcher *matcher, const char *name, int mode)
                         matcher->state = 4;
                         matcher->error = 6;
                         if (dynstring_reset(matcher->text) != 0)
-                            CDispatcher_SendError2Router(matcher->cdispatcher, msg_matchList);
+                            CDispatcher_SendError2Router(matcher->cdispatcher,
+                                "MatcherMatchOneSCL: Spellm_MatchList() failed.");
                         else if (dynstring_append(matcher->text,
-                                                  fmt_matchListError,
+                                                  "MatcherMatchOneSCL(): Spellm_MatchList() failed with error %d.\n",
                                                   err) == 0)
                             CDispatcher_SendError2Router(matcher->cdispatcher, *matcher->text);
                     }
@@ -1062,7 +1050,8 @@ int MatcherMatchOneSCL(struct SPMMatcher *matcher, const char *name, int mode)
                         if (Spellm_TwoListMatch_Step2(&matcher->multiList->twoListMatch, spellm, matcher->multiList->f16,
                                                       matcher->f32[3]) != 0) {
                             matcher->multiList->twoListMatch = 0;
-                            CDispatcher_SendError2Router(matcher->cdispatcher, msg_twoListStep2);
+                            CDispatcher_SendError2Router(matcher->cdispatcher,
+                                "MatcherMatchOneSCL: Spellm_TwoListMatch_Step2() failed.");
                             matcher->state = 4;
                             matcher->error = 6;
                             ret = 0;
@@ -1071,7 +1060,8 @@ int MatcherMatchOneSCL(struct SPMMatcher *matcher, const char *name, int mode)
                     if (mode == 2) {
                         if (Spellm_TwoListMatch_Step4(matcher->multiList->twoListMatch, spellm,
                                                       &matcher->multiList->pairs) != 0) {
-                            CDispatcher_SendError2Router(matcher->cdispatcher, msg_twoListStep4);
+                            CDispatcher_SendError2Router(matcher->cdispatcher,
+                                "MatcherMatchOneSCL: Spellm_TwoListMatch_Step4() failed.");
                             matcher->state = 4;
                             matcher->error = 6;
                             ret = 0;

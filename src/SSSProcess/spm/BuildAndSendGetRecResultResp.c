@@ -5,9 +5,6 @@ int CDispatcher_SendMsg2Router(void *cdispatcher, void *msg);
 void internStarRec_PAL_free(void *p);
 int BuildAndSendGetRecResultResp(void *cdispatcher, unsigned int status, struct GCFStruct *msg) __asm__("FUN_08070f58");
 
-extern char s_08143884[], s_081438b8[], s_081438c8[], s_081438dc[], s_081438e8[], s_081438f0[], s_081438fc[],
-    s_08143908[], s_08143920[], s_0814393c[];
-
 int BuildAndSendGetRecResultResp(void *cdispatcher, unsigned int status, struct GCFStruct *msg)
 {
     struct GCFMessage *gcf = 0;
@@ -21,7 +18,7 @@ int BuildAndSendGetRecResultResp(void *cdispatcher, unsigned int status, struct 
     if (cdispatcher == 0) {
         ret = 0;
     } else if (msg == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_08143884);
+        CDispatcher_SendError2Router(cdispatcher, "BuildAndSendGetRecResultResp: invalid parameter msg");
         ret = 0;
     } else if (GCFStruct_Init((struct GCFStruct **)&gcf) != 0) {
         ret = 0;
@@ -39,9 +36,9 @@ int BuildAndSendGetRecResultResp(void *cdispatcher, unsigned int status, struct 
     }
     if (ret == 1) {
         if (gcf != 0) {
-            if (GCFStruct_InitFV(&gcf->values, s_081438b8) != 0)
+            if (GCFStruct_InitFV(&gcf->values, "match_results") != 0)
                 ret = 0;
-            else if (GCFStruct_GetNextFV4Name(gcf->values, s_081438b8, &list) != 0)
+            else if (GCFStruct_GetNextFV4Name(gcf->values, "match_results", &list) != 0)
                 ret = 0;
             else {
                 list->value.list = 0;
@@ -50,7 +47,7 @@ int BuildAndSendGetRecResultResp(void *cdispatcher, unsigned int status, struct 
         }
     }
     if (ret == 1) {
-        if (GCFStruct_InitFV(&fv, s_081438c8) != 0) {
+        if (GCFStruct_InitFV(&fv, "match_confidence") != 0) {
             ret = 0;
         } else if (GCFStruct_SetFV_Value(fv, 3, 0) != 0 || GCFStruct_AppendFV(&gcf->gcf, fv) != 0) {
             GCFStruct_FreeFV(fv);
@@ -58,40 +55,40 @@ int BuildAndSendGetRecResultResp(void *cdispatcher, unsigned int status, struct 
         }
         if (ret == 1) {
             fv = 0;
-            if (GCFStruct_InitFV(&fv, s_081438dc) == 0) {
+            if (GCFStruct_InitFV(&fv, "spm_error") == 0) {
                 switch (status) {
                 case 1:
-                    if (GCFStruct_SetFV_Value(fv, 1, s_081438e8) != 0) {
+                    if (GCFStruct_SetFV_Value(fv, 1, "SPM_OK") != 0) {
                         GCFStruct_FreeFV(fv);
                         ret = 0;
                     }
                     break;
                 case 2:
-                    if (GCFStruct_SetFV_Value(fv, 1, s_081438f0) != 0) {
+                    if (GCFStruct_SetFV_Value(fv, 1, "SPM_BUSY") != 0) {
                         GCFStruct_FreeFV(fv);
                         ret = 0;
                     }
                     break;
                 case 3:
-                    if (GCFStruct_SetFV_Value(fv, 1, s_081438fc) != 0) {
+                    if (GCFStruct_SetFV_Value(fv, 1, "SPM_ABORTED") != 0) {
                         GCFStruct_FreeFV(fv);
                         ret = 0;
                     }
                     break;
                 case 4:
-                    if (GCFStruct_SetFV_Value(fv, 1, s_08143908) != 0) {
+                    if (GCFStruct_SetFV_Value(fv, 1, "SPM_ERROR_INVALID_LIST") != 0) {
                         GCFStruct_FreeFV(fv);
                         ret = 0;
                     }
                     break;
                 case 5:
-                    if (GCFStruct_SetFV_Value(fv, 1, s_08143920) != 0) {
+                    if (GCFStruct_SetFV_Value(fv, 1, "SPM_ERROR_NOT_ENOUGH_MEMORY") != 0) {
                         GCFStruct_FreeFV(fv);
                         ret = 0;
                     }
                     break;
                 case 6:
-                    if (GCFStruct_SetFV_Value(fv, 1, s_0814393c) != 0) {
+                    if (GCFStruct_SetFV_Value(fv, 1, "SPM_ERROR") != 0) {
                         GCFStruct_FreeFV(fv);
                         ret = 0;
                     }

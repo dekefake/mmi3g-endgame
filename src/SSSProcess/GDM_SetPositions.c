@@ -36,10 +36,6 @@ int GDM_BuildStatusReply(char **reply, struct GcfMsg *req, const char *status) _
 void GDM_SetLastError(struct Gdm *g, int code, int src) __asm__("FUN_0804f2bc");
 void GDM_SetError(struct Gdm *g, const char *s) __asm__("FUN_0804f5e4");
 
-extern const char str_positions[] __asm__("s_0811c1e0");
-extern const char str_ERROR[] __asm__("s_0811c1ec");
-extern const char str_OK[] __asm__("s_0811c1f4");
-
 int GDM_SetPositions(struct Gdm *g, const char *msg, char **out) __asm__("FUN_08050270");
 
 int GDM_SetPositions(struct Gdm *g, const char *msg, char **out)
@@ -67,7 +63,7 @@ int GDM_SetPositions(struct Gdm *g, const char *msg, char **out)
         } else {
             if (GdmDb_Check(g->f8) < 0) {
                 ret = 10;
-            } else if (GCFStruct_GetNextFV4Name(gcf->fields, str_positions, &node) != 0 || node == 0) {
+            } else if (GCFStruct_GetNextFV4Name(gcf->fields, "positions", &node) != 0 || node == 0) {
                 ret = 19;
             } else {
                 p = (struct GcfNode *)node->value;
@@ -88,16 +84,16 @@ int GDM_SetPositions(struct Gdm *g, const char *msg, char **out)
                         internStarRec_PAL_free(pos);
                     }
                     if (rest > 0) {
-                        GDM_SetError(g, str_positions);
+                        GDM_SetError(g, "positions");
                         ret = 18;
                         GDM_SetLastError(g, 21, 0);
                     }
                 }
             }
             if (ret != 0)
-                status = stringpool_add(pool, str_ERROR);
+                status = stringpool_add(pool, "ERROR");
             else
-                status = stringpool_add(pool, str_OK);
+                status = stringpool_add(pool, "OK");
             if (GDM_BuildStatusReply(&reply, gcf, status) != 0) {
                 ret = 25;
             } else {

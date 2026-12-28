@@ -9,8 +9,6 @@ int SSDsr_Finish(struct SSDsr *dsr) __asm__("FUN_080e9970");
 int SSDsr_IsRecogResultActive(struct SSDsr *dsr, int *active) __asm__("FUN_080e8898");
 int SSDsr_Reset(struct SSDsr *dsr) __asm__("FUN_080e9bc0");
 
-extern char s_08169044[], s_08169068[], s_081690b4[], s_081690f4[], s_08169144[], s_08169180[], s_081691bc[];
-
 int SSDsr_Reset(struct SSDsr *handle)
 {
     struct SSDsr *dsr;
@@ -24,41 +22,52 @@ int SSDsr_Reset(struct SSDsr *handle)
         if (dsr->timerStarted > 0)
             SSDsr_SetTimer(dsr, 0, 0);
         if (SSDsr_Finish(dsr) != 0 && dsr->router != 0)
-            CDispatcher_SendError2Router(dsr->router, s_08169044);
+            CDispatcher_SendError2Router(dsr->router, "ERROR: Reset SpeechService failed.");
     }
     if (dsr->resetLock != 0) {
         if (StarRec_PAL_MutexWait(dsr->resetLock) != 0) {
             if (dsr->router != 0)
-                CDispatcher_SendError2Router(dsr->router, s_08169068);
+                CDispatcher_SendError2Router(dsr->router,
+                    "ERROR: Reset SpeechService: StarRec_PAL_MutexWait() RSET_Lock_Mutex failed");
         } else {
             err = SSDsr_IsRecogResultActive(dsr, &active);
             if (err != 0) {
                 if (dsr->router != 0)
-                    CDispatcher_SendError2Router(dsr->router, s_081690b4);
+                    CDispatcher_SendError2Router(dsr->router,
+                        "ERROR: Reset SpeechService: SSDsr_IsRecogResultActive() failed");
                 if (StarRec_PAL_MutexSignal(dsr->resetLock) != 0 && dsr->router != 0)
-                    CDispatcher_SendError2Router(dsr->router, s_081690f4);
+                    CDispatcher_SendError2Router(dsr->router,
+                        "ERROR: Reset SpeechService: StarRec_PAL_MutexSignal() RSET_Lock_Mutex failed");
             } else if (active == 1) {
                 if (StarRec_PAL_SemaInit(&dsr->resetSema, 0) != 0) {
                     dsr->resetSema = 0;
                     if (StarRec_PAL_MutexSignal(dsr->resetLock) != 0 && dsr->router != 0)
-                        CDispatcher_SendError2Router(dsr->router, s_081690f4);
+                        CDispatcher_SendError2Router(dsr->router,
+                            "ERROR: Reset SpeechService: StarRec_PAL_MutexSignal() RSET_Lock_Mutex failed");
                     if (dsr->router != 0)
-                        CDispatcher_SendError2Router(dsr->router, s_08169144);
+                        CDispatcher_SendError2Router(dsr->router,
+                            "ERROR: Reset SpeechService: StarRec_PAL_SemaInit() failed");
                     return 0;
                 }
                 if (StarRec_PAL_MutexSignal(dsr->resetLock) != 0 && dsr->router != 0)
-                    CDispatcher_SendError2Router(dsr->router, s_081690f4);
+                    CDispatcher_SendError2Router(dsr->router,
+                        "ERROR: Reset SpeechService: StarRec_PAL_MutexSignal() RSET_Lock_Mutex failed");
                 if (StarRec_PAL_SemaWait(dsr->resetSema) != 0 && dsr->router != 0)
-                    CDispatcher_SendError2Router(dsr->router, s_08169180);
+                    CDispatcher_SendError2Router(dsr->router,
+                        "ERROR: Reset SpeechService: StarRec_PAL_SemaWait() failed");
                 if (StarRec_PAL_MutexWait(dsr->resetLock) != 0 && dsr->router != 0)
-                    CDispatcher_SendError2Router(dsr->router, s_08169068);
+                    CDispatcher_SendError2Router(dsr->router,
+                        "ERROR: Reset SpeechService: StarRec_PAL_MutexWait() RSET_Lock_Mutex failed");
                 if (StarRec_PAL_SemaDeInit(&dsr->resetSema) != 0 && dsr->router != 0)
-                    CDispatcher_SendError2Router(dsr->router, s_081691bc);
+                    CDispatcher_SendError2Router(dsr->router,
+                        "ERROR: Reset SpeechService: StarRec_PAL_SemaDeInit() failed");
                 if (StarRec_PAL_MutexSignal(dsr->resetLock) != 0 && dsr->router != 0)
-                    CDispatcher_SendError2Router(dsr->router, s_081690f4);
+                    CDispatcher_SendError2Router(dsr->router,
+                        "ERROR: Reset SpeechService: StarRec_PAL_MutexSignal() RSET_Lock_Mutex failed");
             } else {
                 if (StarRec_PAL_MutexSignal(dsr->resetLock) != 0 && dsr->router != 0)
-                    CDispatcher_SendError2Router(dsr->router, s_081690f4);
+                    CDispatcher_SendError2Router(dsr->router,
+                        "ERROR: Reset SpeechService: StarRec_PAL_MutexSignal() RSET_Lock_Mutex failed");
             }
         }
     }

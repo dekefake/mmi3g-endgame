@@ -93,6 +93,7 @@ while read -r addr src rest; do
     case $addr in ''|'#'*) continue ;; esac
     name=c_$addr
     [ "$addr" != 00000000 ] || { name=${src##*/}; name=c_new_${name%.*}; }
+    case $addr in v_*) name=$addr addr=${addr#v_} ;; esac
     sections=
     flags=
     for f in $rest; do

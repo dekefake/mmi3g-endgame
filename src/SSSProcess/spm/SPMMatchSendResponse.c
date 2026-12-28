@@ -4,8 +4,6 @@
 int SPMMatchCreateMsgFromGCFStruct(struct GCFStruct *gcf, void **msg) __asm__("FUN_0807f968");
 int SPMMatchSendResponse(struct SPMMatcher *matcher, struct GCFStruct *resp) __asm__("FUN_0807f994");
 
-extern char s_08149e30[], s_08149e70[];
-
 int SPMMatchSendResponse(struct SPMMatcher *matcher, struct GCFStruct *resp)
 {
     void *msg = 0;
@@ -15,10 +13,11 @@ int SPMMatchSendResponse(struct SPMMatcher *matcher, struct GCFStruct *resp)
         ret = 0;
     } else {
         if (SPMMatchCreateMsgFromGCFStruct(resp, &msg) != 1) {
-            CDispatcher_SendError2Router(matcher->cdispatcher, s_08149e30);
+            CDispatcher_SendError2Router(matcher->cdispatcher,
+                "SPMMatchSendResponse: SPMMatchCreateMsgFromGCFStruct() failed");
             ret = 0;
         } else if (CDispatcher_SendMsg2Router(matcher->cdispatcher, msg) != 0) {
-            CDispatcher_SendError2Router(matcher->cdispatcher, s_08149e70);
+            CDispatcher_SendError2Router(matcher->cdispatcher, "SPMMatchSendResponse: unable to send response message");
             ret = 0;
         }
         if (msg != 0)

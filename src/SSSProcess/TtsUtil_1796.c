@@ -5,5 +5,5 @@ int TtsUtil_1796(void) __asm__("FUN_080cd344");
 
 int TtsUtil_1796(void)
 {
-    return 135665620;
+    return (int)" ";
 }

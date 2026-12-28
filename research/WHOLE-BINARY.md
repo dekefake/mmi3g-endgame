@@ -2669,8 +2669,13 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
   Pieces no source owns are the strings of dropped functions.
 - **Is it `-ffunction-sections`?** Then every function with a literal pool is 4-aligned and the ones without a pool also start at 2 mod 4.
   The gap before the next one is `ld`'s zeros and says nothing about object borders; use `regroup.py --function-sections`.
-- **`char x[N] = ""`** of any N share one constant per file, with the size of the first user; N of 2, 4 and 8 have a machine mode and stay apart.
-  `regroup.py` does the same.
+- **`char x[N] = ""`** of any N share one constant per file, with the size of the first user. `regroup.py` does the same.
+- **Two halfword arrays back to back at 2 mod 4** are members of one struct or array: GCC aligns separate ones to 4 (SSSProcess `prompt_texts`).
+- **Strings that lie behind those of all later functions of the object**, or ahead of the first function's, are named constants
+  (`const char x[] = "..."`), not literals. So is a string that functions of different objects share.
+- **Which functions belong to the object before the libraries**: compare `.dynstr` once everything else is equal. An import that only comes behind
+  the libraries' blocks was first used by an object after them.
+- A library that keeps `_DYNAMIC` local (`0x1 0xfff1` in `layout/so/`) needs it hidden in the stub; `qnx_stub` does this.
 - **A constant at an odd address** is a local array's initializer list (`char esc[3] = { '+', '+', '+' }`): GCC aligns strings and
   global arrays to 4. Two variables back to back at an odd address are one array.
 - **A symbol plus a large offset** (`d_083a0907 + 0x1028d`) is another table's address. Name that table, or `--gc-sections` drops
@@ -6001,3 +6006,20 @@ addresses to the other's, so one set of sources and layouts builds both (`resear
 - Two different programs with common code (the two io-media) can share sources too: keep one program's addresses in the
   source and translate the labels and pool constants of the compiler output (`tools/relabel.py` with a `fwmap.py` map).
   Names, flags and layouts stay per binary. Compare the flags first: the same source can be another compiler's there.
+- A zero word in front of an object's `.rodata` can be link padding: an object that holds a 64-bit constant aligns its section to 8.
+  If adding such an object moves everything behind it by 4, start the `.link` section after the padding word.
+
+### Dropping the last units (io-media-generic)
+
+- Once objects cover all of `.text` and `.data`, link the `link_order.py` output without its `units/` entries. What the units still
+  covered is padding, or a function nobody noticed: compare the gaps between the `object` lines with the image.
+- A gap in `.rodata` or `.bss` ahead of an 8-aligned address: gas pads an object with an 8-aligned item at its end, `ld` in front of it.
+  An aligned start with an end off 8 means the original file goes on into the next source, so join them. QNX's `_Int64t` is
+  8-aligned, a plain `long long` is not; a range, error or server struct with one takes `__attribute__((aligned(8)))`.
+- Unreferenced words behind all `.bss` are commons, unreferenced ones between two objects a global of an object without other `.bss`.
+- Stubs for a link with ld 2.15 are linked with it too (`_GLOBAL_OFFSET_TABLE_` in `.dynsym`). A sizes list for `qnx_stub` holds the names
+  whose import size differs from any of the libraries' own entries, undefined ones included.
+- GCC 2.95 hoists the address of a named string out of a do/while(0) wrapper (GCSE) and sinks it back only at the same loop depth. A
+  numeric address is not hoisted (`mpega_parse_id3v1.c` keeps one for "Album").
+- A config text with stray carriage returns: Python's text mode turns its `\r` into `\n`; write them as escapes.
+- Names a pinned build on `main` needs stay in the `.link` file: `tools/pinned.py` reads its import and export lines.

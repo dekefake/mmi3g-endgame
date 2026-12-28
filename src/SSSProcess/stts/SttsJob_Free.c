@@ -4,7 +4,7 @@
 int STTS_Release(struct Stts *stts, void *owner) __asm__("FUN_080dd3bc");
 int SttsJob_Free(struct SttsJob **ref) __asm__("FUN_080dcac8");
 
-extern int d_0817f9ec;
+extern int stts_users;
 
 int SttsJob_Free(struct SttsJob **ref)
 {
@@ -37,16 +37,16 @@ int SttsJob_Free(struct SttsJob **ref)
             if (StarRec_PAL_ThreadWait(job->thread, &status) != 0 || StarRec_PAL_ThreadDeInit(&job->thread) != 0) {
                 ret = 10;
             } else if (job->owner != 0) {
-                if (STTS_Release(d_0817f9f0, job->owner) != 0)
+                if (STTS_Release(stts_engine, job->owner) != 0)
                     ret = 10;
                 else
-                    d_0817f9ec--;
+                    stts_users--;
             }
             if (ret == 0) {
-                if (d_0817f9ec == 0 && d_0817f9f0 != 0) {
-                    if (STTS_FreeEngine(d_0817f9f0) != 0)
+                if (stts_users == 0 && stts_engine != 0) {
+                    if (STTS_FreeEngine(stts_engine) != 0)
                         ret = 10;
-                    d_0817f9f0 = 0;
+                    stts_engine = 0;
                 }
                 if (MsgQueue_DeInit(&job->queue) != 0 || StarRec_PAL_SemaDeInit(&job->sema) != 0 ||
                     StarRec_PAL_MutexDeInit(&job->mutex) != 0 || StarRec_PAL_MutexDeInit(&job->textMutex) != 0 ||

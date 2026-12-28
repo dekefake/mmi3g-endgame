@@ -6,8 +6,6 @@ const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
 int DsrF_UpdateState(int handle) __asm__("FUN_080ae7e4");
 int DsrF_ProcessData(int handle) __asm__("FUN_080ae968");
 
-extern char s_0816023c[];
-
 int DsrF_ProcessData(int handle)
 {
     int ret = DsrF_CheckState(handle, DSR_ANY_STATE);
@@ -22,7 +20,7 @@ int DsrF_ProcessData(int handle)
             if (Srec_ProcessData(dsr->srec, dsr->state) == 0)
                 ret = DsrF_UpdateState(handle);
             else {
-                StarRec_PAL_strcpy(dsr->message, s_0816023c);
+                StarRec_PAL_strcpy(dsr->message, "fatal error processing PCM data: ");
                 StarRec_PAL_strcat(dsr->message, Srec_GetErrorText(dsr->srec));
                 ret = 21;
             }

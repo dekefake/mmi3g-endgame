@@ -5,8 +5,6 @@ int ident_get(void *ident, const char *name, unsigned int *value, int *size);
 int Srec_GetMelParams(void *ident, int *rate, int *high, int *order, int *flag4, int *flag0,
                       int *flag8) __asm__("FUN_080c0068");
 
-extern char s_0816148c[];
-
 int Srec_GetMelParams(void *ident, int *rate, int *high, int *order, int *flag4, int *flag0, int *flag8)
 {
     int error;
@@ -16,7 +14,7 @@ int Srec_GetMelParams(void *ident, int *rate, int *high, int *order, int *flag4,
     unsigned int bits;
 
     *rate = 0;
-    error = ident_get(ident, s_0816148c, &value, &size);
+    error = ident_get(ident, "MEL", &value, &size);
     if (error) {
         *flag4 = 0;
         *flag8 = 0;

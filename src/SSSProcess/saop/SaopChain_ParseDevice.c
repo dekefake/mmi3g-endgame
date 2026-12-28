@@ -3,8 +3,6 @@
 
 int strtoi(const char *s, unsigned int len, void *value);
 
-extern char s_0815693c[], s_08156940[];
-
 int SaopChain_ParseDevice(struct SaopChain *chain, const char *str, int *type, char **name, unsigned int *channels,
                            unsigned int *frames, unsigned int *latency, void **output)
 {
@@ -38,9 +36,9 @@ int SaopChain_ParseDevice(struct SaopChain *chain, const char *str, int *type, c
                     switch (i) {
                     case 0:
                         if (type != 0) {
-                            if (StarRec_PAL_strncmp(field, s_0815693c, len) == 0)
+                            if (StarRec_PAL_strncmp(field, "AMX", len) == 0)
                                 *type = 0;
-                            else if (StarRec_PAL_strncmp(field, s_08156940, len) == 0)
+                            else if (StarRec_PAL_strncmp(field, "PAL", len) == 0)
                                 *type = 1;
                             else
                                 *type = 2;

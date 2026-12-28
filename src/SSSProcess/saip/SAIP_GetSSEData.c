@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_0815ad84[];
-
 int SAIP_GetSSEData(struct Saip *saip, const char *id, char **data)
 {
     int err = 0;
@@ -13,7 +11,7 @@ int SAIP_GetSSEData(struct Saip *saip, const char *id, char **data)
     if (saip == 0)
         ret = 5;
     else if (saip->state <= 1) {
-        SAIP_SendError(saip, s_0815ad84);
+        SAIP_SendError(saip, "SAIP_GetSSEData(): IDLE state; SSE not initialized.");
         ret = 3;
     } else if ((err = sseGetDataString(saip->sse, id, 0, &len)) != 4506) {
         SAIP_SendSSEError(saip);

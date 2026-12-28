@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_08157ebc[];
-
 int SAIP_SendInfo(struct Saip *saip, const char *msg)
 {
     int res = 0;
@@ -17,7 +15,7 @@ int SAIP_SendInfo(struct Saip *saip, const char *msg)
     } else {
         if (dynstring_init(&str) != 0)
             err = 1;
-        else if (dynstring_append(str, s_08157ebc, saip->name, msg) != 0)
+        else if (dynstring_append(str, "%s:%s", saip->name, msg) != 0)
             err = 1;
         if (err == 1)
             res = CDispatcher_SendInfo2Router(saip->cdispatcher, msg);

@@ -26,7 +26,7 @@ struct ScoreTable {
 #define LEFT(chart, from, to) \
     ((chart)->left[((chart)->size - (from)) * ((chart)->size - (from) - 1) / 2 + ((chart)->size - (to))])
 
-extern int chart_once __asm__("d_0817fe70");
+int chartScores_once = 0;
 
 void Chart_InitScores(struct ScoreTable *chart, const struct ScoreRanges *ranges) __asm__("FUN_081134c0");
 
@@ -43,7 +43,7 @@ void Chart_InitScores(struct ScoreTable *chart, const struct ScoreRanges *ranges
     n = chart->size * (chart->size + 1) / 2;
     chart->left = internStarRec_PAL_calloc(4, n);
     if (chart->left == 0) {
-        CHART_FAIL(chart, chart_once);
+        CHART_FAIL(chart, chartScores_once);
         return;
     }
     for (j = 0; j < n; j++)

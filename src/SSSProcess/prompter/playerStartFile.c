@@ -13,10 +13,6 @@ struct PlayFileParam {
 
 int playerStartFile(struct PlayFileParam *param, struct PromptInst *inst) __asm__("FUN_08063e48");
 
-extern char s_081343a0[], s_08134428[], s_0813444c[], s_081344a8[], s_081345b0[], s_08134604[], s_08134638[],
-    s_0813467c[], s_081346b8[], s_081346f4[], s_08134734[], s_08134770[], s_08134784[], s_081347bc[], s_081347fc[],
-    s_08134810[], s_08134848[], s_08134880[], s_081348b8[], s_081348f0[], s_08134930[], s_08134964[];
-
 int playerStartFile(struct PlayFileParam *param, struct PromptInst *inst)
 {
     char *text = 0;
@@ -30,32 +26,39 @@ int playerStartFile(struct PlayFileParam *param, struct PromptInst *inst)
     if (inst == 0 || inst->cdispatcher == 0) {
         ret = 1;
     } else if (inst->shutdownMutex == 0) {
-        CDispatcher_SendError2Router(inst->cdispatcher, s_081345b0);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerStartFile(), invalid parameter pPromptInstHdl->pPromptShutdownMutex");
         ret = 1;
     } else if (param == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08134604);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompt: playerStartFile(), invalid parameter param");
     } else if (param->fileName == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08134638);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerStartFile(), invalid parameter param->file.fileName");
     } else {
         if (StarRec_PAL_MutexWait(inst->shutdownMutex) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0813467c);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerStartFile(), StarRec_PAL_MutexWait() failed");
         }
         if (inst->shutdownRunning != 1 && inst->f252 != 1 && inst->aborted != 1) {
             if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_081346b8);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerStartFile(), StarRec_PAL_MutexSignal() failed");
             }
             if (convertPRSTRING2GCFString(param->fileName, &text) != 1) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_081346f4);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerStartFile(), convertPRSTRING2GCFString() failed");
                 ret = 4;
             } else {
                 if (prompterAddSubdir2Filename(inst, text, &subName) != 1) {
                     ret = 4;
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_081347bc);
-                } else if (SS_GetMemoPath(inst->cdispatcher, s_081343a0, subName, &subPath) != 1) {
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerStartFile(), prompterAddSubdir2Filename() failed");
+                } else if (SS_GetMemoPath(inst->cdispatcher, "prompt_dirname", subName, &subPath) != 1) {
                     ret = 4;
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08134734);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerStartFile(), SS_GetPromptPath() subdir failed");
                 } else {
                     ret = playerPlayFile(subPath, inst);
                     if (ret == 0) {
@@ -64,19 +67,23 @@ int playerStartFile(struct PlayFileParam *param, struct PromptInst *inst)
                             internStarRec_PAL_free(subName);
                             subName = 0;
                         }
-                        if (SS_GetMemoPath(inst->cdispatcher, s_081343a0, text, &path) != 1) {
+                        if (SS_GetMemoPath(inst->cdispatcher, "prompt_dirname", text, &path) != 1) {
                             ret = 4;
-                            CDispatcher_SendError2Router(inst->cdispatcher, s_08134734);
+                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                "prompt: playerStartFile(), SS_GetPromptPath() subdir failed");
                         } else {
                             ret = playerPlayFile(path, inst);
                             if (ret == 0) {
                             } else if (ret == 3) {
                                 if (prompterAddSubdir2Filename(inst, text, &subName) != 1) {
                                     ret = 4;
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_081347bc);
-                                } else if (SS_GetMemoPath(inst->cdispatcher, s_08134770, subName, &vePath) != 1) {
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompt: playerStartFile(), prompterAddSubdir2Filename() failed");
+                                } else if (SS_GetMemoPath(inst->cdispatcher, "veprompt_dirname", subName,
+                                    &vePath) != 1) {
                                     ret = 4;
-                                    CDispatcher_SendError2Router(inst->cdispatcher, s_08134784);
+                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                        "prompt: playerStartFile(), SS_GetVEPromptPath() failed");
                                 } else {
                                     ret = playerPlayFile(vePath, inst);
                                     if (ret == 0) {
@@ -87,54 +94,69 @@ int playerStartFile(struct PlayFileParam *param, struct PromptInst *inst)
                                         }
                                         if (prompterAddSubdir2Filename(inst, text, &subName) != 1) {
                                             ret = 4;
-                                            CDispatcher_SendError2Router(inst->cdispatcher, s_081347bc);
-                                        } else if (SS_GetMemoPath(inst->cdispatcher, s_081347fc, subName,
+                                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                                "prompt: playerStartFile(), prompterAddSubdir2Filename() failed");
+                                        } else if (SS_GetMemoPath(inst->cdispatcher, "recogfile_dirname", subName,
                                                                   &recogPath) != 1) {
                                             ret = 4;
-                                            CDispatcher_SendError2Router(inst->cdispatcher, s_08134810);
+                                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                                "prompt: playerStartFile(), SS_GetRecogFilePath() failed");
                                         } else {
                                             ret = playerPlayFile(recogPath, inst);
                                             if (ret == 0) {
                                             } else if (ret == 3) {
-                                                if (playerSendErrorMsg2Router(inst, s_08134428, text) != 0) {
-                                                    CDispatcher_SendError2Router(inst->cdispatcher, s_0813444c);
+                                                if (playerSendErrorMsg2Router(inst,
+                                                    "prompt: Can not open prompt file ", text) != 0) {
+                                                    CDispatcher_SendError2Router(inst->cdispatcher,
+                                                        "prompt: Can not open prompt file");
                                                 }
                                                 if (inst->f180 == 1) {
                                                     dynstring_t *ds = 0;
 
                                                     if (dynstring_init(&ds) != 0) {
-                                                        CDispatcher_SendError2Router(inst->cdispatcher, s_08134848);
-                                                    } else if (dynstring_append(ds, s_081344a8, text) != 0) {
-                                                        CDispatcher_SendError2Router(inst->cdispatcher, s_08134880);
+                                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                                            "prompt: playerStartFile(), dynstring_init() failed !");
+                                                    } else if (dynstring_append(ds,
+                                                        "Prompter can not open file=\"%s\"", text) != 0) {
+                                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                                            "prompt: playerStartFile(), dynstring_append() failed !");
                                                     }
                                                     CDispatcher_SendInfo2Router(inst->cdispatcher, ds->str);
                                                     if (ds != 0) {
                                                         if (dynstring_deInit(&ds) != 0) {
-                                                            CDispatcher_SendError2Router(inst->cdispatcher, s_081348b8);
+                                                            CDispatcher_SendError2Router(inst->cdispatcher,
+                                                                "prompt: playerStartFile(), dynstring_deInit() failed "
+                                                                "!");
                                                         }
                                                     }
                                                 }
                                                 ret = 0;
                                                 if (inst->f92 != 0) {
                                                     if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                                                        CDispatcher_SendError2Router(inst->cdispatcher, s_081348f0);
+                                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                                            "prompt: playerStartVE(), playerRemoveLastSetMarkerLL() "
+                                                            "failed !");
                                                     }
                                                     inst->f92 = 0;
                                                 }
                                             } else {
-                                                CDispatcher_SendError2Router(inst->cdispatcher, s_08134930);
+                                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                                    "prompt: playerStartFile(), playerPlayFile() failed");
                                             }
                                         }
                                     } else {
-                                        CDispatcher_SendError2Router(inst->cdispatcher, s_08134930);
+                                        CDispatcher_SendError2Router(inst->cdispatcher,
+                                            "prompt: playerStartFile(), playerPlayFile() failed");
                                     }
                                 }
                             } else {
-                                CDispatcher_SendError2Router(inst->cdispatcher, s_08134930);
+                                CDispatcher_SendError2Router(inst->cdispatcher,
+                                    "prompt: playerStartFile(), playerPlayFile() failed");
                             }
                         }
                     } else {
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_08134930);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompt: playerStartFile(), playerPlayFile() failed");
                     }
                 }
                 SS_FreePath(subPath);
@@ -152,11 +174,13 @@ int playerStartFile(struct PlayFileParam *param, struct PromptInst *inst)
             }
         } else {
             if (StarRec_PAL_MutexSignal(inst->shutdownMutex) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_081346b8);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerStartFile(), StarRec_PAL_MutexSignal() failed");
             }
             if (inst->f92 != 0) {
                 if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08134964);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerStartFile(), playerRemoveLastSetMarkerLL() failed !");
                 }
                 inst->f92 = 0;
             }
@@ -164,7 +188,8 @@ int playerStartFile(struct PlayFileParam *param, struct PromptInst *inst)
         if (ret != 0) {
             if (inst->f92 != 0) {
                 if (playerRemoveLastSetMarkerLL(inst) != 0) {
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08134964);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerStartFile(), playerRemoveLastSetMarkerLL() failed !");
                 }
                 inst->f92 = 0;
             }

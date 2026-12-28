@@ -4,8 +4,6 @@
 int StarRec_LL_getLast(void *l, void *item);
 int StarRec_LL_removeLast(void *l);
 
-extern char s_081325cc[], s_08132614[], s_08132658[], s_0813269c[], s_081326e0[], s_08132728[], s_08132770[];
-
 int playerRemoveLastSetMarkerLL(struct PromptInst *inst)
 {
     struct PromptMarker *marker = 0;
@@ -16,35 +14,42 @@ int playerRemoveLastSetMarkerLL(struct PromptInst *inst)
         ret = 1;
     } else {
         if (StarRec_PAL_MutexWait(inst->markerDelayMutex) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081325cc);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerRemoveLastSetMarkerLL(), StarRec_PAL_MutexWait() failed");
         }
         if (StarRec_LL_isEmpty(inst->markers, &empty) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08132614);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerRemoveLastSetMarkerLL(), StarRec_LL_isEmpty() failed");
             ret = 4;
         } else if (empty != 1) {
             if (StarRec_LL_getLast(inst->markers, &marker) != 0) {
                 ret = 4;
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08132658);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerRemoveLastSetMarkerLL(), StarRec_LL_getLast() failed");
             } else if (marker == 0) {
                 ret = 4;
-                CDispatcher_SendError2Router(inst->cdispatcher, s_0813269c);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerRemoveLastSetMarkerLL(), linked list element invalid");
             } else {
                 if (marker->gcf != 0) {
                     if (GCFStruct_FreeGCFStruct(marker->gcf) != 0) {
                         ret = 4;
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_081326e0);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompt: playerRemoveLastSetMarkerLL(), GCFStruct_FreeGCFStruct() failed");
                     }
                 }
                 internStarRec_PAL_free(marker);
                 marker = 0;
                 if (StarRec_LL_removeLast(inst->markers) != 0) {
                     ret = 4;
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08132728);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerRemoveLastSetMarkerLL(), StarRec_LL_removeLast() failed");
                 }
             }
         }
         if (StarRec_PAL_MutexSignal(inst->markerDelayMutex) != 0) {
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08132770);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerRemoveLastSetMarkerLL(), StarRec_PAL_MutexSignal() failed");
         }
     }
     return ret;

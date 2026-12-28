@@ -1,12 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "lexfind.h"
 
-extern char s_08179f5c[];
-
 void Rps_Concat(struct Rps *rps, const char *text, ...)
 {
     va_list ap;
-    char *buf = StarRec_PAL_strcpy(rps->buf, s_08179f5c);
+    char *buf = StarRec_PAL_strcpy(rps->buf, "");
     unsigned int len = StarRec_PAL_strlen(buf);
 
     va_start(ap, text);

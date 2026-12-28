@@ -4,9 +4,6 @@
 int BuildAndSendGetRecResultResp(void *cdispatcher, int status, struct GCFStruct *msg) __asm__("FUN_08070f58");
 int SPM_MatchResetResultCB(void *data, struct GCFStruct *msg) __asm__("FUN_080737cc");
 
-extern char s_08144b5c[], s_0814612c[], s_08146160[], s_08146194[], s_081461c8[], s_081461fc[], s_08146240[],
-    s_0814627c[], s_081462b4[], s_08146304[];
-
 int SPM_MatchResetResultCB(void *data, struct GCFStruct *msg)
 {
     struct SPM *spm = data;
@@ -18,39 +15,40 @@ int SPM_MatchResetResultCB(void *data, struct GCFStruct *msg)
         return 1;
     matcher = spm->matcher;
     if (matcher == 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_0814612c);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchResetResultCB: no Matcher instance exists.");
         return 1;
     }
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146160);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchResetResultCB: Invalid GCF message type");
         return 0;
     }
     if (SPMCheck_GetState(matcher) == 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146194);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchResetResultCB: Matcher  not configured.");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) == 1)
             return 0;
         return 1;
     }
     if (SPMCheck_GetState(matcher) == 2) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_081461c8);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchResetResultCB: matching process running");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) == 1)
             return 0;
         return 1;
     }
     threadMsg = SPMMsg_Create(3);
     if (threadMsg == 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_081461fc);
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "SPM_MatchResetResultCB(): ***ERROR*** create msg for thread failed");
         BuildAndSendSimpleResp(spm->cdispatcher, 6, msg);
         return 1;
     }
     if (SPMInitResponse(&resp, msg) != 1) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146240);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchGetResultCB: SPMMatchInitRespGCFStruct() failed");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) == 1)
             return 0;
         return 1;
     }
-    if (SPMMsgAddGCFParam(threadMsg, s_08144b5c, resp) != 1) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_0814627c);
+    if (SPMMsgAddGCFParam(threadMsg, "result_GCFStruct", resp) != 1) {
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchGetResultCB: SPMMsgAddGCFStructParam() failed");
         SPMFreeResponse(&resp);
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) == 1)
             return 0;
@@ -58,12 +56,13 @@ int SPM_MatchResetResultCB(void *data, struct GCFStruct *msg)
     }
     if (MsgQueue_SendMsg(SPMMatch_GetQueue(matcher), threadMsg, 0) != 0) {
         SPMMsg_Free(&threadMsg);
-        CDispatcher_SendError2Router(spm->cdispatcher, s_081462b4);
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "SPM_MatchResetResultCB(): ***ERROR*** could not send msg to the convert thread");
         BuildAndSendGetRecResultResp(spm->cdispatcher, 6, msg);
         return 1;
     }
     if (StarRec_PAL_SemaWait(SPMMatch_GetDoneSema(spm->matcher)) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08146304);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchResetResultCB: StarRec_PAL_SemaWait() failed");
         BuildAndSendGetRecResultResp(spm->cdispatcher, 6, msg);
         return 1;
     }

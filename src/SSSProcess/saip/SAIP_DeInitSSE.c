@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_08157f44[], s_08157f70[];
-
 int SAIP_DeInitSSE(struct Saip *saip)
 {
     int ret = 1;
@@ -12,10 +10,10 @@ int SAIP_DeInitSSE(struct Saip *saip)
     else {
         if (saip->sse != 0) {
             if (saip->sseResult == 0) {
-                SAIP_SendError(saip, s_08157f44);
+                SAIP_SendError(saip, "SAIP_DeInitSSE():invalid SSEResult struct.");
                 ret = 3;
             } else if (sseDeInit(&saip->sse, &saip->sseResult) != 0) {
-                SAIP_SendError(saip, s_08157f70);
+                SAIP_SendError(saip, "SAIP_DeInitSSE(): sseDeInit() failed.");
                 ret = 8;
             }
         }

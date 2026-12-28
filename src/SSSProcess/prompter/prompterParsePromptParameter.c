@@ -11,8 +11,6 @@ void *internStarRec_PAL_realloc(void *p, unsigned int size);
 int prompterParsePromptParameter(struct GCFStruct *gcf, struct ConceptParam ***params,
                                  int *numParams) __asm__("FUN_08057034");
 
-extern char s_08122094[], s_0812209c[];
-
 int prompterParsePromptParameter(struct GCFStruct *gcf, struct ConceptParam ***params, int *numParams)
 {
     struct ConceptParam **tmp;
@@ -33,7 +31,7 @@ int prompterParsePromptParameter(struct GCFStruct *gcf, struct ConceptParam ***p
     } else if (numParams == 0) {
         ret = 6;
         *params = 0;
-    } else if (GCFStruct_GetNextFV4Name(*(void **)(&gcf->name + 1), s_08122094, &fv) != 0) {
+    } else if (GCFStruct_GetNextFV4Name(*(void **)(&gcf->name + 1), "params", &fv) != 0) {
         *params = 0;
         *numParams = 0;
     } else if (fv->type != 5) {
@@ -71,7 +69,7 @@ int prompterParsePromptParameter(struct GCFStruct *gcf, struct ConceptParam ***p
                         break;
                     case 2:
                         list[n]->type = 2;
-                        if (StarRecUniConv_Init(&conv, s_0812209c, 0, 0, 0) != 0) {
+                        if (StarRecUniConv_Init(&conv, "ISO-10646-UCS-2", 0, 0, 0) != 0) {
                             if (*list != 0) {
                                 internStarRec_PAL_free(*list);
                                 *list = 0;
@@ -159,7 +157,7 @@ int prompterParsePromptParameter(struct GCFStruct *gcf, struct ConceptParam ***p
                                         ret = 7;
                                     } else {
                                         list[n]->data.words[list[n]->count - 1] = word;
-                                        if (StarRecUniConv_Init(&conv, s_0812209c, 0, 0, 0) != 0) {
+                                        if (StarRecUniConv_Init(&conv, "ISO-10646-UCS-2", 0, 0, 0) != 0) {
                                             if (list != 0) {
                                                 if (list[n]->data.text != 0) {
                                                     internStarRec_PAL_free(list[n]->data.text);

@@ -1772,13 +1772,13 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   (io-media-nvidia `mediafs_status_thread.c`).
 - **Loop-invariant address computed after the counter's `mov #0` (2.95)**: a loop.c movable, hoisted to the
   preheader behind `i = 0`. Write the field in the loop (`d->mask >> i`, `d->mask &= ...`) rather than through a
-  pointer local set before the `for`, which is computed ahead of the counter (io-media-nvidia `graph_md_get.c`).
+  pointer local set before the `for`, which is computed ahead of the counter (io-media-nvidia `mm_devctl.c`).
 - **Large frame offset as a split base (`fp + 0x1fc`, `+ 36`) vs `mov.w 0x220; add r14` (2.95)**: a variably
   indexed array that is a member of a local struct gets its field offset added in `expand_assignment`/
   `expand_expr` and legitimized (SH splits offsets over 60); a separate local array keeps its `virtual-stack-vars`
   offset until instantiation, which builds the whole constant. Split such arrays out of the struct, declared right
   after it so the frame layout stays. For `@(r0,rB)` the second address operand goes into r0: `p = base; p += i;
-  s = *p;` puts the base there, `p[i]` the scaled index (io-media-nvidia `graph_md_get.c`).
+  s = *p;` puts the base there, `p[i]` the scaled index (io-media-nvidia `mm_devctl.c`).
 - **Signed vs unsigned 64-bit division looks identical per function**: the code is the same and the compare tools
   show the libcall literal as an unrelocated 0, so `__divdi3_i4` for `__udivdi3_i4` only shows up in the full
   link (a moved PLT slot and `.dynstr` entry). Check which helper the original's literal points at and bind it in
@@ -16657,3 +16657,109 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **A list or loop pointer that loses its register to a colder variable** (GCC 2.95): a second variable for the start, `for (v = first; v < last; v++)`, shortens the live range of `v` and
   raises its priority (devg-fpga `alloc_linear`, 46 to 11).
 - **`align * (width / align) + align` against `width / align * align + align`**: the operand order decides whether the quotient shares the register of the result.
+- **`i * 14 + 4` computed first and then added to the base, afresh at every use** (GCC 2.95): an assignment inside the call argument, `Read(base + (offset = i * 14 + 4) + 1, ...)`. As a plain expression
+  fold moves the constant out, and a statement before the call computes it ahead of the stack arguments. `(pgc = p->offset - 8) + table` gives the mirrored operand order (mme-becker `CAMG::PrintDiscInfo`, 780 to 36).
+- **Every reload register of a function one step off in the rotation from the first statement on** (GCC 2.95): a variable that stays 0 and is only returned, `int ret = 0; ... return ret;`. Its register
+  is replaced by the constant, but it still took its turn in the rotation.
+- **A `mova` table whose entries all lead to the instruction behind it, with the `braf` turned into a `bra`** (GCC 2.95): a switch that sets a variable to different values, overwritten right after it.
+- **A constant loaded into the variable's own register, then a scaled value added to it** (`mov.w =256,r10; add r1,r10`): two statements, `a = 256; a += skip;`.
+- **Two spilled or shared-register locals where the original keeps one per branch** (GCC 2.95): declare them in the block that uses them. A block-scoped constant (`uint64_t scale = 50; *out = a * b / scale;`)
+  also moves its load ahead of the other operand's work, which a literal in the expression does not (io-media-generic `units_to_bytes`, 171 to 16).
+- **`&local` read back through its call-saved register in one block and through a stack slot in the others**: an extra unsigned local in the arithmetic (`+= size - offset`, `offset = 0`) folds away and leaves
+  that register use (`rawfile_writer.c`, 194 to 0).
+- **The stack pop after a call with stack arguments sits before the next call instead of after it**: the statement in between was the condition of an `if`, even one with an empty body.
+- **A field's address set up ahead of a test that picks the stored value**: `p->x = c ? a : b;`, not two assignments.
+
+### GCC 2.95 `-O1` graph modules (io-media-generic)
+
+- **Score with registers masked and literal pools dropped first.** One reload more or less rotates every later reload register: a variant with 426 differing halfwords was 4 instructions from the
+  original, one with 374 was 12. Fix the structure on the masked listing, then look at the registers.
+- **A rotation of the reload registers that starts at one statement, with the same instructions**: code ahead of it was written twice and cross-jumped into one copy. Two `if`s with the same error call
+  instead of one `a || b` (`cam_trackplayer.c` `disc_open`, 29 to 0), or a conversion written in both arms of an `if` instead of `f(cond ? a : b)`. Stack slots still addressed through a
+  base register, where ours uses `@(r0,r14)`, point to the second form.
+- **Two identical `case` blocks that stay separate**: one call has another type (call against call_value), so they do not cross-jump.
+- **A temporary in r4:r5 where the original has the first free pair**: `.greg` lists its preferences. A variable passed on to a libgcc divide hands its r4 preference to what is copied into it; compute the
+  dividend in its own variable (`rest = end - t; left = rest / n;`).
+- **Success code first in the text while the error string is first in `.rodata`**: jump.c swapped the arms of a plain `if (bad) log(...); else { ...; return 0; }`. `if (err) { ...; return -1; } return 0;`
+  is swapped as well; `if (err) { ...; err = -1; } else err = 0; return err;` is not.
+- **Rounding down**: `n -= n % N` and `n = n / N * N` give different registers for 64-bit values; try both.
+- **`x == A || x == B` with adjacent constants** folds to a range test; two compares in the listing mean a `switch` or `if / else if`. A long `||` chain with the same body in both arms also allocates
+  differently from `if (a) { ... } else if (b) { ... }` (`cdda_find_dts`, 350 to 5).
+- **A pointer used once after a loop but computed ahead of it**: write the expression at its use (`memcpy(edge, buf + n - 6, 6)`); loop.c hoists it, and a variable set in front of the loop is scheduled
+  differently.
+- **A struct copied from a `const` template with loads moved ahead of the stores**, where the original keeps load and store in pairs: copy through a non-const cast, `*(struct t *)&template`.
+
+### Loops and exits at `-O` (GCC 2.95, Gracenote)
+
+- **A loop whose exit test stays at the top** (not copied to the bottom): the body declares its own variable, `while (1) { int received = 0; ... }`. The
+  block note stops the rotation.
+- **An exit block placed ahead of the loop it leaves**: the loop pass moved `{ ...; break; }` out. `goto done` or a `return` in its place keeps it in the loop.
+- **`bt` to an error block at the end against `bf` over one in place**: `if (p == NULL) return err; else { ... return x; }` gives the first, the same without `else` the second.
+  In a run of such checks the last can be a `goto` to the shared block and the earlier ones `return err;`: the copies are merged, but only the `return`s end the cse block, so
+  the pointer is loaded again after them.
+- **`""` (or any literal) twice in one stretch of `.rodata`**: GCC shares equal literals within a file, so the second one starts another object.
+- **Address in `r1` and value in `r2` for a plain `p->x = *q`, where ours has them the other way round**: `local-alloc.c` sorts two or three quantities by hand and compares quantity numbers,
+  not positions. With exactly three in the block, the first two are swapped and swapped back, so they are served in order of birth, not by priority. The third quantity can be the
+  address of a call that the listing shows in another block: `memcpy(...); ret = 4;` was written at the end of both arms and cross-jumped after allocation (`trackcopier_get_resource`,
+  2 to 0). When only a block's local registers are swapped, count its quantities in `.lreg` and try a shared tail written out in each arm.
+### GCC 2.95 branch: a whole tail of a function allocated differently
+
+- **From one point of a function on, block-local constants take the first register that is free (`mov.w =270,r2` next to a sum in r1), where ours gives every short-lived constant r1 and the sum r2**: the
+  original's pseudos went to global-alloc there, ours to local-alloc. With `OPTIMIZE_MODE_SWITCHING` the branch runs life analysis again after combine and never resets `REG_BASIC_BLOCK`: if a basic block
+  vanished in between, every pseudo behind it has a new block number and counts as global. No shape of the statements in the tail changes that; the cause is dead code just ahead of it, an `if` whose body flow
+  deletes (`if (format != LPCM) { rate = 0; bits = 0; }` with both variables overwritten or unused afterwards), which leaves no instruction. The body must survive jump1 and cse: a lone `x = 0`
+  or `x += 1` does not, two assignments, an `else` or a load does. Check with `-da`: the `Register N used ... in block M` lines of `.lreg` lose their `in block` from that point on
+  (mme-becker `CVMG::BuildDiscInfo`, 96 to 6; about 1000 variants of the tail had not moved it).
+- **Only registers and spill slots differ, and a variable is live from the start of the function although the listing sets it late**: an uninitialised read in an `if` whose body is dead
+  (`if (data_size == 0) error = 0; return x;`). It leaves no instruction, but only with `-gcc=nto2.95`, which runs life analysis once: the test survives global-alloc as a reference and a
+  conflict and goes in the pass after reload. The branch (`-gcc=2.95`) repeats the analysis after combine and drops both, and no source form was found that gives it there: check the compiler on the
+  neighbours before trying shapes (`convert_toc_for_storage`, 64 to 0). An empty asm that reads the variable shows where the read has to be.
+- **Allocation order**: compare floor_log2(refs) * refs / length from `.lreg`. One shared `goto done` for a repeated `return kind;` takes references from `kind` although the listing stays the same.
+
+### 64-bit fixed-point code and small helpers (GCC 3.4 -Os, SSSProcess's speech codec)
+
+- **A pointer parameter in `r0` and a colder variable in the register it came in**: the function returns the pointer. The caller's
+  listing shows it (`mov r0,r6` between two calls); no form of a `void` version gets there.
+- **The operands of `dmuls.l` swapped, and registers rotated from there on**: the product's operand order in the source, and which
+  copy of a factor it reads. `cur = x;` ahead of `sum += (long long)k * x` ends the life of `x` before the product.
+- **An inline helper that returns `long long`** though the caller takes the low word: with `int` the result gets a pseudo of its own.
+- **A loop-invariant shift or load** belongs in the loop's expression if its register comes out one step too early or late: as
+  a statement ahead of the loop it lives longer than when the loop pass moves it out.
+- **`exts.w` left in a loop with a 16-bit constant hoisted** is a 16-bit maximum: `level = (short)raw < -24576 ? -24576 : raw;`.
+- **A constant offset added after a call** (`frame * 2 + half`, the call, then `+26`) is an array member of a struct, not a flat array.
+- **An end pointer reduced separately from the walking pointer**: the bound is written in the loop condition, not kept in a variable.
+- **Tables in another order than their functions**: the functions share one source. In separate objects `linkasm.py` emits the table
+  range twice and the file grows by its size, although every function compares identical.
+- **A function at an address 2 mod 4 with a literal pool** cannot be an object of its own (its `.text` is aligned to 4): put it in
+  one source with the functions before it, from a start that is 0 mod 4. A zero halfword instead of a `nop` ends that source.
+
+### GCC 2.95 `-O` without `-fcse-follow-jumps` (Gracenote, `src/gracenote`)
+
+Most near misses came from what one cse block can see. It ends at a label and at the end of a loop note.
+
+- **A member or a function address reloaded although its register still holds it**: a label stood between the two. Write the error exit as a guard
+  with a body (`if (bad) { error = X; break; }`) or as `if (ok) pos++; else return X;`, not as nested positive tests.
+- **The second parameter copied to its register before the first**: the first goes through a typed local set in a one-pass block
+  (`do { state = handle; } while (0);`, a handle macro).
+- **A zero (or 1) stored from a variable's register**: among registers with the same constant cse takes the variable whose last mention in the source is latest,
+  dead ones included, so `str = NULL;` after the loop makes `str` the one. In `r0` it is a variable that later lives in `r0` (a length returned by a call).
+- **An address loaded for its first uses and again into a callee-saved register ahead of the loop**: a pointer declared outside the loop
+  (`char *path = NULL;`). `combine_movables` merges equal addresses unless the register is also mentioned outside.
+- **Two variables with swapped registers**: read `used N times across M insns` in the `.lreg` dump; the priority is `log2(N) * N / M`. Writing a shared tail out in every arm,
+  `return error;` in one arm, or two variables for two uses of one name moves `N` without changing the code.
+- **An argument register preference (`r5` where ours takes `r4`)**: the variable is a different one from the one a later loop passes in `r4`.
+- **Two equal tails that ours merges**: one arm leaves with `break` to a `return 0;` of its own block, the other falls to the `return 0;` at the end of the function.
+- **A loop with its test at the top where the original repeats it at the bottom**: declare the loop's temporary inside the body.
+- **Only the stack slots of hoisted addresses differ (GCC 2.95 `-O2`)**: gcse sizes its hash table from the instruction count, and the table's order gives the slots. Dead
+  initialisers count: `int x = 0; T *p = NULL;`. Empty `__asm__ __volatile__("")`s show how far the count is off (mme-becker `audecInit`, `ltrtDownmixInit`).
+- **Loop counters and element pointers of several loops**: whether each loop has its own or they share one function-level variable moves pseudos between local and global allocation. Sweep all partitions.
+- **`while (x != 1) { ... }` against `do { ... } while (x != 1)`**: the rotated entry test keeps gcse from hoisting an address used in the body, which frees a register.
+- **Matrix products**: operands read in place in every product (`m[0] * *c[0] + ...`), not through temporaries; cse shares the loads and the first row's addresses live longer.
+- **An address calculation without its load ahead of a test** is an unused `int n = p->count;`: the load is dead, the address is not.
+- **Jump-table cases in an unexpected order**: the cases after a loop's first exit test are rotated in front of the others; look for the source order across that cut (`prvDecodeData`).
+- **A constant or short-lived value in a call-saved register for no visible reason (GCC 2.95)**: it is assigned to a variable that an earlier block already uses for something else, so
+  both share one pseudo (`stream->bit_count <= (value = 32)`, mme-becker `ibstrmAttach`).
+- **A constant loaded twice where ours shares it, and the result variable one register too high**: every failure site sets the result itself (`{ result = E; goto done; }`) instead of jumping to
+  one shared label (`audecCheckInitParams`). The copies merge later, but they count as references.
+- **A `return 0` or `return x` block placed at the very end**: the last test is written the other way round, `if (more) { ...; return 3; } return 0;`, not `if (!more) return 0;` (`WMAFileGetInput`).
+- **An argument constant loaded ahead of the compare before the call**: the size test and the call's test are separate `if`s with the call's result in a variable (`WMA_LoadClockObject`).

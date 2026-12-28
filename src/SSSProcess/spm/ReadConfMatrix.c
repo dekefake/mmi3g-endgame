@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "spm.h"
 
-extern char s_08143880[];
-
 void *internStarRec_PAL_calloc(unsigned count, unsigned size);
 void *StarRec_PAL_fopen(const char *path, const char *mode);
 int StarRec_PAL_fseek(void *fp, int offset, int whence);
@@ -21,7 +19,7 @@ int ReadConfMatrix(const char *path, void **matrix)
     if (path == 0 || matrix == 0) {
         ret = 0;
     } else {
-        fp = StarRec_PAL_fopen(path, s_08143880);
+        fp = StarRec_PAL_fopen(path, "crb");
         if (fp != 0) {
             if (StarRec_PAL_fseek(fp, 0, 2) == 0) {
                 size = StarRec_PAL_ftell(fp);

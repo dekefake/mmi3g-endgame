@@ -9,12 +9,6 @@ int playerPauseAudioOut(struct PromptInst *inst, int pause) __asm__("FUN_08061e9
 int prompterSetErrorAndSendResp(void *cdispatcher, struct GCFStruct *gcf, const char *name,
                                 const char *value) __asm__("FUN_0805b004");
 
-extern char s_08128744[], s_081287bc[], s_08128964[], s_08129a10[], s_0812a350[], s_0812a384[], s_0812a3b0[],
-    s_0812a3e4[], s_0812a420[], s_0812a450[], s_0812a45c[], s_0812a494[], s_0812a4d0[], s_0812a4fc[], s_0812a508[],
-    s_0812a514[], s_0812a548[], s_0812a57c[], s_0812a5b4[], s_0812a600[], s_0812a648[], s_0812a6a8[], s_0812a708[],
-    s_0812a754[], s_0812a78c[], s_0812a7ec[], s_0812a838[], s_0812a86c[], s_0812a8c8[], s_0812a920[], s_0812a974[],
-    s_0812a988[], s_0812a9e4[];
-
 static inline int prompterSendPauseDomainResp(void *cdispatcher, struct GCFStruct *gcf, const char *status)
 {
     int ret = 1;
@@ -22,13 +16,16 @@ static inline int prompterSendPauseDomainResp(void *cdispatcher, struct GCFStruc
     if (cdispatcher == 0) {
         ret = 6;
     } else if (gcf == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812a8c8);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_PauseDomain: prompterSendPauseDomainResp(), invalid parameter pRespGCFStruct !");
         ret = 6;
     } else if (status == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812a920);
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_PauseDomain: prompterSendPauseDomainResp(), invalid parameter pErrorValue !");
         ret = 6;
-    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, s_0812a974, status) != 1) {
-        CDispatcher_SendError2Router(cdispatcher, s_0812a988);
+    } else if (prompterSetErrorAndSendResp(cdispatcher, gcf, "pausedomain_error", status) != 1) {
+        CDispatcher_SendError2Router(cdispatcher,
+            "prompt_PauseDomain: prompterSendPauseDomainResp(), can't create and send response message");
         ret = 9;
     }
     return ret;
@@ -47,7 +44,7 @@ int prompterPauseDomain(void *arg, struct GCFStruct *gcf)
     int pause = 0;
     int error = 0;
     int ret = 0;
-    const char *status = s_08128744;
+    const char *status = "PROMPTER_ERROR";
 
     if (arg == 0) {
         ret = 1;
@@ -56,122 +53,155 @@ int prompterPauseDomain(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812a350);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPauseDomain: Invalid parameter pGCFStruct");
             ret = 1;
         } else if (gcf->type != 1) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812a384);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPauseDomain: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812a3b0);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPauseDomain: Can't create response header");
             ret = 1;
         } else {
-            if (GCFStruct_GetString(gcf, s_081287bc, &domain) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a3e4);
+            if (GCFStruct_GetString(gcf, "domain", &domain) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPauseDomain: GCFStruct_GetString() domain failed");
             } else if (StarRec_PAL_strlen(domain) == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a420);
-            } else if (GCFStruct_GetIdentifier(gcf, s_0812a450, &mode) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a45c);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPauseDomain: Invalid parameter domain");
+            } else if (GCFStruct_GetIdentifier(gcf, "pause_mode", &mode) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPauseDomain: Can not get pause mode name string");
             } else if (prompterGetPrompterInstance(comp, domain, &inst, &name) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a494);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPauseDomain: prompterGetPrompterInstance() failed");
             } else if (inst == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a4d0);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPauseDomain: Invalid domain name");
             } else {
-                if (StarRec_PAL_strcmp(mode, s_0812a4fc) == 0) {
+                if (StarRec_PAL_strcmp(mode, "PAUSE_START") == 0) {
                     pause = 1;
-                } else if (StarRec_PAL_strcmp(mode, s_0812a508) != 0) {
+                } else if (StarRec_PAL_strcmp(mode, "PAUSE_END") != 0) {
                     error = 1;
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812a514);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterPauseDomain: Invalid pause mode name string");
                 }
                 if (error != 1) {
                     if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812a548);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPauseDomain: StarRec_PAL_MutexWait() failed");
                     }
                     if (inst->running == 0) {
                         if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812a57c);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPauseDomain: StarRec_PAL_MutexSignal() failed");
                         }
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812a5b4);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPauseDomain: Can not start or end pause, because no prompt running");
                     } else if (inst->runningDomain == 0) {
                         if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812a57c);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPauseDomain: StarRec_PAL_MutexSignal() failed");
                         }
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812a600);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPause: Can not start or end pause, because no domain name set");
                     } else if (StarRec_PAL_strcmp(inst->runningDomain, domain) != 0) {
                         if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812a57c);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPauseDomain: StarRec_PAL_MutexSignal() failed");
                         }
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812a648);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPauseDomain: Can not start or end pause, because no prompt running for passed "
+                            "domain");
                     } else if (inst->f292 == 1) {
                         if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812a57c);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPauseDomain: StarRec_PAL_MutexSignal() failed");
                         }
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812a6a8);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPauseDomain: Can not start or end pause, because prepare is running for passed "
+                            "domain");
                     } else if (inst->paused == 0) {
                         if (pause == 0) {
                             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a57c);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPauseDomain: StarRec_PAL_MutexSignal() failed");
                             }
-                            CDispatcher_SendInfo2Router(comp->cdispatcher, s_0812a708);
-                            status = s_08128964;
+                            CDispatcher_SendInfo2Router(comp->cdispatcher,
+                                "prompterPauseDomain: Can not end pause, because there is no pause running");
+                            status = "PROMPTER_OK";
                         } else if (inst->aborted == 0 && inst->f252 == 0 && inst->shutdownRunning == 0) {
                             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a57c);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPauseDomain: StarRec_PAL_MutexSignal() failed");
                             }
                             if (playerPauseAudioOut(inst, pause) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a754);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPauseDomain: playerPauseAudioOut() start failed");
                             } else {
                                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812a548);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "prompterPauseDomain: StarRec_PAL_MutexWait() failed");
                                 }
                                 inst->paused = 1;
                                 if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812a57c);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "prompterPauseDomain: StarRec_PAL_MutexSignal() failed");
                                 }
-                                status = s_08128964;
+                                status = "PROMPTER_OK";
                             }
                         } else {
                             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a57c);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPauseDomain: StarRec_PAL_MutexSignal() failed");
                             }
-                            CDispatcher_SendInfo2Router(comp->cdispatcher, s_0812a78c);
-                            status = s_08128964;
+                            CDispatcher_SendInfo2Router(comp->cdispatcher,
+                                "prompterPauseDomain: Can not start pause, because an abort, a reset or a shutdown is "
+                                "pending");
+                            status = "PROMPTER_OK";
                         }
                     } else {
                         if (pause == 1) {
                             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a57c);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPauseDomain: StarRec_PAL_MutexSignal() failed");
                             }
-                            CDispatcher_SendInfo2Router(comp->cdispatcher, s_0812a7ec);
-                            status = s_08129a10;
+                            CDispatcher_SendInfo2Router(comp->cdispatcher,
+                                "prompterPauseDomain: Can not start pause, because there is a pause running");
+                            status = "PROMPTER_RUNNING";
                         } else if (inst->aborted == 0 && inst->f252 == 0 && inst->shutdownRunning == 0) {
                             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a57c);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPauseDomain: StarRec_PAL_MutexSignal() failed");
                             }
                             if (playerPauseAudioOut(inst, pause) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a838);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPauseDomain: playerPauseAudioOut() failed");
                             } else {
                                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812a548);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "prompterPauseDomain: StarRec_PAL_MutexWait() failed");
                                 }
                                 inst->paused = 0;
                                 if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812a57c);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "prompterPauseDomain: StarRec_PAL_MutexSignal() failed");
                                 }
-                                status = s_08128964;
+                                status = "PROMPTER_OK";
                             }
                         } else {
                             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a57c);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPauseDomain: StarRec_PAL_MutexSignal() failed");
                             }
-                            CDispatcher_SendInfo2Router(comp->cdispatcher, s_0812a86c);
-                            status = s_08128964;
+                            CDispatcher_SendInfo2Router(comp->cdispatcher,
+                                "prompterPauseDomain: Can not stop pause, because an abort, a reset or a shutdown is "
+                                "pending");
+                            status = "PROMPTER_OK";
                             inst->paused = 0;
                         }
                     }
                 }
             }
             if (prompterSendPauseDomainResp(comp->cdispatcher, resp, status) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a9e4);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPauseDomain: Unable to send response message");
                 GCFStruct_FreeGCFStruct(resp);
                 ret = 1;
             }

@@ -1,31 +1,33 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saop.h"
 
-extern char s_08155574[], s_081555a4[], s_081555ec[], s_081555f4[], s_08155608[], s_08155610[], s_08155668[],
-    s_0815567c[], s_081556d8[], s_081556ec[], s_081556f4[], s_08155738[], s_08155784[];
-
 static inline int SaopSvcComp_SendVersionResp(struct SaopSvcComp *comp, struct GCFStruct *msg)
 {
     int ret = 0;
     struct GCFStruct *resp = 0;
 
     if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081555a4);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "SaopSvcComp_SendVersionResp(): GCFStruct_CreateRespHeader() failed.\n");
         ret = 1;
-    } else if (SaopSvcComp_AppendVersionInfo(comp, resp, s_081555f4, s_08155608, s_081555ec) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_08155610);
+    } else if (SaopSvcComp_AppendVersionInfo(comp, resp, "def_version_list", "ID_SAOP", "3.0.0") != 0) {
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "SaopSvcComp_SendVersionResp(): SaopSvcComp_AppendVersionInfo(def_version_list) failed.\n");
         GCFStruct_FreeGCFStruct(resp);
         ret = 1;
-    } else if (SaopSvcComp_AppendVersionInfo(comp, resp, s_08155668, 0, 0) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_0815567c);
+    } else if (SaopSvcComp_AppendVersionInfo(comp, resp, "need_version_list", 0, 0) != 0) {
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "SaopSvcComp_SendVersionResp(): SaopSvcComp_AppendVersionInfo(need_version_list) failed.\n");
         GCFStruct_FreeGCFStruct(resp);
         ret = 1;
-    } else if (GCFStruct_AppendIdentFV(resp, s_081556d8, s_081556ec) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081556f4);
+    } else if (GCFStruct_AppendIdentFV(resp, "getversion_error", "SSS_OK") != 0) {
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "SaopSvcComp_SendVersionResp(): GCFStruct_AppendIdentFV() failed.\n");
         GCFStruct_FreeGCFStruct(resp);
         ret = 1;
     } else if (CDispatcher_SendGCFStruct2Router(comp->cdispatcher, resp) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_08155738);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "SaopSvcComp_SendVersionResp(): CDispatcher_SendGCFStruct2Router() failed.\n");
         GCFStruct_FreeGCFStruct(resp);
         ret = 1;
     }
@@ -42,12 +44,13 @@ int Saop_GetVersion_Handler(void *data, struct GCFStruct *msg)
     else {
     comp = data;
     if (msg == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_08155574);
+        CDispatcher_SendError2Router(comp->cdispatcher, "Saop_GetVersion_Handler(): invalid message.\n");
         ret = 1;
     } else {
         ret = SaopSvcComp_SendVersionResp(comp, msg);
         if (ret != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_08155784);
+            CDispatcher_SendError2Router(comp->cdispatcher,
+                "Saop_GetVersion_Handler(): SaopSvcComp_SendIdentFVResp() failed.\n");
             ret = 1;
         }
     }

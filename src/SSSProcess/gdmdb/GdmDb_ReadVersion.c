@@ -6,8 +6,6 @@ int GdmDb_HexDigit(unsigned char value, char *out) __asm__("FUN_080e4dc4");
 
 int GdmDb_ReadVersion(struct GdmDb *db, void *bs) __asm__("FUN_080e4fc4");
 
-extern char s_081665d4[], s_081665e4[];
-
 int GdmDb_ReadVersion(struct GdmDb *db, void *bs)
 {
     int size = -1;
@@ -50,7 +48,7 @@ int GdmDb_ReadVersion(struct GdmDb *db, void *bs)
     }
     if (size <= 35) {
         db->guid[0] = 0;
-        StarRec_PAL_strncpy(db->guidname, s_081665d4, 32);
+        StarRec_PAL_strncpy(db->guidname, "GUID NOT SET", 32);
     } else {
         k = 0;
         for (i = 0; i < 16; i++) {
@@ -65,7 +63,7 @@ int GdmDb_ReadVersion(struct GdmDb *db, void *bs)
         }
         db->guidname[k] = 0;
         if (err != 0)
-            StarRec_PAL_strncpy(db->guidname, s_081665e4, 32);
+            StarRec_PAL_strncpy(db->guidname, "GUID CONVERSION ERROR", 32);
     }
     return 0;
 }

@@ -11,8 +11,6 @@ void AudioMatrix_TraceMsg(struct AmxMatrix *m, const char *name, AmxTraceFn cb, 
 
 void *sAmx_DispatchThread(void *arg) __asm__("FUN_080f35cc");
 
-extern char s_08171f54[], s_08172730[], s_08172774[], s_081727ac[], s_081727f0[], s_08172830[], s_08172868[];
-
 static inline int sAmx_SendCtrlModeSwitchOMQs(struct AmxMatrix *m, char **msg)
 {
     int ret = 0;
@@ -21,18 +19,22 @@ static inline int sAmx_SendCtrlModeSwitchOMQs(struct AmxMatrix *m, char **msg)
     struct AmxExOutChan *ex;
 
     if (m == 0) {
-        CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchOMQs(): invalid parameter \"pAudioMatrix\".", s_08171f54, 3090, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchOMQs(): invalid parameter \"pAudioMatrix\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 3090, 1, 1);
         ret = 1;
     } else if (msg == 0) {
-        CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchOMQs(): invalid parameter \"ppMessage\".", s_08171f54, 3096, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchOMQs(): invalid parameter \"ppMessage\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 3096, 1, 1);
         ret = 1;
     } else if (*msg == 0) {
-        CDC_ThrowMsg(0, s_08172730, s_08171f54, 3102, 1, 1);
+        CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchOMQs(): invalid parameter \"(*ppMessage)\".",
+            "sss/SW/audiomatrix/audiomatrix.c", 3102, 1, 1);
         ret = 1;
     } else {
         h = (struct AmxMsg *)*msg - 1;
         if (h->type != 2) {
-            CDC_ThrowMsg(0, s_08172774, s_08171f54, 3115, 1, 1);
+            CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchOMQs(): invalid message type.",
+                "sss/SW/audiomatrix/audiomatrix.c", 3115, 1, 1);
             ret = 2;
         } else {
             o = m->outputs;
@@ -44,11 +46,13 @@ static inline int sAmx_SendCtrlModeSwitchOMQs(struct AmxMatrix *m, char **msg)
                         break;
                     case 4:
                         AudioMatrix_TraceCount(m, o->name, o->trace, &o->tracecnt);
-                        CDC_ThrowMsg(0, s_081727ac, s_08171f54, 3151, 0, 0);
+                        CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchOMQs(): MsgQueue_TrySendMsg() queue full.",
+                            "sss/SW/audiomatrix/audiomatrix.c", 3151, 0, 0);
                         break;
                     default:
                         AudioMatrix_TraceCount(m, o->name, o->trace, &o->tracecnt);
-                        CDC_ThrowMsg(0, s_081727f0, s_08171f54, 3159, 0, 0);
+                        CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchOMQs(): MsgQueue_TrySendMsg() failed.",
+                            "sss/SW/audiomatrix/audiomatrix.c", 3159, 0, 0);
                         break;
                     }
                 }
@@ -59,7 +63,8 @@ static inline int sAmx_SendCtrlModeSwitchOMQs(struct AmxMatrix *m, char **msg)
                 if (ex->cbpending == 1 && ex->mode == 0) {
                     if (ex->fn(ex, ex->arg, *msg, h->len, h->type) != 0) {
                         AudioMatrix_TraceCount(m, ex->name, ex->trace, &ex->tracecnt);
-                        CDC_ThrowMsg(0, s_08172830, s_08171f54, 3195, 0, 0);
+                        CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchOMQs(): fpMsgReceived() failed.",
+                            "sss/SW/audiomatrix/audiomatrix.c", 3195, 0, 0);
                     } else
                         h->state++;
                 }
@@ -70,7 +75,8 @@ static inline int sAmx_SendCtrlModeSwitchOMQs(struct AmxMatrix *m, char **msg)
                     AudioMatrix_TraceCount(m, h->owner->name, h->owner->trace, &h->owner->tracecnt);
                 ret = sAmx_MsgFree(m, *msg);
                 if (ret != 0) {
-                    CDC_ThrowMsg(0, s_08172868, s_08171f54, 3230, 1, 1);
+                    CDC_ThrowMsg(0, "sAmx_SendCtrlModeSwitchOMQs(): sAmx_FreeMsgBuffer() failed.",
+                        "sss/SW/audiomatrix/audiomatrix.c", 3230, 1, 1);
                 } else
                     *msg = 0;
             } else

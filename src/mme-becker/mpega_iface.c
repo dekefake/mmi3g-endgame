@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "mpega_tags.h"
+#include "../io-media/ao_interface.h"
 
 struct mmf_graph;
 char *MmfGetGraphString(struct mmf_graph *graph, const char *name);
@@ -98,3 +99,26 @@ int mpega_quick_scan(struct mpega_filter *o)
         return 1;
     return 0;
 }
+
+int mpega_read_metadata();
+int mpega_tags_free();
+
+struct ao_metadata_parser mpega_metadata_parser = {
+    mpega_read_metadata,
+    mpega_tags_free,
+    mpega_tag_find,
+    mpega_tag_next,
+};
+
+struct ao_metadata_reader mpega_metadata_reader = {
+    mpega_get_tags,
+    mpega_empty,
+    mpega_tag_find2,
+    mpega_tag_next2,
+};
+
+struct ao_event_producer mpega_event_producer = {
+    mpega_next_iface,
+    mpega_set_close_cb,
+    mpega_zero,
+};

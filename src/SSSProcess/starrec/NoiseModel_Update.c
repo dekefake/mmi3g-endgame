@@ -1,7 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "signal.h"
 
-extern const int d_0817fe30[];
+int noiseModel_rates[12] = {
+    97978941, 78517371, 69122130, 60397978, 44962939, 44962939, 36909875, 32212254, 29527900, 26843546, 26843546,
+    26843546
+};
 
 int NoiseModel_Update(struct NoiseModel *model, const int *in) __asm__("FUN_0810c79c");
 
@@ -23,8 +26,8 @@ int NoiseModel_Update(struct NoiseModel *model, const int *in)
         in++;
         for (i = 0; i < model->size; i++) {
             mean[i] += ((in[i] << 18) - mean[i]) / count;
-            high = model->input[i] + d_0817fe30[i];
-            low = model->input[i] - d_0817fe30[i];
+            high = model->input[i] + noiseModel_rates[i];
+            low = model->input[i] - noiseModel_rates[i];
             if (mean[i] > high)
                 mean[i] = high;
             if (mean[i] < low)

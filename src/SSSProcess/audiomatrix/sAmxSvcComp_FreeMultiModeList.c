@@ -1,15 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "amxsvccomp.h"
 
-extern char s_0813f184[], s_0813f6c0[], s_0813f704[];
-
 int sAmxSvcComp_FreeMultiModeList(struct AmxSvcComp *comp)
 {
     int ret = 0;
     struct AmxMultiMode *mode;
 
     if (comp == 0) {
-        CDC_ThrowMsg(0, s_0813f6c0, s_0813f184, 1655, 1, 1);
+        CDC_ThrowMsg(0, "sAmxSvcComp_FreeMultiModeList(): invalid parameter \"pAmxSvcComp\".",
+            "sss/SW/audiomatrix/amxsvccomp.c", 1655, 1, 1);
         ret = 1;
     } else {
         mode = comp->multiModes;
@@ -21,7 +20,9 @@ int sAmxSvcComp_FreeMultiModeList(struct AmxSvcComp *comp)
             }
             ret = sAmxSvcComp_FreeModeNameList(comp, &mode->modes);
             if (ret != 0) {
-                CDC_ThrowMsg(comp->cdispatcher, s_0813f704, s_0813f184, 1679, 1, 1);
+                CDC_ThrowMsg(comp->cdispatcher,
+                    "sAmxSvcComp_FreeMultiModeList(): sAmxSvcComp_FreeModeNameList() failed.",
+                    "sss/SW/audiomatrix/amxsvccomp.c", 1679, 1, 1);
             } else {
                 internStarRec_PAL_free(mode);
             }

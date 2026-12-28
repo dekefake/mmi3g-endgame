@@ -138,7 +138,7 @@ int LexFind_Read(struct LexFind *find, void **a, void **out, unsigned short *b, 
 int LexFind_Get(struct LexFind *find, const unsigned short *word, int len, int *found, void *a, void *b, void *c, void *d, int compound)
     __asm__("FUN_081075f8");
 int LexFind_GetText(struct LexFind *find, const char *text, int *found, unsigned short *left, unsigned short *right, int *partial, unsigned short *extra) __asm__("FUN_08106dc0");
-extern int crypto_ready __asm__("d_0817fe1c");
+extern int lexFind_cryptoReady;
 void CRYPTO_InitData(void);
 void CRYPTO_EnCodeString(const void *src, void *dst);
 void CRYPTO_DeCodeString(const void *src, void *dst);

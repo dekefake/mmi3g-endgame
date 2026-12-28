@@ -4,11 +4,6 @@ struct Phonetizer {
     char message[260];
 };
 
-extern const char s_0817a638[], s_0817a6fc[], s_0817a710[], s_0817a724[], s_0817a738[], s_0817a750[],
-    s_0817a764[], s_0817a778[], s_0817a7a0[], s_0817a7b8[], s_0817a7cc[], s_0817a7d8[],
-    s_0817a7ec[], s_0817a804[], s_0817a820[], s_0817a830[], s_0817a840[], s_0817a864[],
-    s_0817a878[], s_0817a8c4[], s_0817a904[], s_0817a918[], s_0817a92c[];
-
 int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strncpy(char *dst, const char *src, int size);
 char *StarRec_PAL_strncat(char *dst, const char *src, int size);
@@ -16,74 +11,74 @@ void Phonetizer_SetError(struct Phonetizer *phonetizer, unsigned short err, cons
 
 void Phonetizer_SetError(struct Phonetizer *phonetizer, unsigned short err, const char *caller)
 {
-    const char *text = s_0817a638;
+    const char *text = "";
 
     if ((err & 0x7f00) == 0x5300) {
         switch (err) {
         case 0xd310:
-            text = s_0817a6fc;
+            text = "Not enough memory!";
             break;
         case 0x53d0:
-            text = s_0817a710;
+            text = "Graphemic corrupt!";
             break;
         case 0x53b1:
-            text = s_0817a724;
+            text = "General G2P error!";
             break;
         case 0x53b0:
-            text = s_0817a738;
+            text = "Transcription failed!";
             break;
         case 0x53b2:
-            text = s_0817a750;
+            text = "General UDP error!";
             break;
         case 0x53d2:
-            text = s_0817a764;
+            text = "Graphemic too long!";
             break;
         case 0x53d1:
-            text = s_0817a778;
+            text = "Graphemic contains invalid characters!";
             break;
         case 0xd305:
-            text = s_0817a7a0;
+            text = "Error reading ARD file!";
             break;
         case 0xd3c2:
-            text = s_0817a7b8;
+            text = "Bug in UDP module!";
             break;
         case 0xd3c0:
-            text = s_0817a7cc;
+            text = "Internal!";
             break;
         case 0xd3c1:
-            text = s_0817a7d8;
+            text = "Bug in G2P module!";
             break;
         case 0xd38d:
-            text = s_0817a7ec;
+            text = "Bad ARD file format!";
             break;
         case 0xd3db:
-            text = s_0817a804;
+            text = "UDP(s) is/are inconsistent!";
             break;
         case 0xd3da:
-            text = s_0817a820;
+            text = "Bad UDP Format!";
             break;
         case 0xd3dd:
-            text = s_0817a830;
+            text = "Bad G2P model!";
             break;
         case 0xd3de:
-            text = s_0817a840;
+            text = "Too many languages for G2P module!";
             break;
         default:
-            text = s_0817a864;
+            text = "Unknown G2P error!";
             break;
         }
     } else if ((err & 0x7f00) == 0x5100) {
         if (err == 0x518a)
-            text = s_0817a878;
+            text = "UDP error: Inconsistent entries for graphemic (with and without phonetic)";
         else if (err == 0x518c)
-            text = s_0817a8c4;
+            text = "UDP error: No language specified for automatic transcription";
         else
-            text = s_0817a904;
+            text = "Unknown UDP error!";
     } else if ((err & 0x7f00) == 0x5000) {
-        text = s_0817a918;
+        text = "Unknown CART error!";
     }
     StarRec_PAL_strncpy(phonetizer->message, text, 257 - StarRec_PAL_strlen(phonetizer->message));
-    StarRec_PAL_strncat(phonetizer->message, s_0817a92c, 257 - StarRec_PAL_strlen(phonetizer->message));
+    StarRec_PAL_strncat(phonetizer->message, ": ", 257 - StarRec_PAL_strlen(phonetizer->message));
     StarRec_PAL_strncat(phonetizer->message, caller, 257 - StarRec_PAL_strlen(phonetizer->message));
     phonetizer->message[256] = 0;
 }

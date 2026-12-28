@@ -7,6 +7,7 @@
 #include <time.h>
 #include <unistd.h>
 #include "iom.h"
+#include "iom_event.h"
 #include "mmedia.h"
 #include "phone_move.h"
 
@@ -39,7 +40,7 @@ struct a2dp_class {
 
 struct a2dp {
     struct iom *iom;
-    struct options *options;
+    struct error_sink *errors;
     struct a2dp_class *gc;
     MmGraph_t *mm;
     AOIStream_t *stream;
@@ -123,7 +124,7 @@ static void a2dp_cleanup(struct a2dp_class *gc)
     free(gc);
 }
 
-static void *a2dp_create(struct a2dp_class *gc, struct iom *iom, struct options *options)
+static void *a2dp_create(struct a2dp_class *gc, struct iom *iom, struct error_sink *errors)
 {
     struct a2dp *g;
 
@@ -133,7 +134,7 @@ static void *a2dp_create(struct a2dp_class *gc, struct iom *iom, struct options 
     g->status.speed = 1000;
     g->iom = iom;
     g->gc = gc;
-    g->options = options;
+    g->errors = errors;
     g->fd = -1;
     g->reports = -1;
     if (pthread_mutex_init(&g->mutex, 0) == 0) {
@@ -706,9 +707,9 @@ static void *a2dp_get_track_info(struct a2dp *g, int index, iom_trackinfo_t *inf
     return info;
 }
 
-static int a2dp_get_capabilities(struct a2dp *g, unsigned *caps)
+static int a2dp_get_buffering_status(struct a2dp *g, unsigned *status)
 {
-    *caps = 2;
+    *status = 2;
     return 0;
 }
 
@@ -741,7 +742,7 @@ static const struct graph_funcs graph = {
     a2dp_get_track_info,
     0,
     0,
-    a2dp_get_capabilities,
+    a2dp_get_buffering_status,
 };
 
 static const struct output_funcs output = {

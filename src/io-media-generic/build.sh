@@ -2,21 +2,16 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 . "$root/tools/fw.sh" "${2:?usage: build.sh <outdir> <firmware>}"
+. "$root/tools/qnxlink.sh"
+ld=$BINUTILS_2_15/ld/ld-new
 fw_place mnt/ifs-root/sbin/io-media-generic
-ifs=$root/firmware/${FW_TREE}ifs-root_41
-original=$ifs/mnt/ifs-root/sbin/io-media-generic
-sdk=$("$root/tools/qnxsdk.sh")
 out=${1:?usage: build.sh <outdir> <firmware>}
-gen=$out/gen
-image=$out/image
 link=$root/layout/io-media-generic.link
 cobjects=$root/layout/io-media-generic.cobjects
+original=$root/firmware/${FW_TREE}ifs-root_41/mnt/ifs-root/sbin/io-media-generic
 pinned=$root/layout/io-media-generic.pinned
 [ ! -f "$pinned" ] || cobjects=$pinned
 map=$root/layout/io-media-generic.map
-bu=$BINUTILS_2_16_1
-as=("$bu/gas/as-new" -little)
-ld=$BINUTILS_2_15/ld/ld-new
 
 gsm_tgz=$root/.cache/src/libgsm_1.0.10.orig.tar.gz
 gsm=$root/.cache/libgsm-1.0.10
@@ -30,7 +25,7 @@ if [ ! -d "$gsm" ]; then
 fi
 
 rm -rf "$out"
-mkdir -p "$out/units" "$out/c" "$out/objs"
+mkdir -p "$out/c"
 cd "$out"
 
 variant=(--defsym VARIANT_a=1 --defsym VARIANT_le=1 --defsym VARIANT_startup=1)
@@ -54,15 +49,10 @@ sdk_obj crtn - note "${pic[@]}" "${variant[@]}"
 sdk_obj crtbegin abs note "${pic[@]}" "${variant[@]}"
 sdk_obj crtend abs note "${pic[@]}" "${variant[@]}"
 
-: > members.txt
-: > cobjects.txt
-: > extern.txt
-: > placement.txt
 : > names.txt
 qnxdefs=(-D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__
          -D__LITTLEENDIAN__)
 cc=$GCC_2_95_3/gcc
-awk '$1=="export" {print $2}' "$link" | sort -u > exports.txt
 compile() {
     local addr=$1 src=$2 rest=$3
     local name=c_$addr sections= flags= path f
@@ -98,10 +88,6 @@ compile() {
                -o "c/$name.s" "$path" ;;
     esac
     case $src in src/io-media-generic/*) ;; *) python3 -I "$root/tools/relabel.py" "$map" "c/$name.s" ;; esac
-    "${as[@]}" --isa=sh4 "${asflags[@]}" -o "c/$name.tmp.o" "c/$name.s"
-    sh4-unknown-linux-gnu-nm -g --defined-only "c/$name.tmp.o" | awk '{print $3}' | sort -u |
-        comm -23 - exports.txt | sed 's/^/\t.hidden /' >> "c/$name.s"
-    rm "c/$name.tmp.o"
     "${as[@]}" --isa=sh4 "${asflags[@]}" -o "c/$name.o" "c/$name.s"
     [ ${#redef[@]} -eq 0 ] || sh4-unknown-linux-gnu-objcopy "${redef[@]}" "c/$name.o"
     echo "$name c/$name.o $addr$sections" > "c/$name.cplace"
@@ -131,47 +117,39 @@ if [ -f "$pinned" ]; then
         "$original" io-media-generic
     exit
 fi
-if [ -s cplace.txt ]; then
-    python3 -I "$root/tools/cplace.py" "$link" cplace.txt c
-    while read -r name obj rest; do
-        grep '^object ' "c/$name.place" >> cobjects.txt
-        awk '$1=="place" {print $2, $3, $4}' "c/$name.place" >> placement.txt
-        echo "$name $obj" >> members.txt
-        awk '$1=="extern" {print $2, $3}' "c/$name.place" >> extern.txt
-        ln -sf "$out/$obj" objs/
-    done < cplace.txt
-fi
-order=$(python3 -I "$root/tools/link_order.py" "$link" cobjects.txt members.txt link.txt)
-"$root/tools/fwasm.sh" "$original" io-media-generic link.txt "$out"
-shopt -s nullglob
-objs=(c/*.o)
-: > defined.txt
-: > undefined.txt
-if [ ${#objs[@]} -gt 0 ]; then
-    python3 -I "$root/tools/pss_alias.py" placement.txt extern.txt "${objs[@]}" | while read -r o args; do
-        sh4-unknown-linux-gnu-objcopy $args "$o"
-    done
-    sh4-unknown-linux-gnu-nm --defined-only "${objs[@]}" | awk 'NF==3 {print $3}' | sort -u > defined.txt
-    sh4-unknown-linux-gnu-nm -u "${objs[@]}" | awk 'NF==2 {print $2}' | sort -u > undefined.txt
-fi
-sort -u extern.txt | awk 'NR==FNR {def[$1]=1; next} FILENAME=="undefined.txt" {und[$1]=1; next} ($1 in und) && !($1 in def)' \
-    defined.txt undefined.txt - > need.txt
-python3 "$root/tools/linkasm.py" --objects objs --placement placement.txt --need-file need.txt \
-    "$image" "$gen" link.txt units
-for u in units/unit*.s; do
-    "${as[@]}" --isa=sh4 --no-pad-sections -o "${u%.s}.o" "$u"
+
+{
+    echo soname libasound.so.2
+    awk 'FNR == 1 { file++ }
+         NF < 5 { next }
+         file == 1 { if ($5 != "0x0") libc[$1]; next }
+         $1 ~ /^(__movstr_i4_odd|__movstrSI12_i4|__udivmoddi4)$/ || $1 == "strcat" { next }
+         $1 in libc { $2 = "0x0"; $5 = "0x0" }
+         { print }' "$root/layout/so/libc.so.2" "$root/layout/so/libasound.so.2"
+} | tac > asound.spec
+"$root/tools/sostub.py" --sizes-from "$root/layout/so/sdk17.sizes" asound.spec asound.s > /dev/null
+"${as[@]}" -o asound.o asound.s
+"$ld" -EL -m shlelf_nto -shared -soname libasound.so.2 -o libasound.so.2 asound.o
+qnx_stub sdk17.sizes libsocket.so.2 libaoi.so.1 libc.so.2
+
+awk 'NF > 4 { print $1 }' "$root"/layout/so/{libasound.so.2,libsocket.so.2,libaoi.so.1,libc.so.2} | sort -u > real.txt
+python3 -I "$root/tools/cplace.py" --real real.txt "$link" cplace.txt c
+objs=()
+while read -r name obj rest; do
+    grep '^object ' "c/$name.place" >> cobjects.txt
+    awk '$1=="place" {print $2, $3, $4}' "c/$name.place" >> placement.txt
+    awk '$1=="extern" {print $2, $3}' "c/$name.place" >> extern.txt
+    echo "$name $obj" >> members.txt
+    objs+=("$obj")
+done < cplace.txt
+python3 -I "$root/tools/pss_alias.py" placement.txt extern.txt "${objs[@]}" | while read -r o args; do
+    sh4-unknown-linux-gnu-objcopy $args "$o"
 done
 
-lib=$ifs/mnt/ifs-root/usr/lib
-python3 "$root/tools/soshdr.py" --sizes-from "$image" --undefine-from "$ifs/proc/boot/libc.so.2" \
-    --drop strcat,__movstr_i4_odd,__movstrSI12_i4,__udivmoddi4 "$lib/libasound.so.2" libasound.so.2
-python3 "$root/tools/soshdr.py" --sizes-from "$image" "$lib/libsocket.so.2" libsocket.so.2
-python3 "$root/tools/soshdr.py" --sizes-from "$image" "$lib/libaoi.so.1" libaoi.so.1
-python3 "$root/tools/soshdr.py" --sizes-from "$image" "$ifs/proc/boot/libc.so.2" libc.so.2
-
 inputs=()
-for x in $order; do
+for x in $(python3 -I "$root/tools/link_order.py" "$link" cobjects.txt members.txt link.txt); do
     case $x in
+        units/*) ;;
         @ASOUND) inputs+=(libasound.so.2) ;;
         @SOCKET) inputs+=(libsocket.so.2) ;;
         @LIBC) inputs+=(libaoi.so.1 libc.so.2) ;;

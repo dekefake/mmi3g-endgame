@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_0815b044[], s_0815b04c[], s_0815b050[];
-
 int SAIPDbgData_SSECallback(int id, unsigned int size, const void *data, struct SAIPDbgData *self)
 {
     int ret = 0;
@@ -43,14 +41,14 @@ int SAIPDbgData_SSECallback(int id, unsigned int size, const void *data, struct 
             ret = 4352;
         else if (dynstring_init(&str) != 0)
             ret = 4352;
-        else if (dynstring_append(str, s_0815b044, dbg->instId, id) != 0)
+        else if (dynstring_append(str, "%d:%d", dbg->instId, id) != 0)
             ret = 4352;
         else if (found == 1) {
             if (type == 1) {
                 outSize = size;
                 outData = data;
             }
-            if (dbg->trace(s_0815b050, outSize, 0, id, s_0815b04c, str->str, outData) != 0)
+            if (dbg->trace("SSE ", outSize, 0, id, "TY", str->str, outData) != 0)
                 ret = 4352;
         }
     }

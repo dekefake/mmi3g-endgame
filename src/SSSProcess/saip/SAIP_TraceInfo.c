@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_08157ebc[], s_08158354[], s_0815a520[];
-
 int SAIP_TraceInfo(void *cdispatcher, int instId, const char *name, const char *msg)
 {
     int ret = 1;
@@ -20,10 +18,10 @@ int SAIP_TraceInfo(void *cdispatcher, int instId, const char *name, const char *
         if (dynstring_init(&str) != 0) {
             err = 1;
         } else if (name != 0) {
-            if (dynstring_append(str, s_08157ebc, name, msg) != 0)
+            if (dynstring_append(str, "%s:%s", name, msg) != 0)
                 err = 1;
         } else {
-            if (dynstring_append(str, s_0815a520, s_08158354, instId, msg) != 0)
+            if (dynstring_append(str, "%s_%d:%s", "SAIP", instId, msg) != 0)
                 err = 1;
         }
         if (err == 1) {

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_08164b64[], s_08164f8c[], s_08164f9c[], s_08164fb4[];
-
 int StarRec_PAL_printf(const char *fmt, ...);
 int Svox_Open(void *engine, struct SttsConfig *config, struct DynString *voice, struct DynString *dir, void *open,
     void *write, void *close, void *data, struct Svox **out, void *channelData) __asm__("FUN_080e2530");
@@ -53,16 +51,16 @@ int STTS_OpenVoice(const char *name, struct SttsEngine *engine, struct Stts *stt
             } else {
                 stts->f0[5] = STTS_TYPE_SVOX;
                 if (SttsConfig_GetSpeed(stts->queue, &speed, 20, 500, 100) == 0)
-                    STTS_SetSpeedInRange(stts, speed, 20, 500, s_08164b64);
+                    STTS_SetSpeedInRange(stts, speed, 20, 500, "svox4");
                 if (SttsConfig_GetVolume(stts->queue, &volume, 0, 100, 100) == 0)
-                    STTS_SetVolumeInRange(stts, volume, 0, 100, s_08164b64);
+                    STTS_SetVolumeInRange(stts, volume, 0, 100, "svox4");
                 if (SttsConfig_GetPitch(stts->queue, &pitch, 50, 200, 100) == 0)
-                    STTS_SetPitchInRange(stts, pitch, 50, 200, s_08164b64);
+                    STTS_SetPitchInRange(stts, pitch, 50, 200, "svox4");
                 if (SttsConfig_GetPhonemeMapFile(stts->queue, (struct DynString *)stts->f1112[0]) == 0) {
                     if (SttsText_Load(*(char **)stts->f1112[0], stts->f556) != 0) {
-                        StarRec_PAL_printf(s_08164f8c);
-                        StarRec_PAL_printf(s_08164f9c);
-                        StarRec_PAL_printf(s_08164fb4);
+                        StarRec_PAL_printf("STTS Warning: ");
+                        StarRec_PAL_printf("Could not load Pho_Map!");
+                        StarRec_PAL_printf("\n");
                     }
                 }
             }

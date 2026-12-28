@@ -13,10 +13,6 @@ unsigned short UniConv_Normalization_Init(void **normalization);
 void Srec_Free(struct Srec **handle) __asm__("FUN_080b524c");
 int Srec_Create(struct Srec **handle) __asm__("FUN_080b4d24");
 
-extern char s_08161470[], s_08161474[], s_0816147c[], s_08161484[], s_08161488[], s_0816148c[], s_08161490[],
-    s_08161494[], s_08161498[], s_0816149c[], s_081614a0[], s_081614a4[], s_081614a8[], s_081614ac[], s_081614b4[],
-    s_081614bc[];
-
 int Srec_Create(struct Srec **handle)
 {
     int error;
@@ -99,52 +95,52 @@ int Srec_Create(struct Srec **handle)
     for (i = 0; i <= 15; i++) {
         switch (i) {
         case 0:
-            name = s_08161470;
+            name = "CEP";
             break;
         case 1:
-            name = s_08161474;
+            name = "CMA_SRV";
             break;
         case 2:
-            name = s_0816147c;
+            name = "CMA_CLN";
             break;
         case 3:
-            name = s_08161484;
+            name = "CMF";
             break;
         case 4:
-            name = s_08161488;
+            name = "LDA";
             break;
         case 5:
-            name = s_0816148c;
+            name = "MEL";
             break;
         case 6:
-            name = s_08161490;
+            name = "PRS";
             break;
         case 7:
-            name = s_08161494;
+            name = "OBS";
             break;
         case 8:
-            name = s_08161498;
+            name = "SEG";
             break;
         case 9:
-            name = s_0816149c;
+            name = "STH";
             break;
         case 10:
-            name = s_081614a0;
+            name = "SSE";
             break;
         case 11:
-            name = s_081614a4;
+            name = "VIT";
             break;
         case 12:
-            name = s_081614a8;
+            name = "VQV";
             break;
         case 13:
-            name = s_081614ac;
+            name = "VORVER";
             break;
         case 14:
-            name = s_081614b4;
+            name = "NACHVER";
             break;
         case 15:
-            name = s_081614bc;
+            name = "ENROLL";
             break;
         default:
             name = 0;

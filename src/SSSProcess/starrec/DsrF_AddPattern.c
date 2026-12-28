@@ -25,11 +25,6 @@ struct DsrSrec {
     int f1160;
 };
 
-extern char s_0815e9dc[], s_0815e9e8[], s_0815e9f8[], s_0815ea04[], s_0815ea78[], s_0815f680[], s_081604c0[];
-extern char s_081606f4[], s_08160740[], s_081607ac[], s_081607cc[], s_08160800[], s_0816083c[];
-extern char s_08160864[], s_08160880[], s_081608a0[], s_081608c0[], s_081608fc[], s_0816091c[], s_08160940[];
-extern char s_08160988[], s_081609b8[];
-
 void *internStarRec_PAL_calloc(int count, int size);
 char *StarRec_PAL_strncpy(char *dest, const char *src, unsigned int size);
 char *StarRec_PAL_strncat(char *dest, const char *src, unsigned int size);
@@ -106,7 +101,7 @@ static inline char *DsrF_RemoveIgnored(const char *text, const char *ignored)
                 text += skip;
             }
         }
-        StarRec_PAL_strcpy(out, s_0815ea78);
+        StarRec_PAL_strcpy(out, "");
     }
     return result;
 }
@@ -137,13 +132,13 @@ int DsrF_AddPattern(int handle, int number, const char *text, const char *phones
     srec->f1152 = DSR_handles[handle]->config->f1856;
     srec->f1156 = DSR_handles[handle]->config->f1860;
     srec->f1160 = DSR_handles[handle]->config->f1864;
-    if (phones == 0 || StarRec_PAL_strcmp(DSR_handles[handle]->config->phoneticCode, s_0815ea04) == 0) {
+    if (phones == 0 || StarRec_PAL_strcmp(DSR_handles[handle]->config->phoneticCode, "SAMPA") == 0) {
         coding = 0;
-    } else if (StarRec_PAL_strcmp(DSR_handles[handle]->config->phoneticCode, s_0815e9f8) == 0) {
+    } else if (StarRec_PAL_strcmp(DSR_handles[handle]->config->phoneticCode, "PseudoSAMPA") == 0) {
         coding = 1;
-    } else if (StarRec_PAL_strcmp(DSR_handles[handle]->config->phoneticCode, s_0815e9e8) == 0) {
+    } else if (StarRec_PAL_strcmp(DSR_handles[handle]->config->phoneticCode, "UTF8PseudoSAMPA") == 0) {
         coding = 2;
-    } else if (StarRec_PAL_strcmp(DSR_handles[handle]->config->phoneticCode, s_0815e9dc) == 0) {
+    } else if (StarRec_PAL_strcmp(DSR_handles[handle]->config->phoneticCode, "Ortho4G2P") == 0) {
         coding = 0;
         if (StarRec_PAL_strlen(DSR_handles[handle]->config->ignored) != 0) {
             allocated = 1;
@@ -168,84 +163,87 @@ int DsrF_AddPattern(int handle, int number, const char *text, const char *phones
     case 0:
         break;
     case -1:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081606f4);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: pattern number not found: ");
         int2dezstr(number, DSR_handles[handle]->message + StarRec_PAL_strlen(DSR_handles[handle]->message));
         ret = 50;
         break;
     case -2:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160740);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message,
+            "error: could not find phonetic transcription for Graphem parameter (no automatic transcription "
+            "available)");
         ret = 60;
         break;
     case -3:
     case 9:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f680);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not enough memory");
         ret = 9;
         break;
     case -4:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081607ac);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: pattern already enrolled");
         ret = 51;
         break;
     case -5:
     case -6:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081607cc);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: phonetic transcription invalid or too long");
         ret = 61;
         break;
     case -7:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160800);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: graphemic input too long for automatic transcription");
         ret = 56;
         break;
     case -8:
     case -14:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0816083c);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: automatic transcription failed: ");
         StarRec_PAL_strncat(DSR_handles[handle]->message, Srec_GetErrorText(srec),
                             512 - StarRec_PAL_strlen(DSR_handles[handle]->message));
         DSR_handles[handle]->message[512] = 0;
         ret = 66;
         break;
     case -1000:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160864);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: G2P/UDP problem: ");
         StarRec_PAL_strncat(DSR_handles[handle]->message, Srec_GetErrorText(srec),
                             512 - StarRec_PAL_strlen(DSR_handles[handle]->message));
         DSR_handles[handle]->message[512] = 0;
         ret = 21;
         break;
     case -9:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160880);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: no rule data in ard file");
         ret = 21;
         break;
     case -10:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081608a0);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: graphemic input corrupt");
         ret = 61;
         break;
     case -16:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081608c0);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: graphemic input contains unsupported Unicode char");
         ret = 61;
         break;
     case -11:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081608fc);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: rule compiler problem: ");
         StarRec_PAL_strncat(DSR_handles[handle]->message, Srec_GetErrorText(srec),
                             512 - StarRec_PAL_strlen(DSR_handles[handle]->message));
         DSR_handles[handle]->message[512] = 0;
         ret = 61;
         break;
     case -12:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0816091c);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: no valid grapheme pointer");
         ret = 5;
         break;
     case -13:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160940);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message,
+            "error: invalid IPA code in phonetic transcription for Graphem Parameter");
         ret = 70;
         break;
     case -15:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160988);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: no pseudo phonetic enrollment possible");
         ret = 5;
         break;
     case 5:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081609b8);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: unknown value for DsrP_PhoneticEncoding");
         ret = 5;
         break;
     default:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_081604c0);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: ");
         StarRec_PAL_strncat(DSR_handles[handle]->message, Srec_GetErrorText(srec),
                             512 - StarRec_PAL_strlen(DSR_handles[handle]->message));
         DSR_handles[handle]->message[512] = 0;

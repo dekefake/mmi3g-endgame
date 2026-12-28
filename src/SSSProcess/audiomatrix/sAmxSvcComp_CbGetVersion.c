@@ -1,10 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "amxsvccomp.h"
 
-extern char s_081400c0[], s_081400fc[], s_08140130[], s_08140174[], s_081401d0[], s_081401e4[], s_0814025c[],
-    s_08140264[], s_08140300[], s_08140308[], s_081403a4[], s_08140428[], s_081404a0[], s_081404b4[], s_0814052c[],
-    s_081405b0[], s_08140638[], s_081406b4[], s_081406c8[], s_081406d0[], s_08140748[], s_081407a0[];
-
 static inline int sAmxSvcComp_GetVersionSendResp(void *cdispatcher, struct GCFStruct *resp)
 {
     int ret = 0;
@@ -16,44 +12,68 @@ static inline int sAmxSvcComp_GetVersionSendResp(void *cdispatcher, struct GCFSt
     if (cdispatcher == 0)
         ret = 1;
     else if (resp == 0) {
-        CDispatcher_SendError2Router(cdispatcher, s_08140174);
+        CDispatcher_SendError2Router(cdispatcher,
+            "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), invalid parameter pRespGCFStruct");
         ret = 1;
     } else {
-        if (GCFStruct_InitListFV(&defList, s_081401d0) != 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_081401e4);
+        if (GCFStruct_InitListFV(&defList, "def_version_list") != 0) {
+            CDispatcher_SendError2Router(cdispatcher,
+                "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), can not create response message parameter "
+                "def_version_list");
             ret = 1;
         } else if (GCFStruct_InitListFV(&defElem, 0) != 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_0814052c);
+            CDispatcher_SendError2Router(cdispatcher,
+                "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), can not create response message parameter "
+                "def_version_list string list");
             ret = 1;
-        } else if (GCFStruct_AppendStringListFV(defElem, s_0814025c) != 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_08140264);
+        } else if (GCFStruct_AppendStringListFV(defElem, "ID_AMX") != 0) {
+            CDispatcher_SendError2Router(cdispatcher,
+                "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), can not append in response message "
+                "parameter def_version_list string list string version id name");
             ret = 1;
-        } else if (GCFStruct_AppendStringListFV(defElem, s_08140300) != 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_08140308);
+        } else if (GCFStruct_AppendStringListFV(defElem, "2.1.4") != 0) {
+            CDispatcher_SendError2Router(cdispatcher,
+                "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), can not append in response message "
+                "parameter def_version_list string list version number string");
             ret = 1;
         } else if (GCFStruct_AppendListFV(defList, defElem) != 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_081403a4);
+            CDispatcher_SendError2Router(cdispatcher,
+                "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), can not append string list to response "
+                "message parameter def_version_list");
             ret = 1;
         } else if (GCFStruct_AppendFV(resp, defList) != 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_08140428);
+            CDispatcher_SendError2Router(cdispatcher,
+                "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), can not append parameter def_version_list "
+                "to response message");
             ret = 1;
-        } else if (GCFStruct_InitListFV(&needList, s_081404a0) != 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_081404b4);
+        } else if (GCFStruct_InitListFV(&needList, "need_version_list") != 0) {
+            CDispatcher_SendError2Router(cdispatcher,
+                "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), can not create response message parameter "
+                "need_version_list");
             ret = 1;
         } else if (GCFStruct_InitListFV(&needElem, 0) != 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_0814052c);
+            CDispatcher_SendError2Router(cdispatcher,
+                "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), can not create response message parameter "
+                "def_version_list string list");
             ret = 1;
         } else if (GCFStruct_AppendListFV(needList, needElem) != 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_081405b0);
+            CDispatcher_SendError2Router(cdispatcher,
+                "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), can not append string list to response "
+                "message parameter need_version_list");
             ret = 1;
         } else if (GCFStruct_AppendFV(resp, needList) != 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_08140638);
+            CDispatcher_SendError2Router(cdispatcher,
+                "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), can not append parameter need_version_list "
+                "to response message");
             ret = 1;
-        } else if (GCFStruct_AppendIdentFV(resp, s_081406b4, s_081406c8) != 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_081406d0);
+        } else if (GCFStruct_AppendIdentFV(resp, "getversion_error", "SSS_OK") != 0) {
+            CDispatcher_SendError2Router(cdispatcher,
+                "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), can not create response message parameter "
+                "getversion_error");
             ret = 1;
         } else if (CDispatcher_SendGCFStruct2Router(cdispatcher, resp) != 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_08140748);
+            CDispatcher_SendError2Router(cdispatcher,
+                "AudioMatrix_GetVersion: sAmxSvcComp_GetVersionSendResp(), can not send response message");
             ret = 1;
         } else
             resp = 0;
@@ -91,16 +111,18 @@ int sAmxSvcComp_CbGetVersion(void *data, void *message)
     if (comp == 0)
         ret = 1;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081400c0);
+        CDispatcher_SendError2Router(comp->cdispatcher, "sAmxSvcComp_CbGetVersion(): invalid parameter 'pMessage'.\n");
         ret = 1;
     } else if (msg->type != 1) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081400fc);
+        CDispatcher_SendError2Router(comp->cdispatcher, "sAmxSvcComp_CbGetVersion(): invalid message type.");
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_08140130);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "sAmxSvcComp_CbGetVersion(): GCFStruct_CreateRespHeader() failed.");
         ret = 1;
     } else if (sAmxSvcComp_GetVersionSendResp(comp->cdispatcher, resp) != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_081407a0);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "sAmxSvcComp_CbGetVersion(): sAmxSvcComp_GetVersionSendResp() failed.");
         ret = 1;
     } else
         resp = 0;

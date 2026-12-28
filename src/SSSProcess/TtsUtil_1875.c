@@ -2,6 +2,7 @@
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
 int FUN_08112754();
+extern const short encoderLsf0[512], encoderLsf1[512], encoderLsf2[512];
 
 int TtsUtil_1875(void) __asm__("FUN_080db1d0");
 
@@ -16,9 +17,9 @@ int TtsUtil_1875(void)
     t2 = F(t1, 8, int);
     F(F(t1, 8, int), 1404, int) = 0;
     F(t2, 17172, int) = 0;
-    F(t2, 17156, int) = 135677000;
-    F(t2, 17160, int) = 135675976;
-    F(t2, 17164, int) = 135674952;
+    F(t2, 17156, int) = (int)encoderLsf0;
+    F(t2, 17160, int) = (int)encoderLsf1;
+    F(t2, 17164, int) = (int)encoderLsf2;
     t3 = t1;
 L2:
     return t3;

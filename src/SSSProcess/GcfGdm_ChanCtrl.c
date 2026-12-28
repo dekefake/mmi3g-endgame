@@ -35,8 +35,6 @@ int GcfGdm_ChanInit(struct GdmChan *c, int state) __asm__("FUN_0804bba0");
 int GcfGdm_ChanSendRack(struct GdmChan *c) __asm__("FUN_0804bb14");
 void GcfGdm_ChanConfig(struct GdmChan *c, const char *msg) __asm__("FUN_0804bcb0");
 
-extern const char str_any[] __asm__("s_0811bd58");
-
 int GcfGdm_ChanCtrl(struct GdmChan *c, const char *msg) __asm__("FUN_0804bfb0");
 
 int GcfGdm_ChanCtrl(struct GdmChan *c, const char *msg)
@@ -63,7 +61,7 @@ int GcfGdm_ChanCtrl(struct GdmChan *c, const char *msg)
             } else {
                 if (hdr->type == 5
                     && (StarRec_PAL_strncmp(*name, hdr->target, StarRec_PAL_strlen(*name)) == 0
-                        || StarRec_PAL_strncmp(str_any, hdr->target, 1) == 0)) {
+                        || StarRec_PAL_strncmp("*", hdr->target, 1) == 0)) {
                     switch (hdr->cmd) {
                     case 12:
                         if (GcfGdm_ChanInit(c, 2) != 0 || GcfGdm_ChanSendRack(c) != 0)

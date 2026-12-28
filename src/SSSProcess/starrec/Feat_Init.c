@@ -1,9 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "rpsstate.h"
 
-extern const int rps_center[] __asm__("d_0817cebc");
-extern const int rps_low[] __asm__("d_0817cf08");
-extern const int rps_high[] __asm__("d_0817ce70");
+const int rps_high[19] = {
+    280, 374, 476, 588, 710, 850, 1009, 1186, 1382, 1606, 1868, 2167, 2522, 2942, 3456, 4110, 4950, 6071, 7311
+};
+const int rps_center[19] = {
+    229, 324, 422, 529, 646, 777, 926, 1094, 1281, 1490, 1732, 2012, 2338, 2724, 3189, 3769, 4510, 5482, 6602
+};
+const int rps_low[19] = {
+    187, 280, 374, 476, 588, 710, 850, 1009, 1186, 1382, 1606, 1868, 2167, 2522, 2942, 3456, 4110, 4950, 5961
+};
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))

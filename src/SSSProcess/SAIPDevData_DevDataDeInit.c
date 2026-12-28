@@ -1,15 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saip.h"
 
-extern const char msg_type[] __asm__("s_08176260");
-extern const char msg_fn[] __asm__("s_081762a0");
-extern const char msg_stop_call[] __asm__("s_081762bc");
-extern const char msg_stop[] __asm__("s_081762d8");
-extern const char msg_close[] __asm__("s_08176318");
-extern const char msg_release[] __asm__("s_0817635c");
-extern const char msg_remove[] __asm__("s_081763a0");
-extern const char msg_invalid[] __asm__("s_081763e8");
-
 struct AmxExChan {
     void *f0;
     void *f4;
@@ -44,20 +35,22 @@ int SAIPDevData_DevDataDeInit(struct SAIPDevData **pe, void *amx, const char *na
         if (cb != 0) {
             if (SAIPDevCBData_GetDevType(cb, &type) != 1) {
                 ret = 3;
-                SAIPDevCBData_Trace(cb, msg_type);
+                SAIPDevCBData_Trace(cb, "SAIPDevData_DevDataDeInit(): SAIPDevCBData_GetDevType() failed.");
             }
             if (type == 1) {
                 if ((*pe)->chan != 0) {
                     r = StarRec_PAL_AudioIn_Stop((*pe)->chan);
                     if (r != 0) {
-                        if (SAIPDevData_TracePALError(*pe, r, msg_fn, msg_stop_call, name) != 1)
-                            SAIPDevCBData_Trace(cb, msg_stop);
+                        if (SAIPDevData_TracePALError(*pe, r, "SAIPDevData_DevDataDeInit()",
+                            "StarRec_PAL_AudioIn_Stop()", name) != 1)
+                            SAIPDevCBData_Trace(cb, "SAIPDevData_DevDataDeInit(): StarRec_PAL_AudioIn_Stop() failed.");
                         ret = 7;
                     }
                     r = StarRec_PAL_AudioIn_Close(&(*pe)->chan);
                     if (r != 0) {
-                        if (SAIPDevData_TracePALError(*pe, r, msg_fn, msg_stop_call, name) != 1)
-                            SAIPDevCBData_Trace(cb, msg_close);
+                        if (SAIPDevData_TracePALError(*pe, r, "SAIPDevData_DevDataDeInit()",
+                            "StarRec_PAL_AudioIn_Stop()", name) != 1)
+                            SAIPDevCBData_Trace(cb, "SAIPDevData_DevDataDeInit(): StarRec_PAL_AudioIn_Close() failed.");
                         ret = 7;
                     }
                 }
@@ -67,16 +60,17 @@ int SAIPDevData_DevDataDeInit(struct SAIPDevData **pe, void *amx, const char *na
                     ret = SAIPDevData_ReleaseAMXPckts(*pe);
                     if (ret != 1) {
                         ret = 7;
-                        SAIPDevCBData_Trace(cb, msg_release);
+                        SAIPDevCBData_Trace(cb, "SAIPDevData_DevDataDeInit(): SAIPDevData_ReleaseAMXPckts() failed.");
                     }
                     if (AmxSvcComp_RemoveExOutputChannel(amx, (*pe)->chan) != 0) {
-                        SAIPDevCBData_Trace(cb, msg_remove);
+                        SAIPDevCBData_Trace(cb,
+                            "SAIPDevData_DevDataDeInit(): AmxSvcComp_RemoveExOutputChannel() failed.");
                         ret = 7;
                     }
                 }
             } else {
                 ret = 3;
-                SAIPDevCBData_Trace(cb, msg_invalid);
+                SAIPDevCBData_Trace(cb, "SAIPDevData_DevDataDeInit(): invalid device type.");
             }
             r = SAIPDevCBData_DeInit(&cb);
             if (r != 1)

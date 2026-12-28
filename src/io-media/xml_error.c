@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=2.95 -O1 */
+/* asmtree-cflags: -gcc=2.95 -O1 -fno-common */
 /* asmtree-syms: __get_errno_ptr=0x08045684 strerror=0x080450b4 vsnprintf=0x08045348 siglongjmp=0x08045324 */
 typedef struct {
     long *next_o;
@@ -22,8 +22,8 @@ struct mbuf *mbuf_new(int size) __asm__("FUN_0807eea0");
 
 void xml_verror(void *env, const char *fmt, va_list ap) __asm__("FUN_0807f3a0");
 
-#define xml_msgbuf (*(struct mbuf **)0x08380978)
-#define xml_error_handler (*(void (**)(const char *))0x08380988)
+static struct mbuf *xml_msgbuf;
+extern void (*xml_error_handler)(const char *) __asm__("d_08380988");
 
 void xml_verror(void *env, const char *fmt, va_list ap)
 {

@@ -32,8 +32,6 @@ struct DsrConfig {
     void **trees;
 };
 
-extern const char s_0815f720[];
-
 int DsrLists_Free(struct DsrConfig *config, int all) __asm__("FUN_080abb38");
 int DsrLists_Create(struct DsrConfig *config, unsigned int count, unsigned int max, int all) __asm__("FUN_080abcd4");
 
@@ -69,7 +67,7 @@ int DsrLists_Create(struct DsrConfig *config, unsigned int count, unsigned int m
     lists->f52 = internStarRec_PAL_calloc(count, 4);
     lists->f56 = internStarRec_PAL_calloc(max, 4);
     lists->f60 = 4;
-    lists->f64 = s_0815f720;
+    lists->f64 = "-1";
     lists->f68 = internStarRec_PAL_calloc(max * 4 + 17, 1);
     config->trees = internStarRec_PAL_calloc(count, 4);
     lists->f72 = internStarRec_PAL_calloc(count, 8);

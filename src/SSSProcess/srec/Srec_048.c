@@ -1,6 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
-extern char s_08161550[];
-int FUN_0804b1dc();
+int StarRec_PAL_memcmp();
 int FUN_080b3308();
 struct o1_B { char p[1]; unsigned char f; };
 struct o244_l { char p[244]; int f; };
@@ -9,8 +8,7 @@ struct o4_l { char p[4]; int f; };
 struct o552_l { char p[552]; int f; };
 struct o592_l { char p[592]; int f; };
 struct o8_l { char p[8]; int f; };
-extern char s_08161558[];
-int FUN_0804ad98();
+int StarRec_PAL_memcpy();
 int FUN_080b3358();
 int FUN_080b8daa();
 int FUN_080b93a0();
@@ -45,21 +43,21 @@ int Srec_048(int v0, int v4, int v8, int v12)
     v16 = 66051;
     v20 = 50462976;
     v40 = 0;
-    if (FUN_0804b1dc(v0, v4, 4) != 0) {
+    if (StarRec_PAL_memcmp(v0, v4, 4) != 0) {
         v40 = -1;
     }
-    if ((v40 == 0) && (FUN_0804b1dc((v0 + 4), (v4 + 4), 4) > 0)) {
+    if ((v40 == 0) && (StarRec_PAL_memcmp((v0 + 4), (v4 + 4), 4) > 0)) {
         v40 = -2;
     }
-    if ((v40 == 0) && (FUN_0804b1dc((v0 + 8), (int)s_08161550, 4) != 0)) {
+    if ((v40 == 0) && (StarRec_PAL_memcmp((v0 + 8), (int)"\r\n\r\n", 4) != 0)) {
         v40 = -3;
     }
     if (v40 == 0) {
-        if (FUN_0804b1dc((v0 + 12), (int)&v16, 4) == 0) {
+        if (StarRec_PAL_memcmp((v0 + 12), (int)&v16, 4) == 0) {
             *(int *)v12 = 1;
             goto L80b9464;
         }
-        if (FUN_0804b1dc((v0 + 12), (int)&v20, 4) == 0) {
+        if (StarRec_PAL_memcmp((v0 + 12), (int)&v20, 4) == 0) {
             *(int *)v12 = 0;
             goto L80b9464;
         }
@@ -110,7 +108,7 @@ int Srec_049(int v0, int v4, int v8)
     if (v8 == 0) {
         return 0;
     }
-    v48 = FUN_080b93a0(v8, (int)s_08161558, (int)&v24, (int)&v52);
+    v48 = FUN_080b93a0(v8, (int)"SDT_V100", (int)&v24, (int)&v52);
     if (v48 != 0) {
         return v48;
     }
@@ -142,11 +140,11 @@ int Srec_049(int v0, int v4, int v8)
         return -5;
     }
     v8 = (v8 + v20);
-    FUN_0804ad98(*(int *)v16, v8, (v28 << 2));
+    StarRec_PAL_memcpy(*(int *)v16, v8, (v28 << 2));
     v8 = (int)((int *)v8 + v28);
-    FUN_0804ad98(((struct o4_l *)v16)->f, v8, (v28 << 2));
+    StarRec_PAL_memcpy(((struct o4_l *)v16)->f, v8, (v28 << 2));
     v8 = (int)((int *)v8 + v28);
-    FUN_0804ad98(((struct o8_l *)v16)->f, v8, ((v32 * v28) << 2));
+    StarRec_PAL_memcpy(((struct o8_l *)v16)->f, v8, ((v32 * v28) << 2));
     FUN_080cc0ee(v12, v16);
     goto L80b9724;
 L80b96b8:
@@ -154,10 +152,10 @@ L80b96b8:
         return -3;
     }
     v8 = (v8 + v20);
-    FUN_0804ad98(((struct o4_l *)((struct o592_l *)v0)->f)->f, v8, (v28 << 2));
+    StarRec_PAL_memcpy(((struct o4_l *)((struct o592_l *)v0)->f)->f, v8, (v28 << 2));
     v8 = (int)((int *)v8 + v28);
     v8 = (int)((int *)v8 + v28);
-    FUN_0804ad98(((struct o8_l *)((struct o592_l *)v0)->f)->f, v8, ((v28 * v32) << 2));
+    StarRec_PAL_memcpy(((struct o8_l *)((struct o592_l *)v0)->f)->f, v8, ((v28 * v32) << 2));
 L80b9724:
     return 0;
 }

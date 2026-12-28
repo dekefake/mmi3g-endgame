@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "chart.h"
 
-extern int chart_once __asm__("d_0817fe78");
+extern int chartValue_once;
 
 struct ChartValue *ChartValue_New(struct Chart *chart, int f32, int key, int count, int kind) __asm__("FUN_08113eec");
 struct ChartValue *ChartValue_FromTags(struct Chart *chart, struct Tag *tag) __asm__("FUN_08113fcc");
@@ -11,7 +11,7 @@ struct ChartValue *ChartValue_FromTags(struct Chart *chart, struct Tag *tag) __a
         call; \
         if ((chart)->error != 0) \
             return 0; \
-    } while (chart_once)
+    } while (chartValue_once)
 
 #define VALUE_SYMBOLS(value, count) ((count) == 1 ? &(value)->u.one : (int *)(value)->u.many)
 

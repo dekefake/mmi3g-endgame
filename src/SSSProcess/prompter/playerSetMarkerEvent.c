@@ -12,9 +12,6 @@ struct PlayMarkerParam {
 
 int playerSetMarkerEvent(struct PlayMarkerParam *param, struct PromptInst *inst) __asm__("FUN_080652c0");
 
-extern char s_08135e1c[], s_08135e54[], s_08135ea4[], s_08135efc[], s_08135f54[], s_08135fa8[], s_08136010[],
-    s_0813607c[], s_081360c0[], s_08136100[], s_08136140[], s_08136180[], s_081361c0[], s_081361f8[], s_08136234[];
-
 int playerSetMarkerEvent(struct PlayMarkerParam *param, struct PromptInst *inst)
 {
     char *name = 0;
@@ -28,50 +25,63 @@ int playerSetMarkerEvent(struct PlayMarkerParam *param, struct PromptInst *inst)
         ret = 1;
     } else if (param == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08135e1c);
+        CDispatcher_SendError2Router(inst->cdispatcher, "prompt: playerSetMarkerEvent(), invalid parameter param");
     } else if (param->name == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08135e54);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerSetMarkerEvent(), invalid parameter pParam->marker.pMarkerName");
     } else if (inst->f92 != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08135ea4);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerSetMarkerEvent(), invalid parameter pPromptInstHdl->pMarkerEventGCFStruct");
     } else if (inst->markerDelayMutex == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08135efc);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerSetMarkerEvent(), invalid parameter pPromptInstHdl->pMarkerDelayLL_Mutex");
     } else if (inst->gcf == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08135f54);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerSetMarkerEvent(), invalid parameter pPromptInstHdl->pRespGCFStruct");
     } else if (inst->gcf->dst == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08135fa8);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerSetMarkerEvent(), invalid parameter pPromptInstHdl->pRespGCFStruct->gcfheader.dest_addr");
     } else if (inst->gcf->dst[0] == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(inst->cdispatcher, s_08136010);
+        CDispatcher_SendError2Router(inst->cdispatcher,
+            "prompt: playerSetMarkerEvent(), invalid parameter "
+            "pPromptInstHdl->pRespGCFStruct->gcfheader.dest_addr->name");
     } else {
         if (convertPRSTRING2GCFString(param->name, &name) != 1) {
             ret = 4;
-            CDispatcher_SendError2Router(inst->cdispatcher, s_0813607c);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerSetMarkerEvent(), convertPRSTRING2GCFString() failed");
         } else if (name == 0) {
             ret = 4;
-            CDispatcher_SendError2Router(inst->cdispatcher, s_081360c0);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerSetMarkerEvent(), converted marker name invalid");
         } else if (GCFStruct_CreateEvnt(inst->gcf->dst[0], name, &event) != 0) {
             ret = 4;
-            CDispatcher_SendError2Router(inst->cdispatcher, s_08136100);
+            CDispatcher_SendError2Router(inst->cdispatcher,
+                "prompt: playerSetMarkerEvent(), GCFStruct_CreateEvnt() failed");
         } else {
             if (StarRec_PAL_MutexWait(inst->markerDelayMutex) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08136140);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerSetMarkerEvent(), StarRec_PAL_MutexWait() failed");
             }
             if (inst->f192 == 0 && inst->f196 == 0) {
                 if (playerSendMarkerEvent(inst, &event) != 0) {
                     ret = 4;
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_08136180);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerSetMarkerEvent(), playerSendMarkerEvent() failed");
                 }
             } else {
                 inst->f92 = event;
                 marker = internStarRec_PAL_malloc(sizeof(struct PromptMarker));
                 if (marker == 0) {
                     ret = 4;
-                    CDispatcher_SendError2Router(inst->cdispatcher, s_081361c0);
+                    CDispatcher_SendError2Router(inst->cdispatcher,
+                        "prompt: playerSetMarkerEvent(), Can not allocate memory");
                 } else {
                     marker->gcf = inst->f92;
                     marker->numPackets = inst->f192;
@@ -79,12 +89,14 @@ int playerSetMarkerEvent(struct PlayMarkerParam *param, struct PromptInst *inst)
                         marker->gcf = 0;
                         internStarRec_PAL_free(marker);
                         ret = 4;
-                        CDispatcher_SendError2Router(inst->cdispatcher, s_081361f8);
+                        CDispatcher_SendError2Router(inst->cdispatcher,
+                            "prompt: playerSetMarkerEvent(), StarRec_LL_addLast() failed");
                     }
                 }
             }
             if (StarRec_PAL_MutexSignal(inst->markerDelayMutex) != 0) {
-                CDispatcher_SendError2Router(inst->cdispatcher, s_08136234);
+                CDispatcher_SendError2Router(inst->cdispatcher,
+                    "prompt: playerSetMarkerEvent(), StarRec_PAL_MutexSignal() failed");
             }
             if (ret != 0) {
                 GCFStruct_FreeGCFStruct(inst->f92);

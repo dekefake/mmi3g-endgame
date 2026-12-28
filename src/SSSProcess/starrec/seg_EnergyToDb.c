@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "segment.h"
 
-extern const int seg_db_table[17] __asm__("d_0817f970");
+int seg_db_table[17] = { -10, 0, 3, 5, 6, 7, 8, 8, 9, 10, 10, 10, 11, 11, 11, 12, 12 };
 
 int seg_EnergyToDb(int energy)
 {

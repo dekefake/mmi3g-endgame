@@ -2,8 +2,12 @@
 #define IOM_H
 
 #include <stdint.h>
+#include "../io-media/iom_class.h"
 
 #define LOG_ERROR 2
+#define LOG_WARNING 3
+#define LOG_NOTICE 4
+#define LOG_INFO 5
 #define LOG_DEBUG1 6
 #define LOG_DEBUG2 7
 
@@ -13,6 +17,7 @@
 
 #define IOM_STOPPED 1
 #define IOM_PAUSED 2
+#define IOM_BUFFERING 3
 #define IOM_PLAYING 4
 
 #define IOM_ENOTSUP 48
@@ -45,13 +50,25 @@ typedef struct {
 
 typedef struct {
     uint8_t fourcc[4];
-    char pad[60];
+    char pad1[28];
+    uint32_t bitrate;
+    char pad2[28];
 } iom_audio_info_t;
+
+typedef struct {
+    uint32_t width;
+    uint32_t height;
+    uint16_t aspect_x;
+    uint16_t aspect_y;
+    char codec[32];
+    uint32_t rate;
+} iom_video_info_t;
 
 typedef struct {
     uint64_t trkid;
     const void *metadata;
     const iom_audio_info_t *audio;
+    const iom_video_info_t *video;
 } iom_trackinfo_t;
 
 struct settings {
@@ -64,74 +81,12 @@ struct module {
     const struct settings *settings;
 };
 
-struct graph_funcs {
-    void *(*create)();
-    void (*destroy)();
-    int (*attach_input)();
-    int (*detach_input)();
-    int (*set_resource)();
-    int (*get_resource)();
-    int (*ctrlmsg)();
-    int (*play)();
-    int (*stop)();
-    int (*get_time)();
-    int (*get_status)();
-    int (*set_play_speed)();
-    int (*send_command)();
-    int (*set_time_notification)();
-    int (*get_time_notification)();
-    int (*seek_time)();
-    int (*set_transition)();
-    int (*get_transition)();
-    void *(*get_track_info)();
-    int (*get_time_shifting_extents)();
-    int (*get_buffering_status)();
-    int (*get_capabilities)();
-};
-
-struct output_funcs {
-    int (*attach_output)();
-    int (*detach_output)();
-    int (*set_volume)();
-    int (*get_volume)();
-};
-
-struct device_funcs {
-    int (*set_device)();
-    int (*get_device_info)();
-    int (*get_title_info)();
-    int (*get_chapter_info)();
-    int (*seek_title)();
-    int (*seek_chapter)();
-    int (*get_chapter_time)();
-    int (*save_state)();
-    int (*restore_state)();
-};
-
-struct graph_class {
-    const char *name;
-    int version;
-    void *(*init)();
-    void (*cleanup)();
-    const struct graph_funcs *graph;
-    const struct output_funcs *output;
-    const void *file;
-    const struct device_funcs *device;
-    const void *dvd;
-    const void *video;
-    const void *input;
-};
-
-struct module_funcs {
-    int (*init)();
-    void (*cleanup)();
-};
-
 const char *option_get(const struct options *o, const char *name) __asm__("FUN_08053060");
 const struct options *module_options(const char *module) __asm__("FUN_08056c00");
 int graph_register(struct dll *dll, const struct graph_class *gc, void *opts) __asm__("FUN_080539a0");
 int iom_event_send(struct iom *iom, int type, const void *data, unsigned size) __asm__("FUN_08056420");
 void io_log(const char *module, int level, const char *fmt, ...) __asm__("FUN_080572c0");
-void mmf_audio_info(void *mm, iom_audio_info_t *info) __asm__("FUN_0805f240");
+int mmf_audio_info(void *mm, iom_audio_info_t *info) __asm__("FUN_0805f240");
+int mmf_video_info(void *mm, iom_video_info_t *info) __asm__("FUN_0805f380");
 
 #endif

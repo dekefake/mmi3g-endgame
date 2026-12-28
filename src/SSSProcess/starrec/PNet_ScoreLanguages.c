@@ -61,14 +61,9 @@ struct PNetText {
     struct CodeBuf codes;
 };
 
-extern int Lex_debug __asm__("d_08180bd0");
-extern int Lang_debug __asm__("d_08180be0");
-extern char PNet_utf8[] __asm__("d_08180be8");
-extern char s_0817a3d4[];
-extern char s_0817a414[];
-extern char s_0817a5cc[];
-extern char s_0817a5e8[];
-extern char s_0817a5f4[];
+extern int trace_steps;
+int trace_languages;
+extern char PNet_utf8[];
 
 int StarRec_PAL_printf(const char *format, ...);
 int DynBuf_SetCount(void *data, int *size, int *count, int itemSize, int n, int spare, const char *caller)
@@ -151,14 +146,14 @@ static inline int scoreText(struct LangSet *langs, int language, const unsigned 
     short context[3];
     int i;
 
-    if (Lex_debug != 0) {
+    if (trace_steps != 0) {
         PNet_ToUtf8(text, 0, size);
         StarRec_PAL_printf(PNet_utf8);
     }
     if (codes == 0)
         return 54237;
     codes->count = 0;
-    err = DynBuf_SetCount(&codes->data, &codes->size, &codes->count, 2, size, 100, s_0817a5cc);
+    err = DynBuf_SetCount(&codes->data, &codes->size, &codes->count, 2, size, 100, "g2l_GetScore: LinearCharPro");
     if (err == 0) {
         model = &langs->models[language];
         for (i = 0; i < n; i++) {
@@ -170,7 +165,7 @@ static inline int scoreText(struct LangSet *langs, int language, const unsigned 
             }
             codes->data[i] = code;
         }
-        if (Lex_debug != 0) {
+        if (trace_steps != 0) {
             for (i = 0; i < n; i++)
                 PNet_utf8[i] = model->chars[codes->data[i]];
             PNet_utf8[n] = 0;
@@ -193,7 +188,7 @@ static inline int scoreText(struct LangSet *langs, int language, const unsigned 
                 context[1] = codes->data[i];
                 context[2] = codes->data[i + 1];
             }
-            if (Lex_debug != 0)
+            if (trace_steps != 0)
                 copyChars(model, context, 3, PNet_utf8);
             total += scoreTrigram(model, context);
         }
@@ -208,9 +203,9 @@ static inline int scorePhase(struct PNetText *net, struct PNetPhase *phase)
     int err = 0;
     int i;
 
-    if (Lex_debug != 0) {
+    if (trace_steps != 0) {
         PNet_ToUtf8(net->text + phase->begin, 0, phase->end - phase->begin);
-        Lex_Trace(s_0817a3d4, PNet_utf8);
+        Lex_Trace("%s\n", PNet_utf8);
     }
     phase->best = 0;
     for (i = 0; i < net->langs->count; i++) {
@@ -229,8 +224,8 @@ static inline int scorePhase(struct PNetText *net, struct PNetPhase *phase)
             score /= size;
         }
         phase->scores[i] = score;
-        if (Lex_debug != 0)
-            Lex_Trace(s_0817a5e8, net->langs->names[i].name, score);
+        if (trace_steps != 0)
+            Lex_Trace("  %s: %f\n", net->langs->names[i].name, score);
     }
     return err;
 }
@@ -265,15 +260,15 @@ int PNet_ScoreLanguages(struct PNetText *net, int first, int end)
                 for (i = 0; i < net->nlangs; i++) {
                     value = phase->scores[i] - max;
                     phase->scores[i] = value;
-                    if (Lex_debug != 0)
-                        Lex_Trace(s_0817a5e8, net->langs->names[i].name, phase->scores[i]);
+                    if (trace_steps != 0)
+                        Lex_Trace("  %s: %f\n", net->langs->names[i].name, phase->scores[i]);
                 }
-                if (Lang_debug != 0 && phase->kind == 0) {
+                if (trace_languages != 0 && phase->kind == 0) {
                     PNet_ToUtf8(net->text + phase->begin, 0, phase->end - phase->begin);
-                    Lex_Trace(s_0817a3d4, PNet_utf8);
+                    Lex_Trace("%s\n", PNet_utf8);
                     for (i = 0; i < net->langs->count; i++)
-                        Lex_Trace(s_0817a5f4, net->langs->names[i].name, phase->scores[i]);
-                    Lex_Trace(s_0817a414);
+                        Lex_Trace("  %s=%f, ", net->langs->names[i].name, phase->scores[i]);
+                    Lex_Trace("\n");
                 }
             }
             if (nested != 0) {

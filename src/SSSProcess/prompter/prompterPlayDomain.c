@@ -18,11 +18,6 @@ int prompterSendPromptResp(struct GCFStruct *gcf, void *cdispatcher, const char 
 
 int prompterPlayDomain(void *arg, struct GCFStruct *gcf) __asm__("FUN_0805f968");
 
-extern char s_08128744[], s_081287bc[], s_08128964[], s_08129a10[], s_0812e3ec[], s_0812f39c[], s_0812f3cc[],
-    s_0812f3f8[], s_0812f42c[], s_0812f464[], s_0812f494[], s_0812f4d0[], s_0812f4f8[], s_0812f52c[], s_0812f564[],
-    s_0812f56c[], s_0812f5a0[], s_0812f5ac[], s_0812f5dc[], s_0812f608[], s_0812f620[], s_0812f65c[], s_0812f668[],
-    s_0812f6a8[], s_0812f6f4[], s_0812f71c[], s_0812f758[], s_0812f764[], s_0812f798[], s_0812f7dc[], s_0812f804[];
-
 int prompterPlayDomain(void *arg, struct GCFStruct *gcf)
 {
     struct PromptComp *comp = 0;
@@ -45,67 +40,80 @@ int prompterPlayDomain(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812f39c);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayDomain: Invalid parameter pGCFStrct");
             ret = 1;
         } else if (gcf->type != 1) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812f3cc);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayDomain: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812f3f8);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayDomain: Can't create response header");
             ret = 1;
         } else {
-            if (GCFStruct_GetString(gcf, s_081287bc, &domain) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812f42c);
+            if (GCFStruct_GetString(gcf, "domain", &domain) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayDomain: GCFStruct_GetString() domain failed");
             } else if (StarRec_PAL_strlen(domain) == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812f464);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayDomain: Invalid parameter domain");
             } else if (prompterGetPrompterInstance(comp, domain, &inst, &name) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812f494);
-                status = s_08128744;
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayDomain: prompterGetPrompterInstance() failed");
+                status = "PROMPTER_ERROR";
             } else if (inst == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812f4d0);
-                status = s_08128744;
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayDomain: Invalid domain name");
+                status = "PROMPTER_ERROR";
             } else {
                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812f4f8);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterPlayDomain: StarRec_PAL_MutexWait() failed");
                 }
                 if (inst->running == 1) {
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812f52c);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayDomain: StarRec_PAL_MutexSignal() failed");
                     }
-                    status = s_08129a10;
+                    status = "PROMPTER_RUNNING";
                 } else {
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812f52c);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayDomain: StarRec_PAL_MutexSignal() failed");
                     }
-                    if (GCFStruct_GetIdentifier(gcf, s_0812f564, &concept) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812f56c);
-                        status = s_08128744;
-                    } else if (GCFStruct_GetIdentifier(gcf, s_0812f5a0, &outputType) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812f5ac);
-                        status = s_08128744;
+                    if (GCFStruct_GetIdentifier(gcf, "concept", &concept) != 0) {
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayDomain: Can not get the concept name");
+                        status = "PROMPTER_ERROR";
+                    } else if (GCFStruct_GetIdentifier(gcf, "outputtype", &outputType) != 0) {
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayDomain: Can not get the output type");
+                        status = "PROMPTER_ERROR";
                     } else if (inst->otdLoaded == 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812f5dc);
-                        status = s_0812f608;
+                        CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayDomain: OTD file is not loaded");
+                        status = "PROMPTER_ERROR_NO_OTD";
                     } else if (prompterParsePromptParameter(gcf, &params, &numParams) != 1) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812f620);
-                        status = s_08128744;
-                    } else if (StarRec_PAL_strcmp(s_0812f65c, outputType) == 0) {
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayDomain: prompterParsePromptParameter() failed");
+                        status = "PROMPTER_ERROR";
+                    } else if (StarRec_PAL_strcmp("OUT_SPEECH", outputType) == 0) {
                         if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812f4f8);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPlayDomain: StarRec_PAL_MutexWait() failed");
                         }
                         if (inst->gcf != 0 || inst->runningDomain != 0 || inst->running == 1) {
                             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812f52c);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPlayDomain: StarRec_PAL_MutexSignal() failed");
                             }
                             if (inst->gcf != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812f668);
-                                status = s_08128744;
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPlayDomain: pPromptInstHdl->pRespGCFStruct is not NULL");
+                                status = "PROMPTER_ERROR";
                             } else if (inst->runningDomain != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812f6a8);
-                                status = s_08128744;
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPlayDomain: pPromptInstHdl->pRunningPromptDomainString is not NULL");
+                                status = "PROMPTER_ERROR";
                             } else {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812f6f4);
-                                status = s_08129a10;
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPlayDomain: Prompt running yet");
+                                status = "PROMPTER_RUNNING";
                             }
                             prompterFreePrompts(params, numParams);
                         } else {
@@ -114,30 +122,36 @@ int prompterPlayDomain(void *arg, struct GCFStruct *gcf)
                             inst->gcf = resp;
                             inst->runningDomain = name;
                             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812f52c);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPlayDomain: StarRec_PAL_MutexSignal() failed");
                             }
                             if (prompterStartPrompterThread(inst, concept, params, numParams) != 1) {
                                 inst->gcf = 0;
                                 inst->runningDomain = 0;
-                                status = s_08128744;
+                                status = "PROMPTER_ERROR";
                                 prompterFreePrompts(params, numParams);
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812f71c);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPlayDomain: prompterStartPrompterThread() failed");
                                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812f4f8);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "prompterPlayDomain: StarRec_PAL_MutexWait() failed");
                                 }
                                 inst->running = 0;
                                 inst->domainPromptRunning = 1;
                                 if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812f52c);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "prompterPlayDomain: StarRec_PAL_MutexSignal() failed");
                                 }
                             }
                         }
-                    } else if (StarRec_PAL_strcmp(s_0812f758, outputType) == 0) {
+                    } else if (StarRec_PAL_strcmp("OUT_TEXT", outputType) == 0) {
                         if (prompterDisplayText(inst, concept, params, numParams, &text) != 1) {
-                            status = s_08128744;
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812f764);
-                        } else if (prompterSendPromptResp(resp, comp->cdispatcher, s_08128964, 0, text) != 1) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812f798);
+                            status = "PROMPTER_ERROR";
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPlayDomain: prompterDisplayText() failed");
+                        } else if (prompterSendPromptResp(resp, comp->cdispatcher, "PROMPTER_OK", 0, text) != 1) {
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPlayDomain: prompterSendPromptResp() Display Text failed");
                             ret = 1;
                         }
                         resp = 0;
@@ -147,17 +161,18 @@ int prompterPlayDomain(void *arg, struct GCFStruct *gcf)
                             text = 0;
                         }
                     } else {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812f7dc);
-                        status = s_08128744;
+                        CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayDomain: Invalid output type");
+                        status = "PROMPTER_ERROR";
                         resp = 0;
                         prompterFreePrompts(params, numParams);
                     }
                 }
             }
             if (status != 0) {
-                if (prompterSendPromptResp(resp, comp->cdispatcher, status, 0, s_0812e3ec) != 1) {
+                if (prompterSendPromptResp(resp, comp->cdispatcher, status, 0, "''") != 1) {
                     GCFStruct_FreeGCFStruct(resp);
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812f804);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterPlayDomain: prompterSendPromptResp() failed");
                     ret = 1;
                 }
                 resp = 0;

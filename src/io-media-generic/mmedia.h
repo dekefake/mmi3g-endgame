@@ -4,9 +4,12 @@
 #include <stdint.h>
 #include <aoi/aoi.h>
 
+#define MM_STATUS_ERROR 0x0001
 #define MM_STATUS_STOPPED 0x0004
 #define MM_STATUS_PAUSED 0x0020
+#define MM_STATUS_IDLE_MAX 0x0040
 #define MM_STATUS_PLAYING 0x0080
+#define MM_STATUS_ACTIVE 0x0100
 
 #define MM_EVENT_TRACK 4
 

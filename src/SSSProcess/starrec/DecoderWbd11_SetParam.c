@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "codecs.h"
 
-extern char s_0815e904[];
-
 struct SampleFormat {
     int f0[2];
     int rate;
@@ -43,7 +41,7 @@ int DecoderWbd11_SetParam(struct DecoderWbd11Instance *codec, const char *name, 
         ret = 2;
         StarRec_PAL_MutexSignal(codec->mutex);
     } else {
-        if (StarRec_PAL_strcmp(s_0815e904, name) == 0) {
+        if (StarRec_PAL_strcmp("OutputSampleRateID", name) == 0) {
             int rate = 0;
             int len = StarRec_PAL_strlen(value);
 

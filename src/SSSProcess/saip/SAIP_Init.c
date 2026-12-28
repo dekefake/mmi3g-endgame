@@ -1,11 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_0815733c[], s_08157750[], s_08157798[], s_081577cc[], s_081577fc[], s_08157828[], s_08157858[],
-    s_08157880[], s_081578a8[], s_081578b8[], s_08157a24[], s_08157a44[], s_08157a50[], s_08157b4c[], s_08157b8c[],
-    s_08157c08[], s_08157c18[], s_08157c58[], s_08157c68[], s_08157d20[], s_08157d5c[], s_08157d70[], s_08157d98[],
-    s_08157dd8[], s_08157dec[], s_08157e14[], s_08157e28[], s_08157e3c[], s_08157e7c[];
-
 static inline int SAIP_CheckSSEVersion(void *cdispatcher)
 {
     int count = 0;
@@ -19,13 +14,14 @@ static inline int SAIP_CheckSSEVersion(void *cdispatcher)
     else {
         sseGetVersion(&count, &numbers, &version, &comment);
         if (count != 4 || numbers == 0) {
-            CDispatcher_SendError2Router(cdispatcher, s_08157750);
+            CDispatcher_SendError2Router(cdispatcher,
+                "SAIP_Init(): invalid SSE version number returned by sseGetVersion().");
             ret = 3;
         } else if (numbers[0] != 2) {
-            CDispatcher_SendError2Router(cdispatcher, s_08157798);
+            CDispatcher_SendError2Router(cdispatcher, "SAIP_Init(): incompatible SSE main version number.");
             ret = 3;
         } else if (numbers[1] <= 5) {
-            CDispatcher_SendError2Router(cdispatcher, s_081577cc);
+            CDispatcher_SendError2Router(cdispatcher, "SAIP_Init(): incompatible sub version number.");
             ret = 3;
         }
     }
@@ -44,51 +40,64 @@ int SAIP_Init(struct Saip **out, void *cdispatcher, void *configMgr, struct Saip
         ret = 1;
     if (ret == 0) {
         if (SAIP_CheckSSEVersion(cdispatcher) != 1) {
-            CDispatcher_SendError2Router(cdispatcher, s_081577fc);
+            CDispatcher_SendError2Router(cdispatcher, "SAIP_Init(): SAIP_CheckSSEVersion() failed.");
             ret = 1;
         }
     }
     if (ret == 0 && module != 0) {
         if (CDispatcher_GetInstId(cdispatcher, &instId) != 0) {
-            SAIP_TraceError(cdispatcher, instId, 0, s_08157828);
+            SAIP_TraceError(cdispatcher, instId, 0, "SAIP_Init(): CDispatcher_GetInstId() failed.");
             ret = 1;
         } else if (SAIP_InitHandle(&saip, cdispatcher, configMgr, svc, instId) != 1) {
-            SAIP_TraceError(cdispatcher, instId, 0, s_08157858);
+            SAIP_TraceError(cdispatcher, instId, 0, "SAIP_Init(): SAIP_InitHandle() failed.");
             ret = 1;
         }
     }
     if (ret == 0 && module != 0) {
         if (dynstring_init(&errors) != 0) {
-            SAIP_SendError(saip, s_08157880);
+            SAIP_SendError(saip, "SPM_Init(): dynstring_init() failed.");
             ret = 1;
-        } else if (dynstring_append(errors, s_081578a8, s_081578b8) != 0) {
-            SAIP_SendError(saip, s_08157a24);
+        } else if (dynstring_append(errors, "saip_error:[%s]",
+            "SAIP_TIMEOUT,                SAIP_OK,                SAIP_ERROR_NO_MEMORY,                "
+            "SAIP_ERROR_DEFAULT,                SAIP_ERROR_INVALID_PARAM,                SAIP_ERROR_INVALID_HANDLE,    "
+            "            SAIP_ERROR_CONFIG,                SAIP_AUDIO_ERROR,                SAIP_SSE_ERROR,            "
+            "    SAIP_SRC_ERROR,                SAIP_ERROR_NOT_IMPLEMENTED") != 0) {
+            SAIP_SendError(saip, "(): dynstring_append() failed.");
             ret = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, s_08157a44, s_08157a50, errors->str,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, "SAIP_Debug",
+            "debug_mode:[SAIP_NO_DEBUG,SAIP_DEVICE_DEBUG,SAIP_CC_SRC_DEBUG,SAIP_SSE_DEBUG,                 "
+            "SAIP_SSE_INTERNAL_DEBUG,SAIP_SSE_INTERNAL_DEBUG_OFF,SAIP_AMX_DEBUG,SAIP_DEVICE_IN_DEBUG,SAIP_CC_DEBUG], "
+            "debug_options:LIST(1) OF INT, debug_data:[true,false]", errors->str,
                                                   SAIP_StartDebugCB, saip) != 0) {
-            SAIP_SendError(saip, s_08157b4c);
+            SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_StartDebug) failed.");
             ret = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, s_08157c08, s_0815733c, s_08157b8c,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, "SAIP_GetVersion", "",
+            "def_version_list: LIST(2) OF STRING, need_version_list:LIST(2) OF STRING, "
+            "getversion_error:[SSS_OK,SSS_ERROR,SSS_TIMEOUT]",
                                                   SAIP_GetVersionCB, saip) != 0) {
-            SAIP_SendError(saip, s_08157c18);
+            SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_GetVersion) failed.");
             ret = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, s_08157c58, s_08157c68, errors->str,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, "SAIP_SetEvent",
+            "mode:[SAIP_MODE_SET,SAIP_MODE_RESET], event_trigger:[SAIP_PRE_MODE_SWITCH,SAIP_CYCLE_TIME],               "
+            "  event_cycle_time:INT, event_params:LIST(1) OF STRING, evnt_dest_addr:STRING", errors->str,
                                                   SAIP_SetEventCB, saip) != 0) {
-            SAIP_SendError(saip, s_08157d20);
+            SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_SetEvent) failed.");
             ret = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, s_08157d5c, s_08157d70, errors->str,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, "SAIP_SetSSEParam",
+            "sse_param_id:STRING, sse_param:STRING", errors->str,
                                                   SAIP_SetSSEParamCB, saip) != 0) {
-            SAIP_SendError(saip, s_08157d98);
+            SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_SetSSEParam) failed.");
             ret = 1;
-        } else if (dynstring_append(errors, s_08157dd8) != 0) {
-            SAIP_SendError(saip, s_08157dec);
+        } else if (dynstring_append(errors, ",sse_param:STRING") != 0) {
+            SAIP_SendError(saip, "SAIP_Init(): dynstring_append() failed.");
             ret = 1;
-        } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, s_08157e14, s_08157e28, errors->str,
+        } else if (CDispatcher_AddCallMsgListener(cdispatcher, module->name, "SAIP_GetSSEParam",
+            "sse_param_id:STRING", errors->str,
                                                   SAIP_GetSSEParamCB, saip) != 0) {
-            SAIP_SendError(saip, s_08157e3c);
+            SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_GetSSEParam) failed.");
             ret = 1;
         } else if (CDispatcher_AddCtrlMsgListener(cdispatcher, module->name, 12, SAIP_PreSetModeCB, saip) != 0) {
-            SAIP_SendError(saip, s_08157e7c);
+            SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_StopDebug) failed.");
             ret = 1;
         }
     }
@@ -96,7 +105,7 @@ int SAIP_Init(struct Saip **out, void *cdispatcher, void *configMgr, struct Saip
         ret = SAIP_DeInit(&saip);
     if (errors != 0) {
         if (dynstring_deInit(&errors) != 0) {
-            SAIP_SendError(saip, s_08157880);
+            SAIP_SendError(saip, "SPM_Init(): dynstring_init() failed.");
             ret = 1;
         }
     }

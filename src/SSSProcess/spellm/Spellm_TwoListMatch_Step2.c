@@ -65,8 +65,6 @@ int Spellm_GetSpelling(struct Spellm *spellm, int index, void **text, int *start
 int Spellm_TwoListMatch_Step2(struct SpellmTLM **handle, struct Spellm *spellm, const u8 *data, int count)
     __asm__("FUN_080d9d70");
 
-extern char s_081617d8[];
-
 struct SpellmEntry {
     short f0;
     short score;
@@ -192,7 +190,7 @@ static inline int Spellm_TwoListMatch_Load(struct SpellmTLM *tlm, const u8 *p, i
         || (tlm->f116 = internStarRec_PAL_malloc(tlm->f128 * 4)) == 0
         || (tlm->f120 = internStarRec_PAL_malloc(tlm->f128)) == 0)
         return SpellTables_Free(tlm) ? 5 : 4;
-    if (Tts_Compare(s_081617d8, p, 7) != 0) {
+    if (Tts_Compare("TWOLV\001", p, 7) != 0) {
         if (SpellTables_Free(tlm))
             return 5;
         return 3;

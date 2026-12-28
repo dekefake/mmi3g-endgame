@@ -41,33 +41,21 @@ void GDM_SetLastError(struct Gdm *g, int code, int src) __asm__("FUN_0804f2bc");
 void GDM_AppendError(struct Gdm *g, const char *s) __asm__("FUN_0804f424");
 void GDM_SetError(struct Gdm *g, const char *s) __asm__("FUN_0804f5e4");
 
-extern const char str_ERROR[] __asm__("s_0811c1ec");
-extern const char str_OK[] __asm__("s_0811c1f4");
-extern const char str_scope[] __asm__("s_0811c1f8");
-extern const char str_GLOBAL[] __asm__("s_0811c200");
-extern const char str_DIALOG[] __asm__("s_0811c208");
-extern const char str_STEP[] __asm__("s_0811c210");
-extern const char str_EVENT[] __asm__("s_0811c218");
-extern const char str_FUNCTION[] __asm__("s_0811c220");
-extern const char str_invalidValue[] __asm__("s_0811c22c");
-extern const char str_position[] __asm__("s_0811c240");
-extern const char str_type[] __asm__("s_0811c24c");
-
 static inline int GDM_ParseScope(const char *s, unsigned int *scope)
 {
     int ret = 0;
 
     if (s == 0)
         ret = 7;
-    else if (StarRec_PAL_strncmp(str_GLOBAL, s, 6) == 0)
+    else if (StarRec_PAL_strncmp("GLOBAL", s, 6) == 0)
         *scope = 0;
-    else if (StarRec_PAL_strncmp(str_DIALOG, s, 6) == 0)
+    else if (StarRec_PAL_strncmp("DIALOG", s, 6) == 0)
         *scope = 1;
-    else if (StarRec_PAL_strncmp(str_STEP, s, 4) == 0)
+    else if (StarRec_PAL_strncmp("STEP", s, 4) == 0)
         *scope = 2;
-    else if (StarRec_PAL_strncmp(str_EVENT, s, 5) == 0)
+    else if (StarRec_PAL_strncmp("EVENT", s, 5) == 0)
         *scope = 3;
-    else if (StarRec_PAL_strncmp(str_FUNCTION, s, 8) == 0)
+    else if (StarRec_PAL_strncmp("FUNCTION", s, 8) == 0)
         *scope = 4;
     return ret;
 }
@@ -98,33 +86,33 @@ int GDM_SetScope(struct Gdm *g, const char *msg, char **out)
         } else {
             if (GdmDb_Check(g->f8) < 0) {
                 ret = 10;
-            } else if (GCFStruct_GetNextFV4Name(gcf->fields, str_scope, &node) != 0 || node == 0) {
+            } else if (GCFStruct_GetNextFV4Name(gcf->fields, "scope", &node) != 0 || node == 0) {
                 ret = 19;
             } else if (node->type != 1) {
-                GDM_SetError(g, str_scope);
+                GDM_SetError(g, "scope");
                 GDM_SetLastError(g, 21, 0);
                 ret = 18;
             } else if (GDM_ParseScope(node->value.text, &scope) != 0) {
                 GDM_SetError(g, node->name);
-                GDM_AppendError(g, str_invalidValue);
+                GDM_AppendError(g, " invalid value->");
                 GDM_AppendError(g, node->value.text);
                 GDM_SetLastError(g, 21, 0);
                 ret = 18;
             } else {
                 node = 0;
-                if (GCFStruct_GetNextFV4Name(gcf->fields, str_position, &node) != 0 || node == 0) {
+                if (GCFStruct_GetNextFV4Name(gcf->fields, "position", &node) != 0 || node == 0) {
                     ret = 19;
                 } else if (node->type != 3) {
-                    GDM_SetError(g, str_position);
+                    GDM_SetError(g, "position");
                     GDM_SetLastError(g, 21, 0);
                     ret = 18;
                 } else {
                     position = node->value.number;
                     node = 0;
-                    if (GCFStruct_GetNextFV4Name(gcf->fields, str_type, &node) != 0 || node == 0) {
+                    if (GCFStruct_GetNextFV4Name(gcf->fields, "type", &node) != 0 || node == 0) {
                         ret = 19;
                     } else if (node->type != 3) {
-                        GDM_SetError(g, str_type);
+                        GDM_SetError(g, "type");
                         GDM_SetLastError(g, 21, 0);
                         ret = 18;
                     } else {
@@ -135,9 +123,9 @@ int GDM_SetScope(struct Gdm *g, const char *msg, char **out)
                 }
             }
             if (ret != 0)
-                status = stringpool_add(pool, str_ERROR);
+                status = stringpool_add(pool, "ERROR");
             else
-                status = stringpool_add(pool, str_OK);
+                status = stringpool_add(pool, "OK");
             if (GDM_BuildScopeReply(&reply, g->f8, gcf, var, type, status) != 0) {
                 ret = 25;
             } else {

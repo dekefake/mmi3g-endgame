@@ -53,7 +53,7 @@ struct SearchModels {
     struct SearchArc *words;
 };
 
-extern int d_0817fe14;
+int searchNet_once = 0;
 
 void SearchNet_Link(struct SearchModels *models, struct StarRecNet *net, struct StarRecTree *tree,
                     struct StarRecSpanSet *set, struct SearchNet *search, int node, short base) __asm__("FUN_08102870");
@@ -163,7 +163,7 @@ void SearchNet_Link(struct SearchModels *models, struct StarRecNet *net, struct 
                 snodes[count + i].begin = states[a + i].begin;
                 to = states[a + i].end;
                 snodes[count + i].end = to;
-            } while (d_0817fe14 != 0);
+            } while (searchNet_once != 0);
             b = states[a + i].arc;
             n = states[a + i + 1].arc - b;
             j = 0;

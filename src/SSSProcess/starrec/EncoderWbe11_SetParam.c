@@ -8,8 +8,6 @@ int StarRec_SRC_Read_close(void **src);
 int StarRec_SRC_Read_open(void **src, struct CodecRates *rates);
 int EncoderWbe11_SetParam(struct EncoderWbe11 *codec, const char *name, const char *value) __asm__("FUN_080a46fc");
 
-extern char s_0815e934[], s_0815e948[];
-
 int EncoderWbe11_SetParam(struct EncoderWbe11 *codec, const char *name, const char *value)
 {
     int ret = 0;
@@ -28,7 +26,7 @@ int EncoderWbe11_SetParam(struct EncoderWbe11 *codec, const char *name, const ch
         ret = 2;
         StarRec_PAL_MutexSignal(codec->mutex);
     } else {
-        if (StarRec_PAL_strcmp(s_0815e934, name) == 0) {
+        if (StarRec_PAL_strcmp("OutputSampleRateID", name) == 0) {
             int output = 0;
             int len = StarRec_PAL_strlen(value);
 
@@ -50,7 +48,7 @@ int EncoderWbe11_SetParam(struct EncoderWbe11 *codec, const char *name, const ch
                 }
             } else
                 ret = 8;
-        } else if (StarRec_PAL_strcmp(s_0815e948, name) == 0) {
+        } else if (StarRec_PAL_strcmp("InputSampleRateID", name) == 0) {
             int input = 0;
             int len = StarRec_PAL_strlen(value);
 

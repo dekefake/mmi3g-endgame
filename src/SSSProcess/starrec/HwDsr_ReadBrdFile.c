@@ -2,11 +2,21 @@
 #include "starrec.h"
 #include "starrecfront.h"
 
-extern int StarRecFront_refsReady __asm__("d_0817fd90");
-extern int StarRecFront_confidence[27] __asm__("d_08179500");
-extern int StarRecFront_confidenceAlt[27] __asm__("d_08179494");
-extern int StarRecFront_confidenceInvoc[27] __asm__("d_08179428");
-extern char s_0817956c[], s_081796dc[];
+struct StarRecRef *StarRecFront_refs[64];
+
+int StarRecFront_refsReady = 0;
+const int StarRecFront_confidence[27] = {
+    1, 10, 180, 100, -894, 8375, -3290, 3210, 31085, 19, -1555, 6828, -28383, -1846, 32367, 7, -337, -452, -144, -398,
+    -32695, 145, -3282, 3167, 5933, 32046, 32
+};
+const int StarRecFront_confidenceAlt[27] = {
+    1, 10, 180, 100, -3952, -32514, 763, -297, -24467, 13, -5109, -14867, 15247, 962, -31649, 19, 8111, 8529, -31650,
+    -11272, -29601, 14, -190, -24207, -17719, -15555, 3
+};
+const int StarRecFront_confidenceInvoc[27] = {
+    1, 10, 180, 100, 7049, -3047, -5428, -31564, 4608, 25, -20427, -321, 32626, 8507, -3377, 26, 10894, 2840, -32555,
+    4238, 1142, 31, 2233, 30142, -17249, 23280, 7
+};
 
 void closefile(int fd, const char *path, const char *mode, int flags);
 void IntTable_InitOnce(void *table, int *initialized) __asm__("FUN_080fe2e0");
@@ -50,7 +60,7 @@ static inline int readBrd(int fd, const char *path, struct StarRecFront **handle
     conv = 1;
     *handle = internStarRec_PAL_calloc(1, sizeof(struct StarRecFront));
     if (*handle == 0) {
-        closefile(fd, path, s_0817956c, 0);
+        closefile(fd, path, "", 0);
         return 4;
     }
     front = *handle;
@@ -139,7 +149,7 @@ static inline int readBrd(int fd, const char *path, struct StarRecFront **handle
         err = STARREC_OK;
     else if (err != STARREC_OK)
         StarRecFile_Skip(fd);
-    closefile(fd, path, s_0817956c, 0);
+    closefile(fd, path, "", 0);
     if (err == STARREC_OK) {
         ret = 0;
         if (front->gamma == 0 && nfloat > 0) {
@@ -266,7 +276,7 @@ int HwDsr_ReadBrdFile(const char *name, const char *path, const char *mode, stru
     if (created) {
         ret = readBrd(fd, path, (struct StarRecFront **)&StarRecFront_refs[index]->owner);
         if (ret == 0) {
-            StarRec_GetParam(StarRecFront_refs[index]->data, "Language: ", s_081796dc,
+            StarRec_GetParam(StarRecFront_refs[index]->data, "Language: ", ";\n ",
                 ((struct StarRecFront *)StarRecFront_refs[index]->owner)->language);
         } else {
             if (StarRecFront_refs[index] != 0)

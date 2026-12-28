@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_0815b04c[], s_0815b090[], s_0815b098[], s_0815b0a0[], s_0815b0a8[];
-
 int SAIPDbgData_DumpSrcChannels(struct SAIPDbgData *dbg, short **data, unsigned int cnt, int frames)
 {
     int ret = 1;
@@ -17,7 +15,7 @@ int SAIPDbgData_DumpSrcChannels(struct SAIPDbgData *dbg, short **data, unsigned 
         ret = 3;
     } else if (dynstring_reset(dbg->name) != 0) {
         ret = 3;
-    } else if (dynstring_append(dbg->name, s_0815b098, dbg->instId, s_0815b0a0) != 0) {
+    } else if (dynstring_append(dbg->name, "%d:%s", dbg->instId, "CC_SRC") != 0) {
         ret = 3;
     } else {
         for (i = 0; i < cnt; i++) {
@@ -25,10 +23,10 @@ int SAIPDbgData_DumpSrcChannels(struct SAIPDbgData *dbg, short **data, unsigned 
             case 1:
                 buf = data[i];
                 size = frames * 2;
-                dbg->trace(s_0815b090, size, s_0815b0a8, i + 1, s_0815b04c, dbg->name->str, buf);
+                dbg->trace("SAIP", size, "CH", i + 1, "TY", dbg->name->str, buf);
                 break;
             case 2:
-                dbg->trace(s_0815b090, size, s_0815b0a8, i + 1, s_0815b04c, dbg->name->str, buf);
+                dbg->trace("SAIP", size, "CH", i + 1, "TY", dbg->name->str, buf);
                 break;
             }
         }

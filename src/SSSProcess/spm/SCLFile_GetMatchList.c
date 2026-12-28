@@ -4,8 +4,6 @@
 int SPMGetPath(void *cdispatcher, const char *key, const char *name, char **path) __asm__("FUN_08078a0c");
 int SCLFile_GetMatchList(void *cdispatcher, struct SCLFile *file, char **path, char **language) __asm__("FUN_08082d4c");
 
-extern char s_0814a4c8[];
-
 int SCLFile_GetMatchList(void *cdispatcher, struct SCLFile *file, char **path, char **language)
 {
     int ret = 1;
@@ -57,7 +55,7 @@ int SCLFile_GetMatchList(void *cdispatcher, struct SCLFile *file, char **path, c
         }
     }
     if (path != 0 && ret == 1 && cdispatcher != 0) {
-        if ((err = SPMGetPath(cdispatcher, s_0814a4c8, name, &file2)) != 1)
+        if ((err = SPMGetPath(cdispatcher, "matchlist_dirname", name, &file2)) != 1)
             ret = 0;
         else
             *path = file2;

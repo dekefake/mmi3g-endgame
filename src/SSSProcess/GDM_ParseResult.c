@@ -45,10 +45,6 @@ int GDM_ParseRanges(struct Gdm *g, struct GcfNode *msg, int *out) __asm__("FUN_0
 int GDM_ParseValue(struct Gdm *g, struct GcfNode *n, int *out, int idx) __asm__("FUN_0804fbfc");
 void GDM_SetParseError(struct Gdm *g, void *parser, struct GcfMsg *msg) __asm__("FUN_0804fff0");
 
-extern const char str_invalidEnum[] __asm__("s_0811c1a4");
-extern const char str_invalidBool[] __asm__("s_0811c1b4");
-extern const char str_invalidType[] __asm__("s_0811c1c4");
-
 static int GDM_ParseResultParams(struct Gdm *g, struct GcfMsg *gcf)
 {
     int *vals = 0;
@@ -110,7 +106,7 @@ static int GDM_ParseResultParams(struct Gdm *g, struct GcfMsg *gcf)
                                 *p = 0;
                             } else {
                                 GDM_SetError(g, node->name);
-                                GDM_AppendError(g, str_invalidBool);
+                                GDM_AppendError(g, " invalid bool->");
                                 GDM_AppendError(g, (const char *)node->value);
                                 GDM_SetLastError(g, 22, 0);
                                 ret = 18;
@@ -129,7 +125,7 @@ static int GDM_ParseResultParams(struct Gdm *g, struct GcfMsg *gcf)
                                 *p = v;
                             } else {
                                 GDM_SetError(g, node->name);
-                                GDM_AppendError(g, str_invalidEnum);
+                                GDM_AppendError(g, " invalid enum->");
                                 GDM_AppendError(g, (const char *)node->value);
                                 GDM_SetLastError(g, 22, 0);
                                 ret = 18;
@@ -175,7 +171,7 @@ static int GDM_ParseResultParams(struct Gdm *g, struct GcfMsg *gcf)
                         p++;
                         break;
                     default:
-                        GDM_SetError(g, str_invalidType);
+                        GDM_SetError(g, "invalid result type");
                         GDM_SetLastError(g, 11, 1);
                         ret = 11;
                         break;

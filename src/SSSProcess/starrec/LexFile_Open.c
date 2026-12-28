@@ -1,8 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "lexfind.h"
 
-extern char s_0817a26c[], s_0817a270[];
-extern void *LexFile_first __asm__("d_0817fe20");
+void *LexFile_first = 0;
 
 char *Files_MakeFileName(const char *dir, const char *name);
 int uio_open(const char *path, char *buf, int size, int mode, int flags);
@@ -24,7 +23,7 @@ static __inline__ unsigned short readHeader(struct LexTab *tab, int slot)
 
     if (read_ni1(slot, &tab->f0[0], 4) != 4)
         return 20741;
-    if (StarRec_PAL_strcmp((char *)&tab->f0[0], s_0817a26c) != 0)
+    if (StarRec_PAL_strcmp((char *)&tab->f0[0], "UDP") != 0)
         return 20746;
     if (read_i4(slot, &tab->f0[1]) != 1)
         return 20741;
@@ -211,7 +210,7 @@ int LexFile_Open(const char *name, struct LexLayer *layer, const char *dir, int 
         file->next = LexFile_first;
         LexFile_first = file;
 close:
-        closefile(slot, s_0817a270, s_0817a270, 0);
+        closefile(slot, "", "", 0);
     }
     if (err != 0 || found != 0)
         LexTab_Free(&tab);

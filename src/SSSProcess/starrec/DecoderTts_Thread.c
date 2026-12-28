@@ -38,7 +38,7 @@ struct DecoderTts {
     unsigned int latency;
 };
 
-extern void *stts_engine __asm__("d_0817f9f0");
+extern void *stts_engine;
 
 int StarRec_IoSeek(void *io, int offset, int whence);
 int StarRec_IoTell(void *io, int *pos);

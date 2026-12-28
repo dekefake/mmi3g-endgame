@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "gdmres.h"
 
-extern const unichar d_08179420[];
+const unichar gdmRes_separators[3] = { 0, ' ', 0 };
 
 void GdmRes_OpJoin(struct GdmRes *res)
 {
@@ -10,7 +10,7 @@ void GdmRes_OpJoin(struct GdmRes *res)
 
     sep = GdmRes_PopRef(res);
     list = GdmRes_PopRef(res);
-    GdmRes_PushRef(res, GdmRes_Join(res, list, GDMRES_EMPTY(sep) ? d_08179420 : sep->u.str));
+    GdmRes_PushRef(res, GdmRes_Join(res, list, GDMRES_EMPTY(sep) ? gdmRes_separators : sep->u.str));
     GdmRes_Release(res, &list);
     GdmRes_Release(res, &sep);
 }

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "starrec.h"
 
-extern const char s_08179f18[], s_08179f1c[];
-
 int StarRec_PAL_strncmp(const char *a, const char *b, int size);
 void StarRecDict_ParseWord(struct StarRecDict *dict, int word, int *first, int *last, int *rule) __asm__("FUN_081032d4");
 
@@ -18,11 +16,11 @@ void StarRecDict_ParseWord(struct StarRecDict *dict, int word, int *first, int *
     int i;
     int n;
 
-    if (StarRec_PAL_strcmp(end - 3, s_08179f18) == 0) {
+    if (StarRec_PAL_strcmp(end - 3, "-1]") == 0) {
         from = 0;
         to = -1;
         len -= 8;
-    } else if (StarRec_PAL_strcmp(end - 3, s_08179f1c) == 0) {
+    } else if (StarRec_PAL_strcmp(end - 3, "-2]") == 0) {
         from = 0;
         to = -2;
         len -= 8;

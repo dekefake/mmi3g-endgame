@@ -8,8 +8,6 @@ struct DsrConfig {
     int modelValue;
 };
 
-extern char s_08160628[];
-
 int Srec_FindModel(void *srec, const char *name, int *index) __asm__("FUN_080b5cc4");
 int Srec_StartWords(void *srec, int index, int value) __asm__("FUN_080b9748");
 int Srec_StartNet(void *srec, int kind, int index, int value) __asm__("FUN_080bb2fc");
@@ -59,7 +57,7 @@ int DsrF_StartModel(int handle, const char *name, int value)
         DSR_handles[handle]->config->modelValue = value;
     }
     if (ret == -7) {
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160628);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: invalid pattern number ");
         err = 21;
     } else {
         err = DsrF_ReportModel(Srec_MapError(ret), DSR_handles[handle]->message, name);

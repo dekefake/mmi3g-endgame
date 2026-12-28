@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int FUN_08048168();
+int internStarRec_PAL_calloc();
 
 int SCLList_1020(int a0, int a1, int a2) __asm__("FUN_080847f4");
 
@@ -13,7 +13,7 @@ int SCLList_1020(int a0, int a1, int a2)
         goto L3;
     if ((a2 == 0))
         goto L3;
-    t3 = FUN_08048168(1, 12);
+    t3 = internStarRec_PAL_calloc(1, 12);
     if (!(t3 == 0))
         goto L4;
 L3:

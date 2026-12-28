@@ -20,8 +20,6 @@ int GcfGdmData_GetHandle(struct GdmData *d, int *out) __asm__("FUN_0804ebf8");
 int GdmCmd_Positions2(int handle, void *req, char **out) __asm__("FUN_0805042c");
 int GdmResp_Error(char **out, struct GcfHdr *res, const char *state) __asm__("FUN_08052970");
 
-extern const char str_ERROR[] __asm__("s_0811be44");
-
 int GcfGdm_CallPositions2(struct GdmChan *c, void *req, struct GcfHdr *res) __asm__("FUN_0804ca4c");
 
 int GcfGdm_CallPositions2(struct GdmChan *c, void *req, struct GcfHdr *res)
@@ -38,7 +36,7 @@ int GcfGdm_CallPositions2(struct GdmChan *c, void *req, struct GcfHdr *res)
             err = GdmCmd_Positions2(handle, req, &cmd);
             if (err != 0) {
                 GcfGdm_SendError(c, 0, err, 0);
-                if (cmd == 0 && GdmResp_Error(&cmd, res, str_ERROR) != 0)
+                if (cmd == 0 && GdmResp_Error(&cmd, res, "ERROR") != 0)
                     GcfGdm_SendError(c, 0, 25, 0);
             }
             if (cmd != 0) {

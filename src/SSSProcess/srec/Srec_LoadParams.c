@@ -68,12 +68,6 @@ int MeanBlock_Create(struct SrecTransform **transform, int **extra, struct MeanI
 int TtsData_Create(struct SrecVoices **voices, struct VoicesInfo *info) __asm__("FUN_080cbd60");
 int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode) __asm__("FUN_080b3abc");
 
-extern char s_0816113c[], s_08161150[], s_08161164[], s_081611b4[];
-extern char s_08161124[];
-
-extern char s_0816108c[], s_08161128[], s_08161138[], s_08161194[], s_081611e0[], s_081611ec[], s_081611f0[],
-    s_08161204[], s_08161208[], s_08161238[], s_08161258[], s_08161278[];
-
 int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
 {
     int rate = 0;
@@ -86,7 +80,7 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
     struct SrecParams *params = 0;
 
     if (!name || !StarRec_PAL_strlen(name)) {
-        name = s_08161124;
+        name = "";
     } else if (!mapped) {
         error = HwDsr_ReadBrdFile(0, name, ident, srec);
         params = srec->params;
@@ -105,43 +99,43 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         error = 6;
     if (error) {
         char *message = StarRec_PAL_strcat(
-            StarRec_PAL_strcat(StarRec_PAL_strcpy(srec->message, s_08161128), name), s_08161138);
+            StarRec_PAL_strcat(StarRec_PAL_strcpy(srec->message, "loading file "), name), " ");
 
         switch (error) {
         case 1:
-            StarRec_PAL_strcat(message, s_0816113c);
+            StarRec_PAL_strcat(message, "cannot open file");
             result = 8;
             break;
         case 2:
-            StarRec_PAL_strcat(message, s_08161150);
+            StarRec_PAL_strcat(message, "cannot read file");
             result = 8;
             break;
         case 4:
-            StarRec_PAL_strcat(message, s_0816108c);
+            StarRec_PAL_strcat(message, "cannot allocate memory");
             result = 9;
             break;
         case 7:
-            StarRec_PAL_strcat(message, s_08161164);
+            StarRec_PAL_strcat(message, "error in file format or ascii/bin-ftp-problem");
             result = 8;
             break;
         case 6:
-            StarRec_PAL_strcat(message, s_08161194);
+            StarRec_PAL_strcat(message, "file of incorrect gds version");
             result = 8;
             break;
         case 9:
-            StarRec_PAL_strcat(message, s_081611b4);
+            StarRec_PAL_strcat(message, "invalid hardware type (float/int mismatch)");
             result = 8;
             break;
         default:
-            StarRec_PAL_strcat(message, s_081611e0);
+            StarRec_PAL_strcat(message, "fatal error");
             result = 21;
         }
     }
     if (!result) {
         int size;
 
-        if (ident_get(srec->ident, s_081611ec, &srec->charset, &size)) {
-            StarRec_PAL_strcpy(srec->message, s_081611f0);
+        if (ident_get(srec->ident, "INV", &srec->charset, &size)) {
+            StarRec_PAL_strcpy(srec->message, "cannot find VQV-Id");
             result = 21;
         }
     }
@@ -150,11 +144,11 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         int size;
         int failed;
 
-        failed = ident_get(srec->ident, s_08161204, &srec->f556[0], &size);
+        failed = ident_get(srec->ident, "SPM", &srec->f556[0], &size);
         srec->f556[1] = !failed;
         failed = Srec_GetMelParams(srec->ident, &rate, &srec->frameSize, &high, &flag4, &flag0, &flag8);
         if (failed) {
-            StarRec_PAL_strcpy(srec->message, s_08161208);
+            StarRec_PAL_strcpy(srec->message, "error: recognizer data and SW-release mismatch");
             result = 21;
         }
     }
@@ -171,7 +165,7 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         session->rest2 = 0;
         session->buffer2 = internStarRec_PAL_calloc(srec->frameSize, sizeof(short));
         if (failed || !session->buffer2 || !session->buffer) {
-            StarRec_PAL_strcpy(srec->message, s_0816108c);
+            StarRec_PAL_strcpy(srec->message, "cannot allocate memory");
             result = 9;
         }
     }
@@ -218,11 +212,11 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         case 0:
             break;
         case 256:
-            StarRec_PAL_strcpy(srec->message, s_0816108c);
+            StarRec_PAL_strcpy(srec->message, "cannot allocate memory");
             result = 9;
             break;
         default:
-            StarRec_PAL_strcpy(srec->message, s_08161238);
+            StarRec_PAL_strcpy(srec->message, "error: initializing SSE failed");
             result = 21;
         }
     }
@@ -231,11 +225,11 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
         case 0:
             break;
         case 1:
-            StarRec_PAL_strcpy(srec->message, s_08161258);
+            StarRec_PAL_strcpy(srec->message, "error: cannot allocate memory");
             result = 9;
             break;
         default:
-            StarRec_PAL_strcpy(srec->message, s_08161278);
+            StarRec_PAL_strcpy(srec->message, "error: initializing param->pAnalysisMain failed");
             result = 21;
         }
     }
@@ -299,7 +293,7 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
             failed = TtsData_Create(&srec->voices, &voices);
         }
         if (failed) {
-            StarRec_PAL_strcpy(srec->message, s_0816108c);
+            StarRec_PAL_strcpy(srec->message, "cannot allocate memory");
             result = 9;
         }
     }

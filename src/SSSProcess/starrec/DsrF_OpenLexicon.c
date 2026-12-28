@@ -10,9 +10,6 @@ struct DsrSrec {
     void *lexicon;
 };
 
-extern char s_0815ea78[], s_0815f680[], s_08160dc0[], s_08160dd0[], s_08160de4[], s_08160df8[];
-extern char s_08160e08[], s_08160e14[], s_08160e44[], s_08160e5c[], s_08160e68[], s_08160e78[];
-
 int LexFind_Open(void *find, void *config, char *message, int size, int a, int count, char *names, int width, int *active) __asm__("FUN_081067b8");
 char *UdpList_GetNames(void *udp, int width) __asm__("FUN_0810a148");
 int UdpList_GetCount(void *udp) __asm__("FUN_0810a1d4");
@@ -41,50 +38,50 @@ int DsrF_OpenLexicon(int handle)
         err = Udp_TraceActivated(DSR_handles[handle]->srec, active);
     switch (err) {
     case 0:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815ea78);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "");
         break;
     case 0x5110:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815f680);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not enough memory");
         ret = 9;
         break;
     case 0x510a:
-        StarRec_PAL_strcat(DSR_handles[handle]->message, s_08160dc0);
+        StarRec_PAL_strcat(DSR_handles[handle]->message, "not an UDP file");
         ret = 45;
         break;
     case 0x510d:
-        StarRec_PAL_strcat(DSR_handles[handle]->message, s_08160dd0);
+        StarRec_PAL_strcat(DSR_handles[handle]->message, "invalid file format");
         ret = 47;
         break;
     case 0x5106:
-        StarRec_PAL_strcat(DSR_handles[handle]->message, s_08160de4);
+        StarRec_PAL_strcat(DSR_handles[handle]->message, "open(read) failed");
         ret = 8;
         break;
     case 0x5184:
-        StarRec_PAL_strcat(DSR_handles[handle]->message, s_08160df8);
+        StarRec_PAL_strcat(DSR_handles[handle]->message, "checksum error");
         ret = 47;
         break;
     case 0x5105:
-        StarRec_PAL_strcat(DSR_handles[handle]->message, s_08160e08);
+        StarRec_PAL_strcat(DSR_handles[handle]->message, "read failed");
         ret = 8;
         break;
     case 0x5101:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160e14);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: program bug - invalid parameter passed");
         ret = 21;
         break;
     case 0x5185:
-        StarRec_PAL_strcat(DSR_handles[handle]->message, s_08160e44);
+        StarRec_PAL_strcat(DSR_handles[handle]->message, "incompatible version");
         ret = 46;
         break;
     case 0x5188:
-        StarRec_PAL_strcat(DSR_handles[handle]->message, s_08160e5c);
+        StarRec_PAL_strcat(DSR_handles[handle]->message, "id mismatch");
         ret = 10;
         break;
     case 0xd186:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160e68);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: *fatal*");
         ret = 21;
         break;
     default:
-        StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160e78);
+        StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: (unknown)");
         ret = 69;
         break;
     }

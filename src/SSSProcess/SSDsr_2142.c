@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int FUN_0804948c();
+int internStarRec_PAL_malloc();
 
 int SSDsr_2142(int a0) __asm__("FUN_080f2370");
 
@@ -11,7 +11,7 @@ int SSDsr_2142(int a0)
     t2 = 1;
     if ((a0 == 0))
         goto L2;
-    t1 = FUN_0804948c(32);
+    t1 = internStarRec_PAL_malloc(32);
     F(a0, 0, int) = t1;
     if (!(t1 == 0))
         goto L3;

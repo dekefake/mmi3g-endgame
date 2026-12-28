@@ -8,8 +8,6 @@ int MsgQueue_Init(void **queue, unsigned int size);
 int SaopFormat_Create(struct SaopFormat **out) __asm__("FUN_08091e38");
 int SaopEndCb_Create(struct SaopCb **out, void *owner) __asm__("FUN_080f7af8");
 
-extern char s_08156ba4[];
-
 int SaopDevice_Create(struct SaopDevice **out, struct SaopDbgInfo *dbg, int encoding, const char *name,
                       unsigned int channels, int layout, unsigned int sampleRate, unsigned int outRate,
                       unsigned int frames, int type, unsigned int latency, unsigned int fade)
@@ -45,7 +43,7 @@ int SaopDevice_Create(struct SaopDevice **out, struct SaopDbgInfo *dbg, int enco
             ret = 7;
         else if (MsgQueue_Init(&dev->q.queue, frames) != 0)
             ret = 7;
-        else if (StarRec_PAL_ThreadInit(&dev->q.thread, s_08156ba4, 3) != 0)
+        else if (StarRec_PAL_ThreadInit(&dev->q.thread, "PalDummyThread", 3) != 0)
             ret = 7;
         else if (StarRec_PAL_ThreadCreate(dev->q.thread, SaopDevice_ThreadMain, dev) != 0)
             ret = 7;

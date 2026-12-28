@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_08165538[], s_08165548[];
-
 int ExportChannel_Connect(struct Chan *chan, unsigned int retries, int delay)
 {
     int ret = 0;
@@ -16,8 +14,8 @@ int ExportChannel_Connect(struct Chan *chan, unsigned int retries, int delay)
         ret = 5;
     } else {
         if (chan->connect == 0) {
-            if (ExportConfig_GetString(chan->mgr, chan->port->handle, s_08165538, &chan->connect) != 0) {
-                ExportChannel_Send(chan, s_08165548);
+            if (ExportConfig_GetString(chan->mgr, chan->port->handle, "ConnectString", &chan->connect) != 0) {
+                ExportChannel_Send(chan, "sExport_Connect(): sExport_LoadConfigString(ConnectString) failed.");
                 ret = 5;
             }
         }

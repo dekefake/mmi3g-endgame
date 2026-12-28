@@ -3,11 +3,6 @@
 
 #include <stdarg.h>
 
-extern char s_0815ea54[], s_0815ea78[], s_0815f150[], s_0815f19c[], s_0815f1d8[], s_0815f20c[], s_0815f268[];
-extern const char s_0815f2bc[];
-extern char s_0815f3e0[], s_0815f408[], s_0815f424[], s_0815f438[], s_0815f458[], s_0815f468[], s_0815f484[];
-extern char s_0815f488[], s_0815f4a4[], s_0815f4cc[], s_0815f4e0[];
-
 struct DsrConfig {
     int f0[818];
     int identValue;
@@ -47,12 +42,6 @@ const char *Srec_GetError(struct Srec *srec) __asm__("FUN_080bffb8");
 int Srec_GetTiming(struct Srec *srec) __asm__("FUN_080c12b4");
 int DsrParam_ScanValuesV(int handle, int no, va_list args) __asm__("FUN_080aa4e4");
 
-static __inline__ void clearText(char *text)
-{
-    text[0] = s_0815f2bc[0];
-    memset(text + 1, 0, 256);
-}
-
 static inline int getCount(struct Srec *srec, int no, const char *name, char *text, unsigned int size, int *count)
 {
     int n;
@@ -79,13 +68,13 @@ static inline int getCount(struct Srec *srec, int no, const char *name, char *te
         ret = 0;
         *count = n;
     } else if (n == -1) {
-        Text_Join(text, size - 1, s_0815f424, name, s_0815f150, 0);
+        Text_Join(text, size - 1, "could not find <", name, ">", 0);
         ret = 50;
     } else if (n == -2) {
-        Text_Join(text, size - 1, s_0815f438, name, s_0815f150, 0);
+        Text_Join(text, size - 1, "no more patterns available <", name, ">", 0);
         ret = 51;
     } else {
-        Text_Join(text, size - 1, s_0815f458, 0);
+        Text_Join(text, size - 1, "unknown error", 0);
         ret = 5;
     }
     return ret;
@@ -102,7 +91,7 @@ static inline int getPatterns(struct Srec *srec, const char *name, char *text, u
         *list = found;
         return 0;
     } else if (err == -1) {
-        Text_Join(text, size - 1, s_0815f424, name, s_0815f150, 0);
+        Text_Join(text, size - 1, "could not find <", name, ">", 0);
         return 50;
     }
     Text_Join(text, size - 1, Srec_GetError(srec), 0);
@@ -133,7 +122,7 @@ static inline int getIds(struct Srec *srec, int no, char *text, unsigned int siz
         return 0;
     }
     *count = 0;
-    Text_Join(text, size - 1, s_0815f488, 0);
+    Text_Join(text, size - 1, "requested ID not available", 0);
     return 50;
 }
 
@@ -192,13 +181,13 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
     kind = type & 255;
     value = Rps_GetValue(param, no);
     if (type < 0) {
-        DsrF_ReportParam(handle, no, s_0815f19c);
+        DsrF_ReportParam(handle, no, "invalid parameter ID");
         goto done;
     } else if (((unsigned int)type >> 30) & 1) {
-        DsrF_ReportParam(handle, no, s_0815f3e0);
+        DsrF_ReportParam(handle, no, "tried to inspect write-only parameter");
         goto done;
     } else if (kind != 0 && value == 0) {
-        DsrF_ReportParam(handle, no, s_0815f1d8);
+        DsrF_ReportParam(handle, no, "incorrect parameter initialization");
         goto done;
     } else if (((unsigned int)type >> 8) & 1) {
         const char *name = 0;
@@ -211,7 +200,7 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
         case 7:
             name = va_arg(args, const char *);
             if (name == 0) {
-                DsrF_ReportParam(handle, no, s_0815f20c);
+                DsrF_ReportParam(handle, no, "passed null-pointer");
                 goto done;
             }
             break;
@@ -220,12 +209,12 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
             index = va_arg(args, int);
             break;
         default:
-            DsrF_ReportParam(handle, no, s_0815f408);
+            DsrF_ReportParam(handle, no, "unreadable parameter type");
             goto done;
         }
         switch (no) {
         case 8192: {
-            char *text = s_0815ea78;
+            char *text = "";
 
             int mode;
 
@@ -242,11 +231,10 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
         case 520:
         case 521:
         case 522: {
-            char text[257];
+            char text[257] = "";
             int count;
             int err;
 
-            clearText(text);
             err = getCount(srec, no, name, text, sizeof(text), &count);
             if (err != 0) {
                 ret = err;
@@ -260,11 +248,10 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
         case 512:
         case 523:
         case 524: {
-            char text[257];
+            char text[257] = "";
             int *count;
             void **list;
 
-            clearText(text);
             count = va_arg(args, int *);
             list = va_arg(args, void **);
             if (no == 524) {
@@ -279,7 +266,8 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
                     *count = 1;
                 } else {
                     ret = 5;
-                    StarRec_PAL_strcat(StarRec_PAL_strcat(StarRec_PAL_strcpy(text, s_0815f468), name), s_0815f484);
+                    StarRec_PAL_strcat(StarRec_PAL_strcat(StarRec_PAL_strcpy(text, "no ident available for \""), name),
+                        "\"");
                 }
             } else {
                 ret = getIds(srec, no, text, sizeof(text), count, list);
@@ -295,7 +283,7 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
                 ret = DsrParam_ScanValuesV(handle, index + 8193, args);
             } else {
                 ret = 5;
-                DsrF_ReportParam(handle, no, s_0815ea54);
+                DsrF_ReportParam(handle, no, "index out of range");
             }
             goto done;
         case 1025: {
@@ -304,7 +292,7 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
             if (timing != 0) {
                 *va_arg(args, int *) = timing;
             } else {
-                DsrF_ReportParam(handle, no, s_0815f4a4);
+                DsrF_ReportParam(handle, no, "error: no timing information available");
                 ret = 2000;
                 goto done;
             }
@@ -319,14 +307,14 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
             int err = getNames(srec, no, count, names);
 
             if (err != 0) {
-                DsrF_ReportParam(handle, no, s_0815f4cc);
+                DsrF_ReportParam(handle, no, "no data available");
                 ret = 5;
                 goto done;
             }
             break;
         }
         default:
-            DsrF_ReportParam(handle, no, s_0815f4e0);
+            DsrF_ReportParam(handle, no, "no dynamic handling implemented");
             goto done;
         }
     } else {
@@ -354,7 +342,7 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
             *va_arg(args, int *) = *(int *)value;
             break;
         default:
-            DsrF_ReportParam(handle, no, s_0815f268);
+            DsrF_ReportParam(handle, no, "unknown parameter type");
             goto done;
         }
     }

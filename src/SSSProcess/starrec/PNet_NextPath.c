@@ -1,9 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "signal.h"
 
-extern int trace_steps __asm__("d_08180bd0");
-extern int trace_paths __asm__("d_0817fe28");
-extern char s_0817a3d4[], s_0817a408[], s_0817a414[], s_0817a418[];
+extern int trace_steps;
+int trace_paths = 0;
 
 int PNet_GetPhoneticWord(struct PNet *net, char **out) __asm__("FUN_081084b4");
 int PNet_NextPath(struct PNet *net, int first, int *more) __asm__("FUN_081086b0");
@@ -19,7 +18,7 @@ static __inline__ int checkNode(struct PNet *net, struct PNetNode *node, int *ok
 
     if (trace_steps) {
         PNet_GetPhoneticWord(net, &word);
-        Lex_Trace(s_0817a3d4, word);
+        Lex_Trace("%s\n", word);
     }
     if (node->parent < 0) {
         for (i = 0; i < net->nlangs; i++) {
@@ -42,9 +41,9 @@ static __inline__ int checkNode(struct PNet *net, struct PNetNode *node, int *ok
     node->langs = langs;
     *ok = langs != 0;
     if (trace_paths) {
-        Lex_Trace(s_0817a408);
+        Lex_Trace("Testing: ");
         PNet_GetPhoneticWord(net, 0);
-        Lex_Trace(s_0817a414);
+        Lex_Trace("\n");
     }
     if (*ok) {
         if (node->f16 != 0) {
@@ -95,7 +94,7 @@ static __inline__ int checkNode(struct PNet *net, struct PNetNode *node, int *ok
             node->counts[i] = counts[i];
             node->run = run;
             if (trace_steps)
-                Lex_Trace(s_0817a418, i, masks[i]);
+                Lex_Trace("%d:%x\n", i, masks[i]);
             *ok = *ok || masks[i];
         }
     }

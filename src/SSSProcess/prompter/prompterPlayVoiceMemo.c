@@ -11,12 +11,6 @@ int prompterSendPlayVoiceMemoResp(struct GCFStruct *gcf, void *cdispatcher, cons
 
 int prompterPlayVoiceMemo(void *arg, struct GCFStruct *gcf) __asm__("FUN_0805c1ac");
 
-extern char s_08128744[], s_08129a10[], s_0812a05c[], s_0812a090[], s_0812a0bc[], s_0812a0f0[], s_0812a12c[],
-    s_0812a158[], s_0812a190[], s_0812a1c8[], s_0812a1d8[], s_0812a214[], s_0812a258[], s_0812a2a8[], s_0812a2d4[],
-    s_0812a318[];
-
-extern char s_0811e534[];
-
 int prompterPlayVoiceMemo(void *arg, struct GCFStruct *gcf)
 {
     struct PromptComp *comp = 0;
@@ -34,74 +28,88 @@ int prompterPlayVoiceMemo(void *arg, struct GCFStruct *gcf)
         if (comp->cdispatcher == 0) {
             ret = 1;
         } else if (gcf == 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812a05c);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayVoiceMemo: Invalid parameter pGCFStrct");
             ret = 1;
         } else if (gcf->type != 1) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812a090);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayVoiceMemo: Invalid message type");
             ret = 1;
         } else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0) {
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0812a0bc);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayVoiceMemo: Can't create response header");
             ret = 1;
         } else {
-            if (prompterGetPrompterInstance(comp, s_0811e534, &inst, &domain) != 1) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a0f0);
-                status = s_08128744;
+            if (prompterGetPrompterInstance(comp, "SDS", &inst, &domain) != 1) {
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterPlayVoiceMemo: prompterGetPrompterInstance() failed");
+                status = "PROMPTER_ERROR";
             } else if (inst == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a12c);
-                status = s_08128744;
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterPlayVoiceMemo: Invalid domain name");
+                status = "PROMPTER_ERROR";
             } else {
                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812a158);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterPlayVoiceMemo: StarRec_PAL_MutexWait() failed");
                 }
                 if (inst->running == 1) {
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812a190);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayVoiceMemo: StarRec_PAL_MutexSignal() failed");
                     }
-                    status = s_08129a10;
+                    status = "PROMPTER_RUNNING";
                 } else {
                     if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812a190);
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayVoiceMemo: StarRec_PAL_MutexSignal() failed");
                     }
-                    if (GCFStruct_GetString(gcf, s_0812a1c8, &memo) != 0) {
-                        CDispatcher_SendError2Router(comp->cdispatcher, s_0812a1d8);
-                        status = s_08128744;
+                    if (GCFStruct_GetString(gcf, "voicememo_name", &memo) != 0) {
+                        CDispatcher_SendError2Router(comp->cdispatcher,
+                            "prompterPlayVoiceMemo: Can not get voice memo name string");
+                        status = "PROMPTER_ERROR";
                     } else {
                         if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                            CDispatcher_SendError2Router(comp->cdispatcher, s_0812a158);
+                            CDispatcher_SendError2Router(comp->cdispatcher,
+                                "prompterPlayVoiceMemo: StarRec_PAL_MutexWait() failed");
                         }
                         if (inst->gcf != 0 || inst->runningDomain != 0 || inst->running == 1) {
                             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a190);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPlayVoiceMemo: StarRec_PAL_MutexSignal() failed");
                             }
                             if (inst->gcf != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a214);
-                                status = s_08128744;
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPlayVoiceMemo: pPromptInstHdl->pRespGCFStruct is not NULL");
+                                status = "PROMPTER_ERROR";
                             } else if (inst->runningDomain != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a258);
-                                status = s_08128744;
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPlayVoiceMemo: pPromptInstHdl->pRunningPromptDomainString is not NULL");
+                                status = "PROMPTER_ERROR";
                             } else {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a2a8);
-                                status = s_08129a10;
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPlayVoiceMemo: Prompt running yet");
+                                status = "PROMPTER_RUNNING";
                             }
                         } else {
                             inst->running = 1;
                             inst->gcf = resp;
                             inst->runningDomain = domain;
                             if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a190);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPlayVoiceMemo: StarRec_PAL_MutexSignal() failed");
                             }
                             if (prompterPlay_StartPrompterThread(inst, 4, memo, StarRec_PAL_strlen(memo) + 1, 0) != 1) {
                                 inst->gcf = 0;
                                 inst->runningDomain = 0;
-                                CDispatcher_SendError2Router(comp->cdispatcher, s_0812a2d4);
+                                CDispatcher_SendError2Router(comp->cdispatcher,
+                                    "prompterPlayVoiceMemo: prompterPlay_StartPrompterThread() failed");
                                 if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812a158);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "prompterPlayVoiceMemo: StarRec_PAL_MutexWait() failed");
                                 }
                                 inst->running = 0;
                                 if (StarRec_PAL_MutexSignal(inst->runningMutex) != 0) {
-                                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812a190);
+                                    CDispatcher_SendError2Router(comp->cdispatcher,
+                                        "prompterPlayVoiceMemo: StarRec_PAL_MutexSignal() failed");
                                 }
-                                status = s_08128744;
+                                status = "PROMPTER_ERROR";
                             }
                         }
                     }
@@ -109,7 +117,8 @@ int prompterPlayVoiceMemo(void *arg, struct GCFStruct *gcf)
             }
             if (status != 0) {
                 if (prompterSendPlayVoiceMemoResp(resp, comp->cdispatcher, status) != 1) {
-                    CDispatcher_SendError2Router(comp->cdispatcher, s_0812a318);
+                    CDispatcher_SendError2Router(comp->cdispatcher,
+                        "prompterPlayVoiceMemo: Unable to send response message");
                     GCFStruct_FreeGCFStruct(resp);
                     ret = 1;
                 }

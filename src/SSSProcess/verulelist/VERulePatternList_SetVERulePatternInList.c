@@ -13,9 +13,6 @@ int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
 int VERulePatternList_SetVERulePatternInList(struct VERulePatternList *handle, struct GCFStruct *msg)
     __asm__("FUN_08070ce8");
 
-extern char s_08143610[], s_08143654[], s_08143698[], s_081436e0[], s_081436e8[], s_08143738[], s_08143744[],
-    s_08143798[], s_081437a0[], s_081437c0[], s_081437e0[], s_0814382c[];
-
 int VERulePatternList_SetVERulePatternInList(struct VERulePatternList *handle, struct GCFStruct *msg)
 {
     struct VERulePatternList *list = 0;
@@ -28,40 +25,47 @@ int VERulePatternList_SetVERulePatternInList(struct VERulePatternList *handle, s
         return 1;
     list = handle;
     if (msg == 0) {
-        CDispatcher_SendError2Router(list->cdispatcher, s_08143610);
+        CDispatcher_SendError2Router(list->cdispatcher,
+            "VERulePatternList_SetVERulePatternInList(): invalid parameter msg.");
         return 1;
     }
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(list->cdispatcher, s_08143654);
+        CDispatcher_SendError2Router(list->cdispatcher,
+            "VERulePatternList_SetVERulePatternInList: Invalid GCF message type");
         return 1;
     }
     if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-        CDispatcher_SendError2Router(list->cdispatcher, s_08143698);
+        CDispatcher_SendError2Router(list->cdispatcher,
+            "VERulePatternList_SetVERulePatternInList: Can't create response header");
         return 1;
     }
-    if (GCFStruct_GetString(msg, s_081436e0, &rulename) != 0) {
+    if (GCFStruct_GetString(msg, "verule", &rulename) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(list->cdispatcher, s_081436e8);
+        CDispatcher_SendError2Router(list->cdispatcher,
+            "VERulePatternList_SetVERulePatternInList: GCFStruct_GetString() verule failed.");
         return 1;
     }
-    if (GCFStruct_GetString(msg, s_08143738, &patternfile) != 0) {
+    if (GCFStruct_GetString(msg, "patternfile", &patternfile) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(list->cdispatcher, s_08143744);
+        CDispatcher_SendError2Router(list->cdispatcher,
+            "VERulePatternList_SetVERulePatternInList: GCFStruct_GetString() patternfile failed.");
         return 1;
     }
     if (SSVERulePatternList_FindVERuleInList(list, rulename, patternfile) != 0 &&
         SSVERulePatternList_SetVERulePatternInList(list, rulename, patternfile) != 0)
-        ret = GCFStruct_AppendIdentFV(resp, s_08143798, s_081437a0);
+        ret = GCFStruct_AppendIdentFV(resp, "error", "VERulePatternList_Error_Default");
     else
-        ret = GCFStruct_AppendIdentFV(resp, s_08143798, s_081437c0);
+        ret = GCFStruct_AppendIdentFV(resp, "error", "VERulePatternList_Error_None");
     if (ret != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(list->cdispatcher, s_081437e0);
+        CDispatcher_SendError2Router(list->cdispatcher,
+            "VERulePatternList_SetVERulePatternInList: GCFStruct_AppendIdentFV() failed");
         return 1;
     }
     if (CDispatcher_SendGCFStruct2Router(list->cdispatcher, resp) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(list->cdispatcher, s_0814382c);
+        CDispatcher_SendError2Router(list->cdispatcher,
+            "VERulePatternList_SetVERulePatternInList: CDispatcher_SendGCFStruct2Router() failed");
         return 1;
     }
     return 0;

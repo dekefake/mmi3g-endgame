@@ -1,7 +1,5 @@
 /* asmtree-cflags: -gcc=2.95 -O1 */
 /* asmtree-syms: pthread_mutex_lock=0x08045c48 pthread_mutex_unlock=0x08045a5c MsgError=0x08045564 iofunc_notify_remove=0x080457ec iofunc_notify=0x080456f0 __get_errno_ptr=0x08045684 MsgReply_r=0x08045498 MsgReplyv_r=0x08045720 iofunc_notify_trigger=0x08045318 memcpy=0x0804524c free=0x08045e64 */
-struct reader;
-
 struct blk {
     struct blk *next;
     struct reader *used;
@@ -70,10 +68,9 @@ struct ctp {
     int rcvid;
 };
 
-extern const char msg_eintr[] __asm__("s_082a1068");
-extern const char msg_ebadf[] __asm__("s_082a108c");
-extern const char msg_nomem[] __asm__("s_082a10b0");
-extern const char msg_held[] __asm__("s_082a10e8");
+#define LIST_INSERT(h, r) do { struct reader **hp = (h); struct reader *f; if ((f = *hp) != 0) f->prev = &(r)->next; *hp = (r); (r)->next = f; (r)->prev = hp; } while (0)
+
+struct reader;
 
 int pthread_mutex_lock(void *m);
 int pthread_mutex_unlock(void *m);
@@ -91,7 +88,6 @@ void free(void *p);
 struct blk *blk_alloc(void) __asm__("FUN_0807ac00");
 void blk_free(struct blk *b) __asm__("FUN_0807ac80");
 void reply_failed(int rcvid, int err) __asm__("FUN_0807ad00");
-
 int io_unblock(struct ctp *ctp, void *msg, struct reader *ocb) __asm__("FUN_0807b2e0");
 void reader_init(struct reader *ocb, int ioflag) __asm__("FUN_0807b3a0");
 void reader_close(struct reader *ocb) __asm__("FUN_0807b400");
@@ -137,7 +133,7 @@ int io_unblock(struct ctp *ctp, void *msg, struct reader *ocb)
             *head = rd;
             rd->next = first;
             rd->prev = head;
-            io_log(0, 5, msg_eintr, ctp->rcvid);
+            io_log(0, 5, "Failing read with EINTR, rcvid=%d", ctp->rcvid);
             r = 4;
         }
         pthread_mutex_unlock(a->mutex);
@@ -175,7 +171,7 @@ void reader_close(struct reader *ocb)
     pthread_mutex_lock(a->mutex);
     if (!(ocb->state & 3)) {
         if ((rcvid = ocb->rcvid) != 0) {
-            io_log(0, 5, msg_ebadf, rcvid);
+            io_log(0, 5, "Failing read with EBADF, rcvid=%d", rcvid);
             MsgError(rcvid, 9);
         }
         prev = ocb->prev;
@@ -212,8 +208,6 @@ int io_lseek(struct ctp *ctp, void *msg, struct reader *ocb)
         return 89;
     return 0x80000001;
 }
-
-#define LIST_INSERT(h, r) do { struct reader **hp = (h); struct reader *f; if ((f = *hp) != 0) f->prev = &(r)->next; *hp = (r); (r)->next = f; (r)->prev = hp; } while (0)
 
 int event_post(struct evq *q, int type, const char *data, unsigned len)
 {
@@ -289,7 +283,7 @@ int event_post(struct evq *q, int type, const char *data, unsigned len)
             err = 1234;
             if (q->count != 16) {
                 if ((b = blk_alloc()) == 0) {
-                    io_log(0, 2, msg_nomem, type);
+                    io_log(0, 2, "Couldn't allocate memory to store an event (type %d)", type);
                     err = 12;
                 } else {
                     q->count++;
@@ -298,7 +292,7 @@ int event_post(struct evq *q, int type, const char *data, unsigned len)
             } else {
                 b = q->head;
                 if (b == q->tail) {
-                    io_log(0, 2, msg_held);
+                    io_log(0, 2, "Too many held events");
                     b = 0;
                     err = 79;
                 } else {

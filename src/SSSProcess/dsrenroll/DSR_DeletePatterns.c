@@ -6,9 +6,6 @@ const char *DeletePatterns(struct SSDsrEnroll *enroll, const char *rulename, int
 
 int DSR_DeletePatterns(struct SSDsrEnroll *handle, struct GCFStruct *msg) __asm__("FUN_08066fd8");
 
-extern char s_0813644c[], s_0813650c[], s_081375f0[], s_08137620[], s_08137654[], s_08137680[], s_081376b4[],
-    s_081376ec[], s_08137724[], s_08137744[], s_08137754[], s_08137798[];
-
 int DSR_DeletePatterns(struct SSDsrEnroll *handle, struct GCFStruct *msg)
 {
     struct SSDsrEnroll *enroll = 0;
@@ -21,44 +18,45 @@ int DSR_DeletePatterns(struct SSDsrEnroll *handle, struct GCFStruct *msg)
         return 1;
     enroll = handle;
     if (msg == 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_08137620);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePatterns: Passed parameter msg invalid");
         return 1;
     }
     if (SSDsr_SetErrorMsg(enroll->dsr, 0, 0) != 1) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_081375f0);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePatterns: SSDsr_SetErrorMsg() failed");
     }
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_08137654);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePatterns: Invalid message type");
         return 1;
     }
     if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_08137680);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePatterns: Can't create response header");
         return 1;
     }
-    if (GCFStruct_GetString(msg, s_0813644c, &rulename) != 0) {
+    if (GCFStruct_GetString(msg, "rulename", &rulename) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_081376b4);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePatterns: Unable to get parameter rulename");
         return 1;
     }
-    if (GCFStruct_GetInteger(msg, s_0813650c, &number) != 0) {
+    if (GCFStruct_GetInteger(msg, "pattern_nr", &number) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_081376ec);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePatterns: Unable to get parameter pattern_nr");
         return 1;
     }
     status = DeletePatterns(enroll, rulename, *number);
     if (status == 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_08137724);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePatterns: Fatal Error");
         return 1;
     }
-    if (GCFStruct_AppendIdentFV(resp, s_08137744, status) != 0) {
+    if (GCFStruct_AppendIdentFV(resp, "delpat_error", status) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_08137754);
+        CDispatcher_SendError2Router(enroll->cdispatcher,
+            "DSR_DeletePatterns: Can't create response message error parameter");
         return 1;
     }
     if (CDispatcher_SendGCFStruct2Router(enroll->cdispatcher, resp) != 0) {
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(enroll->cdispatcher, s_08137798);
+        CDispatcher_SendError2Router(enroll->cdispatcher, "DSR_DeletePatterns: Can't send response message");
         return 1;
     }
     return 0;

@@ -7,8 +7,6 @@ int GCFStruct_SetFV_Value(void *fv, int type, const char *value);
 int GCFStruct_AppendFV(struct GCFStruct *gcf, void *fv);
 int SPMConvert_AppendError(struct GCFStruct *gcf, unsigned status) __asm__("FUN_0807806c");
 
-extern char s_081488a0[], s_081488ac[], s_081488b4[], s_081488c0[], s_081488cc[], s_081488e4[], s_08148900[];
-
 int SPMConvert_AppendError(struct GCFStruct *gcf, unsigned status)
 {
     void *fv = 0;
@@ -17,32 +15,32 @@ int SPMConvert_AppendError(struct GCFStruct *gcf, unsigned status)
     if (gcf == 0) {
         ret = 0;
     } else {
-        if (GCFStruct_InitFV(&fv, s_081488a0) != 0) {
+        if (GCFStruct_InitFV(&fv, "spm_error") != 0) {
             ret = 0;
         } else {
             switch (status) {
             case 1:
-                if (GCFStruct_SetFV_Value(fv, 1, s_081488ac) != 0)
+                if (GCFStruct_SetFV_Value(fv, 1, "SPM_OK") != 0)
                     ret = 0;
                 break;
             case 2:
-                if (GCFStruct_SetFV_Value(fv, 1, s_081488b4) != 0)
+                if (GCFStruct_SetFV_Value(fv, 1, "SPM_BUSY") != 0)
                     ret = 0;
                 break;
             case 3:
-                if (GCFStruct_SetFV_Value(fv, 1, s_081488c0) != 0)
+                if (GCFStruct_SetFV_Value(fv, 1, "SPM_ABORTED") != 0)
                     ret = 0;
                 break;
             case 4:
-                if (GCFStruct_SetFV_Value(fv, 1, s_081488cc) != 0)
+                if (GCFStruct_SetFV_Value(fv, 1, "SPM_ERROR_INVALID_LIST") != 0)
                     ret = 0;
                 break;
             case 5:
-                if (GCFStruct_SetFV_Value(fv, 1, s_081488e4) != 0)
+                if (GCFStruct_SetFV_Value(fv, 1, "SPM_ERROR_NOT_ENOUGH_MEMORY") != 0)
                     ret = 0;
                 break;
             case 6:
-                if (GCFStruct_SetFV_Value(fv, 1, s_08148900) != 0)
+                if (GCFStruct_SetFV_Value(fv, 1, "SPM_ERROR") != 0)
                     ret = 0;
                 break;
             case 0:

@@ -4,8 +4,6 @@
 void *StarRec_PAL_memmove(void *d, const void *s, unsigned int n);
 int StarRec_PAL_AudioOut_Write(void *out, void *samples, unsigned int count, void *callback, void *arg);
 
-extern char s_08156bb4[], s_08156bc0[];
-
 static inline int SaopDevice_NeedsFade(struct SaopDevice *dev, short *samples, unsigned int count)
 {
     unsigned int found = 0;
@@ -87,13 +85,13 @@ int SaopDevice_WriteChunk(struct SaopDevice *dev)
             }
             for (k = 0; k < dev->channels; k++) {
                 if (dev->ids[k] != 0)
-                    SaopDbgInfo_Trace(dev->dbg, 5, s_08156bb4, dev->ids[k], max * 2, samples + k * max);
+                    SaopDbgInfo_Trace(dev->dbg, 5, "PRE_DEVICE", dev->ids[k], max * 2, samples + k * max);
             }
             err = StarRec_PAL_AudioOut_Write(dev->audioOut, samples, max * dev->channels, SaopChunk_PlayedCallBack,
                                              dev->q.chunks[dev->q.index]);
             for (k = 0; k < dev->channels; k++) {
                 if (dev->ids[k] != 0)
-                    SaopDbgInfo_Trace(dev->dbg, 5, s_08156bc0, dev->ids[k], 0, 0);
+                    SaopDbgInfo_Trace(dev->dbg, 5, "POST_DEVICE", dev->ids[k], 0, 0);
             }
             if (err != 0)
                 ret = 7;

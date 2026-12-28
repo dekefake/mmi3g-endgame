@@ -18,8 +18,6 @@ int dynstring_init(dynstring_t **ds);
 int dynstring_append(dynstring_t *ds, const char *fmt, ...);
 int dynstring_deInit(dynstring_t **ds);
 
-extern const char fmt_ctrlErro[] __asm__("s_0811c02c");
-
 int GcfGdm_Error(struct GdmChan *c, const char *msg) __asm__("FUN_0804e50c");
 
 int GcfGdm_Error(struct GdmChan *c, const char *msg)
@@ -38,7 +36,7 @@ int GcfGdm_Error(struct GdmChan *c, const char *msg)
         } else {
             ret = 1;
             if (dynstring_init(&ds) == 0) {
-                if (dynstring_append(ds, fmt_ctrlErro, *d->name, msg) == 0)
+                if (dynstring_append(ds, "CTRL ERRO %s MSG='%s';", *d->name, msg) == 0)
                     ret = GcfGdm_Dispatch(d->f44, ds->str, c, 1);
                 if (dynstring_deInit(&ds) != 0)
                     ret = 1;

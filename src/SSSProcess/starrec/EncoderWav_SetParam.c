@@ -8,8 +8,6 @@ int StarRec_SRC_Write_close(void **src);
 int StarRec_SRC_Write_open(void **src, struct CodecRates *rates);
 int EncoderWav_SetParam(struct EncoderWav *codec, const char *name, const char *value) __asm__("FUN_080a0ddc");
 
-extern char s_0815e84c[], s_0815e860[];
-
 int EncoderWav_SetParam(struct EncoderWav *codec, const char *name, const char *value)
 {
     int ret = 0;
@@ -30,7 +28,7 @@ int EncoderWav_SetParam(struct EncoderWav *codec, const char *name, const char *
         ret = 2;
         StarRec_PAL_MutexSignal(codec->mutex);
     } else {
-        if (StarRec_PAL_strcmp(s_0815e84c, name) == 0) {
+        if (StarRec_PAL_strcmp("OutputSampleRateID", name) == 0) {
             int output = 0;
             int len = StarRec_PAL_strlen(value);
 
@@ -55,7 +53,7 @@ int EncoderWav_SetParam(struct EncoderWav *codec, const char *name, const char *
                         ret = 8;
                 }
             }
-        } else if (StarRec_PAL_strcmp(s_0815e860, name) == 0) {
+        } else if (StarRec_PAL_strcmp("InputSampleRateID", name) == 0) {
             int input = 0;
             int len = StarRec_PAL_strlen(value);
 

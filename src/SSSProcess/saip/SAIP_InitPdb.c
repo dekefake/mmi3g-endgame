@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "saipmodule.h"
 
-extern char s_08159354[], s_08159380[], s_081593b8[], s_081593f4[], s_08159434[], s_08159468[], s_0815948c[],
-    s_081594b8[];
-
 int SAIP_InitPdb(struct Saip *saip)
 {
     int err = 0;
@@ -21,19 +18,19 @@ int SAIP_InitPdb(struct Saip *saip)
             init.sse = saip->sse;
             init.sseResult = saip->sseResult;
             if (StarRec_Pdb_Init(&pdb, &init) != 0) {
-                SAIP_SendError(saip, s_08159354);
+                SAIP_SendError(saip, "saip_InitPdb():StarRec_Pdb_Init() failed.");
                 ret = 3;
             } else if ((res = StarRec_Pdb_SetParam(pdb, 1, saip->f148)) != 0) {
-                SAIP_SendError(saip, s_08159380);
+                SAIP_SendError(saip, "saip_InitPdb():StarRec_Pdb_SetParam(PDBT_PCM) failed.");
                 ret = 3;
             } else if ((res = StarRec_Pdb_SetParam(pdb, 4, 1)) != 0) {
-                SAIP_SendError(saip, s_081593b8);
+                SAIP_SendError(saip, "saip_InitPdb():StarRec_Pdb_SetParam(PDBT_ABOVEBG) failed.");
                 ret = 3;
             } else if (StarRec_Pdb_SetParam(pdb, 5, 1) != 0) {
-                SAIP_SendError(saip, s_081593f4);
+                SAIP_SendError(saip, "saip_InitPdb():StarRec_Pdb_SetParam(PDBT_VOICEPRESENT) failed.");
                 ret = 3;
             } else if (StarRec_Pdb_GetBlockSize(pdb, &blockSize) != 0) {
-                SAIP_SendError(saip, s_08159434);
+                SAIP_SendError(saip, "saip_InitPdb():StarRec_Pdb_GetBlockSize() failed.");
                 ret = 3;
             } else {
                 saip->pdb = pdb;
@@ -44,18 +41,18 @@ int SAIP_InitPdb(struct Saip *saip)
                     StarRec_Pdb_DeInit(&pdb);
             }
         } else {
-            SAIP_SendError(saip, s_08159468);
+            SAIP_SendError(saip, "saip_InitPdb(): invalid SSE handle.");
             ret = 8;
         }
     } else {
         if (StarRec_Pdb_Reset(saip->pdb) != 0) {
-            SAIP_SendError(saip, s_0815948c);
+            SAIP_SendError(saip, "saip_InitPdb():StarRec_Pdb_Reset() failed.");
             ret = 3;
         } else if (StarRec_Pdb_SetParam(pdb, 1, saip->f148) != 0) {
-            SAIP_SendError(saip, s_081594b8);
+            SAIP_SendError(saip, "saip_InitPdb():StarRec_Pdb_SetParam() failed.");
             ret = 3;
         } else if ((err = StarRec_Pdb_GetBlockSize(pdb, &blockSize)) != 0) {
-            SAIP_SendError(saip, s_08159434);
+            SAIP_SendError(saip, "saip_InitPdb():StarRec_Pdb_GetBlockSize() failed.");
             ret = 3;
         } else {
             saip->f48 = blockSize;

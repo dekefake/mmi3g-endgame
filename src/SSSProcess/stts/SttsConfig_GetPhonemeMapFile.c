@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_081651a4[];
-
 int SttsConfig_GetPhonemeMapFile(struct SttsConfig *config, struct DynString *name)
 {
     int ret = 0;
@@ -15,7 +13,7 @@ int SttsConfig_GetPhonemeMapFile(struct SttsConfig *config, struct DynString *na
     } else if (dynstring_reset(name) != 0) {
         ret = 1;
     } else {
-        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, s_081651a4, &value, &size);
+        err = ConfigMgr_GetValueString(config->mgr, config->voice->name, "pho_map", &value, &size);
         if (err != 0) {
             if (err != 9)
                 ret = 1;

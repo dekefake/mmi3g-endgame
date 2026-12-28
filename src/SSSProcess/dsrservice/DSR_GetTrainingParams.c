@@ -16,13 +16,6 @@ int DsrF_GetTrainingParams(int handle, int user, unsigned int *size, void **data
 const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 int DSR_GetTrainingParams(struct SSDsr *dsr, struct DsrMessage *msg) __asm__("FUN_080ed298");
 
-extern char s_081683fc[], s_081688b8[], s_081688c4[], s_0816a610[], s_0816b1c4[], s_0816ba6c[], s_0816baa8[];
-extern char s_0816bb94[], s_0816c2e8[], s_0816c31c[], s_0816c350[], s_0816c37c[], s_0816c3b4[], s_0816c3ec[];
-extern char s_0816c3f8[], s_0816c434[], s_0816c484[], s_0816c4d0[], s_0816c500[], s_0816c554[], s_0816c5bc[];
-extern char s_0816c604[], s_0816c63c[], s_0816c6a0[], s_0816c6a8[], s_0816c6c4[], s_0816c728[], s_0816c740[];
-extern char s_0816c788[], s_0816c7dc[], s_0816c830[], s_0816c84c[], s_0816c8ac[], s_0816c8cc[], s_0816c930[];
-extern char s_0816c94c[], s_0816c9b0[], s_0816c9e4[], s_0816ca40[], s_0816caa8[], s_0816caf8[];
-
 static inline int SSDsr_GetTrainingParams(struct SSDsr *dsr, int user, const char *file)
 {
     int ret = 0;
@@ -33,65 +26,91 @@ static inline int SSDsr_GetTrainingParams(struct SSDsr *dsr, int user, const cha
     if (dsr->router == 0) {
         ret = 3;
     } else if (user < 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_0816bb94, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_0816c434);
-        CDispatcher_SendError2Router(dsr->router, s_0816c484);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Passed parameter user_id invalid.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), SSDsr_SetErrorMsg() failed");
+        CDispatcher_SendError2Router(dsr->router,
+            "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), invalid parameter iUserID");
         ret = 3;
     } else if (file == 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_0816c4d0, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_0816c434);
-        CDispatcher_SendError2Router(dsr->router, s_0816c500);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Passed parameter patternfile invalid.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), SSDsr_SetErrorMsg() failed");
+        CDispatcher_SendError2Router(dsr->router,
+            "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), invalid parameter pPatternfile");
         ret = 3;
     } else if (dsr->sdtLock == 0) {
-        if (SSDsr_SetErrorMsg(dsr, s_0816baa8, 0) != 1)
-            CDispatcher_SendError2Router(dsr->router, s_0816c434);
-        CDispatcher_SendError2Router(dsr->router, s_0816c554);
+        if (SSDsr_SetErrorMsg(dsr, "Error: Passed parameter recog_service->SDT_Locking_Mutex invalid.", 0) != 1)
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), SSDsr_SetErrorMsg() failed");
+        CDispatcher_SendError2Router(dsr->router,
+            "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), invalid parameter recog_service->SDT_Locking_Mutex");
         ret = 3;
     } else {
         if (StarRec_PAL_MutexWait(dsr->sdtLock) != 0)
-            CDispatcher_SendError2Router(dsr->router, s_0816c5bc);
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_GetTrainingParams: StarRec_PAL_MutexWait() SDT_Locking_Mutex failed");
         if (dsr->training == 0) {
             unsigned int len = StarRec_PAL_strlen(file);
 
             if (len < 5) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816c604, file) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816c434);
-                CDispatcher_SendError2Router(dsr->router, s_0816c63c);
+                if (SSDsr_SetErrorMsg(dsr, "Error: Invalid length of passed parameter patternfile.", file) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), Invalid length of passed parameter patternfile");
                 ret = 3;
-            } else if (StarRec_PAL_strncmp(file + len - 4, s_0816c6a0, 4) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816c6a8, file) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816c434);
-                CDispatcher_SendError2Router(dsr->router, s_0816c6c4);
+            } else if (StarRec_PAL_strncmp(file + len - 4, ".sdt", 4) != 0) {
+                if (SSDsr_SetErrorMsg(dsr, "Error: Invalid filename ", file) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), invalid filename of passed parameter "
+                    "patternfile");
                 ret = 3;
-            } else if (SS_GetFilePath(dsr->router, s_0816c728, file, &path) != 1) {
-                if (SSDsr_SetErrorMsg(dsr, s_0816c740, 0) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816c434);
-                CDispatcher_SendError2Router(dsr->router, s_0816c788);
+            } else if (SS_GetFilePath(dsr->router, "trainingparams_dirname", file, &path) != 1) {
+                if (SSDsr_SetErrorMsg(dsr, "Error: Can not get the file path for the speaker trainings parameters.",
+                    0) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), SS_GetTrainingParamsPath() failed");
                 ret = 3;
             } else if (DsrF_GetTrainingParams(dsr->handle, user, &size, &data) != 0) {
-                if (SSDsr_SetErrorMsg(dsr, s_081683fc, DsrF_GetErrorText(dsr->handle)) != 1)
-                    CDispatcher_SendError2Router(dsr->router, s_0816c434);
-                CDispatcher_SendError2Router(dsr->router, s_0816c7dc);
+                if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), DsrF_GetTrainingParams() failed");
                 ret = 3;
             } else if (data != 0) {
-                void *fp = StarRec_PAL_fopen(path, s_0816b1c4);
+                void *fp = StarRec_PAL_fopen(path, "cwb");
 
                 if (fp == 0) {
-                    if (SSDsr_SetErrorMsg(dsr, s_0816c830, path) != 1)
-                        CDispatcher_SendError2Router(dsr->router, s_0816c434);
-                    CDispatcher_SendError2Router(dsr->router, s_0816c84c);
+                    if (SSDsr_SetErrorMsg(dsr, "Error: Can not open file ", path) != 1)
+                        CDispatcher_SendError2Router(dsr->router,
+                            "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), SSDsr_SetErrorMsg() failed");
+                    CDispatcher_SendError2Router(dsr->router,
+                        "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), Can not open speaker dependent training "
+                        "file ");
                     ret = 3;
                 } else {
                     if (size > StarRec_PAL_fwrite(data, 1, size, fp)) {
-                        if (SSDsr_SetErrorMsg(dsr, s_0816c8ac, path) != 1)
-                            CDispatcher_SendError2Router(dsr->router, s_0816c434);
-                        CDispatcher_SendError2Router(dsr->router, s_0816c8cc);
+                        if (SSDsr_SetErrorMsg(dsr, "Error: Can not write to file ", path) != 1)
+                            CDispatcher_SendError2Router(dsr->router,
+                                "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), SSDsr_SetErrorMsg() failed");
+                        CDispatcher_SendError2Router(dsr->router,
+                            "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), Can not write to speaker dependent "
+                            "training file ");
                         ret = 3;
                     }
                     if (StarRec_PAL_fclose(fp) != 0) {
-                        if (SSDsr_SetErrorMsg(dsr, s_0816c930, path) != 1)
-                            CDispatcher_SendError2Router(dsr->router, s_0816c434);
-                        CDispatcher_SendError2Router(dsr->router, s_0816c94c);
+                        if (SSDsr_SetErrorMsg(dsr, "Error: Can not close file ", path) != 1)
+                            CDispatcher_SendError2Router(dsr->router,
+                                "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), SSDsr_SetErrorMsg() failed");
+                        CDispatcher_SendError2Router(dsr->router,
+                            "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), Can not close speaker dependent "
+                            "training file ");
                         ret = 3;
                     }
                 }
@@ -101,13 +120,16 @@ static inline int SSDsr_GetTrainingParams(struct SSDsr *dsr, int user, const cha
             if (path != 0)
                 SS_FreePath(path);
         } else {
-            if (SSDsr_SetErrorMsg(dsr, s_0816c9b0, 0) != 1)
-                CDispatcher_SendError2Router(dsr->router, s_0816c434);
-            CDispatcher_SendError2Router(dsr->router, s_0816c9e4);
+            if (SSDsr_SetErrorMsg(dsr, "Error: Speaker depending training is running yet.", 0) != 1)
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), SSDsr_SetErrorMsg() failed");
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), speaker depending training is running yet");
             ret = 3;
         }
         if (StarRec_PAL_MutexSignal(dsr->sdtLock) != 0)
-            CDispatcher_SendError2Router(dsr->router, s_0816ca40);
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_GetTrainingParams: SSDsr_GetTrainingParams(), StarRec_PAL_MutexSignal() SDT_Locking_Mutex failed");
     }
     return ret;
 }
@@ -130,55 +152,57 @@ int DSR_GetTrainingParams(struct SSDsr *handle, struct DsrMessage *msg)
         goto done;
     }
     if (msg == 0) {
-        CDispatcher_SendError2Router(dsr->router, s_0816c2e8);
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetTrainingParams: Passed parameter msg invalid");
         ret = 1;
         goto done;
     }
     if (SSDsr_SetErrorMsg(dsr, 0, 0) != 1) {
-        CDispatcher_SendError2Router(dsr->router, s_0816c31c);
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetTrainingParams: SSDsr_SetErrorMsg() failed");
         ret = 1;
         goto done;
     }
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(dsr->router, s_0816c350);
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetTrainingParams: Invalid message type");
         ret = 1;
         goto done;
     }
     if (GCFStruct_CreateRespHeader(msg, &response) != 0) {
-        CDispatcher_SendError2Router(dsr->router, s_0816c37c);
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetTrainingParams: Can not create response header");
         ret = 1;
         goto done;
     }
-    if (GCFStruct_GetInteger(msg, s_0816ba6c, &user) != 0) {
-        CDispatcher_SendError2Router(dsr->router, s_0816c3b4);
+    if (GCFStruct_GetInteger(msg, "user_id", &user) != 0) {
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetTrainingParams: Unable to get parameter user_id");
         ret = 1;
         goto done;
     }
-    if (GCFStruct_GetString(msg, s_0816c3ec, &file) != 0) {
-        CDispatcher_SendError2Router(dsr->router, s_0816c3f8);
+    if (GCFStruct_GetString(msg, "patternfile", &file) != 0) {
+        CDispatcher_SendError2Router(dsr->router, "DSR_GetTrainingParams: Unable to get parameter patternfile");
         ret = 1;
         goto done;
     }
     if (SSDsr_GetTrainingParams(dsr, *user, file) != 0) {
-        if (GCFStruct_AppendIdentFV(response, s_0816a610, s_081688b8) != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_0816caa8);
+        if (GCFStruct_AppendIdentFV(response, "getpar_error", "DSR_ERROR") != 0) {
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_GetTrainingParams: Can not create response message parameter getpar_error");
             ret = 1;
             goto done;
         }
         if (CDispatcher_SendGCFStruct2Router(dsr->router, response) != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_0816caf8);
+            CDispatcher_SendError2Router(dsr->router, "DSR_GetTrainingParams: Can not send response message");
             ret = 1;
             goto done;
         }
         response = 0;
     } else {
-        if (GCFStruct_AppendIdentFV(response, s_0816a610, s_081688c4) != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_0816caa8);
+        if (GCFStruct_AppendIdentFV(response, "getpar_error", "DSR_OK") != 0) {
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_GetTrainingParams: Can not create response message parameter getpar_error");
             ret = 1;
             goto done;
         }
         if (CDispatcher_SendGCFStruct2Router(dsr->router, response) != 0) {
-            CDispatcher_SendError2Router(dsr->router, s_0816caf8);
+            CDispatcher_SendError2Router(dsr->router, "DSR_GetTrainingParams: Can not send response message");
             ret = 1;
             goto done;
         }

@@ -30,8 +30,6 @@ int GdmRes_CreateStatic(struct Gdm *g, int n) __asm__("FUN_080a83e4");
 void GDM_SetLastError(struct Gdm *g, int code, int src) __asm__("FUN_0804f2bc");
 int GDM_Free(struct Gdm **pg) __asm__("FUN_08050070");
 
-extern const char str_error[] __asm__("s_0811c1d8");
-
 int GDM_Create(struct Gdm **out, struct GdmConfig *cfg, int mode) __asm__("FUN_08050104");
 
 int GDM_Create(struct Gdm **out, struct GdmConfig *cfg, int mode)
@@ -76,7 +74,7 @@ int GDM_Create(struct Gdm **out, struct GdmConfig *cfg, int mode)
                     ret = 4;
                 } else if (dynstring_init(&g->err) != 0) {
                     ret = 5;
-                } else if (dynstring_append(g->err, str_error) != 0) {
+                } else if (dynstring_append(g->err, "<error>") != 0) {
                     ret = 23;
                 }
             }

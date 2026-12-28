@@ -1,10 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-extern char s_0815b128[];
-extern char s_0815b18c[];
-int FUN_08049e10();
-int FUN_0804a21c();
+int GCFStruct_GetString();
+int GCFStruct_GetIdentifier();
 int FUN_0809ae5c();
 
 int SAIPSrc_1277(int a0, int a1) __asm__("FUN_0809b368");
@@ -19,12 +17,12 @@ int SAIPSrc_1277(int a0, int a1)
         t8 = 3;
         goto L4;
     }
-    t3 = FUN_0804a21c(a1, (int)s_0815b128, (int)fr);
+    t3 = GCFStruct_GetIdentifier(a1, (int)"event_trigger", (int)fr);
     if (!(t3 == 0)) {
         t8 = 3;
         goto L4;
     }
-    t4 = FUN_08049e10(a1, (int)s_0815b18c, ((int)fr + 4));
+    t4 = GCFStruct_GetString(a1, (int)"evnt_dest_addr", ((int)fr + 4));
     if (!(t4 == 0)) {
         t8 = 3;
         goto L4;

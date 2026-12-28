@@ -5,10 +5,6 @@ void *prompterThread(void *arg) __asm__("FUN_0805ecb8");
 
 int prompterInitPromptInst(struct PromptComp *comp, struct PromptInst **out, int index) __asm__("FUN_08054c9c");
 
-extern char s_0811dc78[], s_0811dcb4[], s_0811dd04[], s_0811dd44[], s_0811dd78[], s_0811ddc8[], s_0811de18[],
-    s_0811de6c[], s_0811deb4[], s_0811df00[], s_0811df50[], s_0811df84[], s_0811dfb8[], s_0811dffc[], s_0811e010[],
-    s_0811e044[], s_0811e080[], s_0811e0bc[], s_0811e0f8[];
-
 int prompterInitPromptInst(struct PromptComp *comp, struct PromptInst **out, int index)
 {
     struct PromptInst *inst = 0;
@@ -18,19 +14,20 @@ int prompterInitPromptInst(struct PromptComp *comp, struct PromptInst **out, int
     if (comp == 0 || comp->cdispatcher == 0) {
         ret = 6;
     } else if (out == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_0811dc78);
+        CDispatcher_SendError2Router(comp->cdispatcher, "prompterInitPromptInst: Invalid parameter ppPromptInstHdl !");
         ret = 6;
     } else if (comp->params == 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_0811dcb4);
+        CDispatcher_SendError2Router(comp->cdispatcher,
+            "prompterInitPromptInst: Invalid parameter pPromptCompHdl->pPrompterCompParams !");
         ret = 6;
     } else if (*out != 0) {
-        CDispatcher_SendError2Router(comp->cdispatcher, s_0811dd04);
+        CDispatcher_SendError2Router(comp->cdispatcher, "prompterInitPromptInst: Invalid parameter *ppPromptInstHdl !");
         ret = 6;
     } else {
         *out = internStarRec_PAL_calloc(1, sizeof(struct PromptInst));
         if (*out == 0) {
             ret = 7;
-            CDispatcher_SendError2Router(comp->cdispatcher, s_0811dd44);
+            CDispatcher_SendError2Router(comp->cdispatcher, "prompterInitPromptInst: Can not allocate memory !");
         } else {
             inst = *out;
             inst->cdispatcher = comp->cdispatcher;
@@ -41,49 +38,59 @@ int prompterInitPromptInst(struct PromptComp *comp, struct PromptInst **out, int
             inst->f184 = comp->f32;
             inst->f180 = comp->f28;
             if (StarRec_PAL_MutexInit(&inst->runningMutex) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811dd78);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitPromptInst: StarRec_PAL_MutexInit() pPromptRunningMutex failed !");
                 ret = 9;
             } else if (StarRec_PAL_MutexInit(&inst->shutdownMutex) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811ddc8);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitPromptInst: StarRec_PAL_MutexInit() pPromptShutdownMutex failed !");
                 ret = 9;
             } else if (StarRec_PAL_MutexInit(&inst->amxModeMutex) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811de18);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitPromptInst: StarRec_PAL_MutexInit() pPromptAMXModeReSetMutex failed !");
                 ret = 9;
             } else if (StarRec_PAL_SemaInit(&inst->aoWindowSema, comp->aoWindows) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811de6c);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitPromptInst: StarRec_PAL_SemaInit() pAoWindowSema failed !");
                 ret = 9;
             } else if (StarRec_PAL_SemaInit(&inst->fragmentSema, 0) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811deb4);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitPromptInst: StarRec_PAL_SemaInit() pPromptFragmentSema failed !");
                 ret = 9;
             } else if (StarRec_PAL_SemaInit(&inst->wait4ModeSwitch, 0) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811df00);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitPromptInst: StarRec_PAL_SemaInit() pPromptWait4ModeSwitch failed !");
                 ret = 9;
             } else if (MsgQueue_Init(&inst->queue, 10) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811df50);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterInitPromptInst: MsgQueue_Init() failed !");
                 ret = 9;
             } else if (dynstring_init(&name) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811df84);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterInitPromptInst: dynstring_init() failed !");
                 ret = 9;
             } else if (name == 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811dfb8);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitPromptInst: Invalid pDynStrPrompterThreadName pointer !");
                 ret = 9;
-            } else if (dynstring_append(name, s_0811dffc, index) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811e010);
+            } else if (dynstring_append(name, "prompterThread_%d", index) != 0) {
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterInitPromptInst: dynstring_append() failed !");
                 ret = 9;
             } else if (StarRec_DynArray_Init(&inst->domains, 0) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811e044);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitPromptInst: StarRec_DynArray_Init() failed !");
                 ret = 9;
             } else if (StarRec_PAL_ThreadInit(&inst->thread, name->str, 3) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811e080);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitPromptInst: StarRec_PAL_ThreadInit() failed !");
                 ret = 9;
             } else if (StarRec_PAL_ThreadCreate(inst->thread, prompterThread, *out) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811e0bc);
+                CDispatcher_SendError2Router(comp->cdispatcher,
+                    "prompterInitPromptInst: StarRec_PAL_ThreadCreate() failed !");
                 ret = 9;
             }
         }
         if (name != 0) {
             if (dynstring_deInit(&name) != 0) {
-                CDispatcher_SendError2Router(comp->cdispatcher, s_0811e0f8);
+                CDispatcher_SendError2Router(comp->cdispatcher, "prompterInitPromptInst: dynstring_deInit() failed !");
             }
         }
     }

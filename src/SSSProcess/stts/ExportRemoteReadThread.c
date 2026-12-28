@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_08165948[], s_08165b80[], s_08165bb8[], s_08165bfc[], s_08165c30[], s_08165c74[], s_08165cb0[];
-extern char s_08165cec[], s_08165d3c[], s_08165d78[], s_08165d7c[], s_08165db4[];
-
 int GCFParse_ParseHeader(void *parser, const char *msg, struct GcfMessage **gcf);
 int GCFParse_FreeGCFStruct(void *parser, struct GcfMessage *gcf);
 int SAM_Reset(int sam);
@@ -61,37 +58,44 @@ int ExportRemoteReadThread(struct Chan *chan)
                             done = 1;
                         } else {
                             if (chan->connection != 0) {
-                                ExportChannel_SendInfo2Router(chan, s_08165b80);
+                                ExportChannel_SendInfo2Router(chan,
+                                    "connection to speech_api_server lost, try to reconnect");
                                 if (ExportChannel_SendMsg2Router(chan, chan->config[0].section) != 0)
-                                    ExportChannel_Send(chan, s_08165bb8);
+                                    ExportChannel_Send(chan,
+                                        "ExportRemoteReadThread(): ExportChannel_SendMsg2Router() failed.");
                                 if (sss_close(chan->connection) != 0)
                                     chan->connection = 0;
                             }
                             fail = ExportChannel_Connect(chan, 3, 10);
                             if (fail != 0) {
                                 if (fail == 4) {
-                                    ExportChannel_SendInfo2Router(chan, s_08165bfc);
+                                    ExportChannel_SendInfo2Router(chan,
+                                        "unable to connect to speech_api_server, retrying");
                                 } else {
-                                    ExportChannel_Send(chan, s_08165c30);
+                                    ExportChannel_Send(chan,
+                                        "ExportRemoteReadThread(): sExport_Connect() failed. Fatal error !!");
                                     done = 1;
                                 }
                             } else {
-                                ExportChannel_SendInfo2Router(chan, s_08165948);
+                                ExportChannel_SendInfo2Router(chan, "established connection to speech_api_server");
                                 if (ExportChannel_RegisterRemote(chan) != 0) {
-                                    ExportChannel_Send(chan, s_08165c74);
+                                    ExportChannel_Send(chan,
+                                        "ExportRemoteReadThread(): sExport_Register_Remote() failed.");
                                     fail = ExportChannel_RegisterLocal(chan);
                                 } else {
                                     fail = ExportChannel_RegisterLocal(chan);
                                 }
                                 if (fail != 0)
-                                    ExportChannel_Send(chan, s_08165cb0);
+                                    ExportChannel_Send(chan,
+                                        "ExportRemoteReadThread(): sExport_Register_Local() failed.");
                             }
                         }
                     } while (done != 1 && fail != 0);
                 }
             } else if (n != total) {
                 if (ExportChannel_ResizeRemoteMsgBuff(chan) != 0) {
-                    ExportChannel_Send(chan, s_08165cec);
+                    ExportChannel_Send(chan,
+                        "ExportRemoteReadThread(): sExport_ResizeRemoteMsgBuff() failed. Fatal error !!");
                     done = 1;
                 } else {
                     size = 64;
@@ -100,23 +104,24 @@ int ExportRemoteReadThread(struct Chan *chan)
             } else {
                 if (chan->closed != 0) {
                     if (ExportChannel_SendMsg2Router(chan, chan->reply) != 0)
-                        ExportChannel_Send(chan, s_08165bb8);
+                        ExportChannel_Send(chan, "ExportRemoteReadThread(): ExportChannel_SendMsg2Router() failed.");
                 } else if (GCFParse_ParseHeader((void *)chan->f76[1], chan->reply, &gcf) != 0) {
-                    ExportChannel_Send(chan, s_08165d3c);
+                    ExportChannel_Send(chan, "ExportRemoteReadThread(): GCFParse_ParseHeader() failed.");
                 } else {
                     if (gcf->type == 1 || gcf->type == 3 || gcf->type == 2
                         || (gcf->type == 4 && StarRec_PAL_strcmp((char *)chan->f32, *(char **)gcf->f8[2]) != 0)) {
                         if (ExportChannel_SendMsg2Router(chan, chan->reply) != 0)
-                            ExportChannel_Send(chan, s_08165bb8);
+                            ExportChannel_Send(chan,
+                                "ExportRemoteReadThread(): ExportChannel_SendMsg2Router() failed.");
                     } else if (gcf->type == 5 && gcf->priority == 12) {
-                        if (StarRec_PAL_strcmp(s_08165d78, gcf->address) == 0
+                        if (StarRec_PAL_strcmp("*", gcf->address) == 0
                             || StarRec_PAL_strcmp((char *)chan->f32, gcf->address) == 0) {
                             if (MsgQueue_SendMsg(chan->queue, chan->info, 256) != 0)
-                                ExportChannel_Send(chan, s_08165d7c);
+                                ExportChannel_Send(chan, "ExportRemoteReadThread(): MsgQueue_SendMsg() failed.");
                         }
                     }
                     if (GCFParse_FreeGCFStruct((void *)chan->f76[1], gcf) != 0)
-                        ExportChannel_Send(chan, s_08165db4);
+                        ExportChannel_Send(chan, "ExportRemoteReadThread(): GCFParse_FreeGCFStruct() failed.");
                     else
                         gcf = 0;
                 }

@@ -5,11 +5,6 @@ int BuildAndSendGetRecResultResp(void *cdispatcher, int status, struct GCFStruct
 int SPMCheckResultList(void *cdispatcher, const char *type, const char *name, char **path) __asm__("FUN_08078d80");
 int SPM_MatchGetResultCB(void *data, struct GCFStruct *msg) __asm__("FUN_0807344c");
 
-extern char s_081443b8[], s_08144b5c[], s_08145d78[], s_08145da8[], s_08145dd8[], s_08145e1c[], s_08145e4c[],
-    s_08145e58[], s_08145e98[], s_08145ea8[], s_08145eec[], s_08145ef4[], s_08145f30[], s_08145f44[], s_08145f90[],
-    s_08145f9c[], s_08145fa8[], s_08145fb4[], s_08145fe8[], s_08146028[], s_08146068[], s_0814607c[], s_081460bc[],
-    s_081460f0[];
-
 static inline int CreateGetResultMessage(struct SPM *spm, struct GCFStruct *gcf, struct SPMMsg **out)
 {
     int type = 1;
@@ -22,56 +17,61 @@ static inline int CreateGetResultMessage(struct SPM *spm, struct GCFStruct *gcf,
     struct SPMMsg *msg = 0;
     struct GCFStruct *resp = 0;
 
-    if (GCFStruct_GetString(gcf, s_08145e4c, &name) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08145e58);
+    if (GCFStruct_GetString(gcf, "result_list", &name) != 0) {
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchGetResultCB: GCFStruct_GetString(result_list) failed");
         ret = 6;
-    } else if (GCFStruct_GetString(gcf, s_08145e98, &column) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08145ea8);
+    } else if (GCFStruct_GetString(gcf, "result_column", &column) != 0) {
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "CreateGetResultMessage: GCFStruct_GetString(result_column) failed");
         ret = 6;
-    } else if (GCFStruct_GetInteger(gcf, s_08145eec, &nRes) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08145ef4);
+    } else if (GCFStruct_GetInteger(gcf, "nRes", &nRes) != 0) {
+        CDispatcher_SendError2Router(spm->cdispatcher, "CreateGetResultMessage: GCFStruct_GetInteger(nRes) failed");
         ret = 6;
-    } else if (GCFStruct_GetIdentifier(gcf, s_08145f30, &typeName) != 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08145f44);
+    } else if (GCFStruct_GetIdentifier(gcf, "result_list_type", &typeName) != 0) {
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "CreateGetResultMessage: GCFStruct_GetIdentifier(result_list_type) failed");
         ret = 6;
-    } else if (StarRec_PAL_strcmp(typeName, s_08145f90) == 0) {
+    } else if (StarRec_PAL_strcmp(typeName, "SPM_RES_TEF") == 0) {
         type = 0;
-    } else if (StarRec_PAL_strcmp(typeName, s_08145f9c) == 0) {
+    } else if (StarRec_PAL_strcmp(typeName, "SPM_RES_TXT") == 0) {
         type = 1;
-    } else if (StarRec_PAL_strcmp(typeName, s_08145fa8) == 0) {
+    } else if (StarRec_PAL_strcmp(typeName, "SPM_RES_SML") == 0) {
         type = 2;
     } else {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08145fb4);
+        CDispatcher_SendError2Router(spm->cdispatcher, "CreateGetResultMessage: invalid result list type");
         ret = 4;
     }
     if (ret == 1) {
-        if (StarRec_PAL_strcmp(s_081443b8, name) != 0) {
+        if (StarRec_PAL_strcmp("", name) != 0) {
             if (SPMCheckResultList(spm->cdispatcher, typeName, name, &path) == 0 && path == 0)
                 ret = 6;
         }
     }
     if (ret == 1) {
         if (SPMConvert_InitResponse(&resp, gcf) != 1) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08145fe8);
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateGetResultMessage: SPMConvertInitRespGCFStruct() failed");
             ret = 6;
         }
     }
     if (ret == 1) {
         if ((msg = SPMMsg_Create(5)) == 0) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_08146028);
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "CreateGetResultMessage: could not create msg for matcher thread");
             ret = 6;
         }
     }
     if (ret == 1 && nRes != 0) {
-        if (SPMMsgAddStringParam(msg, s_08146068, name) != 1 || SPMMsgAddStringParam(msg, s_08145e98, column) != 1 ||
-            SPMMsgAddIntParam(msg, s_08145eec, *nRes) != 1 || SPMMsgAddIntParam(msg, s_08145f30, type) != 1 ||
-            SPMMsgAddGCFParam(msg, s_08144b5c, resp) != 1) {
+        if (SPMMsgAddStringParam(msg, "result_list_name", name) != 1 || SPMMsgAddStringParam(msg, "result_column",
+            column) != 1 ||
+            SPMMsgAddIntParam(msg, "nRes", *nRes) != 1 || SPMMsgAddIntParam(msg, "result_list_type", type) != 1 ||
+            SPMMsgAddGCFParam(msg, "result_GCFStruct", resp) != 1) {
             ret = 6;
         } else if (path == 0) {
-            if (SPMMsgAddStringParam(msg, s_08145e4c, s_081443b8) != 1)
+            if (SPMMsgAddStringParam(msg, "result_list", "") != 1)
                 ret = 6;
         } else {
-            if (SPMMsgAddStringParam(msg, s_08145e4c, path) != 1)
+            if (SPMMsgAddStringParam(msg, "result_list", path) != 1)
                 ret = 6;
         }
     }
@@ -96,17 +96,18 @@ int SPM_MatchGetResultCB(void *data, struct GCFStruct *msg)
     if (spm == 0 || msg == 0)
         return 1;
     if (msg->type != 1) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08145d78);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchGetResultCB: Invalid GCF message type");
         return 1;
     }
     if (SPMCheck_GetState(spm->matcher) == 2) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08145da8);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchGetResultCB: matching process running");
         status = 2;
     } else if (SPMCheck_GetState(spm->matcher) == 4) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08145dd8);
+        CDispatcher_SendError2Router(spm->cdispatcher,
+            "SPM_MatchGetResultCB: an error occurred during the matching process");
         status = 6;
     } else if (SPMCheck_GetState(spm->matcher) == 0) {
-        CDispatcher_SendError2Router(spm->cdispatcher, s_08145e1c);
+        CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchGetResultCB: matcher not configured");
         status = 6;
     } else {
         status = CreateGetResultMessage(spm, msg, &threadMsg);
@@ -116,16 +117,18 @@ int SPM_MatchGetResultCB(void *data, struct GCFStruct *msg)
     if (status == 1) {
         if (MsgQueue_SendMsg(SPMMatch_GetQueue(spm->matcher), threadMsg, 0) != 0) {
             SPMMsg_Free(&threadMsg);
-            CDispatcher_SendError2Router(spm->cdispatcher, s_0814607c);
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "SPM_MatchGetResultCB: could not send msg to the matcher thread");
             status = 6;
         } else if (StarRec_PAL_SemaWait(SPMMatch_GetDoneSema(spm->matcher)) != 0) {
-            CDispatcher_SendError2Router(spm->cdispatcher, s_081460bc);
+            CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchGetResultCB: StarRec_PAL_SemaWait() failed");
             status = 6;
         }
     }
     if (status != 1) {
         if (BuildAndSendGetRecResultResp(spm->cdispatcher, status, msg) != 1)
-            CDispatcher_SendError2Router(spm->cdispatcher, s_081460f0);
+            CDispatcher_SendError2Router(spm->cdispatcher,
+                "SPM_MatchGetResultCB: BuildAndSendGetRecResultResp() failed");
     }
     return 0;
 }

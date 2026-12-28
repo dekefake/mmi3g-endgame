@@ -11,8 +11,6 @@ int StarRec_IoMemClose(void **file);
 int StarRec_PAL_SemaSignal(void *sema);
 void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, int reason) __asm__("FUN_0806d184");
 
-extern char s_081364d4[], s_081364dc[], s_0813a0e8[];
-
 void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, int reason)
 {
     struct SSDsrEnroll *enroll;
@@ -38,13 +36,13 @@ void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, int reason)
             }
             enroll->number = -1;
             if (enroll->f64 != 0) {
-                if (SSDsrEnroll_SendRespMsgOfBlockingGetPrompt(enroll, s_081364d4) != 0) {
+                if (SSDsrEnroll_SendRespMsgOfBlockingGetPrompt(enroll, "DSR_OK") != 0) {
                     GCFStruct_FreeGCFStruct(enroll->f64);
                     enroll->f64 = 0;
                 }
             }
             if (enroll->f68 != 0) {
-                SSDsrEnroll_SendRespMsgOfGetPromptWait(enroll, enroll->f68, s_081364d4);
+                SSDsrEnroll_SendRespMsgOfGetPromptWait(enroll, enroll->f68, "DSR_OK");
                 enroll->f68 = 0;
             }
             if (enroll->mutex != 0)
@@ -70,12 +68,12 @@ void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, int reason)
             }
             if (enroll->f64 != 0) {
                 if (enroll->f92[2] == 0) {
-                    if (SSDsrEnroll_SendRespMsgOfBlockingGetPrompt(enroll, s_0813a0e8) != 0) {
+                    if (SSDsrEnroll_SendRespMsgOfBlockingGetPrompt(enroll, "DSR_ABORTED") != 0) {
                         GCFStruct_FreeGCFStruct(enroll->f64);
                         enroll->f64 = 0;
                     }
                 } else {
-                    if (SSDsrEnroll_SendRespMsgOfBlockingGetPrompt(enroll, s_081364dc) != 0) {
+                    if (SSDsrEnroll_SendRespMsgOfBlockingGetPrompt(enroll, "DSR_ERROR") != 0) {
                         GCFStruct_FreeGCFStruct(enroll->f64);
                         enroll->f64 = 0;
                     }
@@ -83,7 +81,7 @@ void SSDsrEnroll_VEPromptEncodedCb(void *data, void *io, int reason)
             }
             enroll->f92[2] = 0;
             if (enroll->f68 != 0) {
-                SSDsrEnroll_SendRespMsgOfGetPromptWait(enroll, enroll->f68, s_0813a0e8);
+                SSDsrEnroll_SendRespMsgOfGetPromptWait(enroll, enroll->f68, "DSR_ABORTED");
                 enroll->f68 = 0;
             }
             if (enroll->mutex != 0)

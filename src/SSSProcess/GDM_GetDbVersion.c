@@ -49,15 +49,6 @@ int GDM_BuildVersionReply(char **reply, struct GcfMsg *req, struct GdmVersionEnt
                           struct GdmVersionEntry **list2, unsigned int n2, const char *status)
     __asm__("FUN_08052b04");
 
-extern const char str_gddname[] __asm__("s_0811c284");
-extern const char str_ID_PROJ[] __asm__("s_0811c28c");
-extern const char str_ID_CPD[] __asm__("s_0811c294");
-extern const char str_ID_GRD[] __asm__("s_0811c29c");
-extern const char str_ID_GDM[] __asm__("s_0811c268");
-extern const char str_ID_GUID[] __asm__("s_0811c2a4");
-extern const char str_SSS_ERROR[] __asm__("s_0811c270");
-extern const char str_SSS_OK[] __asm__("s_0811c27c");
-
 int GDM_GetDbVersion(const char *msg, char **out) __asm__("FUN_08050a2c");
 
 int GDM_GetDbVersion(const char *msg, char **out)
@@ -97,7 +88,7 @@ int GDM_GetDbVersion(const char *msg, char **out)
             if (pool == 0) {
                 ret = 1;
             } else {
-                if (GCFStruct_GetNextFV4Name(gcf->fields, str_gddname, &node) != 0 || node == 0) {
+                if (GCFStruct_GetNextFV4Name(gcf->fields, "gddname", &node) != 0 || node == 0) {
                     ret = 19;
                 } else if (strcmp(node->value, "") == 0) {
                     ret = 2;
@@ -124,24 +115,24 @@ int GDM_GetDbVersion(const char *msg, char **out)
                     } else if (ngrd != 0 && (grd = GdmDb_GetGrd(db)) == 0) {
                         ret = 11;
                     } else {
-                        ent[0].name = stringpool_add(pool, str_ID_PROJ);
+                        ent[0].name = stringpool_add(pool, "ID_PROJ");
                         ent[0].version = stringpool_add(pool, info);
-                        ent[1].name = stringpool_add(pool, str_ID_CPD);
+                        ent[1].name = stringpool_add(pool, "ID_CPD");
                         ent[1].version = 0;
                         ent[1].v[0] = info[6];
                         ent[1].v[1] = info[7];
                         ent[1].v[2] = 0;
-                        ent[2].name = stringpool_add(pool, str_ID_GRD);
+                        ent[2].name = stringpool_add(pool, "ID_GRD");
                         ent[2].version = 0;
                         ent[2].v[0] = info[8];
                         ent[2].v[1] = info[9];
                         ent[2].v[2] = 0;
-                        ent[3].name = stringpool_add(pool, str_ID_GDM);
+                        ent[3].name = stringpool_add(pool, "ID_GDM");
                         ent[3].version = 0;
                         ent[3].v[0] = info[10];
                         ent[3].v[1] = info[11];
                         ent[3].v[2] = info[12];
-                        ent[4].name = stringpool_add(pool, str_ID_GUID);
+                        ent[4].name = stringpool_add(pool, "ID_GUID");
                         ent[4].version = stringpool_add(pool, GdmDb_GetGuid(db));
                         if (ngrd != 0 && grd != 0)
                             for (i = 0; i < ngrd; i++)
@@ -158,9 +149,9 @@ int GDM_GetDbVersion(const char *msg, char **out)
                     }
                 }
                 if (ret != 0)
-                    status = stringpool_add(pool, str_SSS_ERROR);
+                    status = stringpool_add(pool, "SSS_ERROR");
                 else
-                    status = stringpool_add(pool, str_SSS_OK);
+                    status = stringpool_add(pool, "SSS_OK");
                 if (GDM_BuildVersionReply(&reply, gcf, list, n, list2, n2, status) != 0) {
                     ret = 25;
                 } else {

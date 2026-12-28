@@ -1,0 +1,36 @@
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+const char msg_noEchoCancellation[] = "echo cancellation must be active";
+const char msg_receivingPcm[] = "fatal error receiving PCM  data";
+const char msg_noSuchWords[] = "warning: could not find all words";
+const char msg_noEnrollmentRules[] = "error: no voice enrollment rules found";
+const char msg_invalidParserStruct[] = "error: no valid DSRT_PARS_STRUCT pointer";
+const char msg_partialResults[] = "partial results not implemented";
+const char msg_noMemoryForParserResult[] = "not enough memory for parser result";
+const char msg_invalidParserValue[] = "invalid parser value or result type";
+const char msg_wordsOutOfRange[] =
+    "error: some words are out of range, please use DsrF_RequestResultAlternativeEx()";
+const char msg_invalidResultStructExpand[] = "error: no valid DSRT_RESULT_STRUCT_EXPAND pointer";
+const char msg_invalidResultStruct[] = "error: no valid DSRT_RESULT_STRUCT pointer";
+const char traceName_pcm[] = "PCM-Werte";
+const char traceName_cep[] = "CEP-Werte";
+const char traceName_cmf[] = "CMF-Werte";
+const char traceName_lda[] = "LDA-Werte";
+const char traceName_vqv[] = "VQV-Werte";
+const char traceName_g2p[] = "G2P";
+const char traceName_p2m[] = "P2M";
+const char traceName_trainingConfidence[] = "Training-Konfidenz";
+const char traceName_confidenceAlternatives[] = "Konfidenz-Alternativen";
+const char traceName_confidenceAltFills[] = "Konfidenz-Alt-Fills";
+const char traceName_enrollmentTraining[] = "VE-Training";
+const char sttsInfo_text[] = "InfoTTSStr";
+const char svoxPhon_format[] = "<svox:phon sampa=\"%s\">%s</svox:phon>";
+const char svoxPhon_dummy[] = "dummy";
+const char svoxPhon_string[] = "%s";
+const char rpsMark_file[] = "$F";
+const char rpsMark_none[] = "";
+const char rpsMark_param[] = "<P";
+const char rpsMark_open[] = "<";
+const char rpsMark_close[] = ">";
+const char rpsMark_enum[] = "<E";
+const char rpsMark_number[] = "<N";
+const char rpsMark_multiple[] = "<M";

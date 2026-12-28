@@ -1,48 +1,47 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "dsr.h"
 
-extern char s_0815e964[], s_0815ea7c[], s_0815ea90[], s_0815eaa8[], s_0815eac0[], s_0815eadc[], s_0815eaf0[],
-    s_0815eb10[], s_0815eb30[], s_0815eb4c[], s_0815eb68[], s_0815eb80[], s_0815ea78[];
+struct Dsr *DSR_handles[64];
 
 void DsrF_ReportState(int handle)
 {
     unsigned int state = DSR_handles[handle]->state;
-    char *message = StarRec_PAL_strcpy(DSR_handles[handle]->message, s_0815e964);
-    const char *name = s_0815ea78;
+    char *message = StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: state violation in state ");
+    const char *name = "";
 
     switch (state) {
     case 1:
-        name = s_0815ea7c;
+        name = "DSRS_INITIAL_STATE";
         break;
     case 2:
-        name = s_0815ea90;
+        name = "DSRS_BASIC_DATA_LOADED";
         break;
     case 3:
-        name = s_0815eaa8;
+        name = "DSRS_APP_DATA_LOADED";
         break;
     case 4:
-        name = s_0815eac0;
+        name = "DSRS_SPEAKER_INITIALIZED";
         break;
     case 5:
-        name = s_0815eadc;
+        name = "DSRS_RECOGN_STARTED";
         break;
     case 10:
-        name = s_0815eaf0;
+        name = "DSRS_FIRST_UTTERANCE_RECORDING";
         break;
     case 11:
-        name = s_0815eb10;
+        name = "DSRS_FIRST_UTTERANCE_RECORDED";
         break;
     case 12:
-        name = s_0815eb30;
+        name = "DSRS_UTTERANCE_RECORDING";
         break;
     case 13:
-        name = s_0815eb4c;
+        name = "DSRS_UTTERANCES_RECORDED";
         break;
     case 14:
-        name = s_0815eb68;
+        name = "DSRS_VOICE_ENROLLMENT";
         break;
     case 15:
-        name = s_0815eb80;
+        name = "DSRS_TEXT_ENROLLMENT";
         break;
     default:
         int2dezstr(state, message + StarRec_PAL_strlen(message));

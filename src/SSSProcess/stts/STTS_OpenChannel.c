@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
 #include "stts.h"
 
-extern char s_08164b64[], s_08164ecc[], s_08164f8c[], s_08164f9c[], s_08164fb4[], s_08164fb8[], s_08164fe0[];
-extern char s_08164ffc[], s_08165018[];
-
 int StarRec_PAL_printf(const char *fmt, ...);
 int Svox_Init(struct DynString *dir, void *config, void **out) __asm__("FUN_080e2a38");
 int Svox_Open(void *engine, struct SttsConfig *config, struct DynString *voice, struct DynString *dir, void *open,
@@ -47,7 +44,7 @@ static inline int STTS_CreateChannel(struct Stts **out, struct SttsEngine *engin
             stts->f28 = 0;
             stts->f32 = 0;
             stts->mutex = 0;
-            SttsText_Load(s_08164ecc, stts->f556);
+            SttsText_Load("", stts->f556);
             stts->f0[0] = (int)engine;
             if (SttsItem_Create((struct SttsItem **)&stts->queue, engine->config, engine->type) != 0
                 || dynstring_init((struct DynString **)&stts->f1112[0]) != 0)
@@ -97,36 +94,36 @@ int STTS_OpenChannel(const char *name, struct SttsEngine *engine, struct Stts **
             struct DynString *dir = 0;
 
             if (dynstring_init(&dir) != 0)
-                return STTS_Fail(1, s_08164fe0, out);
+                return STTS_Fail(1, "dynstring_init() failed!", out);
             if (engine->svox == 0 && Svox_Init((struct DynString *)(*out)->f1112[0], (*out)->queue, &engine->svox) != 0) {
                 dynstring_deInit(&dir);
-                return STTS_Fail(9, s_08164ffc, out);
+                return STTS_Fail(9, "STTS_SVOX4_Init() failed!", out);
             }
             ret = Svox_Open(engine->svox, (*out)->queue, (struct DynString *)(*out)->f1112[0], dir, Svox_OutputCallback, 0,
                 0, *out, &(*out)->svox, &(*out)->f0[4]);
             if (ret != 0 || (ret = STTS_InitDecoders(*out)) != 0) {
                 dynstring_deInit(&dir);
-                return STTS_Fail(9, s_08165018, out);
+                return STTS_Fail(9, "STTS_SVOX4_InitInstance() failed!", out);
             }
             (*out)->f0[5] = STTS_TYPE_SVOX;
             if (SttsConfig_GetSpeed((*out)->queue, &speed, 20, 500, 100) == 0)
-                STTS_SetSpeedInRange(*out, speed, 20, 500, s_08164b64);
+                STTS_SetSpeedInRange(*out, speed, 20, 500, "svox4");
             if (SttsConfig_GetVolume((*out)->queue, &volume, 0, 100, 100) == 0)
-                STTS_SetVolumeInRange(*out, volume, 0, 100, s_08164b64);
+                STTS_SetVolumeInRange(*out, volume, 0, 100, "svox4");
             if (SttsConfig_GetPitch((*out)->queue, &pitch, 50, 200, 100) == 0)
-                STTS_SetPitchInRange(*out, pitch, 50, 200, s_08164b64);
+                STTS_SetPitchInRange(*out, pitch, 50, 200, "svox4");
             if (SttsConfig_GetPhonemeMapFile((*out)->queue, (struct DynString *)(*out)->f1112[0]) == 0) {
                 if (SttsText_Load(*(char **)(*out)->f1112[0], (*out)->f556) != 0) {
-                    StarRec_PAL_printf(s_08164f8c);
-                    StarRec_PAL_printf(s_08164f9c);
-                    StarRec_PAL_printf(s_08164fb4);
+                    StarRec_PAL_printf("STTS Warning: ");
+                    StarRec_PAL_printf("Could not load Pho_Map!");
+                    StarRec_PAL_printf("\n");
                 }
             }
             (*out)->type = STTS_TYPE_SVOX;
             if (dir != 0)
                 dynstring_deInit(&dir);
         } else {
-            return STTS_Fail(1, s_08164fb8, out);
+            return STTS_Fail(1, "STTS_OpenChannel:  unsupported tts_type", out);
         }
     }
     return ret;

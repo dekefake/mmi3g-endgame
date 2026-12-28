@@ -21,8 +21,6 @@ struct DsrConfig {
     void *arg;
 };
 
-extern char s_08160a10[];
-
 int DsrF_RegisterCallbackEx(int handle, unsigned int type, void *call, void *arg) __asm__("FUN_080b026c");
 
 int DsrF_RegisterCallbackEx(int handle, unsigned int type, void *call, void *arg)
@@ -101,7 +99,7 @@ int DsrF_RegisterCallbackEx(int handle, unsigned int type, void *call, void *arg
             slot->arg = arg;
             break;
         default:
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, s_08160a10);
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, "DataType not implemented");
             ret = 21;
             break;
         }

@@ -7,7 +7,6 @@ int StarRec_DecoderMgr_SetParam(void *mgr, const char *code, const char *key, co
 int Svox_AddDecoder(struct Svox *svox, const char *code, void *cb, struct Stts *stts) __asm__("FUN_080e30f4");
 int STTS_PlayFile() __asm__("FUN_080e322c");
 int itostr(int value, char **str);
-extern char s_08164b34[];
 
 static inline int addDecoder(struct Stts *stts, const char *code)
 {
@@ -48,7 +47,8 @@ int STTS_InitDecoders(struct Stts *stts)
                     if (ret == 0) {
                         if (StarRec_DecoderMgr_Add((void *)stts->f1112[1], code, fn, arg) != 0)
                             ret = 1;
-                        else if (StarRec_DecoderMgr_SetParam((void *)stts->f1112[1], code, s_08164b34, rateStr) != 0)
+                        else if (StarRec_DecoderMgr_SetParam((void *)stts->f1112[1], code, "OutputSampleRateID",
+                            rateStr) != 0)
                             ret = 1;
                     }
                 }
