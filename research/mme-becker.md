@@ -190,11 +190,12 @@ Converted from the firmware into `src/wmadec/part2`, all `-gcc=2.95 -qnx -O2 -fn
 32 bytes, `float` arguments in `fr5`, `fr4`. The constant tables stay in the firmware's data. No key or DRM code was
 found in this range.
 
-Not tried: `drcInit`, `drcProcess`, `prvInverseQuantizeMidRate`, `prvLpcToSpectrum` (inlines the quarter-wave code of
-`prvDoLpc4`, so that one comes first).
+Not tried: `drcInit`, `drcProcess`, `prvInverseQuantizeMidRate`, `prvLpcToSpectrum`.
 
 Parked, closest first (halfwords that differ, what differs, what was ruled out):
 
+- `prvLpcJLoopBottom` 2: `*sine = *previousSine + step * c` leaves the sum in the register of the loaded `*previousSine`, ours
+  in the one of the product. Operand orders, separate variables for product and sum and `inline` ruled out.
 - `prvDecodeTransformOnOffInfo` 21: `state` and `&state->...` swap r12/r13. Pointer-to-element spellings of each of the nine
   group accesses, separate pointers and declaration orders change nothing.
 - `prvGetFramePCM` 27: `size * 3 / 2` keeps `shld -31` for its sign, ours folds it to `subc; sub`. Operand orders, types of
@@ -207,7 +208,6 @@ Parked, closest first (halfwords that differ, what differs, what was ruled out):
   `state`; ours loads it into the result register. Inline getters and local pointers ruled out.
 - `prvEntropyDecodeChannelXform` 75: in case 0 the first store is `state->groups[i].count = 0` through `@(r0,r2)`, then the group pointer is
   formed from the same offset; every spelling tried gives the store its own induction variable. The rest is then an r12/r13 swap.
-- `prvDoLpc4` 106, `prvLpcJLoopBottom` 129: float register order.
 - `prvInitInverseQuadRootTable` 112: loop 1 keeps 1.0, 0x800 and its limit inside the loop, ours hoists them. Inlines with
   a union, an `int` or a `float`, and explicit counters ruled out.
 - `auGetPCM` 188 (the 0 stored to `*count` reuses the tested register),
