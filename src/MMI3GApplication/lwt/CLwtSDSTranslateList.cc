@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
-/* asmtree-syms: _ZN13CLwtSDSFileIOC1Ev=0x08f238a4 _ZN13CLwtSDSFileIOD1Ev=0x08f23978 _ZN17CLwtSDSFileHeaderC1Ev=0x08f22e18 _ZN17CLwtSDSFileHeaderD1Ev=0x08f22e8c _ZN27CLwtSDSDataCollectorStrListC1EiPKcP22CISLitDatabaseIteratorii=0x08f2187c _ZN27CLwtSDSDataCollectorStrListD1Ev=0x08f21908 _ZN29CLwtSDSDataCollectorStrListMLC1EiPKcP22CISLitDatabaseIteratorii=0x08f2168c _ZN29CLwtSDSDataCollectorStrListMLD1Ev=0x08f16798 _ZN11CLwtColumnsC1Ev=0x08ccdc4c _ZN14CLwtTextResultC1Ev=0x08301d88 _ZN13CLwtTextQueryC1EPKcS1_P11ITextSource=0x08cce034 _ZN19CLwtTextQueryBufferD1Ev=0x0822c41c _ZN14CLwtSDSRowDataC1ER17CLwtSDSFileHeaderR20ILwtSDSDataCollector=0x08f22cb8 _ZN14CLwtSDSRowDataD1Ev=0x08f22db0 strlen=0x0804cc08 strstr=0x0804ae2c */
+/* asmtree-syms: _ZN13CLwtSDSFileIOC1Ev=0x08f238a4 _ZN13CLwtSDSFileIOD1Ev=0x08f23978 _ZN17CLwtSDSFileHeaderC1Ev=0x08f22e18 _ZN17CLwtSDSFileHeaderD1Ev=0x08f22e8c _ZN27CLwtSDSDataCollectorStrListC1EiPKcP22CISLitDatabaseIteratorii=0x08f2187c _ZN27CLwtSDSDataCollectorStrListD1Ev=0x08f21908 _ZN29CLwtSDSDataCollectorStrListMLC1EiPKcP22CISLitDatabaseIteratorii=0x08f2168c _ZN29CLwtSDSDataCollectorStrListMLD1Ev=0x08f16798 _ZN11CLwtColumnsC1Ev=0x08ccdc4c _ZN14CLwtTextResultC1Ev=0x08301d88 _ZN13CLwtTextQueryC1EPKciPv=0x08cce034 _ZN19CLwtTextQueryBufferD1Ev=0x0822c41c _ZN14CLwtSDSRowDataC1ER17CLwtSDSFileHeaderR20ILwtSDSDataCollector=0x08f22cb8 _ZN14CLwtSDSRowDataD1Ev=0x08f22db0 strlen=0x0804cc08 strstr=0x0804ae2c */
 #pragma interface
 
 #include "CLwtLitAccess.h"
@@ -17,6 +17,14 @@ char *strstr(const char *text, const char *part);
 
 extern const char noFileName[] __asm__("s_0991fec4");
 extern const char noIdParameter[] __asm__("s_0991ff04");
+extern const char listVersion[] __asm__("s_0991ff48");
+extern const char listEncoding[] __asm__("s_0991ff4c");
+extern const char languageFormat[] __asm__("s_0991ff54");
+extern const char fileNotOpened[] __asm__("s_0991ff5c");
+extern const char optionsNotParsed[] __asm__("s_0991ffa8");
+extern const char requestMissing[] __asm__("s_0991ffec");
+extern const char resultMissing[] __asm__("s_0992002c");
+int guidanceLanguage() __asm__("FUN_08edb268");
 extern const char languageSeparator[] __asm__("s_0991fec0");
 
 class CLwtSDSTranslateList : public CLwtJobBase {
@@ -104,4 +112,96 @@ int CLwtSDSTranslateList::setFileOptions(const char *columns, const char *parame
         }
     }
     return isValid;
+}
+
+static inline void setNumber(CISLitColumns &columns, int number)
+{
+    columns.m_number = number;
+}
+
+static inline void setText(CISLitColumns &columns, int column, const char *text)
+{
+    copyLitText(columns.m_columns[column].m_text, text, CISLitColumns::TextSize);
+}
+
+int CLwtSDSTranslateList::handleRequest(CNavDataQueue *queue)
+{
+    SLwtSDSTranslateRequest *request = (SLwtSDSTranslateRequest *)getNextRequest(queue);
+    SLwtSDSTranslateResult *result = (SLwtSDSTranslateResult *)getResultMessage(request, sizeof *result, ResultType);
+    if (isSet(request) & isSet(result)) {
+        CLwtSDSFileIO file;
+        CLwtSDSFileHeader header;
+        CLwtSDSDataCollectorStrList items(request->m_amount, request->m_items, m_iterator, ItemSize, m_isLatin1);
+        CLwtSDSDataCollectorStrListML languageItems(request->m_amount, request->m_items, m_iterator, ItemSize, m_isLatin1);
+        header.setLanguage(guidanceLanguage());
+        header.setVersion(listVersion);
+        header.setEncoding(listEncoding);
+        header.setSeparator(OptionSeparator);
+        char name[NameSize];
+        if (setFileOptions(request->m_columns, request->m_parameters, request->m_options, header, name, NameSize, hasLanguages(request->m_items))) {
+            char language[LanguageSize];
+            const char *position = 0;
+            if (getOption(request->m_options, CLwtSDSFileIO::getOptionName(11), OptionSeparator, language, LanguageSize)) {
+                CLwtColumns columns;
+                columns.reset();
+                columns.m_type = 1;
+                setNumber(columns, 0);
+                setText(columns, 1, language);
+                if (getLwtLitAccess()->search(&columns, 1)) {
+                    CLwtTextResult match;
+                    CLwtTextQuery query(languageFormat, CLwtTextQuery::LanguageSchema, getLwtLitAccess()->getSource());
+                    if (getLwtLitAccess()->find(0, 0, 0, 0, &match, 0, &query, 0)) {
+                        position = match.m_text;
+                        while (isDifferent(*position, 0) & isDifferent(*position, '|'))
+                            position++;
+                        if (*position == '|')
+                            position++;
+                        char *end = (char *)position;
+                        CLwtSDSDataCollectorStrList *collector = &languageItems;
+                        if (!hasLanguages(request->m_items))
+                            collector = &items;
+                        for (;;) {
+                            while (isDifferent(*end, 0) & isDifferent(*end, OptionSeparator))
+                                end++;
+                            int isMore = *end == OptionSeparator;
+                            *end = 0;
+                            if (position && *position)
+                                collector->addLanguage(position);
+                            end++;
+                            if (!isMore)
+                                break;
+                            position = end;
+                        }
+                    }
+                }
+            }
+            CLwtSDSDataCollectorStrList *collector = &languageItems;
+            if (!hasLanguages(request->m_items))
+                collector = &items;
+            file.setFileName(name);
+            if (file.openFile()) {
+                file.write((CLwtSDSFilePart &)header);
+                if (collector->moveToFirst()) {
+                    do {
+                        CLwtSDSRowData row(header, *collector);
+                        file.write(row);
+                    } while (collector->moveToNext());
+                }
+                file.closeFile();
+                copyLitText(result->m_name, file.getFileName(), SLwtSDSTranslateResult::NameSize);
+                result->m_amount = 1;
+                releaseResultMessage(request, sizeof *result);
+            } else {
+                lwtTrace(lwtTraceInfo, fileNotOpened, name);
+            }
+        } else {
+            lwtTrace(lwtTraceInfo, optionsNotParsed);
+        }
+    } else {
+        if (!request)
+            lwtTrace(lwtTraceInfo, requestMissing);
+        if (!result)
+            lwtTrace(lwtTraceInfo, resultMissing);
+    }
+    return 0;
 }
