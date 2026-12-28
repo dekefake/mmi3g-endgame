@@ -3581,8 +3581,6 @@ Differences are the number of instructions of the best draft that differ.
 - `08cdb82c` 12: loop over array constructors tested at the bottom. `08cdbf04` 6: zero kept in r8.
 - `08cd1d74` loadTree 16: the first type and tile test stands before the `do` loop. The flags word loaded again for each bit is a getter that
   shifts a copy in place (`unsigned f = flags; f >>= bit; f &= 1; return f;`).
-- `08cd3750` collectTexts 5: stack slots of three temporaries only, firmware location 0, end 8, start 16; ours has start 8 and end 16. Copies,
-  wrappers and nested temporaries didn't change it.
 
 - `08ccb53c` 6: `not; and #1` where ours gives `xor`. `08ccded8` 37: column address before the increment.
 - `08cd2ce8` findCrossing 14:

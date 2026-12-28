@@ -15906,3 +15906,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A zero-extended 32-bit factor and a 64-bit constant swap register pairs in a product**: the 32-bit factor is a `const unsigned &` parameter of an inline
   helper (`multiply(const unsigned &count, const unsigned long long &factor)`). By value, or widened to 64 bits first, gives the other order
   (`CHBDateAndTime::set`). A 64-bit literal is loaded ahead of the count when it is the first parameter (`multiply(3600000000ULL, -zone)`, `splitTime`).
+- **Two temporaries passed by reference have their stack slots swapped**: read which slot goes into which argument register before looking for a reason in the slot allocator.
+  Temporaries get slots in argument order, so the first argument owns the lower slot: the draft had two arguments of the same type the wrong way round
+  (`CISLitSearch::collectTexts`).

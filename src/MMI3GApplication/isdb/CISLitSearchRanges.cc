@@ -8,6 +8,14 @@ extern "C" unsigned strlen(const char *text);
 extern "C" char *strncpy(char *target, const char *source, unsigned size);
 extern const short *_Ctype __asm__("d_09a610f0");
 
+static inline unsigned getBit(const unsigned &flags, int bit)
+{
+    unsigned value = flags;
+    value >>= bit;
+    value &= 1;
+    return value;
+}
+
 static inline int isDigit(int character) { return _Ctype[character] & 32; }
 static inline int isUnset(const CISLitLocation &location) { return location.m_block < 0; }
 static inline int isSet(const CISLitLocation &location) { return location.m_block >= 0; }
@@ -38,6 +46,36 @@ void CISLitSearch::collectRanges()
     }
     m_buffer.sort();
     m_firstIndex = m_lastIndex = m_buffer.getAmount();
+}
+
+int CISLitSearch::collectTexts(const CISLitSearchEntry &entry)
+{
+    if (entry.m_firstValue <= 0 || entry.m_lastValue <= 0)
+        return 0;
+    if (!m_indexBuffer.initialise(entry.m_lastValue))
+        return 0;
+    for (CISLitDatabaseIterator *iterator = getFirstRange(&m_iterator); iterator; iterator = getNextRange(&m_iterator)) {
+        if (iterator->m_recordType != CISLitIterator::RecordLastRange)
+            break;
+        iterator->rewind();
+        while (iterator->parseNext(0, 0)) {
+            CISLitLocation location = iterator->getElementStart();
+            if (m_textIterator.position(&location, 0, 0) != 1 || m_indexBuffer.isFull())
+                break;
+            const char *text = m_textIterator.getDisplayText();
+            if (!text)
+                break;
+            m_indexBuffer.add(iterator->getLocation(), iterator->getElementStart(), text, iterator->getElementIndex(), iterator->getIndexKey());
+        }
+    }
+    CISLitDecodeTree *tree = m_tree;
+    if (!tree && m_flags >> 29 & 1) {
+        bool encoding = m_treeEncoding;
+        bool size = getBit(m_flags, 30);
+        tree = getDefaultLitTree(encoding, 1, size);
+    }
+    m_indexBuffer.sort(tree);
+    return 1;
 }
 
 void CISLitSearch::setNumber(const char *text, CISLitSearchEntry *entry)
