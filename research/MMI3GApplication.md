@@ -3306,17 +3306,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   Cause: the firmware stores `count` before the `extu.b`; ours gives the `extu` priority 2 through its dependence on the barrier of the unconditional jump that
   ends the block, the store 1. The block would have to end without that jump. Draft `out/keep/093ca680.cc`.
 
-## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
-
-- `0824f2d4` (`formatMessage`, the text of a traffic message), 291 lines differ by random search and 315 in the clean form: bodies, frame
-  and rodata agree. Structure that holds: the line case written directly in the `switch` of `appendLocation` with its own `sum` and `head`
-  copies that share the caller's `inner`, case 3 with its own `head` copy, `s_inner[state]` passed directly, two `switch` on the state in one
-  loop, tables defined after the function with `-fno-unit-at-a-time`, an inline `!((done >> state) & 1)`.
-  Left is the allocation in the area helper: the firmware has `result` in `r9`, `first`/`inner` in `r10` and `separator` in `r11`; ours gives
-  `separator` `r9` (priority 0.2463 against 0.2404 for `result`), and `inner` needs one more reference (7 to 8) to pass the step.
-  Ruled out: the `switch` directly in the function, `const` parameters, 165 forms of the location helper.
-  Draft: `out/keep/0824f2d4.c` (315) of the t3/mmi-opus23 worktree, `0824f2d4_climb.c` (291) beside it.
-
 ## Large navigation functions (0x9250000-0x93ab000, second pass)
 
 - `092fe028` `CG3DRenderer::finishRender` (draft `092fe028.cc` with its header patch): same size (4512), 6 lines differ, all

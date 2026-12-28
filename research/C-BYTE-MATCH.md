@@ -16380,3 +16380,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   Try all subsets of `const` parameters: 256 forms take 40 seconds (`zfCrossRead.cc`, 13 to 7).
 - **An object pointer one reference short of its register**: look for a member address that the firmware forms again behind a loop and ours takes from a slot. A second
   computation in the loop, an inline accessor taking `&self->m_way` that later folds into the load, stops gcse from sharing it (`zfCrossRead.cc`, 568 to 32).
+- **The address of one table loaded again at every use, in rotating scratch registers (`r1`, `r2`, `r6`, `r7`), ours keeps it in a saved register**: a local pointer to the table, set at
+  the top of the function (`const char *const *outerTexts = s_outer;`). It lives too long to get a register and reload forms the constant anew each time (`tmcFormatMessage.c`, 315 to 97; the
+  notes had blamed a helper elsewhere).
+- **The two statements of an `if (added)` block decide the slot reload**: `mov.w #764,r1; mov r0,r9; add r14,r1; mov.l @(52,r1),r11` holds the call's result in `r0` during the load, so
+  `separator = inner;` stands ahead of `result += added;`.
+- **Two cases of a `switch` that read alike are two inline helpers with the same parameters**: a parameter that is changed in the helper is a copy, and its test moves to the copy only if
+  copy and test share a block. One caller variable for the argument (`inner`) of two far apart cases adds up its references.
+- **A zero in `r0` for a store at the top of the function, where ours takes `r2`**: a result code set to 0 ahead of it lends its register (`int error = 0; unsigned pending = 0;`), and its other
+  assignments and the final `return error` give it `r0`. The early exits are folded and show nothing.

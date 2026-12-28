@@ -9874,6 +9874,7 @@ split src/MMI3GApplication/navcore/tmc/tmcRouteDelay.cc
 split src/MMI3GApplication/navcore/tmc/tmcTreeDump.cc
 split src/MMI3GApplication/navcore/tmc/tmcScoutJobs.c
 split src/MMI3GApplication/navcore/tmc/tmcLocationText.c
+0824f2d4 src/MMI3GApplication/navcore/tmc/tmcFormatMessage.c .rodata=09427f28
 split src/MMI3GApplication/navcore/tmc/tmcAffectedLocations.c
 split src/MMI3GApplication/navcore/tmc/tmcVisitLocations.c
 split src/MMI3GApplication/navcore/tmc/tmcRouteTotals.c
