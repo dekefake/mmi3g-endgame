@@ -2784,34 +2784,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   r2 and the offset r1, but loses the indexed address. 64-bit, struct and union zeros and setters ruled out too.
 - Skipped: `08c53250`-`08c53e2c` (11 functions before the MOST framework) are browser text-style code.
 
-- `08784ef0` (`CPIPodPlayerPresCtrl` constructor: base `087ad560(this, config)`, `08463170(this + 32)`, four vptrs,
-  `0878a494(this + 56, hub, m_20)`, `08784eb4(this + 0x468)`, zeros at 0x4b0-0x4b8, `08784edc(this + 0x4bc)`,
-  `087b5c9c(this + 0x4f0, mapper)`, then the body stores and `08787940(list, this + 52)`; needs
-  `-fno-optimize-sibling-calls`): flat calls on a raw struct match except the 64-bit zero at 0x468, where the firmware
-  has the zero in r2:r3 and `this + 0x43c` in r1 and ours has r1:r2 and r3. Ruled out: the store at every position of
-  the body, `long long zero` declared before the `-1` store, a `set(long long)` inline (spills `this + 0x468`),
-  `*(long long *)` cast, an `int`/`unsigned` zero and `m_entryID = m_position = 0`. The firmware pair looks like a
-  reload of a constant that had no register, not a local-alloc pseudo.
-  Retry: `long long noEntry = 0; m_entryID = noEntry; m_position = noEntry;` gives the firmware's registers and leaves
-  one instruction, the position stored from `r2` (low word of the zero) where the firmware stores `r10`. With one use
-  `update_equiv_regs` moves the zero's set next to the store (its declaration position changes nothing), the pseudo
-  then lives two instructions, is allocated first and takes `r1:r2`. The firmware's zero has a third reference that
-  keeps it where it was set, overlapping the `-1` in `r1`. Ruled out for that reference: a two-int struct for the id
-  (`{0, 0}`, `SEntryID()`, member-wise), the id stored as `(int)noEntry` and `(int)(noEntry >> 32)` (zero in `r3:r4`),
-  a packed member, the declaration before each earlier call.
-  Retry on a flat draft: a pointer local for the `this + 52` listener set right behind the `08463170` call gives the
-  frame slot and its reload for `08787940`, which leaves only the zero pair. In `.lreg` the base (`this + 0x43c`, 6
-  references over the three stores) has priority 1.2 and the 64-bit zero 2.0 (2 references, 8 bytes, set and stored in
-  adjacent instructions: `update_equiv_regs` moves a once-used constant next to its use, so declaring it earlier
-  changes nothing), so the zero is allocated first and takes `r1`/`r2`. The firmware order needs the zero to have a
-  third reference or to be two word-sized pseudos. `long long noEntry = 0; m_entryID = noEntry; m_position = noEntry;`
-  gives the firmware registers (`r2`/`r3`, base `r1`), one instruction off: `m_position` is then stored from `r2`
-  where the firmware uses the shared zero in `r10`. Ruled out: an inline setter or reset helper taking the id by
-  value, `m_entryID = m_position = 0`, a comma expression, the three stores in every order, an inline `noEntry()`, a
-  two-word struct member assigned from `{ 0, 0 }`, from a default-constructed temporary or from a union, a 32-bit zero
-  (local or inline parameter, `int` or `unsigned`) widened into the member, a two-word struct or union
-  local built from a zero variable ahead of the `-1` store (the struct goes to the frame, the union folds).
-  Later retry: 24 lines. Folded null tests change nothing; not rewritten from the listing.
 - Untried in 0x8770000-0x87cffff after this round:
   and the others of the 103 listed that have no note above.
   Porting a matched sibling (`CPMediaPlayerPresCtrlDefaultImpl.cc`, `CPCDCPlayerPresCtrl_*.cc`,
@@ -2921,16 +2893,6 @@ Parked:
     `number` declared at the top, explicit `result` in the three zero places, store order, swapped arms, `goto done` and
     early `return` forms (all worse).
     Later retry: 14 lines. No new shape found.
-  - `08533efc` (`readPartitionInfo`): only `r8` (the mounted state) and `r9` (the result) are swapped. Ruled out: a local for
-    the state, `switch`, inverted branches, a name reference, cse, gcse and regmove flags.
-    Retry (allocation order is info, state, device; the state needs to come first): Bit-field flags, flags
-    in a local, a 64-bit join helper, `!` and if/else for the writable flag, inverted and early-return branches, a
-    space reference, the state stored as the zero, the name from `info` in the trace. The global rank at -Os is
-    floor_log2(refs) * refs / live length: the state (4 refs over 18 insns, 0.44) loses r8 to info (26 refs over 165,
-    0.63); the state needs 6 refs or a life under 13 insns, and its life already holds the three calls of the else
-    branch.
-    Later retry: 53 lines. Mutations, return types and folded null tests change nothing; not rewritten from the
-    listing.
 - No functions of their own (the first instructions belong to the function before, or static initialisation):
   `08557178 08557690`.
 
@@ -2959,13 +2921,6 @@ Parked:
 ## Round mmi-hmi86d (0x86d0000-0x8700000: software download, diagnosis, DSI; `swdl/`, `dsi/`, `fileio/`)
 
 - Parked:
-  - `086f6f48` (parse address ranges): the original loads the first byte to `r3` through `r2`, ours to `r0` through
-    `r3`; about 130 shapes. `unsigned id = entry[1] | entry[0] << 8;` before the length gives the firmware's copy of the
-    pointer with `add #1` for the second byte (the address of byte 1 is formed before byte 0 is loaded, so flow makes no
-    post-increment) and the size; 29 lines are left. local-alloc gives the bytes 3 and 4 of the length `r1` and `r2`
-    before the pointer, which then takes `r3` and leaves `r0` for the first byte; the firmware places the pointer before
-    them. Extra references to the pointer and read helpers do not change that; no `-fno-gcse`.
-    Later retry: 33 lines. Folded null tests change nothing; not rewritten from the listing.
 - `086ede64` (`yyparse` of the ini parser): the bison 1.3x skeleton (`bison.simple`, pure parser, `alloca` stacks, returns instead of
   exit labels) with a string class as `YYSTYPE`, `YYFLAG` 32768 and `yysetstate`; 47 lines left in two places. The jump to `yysetstate`
   takes its delay slot from the target (ours from the block before), and in the stack growth the firmware leaves `r8` free, so
@@ -3060,15 +3015,6 @@ Parked functions, with the best attempt and what was ruled out:
 ## Navigation and TMC controllers (0x8590000-0x85c0000, `nav/`)
 
 - Parked:
-  - `085cbd70` (`CVoiceNameWriter::write`): only `r1`/`r2` are rotated in the reloads from the first `buildLine` call on. Needs
-    `isWritten = true` at the start and `int result = written; if (!isWritten) result = -1;`. Ruled out: const pointers, a
-    static or `bool` `buildLine`, the declaration order of the voice tag ID, pointer parameters. Retry: at the first
-    `buildLine` call the original has the callee address in `r1` and the reload of `secondReading` for the stack argument in
-    `r2`, ours the other way round, and the same swap at `written++` and the final `info`. In ours the callee address is one
-    pseudo for both calls (3 uses over 104 insns, no register, reloaded per call) and the argument store is reloaded first.
-    Branch weights on all conditions change nothing.
-    Later retry: 12 lines: a folded null test on `voiceNameFile` in the last `trace.info` fixes the end; left is the
-    reload rotation of `r1`/`r2` in the loop and at `fclose`. Ruled out: a second folded test anywhere.
 - Skipped: `085c0540 085d1acc` start inside the previous function; `085cb1d0 085e4e34` are static initialiser glue.
 
 ## Display, key panel, audio and diagnosis device controllers (0x85d0000-0x85fffff)
@@ -3153,13 +3099,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## DMS SQL jobs and base library (`dms/`), 0x8310000-0x833ffff
 
-- `08320968` (`CHBSqlJobOpenDatabase::execute`): one register copy. The guard on the function list loads `m_functions` into `r1`,
-  copies it to `r4` for the loop and reads the count through `r1`. Closest: `if (m_functions) { functions = m_functions;
-  for (int i = 0; i < m_functions->count() && result.isOk(); i++, functions = m_functions) ...`, which merges the two
-  pointers. An empty asm on `functions` keeps the copy but moves it two instructions down. Ruled out: pointer and
-  reference locals, inline accessors and predicates, `&&` guards, one-pass loops, `__builtin_expect`.
-  Later retry: 5 lines, one copy: the firmware tests `m_functions` in `r1` and copies it to `r4`. Ruled out: 200
-  pointer and loop combinations, accessors, 2300 mutations, a folded null test at any expression or statement.
 - `08332a0c` (`readRows` in `CHBSqlConvert.cc`): two reloads. The firmware stores the `offsets` parameter and reads it back before
   `count()`, and loads the zero for `left` before the pointer store. Ruled out: parameter as pointer, `const` or alias,
   every order of the pointer, `left` and the buffer, forms of the capacity, one-pass loops, asm uses.

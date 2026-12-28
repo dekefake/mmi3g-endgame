@@ -191,6 +191,7 @@ split src/MMI3GApplication/dms/CHBSqlJobCloseDatabase.cc
 split src/MMI3GApplication/dms/CHBSqlJobChangeCollationSetting.cc
 split src/MMI3GApplication/dms/CHBSqlJobAttachDetach.cc
 split src/MMI3GApplication/dms/CHBSqlJobOpenDatabase.cc
+split src/MMI3GApplication/dms/CHBSqlJobOpenDatabase_execute.cc
 split src/MMI3GApplication/dms/CHBSqlJobBackup.cc
 split src/MMI3GApplication/dms/CHBSqlJobExportData.cc
 split src/MMI3GApplication/dms/CHBSqlDatabaseRows.cc
@@ -1705,6 +1706,7 @@ split src/MMI3GApplication/mme/CPIPodPlayerPresCtrl_deviceReady.cc
 split src/MMI3GApplication/mme/CPIPodPlayerPresCtrl_playNextFolder.cc
 split src/MMI3GApplication/mme/CPIPodPlayerPresCtrl_playbackMode.cc
 split src/MMI3GApplication/mme/CPIPodPlayerPresCtrl_activeMedia.cc
+split src/MMI3GApplication/mme/CPIPodPlayerPresCtrl_constructor.cc
 split src/MMI3GApplication/mme/CPIPodPlayerPresCtrl_nextFolder.cc
 split src/MMI3GApplication/mme/CPIPodPlayerPresCtrl_offset.cc
 split src/MMI3GApplication/mme/CPIPodPlayerPresCtrl_playState.cc
@@ -2330,6 +2332,7 @@ split src/MMI3GApplication/hdd/CHddMgrInt_requests.cc
 split src/MMI3GApplication/hdd/CHddMgrJob_device.cc
 split src/MMI3GApplication/hdd/CHddMgrJob_debugMode.cc
 split src/MMI3GApplication/hdd/CHddMgrJob_partition.cc
+split src/MMI3GApplication/hdd/readPartitionInfo.cc
 split src/MMI3GApplication/hdd/CHddMgrDriveJob.cc
 split src/MMI3GApplication/hdd/CHddMgrJob_execute.cc
 split src/MMI3GApplication/hdd/CHddMgrConnection.cc
@@ -3488,6 +3491,7 @@ split src/MMI3GApplication/swdl/CSwdlMostTarget_ctor.cc
 split src/MMI3GApplication/swdl/CSwdlMostTarget_dtor.cc
 split src/MMI3GApplication/swdl/CSwdlTimerProcess.cc
 split src/MMI3GApplication/swdl/memoryRanges.cc
+split src/MMI3GApplication/swdl/loadMemoryRanges.cc
 split src/MMI3GApplication/swdl/swdlConstructors.cc
 split src/MMI3GApplication/swdl/swdlContainers.cc
 split src/MMI3GApplication/swdl/swdlLists.cc
@@ -5330,6 +5334,7 @@ split src/MMI3GApplication/bt/CPBluetoothServices.cc
 split src/MMI3GApplication/bt/CPBluetoothFactory_create.cc
 split src/MMI3GApplication/hb/executeCommand.cc
 split src/MMI3GApplication/nav/escapeVoiceName.cc
+split src/MMI3GApplication/nav/CVoiceNameWriter_write.cc
 split src/MMI3GApplication/nav/navElementLists.cc
 split src/MMI3GApplication/dms/CPDMSQueryCatalog_append.cc
 split src/MMI3GApplication/dms/joinTexts.cc
