@@ -2,12 +2,13 @@
 #include <stdio.h>
 #include <string.h>
 #include <pthread.h>
+#include "../io-media/ao_interface.h"
 
 struct wc_iface {
     const char *name;
-    int type;
+    const char *desc;
     void *value;
-    int *range;
+    const void *range;
     unsigned flags;
 };
 
@@ -44,8 +45,16 @@ struct wc_obj {
     int f18;
 };
 
-extern int wav_parser_count __asm__("d_08224cc4");
-extern struct wc_ifaces wav_iface_template __asm__("d_081dc3ac");
+static const struct ao_range_longlong range_duration = {0, 86400000000LL, 1};
+static const struct ao_range_int range_trick_play_time = {0, 1000, 1};
+
+const struct wc_iface wav_iface_template[3] __asm__("d_081dc3ac") = {
+    {"TrickPlayTime", "Amount of time to play in each trick play interval.",
+     (void *)0xa8, &range_trick_play_time, 0x30000001},
+    {"Duration", "Duration", (void *)0x98, &range_duration, 0x10000002},
+};
+
+static int wav_parser_count = 0;
 
 int wav_parser_destroy(struct wc_obj *o);
 
@@ -64,7 +73,7 @@ struct wc_obj *wav_parser_create(void)
             o->type = 2;
             if ((o->priv = calloc(1, 0xb0)) != NULL) {
                 if ((o->priv->ifaces = malloc(0x3c)) != NULL) {
-                    *(struct wc_ifaces *)o->priv->ifaces = wav_iface_template;
+                    *(struct wc_ifaces *)o->priv->ifaces = *(struct wc_ifaces *)wav_iface_template;
                     for (e = o->priv->ifaces; e->name != NULL; e++)
                         e->value = (char *)o->priv + (int)e->value;
                     if ((o->pad = calloc(1, 0x488)) != NULL) {

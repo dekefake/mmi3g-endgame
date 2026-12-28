@@ -94,4 +94,78 @@ struct ao_event_producer {
     int (*unsubscribe)();
 };
 
+struct ao_stream_inspector {
+    int (*rate)();
+};
+
+struct ao_mimetype_inspector {
+    int (*rate)();
+};
+
+struct ao_mime_info {
+    const char *mime;
+    const char *extension;
+    const char *description;
+};
+
+struct ao_input {
+    void *(*iterate)();
+    int (*acquire)();
+    int (*release)();
+    int (*process)();
+    int (*set_format)();
+    int (*attach)();
+    int (*set_allocator)();
+};
+
+struct ao_output {
+    void *(*iterate)();
+    int (*acquire)();
+    int (*release)();
+    int (*next_format)();
+    int (*match_format)();
+    int (*set_format)();
+    int (*next_buffer)();
+    int (*set_allocator)();
+};
+
+struct ao_reader {
+    int (*set_input)();
+    void *(*get_input)();
+};
+
+struct ao_list_reader {
+    int (*set_list)();
+    int (*set_mode)();
+};
+
+struct ao_list_maker {
+    int (*get_list)();
+};
+
+struct ao_seeker {
+    int (*caps)();
+    int (*seek)();
+};
+
+struct ao_set_input_position {
+    int (*set)();
+};
+
+struct ao_time_converter {
+    int (*to_position)();
+    int (*to_time)();
+};
+
+struct ao_flush {
+    int (*flush)();
+};
+
+struct ao_metadata_parser {
+    int (*open)();
+    void (*close)();
+    int (*find)();
+    int (*next)();
+};
+
 #endif

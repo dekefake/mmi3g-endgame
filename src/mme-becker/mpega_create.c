@@ -48,7 +48,7 @@ struct mpega_filter {
     char pad0[0x1c - 0x14];
 };
 
-extern int mpega_count __asm__("d_08227e28");
+static int mpega_count = 0;
 extern const struct mpega_params mpega_params_template __asm__("d_081f68f0");
 
 int mpega_destroy(struct mpega_filter *o);

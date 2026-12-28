@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <pthread.h>
+#include "../io-media/ao_interface.h"
 
 struct wp_pad {
     int type;
@@ -341,3 +342,31 @@ int wav_parser_start(struct wst_pad *p, struct wst_info *in)
         return 0x30;
     return 0;
 }
+
+int wav_parser_create();
+int singleIterateInputChannels();
+int singleAcquireInputChannel();
+int singleReleaseInputChannel();
+int wav_parser_run();
+int wav_pad_set_info();
+int wav_pad_set_7c();
+int wav_pad_set_80();
+
+struct ao_deconstructor wav_deconstructor = {
+    (void *(*)())wav_parser_create,
+    wav_parser_destroy,
+};
+
+struct ao_stream_inspector wav_stream_inspector = {
+    wav_parser_probe,
+};
+
+struct ao_input wav_input = {
+    (void *(*)())singleIterateInputChannels,
+    singleAcquireInputChannel,
+    singleReleaseInputChannel,
+    wav_parser_run,
+    wav_pad_set_info,
+    wav_pad_set_7c,
+    wav_pad_set_80,
+};

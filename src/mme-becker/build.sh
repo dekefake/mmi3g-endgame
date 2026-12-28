@@ -92,6 +92,7 @@ awk '$1=="export" {print $2}' "$link" | sort -u > exports.txt
 while read -r addr src rest; do
     case $addr in ''|'#'*) continue ;; esac
     name=c_$addr
+    case $addr in v_*) name=$addr addr=${addr#v_} ;; esac
     sections=
     flags=
     for f in $rest; do

@@ -5,7 +5,9 @@
 #include <pthread.h>
 #include "stream_reader.h"
 
-extern int stream_reader_count __asm__("d_08224bd4");
+extern const char ao_resource_access_name[];
+
+static int stream_reader_count = 0;
 
 int MmfFreeMraPool(void *pool);
 
@@ -78,11 +80,13 @@ int stream_reader_attach(struct sr_obj *o, struct sr_src *src)
         return 0xfad;
     p->ops->src = src;
     p->ops->seektime = AoGetInterface(src->ctrl, "MediaStreamerSeekTime", 100, 0);
-    p->ops->res = MmfGetStreamerInterface(src->ctrl, "AOResourceAccess", 100, 0);
+    p->ops->res = MmfGetStreamerInterface(src->ctrl, ao_resource_access_name, 100, 0);
     if (src->vt->size(src->cookie) > 0)
         p->ops->pos = src->vt->size(src->cookie);
     return 0;
 }
+
+const char ao_resource_access_name[] = "AOResourceAccess";
 
 struct sr_src *stream_reader_source(struct sr_obj *o)
 {

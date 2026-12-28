@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <string.h>
+#include "../io-media/ao_interface.h"
 
 struct mpega_io {
     void *f0;
@@ -81,3 +82,15 @@ int mpega_probe0(struct mpega_src *s)
 {
     return mpega_probe(s, 0);
 }
+
+void *mpega_create(void);
+int mpega_destroy();
+
+struct ao_deconstructor mpega_deconstructor = {
+    mpega_create,
+    mpega_destroy,
+};
+
+struct ao_stream_inspector mpega_stream_inspector = {
+    mpega_probe0,
+};
