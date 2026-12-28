@@ -24,6 +24,7 @@ public:
     int GetBitValue16(unsigned char &value, int offset, int shift, int bits);
     int GetBitValue32(unsigned char &value, int offset, int shift, int bits);
     int GetBitValue(unsigned char &value, int offset, int size, int shift, int bits);
+    int GetFlag(unsigned char &value, int offset, int size) { return GetBitValue(value, offset, size, 0, 1); }
     int Get_TS_Type(ATT_TYPE &type, int atsn);
     int PrintDiscInfo();
     int GetGroupVTitle(int group);

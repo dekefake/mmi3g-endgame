@@ -462,4 +462,5 @@
 08147360 src/gnencode/md5.c .data=08229cf0 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=MD5Init,Transform
 08160fa0 src/gnencode/tea.c -gcc=2.95 -qnx -O -fno-delayed-branch -redefine-sym=tea_code=FUN_08160fa0 -leaf=tea_swap
 08118280 src/dvdmeta/dvdmetadata.cpp .rodata=081f8b00 .data=0822807c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
+08119540 src/dvdmeta/amg.cpp .rodata=081f8bbc -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
 0811c1e0 src/dvdmeta/tableread.cpp -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new

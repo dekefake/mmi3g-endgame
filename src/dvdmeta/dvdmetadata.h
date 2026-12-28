@@ -74,6 +74,7 @@ struct DVDVAudioInfo {
 
 extern "C" int gDbgLevel;
 
+#define CHECK(call) { int rc = call; if (rc != 0) return rc; }
 #define DBG(args) if (gDbgLevel <= 1) printf args
 
 #endif
