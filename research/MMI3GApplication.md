@@ -2652,16 +2652,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     aliasing, `-fno-gcse`, `-fno-regmove`, `-frename-registers` and the cse flags.
     In sched2 the move and the load have the same priority; ours picks the load for its dependents (7 against 5) and
     its earlier position. Best draft: `out/drafts/CADBView_ctor.cc`.
-  - `0888edb0` (`CSPHNetworkMasterDtcCollector` constructor): the original keeps `this + 252` in `r13` throughout and
-    recomputes `this + 256` and `this + 272` for the attach calls; ours recomputes `this + 252` after the first join
-    (23 lines, first null check nested, the other two not). Ruled out: every nesting of the three asserts, ternary
-    and `||` asserts, value and reference accessors, a listener local, body assignments, gcse and cse flags. Retried with the class in
-    `dtccollector/CSPHNetworkMasterDtcCollector.cc` (attach statics, `registerClient(dtcs, name)`, 0xc0000001
-    attaches): all three checks nested gives the firmware's size (552) with the base recomputed after every join;
-    cse only skips a block whose end label has one use, and the nested assert uses the outer label too. The
-    sequential form (`if (!p) trace.error(..); if (!p) hbAssertFailed(..);`) keeps the base but also keeps
-    `this + 256` and `this + 272` alive for the attach calls (532 bytes, other registers). Inline, `static_cast`
-    and reference spellings of the attach arguments change nothing.
 - Skipped: `088832e4`, `08884d58`, `0888a18c`, `08890630` (static-initialiser glue).
 
 - Not functions of their own, skipped: `088a1638` starts inside the thunk before it;

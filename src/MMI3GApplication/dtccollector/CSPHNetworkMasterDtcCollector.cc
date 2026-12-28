@@ -5,8 +5,10 @@
 #include "CHBTrace.h"
 #include "CDtcEnvironment.h"
 
+extern const CHBTraceInfo traceCSPHNetworkMasterDtcCollectorConstructor __asm__("d_09cff9ac");
 extern const CHBTraceInfo traceCSPHNetworkMasterDtcCollectorOthers __asm__("d_09cff994");
 extern const CHBTraceInfo traceCSPHNetworkMasterDtcCollectorProcessevent __asm__("d_09cff9a0");
+extern const char s_096868d8[];
 extern const char s_096868fc[];
 extern const char s_09686918[];
 extern const char s_09686974[];
@@ -15,6 +17,14 @@ extern const char s_096869f4[];
 extern const char s_09686a1c[];
 extern const char s_09686a34[];
 extern const char s_09686a5c[];
+extern const char s_09686a74[];
+extern const char s_09686a80[];
+extern const char s_09686a90[];
+extern const char s_09686aa4[];
+extern const char s_09686af4[];
+extern const char s_09686b40[];
+
+void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
 struct CHBEvent {
     int m_0[7];
@@ -27,6 +37,8 @@ class CMostServiceBrokerListener;
 
 class CErrorMemoryClient {
 public:
+    static CErrorMemoryClient *attach(const char *name, CErrorMemoryListener *listener) __asm__("FUN_0902a3f0");
+    void registerClient(const CHBList<int> &dtcs, const CHBString &name) __asm__("FUN_0902a8ac");
     void unregisterClient(const CHBString &name) __asm__("FUN_0902a4d0");
     void removeListener(CErrorMemoryListener *listener) __asm__("FUN_0902a420");
     void setError(int dtc, const int &active, const CDtcEnvironment &environment) __asm__("FUN_0902a538");
@@ -34,6 +46,8 @@ public:
 
 class CMostControlClient {
 public:
+    static CMostControlClient *attach(const char *name) __asm__("FUN_08088518");
+    void addListener(unsigned id, CMostControlListener *listener) __asm__("FUN_08088618");
     void detach(CMostControlListener *listener) __asm__("FUN_08088640");
     void release() __asm__("FUN_080885b8");
     const int &communicationState() const { return m_communicationState; }
@@ -58,6 +72,8 @@ public:
 
 class CMostServiceBrokerClient {
 public:
+    static CMostServiceBrokerClient *attach(const char *name) __asm__("FUN_08089fc0");
+    void addListener(unsigned id, CMostServiceBrokerListener *listener) __asm__("FUN_0808a094");
     void detach(CMostServiceBrokerListener *listener) __asm__("FUN_0808a0bc");
     void release() __asm__("FUN_0808a034");
     const CRegistryChange &registryChange() const { return m_registryChange; }
@@ -162,6 +178,10 @@ public:
     virtual void n11();
 
 private:
+    static CSPHNetworkMasterDtcCollector &collectorOf(CErrorMemoryListener &listener)
+    {
+        return static_cast<CSPHNetworkMasterDtcCollector &>(listener);
+    }
     void reportErrors() __asm__("FUN_0888ea24");
 
     CErrorMemoryClient *m_errorMemory;
@@ -169,6 +189,35 @@ private:
     CMostServiceBrokerClient *m_mostServiceBroker;
     CHBList<unsigned char> m_instanceIds;
 };
+
+CSPHNetworkMasterDtcCollector::CSPHNetworkMasterDtcCollector()
+    : m_errorMemory(CErrorMemoryClient::attach(s_09686a74, this)),
+      m_mostControl(CMostControlClient::attach(s_09686a80)),
+      m_mostServiceBroker(CMostServiceBrokerClient::attach(s_09686a90))
+{
+    CErrorMemoryListener &listener = *this;
+    CHBTrace trace(&traceCSPHNetworkMasterDtcCollectorConstructor);
+    if (!collectorOf(listener).m_errorMemory) {
+        trace.error(s_09686aa4);
+        if (!collectorOf(listener).m_errorMemory)
+            hbAssertFailed(57, s_096868d8);
+    }
+    CHBList<int> dtcs;
+    dtcs.append(75);
+    collectorOf(listener).m_errorMemory->registerClient(dtcs, CHBString(s_096868fc));
+    if (!collectorOf(listener).m_mostControl) {
+        trace.error(s_09686af4);
+        if (!collectorOf(listener).m_mostControl)
+            hbAssertFailed(67, s_096868d8);
+    }
+    collectorOf(listener).m_mostControl->addListener(0xc0000001, this);
+    if (!collectorOf(listener).m_mostServiceBroker) {
+        trace.error(s_09686b40);
+        if (!collectorOf(listener).m_mostServiceBroker)
+            hbAssertFailed(74, s_096868d8);
+    }
+    collectorOf(listener).m_mostServiceBroker->addListener(0xc0000001, this);
+}
 
 CSPHNetworkMasterDtcCollector::~CSPHNetworkMasterDtcCollector()
 {
