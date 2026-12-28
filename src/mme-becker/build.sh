@@ -31,19 +31,13 @@ ltm_sha=1d3efd96ddadcfc0e2c6385fbd08f4dd076c9b96f5eeb194bcef0482961805dc
 ltm=$root/.cache/libtommath-0.30
 
 fetch() {
-    local tgz=$1 sha=$2 dir=$3
-    [ -d "$dir" ] && return
-    "$root/tools/fetch_src.sh" "$tgz" "$sha" "${@:4}"
-    rm -rf "$dir.tmp"
-    mkdir -p "$dir.tmp"
-    tar xzf "$tgz" -C "$dir.tmp" --strip-components=1 2>/dev/null
-    mv "$dir.tmp" "$dir"
+    "$root/tools/fetch_dir.sh" "$3" "$1" "$2" "${@:4}"
 }
 gccsrc=$root/.cache/gcc_2_95_branch
 mkdir -p "$root/.cache"
 if [ "$(readlink "$gccsrc")" != "$GCC_2_95_QNX_SRC" ]; then
-    rm -rf "$gccsrc"
-    ln -s "$GCC_2_95_QNX_SRC" "$gccsrc"
+    ln -s "$GCC_2_95_QNX_SRC" "$gccsrc.$$"
+    mv -T "$gccsrc.$$" "$gccsrc"
 fi
 fetch "$gsm_tgz" "$gsm_sha" "$gsm" "$gsm_url"
 fetch "$zlib_tgz" "$zlib_sha" "$zlib" "$zlib_url" "$zlib_mirror"

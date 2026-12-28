@@ -12,8 +12,8 @@ if [ ! -d "$cache" ]; then
     tmp=$(mktemp -d "$root/.cache/fwasm/tmp.XXXXXX")
     python3 -I "$root/tools/asmtree.py" gen --incbin "$bin" "$bodies" "$tmp/fwgen" > /dev/null
     python3 -I "$root/tools/asmsrc.py" split "$tmp/fwgen" "$bodies" "$root/layout/$name.link" "$tmp/asm" > /dev/null
-    rm -rf "$root/.cache/fwasm/$of"-*
-    mv "$tmp/asm" "$cache" 2>/dev/null || [ -d "$cache" ]
+    find "$root/.cache/fwasm" -maxdepth 1 -name "$of-*" ! -name "$of-$key" -exec rm -rf {} +
+    mv -T "$tmp/asm" "$cache" 2>/dev/null || [ -d "$cache" ]
     rm -rf "$tmp"
 fi
 mkdir -p "$out"

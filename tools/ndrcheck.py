@@ -12,6 +12,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.path.join(sys.path[0], "ninja"))
+from facts import orig
 from objmatch import sections, symbols, disasm, v2o
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,10 +29,7 @@ ADDR = re.compile(r"^(?:FUN|d|s)_([0-9a-f]{8})$")
 def setup(name):
     global NAME, BIN, RODATA
     NAME = name
-    for line in open(os.path.join(ROOT, "src/%s/build.mk" % name)):
-        if line.startswith(name + ".orig :="):
-            tree = re.search(r"^FW_TREE=(\S+)", open(os.path.join(ROOT, "layout/hnav.fw")).read(), re.M).group(1)
-            BIN = os.path.join(ROOT, "firmware", tree + line.split(":=", 1)[1].strip())
+    BIN = os.path.join(ROOT, "firmware", orig(name))
     for line in open(os.path.join(ROOT, "layout/%s.link" % name)):
         p = line.split()
         if p[:2] == ["section", ".rodata"]:

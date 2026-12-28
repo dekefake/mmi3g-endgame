@@ -5983,8 +5983,8 @@ falls into the image into a symbol, constants included. So a changed binary is n
 - A data section with an address on the object line is not copied; it must come out equal to the stock bytes
   there, so the object cannot add or reorder statics. Without the address, read-only data moves with the code.
   `.eh_frame` and LSDAs are dropped: no exception may pass through a moved function.
-- `tools/pack_fw.sh` takes `efs+:<path>=<file>` for a file the stock efs-system does not have, and `FW_EXTRA`
-  in a `build.mk` adds entries to `make fw hnav`.
+- `tools/pack_fw.sh` takes `efs+:<path>=<file>` for a file the stock efs-system does not have, and `files`
+  in a `build.py` adds entries to `make fw hnav`.
 
 - A lifter that compares its compile with the whole firmware section misses every function followed by padding
   words: compare the start only (`got == want[:len(got)]`, `clscheck.py`) and let the full verify catch the rest.
