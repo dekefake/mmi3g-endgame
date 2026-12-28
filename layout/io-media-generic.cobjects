@@ -144,8 +144,7 @@
 08066320 src/io-media/mm_media_buf_ref.c
 080664a0 src/io-media/aoi_vlog.c
 080664e0 src/io-media/aoi_load.c
-08067800 src/io-media-generic/audio_writer_open.c -qnx -O2 -fno-function-cse -fno-delayed-branch
-08067a00 src/io-media-generic/audio_writer_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch
+080666e0 src/io-media-generic/audio_writer.c .rodata=0808aa98 .data=0808fc40 -qnx -O2 -fno-function-cse -fno-delayed-branch
 08068da0 src/io-media-generic/wavfile_writer.c .rodata=0808b518 .data=0808fd54 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806a120 src/io-media-generic/rawfile_writer.c .rodata=0808b848 .data=0808fe24 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806b400 src/mme-becker/fildes_open.c .rodata=0808bba8 -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin

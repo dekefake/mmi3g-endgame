@@ -35,7 +35,7 @@ Working notes for the io-media-generic whole link (`PLAN.md`): QNX's io-media wi
 
 ## Left in asm
 
-QNX's stock graph modules, 249 of 1088 functions and 49.3 of 196.3 KB of code. Neither the High nor mme-becker has a close
+QNX's stock graph modules, 143 of 1088 functions and 28.5 of 196.3 KB of code. Neither the High nor mme-becker has a close
 counterpart, and no published source is known.
 
 | Code | Module | Functions | Bytes |
@@ -43,7 +43,6 @@ counterpart, and no published source is known.
 | `080433e0`-`08048f00` | `cam_trackplayer`, `cdda_trackplayer` | 91 | 16518 |
 | `08050d20` | `trackcopier` | 1 | 256 |
 | `080584c0`-`0805b1a0` | `trackplayer` | 38 | 8618 |
-| `080666e0`-`08068da0` | `audio_writer` | 41 | 9000 |
 | `08070580`-`08071dc0` | `cdda_parser` | 13 | 3828 |
 
 ## Bluetooth module
@@ -59,7 +58,7 @@ counterpart, and no published source is known.
 - Stock behaviour kept as it is: `set_time_notification` ignores the interval, no track change events are sent and a pause on
   the phone is not followed.
 
-## Writers, copier and graph builder
+## Copier
 
 - `src/io-media-generic/trackcopier.c` and `trackcopier_class.c` are one object of the original (`.text` `0804ec60`-`08050ec0`,
   `.rodata` `08086a20`-`08087460`), cut in two around the parked `08050d20` (`trackcopier_get_resource`).

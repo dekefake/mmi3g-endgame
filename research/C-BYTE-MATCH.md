@@ -16657,3 +16657,9 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **A list or loop pointer that loses its register to a colder variable** (GCC 2.95): a second variable for the start, `for (v = first; v < last; v++)`, shortens the live range of `v` and
   raises its priority (devg-fpga `alloc_linear`, 46 to 11).
 - **`align * (width / align) + align` against `width / align * align + align`**: the operand order decides whether the quotient shares the register of the result.
+- **Two spilled or shared-register locals where the original keeps one per branch** (GCC 2.95): declare them in the block that uses them. A block-scoped constant (`uint64_t scale = 50; *out = a * b / scale;`)
+  also moves its load ahead of the other operand's work, which a literal in the expression does not (io-media-generic `units_to_bytes`, 171 to 16).
+- **`&local` read back through its call-saved register in one block and through a stack slot in the others**: an extra unsigned local in the arithmetic (`+= size - offset`, `offset = 0`) folds away and leaves
+  that register use (`rawfile_writer.c`, 194 to 0).
+- **The stack pop after a call with stack arguments sits before the next call instead of after it**: the statement in between was the condition of an `if`, even one with an empty body.
+- **A field's address set up ahead of a test that picks the stored value**: `p->x = c ? a : b;`, not two assignments.
