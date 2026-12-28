@@ -1,6 +1,7 @@
+v_08083878 src/io-media-generic/modules.c .rodata=08083878 -qnx -O1
 080433c0 src/io-media/main.c -qnx -O1 -fno-function-cse -fno-delayed-branch
 08048f00 src/io-media/mediafs/mediafs_2wire.c .rodata=08085b70 .bss=08091210
-0804d740 src/io-media-generic/a2dp_player.c .rodata=080864a4
+0804d6a0 src/io-media-generic/a2dp_player.c .rodata=080864a4
 0804ec60 src/io-media-generic/trackcopier.c .rodata=08086a20
 08050ec0 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=1 -redefine-sym=graph_error=trackcopier_error
 08050f60 src/io-media-generic/trackcopier_mm_error.c
