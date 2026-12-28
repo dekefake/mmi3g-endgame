@@ -3472,16 +3472,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   Down to 17 lines (11 without registers): `extendedArea2(view, low, high)` with the margin as `offset`, then `subtract(origin, offset, low)`. Left: the
   margin's x in `r6` (ours `r7`), its y read again from the stack, `mov r9,r4` ahead of the pool. 20 forms of the margin and 7 bodies ruled out. Draft
   `out/best/093187d8.cc`.
-- `092fe028` `CG3DRenderer::finishRender` (draft `092fe028.cc` with its header patch): same size (4512), 6 lines differ, all
-  FP register numbers in the call of `findHeight` (`FUN_092a6cf4`): firmware keeps x, the view scale and y in fr1, fr2
-  and fr3, the draft in fr4, fr1 and fr2. Local allocation takes the view scale first (shorter life); firmware takes x
-  first. Ruled out: parameter order, casts, locals, inline wrappers with float/int/double/reference parameters, nested
-  `if`s instead of `int isInside`. The patch holds facts for the headers: `m_layers` + `m_4200` are one
-  `CGGlobeFrustum`, `m_tunnels` is a `CG3DBrunnelMgr`, `draw3DCarsor` takes the flag before the two floats.
-  An inline wrapper with the parameters x, y, scale, direction gives all FP registers; then the scale is loaded ahead of the direction (10 lines in the listing), the
-  firmware loads the direction first. The wrapper with the direction ahead of the scale turns that round and loses the registers. Ruled out besides: all 24 orders,
-  900 type mixes, every position of the object and the height among the parameters, a loop note at each statement.
-  Down to 6 lines, registers only; about 10,000 variants of the blocks ruled out. Draft `out/best/092fe028.cc`.
 - `08291f00` `SRoadChange::readCrossing` (draft `out/drafts/08291f00_readCrossing.cc` in the worktree of
   `t3/match-mmi3g-application-batch-b`): blocks, calls, frame size (1128) and spill slots agree, 7012 against 7020 bytes and
   161 changed lines, all in five places. (1) `m_angle` is loaded as a short, stored to `m_offset` and sign-extended into
