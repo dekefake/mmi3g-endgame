@@ -177,24 +177,13 @@ Converted from the firmware into `src/wmadec/part2`, all `-gcc=2.95 -qnx -O2 -fn
 32 bytes, `float` arguments in `fr5`, `fr4`. The constant tables stay in the firmware's data. No key or DRM code was
 found in this range.
 
-Not tried: `prvLpcToSpectrum` (inlines the quarter-wave code of `prvDoLpc4`, so that one comes first).
-
-Parked, closest first (halfwords that differ, what differs, what was ruled out):
+Parked (halfwords that differ, what differs, what was ruled out):
 
 - `auGetPCM` 144: the RTL is right, a register priority is not. `half` (`adjustedSize >> 1`, used for `- half` in the `memcpy` loop) must
   get `r11` and its shift temporary (used for `half - outputRead`) the stack; ours swaps them (priority 146 against 556, `half` needs 6
   references instead of 3). Five nested `do {} while (0)` around `buffer -= half` give every register but leave loop notes that hold
   the scheduler (28 left). `ready = 0; *count = ready;` gives the separate zero. Ruled out: `-gcc=nto2.95`, `-fno-gcse`, a second copy of `half`,
   inline helpers for the buffer address or the copy, `const`, `half` shared with the first channel loop, types of `samples`.
-- `prvLMSPredictorPred_I32_C` 47: registers.
-- `prvDecodeSubFrameChannelResidueMono_Unified_MLLM_Or_PLLM` 72: the start index of the last loop (`seekPoint == 1 ? 1 : 0`) gets an
-  extra `exts.w` from a `short` inline; an `int` one becomes `movt`. The store in that loop is duplicated in both arms.
-- `prvEntropyDecodeChannelXform` 75: in case 0 the first store is `state->groups[i].count = 0` through `@(r0,r2)`, then the group pointer is
-  formed from the same offset; every spelling tried gives the store its own induction variable. The rest is then an r12/r13 swap.
-- `prvDoLpc4` 106, `prvLpcJLoopBottom` 129: float register order.
-- `prvLMSPredictorPred_I16_C` 92 (ours 32 bytes longer), `prvDecodeTileHdr` 313 (38 without register names),
-  `prvDecLMSPredictor_I32_C` 189 (ours 64 bytes longer),
-  `prvDecLMSPredictor_I16_C` 273, `prvFFT4DCT` 389, `auDctIV` 394.
 
 ## Libraries
 
