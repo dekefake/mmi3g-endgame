@@ -1192,9 +1192,11 @@ they wait for a separate agent with a fresh approach.
 - q3.3 C++; ring and pushbuffer files add `-fno-strict-aliasing`. Callee return types change register choice
   (`FUN_0815c860`, `FUN_0815d4e0` matched only with the right `int`/`void` callees). Overlay coefficients are written
   inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store.
-- `FUN_0815d020` (`park/nvma_obj8_create.cc`, object 8 create, 186 of 512, right size): the tail copies the parameters,
-  not the fields, the caps test is a `switch` whose `default` returns. Left are the two layout arms (store order and
-  registers of the rectangle and plane sizes). `mb_size` is `pitch * w` in the original too.
+- `FUN_0815d020` (`park/nvma_obj8_create.cc`, object 8 create, 176 of 512, 209 lines, right size): the tail copies the
+  parameters, not the fields, the caps test is a `switch` whose `default` returns. Left are the two layout arms (store
+  order and registers of the rectangle and plane sizes). In mode 0 the original stores `x1`, `y0`, `y1`, `luma.w`, `x0`,
+  `luma.h`, `luma.pitch`, `mb.w`, `mb.pitch`, `mb.h` and halves `luma.h + 1` with a signed shift. About 40,000 valid
+  statement orders and `int`/`unsigned`/`short` locals tried; forms at 180 or less with worse lines read a field before it is set.
 - Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`, 14, normalized 4: `nv_mmap` is `pure`, which gives the stack
   pointer its own copy. The original computes the mask, difference and sum first and only then copies the high word to r7 and r9; ours copies
   it before the difference. Ruled out in over 1,000 forms: the length from the low word first, a saved low word, struct or union words,
@@ -1585,31 +1587,6 @@ they wait for a separate agent with a fresh approach.
   x = 1; else x = 0;` with the 8x8 types (35, 86) taking the sub-macroblock path; `za == 1`, not `za`. The
   mvd one needs `__builtin_abs` (branchless `shll`/`subc`), `if (base == 40) v = 0; else v = 1;` for the
   `movt`/`xor #1`, and one predFlag variable shared by A and B (separate ones swap r5/r6).
-- Parked **Hard-parked.** Rounds b24, h2, h4, hp12. `park/nv_h264p_residual_block.cc` (`FUN_081d2ee0`, CAVLC residual_block: coeff_token, levels,
-  total_zeros, run_before, 382 of 496): flow and calls match, frame is 156 bytes against 164. The original keeps
-  `p` in r14, spills `total`, `total - 1`, the `ctx` base, the run table offset and a level pointer to their own
-  slots (@144..@160), loads the `shr2`/`and3` addresses before the token call and stores trailing-one levels
-  through the @160 pointer while later levels go to `level[i]`. A function-scope `zeros` and a `last` local
-  move it little; a walking level pointer and the run table as a separate local are untried.
-  hp12 (ld.py 282/162 to 251/117 by three `__builtin_expect`s): a walking `int *lp = level` for the trailing ones
-  (stepped in the `for` header or at the end of the body) gives the same object; loop.c folds it into the `level[i]`
-  giv. `15 > prefix ?` for the clamp is the same code.
-  The run_before clamp is `zeros > 6 ? 6 : zeros - 1` in the original (same instructions and order; the draft has `min(zeros, 7) - 1`), but it
-  scores 254 against 185 because `zeros` then gets r14 and `p` loses it; the original keeps `zeros` at @140. Ruled out with that clamp: an
-  inline run_before helper (pointer, reference or returned run), `last` against `total - 1`, declaration orders. `pure` on `FUN_081dad20` scores 143 but
-  drops the pointer recompute the original has in the `run[i]++` loop.
-  neon4 (378/512 -> 185/528, zero `__builtin_expect`s, exact 164B frame and all 9 stack slots `@0x80..@0xa0`):
-  inline `fr_min(prefix, 15)` matches the entire `level` loop body instruction-for-instruction (100+ halfwords),
-  `if (a > (3 << (sl - 1))) { if (sl < 6) sl++; }` matches the branch + if-converted increment, natural `if ((code & 1) == 0)`
-  and `if (v->len == 0)` replace all `__builtin_expect`s, `fr_c(p)` (`(char *)p + 68`) + 1D `tz`/`tzc`/`run` arrays with
-  local `bits = fr_peek3/9(fr_bs(p))` match `+68`/`+0xdc`/`+108` and hoist `&p->ctx` + `i*4` into `@0x98`/`@0x9c`, and
-  `fr_min(zeros, 7) - 1` + separate counter `j` for the coef zero loop spills `zeros` to `@0x8c` and hits 185/528 (203/528
-  with shared `i`). Remaining gap: original uses `cmp/gt #6, zeros` (`zeros > 6 ? 6 : zeros - 1`) without CSE'ing `#7`,
-  yet still spills both `zeros` and `i*4` and assigns `t1s=r12, i=r13, p=r14` (ours gives `p=r12, t1s=r13, i=r14` or
-  `i=r12, p=r13, t1s=r14`). Ruled out: `bs`/`c` locals, `fr_parser` member fn, `zeros -= run[i]` inside `if (zeros > 0)`,
-  single `__builtin_expect`s, 2D arrays, inline `fr_peek`, `while (!fr_u1)` prefix loop, signed peek, `zeros` in `else`.
-  neon5: ruled out `zeros > 6 ? 6 : zeros - 1` (drops spill of `zeros`, worse), separate `run_left`/`i4` locals,
-  and member-function `fr_parser::residual_block` (all > 185/528).
 - `nv_h264_cabac_cbf_cac.cc` (0x81da840, chroma AC coded_block_flag): the A neighbour is
   `(ga_mb *)(A * 112 + (int)m0)` with `m0 = c->nb.mbs` read first, the B one `&c->nb.mbs[B]`; `A` and `ia` get
   their greg priority from three `"+r" (A), "+r" (ia)` and three `"+r" (ia)` asms, few enough that the first
