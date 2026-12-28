@@ -1,0 +1,31 @@
+--- a/access.c
++++ b/access.c
+@@ -34,7 +34,7 @@
+ 
+ static int __access(const char *path, int amode, int oflag) {
+ 	int							fd;
+-	int							mode, n;
++	int							mode;
+ 	struct _io_stat				s;
+ 	struct stat					r;
+ 	struct _client_info			info;
+@@ -49,7 +49,7 @@
+ 	s.type = _IO_STAT;
+ 	s.combine_len = sizeof s;
+ 	s.zero = 0;
+-	if((fd = _connect(_NTO_SIDE_CHANNEL, path, 0, oflag | O_NONBLOCK | O_LARGEFILE | O_NOCTTY, SH_DENYNO, _IO_CONNECT_COMBINE, 0, 0, 0, 0, sizeof s, &s, sizeof r, &r, 0)) == -1) {
++	if((fd = _connect(_NTO_SIDE_CHANNEL, path, 0, oflag | O_NONBLOCK | O_LARGEFILE, SH_DENYNO, _IO_CONNECT_COMBINE, 0, 0, 0, 0, sizeof s, &s, sizeof r, &r, 0)) == -1) {
+ 		return -1;
+ 	}
+ 
+@@ -70,9 +70,7 @@
+ 	} else if(info.cred.egid == r.st_gid) {
+ 		mode = r.st_mode >> 3;
+ 	} else {
+-		for (n = 0; n < info.cred.ngroups && info.cred.grouplist[n] != r.st_gid; ++n)
+-			;
+-		mode = (n >= info.cred.ngroups) ? r.st_mode : r.st_mode >> 3;
++		mode = r.st_mode;
+ 	}
+ 
+ 	mode &= R_OK | W_OK | X_OK;

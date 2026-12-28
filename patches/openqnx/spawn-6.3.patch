@@ -1,0 +1,79 @@
+--- a/spawn.c
++++ b/spawn.c
+@@ -35,7 +35,6 @@
+ 	char							*src;
+ 	char							*search;
+ 	char							*dst, *data;
+-	unsigned						mmapped_len = 0;
+ 	pid_t							pid;
+ 	int								coid;
+ 
+@@ -76,44 +75,32 @@
+ 		spawn_remote_t *premote;
+ 		unsigned len = (msg.i.nbytes + sizeof(int))&~(sizeof(int) - 1);
+ 
+-		data = alloca(len + SPAWN_REMOTE_MSGBUF_SIZE);
+-		if(data == NULL) {
+-			mmapped_len = len + SPAWN_REMOTE_MSGBUF_SIZE;
+-			data = mmap(NULL, mmapped_len, PROT_READ|PROT_WRITE, 
+-						MAP_ANON|MAP_PRIVATE, NOFD, 0);
+-			if(data == MAP_FAILED) {
+-				errno = ENOMEM;
+-				return -1;
+-			}
++		dst = data = malloc(len + SPAWN_REMOTE_MSGBUF_SIZE);
++		if(dst == NULL) {
++			errno = ENOMEM;
++			return -1;
+ 		}
+-		dst = data;
+ 		premote = (spawn_remote_t *)(data + len);
+ 		SETIOV(iov + 0, &msg.i, sizeof msg.i);
+ 		SETIOV(iov + 1, fd_map, fd_count * sizeof fd_map[0]);
+ 		SETIOV(iov + 2, &msg.i, sizeof msg.i);
+ 		SETIOV(iov + 3, premote, SPAWN_REMOTE_MSGBUF_SIZE);
+ 		if(MsgSendvnc(coid, iov + 0, 2, iov + 2, 2) == -1) {
+-			pid = -1;
+-			goto fail1;
++			free(data);
++			return -1;
+ 		}
+ 		if((coid = ConnectAttach(premote->nd, premote->pid, premote->chid, _NTO_SIDE_CHANNEL, 0)) == -1) {
+-			pid = -1;
+-			goto fail1;
++			free(data);
++			return -1;
+ 		}
+ 		SETIOV(iov + 5, (char*)premote + sizeof(*premote), premote->size);
+ 		msg.i.subtype = _PROC_SPAWN_START;
+ 	} else {
+-		data = alloca(msg.i.nbytes);
+-		if(data == NULL) {
+-			mmapped_len = msg.i.nbytes;
+-			data = mmap(NULL, mmapped_len, PROT_READ|PROT_WRITE, 
+-						MAP_ANON|MAP_PRIVATE, NOFD, 0);
+-			if(data == MAP_FAILED) {
+-				errno = ENOMEM;
+-				return -1;
+-			}
++		dst = data = malloc(msg.i.nbytes);
++		if(dst == NULL) {
++			errno = ENOMEM;
++			return -1;
+ 		}
+-		dst = data;
+ 		SETIOV(iov + 5, data, 0);
+ 	}
+ 
+@@ -145,10 +132,7 @@
+ 		ConnectDetach(coid);
+ 	}
+ 
+-fail1:
+-	if(mmapped_len != 0) {
+-		munmap(data, mmapped_len);
+-	}
++	free(data);
+ 	return pid;
+ 
+ }

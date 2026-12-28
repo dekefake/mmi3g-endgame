@@ -1,0 +1,33 @@
+--- a/slog.c
++++ b/slog.c
+@@ -53,7 +53,8 @@
+ // back to opening the device ourselves on a failure.
+ //
+ 
+-extern	pthread_mutex_t	__slog_mux;
++int _slogfd = SYSMGR_COID;
++static pthread_mutex_t	__slog_mux;
+ 
+ //
+ // This function sends the message. It assumes that iov[0] is free
+@@ -68,7 +69,7 @@
+ 		sys_log_t	log;
+ 	} 						msg;
+ 	ssize_t					len;
+-	int						tried_proc, ret;
++	int						tried_proc;
+ 
+ 	msg.wr.i.combine_len = sizeof msg.wr.i;
+ 	msg.wr.i.xtype = _IO_XTYPE_NONE;
+@@ -77,10 +78,7 @@
+ 	SETIOV(iov + 0, &msg.wr.i, sizeof msg.wr.i);
+ 
+ 	tried_proc = 0;
+-	if((ret = pthread_mutex_lock(&__slog_mux)) != EOK) {
+-		errno = ret;
+-		return -1;
+-	}
++	pthread_mutex_lock(&__slog_mux);
+ 	for( ;; ) { 
+ 		msg.wr.i.type = (_slogfd == SYSMGR_COID) ? _SYS_LOG : _IO_WRITE;
+ 		len = MsgSendv(_slogfd, iov, nparts + 1, 0, 0);

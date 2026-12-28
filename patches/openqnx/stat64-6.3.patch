@@ -1,0 +1,11 @@
+--- a/stat64.c
++++ b/stat64.c
+@@ -32,7 +32,7 @@
+ 	s.combine_len = sizeof s;
+ 	s.zero = 0;
+ 
+-	if(_connect_combine(path, mode, O_NONBLOCK | O_LARGEFILE | O_NOCTTY, SH_DENYNO, 0, 0, sizeof s, &s, sizeof *statp, statp) == -1) {
++	if(_connect_combine(path, mode, O_NONBLOCK | O_LARGEFILE, SH_DENYNO, 0, 0, sizeof s, &s, sizeof *statp, statp) == -1) {
+ 		return -1;
+ 	}
+ 	return 0;
