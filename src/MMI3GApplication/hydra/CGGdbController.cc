@@ -39,6 +39,7 @@ extern const char textLevelNotNull[] __asm__("s_0980eca8");
 extern const char textNoLevel[] __asm__("s_0980ecb8");
 extern const char textStyle[] __asm__("s_0980ed3c");
 
+template <> CHBList<unsigned long long>::~CHBList();
 template <> void CHBList<CGLayerInfo>::resize(int n, const CGLayerInfo &fill);
 template <> CGLayerInfo &CHBList<CGLayerInfo>::operator[](int i);
 
@@ -367,6 +368,11 @@ void CGGdbController::getStylesFromProperty(const CGGdbDatabaseReference &databa
             GN_TRACE(&traceStyles, GnInfo, (textStyle, property, styles[styles.count() - 1].c_str()));
         }
     }
+}
+
+void CGGdbController::requestGetMultipleContainers(int, int, unsigned, CHBList<unsigned long long>)
+{
+    CGnTraceNull trace;
 }
 
 void CGGdbController::requestFreeContainer(const SGSingleContainer &container)

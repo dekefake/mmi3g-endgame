@@ -15,6 +15,8 @@ public:
     CAtlasSoarTerrainAccessor(const SAtlasSoarTerrainContainer &container, unsigned long long baseIndex,
                               unsigned indexAmount, unsigned long long handle);
     virtual ~CAtlasSoarTerrainAccessor();
+    virtual EAccessorType getType() const __asm__("FUN_09247000");
+    virtual const CAtlasSoarTerrainAccessor *getAtlasSoarTerrainAccessor() const __asm__("FUN_09247184");
     static bool create(const SAtlasSoarTerrainContainer &container, unsigned long long baseIndex, unsigned indexAmount,
                        unsigned long long handle, CAtlasSoarTerrainAccessor *&accessor) __asm__("FUN_0924704c");
 

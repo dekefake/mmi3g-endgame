@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec memcpy=0x08049910 _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN18CGdbRouteTileEntryC1Ev=0x08cb70d0 _ZN17CGdbRouteTileListC1EP22CHeapObjectBasePointer=0x08cb70ec _ZN17CGdbRouteTileListD1Ev=0x08cb7138 _ZN17CGdbRouteTileListD0Ev=0x08cb7180 _ZTV17CGdbRouteTileList=0x09820d48 */
+/* asmtree-syms: sprintf=0x0804bf58 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec memcpy=0x08049910 _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN18CGdbRouteTileEntryC1Ev=0x08cb70d0 _ZN17CGdbRouteTileListC1EP22CHeapObjectBasePointer=0x08cb70ec _ZN17CGdbRouteTileListD1Ev=0x08cb7138 _ZN17CGdbRouteTileListD0Ev=0x08cb7180 _ZTV17CGdbRouteTileList=0x09820d48 */
 #include "CGdbRouteTileList.h"
 #include "CGnTrace.h"
 
@@ -103,4 +103,38 @@ int CGdbRouteTileList::removeTiles(int keepFree, int maximumAmount, unsigned *ti
         m_tiles[index].m_tile.reset();
     }
     return amount;
+}
+
+extern "C" int sprintf(char *text, const char *format, ...);
+extern const char s_routeTileList[] __asm__("s_09820e88");
+
+int CGdbRouteTileList::isFree()
+{
+    int isUnreferenced = 0;
+    if (m_references == 0 && m_time != -1)
+        isUnreferenced = 1;
+    int isFree = isUnreferenced;
+    if (isFree) {
+        while (m_usedAmount < MaximumTileAmount && !m_tiles[m_usedAmount].m_tile.getObject())
+            m_usedAmount++;
+        if (m_usedAmount < MaximumTileAmount)
+            isFree = 0;
+    }
+    return isFree;
+}
+
+int CGdbRouteTileList::getTimestamp()
+{
+    return CHeapObject::getTimestamp();
+}
+
+void CGdbRouteTileList::getDescription(char *description)
+{
+    int amount = 0;
+    for (int tile = 0; tile < MaximumTileAmount; tile++) {
+        if (m_tiles[tile].m_tile.m_object)
+            amount++;
+    }
+    if (description)
+        sprintf(description, s_routeTileList, amount);
 }

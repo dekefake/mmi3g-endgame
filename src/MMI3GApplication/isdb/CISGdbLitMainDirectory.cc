@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cc48cc _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZN25CISGdbLitDirectoryPointerC1Ev=0x08cc4e6c _ZN25CISGdbLitDirectoryPointerC1ER22CHeapObjectBasePointer=0x08cc7184 _ZN25CISGdbLitDirectoryPointerC1ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cc7190 _ZN29CISGdbLitMainDirectoryPointerC1ERKS_=0x08cc4e1c _ZN22CISGdbLitMainDirectoryD1Ev=0x08cc5684 _ZN22CISGdbLitMainDirectoryD0Ev=0x08cc5708 _ZTV22CISGdbLitMainDirectory=0x09827238 _ZThn28_N22CISGdbLitMainDirectory9lockBlockEiPPKcPiPP17CISLitCursorTable=0x08cc5f88 _ZThn28_N22CISGdbLitMainDirectory11unlockBlockEi=0x08cc6098 _ZThn32_N22CISGdbLitMainDirectory4loadEP22CHeapObjectBasePointerPv=0x08cc5c64 _ZN11CDataBufferC1Ei=0x0924b5dc _ZN11CDataBufferD1Ev=0x0924b5ec _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN15CISGdbLitTablesC1Ev=0x08cc4e28 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN22CISGdbLitMainDirectoryC1EisiijP10CGdbLoaderP13CHeapJobQueue=0x08cc4e78 */
+/* asmtree-syms: _ZThn32_N22CISGdbLitMainDirectory13getManagementEv=0x08cc4e38 _ZThn28_N22CISGdbLitMainDirectory11isCancelledEv=0x08cc4e48 _ZThn28_N22CISGdbLitMainDirectory7getInfoEv=0x08cc4e58 _ZThn28_N22CISGdbLitMainDirectory18enableBlockLockingEi=0x08cc618c _ZThn28_N22CISGdbLitMainDirectory15getLockedBlocksEiPi=0x08cc61b0 sprintf=0x0804bf58 _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cc48cc _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZN25CISGdbLitDirectoryPointerC1Ev=0x08cc4e6c _ZN25CISGdbLitDirectoryPointerC1ER22CHeapObjectBasePointer=0x08cc7184 _ZN25CISGdbLitDirectoryPointerC1ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cc7190 _ZN29CISGdbLitMainDirectoryPointerC1ERKS_=0x08cc4e1c _ZN22CISGdbLitMainDirectoryD1Ev=0x08cc5684 _ZN22CISGdbLitMainDirectoryD0Ev=0x08cc5708 _ZTV22CISGdbLitMainDirectory=0x09827238 _ZThn28_N22CISGdbLitMainDirectory9lockBlockEiPPKcPiPP17CISLitCursorTable=0x08cc5f88 _ZThn28_N22CISGdbLitMainDirectory11unlockBlockEi=0x08cc6098 _ZThn32_N22CISGdbLitMainDirectory4loadEP22CHeapObjectBasePointerPv=0x08cc5c64 _ZN11CDataBufferC1Ei=0x0924b5dc _ZN11CDataBufferD1Ev=0x0924b5ec _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN15CISGdbLitTablesC1Ev=0x08cc4e28 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN22CISGdbLitMainDirectoryC1EisiijP10CGdbLoaderP13CHeapJobQueue=0x08cc4e78 */
 #include "CISGdbLitMainDirectory.h"
 #include "CGnTrace.h"
 
@@ -263,4 +263,54 @@ CISGdbLitMainDirectory::CISGdbLitMainDirectory(int blockAmount, short entrySize,
     int directoryAmount = getNumberOfDirectories();
     for (int directory = 1; directory < directoryAmount; directory++)
         new (&m_directories[directory]) CHeapObjectBasePointer;
+}
+
+extern "C" int sprintf(char *text, const char *format, ...);
+extern const char s_litMainDirectory[] __asm__("s_09827558");
+
+int CISGdbLitBlockUser::getPriority()
+{
+    return 0;
+}
+
+CHeapManagement *CISGdbLitMainDirectory::getManagement()
+{
+    return (CHeapManagement *)m_jobQueue;
+}
+
+int CISGdbLitMainDirectory::isCancelled()
+{
+    return 0;
+}
+
+CISGdbLitTables *CISGdbLitMainDirectory::getInfo()
+{
+    return &m_tables;
+}
+
+void CISGdbLitMainDirectory::getDescription(char *description)
+{
+    int loaded = 0;
+    for (int directory = 0; directory < getNumberOfDirectories(); directory++) {
+        if (m_directories[directory].m_object)
+            loaded++;
+    }
+    if (description)
+        sprintf(description, s_litMainDirectory, m_numberOfLitBlocks, loaded);
+}
+
+void CISGdbLitMainDirectory::enableBlockLocking(int isEnabled)
+{
+    if (isEnabled)
+        m_lockedBlockAmount = 0;
+    else
+        m_lockedBlockAmount = -1;
+}
+
+int CISGdbLitMainDirectory::getLockedBlocks(int maximumAmount, int *blocks)
+{
+    int block = 0;
+    for (; block < maximumAmount && block < m_lockedBlockAmount; block++)
+        blocks[block] = m_lockedBlocks[block];
+    return block;
 }

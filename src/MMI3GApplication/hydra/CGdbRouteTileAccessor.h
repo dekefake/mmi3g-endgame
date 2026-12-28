@@ -6,8 +6,6 @@
 #include "CGdbTileElements.h"
 #include "CTileAccessor.h"
 
-struct SGdbMapPoint;
-
 struct SGdbRouteVector {
     int m_0;
     int m_x;
@@ -66,10 +64,19 @@ public:
     int m_linesOffset;
 };
 
-class CGdbRouteTileAccessor : public CTileAccessor {
+class CGdbRouteTileAccessor : public CRouteTileAccessor {
 public:
     CGdbRouteTileAccessor(const void *tile, const CGdbTileElements *elements, const CGdbRouteTileElements *routeTile,
                           const SGdbRouteContent *route);
+    virtual int isOutdated() const __asm__("FUN_0924d774");
+    virtual unsigned getNumberOfElements() const __asm__("FUN_0924d77a");
+    virtual unsigned getNumberOfElementsOfForm(int form) const __asm__("FUN_0924d782");
+    virtual unsigned getFirstIndexOfForm(int form) const __asm__("FUN_0924d796");
+    virtual int getLastIndexOfForm(int form) const __asm__("FUN_0924d79a");
+    virtual unsigned getFirstDrawnIndexOfForm(int form) const __asm__("FUN_0924d7b0");
+    virtual int getLastDrawnIndexOfForm(int form) const __asm__("FUN_0924d7b4");
+    virtual void getOrigin(STileOrigin &origin, char &shift) const __asm__("FUN_0924e6d4");
+    virtual void getVectorRange(int &first, int &last) const __asm__("FUN_0924f01c");
     int readForm(unsigned elementIndex) const __asm__("FUN_0924d7cc");
     void readBasicAttributes(unsigned elementIndex, STileBasicAttributes &attributes) const __asm__("FUN_0924d844");
     void readBoundings(unsigned elementIndex, STileRect &rect) const __asm__("FUN_0924da54");
@@ -79,7 +86,6 @@ public:
     int findPosition(unsigned vectorIndex, STilePoint &position, unsigned short &line, unsigned short &first,
                      unsigned short &last, SGdbMapPoint *mapPosition) const __asm__("FUN_0924e6ec");
 
-    int m_4;
     const void *m_tile;
     const CGdbTileElements *m_elements;
     const CGdbRouteTileElements *m_routeTile;

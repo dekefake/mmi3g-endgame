@@ -223,3 +223,18 @@ int CISGdbLitDirectory::load(CHeapObjectBasePointer *pointer, void *blockIndex)
     CGnTraceNull nullTrace;
     return loaded;
 }
+
+int CISGdbLitDirectory::isFree()
+{
+    int isUnreferenced = 0;
+    if (m_references == 0 && m_time != -1)
+        isUnreferenced = 1;
+    int isFree = isUnreferenced;
+    if (isFree && m_loadedBlocks >= 0) {
+        while (m_loadedBlocks < m_numberOfLitBlocks && !m_litBlocks[m_loadedBlocks].m_block.getObject() && !m_litBlocks[m_loadedBlocks].m_block.isLoading())
+            m_loadedBlocks++;
+        if (m_loadedBlocks < m_numberOfLitBlocks)
+            isFree = 0;
+    }
+    return isFree;
+}

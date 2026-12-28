@@ -77,3 +77,13 @@ void CHeapLoadableMemory::getDescription(char *description)
     if (description)
         strcpy(description, s_heapLoadableMemory);
 }
+
+unsigned CHeapLoadableMemory::getMemorySize() const
+{
+    return m_size - sizeof(CHeapLoadableMemory);
+}
+
+void *CHeapLoadableMemory::getMemory()
+{
+    return this + 1;
+}

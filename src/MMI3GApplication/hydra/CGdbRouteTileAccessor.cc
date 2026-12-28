@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN13CTileAccessorC2Ev=0x093c2ef8 _ZTV21CGdbRouteTileAccessor=0x099f3cd8 _ZN21CGdbRouteTileAccessorC1EPKvPK16CGdbTileElementsPK21CGdbRouteTileElementsPK16SGdbRouteContent=0x0924d734 abs=0x0804cdac */
+/* asmtree-syms: _ZN18CRouteTileAccessorC2Ev=0x093c2ef8 _ZTV21CGdbRouteTileAccessor=0x099f3cd8 _ZN21CGdbRouteTileAccessorC1EPKvPK16CGdbTileElementsPK21CGdbRouteTileElementsPK16SGdbRouteContent=0x0924d734 abs=0x0804cdac */
 #include "CGdbRouteTileAccessor.h"
 
 int absolute(int value) __asm__("abs");
@@ -186,4 +186,55 @@ int CGdbRouteTileElements::hasGap(unsigned index) const
         return 0;
     }
     return 0;
+}
+
+int CGdbRouteTileAccessor::isOutdated() const
+{
+    return m_routeTile->m_isOutdated;
+}
+
+unsigned CGdbRouteTileAccessor::getNumberOfElements() const
+{
+    return m_numberOfElements;
+}
+
+unsigned CGdbRouteTileAccessor::getNumberOfElementsOfForm(int form) const
+{
+    return form == 2 ? m_numberOfElements : 0;
+}
+
+unsigned CGdbRouteTileAccessor::getFirstIndexOfForm(int) const
+{
+    return 0;
+}
+
+int CGdbRouteTileAccessor::getLastIndexOfForm(int form) const
+{
+    return form == 2 ? m_numberOfElements - 1 : -1;
+}
+
+unsigned CGdbRouteTileAccessor::getFirstDrawnIndexOfForm(int) const
+{
+    return 0;
+}
+
+int CGdbRouteTileAccessor::getLastDrawnIndexOfForm(int form) const
+{
+    return form == 2 ? m_numberOfElements - 1 : -1;
+}
+
+void CGdbRouteTileAccessor::getOrigin(STileOrigin &origin, char &shift) const
+{
+    origin.m_x = 0;
+    origin.m_y = 0;
+    origin.m_height = 0;
+    origin.m_12 = 0;
+    origin.m_14 = 0;
+    shift = 0;
+}
+
+void CGdbRouteTileAccessor::getVectorRange(int &first, int &last) const
+{
+    first = m_routeTile->getFirstVector();
+    last = m_routeTile->getEndVector();
 }

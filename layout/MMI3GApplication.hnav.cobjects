@@ -5226,6 +5226,8 @@ split src/MMI3GApplication/hydra/CGLitController.cc
 split src/MMI3GApplication/hydra/CGLoaderRequests.cc
 split src/MMI3GApplication/hydra/CGLoader_canAddResource.cc
 split src/MMI3GApplication/hydra/CTileAccessor.cc
+split src/MMI3GApplication/hydra/CAtlasAccessorBase.cc
+split src/MMI3GApplication/hydra/accessorDefaults.cc
 split src/MMI3GApplication/hydra/CGdbTileAccessor_attributes.cc
 split src/MMI3GApplication/hydra/CGdbTileAccessor_displayName.cc
 split src/MMI3GApplication/hydra/CGdbTileElements_clear.cc
@@ -6094,6 +6096,7 @@ split src/MMI3GApplication/isdb/CGdbRefFinder_findByCoord.cc
 split src/MMI3GApplication/isdb/CISLitCodeTable.cc
 split src/MMI3GApplication/isdb/CGdbCursor_dtor.cc
 split src/MMI3GApplication/isdb/CGdbContentPointIterator_reset.cc
+split src/MMI3GApplication/isdb/CGdbContentPointIterator_read.cc
 split src/MMI3GApplication/isdb/CGdbContentPointIterator_open.cc
 split src/MMI3GApplication/isdb/CLitCharacterStatistics.cc
 split src/MMI3GApplication/isdb/CGdbTileGeometry_precise.cc

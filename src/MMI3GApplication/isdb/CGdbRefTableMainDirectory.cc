@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cc48cc _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZThn28_N25CGdbRefTableMainDirectory4loadEP22CHeapObjectBasePointerPv=0x08cb4fc8 _ZN11CDataBufferC1Ei=0x0924b5dc _ZN11CDataBufferD1Ev=0x0924b5ec _ZN28CGdbRefTableDirectoryPointerC1Ev=0x08cb4c2c _ZN28CGdbRefTableDirectoryPointerC1ER22CHeapObjectBasePointer=0x08cb4c34 _ZN28CGdbRefTableDirectoryPointerC1ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cb4c40 _ZN25CGdbRefTableMainDirectoryC1EiiiP4CGdb=0x08cb4c50 _ZN25CGdbRefTableMainDirectoryD1Ev=0x08cb4cc0 _ZN25CGdbRefTableMainDirectoryD0Ev=0x08cb4d2c _ZTV25CGdbRefTableMainDirectory=0x09820344 */
+/* asmtree-syms: sprintf=0x0804bf58 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cc48cc _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZThn28_N25CGdbRefTableMainDirectory4loadEP22CHeapObjectBasePointerPv=0x08cb4fc8 _ZN11CDataBufferC1Ei=0x0924b5dc _ZN11CDataBufferD1Ev=0x0924b5ec _ZN28CGdbRefTableDirectoryPointerC1Ev=0x08cb4c2c _ZN28CGdbRefTableDirectoryPointerC1ER22CHeapObjectBasePointer=0x08cb4c34 _ZN28CGdbRefTableDirectoryPointerC1ER22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuei=0x08cb4c40 _ZN25CGdbRefTableMainDirectoryC1EiiiP4CGdb=0x08cb4c50 _ZN25CGdbRefTableMainDirectoryD1Ev=0x08cb4cc0 _ZN25CGdbRefTableMainDirectoryD0Ev=0x08cb4d2c _ZTV25CGdbRefTableMainDirectory=0x09820344 */
 #include "CGdbRefTableMainDirectory.h"
 #include "CGdb.h"
 #include "CGnTrace.h"
@@ -129,4 +129,18 @@ void CGdbRefTableMainDirectory::freeAll()
             directory->freeAll();
         m_directories[index].reset();
     }
+}
+
+extern "C" int sprintf(char *text, const char *format, ...);
+extern const char s_refTableMainDirectory[] __asm__("s_098205bc");
+
+void CGdbRefTableMainDirectory::getDescription(char *description)
+{
+    int loaded = 0;
+    for (int directory = 0; directory < UsedDirectoryAmount; directory++) {
+        if (m_directories[directory].m_object)
+            loaded++;
+    }
+    if (description)
+        sprintf(description, s_refTableMainDirectory, m_numberOfRefTables, loaded);
 }

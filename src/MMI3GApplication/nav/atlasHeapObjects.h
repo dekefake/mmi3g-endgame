@@ -16,6 +16,7 @@ public:
     CAtlasSurfaceTile(CGHeapHandle *handle);
     static int create(SAtlasSurfaceData *data, unsigned long long key, int limit, int owner, CGHeapHandle *handle, CAtlasSurfaceTile *&tile) __asm__("FUN_08ca7a80");
     virtual ~CAtlasSurfaceTile();
+    virtual void getDescription(char *description) __asm__("FUN_08ca7a40");
 };
 
 class CAtlasModuleSlot {
@@ -300,6 +301,7 @@ public:
     SGdbBagNaming *namings() { return m_texts.m_namingOffset ? reinterpret_cast<SGdbBagNaming *>(reinterpret_cast<char *>(this) + m_texts.m_namingOffset) : 0; }
     unsigned getNumberOfElements() const { return m_count; }
     unsigned getNumberOfNamings() const { return m_namingCount; }
+    int getId() const { return m_id; }
     int hasIndex() const { return m_texts.m_indexOffset != 0; }
     char *text() { return m_texts.m_textOffset ? reinterpret_cast<char *>(this) + m_texts.m_textOffset : 0; }
     char **index() { return m_texts.m_indexOffset ? reinterpret_cast<char **>(reinterpret_cast<char *>(this) + m_texts.m_indexOffset) : 0; }
@@ -348,6 +350,8 @@ public:
     CGdbTileElementBag(const CGHeapReference &tile, unsigned short count, int hasSections, unsigned short sectionCount);
     int readElements(const CGHeapReference &reference) __asm__("FUN_08cab654");
     virtual ~CGdbTileElementBag();
+    virtual void object5(CGHeapObject *target) __asm__("FUN_08caaf68");
+    virtual void getDescription(char *description) __asm__("FUN_08caaf44");
     int state() const __asm__("FUN_08caab24");
     void addUserLock() __asm__("FUN_08caaf74");
     void expandStrings(const CGHeapReference &reference) __asm__("FUN_08cab1b4");

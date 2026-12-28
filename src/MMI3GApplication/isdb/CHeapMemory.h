@@ -12,8 +12,8 @@ public:
     CHeapMemory(unsigned char type);
     virtual ~CHeapMemory();
     virtual void getDescription(char *description) __asm__("FUN_09253624");
-    virtual const void *getMemory() const;
-    virtual void *getMemory();
+    virtual unsigned getMemorySize() const __asm__("FUN_09253618");
+    virtual void *getMemory() __asm__("FUN_0925361e");
     static int create(unsigned size, CHeapManagement &heap, CHeapObjectPointer &heapMemory) __asm__("FUN_09253578");
 };
 
@@ -22,8 +22,8 @@ public:
     CHeapLoadableMemory(CGdbLoader *loader, CHeapManagement *heap);
     virtual ~CHeapLoadableMemory();
     virtual void getDescription(char *description) __asm__("FUN_09253938");
-    virtual const void *getMemory() const;
-    virtual void *getMemory();
+    virtual unsigned getMemorySize() const __asm__("FUN_09253774");
+    virtual void *getMemory() __asm__("FUN_0925377a");
     static int create(unsigned size, CHeapManagement &heap, CGdbLoader &loader, CHeapObjectPointer &heapLoadableMemory) __asm__("FUN_092536c4");
     int load(unsigned long long offset, unsigned size) __asm__("FUN_09253780");
 
