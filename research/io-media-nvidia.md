@@ -188,9 +188,8 @@ h12 counted rounds per entry of the high-range slice from the h-round job lists 
 (`targets.txt`) and h4 (the intro above) swept every draft, h6, h7, h8 and h10 the 30-41 closest, plus the rounds
 named in the entries and in the h1, h3 and h5 commits; 58 entries had 3 or more and are now hard-parked. Of the
 other thirteen, five more are hard-parked after h12's tries; `unc_path_resolve.cc`, `nv_ps_demux_ctor.cc`,
-`nv_netdir_enum.cc`, `nv_h264dec_pool_alloc.cc`, `nv_video_ipc_thread_ctor.cc`, `nv_h264_nbr_abc.cc`,
-`nv_ts_parser_eit.cc` (h2, h4 and h12's asm-line drop check only) are left for a regular
-round. Several drafts are shorter or longer than the original's whole span, so h12 scored with an alignment-robust
+`nv_netdir_enum.cc`, `nv_h264dec_pool_alloc.cc`, `nv_video_ipc_thread_ctor.cc`, `nv_h264_nbr_abc.cc`
+are left for a regular round. Several drafts are shorter or longer than the original's whole span, so h12 scored with an alignment-robust
 instruction diff (`out/wip/unpark-iom-h12/ld.py SRC FN [-n] [-s]`, difflib over the whole gap) next to `sc.py`.
 
 hp6 matched `nv_seg_range.cc` and `nv_crc_init.cc` (greg order from block frequency and from hoisted invariants,
@@ -1329,8 +1328,7 @@ they wait for a separate agent with a fresh approach.
   `if (m_program != m_progs[i].number) { ...; return 0; } return 0;` (the early-return form keeps an extra frame
   slot), and `operator[]` reads `b` into a local first (`TsProgram *p = b; return p[i];`), which swaps the `12`
   multiplier and the list offset into the original's r13/r4.
-  `CNvTransportParser` section handlers (0x81acd60..0x81af060, 300-1500 lines, SjLj) are left in asm; the
-  four 52-byte-entry section handlers (0x81af9a0..0x81b0480) are `nv_ts_desc_sections.cc`. The C2/C1 constructor is
+  The four 52-byte-entry section handlers (0x81af9a0..0x81b0480) are `nv_ts_desc_sections.cc`. The C2/C1 constructor is
   `nv_ts_parser_ctor.cc`: its member list (NIT/SDT/PAT/PMT infos, the two `new[]` tables as a `CNvArray<T>` whose
   `operator T *()` gives the `this + 0x5c` loads) is the full parser layout; an unused `char[4]` local supplies a
   frame word below the function context that the allocator temporaries alone don't. Roles: 0x81acd60 PMT, with
@@ -1341,16 +1339,6 @@ they wait for a separate agent with a fresh approach.
   read off the frame slots of its inlined copies (NIT `(v, p, len)`, SDT `(p, len, v)`). PAT is `nv_ts_parser_pat.cc`:
   one `if (!current || version == old) return 0`, the `new` arm last in its if/else (else no frame pointer), the
   init-path trace getter with `__builtin_expect` and the loop one without, `TsProgram` set field by field.
-  **Hard-parked.** Rounds h2, h4, h13, hp12, hp28. `park/nv_ts_parser_eit.cc` (`ParseEIT`, `FUN_081af060`, 815 of 1184 halfwords differ, first at +0x18; hp28: `NvTsSection *const s`, 800 to 794 over the whole span): frame,
-  literal pool and float code match. Left: the original stores `f` before `s` in the prologue, and reload and
-  rename registers differ throughout, the BCD time decode included. `*const` parameters, the order of the
-  `len`/`br` locals, `int` vs `unsigned` for `len` and `k`, a 16-flag sweep and a shift-based BCD decode (876) don't
-  help.
-  hp12: the generic move/type/expect/launder sweep found nothing (586 ld.py lines).
-  h13: the original's `s` spill comes after the function-context personality store, so in its RTL the parameter copy
-  sits after the SjLj setup. Moving the draft's `"+r"` launder from `f` to `s` is 801 (alignment-robust 579 against
-  586) and leaves the order; dropping either launder is 804-824, and a local copy of `s` or `f` taken at the top,
-  after `len` or after the bit reader still spills the parameter in the prologue (807-836).
 
 ## PTS tracking, DVD file, stream device, command queue and file-source reader (0x81942c0 on)
 
@@ -2158,17 +2146,20 @@ they wait for a separate agent with a fresh approach.
   alpha/beta from two 4-entry `int` arrays at sp0/sp16, swapped for chroma; top edge: `n` over both fields with
   doubled stride). The edge structs are 48 bytes (luma, `e[5]` plus `a1`/`b1`) and 52 bytes (chroma, `f[3][4]` and
   20-byte planes); the flag word is an `unsigned short` bitfield (mask bits 2-3, top 0x10, field 0x20, on bits 6-7).
-  Stock flags, 5216 of 5216 bytes, 2169 halfwords differ; the loops have the original's instructions. The row flag
-  is a local of each loop body (`int fl = ...` gives the six spilled `and #1`) and the flag-row pointer a local of
-  each `on` arm.
-  Left is global allocation only: the original gives r8 k, r9 off, r10/r11 the hoisted tc pointer and `stride * 2`,
-  r11 i, r12 beta, r13 alpha, r14 the callee or the flag row, and has d, y, u, v, n, j, stride, half in slots
-  sp32-sp60 (frame 232). Ours ranks the left edge's tc pointer above off, and d and j above `stride * 2`, so d and j
-  get r13 and r14 and the frame is 272. The ranks are block frequencies: with `__builtin_expect` on the `mask`, `top`
-  and `on` tests (diagnosis only, it moves blocks) off, mask, beta and alpha land in r9, r10, r12 and r13. No
-  natural form found that shifts the frequencies and keeps the layout: `!= 0`, `> 0`, inverted arms, `<=`, `w & 0xc0`
-  (2075, but not the original's shift), `!=` loop tests, `stride * 2` in a local at any level, `l + 1` pointers
-  (frame 232, 100 bytes short), per-section locals.
+  Stock flags, 5276 bytes against 5216, frame 240 against 232; 2380 halfwords differ, but only because the code is
+  shifted: with registers and stack offsets masked 583 instructions differ, against 903 for the 5216-byte draft before.
+  Found from the listing: `int e = 1` at its declaration (the first section has no `else e = 1`, `mov #1,r3` in the
+  prologue); the `n` loops index with a local `edge = 1 - n`, which keeps the tc address out of strength reduction
+  over `j`; one function-level flag-row pointer `f`; the luma `i` loops count `k` down (`mov #4` and `dt`, where
+  `k < 4` gives `mov #3; add #1`); n, j, stride, half declared in that order (slots sp48-sp60).
+  Left is one allocation: k r8, off r9, mask r10, i r11, beta r12, alpha r13 and j in its slot are right, d is in r14
+  and has to be in its slot. Conflicts add up over the function, so some short-lived pseudo in r14 has to rank above
+  both d (priority 446) and j (411); in every variant tried exactly one of the two gets r14. The original's own r14
+  values (left edge callee, flag row) rank at 80-170, so either such a pseudo is missing or the loops are predicted
+  colder. The ranks are block frequencies, a factor of 9 per loop level, or the iteration count where GCC knows it
+  (`!=` tests, `dt` loops, a bound constant hoisted out of the loop). Tried without effect: the type of `fl`, `f[j] & 1`
+  directly, `&y[off]`, `stride + stride`, alpha/beta as `int`, pointer or inline forms of the tc access, `j != 4`,
+  other loop forms and scopes of k, off, alpha/beta.
 
 ## Net file and directory packets (0x8276560 on)
 

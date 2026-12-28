@@ -16538,3 +16538,15 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A zero loaded on its own next to a real word in a message** (`mov #0` far from its store, the pair stored together) is a 64-bit argument: an inline sender taking
   `unsigned long long ts`, called with an `(unsigned)` value (`nedl_worker_idle.cc`, 176 to 0). The rest was the pointer type of a neighbouring field (`int *`, not
   `void *`) and a union for the argument words, which decide ties between the stores in the scheduler.
+- **Reload picks other registers all over a large function, code and size alike**: score per basic block with an alignment-robust diff and work on the first inexact block. One block's
+  variables decide the spills of the whole function: a BCD decode written as six digit variables, lowest digit first, instead of `(t >> 4 & 15) * 10 + (t & 15)` made everything ahead of
+  it exact (`nv_ts_parser_eit.cc`, 794 to 0).
+- A value in a register two places down the allocation order, live across a branch (so rename left it alone): one variable reused for several reads (`t = br.Read(16); ... t = br.Read(24);`).
+- **A constant loaded again right behind a use of it**: one register fewer was free, so something is already live there, such as the address of a local array passed to an inline helper
+  (`BcdTime(t, hms)`) that ours computes only at the stores.
+- **Loads and stores of a struct copy in another order** come from the alias sets of the members: a pair of loads ahead of a pair of stores is a nested struct of two or more words, a load
+  that passes an earlier store has another type (enum, `unsigned long`), and a one-word struct member conflicts with plain members but not with its neighbour struct. Zero stores in an
+  order other than the offsets are a nested struct's constructor body.
+- **Function-long variables get registers the original keeps in slots (GCC 3.3)**: global allocation ranks by block frequency, and the branches are predicted after the loop passes: a factor
+  of 9 per loop level, or the real iteration count where the bound is still a constant (`dt` loops, `!=` tests, a bound constant hoisted out of the loop). The loop spelling and an address
+  that is strength-reduced or not (`e[1 - n].tc[j]` against `e[edge].tc[j]`) therefore move registers far away. Mask registers and stack offsets in the diff to see the source differences first.
