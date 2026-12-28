@@ -16688,3 +16688,12 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **A pointer used once after a loop but computed ahead of it**: write the expression at its use (`memcpy(edge, buf + n - 6, 6)`); loop.c hoists it, and a variable set in front of the loop is scheduled
   differently.
 - **A struct copied from a `const` template with loads moved ahead of the stores**, where the original keeps load and store in pairs: copy through a non-const cast, `*(struct t *)&template`.
+
+### GCC 2.95 branch: a whole tail of a function allocated differently
+
+- **From one point of a function on, block-local constants take the first register that is free (`mov.w =270,r2` next to a sum in r1), where ours gives every short-lived constant r1 and the sum r2**: the
+  original's pseudos went to global-alloc there, ours to local-alloc. With `OPTIMIZE_MODE_SWITCHING` the branch runs life analysis again after combine and never resets `REG_BASIC_BLOCK`: if a basic block
+  vanished in between, every pseudo behind it has a new block number and counts as global. No shape of the statements in the tail changes that; the cause is dead code just ahead of it, an `if` whose body flow
+  deletes (`if (format != LPCM) { rate = 0; bits = 0; }` with both variables overwritten or unused afterwards), which leaves no instruction. The body must survive jump1 and cse: a lone `x = 0`
+  or `x += 1` does not, two assignments, an `else` or a load does. Check with `-da`: the `Register N used ... in block M` lines of `.lreg` lose their `in block` from that point on
+  (mme-becker `CVMG::BuildDiscInfo`, 96 to 6; about 1000 variants of the tail had not moved it).
