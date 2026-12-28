@@ -1,7 +1,88 @@
 #include "gracenote.h"
 
 #define TAGERR(code) GN_ERROR(GNPKG_UXML, code)
-#define SCANNER_SKIP(scanner, count) do { (scanner)->pos += (count); } while (0)
+
+gn_error ParseStrToXMLTag(const gn_char *str, xml_tag **tag)
+{
+    return ParseBufToXMLTag(str, str != NULL ? gn_strlen(str) : 0, tag);
+}
+
+gn_error ParseBufToXMLTag(const gn_char *data, gn_uint32 size, xml_tag **out)
+{
+    gn_error error = 0;
+    xml_tag *tag;
+    xml_scanner scanner;
+    xml_token token;
+
+    *out = NULL;
+    if (data == NULL || size == 0 || out == NULL)
+        return TAGERR(GNERR_BADARG);
+    tag = CreateEmptyXMLTag();
+    if (tag != NULL) {
+        error = scanner_init(&scanner, data, size);
+        if (error == 0)
+            error = scanner_skip_header(&scanner);
+        if (error == 0) {
+            error = scanner_next(&scanner, &token);
+            if (error == 0) {
+                if (token.type == XML_TOKEN_OPEN)
+                    error = parse_tag(tag, &scanner);
+                else
+                    error = TAGERR(GNERR_XML_SYNTAX);
+            }
+        }
+        if (error) {
+            DisposeXMLTag(tag);
+            tag = NULL;
+        }
+        *out = tag;
+    } else {
+        error = TAGERR(GNERR_NOMEM);
+    }
+    return error;
+}
+
+gn_error scanner_init(xml_scanner *scanner, const gn_char *text, int size)
+{
+    if (text == NULL || size == 0)
+        return TAGERR(GNERR_BADARG);
+    scanner->text = text;
+    scanner->size = size;
+    scanner->pos = 0;
+    scanner->state = 0;
+    return 0;
+}
+
+gn_error scanner_skip_header(xml_scanner *scanner)
+{
+    while (scanner->pos < scanner->size && gn_isspace((gn_uint8)scanner->text[scanner->pos]))
+        scanner->pos++;
+    if (scanner->pos < scanner->size && scanner->text[scanner->pos] == '<')
+        scanner->pos += 1;
+    else
+        return TAGERR(GNERR_XML_SYNTAX);
+    if (scanner->pos < scanner->size) {
+        if (scanner->text[scanner->pos] == '?') {
+            scanner->pos++;
+        } else {
+            scanner->pos--;
+            return 0;
+        }
+    } else {
+            return TAGERR(GNERR_XML_SYNTAX);
+    }
+    if (scanner->pos < scanner->size && gn_strncmp(scanner->text + scanner->pos, "xml", 3) == 0)
+        scanner->pos += 3;
+    else
+        return TAGERR(GNERR_XML_SYNTAX);
+    while (scanner->pos < scanner->size && scanner->text[scanner->pos] != '?')
+        scanner->pos++;
+    if (scanner->pos < scanner->size && gn_strncmp(scanner->text + scanner->pos, "?>", 2) == 0)
+        scanner->pos += 2;
+    else
+        return TAGERR(GNERR_XML_SYNTAX);
+    return 0;
+}
 
 gn_bool is_name_char(gn_char c)
 {
@@ -274,6 +355,81 @@ gn_bool decode_entity(const gn_char *entity, gn_char c, const gn_char *text, int
         out[(*out_pos)++] = c;
         *pos += entity_size;
         return 1;
+    }
+    return 0;
+}
+
+gn_bool decode_char_ref(const gn_char *text, int *pos, int size, gn_char *out, int *out_pos)
+{
+    int i = *pos;
+    int hex = 0;
+    int start = 0;
+    gn_uint32 code = 0;
+    int end = 0;
+    gn_char *stop = NULL;
+
+    if (size - i <= 3 || text[i] != '&' || text[i + 1] != '#')
+        return 0;
+    i += 2;
+    if (text[i] == 'x') {
+        hex = 1;
+        i++;
+    }
+    start = i;
+    while (i < size) {
+        gn_char c = text[i];
+
+        if (c == ';') {
+            end = i;
+            i++;
+            break;
+        }
+        if (gn_isdigit(c) || (hex && gn_isxdigit(c)))
+            i++;
+        else
+            break;
+    }
+    if (end == 0)
+        return 0;
+    code = gn_strtoul(text + start, &stop, hex ? 16 : 10);
+    if (stop == text + start)
+        return 0;
+    *out_pos += gnencode_write_UTF8(code, out + *out_pos);
+    *pos = i;
+    return 1;
+}
+
+gn_error decode_text(const gn_char *text, int size, gn_char **out, int *out_size)
+{
+    int pos = 0;
+    int out_pos = 0;
+
+    *out = NULL;
+    *out_size = 0;
+    if (size != 0) {
+        *out = _gnmem_malloc(size);
+        if (*out == NULL)
+            return TAGERR(GNERR_NOMEM);
+        while (pos < size) {
+            gn_bool decoded = 0;
+
+            if (text[pos] == '&') {
+                decoded = decode_entity("&lt;", '<', text, &pos, size, *out, &out_pos);
+                if (!decoded)
+                    decoded = decode_entity("&gt;", '>', text, &pos, size, *out, &out_pos);
+                if (!decoded)
+                    decoded = decode_entity("&amp;", '&', text, &pos, size, *out, &out_pos);
+                if (!decoded)
+                    decoded = decode_entity("&apos;", '\'', text, &pos, size, *out, &out_pos);
+                if (!decoded)
+                    decoded = decode_entity("&quot;", '"', text, &pos, size, *out, &out_pos);
+                if (!decoded)
+                    decoded = decode_char_ref(text, &pos, size, *out, &out_pos);
+            }
+            if (!decoded)
+                (*out)[out_pos++] = text[pos++];
+        }
+        *out_size = out_pos;
     }
     return 0;
 }

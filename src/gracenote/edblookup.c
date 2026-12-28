@@ -7,6 +7,106 @@
 #define EDBERR_BADFORMAT 0x445
 #define IS_UPDATE_DATA(entry) (((entry)->flags & 0xffff0000) == 0x10000)
 
+gn_error gnedb_lookup_fuzzy(void *handle, const gn_fuzzy_value *value, void *data, gnedb_lookup_fn callback)
+{
+    gn_error error;
+    gn_error status = DBERR(GNERR_NOTFOUND);
+    gn_fuzzy_key key;
+    gn_edb *edb;
+
+    error = _edb_check_status_handle(handle, &edb, 1);
+    if (error)
+        return error;
+    edb->callback = callback;
+    edb->callback_data = data;
+    fval2fvals(value, &key);
+    if (edb->dvd_db != NULL) {
+        error = db_fetch_records(edb->dvd_db, edb_fetch_callback, edb, 2, &key, sizeof(key));
+        status = error;
+    }
+    if (status == DBERR(GNERR_NOTFOUND) || status == 0) {
+        if (edb->toc_db != NULL)
+            error = db_fetch_records(edb->toc_db, edb_fetch_callback, edb, 2, &key, sizeof(key));
+    }
+    edb->callback = NULL;
+    edb->callback_data = NULL;
+    return error;
+}
+
+gn_error gnedb_lookup_track_id(void *handle, gn_uint32 track_id, gn_uint32 *album_id, gn_uint32 *track_number)
+{
+    gn_error error;
+    gn_error status = DBERR(GNERR_NOTFOUND);
+    gn_edb *edb;
+    gn_uint32 length = 0;
+    db_iterator *iterator = NULL;
+    db_record *record;
+    edb_track_entry *entry;
+    gn_uint32 swapped;
+    gn_uint32 count;
+    gn_uint32 i;
+    db_t db;
+
+    if (album_id == NULL || track_number == NULL)
+        return EDBERR(GNERR_BADARG);
+    error = _edb_check_status_handle(handle, &edb, 1);
+    if (error)
+        return error;
+    swapped = gnencode_endian32(track_id, 1);
+    if (edb->dvd_fuzzy_db != NULL) {
+        db = edb->dvd_fuzzy_db;
+        status = db_create_iterator(db, &iterator, 0, &track_id, sizeof(track_id), 1);
+        if (status)
+            return status;
+        status = db_iterate_next(edb->dvd_fuzzy_db, iterator, &record);
+        db_free_iterator(edb->dvd_fuzzy_db, iterator);
+        if (status && status != DBERR(GNERR_NOTFOUND))
+            return status;
+    }
+    if (status == DBERR(GNERR_NOTFOUND)) {
+        db = edb->toc_fuzzy_db;
+        status = db_create_iterator(db, &iterator, 0, &track_id, sizeof(track_id), 1);
+        if (status)
+            return status;
+        status = db_iterate_next(edb->toc_fuzzy_db, iterator, &record);
+        db_free_iterator(edb->toc_fuzzy_db, iterator);
+        if (status)
+            return status;
+    }
+    if (status == 0) {
+        if (db_record_data_length(record) >= 4) {
+            entry = db_record_data(record);
+            entry->type = gnencode_endian32(entry->type, 1);
+            if (entry->type == 0) {
+                count = gnencode_endian32(entry->count, 1);
+                for (i = 0; i < count; i++) {
+                    if (swapped == entry->tracks[i]) {
+                        *track_number = i + 1;
+                        *album_id = gnencode_endian32(entry->album_id, 1);
+                        break;
+                    }
+                }
+            } else if (entry->type == 1) {
+                length = db_record_key_length(record, 0);
+                if (length == 4 && track_id == *(gn_uint32 *)db_record_key(record, 0)) {
+                    *track_number = gnencode_endian32(entry->count, 1);
+                    *album_id = gnencode_endian32(entry->album_id, 1);
+                }
+            } else {
+                error = EDBERR(EDBERR_CORRUPT);
+            }
+        } else {
+            error = EDBERR(EDBERR_CORRUPT);
+        }
+        if (*track_number == 0 && error == 0)
+            error = EDBERR(GNERR_NOTFOUND);
+        db_free_record(db, record);
+    } else {
+        error = status;
+    }
+    return error;
+}
+
 gn_error gnedb_lookup_toc_id(void *handle, gn_uint32 toc_id, void **data, gn_uint32 *size)
 {
     gn_error error;
