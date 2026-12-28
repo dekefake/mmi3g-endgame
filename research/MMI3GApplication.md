@@ -3942,8 +3942,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   search lands at 376; with it in the function the later objects land at 600. Also left: the end pointer of the two name marks, the
   `extu.w` of the code type before `getNumber() > 0`. Ruled out: one value object with a setter, the scope of the path, `?:`.
 
-- `08ed7204` (`CKdvMetaArray::add`): `r11`-`r13` rotate and the original loads the twid before the member offset. Ruled out: declaration
-  orders, all flag sets.
 - `08ed3e6c` (`addWay`): level and distance compete for `r13` (5 lines in pure C, 157/157 insns, with `distance = NO_DISTANCE` before `level = levelOf(info)` and `int length = segmentDistance(...); distance = length;`, which puts `level` in `r13` and `distance` in `@(4,r14)`, leaving only `distance = NO_DISTANCE` at `42..44` instead of `74..7a`). Ruled out: declaration orders, inline level helpers, spellings of `kind > 4`, pure callees, `-fschedule-insns`, `-fno-defer-pop`, `-gcc=3.3`, `unsigned`/`unsigned char` types. The early exits
   are settled: `if (sort && sort->m_isInitialized) { if (!info) return 0; if (access == 1) { ...; return count; } } return 0;`. What is left is the
   priority in global: distance 10/128 (5 references), level 14/186 (7); distance needs one reference less or 18 more insns while both live. Setting

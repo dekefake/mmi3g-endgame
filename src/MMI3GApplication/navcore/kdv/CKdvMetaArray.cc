@@ -3,6 +3,7 @@
 #include "CKdvMetaArray.h"
 #include "kdvTrace.h"
 
+extern const char s_addFailed[] __asm__("s_098a1998");
 extern const char s_file[] __asm__("s_098a1944");
 extern const char s_assignFailed[] __asm__("s_098a19b4");
 
@@ -26,6 +27,41 @@ void CKdvMetaArray::clear()
     SKdvSubArray *subArray = m_pool->subArray(m_header->m_last);
     if (subArray)
         clearWayInfo(&subArray->m_info);
+}
+
+static inline void append(SKdvSubArray *subArray, unsigned twid)
+{
+    subArray->m_twids[subArray->m_count] = twid;
+    subArray->m_count++;
+}
+
+int CKdvMetaArray::add(const unsigned twid, const SKdvWayInfo *info)
+{
+    check(!m_isReadOnly, 105);
+    int result = 0;
+    if (!m_header->m_first)
+        clear();
+    SKdvSubArray *subArray = m_pool->subArray(m_header->m_last);
+    if (subArray->m_count == SUB_ARRAY_SIZE) {
+        unsigned short number = m_pool->acquire();
+        if (number) {
+            subArray->m_next = number;
+            subArray = m_pool->subArray(number);
+            subArray->m_previous = m_header->m_last;
+            m_header->m_last = number;
+            subArray->m_info = *info;
+            append(subArray, twid);
+            m_header->m_count++;
+            result = 1;
+        } else
+            kdvTrace(&traceKdvWay, s_addFailed);
+    } else {
+        mergeWayInfo(0, &subArray->m_info, info);
+        append(subArray, twid);
+        m_header->m_count++;
+        result = 1;
+    }
+    return result;
 }
 
 void CKdvMetaArray::assign(const CKdvMetaArray &other)
