@@ -10532,6 +10532,7 @@ split src/MMI3GApplication/mapviewer/CGMapFeature_write.cc
 split src/MMI3GApplication/mapviewer/CGMapView_pendingJob.cc
 split src/MMI3GApplication/mapviewer/CGMapView_projection.cc
 split src/MMI3GApplication/mapviewer/CGMapView_followCar.cc
+split src/MMI3GApplication/mapviewer/CGMapView_findObject.cc
 split src/MMI3GApplication/mapviewer/CGMapDistanceFormat.cc
 split src/MMI3GApplication/mapviewer/CGMapView_visibleRect.cc
 split src/MMI3GApplication/mapviewer/IGMapConfigurator.cc

@@ -462,3 +462,93 @@ CISLitDecodeTree *createLitTree(unsigned encoding, unsigned type, int size)
     }
     return tree;
 }
+
+static inline int isAhead(const char *first, const char *second) { return first > second; }
+
+static inline int isAtEnd(const char *first, const char *second) { return first >= second; }
+
+static inline int isNegative(int value) { return value < 0; }
+
+static inline unsigned char getByte(unsigned long long code, int shift) { return code >> shift; }
+
+const unsigned char *CISLitDecodeTree::match(const char *prefix, const char *text, short *characters, int size) const
+{
+    *characters = 0;
+    short *output = characters;
+    __asm__("" : "+r"(output));
+    int isInvalid = isMissing(prefix) | isMissing(text);
+    if (isInvalid)
+        return (const unsigned char *)text;
+    const char *end = size >= 0 ? prefix + size : 0;
+    while (*prefix && (isMissing(end) | isAhead(end, prefix))) {
+        if (!*text)
+            return 0;
+        int length = getCharacterLength(prefix);
+        if (compareLitText(prefix, text, length) == 0 && length > 0) {
+            prefix += length;
+            text += length;
+            continue;
+        }
+        const char *savedPrefix = prefix;
+        const char *savedText = text;
+        unsigned long long code = findNode((const unsigned char **)&text);
+        int isMatched = 0;
+        while (hasMask(code, 3) && !isMatched) {
+            const char *cursor;
+            if (0) {
+            finished:
+                prefix = cursor;
+                continue;
+            }
+            unsigned char buffer[8];
+            isMatched = 1;
+            storeCode(code, buffer);
+            cursor = prefix;
+            buffer[4] = 0;
+            const char *position = (const char *)buffer;
+            for (;;) {
+                char expected = *position;
+                if (!expected)
+                    goto finished;
+                char character = *cursor;
+                if (!character || (isPresent(end) & isAtEnd(cursor, end))) {
+                    if (isType(m_encoding, EncodingUtf8) & isNegative(expected)) {
+                        const unsigned char *data = (const unsigned char *)position;
+                        *output = decodeUtf8(&data);
+                    } else {
+                        *output = expected;
+                    }
+                    prefix = cursor;
+                    goto next;
+                }
+                if (expected == character) {
+                    cursor++;
+                } else {
+                    unsigned long long skipped = findNode((const unsigned char **)&position);
+                    if (skipped) {
+                        if (!getByte(skipped, 56)) {
+                            position--;
+                        } else {
+                            isMatched = 0;
+                            break;
+                        }
+                    } else {
+                        isMatched = 0;
+                        break;
+                    }
+                }
+                position++;
+            }
+            if (hasMask(code, 7))
+                code = findCode(code);
+            else
+                code = 0;
+        next:;
+        }
+        if (!isMatched)
+            return 0;
+        if (savedPrefix == prefix && savedText == text)
+            return 0;
+    }
+    return (const unsigned char *)text;
+}

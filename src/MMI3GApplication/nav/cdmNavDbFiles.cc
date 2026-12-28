@@ -107,6 +107,46 @@ void addNavDbInfo(char **end, char *info, int size, const char *text)
     }
 }
 
+int buildNavDbFileName(const SCdmNavDbFile *file, char *name, int size)
+{
+    int length = 0;
+    int result;
+    int common = file->m_common;
+    if (common) {
+        if (common > size)
+            common = size;
+        result = buildNavDbFileName(file - 1, name, common);
+        length = result;
+        if (result < 0)
+            return result;
+        result = -1;
+        __asm__("" : "+r"(result));
+        name += length;
+        size -= length;
+        if (length != common) {
+            __asm__("");
+            return result;
+        }
+    }
+    const char *text = file->m_name;
+    for (;;) {
+        if (!size)
+            return length;
+        char character = *text++;
+        switch (character) {
+        case 0:
+        case '.':
+            if (size > 0)
+                *name = 0;
+            return length;
+        }
+        *name = character;
+        length++;
+        name++;
+        size--;
+    }
+}
+
 static inline int buildNavDbExtension(const SCdmNavDbFile *file, char *name, int size)
 {
     if (CDM_UNLIKELY(!file || !name))

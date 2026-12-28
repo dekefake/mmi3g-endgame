@@ -31,6 +31,18 @@ struct CGMapRectPoint {
     int m_y;
 };
 
+struct CGMapRectSize {
+    CGMapRectSize() : m_width(0), m_height(0) {}
+    CGMapRectSize(const CGMapRectPoint &size) : m_width(size.m_x), m_height(size.m_y) {}
+    int width() const { return m_width; }
+    int height() const { return m_height; }
+    void setWidth(int width) { m_width = width; }
+    void setHeight(int height) { m_height = height; }
+
+    int m_width;
+    int m_height;
+};
+
 class CGMapRectBase {
 public:
     CGMapRectBase() __asm__("FUN_08d36008");
@@ -45,20 +57,20 @@ public:
     CGMapAxisParallelRect &operator=(const CGMapAxisParallelRect &other) __asm__("FUN_08d36f0c");
     CGMapAxisParallelRect &normalize() __asm__("FUN_08d37244");
     void setOrigin(int x, int y) { m_origin.setY(y); m_origin.setX(x); }
-    void setSize(const CGMapRectPoint &size) { m_size = size; }
+    void setSize(const CGMapRectPoint &size) { m_size.setWidth(size.m_x); m_size.setHeight(size.m_y); }
     CGMapAxisParallelRect square(int size, const CGMapRectPoint &center) const __asm__("FUN_08d37318");
     int contains(const CGMapRectPoint &point) const __asm__("FUN_08d37ad4");
     int intersects(const CGMapAxisParallelRect &other) const __asm__("FUN_08d3c54c");
     CGMapRectPoint corner(unsigned index) const __asm__("FUN_08d3c5f8");
     CGMapRectPoint center() const __asm__("FUN_08d3c5b8");
-    CGMapRectPoint middle() const { return CGMapRectPoint(m_origin.x() + m_size.x() / 2, m_origin.y() + m_size.y() / 2); }
+    CGMapRectPoint middle() const { return CGMapRectPoint(m_origin.x() + m_size.width() / 2, m_origin.y() + m_size.height() / 2); }
     void appendTo(CHBString &text) const __asm__("FUN_08d3c674");
-    CGMapRectPoint end() const { return m_origin + m_size; }
+    CGMapRectPoint end() const { return m_origin + CGMapRectPoint(m_size.width(), m_size.height()); }
 
 
 private:
     CGMapRectPoint m_origin;
-    CGMapRectPoint m_size;
+    CGMapRectSize m_size;
 };
 
 class CGMapRotatedRect : public CGMapRectBase {
