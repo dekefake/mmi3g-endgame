@@ -931,6 +931,7 @@
 0810a1c0 src/io-media-nvidia/nv_cdda_open.cc .gcc_except_table=0837c258
 0810a820 src/io-media-nvidia/nv_cdda_uninit.cc .gcc_except_table=0837c260
 0810aa00 src/io-media-nvidia/nv_cdda_set_conf.cc .gcc_except_table=0837c266
+0810ab40 src/io-media-nvidia/nv_cdda_configure.cc .gcc_except_table=0837c26c
 0810b320 src/io-media-nvidia/nv_cdda_get_toc.cc .gcc_except_table=0837c272
 0810b560 src/io-media-nvidia/nv_cdda_play.cc .gcc_except_table=0837c278
 0810b8a0 src/io-media-nvidia/nv_cdda_close.cc .gcc_except_table=0837c27e
@@ -1034,6 +1035,7 @@
 08120ea0 src/io-media-nvidia/nv_es_demux_open.cc
 081211a0 src/io-media-nvidia/nv_es_demux_read.cc
 08121260 src/io-media-nvidia/nv_es_demux_reset.cc
+081212c0 src/io-media-nvidia/nv_es_probe.cc
 081219a0 src/io-media-nvidia/nv_es_read_video.cc
 08121da0 src/io-media-nvidia/nv_es_seek.cc
 08121e80 src/io-media-nvidia/nv_es_demux.cc

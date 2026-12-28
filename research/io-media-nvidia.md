@@ -113,7 +113,7 @@ An exhaustive store sweep after it (`stfull.py`: every order within same-base gr
 type, for runs of three to five stores, up to 3000 variants a run) moved seventeen drafts (plain locals took
 `volatile` casts too): `nv_h264_dblk_frame.cc` 667, `nv_ps_stream_parse_buffered.cc` 486,
 `nv_h264_dblk_filter_mbaff.cc` 2283, `nv_ts_parser_input.cc` 555, `nv_ipc_layer_acquire.cc` 414,
-`nv_cdda_configure.cc` 241, `nvma_surface_blit.cc` 328, and 1-9 fewer in nine others.
+`nvma_surface_blit.cc` 328, and 1-9 fewer in nine others.
 h9 matched `nv_ts_put_audio.cc` (an r11 pin held over the assert call, C-BYTE-MATCH.md) and built a regrename
 replay over any draft (`out/wip/unpark-iom-h9/rno.py SRC FN`): it reads the `.26.flow2` RTL and the `.28.rnreg`
 chains, replays the picks (it reproduces the draft's own picks exactly for single-function files), takes the
@@ -514,20 +514,6 @@ they wait for a separate agent with a fresh approach.
   bases come from a libstdc++-style iterator `explicit It(long long *const &i)`; `-fno-strict-aliasing` in ops/track.
 - `nv_cdda_set_conf.cc` and `nv_cdda_close.cc`: the scope stores `what` and `id` before the tracer pointer only when
   the pointer is stored as an `int` in the scope's constructor body (`*(int *)&n = (int)nn;`).
-- Parked **Hard-parked.** Rounds h2, h4, h8, hp12. `park/nv_cdda_configure.cc` (`FUN_0810ab40`, id 3: demux configure/info, track check, audio conf, queue
-  start, `PlayTrack`), 285/1024 after the head matches: the `GetConf(&conf)` call loads the vtable before the `0x8c`
-  spill store in the original, and the reset tail reloads `this` twice (into r4 for `&pos`, into r0 for the float
-  stores) with 0.0f first in the pool. Store-order permutations, an inline reset helper, a C-style vtable, a
-  union-held demux pointer (as in `nv_cdda_ctor.cc`) and the usual cse/ifcvt flags don't get there.
-  hp12: the generic sweep took it from 222 to 173 ld.py lines (an `r` launder dropped, plain `NV_FAILED(r)`); left
-  are store order around the float zero stores and the `this` reload bases.
-  neon5: stripped `volatile` from `reset_pos()`, used `nv_cdda_seek.cc`'s union-packed `start`/`pos`/`speed` and
-  `saved; speed; start; pos` store order: 280/1024 -> 199/1008 (exact size, first diff at +0x440). Ruled out:
-  `pos` first without volatile (305/1024: exact 2-reload `24.greg` shape, but reload spill-reg rotation picks
-  `r3`/`r0` for `demux`, preventing `postreload` from folding the spill reload and shifting BB 79 `rnreg` by one
-  chain; lower scores from free store orders read `pos` before it is set and are wrong), `NvPtr` union `m_pT` (211), `union { int open; }` (199), `GetConf(p)` (317), `conf = tmp` (385),
-  inline `reset_pos` (203). Left: `GetConf` vtable load before `0x8c` spill (`+0x440`) and `reset_pos()` reloading
-  `this` twice (`r4` for `pos`, `r0` for floats/`start`).
 - libstdc++ template instances (`ccdda_refcount.cc`, `nv_dev_factory.cc`) match with the real 3.3 headers (`-nostdinc`
   plus relative `-I`) as labelled members of a struct derived from the std type with the library body copied in; an
   empty `__asm__ __volatile__("")` after a call blocks an unwanted tail call (also the CBuffers D1 dtors).
@@ -596,17 +582,6 @@ they wait for a separate agent with a fresh approach.
   `this + 64` swap r8/r9.
   Seek (`nv_es_seek.cc`) takes `NvEsDemux *const d`; MP4 track select (`mp4_select_tracks.cc`) has
   `__builtin_expect(mp4_track_count(f, &n) != 0, 0)`.
-  **Hard-parked.** Rounds h2, h4, h8, hp12. `FUN_081212c0` (probe: open, per-track type/scale/duration/fps, `NvEsInfo` fill, SPS flags,
-  `park/nv_es_probe.cc`): block layout and the case order match, 321 of 880 halfwords (no asm, default flags; `d->ntracks = 0` before `trk = 0`, `d->info` store order `fps`, `bitrate`, `bits`, `atype`, `vtype`, `case 0x6d703476` `d->type[0] = 0` before `slot = 0`; entire second half from SPS scan/video/audio/epilogue is byte-identical).
-  The original keeps `&dts` in r8 across `__udivdi3_i4` and the second sample count and spills `&rate[slot]`
-  (frame 124); ours leaves `&dts` (pseudo 605: 3 refs, `floor_log2(3)=1`, length 92) unallocated and gives r8 to `&rate[slot]` (pseudo 365: 4 refs because `21.regmove` merges `0xa0` into it, `floor_log2(4)=2`, length 92), frame 120. Also `r = mp4_media_sample_count(media, &count)` breaks CSE's `nsamp = r` reuse so `r` no longer conflicts with `&dts` (matching original's `mov #0` for `nsamp = 0`), but `365` still beats `605` (226 vs 84 priority). Ruled out: `(dts+dur)` order, `s64 dts`, `u32 dur`, `uchar n`, `uint i`, `for (int i)`, `NvEsDmx::probe()`, `const d`, `if/else` instead of `switch`, all 32 `type`/`slot` case-order combos, `-fno-regmove` (613/864), `u64` casts, `expect` on loop `r`, `float *rp = &d->rate[slot]` before `nsamp` (gives frame 124 & 339/880 but spills `rp` before `mp4_media_sample_count` instead of after). No `__asm__ volatile ("")` position changes the frame; a
-  `u64[1]`/`u64[2]` for the timestamps, a `float *` for the rate slot and a temp for the sum don't help. Also
-  open: the fail path's `bt` to the `r ? 0x8000000a : 0` test where ours has `bf` to the return (every `if`/`goto`
-  form and `__builtin_expect` tried). Typed `Mp4Track *`/`Mp4Media *` locals let the `d->file` load schedule above
-  the zero stores; `__builtin_expect` on both `ntracks == 0` returns shares the epilogue; `dur + dts` in both
-  sums and `(p[2] & 0x80) != 0` for the first SPS flag. Swap and flip sweeps: `nv_es_probe.cc` 394 to 357.
-  hp12: `"+r"` launders of `trk` and `slot`, 276 to 257 ld.py lines. A template search over the per-track locals and arms reaches 296 with frame 120
-  and 337 with the original's 124, never both.
 - CNvMpegPsParser (vtable 0x82b2378, `nv_mpeg_ps_parser_*.cc`, `nv_ps_parser_*.cc`): sink at 0x190, state 0x198, input
   buffer 0x1a0 (0x800), 64-bit times 0x9bc-0xa04, video streams 0xae8 (8 x 32), audio 0xbe8 (28 each), all in C.
 - NvMpegPsStreamParser (inner parser at +4 of CNvMpegPsParser, `nv_ps_stream_*.cc`): Feed (`nv_ps_stream_feed.cc`)

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c fprintf=0x0804557c memcpy=0x0804524c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern "C" {
 void *memcpy(void *d, const void *s, unsigned int n);
@@ -161,17 +161,22 @@ struct NvCdda {
     union { long long start __attribute__((packed)); };
     union { long long pos __attribute__((packed)); };
     union { float speed; };
-    float saved;
+    union { float saved; };
     cd_tracer *tracer;
     int ctx;
     int configure(void *a, unsigned track, int c) __asm__("FUN_0810ab40");
     void reset_pos()
     {
-        saved = 0.0f;
-        speed = 0.0f;
-        start = 0x7fffffffffffffffLL;
         pos = 0;
+        saved = 0.0f;
+        start = 0x7fffffffffffffffLL;
+        speed = 0.0f;
     }
+};
+
+typedef int (*cd_conf_fn)(cd_demux *, cd_conf *);
+union cd_vtbl {
+    cd_conf_fn *fn;
 };
 
 int NvCdda::configure(void *a, unsigned track, int c)
@@ -201,7 +206,8 @@ int NvCdda::configure(void *a, unsigned track, int c)
     cd_conf *p = &conf;
     cd_conf tmp;
     memcpy(p, &tmp, 94);
-    r = demux->GetConf(&conf);
+    cd_demux *src = demux.operator->();
+    r = ((cd_vtbl *)src)->fn[16](src, &conf);
     if (!conf.channels || !conf.rate)
         { return 0x80000018; }
     if (NV_FAILED(r)) {
@@ -217,7 +223,9 @@ int NvCdda::configure(void *a, unsigned track, int c)
         open = 1;
     }
     reset_pos();
-    demux->SetSpeed(pos, 1.0f);
+    cd_demux *dm = demux.operator->();
+    float one = 1.0f;
+    dm->SetSpeed(pos, one);
     clock->SetRate(0.0f);
     return PlayTrack(track);
 }
