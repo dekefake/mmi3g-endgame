@@ -1607,6 +1607,7 @@ split src/MMI3GApplication/mme/CPMMEPlayerWorker.cc
 split src/MMI3GApplication/mme/CPMMEDefaultSourceIds.cc
 split src/MMI3GApplication/mme/CPMMEBaseDBLCtrl.cc
 split src/MMI3GApplication/mme/CPMMEBaseDBLCtrl_values.cc
+split src/MMI3GApplication/mme/CPMMEBaseDBLCtrl_selectList.cc
 split src/MMI3GApplication/mme/CPMMEBaseDBLCtrl_detailInfo.cc
 split src/MMI3GApplication/mme/CPMMEBaseDBLCtrl_folderPath.cc
 split src/MMI3GApplication/mme/CPMMEBaseDBLCtrl_views.cc
