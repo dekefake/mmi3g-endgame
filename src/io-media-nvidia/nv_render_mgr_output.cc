@@ -150,15 +150,17 @@ int CNvmRenderManager::SetOutput(NvOutCfg *c)
     nv_trace_printf(nv_trace_get(), 3, s_edid, c->edid_size);
     NvRenderIf *o = nv_iface_get1();
     NvOutInfo info;
+    volatile NvRect r;
     NvRect *rp = &this->rect;
-    NvRect r;
     unsigned long w = c->width, h = c->height;
     r.pos.x = 0;
     r.pos.y = 0;
-    rp->pos = r.pos;
+    long long pos = *(volatile long long *)&r.pos;
     r.size.w = w;
     r.size.h = h;
-    rp->size = r.size;
+    *(volatile long long *)&rp->pos = pos;
+    rp->size.w = r.size.w;
+    rp->size.h = r.size.h;
     int cr = o->create(s_path, c->direct ? this : 0, c->direct == 0, rp->size.w, rp->size.h, &info);
     if ((unsigned)cr >> 31)
         return 0x8000000a;

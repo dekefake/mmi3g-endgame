@@ -626,28 +626,7 @@ they wait for a separate agent with a fresh approach.
 - CNvmRenderManager (vtable 0x82b143c, `nv_render_mgr*.cc`): IPC ctors/dtors store literal vptrs (d_082b13f8,
   d_082b1cd4). `nv_render_mgr_zoom.cc` (0x810f300, IPC custom zoom): the by-value rect is copied word by word
   through `int` pointers, so each load waits for the store before it; a struct assignment (or `memcpy`) batches the
-  loads, field-wise copies through `NvRect` pointers keep the registers but still hoist two loads. **Hard-parked.** Rounds h2, h4, h8, hp27. `FUN_0810e620`
-  (SetOutput: checks, trace prints of the output config, `create` with the `NvRenderCb` base and the rect size by
-  value, then `set_mode` with a 56-byte mode struct; `park/nv_render_mgr_output.cc`, first draft, 1536 of 1600
-  bytes): the original returns through one epilogue after the `set_mode` call (`0x8000000f` loaded before the
-  `bt`), spills `&c->aspect`/`&c->refresh` (frame 104 against 100) and keeps `this`/`c` in r14/r10 (ours r10/r9);
-  ours duplicates the epilogue for the first return. One combined `if` for the four checks is no closer. The
-  mode struct is zeroed from +12 and then assigned (`= {1, w, h}`), the monitor maps 0-3 to 1, 2, 3, 0.
-  Now 8 of 800, only the rect copy. `long` point fields, `r.size.w = c->width`, a `__builtin_memcpy` of the point and
-  `rp->size = r.size` give its exact order but rotate the registers (37). Ruled out: every valid order of the seven
-  statements, `operator=`/constructor forms, forms of the failure checks, declaration orders.
-  hp27: strict aliasing is 588 (from 559); a virtual base on `NvRenderCb` under `-fno-strict-aliasing` is 556, on `CNvmRenderManagerBase` 559.
-  8000 more forms of the rect copy and the checks stay at 8. neon4: down to 8/800 (`first at +0x11e`) with default flags (`-O2 -fomit-frame-pointer -frename-registers`, no asm/volatile). Left: the original stores
-  `r.size` before `rect.pos`, with width and height in r11/r13. Ruled out: every order of the five rect statements, set/point/size helpers and
-  constructors, field types of `NvPoint` and `direct`, callee return types. Also 1,000 forms with `rp`/`this->rect` per access, the copy as
-  `operator=` or a setter, union rect; assigning `r.size` before `rp->pos` gives r11/r13 (45) but `rp->pos` is then stored after the reload.
-  Also ruled out: the point and size as separate `NvPoint`/`NvSize` locals or constructor temporaries, with by-value, reference or copy-constructor
-  setters (188 at best), and 2,880 mixes of statement order, copy form, `w`/`h` source, point type and rect access (8 at best).
-  Matched 792/800 halfwords (lines 1..144 and 159..800 byte-identical): four separate `if (__builtin_expect(..., 0)) return 0x8000000f;`,
-  plain `if (nv_trace_guard == 0)`, `if / else if` chains for both `c->monitor` blocks, `CNvmRenderManager::SetOutput` with virtual
-  `NvRenderIf::create(..., c->direct ? this : 0, c->direct == 0, rp->size.w, rp->size.h, &info)` (cast after ternary gives the null-safe
-  `tst r14, r14` base adjust; separate `w, h` args match the arg push order), `NvOutInfo info` before `NvRect r`, `NvPoint` (`int`) +
-  `NvSize` (`unsigned long`), distinct enums for `monitor`/`x0`/`x16`/`x24`, `long id`, and `m.x24` before `m.x16`.
+  loads, field-wise copies through `NvRect` pointers keep the registers but still hoist two loads.
   Remaining 8 halfwords (lines 145, 147, 153-158): `(r11, r13)` vs `(r6, r4)` and `r.size` stores (`@(32,r15)/@(36,r15)`) vs `rect.pos`
   stores (`@(16,r14)/@(20,r14)`) are swapped because `rp->pos = r.pos` precedes `r.size = w, h` in `24.greg` (putting `449` live across `w, h`
   so `442` takes `r7` and forces `rp` into `r5`, but making `449` close before `w, h` in `rnreg`). Ruled out: `r.size` before `rp->pos`
@@ -785,13 +764,13 @@ they wait for a separate agent with a fresh approach.
   `nv_ps_stream_parse.cc` (Parse loop, 0x81263e0): a `while (NV_SUCCEEDED(r = Sync()) && (code = p->code) != 0x1ba
   && code != 0x1b9)` loop, which `expand_end_loop` rotates so the switch and its arms come ahead of the Sync block
   in regrename's walk, and an `int` Skip (its `r0` call address can't be renamed).
-  **Parked.** `FUN_08126560` (ParseBuffered state machine, `park/nv_ps_stream_parse_buffered.cc`): 147 of 1264 halfwords,
-  84 lines, 19 with registers masked, exact size. The start-code loop comes after the switch on `state` and every case
+  **Parked.** `FUN_08126560` (ParseBuffered state machine, `park/nv_ps_stream_parse_buffered.cc`): 72 of 1264 halfwords,
+  77 lines, 14 with registers masked, exact size. The start-code loop comes after the switch on `state` and every case
   leaves with `break`; with the loop inside `case 1` the spill slots of `case 8..10` and `case 0xb9` swapped. Left: the
-  original has two registers holding 1 around the two `nv_trace_get()` of the failure block (`mov #1,r9` right after
-  `cmp/pz r12`), so the address of `nv_trace_nop` finds no register there; ours has one. `bool f = true; if (!NV_FAILED(r))
-  f = false; if (f == true)` gives that instruction (87 to 93 halfwords), but `17.cse2` then merges the two. Ruled out:
-  about 2,700 forms of that test, the resync block as a loop, `else if`, `r = Sync()`, all case orders of both switches.
+  original has two registers holding 1: `r9`, set right after `cmp/pz r12`, is `x0` and the guard byte of the first `nv_trace_get()` and the guard byte of the second,
+  `r14`, set for the range test of `r`, is `x0` of the second. An empty asm keeps the first apart (this draft, with the guard byte of the first still from the other
+  register); with the right assignment the second `x0` loads its 1 again (122). Ruled out: about 2,700 forms of the failure test, 950 of the two constants, the resync block as a
+  loop, `else if`, `r = Sync()`, all case orders of both switches.
 - CNvH264dec (`nv_h264dec_*.cc`, vtable d_082b29cc; bases at 0, thread +4, interface +68): owner 72, decoder 76,
   event 80, free queue 88, message queue 92, params[11] 0x8c, flushing 184. `__builtin_memset` on params gives the
   alternating zero stores; queue instances want `q->buf[q->wr] = *v; q->wr++;`. `nv_h264dec_set_param.cc`
@@ -859,14 +838,7 @@ they wait for a separate agent with a fresh approach.
   written inline (a `blk` member helper schedules the header loads early). The BSI parse
   (`nv_ac3_hdr_parse.cc`) stores its last bitfield, `lfeon`, as a mask through an `unsigned *` cast of the word.
 - NV source G (vtable 0x82b02ac, `nv_src_g*.cc`, `nv_dmx_src_c.cc`): a `__attribute__((may_alias))` int field keeps a
-  load outside a split 64-bit store where file-wide `-fno-strict-aliasing` breaks the NvPtr releases. **Hard-parked.** Rounds h2, h4, h6, h7, h8, h10. `FUN_080fd3e0`
-  (seek to time, `src/io-media-nvidia/park/nv_src_g_seek.cc`, asm-free, 104 halfwords but 7 normalized): `pos = s->x35c + idx * s->x350;` and a
-  `volatile` read of `p2`/`p3` in the wait loops make everything up to the end of the first loop and the whole index arm identical. Left: ours
-  loads `b` a second time after each loop, the rest is shifted by that load. The original reads the pointer once, through an address computed inside the loop
-  (`&s->p2`, turned into `@(r0,r14)` after reload). The second read has to survive cse2 and die in postreload, or the address has to
-  be used after the loop. If the constant 0x314 needs a reload into r0 (plain `!s->p2`, 77-83 halfwords), the reload registers at the top move from r1 to r0.
-  Ruled out: `b` assigned from the volatile read (address hoisted), the volatile read second, pointers or references to `p2`/`p3` (they take r13), with or
-  without `release()` through them, `may_alias` reads, `done` flags, top-tested loops.
+  load outside a split 64-bit store where file-wide `-fno-strict-aliasing` breaks the NvPtr releases.
 - NV demux (ASF/AVI) source (`nv_dmx_src*.cc`): ctl 0x88, demux 0x8c, ev 0xa20, queue 0xa3c, NvPtrs 0xaa4/0xaa8, dur
   0xaac, step 0xab4, skip 0xabc, trick 0xac0, has_audio 0xac8, video info 0xacc-0xae0, blob flag 0xae4 + 1024 bytes,
   format tag 0xee8, audio 0xeec-0xef8, time 0xefc, valid 0xf04. `nv_dmx_src.cc` needs `-fno-strict-aliasing`;
@@ -1199,14 +1171,10 @@ they wait for a separate agent with a fresh approach.
   order and registers of the rectangle and plane sizes). In mode 0 the original stores `x1`, `y0`, `y1`, `luma.w`, `x0`,
   `luma.h`, `luma.pitch`, `mb.w`, `mb.pitch`, `mb.h` and halves `luma.h + 1` with a signed shift. About 40,000 valid
   statement orders and `int`/`unsigned`/`short` locals tried; forms at 180 or less with worse lines read a field before it is set.
-- Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`, 14, normalized 4: `nv_mmap` is `pure`, which gives the stack
-  pointer its own copy. The original computes the mask, difference and sum first and only then copies the high word to r7 and r9; ours copies
-  it before the difference. Ruled out in over 1,000 forms: the length from the low word first, a saved low word, struct or union words,
-  separate word parameters, two 64-bit variables, inline align helpers, `end - base`,
-  parameter types of the two callees, 3000 more), `FUN_0815cac0`
-  (`nv_rm_mmap.cc`, 47, normalized 7: one more callee-saved register, so `sprintf` and `shm_open` get separate ones; own result or name
-  variables, the fifth register is a value live from the entry to the last call, which with an asm placeholder gives 21; `prot` and `sfd` placement, `switch` or `if` on the flags and helpers none; 3700 combinations of the `prot`, `sfd`, name and `mmap` result forms never bring the extra register; `nv_rm_map_add.cc` took `long`
-  `start`/`end` fields for its store interleave).
+- Parked in `park/`: **Hard-parked.** `FUN_0815c120` (`nv_rm_map_region.cc`, 10, normalized 4; `nv_mmap` has a 64-bit length and is not
+  `pure`: only two renamer picks (low word r6, high word r11) and the place of the high word's copy after the add differ. Ruled out: over 1,000 forms of
+  length, words, helpers and parameter types, about 17,000 orders of the offset and address copies). `nv_rm_map_add.cc` took `long`
+  `start`/`end` fields for its store interleave.
   `nvma_ring_wait_fence.cc` returns
   early under `__builtin_expect(..., 1)` and loops `while ((r->fence = r->dev->hw.fence + r->fence_base) < target)`:
   the assignment in the loop test hoists 0x33c and the ops address above the first test.
@@ -1725,14 +1693,10 @@ they wait for a separate agent with a fresh approach.
   block walk order replays that, so the original's address load overlaps more of the block (computing `h`
   before the `mbaff` store or from `slice->field` breaks the rest, 225+). A search over accessor forms of the field and `mbaff` flags, the
   division, the wait loop and the store orders (4400) stays at 40; so does swapping the arms of either `if`.
-- Parked: `park/nv_h264_implicit_wp.cc` (`FUN_081e5800`, implicit weighted-prediction weights), clean C++ in the shapes of the
-  matched `nv_h264_direct_temporal.cc`: hw 107, norm 5, flow and size equal. Only a register rotation is left: the original has
-  `cur` r10, `par` r11, `ref` r12; ours allocates `ref` first (priority 60000/58 against 122304/128 and 120108/143). A
-  `__builtin_expect` on the scaled arm puts `ref` last but swaps `cur` and `par`, so the original predicts that arm below 0.9 and above
-  ours. Predicates, early-return helpers, `bool IsLong` and an expect on each of the three tests don't reach it; a `short tx` is 65
-  but adds an `exts.w`, `-fno-rerun-cse-after-loop` 58. `ref` would go last with a life of 72 insns, or with the scaled arm
-  taken 46-62% of the time (250 more shapes tried). Expects on every combination of the tests (5400) and statement orders of the
-  field arm (7700) stay at 107.
+- Parked: `park/nv_h264_implicit_wp.cc` (`FUN_081e5800`, implicit weighted-prediction weights), 28 of 368 halfwords. An empty asm on `cur` and `par` ahead of
+  `pc` gives the register allocation (107 to 62). Left is the last clip: the original loads -1024 into `r12` and copies it to the result ahead of the division, with -6 and 1023
+  loaded behind it. That is a second load of the constant which postreload turned into a copy, so the bound and the result were two constants before allocation; an asm on the bound (this draft)
+  keeps them apart but its register is then not renamed. A zero only combine sees (120 forms) is 52: postreload merges them the other way round.
 - `nv_h264_pred_mv.cc` (motion-vector prediction with the 16x8/8x16 rules): separate neighbour locals (a `{n, x,
   y, mv, ref}` struct per neighbour lets cse address `C.ref` and `C.mv` from `&B.ref`), element-wise `out` copies,
   and the `w == h` call first as its own then-arm, the four rules and the shared call in the `else`.
@@ -1843,13 +1807,6 @@ they wait for a separate agent with a fresh approach.
   out-of-line `sp_proxy(sr_title *)`, so the C1 binds to `nv_sprm_proxy.cc`'s symbol (a `FUN_082622c0` `.set`
   fails the link: it is not in a unit). Its destructor is `throw()`: out of line (`.set` to 0x8266d00) in the
   proxy unit, inline (the two base vptr stores) in `CHli`. The command line counter is declared before the proxy.
-- Parked `park/nv_sprm_proxy_gprm_set.cc` (`FUN_08266240`, the GPRM set/arithmetic op switch): 119 of 686 halfwords, 43 lines,
-  exact size. Cases in numeric order, `return` on every failure, the operation written in both arms of `if (c != 0)`,
-  the counter check expected false. Left: `b` and `g` swap r14/r13 (`g` 17 refs over 323 insns allocates just before `b`,
-  13 over 489; `int g` gives the right registers but loses the `mulu.w` and the plain `mov` for `set`), and the
-  `imm` test of case 2 lacks its own load of 0x80000044, which postreload deletes because r0 still holds it from the
-  `c` test. Ruled out for case 2: nested, `||`, `else if`, expects, dead arms, shared labels at the end, in the middle
-  or in `default` (a shared label for `c` brings this load back and loses the one before it).
 - `nv_sprm_proxy_gprm.cc` (0x82667a0..0x8266840): the proxy's GPRM read and title register read, through the
   owner base at +4.
 - The typeinfo names give the IFO table classes: `CVtsi_Mat`, `CVts_Ptt_Srpt`, `CVts_Pgcit`, `CVtsm_Pgci_Ut` and

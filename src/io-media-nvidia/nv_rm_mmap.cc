@@ -85,8 +85,6 @@ nv_map *nv_map_region(nv_clidev *c, nv_map **l, int region, unsigned int len, un
 void nv_clidev_close_fds(nv_clidev *c, int fd) __asm__("FUN_0815c7e0");
 void nv_clidev_destroy(nv_clidev *c) __asm__("FUN_0815c860");
 
-
-
 static inline nv_clidev *nv_clidev_find(int id)
 {
     for (nv_clidev *c = nv_clidevs; c; c = c->next)
@@ -95,8 +93,8 @@ static inline nv_clidev *nv_clidev_find(int id)
     return 0;
 }
 
-void *nv_mmap(int fd, unsigned int region, unsigned long long off, unsigned int len, int x, unsigned int flags, int id) __asm__("FUN_0815cac0");
-void *nv_mmap(int fd, unsigned int region, unsigned long long off, unsigned int len, int x, unsigned int flags, int id)
+void *nv_mmap(int fd, unsigned int region, unsigned long long off, unsigned long long len, unsigned int flags, int id) __asm__("FUN_0815cac0");
+void *nv_mmap(int fd, unsigned int region, unsigned long long off, unsigned long long len, unsigned int flags, int id)
 {
     void *r = (void *)-1;
     switch (region) {
