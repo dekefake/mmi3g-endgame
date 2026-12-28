@@ -7,6 +7,7 @@ from glob import glob
 from harman import Harman, cflags
 from placed import Placed
 from runtime import ABS, CRT, Runtime
+from sss import SpeechLibrary
 
 ENVIRONMENT = ["BINUTILS_2_13_2_1", "BINUTILS_2_15", "BINUTILS_2_16_1", "BINUTILS_2_17", "GCC_2_95_3",
                "GCC_2_95_3_QNX_NTO", "GCC_2_95_QNX_SRC", "GCC_3_3_5", "GCC_3_3_QNX", "GCC_3_3_QNX_SRC", "GCC_3_4_4",
@@ -70,7 +71,7 @@ def python_tool(path):
     return found
 
 
-class Component(Runtime, Harman, Placed):
+class Component(Runtime, Harman, Placed, SpeechLibrary):
     gcc, ld = "3.4", "2.16.1"
     ABS, CRT = ABS, CRT
     cflags = staticmethod(cflags)
