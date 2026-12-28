@@ -10135,6 +10135,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameLine_writeOutlines.cc
 split src/MMI3GApplication/mapviewer/CGMapCollisionGrid_setEntries.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_collect.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_refresh.cc
+split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_refreshFaces.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_draw.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_keepCentral.cc
 split src/MMI3GApplication/mapviewer/CGFaceRenderer_drawShadow.cc
