@@ -3480,7 +3480,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 - Registers swapped: `08e823ac` initializeNobss (r9/r10; the settings value is read from
   0x987496c with `mov #188,r0; mov.l @(r0,r1)` in both branches) 62.
-- `08e8401c` splitSeconds 30 (190 vs 192 insns with `int total = seconds;` before `if (seconds < 0) return;`): `year` lives in `@r14` after the leap year test because the three `dmuls` 64-bit pairs take `r7:r8`, `r9:r10`, `r11:r12` (ours takes `r6:r7`, `r8:r9`, `r11:r12`, leaving `r10` for `year`). Ruled out: `cycles`/`rest` locals, `unsigned`/`short` `year`, `%=` vs `-=`, `-fno-cse-skip-blocks`, `-fno-gcse`, `-fschedule-insns`, `-O2`, `-gcc=3.3`.
 - `08e8a2e0` watchDebugLevel 35 with `-fno-gcse` and the wait in an inline function that returns the "still open" flag in a `for` over all
   opened files: all that is left is that the firmware keeps the addresses of three functions and of `g_isEnabled` in registers, which gcse does.
   With gcse 49: the flag has to be a `char` to be tested again, and the address of the file set is shared with the text buffer's.

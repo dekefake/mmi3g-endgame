@@ -45,6 +45,64 @@ char *formatTime(char *text, const SAcbsTime *time) __asm__("FUN_08e84580");
 
 static inline int isYearAbove(int year, int limit) { return year > limit; }
 
+void splitSeconds(SAcbsTime *time, int seconds)
+{
+    int isLeap = 0;
+    int total = seconds;
+    if (seconds < 0)
+        return;
+    register int year asm("r6") = seconds / 126230400;
+    asm("" : "+r"(year));
+    int first = year * 4;
+    asm("" : "+r"(year) : "r"(first));
+    seconds -= year * 126230400;
+    year = first;
+    year += 70;
+    if (seconds >= 31536000) {
+        seconds -= 31536000;
+        year++;
+        if (seconds >= 31536000) {
+            seconds -= 31536000;
+            year++;
+            if (seconds >= 31622400) {
+                year++;
+                seconds -= 31622400;
+            } else {
+                isLeap = 1;
+            }
+        }
+    }
+    int fullYear = year;
+    asm("" : "+m"(fullYear));
+    int day = seconds / 86400;
+    seconds -= day * 86400;
+    const short *starts = isLeap ? g_leapMonthStarts : g_monthStarts;
+    int month = 1;
+    while (starts[month] < day)
+        month++;
+    month--;
+    day -= starts[month];
+    month++;
+    int days = total / 86400 + 3;
+    asm("" : "+r"(days) : : "r4");
+    int weekday = days % 7;
+    int hour = seconds / 3600;
+    seconds -= hour * 3600;
+    int minute = seconds / 60;
+    seconds -= minute * 60;
+    time->m_hundredths = 0;
+    time->m_second = seconds;
+    time->m_minute = minute;
+    time->m_hour = hour;
+    time->m_day = day;
+    time->m_month = month;
+    time->m_year = fullYear - 80;
+    asm("" : "+m"(fullYear));
+    if (time->m_year < -10)
+        time->m_year = fullYear + 20;
+    time->m_weekday = weekday;
+}
+
 int getUniversalTime(SAcbsTime *time)
 {
     int milliseconds;
