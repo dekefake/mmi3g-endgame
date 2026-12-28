@@ -2351,16 +2351,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - Skipped: functions starting at `A-4` (`0805f8d4` family of 40, `0820dd66`), static initializers (`080b3b40`,
     `081820b8`, `083276fc`).
 
-- `082caf38` (reads a crossing from the route): 36 lines differ, blocks, frame and nearly all registers agree. Draft `out/keep/082caf38.cc` of the
-  t3/mmi-opus23 worktree. Shapes that hold: kind tests as `isMain(way) || !classOf(way)` through inline helpers, the way id from separate
-  `m_id` and `m_isForward` values, the share data from `m_isDouble` (188) on through its own struct pointer in the tail, `setReadModes` returning
-  `int`, the other way looked up in `int other = 0;` before the loop with `if (other)` after it.
-  Left: the second fork loop keeps the way flags in `r2` over the mode test. `int flags = m_tree.m_way.m_flags` in the `else` block
-  (`082caf38_flags.cc`) gives that code, but takes a reference from the reader, which then loses `r13` to the route position (0.1821 against
-  0.1832). `headingAt(route, cross->m_index)` gives `r13` back but changes the heading start (65 lines).
-  Also left: `start` in `r0` against `r1` at its first test, the operand registers of the last way id, `r1`/`r2` of the place compare, and
-  two instruction orders (`wayAt` after the first loop, first counter way read).
-
 - `082ca098` (entrance way of a cross): blocks and calls agree; reloads take `r0`/`r7` where the original takes `r1`-`r3`, and the
   members at 52 and 54 of the best way are addressed in other steps. The walk object needs 48 unused bytes for the frame size.
   Ruled out: `short` against `int` locals, a by-value struct argument, a pointer to the best way.
