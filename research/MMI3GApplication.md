@@ -3165,16 +3165,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   with label accessors (`left()`, `bottom()`), bit-fields for the panel byte and the height flag, and an `int` copy of the
   label count. Left: `100` hoisted out of the layout loop (r12), the order of the outer rectangle's point and size, and the
   reload registers that follow. A named point and size, a rectangle helper and the operand orders of the sums were tried.
-- `0928135c` (`CGMapNameCollection::writeStreet`): 41 of 264 lines, 27 with an `int` store to the item's last field and a pointer local for the
-  points. The firmware computes the address `r14 + 24` of the item's name count into a register at each use, ours stores through `@(r0,r14)`;
-  the order around the address of the points before `readPoints` differs too. Ruled out: `volatile`, helpers, references,
-  declaration orders, `-fno-gcse`, `-fno-cse-*`, `-O2`,
-  bitfields, `short`, unions and nested structures for the item, path breaks by helper predicates.
-  A `while` loop with its own `i++` is nearer than the `for` loop.
-  Now 11 points (draft `out/drafts/0928135c.cc`): outer `while` with `i++` inside, inline `lineOf` returning `unsigned short`, a reference to the found
-  item in the inner `for (;;)`. Left: the count is read as `r14 + 24` in the firmware and `r11 + 20` in ours. About 250 more forms ruled out.
-  Also ruled out: about 3,700 mixes (the item through a reference, a pointer or a helper per use; the count by reference, pointer or inline helper). Left:
-  `r14+24` against `r11+20`. Draft `out/keep/0928135c.cc`.
 - `09280c18` (`CGMapNameCollection::setTiles`): first draft only, about 310 of 695 lines (698 instructions against 695). The structure is right: two
   passes over the current tiles and the requests, compared by kind first, then by 64-bit id, with kind 4 as the default for
   an index out of range; `isKept` is `i >= 0` of the inner loop's counter. The frame is 4 bytes too small (`this` in r12, not

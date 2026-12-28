@@ -16271,3 +16271,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A stack slot further along than ours, frame larger by a few bytes**: an unused local struct declared after the object
   (`requestRouteNewTrip`).
 - **A clobber tied to a value** (`asm("" : "+r"(days) : : "r4")`) can be scheduled freely, a bare clobber cannot.
+- **A member address (`mov r14,rN; add #24,rN`) formed at two uses, ours shares it through gcse, and a constant flag fixes the use but shifts registers at the top of the function**: any
+  jump gcse folds runs cse once more over the whole function. The second computation belongs to a value only the life pass deletes: a counter that is summed and never read
+  (`int names = 0; ... names += item.m_nameCount;` in the loop). It is a set of its own during gcse and leaves neither code nor a changed jump. The same dead sum
+  gives any variable an extra reference until flow (`CGMapNameCollection::writeStreet`, 2 to 0 after 4,000 other forms).
