@@ -2660,13 +2660,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 
 ## Spare part number (`diag/CMUSparePartNumber*`, 0x8954000-0x8956000)
 
-- Parked: `089544b0` (number received): the string iterator is in `r8` and the "000" temporary in `r9`, ours swaps them.
-  Ruled out: named temporaries, references, inline helpers around `advance` and `replace`, the iterator as an unnamed
-  temporary stepped by an inline helper, `CHBStringIterator position(...)`, an explicit `CHBString("000")`, a
-  `CHBString &` local for the member. Both address pseudos have 4-5 references, so the shorter-lived string temporary is
-  allocated first and takes r8; the firmware's order needs the temporary's address to have one reference fewer.
-  An inline helper `(iterator &, string &, const CHBString &text)` that advances and replaces gives the right registers, but constructs "000"
-  before `advance`; with a `const char *` parameter the swap is back.
 - Skipped: `08955030` and `089545e4` (their first
   instructions belong to the function before).
 

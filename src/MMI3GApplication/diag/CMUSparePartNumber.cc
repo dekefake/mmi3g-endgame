@@ -1,10 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN19CPersistenceRequestC1Ex=0x0895419c _ZN28CMUSparePartNumberFileReaderD1Ev=0x08955370 _ZN25CMUSparePartNumberHandlerD1Ev=0x08954aa4 _ZN17CReferenceCounterI28CMUSparePartNumberFileReaderED1Ev=0x089549e8 _ZN17CReferenceCounterI25CMUSparePartNumberHandlerED1Ev=0x08954ab4 _ZN17CReferenceCounterI7CFileIOED1Ev=0x089552c8 _ZN17CReferenceCounterI28CMUSparePartNumberFileReaderE7releaseEv=0x08954a14 _ZN17CReferenceCounterI25CMUSparePartNumberHandlerE7releaseEv=0x08954ae0 _ZN17CReferenceCounterI7CFileIOE7releaseEv=0x089552f4 _ZN22CSparePartNumberResultC1EP13CDiagResponse=0x08954d64 _ZN24CSparePartNumberListenerC2Ev=0x08955010 _ZN17CSparePartNumbersC2Ev=0x08954278 _ZN14CReaderPointerC1EP28CMUSparePartNumberFileReader=0x0895476c _ZN20CDiagResponsePointerC1EP13CDiagResponse=0x089547c4 _ZN28CMUSparePartNumberFileReaderC1Ev=0x089553c8 _ZN18CMUSparePartNumberD1Ev=0x08954ca4 _ZN18CMUSparePartNumberD0Ev=0x08954bc8 _ZTV18CMUSparePartNumber=0x096e6c58 _ZN24CPersistenceRequestQueueD1Ev=0x089541e8 _ZN22CSparePartEventHandlerD2Ev=0x089542b8 _ZN25CSPHPersistenceClientBaseD2Ev=0x087189b4 _ZN22CSparePartNumberResultD2Ev=0x08954b70 _ZThn16_N18CMUSparePartNumberD1Ev=0x08954c98 _ZThn16_N18CMUSparePartNumberD0Ev=0x08954bbc _ZThn44_N18CMUSparePartNumberD1Ev=0x08954c8c _ZThn44_N18CMUSparePartNumberD0Ev=0x08954bb0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN19CPersistenceRequestC1Ex=0x0895419c _ZN28CMUSparePartNumberFileReaderD1Ev=0x08955370 _ZN25CMUSparePartNumberHandlerD1Ev=0x08954aa4 _ZN17CReferenceCounterI28CMUSparePartNumberFileReaderED1Ev=0x089549e8 _ZN17CReferenceCounterI25CMUSparePartNumberHandlerED1Ev=0x08954ab4 _ZN17CReferenceCounterI7CFileIOED1Ev=0x089552c8 _ZN17CReferenceCounterI28CMUSparePartNumberFileReaderE7releaseEv=0x08954a14 _ZN17CReferenceCounterI25CMUSparePartNumberHandlerE7releaseEv=0x08954ae0 _ZN17CReferenceCounterI7CFileIOE7releaseEv=0x089552f4 _ZN22CSparePartNumberResultC1EP13CDiagResponse=0x08954d64 _ZN24CSparePartNumberListenerC2Ev=0x08955010 _ZN17CSparePartNumbersC2Ev=0x08954278 _ZN14CReaderPointerC1EP28CMUSparePartNumberFileReader=0x0895476c _ZN20CDiagResponsePointerC1EP13CDiagResponse=0x089547c4 _ZN28CMUSparePartNumberFileReaderC1Ev=0x089553c8 _ZN18CMUSparePartNumberD1Ev=0x08954ca4 _ZN18CMUSparePartNumberD0Ev=0x08954bc8 _ZTV18CMUSparePartNumber=0x096e6c58 _ZN24CPersistenceRequestQueueD1Ev=0x089541e8 _ZN22CSparePartEventHandlerD2Ev=0x089542b8 _ZN25CSPHPersistenceClientBaseD2Ev=0x087189b4 _ZN22CSparePartNumberResultD2Ev=0x08954b70 _ZThn16_N18CMUSparePartNumberD1Ev=0x08954c98 _ZThn16_N18CMUSparePartNumberD0Ev=0x08954bbc _ZThn44_N18CMUSparePartNumberD1Ev=0x08954c8c _ZThn44_N18CMUSparePartNumberD0Ev=0x08954bb0 */
 #include "CMUSparePartNumber.h"
 
 extern const CHBTraceInfo traceDtor __asm__("d_09d04e54");
 extern const char sCMUSparePartNumberDeleted[] __asm__("s_096e6dd8");
 extern const CHBTraceInfo traceRequestNumbers __asm__("d_09d04e48");
+extern const CHBTraceInfo traceNumberReceived __asm__("d_09d04e24");
+extern const char sZeroZeroZero[] __asm__("d_096e6d54");
+extern const char sMuSparePartNumber[] __asm__("s_096e6d58");
 extern const CHBTraceInfo traceResponseReadString __asm__("d_09d04e30");
 extern const CHBTraceInfo traceToString __asm__("d_09d04e3c");
 extern const CHBTraceInfo traceResponseReadArray __asm__("d_09d04e30");
@@ -56,6 +59,23 @@ void CMUSparePartNumber::requestNumbers()
         requestReadString(3, PERSISTENCE_SPARE_PART_NUMBER);
         m_requests.append(new CPersistenceRequest(PERSISTENCE_SPARE_PART_NUMBER));
     }
+}
+
+void CMUSparePartNumber::numberReceived(const CSparePartNumberData &data)
+{
+    CHBTrace trace(&traceNumberReceived);
+    request(0x80000005, false);
+    request(0x80000003, false);
+    if (data.isKnown()) {
+        if (!data.number().isEmpty()) {
+            m_sparePartNumber = data.number();
+        } else {
+            CHBStringIterator it = m_sparePartNumber.begin();
+            m_sparePartNumber.replace(it, 3, (it.advance(it, 3), sZeroZeroZero));
+        }
+    }
+    trace.info(sMuSparePartNumber, m_sparePartNumber.c_str());
+    (*m_response)(DIAG_KEY_SPARE_PART_NUMBER, m_sparePartNumber, 0);
 }
 
 void CMUSparePartNumber::responseReadString(int, long long key, const CHBString &value, const int &error)

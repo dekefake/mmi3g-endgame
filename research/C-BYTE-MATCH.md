@@ -15950,3 +15950,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   place, test the member through `volatile` there: the swap disappears although the load stays.
 - **A callee-saved register saved but never used**: the second word of an 8-byte value (`long long` or a two-word struct
   copied whole) of which only the first word is read. It keeps the pair through allocation, and its priority counts double.
+- **A temporary object's address in the second register, the longer-lived iterator's in the first**: the address of a
+  `CHBString` temporary is formed before its constructor arguments are evaluated. If an argument does the step
+  (`text.replace(it, 3, (it.advance(it, 3), "000"))`), the address lives longer, loses priority, and the constructor still runs
+  after the step.
