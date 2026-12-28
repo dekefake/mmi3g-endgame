@@ -38,9 +38,10 @@ Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-po
 
 ## io-media-generic
 
-QNX's io-media with its stock graph modules, on the 3G Basic only (`make bnav io-media-generic-verify`). The Bluetooth module
-(`a2dp_player`) is C; the rest stays asm and is not planned. Links with ld 2.15, GCC 2.95 `-O1 -fno-function-cse
--fno-delayed-branch` as mme-becker (`research/io-media-generic.md`).
+QNX's io-media with its stock graph modules, on the 3G Basic only (`make bnav io-media-generic-verify`). What it shares
+with `io-media-nvidia` and mme-becker builds from their sources (`src/io-media/`). Its own graph modules (track players,
+track copier, file writers, `cdda_parser`, `queue_filter`, `wms_streamer`) stay asm and are not planned. Links with ld 2.15,
+GCC 2.95 (`research/io-media-generic.md`).
 
 ## SSSProcess
 

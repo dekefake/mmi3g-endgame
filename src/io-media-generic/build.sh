@@ -65,6 +65,7 @@ compile() {
     local addr=$1 src=$2 rest=$3
     local name=c_$addr sections= flags= path f
     local cflags=() asflags=() redef=()
+    case $addr in v_*) name=$addr addr=${addr#v_} ;; esac
     for f in $rest; do
         case $f in
             .*=*) sections+=" $f" ;;
@@ -110,7 +111,7 @@ while read -r addr src rest; do
         wait -n
         jobs=$((jobs - 1))
     fi
-    echo "c/c_$addr.cplace" >> names.txt
+    case $addr in v_*) echo "c/$addr.cplace" ;; *) echo "c/c_$addr.cplace" ;; esac >> names.txt
     compile "$addr" "$src" "$rest" < /dev/null &
     jobs=$((jobs + 1))
 done < "$cobjects"

@@ -296,7 +296,7 @@ known `nv_dev_fwd33.cc` 0.89) and `nv_gdc_mem.cc`'s known `nv_vp1_get.cc` (0.83)
   links, already in C as `src/mme-becker/mpega_*.c`: port those (`mpa_parse_frames.c` matched as is, with an
   `int`-sized `long long len` kept on the stack and the string literals as `s_` externs).
 - The mediafs code (0x8046000-0x804a840) is QNX's GCC 2.95 at `-O1` (`-gcc=2.95 -O1`), `struct mfs` in
-  `src/io-media-nvidia/mediafs/mediafs.h`.
+  `src/io-media/mediafs/mediafs.h`.
 
 - `nv_uni` members inline as `std::basic_string<unsigned short>` (`nv_str3_item_ctor.cc`): its default constructor
   takes `_S_empty_rep_storage` at 0x83807e8, `std::string`'s is the import at 0x83805e8; the copy constructor

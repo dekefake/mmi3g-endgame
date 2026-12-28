@@ -200,9 +200,10 @@
 080755e0 .cache/libgsm-1.0.10/src/gsm_destroy.c -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
 08075600 .cache/libgsm-1.0.10/src/gsm_option.c -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
 080756a0 .cache/libgsm-1.0.10/src/decode.c -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
-08075860 .cache/libgsm-1.0.10/src/long_term.c -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc -redefine-sym=gsm_DLB=d_08090650 -redefine-sym=gsm_QLB=d_08090658
-08076820 .cache/libgsm-1.0.10/src/rpe.c -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc -redefine-sym=gsm_FAC=d_08090686 -redefine-sym=gsm_NRFAC=d_08090676
+08075860 .cache/libgsm-1.0.10/src/long_term.c -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
+08076820 .cache/libgsm-1.0.10/src/rpe.c -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
 08077380 .cache/libgsm-1.0.10/src/short_term.c -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
+v_08090600 .cache/libgsm-1.0.10/src/table.c .data=08090600 -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
 080781e0 .cache/libgsm-1.0.10/src/add.c .rodata=0808cf24 -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
 08078700 src/mme-becker/mpega_parser_util.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08078840 src/mme-becker/mpega_frame_bitrate.c -qnx -O2 -fno-function-cse -fno-delayed-branch
