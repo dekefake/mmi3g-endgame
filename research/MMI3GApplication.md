@@ -2727,10 +2727,6 @@ Parked:
 `tools/genstaticreg.py <address> <function> <trace prefix> <out.cc>` writes the registration kind; `-e <address>` lists the
 calls of any other. Parked:
 
-- `08d21210` (distance rounding tables `09d0cf6c`, `09d0cef4`, `09d0ce90` and units `09d0ce60`): real static arrays with
-  `-fno-regmove` match except for the guard (`mov r12,r1; and r8,r1` for `and r12,r8`), and need their `.ctors` entry dropped.
-  An inline `set()` per element with a `--remaining` counter after each has the right guard; the registers of the stores
-  differ. Ruled out: all store orders, base pointers and references, placement `new`, a running element pointer, `-fno-gcse`.
 
 ## Device data and recorder events (0x08480000-0x084fffff)
 
@@ -3037,6 +3033,14 @@ Differences are the number of instructions of the best draft that differ.
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
 - Swept without a match over `08ca1bf8`, `08d57f54`, `09287888`, `092b0fe4`,
+
+- Parked `08d5d734` (`CGXvpParser::parsePaths`, the path decoder of the vector pictures, operations 0 to 6: end, move, line, quad,
+  cubic, smooth quad, smooth cubic): 35 lines, all of them `r11` and `r12` swapped between `y` and the first fixed y value. Settled:
+  points as temporaries of a class with constructor and destructor (without a destructor their slots are not shared), fixed values
+  as `int`s of the whole function with plain `<< 12` (an inline conversion splits them per case), block-local sums in move and line.
+  `y` needs a higher allocation priority than the fixed value (0.542 against 0.561). Building the last point first gives the right
+  registers but the wrong store order. Ruled out: order of the assignments in each case, `y += ...`, named points, `2 * y`.
+- Swept without a match over `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
   `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
 - Parked `08d52a30` (adds a text part to a line of a sign, about 45 lines): the address of the zero position at frame offset 56 is kept in `r9`
