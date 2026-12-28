@@ -16059,3 +16059,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   file was built with `-fno-loop-optimize`, or the loop is a `goto`.
 - A 32 bit value kept in a register pair whose upper half is `mov #0`: it was a named `unsigned long long` variable. Dividing by the 32 bit
   value directly widens it at the call and changes the priorities of all other registers.
+- Registers of values that are hoisted above a branch (`PRE/HOIST` in the `-dG` dump) follow the order in which their expressions first
+  appear. When `index + 4` is updated in place instead of in a register of its own, permute the statements at the end of the loop
+  (`index += 4; source += isLow; isLow ^= 1;`) and write the last store through the index (`image[index + 3]`) instead of the pointer.
+- The same local in the same register in two `case` blocks: declare it once before the `switch`.

@@ -3525,10 +3525,6 @@ Differences are the number of instructions of the best draft that differ.
     (margin for outline 1 and 2, then `CGMapJVOverlay` 24 as horizontal and 28 as vertical alignment, 44 as baseline). The firmware keeps
     `x` and a second copy of the rectangle's `x` in two registers, ours merges them; it tests `alignment & 1` with `tst #1,r0`. Ruled out:
     alignment helpers by value and by reference, `switch`, conditional expressions, direct member reads.
-  - `08cfa844` (`blendGlyph(image, format, size, position, glyph, color, limit, isBlended)`, 32 bit and 4444 images, `CGLetterImageCreator`):
-    the control flow matches with a `switch` on the format, `size.m_width + size.m_width % 2` as the 16 bit stride and the weights as
-    `level / 15.0f`; stack slots and registers of both pixel loops differ. Ruled out: a level helper, the pixel pointer before and
-    after the assertion, a stepped pixel pointer.
   - `08cfb088` (`CGLetterImageCache::drawLetter` on a draw context): a `tst` of `isRotated` is scheduled earlier and
     `isRotated ? 0 : angle` branches the other way. Needs a named colour, centre and rectangle parts in each branch, the background
     colour and `baseline + CScreenPoint(1, 1)` as temporaries. Ruled out: other parameter types, an angle
