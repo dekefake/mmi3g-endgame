@@ -16688,3 +16688,13 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **A pointer used once after a loop but computed ahead of it**: write the expression at its use (`memcpy(edge, buf + n - 6, 6)`); loop.c hoists it, and a variable set in front of the loop is scheduled
   differently.
 - **A struct copied from a `const` template with loads moved ahead of the stores**, where the original keeps load and store in pairs: copy through a non-const cast, `*(struct t *)&template`.
+
+### Loops and exits at `-O` (GCC 2.95, Gracenote)
+
+- **A loop whose exit test stays at the top** (not copied to the bottom): the body declares its own variable, `while (1) { int received = 0; ... }`. The
+  block note stops the rotation.
+- **An exit block placed ahead of the loop it leaves**: the loop pass moved `{ ...; break; }` out. `goto done` or a `return` in its place keeps it in the loop.
+- **`bt` to an error block at the end against `bf` over one in place**: `if (p == NULL) return err; else { ... return x; }` gives the first, the same without `else` the second.
+  In a run of such checks the last can be a `goto` to the shared block and the earlier ones `return err;`: the copies are merged, but only the `return`s end the cse block, so
+  the pointer is loaded again after them.
+- **`""` (or any literal) twice in one stretch of `.rodata`**: GCC shares equal literals within a file, so the second one starts another object.

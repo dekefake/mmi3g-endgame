@@ -122,9 +122,8 @@ Proprietary, no public source, not to be decompiled (about 421 KB of code):
 
 - Microsoft's WMA decoder and ASF parser, 08082c20-080a7da0 (152 KB): `WMAFile*`, `WMA_*`, `audec*`, `prv*`, `au*`, `drc*`,
   `ibstrm*`, `ltrt*`, `msaudio*`. FFmpeg's WMA decoders are independent code, not this one.
-- Gracenote eCDDB 4.2.7.6, 0811f7c0 and 081210e0-0816c6a0 (269 KB): the lookup, cache, list, GCSP and XML code, `_dbi_*`/`db_*`,
-  `gnfs`, `gncomm`, the crypto wrappers (`gn_crypt*`, `gnmltc_*`, `gen_random`, `hash_data`) and the obfuscated key loaders.
-  `gnencode_base64_*` (tables `a2bmap`/`b2amap`) and `gnencode_write_UTF8` have no identified public original.
+- Gracenote eCDDB 4.2.7.6, 0811f7c0 and 081210e0-08146060: the lookup, cache, list and XML code. The rest of the library
+  is in the next section.
 
 Parked in the DVD-IFO metadata library (`src/dvdmeta`, 08118280-0811dbc0, all `-O -fno-delayed-branch -fno-exceptions
 -fcheck-new`):
@@ -140,6 +139,30 @@ Parked in the DVD-IFO metadata library (`src/dvdmeta`, 08118280-0811dbc0, all `-
   `do while (0)`, and the block written twice.
 
 `_init`, `_start` and `_fini` come from `qnx/crt`, the PLT stubs from the linker.
+
+## Gracenote eCDDB, 08146060-0816c6a0
+
+In C in `src/gracenote/part2` (`db/` is the local database), next to `src/gnencode`, `src/gnltc` and `src/gnzlib`.
+
+- The platform layer (08168180-0816c6a0) is `-O0 -fno-delayed-branch`, everything before it `-O -fno-delayed-branch
+  -fno-function-cse`.
+- Error numbers are `0x9000 | package << 16 | code`; the package tells which module a function belongs to (2 database, 7 crypt,
+  8 comm, 0x18 GCSP, 0x1a local store, 0x20 data encode, 0x25 offline update).
+- A repeated `""` or format string marks the start of the next original object: the GCSP requests are one object per command.
+- Constants of a C object that another object uses need a global definition with `__asm__("d_<address>")` in the header
+  (`gn_gcsp_header_compression`); static functions shared between split objects take `__asm__("FUN_<address>")`.
+- Kept in asm on purpose, not to be decompiled: whatever loads, stores, builds or fetches keys, client IDs or licences.
+  `load_record_key*`, `load_key_byte`, `load_key_area_*`, `gen_mid2`, `gn_get_client_id`, `gnsys_get_cid_tag`,
+  `gn_set_client_id_file_name`, `crypt_init_record_encrypt`, `crypt_encrypt_record`, `crypt_get_record_encrypted_size`,
+  `convert_toc_from_storage`, `gn_crypt2_*`, `gn_crypt3_*` and `gn_crypt4_*` (except the `*_size` functions), `generate_iv`,
+  `gn_encrypt`, `gn_decrypt`, `gn_ofb_tea`, `gnmltc_decrypt_key`, `gnmltc_encrypt_key`, `gnmltc_genkey`, `gen_random`,
+  `gn_GCSP_generate_client_keys`, `gn_GCSP_load_keys`, `gn_GCSP_store_keys`, `gn_GCSP_convert_XML`,
+  `gn_GCSP_load_validation`, `gn_GCSP_store_validation`, and the two statics of the key exchange (0814de60, 0814e320).
+  The key tables in `.rodata` and `.data` stay with them.
+- Parked: `convert_toc_for_storage` (08154040, 416 bytes), only registers differ. The original keeps the byte count in r12
+  although count (r8) and offset (r9) are dead by then, so it is live from the start of the function there, and `size` is
+  spilled (frame 12 against 8). Ruled out: one or two encrypt sequences, `switch`, `goto`, the byte count initialised,
+  scaled in place or written out at each use, its type and declaration order, `error == 0` first, an early return, a loop around it.
 
 ## Libraries
 
