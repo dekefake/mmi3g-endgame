@@ -3213,9 +3213,6 @@ Differences are the number of instructions of the best draft that differ.
 - `08e21afc` (`responseNav_DiskInfo`): 122 instructions against 123, 23 lines. The original computes the text buffer's address again before
   `setText` and before the destructor, and stores the state through its own address. The found flag before or after the trace, the state
   and the buffer, `int` and `bool`, a separate state assignment and a struct around both were tried.
-- `08e22f70` (`requestRouteNewTrip`): 90 lines. The original gives the two readers separate stack slots (28 and 40, frame 56), ours share one
-  (frame 44). Copy-initialised payloads, inline helpers by value and by reference, a split helper, a ternary and reference-bound temporaries
-  were tried.
 
 - `CGPathStepperBase::setPath` (08d03dac), registers only. With standard flags the address of the second normal coordinate (8(r14)) stays
   in r4 for the whole function where the original forms it at each use; `-fno-caller-saves` fixes that and leaves r2/r3 and r4/r7 swapped
