@@ -2800,26 +2800,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     lines). Inline `be16`/byte readers taking `const unsigned char *&` change nothing, an inline
     `makeWord(low, high)` taking both by value neither (13, or 22 with a byte local), and a `char` or
     `signed char` variable shared with the block size and count low bytes gives 23 to 25.
-  - `0890de20` (`processResponseDataSetWriteBuffer`): matches with a block-local `char id = data[0]` before each call,
-    except the first `dataSetLength` call, where `mov.b @r11,r5` stands before the two length bytes in the original
-    and in the `jsr` slot in ours. Ruled out: id, pointer and length locals in every order, inline readers, casts.
-    Retry: rebuilt from the dump, same single swap (`mov r12,r4` early, `mov.b @r11,r5` in the slot). The sched2 dump
-    shows why: both moves are ready with equal priority and the lower insn number wins; ours has `r4 = this` (99)
-    before `r5 = sext(data[0])` (100) because combine folded the argument's load (96, 97) into the `r5` copy. The
-    original kept the load at its own place, which at the other call sites a temporary's store between load and
-    call does; here nothing is stored in between and the frame (68) has no spare slot. Ruled out now: `this->`,
-    `int`, `unsigned char` and `char` locals before and after the length bytes, a reference and a `const char *` to
-    the id, `*--p` readers, `unsigned short` and `int` lengths, declaration first, explicit casts, a second
-    assignment to the local.
-    Retry 881e (rewritten, same single swap): the scheduler's trace shows `r4 = this` and `r5 = sext(data[0])`
-    tied at the dual-issue slot after `add #-1,r1`, the lower insn number wins and the other ends in the `jsr`
-    slot. The argument expands straight into `r5` behind `r4`, with or without a local. Ruled out now: strict
-    aliasing (moves the stub calls instead), a walking `const unsigned char *p` read for the id before `p +=
-    size - 1`, `int id = (char)data[0]`, a pointer-to-member call. Not tried: a store between the id load and
-    the call, which stops combine folding the load into the `r5` copy (`use_crosses_set_p`), from a type that
-    leaves no instruction behind.
-    A never-running loop (`while (false) { }`) before, between or after the id and length reads gives 8 lines, a block
-    around the three statements and a two-step `received` 4.
     Retry 881ex, read only: the firmware's order is what an unfolded argument gives (`id = sext(data[0])` in its own
     pseudo tied to `r5`, so its instruction keeps the lower number). Combine links a use only to a set in the same basic block
     and refuses a set with a second use, so look for one of the two between the argument's evaluation and the call.
