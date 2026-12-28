@@ -16698,3 +16698,7 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
   In a run of such checks the last can be a `goto` to the shared block and the earlier ones `return err;`: the copies are merged, but only the `return`s end the cse block, so
   the pointer is loaded again after them.
 - **`""` (or any literal) twice in one stretch of `.rodata`**: GCC shares equal literals within a file, so the second one starts another object.
+- **Address in `r1` and value in `r2` for a plain `p->x = *q`, where ours has them the other way round**: `local-alloc.c` sorts two or three quantities by hand and compares quantity numbers,
+  not positions. With exactly three in the block, the first two are swapped and swapped back, so they are served in order of birth, not by priority. The third quantity can be the
+  address of a call that the listing shows in another block: `memcpy(...); ret = 4;` was written at the end of both arms and cross-jumped after allocation (`trackcopier_get_resource`,
+  2 to 0). When only a block's local registers are swapped, count its quantities in `.lreg` and try a shared tail written out in each arm.

@@ -892,3 +892,103 @@ int trackcopier_set_resource(struct copier *g, const char *name, const void *val
         trackcopier_error(g, 0x10001, "Resource %s not supported by graph.", name);
     return err;
 }
+
+static int trackcopier_get_resource(struct copier *g, const char *name, void *value, unsigned size)
+{
+    const struct copier_resource *r;
+    void *field;
+    const unsigned *p;
+    unsigned n;
+    int ret;
+
+    if (!(r = find_resource(name))) {
+        trackcopier_error(g, 0x10001, "Resource %s not supported by graph.", name);
+        ret = -1;
+    } else {
+        field = (char *)g + r->offset;
+        pthread_mutex_lock(&g->mutex);
+        n = size > 4 ? 4 : size;
+        if (strcmp(name, "EncodingBitrate") == 0) {
+            if (!(p = MmGetResourceValue(g->mm, "EncodingBitrate"))) {
+                trackcopier_error(g, 0x10001, "Resource %s not supported by graph.", name);
+                ret = -1;
+            } else {
+                g->bitrate = *p;
+                memcpy(value, field, n);
+                ret = 4;
+            }
+        } else {
+            memcpy(value, field, n);
+            ret = 4;
+        }
+        pthread_mutex_unlock(&g->mutex);
+    }
+    return ret;
+}
+
+static void *trackcopier_get_track_info(struct copier *g, int index, iom_trackinfo_t *info)
+{
+    if (index || !g->status.state)
+        return 0;
+    info->trkid = g->time.trkid;
+    info->audio = &g->audio;
+    info->metadata = 0;
+    return info;
+}
+
+static int trackcopier_get_capabilities(struct copier *g, unsigned *caps)
+{
+    *caps = g->caps;
+    return 0;
+}
+
+static const struct graph_class trackcopier;
+
+static int trackcopier_module_init(struct dll *dll, void *opts)
+{
+    return graph_register(dll, &trackcopier, opts);
+}
+
+static const struct graph_funcs graph = {
+    trackcopier_create,
+    trackcopier_destroy,
+    trackcopier_set_resource,
+    trackcopier_get_resource,
+    trackcopier_attach_input,
+    trackcopier_detach_input,
+    0,
+    trackcopier_play,
+    trackcopier_stop,
+    trackcopier_get_time,
+    trackcopier_get_status,
+    trackcopier_set_play_speed,
+    0,
+    trackcopier_set_time_notification,
+    trackcopier_get_time_notification,
+    trackcopier_seek_time,
+    0,
+    0,
+    trackcopier_get_track_info,
+    0,
+    0,
+    trackcopier_get_capabilities,
+};
+
+static const struct file_funcs file = {
+    trackcopier_set_file,
+    trackcopier_set_metadata,
+};
+
+static const struct graph_class trackcopier = {
+    trackcopier_name,
+    1,
+    trackcopier_init,
+    trackcopier_cleanup,
+    &graph,
+    0,
+    &file,
+};
+
+const struct module_funcs trackcopier_module = {
+    trackcopier_module_init,
+};
