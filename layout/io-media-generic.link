@@ -5,7 +5,7 @@ section .rodata 08083874 0808ebc6
 section .data 0808fbcc 08090d58
 section .bss 08091210 080913bc
 object @ASOUND .text 0804a7a0 0804a7a0 .rodata 08083874 08083874 .data 0808fbcc 0808fbcc .bss 08091210 08091210
-object @SOCKET .text 08075760 08075760 .rodata 0808ebbc 0808ebbc .data 08090d54 08090d54 .bss 080913ac 080913ac
+object @SOCKET .text 08075600 08075600
 object @LIBC .text 08083400 08083400 .rodata 0808ebbc 0808ebbc .data 08090d54 08090d54 .bss 080913ac 080913ac
 hashorder split
 import free 08043324

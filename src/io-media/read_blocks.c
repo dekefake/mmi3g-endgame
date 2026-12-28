@@ -43,9 +43,7 @@ struct blk_queue {
     struct blk *tail;
 };
 
-extern char data_45a5[] __asm__("d_082c45a5");
-
-#define pool (*(struct blk_pool *)(data_45a5 + 0x1d3))
+extern struct blk_pool pool __asm__("d_082c4778");
 
 extern const char msg_reply_failed[] __asm__("s_082a0fb0");
 

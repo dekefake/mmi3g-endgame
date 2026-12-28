@@ -5994,3 +5994,6 @@ addresses to the other's, so one set of sources and layouts builds both (`resear
   firmware. Write such a constant another way (`~0xf7f80000`).
 - Map PLT entries by import name: their order follows the first reference, which moves.
 - `.ctors` and `.dtors` gain or lose single words where a file is only in one of the builds.
+- Two different programs with common code (the two io-media) can share sources too: keep one program's addresses in the
+  source and translate the labels and pool constants of the compiler output (`tools/relabel.py` with a `fwmap.py` map).
+  Names, flags and layouts stay per binary. Compare the flags first: the same source can be another compiler's there.
