@@ -3418,8 +3418,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   - `08ef7e5c` (language, database language and speaker selection, three `static` functions called once from a `switch` on the order type, which gives the
     firmware's shared 132 byte frame): only the last answer differs, where the order id is loaded before the speaker is stored. Ruled out: all orders of
     the four stores, a local id.
-  - `08ef3154` (`mostSelectName` of mmi_most_destinat): the result lives in r12 and the expanded name in r11 in the firmware, swapped here. Ruled
-    out: position of `result = -1`, return forms, forms of the `strchr` test.
   - `08ef3520` (loads the ways and vias of an order, internal vias as fallback): placement of the two early `return 0` branches and
     the last trace call, which the firmware loads into r1. Ruled out: nested `if`s, `goto end`, the fallback as an inlined `static` function.
   - `08ef5340` (`mostReadTexts` of mmi_most_strlist), 392 against 390: reload registers rotate. `!iterator->m_current` through an inline
