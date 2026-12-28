@@ -14,6 +14,8 @@ struct CG3DTexturePoint {
 };
 
 struct CG3DPlanePoint {
+    CG3DPlanePoint(float x, float y) : m_x(x), m_y(y) {}
+    ~CG3DPlanePoint() {}
     float x() const { return m_x; }
     float y() const { return m_y; }
 
@@ -92,8 +94,11 @@ public:
     void clear() __asm__("FUN_093c58e0");
     int texturedAmount() const __asm__("FUN_093c59b4");
     int amount() const __asm__("FUN_093c5a00");
+    void begin(int mode) __asm__("FUN_093c5b38");
+    void end() __asm__("FUN_093c58a0");
     void addVertex(const CG3DSpacePoint &position) __asm__("FUN_093c5ce0");
     void addVertex(const CG3DPlanePoint &position) __asm__("FUN_093c5d54");
+    void addVertex(float x, float y) { addVertex(CG3DPlanePoint(x, y)); }
 
 protected:
     CG3DGeometryPrimitive *m_first;

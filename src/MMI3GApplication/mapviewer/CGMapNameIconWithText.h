@@ -61,6 +61,7 @@ public:
 
 private:
     CGMapStyleCityIcon *cityStyle() const { return static_cast<CGMapStyleCityIcon *>(m_style); }
+    int isTextVisible(unsigned minimum) const { return m_textPriority >= minimum; }
     unsigned char labelCount() const { return m_labelCount; }
 
     int m_isWithoutFace;

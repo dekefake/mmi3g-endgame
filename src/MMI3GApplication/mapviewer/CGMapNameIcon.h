@@ -25,7 +25,7 @@ public:
     virtual void poi7();
     virtual void poi8();
     virtual void releaseTexture(CGMapNameDrawContext *context, int isSingle);
-    virtual void poi10();
+    virtual int poi10(CGMapNameContext *view, const unsigned *name, unsigned short length, struct SGMapNameLabel *labels, int count);
     virtual void poi11();
     virtual void poi12();
     virtual int layout();
@@ -153,7 +153,12 @@ protected:
     friend class CGMapNameCollection;
     friend class CGMapNameManager;
 
-    int isSameElement(const SGMapNameSource &source) const { return m_element == source.m_element && m_tile == source.m_tile; }
+    int isSameElement(const SGMapNameSource &source) const
+    {
+        const short element = m_element;
+        const short other = source.m_element;
+        return other == element && m_tile == source.m_tile;
+    }
     void init(CGMapNameContext *view, const SGMapNamePoint &position, int globalLow, int globalHigh, unsigned short element, const int &priority,
               const unsigned long long &tile, CGMapStylePOI *style)
     {

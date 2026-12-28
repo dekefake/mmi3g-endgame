@@ -413,12 +413,28 @@ struct SG3DGrid {
     int m_rows;
 };
 
+struct SG3DTextureTransform {
+    SG3DTextureTransform(const SGGlobeVector &position, const SGGlobeExtent &size);
+    SG3DTextureTransform(const SG3DTextureTransform &other);
+
+    float m_x;
+    float m_y;
+    float m_width;
+    float m_height;
+};
+
 struct SG3DHeights {
     SG3DHeights(const SG3DPoint &size, int cellSize);
     ~SG3DHeights();
     int isValid(const SG3DMeshIndex &index) const __asm__("FUN_093535c4");
     void prepare(const SG3DMeshIndex &index) __asm__("FUN_09353640");
     void setValid(const SG3DMeshIndex &index) __asm__("FUN_093536c4");
+    void markLeftOf(float limit, float *vertices, int count) __asm__("FUN_093524f4");
+    void markRightOf(float limit, float *vertices, int count) __asm__("FUN_09352560");
+    void markAbove(float limit, float *vertices, int count) __asm__("FUN_093525cc");
+    void markBelow(float limit, float *vertices, int count) __asm__("FUN_09352638");
+    int triangulateEdgeFlip(float *vertices, const SGGlobePixelRect &cells, const SG3DTextureTransform &area, const SG3DTextureTransform &texture,
+        float edgeY, float edgeX) __asm__("FUN_093526d8");
     float at(int x, int y) const { return m_heights[(x & m_maskX) + (y & m_maskY) * m_rowLength]; }
 
     int m_rowLength;
@@ -535,6 +551,10 @@ public:
     int drawTexturedFaces(const SGFaceCenter &center, float radius, float depth) __asm__("FUN_092fb9c8");
 
 private:
+    int triangulate(SG3DTile *tile, const SGGlobePixelRect &cells, const SG3DTextureTransform &area, SG3DTextureTransform texture, float edgeY, float edgeX)
+    {
+        return m_heights.triangulateEdgeFlip((float *)tile->m_36, cells, area, texture, edgeY, edgeX);
+    }
     int isNaming() const { return const_cast<const volatile int &>(m_4524); }
 
     CGGlobeSurfaces m_surfaces;

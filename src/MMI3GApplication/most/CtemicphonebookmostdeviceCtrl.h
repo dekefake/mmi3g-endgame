@@ -225,7 +225,7 @@ public:
     virtual int EventAvailability(int state) __asm__("FUN_089dc568");
     virtual CMostPayload getErrorInfo(int result) __asm__("FUN_089db584");
     void setPhoneBookAvailabilty(int available) __asm__("FUN_089db5c8");
-    int getTelNumberType(int category) __asm__("FUN_089db920");
+    unsigned char getTelNumberType(int category) __asm__("FUN_089db920");
     void clearEntries() __asm__("FUN_089dc9b0");
     int startDownload(CtemicphonebookPlatform *api) __asm__("FUN_089dcb10");
 

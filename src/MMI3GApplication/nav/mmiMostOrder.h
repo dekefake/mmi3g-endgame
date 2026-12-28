@@ -110,7 +110,8 @@ typedef struct SMostContext {
     STmcPosition m_startPosition;
     int m_startSegment;
     int m_isTracked;
-    char m_9300[16];
+    STmcPosition m_searchPosition;
+    int m_searchDistance;
     short m_stationAmount;
     short m_stations[18];
     short m_9354;
