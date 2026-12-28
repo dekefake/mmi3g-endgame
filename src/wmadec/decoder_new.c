@@ -2,12 +2,6 @@
 #include "decoder.h"
 #include "downmix.h"
 
-#define FREE(pointer) \
-    if (pointer) { \
-        auFree(pointer); \
-        pointer = NULL; \
-    }
-
 void prvDeletePcInfoDEC(struct audio_decoder *decoder, struct channel_info *infos)
 {
     struct player *player = decoder->player;

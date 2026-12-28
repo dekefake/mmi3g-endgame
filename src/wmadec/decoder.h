@@ -1,13 +1,30 @@
 #ifndef WMADEC_DECODER_H
 #define WMADEC_DECODER_H
 
+#include <math.h>
+
 #include "bitstream.h"
 #include "format.h"
 #include "memory.h"
 
+#define SCALE_SIZE(player, size) \
+    ((player)->half_transform ? (size) << (player)->transform_shift : (size))
+
+#define FREE(pointer) \
+    if (pointer) { \
+        auFree(pointer); \
+        pointer = NULL; \
+    }
+
+typedef int band_edges[29];
+
 union media_time {
     u64 ticks;
     u32 words[2];
+};
+
+struct lms_predictor {
+    u8 unknown0[64];
 };
 
 struct run_levels {
@@ -21,8 +38,8 @@ struct run_levels {
 
 struct channel_info {
     int position;
-    s16 *starts;
-    s16 *sizes;
+    int *band_mask;
+    int *resampled_mask;
     u8 *masks;
     int *mask_values;
     int *mask_history;
@@ -34,9 +51,9 @@ struct channel_info {
     u8 unknown0[8];
     int reserved52;
     int *coefficients;
-    int *reconstruction;
+    float *reconstruction;
     u8 unknown1[4];
-    int subframe_start;
+    int peak_mask;
     u8 unknown2[4];
     s16 history_mark;
     u8 unknown3[2];
@@ -52,15 +69,35 @@ struct channel_info {
     s16 reserved136;
     s16 reserved138;
     s16 reserved140;
-    u8 unknown5[10];
-    int *reconstruction_origin;
+    u8 unknown5[6];
+    s16 subframe_length;
+    u8 unknown6[2];
+    float *reconstruction_origin;
     int *coefficients_origin;
     float max_escape;
-    u8 unknown6[12];
+    int quant_modifier;
+    int channel_scale;
+    u8 unknown7[4];
     int reserved176;
-    u8 unknown7[12];
+    u8 unknown8[4];
+    u8 channel_quant;
+    u8 unknown9[7];
     struct run_levels *history;
-    u8 unknown8[2504];
+    int mask_size;
+    int mask_bands;
+    int mask_step;
+    int resample_mask;
+    u8 unknown10[1284];
+    int lms_history[40];
+    u8 unknown11[720];
+    s16 lms_count;
+    u8 unknown12[2];
+    struct lms_predictor lms[4];
+    u8 unknown13[4];
+    int lms_shift;
+    u8 unknown14[28];
+    int lms_sums[4];
+    u8 unknown15[12];
 };
 
 struct player {
@@ -69,73 +106,106 @@ struct player {
     volatile s8 frame_size_bits;
     u8 unknown1[3];
     int packet_bits;
-    u8 unknown2[44];
+    u8 unknown2[24];
+    int discard_mode;
+    u8 unknown3[8];
+    int escape_bits;
+    int max_escape;
     int version;
     u32 decoder_flags;
     int state;
-    u8 unknown3[12];
-    u16 channels;
-    u8 unknown4[2];
-    u32 sample_width;
+    u8 unknown4[4];
+    int sampling_rate;
     u8 unknown5[4];
+    u16 channels;
+    u8 unknown6[2];
+    u32 sample_width;
+    u8 unknown7[4];
     u16 valid_bits;
-    u8 unknown6[6];
+    u8 unknown8[6];
     u32 channel_mask;
-    u8 unknown7[8];
+    u8 unknown9[8];
     int packet_number;
     int packet_count;
-    u8 unknown8[80];
-    int bit_reservoir;
-    u8 unknown9[16];
-    int samples_per_frame;
-    u8 unknown10[24];
-    int subframe_size;
+    u8 unknown10[8];
+    int subframes_known;
     u8 unknown11[4];
+    int previous_known;
+    u8 unknown12[4];
+    int next_known;
+    u8 unknown13[16];
+    int lossless;
+    u8 unknown14[32];
+    int bit_reservoir;
+    u8 unknown15[16];
+    int samples_per_frame;
+    u8 unknown16[12];
+    int size_count;
+    u8 unknown17[4];
+    int frame_size;
+    int subframe_size;
+    u8 unknown18[4];
     int low_band;
     int high_band;
-    u8 unknown12[8];
+    u8 unknown19[8];
     int in_place;
-    u8 unknown13[4];
+    u8 unknown20[4];
     int sampling_class;
-    u8 unknown14[12];
-    int mask_stride;
-    u8 unknown15[12];
+    u8 unknown21[4];
+    int quant_step;
+    u8 unknown22[4];
+    int band_count;
+    int *band_starts;
+    int subwoofer_cutoff;
+    u8 unknown23[4];
     struct channel_info *infos;
-    int *reconstruction;
-    u8 *starts;
-    u8 *sizes;
-    u8 unknown16[16];
+    float *reconstruction;
+    u8 *band_masks;
+    u8 *resampled_masks;
+    int *band_counts;
+    band_edges *edges;
+    u8 ***bark_matrix;
+    int *subwoofer_cutoffs;
     int *channel_flags;
-    u8 unknown17[28];
+    u8 unknown24[28];
     int reserved380;
     int reserved384;
-    u8 unknown18[20];
+    u8 unknown25[20];
     u8 *masks;
     int *mask_values;
     int *mask_history;
-    u8 unknown19[4];
+    u8 unknown26[4];
     int *coefficients;
-    u8 unknown20[8];
+    u8 unknown27[4];
+    int double_transform;
     int half_transform;
     int sample_rate;
     int transform_shift;
-    u8 unknown21[4];
+    u8 unknown28[4];
     int half_size;
-    u8 unknown22[12];
+    u8 unknown29[12];
     int (*next_run)(struct player *player);
-    u8 unknown23[56];
+    u8 unknown30[44];
+    float ***inverse_transforms;
+    u8 unknown31[8];
     float *cosines;
     float *sines;
     u8 drc_reference;
-    u8 unknown24[3];
+    u8 unknown32[3];
     struct drc *drc;
     int transform_count;
     struct channel_group *transforms;
-    u8 unknown25[8];
+    s16 coded_channel_count;
+    u8 unknown33[2];
+    s16 *coded_channels;
     int vector_coding;
-    u8 unknown26[144];
+    u8 unknown34[52];
+    int lms_update;
+    u8 unknown35[68];
+    int seekable;
+    u8 unknown36[16];
     int first_frame;
-    u8 unknown27[12];
+    u8 unknown37[12];
     int reserved724;
     int reserved728;
     int reserved732;
@@ -150,7 +220,7 @@ struct channel_group {
     u8 unknown0[4];
     int transform_known;
     u8 unknown1[120];
-    int *angles;
+    s8 *angles;
     u8 *signs;
     int *transform;
     float *matrix;
@@ -236,18 +306,18 @@ struct audio_decoder {
     float *transform_work;
     int drc;
     struct init_options options;
-    u8 unknown12[4];
+    int (*decode_subframe)(struct audio_decoder *decoder);
     int (*decode_coefficients)(struct audio_decoder *decoder);
     void (*reset_vector_coder)(struct audio_decoder *decoder);
     int reserved472;
-    u8 unknown13[56];
+    u8 unknown12[56];
     int step;
     int first_input;
     int pending_samples;
     int no_more_input;
     int gapless;
     u8 variant;
-    u8 unknown14[3];
+    u8 unknown13[3];
 };
 
 #define PACKET_HEADER_BITS(player) \
@@ -289,9 +359,38 @@ int prvChannelDownMixLtRt(struct audio_decoder *decoder, u8 *input, u16 *count, 
 int prvPostProcChannelXformV3(struct audio_decoder *decoder, u8 *data, int count);
 int auGetPCM(struct player *player, u16 *count, u8 **channels, u32 size, int gapless);
 int drcDecode(struct drc *drc, u8 reference, u8 *data, u16 count, int setting);
-int auGetTransformFromGivensFactors(int *angles, u8 *signs, int channel_count, u16 channels, float *matrix,
+int auGetTransformFromGivensFactors(s8 *angles, u8 *signs, int channel_count, int channels, float *matrix,
                                     float *work0, float *work1);
 int audecGetPCMWrap(struct audio_decoder *decoder, int samples, u32 *done, u8 *data, u32 size, int *bytes,
                     s64 *time, int *step, const struct init_options *options, int reserved);
+
+int prvDecodeSubFrame(struct audio_decoder *decoder);
+int prvDecodeSubFrameHighRate(struct audio_decoder *decoder);
+int auResampleMaskV3(struct player *player, int *mask, int mask_size, int mask_bands, int *resampled, int size, int count);
+float qstCalcQuantStepModifier(int step, int modifier);
+float prvWeightedModifiedQuantizationV3(struct player *player, struct channel_info *info, int band, u8 original);
+int prvGivensMultiplyFactors(s8 *angles, int *matrix, int count, int channels, int *work0, int *work1);
+int prvResetLMSPredictor(struct player *player, struct lms_predictor *predictor);
+
+#define MULT30(a, b) ((int)(((s64)(a) * (b)) >> 30))
+
+extern const float g_rgfltDBPower10V3[];
+extern const int g_fltRotationCos[];
+extern const int g_fltRotationSin[];
+extern const float rgiMaskMinusPower10[];
+
+
+
+
+extern const float rgDBPower10[];
+extern const float rgfltDBPowerExponentScale[];
+extern const float *const rgSinCosTables[];
+extern const float g_rgfltMultiXIDCT[];
+
+void prvCalcQ1Q2(struct player *player, int first, s16 previous, s16 current, s16 *start, s16 *end);
+void prvCalcQ3Q4(struct player *player, int first, s16 current, s16 next, int offset, s16 *start, s16 *end);
+float qstCalcQuantStep(int step);
+extern const u32 g_rgiBarkFreqV2[];
+extern const u32 g_rgiBarkFreqV3[];
 
 #endif

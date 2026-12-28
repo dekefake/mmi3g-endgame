@@ -1,9 +1,6 @@
 /* cflags: -gcc=2.95 -qnx -O2 -fno-delayed-branch -fno-function-cse */
 #include "decoder.h"
 
-#define SCALE_SIZE(player, size) \
-    ((player)->half_transform ? (size) << (player)->transform_shift : (size))
-
 static const union media_time NO_TIME = {0x8000000000000000ULL};
 
 void auInitPcInfoDEC(struct audio_decoder *decoder)
@@ -15,11 +12,11 @@ void auInitPcInfoDEC(struct audio_decoder *decoder)
     memset(decoder->subframe_configs, 0, player->channels * 8);
     for (channel = 0; channel < player->channels; channel++) {
         struct channel_info *info = &player->infos[channel];
-        int *samples;
+        float *samples;
 
         info->position = 0;
-        info->starts = (s16 *)(player->starts + channel * 112);
-        info->sizes = (s16 *)(player->sizes + channel * 112);
+        info->band_mask = (int *)(player->band_masks + channel * 112);
+        info->resampled_mask = (int *)(player->resampled_masks + channel * 112);
         info->huffman = NULL;
         info->runs = NULL;
         info->levels = NULL;
@@ -29,7 +26,7 @@ void auInitPcInfoDEC(struct audio_decoder *decoder)
         samples = player->reconstruction + SCALE_SIZE(player, size * 3 / 2) * channel;
         info->reconstruction = samples + SCALE_SIZE(player, (s16)(size / 2));
         info->reconstruction_origin = info->reconstruction;
-        info->subframe_start = 0;
+        info->peak_mask = 0;
         info->history_mark = 0x7fff;
         info->scales[0] = 0;
         info->scales[1] = 0;
@@ -55,15 +52,15 @@ void auInitPcInfoDEC(struct audio_decoder *decoder)
             info->coefficients = player->coefficients + SCALE_SIZE(player, size) * channel;
             info->coefficients_origin = player->coefficients + SCALE_SIZE(player, size) * channel;
         } else {
-            info->coefficients = (int *)player->infos[channel].starts;
-            info->coefficients_origin = (int *)player->infos[channel].starts;
+            info->coefficients = player->infos[channel].band_mask;
+            info->coefficients_origin = player->infos[channel].band_mask;
         }
         info->masks = NULL;
         info->mask_values = NULL;
         info->mask_history = NULL;
-        info->masks = player->masks + player->mask_stride * channel;
-        info->mask_values = player->mask_values + player->mask_stride * channel;
-        info->mask_history = player->mask_history + player->mask_stride * channel;
+        info->masks = player->masks + player->band_count * channel;
+        info->mask_values = player->mask_values + player->band_count * channel;
+        info->mask_history = player->mask_history + player->band_count * channel;
         info->history->count[0] = 1;
         info->history->positions[0] = player->subframe_size;
         info->history->positions[-1] = player->subframe_size;

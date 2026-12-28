@@ -495,3 +495,9 @@
 0808a8e0 src/wmadec/resample.c
 0808af80 src/wmadec/get_pcm.c
 0808caa0 src/wmadec/reader_reset.c
+0808cae0 src/wmadec/reconfigure.c
+0808da00 src/wmadec/resample_mask.c
+0808dde0 src/wmadec/bark_matrix.c
+0808ea20 src/wmadec/channel_groups.c
+0808fe40 src/wmadec/window_start.c
+08090140 src/wmadec/quant_step.c
