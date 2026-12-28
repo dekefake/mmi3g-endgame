@@ -78,7 +78,7 @@ typedef struct db_s *db_t;
 
 gn_error db_configure(int unused, void *cfg);
 gn_error db_initialize(void);
-void *db_get_cfg(void);
+gn_error db_get_cfg(int unused, void **cfg);
 gn_error db_open(db_t *db, const gn_char *path, int mode);
 gn_error db_close(db_t db);
 gn_error db_get_userdata(db_t db, void **data, gn_uint32 *size);
@@ -156,13 +156,15 @@ typedef struct gn_edbim_state {
 
 typedef struct gn_univ_header {
     gn_uint32 crc;
-    gn_uint16 pad;
+    gn_uint16 format;
     gn_uint16 version;
-    gn_uint16 format[2];
+    gn_uint16 spare[2];
     gn_uint16 kind;
     gn_char vendor[32];
     gn_char product[32];
-    gn_char unused[12];
+    gn_uint32 flags;
+    int spare2;
+    gn_uint16 spare3;
     gn_int16 revision;
     gn_uint16 package_count;
     gn_uint16 packages[201];
@@ -173,6 +175,26 @@ typedef struct gn_revision_level {
     gn_uint16 package_count;
     gn_uint16 packages[200];
 } gn_revision_level;
+
+typedef struct gn_result {
+    gn_uint32 rank;
+    int matches;
+    int spare;
+    gn_uint32 id;
+    int spare2[2];
+    struct gn_edb_cookie *cookie;
+    gn_uint32 track_number;
+    double distance;
+    gn_uint32 text_hint_score;
+    struct xml_element *xml;
+    void *dvd_data;
+} gn_result;
+
+typedef struct gn_result_mgr {
+    gn_result **results;
+    gn_uint32 count;
+    gn_uint32 sort_spec;
+} gn_result_mgr;
 
 typedef struct gn_edb {
     struct gn_edb *next;
@@ -188,8 +210,9 @@ typedef struct gn_edb {
     db_t dvd_fuzzy_db;
     int spare[2];
     void *update_handle;
-    int upd_fd;
-    int spare2[4];
+    int match_index;
+    int spare2;
+    gn_result_mgr results;
     void *query_cfg;
     void *update_cfg;
 } gn_edb;
@@ -252,6 +275,20 @@ gn_uint32 gn_strtoul(const gn_char *s, gn_char **end, int base);
 
 typedef struct xml_element xml_tag;
 typedef struct xml_element xml_element;
+
+typedef struct xml_attr {
+    gn_char *name;
+    gn_char *value;
+    struct xml_attr *next;
+} xml_attr;
+
+struct xml_element {
+    gn_char *name;
+    gn_char *data;
+    xml_attr *attrs;
+    xml_element *children;
+    xml_element *next;
+};
 
 typedef struct gn_xid {
     gn_char *id;
@@ -478,7 +515,7 @@ xml_tag *CreateXMLTagFromStr(const gn_char *name, const gn_char *data);
 void SmartDisposeXMLTag(xml_tag **tag);
 gn_error SetXMLTagNameFromStr(xml_tag *tag, const gn_char *name);
 gn_error SetXMLTagAttrFromInt(xml_tag *tag, const gn_char *name, int value);
-gn_error AddXMLSubTag(xml_tag *tag, xml_tag *sub);
+void AddXMLSubTag(xml_tag *tag, xml_tag *sub);
 xml_tag *GetXMLSubTag(xml_tag *tag, gn_uint32 index);
 xml_tag *GetXMLSubTagFromStr(xml_tag *tag, const gn_char *name);
 const gn_char *GetXMLTagName(xml_tag *tag);
@@ -486,7 +523,7 @@ const gn_char *GetXMLTagData(xml_tag *tag);
 const gn_char *GetXMLSubTagData(xml_tag *tag, const gn_char *name);
 const gn_char *GetXMLTagAttrFromStr(xml_tag *tag, const gn_char *name);
 gn_error ParseStrToXMLTag(const gn_char *str, xml_tag **tag);
-gn_char *RenderXMLTagToStrEx(xml_tag *tag, int a, int b, int c);
+gn_char *RenderXMLTagToStrEx(xml_tag *tag, gn_bool a, gn_bool b, gn_bool c);
 
 gn_uint32 uXMLGetSubElementCount(xml_element *element);
 gn_uint32 uXMLGetNamedSubElementCount(xml_element *element, const gn_char *name);
@@ -679,7 +716,7 @@ gn_error gn_lsdb_destroy_element_iterator(gn_lsdb *lsdb, int kind, gn_lsdb_itera
 
 gn_error gn_GCSP_new_LIST_XML_request(int unused, xml_tag *request, const gn_char *key, const gn_char *name, const gn_char *revision, const gn_char *tag);
 gn_error gn_GCSP_get_XML_response(xml_tag *responses, xml_tag **response, const gn_char *key, int *status);
-gn_error uXMLRemoveSubElement(xml_element *element, xml_element *sub, gn_bool dispose);
+void uXMLRemoveSubElement(xml_element *element, xml_element *sub, gn_bool dispose);
 
 gn_error gn_lists_shutdown(int unused);
 gn_error gn_list_available(gn_uint32 id, gn_bool *available);
@@ -785,5 +822,339 @@ gn_error map_from_unique_children(gn_map *map, gn_list *list) __asm__("FUN_0812e
 gn_error map_from_children(gn_map *map, gn_list *list) __asm__("FUN_0812ef40");
 gn_list_info *gn_get_list_info_by_name(const gn_char *name);
 void gn_set_list_db_name(const gn_char *name);
+
+#define GNPKG_LLU 6
+#define GNPKG_UXML 3
+#define GNERR_NOMATCH 0x502
+#define GNERR_BADXML 0x243
+
+#define GN_MODE_CD 0x1001
+#define GN_MODE_DVD 0x1002
+
+typedef struct gnllu_cfg {
+    gn_char crypt_cfg[256];
+    gn_bool crypt_cfg_set;
+    void *edb_cfg;
+    gn_bool edb_cfg_set;
+    gn_uint32 sort_spec;
+    gn_bool sort_spec_set;
+} gnllu_cfg;
+
+typedef struct db_index_cfg db_index_cfg;
+
+gn_error gnedb_configure(int unused, void *cfg);
+gn_error gnedb_initialize(void);
+gn_error gnedb_shutdown(void);
+gn_error gnedb_get_cfg(int unused, void **cfg);
+gn_error gnedb_create(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle);
+gn_error gnedb_destroy(gn_edb *edb);
+gn_error gnedb_open(gn_uint32 mode, void *handle);
+gn_error gnedb_close(gn_edb *edb);
+gn_error gn_edb_get_handle_cfg(void *handle, gn_edb_handle_cfg *cfg);
+gn_edb *gnedb_get_handle(gn_uint32 selector);
+int gn_edbim_set_create_call(gn_edbim_state *state, int type, gn_edbim_create_fn create);
+gn_error edb_im_recover(void *im);
+gn_error edb_im_reset_db(gn_edbim_state *state);
+gn_error db_create(db_t *db, const gn_char *path, int mode, const db_index_cfg *cfg);
+
+gn_error gntlu_initialize(void);
+gn_error gntlu_shutdown(void);
+gn_error gn_crypt_shutdown(void);
+gn_error crypt_init_record_crypto(gn_int16 *version);
+
+extern gn_bool gnllu_initialized __asm__("d_08228df4");
+extern const db_index_cfg cd_album_index __asm__("d_08228e10");
+extern const db_index_cfg cd_track_album_map __asm__("d_08228e38");
+extern const db_index_cfg dvd_index __asm__("d_08228e68");
+extern gn_uint32 default_sort_spec __asm__("d_08228e8c");
+
+gn_error gnllu_open_db(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle);
+gn_error gnllu_close_db(gn_edb *edb);
+gn_error gnllu_create_data_file(gn_handle *fd, const gn_char *path);
+gn_error gnllu_create_cd_album_index(void *handle, const gn_char *path);
+gn_error gnllu_create_cd_track_album_map(void *handle, const gn_char *path);
+gn_error gnllu_create_dvd_index(void *handle, const gn_char *path);
+gn_error gnllu_get_match_count(void *handle, gn_uint32 *count);
+gn_error gnllu_lookup(void *handle, void *toc, gn_uint32 track_id, gn_uint32 flags, gn_uint32 *found, gn_result ***results, gn_uint32 *count);
+gn_error gnllu_clone_result(gn_result *result, gn_result **clone, void *handle);
+gn_error gnllu_release_static_results(void);
+gn_error gnllu_result_info_alloc(gn_result *result, gn_char **data, gn_uint32 *size);
+void release_result(gn_result *result);
+gn_error gnedb_lookup_track_id(void *handle, gn_uint32 track_id, gn_uint32 *album_id, gn_uint32 *track_number);
+gn_error gnsys_manipulate_db(gn_uint32 selector, gn_edb_cfg *cfg, gn_uint16 action);
+
+gn_error clear_results(void *handle) __asm__("FUN_081304a0");
+gn_error init_univ_header(gn_univ_header *header) __asm__("FUN_081306e0");
+gn_error create_index(db_t *db, const gn_char *path, const db_index_cfg *cfg) __asm__("FUN_08130860");
+gn_error load_result_data(gn_edb *edb, gn_result **results, gn_uint32 count) __asm__("FUN_08130d40");
+gn_error copy_album_xml(xml_tag *tag, xml_tag **out, gn_uint32 ordinal) __asm__("FUN_08130e40");
+gn_error lookup_text(void *handle, const gn_char *text, gn_uint32 flags, gn_uint32 *found) __asm__("FUN_08131680");
+gn_error lookup_toc(void *handle, gn_uint32 flags, gn_uint32 *found, void *toc, gn_uint32 track_id) __asm__("FUN_081316a0");
+gn_error parse_offsets(const gn_char *str, gn_uint16 **offsets, gn_uint32 *count) __asm__("FUN_08131800");
+gn_error alloc_zeroed(void **p, gn_size size) __asm__("FUN_081318e0");
+
+gn_error gnResultMgr_init(gn_result_mgr *mgr, gn_uint32 count);
+gn_error gnResultMgr_free(gn_result_mgr *mgr);
+gn_error gnResultMgr_select_result(gn_result_mgr *mgr, gn_uint32 index);
+gn_error gnResultMgr_get_result_ptr(gn_result_mgr *mgr, gn_uint32 index, gn_result **result);
+gn_error gnResultMgr_set_result_ptr(gn_result_mgr *mgr, gn_uint32 index, gn_result *result);
+gn_error gnResultMgr_sort(gn_result_mgr *mgr);
+
+gn_error gn_album_data_convert_album(gn_uint16 format, struct xml_element *element, gn_album **album);
+gn_error gn_album_data_convert_extend_album(gn_uint16 format, struct xml_element *element, gn_album *album);
+
+xml_tag *CloneXMLTag(xml_tag *tag, gn_bool deep);
+void DisposeXMLTag(xml_tag *tag);
+gn_error SetXMLTagAttrFromStr(xml_tag *tag, const gn_char *name, const gn_char *value);
+gn_error SetXMLTagDataFromStr(xml_tag *tag, const gn_char *data);
+void RemoveXMLSubTag(xml_tag *tag, xml_tag *sub, gn_bool dispose);
+xml_tag *GetXMLSiblingTag(xml_tag *tag);
+gn_char *RenderXMLTagToStr(xml_tag *tag, gn_bool format);
+gn_error ParseBufToXMLTag(const gn_char *data, gn_uint32 size, xml_tag **tag);
+const gn_char *GetXMLTagAttrFromBuf(xml_tag *tag, const gn_char *name, gn_uint32 size);
+xml_tag *GetXMLSubTagFromBuf(xml_tag *tag, const gn_char *name, gn_uint32 size);
+gn_char *gn_strchr(const gn_char *s, int c);
+int gn_bufcmp(const gn_char *a, gn_uint32 a_size, const gn_char *b, gn_uint32 b_size);
+int gn_isalnum(int c);
+
+typedef gn_bool (*uxml_resolve_fn)(xml_element *element, const gn_char *name, gn_uint32 size, void *context, const gn_char **key, gn_uint32 *kind);
+
+#define UXML_ELEMENT 1
+#define UXML_ATTRIBUTE 2
+
+xml_element *uXMLCreateElementFromStr(const gn_char *name, const gn_char *data);
+gn_error uXMLSetAttrFromStr(xml_element *element, const gn_char *name, const gn_char *value);
+gn_error uXMLParseStrToElement(const gn_char *str, xml_element **element);
+gn_char *uXMLRenderToStrEx(xml_element *element, gn_bool a, gn_bool b, gn_bool c);
+void uXMLAddSubElement(xml_element *element, xml_element *sub);
+gn_error uXMLSetDataFromStr(xml_element *element, const gn_char *data);
+gn_uint32 uXMLGetAttrCount(xml_element *element);
+const gn_char *uXMLGetAttrName(xml_element *element, gn_uint32 index);
+const gn_char *uXMLGetAttrValue(xml_element *element, gn_uint32 index);
+gn_error uXMLParseBuf(const gn_char *data, gn_uint32 size, xml_element **element);
+gn_bool uXMLSetValueAtPath(xml_element *element, const gn_char *path, const gn_char *value, void *context, uxml_resolve_fn resolve);
+gn_bool uXMLIsLegalNameChar(gn_char c);
+gn_bool parse_path_step(const gn_char *path, const gn_char **name, gn_uint32 *size, const gn_char **rest, const gn_char **predicate, gn_bool *append) __asm__("FUN_08132420");
+
+#define GN_SELECTOR_CD 0x401001
+#define GN_SELECTOR_CD_UPDATE 0x201001
+#define GN_SELECTOR_ONLINE 0x404001
+#define GN_SELECTOR_CD_CACHE 0x2001
+#define GN_SELECTOR_DVD_CACHE 0x2002
+
+#define GN_MANIPULATE_RECOVER 1
+#define GN_MANIPULATE_RESET 2
+#define GN_MANIPULATE_REVERT 3
+#define GN_MANIPULATE_BACKUP 4
+
+typedef struct gn_param {
+    gn_char *value;
+    gn_bool set;
+} gn_param;
+
+typedef struct gn_mem_params {
+    gn_char *limit;
+    void *heap;
+    gn_bool set;
+} gn_mem_params;
+
+typedef struct gn_edb_params {
+    gn_param path;
+    gn_param backup_path;
+    gn_param no_backup;
+    gn_param query_cfg;
+    gn_param update_cfg;
+} gn_edb_params;
+
+typedef struct gn_init_cfg {
+    gn_mem_params mem;
+    gn_param lookup_cfg;
+    gn_param lookup_sort_spec;
+    gn_param no_local_lookups;
+    gn_param no_local_db;
+    gn_param no_update_db;
+    gn_edb_params local_db;
+    gn_edb_params update_db;
+    gn_param no_lists;
+    gn_param list_path;
+    gn_param no_cache;
+    gn_param no_cache_db;
+    gn_edb_params cache_db;
+    gn_param online[8];
+} gn_init_cfg;
+
+int gn_atoi32(const gn_char *s);
+gn_error gnmem_query_availability(int unused);
+gn_error gnmem_initialize(void *heap, int limit);
+gn_error gnmem_shutdown(void);
+gn_error gnlog_shutdown(void);
+gn_error gnfs_query_availability(int unused);
+gn_error gnfs_initialize(void);
+gn_error gnfs_shutdown(void);
+gn_error gnconf_query_availability(int unused);
+gn_error gnconf_initialize(void);
+gn_error gnconf_shutdown(void);
+gn_error gnconf_load_params(const gn_char *path);
+gn_error gncomm_query_availability(int unused);
+gn_error gncomm_initialize(int count);
+gn_error gncomm_shutdown(void);
+gn_error gnllu_query_availability(int unused);
+gn_error gnllu_shutdown(void);
+gn_error gncdlu_open_db(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle);
+gn_error gnsys_recover_db(gn_uint32 selector, gn_edb_cfg *cfg);
+gn_error gnsys_reset_db(gn_uint32 selector, gn_edb_cfg *cfg);
+gn_error gnsys_revert_db(gn_uint32 selector, gn_edb_cfg *cfg);
+struct gnolu_handle *gnolu_get_handle(gn_uint32 selector);
+gn_error gnolu_close_olc(struct gnolu_handle *olc);
+gn_error gnolu_shutdown(void);
+gn_error gncachex_query_availability(int unused);
+gn_error gncachex_initialize(void);
+gn_error gncachex_shutdown(void);
+gn_error gn_cd_cache_open_db(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle);
+gn_error gn_cd_cache_close_db(gn_edb *edb);
+gn_error gnsys_recover_cache(gn_uint32 selector, gn_edb_cfg *cfg);
+gn_error gnsys_reset_cache(gn_uint32 selector, gn_edb_cfg *cfg);
+gn_error gnsys_revert_cache(gn_uint32 selector, gn_edb_cfg *cfg);
+gn_error gnsys_backup_cache(gn_uint32 selector, gn_edb_cfg *cfg);
+gn_error gnsys_check_index_crc(gn_uint32 selector);
+gn_error gn_odu_initialize(gn_init_cfg *cfg);
+gn_error gn_odu_shutdown(void);
+
+gn_error gn_lists_query_availability(int unused);
+gn_error gn_lists_initialize(int unused, gn_list_cfg *cfg, int flags);
+gn_error gnsys_initialize(gn_init_cfg *cfg);
+gn_error gnsys_shutdown(void);
+gn_error gnsys_init_base(void);
+void gnsys_shutdown_base(void);
+gn_error gnsys_init_local_lookups(gn_init_cfg *cfg);
+void gnsys_shutdown_local_lookups(void);
+gn_error gnsys_init_lists(gn_init_cfg *cfg);
+void gnsys_shutdown_lists(void);
+gn_error gnsys_init_online_lookups(gn_init_cfg *cfg);
+void gnsys_shutdown_online_lookups(void);
+gn_error gnsys_init_cache(gn_init_cfg *cfg);
+void gnsys_shutdown_cache(void);
+gn_error gnsys_init_ondemand_updates(gn_init_cfg *cfg);
+void gnsys_shutdown_ondemand_updates(void);
+
+gn_error param_get_string(const gn_char *value, gn_char *out, gn_uint32 size, gn_bool *set) __asm__("FUN_081329a0");
+gn_error param_get_bool(const gn_char *value, gn_bool *out, gn_bool *set) __asm__("FUN_08132a20");
+gn_error param_get_uint(const gn_char *value, gn_uint32 *out, gn_bool *set) __asm__("FUN_08132ac0");
+void edb_params_clear(gn_edb_params *params) __asm__("FUN_08132b20");
+gn_error edb_params_apply(gn_edb_params *params, gn_edb_cfg *cfg) __asm__("FUN_08132b40");
+gn_error init_mem_and_fs(gn_mem_params *params, gn_bool *mem, gn_bool *fs) __asm__("FUN_08132c40");
+gn_error shutdown_mem_and_fs(gn_bool mem, gn_bool fs) __asm__("FUN_08132d20");
+gn_error manipulate_local_db(gn_uint16 action, gn_init_cfg *cfg) __asm__("FUN_08133c00");
+gn_error manipulate_update_db(gn_uint16 action, gn_init_cfg *cfg) __asm__("FUN_08133d00");
+gn_error manipulate_db(gn_uint32 selector, gn_uint16 action, gn_edb_cfg *cfg) __asm__("FUN_08133de0");
+gn_error manipulate_cache(gn_uint32 selector, gn_uint16 action, gn_init_cfg *cfg) __asm__("FUN_081340a0");
+
+typedef const gn_char *(*xml_map_name_fn)(const gn_char *name);
+typedef const gn_char *(*xml_map_attr_fn)(const gn_char *tag, const gn_char *name);
+typedef const gn_char *(*xml_map_value_fn)(const gn_char *tag, const gn_char *name, const gn_char *value);
+
+extern xml_map_name_fn map_tag_name __asm__("d_08228e90");
+extern xml_map_attr_fn map_attr_name __asm__("d_08228e94");
+extern xml_map_value_fn map_attr_value __asm__("d_08228e98");
+
+gn_char *gn_strstr(const gn_char *s, const gn_char *find);
+gn_char *gn_makestr(const gn_char *buf, gn_uint32 size);
+xml_tag *CreateXMLTagFromBuf(const gn_char *name, gn_uint32 name_size, const gn_char *data, gn_uint32 data_size);
+gn_error SetXMLTagAttrFromBuf(xml_tag *tag, const gn_char *name, gn_uint32 name_size, const gn_char *value, gn_uint32 value_size);
+gn_error SetXMLTagDataFromBuf(xml_tag *tag, const gn_char *data, gn_uint32 size);
+gn_error SetXMLTagNameFromBuf(xml_tag *tag, const gn_char *name, gn_uint32 size);
+gn_error SetXMLSubTagDataFromStr(xml_tag *tag, const gn_char *path, const gn_char *data, gn_bool create);
+
+xml_attr *attr_create(const gn_char *name, gn_uint32 name_size, const gn_char *value, gn_uint32 value_size) __asm__("FUN_08135360");
+void attr_dispose(xml_attr *attr) __asm__("FUN_08135440");
+gn_error attr_add(xml_tag *tag, xml_attr *attr) __asm__("FUN_08135480");
+void attr_remove(xml_tag *tag, const gn_char *name, gn_uint32 size) __asm__("FUN_08135500");
+const gn_char *keep_tag_name(const gn_char *name) __asm__("FUN_08135620");
+const gn_char *keep_attr_name(const gn_char *tag, const gn_char *name) __asm__("FUN_08135640");
+const gn_char *keep_attr_value(const gn_char *tag, const gn_char *name, const gn_char *value) __asm__("FUN_08135660");
+
+#define GNERR_XML_SYNTAX 0x361
+#define GNERR_XML_CHAR 0x362
+#define GNERR_XML_EOF 0x363
+
+#define XML_TOKEN_NONE 0
+#define XML_TOKEN_OPEN 2
+#define XML_TOKEN_CLOSE 3
+#define XML_TOKEN_END_OPEN 4
+#define XML_TOKEN_EQUALS 5
+#define XML_TOKEN_TEXT 6
+#define XML_TOKEN_SLASH 7
+#define XML_TOKEN_EMPTY_CLOSE 8
+
+typedef struct xml_token {
+    gn_int16 type;
+    const gn_char *text;
+    int size;
+} xml_token;
+
+typedef struct xml_scanner {
+    const gn_char *text;
+    int size;
+    int pos;
+    gn_int16 state;
+} xml_scanner;
+
+typedef struct gn_dyn_buf gn_dyn_buf;
+
+int gn_isspace(int c);
+int gn_isdigit(int c);
+int gn_isxdigit(int c);
+int gnencode_write_UTF8(gn_uint32 code, gn_char *buf);
+gn_dyn_buf *gn_dyn_buf_create(gn_uint32 size, gn_uint32 grow);
+gn_error gn_dyn_buf_append_str(gn_dyn_buf *buf, const gn_char *str);
+gn_error gn_dyn_buf_append_buf(gn_dyn_buf *buf, const gn_char *data, gn_uint32 size);
+void gn_dyn_buf_dispose(gn_dyn_buf *buf);
+gn_char *gn_dyn_buf_dispose_and_return_buffer(gn_dyn_buf *buf);
+
+gn_error scanner_init(xml_scanner *scanner, const gn_char *text, int size) __asm__("FUN_08138b20");
+gn_error scanner_skip_header(xml_scanner *scanner) __asm__("FUN_08138b60");
+gn_bool is_name_char(gn_char c) __asm__("FUN_08138c80");
+gn_error scanner_next(xml_scanner *scanner, xml_token *token) __asm__("FUN_08138cc0");
+gn_error parse_tag(xml_tag *tag, xml_scanner *scanner) __asm__("FUN_08139000");
+gn_bool decode_entity(const gn_char *entity, gn_char c, const gn_char *text, int *pos, int size, gn_char *out, int *out_pos) __asm__("FUN_08139340");
+gn_bool decode_char_ref(const gn_char *text, int *pos, int size, gn_char *out, int *out_pos) __asm__("FUN_081393c0");
+gn_error decode_text(const gn_char *text, int size, gn_char **out, int *out_size) __asm__("FUN_08139520");
+gn_error render_text(gn_dyn_buf *buf, const gn_char *text) __asm__("FUN_081397e0");
+gn_error render_attrs(gn_dyn_buf *buf, xml_tag *tag) __asm__("FUN_08139900");
+gn_error render_indent(gn_dyn_buf *buf, gn_int16 level) __asm__("FUN_081399e0");
+gn_error render_children(gn_dyn_buf *buf, xml_tag *tag, gn_int16 level, gn_bool indent, gn_bool newline) __asm__("FUN_08139a40");
+gn_error render_tag(gn_dyn_buf *buf, xml_tag *tag, gn_int16 level, gn_bool indent, gn_bool newline) __asm__("FUN_08139ae0");
+
+#define GN_MAX_RESULTS 10
+
+typedef struct gn_toc {
+    int count;
+    int offsets[100];
+} gn_toc;
+
+typedef struct gn_toc_deviation {
+    int average;
+    int maximum;
+} gn_toc_deviation;
+
+extern gn_bool gntlu_initialized __asm__("d_08228ec4");
+extern gn_uint32 match_count __asm__("d_08228ec8");
+extern gn_toc *lookup_toc_data __asm__("d_08228ecc");
+extern gn_result *matches[GN_MAX_RESULTS] __asm__("d_0822d8c0");
+extern gn_toc stored_toc __asm__("d_0822d8e8");
+extern int max_track_dev;
+extern int avg_track_dev;
+
+void *gnmem_memmove(void *dst, const void *src, gn_size n);
+int convert_toc_from_storage(const void *stored, gn_toc *toc);
+int fuzzy_cmp(const int *a, const int *b, int count, gn_toc_deviation *deviation);
+gn_result *alloc_result(int count);
+void gnllu_release(gn_result **results, gn_uint32 count);
+int gnedb_cookies_match(gn_edb_cookie *a, gn_edb_cookie *b);
+gn_error gnedb_release_data(gn_edb_cookie *cookie);
+
+int match_cd(void *handle, const void *stored, gn_uint32 id, gn_edb_cookie *cookie) __asm__("FUN_08139f00");
+int match_dvd(void *handle, const void *stored, gn_uint32 id, gn_edb_cookie *cookie) __asm__("FUN_0813a1c0");
+void store_toc(gn_toc *toc, gn_result *result) __asm__("FUN_0813acc0");
 
 #endif

@@ -19,9 +19,9 @@ gn_error gnedb_shutdown(void)
     return 0;
 }
 
-void *gnedb_get_cfg(void)
+gn_error gnedb_get_cfg(int unused, void **cfg)
 {
-    return db_get_cfg();
+    return db_get_cfg(unused, cfg);
 }
 
 gn_error gnedb_create(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle)
@@ -39,7 +39,7 @@ gn_error gnedb_create(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle)
     info.toc_fd = GN_INVALID_FD;
     info.dvd_fd = GN_INVALID_FD;
     info.selector = selector;
-    info.upd_fd = GN_INVALID_FD;
+    info.match_index = GN_INVALID_FD;
     if (cfg != NULL) {
         if (cfg->query_cfg_set == 1)
             info.query_cfg = cfg->query_cfg;

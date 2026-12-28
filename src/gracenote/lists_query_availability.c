@@ -7,14 +7,14 @@
 
 #define ERROR_CODE(error) ((error) & 0xffff)
 
-gn_error gn_lists_query_availability(void)
+gn_error gn_lists_query_availability(int unused)
 {
     if (!lists_initialized)
         return LISTERR(GNERR_NOTREADY);
     return LISTERR(GNERR_BUSY);
 }
 
-gn_error gn_lists_initialize(int unused, gn_list_cfg *cfg)
+gn_error gn_lists_initialize(int unused, gn_list_cfg *cfg, int flags)
 {
     gn_error error;
     gn_list_cfg *copy;
