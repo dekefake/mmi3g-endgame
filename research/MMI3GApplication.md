@@ -2983,7 +2983,6 @@ Where only the count of differing lines is given, the function has the right str
 - `SotWayPointExtractor::extractRange` (08f39c44), 19 lines: point and index swap r12 and r13. `int index = first` at the top gives
   the right registers but copies too early.
 - `SotPositionQueue::init` (08f3acb4), 8 lines: r6 is loaded before r7 and r5 before r4. Tried: locals, flags.
-- `squaredLength` (08f3c8ec), 20 lines: the 64-bit sum and its range check. Tried: inline multiply variants.
 - `CCISSotGpsMost::update` (08f3bb10), 3 lines: at the last timer check the frame is popped and pushed again around the branch.
 - `CCISSotGpsMost::handleCommand` (08f3bd4c), 29 lines: the frequency is in r7, ours in r2. `checkFrequency` (08f426e8), 18 lines:
   frequency and queue swap r8 and r9.
@@ -3005,13 +3004,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 - `08f21044` (`readTileHeaderFromBinary` of the same class): 115 instructions against 121. The firmware keeps the header pointer in `r10` and
   builds the address of the second corner again for each call, ours keeps that address and spills the header. Ruled out: ternary, `if` and
   inline helper for the larger extent.
-- `08f209a4` (`CLwtSDSDataCollectorSpellchars::moveToFirst`): 141 against 144, only registers differ. `count` and the index are both
-  initialised before the first call, the end is a variable `end = m_characters + TextSize` tested as `text < end - 7`, and the text of
-  column `m_type` (not `m_type - 1`) is cleared. The firmware gives the index r11, the text r12 and the count r13 and spills the statistics
-  address and the character pointer; ours spills the index, whose priority is halved by its constant first value. With an opaque first
-  value (`asm`) the index gets its place after `m_characters` and before the text, so the source has to hide the constant or give the
-  index 8 references instead of 5 or 6. Ruled out: index and pointer loops, `for (;;)` with a separate `next` (34 lines, both pointers
-  spilled, but the loop is not rotated), other index types, order of the initialisations, conditions through a `bool`.
 
 - `08f22e18` (`CLwtSDSFileHeader` constructor): score 15, right instructions and registers, five stores in another order. The clears are chained assignments:
   `m_columnAmount = m_version[0] = m_language[0] = m_reserved[0] = 0;` and `m_amount = ... = 0;`, which keeps `r0` busy so that `m_version` and `m_language` go
@@ -3030,10 +3022,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 - `09286b90` (`CGMapNameManager::setModes`): 10 of 132 lines, only registers in the first loop: the pointer to `m_modes[i]`, the index and
   the second flag are in `r6`, `r7`, `r5`, ours `r7`, `r5`, `r6`. Ruled out: orders of the three clears, `|=`, `?:`, mode accessors.
-- 09277bbc (`CGMapStyleCity::drawLabels`): 486 of 1024 lines. The label loops, the panel's bounds loop and the frame size match
-  with label accessors (`left()`, `bottom()`), bit-fields for the panel byte and the height flag, and an `int` copy of the
-  label count. Left: `100` hoisted out of the layout loop (r12), the order of the outer rectangle's point and size, and the
-  reload registers that follow. A named point and size, a rectangle helper and the operand orders of the sums were tried.
 
 - `09285854` (`CGMapNameCollection::setTargets`): 93 points, registers and one stack slot (draft `out/drafts/09285854.cc`). Settled: the assert's test is an
   inline `!(types >> type & 1)`, the list is filled through a named reference and passed on by its own name, `isChanged` is declared at the top. Left:
@@ -3086,24 +3074,7 @@ Differences are the number of instructions of the best draft that differ. The fl
 - Function starts: `0924ab36`, `0924ab84`, `0924ac86`, `0924acd4` (78 bytes each) begin 10 bytes before the
   `sts.l pr`. Without a body in the layout: `0924aa70`, `0924aa86` (first two entries of the packed reader table `09a5d8c8`) and
   `09246e7c`, `09246eca` (the first two `CPointArrayReceiver::addPoint` overloads, vtable `099f1644`).
-- `0924e6ec` `CGdbRouteTileAccessor::findPosition`: same 1085 instructions and frame (1884 bytes), only the scratch
-  registers of reloads rotate, as `r5` is never picked in ours. `const unsigned vectorIndex` makes the count exact. Ruled out: about 4000
-  combinations of const locals, expression forms and declaration order.
 
-- `CAtlasSceneryIterator::readPackedVertices` (`09247d74`, 62): same instructions. The vertices are read as separate members (one pointer that walks is
-  worse, 190). The pointer to the packed fields outranks the one to the coordinate fields for `r8` (`r8`/`r9` swapped, `first` then lands in `r13`). Ruled out:
-  every order of the locals, all 64 mixes of inline and macro reads, strict and non-strict aliasing.
-  Also ruled out: about 2,600 mixes of declaration order, macro or inline, pointers and references (r8 and r9 of the coordinate fields at 508 and the packed
-  fields at 592). Draft `out/keep/09247d74.cc`.
-
-## Map name classes (0x929-0x92a, `mapviewer/`)
-
-- `092ae0c8` (`CGFaceRenderer::drawShadow`): the original keeps the address of the rotation matrix in a register and reloads the address of
-  the matrix product function at each call, ours does it the other way round, which costs four bytes of frame. Ruled out: rotation as member or
-  reference, named or temporary corners, assigned or constructed window positions, all single flags.
-  New draft with the types of `CGFaceRenderer.h`: 200 lines (164 without registers), all calls, constants and values are right (left is `x - width`,
-  right `x + 2 * width`, the fourth corner is written ahead of the third). Left: ours loses `this` to the address of the product function, the firmware keeps `this` in
-  `r12`, `&m_rotation` in `r13` and `&m_pixelScale` in `r9`. Draft `out/keep/092ae0c8.cc`.
 
 ## POI texts and intersection zoom (0x8f28000-0x8f2ffff, `lwt/`, `nav/CGraIZ*`)
 
@@ -3178,21 +3149,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   corner is in r3 where the firmware has r4, and the bitmap pointer holds a register where the firmware spills it
   at 52. Tried without effect: declaration order, conditional expressions for the clipping, a separate header pointer,
   the order of the rounded ends.
-
-- `0929b394` (`CGMapNameIconWithText::placeText`): length and block layout match; the zeros of the default places and the spill
-  registers after them are allocated differently (107 instructions out of place, most of them only by register). The set of
-  places is `count` entries of the style or the twelve defaults; GCSE merges `&m_position` of the first block into the label loop
-  unless a case of the switch forms it too (`m_position.x()`). Ruled out: order and form of the two arithmetic sides, `set`
-  against member stores per case, struct or two points for the bounds. Draft `out/drafts/0929b394.cc` with its header patch.
-- `092faa84` (`CG3DRenderer::makeDrawArraysFromSoar`, the vertices of a terrain tile): 183 lines, 1480 against 1464 bytes. All
-  calls, constants and conditions are there; the texture rectangle and the vertex area are one type (one constructor
-  address, `092e54c8`, kept in `r11`). Open: the firmware has the pixel rectangle at 44, its two offsets at 60 and 68 and the
-  area at 76, and forms `&m_heights` only after the last constructor. Temporaries in the call give the slots but form
-  `&m_heights` early and spill the grid pointer; named offsets give the registers but put the rectangle at 60. The remainder
-  of the column is taken from a copy, and the first tests have no `extu.b`. Ruled out: `const` references to the temporaries,
-  the call inside an inline member, `const` fields in the offsets or the area, helpers for the remainder, the order of the tests.
-
-## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 
 ## Large navigation functions (0x9250000-0x93ab000, second pass)
 
