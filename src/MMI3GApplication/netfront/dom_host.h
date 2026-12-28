@@ -245,7 +245,7 @@ int nf_node_new(NfPool *pool, int size) NF_FN(08a6d584);
 void nf_hash_insert(void *hash, int node, void *key, int position) NF_FN(08a6ba04);
 void nf_iterate_from(DomIterator *iterator, int node, int phase) NF_FN(08a6c898);
 int nf_iterate_at(DomIterator *iterator, int node, int phase) NF_FN(08a6c8b6);
-void nf_iterate(DomIterator *iterator, NfPool *pool, int *node, int *phase) NF_FN(08a6c8e4);
+int nf_iterate(DomIterator *iterator, NfPool *pool, int *node, int *phase) NF_FN(08a6c8e4);
 void *nf_copy(void *to, const void *from, int length) NF_FN(08a6812a);
 void *nf_fill(void *to, int value, int length) NF_FN(08a68268);
 int nf_string_release(void *string, int count) NF_FN(08aee820);

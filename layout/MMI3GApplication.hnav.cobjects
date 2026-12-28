@@ -12067,3 +12067,6 @@ split src/MMI3GApplication/netfront/dom_object.c
 split src/MMI3GApplication/netfront/dom_owner.c
 split src/MMI3GApplication/netfront/dom_task.c
 split src/MMI3GApplication/netfront/dom_timer.c
+split src/MMI3GApplication/netfront/dom_box.c
+split src/MMI3GApplication/netfront/dom_box_find.c
+split src/MMI3GApplication/netfront/dom_box_point.c
