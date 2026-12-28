@@ -3399,6 +3399,8 @@ Parked functions, with the best attempt and what was ruled out:
 Parked:
 
 - `_init` (`08048b50`) and `_start` (`0804d300`) are the C runtime's (`crti`/`crtn`, `crt1`), not functions to convert.
+- Library code, already built from upstream source (see the cobjects lines): `093caae0` (`__lshrdi3`) and `093cab40` (`__floatdisf`) of libgcc, `093cac20` (`popen`) and `093caea0` (`pclose`)
+  of the QNX C library. `08eba08c` is a hand-written `movca.l` copy loop (`nav/dbmMemoryMove.cc` calls it).
 
 - `080ab7ac` has no `F` entry in `layout/MMI3GApplication.hnav.bodies`.
 
@@ -3659,7 +3661,10 @@ Differences are the number of instructions of the best draft that differ.
   Left: that register has to stay taken until the second `createView` (it pushes the address of field 220 out of `r12`), but nothing in the original
   reads the 1 it then holds; with `int width = 1` as the third argument ours does so and stores that 1 into `m_isEnabled` of the second block. Ruled out:
   294 combinations of counter, width and height variables, their places, `++` before, after or separate, types of counter and parameter (600), `while (0)`,
-  inline helpers for the shared block (125), counter structs, `-fno-gcse`. Draft: `out/w/views_f.cc`, header changes `out/w/views_headers.patch`.
+  inline helpers for the shared block (125), counter structs, `-fno-gcse`.
+  With the constant 1 as third argument and no `width` 48 lines are left (503 of 505): the address of field 220 takes `r12`, the zero goes to `r10`; the
+  firmware has the zero in `r12` and spills that address. Also ruled out: `r12` reserved by empty asm at 90 pairs of places, pinned or not, the zero
+  pinned to `r12`, the scroll settings through a second pointer. Draft `out/keep/08da6fa4.cc` of t3/mmi-opus17, header changes `08da6fa4_headers.patch`.
 - The bodies layout is wrong for `08da15dc` (event handler of the navigation device listener): the `case` blocks `08da168c..08da1748` are in
   no range.
 
