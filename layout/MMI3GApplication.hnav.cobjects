@@ -4512,6 +4512,7 @@ split src/MMI3GApplication/nav/CGraIZCollector.cc
 split src/MMI3GApplication/nav/SotTimeReducer_replace.cc
 split src/MMI3GApplication/nav/SotTimeReducer_isUniform.cc
 split src/MMI3GApplication/nav/SotTimeReducer_isInRange.cc
+split src/MMI3GApplication/nav/SotTimeReducer_findIndex.cc
 split src/MMI3GApplication/nav/SotPositionQueue_input.cc
 split src/MMI3GApplication/nav/SotPlotOutput.cc
 split src/MMI3GApplication/nav/SotHistory_command.cc
@@ -10136,6 +10137,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameLine_writeOutlines.cc
 split src/MMI3GApplication/mapviewer/CGMapCollisionGrid_setEntries.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_collect.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_refresh.cc
+split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_refreshFaces.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_draw.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_keepCentral.cc
 split src/MMI3GApplication/mapviewer/CGFaceRenderer_drawShadow.cc
