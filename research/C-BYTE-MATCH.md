@@ -15818,3 +15818,10 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   `(unsigned short)(group + first) << 16`.
 - **`tst; bt fail; store; bf.s` on one pointer** is a helper's null test followed by the caller's: read the pointer, test it, build the variable from it plus a zero only combine sees, test that, and send both to one `return -1`.
 - **A short loop index in a high register with `cmp/pl` on the limit ahead of the loop** is `do { } while (limit > i)` with `i = 0` set before the limit's test (`xacNextLayerVector`, all five, 55 to 0).
+- **A walked pointer in `r12` for `r11`, whatever its references**: a variable used in one block only (`entry`, set right before a loop) is placed by the local allocator first and holds the lower
+  register. Use it in a second block too (advance it in the loop, or read it in an empty asm there).
+- **An empty asm without outputs is volatile and stops the scheduler**; to only raise a count give it an unrelated output, `__asm__("" : "+r"(entry) : "r"(data));`. That also keeps `data` alive,
+  so `data[2]` is addressed by `mov r11,r1; add #2,r1` instead of changing `r11`.
+- **The address of a local kept in a stack slot instead of formed again** (`mov r14,r1; add #4,r1; mov.l r1,@(40,r14)`): form it with a zero only combine sees and give it a second definition where
+  it costs nothing, `__asm__("" : "+g"(nameBits));` later in the loop; a variable set once is formed anew from the frame.
+- **All instructions equal but the literal pool one arm earlier**: every empty asm counts as an instruction in the length estimate. Drop some, or move them behind the pool (`xacGetAreaNames`, all four, 50 to 0).
