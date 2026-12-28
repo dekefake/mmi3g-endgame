@@ -365,6 +365,15 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
     track's audio size after a plain play; answered with +8 = 0 once those bytes are decoded and played; the end
     record (tag 9) usually follows in the ring, the model takes either as the end), 29 attach ring (+8 the
     context). Clocks: 4 start, 7 stop, 24 attach codec (+8), 25 speed (+8 = speed * 4), 26 detach.
+    A clock stop aborts the codecs attached to it: an end of stream still pending is answered with +8 = 1 before the
+    stop is answered, and one that comes after the stop, until the codec's abort or start, gets 1 at once. That is the
+    DSP's video task (0x80786ec4: 36 is the clock's stop, 0x807873f4; 9 the end of stream, 0x80787248; its state at
+    +92: 2-4 ending, 5 stopped) and audio task (0x80784040, same states), and the clock task answers its stop only when
+    both have (0x8079f338). Car logs have both orders on H.264 (`ccmd type=1000 cmd=4009 ... ra=1` before and after
+    `acmd cmd=4007`), with the graph closed 0.1 s later. Until 2026-12-28 the model left such an end of stream
+    unanswered: io-media waited for it holding its lock, so after Android Auto closed (the feed's end of file races
+    `aad`'s stop) or another file was chosen in the last seconds of a track, the song time stood still, `aad` never
+    logged `iom stopped` and no later graph started.
   - io-media starts a track with codec start, clock attach, speed 4, clock start, speed 0, then about 0.5 s later
     clock stop (0xb07), 0x840b, codec abort (0x407) and speed 4 again, and never starts the clock or the codec a
     second time; next, previous and a seek send the same stop, abort and 0x840b, pause sets speed 0 and resume
@@ -378,7 +387,8 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
     60 s test track 10 s in, 5 s of Rewind went back to the start, the tone stepping back from 1100 to 1000 Hz).
     Once, rewinding from 10 s into a track, io-media sent end of stream (+8 0x1d64) instead and the HMI stayed at
     0:00 "Rewind" because the model then waited for an end record that never came; four later rewinds took the
-    reload path, so it is not reproduced with the byte count rule. Repeat (Off, Folder, Track) and MIX (shuffle)
+    reload path, so it is not reproduced with the byte count rule (the unanswered end of stream after a clock stop,
+    above, may have been the cause). Repeat (Off, Folder, Track) and MIX (shuffle)
     are host-side: with Track the same file is loaded again after its end of stream, with MIX `next` played a
     four-track folder as 1, 3, 2, 4, 1, 3, and the DSP sees nothing but the usual unload, load and start.
     0x840b (codec) and 0x8817 (mixer, +4 1, +8 1) carry 0x8000 and no reply flag, on their own client handles;

@@ -52,6 +52,7 @@
 #define WMA_CFG_FLAGS 0x1c
 #define WMA_CFG_TAG 0x24
 #define WMA_TAG_V1 0x160
+#define END_ABORTED 1
 #define RD_AT 0xf00u
 #define WR_AT 0xf04u
 
@@ -542,6 +543,15 @@ static Slot *clock_codec(DM642Media *m, Slot *k)
     return NULL;
 }
 
+static void end_reply(DM642Media *m, Slot *c, uint32_t result)
+{
+    c->end_pending = false;
+    stl_le_p(c->end_msg + DM642_MSG_A, result);
+    qemu_log_mask(LOG_UNIMP, "dm642: codec %d end of stream%s\n",
+                  (int)(c - m->slot), result ? " aborted" : "");
+    m->ops.reply(m->ops.opaque, c->end_msg);
+}
+
 static void codec_run(DM642Media *m, Slot *c, int64_t dt)
 {
     Slot *k = c->clock_of > 0 ? &m->slot[c->clock_of] : NULL;
@@ -579,11 +589,7 @@ static void codec_run(DM642Media *m, Slot *c, int64_t dt)
     }
     if (c->end_pending && c->decoded_ns == c->played_ns &&
         (c->end_seen || !c->ring.valid)) {
-        c->end_pending = false;
-        stl_le_p(c->end_msg + DM642_MSG_A, 0);
-        qemu_log_mask(LOG_UNIMP, "dm642: codec %d end of stream\n",
-                      (int)(c - m->slot));
-        m->ops.reply(m->ops.opaque, c->end_msg);
+        end_reply(m, c, 0);
     }
 }
 
@@ -718,6 +724,9 @@ static DM642Disposition clock_command(DM642Media *m, Slot *k, uint8_t sub,
 
             if (c->used && !c->clock && c->clock_of == k - m->slot) {
                 c->draining = true;
+                if (c->end_pending) {
+                    end_reply(m, c, END_ABORTED);
+                }
             }
         }
         media_kick(m);
@@ -799,6 +808,10 @@ static DM642Disposition codec_command(DM642Media *m, Slot *c, uint8_t sub,
         }
         break;
     case SUB_END:
+        if (c->draining) {
+            stl_le_p(msg + DM642_MSG_A, END_ABORTED);
+            break;
+        }
         c->end_pending = true;
         c->end_bytes = ldl_le_p(msg + DM642_MSG_A);
         memcpy(c->end_msg, msg, DM642_MSG_SIZE);
