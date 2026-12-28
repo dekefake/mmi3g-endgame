@@ -152,7 +152,7 @@ In C in `src/gracenote/part2` (`db/` is the local database), next to `src/gnenco
 - Parked: `convert_toc_for_storage` (08154040, 416 bytes), only registers differ. The original keeps the byte count in r12
   although count (r8) and offset (r9) are dead by then, so it is live from the start of the function there, and `size` is
   spilled (frame 12 against 8). Ruled out: one or two encrypt sequences, `switch`, `goto`, the byte count initialised,
-  scaled in place or written out at each use, its type and declaration order, `error == 0` first or an early return.
+  scaled in place or written out at each use, its type and declaration order, `error == 0` first, an early return, a loop around it.
 
 ## Libraries
 
