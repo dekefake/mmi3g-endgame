@@ -3287,10 +3287,6 @@ Differences are the number of instructions of the best draft that differ.
 
 - `CGSNavDialogue` (6864 bytes) holds all parts and commands of the speech dialogue; `nav/CGSNavService_connect.cc` shows which command
   runs which handler of which part and with which timeout.
-- `08dc4ca0`, `08dc4d38` (7 with `found = -1`, `found = index; break`, `if (found >= 0) insert`, `if (found < 0) set`; only the
-  test of `found` is too much, a flag instead puts `set` first; position inserters): the insert block stands right after the loop and is not a tail call, the last `set`
-  is one. `for`, `while`, `continue`, a found flag and an index test after `break`ruled out. A found flag set to 1 with `if (found) insert; if (!found) set` gives the right size and a
-  plain call for `insert`, only the two blocks change places.
 - `08dc1294` (23, `CGSNavFile::responseGetListInfo`): `this` and the `sscanf` pointer swapped, order of three address computations. Result
   inversion, local references, an inline parse helper and declaration places ruled out.
 - `08da6fa4` (default views of the map, virtual slot 0 of `0984d974`): 75 lines, 9 without register names. Written with the types of
