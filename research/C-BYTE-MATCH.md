@@ -16304,3 +16304,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   structure; with the flags of its siblings, a counter per loop and `const T &target = targets[i];` ahead of the temporary it went from 52 to 0.
 - **Two halfword members compared, only the registers of the loads swapped**: read both into `short` locals first, then write the compare in either order (`other == element`). The locals fix the
   order of the loads, and the operand order of the compare decides which of them gets `r1`; without them the two cannot be set apart.
+- **A call's result kept out of `r0` (`mov r0,r1; mov r1,r6`) ahead of a float argument**: the arguments are loaded in their order, and loading a float constant takes `r0` for `mova`. If the result
+  has to survive that, the float parameter comes before it: `setMaterial(material, float alpha, int isHighlighted)`. The registers `r4`-`r7` and `fr4`-`fr7` do not show how the two kinds are
+  mixed, so the position of a float among the parameters is a guess to vary, first of all before trying forms of the caller.

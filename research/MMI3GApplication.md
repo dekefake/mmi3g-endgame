@@ -3256,11 +3256,6 @@ The drafts named `out/parked/` are not in the repository; the notes say what the
 
 - `CGTmcData::checkDirectoryQueue` (`0934ff88`), 38 of 240: the firmware loads the list's offset 324 in the loop twice,
   ours keeps the list's address; `count()`, a named list and the loop flags do not change it.
-- `CGCityModelRendererBase::render` (`093670a4`): score 15, one thing left. The firmware passes the result of `activateTexture` on through r1 (`mov r0,r1; mov
-  r1,r6`) at both calls with 1.0f. The closing statistics are settled: `const float specular[4] = { 0, 0, 0, 1.0f };`, `int vertices = 0;` and `glMaterialfv` in
-  this order, without the class for the colour. Ruled out for the result: a local or shared variable of any type, inline wrappers, references, a one-member
-  struct or class, a statement expression, a loop note behind the call, about 1,800 mixes of these with the place of the declaration and the form of the
-  `setMaterial` call, 650 pairs of result and parameter types, `-fno-gcse` and 20 other flags. Draft `out/keep/093670a4.cc`.
 - `nalSysLldI2cReceived` (`09372aa0`): 8 lines. The firmware loads the shift count 24 once into r0 for both length
   computations, ours twice. Ruled out: a flag or `goto` for the shared unmask, `bool`, the order of the zero sets. The
   result is set to 0 ahead of the trace, which puts the zero in `r8`. What is left is the reload register: `r0` for the
