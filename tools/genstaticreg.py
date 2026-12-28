@@ -16,7 +16,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(ROOT, "firmware/3gh-k0257/0257_6---5th_3_MU9308_ifs-root_41/mnt/ifs-root/usr/apps/MMI3GApplication")
-BODIES = os.path.join(ROOT, "layout/MMI3GApplication.hnav.bodies")
+BODIES = os.path.join(ROOT, "layout/MMI3GApplication.bodies")
 CFLAGS = "-gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb"
 DATA = 0x093caf60
 EMPTY_STRING = 0x09a31390

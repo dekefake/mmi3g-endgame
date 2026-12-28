@@ -17,7 +17,7 @@ from classdb import fw, off
 
 
 def library():
-    layout = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../layout/MMI3GApplication.hnav.")
+    layout = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../layout/MMI3GApplication.")
     byaddress = {line.split()[1] for line in open(layout + "jpegsyms") if line.strip()}
     named = {}
     for line in open(layout + "placement"):

@@ -3,7 +3,7 @@
 firmware files and writes the address map: 'run <start> <end> <shift>' for ranges found in both, 'point <from> <to>'
 for functions that differ but whose address is known, 'asm <address>' for functions no C source of ours matches, and
 the F and R records (as in layout/*.bodies) of the target's own code. `apply` writes a source tree with every address
-translated, its layouts named after the target firmware; an address without a counterpart gets a leading f."""
+translated, its layouts under the same names; an address without a counterpart gets a leading f."""
 import argparse
 import bisect
 import os
@@ -417,10 +417,10 @@ def apply(args):
             shutil.copymode(os.path.join(at, f), path)
 
     def layout(ext):
-        return open(os.path.join(root, "layout", "%s.%s%s" % (name, args.base, ext)))
+        return open(os.path.join(root, "layout", name + ext))
 
     def write(ext, lines):
-        with open(os.path.join(args.tree, "layout", "%s.%s%s" % (name, args.to, ext)), "w") as f:
+        with open(os.path.join(args.tree, "layout", name + ext), "w") as f:
             f.writelines(lines)
 
     out, live = [], True
@@ -451,13 +451,13 @@ def apply(args):
             find = m.bound if re.match("(section|object) |#", line) else m.at
             out.append(source(BARE.sub(lambda r: to(r.group(1), find), line)))
         write(ext, [line for line in out if not re.match(r"(import|gcname) \S+ f", line)])
-    pinned = os.path.join(root, "layout", "%s.%s.pinned" % (name, args.base))
+    pinned = os.path.join(root, "layout", name + ".pinned")
     if os.path.exists(pinned):
         out = []
         for line in open(pinned):
             r = re.match("#: patch FUN_([0-9a-f]{8})", line)
             if r and (int(r.group(1), 16) in asm or m.at(int(r.group(1), 16)) is None):
-                sys.exit("%s: FUN_%s differs on %s" % (pinned, r.group(1), args.to))
+                sys.exit("%s: FUN_%s differs in %s" % (pinned, r.group(1), args.map))
             out.append(re.sub("^f0000000", "00000000", source(BARE.sub(lambda r: to(r.group(1)), line))))
         write(".pinned", out)
     write(".asm", ["%s\n" % to("%08x" % a) for a in sorted(asm)])
@@ -476,8 +476,6 @@ def main():
     a.add_argument("map")
     a.add_argument("root")
     a.add_argument("name")
-    a.add_argument("base", help="the firmware the sources and layouts name")
-    a.add_argument("to", help="the firmware to build for")
     a.add_argument("tree")
     args = ap.parse_args()
     (derive if args.cmd == "derive" else apply)(args)

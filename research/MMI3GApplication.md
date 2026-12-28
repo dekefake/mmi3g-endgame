@@ -38,7 +38,7 @@ The procedure and the general source shapes are in `WHOLE-BINARY.md`.
 
 ## C objects
 
-- `layout/MMI3GApplication.hnav.cobjects`, one object per source at its `.text` address; compiler `$GCC_3_4_4` unless
+- `layout/MMI3GApplication.cobjects`, one object per source at its `.text` address; compiler `$GCC_3_4_4` unless
   `-gcc=2.95`/`-gcc=3.3`, flags from the `asmtree-cflags:` comment on top of `-m4 -ml`. `asmtree-syms:` names that
   are not addresses (constructors and destructors, whose `__asm__` labels GCC ignores) are renamed to `FUN_`/`d_` of
   their address with objcopy; calls to a PLT entry's `FUN_` address are renamed to the import.
@@ -76,7 +76,7 @@ The procedure and the general source shapes are in `WHOLE-BINARY.md`.
 
 ## Classes
 
-- `tools/classdb.py` lists the vtables from the firmware (`layout/MMI3GApplication.hnav.bodies` and pool loads): primary
+- `tools/classdb.py` lists the vtables from the firmware (`layout/MMI3GApplication.bodies` and pool loads): primary
   vtables (0, 0, functions) with their secondary vtables (-offset, 0, thunks), the constructors and destructors that
   store them, a base from those functions' calls, and class names from `Class::method`, `path_Class_method` trace
   and `Class.cpp` strings. No RTTI (`-fno-rtti`); slot 0/1 are the complete and deleting destructors.
@@ -115,8 +115,8 @@ The procedure and the general source shapes are in `WHOLE-BINARY.md`.
 - A weak function (inline method, template instance, implicit destructor) below the first own function of its source links
   from there only if no other source has its address (`splitfuncs.py --weak`).
 - A two-byte gap between two units that is not a `nop` or zero is the first instruction of the function behind it, scheduled
-  before the prologue: the start in `MMI3GApplication.hnav.bodies` is two bytes late and the source reads an unset register.
-- A new file under `src/MMI3GApplication/` (generated thunk files too) needs its line in `MMI3GApplication.hnav.cobjects`.
+  before the prologue: the start in `MMI3GApplication.bodies` is two bytes late and the source reads an unset register.
+- A new file under `src/MMI3GApplication/` (generated thunk files too) needs its line in `MMI3GApplication.cobjects`.
 - GCC 3.4 crashes (segfault in the thunk) when the first function a source defines is a method reached through a
   `_ZThn` thunk; any other function before it avoids that.
 - The `CGMmePlaybackMainFSM` triggers (`devFileEnd`, `devTimePos`, `continuePlay`, `devListEnd`,
@@ -497,12 +497,12 @@ The procedure and the general source shapes are in `WHOLE-BINARY.md`.
 
 - zlib 1.2.3 (fetched into `.cache`, sha256-checked) links in C at 0x8f4c7e4 with `-Os -fdelayed-branch
   -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -ffunction-sections -fdata-sections`.
-  `layout/MMI3GApplication.hnav.placement` is `tools/gcplace.py` output: the gc'd section layout from the entry points.
+  `layout/MMI3GApplication.placement` is `tools/gcplace.py` output: the gc'd section layout from the entry points.
 - IJG libjpeg 6b (decoder only, `jconfig.doc` as `jconfig.h`): `-m4a -Os -fno-regmove -fno-omit-frame-pointer
   -fno-delayed-branch -fno-strict-aliasing -ffunction-sections -fdata-sections`. `-m4a` only for the divide calls
   (`__sdivsi3_i4` clobbers r0/r1); the objects assemble as SH4. It came from one archive with libpng and Harman image
-  code, pulled in over several passes, so it links as four groups (jpeg1-4 in `layout/MMI3GApplication.hnav.link`).
-  Source-level `memset`, `memcpy`, `malloc` and `free` go to local copies (`layout/MMI3GApplication.hnav.jpegsyms`, by
+  code, pulled in over several passes, so it links as four groups (jpeg1-4 in `layout/MMI3GApplication.link`).
+  Source-level `memset`, `memcpy`, `malloc` and `free` go to local copies (`layout/MMI3GApplication.jpegsyms`, by
   `-D`); struct copies GCC turns into `memcpy` still call the import.
 - `jpeg-6b.patch` carries Harman's jerror and jmemmgr changes: `error_exit` without `exit`, `output_message` without
   `fprintf`, empty `emit_message` and `format_message`; jmemmgr with no `JPEGMEM` getenv and `size_t` as `long` (the
@@ -521,7 +521,7 @@ The procedure and the general source shapes are in `WHOLE-BINARY.md`.
 - libpng is built with `$GCC_3_4_4_SJLJ -fexceptions` (QNX's SJLJ compiler emits no `.eh_frame`, and `-fexceptions`
   stops GCC from tagging earlier same-TU helpers like `png_crc_finish` `TREE_NOTHROW`, letting `png_handle_sCAL`
   crossjump its `png_crc_finish` and `png_free` sibcall epilogues).
-- libpng calls a second zlib 1.2.3 (pngz1-5 in `layout/MMI3GApplication.hnav.link`): the same fetched source under the
+- libpng calls a second zlib 1.2.3 (pngz1-5 in `layout/MMI3GApplication.link`): the same fetched source under the
   libjpeg flags and `-D` symbols, `-DNOBYFOUR`, strings merged. Its globals get a `pngz_` prefix so they don't clash
   with the first copy. zutil stays asm: in the firmware its `z_errmsg` strings run "file error" to "incompatible
   version" and then "need dictionary", "stream end", while our cc1 and ld keep source order. `zcalloc`/`zcfree`
@@ -2642,7 +2642,7 @@ Parked:
 
 ## Browser and audio management clients (0x8f60000-0x8f8ffff)
 
-- `08f6be34` (`CSGBrowserPayload(CValueStream &)`) runs to `08f6bebc`; its `R` range in `layout/MMI3GApplication.hnav.bodies` stops at
+- `08f6be34` (`CSGBrowserPayload(CValueStream &)`) runs to `08f6bebc`; its `R` range in `layout/MMI3GApplication.bodies` stops at
   `08f6be7c`. The source covers the whole function.
 
   087be91c 087cfe34` start inside another function or are static initialiser glue. `087913cc 087a3270 087baca8`
@@ -2794,7 +2794,7 @@ Parked:
 - Library code, already built from upstream source (see the cobjects lines): `093caae0` (`__lshrdi3`) and `093cab40` (`__floatdisf`) of libgcc, `093cac20` (`popen`) and `093caea0` (`pclose`)
   of the QNX C library.
 
-- `080ab7ac` has no `F` entry in `layout/MMI3GApplication.hnav.bodies`.
+- `080ab7ac` has no `F` entry in `layout/MMI3GApplication.bodies`.
 
 ## Navigation library 08270000..0828ffff (`xaclib/`)
 
