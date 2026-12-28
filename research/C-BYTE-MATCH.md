@@ -3770,7 +3770,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   (`NvHmsf &Set(...)`, io-media-nvidia `nv_vplay_sel.cc`).
   An empty then-arm, `if (err == 1002) ; else { trace; r = X; }` for `if (err != 1002) { ... }`, also reorders
   the pre-bbro blocks with the same final layout: it fixed a whole trace block's renames
-  (`park/nedl_worker_idle.cc`, 220 to 192).
+  (`nedl_worker_idle.cc`, 220 to 192).
 - **Scratch register skipped for an address chain**: a block-local chain renamed to a later register than the
   original's although an older-tick one looks free is blocked by a value live across its range (a `this +
   0x1fc` base loaded between the chain's def and its store). Store the fields that need no load first, so the
@@ -4338,7 +4338,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   postreload's `reload_combine` folds the base into an r0 index only when its constant load directly precedes the
   add and r0 is free up to the last use. An unfolded base in the original means r0 held a value across it: an
   r0-pinned constant for the stores there (`register int m __asm__("r0") = -1; b = m; a = m;`) brings the base
-  back (io-media-nvidia `park/nedl_worker_idle.cc`).
+  back (io-media-nvidia `nedl_worker_idle.cc`).
 - **Which register a reload takes (GCC 3.3/3.4)**: reload1.c `find_reg` gives each reload (a call's address
   scratch, the general register a constant goes through into `fpul`) the register with the lowest spill cost,
   the summed frequency of pseudos allocated there and live across or set by the insn; hard registers live there
@@ -16438,3 +16438,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   callee takes one more parameter than the draft declares (`nv_ustr_lookup_vec.cc`: `gx_prepare(this, found)`, 167 to 106); check how other files declare it.
 - **A `for` whose test was not copied in front of the loop** (`i` starts at 0 and is still compared at once): the test was too long or had a label when the loop was read. With a
   home-made `size()` GCC copies it, with the real `std::vector<T>::size()` it does not (106 to 0, after 1,700 loop forms).
+- **A zero loaded on its own next to a real word in a message** (`mov #0` far from its store, the pair stored together) is a 64-bit argument: an inline sender taking
+  `unsigned long long ts`, called with an `(unsigned)` value (`nedl_worker_idle.cc`, 176 to 0). The rest was the pointer type of a neighbouring field (`int *`, not
+  `void *`) and a union for the argument words, which decide ties between the stores in the scheduler.
