@@ -16413,3 +16413,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   copy and test share a block. One caller variable for the argument (`inner`) of two far apart cases adds up its references.
 - **A zero in `r0` for a store at the top of the function, where ours takes `r2`**: a result code set to 0 ahead of it lends its register (`int error = 0; unsigned pending = 0;`), and its other
   assignments and the final `return error` give it `r0`. The early exits are folded and show nothing.
+- **A parameter leaves its argument register at entry (`mov r6,r3`) and a stack parameter takes it**: look at the largest block, not at the parameters. Global
+  allocation hands out a register that another value prefers only when no free one has been used before, and a block-local value in `r8` or `r10` counts as used.
+  In the original that block managed without them: its helper was a macro, not an inline function (`NV_TAP6` in `nv_qpel_hv_center.cc`, 329 to 0 after six rounds on
+  the parameters). Try the macro form of every arithmetic helper.

@@ -1967,7 +1967,7 @@ they wait for a separate agent with a fresh approach.
   form (0x8289080, and the 16-byte twin at 0x828b160 in `nv_weighted_pred16.cc`) tests `logwd < 0` with the
   average arm first.
 - `nv_qpel_avg.cc`, `nv_qpel_avg_h2.cc` and `nv_qpel_avg_v2.cc` are the `ops` members that call the 6-tap
-  filters at 0x828aa60/0x828ad60 (still in asm) with two `int` out-parameters and average the result with one of
+  filters at 0x828aa60/0x828ad60 with two `int` out-parameters and average the result with one of
   them clamped. The callee's result is kept `unsigned` (logical `shlr`); the rounded value goes in a variable
   before the inline clamp, or the popped argument block comes first (`add #20,r15` ahead of the load). The 8x8 intra prediction
   before them is `nv_pred8.cc` (free functions taking the context first, edge array `e[25]`: left reversed at 0..7,
@@ -1979,21 +1979,6 @@ they wait for a separate agent with a fresh approach.
   after the column clamp) and sum `20 * (p + d) + (a - 5 * b) - 5 * e + f`; averaging puts the pel first
   (`(p + clamp(t) + 1) >> 1`); the two-filter averages (`nv_qpel_tap.cc` `qpel_avg_hv`,
   `nv_qpel_hv_right.cc`, `_down`, `_diag`) clamp each sum into its own variable and share the common pel.
-- Parked **Hard-parked.** Rounds h2, h4, high20, hp12, hp28, hp34. `park/nv_qpel_hv_center.cc` (`FUN_0828aa60`, the 6x6 centre filter returning the two middle row sums;
-  0x828ad60 is its twin with the taps transposed; the same draft transposed differs throughout from the same
-  register symptom): the edge loop reads each pel through an inline `nv_edge(s, stride, w, h, x, y, i - 2,
-  j - 2)` that clamps `x + dx` first and adds `y` to the passed `j - 2` (so `y + j - 2` is not folded or
-  strength-reduced); that saves five registers like the original and gives its edge loop. Left: the original moves
-  `h` to r3 at entry and keeps `y` in r6 (ours: `h` stays in r6, `y` in r8), and the tap sums are scheduled
-  differently from there on. Ruled out: `const` parameters, the edge loop's index spelling and
-  a column pointer, `__builtin_expect`, the row sums written out or through an `unsigned` helper, the
-  fast-path test's order and spelling, `w - 1`/`h - 1` hoisted, `nv_edge` parameter orders.
-  Swap and flip sweeps: `nv_qpel_hv_center.cc` 342 to 337.
-  hp12: the generic sweep found nothing (308 ld.py lines).
-  hp28: non-`const` `y`, `y -= 2` before the fast path's offset and dropping the `s` launder are all 366 (from 329); `const` masks and virtual bases on its structs change nothing. The twin 0x828ad60 (0.97) has no draft.
-  hp34: every subset of the three asm lines is 329-338. The first difference is global allocation: the original
-  copies `h` to r3 at entry so the `y` stack parameter's pseudo takes r6 (and the constant 1 r4), where ours leaves
-  `h` in r6 and puts `y` in r9, so `y` outranks `h` in the original's allocation order.
 - `nv_mc_luma.cc` (`FUN_08289180`, luma MC: full-pel 4/8 blocks tail-call `nv_mc_copy.cc`, the rest call the
   `ops[16]` pointer-to-member table at +0xb4 per pel) reads `iy` before `fx` and declares `int i, j;` first.
 - Parked **Hard-parked.** Rounds h2, h4, h8. `park/nv_mc_chroma.cc` (`FUN_08288860`, chroma MC of both planes into 8-byte rows, the `luma` arguments
