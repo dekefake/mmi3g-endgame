@@ -2027,3 +2027,15 @@
 081143d0 src/SSSProcess/starrec/Chart_InitSymbols.c
 08114410 src/SSSProcess/DsrPhase_2699.c
 0811443c src/SSSProcess/starrec/Words_Copy.c
+080dad38 src/SSSProcess/codec/Acelp_UnpackFrame.c
+080daef0 src/SSSProcess/codec/Acelp_DecodeFrame.c
+081119aa src/SSSProcess/codec/Acelp_Lag.c
+08111a04 src/SSSProcess/codec/Acelp_Excitation.c .rodata=0817cf98
+08111d1c src/SSSProcess/codec/Acelp_Synthesis.c
+08111db4 src/SSSProcess/codec/Acelp_ResetDecoder.c
+08111e06 src/SSSProcess/codec/Lattice_Decode.c
+08111f12 src/SSSProcess/codec/Lattice_Place.c
+08112074 src/SSSProcess/codec/Lsf_Stabilize.c
+08112108 src/SSSProcess/codec/Acelp_Cos.c .rodata=0817d28c
+08112208 src/SSSProcess/codec/Lsf_Decode.c
+0811250c src/SSSProcess/codec/Lsp_ToLpc.c
