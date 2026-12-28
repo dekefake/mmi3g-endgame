@@ -6,8 +6,10 @@
 int BrowserPostUiRequest() __asm__("FUN_08a449ac");
 int BrowserEncode() __asm__("FUN_08a45398");
 void ViewportCopy() __asm__("FUN_08a45b48");
+int FrameNodeUrl() __asm__("FUN_08a46200");
 void UiRequestInit() __asm__("FUN_08a466e0");
 void UiRequestFree() __asm__("FUN_08a466f8");
+int BrowserUiPost(Browser *b, int *frame, int request, int a, int page, int c, int view) __asm__("FUN_08a46820");
 int BrowserUiPrompt(Browser *b, int frame, int text, int s, int n) __asm__("FUN_08a46bc0");
 int BrowserUiAuth(Browser *b, int job, int url, int realm, int user) __asm__("FUN_08a46c6c");
 int BrowserUiProxyAuth(Browser *b, int job, int url, int user) __asm__("FUN_08a46d68");
@@ -18,6 +20,7 @@ int BrowserUiClose(Browser *b, int page) __asm__("FUN_08a47064");
 int BrowserUiAlert(Browser *b, int *frame, int s, int n, int view, int context) __asm__("FUN_08a470c0");
 int BrowserUiScriptPrompt(Browser *b, int *frame, int s, int n, int s2, int n2, int s3, int n3, int view, int context) __asm__("FUN_08a4715c");
 int BrowserUiConfirm(Browser *b, int *frame, int s, int n, int s2, int n2, int view, int context) __asm__("FUN_08a47244");
+int BrowserUiSubmit(Browser *b, int frame, int node, int c, int request, int view) __asm__("FUN_08a47324");
 int BrowserUiScriptAlert(Browser *b, int s, int context) __asm__("FUN_08a473d0");
 int BrowserUiScriptInput(Browser *b, int s, int s2, int s3, int context) __asm__("FUN_08a47450");
 int BrowserUiScriptConfirm(Browser *b, int s, int s2, int context) __asm__("FUN_08a474f8");
@@ -25,6 +28,7 @@ int BrowserUiResize(Browser *b, int page, int frame, int c, int view) __asm__("F
 int BrowserUiBlur(Browser *b, int page) __asm__("FUN_08a47740");
 int BrowserUiPosition(Browser *b, int page, Viewport *v) __asm__("FUN_08a478f8");
 int BrowserUiFocus(Browser *b, int page) __asm__("FUN_08a47968");
+int BrowserUiStatus(Browser *b, int page, int text) __asm__("FUN_08a47a60");
 int BrowserUiLinkInfo(Browser *b, int *frame, int kind, int url) __asm__("FUN_08a47ad0");
 int BrowserUiFrameState(Browser *b, int *frame, int state) __asm__("FUN_08a47b50");
 int BrowserUiEvent1d(Browser *b, int a, int c) __asm__("FUN_08a47bb8");
@@ -37,24 +41,54 @@ int BrowserUiEvent26(Browser *b, int page, int a, int s) __asm__("FUN_08a47fb8")
 int BrowserUiEvent2a(Browser *b, int a, int c) __asm__("FUN_08a4802c");
 int BrowserEncodeUiRequest(Browser *b, UiRequest *r) __asm__("FUN_08a48100");
 int BrowserUiScript(Browser *b, int job, int a, int c, int d, int s, int s2) __asm__("FUN_08a481b4");
+int BrowserUiNavigate(Browser *b, int *frame, int a, HttpRequest *request, int c, int d, int view) __asm__("FUN_08a48264");
 int BrowserUiEvent27(Browser *b, int page, int a, int c, int url, int d) __asm__("FUN_08a48388");
+void WindowNotify() __asm__("FUN_08a597b4");
+void HttpRequestCopy() __asm__("FUN_08a6da6c");
 int RefAdd() __asm__("FUN_08aeea40");
 char * HeapLock() __asm__("FUN_08b03e80");
 void HeapUnlock() __asm__("FUN_08b03ea8");
 int StrHandleNew() __asm__("FUN_08b8f658");
 int StrHandleDup() __asm__("FUN_08b8f718");
 int PageIsClosing() __asm__("FUN_08bf04f4");
+void FUN_08a467c8();
+void FUN_08a467f4();
 void FUN_08a46c54();
 void FUN_08a46d38();
 void FUN_08a46d50();
 void FUN_08a46e00();
 void FUN_08a46f30();
 void FUN_08a46fd0();
+void FUN_08a472f4();
+int FUN_08a50114();
 int FUN_08a529c8();
 int FUN_08a5f200();
 int FUN_08a5fcc0();
 int FUN_08afe048();
 void FUN_08b88b74();
+int FUN_08bd5d68();
+
+int BrowserUiPost(Browser *b, int *frame, int request, int a, int page, int c, int view)
+{
+	UiRequest r;
+
+	UiRequestInit(&r);
+	r.type = 1;
+	r.argument = page;
+	r.context = (int)FUN_08a467f4;
+	r.data[0] = (int)frame;
+	r.data[34] = a;
+	r.data[35] = c;
+	r.data[36] = FrameNodeUrl(frame, request);
+	ViewportCopy(&r.data[37], view);
+	HttpRequestCopy(&r.data[1], request);
+	if (BrowserPostUiRequest(b, &r)) {
+		WindowNotify(frame[1484], 1, frame, 0, 1);
+		return 1;
+	}
+	UiRequestFree(&r);
+	return 0;
+}
 
 int BrowserUiPrompt(Browser *b, int frame, int text, int s, int n)
 {
@@ -262,6 +296,25 @@ fail:
 	return 0;
 }
 
+int BrowserUiSubmit(Browser *b, int frame, int node, int c, int request, int view)
+{
+	UiRequest r;
+
+	UiRequestInit(&r);
+	r.type = 14;
+	r.context = (int)FUN_08a472f4;
+	r.data[0] = frame;
+	r.data[1] = node;
+	FUN_08bd5d68(frame, node, 1);
+	r.data[2] = c;
+	HttpRequestCopy(&r.data[3], request);
+	ViewportCopy(&r.data[36], view);
+	if (BrowserPostUiRequest(b, &r))
+		return 1;
+	UiRequestFree(&r);
+	return 0;
+}
+
 int BrowserUiScriptAlert(Browser *b, int s, int context)
 {
 	UiRequest r;
@@ -363,6 +416,20 @@ int BrowserUiFocus(Browser *b, int page)
 	r.type = 23;
 	r.data[0] = page;
 	if (BrowserPostUiRequest(b, &r))
+		return 1;
+	UiRequestFree(&r);
+	return 0;
+}
+
+int BrowserUiStatus(Browser *b, int page, int text)
+{
+	UiRequest r;
+
+	UiRequestInit(&r);
+	r.type = 26;
+	r.data[1] = RefAdd(text);
+	r.data[2] = page;
+	if (r.data[1] && BrowserPostUiRequest(b, &r))
 		return 1;
 	UiRequestFree(&r);
 	return 0;
@@ -591,6 +658,35 @@ int BrowserUiScript(Browser *b, int job, int a, int c, int d, int s, int s2)
 	r.context = (int)FUN_08a46d38;
 	if (r.data[4] && r.data[5] && BrowserEncodeUiRequest(b, &r) && BrowserPostUiRequest(b, &r))
 		return 1;
+	UiRequestFree(&r);
+	return 0;
+}
+
+int BrowserUiNavigate(Browser *b, int *frame, int a, HttpRequest *request, int c, int d, int view)
+{
+	UiRequest r;
+
+	UiRequestInit(&r);
+	r.type = 0;
+	r.argument = request->flags & 1;
+	r.context = (int)FUN_08a467c8;
+	r.data[0] = (int)frame;
+	r.data[1] = a;
+	r.data[35] = c;
+	r.data[36] = d;
+	r.data[37] = FrameNodeUrl(frame, request);
+	ViewportCopy(&r.data[38], view);
+	HttpRequestCopy(&r.data[2], request);
+	if (FUN_08a50114(r.data[0], &r.data[2]))
+		r.data[31] |= 2;
+	else
+		r.data[31] &= ~2;
+	r.data[42] = 0;
+	r.data[43] = 0;
+	if (BrowserEncodeUiRequest(b, &r) && BrowserPostUiRequest(b, &r)) {
+		WindowNotify(frame[1484], 1, frame, 0, 0);
+		return 1;
+	}
 	UiRequestFree(&r);
 	return 0;
 }

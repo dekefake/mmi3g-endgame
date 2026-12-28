@@ -12067,3 +12067,9 @@ split src/MMI3GApplication/netfront/eventtarget.c
 split src/MMI3GApplication/netfront/inputevent.c
 split src/MMI3GApplication/netfront/preferences.c
 split src/MMI3GApplication/netfront/uirequest.c
+split src/MMI3GApplication/netfront/download.c
+split src/MMI3GApplication/netfront/dropdown.c
+split src/MMI3GApplication/netfront/iconwidget.c
+split src/MMI3GApplication/netfront/listbox.c
+split src/MMI3GApplication/netfront/statictext.c
+split src/MMI3GApplication/netfront/windowsystem.c
