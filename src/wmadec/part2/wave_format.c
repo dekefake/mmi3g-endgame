@@ -1,5 +1,10 @@
 #include "decoder.h"
 
+static inline int needsExtension(unsigned short bits, unsigned short channels)
+{
+    return NeedExtensible(bits, channels, DefaultChannelMask(channels));
+}
+
 void SetRedundantFields(struct WaveFormat *wave)
 {
     wave->blockAlign = wave->channels * wave->bitsPerSample / 8;
@@ -63,5 +68,36 @@ int ValidateWaveFormat(struct WaveFormat *wave)
         || (value = wave->samplesPerSecond) == 0 || value > 384000
         || (value = wave->blockAlign) == 0 || value > 0x100000)
         return 0;
+    return 1;
+}
+
+int ValidateUncompressedFormat(struct WaveFormat *wave)
+{
+    unsigned short bits;
+    unsigned int channels;
+    unsigned int align;
+    unsigned short bytes;
+
+    if (!ValidateWaveFormat(wave) || wave->bitsPerSample == 0 || (wave->bitsPerSample & 7) != 0)
+        return 0;
+    bits = wave->bitsPerSample;
+    bytes = bits >> 3;
+    channels = wave->channels;
+    align = bytes * (unsigned short)channels;
+    if (align != wave->blockAlign)
+        return 0;
+    align = (unsigned short)channels * bytes;
+    if (align * wave->samplesPerSecond != wave->bytesPerSecond)
+        return 0;
+    if (wave->tag == 0xfffe) {
+        if (wave->extraSize < 22)
+            return 0;
+        if (wave->validBits > bits)
+            return 0;
+        if (wave->subFormat.data1 != 1 && wave->subFormat.data1 != 3)
+            return 0;
+    } else if (needsExtension(bits, channels)) {
+        return 0;
+    }
     return 1;
 }

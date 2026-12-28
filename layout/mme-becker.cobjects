@@ -475,11 +475,14 @@
 0809b8e0 src/wmadec/part2/quant_step.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809bde0 src/wmadec/part2/run_level.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809c1c0 src/wmadec/part2/noise_header.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809c480 src/wmadec/part2/band_weight.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809c660 src/wmadec/part2/huffman_get.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809c760 src/wmadec/part2/lossless_subframe.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809ce20 src/wmadec/part2/lossless_header.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809e040 src/wmadec/part2/lossless_residue.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809e680 src/wmadec/part2/lossless_raw.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809e7c0 src/wmadec/part2/lossless_predict.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+0809eec0 src/wmadec/part2/lossless_recon.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809f040 src/wmadec/part2/lossless_window.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 0809f2e0 src/wmadec/part2/lossless_dequantize.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a03c0 src/wmadec/part2/noise_setup.c -gcc=2.95 -qnx -O2 -fno-delayed-branch

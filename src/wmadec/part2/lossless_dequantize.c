@@ -66,3 +66,47 @@ int prvSubFrameRestoreChannelDC(struct Decoder *decoder)
     }
     return 1;
 }
+
+void prvLPCFilteringInv(struct Decoder *decoder, int *out, int *history, int *in, int *coefs, int count, short order)
+{
+    int i;
+    int j;
+    int last;
+
+    for (i = 0; i < count; i++) {
+        int sum;
+
+        sum = 0;
+        if (i < order) {
+            if (decoder->seekPoint == 1) {
+                if (i == 0)
+                    out[0] = in[0];
+                if (i == 1)
+                    out[1] = in[1] + out[0];
+                else if (i > 1)
+                    out[i] = in[i] + 2 * out[i - 1] - out[i - 2];
+            } else {
+                for (j = 0; j < decoder->lpcOrder; j++) {
+                    if (i > j)
+                        sum += coefs[j] * out[i - j - 1];
+                    else
+                        sum += coefs[j] * history[j - i];
+                }
+                out[i] = in[i] - (sum >> decoder->lpcShift);
+            }
+        } else {
+            int j;
+
+            for (j = 0; j < order; j++) {
+                int last = i - 1;
+
+                if (last - j >= 0)
+                    sum += out[last - j] * coefs[j];
+            }
+            out[i] = in[i] - (sum >> decoder->lpcShift);
+        }
+    }
+    memset(history, 0, 40 * sizeof(int));
+    for (last = count - 1, j = 0; last >= count - 40; last--, j++)
+        history[j] = out[last];
+}
