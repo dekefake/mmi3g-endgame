@@ -16657,3 +16657,13 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **A list or loop pointer that loses its register to a colder variable** (GCC 2.95): a second variable for the start, `for (v = first; v < last; v++)`, shortens the live range of `v` and
   raises its priority (devg-fpga `alloc_linear`, 46 to 11).
 - **`align * (width / align) + align` against `width / align * align + align`**: the operand order decides whether the quotient shares the register of the result.
+
+### Loops and exits at `-O` (GCC 2.95, Gracenote)
+
+- **A loop whose exit test stays at the top** (not copied to the bottom): the body declares its own variable, `while (1) { int received = 0; ... }`. The
+  block note stops the rotation.
+- **An exit block placed ahead of the loop it leaves**: the loop pass moved `{ ...; break; }` out. `goto done` or a `return` in its place keeps it in the loop.
+- **`bt` to an error block at the end against `bf` over one in place**: `if (p == NULL) return err; else { ... return x; }` gives the first, the same without `else` the second.
+  In a run of such checks the last can be a `goto` to the shared block and the earlier ones `return err;`: the copies are merged, but only the `return`s end the cse block, so
+  the pointer is loaded again after them.
+- **`""` (or any literal) twice in one stretch of `.rodata`**: GCC shares equal literals within a file, so the second one starts another object.

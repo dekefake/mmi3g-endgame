@@ -469,7 +469,6 @@
 0816acc0 src/gracenote/part2/gnmem.c .data=0822b8fc -gcc=2.95 -qnx -O0 -fno-delayed-branch
 0816afc0 src/gracenote/part2/gncomm_native.c -gcc=2.95 -qnx -O0 -fno-delayed-branch
 0816b740 src/gracenote/part2/gn_stdlib.c -gcc=2.95 -qnx -O0 -fno-delayed-branch
-08158100 src/gracenote/part2/db/dbi_free_list.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_08158140,FUN_08158740,_dbi_get_free_space,FUN_08158c20
 08158da0 src/gracenote/part2/db/dbi_index.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
 08159bc0 src/gracenote/part2/db/dbi_btree.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_08159bc0,FUN_08159fa0,FUN_0815a280
 0815a640 src/gracenote/part2/db/dbi_update.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
@@ -496,3 +495,27 @@
 0815dc20 src/gracenote/part2/gncomm_http.c .rodata=081fc7f0 .data=08229ea4 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gncomm_HTTP_cancel,gncomm_HTTP_is_cancelled,gncomm_HTTP_get_status
 0814f3e0 src/gracenote/part2/gn_lsdb.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gnls_db_xformkey
 0814fda0 src/gracenote/part2/gn_odu.c .data=08229d84 .rodata=081fc518 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_odu_query_availability,gn_odu_shutdown
+08147f40 src/gracenote/part2/gn_gcsp_album_lookup.c .rodata=081fbe8c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814f1e0 src/gracenote/part2/gn_gcsp_breakdown.c .rodata=081fc500 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814b220 src/gracenote/part2/gn_gcsp_dvd_lookup.c .rodata=081fc124 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+081490c0 src/gracenote/part2/gn_gcsp_dvd_video.c .rodata=081fbf84 .data=08229d30 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814db00 src/gracenote/part2/gn_gcsp_encode.c .rodata=081fc444 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814b780 src/gracenote/part2/gn_gcsp_hello.c .rodata=081fc19c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814bb60 src/gracenote/part2/gn_gcsp_link_lookup.c .rodata=081fc1c0 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814bfa0 src/gracenote/part2/gn_gcsp_list_lookup.c .rodata=081fc254 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814c3a0 src/gracenote/part2/gn_gcsp_popularity.c .rodata=081fc280 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814c6a0 src/gracenote/part2/gn_gcsp_register.c .rodata=081fc2e0 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_GCSP_IsRegistered
+0814e5c0 src/gracenote/part2/gn_gcsp_transact.c .rodata=081fc464 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814e7a0 src/gracenote/part2/gn_gcsp_validate_request.c .rodata=081fc470 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814ec00 src/gracenote/part2/gn_gcsp_validation.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_GCSP_validate_validation
+08158100 src/gracenote/part2/db/dbi_free_list.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=FUN_08158140,FUN_08158740,_dbi_get_free_space,FUN_08158c20,FUN_08158d60,FUN_08158d80
+0815f2a0 src/gracenote/part2/gn_crypt2_decrypt_size.c .rodata=081fc894 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0815f620 src/gracenote/part2/gn_crypt2_encrypt_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt2_encrypt_size
+0815f9c0 src/gracenote/part2/gn_crypt2_key_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt2_private_key_size,gn_crypt2_public_key_size
+08160020 src/gracenote/part2/gn_crypt3_decrypt_size.c .rodata=081fc8d8 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+08160480 src/gracenote/part2/gn_crypt3_encrypt_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt3_encrypt_size
+081604e0 src/gracenote/part2/gn_crypt3_key_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt3_private_key_size,gn_crypt3_public_key_size
+08160700 src/gracenote/part2/gn_crypt4_decrypt_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt4_decrypt_size
+081608a0 src/gracenote/part2/gn_crypt4_encrypt_size.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_crypt4_encrypt_size
+0814cc40 src/gracenote/part2/gn_gcsp_headers.c .rodata=081fc320 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0814e220 src/gracenote/part2/gn_gcsp_failure.c .rodata=081fc44c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse

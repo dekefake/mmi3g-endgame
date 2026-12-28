@@ -340,6 +340,8 @@ gn_error_t _dbi_get_free_space(db_free_list_t *list, gn_uint32_t *largest, gn_ui
 gn_error_t _dbi_init_free_list(db_t *db);
 gn_error_t _dbi_cleanup_free_list(db_t *db);
 gn_error_t _dbi_write_free_list(db_t *db);
+void _dbi_dump_free_indices(void) __asm__("FUN_08158d60");
+void _dbi_dump_free_blocks(void) __asm__("FUN_08158d80");
 
 gn_error_t _dbi_new_index(db_t *db, gn_uint32_t key, gn_int32_t offset);
 gn_error_t _dbi_add_record_to_index(db_t *db, db_record_t *record, gn_uint32_t key);

@@ -468,3 +468,11 @@ gn_error_t _dbi_write_free_list(db_t *db)
     }
     return error;
 }
+
+void _dbi_dump_free_indices(void)
+{
+}
+
+void _dbi_dump_free_blocks(void)
+{
+}
