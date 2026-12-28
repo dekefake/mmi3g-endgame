@@ -15909,3 +15909,38 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Two temporaries passed by reference have their stack slots swapped**: read which slot goes into which argument register before looking for a reason in the slot allocator.
   Temporaries get slots in argument order, so the first argument owns the lower slot: the draft had two arguments of the same type the wrong way round
   (`CISLitSearch::collectTexts`).
+
+## Copies, shared variables and bases that move registers (GCC 3.4 `-Os`, MMI3GApplication)
+
+- **Try every callee as pure, one at a time and in pairs**: `mark_constant_function()` marks a callee whose body is
+  earlier in the original unit, and in a split file the mark is lost. Besides argument order it changes branch prediction: the call heuristic
+  (`.bp` dump) skips pure calls, so the other side of the branch fills its delay slot. Put
+  `__attribute__((pure))` on the callee's declaration, or join the function with the file that defines it.
+- **A constant or call result in the second scratch register, an address in the first** (firmware `mov #0,r2` with
+  the address in `r1`, ours swapped): a constant with one set and one use moves next to its use (`update_equiv_regs`)
+  and gets the first local register. A variable that is set in more than one block is allocated by global, after all
+  local values: `m_posX = pos = f(); ... m_posY = pos = 0;`. The same variable reused for a later object
+  (`database = &m_databases[last]; reset(*database);`) lets the locals of that second block push it to the next
+  register everywhere.
+- **The shared zero must not become the next loop's index**: after `value = 0; set(value);` cse reuses the register
+  for `i = 0` when the last use of `value` comes after that of `i`, or in the same block. A label between them
+  (an inline `if (v) return 1; return 0;` test) and an extra use inside the loop keep two zeros.
+- **Copies that survive cse**: a local filled through an inline function's reference parameter
+  (`getValidity(int &v) const { v = m_validity; }`) is an `ADDRESSOF` during cse1, and with
+  `-fno-rerun-cse-after-loop` no cse follows. The copy stays, and a tested value stands for the constant it was compared with.
+  Fields read `@(r0,rN)` among others read `@(n,rM)` come through `const T &` accessors, the others are plain reads.
+- **A base register that lives across joins although cse forgets it**: GCC addresses a field at 60 bytes and more
+  from `((offset + 4) & ~60) - 4` and builds that base again in every extended block; classic gcse does not merge
+  the copies, because the constant needs a register. If the firmware keeps one register for such a base, it is a
+  variable: a reference to the base class at that offset, with the fields read through
+  `static_cast<Derived &>(base).m_x`.
+- **`and rA,rB; tst rB,rB` against `tst rA,rB`**: combine leaves the pair alone when the first operand is known to be
+  0 or 1 (`movt`) and the second is a `negc`; in the other order it folds them. So `((x == 2) & (y != 1)) != 0` gives
+  the pair and `((x != 2) & (y == 1)) != 0` the single `tst`. A `bool` or `int` local for one comparison breaks this
+  and may leave an `extu.b`. A 20-line test function shows such rules faster than sweeps of the real one.
+- **Live length decides close priorities**: one RTL instruction more or less in a value's life can swap two registers;
+  `int kind = 13; a.m_kind = kind;` puts the constant ahead of the address. A value with a known equivalent (a frame
+  address) counts its length twice, and a parameter used directly with a cast instead of a narrow local frees a
+  callee-saved register.
+- **Inline helpers that end cse's path**: `if (a < b) return a; return b;` and `return !(a || b || c);` leave a label with
+  several uses, so later code reads memory and addresses again; `if (a >= b) a = b; return a;` does not.
