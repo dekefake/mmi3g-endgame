@@ -3172,11 +3172,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0924e6ec` `CGdbRouteTileAccessor::findPosition`: same 1085 instructions and frame (1884 bytes), only the scratch
   registers of reloads rotate, as `r5` is never picked in ours. `const unsigned vectorIndex` makes the count exact. Ruled out: about 4000
   combinations of const locals, expression forms and declaration order.
-- `CAtlasSceneryIterator::readPackedVertices` (`09247d74`, 62): same instructions. The vertices are read as separate members (one pointer that walks is
-  worse, 190). The pointer to the packed fields outranks the one to the coordinate fields for `r8` (`r8`/`r9` swapped, `first` then lands in `r13`). Ruled out:
-  every order of the locals, all 64 mixes of inline and macro reads, strict and non-strict aliasing.
-  Also ruled out: about 2,600 mixes of declaration order, macro or inline, pointers and references (r8 and r9 of the coordinate fields at 508 and the packed
-  fields at 592). Draft `out/keep/09247d74.cc`.
 
 ## Map name classes (0x929-0x92a, `mapviewer/`)
 

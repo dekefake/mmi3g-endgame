@@ -16284,3 +16284,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   `__asm__("" : : : "r9")` in that block tells whether the guess is right (`readQueue`, 17 to 0 after 2,600 mixes).
 - **Two long-lived variables swapped, both set to a constant at their declaration**: a constant first value counts the live length twice, so each instruction weighs double. Move the initialisation
   of one down to its first use (`size = 2;` right ahead of the loop). The scheduler puts the load back at the top, so the firmware does not show it (`buildLaneChunk`, 17 to 0 after 3,000 mixes).
+- **A pointer that ends in an `add` in place**: `field = &p->last` as a new variable, with `p` dying there, gets a copy from regmove, and the two
+  become one quantity whose references add up (16 or more references count four times instead of three). Assigning the result back
+  to `p` leaves the references of the copy out and can turn the order of two call-saved registers around (`09247d74`).
+- **Reference in a cold branch**: when an allocation tie needs one more reference or a longer life, an empty asm with an `"r"` input in the
+  assert branch gives it without moving anything on the hot path (`08f90cb4`). In a tie decided by the live length alone a bare `__asm__("")` counts as one insn.
