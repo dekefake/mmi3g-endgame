@@ -95,7 +95,9 @@ struct Channel {
     float *output;
     float *spectrum;
     float weightMax;
-    unsigned char reserved_a4[20];
+    unsigned char reserved_a4[12];
+    int trackBands;
+    int *usedBands;
     unsigned char quantModifier;
     unsigned char reserved_b9[3];
     float quantStepModifier;
@@ -591,7 +593,7 @@ void prvSetSample16(int value, unsigned char *samples, struct Decoder *decoder, 
 void prvSetSample24(int value, unsigned char *samples, struct Decoder *decoder, int index);
 void prvSetSample2024(int value, unsigned char *samples, struct Decoder *decoder, int index);
 int auReconSample(struct Decoder *decoder, short *out, unsigned short count);
-void prvInverseQuantizeMidRate();
+int prvInverseQuantizeMidRate(struct Decoder *decoder, struct Channel *channel);
 int prvInverseQuantizeLowRate(struct Decoder *decoder, struct Channel *channel, float *weights);
 int auDctIV(float *data, int *shift, int size, void (*transform)(float *data, int order, int inverse), float scale);
 void prvFFT4DCT(float *data, int order, int inverse);

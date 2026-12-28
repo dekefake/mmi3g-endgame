@@ -190,7 +190,7 @@ Converted from the firmware into `src/wmadec/part2`, all `-gcc=2.95 -qnx -O2 -fn
 32 bytes, `float` arguments in `fr5`, `fr4`. The constant tables stay in the firmware's data. No key or DRM code was
 found in this range.
 
-Not tried: `drcInit`, `drcProcess`, `prvInverseQuantizeMidRate`, `prvLpcToSpectrum` (inlines the quarter-wave code of
+Not tried: `prvLpcToSpectrum` (inlines the quarter-wave code of
 `prvDoLpc4`, so that one comes first).
 
 Parked, closest first (halfwords that differ, what differs, what was ruled out):
