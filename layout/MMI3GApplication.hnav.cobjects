@@ -4346,6 +4346,7 @@ split src/MMI3GApplication/xaclib/xacSameVector.cc
 split src/MMI3GApplication/xaclib/xacNextLayerVector.c
 split src/MMI3GApplication/xaclib/xacNextName.c
 split src/MMI3GApplication/xaclib/xacNextScanBlock.cc
+split src/MMI3GApplication/xaclib/xacBuildVectorTree.cc
 split src/MMI3GApplication/xaclib/xacVectorTree.c
 split src/MMI3GApplication/xaclib/xacTmcPoints.c
 split src/MMI3GApplication/xaclib/xacFirstVector.c

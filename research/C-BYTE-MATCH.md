@@ -16389,3 +16389,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   copy and test share a block. One caller variable for the argument (`inner`) of two far apart cases adds up its references.
 - **A zero in `r0` for a store at the top of the function, where ours takes `r2`**: a result code set to 0 ahead of it lends its register (`int error = 0; unsigned pending = 0;`), and its other
   assignments and the final `return error` give it `r0`. The early exits are folded and show nothing.
+- **A branch goes to a near `bra` in ours and straight to its target in the firmware** (or a delay slot is filled from the wrong side near the 256 byte limit): GCC counts an `asm` as one
+  instruction more per `;`. `"swap.b %0, %0;"` is counted twice, `"swap.b %0, %0"` once, and two of them in the range decide whether the branch counts as far (`xacBuildVectorTree.cc`, 4 to 0).
+- **A stack parameter of type `short` loaded with `mov.w`** through a shared address register: the file is C++. The C front end promotes it (`mov.l` and `exts.w`). There a condition of
+  `||`/`&&` leaves an `extu.b` behind the `or`/`and`; without it the test is of type `int` (`if ((a > 11 || b > 11) != 0)`).
+- **An inline helper's `return -1` that is built and tested instead of jumped through** (`mov #-1,r1; bra; tst r1,r1`): the helper returns `short`.
+- **An index multiplied anew at every store beside a counter with `exts.w`**: index with the sum `entry + found`, where only `found = (short)(found + 1)` counts.
+- **`bf.s; mov.w ...; bra <end>; mov #0,r0` for an early exit** is `if (x) { ... } return 0;` around the rest. `if (!x) return 0;` sets `r0` ahead of the branch and shifts the reload
+  registers of everything behind it, so repair the first difference of a rotation before the later ones.
+- **`& 0x7ffe` missing or left over after a doubling**: `x *= 2` lets GCC drop the mask, `x += x` keeps it.
