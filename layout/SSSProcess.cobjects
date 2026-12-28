@@ -2054,3 +2054,5 @@
 081176c4 src/SSSProcess/codec/Filter_Synthesis.c
 081177b8 src/SSSProcess/codec/Filter.c
 08115bf0 src/SSSProcess/codec/Lattice_Round.c
+08116370 src/SSSProcess/codec/Lattice_Index.c
+08116120 src/SSSProcess/codec/Lattice_Quantise.c
