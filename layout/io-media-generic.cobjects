@@ -1,7 +1,4 @@
 080433c0 src/io-media/main.c -qnx -O1 -fno-function-cse -fno-delayed-branch
-080433e0 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=2 -redefine-sym=graph_error=cam_trackplayer_error
-08045540 src/io-media-generic/graph_class_cleanup.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_class_cleanup=cam_trackplayer_cleanup -redefine-sym=module_name=s_08084868 -redefine-sym=graphs_left=s_08084bc0
-080455a0 src/io-media-generic/graph_module_init.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_module_init=cam_trackplayer_module_init -redefine-sym=module_class=d_08084c68
 08048f00 src/io-media/mediafs/mediafs_tick.c
 08049200 src/io-media/mediafs/mediafs_2wire.c
 08049820 src/io-media/mediafs/mediafs_status_thread.c
@@ -251,3 +248,4 @@ v_08090600 .cache/libgsm-1.0.10/src/table.c .data=08090600 -qnx -O2 -fno-delayed
 080455e0 src/io-media-generic/cdda_trackplayer.c .rodata=08084ca0
 080584c0 src/io-media-generic/trackplayer.c .rodata=08088f30 .data=0808fbf4
 08070580 src/io-media-generic/cdda_parser.c .rodata=0808c9e0 .data=0809015c -qnx -O2 -fno-function-cse -fno-delayed-branch
+080433e0 src/io-media-generic/cam_trackplayer.c .rodata=08084868
