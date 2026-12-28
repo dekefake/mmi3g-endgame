@@ -15977,3 +15977,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   few insns more shift the order. Locals initialised at their declaration (`int func = 0`) count there and leave no code. Empty `asm`s at the end of the function show
   whether the count is the cause.
 - A call through r1 where ours loads the address into r0 returns `void`: the result register draws the address into r0.
+- **A byte or short member cleared through an address register (`mov.w =4192,r2; add r8,r2; mov.b r7,@r2`) where ours uses `@(r0,r8)`**: the pass after reload folds
+  the address into `@(r0,rn)` whenever `r0` is free there. The firmware has `r0` live across the store, so the store is part of a chained assignment
+  (`m_columnAmount = m_version[0] = m_language[0] = m_reserved[0] = 0;`: the outer addresses are formed first, the stores run right to left). No pointer local, `memset` or
+  text class gives it. (`CLwtSDSFileHeader`)
+- **`base + 40` formed into a register for a byte or short** (`mov r1,r2; add #40,r2; mov.w r10,@r2`) is an address made for a 4 or 8 byte access: such offsets are split as
+  `((offset + 4) & ~60) - 4` plus the rest. The object is a 4 or 8 byte struct or union of which only the small member is written.
+- **A constant first value doubles the live length of a register** in global allocation, also when it is set again later, and so halves its priority. A variable that loses its register
+  to one with fewer references needs one more reference or a first value that is no constant.
+- **`const float colour[4] = { 0, 0, 0, 1.0f };`** gives `memset` and one store with the other locals' zeros behind it, which a class or separate assignments do not.
