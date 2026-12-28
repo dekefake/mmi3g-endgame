@@ -6534,6 +6534,8 @@ split src/MMI3GApplication/nav/zfWannTurn.cc
 split src/MMI3GApplication/nav/zfManeuverLink.cc
 split src/MMI3GApplication/nav/zfLaneCalc.cc
 split src/MMI3GApplication/nav/zfCounterWays.cc
+split src/MMI3GApplication/nav/zfCounterWays_drop.cc
+split src/MMI3GApplication/nav/nextRestArea.c
 split src/MMI3GApplication/nav/zfCounterWaySearch.cc
 split src/MMI3GApplication/nav/zfCounterWayRead.cc
 split src/MMI3GApplication/nav/navSimulationStart.cc

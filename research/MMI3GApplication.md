@@ -2382,15 +2382,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   live before the test of `m_enabled & kinds`, which pushes its reloads to `r7` and `r0`. A helper that takes both and does the test
   (120 forms) has that order, but gcse then keeps the index address in `r13` for the later `display->m_index == maneuver->m_index`, where
   the firmware computes it again: that needs a second computation of the address ahead of it.
-- `082d3398` (rest areas along the route): the original keeps id and direction in `r12`/`r13` and spills the entry and exit
-  fields; ours the reverse, with one more spill slot.
 
-
-  Later retry: 156 lines, rewritten from the listing with `nav/segmentPosition.h`: the crossing gets the two members
-  of a `SSegmentPosition`, the entry and exit are five `int` locals set to 0 after the second `readCrossing`, `short
-  hops`, `while (hops < 20 && total < 2500)`. Left: the firmware spills both entry fields and keeps the total in
-  `r10`, ours keeps the entry direction in `r10` and the total in `r9`. `int i = 0;` declared before the five zeroed
-  locals gives the first loop its registers. The found counter starts as a copy of the zero result of `readCrossing`.
 - `082ca098` (entrance way of a cross): blocks and calls agree; reloads take `r0`/`r7` where the original takes `r1`-`r3`, and the
   members at 52 and 54 of the best way are addressed in other steps. The walk object needs 48 unused bytes for the frame size.
   Ruled out: `short` against `int` locals, a by-value struct argument, a pointer to the best way.
@@ -2401,12 +2393,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   agree, registers do not. The firmware keeps the set in `r12`, the index in `r13` and spills `i + 1`; ours spills the
   set. `int j = 0; int k = 0;` before each loop gives the slot order. Folded null tests in the index compare and the
   last direction compare take it from 250 to 150.
-- `082ca694` (drops oncoming ways of a cross): 3 of 4 functions of the family match (`zfCounterWays.cc`). Code agrees with one index for both loops and
-  `isSet`/`kindOf` helpers; the registers do not: the original has `&cross->m_way` in `r8`, ours in `r13` because it lives on into the last loop. Draft `out/drafts/082ca694.cc`: gcse (off: the registers agree) merges the `&cross->m_way` of the last loop with the local of the first block only while one computation reaches it. With a `way` local for the first block and `&cross->m_way.m_id` written out in the shifted branch two reach the loop, the address is computed again there and all callee-saved registers and the first 190 lines agree. Left: the firmware hoists both `cross + 24` and `cross + 108` out of the last loop and reads the flags through them, ours hoists only the first (inline `isMotorway(const SCrossWay *)` per test; one helper taking both is worse). The pair test is an inline `isBoth(first != 0, second != 0)`, and the trace reads `cross->m_way.m_id`.
-  Later retry: 21 lines. A null test that folds away in the condition of the last loop (`for (i = 0; test(cross, i) <
-  *count; i++)` inside `if (*count > 0)`) gives all registers but `r10`/`r11`; it also stops the copy of the loop
-  test, which the firmware has. Ruled out: `do`/`while` and `break` loops, the folded test in the loop body, the
-  increment or the way pointers.
 
 ## Car CDEF handlers
 
