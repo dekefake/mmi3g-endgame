@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: memcpy=0x08049910 _ZN16CISLitSearchListC1Ev=0x08cd1484 _ZN22CISLitDatabaseIteratorD1Ev=0x0822c41c _ZN12CISLitBufferD1Ev=0x08cdb820 _ZN17CISLitIndexBufferD1Ev=0x08cdbef8 _ZN12CISLitSearchD1Ev=0x08cd1734 _ZdlPv=0x0807e414 atoi=0x0804c9d8 strlen=0x0804cc08 _ZN14CISLitLocationC1Eit=0x08c9e3b0 strcpy=0x08048cd0 */
+/* asmtree-syms: _ZN12CISLitSearchC1EP14CISLitDatabase=0x08cd162c _ZN14CISLitLocationC1Ev=0x0822c3c6 _ZN22CISLitDatabaseIteratorC1EP14CISLitDatabase=0x08ccea40 _ZN17CISLitSearchEntryC1Ev=0x08cd1548 _ZN17CISLitIndexBufferC1Ev=0x08cdbeb0 _ZN12CISLitBufferC1Ev=0x08cdb7f0 memcpy=0x08049910 _ZN16CISLitSearchListC1Ev=0x08cd1484 _ZN22CISLitDatabaseIteratorD1Ev=0x0822c41c _ZN12CISLitBufferD1Ev=0x08cdb820 _ZN17CISLitIndexBufferD1Ev=0x08cdbef8 _ZN12CISLitSearchD1Ev=0x08cd1734 _ZdlPv=0x0807e414 atoi=0x0804c9d8 strlen=0x0804cc08 _ZN14CISLitLocationC1Eit=0x08c9e3b0 strcpy=0x08048cd0 */
 #include "CISLitSearch.h"
 
 extern "C" int atoi(const char *text);
@@ -12,6 +12,33 @@ static inline int isDifferent(int first, int second) { return first != second; }
 static inline int isUnset(CISLitLocation location) { return location.m_block < 0; }
 static inline bool isSet(CISLitLocation location) { return location.m_block >= 0; }
 static inline int isNegative(int number) { return number < 0; }
+
+CISLitSearch::CISLitSearch(CISLitDatabase *database)
+    : m_database(database), m_iterator(database), m_rangeIterator(database), m_targetIterator(database), m_textIterator(database)
+{
+    m_current = 0;
+    m_amount = 0;
+    m_flags = 0;
+    m_result = 0;
+    m_nextValue = 0;
+    m_tree = 0;
+    m_position = 0;
+    m_isFirst = 1;
+    m_level = 0;
+    m_firstIndex = -1;
+    m_isStreet = 1;
+    m_lastIndex = -1;
+    m_textIndex = -1;
+    m_locationIndex = -1;
+    m_number = -1;
+    m_nextIndex = 1;
+    m_hasNext = 0;
+    m_mode = 0;
+    m_block = -1;
+    m_suffix[0] = 0;
+    m_rangeAmount = 0;
+    m_resultText[0] = 0;
+}
 
 const char *CISLitSearch::getName()
 {
