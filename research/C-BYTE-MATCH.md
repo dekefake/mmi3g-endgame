@@ -15986,3 +15986,18 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A constant first value doubles the live length of a register** in global allocation, also when it is set again later, and so halves its priority. A variable that loses its register
   to one with fewer references needs one more reference or a first value that is no constant.
 - **`const float colour[4] = { 0, 0, 0, 1.0f };`** gives `memset` and one store with the other locals' zeros behind it, which a class or separate assignments do not.
+- **A stack parameter copied to a slot of its own at entry** (`mov.l @(56,r14),r0; mov.l r0,@(12,r14)`, frame 4 bytes larger than ours): the parameter itself is
+  `const` in the definition (`short *const removedCount`). Without it the register is equivalent to the caller's slot and is read from there. (`CGMapNameCollection::setTiles`)
+- **An index copied before each use** (`mov r8,r1; shll2 r1; add r9,r1`) where ours shifts the parameter's own register: the parameter is `const int state` in the
+  definition. No `asm` at the end of the function is needed to keep it alive. (`CTelephonyFSM::resetInitial`)
+- **Scratch registers rotated through the whole function**: one place needs more or fewer reload registers than ours. Diff with the register names ignored, fix the
+  place that differs in structure, and the rotation is gone. The round robin does not carry over from the function before.
+- **The loop test at the top and not copied to the bottom** (jump back to `add #-1,r5; cmp/pz r5`): the whole match is in the condition,
+  `while (--j >= 0 && !(a == b && c == d)) ;`. A `break` in the body lets the test be duplicated and the products be moved out of the loop.
+- **The object of a call taken from the register its search used** where ours reads the member again: search and call are one inline member (`removeTile(id) { remove(indexOf(id)); }`).
+- **The two halves of a 64-bit id in unrelated registers** (`r9`/`r8`): `int low = (int)id;` is a local of its own and the high word is shifted out at its use.
+- **cse forms an address again where ours keeps it**: its path holds at most ten branches. `--param max-cse-path-length=N` in the cflags shows whether that is the cause;
+  a test that folds away (`if (kind != WAY_POINT) return -1;` with a known kind) shortens the path at the right place.
+- **`negc`, `movt`, `tst rA,rB` without `extu.b`**: `(a != 0) & (b == 0)` of two ints, or an inline helper that returns it as `int`; the operand order matters.
+- An assignment inside a call argument (`getEventData(event->m_24, event->m_size = sizeof(T))`) changes the order of the arguments. A block around a local frees its
+  stack slot for later temporaries. The priorities of constants in saved registers show the statement order of an inline helper.
