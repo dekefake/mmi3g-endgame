@@ -3802,12 +3802,6 @@ Differences are the number of instructions of the best draft that differ.
 - Swept without a match over `08c7c970`, `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `08f21308`, `09287888`, `092b0fe4`,
   `092b38f0`, `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
-- `08d57f54` (plots a `CGManeuverTile`): 7 lines, one thing. For the slip roads the firmware loads `m_streets` and `m_nodes` for the end
-  `y` ahead of `width -= x`, ours behind it. Settled: the coordinates are whole conditionals, `width` is the end `x` reused, the
-  quarter points are locals, `roadClass` and `type` are locals of the first loop, one loop counter for the function. Ruled out: the
-  difference behind both conditionals, in an inline helper. In both arms of the `y` conditional gcse hoists it behind the loads as in the firmware, but
-  into a register of its own (`mov r1,r4`), which moves the rest. Draft `08d57f54.cc` with a patch for `CGManeuverTile.h`.
-  All 139 statement orders of the slip road block, a loop note and a reference local at each statement are ruled out.
 - Parked `08d52a30` (adds a text part to a line of a sign, about 45 lines): the address of the zero position at frame offset 56 is kept in `r9`
   for the later rectangle, ours computes it again. The empty rectangle comes from an inline function; 144 bytes of the frame are unused.
 - Parked `08d53724` (draws the texts of a sign line by line, 50 lines): the two loops that shorten the text test the width at the bottom without a

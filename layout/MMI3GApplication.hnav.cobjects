@@ -11783,3 +11783,4 @@ split src/MMI3GApplication/keypanel/CKeyPanelDevCtrl_keyInput.cc
 split src/MMI3GApplication/audio/CGAudioManagementDevCtrl_ctor.cc
 split src/MMI3GApplication/nav/CPNavDBChecker_errorBits.cc
 split src/MMI3GApplication/isdb/COrionLoaders.cc
+split src/MMI3GApplication/mapviewer/CGManeuverTile_plot.cc
