@@ -11806,3 +11806,4 @@ split src/MMI3GApplication/xaclib/xacFindNeighbours.c
 split src/MMI3GApplication/nav/navVectorIds.cc
 split src/MMI3GApplication/navcore/tmc/CTmcLocationDecoder_location.cc
 split src/MMI3GApplication/nav/CISPosResult_collect.cc
+split src/MMI3GApplication/mapviewer/CGMapSymbolicJVStyleDB_updateCache.cc

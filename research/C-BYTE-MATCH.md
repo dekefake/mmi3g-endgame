@@ -15850,3 +15850,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A 0/1 result that the original stores in its stack slot and tests again**: add a zero only combine sees to it before the `return`; otherwise the jump on the known value is threaded.
 - **`mov #1,r11` in the slot of the `bra` that ends one arm, and once more at the end of the other**: a single `isDone = 1;` behind the `if`/`else`, not one in each arm
   (`CRouteManager::checkRouteAfterInterDestination`, 112 to 0 with `describe`, the flag and the next route pinned to their registers).
+- **Two stores to members swapped, or `add rN,rM` a slot late next to them**: a store through a reference or pointer to a member may overlap the other member for the scheduler (`output dependence` in the sched2 dump);
+  a direct `m_ec = ...` may not. A 16-bit zero kept apart from the 32-bit one is `m_ec = ((int)this & 2) >> 2`; the 32-bit zero then goes in one `register int zero __asm__("r8") = 0;` for
+  all its stores (`CGMapSymbolicJVStyleDB::updateCache`, 4 to 0 after four rounds).
