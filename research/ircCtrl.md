@@ -22,7 +22,7 @@ of `CHBTraceScopeManager.cpp`'s unnamed namespace in `.debug_info` (`_258E388B_F
 - `src/ircCtrl/dynamic_names.txt` has the `.dynsym` names from last to first; the first object declares them, which gives
   the order and the names only removed code used.
 - `src/ircCtrl/function_order.txt` moves functions GCC emits in another place because removed callers are not in the
-  sources (`tools/funcorder.py`; 10 of the 53 units).
+  sources (`tools/funcorder.py`; 8 of the 53 units).
 - ld 2.16.1 with `--gc-sections` fails ("unresolvable relocation") when a second copy of a `.gnu.linkonce` section calls an
   import; `tools/dedup_linkonce.py` drops the later copies before assembling.
 - Harman's objects come from the GCC 3.4.4 with the 4-byte `bool` (`$GCC_3_4_4_SJLJ`, `-fno-exceptions`) at `-Os
