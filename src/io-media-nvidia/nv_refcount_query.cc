@@ -15,6 +15,14 @@ struct FmRefCount {
 void fm_lock_ctor(FmLock *l, void *m) __asm__("FUN_08165640");
 void fm_lock_dtor(FmLock *l) __asm__("FUN_08165740");
 
+unsigned long fm_rc_release(FmRefCount *rc) __asm__("FUN_0817f940");
+
+unsigned long fm_th_rc_release(char *p) __asm__("FUN_0817fa40");
+unsigned long fm_th_rc_release(char *p)
+{
+    return fm_rc_release((FmRefCount *)FM_ADJ(p, 16));
+}
+
 int fm_rc_unused(FmRefCount *rc) __asm__("FUN_0817fa60");
 int fm_rc_unused(FmRefCount *rc)
 {

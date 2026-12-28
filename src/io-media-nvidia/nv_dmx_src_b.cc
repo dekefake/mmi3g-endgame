@@ -38,6 +38,12 @@ struct NvDmx {
 
 int nv_ev_seek(void *e, unsigned long long pos) __asm__("FUN_0819bca0");
 
+int nv_dmx_src_start(NvDmx *s) __asm__("FUN_080f9160");
+int nv_dmx_src_start(NvDmx *s)
+{
+    return 0;
+}
+
 int nv_dmx_src_release(NvDmx *s) __asm__("FUN_080f9180");
 int nv_dmx_src_release(NvDmx *s)
 {

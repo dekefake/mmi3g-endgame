@@ -16,6 +16,15 @@ struct gh_BufObj {
     char *buf;
 };
 
+void gh_bufobj_ctor2(gh_BufObj *p, int arg) __asm__("FUN_081fdda0");
+void gh_bufobj_ctor2(gh_BufObj *p, int arg)
+{
+    p->arg = arg;
+    p->vt = gh_vt_b8a4;
+    p->a = 0;
+    p->buf = 0;
+}
+
 void gh_bufobj_ctor(gh_BufObj *p, int arg) __asm__("FUN_081fddc0");
 void gh_bufobj_ctor(gh_BufObj *p, int arg)
 {

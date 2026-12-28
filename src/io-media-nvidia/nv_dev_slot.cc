@@ -30,6 +30,12 @@ int nv_dev_slot_set_type(nv_dev_slot *s, int type) __asm__("FUN_08105c60");
 extern "C" void nv_bt_src_stop_begin(void *dev);
 extern "C" void nv_bt_src_start_begin(void *dev);
 
+void nv_dev_slot_reset(nv_dev_slot *s) __asm__("FUN_08105860");
+void nv_dev_slot_reset(nv_dev_slot *s)
+{
+    s->dev = 0;
+}
+
 void nv_dev_slot_init(nv_dev_slot *s) __asm__("FUN_08105880");
 void nv_dev_slot_init(nv_dev_slot *s)
 {

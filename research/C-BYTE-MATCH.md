@@ -16626,3 +16626,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **An incoming register argument stored to the frame and read back later** is a spilled parameter, not a field of the neighbouring local struct: as a field it is loaded into a pseudo, as a spilled
   parameter by reload, and that shifts the reload rotation of every later load (6 to 0 in the same function).
 - **A stack parameter loaded ahead of the store of the parameter before it**: the pointers have different types (alias sets), often already declared in a matched callee.
+- **A `cond ? 12 : 13` shift count that stays `mov #13; bt; mov #12; shld`** instead of two shifted arms: fold distributes the shift into the arms unless its other operand has side effects, so
+  the shifted field is `volatile`. The same fields being read again further down, and a word loaded with `mov.l` for a one-bit test, point to it too (`nvma_pack_format.cc`, `nv_spu_make_dcsq.cc`).
+- **`x << 4 | (y >> 8) & 3` stored to a byte, with `x` read by `mov.b`**: the shift alone is cast, `(unsigned char)(x << 4) | ...`; without the cast the halfword is loaded and extended.
+- **Consecutive bytes of one struct loaded through separate `mov r4,rN; add #28+i,rN`** where ours walks one pointer with `@r4+`: `-fno-regmove`; no spelling of the expression changes it.

@@ -117,6 +117,7 @@ struct CNvMpegPsParser {
     void Reset() __asm__("FUN_08122680");
     int Start() __asm__("FUN_08122760");
     int Init() __asm__("FUN_08122780");
+    int SetEnabled(int on);
     int GetSize(void *a) __asm__("FUN_081228c0");
     void Restart() __asm__("FUN_08122940");
     void ClearCur();
@@ -125,6 +126,12 @@ struct CNvMpegPsParser {
 };
 
 extern char ps_parser_vt[] __asm__("d_082b236f");
+
+int CNvMpegPsParser::SetEnabled(int on)
+{
+    xa14 = on ^ 1;
+    return 0;
+}
 
 int CNvMpegPsParser:: GetSize(void *a)
 {

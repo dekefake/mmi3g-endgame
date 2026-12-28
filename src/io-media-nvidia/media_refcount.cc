@@ -16,6 +16,19 @@ struct NvRefObj {
     NvRefImpl impl;
 };
 
+unsigned long media_add_ref(NvRefObj *o) __asm__("FUN_080d0980");
+unsigned long media_add_ref(NvRefObj *o)
+{
+    NvRefImpl *i = &o->impl;
+    return ++i->count;
+}
+
+unsigned long th_080d09a0(char *p) __asm__("FUN_080d09a0");
+unsigned long th_080d09a0(char *p)
+{
+    return media_add_ref((NvRefObj *)(p + *(int *)(*(char **)p - 12)));
+}
+
 unsigned long media_release(NvRefObj *o) __asm__("FUN_080d09c0");
 unsigned long media_release(NvRefObj *o)
 {

@@ -68,6 +68,13 @@ int cbuffers_init(CBuffers *p, unsigned esize) __asm__("FUN_08106380");
 int cbuffers_destroy(CBuffers *p) __asm__("FUN_081064e0");
 int q_get(CNvQueue *q, CBuffer **b, int t) __asm__("FUN_08107ae0");
 
+void cnvqueuecallback_ctor2(CNvQueueCallback *c, CBuffers *owner) __asm__("FUN_081068c0");
+void cnvqueuecallback_ctor2(CNvQueueCallback *c, CBuffers *owner)
+{
+    c->vt = &cnvqueuecallback_vt;
+    c->owner = owner;
+}
+
 void cnvqueuecallback_ctor(CNvQueueCallback *c, CBuffers *owner) __asm__("FUN_081068e0");
 void cnvqueuecallback_ctor(CNvQueueCallback *c, CBuffers *owner)
 {

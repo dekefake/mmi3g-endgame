@@ -145,6 +145,12 @@ struct CNvMpegPsParser {
     int Eos();
     int SetX(int v);
 };
+int CNvMpegPsParser::GetCount(long long *out)
+{
+    *out = 1;
+    return 0;
+}
+
 int CNvMpegPsParser::Put(int type, int idx, const void *src, unsigned n, int has_pts, long long pts, long long dts,
                          int x, void *p)
 {

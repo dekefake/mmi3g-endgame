@@ -31,6 +31,8 @@ library (`dvdMetaData*`, `dvdA*`). Links with ld 2.15 `-E`. MME code is QNX GCC 
 ## io-media-nvidia
 
 QNX's io-media with Harman's nVidia graph and filter code, C++.
+All code is built from source. Strings, tables and vtables no source defines and the DSP images (`.data`, about 700 KB) are
+still read from the firmware file.
 Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-pointer`, `wms_control` 3.3.5 `-O2`
 (`research/WHOLE-BINARY.md` section 3).
 
