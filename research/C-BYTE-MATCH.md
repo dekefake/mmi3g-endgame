@@ -15945,5 +15945,35 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   contain it.
 - GCC 3.4 finds out by itself that a function of the same file is pure and merges calls to it, but not for a weak one. Calls the
   original repeats to a small getter in the same file mean the getter was `inline` and written out of line (ndr `CSenPhalanx::GetSpeed`).
+  A single `volatile` read in the getter has the same effect (ndr `mcEnabled`).
+- Callees that come out behind their callers, in every function of a file, mean `-fno-unit-at-a-time`: function order, variables and
+  strings are then plain source order (ndr `mcdebug.c`). A call through a pointer or an alias has no edge in the call graph and moves functions.
 - Vtable order of classes whose destructor is the key function follows the definitions; with an `inline virtual` destructor
   (declared so in the class) it follows the class order reversed. Try that when functions fit and only the vtables are swapped.
+- **A stack argument pair of a constant and a 0 set in its own register (`mov #0,r2` early, the constant direct)**: one
+  `long long` argument, not two ints. Look the callee's address up in the `asmtree-syms` lines of matched files and take
+  its signature from the mangled name there (`Eittix`) before trying shapes (`CGWavePlayerDevImpl::buildMOSTStopMsg`).
+- **A redundant test that only later passes thread away** (`if (delay == -1) { tail }` after a switch whose other arms set it,
+  `if (!open) result = failed; if (result == 1) { ... }`) instead of `goto` or `else` stops gcse from hoisting the tail's
+  addresses and decides where the `break` and `return` blocks land (`CASWDLMountWorker::run`, `saveIgnoredImages`).
+- **A member's base address formed long before its use, with no load**: an inline null check used as a statement
+  (`checkBuffer(m_buffer)` with `if (buffer) return;`) folds away but leaves the address (`CHBGWavePlayer::playLoop`).
+- **gcse hoists an expression only when two blocks directly under the test compute it**, neither reached through the other. A
+  base formed early on a path that also returns without it is no hoist.
+- **Slot addresses rebuilt after an `if (cond) result |= ...`**: its body holds a folded test, which ends cse's path. This replaces
+  an odd `-fno-cse-skip-blocks`.
+- **A reference declared only after the first call** (`const Job &job` behind `updateConnectionInfo()`) changes the order in
+  which addresses are formed (`CSWDLDevCtrlProgress::onFlashEvent`).
+- **GCC 3.4 crashes on a multiple inheritance thunk of the first function in a file**: put another function ahead of it.
+- **Every jump spelling has its own branch prediction** (`predict.def`): `goto` 70 %, `return -1` 96 %, `return <constant>` 95 %, `return;` 90 %, `continue` 56 %,
+  falling through none. They set the block frequencies, and with them the allocation order, the duplicated blocks and the block order of the whole function. In a function
+  with everything inlined, try each at every exit before touching registers: `goto fail` to `return -1` moved 180 instructions, a `continue` after a `switch` 120,
+  `if (verbose) { for (...) ...; return 0; } return 0;` 60, `continue;` instead of `;` in an empty loop body 19 (pci-sh7785 `main`).
+- **Compare branch targets too**: an opcode compare that masks displacements hides a `break` that should be `return -1`. Map the target of each firmware branch through
+  the alignment and list those that land elsewhere.
+- **Reload registers off by a phase from one point on** (`r2 r6 r2 r6` against `r7 r2 r6 r2`): the round robin runs in insn order before the blocks are reordered. Look
+  for a block that sits at another place in the `.greg` stream than the final code shows, not at the first instruction that differs.
+- **Two spilled values with exchanged stack slots**: gcse numbers its registers in hash table order, and the table has a quarter as many buckets as the function has insns. A
+  few insns more shift the order. Locals initialised at their declaration (`int func = 0`) count there and leave no code. Empty `asm`s at the end of the function show
+  whether the count is the cause.
+- A call through r1 where ours loads the address into r0 returns `void`: the result register draws the address into r0.

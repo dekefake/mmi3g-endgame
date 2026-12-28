@@ -78,6 +78,7 @@ while read -r addr src rest; do
             -gcc=2.95) cc=$GCC_2_95_3/gcc ;;
             -nopad) asflags=(--no-pad-sections) ;;
             -redefine-sym=*) redef+=("--redefine-sym=${f#-redefine-sym=}") ;;
+            -add-symbol=*) redef+=("--add-symbol=${f#-add-symbol=}") ;;
             *) cflags+=("$f") ;;
         esac
     done
