@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/car */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN19CSPHPersistenceDataC1Ev=0x0835cd10 _ZN19CSPHPersistenceDataC1ERKS_=0x084442e8 _ZN19CSPHPersistenceDataD1Ev=0x0835cd58 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 __get_errno_ptr=0x0804acc0 stat=0x0804c55c mkdir=0x0804d110 mount=0x0804bc48 strerror=0x080491bc memcpy=0x08049910 symlink=0x0804a3e4 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN19CSPHPersistenceDataC1Ev=0x0835cd10 _ZN19CSPHPersistenceDataC1ERKS_=0x084442e8 _ZN19CSPHPersistenceDataD1Ev=0x0835cd58 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 __get_errno_ptr=0x0804acc0 stat=0x0804c55c mkdir=0x0804d110 mount=0x0804bc48 strerror=0x080491bc memcpy=0x08049910 pathmgr_symlink=0x0804a3e4 */
 #include "COnOffPresCtrl.h"
 
 struct stat {
@@ -10,7 +10,7 @@ extern "C" {
 int stat(const char *path, struct stat *status);
 int mkdir(const char *path, unsigned mode);
 int mount(const char *image, const char *directory, int flags, const char *type, const void *data, int size);
-int symlink(const char *path, const char *link);
+int pathmgr_symlink(const char *path, const char *link);
 int *__get_errno_ptr();
 char *strerror(int error);
 void *memcpy(void *d, const void *s, unsigned n);
@@ -156,7 +156,7 @@ void COnOffPresCtrl::processPersistenceEventIoc(COnOffPresCtrl *const self, int 
                 for (SPersistenceLink *link = links.links;; link++) {
                     if (!*link->path)
                         break;
-                    if (stat(link->link, &status) != 0 && symlink(link->path, link->link) == -1) {
+                    if (stat(link->link, &status) != 0 && pathmgr_symlink(link->path, link->link) == -1) {
                         const char *&target = link->link;
                         trace.error(sLinkFailed, link->path, target, strerror(*__get_errno_ptr()));
                     }
