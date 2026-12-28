@@ -10575,6 +10575,7 @@ split src/MMI3GApplication/mapviewer/CGLetterImageCreator_pixels.cc
 split src/MMI3GApplication/mapviewer/CGPRFont_glyphs.cc
 split src/MMI3GApplication/mapviewer/CGPRFont_overlap.cc
 split src/MMI3GApplication/mapviewer/CGPRFont_rotate.cc
+split src/MMI3GApplication/mapviewer/CGPRFont_areCrossing.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngine_layout.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngine_outlines.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngine_arrange.cc

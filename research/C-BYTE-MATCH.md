@@ -16101,3 +16101,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   means that cse does not reach the store: its condition went through a `bool` (`bool isNew = false; if (a && b) isNew = true; if (isNew) ...`).
 - Two variables that get neighbouring registers (`r10`, `r11`) before others with more uses: a local struct of two words (`struct SOldest { UInt32
   m_entry; int m_timestamp; } oldest;`). It is one 8-byte pseudo, and the size counts in the allocation priority.
+- Two results computed from the same inputs (`left` and `top` of a rotation) with only the registers of the inputs and results
+  swapped: the block-local allocator compares references with lifetimes, so move what lies between definition and use. Start the first
+  result before the second input is read (`left = x * c; y = ...; left -= y * s;`), or finish it with its conversion to `int` before
+  the second one starts. Two copies of the same formula in one function may need different orders.
