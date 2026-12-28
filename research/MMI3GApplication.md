@@ -554,7 +554,8 @@ The procedure and the general source shapes are in `WHOLE-BINARY.md`.
   AES-256 CBC and by all signs escrypt's too (no string names it): same code style, `.text` and `.rodata` directly
   after `rsa.c`. It is not Ilya Levin's `aes256.c`: the key schedule, rounds and MixColumns work on 32-bit words.
 - 0x89f752c-0x8c53fa4 is the ACCESS NetFront browser (`../browserlib/src/slim/noredist`, preferences `fMaxHistories`,
-  `fNavigatorAppName`, ...): proprietary, out of scope. The QNX code in between (qdb, iom, f3s) is in C as whole objects,
+  `fNavigatorAppName`, ...): proprietary, converted in part (`src/MMI3GApplication/netfront`, GCC 3.4.4 `-Os -fno-delayed-branch
+  -fno-regmove -fno-strict-aliasing`), the rest stays in asm. The QNX code in between (qdb, iom, f3s) is in C as whole objects,
   so its functions carry real names, not `FUN_`; a list of missing `FUN_` names wrongly shows them as asm.
 
 ## Bluetooth DevCtrl notes

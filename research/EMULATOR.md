@@ -185,15 +185,7 @@ ifs-root byte for byte.
 
 From the card to a newer card the whole update runs without a key after Start: the card's update boot reads the
 metainfo without the Retry popup (at the point where stock shows it), flashes, and finishes as above
-(2001 to 2002 tested). In this direction a "Device not yet ready: BTHS0(0)" popup comes first in the Update
-menu; `push` (Abort waiting for device) leads to the server list. It is not the Bluetooth model: the stock flash
-goes straight to the server list with and without `btphone.py` on serfpga1 (menu at 120 s), and so do a card
-flash fresh from `mkflash.py` and a stock flash after a stock update ended with Continue and Abort documentation.
-Only the card's flash after the stock-to-card update shows it, at 120 s and at 900 s alike, and with `btphone.py`
-attached it lists BTHS1(0) and BTHS0(0). The lame clients are MMI3GApplication's `CSWDLBthsClient`s
-(`unregisterBths` "lame the client"), which register only once the Bluetooth handsfree side is paired and its
-module info (PSSBSSProcess `_SWDL_GetVersion`) is in. That update leaves `/HBpersistence/SWDL/info`,
-`Log/service/1` and `update.txt.Abort.old`, none naming BTHS. Which card change makes the difference is open.
+(2001 to 2002 tested).
 
 The BNav takes its card the same way (stock K0260 to 2001 tested, SD image from `emu/mksd.sh out/build-bnav/fw/card`):
 the device selection lists MU9304 "S" with only ifs-root and efs-system "Y", stock needs the one Retry, both flash in
@@ -1002,7 +994,11 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
     0xd1 and 9307 (`+++ HW index: d1 variant: 9307`; the update's device list takes MU9307 from it, and an
     unanswered or other variant shows "variant conflict" with an empty MainUnit variant); 0xD09 MOST/INIC
     version (20-byte stream); 0xD04 and 0xD0E are reads by a u16 key (`04 00`, `03 2d`...) answered as `[key][string
-    <= 13]`; 0xD0A one byte, taken as battery voltage in 0.1 V (key 0x23 "x100mV"); 0xD11 the AMI cable code
+    <= 13]` (the model sends the key alone, and the firmware then takes the value from an uninitialised buffer; only
+    0xD0E `03 2d` gets a value, 0: persistence key 0x300007, handset cradles in the high nibble and the Bluetooth
+    handsets in them in the low one. Unanswered, it read 0xff (none) on stock and 0x20 on a card, and the two cradles
+    put "Device not yet ready: BTHS0(0)" in front of the Update menu); 0xD0A one byte, taken as battery voltage in
+    0.1 V (key 0x23 "x100mV"); 0xD11 the AMI cable code
     (u16: a 1-byte status is ignored and the registration repeated 6 times). The SH4 registers for 0xD0A-0xD0C
     and, about 86 s into a boot, 0xD11 with Notification Set `[01][00 00][fkt]` and polls 0xD02-0xD05 and 0xD09 every second until they
     are answered. `mmi3g_ioc_vehicle.c` answers these Gets (INIC 1.10.07 / 2.01.11), the 0xD0A and 0xD11
@@ -1677,7 +1673,7 @@ by hand, and the console's `grep` reads the log faster than `cat`. The Java HMI 
   per second than its clock advances, which only happens without icount. The car's slog has the same
   slow drift ("Deintegrator ... 1 times - 5 telegramm" at 2:18, a reset at 5:01) that the boots without icount show at
   1:51-2:21.
-- FBlock 0xFB 0xD0B/0xD0C notifications and the 0xD04/0xD0E key reads are answered empty. The ring's values (amp
+- FBlock 0xFB 0xD0B/0xD0C notifications and the 0xD04/0xD0E key reads (but `03 2d`) are answered empty. The ring's values (amp
   settings, car data) are guesses until a car MOST log exists.
 - CD changer: the user's car has none. MMI3GApplication runs an external AudioDiskPlayer client
   (`CPExtAudioDiskPlayerDevCtrl`, `/dev/hbextmediaplayer/player`) and mme.conf enables `ExternalChanger`, but no

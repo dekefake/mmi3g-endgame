@@ -269,7 +269,7 @@ fi
 awk '{print substr($2, 1, length($2) - 2) ".s"}' splits.txt | xargs -r -P "$(nproc)" -n 200 sh -c \
     'for s; do "$0" -little --isa=sh4 -o "${s%.s}.o" "$s" || exit 255; done' "$bu/gas/as-new"
 cat splits.txt >> cplace.txt
-sh4-unknown-linux-gnu-nm -g --defined-only zlib/*.o pngz/*.o | awk 'NF==3 {print $3}' | sort -u > real.txt
+sh4-unknown-linux-gnu-nm -g --defined-only zlib/*.o pngz/*.o jpeg/*.o png/*.o | awk 'NF==3 {print $3}' | sort -u > real.txt
 python3 -I "$root/tools/cplace.py" --real real.txt "$link" cplace.txt c
 awk '{print "c/" $1 ".place"}' cplace.txt | xargs -r cat > places.txt
 grep '^object ' places.txt >> cobjects.txt || true

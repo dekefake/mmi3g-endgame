@@ -39,7 +39,7 @@ def check(src, keep=None, verbose=True):
     syms = {}
     for kv in (m.group(1).split() if m else []):
         k, v = kv.split("=")
-        a = int(v, 16)
+        a = int(v, 0)
         syms[k] = ("FUN_%08x" if a < 0x093caf60 else "d_%08x") % a
     g = os.environ[cc] + "/gcc"
     with tempfile.TemporaryDirectory() as tmp:

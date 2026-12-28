@@ -2367,16 +2367,6 @@ int f_08a34394(int a0)
     return t2;
 }
 
-int f_08a34488(int a0, int a1) __asm__("FUN_08a34488");
-int f_08a34488(int a0, int a1)
-{
-    int t1;
-    t1 = FUN_08a36d04();
-    FUN_08a6b0d4((t1 + 12), a1);
-    FUN_08a36d24_v(a0);
-    return 1;
-}
-
 void f_08a34cdc(int a0, int a1, int a2) __asm__("FUN_08a34cdc");
 void f_08a34cdc(int a0, int a1, int a2)
 {
