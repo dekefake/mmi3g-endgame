@@ -3333,11 +3333,6 @@ Parked functions, each complete in logic; the number is the differing lines.
 - 64-bit literals (`08c8fbe0`, `08c8fdfc`) can be bound with a file per function and a layout line
   `<address> <path> .rodata=<literal>`, as `CGAtlasSurfaceContainerId.cc` does; not tried on these two.
 
-## Speech grammar and GPS (0x8e6-0x8e7, `fuf/`, `gps/`)
-
-- Parked in the feature classes: `08e6cd8c` (node unification: the
-  result reference's address is cached, `isUnified` in r12, ours r10).
-
 ## Navigation database manager and CDM (0x8e90000-0x8ebffff, `nav/cdm*`, `nav/CCdm*`, `nav/dbm*`, `nav/xac*`, `nav/nav*`)
 
 GCC 3.4 `-Os -fno-builtin`, all C++. Traces go through a `do { } while (0)` macro where the stack is popped right after the call.
