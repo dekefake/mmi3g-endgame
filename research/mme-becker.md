@@ -211,7 +211,7 @@ Parked, closest first (halfwords that differ, what differs, what was ruled out):
 - `prvInitInverseQuadRootTable` 112: loop 1 keeps 1.0, 0x800 and its limit inside the loop, ours hoists them. Inlines with
   a union, an `int` or a `float`, and explicit counters ruled out.
 - `auGetPCM` 188 (the 0 stored to `*count` reuses the tested register),
-  `prvDecodeTileHdr` 313 (38 without register names), `prvFFT4DCT` 389, `prvInverseQuantizeLowRate` 445,
+  `prvDecodeTileHdr` 313 (38 without register names), `prvInverseQuantizeLowRate` 445,
   `prvGetBandWeightMidRate` 609 (ours 96 bytes shorter: the power lookup is inlined four times, ours shares one).
 
 ## Libraries
