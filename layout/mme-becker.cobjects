@@ -515,3 +515,6 @@
 08087980 src/wmadec/asf/packet_header.c
 08087f60 src/wmadec/asf/payload_header.c
 08083400 src/wmadec/asf/file_init.c .rodata=081dcf90
+08087600 src/wmadec/asf/parse_header.c
+0808b540 src/wmadec/decode_subframe.c
+0808c9c0 src/wmadec/adapt_subframe.c

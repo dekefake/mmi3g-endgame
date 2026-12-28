@@ -1,7 +1,7 @@
 /* cflags: -gcc=2.95 -qnx -O2 -fno-delayed-branch -fno-function-cse */
 #include "asf.h"
 
-int WMA_LoadLicenseStoreObject(struct wma_file *file, u32 size, int all)
+int WMA_LoadLicenseStoreObject(struct wma_file *file, u32 size)
 {
     u8 *data = NULL;
     u32 total = 0;

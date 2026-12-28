@@ -33,7 +33,7 @@
         remaining -= (bytes); \
     }
 
-int WMA_LoadContentDescriptionObject(struct wma_file *file, u32 size, int all)
+int WMA_LoadContentDescriptionObject(struct wma_file *file, u32 size)
 {
     u8 *data = NULL;
     u32 total = 0;
