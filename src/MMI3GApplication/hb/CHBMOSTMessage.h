@@ -28,12 +28,13 @@ public:
     CHBMOSTStream();
     ~CHBMOSTStream();
     unsigned size() const { return m_size; }
+    void rewind() const { m_position = 0; }
     CHBString &toString(CHBString &text) const __asm__("FUN_0807d6fc");
 
 private:
     char m_8[8];
     unsigned m_size;
-    int m_20;
+    mutable int m_position;
 };
 
 class CHBMOSTHeader {
@@ -47,6 +48,8 @@ public:
     unsigned short deviceId() const { return m_deviceId[1] | m_deviceId[0] << 8; }
     unsigned short fblockKey() const { return m_fblockKey[1] | m_fblockKey[0] << 8; }
     unsigned short functionId() const { return m_functionId[1] | m_functionId[0] << 8; }
+    unsigned char fblock() const { return m_fblockKey[0]; }
+    const unsigned char &instance() const { return m_fblockKey[1]; }
     unsigned char operation() const { return m_operation; }
     unsigned short length() const { return m_length[1] | m_length[0] << 8; }
 
