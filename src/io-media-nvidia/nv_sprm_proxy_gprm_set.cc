@@ -1,4 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-syms: __udivsi3_i4=0x0804548c */
 struct pv_sprm {
     unsigned short get(int i) __asm__("FUN_082607e0");
 };
@@ -63,10 +64,14 @@ int pv_proxy::run(int op, int b, int c, unsigned w, int imm, int r)
     switch (op) {
     case 1:
         res = v;
+        __asm__("" : "+r"(res) : "r"(g));
         break;
     case 2:
-        if (c != 0)
-            return (int)0x80000044;
+        if (c != 0) {
+            int error = (int)0x80000044;
+            __asm__("" : "+r"(error));
+            return error;
+        }
         if (imm != 0)
             return (int)0x80000044;
         if (pv_gprm_of(title()->disc())->counter(r) == 1 || pv_gprm_of(title()->disc())->counter(b) == 1)

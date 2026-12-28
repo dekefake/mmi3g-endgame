@@ -1813,13 +1813,6 @@ they wait for a separate agent with a fresh approach.
   out-of-line `sp_proxy(sr_title *)`, so the C1 binds to `nv_sprm_proxy.cc`'s symbol (a `FUN_082622c0` `.set`
   fails the link: it is not in a unit). Its destructor is `throw()`: out of line (`.set` to 0x8266d00) in the
   proxy unit, inline (the two base vptr stores) in `CHli`. The command line counter is declared before the proxy.
-- Parked `park/nv_sprm_proxy_gprm_set.cc` (`FUN_08266240`, the GPRM set/arithmetic op switch): 119 of 686 halfwords, 43 lines,
-  exact size. Cases in numeric order, `return` on every failure, the operation written in both arms of `if (c != 0)`,
-  the counter check expected false. Left: `b` and `g` swap r14/r13 (`g` 17 refs over 323 insns allocates just before `b`,
-  13 over 489; `int g` gives the right registers but loses the `mulu.w` and the plain `mov` for `set`), and the
-  `imm` test of case 2 lacks its own load of 0x80000044, which postreload deletes because r0 still holds it from the
-  `c` test. Ruled out for case 2: nested, `||`, `else if`, expects, dead arms, shared labels at the end, in the middle
-  or in `default` (a shared label for `c` brings this load back and loses the one before it).
 - `nv_sprm_proxy_gprm.cc` (0x82667a0..0x8266840): the proxy's GPRM read and title register read, through the
   owner base at +4.
 - The typeinfo names give the IFO table classes: `CVtsi_Mat`, `CVts_Ptt_Srpt`, `CVts_Pgcit`, `CVtsm_Pgci_Ut` and

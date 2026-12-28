@@ -16208,3 +16208,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   64-bit parameter; its upper half takes the register (`nv_rm_mmap.cc`, 47 to 0, `unsigned int len, int x` was `unsigned long long len`).
 - **An offset loaded into `r0` inside a loop and shared with nothing visible behind it, ours hoists the address or reads the member twice**: the address is used once more after the
   loop by an insn that postreload deletes. A store of the value just read does it: `while (s->busy || !(b = s->p2)); s->p2 = b;` (`nv_src_g_seek.cc`, 104 to 0).
+- **Two long-lived registers swapped and one of them has 15 or 17 references by count**: the priority uses `floor_log2(references)`, so 16 is a step (also 4 and 8). Add one reference to the
+  value that should go first with an unrelated output, `__asm__("" : "+r"(res) : "r"(g));`; if everything falls into place the count was the cause (`nv_sprm_proxy_gprm_set.cc`, 119 to 0).
+- **The same constant loaded again ahead of the second of two failing tests**: hide it in the first one, `int error = K; __asm__("" : "+r"(error)); return error;`.

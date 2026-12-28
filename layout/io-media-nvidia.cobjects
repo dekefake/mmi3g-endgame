@@ -2512,6 +2512,7 @@
 08264b80 src/io-media-nvidia/nv_sprm_proxy_cond.cc .gcc_except_table=0837f280
 08265ce0 src/io-media-nvidia/nv_sprm_proxy_gprm_op.cc .gcc_except_table=0837f370
 08266100 src/io-media-nvidia/nv_sprm_proxy_cmp.cc
+08266240 src/io-media-nvidia/nv_sprm_proxy_gprm_set.cc
 082667a0 src/io-media-nvidia/nv_sprm_proxy_gprm.cc
 08266840 src/io-media-nvidia/nv_pgc_cmds_load.cc .gcc_except_table=0837f3ac
 08266940 src/io-media-nvidia/nv_sprm_proxy_run.cc .gcc_except_table=0837f3be
