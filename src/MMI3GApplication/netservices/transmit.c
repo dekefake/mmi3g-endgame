@@ -172,3 +172,46 @@ void transmitService(void)
     if (more)
         serviceRequest(1);
 }
+
+void transmitSend(Buffer *buffer, int (*sent)(Buffer *buffer, int event))
+{
+    Message *message = &buffer->message;
+    byte *output;
+    word length;
+    byte type;
+    Buffer *position;
+
+    buffer->sent = sent;
+    output = bufferPush(buffer, 10);
+    length = buffer->message.length + 8;
+    *output++ = length >> 8;
+    *output++ = length;
+    *output++ = 5;
+    *output++ = 12;
+    *output++ = buffer->message.type;
+    *output++ = buffer->message.target[0];
+    *output++ = buffer->message.target[1];
+    *output++ = 0;
+    length = buffer->message.length;
+    *output++ = length >> 8;
+    *output = length;
+    if (length > 1014)
+        length = 1014;
+    output = buffer->message.data;
+    buffer->tail = output;
+    buffer->tailLength = length;
+    type = message->type;
+    lockEnter(3);
+    position = (Buffer *)transmitQueue.list.previous;
+    while (position != (Buffer *)&transmitQueue) {
+        if (position->message.type <= type)
+            break;
+        position = (Buffer *)position->node.previous;
+    }
+    listInsertAfter(&transmitQueue.list, &position->node, &buffer->node);
+    lockLeave(3);
+    lockEnter(2);
+    if (transmitState.current == 0)
+        transmitSetEvent(8);
+    lockLeave(2);
+}

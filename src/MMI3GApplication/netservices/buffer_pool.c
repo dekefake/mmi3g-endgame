@@ -26,12 +26,49 @@ typedef struct {
 
 #define BLOCKS 42
 
-extern BufferSetup bufferSetup __asm__("d_09a26a04");
+extern BufferSetup bufferSetup[1] __asm__("d_09a26a04");
 extern BufferPool bufferPool __asm__("d_09da5c98");
 extern byte blockMemory[16000] __asm__("d_09da5ca4");
 extern Block blocks[BLOCKS] __asm__("d_09da9b24");
-extern byte blockFree __asm__("d_09da9c20");
-extern word blockState __asm__("d_09da9c24");
+extern Block blockFree __asm__("d_09da9c20");
+
+void bufferPoolInit(BufferCallbacks *callbacks)
+{
+    word count;
+    Buffer *buffer;
+    byte i;
+
+    bufferCallbacks = callbacks;
+    callbacks->exhausted = 0;
+    lockEnter(0);
+    blocks[0].next = 1;
+    blocks[0].start = 0;
+    blocks[0].size = 0;
+    blocks[1].next = 0;
+    blocks[1].start = 0;
+    blocks[1].size = 4000;
+    blockFree.next = 0;
+    blockFree.size = 0;
+    for (i = 2; i < BLOCKS; i++) {
+        blocks[i].next = blockFree.next;
+        blockFree.next = i;
+    }
+    count = bufferSetup[0].count;
+    buffer = bufferSetup[0].buffers;
+    listInit(bufferSetup[0].list, 0);
+    bufferSetup[0].pool->free = bufferSetup[0].list;
+    bufferSetup[0].pool->shortLimit = bufferSetup[0].shortLimit;
+    bufferSetup[0].pool->longLimit = bufferSetup[0].longLimit;
+    bufferSetup[0].pool->longUsed = 0;
+    bufferSetup[0].pool->shortUsed = 0;
+    while (count--) {
+        buffer->memory = 0;
+        buffer->data = 0;
+        buffer->tail = 0;
+        listAppend(bufferSetup[0].list, &(buffer++)->node);
+    }
+    lockLeave(0);
+}
 
 void bufferFreeMemory(Buffer *buffer)
 {
@@ -59,15 +96,15 @@ void bufferFreeMemory(Buffer *buffer)
         if (previous != 0 && blocks[previous].start == end) {
             blocks[index].size += blocks[previous].size;
             blocks[index].next = blocks[previous].next;
-            blocks[previous].next = blockFree;
-            blockFree = previous;
+            blocks[previous].next = blockFree.next;
+            blockFree.next = previous;
         }
     } else if (index != 0 && blocks[index].start == end) {
         blocks[index].size += units;
         blocks[index].start -= units;
     } else {
-        index = blockFree;
-        blockFree = blocks[index].next;
+        index = blockFree.next;
+        blockFree.next = blocks[index].next;
         blocks[index].start = start;
         blocks[index].size = units;
         blocks[index].next = blocks[previous].next;
@@ -115,8 +152,8 @@ static __inline__ byte *blockAllocate(word *size)
             }
             if (blocks[index].size == 0) {
                 blocks[previous].next = blocks[index].next;
-                blocks[index].next = blockFree;
-                blockFree = index;
+                blocks[index].next = blockFree.next;
+                blockFree.next = index;
             }
             *size = units *= 4;
         } else {

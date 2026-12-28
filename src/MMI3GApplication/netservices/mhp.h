@@ -12,6 +12,14 @@ typedef struct {
 } MhpHeader;
 
 typedef struct {
+    word address;
+    byte fblock;
+    byte instance;
+    word function;
+    byte operation;
+} MhpRequest;
+
+typedef struct {
     byte status;
     byte state;
     byte nextState;
@@ -163,8 +171,8 @@ word timerAccess(word *timer, word time) __asm__("FUN_093b8748");
 word mhpNextTimeout(word limit) __asm__("FUN_093b8774");
 void mhpSetEventQuiet(word event) __asm__("FUN_093b8850");
 void mhpSetEvent(word event) __asm__("FUN_093b886c");
-MhpTransmit *mhpTransmitFind(const MhpHeader *header) __asm__("FUN_093b8890");
-MhpTransmit *mhpTransmitOpen(const MhpHeader *header) __asm__("FUN_093b8904");
+MhpTransmit *mhpTransmitFind(const MhpRequest *header) __asm__("FUN_093b8890");
+MhpTransmit *mhpTransmitOpen(const MhpRequest *header) __asm__("FUN_093b8904");
 void mhpTransmitStart(MhpTransmit *transmit) __asm__("FUN_093b89b4");
 void mhpTransmitRestart(MhpTransmit *transmit) __asm__("FUN_093b8a2c");
 void mhpTransmitNext(void) __asm__("FUN_093b8a40");
@@ -186,8 +194,8 @@ void mhpTransmitRestartBlock(byte mode) __asm__("FUN_093b901c");
 void mhpTransmitNextBlock(byte mode) __asm__("FUN_093b906c");
 void mhpTransmitBitsClear(void) __asm__("FUN_093b9170");
 void mhpRateUp(MhpTransmit *transmit) __asm__("FUN_093b919c");
-int mhpTransmitKill(const MhpHeader *header, byte reason) __asm__("FUN_093b91d8");
-int mhpTransmitCancel(const MhpHeader *header, byte reason) __asm__("FUN_093b9268");
+int mhpTransmitKill(const MhpRequest *header, byte reason) __asm__("FUN_093b91d8");
+int mhpTransmitCancel(const MhpRequest *header, byte reason) __asm__("FUN_093b9268");
 void mhpTransmitKillAll(void) __asm__("FUN_093b930c");
 void mhpRepeatInputAdvance(void) __asm__("FUN_093b9390");
 word mhpReceivePrepare(MhpReceive *receive) __asm__("FUN_093b93c0");

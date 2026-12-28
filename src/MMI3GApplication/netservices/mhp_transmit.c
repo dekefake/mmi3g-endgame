@@ -22,7 +22,7 @@ void mhpTransmitClear(MhpTransmit *transmit)
         mhpTransmitOwner = 0;
 }
 
-MhpTransmit *mhpTransmitFind(const MhpHeader *header)
+MhpTransmit *mhpTransmitFind(const MhpRequest *header)
 {
     MhpTransmit *transmit = mhpTransmits;
 
@@ -342,7 +342,7 @@ void mhpRateUp(MhpTransmit *transmit)
     mhpRateChange = -1;
 }
 
-int mhpTransmitKill(const MhpHeader *header, byte reason)
+int mhpTransmitKill(const MhpRequest *header, byte reason)
 {
     MhpTransmit *transmit = mhpTransmitFind(header);
 
@@ -363,7 +363,7 @@ int mhpTransmitKill(const MhpHeader *header, byte reason)
     return 1;
 }
 
-int mhpTransmitCancel(const MhpHeader *header, byte reason)
+int mhpTransmitCancel(const MhpRequest *header, byte reason)
 {
     MhpTransmit *transmit = mhpTransmitFind(header);
     byte state;
@@ -456,4 +456,40 @@ byte mhpTransmitSkipFrames(void)
         }
     } while (!found && frame < last);
     return found;
+}
+
+MhpTransmit *mhpTransmitOpen(const MhpRequest *header)
+{
+    MhpTransmit *transmit = mhpTransmitFind(header);
+    word i;
+
+    if (transmit == 0) {
+        transmit = mhpTransmits;
+        for (i = 0; i < MHP_CONNECTIONS; i++) {
+            if (transmit->status == 0) {
+                transmit->status = 1;
+                transmit->header.address = header->address;
+                transmit->header.fblock = header->fblock;
+                transmit->header.instance = header->instance;
+                transmit->header.function = header->function;
+                transmit->header.operation = header->operation;
+                return transmit;
+            }
+            transmit++;
+        }
+        return 0;
+    } else if (transmit->status & 0x20) {
+        if (transmit->status & 2) {
+            transmit->status = 1;
+            if (mhpTransmitOwner == transmit)
+                mhpTransmitOwner = 0;
+            transmit->state = 17;
+        } else {
+            transmit->status = 1;
+            transmit->state = 0;
+        }
+        return transmit;
+    } else {
+        return 0;
+    }
 }
