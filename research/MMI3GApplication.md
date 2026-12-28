@@ -2943,14 +2943,6 @@ Parked:
     branch.
     Later retry: 53 lines. Mutations, return types and folded null tests change nothing; not rewritten from the
     listing.
-  - `0855fde4` (creates the "map2D" and "mapJV" views): only `r10` (the `MapRect` constructor's address) and `r12` (the
-    0) are swapped. Ruled out: separate zeros of every type and place, statement orders, setters, default constructors,
-    and on retry the zero and the heading declared later (worse) and the six cse/regmove/jump flags.
-    Later retry: 23 lines, only r10 (address of the rectangle constructor) and r12 (zero) swapped. Shape found: copy
-    constructors on the point and size classes (they share temporary slots), a user `operator=`, `int zero = 0;`
-    between the two `new`s for `CScreenPoint(zero, zero)`. local-alloc ranks the assignment's address before the
-    constructor's. Ruled out: 56 pairs of rectangle forms, setters, named locals, return types, one folded null test
-    at any expression or statement.
 - No functions of their own (the first instructions belong to the function before, or static initialisation):
   `08557178 08557690`.
 
@@ -3374,10 +3366,6 @@ Parked functions, each complete in logic; the differences are what is left after
 
 ## Speech driver for the navigation (`nav/CSecDriver*`, 0x82f0000-0x830ffff)
 
-- `083013f4` `CSecDriver::retrievePhoneme(name, phoneme)` (-4 +3): the firmware sets a zero register before `phoneme.clear()`,
-  tests the loop entry with it and reuses it for the entry name; ours tests `count` with `cmp/pl`. Ruled out: locals initialised
-  early, do-while, a second index, a const table reference, nested ifs.
-  Later retry: 2 lines. Mutations, return types and folded null tests change nothing.
 
 ## Navigation atlas, trail, terrain and gdb (`nav/`, 0x8ca0000-0x8caffff)
 

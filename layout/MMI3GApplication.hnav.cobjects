@@ -5575,6 +5575,7 @@ split src/MMI3GApplication/nav/CSpeechQueue.cc
 split src/MMI3GApplication/nav/CSpeechAnnouncement_names.cc
 split src/MMI3GApplication/nav/CSpeechAnnouncement.cc
 split src/MMI3GApplication/nav/CSecDriver_phonemes.cc
+split src/MMI3GApplication/nav/CSecDriver_retrievePhoneme.cc
 split src/MMI3GApplication/nav/CSecDriver_options.cc
 split src/MMI3GApplication/nav/CSecDriver_reader.cc
 split src/MMI3GApplication/nav/CSecDriver.cc
@@ -6516,6 +6517,7 @@ split src/MMI3GApplication/nav/zfArmSectors.cc
 split src/MMI3GApplication/nav/zfSignPostTexts.cc
 split src/MMI3GApplication/nav/zfLaneConnections.cc
 split src/MMI3GApplication/nav/gatewayBetween.cc
+split src/MMI3GApplication/nav/createMapViews.cc
 split src/MMI3GApplication/nav/turnArrows.c
 split src/MMI3GApplication/nav/navSpdSender.cc
 split src/MMI3GApplication/nav/navSpdWay.cc
