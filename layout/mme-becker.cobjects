@@ -493,3 +493,6 @@
 08163520 src/gracenote/part2/hash_data.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
 08153fe0 src/gracenote/part2/toc_gap_check.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=is_gap_storage_okay
 081541e0 src/gracenote/part2/toc_to_storage.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse
+0815dc20 src/gracenote/part2/gncomm_http.c .rodata=081fc7f0 .data=08229ea4 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gncomm_HTTP_cancel,gncomm_HTTP_is_cancelled,gncomm_HTTP_get_status
+0814f3e0 src/gracenote/part2/gn_lsdb.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gnls_db_xformkey
+0814fda0 src/gracenote/part2/gn_odu.c .data=08229d84 .rodata=081fc518 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -leaf=gn_odu_query_availability,gn_odu_shutdown
