@@ -16641,3 +16641,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   difference (`return a - b;`), tested with `== 0`.
 - **One cleanup block shared by all exits, and a later `= 0` stored from the register the error test used**: an error variable that every
   step sets, not early returns.
+- **A parameter used as a walking pointer, copied to its register after the loop's entry test** (`tst; bt.s end; mov r5,r12`) and the
+  test repeated at the bottom, where ours copies it in the prologue and jumps back to one test: index it, `f(text[n])`, not
+  `f(*text++)`. An output parameter that keeps its own argument register is `out[i] = v` for the same reason (SSSProcess `LexiconEntry_*`).
