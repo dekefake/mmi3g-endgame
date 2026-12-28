@@ -3087,9 +3087,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 The drafts named `out/parked/` are not in the repository; the notes say what they had.
 
-- `CGTmcData::checkDirectoryQueue` (`0934ff88`), 38 of 240: the firmware loads the list's offset 324 in the loop twice,
-  ours keeps the list's address; `count()`, a named list and the loop flags do not change it.
-
 - `0823bee0` (scout way search, recursive; uses `scoutWaySearch.cc`'s types): 7 instructions; the `return 0` for a way that is
   already on the path stays inside the loop (`bf.s; add #1; add #-1`), ours moves it behind the loop, and the entry test of the
   next loop has no slot stolen. Nearest: `return none()` with a helper of `for (;;) return 0;`. Ruled out: inline helper with a
