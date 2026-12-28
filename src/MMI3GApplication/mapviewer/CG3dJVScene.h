@@ -39,6 +39,8 @@ public:
     void draw(const CGMapSymbolicJVStyleDB *style, const void *material, const void *options) __asm__("FUN_080bef04");
     void add(CG3dJVSegmentBase *object) __asm__("FUN_080bef68");
 
+    unsigned short maneuver() const { return m_maneuver; }
+    unsigned short nextManeuver() const { return m_nextManeuver; }
     int isNextManeuver(unsigned short id) const { return id == m_nextManeuver; }
 
     int hasManeuver(unsigned short id) const

@@ -15835,3 +15835,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   address there. For a destructor call hold the object in raw storage, build it with a placement `new` and destroy it through an address made from another local at offset 0 and a constant around a
   zero only combine sees, `(char *)&trace + (((unused >> 2) + 1) << 2)`. An `__asm__("" : : "X"(stream));` keeps the variable alive that long, so it still gets no register, and needs no code
   (`CHBFunctionMethod::sendSessionProcessing`, 2 to 0).
+- **A store to one stack slot and a load from the next swapped by the scheduler**: two declared variables never overlap for it, so it is free to swap them; the original's slot belonged to a register
+  without a declaration (a pointer made by the loop optimizer). Change the variable through an inline helper that takes it by reference, `static inline void previous(const CScene *&scene) { scene--; }`:
+  taking the address gives the variable a new, undeclared register, and the order stays as written (`CGMapJVView::createJunctions`, 743 instructions, 2 to 0 after 2,700 other forms).

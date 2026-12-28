@@ -3389,17 +3389,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Junction view (0x80ba-0x80cf, `mapviewer/CGMapJV*`)
 
-- Parked in `CGMapJVView`: `080c1884` (`createJunctions`: 747 of 747 instructions, 2 lines, 0 without registers: the load of the scene pointer at
-  the loop end comes one instruction early, ahead of the store of `scene`). Draft `out/w/createJunctions_n.cc` of the t3/mmi-opus13 worktree. What settled
-  it: `maneuver(0)`/`maneuver(1)` (the accessor) in the `calculate` trace but the plain members in the first trace, `unsigned i = 0;` ahead of the
-  first trace, an `isHighway` that sets `int isHighway = 0;` behind the index and tests `index <= 1`. The second loop still needs two crutches: a
-  pointer that walks beside the index with `junction++; junction--;` between the `insert` trace and the constructor and again before the last
-  `nextManeuver()` (cse then forgets `junction + 854`), and `while (0) ;` behind the two decrements.
-  The original has no such pointer: it indexes `m_scenes[scene]` and the loop optimizer makes the pointer. A made pointer has no declaration, so the
-  scheduler takes its stack slot and that of `scene` for overlapping and keeps the order; two declared variables never overlap. To find: an index form where
-  the loop optimizer takes the scene as base, not `m_maneuver` (`-dL`: the giv of the scene has benefit 0, those of the members win).
-  Ruled out: 430 mixes of index, pointer and member access, 1100 combinations of loop form, locals for the ids and accessors, 700 with a byte offset
-  beside the index, 430 with an index and a copied pointer, 440 that set the pointer from the index again before its uses, 640 orders and separators of the decrements, 32 single flags.
 - `CG3dJVSymbolicTurn::calculate` needed strict aliasing.
 - Parked: `0905afd8` (TMC stream writer `CSPHTmcSAStream`: the destructor and string-writer addresses stay in different callee-saved
   registers; nested tests, scopes, list references, loop forms and flags tried, best 581 differing diff lines).
