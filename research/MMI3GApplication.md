@@ -3501,11 +3501,6 @@ Parked functions, with the best attempt and what was ruled out:
   loop, as if they were an inner loop's exit block. `int n = first(); while ((result < 0) & (n > 0)) { while (a && b) { if (...) result = 1;
   break; } n = next(); }` gives the rest. An early return next to it gives 18, `do ... while` 22. Only the entry branch is left: the firmware
   reaches the comparisons with a long jump.
-- Parked: `08242074` (`scoutPassCosts`, passes a label's better costs to its branches, C, 7 of 377 with one register, or 10): only the choice of
-  the next branch at the end of the loop differs. The firmware loads `label->m_children` into `r0`, copies it to `r1` for the search loop, and
-  moves `r0` or the next branch into `r8` afterwards; ours has the first child in `r4` or `r12`. Settled: `nested` preset to 0 per iteration, set to the
-  branch in the last `else` of the open case and entered after the `switch`; `s_regionMode != MODE_JOINED && cost < traffic->m_cost`; the search as an
-  inline `short` function. Ruled out: 14 forms of that function with 20 of the choice, inline helpers for the choice, single flags.
 - `08264e30` (`CTmcTrackLocationTables`, select tables by country): only four branches differ: the firmware leaves the slots of the two
   regional tests of each loop empty, ours fills them with the first instruction of the target. The loop body starts with a reference to the
   iterator's record. Ruled out: `continue`, accept flags, `?:`, inline helpers, negated `isEmpty`, single compiler passes switched off.

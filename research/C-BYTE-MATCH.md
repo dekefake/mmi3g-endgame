@@ -15782,3 +15782,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **An `extu.w` after a join that ours drops** (every arm sets 0 or 1, so combine knows the upper bits are clear): use an `int` for the arms, hide it at the join
   (`__asm__("" : "+r"(flag));`) and convert it there (`value = (unsigned short)flag;`). An `__asm__("");` ahead of the conversion keeps the load
   before it in place (`scoutAttachLabel`, 11 to 0 after 1,800 plain forms).
+- **Jump bypassing sends a branch straight out of the loop where the original goes to the loop test** (`branch = next; if (next) {...}`; next is 0, so the loop
+  ends): `__asm__("" : "+r"(branch));` ahead of the loop's end hides the value, and the assignment then fills the slot of the branch.
+- **The original computes an address again after an `if` with a call, ours keeps the first**: `__asm__(""); __asm__("" : "+r"(object));` as the last statement of that `if` makes
+  gcse see two values. The first asm keeps the call's arguments in its delay slot.
+- `mov #-1; negc; movt; tst` in a row is `(mode != 4) & (cost < known)`, not `&&` (`scoutPassCosts`, 41 to 0).
