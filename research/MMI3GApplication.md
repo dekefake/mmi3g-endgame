@@ -2852,11 +2852,13 @@ Differences are the number of instructions of the best draft that differ.
 
 ## Map graphics (0x8cf6300-0x8cfff00, `mapviewer/`)
 
-  - `08cfbbac` (`CGPRFEngine::arrange` with the ink box, ellipsis when wider than the area): one allocation tie, everything else matches: the firmware
-    keeps the index of the search loop in `r13` and reloads `glyph.m_width` for the copy, ours keeps the width in `r13` and spills the index
-    (priority 0.075 against 0.068 in `.greg`). An ungrouped `+ width - x` gives the index `r13` but another sum. Needs `int ellipsis` cast to
-    `UInt16`, `unsigned` switches, `m_defaultGlyph != findGlyph(code)`, `(size - extent) / 2 + (position - start)` and the end of the previous
-    glyph from a reference to its `m_origin`. Ruled out: inline tests, loop forms, orders of the two last assignments.
+  - `08cfbbac` (`CGPRFEngine::arrange` with the ink box, ellipsis when wider than the area): 9 of 413, draft `out/drafts/08cfbbac.cc`. All registers
+    and everything outside the block ahead of the search loop match. There the firmware stores the address of the ellipsis' `m_position`, loads `glyphs`
+    and then computes the ellipsis' width; ours computes the width before it loads `glyphs`, because the start value of the reduced `&glyphs[i]` goes
+    right ahead of the loop. The glyph of the index has to be written `i * sizeof(CGPRFGlyph) + (int)glyphs`, else the width takes `r13` from the index.
+    The firmware's order would follow if the width were hoisted by the second loop pass only. Ruled out: the width inside the loop (32 at best, hoisted by
+    the first pass), a local copy of `glyphs` (copy propagation drops it), a pointer stepping along (86), one pointer variable for both loops,
+    references to `end`, `while`, `do` and `for (;;)` loops, flags and `continue`.
 
   - `08cff164` (`CGPRFont` constructor, declared in `CGPRFont.h`): matches except that the firmware zero extends the first and last code
     again for the size of the index table (combine drops both in ours) and reads the rotation step of old versions with `*position++` where
@@ -3041,6 +3043,9 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `08e8a2e0` watchDebugLevel 35 with `-fno-gcse` and the wait in an inline function that returns the "still open" flag in a `for` over all
   opened files: all that is left is that the firmware keeps the addresses of three functions and of `g_isEnabled` in registers, which gcse does.
   With gcse 49: the flag has to be a `char` to be tested again, and the address of the file set is shared with the text buffer's.
+
+- Registers swapped: `08e823ac` initializeNobss (r9/r10; the settings value is read from
+  0x987496c with `mov #188,r0; mov.l @(r0,r1)` in both branches) 62.
 - `08e85b40` readBits 53: the firmware jumps into the middle of its loop and does not hoist the mask table.
 
 - Untried: `08e862b4` (formatter, 3292 bytes), `08e8720c` (scanner, 1968 bytes).

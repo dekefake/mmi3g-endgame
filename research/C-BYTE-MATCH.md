@@ -16519,3 +16519,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`nv_mc_chroma.cc`, 824 to 0). Write a generator with a switch per variable (function scope, arm, loop body), score per arm, and once most arms match, sweep only the
   sharing between the arms that are left. There the last 33 were one variable used by both clamped arms and by nothing else.
 - **`i * 8` for a start index is strength-reduced across the outer loop, `i << 3` is computed again in every pass**: the shift in the source is visible in the listing.
+- A branch slot and the block it jumps to both set the same constant (`bt.s L; mov #1,r11` ... `L: ... bt.s M; mov #1,r11`), while ours sets it
+  only in the first: reorg's `try_merge_delay_insns` deletes the second copy when the branch is the only user of `L`. An `__asm__("")` as the first
+  statement at `L` ends that search and leaves no code.

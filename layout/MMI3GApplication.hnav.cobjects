@@ -10960,6 +10960,7 @@ split src/MMI3GApplication/navcore/acbs/configStore.c
 split src/MMI3GApplication/navcore/acbs/configurationEntries.c
 split src/MMI3GApplication/navcore/acbs/consoleBuffer.c
 split src/MMI3GApplication/navcore/acbs/countryCode.c
+split src/MMI3GApplication/navcore/acbs/debugLevelWatch.c
 split src/MMI3GApplication/navcore/acbs/debprotAscii85.cc
 split src/MMI3GApplication/navcore/acbs/debprotChannel.cc
 split src/MMI3GApplication/navcore/acbs/debprotConfig.cc
