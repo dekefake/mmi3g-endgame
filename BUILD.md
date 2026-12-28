@@ -26,3 +26,16 @@ more than docs, `research/` or `emu/`, and when started by hand (Actions > build
 
 A push build then replaces the `nightly` pre-release with its zips (`tools/nightly.sh`). A build older than the current
 nightly leaves it alone.
+
+## Releasing
+
+1. Flash a nightly and test it on the car.
+2. List its changes under `## <version>` in `CHANGELOG.md` on `main`; this needs no new build.
+3. Tag the commit in the nightly's title within 30 days, while its run still has the zips:
+   `git tag v<version> <commit> && git push origin v<version>`.
+
+`.github/workflows/release.yml` then publishes the zips of that commit's push build, not a new build, as the latest
+release (`tools/publish.sh`) and opens the PR that bumps `version-hnav.txt`, `version-bnav.txt` and `CHANGELOG.md` to the
+next version (`tools/bump_version.sh`). Merge it right away: the version is built into the zips, so a nightly can only be
+released as the version it carries. The PR needs "Allow GitHub Actions to create and approve pull requests" in the
+repository's Actions settings.

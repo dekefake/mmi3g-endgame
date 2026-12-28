@@ -87,6 +87,7 @@ fw: $(foreach f,$(FW_FILES) $(FW_INFO),$(lastword $(subst =, ,$f))) $(FW_VERSION
 
 release: fw
 	tools/release.sh "$(FW_PKG)" $(FW) $O/fw/card $O/$$(tools/release_name.sh $(FW)).zip $O/endgame/endgame.txt
+	tools/check_release.sh $(FW) $O/$$(tools/release_name.sh $(FW)).zip $O/endgame/endgame.txt
 
 restore:
 	tools/restore.sh "$(FW_PKG)" $(FW) $O/$(FW_NAME)_restore.zip
