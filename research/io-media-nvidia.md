@@ -785,21 +785,6 @@ they wait for a separate agent with a fresh approach.
   in regrename's walk, and an `int` Skip (its `r0` call address can't be renamed).
   **Hard-parked.** Rounds h2, h4, h8, hp12. `FUN_08126560` (ParseBuffered state machine, `park/nv_ps_stream_parse_buffered.cc`): 513 of 1264 halfwords (no asm, no volatile, exact size 1264; was 525/1280 with 5 empty asms and 2 volatile casts). Case order 2 (falling into 1), 1 (local-buffer copy and the start-code loop, `0xba` first),
   3, 4, 5-7, 8-10 gives the original's block layout; `case 0xb9` store order `cnt = 0; x0ec = 1; len = 0;`, `case 8..10` `if (!x56)` store order `x128 = 0; x12c = NV_TIME_INVALID; x17c = 1000;` and local `r8` in `case 8..10`. Left: `19.combine` splits `dmulu.l` for `case 8..10`'s `Time()` (`reg 751`), making it live at BB 1 across 80 insns so it beats `r` (`reg 160`, 886 insns) in `global.c`, taking r12:r13 and pushing `r` to r14 against r12, and swapping the `case 0xb9` / `case 8..10` spill slots (@12/@16 vs @4/@8). Ruled out: C vtable `NvPsOwnerVt`, `Time()` `if (t < x174)` / `100LL` / `(t - x174) + x17c`, local `r` in cases 3/5-7, `int`/`unsigned` `id`/`size`, `long x0f0[3]`, `cnt` store orders, `cnt > 0 && cnt < 128`, dropping expects, single `-f` flags, other case orders, `tloc` temporary for `Time()`, `unsigned long long` product.
-  **Hard-parked.** Rounds h2, h4, h6, h7, h8, h10, neon4. `FUN_08125820` (Parse, the `mode == 0` path of Feed: TS check, Sync, pack/system/audio/video start codes,
-  `park/nv_ps_stream_parse_direct.cc`): 153 of 592 halfwords (first at +0xee, zero asms/volatiles; was 164 with pins
-  and 258 without), block layout and jump table match. Wrapping the body in `if (NV_SUCCEEDED(Sync())) { ... } else
-  { x0 += end - start; end = start; cur = start; } return 0;`, scoping `int r = SystemHeader()` inside `case 0x1bb`
-  (fixes the return pseudo to r0 and drops `mov r1,r0` in the epilogue), merging `PackHeader() || Find()`, fixing
-  the audio shift-before-multiply (`x168 = (x168 >> 14) & 0x3ffff; limit = x168 * 400;`), and ordering video
-  `x16/x20/x12` and `x168/limit` before `x144/state` match 0x8125820..0x812590d, the 0x1ba helper, the epilogue
-  and the TS check block byte-for-byte. Ruled out: all 24 switch-case permutations (ba/bd/bb/b3 gives 153), void
-  owner vtable methods, enum/long field types, single `-fno-*` flags, `unsigned long long x0`. Left: regrename
-  visits `x0 += cur - start` + `if (mode && !x0e8)` at the end of the switch instead of right after `case 0x1ba`,
-  shifting the callee-saved rename ticks (`r12`/`r13`/`r14`/`r8`) in `case 0x1bb`, `case 0x1bd` and `case 0x1b3`.
-  neon5: ruled out `if`/`else` dispatch instead of switch, inline helpers for pack/sys/audio/video, and moving
-  `x0 += cur - start` into each case (all > 153/592).
-  Swap and flip sweeps: `nv_ps_stream_pes.cc` 480 to 417.
-  Swap and flip sweeps: `nv_ps_stream_parse_buffered.cc` 515 to 513.
 - CNvH264dec (`nv_h264dec_*.cc`, vtable d_082b29cc; bases at 0, thread +4, interface +68): owner 72, decoder 76,
   event 80, free queue 88, message queue 92, params[11] 0x8c, flushing 184. `__builtin_memset` on params gives the
   alternating zero stores; queue instances want `q->buf[q->wr] = *v; q->wr++;`. `nv_h264dec_set_param.cc`
