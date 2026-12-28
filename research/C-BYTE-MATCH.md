@@ -15493,5 +15493,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   contain it.
 - GCC 3.4 finds out by itself that a function of the same file is pure and merges calls to it, but not for a weak one. Calls the
   original repeats to a small getter in the same file mean the getter was `inline` and written out of line (ndr `CSenPhalanx::GetSpeed`).
+  A single `volatile` read in the getter has the same effect (ndr `mcEnabled`).
+- Callees that come out behind their callers, in every function of a file, mean `-fno-unit-at-a-time`: function order, variables and
+  strings are then plain source order (ndr `mcdebug.c`). A call through a pointer or an alias has no edge in the call graph and moves functions.
 - Vtable order of classes whose destructor is the key function follows the definitions; with an `inline virtual` destructor
   (declared so in the class) it follows the class order reversed. Try that when functions fit and only the vtables are swapped.
