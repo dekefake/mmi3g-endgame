@@ -584,9 +584,9 @@ static void *a2dp_get_track_info(struct a2dp *g, int index, iom_trackinfo_t *inf
     return info;
 }
 
-static int a2dp_get_capabilities(struct a2dp *g, unsigned *caps)
+static int a2dp_get_buffering_status(struct a2dp *g, unsigned *status)
 {
-    *caps = 2;
+    *status = 2;
     return 0;
 }
 
@@ -619,7 +619,7 @@ static const struct graph_funcs graph = {
     a2dp_get_track_info,
     0,
     0,
-    a2dp_get_capabilities,
+    a2dp_get_buffering_status,
 };
 
 static const struct output_funcs output = {

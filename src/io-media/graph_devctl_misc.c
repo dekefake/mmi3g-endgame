@@ -59,25 +59,25 @@ struct md_set {
 void *malloc(unsigned n);
 void free(void *p);
 int utf8_decode(const unsigned char *s, unsigned n, unsigned *out) __asm__("FUN_080796c0");
-int graph_md_set(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079e60");
+int dcmd_setmetadata(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079e60");
 
-int graph_dcmd_12b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079c80");
-int graph_dcmd_13(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079cc0");
-int graph_dcmd_14(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079d00");
-int graph_dcmd_15(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079d20");
-int graph_dcmd_16(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079d60");
-int graph_dcmd_17(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079d80");
-int graph_dcmd_18(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079dc0");
-int graph_dcmd_19(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079e00");
+int dcmd_attachoutput(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079c80");
+int dcmd_getextents(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079cc0");
+int dcmd_getbufferingstatus(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079d00");
+int dcmd_capabilities(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079d20");
+int dcmd_detachoutput(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079d60");
+int dcmd_setvolume(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079d80");
+int dcmd_getvolume(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079dc0");
+int dcmd_setoutputfile(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079e00");
 
-int graph_dcmd_12b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_attachoutput(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     void *d = &msg->u;
 
     return ops->fn[0](o->h, d, &msg->ret_val);
 }
 
-int graph_dcmd_13(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getextents(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_q *q = &msg->u.q;
 
@@ -86,14 +86,14 @@ int graph_dcmd_13(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct
     return ops->fn[20](o->h, q, &q->b);
 }
 
-int graph_dcmd_14(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getbufferingstatus(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_hdr *p = &msg->u.h;
 
     return ops->fn[21](o->h, p);
 }
 
-int graph_dcmd_15(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_capabilities(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     int r = ops->fn[6](o->h, msg->u.h.a, msg->u.h.b);
 
@@ -103,17 +103,17 @@ int graph_dcmd_15(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct
     return 0;
 }
 
-int graph_dcmd_16(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_detachoutput(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     return ops->fn[1](o->h, msg->u.h.a);
 }
 
-int graph_dcmd_17(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setvolume(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     return ops->fn[2](o->h, msg->u.h.a, &msg->u.h.b);
 }
 
-int graph_dcmd_18(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getvolume(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
     unsigned *b = &msg->u.h.b;
@@ -122,7 +122,7 @@ int graph_dcmd_18(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct
     return f->fn[3](o->h, msg->u.h.a, b);
 }
 
-int graph_dcmd_19(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setoutputfile(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
     char *name = msg->u.str;
@@ -134,7 +134,7 @@ int graph_dcmd_19(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct
     return f->fn[0](o->h, name, value);
 }
 
-int graph_md_set(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setmetadata(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct md_set md;
     struct md_str st[16];

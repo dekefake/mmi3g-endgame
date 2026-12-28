@@ -77,59 +77,59 @@ struct dev_ctp {
     unsigned iov_len;
 };
 
-int dcmd_nosys(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a080");
-int dcmd_ev_set(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a0a0");
-int dcmd_ev_set2(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a0e0");
-int dcmd_pair(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a120");
-int dcmd_ptr1(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a160");
-int dcmd_sel_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a180");
-int dcmd_sel_get2(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a1c0");
-int dcmd_ptr0(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a220");
-int dcmd_ptr0b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a240");
-int dcmd_ptr0c(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a260");
-int dcmd_info_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a280");
-int dcmd_id_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a2e0");
-int dcmd_clear7(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a320");
-int dcmd_read7(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a360");
-int dcmd_ptr8(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a3c0");
-int dcmd_s_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a3e0");
-int dcmd_ptr3(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a420");
-int dcmd_ptr2(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a440");
-int dcmd_q3(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a460");
-int dcmd_q4(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a4a0");
-int dcmd_q5(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a4e0");
-int graph_dcmd_5(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a520");
+int dcmd_jumpframes(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a080");
+int dcmd_seektitle(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a0a0");
+int dcmd_seekchapter(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a0e0");
+int dcmd_getchaptertime(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a120");
+int dcmd_getdeviceinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a160");
+int dcmd_gettitleinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a180");
+int dcmd_getchapterinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a1c0");
+int dcmd_setdevice(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a220");
+int dcmd_setinputdevice(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a240");
+int dcmd_getangleinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a260");
+int dcmd_getaudioinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a280");
+int dcmd_getsubtitleinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a2e0");
+int dcmd_getdvdstatus(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a320");
+int dcmd_savestate(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a360");
+int dcmd_restorestate(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a3c0");
+int dcmd_getvideostatus(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a3e0");
+int dcmd_getvideoinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a420");
+int dcmd_setvideoproperties(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a440");
+int dcmd_setangle(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a460");
+int dcmd_setaudio(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a4a0");
+int dcmd_setsubtitle(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a4e0");
+int dcmd_ctrlmsg(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a520");
 
-int dcmd_nosys(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_jumpframes(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     return 89;
 }
 
-int dcmd_ev_set(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_seektitle(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     return ops->fn[4](o->h, msg->u.ev.id, msg->u.ev.v);
 }
 
-int dcmd_ev_set2(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_seekchapter(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     return ops->fn[5](o->h, msg->u.ev.id, msg->u.ev.id2, msg->u.ev.v);
 }
 
-int dcmd_pair(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getchaptertime(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     void *d = &msg->u;
 
     return ops->fn[6](o->h, d, msg->u.str + 32);
 }
 
-int dcmd_ptr1(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getdeviceinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     void *p = &msg->u;
 
     return ops->fn[1](o->h, p);
 }
 
-int dcmd_sel_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_gettitleinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
     struct dev_sel *p = &msg->u.sel;
@@ -140,7 +140,7 @@ int dcmd_sel_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct 
     return f->fn[2](o->h, p->id, v);
 }
 
-int dcmd_sel_get2(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getchapterinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
     struct dev_sel *p = &msg->u.sel;
@@ -152,28 +152,28 @@ int dcmd_sel_get2(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct
     return f->fn[3](o->h, p->id, msg->u.sel.id2, v);
 }
 
-int dcmd_ptr0(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setdevice(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     void *p = &msg->u;
 
     return ops->fn[0](o->h, p);
 }
 
-int dcmd_ptr0b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setinputdevice(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     void *p = &msg->u;
 
     return ops->fn[0](o->h, p);
 }
 
-int dcmd_ptr0c(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getangleinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     void *p = &msg->u;
 
     return ops->fn[0](o->h, p);
 }
 
-int dcmd_info_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getaudioinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
     struct dev_info *p = &msg->u.info;
@@ -189,7 +189,7 @@ int dcmd_info_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct
     return f->fn[1](o->h, id, p);
 }
 
-int dcmd_id_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getsubtitleinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
     void *p = &msg->u;
@@ -199,7 +199,7 @@ int dcmd_id_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct d
     return f->fn[2](o->h, id, p);
 }
 
-int dcmd_clear7(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getdvdstatus(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
     void *p = &msg->u;
@@ -208,7 +208,7 @@ int dcmd_clear7(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct d
     return f->fn[7](o->h, p);
 }
 
-int dcmd_read7(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_savestate(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     void *p = &msg->u;
     int r;
@@ -227,14 +227,14 @@ int dcmd_read7(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct de
     return -1;
 }
 
-int dcmd_ptr8(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_restorestate(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     void *p = &msg->u;
 
     return ops->fn[8](o->h, p);
 }
 
-int dcmd_s_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getvideostatus(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
     struct dev_s *p = &msg->u.s;
@@ -244,42 +244,42 @@ int dcmd_s_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct de
     return f->fn[1](o->h, p);
 }
 
-int dcmd_ptr3(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getvideoinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     void *p = &msg->u;
 
     return ops->fn[3](o->h, p);
 }
 
-int dcmd_ptr2(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setvideoproperties(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     void *p = &msg->u;
 
     return ops->fn[2](o->h, p);
 }
 
-int dcmd_q3(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setangle(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
 
     return f->fn[3](o->h, msg->u.h.a, msg->u.h.b);
 }
 
-int dcmd_q4(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setaudio(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
 
     return f->fn[4](o->h, msg->u.h.a, msg->u.h.b);
 }
 
-int dcmd_q5(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setsubtitle(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
 
     return f->fn[5](o->h, msg->u.h.a, msg->u.h.b);
 }
 
-int graph_dcmd_5(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_ctrlmsg(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
     struct dev_hdr *p = &msg->u.h;

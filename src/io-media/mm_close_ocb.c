@@ -24,16 +24,12 @@ struct mm_ocb {
     unsigned short ioflag;
 };
 
-extern const char msg_auto_unlink[] __asm__("s_082a1418");
-extern const char msg_close_destroy[] __asm__("s_082a142c");
-
 int iofunc_attr_lock(void *attr);
 int iofunc_attr_unlock(void *attr);
 int iofunc_close_ocb(void *ctp, void *ocb, void *attr);
 void io_log(const char *module, int level, const char *fmt, ...) __asm__("FUN_0807c420");
 void reader_close(struct mm_ocb *ocb) __asm__("FUN_0807b400");
 void obj_unlink(struct mm_object *o) __asm__("FUN_0807cdc0");
-
 int mm_close_ocb(void *ctp, void *reserved, struct mm_ocb *ocb) __asm__("FUN_0807d280");
 
 int mm_close_ocb(void *ctp, void *reserved, struct mm_ocb *ocb)
@@ -51,7 +47,7 @@ int mm_close_ocb(void *ctp, void *reserved, struct mm_ocb *ocb)
     r = iofunc_close_ocb(ctp, ocb, attr);
     if (unlink) {
         reg = attr->reg;
-        io_log(reg->name, 7, msg_auto_unlink, attr->name);
+        io_log(reg->name, 7, "auto-unlink of '%s'", attr->name);
         attr->nlink++;
         iofunc_attr_unlock(attr);
         iofunc_attr_lock(reg);
@@ -65,7 +61,7 @@ int mm_close_ocb(void *ctp, void *reserved, struct mm_ocb *ocb)
             reg = attr->reg;
             iofunc_attr_lock(reg);
         }
-        io_log(reg->name, 7, msg_close_destroy, attr->name);
+        io_log(reg->name, 7, "close() destroys '%s'", attr->name);
         obj_unlink(attr);
     } else
         iofunc_attr_unlock(attr);

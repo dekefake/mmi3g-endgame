@@ -1,5 +1,7 @@
-/* asmtree-cflags: -gcc=2.95 -O1 */
+/* asmtree-cflags: -gcc=2.95 -qnx -O1 */
 /* asmtree-syms: memchr=0x0804566c malloc=0x08045300 free=0x08045e64 memset=0x08045954 MsgReplyv=0x080459b4 */
+#include <stddef.h>
+
 struct dev_obj {
     char pad[0xa0];
     void *h;
@@ -85,23 +87,22 @@ struct md_part {
     unsigned short bit;
 };
 
-void *memchr(const void *s, int c, unsigned n);
-
 void *malloc(unsigned n);
 void *memset(void *d, int c, unsigned n);
 int MsgReplyv(int rcvid, int status, const struct md_iov *iov, int parts);
 void io_log(const char *module, int level, const char *fmt, ...) __asm__("FUN_0807c420");
 int utf8_encode(const unsigned **src, unsigned char *dst) __asm__("FUN_08079560");
-extern const struct md_part md_parts[3] __asm__("d_082a0610");
-extern const char msg_bad_utf8[] __asm__("s_082a061c");
-extern const char msg_bad_utf32[] __asm__("s_082a0650");
-extern const char msg_md_nomem[] __asm__("s_082a0684");
-int graph_md_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079780");
+int dcmd_gettrkinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079780");
 void free(void *p);
 int utf8_decode(const unsigned char *s, unsigned n, unsigned *out) __asm__("FUN_080796c0");
 
+static const struct md_part md_parts[3] = {
+    { offsetof(struct md_h, str), 0x58, 0 },
+    { offsetof(struct md_h, p12), 0x40, 1 },
+    { offsetof(struct md_h, p16), 0x30, 2 },
+};
 
-int graph_md_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_gettrkinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct md_get md;
     unsigned lens[16];
@@ -181,7 +182,7 @@ int graph_md_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct 
                 if (r == 0)
                     n = s - strs[i] + 1;
                 else
-                    io_log(0, 3, msg_bad_utf8, i);
+                    io_log(0, 3, "graph returned invalid UTF-8 string #%d, ignoring", i);
             } else {
                 const unsigned **w = md.wstr;
                 const unsigned *u = w[i];
@@ -194,7 +195,7 @@ int graph_md_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct 
                         total += n;
                     } else {
                         n = 0;
-                        io_log(0, 3, msg_bad_utf32, i);
+                        io_log(0, 3, "graph returned invalid Unicode string #%d, ignoring", i);
                     }
                 }
             }
@@ -208,7 +209,7 @@ int graph_md_get(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct 
         if (buf == 0) {
             if (f->fn[19])
                 f->fn[19](o->h, h, &md, md.wstr);
-            io_log(0, 2, msg_md_nomem);
+            io_log(0, 2, "no memory to convert Unicode to UTF-8");
             return 12;
         }
         out = buf;

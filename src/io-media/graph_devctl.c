@@ -40,22 +40,22 @@ struct dev_ctp {
     unsigned iov_len;
 };
 
-int graph_dcmd_0(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o) __asm__("FUN_08079040");
-int graph_dcmd_1(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_080790a0");
-int graph_dcmd_2(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079100");
-int graph_dcmd_6(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079120");
-int graph_dcmd_7(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079140");
-int graph_dcmd_8(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079160");
-int graph_dcmd_9(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079180");
-int graph_dcmd_a(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_080791a0");
-int graph_dcmd_b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_080791c0");
-int graph_dcmd_c(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_080791e0");
-int graph_dcmd_d(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079200");
-int graph_dcmd_e(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079220");
-int graph_dcmd_3(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079260");
-int graph_dcmd_3b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_080792c0");
+int dcmd_graphoptions(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o) __asm__("FUN_08079040");
+int dcmd_attachinput(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_080790a0");
+int dcmd_detachinput(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079100");
+int dcmd_play(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079120");
+int dcmd_stop(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079140");
+int dcmd_gettime(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079160");
+int dcmd_getstatus(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079180");
+int dcmd_sendcommand(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_080791a0");
+int dcmd_setspeed(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_080791c0");
+int dcmd_setnotification(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_080791e0");
+int dcmd_getnotification(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079200");
+int dcmd_seektime(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079220");
+int dcmd_setresource(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079260");
+int dcmd_setresource_ctrl(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_080792c0");
 
-int graph_dcmd_0(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o)
+int dcmd_graphoptions(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o)
 {
     struct dattr *attr = o->attr;
     unsigned *out = &msg->h.a;
@@ -71,7 +71,7 @@ int graph_dcmd_0(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct 
     return 0;
 }
 
-int graph_dcmd_1(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_attachinput(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     char *data = msg->data;
 
@@ -80,58 +80,58 @@ int graph_dcmd_1(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct 
     return ops->fn[4](o->h, data, msg->h.a, msg->h.b);
 }
 
-int graph_dcmd_2(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_detachinput(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     return ops->fn[5](o->h);
 }
 
-int graph_dcmd_6(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_play(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     return ops->fn[7](o->h);
 }
 
-int graph_dcmd_7(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_stop(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     return ops->fn[8](o->h);
 }
 
-int graph_dcmd_8(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_gettime(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_hdr *p = &msg->h;
 
     return ops->fn[9](o->h, p);
 }
 
-int graph_dcmd_9(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getstatus(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_hdr *p = &msg->h;
 
     return ops->fn[10](o->h, p);
 }
 
-int graph_dcmd_a(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_sendcommand(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     return ops->fn[12](o->h, msg->h.a);
 }
 
-int graph_dcmd_b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setspeed(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     return ops->fn[11](o->h, msg->h.a);
 }
 
-int graph_dcmd_c(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setnotification(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     return ops->fn[13](o->h, msg->h.a);
 }
 
-int graph_dcmd_d(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_getnotification(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_hdr *p = &msg->h;
 
     return ops->fn[14](o->h, p);
 }
 
-int graph_dcmd_e(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_seektime(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_qmsg {
         int hdr[4];
@@ -142,7 +142,7 @@ int graph_dcmd_e(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct 
     return ops->fn[15](o->h, q->b, q->a);
 }
 
-int graph_dcmd_3(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setresource(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     struct dev_ops *f = ops;
     register struct dev_hdr *p __asm__("r0") = &msg->h;
@@ -157,7 +157,7 @@ int graph_dcmd_3(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct 
     return f->fn[2](o->h, value, data, p->b);
 }
 
-int graph_dcmd_3b(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+int dcmd_setresource_ctrl(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
 {
     register struct dev_hdr *p __asm__("r0") = &msg->h;
     char *data = msg->data;

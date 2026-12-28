@@ -1,8 +1,5 @@
 /* asmtree-cflags: -gcc=2.95 -O1 */
 /* asmtree-syms: iofunc_open=0x08045d68 iofunc_attr_lock=0x080455c4 iofunc_attr_unlock=0x080456d8 iofunc_ocb_attach=0x0804584c strerror=0x080450b4 */
-struct mm_resolve;
-struct mm_connect_msg;
-
 struct mm_class {
     unsigned short size;
     unsigned char x2;
@@ -43,11 +40,8 @@ struct mm_resolve {
     int namelen;
 };
 
-extern const char msg_open[] __asm__("s_082a1358");
-extern const char msg_open_errno[] __asm__("s_082a1364");
-extern const char msg_open_enotsup[] __asm__("s_082a1388");
-extern const char str_success[] __asm__("s_082a13a8");
-extern const char msg_open_result[] __asm__("s_082a13b0");
+struct mm_resolve;
+struct mm_connect_msg;
 
 int iofunc_open(void *ctp, struct mm_connect_msg *msg, struct mm_object *attr, struct mm_object *dattr,
                 struct mm_client_info *info);
@@ -61,7 +55,6 @@ void obj_unlink(struct mm_object *o) __asm__("FUN_0807cdc0");
 void *ocb_calloc(void *ctp, struct mm_object *attr) __asm__("FUN_0807cd40");
 void ocb_free(void *ocb) __asm__("FUN_0807cda0");
 void reader_init(void *ocb, int ioflag) __asm__("FUN_0807b3a0");
-
 int mm_open(void *ctp, struct mm_connect_msg *msg, char *handle) __asm__("FUN_0807ce20");
 
 int mm_open(void *ctp, struct mm_connect_msg *msg, char *handle)
@@ -75,7 +68,7 @@ int mm_open(void *ctp, struct mm_connect_msg *msg, char *handle)
     r.ctp = ctp;
     r.handle = handle;
     r.msg = msg;
-    io_log(0, 7, msg_open, msg->path);
+    io_log(0, 7, "open('%s')", msg->path);
     err = mm_resolve(&r);
     if (err)
         goto out;
@@ -89,13 +82,13 @@ int mm_open(void *ctp, struct mm_connect_msg *msg, char *handle)
     } else {
         err = iofunc_open(ctp, msg, 0, dattr, &r.info);
         if (err) {
-            io_log(0, 7, msg_open_errno, msg->path, msg->subtype, err);
+            io_log(0, 7, "open('%s', subtype=%d): errno=%d", msg->path, msg->subtype, err);
             iofunc_attr_unlock(dattr);
             return err;
         }
         if (dattr->cls->create == 0) {
             iofunc_attr_unlock(dattr);
-            io_log(0, 7, msg_open_enotsup, msg->path, msg->subtype);
+            io_log(0, 7, "open('%s', subtype=%d): ENOTSUP", msg->path, msg->subtype);
             return 48;
         }
         err = dattr->cls->create(&r, msg);
@@ -128,6 +121,6 @@ int mm_open(void *ctp, struct mm_connect_msg *msg, char *handle)
     if (dattr)
         iofunc_attr_unlock(dattr);
 out:
-    io_log(0, 6, msg_open_result, msg->path, err ? strerror(err) : str_success);
+    io_log(0, 6, "open( '%s' ): %s", msg->path, err ? strerror(err) : "success");
     return err;
 }

@@ -1,10 +1,5 @@
 08045fe0 src/io-media/main.c
-08046000 src/io-media/mediafs/mediafs_tick.c
-08046300 src/io-media/mediafs/mediafs_2wire.c
-08046920 src/io-media/mediafs/mediafs_status_thread.c
-08046fc0 src/io-media/mediafs/mediafs_2wire_graph.c
-08049240 src/io-media/mediafs/mediafs_2wire_input.c
-0804a380 src/io-media/mediafs/mediafs_2wire_param.c
+08046000 src/io-media/mediafs/mediafs_2wire.c .rodata=08296560 .bss=083806f0
 0804a840 src/io-media-nvidia/mixer_dsp_gate.cc
 0804aacc src/io-media-nvidia/maudio_encoder_ctor.cc .gcc_except_table=0837a6d4
 0804b378 src/io-media-nvidia/maudio_encoder.cc
@@ -132,49 +127,32 @@
 08077bb4 src/io-media-nvidia/daudio_encoder_dtor.cc -O0 -fomit-frame-pointer -linkonce=_ZN13DAudioEncoderD1Ev=FUN_08077bb4 -lsda=FUN_08077bb4=d_0837a884
 08077c98 src/io-media-nvidia/dp_nvptr.cc
 08077d28 src/io-media-nvidia/dp_base_dtor_d1d0.cc
-08077d80 src/io-media/attr_node.c
-08078440 src/io-media/mm_object.c
+08077d80 src/io-media/attr_node.c .rodata=082a03a0
+08078440 src/io-media/mm_object.c .rodata=082a03a4 .data=082c476c
 08079040 src/io-media/graph_devctl.c
 08079320 src/io-media/graph_devctl_get.c
 08079560 src/io-media/utf8_codec.c
-08079780 src/io-media/graph_md_get.c
+08079780 src/io-media/graph_md_get.c .rodata=082a0610
 08079c80 src/io-media/graph_devctl_misc.c
 0807a080 src/io-media/mm_devctl_ops.c
-0807a580 src/io-media/mm_devctl.c
-0807ac00 src/io-media/read_blocks.c
-0807af00 src/io-media/mm_io_read.c
-0807b2e0 src/io-media/read_ocb.c
-0807ba00 src/io-media/mm_util.c
-0807bd60 src/io-media/mm_options.c
-0807c0e0 src/io-media/mm_log.c
-0807c660 src/io-media/config_parse.c
-0807c980 src/io-media/config_load.c
+0807a580 src/io-media/mm_devctl.c .rodata=082a06ac
+0807ac00 src/io-media/read_blocks.c .rodata=082a0fb0 .data=082c4778
+0807af00 src/io-media/mm_io_read.c .rodata=082a0fd8
+0807b2e0 src/io-media/read_ocb.c .rodata=082a1068
+0807ba00 src/io-media/mm_util.c .rodata=082a1100 .bss=08380800
+0807bd60 src/io-media/mm_options.c .rodata=082a1160 .data=082c4788 .bss=08380804
+0807c0e0 src/io-media/mm_log.c .rodata=082a1238 .data=082c478c .bss=08380808
+0807c660 src/io-media/config_parse.c .rodata=082a130c
+0807c980 src/io-media/config_load.c .rodata=082a1348
 0807cb00 src/io-media/obj_lookup.c
 0807cb80 src/io-media/mm_resolve.c
 0807cd40 src/io-media/mm_ocb.c
-0807ce20 src/io-media/mm_open.c
-0807d100 src/io-media/mm_unlink.c
-0807d280 src/io-media/mm_close_ocb.c
-0807d3e0 src/io-media/io_mknod.c
-0807d420 src/io-media/mm_fdinfo.c
-0807d620 src/io-media/mediafs_dev.c
-0807d840 src/io-media/mediafs_dev_cmd.c
-0807d8e0 src/io-media/mediafs_dev_read_info.c
-0807da80 src/io-media/mediafs_dev_info.c
-0807db20 src/io-media/mediafs_dev_probe.c
-0807dc80 src/io-media/mediafs_dev_free.c
-0807dce0 src/io-media/mediafs_dev_open.c
-0807de00 src/io-media/mediafs_dev_attach.c
-0807e080 src/io-media/mediafs_dev_close.c
-0807e2c0 src/io-media/mediafs_dev_notify.c
-0807e480 src/io-media/mediafs_dev_rate.c
-0807e620 src/io-media/mediafs_dev_poll.c
-0807e760 src/io-media/mediafs_dev_status.c
-0807e840 src/io-media/mediafs_dev_set_rate.c
-0807eb40 src/io-media/mediafs_dev_data.c
-0807eba0 src/io-media/mediafs_dev_set_mode.c
-0807eca0 src/io-media/mediafs_dev_stop.c
-0807ed20 src/io-media/mediafs_dev_play.c
+0807ce20 src/io-media/mm_open.c .rodata=082a1358
+0807d100 src/io-media/mm_unlink.c .rodata=082a13c4
+0807d280 src/io-media/mm_close_ocb.c .rodata=082a1418
+0807d3e0 src/io-media/io_mknod.c .rodata=082a1444
+0807d420 src/io-media/mm_fdinfo.c .rodata=082a145c
+0807d620 src/io-media/mediafs_dev.c .rodata=082a146c
 0807ee20 src/io-media/mediafs_buf.c
 0807f060 src/io-media/xml_node.c
 0807f3a0 src/io-media/xml_error.c

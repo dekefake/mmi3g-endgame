@@ -1,7 +1,5 @@
 /* asmtree-cflags: -gcc=2.95 -O1 */
 /* asmtree-syms: fgets=0x08045234 fopen=0x08045930 fclose=0x08045990 strlen=0x08045d20 memchr=0x0804566c memcpy=0x0804524c */
-struct node;
-
 struct cfg_src {
     const char *name;
     char *(*read)(struct cfg_src *src);
@@ -11,8 +9,7 @@ struct cfg_src {
     char buf[0x800];
 };
 
-extern const char str_mode_r[] __asm__("s_082a1348");
-extern const char str_builtin[] __asm__("s_082a134c");
+struct node;
 
 char *fgets(char *buf, int n, void *f);
 void *fopen(const char *path, const char *mode);
@@ -21,7 +18,6 @@ unsigned strlen(const char *s);
 void *memchr(const void *s, int c, unsigned n);
 void *memcpy(void *d, const void *s, unsigned n);
 struct node *config_parse(struct cfg_src *src, struct node *parent) __asm__("FUN_0807c660");
-
 char *read_file_line(struct cfg_src *src) __asm__("FUN_0807c980");
 struct node *config_load_file(const char *path, int flags) __asm__("FUN_0807c9c0");
 char *read_text_line(struct cfg_src *src) __asm__("FUN_0807ca40");
@@ -44,7 +40,7 @@ struct node *config_load_file(const char *path, int flags)
     src.line = 0;
     src.x10 = 0;
     src.read = read_file_line;
-    fp = fopen(path, str_mode_r);
+    fp = fopen(path, "r");
     if (fp == 0)
         r = 0;
     else {
@@ -79,7 +75,7 @@ struct node *config_load_text(const char *text, int flags)
 {
     struct cfg_src src;
 
-    src.name = str_builtin;
+    src.name = "(builtin)";
     src.line = 0;
     src.x10 = 0;
     src.read = read_text_line;
