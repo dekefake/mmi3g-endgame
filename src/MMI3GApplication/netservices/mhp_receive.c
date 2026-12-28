@@ -437,3 +437,61 @@ MhpReceive *mhpFrameReceive(void)
     } while (receive < &mhpReceives[MHP_CONNECTIONS]);
     return 0;
 }
+
+byte mhpReceivePriority(MhpReceive *receive)
+{
+    byte fblock = receive->header.fblock;
+    byte instance = receive->header.instance;
+    word function = receive->header.function;
+    byte operation = receive->header.operation;
+    byte priority = receive->priority;
+    byte highest;
+    MhpReceive *other;
+
+    if (priority == 127 && fblock == 255 && instance == 255)
+        return receive->header.operation | 0xf0;
+    other = mhpReceives;
+    highest = 0;
+    do {
+        if (other != receive && other->header.fblock == fblock && other->header.instance == instance
+            && other->header.function == function && other->header.operation == operation) {
+            if (other->priority > highest)
+                highest = other->priority;
+            if (other->priority < priority)
+                other->state = 9;
+        }
+        other++;
+    } while (other < &mhpReceives[MHP_CONNECTIONS]);
+    return highest;
+}
+
+word mhpReceivePrepare(MhpReceive *receive)
+{
+    byte state = mhpTransmitFrame.state;
+    word address;
+    word function;
+
+    if (state != 0)
+        return 0;
+
+    mhpTransmitFrame.state = 1;
+    mhpTransmitFrame.connection = (MhpTransmit *)receive;
+    address = receive->header.address;
+    function = (receive->header.function << 4) | receive->header.operation;
+    mhpTransmitFrame.target[0] = address >> 8;
+    mhpTransmitFrame.target[1] = address;
+    mhpTransmitFrame.m_1 = 0;
+    mhpTransmitFrame.control = 0x90;
+    mhpTransmitFrame.fblock = receive->header.fblock;
+    mhpTransmitFrame.instance = receive->header.instance;
+    mhpTransmitFrame.function[0] = function >> 8;
+    mhpTransmitFrame.function[1] = function;
+    if (receive->type == 2) {
+        mhpTransmitFrame.telegramType = 2;
+        mhpTransmitFrame.type = 1;
+    } else {
+        mhpTransmitFrame.telegramType = 1;
+        mhpTransmitFrame.type = 1;
+    }
+    return 0xffff;
+}

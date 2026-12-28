@@ -219,3 +219,112 @@ void netInit(void)
     mhpInit();
     lockLeave(5);
 }
+
+void netRun(void)
+{
+    int run = 1;
+    int rounds = 0;
+    int more;
+
+    lockEnter(5);
+    timerControl(5);
+    do {
+        lockEnter(8);
+        if (netService.suspended != 0 && netService.status == 0) {
+            run = 0;
+            rounds = netService.config.rounds;
+        }
+        lockLeave(8);
+        if (run) {
+            int service = 0;
+            int event;
+
+            if (netFirstRound == 0) {
+                word last = 0;
+
+                service = eventTake(6, &netService.services, &last, 1, 4);
+                netFirstRound = service != 0;
+            } else {
+                netFirstRound = 0;
+            }
+            if (netFirstRound == 0)
+                service = eventTake(6, &netService.services, &netService.lastService, 1, 2048);
+            switch ((word)service) {
+            case 1:
+                transmitService();
+                break;
+            case 2:
+                supervisorService();
+                break;
+            case 4:
+                event = 0;
+                lockEnter(7);
+                if (netService.m_24 == 0 && (netService.events & 128))
+                    netService.events &= ~128;
+                if (netService.mhpStarted == 0 && (netService.events & 768))
+                    netService.events &= ~768;
+                more = netService.events != 0;
+                lockLeave(7);
+                if (more)
+                    event = eventTake(7, &netService.events, &netService.lastEvent, 1, 8192);
+                switch ((word)event) {
+                case 512:
+                    more = 0;
+                    break;
+                case 2048:
+                    more = 0;
+                    break;
+                case 4:
+                    if (netService.config.m_16 != 0)
+                        netService.config.m_16();
+                    break;
+                case 1024:
+                    lockEnter(8);
+                    lockLeave(8);
+                    break;
+                case 1:
+                    netStartMhp();
+                    if (netService.config.started != 0)
+                        netService.config.started();
+                    break;
+                case 2:
+                    netReset();
+                    break;
+                case 256: {
+                    word changes = netService.changes;
+
+                    netService.changes = 0;
+                    if (mhpService(changes)) {
+                        lockEnter(7);
+                        netService.changes |= 0x8000;
+                        lockLeave(7);
+                        netSetEvent((word)event);
+                    }
+                    break;
+                }
+                }
+                lockEnter(7);
+                more = netService.events != 0;
+                lockLeave(7);
+                if (more)
+                    serviceRequest(4);
+                break;
+            case 32:
+                receiveService();
+                break;
+            }
+            lockEnter(6);
+            rounds++;
+            more = netService.services != 0;
+            lockLeave(6);
+            if (more) {
+                if (rounds >= netService.config.rounds && netService.config.wake != 0)
+                    netService.config.wake();
+            } else {
+                rounds = netService.config.rounds;
+            }
+        }
+    } while (rounds < netService.config.rounds);
+    timerControl(6);
+    lockLeave(5);
+}
