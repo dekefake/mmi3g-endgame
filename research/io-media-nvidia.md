@@ -1066,15 +1066,6 @@ they wait for a separate agent with a fresh approach.
   needs a `volatile` get pointer. Calls kept out of tail position as `r = f(o); break;`. `nvma_recs_init.c` copies the template through an inline `unsigned char rec_load(void *dst,
   const void *src)` with `__builtin_expect(src != 0, 0)`, bounds its loop with a local `unsigned int n = 2;` and
   skips with a plain `if ((id >> 4) > 3) continue;`.
-- Parked in `park/`: **Hard-parked.** Rounds m8, m9, m10, m11, hp6, hp20, hp29, hp33. `FUN_081519c0` (`nvma_open.cc`, 17 of 145: the m8 sweep's success
-  path as `if (nvma_dev_init(d)) { ...; return d; }` with the close/free after it, and swapped copy stores; left,
-  regrename's picks in the info copy (`x30` through r0 where ours uses r11) and the two failure calls; the best of
-  all 40320 orders of the eight copy stores is 17; m9: hard-register locals for the `close`/`free` addresses in the
-  failure arms 66, an r0/r11 local for `x30`/`x38` 88, `nothrow` per callee and the plateau sweep stay 17; m10,
-  from the regrename dump: the heads failure arm is renamed before the copy block, its `free` chain takes r0
-  (tick 0 from the first block) and `close` r3 where the original has r3/r11, which needs r0-r7 picked once before
-  it, as if the arm came after the copy block in insn order; that arm behind a `goto` after the function body
-  changes global allocation (117), the label-arm sweep gives 17-119; hp6: the heads failure arm after the copy block (a `goto nomem` inside the init arm, both failure arms after the success return, or the count test and the allocation in one `||`) keeps one more callee-saved register (117-119), and without `-fno-strict-aliasing` the int/long field sweep stays at 97; hp20: one- and two-statement moves of the copy block stay 17-23; hp29: `close` returning `int` as in `nvma_destroy.cc` 58, the heads allocation and copy block as a `static inline` helper (not inlined at -O2; `always_inline` 104-107), and strict aliasing with a virtual base on `nvma_dev` or `nvma_rec` 17 (strict alone 97); hp33: `rno.py` reproduces every pick; seven chains differ by tick only, starting with the heads failure arm (the original's `close` address in r11 and `free` in r3, ours r3/r0), and no block order of `rno.py --orders 2` fixes any of them).
 
 ## NVMA fifo, RGB surfaces and display layers (0x814b960 on)
 

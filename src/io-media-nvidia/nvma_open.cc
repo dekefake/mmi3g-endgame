@@ -48,7 +48,7 @@ struct nvma_dev {
 
 struct nvma_ops {
     int (*open)(nvma_dev *d);
-    void (*close)(nvma_dev *d);
+    int (*close)(nvma_dev *d);
 };
 extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
 extern int nvma_error __asm__("d_0838215c");
@@ -68,7 +68,11 @@ nvma_dev *nvma_open(void)
         free(d);
         return 0;
     }
-    if (!(!nvma_dev_init(d))) {
+    if (!nvma_dev_init(d)) {
+        nvma_ops_obj.close(d);
+        free(d);
+        return 0;
+    }
     if (d->count) {
         nvma_head *h = (nvma_head *)calloc(d->count, sizeof(nvma_head));
         if (!h) {
@@ -84,17 +88,11 @@ nvma_dev *nvma_open(void)
     d->x4 = d->x34;
     d->x8 = d->x40;
     d->xc = d->x3c;
-    d->x14 = d->x44;
     d->x10 = d->x38;
+    d->x14 = d->x44;
     d->x18 = d->x48;
     d->b1d = d->b50;
     for (int i = 0; i < d->count; i++)
         d->heads[i] = d->recs[i].head;
     return d;
-
-} 
-        nvma_ops_obj.close(d);
-        free(d);
-        return 0;
-    
 }

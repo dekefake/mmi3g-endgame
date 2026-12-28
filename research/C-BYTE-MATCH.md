@@ -16439,3 +16439,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   target's chain out of the usual pick (`virtual int base(...)`, `virtual int eos()` for `void`, 52 to 13 in the same
   function). A swap that starts at an `if`/`else` pair can be the arms in the other order: read the arm visited first
   off the clock.
+- **A call target renamed into `r8`-`r11` where ours takes `r3` or `r7`**: the chain ends in the call's own write of
+  `r0`, so the callee returns a value (a dropped one included), and a chain spanning the clobbers can only take a
+  call-saved register the prologue already saves. Set the return type first, then compare which arm got which
+  register: arms that match crosswise are in the other order in the source (io-media-nvidia `nvma_open.cc`: `int
+  close(...)` alone went 17 to 58, and the plain `if (!init(d)) { close; free; return 0; }` before the rest to 0). A
+  type that makes the count worse can still be right.

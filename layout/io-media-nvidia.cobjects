@@ -1347,6 +1347,7 @@
 08150b80 src/io-media-nvidia/nvma_edid_parse.cc
 081514a0 src/io-media-nvidia/nvma_mode_fit.cc
 081518e0 src/io-media-nvidia/nvma_fifo_wait.cc
+081519c0 src/io-media-nvidia/nvma_open.cc
 08151b40 src/io-media-nvidia/nvma_object.cc
 08151ee0 src/io-media-nvidia/nvma_destroy.cc
 08151f80 src/io-media-nvidia/nvma_object_list.cc
