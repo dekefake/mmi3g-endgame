@@ -131,6 +131,7 @@ struct media_event_producer {
 int MmfGetMraElementType(void *mra, unsigned n, int *type);
 int MmfGetMraBufferElement(void *mra, unsigned n, unsigned *paddr, void **data, unsigned *size);
 int MmfGetMraPropertyElement(void *mra, unsigned n, int *type, int *value, short *high);
+const void *MmfGetStreamerInterface(const AOICtrl_t *ctrl, const char *name, int version, int nth);
 int MmfReleaseMra(void *mra, void *pool);
 
 struct media_channel *singleIterateInputChannels(struct media_filter *f, int *cookie);

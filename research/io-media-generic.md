@@ -43,7 +43,7 @@ counterpart, and no published source is known.
 | `080433e0`-`08048f00` | `cam_trackplayer`, `cdda_trackplayer` | 91 | 16518 |
 | `08050d20` | `trackcopier` | 1 | 256 |
 | `080584c0`-`0805b1a0` | `trackplayer` | 38 | 8618 |
-| `080666e0`-`0806b400` | `audio_writer`, `wavfile_writer`, `rawfile_writer` | 79 | 13974 |
+| `080666e0`-`08068da0` | `audio_writer` | 41 | 9000 |
 | `08070580`-`08071dc0` | `cdda_parser` | 13 | 3828 |
 
 ## Bluetooth module
