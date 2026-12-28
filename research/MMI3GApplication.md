@@ -3139,20 +3139,7 @@ Differences are the number of instructions of the best draft that differ. The fl
   right `x + 2 * width`, the fourth corner is written ahead of the third). Left: ours loses `this` to the address of the product function, the firmware keeps `this` in
   `r12`, `&m_rotation` in `r13` and `&m_pixelScale` in `r9`. Draft `out/keep/092ae0c8.cc`.
 
-- `0929194c`, `09291c98` (`CGMapNameStreetSign`: `placeSign`, `placeOnElement`): the instructions agree (362 and 450), the reload registers
-  rotate from the parameter stores on: the firmware never reloads through `r5`/`r6` in `placeOnElement`. Its sibling `placeFirst` matches in
-  `CGMapNameStreetSign_place.cc`. Shapes that are right: inline `isOnScreen` with `-right < 0 && -bottom < 0`, an inline collision check with the
-  anchor and size as references, `isPlaced` declared before the tile. Ruled out: `const` on every parameter.
-  `0929194c`: 54 lines (35 without registers) with `isPlaced` declared behind the tile, although the firmware clears it ahead of the call. Left: x in `r5` and
-  the result in `r7`, the firmware saves `index` behind the load of the stack parameters. All parameter types, `const` parameters, struct forms of position
-  minus anchor and about 5,700 mixes ruled out. Draft `out/best/0929194c.cc`. `09291c98`: 136 lines (65 without registers), `const` parameters ruled out.
-
 ## POI texts and intersection zoom (0x8f28000-0x8f2ffff, `lwt/`, `nav/CGraIZ*`)
-
-- `08f2f5e4` (`CGraIZServer::measureArms`): same instructions and size, but `xx`, `yy` and the first eigenvalue sum use `r10`, `r11`,
-  `r9` in the firmware and `r9`, `r10`, `r12` in ours. The variables are reused through the function (the coordinate offsets are
-  `xx`/`yy`, the axis is the last loop's difference). Ruled out: separate variables, declaration orders.
-  73 lines (14 without registers) with `xy = 0` behind `points(...)`; `p` lacks about ten references for its register. Draft `out/best/08f2f5e4.cc`.
 
 ## Tile geometry (0x9250000-0x9253fff, `isdb/`, `hydra/`)
 
@@ -3205,12 +3192,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## MOST modules (0x9392000-0x93a4800, `nav/mmi_most_*`)
 
-- `09396264` (`mostSearchPosition`): reduced to 142 lines (`out/sp_q1_if_rc.c`, `out/sp7_cnt_a.c` + `out/mmi_most_hdr/mmiMostOrder.h`, where `m_9300[16]` is `STmcPosition m_searchPosition; int m_searchDistance;`): `if (*step == 0) { distance = 0; heading = 0; } else { ... }` with `heading` before `distance` matches `distance` in `r5`, `heading` in `r6`, and the 236-byte frame, and `int count = list->m_amount;` before the `i` loop stops hoisting `15`. Remaining: `r9`/`r13` (`&owner->m_context`/`step` vs `0x6a1bc`), `add #38,r0`, `mov #0,r8` ahead of `initJob`, and `r13`/`r4`/`r8` in the station loop. Also ruled out: `short count`, `limit`, `ctx` local, `job.m_84`/`m_88` swap, `in = &stations`, `-fno-gcse`, `-fno-loop-optimize`.
-  Down to 26 lines (18 without registers): `const SMostStations *from = &stations;`, `int count = list->m_amount + 1;`, `int error = 0;` ahead of `initJob`,
-  the cases in the order 0, default, 1 to 3. A local for `m_434656` in front of the test puts `&owner->m_context` in `r9` and `step` in `r13`, but then the
-  limit is loaded ahead of `m_9354`; an inline helper for the test loads them in the right order and turns the registers round again. Also left: the place of
-  `return 1`. About 7,500 forms ruled out. Draft `out/best/09396264.c`.
-
 ## Navigation, sensors and the literature search (0x9350000-0x938ffff, `mapviewer/`, `nav/`, `lwt/`)
 
 The drafts named `out/parked/` are not in the repository; the notes say what they had.
@@ -3218,10 +3199,6 @@ The drafts named `out/parked/` are not in the repository; the notes say what the
 - `CGTmcData::checkDirectoryQueue` (`0934ff88`), 38 of 240: the firmware loads the list's offset 324 in the loop twice,
   ours keeps the list's address; `count()`, a named list and the loop flags do not change it.
 
-- `09354c80` (`getHeight`) uses the `findPoint` of `mapviewer/CGInterleavedSoarTerrain_setHeight.cc`, with line 274.
-- `CGCityModelRendererBase::getBuildings` (`09365ce8`, virtual slot 14 of the city model renderer): 77 lines, size equal (1356). Overlap tests, hit and the three float traces match; the firmware reloads the area parameter from the stack for its width in the first trace, ours copies it from r3, and every later reload register is one step off. Ruled out: all argument orders and by-value or by-reference helpers for the first trace, the area's members instead of its getters, a separate buffers reference. Coordinates reach the trace as (west value, east reference, north value, south reference).
-  The class needs `getBuildings` in place of `v14` and a `SGMapNameHits` with the hit list first. Also ruled out: operand
-  order of the sums, a pointer or second reference to the area, a copy of the area, `hits.m_hits` through a reference.
 - `0823bee0` (scout way search, recursive; uses `scoutWaySearch.cc`'s types): 7 instructions; the `return 0` for a way that is
   already on the path stays inside the loop (`bf.s; add #1; add #-1`), ours moves it behind the loop, and the entry test of the
   next loop has no slot stolen. Nearest: `return none()` with a helper of `for (;;) return 0;`. Ruled out: inline helper with a
@@ -3262,15 +3239,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 
 ## Large navigation functions (0x9250000-0x93ab000, second pass)
 
-- `092fe028` `CG3DRenderer::finishRender` (draft `092fe028.cc` with its header patch): same size (4512), 6 lines differ, all
-  FP register numbers in the call of `findHeight` (`FUN_092a6cf4`): firmware keeps x, the view scale and y in fr1, fr2
-  and fr3, the draft in fr4, fr1 and fr2. Local allocation takes the view scale first (shorter life); firmware takes x
-  first. Ruled out: parameter order, casts, locals, inline wrappers with float/int/double/reference parameters, nested
-  `if`s instead of `int isInside`. The patch holds facts for the headers: `m_layers` + `m_4200` are one
-  `CGGlobeFrustum`, `m_tunnels` is a `CG3DBrunnelMgr`, `draw3DCarsor` takes the flag before the two floats.
-  An inline wrapper with the parameters x, y, scale, direction gives all FP registers; then the scale is loaded ahead of the direction (10 lines in the listing), the
-  firmware loads the direction first. The wrapper with the direction ahead of the scale turns that round and loses the registers. Ruled out besides: all 24 orders,
-  900 type mixes, every position of the object and the height among the parameters, a loop note at each statement.
 - `0939f4f0` `mostAddNextDestination` (draft `0939f4f0.cc` with its header patch, which moves the class into `CMostTrail.h`):
   calls and blocks agree, 4152 against 4052 bytes and about 500 lines. In the firmware cse stops at the test
   `point.m_speed == UNKNOWN_SPEED` in `addWayPoint`: the addresses of the scale and of `trip->m_target` are computed again after it.
