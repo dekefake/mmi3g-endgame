@@ -16413,3 +16413,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   copy and test share a block. One caller variable for the argument (`inner`) of two far apart cases adds up its references.
 - **A zero in `r0` for a store at the top of the function, where ours takes `r2`**: a result code set to 0 ahead of it lends its register (`int error = 0; unsigned pending = 0;`), and its other
   assignments and the final `return error` give it `r0`. The early exits are folded and show nothing.
+- **`-frename-registers` skips the longest unused register for one chain**: a chain of two or more insns never gets the register reload gave it, because it
+  counts as live inside itself. So the register that was skipped is the one before renaming, and shows how far reload's round robin had come. One step more than
+  ours ahead of a call was a constant argument in a variable (`int xlim = 4;` in the loop body, hoisted and without a register) instead of a literal
+  (`nv_h264_dblk_bs.cc`, 104 to 0).
+- A draft that got close by a sweep can hold wrong forms that make up for each other: write twin code (left and top edge) the same way first, even if the count rises.
