@@ -536,3 +536,91 @@ void CLimDetailGet::addPosition(const SLimPosition *position)
         m_builder.add(text, 124, 0, 1);
     }
 }
+
+static inline SLimLwtData *lwtData(unsigned address)
+{
+    return (SLimLwtData *)address;
+}
+
+int CLimDetailGet::handleRequest(const SLimMostRequest *request, SLimJob *job)
+{
+    int result = 0;
+    unsigned dataAddress = (unsigned)job->m_data;
+    CISLitColumns *columns = lwtData(dataAddress)->getColumns();
+    if (job->m_filter.has(124)) {
+        sendNavId(request, job);
+        releaseRequest();
+        return 0;
+    }
+    job->m_request->m_type = 45;
+    job->m_values[0] = 0;
+    lwtData(dataAddress)->m_flags = 0;
+    if (job->m_filter.has(280)) {
+        lwtData(dataAddress)->m_kind = 20;
+        job->m_values[0] = 3;
+        if (!job->m_filter.getText(280, lwtData(dataAddress)->m_options.m_text, 256))
+            lwtData(dataAddress)->m_options.m_text[0] = 0;
+    } else if ((unsigned)lwtData(dataAddress)->m_state <= 1 || (lwtData(dataAddress)->m_state == 34 && (lwtData(dataAddress)->m_options.m_text[0] || job->m_filter.has(518)))) {
+        int state = 0;
+        switch ((int)columns->m_type) {
+        case 0:
+        case 1:
+            if (columns->m_columns[columns->m_type].m_text[0] || job->m_filter.has(518))
+                state = 1;
+            break;
+        case 34:
+            state = 2;
+            break;
+        }
+        if (state == 2) {
+            if (lwtData(dataAddress)->m_options.m_text[0])
+                lwtData(dataAddress)->m_kind = 21;
+            else
+                lwtData(dataAddress)->m_kind = 19;
+        } else if (state == 1) {
+            lwtData(dataAddress)->m_kind = columns->m_type == 1 ? 19 : 18;
+            lwtData(dataAddress)->m_options.m_text[0] = 0;
+        } else {
+            return -1;
+        }
+        job->m_values[0] = 1;
+        if (job->m_filter.has(518)) {
+            lwtData(dataAddress)->m_nameFlags |= 1;
+            if (job->m_filter.has(519))
+                lwtData(dataAddress)->m_nameFlags |= 2;
+        }
+    } else if (job->m_filter.has(518)) {
+        lwtData(dataAddress)->m_nameFlags |= 1;
+        if (job->m_filter.has(519))
+            lwtData(dataAddress)->m_nameFlags |= 2;
+        lwtData(dataAddress)->m_kind = 32;
+        job->m_values[0] = 5;
+    } else if (job->m_filter.hasEmpty(5)) {
+        lwtData(dataAddress)->m_kind = 25;
+        job->m_values[0] = 2;
+    } else if (job->m_isTyped) {
+        lwtData(dataAddress)->m_kind = 31;
+        job->m_values[0] = 4;
+    } else if (job->m_filter.has(4096)) {
+        lwtData(dataAddress)->m_kind = 6;
+    } else if (job->m_filter.has(283)) {
+        lwtData(dataAddress)->m_kind = 6;
+        job->m_filter.getText(283, lwtData(dataAddress)->m_options.m_text, 256);
+        lwtData(dataAddress)->m_flags |= 0x420;
+    } else {
+        lwtData(dataAddress)->m_kind = 5;
+    }
+    if ((columns->m_type == 21 || columns->m_type == 23) != 0) {
+        columns->moveSeparator(columns->m_type);
+        lwtData(dataAddress)->m_kind = 6;
+    }
+    unsigned flags = lwtData(dataAddress)->m_flags;
+    lwtData(dataAddress)->m_flags = job->m_filter.getState() == 1 ? flags | 0x20 : flags;
+    if (job->m_hasName)
+        sortNames(job, 1, 0);
+    if (!sendRequest(job)) {
+        navTrace(&limTrace, 0, s_requestError);
+        result = -1;
+    }
+    return result;
+}
