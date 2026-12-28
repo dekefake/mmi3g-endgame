@@ -4346,6 +4346,7 @@ split src/MMI3GApplication/xaclib/xacSameVector.cc
 split src/MMI3GApplication/xaclib/xacNextLayerVector.c
 split src/MMI3GApplication/xaclib/xacNextName.c
 split src/MMI3GApplication/xaclib/xacNextScanBlock.cc
+split src/MMI3GApplication/xaclib/xacBuildVectorTree.cc
 split src/MMI3GApplication/xaclib/xacVectorTree.c
 split src/MMI3GApplication/xaclib/xacTmcPoints.c
 split src/MMI3GApplication/xaclib/xacFirstVector.c
@@ -10648,6 +10649,7 @@ split src/MMI3GApplication/mapviewer/CGCollector_layers.cc
 split src/MMI3GApplication/mapviewer/CGCollector_updates.cc
 split src/MMI3GApplication/mapviewer/CGCollector_tiles.cc
 split src/MMI3GApplication/mapviewer/NG3D.cc
+split src/MMI3GApplication/mapviewer/dumpGraphicState.cc
 split src/MMI3GApplication/mapviewer/CGLetterImageCache.cc
 split src/MMI3GApplication/mapviewer/CGLetterImageCreator_pixels.cc
 split src/MMI3GApplication/mapviewer/CGPRFont.cc
@@ -10783,6 +10785,7 @@ split src/MMI3GApplication/nav/CGNavDevDetailGetCommandList_dtor.cc
 split src/MMI3GApplication/nav/CGNavDevRTv2SM_children.cc
 split src/MMI3GApplication/mapviewer/CGXvpBitReader.cc
 split src/MMI3GApplication/mapviewer/CGXvpParser.cc
+split src/MMI3GApplication/mapviewer/CGXvpParser_parsePaths.cc
 split src/MMI3GApplication/mapviewer/CGXvpPicture.cc
 split src/MMI3GApplication/mapviewer/CGXvpVertexList.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray.cc
@@ -11064,6 +11067,7 @@ split src/MMI3GApplication/mapviewer/CGMapPrimitiveSize.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleTMCMarker.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleCity_labels.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleCity_addText.cc
+split src/MMI3GApplication/mapviewer/CGMapStyleCity_drawLabels.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_step.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection_destruct.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection_ctor.cc

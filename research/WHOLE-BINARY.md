@@ -5846,7 +5846,7 @@ and its choices say what the source was.
   bind the mangled D1 with `.set` instead (`txt_parser_shares.cc`).
 - An index computed as `j - 2` and then `+ y` (where `y + j - 2` folds to `(j + y) - 2` and becomes a giv) is an inline
   helper that takes the offset as a parameter (`pel(s, stride, w, h, x, y, i - 2, j - 2)`): fold cannot reassociate
-  across it, and the sum stays out of strength reduction (`park/nv_qpel_hv_center.cc`).
+  across it, and the sum stays out of strength reduction (`nv_qpel_hv_center.cc`).
 - An early `return` after a failed call in an SjLj function duplicates the cleanups and adds call-site numbers;
   `if (__builtin_expect(NV_SUCCEEDED(hr), 0)) { ... }` keeps one cleanup path with the success arm out of line, and
   the inline `NV_SUCCEEDED` gives `not; cmp/pz` where `hr >= 0` gives `cmp/pz`. A smart-pointer destructor whose

@@ -16413,3 +16413,39 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   copy and test share a block. One caller variable for the argument (`inner`) of two far apart cases adds up its references.
 - **A zero in `r0` for a store at the top of the function, where ours takes `r2`**: a result code set to 0 ahead of it lends its register (`int error = 0; unsigned pending = 0;`), and its other
   assignments and the final `return error` give it `r0`. The early exits are folded and show nothing.
+- **A saved register copied to another right after a load inside one arm** (`mov r10,r8`): a call address was hoisted into a block whose two successors both
+  call it, one of them dead only after jump bypass. The source tests the same helper twice: `if (!isBad(e)) { if (isBad(e)) trace(); else { ... } isRead = 1; }
+  if (!isRead) trace();` (`dumpGraphicState`).
+- **A zero shared by a sum and a loop counter that the firmware sets twice**: pass the sum by reference to an inline helper (`addTo(total, size)`). (`dumpGraphicState`)
+- **The same register for two values in different parts of a function** is often one source variable used for both. Merge the locals before trying pins
+  (`CGMapNameArea::addPoints` 134 to 30, `CGMapNameStreetSign` 112 to 5).
+- **Element addresses**: `array[i]`, `(const T *)(i * sizeof(T) + (int)array)` and `int base = (int)array;` ahead of the index give three different operand orders
+  and lifetimes of the base.
+- **The order of the parameters is only partly visible in the registers**: floats and integers are numbered separately, and an integer behind a 64-bit parameter
+  that went to the stack still takes `r7`. The order decides the loads and stores at the entry (`CGMapNameStreetSign::placeSign`).
+- **Copies between two structs with the same fields**: of one type the scheduler keeps loads and stores apart by field, of two types it does not.
+- **An address computed again inside a test for an empty size**: the test is an inline helper with two returns (`if (!w || !h) return 1; return 0;`), its label
+  ends the cse path (`CGGRRectangleInstance::drawShadow`).
+- An empty asm without outputs is volatile and makes cse forget everything; with a memory output (`"+m"(info.vaddr) : "r"(start)`) it only adds the uses.
+- **A branch goes to a near `bra` in ours and straight to its target in the firmware** (or a delay slot is filled from the wrong side near the 256 byte limit): GCC counts an `asm` as one
+  instruction more per `;`. `"swap.b %0, %0;"` is counted twice, `"swap.b %0, %0"` once, and two of them in the range decide whether the branch counts as far (`xacBuildVectorTree.cc`, 4 to 0).
+- **A stack parameter of type `short` loaded with `mov.w`** through a shared address register: the file is C++. The C front end promotes it (`mov.l` and `exts.w`). There a condition of
+  `||`/`&&` leaves an `extu.b` behind the `or`/`and`; without it the test is of type `int` (`if ((a > 11 || b > 11) != 0)`).
+- **An inline helper's `return -1` that is built and tested instead of jumped through** (`mov #-1,r1; bra; tst r1,r1`): the helper returns `short`.
+- **An index multiplied anew at every store beside a counter with `exts.w`**: index with the sum `entry + found`, where only `found = (short)(found + 1)` counts.
+- **`bf.s; mov.w ...; bra <end>; mov #0,r0` for an early exit** is `if (x) { ... } return 0;` around the rest. `if (!x) return 0;` sets `r0` ahead of the branch and shifts the reload
+  registers of everything behind it, so repair the first difference of a rotation before the later ones.
+- **`& 0x7ffe` missing or left over after a doubling**: `x *= 2` lets GCC drop the mask, `x += x` keeps it.
+- **`-frename-registers` skips the longest unused register for one chain**: a chain of two or more insns never gets the register reload gave it, because it
+  counts as live inside itself. So the register that was skipped is the one before renaming, and shows how far reload's round robin had come. One step more than
+  ours ahead of a call was a constant argument in a variable (`int xlim = 4;` in the loop body, hoisted and without a register) instead of a literal
+  (`nv_h264_dblk_bs.cc`, 104 to 0).
+- A draft that got close by a sweep can hold wrong forms that make up for each other: write twin code (left and top edge) the same way first, even if the count rises.
+- **A parameter leaves its argument register at entry (`mov r6,r3`) and a stack parameter takes it**: look at the largest block, not at the parameters. Global
+  allocation hands out a register that another value prefers only when no free one has been used before, and a block-local value in `r8` or `r10` counts as used.
+  In the original that block managed without them: its helper was a macro, not an inline function (`NV_TAP6` in `nv_qpel_hv_center.cc`, 329 to 0 after six rounds on
+  the parameters). Try the macro form of every arithmetic helper.
+- **A struct read from the stack at `@(40..52,rN)` with `rN` a rounded frame address, written through a pointer**: only an unnamed temporary is read that way, the
+  address of a named variable always goes into a register first. The element was built by an aggregate initialiser, `NvAvItem it = { exts[i].guid, exts[i].size };`
+  (memberwise into a temporary, then copied with its 18 bytes). A `memcpy` call for 16 bytes there is the copy of a byte-aligned struct, not a call in the source
+  (`nv_asf_src_ext_stream.cc`, 144 to 0 after 3,000 forms with constructors).

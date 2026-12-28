@@ -880,6 +880,7 @@
 080feac0 src/io-media-nvidia/nv_src_g_b.cc
 080fed00 src/io-media-nvidia/nv_asf_src_stream_props.cc
 080ff660 src/io-media-nvidia/nv_asf_src_bitrate.cc
+080ffbc0 src/io-media-nvidia/nv_asf_src_ext_stream.cc
 08100240 src/io-media-nvidia/nv_asf_src_metadata.cc
 08100920 src/io-media-nvidia/nv_asf_src_stream_groups.cc
 08100f60 src/io-media-nvidia/nv_asf_src_data.cc
@@ -2022,6 +2023,7 @@
 081e8fe0 src/io-media-nvidia/nv_h264_dblk_flush.cc .gcc_except_table=0837de7c
 081e97c0 src/io-media-nvidia/nv_h264_dblk_queue_ctor.cc
 081e9a80 src/io-media-nvidia/nv_h264_dblk_queue.cc
+081e9ca0 src/io-media-nvidia/nv_h264_dblk_bs.cc
 081eaae0 src/io-media-nvidia/nv_h264_dblk_mv_left.cc
 081eae40 src/io-media-nvidia/nv_h264_dblk_mv_top.cc
 081ecee0 src/io-media-nvidia/nv_h264_dblk_filter_mb.cc
@@ -2675,6 +2677,7 @@
 0828a4a0 src/io-media-nvidia/nv_qpel_hv_down.cc
 0828a740 src/io-media-nvidia/nv_qpel_avg_v2.cc
 0828a7a0 src/io-media-nvidia/nv_qpel_hv_diag.cc
+0828aa60 src/io-media-nvidia/nv_qpel_hv_center.cc
 0828ad60 src/io-media-nvidia/nv_qpel_hv.cc
 0828b060 src/io-media-nvidia/nv_weighted_pred16.cc
 0828b260 src/io-media-nvidia/nv_hmsf_bcd.cc

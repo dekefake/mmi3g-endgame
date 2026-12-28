@@ -10,6 +10,7 @@ char *strncpy(char *target, const char *source, unsigned size);
 unsigned strlen(const char *text);
 void *memcpy(void *target, const void *source, unsigned size);
 }
+int encodeUtf8(int character, char *text) __asm__("FUN_08cd039e");
 int getUtf8Length(const char *text) __asm__("FUN_08e7e2a4");
 
 extern const char typeNotSupported[] __asm__("s_09921a00");
@@ -44,6 +45,36 @@ int CLwtSDSDataCollectorSpellchars::getData(int type, char *buffer, int size)
         length = strlen(buffer);
     }
     return length;
+}
+
+int CLwtSDSDataCollectorSpellchars::moveToFirst()
+{
+    unsigned short characters[CharacterAmount];
+    char buffer[TextSize];
+
+    memset(m_characters, 0, sizeof m_characters);
+    memset(m_statistics, 0, sizeof m_statistics);
+    if (m_isFirst) {
+        int count = 0;
+        char *text = m_characters;
+        m_columns->m_columns[m_columns->m_type].m_text[0] = 0;
+        getLwtLitAccess()->search(m_columns, 1);
+        count = getLwtLitAccess()->getNextCharacters(m_columns, 0, characters, CharacterAmount, 1);
+        const char *const end = m_characters + TextSize;
+        for (int i = 0; i < count && text < end - 7; i++)
+            text += encodeUtf8(characters[i], text);
+        *text = 0;
+    } else {
+        m_job.getSpellChars(m_columns, m_characters, sizeof m_characters, m_statistics, sizeof m_statistics);
+        if (!m_job.isUtf8()) {
+            strncpy(buffer, m_characters, sizeof buffer);
+            ::convertToUtf8(buffer, m_characters, sizeof m_characters);
+        }
+    }
+    m_position = m_characters;
+    if (m_hasStatistics)
+        m_statisticsPosition = m_statistics;
+    return moveToNext();
 }
 
 int CLwtSDSDataCollectorSpellchars::moveToNext()

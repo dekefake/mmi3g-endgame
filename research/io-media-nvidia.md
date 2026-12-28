@@ -565,30 +565,7 @@ they wait for a separate agent with a fresh approach.
   0x578. No `-fno-strict-aliasing`; `ctl->done` returns `void`; `.set __lshrdi3, FUN_08294fc0`. In `NvAvConf` the audio codec is an enum (its own alias set lets the wave-format loads pass its store), the stream object's stream id and encrypted flag are bitfields, and the byte-array holder reads its pointer through an inline conversion (`nv_asf_src_stream_props.cc`). `nv_asf_src_build_index.cc` picks the stream id with `if (vid) id = vid; else if
   (aid) id = aid; else return 0;`: a ternary or `if (!id) id = aid;` puts `id` in the argument register. Put
   (`nv_asf_src_put.cc`) stores its first release's zero as `m_pT = (T *)(p == 0)` (`movt`) under
-  `-fno-thread-jumps`, with an r0 hard-register dummy set after that release and used after `nv_queue_get`. Parked in
-  `src/io-media-nvidia/park/`:
-  **Hard-parked.** Rounds h2, h4, h12, hp12. `FUN_080ffbc0` (extended stream properties, `nv_asf_src_ext_stream.cc`): 475 of 832 halfwords differ from +0xb8,
-  ours 16 bytes short with frame 0xb3c (original 0xb40). The original keeps a second pseudo for `sp+0xa7c` in an extra
-  spill slot (0xb30), allocates the copied item before the `memcpy` temporary and hoists more loop-invariant
-  addresses into slots 0xb14-0xb2c. `memcpy` stays a call only through an `NvAvItem(const NvGuid &, ...)` constructor
-  (or `-fno-builtin`). Item declared outside the loop, `int` counter and `insert(end(), it)` change nothing.
-  h12: 184 instructions differ by an alignment-robust count (`out/wip/unpark-iom-h12/ld.py`); an unused
-  `char[4]`/`char[8]` local (the ts parser ctor's frame-word fix) at four places is 517-557, `int[1]` no change.
-  A search over 2500 forms of the item constructor, the copies and the counters stays at 144 (the matched twin `nv_asf_ext_stream.cc` as the model).
-  hp12 (ld.py 184/135 to 161/106): three `"+r"` launders of `size` in the `NvAvItem(const NvGuid &, unsigned short)`
-  constructor and an expected-true `r < 0`. A sweep that swapped `id` and `size` in `NvAsfPayloadExt` scored 10 lines
-  better and is wrong (`nv_asf_ext_stream.cc` fills `guid` first).
-  neon5: stripped all 3 empty asms, gave `NvGuid` `aligned(4)` and `NvAsfPayloadExt` 2-byte alignment (size 28,
-  so `memcpy` stays a call while `size` loads with `mov.w`), used `tmp` + `p = (NvAvItem *)memcpy(...)` +
-  memberwise copy `it.id = tmp.id; it.size = tmp.size;`: 471/816 -> 144/832 (exact size 832, exact frame `0xb40`,
-  first diff at `+0x1dc`, zero asm/volatile). Ruled out: `NvAvItem(const NvAsfPayloadExt &)` (183/832, frame `0xb44`),
-  `MakeExt(o, i)` (173-175/832), `operator=` (173/832), `*(NvGuid1 *)&tmp.id = o->exts[i].id` (174/832), direct
-  `tmp.id = o->exts[i].id` (651/848, byte-copied), `const unsigned char *src` local (179/832), `int`/`unsigned short`
-  loop counter (175/205). Left: `09.cse` keeps `reg(r14+0xa64)` alive across `memcpy` and `12.loop` hoists it,
-  whereas the original remats `r15+0xa64` at `memcpy` and hoists `r15+0xa74` (`&tmp.size`) and `r15+0xa3c` (`&tmp-40`,
-  `sh.c:legitimize_address` splitting `MEM(fp-24)` into `(fp-64)+40`). Also ruled out: plain `memcpy` without `p =`
-  (`it` first or `tmp` first, 174-175/832), `make_item` returning by value (181-183/832), 4-`unsigned` `NvGuid`
-  (478/816, frame `0xb3c`), `it` outside loop (174/832), unaligned `NvGuid` (173/832).
+  `-fno-thread-jumps`, with an r0 hard-register dummy set after that release and used after `nv_queue_get`.
 - CBuffers pool (`cbuffers*.cc`, RTTI at 0x82b0cb4): 56-byte element; field +40 needs its own pointer type so strict
   aliasing lets its load pass the stack store; ctor stores vtable, owner, refs, then the rest in member order; C1
   ctors via `__attribute__((alias))` to the second label.
@@ -1967,7 +1944,7 @@ they wait for a separate agent with a fresh approach.
   form (0x8289080, and the 16-byte twin at 0x828b160 in `nv_weighted_pred16.cc`) tests `logwd < 0` with the
   average arm first.
 - `nv_qpel_avg.cc`, `nv_qpel_avg_h2.cc` and `nv_qpel_avg_v2.cc` are the `ops` members that call the 6-tap
-  filters at 0x828aa60/0x828ad60 (still in asm) with two `int` out-parameters and average the result with one of
+  filters at 0x828aa60/0x828ad60 with two `int` out-parameters and average the result with one of
   them clamped. The callee's result is kept `unsigned` (logical `shlr`); the rounded value goes in a variable
   before the inline clamp, or the popped argument block comes first (`add #20,r15` ahead of the load). The 8x8 intra prediction
   before them is `nv_pred8.cc` (free functions taking the context first, edge array `e[25]`: left reversed at 0..7,
@@ -1979,21 +1956,6 @@ they wait for a separate agent with a fresh approach.
   after the column clamp) and sum `20 * (p + d) + (a - 5 * b) - 5 * e + f`; averaging puts the pel first
   (`(p + clamp(t) + 1) >> 1`); the two-filter averages (`nv_qpel_tap.cc` `qpel_avg_hv`,
   `nv_qpel_hv_right.cc`, `_down`, `_diag`) clamp each sum into its own variable and share the common pel.
-- Parked **Hard-parked.** Rounds h2, h4, high20, hp12, hp28, hp34. `park/nv_qpel_hv_center.cc` (`FUN_0828aa60`, the 6x6 centre filter returning the two middle row sums;
-  0x828ad60 is its twin with the taps transposed; the same draft transposed differs throughout from the same
-  register symptom): the edge loop reads each pel through an inline `nv_edge(s, stride, w, h, x, y, i - 2,
-  j - 2)` that clamps `x + dx` first and adds `y` to the passed `j - 2` (so `y + j - 2` is not folded or
-  strength-reduced); that saves five registers like the original and gives its edge loop. Left: the original moves
-  `h` to r3 at entry and keeps `y` in r6 (ours: `h` stays in r6, `y` in r8), and the tap sums are scheduled
-  differently from there on. Ruled out: `const` parameters, the edge loop's index spelling and
-  a column pointer, `__builtin_expect`, the row sums written out or through an `unsigned` helper, the
-  fast-path test's order and spelling, `w - 1`/`h - 1` hoisted, `nv_edge` parameter orders.
-  Swap and flip sweeps: `nv_qpel_hv_center.cc` 342 to 337.
-  hp12: the generic sweep found nothing (308 ld.py lines).
-  hp28: non-`const` `y`, `y -= 2` before the fast path's offset and dropping the `s` launder are all 366 (from 329); `const` masks and virtual bases on its structs change nothing. The twin 0x828ad60 (0.97) has no draft.
-  hp34: every subset of the three asm lines is 329-338. The first difference is global allocation: the original
-  copies `h` to r3 at entry so the `y` stack parameter's pseudo takes r6 (and the constant 1 r4), where ours leaves
-  `h` in r6 and puts `y` in r9, so `y` outranks `h` in the original's allocation order.
 - `nv_mc_luma.cc` (`FUN_08289180`, luma MC: full-pel 4/8 blocks tail-call `nv_mc_copy.cc`, the rest call the
   `ops[16]` pointer-to-member table at +0xb4 per pel) reads `iy` before `fx` and declares `int i, j;` first.
 - Parked **Hard-parked.** Rounds h2, h4, h8. `park/nv_mc_chroma.cc` (`FUN_08288860`, chroma MC of both planes into 8-byte rows, the `luma` arguments
@@ -2326,17 +2288,9 @@ they wait for a separate agent with a fresh approach.
   sp76, bytes per row sp80/84, planes sp88-96, pair row sp100, MBAFF strength pointers sp104/108, row sp112,
   strength pointers sp116/120, row ends sp124/128); ours is 128 and keeps more in registers.
   hp27: strict aliasing is 664 (from 667); a virtual base on `df_dblk`, strict or not, changes nothing.
-- Parked `park/nv_h264_dblk_bs.cc` (0x81e9ca0, boundary strengths and alpha/beta/tc0 of one macroblock): 104 halfwords differ (from 1288),
-  no asm, only caller-saved registers and the head of the left `e` loop; exact outside 0x19c-0x224, 0xa60-0xb3a, 0xb66-0xb92 and 0xcf0-0xd98. One
-  `f` and one `j` serve every loop, the tail included. Left are the renamer and reload order of the two left loops, the rest follows from them
-  (RTL order is 0xce0, 0xb60, 0x16e, 0xa60, 0x940). In the left `e` loop the two coefficient tests as separate arms give an exact body
-  and a wrong head (19), as one `||` nearly the right head (6) and `q`/`sh` swapped between r3 and r7. Sharing `sh` between the two left loops only
-  gives `mbt` r2 as in the original (loop 1 at 9 instead of 25), but shifts later names (131). `bool x = !field` is a dead read that
-  stands for something: without it 131 more differ. Tried without gain: `GE_BLK` as an inline function, helpers for the bit tests, two names each for
-  `q` and `sh`, statement order inside the arms, `on` forms.
 - Parked `park/nv_h264_dblk_bs_mbaff.cc` (0x81eb1a0, its MBAFF twin, 7488 bytes): first draft, 7512 bytes, 3483 halfwords differ, about 670 of
   3744 register-blind. The luma edges are 48 bytes (`e[5]`), the chroma ones 52 (`f[3]`, `tc[3][4]`). The original clears `l[0]` before
-  `l[1]`, reads `aoff` before `boff` and has a frame 4 bytes larger. Next: the shared `f`, `j`, `q`, `sh` as above.
+  `l[1]`, reads `aoff` before `boff` and has a frame 4 bytes larger. Next: the forms of the matched `nv_h264_dblk_bs.cc`.
 - Parked `park/nv_h264_dblk_filter_mbaff.cc` (0x81ed680, the MBAFF twin of `nv_h264_dblk_filter_mb.cc`): six
   sections like 0x81ecee0, each with a mixed-edge part first (left edge: `e[(k & mask) == 0]` per row with
   alpha/beta from two 4-entry `int` arrays at sp0/sp16, swapped for chroma; top edge: `n` over both fields with
