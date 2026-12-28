@@ -2320,15 +2320,17 @@ they wait for a separate agent with a fresh approach.
   alpha/beta from two 4-entry `int` arrays at sp0/sp16, swapped for chroma; top edge: `n` over both fields with
   doubled stride). The edge structs are 48 bytes (luma, `e[5]` plus `a1`/`b1`) and 52 bytes (chroma, `f[3][4]` and
   20-byte planes); the flag word is an `unsigned short` bitfield (mask bits 2-3, top 0x10, field 0x20, on bits 6-7).
-  Stock flags, 5216 of 5216 bytes, 1960 of 1988 instructions, 2143 halfwords differ. Earlier counts came from a draft
-  whose last `else` arm wrote alpha, beta and `e` through `volatile` casts, which kept all three in memory and
-  misled every sweep; what they ruled out (`-fno-gcse`, types, per-section locals) has to be tried again.
+  Stock flags, 5216 of 5216 bytes, 2169 halfwords differ; the loops have the original's instructions. The row flag
+  is a local of each loop body (`int fl = ...` gives the six spilled `and #1`) and the flag-row pointer a local of
+  each `on` arm.
   Left is global allocation only: the original gives r8 k, r9 off, r10/r11 the hoisted tc pointer and `stride * 2`,
-  r11 i, r12 beta, r13 alpha, r14 the callee, and has d, y, u, v, n, j, stride, half in slots sp32-sp60 (frame 232). Ours
-  ranks d (830239) and j (692600) above `stride * 2` (361904), so both get registers and the frame is 272. The
-  hoisted pair must outrank beta (1493839). With `-fno-gcse` d is spilled but the hoisted `tc` pointers go.
-  No change from `stride << 1`, `stride + stride`, `*const` parameters, `int` stride, `unsigned char fl`. A generic search reached
-  1981 only with dead stores of `alpha`, `beta` and `off`.
+  r11 i, r12 beta, r13 alpha, r14 the callee or the flag row, and has d, y, u, v, n, j, stride, half in slots
+  sp32-sp60 (frame 232). Ours ranks the left edge's tc pointer above off, and d and j above `stride * 2`, so d and j
+  get r13 and r14 and the frame is 272. The ranks are block frequencies: with `__builtin_expect` on the `mask`, `top`
+  and `on` tests (diagnosis only, it moves blocks) off, mask, beta and alpha land in r9, r10, r12 and r13. No
+  natural form found that shifts the frequencies and keeps the layout: `!= 0`, `> 0`, inverted arms, `<=`, `w & 0xc0`
+  (2075, but not the original's shift), `!=` loop tests, `stride * 2` in a local at any level, `l + 1` pointers
+  (frame 232, 100 bytes short), per-section locals.
 
 ## Net file and directory packets (0x8276560 on)
 
