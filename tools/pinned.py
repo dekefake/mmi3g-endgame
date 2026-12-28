@@ -141,8 +141,10 @@ def main():
     if missing:
         sys.exit("undefined, add '#: sym <name> <addr>': " + " ".join(missing))
 
+    script, linked = (os.path.join(os.path.dirname(args.out), "pinned" + end) for end in (".ld", ".elf"))
+
     def link(base):
-        with open("pinned.ld", "w") as f:
+        with open(script, "w") as f:
             f.write("".join("%s = 0x%08x;\n" % a for a in assigns))
             f.write("SECTIONS {\n")
             for i, (path, name, at, _) in enumerate(fixed):
@@ -153,9 +155,9 @@ def main():
                     if (4 if name.startswith((".text", ".gnu.linkonce.t")) else 0) == want:
                         f.write("    %s(%s)\n" % (path, name))
             f.write("  }\n  /DISCARD/ : { *(*) }\n}\n")
-        subprocess.check_call([args.ld, "-EL", "-m", "shlelf_nto", "-e", "0", "-T", "pinned.ld", "-o", "pinned.elf"]
+        subprocess.check_call([args.ld, "-EL", "-m", "shlelf_nto", "-e", "0", "-T", script, "-o", linked]
                               + [o[0] for o in objs])
-        return elf_sections("pinned.elf")
+        return elf_sections(linked)
 
     _, secs = link(0x07000000)
     size = secs[".patch"][1] if ".patch" in secs else 0
