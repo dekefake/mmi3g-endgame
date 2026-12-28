@@ -75,7 +75,7 @@ typedef struct {
     short correlation[34][34];
     int matrix[931];
     AcelpSearchLattice lattice[4];
-    int spare[3];
+    const short *lsfTable[3];
     int first;
     int level;
     int *window;

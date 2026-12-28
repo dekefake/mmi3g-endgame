@@ -2044,8 +2044,11 @@
 08114d70 src/SSSProcess/codec/Lpc_ToLsp.c
 08114f90 src/SSSProcess/codec/Lsp_ToPolynomialFine.c
 0811511c src/SSSProcess/codec/Lsp_ToLpc12.c
+081160b0 src/SSSProcess/codec/Lattice_Holds.c
 08116464 src/SSSProcess/codec/Lsf_Spread.c
+08116964 src/SSSProcess/codec/Pitch_SearchOpen.c
 08116f58 src/SSSProcess/codec/Gain_Quantise.c .rodata=0817d858
+08112754 src/SSSProcess/codec/Acelp_CreateEncoder.c
 081129a0 src/SSSProcess/codec/Acelp_ResetEncoder.c
 081176c4 src/SSSProcess/codec/Filter_Synthesis.c
 081177b8 src/SSSProcess/codec/Filter.c
