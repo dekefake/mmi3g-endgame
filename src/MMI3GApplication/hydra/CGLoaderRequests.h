@@ -11,7 +11,11 @@
 
 class COrionLoader {
 public:
-    virtual void load();
+    virtual int startLoadJob(CHeapSingleFileJob *job);
+    virtual void acknowledgeLoadedJob();
+    virtual int isJobAcknowledged();
+    virtual int isAvailable();
+    virtual void freeLoader();
 };
 
 class CGLoader : public CHeapObject, public COrionLoader {
