@@ -88,7 +88,7 @@ int prvDecodeSubFramePureLosslessMode(struct DecodeState *state, int *bits)
                     channel->nonZero = 0;
                 }
             }
-            if (decoder->extraState == 1) {
+            if (decoder->mclmsEnabled == 1) {
                 int size = decoder->channel[decoder->tileChannel[0]].size;
                 int *input = (int *)decoder->channelInput;
                 int *coded = (int *)decoder->channelOutput;

@@ -22,5 +22,5 @@ void prvChsInveSTransform(int *mid, int *side, int *midOut, int *difference, uns
 
 void prvResetColombKinLLMB(struct Decoder *decoder, struct Channel *channel)
 {
-    channel->golombState = 0;
+    channel->golombAverage = 0;
 }
