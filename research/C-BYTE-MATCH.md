@@ -15842,3 +15842,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   a zero only combine sees to the early one (`(const char *)object + ((bits >> 2) + 24)`); the later use computes it afresh.
 - **`a == 0 && b == 0` tested one after the other** (`tst r1,r1; bf; tst r3,r3; bf`): fold joins the two into `a | b`. Write the
   second test as `b == a`; cse turns it into the test against zero.
+- **A local's address formed again at every use with `mov #4,rN; add r14,rN`, ours keeps it in a register**: take the address once at the top of the function (`SNavOrder *order = (SNavOrder *)&buffer;`,
+  raw storage, placement `new`, explicit destructor). The pointer lives so long that it gets no register and reload forms it at each use; no asm needed (`CSNCNavRoute_NewTrip::writeRoute_NewTrip`, 57 to 0).

@@ -6825,6 +6825,7 @@ split src/MMI3GApplication/nav/CSNCNavRouteImpl.cc
 split src/MMI3GApplication/nav/CSNCNavRouteImpl_readRing.cc
 split src/MMI3GApplication/nav/CSNCNavRouteImpl_requests.cc
 split src/MMI3GApplication/nav/CSNCNavRoute_NewTrip.cc
+split src/MMI3GApplication/nav/CSNCNavRoute_NewTrip_write.cc
 split src/MMI3GApplication/nav/CLISelectionCriterionList.cc
 split src/MMI3GApplication/nav/CNavOrderListInsert.cc
 split src/MMI3GApplication/nav/CNavRouteGuidanceDTIInfo.cc

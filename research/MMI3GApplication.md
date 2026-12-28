@@ -3436,12 +3436,6 @@ Parked functions, with the best attempt and what was ruled out:
   Retested, now with the same slots and all code equal but two allocations: the settings are not `const` (reloaded per use), the done
   flag is set in the success and in the failure arm, the start flag is tested through `isSet(const int &)`, and `-fno-gcse` keeps the
   accessor address in r8. Then `isIdle` is loaded twice (r9 in the original) and `&to` takes r9 from the done flag.
-- `CSNCNavRoute_NewTrip::writeRoute_NewTrip` (081ea9d0), one spot: the address of the order (r14 + 4) is built again for each of its three
-  uses (reload's form for a pseudo without a register), ours keeps it in r9, which swaps `this` and the data buffer. All blocks agree with
-  one `int result` that is 0, the location's `statFlag()`, 0 again and 1 once the data is stored, and a last `if (result > 0) { order }
-  else { sendError }`; `{ SRouteOptionsRequest unused; }` ahead of `count`, `detail`, `request`, `int code = 32`; the length written through
-  `int *data = &payload->m_length`, read behind it with `data + 1`. Also open: `size = 156 + length` gives `add r2,r0` for `add r0,r2`.
-  Ruled out: order as reference, copy, array, placement new or member; flags; loops around it.
 
 ## Navigation core, 0x8200000-0x8220000
 
