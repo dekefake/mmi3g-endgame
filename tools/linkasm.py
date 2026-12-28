@@ -125,6 +125,7 @@ def main():
     ap.add_argument("outdir")
     ap.add_argument("--objects", help="directory of the real objects")
     ap.add_argument("--placement", help="'object section address' lines: where the real objects' sections are")
+    ap.add_argument("--symbols", help="'address name' lines: what the real objects define, instead of the two above")
     ap.add_argument("--need-file", help="FUN_/d_/s_xxxxxxxx names the real objects reference, one per line")
     ap.add_argument("--align-units", action="store_true",
                     help="give `align` alignments to the unit sections that start on such a boundary")
@@ -146,6 +147,8 @@ def main():
             placed.setdefault(obj, {})[sec] = int(addr, 16)
         for obj, secmap in placed.items():
             known.update(object_symbols(os.path.join(args.objects, obj), secmap))
+    if args.symbols:
+        known = {int(addr, 16): name for addr, name in map(str.split, open(args.symbols))}
 
     # units: the gaps between real objects, per output section, in link order
     nunits = len(objects) + 1
@@ -186,6 +189,7 @@ def main():
         if unit_of(v) is None:
             sys.exit("%s is not in a unit" % n)
         need.setdefault(v, []).append(n)
+    needed = sorted(need)
 
     # pass 1: symbolic words and the labels they need
     refs = {}
@@ -308,7 +312,7 @@ def main():
             root = "__unit%d_%s" % (u, name[1:])
             out.write("\t.global %s\n%s%s:\n" % (root, "\t.hidden %s\n" % root if None in weak else "", root))
             here = (set(v for v in labels[u] if a <= v < b) | set(v for v in exports if a <= v < b and unit_of(v) == u)
-                    | set(v for v in need if a <= v < b))
+                    | set(needed[bisect.bisect_left(needed, a):bisect.bisect_left(needed, b)]))
             for v in sorted(here & globl):
                 out.write("\t.global A_%08x\n" % v)
                 if None in weak:

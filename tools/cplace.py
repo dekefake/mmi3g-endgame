@@ -36,6 +36,46 @@ def layout(o, text, given):
     return secs, placed
 
 
+def references(path, o, secs, placed):
+    syms = list(symbols(o, secs))
+    names = {}
+    missing = set()
+    for s in secs:
+        if s[2] != 4 or secs[s[8]][0] not in placed or not secs[s[8]][3] & 2:
+            continue
+        for i in range(s[6] // 12):
+            off, info, addend = struct.unpack_from("<IIi", o, s[5] + 12 * i)
+            _, sname, value, size, sinfo, shndx = syms[info >> 8]
+            if info & 0xff != 1 and not (shndx == 0 and ADDR_NAME.match(sname)):
+                continue
+            if shndx == 0:
+                names[sname] = None
+            elif shndx < len(secs) and secs[shndx][0] not in placed:
+                missing.add(secs[shndx][0])
+    unplaced = {s[0] for s in secs if s[2] in (1, 8) and s[3] & 2 and s[6] and s[0] not in placed} | missing
+    if unplaced:
+        sys.exit("%s: give an address for %s (section=address after the source in the cobjects list)"
+                 % (path, " ".join(sorted(unplaced))))
+    return list(names)
+
+
+def address(name, table):
+    m = ADDR_NAME.match(name)
+    return table.get(name, int(m.group(1), 16) if m else None)
+
+
+def span(places, outsecs):
+    spans = {}
+    for sec, addr, size in places:
+        lo = re.match(r"\.gnu\.linkonce\.([trdb])\.", sec)
+        out = {"t": ".text", "r": ".rodata", "d": ".data", "b": ".bss"}[lo.group(1)] if lo else "." + sec.split(".")[1]
+        if not lo and sec.startswith(".data.rel.ro") and ".data.rel.ro" in outsecs:
+            out = ".data.rel.ro"
+        a, b = spans.get(out, (addr, addr + size))
+        spans[out] = (min(a, addr), max(b, addr + size))
+    return spans
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("link", help="link description with import and export lines")
@@ -65,40 +105,14 @@ def main():
             if info >> 4 in (1, 2) and 0 < shndx < len(secs) and secs[shndx][0] in placed:
                 table.setdefault(name, placed[secs[shndx][0]] + value)
     for name, path, o, secs, placed in objs:
-        syms = list(symbols(o, secs))
         extern = {}
-        missing = set()
-        for s in secs:
-            if s[2] != 4 or secs[s[8]][0] not in placed or not secs[s[8]][3] & 2:
+        for sname in references(path, o, secs, placed):
+            if sname in real and sname not in table:
                 continue
-            for i in range(s[6] // 12):
-                off, info, addend = struct.unpack_from("<IIi", o, s[5] + 12 * i)
-                _, sname, value, size, sinfo, shndx = syms[info >> 8]
-                if info & 0xff != 1 and not (shndx == 0 and ADDR_NAME.match(sname)):
-                    continue
-                if shndx == 0 and sname in real and sname not in table:
-                    continue
-                if shndx == 0:
-                    m = ADDR_NAME.match(sname)
-                    addr = table.get(sname, int(m.group(1), 16) if m else None)
-                    if addr is None:
-                        sys.exit("%s: no address for %s" % (path, sname))
-                    extern[sname] = addr
-                elif shndx < len(secs) and secs[shndx][0] not in placed:
-                    missing.add(secs[shndx][0])
-        unplaced = {s[0] for s in secs if s[2] in (1, 8) and s[3] & 2 and s[6] and s[0] not in placed} | missing
-        if unplaced:
-            sys.exit("%s: give an address for %s (section=address after the source in the cobjects list)"
-                     % (path, " ".join(sorted(unplaced))))
-        spans = {}
-        for sec, addr in placed.items():
-            size = next(s[6] for s in secs if s[0] == sec)
-            lo = re.match(r"\.gnu\.linkonce\.([trdb])\.", sec)
-            out = {"t": ".text", "r": ".rodata", "d": ".data", "b": ".bss"}[lo.group(1)] if lo else "." + sec.split(".")[1]
-            if not lo and sec.startswith(".data.rel.ro") and ".data.rel.ro" in outsecs:
-                out = ".data.rel.ro"
-            a, b = spans.get(out, (addr, addr + size))
-            spans[out] = (min(a, addr), max(b, addr + size))
+            extern[sname] = address(sname, table)
+            if extern[sname] is None:
+                sys.exit("%s: no address for %s" % (path, sname))
+        spans = span([(sec, addr, next(s[6] for s in secs if s[0] == sec)) for sec, addr in placed.items()], outsecs)
         with open(os.path.join(args.outdir, name + ".place"), "w") as f:
             base = os.path.basename(path)
             for sec, addr in sorted(placed.items(), key=lambda x: x[1]):
