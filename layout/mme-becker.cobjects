@@ -475,3 +475,16 @@
 08086820 src/wmadec/asf/load_license_store.c
 08086ec0 src/wmadec/asf/get_marker.c
 080878c0 src/wmadec/asf/read_field.c
+08090f60 src/wmadec/bitstream_init.c
+080911c0 src/wmadec/bitstream.c
+08091ae0 src/wmadec/format.c
+080920e0 src/wmadec/memory.c
+080921a0 src/wmadec/buffer_filter.c
+080924e0 src/wmadec/scale_delay.c
+080927c0 src/wmadec/downmix_free.c
+08092f40 src/wmadec/downmix.c
+08093440 src/wmadec/frame_size.c
+08093600 src/wmadec/drc_levels.c
+08093a80 src/wmadec/drc_options.c
+08093e80 src/wmadec/drc_scale.c
+08094200 src/wmadec/drc_unquant.c
