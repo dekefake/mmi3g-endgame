@@ -38,7 +38,7 @@ extern const char msg_ifo_region[] __asm__("s_0829d8ec");
 extern const char msg_ifo_close[] __asm__("s_0829d924");
 extern const char msg_ifo_no_region[] __asm__("s_0829d950");
 extern const char msg_ifo_missing[] __asm__("s_0829d970");
-extern const char *ifo_files[] __asm__("d_082c471c");
+extern const char *ifo_files[] __asm__("ifo_files");
 
 extern "C" {
 long time(long *t);

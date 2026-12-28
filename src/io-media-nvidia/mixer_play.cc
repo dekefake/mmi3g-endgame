@@ -54,7 +54,7 @@ extern const char fmt_s[] __asm__("mixer_dsp_gate_fmt_s");
 extern const char src_file[] __asm__("mixer_dsp_gate_src_file");
 extern const char s_nvidia_mutex[] __asm__("maudio_encoder_nvidia_mutex");
 extern const char str_mixer_prefix[] __asm__("mixer_io_mixer_prefix");
-extern struct mixer_channel input_channels[] __asm__("d_082c42d0");
+extern struct mixer_channel input_channels[] __asm__("input_channels");
 extern char nvidia_mutex[] __asm__("nvidia_mutex");
 
 extern "C" {

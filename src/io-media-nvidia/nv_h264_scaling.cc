@@ -40,7 +40,6 @@ struct hf_zz {
 extern "C" void *memcpy(void *, const void *, unsigned) throw();
 extern const hf_zz hf_zz4[16];
 extern const hf_zz hf_zz8[64];
-__asm__(".set hf_zz4, _ZTS8CSeiVuiI + 12\n\t.set hf_zz8, _ZTS8CSeiVuiI + 140");
 
 void hf_scl::sps_lists(hf_scl_src *s)
 {

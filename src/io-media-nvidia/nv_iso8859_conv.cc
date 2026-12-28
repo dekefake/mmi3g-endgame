@@ -33,8 +33,8 @@ static inline gv_trace *gv_trace_get(void)
     return &gv_trace_obj;
 }
 
-extern const unsigned short gv_iso_tab[] __asm__("d_082bcbac");
-extern const unsigned gv_mask[] __asm__("d_082bec08");
+extern const unsigned short gv_iso_tab[] __asm__("iso8859_to_ucs2");
+extern const unsigned gv_mask[] __asm__("bit_masks");
 
 struct gv_item;
 struct gv_entry;

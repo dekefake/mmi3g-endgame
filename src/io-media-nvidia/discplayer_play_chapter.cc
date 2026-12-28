@@ -110,7 +110,7 @@ struct iom_graph {
 };
 
 extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
-extern const char empty[] __asm__("s_0829c428");
+extern const char empty[] __asm__("no_cmd");
 
 extern "C" {
 namespace std {

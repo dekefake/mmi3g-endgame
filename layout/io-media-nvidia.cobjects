@@ -2970,7 +2970,6 @@ v_082c302c src/io-media-nvidia/vmgi_mat_class.cc .gnu.linkonce.r=082c302c
 v_082c306c src/io-media-nvidia/sappti_class.cc .gnu.linkonce.r=082c306c
 v_082c30ac src/io-media-nvidia/atsi_mat_class.cc .gnu.linkonce.r=082c30ac
 v_082c30ec src/io-media-nvidia/amgi_mat_class.cc .gnu.linkonce.r=082c30ec
-v_08297028 src/io-media-nvidia/mixer_graph_strings.cc .rodata=08297028
 v_08297ee4 src/io-media-nvidia/mixer_runtime_strings.cc .rodata=08297ee4
 v_08298198 src/io-media-nvidia/nvaudio_set_file_strings.cc .rodata=08298198
 v_0829fd9c src/io-media-nvidia/dp_runtime_strings.cc .rodata=0829fd9c
@@ -3035,3 +3034,15 @@ v_08379884 src/io-media-nvidia/nv_h264_deblock_tables.cc .data=08379884
 v_0837a5c4 src/io-media-nvidia/nv_h264_scaling_lists.cc .data=0837a5c4
 v_08379274 src/io-media-nvidia/nv_h264_cabac_states.cc .data=08379274
 v_082bad2c src/io-media-nvidia/nv_h264_cabac_lps.cc .rodata=082bad2c
+v_08296098 src/io-media-nvidia/modules.c .rodata=08296098
+v_082a6f64 src/io-media-nvidia/nv_err_names.cc .rodata=082a6f64
+v_082c45b0 src/io-media-nvidia/discplayer_cmd_names.cc .data=082c45b0 .rodata=0829be8c
+v_082c471c src/io-media-nvidia/discplayer_ifo_files.cc .data=082c471c .rodata=0829d718
+v_082c4378 src/io-media-nvidia/bt_codec_names.cc .data=082c4378 .rodata=08298194
+v_082c435c src/io-media-nvidia/mixer_resource_names.cc .data=082c435c
+v_082bcbac src/io-media-nvidia/nv_iso8859_tables.cc .rodata=082bcbac
+v_082bec08 src/io-media-nvidia/nv_bit_masks.cc .rodata=082bec08
+v_082bfb04 src/io-media-nvidia/nv_h264_zigzag.cc .rodata=082bfb04
+v_082bf5f8 src/io-media-nvidia/nv_h264_mb_types.cc .rodata=082bf5f8
+v_082c41f4 src/io-media-nvidia/mixer_channels.cc .data=082c41f4
+v_08296f98 src/io-media-nvidia/mixer_channel_names.cc .rodata=08296f98

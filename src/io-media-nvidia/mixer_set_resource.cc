@@ -83,9 +83,9 @@ extern const char mixer_set_resource_tracelevel[] = "NVTRACELEVEL";
 extern const char mixer_set_resource_set_resource[] = "mixer_set_resource";
 extern const char mixer_set_resource_delay2[] = "%.8s  (( %d )) DELAY: setting delay of %d for channel %d\n";
 extern const char mixer_set_resource_verbose[] = "verbose";
-extern struct mixer_channel mixer_channels[] __asm__("d_082c41f4");
-extern struct mixer_channel input_channels[] __asm__("d_082c42d0");
-extern const char *mixer_resources[] __asm__("d_082c435c");
+extern struct mixer_channel mixer_channels[] __asm__("mixer_channels");
+extern struct mixer_channel input_channels[] __asm__("input_channels");
+extern const char *mixer_resources[] __asm__("mixer_resources");
 extern char nvidia_mutex[] __asm__("nvidia_mutex");
 
 extern "C" {

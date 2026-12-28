@@ -15,7 +15,7 @@ struct dbg {
 
 #define alloca(n) ((((n) + 3) & ~3) < __stackavail() ? __builtin_alloca(n) : 0)
 
-extern const char *bt_codecs[] __asm__("d_082c4378");
+extern const char *bt_codecs[] __asm__("bt_codecs");
 
 struct nv_conf {
     nv_conf();

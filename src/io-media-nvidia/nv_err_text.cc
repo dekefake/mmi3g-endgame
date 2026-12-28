@@ -4,7 +4,7 @@ struct nv_err_name {
     const char *text;
 };
 
-extern const nv_err_name nv_err_names[82] __asm__("d_082a826c");
+extern const nv_err_name nv_err_names[82] __asm__("nv_err_names");
 
 const char *nv_err_id(unsigned err) __asm__("FUN_080bbb80");
 const char *nv_err_id(unsigned err)

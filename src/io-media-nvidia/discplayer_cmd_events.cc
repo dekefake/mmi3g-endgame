@@ -49,7 +49,7 @@ extern const char discplayer_cmd_events_error_emitted[] = "%.8s  (( %d )) emitte
 extern const char discplayer_cmd_events_error_blocked[] = "Error blocked";
 extern const char discplayer_cmd_events_fmt_where_err[] = "%.8s  (( %d )) %s:%d:%s: %s: %s\n";
 extern const char discplayer_cmd_events_on_cmd_end_out[] = "OnCmdEnd OUT";
-extern const char *cmd_names[] __asm__("d_082c45b0");
+extern const char *cmd_names[] __asm__("cmd_names");
 
 extern "C" {
 long time(long *t);

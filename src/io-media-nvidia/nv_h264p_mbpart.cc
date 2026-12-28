@@ -38,11 +38,11 @@ struct fy_parser {
     fy_ctx ctx;
 };
 
-extern const fy_mbtype fy_p_types[] __asm__("d_082bf730");
-extern const fy_mbtype fy_b_types[] __asm__("d_082bf76c");
-extern const fy_part fy_part_b_direct __asm__("d_082bf61c");
-extern const fy_part fy_part_16x16 __asm__("d_082bf5f8");
-extern const fy_part fy_part_8x8 __asm__("d_082bf718");
+extern const fy_mbtype fy_p_types[] __asm__("mb_types_p");
+extern const fy_mbtype fy_b_types[] __asm__("mb_types_b");
+extern const fy_part fy_part_b_direct __asm__("mb_part_skip_8x8");
+extern const fy_part fy_part_16x16 __asm__("mb_part_16x16");
+extern const fy_part fy_part_8x8 __asm__("sub_mb_part_4x4");
 
 void fy_mb_parts(fy_parser *p) __asm__("FUN_081d11e0");
 

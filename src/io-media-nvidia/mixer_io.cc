@@ -68,7 +68,7 @@ extern const char mixer_io_output_remove_end[] = "/nv_output_remove";
 extern const char mixer_io_output_add[] = "nv_output_add";
 extern const char mixer_io_mixer_prefix[] = "mixer:";
 extern const char msg_dsp_mutex[] __asm__("mixer_dsp_gate_dsp_mutex");
-extern struct mixer_channel mixer_channels[] __asm__("d_082c41f4");
+extern struct mixer_channel mixer_channels[] __asm__("mixer_channels");
 extern char nvidia_mutex[] __asm__("nvidia_mutex");
 extern char dsp_mutex[] __asm__("dsp_mutex");
 extern char dsp_cond[] __asm__("dsp_cond");

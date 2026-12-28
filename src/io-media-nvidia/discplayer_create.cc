@@ -86,7 +86,7 @@ extern const char discplayer_create_init_failed[] = "discplayer_init FAILED: OUT
 extern const char discplayer_create_dvdnavigator_init[] = "dvdnavigator_init";
 extern const char discplayer_create_dvdtrackplayer_init[] = "dvdtrackplayer_init";
 extern const char discplayer_create_cl_mutex[] = "&cl->mutex";
-extern const char str_empty[] __asm__("s_0829c428");
+extern const char str_empty[] __asm__("no_cmd");
 extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
 
 extern "C" {
