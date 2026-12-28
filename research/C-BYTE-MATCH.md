@@ -15831,3 +15831,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   Hidden before the first call the asm keeps the call's delay slot empty or fills the branch before it.
 - **`add #64,r9` on the pointer just passed, with the struct's other members addressed from the frame again**: hide the passed pointer (`at = &first; asm +r`), form the member address from it after the
   call, and give the later addresses their own constant with a zero only combine sees (`announceNextStreet`, 47 to 0).
+- **`mov r14,r4; add #4,r4` for a local's address where ours has `mov #4,r4; add r14,r4`**: ours is a pointer variable that got no register and is formed again by reload; the original computes the
+  address there. For a destructor call hold the object in raw storage, build it with a placement `new` and destroy it through an address made from another local at offset 0 and a constant around a
+  zero only combine sees, `(char *)&trace + (((unused >> 2) + 1) << 2)`. An `__asm__("" : : "X"(stream));` keeps the variable alive that long, so it still gets no register, and needs no code
+  (`CHBFunctionMethod::sendSessionProcessing`, 2 to 0).
