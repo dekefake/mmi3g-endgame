@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -lsda=_ZN6gb_HalC2Ei=d_0837e46c,_ZN6gb_HalC1Ei=d_0837e478 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -lsda=_ZN6gb_HalC2Ei=0837e46c,_ZN6gb_HalC1Ei=0837e478 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 __asm__(".set _ZTV4gb_A, _ZTVN12INvDvdNavHal9ICallbackE");
 __asm__(".set _ZTV4gb_C, _ZTV5CBase");

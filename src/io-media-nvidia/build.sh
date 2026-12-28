@@ -93,7 +93,12 @@ compile() {
                -S -o "c/$name.s" "$path" ;;
     esac
     case " $flags " in *" -linkonce="*) python3 -I "$root/tools/drop_linkonce.py" "c/$name.s" "$linkonce" ;; esac
-    [ -z "$lsda" ] || python3 -I "$root/tools/bind_lsda.py" "c/$name.s" "$lsda"
+    if [ -n "$lsda" ]; then
+        for f in $(python3 -I "$root/tools/bind_lsda.py" "c/$name.s" "$lsda" c); do
+            "${as[@]}" --isa=sh4 --no-pad-sections -o "c/v_$f.o" "c/v_$f.s"
+            echo "v_$f c/v_$f.o $f .gcc_except_table=$f" > "c/v_$f.lsda"
+        done
+    fi
     if [ ${#asflags[@]} -gt 0 ] && [ "$cc" = "$GCC_3_3_QNX/gcc" ]; then
         { grep -o '\.gnu\.linkonce\.t\.[A-Za-z0-9_.$]*' "c/$name.s" | sort -u || true; } |
             sed 's/^/\t.section\t/; s/$/\n\t.p2align 5/' >> "c/$name.s"
@@ -122,6 +127,7 @@ while [ "$jobs" -gt 0 ]; do
     jobs=$((jobs - 1))
 done
 printf '%s\0' "${names[@]}" | xargs -0 cat > cplace.txt
+find c -name '*.lsda' | sort | xargs -r cat >> cplace.txt
 if [ -f "$pinned" ]; then
     python3 -I "$root/tools/pinned.py" --link "$link" --pinned "$pinned" --objects cplace.txt --ld "$ld" \
         "$ifs/mnt/ifs-root/sbin/io-media-nvidia" io-media-nvidia

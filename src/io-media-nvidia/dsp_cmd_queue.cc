@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN10dsp_workerD1Ev=FUN_08142d40,_ZN10dsp_workerD0Ev=FUN_08142e00 -lsda=FUN_08142d40=d_0837c47e,FUN_08142e00=d_0837c484 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN10dsp_workerD1Ev=FUN_08142d40,_ZN10dsp_workerD0Ev=FUN_08142e00 -lsda=FUN_08142d40=0837c47e,FUN_08142e00=0837c484 */
 /* asmtree-syms: _ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj=0x08045ac8 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern "C" void _ZdlPv(void *p);
 struct DspCmd {

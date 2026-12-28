@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN17CNvVideoIpcThreadD2Ev=d_0837c2da,_ZN17CNvVideoIpcThreadD1Ev=d_0837c2ec,_ZN17CNvVideoIpcThreadD0Ev=d_0837c2fe */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN17CNvVideoIpcThreadD2Ev=0837c2da,_ZN17CNvVideoIpcThreadD1Ev=0837c2ec,_ZN17CNvVideoIpcThreadD0Ev=0837c2fe */
 /* asmtree-syms: _ZdlPv=0x08045420 _ZdaPv=0x08045984 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 __asm__(".set _ZN9CNvThreadD2Ev, FUN_08167780");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");

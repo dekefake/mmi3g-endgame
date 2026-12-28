@@ -1,6 +1,6 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=FUN_08181100=d_0837cac4,FUN_08181200=d_0837cad8,FUN_08181300=d_0837caec,FUN_08181440=d_0837cb00,FUN_08181520=d_0837cb14,FUN_08181600=d_0837cb28,FUN_081816e0=d_0837cb3c,FUN_081817c0=d_0837cb50,FUN_081818e0=d_0837cb64 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=FUN_08181100=0837cac4,FUN_08181200=0837cad8,FUN_08181300=0837caec,FUN_08181440=0837cb00,FUN_08181520=0837cb14,FUN_08181600=0837cb28,FUN_081816e0=0837cb3c,FUN_081817c0=0837cb50,FUN_081818e0=0837cb64 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_allocate_exception=0x08045c00 __cxa_throw=0x080458e8 __cxa_call_unexpected=0x08045228 */
-__asm__(".set _ZTIi, d_082a9f28");
+__asm__(".set _ZTIi, _ZTI8NvResult");
 
 struct FsRd {
     virtual int m0();

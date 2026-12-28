@@ -1,6 +1,6 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN6FsFile7AdvanceEv=d_0837ccb8 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN6FsFile7AdvanceEv=0837ccb8 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_allocate_exception=0x08045c00 __cxa_throw=0x080458e8 __cxa_call_unexpected=0x08045228 */
-__asm__(".set _ZTIi, d_082a9f28\n\t.set _ZTV5FsVal, 0x082b8364\n\t.set _ZTV6FsFile, 0x082b82b0");
+__asm__(".set _ZTIi, _ZTI8NvResult\n\t.set _ZTV5FsVal, 0x082b8364\n\t.set _ZTV6FsFile, 0x082b82b0");
 
 struct FsVal {
     virtual ~FsVal() {}

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN18CEncodeAudioSbcDspD1Ev,_ZTv0_n20_N18CEncodeAudioSbcDspD1Ev,_ZThn8_N18CEncodeAudioSbcDspD1Ev,_ZN18CEncodeAudioSbcDspD0Ev,_ZTv0_n20_N18CEncodeAudioSbcDspD0Ev,_ZThn8_N18CEncodeAudioSbcDspD0Ev -lsda=_ZN18CEncodeAudioSbcDspD1Ev=d_0837b8ae,_ZN18CEncodeAudioSbcDspD0Ev=d_0837b8b4 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN18CEncodeAudioSbcDspD1Ev,_ZTv0_n20_N18CEncodeAudioSbcDspD1Ev,_ZThn8_N18CEncodeAudioSbcDspD1Ev,_ZN18CEncodeAudioSbcDspD0Ev,_ZTv0_n20_N18CEncodeAudioSbcDspD0Ev,_ZThn8_N18CEncodeAudioSbcDspD0Ev -lsda=_ZN18CEncodeAudioSbcDspD1Ev=0837b8ae,_ZN18CEncodeAudioSbcDspD0Ev=0837b8b4 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include "encode_audio_base.h"
 

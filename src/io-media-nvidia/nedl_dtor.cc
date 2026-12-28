@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN4NedlD2Ev=d_0837a8d4,_ZN4NedlD1Ev=d_0837a8e8,_ZN4NedlD0Ev=d_0837a8fc */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN4NedlD2Ev=0837a8d4,_ZN4NedlD1Ev=0837a8e8,_ZN4NedlD0Ev=0837a8fc */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 _ZdaPv=0x08045984 */
 __asm__(".set _ZTV4Nedl, 0x082a4b78 - 8");
 __asm__(".set _ZTV7nedl_i0, _ZTV8INvVideo");

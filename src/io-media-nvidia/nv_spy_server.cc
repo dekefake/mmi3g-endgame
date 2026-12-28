@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI7spy_entEC1Ej=FUN_0816cbc0,_ZN8hc_QueueI7spy_entED1Ev=FUN_0816cd40 -lsda=FUN_0816cbc0=d_0837c63e,FUN_0816cd40=d_0837c648 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI7spy_entEC1Ej=FUN_0816cbc0,_ZN8hc_QueueI7spy_entED1Ev=FUN_0816cd40 -lsda=FUN_0816cbc0=0837c63e,FUN_0816cd40=0837c648 */
 /* asmtree-syms: atexit=0x08045b1c _ZdaPv=0x08045984 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc */
 extern "C" int atexit(void (*f)(void));
 extern "C" void _ZdaPv(void *p);

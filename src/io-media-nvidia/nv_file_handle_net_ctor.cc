@@ -1,8 +1,8 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN16CNvFileHandleNetC2Ej=d_0837eddc,_ZN16CNvFileHandleNetC1Ej=d_0837edf8 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN16CNvFileHandleNetC2Ej=0837eddc,_ZN16CNvFileHandleNetC1Ej=0837edf8 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 _ZdlPv=0x08045420 _ZNSs4_Rep10_M_destroyERKSaIcE=0x08045da4 _ZN19CNvFileHandleCommonD2Ev=0x08172ea0 _ZN6hb_bufD1Ev=0x08249f80 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 pthread_mutex_lock=0x08045c48 pthread_mutex_unlock=0x08045a5c _ZN9__gnu_cxx17_Atomic_add_mutexE=0x083806c8 pthread_create=0x08045090 _ZN19CNvFileHandleCommonC2EPKc=0x08172b40 _Znwj=0x08045c60 _Znaj=0x08044fdc atexit=0x08045b1c _ZNSs20_S_empty_rep_storageE=0x083805e8 */
-extern const char nv_rc_expr[] __asm__("s_082bf370");
-extern const char nv_rc_fmt[] __asm__("s_082bf394");
-extern const char nv_rc_file[] __asm__("s_082bf3b4");
+extern const char nv_rc_expr[] __asm__("nv_file_handle_net_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_file_handle_net_assert_fmt");
+extern const char nv_rc_file[] __asm__("nv_file_handle_net_rc_file");
 #define INvSerializer nd_old_iser
 #define CNvBinarySerializer nd_old_ser
 #include "nv_netdir_packets.h"
@@ -31,7 +31,7 @@ extern hv_trace hv_trace_obj __asm__("nv_trace_obj");
 extern char hv_trace_guard __asm__("nv_trace_guard");
 void hv_trace_print(hv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void hv_trace_tcf(void) __asm__("FUN_0824ae00");
-extern const char fh_s_cache[] __asm__("s_082bf3d8");
+extern const char fh_s_cache[] __asm__("nv_file_handle_net_cache_failed");
 
 static inline hv_trace *hv_trace_get(void)
 {

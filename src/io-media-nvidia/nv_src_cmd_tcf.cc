@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI7src_cmdEC1Ej=FUN_080f7b80,_ZN8hc_QueueI7src_cmdED1Ev=FUN_080f7ce0 -lsda=FUN_080f7b80=d_0837bec8,FUN_080f7ce0=d_0837bed2 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI7src_cmdEC1Ej=FUN_080f7b80,_ZN8hc_QueueI7src_cmdED1Ev=FUN_080f7ce0 -lsda=FUN_080f7b80=0837bec8,FUN_080f7ce0=0837bed2 */
 /* asmtree-syms: _ZdaPv=0x08045984 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc */
 struct nv_trace {
     int x0;

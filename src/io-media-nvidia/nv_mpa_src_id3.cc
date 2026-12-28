@@ -3,7 +3,7 @@
 extern const char nv_mpa_src_id3_ptr_expr[] = "m_pT";
 extern const char nv_mpa_src_id3_ptr_file[] = "common/include/NvPtr.h";
 extern const char nv_mpa_src_id3_ptr_null_expr[] = "!m_pT";
-__asm__(".set _ZTIi, d_082a9f28");
+__asm__(".set _ZTIi, _ZTI8NvResult");
 
 extern "C" int strcmp(const char *a, const char *b);
 

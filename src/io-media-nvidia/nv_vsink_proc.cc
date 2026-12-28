@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI7NvVsMsgEC1Ej=FUN_080e1d00,_ZN8hc_QueueI7NvVsMsgED1Ev=FUN_080e1e60,_ZN8hc_QueueIP10INvmBufferEC1EP12hc_QListenerj=FUN_080e1fa0,_ZN8hc_QueueIP10INvmBufferED1Ev=FUN_080e2100 -lsda=FUN_080e1d00=d_0837ba08,FUN_080e1e60=d_0837ba12,FUN_080e1fa0=d_0837ba1a,FUN_080e2100=d_0837ba24 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI7NvVsMsgEC1Ej=FUN_080e1d00,_ZN8hc_QueueI7NvVsMsgED1Ev=FUN_080e1e60,_ZN8hc_QueueIP10INvmBufferEC1EP12hc_QListenerj=FUN_080e1fa0,_ZN8hc_QueueIP10INvmBufferED1Ev=FUN_080e2100 -lsda=FUN_080e1d00=0837ba08,FUN_080e1e60=0837ba12,FUN_080e1fa0=0837ba1a,FUN_080e2100=0837ba24 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc _ZdaPv=0x08045984 */
 struct NvVsMsg {
     union {

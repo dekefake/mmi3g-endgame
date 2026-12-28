@@ -1,35 +1,66 @@
 #!/usr/bin/env python3
-"""Drop the .gcc_except_table of a GCC assembly file and point the listed functions' LSDA words at the given
-symbols, for functions whose tables sit ahead of an earlier object's in the image and so stay in the asm."""
+"""Point the LSDA words of a GCC assembly file at tables placed away from the object. The list names each function's
+table: function=ADDRESS writes the compiled table to <outdir>/v_ADDRESS.s, to be placed there, and prints ADDRESS;
+function=symbol binds to that symbol and drops the table."""
 import argparse
+import os
 import re
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("asm")
-    ap.add_argument("bind", help="comma-separated function=symbol")
+    ap.add_argument("bind", help="comma-separated function=address or function=symbol")
+    ap.add_argument("outdir")
     args = ap.parse_args()
     bind = dict(b.split("=", 1) for b in filter(None, args.bind.split(",")))
-    out, drop, fn, seen = [], False, None, set()
+    out, inside, fn, seen, align = [], False, None, {}, []
+    tables, alias = {}, {}
     for line in open(args.asm):
         m = re.match(r"\s*\.section\s+([^,\s]+)", line)
         if m or re.match(r"\s*\.(text|data)\s*$", line):
-            drop = bool(m) and m.group(1) == ".gcc_except_table"
-        if drop:
+            inside = bool(m) and m.group(1) == ".gcc_except_table"
+            label, align = None, []
+        if inside:
+            t = re.match(r"(\.LLSDA\d+):", line)
+            if t:
+                label = t.group(1)
+                tables[label] = [align, []]
+            elif label:
+                if re.match(r"\s*\.(byte|long|align|uleb128|sleb128)\s", line):
+                    tables[label][1].append(line)
+                elif not re.match(r"\s*\.(section|weak|hidden|global)\s|\.LLSDA\w+:", line):
+                    raise SystemExit("%s: unexpected line in a table: %s" % (args.asm, line.strip()))
+            elif re.match(r"\s*\.align\s", line):
+                align = [line]
+            if re.match(r"\s*\.(weak|hidden|global)\s", line):
+                out.append(line)
             continue
+        t = re.match(r"\s*\.set\s+([^,\s]+),\s*(\S+)\s*$", line)
+        if t:
+            alias[t.group(1)] = t.group(2)
         t = re.match(r"\s*\.type\s+([^,\s]+),\s*@function", line)
         if t:
             fn = t.group(1)
-        if re.search(r"\.LLSDA\d+", line):
+        w = re.search(r"\.LLSDA\d+", line)
+        if w:
             if fn not in bind:
                 raise SystemExit("%s: no LSDA symbol given for %s" % (args.asm, fn))
-            line = re.sub(r"\.LLSDA\d+", bind[fn], line)
-            seen.add(fn)
+            to = bind[fn]
+            line = line.replace(w.group(0), "d_" + to if re.fullmatch("[0-9a-f]{8}", to) else to)
+            seen[fn] = w.group(0)
         out.append(line)
-    if seen != set(bind):
-        raise SystemExit("%s: no LSDA word in %s" % (args.asm, " ".join(sorted(set(bind) - seen))))
+    if set(seen) != set(bind):
+        raise SystemExit("%s: no LSDA word in %s" % (args.asm, " ".join(sorted(set(bind) - set(seen)))))
     open(args.asm, "w").writelines(out)
+    for fn, to in bind.items():
+        if re.fullmatch("[0-9a-f]{8}", to):
+            align, body = tables[seen[fn]]
+            body = [re.sub(r"(\.long\s+)(\S+)", lambda m: m.group(1) + alias.get(m.group(2), m.group(2)), l) for l in body]
+            with open(os.path.join(args.outdir, "v_%s.s" % to), "w") as f:
+                f.write('\t.section\t.gcc_except_table,"aw",@progbits\n' + "".join(align))
+                f.write("\t.global\td_%s\n\t.hidden\td_%s\nd_%s:\n" % (to, to, to) + "".join(body))
+            print(to)
 
 
 if __name__ == "__main__":

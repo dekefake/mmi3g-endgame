@@ -123,8 +123,8 @@
 08077500 src/io-media-nvidia/dp_runtime.cc
 08077898 src/io-media-nvidia/dp_base_dtor.cc
 08077904 src/io-media-nvidia/discplayer_block.cc .rodata=0829ffd0
-08077ad0 src/io-media-nvidia/daudio_encoder_dtor.cc -O0 -fomit-frame-pointer -linkonce=_ZN13DAudioEncoderD0Ev=FUN_08077ad0 -lsda=FUN_08077ad0=d_0837a87e
-08077bb4 src/io-media-nvidia/daudio_encoder_dtor.cc -O0 -fomit-frame-pointer -linkonce=_ZN13DAudioEncoderD1Ev=FUN_08077bb4 -lsda=FUN_08077bb4=d_0837a884
+08077ad0 src/io-media-nvidia/daudio_encoder_dtor.cc -O0 -fomit-frame-pointer -linkonce=_ZN13DAudioEncoderD0Ev=FUN_08077ad0 -lsda=FUN_08077ad0=0837a87e
+08077bb4 src/io-media-nvidia/daudio_encoder_dtor.cc -O0 -fomit-frame-pointer -linkonce=_ZN13DAudioEncoderD1Ev=FUN_08077bb4 -lsda=FUN_08077bb4=0837a884
 08077c98 src/io-media-nvidia/dp_nvptr.cc
 08077d28 src/io-media-nvidia/dp_base_dtor_d1d0.cc
 08077d80 src/io-media/attr_node.c .rodata=082a03a0
@@ -510,7 +510,7 @@
 080cf6c0 src/io-media-nvidia/nv_ctl_sink.cc
 080cf720 src/io-media-nvidia/nv_ctl_create.cc .gcc_except_table=0837b4a0
 080cf840 src/io-media-nvidia/nv_ctl_dtor.cc
-080cfa60 src/io-media-nvidia/nv_ctl_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN6CNvCtlD1Ev=FUN_080cfa60 -lsda=FUN_080cfa60=d_0837b486
+080cfa60 src/io-media-nvidia/nv_ctl_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN6CNvCtlD1Ev=FUN_080cfa60 -lsda=FUN_080cfa60=0837b486
 080cfc20 src/io-media-nvidia/nv_ctl_obj.cc
 080cfe00 src/io-media-nvidia/nvm_encode_audio_obj.cc .rodata=082a9e5c
 080d06c0 src/io-media-nvidia/media_sub_call.cc
@@ -560,7 +560,7 @@
 080d6a80 src/io-media-nvidia/nv_refcount_addref.cc
 080d6ac0 src/io-media-nvidia/media_audio_base_dtor.cc
 080d6e00 src/io-media-nvidia/wmadec_release.cc
-080d6e60 src/io-media-nvidia/media_audio_base_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN15CMediaAudioBaseD1Ev,_ZTv0_n20_N15CMediaAudioBaseD1Ev,_ZThn204_N15CMediaAudioBaseD1Ev,_ZThn200_N15CMediaAudioBaseD1Ev,_ZThn76_N15CMediaAudioBaseD1Ev,_ZThn72_N15CMediaAudioBaseD1Ev,_ZThn8_N15CMediaAudioBaseD1Ev -lsda=_ZN15CMediaAudioBaseD1Ev=d_0837b670
+080d6e60 src/io-media-nvidia/media_audio_base_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN15CMediaAudioBaseD1Ev,_ZTv0_n20_N15CMediaAudioBaseD1Ev,_ZThn204_N15CMediaAudioBaseD1Ev,_ZThn200_N15CMediaAudioBaseD1Ev,_ZThn76_N15CMediaAudioBaseD1Ev,_ZThn72_N15CMediaAudioBaseD1Ev,_ZThn8_N15CMediaAudioBaseD1Ev -lsda=_ZN15CMediaAudioBaseD1Ev=0837b670
 080d71a0 src/io-media-nvidia/nv_wma_dsp_dtor.cc
 080d7540 src/io-media-nvidia/nv_audio_iface_dtors.cc
 080d75c0 src/io-media-nvidia/nv_mpa_dsp_create.cc
@@ -601,7 +601,7 @@
 080db5a0 src/io-media-nvidia/nv_refcount_addref.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-exceptions -linkonce=_ZN15INvRefCountImplILi1EE6AddRefEv,_ZTv0_n12_N15INvRefCountImplILi1EE6AddRefEv
 080db5e0 src/io-media-nvidia/enc_audio_base_dtor.cc
 080db820 src/io-media-nvidia/media_e_release.cc
-080db880 src/io-media-nvidia/enc_audio_base_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN16CEncodeAudioBaseD1Ev,_ZTv0_n20_N16CEncodeAudioBaseD1Ev,_ZThn8_N16CEncodeAudioBaseD1Ev -lsda=_ZN16CEncodeAudioBaseD1Ev=d_0837b8a2
+080db880 src/io-media-nvidia/enc_audio_base_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN16CEncodeAudioBaseD1Ev,_ZTv0_n20_N16CEncodeAudioBaseD1Ev,_ZThn8_N16CEncodeAudioBaseD1Ev -lsda=_ZN16CEncodeAudioBaseD1Ev=0837b8a2
 080dbaa0 src/io-media-nvidia/nv_sbc_enc_dsp_dtor.cc
 080dbca0 src/io-media-nvidia/nv_mp3_enc_dsp_ctor.cc .gcc_except_table=0837b8ba .rodata=082acfac
 080dbe60 src/io-media-nvidia/nv_mp3_enc_dsp_create.cc .gcc_except_table=0837b8c6
@@ -1487,9 +1487,9 @@
 0817b5e0 src/io-media-nvidia/nvti_audio_on_timer.cc
 0817b600 src/io-media-nvidia/nvti_audio_tcf.cc
 0817b620 src/io-media-nvidia/nvti_audio_dtor.cc
-0817b6e0 src/io-media-nvidia/nvti_audio_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN12CNvAudioNVTI6CAudioD1Ev=FUN_0817b6e0 -lsda=FUN_0817b6e0=d_0837c912
+0817b6e0 src/io-media-nvidia/nvti_audio_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN12CNvAudioNVTI6CAudioD1Ev=FUN_0817b6e0 -lsda=FUN_0817b6e0=0837c912
 0817b7a0 src/io-media-nvidia/nvti_audio_mgr_dtor.cc
-0817b980 src/io-media-nvidia/nvti_audio_mgr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN12CNvAudioNVTID1Ev=FUN_0817b980 -lsda=FUN_0817b980=d_0837c926 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
+0817b980 src/io-media-nvidia/nvti_audio_mgr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN12CNvAudioNVTID1Ev=FUN_0817b980 -lsda=FUN_0817b980=0837c926 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
 0817bb60 src/io-media-nvidia/nvti_audio_tree.cc
 0817c0e0 src/io-media-nvidia/nvti_atapi_ctor.cc .gcc_except_table=0837c990 .rodata=082b7898
 0817c800 src/io-media-nvidia/nvti_atapi_open.cc .rodata=082b78fc
@@ -1666,8 +1666,8 @@
 081a3e80 src/io-media-nvidia/nv_cdda_demux_fmt.cc
 081a3f80 src/io-media-nvidia/nv_cdda_demux_read.cc .rodata=082b9c20
 081a4640 src/io-media-nvidia/nv_fsr_ops.cc
-081a4740 src/io-media-nvidia/nv_fsr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CFsReaderD1Ev,_ZTv0_n20_N9CFsReaderD1Ev,_ZThn128_N9CFsReaderD1Ev,_ZThn8_N9CFsReaderD1Ev -lsda=_ZN9CFsReaderD1Ev=d_0837d3cc -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
-081a4dc0 src/io-media-nvidia/nv_fsr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CFsReaderD0Ev,_ZTv0_n20_N9CFsReaderD0Ev,_ZThn128_N9CFsReaderD0Ev,_ZThn8_N9CFsReaderD0Ev -lsda=_ZN9CFsReaderD0Ev=d_0837d3e8 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
+081a4740 src/io-media-nvidia/nv_fsr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CFsReaderD1Ev,_ZTv0_n20_N9CFsReaderD1Ev,_ZThn128_N9CFsReaderD1Ev,_ZThn8_N9CFsReaderD1Ev -lsda=_ZN9CFsReaderD1Ev=0837d3cc -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
+081a4dc0 src/io-media-nvidia/nv_fsr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CFsReaderD0Ev,_ZTv0_n20_N9CFsReaderD0Ev,_ZThn128_N9CFsReaderD0Ev,_ZThn8_N9CFsReaderD0Ev -lsda=_ZN9CFsReaderD0Ev=0837d3e8 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
 081a5460 src/io-media-nvidia/nv_fsr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-exceptions -linkonce=_ZN9CFsReader2x0Ev,_ZN9CFsReader2x1Ev,_ZN9CFsReader2x2Ev,_ZN9CFsReader2x3Ev -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
 081a54e0 src/io-media-nvidia/nv_fsr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-exceptions -linkonce=_ZThn128_N9CFsReader6NotifyEv -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
 081a5500 src/io-media-nvidia/nv_fsr_vec.cc
@@ -2031,14 +2031,14 @@
 081fb840 src/io-media-nvidia/nv_dec_media_get.cc
 081fbaa0 src/io-media-nvidia/nv_dec_queue_ctor.cc .gcc_except_table=0837e17e
 081fc960 src/io-media-nvidia/nv_dec_queue_get.cc
-081fcf00 src/io-media-nvidia/nv_navctx_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN6nc_ctxD1Ev=FUN_081fcf00 -lsda=FUN_081fcf00=d_0837e1e0
+081fcf00 src/io-media-nvidia/nv_navctx_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN6nc_ctxD1Ev=FUN_081fcf00 -lsda=FUN_081fcf00=0837e1e0
 081fd100 src/io-media-nvidia/nv_control_cmd.cc
-081fd140 src/io-media-nvidia/nv_timer_owner_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8gd_OwnerD0Ev=FUN_081fd140 -lsda=FUN_081fd140=d_0837e1e6
-081fd260 src/io-media-nvidia/nv_timer_owner_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8gd_OwnerD1Ev=FUN_081fd260 -lsda=FUN_081fd260=d_0837e1ee
-081fd360 src/io-media-nvidia/nv_state_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN6CStateD0Ev=FUN_081fd360 -lsda=FUN_081fd360=d_0837e1f6
-081fd520 src/io-media-nvidia/nv_state_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN6CStateD1Ev=FUN_081fd520 -lsda=FUN_081fd520=d_0837e204
+081fd140 src/io-media-nvidia/nv_timer_owner_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8gd_OwnerD0Ev=FUN_081fd140 -lsda=FUN_081fd140=0837e1e6
+081fd260 src/io-media-nvidia/nv_timer_owner_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8gd_OwnerD1Ev=FUN_081fd260 -lsda=FUN_081fd260=0837e1ee
+081fd360 src/io-media-nvidia/nv_state_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN6CStateD0Ev=FUN_081fd360 -lsda=FUN_081fd360=0837e1f6
+081fd520 src/io-media-nvidia/nv_state_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN6CStateD1Ev=FUN_081fd520 -lsda=FUN_081fd520=0837e204
 081fd6e0 src/io-media-nvidia/nv_dec_queue_put.cc
-081fdb80 src/io-media-nvidia/nv_navctx_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN6nc_ctxD0Ev=FUN_081fdb80 -lsda=FUN_081fdb80=d_0837e212
+081fdb80 src/io-media-nvidia/nv_navctx_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN6nc_ctxD0Ev=FUN_081fdb80 -lsda=FUN_081fdb80=0837e212
 081fdda0 src/io-media-nvidia/nv_dec_buf_obj.cc
 081fdec0 src/io-media-nvidia/nv_dec_entry_set.cc .gcc_except_table=0837e218
 081fdfc0 src/io-media-nvidia/nv_dec_entry_get.cc
@@ -2116,11 +2116,11 @@
 082095e0 src/io-media-nvidia/nv_vplay_find.cc
 08209680 src/io-media-nvidia/nv_vplay_span7.cc
 08209760 src/io-media-nvidia/nv_vplay_feed.cc
-08209dc0 src/io-media-nvidia/nv_vobu_pack_read.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=FUN_08209dc0=d_0837e484
-0820a1c0 src/io-media-nvidia/nv_vobu_pack_hdr.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=FUN_0820a1c0=d_0837e498,FUN_0820a3c0=d_0837e4ac,FUN_0820a580=d_0837e4c0
+08209dc0 src/io-media-nvidia/nv_vobu_pack_read.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=FUN_08209dc0=0837e484
+0820a1c0 src/io-media-nvidia/nv_vobu_pack_hdr.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=FUN_0820a1c0=0837e498,FUN_0820a3c0=0837e4ac,FUN_0820a580=0837e4c0
 0820a840 src/io-media-nvidia/nv_dlist.cc .rodata=082bba1c
 0820aca0 src/io-media-nvidia/nv_dlist_deliver.cc .rodata=082bba8c
-0820b280 src/io-media-nvidia/nv_vobu_scan.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=FUN_0820b280=d_0837e4d4
+0820b280 src/io-media-nvidia/nv_vobu_scan.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=FUN_0820b280=0837e4d4
 0820b880 src/io-media-nvidia/nv_navhal_e0.cc
 0820b8a0 src/io-media-nvidia/nv_navhal_cb.cc
 0820b9a0 src/io-media-nvidia/nv_navhal_dtor.cc .gcc_except_table=0837e454
@@ -2306,9 +2306,9 @@
 08230900 src/io-media-nvidia/nv_dir_vec_ucopy.cc .gcc_except_table=0837e7c8
 08230d80 src/io-media-nvidia/nv_refcount_iface.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-exceptions -linkonce=_ZN11INvRefCountD1Ev=FUN_08230d80,_ZN11INvRefCountD0Ev=FUN_08230da0
 08230dc0 src/io-media-nvidia/nv_dir_monitor_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-exceptions -linkonce=_ZN19CNvDirectoryMonitor6AddRefEv,_ZTv0_n12_N19CNvDirectoryMonitor6AddRefEv
-08230e00 src/io-media-nvidia/nv_dir_monitor_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN19CNvDirectoryMonitorD0Ev=FUN_08230e00,_ZTv0_n20_N19CNvDirectoryMonitorD0Ev,_ZThn4_N19CNvDirectoryMonitorD0Ev -lsda=FUN_08230e00=d_0837e7fc
+08230e00 src/io-media-nvidia/nv_dir_monitor_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN19CNvDirectoryMonitorD0Ev=FUN_08230e00,_ZTv0_n20_N19CNvDirectoryMonitorD0Ev,_ZThn4_N19CNvDirectoryMonitorD0Ev -lsda=FUN_08230e00=0837e7fc
 08230f60 src/io-media-nvidia/nv_dir_release.cc
-08230fc0 src/io-media-nvidia/nv_dir_monitor_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN19CNvDirectoryMonitorD1Ev=FUN_08230fc0,_ZTv0_n20_N19CNvDirectoryMonitorD1Ev,_ZThn4_N19CNvDirectoryMonitorD1Ev -lsda=FUN_08230fc0=d_0837e802
+08230fc0 src/io-media-nvidia/nv_dir_monitor_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN19CNvDirectoryMonitorD1Ev=FUN_08230fc0,_ZTv0_n20_N19CNvDirectoryMonitorD1Ev,_ZThn4_N19CNvDirectoryMonitorD1Ev -lsda=FUN_08230fc0=0837e802
 08231120 src/io-media-nvidia/nv_dir_create.cc .gcc_except_table=0837e83c
 08231220 src/io-media-nvidia/nv_iso8859_conv.cc .rodata=082bcb30
 08231480 src/io-media-nvidia/nv_bits_get.cc
@@ -3133,3 +3133,15 @@ v_082c2afc src/io-media-nvidia/uop_video_class.cc .gnu.linkonce.r=082c2afc -gcc=
 v_082c2c90 src/io-media-nvidia/uop_audio_class.cc .gnu.linkonce.r=082c2c90 -gcc=q3.3 -O2 -linkonce=_ZTV9CUopAudio,_ZTT9CUopAudio
 v_082c2fc0 src/io-media-nvidia/uop_audio_class.cc .gnu.linkonce.r=082c2fc0 -gcc=q3.3 -O2 -linkonce=_ZTI9CUopAudio,_ZTS9CUopAudio
 v_082bfeb0 src/io-media-nvidia/uop_class.cc .gnu.linkonce.r=082bfeb0 -gcc=q3.3 -O2 -linkonce=_ZTV4CUop,_ZTT4CUop,_ZTC4CUop0_9CUopVideo,_ZTC4CUop4_9CUopAudio
+v_082ba300 src/io-media-nvidia/nv_h264_cbp_codes.cc .rodata=082ba300
+v_082b4df0 src/io-media-nvidia/dsp_slot_order.cc .rodata=082b4df0
+v_082c2388 src/io-media-nvidia/uop_int_limits.cc .rodata=082c2388
+v_082c2af8 src/io-media-nvidia/uop_video_empty.cc .rodata=082c2af8
+v_082b8408 src/io-media-nvidia/nv_parse_gthread.cc .rodata=082b8408
+v_082b6adc src/io-media-nvidia/nv_file_qnx_newline.cc .rodata=082b6adc
+v_082b6fd8 src/io-media-nvidia/nv_file_linux_newline.cc .rodata=082b6fd8
+v_082a5a9c src/io-media-nvidia/nv_frame_rates.cc .rodata=082a5a9c
+v_082a9f28 src/io-media-nvidia/nv_result_typeinfo.cc .gnu.linkonce.r=082a9f28 -gcc=q3.3 -O2 -linkonce=_ZTI8NvResult,_ZTS8NvResult
+v_082b725c src/io-media-nvidia/nv_file_handle_common_strings.cc .rodata=082b725c
+v_082b6f14 src/io-media-nvidia/nv_file_linux_strings.cc .rodata=082b6f14
+v_082bf370 src/io-media-nvidia/nv_file_handle_net_strings.cc .rodata=082bf370

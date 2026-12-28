@@ -43,8 +43,8 @@ struct nv_cap {
 
 extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
 extern char nv_trace_guard __asm__("nv_trace_guard");
-extern const float nv_rate_pal __asm__("d_082a5aa0");
-extern const float nv_rate_ntsc __asm__("d_082a5a9c");
+extern const float nv_rate_pal __asm__("nv_rate_pal");
+extern const float nv_rate_ntsc __asm__("nv_rate_ntsc");
 
 extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);

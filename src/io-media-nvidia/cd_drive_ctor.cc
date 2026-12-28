@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN10CNvCdDriveC2Ei=d_0837ab71,_ZN10CNvCdDriveC1Ei=d_0837ab79 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN10CNvCdDriveC2Ei=0837ab71,_ZN10CNvCdDriveC1Ei=0837ab79 */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 getenv=0x08045198 atoi=0x08045ca8 devctl=0x08045690 _Znaj=0x08044fdc atexit=0x08045b1c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern const char rc_expr[] __asm__("cd_drive_ctor_rc_expr");
 extern const char rc_fmt[] __asm__("cd_drive_ctor_rc_fmt");
