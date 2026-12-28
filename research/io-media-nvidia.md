@@ -1312,6 +1312,8 @@ they wait for a separate agent with a fresh approach.
   iov fields (19-31), a `this` copy, `fd`/`cmd`/`parts` locals (19-72) and an `always_inline` member helper
   taking `cdblen`/`op`/`arg`/`flags`/`len` as parameters (19-208) don't lower it; nor does a `"+r"` sweep;
   declaring `cpt = {0}, sense[18], iov[3], r` in that order gives the 100-byte frame (cpt 0, sense 52, iov 72, r 96);
+  the 33rd pending memory access of the entry block makes sched2 flush its lists at the last stack-argument store, which shapes the
+  priorities; `x11c = 0` inside any call argument, inline wrappers of `devctlv` and empty asm with memory operands are 29 or worse;
   hp23: rewritten in Command's statements (`SETIOV`, `if (res != 0 || cpt.cam_status != 1) { int r; ... }`, the
   trace getter without expect, no `-fno-strict-aliasing`) it is 41, from 128, and everything after the entry block
   matches; standalone or appended to `nvti_atapi_open.cc` scores the same. Left: sched2's order of the `cpt` stores
@@ -1642,6 +1644,8 @@ they wait for a separate agent with a fresh approach.
   block walk order replays that, so the original's address load overlaps more of the block (computing `h`
   before the `mbaff` store or from `slice->field` breaks the rest, 225+). A search over accessor forms of the field and `mbaff` flags, the
   division, the wait loop and the store orders (4400) stays at 40; so does swapping the arms of either `if`.
+  Also at 40 or worse: every return type of the callees, 768 spellings of the division and shifts. The renamer's clock counts only its
+  own picks, so an asm clobber does not age r8, and an empty asm holding r8 across the division moves the block's schedule (119+).
 - `nv_h264_pred_mv.cc` (motion-vector prediction with the 16x8/8x16 rules): separate neighbour locals (a `{n, x,
   y, mv, ref}` struct per neighbour lets cse address `C.ref` and `C.mv` from `&B.ref`), element-wise `out` copies,
   and the `w == h` call first as its own then-arm, the four rules and the shared call in the `else`.
@@ -1884,7 +1888,8 @@ they wait for a separate agent with a fresh approach.
   `get` don't move it).
   Ruled out: `d0`/`d`/`q0`/`q` declarations and types, load and mask orders of `x` and `y`, loop bounds, a `slot` member, loop forms, accessors, a nested
   struct and `unsigned`/`void *` for the pointers (380 forms). In the original `&p` is in r9 before renaming, because a constant local to that block (0xf3c) took r8 first; in
-  ours 0xf3c is also used by the loop's entry test and so is global.
+  ours the loop pass sets it again in the preheader and cse2 turns that into a copy of the block's register, so it is global. Loop shapes with
+  their own entry test, `goto` loops, all return types of the virtuals (1024) and empty asm on `d0`, `p`, `y` or r8 don't move it.
 - `nv_vp1_dxva2_open.cc` (`FUN_0824e180`, fills packed `DXVA_PicParams_H264`): matched by keeping the `r0` `"=z"` tie
   on a fresh `hp_src *s_ = src;` copy *after* the `r2`-pinned `vt_ = *(void ***)src;` load inside the non-field
   `top_poc` call, so `mov.l @r10,r1` is not blocked and `mov r7,r5` has no asm between `and r5,r7` and `jsr` and
