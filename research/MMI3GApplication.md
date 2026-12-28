@@ -2923,14 +2923,6 @@ Differences are the number of instructions of the best draft that differ.
   firmware keeps the position in `r13`/`r11` and both fixed y values in `r12`/`r8`, and spills the entry pointer and both bit
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
-- Swept without a match over `08ca1bf8`, `08d57f54`, `09287888`, `092b0fe4`:
-  `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
-
-- Swept without a match over `08ca1bf8`, `08d57f54`, `09287888`, `092b0fe4`,
-  `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
-  member or element read.
-
-
 - Swept without a match over `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
   `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
@@ -3214,15 +3206,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   the call inside an inline member, `const` fields in the offsets or the area, helpers for the remainder, the order of the tests.
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
-
-- `0824f2d4` (`formatMessage`, the text of a traffic message), 291 lines differ by random search and 315 in the clean form: bodies, frame
-  and rodata agree. Structure that holds: the line case written directly in the `switch` of `appendLocation` with its own `sum` and `head`
-  copies that share the caller's `inner`, case 3 with its own `head` copy, `s_inner[state]` passed directly, two `switch` on the state in one
-  loop, tables defined after the function with `-fno-unit-at-a-time`, an inline `!((done >> state) & 1)`.
-  Left is the allocation in the area helper: the firmware has `result` in `r9`, `first`/`inner` in `r10` and `separator` in `r11`; ours gives
-  `separator` `r9` (priority 0.2463 against 0.2404 for `result`), and `inner` needs one more reference (7 to 8) to pass the step.
-  Ruled out: the `switch` directly in the function, `const` parameters, 165 forms of the location helper.
-  Draft: `out/keep/0824f2d4.c` (315) of the t3/mmi-opus23 worktree, `0824f2d4_climb.c` (291) beside it.
 
 ## Large navigation functions (0x9250000-0x93ab000, second pass)
 
