@@ -4162,8 +4162,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   `m_spiral` gives other base addresses. Without the `ring` local the first block has the firmware's load order with the 0xb7c base and the ring in
   each other's registers (12 lines). Ruled out: `m_spiral.m_corner == m_ring` in the last block (order right, base in r7, 13), locals for the corner,
   `ring <= corner`.
-- `08f11cd8` (`CLwtTryBestMatchPlus::getMatchingLocation`): 17 of 369; the text pointer is computed again in the second conversion
-  branch, and one indexed load has its registers the other way round.
 - `08f1375c` (`CLwtTryBestMatchPlus::request`): all 885 instructions agree, but the branch on an empty house number skips the
   `nearest < 0` test in the firmware and goes to it in ours. A plain `nearest < 0` has the right target and loses the `not; cmp/pz`.
   It needs `allocate()` (`FUN_08f140c8`) in `CLwtBestMatchInstancePool`. About 60 forms tried.
