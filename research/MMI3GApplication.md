@@ -2344,9 +2344,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   - `082d0370` (number to text: `joinedText(hundredsText(), tensText(), onesText())`, texts returned by value): only
     the frame differs, the original leaves an unused 152-byte slot between the tens and ones temporaries. Ruled out:
     by-value parameters, copy constructors and destructors on the text, casts and conditionals around each argument.
-  - `082c5e7c` (`removeCombined`): one register off, the zero for `m_removeKind` after the second `FUN_082c482c` call is in r2,
-    ours r1. The zero is a pseudo of local-alloc, not a reload; about 1,700 more forms of flag, condition and store do not move it. A plain test reuses r0; a `bool` set in an `if` and tested after it (`bool z = false; if (y.is()) z = true;
-    if (!z) ...`) gives the constant. The rest matches with one `switch` on `m_removeKind`, `next` set after both pointers.
   - `0832c45c` family (3): the original keeps `p` in `r8` and `p + 8` in `r9` with a branchy return (6 variants).
   - `08106068` family (5): CHBTrace builder with a field at `m + 56 + 120`; a laundered `d = m + 56` and an `r8`
     pin give everything but the order of the two copies of `r0` (`mov r0,r8` comes first in the original; 9
@@ -2364,13 +2361,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   sequential `if`s for `from` and the flag test written out as `(m_flags & 7168) == 5120`. Reader and position are one reference
   apart in the allocator. Left: the value of `start` in `r0` against `r1`, slot address forms, the argument order of the counter
   way read, the way id as a direct member and the first `to` kind test, which the original branches on.
-- `082c0418` (`notifyManeuver`, belongs in `navLoggerHooks.cc`): same length, 20 lines, all of them at the entry. Settled: `return 0` for no
-  maneuver, `isChanged` for the first half and `int result = isChanged` for the second, `SDisplay *display = &s_display` after the
-  `setManeuver(&s_display, ...)` call, `default` and `case 3` ahead of `case 2`, `if (left <= 0)` first, an `out` pointer for units 1 and 2,
-  `int total = remaining; if (total < 80) total = 80;`. Left: the addresses of `s_loggerRequest` (`r3`) and of the maneuver index (`r2`) are
-  live before the test of `m_enabled & kinds`, which pushes its reloads to `r7` and `r0`. A helper that takes both and does the test
-  (120 forms) has that order, but gcse then keeps the index address in `r13` for the later `display->m_index == maneuver->m_index`, where
-  the firmware computes it again: that needs a second computation of the address ahead of it.
 
 - `082ca098` (entrance way of a cross): blocks and calls agree; reloads take `r0`/`r7` where the original takes `r1`-`r3`, and the
   members at 52 and 54 of the best way are addressed in other steps. The walk object needs 48 unused bytes for the frame size.
@@ -2504,16 +2494,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   (`m_services` load and the zero belong to it), so it has no source of its own.
 - `089abde8`: static-initialiser glue of the audio handler source, skipped.
 - AM/FM tuner presentation control (`tuner/CAMFMTunerPresCtrl.h`), parked:
-  - `087e0eb4` (constructor): written out completely with the header's names, all statements agree (570 of 578 words, 18 differ
-    without register names, `-fcheck-new`). Only cse's sharing of `this + N` differs: the firmware computes `0x47c` again at the
-    fourth assert and the client bases again after the asserts, but keeps `0x43c` and `0x4fc` from the initialiser list, the latter up
-    to the fourth `new` (ten branches after the first assert, the cse path limit). Plain asserts share everything. A doubled
-    test on the fifth or sixth assert (`if (!x) if (!x)`) gives all of it but the fresh `0x47c`; on the second or third it gives
-    `0x47c` and a fresh `0x4fc` too. Ruled out: six assert forms on every one and every pair of asserts, eleven forms of the
-    fourth, the flags, `-fno-gcse`, branches in the initialisers.
-    With the doubled test on the second assert 14 differ without registers (574 of 578): the structure is right, only `this + 0x47c` stays in `r12`
-    instead of being spilled and `0x4fc` is formed at the fifth assert instead of after the fourth `new`. Also ruled out: 540 pairs, 90 forms
-    of the fourth assert, a folded `m_engineering ? 0 : 310`. Drafts `out/w/tuner/pc.cc` and `d.cc` of the t3/mmi-opus13 worktree.
 
   - `087de7f8` (field strength status): register allocation only. The original spills half the station count to
     `@(8,r14)` and keeps the `0x43c` base in `r13`, ours the other way round (all local declaration orders).
@@ -2537,11 +2517,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     Ruled out: field orders, `stub` or the list bound earlier, per-band references.
 
     Later retry: 1 line. Mutations, return types and folded null tests change nothing.
-  - `087e0eb4` (constructor): the base constructors, vtables, initialiser list and the calls match; the original keeps
-    the `0x4fc` member base in `r11` from the initialiser list to the timers and loads `0x47c` again at the fourth
-    assert, ours loads `0x4fc` again at the fifth. Needs `-fcheck-new`; `if (!x) if (!x) assert` on the second or third
-    assert ends the cse path there. Ruled out: doubled tests on every assert and timer, `-fno-gcse`, branches in the
-    initialisers.
 - Skipped in 0x87d0000-0x87effff, not functions of their own: `087d60a0 087d9abc` start inside the previous
   function (they read its registers), `087ed1f8 087eedc8 087ef2a0` are static initialiser glue behind a 4-byte entry.
 
@@ -2615,28 +2590,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   088d5590` and `088d0d6c`.
 
 ## Persistence controllers (0x088f0000-0x0892ffff, `persistence/`)
-
-- Parked:
-  - `088f8cf4` (`CIRCPresCtrl::processResponse`, 2600 bytes): draft `CIRCPresCtrl_response.cc`, written again from
-    the listing with the log access classes now in `CPersistencePresCtrl.h`, 13 lines left: only the 4-byte
-    big-endian block size differs, its third byte in `r1` and fourth in `r2`, swapped in ours, so ours loads the third
-    byte before the low pair is combined. What the rest needed: case order 0x502, 0x500, 0x501, 0x503; the id as
-    `(p[1] | p[0] << 8) | (unsigned short)(p[2] << 12)` (the shifted operand is expanded first); `unsigned sizeOneBlock
-    = 11` as a variable; `SIRCLogFile file = SIRCLogFile()`; `bytes += offset` after the area trace. The fourth byte
-    has to lose to the high half in local-alloc: sharing its variable with the block size's low byte gives that (4
-    lines left) but then the later load goes through `r1` (`extu.b r1,r2`), and a variable live outside the block
-    gives it too, so the original's fourth byte is probably not block-local. Ruled out: about 150 forms of the reader
-    (byte, short and int variables, casts, one accumulator, `+`, statement orders, the `p += 5` position).
-    Retry (draft in `out/drafts/bigmedia`): in the lreg dump the fourth byte's quantity (load, extend, shift: 6
-    references over 4 instructions) outranks the high half's (8 over 10), so it takes `r1` first; no placement of
-    `p += 5` or of the shift can turn that, and 128 type and expression forms (`unsigned`, `short`, `int`, `long`,
-    `char` for either half, `|=` or `x << 8 | y`, the top byte in the final expression or in a local) all give the
-    same 13 lines. A long-lived or twice-set variable for the fourth byte is what the original has to have: an
-    `unsigned char` shared with the block size's low byte gives the size reader exactly, but a promoted variable's
-    second set is not tied to its load (`mov.b @r12,r1; extu.b r1,r2`), with the block count's low byte too (7
-    lines). Inline `be16`/byte readers taking `const unsigned char *&` change nothing, an inline
-    `makeWord(low, high)` taking both by value neither (13, or 22 with a byte local), and a `char` or
-    `signed char` variable shared with the block size and count low bytes gives 23 to 25.
 
   - `0890de20` (`processResponseDataSetWriteBuffer`): matches with a block-local `char id = data[0]` before each call,
     except the first `dataSetLength` call, where `mov.b @r11,r5` stands before the two length bytes in the original
@@ -2872,24 +2825,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Display, key panel, audio and diagnosis device controllers (0x85d0000-0x85fffff)
 
-- Parked:
-  - `085eb11c` (`requestFadeToOpacity`, 49, same size): the reload registers rotate from the "already has opacity" block on.
-    The comparison is `static inline bool sameOpacity(const int &a, const int &b) { if (a == b) return true; return false; }`
-    tested as `if (sameOpacity(displayable.getRestoredOpacity(screen.getID()), opacity) != 0)`: that gives the firmware's
-    `movt; tst`. Ruled out: other `bool`, `int` and helper forms of the comparison and of `contains() != 1`, a do-while around
-    the lock block, the display name helper by value and by reference.
-    The reload dump shows the one cause: the `getID` address of the call in the "already has opacity" trace has a register of its own (`r0`) in the
-    original and is not reloaded from the shared one, so every later reload is one step off. Also ruled out: 540 forms of the comparison and its test, 12
-    forms of that trace call.
-    Retry: the firmware uses `r0` as a reload register at the `getID` call of the debug block, ours never does; 44
-    spellings of the `isEnabled`, `contains` and `sameOpacity` tests change nothing.
-    Third round: a dead `if (duration) change = 0;` ahead of the "not in context" trace (`change` is the opacity difference used for `m_step`) gives the
-    right size and leaves 6 register pairs (12 halfwords): `getID` then has its own register in that block instead of the "already has opacity" one.
-    Dead `if`s at every other statement and in pairs around both blocks do not move it. Draft: `out/drafts/085eb11c_requestFadeToOpacity.cc` of the
-    t3/mmi-opus8 worktree.
-    Fourth round (draft `out/s/fade.cc` of the t3/mmi-opus10 worktree, 12 halfwords), also ruled out: a dead `x = y ? 0 : -1;` at every place with and
-    without the dead `if`, `while (0)` pairs at the `getContext()` tests (193), repeated assignments (460), 78 flag variants.
-
   - `085d8ef8` (`requestAttributes`): the original keeps the entry in `r7` and reloads the folder from its stack slot for
     the folder trace, ours loads it to `r6` and passes that; the `memset` size lands in the delay slot in the original.
     Follow-jumps is on in the original (the zero type store reuses the tested `r1`). Ruled out: inverted test, test on
@@ -2927,7 +2862,6 @@ Parked functions, with the best attempt and what was ruled out:
   new id into r2 in the branch slot. Tried `unsigned short` and `int` locals, casts and an inline comparison.
 
 ## HB framework 08080000..080affff
-
 
     Also ruled out: the loop variable declared or zeroed before the trace object or before the first trace call,
     the `find` result in a local, `< 0`, a `const` key, copy-initialised key, a reference to the key, the key's halves
@@ -3034,7 +2968,6 @@ Parked:
 
 Lines that differ in the best draft are in brackets.
 
-
 ## Navigation functions 0x829-0x82b (`nav/`)
 
 Parked functions, each complete in logic; the differences are what is left after the tries named.
@@ -3071,16 +3004,6 @@ Parked functions, each complete in logic; the differences are what is left after
 - Parked in the client: `08c85944` (`processAttributeEvent`:
   copy of the frame address and load of the proxy swapped around the inner jump table; proxy locals and the place of the switch ruled
   out).
-- Parked in the Lit classes: `08c9e8ec` (extended element information task: 663 of 664 instructions, 26 lines left, all from one register: the
-  container's address, set in the block that tests it, gets r13 in the firmware up to the destructor; ours gives r13 to the address of
-  `m_elementIndex`, which the test and `case 3` share, and builds the container's address at each use. In global-alloc the container's address
-  has 3 references and a doubled live length, 4 references would win. Shapes that hold: `(tile == 0) & (element <= 0)`, `while (index && (isOutside(..) ||
-  getTile(index) > tile)) index--;`, an inline `int isOutside(unsigned index, const SGLitContainerData *data)`, `if (!read(..)) isOk = false;`. Ruled
-  out: aliases by reference or pointer, inline forms of the test and of the data access, forms of `case 3`, single flags; the address of `m_elementIndex` would also lose if a second
-  computation of it reached `case 3`; every `const`; draft `out/w/litExtended_f.cc` of the t3/mmi-opus13 worktree), `08c9fef4` (terrain
-  header: the 64-bit size 4 is loaded at each use, ours once at the start; `if` nesting, `&&` chains, inline readers ruled out).
-
-  references, pointers, loop forms, an expanded reset and `const` on parameters and locals ruled out).
 
 - Parked in the Lit classes: `08c9fef4` (terrain header: the 64-bit size 4 is loaded at each use, ours once at the start; `if` nesting, `&&` chains, inline readers ruled out).
 
@@ -3186,19 +3109,6 @@ Differences are the number of instructions of the best draft that differ.
 - `08e22f70` (`requestRouteNewTrip`): 90 lines. The original gives the two readers separate stack slots (28 and 40, frame 56), ours share one
   (frame 44). Copy-initialised payloads, inline helpers by value and by reference, a split helper, a ternary and reference-bound temporaries
   were tried.
-
-- `CGPathStepperBase::setPath` (08d03dac), registers only. With standard flags the address of the second normal coordinate (8(r14)) stays
-  in r4 for the whole function where the original forms it at each use; `-fno-caller-saves` fixes that and leaves r2/r3 and r4/r7 swapped
-  in the point sums and the plain loop, plus the order of two stores after the scaling. The third parameter is the `CGPathBuffer` with
-  `reserve(count)` inline (`-fcheck-new`), the fourth the sideways offset in 16.16, `m_smoothing` 64, 128 or 192 adds points in the
-  middle. The condition with `reserve` needs `(...) + 0`, the result is one `isValid` variable, the squares are named variables before the
-  length, the third middle point adds `points[i + 1]` first, and the sums for `points[0]` go through an int (`pointX += y.truncated()`).
-  Tried: the coordinates as a struct, an array, copies and references, by-value helpers, the sums reversed, `const` parameters, a shared
-  loop counter, `truncated()` with a local, all the scaling orders, twenty single flags.
-
-  Draft `out/w/setPath_f.cc` of the t3/mmi-opus13 worktree: 13 lines, 0 without registers, 657 of 657. Also ruled out: 5 inline helpers,
-  16 loop forms, 180 forms of the group for the middle points, all pairs of flags, the source of `m_points`, every `const`.
-
 
 - `CG3DRectangleSet::edgeCollapse` (08d0c410): everything matches except the flag of the inner loop, which is in r13 for the guard of
   the loop (ours r1), and the `mov #1,r1; tst r1,r1` of the outer `do while` (ours folded). Shape: `isDone` tested by

@@ -170,6 +170,14 @@ void CGHydraInterfaceStub::notifyAttribute(unsigned id)
     }
 }
 
+void CGHydraInterfaceStub::updatePreferredScale(int scale)
+{
+    if (m_scaleState == Valid && m_scale == scale)
+        return;
+    m_scale = scale;
+    notifyAttribute(0xc0000004);
+}
+
 void CGHydraInterfaceStub::updateErrorPending(const SGErrorPending &error)
 {
     if (m_errorState == Valid && m_error == error)
