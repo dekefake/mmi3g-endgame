@@ -96,12 +96,19 @@ struct item12 {
 
 struct item14 {
     const struct itemType *type;
-    int x4[44];
+    int x4;
+    int x8;
+    int xc[25];
+    int image;
+    int x74[19];
+    int margins;
 };
 
 struct item15 {
     const struct itemType *type;
     int x4;
+    int x8[20];
+    int image;
 };
 
 struct item16 {
@@ -117,7 +124,8 @@ struct item17 {
 
 struct item21 {
     const struct itemType *type;
-    int x4[5];
+    unsigned x4;
+    int x8[4];
     int x18;
     int margins;
 };
@@ -213,7 +221,8 @@ struct item36 {
 
 struct item37 {
     const struct itemType *type;
-    int x4[9];
+    int x4;
+    int x8[8];
     int x28;
     int x2c[2];
 };
@@ -235,11 +244,89 @@ struct item13 {
     unsigned flags;
     int first;
     struct itemRect rect;
-    int last;
-    int x24[7];
+    int x20;
+    int x24[5];
+    int style;
+    int x3c;
     int margins;
     int x44[31];
     int xc0;
 };
+
+struct item29 {
+    const struct itemType *type;
+    int x4;
+    int x8;
+};
+
+struct item18 {
+    const struct itemType *type;
+    int x4;
+    int x8;
+    int xc;
+    int x10[11];
+    int style;
+};
+
+struct positioned {
+    const struct itemType *type;
+    unsigned x4;
+    int x8;
+    int xc;
+    int x10[5];
+    int x24;
+};
+
+struct markedBox {
+    const struct itemType *type;
+    int x4[4];
+    unsigned x14;
+};
+
+struct inlineItem {
+    const struct itemType *type;
+    int x4[5];
+    int style;
+    int anchor;
+    int x20;
+};
+
+struct itemStyle {
+    int x0[5];
+    int image;
+};
+
+struct item20 {
+    const struct itemType *type;
+    int x4;
+    int x8;
+    int xc;
+    int x10;
+    int x14;
+};
+
+struct item40 {
+    const struct itemType *type;
+    int x4[6];
+};
+
+struct item1 {
+    const struct itemType *type;
+    int x4;
+    char x8;
+    char x9;
+    short xa;
+    int xc;
+    struct text *first;
+    struct text *second;
+};
+
+struct itemStyle *lockBoxInnerStyle(struct itemHeap *heap, int box) __asm__("FUN_08ad0fdc");
+void unlockBoxInnerStyle(struct itemHeap *heap, int box) __asm__("FUN_08ad1028");
+struct itemStyle *lockLineStyle(struct itemHeap *heap, int line) __asm__("FUN_08ad10f0");
+void unlockLineStyle(struct itemHeap *heap, int line) __asm__("FUN_08ad113c");
+struct itemStyle *lockPageInnerStyle(struct itemHeap *heap, int box) __asm__("FUN_08ad1318");
+void unlockPageInnerStyle(struct itemHeap *heap, int box) __asm__("FUN_08ad1364");
+void releaseImage(struct browser *browser, int image) __asm__("FUN_08a8f710");
 
 #endif

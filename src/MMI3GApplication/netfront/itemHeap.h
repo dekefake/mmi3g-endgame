@@ -9,7 +9,17 @@ struct itemType {
     unsigned flags;
 };
 
-struct browser;
+struct browser {
+    int x0[294];
+    int strings;
+};
+
+struct layoutPage {
+    int x0;
+    unsigned flags;
+    int x8[141];
+    int floatingCount;
+};
 
 struct itemHeap {
     int **pages;
@@ -22,9 +32,12 @@ struct itemHeap {
     int x18;
     int x1c;
     unsigned flags;
-    int x24[7];
+    int x24[6];
+    struct layoutPage *page;
     struct browser *browser;
-    int x44[37];
+    int x44[13];
+    int fixedCount;
+    int x7c[23];
     int **stylePages;
 };
 
@@ -37,14 +50,23 @@ int allocItem(struct itemHeap *heap, int size) __asm__("FUN_08a6c3e4");
 char *itemBlock(struct itemHeap *heap, int item) __asm__("FUN_08b04d18");
 char *lockItemBlock(struct itemHeap *heap, int item, int mode) __asm__("FUN_08b04cc8");
 void unlockPage(int *page) __asm__("FUN_08b03ea8");
-void *memcpy(void *to, const void *from, unsigned size);
+void *memcpy(void *to, const void *from, unsigned size) __asm__("FUN_08049910");
 void freeItem(struct itemHeap *heap, int item) __asm__("FUN_08a6c740");
 int itemKind(struct itemHeap *heap, int item) __asm__("FUN_08acf74c");
+void initString(struct text **string, int *pool) __asm__("FUN_08b91100");
+int setString(struct text **string, struct text *text, int *pool) __asm__("FUN_08b91290");
 
 #define ITEM(heap, item) ((void *)(itemBlock(heap, item) + (heap)->headerSize))
 #define ITEM_PAGE(heap, item) ((heap)->pages[(int)(item) >> 12 & 0xfffff])
-#define ITEM_FIELD(heap, item, type, field) \
-    (*(int *)(*ITEM_PAGE(heap, (item) + (unsigned)&((type *)0)->field) + \
-              ((item) + (unsigned)&((type *)0)->field & 0xfff)))
+#define ITEM_WORD(heap, address) (*(int *)(*ITEM_PAGE(heap, address) + ((address) & 0xfff)))
+#define ITEM_NEXT(heap, item) ITEM_WORD(heap, (item) + 4)
+#define ITEM_PARENT(heap, item) ITEM_WORD(heap, (item) + 8)
+#define ITEM_FIRST(heap, item) ITEM_WORD(heap, (item) + 12)
+
+int itemPrevious(struct itemHeap *heap, int item) __asm__("FUN_08a6c694");
+void insertItem(struct itemHeap *heap, int parent, int before, int item) __asm__("FUN_08a6c5a8");
+void replaceItem(struct itemHeap *heap, int item, int before, int by) __asm__("FUN_08a6c4d4");
+int itemOwner(struct itemHeap *heap, int item) __asm__("FUN_08a6c70c");
+unsigned itemFlags(struct itemHeap *heap, int item) __asm__("FUN_08acf774");
 
 #endif

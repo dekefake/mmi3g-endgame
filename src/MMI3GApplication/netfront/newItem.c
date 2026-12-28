@@ -35,6 +35,7 @@ extern const struct itemType d_0977ad3c;
 extern const struct itemType d_0977ad34;
 extern const struct itemType d_0977ad2c;
 extern const struct itemType d_0977ad24;
+extern const struct itemType d_0977ae04, d_0977adfc, d_0977adf4, d_0977ad14, d_0977ad7c, d_0977ad74, d_0977ad6c;
 
 int newItem4(struct itemHeap *heap, int x4, int x8, int xc, int x10) __asm__("FUN_08acf938");
 int newItem4(struct itemHeap *heap, int x4, int x8, int xc, int x10)
@@ -494,4 +495,110 @@ int newItem38(struct itemHeap *heap, int x4, int x1c, int x20)
         p->x24 = 0;
     }
     return item;
+}
+
+int newItem19(struct itemHeap *heap, struct item20 *from) __asm__("FUN_08acfee4");
+int newItem19(struct itemHeap *heap, struct item20 *from)
+{
+    int item = allocItem(heap, sizeof(struct item20));
+    struct item20 *p;
+
+    if (item) {
+        p = ITEM(heap, item);
+        if (!from) {
+            p->x8 = 1;
+            p->x14 = -1;
+        } else {
+            memcpy(p, from, sizeof(struct item20));
+        }
+        p->type = &d_0977ae04;
+    }
+    return item;
+}
+
+int newItem20(struct itemHeap *heap, struct item20 *from, unsigned flags) __asm__("FUN_08acff58");
+int newItem20(struct itemHeap *heap, struct item20 *from, unsigned flags)
+{
+    int item = allocItem(heap, sizeof(struct item20));
+    struct item20 *p;
+
+    if (item) {
+        p = ITEM(heap, item);
+        if (!from) {
+            p->x8 = 1;
+            p->x14 = -1;
+        } else {
+            memcpy(p, from, sizeof(struct item20));
+        }
+        p->type = flags >> 30 & 1 ? &d_0977adfc : &d_0977adf4;
+    }
+    return item;
+}
+
+int copyItem40(struct itemHeap *heap, struct item40 *from) __asm__("FUN_08ad0be0");
+int copyItem40(struct itemHeap *heap, struct item40 *from)
+{
+    int item = allocItem(heap, sizeof(struct item40));
+    struct item40 *p;
+
+    if (item) {
+        p = ITEM(heap, item);
+        memcpy(p, from, sizeof(struct item40));
+        p->type = &d_0977ad14;
+    }
+    return item;
+}
+
+int newItem30(struct itemHeap *heap, struct text *first, struct text *second) __asm__("FUN_08ad05a0");
+int newItem30(struct itemHeap *heap, struct text *first, struct text *second)
+{
+    int item = allocItem(heap, sizeof(struct item1));
+    struct item1 *p;
+
+    if (item) {
+        p = (struct item1 *)(lockItemBlock(heap, item, 0) + heap->headerSize);
+        p->type = &d_0977ad7c;
+        p->x8 = 0;
+        p->x9 = 14;
+        p->xa = 0;
+        initString(&p->first, &heap->browser->strings);
+        initString(&p->second, &heap->browser->strings);
+        if (first && !setString(&p->first, first, &heap->browser->strings)
+            || second && !setString(&p->second, second, &heap->browser->strings))
+            goto failed;
+        p->x4 = 0;
+        p->xc = 0;
+        unlockPage(ITEM_PAGE(heap, item));
+    }
+    return item;
+failed:
+    unlockPage(ITEM_PAGE(heap, item));
+    return 0;
+}
+
+int newItem1(struct itemHeap *heap, struct text *first, struct text *second, int element) __asm__("FUN_08ad06bc");
+int newItem1(struct itemHeap *heap, struct text *first, struct text *second, int element)
+{
+    int item = allocItem(heap, sizeof(struct item1));
+    struct item1 *p;
+
+    if (item) {
+        p = (struct item1 *)(lockItemBlock(heap, item, 0) + heap->headerSize);
+        p->type = element == 8 ? &d_0977ad74 : &d_0977ad6c;
+        p->x8 = 0;
+        p->x9 = 14;
+        p->xa = 0;
+        initString(&p->first, &heap->browser->strings);
+        initString(&p->second, &heap->browser->strings);
+        if (first && !setString(&p->first, first, &heap->browser->strings)
+            || second && !setString(&p->second, second, &heap->browser->strings))
+            goto failed;
+        p->x4 = 0;
+        p->xc = 0;
+        unlockPage(ITEM_PAGE(heap, item));
+    }
+    return item;
+failed:
+    unlockPage(ITEM_PAGE(heap, item));
+    return 0;
 }

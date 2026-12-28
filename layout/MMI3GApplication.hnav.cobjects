@@ -12063,3 +12063,5 @@ split src/MMI3GApplication/thunks/view.cc
 split src/MMI3GApplication/thunks/xac.cc
 split src/MMI3GApplication/netfront/itemMargins.c
 split src/MMI3GApplication/netfront/newItem.c
+split src/MMI3GApplication/netfront/itemStyleLock.c
+split src/MMI3GApplication/netfront/removeItem.c
