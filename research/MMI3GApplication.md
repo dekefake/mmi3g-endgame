@@ -3348,7 +3348,6 @@ Parked functions, each complete in logic; the number is the differing lines.
   result reference's address is cached, `isUnified` in r12, ours r10).
 - Parked in the text functions: `08e7e500` (`readCharacter`, right size, 34 lines, registers only: an `unsigned` bit test helper for bit 7, one
   `char` for the function that holds the last byte, two more in the four byte arm; the firmware has them in r1, r2, r3, ours in r3, r1, r2).
-- Parked: `08e787bc` (`reportError`: `code` and the old flag swap r9 and r10; `const` parameters ruled out).
 
 ## Navigation database manager and CDM (0x8e90000-0x8ebffff, `nav/cdm*`, `nav/CCdm*`, `nav/dbm*`, `nav/xac*`, `nav/nav*`)
 
@@ -3442,9 +3441,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   - `08f02818` (`CLimDetailGet::handleRequest`), 309 against 310, 39 lines from one store: `data->m_flags = 0` has the base in r0 and the offset in
     r1, which makes r0 a reload register for the whole function. Ruled out: orders, chained assignment, `result` as the zero, inline setters and
     `isSet(0)`, pointer, reference and `job->m_data` as the base.
-  - `08f0930c` (`CLwtManager` constructor), 109 against 111, 6 lines with `CLwtColumns` as the type of the columns: `this + 44` for the database
-    monitor is computed before the call of `getQueue` here, after it in the firmware. Ruled out: reference, `int` or converted queue argument, default
-    argument, inline constructors, a derived class or a member struct around the monitor, `-fcheck-new`.
 
 ## Map style and name functions (0x927-0x928, `mapviewer/`)
 
