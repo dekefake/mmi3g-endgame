@@ -3642,8 +3642,6 @@ Differences are the number of instructions of the best draft that differ.
   reads the 1 it then holds; with `int width = 1` as the third argument ours does so and stores that 1 into `m_isEnabled` of the second block. Ruled out:
   294 combinations of counter, width and height variables, their places, `++` before, after or separate, types of counter and parameter (600), `while (0)`,
   inline helpers for the shared block (125), counter structs, `-fno-gcse`. Draft: `out/w/views_f.cc`, header changes `out/w/views_headers.patch`.
-- The bodies layout is wrong for `08da15dc` (event handler of the navigation device listener): the `case` blocks `08da168c..08da1748` are in
-  no range.
 
 
 ## MOST subsystem (0x8dd0000-0x8dfffff, `nav/CGMOST*`, `nav/CHBMOST*`, `nav/CGDevice*`)
