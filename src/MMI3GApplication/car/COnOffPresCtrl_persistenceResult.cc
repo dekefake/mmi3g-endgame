@@ -73,7 +73,7 @@ void COnOffPresCtrl::processPersistenceResult(const SOnOffEvent *e)
                 responseWritten(id, key);
                 break;
             case 3:
-                response3(id, key);
+                processPersistenceEventIoc(this, id, key);
                 break;
             case 4:
                 response4(id, key);

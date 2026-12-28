@@ -1275,6 +1275,7 @@ split src/MMI3GApplication/hb/CHBCharacterTable.cc
 split src/MMI3GApplication/hb/convertUtf.cc
 split src/MMI3GApplication/hb/ch_hash.cc
 split src/MMI3GApplication/hb/CHBDateAndTime.cc
+08c7c6b8 src/MMI3GApplication/hb/splitTime.cc .rodata=09808108
 split src/MMI3GApplication/hb/ch_map.cc
 split src/MMI3GApplication/hb/CHBCaseMapping.cc
 split src/MMI3GApplication/hb/CHBSharedMemory.cc
@@ -7249,6 +7250,7 @@ split src/MMI3GApplication/car/comfortRequestFanOut.cc
 split src/MMI3GApplication/car/kombiRequestFanOut.cc
 split src/MMI3GApplication/car/flagBits.cc
 split src/MMI3GApplication/car/COnOffPresCtrl.cc
+split src/MMI3GApplication/car/COnOffPresCtrl_persistenceEvent.cc
 split src/MMI3GApplication/car/COnOffPresCtrl_persistenceResult.cc
 split src/MMI3GApplication/car/COnOffPresCtrl_readInt.cc
 split src/MMI3GApplication/car/COnOffPresCtrl_parkingSystem.cc

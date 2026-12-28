@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: memcpy=0x08049910 sprintf=0x0804bf58 strcat=0x0804a8ec strlen=0x0804cc08 strcmp=0x0804bcd4 */
+/* asmtree-syms: _ZN14CISLitIteratorC1Ev=0x08cc7440 _ZN17CISLitBlockReaderC2Ev=0x08ccf6a4 _ZN12CISLitReaderC1Ev=0x08cd0698 _ZN17CISLitRangeReaderC1Ev=0x08cc73fc _ZN17CISLitReaderStateC1Ev=0x08cc73ac _ZN14CISLitLocationC1Ev=0x0822c3c6 _ZN10CISLitAreaC1Ev=0x08301d74 memcpy=0x08049910 sprintf=0x0804bf58 strcat=0x0804a8ec strlen=0x0804cc08 strcmp=0x0804bcd4 */
 #include "CISLitIterator.h"
 #include "CISLitHouseNumber.h"
 
@@ -33,6 +33,67 @@ static inline int isElement(int result, int attribute, int expectedResult, int e
 static inline int isAtMost(int value, int limit) { return value <= limit; }
 
 static inline int isPositive(unsigned size) { return size != 0; }
+
+CISLitIterator::CISLitIterator()
+{
+    m_recordAmount = (unsigned short)-1;
+    int invalid = -1;
+    m_blockSize = 0;
+    m_tree = 0;
+    m_isRestored = 0;
+    m_recordNumber = 0;
+    m_recordType = 0;
+    m_index.m_text = invalid;
+    m_index.m_element = invalid;
+    m_index.m_part = invalid;
+    m_index.m_isFirst = 1;
+    m_elementIndex = invalid;
+    m_firstElement = invalid;
+    m_locationKind = 0;
+    m_block = invalid;
+    m_nestedIndex = 0;
+    m_poiKey = 0;
+    m_lowestValue = 0;
+    m_highestValue = 0;
+    m_textAmount = 0;
+    m_elementAmount = 0;
+    m_separator = '%';
+    m_nameLength = 0;
+    m_flagsPoi = 0;
+    m_flagsStreet = 0;
+    m_flagsCity = 0;
+    m_flagsArea = 0;
+    m_categoryAmount = 0;
+    m_side = 0;
+    m_sideText = 0;
+    m_priority = 0;
+    m_poiAmount = 0;
+    m_tileX = 0;
+    m_firstTile = 0;
+    m_lastTile = 0;
+    m_tileAmount = 0;
+    m_tileKind = -1;
+    m_tileWidth = 0;
+    m_featureAmount = 0;
+    m_featureMaximum = 0;
+    m_isTextCompressed = 0;
+    m_features = 0;
+    m_textOffset = 0;
+    m_isNameCompressed = 0;
+    m_rawText = 0;
+    m_tileY = 0;
+    m_tileLevel = 0;
+    m_tileSize = 0;
+    m_text[0] = 0;
+    m_number[0] = 0;
+    m_name[0] = 0;
+    m_hasName = 0;
+    m_rawTextSize = 0;
+    m_rawTextEncoding = 0;
+    m_isHidden = 0;
+    m_categoryTypeAmount = 0;
+    m_categoryTypes[0] = 0;
+}
 
 void CISLitIterator::start()
 {

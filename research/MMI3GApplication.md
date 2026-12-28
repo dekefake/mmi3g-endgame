@@ -2472,15 +2472,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   `COnOffPresCtrl_ctor.cc`. `COnOffPresCtrl_kombi.cc` still declares its own view of the class; its date/time at
   `+2028`/`+2032` are the header's `date`/`time`, and its `clockActive`/`timeValid`/`dateValid` at `+2040..2048`
   the header's `networkPending`/`networkUp`/`networkReady`.
-- Parked: `088dbebc` (`COnOffPresCtrl` persistence response switch on `0x80000000..5` by key): only the `KeyHwInfo` case
-  differs, by one line: the `hwIndex` load comes before the `extu.b` of the low byte. The registers match with `COnOffPresCtrl *const self` and
-  the reference to the variant bound after the high byte is read (`high = dataAt(1); VT &variant = self->m_1994; low = dataAt(2); low += high << 8;
-  t.info(text, self->m_1992, (unsigned short)(variant = low))`). Needs a `CHBString` behind `data` in `CPersistenceBroker`.
-  Known shapes: a free function on `self`; `value` set in both the error and the read branch and tested after the join
-  (else `&self->broker` is shared); `if (mode == 0 && ..) {} if (mode != 0 && ..) {}` in sequence; a `CPersistencySysListener *`
-  local before `0903053c`, which returns int; `struct stat` declared for the whole case and again inside the mount branch;
-  the high byte as `unsigned short` of a signed char. Ruled out for the last line: types of the bytes and the sum, inline trace and
-  store helpers, `const` parameters (1,900 forms).
 
 ## Round mmi-r3 (0x846fdd4-0x86dab70, `famr3/`, `tools/famtpl/famr3_*.in`, `tools/genviewlistctor.py`)
 
@@ -2830,9 +2821,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 
   From the dumps: the zero is a QImode pseudo that must be born before the index constant; a zero local at the function start gets
   r2 and the offset r1, but loses the indexed address. 64-bit, struct and union zeros and setters ruled out too.
-- Parked: `08c6cd50` (CHBLogFuncCreateDataChannel::start: create a session, enter the mother channel, set the function id, select the
-  result parameters, send): only the reload register of the initial `senderHandle = 0` differs, firmware `r0`, ours `r1`; ruled
-  out: conditional and late initialisation, zero locals, early returns, nested conditions.
 - Skipped: `08c53250`-`08c53e2c` (11 functions before the MOST framework) are browser text-style code.
 
 - `08784ef0` (`CPIPodPlayerPresCtrl` constructor: base `087ad560(this, config)`, `08463170(this + 32)`, four vptrs,
@@ -3043,14 +3031,6 @@ Parked:
     `this`, a reference to `m_config`, inverted condition, `-fno-gcse`, `-frerun-cse-after-loop`, the `-fno-cse-*` flags.
   - A sweep of 29 optimisation flags did not improve `08fe3d38`.
 
-- `08c7c6b8` (time of day with a zone from microseconds): 28 instructions. Needs the literal `zone * 3600000000ULL`
-  (a constant at `09808108`, so its own file with `.rodata=09808108`), a separate u64 `local`, and
-  `remainder(local, 1000000)` before `seconds = local / 1000000`. The firmware keeps a second copy of `zone` in `r6`.
-  An inline helper that takes `(total, hours &, minutes &, seconds &)` gives the spilled addresses of the bytes. Ruled out: about 80 forms of the
-  divisions, helpers and locals, and 900 forms of the zone product.
-- `08c7c970` (`CHBDateAndTime::set(date, time, zone)`): 11 instructions, register names only (8 with a u64 day count).
-  The body is `daysOfDate(date) * microsecondsPerDay + time.toMicroseconds(zone)`. Ruled out: inline and reference
-  multiply helpers, locals, operand order. Read from the dumps (draft `out/drafts/08c7c970.cc`, 22 lines): the firmware has the zero-extended day count as a 64-bit value in r1:r2 and the constant in r3:r4 (so `mov r8,r4` waits); ours leaves the day count to global (r6:r7) after local gave the constant r1:r2. Ruled out besides: signed 64-bit, the product in a local, the sum in two statements.
 - Not functions of their own: `08c74f84`, `08c77fd4` and `08c7d6e0` are static-init glue. The bodies layout starts three
   character comparers four bytes late: `08c7a19c`, `08c7a1b2` and `08c7a1de` should be `08c7a198`, `08c7a1ae` and
   `08c7a1da`.
@@ -3472,9 +3452,7 @@ Parked functions, each complete in logic; the differences are what is left after
 
 Differences are the number of instructions of the best draft that differ.
 
-- Order or scheduling only: `08cb03a4` 2, `08cb8a7c` route matcher constructor (one store) 1, `08cb1600` read 3, `08cbead4` 3, `08cb54d8` init_nach_laden 4, `08cd1eac` setValue (copy of
-  `this` later) 4 (one `mov #0,r0` too many after the failed `parseNext`; the body behind `isValued` is an inlined
-  function with its own `this`, the search loop sets a `found` flag; `const` parameters and return forms tried), `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
+- Order or scheduling only: `08cb03a4` 2, `08cb8a7c` route matcher constructor (one store) 1, `08cb1600` read 3, `08cbead4` 3, `08cb54d8` init_nach_laden 4, `08cba5f0` getFirstUnconvertedRoutePart (stores around the visible block) 5, `08cd060c`
   getDistance 5, `08cc4b38` reAlloc 9, `08cc11d4` converted route constructor 12, `08cba878`
   knot killer constructor (argument loads earlier) 14. Statement orders were searched.
 - One instruction more or fewer: `08cbe318`, `08cc3250`: an
@@ -3484,19 +3462,13 @@ Differences are the number of instructions of the best draft that differ.
 - Same code, registers swapped: `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48. Declaration
   order, extra locals and `*const` were tried.
 - `08cd72e0` enter 80: `index` is spilled in the firmware and stays in a register in ours.
-- `08cd162c` search constructor 3: order of the last member stores (5,500 orders of the assignments tried: one zero store stays too early).
-- `08cb3e70` tile element iterator 5: the zero of the `short` at 12 is a separate constant.
 - `08cdb82c` 12: loop over array constructors tested at the bottom. `08cdbf04` 6: zero kept in r8.
-- `08cd1d74` loadTree 16: the first type and tile test stands before the `do` loop. The flags word loaded again for each bit is a getter that
-  shifts a copy in place (`unsigned f = flags; f >>= bit; f &= 1; return f;`).
-- `08cd3750` collectTexts 5: stack slots of three temporaries only, firmware location 0, end 8, start 16; ours has start 8 and end 16. Copies,
-  wrappers and nested temporaries didn't change it.
 
 - `08ccb53c` 6: `not; and #1` where ours gives `xor`. `08ccded8` 37: column address before the increment.
 - `08cd2ce8` findCrossing 14:
   result variable folded in ours.
 - Further away, structure right: `08ccf6a4` 8, `08ccda44` 12, `08cd524c` 7, `08cd324c` 7, `08cc4e78` 16, `08ccc38c` 21, `08ccd97c` 23,
-  `08cc7440` 26, `08cd14a0` 28, `08cb0964` loadDirectory 19,
+  `08cd14a0` 28, `08cb0964` loadDirectory 19,
   `08cbbc40` Reset 15, `08cbeb68` 10, `08cbdf60` 25, `08cbc0a0` copyFrom 39,
   `08cbc5c8` 110.
 
@@ -3627,7 +3599,7 @@ Differences are the number of instructions of the best draft that differ.
   firmware keeps the position in `r13`/`r11` and both fixed y values in `r12`/`r8`, and spills the entry pointer and both bit
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
-- Swept without a match over `08c7c970`, `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
+- Swept without a match over `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
   `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
 - `08d57f54` (plots a `CGManeuverTile`): 7 lines, one thing. For the slip roads the firmware loads `m_streets` and `m_nodes` for the end
@@ -3643,8 +3615,6 @@ Differences are the number of instructions of the best draft that differ.
   Ruled out: a size by value (adds a `memcpy`), members and helpers for the comparison.
 
 - Raw route (`CGdbRawRouteContent*.cc`):
-  - `08ca2634` `CGTrailController::findRange` (-5 +5): the zero of the two flags is loaded into `r0` ahead of the trace scope's stores, ours
-    into `r1` after them. Ruled out: order, type and position of the flags, a shared zero, clearing helpers, an info pointer.
   - `08ca85c4` `convertPosition` (-160 +176, mostly shifted pool offsets): `switch` on the source unit, inside it on the target unit, cases in the order
     2, 1, 3, 4, 5, `goto done`, scale factors as `double` locals. The converted longitude is always in `r1` and the latitude in `r0`; from unit 3
     the latitude comes first and each constant is loaded just before its use. Ruled out: temporaries per case or shared by all, literal factors, helpers.

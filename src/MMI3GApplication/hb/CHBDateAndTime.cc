@@ -81,6 +81,16 @@ unsigned daysOfDate(const CHBDate &date)
     return days;
 }
 
+inline unsigned long long multiply(const unsigned &count, const unsigned long long &factor)
+{
+    return count * factor;
+}
+
+void CHBDateAndTime::set(const CHBDate &date, const CHBTime &time, int zone)
+{
+    m_microseconds = multiply(daysOfDate(date), microsecondsPerDay) + time.toMicroseconds(zone);
+}
+
 void CHBDateAndTime::set(unsigned short year, unsigned char month, unsigned char day, unsigned char hours, unsigned char minutes, unsigned char seconds, unsigned microseconds)
 {
     CHBDate date(year, month, day);

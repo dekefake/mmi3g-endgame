@@ -394,6 +394,8 @@ struct CPersistenceBroker {
     int m_pending;
     int m_intValue;
     CSPHPersistenceData data;
+    CHBString m_stringValue;
+    const CHBString &stringValue() const { return m_stringValue; }
     const int &pending() const { return m_pending; }
     const int &intValue() const { return m_intValue; }
     const int &key() const { return m_key; }
@@ -822,7 +824,7 @@ struct COnOffPresCtrl : COnOffOwner, CPresCtrlBase, CListener, CPowerStateListen
     void responseInitNetwork(bool success) __asm__("FUN_088d7854");
     void processPersistenceResult(const SOnOffEvent *e) __asm__("FUN_088dc39c");
     void responseWritten(int result, int id) __asm__("FUN_088da6b4");
-    void response3(int result, int id) __asm__("FUN_088dbebc");
+    static void processPersistenceEventIoc(COnOffPresCtrl *self, int result, int id) __asm__("FUN_088dbebc");
     void response4(int result, int id) __asm__("FUN_088d81a0");
 };
 

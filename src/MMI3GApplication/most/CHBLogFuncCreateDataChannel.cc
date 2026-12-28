@@ -32,6 +32,20 @@ void CHBLogFuncCreateDataChannel::initParams(CHBMethodSession *session)
     }
 }
 
+unsigned short CHBLogFuncCreateDataChannel::start(CHBLogFuncMotherDataChannel *mother)
+{
+    int session = 0;
+    unsigned short senderHandle = session;
+    if (mother) {
+        session = createSession();
+        senderHandle = session;
+        m_requests.insert(senderHandle, mother);
+        if (setFunctionId(senderHandle, mother->functionId()) && selectResult(senderHandle))
+            sendAck(senderHandle);
+    }
+    return senderHandle;
+}
+
 void CHBLogFuncCreateDataChannel::readERRORACKMessage(CHBMessageStream *stream)
 {
     unsigned short senderHandle = 0xffff;
