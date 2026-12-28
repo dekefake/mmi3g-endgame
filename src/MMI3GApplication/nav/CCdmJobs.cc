@@ -10,19 +10,51 @@ void reportState(int state, const char *text) __asm__("FUN_08e9031c");
 
 extern const CNavTraceChannel cdmWarning __asm__("d_09a5bbf4");
 
+extern const char executeInitFailedText[] __asm__("s_0987e178");
+extern const char executeNoDetachJobText[] __asm__("s_0987e1a0");
+extern const char attachCDText[] __asm__("s_0987e1c4");
 extern const char detachDBText[] __asm__("s_0987ed88");
 extern const char executeReadAlignedStartDestText[] __asm__("s_0987edd0");
 extern const char executeReadJobReturnsOKText[] __asm__("s_0987ee14");
 extern const char executeReadJobReturnsWithText[] __asm__("s_0987ee38");
 
-inline int hasFile(const CCdmDetachJob *job, const CCdmDatabaseFiles::SFile &file, int count)
+int CCdmAttachJob::execute()
 {
-    for (int i = 0; i < count; i++) {
-        const CCdmDetachJob::SFile &detached = job->m_files[i];
-        if (detached.m_size == file.m_size && detached.m_region == file.m_region)
-            return 1;
+    if (!m_detachJob)
+        return -1;
+    int result = CDM_OK;
+    m_detachJob->m_isDetached = result;
+    CCdmMultiDatabaseAccess *access = getMultiDatabaseAccess();
+    if (!access->init(1))
+        CDM_TRACE(cdmWarning, executeInitFailedText);
+    const CCdmDatabaseFiles *files = access->getFiles();
+    const CCdmDetachJob *job = m_detachJob;
+    if (!job) {
+        CDM_TRACE(cdmWarning, executeNoDetachJobText);
+        return -1;
     }
-    return 0;
+    int count = job->m_count;
+    if (count != files->m_count) {
+        reportState(8, attachCDText);
+        return 0;
+    }
+    for (int i = result; i < count; i++) {
+        const CCdmDatabaseFiles::SFile &file = files->m_files[i];
+        int isFound = 0;
+        for (int j = isFound; j < count; j++) {
+            const CCdmDetachJob::SFile &detached = job->m_files[j];
+            if (file.m_size == detached.m_size && file.m_region == detached.m_region) {
+                isFound = 1;
+                break;
+            }
+        }
+        if (!isFound) {
+            reportState(8, attachCDText);
+            return 0;
+        }
+    }
+    reportState(6, attachCDText);
+    return result;
 }
 
 int CCdmDetachJob::execute()

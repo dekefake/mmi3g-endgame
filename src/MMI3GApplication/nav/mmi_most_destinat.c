@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -std=gnu99 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/tmc */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: __movstrSI12_i4=0x0804d180 strchr=0x0804ce00 strcmp=0x0804bcd4 */
 #include "mmiMostLocin.h"
+
+enum { NAME_SIZE = 224, ANY_NAME = 0x3ffff };
 
 typedef struct SMostLinkAttributes {
     STmcPosition m_position;
@@ -23,6 +25,10 @@ typedef struct SMostStart {
 } SMostStart;
 
 extern const char s_file[] __asm__("s_09918dc0");
+extern const char s_setFailed[] __asm__("s_09918e84");
+extern const char s_found[] __asm__("s_09918e9c");
+extern const char s_notFound[] __asm__("s_09918ebc");
+extern const char s_isDifferent[] __asm__("s_09918edc");
 extern const char s_addFailed[] __asm__("s_09918f04");
 extern const char s_expandFailed[] __asm__("s_09918f24");
 extern const char s_noStore[] __asm__("s_09918f58");
@@ -33,6 +39,10 @@ extern const char s_viaError[] __asm__("s_09918fd4");
 extern const char s_internal[] __asm__("s_09918ff8");
 extern const char s_noInternal[] __asm__("s_09919010");
 
+int strcmp(const char *first, const char *second);
+char *strchr(const char *text, int character);
+int readLocation(SMostLocin *locin, const char *name, const char *expanded) __asm__("FUN_0938fc38");
+int getRefinedText(const SMostLocin *locin, char *text, int size) __asm__("FUN_0938fca0");
 int readStart(SMostStart **start) __asm__("FUN_08ef7120");
 int xacFirstAttribute(unsigned segment, unsigned direction, SMostLinkAttributes *attributes) __asm__("FUN_082731a4");
 int addWay(SMostWays *ways, unsigned segment) __asm__("FUN_08ece6dc");
@@ -56,6 +66,57 @@ int mostFindName(SMostOwner *owner, const char *name, const char *expanded, int 
 int mostAddVia(int x, int y, int radius, SMostAreas *areas) __asm__("FUN_08ef33d4");
 int mostAddWay(int page, unsigned link, int isSimple, SMostWays *ways) __asm__("FUN_08ef3440");
 int mostLoadWays(SMostOwner *owner, SMostAreas *areas) __asm__("FUN_08ef3520");
+
+static inline int getCurrentId(const SMostLocin *locin)
+{
+    int id = ANY_NAME;
+    if (locin->m_current >= 0)
+        id = locin->m_ids[locin->m_current];
+    return id;
+}
+
+int mostSelectName(SMostLocin *locin, const char *name, const char *expanded, int *id)
+{
+    char text[NAME_SIZE];
+    int result = -1;
+    if (!locin) {
+        navTrace(&mostError, s_file, 825, -100);
+        return -100;
+    }
+    if (!name) {
+        navTrace(&mostError, s_file, 826, -101);
+        return -101;
+    }
+    if (readLocation(locin, name, expanded)) {
+        navTrace(&mostDebug, s_setFailed, name);
+        navTrace(&mostWarning, s_file, 834, -1);
+        return -1;
+    }
+    navTrace(&mostDebug, s_found, name, locin->m_amount);
+    if (getRefinedText(locin, text, sizeof text) <= 0) {
+        navTrace(&mostDebug, s_notFound, name);
+        navTrace(&mostWarning, s_file, 845, -2);
+        return -2;
+    }
+    if (strcmp(name, text)) {
+        navTrace(&mostDebug, s_isDifferent, name, text);
+        return 0;
+    }
+    if (expanded && locin->m_expand) {
+        if (locin->m_expand(locin, getCurrentId(locin), text, sizeof text)) {
+            navTrace(&mostWarning, s_file, 856, -3);
+            return -3;
+        }
+        if (strcmp(expanded, text))
+            return 0;
+        result = 1;
+    }
+    if (strchr(name, '['))
+        result = 1;
+    if (id)
+        *id = getCurrentId(locin);
+    return result < 0 ? locin->m_amount : result;
+}
 
 int mostFindName(SMostOwner *owner, const char *name, const char *expanded, int *id, int mode)
 {

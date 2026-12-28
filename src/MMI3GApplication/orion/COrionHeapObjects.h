@@ -86,7 +86,7 @@ public:
     static void operator delete(void *memory) __asm__("FUN_080b6afc");
     static Bool create(SOrionDatabaseIndex &databaseIndex, COrionDatabase &database, COrionIndex *parent,
                        CHeapObjectBasePointer *basePointer, COrionIndex *&index) __asm__("FUN_08ce1688");
-    Bool getContainersInRange(UInt64 from, IOrionContainerVisitor *visitor, UInt64 to) __asm__("FUN_08ce1a1c");
+    Bool getContainersInRange(UInt64 from, UInt64 to, IOrionContainerVisitor *visitor) __asm__("FUN_08ce1a1c");
     Bool getContainer(UInt64 container, COrionContainerPointer &pointer, Bool wait) __asm__("FUN_08ce1bfc");
 
     COrionDatabase *m_database;

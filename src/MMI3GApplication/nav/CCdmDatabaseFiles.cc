@@ -46,6 +46,12 @@ extern const char getDatabasesFromDirectoriesInvalidPathText[] __asm__("s_0987af
 extern const char noFilesInDirectoryFoundText[] __asm__("s_0987afa4");
 extern const char cdmGetDbFromDirectoriesText[] __asm__("s_0987afc8");
 extern const char c2dText[] __asm__("s_0987aff4");
+extern const char driveRootText[] __asm__("s_0987b00c");
+extern const char driveText[] __asm__("s_0987b010");
+extern const char unknownNameText[] __asm__("s_0987b018");
+extern const char mixedFilesText[] __asm__("s_0987b034");
+extern const char imageCountText[] __asm__("s_0987b054");
+extern const char noFilesText[] __asm__("s_0987b084");
 extern const char addDirectoryFiles2ListFoundFileText[] __asm__("s_0987b0b4");
 extern const char addDirectoryFiles2ListIgnoreFileText[] __asm__("s_0987b0dc");
 extern const char canTAddFilesFromText[] __asm__("s_0987b104");
@@ -374,6 +380,81 @@ int CCdmDatabaseFiles::getImageModes()
         releaseCdmMutex(&m_mutex);
     }
     return result;
+}
+
+int CCdmDatabaseFiles::checkConsistency()
+{
+    int hasPath = 0;
+    int hasDatabase = 0;
+    int hasImage = 0;
+    createCdmMutex(&m_mutex);
+    int locked = acquireCdmMutex(&m_mutex);
+    if ((unsigned)(m_count - 1) < MAX_FILES) {
+        for (int i = 0; i < m_count; i++) {
+            char *name = m_files[i].m_name;
+            char *extension = strrchr(name, '.');
+            if (extension && !(cdmCharacterTypes[(unsigned char)extension[1]] & 3)
+                && !(cdmCharacterTypes[(unsigned char)extension[1]] >> 2 & 1))
+                extension = 0;
+            if (!extension) {
+                char *colon = strchr(name, ':');
+                if (colon && colon - name > 0) {
+                    char *rest = colon + 1;
+                    if ((strcmp(driveRootText, rest) == 0 || !*rest) && (cdmCharacterTypes[(unsigned char)colon[-1]] & 3)) {
+                        navPrint(name, NAME_SIZE, driveText, colon[-1]);
+                        m_isDevice = 1;
+                        hasImage = 1;
+                        continue;
+                    }
+                }
+                if (getCdmPathType(name) == 1)
+                    hasPath = 1;
+                else
+                    CDM_TRACE(cdmError, unknownNameText, name);
+            } else {
+                if (isDatabaseName(extension))
+                    hasDatabase = 1;
+                else if (isInNameList(extension, imageExtensions))
+                    hasImage = 1;
+            }
+        }
+    }
+    if (locked >= 0)
+        releaseCdmMutex(&m_mutex);
+    int isDatabase = hasDatabase;
+    __asm__("" : "+r"(isDatabase) : : "r1", "r2");
+    int hasOther = hasPath | isDatabase;
+    if (hasOther & hasImage) {
+        CDM_TRACE(cdmError, mixedFilesText);
+        return 0;
+    }
+    if (CDM_UNLIKELY(hasImage > 0)) {
+        if (m_count > hasImage) {
+            CDM_TRACE(cdmError, imageCountText);
+            return 0;
+        }
+        m_kind = KIND_IMAGE;
+        goto accepted;
+    }
+    if (CDM_UNLIKELY(isDatabase > 0)) {
+        if (m_count == 1) {
+            m_kind = hasDatabase;
+            goto accepted;
+        }
+        if (m_count > 0) {
+            m_kind = KIND_MULTIPLE;
+            goto accepted;
+        }
+    }
+    if (hasPath == 1 && m_count > 0) {
+        m_kind = KIND_MULTIPLE;
+        goto accepted;
+    }
+    CDM_TRACE(cdmError, noFilesText);
+    m_kind = KIND_NONE;
+    return 0;
+accepted:
+    return 1;
 }
 
 void CCdmDatabaseFiles::addDirectoryFiles(const char *directory)

@@ -22,6 +22,8 @@ extern const char s_line[] __asm__("s_0991a030");
 extern const char s_full[] __asm__("s_0991a098");
 extern const char s_noLanguages[] __asm__("s_0991a0b0");
 extern const char s_language[] __asm__("s_0991a0c4");
+extern const char s_speakers[] __asm__("s_0991a0e4");
+extern const char s_speaker[] __asm__("s_0991a0fc");
 extern const char s_dataLanguage[] __asm__("s_0991a0d4");
 extern const char s_version[] __asm__("s_0991a104");
 extern const char s_noFile[] __asm__("s_0991a10c");
@@ -109,6 +111,59 @@ int mostSendDataLanguages(SMostOwner *owner, SMostEvent *event, int isAnswer)
         previous = mostAddText(&result->m_texts, language->m_name, 0, LANGUAGE_CODE(language), previous);
         i++;
         navTrace(&mostDebug, s_dataLanguage, language->m_name);
+    }
+    mostSendResult(owner);
+    return 0;
+}
+
+int mostSendSpeakers(SMostOwner *owner, SMostEvent *event, int isAnswer)
+{
+    char code[4];
+    SMostSpokenLanguage languages[16];
+    SMostText *previous = 0;
+    int index;
+    navTrace(&mostInfo, s_speakers);
+    if (isAnswer) {
+        const SMostOrder *order = owner->m_context->m_order;
+        const SMostLanguageId *id = &order->m_language;
+        index = mostFindLanguage((unsigned char)id->m_high, (unsigned char)id->m_low, (unsigned short)id->m_country);
+    } else {
+        readSpeechLanguage(code);
+        index = mostFindLanguageCode(code);
+    }
+    const SMostLanguage *language = mostGetLanguage(index);
+    SMostOrder *result = mostOpenResult(owner);
+    if (!result) {
+        navTrace(&mostError, s_line, 492, s_full);
+        return -4;
+    }
+    result->m_type = 3020;
+    if (isAnswer)
+        result->m_id = owner->m_context->m_order->m_id;
+    else
+        result->m_id = 0;
+    result->m_speaker = 0;
+    if (language) {
+        SMostSpokenLanguage *spoken;
+        register CTmcTraceLevel *level asm("r4") = &mostDebug;
+        spoken = languages;
+        navTrace(level, s_language, language->m_name);
+        asm("" : : "X"(spoken), "X"(spoken), "X"(spoken), "X"(spoken), "X"(spoken), "X"(spoken));
+        char high = language->m_country[0];
+        unsigned char low = language->m_country[1];
+        asm("" : "+r"(high));
+        int value = high << 24 | low << 16 | language->m_countryCode;
+        int amount = getLanguages(spoken, 16);
+        if (amount > 0) {
+            for (int i = 0; i < amount; i++, spoken++) {
+                if ((unsigned char)language->m_country[0] == spoken->m_high
+                    && (unsigned char)language->m_country[1] == spoken->m_low
+                    && language->m_countryCode == spoken->m_country) {
+                    previous = mostAddText(&result->m_texts, s_speaker, 0, value, previous);
+                    previous->m_4 = i + 1;
+                }
+            }
+        }
     }
     mostSendResult(owner);
     return 0;

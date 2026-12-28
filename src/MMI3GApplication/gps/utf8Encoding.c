@@ -13,6 +13,58 @@ const char *utf8FindLast(const struct STextEncoding *encoding, const char *text,
 int utf8IsSpace(const struct STextEncoding *encoding, const char *text) __asm__("FUN_08e7ee14");
 
 
+static inline int isSet(unsigned value, int bit) { return (value >> bit) & 1; }
+
+int readCharacter(const char *text, int *length)
+{
+    int amount = 0;
+    int code;
+    if (!text) {
+        if (length)
+            *length = amount;
+        return -1;
+    }
+    code = (unsigned char)*text;
+    if (!isSet(code, 7)) {
+        amount = 1;
+    } else if ((code & 0xe0) == 0xc0) {
+        amount = 2;
+        register char last asm("r1");
+        text++;
+        last = *text;
+        code = (code & 0x1f) << 6;
+        int bits = last & 0x3f;
+        asm("" : : "X"(last));
+        code |= bits;
+    } else if ((code & 0xf0) == 0xe0) {
+        amount = 3;
+        text++;
+        char middle = *text++;
+        char last = *text;
+        code = (code & 0xf) << 12;
+        code |= (middle & 0x3f) << 6;
+        code |= last & 0x3f;
+    } else if ((code & 0xf8) == 0xf0) {
+        amount = 4;
+        text++;
+        register char last asm("r1");
+        char second = *text++;
+        char third = *text++;
+        last = *text;
+        code = (code & 7) << 18;
+        code |= (second & 0x3f) << 12;
+        code |= (third & 0x3f) << 6;
+        int bits = last & 0x3f;
+        asm("" : : "X"(last));
+        code |= bits;
+    } else {
+        return -1;
+    }
+    if (length)
+        *length = amount;
+    return code;
+}
+
 int getLengthOf(const char *text, int amount)
 {
     if (!text)

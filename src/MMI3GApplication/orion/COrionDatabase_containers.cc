@@ -9,7 +9,7 @@ Bool COrionDatabase::getContainersInRange(UInt64 from, IOrionContainerVisitor *v
     COrionIndexPointer index(&m_index.m_pointer, &m_indexLoader, m_management, &context);
     if (!index.get())
         return false;
-    return index->getContainersInRange(from, visitor, to);
+    return index->getContainersInRange(from, to, visitor);
 }
 
 Bool COrionDatabase::getContainer(UInt64 container, COrionContainerPointer &pointer, Bool wait)

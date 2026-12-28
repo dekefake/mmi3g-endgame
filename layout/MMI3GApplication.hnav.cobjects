@@ -6174,6 +6174,7 @@ split src/MMI3GApplication/nav/cdmNavCdDriver.cc
 split src/MMI3GApplication/nav/cdmNavDbDriver.cc
 split src/MMI3GApplication/nav/CCdmDatabaseFiles.cc
 split src/MMI3GApplication/nav/CCdmOSDirectoryIterator.cc
+split src/MMI3GApplication/nav/CCdmOSDirectoryIterator_init.cc
 split src/MMI3GApplication/nav/cdmAccessLock.cc
 split src/MMI3GApplication/nav/cdmFiles.cc
 split src/MMI3GApplication/nav/cdmLock.cc
@@ -9910,6 +9911,7 @@ split src/MMI3GApplication/navcore/kdv/kdvWayMove.cc
 split src/MMI3GApplication/navcore/kdv/kdvMemoryTrace.cc
 split src/MMI3GApplication/navcore/kdv/kdvScale.cc
 split src/MMI3GApplication/navcore/kdv/kdvSort.cc
+split src/MMI3GApplication/navcore/kdv/kdvWaySort.cc
 split src/MMI3GApplication/navcore/kdv/kdvSortOrder.cc
 split src/MMI3GApplication/navcore/kdv/kdvNameSearch.cc
 split src/MMI3GApplication/navcore/kdv/rtlSections.cc
@@ -9958,6 +9960,7 @@ split src/MMI3GApplication/navcore/dbm/dbmXacParts.cc
 split src/MMI3GApplication/navcore/dbm/dbmVirtualLayer.cc
 split src/MMI3GApplication/navcore/dbm/dbmVirtualLoaded.cc
 split src/MMI3GApplication/navcore/dbm/dbmStatus.cc
+split src/MMI3GApplication/navcore/dbm/dbmHeader.cc
 split src/MMI3GApplication/navcore/mmi/CMmiDataSupplierVect.cc
 split src/MMI3GApplication/navcore/mmi/mmiNameLanguage.cc
 split src/MMI3GApplication/navcore/mmi/mmiNames.cc
@@ -9981,6 +9984,7 @@ split src/MMI3GApplication/navcore/mmi/mmiDistricts.cc
 split src/MMI3GApplication/navcore/mmi/mmiNamesOfCity.cc
 split src/MMI3GApplication/navcore/mmi/mmiCityPath.cc
 split src/MMI3GApplication/navcore/mmi/mmiNearestAreaName.cc
+split src/MMI3GApplication/navcore/mmi/mmiNearestWayName.cc
 split src/MMI3GApplication/navcore/names/countryCapitals.cc
 split src/MMI3GApplication/navcore/names/navNote.cc
 split src/MMI3GApplication/navcore/names/navNoteText.cc
@@ -10931,6 +10935,7 @@ split src/MMI3GApplication/navcore/acbs/fileSegments.c
 split src/MMI3GApplication/navcore/acbs/formatText.c
 split src/MMI3GApplication/navcore/acbs/formatArguments.c
 split src/MMI3GApplication/navcore/acbs/kernelTrace.c
+split src/MMI3GApplication/navcore/acbs/assertFailed.cc
 split src/MMI3GApplication/navcore/acbs/messageBaskets.c
 split src/MMI3GApplication/navcore/acbs/messageText.cc
 split src/MMI3GApplication/navcore/acbs/multicoreConsole.c
