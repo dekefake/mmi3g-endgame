@@ -12209,3 +12209,14 @@ split src/MMI3GApplication/netfront/loader_attach.c
 split src/MMI3GApplication/netfront/map_scale.c
 split src/MMI3GApplication/netfront/png_feed.c
 split src/MMI3GApplication/netfront/sniff_charset_tag.c
+split src/MMI3GApplication/netfront/dom_host.c
+split src/MMI3GApplication/netfront/dom_constructor.c
+split src/MMI3GApplication/netfront/dom_object.c
+split src/MMI3GApplication/netfront/dom_owner.c
+split src/MMI3GApplication/netfront/dom_task.c
+split src/MMI3GApplication/netfront/dom_timer.c
+split src/MMI3GApplication/netfront/dom_box.c
+split src/MMI3GApplication/netfront/dom_box_find.c
+split src/MMI3GApplication/netfront/dom_box_point.c
+split src/MMI3GApplication/netfront/dom_box_element.c
+split src/MMI3GApplication/netfront/dom_box_layout.c
