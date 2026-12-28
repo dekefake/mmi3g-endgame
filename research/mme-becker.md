@@ -149,7 +149,6 @@ Proprietary, no public source, not to be decompiled (about 444 KB of code):
 - `prvSetBarkIndex` (0808f400, .58): the frame is 52 bytes against 32, with the config pointer spilled.
 - `prvCalcQ3Q4` (0808fee0, .979): one extra `exts.w`. Ruled out: about 40 spellings of the end value, `s16` and `int` offsets.
 - `prvAdaptTrigToSubframeConfig` (0808ff80, .977): the constant 0xa8c is hoisted out of the loop, then rematerialised in r0.
-- `ibstrmAttach` (08090fc0, .986): the constant 32 sits in r8. Ruled out: declaration orders, zero-initialisation.
 - `drcApplyDrcCurve` (08093e00, .734): the 24-byte step sits in a register that both element pointers add, and the count is copied to a second one.
 
 ## Libraries
