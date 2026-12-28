@@ -4131,8 +4131,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   reference or a first set that is no constant. Ruled out for it: 608 loop and end forms, 240 dead uses, 3,600 orders with `position` read from a cleared field,
   180 parameter and copy forms of the separator, 6,480 orders of the zeros. `add(isUtf8 ? decodeUtf8(&current) : *current)` is settled. The older form with
   `m_isFinished = 0` behind `position = 0` scores 20 (`out/keep/093914b4.a.cc`).
-- `093a277c` (`collectWays`): about 187 lines (`out/cw9_no_last.c`, `out/gra_plot_all.c`): the firmware computes `i * 4` anew at each access, keeps the state in r12 and
-  way and direction on the stack (`cse_follow_jumps` + `gcse` CSE `i * 4` across `readWay`, spilling `state`). Also ruled out: `routeWays[i]` without `entry`, `i >= 0 && state != 2`, `do-while`, `-fno-strength-reduce`, `-fno-gcse`, `-fno-cse-follow-jumps`, `-frerun-cse-after-loop`, function-scope `way`/`direction`/`state`.
 - `093a23bc` (`findRoundabout`): about 237 lines (`out/gra_plot_all.c`): the address of the extreme points and the order of the max and min
   copies (`info.m_start.m_x > bottom` is confirmed in the firmware). Also ruled out: `right`/`bottom` before `left`/`top`, `>` instead of `<`, reordering `west`/`east`/`north`/`south` declarations.
 
