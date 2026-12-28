@@ -5407,6 +5407,7 @@ split src/MMI3GApplication/display/videoSignalNames.cc
 split src/MMI3GApplication/hdd/CPDiagHdd.cc
 split src/MMI3GApplication/dvd/CFileIO.cc
 split src/MMI3GApplication/dvd/CDiagDVDTestExecuteJob.cc
+split src/MMI3GApplication/dvd/CDiagDVDTestExecuteJob_readBlocks.cc
 split src/MMI3GApplication/dvd/CPDiagDVDTest.cc
 split src/MMI3GApplication/keypanel/keyPanelConsoleCommands.cc
 split src/MMI3GApplication/keypanel/CKeyPanelWorker.cc

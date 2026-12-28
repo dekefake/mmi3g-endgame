@@ -2876,15 +2876,7 @@ Parked functions, with the best attempt and what was ruled out:
 
 - Parked:
 - Parked in `dvd/CDiagDVDTestExecuteJob` (class header complete): `085e2b80` startTest matches except for the open result, negated with `mov #1,r3;
-  xor r3,r8` where ours gives `tst; movt` (`? 0 : 1`) or `cmp/eq #1` (`^ 1`). `085e2578` readBlocks: 124 lines, 576 of 587 (draft `out/s/rd3.cc` of
-  the t3/mmi-opus10 worktree). Settled: `isCancelled()` returns `int`; the three `insert` calls are the arms of a `?:` chain; `i++` comes before
-  `m_block++`; `data()` is called inside the inline that calls `readblock`, with the file handle read as a plain `int`; the progress is an `int`.
-  Left: in the firmware the clock addresses have `r9`/`r8` and the block size and count `r11`/`r10` over the `data()` call, ours the reverse. `r11`
-  then holds only the long lived clock address, global alloc finds it cheaper than `bytes` and evicts it, so `bytes` gets a register instead of its
-  stack slot. With the buffer read first `bytes` is spilled and all code behind the clock block matches, but the block itself is wrong. Ruled out:
-  declaration orders, 10 forms of the clock read, helpers for the rate and the division, dead conditionals and `while (0)` at every statement and in
-  pairs, 78 flag variants.
-  Also ruled out: 84 combinations of clock reads and read helpers (best 594 of 587, 29 without registers).
+  xor r3,r8` where ours gives `tst; movt` (`? 0 : 1`) or `cmp/eq #1` (`^ 1`).
 
 ## Navigation application state machines (0x814-0x817)
 
