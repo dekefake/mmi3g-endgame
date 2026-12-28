@@ -4352,6 +4352,7 @@ split src/MMI3GApplication/nav/CRGManeuver.cc
 split src/MMI3GApplication/nav/CRGRouteList.cc
 split src/MMI3GApplication/nav/CRGSegInfo.cc
 split src/MMI3GApplication/nav/announceMain.cc
+split src/MMI3GApplication/nav/applyTrouble.cc
 split src/MMI3GApplication/nav/arrivalCheck.cc
 split src/MMI3GApplication/nav/dbmLoadingReduction.cc
 split src/MMI3GApplication/nav/dbmMemoryStatus.cc

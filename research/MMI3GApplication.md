@@ -4308,11 +4308,6 @@ The centre locals go ahead of `isActive` and are `double`. Also ruled out: a sec
   the test of reader and count, a size helper that loads next, end and start first and then does `last = end; if (next) if (end > next) last =
   next;`. Ruled out: 5 getters for the count with 13 uses, 14 forms of the buffer test, the filling in inline members.
 - `0822fec0` (delete tours): 97 lines; the firmware keeps the target name (`@(3188) + 4`) in r11 and loads the trace function per call.
-- `08239474` (`applyTrouble`): 6 lines (+2) with `-fno-rerun-cse-after-loop` as the only cse flag: the entry test of the second branch loop
-  compares `isFailed` (0) instead of its index. Shape: first loop `if ((branches.m_branches + i)->m_type == 7) { short value =
-  branches.m_branches[i].m_level; if (value < *level) *level = value; }`; second loop the same type test, the level through an inline
-  `branches.at(i).m_level`, the way through `branches.m_branches[i]`; `(isForward != 0) & (next != way)`, `limit > type`, an `int` best
-  level. cse1 does the replacement. Ruled out: types and references for the flag, the index in an outer scope, order of both.
 - `082802e0` (`xacGetAreaNames`), 56 of 396 differ: the walked `data` pointer gets `r12` and the pointer to the area bits `r11`, the firmware has them the other way round, and the first `goto found` does not share the inner loop's `bra`. Needed so far: laundered pointers to the two bit counts, `length` reused as the result. Ruled out: separate chunk pointer, extra references to `data`, declaration order.
 - `08275ac8` (`xacFindRegion`, C++ in the xaclib): 261 of 466 instructions differ, almost all by register. The first
   corner is in r3 where the firmware has r4, and the bitmap pointer holds a register where the firmware spills it

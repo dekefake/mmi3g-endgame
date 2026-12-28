@@ -15795,3 +15795,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   copy's use and is not `REG_EQUIV` to the argument (`updateRouteZoomability`, 16 to 0 after 680 orders).
 - **`or r0,r12; exts.w r12,r0` in a tail `return result | call()`**: the result was built up in its own register. `register int result __asm__("r12") = 0; ... result |= call(); return (short)result;` keeps its extra
   references from outranking a parameter; an `__asm__("");` at the head of the next block keeps the branch slot before it empty (`announceNext`, 20 to 0).
+- **cse1 compares or copies an older variable that holds the same constant** (`isFailed`, 0, instead of the loop index): give that variable a zero only combine can see,
+  `int unused = next & 2; int isFailed = unused >> 2;`. combine turns it into a plain load of 0 in the same place and nothing else is left; an asm there would move the
+  scheduler's order. Check the branch targets too: the original left the loop's zero-count entry past the flag's test, so the test stood inside
+  `if (i < count) { do ... while; if (isFailed) return; }` (`applyTrouble`, 6 to 0).
