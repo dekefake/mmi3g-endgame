@@ -1,5 +1,7 @@
 #include "gracenote.h"
 
+#define GET_STATE(state, handle) do { (state) = (handle); } while (0)
+
 #define IMERR(code) GN_ERROR(GNPKG_EDBIM, code)
 
 #define MAX_PATH_LEN 260

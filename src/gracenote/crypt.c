@@ -67,3 +67,39 @@ gn_uint32 crypt_get_decrypted_envelope_size(const gn_uint8 *envelope)
     }
     return 0;
 }
+
+gn_error crypt_get_envelope_header(const void *envelope, gn_envelope_header *header)
+{
+    const gn_uint8 *data;
+
+    do {
+        data = envelope;
+    } while (0);
+    if (data != NULL && header != NULL) {
+        header->header_size = gnencode_endian16(*((const gn_uint16 *)data)++, 0);
+        header->version = gnencode_endian16(*((const gn_uint16 *)data)++, 0);
+        header->key_algorithm = gnencode_endian16(*((const gn_uint16 *)data)++, 0);
+        header->data_algorithm = gnencode_endian16(*((const gn_uint16 *)data)++, 0);
+        header->key_size = gnencode_endian32(*((const gn_uint32 *)data)++, 0);
+        header->data_offset = gnencode_endian32(*((const gn_uint32 *)data)++, 0);
+        header->data_size = gnencode_endian32(*(const gn_uint32 *)data, 0);
+        return 0;
+    }
+    return CRYPTERR(GNERR_BADARG);
+}
+
+gn_error crypt_store_envelope_header(gn_envelope_header *header, void *envelope)
+{
+    if (header != NULL && envelope != NULL) {
+        header->header_size = gnencode_endian16(header->header_size, 0);
+        header->version = gnencode_endian16(header->version, 0);
+        header->key_algorithm = gnencode_endian16(header->key_algorithm, 0);
+        header->data_algorithm = gnencode_endian16(header->data_algorithm, 0);
+        header->key_size = gnencode_endian32(header->key_size, 0);
+        header->data_offset = gnencode_endian32(header->data_offset, 0);
+        header->data_size = gnencode_endian32(header->data_size, 0);
+        gnmem_memcpy(envelope, header, sizeof(*header));
+        return 0;
+    }
+    return CRYPTERR(GNERR_BADARG);
+}

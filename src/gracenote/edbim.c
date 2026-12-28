@@ -1,5 +1,7 @@
 #include "gracenote.h"
 
+#define GET_STATE(state, handle) do { (state) = (handle); } while (0)
+
 #define IMERR(code) GN_ERROR(GNPKG_EDBIM, code)
 
 #define MAX_PATH_LEN 260
@@ -7,423 +9,284 @@
 #define HEADER_SIZE 0x1f0
 #define COMPARE_BLOCK 1024
 
-void edbim_init_status(gn_edbim_file_status *status)
+gn_error gn_edb_im_create_state(gn_uint32 selector, gn_edb_cfg *cfg, gn_edbim_state **out)
 {
-    if (status == NULL)
-        return;
-    status->missing = 0;
-    status->error = 0;
-    status->backup_missing = 0;
-    status->backup_error = 0;
-}
-
-gn_error edbim_check_file_pair(gn_edbim_state *state, gn_edbim_file *file, gn_bool check_crc, gn_edbim_file_status *status)
-{
-    gn_char *path;
-    gn_char *backup_path;
+    gn_edbim_state *state;
     gn_error error;
-    gn_handle fd;
-    gn_handle backup_fd;
 
-    if (state == NULL || file == NULL || status == NULL)
+    if (out == NULL)
         return IMERR(GNERR_BADARG);
-    path = _gnmem_malloc(MAX_PATH_LEN);
-    if (path == NULL)
+    state = _gnmem_malloc(sizeof(*state));
+    if (state == NULL)
         return IMERR(GNERR_NOMEM);
-    gn_sprintf(path, "%s%s", state->path, file->name);
-    error = edbim_check_file(path, file, check_crc, &status->error, &status->missing);
+    gnmem_memset(state, 0, sizeof(*state));
+    state->selector = selector;
+    error = gn_edb_im_configure(cfg, state);
     if (error)
         return error;
-    if (status->error && (file->flags & GN_EDBIM_UPDATE))
-        status->error = IMERR(0x205);
-    if ((file->flags & GN_EDBIM_BACKUP) && state->no_backup == 0 && check_crc == 1) {
-        backup_path = _gnmem_malloc(MAX_PATH_LEN);
-        if (backup_path == NULL)
-            return IMERR(GNERR_NOMEM);
-        gn_sprintf(backup_path, "%s%s", state->backup_path, file->backup_name);
-        error = edbim_check_file(backup_path, file, check_crc, &status->backup_error, &status->backup_missing);
-        if (error)
-            return error;
-        if (status->backup_error && (file->flags & GN_EDBIM_UPDATE))
-            status->backup_error = IMERR(0x206);
-        if (status->missing == 0 && status->backup_missing == 0 && status->backup_error == 0) {
-            fd = _gnfs_open(path, 1);
-            if (fd == GN_INVALID_FD)
-                status->error = gnfs_get_error();
-            backup_fd = _gnfs_open(backup_path, 1);
-            if (backup_fd == GN_INVALID_FD)
-                status->backup_error = gnfs_get_error();
-            if (!edbim_files_equal(fd, backup_fd))
-                status->backup_error = IMERR(0x203);
-            _gnfs_close(fd);
-            _gnfs_close(backup_fd);
+    if ((selector & 0xfff) == 1) {
+        if ((selector & 0xff000) == 0x1000) {
+            if (selector & 0x800000) {
+                if (selector & 0x100000)
+                    state->groups = toc_groups_1_ext;
+                else
+                    return IMERR(GNERR_BADARG);
+            } else if (selector & 0x100000) {
+                state->groups = toc_groups_1;
+            } else if (selector & 0x200000) {
+                state->groups = toc_groups_2;
+            } else {
+                state->groups = toc_groups;
+            }
+        } else if ((selector & 0xff000) == 0x2000) {
+            state->groups = toc_cache_groups;
         }
-        if (backup_path != NULL)
-            _gnmem_free(backup_path);
+    } else if ((selector & 0xfff) == 2) {
+        if ((selector & 0xff000) == 0x1000)
+            state->groups = dvd_groups;
+        else if ((selector & 0xff000) == 0x2000)
+            state->groups = dvd_cache_groups;
     }
-    if (path != NULL)
-        _gnmem_free(path);
+    *out = state;
     return 0;
 }
 
-gn_error edbim_process_files(gn_edbim_state *state, gn_int16 action)
+void edb_im_set_update_state(gn_edbim_state *state, gn_uint16 update_state)
 {
-    gn_char *path = NULL;
-    gn_char *backup_path = NULL;
-    gn_edbim_group *group;
-    gn_edbim_file *file;
+    if (state->groups != NULL)
+        *(gn_uint16 *)&state->groups->flags = update_state;
+}
 
-    if (state == NULL)
+void edb_im_set_update_state_2(gn_edbim_state *state, gn_uint16 update_state)
+{
+    if (state != NULL)
+        state->update_state = update_state;
+}
+
+gn_error gn_edb_im_configure(gn_edb_cfg *cfg, gn_edbim_state *state)
+{
+    gn_char *path;
+
+    if (state == NULL || cfg == NULL)
         return IMERR(GNERR_BADARG);
-    if (state->no_backup == 1)
-        return 0;
-    for (group = state->groups; group != NULL && group->id != 0; group++) {
-        for (file = group->files; file != NULL && file->type != 0; file++) {
-            if (!(file->flags & GN_EDBIM_BACKUP))
-                continue;
-            if (path != NULL)
-                _gnmem_free(path);
-            if (backup_path != NULL) {
-                _gnmem_free(backup_path);
-                backup_path = NULL;
-            }
-            edbim_path_buf[0] = '\0';
-            gn_sprintf(edbim_path_buf, "%s%s", state->path, file->name);
-            path = gn_strdup(edbim_path_buf);
-            if (path == NULL)
-                break;
-            edbim_path_buf[0] = '\0';
-            gn_sprintf(edbim_path_buf, "%s%s", state->backup_path, file->backup_name);
-            backup_path = gn_strdup(edbim_path_buf);
-            if (backup_path == NULL)
-                break;
-            switch (action) {
-            case 1:
-                gn_edbim_copy_file(path, backup_path);
-                break;
-            case 2:
-                gn_edbim_copy_file(backup_path, path);
-                break;
-            case 3:
-                edbim_delete_file(path);
-                break;
-            case 4:
-                edbim_delete_file(backup_path);
-                break;
-            case 5:
-                if (_gnfs_exists(path)) {
-                    edbim_path_buf[0] = '\0';
-                    gn_sprintf(edbim_path_buf, "%s%s", state->update_path, file->name);
-                    gn_edbim_copy_file(edbim_path_buf, path);
-                }
-                break;
-            }
-            _gnmem_free(backup_path);
-            backup_path = NULL;
-            _gnmem_free(path);
-            path = NULL;
-        }
+    if (cfg->path_set == 1) {
+        path = cfg->path;
+        if (path != NULL && path[0] != '\0' && gn_strlen(path) > MAX_DIR_LEN)
+            return IMERR(GNERR_BADARG);
+        state->path[0] = '\0';
+        if (path != NULL)
+            gn_strcpy(state->path, path);
+    }
+    if (cfg->no_backup_set == 1)
+        state->no_backup = cfg->no_backup;
+    if (cfg->backup_path_set == 1) {
+        gn_char *backup = cfg->backup_path;
+
+        if (backup != NULL && backup[0] != '\0' && gn_strlen(backup) > MAX_DIR_LEN)
+            return IMERR(GNERR_BADARG);
+        state->backup_path[0] = '\0';
+        if (backup != NULL)
+            gn_strcpy(state->backup_path, backup);
+
     }
     return 0;
 }
 
-gn_error edbim_check_groups(gn_edbim_state *state, gn_uint32 mode, gn_bool *all_missing)
+gn_error gn_edb_im_get_cfg(void *handle, gn_edbim_cfg *cfg)
 {
     gn_error error = 0;
-    int groups = 0;
-    int missing_groups = 0;
-    gn_error result = 0;
-    int optional_groups = 0;
-    int files;
-    int missing;
-    int backups;
-    int backups_missing;
-    gn_error backup_error;
-    int all_backups_missing;
-    int all_files_missing;
-    gn_edbim_group *group;
-    gn_edbim_file *file;
-    gn_edbim_file_status status = {0};
-    gn_bool updating = 0;
+    gn_edbim_state *state;
 
-    if (state == NULL)
-        return IMERR(GNERR_BADARG);
-    if (mode & 2)
-        updating = 1;
-    for (group = state->groups; group != NULL && group->id != 0; group++) {
-        groups++;
-        files = 0;
-        missing = 0;
-        backups = 0;
-        backups_missing = 0;
-        backup_error = 0;
-        all_files_missing = 0;
-        all_backups_missing = 0;
-        group->mode = mode;
-        for (file = group->files; file != NULL && file->type != 0; file++) {
-            edbim_init_status(&status);
-            if (edbim_check_file_pair(state, file, updating, &status))
-                return 0;
-            files++;
-            if (status.missing == 1)
-                missing++;
-            if (status.error && group->status == 0)
-                group->status = status.error;
-            if ((file->flags & GN_EDBIM_BACKUP) && (mode & 2) && state->no_backup == 0) {
-                backups++;
-                if (status.backup_missing == 1)
-                    backups_missing++;
-                if (status.backup_error && backup_error == 0)
-                    backup_error = status.backup_error;
-            }
-        }
-        if (files != 0) {
-            if (missing != 0) {
-                if (files == missing) {
-                    missing_groups++;
-                    all_files_missing = 1;
-                    if (group->flags & GN_EDBIM_OPTIONAL)
-                        optional_groups++;
-                    else if (group->flags & GN_EDBIM_UPDATE)
-                        group->status = IMERR(0x201);
-                    else
-                        group->status = IMERR(0x20c);
-                } else if (group->status == 0) {
-                    if (group->flags & GN_EDBIM_UPDATE)
-                        group->status = IMERR(0x205);
-                    else
-                        group->status = IMERR(0x204);
-                }
-            }
-        } else {
-            all_files_missing = 1;
-        }
-        if (backups != 0) {
-            if (backups_missing != 0) {
-                if (backups == backups_missing) {
-                    all_backups_missing = 1;
-                    if (!(group->flags & GN_EDBIM_OPTIONAL))
-                        backup_error = IMERR(0x202);
-                } else if (backup_error == 0) {
-                    backup_error = IMERR(0x206);
-                }
-            }
-        } else {
-            all_backups_missing = 1;
-        }
-        if ((group->flags & GN_EDBIM_UPDATE) && (mode & 2) && state->no_backup == 0) {
-            if (all_files_missing == 1 && all_backups_missing == 0 && group->status == 0)
-                group->status = IMERR(0x201);
-            else if (all_files_missing == 0 && all_backups_missing == 1 && backup_error == 0)
-                backup_error = IMERR(0x202);
-        }
-        if (group->status) {
-            if ((group->flags & GN_EDBIM_UPDATE) && (backup_error || all_backups_missing == 1))
-                group->status = IMERR(0x207);
-        } else if (backup_error) {
-            if (group->flags & GN_EDBIM_BACKUP)
-                group->status = backup_error;
-        }
-        if (result == 0)
-            result = group->status;
+    GET_STATE(state, handle);
+    if (state != NULL && cfg != NULL) {
+        gn_strcpy(cfg->backup_path, state->backup_path);
+        gn_strcpy(cfg->path, state->path);
+        cfg->no_backup = state->no_backup;
+        return error;
     }
-    if (groups != 0 && missing_groups != 0) {
-        if (groups == missing_groups) {
-            if (all_missing != NULL)
-                *all_missing = 1;
-        } else if (optional_groups != missing_groups && result == 0) {
+    return IMERR(GNERR_BADARG);
+}
+
+gn_error gn_edb_im_load_revision_level(gn_revision_level *level, gn_edbim_state *state)
+{
+    gn_univ_header header = {0};
+    gn_char *path;
+    gn_error error;
+
+    if (level == NULL || state == NULL)
+        return IMERR(GNERR_BADARG);
+    path = gn_edb_im_get_file_path(0x814, state);
+    if (path != NULL && _gnfs_exists(path) == 1) {
+        error = gn_edb_im_load_univ_header(path, &header);
+        if (error == 0)
+            level->revision = header.revision;
+    }
+    path = gn_edb_im_get_file_path(0x914, state);
+    if (path != NULL) {
+        if (_gnfs_exists(path) == 1) {
+            error = gn_edb_im_load_univ_header(path, &header);
             if (error)
-                result = error;
-            else
-                result = IMERR(0x20d);
+                return error;
         }
+        level->package_count = header.package_count;
+        if (header.package_count)
+            gnmem_memcpy(level->packages, header.packages, header.package_count * sizeof(gn_uint16));
     }
-    return result;
+    return 0;
 }
 
-gn_error edbim_repair_groups(gn_edbim_state *state)
+void gn_edbim_set_filedb_handle(gn_edbim_state *state, int type, int handle)
 {
-    gn_error error = 0;
     gn_edbim_group *group;
+    gn_edbim_file *file;
 
     if (state == NULL)
-        return IMERR(GNERR_BADARG);
+        return;
     for (group = state->groups; group != NULL && group->id != 0; group++) {
-        if (group->status == 0)
-            continue;
-        switch (group->status) {
-        case IMERR(0x201):
-            error = edbim_process_files(state, 2);
-            break;
-        case IMERR(0x205):
-            error = edbim_process_files(state, 2);
-            break;
-        case IMERR(0x202):
-            error = edbim_process_files(state, 1);
-            break;
-        case IMERR(0x204):
-            break;
-        case IMERR(0x206):
-            error = edbim_process_files(state, 1);
-            break;
-        case IMERR(0x207):
-            error = edbim_process_files(state, 3);
-            error = edbim_process_files(state, 4);
-            break;
-        case IMERR(0x203):
-            error = edbim_process_files(state, 1);
-            break;
-        default:
-            if (group->flags & GN_EDBIM_UPDATE) {
-                error = edbim_process_files(state, 3);
-                if (group->flags & GN_EDBIM_BACKUP)
-                    error = edbim_process_files(state, 4);
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                if (file->flags & GN_EDBIM_INDEX)
+                    file->db = (db_t)handle;
+                else
+                    file->fd = handle;
+                break;
             }
-            break;
-        }
-    }
-    return error;
-}
-
-gn_error gn_edbim_open_check(gn_uint32 mode, gn_edbim_state *state, gn_bool *all_missing)
-{
-    if (state == NULL)
-        return IMERR(GNERR_BADARG);
-    return edbim_check_groups(state, mode, all_missing);
-}
-
-void edbim_reset_groups(gn_edbim_group *groups)
-{
-    gn_edbim_group *group;
-    gn_edbim_file *file;
-
-    for (group = groups; group != NULL && group->id != 0; group++) {
-        group->status = 0;
-        for (file = group->files; file != NULL && file->type != 0; file++) {
-            file->db = NULL;
-            file->fd = GN_INVALID_FD;
         }
     }
 }
 
-gn_error edb_im_recover(void *handle)
-{
-    gn_error error = 0;
-    gn_edbim_state *state = handle;
-
-    if (state == NULL)
-        return IMERR(GNERR_BADARG);
-    edbim_reset_groups(state->groups);
-    error = gn_edbim_open_check(2, handle, NULL);
-    if (error)
-        error = edbim_repair_groups(state);
-    return error;
-}
-
-gn_error edb_im_reset_db(gn_edbim_state *state)
+db_t gn_edbim_get_db_handle(gn_edbim_state *state, int type)
 {
     gn_edbim_group *group;
     gn_edbim_file *file;
 
     if (state == NULL)
-        return IMERR(GNERR_BADARG);
+        return NULL;
     for (group = state->groups; group != NULL && group->id != 0; group++) {
         for (file = group->files; file != NULL && file->type != 0; file++) {
-            file->db = NULL;
-            file->fd = GN_INVALID_FD;
-            if (file->flags & GN_EDBIM_UPDATE) {
-                edbim_path_buf[0] = '\0';
-                gn_sprintf(edbim_path_buf, "%s%s", state->path, file->name);
-                edbim_delete_file(edbim_path_buf);
-                edbim_path_buf[0] = '\0';
-                gn_sprintf(edbim_path_buf, "%s%s", state->backup_path, file->backup_name);
-                edbim_delete_file(edbim_path_buf);
+            if (file->type == type) {
+                if (file->flags & GN_EDBIM_INDEX)
+                    return file->db;
+                return NULL;
+            }
+        }
+    }
+    return NULL;
+}
+
+gn_handle gn_edbim_get_file_handle(gn_edbim_state *state, int type)
+{
+    gn_edbim_group *group;
+    gn_edbim_file *file;
+
+    if (state == NULL)
+        return GN_INVALID_FD;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                if ((file->flags & GN_EDBIM_DATA) || (group->mode & 8))
+                    return file->fd;
+                return GN_INVALID_FD;
+            }
+        }
+    }
+    return GN_INVALID_FD;
+}
+
+int gn_edbim_set_create_call(gn_edbim_state *state, int type, gn_edbim_create_fn create)
+{
+    gn_edbim_group *group;
+    gn_edbim_file *file;
+
+    if (state == NULL)
+        return -1;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                file->create = create;
+                break;
             }
         }
     }
     return 0;
 }
 
-gn_error edb_im_revert_db(gn_edbim_state *state)
+int gn_edbim_set_open_call(gn_edbim_state *state, int type, gn_edbim_open_fn open)
 {
+    gn_edbim_group *group;
+    gn_edbim_file *file;
+
     if (state == NULL)
-        return IMERR(GNERR_BADARG);
-    if (state->no_backup == 1)
-        return 0;
-    return edbim_process_files(state, 2);
+        return -1;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            if (file->type == type) {
+                file->open = open;
+                break;
+            }
+        }
+    }
+    return 0;
 }
 
-gn_error edb_im_backup_db(gn_edbim_state *state)
+gn_error edb_im_get_db_handles(gn_edb *edb, db_t *dvd_db, gn_handle *dvd_fd)
+{
+    if (edb == NULL || dvd_db == NULL || dvd_fd == NULL)
+        return IMERR(GNERR_BADARG);
+    if (edb->dvd_db == NULL)
+        return IMERR(0x208);
+    if (edb->dvd_fd == 0)
+        return IMERR(0x208);
+    *dvd_db = edb->dvd_db;
+    *dvd_fd = edb->dvd_fd;
+    return 0;
+
+}
+
+gn_error edb_im_get_cantadb_upd_handle(void)
+{
+    return IMERR(GNERR_NOTFOUND);
+}
+
+gn_error gn_edb_im_update_wrapup(gn_edbim_state *state)
 {
     if (state == NULL)
         return IMERR(GNERR_BADARG);
-    if (state->no_backup == 1)
-        return 0;
+    if (state->update_state != 10) {
+        if (state->update_state != 9)
+            edbim_update_attributes(state, 1);
+        return IMERR(9);
+    }
+    edbim_update_attributes(state, 3);
+    state->update_state = 0;
     return edbim_process_files(state, 1);
 }
 
-gn_bool edbim_files_equal(gn_handle a, gn_handle b)
+gn_error edbim_update_attributes(gn_edbim_state *state, gn_uint16 what)
 {
-    gn_uint8 buf_a[COMPARE_BLOCK];
-    gn_uint8 buf_b[COMPARE_BLOCK];
-    int size;
-    gn_bool equal = 0;
-    int *offsets = NULL;
-    gn_uint16 i;
-    gn_size read_a, read_b;
+    gn_error error = 0;
+    gn_edbim_group *group;
+    gn_edbim_file *file;
 
-    if (a == GN_INVALID_FD) {
-        if (b == GN_INVALID_FD)
-            return 1;
-        return 0;
+    if (state == NULL)
+        return -1;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            gn_char *path;
+
+            if (file->flags & GN_EDBIM_UPDATE) {
+                edbim_path_buf[0] = '\0';
+                gn_strcpy(edbim_path_buf, state->path);
+                gn_strcat(edbim_path_buf, file->name);
+                path = edbim_path_buf;
+                if (_gnfs_exists(path)) {
+                    if ((file->flags & GN_EDBIM_INDEX) && (file->flags & GN_EDBIM_HEADER) && (what & 2))
+                        error = reset_index_crc(path);
+                    if (what & 1)
+                        _gnfs_set_attr(path, 1);
+                }
+            }
+        }
     }
-    if (b == GN_INVALID_FD)
-        return 0;
-    size = _gnfs_get_eof(a);
-    if (size != _gnfs_get_eof(b))
-        return 0;
-    if (edbim_compare_samples == 0)
-        return 1;
-    if (edbim_compare_samples > 0 && size > edbim_compare_samples * COMPARE_BLOCK) {
-        offsets = _gnmem_malloc(edbim_compare_samples * sizeof(*offsets));
-        if (offsets == NULL) {
-            goto done;
-        }
-        offsets[0] = 0;
-        for (i = 1; i < edbim_compare_samples; i++)
-            offsets[i] = i * (size / (edbim_compare_samples - 1)) - COMPARE_BLOCK / 2;
-    }
-    i = 0;
-    while (1) {
-        if (offsets != NULL) {
-            if (i >= edbim_compare_samples)
-                break;
-            _gnfs_seek(a, offsets[i], 0);
-            _gnfs_seek(b, offsets[i], 0);
-        }
-        if (_gnfs_tell(a) == size)
-            break;
-        read_a = _gnfs_read(a, buf_a, COMPARE_BLOCK);
-        read_b = _gnfs_read(b, buf_b, COMPARE_BLOCK);
-        if (read_a == -1 || read_b == -1) {
-            equal = 0;
-            goto done;
-        }
-        if (read_a != read_b) {
-            equal = 0;
-            goto done;
-        }
-        if (gnmem_memcmp(buf_a, buf_b, read_a) != 0) {
-            equal = 0;
-            goto done;
-        }
-        if (read_a < COMPARE_BLOCK)
-            break;
-        i++;
-    }
-    equal = 1;
-done:
-    if (offsets != NULL)
-        _gnmem_free(offsets);
-    return equal;
+    return error;
 }
