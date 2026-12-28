@@ -149,8 +149,8 @@ void Shell_clear(struct Shell *shell)
         LoaderPool_free(shell->m_loaderPool);
     }
     nfFree(shell->m_ops);
-    if (shell->m_free)
-        nfFree(shell->m_free);
+    if (shell->m_dialogOps)
+        nfFree(shell->m_dialogOps);
     while (shell->m_used) {
         struct ShellBlock *block = shell->m_used;
 

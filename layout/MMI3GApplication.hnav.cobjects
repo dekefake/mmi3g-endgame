@@ -12067,3 +12067,5 @@ split src/MMI3GApplication/netfront/shell_loading.c
 split src/MMI3GApplication/netfront/shell_pages.c
 split src/MMI3GApplication/netfront/shell_requests.c
 split src/MMI3GApplication/netfront/shell_window.c
+split src/MMI3GApplication/netfront/shell_dialogs.c
+split src/MMI3GApplication/netfront/shell_state.c

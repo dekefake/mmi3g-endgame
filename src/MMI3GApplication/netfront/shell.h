@@ -65,7 +65,7 @@ struct ShellPage {
     char m_pad2c[4];
     int m_isMarked;
     int m_kind;
-    char m_pad38[4];
+    int m_loadBits;
     int m_rect[4];
 };
 
@@ -79,11 +79,12 @@ struct ShellOps {
     void *m_op0;
     int (*m_pageAdded)(struct ShellPage *page);
     int (*m_pageRemoved)(struct ShellPage *page);
-    void *m_op3;
+    void (*m_openUrl)(struct Shell *shell, int a, int b, void *url, int target, int mode);
     void *m_op4;
     void *m_op5;
     int (*m_queryProgress)(struct Shell *shell, struct Frame *frame, int *progress);
-    char m_pad1c[8];
+    char m_pad1c[4];
+    void (*m_dialogDone)(struct Shell *shell, void *second);
     int (*m_isErrorStatus)(struct Shell *shell, const char *status);
     int (*m_runTimers)(struct Shell *shell);
     void *m_op11;
@@ -111,8 +112,40 @@ struct DialogText {
 };
 
 struct ShellDialog {
-    char m_pad0[16];
+    int m_kind;
+    int m_state;
+    int m_flags;
+    char m_padc[4];
     struct DialogText m_text;
+};
+
+struct DialogReply {
+    int m_isAccepted;
+    void *m_text;
+    void *m_name;
+    char m_padc[16];
+};
+
+struct DialogData {
+    void *m_first;
+    void *m_second;
+    int m_value;
+};
+
+struct DialogOps {
+    char m_pad0[16];
+    void (*m_prompt)(struct Shell *shell, void *info);
+    char m_pad14[36];
+    void (*m_dialog38)(struct Shell *shell, void *info);
+    void (*m_dialog3c)(struct Shell *shell, void *info);
+    void (*m_dialog40)(struct Shell *shell, void *info);
+    char m_pad44[4];
+    void (*m_dialog48)(struct Shell *shell, void *info);
+    char m_pad4c[4];
+    void (*m_dialog50)(struct Shell *shell, void *info);
+    void (*m_dialog54)(struct Shell *shell, void *info);
+    char m_pad58[20];
+    void (*m_dialog6c)(struct Shell *shell, void *info);
 };
 
 struct ShellHooks {
@@ -143,7 +176,7 @@ struct Shell {
     int (*m_removeTimer)(struct Shell *shell, int id);
     struct Shell *m_owner;
     struct ShellTimer m_timers[34];
-    struct ShellBlock *m_free;
+    struct DialogOps *m_dialogOps;
     struct ShellBlock *m_used;
     int m_width;
     int m_height;
@@ -162,7 +195,10 @@ struct Shell {
     int m_runMode;
     int m_isQuitting;
     struct ShellDialog *m_dialog;
-    char m_pad2b0[48];
+    struct DialogReply m_reply;
+    int m_dialogId;
+    char m_pad2d0[4];
+    struct DialogData m_dialogData;
     struct ShellPage *m_pages;
     struct ShellRequest *m_requests;
     char m_pad2e8[4];
@@ -170,7 +206,7 @@ struct Shell {
     int m_defaultKind;
     char m_pad324[8];
     int (*m_initScheduler)(struct Engine *engine, struct Shell *shell);
-    void *m_callback330;
+    void (*m_pageChanged)(struct Shell *shell, void *change);
     struct ShellOps *m_ops;
     int m_zoom;
     int m_savedValue;
@@ -237,5 +273,12 @@ void Shell_defaultRect(int *rect, struct TextRef **home) __asm__("FUN_089f86b0")
 int Shell_state(struct Shell *shell) __asm__("FUN_089fb9bc");
 void Shell_setState(struct Shell *shell, int state) __asm__("FUN_089fb8cc");
 void Shell_wakeUp(void *shell) __asm__("FUN_089f74fc");
+void Shell_beginDialog(struct Shell *shell, int id) __asm__("FUN_089fbc74");
+int Shell_advanceDialog(struct Shell *shell, int event) __asm__("FUN_089fbfc4");
+int Shell_setPageOption(struct Shell *shell, struct Frame *frame, int bit, int isSet) __asm__("FUN_089fb8e4");
+int Engine_answerDialog(struct Engine *engine, struct ShellDialog *dialog, struct DialogReply *reply)
+    __asm__("FUN_08a48418");
+void Dialog_close(struct ShellDialog *dialog) __asm__("FUN_08a46710");
+void Dialog_free(struct ShellDialog *dialog) __asm__("FUN_08a466f8");
 
 #endif

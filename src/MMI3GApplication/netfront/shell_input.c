@@ -26,6 +26,37 @@ int Shell_moveCaret(struct Shell *shell, struct Frame *frame, int direction, int
     __asm__("FUN_089fb3d4");
 int Shell_isEditing(struct Shell *shell, int id, struct Frame *frame) __asm__("FUN_089f9e58");
 
+int Shell_onNavigationKey(struct Shell *shell, struct Frame *frame, int key, int modifiers, int value)
+    __asm__("FUN_089fb630");
+int Shell_onNavigationKey(struct Shell *shell, struct Frame *frame, int key, int modifiers, int value)
+{
+    struct Engine *engine = Shell_engine(shell);
+    int id = frame->m_id;
+    int isForwarded = (shell->m_hooks == 0) & (key != 0x1000a);
+
+    if (isForwarded)
+        Engine_sendKey(engine, id, key, modifiers, value, 0);
+    switch (key) {
+    case 0x10025:
+        Shell_moveCaret(shell, frame, 2, key, modifiers, value);
+        break;
+    case 0x10027:
+        Shell_moveCaret(shell, frame, 3, key, modifiers, value);
+        break;
+    case 0x10021:
+    case 0x10024:
+    case 0x10026:
+        Shell_moveCaret(shell, frame, 0, key, modifiers, value);
+        break;
+    case 0x10022:
+    case 0x10023:
+    case 0x10028:
+        Shell_moveCaret(shell, frame, 1, key, modifiers, value);
+        break;
+    }
+    return 1;
+}
+
 int Shell_onCharacter(struct Shell *shell, struct Frame *frame, int unused, int key, int value)
     __asm__("FUN_089fb774");
 int Shell_onCharacter(struct Shell *shell, struct Frame *frame, int unused, int key, int value)
