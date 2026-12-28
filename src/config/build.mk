@@ -10,4 +10,4 @@ FW_EXTRA += ifs:mnt/ifs-root/usr/bin/PSSBSSProcess.sh=$O/config/PSSBSSProcess.sh
             efs:etc/version/MainUnit-version.txt=$O/config/MainUnit-version.txt
 endif
 config.deps := version.txt
-$(addprefix $O/config/,PSSBSSProcess.sh mme_data.sql pss.cfg ifs-root-version.txt efs-system-version.txt MainUnit-version.txt): $O/config/lsd.sh ;
+config.outs := PSSBSSProcess.sh mme_data.sql pss.cfg ifs-root-version.txt efs-system-version.txt MainUnit-version.txt

@@ -60,6 +60,7 @@
               patch
               gcc
               gnumake
+              ninja
               flex
               bison
               bzip2
