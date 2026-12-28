@@ -4,18 +4,18 @@
 int ImageGetScaled(int image, int width, int height) __asm__("FUN_08a31fc8");
 void DrawRoundRect(int g, int state, int *area, int a, int b, int c, int d, int radius) __asm__("FUN_08a320e4");
 int BorderStyleGroup(int *border) __asm__("FUN_08a32c70");
+int ImageAddScaled() __asm__("FUN_08a3e638");
+int ImageFindScaled() __asm__("FUN_08a3e838");
 void RectCopy() __asm__("FUN_08aeeb60");
 int RectInflate() __asm__("FUN_08aef008");
 void FUN_08a3ab78();
-int FUN_08a3e638();
-int FUN_08a3e838();
 
 int ImageGetScaled(int image, int width, int height)
 {
-	int r = FUN_08a3e838(image, width, height);
+	int r = ImageFindScaled(image, width, height);
 
-	if (!r && FUN_08a3e638(image, width, height))
-		r = FUN_08a3e838(image, width, height);
+	if (!r && ImageAddScaled(image, width, height))
+		r = ImageFindScaled(image, width, height);
 	return r;
 }
 

@@ -12,10 +12,19 @@ struct DeviceOps {
 	int (*textWidth)();
 	int (*beginPaint)();
 	void (*endPaint)();
-	char pad_40[0x8];
+	char pad_40[0x4];
+	void (*setPage)();
 	void (*getSize)();
 	char pad_4c[0x28];
 	void (*op74)();
+	char pad_78[0x14];
+	void (*close)();
+	char pad_90[0x5c];
+	void (*focusChanged)();
+	void (*opf0)();
+	char pad_f4[0x10];
+	int (*op104)();
+	void (*op108)();
 };
 
 struct WindowSystem {

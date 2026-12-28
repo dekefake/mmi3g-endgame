@@ -12083,3 +12083,8 @@ split src/MMI3GApplication/netfront/devicecall.c
 split src/MMI3GApplication/netfront/displaylink.c
 split src/MMI3GApplication/netfront/focusframe.c
 split src/MMI3GApplication/netfront/window.c
+split src/MMI3GApplication/netfront/deviceops.c
+split src/MMI3GApplication/netfront/devicepopup.c
+split src/MMI3GApplication/netfront/fontcache.c
+split src/MMI3GApplication/netfront/imagecache.c
+split src/MMI3GApplication/netfront/windowlink.c

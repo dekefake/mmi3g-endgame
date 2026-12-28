@@ -9,6 +9,8 @@ int DisplayInit(int *d, int a, int b) __asm__("FUN_08a20144");
 void SurfaceSetOrigin() __asm__("FUN_08a2040c");
 int LabelAddChildren() __asm__("FUN_08a205e4");
 int IconAddImages() __asm__("FUN_08a25384");
+void FontCacheClear() __asm__("FUN_08a3d3a0");
+int ImageSetMargins() __asm__("FUN_08a3e0d8");
 char * HeapAllocLocked() __asm__("FUN_08b04ad4");
 void FUN_08a20128();
 void FUN_08a20338();
@@ -33,20 +35,18 @@ int FUN_08a22a50();
 int FUN_08a25838();
 int FUN_08a2bd00();
 int FUN_08a2e184();
-void FUN_08a3d3a0();
 int FUN_08a3de94();
-int FUN_08a3e0d8();
 
 int WindowSystemCreateWindow(int w, int display, int a, int b, int c, int d, int e)
 {
-	return FUN_08a3e0d8(a, b, c, d, e);
+	return ImageSetMargins(a, b, c, d, e);
 }
 
 void WindowSystemResetFonts(char *w)
 {
 	int *fonts = (int *)(w + 1212);
 
-	FUN_08a3d3a0(*fonts);
+	FontCacheClear(*fonts);
 	FUN_08a3de94(*fonts);
 }
 
