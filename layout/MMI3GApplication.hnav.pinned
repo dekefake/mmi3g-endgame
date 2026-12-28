@@ -66,3 +66,5 @@
 #: word 099e3af8 mostLogProcessMost
 0860f0c8 src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_files.cc
 #: patch FUN_0860f0c8
+088c07f8 src/MMI3GApplication/datadisplay/CDataDisplayPresCtrl_init.cc
+#: patch FUN_088c07f8
