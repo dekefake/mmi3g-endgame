@@ -39,8 +39,8 @@ Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-po
 ## io-media-generic
 
 QNX's io-media with its stock graph modules, on the 3G Basic only (`make bnav io-media-generic-verify`). What it shares
-with `io-media-nvidia` and mme-becker builds from their sources (`src/io-media/`). Its own graph modules (track players,
-track copier, file writers, `cdda_parser`, `queue_filter`, `wms_streamer`) stay asm and are not planned. Links with ld 2.15,
+with `io-media-nvidia` and mme-becker builds from their sources (`src/io-media/`), its own graph modules from
+`src/io-media-generic/`; only `trackcopier_get_resource` is still asm. Links with ld 2.15,
 GCC 2.95 (`research/io-media-generic.md`).
 
 ## SSSProcess

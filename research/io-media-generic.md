@@ -35,15 +35,7 @@ Working notes for the io-media-generic whole link (`PLAN.md`): QNX's io-media wi
 
 ## Left in asm
 
-QNX's stock graph modules, 143 of 1088 functions and 28.5 of 196.3 KB of code. Neither the High nor mme-becker has a close
-counterpart, and no published source is known.
-
-| Code | Module | Functions | Bytes |
-|---|---|---|---|
-| `080433e0`-`08048f00` | `cam_trackplayer`, `cdda_trackplayer` | 91 | 16518 |
-| `08050d20` | `trackcopier` | 1 | 256 |
-| `080584c0`-`0805b1a0` | `trackplayer` | 38 | 8618 |
-| `08070580`-`08071dc0` | `cdda_parser` | 13 | 3828 |
+One function, `trackcopier_get_resource` (`08050d20`, 256 bytes).
 
 ## Bluetooth module
 

@@ -4,6 +4,9 @@
 #include <stdint.h>
 
 #define LOG_ERROR 2
+#define LOG_WARNING 3
+#define LOG_NOTICE 4
+#define LOG_INFO 5
 #define LOG_DEBUG1 6
 #define LOG_DEBUG2 7
 
@@ -11,6 +14,7 @@
 
 #define IOM_STOPPED 1
 #define IOM_PAUSED 2
+#define IOM_BUFFERING 3
 #define IOM_PLAYING 4
 
 #define IOM_ENOTSUP 48
@@ -43,13 +47,25 @@ typedef struct {
 
 typedef struct {
     uint8_t fourcc[4];
-    char pad[60];
+    char pad1[28];
+    uint32_t bitrate;
+    char pad2[28];
 } iom_audio_info_t;
+
+typedef struct {
+    uint32_t width;
+    uint32_t height;
+    uint16_t aspect_x;
+    uint16_t aspect_y;
+    char codec[32];
+    uint32_t rate;
+} iom_video_info_t;
 
 typedef struct {
     uint64_t trkid;
     const void *metadata;
     const iom_audio_info_t *audio;
+    const iom_video_info_t *video;
 } iom_trackinfo_t;
 
 struct settings {
@@ -94,6 +110,13 @@ struct output_funcs {
     int (*get_volume)();
 };
 
+struct video_funcs {
+    int (*set_properties)();
+    int (*get_properties)();
+    int (*get_status)();
+    int (*get_info)();
+};
+
 struct device_funcs {
     int (*set_device)();
     int (*get_device_info)();
@@ -130,6 +153,7 @@ const struct options *module_options(const char *module) __asm__("FUN_08056c00")
 int graph_register(struct dll *dll, const struct graph_class *gc, void *opts) __asm__("FUN_080539a0");
 int iom_event_send(struct iom *iom, int type, const void *data, unsigned size) __asm__("FUN_08056420");
 void io_log(const char *module, int level, const char *fmt, ...) __asm__("FUN_080572c0");
-void mmf_audio_info(void *mm, iom_audio_info_t *info) __asm__("FUN_0805f240");
+int mmf_audio_info(void *mm, iom_audio_info_t *info) __asm__("FUN_0805f240");
+int mmf_video_info(void *mm, iom_video_info_t *info) __asm__("FUN_0805f380");
 
 #endif

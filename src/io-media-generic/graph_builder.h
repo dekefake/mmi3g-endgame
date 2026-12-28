@@ -117,7 +117,7 @@ struct graph_errinfo {
     int64_t value;
 };
 
-extern const struct graph_class trackplayer_class __asm__("d_080897a0");
+extern const struct graph_class trackplayer_class;
 
 const char *option_name(const struct options *o) __asm__("FUN_08052de0");
 const struct options *option_child(const struct options *o, unsigned i) __asm__("FUN_080530e0");
