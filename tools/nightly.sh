@@ -37,9 +37,13 @@ The latest build of \`main\`, from $sha. Replaced on every merge.
 > To go back to the stock firmware, use the zips in the [stock release](https://github.com/rtammekivi/mmi3g-endgame/releases/tag/stock).
 EOF
 
-if gh release view nightly > /dev/null 2>&1; then
-    gh release delete nightly --cleanup-tag --yes
-elif [ -n "$old" ]; then
-    gh api -X DELETE 'repos/{owner}/{repo}/git/refs/tags/nightly'
+title="Nightly ${sha:0:7} (untested)"
+if [ -n "$old" ]; then
+    gh api -X PATCH 'repos/{owner}/{repo}/git/refs/tags/nightly' -f sha="$sha" -F force=true > /dev/null
 fi
-gh release create nightly "$tmp"/*_endgame_nightly.zip --target "$sha" --prerelease --title "Nightly ${sha:0:7} (untested)" --notes-file "$tmp/notes.md"
+if [ -n "$old" ] && gh release view nightly > /dev/null 2>&1; then
+    gh release upload nightly "$tmp"/*_endgame_nightly.zip --clobber
+    gh release edit nightly --prerelease --title "$title" --notes-file "$tmp/notes.md"
+else
+    gh release create nightly "$tmp"/*_endgame_nightly.zip --target "$sha" --prerelease --title "$title" --notes-file "$tmp/notes.md"
+fi
