@@ -16836,3 +16836,15 @@ Most near misses came from what one cse block can see. It ends at a label and at
   count of `auGetPCM` also holds `adjustedSize >> 1` later. A value compared unsigned once and signed afterwards is two variables: the unsigned one is copied into an `int` by the first clamp.
 - **`mov #0,r1` right before a store, in the arm where a register was just tested to be 0**: cse stores the tested register for every zero set in that arm. The zero is a variable initialised at the top of
   the function (`unsigned short empty = 0;`) and used only there; local-alloc moves its load next to the use.
+
+### GCC 3.4 `-Os` (MMI3GApplication's NetServices and escrypt)
+
+- **A load or store moved across another one only in ours, registers equal**: two members of the same struct type never overlap for the scheduler, members of different types may. Give one side a
+  type of its own, or go through a pointer to the inner struct (`Message *message = &buffer->message;`) (`mhpTransmitOpen`, `transmitService`, `bufferPoolInit`).
+- **Two values share a register, ours uses two and spills**: one variable reused for a second purpose (`bufferFreeMemory`: `previous` also holds the next index). Reusing a variable also keeps
+  combine from folding a compare or an extension.
+- **A zero with its own register beside others that share one**: the variable is set to 0 after those stores, not at its declaration; the scheduler moves the load up (`netInit`).
+- **A raw byte load and a late `extu.b` of it**: the source reads the member twice, once into a variable (`mhpReceivePriority`).
+- **`shar`/`extu.w` where ours merges them into `shld`/`shlr16`**: `% 65536` on the signed value instead of a cast.
+- **A switch tree with the wrong root**: count the cases; empty ones shape the tree and then vanish. The root of n > 2 single cases is number (n + 1) / 2.
+- **Spill slots in another order**: they follow the order of the pseudos; a pointer set from a member inside the inline function comes later than one passed as an argument.

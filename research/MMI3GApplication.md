@@ -549,10 +549,7 @@ The procedure and the general source shapes are in `WHOLE-BINARY.md`.
   `dlopen` failure's `return 0` is reached by cross-jumping only when written as its own `return 0`; the `dll_init`
   failure arm returns its saved `ret` (`return ret;`, with `if (dllname != 0) return -1;` after the `dlopen` block)
   so `jump2` cross-jumps it into `return -1` while keeping `mov r0,r11` in `bf.s` and `@r10` untouched by `reorg`.
-- 0x89f0518-0x89f1130 is escrypt's SHA-1 and RSA (asserts name `Q:\\thirdparty\escrypt\src\sha_1.c` and `rsa.c`):
-  proprietary, stays in asm. 0x89f1130-0x89f1840 (13 functions, S-box and inverse S-box at 0x9728384 and 0x9728490) is
-  AES-256 CBC and by all signs escrypt's too (no string names it): same code style, `.text` and `.rodata` directly
-  after `rsa.c`. It is not Ilya Levin's `aes256.c`: the key schedule, rounds and MixColumns work on 32-bit words.
+- 0x89f0518-0x89f1840 is escrypt (SHA-1, RSA, AES-256 CBC): see "escrypt" below.
 - 0x89f752c-0x8c53fa4 is the ACCESS NetFront browser (`../browserlib/src/slim/noredist`, preferences `fMaxHistories`,
   `fNavigatorAppName`, ...): proprietary, converted in part (`src/MMI3GApplication/netfront`, GCC 3.4.4 `-Os -fno-delayed-branch
   -fno-regmove -fno-strict-aliasing`), the rest stays in asm. The QNX code in between (qdb, iom, f3s) is in C as whole objects,
@@ -1729,7 +1726,7 @@ Parked:
 
 ## Hand2
 
-- Matched (about 480, `leaf/hand2/h2_a`..`h2_x`): clusters of near-miss functions from the high range grouped by normalized lift text, one hand-written C template per cluster, bulk-checked.
+- Matched (about 480, `leaf/hand2/h2_c`..`h2_x`): clusters of near-miss functions from the high range grouped by normalized lift text, one hand-written C template per cluster, bulk-checked.
 - Parked: families whose only difference is `bt` against `bt.s` delay-slot filling (reorg liveness at the branch target); the 70-halfword `FUN_09213614`/`FUN_090001a0` family (two-arg `FUN_0809e120` and three-arg `FUN_0809b69c` calls through r8/r9 with frame pointer) was not written.
 - Overlap: functions may also be defined by the ns3 and hand branches; drop duplicates at merge.
 
@@ -3133,3 +3130,22 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   With the speed in a local over the whole of `addWayPoint` (`unsigned short speed = ...; if (...) speed = ...; point.m_speed = speed;`)
   cse stops there: score 1257 to 680, 1563 against 1543 insns, frame 16 bytes too big. Next: in `storeRoute` the cse path has to end
   between `mostReadGeoPosition(&end, ...)` and `initPoint(&end)`; null tests, a loop note and return forms in `initPoint` do not do it.
+
+## escrypt (0x89f0518-0x89f1840, `escrypt/`)
+
+- `sha_1.c` and `rsa.c` are the names in the asserts (`Q:\\thirdparty\escrypt\src\`); no string names the AES file. Everything is in C. The S-boxes, round constants
+  and SHA-1 start values stay in the data asm as externs. The code holds no key, modulus or IV: they come in as arguments.
+- Flags: gcc 3.4.4 `-Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-omit-frame-pointer -fno-rerun-cse-after-loop`.
+- RSA is 1024 bit with 16-bit words, least significant first. `reduce` is Knuth's division on a modulus scaled by `scale` so its top bit is set, and divides the
+  remainder by `scale` again. `EscRsa_Exponentiate` returns 0 on success and 1 when an argument is null, the exponent is below 2 or the message is not below the modulus.
+
+## MOST NetServices (0x93b6c04-0x93bc920, `netservices/`)
+
+- Everything is in C, same flags as escrypt. `most/HBNal*` is the adapter on top of it and declares some of these functions under its own names.
+- `net.c` start-up and the main loop (`netRun`), `event.c` event words and dispatch, `timer.c`, `supervisor.c`, `receive.c` and `transmit.c` the message layers, `buffer.c`, `buffer_pool.c`
+  and `list.c` the memory, `mhp_*.c` the MOST High Protocol: `mhp_transmit_service.c` and `mhp_receive_service.c` are its two state machines.
+- `netService` (0x9da5330) holds the state and a copy of the 120-byte configuration. `lockEnter(n)`/`lockLeave(n)`: 0 buffer pool, 1 transmit events, 2 transmit state, 3 transmit queue,
+  4 supervisor, 5 the whole service, 6 requested services, 7 events, 8 status, 9 timers.
+- The pool is 4000 units of 4 bytes with 42 block entries; entry 0 heads the chain of free areas, ordered by address, and `blockFree`, right behind the array, heads the list of unused entries.
+- `netRun`: the cases 512 and 2048 do nothing. The firmware only shows that two more cases, one of 257-1023 and one above 1024, existed when the switch tree was laid out; the values are guesses.
+- `MhpRequest` has the fields of `MhpHeader` but must stay a type of its own (see the scheduling entry in `C-BYTE-MATCH.md`).

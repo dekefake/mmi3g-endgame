@@ -1523,21 +1523,3 @@ void f_089efcc4(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5)
     FUN_089efc68_v(a0, a1, a5);
 }
 
-int f_089f15e0(void *a0, void *a1, void *a2) __asm__("FUN_089f15e0");
-int f_089f15e0(void *a0, void *a1, void *a2)
-{
-    int t3;
-    if (((!(a0 == 0) & !(a1 == 0)) == 0)) {
-        t3 = 1;
-        goto L3;
-    }
-    if ((a2 == 0)) {
-        t3 = 1;
-        goto L3;
-    }
-    FUN_089f1194_v((a0 + 240), a2);
-    FUN_089f1268_v(a0, a1);
-    t3 = 0;
-L3:
-    return t3;
-}
