@@ -3690,8 +3690,7 @@ Parked functions, each complete in logic; the number is the differing lines.
   orders them through an output dependence on the `m_ec` store that the firmware does not have. Ruled out: an empty asm or `while (0)` at every place,
   the place of the reference with subsets of the literals and orders (513), repeating any assignment within 12 lines (586), 78 flag variants.
 - Parked in the route classes: `08c933c8` (`onRouteChanged`: one stack slot, the tile cache reference in the removal case is at 72, ours
-  at 116; numbers of empty trace objects ruled out), `08c917d4` (`getMatchedPositionOnRoute`: `this` and the index swap r13 and r14, the
-  routes and the trace r10 and r11).
+  at 116; numbers of empty trace objects ruled out).
 
 - Parked: `080be87c` (`CGMapJVRenderer` constructor `(provider, client, name, kind, display, configurations)`: three spots left. The timer's
   listener argument stays in r0, ours goes straight to r5; the 3 for `m_mode` is loaded after the first zero store; the shift count in
@@ -3699,8 +3698,7 @@ Parked functions, each complete in logic; the number is the differing lines.
   0xa10 are set by an inline method of the second one, a `CGMemoryScope` spans the end, `080d1a40` returns `int`. Ruled out: flags,
   timer and mode wrapper classes, ways to write the viewport lookup.
 - Parked in the route classes: `08c9633c` (`handleNewRawPos`: the first two conversions keep the `long long` x and
-  the int y in spill slots, frame 248, ours 224), `08c917d4` (`getMatchedPositionOnRoute`, 22 lines: `this` and the
-  index swap r13 and r14; the vector accessor on the raw route instead of its data member fixed r10 and r11; 430 forms and `const` tried).
+  the int y in spill slots, frame 248, ours 224).
 - 64-bit literals (`08c8fbe0`, `08c8fdfc`) can be bound with a file per function and a layout line
   `<address> <path> .rodata=<literal>`, as `CGAtlasSurfaceContainerId.cc` does; not tried on these two.
 

@@ -15944,3 +15944,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   callee-saved register.
 - **Inline helpers that end cse's path**: `if (a < b) return a; return b;` and `return !(a || b || c);` leave a label with
   several uses, so later code reads memory and addresses again; `if (a >= b) a = b; return a;` does not.
+- **Two long-lived registers swapped and every visible reference already counted**: the missing reference is an insn that
+  went away after allocation. `if (!m_x) m_x = new T; if (!m_x) report();` loads `m_x` again behind the join; the jump is
+  threaded and postreload drops the load, so the code equals the nested `if`, but `this` has one reference more. To find the
+  place, test the member through `volatile` there: the swap disappears although the load stays.
+- **A callee-saved register saved but never used**: the second word of an 8-byte value (`long long` or a two-word struct
+  copied whole) of which only the first word is read. It keeps the pair through allocation, and its priority counts double.
