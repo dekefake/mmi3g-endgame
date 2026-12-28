@@ -42,7 +42,7 @@ int prvInitCommonSetFunctionPtrs(struct Decoder *decoder)
         decoder->lmsUpdate = prvLMSPredictorUpdate_I32_C;
     }
     if (decoder->variableRate == 1) {
-        if (decoder->highRate == 0)
+        if (decoder->noiseSub == 0)
             decoder->inverseQuantize = NULL;
         else
             decoder->inverseQuantize = prvInverseQuantizeMidRate;

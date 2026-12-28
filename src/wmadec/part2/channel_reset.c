@@ -14,9 +14,9 @@ int prvResetPcInfoCommon(struct Decoder *decoder, struct Channel *channels)
         channels[i].newMask = 1;
     }
     for (i = 0; i < decoder->channels; i++) {
-        channels[i].sizeHalf = (short)decoder->frameSamples / 2;
-        channels[i].sizeHalfPrevious = channels[i].sizeHalf;
-        channels[i].layout->starts[0] = (short)decoder->frameSamples;
+        channels[i].sizePrevious = (short)decoder->frameSamples / 2;
+        channels[i].sizeCurrent = channels[i].sizePrevious;
+        channels[i].layout->sizes[0] = (short)decoder->frameSamples;
         channels[i].position = 0;
     }
     return 0;

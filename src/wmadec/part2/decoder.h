@@ -51,26 +51,42 @@ struct McLms {
 struct SubFrameLayout {
     short count;
     unsigned char reserved_2[2];
-    short *sizes;
     short *starts;
+    short *sizes;
 };
 
 struct Channel {
     unsigned char reserved_0[8];
     int silent;
-    unsigned char reserved_c[28];
+    unsigned char *bandCoded;
+    float *bandWeight;
+    unsigned char reserved_14[16];
+    int coefCount;
     int coded;
     unsigned char reserved_2c[8];
     int nonZero;
-    unsigned char reserved_38[4];
+    int *weights;
     int *lossless;
     float *samples;
-    unsigned char reserved_44[54];
+    unsigned char reserved_44[8];
+    short outputStart;
+    unsigned char reserved_4e[42];
+    short subFrame;
     short position;
-    unsigned char reserved_7c[4];
-    short sizeHalf;
-    short sizeHalfPrevious;
-    unsigned char reserved_84[52];
+    short size;
+    short sizeAdjusted;
+    short sizePrevious;
+    short sizeCurrent;
+    short sizeNext;
+    short quarter1;
+    short quarter2;
+    short quarter3;
+    short quarter4;
+    unsigned char reserved_8e[6];
+    int sizeWindow;
+    unsigned char reserved_98[4];
+    float *spectrum;
+    unsigned char reserved_a0[24];
     char quantModifier;
     unsigned char reserved_b9[3];
     float quantStepModifier;
@@ -92,8 +108,14 @@ struct Channel {
     int transientStart;
     int transientEnd;
     int transientCount;
-    int averages[4];
-    unsigned char reserved_a80[12];
+    long long averages[2];
+    unsigned char reserved_a80[4];
+    int samplesReady;
+    unsigned char reserved_a88[4];
+};
+
+struct DecodeState {
+    struct Decoder *decoder;
 };
 
 struct Decoder {
@@ -109,7 +131,7 @@ struct Decoder {
     unsigned char reserved_20[4];
     short nextSamples;
     unsigned char reserved_26[2];
-    int highRate;
+    int noiseSub;
     float bitsPerSample;
     float effectiveBitsPerSample;
     int recipBits;
@@ -178,9 +200,9 @@ struct Decoder {
     int lowRateWeight;
     float dctScale;
     int barkCount;
-    int barkSum;
-    int barkIndex;
     int *barkLimits;
+    int barkIndex;
+    int *barkRemap;
     struct Channel *channel;
     float *overlap;
     float *lspOdd;
@@ -196,13 +218,13 @@ struct Decoder {
     int transformPending;
     int transformBits;
     int transformCount;
-    int transformState;
+    unsigned int transformState;
     int outputRead;
     int outputWrite;
-    float gain;
-    int gainSent;
-    int gainIndex;
-    int gainEnabled;
+    float noiseCutoff;
+    int noiseFirst;
+    int noiseLimit;
+    int noiseShape;
     int *noiseStart;
     unsigned char *noiseBands;
     int *noiseLevels;
@@ -252,7 +274,8 @@ struct Decoder {
     int blockSizeBits;
     int blockAlign;
     int drcPresent;
-    unsigned char reserved_254[36];
+    unsigned char reserved_254[32];
+    int extraState;
     int restoreMcLms;
     struct McLms mclms;
     int restoreLms;
@@ -353,6 +376,23 @@ void prvPq2lpc(struct Decoder *decoder, float *p, float *q, float *lpc, int orde
 void prvConvolve_odd(struct Decoder *decoder, float *a, int aCount, float *b, int bCount, float *out, int *outCount);
 void prvConvolve(struct Decoder *decoder, float *a, int aCount, float *b, int bCount, float *out, int *outCount);
 
+struct DecodeState;
+
+void prvGetBandWeightLowRate(struct DecodeState *state);
+struct Decoder *auNew(void);
+void auResampleWeightFactorLPC(struct Decoder *decoder, struct Channel *channel);
+void prvLsp2pq(struct Decoder *decoder, unsigned char *indices, float *p, float *q, int order);
+void auLsp2lpc(struct Decoder *decoder, unsigned char *indices, float *lpc, int order);
+void prvResetColombKinLLMB(struct Decoder *decoder, struct Channel *channel);
+void prvSetAdjustedValuesPC(struct Decoder *decoder, struct Channel *channel);
+void prvCalcQ1Q2(struct Decoder *decoder, int adjust, short previous, short current, short *quarter1, short *quarter2);
+void prvCalcQ3Q4(struct Decoder *decoder, int adjust, short current, short next, int window, short *quarter3,
+                 short *quarter4);
+void prvAdaptTrigToSubframeConfig(struct Decoder *decoder);
+void prvInitDiscardSilence(struct Decoder *decoder, int flags);
+void prvCountAlignedPCM(struct Decoder *decoder, unsigned short *count, int reserved, int whole, int flags);
+int auReconstructPureLLM(struct Decoder *decoder, unsigned char **out, short *count, int bytes);
+
 static inline int log2Floor(unsigned int value)
 {
     int bits = 0;
@@ -360,6 +400,15 @@ static inline int log2Floor(unsigned int value)
     while (value >> bits > 1)
         bits++;
     return bits;
+}
+
+static inline int adjustSize(struct Decoder *decoder, int size)
+{
+    if (decoder->halfTransform)
+        size = size >> decoder->transformShift;
+    else if (decoder->doubleTransform)
+        size = size << decoder->transformShift;
+    return size;
 }
 
 #endif
