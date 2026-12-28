@@ -15774,3 +15774,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   written as integers with the index first (`(T *)(idx * 2 + (int)t->tab)`) puts the index first; `&t->tab[idx]` always puts the base first.
 - A shared tail after an `if`/`else` that only differs in its registers: read the fields in each arm and let cross-jumping merge them, instead of
   setting one pointer in both arms and reading after the join.
+- An invariant (`1 << i`) hoisted in the wrong loop pass (its place among the reduced givs in the preheader shows it): `loop.c` moves it when
+  threshold * savings * lifetime reaches the number of instructions in the loop, counted before dead copies go. A few instructions more or less anywhere in the
+  loop change it: `if (flags & 16) return 1; return 0;` as inline accessor instead of `return flags & 16;` compiles to the same test but counts more
+  (`nv_h264p_residual.cc`, 157 lines to 0).
+- Loops far apart sharing one counter variable decide its register: try every assignment of the few counters to the loops.

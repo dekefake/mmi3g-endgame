@@ -1596,10 +1596,7 @@ they wait for a separate agent with a fresh approach.
   `0x7e0c` in r9/r10.
 - Parked in `park/`:
   Large context derivations are left in asm. The CAVLC macroblock_layer `nv_h264p_mb_cavlc.cc` stores
-  `cbp % 16` before `cbp / 16`, its CABAC twin the other way round. **Hard-parked.** Rounds h2, h4, h12, hp12. `nv_h264p_residual.cc` (`FUN_081d2b00`,
-  CAVLC residual; the draft uses getters for every nested member, hw 362, norm 126): the 4x4/8x8 arms, `cdc` ternary and OR loop are laid out like the original, but the
-  outer `i8` loop hoists `c+64` and `c+0x4ebc` out of the inner loops' preheaders (the original recomputes them
-  there and in the 4x4 body after each call), so the frame is 52 bytes against 44; no `-fno-*` flag is closer.
+  `cbp % 16` before `cbp / 16`, its CABAC twin the other way round. **Hard-parked.** Rounds h2, h4, h12, hp12.
   h12: `p` laundered at the top of the `i8` loop, of the `i4` body or after the call (to stop the hoisting) is
   387-445 against 341; `c` as a `char *` cast instead of `&p->ctx` gives the same code.
   hp12: three `__builtin_expect` changes, 261/133 to 246/106 ld.py lines.

@@ -4,6 +4,8 @@ struct fy_parser;
 int fy_part_pred(unsigned int t, int i) __asm__("FUN_0824d940");
 int fy_residual(fy_parser *p, short *coef, int max, int cat, int blk, int comp) __asm__("FUN_081d2ec0");
 
+static inline int fy_bit(int n) { return 1 << n; }
+
 struct fy_mb {
     char pad0[4];
     short type;
@@ -22,7 +24,7 @@ struct fy_flags {
 struct fy_res {
     short coef4[16][16];
     short dc[16];
-    short cac[2][4][16];
+    short cac[8][16];
     short cdc[2][4];
     short coef8[4][64];
     char pad530[0xf4c - 0x530];
@@ -38,10 +40,14 @@ struct fy_sub {
     fy_mb *cur;
     fy_res *res;
     fy_res *cur_res;
-    int Type() { return cur->type; }
-    int T8() { return cur_flags->flags & 16; }
-    fy_flags *Flags() { return cur_flags; }
+
     fy_res *Res() { return cur_res; }
+    int IsTransform8x8()
+    {
+        if (cur_flags->flags & 16)
+            return 1;
+        return 0;
+    }
 };
 
 struct fy_sps {
@@ -64,82 +70,88 @@ struct fy_ctx {
     char pad4ef8[0x7114 - 0x4ef8];
     fy_sps *sps;
     fy_pps *pps;
+
+    fy_sub *Sub() { return &sub; }
     int Type() { return sub.cur->type; }
     int T8() { return sub.cur_flags->flags & 16; }
     fy_flags *Flags() { return sub.cur_flags; }
     fy_res *Res() { return sub.cur_res; }
     int Cabac() { return pps->cabac; }
-    int Cbp() { return cbp; }
     int CbpC() { return cbp_c; }
     int Chroma() { return sps->chroma; }
-    fy_sub *Sub() { return &sub; }
 };
 
 struct fy_parser {
     char pad0[68];
     fy_ctx ctx;
+
+    fy_ctx *Ctx() { return &ctx; }
 };
 
 void fy_residual_cavlc(fy_parser *p) __asm__("FUN_081d2b00");
 
 void fy_residual_cavlc(fy_parser *p)
 {
-    int i8, i4, k, b;
-    int n;
+    int b8, b4, n, comp;
+
     if (fy_part_pred(p->ctx.Type(), 0) == 5)
         p->ctx.Flags()->dc |= fy_residual(p, p->ctx.Res()->dc, 16, 0, 0, 0);
     n = 0;
-    for (i8 = 0; i8 < 4; i8++) {
-        if (!(p->ctx.T8()) || !p->ctx.Cabac()) {
-            int bit = 1 << i8;
-            for (i4 = 0; i4 < 4; i4++, n++) {
-                if (p->ctx.Cbp() & bit) {
+    for (b8 = 0; b8 < 4; b8++) {
+        if (!p->ctx.T8() || !p->ctx.Cabac()) {
+            for (b4 = 0; b4 < 4; b4++, n++) {
+                if (p->Ctx()->cbp & fy_bit(b8)) {
                     int r;
-                    if (fy_part_pred(p->ctx.Type(), 0) != 5)
-                        r = fy_residual(p, p->ctx.Res()->coef4[n], 16, 2, n, 0);
-                    else
+                    if (fy_part_pred(p->ctx.Type(), 0) == 5)
                         r = fy_residual(p, &p->ctx.Res()->coef4[n][1], 15, 1, n, 0);
-                    int nz = r != 0;
+                    else
+                        r = fy_residual(p, p->ctx.Res()->coef4[n], 16, 2, n, 0);
+                    fy_sub *s = p->ctx.Sub();
+                    int nz;
+                    if (r)
+                        nz = 1;
+                    else
+                        nz = 0;
                     p->ctx.Flags()->nz4 |= nz << n;
-                    p->ctx.Flags()->nz8 |= nz << i8;
-                    if (!p->ctx.Cabac() && (p->ctx.T8()))
-                        for (k = 0; k < 16; k++)
-                            p->ctx.Res()->coef8[i8][k * 4 + i4] = p->ctx.Res()->coef4[n][k];
+                    p->ctx.Flags()->nz8 |= nz << b8;
+                    if (!p->ctx.Cabac() && p->ctx.Sub()->IsTransform8x8())
+                        for (int k = 0; k < 16; k++)
+                            s->Res()->coef8[b8][k * 4 + b4] = p->ctx.Res()->coef4[n][k];
                 }
             }
-        } else {
-            int bit = 1 << i8;
-            if (p->ctx.Cbp() & bit) {
-                n = i8 * 4;
-                int r = fy_residual(p, p->ctx.Res()->coef8[i8], 64, 5, i8, 0);
-                p->ctx.Flags()->nz4 |= r << n;
-                p->ctx.Flags()->nz8 |= r << i8;
-            }
+        } else if (p->Ctx()->cbp & fy_bit(b8)) {
+            n = b8 * 4;
+            fy_sub *s = p->ctx.Sub();
+            int r = fy_residual(p, s->cur_res->coef8[b8], 64, 5, b8, 0);
+            s->cur_flags->nz4 |= r << n;
+            s->cur_flags->nz8 |= r << b8;
         }
         if (p->ctx.T8()) {
             int m;
             if (!p->ctx.Cabac()) {
                 m = 0;
-                for (k = 0; k < 4; k++)
-                    m |= (1 << (i8 * 4 + k)) & p->ctx.Flags()->nz4;
-            } else
-                m = p->ctx.Flags()->nz4 & (1 << (i8 * 4));
+                for (b4 = 0; b4 < 4; b4++)
+                    m |= p->ctx.Flags()->nz4 & (1 << (b8 * 4 + b4));
+            } else {
+                m = p->ctx.Flags()->nz4 & fy_bit(b8 * 4);
+            }
             if (m)
-                for (k = 0; k < 4; k++)
-                    p->ctx.Flags()->nz4 |= 1 << (i8 * 4 + k);
+                for (b4 = 0; b4 < 4; b4++)
+                    p->ctx.Flags()->nz4 |= 1 << (b8 * 4 + b4);
         }
     }
     if (p->ctx.Chroma()) {
         if (p->ctx.CbpC() & 3)
-            for (k = 0; k < 2; k++)
-            {
-                int t = p->ctx.Flags()->cdc[k];
-                p->ctx.Flags()->cdc[k] = fy_residual(p, p->ctx.Res()->cdc[k], 4, 3, 0, k) ? t | 1 : t;
+            for (comp = 0; comp < 2; comp++) {
+                int t = p->ctx.Flags()->cdc[comp];
+                p->ctx.Flags()->cdc[comp] = fy_residual(p, p->ctx.Res()->cdc[comp], 4, 3, 0, comp) ? t | 1 : t;
             }
         if (p->ctx.CbpC() & 2)
-            for (k = 0; k < 2; k++)
-                for (b = 0; b < 4; b++)
-                    p->ctx.Flags()->cac[k] |= fy_residual(p, &p->ctx.Res()->cac[k][b][1], 15, 4, b, k) << b;
-        p->ctx.Res()->cbp = p->ctx.CbpC();
+            for (comp = 0; comp < 2; comp++)
+                for (b4 = 0; b4 < 4; b4++) {
+                    int r = fy_residual(p, &p->ctx.Res()->cac[comp * 4 + b4][1], 15, 4, b4, comp);
+                    p->ctx.Flags()->cac[comp] |= r << b4;
+                }
+        p->ctx.Res()->cbp = p->Ctx()->cbp_c;
     }
 }
