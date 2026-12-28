@@ -158,32 +158,32 @@ int prvDecodeSubFrameChannelResiduePureLosslessModeVerB(struct Decoder *decoder,
                 }
                 state->golombState = 3;
             case 3:
-            remainder: {
-                unsigned int limit;
+                remainder: {
+                    unsigned int limit;
 
-                read = 0;
-                limit = (channel->golombAverage + round) >> nextShift;
-                for (width = 0; 1U << width < limit; width++)
-                    ;
-                result = state->stream.need(&state->stream, width);
-                if (result < 0)
-                    goto exit;
-                if (width <= 24) {
-                    result = ibstrmGetBits(&state->stream, width, &read);
+                    read = 0;
+                    limit = (channel->golombAverage + round) >> nextShift;
+                    for (width = 0; 1U << width < limit; width++)
+                        ;
+                    result = state->stream.need(&state->stream, width);
                     if (result < 0)
                         goto exit;
-                    value = read;
-                } else {
-                    result = ibstrmGetBits(&state->stream, width - 24, &read);
-                    if (result < 0)
-                        goto exit;
-                    value = read << 24;
-                    result = ibstrmGetBits(&state->stream, 24, &read);
-                    if (result < 0)
-                        goto exit;
-                    value += read;
+                    if (width <= 24) {
+                        result = ibstrmGetBits(&state->stream, width, &read);
+                        if (result < 0)
+                            goto exit;
+                        value = read;
+                    } else {
+                        result = ibstrmGetBits(&state->stream, width - 24, &read);
+                        if (result < 0)
+                            goto exit;
+                        value = read << 24;
+                        result = ibstrmGetBits(&state->stream, 24, &read);
+                        if (result < 0)
+                            goto exit;
+                        value += read;
+                    }
                 }
-            }
             }
             residue = (state->golombQuotient << width) + value;
             channel->golombAverage = residue + channel->golombAverage - (channel->golombAverage >> shift);

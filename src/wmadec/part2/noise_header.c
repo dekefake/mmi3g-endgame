@@ -24,7 +24,6 @@ int prvDecodeSubFrameHeaderNoiseSub(struct DecodeState *state, int *bits)
             if (result < 0)
                 goto exit;
             if (channel->coded) {
-
                 coded = channel->bandCoded;
                 coded[0] = 0;
                 channel->coefCount = decoder->noiseLimit - decoder->firstCoef;
