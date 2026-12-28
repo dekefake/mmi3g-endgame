@@ -1,5 +1,5 @@
 /* cflags: -gcc=2.95 -qnx -O2 -fno-delayed-branch -fno-function-cse */
-#include "../../out/open/../../src/wmadec/decoder.h"
+#include "decoder.h"
 
 void prvSetChDnMix(float **matrix, int count, int outputs, const int *channels, const float *weights);
 
