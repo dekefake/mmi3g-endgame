@@ -1363,7 +1363,7 @@ Parked:
 ## Round mmi-av40 (0x8600000-0x8610000, 0x8420000-0x843a000, 0x89b0000-0x89c0000)
 
 - Matched (5 + 12 class thunks): `hb/CDiagnoseSpeechServiceImpl.h/.cc` (`08607394` complete/`086071c0` deleting destructors of the six-vtable class: bases `C_093d5154`@0, `CDiagnoseSpeechServiceStub`@20, the real `CDiagnoseSpeechClientBase`@128, `C_0954edf8`@156, `C_095a32cc_264`@264, members `M124`@0x124 and `M134`@0x134; `D2` stays unmapped so only `D1`/`D0` get addresses; nine `request(0xc000000N, 0)` calls, the two member words read before the `CHBString` call; the `_ZThn20/128/144/156/264` thunks come out of the same source), `av40/AV40A.cc` (`086076ec` ten-arm if-ladder over `10 - i` with the arm bodies written out, `if (msg != 2) error else loop` gives the error block first; `0860620c` 14 unrolled blocks: free function taking `CDiagnoseSpeechServiceImpl *p`, `C_095a32cc_264 *b = p;` as a local after the first `info` gives the `p ? p + 0x108 : 0` before the string, `req(o, b, CHBString(..), n, L(1, 0), item, 1, 3)` with temporaries for the by-const-reference arguments, the final `C_0954edf8 *q = (C_0954edf8 *)(self + 0x9c)` declared before the string), `av40/AV40B.cc` (`08606c90` 14-way `*kind` ladder: `bad = chk(); bad ^= 1;` keeps `mov #1,r1` after the call, the lock in its own block so its destructor runs before the test, `int ret` assigned `0` in every arm and stored once after the ladder), `av40/AV40D.cc` (`08430228`: seven reference parameters, `const int &w = *(int *)(q + 108); int wv = w;` stops the `q + 108` folding, the `0x380` arm uses `self + 0x380`).
-- Left in asm and untried in the three areas (0x89b0000: list/listener handlers `089b38f0 089b3f04 089b50e8 089b5260 089b87ec 089b8f7c 089bae0c 089bb960 089bcca8`; 0x8420000: `08431dc0`, mostly braf-table or by-value struct handlers).
+- Left in asm and untried in the three areas (0x89b0000: list/listener handlers `089b38f0 089b3f04 089b50e8 089b5260 089b87ec 089b8f7c 089bae0c 089bb960 089bcca8`; 0x8420000: mostly braf-table or by-value struct handlers).
 
 ## Round mmi-av41 (0x8600000-0x8610000, 0x89b0000-0x89c0000)
 
@@ -1374,7 +1374,7 @@ Parked:
 
 - Matched (`av42/AV42A.cc`, `C`, `D`, `E`, 4): `084362f4` (`ret = f() ? 0 : 5;` instead of `ret = 0; if (!f()) ret = 5;` moves the `mov #0` into the `bf.s` slot; the `unsigned char` trace arguments are written in the firmware's load order), `08436094` (`switch (*key)` on a braf byte table, case order follows firmware blocks; table words are little-endian pairs so read the byte dump pairwise; the rect arm passes `self->m_4->getVideoRect()` as a `const CVMRect &` temporary so `nm(key)` is evaluated before it and `~CVMRect` runs after the trace call; a `void` callee gives `jsr @r1`), `08423870` (loop over a request list: `int i = 0; int n = ..; char *d = ..; for (; i < n; i++)`; `char *o = obj(m); get(o, o + K, i)` reuses one call; a two-case `switch` whose arms both store `v` keeps the two compares, an `if` chain merges them), `08433ee0` (`switch (*key)` with arm 8 `if (cnt) {loop} else info; break;` and an explicit `default: break;`; `unsigned char e = *at2(..)` as a separate statement keeps the stack push after the call).
 - Near misses parked: none (`08434a54` matched in `audio/audioParkedRetries5.cc`; `08439034` matched in `audio/audioParkedRetries6.cc`; `08434618` and `0898e4f8` matched in `audio/audioParkedRetries7.cc`).
-- Left in asm and untried in 0x8420000-0x843a000: 13: `0842c118` (by-value struct, callee `08435b44` parked) `08431dc0`; in 0x8970000-0x8990000: 37 (118-557 insns), most with unknown callee types or by-value struct parameters.
+- Left in asm and untried in 0x8420000-0x843a000: 13: `0842c118` (by-value struct, callee `08435b44` parked) in 0x8970000-0x8990000: 37 (118-557 insns), most with unknown callee types or by-value struct parameters.
 ## Round mmi-av43 (0x9080000-0x9110000 untried, CBths, browser, SMS)
 
 - Matched: `audio/enumNameAV43.cc` (`0908a724`, `tools/genenumname.py`: the generator now orders the flag-0 cases by unsigned key, so tail copies of negative keys such as `0x8000000d` come after the small ones; the parked enum name/int maps with `0x8000....`/`0xc000....` keys may match with this order).
@@ -1451,7 +1451,6 @@ Parked:
 ## Round mmi-av45 (0x842, 0x860, 0x89b, 0x881 leftovers)
 
 - Matched: `08817b24` (`CHBTrace` plus `CHBString` locals; the struct-returning `FUN_08820f80` is `CHBString s2 = f(..)`, `FUN_0804cee0` returns `int` for the `jsr @r0`).
-- Parked: `08431dc0` (bit-flag decode over `*o1,*o2,*o3` written out and its control flow matches; the registers come out shifted: firmware `ok`=r9 `&b`=r10 `k`=r11 `v`=r13, ours `v`=r9; a 240-way sweep over declaration orders did not give them, and `o3` is copied to a slot in the prologue in the firmware only).
 - Read, not tried: `089b50e8` (list loop over `FUN_089b43c0` with a byte-copied `{ptr, flags}` element), `089b8f7c` (constructor with eight member constructors).
 ## Round mmi-bt45 (eng 0x88fe000-0x8930000)
 
@@ -2979,17 +2978,6 @@ calls of any other. Parked:
     the event data through a reference, pointer, getter or copied event pointer, a wrapped or `volatile` byte.
 - Telephony devctrl, 0x841:
 - Video management, 0x843:
-  - `08431dc0` (`CVideoControlInterface::getStatus(connection, int &activity, int &lock, int &standard)`: finds the
-    viewport of feature 7, reads `{viewport, status}` with devctl `0xc0080506`, maps the control result like
-    `setFeatureAtVP` and decodes bits 4, 5, 8, 9 of the status): 221 instructions on both sides; only r11 and r13 are
-    swapped (the constant 7 of the two `const int &` temporaries and `status`). `int ok = 0; unsigned status = 0;`
-    stand before the trace object, the request and the viewport byte after the first trace call, and the decode is
-    `if ((status & 0xf0) != 0xf0 && (status & 0x300) != 0x300) { ... } else { ok = 0; ... }`. Ruled out: all 24
-    orders of the four locals before the trace or after the first call, `request.status = status`, `viewport = ok`,
-    `status` passed as the flags argument, a `const`, `static const` or plain `int` feature local (passed as an
-    rvalue too), a signed status (`shad`), `?:` for the status, a copy of the status for the decode, a `const`
-    connection pointer, the request initialised from the locals.
-    Later retry: 17 lines. Mutations, return types and folded null tests change nothing.
 
 - Skipped: `0874b364` and `087680fc` start inside the previous function; `0873c510 0874d004 0874d940 08751750 08755568
   08758ad8 0875d2f0 08761a80 08766c08` are static initialiser glue (`priority == 0xffff && init == 1`).

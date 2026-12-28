@@ -3016,6 +3016,7 @@ split src/MMI3GApplication/video/CVideoControlInterface_setFeatureAtVP.cc
 split src/MMI3GApplication/video/CVideoControlInterface_findLastActiveViewport.cc
 split src/MMI3GApplication/video/CVideoControlInterface_switchVideoPath.cc
 split src/MMI3GApplication/video/CVideoControlInterface_convertStatus.cc
+split src/MMI3GApplication/video/CVideoControlInterface_getStatus.cc
 split src/MMI3GApplication/video/CVideoWatchdog.cc
 split src/MMI3GApplication/video/CVideoRecords.cc
 split src/MMI3GApplication/video/CVideoManagementTestCommands.cc
