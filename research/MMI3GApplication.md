@@ -3941,15 +3941,6 @@ Where only the count of differing lines is given, the function has the right str
 
 - `SotTimeReducer::findIndex` (08f46de4): blocks and frame shape right, 1604 of 1620 bytes. The firmware keeps the 64-bit sums in r9:r10 and r11:r12 and
   spills endX, cornerX and firstX, ours uses r3:r4. The products go through an inline `multiply(long long, long long)`; `(long long)x * y` gives `dmuls.l`.
-- `SPosResult::collect` (08ee1700), 38 of 681, all in the candidate loop: the firmware makes the address of `m_next` (`base + 108`) in the common part and
-  spills it (frame 32, ours 28), and loads `getPath` again in the `m_amount == 0` block. Ruled out: references and pointers to `m_next.m_vid`
-  with four ways of storing (83-112), a base pointer to the slot (42-44).
-  `assign(candidate.m_next.m_vid, 0)` makes the address in the common part, but it gets r11 and `getPath` is reloaded; it has to lose r11 to `getPath`.
-  With `SPosNext &next = candidate.m_next;` before `candidate.m_next.m_vid = 0` and only `next.m_offset` written through it the frame is
-  right (757 of 756 instructions, 17 structural lines): left are `findNext`'s third argument (firmware `r13 + 84`, ours the candidate slot), the
-  `m_vid` store of state 54 (through `next`) and the `getPath` reload. Ruled out on that form: 300 ways to write the element
-  address, a candidate pointer stepped with the index (145), one to nine dead conditionals or `while (0)` at each statement (900), each optimisation flag.
-  Dead conditionals at six places of the candidate loop make it worse. The draft needs `nav/CISPos.h` patched (`out/drafts/navlarge/CISPos.h.patch`).
 - `SotHistory::restore` (08f37450), 2 lines.
 - `SotWayPointExtractor::extractRange` (08f39c44), 19 lines: point and index swap r12 and r13. `int index = first` at the top gives
   the right registers but copies too early.

@@ -15759,3 +15759,11 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   set once to a constant. The `-dl` list (`used N times across M insns`) shows how far it is off; the priority is `log2(N) * N / M`. An extra use further
   down (`__asm__("" : : "r"(kind))` if no source form is found) turns it round. Fields of a local struct written directly, not through an inline helper's pointer,
   let a parameter's stack load pass their stores (`CTmcLocationDecoder::getLocation`, 11 to 0).
+- **A later block loads a function address or constant again that an earlier block already holds in a register**: with `-Os` gcse is the classic pass, and it
+  replaces an expression only if exactly one computing insn reaches it. The original had two when gcse ran, ours one because cse1 followed its path into the
+  branch between them. Give a branch that starts a new extended block its own computation: `while (0) ; __asm__("" : "+r"(live) : "r"(function));` at its
+  end costs no code. A second declaration without `__asm__("FUN_...")` (`extern "C" int FUN_x(...)`) is another symbol to gcse (`FUN_x` against
+  `*FUN_x`) and also keeps the load, but gets its own literal pool entry: fine only where the pools already differ. The registers of everything around follow
+  (`SPosResult::collect`, 64 to 0).
+- An asm operand counts twice in a register's use count; a use count that crosses 8 or 16 moves its priority by a step. `register T *x __asm__("r6")` in an
+  inline helper takes the value as a plain copy and counts once; setting `r4`, `r5` and `r6` this way in argument order also keeps the scheduler's tie order.
