@@ -25,7 +25,7 @@ more than docs, `research/` or `emu/`, and when started by hand (Actions > build
 <dir>`, then `FW_PKG=<dir>`), so that release has to stay.
 
 A push build then replaces the `nightly` pre-release with its zips (`tools/nightly.sh`). A build older than the current
-nightly leaves it alone.
+nightly leaves it alone. A new push to `main` cancels the build still running for the previous one, which then has no zips.
 
 ## Releasing
 

@@ -42,4 +42,4 @@ if gh release view nightly > /dev/null 2>&1; then
 elif [ -n "$old" ]; then
     gh api -X DELETE 'repos/{owner}/{repo}/git/refs/tags/nightly'
 fi
-gh release create nightly "$tmp"/*_endgame_nightly.zip --target "$sha" --prerelease --title "Nightly ${sha:0:7}" --notes-file "$tmp/notes.md"
+gh release create nightly "$tmp"/*_endgame_nightly.zip --target "$sha" --prerelease --title "Nightly ${sha:0:7} (untested)" --notes-file "$tmp/notes.md"
