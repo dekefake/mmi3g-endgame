@@ -457,7 +457,16 @@ gn_error gn_ECDDB_convert_genre(xml_element *element, gn_genre **genre);
 gn_error gn_GCSP_convert_artist_type(xml_element *element, gn_artist_type **type);
 gn_error gn_GCSP_convert_artist_era(xml_element *element, gn_artist_era **era);
 gn_error gn_GCSP_convert_artist_origin(xml_element *element, gn_artist_origin **origin);
-gn_error gn_GCSP_convert_genre_array(xml_element *element, const gn_char *name, gn_genre ***genres, gn_uint32 *count);
+gn_error gn_GCSP_convert_genre_array(xml_element *element, gn_genre ***genres, gn_uint32 *count, const gn_char *version);
+gn_error gn_GCSP_convert_artist_era_array(xml_element *element, gn_artist_era ***eras, gn_uint32 *count);
+gn_error gn_GCSP_convert_track(xml_element *element, gn_uint32 version, gn_track **track);
+gn_error gn_GCSP_convert_track_array(xml_element *element, gn_uint32 version, gn_track ***tracks, gn_uint32 *count);
+gn_error gn_GCSP_convert_phonetic_title_array(xml_element *element, gn_phonetic ***phonetics, gn_uint32 *count);
+gn_error gn_GCSP_convert_phonetic_name_array(xml_element *element, gn_phonetic ***phonetics, gn_uint32 *count);
+gn_error gn_GCSP_convert_xid_array(xml_element *element, gn_xid ***xids, gn_uint32 *count);
+gn_error gn_GCSP_convert_extend_track_array(xml_element *element, gn_track **tracks, gn_uint32 count);
+gn_error gn_GCSP_convert_extend_track(xml_element *element, gn_track *track);
+gn_error convert_ranking(xml_element *element, gn_char **popularity, gn_char **popularity_v2) __asm__("FUN_0812b3a0");
 gn_error gn_GCSP_convert_album(xml_element *element, gn_album **album);
 gn_error gn_ECDDB_convert_album(xml_element *element, gn_album **album);
 gn_error gn_GCSP_convert_extend_album(xml_element *element, gn_album *album);
@@ -491,7 +500,7 @@ typedef struct gn_list_element gn_list_element;
 typedef struct gn_list gn_list;
 
 gn_error gn_list_raw_get_element_by_id_str(gn_uint32 list, const gn_char *id, gn_list_element **element);
-gn_error gn_list_element_get_name(gn_list_element *element, const gn_char **name);
+void gn_list_element_get_name(gn_list_element *element, const gn_char **name);
 gn_error gn_list_free_element(gn_list *list, gn_list_element *element);
 
 gn_error ext_data_to_xml(gn_ext_data *ext_data, xml_tag **tag) __asm__("FUN_081275e0");
@@ -523,5 +532,258 @@ gn_error gn_list_raw_get_element_by_id(gn_uint32 list, gn_uint32 id, gn_list_ele
 gn_error gn_map_raw_get_mapped_id_by_id(gn_uint32 map, gn_uint32 id, gn_uint32 *mapped);
 gn_error gn_GCSP_convert_xid(xml_element *element, gn_xid **xid);
 gn_error gn_GCSP_convert_phonetic(xml_element *element, gn_phonetic **phonetic, gn_uint16 *index);
+
+#define GNPKG_LIST 26
+#define GNPKG_FS 17
+#define GNERR_CORRUPT 11
+#define GNERR_NOFILE 0x48
+#define GNERR_UNAVAILABLE 0x702
+
+typedef struct gn_lsdb gn_lsdb;
+typedef struct gn_lsdb_iterator gn_lsdb_iterator;
+
+typedef struct gn_lsdb_hdr {
+    gn_uint32 count;
+    gn_uint32 language;
+    gn_uint32 level;
+    gn_char tag[36];
+} gn_lsdb_hdr;
+
+typedef struct gn_list_rev_info {
+    gn_uint32 language;
+    gn_uint32 level;
+    gn_uint32 count;
+    gn_char tag[36];
+} gn_list_rev_info;
+
+typedef struct gn_list_cfg {
+    gn_char path[260];
+    gn_bool path_set;
+    gn_char backup_path[260];
+    gn_bool backup_path_set;
+    gn_bool no_backup;
+    gn_bool no_backup_set;
+    gn_uint32 prefix;
+    gn_bool prefix_set;
+    gn_uint32 region;
+    gn_bool region_set;
+} gn_list_cfg;
+
+typedef struct gn_list_db {
+    gn_uint32 users;
+    gn_char *name;
+    gn_lsdb *lsdb;
+    gn_bool readonly;
+    gn_list_cfg *cfg;
+    int spare[2];
+} gn_list_db;
+
+struct gn_list_element {
+    gn_uint32 id;
+    gn_uint32 list_id;
+    gn_uint32 ordinal;
+    gn_uint16 child_count;
+    gn_uint32 *children;
+    gn_uint16 parent_count;
+    gn_uint32 *parents;
+    gn_char *name;
+    gn_char *description;
+    gn_list_element *next;
+    union {
+        gn_uint32 value;
+        gn_char *aspect;
+        gn_uint16 range[2];
+    } extra;
+    gn_uint32 system_level;
+};
+
+typedef struct gn_list_ops {
+    gn_error (*create)(gn_list *list, gn_list_element **element);
+    void (*free)(gn_list *list, gn_list_element *element);
+    gn_error (*from_xml)(gn_list *list, gn_list_element *element, xml_tag *tag);
+    gn_error (*unpack)(gn_list *list, const gn_char *data, gn_uint32 size, gn_list_element **element);
+    gn_error (*pack)(gn_list *list, gn_list_element *element, gn_char **data, gn_uint32 *size);
+} gn_list_ops;
+
+typedef struct gn_list_info {
+    gn_uint32 id;
+    const gn_char *name;
+    gn_list_db *db;
+    int spare;
+    const gn_list_ops *ops;
+    gn_uint32 request;
+    gn_uint32 map_id;
+    gn_bool map_only;
+} gn_list_info;
+
+struct gn_list {
+    gn_uint32 id;
+    gn_char *name;
+    gn_uint32 level;
+    gn_char *tag;
+    gn_uint32 format_version;
+    gn_uint32 language;
+    gn_uint16 count;
+    gn_list_element *elements;
+    gn_list_info *info;
+};
+
+typedef struct gn_map gn_map;
+
+typedef struct gn_map_ops {
+    gn_error (*from_xml)(gn_map *map, xml_element *element);
+    gn_error (*from_list)(gn_map *map, gn_list *list);
+} gn_map_ops;
+
+typedef struct gn_map_info {
+    gn_uint32 id;
+    const gn_char *name;
+    gn_list_db *db;
+    int spare;
+    const gn_map_ops *ops;
+    int spare2;
+    gn_uint32 list_id;
+} gn_map_info;
+
+struct gn_map {
+    gn_uint32 id;
+    gn_uint32 list_id;
+    gn_map_info *info;
+};
+
+extern gn_list_info list_infos[] __asm__("d_082289d8");
+extern gn_map_info map_infos[] __asm__("d_08228d18");
+extern gn_bool lists_initialized __asm__("d_08228d88");
+extern gn_uint32 _gn_gen_list_ids[];
+extern gn_uint32 _gn_musicid_list_ids[];
+extern gn_uint32 _gn_dvd_list_ids[];
+extern gn_uint32 _gn_playlist_list_ids[];
+
+gn_uint32 gnencode_endian32(gn_uint32 value, int order);
+gn_uint32 gnencode_endian32_at(const void *data, int order);
+gn_uint16 gnencode_endian16(gn_uint16 value, int order);
+gn_uint16 gnencode_endian16_at(const void *data, int order);
+gn_char *gn_strncpy(gn_char *dst, const gn_char *src, gn_size n);
+
+gn_error gn_lsdb_create(const gn_char *path, gn_lsdb **lsdb);
+gn_error gn_lsdb_open(const gn_char *path, int readonly, gn_lsdb **lsdb);
+gn_error gn_lsdb_close(gn_lsdb *lsdb);
+gn_error gn_lsdb_get_hdr(gn_lsdb *lsdb, int kind, gn_uint32 key, gn_lsdb_hdr *hdr);
+gn_error gn_lsdb_set_hdr(gn_lsdb *lsdb, int kind, gn_uint32 key, gn_lsdb_hdr *hdr);
+gn_error gn_lsdb_get_elem_record(gn_lsdb *lsdb, int kind, gn_uint32 key, void **data, gn_uint32 *size);
+gn_error gn_lsdb_add_update_record(gn_lsdb *lsdb, int kind, gn_uint32 key, const void *data, gn_uint32 size);
+gn_error gn_lsdb_delete_records(gn_lsdb *lsdb, int kind, gn_uint32 key, gn_uint32 mask);
+gn_error gn_lsdb_create_element_iterator(gn_lsdb *lsdb, int kind, gn_uint32 key, gn_lsdb_iterator **iterator);
+gn_error gn_lsdb_iterate_next_element(gn_lsdb *lsdb, int kind, gn_uint32 mask, gn_uint32 key, gn_lsdb_iterator *iterator, gn_uint32 *id, void **data, gn_uint32 *size);
+gn_error gn_lsdb_destroy_element_iterator(gn_lsdb *lsdb, int kind, gn_lsdb_iterator *iterator);
+
+gn_error gn_GCSP_new_LIST_XML_request(int unused, xml_tag *request, const gn_char *key, const gn_char *name, const gn_char *revision, const gn_char *tag);
+gn_error gn_GCSP_get_XML_response(xml_tag *responses, xml_tag **response, const gn_char *key, int *status);
+gn_error uXMLRemoveSubElement(xml_element *element, xml_element *sub, gn_bool dispose);
+
+gn_error gn_lists_shutdown(int unused);
+gn_error gn_list_available(gn_uint32 id, gn_bool *available);
+gn_error gn_list_info_select(gn_uint32 id, gn_list_info *info);
+gn_error gn_list_info_available(gn_list_info *info, gn_bool *available);
+gn_error gn_list_info_get_rev_info(gn_list_info *info, gn_list_rev_info *rev);
+gn_error gn_list_info_add_online_request(gn_list_info *info, xml_tag *request, gn_uint32 *key, gn_bool update);
+gn_error gn_list_info_process_online_response(gn_list_info *info, xml_tag *responses);
+gn_error gn_list_get_element_by_id(gn_list *list, gn_uint32 id, gn_list_element **element);
+gn_error gn_list_create_element_iterator(gn_list *list, gn_lsdb_iterator **iterator);
+gn_error gn_list_iterate_next_element(gn_list *list, gn_lsdb_iterator *iterator, gn_list_element **element);
+gn_error gn_list_destroy_element_iterator(gn_list *list, gn_lsdb_iterator *iterator);
+void gn_list_element_get_id(gn_list_element *element, gn_uint32 *id);
+void gn_list_element_get_children_internal(gn_list_element *element, gn_uint16 *count, gn_uint32 **children);
+gn_error gn_map_available(gn_uint32 id, gn_bool *available);
+gn_error gn_map_get_rev_info(gn_uint32 id, gn_list_rev_info *rev);
+gn_error gn_map_get_mapped_id_by_id(gn_map *map, gn_uint32 id, gn_uint32 *mapped);
+gn_list_info *gn_get_list_info(gn_uint32 id);
+gn_map_info *gn_get_map_info(gn_uint32 id);
+gn_error gn_process_list_xml(gn_list_info *info, xml_tag *tag);
+
+gn_error list_element_alloc(gn_list_element **element, gn_uint32 size) __asm__("FUN_0812d6c0");
+void list_element_release(gn_list_element *element) __asm__("FUN_0812d720");
+gn_error list_element_unpack(const gn_char *data, gn_uint32 *size, const gn_uint32 *offsets, gn_list_element *element) __asm__("FUN_0812d780");
+gn_uint32 list_element_size(gn_list_element *element) __asm__("FUN_0812d920");
+gn_error list_element_pack(gn_list_element *element, const gn_uint32 *offsets, gn_char *data, gn_uint32 *size) __asm__("FUN_0812d9c0");
+gn_error list_create(gn_list **list) __asm__("FUN_0812f180");
+void list_destroy(gn_list *list) __asm__("FUN_0812f1e0");
+gn_error map_create(gn_map **map) __asm__("FUN_0812f2a0");
+void map_destroy(gn_map *map) __asm__("FUN_0812f300");
+gn_error list_from_xml(xml_tag *tag, gn_list *list) __asm__("FUN_0812f5c0");
+gn_error list_store(gn_list_info *info, gn_list *list) __asm__("FUN_0812f8a0");
+void list_delete(gn_list_info *info) __asm__("FUN_0812f9c0");
+gn_error list_db_open(gn_list_db *db, gn_bool readonly) __asm__("FUN_0812fa00");
+void list_db_close(gn_list_db *db, gn_bool readonly) __asm__("FUN_0812fb80");
+gn_error list_db_make_name(gn_char *name, gn_uint32 size, gn_list_cfg *cfg) __asm__("FUN_0812fc80");
+const gn_char *list_db_base_name(void) __asm__("FUN_0812fde0");
+gn_error list_element_from_xml(gn_list *list, xml_tag *tag, gn_list_element **element) __asm__("FUN_0812fe00");
+int list_xml_token(const gn_char *name, gn_bool scope) __asm__("FUN_081301c0");
+void list_add_parent(gn_list *list, gn_uint32 child, gn_uint32 parent) __asm__("FUN_08130240");
+
+#define LIST_XML_START 1
+#define LIST_XML_NAME 2
+#define LIST_XML_REVISION 3
+#define LIST_XML_REV 4
+#define LIST_XML_LEVEL 5
+#define LIST_XML_TAG 6
+#define LIST_XML_FORMAT_VERSION 7
+#define LIST_XML_LANGUAGE_ID 8
+#define LIST_XML_LANG 9
+#define LIST_XML_ITEM 10
+#define LIST_XML_ID 12
+#define LIST_XML_ORDINAL 13
+#define LIST_XML_ORD 14
+#define LIST_XML_CHILD_ID 15
+#define LIST_XML_PARENT_ID 16
+#define LIST_XML_DISPLAY 17
+#define LIST_XML_DESCRIPTION 18
+#define LIST_XML_DESC 19
+#define LIST_XML_GENRE_ID 20
+
+extern const gn_char *gn_list_xml_enum_mapping[];
+extern gn_uint32 element_offsets[] __asm__("d_08228d8c");
+extern gn_uint32 descriptor_offsets[] __asm__("d_08228da0");
+extern gn_uint32 genre_offsets[] __asm__("d_08228db4");
+extern gn_uint32 era_offsets[] __asm__("d_08228dc8");
+extern gn_uint32 popularity_offsets[] __asm__("d_08228ddc");
+
+void *_gnmem_realloc(void *p, gn_size size);
+gn_uint32 GetXMLSubTagCount(xml_tag *tag);
+gn_uint32 GetXMLTagAttrCount(xml_tag *tag);
+const gn_char *GetXMLTagAttrName(xml_tag *tag, gn_uint32 index);
+const gn_char *GetXMLTagAttrValue(xml_tag *tag, gn_uint32 index);
+
+gn_error list_element_create(gn_list *list, gn_list_element **element) __asm__("FUN_0812db40");
+void list_element_free(gn_list *list, gn_list_element *element) __asm__("FUN_0812dba0");
+gn_error list_element_from_tag(gn_list *list, gn_list_element *element, xml_tag *tag) __asm__("FUN_0812dbe0");
+gn_error list_element_load(gn_list *list, const gn_char *data, gn_uint32 size, gn_list_element **element) __asm__("FUN_0812dc00");
+gn_error list_element_store(gn_list *list, gn_list_element *element, gn_char **data, gn_uint32 *size) __asm__("FUN_0812dca0");
+gn_error aspect_create(gn_list *list, gn_list_element **element) __asm__("FUN_0812dd40");
+void aspect_free(gn_list *list, gn_list_element *element) __asm__("FUN_0812dd60");
+gn_error aspect_from_tag(gn_list *list, gn_list_element *element, xml_tag *tag) __asm__("FUN_0812dda0");
+gn_error aspect_load(gn_list *list, const gn_char *data, gn_uint32 size, gn_list_element **element) __asm__("FUN_0812de20");
+gn_error aspect_store(gn_list *list, gn_list_element *element, gn_char **data, gn_uint32 *size) __asm__("FUN_0812dee0");
+gn_error descriptor_create(gn_list *list, gn_list_element **element) __asm__("FUN_0812dfe0");
+gn_error descriptor_from_tag(gn_list *list, gn_list_element *element, xml_tag *tag) __asm__("FUN_0812e000");
+gn_error descriptor_load(gn_list *list, const gn_char *data, gn_uint32 size, gn_list_element **element) __asm__("FUN_0812e080");
+gn_error descriptor_store(gn_list *list, gn_list_element *element, gn_char **data, gn_uint32 *size) __asm__("FUN_0812e140");
+gn_error genre_create(gn_list *list, gn_list_element **element) __asm__("FUN_0812e1e0");
+gn_error genre_from_tag(gn_list *list, gn_list_element *element, xml_tag *tag) __asm__("FUN_0812e200");
+gn_error genre_load(gn_list *list, const gn_char *data, gn_uint32 size, gn_list_element **element) __asm__("FUN_0812e2c0");
+gn_error genre_store(gn_list *list, gn_list_element *element, gn_char **data, gn_uint32 *size) __asm__("FUN_0812e380");
+gn_error era_create(gn_list *list, gn_list_element **element) __asm__("FUN_0812e440");
+gn_error era_from_tag(gn_list *list, gn_list_element *element, xml_tag *tag) __asm__("FUN_0812e460");
+gn_error era_load(gn_list *list, const gn_char *data, gn_uint32 size, gn_list_element **element) __asm__("FUN_0812e5c0");
+gn_error era_store(gn_list *list, gn_list_element *element, gn_char **data, gn_uint32 *size) __asm__("FUN_0812e680");
+gn_error popularity_create(gn_list *list, gn_list_element **element) __asm__("FUN_0812e740");
+gn_error popularity_from_tag(gn_list *list, gn_list_element *element, xml_tag *tag) __asm__("FUN_0812e760");
+gn_error popularity_load(gn_list *list, const gn_char *data, gn_uint32 size, gn_list_element **element) __asm__("FUN_0812e8a0");
+gn_error popularity_store(gn_list *list, gn_list_element *element, gn_char **data, gn_uint32 *size) __asm__("FUN_0812e960");
+gn_error map_from_xml(gn_map *map, xml_element *element) __asm__("FUN_0812ea20");
+gn_error map_from_unique_children(gn_map *map, gn_list *list) __asm__("FUN_0812ecc0");
+gn_error map_from_children(gn_map *map, gn_list *list) __asm__("FUN_0812ef40");
+gn_list_info *gn_get_list_info_by_name(const gn_char *name);
+void gn_set_list_db_name(const gn_char *name);
 
 #endif

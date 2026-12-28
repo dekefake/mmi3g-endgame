@@ -1279,11 +1279,11 @@ gn_error gn_album_data_convert_artist_origin(gn_uint16 format, struct xml_elemen
     }
 }
 
-gn_error gn_album_data_convert_genre_array(gn_uint16 format, struct xml_element *element, const gn_char *name, gn_genre ***genres, gn_uint32 *count)
+gn_error gn_album_data_convert_genre_array(gn_uint16 format, struct xml_element *element, gn_genre ***genres, gn_uint32 *count, const gn_char *version)
 {
     switch (format) {
     case 1:
-        return gn_GCSP_convert_genre_array(element, name, genres, count);
+        return gn_GCSP_convert_genre_array(element, genres, count, version);
     case 2:
         return GN_ERROR(GNPKG_CONVERT, GNERR_NOTSUPPORTED);
     default:

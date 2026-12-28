@@ -1,5 +1,8 @@
 #include "gracenote.h"
 
+#define ARTIST_TYPE_LIST 0x80028
+#define ARTIST_ERA_LIST 0x80029
+#define ARTIST_ORIGIN_LIST 0x8002a
 #define GENRE_LIST_V1 0x10015
 #define GENRE_LIST_V2 0x10018
 #define GENRE_PARENT_MAP 0x88002e
@@ -44,6 +47,7 @@ gn_error gn_GCSP_get_album_match_count(xml_element *response, gn_int32 *count)
 }
 
 const gn_char str_TUI[] = "TUI";
+const gn_char str_TAG[] = "TAG";
 
 gn_error gn_GCSP_get_album_match_tui(xml_element *response, gn_int32 index, gn_char **id, gn_char **tag)
 {
@@ -88,7 +92,7 @@ gn_error gn_GCSP_get_album_match_tui(xml_element *response, gn_int32 index, gn_c
             *id = gn_strdup(str);
             if (*id == NULL)
                 return GN_ERROR(GNPKG_ALBUM, GNERR_NOMEM);
-            str = uXMLGetSubElementData(tui, "TAG");
+            str = uXMLGetSubElementData(tui, str_TAG);
             if (str == NULL)
                 return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
             *tag = gn_strdup(str);

@@ -1,5 +1,8 @@
 #include "gracenote.h"
 
+#define ARTIST_TYPE_LIST 0x80028
+#define ARTIST_ERA_LIST 0x80029
+#define ARTIST_ORIGIN_LIST 0x8002a
 #define GENRE_LIST_V1 0x10015
 #define GENRE_LIST_V2 0x10018
 #define GENRE_PARENT_MAP 0x88002e

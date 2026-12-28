@@ -24,6 +24,7 @@ gn_error find_primary_credit(xml_element *element, xml_element **credit)
 }
 
 const gn_char str_ID[] = "ID";
+const gn_char str_1_4[] = "1";
 
 gn_error convert_credit(xml_element *element, gn_credit **credit)
 {
@@ -54,7 +55,7 @@ gn_error convert_credit(xml_element *element, gn_credit **credit)
             for (i = 0; i < (*credit)->roles->count; i++) {
                 gn_role *trait = (*credit)->roles->items[i];
 
-                if (trait != NULL && trait->id != NULL && gn_strcmp(trait->id, "1") == 0)
+                if (trait != NULL && trait->id != NULL && gn_strcmp(trait->id, str_1_4) == 0)
                     featured = 1;
             }
         }
@@ -370,6 +371,8 @@ gn_error select_name(gn_name_array *names, gn_name **name)
     return 0;
 }
 
+const gn_char str_Y[] = "Y";
+
 gn_error get_bool_attr(xml_element *element, gn_bool *value, gn_bool *fallback, const gn_char *name)
 {
     const gn_char *str;
@@ -378,7 +381,7 @@ gn_error get_bool_attr(xml_element *element, gn_bool *value, gn_bool *fallback, 
         return GN_ERROR(GNPKG_ALBUM, GNERR_BADARG);
     str = uXMLGetAttrFromStr(element, name);
     if (str != NULL) {
-        if (gn_stricmp(str, "Y") == 0)
+        if (gn_stricmp(str, str_Y) == 0)
             *value = 1;
         else if (gn_stricmp(str, "N") == 0)
             *value = 0;
@@ -394,9 +397,11 @@ gn_error get_bool_attr(xml_element *element, gn_bool *value, gn_bool *fallback, 
     return 0;
 }
 
+const gn_char str_PRIMARY[] = "PRIMARY";
+
 gn_error get_primary_attr(xml_element *element, gn_bool *value)
 {
     gn_bool fallback = 1;
 
-    return get_bool_attr(element, value, &fallback, "PRIMARY");
+    return get_bool_attr(element, value, &fallback, str_PRIMARY);
 }
