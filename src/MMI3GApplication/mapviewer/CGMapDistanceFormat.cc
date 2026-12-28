@@ -1,22 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 __sdivsi3_i4=0x08048e3c */
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
-#include "CHBString.h"
-
-struct CGMapDistanceRange {
-    enum { Unlimited = 0x7fffffff };
-
-    int m_limit;
-    int m_rounding;
-    int m_divisor;
-    int m_hasTenths;
-    int m_unit;
-};
-
-struct CGMapDistanceUnit {
-    int m_unit;
-    CHBString m_text;
-};
+#include "CGMapDistanceRange.h"
 
 extern const CGMapDistanceRange yardRanges[] __asm__("d_09d0cef4");
 extern const CGMapDistanceRange footRanges[] __asm__("d_09d0ce90");

@@ -16080,3 +16080,10 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   propagation, which then could not replace `left` with `x`.
 - `while (a > b && !isDone)` that ours turns into `movt`/`and` and the firmware into two branches: put the comparison in an inline helper.
 - A stack argument that the firmware copies to a frame slot first is a reference parameter, one read in place is a pointer.
+- Static initialiser of arrays whose elements have constructors: write what g++ generates, per array a guard `if (int isDue = priority == 0xffff &&
+  initialize == 1)` with `T *base = array; T *entry = base; int remaining = N - 1;` and after every element `++entry; --remaining;`. The dead
+  counter and the second pointer decide the registers and the guard. The destructor is `for (;;) { if (p == array) break; --p; p->~T(); }`.
+- Class temporaries of 8 bytes that take a frame slot per use while the firmware reuses one: the class has a destructor or copy constructor
+  (`~Point() {}`). Without one GCC first keeps them in registers and gives each its own slot when the address is taken.
+- One variable set in every case of a `switch` and spilled to one slot: assign it directly (`fixedX = x << 12;`); an inline conversion function
+  gives every case its own temporary and slot.

@@ -3046,10 +3046,6 @@ Parked:
 `tools/genstaticreg.py <address> <function> <trace prefix> <out.cc>` writes the registration kind; `-e <address>` lists the
 calls of any other. Parked:
 
-- `08d21210` (distance rounding tables `09d0cf6c`, `09d0cef4`, `09d0ce90` and units `09d0ce60`): real static arrays with
-  `-fno-regmove` match except for the guard (`mov r12,r1; and r8,r1` for `and r12,r8`), and need their `.ctors` entry dropped.
-  An inline `set()` per element with a `--remaining` counter after each has the right guard; the registers of the stores
-  differ. Ruled out: all store orders, base pointers and references, placement `new`, a running element pointer, `-fno-gcse`.
 
 ## Device data and recorder events (0x08480000-0x084fffff)
 
