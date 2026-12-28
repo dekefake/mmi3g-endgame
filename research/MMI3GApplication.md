@@ -3147,15 +3147,6 @@ Differences are the number of instructions of the best draft that differ.
   plain call for `insert`, only the two blocks change places.
 - `08dc1294` (23, `CGSNavFile::responseGetListInfo`): `this` and the `sscanf` pointer swapped, order of three address computations. Result
   inversion, local references, an inline parse helper and declaration places ruled out.
-- `08da6fa4` (default views of the map, virtual slot 0 of `0984d974`): 9 lines left. Written with the types of
-  `mapviewer/CGMapViewConfiguration.h`: a new list, `CGMap2DSettings` filled and passed twice (`map2D`, `map2D_Route`), then the RGS, IZ, JV and compass
-  settings, each `views->append(createView(name, index++, 1, 0, settings))`. Needs `-fcheck-new`, a member-wise copy constructor in `CGMapPoint` and
-  `CGMapPosition`. The compass size is set before its two flags. The zero of the first block is the counter `int index = 0`; it has to stay live until the first
-  `createView`: then it overlaps the constant 400 (`r10`) and the address of field 228 (`r11`), gets `r12` and pushes the address of field 220 to the stack.
-  An empty asm that reads the counter there (tied to the name argument, so cse goes on) gives every register, but it counts 2 bytes for the literal pool:
-  the pool of the first 512 bytes comes one instruction early (6 lines), and `r4`/`r5` of that call are swapped. Open: what reads the counter there without
-  an instruction. Ruled out: 400 as a variable, `r12` clobbered after the pool, counter pinned to `r12`, asm on every other value of the block.
-  Draft `out/keep/08da6fa4.cc` of t3/mmi-opus23, header changes `08da6fa4_headers.patch`.
 - The bodies layout is wrong for `08da15dc` (event handler of the navigation device listener): the `case` blocks `08da168c..08da1748` are in
   no range.
 

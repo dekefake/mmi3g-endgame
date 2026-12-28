@@ -5937,6 +5937,7 @@ split src/MMI3GApplication/nav/CSPHNavLanguageObject.cc
 split src/MMI3GApplication/nav/CSPHNavPresCtrlObject.cc
 split src/MMI3GApplication/nav/CGNavAppCtrlObject.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerAppObject.cc
+split src/MMI3GApplication/mapviewer/createDefaultMapViews.cc
 split src/MMI3GApplication/nav/navListInstances.cc
 split src/MMI3GApplication/nav/CPNavDBChecker_commands.cc
 split src/MMI3GApplication/nav/CPMapAppTMCConfig.cc
