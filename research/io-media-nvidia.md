@@ -1,6 +1,7 @@
 # io-media-nvidia
 
-Working notes for the io-media-nvidia whole link (`PLAN.md`): build facts and the functions tried and left in asm.
+Working notes for the io-media-nvidia whole link (`PLAN.md`): build facts and the source shapes that matched. All of its code
+is C/C++; no function comes from the firmware file.
 The procedure and the general source shapes are in `WHOLE-BINARY.md`.
 
 The drafts in `park/` hold the best variant of a greedy sweep (`*const` per pointer parameter, `__builtin_expect`
@@ -210,9 +211,8 @@ known `nv_dev_fwd33.cc` 0.89) and `nv_gdc_mem.cc`'s known `nv_vp1_get.cc` (0.83)
 - `NvSpy` (efs-system `/usr/sbin`, QNX GCC 3.3.5, unstripped) has the NVIDIA common code byte for byte: about 640
   functions here (CNvSocket, CNvThreadingQnx, CNvFile*, CNvDirectory, CNvNetFile, CNvUnicode, CNvSpecialFolders,
   CNvTrace) have the same code (registers and all) as its `.symtab` functions, which gives their mangled names
-  (argument types) and sizes. No source: the 52 of them still in asm here are parked.
-- mme-becker: the MPEG audio parser (`mpa_*.c`, `stream_reader_next_buffer.c`) only; the ID3v1 parser is parked in
-  both. No other leftover shares a body or literal-pool strings with it.
+  (argument types) and sizes. No source.
+- mme-becker: the MPEG audio parser (`mpa_*.c`, `stream_reader_next_buffer.c`) only. No other leftover shares a body or literal-pool strings with it.
 - Strings only, no rebuilt sources: `GPIOSet` and `devg-NVMiniRM` (minirm client, GPIOSet also the
   `gt_minirm`/`gt_minirm_a` constructors), `libned.so` and `devg-nv.so` (`CNvWorkerThread`), libmmedia and the
   parser DLLs (`MmSetInputPosition`).
@@ -305,9 +305,6 @@ known `nv_dev_fwd33.cc` 0.89) and `nv_gdc_mem.cc`'s known `nv_vp1_get.cc` (0.83)
   `char_traits<unsigned short>::compare` specialization and call the item getters as members.
 
 ## Parked
-
-Entries marked `**Hard-parked.**` were tried in 3 or more rounds without a match; regular rounds skip them, and
-they wait for a separate agent with a fresh approach.
 
 - WMS (2.95 `-O2`): a shared `goto fail` vs an inline `return <err>;` per error block changes loop-invariant and CSE
   register choices, not only block layout; error-first blocks with their own unlock let cross-jumping merge arms the
@@ -549,7 +546,6 @@ they wait for a separate agent with a fresh approach.
   and `break` (instead of `goto out`, keeping `nv_trace_print` in r13 for the shared early error tail and
   `&ps.handle[j]` in r13 in the second loop, 28-byte frame), `st.h1`/`h2` as `int` assigned before `ps.id`, and
   `c.x = 1` assigned last.
-  Parked in `src/io-media-nvidia/park/`:
   The unit's linkonce tail (0x81126c0-0x8112d80: render manager tcf, inline dtors, `-4` thunks, the
   `CNvQueue<NvVideoIpcPacket>` ctor/dtor and `CNvWorkerThread<NvVideoIpcPacket, 32>` D1/D0) matches as plain C
   functions plus templates (`nv_render_mgr_thunks.cc`, `nv_video_ipc_queue.cc`, `nv_video_ipc_dtors.cc`).
@@ -1089,7 +1085,7 @@ they wait for a separate agent with a fresh approach.
   file) and the queue `ICallback`(s) after it; the overriders and a new virtual take primary-vtable slots, so the
   construction-vtable literals in C2 only match with the full count. The dtor file's `CBuffersHeap` is 4 bytes
   shorter than the ctor file's (`b` + `CNvMutex` vs two ints + `mutex[2]`): pad the next member. ASF's parser D1
-  is `thunk_FUN_08117500` (0x8117460), and its `std::map` `_M_erase` (0x8103620) stays in asm.
+  is `thunk_FUN_08117500` (0x8117460).
 
 ## CNvSocket (0x816dde0 on)
 
@@ -1112,8 +1108,7 @@ they wait for a separate agent with a fresh approach.
 
 ## Marshal strings, refcounted buffers, GUID and AES (0x817e640 on)
 
-- Most of this range is SjLj and stays in asm; non-SjLj neighbours that share their `.S` (thunks
-  0x817fa40/0x817fbe0/0x817fcc0) go with them. `CNvBuffer : INvBuffer : virtual INvBaseObject` (`nv_buffer.h`, the
+- `CNvBuffer : INvBuffer : virtual INvBaseObject` (`nv_buffer.h`, the
   vbase shares the vptr at 0) with a `CNvBaseObject` member at +44 gives its C2/C1, D2/D1/D0 and accessors as the
   real hierarchy; asm vtables reach every function through `.global FUN_<address>`. A ushort thunk needs `volatile unsigned short
   t = v;` for its spill; the GUID ctor needs `d4[8] __attribute__((aligned(4)))` cleared by `__builtin_memset`.
@@ -1124,7 +1119,7 @@ they wait for a separate agent with a fresh approach.
   `nv_fs_mem.cc`) and `FsFile` (0x82b82b8, `nv_fs_file*.cc`, dtors in `nv_strm_buf_dtor.cc`) on top. The `throw(int)`
   readers each have a `cmp/eq #-1` landing pad (`__cxa_call_unexpected`); their LSDAs stay in asm through `-lsda=`.
   `FsFile`'s base init only matches with `const int order` set by a mem-initializer, `FsMem`'s only with a plain
-  assignment. Left in asm: the base and `FsMem` D1/D0 at 0x8183000..0x8183060.
+  assignment.
   The UDF functions (`nv_udf_find.cc`, `nv_udf_walk.cc`, `nv_udf_open.cc`) match with `try` around the whole
   body, `catch (int e) { return e; }` and `__builtin_expect` on the error returns; `FsFile::skip` takes one 64-bit count.
 - `nv_udf_vds.cc` (`FUN_0817fe60`, CNvUdf volume descriptor scan, `try`/`catch (int)`): `i++` before `loc++` puts
@@ -1388,7 +1383,7 @@ they wait for a separate agent with a fresh approach.
   vtable members only match with real multiple inheritance, and `gb_sub *c = this;` gives the `this+16` anchor. Zero
   stores in register pairs are struct clears done as 64-bit pieces.
 - `nv_h264_bsp_more_data.cc` (0x81dddc0): `-fno-gcse` for the loop's copied size bound, and the data pointer as
-  one `unsigned long d` set in the head and in the loop (see C-BYTE-MATCH.md, REG_POINTER). Decode is left in asm.
+  one `unsigned long d` set in the head and in the loop (see C-BYTE-MATCH.md, REG_POINTER).
 - `nv_h264_bsp_sps.cc` (the SPS parser): the parser's constraint flags are `long`, so the copies into the new SPS
   load them ahead of the `profile` store; each copy is `bool z = !c->cs[k]; s->cs[k] = z == 0;` (the original's
   `tst; movt; tst; movt`). Both lookups allocate as `if (__builtin_expect(!s, 1)) { n = new; slot = n; if (!n)
@@ -1416,7 +1411,7 @@ they wait for a separate agent with a fresh approach.
   the flag is read into its own local. A plain `k` set there takes r4; set before the load, sched2 hoists it.
 - The top-right test 0x81e1e20 (`nv_h264_ctx_nbr_cr.cc`) needed the availability test written
   out per branch with its own locals, so cross-jumping merges only the `sts macl` tail; so did its luma twin
-  0x81e1620 (`nv_h264_ctx_nbr_tr.cc`, with the `blk <= 4` sibcall expected true). Seven untried functions are left in asm.
+  0x81e1620 (`nv_h264_ctx_nbr_tr.cc`, with the `blk <= 4` sibcall expected true).
 - `nv_h264_ctx_skip_mv.cc` (0x81e2880, P-skip motion): `nb_a` is `void`, an `int r = 0` is stored through `*ref`
   on all three exits and passed as `pred_mv`'s last zero, with crossjumping on (the shared `*ref` tail).
 - `nv_h264_dpb_init_pic.cc` (0x81de180) and `nv_h264_dpb_fill_gap.cc` (0x81ded80, the frame_num gap fill) are SjLj
@@ -1469,7 +1464,7 @@ they wait for a separate agent with a fresh approach.
   66-case switch returning `0x8000000c` by default. Byte getters need `unsigned int v = w[i]; v >>= n;` before the
   cast, or the load narrows to `mov.b`.
 - `nv_proxy_calls_0.cc` (`FUN_081f1fe0`, 132-byte copy plus string) needs `strlen` declared `throw()`: no call-site
-  store before it. The SjLj ctor 0x81f81a0 is left in asm. In the matched wrappers, `const gg_hmsf &`/`const gg_s24 &`
+  store before it. In the matched wrappers, `const gg_hmsf &`/`const gg_s24 &`
   (unchanging reference parameters), `enum gg_cmd id` (distinct alias set from `u`), and `union { char *buf; int buf_i;
   };` fix the remaining `buf=0`/`id`/`out` and parameter spill orders (`nv_proxy_calls_{1,31,40,46,52,65}.cc`).
 
@@ -1483,15 +1478,13 @@ they wait for a separate agent with a fresh approach.
   `jsr @r3`), with zero asm. An early sibcall return whose address lands in r2 where ours takes r0 (regrename's first chain) is a
   `goto` to the tail call placed inside the `switch` after `default:` (`nv_nav_seek_ptt.cc`): regrename walks
   blocks in source order, and placed after the switch's renames r0 is no longer the oldest free register.
-  Bookmark resume 0x820fb60, 0x8210f60 and the trace-macro functions 0x8210b60/0x8211dc0 are left in asm.
 
 ## Navigation lists, queue and control (0x820a000 on)
 
 - Callee return types pick the call register: `FUN_082073c0` and virtual slot 17 in 0x820d1e0 must return `int` even
   when unused. A sub-object member (`go_base base;`) gets devirtualised into undefined direct calls; use
   `(gm_base *)base_` over a `char base_[4]`. `nv_navq.cc` is generated by `out/gm_gen.py`.
-- `nv_gm_ctl_init.cc` stores `s64.x28` last, after the `s124` block (a hill-climb over the store order). SjLj and
-  the large functions 0x820aca0, 0x820caa0, 0x820cf00 are left in asm.
+- `nv_gm_ctl_init.cc` stores `s64.x28` last, after the `s124` block (a hill-climb over the store order).
 
 ## SEI, VUI, reference lists and scaling (0x8256000 on)
 
@@ -1499,7 +1492,6 @@ they wait for a separate agent with a fresh approach.
   `FUN_08258b60 + 0xe0/0x120/0x1e0/0x240/0x280`.
 - The reference-list adds (`nv_h264_reflist_add.cc`) copy the incoming `n` into a local (`int n = n0;`).
 - `nv_sei_film_grain_get.cc` (0x8258460): matched as `hf_sei::GetFilmGrain(hf_film_grain *)` (member `this` is `hf_sei *const`, so its stack spill slot gets `RTX_UNCHANGING_P` and `sched2` hoists the reload above the alias-set-0 bitfield store) with `unsigned char present : 1; unsigned char x_a38 : 1;` bitfields (giving `extu.b` with no `and #1`) and shared function-scope `int c, i, j;`.
-- pic_timing, spare_pic and the VUI slot-0 copy are left in asm.
 
 ## DVD file names and SPU entries (0x825a000 on)
 
@@ -1509,7 +1501,8 @@ they wait for a separate agent with a fresh approach.
 - The trace-scope wrappers (`nv_vplay_scope.cc`, 0x825c020..0x825f340) need an `int` `Log` (the r2/r0 ctx copy),
   a polymorphic first base in the virtual base (the `src()` interface at +4) and `switch
   (__builtin_expect(mode, 2))`, which lays out case 2 as the fall-through. The scope stores exit code 27 and logs
-  the method id on entry. The D0/D1 dtors and thunks after them (0x825f340..0x825fc80) are left in asm.
+  the method id on entry. The D0/D1 dtors and thunks after them (0x825f340..0x825fc80) are
+  `nv_uop_thunks.cc`.
   Methods 0 and 1 (`nv_vplay_scope_play.cc`, 0x825bac0) also check the disc type and set a busy word at +16; their
   switch is plain, with each case returning on its own.
 - `nv_spu_blit.cc` (0x825a160): 2bpp subpicture blit; `stride` is at `+24` of `hg_br` (`r->stride`, not `e->stride`),
@@ -1539,8 +1532,7 @@ they wait for a separate agent with a fresh approach.
   the same owner base (`CBase`, vtable 0x82bb72c).
 - The proxy's command handlers are objects of their own (`nv_sprm_proxy_go.cc`, `_cmp_go`, `_cmp_jump`, `_set`,
   `_cond`, `_gprm_op`, `_cmp`, `_gprm`), each SjLj with `throw(int)`; the command bit reader is `cur` at +12
-  (slot 9 reads bits, 13 skips, 15 seeks), and `compare` (0x8266100) is `throw()`. Left in asm: 0x8262540,
-  0x8263a60, 0x8264460, 0x8266240 (the large executors).
+  (slot 9 reads bits, 13 skips, 15 seeks), and `compare` (0x8266100) is `throw()`.
 - `nv_sprm_proxy_jump.cc` (0x8262ee0, the link commands calling the navigator's virtuals): each read value goes
   into a block-local before the virtual call (inline, the vtable load comes first and spills), except cases 7
   and 15, which share one function-scope `n` (global allocation keeps it out of r0, so their tails crossjump),
@@ -1630,8 +1622,7 @@ they wait for a separate agent with a fresh approach.
 ## Entry lists (0x8273260 on)
 
 - `strw_vec_ucopy.cc` and `parser_str_vec_erase.cc` are template copies between the parsers and the next unit; the
-  D1/D0 pair between them (vtable 0x82c134c, `CNvTxtParserEvents`) stays in asm; its other D1 at 0x8272bc0 is
-  `txt_parser_events_d1.cc`. 0x8273720..0x8275480 is a class with a lock at +16
+  other D1 of `CNvTxtParserEvents` (vtable 0x82c134c), at 0x8272bc0, is `txt_parser_events_d1.cc`. 0x8273720..0x8275480 is a class with a lock at +16
   and a vector of 16-byte entries (an object with a virtual base, a word, a flag, a word) at +4:
   `nv_ent_list_purge.cc`, `nv_ent_list_mark.cc` and `nv_ent_list_clear.cc` are in C, `vec16_vec12_ops.cc` its
   vector code. The entry's object takes `Release` from its second virtual base (vbase offset at -24) and
@@ -1658,8 +1649,7 @@ they wait for a separate agent with a fresh approach.
   to the message (`c.cmd`, `NvNetFileCacheCmdBlock &c = m`) and passes `&m`. Plain `m.cmd` lets gcse's PRE drop the
   index reload after the virtual-call join; `&c` as the argument keeps the reference in r5 from before the join.
 - The file
-  cache destructor (D2, D1, D0 at 0x824a520) is `nv_file_cache_dtor.cc`; its SjLj ctors (0x8249fe0, 0x824a280) are
-  left in asm.
+  cache destructor (D2, D1, D0 at 0x824a520) is `nv_file_cache_dtor.cc`.
 
 ## VP1 DXVA2 prediction (0x824e000 on)
 
@@ -1672,7 +1662,6 @@ they wait for a separate agent with a fresh approach.
 - `nv_vp1_dxva2_end.cc`: regrename's picks fix the statement order (each chain takes the least recently used
   register, so the order is read off the original's registers) and `end()` returns `int` (the call address then
   stays in r0); the schedule comes from per-field `int`/`long`/enum types on both structs.
-  Eight large spill-heavy functions are left in asm.
 - `nv_vp1_dxva2_slice.cc` (0x824e820): the 0x360-byte slice record is a packed struct written through a
   `put16(unsigned char *, unsigned short)` helper, except the first `top` store, which is a plain packed field
   assignment; `o--; o->cnt++` for the repeat path and a separate `int i` per loop.
@@ -1692,9 +1681,8 @@ they wait for a separate agent with a fresh approach.
   `stride * i + j` multiply order. The constructor's pointer-to-member table is two member arrays, `ops[16]` and
   `pred[14]` (the 4x4 intra prediction); one 30-entry array schedules `ops[15].a` too early.
 - The slot flushes (`nv_gdc_mem_flush.cc`) fill the request `buf, buf2, idx, used2, handle, used, handle2,
-  used2x2`: regrename's picks follow the store order. `nv_gdc_mem.cc` (`0x8255400`) matches cleanly with zero asms/pins once `he_slot::buf`/`buf2` are `unsigned char *` (matching `out`/`out2` TBAA) while `he_mem_req::buf`/`buf2` stay `void *` (separate alias set so `req.buf = s->buf` schedules right), with `req` stored in `idx, buf, buf2, used2, handle, used, handle2, used2x2` order and `size = 0` before `Free2`. Five
-  large decode functions are left in asm.
-- The asm at 0x8288860..0x828b320 is the `ddsp_c` decoder's own code: `ops` members the constructor stores and
+  used2x2`: regrename's picks follow the store order. `nv_gdc_mem.cc` (`0x8255400`) matches cleanly with zero asms/pins once `he_slot::buf`/`buf2` are `unsigned char *` (matching `out`/`out2` TBAA) while `he_mem_req::buf`/`buf2` stay `void *` (separate alias set so `req.buf = s->buf` schedules right), with `req` stored in `idx, buf, buf2, used2, handle, used, handle2, used2x2` order and `size = 0` before `Free2`.
+- The code at 0x8288860..0x828b320 is the `ddsp_c` decoder's own code: `ops` members the constructor stores and
   helpers called from its decode functions. The `ops[16..29]` members before it are the 4x4 intra prediction,
   `nv_pred4.cc`, `nv_pred4_vertical_left4.cc` and `nv_pred4_horizontal_up.cc` (free functions taking the context first). The top row is read
   through `int n = -stride` (`s[n + k]`), the left column through `o = -1; o += stride`, and the DC sum adds the
@@ -1731,7 +1719,6 @@ they wait for a separate agent with a fresh approach.
 
 - `-fno-strict-aliasing` fixes stack-store and field-load order in xfer, fetch and call. Testing the first `send()`
   result directly instead of assigning it put `r` in r8.
-- The message round-trips with inline request vtable stores (0x82c202c) are left in asm.
 - `nv_conn_read_data.cc` (ReadData 0x8248040): the `long long` size takes a register pair whose unused half
   regrename hands to the connect address (r10); the `bool f` failure test gives the layout and the allocation.
 - `nv_conn_flush.cc` (0x82476c0): the network file's Flush round-trip with a stack `CNvNetFileFlushCommand` (inline
@@ -1765,7 +1752,6 @@ they wait for a separate agent with a fresh approach.
 
 - The 25 virtual-base thunks after Release come out in definition order, so they are plain functions. The
   uninitialized-copy pair only matched with a `const_iterator` input and raw pointer output.
-- The large member 0x8243e40 is left in asm: its blocks branch to 0x8244020 and 0x8244600, outside its body.
 
 ## Directory objects and bit/byte streams (0x822e000 on)
 
@@ -1777,8 +1763,6 @@ they wait for a separate agent with a fresh approach.
   virtual base `INvDirectory`'s own vptr (0x82bef78). `nv_netdir_dtor.cc` (`CNvNetDirectory` D2/D1/D0,
   0x82323c0..0x82329e0) matched by passing `m_dev` to `m_cache->v1(m_dev)` (returning `int`, as in
   `CNvFileHandleNet::~CNvFileHandleNet`), keeping `r5` live into the branch and aligning the vptr stores and regrename.
-- The pthread/mutex, catch-block,
-  NvRefCountImpl and VTT ctor functions (SjLj) are left in asm.
 
 ## Connection and UTF-16 string wrappers (0x8232000 on)
 
@@ -1789,20 +1773,6 @@ they wait for a separate agent with a fresh approach.
 - `nv_conn_link_call.cc` inlines `static inline` copies of attach and send; its send tests
   `gw_failed(wait_write(...))` where the out-of-line send in `nv_conn_link.cc` needs `< 0` (each form puts the
   other's failure block on the wrong side), and the first send's result is only tested, not kept in `err`.
-- Virtual-base ctors/dtors and ~1100-line methods are left in asm.
-- **Hard-parked.** Rounds h2, h4, h12, h13, hp12. Parked `park/nv_netdir_enum.cc` (0x8237500, the network `EnumDirectory(path, NvEnumRequest &, vector<NvEnumResult>
-  &)` batch loop that recursive 0x8238200 calls; 402 of 1664 halfwords, same size). Found: `NV_SUCCEEDED` as an
-  `int` inline function (`not; cmp/pz`), and the hidden-entry skip as `type == 2 && __builtin_expect(!req.hidden &&
-  type == 2, 0)` (the original tests type, then hidden, then type again). Left: the first loop-body access to
-  `entries[i]` puts `begin` in r0 and loads `i` through `r15+64` (original: `i` loaded and shifted in r0 as the
-  index), after which the rename ticks drift through the rest. Index and iterator spellings, `int`/`unsigned i`,
-  loop and `more` forms and the `-f` sweep don't help.
-  h12: dropping the `__asm__` line is 402 against 373 (122 against 124 by the alignment-robust count).
-  h13: the first difference is a rename before the loop (`not r1,r9` against r8), not the `entries[i]` load. A
-  `CNvNetDirectoryFindEntry &` per iteration, `(&entries[0] + i)`, `(i + &entries[0])` and a byte-offset cast give the
-  same RTL (373); an `attr` local is 924 and a memory clobber before the test 374.
-  hp12: dropping the `r` launder, 434 to 422 ld.py lines (raw, not the -n count).
-  Greedy sweep: `bool fileCount` in `NvEnumRequest` gives 363 against 402 of 1664; probably a scheduling hint only, the real type is not shown.
 - `nv_netdir_enum_recursive.cc` (0x8238200, the recursive `EnumDirectory`): `char_traits<unsigned short>` inline
   specializations, `path != e.name`, and the first call's test as `if (__builtin_expect(r >= 0, 0)) i = 0; else
   return r;`. Regrename takes chains in reverse closing order, and `i = 0; if (r < 0) return r;` puts the reload of
@@ -1893,7 +1863,7 @@ they wait for a separate agent with a fresh approach.
   changes the regrename chains at the end) and `-nopad` for its unaligned LSDA.
 - `CNvDirectoryMonitor` (vtable group 0x82bca34) D0/D1 and their thunks are linkonce copies in
   `nv_dir_monitor_dtor.cc` (vtable referenced through a template, `-linkonce=` and `-lsda=` per line); its inline
-  `AddRef` (0x8230dc0) stays in asm, as an object of its own would carry the dropped destructors' LSDAs.
+  `AddRef` (0x8230dc0) is a line of its own with `-fno-exceptions`, or the dropped destructors' LSDAs come along.
 
 ## ATS lookup, file stream and MP4 atoms (0x8216000 on)
 
@@ -1901,8 +1871,7 @@ they wait for a separate agent with a fresh approach.
   0x8219782 are 2 bytes late. An unrotated top-test loop needs a goto loop; `not; cmp/pz` comes from an inline
   `return r >= 0;`; virtual `Release()` must return `int`.
 - `nv_ats_speed.cc`: the `else` arm after the shared `Look` tail, reached by a `break` out of `do { } while (0)`
-  (a `goto` there carries the goto predictor and swaps `speed` and the `dvd()` base in greg). The file-stream parser
-  0x8217700 is left in asm.
+  (a `goto` there carries the goto predictor and swaps `speed` and the `dvd()` base in greg).
 - `nv_ats_obj_dtor.cc`: the inline D1/D0 and their thunks (0x8216bc0..0x8216e80) of a four-base class whose last
   base has an out-of-line destructor. Its vtable group fixes the base layout: primary slots 36, the second base 33
   (pad with dummy virtuals, inline in the class so its vtable and destructors are still emitted). Its C2/C1
@@ -1931,7 +1900,6 @@ they wait for a separate agent with a fresh approach.
   entry: each failure site is its own `return fail(...)` rather than a shared `goto fail` (`nv_vplay_load.cc`).
 - `nv_vplay_open_file.cc` (`FUN_08207440`): matched cleanly with no asms or pins using `gl_VName`/`gl_FName` temporaries (`gl_VName(...).str()` inside `query(...)`, `const char *path = gl_FName(...).str();`) and early `if (r != 0) return r;`.
 - `nv_vplay_span.cc` (`FUN_08209340`): matched cleanly with no `volatile` or asms using a temporary `gl_VName(gl_play_dir(d->get()->play()), d->title).str()` inside `d->get()->ctl()->query(...)` (which loads `ctl`'s vptr before evaluating the path argument) and `if (a != 5) { ... *end = *start + (e - c); return 1; } else { ... *end = *start + (e - c); return 1; }`.
-  SjLj ctors and seven large functions are left in asm.
 - `nv_vobu_pack_read.cc` (`FUN_08209dc0`, pack reader over a `pr_bits` stream, SjLj): every arm stores `type`
   before `sub`, the 0x1c0/0x1d0 tests are two branches (`goto` into the second arm), `q` is `pr_req *const`, and
   `return 0` comes after the `try`/`catch`. Inside the `try` g++ expands the cleanup before the result move and the
@@ -1958,7 +1926,7 @@ they wait for a separate agent with a fresh approach.
 - `nv_dec_ctx_seek.cc` (0x82037c0) builds `&cells` per block from a hard-register constant (`register int k
   __asm__("r1") = 0x8760;`, C-BYTE-MATCH.md), so reload copies `this` instead of tying the sum to the constant; the
   head is `nv_navctx_time_seek.cc`'s inline `set_attr2`, the returns `if (cp->empty()) return a; ... return a + t;`
-  through r0 set before each branch. SjLj and large functions are left in asm.
+  through r0 set before each branch.
 - `nv_dec_ctx_vts_load.cc` (0x8204060) loads the VTS IFO the IFO-loader way (`nv_navctx_load.cc`), with the name
   built as a temporary inside the `open` call's arguments; there the name's `str()` is not `throw()`.
 
@@ -1982,7 +1950,7 @@ they wait for a separate agent with a fresh approach.
   ctors bind with `.set _ZN..C1Ev` because asm labels on ctors are ignored. Seek is `throw(int)` with
   `.set _ZTIi, d_082a9f28`; fp_lsda shows the typeinfo word as 0 since it is a relocation.
 - The queue template's C1/D1 run (0x81fbaa0..0x81fc960) is in `nv_dec_queue_ctor.cc`: explicit `_dq_root`/`_dq_kill`
-  instantiations in firmware order, `-linkonce=` keeping only the queue members. Other SjLj functions are left in asm.
+  instantiations in firmware order, `-linkonce=` keeping only the queue members.
 - `nv_timer_owner_dtor.cc` has the inline virtual D0/D1 (D0 first, two cobjects lines) of a class with a timer at
   0x88 and a mutex at 0xb8 (vtable 0x82bb674): that class is `CGprm`. `nv_state_dtor.cc` is the implicit D0/D1 of
   `CState` (0x81fd360/0x81fd520), which holds a `CSprm` at 0x8c and the `CGprm` at 0x104. It matched only with the
@@ -2030,7 +1998,7 @@ they wait for a separate agent with a fresh approach.
   each class: a derived class's new virtuals go after the inherited slots, so the layout stays.
 - `nv_netfile_cmd.cc` covers 0x8283c20..0x8284ec0, `nv_netfile_cmd_dtor.cc` its linkonce tail (Close, Flush and
   `INvNetFilePacket` D1/D0). `CNvNetFileOpenCommand`'s out-of-line D2/D1/D0 (0x82835e0..0x8283a60) are
-  `nv_netfile_open_dtor.cc`; its C2/C1 (0x8283320..0x82835e0) are left in asm.
+  `nv_netfile_open_dtor.cc`.
 - `nv_netfile_open_ctor.cc` (`CNvNetFileOpenCommand` C2/C1, 0x8283320) matched once its serializer member is
   `CNvBinarySerializer : public virtual INvSerializer` (vptr `_ZTV19CNvBinarySerializer + 20`).
 - Netdir `.text` in C: 0x8276560..0x82797a0. Packets with vectors use the real
