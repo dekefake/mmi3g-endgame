@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV13CGNavAppADRSM=0x093fd468 _ZN10CGNavAppSMC2EP12CGNavAppBase=0x08150b8c _ZN20CGNavAppADRInterfaceC2Ev=0x08150bf0 _ZN22CSGNavAppEventListenerC2Ev=0x08108aec _ZN13CGNavAppADRSMC2EP12CGNavAppBasei=0x08150c08 _ZN13CGNavAppADRSMC1EP12CGNavAppBasei=0x08150d00 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV13CGNavAppADRSM=0x093fd468 _ZN10CGNavAppSMC2EP12CGNavAppBase=0x08150b8c _ZN20CGNavAppADRInterfaceC2Ev=0x08150bf0 _ZN22CSGNavAppEventListenerC2Ev=0x08108aec _ZN13CGNavAppADRSMC2EP12CGNavAppBasei=0x08150c08 _ZN13CGNavAppADRSMC1EP12CGNavAppBasei=0x08150d00 _ZThn8_N13CGNavAppADRSM6repeatEi=0x081510d8 _ZThn8_N13CGNavAppADRSM7setModeERKi=0x081511a0 _ZThn8_N13CGNavAppADRSM16onBootstrapEventEi=0x08151314 _ZThn12_N13CGNavAppADRSM12processEventERK26CSGNavAppNotificationEvent=0x081513c0 */
 #include "CGNavAppADRSM.h"
 
 extern const CHBTraceInfo s_trace __asm__("d_09a6db4c");

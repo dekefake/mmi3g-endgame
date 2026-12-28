@@ -170,7 +170,7 @@ awk '$1=="export" {print $2}' "$link" | sort -u > exports.txt
 versions=(-DIFS_ROOT_VERSION="$(sed -n 's/^ifs-root=//p' "$root/$FW_VERSION")"
           -DEFS_SYSTEM_VERSION="$(sed -n 's/^efs-system=//p' "$root/$FW_VERSION")")
 compile_source() {
-    local dir=cs/$1 addr=$2 src=$3 rest=$4 path name sections= flags= redef sets cc cflags asflags base imp f
+    local dir=cs/$1 addr=$2 src=$3 rest=$4 path name sections= flags= redef sets cc cflags asflags base imp f only=
     mkdir -p "$dir"
     src=${src//\$GCC_3_4_4_SRC/$GCC_3_4_4_SRC}
     src=${src//\$OPENQNX/$OPENQNX}
@@ -197,6 +197,7 @@ compile_source() {
             -gcc=nto2.95) cc=$GCC_2_95_3_QNX_NTO/gcc ;;
             -gcc=3.3) cc=$GCC_3_3_5/gcc ;;
             -gcc=3.4) cc=$GCC_3_4_4/gcc ;;
+            -thunks) only=--thunks ;;
             -nopad) asflags=(--no-pad-sections) ;;
             -qnx) cflags+=(-nostdinc -I"$QNX_INCLUDE" "${qnxdefs[@]}") ;;
             -libgcc) cflags+=(-nostdinc -I"$root/src/ndr/libgcc" -I"$GCC_3_4_4_SRC/gcc" -I"$GCC_3_4_4_SRC/gcc/config"
@@ -215,7 +216,7 @@ compile_source() {
             -ffunction-sections -S -o "$dir/${base%.*}.s" "$path"
         sed -n 's|^/\* asmtree-syms: \(.*\) \*/$|\1|p' "$path" | tr ' ' '\n' | tr '=' ' ' |
             awk 'NF == 2 {printf "%s %08x\n", $1, strtonum($2)}' > "$dir/${base%.*}.syms"
-        python3 -I "$root/tools/splitfuncs.py" "$dir/${base%.*}.s" "$dir" exports.txt "$link" "$dir/${base%.*}.syms" > "$dir/splits.txt"
+        python3 -I "$root/tools/splitfuncs.py" --weak="$dir/weak.txt" $only "$dir/${base%.*}.s" "$dir" exports.txt "$link" "$dir/${base%.*}.syms" > "$dir/splits.txt"
         return
     fi
     "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore -I"$(dirname "$path")" "${versions[@]}" "${cflags[@]}" \
@@ -252,6 +253,9 @@ done
 find cs -name cplace.txt | sort | xargs -r cat > cplace.txt
 find cs -name splits.txt | sort | xargs -r cat > splits.all
 awk 'NR==FNR {last[$1]=$2; next} {$2=last[$1]; print}' splits.all splits.all > splits.txt
+find cs -name weak.txt | sort | xargs -r cat > weak.all
+awk 'FILENAME=="splits.txt" {seen[$1]; next} !($1 in seen) {seen[$1]; print}' splits.txt weak.all > weak.txt
+cat weak.txt >> splits.txt
 if [ -f "$pinned" ]; then
     python3 -I "$root/tools/pinned.py" --link "$link" --pinned "$pinned" --objects cplace.txt --ld "$ld" \
         "$ifs/mnt/ifs-root/usr/apps/MMI3GApplication" MMI3GApplication

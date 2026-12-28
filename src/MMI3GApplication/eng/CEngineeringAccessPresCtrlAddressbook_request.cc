@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZThn100_N37CEngineeringAccessPresCtrlAddressbook12processEventERK38CSPProfMgrEngineeringNotificationEvent=0x08938514 */
 #include "CEngineeringAccessPresCtrlAddressbook.h"
 
 extern const CHBTraceInfo traceRequestWriteInt __asm__("d_09d048b8");

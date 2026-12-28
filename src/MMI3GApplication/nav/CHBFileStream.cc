@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZTV13CHBFileStream=0x09578378 _ZN11CHBIOStreamC2Ev=0x08095a50 _ZN11CHBIOStreamD2Ev=0x08095a84 _ZN13CHBFileStreamC1ERK9CHBStringNS_4ModeE=0x085a1a7c _ZN13CHBFileStreamD1Ev=0x085a1c4c _ZN13CHBFileStreamD0Ev=0x085a1b90 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZTV13CHBFileStream=0x09578378 _ZN11CHBIOStreamC2Ev=0x08095a50 _ZN11CHBIOStreamD2Ev=0x08095a84 _ZN13CHBFileStreamC1ERK9CHBStringNS_4ModeE=0x085a1a7c _ZN13CHBFileStreamD1Ev=0x085a1c4c _ZN13CHBFileStreamD0Ev=0x085a1b90 _ZdlPv=0x0807e414 _ZThn4_N13CHBFileStreamD1Ev=0x085a1c40 _ZThn4_N13CHBFileStreamD0Ev=0x085a1b84 */
 #include "CHBFileStream.h"
 
 extern const char sReadText[] __asm__("s_095783c4");

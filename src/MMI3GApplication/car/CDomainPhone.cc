@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CDomainC2Ev=0x088de8a0 _ZN7CDomainD2Ev=0x088de804 _ZdlPv=0x0807e414 _Znwj=0x0807e738 _ZTV12CDomainPhone=0x096afad4 _ZN12CDomainPhoneD1Ev=0x088e9d7c _ZN12CDomainPhoneD0Ev=0x088e9ce0 _ZN12CDomainPhoneC1Ev=0x088e9e08 _ZN12CEventClientC2Ev=0x0808581c _ZN12CEventClientD2Ev=0x080857fc _ZN8CHBTimerC1EP12CEventClient=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN7CDomainC2Ev=0x088de8a0 _ZN7CDomainD2Ev=0x088de804 _ZdlPv=0x0807e414 _Znwj=0x0807e738 _ZTV12CDomainPhone=0x096afad4 _ZN12CDomainPhoneD1Ev=0x088e9d7c _ZN12CDomainPhoneD0Ev=0x088e9ce0 _ZN12CDomainPhoneC1Ev=0x088e9e08 _ZN12CEventClientC2Ev=0x0808581c _ZN12CEventClientD2Ev=0x080857fc _ZN8CHBTimerC1EP12CEventClient=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZThn72_N12CDomainPhoneD1Ev=0x088e9d70 _ZThn72_N12CDomainPhoneD0Ev=0x088e9cd4 _ZThn72_N12CDomainPhone17processTimerEventERK8CSGEvent=0x088e9c38 */
 #include "CDomains.h"
 
 extern const CHBTraceInfo tiGetInstance __asm__("d_09d02594");

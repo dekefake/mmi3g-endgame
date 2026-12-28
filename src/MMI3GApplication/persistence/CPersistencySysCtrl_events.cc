@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN20CPersistencyResponseC1Ev=0x0851401c _ZN7CHBListIP26CPersistencyPendingRequestEixEi=0x0805f3e4 _ZN7CHBListIP26CPersistencyPendingRequestE6removeERKS1_=0x0807bf28 _ZN19CPersistencySysCtrl12processEventEPK23CPersistencyClientEvent=0x0851611c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN20CPersistencyResponseC1Ev=0x0851401c _ZN7CHBListIP26CPersistencyPendingRequestEixEi=0x0805f3e4 _ZN7CHBListIP26CPersistencyPendingRequestE6removeERKS1_=0x0807bf28 _ZN19CPersistencySysCtrl12processEventEPK23CPersistencyClientEvent=0x0851611c _ZThn268_N19CPersistencySysCtrl12processEventEPK23CPersistencyClientEvent=0x0851610c */
 #include "CPersistencySysCtrl.h"
 
 extern const CHBTraceInfo tiGlobal __asm__("d_09cdf48c");

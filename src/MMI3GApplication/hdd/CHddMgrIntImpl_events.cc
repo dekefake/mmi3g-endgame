@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZN17CInterfaceVersionC1Eiii=0x08084d2c _ZN11CHddReadJobC1Eii=0x0853662c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZN17CInterfaceVersionC1Eiii=0x08084d2c _ZN11CHddReadJobC1Eii=0x0853662c _ZThn68_N14CHddMgrIntImpl12processEventERK19SHddConnectionEvent=0x0852ec04 */
 #include "CHddMgrIntImpl.h"
 #include "CHBTrace.h"
 

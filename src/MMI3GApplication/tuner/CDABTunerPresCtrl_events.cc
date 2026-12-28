@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CDABListIcEC1Ev=0x0835cd10 _ZN8CDABListIcED1Ev=0x0835cd58 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CDABListIcEC1Ev=0x0835cd10 _ZN8CDABListIcED1Ev=0x0835cd58 _ZThn600_N17CDABTunerPresCtrl18requestSetSettingsERKt=0x088b8a30 _ZThn1236_N17CDABTunerPresCtrl27processDABTunerIPCheckEventERK20CHBNotificationEvent=0x088b8a7c _ZThn1172_N17CDABTunerPresCtrl17processTimerEventERK20CHBNotificationEvent=0x088b8b54 _ZThn1188_N17CDABTunerPresCtrl22processLogDevInfoEventERK20CHBNotificationEvent=0x088b9f9c */
 
 #include "CDABTunerPresCtrl.h"
 

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CMostHandleC1Eiii=0x08defd28 _ZN11CMostHandleD1Ev=0x08defd54 __movstrSI12_i4=0x0804d180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN25CNavDevicePositioningCtrl12processEventERK10CMostEvent=0x081c0a88 _ZN25CNavDevicePositioningCtrl8onUpdateERK14SNCUpdateEvent=0x081c10b8 _ZN12CNavPositionC1Ev=0x08e388b8 _ZN12CNavPositionD1Ev=0x08e38900 _ZN12CWgsPositionC1Ev=0x081d5bcc _ZN12CWgsPositionD1Ev=0x081d5c24 */
+/* asmtree-syms: _ZN11CMostHandleC1Eiii=0x08defd28 _ZN11CMostHandleD1Ev=0x08defd54 __movstrSI12_i4=0x0804d180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN25CNavDevicePositioningCtrl12processEventERK10CMostEvent=0x081c0a88 _ZN25CNavDevicePositioningCtrl8onUpdateERK14SNCUpdateEvent=0x081c10b8 _ZN12CNavPositionC1Ev=0x08e388b8 _ZN12CNavPositionD1Ev=0x08e38900 _ZN12CWgsPositionC1Ev=0x081d5bcc _ZN12CWgsPositionD1Ev=0x081d5c24 _ZThn128_N25CNavDevicePositioningCtrl12processEventERK10CMostEvent=0x081c0a7c _ZThn144_N25CNavDevicePositioningCtrl8onUpdateERK14SNCUpdateEvent=0x081c10a8 */
 #include "CNavDevicePositioningCtrl.h"
 
 extern const CHBTraceInfo onCommandTrace __asm__("d_09a75f84");

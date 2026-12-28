@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV24CNavDeviceSourceSinkCtrl=0x0940cf88 _ZN24CNavDeviceSourceSinkCtrlC1Ei=0x081c4a18 _ZN24CNavDeviceSourceSinkCtrlD1Ev=0x081c4984 _ZN24CNavDeviceSourceSinkCtrlD0Ev=0x081c48d0 _ZN24CNavDeviceSourceSinkCtrl12processEventERK10CMostEvent=0x081c3f24 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZTV24CNavDeviceSourceSinkCtrl=0x0940cf88 _ZN24CNavDeviceSourceSinkCtrlC1Ei=0x081c4a18 _ZN24CNavDeviceSourceSinkCtrlD1Ev=0x081c4984 _ZN24CNavDeviceSourceSinkCtrlD0Ev=0x081c48d0 _ZN24CNavDeviceSourceSinkCtrl12processEventERK10CMostEvent=0x081c3f24 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZThn128_N24CNavDeviceSourceSinkCtrl12processEventERK10CMostEvent=0x081c3f18 */
 #include "CNavDeviceSourceSinkCtrl.h"
 
 extern const CHBTraceInfo startResultTrace __asm__("d_09a75fe8");

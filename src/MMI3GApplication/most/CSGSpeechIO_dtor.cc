@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN9CHBObjectD2Ev=0x080753b4 _ZN15CSGSpeechIOStubD2Ev=0x089c7ef4 _ZN22CAudioManagementClientD2Ev=0x08391aa4 _ZN18CMostEventListenerD2Ev=0x080b43a4 _ZTV11CSGSpeechIO=0x0971d44c _ZN11CSGSpeechIOD1Ev=0x089c7ac0 _ZN11CSGSpeechIOD0Ev=0x089c7a04 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN9CHBObjectD2Ev=0x080753b4 _ZN15CSGSpeechIOStubD2Ev=0x089c7ef4 _ZN22CAudioManagementClientD2Ev=0x08391aa4 _ZN18CMostEventListenerD2Ev=0x080b43a4 _ZTV11CSGSpeechIO=0x0971d44c _ZN11CSGSpeechIOD1Ev=0x089c7ac0 _ZN11CSGSpeechIOD0Ev=0x089c7a04 _ZThn144_N11CSGSpeechIOD1Ev=0x089c7a98 _ZThn128_N11CSGSpeechIOD1Ev=0x089c7aa8 _ZThn20_N11CSGSpeechIOD1Ev=0x089c7ab4 _ZThn144_N11CSGSpeechIOD0Ev=0x089c79dc _ZThn128_N11CSGSpeechIOD0Ev=0x089c79ec _ZThn20_N11CSGSpeechIOD0Ev=0x089c79f8 */
 #include "CSGSpeechIO.h"
 
 extern const char audioManagementName[] __asm__("s_0971d5fc");

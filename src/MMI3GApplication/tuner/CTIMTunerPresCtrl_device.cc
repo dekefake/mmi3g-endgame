@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZThn224_N17CTIMTunerPresCtrl29requestMessageFrequencyActiveERKi=0x089a3d24 _ZThn412_N17CTIMTunerPresCtrl36processCSPHCarKombiNotificationEventERK20CHBNotificationEvent=0x089a462c _ZThn380_N17CTIMTunerPresCtrl17processTimerEventERK20CHBNotificationEvent=0x089a4304 _ZThn364_N17CTIMTunerPresCtrl22processLogDevInfoEventERK20CHBNotificationEvent=0x089a6d90 */
 
 #include "CTIMTunerPresCtrlImpl.h"
 

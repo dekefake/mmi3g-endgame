@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN12CHBMprcEventC1Ev=0x08de9112 _ZN12CHBMprcEventD1Ev=0x08de9144 _ZN18CHBNetBlockRequestC1Eii16CHBMessageStreamP8CHBTimeri=0x08dd78c4 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN12CHBMprcEventC1Ev=0x08de9112 _ZN12CHBMprcEventD1Ev=0x08de9144 _ZN18CHBNetBlockRequestC1Eii16CHBMessageStreamP8CHBTimeri=0x08dd78c4 _ZThn16_N29CHBNetBlockInformationHandler12processEventER13CHBTimerEvent=0x08dd8064 */
 #include "CHBNetBlockInformationHandler.h"
 
 extern const CHBTraceInfo traceReset __asm__("d_09d0fcb4");

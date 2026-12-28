@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CSNCNavMapImplC1Ev=0x081e4e5c _ZTV14CSNCNavMapImpl=0x09410e44 _ZN13CNavMapObjectC2Ev=0x08075388 _ZN14CSNCNavMapStubC2Ev=0x08e56784 _ZN19CNavMapRingReceiverC2Ev=0x081e4e14 _ZN20CNavMapEventReceiverC2Ev=0x081e4e38 _ZN20CNavMapTimerListenerC2Ev=0x0808581c _ZN12CNavMapTimerC1EP20CNavMapTimerListener=0x08094968 _ZN15CNavOrderVectorC1Ei=0x08e469f4 _ZN14CNavDataBufferC1Ei=0x08defe44 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CSNCNavMapImplC1Ev=0x081e4e5c _ZTV14CSNCNavMapImpl=0x09410e44 _ZN13CNavMapObjectC2Ev=0x08075388 _ZN14CSNCNavMapStubC2Ev=0x08e56784 _ZN19CNavMapRingReceiverC2Ev=0x081e4e14 _ZN20CNavMapEventReceiverC2Ev=0x081e4e38 _ZN20CNavMapTimerListenerC2Ev=0x0808581c _ZN12CNavMapTimerC1EP20CNavMapTimerListener=0x08094968 _ZN15CNavOrderVectorC1Ei=0x08e469f4 _ZN14CNavDataBufferC1Ei=0x08defe44 _ZThn212_N14CSNCNavMapImpl7onTimerERK14CNavTimerEvent=0x081e4b40 */
 #include "CSNCNavMapImpl.h"
 
 extern const CHBTraceInfo traceSendCallBack __asm__("d_09a764d0");

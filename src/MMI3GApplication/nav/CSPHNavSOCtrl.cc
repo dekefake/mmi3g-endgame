@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN19CNavLocationDetailsD1Ev=0x08112304 _ZN19CNavLocationDetailsC1ERK12CNavLocationRK9CHBString=0x08345384 _ZN13CSPHNavSOCtrl12processEventERK28CSGNavLiPoiNotificationEvent=0x08593a98 _ZN13CSPHNavSOCtrl12processEventERK26CSGNavAppNotificationEvent=0x08593694 memcpy=0x08049910 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN19CNavLocationDetailsD1Ev=0x08112304 _ZN19CNavLocationDetailsC1ERK12CNavLocationRK9CHBString=0x08345384 _ZN13CSPHNavSOCtrl12processEventERK28CSGNavLiPoiNotificationEvent=0x08593a98 _ZN13CSPHNavSOCtrl12processEventERK26CSGNavAppNotificationEvent=0x08593694 memcpy=0x08049910 _ZThn16_N13CSPHNavSOCtrl12processEventERK26CSGNavAppNotificationEvent=0x08593688 */
 #include "CSPHNavSOCtrl.h"
 
 struct SConsoleCommand;

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV18CSDTPDevController=0x09409c4c _ZN18CSDTPDevControllerD1Ev=0x081b5afc _ZN18CSDTPDevControllerD0Ev=0x081b59e4 _ZN9CHBObjectD2Ev=0x080753b4 _ZN15CMoipDaemonStubD2Ev=0x08c55548 _ZN14CSNCSDTPClientD2Ev=0x08e4c3e8 _ZN17CSDTPRingListenerD2Ev=0x081b598c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerD1Ev=0x08094ab4 _ZN11CSDTPLoggerD1Ev=0x08df18ac _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZTV18CSDTPDevController=0x09409c4c _ZN18CSDTPDevControllerD1Ev=0x081b5afc _ZN18CSDTPDevControllerD0Ev=0x081b59e4 _ZN9CHBObjectD2Ev=0x080753b4 _ZN15CMoipDaemonStubD2Ev=0x08c55548 _ZN14CSNCSDTPClientD2Ev=0x08e4c3e8 _ZN17CSDTPRingListenerD2Ev=0x081b598c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerD1Ev=0x08094ab4 _ZN11CSDTPLoggerD1Ev=0x08df18ac _ZdlPv=0x0807e414 _ZThn160_N18CSDTPDevControllerD1Ev=0x081b5ac4 _ZThn144_N18CSDTPDevControllerD1Ev=0x081b5ad4 _ZThn128_N18CSDTPDevControllerD1Ev=0x081b5ae4 _ZThn20_N18CSDTPDevControllerD1Ev=0x081b5af0 _ZThn160_N18CSDTPDevControllerD0Ev=0x081b59ac _ZThn144_N18CSDTPDevControllerD0Ev=0x081b59bc _ZThn128_N18CSDTPDevControllerD0Ev=0x081b59cc _ZThn20_N18CSDTPDevControllerD0Ev=0x081b59d8 */
 #include "CSDTPDevController.h"
 
 CSDTPDevController::~CSDTPDevController()
