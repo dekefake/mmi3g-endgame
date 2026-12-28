@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN19CHBInterfaceWatchC1Ev=0x08070088 _ZN17CHBInterfaceWatchC1Ev=0x08070088 _ZN17CHBInterfaceWatchC1ERK16CHBThreadAddressi=0x08070028 _ZN17CHBInterfaceWatchaSERKS_=0x080700e0 _Z10hbListCopyI17CHBInterfaceWatchEvPT_PKS1_i=0x08070350 _ZN7CHBListI17CHBInterfaceWatchE6insertEiiPKS0_=0x0807048c _ZN7CHBListI17CHBInterfaceWatchE7squeezeEv=0x080703cc _ZN16CHBThreadAddressC1Eti=0x08073d1c _ZN9CHBStringC1Ev=0x08077ff8 _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN19CHBInterfaceWatchC1Ev=0x08070088 _ZN17CHBInterfaceWatchC1Ev=0x08070088 _ZN17CHBInterfaceWatchC1ERK16CHBThreadAddressi=0x08070028 _ZN17CHBInterfaceWatchaSERKS_=0x080700e0 _Z10hbListCopyI17CHBInterfaceWatchEvPT_PKS1_i=0x08070350 _ZN7CHBListI17CHBInterfaceWatchE6insertEiiPKS0_=0x0807048c _ZN7CHBListI17CHBInterfaceWatchE7squeezeEv=0x080703cc _ZN16CHBThreadAddressC1Eti=0x08073d1c _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBList.h"
 #define CHBSTRING_IMPL
 #include "CHBString.h"

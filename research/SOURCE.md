@@ -185,6 +185,9 @@ path of what they build, to pass on to the next one. `b.gcc` and `b.ld` set the 
 Check a new `build.py` with `make <name>-verify <fw>`, a second `make <name> <fw>` (`no work to do`), and a changed source or
 layout file, which should rebuild only what reads it.
 
+`tools/namecheck.py` checks MMI3GApplication's sources and layouts in seconds, without compiling: functions defined twice,
+wrong addresses, forms `tools/fwmap.py` would not translate, unlisted sources. Run it before a full build.
+
 ## Native binaries
 
 `research/WHOLE-BINARY.md` is the procedure: reading the object structure from the symbol table, finding the compiler and

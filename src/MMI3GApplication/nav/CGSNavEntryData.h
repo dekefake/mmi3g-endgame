@@ -35,7 +35,7 @@ public:
 
 class CGSNavAppProxyReference {
 public:
-    CSGNavAppProxy *&proxy() __asm__("FUN_08dc2de4");
+    CSGNavAppProxy *&proxy();
 
 private:
     CSGNavAppProxy **m_proxy;
