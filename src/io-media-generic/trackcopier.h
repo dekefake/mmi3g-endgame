@@ -61,7 +61,7 @@ struct copier_class {
 
 struct copier {
     struct iom *iom;
-    struct options *options;
+    void *graph;
     struct copier_class *gc;
     MmGraph_t *mm;
     AOIStream_t *in;

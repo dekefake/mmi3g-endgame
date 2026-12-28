@@ -167,7 +167,7 @@ static void *status_thread(void *arg)
     return 0;
 }
 
-void *trackcopier_create(struct copier_class *gc, struct iom *iom, struct options *options)
+void *trackcopier_create(struct copier_class *gc, struct iom *iom, void *graph)
 {
     struct copier *g;
 
@@ -176,7 +176,7 @@ void *trackcopier_create(struct copier_class *gc, struct iom *iom, struct option
         g->status.speed = 1000;
         g->iom = iom;
         g->gc = gc;
-        g->options = options;
+        g->graph = graph;
         g->prio = gc->prio;
         g->caps = 2;
         if (pthread_mutex_init(&g->mutex, 0) == 0) {
