@@ -267,7 +267,7 @@ static int wms_get_format(void *ctx, struct media_format *format)
     struct wms_stream *s = ctx;
 
     format->fourcc = s->fourcc;
-    format->variable = 0;
+    format->etype = 0;
     format->channels = 2;
     format->bits = 16;
     format->blocksize = 4096;

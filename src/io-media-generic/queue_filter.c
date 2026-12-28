@@ -14,7 +14,7 @@
 
 enum level { LEVEL_LOW, LEVEL_NORMAL, LEVEL_HIGH };
 
-struct queue {
+struct filter_priv {
     const struct media_output *output;
     void *pool;
     unsigned status;
@@ -42,40 +42,30 @@ struct queue {
     media_event_t *callback;
 };
 
-struct media_filter {
-    int type;
-    char *name;
-    struct media_channel *in;
-    struct media_channel *out;
-    struct queue *priv;
-    const AOICtrl_t *ctrl;
-    void *graph;
-};
-
 static const int any_range[] = { 0, -1, 1 };
 static const int prio_range[] = { 0, 255, 1 };
 static const int inc_range[] = { -255, 255, 1 };
 static const int mode_range[] = { 0, 1, 1 };
 
 static const AOResource_t queue_resources[] = {
-    { "MM_QUEUE_SIZE", "size of queue", (void *)offsetof(struct queue, size), (void *)any_range,
+    { "MM_QUEUE_SIZE", "size of queue", (void *)offsetof(struct filter_priv, size), (void *)any_range,
       AOR_TYPE_READABLE | AOR_TYPE_WRITABLE | AOR_TYPE_LONG },
-    { "MM_QUEUE_THREAD_PRIORITY_BASE", "queue thread priority base", (void *)offsetof(struct queue, prio_base),
+    { "MM_QUEUE_THREAD_PRIORITY_BASE", "queue thread priority base", (void *)offsetof(struct filter_priv, prio_base),
       (void *)prio_range, AOR_TYPE_READABLE | AOR_TYPE_WRITABLE | AOR_TYPE_LONG },
     { "MM_QUEUE_THREAD_PRIORITY_INCREMENT", "queue thread priority increment",
-      (void *)offsetof(struct queue, prio_inc), (void *)inc_range,
+      (void *)offsetof(struct filter_priv, prio_inc), (void *)inc_range,
       AOR_TYPE_READABLE | AOR_TYPE_WRITABLE | AOR_TYPE_LONG },
-    { "MM_QUEUE_LEVEL", "queue level in bytes", (void *)offsetof(struct queue, level), (void *)any_range,
+    { "MM_QUEUE_LEVEL", "queue level in bytes", (void *)offsetof(struct filter_priv, level), (void *)any_range,
       AOR_TYPE_READABLE | AOR_TYPE_LONG },
-    { "MM_QUEUE_HIGH_WATER", "queue high water mark in bytes", (void *)offsetof(struct queue, high_water),
+    { "MM_QUEUE_HIGH_WATER", "queue high water mark in bytes", (void *)offsetof(struct filter_priv, high_water),
       (void *)any_range, AOR_TYPE_READABLE | AOR_TYPE_WRITABLE | AOR_TYPE_LONG },
-    { "MM_QUEUE_LOW_WATER", "queue low water mark in bytes", (void *)offsetof(struct queue, low_water),
+    { "MM_QUEUE_LOW_WATER", "queue low water mark in bytes", (void *)offsetof(struct filter_priv, low_water),
       (void *)any_range, AOR_TYPE_READABLE | AOR_TYPE_WRITABLE | AOR_TYPE_LONG },
-    { "MM_QUEUE_MAX_BYTES", "maximum number of bytes to queue", (void *)offsetof(struct queue, max_bytes),
+    { "MM_QUEUE_MAX_BYTES", "maximum number of bytes to queue", (void *)offsetof(struct filter_priv, max_bytes),
       (void *)any_range, AOR_TYPE_READABLE | AOR_TYPE_WRITABLE | AOR_TYPE_LONG },
-    { "MM_QUEUE_LWM_MODE", "low watermark mode", (void *)offsetof(struct queue, lwm_mode), (void *)any_range,
+    { "MM_QUEUE_LWM_MODE", "low watermark mode", (void *)offsetof(struct filter_priv, lwm_mode), (void *)any_range,
       AOR_TYPE_READABLE | AOR_TYPE_WRITABLE | AOR_TYPE_LONG },
-    { "MM_QUEUE_HWM_MODE", "high watermark mode", (void *)offsetof(struct queue, hwm_mode), (void *)any_range,
+    { "MM_QUEUE_HWM_MODE", "high watermark mode", (void *)offsetof(struct filter_priv, hwm_mode), (void *)any_range,
       AOR_TYPE_READABLE | AOR_TYPE_WRITABLE | AOR_TYPE_LONG },
     { 0 },
 };
@@ -186,7 +176,7 @@ static int queue_set_output(struct media_channel *c, const struct media_output *
 
     if ((err = MmcPassiveSetMediaOutput(c, output)) == 0) {
         c->filter->priv->output = output;
-        c->flags |= CHANNEL_OUTPUT;
+        c->flags |= CHANNEL_CONFIGURED;
     }
     return err;
 }
@@ -216,14 +206,14 @@ static unsigned queue_get_buffer(struct media_channel *c, void **mra)
 {
     struct media_filter *f = c->filter;
     unsigned status = 0;
-    void *data = 0;
     unsigned paddr = 0;
+    void *data = 0;
     unsigned size = 0;
     int type;
     unsigned i;
 
     if (pthread_mutex_lock(&f->priv->mutex) == 0) {
-        while (((status = f->priv->status) < 32 || !f->priv->count) && !f->priv->drained && (status & STATUS_ACTIVE))
+        while (((status = f->priv->status) < STATUS_PAUSING || !f->priv->count) && !f->priv->drained && (status & STATUS_ACTIVE))
             pthread_cond_wait(&f->priv->cond, &f->priv->mutex);
         if (!(f->priv->status & STATUS_ACTIVE)) {
             pthread_mutex_unlock(&f->priv->mutex);
@@ -241,7 +231,7 @@ static unsigned queue_get_buffer(struct media_channel *c, void **mra)
             *mra = f->priv->mras[f->priv->head];
             for (i = 0; MmfGetMraElementType(*mra, i, &type) == 0; i++) {
                 if (type == 1) {
-                    MmfGetMraBufferElement(*mra, i, &data, &paddr, &size);
+                    MmfGetMraBufferElement(*mra, i, &paddr, &data, &size);
                     f->priv->level -= size;
                 }
             }
@@ -265,7 +255,7 @@ static unsigned queue_get_buffer(struct media_channel *c, void **mra)
                 if (++f->priv->head == f->priv->size)
                     f->priv->head = 0;
             }
-            status = 256;
+            status = STATUS_PLAYING;
             if (f->priv->level < f->priv->max_bytes)
                 f->priv->fill = 1;
             pthread_cond_signal(&f->priv->cond);
@@ -285,8 +275,8 @@ static void *queue_thread(void *arg)
     struct media_filter *f = arg;
     void *mra;
     unsigned status = 0;
-    void *data = 0;
     unsigned paddr = 0;
+    void *data = 0;
     unsigned size = 0;
 
     for (;;) {
@@ -299,7 +289,7 @@ static void *queue_thread(void *arg)
         }
         pthread_mutex_unlock(&f->priv->mutex);
         status = f->priv->output->get_buffer(f->in->peer, &mra);
-        if (status > 64) {
+        if (status > STATUS_PAUSED) {
             int type = 0;
             unsigned tail, i;
 
@@ -311,7 +301,7 @@ static void *queue_thread(void *arg)
             f->priv->mras[tail] = mra;
             for (i = 0; MmfGetMraElementType(mra, i, &type) == 0; i++) {
                 if (type == 1) {
-                    MmfGetMraBufferElement(mra, i, &data, &paddr, &size);
+                    MmfGetMraBufferElement(mra, i, &paddr, &data, &size);
                     f->priv->level += size;
                 }
             }
@@ -375,7 +365,7 @@ static int queue_start(struct media_filter *f)
     int err;
 
     if ((err = pthread_mutex_lock(&f->priv->mutex)) == 0) {
-        f->priv->status = STATUS_PLAYING;
+        f->priv->status = STATUS_PAUSED;
         if (!f->priv->running) {
             f->priv->fill = 1;
             pthread_attr_init(&attr);
@@ -409,12 +399,12 @@ static int queue_stop(struct media_filter *f)
     return err;
 }
 
-static int queue_resume(struct media_filter *f)
+static int queue_pause(struct media_filter *f)
 {
     int err;
 
     if ((err = pthread_mutex_lock(&f->priv->mutex)) == 0) {
-        f->priv->status = STATUS_PLAYING;
+        f->priv->status = STATUS_PAUSED;
         if (f->priv->count < f->priv->size && f->priv->level < f->priv->max_bytes)
             f->priv->fill = 1;
         pthread_cond_broadcast(&f->priv->cond);
@@ -423,13 +413,13 @@ static int queue_resume(struct media_filter *f)
     return err;
 }
 
-static int queue_pause(struct media_filter *f)
+static int queue_resume(struct media_filter *f)
 {
     int err;
 
     if ((err = pthread_mutex_lock(&f->priv->mutex)) == 0) {
-        if (f->priv->status == STATUS_PLAYING)
-            f->priv->status = STATUS_PAUSED;
+        if (f->priv->status == STATUS_PAUSED)
+            f->priv->status = STATUS_PLAYING;
         if (f->priv->count < f->priv->size && f->priv->level < f->priv->max_bytes)
             f->priv->fill = 1;
         pthread_cond_broadcast(&f->priv->cond);
@@ -542,7 +532,7 @@ static void queue_set_callback(struct media_filter *f, media_event_t *callback)
     f->priv->callback = callback;
 }
 
-static int queue_release_event(struct media_filter *f)
+static int queue_register_event(struct media_filter *f, int type)
 {
     return 0;
 }
@@ -577,7 +567,7 @@ static struct media_output queue_output = {
 };
 
 static struct media_control queue_control = {
-    queue_start, queue_stop, queue_resume, queue_pause, queue_status,
+    queue_start, queue_stop, queue_pause, queue_resume, queue_status,
 };
 
 static struct media_flush queue_flusher = {
@@ -600,7 +590,7 @@ static struct {
 static struct media_event_producer queue_events = {
     queue_iterate_events,
     queue_set_callback,
-    queue_release_event,
+    queue_register_event,
 };
 
 AOInterface_t queue_filter_interfaces[] = {

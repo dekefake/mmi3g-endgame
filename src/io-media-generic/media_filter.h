@@ -8,27 +8,29 @@
 #define MEDIA_AUDIO 4
 #define MEDIA_COMPRESSED 0x80000000
 
-#define CHANNEL_POOL 0x01
-#define CHANNEL_OUTPUT 0x02
+#define CHANNEL_ACQUIRED 0x01
+#define CHANNEL_CONFIGURED 0x02
 #define CHANNEL_SINGLE 0x20
 
 #define EVENT_WATERMARK 5
 
+#define STATUS_ERROR 0x0001
 #define STATUS_ENDED 0x0004
 #define STATUS_STOPPED 0x0008
 #define STATUS_IDLE 0x0010
-#define STATUS_PLAYING 0x0040
-#define STATUS_PAUSED 0x0100
+#define STATUS_PAUSING 0x0020
+#define STATUS_PAUSED 0x0040
+#define STATUS_PLAYING 0x0100
 #define STATUS_ACTIVE 0x07e5
 
 struct media_format {
     uint32_t type;
     uint32_t fourcc;
-    int channels;
-    int bits;
+    unsigned channels;
+    unsigned bits;
     int rate;
     char pad[1012];
-    unsigned blocksize;
+    int blocksize;
     int min_buffers;
     int max_buffers;
     unsigned min_size;
@@ -36,9 +38,9 @@ struct media_format {
     char pad1[20];
     int ready;
     int state;
-    char pad2[8];
+    uint64_t duration;
     unsigned bitrate;
-    int variable;
+    int etype;
     char pad3[24];
 };
 
@@ -52,8 +54,18 @@ struct media_channel {
     void *x474;
     void *x478;
     struct media_channel *peer;
-    void *priv;
+    struct channel_priv *priv;
     void *x484;
+};
+
+struct media_filter {
+    int type;
+    char *name;
+    struct media_channel *in;
+    struct media_channel *out;
+    struct filter_priv *priv;
+    const AOICtrl_t *ctrl;
+    void *graph;
 };
 
 struct media_output {
@@ -77,11 +89,25 @@ struct media_input {
     int (*set_pool)(struct media_channel *c, void *pool);
 };
 
+struct media_writer_input {
+    struct media_channel *(*iterate_channels)(struct media_filter *f, int *cookie);
+    int (*acquire)(struct media_channel *c);
+    int (*release)(struct media_channel *c);
+    int (*rate_format)(struct media_channel *c, struct media_format *format, int adjust, int *cookie);
+    int (*set_format)(struct media_channel *c, const struct media_format *format);
+    int (*set_output)(struct media_channel *c, const struct media_output *output);
+    int (*set_pool)(struct media_channel *c, void *pool, void *arg);
+};
+
+struct media_writer {
+    int (*set_stream)(struct media_filter *f, AOIStream_t *stream);
+};
+
 struct media_control {
     int (*start)(struct media_filter *f);
     int (*stop)(struct media_filter *f);
-    int (*resume)(struct media_filter *f);
     int (*pause)(struct media_filter *f);
+    int (*resume)(struct media_filter *f);
     unsigned (*status)(struct media_filter *f);
 };
 
@@ -99,14 +125,17 @@ typedef void media_event_t(struct media_filter *f, int type, const void *data, i
 struct media_event_producer {
     int (*iterate_events)(struct media_filter *f, int *type, int *cookie);
     void (*set_callback)(struct media_filter *f, media_event_t *callback);
-    int (*release_event)(struct media_filter *f);
+    int (*register_event)(struct media_filter *f, int type);
 };
 
 int MmfGetMraElementType(void *mra, unsigned n, int *type);
-int MmfGetMraBufferElement(void *mra, unsigned n, void **data, unsigned *paddr, unsigned *size);
+int MmfGetMraBufferElement(void *mra, unsigned n, unsigned *paddr, void **data, unsigned *size);
+int MmfGetMraPropertyElement(void *mra, unsigned n, int *type, int *value, short *high);
 int MmfReleaseMra(void *mra, void *pool);
 
+struct media_channel *singleIterateInputChannels(struct media_filter *f, int *cookie);
 struct media_channel *MmcPassiveSingleIterateInputChannels(struct media_filter *f, int *cookie);
+int singleReleaseInputChannel(struct media_channel *c);
 int MmcPassiveAcquireInputChannel(struct media_channel *c);
 int MmcPassiveReleaseInputChannel(struct media_channel *c);
 int MmcPassiveRateInputFormat(struct media_channel *c, const struct media_format *format, int *rating);

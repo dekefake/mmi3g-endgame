@@ -146,8 +146,7 @@
 080664e0 src/io-media/aoi_load.c
 08067800 src/io-media-generic/audio_writer_open.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08067a00 src/io-media-generic/audio_writer_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch
-080690c0 src/io-media-generic/file_writer_open.c -qnx -O2 -fno-function-cse -fno-delayed-branch -redefine-sym=file_writer_open=wavfile_writer_open
-08069220 src/io-media-generic/file_writer_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch -redefine-sym=file_writer_set_output=wavfile_writer_set_output -redefine-sym=file_writer_set_reader=wavfile_writer_set_reader
+08068da0 src/io-media-generic/wavfile_writer.c .rodata=0808b518 .data=0808fd54 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806a420 src/io-media-generic/file_writer_open.c -qnx -O2 -fno-function-cse -fno-delayed-branch -redefine-sym=file_writer_open=rawfile_writer_open
 0806a520 src/io-media-generic/file_writer_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch -redefine-sym=file_writer_set_output=rawfile_writer_set_output -redefine-sym=file_writer_set_reader=rawfile_writer_set_reader
 0806b400 src/mme-becker/fildes_open.c .rodata=0808bba8 -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin
