@@ -149,7 +149,6 @@ void trackcopier_mm_error(struct copier *g, int err, const char *fmt, ...) __asm
 void *trackcopier_create();
 void trackcopier_destroy();
 int trackcopier_set_resource();
-int trackcopier_get_resource() __asm__("FUN_08050d20");
 int trackcopier_attach_input();
 int trackcopier_detach_input();
 int trackcopier_play();

@@ -7,7 +7,6 @@
 0804d280 src/io-media/mediafs/mediafs_2wire_param.c
 0804d740 src/io-media-generic/a2dp_player.c .rodata=080864a4
 0804ec60 src/io-media-generic/trackcopier.c .rodata=08086a20
-08050e20 src/io-media-generic/trackcopier_class.c .rodata=080873cc
 08050ec0 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=1 -redefine-sym=graph_error=trackcopier_error
 08050f60 src/io-media-generic/trackcopier_mm_error.c
 080510a0 src/io-media-generic/graph_builder.c .rodata=08087460

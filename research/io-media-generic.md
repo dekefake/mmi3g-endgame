@@ -33,9 +33,12 @@ Working notes for the io-media-generic whole link (`PLAN.md`): QNX's io-media wi
 - Published sources: libgsm 1.0.10 (`-O2 -DWAV49 -DNDEBUG`, fetched by the build), libgcc from QNX's GCC 2.95 branch
   (`08082d80`-`08083400`) and slog from openQNX.
 
-## Left in asm
+## Left to do
 
-One function, `trackcopier_get_resource` (`08050d20`, 256 bytes).
+All code is built from source. The stock file still supplies 23.7 KB of `.rodata` and 3 KB of `.data` that no source defines
+(strings, tables, module and filter descriptors, in 16 of the link's units), 420 bytes of `.bss` layout, the bodies the asm units
+are cut from and the symbol sizes for the shared library stubs. Many shared sources hold a few functions and name their strings
+by address, so building without it means joining them into the original objects first.
 
 ## Bluetooth module
 
@@ -49,15 +52,3 @@ One function, `trackcopier_get_resource` (`08050d20`, 256 bytes).
   the module leaves empty, `struct settings`, and the `reserved` and `spare` fields are guesses.
 - Stock behaviour kept as it is: `set_time_notification` ignores the interval, no track change events are sent and a pause on
   the phone is not followed.
-
-## Copier
-
-- `src/io-media-generic/trackcopier.c` and `trackcopier_class.c` are one object of the original (`.text` `0804ec60`-`08050ec0`,
-  `.rodata` `08086a20`-`08087460`), cut in two around the parked `08050d20` (`trackcopier_get_resource`).
-- Parked `08050d20`: everything matches but `g->bitrate = *p`, which wants the field's address in `r1` and the value in
-  `r2`. The rest needs the clamped size in its own local (`n = size > 4 ? 4 : size`), `ret = -1` on every error path and one
-  `return ret`. Address first with those registers means the value was allocated after the block's locals, so it is probably a
-  variable with a second use in another block. Taking it from the `strcmp` result is the closest (2 halfwords), but puts it in
-  `r0`. A local for the value gives the registers but loads it ahead of the address. Ruled out: `memcpy`, struct, float,
-  pointer, enum, union and 64-bit copies, a volatile access, inline getters and setters, reuse of `n`, `r->offset`, the
-  mutex results or the return value.

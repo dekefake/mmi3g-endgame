@@ -16688,3 +16688,7 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **A pointer used once after a loop but computed ahead of it**: write the expression at its use (`memcpy(edge, buf + n - 6, 6)`); loop.c hoists it, and a variable set in front of the loop is scheduled
   differently.
 - **A struct copied from a `const` template with loads moved ahead of the stores**, where the original keeps load and store in pairs: copy through a non-const cast, `*(struct t *)&template`.
+- **Address in `r1` and value in `r2` for a plain `p->x = *q`, where ours has them the other way round**: `local-alloc.c` sorts two or three quantities by hand and compares quantity numbers,
+  not positions. With exactly three in the block, the first two are swapped and swapped back, so they are served in order of birth, not by priority. The third quantity can be the
+  address of a call that the listing shows in another block: `memcpy(...); ret = 4;` was written at the end of both arms and cross-jumped after allocation (`trackcopier_get_resource`,
+  2 to 0). When only a block's local registers are swapped, count its quantities in `.lreg` and try a shared tail written out in each arm.
