@@ -2802,7 +2802,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Navigation application state machines (0x814-0x817)
 
-
 ## Navigation core services (0x81e0000-0x81fffff, `nav/CSNC*Impl*`, `nav/CNav*From*`)
 
 ## Navigation core, 0x8200000-0x8220000
@@ -2930,9 +2929,6 @@ Differences are the number of instructions of the best draft that differ.
     (priority 0.075 against 0.068 in `.greg`). An ungrouped `+ width - x` gives the index `r13` but another sum. Needs `int ellipsis` cast to
     `UInt16`, `unsigned` switches, `m_defaultGlyph != findGlyph(code)`, `(size - extent) / 2 + (position - start)` and the end of the previous
     glyph from a reference to its `m_origin`. Ruled out: inline tests, loop forms, orders of the two last assignments.
-  - `08cfef10` (`CGPRFont::areCrossing`): only float registers differ in the two rotations. Plain `float`s, not `CGPRFFloat`; the four
-    test vectors keep their own stack slots. Ruled out: coordinates as `int`, reused variables, factor and term orders, products as locals,
-    `-=`/`+=` on the first product. Best: 25 lines with an `int` result, `if (((a && b) || (c && d)) != 0)` and `CGPRFStep(int, int)`.
 
   - `08cff164` (`CGPRFont` constructor, declared in `CGPRFont.h`): matches except that the firmware zero extends the first and last code
     again for the size of the index table (combine drops both in ours) and reads the rotation step of old versions with `*position++` where
@@ -2991,17 +2987,7 @@ Differences are the number of instructions of the best draft that differ.
   as `int`s of the whole function with plain `<< 12` (an inline conversion splits them per case), block-local sums in move and line.
   `y` needs a higher allocation priority than the fixed value (0.542 against 0.561). Building the last point first gives the right
   registers but the wrong store order. Ruled out: order of the assignments in each case, `y += ...`, named points, `2 * y`.
-- Parked `08d52a30` (adds a text part to a line of a sign, about 45 lines): the address of the zero position at frame offset 56 is kept in `r9`
-  for the later rectangle, ours computes it again. The empty rectangle comes from an inline function; 144 bytes of the frame are unused.
 
-- Parked `08d52a30` (adds a text part to a line of a sign, 17 lines): the address of the zero position at frame offset 56 is kept in `r9`
-  for the later rectangle, ours computes it again; `offset = 0` loads a new zero. In the branch that does not fit, an empty rectangle, a copy
-  of the text and an unused `int[36]` give the frame. Ruled out: nested or named tests of flag 7, extent in a helper, `do while (0)`, flags.
-
-  registers but the wrong store order. A shift after `y = ny` counts as a reference to `y`; one more (25) or a life shorter by 6 is enough.
-  `x = nx` behind the read of `ny` in move and line, with `cx = nx` last of the first point of the smooth quad, gives all registers
-  (10 lines), but then `x` is reloaded from `cx`. Ruled out: order of the assignments in each case, `y = ny` before the shift in move and
-  line (`ny` is merged into `y`), `y += ...`, named points, `2 * y`, other constructors of the point, forms of the loop and the switch.
 - Swept without a match over `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
   `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
@@ -3259,11 +3245,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   Null-check helpers are no better.
   Score 30. Cause: regmove merges `position + 70` with the dying `position`; a dummy use of `position` after the test of the flags gives 25 but costs 2
   instructions. Also ruled out: about 630 forms, among them pointer and flag variables set twice and loop notes. Draft `out/keep/08f428ec.cc`.
-
-- `08ea4174` (`splitBlockNumber`: FE and layer of a block by interpolation search, with a cached place per process): far off (108 of 428 with register
-  names ignored). `begin`/`end` stay in memory at `@(16,r14)`/`@(20,r14)` in the original, for us only as a struct or array passed on. The first layer loop
-  walks one pointer, the second indexes twice. The original does not keep the address of the header pointer over the calls. Ruled out: plain, struct, array
-  and reference forms of the range, all flag sets.
 
 - `08ecdf48` (`buildWayInfo`): 15 lines left in the two restriction switches at the end (blocked, warning). The first result lives in `r2` and the
   second switch reuses it without a new zero; the jump past the warning test is not threaded only when that condition is first made an `int`
