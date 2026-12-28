@@ -139,6 +139,7 @@ def libraries(b, at):
                   fetch("libpng-1.2.5", "libpng-1.2.5.tar.gz", PNG_SHA, PNG) + " && " + PNG_PATCHES,
                   ".cache/src/libpng-1.2.5-all-patches.txt", patch("libpng-1.2.5"))
     b.header("jpeg/jconfig.h", "cp $in $out", jpeg + "/jconfig.doc")
+    b.headers.append(zlib + "/zlib.h")
 
     merge = "cp $in $out && $python -I tools/mergestr.py $out"
     for f in ZLIB_FILES:
