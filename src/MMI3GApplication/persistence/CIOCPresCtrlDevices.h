@@ -264,8 +264,8 @@ public:
     void retryRequest() __asm__("FUN_0891533c");
 
 private:
-    int dataSetLength(char id) __asm__("FUN_0890dcf4");
-    int persistenceKey(char id) __asm__("FUN_0890dae0");
+    int dataSetLength(char id) __asm__("FUN_0890dcf4") __attribute__((pure));
+    int persistenceKey(char id) __asm__("FUN_0890dae0") __attribute__((pure));
     void finishResponse() __asm__("FUN_0890e76c");
     enum { QUEUE_TIMER = 1, RESPONSE_TIMER = 2, CONNECT_TIMER = 3 };
     enum { BUILD_IN, REQUESTED, CONFIRMED, MASK_COUNT };

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN6CGTaskC2Ev=0x080b3c50 _ZN6CGTaskD2Ev=0x080b3c60 _ZN23COrionContainerReceiverC2Ev=0x08cdf788 _ZN23COrionContainerReceiverD2Ev=0x08cdf794 _ZN37CGAtlasGetSurfaceContainersInAreaTaskC1EP17CGAtlasControllerP15SGAtlasDatabaseRK7CHBListI7SGPointE=0x08c8f0a8 _ZN37CGAtlasGetSurfaceContainersInAreaTaskD1Ev=0x08c8f380 _ZN37CGAtlasGetSurfaceContainersInAreaTaskD0Ev=0x08c8f2c4 _ZTV37CGAtlasGetSurfaceContainersInAreaTask=0x0980c18c _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN7CHBListI7SGPointEC1ERKS1_=0x08c89c74 _ZN7CHBListI7SGPointED1Ev=0x08c89970 _ZN7CHBListI7SGPointE6removeEii=0x08c8f1e4 _ZNK7CHBListI7SGPointEixEi=0x08c84ebc _ZN7CHBListI18SGContainerElementEC1Ev=0x08c89990 _ZN7CHBListI18SGContainerElementED1Ev=0x08c87d0c _ZN7CHBListI18SGContainerElementE6removeEii=0x08c8f248 memcpy=0x08049910 */
+/* asmtree-syms: _ZN6CGTaskC2Ev=0x080b3c50 _ZN6CGTaskD2Ev=0x080b3c60 _ZN23COrionContainerReceiverC2Ev=0x08cdf788 _ZN23COrionContainerReceiverD2Ev=0x08cdf794 _ZN37CGAtlasGetSurfaceContainersInAreaTaskC1EP17CGAtlasControllerP15SGAtlasDatabaseRK7CHBListI7SGPointE=0x08c8f0a8 _ZN37CGAtlasGetSurfaceContainersInAreaTaskD1Ev=0x08c8f380 _ZN37CGAtlasGetSurfaceContainersInAreaTaskD0Ev=0x08c8f2c4 _ZTV37CGAtlasGetSurfaceContainersInAreaTask=0x0980c18c _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN7CHBListI7SGPointEC1ERKS1_=0x08c89c74 _ZN7CHBListI7SGPointED1Ev=0x08c89970 _ZN7CHBListI7SGPointE6removeEii=0x08c8f1e4 _ZNK7CHBListI7SGPointEixEi=0x08c84ebc _ZN7CHBListI18SGContainerElementEC1Ev=0x08c89990 _ZN7CHBListI18SGContainerElementED1Ev=0x08c87d0c _ZN7CHBListI18SGContainerElementE6removeEii=0x08c8f248 memcpy=0x08049910 _ZN7CHBListI18SGContainerElementE6insertEiiPKS0_=0x08c8f5d4 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CGAtlasTasks.h"
 
@@ -13,6 +13,7 @@ template <> void CHBList<SGPoint>::remove(int first, int last);
 template <> const SGPoint &CHBList<SGPoint>::operator[](int i) const;
 template <> CHBList<SGContainerElement>::~CHBList();
 template <> void CHBList<SGContainerElement>::remove(int first, int last);
+template <> void CHBList<SGContainerElement>::insert(int index, int count, const SGContainerElement *value);
 
 bool getSurfaceContainers(CHeapObject *surface, unsigned long long from, unsigned long long to,
                           COrionContainerReceiver *receiver) __asm__("FUN_08ca6b48");
@@ -144,4 +145,52 @@ bool CGAtlasGetSurfaceContainersInAreaTask::execute()
     }
     m_result = result;
     return result;
+}
+
+static inline unsigned getSmaller(unsigned a, unsigned b)
+{
+    if (a < b)
+        return a;
+    return b;
+}
+
+inline void CGAtlasGetSurfaceContainersInAreaTask::getWgsCoordinates(unsigned x, unsigned y, unsigned char level,
+                                                                     int &longitude, int &latitude) const
+{
+    CGnTraceNull trace;
+    double size = (unsigned)(1 << (31 - level));
+    longitude = (int)((x / size * 360.0 - 180.0) * 10000000.0);
+    latitude = (int)((y / size * 360.0 - 180.0) * 10000000.0);
+}
+
+static inline void setContainerEnd(SGPixelArea &pixels, unsigned char level, unsigned containerSize)
+{
+    unsigned size = (unsigned)(1 << (31 - level));
+    pixels.m_to.m_x = pixels.m_from.m_x + getSmaller(size, containerSize);
+    pixels.m_to.m_y = pixels.m_from.m_y + getSmaller(size, containerSize);
+}
+
+void CGAtlasGetSurfaceContainersInAreaTask::deliver(unsigned long long container)
+{
+    CGnTraceNull trace;
+    unsigned containerSize = static_cast<CGSurfaceModule *>(m_database->m_surface.m_object)->m_containerSize;
+    SGPixelArea pixels;
+    unsigned char level;
+    getContainerPosition(container, pixels.m_from.m_x, pixels.m_from.m_y, level);
+    setContainerEnd(pixels, level, containerSize);
+    SGArea wgs;
+    getWgsCoordinates(pixels.m_from.m_x, pixels.m_from.m_y, level, wgs.m_from.m_x, wgs.m_from.m_y);
+    getWgsCoordinates(pixels.m_to.m_x, pixels.m_to.m_y, level, wgs.m_to.m_x, wgs.m_to.m_y);
+    if (m_bounds.intersects(wgs)) {
+        SGContainerElement element;
+        element.m_layer = m_layer;
+        element.m_container = container;
+        element.m_area.m_from.m_x = wgs.m_from.m_x;
+        element.m_area.m_from.m_y = wgs.m_from.m_y;
+        element.m_area.m_to.m_x = wgs.m_to.m_x;
+        element.m_area.m_to.m_y = wgs.m_to.m_y;
+        element.m_28 = 0;
+        element.m_32 = 0;
+        m_containers.insert(m_containers.count(), 1, &element);
+    }
 }

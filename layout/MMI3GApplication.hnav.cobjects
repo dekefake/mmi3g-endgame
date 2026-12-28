@@ -2017,6 +2017,7 @@ split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_readInt.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_timer.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_responseDataSetReadInt.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_responseDataSetReadBuffer.cc
+split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_responseDataSetWriteBuffer.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_writeBuffer.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_response.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlSWVersionInfoIOC_response.cc
@@ -5166,6 +5167,7 @@ split src/MMI3GApplication/hydra/CGGdbRouteControllerLayers.cc
 split src/MMI3GApplication/hydra/CGGdbRouteConversionCompletion.cc
 split src/MMI3GApplication/hydra/CGGdbRouteConversionHandling.cc
 split src/MMI3GApplication/hydra/CGGdbRouteCarPosition.cc
+split src/MMI3GApplication/hydra/CGGdbRouteMatchedPosition.cc
 split src/MMI3GApplication/hydra/CGGdbRouteControllerRequests.cc
 split src/MMI3GApplication/hydra/CGGdbRouteContainerRelease.cc
 split src/MMI3GApplication/hydra/CGGdbRouteLists.cc

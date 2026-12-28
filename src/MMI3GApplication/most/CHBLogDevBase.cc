@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most -fno-omit-frame-pointer */
-/* asmtree-syms: _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN15CHBLogFuncEventC1Eitti=0x0808e760 _ZN15CHBLogFuncEventD1Ev=0x0808e7ba _ZN10MOSTHeaderC1Eiiiiit=0x0808d18c _ZN10MOSTHeaderD1Ev=0x0808d21c _ZN11MOSTMessageC1ERK10MOSTHeaderRK16CHBMessageStreamii=0x0808cd48 _ZN11MOSTMessageD1Ev=0x0808cdc0 _ZN16CHBThreadAddressC1Eii=0x08072668 _ZN15CHBQueueAddressC1Eti=0x08073d1c _ZN13CHBLogDevBaseC1EhhP15CHBEventHandler=0x08c6ed74 _ZN13CHBLogDevBaseD0Ev=0x08c6edf4 _ZN13CHBLogDevBaseD1Ev=0x08c6ee98 _ZN13CHBLogDevBaseD2Ev=0x08c6ef34 _ZN13CHBLogDevBase7connectEtt=0x08c6ec38 _ZTV13CHBLogDevBase=0x09804cc0 _ZN17CHBLogDevHandlersC1Eii=0x08c6e770 _ZN17CHBLogDevHandlersD1Ev=0x08c6e6f4 _ZN18CHBLogDevFunctionsC1Ev=0x08c6e9a0 _ZN18CHBLogDevFunctionsD1Ev=0x08c6e948 _ZN13CHBLogDevInfoC1Ev=0x0806244c _ZN13CHBLogDevInfoD1Ev=0x080624a4 _ZN27CHBLogFuncNotificationCheckC1Ev=0x08c80d34 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBLogDevBase14processMessageEP16CHBLogDevMessage=0x08c6f7a4 */
+/* asmtree-syms: _ZN13CHBLogDevBase10disconnectEv=0x08c6f830 _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN15CHBLogFuncEventC1Eitti=0x0808e760 _ZN15CHBLogFuncEventD1Ev=0x0808e7ba _ZN10MOSTHeaderC1Eiiiiit=0x0808d18c _ZN10MOSTHeaderD1Ev=0x0808d21c _ZN11MOSTMessageC1ERK10MOSTHeaderRK16CHBMessageStreamii=0x0808cd48 _ZN11MOSTMessageD1Ev=0x0808cdc0 _ZN16CHBThreadAddressC1Eii=0x08072668 _ZN15CHBQueueAddressC1Eti=0x08073d1c _ZN13CHBLogDevBaseC1EhhP15CHBEventHandler=0x08c6ed74 _ZN13CHBLogDevBaseD0Ev=0x08c6edf4 _ZN13CHBLogDevBaseD1Ev=0x08c6ee98 _ZN13CHBLogDevBaseD2Ev=0x08c6ef34 _ZN13CHBLogDevBase7connectEtt=0x08c6ec38 _ZTV13CHBLogDevBase=0x09804cc0 _ZN17CHBLogDevHandlersC1Eii=0x08c6e770 _ZN17CHBLogDevHandlersD1Ev=0x08c6e6f4 _ZN18CHBLogDevFunctionsC1Ev=0x08c6e9a0 _ZN18CHBLogDevFunctionsD1Ev=0x08c6e948 _ZN13CHBLogDevInfoC1Ev=0x0806244c _ZN13CHBLogDevInfoD1Ev=0x080624a4 _ZN27CHBLogFuncNotificationCheckC1Ev=0x08c80d34 _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBLogDevBase14processMessageEP16CHBLogDevMessage=0x08c6f7a4 */
 #include "CHBLogFuncBase.h"
 #include "CHBTrace.h"
 
@@ -7,6 +7,7 @@ extern const char fileName[] __asm__("s_09804d00");
 
 enum {
     EVENT_CONNECTED = 11,
+    EVENT_DISCONNECTED = 12,
     INVALID_QUEUE = 0x7fff,
     INVALID_NODE = 0xffff,
     INVALID_FUNCTION = 0xfff,
@@ -51,6 +52,32 @@ void CHBLogDevBase::connect(unsigned short queueId, unsigned short nodeId)
     m_nodeId = nodeId;
     if (m_checkNotifications && m_notificationCheck->isNotificationCheckNeeded())
         m_notificationCheck->startNotificationCheck();
+}
+
+void CHBLogDevBase::disconnect()
+{
+    int i = 0;
+    int done = 0;
+    while (!done) {
+        int count = m_functions.count();
+        if (i < count) {
+            CHBLogFuncBase *function = this->function(m_functions.at(i).m_functionId);
+            if (function) {
+                function->reset();
+                function->abort();
+            }
+            if (m_functions.count() == count)
+                i++;
+            else
+                i = 0;
+        } else {
+            done = 1;
+        }
+    }
+    CHBLogFuncEvent event(EVENT_DISCONNECTED, eventAddress(), 0, INVALID_NODE);
+    forwardToHandlers(&event);
+    m_queueId = INVALID_QUEUE;
+    m_nodeId = INVALID_NODE;
 }
 
 void CHBLogDevBase::addHandler(CHBEventHandler *handler)

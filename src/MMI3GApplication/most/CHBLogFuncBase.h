@@ -148,7 +148,7 @@ public:
     ~CHBLogDevFunctions();
     int count() const { return m_count; }
     int find(const unsigned short &functionId) __asm__("FUN_081abe88");
-    CHBLogDevFunction &at(int index) __asm__("FUN_08c6e7f0");
+    CHBLogDevFunction &at(int index) __asm__("FUN_08c6e7f0") __attribute__((pure));
     int insert(const unsigned short &functionId, CHBLogFuncBase *const &function) __asm__("FUN_081ac20c");
     void add(const unsigned short &functionId, CHBLogFuncBase *const &function) __asm__("FUN_08c6f088");
     int remove(const unsigned short &functionId) __asm__("FUN_081abf60");

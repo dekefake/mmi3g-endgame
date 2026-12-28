@@ -46,10 +46,10 @@ struct SGArea {
         m_to.clear();
     }
     int isEmpty() const { return m_from.isEmpty() && m_to.isEmpty(); }
-    bool intersects(const SGArea &other) const
+    int intersects(const SGArea &other) const
     {
-        return other.m_from.m_x <= m_to.m_x && other.m_from.m_y <= m_to.m_y && other.m_to.m_x >= m_from.m_x
-            && other.m_to.m_y >= m_from.m_y;
+        return !(other.m_from.m_x > m_to.m_x || other.m_from.m_y > m_to.m_y || other.m_to.m_x < m_from.m_x
+                 || other.m_to.m_y < m_from.m_y);
     }
 
     SGPoint m_from;

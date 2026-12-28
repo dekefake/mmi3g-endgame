@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZNK9CHBString3midEi=0x0807923c _ZN9CHBStringD1Ev=0x08077774 stricmp=0x0804a764 _ZN14CHeapReferenceD1Ev=0x08cc48ec _ZN14CHeapReferenceD2Ev=0x08cc48ec _ZN14CHeapReferenceaSERKS_=0x08cc4914 */
+/* asmtree-syms: _ZNK9CHBString3midEi=0x0807923c _ZN9CHBStringD1Ev=0x08077774 stricmp=0x0804a764 _ZN14CHeapReferenceD1Ev=0x08cc48ec _ZN14CHeapReferenceD2Ev=0x08cc48ec _ZN14CHeapReferenceaSERKS_=0x08cc4914 memcpy=0x08049910 _ZN13CHBStringListaSERKS_=0x080b1208 */
 #include "CGGdbController.h"
 #include "CGGdbRouteController.h"
 
@@ -32,6 +32,9 @@ extern const char textCanNotLoadRasterBlob[] __asm__("s_0980ef60");
 extern const char textRasterBlob[] __asm__("s_0980ef84");
 
 extern "C" int stricmp(const char *a, const char *b);
+extern const CGnTraceContext traceClose __asm__("d_0980f160");
+extern const char textClosing[] __asm__("s_0980ec1c");
+extern const char textClosingDone[] __asm__("s_0980ec38");
 
 enum { DatabaseOk = 0, DatabaseIncomplete = 5, RasterBlob = 9000 };
 
@@ -152,4 +155,50 @@ bool CGGdbController::open(CGFileResource *const resource)
     if (m_routeController)
         m_routeController->checkProviders();
     return true;
+}
+
+static inline void resetDatabase(SGGdbDatabase &database)
+{
+    database.m_database.release();
+    database.m_loader.release();
+    database.m_rasterBlob.release();
+    database.m_areaStyles.clear();
+    database.m_lineStyles.clear();
+    database.m_pointStyles.clear();
+    database.m_roadIcons.clear();
+    database.m_8 = 0;
+    database.m_state = SGGdbDatabase::Closed;
+}
+
+bool CGGdbController::close(CGFileResource *resource)
+{
+    CGnTraceScope trace(&traceClose);
+    lockMutex(&m_mutex);
+    SGGdbDatabase *database;
+    for (unsigned char i = 0; i < m_databaseAmount; i++) {
+        database = &m_databases[i];
+        if (database->m_loader.isValid() && database->m_loader.get()->hasResource(resource)) {
+            GN_TRACE(&traceClose, 16, (textClosing, i));
+            database->m_loader.get()->removeResources();
+            database->m_state = SGGdbDatabase::Closing;
+            while (database->m_requestCount > 0) {
+                unlockMutex(&m_mutex);
+                delayThread(100);
+                lockMutex(&m_mutex);
+            }
+            m_changed = 1;
+            resetDatabase(*database);
+            GN_TRACE(&traceClose, 16, (textClosingDone));
+            m_databaseAmount--;
+            if (i != m_databaseAmount) {
+                m_databases[i] = m_databases[m_databaseAmount];
+                database = &m_databases[m_databaseAmount];
+                resetDatabase(*database);
+            }
+            unlockMutex(&m_mutex);
+            return true;
+        }
+    }
+    unlockMutex(&m_mutex);
+    return false;
 }
