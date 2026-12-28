@@ -16480,3 +16480,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`mov.l r6,@r0; nop` ahead of a join, `& 0xffff` as `and` and the same mask loaded twice**: two register arguments are one `unsigned long long`. `(int)(key >> 32)` leaves the `nop`, and
   `unsigned long long session = key & 0xffff; m_session = session;` keeps the 64-bit mask apart from the 32-bit constant of the test behind it. `mov r4,r0` at the top is
   `return *this;`: callers that build an object with it do not make it a constructor (`CMostHandle::assign`, 40 bytes parked since the start).
+- **`this` and a call address swapped, the priorities a few percent apart** (`floor_log2(refs) * refs / length` from the `-dl` dump): the length of a register that holds a constant or symbol is
+  counted twice, so one instruction less in its range is worth two. `int noPhonetics = 0;` ahead of the `if` with `int phonetics = noPhonetics;` in one arm moves the zero out of the range and leaves
+  the same code. Compare `used N times across M insns` over the variants instead of the differing lines (`CGSNavFile::responseGetListInfo`, 23 to 0).
