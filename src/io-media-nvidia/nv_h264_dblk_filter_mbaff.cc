@@ -96,7 +96,6 @@ void ge_filter_mbaff(ge_dblk *d, unsigned char *y, unsigned char *u, unsigned ch
 
     {
         unsigned int a[4], b[4];
-        int t;
         if (l[0].e[0].r.m.b.mask) {
             if (l[0].e[0].r.m.b.field) {
                 a[0] = l[0].a0;
@@ -121,27 +120,25 @@ void ge_filter_mbaff(ge_dblk *d, unsigned char *y, unsigned char *u, unsigned ch
             off = -4;
             for (j = 0; j < 2; j++)
                 for (k = 0; k < 4; k++) {
-                    t = (k & m) == 0;
-                    {
-                        int fl = l[0].e[t].r.f[j];
-                        if (fl & 1) {
-                            ge_luma_h(d, y + off, l[0].e[t].tc[j], a[t], b[t]);
-                        } else if (fl & 2) {
-                            ge_luma_intra_h(d, y + off, a[t], b[t]);
-                        }
+                    int t = (k & m) == 0;
+                    f = l[0].e[t].r.f;
+                    int fl = f[j];
+                    if (fl & 1) {
+                        ge_luma_h(d, y + off, l[0].e[t].tc[j], a[t], b[t]);
+                    } else if (fl & 2) {
+                        ge_luma_intra_h(d, y + off, a[t], b[t]);
                     }
                     off += stride;
                 }
             for (j = 2; j < 4; j++)
                 for (k = 0; k < 4; k++) {
-                    t = (k & m) == 0;
-                    {
-                        int fl = l[0].e[t].r.f[j];
-                        if (fl & 1) {
-                            ge_luma_h(d, y + off, l[0].e[t].tc[j], a[t + 2], b[t + 2]);
-                        } else if (fl & 2) {
-                            ge_luma_intra_h(d, y + off, a[t + 2], b[t + 2]);
-                        }
+                    int t = (k & m) == 0;
+                    f = l[0].e[t].r.f;
+                    int fl = f[j];
+                    if (fl & 1) {
+                        ge_luma_h(d, y + off, l[0].e[t].tc[j], a[t + 2], b[t + 2]);
+                    } else if (fl & 2) {
+                        ge_luma_intra_h(d, y + off, a[t + 2], b[t + 2]);
                     }
                     off += stride;
                 }
@@ -159,12 +156,12 @@ void ge_filter_mbaff(ge_dblk *d, unsigned char *y, unsigned char *u, unsigned ch
                 for (j = 0; j < 4; j++) {
                     int fl = f[j];
                     if (fl & 1) {
-                        for (k = 4; k; k--) {
+                        for (k = 0; k < 4; k++) {
                             ge_luma_h(d, y + off, l[0].e[i].tc[j], alpha, beta);
                             off += stride;
                         }
                     } else if (fl & 2) {
-                        for (k = 4; k; k--) {
+                        for (k = 0; k < 4; k++) {
                             ge_luma_intra_h(d, y + off, alpha, beta);
                             off += stride;
                         }
@@ -177,60 +174,24 @@ void ge_filter_mbaff(ge_dblk *d, unsigned char *y, unsigned char *u, unsigned ch
             beta = l[0].b;
         }
     }
-    {
-        unsigned int a[4], b[4];
-        int t;
-        int fl;
-        if (l[1].e[0].r.m.b.top) {
-            alpha = l[1].a0;
-            beta = l[1].b0;
-            for (n = 0; n < 2; n++) {
-                int edge = 1 - n;
-                if (l[1].e[edge].r.m.b.on) {
-                    f = l[1].e[edge].r.f;
-                    off = (n - 8) * stride;
-                    for (j = 0; j < 4; j++) {
-                        int fl = f[j];
-                        if (fl & 1) {
-                            for (k = 0; k < 4; k++) {
-                                ge_luma_v(d, y + off, l[1].e[edge].tc[j], alpha, beta, stride * 2);
-                                off++;
-                            }
-                        } else if (fl & 2) {
-                            for (k = 0; k < 4; k++) {
-                                ge_luma_intra_v(d, y + off, alpha, beta, stride * 2);
-                                off++;
-                            }
-                        } else {
-                            off += 4;
-                        }
-                    }
-                }
-                alpha = l[1].a1;
-                beta = l[1].b1;
-            }
-            e = 2;
-            alpha = l[1].a;
-            beta = l[1].b;
-        } else {
-            e = 1;
-            alpha = l[1].a0;
-            beta = l[1].b0;
-        }
-        for (i = e; i < 5; i++) {
+    if (l[1].e[0].r.m.b.top) {
+        alpha = l[1].a0;
+        beta = l[1].b0;
+        for (n = 0; n < 2; n++) {
+            i = 1 - n;
             if (l[1].e[i].r.m.b.on) {
                 f = l[1].e[i].r.f;
-                off = stride * (i * 4 - 8);
+                off = stride * (n - 8);
                 for (j = 0; j < 4; j++) {
                     int fl = f[j];
                     if (fl & 1) {
-                        for (k = 4; k; k--) {
-                            ge_luma_v(d, y + off, l[1].e[i].tc[j], alpha, beta, stride);
+                        for (k = 0; k < 4; k++) {
+                            ge_luma_v(d, y + off, l[1].e[i].tc[j], alpha, beta, stride * 2);
                             off++;
                         }
                     } else if (fl & 2) {
-                        for (k = 4; k; k--) {
-                            ge_luma_intra_v(d, y + off, alpha, beta, stride);
+                        for (k = 0; k < 4; k++) {
+                            ge_luma_intra_v(d, y + off, alpha, beta, stride * 2);
                             off++;
                         }
                     } else {
@@ -238,14 +199,43 @@ void ge_filter_mbaff(ge_dblk *d, unsigned char *y, unsigned char *u, unsigned ch
                     }
                 }
             }
-            alpha = l[1].a;
-            beta = l[1].b;
+            alpha = l[1].a1;
+            beta = l[1].b1;
         }
+        e = 2;
+        alpha = l[1].a;
+        beta = l[1].b;
+    } else {
+        e = 1;
+        alpha = l[1].a0;
+        beta = l[1].b0;
+    }
+    for (i = e; i < 5; i++) {
+        if (l[1].e[i].r.m.b.on) {
+            f = l[1].e[i].r.f;
+            off = stride * (i * 4 - 8);
+            for (j = 0; j < 4; j++) {
+                int fl = f[j];
+                if (fl & 1) {
+                    for (k = 0; k < 4; k++) {
+                        ge_luma_v(d, y + off, l[1].e[i].tc[j], alpha, beta, stride);
+                        off++;
+                    }
+                } else if (fl & 2) {
+                    for (k = 0; k < 4; k++) {
+                        ge_luma_intra_v(d, y + off, alpha, beta, stride);
+                        off++;
+                    }
+                } else {
+                    off += 4;
+                }
+            }
+        }
+        alpha = l[1].a;
+        beta = l[1].b;
     }
     {
         unsigned int a[4], b[4];
-        int t;
-        int fl;
         if (c[0].r[0].m.b.mask) {
             if (c[0].r[0].m.b.field) {
                 a[0] = c[0].u.a0;
@@ -268,28 +258,28 @@ void ge_filter_mbaff(ge_dblk *d, unsigned char *y, unsigned char *u, unsigned ch
             }
             off = -2;
             for (j = 0; j < 2; j++)
-                for (k = 0; k < 2; k++, off += half) {
-                    t = (k & 1) == 0;
-                    {
-                        int fl = c[0].r[t].f[j];
-                        if (fl & 1) {
-                            ge_chroma_h(d, u + off, c[0].u.tc[t][j], a[t], b[t]);
-                        } else if (fl & 2) {
-                            ge_chroma_intra_h(d, u + off, a[t], b[t]);
-                        }
+                for (k = 0; k < 2; k++) {
+                    int t = (k & 1) == 0;
+                    f = c[0].r[t].f;
+                    int fl = f[j];
+                    if (fl & 1) {
+                        ge_chroma_h(d, u + off, c[0].u.tc[t][j], a[t], b[t]);
+                    } else if (fl & 2) {
+                        ge_chroma_intra_h(d, u + off, a[t], b[t]);
                     }
+                    off += half;
                 }
             for (j = 2; j < 4; j++)
-                for (k = 0; k < 2; k++, off += half) {
-                    t = (k & 1) == 0;
-                    {
-                        int fl = c[0].r[t].f[j];
-                        if (fl & 1) {
-                            ge_chroma_h(d, u + off, c[0].u.tc[t][j], a[t + 2], b[t + 2]);
-                        } else if (fl & 2) {
-                            ge_chroma_intra_h(d, u + off, a[t + 2], b[t + 2]);
-                        }
+                for (k = 0; k < 2; k++) {
+                    int t = (k & 1) == 0;
+                    f = c[0].r[t].f;
+                    int fl = f[j];
+                    if (fl & 1) {
+                        ge_chroma_h(d, u + off, c[0].u.tc[t][j], a[t + 2], b[t + 2]);
+                    } else if (fl & 2) {
+                        ge_chroma_intra_h(d, u + off, a[t + 2], b[t + 2]);
                     }
+                    off += half;
                 }
             e = 2;
             alpha = c[0].u.a;
@@ -306,12 +296,14 @@ void ge_filter_mbaff(ge_dblk *d, unsigned char *y, unsigned char *u, unsigned ch
                 for (j = 0; j < 4; j++) {
                     int fl = f[j];
                     if (fl & 1) {
-                        for (k = 0; k < 2; k++, off += half) {
+                        for (k = 0; k < 2; k++) {
                             ge_chroma_h(d, u + off, c[0].u.tc[i][j], alpha, beta);
+                            off += half;
                         }
                     } else if (fl & 2) {
-                        for (k = 0; k < 2; k++, off += half) {
+                        for (k = 0; k < 2; k++) {
                             ge_chroma_intra_h(d, u + off, alpha, beta);
+                            off += half;
                         }
                     } else {
                         off += half * 2;
@@ -322,73 +314,68 @@ void ge_filter_mbaff(ge_dblk *d, unsigned char *y, unsigned char *u, unsigned ch
             beta = c[0].u.b;
         }
     }
-    {
-        unsigned int a[4], b[4];
-        int t;
-        int fl;
-        if (c[1].r[0].m.b.top) {
-            alpha = c[1].u.a0;
-            beta = c[1].u.b0;
-            for (n = 0; n < 2; n++) {
-                int edge = 1 - n;
-                if (c[1].r[edge].m.b.on) {
-                    f = c[1].r[edge].f;
-                    off = (n - 4) * half;
-                    for (j = 0; j < 4; j++) {
-                        int fl = f[j];
-                        if (fl & 1) {
-                            for (k = 0; k < 2; k++) {
-                                ge_chroma_v(d, u + off, c[1].u.tc[edge][j], alpha, beta, half * 2);
-                                off++;
-                            }
-                        } else if (fl & 2) {
-                            for (k = 0; k < 2; k++) {
-                                ge_chroma_intra_v(d, u + off, alpha, beta, half * 2);
-                                off++;
-                            }
-                        } else {
-                            off += 2;
-                        }
-                    }
-                }
-                alpha = c[1].u.a1;
-                beta = c[1].u.b1;
-            }
-            e = 2;
-            alpha = c[1].u.a;
-            beta = c[1].u.b;
-        } else {
-            e = 1;
-            alpha = c[1].u.a0;
-            beta = c[1].u.b0;
-        }
-        for (i = e; i < 3; i++) {
+    if (c[1].r[0].m.b.top) {
+        alpha = c[1].u.a0;
+        beta = c[1].u.b0;
+        for (n = 0; n < 2; n++) {
+            i = 1 - n;
             if (c[1].r[i].m.b.on) {
                 f = c[1].r[i].f;
-                off = half * (i * 4 - 6);
+                off = half * (n - 4);
                 for (j = 0; j < 4; j++) {
                     int fl = f[j];
                     if (fl & 1) {
-                        for (k = 0; k < 2; k++, off++) {
-                            ge_chroma_v(d, u + off, c[1].u.tc[i][j], alpha, beta, half);
+                        for (k = 0; k < 2; k++) {
+                            ge_chroma_v(d, u + off, c[1].u.tc[i][j], alpha, beta, half * 2);
+                            off++;
                         }
                     } else if (fl & 2) {
-                        for (k = 0; k < 2; k++, off++) {
-                            ge_chroma_intra_v(d, u + off, alpha, beta, half);
+                        for (k = 0; k < 2; k++) {
+                            ge_chroma_intra_v(d, u + off, alpha, beta, half * 2);
+                            off++;
                         }
                     } else {
                         off += 2;
                     }
                 }
             }
-            alpha = c[1].u.a;
-            beta = c[1].u.b;
+            alpha = c[1].u.a1;
+            beta = c[1].u.b1;
         }
+        e = 2;
+        alpha = c[1].u.a;
+        beta = c[1].u.b;
+    } else {
+        e = 1;
+        alpha = c[1].u.a0;
+        beta = c[1].u.b0;
+    }
+    for (i = e; i < 3; i++) {
+        if (c[1].r[i].m.b.on) {
+            f = c[1].r[i].f;
+            off = half * (i * 4 - 6);
+            for (j = 0; j < 4; j++) {
+                int fl = f[j];
+                if (fl & 1) {
+                    for (k = 0; k < 2; k++) {
+                        ge_chroma_v(d, u + off, c[1].u.tc[i][j], alpha, beta, half);
+                        off++;
+                    }
+                } else if (fl & 2) {
+                    for (k = 0; k < 2; k++) {
+                        ge_chroma_intra_v(d, u + off, alpha, beta, half);
+                        off++;
+                    }
+                } else {
+                    off += 2;
+                }
+            }
+        }
+        alpha = c[1].u.a;
+        beta = c[1].u.b;
     }
     {
         unsigned int a[4], b[4];
-        int t;
-        int fl;
         if (c[0].r[0].m.b.mask) {
             if (c[0].r[0].m.b.field) {
                 a[0] = c[0].v.a0;
@@ -411,28 +398,28 @@ void ge_filter_mbaff(ge_dblk *d, unsigned char *y, unsigned char *u, unsigned ch
             }
             off = -2;
             for (j = 0; j < 2; j++)
-                for (k = 0; k < 2; k++, off += half) {
-                    t = (k & 1) == 0;
-                    {
-                        int fl = c[0].r[t].f[j];
-                        if (fl & 1) {
-                            ge_chroma_h(d, v + off, c[0].v.tc[t][j], a[t], b[t]);
-                        } else if (fl & 2) {
-                            ge_chroma_intra_h(d, v + off, a[t], b[t]);
-                        }
+                for (k = 0; k < 2; k++) {
+                    int t = (k & 1) == 0;
+                    f = c[0].r[t].f;
+                    int fl = f[j];
+                    if (fl & 1) {
+                        ge_chroma_h(d, v + off, c[0].v.tc[t][j], a[t], b[t]);
+                    } else if (fl & 2) {
+                        ge_chroma_intra_h(d, v + off, a[t], b[t]);
                     }
+                    off += half;
                 }
             for (j = 2; j < 4; j++)
-                for (k = 0; k < 2; k++, off += half) {
-                    t = (k & 1) == 0;
-                    {
-                        int fl = c[0].r[t].f[j];
-                        if (fl & 1) {
-                            ge_chroma_h(d, v + off, c[0].v.tc[t][j], a[t + 2], b[t + 2]);
-                        } else if (fl & 2) {
-                            ge_chroma_intra_h(d, v + off, a[t + 2], b[t + 2]);
-                        }
+                for (k = 0; k < 2; k++) {
+                    int t = (k & 1) == 0;
+                    f = c[0].r[t].f;
+                    int fl = f[j];
+                    if (fl & 1) {
+                        ge_chroma_h(d, v + off, c[0].v.tc[t][j], a[t + 2], b[t + 2]);
+                    } else if (fl & 2) {
+                        ge_chroma_intra_h(d, v + off, a[t + 2], b[t + 2]);
                     }
+                    off += half;
                 }
             e = 2;
             alpha = c[0].v.a;
@@ -449,12 +436,14 @@ void ge_filter_mbaff(ge_dblk *d, unsigned char *y, unsigned char *u, unsigned ch
                 for (j = 0; j < 4; j++) {
                     int fl = f[j];
                     if (fl & 1) {
-                        for (k = 0; k < 2; k++, off += half) {
+                        for (k = 0; k < 2; k++) {
                             ge_chroma_h(d, v + off, c[0].v.tc[i][j], alpha, beta);
+                            off += half;
                         }
                     } else if (fl & 2) {
-                        for (k = 0; k < 2; k++, off += half) {
+                        for (k = 0; k < 2; k++) {
                             ge_chroma_intra_h(d, v + off, alpha, beta);
+                            off += half;
                         }
                     } else {
                         off += half * 2;
@@ -465,67 +454,64 @@ void ge_filter_mbaff(ge_dblk *d, unsigned char *y, unsigned char *u, unsigned ch
             beta = c[0].v.b;
         }
     }
-    {
-        unsigned int a[4], b[4];
-        int t;
-        int fl;
-        if (c[1].r[0].m.b.top) {
-            alpha = c[1].v.a0;
-            beta = c[1].v.b0;
-            for (n = 0; n < 2; n++) {
-                int edge = 1 - n;
-                if (c[1].r[edge].m.b.on) {
-                    f = c[1].r[edge].f;
-                    off = (n - 4) * half;
-                    for (j = 0; j < 4; j++) {
-                        int fl = f[j];
-                        if (fl & 1) {
-                            for (k = 0; k < 2; k++) {
-                                ge_chroma_v(d, v + off, c[1].v.tc[edge][j], alpha, beta, half * 2);
-                                off++;
-                            }
-                        } else if (fl & 2) {
-                            for (k = 0; k < 2; k++) {
-                                ge_chroma_intra_v(d, v + off, alpha, beta, half * 2);
-                                off++;
-                            }
-                        } else {
-                            off += 2;
-                        }
-                    }
-                }
-                alpha = c[1].v.a1;
-                beta = c[1].v.b1;
-            }
-            e = 2;
-            alpha = c[1].v.a;
-            beta = c[1].v.b;
-        } else {
-            e = 1;
-            alpha = c[1].v.a0;
-            beta = c[1].v.b0;
-        }
-        for (i = e; i < 3; i++) {
+    if (c[1].r[0].m.b.top) {
+        alpha = c[1].v.a0;
+        beta = c[1].v.b0;
+        for (n = 0; n < 2; n++) {
+            i = 1 - n;
             if (c[1].r[i].m.b.on) {
                 f = c[1].r[i].f;
-                off = half * (i * 4 - 6);
+                off = half * (n - 4);
                 for (j = 0; j < 4; j++) {
                     int fl = f[j];
                     if (fl & 1) {
-                        for (k = 0; k < 2; k++, off++) {
-                            ge_chroma_v(d, v + off, c[1].v.tc[i][j], alpha, beta, half);
+                        for (k = 0; k < 2; k++) {
+                            ge_chroma_v(d, v + off, c[1].v.tc[i][j], alpha, beta, half * 2);
+                            off++;
                         }
                     } else if (fl & 2) {
-                        for (k = 0; k < 2; k++, off++) {
-                            ge_chroma_intra_v(d, v + off, alpha, beta, half);
+                        for (k = 0; k < 2; k++) {
+                            ge_chroma_intra_v(d, v + off, alpha, beta, half * 2);
+                            off++;
                         }
                     } else {
                         off += 2;
                     }
                 }
             }
-            alpha = c[1].v.a;
-            beta = c[1].v.b;
+            alpha = c[1].v.a1;
+            beta = c[1].v.b1;
         }
+        e = 2;
+        alpha = c[1].v.a;
+        beta = c[1].v.b;
+    } else {
+        e = 1;
+        alpha = c[1].v.a0;
+        beta = c[1].v.b0;
+    }
+    for (i = e; i < 3; i++) {
+        if (c[1].r[i].m.b.on) {
+            f = c[1].r[i].f;
+            off = half * (i * 4 - 6);
+            for (j = 0; j < 4; j++) {
+                int fl = f[j];
+                if (fl & 1) {
+                    for (k = 0; k < 2; k++) {
+                        ge_chroma_v(d, v + off, c[1].v.tc[i][j], alpha, beta, half);
+                        off++;
+                    }
+                } else if (fl & 2) {
+                    for (k = 0; k < 2; k++) {
+                        ge_chroma_intra_v(d, v + off, alpha, beta, half);
+                        off++;
+                    }
+                } else {
+                    off += 2;
+                }
+            }
+        }
+        alpha = c[1].v.a;
+        beta = c[1].v.b;
     }
 }

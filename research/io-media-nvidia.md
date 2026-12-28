@@ -60,7 +60,7 @@ a time where a draft has more than six; `out/wip/unpark-iom-b38/expsweep.py`) mo
 
 h6 rescored the high-range drafts over the original's whole span (function start to the last `.bodies` range
 before the next function): eleven objects are shorter than the original's code, so objmatch never scored its tail
-(`nv_h264_dblk_filter_mbaff.cc` by 208 bytes, `nvma_surface_blit.cc` 76, `nv_h264_dblk_frame.cc` 60,
+(`nvma_surface_blit.cc` by 76 bytes, `nv_h264_dblk_frame.cc` 60,
 `nvma_dma_upload.cc` 46 and 257 to 280, `nv_spu_colcon.cc` 44, `nv_h264p_residual_block.cc`
 28, `nv_cmdq_open.cc` 16, `nv_h264_implicit_wp.cc` 12, `nv_sprm_proxy_gprm_set.cc` 10, `nv_render_mgr_output.cc`
 10). It then ran b33's sweep plus struct-field and local type swaps (int/long/unsigned/`char *`, char and short
@@ -112,7 +112,7 @@ drafts): `nv_mpa_src_process.cc` 126, `nvma_rgb_surf_io.cc` 117,
 An exhaustive store sweep after it (`stfull.py`: every order within same-base groups times every per-store cast
 type, for runs of three to five stores, up to 3000 variants a run) moved seventeen drafts (plain locals took
 `volatile` casts too): `nv_h264_dblk_frame.cc` 667, `nv_ps_stream_parse_buffered.cc` 486,
-`nv_h264_dblk_filter_mbaff.cc` 2283, `nv_ts_parser_input.cc` 555, `nv_ipc_layer_acquire.cc` 414,
+`nv_ts_parser_input.cc` 555, `nv_ipc_layer_acquire.cc` 414,
 `nv_cdda_configure.cc` 241, `nvma_surface_blit.cc` 328, and 1-9 fewer in nine others.
 h9 matched `nv_ts_put_audio.cc` (an r11 pin held over the assert call, C-BYTE-MATCH.md) and built a regrename
 replay over any draft (`out/wip/unpark-iom-h9/rno.py SRC FN`): it reads the `.26.flow2` RTL and the `.28.rnreg`
@@ -2131,25 +2131,6 @@ they wait for a separate agent with a fresh approach.
   as its own inline helper that computes the shifted index inside the array index, `map[y][(xl = x - 1) & 3]`, and
   reuses `xl` for `xl * 4 != bx[p]` (a parameter computes it before the `mbs[b]` multiply), and the zeros as chains
   after `rb0 = rb1 = ra0 = ra1 = -1;`.
-- Parked `park/nv_h264_dblk_filter_mbaff.cc` (0x81ed680, the MBAFF twin of `nv_h264_dblk_filter_mb.cc`): six
-  sections like 0x81ecee0, each with a mixed-edge part first (left edge: `e[(k & mask) == 0]` per row with
-  alpha/beta from two 4-entry `int` arrays at sp0/sp16, swapped for chroma; top edge: `n` over both fields with
-  doubled stride). The edge structs are 48 bytes (luma, `e[5]` plus `a1`/`b1`) and 52 bytes (chroma, `f[3][4]` and
-  20-byte planes); the flag word is an `unsigned short` bitfield (mask bits 2-3, top 0x10, field 0x20, on bits 6-7).
-  Stock flags, 5276 bytes against 5216, frame 240 against 232; 2380 halfwords differ, but only because the code is
-  shifted: with registers and stack offsets masked 583 instructions differ, against 903 for the 5216-byte draft before.
-  Found from the listing: `int e = 1` at its declaration (the first section has no `else e = 1`, `mov #1,r3` in the
-  prologue); the `n` loops index with a local `edge = 1 - n`, which keeps the tc address out of strength reduction
-  over `j`; one function-level flag-row pointer `f`; the luma `i` loops count `k` down (`mov #4` and `dt`, where
-  `k < 4` gives `mov #3; add #1`); n, j, stride, half declared in that order (slots sp48-sp60).
-  Left is one allocation: k r8, off r9, mask r10, i r11, beta r12, alpha r13 and j in its slot are right, d is in r14
-  and has to be in its slot. Conflicts add up over the function, so some short-lived pseudo in r14 has to rank above
-  both d (priority 446) and j (411); in every variant tried exactly one of the two gets r14. The original's own r14
-  values (left edge callee, flag row) rank at 80-170, so either such a pseudo is missing or the loops are predicted
-  colder. The ranks are block frequencies, a factor of 9 per loop level, or the iteration count where GCC knows it
-  (`!=` tests, `dt` loops, a bound constant hoisted out of the loop). Tried without effect: the type of `fl`, `f[j] & 1`
-  directly, `&y[off]`, `stride + stride`, alpha/beta as `int`, pointer or inline forms of the tc access, `j != 4`,
-  other loop forms and scopes of k, off, alpha/beta.
 
 ## Net file and directory packets (0x8276560 on)
 
