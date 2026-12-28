@@ -9950,6 +9950,7 @@ split src/MMI3GApplication/navcore/dbm/dbmScoutUpdate.cc
 split src/MMI3GApplication/navcore/dbm/dbmTmcTable.cc
 split src/MMI3GApplication/navcore/dbm/dbmRelocation.cc
 split src/MMI3GApplication/navcore/dbm/dbmPowerDown.cc
+split src/MMI3GApplication/navcore/dbm/dbmBlockSearch.cc
 split src/MMI3GApplication/navcore/dbm/dbmBlockIterator.cc
 split src/MMI3GApplication/navcore/dbm/dbmCollection.cc
 split src/MMI3GApplication/navcore/dbm/dbmLoadFe.cc
@@ -10050,6 +10051,7 @@ split src/MMI3GApplication/mapviewer/CGGRImageListStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGGRImageQnxStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapBasicInfoDrawerStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapBasicInfoDrawer_turnTo.cc
+split src/MMI3GApplication/mapviewer/addTurnToText.cc
 split src/MMI3GApplication/mapviewer/CGMapSignLabel_drawLargeSign.cc
 split src/MMI3GApplication/mapviewer/CGMapJVImplStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGMapJVRendererStaticInit.cc
@@ -10485,6 +10487,7 @@ split src/MMI3GApplication/terrain/CSoarTerrain_loading.cc
 split src/MMI3GApplication/terrain/CSoarTerrainContainer.cc
 split src/MMI3GApplication/terrain/CSoarTerrainHeader_ctor.cc
 split src/MMI3GApplication/terrain/CSoarTerrain_initialize.cc
+split src/MMI3GApplication/terrain/CSoarTerrain_getContainer.cc
 split src/MMI3GApplication/orion/CBitBitDecompression.cc
 split src/MMI3GApplication/orion/CBitPlainDecompression.cc
 split src/MMI3GApplication/orion/CByteBitDecompression.cc
@@ -10639,6 +10642,7 @@ split src/MMI3GApplication/mapviewer/CGPRFont.cc
 split src/MMI3GApplication/mapviewer/CGPRFont_glyphs.cc
 split src/MMI3GApplication/mapviewer/CGPRFont_overlap.cc
 split src/MMI3GApplication/mapviewer/CGPRFont_rotate.cc
+split src/MMI3GApplication/mapviewer/CGPRFont_areCrossing.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngine_layout.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngine_outlines.cc
 split src/MMI3GApplication/mapviewer/CGPRFEngine_arrange.cc

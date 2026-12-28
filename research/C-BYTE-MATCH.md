@@ -16286,3 +16286,21 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`negc`, `movt`, `tst rA,rB` without `extu.b`**: `(a != 0) & (b == 0)` of two ints, or an inline helper that returns it as `int`; the operand order matters.
 - An assignment inside a call argument (`getEventData(event->m_24, event->m_size = sizeof(T))`) changes the order of the arguments. A block around a local frees its
   stack slot for later temporaries. The priorities of constants in saved registers show the statement order of an inline helper.
+- A small struct always accessed at its frame slot while ours keeps its address in a register: a local of a class with an empty destructor, used in
+  the function itself. A reference or pointer parameter of an inline helper makes an address pseudo.
+- A register that nothing seems to use inside a loop, but that stays blocked there: the variable set at the loop's exits is live around the loop.
+  The loop ends through a flag (`while (!isFound)`) and the result is tested as `if (isFound && next)`. The flag, its tests and the variable's initial value
+  disappear after register allocation, only the registers show them. An initial constant doubles the life (lower priority), a computed one does not. To test
+  such a guess put a volatile `asm("" : "+r"(next))` into a scratch copy.
+- The same test also explains a zero that is loaded again in the `else` branch although the tested variable is zero there.
+- Two variables initialised with the same constant that load it twice have another assignment between them (`lower = -1; upper = count; lowerBlock = -1;`).
+- In `x = (a - b) * (c - d)` the order of the loads follows the order of named differences, not that of the factors.
+- A constant that the firmware loads once before some calls and loads again for a store further down: two causes at once. The scheduler moves a load
+  over a call only if its variable already crosses a call, so the constant is a variable set before the calls (`int origin = 0;`). The second load
+  means that cse does not reach the store: its condition went through a `bool` (`bool isNew = false; if (a && b) isNew = true; if (isNew) ...`).
+- Two variables that get neighbouring registers (`r10`, `r11`) before others with more uses: a local struct of two words (`struct SOldest { UInt32
+  m_entry; int m_timestamp; } oldest;`). It is one 8-byte pseudo, and the size counts in the allocation priority.
+- Two results computed from the same inputs (`left` and `top` of a rotation) with only the registers of the inputs and results
+  swapped: the block-local allocator compares references with lifetimes, so move what lies between definition and use. Start the first
+  result before the second input is read (`left = x * c; y = ...; left -= y * s;`), or finish it with its conversion to `int` before
+  the second one starts. Two copies of the same formula in one function may need different orders.
