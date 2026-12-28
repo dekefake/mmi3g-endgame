@@ -3518,7 +3518,6 @@ Parked functions, each complete in logic; the differences are what is left after
   - `08ca16d4` `requestGetSingleContainer` (-16 +15): the firmware keeps `&accessor` in `r9` from the block's start. Ruled out:
     references, pointers, inline setters, destructor forms, `const` on parameters and locals.
 - Gdb (`CGdb*.cc`):
-  - `08cad594` `CGdbRefTableCache::addReference` (7 lines): `r8`/`r9` of `this` and the count swapped; `-dg` shows an exact `6/36 == 5/30` global priority tie broken by lower regno (`this`). Inline `++m_referenceCount` breaks the tie (`5/27 > 6/33`) and fixes `r8`/`r9` but clobbers `r1` so `add #122, r1` becomes a pool load of `0x80`. Ruled out: count types, decrement, reference, next-index local, inline increment, `const` on parameters and locals. `unsigned short count` with `(*rc)++; count--;` gives the right registers and one difference, an `extu.w` after the decrement; every form that decrements an `int` copy ties again.
   - `08cafa8c` `CGdbCluster::tileAt` (6 lines): `sts fpul` of the first quotient belongs in the second call's delay slot.
 
 ## Hydra client and controllers (0x8c8-0x8c9, `hydra/`)
@@ -3569,10 +3568,8 @@ Differences are the number of instructions of the best draft that differ.
   result variable folded in ours.
 - Further away, structure right: `08ccf6a4` 8, `08ccda44` 12, `08cd524c` 7, `08cd324c` 7, `08cc4e78` 16, `08ccc38c` 21, `08ccd97c` 23,
   `08cd14a0` 28, `08cb0964` loadDirectory 19,
-  `08cbbc40` Reset 15, `08cbeb68` 10, `08cbdf60` 25, `08cbc0a0` copyFrom 39,
+  `08cbbc40` Reset 15, `08cbeb68` 10, `08cbdf60` 25,
   `08cbc5c8` 110.
-
-  `08cbbc40` Reset 15, `08cbeb68` 10, `08cbdf60` 25, `08cbc0a0` copyFrom 39.
 - `08cdc57c` addCode 22: the first four value bytes stay in r8 next to the 64-bit code in r9/r10; ours reuses r8. `08cdc840` findJoined
   119: `text` is spilled in the firmware and stays in r14 in ours.
 - `08cd6ac8` nextText 59 (register names ignored): result in r2 where ours uses r0/r3, with the return branches that follow; gcse shares the addresses of

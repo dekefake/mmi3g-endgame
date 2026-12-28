@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN19CGdbRawRoutePointerC1ERKS_=0x08cbbe28 _ZN12CGdbRawRouteC1Ejt=0x08cbbe34 _ZN12CGdbRawRouteD1Ev=0x08cbbf54 _ZN12CGdbRawRouteD0Ev=0x08cbbff4 _ZTV12CGdbRawRoute=0x09823024 _ZN16CGdbRawRouteDataC1Eiii=0x08ca9240 _ZN16CGdbRawRouteDataD1Ev=0x08ca92a4 _ZN20CGdbConvRoutePointerC1Ev=0x08c901b4 _ZN17CGdbRouteTileListC1EP22CHeapObjectBasePointer=0x08cb70ec */
+/* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN19CGdbRawRoutePointerC1ERKS_=0x08cbbe28 _ZN12CGdbRawRouteC1Ejt=0x08cbbe34 _ZN12CGdbRawRouteD1Ev=0x08cbbf54 _ZN12CGdbRawRouteD0Ev=0x08cbbff4 _ZTV12CGdbRawRoute=0x09823024 _ZN16CGdbRawRouteDataC1Eiii=0x08ca9240 _ZN16CGdbRawRouteDataD1Ev=0x08ca92a4 _ZN20CGdbConvRoutePointerC1Ev=0x08c901b4 _ZN17CGdbRouteTileListC1EP22CHeapObjectBasePointer=0x08cb70ec */
 #include "CGdbRawRoute.h"
 #include "CGdb.h"
 #include "CGnTrace.h"
@@ -207,4 +207,33 @@ void CGdbRawRoute::findLastPosition(int x, int y, unsigned twid, int index, int 
         m_lastPosition.m_x = 0;
         m_lastPosition.m_y = 0;
     }
+}
+
+extern const CGnTraceContext traceCopyFrom __asm__("d_0982345c");
+extern const char s_amount[] __asm__("s_09823118");
+extern const char s_tooManyVectors[] __asm__("s_09823138");
+
+static inline void setVector(CGdbRawRouteData &data, int index, const TGdbRawRouteVector &vector)
+{
+    ((TGdbRawRouteVector *)(data.m_vectorOffset + (char *)&data))[index] = vector;
+    data.setLengthsInvalid();
+}
+
+void CGdbRawRoute::copyFrom(const CGdbRawRoute &value)
+{
+    CGnTraceScope trace(&traceCopyFrom);
+    int amount = value.m_data.getVectorAmount();
+    if (!(amount <= m_data.getCapacity())) {
+        GN_ASSERT(&traceCopyFrom, GnError, 105, s_amount, (s_tooManyVectors));
+        amount = m_data.getCapacity();
+    }
+    for (int index = 0; index < amount; index++) {
+        const TGdbRawRouteVector &vector = value.m_data.getVector(index);
+        setVector(m_data, index, vector);
+    }
+    m_data.setVectorAmount(amount);
+    m_hasLastPosition = value.m_hasLastPosition;
+    m_lastPositionIndex = value.m_lastPositionIndex;
+    m_lastPosition.m_x = value.m_lastPosition.m_x;
+    m_lastPosition.m_y = value.m_lastPosition.m_y;
 }
