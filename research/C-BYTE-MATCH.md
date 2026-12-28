@@ -16347,3 +16347,30 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   `isMain(way) || !classOf(way)`. Written as `kind == 1024 || kind == 3072 || !kind` on one local, the tests fold into one.
 - A zero in its own register that is compared before the loop counter is set (`mov #0,r2; cmp/ge r9,r2; mov #0,r5`), with the found block placed
   after the loop, is a result variable: `int other = 0;` before the loop, set with `break` inside, `if (other)` after it.
+- **A pointer that ends in an `add` in place**: `field = &p->last` as a new variable, with `p` dying there, gets a copy from regmove, and the two
+  become one quantity whose references add up (16 or more references count four times instead of three). Assigning the result back
+  to `p` leaves the references of the copy out and can turn the order of two call-saved registers around (`09247d74`).
+- **Reference in a cold branch**: when an allocation tie needs one more reference or a longer life, an empty asm with an `"r"` input in the
+  assert branch gives it without moving anything on the hot path (`08f90cb4`). In a tie decided by the live length alone a bare `__asm__("")` counts as one insn.
+- **`mov rX,rY; add #n` in the firmware, `add #n` on the register of the pointer in ours**: regmove merges the sum with a pointer that dies there. Give the pointer a
+  use further down (an `"r"` input of an empty asm late in the function): it stays alive and the sum gets a register of its own (`sendAttributes`, 14 to 0). For any near miss
+  a scan that puts `__asm__("")` or `"r"(variable)` ahead of each statement takes seconds and shows which reference or length is missing.
+- **An address the firmware computes afresh although a register still holds it**: the block began with a label when cse ran, and the join is gone only since jump threading. Write the test
+  as a value of its own: `int hasSpeed = read(...) == 0 && speed[0]; if (hasSpeed)`. The two jumps of `&&` fold into the same code, but cse forgets the address (`mostSendPosition`).
+- **A constant loaded a second time although a variable holds it**: `__asm__("" : "+r"(rc));` behind `int rc = 0;` hides the value from cse, so `segment = 0` gets a zero of its own.
+- **Two bytes loaded first and zero-extended only afterwards** (`mov.b @a,r3; mov.b @b,r1; extu.b r3,r3; extu.b r1,r1`): the loads are the sign extensions of `char` parameters of an inline
+  helper that casts them inside, `makeWord(char low, char high) { return (unsigned char)high << 8 | (unsigned char)low; }`. `unsigned char` parameters or references extend each byte
+  right behind its load. A member compared with the result needs a local of its own to be read ahead of the arguments (`CHBIpcDecoder::send`, 22 to 0 after 8,000 other mixes).
+- **A register argument loaded ahead of the stack arguments** although its value is read after the last call: GCC copies a register argument into a pseudo first when its rtx costs more than one
+  insn. `placed.m_target.m_x` through a local reference is `mem(p + 16)` and gets the copy; an accessor that returns `const int &` is `mem(reg)` and is read right at the call.
+- **A flag a draft carries is a guess like any other**: compare the cflags with those of the class's matched files first. `-fno-gcse` on the draft of `setTargets` had hidden the
+  structure; with the flags of its siblings, a counter per loop and `const T &target = targets[i];` ahead of the temporary it went from 52 to 0.
+- **Two halfword members compared, only the registers of the loads swapped**: read both into `short` locals first, then write the compare in either order (`other == element`). The locals fix the
+  order of the loads, and the operand order of the compare decides which of them gets `r1`; without them the two cannot be set apart.
+- **A call's result kept out of `r0` (`mov r0,r1; mov r1,r6`) ahead of a float argument**: the arguments are loaded in their order, and loading a float constant takes `r0` for `mova`. If the result
+  has to survive that, the float parameter comes before it: `setMaterial(material, float alpha, int isHighlighted)`. The registers `r4`-`r7` and `fr4`-`fr7` do not show how the two kinds are
+  mixed, so the position of a float among the parameters is a guess to vary, first of all before trying forms of the caller.
+- **Constants loaded ahead of parameter loads, but stored behind them** (`mova; fmov` early, `fmov fr1,@r14` late): the scheduler never moves a load through an argument register over a store whose
+  address it cannot tell apart, so the loads come first in the source and the constant is a local declared before them: `index = vertex.index(); float height = 0; accessors = ...; Point point(height, 0);`
+  (`CGInterleavedSoarTerrain::setHeight`). Get all registers right first, whatever the line score says (24 was nearer than 20), then order the statements.
+- **An empty destructor or a user-written copy constructor moves stack slots** even if it never runs: keep both when a cleaned-up draft suddenly uses other offsets.

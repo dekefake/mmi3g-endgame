@@ -77,3 +77,34 @@ unsigned CAtlasSceneryIterator::readColors(unsigned first, unsigned count, unsig
     READ_FIELD(atlasByteArrayReaders, data, fields[3], target + 3, sizeof *colors);
     return count;
 }
+
+static inline void readField(const AtlasArrayReader *readers, const SAtlasSceneryContainer *container,
+    const SAtlasField &field, const char *data, unsigned stride, unsigned count, char *target)
+{
+    readers[field.m_type](data, stride, field.m_width, reinterpret_cast<const char *>(container) + field.m_offset, count,
+        target, sizeof(SAtlasPackedVertex));
+}
+
+unsigned CAtlasSceneryIterator::readPackedVertices(unsigned first, unsigned count, SAtlasPackedVertex *vertices) const
+{
+    const unsigned amount = m_material.readInt(m_material.m_container->m_packedVertices.m_count);
+    if (first >= amount)
+        return 0;
+    if (first + count > amount)
+        count = amount - first;
+    const SAtlasSceneryContainer *container = m_material.m_container;
+    const SAtlasArray &array = container->m_packedVertices;
+    const SAtlasField *fields = container->m_normalCoordinates;
+    const char *data = m_material.getElement(array, first);
+    const SAtlasPackedFields *packed = &container->m_packed;
+    char *target = reinterpret_cast<char *>(vertices);
+    readField(atlasByteArrayReaders, container, packed->m_normal, data, array.m_stride, count, target);
+    const char *position = data + packed->m_vertexOffset;
+    readField(atlasFloatArrayReaders, container, fields[0], position, array.m_stride, count, target + 4);
+    readField(atlasFloatArrayReaders, container, fields[1], position, array.m_stride, count, target + 8);
+    readField(atlasFloatArrayReaders, container, fields[2], position, array.m_stride, count, target + 12);
+    readField(atlasShortArrayReaders, container, packed->m_u, data, array.m_stride, count, target + 16);
+    packed = reinterpret_cast<const SAtlasPackedFields *>(&packed->m_v);
+    readField(atlasShortArrayReaders, container, packed->m_normal, data, array.m_stride, count, target + 18);
+    return count;
+}

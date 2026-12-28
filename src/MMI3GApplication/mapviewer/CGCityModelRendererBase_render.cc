@@ -1,14 +1,19 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znaj=0x0807e760 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN11CScreenRectC1ERKS_=0x08121ba0 _ZN19CGSceneryRangeEntryC1ERKiRK14CGSceneryRange=0x0936361c _ZN19CGSceneryRangeEntryD1Ev=0x09363636 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZNK13CHBSortedListI19CGSceneryRangeEntry17CHBCompareEntriesIS0_14CHBCompareKeysIiEEE4findERKS0_=0x09366c0c _ZNK7CHBListI13CGSceneryMeshEixEi=0x09362d74 _ZNK7CHBListI14CGSceneryImageEixEi=0x093635e4 _ZNK7CHBListI15CGSceneryBufferEixEi=0x093633ec _ZNK7CHBListI17CGSceneryBuildingEixEi=0x093633b4 _ZNK7CHBListI19CGSceneryRangeEntryEixEi=0x093642dc _ZNK7CHBListI25CGCityTransparentBuildingEixEi=0x09364314 __fpscr_values=0x09a61230 */
+/* asmtree-syms: _Znaj=0x0807e760 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN11CScreenRectC1ERKS_=0x08121ba0 _ZN19CGSceneryRangeEntryC1ERKiRK14CGSceneryRange=0x0936361c _ZN19CGSceneryRangeEntryD1Ev=0x09363636 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZNK13CHBSortedListI19CGSceneryRangeEntry17CHBCompareEntriesIS0_14CHBCompareKeysIiEEE4findERKS0_=0x09366c0c _ZNK7CHBListI13CGSceneryMeshEixEi=0x09362d74 _ZNK7CHBListI14CGSceneryImageEixEi=0x093635e4 _ZNK7CHBListI15CGSceneryBufferEixEi=0x093633ec _ZNK7CHBListI17CGSceneryBuildingEixEi=0x093633b4 _ZNK7CHBListI19CGSceneryRangeEntryEixEi=0x093642dc _ZNK7CHBListI25CGCityTransparentBuildingEixEi=0x09364314 __fpscr_values=0x09a61230 memset=0x0804b7cc */
 #include "CHBTrace.h"
 #include "CGCityModelRendererBase.h"
 
 enum {
+    GL_TRIANGLE_STRIP = 5,
     GL_LESS = 0x0201,
     GL_LEQUAL = 0x0203,
+    GL_SRC_ALPHA = 0x0302,
+    GL_ONE_MINUS_SRC_ALPHA = 0x0303,
+    GL_FRONT_AND_BACK = 0x0408,
     GL_ALPHA_TEST = 0x0bc0,
     GL_BLEND = 0x0be2,
     GL_TEXTURE_2D = 0x0de1,
+    GL_SPECULAR = 0x1202,
     GL_MODELVIEW = 0x1700,
     GL_NORMAL_ARRAY = 0x8075,
     GL_TEXTURE_COORD_ARRAY = 0x8078
@@ -22,6 +27,7 @@ void glPushMatrix() __asm__("FUN_0804c0a8");
 void glPopMatrix() __asm__("FUN_0804b564");
 void glMatrixMode(int mode) __asm__("FUN_0804a0d4");
 void glTranslatef(float x, float y, float z) __asm__("FUN_0804cd58");
+void glScalef(float x, float y, float z) __asm__("FUN_0804c968");
 void glDrawArrays(unsigned mode, int first, int count) __asm__("FUN_08049e50");
 void glEnableClientState(int array) __asm__("FUN_080499d4");
 void glDisableClientState(int array) __asm__("FUN_0804c658");
@@ -30,14 +36,20 @@ void glDisable(int capability) __asm__("FUN_08049ff4");
 void glColorMask(int red, int green, int blue, int alpha) __asm__("FUN_0804a1b4");
 void glDepthMask(int isWritten) __asm__("FUN_0804a064");
 void glDepthFunc(int function) __asm__("FUN_0804bdd0");
+void glBlendFunc(int source, int destination) __asm__("FUN_0804d084");
+void glMaterialfv(int face, int name, const float *values) __asm__("FUN_0804c86c");
 }
 
+extern const CHBTraceInfo traceRender __asm__("d_09d8c3b0");
 extern const CHBTraceInfo traceRenderPlane __asm__("d_09d8c3a4");
 extern const CHBTraceInfo traceRenderTransparentBuildings __asm__("d_09d8c398");
 extern const char textRenderingPlane[] __asm__("s_09a17b30");
 extern const char textRenderingArray[] __asm__("s_09a17b5c");
 extern const char textElement[] __asm__("s_09a17b70");
 extern const char textTransparentBuildings[] __asm__("s_09a17b90");
+extern const char textRenderingTiles[] __asm__("s_09a17bbc");
+extern const char textRenderingTile[] __asm__("s_09a17bd0");
+extern const char textVertices[] __asm__("s_09a17bec");
 
 inline const CGCityMaterialColors &colors(const CGSceneryMesh &mesh)
 {
@@ -148,7 +160,7 @@ void CGCityModelRendererBase::renderTransparentBuildings()
                 }
                 setVertexPointer(transparent.m_tile, j);
                 setNormalPointer(transparent.m_tile, j);
-                setMaterial(colors(mesh), activateTexture(transparent.m_tile, j, 0), alpha);
+                setMaterial(colors(mesh), alpha, activateTexture(transparent.m_tile, j, 0));
                 const CGSceneryRangeMap &ranges = mesh.m_ranges;
                 int key = transparent.m_building;
                 int index = ranges.indexOf(key);
@@ -163,6 +175,95 @@ void CGCityModelRendererBase::renderTransparentBuildings()
         glDepthFunc(GL_LESS);
         glPopMatrix();
         unbindBuffer();
+    }
+}
+
+void CGCityModelRendererBase::render()
+{
+    CHBTrace trace(&traceRender);
+    CGCityModelLock lock(&m_semaphore);
+    glPushMatrix();
+    const CGCityOrigin &origin = m_origin;
+    glTranslatef(origin.m_x, origin.m_y, 0);
+    glScalef(m_scale.x(), m_scale.y(), m_scale.z());
+    resetState();
+    glEnableClientState(GL_NORMAL_ARRAY);
+    trace.info(textRenderingTiles, tileCount());
+    for (int i = 0; i < tileCount(); i++) {
+        const CGSceneryTile &tile = static_cast<const CGCityModelRendererBase *>(this)->tile(i);
+        trace.info(textRenderingTile, i, tileId(i).m_layer, tileId(i).m_tile);
+        if (!tile.hasSides())
+            continue;
+        int isOpaque = tile.hasSides() == 2;
+        bindBuffer(i);
+        glPushMatrix();
+        glTranslatef(tile.origin().x(), tile.origin().y(), tile.height());
+        float height = tile.height();
+        for (int j = 0; j < tile.meshes().count(); j++) {
+            const CGSceneryMesh &mesh = tile.meshes()[j];
+            if (mesh.m_material.m_pass == 0) {
+                int gap = mesh.m_material.m_mode == GL_TRIANGLE_STRIP;
+                int isMaterialSet = 0;
+                int last = 0;
+                int first = gap;
+                for (int k = 0; k < mesh.m_ranges.count(); k++) {
+                    const CGSceneryRangeEntry &entry = mesh.m_ranges.at(k);
+                    const CGSceneryBuilding &building = tile.buildings()[entry.m_key];
+                    if ((isOpaque || building.m_object.m_alpha >= 1.0f)
+                        && mesh.m_material.m_level == building.m_object.m_level) {
+                        float offset = building.m_object.m_0[2] + building.m_object.m_elevation - height;
+                        bool isMoved = absolute(offset) > 100.0f;
+                        bool isSeparate = last + gap != entry.m_value.m_first;
+                        if (isSeparate || isMoved) {
+                            if (last > first) {
+                                if (!isMaterialSet) {
+                                    setVertexPointer(i, j);
+                                    setNormalPointer(i, j);
+                                    setMaterial(colors(mesh), 1.0f, activateTexture(i, j, 1));
+                                    isMaterialSet = 1;
+                                }
+                                glDrawArrays(mesh.m_material.m_mode, first, last - first);
+                            }
+                            first = entry.m_value.m_first;
+                        }
+                        last = entry.m_value.m_first;
+                        last += entry.m_value.m_count;
+                        if (isMoved) {
+                            glTranslatef(0, 0, offset);
+                            height += offset;
+                        }
+                    }
+                }
+                if (last > first) {
+                    if (!isMaterialSet) {
+                        setVertexPointer(i, j);
+                        setNormalPointer(i, j);
+                        setMaterial(colors(mesh), 1.0f, activateTexture(i, j, 1));
+                    }
+                    glDrawArrays(mesh.m_material.m_mode, first, last - first);
+                }
+            }
+        }
+        glPopMatrix();
+        unbindBuffer();
+    }
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    renderTransparentBuildings();
+    const float specular[4] = { 0, 0, 0, 1.0f };
+    int vertices = 0;
+    glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, specular);
+    glDisableClientState(GL_NORMAL_ARRAY);
+    glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+    glDisable(GL_TEXTURE_2D);
+    glDisable(GL_ALPHA_TEST);
+    glPopMatrix();
+    if (trace.isEnabled(8)) {
+        for (int i = 0; i < tileCount(); i++) {
+            const CGSceneryTile &tile = static_cast<const CGCityModelRendererBase *>(this)->tile(i);
+            for (int j = 0; j < tile.meshes().count(); j++)
+                vertices += tile.meshes()[j].m_normals.count();
+        }
+        trace.info(textVertices, vertices);
     }
 }
 

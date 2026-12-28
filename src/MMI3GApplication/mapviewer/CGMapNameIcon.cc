@@ -195,6 +195,28 @@ void CGMapNameIcon::set(CGMapNameContext *view, const SGMapNameSource &source)
     m_state = source.m_state;
 }
 
+int CGMapNameIcon::isSame(const SGMapNameSource &source)
+{
+    int same = 0;
+    if (source.m_type == m_type) {
+        switch (source.m_type) {
+        case 4:
+            if (m_geoPosition.isSame(source.m_position))
+                same = 1;
+            else
+                same = id() == source.m_id;
+            break;
+        case 6:
+            same = isSameElement(source);
+            break;
+        default:
+            hbAssertFailed(661, mapNameFile);
+            break;
+        }
+    }
+    return same;
+}
+
 int CGMapNameIcon::isElement(unsigned long long tile, const unsigned short element)
 {
     return tile == m_tile && element == m_element;

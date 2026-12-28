@@ -67,7 +67,7 @@ static inline const CGCityMaterialColors &highlightMaterial()
     return material;
 }
 
-void CGCityModelRendererBase::setMaterial(const CGCityMaterialColors &material, int isHighlighted, float alpha)
+void CGCityModelRendererBase::setMaterial(const CGCityMaterialColors &material, float alpha, int isHighlighted)
 {
     const CGCityMaterialColors &highlight = highlightMaterial();
     setMaterial(isHighlighted ? highlight : material.isInvisible() ? m_defaultMaterial : material, alpha);

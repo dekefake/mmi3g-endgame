@@ -133,7 +133,7 @@ protected:
     void resetState() __asm__("FUN_09362cbc");
     int activateTexture(int index, int array, int isAlphaTested) __asm__("FUN_09362db0");
     void setMaterial(const CGCityMaterialColors &material, float alpha) __asm__("FUN_093628ac");
-    void setMaterial(const CGCityMaterialColors &material, int isHighlighted, float alpha) __asm__("FUN_09362b58");
+    void setMaterial(const CGCityMaterialColors &material, float alpha, int isHighlighted) __asm__("FUN_09362b58");
     const CGCityMaterialColors &landUseMaterial(unsigned type) const __asm__("FUN_0936660c");
     void setLandUseMaterial(const CGCityMaterialColors &material, unsigned type) __asm__("FUN_09366680");
 

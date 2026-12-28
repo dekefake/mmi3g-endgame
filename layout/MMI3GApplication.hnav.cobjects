@@ -11071,6 +11071,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameCollection_poi.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection_dump.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection_setTiles.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection_writeStreet.cc
+split src/MMI3GApplication/mapviewer/CGMapNameCollection_setTargets.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_response.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_event.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_lookup.cc
@@ -11375,6 +11376,8 @@ split src/MMI3GApplication/nav/mmi_most_route_capabilities.c
 split src/MMI3GApplication/nav/mmi_most_new_trip.c
 split src/MMI3GApplication/nav/mmi_most_add_next_destination.cc
 split src/MMI3GApplication/nav/mostClearStations.c
+split src/MMI3GApplication/nav/mostAddTrip.c
+split src/MMI3GApplication/nav/mostSendPosition.c
 split src/MMI3GApplication/lwt/CLwtSpellSearch_add.cc
 split src/MMI3GApplication/nav/mmi_most_setposition.c
 09398b3c src/MMI3GApplication/nav/mostVersionText.c .rodata=09a21318
@@ -11588,6 +11591,7 @@ split src/MMI3GApplication/mapviewer/CGSceneryTile_heights.cc
 split src/MMI3GApplication/mapviewer/CGSceneryTile_move.cc
 split src/MMI3GApplication/nav/swapSensorTelegram.cc
 split src/MMI3GApplication/mapviewer/CGSceneryTile_scale.cc
+split src/MMI3GApplication/mapviewer/CGInterleavedSoarTerrain_setHeight.cc
 split src/MMI3GApplication/mapviewer/CGInterleavedSoarTerrain_fillArray.cc
 split src/MMI3GApplication/mapviewer/CGInterleavedSoarTerrain_getError.cc
 split src/MMI3GApplication/navcore/acbs/sortEntries.c
