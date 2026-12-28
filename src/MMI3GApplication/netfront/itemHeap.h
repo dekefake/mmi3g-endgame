@@ -10,6 +10,8 @@ struct itemType {
 };
 
 struct theme;
+struct stylePool;
+struct regionList;
 
 struct browser {
     int x0[7];
@@ -23,6 +25,11 @@ struct layoutPage {
     unsigned flags;
     int x8[141];
     int floatingCount;
+    int x240;
+    int width;
+    int height;
+    int scrollX;
+    int scrollY;
 };
 
 struct caret {
@@ -41,8 +48,14 @@ struct itemWalk {
 };
 
 struct window {
-    int x0[59];
+    int x0;
+    unsigned flags;
+    int x8[36];
+    struct regionList *regions;
+    int x9c[20];
     int hover;
+    int xf0;
+    struct view *focused;
 };
 
 struct view {
@@ -54,6 +67,26 @@ struct view {
     int frame;
 };
 
+struct editState {
+    unsigned flags;
+    int x4;
+    int x8;
+    int xc;
+    int x10[10];
+    int buffer;
+    int limit;
+    int line;
+    struct itemWalk walk;
+    int from;
+    int to;
+    int last;
+    int x58;
+};
+
+struct itemHeap;
+
+#define VIEW_FRAMES(view) ((struct itemHeap *)((char *)(view) + 0xba0))
+
 struct itemHeap {
     int **pages;
     int x4;
@@ -62,21 +95,27 @@ struct itemHeap {
     short headerSize;
     short firstFreePage;
     int x14;
-    int x18;
-    int x1c;
+    int root;
+    struct stylePool *defaults;
     unsigned flags;
     int x24;
     struct view *view;
-    int x2c[4];
+    int x2c[2];
+    int composed;
+    int composedMark;
     struct layoutPage *page;
     struct browser *browser;
     int x44;
     int x48;
     struct selection selection;
-    int x64[5];
+    int x64[4];
+    int edited;
     int fixedCount;
-    int x7c[23];
+    struct editState edit;
     int **stylePages;
+    int xdc[5];
+    int xf0[10];
+    int x118;
 };
 
 struct text {

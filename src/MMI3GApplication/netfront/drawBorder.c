@@ -36,10 +36,22 @@ struct drawnItem {
         int x0[5];
         unsigned flags;
     } *style;
-    int x34[13];
+    int x34[8];
+    int regions;
+    int x58[4];
     unsigned flags;
     int x6c[16];
     int outlined;
+};
+
+struct regionList {
+    int x0[2];
+    struct itemHeap heap;
+};
+
+struct region {
+    struct itemRect rect;
+    int kind;
 };
 
 struct theme {
@@ -52,6 +64,7 @@ struct theme {
 
 struct itemOrigin;
 
+void clipRect(struct view *view, int canvas, struct itemRect *rect) __asm__("FUN_08a3f9dc");
 void growRect(struct itemRect *rect, int x, int y) __asm__("FUN_08aef008");
 int isRectEmpty(struct itemRect *rect) __asm__("FUN_08aeebc0");
 void copyRect(struct itemRect *to, struct itemRect *from) __asm__("FUN_08aeeb60");
@@ -204,4 +217,27 @@ void drawBox(struct itemHeap *heap, struct drawnItem *drawn, struct itemRect *ou
             drawn->outlined = 1;
     }
     releaseLineStyle(heap, drawn->line);
+}
+
+int addRegion(struct itemHeap *heap, struct drawnItem *drawn, int kind, struct itemRect *rect) __asm__("FUN_08abe508");
+int addRegion(struct itemHeap *heap, struct drawnItem *drawn, int kind, struct itemRect *rect)
+{
+    struct itemHeap *regions = &heap->view->window->regions->heap;
+    struct region *region;
+    int item;
+
+    if (!drawn->regions) {
+        drawn->regions = allocItem(regions, 1);
+        if (!drawn->regions)
+            return 0;
+    }
+    item = allocItem(regions, 20);
+    if (!item)
+        return 0;
+    clipRect(heap->view, drawn->canvas, rect);
+    region = ITEM(regions, item);
+    copyRect(&region->rect, rect);
+    region->kind = kind;
+    replaceItem(regions, drawn->regions, 0, item);
+    return 1;
 }

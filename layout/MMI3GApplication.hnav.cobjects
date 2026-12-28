@@ -12069,3 +12069,11 @@ split src/MMI3GApplication/netfront/forgetItem.c
 split src/MMI3GApplication/netfront/selection.c
 split src/MMI3GApplication/netfront/drawBorder.c
 split src/MMI3GApplication/netfront/placeItem.c
+split src/MMI3GApplication/netfront/composition.c
+split src/MMI3GApplication/netfront/contentText.c
+split src/MMI3GApplication/netfront/declaration.c
+split src/MMI3GApplication/netfront/event.c
+split src/MMI3GApplication/netfront/itemLink.c
+split src/MMI3GApplication/netfront/itemText.c
+split src/MMI3GApplication/netfront/pageView.c
+split src/MMI3GApplication/netfront/styleHeap.c
