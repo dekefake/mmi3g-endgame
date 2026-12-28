@@ -2852,7 +2852,7 @@ Differences are the number of instructions of the best draft that differ.
 
 ## Map graphics (0x8cf6300-0x8cfff00, `mapviewer/`)
 
-  - `08cfbbac` (`CGPRFEngine::arrange` with the ink box, ellipsis when wider than the area): 9 of 413, draft `out/drafts/08cfbbac.cc`. All registers
+  - `08cfbbac` (`CGPRFEngine::arrange` with the ink box, ellipsis when wider than the area): 9 of 413, draft `out/drafts/last-mmi/08cfbbac.cc`. All registers
     and everything outside the block ahead of the search loop match. There the firmware stores the address of the ellipsis' `m_position`, loads `glyphs`
     and then computes the ellipsis' width; ours computes the width before it loads `glyphs`, because the start value of the reduced `&glyphs[i]` goes
     right ahead of the loop. The glyph of the index has to be written `i * sizeof(CGPRFGlyph) + (int)glyphs`, else the width takes `r13` from the index.
@@ -3040,12 +3040,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 Differences are the number of instructions of the best draft that differ. The flags of the C files are in their `cflags` lines.
 
-- `08e8a2e0` watchDebugLevel 35 with `-fno-gcse` and the wait in an inline function that returns the "still open" flag in a `for` over all
-  opened files: all that is left is that the firmware keeps the addresses of three functions and of `g_isEnabled` in registers, which gcse does.
-  With gcse 49: the flag has to be a `char` to be tested again, and the address of the file set is shared with the text buffer's.
-
-- Registers swapped: `08e823ac` initializeNobss (r9/r10; the settings value is read from
-  0x987496c with `mov #188,r0; mov.l @(r0,r1)` in both branches) 62.
 - `08e85b40` readBits 53: the firmware jumps into the middle of its loop and does not hoist the mask table.
 
 - Untried: `08e862b4` (formatter, 3292 bytes), `08e8720c` (scanner, 1968 bytes).
