@@ -783,8 +783,13 @@ they wait for a separate agent with a fresh approach.
   `nv_ps_stream_parse.cc` (Parse loop, 0x81263e0): a `while (NV_SUCCEEDED(r = Sync()) && (code = p->code) != 0x1ba
   && code != 0x1b9)` loop, which `expand_end_loop` rotates so the switch and its arms come ahead of the Sync block
   in regrename's walk, and an `int` Skip (its `r0` call address can't be renamed).
-  **Hard-parked.** Rounds h2, h4, h8, hp12. `FUN_08126560` (ParseBuffered state machine, `park/nv_ps_stream_parse_buffered.cc`): 513 of 1264 halfwords (no asm, no volatile, exact size 1264; was 525/1280 with 5 empty asms and 2 volatile casts). Case order 2 (falling into 1), 1 (local-buffer copy and the start-code loop, `0xba` first),
-  3, 4, 5-7, 8-10 gives the original's block layout; `case 0xb9` store order `cnt = 0; x0ec = 1; len = 0;`, `case 8..10` `if (!x56)` store order `x128 = 0; x12c = NV_TIME_INVALID; x17c = 1000;` and local `r8` in `case 8..10`. Left: `19.combine` splits `dmulu.l` for `case 8..10`'s `Time()` (`reg 751`), making it live at BB 1 across 80 insns so it beats `r` (`reg 160`, 886 insns) in `global.c`, taking r12:r13 and pushing `r` to r14 against r12, and swapping the `case 0xb9` / `case 8..10` spill slots (@12/@16 vs @4/@8). Ruled out: C vtable `NvPsOwnerVt`, `Time()` `if (t < x174)` / `100LL` / `(t - x174) + x17c`, local `r` in cases 3/5-7, `int`/`unsigned` `id`/`size`, `long x0f0[3]`, `cnt` store orders, `cnt > 0 && cnt < 128`, dropping expects, single `-f` flags, other case orders, `tloc` temporary for `Time()`, `unsigned long long` product.
+  **Parked.** `FUN_08126560` (ParseBuffered state machine, `park/nv_ps_stream_parse_buffered.cc`): 147 of 1264 halfwords,
+  84 lines, 19 with registers masked, exact size. The start-code loop comes after the switch on `state` and every case
+  leaves with `break`; with the loop inside `case 1` the spill slots of `case 8..10` and `case 0xb9` swapped. Left: the
+  original has two registers holding 1 around the two `nv_trace_get()` of the failure block (`mov #1,r9` right after
+  `cmp/pz r12`), so the address of `nv_trace_nop` finds no register there; ours has one. `bool f = true; if (!NV_FAILED(r))
+  f = false; if (f == true)` gives that instruction (87 to 93 halfwords), but `17.cse2` then merges the two. Ruled out:
+  about 2,700 forms of that test, the resync block as a loop, `else if`, `r = Sync()`, all case orders of both switches.
 - CNvH264dec (`nv_h264dec_*.cc`, vtable d_082b29cc; bases at 0, thread +4, interface +68): owner 72, decoder 76,
   event 80, free queue 88, message queue 92, params[11] 0x8c, flushing 184. `__builtin_memset` on params gives the
   alternating zero stores; queue instances want `q->buf[q->wr] = *v; q->wr++;`. `nv_h264dec_set_param.cc`

@@ -15759,3 +15759,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   that is always false and folds after allocation, `for (i = 0; i < o->count; i++) {...} if (i < o->count) return r;`. Find the place first
   with one `__asm__ volatile ("" : : "r" (&o->count))` per position. If the picks of the renamer are then still off by a few ticks, let the
   failures inside the loops `goto` one shared exit instead of returning there (`FUN_0811be40`, 52 to 0).
+- Spill slots are handed out in pseudo order, so in source order. Two swapped slot groups in a state machine meant that the
+  loop behind `goto parse` stood after the `switch` and its cases left with `break` (`nv_ps_stream_parse_buffered.cc`, 436 to
+  126 lines); the block layout is the same either way.
+- When the callee-saved registers rename differently in every arm of a `switch`, try all orders of the arms: block
+  reordering can print them reversed (`nv_ps_stream_parse_direct.cc`: source `ba, b3, bd, bb`, layout `ba, bb, bd, b3`).
+- `if (c) { op } else { if (imm) return ERR; op }` with the operation written twice gives the hoisted operation in both arms
+  (`nv_sprm_proxy_link.cc`).
+- A load that passes a store of the same width had another alias set: `long` for one of the two fields
+  (`nv_ps_stream_parse_direct.cc`).
