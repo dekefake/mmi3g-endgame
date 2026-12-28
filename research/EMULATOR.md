@@ -47,7 +47,7 @@ QEMU. A run with the Bluetooth phone, call audio, keys and a phone on USB:
   are guest seconds; a key pressed while a popup still fades in is lost.
 - `PANEL=1 emu/run.sh hnav` opens the screen in a window and the control panel (`emu/panel.py`) in another, with
   the key lights the HMI sets. It replaces `-chardev ...,id=ioc`: the panel is QEMU's client and listens on
-  `/tmp/ioc.sock` itself, so `ioc-key.py` and `ioc-vehicle.py` work next to it. Click or hold a key; scroll over a
+  `/tmp/ioc.sock` itself, so `ioc-key.py`, `ioc-vehicle.py` and `dtc.py` work next to it. Click or hold a key; scroll over a
   knob or drag the control knob's ring to turn it; click its cap to push it and drag the cap for the joystick;
   `emu-panel --help` lists the keyboard. The layout follows `mmi3g-fpga.car`, `PANEL=b8|c6|b8-facelift` forces one,
   and a right click changes it. Only `c6` has the DISPLAY key: a B8 switches its screen off in Setup > Display.
@@ -1019,6 +1019,24 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
     ignition=0`; ignition sets OnOff byte 2; `opsrear=` and `opsfront=` set the parking distances). ndr shows them in `/dev/ndr/debug/name/sensor/...`
     (`WheelCounter/AllWheels`, `ReverseGear`). `rpm=`, `light=` and `fuel=` (and `speed=`, `reverse=`) also set
     the gateway's 0xDA driving data.
+  - Fault memory (`mmi3g_ioc_dtc.c`, after V850app 1590). The IOC keeps the DTCs; the SH4 only reports test results. 279
+    tests: 0-80 are the codes a tester sees, 81-278 belong to one of them (170-246 to 01043). MMI3GApplication
+    subscribes to 0xD0B and 0xD0C and sends 0xD0C Set `[test u16][passed][n][n bytes]`, answered with Status `[2][the
+    first 4 bytes]`. `ff ff 02 00` clears everything. After a clear the IOC sends 0xD0C Status `01 ff ff 00 00`, on
+    which the application tests again. 0xD0B Status is `[event][test u16][code u16][symptom][status][freeze frame]`,
+    event 2 on a change, 1 the answer to a Get `[code u16][symptom]`; status 0x40 failing, 0x20 stored, 0x10 not
+    tested since the clear. A failed test is stored after the code's delay (0 for both below). Passing again, a code
+    of kind 0x80 is erased, the others stay as sporadic.
+    - 03276 (software version management): test 4, `CASWDLSvmManager`, about 85 s into a boot; erased when it passes.
+    - 01043 (incorrect software version): `updateConsistencyErrors`, about 2 minutes into a boot, bit n of its errors
+      is test 234 + n: 235 an image version, 242 the checksum of `/HBpersistence/SWDL/MainUnit-version2.txt`. Stays
+      sporadic. The freeze frame's five bit words are tests 170-246; a car's VCDS log with bit 65 matches test 235.
+      To set it, give the file CRLF-less lines `[expected_images_versions]`, `41 ifs-root-version = 1076`, `[CRC]` and
+      the CRC-32 (`%x`) of these lines, each with CRLF.
+    - `emu/dtc.py -s /tmp/ioc.sock read` is the tester (`clear`, `clear:3276`, `frame:1043`; `fail:4` and `pass:4`
+      report a test in the application's place). It sends KWP2000 requests on chardev channel 0xF7: 18 02 FF 00,
+      14 FF 00 and 12 00 04 with the code; the gateway and CAN in between are not modelled. The memory outlives a guest reset but not
+      QEMU. Not modelled: the ignition and undervoltage conditions, the aging counter, date and mileage.
   - Android Auto's car inputs with the card (`aad` from `/mnt/efs-system/bin`): `aad` gets `EAGAIN` on
     `/dev/flexgps` (ndr holds it), reads ch 5 and gets tags 1, 2, 3, 15 and 16 as on the car (`ch5: tag 3 02 02 02
     02` while `reverse=1`; no tag 12, as on the car), and the HMI's car lines `LIGHT`, `FUEL`, `DRIVE`, `RPM` follow
@@ -1673,7 +1691,7 @@ by hand, and the console's `grep` reads the log faster than `cat`. The Java HMI 
   per second than its clock advances, which only happens without icount. The car's slog has the same
   slow drift ("Deintegrator ... 1 times - 5 telegramm" at 2:18, a reset at 5:01) that the boots without icount show at
   1:51-2:21.
-- FBlock 0xFB 0xD0B/0xD0C notifications and the 0xD04/0xD0E key reads (but `03 2d`) are answered empty. The ring's values (amp
+- FBlock 0xFB 0xD04/0xD0E key reads (but `03 2d`) are answered empty. The ring's values (amp
   settings, car data) are guesses until a car MOST log exists.
 - CD changer: the user's car has none. MMI3GApplication runs an external AudioDiskPlayer client
   (`CPExtAudioDiskPlayerDevCtrl`, `/dev/hbextmediaplayer/player`) and mme.conf enables `ExternalChanger`, but no

@@ -3,7 +3,7 @@
 
 QEMU: -chardev socket,id=ioc,path=QEMU.sock,server=on,wait=off
 Usage: emu/run.sh with PANEL=1, or nix run .#emu-panel -- [-q QEMU.sock] [-l /tmp/ioc.sock]
-  The panel is QEMU's one client; ioc-key.py and ioc-vehicle.py connect to
+  The panel is QEMU's one client; ioc-key.py, ioc-vehicle.py and dtc.py connect to
   the socket it listens on (-l) instead.
   Mouse: click or hold a key; scroll over a knob or drag the control knob's
   ring to turn it; click the knob's cap to push it, drag the cap for the
@@ -569,7 +569,7 @@ class PanelWindow(Gtk.Window):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-q", "--qemu", default="/tmp/ioc-qemu.sock", help="QEMU's ioc chardev socket")
-    ap.add_argument("-l", "--listen", default="/tmp/ioc.sock", help="socket for ioc-key.py and ioc-vehicle.py")
+    ap.add_argument("-l", "--listen", default="/tmp/ioc.sock", help="socket for ioc-key.py, ioc-vehicle.py and dtc.py")
     ap.add_argument("--layout", choices=LAYOUTS)
     ap.add_argument("--car", default="b8", help="car model (mmi3g-fpga.car) that picks the layout")
     ap.add_argument("--rhd", action="store_true", help="swap the key columns (right-hand drive)")
