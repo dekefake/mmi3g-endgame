@@ -16445,3 +16445,11 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   register: arms that match crosswise are in the other order in the source (io-media-nvidia `nvma_open.cc`: `int
   close(...)` alone went 17 to 58, and the plain `if (!init(d)) { close; free; return 0; }` before the rest to 0). A
   type that makes the count worse can still be right.
+- **The wrong parameter is spilled**: work out from the firmware's registers which pseudo was allocated last and compare
+  with `regs to allocate` in the `.greg` dump. A narrow parameter kept in a second register because a call and a store
+  both want it narrow (`extu.b r13,r10`) means the store gets the wide one: pass it to the storing inline helper as
+  `unsigned int`. Then the priorities `log2(refs) * freq / life` decide: `__builtin_expect` on a cold block and the place
+  of the last use move single pseudos (io-media-nvidia `nvma_layer_create.cc`, 57 to 27).
+- **A field's address taken ahead of the store of the field before it (`mov r15,r8; add #2,r8; mov.w r13,@r15;
+  mov.w r14,@r8`)**: the first store is evaluated inside the second assignment, `cfg.h = (cfg.w = w, h);`. A helper with
+  two pointers gives the same registers but loses that the fields are disjoint, and the `add` lands behind the store.

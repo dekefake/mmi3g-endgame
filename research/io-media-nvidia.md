@@ -1072,10 +1072,6 @@ they wait for a separate agent with a fresh approach.
 - q3.3 C++, mostly with `-fno-strict-aliasing`. The atomic increment in `FUN_0814bb00` is SH-4A `movli.l`/`movco.l`,
   written as inline asm with `.short 0x0163`/`.short 0x0173` because build.sh assembles for plain SH-4. Ops pointers
   whose result is ignored return `void`; `b | (a << 16)` operand order matters.
-- Parked in `park/`:
-  **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9, m10, m11. `FUN_0814c980` (`nvma_layer_create.cc`, 57, normalized 29, now without
-  asm: only registers and store order from the `cfg` fill to `layer_open`. A search over all three store groups with union fields and
-  callee types stops there, with strict aliasing too).
 
 ## NVMA vmix, decoder RPC and RM memory (0x814db60 on)
 
