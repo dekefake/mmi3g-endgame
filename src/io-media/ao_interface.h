@@ -56,9 +56,9 @@ struct ao_range_uchar {
 };
 
 struct ao_range_longlong {
-    long long min;
-    long long max;
-    long long step;
+    long long min __attribute__((aligned(8)));
+    long long max __attribute__((aligned(8)));
+    long long step __attribute__((aligned(8)));
 };
 
 struct ao_deconstructor {

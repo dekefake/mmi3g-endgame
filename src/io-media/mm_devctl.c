@@ -1,9 +1,155 @@
-/* asmtree-cflags: -gcc=2.95 -O1 */
-/* asmtree-syms: memset=0x08045954 iofunc_devctl_default=0x08045084 */
+/* asmtree-cflags: -gcc=2.95 -qnx -O1 */
+/* asmtree-syms: memchr=0x0804566c malloc=0x08045300 free=0x08045e64 memset=0x08045954 MsgReplyv=0x080459b4 iofunc_devctl_default=0x08045084 */
+#include <stddef.h>
+
+struct dev_obj {
+    char pad[0xa0];
+    void *h;
+    void *xa4;
+    void *h2;
+};
+
+struct dev_hdr {
+    unsigned a;
+    unsigned b;
+    char data[0];
+};
+
+struct dev_q {
+    long long a;
+    long long b;
+};
+
+struct md_hdr {
+    unsigned short a;
+    unsigned char b;
+    unsigned char c;
+    unsigned short d;
+    unsigned short e;
+};
+
+struct md_ab {
+    unsigned a;
+    unsigned b;
+};
+
+struct md_info {
+    struct md_ab ab;
+    unsigned limit;
+    unsigned short flags;
+    unsigned short mask;
+    unsigned short len[3];
+    char pad[26];
+    char name[1];
+};
+
+struct dev_v {
+    long long a;
+    long long b;
+    long long c;
+};
+
+struct dev_sel {
+    unsigned short id;
+    unsigned short id2;
+    int pad;
+    struct dev_v v;
+};
+
+struct dev_ev {
+    long long v;
+    unsigned short id;
+    unsigned short id2;
+};
+
+struct dev_info {
+    long long f0;
+    long long f1;
+    long long f2;
+    long long f3;
+    long long f4;
+    long long f5;
+    long long f6;
+};
+
+struct dev_s {
+    long long a;
+    int b;
+};
+
+struct dev_msg {
+    int x0;
+    int ret_val;
+    int nbytes;
+    int xc;
+    union {
+        struct dev_hdr h;
+        struct dev_q q;
+        struct md_hdr m;
+        struct md_info g;
+        struct dev_sel sel;
+        struct dev_ev ev;
+        struct dev_info info;
+        struct dev_s s;
+        char str[1];
+    } u;
+};
+
 struct mm_err {
     int code;
     int arg;
-    long long value;
+    long long value __attribute__((aligned(8)));
+};
+
+struct dev_ops {
+    int (*fn[32])();
+};
+
+struct dev_ctp {
+    int rcvid;
+};
+
+struct md_iov {
+    const void *base;
+    unsigned len;
+};
+
+struct md_h {
+    struct md_ab ab;
+    const unsigned char **str;
+    void *p12;
+    void *p16;
+    void *p20;
+};
+
+struct md_get {
+    struct md_h h;
+    const unsigned *wstr[16];
+    struct md_iov iov[49];
+};
+
+struct md_part {
+    unsigned char idx;
+    unsigned char max;
+    unsigned short bit;
+};
+
+struct md_str {
+    int n;
+    int len;
+    unsigned *s;
+};
+
+struct md_set {
+    const unsigned char *str[16];
+    struct md_hdr h;
+    char pad[16];
+};
+
+struct dispatch_ctp {
+    char pad[0x54];
+    void *iov_base;
+    unsigned iov_len;
 };
 
 struct dcmd_ent {
@@ -67,7 +213,7 @@ struct mm_ocb {
     struct mm_err err;
 };
 
-struct dev_msg {
+struct devctl_msg {
     short type;
     short combine_len;
     unsigned dcmd;
@@ -76,27 +222,62 @@ struct dev_msg {
     char data[1];
 };
 
-struct dev_ctp {
-    char pad[0x54];
-    void *iov_base;
-    unsigned iov_len;
-};
+void *malloc(unsigned n);
+void *memset(void *d, int c, unsigned n);
+int MsgReplyv(int rcvid, int status, const struct md_iov *iov, int parts);
+void io_log(const char *module, int level, const char *fmt, ...) __asm__("FUN_0807c420");
+int utf8_encode(const unsigned **src, unsigned char *dst) __asm__("FUN_08079560");
+int dcmd_gettrkinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079780");
+void free(void *p);
+int utf8_decode(const unsigned char *s, unsigned n, unsigned *out) __asm__("FUN_080796c0");
+
+struct dev_ctp;
+
+void *memchr(const void *s, int c, unsigned n);
+int dcmd_setmetadata(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079e60");
+int dcmd_attachoutput(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079c80");
+int dcmd_getextents(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079cc0");
+int dcmd_getbufferingstatus(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079d00");
+int dcmd_capabilities(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079d20");
+int dcmd_detachoutput(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079d60");
+int dcmd_setvolume(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079d80");
+int dcmd_getvolume(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079dc0");
+int dcmd_setoutputfile(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_08079e00");
+int dcmd_jumpframes(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a080");
+int dcmd_seektitle(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a0a0");
+int dcmd_seekchapter(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a0e0");
+int dcmd_getchaptertime(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a120");
+int dcmd_getdeviceinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a160");
+int dcmd_gettitleinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a180");
+int dcmd_getchapterinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a1c0");
+int dcmd_setdevice(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a220");
+int dcmd_setinputdevice(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a240");
+int dcmd_getangleinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a260");
+int dcmd_getaudioinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a280");
+int dcmd_getsubtitleinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a2e0");
+int dcmd_getdvdstatus(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a320");
+int dcmd_savestate(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a360");
+int dcmd_restorestate(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a3c0");
+int dcmd_getvideostatus(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a3e0");
+int dcmd_getvideoinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a420");
+int dcmd_setvideoproperties(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a440");
+int dcmd_setangle(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a460");
+int dcmd_setaudio(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a4a0");
+int dcmd_setsubtitle(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a4e0");
+int dcmd_ctrlmsg(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops) __asm__("FUN_0807a520");
 
 struct mm_ocb;
 
-void *memset(void *d, int c, unsigned n);
-int iofunc_devctl_default(struct dev_ctp *ctp, struct dev_msg *msg, struct mm_ocb *ocb);
-void io_log(const char *module, int level, const char *fmt, ...) __asm__("FUN_0807c420");
+int iofunc_devctl_default(struct dispatch_ctp *ctp, struct devctl_msg *msg, struct mm_ocb *ocb);
 void obj_lock(void *m) __asm__("FUN_0807ba00");
 void obj_unlock(void *m) __asm__("FUN_0807ba40");
-struct dcmd_ent *dcmd_lookup(const char *mod, struct dev_msg *msg, struct mm_ocb *ocb) __asm__("FUN_0807a580");
-unsigned dcmd_reply_init(struct dev_msg *msg, struct dcmd_ent *e) __asm__("FUN_0807a700");
-int dcmd_result(struct dev_ctp *ctp, struct dev_msg *msg, int r, const char *mod, struct dcmd_ent *e, struct mm_ocb *ocb) __asm__("FUN_0807a760");
+struct dcmd_ent *dcmd_lookup(const char *mod, struct devctl_msg *msg, struct mm_ocb *ocb) __asm__("FUN_0807a580");
+unsigned dcmd_reply_init(struct devctl_msg *msg, struct dcmd_ent *e) __asm__("FUN_0807a700");
+int dcmd_result(struct dispatch_ctp *ctp, struct devctl_msg *msg, int r, const char *mod, struct dcmd_ent *e, struct mm_ocb *ocb) __asm__("FUN_0807a760");
 int dcmd_unsupported(struct mm_ocb *ocb) __asm__("FUN_0807a840");
-int graph_devctl(struct dev_ctp *ctp, struct dev_msg *msg, struct mm_ocb *ocb, struct mm_obj *o) __asm__("FUN_0807a880");
-int ctrl_devctl(struct dev_ctp *ctp, struct dev_msg *msg, struct mm_ocb *ocb, struct mm_obj *o) __asm__("FUN_0807aa00");
-int io_devctl(struct dev_ctp *ctp, struct dev_msg *msg, struct mm_ocb *ocb) __asm__("FUN_0807ab60");
-
+int graph_devctl(struct dispatch_ctp *ctp, struct devctl_msg *msg, struct mm_ocb *ocb, struct mm_obj *o) __asm__("FUN_0807a880");
+int ctrl_devctl(struct dispatch_ctp *ctp, struct devctl_msg *msg, struct mm_ocb *ocb, struct mm_obj *o) __asm__("FUN_0807aa00");
+int io_devctl(struct dispatch_ctp *ctp, struct devctl_msg *msg, struct mm_ocb *ocb) __asm__("FUN_0807ab60");
 int dcmd_graphoptions() __asm__("FUN_08079040");
 int dcmd_attachinput() __asm__("FUN_080790a0");
 int dcmd_detachinput() __asm__("FUN_08079100");
@@ -104,7 +285,6 @@ int dcmd_setresource() __asm__("FUN_08079260");
 int dcmd_setresource_ctrl() __asm__("FUN_080792c0");
 int dcmd_getresource() __asm__("FUN_08079320");
 int dcmd_getresource_ctrl() __asm__("FUN_080793c0");
-int dcmd_ctrlmsg() __asm__("FUN_0807a520");
 int dcmd_play() __asm__("FUN_08079120");
 int dcmd_stop() __asm__("FUN_08079140");
 int dcmd_gettime() __asm__("FUN_08079160");
@@ -118,37 +298,504 @@ int dcmd_settransition() __asm__("FUN_08079460");
 int dcmd_gettransition() __asm__("FUN_08079480");
 int dcmd_geterror() __asm__("FUN_080794a0");
 int dcmd_geterror_ctrl() __asm__("FUN_08079500");
-int dcmd_gettrkinfo() __asm__("FUN_08079780");
-int dcmd_getextents() __asm__("FUN_08079cc0");
-int dcmd_getbufferingstatus() __asm__("FUN_08079d00");
-int dcmd_capabilities() __asm__("FUN_08079d20");
-int dcmd_attachoutput() __asm__("FUN_08079c80");
-int dcmd_detachoutput() __asm__("FUN_08079d60");
-int dcmd_setvolume() __asm__("FUN_08079d80");
-int dcmd_getvolume() __asm__("FUN_08079dc0");
-int dcmd_setoutputfile() __asm__("FUN_08079e00");
-int dcmd_setmetadata() __asm__("FUN_08079e60");
-int dcmd_setdevice() __asm__("FUN_0807a220");
-int dcmd_getdeviceinfo() __asm__("FUN_0807a160");
-int dcmd_gettitleinfo() __asm__("FUN_0807a180");
-int dcmd_getchapterinfo() __asm__("FUN_0807a1c0");
-int dcmd_seektitle() __asm__("FUN_0807a0a0");
-int dcmd_seekchapter() __asm__("FUN_0807a0e0");
-int dcmd_getchaptertime() __asm__("FUN_0807a120");
-int dcmd_savestate() __asm__("FUN_0807a360");
-int dcmd_restorestate() __asm__("FUN_0807a3c0");
-int dcmd_getangleinfo() __asm__("FUN_0807a260");
-int dcmd_getaudioinfo() __asm__("FUN_0807a280");
-int dcmd_getsubtitleinfo() __asm__("FUN_0807a2e0");
-int dcmd_setangle() __asm__("FUN_0807a460");
-int dcmd_setaudio() __asm__("FUN_0807a4a0");
-int dcmd_setsubtitle() __asm__("FUN_0807a4e0");
-int dcmd_getdvdstatus() __asm__("FUN_0807a320");
-int dcmd_jumpframes() __asm__("FUN_0807a080");
-int dcmd_getvideostatus() __asm__("FUN_0807a3e0");
-int dcmd_setvideoproperties() __asm__("FUN_0807a440");
-int dcmd_getvideoinfo() __asm__("FUN_0807a420");
-int dcmd_setinputdevice() __asm__("FUN_0807a240");
+
+static const struct md_part md_parts[3] = {
+    { offsetof(struct md_h, str), 0x58, 0 },
+    { offsetof(struct md_h, p12), 0x40, 1 },
+    { offsetof(struct md_h, p16), 0x30, 2 },
+};
+
+int dcmd_gettrkinfo(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct md_get md;
+    unsigned lens[16];
+    const unsigned char *strs[16];
+    struct dev_ops *f = ops;
+    struct md_info *d = &msg->u.g;
+    char *name = msg->u.g.name;
+    int h;
+    unsigned char *buf;
+    unsigned k;
+    unsigned total;
+    const struct md_part *t;
+    unsigned char *out;
+    const unsigned char *s;
+    unsigned sum;
+    unsigned c;
+    register unsigned n __asm__("r12");
+    unsigned i;
+    void *v;
+    int r;
+
+    md.h = (struct md_h){ { 0, 0 }, 0, 0, 0, 0 };
+    memset(md.wstr, 0, sizeof md.wstr);
+    buf = 0;
+    h = f->fn[18](o->h, *name ? name : 0, &md, md.wstr);
+    if (h == 0)
+        return 5;
+    k = 1;
+    d->ab = md.h.ab;
+    md.iov[0].base = msg;
+    md.iov[0].len = 64;
+    for (t = md_parts; t != md_parts + 3; t++) {
+        unsigned b = t->bit;
+
+        if ((unsigned)d->flags >> b & 1) {
+            v = *(void **)((char *)&md + t->idx);
+            if (v == 0) {
+                d->flags &= ~(1 << b);
+                d->len[b] = 0;
+            } else {
+                struct md_iov *io;
+                unsigned m = t->max;
+
+                if (m >= d->len[b]) {
+                    io = (struct md_iov *)((char *)&md + k * sizeof *io + 88);
+                    io->base = v;
+                    io->len = m;
+                    k++;
+                    d->len[b] = m;
+                } else
+                    return 22;
+            }
+        }
+    }
+    if (!(d->flags & 1)) {
+        d->mask = 0;
+        goto reply;
+    }
+    memset(lens, 0, sizeof lens);
+    total = 0;
+    for (i = 0; i < 16; i++) {
+        n = 0;
+        if ((unsigned)d->mask >> i & 1) {
+            const unsigned char **p = md.h.str;
+            p += i;
+            s = *p;
+            strs[i] = s;
+            if (s) {
+                r = utf8_decode(s, 4, &c);
+                if (r > 0) {
+                    s += r;
+                    if (c == 0xfeff)
+                        strs[i] = s;
+                    while ((r = utf8_decode(s, 4, 0)) > 0)
+                        s += r;
+                }
+                if (r == 0)
+                    n = s - strs[i] + 1;
+                else
+                    io_log(0, 3, "graph returned invalid UTF-8 string #%d, ignoring", i);
+            } else {
+                const unsigned **w = md.wstr;
+                const unsigned *u = w[i];
+
+                if (u) {
+                    while ((r = utf8_encode(&u, 0)) > 0)
+                        n += r;
+                    if (r == 0) {
+                        n++;
+                        total += n;
+                    } else {
+                        n = 0;
+                        io_log(0, 3, "graph returned invalid Unicode string #%d, ignoring", i);
+                    }
+                }
+            }
+            if (n == 0)
+                d->mask &= ~(1 << i);
+        }
+        lens[i] = n;
+    }
+    if (total) {
+        buf = malloc(total);
+        if (buf == 0) {
+            if (f->fn[19])
+                f->fn[19](o->h, h, &md, md.wstr);
+            io_log(0, 2, "no memory to convert Unicode to UTF-8");
+            return 12;
+        }
+        out = buf;
+    }
+    for (i = 0; i < 16; i++) {
+        n = lens[i];
+        if (n) {
+            s = strs[i];
+            if (s == 0) {
+                const unsigned *u = md.wstr[i];
+
+                s = out;
+                while ((r = utf8_encode(&u, out)) != 0)
+                    out += r;
+                out++;
+            }
+            {
+                struct md_iov *io = (struct md_iov *)((char *)&md + k * sizeof *io + 88);
+                io->base = s;
+                io->len = n;
+            }
+            k++;
+        }
+    }
+reply:
+    sum = 0;
+    for (i = 1; i < k; i++)
+        sum += ((struct md_iov *)((char *)&md + i * sizeof(struct md_iov) + 88))->len;
+    if (sum > d->limit)
+        k = 1;
+    d->limit = sum;
+    MsgReplyv(ctp->rcvid, 0, md.iov, k);
+    free(buf);
+    if (f->fn[19])
+        f->fn[19](o->h, h, &md, md.wstr);
+    return 0x80000000;
+}
+
+int dcmd_attachoutput(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    void *d = &msg->u;
+
+    return ops->fn[0](o->h, d, &msg->ret_val);
+}
+
+int dcmd_getextents(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_q *q = &msg->u.q;
+
+    msg->u.q.a = 0;
+    q->b = 0;
+    return ops->fn[20](o->h, q, &q->b);
+}
+
+int dcmd_getbufferingstatus(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_hdr *p = &msg->u.h;
+
+    return ops->fn[21](o->h, p);
+}
+
+int dcmd_capabilities(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    int r = ops->fn[6](o->h, msg->u.h.a, msg->u.h.b);
+
+    if (r < 0)
+        return -1;
+    msg->ret_val = r;
+    return 0;
+}
+
+int dcmd_detachoutput(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    return ops->fn[1](o->h, msg->u.h.a);
+}
+
+int dcmd_setvolume(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    return ops->fn[2](o->h, msg->u.h.a, &msg->u.h.b);
+}
+
+int dcmd_getvolume(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_ops *f = ops;
+    unsigned *b = &msg->u.h.b;
+
+    msg->u.h.b = 0;
+    return f->fn[3](o->h, msg->u.h.a, b);
+}
+
+int dcmd_setoutputfile(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_ops *f = ops;
+    char *name = msg->u.str;
+    char *value;
+
+    if (len == 0 || name[len - 1] || (value = memchr(name, 0, len)) == name)
+        return 22;
+    value++;
+    return f->fn[0](o->h, name, value);
+}
+
+int dcmd_setmetadata(struct dev_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct md_set md;
+    struct md_str st[16];
+    struct dev_ops *f = ops;
+    struct md_hdr *h = &msg->u.m;
+    const unsigned char *s;
+    const unsigned char *start;
+    unsigned *buf;
+    const unsigned char **p;
+    unsigned *cur;
+    struct md_str *e;
+    unsigned cnt;
+    unsigned i;
+    int k;
+    int r = 22;
+
+    if (len <= 23)
+        goto out;
+    s = (const unsigned char *)(&msg->u.m + 1);
+    i = 16;
+    cnt = 0;
+    md.h.a = h->a;
+    md.h.b = msg->u.m.b;
+    md.h.c = msg->u.m.c;
+    md.h.d = msg->u.m.d;
+    md.h.e = msg->u.m.e;
+    len -= 8;
+    do {
+        if (*s != 0xff) {
+            while ((k = utf8_decode(s, len, 0)) > 0) {
+                len -= k;
+                s += k;
+                cnt++;
+            }
+            if (k < 0)
+                return 88;
+            cnt++;
+        }
+        s++;
+        len--;
+        if (len < --i)
+            return 22;
+    } while (i);
+    if (len)
+        goto out;
+    buf = 0;
+    if (cnt && (buf = malloc(cnt * 4)) == 0)
+        goto out;
+    p = md.str;
+    cur = buf;
+    s = (const unsigned char *)(h + 1);
+    for (i = 0; i < 16; i++) {
+        e = &st[i];
+        if (*s == 0xff) {
+            e->n = 0;
+            e->len = 0;
+            e->s = 0;
+            start = 0;
+            s++;
+        } else {
+            start = s;
+            e->s = cur;
+            while ((k = utf8_decode(s, -1, cur++)) > 0)
+                s += k;
+            s++;
+            if (*e->s == 0xfeff) {
+                e->s++;
+                start += 3;
+            }
+            e->len = s - start + 1;
+            e->n = cur - e->s;
+        }
+        *p++ = start;
+    }
+    r = f->fn[1](o->h, &md, st);
+    if (r)
+        r = 5;
+    free(buf);
+out:
+    return r;
+}
+
+int dcmd_jumpframes(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    return 89;
+}
+
+int dcmd_seektitle(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    return ops->fn[4](o->h, msg->u.ev.id, msg->u.ev.v);
+}
+
+int dcmd_seekchapter(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    return ops->fn[5](o->h, msg->u.ev.id, msg->u.ev.id2, msg->u.ev.v);
+}
+
+int dcmd_getchaptertime(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    void *d = &msg->u;
+
+    return ops->fn[6](o->h, d, msg->u.str + 32);
+}
+
+int dcmd_getdeviceinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    void *p = &msg->u;
+
+    return ops->fn[1](o->h, p);
+}
+
+int dcmd_gettitleinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_ops *f = ops;
+    struct dev_sel *p = &msg->u.sel;
+    struct dev_v *v = &p->v;
+
+    msg->u.sel.v.a = 0;
+    v->b = 0;
+    return f->fn[2](o->h, p->id, v);
+}
+
+int dcmd_getchapterinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_ops *f = ops;
+    struct dev_sel *p = &msg->u.sel;
+    struct dev_v *v = &p->v;
+
+    msg->u.sel.v.a = 0;
+    v->b = 0;
+    v->c = 0;
+    return f->fn[3](o->h, p->id, msg->u.sel.id2, v);
+}
+
+int dcmd_setdevice(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    void *p = &msg->u;
+
+    return ops->fn[0](o->h, p);
+}
+
+int dcmd_setinputdevice(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    void *p = &msg->u;
+
+    return ops->fn[0](o->h, p);
+}
+
+int dcmd_getangleinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    void *p = &msg->u;
+
+    return ops->fn[0](o->h, p);
+}
+
+int dcmd_getaudioinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_ops *f = ops;
+    struct dev_info *p = &msg->u.info;
+    unsigned id = msg->u.h.a;
+
+    msg->u.info.f0 = 0;
+    p->f1 = 0;
+    p->f2 = 0;
+    p->f3 = 0;
+    p->f4 = 0;
+    p->f5 = 0;
+    p->f6 = 0;
+    return f->fn[1](o->h, id, p);
+}
+
+int dcmd_getsubtitleinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_ops *f = ops;
+    void *p = &msg->u;
+    unsigned id = msg->u.h.a;
+
+    msg->u.h.a = 0;
+    return f->fn[2](o->h, id, p);
+}
+
+int dcmd_getdvdstatus(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_ops *f = ops;
+    void *p = &msg->u;
+
+    msg->u.h.a = 0;
+    return f->fn[7](o->h, p);
+}
+
+int dcmd_savestate(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    void *p = &msg->u;
+    int r;
+    unsigned n;
+
+    r = ops->fn[7](o->h, p, len);
+    if (r < 0)
+        return 5;
+    n = len;
+    msg->ret_val = r;
+    if (r < n)
+        n = r;
+    msg->nbytes = n;
+    ctp->iov_base = msg;
+    ctp->iov_len = n + 16;
+    return -1;
+}
+
+int dcmd_restorestate(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    void *p = &msg->u;
+
+    return ops->fn[8](o->h, p);
+}
+
+int dcmd_getvideostatus(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_ops *f = ops;
+    struct dev_s *p = &msg->u.s;
+
+    msg->u.s.a = 0;
+    p->b = 0;
+    return f->fn[1](o->h, p);
+}
+
+int dcmd_getvideoinfo(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    void *p = &msg->u;
+
+    return ops->fn[3](o->h, p);
+}
+
+int dcmd_setvideoproperties(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    void *p = &msg->u;
+
+    return ops->fn[2](o->h, p);
+}
+
+int dcmd_setangle(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_ops *f = ops;
+
+    return f->fn[3](o->h, msg->u.h.a, msg->u.h.b);
+}
+
+int dcmd_setaudio(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_ops *f = ops;
+
+    return f->fn[4](o->h, msg->u.h.a, msg->u.h.b);
+}
+
+int dcmd_setsubtitle(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_ops *f = ops;
+
+    return f->fn[5](o->h, msg->u.h.a, msg->u.h.b);
+}
+
+int dcmd_ctrlmsg(struct dispatch_ctp *ctp, struct dev_msg *msg, unsigned len, struct dev_obj *o, struct dev_ops *ops)
+{
+    struct dev_ops *f = ops;
+    struct dev_hdr *p = &msg->u.h;
+    int r;
+    unsigned n;
+
+    r = f->fn[5](o->h2, msg->u.h.data, msg->u.h.a, p, p->b);
+    if (r < 0)
+        return 5;
+    n = p->b;
+    msg->ret_val = r;
+    if (r < n)
+        n = r;
+    msg->nbytes = n;
+    ctp->iov_base = msg;
+    ctp->iov_len = n + 16;
+    return -1;
+}
 
 static const struct dcmd_ent graph_dcmds[] = {
     { 0xc0040f00, "GRAPHOPTIONS", dcmd_graphoptions, 0, 0, 8, 0, 0 },
@@ -230,7 +877,7 @@ static const struct dcmd_tab dcmd_tables[] = {
     { input_dcmds, sizeof input_dcmds / sizeof input_dcmds[0] },
 };
 
-struct dcmd_ent *dcmd_lookup(const char *mod, struct dev_msg *msg, struct mm_ocb *ocb)
+struct dcmd_ent *dcmd_lookup(const char *mod, struct devctl_msg *msg, struct mm_ocb *ocb)
 {
     unsigned dcmd = msg->dcmd;
     unsigned cls = ((dcmd & 0xffff) ^ 0xf00) >> 5;
@@ -277,7 +924,7 @@ fail:
     return 0;
 }
 
-unsigned dcmd_reply_init(struct dev_msg *msg, struct dcmd_ent *e)
+unsigned dcmd_reply_init(struct devctl_msg *msg, struct dcmd_ent *e)
 {
     unsigned n = msg->nbytes;
     unsigned dcmd = msg->dcmd;
@@ -288,7 +935,7 @@ unsigned dcmd_reply_init(struct dev_msg *msg, struct dcmd_ent *e)
     return n;
 }
 
-int dcmd_result(struct dev_ctp *ctp, struct dev_msg *msg, int r, const char *mod, struct dcmd_ent *e, struct mm_ocb *ocb)
+int dcmd_result(struct dispatch_ctp *ctp, struct devctl_msg *msg, int r, const char *mod, struct dcmd_ent *e, struct mm_ocb *ocb)
 {
     if (r == 0) {
         ctp->iov_base = msg;
@@ -320,7 +967,7 @@ int dcmd_unsupported(struct mm_ocb *ocb)
     return 5;
 }
 
-int graph_devctl(struct dev_ctp *ctp, struct dev_msg *msg, struct mm_ocb *ocb, struct mm_obj *o)
+int graph_devctl(struct dispatch_ctp *ctp, struct devctl_msg *msg, struct mm_ocb *ocb, struct mm_obj *o)
 {
     struct mm_type *t = o->reg->type;
     struct dcmd_ent *e = dcmd_lookup(t->name, msg, ocb);
@@ -348,7 +995,7 @@ int graph_devctl(struct dev_ctp *ctp, struct dev_msg *msg, struct mm_ocb *ocb, s
     return r;
 }
 
-int ctrl_devctl(struct dev_ctp *ctp, struct dev_msg *msg, struct mm_ocb *ocb, struct mm_obj *o)
+int ctrl_devctl(struct dispatch_ctp *ctp, struct devctl_msg *msg, struct mm_ocb *ocb, struct mm_obj *o)
 {
     struct mm_type *t = o->cp;
     struct dcmd_ent *e = dcmd_lookup(o->name, msg, ocb);
@@ -377,7 +1024,7 @@ int ctrl_devctl(struct dev_ctp *ctp, struct dev_msg *msg, struct mm_ocb *ocb, st
     return r;
 }
 
-int io_devctl(struct dev_ctp *ctp, struct dev_msg *msg, struct mm_ocb *ocb)
+int io_devctl(struct dispatch_ctp *ctp, struct devctl_msg *msg, struct mm_ocb *ocb)
 {
     int r = iofunc_devctl_default(ctp, msg, ocb);
     struct mm_obj *o;

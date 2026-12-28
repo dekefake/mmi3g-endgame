@@ -16,7 +16,7 @@ struct mm_server {
     const char *mountpoint;
     struct node *config;
     struct node *options;
-};
+} __attribute__((aligned(8)));
 
 extern struct mm_server server __asm__("d_08380808");
 

@@ -42,6 +42,8 @@ struct a2dp {
     iom_audio_info_t audio;
 };
 
+int a2dp_spare;
+
 void a2dp_error(struct a2dp *g, int code, const char *fmt, ...)
 {
     struct errinfo e = { code };

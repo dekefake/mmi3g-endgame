@@ -1,6 +1,6 @@
 # mme-becker link: unit section ranges, then the symbols it exports and imports, newest .dynsym entry last.
 section .text 08077220 081dbe64
-section .rodata 081dbef4 08223ae4
+section .rodata 081dbef8 08223ae4
 section .data 08224aec 0822c788
 section .ctors 0822c850 0822c854
 section .dtors 0822c85c 0822c860

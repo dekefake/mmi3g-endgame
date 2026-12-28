@@ -132,10 +132,7 @@
 08079040 src/io-media/graph_devctl.c
 08079320 src/io-media/graph_devctl_get.c
 08079560 src/io-media/utf8_codec.c
-08079780 src/io-media/graph_md_get.c .rodata=082a0610
-08079c80 src/io-media/graph_devctl_misc.c
-0807a080 src/io-media/mm_devctl_ops.c
-0807a580 src/io-media/mm_devctl.c .rodata=082a06ac
+08079780 src/io-media/mm_devctl.c .rodata=082a0610
 0807ac00 src/io-media/read_blocks.c .rodata=082a0fb0 .data=082c4778
 0807af00 src/io-media/mm_io_read.c .rodata=082a0fd8
 0807b2e0 src/io-media/read_ocb.c .rodata=082a1068

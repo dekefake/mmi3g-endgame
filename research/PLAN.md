@@ -36,13 +36,6 @@ still read from the firmware file.
 Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-pointer`, `wms_control` 3.3.5 `-O2`
 (`research/WHOLE-BINARY.md` section 3).
 
-## io-media-generic
-
-QNX's io-media with its stock graph modules, on the 3G Basic only (`make bnav io-media-generic-verify`). What it shares
-with `io-media-nvidia` and mme-becker builds from their sources (`src/io-media/`), its own graph modules from
-`src/io-media-generic/`. All code is built from source; the strings and tables no source defines (27 KB) are still read from
-the firmware file. Links with ld 2.15, GCC 2.95 (`research/io-media-generic.md`).
-
 ## SSSProcess
 
 The speech services process (`usr/bin/SSSProcess`), C, about 2270 functions: GCF services, audio matrix, memo

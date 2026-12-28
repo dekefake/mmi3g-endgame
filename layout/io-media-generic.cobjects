@@ -1,7 +1,7 @@
 v_08083878 src/io-media-generic/modules.c .rodata=08083878 -qnx -O1
 080433c0 src/io-media/main.c -qnx -O1 -fno-function-cse -fno-delayed-branch
 08048f00 src/io-media/mediafs/mediafs_2wire.c .rodata=08085b70 .bss=08091210
-0804d6a0 src/io-media-generic/a2dp_player.c .rodata=080864a4
+0804d6a0 src/io-media-generic/a2dp_player.c .rodata=080864a4 .bss=08091214 -qnx -O1 -fno-function-cse -fno-delayed-branch -fno-common
 0804ec60 src/io-media-generic/trackcopier.c .rodata=08086a20
 08050ec0 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=1 -redefine-sym=graph_error=trackcopier_error
 08050f60 src/io-media-generic/trackcopier_mm_error.c
@@ -12,10 +12,7 @@ v_08083878 src/io-media-generic/modules.c .rodata=08083878 -qnx -O1
 08053ee0 src/io-media/graph_devctl.c
 080541c0 src/io-media/graph_devctl_get.c
 08054400 src/io-media/utf8_codec.c
-08054620 src/io-media/graph_md_get.c .rodata=080880d0
-08054b20 src/io-media/graph_devctl_misc.c
-08054f20 src/io-media/mm_devctl_ops.c
-08055420 src/io-media/mm_devctl.c .rodata=0808816c
+08054620 src/io-media/mm_devctl.c .rodata=080880d0
 08055aa0 src/io-media/read_blocks.c .rodata=08088a70 .data=0808fbd8
 08055da0 src/io-media/mm_io_read.c .rodata=08088a98
 08056180 src/io-media/read_ocb.c .rodata=08088b28
@@ -79,8 +76,7 @@ v_08083878 src/io-media-generic/modules.c .rodata=08083878 -qnx -O1
 0806fec0 src/mme-becker/stream_reader_connect.c .rodata=0808c8f8 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806ffa0 src/mme-becker/stream_reader_ops.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08070120 src/mme-becker/stream_reader_state.c .rodata=0808c910 .data=08090070 -qnx -O2 -fno-function-cse -fno-delayed-branch
-08071dc0 src/mme-becker/wav_parser_create.c .rodata=0808cc48 .data=08090260 -qnx -O2 -fno-function-cse -fno-delayed-branch
-08071fa0 src/mme-becker/wav_parser.c .rodata=0808cd1c .data=08090264 -qnx -O2 -fno-function-cse -fno-delayed-branch
+08071dc0 src/mme-becker/wav_parser.c .rodata=0808cc48 .data=08090260 -qnx -O2 -fno-function-cse -fno-delayed-branch
 08072760 src/mme-becker/wav_pad.c .data=0809028c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08072ae0 src/mme-becker/wav_codec.c .data=080902ac -qnx -O2 -fno-function-cse -fno-delayed-branch
 08072be0 src/mme-becker/wav_ima_block.c -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin
@@ -102,7 +98,7 @@ v_08083878 src/io-media-generic/modules.c .rodata=08083878 -qnx -O1
 08077380 .cache/libgsm-1.0.10/src/short_term.c -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
 v_08090600 .cache/libgsm-1.0.10/src/table.c .data=08090600 -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
 080781e0 .cache/libgsm-1.0.10/src/add.c .rodata=0808cf24 -qnx -O2 -fno-delayed-branch -DNDEBUG -DWAV49 -DNeedFunctionPrototypes=1 -I.cache/libgsm-1.0.10/inc
-v_08090698 src/mme-becker/mpega_tables.c .rodata=0808d028 .data=08090698 -qnx -O2 -fno-function-cse -fno-delayed-branch
+v_08090698 src/mme-becker/mpega_tables.c .rodata=0808d028 .data=08090698 -qnx -O2 -fno-function-cse -fno-delayed-branch -nopad
 08078700 src/mme-becker/mpega_parser_util.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08078840 src/mme-becker/mpega_frame_bitrate.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 08078920 src/mme-becker/mpega_frame_bytes.c -qnx -O2 -fno-function-cse -fno-delayed-branch

@@ -39,6 +39,8 @@ struct module_defaults {
     int zero;
 };
 
+int modules_spare[2];
+
 struct ao_interface *const static_filters[] __asm__("d_08083878") = {
     audio_writer_interfaces,
     cdda_parser_interfaces,
@@ -111,16 +113,16 @@ static const char default_config[] =
     "\t\t# to the client if we have not recieved a metadata update from the device.\n"
     "\t\tmetadata-timeout = 200\n"
     "\t}\n"
-    "\tmodule-options {\n"
-    "\t\tmodule = \"trackcopier\"\n"
-    "\t\t# MMF resources here.\n"
-    "\t\tresource {\n"
-    "\t\t\tname = \"MM_RAWFILE_WRITER_BUFFER_SIZE\"\n"
-    "\t\t\ttype = long\n"
-    "\t\t\tvalue = 16384\n"
-    "\t\t\toptional = yes\n"
-    "\t\t}\n"
-    "\t}\n"
+    "\tmodule-options {\r\n"
+    "\t\tmodule = \"trackcopier\"\r\n"
+    "\t\t# MMF resources here.\r\n"
+    "\t\tresource {\r\n"
+    "\t\t\tname = \"MM_RAWFILE_WRITER_BUFFER_SIZE\"\r\n"
+    "\t\t\ttype = long\r\n"
+    "\t\t\tvalue = 16384\r\n"
+    "\t\t\toptional = yes\r\n"
+    "\t\t}\r\n"
+    "\t}\r\n"
     "\t\tmodule-options {\n"
     "\t\tmodule = \"mmf_graphbuilder\"\n"
     "\t\tqueue1-size = 49\n"
