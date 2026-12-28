@@ -4306,6 +4306,7 @@ split src/MMI3GApplication/xaclib/xacLookup.c
 split src/MMI3GApplication/xaclib/xacBox.c
 split src/MMI3GApplication/xaclib/xacBuildInfos.c
 split src/MMI3GApplication/xaclib/xacBoxRuns.cc
+split src/MMI3GApplication/xaclib/xacFindRegion.cc
 split src/MMI3GApplication/xaclib/xacPoiParts.c
 split src/MMI3GApplication/xaclib/xacPoiMerge.c
 split src/MMI3GApplication/xaclib/xacPathSearch.c
@@ -5409,6 +5410,7 @@ split src/MMI3GApplication/display/videoSignalNames.cc
 split src/MMI3GApplication/hdd/CPDiagHdd.cc
 split src/MMI3GApplication/dvd/CFileIO.cc
 split src/MMI3GApplication/dvd/CDiagDVDTestExecuteJob.cc
+split src/MMI3GApplication/dvd/CDiagDVDTestExecuteJob_readBlocks.cc
 split src/MMI3GApplication/dvd/CPDiagDVDTest.cc
 split src/MMI3GApplication/keypanel/keyPanelConsoleCommands.cc
 split src/MMI3GApplication/keypanel/CKeyPanelWorker.cc

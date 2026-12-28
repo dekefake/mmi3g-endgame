@@ -2822,25 +2822,10 @@ Parked functions, with the best attempt and what was ruled out:
 
 - Parked:
 - Parked in `dvd/CDiagDVDTestExecuteJob` (class header complete): `085e2b80` startTest matches except for the open result, negated with `mov #1,r3;
-  xor r3,r8` where ours gives `tst; movt` (`? 0 : 1`) or `cmp/eq #1` (`^ 1`). `085e2578` readBlocks: 124 lines, 576 of 587 (draft `out/s/rd3.cc` of
-  the t3/mmi-opus10 worktree). Settled: `isCancelled()` returns `int`; the three `insert` calls are the arms of a `?:` chain; `i++` comes before
-  `m_block++`; `data()` is called inside the inline that calls `readblock`, with the file handle read as a plain `int`; the progress is an `int`.
-  Left: in the firmware the clock addresses have `r9`/`r8` and the block size and count `r11`/`r10` over the `data()` call, ours the reverse. `r11`
-  then holds only the long lived clock address, global alloc finds it cheaper than `bytes` and evicts it, so `bytes` gets a register instead of its
-  stack slot. With the buffer read first `bytes` is spilled and all code behind the clock block matches, but the block itself is wrong. Ruled out:
-  declaration orders, 10 forms of the clock read, helpers for the rate and the division, dead conditionals and `while (0)` at every statement and in
-  pairs, 78 flag variants.
-  Also ruled out: 84 combinations of clock reads and read helpers (best 594 of 587, 29 without registers).
+  xor r3,r8` where ours gives `tst; movt` (`? 0 : 1`) or `cmp/eq #1` (`^ 1`).
 
 ## Navigation application state machines (0x814-0x817)
 
-- Parked: `08149938` (`CGNavAppLISM::processEvent`, 4630 bytes): four lines, all in the load of `IsExtendableByTown` and its
-  state: the firmware keeps the proxy in r2, offset 5116 in r0 and 5480 in r1. A proxy variable shared with the
-  `getLI_ValidCharacters` or `getLI_Data` branch makes the proxy global: right size, r2 and r0 right, but 5480 lands in r0.
-  The house number loop needs `first = last = 0`, the header an `operator!=` as `(*this == other) ^ 1` and
-  `getETC_CountryAbbreviation` a plain `int` read of the state. Ruled out: getter forms (value, reference, pointer first,
-  copied state, 38), dead conditionals and `while (0)` at each statement and inside the getter, the shared proxy with every
-  other call and with 30 getter forms.
 
 ## Navigation core services (0x81e0000-0x81fffff, `nav/CSNC*Impl*`, `nav/CNav*From*`)
 
@@ -3449,11 +3434,6 @@ The centre locals go ahead of `isActive` and are `double`. Also ruled out: a sec
 Score 60. The swap of `r11` and `r12` is almost a tie: `changes` has 8 references over 202 (0.1188), the address of `center()` 7 over 118 (0.1186); one more
 instruction in the life of `changes` outside that of the address flips it. Ruled out for it: about 10,700 mixes of locals for the camera, the points, the
 rotations, scales and every trace argument, of inline helpers for the tests and of the forms of `isActive`. Draft `out/keep/0935c650.cc`.
-
-- `08275ac8` (`xacFindRegion`, C++ in the xaclib): 261 of 466 instructions differ, almost all by register. The first
-  corner is in r3 where the firmware has r4, and the bitmap pointer holds a register where the firmware spills it
-  at 52. Tried without effect: declaration order, conditional expressions for the clipping, a separate header pointer,
-  the order of the rounded ends.
 
 MOST IPC decoder (`src/MMI3GApplication/most/CHBIpcDecoder.cc`), two members left:
 

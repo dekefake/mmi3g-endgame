@@ -490,7 +490,7 @@ public:
     const int &getLI_IsExtendableByTown(int &state) const { state = m_liIsExtendableByTownState; return m_liIsExtendableByTown; }
     const unsigned &getLI_Count(int &state) const { state = m_liCountState; return m_liCount; }
     const CNavRrdInfo &getRRD_CalculatedInfo(int &state) const { state = m_rrdCalculatedInfoState; return m_rrdCalculatedInfo; }
-    const CHBString &getETC_CountryAbbreviation(int &state) const { state = m_countryAbbreviationState; return m_countryAbbreviation; }
+    const CHBString &getETC_CountryAbbreviation(int &state) const { state = *(const int *)&m_countryAbbreviationState; return m_countryAbbreviation; }
     const CNavTrailMemoryUtilization &getWP_TrailMemoryUtilization(int &state) const { state = m_wpTrailMemoryUtilizationState; return m_wpTrailMemoryUtilization; }
     const int &getWP_TrailOperatingMode(int &state) const { state = m_wpTrailOperatingModeState; return m_wpTrailOperatingMode; }
     const CHBString &getLI_SpeakableContent(int &state) const { state = m_liSpeakableContentState; return m_speakableContent; }
