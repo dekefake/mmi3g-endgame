@@ -49,8 +49,15 @@ extern const char s_no_buffer[] __asm__("s_082a5a14");
 
 struct nedl_msg {
     int cmd;
-    int arg[18];
-    void *sync;
+    union {
+        int arg[18];
+        struct {
+            int surf;
+            unsigned long long ts;
+            int id;
+        } frame;
+    };
+    int *sync;
     int *result;
 };
 
@@ -118,7 +125,7 @@ struct nedl_worker {
 };
 
 int nv_sem_get(void *p, int *v, int t) __asm__("FUN_080a1fa0");
-int nv_sem_count(void *p)  throw() __asm__("FUN_080a1f60");
+int nv_sem_count(void *p) __asm__("FUN_080a1f60");
 int nv_sem_unget(void *p, int *v, int t) __asm__("FUN_080a2540");
 int nv_queue_put(void *q, int *v, int t) __asm__("FUN_080a2160");
 int nvma_vip_read(void *vip, int surf, unsigned long long timeout, unsigned long long *ts, void *dst,
@@ -128,6 +135,18 @@ int nv_parse_id(nedl_worker *self, int *a, int *b, int *c) __asm__("FUN_080a0400
 void nedl_signal(void *sync) __asm__("FUN_08165a80");
 int nedl_send_wait(void *self, nedl_msg *m) __asm__("FUN_080984c0");
 
+static inline int nedl_send_frame(void *self, int surf, unsigned long long ts, int id)
+{
+    nedl_msg m;
+    m.sync = 0;
+    m.result = 0;
+    m.cmd = 36;
+    m.frame.surf = surf;
+    m.frame.ts = ts;
+    m.frame.id = id;
+    return nedl_send_wait(self, &m);
+}
+
 static inline void nedl_count_frame(nedl_worker *self)
 {
     cnt_lock l(self->mutex);
@@ -136,7 +155,11 @@ static inline void nedl_count_frame(nedl_worker *self)
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 
-struct nv_zq { nedl_clock *c; int i; };
+struct nv_zq {
+    nedl_clock *c;
+    int i;
+};
+
 int nedl_worker_idle(nedl_worker *self) __asm__("FUN_0809fba0");
 int nedl_worker_idle(nedl_worker *self)
 {
@@ -147,7 +170,12 @@ int nedl_worker_idle(nedl_worker *self)
     if (s->clk && s->clk_id != -1)
         s->clk->vt->set(s->clk, s->clk_id, 2);
     if (nv_sem_get(self->sem, &v, 10)) {
-        { nv_zq *z = (nv_zq *)self->id; z[0] = nv_zq(); z[1] = nv_zq(); z[2] = nv_zq(); z[3] = nv_zq(); z[4] = nv_zq(); }
+        nv_zq *z = (nv_zq *)self->id;
+        z[0] = nv_zq();
+        z[1] = nv_zq();
+        z[2] = nv_zq();
+        z[3] = nv_zq();
+        z[4] = nv_zq();
         void *dst = self->id;
         unsigned len = sizeof self->id;
         s = &self->sched;
@@ -192,15 +220,7 @@ int nedl_worker_idle(nedl_worker *self)
                 nedl_count_frame(self);
             } else {
                 nv_queue_put(self->queue, &v, -1);
-                nedl_msg m;
-                m.arg[2] = 0;
-                m.result = 0;
-                m.arg[1] = a;
-                m.arg[0] = v;
-                m.sync = 0;
-                m.arg[3] = b;
-                m.cmd = 36;
-                nedl_send_wait(self->nedl, &m);
+                nedl_send_frame(self->nedl, v, (unsigned)a, b);
                 self->sched.sent++;
             }
             self->sched.sink->vt->frame(self->sched.sink, self->frames, self->sched.sent);

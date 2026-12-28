@@ -374,6 +374,7 @@
 0809f7c0 src/io-media-nvidia/nedl_worker_send.cc .gcc_except_table=0837a97a
 0809f900 src/io-media-nvidia/nedl_worker_cmds.c
 0809fa60 src/io-media-nvidia/nedl_vip_set.cc .gcc_except_table=0837a980
+0809fba0 src/io-media-nvidia/nedl_worker_idle.cc .gcc_except_table=0837a986
 080a01c0 src/io-media-nvidia/nv_capture_ctl.c
 080a0560 src/io-media-nvidia/nv_clock_source_nvma.cc .gcc_except_table=0837a98c
 080a0a60 src/io-media-nvidia/nv_rect_state_init.cc
@@ -1409,6 +1410,7 @@
 0815cc60 src/io-media-nvidia/nv_rm_client_free.cc
 0815cdc0 src/io-media-nvidia/nvma_tv_mode_fit.cc
 0815d000 src/io-media-nvidia/nvma_rec_probe.cc
+0815d020 src/io-media-nvidia/nvma_obj8_create.cc
 0815d420 src/io-media-nvidia/nvma_obj8.cc
 0815d560 src/io-media-nvidia/nvma_obj8_fields.cc
 0815db60 src/io-media-nvidia/nvma_obj8_cadence.cc
@@ -2379,6 +2381,7 @@
 08237200 src/io-media-nvidia/nv_ustr_vcall11.cc .gcc_except_table=0837ea00
 08237500 src/io-media-nvidia/nv_netdir_enum.cc .gcc_except_table=0837ea14
 08238200 src/io-media-nvidia/nv_netdir_enum_recursive.cc .gcc_except_table=0837ea3d
+08238aa0 src/io-media-nvidia/nv_ustr_lookup_vec.cc .gcc_except_table=0837ea54
 08239080 src/io-media-nvidia/nv_conn_req_info.cc .gcc_except_table=0837ea6c
 0823ab00 src/io-media-nvidia/nv_conn_req_size.cc .gcc_except_table=0837eacc
 0823b4c0 src/io-media-nvidia/nv_conn_req_mtime.cc
