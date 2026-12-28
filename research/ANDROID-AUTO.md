@@ -1219,9 +1219,6 @@ One switch and no reset of the adapter in either. The rest of the wait for the m
 radio first the media application starts at 55 s instead of 16 s. Open: a start after hours parked, with the adapter
 powering up together with the unit.
 
-With `/HBpersistence/aa_early` present when `aad` starts, the audio connection releases the video as well (`early: the
-media connection is up, ...` on `AM START 20`), whichever comes first. Off without the file.
-
 Two waits that are gone:
 
 - Stock gives the last source 8 s to load at the start (`AbstractMultiMediaSource.startupLoadingTimer`) and starts the
@@ -1236,7 +1233,7 @@ Car, 2026-12-28, four restarts, last source Android Auto, cable, seconds since t
 `boot-notrace2`, `boot-noearly`, `boot-fast`). The first two are the build before these changes, the first with the
 debug switches on (`pss_monitor`, `hmi_trace`, `aa_trail`, `a2dp_dbg`, `iom_dbg`, `aa_bootlog`): measure with them off.
 
-| | Before, switches on | Before | After | After, `aa_early` |
+| | Before, switches on | Before | After | After, video at `AM START 20` |
 |---|---|---|---|---|
 | Session (service discovery) | 43.7 | 41.6 | 34.6 | 35.0 |
 | `AM START 20` | 61.8 | 52.0 | 40.1 | 45.9 |
@@ -1244,9 +1241,9 @@ debug switches on (`pss_monitor`, `hmi_trace`, `aa_trail`, `a2dp_dbg`, `iom_dbg`
 | First picture | 72.6 | 66.7 | 58.4 | 52.4 |
 | io-media reads the music | 69.6 | 66.8 | 58.0 | 74.2 |
 
-`aa_early` brings the picture 6 s forward and the music 16 s back: the video slows the rest of the start, and the music
-came near its end in all four. Open: what holds MMI3GApplication's playback state 1 (the HMI's `resume`) for 17 s after
-`AM START 20`.
+Releasing the video at `AM START 20` (tried, removed) brought the picture 6 s forward and the music 16 s back: the
+video slows the rest of the start, and the music came near its end in all four. Open: what holds MMI3GApplication's
+playback state 1 (the HMI's `resume`) for 17 s after `AM START 20`.
 
 `touch /HBpersistence/aa_bootlog` saves `sloginfo` 5 s and 45 s after `PSSBSSProcess.sh` starts, in
 `/tmp/boot-slog-1.txt` and `/tmp/boot-slog-2.txt`. Check in `aad.log`:

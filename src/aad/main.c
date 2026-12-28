@@ -67,7 +67,6 @@ extern const char aa_hu_key[];
 #define PHONE_WAIT_MS 20000
 #define HOLD_PACKAGE "START_RECLAIM"
 #define EARLY_TICK_MS 1000
-#define EARLY_SWITCH "/HBpersistence/aa_early"
 #define TRAIL_SWITCH "/HBpersistence/aa_trail"
 #define TRAIL_FILE "/HBpersistence/aad_trail.log"
 #define TRAIL_OLD "/HBpersistence/aad_trail.old"
@@ -163,7 +162,6 @@ static struct {
 	int graph_busy;
 	int video_started;
 	int quiet;
-	int early_conn;
 	int linked;
 	int announced;
 	int pictured;
@@ -930,8 +928,6 @@ static void source_want(int on)
 
 static void tap(int k);
 
-static void early_release(const char *why);
-
 static void media_conn(int up, const char *why)
 {
 	pthread_mutex_lock(&g.aa_lock);
@@ -949,8 +945,6 @@ static void media_conn(int up, const char *why)
 			tap(g.audio.media_playkey);
 	}
 	pthread_mutex_unlock(&g.aa_lock);
-	if (g.early_conn)
-		early_release("the media connection is up");
 }
 
 static void media_am(const char *line)
@@ -2131,18 +2125,14 @@ static void media_hold(void)
 		logmsg("hold: MME asks for the player after %ld ms, Android Auto starts", ms);
 }
 
-static void early_release(const char *why)
+static void early_release(void)
 {
 	pthread_mutex_lock(&g.aa_lock);
-	if (!g.quiet) {
-		pthread_mutex_unlock(&g.aa_lock);
-		return;
-	}
 	g.quiet = 0;
 	g.phone_wait_us = now_us(NULL) + PHONE_WAIT_MS * 1000ULL;
 	if (g.src_ask_us)
 		g.src_ask_us = now_us(NULL);
-	logmsg("early: %s, %s", why, g.aa ? "the phone gets the screen" : "no session yet");
+	logmsg("early: the unit has started, %s", g.aa ? "the phone gets the screen" : "no session yet");
 	if (g.aa) {
 		g.focus = 1;
 		aa_video_release(g.aa);
@@ -2158,13 +2148,13 @@ static void *early_thread(void *arg)
 	uint64_t t0 = now_us(NULL);
 
 	(void)arg;
-	while (g.quiet && starter_await(HOLD_PACKAGE, EARLY_TICK_MS) == STARTER_LIMIT && now_us(NULL) - t0 < HOLD_MS * 1000ULL) {
+	while (starter_await(HOLD_PACKAGE, EARLY_TICK_MS) == STARTER_LIMIT && now_us(NULL) - t0 < HOLD_MS * 1000ULL) {
 		pthread_mutex_lock(&g.aa_lock);
 		if (g.aa)
 			aa_tick(g.aa);
 		pthread_mutex_unlock(&g.aa_lock);
 	}
-	early_release("the unit has started");
+	early_release();
 	return NULL;
 }
 
@@ -2177,9 +2167,7 @@ static void early_start(void)
 		logmsg("early: the service starter does not answer for package %s", HOLD_PACKAGE);
 	if (ms != STARTER_LIMIT)
 		return;
-	g.early_conn = !access(EARLY_SWITCH, F_OK);
-	logmsg("early: linking to the phone while the unit starts, without video until %spackage %s runs",
-	       g.early_conn ? "the media connection is up or " : "", HOLD_PACKAGE);
+	logmsg("early: linking to the phone while the unit starts, without video until package %s runs", HOLD_PACKAGE);
 	g.quiet = 1;
 	if (pthread_create(&t, NULL, early_thread, NULL))
 		g.quiet = 0;
