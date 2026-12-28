@@ -22,7 +22,7 @@ VARIABLES = {
 COMPILERS = {"2.95": "GCC_2_95_3", "nto2.95": "GCC_2_95_3_QNX_NTO", "3.3": "GCC_3_3_5", "q3.3": "GCC_3_3_QNX",
              "3.4": "GCC_3_4_4", "sjlj": "GCC_3_4_4_SJLJ"}
 RULES = {
-    "cc": ("$xgcc $flags -Wp,-MMD,$out.d -S -o $out $in", {"depfile": "$out.d", "deps": "gcc"}),
+    "cc": ("$xgcc $flags -Wp,-MD,$out.d -S -o $out $in", {"depfile": "$out.d", "deps": "gcc"}),
     "as": ("$as $flags -o $out $in", {}),
     "as_objcopy": ("$as $flags -o $out $in && $edit $out", {}),
     "ar": ("rm -f $out && $ar rc $out $in", {}),
