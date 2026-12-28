@@ -3341,6 +3341,7 @@ split src/MMI3GApplication/fileio/CFileIO_ctor.cc
 split src/MMI3GApplication/fileio/CFileIO_write.cc
 split src/MMI3GApplication/dsi/dsiEnvironment.cc
 split src/MMI3GApplication/swdl/swdlVersionFiles.cc
+split src/MMI3GApplication/swdl/iniParser.cc
 split src/MMI3GApplication/swdl/diagDispatch.cc
 split src/MMI3GApplication/swdl/dtcpNames.cc
 split src/MMI3GApplication/swdl/swdlImages.cc
@@ -4716,6 +4717,7 @@ split src/MMI3GApplication/nav/CManeuverInfo.cc
 split src/MMI3GApplication/nav/CSignTextTable.cc
 split src/MMI3GApplication/nav/turnDirectionName.cc
 split src/MMI3GApplication/nav/CManeuverListCalculator.cc
+split src/MMI3GApplication/nav/CManeuverListCalculator_updateSegment.cc
 split src/MMI3GApplication/nav/CPoiOnRouteCalculator.cc
 split src/MMI3GApplication/nav/CMapRouteDisplayInfoCalculator.cc
 split src/MMI3GApplication/nav/CScoutPrepare.cc
@@ -4907,6 +4909,7 @@ split src/MMI3GApplication/nav/CNdlHandleTable.cc
 split src/MMI3GApplication/nav/CNdlFileKey.cc
 split src/MMI3GApplication/nav/openGtmDirectory.cc
 split src/MMI3GApplication/nav/CGtmTourFile.cc
+split src/MMI3GApplication/nav/CGtmTourDeletion.cc
 split src/MMI3GApplication/nav/CGtmFileReader.cc
 split src/MMI3GApplication/nav/navTraceSetup.cc
 split src/MMI3GApplication/nav/CNdlJobWaiter.cc
@@ -6035,6 +6038,7 @@ split src/MMI3GApplication/isdb/CISLitDatabaseIterator_seek.cc
 split src/MMI3GApplication/isdb/CISLitSearch.cc
 split src/MMI3GApplication/isdb/CISLitSearch_enter.cc
 split src/MMI3GApplication/isdb/CISLitSearchPool.cc
+split src/MMI3GApplication/isdb/CISLitSearchPool_prepare.cc
 split src/MMI3GApplication/isdb/CISLitIndexBuffer.cc
 split src/MMI3GApplication/isdb/CISLitNumberBuffer.cc
 split src/MMI3GApplication/isdb/CISLitColumns.cc
@@ -6830,6 +6834,7 @@ split src/MMI3GApplication/nav/CNavTrailMgtFromGRM_requests.cc
 split src/MMI3GApplication/nav/CSNCNavTrailMgtImpl_constructor.cc
 split src/MMI3GApplication/nav/CSNCNavTrailMgtImpl_readRing.cc
 split src/MMI3GApplication/nav/CSNCNavTrailMgtImpl_requests.cc
+split src/MMI3GApplication/nav/CSNCNavTrailMgtImpl_storeTrail.cc
 split src/MMI3GApplication/nav/CNavTrailMgtFromGRM_storeMetaInfo.cc
 split src/MMI3GApplication/nav/CWPNavigationFromMMI_readRing.cc
 split src/MMI3GApplication/nav/CWPNavigationFromMMI_requests.cc
@@ -6874,6 +6879,7 @@ split src/MMI3GApplication/nav/CNavRouteGuidanceDTIInfo.cc
 split src/MMI3GApplication/nav/CNavRouteGuidanceTextInfo.cc
 split src/MMI3GApplication/nav/CNavRouteGuidanceTextInfo_readRing.cc
 split src/MMI3GApplication/nav/CSNCNavLocationInputImpl.cc
+split src/MMI3GApplication/nav/CSNCNavLocationInputImpl_error.cc
 split src/MMI3GApplication/nav/CSNCNavLocationInputImpl_lists.cc
 split src/MMI3GApplication/nav/CSNCNavLocationInputImpl_readRing.cc
 split src/MMI3GApplication/nav/CSNCNavLocationInputImpl_results.cc
@@ -9830,6 +9836,7 @@ split src/MMI3GApplication/navcore/tmc/tmcSourceSelection.c
 split src/MMI3GApplication/navcore/tmc/tmcHiddenMessages.c
 split src/MMI3GApplication/navcore/tmc/tmcStoredMessages.c
 split src/MMI3GApplication/navcore/tmc/tmcSharedMemory.c
+split src/MMI3GApplication/navcore/tmc/tmcDataCheck.c
 split src/MMI3GApplication/navcore/tmc/tmcSortKeys.c
 split src/MMI3GApplication/navcore/tmc/tmcPosition.c
 split src/MMI3GApplication/navcore/tmc/tmcJobName.c
@@ -9935,6 +9942,7 @@ split src/MMI3GApplication/navcore/dbm/dbmValidity.cc
 split src/MMI3GApplication/navcore/dbm/mmpLoadData.cc
 split src/MMI3GApplication/navcore/dbm/dbmAllocate.cc
 split src/MMI3GApplication/navcore/dbm/dbmVirtualScout.cc
+split src/MMI3GApplication/navcore/dbm/dbmScoutUpdate.cc
 split src/MMI3GApplication/navcore/dbm/dbmTmcTable.cc
 split src/MMI3GApplication/navcore/dbm/dbmRelocation.cc
 split src/MMI3GApplication/navcore/dbm/dbmPowerDown.cc

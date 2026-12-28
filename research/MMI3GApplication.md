@@ -2705,16 +2705,6 @@ Parked:
 ## Round mmi-hmi86d (0x86d0000-0x8700000: software download, diagnosis, DSI; `swdl/`, `dsi/`, `fileio/`)
 
 - Parked:
-- `086ede64` (`yyparse` of the ini parser): the bison 1.3x skeleton (`bison.simple`, pure parser, `alloca` stacks, returns instead of
-  exit labels) with a string class as `YYSTYPE`, `YYFLAG` 32768 and `yysetstate`; 6 lines left. `yyssp`/`yyvsp` are set before
-  `yystate`, `while (0) ;` follows `*yyssp = yystate`, an empty asm before `goto yysetstate` makes the jump take its delay slot from the
-  target, and `r8` held from before `yystacksize *= 2` to before the second `memcpy` gives the stack growth its registers.
-  Left: the stores of `yyss` and `yystacksize` at the start change places (they come from the asm before the `goto`), and one `bt` becomes
-  `bf; bra; nop`: each empty asm counts two bytes, the first literal pool is at its limit and moves in front of the branch's target.
-  Without asm: `bytes` in `r10`, `yyss1` in `r11` and `__stackavail` in `r12` as register variables, right pool, 12 lines without registers.
-  Ruled out: a clobber of `r8`, a second name for `memcpy`, declaration orders, `yyfree_stacks`, `yynerrs`, loop notes,
-  `__builtin_memcpy`, forms of `alloca`, 38 flags, the `alloca` size held in another variable. Drafts `out/keep/086ede64.cc` and
-  `out/keep/086ede64_pins.cc` of t3/mmi-opus17.
 
 ## Bluetooth handset, diagnosis and MOST device APIs (0x08fc0000-0x08feffff)
 
@@ -2865,39 +2855,14 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Navigation core services (0x81e0000-0x81fffff, `nav/CSNC*Impl*`, `nav/CNav*From*`)
 
-- `CSNCNavTrailMgtImpl::requestTrailStore` (081f4bc8), about 30 words: `this`, the data object and one shared zero hold
-  r12/r13/r11, GCC keeps the length address in a register and rotates the rest. Tried: every order of the three locals,
-  the buffer handling as an inline helper (pointer and reference), a named zero.
-  With `int length = 0;` ahead of `int isOk = 0;` cse shares the zero as the original does (r11 for `length`, the offset argument and the
-  reset, r9 for `isOk`). What is left is `&length`: the original builds it once for the read block and by itself for the first store and the last
-  load, ours hoists it in gcse and spends a register on it; `-fno-gcse` gets the registers and loses the rest (76 lines). Not: length
-  as an array, struct member, reference or `volatile`, a pointer local, two levels of helpers.
-  Later: with `int isOk = more >> 2` (a zero only combine sees) `isOk` is right (r9), 42 of 203 lines left. The original gives `&length` no
-  register: r8 to r13 go to the temporaries, `isOk`, `size`, the zero, `this` and `data`. Ours has seven references to `&length` over 150
-  instructions, which beats `this` and `data`. Also ruled out: `int *length = &copied` at the top of the function, the address made from `trace`
-  (the store is forgotten or the pointer gets its own slot), register pins for `this`, `data` and the zero.
-- `CSNCNavLocationInputImpl::readLI_Error` (081e1b54), branch lengths only: with an "unhandled" flag set in the default
-  case the code is the same, but GCC takes the branch to case 51 as too far. A flag that starts at 1 has the right
-  lengths and shares the 1 with the range checks. Tried: flag types, an inline lookup function, a zero request,
-  `return` and `continue` in the default case, `goto` past the send and a warning block behind it. Retested: the
-  flag that starts at 1 still takes the branch to case 51 as too far (34 lines). Two decisions differ and both span the
-  first four case bodies: the branch to case 51 and the default branch of the 54/55 range check, which ours sends
-  through the nearer jump the earlier range checks use.
-  Best natural form 9 lines (233 of 231 instructions); 200 variants of the flag's name, type and scope and of the `send` arguments change nothing.
 
 ## Navigation core, 0x8200000-0x8220000
 
 - These files need `-fno-cse-skip-blocks`: every function that takes `CNavSemaphore` recomputes its address after a join.
   `acquire()` returns `int` (compared with 1), `release()` returns `bool` and its result is stored, which stops the tail call.
-- Parked `0821f6ac` (`CManeuverListCalculator::updateSegment`): 21 lines, same length, all scratch registers of reloads (`r0`/`r1`/`r2`).
-  Settled: `list->addLink(..., CRouteText(), ...)` with the temporary built in the argument list, both branches with their own
-  `CRouteText text`, the end link as `bool isReverse` before the link, the end length through `list->m_maneuver`, `index` between link and
-  distance. The registers follow from the spill set of the whole function; inline helpers with `const int &` for link or distance fix the
-  address forms but change that set (98 lines). The functions in front of it, `const` locals and `const` parameters change nothing.
 
 ## NavCore TMC decoder and scout (0x08240000-0x0825ffff, `navcore/`)
 
-- Parked: `0824fd84` (checks the message tables, about 20-25 of 312): C with the flags of `tmcDataChannels.c`. Closest shape: `size = (limit + 7) / 8`, `bits` an `unsigned char *` from `calloc`, the last loop reusing the variable `byte` as its index, `const unsigned wrong = (uchar)bits[byte] ^ expected`, separate `code` and `result`. Left: the channel pointer (`r5 = data + 40`, step 124), the byte value loaded into `r1` and extended to `r7` in the last loop, and the order of the error blocks (-11, -5, -20, -6, -7, -21, -8). Separate and stepwise size expressions and an entry pointer declared inside the outer loop ruled out.
 - `0826f300` (`xacBuildVectorTree`, collect the vectors at a node, then the null vectors, with two inline helpers): 1502 of 1506, frame equal,
   everything before the null-vector helper equal except delay slots. Shapes that hold: `short level` as the sixth parameter, option bits 0-4
   through an inline `int` helper, `swap16` reading a `short` into an `unsigned` that is swapped in place and cast to `unsigned short`,
@@ -3135,17 +3100,15 @@ Differences are the number of instructions of the best draft that differ.
   runs which handler of which part and with which timeout.
 - `08dc1294` (23, `CGSNavFile::responseGetListInfo`): `this` and the `sscanf` pointer swapped, order of three address computations. Result
   inversion, local references, an inline parse helper and declaration places ruled out.
-- `08da6fa4` (default views of the map, virtual slot 0 of `0984d974`): 75 lines, 9 without register names. Written with the types of
+- `08da6fa4` (default views of the map, virtual slot 0 of `0984d974`): 9 lines left. Written with the types of
   `mapviewer/CGMapViewConfiguration.h`: a new list, `CGMap2DSettings` filled and passed twice (`map2D`, `map2D_Route`), then the RGS, IZ, JV and compass
   settings, each `views->append(createView(name, index++, 1, 0, settings))`. Needs `-fcheck-new`, a member-wise copy constructor in `CGMapPoint` and
-  `CGMapPosition`. The counter `int index = 0` is certain: its register (`r12`) is the zero of the first block and is set before `new CGMap2DSettings`.
-  Left: that register has to stay taken until the second `createView` (it pushes the address of field 220 out of `r12`), but nothing in the original
-  reads the 1 it then holds; with `int width = 1` as the third argument ours does so and stores that 1 into `m_isEnabled` of the second block. Ruled out:
-  294 combinations of counter, width and height variables, their places, `++` before, after or separate, types of counter and parameter (600), `while (0)`,
-  inline helpers for the shared block (125), counter structs, `-fno-gcse`.
-  With the constant 1 as third argument and no `width` 48 lines are left (503 of 505): the address of field 220 takes `r12`, the zero goes to `r10`; the
-  firmware has the zero in `r12` and spills that address. Also ruled out: `r12` reserved by empty asm at 90 pairs of places, pinned or not, the zero
-  pinned to `r12`, the scroll settings through a second pointer. Draft `out/keep/08da6fa4.cc` of t3/mmi-opus17, header changes `08da6fa4_headers.patch`.
+  `CGMapPosition`. The compass size is set before its two flags. The zero of the first block is the counter `int index = 0`; it has to stay live until the first
+  `createView`: then it overlaps the constant 400 (`r10`) and the address of field 228 (`r11`), gets `r12` and pushes the address of field 220 to the stack.
+  An empty asm that reads the counter there (tied to the name argument, so cse goes on) gives every register, but it counts 2 bytes for the literal pool:
+  the pool of the first 512 bytes comes one instruction early (6 lines), and `r4`/`r5` of that call are swapped. Open: what reads the counter there without
+  an instruction. Ruled out: 400 as a variable, `r12` clobbered after the pool, counter pinned to `r12`, asm on every other value of the block.
+  Draft `out/keep/08da6fa4.cc` of t3/mmi-opus23, header changes `08da6fa4_headers.patch`.
 - The bodies layout is wrong for `08da15dc` (event handler of the navigation device listener): the `case` blocks `08da168c..08da1748` are in
   no range.
 
@@ -3324,7 +3287,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   ours. Constructor, reset, setter, base class, reference and separate variables were tried.
 - `08cc2aa8` checkRoutePart 40: from the test of the best candidate on, the spilled variables are loaded in other registers. All orders
   of the three best values and five forms of the test were tried.
-- `08ccb6cc` prepare 108: registers rotated (-1 and the column in r12, the columns in r13, the search in r8).
 - The layout has the start of `08cc7224` (complete destructor of the lit block) at 08cc7230.
 
 ## NavCore base library (0x8e80000-0x8e8ffff, `navcore/`)
@@ -3447,17 +3409,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   names ignored). `begin`/`end` stay in memory at `@(16,r14)`/`@(20,r14)` in the original, for us only as a struct or array passed on. The first layer loop
   walks one pointer, the second indexes twice. The original does not keep the address of the header pointer over the calls. Ruled out: plain, struct, array
   and reference forms of the range, all flag sets.
-- `08ec4e0c` (`acdbm_update_virtual_scout_view`: loads the layers around a path): 50 lines left. The lists are walked with a fetch in the loop condition
-  (`i < count && (fe = fes[i], 1)`), `iterator`, `fe`, `neighbour` and `group` are one variable each for all loops. Two causes are left: the choice of the
-  spill registers from the first `addVirtualLayer` loop on (one more hidden reload in the original), and the walk over the copied list, where the original keeps
-  the offset 696 in `r3` from the loop test into the body. Ruled out: inline helpers with the list by value or by pointer, conditional and comma forms, all flag sets.
-  The draft with its includes fixed has 42 lines left (563 of 567). Also ruled out: 170 combinations of count and element accessors for the copied list, a
-  list pointer set in the test.
-  Fourth round (draft `out/s/vs.cc` of the t3/mmi-opus10 worktree, 30 lines, same size): a `while (0) ;` between the copy `SLargeFeList others = fes;`
-  and the search loop settles the walk; the spill registers are left. Ruled out: 745 forms of the first loop, 544 places of a `list = &fes`, dead
-  conditionals and repeated assignments at every statement, by-value helpers, 78 flag variants.
-  Three hidden reloads are missing, two ahead of the first `addVirtualLayer` loop and one in the second; 30 more variants and every `const` ruled out.
-  Addresses of the calls to `addVirtualLayer`, `groupIndex` and `removeViews` that gcse does not share: no gain. Draft also in `out/keep/08ec4e0c.cc` of t3/mmi-opus17.
 - `08eaaa74` (`loadLocationTables`: loads the `.tlt` files of the database, uses the declarations of `nav/dbmTableLoading.cc`): 15 lines left, registers
   only. The file loop is a `for` with `getNextFile` twice, the name parser zeroes its results behind null checks (`clrt; movt`). The reload
   registers for the spilled callee address, that zero and the pass counter are `r0` in the original and `r1`, `r2`, `r2` in ours. Ruled out: loop
@@ -3569,11 +3520,6 @@ Score 60. The swap of `r11` and `r12` is almost a tie: `changes` has 8 reference
 instruction in the life of `changes` outside that of the address flips it. Ruled out for it: about 10,700 mixes of locals for the camera, the points, the
 rotations, scales and every trace argument, of inline helpers for the tests and of the forms of `isActive`. Draft `out/keep/0935c650.cc`.
 
-- `0822fec0` (`CGtmManager::deleteTours`): one register swap left, 20 lines: ours keeps `this` in r13 and the reply in r12, the
-  firmware the other way round. The allocator hands out r13 before r12 and `this` has the higher priority. Settled: the
-  zero (`(request & 2) >> 2`, seen by combine only), `to = result + 4` pinned to r11, the counted `do while`. Ruled out: an
-  empty asm that raises the reply's references (registers right, but its length estimate puts the literal pool inside the
-  function), pinning either pointer (the zero leaves r10), copies of both pointers through a zero, compiler flags.
 - `08275ac8` (`xacFindRegion`, C++ in the xaclib): 261 of 466 instructions differ, almost all by register. The first
   corner is in r3 where the firmware has r4, and the bitmap pointer holds a register where the firmware spills it
   at 52. Tried without effect: declaration order, conditional expressions for the clipping, a separate header pointer,
