@@ -16763,3 +16763,11 @@ Most near misses came from what one cse block can see. It ends at a label and at
   one shared label (`audecCheckInitParams`). The copies merge later, but they count as references.
 - **A `return 0` or `return x` block placed at the very end**: the last test is written the other way round, `if (more) { ...; return 3; } return 0;`, not `if (!more) return 0;` (`WMAFileGetInput`).
 - **An argument constant loaded ahead of the compare before the call**: the size test and the call's test are separate `if`s with the call's result in a variable (`WMA_LoadClockObject`).
+- **Addresses of several array elements computed before the first store of one constant** (GCC 2.95): a chained assignment, `m[0] = m[7] = m[21] = 1.0f;`. The stores run right to left.
+- **A counter and a value derived from it (`j`, `j - 1`) with swapped registers**: initialise the counter ahead of an unrelated computation, `size = n / (1 << i); j = 1; limit = f(size); for (; j < n; j++)`.
+- **The load before a mode switch or call takes another scratch register**: a function-level scratch variable, assigned more than once, holds it (`value = a; if (x > value) x = value; value = b; y = value;`).
+- **Two `mulu.w` or a second `sts macl` of one product**: the product is assigned twice, `size = a * b; if (size != x) ...; size = b * a; if (size * r != y) ...`; the operand order picks the order in `mulu.w`.
+- **An `extu.w` of an argument shared by two calls**: both calls sit in a `static inline` whose parameter is `unsigned short`.
+- **`out[2 * i]`, `out[2 * i + 1]` with a loop test `cmp/pz` on the counter**: `2 * i` is a local of its own; written twice, the counter is eliminated and compared against an address.
+- **A long run of field initialisations in the wrong order**: list the store offsets of the original (follow the base registers), sort the assignments by them and compile; that matched a 139-statement constructor in one step where moving single statements had stalled.
+- **A field store through `@(r0,rn)` where ours forms a base register shared with the next store**: a pointer to the field, `int *mode = &s->sub.mode; *mode = 0;`; the two offsets then no longer share a base.
