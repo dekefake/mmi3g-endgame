@@ -165,6 +165,12 @@ public:
     int communicationStateValidity() const { return m_communicationStateValidity; }
     int generalValidity() const { return m_generalValidity; }
     const SNetBlockDeviceInfo &getGeneral(int &validity) const { validity = m_generalValidity; return m_general; }
+    const CRawData &data() const { return m_data; }
+    void getResultValidity(int &validity) const { validity = m_resultValidity; }
+    void getDeviceIdValidity(int &validity) const { validity = m_deviceIdValidity; }
+    void getInstanceValidity(int &validity) const { validity = m_instanceValidity; }
+    void getDescriptionValidity(int &validity) const { validity = m_descriptionValidity; }
+    void getDataValidity(int &validity) const { validity = m_dataValidity; }
 
     int m_0[25];
     unsigned char m_nodeCount;

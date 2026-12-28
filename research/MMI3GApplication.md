@@ -2752,28 +2752,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 
 ## Diagnosis, display management and recorder controllers (0x088c0000-0x088dffff)
 
-- Parked:
-  - `CMOSTInfoPresCtrl` (`mostinfo/`), the rest of the class is in C++:
-    - `088d6518` (`processDeviceInfo`, 18 lines): the last validity is
-      tested in `r1` and copied to a saved register that later stands for the literal 2; ours keeps one register.
-      Validities are read as `int` locals before the reference to the value, tested by nested `if`s. Ruled out: inline
-      tests, a shared validity variable, a success local, cse and gcse flags.
-      `processDeviceInfo` with five `const T &getX(int &validity) const` getters on the net block broker (result,
-      device id, instance, description, data), one `&&` chain in the order description, data, result, device id,
-      instance and `-fno-omit-frame-pointer` is 15 lines off, and those are only the registers of the validities: the
-      firmware loads them in the order of the tests (description `r7`, data `r5`, result `r6`, device id `r1`,
-      instance `r2`), ours in getter order (result `r5`, device id `r6`, instance `r7`, description `r1`, data `r2`).
-      The copy of the last validity that stands for the 2 is there. Ruled out: getter calls with description, data or
-      result first, getters mixed with plain accessors, values and validities through separate accessors in eighteen
-      orders (38 lines off at best), twelve orders of the local declarations, helpers that take the five validities, and all 252 ways to
-      interleave the values in getter order with the validities in test order (19 at best; the registers of the first four validities match there).
-      What the firmware's registers say: the values are loaded in the order result, device id, instance, description
-      (the `add #N,r0` chain), the description validity is block-local and loaded while the `r1` value temporaries
-      live (so it gets `r7`), data and result validities are loaded before the description value, device id and
-      instance validities after the last value temporary dies (`r1`, and `r2` as the base's last use). Five getters in
-      any order pair each validity with its value and cannot give that; plain `int` validity locals read in the test
-      order give the load order but lose the copy of the last validity (with `&&` they are and-combined, nested `if`s
-      keep the branches).
 - Skipped in 0x88d2a00-0x88d55ff: static-initialiser glue `088d2a50 088d2e64 088d30dc 088d3bd0 088d4058 088d43a4
   088d5590` and `088d0d6c`.
 
@@ -3532,7 +3510,6 @@ Differences are the number of instructions of the best draft that differ.
 - Same code, registers swapped: `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48. Declaration
   order, extra locals and `*const` were tried.
 - `08cd72e0` enter 80: `index` is spilled in the firmware and stays in a register in ours.
-- `08cdb82c` 12: loop over array constructors tested at the bottom. `08cdbf04` 6: zero kept in r8.
 
 - `08ccb53c` 6: `not; and #1` where ours gives `xor`. `08ccded8` 37: column address before the increment.
 - `08cd2ce8` findCrossing 14:
