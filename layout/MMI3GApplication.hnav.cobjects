@@ -6830,6 +6830,7 @@ split src/MMI3GApplication/nav/CNavTrailMgtFromGRM_requests.cc
 split src/MMI3GApplication/nav/CSNCNavTrailMgtImpl_constructor.cc
 split src/MMI3GApplication/nav/CSNCNavTrailMgtImpl_readRing.cc
 split src/MMI3GApplication/nav/CSNCNavTrailMgtImpl_requests.cc
+split src/MMI3GApplication/nav/CSNCNavTrailMgtImpl_storeTrail.cc
 split src/MMI3GApplication/nav/CNavTrailMgtFromGRM_storeMetaInfo.cc
 split src/MMI3GApplication/nav/CWPNavigationFromMMI_readRing.cc
 split src/MMI3GApplication/nav/CWPNavigationFromMMI_requests.cc

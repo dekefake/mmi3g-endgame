@@ -2908,17 +2908,6 @@ Parked functions, with the best attempt and what was ruled out:
 
 ## Navigation core services (0x81e0000-0x81fffff, `nav/CSNC*Impl*`, `nav/CNav*From*`)
 
-- `CSNCNavTrailMgtImpl::requestTrailStore` (081f4bc8), about 30 words: `this`, the data object and one shared zero hold
-  r12/r13/r11, GCC keeps the length address in a register and rotates the rest. Tried: every order of the three locals,
-  the buffer handling as an inline helper (pointer and reference), a named zero.
-  With `int length = 0;` ahead of `int isOk = 0;` cse shares the zero as the original does (r11 for `length`, the offset argument and the
-  reset, r9 for `isOk`). What is left is `&length`: the original builds it once for the read block and by itself for the first store and the last
-  load, ours hoists it in gcse and spends a register on it; `-fno-gcse` gets the registers and loses the rest (76 lines). Not: length
-  as an array, struct member, reference or `volatile`, a pointer local, two levels of helpers.
-  Later: with `int isOk = more >> 2` (a zero only combine sees) `isOk` is right (r9), 42 of 203 lines left. The original gives `&length` no
-  register: r8 to r13 go to the temporaries, `isOk`, `size`, the zero, `this` and `data`. Ours has seven references to `&length` over 150
-  instructions, which beats `this` and `data`. Also ruled out: `int *length = &copied` at the top of the function, the address made from `trace`
-  (the store is forgotten or the pointer gets its own slot), register pins for `this`, `data` and the zero.
 
 ## Navigation core, 0x8200000-0x8220000
 
