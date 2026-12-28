@@ -221,6 +221,71 @@ void CLimTryBestMatchPlus::dumpMessage()
     }
 }
 
+int CLimTryBestMatchPlus::handleLwtResult(SLimJob *job)
+{
+    const SLimMatchMessage *message = (const SLimMatchMessage *)job->m_message;
+    navTrace(&limTrace, 3, s_result, job->m_filter.getNumber());
+    if (message->m_handle) {
+        CLimList list;
+        int none = 0;
+        asm("" : "+r"(none));
+        const char *start = message->m_data;
+        navTrace(&limTrace, 1, s_message, start);
+        unsigned amount = none;
+        unsigned count = none;
+        int size = 1000;
+        const char *data = start;
+        int used = none;
+        readNumber(start, size, &data, &amount);
+        if (amount) {
+            if (none < amount) {
+                do {
+                    list.read(data, size);
+                    int length = list.getSize();
+                    size -= length;
+                    if (size <= 0)
+                        break;
+                    data += length;
+                    used += length;
+                    count++;
+                } while (count < amount);
+            }
+        }
+        asm("" : : : "r11", "r13");
+        if (initResult(job->m_filter.getNumber(), used + 4)) {
+            m_result->m_handle = message->m_handle;
+            m_result->m_first = message->m_first;
+            m_result->m_last = message->m_last;
+            m_result->m_amount = message->m_amount;
+            m_result->m_options = message->m_options;
+            if (used) {
+                if (count < amount) {
+                    if (message->m_last > message->m_first) {
+                        m_result->m_last = message->m_first + count - 1;
+                        m_result->m_options |= 32;
+                    } else {
+                        m_result->m_last = message->m_first - count + 1;
+                        m_result->m_options |= 64;
+                    }
+                }
+                char *end = 0;
+                m_result->m_size = used + 4;
+                writeNumber(m_result->m_data, 4, &end, count);
+                memcpy(m_result->m_data + 4, message->m_data + 4, used - 4);
+            }
+            dumpMessage();
+            sendResult();
+        } else {
+            navTrace(&limTrace, 0, s_noMemory, job->m_filter.getNumber());
+        }
+    } else {
+        navTrace(&limTrace, 0, s_invalidHandle, message->m_handle, job->m_filter.getNumber());
+        initResult(job->m_filter.getNumber(), 0);
+        sendResult();
+    }
+    return 0;
+}
+
 CLimTryBestMatch::CLimTryBestMatch(SNavDataQueue *results, SNavDataQueue *writer, int index, int reader, CLimPoiSearcher *searcher)
     : CLimFunction(results, writer, index, reader, searcher), m_listSize(1104)
 {

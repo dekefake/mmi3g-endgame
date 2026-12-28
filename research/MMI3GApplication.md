@@ -3346,7 +3346,7 @@ Parked:
   `08e9041c` getDatabaseNameKind, `08e94b0c` SCdmTraceValue::set.
 - Block layout: `08e936c4` matchIniLine 17, `08e94368` openFiles 63, `08e948e0` CCdmDatabaseFiles::read (stack slots of file and retries swapped)
   (length check as two flags), `08e96bf0` searchDbInfo 12, `08e92208` getIsoStatus (second
-  `cmp/pz r0` after the stores), `08e9b398` CCdmAttachJob::execute 37.
+  `cmp/pz r0` after the stores).
 - `08ea4b34` getExternalPoiData 8: data pointer in r7, then copied to r0; result variable and early returns ruled out.
 - `08eaa03c` getPreviousTable 2: `mov #-1,r0` in a delay slot where ours has `nop`.
 - `08eb454c` unloadDestinations 12: loops are right, the address of the unload function goes through r2, ours r1; return types and
@@ -3414,9 +3414,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   - `08ef5340` (`mostReadTexts` of mmi_most_strlist), 392 against 390: reload registers rotate. `!iterator->m_current` through an inline
     helper with an `if` for the first use gives the right size and the separate zero of the first stores, with that zero in r2 for r0. Ruled out:
     2600 orders of the first statements, 0 or the length for the two sizes.
-  - `08eff93c` (`CLimTryBestMatchPlus::handleLwtResult`), 298 against 300: only the first `if (amount)` test and `r10`/`r11` are left with a
-    `result = 0` set inside the `if (message->m_handle)` arm (it is the zero kept in r11) and `while (count < amount)`. With a guard around the loop
-    the second test loads its own zero. Ruled out: `&&` in the loop, `amount != count`, `do`/`for` forms, `count` or `used` set from `result`.
   - `08f02818` (`CLimDetailGet::handleRequest`), 309 against 310, 39 lines from one store: `data->m_flags = 0` has the base in r0 and the offset in
     r1, which makes r0 a reload register for the whole function. Ruled out: orders, chained assignment, `result` as the zero, inline setters and
     `isSet(0)`, pointer, reference and `job->m_data` as the base.
