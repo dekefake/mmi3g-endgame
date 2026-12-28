@@ -20,7 +20,7 @@ qnx_stub sdk15.sizes libsocket.so.2 libm.so.2 libecpp-ne.so.4 libc.so.2
 python3 -I "$src/crcTable_gen.py" > crcTable.inc
 ndrflags="-O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing
     -fno-zero-initialized-in-bss"
-parked=(CIOSRoot dumpIds CResMgr CResMgr_sendReadReply)
+parked=(CIOSRoot dumpIds)
 mapfile -t names < <(printf '%s\n' "${parked[@]}"; awk '$1 == "file" { for (i = 2; i <= NF; i++) print $i }' "$src/objects.txt")
 jobs=${BUILD_JOBS:-$(nproc)}
 pids=()

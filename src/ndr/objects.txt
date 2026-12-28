@@ -35,76 +35,7 @@ file CCommandProcessor CConfigLogger CParserFactory CBinaryParser CTextParser CP
 file SensorPhalanx SensorVersion GyroBiasKalman GyroKalman GpsCheck CIFFDataBlock
 file WheelData WheelPolarity WheelSensor SenGps SensorMsg UbxMessage GpsNormalizer UbxMessageId navsensors
 file navsensors_ubx navutil tokStrings tokenizer encodeId CDrCore logstream CSemaphore CMutex CMutex_init
-object
-d_08096280
-early d_0809a8fc 0 1 2
-early d_0809a908 0 1 2
-FUN_0808235c
-FUN_080823c4
-FUN_08082460
-FUN_0808247c
-_Z14logDetachErrorPKc
-FUN_080824ac
-FUN_08082584
-FUN_080825a4
-FUN_080826b4
-FUN_080827d0
-FUN_08082940
-FUN_08082a18
-FUN_08082a6c
-FUN_08082a98
-FUN_08082bec
-FUN_08082bfc
-FUN_08082cd4
-FUN_08082d3c
-FUN_080830a8
-FUN_08083134
-FUN_080831d0
-FUN_0808327c
-FUN_080833b8
-FUN_080833d0
-FUN_080833e0
-FUN_08083420
-FUN_08083440
-FUN_080834a4
-FUN_080834fc
-FUN_08083518
-FUN_08083544
-FUN_08083588
-FUN_08083600
-_Z13logAllocErrorv
-_Z14logAttachErrorPKc
-FUN_08083690
-FUN_08083998
-FUN_080839b8
-FUN_080839dc
-FUN_08083a4c
-FUN_08083a9c
-FUN_08083afc
-FUN_08083b5a
-FUN_08083b8c
-FUN_08083bda
-FUN_08083c16
-FUN_08083c4c
-FUN_08083c86
-FUN_08083cc6
-FUN_08083cf4
-FUN_08083d70
-FUN_08083da0
-FUN_08083dbc
-d_080968e8
-d_0809a8bc
-d_0809a8d4
-d_0809a8ec
-d_0809a8f0
-d_0809a8fc
-d_0809a908
-d_080a3a08
-.ctors FUN_08083da0
-.dtors FUN_08083dbc
-object
-d_080a3c38
-d_080a3c40
+file CResMgr
 file hfsConfigure CHfsDevice CHfsTree hfsIo CIDNodeList CAttribPool CDirNode CIDNode CNode hfsIndent CHfsObject
 file CDirEntry CValueQueue CSocketBase CSeAct COperator CDiagState CDebug CComponent multicore_open multicore_wait
 file multicore

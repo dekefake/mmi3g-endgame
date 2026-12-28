@@ -376,9 +376,6 @@ through `tools/regroup.py` with the `object` blocks of `src/ndr/objects.txt`:
 
 - `CIOSRoot.cc` and `dumpIds.cc` are one file (strings, order), but `sortList` (0x8048ef8) matches only with the second cse pass and
   `dumpIds` only without it. 72 shapes of `sortList` tried.
-- `CResMgr.cc` and `CResMgr_sendReadReply.cc` are one file: `sendReadReply` has three registers rotated (count, ocb, result) under the
-  file's flags. About 1000 shapes tried. The singleton of `CResMgr::instance` has a `.bss` of its own (no padding ahead of
-  `hfsConfigure.cc`'s), so `instance` was inline.
 
 `CHfsNodes.cc` is not built: all its functions are in the other `CHfs*`, `CIDNode*` and `CNode` sources.
 `tools/ndrcheck.py` reports `hfsConfigure.cc`'s 0x808453c (it counts the static initializer behind it) and cannot compile `multicore.cc`
