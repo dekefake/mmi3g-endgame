@@ -1,7 +1,7 @@
 # Video files
 
-MP4 videos from SD card on the 3G High, built the way the 3G+ (K0942) does it. USB and discs go through the same code
-but were not tried. The Basic has no DSP that decodes video.
+MP4 videos from SD card on the 3G High, built the way the 3G+ (K0942) does it. USB works too; discs go through the same
+code but were not tried. The Basic has no DSP that decodes video.
 
 ## Formats
 
@@ -66,13 +66,16 @@ branches of `CFileVideo`'s configure and the `format{}` section of `iom.cfg`.
 
 ## Tests
 
-Bench 3G High (mitchamador, PR #34, 2026-12-28), before the changes to MP3, aspect ratio, line width and picture times:
+Bench 3G High (mitchamador, PR #34, 2026-12-28), first build:
 
-- H.264 720x304 at 60 fps with AAC, made with the command above without `-r 30`: plays, picture ahead of the sound.
+- H.264 720x304 at 30 fps with AAC: plays, picture ahead of the sound.
 - MPEG-4 Simple Profile 720x306 at 30 fps with MP3: striped picture. The MP4 had no sound, ran too fast and was
   stretched; the AVI was letterboxed. A 3G+ plays both.
 
-Nothing has been retried on a unit since.
+With MP3 in MP4, the aspect ratio, the 800-wide lines and the picture times added: picture and sound in step, MP4 sound
+plays, the same files play from USB. MPEG-4 still looked interlaced; its field order was changed after that ("Field
+order" in `NvDspCodecs.md`) and not retried. PAL, DVD and Android Auto were not reported on. A 3G+ does not play a 60 fps
+file and grays it out in the list; none was tried on a 3G High.
 
 Emulator (2026-12-28), clips with a seconds counter and a tone per file:
 
@@ -96,4 +99,4 @@ The emulator's DSP model differs from the unit in ways that matter here:
 - Its H.264 reset forgets the SPS and PPS. Whether the DSP does is not known.
 - It does not decode MPEG-4.
 
-Not tried on a car, nor were the speed limit that hides the picture, USB, discs and wmv, asf, mpg and mov files.
+Not tried on a car, nor were the speed limit that hides the picture, discs and wmv, asf, mpg and mov files.

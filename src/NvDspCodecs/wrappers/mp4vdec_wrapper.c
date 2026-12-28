@@ -244,7 +244,7 @@ int mp4vdec_process(Codec *codec, unsigned *consumed)
         mp4vdec_frame->scan = SCAN_BY_FIELD_ORDER;
         mp4vdec_frame->pts = out_args.outputID;
         mp4vdec_frame->pts_valid = mp4vdec_frame->pts != 0 ? 1 : 0;
-        mp4vdec_frame->field_order = out_args.field_order;
+        mp4vdec_frame->field_order = TOP_FIELD_FIRST(out_args.field_order);
         mp4vdec_frame->repeat = out_args.repeat;
         video_display_queue_picture(codec, mp4vdec_frame);
         decoder->need_frame = 1;
@@ -269,7 +269,7 @@ int mp4vdec_process(Codec *codec, unsigned *consumed)
             mp4vdec_frame->scan = SCAN_BY_FIELD_ORDER;
             mp4vdec_frame->pts = out_args.outputID;
             mp4vdec_frame->pts_valid = mp4vdec_frame->pts ? 1 : 0;
-            mp4vdec_frame->field_order = out_args.field_order;
+            mp4vdec_frame->field_order = TOP_FIELD_FIRST(out_args.field_order);
             mp4vdec_frame->repeat = out_args.repeat;
             video_display_queue_picture(codec, mp4vdec_frame);
             decoder->need_frame = 1;

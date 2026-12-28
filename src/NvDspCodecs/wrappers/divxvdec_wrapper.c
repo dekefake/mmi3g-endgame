@@ -231,7 +231,7 @@ int divxvdec_process(Codec *codec, unsigned *consumed)
         divxvdec_frame->scan = SCAN_BY_FIELD_ORDER;
         divxvdec_frame->pts = out_args.outputID;
         divxvdec_frame->pts_valid = divxvdec_frame->pts != 0 ? 1 : 0;
-        divxvdec_frame->field_order = out_args.field_order;
+        divxvdec_frame->field_order = TOP_FIELD_FIRST(out_args.field_order);
         divxvdec_frame->repeat = out_args.repeat;
         video_display_queue_picture(codec, divxvdec_frame);
         decoder->need_frame = 1;
@@ -256,7 +256,7 @@ int divxvdec_process(Codec *codec, unsigned *consumed)
             divxvdec_frame->scan = SCAN_BY_FIELD_ORDER;
             divxvdec_frame->pts = out_args.outputID;
             divxvdec_frame->pts_valid = divxvdec_frame->pts ? 1 : 0;
-            divxvdec_frame->field_order = out_args.field_order;
+            divxvdec_frame->field_order = TOP_FIELD_FIRST(out_args.field_order);
             divxvdec_frame->repeat = out_args.repeat;
             video_display_queue_picture(codec, divxvdec_frame);
             decoder->need_frame = 1;
