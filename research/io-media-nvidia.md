@@ -1052,12 +1052,6 @@ they wait for a separate agent with a fresh approach.
   memcpys `extra` bytes when non-zero, called with `out = 0, extra = 0`; the `mov #0; tst` lookup from a `static
   inline nvrm_find(id, dev)` returning the node or 0. The RM control senders (`nvrm_query.cc`, `nvrm_program.cc`) keep the
   pointers as `unsigned long long` and take the data address once in the alloc case and again after the `switch`.
-- Parked: `FUN_0815a4a0` (`park/nvrm_alloc.cc`, the resource-manager alloc): right size, calls, branches and stack
-  slots; 192 halfwords differ, registers only (cases 9 to 11 stand in the order 11, 10, 9 in the source). Reload picks its registers in rotation from the
-  set the whole function needs; the firmware's `clrt; movt r0; mov.l r0,@r8` in case 2 fits the set r0-r2, the draft
-  also needs r3 for `cached |= ((*attr >> 25) & 3) == 1` and for `pg = addr - base` in case 6/13. A separate local for
-  the first clears that one; about 140 type, order and one/two-step forms of `off`, `base` and `pg` do not clear the
-  second without changing the size.
 - `nvrm_open.cc`: the version struct's `c` takes the first `devctl`'s zero argument through an r9-pinned `zero`
   (the second `devctl` gets a plain `0`), and the version test reads the high word as `((int *)&v.a)[1]`.
 

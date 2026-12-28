@@ -16441,3 +16441,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A zero loaded on its own next to a real word in a message** (`mov #0` far from its store, the pair stored together) is a 64-bit argument: an inline sender taking
   `unsigned long long ts`, called with an `(unsigned)` value (`nedl_worker_idle.cc`, 176 to 0). The rest was the pointer type of a neighbouring field (`int *`, not
   `void *`) and a union for the argument words, which decide ties between the stores in the scheduler.
+- **Registers only, nothing else differs, in a function full of `switch` arms: the order of the arms (and of an error block) in the source is wrong.** Reload hands out its registers in
+  rotation in RTL order, which is source order, while block reordering hides it in the listing. `nvrm_alloc.cc` went 192 to 0 on order alone: the `fail:` block sits inside the
+  last `if (err) { fail: ... }` ahead of the success tail, the arms go 1, 2, 14, 6, 10 and 10, 11, 9, `case 12` comes before `case 6`, then the statements inside each arm. To find the
+  spot, take the first block in RTL order whose rename picks differ, then permute the arms from there on, one `switch` at a time. A diagnosis-only `cc1plus` that forces one insn's
+  reload register shows how far the rotation is off.
+- **A store that is merged into another arm's identical store before renaming** (both use the same two registers in the original) fixes the reload register of that value.

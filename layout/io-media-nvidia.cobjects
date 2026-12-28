@@ -1394,6 +1394,7 @@
 08159960 src/io-media-nvidia/dsp_md5.cc
 08159ba0 src/io-media-nvidia/dsp_md5_sum.cc
 08159c00 src/io-media-nvidia/dsp_md5_transform.cc
+0815a4a0 src/io-media-nvidia/nvrm_alloc.cc
 0815b060 src/io-media-nvidia/nvrm_free.cc
 0815b5a0 src/io-media-nvidia/nvrm_query.cc
 0815b940 src/io-media-nvidia/nvrm_program.cc
