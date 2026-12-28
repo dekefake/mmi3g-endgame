@@ -658,6 +658,14 @@ def listed(path):
     return out, sources
 
 
+def changed(path):
+    if not os.path.isfile(path):
+        return set(), set()
+    lines = [line.split() for line in open(path)]
+    return ({p[1] for p in lines if p and p[0][0] != "#"},
+            {p[2] for p in lines if p[:2] == ["#:", "patch"]})
+
+
 def work(job):
     kind, args = job
     return kind, args[0], defined(*args) if kind == "defined" else spelled(*args)
@@ -676,7 +684,8 @@ def main():
     with fork.Pool() as pool:
         for path, *head in pool.imap_unordered(parse_header, [f for f in files if f.endswith(".h")], 16):
             HEADERS[path] = head
-    found = {s[0] for s in sources}
+    pinned, patched = changed(layout + ".pinned")
+    found = {s[0] for s in sources} | pinned
     included = {os.path.normpath(os.path.join(os.path.dirname(h), i)) for h in HEADERS for i in HEADERS[h][1]}
     for f in sorted(set(files) - HEADERS.keys() - found - included):
         findings.append((f, 1, "not listed in " + cobjects))
@@ -705,6 +714,8 @@ def main():
             findings.append((path, line, "FUN_%08x is no function" % a))
     order = {s[0]: i for i, s in enumerate(sources)}
     for label, where in owners.items():
+        if label in patched:
+            where = {path: line for path, line in where.items() if path not in pinned}
         if len(where) > 1 and any(where.values()):
             first, *more = sorted(where, key=order.get)
             for path in more:
