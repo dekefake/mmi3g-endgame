@@ -16477,3 +16477,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   same type, so one of them is `unsigned` (`nv_gdc_frame_i8.cc`: `unsigned left, top;`, 220 to 0). Swapping the operands also stops the merge, but gives the loads the wrong order.
 - **Compare every jump target of the original with the draft before trying forms**: here the `memset` arm rejoined ahead of `dequant8`, not behind it, so the draft had a call in the
   wrong arm and four rounds went into the registers of a function that did something else.
+- **`mov.l r6,@r0; nop` ahead of a join, `& 0xffff` as `and` and the same mask loaded twice**: two register arguments are one `unsigned long long`. `(int)(key >> 32)` leaves the `nop`, and
+  `unsigned long long session = key & 0xffff; m_session = session;` keeps the 64-bit mask apart from the 32-bit constant of the test behind it. `mov r4,r0` at the top is
+  `return *this;`: callers that build an object with it do not make it a constructor (`CMostHandle::assign`, 40 bytes parked since the start).
