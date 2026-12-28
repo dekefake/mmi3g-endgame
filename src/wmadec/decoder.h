@@ -61,7 +61,7 @@ struct channel_info {
     s16 subframe_index;
     s16 subframe_end;
     s16 subframe_count;
-    u8 unknown4[2];
+    s16 coefficient_count;
     s16 current_size;
     s16 previous_size;
     s16 next_size;
@@ -69,35 +69,35 @@ struct channel_info {
     s16 reserved136;
     s16 reserved138;
     s16 reserved140;
-    u8 unknown5[6];
+    u8 unknown4[6];
     s16 subframe_length;
-    u8 unknown6[2];
+    u8 unknown5[2];
     float *reconstruction_origin;
     int *coefficients_origin;
     float max_escape;
     int quant_modifier;
     int channel_scale;
-    u8 unknown7[4];
+    u8 unknown6[4];
     int reserved176;
-    u8 unknown8[4];
+    u8 unknown7[4];
     u8 channel_quant;
-    u8 unknown9[7];
+    u8 unknown8[7];
     struct run_levels *history;
     int mask_size;
     int mask_bands;
     int mask_step;
     int resample_mask;
-    u8 unknown10[1284];
+    u8 unknown9[1284];
     int lms_history[40];
-    u8 unknown11[720];
+    u8 unknown10[720];
     s16 lms_count;
-    u8 unknown12[2];
+    u8 unknown11[2];
     struct lms_predictor lms[4];
-    u8 unknown13[4];
+    u8 unknown12[4];
     int lms_shift;
-    u8 unknown14[28];
+    u8 unknown13[28];
     int lms_sums[4];
-    u8 unknown15[12];
+    u8 unknown14[12];
 };
 
 struct player {
@@ -143,7 +143,8 @@ struct player {
     int bit_reservoir;
     u8 unknown15[8];
     s16 coefficient;
-    u8 unknown16[6];
+    u8 unknown16[2];
+    int coded_size;
     int samples_per_frame;
     u8 unknown17[12];
     int size_count;
@@ -193,7 +194,8 @@ struct player {
     int transform_shift;
     int full_skip;
     int half_size;
-    u8 unknown30[12];
+    int cutoff;
+    u8 unknown30[8];
     int (*next_run)(struct bitstream *stream, struct channel_info *info, int table);
     u8 unknown31[28];
     void (*set_sample)(int value, u8 *data, struct player *player, int index);
@@ -222,9 +224,9 @@ struct player {
     int first_frame;
     u8 unknown40[12];
     int reserved724;
-    int reserved728;
+    int count_lost;
     int reserved732;
-    int reserved736;
+    int packet_lost;
     int reserved740;
     int reserved744;
 };
@@ -258,17 +260,21 @@ struct audio_decoder {
     struct channel_info *channel_infos;
     u8 *subframe_configs;
     int lost;
-    u8 unknown0[4];
+    s16 frame_count;
+    s16 first_frame;
     int reserved20;
-    u8 unknown1[8];
+    u8 unknown0[8];
     int reserved32;
     int reserved36;
     int reserved40;
-    u8 unknown2[8];
+    u8 unknown1[8];
     int reserved52;
     int reserved56;
     int reserved60;
-    u8 unknown3[56];
+    u8 unknown2[4];
+    int reservoir_bits;
+    int reservoir_size;
+    u8 unknown3[44];
     int group_count;
     struct channel_group *groups;
     u8 unknown4[24];
@@ -338,6 +344,8 @@ struct audio_decoder {
 #define PACKET_HEADER_BITS(player) \
     ((player)->version <= 2 ? ((player)->bit_reservoir ? (player)->frame_size_bits + 11 : 0) \
                             : (player)->frame_size_bits + 6)
+
+#define FRAME_SIZE_BITS(player) (*(int *)&(player)->frame_size_bits)
 
 #define packet_header_bits(player) low_byte(PACKET_HEADER_BITS(player))
 

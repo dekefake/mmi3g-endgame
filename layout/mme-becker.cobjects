@@ -508,3 +508,9 @@
 0808dc80 src/wmadec/decode_drc.c
 0808fa40 src/wmadec/subframe_recon.c
 08090300 src/wmadec/discard.c
+08085f20 src/wmadec/asf/load_description.c
+08086460 src/wmadec/asf/load_extended.c
+08086980 src/wmadec/asf/load_marker.c
+08086f80 src/wmadec/asf/load_metadata.c
+08087980 src/wmadec/asf/packet_header.c
+08087f60 src/wmadec/asf/payload_header.c

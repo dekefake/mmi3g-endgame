@@ -19,13 +19,13 @@ int next_payload(struct wma_file *file)
             }
             if (result != ASF_OK)
                 return ASF_BAD_PACKET_HEADER;
-            if (file->error_correction && file->opaque)
+            if (file->packet.error_correction && file->packet.opaque)
                 break;
             file->state = 4;
             file->payload_index = 0;
             break;
         case 4:
-            if (file->payload_index >= file->payload_count) {
+            if (file->payload_index >= file->packet.payload_count) {
                 file->state = 3;
                 break;
             }
@@ -34,24 +34,24 @@ int next_payload(struct wma_file *file)
                 file->state = 7;
                 break;
             }
-            file->data_offset = file->payload_header_offset + file->payload_size - file->payload_bytes;
-            if (file->replicated_size != 1) {
+            file->data_offset = file->payload.payload_header_offset + file->payload.payload_size - file->payload.payload_bytes;
+            if (file->payload.replicated_size != 1) {
                 file->state = 5;
-                file->compressed = 0;
+                file->payload.compressed = 0;
             } else {
                 file->state = 8;
-                file->compressed = 1;
+                file->payload.compressed = 1;
             }
             break;
         case 5:
-            if (file->payload_stream != file->stream) {
+            if (file->payload.payload_stream != file->stream) {
                 file->state = 7;
                 break;
             }
             file->payload_offset = file->offset + file->data_offset;
             file->new_block = 1;
             file->block_left = file->block_align;
-            file->payload_left = file->payload_bytes - file->block_left;
+            file->payload_left = file->payload.payload_bytes - file->block_left;
             if (file->protected)
                 return ASF_NO_LICENSE;
             file->state = 6;
@@ -61,15 +61,15 @@ int next_payload(struct wma_file *file)
             file->state = 4;
             break;
         case 8:
-            if (file->payload_stream != file->stream) {
+            if (file->payload.payload_stream != file->stream) {
                 file->state = 7;
                 break;
             }
             file->payload_offset = file->offset + file->data_offset;
             file->new_block = 1;
             file->block_left = file->block_align;
-            file->sub_offset = 0;
-            file->sub_state = 1;
+            file->payload.sub_offset = 0;
+            file->payload.sub_state = 1;
             if (file->protected)
                 return ASF_NO_LICENSE;
             file->state = 6;

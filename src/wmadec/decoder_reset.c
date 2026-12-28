@@ -93,8 +93,8 @@ int audecReset(struct audio_decoder *decoder)
             player->infos[channel].subframe_end = 0;
         }
         player->reserved724 = 0;
-        player->reserved728 = 0;
-        player->reserved736 = 0;
+        player->count_lost = 0;
+        player->packet_lost = 0;
         player->reserved732 = 0;
         player->reserved740 = 0;
         player->reserved744 = 0;
