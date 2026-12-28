@@ -194,8 +194,6 @@ Not tried: `drcInit`, `drcProcess`, `prvInverseQuantizeMidRate`.
 
 Parked, closest first (halfwords that differ, what differs, what was ruled out):
 
-- `prvLpcJLoopBottom` 2: `*sine = *previousSine + step * c` leaves the sum in the register of the loaded `*previousSine`, ours
-  in the one of the product. Operand orders, separate variables for product and sum and `inline` ruled out.
 - `prvDecodeTransformOnOffInfo` 21: `state` and `&state->...` swap r12/r13. Pointer-to-element spellings of each of the nine
   group accesses, separate pointers and declaration orders change nothing.
 - `prvGetFramePCM` 27: `size * 3 / 2` keeps `shld -31` for its sign, ours folds it to `subc; sub`. Operand orders, types of

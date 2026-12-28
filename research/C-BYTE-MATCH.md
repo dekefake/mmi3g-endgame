@@ -16774,3 +16774,22 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **Spilled element pointers stepped right after their use, where ours steps them all at the loop's end** (GCC 2.95 `-O2`, unrolled loop): the second loop pass turned the reduced pointers
   back into offsets of the walking pointer. It cannot when the walking pointer starts as a copy of another variable, `short *base = p->coefs; ... short *walk = base;`, with one statement
   in between (a copy right behind the load is folded away). Two walking pointers with the same start, one for the even and one for the odd elements, give the register order 6 4 2 7 5 3 1.
+
+### Ties, spills and reduced loops (GCC 2.95 `-O2`, mme-becker's WMA decoder)
+
+- **A product or sum ends up in the register of the other operand (`fadd fr2,fr1` against `fadd fr1,fr2`)**: regmove ties the result to an operand that dies there. It leaves a
+  `const` parameter or local alone (`const float step`), and it stops at a loop note or when the result is set again (`prvLpcJLoopBottom`).
+- **Embedded assignments fix the order of address stores**: `c[14] = (e = 1.0f + a[7]) + (t = a[3] * k);`. Hoisted addresses are stored in the order in which the source first mentions them (`prvLpcToSpectrum`).
+- **Float registers rotated**: one temporary is reused by a later block, or one `angle` variable holds several constants. A sum passed to a call as its own variable (`position = a + b`) changes the
+  register the call address is loaded into.
+- **Two steppers for `i * sizeof(T)` where the original has one**: `loop.c` never combines a multiple that is used only once. `p = &a[i]; p->count = 0;` uses one multiple twice, because cse writes the
+  store as `@(offset,base)`; `a[i].count = 0` beside `p = &a[i]` makes two (`prvEntropyDecodeChannelXform`).
+- **An index register tied to a dying variable**: set the index in two steps (`offset = size >> 7; offset <<= 2;`), then regmove leaves it alone.
+- **An `if`/`else` that sets a loop's start to 1 or 0 becomes `movt`, or the 0 moves ahead of the test**: each arm holds a second statement. `data[i] = data[i];` in both arms is gone after cse
+  but keeps the branches (`prvDecodeSubFrameChannelResidueMono_Unified_MLLM_Or_PLLM`).
+- **A value stored to a stack slot that is never read back**: a pseudo that reload evicted from its register. Values evicted from the same hard register share a slot, so the slot does not
+  prove that two loops use the same variable (`prvDecodeTileHdr`).
+- **Several zero initialisers, one of them with a register of its own**: the order of the initialisers decides which one gets it. Try them in all orders.
+- **A field address that is reduced in a loop only in ours**: an instruction count in `loop.c` decides it. `do { left--; bit = 1 << left; } while (0);` around the first statements of the body changes it.
+- **Only registers differ and the block structure matches**: hill-climb over scopes, shared counters, statement order and operand order, keeping the best few (`prvFFT4DCT`). What it finds has odd
+  types and forms: reset each one to the plain form afterwards and keep those that still match.
