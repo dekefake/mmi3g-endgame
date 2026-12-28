@@ -1,6 +1,6 @@
 #include "decoder.h"
 
-int prvDecodeQuantStepV2(struct DecodeState *state)
+int prvDecodeQuantStepV2(struct DecodeState *state, int *bits)
 {
     int result;
     struct Decoder *decoder = state->decoder;

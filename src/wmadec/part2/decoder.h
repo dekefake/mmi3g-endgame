@@ -75,7 +75,8 @@ struct Channel {
     float *weights;
     int *lossless;
     float *samples;
-    unsigned char reserved_44[8];
+    int maskMax;
+    int stereoCoded;
     short outputStart;
     unsigned char reserved_4e[42];
     short subFrame;
@@ -99,7 +100,8 @@ struct Channel {
     unsigned char reserved_b9[3];
     float quantStepModifier;
     struct SubFrameLayout *layout;
-    unsigned char reserved_c4[8];
+    int maskSize;
+    int maskBands;
     int newMask;
     int maskSent;
     unsigned char reserved_d4[1124];
@@ -185,11 +187,12 @@ struct DecodeState {
     unsigned char reserved_18[12];
     int blockState;
     int headerState;
-    int lmsState;
+    unsigned int lmsState;
     unsigned int lmsCoefState;
     int frameState;
     int runState;
-    unsigned char reserved_3c[16];
+    int skipBits;
+    unsigned char reserved_40[12];
     unsigned int residueState;
     int golombState;
     int signState;

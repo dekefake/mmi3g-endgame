@@ -1,6 +1,6 @@
 #include "decoder.h"
 
-int prvDecodeMaskHeaderV3_Channel(struct DecodeState *state, int index)
+int prvDecodeMaskHeaderV3_Channel(struct DecodeState *state, int index, int *bits)
 {
     unsigned int value = 0;
     int result;
@@ -38,7 +38,7 @@ exit:
     return result;
 }
 
-int prvDecodeQuantStepV3(struct DecodeState *state)
+int prvDecodeQuantStepV3(struct DecodeState *state, int *bits)
 {
     int result = 0;
     struct Decoder *decoder = state->decoder;
