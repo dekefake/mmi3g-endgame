@@ -15791,3 +15791,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   passes did not turn round, because its body was removed only later. Two asm statements that use each other's output (`__asm__("" : "=r"(a) : "0"(b)); __asm__("" : "=r"(b) : "0"(a));`)
   survive until the life pass and then vanish (a single dead one goes much earlier). An instruction after a `bt` without slot that also starts the exit block is
   an annulled slot: the branch is predicted not taken, so `__builtin_expect(count <= 0, 1)` (`tmcMatchesSelection`, 4 to 0 after 300 forms).
+- **`this` and a local's address swapped between two call-saved registers, `this` a hair ahead**: work through a copy (`T *self = this; __asm__("" : "+r"(self));`), which loses the entry
+  copy's use and is not `REG_EQUIV` to the argument (`updateRouteZoomability`, 16 to 0 after 680 orders).

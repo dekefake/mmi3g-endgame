@@ -10348,6 +10348,7 @@ split src/MMI3GApplication/mapviewer/CGMapViewerApp_events.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_queued.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_locations.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_views.cc
+split src/MMI3GApplication/mapviewer/CGMapViewerApp_routeZoomability.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_routeCards.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_personalDestinations.cc
 split src/MMI3GApplication/mapviewer/CGMapViewerApp_pois.cc

@@ -3269,11 +3269,6 @@ Parked functions, with the best attempt and what was ruled out:
   difference is the address of the first `readPosition` call (`r1`, ours `r0`), which shifts the turn of every reload up to the
   end of the arm. Not: mode inside the block, `type` declared before the position, an `int` copy of the type, a `switch`
   (54 lines), `operator>>` for the mode (24). The draft needs `CHBMemoryStream &` to compile against the header.
-- `08117df4` updateRouteZoomability, 16 lines, same length: `this` is in `r10` and the address of `route` in `r9`, ours the other way round.
-  Shape: `int type = m_routeVisibilities[i].m_type; route = m_position->route(type);`, the test `hid(m_isRouteHidden) == 0 && isZoomable == 1`
-  through an inline getter, then `showFeatures(features, 0, 1, 1)`. Not: flag position, set order, helpers, named features, references,
-  680 orders of declarations and statements, 12 flags. The route's address loses to `this` by a hair (priority .21 to .25, one more use in the loop would
-  do); `const CGMapFeatureInfo &r = (route = ...)` gets everything but an extra `mov r0,r9` (2 lines).
 
 ## Navigation and TMC controllers (0x8590000-0x85c0000, `nav/`)
 
