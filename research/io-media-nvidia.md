@@ -1594,12 +1594,8 @@ they wait for a separate agent with a fresh approach.
 - `nv_h264p_pps.cc` (0x81cf4a0) has two function-scope counters: `i` for the slice-group-id and scaling-list loops,
   `j` for the run-length and rectangle loops; with its own counter the run-length loop swaps `i` and the hoisted
   `0x7e0c` in r9/r10.
-- Parked in `park/`:
-  Large context derivations are left in asm. The CAVLC macroblock_layer `nv_h264p_mb_cavlc.cc` stores
-  `cbp % 16` before `cbp / 16`, its CABAC twin the other way round. **Hard-parked.** Rounds h2, h4, h12, hp12.
-  h12: `p` laundered at the top of the `i8` loop, of the `i4` body or after the call (to stop the hoisting) is
-  387-445 against 341; `c` as a `char *` cast instead of `&p->ctx` gives the same code.
-  hp12: three `__builtin_expect` changes, 261/133 to 246/106 ld.py lines.
+- The CAVLC macroblock_layer `nv_h264p_mb_cavlc.cc` stores `cbp % 16` before `cbp / 16`, its CABAC twin the
+  other way round.
 - `nv_h264_cabac_cbp_luma.cc` (0x81d9b60): the non-MBAFF neighbours are `!x ? a : top` (the original loads `a`'s
   offset first), and each neighbour test puts the current-macroblock `!bits[blk]` arm last (`if (mb != top) {
   ... } else`), so regrename reaches that block after the other arms' ticks.
@@ -1626,13 +1622,6 @@ they wait for a separate agent with a fresh approach.
   argument, so the flag tests load straight into r6.
 - `nv_h264_slice_mbinit.cc` (0x81d7780): the `mov r3,r7` before the mbaff test is a `dm = &x->dim` local
   assigned after the flag load and used only by the MBAFF loop, with `-fno-gcse` (cprop would merge the copy).
-- Parked in `park/`:
-  **Hard-parked.** Rounds h2, h4, h12. `nv_h264_cabac_residual.cc` (`FUN_081d6740`, CABAC residual dispatch, 253 of 480 with `-fno-gcse -fno-function-cse` and shared `b8`, without `-fno-strict-aliasing`; prologue
-  and branches match; every loop sits one register off, the 4x4 path's `1 << b8` goes to a callee-saved register
-  instead of r4, the 16x16 path forms `blk` as `b8*128` where the original multiplies `(b8*4)*32`, and hoists the
-  call address; `n = b8 * 4` in that path makes the outer loop reduce `n`).
-  h12/neon5: `cbp & (1 << b8)` without `m`, a `k = b8 * 4 .. b8 * 4 + 4` loop, an `i = b8 * 4 + k` local, one
-  16-step loop for the 16x16 path, 1D/3D `blk`, unsigned counters, inline `cbf |=` without `r`, and chroma 2-step loop ruled out (254-317; draft is 253).
 - `nv_h264_cabac_resid8.cc` (0x81d6dc0, 8x8 residual): the zero-level arm first with a plain test, `lev = 0` before
   the `eq1` update, `eq1 = 0` before the `gt1` update, an asm use of `k` after the unary loop, and a plain `int s =
   -fz_sign(this); c[i] = (lev ^ s) + s + 1;` (a `"+m"`-laundered or hard-register `s` puts the sum in a new

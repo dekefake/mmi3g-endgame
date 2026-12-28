@@ -1894,6 +1894,7 @@
 081d6020 src/io-media-nvidia/nv_h264_cavlc_run_before.cc
 081d6100 src/io-media-nvidia/nv_h264_cavlc_coeff_token.cc
 081d63e0 src/io-media-nvidia/nv_h264_cavlc_read.cc
+081d6740 src/io-media-nvidia/nv_h264_cabac_residual.cc
 081d6b00 src/io-media-nvidia/nv_h264_cabac_resid.cc
 081d6dc0 src/io-media-nvidia/nv_h264_cabac_resid8.cc
 081d6fc0 src/io-media-nvidia/nv_h264_cabac_coef.cc

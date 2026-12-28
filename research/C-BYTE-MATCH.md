@@ -15779,3 +15779,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   loop change it: `if (flags & 16) return 1; return 0;` as inline accessor instead of `return flags & 16;` compiles to the same test but counts more
   (`nv_h264p_residual.cc`, 157 lines to 0).
 - Loops far apart sharing one counter variable decide its register: try every assignment of the few counters to the loops.
+- Every block matches but the renamed registers and small scheduling ties differ from some block on: the source has the `if`/`else` the other way round
+  (`if (kind != 5) {...} else {...}`). The layout can be the same, but the renamer walks the blocks in source order. Try both arms of every `if`
+  (`nv_h264_cabac_residual.cc`, 131 lines to 0).
