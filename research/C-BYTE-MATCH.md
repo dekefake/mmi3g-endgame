@@ -15931,3 +15931,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Two temporaries passed by reference have their stack slots swapped**: read which slot goes into which argument register before looking for a reason in the slot allocator.
   Temporaries get slots in argument order, so the first argument owns the lower slot: the draft had two arguments of the same type the wrong way round
   (`CISLitSearch::collectTexts`).
+- **A pointer or counter one reference short in global allocation** (`23.lreg`: 7 uses, 8 would change its rank): the source has a test behind the loop
+  that is always false and folds after allocation, `for (i = 0; i < o->count; i++) {...} if (i < o->count) return r;`. Find the place first
+  with one `__asm__ volatile ("" : : "r" (&o->count))` per position. If the picks of the renamer are then still off by a few ticks, let the
+  failures inside the loops `goto` one shared exit instead of returning there (`FUN_0811be40`, 52 to 0).
