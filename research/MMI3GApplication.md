@@ -3127,11 +3127,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   ordered differently. Ruled out: about 40 single flags, places and types of the counter, length helpers, `?:`.
 - `09286b90` (`CGMapNameManager::setModes`): 10 of 132 lines, only registers in the first loop: the pointer to `m_modes[i]`, the index and
   the second flag are in `r6`, `r7`, `r5`, ours `r7`, `r5`, `r6`. Ruled out: orders of the three clears, `|=`, `?:`, mode accessors.
-- `09285854` (`CGMapNameCollection::setTargets`): 93 points, registers and one stack slot (draft `out/drafts/09285854.cc`). Settled: the assert's test is an
-  inline `!(types >> type & 1)`, the list is filled through a named reference and passed on by its own name, `isChanged` is declared at the top. Left:
-  `x()` of the first trace loop is spilled in ours and in `r12` in the firmware. Ruled out: one counter for both trace loops, direct members in the traces, the usual flags.
-  Score 91 with `m_newTargets.count() > i` in the last loop. Also ruled out: about 2,300 mixes of one counter for all loops, a reference or locals for the
-  traced values, the type of `isChanged` and the forms of the last assignment. Draft `out/keep/09285854.cc`.
 - 09277bbc (`CGMapStyleCity::drawLabels`): 486 of 1024 lines. The label loops, the panel's bounds loop and the frame size match
   with label accessors (`left()`, `bottom()`), bit-fields for the panel byte and the height flag, and an `int` copy of the
   label count. Left: `100` hoisted out of the layout loop (r12), the order of the outer rectangle's point and size, and the

@@ -16298,3 +16298,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Two bytes loaded first and zero-extended only afterwards** (`mov.b @a,r3; mov.b @b,r1; extu.b r3,r3; extu.b r1,r1`): the loads are the sign extensions of `char` parameters of an inline
   helper that casts them inside, `makeWord(char low, char high) { return (unsigned char)high << 8 | (unsigned char)low; }`. `unsigned char` parameters or references extend each byte
   right behind its load. A member compared with the result needs a local of its own to be read ahead of the arguments (`CHBIpcDecoder::send`, 22 to 0 after 8,000 other mixes).
+- **A register argument loaded ahead of the stack arguments** although its value is read after the last call: GCC copies a register argument into a pseudo first when its rtx costs more than one
+  insn. `placed.m_target.m_x` through a local reference is `mem(p + 16)` and gets the copy; an accessor that returns `const int &` is `mem(reg)` and is read right at the call.
+- **A flag a draft carries is a guess like any other**: compare the cflags with those of the class's matched files first. `-fno-gcse` on the draft of `setTargets` had hidden the
+  structure; with the flags of its siblings, a counter per loop and `const T &target = targets[i];` ahead of the temporary it went from 52 to 0.
