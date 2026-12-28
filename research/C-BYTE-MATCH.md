@@ -16307,3 +16307,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A call's result kept out of `r0` (`mov r0,r1; mov r1,r6`) ahead of a float argument**: the arguments are loaded in their order, and loading a float constant takes `r0` for `mova`. If the result
   has to survive that, the float parameter comes before it: `setMaterial(material, float alpha, int isHighlighted)`. The registers `r4`-`r7` and `fr4`-`fr7` do not show how the two kinds are
   mixed, so the position of a float among the parameters is a guess to vary, first of all before trying forms of the caller.
+- **Constants loaded ahead of parameter loads, but stored behind them** (`mova; fmov` early, `fmov fr1,@r14` late): the scheduler never moves a load through an argument register over a store whose
+  address it cannot tell apart, so the loads come first in the source and the constant is a local declared before them: `index = vertex.index(); float height = 0; accessors = ...; Point point(height, 0);`
+  (`CGInterleavedSoarTerrain::setHeight`). Get all registers right first, whatever the line score says (24 was nearer than 20), then order the statements.
+- **An empty destructor or a user-written copy constructor moves stack slots** even if it never runs: keep both when a cleaned-up draft suddenly uses other offsets.

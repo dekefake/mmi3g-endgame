@@ -3270,7 +3270,6 @@ The drafts named `out/parked/` are not in the repository; the notes say what the
   structs with and without constructors, value initialisation (one 4 or 8 byte store), chains with every other member. The header of the draft is older than the
   one in the tree. Draft `out/keep/09378f90.cc`.
 
-`0935411c` `CGInterleavedSoarTerrain::setHeight` (sibling of `CGInterleavedSoarTerrain_fillArray.cc`, own file with
 `.rodata=0x09a14d4c` for the container key): size equal, 29 lines differ, all scheduling at the start (the firmware loads the
 proxy and the address of `find` ahead of the key's shifts) and `r2`/`r3` swapped in the two attribute reads. The stack slots
 need the read result to be a plain struct without a constructor. Ruled out: key as a class, a function or built in steps, order of the
