@@ -78,7 +78,7 @@ def main():
         place = "%s/%s" % (out, name)
         outputs = ["%s/%s" % (place, o) for o in [component["out"]] + component.get("outs", "").split()]
         if "build" in component:
-            component["build"](Component(ninja, folder, place, settings, places.get(orig.partition("/")[2])))
+            component["build"](Component(ninja, folder, place, fw, settings, places.get(orig.partition("/")[2])))
             missing = [o for o in outputs if o not in ninja.outputs]
             if missing:
                 raise SystemExit("%s/build.py does not build %s" % (folder, " ".join(missing)))

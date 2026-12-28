@@ -2,31 +2,44 @@ import os
 import re
 import shlex
 import shutil
+from glob import glob
 
-ENVIRONMENT = ["BINUTILS_2_16_1", "GCC_3_4_4", "QNX_INCLUDE"]
-PROGRAMS = {"python": "python3", "objcopy": "sh4-unknown-linux-gnu-objcopy"}
+from harman import Harman, cflags
+from runtime import ABS, CRT, Runtime
+
+ENVIRONMENT = ["BINUTILS_2_13_2_1", "BINUTILS_2_15", "BINUTILS_2_16_1", "BINUTILS_2_17", "GCC_2_95_3",
+               "GCC_2_95_3_QNX_NTO", "GCC_2_95_QNX_SRC", "GCC_3_3_5", "GCC_3_3_QNX", "GCC_3_3_QNX_SRC", "GCC_3_4_4",
+               "GCC_3_4_4_SJLJ", "GCC_3_4_4_SRC", "OPENQNX", "QNX_INCLUDE", "QNX_SLOG"]
+PROGRAMS = {"python": "python3", "objcopy": "sh4-unknown-linux-gnu-objcopy", "nm": "sh4-unknown-linux-gnu-nm"}
 VARIABLES = {
     "as": "$BINUTILS_2_16_1/gas/as-new -little",
     "ar": "$BINUTILS_2_16_1/binutils/ar",
-    "ld": "$BINUTILS_2_16_1/ld/ld-new -EL -m shlelf_nto",
-    "gcc344": "$GCC_3_4_4/gcc/xgcc -B$GCC_3_4_4/gcc/",
 }
+COMPILERS = {"2.95": "GCC_2_95_3", "nto2.95": "GCC_2_95_3_QNX_NTO", "3.3": "GCC_3_3_5", "q3.3": "GCC_3_3_QNX",
+             "3.4": "GCC_3_4_4", "sjlj": "GCC_3_4_4_SJLJ"}
 RULES = {
-    "cc": ("$gcc344 $flags -Wp,-MMD,$out.d -S -o $out $in", {"depfile": "$out.d", "deps": "gcc"}),
+    "cc": ("$xgcc $flags -Wp,-MMD,$out.d -S -o $out $in", {"depfile": "$out.d", "deps": "gcc"}),
     "as": ("$as $flags -o $out $in", {}),
     "as_objcopy": ("$as $flags -o $out $in && $objcopy $edit $out", {}),
     "ar": ("rm -f $out && $ar rc $out $in", {}),
-    "nonote": (r"sed '/^\t\.section \.note,/{N;d}' $in > $out", {}),
-    "sostub": ("$python tools/sostub.py --sizes-from $sizes $in $out > /dev/null", {}),
-    "ld_stub": ("$ld -shared -soname $soname -o $out $in", {}),
-    "ld_program": ("$ld -dynamic-linker /usr/lib/ldqnx.so.2 -z now -z nocombreloc -o $out $in", {}),
+    "ld": ("$ld -EL -m shlelf_nto $flags -o $out $in", {}),
     "run": ("$command", {}),
-    "qnx_info": ("$python tools/qnx_info.py $flags $in $out $info", {}),
+    "run_changed": ("$command", {"restat": "1"}),
+    "regroup": ("$python -I tools/regroup.py $flags $order $objs @$objs.list",
+                {"rspfile": "$objs.list", "rspfile_content": "$sources", "restat": "1"}),
+    "fetch": ("tools/fetch_dir.sh $dir .cache/src/$tarball $sha256 $urls", {"generator": "1", "keep": True}),
 }
-SDK_HEADERS = "-I$QNX_INCLUDE -D__QNX__ -D__QNXNTO__ -D__SH__ -D__LITTLEENDIAN__ -D__unix__ -D__ELF__"
-VARIANT = "--defsym VARIANT_a=1 --defsym VARIANT_le=1 --defsym VARIANT_startup=1"
-SHARED = "--defsym __PIC__=1 %s --defsym SHARED=1" % VARIANT
-ABS = "--add-symbol '*ABS*=0,local'"
+DEFINES = "-D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__"
+HEADERS = {
+    "none": "",
+    "sdk": "-I$QNX_INCLUDE -D__QNX__ -D__QNXNTO__ -D__SH__ -D__LITTLEENDIAN__ -D__unix__ -D__ELF__",
+    "c": "-nostdinc -D__LANGUAGE_C -D_LANGUAGE_C {}-I$QNX_INCLUDE " + DEFINES,
+    "c++": "-nostdinc -nostdinc++ {}-I$QNX_INCLUDE/cpp/c -I$QNX_INCLUDE/cpp -I$QNX_INCLUDE " + DEFINES,
+}
+
+
+def xgcc(gcc):
+    return "${0}/gcc/xgcc -B${0}/gcc/".format(COMPILERS[gcc])
 
 
 def declare(ninja):
@@ -53,64 +66,117 @@ def python_tool(path):
     return found
 
 
-class Component:
-    def __init__(self, ninja, folder, out, settings, place):
-        self.ninja, self.folder, self.out, self.settings, self.place = ninja, folder, out, settings, place
+class Component(Runtime, Harman):
+    gcc, ld = "3.4", "2.16.1"
+    ABS, CRT = ABS, CRT
+    cflags = staticmethod(cflags)
+
+    def __init__(self, ninja, folder, out, fw, settings, place):
+        self.ninja, self.folder, self.out, self.fw, self.settings = ninja, folder, out, fw, settings
+        self.place = place
+        self.headers = []
 
     def source(self, name):
-        return "%s/%s" % (self.folder, name)
+        name = os.path.expandvars(name)
+        return name if name.startswith(("/", "src/", "qnx/", "out/", ".cache/", "layout/")) else self.folder + "/" + name
+
+    def sources(self, folder="", deep=True):
+        found = glob("%s/%s*.c*" % (self.source(folder).rstrip("/"), "**/" if deep else ""), recursive=True)
+        return sorted((path for path in found if path.endswith((".c", ".cc", ".cpp"))), key=os.fsencode)
+
+    def stem(self, path, folder=None):
+        return os.path.splitext(os.path.relpath(path, folder or self.folder))[0]
 
     def firmware(self, path):
         return "firmware/" + self.settings["FW_TREE"] + path
 
-    def edge(self, rule, output, inputs, implicit=(), **variables):
-        path = "%s/%s" % (self.out, output)
-        self.ninja.build(rule, [path], inputs, implicit, **variables)
-        return path
+    def edge(self, rule, outputs, inputs, needs=(), order_only=(), **variables):
+        paths = ["%s/%s" % (self.out, output) for output in ([outputs] if isinstance(outputs, str) else outputs)]
+        self.ninja.build(rule, paths, inputs, dict.fromkeys(needs), order_only, **variables)
+        return paths[0] if isinstance(outputs, str) else paths
 
-    def run(self, output, command, *inputs, tools=()):
-        command = command.replace("$in", " ".join(inputs)).replace("$out", "%s/%s" % (self.out, output))
-        return self.edge("run", output, inputs, tools, command=command.replace("$", "$$"))
+    def run(self, outputs, command, *inputs, needs=(), rule="run"):
+        tools = [t for path in re.findall(r"tools/[\w/]+\.\w+", command) for t in python_tool(path)]
+        names = [outputs] if isinstance(outputs, str) else outputs
+        command = command.replace("$in", " ".join(inputs)).replace("$outdir", self.out)
+        command = command.replace("$out", " ".join("%s/%s" % (self.out, name) for name in names))
+        return self.edge(rule, outputs, inputs, [*needs, *tools], command=command)
 
-    def assemble(self, source, output, flags, edit=""):
-        if edit:
-            return self.edge("as_objcopy", output, [source], flags=flags, edit=edit)
+    def changed(self, output, command, *inputs, needs=()):
+        new = "%s/%s.new" % (self.out, output)
+        command = "%s && if cmp -s %s $out; then rm %s; else mv %s $out; fi" % (command.replace("$out", new), *[new] * 3)
+        return self.run(output, command, *inputs, needs=needs, rule="run_changed")
+
+    def write(self, output, text):
+        return self.run(output, "printf %s > $out" % shlex.quote(text.replace("\\", r"\\").replace("%", "%%")
+                                                                  .replace("\n", r"\n").replace("$", "$$")))
+
+    def header(self, output, command, *inputs, needs=()):
+        self.headers.append(self.run(output, command, *inputs, needs=needs))
+
+    def fetch(self, folder, sources, tarball, sha256, *urls):
+        paths = ["%s/%s" % (folder, source) for source in sources]
+        self.ninja.build("fetch", paths, dir=folder, tarball=tarball, sha256=sha256, urls=" ".join(urls))
+        return paths
+
+    def assemble(self, source, output, flags="", objcopy=""):
+        if objcopy:
+            return self.edge("as_objcopy", output, [source], flags=flags, edit=objcopy)
         return self.edge("as", output, [source], flags=flags)
 
-    def cc(self, source, flags, isa, abs=False):
-        name = os.path.splitext(os.path.basename(source))[0]
-        asm = self.edge("cc", name + ".s", [self.source(source)],
-                        flags="-m4 -ml -fno-leading-underscore %s %s" % (flags, SDK_HEADERS))
-        return self.assemble(asm, name + ".o", "--isa=" + isa, ABS if abs else "")
+    def compile(self, source, output, flags, gcc=None, cpu="-m4", headers="c", includes=""):
+        source = self.source(source)
+        if headers == "c" and source.endswith((".cc", ".cpp")):
+            headers = "c++"
+        flags = "%s -ml -fno-leading-underscore %s %s" % (cpu, HEADERS[headers].format(includes), flags)
+        return self.edge("cc", output, [source], order_only=self.headers, xgcc=xgcc(gcc or self.gcc), flags=flags)
 
-    def crt(self, *start):
-        crt1 = self.edge("nonote", "crt1.s", ["qnx/crt/crt1.s"])
-        objects = {"crt1": self.assemble(crt1, "crt1.o", VARIANT, ABS)}
-        for name in ("crti", "crtn", "crtbegin", "crtend"):
-            objects[name] = self.assemble("qnx/crt/%s.s" % name, name + ".o", SHARED,
-                                          ABS if name in ("crtbegin", "crtend") else "")
-        return [objects[name] for name in start], [objects["crtend"], objects["crtn"]]
+    def cc(self, source, flags, isa="", output=None, asflags="", objcopy="", edit="", needs=(), **how):
+        name = output or os.path.splitext(os.path.basename(source))[0]
+        asm = self.compile(source, name + (".cc.s" if edit else ".s"), flags, **how)
+        if edit:
+            asm = self.run(name + ".s", edit, asm, needs=needs)
+        return self.assemble(asm, name + ".o", " ".join(filter(None, ["--isa=" + isa if isa else "", asflags])), objcopy)
 
-    def libgcc(self, *members, isa, abs=False):
-        objects = [self.assemble("qnx/libgcc/lib1funcs-3.4.s", "_%s.o" % name, "--isa=%s --defsym L_%s=1" % (isa, name),
-                                 "--strip-symbol L_%s %s" % (name, ABS if abs else "")) for name in members]
-        return self.edge("ar", "libgcc.a", objects)
+    def regroup(self, order, asms, isa, flags=""):
+        count = sum(line.split()[:1] == ["object"] for line in open(order))
+        parts = self.edge("regroup", ["objs/%03d.s" % i for i in range(count)], [],
+                          [order, "tools/regroup.py"] + [path for pair in asms for path in pair if path != "/dev/null"],
+                          flags=flags, order=order, objs=self.out + "/objs",
+                          sources=" ".join("%s=%s" % pair for pair in asms))
+        return [self.assemble(part, "objs/%03d.o" % i, "--isa=" + isa) for i, part in enumerate(parts)]
 
-    def slog(self, isa):
-        return self.assemble("qnx/slog/slog-1.17-nopic.s", "slog.o", "--isa=" + isa)
+    def link(self, output, *inputs, options="-z now -z nocombreloc", needs=(), ld=None):
+        return self.edge("ld", output, inputs, needs, ld=self.linker(ld),
+                         flags="-dynamic-linker /usr/lib/ldqnx.so.2 " + options)
 
-    def stub(self, library, sizes):
-        sizes = "layout/so/" + sizes
-        asm = self.edge("sostub", library + ".s", ["layout/so/" + library], [sizes, *python_tool("tools/sostub.py")],
-                        sizes=sizes)
-        return self.edge("ld_stub", library, [self.assemble(asm, library + ".o", "")], soname=library)
+    def link_shared(self, output, soname, *inputs, options="-z now -z nocombreloc", exports=None, needs=(), ld=None):
+        flags = "-shared %s%s" % ("-soname %s " % soname if soname else "", options)
+        if exports:
+            flags, needs = "%s --version-script %s" % (flags, exports), [*needs, exports]
+        return self.edge("ld", output, inputs, needs, ld=self.linker(ld), flags=flags)
 
-    def link(self, output, *inputs):
-        return self.edge("ld_program", output, inputs)
+    def linker(self, version):
+        return "$BINUTILS_%s/ld/ld-new" % (version or self.ld).replace(".", "_")
 
-    def qnx_info(self, program, output, *flags, usage, **info):
-        usage = self.source(usage)
-        paddr, size = self.place
-        return self.edge("qnx_info", output, [program], [usage, *python_tool("tools/qnx_info.py")],
-                         flags=" ".join(["--paddr", paddr, "--size", size, *flags, "--usage", usage]),
-                         info=" ".join(shlex.quote("%s=%s" % pair) for pair in info.items()).replace("$", "$$"))
+    def finish(self, tool, program, output, flags, files, info=()):
+        command = " ".join(["$python", "tools/" + tool, *flags, *("%s %s" % pair for pair in files), "$in", "$out", *info])
+        return self.run(output, command, program, needs=[path for _, path in files])
+
+    def placed(self, size=True):
+        paddr, length = self.place
+        return ["--paddr " + paddr] + (["--size " + length] if size else [])
+
+    def mkifs_strip(self, program, output, *flags, size=True):
+        return self.finish("mkifs_strip.py", program, output, [*self.placed(size), *flags], [])
+
+    def qnx_info(self, program, output, *flags, size=True, usage="", usage_raw="", poke="", **info):
+        files = [(option, self.source(name)) for option, name in
+                 (("--usage", usage), ("--usage-raw", usage_raw), ("--poke", poke)) if name]
+        words = [shlex.quote("%s=%s" % pair).replace("$", "$$") for pair in info.items()]
+        return self.finish("qnx_info.py", program, output, [*self.placed(size), *flags], files, words)
+
+    def qnx_usemsg(self, program, output, source, *flags):
+        source = self.source(source)
+        return self.run(output, "$python tools/qnx_usemsg.py %s $in $out %s" % (" ".join(flags), source), program,
+                        needs=[source])

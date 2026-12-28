@@ -1,13 +1,13 @@
 # ndr
 
 Navigation dead reckoning (`usr/bin/ndr`), the only client of `/dev/flexgps`; it serves `/dev/ndr`. C++ against
-libecpp-ne (no exceptions, no RTTI). `src/ndr/build.sh` builds it from source
+libecpp-ne (no exceptions, no RTTI). `src/ndr/build.py` builds it from source
 without the stock file: every source is one object of the original, in the original link order.
 
 ## Build facts
 
 - Harman's C and C++ are QNX's GCC 3.4.4 (`$GCC_3_4_4_SJLJ`; its `bool` has 4 bytes, FSF's has 1) `-O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps
-  -fno-align-functions -fno-strict-aliasing` (the `ndrflags` default in `src/ndr/build.sh`; without strict aliasing
+  -fno-align-functions -fno-strict-aliasing` (the `FLAGS` default in `src/ndr/build.py`; without strict aliasing
   a store to an address-taken local stays ahead of later struct loads). regrename after reload moves call addresses
   into any register free at that point, including callee-saved ones the function already saves, and sched2 then hoists
   their loads above earlier calls: the rotating `jsr @rN` registers are the sign. Values used twice in one block
@@ -30,7 +30,7 @@ without the stock file: every source is one object of the original, in the origi
 - `.ctors` (32 entries) and `.dtors` (30) are link sections: every static constructor and destructor is in the
   Harman objects.
 - The original is one object per file, unit-at-a-time (`mcdebug.c`: `-fno-unit-at-a-time`), `-ffunction-sections`, linked with
-  `--gc-sections`. `names` in `src/ndr/build.sh` is the link order.
+  `--gc-sections`. `UNITS` in `src/ndr/build.py` is the link order.
 - The sources name functions and variables by address (`__asm__("FUN_x")`, the `asmtree-syms:` comment for constructors, vtables
   and template members). `tools/symnames.py` puts these names into the assembly of every source; the lines of all sources count for the copies
   of inline functions, so `ld` sees them as one function.

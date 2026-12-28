@@ -17,7 +17,7 @@ Order file, one item per line:
   lits <function> <n>...  the order of a function's new literals, where it is not the compiler's
 Names are those of the assembly after the `asmtree-syms` line of the source. Items no line names are dropped.
 
-usage: regroup.py [--function-sections] <order> <outdir> <source>=<in.s>..."""
+usage: regroup.py [--function-sections] <order> <outdir> {<source>=<in.s>... | @<file with them>}"""
 import copy
 import os
 import re
@@ -211,6 +211,8 @@ def load(args, known):
 
 def main():
     args = sys.argv[1:]
+    if args[-1:] and args[-1].startswith("@"):
+        args[-1:] = open(args[-1][1:]).read().split()
     own = "--function-sections" in args
     args = [a for a in args if not a.startswith("--")]
     if len(args) < 3:
@@ -259,8 +261,11 @@ def main():
         sys.exit("no source defines: " + " ".join(missing))
     os.makedirs(args[1], exist_ok=True)
     for i, o in enumerate(objects):
-        with open(os.path.join(args[1], "%03d.s" % i), "w", encoding="latin-1") as f:
-            f.write(o.text())
+        path = os.path.join(args[1], "%03d.s" % i)
+        text = o.text()
+        if not os.path.exists(path) or open(path, encoding="latin-1").read() != text:
+            with open(path, "w", encoding="latin-1") as f:
+                f.write(text)
     if any(p[0] == "file" for p in lines):
         with open(os.path.join(args[1], "order.txt"), "w") as f:
             f.write("\n".join(order) + "\n")

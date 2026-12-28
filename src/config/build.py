@@ -22,6 +22,6 @@ def build(b):
         ("efs-system_41/etc/version/efs-system-version.txt", {"version": efs}),
         ("efs-system_41/etc/version/MainUnit-version.txt", {"ifs-root-version": ifs, "efs-system-version": efs}),
     ):
-        edits = " ".join("-e 's/^%s = 1076$/%s = %s/'" % (key, key, value) for key, value in lines.items())
+        edits = " ".join("-e 's/^%s = 1076$$/%s = %s/'" % (key, key, value) for key, value in lines.items())
         checks = "".join(" && grep -qx '%s = %s' $out" % line for line in lines.items())
         b.run(path.rpartition("/")[2], "sed %s $in > $out%s" % (edits, checks), b.firmware(path))

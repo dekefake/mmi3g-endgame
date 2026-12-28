@@ -1,6 +1,6 @@
 # SSSProcess
 
-The speech services process (`usr/bin/SSSProcess`), C. `src/SSSProcess/build.sh` builds it from source without the stock file; both
+The speech services process (`usr/bin/SSSProcess`), C. `src/SSSProcess/build.py` builds it from source without the stock file; both
 firmwares have the same file but for the load address.
 
 ## Build facts
