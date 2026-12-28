@@ -1527,16 +1527,6 @@ they wait for a separate agent with a fresh approach.
   computes the mask inside the inline (`busy(idx)` shifting after the two loads), which gives it r1,
   hp27: strict aliasing alone is 15; a virtual base on `gd_dec` 31.
   The 21 large decode functions are left in asm.
-- Parked: `park/nv_h264_decode_c_mb.cc` (`FUN_081e6c40`, per-macroblock setup called from `nv_h264_decode_c_mbs.cc`): 433 of 1740
-  halfwords, size matches, the first 0xd8 bytes are exact. Left is one cause, reload's register rotation in the block
-  that stores `qp`/`cqp` and calls `get_lists` (0xd8-0x180): in the original it is one register further on (`d` reloaded into r2,
-  the `ga_is_inter` symbol into r3, the next `d` into r7), which the natural order `qp, cr, cb, get_lists(...)` then turns
-  into the right rename order. The draft's order `cr, scl, l4, cb, l8` only imitates that for the code behind it. The extra
-  reload lies between the read for `xed0` and `&d->scl`; an address `&d->ci->cqp` as for a struct copy would do, but every
-  copy form (local, aggregate, constructor, returned struct) puts `c` on the stack and breaks the first block. Same cause in
-  the direct 8x8 arm, whose stores are `x, y, w, h` in the original. Open besides: the `k * 104` start value comes ahead of
-  the hoisted `d + 0x1c3c` in the 4x4 loop (0x316). Settled: `flags` unsigned, whole `d->info[d->mb]` paths with `sub` last in
-  the direct loop but an `mi` pointer in the 8x8 loop, the `y, u, v` order of the reference loops.
 - Parked **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `park/nv_h264_decode_c_start.cc` (`FUN_081e6360`, picture start: PPS copy with the slice-group ids,
   slice header copy, field geometry, the free-picture wait, plane pointers and structure): 40 of 416 halfwords (one
   union field among the plane pointers),

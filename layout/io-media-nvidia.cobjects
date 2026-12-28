@@ -2011,6 +2011,7 @@
 081e6a00 src/io-media-nvidia/nv_h264_decode_c_pics.cc
 081e6ac0 src/io-media-nvidia/nv_h264_decode_c_alloc.cc
 081e6bc0 src/io-media-nvidia/nv_h264_decode_c_refs.cc
+081e6c40 src/io-media-nvidia/nv_h264_decode_c_mb.cc
 081e79e0 src/io-media-nvidia/nv_h264_mb_pos3.cc
 081e7bc0 src/io-media-nvidia/nv_h264_mb_pos.cc
 081e7d60 src/io-media-nvidia/nv_h264_decode_c_refsel.cc
