@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV6CDebug=0x08097c70 _ZN6CDebugC1EiPKcS1_ii=0x08089364 _ZN6CDebugD1Ev=0x0808943c _ZN6CDebugD0Ev=0x080894bc _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZZN6CDebug8instanceEvE5debug=0x080a4040 _ZGVZN6CDebug8instanceEvE5debug=0x080a4038 __tcf_0=0x08089490 _Z41__static_initialization_and_destruction_0ii=0x08089634 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_080a4034=0x080896b8 _GLOBAL__I_d_080a4034=0x0808969c */
+/* asmtree-syms: _ZN6CDebug6threadEv=0x08089324 _ZTV6CDebug=0x08097c70 _ZN6CDebugC1EiPKcS1_ii=0x08089364 _ZN6CDebugD1Ev=0x0808943c _ZN6CDebugD0Ev=0x080894bc _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZZN6CDebug8instanceEvE5debug=0x080a4040 _ZGVZN6CDebug8instanceEvE5debug=0x080a4038 __tcf_0=0x08089490 _Z41__static_initialization_and_destruction_0ii=0x08089634 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_080a4034=0x080896b8 _GLOBAL__I_d_080a4034=0x0808969c */
 #include "CContainer.h"
 #include "CThread.h"
 
@@ -11,7 +11,7 @@ public:
     virtual int threadInit() __asm__("FUN_080895e8");
     virtual int threadRun() __asm__("FUN_08089560");
     virtual void threadExit(int timeout) __asm__("FUN_08089618");
-    virtual CThread *thread() __asm__("FUN_08089324");
+    virtual CThread *thread() { return &mThread; }
 
     static const char *typeName();
     static CDebug *instance() __asm__("FUN_080893c4");
@@ -22,7 +22,7 @@ public:
 
 CClassInfo debugClass __asm__("d_080a4034")("CDebug");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
-extern int multicoreReady __asm__("d_0809a914");
+static int multicoreReady = 0;
 void multicoreInit(const char *name) __asm__("FUN_0806eb68");
 int multicoreFlush(int module, int ms) __asm__("FUN_08089eb4");
 void sleepMs(unsigned ms) __asm__("FUN_080822f8");
@@ -30,11 +30,6 @@ void sleepMs(unsigned ms) __asm__("FUN_080822f8");
 const char *CDebug::typeName()
 {
     return debugClass.mName;
-}
-
-CThread *CDebug::thread()
-{
-    return &mThread;
 }
 
 const char *CDebug::className()

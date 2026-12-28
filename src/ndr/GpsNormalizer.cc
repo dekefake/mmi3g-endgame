@@ -7,6 +7,11 @@
 #include "UbxMessage.h"
 #include "navutil.h"
 
+inline int antennaStatus(int i)
+{
+    static const int antStatus[5] = {0, 0, 1, 3, 2};
+    return antStatus[i];
+}
 
 void (*gpsTx)(const char *buf, int len) __asm__("d_0809a8b8") = 0;
 void (*gpsReset)(const char *s) __asm__("d_0809a8b4") = 0;
@@ -56,8 +61,6 @@ public:
 unsigned char nmeaChecksum(const char *s, int type, int ver) __asm__("FUN_08080580");
 
 int ubxFrameOk(const UbxFrame *f) __asm__("FUN_080806c0");
-extern const int antStatus[5] __asm__("d_08095b64");
-
 int nmeaChecksumOk(const char *p) __asm__("FUN_0808060c");
 
 struct GpsDataV1 {
@@ -886,7 +889,7 @@ void GpsNormalizer::handleMonHw(const UbxFrame *f)
     case 1:
     case 2:
         if (msg.m_data[20] <= 4)
-            m_data.m_status = antStatus[msg.m_data[20]];
+            m_data.m_status = antennaStatus(msg.m_data[20]);
         break;
     }
     m_data.m_x1aa = getU16(msg.m_data + 16);

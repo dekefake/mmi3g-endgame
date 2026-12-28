@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV8CIOSRoot=0x0808b6c8 _ZN8CIOSRootC1Ev=0x08048a30 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerC1EiPKcS1_=0x08046460 _ZN18CThreadSupervisionC1EiPKcS1_ii=0x08049a08 _ZN8CIOSRootD1Ev=0x08048d8c _ZN8CIOSRootD0Ev=0x08048d34 _ZN18CThreadSupervisionD1Ev=0x08049684 _ZN10CContainerD1Ev=0x080461ec _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ei=0x080484b4 _ZN6CValueD1Ev=0x08046a20 _Z41__static_initialization_and_destruction_0ii=0x08049280 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809aca8=0x08049304 _GLOBAL__I_d_0809aca8=0x080492e8 */
+/* asmtree-syms: _ZGVZN8CIOSRoot8instanceEvE7iosRoot=0x0809acac _ZZN8CIOSRoot8instanceEvE7iosRoot=0x0809acb4 __tcf_0=0x08048ddc _ZTV8CIOSRoot=0x0808b6c8 _ZN8CIOSRootC1Ev=0x08048a30 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerC1EiPKcS1_=0x08046460 _ZN18CThreadSupervisionC1EiPKcS1_ii=0x08049a08 _ZN8CIOSRootD1Ev=0x08048d8c _ZN8CIOSRootD0Ev=0x08048d34 _ZN18CThreadSupervisionD1Ev=0x08049684 _ZN10CContainerD1Ev=0x080461ec _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ei=0x080484b4 _ZN6CValueD1Ev=0x08046a20 _Z41__static_initialization_and_destruction_0ii=0x08049280 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809aca8=0x08049304 _GLOBAL__I_d_0809aca8=0x080492e8 */
 #include <string.h>
 #include "CContainer.h"
 #include "CThreadSupervision.h"
@@ -21,8 +21,8 @@ public:
     virtual const char *className() __asm__("FUN_080489e0");
     static CIOSRoot *instance() __asm__("FUN_08048abc");
     static CContainer *objects() __asm__("FUN_08048b0c");
-    void shutdown() __asm__("FUN_08048bec");
-    int start() __asm__("FUN_08048b50");
+    virtual int start() __asm__("FUN_08048b50");
+    virtual void shutdown() __asm__("FUN_08048bec");
     static CIOSObject *timeAccess() __asm__("FUN_08048b28");
 
     CContainer mObjects;
@@ -31,9 +31,6 @@ public:
 };
 
 CClassInfo iosRootClass __asm__("d_0809aca8")("CIOSRoot");
-extern char iosRootGuard __asm__("d_0809acac");
-extern CIOSRoot iosRoot __asm__("d_0809acb4");
-static void iosRootDestroy() __asm__("FUN_08048ddc");
 extern CClassInfo errorObjectClass __asm__("d_0809ac8c");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 TList<CIOSObject *> *containerMembers(CContainer *c) __asm__("FUN_08045fbc");
@@ -54,11 +51,9 @@ struct SortEntry2 {
 int sortList(TList<CIOSObject *> *l) __asm__("FUN_08048e1c");
 int sortList(TList2<CIOSObject *> *l) __asm__("FUN_08048ef8");
 
-inline void *operator new(unsigned, void *p) { return p; }
-
 CIOSRoot::~CIOSRoot()
 {
-    shutdown();
+    CIOSRoot::shutdown();
 }
 
 const char *CIOSRoot::className()
@@ -86,11 +81,8 @@ CIOSRoot::CIOSRoot()
 
 CIOSRoot *CIOSRoot::instance()
 {
-    if (!iosRootGuard) {
-        new (&iosRoot) CIOSRoot;
-        iosRootGuard = 1;
-        atexit(iosRootDestroy);
-    }
+    static CIOSRoot iosRoot;
+
     return &iosRoot;
 }
 
@@ -142,11 +134,6 @@ void CIOSRoot::shutdown()
         mThreads.threadExit(-1);
         mStarted = 0;
     }
-}
-
-static void iosRootDestroy()
-{
-    iosRoot.~CIOSRoot();
 }
 
 SortEntry &SortEntry::operator=(const SortEntry &o)

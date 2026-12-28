@@ -1,8 +1,6 @@
 #ifndef NDR_CSEMAPHORE_H
 #define NDR_CSEMAPHORE_H
 
-#pragma interface
-
 #include <semaphore.h>
 
 class CSemaphore {

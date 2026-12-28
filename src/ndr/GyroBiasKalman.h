@@ -7,6 +7,7 @@ class CISGyroBiasKalman : public CKalman<5>, public CPersistent {
 public:
     CISGyroBiasKalman();
     static const char *Version() __asm__("FUN_08073380");
+    static const char *VersionDate();
     void InitCalib() __asm__("FUN_080734e0");
     void Reset() __asm__("FUN_080735e8");
     virtual void Clear() __asm__("FUN_08073684");

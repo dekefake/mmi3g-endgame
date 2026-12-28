@@ -1,8 +1,6 @@
 #ifndef NDR_CVALUE_H
 #define NDR_CVALUE_H
 
-#pragma interface
-
 struct CValueHeader {
     short type;
     unsigned short sub;

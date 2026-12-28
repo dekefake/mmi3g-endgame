@@ -1,4 +1,6 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-rerun-cse-after-loop -funswitch-loops -fweb -fno-unit-at-a-time */
+#include <pthread.h>
+
 short mcCommandCount __asm__("d_080997dc") = 0;
 const char *(*mcCurrentCommand)() __asm__("d_080997e0") = 0;
 int mcHelpAdded __asm__("d_080997e4") = 0;
@@ -66,6 +68,9 @@ unsigned long mcNoFreeFlushes __asm__("d_0809a448") = 0;
 unsigned long mcNoFree __asm__("d_0809a44c") = 0;
 int mcNoFreeWarned __asm__("d_0809a450") = 0;
 int mcModuleState[256] __asm__("d_0809a454") = {0};
+pthread_mutex_t mcMutex0 __asm__("d_0809a854") = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t mcMutex2 __asm__("d_0809a85c") = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t mcMutex1 __asm__("d_0809a864") = PTHREAD_MUTEX_INITIALIZER;
 
 const char *mcRoot(void) __asm__("FUN_0806d77c");
 unsigned mcRootLen(void) __asm__("FUN_0806d794");
@@ -77,7 +82,6 @@ int mcConsole(void) __asm__("FUN_0806d958");
 
 #include <unistd.h>
 #include <errno.h>
-#include <pthread.h>
 #include <sys/slog.h>
 
 
@@ -86,7 +90,6 @@ struct McBuffer {
     char data[0xe4];
     unsigned marker;
 };
-extern struct McBuffer mcBuffers[100] __asm__("d_0809d210");
 
 const char *mcName(void) __asm__("FUN_0806d858");
 void multicoreLog(char module, int level, const char *fmt, ...) __asm__("FUN_0806ee38");
@@ -107,11 +110,6 @@ int mcThread(int tid) __asm__("FUN_0806eeec");
 void mcReleaseBuffers(void) __asm__("FUN_0806e9cc");
 void mcWrite(char module, int level, const char *s) __asm__("FUN_0806edf4");
 
-extern const char *mcThreadNames[10] __asm__("d_080a39c8");
-extern pthread_mutex_t mcMutex0 __asm__("d_0809a854");
-extern pthread_mutex_t mcMutex1 __asm__("d_0809a864");
-extern pthread_mutex_t mcMutex2 __asm__("d_0809a85c");
-extern pthread_mutex_t mcMutexDefault __asm__("d_080a39f4");
 
 int mcOpenChannel(char ch) __asm__("FUN_0806d970");
 int mcChannel(char ch) __asm__("FUN_0806dbf0");
@@ -141,7 +139,6 @@ struct McCommand {
     char *(*fn)();
     const char *help;
 };
-extern struct McCommand mcCommands[100] __asm__("d_0809be54");
 int mcFindCommand(const char *name, struct McCommand **out) __asm__("FUN_0806d3c8");
 
 
@@ -150,10 +147,6 @@ char *mcCmdHelp(const char *cmd) __asm__("FUN_0806d69c");
 
 int mcBufferIdx(char *p) __asm__("FUN_0806e7bc");
 
-extern unsigned long mcLenHist[] __asm__("d_080a2e40");
-extern unsigned long mcCppStats[3] __asm__("d_080a31bc");
-extern unsigned long mcSentCount[] __asm__("d_080a31c8");
-extern unsigned long mcSentBytes[] __asm__("d_080a35c8");
 void mcAddWriteVector(struct McBuffer *b, unsigned n) __asm__("FUN_0806e05c");
 int mcLogBuffer(char module, unsigned char len, char *p) __asm__("FUN_0806e880");
 
@@ -162,10 +155,8 @@ char *mcGetBuffer(void) __asm__("FUN_0806e610");
 #include <sys/neutrino.h>
 #include <sys/syspage.h>
 
-extern struct qtime_entry *mcQtime __asm__("d_080a39fc");
 unsigned mcNow(void) __asm__("FUN_0806f120");
 
-extern char mcProcBuf[10] __asm__("d_0809d204");
 
 #include <fcntl.h>
 #include <stdarg.h>
@@ -173,9 +164,21 @@ extern char mcProcBuf[10] __asm__("d_0809d204");
 #include <sys/trace.h>
 #include <sys/uio.h>
 
-extern struct iovec mcVec[] __asm__("d_0809cbb4");
 unsigned mcNow(void) __asm__("FUN_0806f120");
 void mcPutV(char module, const char *fmt, va_list ap) __asm__("FUN_0806eb98");
+
+static struct McCommand mcCommands[100];
+static int mcInputWarned[256];
+static struct iovec mcVec[202];
+static char mcProcBuf[10];
+static struct McBuffer mcBuffers[100];
+static unsigned long mcLenHist[223];
+static unsigned long mcCppStats[3];
+static unsigned long mcSentCount[256];
+static unsigned long mcSentBytes[256];
+static const char *mcThreadNames[11];
+static pthread_mutex_t mcMutexDefault;
+static struct qtime_entry *mcQtime;
 
 static __inline__ int openOut(void)
 {
@@ -249,7 +252,6 @@ static __inline__ void addVec(char *d, int n)
     }
 }
 
-extern int mcInputWarned[] __asm__("d_0809c7b4");
 
 static __inline__ int setLevel(char module, int level)
 {

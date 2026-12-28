@@ -1,8 +1,6 @@
 #ifndef NDR_COUTNOTIFY_H
 #define NDR_COUTNOTIFY_H
 
-#pragma interface
-
 #include "CContainer.h"
 
 class COutNotify : public CContainer {
@@ -13,6 +11,7 @@ public:
     virtual void notify(CIOSObject *src, int arg) __asm__("FUN_0805ee38");
     virtual void send(const void *buf, unsigned n) __asm__("FUN_0805ee04");
 
+    static const char *className(const CClassInfo &info);
     int removeClient(CIOSObject *o) __asm__("FUN_0805edd0");
     void addClient(CIOSObject *o) __asm__("FUN_0805f250");
     int sendData() __asm__("FUN_0805ef14");

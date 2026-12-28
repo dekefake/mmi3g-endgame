@@ -2586,7 +2586,7 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
 - **File boundaries** (C++): an object's `.rodata` starts with its vtables and its static initializer comes near the end of its `.text`,
   so a vtable group between strings or functions behind an initializer start another file. A first function at 2 mod 4 is not
   the first of its file, and an empty string range at the end of one file is a small file (a version string).
-- **One object at a time**: `tools/wholeunit.py` links a source as one object while others are still split (ndr's `unit` lines).
+- **One object at a time**: `tools/wholeunit.py` links a source as one object while others are still split (`unit` lines in the cobjects list).
 - **Order inside an object**: `-fno-unit-at-a-time` writes variables and strings in source order (a function's strings with the
   function), unit-at-a-time writes variables in reverse order. `= 0` goes to `.bss` (`.data` with `-fno-zero-initialized-in-bss`); a
   global without initializer is COMMON and ends up behind all `.bss`.
@@ -2595,6 +2595,16 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
   function uses is a file-scope `static const char name[]`, not a macro. `char x[N] = ""` lies in `.data`, `= { 0 }` in `.bss`.
 - **A `.bss` end off its 8-byte alignment**: gas pads the section of an object with an 8-aligned variable, commons are not padded. The
   last variable is then a common (no initializer).
+- **Inline functions by their sections** (GCC 3.4, `-ffunction-sections`): a virtual function defined in its class shares one section
+  with its thunk, so the section is 4-aligned and gas pads it with a `nop` (`09 00`) where a separate one leaves `ld`'s zeros. Such
+  functions come first in their file, in the order of the class (ndr's `className()` and `thread()`). An inline function that other
+  files call lands in the first object that has it.
+- **A constant behind all strings of its file** is a function-local `static` of an inline function (`.gnu.linkonce.r`). One in the
+  middle of the vtables is a static member of a template.
+- **A second address-named copy**: inline functions named by address in some sources and by mangled name in others are not merged by
+  `ld`. `tools/symnames.py` gives them one name in every source.
+- **Vtables checked last**: a per-function check does not see a wrong vtable slot. A method that overrides by accident (`unlock()` in
+  a derived class) or a missing virtual shows only in the linked file.
 - **`-fdata-sections`**: a constant with addresses in it (an array initializer copied onto the stack) stays in plain `.data` and comes
   ahead of the file's own variables, which have a section each. Relocations of `.data` and `.data.rel*` are then in separate groups.
 - **Padding**: gas pads every section to its alignment. A table of 2-byte entries that ends on a halfword and has no gap behind it is

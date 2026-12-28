@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
-/* asmtree-syms: _ZTV10CHfsObject=0x080974c0 _ZN10CHfsObjectC1Ev=0x08086edc _ZN10CHfsObjectD1Ev=0x08086f18 _ZN10CHfsObjectD0Ev=0x08086f38 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 */
+/* asmtree-syms: __tcf_0=0x08086f64 _ZTV10CHfsObject=0x080974c0 _ZN10CHfsObjectC1Ev=0x08086edc _ZN10CHfsObjectD1Ev=0x08086f18 _ZN10CHfsObjectD0Ev=0x08086f38 _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 */
 #include "CHfsNodes.h"
 
 extern CClassInfo iosObjectClass __asm__("d_0809abf8");
@@ -21,18 +21,10 @@ CHfsObject::~CHfsObject()
 {
 }
 
-static void hfsObjectDestroy()
-{
-    hfsObject.~CHfsObject();
-}
-
 CHfsObject *CHfsObject::instance()
 {
-    if (!hfsObjectGuard) {
-        new (&hfsObject) CHfsObject;
-        hfsObjectGuard = 1;
-        atexit(hfsObjectDestroy);
-    }
+    static CHfsObject hfsObject;
+
     return &hfsObject;
 }
 

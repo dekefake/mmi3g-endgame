@@ -1,6 +1,8 @@
 /* asmtree-syms: _ZTV8CStorage=0x0808df64 _ZN8CStorageD1Ev=0x08056a14 _ZN8CStorageD0Ev=0x08056a34 _ZN8CStorageC1EiPKcS1_S1_=0x08056978 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c */
 #include "CStorage.h"
 
+static char storagePath[1024];
+
 extern CClassInfo containerClass __asm__("d_0809ac90");
 
 const char *CStorage::typeName()

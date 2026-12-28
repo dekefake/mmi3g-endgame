@@ -1,4 +1,3 @@
-/* asmtree-syms: main=0x080432c0 */
 #include <string.h>
 #include <unistd.h>
 #include <signal.h>
@@ -41,10 +40,9 @@ dispatch_context_t *resmgrLoop(dispatch_t *, dispatch_context_t *) __asm__("FUN_
 extern int gLogToConsole __asm__("d_080994cc");
 extern int gPropertyDumpSelection __asm__("d_080994d0");
 extern int gCreateLink __asm__("d_0809956c");
-extern volatile int loopCount __asm__("d_08099490");
-extern int signals[] __asm__("d_08099494");
-
-static int done = 0;
+int signals[] = {SIGTERM, SIGINT, SIGHUP, SIGALRM, SIGABRT, 0};
+volatile int loopCount = 0;
+int done = 0;
 
 void cleanup() __asm__("FUN_080430dc");
 void cleanup()

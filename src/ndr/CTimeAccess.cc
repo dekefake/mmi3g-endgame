@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV11CTimeAccess=0x0808ae70 _ZN11CTimeAccessC1EiPKcS1_ii=0x08043894 _ZN11CTimeAccessD1Ev=0x08043614 _ZN11CTimeAccessD0Ev=0x08043678 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _Z41__static_initialization_and_destruction_0ii=0x08043e70 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_080994ac=0x08043f3c _GLOBAL__I_d_080994ac=0x08043f20 */
+/* asmtree-syms: _ZN11CTimeAccess6threadEv=0x080435ec _ZN11CTimeAccess9classNameEv=0x080435b4 _ZTV11CTimeAccess=0x0808ae70 _ZN11CTimeAccessC1EiPKcS1_ii=0x08043894 _ZN11CTimeAccessD1Ev=0x08043614 _ZN11CTimeAccessD0Ev=0x08043678 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _Z41__static_initialization_and_destruction_0ii=0x08043e70 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_080994ac=0x08043f3c _GLOBAL__I_d_080994ac=0x08043f20 */
 /* asmtree-syms: _ZN10CTimerListC1ERKiS1_i=0x08043a08 _ZN6CMutexC1Ei=0x08081f74 _ZN6CMutexD1Ev=0x08081ffc */
 #include <pthread.h>
 #include <time.h>
@@ -42,16 +42,34 @@ public:
     int mTimeout;
 };
 
+extern CClassInfo containerClass __asm__("d_0809ac90");
+extern CClassInfo iosObjectClass __asm__("d_0809abf8");
+
+CIOSObject *CContainer::cast(const CClassInfo *info)
+{
+    if (info == &containerClass)
+        return this;
+    return info == &iosObjectClass ? this : 0;
+}
+
+extern CClassInfo timeAccessClass __asm__("d_0809abac");
+
 class CTimeAccess : public CContainer, public CThreadOwner {
 public:
     CTimeAccess(int id, const char *name, const char *b, int prio, int policy);
     virtual ~CTimeAccess();
     virtual CIOSObject *cast(const CClassInfo *info) __asm__("FUN_080436d4");
-    virtual const char *className() __asm__("FUN_080435b4");
+    virtual const char *className()
+    {
+        const char *n = timeAccessClass.mName;
+        if (n == 0)
+            n = "unknown";
+        return n;
+    }
     virtual int threadInit() __asm__("FUN_0804390c");
     virtual int threadRun() __asm__("FUN_08043e14");
     virtual void threadExit(int timeout) __asm__("FUN_0804393c");
-    virtual CThread *thread() __asm__("FUN_080435ec");
+    virtual CThread *thread() { return &mThread; }
 
     int start(int *handle, int ms, CIOSObject *owner) __asm__("FUN_08043be0");
     void stop(int *handle) __asm__("FUN_08043d14");
@@ -61,41 +79,19 @@ public:
 };
 
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
-extern CClassInfo containerClass __asm__("d_0809ac90");
-extern CClassInfo iosObjectClass __asm__("d_0809abf8");
 extern CIOSErrorObject errorObject __asm__("d_0809ac10");
 int invalidTimer __asm__("d_080994ac") = -1;
+struct qtime_entry *gQtime;
 CTimerList timerList __asm__("d_0809abb0")(50, 25, -1);
 CClassInfo timeAccessClass __asm__("d_0809abac")("CTimeAccess");
-extern int nextTimerId __asm__("d_0809aba8");
+int nextTimerId;
 unsigned getTime(unsigned div) __asm__("FUN_0804370c");
 void sleepMs(unsigned ms) __asm__("FUN_080822f8");
 
 int debugPrint2(const char *fmt, ...) __asm__("FUN_08044544");
-extern struct qtime_entry *gQtime __asm__("d_0809abe4");
 unsigned getTimeMs() __asm__("FUN_0804379c");
 void checkTime(int start, int max, const char *name) __asm__("FUN_080437b8");
 void checkTimeDbg(int start, int max, const char *name) __asm__("FUN_08043840");
-
-CIOSObject *CContainer::cast(const CClassInfo *info)
-{
-    if (info == &containerClass)
-        return this;
-    return info == &iosObjectClass ? this : 0;
-}
-
-const char *CTimeAccess::className()
-{
-    const char *n = timeAccessClass.mName;
-    if (n == 0)
-        n = "unknown";
-    return n;
-}
-
-CThread *CTimeAccess::thread()
-{
-    return &mThread;
-}
 
 CTimeAccess::~CTimeAccess()
 {

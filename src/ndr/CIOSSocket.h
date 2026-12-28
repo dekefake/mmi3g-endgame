@@ -1,8 +1,6 @@
 #ifndef NDR_CIOSSOCKET_H
 #define NDR_CIOSSOCKET_H
 
-#pragma interface
-
 #include "COutNotify.h"
 #include "CSocketBase.h"
 

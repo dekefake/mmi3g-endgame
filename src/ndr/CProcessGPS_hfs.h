@@ -1,8 +1,6 @@
 #ifndef NDR_CPROCESSGPS_HFS_H
 #define NDR_CPROCESSGPS_HFS_H
 
-#pragma interface
-
 #include "CContainer.h"
 
 struct CGpsData {

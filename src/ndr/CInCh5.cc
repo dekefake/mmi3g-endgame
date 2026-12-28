@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV6CInCh5=0x0808ffc4 _ZN6CInCh5C1EiPKcS1_ii=0x08060b6c _ZN6CInCh5D1Ev=0x08060c64 _ZN6CInCh5D0Ev=0x08060cec _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActC1EiPKcS1_S1_=0x08088114 _ZN6CSeActD2Ev=0x08088148 _ZN6CSeActD1Ev=0x08088168 _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1Ei=0x080484b4 _Z41__static_initialization_and_destruction_0ii=0x080612e0 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b514=0x08061378 _GLOBAL__I_d_0809b514=0x0806135c */
+/* asmtree-syms: _ZN6CInCh56threadEv=0x08060b58 _ZN6CInCh59classNameEv=0x08060b24 _ZTV6CInCh5=0x0808ffc4 _ZN6CInCh5C1EiPKcS1_ii=0x08060b6c _ZN6CInCh5D1Ev=0x08060c64 _ZN6CInCh5D0Ev=0x08060cec _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActC1EiPKcS1_S1_=0x08088114 _ZN6CSeActD2Ev=0x08088148 _ZN6CSeActD1Ev=0x08088168 _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1Ei=0x080484b4 _Z41__static_initialization_and_destruction_0ii=0x080612e0 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b514=0x08061378 _GLOBAL__I_d_0809b514=0x0806135c */
 #define CVALUE_IMPL
 #include <fcntl.h>
 #include <string.h>
@@ -10,19 +10,27 @@
 #include "CThread.h"
 #include "CTrace.h"
 
+extern CClassInfo inCh5Class __asm__("d_0809b510");
+
 class CInCh5 : public CSeAct, public CThreadOwner {
 public:
     CInCh5(int id, const char *name, const char *b, int prio, int policy);
     virtual ~CInCh5();
     virtual int isA(const void *type) __asm__("FUN_08060e14");
     virtual CIOSObject *cast(const CClassInfo *info) __asm__("FUN_08060f3c");
-    virtual const char *className() __asm__("FUN_08060b24");
+    virtual const char *className()
+    {
+        const char *n = inCh5Class.mName;
+        if (n == 0)
+            n = "unknown";
+        return n;
+    }
     virtual int reconstruct(const CValue &v) __asm__("FUN_08060ee4");
     virtual void notify(CIOSObject *src, int arg) __asm__("FUN_08060e3c");
     virtual int threadInit() __asm__("FUN_08060d7c");
     virtual int threadRun() __asm__("FUN_080610b0");
     virtual void threadExit(int timeout) __asm__("FUN_08060f00");
-    virtual CThread *thread() __asm__("FUN_08060b58");
+    virtual CThread *thread() { return &mThread; }
 
     int fileSimu(const char *buf, int n, int len) __asm__("FUN_08060f70");
 
@@ -43,24 +51,9 @@ extern CClassInfo inputCastClass __asm__("d_0809abac");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 extern char ch5Arg[] __asm__("d_080994d4") __attribute__((weak));
 CContainer *rootObject() __asm__("FUN_08048abc");
-extern char ch5SimGuard __asm__("d_0809b518");
-extern unsigned ch5SimLast __asm__("d_0809b520");
 void sleepMs(int ms) __asm__("FUN_080822f8");
 void checkTimeDbg(int start, int max, const char *name) __asm__("FUN_08043840");
 
-
-const char *CInCh5::className()
-{
-    const char *n = inCh5Class.mName;
-    if (n == 0)
-        n = "unknown";
-    return n;
-}
-
-CThread *CInCh5::thread()
-{
-    return &mThread;
-}
 
 CInCh5::CInCh5(int id, const char *name, const char *b, int prio, int policy)
     : CSeAct(id, name, b, ""), mThread(prio, policy), mFd(-1), mPollMs(100), mPos(0x7c000102, "", "", ""),
@@ -137,10 +130,7 @@ CIOSObject *CInCh5::cast(const CClassInfo *info)
 int CInCh5::fileSimu(const char *buf, int n, int len)
 {
     static unsigned short ch5SimPrev __asm__("d_080997b8") = 0;
-    if (!ch5SimGuard) {
-        ch5SimLast = getTimeMs();
-        ch5SimGuard = 1;
-    }
+    static unsigned ch5SimLast = getTimeMs();
     unsigned now = getTimeMs();
     int rem = n % 2;
     lseek(mFd, len - (n - rem), SEEK_CUR);

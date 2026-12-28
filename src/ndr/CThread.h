@@ -1,8 +1,6 @@
 #ifndef NDR_CTHREAD_H
 #define NDR_CTHREAD_H
 
-#pragma interface
-
 #include <pthread.h>
 #include <sched.h>
 

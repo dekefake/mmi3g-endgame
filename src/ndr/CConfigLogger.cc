@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZTV13CConfigLogger=0x08092d28 _ZN13CConfigLoggerC1EPKc=0x0806ad6c _ZN13CConfigLoggerD1Ev=0x0806adac _ZN13CConfigLoggerD0Ev=0x0806ade0 _ZZN13CConfigLogger8instanceEPKcE6logger=0x0809be50 _ZGVZN13CConfigLogger8instanceEPKcE6logger=0x0809be48 __tcf_0=0x0806adc4 */
 #include "CConfigLogger.h"
 
+static char logName[256];
+
 int logOpened __asm__("d_080997d8") = 0;
 
 FILE *logFile __asm__("d_080997d4") = 0;
