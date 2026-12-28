@@ -3337,8 +3337,6 @@ Parked functions, each complete in logic; the number is the differing lines.
 
 - Parked in the feature classes: `08e6cd8c` (node unification: the
   result reference's address is cached, `isUnified` in r12, ours r10).
-- Parked in the text functions: `08e7e500` (`readCharacter`, right size, 34 lines, registers only: an `unsigned` bit test helper for bit 7, one
-  `char` for the function that holds the last byte, two more in the four byte arm; the firmware has them in r1, r2, r3, ours in r3, r1, r2).
 
 ## Navigation database manager and CDM (0x8e90000-0x8ebffff, `nav/cdm*`, `nav/CCdm*`, `nav/dbm*`, `nav/xac*`, `nav/nav*`)
 
