@@ -63,6 +63,9 @@ counterpart, and no published source is known.
 - `src/io-media-generic/trackcopier.c` and `trackcopier_class.c` are one object of the original (`.text` `0804ec60`-`08050ec0`,
   `.rodata` `08086a20`-`08087460`), cut in two around the parked `08050d20` (`trackcopier_get_resource`).
 - Parked `08050d20`: everything matches but `g->bitrate = *p`, which wants the field's address in `r1` and the value in
-  `r2`. The rest needs the clamped size in its own local (`n = size > 4 ? 4 : size`) and a separate return value. A local for
-  the value gives the registers but loads it ahead of the address. Ruled out: `memcpy`, struct, float, pointer, enum
-  and 64-bit copies, a volatile access, inline setters, reuse of `size` or the return value.
+  `r2`. The rest needs the clamped size in its own local (`n = size > 4 ? 4 : size`), `ret = -1` on every error path and one
+  `return ret`. Address first with those registers means the value was allocated after the block's locals, so it is probably a
+  variable with a second use in another block. Taking it from the `strcmp` result is the closest (2 halfwords), but puts it in
+  `r0`. A local for the value gives the registers but loads it ahead of the address. Ruled out: `memcpy`, struct, float,
+  pointer, enum, union and 64-bit copies, a volatile access, inline getters and setters, reuse of `n`, `r->offset`, the
+  mutex results or the return value.
