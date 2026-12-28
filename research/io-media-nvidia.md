@@ -783,23 +783,13 @@ they wait for a separate agent with a fresh approach.
   `nv_ps_stream_parse.cc` (Parse loop, 0x81263e0): a `while (NV_SUCCEEDED(r = Sync()) && (code = p->code) != 0x1ba
   && code != 0x1b9)` loop, which `expand_end_loop` rotates so the switch and its arms come ahead of the Sync block
   in regrename's walk, and an `int` Skip (its `r0` call address can't be renamed).
-  **Hard-parked.** Rounds h2, h4, h8, hp12. `FUN_08126560` (ParseBuffered state machine, `park/nv_ps_stream_parse_buffered.cc`): 513 of 1264 halfwords (no asm, no volatile, exact size 1264; was 525/1280 with 5 empty asms and 2 volatile casts). Case order 2 (falling into 1), 1 (local-buffer copy and the start-code loop, `0xba` first),
-  3, 4, 5-7, 8-10 gives the original's block layout; `case 0xb9` store order `cnt = 0; x0ec = 1; len = 0;`, `case 8..10` `if (!x56)` store order `x128 = 0; x12c = NV_TIME_INVALID; x17c = 1000;` and local `r8` in `case 8..10`. Left: `19.combine` splits `dmulu.l` for `case 8..10`'s `Time()` (`reg 751`), making it live at BB 1 across 80 insns so it beats `r` (`reg 160`, 886 insns) in `global.c`, taking r12:r13 and pushing `r` to r14 against r12, and swapping the `case 0xb9` / `case 8..10` spill slots (@12/@16 vs @4/@8). Ruled out: C vtable `NvPsOwnerVt`, `Time()` `if (t < x174)` / `100LL` / `(t - x174) + x17c`, local `r` in cases 3/5-7, `int`/`unsigned` `id`/`size`, `long x0f0[3]`, `cnt` store orders, `cnt > 0 && cnt < 128`, dropping expects, single `-f` flags, other case orders, `tloc` temporary for `Time()`, `unsigned long long` product.
-  **Hard-parked.** Rounds h2, h4, h6, h7, h8, h10, neon4. `FUN_08125820` (Parse, the `mode == 0` path of Feed: TS check, Sync, pack/system/audio/video start codes,
-  `park/nv_ps_stream_parse_direct.cc`): 153 of 592 halfwords (first at +0xee, zero asms/volatiles; was 164 with pins
-  and 258 without), block layout and jump table match. Wrapping the body in `if (NV_SUCCEEDED(Sync())) { ... } else
-  { x0 += end - start; end = start; cur = start; } return 0;`, scoping `int r = SystemHeader()` inside `case 0x1bb`
-  (fixes the return pseudo to r0 and drops `mov r1,r0` in the epilogue), merging `PackHeader() || Find()`, fixing
-  the audio shift-before-multiply (`x168 = (x168 >> 14) & 0x3ffff; limit = x168 * 400;`), and ordering video
-  `x16/x20/x12` and `x168/limit` before `x144/state` match 0x8125820..0x812590d, the 0x1ba helper, the epilogue
-  and the TS check block byte-for-byte. Ruled out: all 24 switch-case permutations (ba/bd/bb/b3 gives 153), void
-  owner vtable methods, enum/long field types, single `-fno-*` flags, `unsigned long long x0`. Left: regrename
-  visits `x0 += cur - start` + `if (mode && !x0e8)` at the end of the switch instead of right after `case 0x1ba`,
-  shifting the callee-saved rename ticks (`r12`/`r13`/`r14`/`r8`) in `case 0x1bb`, `case 0x1bd` and `case 0x1b3`.
-  neon5: ruled out `if`/`else` dispatch instead of switch, inline helpers for pack/sys/audio/video, and moving
-  `x0 += cur - start` into each case (all > 153/592).
-  Swap and flip sweeps: `nv_ps_stream_pes.cc` 480 to 417.
-  Swap and flip sweeps: `nv_ps_stream_parse_buffered.cc` 515 to 513.
+  **Parked.** `FUN_08126560` (ParseBuffered state machine, `park/nv_ps_stream_parse_buffered.cc`): 147 of 1264 halfwords,
+  84 lines, 19 with registers masked, exact size. The start-code loop comes after the switch on `state` and every case
+  leaves with `break`; with the loop inside `case 1` the spill slots of `case 8..10` and `case 0xb9` swapped. Left: the
+  original has two registers holding 1 around the two `nv_trace_get()` of the failure block (`mov #1,r9` right after
+  `cmp/pz r12`), so the address of `nv_trace_nop` finds no register there; ours has one. `bool f = true; if (!NV_FAILED(r))
+  f = false; if (f == true)` gives that instruction (87 to 93 halfwords), but `17.cse2` then merges the two. Ruled out:
+  about 2,700 forms of that test, the resync block as a loop, `else if`, `r = Sync()`, all case orders of both switches.
 - CNvH264dec (`nv_h264dec_*.cc`, vtable d_082b29cc; bases at 0, thread +4, interface +68): owner 72, decoder 76,
   event 80, free queue 88, message queue 92, params[11] 0x8c, flushing 184. `__builtin_memset` on params gives the
   alternating zero stores; queue instances want `q->buf[q->wr] = *v; q->wr++;`. `nv_h264dec_set_param.cc`
@@ -1202,9 +1192,11 @@ they wait for a separate agent with a fresh approach.
 - q3.3 C++; ring and pushbuffer files add `-fno-strict-aliasing`. Callee return types change register choice
   (`FUN_0815c860`, `FUN_0815d4e0` matched only with the right `int`/`void` callees). Overlay coefficients are written
   inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store.
-- `FUN_0815d020` (`park/nvma_obj8_create.cc`, object 8 create, 186 of 512, right size): the tail copies the parameters,
-  not the fields, the caps test is a `switch` whose `default` returns. Left are the two layout arms (store order and
-  registers of the rectangle and plane sizes). `mb_size` is `pitch * w` in the original too.
+- `FUN_0815d020` (`park/nvma_obj8_create.cc`, object 8 create, 176 of 512, 209 lines, right size): the tail copies the
+  parameters, not the fields, the caps test is a `switch` whose `default` returns. Left are the two layout arms (store
+  order and registers of the rectangle and plane sizes). In mode 0 the original stores `x1`, `y0`, `y1`, `luma.w`, `x0`,
+  `luma.h`, `luma.pitch`, `mb.w`, `mb.pitch`, `mb.h` and halves `luma.h + 1` with a signed shift. About 40,000 valid
+  statement orders and `int`/`unsigned`/`short` locals tried; forms at 180 or less with worse lines read a field before it is set.
 - Parked in `park/`: **Hard-parked.** Rounds m1, m3, m5, m6, m8, m9, m10, m11. `FUN_0815c120` (`nv_rm_map_region.cc`, 14, normalized 4: `nv_mmap` is `pure`, which gives the stack
   pointer its own copy. The original computes the mask, difference and sum first and only then copies the high word to r7 and r9; ours copies
   it before the difference. Ruled out in over 1,000 forms: the length from the low word first, a saved low word, struct or union words,
@@ -1595,31 +1587,6 @@ they wait for a separate agent with a fresh approach.
   x = 1; else x = 0;` with the 8x8 types (35, 86) taking the sub-macroblock path; `za == 1`, not `za`. The
   mvd one needs `__builtin_abs` (branchless `shll`/`subc`), `if (base == 40) v = 0; else v = 1;` for the
   `movt`/`xor #1`, and one predFlag variable shared by A and B (separate ones swap r5/r6).
-- Parked **Hard-parked.** Rounds b24, h2, h4, hp12. `park/nv_h264p_residual_block.cc` (`FUN_081d2ee0`, CAVLC residual_block: coeff_token, levels,
-  total_zeros, run_before, 382 of 496): flow and calls match, frame is 156 bytes against 164. The original keeps
-  `p` in r14, spills `total`, `total - 1`, the `ctx` base, the run table offset and a level pointer to their own
-  slots (@144..@160), loads the `shr2`/`and3` addresses before the token call and stores trailing-one levels
-  through the @160 pointer while later levels go to `level[i]`. A function-scope `zeros` and a `last` local
-  move it little; a walking level pointer and the run table as a separate local are untried.
-  hp12 (ld.py 282/162 to 251/117 by three `__builtin_expect`s): a walking `int *lp = level` for the trailing ones
-  (stepped in the `for` header or at the end of the body) gives the same object; loop.c folds it into the `level[i]`
-  giv. `15 > prefix ?` for the clamp is the same code.
-  The run_before clamp is `zeros > 6 ? 6 : zeros - 1` in the original (same instructions and order; the draft has `min(zeros, 7) - 1`), but it
-  scores 254 against 185 because `zeros` then gets r14 and `p` loses it; the original keeps `zeros` at @140. Ruled out with that clamp: an
-  inline run_before helper (pointer, reference or returned run), `last` against `total - 1`, declaration orders. `pure` on `FUN_081dad20` scores 143 but
-  drops the pointer recompute the original has in the `run[i]++` loop.
-  neon4 (378/512 -> 185/528, zero `__builtin_expect`s, exact 164B frame and all 9 stack slots `@0x80..@0xa0`):
-  inline `fr_min(prefix, 15)` matches the entire `level` loop body instruction-for-instruction (100+ halfwords),
-  `if (a > (3 << (sl - 1))) { if (sl < 6) sl++; }` matches the branch + if-converted increment, natural `if ((code & 1) == 0)`
-  and `if (v->len == 0)` replace all `__builtin_expect`s, `fr_c(p)` (`(char *)p + 68`) + 1D `tz`/`tzc`/`run` arrays with
-  local `bits = fr_peek3/9(fr_bs(p))` match `+68`/`+0xdc`/`+108` and hoist `&p->ctx` + `i*4` into `@0x98`/`@0x9c`, and
-  `fr_min(zeros, 7) - 1` + separate counter `j` for the coef zero loop spills `zeros` to `@0x8c` and hits 185/528 (203/528
-  with shared `i`). Remaining gap: original uses `cmp/gt #6, zeros` (`zeros > 6 ? 6 : zeros - 1`) without CSE'ing `#7`,
-  yet still spills both `zeros` and `i*4` and assigns `t1s=r12, i=r13, p=r14` (ours gives `p=r12, t1s=r13, i=r14` or
-  `i=r12, p=r13, t1s=r14`). Ruled out: `bs`/`c` locals, `fr_parser` member fn, `zeros -= run[i]` inside `if (zeros > 0)`,
-  single `__builtin_expect`s, 2D arrays, inline `fr_peek`, `while (!fr_u1)` prefix loop, signed peek, `zeros` in `else`.
-  neon5: ruled out `zeros > 6 ? 6 : zeros - 1` (drops spill of `zeros`, worse), separate `run_left`/`i4` locals,
-  and member-function `fr_parser::residual_block` (all > 185/528).
 - `nv_h264_cabac_cbf_cac.cc` (0x81da840, chroma AC coded_block_flag): the A neighbour is
   `(ga_mb *)(A * 112 + (int)m0)` with `m0 = c->nb.mbs` read first, the B one `&c->nb.mbs[B]`; `A` and `ia` get
   their greg priority from three `"+r" (A), "+r" (ia)` and three `"+r" (ia)` asms, few enough that the first
@@ -1886,14 +1853,13 @@ they wait for a separate agent with a fresh approach.
   out-of-line `sp_proxy(sr_title *)`, so the C1 binds to `nv_sprm_proxy.cc`'s symbol (a `FUN_082622c0` `.set`
   fails the link: it is not in a unit). Its destructor is `throw()`: out of line (`.set` to 0x8266d00) in the
   proxy unit, inline (the two base vptr stores) in `CHli`. The command line counter is declared before the proxy.
-- Parked **Hard-parked.** Rounds h1, h2, h4, hp12. `park/nv_sprm_proxy_gprm_set.cc` (`FUN_08266240`, the GPRM set/arithmetic op switch): the original keeps
-  `r` (the last stack argument) in its stack slot and `g` in r13; ours gives `r` r14 and spills `g` to a frame
-  slot. The original branches on `c` and `imm` one at a time, where `c == 0 && imm != 0` if-converts (`movt`,
-  `negc`, `and`); the draft has nested `if`s. The `c == 0` load tests `imm == 0` first with the GPRM read in the
-  then-arm (549 to 540). Left: the original moves `c` to r8, `op` to r11 and `b` to r14 (ours `op` r8, `c` r10, `b`
-  r13) and has no frame. Ruled out: `const` and other parameter types, `int`/`unsigned` `g` and `v`, `w` itself
-  for the loaded value (no `v`), `c == 0 && imm != 0` as one condition (551).
-  hp12: `c == 0` expected false and the `g` launder dropped, 385 to 338 ld.py lines.
+- Parked `park/nv_sprm_proxy_gprm_set.cc` (`FUN_08266240`, the GPRM set/arithmetic op switch): 119 of 686 halfwords, 43 lines,
+  exact size. Cases in numeric order, `return` on every failure, the operation written in both arms of `if (c != 0)`,
+  the counter check expected false. Left: `b` and `g` swap r14/r13 (`g` 17 refs over 323 insns allocates just before `b`,
+  13 over 489; `int g` gives the right registers but loses the `mulu.w` and the plain `mov` for `set`), and the
+  `imm` test of case 2 lacks its own load of 0x80000044, which postreload deletes because r0 still holds it from the
+  `c` test. Ruled out for case 2: nested, `||`, `else if`, expects, dead arms, shared labels at the end, in the middle
+  or in `default` (a shared label for `c` brings this load back and loses the one before it).
 - `nv_sprm_proxy_gprm.cc` (0x82667a0..0x8266840): the proxy's GPRM read and title register read, through the
   owner base at +4.
 - The typeinfo names give the IFO table classes: `CVtsi_Mat`, `CVts_Ptt_Srpt`, `CVts_Pgcit`, `CVtsm_Pgci_Ut` and

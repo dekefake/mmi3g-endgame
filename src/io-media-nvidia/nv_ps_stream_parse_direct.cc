@@ -64,7 +64,7 @@ struct NvMpegPsStreamParser {
     char *cur;
     char local[128];
     unsigned cnt;
-    int x0e8;
+    long x0e8;
     int x0ec;
     int x0f0[3];
     int x0fc[3];
@@ -100,18 +100,17 @@ struct NvMpegPsStreamParser {
     void Read32(char *p, unsigned *v)
     {
         if (__builtin_expect(p + 4 > end, 0))
-            { need = p + 4 - end; }
+            need = p + 4 - end;
         else
-            { *v = (unsigned char)p[0] << 24 | (unsigned char)p[1] << 16 | (unsigned char)p[2] << 8 | (unsigned char)p[3]; }
+            *v = (unsigned char)p[0] << 24 | (unsigned char)p[1] << 16 | (unsigned char)p[2] << 8 | (unsigned char)p[3];
     }
     int SeqHeader(unsigned off, unsigned limit, NvVideoSeqInfo *o) __asm__("FUN_08128ce0");
 };
 
-int NvMpegPsStreamParser:: Parse()
+int NvMpegPsStreamParser::Parse()
 {
     NvVideoSeqInfo vinfo;
     NvAudioInfo ainfo;
-
     if (end - cur > 188 && cur[0] == 0x47 && cur[188] == 0x47) {
         owner->vt->error(owner, 0x8000001b);
         return 0x8000000a;
@@ -122,77 +121,76 @@ int NvMpegPsStreamParser:: Parse()
             if (NV_FAILED(PackHeader()) || NV_FAILED(Find()))
                 return 0;
         }
-    x140 = 0;
-    switch (code) {
-    case 0x1ba:
-        x144 = 1;
-        PackHeader();
-        break;
-    case 0x1bd:
-    case 0x1c0: case 0x1c1: case 0x1c2: case 0x1c3: case 0x1c4: case 0x1c5: case 0x1c6: case 0x1c7:
-    case 0x1d0: case 0x1d1: case 0x1d2: case 0x1d3: case 0x1d4: case 0x1d5: case 0x1d6: case 0x1d7:
-        mode = 1;
-        if (x144 == 1)
-            { break; }
-        x140 = code & 7;
-        owner->vt->audio_mask(owner, 0xffff);
-        owner->vt->sub_mask(owner, 0xffff);
-        x12 = 15;
-        x20 = 15;
-        Read32(cur + 8, &x168);
-        x168 = (x168 >> 14) & 0x3ffff;
-        limit = x168 * 400;
-        x144 = 4;
-        state = 9;
-        x160 = 0;
-        x174 = 0;
-        if (NV_FAILED(owner->vt->base(owner, &x17c)))
-            { x17c = 0; }
-        ainfo.bitrate = limit;
-        owner->vt->stream(owner, x0, limit, 0, 1);
-        x0e8 = 1;
-        owner->vt->audio(owner, x140, 2, &ainfo);
-        break;
-    case 0x1bb:
-        {
-        int r = SystemHeader();
-        if (r == (int)0x80000013)
-            { return 0; }
-        if (NV_FAILED(r))
-            { return r; }
-        mode = 1;
-        x144 = 1;
+        x140 = 0;
+        switch (code) {
+        case 0x1ba:
+            x144 = 1;
+            PackHeader();
+            break;
+        case 0x1b3:
+        case 0x1e0:
+            mode = 1;
+            if (x144 == 1)
+                break;
+            owner->vt->video_mask(owner, 0xffff);
+            owner->vt->sub_mask(owner, 0xffff);
+            x16 = 15;
+            x20 = 15;
+            x12 = 11;
+            SeqHeader(0, 0x80, &vinfo);
+            x168 = vinfo.bitrate;
+            limit = x168 * 400;
+            x144 = 3;
+            state = 8;
+            x160 = 0;
+            x174 = 0;
+            if (NV_FAILED(owner->vt->base(owner, &x17c)))
+                x17c = 0;
+            owner->vt->stream(owner, x0, limit, 0, 1);
+            x0e8 = 1;
+            owner->vt->video(owner, x140, limit, 1, &vinfo);
+            break;
+        case 0x1bd:
+        case 0x1c0: case 0x1c1: case 0x1c2: case 0x1c3: case 0x1c4: case 0x1c5: case 0x1c6: case 0x1c7:
+        case 0x1d0: case 0x1d1: case 0x1d2: case 0x1d3: case 0x1d4: case 0x1d5: case 0x1d6: case 0x1d7:
+            mode = 1;
+            if (x144 == 1)
+                break;
+            x140 = code & 7;
+            owner->vt->audio_mask(owner, 0xffff);
+            owner->vt->sub_mask(owner, 0xffff);
+            x12 = 15;
+            x20 = 15;
+            Read32(cur + 8, &x168);
+            x168 = (x168 >> 14) & 0x3ffff;
+            limit = x168 * 400;
+            x144 = 4;
+            state = 9;
+            x160 = 0;
+            x174 = 0;
+            if (NV_FAILED(owner->vt->base(owner, &x17c)))
+                x17c = 0;
+            ainfo.bitrate = limit;
+            owner->vt->stream(owner, x0, limit, 0, 1);
+            x0e8 = 1;
+            owner->vt->audio(owner, x140, 2, &ainfo);
+            break;
+        case 0x1bb: {
+            int r = SystemHeader();
+            if (r == (int)0x80000013)
+                return 0;
+            if (NV_FAILED(r))
+                return r;
+            mode = 1;
+            x144 = 1;
+            break;
         }
-        break;
-    case 0x1b3:
-    case 0x1e0:
-        mode = 1;
-        if (x144 == 1)
-            { break; }
-        owner->vt->video_mask(owner, 0xffff);
-        owner->vt->sub_mask(owner, 0xffff);
-        x16 = 15;
-        x20 = 15;
-        x12 = 11;
-        SeqHeader(0, 0x80, &vinfo);
-        x168 = vinfo.bitrate;
-        limit = x168 * 400;
-        x144 = 3;
-        state = 8;
-        x160 = 0;
-        x174 = 0;
-        if (NV_FAILED(owner->vt->base(owner, &x17c)))
-            { x17c = 0; }
-        owner->vt->stream(owner, x0, limit, 0, 1);
-        x0e8 = 1;
-        owner->vt->video(owner, x140, limit, 1, &vinfo);
-        break;
-    }
-    x0 += cur - start;
-    if (mode && !x0e8) {
-        owner->vt->stream(owner, x0, limit, x84, x144 != 1);
-        x0e8 = 1;
-    }
+        }
+        x0 += cur - start;
+        if (mode && !x0e8) {
+            owner->vt->stream(owner, x0, limit, x84, x144 != 1);
+            x0e8 = 1;
+        }
     } else {
         x0 += end - start;
         end = start;

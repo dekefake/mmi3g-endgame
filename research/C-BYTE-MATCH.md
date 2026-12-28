@@ -16159,3 +16159,18 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   gcse does not share, `((GetId)((char *)idOf + 4 + ((((int)this & 2) >> 2) - 1 << 2)))(&displayable)` (`CDisplayManagementDevCtrl::requestFadeToOpacity`, 18 to 0).
 - **`r1` and `r2` swapped between the two bytes of a `low | high << 8`**: read one byte into `register unsigned char highByte __asm__("r1")` and widen it in a separate statement after the pointer step;
   a pinned `unsigned` is copied away and changes nothing (`CIRCPresCtrl::processResponse`, 14 to 0).
+- Spill slots are handed out in pseudo order, so in source order. Two swapped slot groups in a state machine meant that the
+  loop behind `goto parse` stood after the `switch` and its cases left with `break` (`nv_ps_stream_parse_buffered.cc`, 436 to
+  126 lines); the block layout is the same either way.
+- When the callee-saved registers rename differently in every arm of a `switch`, try all orders of the arms: block
+  reordering can print them reversed (`nv_ps_stream_parse_direct.cc`: source `ba, b3, bd, bb`, layout `ba, bb, bd, b3`).
+- `if (c) { op } else { if (imm) return ERR; op }` with the operation written twice gives the hoisted operation in both arms
+  (`nv_sprm_proxy_link.cc`).
+- A load that passes a store of the same width had another alias set: `long` for one of the two fields
+  (`nv_ps_stream_parse_direct.cc`).
+- **Missing one register in a loop** (a variable the original spills gets one in ours): count the values that live across each call there. A pointer to the
+  written element, taken before the table lookup (`int *rp = &run[i]; v = &tab[k]; *rp = v->val;`), was the missing one (`nv_h264p_residual_block.cc`).
+- `add rC,rIdx` where ours has `add rIdx,rC`: regmove ties the sum to the first operand when it dies. The table base in a local of its own and the sum
+  written as integers with the index first (`(T *)(idx * 2 + (int)t->tab)`) puts the index first; `&t->tab[idx]` always puts the base first.
+- A shared tail after an `if`/`else` that only differs in its registers: read the fields in each arm and let cross-jumping merge them, instead of
+  setting one pointer in both arms and reading after the join.
