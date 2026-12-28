@@ -2850,22 +2850,6 @@ Differences are the number of instructions of the best draft that differ.
 - `08cdc57c` addCode 22: the first four value bytes stay in r8 next to the 64-bit code in r9/r10; ours reuses r8. `08cdc840` findJoined
   119: `text` is spilled in the firmware and stays in r14 in ours.
 
-## Navigation device controller (0x8d70000-0x8d9ffff, `nav/CGNavDev*`)
-
-  Also ruled out: a single result variable with one exit.
-- Parked:
-  - `08d8da38` (`CGNavDevRTGetChildsCommand::processMessage`): 257 of 257, only the block order differs. The firmware puts the
-    `return 1` of the path without a machine between the notify return and the follow-up request, ours puts it last. Ruled
-    out: early return, both `else` positions, nested ifs, `goto`, `switch`, `do`, `while` and `for` with `break` or returns.
-
-## Orion database (0x8ce0000-0x8cf0000, `orion/`)
-
-- Parked:
-  - `08ce1688` (`COrionIndex::create`): matches but for one swap, the trace context in `r13` and the `index` reference in `r14`; ours
-    allocates them the other way round. Needs a reader object with a destructor (it then lives on the stack) whose
-    `read(T &)` forms the whole value from `data[0..7]`, moves the pointer, then stores. Ruled out: wrapping the index
-    pointer, `created` locals, a shared loop counter (needed anyway), counters from `m_amount`.
-
 ## XAC database (0x8cf0e00-0x8cf6100, `xac/`)
 
 ## Map graphics (0x8cf6300-0x8cfff00, `mapviewer/`)

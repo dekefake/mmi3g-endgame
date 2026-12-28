@@ -16477,3 +16477,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   same type, so one of them is `unsigned` (`nv_gdc_frame_i8.cc`: `unsigned left, top;`, 220 to 0). Swapping the operands also stops the merge, but gives the loads the wrong order.
 - **Compare every jump target of the original with the draft before trying forms**: here the `memset` arm rejoined ahead of `dequant8`, not behind it, so the draft had a call in the
   wrong arm and four rounds went into the registers of a function that did something else.
+- **The block of another arm sits between two arms and nothing in the source puts it there** (`notify; return 1`, then the `return 1` of the outer `else`, then the request, then `return 0`): the last block has the
+  shared `return 0` behind the whole `if`/`else` as its only successor, and cfg cleanup moves a block without a fall-through predecessor down to its successor. Write it without its own `return`
+  and let the outer `else` return (`CGNavDevRTGetChildsCommand::processMessage`).
+- **`movt; and; tst` where the firmware branches twice for `a > 0 && b`**: `b` is a `bool`, not an `int`. With an `int` GCC evaluates both sides and combines them.

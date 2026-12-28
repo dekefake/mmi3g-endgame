@@ -10514,6 +10514,7 @@ split src/MMI3GApplication/orion/CHuffmanDecompression.cc
 split src/MMI3GApplication/orion/CPlainDecompression_create.cc
 split src/MMI3GApplication/orion/COrionDatabase_containers.cc
 split src/MMI3GApplication/orion/COrionIndex.cc
+split src/MMI3GApplication/orion/COrionIndex_create.cc
 split src/MMI3GApplication/orion/COrionTypeConversion.cc
 split src/MMI3GApplication/orion/COrionIndexJob.cc
 split src/MMI3GApplication/orion/COrionContainerJob.cc
