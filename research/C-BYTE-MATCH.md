@@ -16413,3 +16413,17 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   copy and test share a block. One caller variable for the argument (`inner`) of two far apart cases adds up its references.
 - **A zero in `r0` for a store at the top of the function, where ours takes `r2`**: a result code set to 0 ahead of it lends its register (`int error = 0; unsigned pending = 0;`), and its other
   assignments and the final `return error` give it `r0`. The early exits are folded and show nothing.
+- **A saved register copied to another right after a load inside one arm** (`mov r10,r8`): a call address was hoisted into a block whose two successors both
+  call it, one of them dead only after jump bypass. The source tests the same helper twice: `if (!isBad(e)) { if (isBad(e)) trace(); else { ... } isRead = 1; }
+  if (!isRead) trace();` (`dumpGraphicState`).
+- **A zero shared by a sum and a loop counter that the firmware sets twice**: pass the sum by reference to an inline helper (`addTo(total, size)`). (`dumpGraphicState`)
+- **The same register for two values in different parts of a function** is often one source variable used for both. Merge the locals before trying pins
+  (`CGMapNameArea::addPoints` 134 to 30, `CGMapNameStreetSign` 112 to 5).
+- **Element addresses**: `array[i]`, `(const T *)(i * sizeof(T) + (int)array)` and `int base = (int)array;` ahead of the index give three different operand orders
+  and lifetimes of the base.
+- **The order of the parameters is only partly visible in the registers**: floats and integers are numbered separately, and an integer behind a 64-bit parameter
+  that went to the stack still takes `r7`. The order decides the loads and stores at the entry (`CGMapNameStreetSign::placeSign`).
+- **Copies between two structs with the same fields**: of one type the scheduler keeps loads and stores apart by field, of two types it does not.
+- **An address computed again inside a test for an empty size**: the test is an inline helper with two returns (`if (!w || !h) return 1; return 0;`), its label
+  ends the cse path (`CGGRRectangleInstance::drawShadow`).
+- An empty asm without outputs is volatile and makes cse forget everything; with a memory output (`"+m"(info.vaddr) : "r"(start)`) it only adds the uses.

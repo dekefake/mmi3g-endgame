@@ -3133,19 +3133,12 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## Map tiles (0x9254000-0x926ffff, `mapviewer/`)
 
-- `09259d64` (`dumpGraphicState`): about 95 of 333 lines, registers of the `CHBTrace::error` pointer and the loops' zero; the
-  physical address minus `0xd0000000` is a `sub` in the firmware.
-  The firmware loads the address of `trace.error` at the use, ours hoists it into `r13`; `base` is an unsigned local outside the loop and `count` is reused.
-
 - `08f21308` (`CLwtSDSDataCollectorStrTiles`, the ring's turn direction): 6 of 208, load order of corner and ring in the first and
   the last block.
   Draft `out/drafts/08f21308.cc`; it needs an inline member `restart(int isTurning)` (corner and step 0, then the flag) in the class, a helper taking
   `m_spiral` gives other base addresses. Without the `ring` local the first block has the firmware's load order with the 0xb7c base and the ring in
   each other's registers (12 lines). Ruled out: `m_spiral.m_corner == m_ring` in the last block (order right, base in r7, 13), locals for the corner,
   `ring <= corner`.
-
-  Down to 87 lines (17 without registers): `unsigned base = 0xd0000000;` outside the loop, `count` reused, `if (!attach) { traces } else { error; return; }`.
-  Left: the firmware saves `r9` and never uses it. About 2,800 mixes ruled out. Draft `out/best/09259d64.cc`.
 - `08f14404` (`CLwtTBMRankingList::goToItem`): 13 lines; copying the found text loads `m_columns` through `this + 10724` instead of
   the cached base, and a zero is in `r2` instead of `r1`. About 150 forms tried.
 - `08f11cd8` (`CLwtTryBestMatchPlus::getMatchingLocation`): 17 of 369; the text pointer is computed again in the second conversion
