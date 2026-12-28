@@ -3172,11 +3172,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   item in the inner `for (;;)`. Left: the count is read as `r14 + 24` in the firmware and `r11 + 20` in ours. About 250 more forms ruled out.
   Also ruled out: about 3,700 mixes (the item through a reference, a pointer or a helper per use; the count by reference, pointer or inline helper). Left:
   `r14+24` against `r11+20`. Draft `out/keep/0928135c.cc`.
-- `09280c18` (`CGMapNameCollection::setTiles`): first draft only, about 310 of 695 lines (698 instructions against 695). The structure is right: two
-  passes over the current tiles and the requests, compared by kind first, then by 64-bit id, with kind 4 as the default for
-  an index out of range; `isKept` is `i >= 0` of the inner loop's counter. The frame is 4 bytes too small (`this` in r12, not
-  r11: the name count parameter's address is copied to a slot at entry) and the first loop keeps its products in other registers.
-  Reference parameters and loop shapes are not all tried.
 
 - `08cc6af8` directory load 6: loader and its vtable are loaded
 
@@ -3307,7 +3302,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   to `r13` and leaves `points` in the frame. A reference local gives the shared pointer, but it has 3 references over 148 insns and ranks below `index` (6 over
   91), so it gets no register; a diagnostic with more references puts `count`, `points` and `index` right. Ruled out: places and types of the reference, type of `index`,
   the corner forms, copies of the display size.
-
 
   Down to 155 lines (51 without registers): loop condition `(triangle < limit) & (point < count)`, `unsigned index`. Left: `&triangleBuffer` in `r8` and
   `index` in `r9`. Draft `out/best/0929f1fc.cc`.
