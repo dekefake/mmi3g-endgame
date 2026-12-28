@@ -90,3 +90,26 @@ void netSetEvent(word event)
 {
     eventSet(event, 7, &netService.events, 4);
 }
+
+void eventDispatch(word group, word event)
+{
+    EventGroup *entry = eventGroups;
+    int i = 0;
+
+    while (entry->group != 0) {
+        if (entry->group == group) {
+            EventEntry *item = entry->entries;
+
+            i = 0;
+            while (item->event != 0) {
+                if (item->event == event && item->handler != 0)
+                    item->handler(item->argument);
+                i++;
+                item = &entry->entries[i];
+            }
+            break;
+        }
+        i++;
+        entry = &eventGroups[i];
+    }
+}

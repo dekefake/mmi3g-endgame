@@ -207,3 +207,28 @@ void mhpFrameService(void)
         }
     }
 }
+
+void mhpFrameSend(void)
+{
+    Message *message = messageAllocate(1014);
+
+    if (message != 0) {
+        const byte *input;
+        byte *output;
+        word count;
+
+        mhpTransmitFrame.length[0] = mhpTransmitFrame.control | ((mhpTransmitFrame.size >> 8) & 15);
+        mhpTransmitFrame.length[1] = mhpTransmitFrame.size;
+        input = &mhpTransmitFrame.fblock;
+        message->type = mhpTransmitFrame.type;
+        message->target[0] = mhpTransmitFrame.target[0];
+        message->target[1] = mhpTransmitFrame.target[1];
+        count = mhpTransmitFrame.size + 6;
+        output = message->data;
+        while (count--)
+            *output++ = *input++;
+        message->length = mhpTransmitFrame.size + 6;
+        messageSend(message);
+        mhpTransmitFrame.state = 0;
+    }
+}

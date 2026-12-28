@@ -415,3 +415,17 @@ void mhpRepeatInputAdvance(void)
     else
         mhpRepeatInput++;
 }
+
+void mhpTransmitBitSet(byte frame, int set)
+{
+    byte index = frame >> 4;
+    word mask = 1;
+    byte i;
+
+    for (i = 0; i < (frame & 15u); i++)
+        mask <<= 1;
+    if (set)
+        mhpTransmitBits[index] |= mask;
+    else
+        mhpTransmitBits[index] &= ~mask;
+}
