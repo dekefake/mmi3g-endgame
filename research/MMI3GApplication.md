@@ -2701,15 +2701,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     the range in slots. Ruled out: named strings, temporaries, entry reference/pointer (also one function-level
     pointer), range per case, loop counter per case, download reference, properties declared at the top, `||` for
     `|`, `usage` declared before `first` (needed for the slot order).
-  - `089dcc30` (`RespGetProperties`): one register: the firmware loads a new 0 for `setPending` and another for the
-    index, ours stores the known-zero error (r0) and compares the count against it. The second test
-    (`startDownload(api) == 0`, zero arm on the fall-through path) does use its known zero in both builds, so in the
-    firmware cse did not follow the taken branch of the first test into the zero arm. Testing `(unsigned char)error`
-    gives both zeros but leaves an `extu.b`. Ruled out: 1100 combinations of doubly assigned `pending` and index,
-    `!succeeded(error)`, `ok`/`failed` flags, `error != 0`, `(unsigned)error > 0`, a `switch` on the error in both
-    orders, zero arm first, two separate `if`s, an early `return`, `mapResult` returning `unsigned char`, `bool`,
-    `unsigned short`, `signed char` or `unsigned` with `int`, `unsigned char`, `unsigned` and `bool` error variables.
-    Draft (54 lines off, most of them pool): `out/drafts/retry881ex/CtemicphonebookmostdeviceCtrl_properties.cc`.
 
 ## Device proxies and stubs (0x08440000-0x0847ffff)
 
@@ -2798,8 +2789,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   lists; the error info stream of `sendError` is passed by value.
 - Parked: `08c6f830` (disconnect): firmware computes `&m_functions` at the loop head before the compare and saves an unused
   `r12`; ruled out: `for`/`while` shapes, a reference to the list inside and outside the loop, inline accessors for the count, the id and the step.
-  From the dumps: the zero is a QImode pseudo that must be born before the index constant; a zero local at the function start gets
-  r2 and the offset r1, but loses the indexed address. 64-bit, struct and union zeros and setters ruled out too.
 - Skipped: `08c53250`-`08c53e2c` (11 functions before the MOST framework) are browser text-style code.
 
 - `08784ef0` (`CPIPodPlayerPresCtrl` constructor: base `087ad560(this, config)`, `08463170(this + 32)`, four vptrs,
