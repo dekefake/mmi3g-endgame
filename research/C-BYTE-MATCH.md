@@ -16657,3 +16657,20 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **A list or loop pointer that loses its register to a colder variable** (GCC 2.95): a second variable for the start, `for (v = first; v < last; v++)`, shortens the live range of `v` and
   raises its priority (devg-fpga `alloc_linear`, 46 to 11).
 - **`align * (width / align) + align` against `width / align * align + align`**: the operand order decides whether the quotient shares the register of the result.
+
+### 64-bit fixed-point code and small helpers (GCC 3.4 -Os, SSSProcess's speech codec)
+
+- **A pointer parameter in `r0` and a colder variable in the register it came in**: the function returns the pointer. The caller's
+  listing shows it (`mov r0,r6` between two calls); no form of a `void` version gets there.
+- **The operands of `dmuls.l` swapped, and registers rotated from there on**: the product's operand order in the source, and which
+  copy of a factor it reads. `cur = x;` ahead of `sum += (long long)k * x` ends the life of `x` before the product.
+- **An inline helper that returns `long long`** though the caller takes the low word: with `int` the result gets a pseudo of its own.
+- **A loop-invariant shift or load** belongs in the loop's expression if its register comes out one step too early or late: as
+  a statement ahead of the loop it lives longer than when the loop pass moves it out.
+- **`exts.w` left in a loop with a 16-bit constant hoisted** is a 16-bit maximum: `level = (short)raw < -24576 ? -24576 : raw;`.
+- **A constant offset added after a call** (`frame * 2 + half`, the call, then `+26`) is an array member of a struct, not a flat array.
+- **An end pointer reduced separately from the walking pointer**: the bound is written in the loop condition, not kept in a variable.
+- **Tables in another order than their functions**: the functions share one source. In separate objects `linkasm.py` emits the table
+  range twice and the file grows by its size, although every function compares identical.
+- **A function at an address 2 mod 4 with a literal pool** cannot be an object of its own (its `.text` is aligned to 4): put it in
+  one source with the functions before it, from a start that is 0 mod 4. A zero halfword instead of a `nop` ends that source.
