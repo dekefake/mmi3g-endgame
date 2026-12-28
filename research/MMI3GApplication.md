@@ -3282,9 +3282,6 @@ Differences are the number of instructions of the best draft that differ. The fl
   only. The file loop is a `for` with `getNextFile` twice, the name parser zeroes its results behind null checks (`clrt; movt`). The reload
   registers for the spilled callee address, that zero and the pass counter are `r0` in the original and `r1`, `r2`, `r2` in ours. Ruled out: loop
   forms, a per-file inline, types of the results, all flag sets.
-
-  Down to 155 lines (51 without registers): loop condition `(triangle < limit) & (point < count)`, `unsigned index`. Left: `&triangleBuffer` in `r8` and
-  `index` in `r9`. Draft `out/best/0929f1fc.cc`.
 - `08ecee14` (`updateCache`, uses `kdv/kdvWay.h`, flags of `kdvWayMove.cc` with memcpy built in): 24 lines left, all order inside four of the
   `info->x -= scale(other->x, part, length)` lines (kind10, oneWay, timeBlocked, kind16): the original loads the address of `scale` and `part` before `info->x`, ours
   after. Everything else matches with the sub-array skipping in an inline function taking `CKdvMetaArrayPos *position` and the length and duration read into
@@ -3371,10 +3368,6 @@ centre coordinates are locals and the first argument is `int isActive; if (m_isA
 (the only form with `subc; add #1`). Ruled out: rotation, scale and time as locals, their order, forms of `changes`.
 The centre locals go ahead of `isActive` and are `double`. Also ruled out: a second variable for the first change, a helper returning the changes,
 `changes` set at the top, `x()`/`y()` compared separately.
-- `CGCityModelRendererBase::getBuildings` (`09365ce8`, virtual slot 14 of the city model renderer): 77 lines, size equal (1356). Overlap tests, hit and the three float traces match; the firmware reloads the area parameter from the stack for its width in the first trace, ours copies it from r3, and every later reload register is one step off. Ruled out: all argument orders and by-value or by-reference helpers for the first trace, the area's members instead of its getters, a separate buffers reference. Coordinates reach the trace as (west value, east reference, north value, south reference).
-  The class needs `getBuildings` in place of `v14` and a `SGMapNameHits` with the hit list first. Also ruled out: operand
-  order of the sums, a pointer or second reference to the area, a copy of the area, `hits.m_hits` through a reference.
-  87 lines (47 without registers): the third use of `area` cannot inherit its reload register. Draft `out/best/09365ce8.cc`.
 - `0823bee0` (scout way search, recursive; uses `scoutWaySearch.cc`'s types): 7 instructions; the `return 0` for a way that is
   already on the path stays inside the loop (`bf.s; add #1; add #-1`), ours moves it behind the loop, and the entry test of the
   next loop has no slot stolen. Nearest: `return none()` with a helper of `for (;;) return 0;`. Ruled out: inline helper with a
