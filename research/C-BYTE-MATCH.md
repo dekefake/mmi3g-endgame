@@ -15858,3 +15858,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`CASWDLSummaryContainer::updateSummary`, 42 to 0; `r7` around a loop so its pointer gets `r4`, `CGPathStepperBase::setPath`). Each empty asm adds to the length estimate, which matters with a literal pool at its limit.
 - **From one call on every reload register is one off (`r1`, `r2`, `r3` for the function address)**: one earlier call has its function address in a register of its own in the original. Give that call an address
   gcse does not share, `((GetId)((char *)idOf + 4 + ((((int)this & 2) >> 2) - 1 << 2)))(&displayable)` (`CDisplayManagementDevCtrl::requestFadeToOpacity`, 18 to 0).
+- **`r1` and `r2` swapped between the two bytes of a `low | high << 8`**: read one byte into `register unsigned char highByte __asm__("r1")` and widen it in a separate statement after the pointer step;
+  a pinned `unsigned` is copied away and changes nothing (`CIRCPresCtrl::processResponse`, 14 to 0).

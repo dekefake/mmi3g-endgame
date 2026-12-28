@@ -2816,26 +2816,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 ## Persistence controllers (0x088f0000-0x0892ffff, `persistence/`)
 
 - Parked:
-  - `088f8cf4` (`CIRCPresCtrl::processResponse`, 2600 bytes): draft `CIRCPresCtrl_response.cc`, written again from
-    the listing with the log access classes now in `CPersistencePresCtrl.h`, 13 lines left: only the 4-byte
-    big-endian block size differs, its third byte in `r1` and fourth in `r2`, swapped in ours, so ours loads the third
-    byte before the low pair is combined. What the rest needed: case order 0x502, 0x500, 0x501, 0x503; the id as
-    `(p[1] | p[0] << 8) | (unsigned short)(p[2] << 12)` (the shifted operand is expanded first); `unsigned sizeOneBlock
-    = 11` as a variable; `SIRCLogFile file = SIRCLogFile()`; `bytes += offset` after the area trace. The fourth byte
-    has to lose to the high half in local-alloc: sharing its variable with the block size's low byte gives that (4
-    lines left) but then the later load goes through `r1` (`extu.b r1,r2`), and a variable live outside the block
-    gives it too, so the original's fourth byte is probably not block-local. Ruled out: about 150 forms of the reader
-    (byte, short and int variables, casts, one accumulator, `+`, statement orders, the `p += 5` position).
-    Retry (draft in `out/drafts/bigmedia`): in the lreg dump the fourth byte's quantity (load, extend, shift: 6
-    references over 4 instructions) outranks the high half's (8 over 10), so it takes `r1` first; no placement of
-    `p += 5` or of the shift can turn that, and 128 type and expression forms (`unsigned`, `short`, `int`, `long`,
-    `char` for either half, `|=` or `x << 8 | y`, the top byte in the final expression or in a local) all give the
-    same 13 lines. A long-lived or twice-set variable for the fourth byte is what the original has to have: an
-    `unsigned char` shared with the block size's low byte gives the size reader exactly, but a promoted variable's
-    second set is not tied to its load (`mov.b @r12,r1; extu.b r1,r2`), with the block count's low byte too (7
-    lines). Inline `be16`/byte readers taking `const unsigned char *&` change nothing, an inline
-    `makeWord(low, high)` taking both by value neither (13, or 22 with a byte local), and a `char` or
-    `signed char` variable shared with the block size and count low bytes gives 23 to 25.
   - `0890de20` (`processResponseDataSetWriteBuffer`): matches with a block-local `char id = data[0]` before each call,
     except the first `dataSetLength` call, where `mov.b @r11,r5` stands before the two length bytes in the original
     and in the `jsr` slot in ours. Ruled out: id, pointer and length locals in every order, inline readers, casts.

@@ -2037,6 +2037,7 @@ split src/MMI3GApplication/persistence/CIRCPresCtrl_dtor.cc
 split src/MMI3GApplication/persistence/CIRCPresCtrl_event.cc
 split src/MMI3GApplication/persistence/CIRCPresCtrl_readBuffer.cc
 split src/MMI3GApplication/persistence/CIRCPresCtrl_readInt.cc
+split src/MMI3GApplication/persistence/CIRCPresCtrl_processResponse.cc
 split src/MMI3GApplication/persistence/CIRCPresCtrl_setNotification.cc
 split src/MMI3GApplication/persistence/CIRCPresCtrl_triggers.cc
 split src/MMI3GApplication/persistence/CIRCPresCtrl_writeBuffer.cc
