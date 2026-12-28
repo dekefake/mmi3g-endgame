@@ -16550,3 +16550,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Function-long variables get registers the original keeps in slots (GCC 3.3)**: global allocation ranks by block frequency, and the branches are predicted after the loop passes: a factor
   of 9 per loop level, or the real iteration count where the bound is still a constant (`dt` loops, `!=` tests, a bound constant hoisted out of the loop). The loop spelling and an address
   that is strength-reduced or not (`e[1 - n].tc[j]` against `e[edge].tc[j]`) therefore move registers far away. Mask registers and stack offsets in the diff to see the source differences first.
+- **Spill registers rotate over the set used anywhere in the function (GCC 3.3)**: one instruction elsewhere that spills an extra register (`Using reg 3` in the `-dg` dump) shifts the
+  reload picks everywhere. Compare the `Using reg` sets of variants instead of working on the block where the symptom shows; in `nv_h264_decode_c_mb.cc` the cause was 0x900 bytes further on.
+  A shift by one step behind an `if` chain: every arm ends in its own copy of the shared store, merged only after reload.
+- **Arrays that are filled and read in turn keep their order only as rows of one array** (`ref[3][2][16]`): as separate struct members the scheduler swaps a store and the following load.
+- **Allocation differs in one or two registers: force it first, then look for the source.** A diagnosis-only compiler that prints each pseudo's priority and takes an override shows which two
+  pseudos must swap ranks and whether anything else is wrong (`nv_h264_dblk_filter_mbaff.cc`: 0 with one priority forced). The rank is floor_log2(refs) * freq / life, so what moves it is
+  a function-level variable reused in another section (`i = 1 - n;` for a local `edge`, a row pointer `f` set in every loop) and the spelling of a loop with a constant count:
+  `k = 0; k < 4; k++` and `k = 4; k; k--` can give the same `dt` loop with other frequencies.
+- **`k++, off += n` in the `for` header against `off += n;` at the end of the body** gives the same instructions with the load of `n` on the other side of the counter's update.
