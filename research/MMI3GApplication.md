@@ -3140,12 +3140,15 @@ Parked:
   `self().add` and `operator<<` change nothing. The draft depends on `-fno-cse-skip-blocks` (216 lines without it: ours
   then shares the slot addresses the original rebuilds), so the real source has cse cuts the draft lacks.
 - `086ede64` (`yyparse` of the ini parser): the bison 1.3x skeleton (`bison.simple`, pure parser, `alloca` stacks, returns instead of
-  exit labels) with a string class as `YYSTYPE`, `YYFLAG` 32768 and `yysetstate`; 47 lines left in two places. The jump to `yysetstate`
-  takes its delay slot from the target (ours from the block before), and in the stack growth the firmware leaves `r8` free, so
-  `memcpy`'s address gets no register. Ruled out: `yyfree_stacks`, `yynerrs`, loop notes, `__builtin_memcpy`, forms of `alloca`,
-  declaration orders, 38 flags, the `alloca` size held in
-  `yyn`, `yylen`, `yychar1` or `yystate`, the test of `alloca` turned round.
-  Draft `out/w/yy/a.cc` of the t3/mmi-opus13 worktree: 46 lines, 10 without registers. Every `const` ruled out as well.
+  exit labels) with a string class as `YYSTYPE`, `YYFLAG` 32768 and `yysetstate`; 6 lines left. `yyssp`/`yyvsp` are set before
+  `yystate`, `while (0) ;` follows `*yyssp = yystate`, an empty asm before `goto yysetstate` makes the jump take its delay slot from the
+  target, and `r8` held from before `yystacksize *= 2` to before the second `memcpy` gives the stack growth its registers.
+  Left: the stores of `yyss` and `yystacksize` at the start change places (they come from the asm before the `goto`), and one `bt` becomes
+  `bf; bra; nop`: each empty asm counts two bytes, the first literal pool is at its limit and moves in front of the branch's target.
+  Without asm: `bytes` in `r10`, `yyss1` in `r11` and `__stackavail` in `r12` as register variables, right pool, 12 lines without registers.
+  Ruled out: a clobber of `r8`, a second name for `memcpy`, declaration orders, `yyfree_stacks`, `yynerrs`, loop notes,
+  `__builtin_memcpy`, forms of `alloca`, 38 flags, the `alloca` size held in another variable. Drafts `out/keep/086ede64.cc` and
+  `out/keep/086ede64_pins.cc` of t3/mmi-opus17.
 
 ## Round mmi-hmi902 (0x9020000-0x904ffff: infotainment recorder client, resource manager, sync sources; `irc/`, `most/`)
 
