@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN24CHBUnacknowledgedMessageC1Ev=0x08deb600 _ZN24CHBUnacknowledgedMessageD1Ev=0x08deb664 _ZN20CHBUnansweredMessageC1Ev=0x08deb6d6 _ZN20CHBUnansweredMessageD1Ev=0x08deb74a _ZN20CHBMostErrorCountersC1Ev=0x08deb7c6 _ZN20CHBMostErrorCountersD1Ev=0x08deb810 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN24CHBUnacknowledgedMessageC1Ev=0x08deb600 _ZN24CHBUnacknowledgedMessageD1Ev=0x08deb664 _ZN20CHBUnansweredMessageC1Ev=0x08deb6d6 _ZN20CHBUnansweredMessageD1Ev=0x08deb74a _ZN20CHBMostErrorCountersC1Ev=0x08deb7c6 _ZN20CHBMostErrorCountersD1Ev=0x08deb810 _ZThn212_N18CHBMOSTDiagnostics12processEventER13CHBTimerEvent=0x08dd738c */
 #include "CHBMOSTDiagnostics.h"
 
 extern const CHBTraceInfo traceDiagnostics __asm__("d_09d0fca8");

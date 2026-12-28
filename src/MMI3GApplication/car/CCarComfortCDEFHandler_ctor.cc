@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
-/* asmtree-syms: _ZN15CCarHandlerBaseD2Ev=0x088578a8 _ZN17CCarHandlerBase44D2Ev=0x09158870 _ZN15CCarHandlerBaseC2EPv=0x088578e4 _ZN17CCarHandlerBase44C2Ev=0x0915884c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN22CCarComfortCDEFHandlerC1EPv=0x088529f8 _ZTV22CCarComfortCDEFHandler=0x0966c018 _ZN22CCarComfortCDEFHandlerD0Ev=0x08852538 _ZN22CCarComfortCDEFHandlerD1Ev=0x088526c4 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN15CCarHandlerBaseD2Ev=0x088578a8 _ZN17CCarHandlerBase44D2Ev=0x09158870 _ZN15CCarHandlerBaseC2EPv=0x088578e4 _ZN17CCarHandlerBase44C2Ev=0x0915884c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN22CCarComfortCDEFHandlerC1EPv=0x088529f8 _ZTV22CCarComfortCDEFHandler=0x0966c018 _ZN22CCarComfortCDEFHandlerD0Ev=0x08852538 _ZN22CCarComfortCDEFHandlerD1Ev=0x088526c4 _ZdlPv=0x0807e414 _ZThn44_N22CCarComfortCDEFHandlerD1Ev=0x088526ac _ZThn16_N22CCarComfortCDEFHandlerD1Ev=0x088526b8 _ZThn44_N22CCarComfortCDEFHandlerD0Ev=0x08852520 _ZThn16_N22CCarComfortCDEFHandlerD0Ev=0x0885252c */
 #pragma interface
 #include "CCarHandlerBase.h"
 #include "CHBTrace.h"

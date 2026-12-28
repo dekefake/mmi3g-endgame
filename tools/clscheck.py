@@ -33,7 +33,8 @@ def check(src, keep=None, verbose=True):
     flags = m.group(1).split() if m else []
     cc = {"-gcc=2.95": "GCC_2_95_3", "-gcc=3.3": "GCC_3_3_5"}.get(next((f for f in flags if f.startswith("-gcc=")), ""),
                                                                    "GCC_3_4_4")
-    flags = [f for f in flags if not f.startswith("-gcc=")]
+    only = "-thunks" in flags
+    flags = [f for f in flags if not f.startswith("-gcc=") and f != "-thunks"]
     m = re.search(r"/\* asmtree-syms: (.*?) \*/", text)
     syms = {}
     for kv in (m.group(1).split() if m else []):
@@ -55,6 +56,7 @@ def check(src, keep=None, verbose=True):
         if syms:
             s = re.sub(r"(?<![\w$])(" + "|".join(map(re.escape, syms)) + r")\b", lambda r: syms[r.group(1)], s)
             s = re.sub(r"^\t\.(?:local|comm)\t(?:" + "|".join(sorted(set(syms.values()))) + r")\b.*\n", "", s, flags=re.M)
+        thunks = {v for k, v in syms.items() if k.startswith("_ZThn")}
         s = s.replace(".section\t.FUN_", ".section\t.text.FUN_")
         if keep:
             open(keep, "w").write(s)
@@ -71,6 +73,8 @@ def check(src, keep=None, verbose=True):
         secs = ls.sections(tmp + "/r.o", "sh4-unknown-linux-gnu-objdump")
     good = bad = 0
     for n in re.findall(r"\.section\t\.text\.(FUN_[0-9a-f]{8}),", s):
+        if only and n not in thunks:
+            continue
         a = int(n[4:], 16)
         got = secs.get(n)
         want = fw[off(a):off(a) + len(got) + 2] if got else b""

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZThn20_N26CTunerAnnouncementPresCtrl12requestAbortERKt=0x089acd38 _ZThn20_N26CTunerAnnouncementPresCtrl16requestSetFilterERKt=0x089adfd8 */
 
 #include "CTunerAnnouncementPresCtrl.h"
 

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CMostHandleC1Eiii=0x08defd28 _ZN11CMostHandleD1Ev=0x08defd54 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN26CNavDeviceWPNavigationCtrl12processEventERK10CMostEvent=0x081c73cc _ZN26CNavDeviceWPNavigationCtrl8onUpdateERK14SNCUpdateEvent=0x081c6bc0 */
+/* asmtree-syms: _ZN11CMostHandleC1Eiii=0x08defd28 _ZN11CMostHandleD1Ev=0x08defd54 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN26CNavDeviceWPNavigationCtrl12processEventERK10CMostEvent=0x081c73cc _ZN26CNavDeviceWPNavigationCtrl8onUpdateERK14SNCUpdateEvent=0x081c6bc0 _ZThn144_N26CNavDeviceWPNavigationCtrl8onUpdateERK14SNCUpdateEvent=0x081c6bb0 _ZThn128_N26CNavDeviceWPNavigationCtrl12processEventERK10CMostEvent=0x081c73c0 */
 #include "CNavDeviceWPNavigationCtrl.h"
 
 extern const CHBTraceInfo onCommandTrace __asm__("d_09a76058");

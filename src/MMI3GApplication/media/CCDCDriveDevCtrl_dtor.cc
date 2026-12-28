@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CCDCDriveDevCtrlD1Ev=0x085f06fc _ZN16CCDCDriveDevCtrlD0Ev=0x085f0788 _ZTV16CCDCDriveDevCtrl=0x095999d8 _ZN9CHBDevObjD2Ev=0x080753b4 _ZN20CSGDriveControlStub1D2Ev=0x0844b8f8 _ZN25CSGDriveControlClientBaseD2Ev=0x084490e0 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN16CCDCDriveDevCtrlD1Ev=0x085f06fc _ZN16CCDCDriveDevCtrlD0Ev=0x085f0788 _ZTV16CCDCDriveDevCtrl=0x095999d8 _ZN9CHBDevObjD2Ev=0x080753b4 _ZN20CSGDriveControlStub1D2Ev=0x0844b8f8 _ZN25CSGDriveControlClientBaseD2Ev=0x084490e0 _ZdlPv=0x0807e414 _ZThn288_N16CCDCDriveDevCtrlD1Ev=0x085f06d0 _ZThn272_N16CCDCDriveDevCtrlD1Ev=0x085f06e0 _ZThn20_N16CCDCDriveDevCtrlD1Ev=0x085f06f0 _ZThn288_N16CCDCDriveDevCtrlD0Ev=0x085f075c _ZThn272_N16CCDCDriveDevCtrlD0Ev=0x085f076c _ZThn20_N16CCDCDriveDevCtrlD0Ev=0x085f077c */
 #include "CSGDriveControlClientBase.h"
 
 #pragma interface

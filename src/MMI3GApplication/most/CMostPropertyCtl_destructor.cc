@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV16CMostPropertyCtl=0x093dab18 _ZN16CMostFunctionCtlD2Ev=0x080aebd8 _ZN16CMostPropertyCtlD1Ev=0x080ab7a4 _ZN16CMostPropertyCtlD0Ev=0x080ab7e0 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZTV16CMostPropertyCtl=0x093dab18 _ZN16CMostFunctionCtlD2Ev=0x080aebd8 _ZN16CMostPropertyCtlD1Ev=0x080ab7a4 _ZN16CMostPropertyCtlD0Ev=0x080ab7e0 _ZdlPv=0x0807e414 _ZThn140_N16CMostPropertyCtlD1Ev=0x080ab794 _ZThn140_N16CMostPropertyCtlD0Ev=0x080ab7d0 */
 #pragma interface
 
 class CMostFunction {

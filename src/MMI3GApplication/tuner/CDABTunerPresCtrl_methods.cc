@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CDABListI18CDABFrequencyLabelEixEi=0x088b3cbc */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CDABListI18CDABFrequencyLabelEixEi=0x088b3cbc _ZThn20_N17CDABTunerPresCtrl19requestTuneEnsembleERKiRKtRKhRKjRK9CHBString=0x088ba540 _ZThn20_N17CDABTunerPresCtrl18requestSeekServiceERKi=0x088ba6c0 _ZThn20_N17CDABTunerPresCtrl20requestSelectServiceERKiRKjRKtRKhS5_S7_=0x088ba7ec */
 
 #include "CDABTunerPresCtrl.h"
 

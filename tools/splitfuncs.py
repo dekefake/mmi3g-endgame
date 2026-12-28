@@ -4,8 +4,9 @@ hidden unless the exports list names it, so every function links as its own obje
 of an import's PLT entry or of an export, and to the d_ address of an imported object, use that name. An optional map of 'symbol address' lines first renames
 symbols GCC names itself (constructors, destructors, thunks, vtables) to their FUN_/d_ address; a .rodata run whose
 .LC literals are all in the map is dropped, its firmware copy is used; functions left
-without an address are dropped as unused, weak ones below the source's first own function as the link's copy from an
-earlier object; --data=ADDR is where d_ names start, --lits=FILE moves the
+without an address are dropped as unused. A weak one below the source's first own function is the link's copy from an
+earlier object: --weak=FILE lists those apart, for addresses no other source provides; --thunks keeps only the
+this-adjusting thunks (_ZThn names of the map) of a source that exists for them; --data=ADDR is where d_ names start, --lits=FILE moves the
 literals and __FUNCTION__ arrays GCC puts in .rodata into FILE as global __lit_ labels (tools/litresolve.py binds them), --objend=FILE lists the
 addresses of functions that end an original object: two zero bytes follow them. Variables named d_xxxxxxxx in
 sections of their own (-fdata-sections) link as objects too. --sections='.ctors=ADDR .dtors=ADDR' places the entries of the
@@ -29,19 +30,23 @@ def drop_bound_literals(text, syms):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith(("--data=", "--lits=", "--objend=", "--sections="))]
+    args = [a for a in sys.argv[1:] if not a.startswith(("--data=", "--lits=", "--objend=", "--sections=", "--weak=", "--thunks"))]
     data = int(next((a[7:] for a in sys.argv[1:] if a.startswith("--data=")), "0x093caf60"), 16)
     lits = next((a[7:] for a in sys.argv[1:] if a.startswith("--lits=")), None)
     objend = next((a[9:] for a in sys.argv[1:] if a.startswith("--objend=")), None)
     objend = set(open(objend).read().split()) if objend else set()
+    weakfile = next((a[7:] for a in sys.argv[1:] if a.startswith("--weak=")), None)
     sections = next((a[11:] for a in sys.argv[1:] if a.startswith("--sections=")), "")
     sections = dict(p.split("=") for p in sections.split())
     src, outdir, exports, link = args[:4]
     syms = {}
+    thunks = set()
     if len(args) > 4:
         for line in open(args[4]):
             k, a = line.split()
             syms[k] = ("FUN_%08x" if int(a, 16) < data else "d_%08x") % int(a, 16)
+            if k.startswith("_ZThn"):
+                thunks.add(syms[k])
     exported = set(open(exports).read().split())
     named = {}
     imported = {}
@@ -104,11 +109,15 @@ def main():
             funcs[-1][1].append(DREF.sub(lambda r: imported.get(r.group(1), r.group(0)), line))
         elif not line.startswith("\t.file"):
             head.append(line)
+    fallback = []
     for sec, body in funcs:
         m = re.match(r"FUN_([0-9a-f]{8})$", sec)
-        if not m or sec in weak and m.group(1) < first:
+        if not m or "--thunks" in sys.argv and sec not in thunks:
             continue
         addr = m.group(1)
+        early = sec in weak and addr < first
+        if early and not weakfile:
+            continue
         if any(l.startswith("\t.section") for l in body[1:]):
             sys.exit("%s: FUN_%s switches section; give it its own cobjects line" % (src, addr))
         name = named.get(addr, "FUN_" + addr)
@@ -124,13 +133,20 @@ def main():
             if sec in tors:
                 f.write("\t.section\t.%s,\"aw\",@progbits\n\t.align 2\n\t.long\t%s\n" % (tors[sec], name))
         place = " .%s=%s" % (tors[sec], sections["." + tors[sec]]) if sec in tors else ""
-        print("c_%s %s.o %s%s" % (addr, path[:-2], addr, place))
+        line = "c_%s %s.o %s%s" % (addr, path[:-2], addr, place)
+        if early:
+            fallback.append(line + "\n")
+        else:
+            print(line)
     for body, sec, addr in variables:
         path = os.path.join(outdir, "v_%s.s" % addr)
         body = REF.sub(lambda r: named.get(r.group(1), r.group(0)), body)
         with open(path, "w") as f:
             f.write("\t.little\n%s\t.global d_%s\n\t.hidden d_%s\n" % (body, addr, addr))
         print("v_%s %s.o 0 .%s.d_%s=%s" % (addr, path[:-2], sec, addr, addr))
+    if weakfile:
+        with open(weakfile, "w") as f:
+            f.writelines(fallback)
     if lits:
         with open(lits, "w") as f:
             f.write("\n".join(litlines) + "\n")

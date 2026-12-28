@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CTIMRecordTimerC1Ev=0x0907c4b8 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CTIMRecordTimerC1Ev=0x0907c4b8 _ZThn20_N17CTIMTunerPresCtrl15requestPlaybackERK15TIMPlaybackModeRKh=0x089a54a8 _ZThn20_N17CTIMTunerPresCtrl15requestSetTimerERK15CTIMRecordTimer=0x089a5620 _ZThn224_N17CTIMTunerPresCtrl26requestTriggerDebugCommandERKiS1_S1_=0x089a5130 _ZThn20_N17CTIMTunerPresCtrl26requestRecordAfterShutdownERKi=0x089a3c6c */
 
 #include "CTIMTunerPresCtrlImpl.h"
 

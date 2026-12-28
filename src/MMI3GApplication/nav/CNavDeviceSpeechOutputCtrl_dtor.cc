@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV26CNavDeviceSpeechOutputCtrl=0x0940b524 _ZN26CNavDeviceSpeechOutputCtrlD1Ev=0x081bc908 _ZN26CNavDeviceSpeechOutputCtrlD0Ev=0x081bc834 _ZN9CHBObjectD2Ev=0x080753b4 _ZN23CMostNotificationClientD2Ev=0x08c55ed0 _ZN16CMostEventClientD2Ev=0x08182f1c _ZN25CSNCNavSpeechOutputClientD2Ev=0x081cef1c _ZN24CNavExDeviceSpeechOutputD1Ev=0x08e228f0 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZTV26CNavDeviceSpeechOutputCtrl=0x0940b524 _ZN26CNavDeviceSpeechOutputCtrlD1Ev=0x081bc908 _ZN26CNavDeviceSpeechOutputCtrlD0Ev=0x081bc834 _ZN9CHBObjectD2Ev=0x080753b4 _ZN23CMostNotificationClientD2Ev=0x08c55ed0 _ZN16CMostEventClientD2Ev=0x08182f1c _ZN25CSNCNavSpeechOutputClientD2Ev=0x081cef1c _ZN24CNavExDeviceSpeechOutputD1Ev=0x08e228f0 _ZdlPv=0x0807e414 _ZThn144_N26CNavDeviceSpeechOutputCtrlD1Ev=0x081bc8e0 _ZThn128_N26CNavDeviceSpeechOutputCtrlD1Ev=0x081bc8f0 _ZThn20_N26CNavDeviceSpeechOutputCtrlD1Ev=0x081bc8fc _ZThn144_N26CNavDeviceSpeechOutputCtrlD0Ev=0x081bc80c _ZThn128_N26CNavDeviceSpeechOutputCtrlD0Ev=0x081bc81c _ZThn20_N26CNavDeviceSpeechOutputCtrlD0Ev=0x081bc828 */
 #include "CNavDeviceSpeechOutputCtrl.h"
 
 CNavDeviceSpeechOutputCtrl::~CNavDeviceSpeechOutputCtrl()

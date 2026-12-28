@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __udivdi3_i4=0x0804c428 _ZN23CGResourcePrioManagerLCD1Ev=0x08388090 _ZN23CGResourcePrioManagerLCD0Ev=0x08387f7c _ZTV23CGResourcePrioManagerLC=0x094e44d4 _ZN7RpmBaseD2Ev=0x080b43a4 _ZN12RpmTimerBaseD2Ev=0x080857fc _ZN8CHBTimerD1Ev=0x08094ab4 _ZdlPv=0x0807e414 _ZN8CHBTimerC1EP12RpmTimerBase=0x08094968 _ZN10RpmByteBufC1Ev=0x0807dd08 _ZN10RpmByteBufD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __udivdi3_i4=0x0804c428 _ZN23CGResourcePrioManagerLCD1Ev=0x08388090 _ZN23CGResourcePrioManagerLCD0Ev=0x08387f7c _ZTV23CGResourcePrioManagerLC=0x094e44d4 _ZN7RpmBaseD2Ev=0x080b43a4 _ZN12RpmTimerBaseD2Ev=0x080857fc _ZN8CHBTimerD1Ev=0x08094ab4 _ZdlPv=0x0807e414 _ZN8CHBTimerC1EP12RpmTimerBase=0x08094968 _ZN10RpmByteBufC1Ev=0x0807dd08 _ZN10RpmByteBufD1Ev=0x0807d524 _ZThn16_N23CGResourcePrioManagerLCD1Ev=0x08388084 _ZThn16_N23CGResourcePrioManagerLCD0Ev=0x08387f70 _ZThn16_N23CGResourcePrioManagerLC7onTimerEP13RpmTimerEvent=0x08388550 */
 #pragma interface
 #include "CHBTrace.h"
 struct RpmNode {

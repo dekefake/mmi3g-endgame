@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZThn108_N24CAudioManagementPresCtrl24requestRequestConnectionERK5CConn=0x087e552c _ZThn108_N24CAudioManagementPresCtrl24requestReleaseConnectionERK5CConn=0x087e883c _ZThn108_N24CAudioManagementPresCtrl23requestFadeToConnectionERK5CConn=0x087e5810 _ZThn108_N24CAudioManagementPresCtrl43requestRequestActiveEntertainmentConnectionERKi=0x087e592c _ZThn108_N24CAudioManagementPresCtrl30requestRequestActiveConnectionERKi=0x087e59ac _ZThn108_N24CAudioManagementPresCtrl20requestStopAudioDoneERK5CConn=0x087e5a34 */
 #include "CMixerControl.h"
 
 enum { TRACE_INFO = 64 };

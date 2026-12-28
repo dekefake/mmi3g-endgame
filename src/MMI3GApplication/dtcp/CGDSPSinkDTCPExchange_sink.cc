@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-omit-frame-pointer */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11CDTCPBufferC1Ev=0x0807dd08 _ZN11CDTCPBufferC1Ei=0x0807dc60 _ZN11CDTCPBufferD1Ev=0x0807d524 _ZN15CGMmeDSPMessageC1Ev=0x08fe9640 _ZN15CGMmeDSPMessageD1Ev=0x08fe9714 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11CDTCPBufferC1Ev=0x0807dd08 _ZN11CDTCPBufferC1Ei=0x0807dc60 _ZN11CDTCPBufferD1Ev=0x0807d524 _ZN15CGMmeDSPMessageC1Ev=0x08fe9640 _ZN15CGMmeDSPMessageD1Ev=0x08fe9714 _ZThn64_N21CGDSPSinkDTCPExchange17processTimerEventERK15CDTCPTimerEvent=0x08fe7fc8 _ZThn32_N21CGDSPSinkDTCPExchange22processDeviceInfoEventERK14CDTCPSinkEvent=0x08fe8b38 _ZThn48_N21CGDSPSinkDTCPExchange22processLogDevInfoEventERK14CDTCPSinkEvent=0x08fe8c5c */
 #include "CGDSPSinkDTCPExchange.h"
 
 extern const unsigned char dtcpTimeoutError __asm__("d_099715ac");

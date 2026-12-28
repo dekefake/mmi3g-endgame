@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN10CTmcIdListC1Ev=0x08073e7c _ZN10CTmcIdListD1Ev=0x0804d504 _ZN11CTmcCommandC1Eiiii=0x080f3fec _ZN16CTmcRequestFlagsC1Ev=0x080d4244 _ZN10CTmcFilterC1Ev=0x080d4d00 _ZN14CTmcFilterListC1Ev=0x080d4d3c _ZN14CTmcFilterListC1Ei=0x085ad640 _ZN14CTmcFilterListD1Ev=0x080d5120 memcpy=0x08049910 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN10CTmcIdListC1Ev=0x08073e7c _ZN10CTmcIdListD1Ev=0x0804d504 _ZN11CTmcCommandC1Eiiii=0x080f3fec _ZN16CTmcRequestFlagsC1Ev=0x080d4244 _ZN10CTmcFilterC1Ev=0x080d4d00 _ZN14CTmcFilterListC1Ev=0x080d4d3c _ZN14CTmcFilterListC1Ei=0x085ad640 _ZN14CTmcFilterListD1Ev=0x080d5120 memcpy=0x08049910 _ZThn880_N17CSPHTmcShmPresCtl15responseReadIntEixiRKi=0x085adffc */
 #include "CSPHTmcShmPresCtl.h"
 
 extern const CHBTraceInfo traceTmcControl __asm__("d_09ce15dc");

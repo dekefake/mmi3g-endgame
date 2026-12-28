@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN11CMostHandleC1Eiii=0x08defd28 _ZN11CMostHandleD1Ev=0x08defd54 __movstrSI12_i4=0x0804d180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN27CNavDeviceRouteGuidanceCtrl12processEventERK10CMostEvent=0x081bd08c _ZN27CNavDeviceRouteGuidanceCtrl8onUpdateERK14SNCUpdateEvent=0x081bdcc8 */
+/* asmtree-syms: _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN11CMostHandleC1Eiii=0x08defd28 _ZN11CMostHandleD1Ev=0x08defd54 __movstrSI12_i4=0x0804d180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN27CNavDeviceRouteGuidanceCtrl12processEventERK10CMostEvent=0x081bd08c _ZN27CNavDeviceRouteGuidanceCtrl8onUpdateERK14SNCUpdateEvent=0x081bdcc8 _ZThn128_N27CNavDeviceRouteGuidanceCtrl12processEventERK10CMostEvent=0x081bd080 _ZThn144_N27CNavDeviceRouteGuidanceCtrl8onUpdateERK14SNCUpdateEvent=0x081bdcb8 */
 #include "CNavDeviceRouteGuidanceCtrl.h"
 
 extern const CHBTraceInfo onCommandTrace __asm__("d_09a75f00");

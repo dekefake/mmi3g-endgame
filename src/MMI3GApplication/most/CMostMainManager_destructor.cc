@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV16CMostMainManager=0x093d2b68 _ZN16CMostManagerBaseD2Ev=0x0805f9b4 _ZN16CMostMainManagerD1Ev=0x0805f8cc _ZN16CMostMainManagerD0Ev=0x0805f908 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZTV16CMostMainManager=0x093d2b68 _ZN16CMostManagerBaseD2Ev=0x0805f9b4 _ZN16CMostMainManagerD1Ev=0x0805f8cc _ZN16CMostMainManagerD0Ev=0x0805f908 _ZdlPv=0x0807e414 _ZThn484_N16CMostMainManagerD1Ev=0x0805f8bc _ZThn484_N16CMostMainManagerD0Ev=0x0805f8f8 */
 #pragma interface
 
 class CMostManagerPart {

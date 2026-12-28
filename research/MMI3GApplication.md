@@ -106,6 +106,14 @@ The procedure and the general source shapes are in `WHOLE-BINARY.md`.
   constructor, which gives the firmware's `CHBList<T>()` instances (`WHOLE-BINARY.md` section 8). Its priority
   list is a sorted list of (collision group, object) items with a comparator object (`CHBSortedList`,
   `CHBCompare`); the element accessors at lines 851/872 are the plain `operator[]` pair.
+- This-adjusting thunks: Ghidra lists none of them as a function (they sit behind the function before them), so no function
+  counter shows a missing one. A source that has the class binds its `_ZThn...` names in `asmtree-syms`; without an address
+  they are dropped without a message. `tools/genthunks.py` writes `src/MMI3GApplication/thunks/` for all others, from the
+  secondary vtables in `MMI3GApplication.classes`. GCC emits a thunk only behind the body of its method, so these files have
+  empty bodies: `-thunks` in the cflags makes the build and `clscheck.py` take nothing but the thunks from them. Rerun the
+  generator after binding thunks elsewhere (it leaves those out); addresses given as arguments are skipped.
+- A weak function (inline method, template instance, implicit destructor) below the first own function of its source links
+  from there only if no other source has its address (`splitfuncs.py --weak`).
 - GCC 3.4 crashes (segfault in the thunk) when the first function a source defines is a method reached through a
   `_ZThn` thunk; any other function before it avoids that.
 - The `CGMmePlaybackMainFSM` triggers (`devFileEnd`, `devTimePos`, `continuePlay`, `devListEnd`,
@@ -299,11 +307,10 @@ The procedure and the general source shapes are in `WHOLE-BINARY.md`.
 - Audio management controller (`mme/CAudioManagementPresCtrl.cc`): bases at 0 (11 slots), +108 (the DSI
   audiomanagement provider, `request*` at slots 5-10, the responses `stopConnection` ... at 11-17, `m_available` at
   +108) and +0x284 (`CAudioRouter`). The `request*` overrides of the +108 base are virtual (primary slots 17-22,
-  after six placeholders), so GCC also emits `_ZThn108_` thunks; the firmware's sit in the pools of the preceding
-  functions, and ours have no address and are dropped. Connection and sound requests map the connection with
+  after six placeholders), so GCC also emits `_ZThn108_` thunks. Connection and sound requests map the connection with
   `findChannelMapping` and call the amplifier proxy at +0x3ac (`CSGAudioManagementProxy`) or the stub at +0x3b0.
   The sound requests come in through the `CSPHSoundStub` base at +0xe0 (`audio/CSPHSoundStub.cc`: request id
-  `m_48` to vtable slots 28-68); its `_ZThn224_` thunks also sit in pools, so those asm files hold only pool words.
+  `m_48` to vtable slots 28-68).
   - Volume requests: `findChannelMapping` maps `LC_WILDCARD` (2) to sink -3 (`eSRC_FOREGROUND`), source 0, and the
     proxy sends that pair. The audio-management server `CGAudioManagementDevCtrl` (`SetVolume` 0x8389eec,
     `IncreaseVolume` 0x8389fcc, `DecreaseVolume` 0x838a0b8 in `audio/CAudioMixerReqAV9.cc`) looks the pair up in
@@ -2050,8 +2057,7 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   knows: 0x00, 0x02, 0x30, 0x32, 0x34, 0x36, 0xdc, 0xde, 0xe2, 0xe4 (re-sent), and 0x38, 0x3e, 0xe0, 0x90, 0x94 (not
   handled). No element in this code draws pixels or bitmaps.
 - `FUN_088c79e4` after the unit's `_GLOBAL__I/D` is `CDiagHMIImpl`'s constructor (assert file "CDiagHMIImpl.cpp").
-- Thunk `_ZThn20_` of requestSetPhoneFieldStrength at 0x88c07ec-0x88c07f8 and the 2-byte padding `d_09172cba` stay in
-  asm.
+- The 2-byte padding `d_09172cba` stays in asm.
 
 ## Round mmi-fam14 (0x8040000-0x8400000: HB framework and navigation, `fam14/`)
 
