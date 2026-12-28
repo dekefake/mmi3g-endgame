@@ -355,6 +355,7 @@ public:
     int nextName(unsigned short tile) __asm__("FUN_0927f8a4");
     SGMapNameCandidate *takeCandidates(int isSorted) __asm__("FUN_0927f9cc");
     SGMapNameCandidate *collectCandidates(SGMapNameSize &size, int isSorted, int tile) __asm__("FUN_0927faf4");
+    int setTiles(CGMapNameContext *, const SGMapTileRequest *requests, unsigned count, short *loadedCount, short *removedCount) __asm__("FUN_09280c18");
     void selectTiles(const unsigned long long *tiles, short count, CGMapNameContext &view) __asm__("FUN_09281628");
 
 private:

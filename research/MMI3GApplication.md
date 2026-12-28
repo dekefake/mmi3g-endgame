@@ -3930,12 +3930,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   item in the inner `for (;;)`. Left: the count is read as `r14 + 24` in the firmware and `r11 + 20` in ours. About 250 more forms ruled out.
   Also ruled out: about 3,700 mixes (the item through a reference, a pointer or a helper per use; the count by reference, pointer or inline helper). Left:
   `r14+24` against `r11+20`. Draft `out/keep/0928135c.cc`.
-- `09280c18` (`CGMapNameCollection::setTiles`): first draft only, about 310 of 695 lines (698 instructions against 695). The structure is right: two
-  passes over the current tiles and the requests, compared by kind first, then by 64-bit id, with kind 4 as the default for
-  an index out of range; `isKept` is `i >= 0` of the inner loop's counter. The frame is 4 bytes too small (`this` in r12, not
-  r11: the name count parameter's address is copied to a slot at entry) and the first loop keeps its products in other registers.
-  Reference parameters and loop shapes are not all tried.
-
 - `08cdcc68` tree match 3 (231/231 insns): only the `r4->r13` copy and the `r7->@(20,r15)` spill of `characters` swap into the first branch's delay slot (`-fno-delayed-branch` shows both in place before `dbr_schedule`, which cannot move the store past `*characters = 0` / `@(8,r15)`). Needs `FUN_08cdc4fc`, `hasMask(code, 3)`, `matched = 1` before `storeCode`, `char ch = *cursor`, `ch == pc`, `byteAt(skip, 56)`, `savedPrefix == prefix && savedText == text`. Ruled out: parameter/typed/reference/`__restrict__` copies, `const unsigned char *text`, `pure` callees, `-fstrict-aliasing`, `-fno-cse-skip-blocks`, `-fno-gcse`, `-fschedule-insns`. `08cc6af8` directory load 6: loader and its vtable are loaded
   after `getOffset`. `08cc5c70` main directory load 11: delay slot of the last assert.
 - `08cbcd20` route tree way 10, register names only: the address of the bit reader's bit amount is in r7 in the firmware and in r1 in
