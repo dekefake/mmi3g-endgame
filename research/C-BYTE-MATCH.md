@@ -16437,3 +16437,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Loads and stores of a struct copy in another order** come from the alias sets of the members: a pair of loads ahead of a pair of stores is a nested struct of two or more words, a load
   that passes an earlier store has another type (enum, `unsigned long`), and a one-word struct member conflicts with plain members but not with its neighbour struct. Zero stores in an
   order other than the offsets are a nested struct's constructor body.
+- **Function-long variables get registers the original keeps in slots (GCC 3.3)**: global allocation ranks by block frequency, and the branches are predicted after the loop passes: a factor
+  of 9 per loop level, or the real iteration count where the bound is still a constant (`dt` loops, `!=` tests, a bound constant hoisted out of the loop). The loop spelling and an address
+  that is strength-reduced or not (`e[1 - n].tc[j]` against `e[edge].tc[j]`) therefore move registers far away. Mask registers and stack offsets in the diff to see the source differences first.

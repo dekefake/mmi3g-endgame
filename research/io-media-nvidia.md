@@ -2309,17 +2309,20 @@ they wait for a separate agent with a fresh approach.
   alpha/beta from two 4-entry `int` arrays at sp0/sp16, swapped for chroma; top edge: `n` over both fields with
   doubled stride). The edge structs are 48 bytes (luma, `e[5]` plus `a1`/`b1`) and 52 bytes (chroma, `f[3][4]` and
   20-byte planes); the flag word is an `unsigned short` bitfield (mask bits 2-3, top 0x10, field 0x20, on bits 6-7).
-  Stock flags, 5216 of 5216 bytes, 2169 halfwords differ; the loops have the original's instructions. The row flag
-  is a local of each loop body (`int fl = ...` gives the six spilled `and #1`) and the flag-row pointer a local of
-  each `on` arm.
-  Left is global allocation only: the original gives r8 k, r9 off, r10/r11 the hoisted tc pointer and `stride * 2`,
-  r11 i, r12 beta, r13 alpha, r14 the callee or the flag row, and has d, y, u, v, n, j, stride, half in slots
-  sp32-sp60 (frame 232). Ours ranks the left edge's tc pointer above off, and d and j above `stride * 2`, so d and j
-  get r13 and r14 and the frame is 272. The ranks are block frequencies: with `__builtin_expect` on the `mask`, `top`
-  and `on` tests (diagnosis only, it moves blocks) off, mask, beta and alpha land in r9, r10, r12 and r13. No
-  natural form found that shifts the frequencies and keeps the layout: `!= 0`, `> 0`, inverted arms, `<=`, `w & 0xc0`
-  (2075, but not the original's shift), `!=` loop tests, `stride * 2` in a local at any level, `l + 1` pointers
-  (frame 232, 100 bytes short), per-section locals.
+  Stock flags, 5276 bytes against 5216, frame 240 against 232; 2380 halfwords differ, but only because the code is
+  shifted: with registers and stack offsets masked 583 instructions differ, against 903 for the 5216-byte draft before.
+  Found from the listing: `int e = 1` at its declaration (the first section has no `else e = 1`, `mov #1,r3` in the
+  prologue); the `n` loops index with a local `edge = 1 - n`, which keeps the tc address out of strength reduction
+  over `j`; one function-level flag-row pointer `f`; the luma `i` loops count `k` down (`mov #4` and `dt`, where
+  `k < 4` gives `mov #3; add #1`); n, j, stride, half declared in that order (slots sp48-sp60).
+  Left is one allocation: k r8, off r9, mask r10, i r11, beta r12, alpha r13 and j in its slot are right, d is in r14
+  and has to be in its slot. Conflicts add up over the function, so some short-lived pseudo in r14 has to rank above
+  both d (priority 446) and j (411); in every variant tried exactly one of the two gets r14. The original's own r14
+  values (left edge callee, flag row) rank at 80-170, so either such a pseudo is missing or the loops are predicted
+  colder. The ranks are block frequencies, a factor of 9 per loop level, or the iteration count where GCC knows it
+  (`!=` tests, `dt` loops, a bound constant hoisted out of the loop). Tried without effect: the type of `fl`, `f[j] & 1`
+  directly, `&y[off]`, `stride + stride`, alpha/beta as `int`, pointer or inline forms of the tc access, `j != 4`,
+  other loop forms and scopes of k, off, alpha/beta.
 
 ## Net file and directory packets (0x8276560 on)
 
