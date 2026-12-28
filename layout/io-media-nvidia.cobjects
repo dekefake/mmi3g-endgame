@@ -2354,6 +2354,7 @@
 08230fc0 src/io-media-nvidia/nv_dir_monitor_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN19CNvDirectoryMonitorD1Ev=FUN_08230fc0,_ZTv0_n20_N19CNvDirectoryMonitorD1Ev,_ZThn4_N19CNvDirectoryMonitorD1Ev -lsda=FUN_08230fc0=d_0837e802
 08231120 src/io-media-nvidia/nv_dir_create.cc .gcc_except_table=0837e83c
 08231220 src/io-media-nvidia/nv_iso8859_conv.cc
+08231480 src/io-media-nvidia/nv_bits_get.cc
 08231520 src/io-media-nvidia/nv_bits_show.cc
 082315a0 src/io-media-nvidia/nv_bitstream.cc
 082318a0 src/io-media-nvidia/nv_bbits_get.cc

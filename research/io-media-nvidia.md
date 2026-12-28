@@ -2021,11 +2021,7 @@ they wait for a separate agent with a fresh approach.
   virtual base `INvDirectory`'s own vptr (0x82bef78). `nv_netdir_dtor.cc` (`CNvNetDirectory` D2/D1/D0,
   0x82323c0..0x82329e0) matched by passing `m_dev` to `m_cache->v1(m_dev)` (returning `int`, as in
   `CNvFileHandleNet::~CNvFileHandleNet`), keeping `r5` live into the branch and aligning the vptr stores and regrename.
-- Parked in `park/`: **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9. `nv_bits_get.cc` (0x8231480, 21 lines, 10 normalized; everything from the refill arm's start to the `left` store is identical): the original does not schedule the
-  refill into the tail, so a loop ends there (`while (n > bits) { ...; break; }` gives it, `do { } while (0)` does not). `int b = bits - n; bits = b; val = cur >> b; return
-  gv_mask[n] & val;` makes the first arm identical, but only with `val` stored straight from both shift arms, and that loses r5 in the refill. Left: the first
-  arm's registers and the tail, where the original copies `w` (r3 to r6) before shifting it. Ruled out (about 250000 forms): one result variable for both arms, helpers for mask and
-  shift, `refill` returning `w`, `cur` or nothing, all int types of the fields. The pthread/mutex, catch-block,
+- The pthread/mutex, catch-block,
   NvRefCountImpl and VTT ctor functions (SjLj) are left in asm.
 
 ## Connection and UTF-16 string wrappers (0x8232000 on)

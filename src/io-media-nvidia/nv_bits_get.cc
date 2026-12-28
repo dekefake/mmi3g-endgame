@@ -5,14 +5,14 @@ struct gv_bits {
     const unsigned char *start;
     const unsigned char *ptr;
     int left;
-    long bits;
-    unsigned long cur;
+    unsigned bits;
+    unsigned cur;
     unsigned long next;
-    int val;
+    unsigned val;
 
     gv_bits(const unsigned char *p, int n);
     ~gv_bits();
-    unsigned refill()
+    void refill()
     {
         const unsigned char *p = ptr;
         unsigned w = p[0] << 24;
@@ -22,7 +22,6 @@ struct gv_bits {
         ptr = p + 4;
         left -= 4;
         cur = w;
-        return cur;
     }
     unsigned get(unsigned n) __asm__("FUN_08231480");
     unsigned show(unsigned n) __asm__("FUN_08231520");
@@ -30,23 +29,23 @@ struct gv_bits {
 
 unsigned gv_bits::get(unsigned n)
 {
+    unsigned r;
     if (n <= bits) {
+        val = cur >> (bits - n);
+        r = val & gv_mask[n];
         bits -= n;
-        val = cur >> bits;
-        val &= gv_mask[n];
-        return val;
+    } else {
+        while (n > bits) {
+            int s = n - bits;
+            unsigned v = 0;
+            if (s != 32)
+                v = cur << s;
+            val = v;
+            refill();
+            break;
+        }
+        r = (cur >> (bits - n + 32) | val) & gv_mask[n];
+        bits = bits - n + 32;
     }
-    int s;
-    unsigned w;
-    while (n > bits) {
-        s = n - bits;
-        unsigned v = 0;
-        if (s != 32)
-            v = cur << s;
-        val = v;
-        w = refill();
-        break;
-    }
-    bits = bits - n + 32;
-    return gv_mask[n] & (w >> bits | val);
+    return r;
 }

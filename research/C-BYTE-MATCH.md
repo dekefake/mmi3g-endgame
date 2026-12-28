@@ -16468,3 +16468,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Frame slots tell where temporaries end**: slots still taken when the next object gets its own mean that all was built in one call expression. A struct with a `const` member never has its slot
   reused. A layout that is off altogether: try `-fno-strict-aliasing` first.
 - **An indexed accessor with a bounds check** folds away for constant indexes but leaves block boundaries during cse, so addresses are formed again (`drawShadow`, 125 to 9).
+- **A value copied into the result's register before it is shifted (`mov r3,r6; ...; shld r0,r6`), where ours shifts in place**: the result overlaps another value of the block. A member that is
+  changed and used in one go (`bits -= n; val = cur >> bits;`) may be used first and changed after: `r = (cur >> (bits - n + 32) | val) & mask[n]; bits = bits - n + 32;`. cse makes one value of
+  the two differences, but its store now ends its life behind the result (`nv_bits_get.cc`, 13 to 0 after 250,000 forms with the update first).
+- **A bound the firmware copies from another register (`mov r12,r6`) and ours loads twice or shares**: cse2 merges a constant gcse put back if its first load is in the same extended block. Set the
+  bound in a local ahead of an earlier join (`int lo = -1024;` before the clip above); only constants that need a load are concerned.
