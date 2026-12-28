@@ -15899,3 +15899,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   down (`__asm__("" : : "r"(kind))` if no source form is found) turns it round. Fields of a local struct written directly, not through an inline helper's pointer,
   let a parameter's stack load pass their stores (`CTmcLocationDecoder::getLocation`, 11 to 0).
 - **Integer vs `void *` cookie parameter controls `REG_POINTER` in `sched2` alias analysis**: a `void *context` parameter gives its copied register `REG_POINTER` (`/f`), letting `init_alias_analysis` prove loads through it cannot alias stack stores (e.g. `CGnTraceScope` fields) and shifting `sched2` tie-breaks; typing the parameter as `unsigned` (as in Hydra's `UInt32` loader cookie) drops `REG_POINTER`, adds the memory dependence, and preserves store order (`MMI3GApplication` `COrionIndexLoader::load` `08cdf848`, `COrionContainerLoader::load` `08cdf968`).
+  The same holds for a member read before a branch whose arms recompute a base (`CCarServicePresCtrl::CCarServicePresCtrl`):
+  a static accessor `persistenceOf(ctrl) { if (ctrl) return ctrl->m_persistence; return 0; }`.

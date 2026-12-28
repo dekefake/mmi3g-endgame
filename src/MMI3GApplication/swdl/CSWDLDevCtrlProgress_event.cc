@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN15CSwdlStringListC1Ev=0x080642b0 _ZN15CSwdlStringListD1Ev=0x0804d4b0 _ZN11CSwdlStringC1EPKc=0x08609af8 _ZN11CSwdlStringD1Ev=0x08609ae0 _ZN11CSwdlStringC1Ev=0x08609ac0 _Znwj=0x0807e738 _ZN15CSwdlMessageKeyC1Eiii=0x086b3764 _ZN15CSwdlMessageKeyD1Ev=0x086b37a8 _ZN16CSwdlModuleStateC1Ev=0x0907b3f8 _ZN20CSwdlModuleStateListC1Ev=0x0861cb5c _ZN20CSwdlModuleStateListD1Ev=0x0861d890 _ZN21CSwdlDownloadProgressC1Ev=0x0861ca34 _ZN15CSwdlFlashStateC1Ev=0x0861ca58 _ZN10CSwdlTimerC1EP18CSwdlTimerListenerRK9CHBString=0x086ed008 _ZN22CSwdlFlashNotificationC1Ei=0x0864c374 _ZN22CSwdlFlashNotificationD1Ev=0x0864c33c _ZN20CSWDLDevCtrlProgress14onVersionEventERK17CSwdlVersionEvent=0x08620bfc _ZThn296_N20CSWDLDevCtrlProgress14onVersionEventERK17CSwdlVersionEvent=0x08620bec */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN15CSwdlStringListC1Ev=0x080642b0 _ZN15CSwdlStringListD1Ev=0x0804d4b0 _ZN11CSwdlStringC1EPKc=0x08609af8 _ZN11CSwdlStringD1Ev=0x08609ae0 _ZN11CSwdlStringC1Ev=0x08609ac0 _Znwj=0x0807e738 _ZN15CSwdlMessageKeyC1Eiii=0x086b3764 _ZN15CSwdlMessageKeyD1Ev=0x086b37a8 _ZN16CSwdlModuleStateC1Ev=0x0907b3f8 _ZN20CSwdlModuleStateListC1Ev=0x0861cb5c _ZN20CSwdlModuleStateListD1Ev=0x0861d890 _ZN21CSwdlDownloadProgressC1Ev=0x0861ca34 _ZN15CSwdlFlashStateC1Ev=0x0861ca58 _ZN10CSwdlTimerC1EP18CSwdlTimerListenerRK9CHBString=0x086ed008 _ZN22CSwdlFlashNotificationC1Ei=0x0864c374 _ZN22CSwdlFlashNotificationD1Ev=0x0864c33c _ZN20CSWDLDevCtrlProgress14onVersionEventERK17CSwdlVersionEvent=0x08620bfc _ZThn296_N20CSWDLDevCtrlProgress14onVersionEventERK17CSwdlVersionEvent=0x08620bec _ZN11CSwdlStringC1ERK9CHBString=0x08609b1c _ZN20CSWDLDevCtrlProgress12onFlashEventERK15CSwdlFlashEvent=0x0861f2cc */
 #include "CHBTrace.h"
 #include "CASWDownloadCtrlDataContainerClient.h"
 #include "CSWDLDevCtrlProgress.h"
@@ -9,6 +9,8 @@ extern const CHBTraceInfo tiProgressHint __asm__("d_09ce31a4");
 extern const char noText[] __asm__("d_095a7ef0");
 
 extern const char sCSWDLDevCtrlProgressCpp[] __asm__("s_095a7dd0");
+extern const char sButtonSuffix[] __asm__("s_095a81c0");
+extern const char sSdCardPath[] __asm__("s_095a81c4");
 extern const char sUsingDinitToHandleFileCopyProblems[] __asm__("s_095a81d0");
 extern const char sRemoveFormmattedTxtToHandleFileCopyProblems[] __asm__("s_095a8200");
 extern const char sFLASHTIMEOUTSTOPFor0xUpdatePos[] __asm__("s_095a823c");
@@ -337,5 +339,73 @@ void CSWDLDevCtrlProgress::onVersionEvent(const CSwdlVersionEvent &event)
     } else if ((hint == 28 || hint == 23) != 0) {
     } else {
         trace.warning(sUnhandledHint, hint);
+    }
+}
+
+static inline signed char buttonOf(const CSWDLDevCtrlProgress *progress, signed char button)
+{
+    if (progress)
+        return button;
+    return button;
+}
+
+void CSWDLDevCtrlProgress::onFlashEvent(const CSwdlFlashEvent &event)
+{
+    const CSwdlFlashNotification &notification = event.m_event;
+    if (notification.m_state == 1) {
+        unsigned char moduleState = notification.m_moduleState;
+        updateConnectionInfo();
+        const CSwdlFlashJob &job = notification.m_job;
+        if (job.m_name != m_currentDevice) {
+            m_currentDevice = job.m_name;
+            CSwdlStringList devices;
+            devices.append(m_currentDevice);
+            setCurrentDevices(devices);
+        }
+        if (m_updateTarget.length() == 0) {
+            CSwdlModuleStateList states;
+            CSwdlModuleState state;
+            state.m_device = job.m_device;
+            state.m_state = moduleState;
+            states.append(state);
+            if ((m_moduleStates == states) != 1) {
+                m_moduleStates = states;
+                setModuleStates(m_moduleStates);
+            }
+        } else if (job.m_name == m_currentDevice) {
+            CSwdlDownloadProgress progress;
+            progress.m_device = job.m_deviceProgress;
+            progress.m_module = job.m_moduleProgress;
+            progress.m_remaining = 0;
+            progress.m_name = job.m_device;
+            if (progress != m_progress) {
+                m_progress = progress;
+                setProgress(progress.m_device, progress.m_module, progress.m_remaining, progress.m_name);
+            }
+            CSwdlFlashState flashState;
+            flashState.m_state = 4;
+            flashState.m_module = moduleState;
+            flashState.m_text = noText;
+            if (flashState != m_flashState) {
+                m_flashState = flashState;
+                setFlashState(flashState.m_state, flashState.m_module, flashState.m_text);
+            }
+        }
+    } else if (notification.m_button < 0) {
+        if (notification.m_state != 2)
+            hbAssertFailed(1114, sCSWDLDevCtrlProgressCpp);
+        CASWDownloadCtrlDataContainer *container = CASWDownloadCtrlDataContainer::instance();
+        CSwdlString path = container->updatePath();
+        const CSwdlFlashJob &job = notification.m_job;
+        CHBString text = job.m_device + CHBString(sButtonSuffix);
+        unsigned char button = notification.m_button;
+        int id = 3;
+        requestUserInput(id, text, 0, button, 0, CHBString(noText));
+        m_buttonDevices.append(text);
+        m_buttonTexts.append(job.deviceText());
+        m_buttons.append(buttonOf(this, notification.m_button));
+        m_media.append(job.m_medium);
+        m_onSdCard.append(path.contains(CSwdlString(sSdCardPath), 0) && container->currentMedium() != container->updateMedium() && CSwdlString(job.deviceText()).contains(path, 0));
+        m_requestedDevices.append(text);
     }
 }
