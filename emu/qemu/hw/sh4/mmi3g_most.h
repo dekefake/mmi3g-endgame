@@ -32,6 +32,14 @@ typedef struct {
 void mmi3g_ioc_most_send(MMI3GIOC *s, const MMI3GMostTel *t);
 void mmi3g_ioc_most_event(MMI3GIOC *s, const uint8_t *p, unsigned n);
 
+typedef struct MMI3GIOCDtc MMI3GIOCDtc;
+
+MMI3GIOCDtc *mmi3g_ioc_dtc_new(MMI3GIOC *ioc);
+void mmi3g_ioc_dtc_reset(MMI3GIOCDtc *d);
+bool mmi3g_ioc_dtc_telegram(MMI3GIOCDtc *d, const MMI3GMostTel *t);
+unsigned mmi3g_ioc_dtc_tester(MMI3GIOCDtc *d, const uint8_t *p, unsigned n,
+                              uint8_t *r);
+
 MMI3GMostRing *mmi3g_ioc_most_ring(MMI3GIOC *s);
 MMI3GMostRing *mmi3g_most_ring_new(MMI3GIOC *ioc);
 void mmi3g_most_ring_reset(MMI3GMostRing *r);
