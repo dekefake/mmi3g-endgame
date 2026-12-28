@@ -121,6 +121,8 @@ def parse(path, source, tag, known):
             items[n].weak = True
     for it in items.values():
         it.literals = [n for n in it.uses if n in items and getattr(items[n], "literal", False)]
+        for n in it.literals:
+            it.literals += [x for x in items[n].uses if getattr(items.get(x), "literal", False) and x not in it.literals]
         if it.kind == "text":
             it.lines = [l for l in it.lines if not l.startswith(it.name + ":")]
     return items
@@ -128,7 +130,7 @@ def parse(path, source, tag, known):
 
 def content(lines):
     m = re.fullmatch(r'\t\.string\t""\n\t\.(?:zero|space)\t(\d+)', "\n".join(lines))
-    return "zeros" if m and int(m.group(1)) not in (1, 3, 7) else tuple(lines)
+    return "zeros" if m else tuple(lines)
 
 
 class Object:
