@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <string.h>
+#include "id3_names.h"
 
 #define FCC(s) ((s)[0] << 24 | (s)[1] << 16 | (s)[2] << 8 | (s)[3])
 
@@ -14,20 +15,6 @@ struct id3_tags {
     int owned[100];
     int count;
 };
-
-struct id3_alias {
-    const char *from;
-    const char *to;
-};
-
-extern struct id3_alias id3v22_aliases[] __asm__("d_08227e38");
-extern const char s_pic[] __asm__("s_081f6d9c");
-extern const char s_albumart[] __asm__("s_081f6d70");
-extern const char s_tco[] __asm__("s_081f6d10");
-extern const char s_trk[] __asm__("s_081f6da0");
-extern const char s_track[] __asm__("s_081f6d84");
-extern const char s_tpa[] __asm__("s_081f6da4");
-extern const char s_disc[] __asm__("s_081f6d94");
 
 void mpega_utf16_to_utf8(const unsigned char *src, char *dst, int len, int le);
 int mpega_parse_genre(struct id3_tags *t, char *s, int len);
@@ -60,7 +47,7 @@ int mpega_parse_id3v22(struct id3_tags *t)
         t->type[t->count] = FCC("BINA");
         t->value[t->count] = data;
         t->len[t->count] = len;
-        if (id[0] == 'T' || id[0] == 'W' || strcmp(id, s_pic) == 0) {
+        if (id[0] == 'T' || id[0] == 'W' || strcmp(id, "PIC") == 0) {
             switch (*data) {
             case 0:
                 if (len <= 1)
@@ -100,10 +87,10 @@ int mpega_parse_id3v22(struct id3_tags *t)
             continue;
         }
         t->count++;
-        if (strcmp(t->name[t->count - 1], s_pic) == 0) {
+        if (strcmp(t->name[t->count - 1], "PIC") == 0) {
             unsigned char *q = t->value[t->count - 1];
             int n = t->len[t->count - 1];
-            if ((t->name[t->count] = strdup(s_albumart)) == NULL)
+            if ((t->name[t->count] = strdup(id3_album_art)) == NULL)
                 return 0;
             t->type[t->count] = FCC("BINA");
             while (*q && n > 0) {
@@ -118,7 +105,7 @@ int mpega_parse_id3v22(struct id3_tags *t)
             t->owned[t->count] = 0;
             t->len[t->count] = n;
             t->count++;
-        } else if (strcmp(t->name[t->count - 1], s_tco) == 0) {
+        } else if (strcmp(t->name[t->count - 1], id3_tco) == 0) {
             unsigned char *q = t->value[t->count - 1];
             int n = t->len[t->count - 1];
             char *b;
@@ -137,7 +124,7 @@ int mpega_parse_id3v22(struct id3_tags *t)
                 return 0;
             }
             free(b);
-        } else if (strcmp(t->name[t->count - 1], s_trk) == 0) {
+        } else if (strcmp(t->name[t->count - 1], "TRK") == 0) {
             unsigned char *q = t->value[t->count - 1];
             unsigned n = t->len[t->count - 1];
             char *s;
@@ -147,7 +134,7 @@ int mpega_parse_id3v22(struct id3_tags *t)
             strncpy(trk, (char *)q, n);
             if ((s = strchr(trk, '/')) != NULL)
                 *s = 0;
-            if ((t->name[t->count] = strdup(s_track)) == NULL)
+            if ((t->name[t->count] = strdup(id3_track)) == NULL)
                 return 0;
             t->type[t->count] = t->type[t->count - 1];
             t->value[t->count] = q;
@@ -155,7 +142,7 @@ int mpega_parse_id3v22(struct id3_tags *t)
             t->len[k] = strlen(trk);
             t->owned[t->count] = 0;
             t->count++;
-        } else if (strcmp(t->name[t->count - 1], s_tpa) == 0) {
+        } else if (strcmp(t->name[t->count - 1], "TPA") == 0) {
             unsigned char *q = t->value[t->count - 1];
             unsigned n = t->len[t->count - 1];
             char *s;
@@ -165,7 +152,7 @@ int mpega_parse_id3v22(struct id3_tags *t)
             strncpy(tpa, (char *)q, n);
             if ((s = strchr(tpa, '/')) != NULL)
                 *s = 0;
-            if ((t->name[t->count] = strdup(s_disc)) == NULL)
+            if ((t->name[t->count] = strdup(id3_disc)) == NULL)
                 return 0;
             t->type[t->count] = t->type[t->count - 1];
             t->value[t->count] = q;
@@ -175,8 +162,8 @@ int mpega_parse_id3v22(struct id3_tags *t)
             t->count++;
         } else {
             for (i = 0; i <= 22; i++) {
-                if (strcmp(id3v22_aliases[i].from, t->name[t->count - 1]) == 0) {
-                    if ((t->name[t->count] = strdup(id3v22_aliases[i].to)) == NULL)
+                if (strcmp(id3_aliases[i].from, t->name[t->count - 1]) == 0) {
+                    if ((t->name[t->count] = strdup(id3_aliases[i].to)) == NULL)
                         return 0;
                     t->type[t->count] = t->type[t->count - 1];
                     t->value[t->count] = t->value[t->count - 1];

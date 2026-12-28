@@ -1,7 +1,5 @@
 /* asmtree-cflags: -gcc=2.95 -O1 */
 /* asmtree-syms: pthread_mutex_lock=0x08045c48 pthread_mutex_unlock=0x08045a5c free=0x08045e64 MsgReplyv_r=0x08045720 */
-struct reader;
-
 struct blk {
     struct blk *next;
     struct reader *used;
@@ -30,7 +28,7 @@ struct iov {
 
 struct blk_pool {
     int avail;
-    char mutex[8];
+    unsigned mutex[2];
     struct blk *free;
 };
 
@@ -43,9 +41,7 @@ struct blk_queue {
     struct blk *tail;
 };
 
-extern struct blk_pool pool __asm__("d_082c4778");
-
-extern const char msg_reply_failed[] __asm__("s_082a0fb0");
+struct reader;
 
 int pthread_mutex_lock(void *m);
 int pthread_mutex_unlock(void *m);
@@ -53,12 +49,13 @@ int MsgReplyv_r(int rcvid, int status, struct iov *iov, int parts);
 void free(void *p);
 void *xmalloc(unsigned n) __asm__("FUN_0807bb00");
 void io_log(const char *module, int level, const char *fmt, ...) __asm__("FUN_0807c420");
-
 struct blk *blk_alloc(void) __asm__("FUN_0807ac00");
 void blk_free(struct blk *b) __asm__("FUN_0807ac80");
 void reply_failed(int rcvid, int err) __asm__("FUN_0807ad00");
 void blk_queue_trim(struct blk_queue *q) __asm__("FUN_0807ad40");
 void reader_reply(int rcvid, unsigned nbytes, struct reader *rd, struct reader_queue *q) __asm__("FUN_0807ada0");
+
+static struct blk_pool pool = { 10, { 0x80000000, 0xffffffff }, 0 };
 
 struct blk *blk_alloc(void)
 {
@@ -92,7 +89,7 @@ void blk_free(struct blk *b)
 
 void reply_failed(int rcvid, int err)
 {
-    io_log(0, 2, msg_reply_failed, rcvid, err);
+    io_log(0, 2, "MsgReply to reader rcvid %d failed(%d)", rcvid, err);
 }
 
 void blk_queue_trim(struct blk_queue *q)

@@ -1396,7 +1396,7 @@ static int cdda_get_buffering_status(struct cdda_graph *g, int *status)
     return 0;
 }
 
-static int cdda_set_resource(struct cdda_graph *g)
+static int cdda_get_capabilities(struct cdda_graph *g)
 {
     return 1;
 }
@@ -1598,7 +1598,7 @@ static const struct graph_funcs graph = {
     0,
     cdda_attach_input,
     cdda_detach_input,
-    cdda_set_resource,
+    cdda_get_capabilities,
     cdda_play,
     cdda_stop,
     cdda_get_time,

@@ -1,7 +1,5 @@
 /* asmtree-cflags: -gcc=2.95 -O1 */
 /* asmtree-syms: _Ctype=0x083805a0 strlen=0x08045d20 */
-struct node;
-
 struct cfg_src {
     const char *name;
     char *(*read)(struct cfg_src *src);
@@ -11,9 +9,12 @@ struct cfg_src {
     unsigned char buf[0x800];
 };
 
+#define IS_SPACE(c) (_Ctype[c] & 0x144)
+#define IS_ALPHA(c) (_Ctype[c] & 0x212)
+#define IS_ALNUM(c) (_Ctype[c] & 0x232)
+
+struct node;
 extern const short *_Ctype;
-extern const char msg_eof[] __asm__("s_082a130c");
-extern const char msg_bad_line[] __asm__("s_082a132c");
 
 unsigned strlen(const char *s);
 void io_log(const char *module, int level, const char *fmt, ...) __asm__("FUN_0807c420");
@@ -21,11 +22,6 @@ struct node *node_new(const char *name) __asm__("FUN_08077d80");
 int node_delete(struct node *n) __asm__("FUN_08077ea0");
 int node_insert(struct node *n, struct node *c, int pos) __asm__("FUN_08078120");
 int node_set_attr(struct node *n, const char *name, const char *value) __asm__("FUN_08077f60");
-
-#define IS_SPACE(c) (_Ctype[c] & 0x144)
-#define IS_ALPHA(c) (_Ctype[c] & 0x212)
-#define IS_ALNUM(c) (_Ctype[c] & 0x232)
-
 struct node *config_parse(struct cfg_src *src, struct node *parent) __asm__("FUN_0807c660");
 
 struct node *config_parse(struct cfg_src *src, struct node *parent)
@@ -42,7 +38,7 @@ struct node *config_parse(struct cfg_src *src, struct node *parent)
         if (src->read(src) == 0) {
             if (src->depth == 0 && parent)
                 return parent;
-            io_log(0, 2, msg_eof, src->name);
+            io_log(0, 2, "Unexpected EOF in cfg file %s", src->name);
             return 0;
         }
         src->line++;
@@ -113,7 +109,7 @@ struct node *config_parse(struct cfg_src *src, struct node *parent)
                 continue;
             return 0;
         }
-        io_log(0, 2, msg_bad_line, src->line, src->name);
+        io_log(0, 2, "Bad line %u in cfg file %s", src->line, src->name);
         return 0;
     }
 }

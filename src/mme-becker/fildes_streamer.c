@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <sys/stat.h>
+#include "../io-media/ao_interface.h"
+
+struct ao_stream *fildes_open(const char *url, const char *mode);
 
 struct fildes {
     int fd;
@@ -113,3 +116,26 @@ int fildes_set_caps(void *o, struct caps_pad *p)
     p->f448 = 8;
     return 0;
 }
+
+struct ao_streamer fildes_streamer __asm__("d_08224b7c") = {
+    fildes_open,
+    fildes_close,
+    fildes_peek,
+    fildes_read,
+    fildes_write,
+    fildes_seek,
+    fildes_tell,
+    fildes_size,
+    fildes_unsupported,
+};
+
+static struct ao_media_streamer fildes_media_streamer = {
+    fildes_set_caps,
+};
+
+struct ao_interface fildes_streamer_interfaces[] = {
+    {"Name", 1, "fildes_streamer"},
+    {"AOStreamer", 100, &fildes_streamer},
+    {"MediaStreamer", 100, &fildes_media_streamer},
+    {0},
+};

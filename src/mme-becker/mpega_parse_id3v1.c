@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
+#include "id3_names.h"
 
 struct mpega_io {
     void *f0;
@@ -28,15 +29,7 @@ struct mpega_id3 {
     int count;
 };
 
-extern char *id3_genres[];
-extern const char s_name[] __asm__("s_081f6d38");
-extern const char s_artist[] __asm__("s_081f6d2c");
-extern const char s_year[] __asm__("s_081f6d14");
-extern const char s_track[] __asm__("s_081f6d84");
-extern const char s_comment[] __asm__("s_081f6cd0");
-extern const char s_genre[] __asm__("s_081f6d08");
 #define S_ALBUM ((const char *)0x081f6d20)
-#define S_EMPTY ((const char *)0x081f68bc)
 #define FCC(s) ((s)[0] << 24 | (s)[1] << 16 | (s)[2] << 8 | (s)[3])
 #define TXT0 FCC("TXT0")
 
@@ -69,7 +62,7 @@ int mpega_parse_id3v1(struct mpega_id3 *t, struct mpega_src *s)
     b = p + 3;
     for (i = 29; i >= 0 && (unsigned char)b[i] == ' '; i--)
         b[i] = 0;
-    if ((t->name[t->count] = strdup(s_name)) == NULL)
+    if ((t->name[t->count] = strdup(id3_name)) == NULL)
         return 0;
     t->fourcc[t->count] = TXT0;
     t->value[t->count] = p + 3;
@@ -81,7 +74,7 @@ int mpega_parse_id3v1(struct mpega_id3 *t, struct mpega_src *s)
     b = p + 34;
     for (i = 29; i >= 0 && (unsigned char)b[i] == ' '; i--)
         b[i] = 0;
-    if ((t->name[t->count] = strdup(s_artist)) == NULL)
+    if ((t->name[t->count] = strdup(id3_artist)) == NULL)
         return 0;
     t->fourcc[t->count] = TXT0;
     t->value[t->count] = p + 34;
@@ -105,7 +98,7 @@ int mpega_parse_id3v1(struct mpega_id3 *t, struct mpega_src *s)
         if (s->io->read2(s->handle, t->cur + 96, 4) != 4)
             return 0;
         t->cur[100] = 0;
-        if ((t->name[t->count] = strdup(s_year)) == NULL)
+        if ((t->name[t->count] = strdup(id3_year)) == NULL)
             return 0;
         t->fourcc[t->count] = TXT0;
         t->value[t->count] = p + 96;
@@ -129,7 +122,7 @@ int mpega_parse_id3v1(struct mpega_id3 *t, struct mpega_src *s)
             } while (0);
         }
         if (p[129] == 0 && p[130] != 0) {
-            if ((t->name[t->count] = strdup(s_track)) == NULL)
+            if ((t->name[t->count] = strdup(id3_track)) == NULL)
                 return 0;
             t->fourcc[t->count] = TXT0;
             itoa((unsigned char)p[130], p + 133, 10);
@@ -137,7 +130,7 @@ int mpega_parse_id3v1(struct mpega_id3 *t, struct mpega_src *s)
             t->len[t->count] = strlen(p + 133);
             t->count++;
         }
-        if ((t->name[t->count] = strdup(s_comment)) == NULL)
+        if ((t->name[t->count] = strdup(id3_comment)) == NULL)
             return 0;
         t->fourcc[t->count] = TXT0;
         t->value[t->count] = p + 101;
@@ -145,11 +138,11 @@ int mpega_parse_id3v1(struct mpega_id3 *t, struct mpega_src *s)
         t->count++;
         if (s->io->read2(s->handle, t->cur + 132, 1) != 1)
             return 0;
-        if ((t->name[t->count] = strdup(s_genre)) == NULL)
+        if ((t->name[t->count] = strdup(id3_genre)) == NULL)
             return 0;
         t->fourcc[t->count] = TXT0;
         if ((unsigned char)p[132] > 147) {
-            if ((t->value[t->count] = strdup(S_EMPTY)) == NULL)
+            if ((t->value[t->count] = strdup(id3_empty)) == NULL)
                 return 0;
             t->len[t->count] = 1;
             t->owned[t->count] = 1;

@@ -38,15 +38,11 @@ struct fdinfo_msg {
     char path[1];
 };
 
-extern const char str_unlinked[] __asm__("s_082a145c");
-extern const char str_slash[] __asm__("d_082a1468");
-
 int iofunc_fdinfo(struct ctp *ctp, struct ocb *ocb, void *attr, void *info);
 int resmgr_pathname(int id, int flags, char *path, int max);
 int resmgr_msgwritev(struct ctp *ctp, struct iov *iov, int parts, int offset);
 int *__get_errno_ptr(void);
 void *memset(void *s, int c, unsigned n);
-
 int mm_fdinfo(struct ctp *ctp, struct fdinfo_msg *msg, struct ocb *ocb) __asm__("FUN_0807d420");
 
 int mm_fdinfo(struct ctp *ctp, struct fdinfo_msg *msg, struct ocb *ocb)
@@ -106,12 +102,12 @@ int mm_fdinfo(struct ctp *ctp, struct fdinfo_msg *msg, struct ocb *ocb)
         if (n)
             s = a->name;
         else {
-            s = str_unlinked;
+            s = "(unlinked)";
             n = 10;
         }
         iov[0].base = s;
         iov[0].len = n;
-        s = str_slash;
+        s = "/";
         if (first == 0) {
             if ((a->mode & 0xf000) == 0x4000)
                 first = 2;

@@ -1,5 +1,13 @@
 #include <stdlib.h>
 #include <string.h>
+#include "id3_names.h"
+
+static const char id3_apic[] = "APIC";
+const char id3_album_art[] = "AlbumArt";
+static const char id3_trck[] = "TRCK";
+const char id3_track[] = "Track";
+static const char id3_tpos[] = "TPOS";
+const char id3_disc[] = "Disc";
 
 #define FCC(s) ((s)[0] << 24 | (s)[1] << 16 | (s)[2] << 8 | (s)[3])
 
@@ -14,20 +22,6 @@ struct id3_tags {
     int owned[100];
     int count;
 };
-
-struct id3_alias {
-    const char *from;
-    const char *to;
-};
-
-extern struct id3_alias id3v2_aliases[] __asm__("d_08227e38");
-extern const char s_apic[] __asm__("s_081f6d68");
-extern const char s_albumart[] __asm__("s_081f6d70");
-extern const char s_tcon[] __asm__("s_081f6ce0");
-extern const char s_trck[] __asm__("s_081f6d7c");
-extern const char s_track[] __asm__("s_081f6d84");
-extern const char s_tpos[] __asm__("s_081f6d8c");
-extern const char s_disc[] __asm__("s_081f6d94");
 
 void mpega_utf16_to_utf8(const unsigned char *src, char *dst, int len, int le);
 int mpega_parse_genre(struct id3_tags *t, char *s, int len);
@@ -61,7 +55,7 @@ int mpega_parse_id3v2(struct id3_tags *t, int v4)
         t->type[t->count] = FCC("BINA");
         t->value[t->count] = data;
         t->len[t->count] = len;
-        if (id[0] == 'T' || id[0] == 'W' || strcmp(id, s_apic) == 0) {
+        if (id[0] == 'T' || id[0] == 'W' || strcmp(id, id3_apic) == 0) {
             switch (*data) {
             case 0:
                 if (len <= 1)
@@ -127,10 +121,10 @@ int mpega_parse_id3v2(struct id3_tags *t, int v4)
             continue;
         }
         t->count++;
-        if (strcmp(t->name[t->count - 1], s_apic) == 0) {
+        if (strcmp(t->name[t->count - 1], id3_apic) == 0) {
             unsigned char *q = t->value[t->count - 1];
             unsigned n = t->len[t->count - 1];
-            if ((t->name[t->count] = strdup(s_albumart)) == NULL)
+            if ((t->name[t->count] = strdup(id3_album_art)) == NULL)
                 return 0;
             while (n != 0 && *q) {
                 q++;
@@ -158,7 +152,7 @@ int mpega_parse_id3v2(struct id3_tags *t, int v4)
             t->len[t->count] = n;
             t->type[t->count] = FCC("BINA");
             t->count++;
-        } else if (strcmp(t->name[t->count - 1], s_tcon) == 0) {
+        } else if (strcmp(t->name[t->count - 1], id3_tcon) == 0) {
             unsigned char *q = t->value[t->count - 1];
             int sz = t->len[t->count - 1];
             char *b;
@@ -177,7 +171,7 @@ int mpega_parse_id3v2(struct id3_tags *t, int v4)
                 return 0;
             }
             free(b);
-        } else if (strcmp(t->name[t->count - 1], s_trck) == 0) {
+        } else if (strcmp(t->name[t->count - 1], id3_trck) == 0) {
             unsigned char *q = t->value[t->count - 1];
             unsigned n = t->len[t->count - 1];
             char *s;
@@ -187,7 +181,7 @@ int mpega_parse_id3v2(struct id3_tags *t, int v4)
             strncpy(trk, (char *)q, n);
             if ((s = strchr(trk, '/')) != NULL)
                 *s = 0;
-            if ((t->name[t->count] = strdup(s_track)) == NULL)
+            if ((t->name[t->count] = strdup(id3_track)) == NULL)
                 return 0;
             t->type[t->count] = t->type[t->count - 1];
             t->value[t->count] = q;
@@ -195,7 +189,7 @@ int mpega_parse_id3v2(struct id3_tags *t, int v4)
             t->len[k] = strlen(trk);
             t->owned[t->count] = 0;
             t->count++;
-        } else if (strcmp(t->name[t->count - 1], s_tpos) == 0) {
+        } else if (strcmp(t->name[t->count - 1], id3_tpos) == 0) {
             unsigned char *q = t->value[t->count - 1];
             unsigned n = t->len[t->count - 1];
             char *s;
@@ -205,7 +199,7 @@ int mpega_parse_id3v2(struct id3_tags *t, int v4)
             strncpy(tpa, (char *)q, n);
             if ((s = strchr(tpa, '/')) != NULL)
                 *s = 0;
-            if ((t->name[t->count] = strdup(s_disc)) == NULL)
+            if ((t->name[t->count] = strdup(id3_disc)) == NULL)
                 return 0;
             t->type[t->count] = t->type[t->count - 1];
             t->value[t->count] = q;
@@ -215,8 +209,8 @@ int mpega_parse_id3v2(struct id3_tags *t, int v4)
             t->count++;
         } else {
             for (i = 0; i <= 22; i++) {
-                if (strcmp(id3v2_aliases[i].from, t->name[t->count - 1]) == 0) {
-                    if ((t->name[t->count] = strdup(id3v2_aliases[i].to)) == NULL)
+                if (strcmp(id3_aliases[i].from, t->name[t->count - 1]) == 0) {
+                    if ((t->name[t->count] = strdup(id3_aliases[i].to)) == NULL)
                         return 0;
                     t->type[t->count] = t->type[t->count - 1];
                     if (t->type[t->count] == FCC("TXT1")) {

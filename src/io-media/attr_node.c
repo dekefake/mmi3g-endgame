@@ -14,8 +14,6 @@ struct node {
     char name[1];
 };
 
-extern const char str_empty[] __asm__("s_082a03a0");
-
 unsigned strlen(const char *s);
 char *strcpy(char *d, const char *s);
 void free(void *p);
@@ -23,7 +21,6 @@ int strcmp(const char *a, const char *b);
 void *memcpy(void *d, const void *s, unsigned n);
 void *xmalloc(unsigned n) __asm__("FUN_0807bb00");
 void *xrealloc(void *p, unsigned n) __asm__("FUN_0807bb40");
-
 struct node *node_new(const char *name) __asm__("FUN_08077d80");
 void node_free(struct node *n) __asm__("FUN_08077e00");
 int node_delete(struct node *n) __asm__("FUN_08077ea0");
@@ -43,7 +40,7 @@ struct node *node_new(const char *name)
     struct node *n;
 
     if (!name)
-        name = str_empty;
+        name = "";
     n = xmalloc(strlen(name) + 14);
     if (n) {
         n->attrs = 0;

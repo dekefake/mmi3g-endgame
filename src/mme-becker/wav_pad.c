@@ -1,7 +1,9 @@
 #include <stdlib.h>
 #include <stdint.h>
 
-extern int wav_alaw_base[] __asm__("d_08224cf0");
+static int wav_alaw_base[8] = {
+    0, 264, 528, 1056, 2112, 4224, 8448, 16896,
+};
 
 struct wp_info {
     char b[0x3f8];

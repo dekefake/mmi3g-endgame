@@ -1,9 +1,11 @@
 #include <errno.h>
 #include <pthread.h>
+#include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #include "iom.h"
+#include "iom_event.h"
 #include "mmedia.h"
 
 #define NAME "a2dp_player"
@@ -21,7 +23,7 @@ struct a2dp_class {
 
 struct a2dp {
     struct iom *iom;
-    struct options *options;
+    struct error_sink *errors;
     struct a2dp_class *gc;
     MmGraph_t *mm;
     AOIStream_t *stream;
@@ -39,6 +41,17 @@ struct a2dp {
     char reserved[16];
     iom_audio_info_t audio;
 };
+
+int a2dp_spare;
+
+void a2dp_error(struct a2dp *g, int code, const char *fmt, ...)
+{
+    struct errinfo e = { code };
+    va_list ap;
+
+    va_start(ap, fmt);
+    graph_verror(g->errors, &e, fmt, ap);
+}
 
 static const char *setting(const struct options *global, const struct settings *s, const char *name)
 {
@@ -93,7 +106,7 @@ static void a2dp_cleanup(struct a2dp_class *gc)
     free(gc);
 }
 
-static void *a2dp_create(struct a2dp_class *gc, struct iom *iom, struct options *options)
+static void *a2dp_create(struct a2dp_class *gc, struct iom *iom, struct error_sink *errors)
 {
     struct a2dp *g;
 
@@ -103,7 +116,7 @@ static void *a2dp_create(struct a2dp_class *gc, struct iom *iom, struct options 
     g->status.speed = 1000;
     g->iom = iom;
     g->gc = gc;
-    g->options = options;
+    g->errors = errors;
     if (pthread_mutex_init(&g->mutex, 0) == 0) {
         if (pthread_cond_init(&g->cond, 0) == 0) {
             pthread_mutex_lock(&gc->mutex);
@@ -584,9 +597,9 @@ static void *a2dp_get_track_info(struct a2dp *g, int index, iom_trackinfo_t *inf
     return info;
 }
 
-static int a2dp_get_capabilities(struct a2dp *g, unsigned *caps)
+static int a2dp_get_buffering_status(struct a2dp *g, unsigned *status)
 {
-    *caps = 2;
+    *status = 2;
     return 0;
 }
 
@@ -619,7 +632,7 @@ static const struct graph_funcs graph = {
     a2dp_get_track_info,
     0,
     0,
-    a2dp_get_capabilities,
+    a2dp_get_buffering_status,
 };
 
 static const struct output_funcs output = {

@@ -1,14 +1,10 @@
 /* asmtree-cflags: -gcc=2.95 -O1 */
 /* asmtree-syms: pthread_mutex_lock=0x08045c48 pthread_mutex_unlock=0x08045a5c iofunc_read_verify=0x080459cc resmgr_msgwritev=0x08045780 __get_errno_ptr=0x08045684 iofunc_attr_unlock=0x080456d8 */
-struct reader;
-
 struct mm_class {
     unsigned short size;
     unsigned char x2;
     unsigned char flags;
 };
-
-struct blk;
 
 struct evq {
     char mutex[8];
@@ -83,10 +79,8 @@ struct dirent_hdr {
     char d_name[1];
 };
 
-extern const char msg_write_failed[] __asm__("s_082a0fd8");
-extern const char msg_busy[] __asm__("s_082a0fec");
-extern const char msg_cancelled[] __asm__("s_082a1018");
-extern const char msg_too_small[] __asm__("s_082a1040");
+struct reader;
+struct blk;
 
 void *memset(void *s, int c, unsigned n);
 int pthread_mutex_lock(void *m);
@@ -98,7 +92,6 @@ int iofunc_attr_unlock(struct mm_attr *a);
 void io_log(const char *module, int level, const char *fmt, ...) __asm__("FUN_0807c420");
 void blk_queue_trim(struct evq *q) __asm__("FUN_0807ad40");
 void reader_reply(int rcvid, unsigned nbytes, struct reader *rd, struct evq *q) __asm__("FUN_0807ada0");
-
 int io_read(struct ctp *ctp, struct read_msg *msg, struct reader *ocb) __asm__("FUN_0807af00");
 
 int io_read(struct ctp *ctp, struct read_msg *msg, struct reader *ocb)
@@ -141,7 +134,7 @@ int io_read(struct ctp *ctp, struct read_msg *msg, struct reader *ocb)
                 SETIOV(&iov[1], c->name, c->namelen + 1);
                 if (resmgr_msgwritev(ctp, iov, 2, off) != len) {
                     int err = *__get_errno_ptr();
-                    io_log(0, 2, msg_write_failed, err);
+                    io_log(0, 2, "msgwrite failed(%d)", err);
                     iofunc_attr_unlock(c);
                     return err;
                 }
@@ -164,7 +157,7 @@ int io_read(struct ctp *ctp, struct read_msg *msg, struct reader *ocb)
 
             pthread_mutex_lock(a->q.mutex);
             if (rd->rcvid) {
-                io_log(0, 5, msg_busy, ctp->rcvid, rd->rcvid);
+                io_log(0, 5, "Failing read with EBUSY, rcvid=%d old=%d", ctp->rcvid, rd->rcvid);
                 status = 16;
             } else if (rd->state & 2) {
                 struct reader **head;
@@ -177,10 +170,10 @@ int io_read(struct ctp *ctp, struct read_msg *msg, struct reader *ocb)
                 *head = rd;
                 rd->next = first;
                 rd->prev = head;
-                io_log(0, 5, msg_cancelled, ctp->rcvid);
+                io_log(0, 5, "Failing read with EOVERFLOW, rcvid=%d", ctp->rcvid);
                 status = 79;
             } else if ((n = msg->nbytes) <= 3) {
-                io_log(0, 5, msg_too_small, ctp->rcvid);
+                io_log(0, 5, "Failing read with EMSGSIZE, rcvid=%d", ctp->rcvid);
                 status = 240;
             } else if (nonblock) {
                 if (rd->blk) {

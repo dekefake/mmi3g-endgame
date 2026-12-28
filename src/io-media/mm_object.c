@@ -1,10 +1,21 @@
 /* asmtree-cflags: -gcc=2.95 -O1 */
 /* asmtree-syms: strlen=0x08045d20 free=0x08045e64 memset=0x08045954 memcpy=0x0804524c pthread_mutex_init=0x08045d14 pthread_mutex_destroy=0x08045c3c iofunc_attr_init=0x080451a4 iofunc_open=0x08045d68 dispatch_create=0x08045b64 iofunc_func_init=0x08045c6c resmgr_attach=0x08045270 __get_errno_ptr=0x08045684 */
+struct mm_object;
+struct graph_open;
+struct open_msg;
+
 struct mm_class {
     unsigned short size;
+    unsigned char ocb_size;
+    unsigned char flags;
+    int (*create)(struct graph_open *go, struct open_msg *msg);
 };
 
-struct mm_registry;
+struct ocb_funcs {
+    unsigned nfuncs;
+    void *(*calloc)(void *ctp, struct mm_object *attr);
+    void (*free)(void *ocb);
+};
 
 struct mm_object {
     void *x0;
@@ -183,35 +194,9 @@ struct mm_registry {
     struct mm_object **table;
 };
 
-extern const char msg_mutex_init[] __asm__("s_082a03a4");
-extern const struct mm_class ctrl_dir_class __asm__("d_082a03c8");
-extern const char str_controls[] __asm__("s_082a03d0");
-extern const struct mm_class ctrl_class __asm__("d_082a03dc");
-extern const char msg_ctrl_init[] __asm__("s_082a03e4");
-extern const char msg_ctrl_failed[] __asm__("s_082a0400");
-extern const char msg_graph_destroy[] __asm__("s_082a0428");
-extern const char msg_graph_destroyed[] __asm__("s_082a0450");
-extern const struct mm_class graph_class __asm__("d_082a0470");
-extern const char msg_graph_create[] __asm__("s_082a0478");
-extern const char msg_graph_create_failed[] __asm__("s_082a0498");
-extern const char msg_graph_created[] __asm__("s_082a04b8");
-extern const char msg_graph_cleanup[] __asm__("s_082a04d4");
-extern const char str_graphs[] __asm__("s_082a04ec");
-extern const struct mm_class graph_dir_class __asm__("d_082a04f4");
-extern const char str_graph_options[] __asm__("s_082a04fc");
-extern const char str_graph[] __asm__("s_082a050c");
-extern const char msg_graph_init[] __asm__("s_082a0514");
-extern const char msg_graph_init_failed[] __asm__("s_082a052c");
-extern const char msg_cleanup_done[] __asm__("s_082a0550");
-extern const char msg_module_cleanup[] __asm__("s_082a0568");
-extern const struct mm_class module_class __asm__("d_082a0580");
-extern const char msg_module_init[] __asm__("s_082a0588");
-extern const char msg_module_init_failed[] __asm__("s_082a05a4");
-extern const char str_modules[] __asm__("s_082a05c8");
-extern const char msg_modules_done[] __asm__("s_082a05d0");
-extern const char msg_resmgr_failed[] __asm__("s_082a05e8");
-extern char mm_mount[] __asm__("d_082c476c");
+struct mm_registry;
 extern struct mm_log *module_table __asm__("d_08296554");
+
 int io_open(void) __asm__("FUN_0807ce20");
 int io_mknod(void) __asm__("FUN_0807d3e0");
 int io_unlink(void) __asm__("FUN_0807d100");
@@ -222,7 +207,6 @@ int io_notify(void) __asm__("FUN_0807b4a0");
 int io_unblock(void) __asm__("FUN_0807b2e0");
 int io_devctl(void) __asm__("FUN_0807ab60");
 int io_fdinfo(void) __asm__("FUN_0807d420");
-
 unsigned strlen(const char *s);
 void free(void *p);
 void *memset(void *d, int c, unsigned n);
@@ -240,7 +224,6 @@ void *xrealloc(void *p, unsigned n) __asm__("FUN_0807bb40");
 void *node_add(void *n, const char *name, const char *attr, const char *value) __asm__("FUN_080783a0");
 void *module_options(const char *name) __asm__("FUN_0807bd60");
 void io_log(const char *module, int level, const char *fmt, ...) __asm__("FUN_0807c420");
-
 void mm_object_free(struct mm_object *o) __asm__("FUN_08078440");
 void mm_object_destroy(struct mm_object *o) __asm__("FUN_08078480");
 struct mm_object *mm_object_create(struct mm_registry *r, const char *name, const struct mm_class *cls) __asm__("FUN_080784a0");
@@ -260,6 +243,9 @@ void module_destroy(struct mm_dll *m) __asm__("FUN_08078c80");
 void module_unload(struct mm_dll *m) __asm__("FUN_08078ce0");
 struct mm_dll *module_register(struct mm_server *srv, struct mm_log *info) __asm__("FUN_08078d40");
 int mm_server_init(struct mm_server *srv) __asm__("FUN_08078e60");
+
+void *ocb_calloc(void *ctp, struct mm_object *attr) __asm__("FUN_0807cd40");
+void ocb_free(void *ocb) __asm__("FUN_0807cda0");
 
 void mm_object_free(struct mm_object *o)
 {
@@ -335,7 +321,7 @@ struct mm_locked *mm_locked_create(struct mm_registry *r, const char *name, cons
             o->obj.destroy = (void (*)(struct mm_object *))mm_locked_destroy;
             return o;
         }
-        io_log(0, 2, msg_mutex_init, err);
+        io_log(0, 2, "Couldn't initialize a mutex (%d)", err);
         mm_object_free(&o->obj);
     }
     return 0;
@@ -380,6 +366,8 @@ void mm_handle_destroy(struct mm_handle *o)
     mm_locked_destroy(&o->obj);
 }
 
+static const struct mm_class ctrl_dir_class = { sizeof(struct mm_registry) + 4, 0x18 };
+
 int ctrl_register(struct mm_dll *dll, const struct ctrl_funcs *funcs, void *cfg)
 {
     struct mm_server *srv;
@@ -391,14 +379,16 @@ int ctrl_register(struct mm_dll *dll, const struct ctrl_funcs *funcs, void *cfg)
 
     srv = dll->server;
     if ((dir = srv->ctrl_dir) != 0 ||
-        (dir = srv->ctrl_dir = mm_dir_create((struct mm_registry *)&srv->root, str_controls, &ctrl_dir_class)) != 0) {
+        (dir = srv->ctrl_dir = mm_dir_create((struct mm_registry *)&srv->root, "controls", &ctrl_dir_class)) != 0) {
+        static const struct mm_class ctrl_class = { sizeof(struct mm_handle), 0x58, 9 };
+
         name = funcs->name;
         if ((o = (struct mm_handle *)mm_locked_create((struct mm_registry *)dir, name, &ctrl_class)) != 0) {
             iofunc_attr_init(o, 0x51ff, dir, 0);
             a.cfg = cfg;
             a.mutex = o->obj.mutex;
             a.obj = o;
-            io_log(dll->log->module, 7, msg_ctrl_init, name);
+            io_log(dll->log->module, 7, "Initializing ctrlpnt '%s'", name);
             if ((h = funcs->init(&a)) != 0) {
                 o->h = h;
                 o->ops = (const struct mm_ops *)funcs;
@@ -408,7 +398,7 @@ int ctrl_register(struct mm_dll *dll, const struct ctrl_funcs *funcs, void *cfg)
                 o->obj.obj.destroy = (void (*)(struct mm_object *))mm_handle_destroy;
                 return 0;
             }
-            io_log(0, 1, msg_ctrl_failed, name);
+            io_log(0, 1, "initialization of ctrlpt '%s' failed", name);
             mm_object_free(&o->obj.obj);
         }
     }
@@ -420,11 +410,13 @@ void graph_instance_destroy(struct mm_handle *o)
     struct graph_dll *dll;
 
     dll = ((struct graph_dir *)o->obj.obj.reg)->dll;
-    io_log(dll->module, 7, msg_graph_destroy, o->obj.obj.name);
+    io_log(dll->module, 7, "Calling graph destroy function for '%s'", o->obj.obj.name);
     dll->ops->destroy(o->owner);
-    io_log(dll->module, 6, msg_graph_destroyed, o->obj.obj.name);
+    io_log(dll->module, 6, "Destroyed graph instance '%s'", o->obj.obj.name);
     mm_locked_destroy(&o->obj);
 }
+
+static const struct mm_class graph_class = { 0xa8, 0x58, 7 };
 
 int graph_instance_create(struct graph_open *go, struct open_msg *msg)
 {
@@ -441,15 +433,16 @@ int graph_instance_create(struct graph_open *go, struct open_msg *msg)
         msg->mode = (msg->mode & 0x1ff) | 0x5000;
         if ((r = iofunc_open(go->ctp, msg, o, dir, go->info)) == 0) {
             dll = dir->dll;
-            io_log(dll->module, 7, msg_graph_create);
-            if ((o->owner = h = dll->ops->create(dir->cfg, o->obj.mutex, o)) != 0) {
-                io_log(dll->module, 6, msg_graph_created, o->obj.obj.name);
+            io_log(dll->module, 7, "Calling graph create function");
+            if ((o->owner = h = dll->ops->create(dir->cfg, o->obj.mutex, o)) == 0) {
+                io_log(dll->module, 2, "Graph creation function failed");
+                r = 5;
+            } else {
+                io_log(dll->module, 6, "Created graph instance '%s'", o->obj.obj.name);
                 o->obj.obj.destroy = (void (*)(struct mm_object *))graph_instance_destroy;
                 go->obj = o;
                 return 0;
             }
-            io_log(dll->module, 2, msg_graph_create_failed);
-            r = 5;
         }
         mm_object_free(&o->obj.obj);
     }
@@ -463,7 +456,7 @@ void graph_dir_destroy(struct graph_dir *d)
     dll = d->dll;
     d->owner->handles = d->next;
     mm_registry_destroy((struct mm_registry *)d);
-    io_log(dll->module, 6, msg_graph_cleanup, ((struct mm_object *)d)->name);
+    io_log(dll->module, 6, "Cleaning up graph '%s'", ((struct mm_object *)d)->name);
     dll->fini(d->cfg);
 }
 
@@ -478,14 +471,16 @@ int graph_register(struct mm_dll *dll, const struct graph_dll *funcs, void *cfg)
 
     srv = dll->server;
     if ((gdir = srv->graphs) != 0 ||
-        (gdir = srv->graphs = mm_dir_create((struct mm_registry *)&srv->root, str_graphs, &ctrl_dir_class)) != 0) {
+        (gdir = srv->graphs = mm_dir_create((struct mm_registry *)&srv->root, "graphs", &ctrl_dir_class)) != 0) {
+        static const struct mm_class graph_dir_class = { sizeof(struct graph_dir), 0x18, 0, graph_instance_create };
+
         name = funcs->module;
         if ((d = (struct graph_dir *)mm_dir_create((struct mm_registry *)gdir, name, &graph_dir_class)) != 0) {
             a.funcs = funcs;
             a.cfg = cfg;
-            a.options = node_add(srv->options, str_graph_options, str_graph, name);
+            a.options = node_add(srv->options, "graph-options", "graph", name);
             a.x168 = srv->x168;
-            io_log(dll->log->module, 7, msg_graph_init, name);
+            io_log(dll->log->module, 7, "Initializing graph '%s'", name);
             if ((h = funcs->init(&a)) != 0) {
                 d->owner = dll;
                 d->next = dll->handles;
@@ -495,7 +490,7 @@ int graph_register(struct mm_dll *dll, const struct graph_dll *funcs, void *cfg)
                 ((struct mm_object *)d)->destroy = (void (*)(struct mm_object *))graph_dir_destroy;
                 return 0;
             }
-            io_log(dll->log->module, 1, msg_graph_init_failed, name);
+            io_log(dll->log->module, 1, "initialization of graph '%s' failed", name);
             mm_object_free((struct mm_object *)d);
         }
     }
@@ -506,7 +501,7 @@ void mm_server_cleanup(struct mm_server *srv)
 {
     while (srv->objects)
         mm_object_free(srv->objects);
-    io_log(0, 6, msg_cleanup_done);
+    io_log(0, 6, "Cleanup done, exiting");
 }
 
 void module_destroy(struct mm_dll *m)
@@ -527,10 +522,12 @@ void module_unload(struct mm_dll *m)
     module_destroy(m);
     f = m->log->funcs;
     if (f->fini) {
-        io_log(0, 6, msg_module_cleanup, m->log->module);
+        io_log(0, 6, "Cleaning up module '%s'", m->log->module);
         f->fini();
     }
 }
+
+static const struct mm_class module_class = { 0x80, 0x18 };
 
 struct mm_dll *module_register(struct mm_server *srv, struct mm_log *info)
 {
@@ -550,9 +547,9 @@ struct mm_dll *module_register(struct mm_server *srv, struct mm_log *info)
             m->destroy = (void (*)(struct mm_object *))module_destroy;
             a.x168 = srv->x168;
             a.options = module_options(info->module);
-            io_log(0, 7, msg_module_init, info->module);
+            io_log(0, 7, "Initializing module '%s'", info->module);
             if (f->init(m, &a) != 0) {
-                io_log(0, 1, msg_module_init_failed, info->module);
+                io_log(0, 1, "Initialization of module %s failed", info->module);
                 mm_object_free((struct mm_object *)m);
                 return 0;
             }
@@ -561,6 +558,8 @@ struct mm_dll *module_register(struct mm_server *srv, struct mm_log *info)
     }
     return m;
 }
+
+static struct ocb_funcs ocb_funcs = { 2, ocb_calloc, ocb_free };
 
 int mm_server_init(struct mm_server *srv)
 {
@@ -579,7 +578,7 @@ int mm_server_init(struct mm_server *srv)
         srv->io.unblock = io_unblock;
         srv->io.devctl = io_devctl;
         srv->io.fdinfo = io_fdinfo;
-        srv->mount = mm_mount;
+        srv->mount = &ocb_funcs;
         srv->root.name = srv->mountpoint;
         if ((srv->id = resmgr_attach(srv->dpp, srv->rattr, srv->mountpoint, 0, 0x100, &srv->connect, &srv->io, srv)) >=
             0) {
@@ -591,17 +590,17 @@ int mm_server_init(struct mm_server *srv)
             srv->root.cls = &ctrl_dir_class;
             srv->root.x0 = srv;
             srv->root.handle = (int)&srv->root;
-            if ((srv->modules = mm_dir_create((struct mm_registry *)&srv->root, str_modules, &ctrl_dir_class)) == 0)
+            if ((srv->modules = mm_dir_create((struct mm_registry *)&srv->root, "modules", &ctrl_dir_class)) == 0)
                 return -1;
             for (; m->funcs; m++, i++)
                 ;
             while (--i >= 0)
                 if (module_register(srv, --m) == 0)
                     return -1;
-            io_log(0, 6, msg_modules_done);
+            io_log(0, 6, "All modules initialized");
             return 0;
         }
     }
-    io_log(0, 1, msg_resmgr_failed, *__get_errno_ptr());
+    io_log(0, 1, "resmgr initialization failed (%d)", *__get_errno_ptr());
     return -1;
 }

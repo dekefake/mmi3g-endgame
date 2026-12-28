@@ -936,9 +936,9 @@ static void *trackcopier_get_track_info(struct copier *g, int index, iom_trackin
     return info;
 }
 
-static int trackcopier_get_capabilities(struct copier *g, unsigned *caps)
+static int trackcopier_get_buffering_status(struct copier *g, unsigned *status)
 {
-    *caps = g->caps;
+    *status = g->caps;
     return 0;
 }
 
@@ -971,7 +971,7 @@ static const struct graph_funcs graph = {
     trackcopier_get_track_info,
     0,
     0,
-    trackcopier_get_capabilities,
+    trackcopier_get_buffering_status,
 };
 
 static const struct file_funcs file = {

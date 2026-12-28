@@ -7,10 +7,7 @@ struct mm_channel {
     void *link;
 };
 
-struct mm_clock_ops {
-    void *x0;
-    void (*release)(void *clk);
-};
+#include "mm_clock.h"
 
 struct mm_graph {
     int type;
@@ -29,8 +26,6 @@ struct mm_graph {
     char **strs;
     int pad4;
 };
-
-extern const struct mm_clock_ops default_clock __asm__("d_082c4794");
 
 int *__get_errno_ptr(void);
 void *calloc(unsigned n, unsigned size);
@@ -96,7 +91,7 @@ int MmDestroyGraph(struct mm_graph *g)
         free(g->filters);
     }
     if (g->own_clock == 0)
-        default_clock.release(g->clock);
+        default_clock.destroy(g->clock);
     if (g->name)
         free(g->name);
     ev_graph_free(g);

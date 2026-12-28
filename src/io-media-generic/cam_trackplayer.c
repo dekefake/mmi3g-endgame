@@ -694,9 +694,9 @@ static int cam_get_transition(struct cam_graph *g, iom_transition_t *transition)
     return 0;
 }
 
-static int cam_get_capabilities(struct cam_graph *g, unsigned *caps)
+static int cam_get_buffering_status(struct cam_graph *g, unsigned *status)
 {
-    *caps = 2;
+    *status = 2;
     return 0;
 }
 
@@ -802,7 +802,7 @@ static int cam_detach_input(struct cam_graph *g)
     return err;
 }
 
-static int cam_set_resource(struct cam_graph *g)
+static int cam_get_capabilities(struct cam_graph *g)
 {
     return 1;
 }
@@ -955,7 +955,7 @@ static const struct graph_funcs graph = {
     0,
     cam_attach_input,
     cam_detach_input,
-    cam_set_resource,
+    cam_get_capabilities,
     cam_play,
     cam_stop,
     cam_get_time,
@@ -970,7 +970,7 @@ static const struct graph_funcs graph = {
     0,
     0,
     0,
-    cam_get_capabilities,
+    cam_get_buffering_status,
 };
 
 static const struct graph_class cam_graph_class = {
