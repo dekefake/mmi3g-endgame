@@ -12077,3 +12077,7 @@ split src/MMI3GApplication/netfront/dersyntax.c
 split src/MMI3GApplication/netfront/transfer.c
 split src/MMI3GApplication/netfront/viewscroll.c
 split src/MMI3GApplication/netfront/windowlist.c
+split src/MMI3GApplication/netfront/browserwindow.c
+split src/MMI3GApplication/netfront/certificatepart.c
+split src/MMI3GApplication/netfront/diskcache.c
+split src/MMI3GApplication/netfront/formfield.c
