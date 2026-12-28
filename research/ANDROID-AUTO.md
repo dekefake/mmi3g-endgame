@@ -1512,9 +1512,9 @@ Paths are relative to the 3G High K0257 images under `firmware/3gh-k0257/`.
   access unit per sample with its time and plays in real time.
 - `nvaudio_on_ptm` (`0x80549a0`) ends a track when `duration - position` drops below 250 ms; with duration 0 the
   difference goes negative at the first clock notification (about 0.4 s) and the track stops (input EOF event).
-- Video in `trackplayer` (on `main`, card 1115): `nv_track_prepare` calls `nv_video_prepare`
-  (`src/io-media-nvidia/nv_file_video.cc`) for `.264` (type 38) and `.mp4` (type 27; an `.mp4` with audio or without
-  video falls back to the audio player). `CFileVideo` is the missing `INvmFileVideo`, set as `graph->video`: the stock
+- Video in `trackplayer` (on `main`, card 1115): `nv_track_prepare` calls `nv_raw_video_prepare`
+  (`src/io-media-nvidia/nv_file_video.cc`) for `.264` (type 38); other video files have their own player
+  (`VIDEO-FILES.md`). `CFileVideo` is the missing `INvmFileVideo`, set as `graph->video`: the stock
   demux slot (`0x8105880`…, callback slots put video 2, audio 3, started 4, closed 5, error 6), an `NvAvSync` clock
   (`0x8179f40`) and the video decoder holder (`0x80de7a0`…; `configure` `0x80dea00` creates the decoder by fourcc,
   `CMedia::push` through `0x80de980`, end of stream `0x80de940`). The decoder's callback is need-data 2 (kicks the
@@ -1641,7 +1641,8 @@ behind the clock, it is not a delay). aad asks for an IDR at most every `-I` ms
   maps displayable 25 to video source DVD (4) → sink display (1) and drives `/dev/videoctrl`, part 3 calls
   `lmgrShowDisplayables`; layermanager binds the VCAP to a layer (`gf_vcap_attach`/`bind_to_layer`/`enable`) for video
   displayables. There is no `requestSetVideoFormat`; `CVideoManager` has `requestSetVideoViewport`/`Standard`.
-- Stock 3G High plays only DVD video: video extensions are commented out in `etc/mme.conf`; 3G+ K0942 enables mp4/avi/mpg/mov/wmv.
+- Stock 3G High plays only DVD video: video extensions are commented out in `etc/mme.conf`; 3G+ K0942 enables
+  mp4/avi/mpg/mov/wmv, and so does `main` (`VIDEO-FILES.md`).
 
 ### DSP firmware
 
