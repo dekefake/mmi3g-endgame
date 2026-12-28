@@ -12064,3 +12064,9 @@ split src/MMI3GApplication/thunks/xac.cc
 split src/MMI3GApplication/escrypt/sha_1.c
 split src/MMI3GApplication/escrypt/rsa.c
 split src/MMI3GApplication/escrypt/aes.c
+split src/MMI3GApplication/netservices/buffer.c
+split src/MMI3GApplication/netservices/list.c
+split src/MMI3GApplication/netservices/mhp_receive.c
+split src/MMI3GApplication/netservices/mhp_timer.c
+split src/MMI3GApplication/netservices/mhp_transmit.c
+split src/MMI3GApplication/netservices/mhp_transmit_frames.c

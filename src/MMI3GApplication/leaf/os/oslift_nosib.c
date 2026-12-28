@@ -46038,55 +46038,6 @@ L2:
     return a0;
 }
 
-int f_093b8748(int a0, int a1) __asm__("FUN_093b8748");
-int f_093b8748(int a0, int a1)
-{
-    int t1, t2, t3, t4, t8;
-    t1 = (unsigned short)a1;
-    t2 = (int)d_09daa0a0;
-    t3 = 1;
-    t4 = a0;
-L1:
-    F(t2, 0, int) = t3;
-    if ((t1 == 0))
-        goto L3;
-    F(t4, 0, short) = t1;
-L3:
-    t8 = (unsigned short)F(t4, 0, short);
-    if ((F(t2, 0, int) == 0)) {
-        t1 = t8;
-        goto L1;
-    }
-    return t8;
-}
-
-void f_093b8850(int a0) __asm__("FUN_093b8850");
-void f_093b8850(int a0)
-{
-    F((int)d_09daa8bc, 0, short) = (a0 | F((int)d_09daa8bc, 0, short));
-}
-
-void f_093bc910(int a0) __asm__("FUN_093bc910");
-void f_093bc910(int a0)
-{
-    F(a0, 36, int) = (F(a0, 36, int) + (unsigned short)F(a0, 46, short));
-    F(a0, 46, short) = 0;
-}
-
-int f_093bc930(int a0) __asm__("FUN_093bc930");
-int f_093bc930(int a0)
-{
-    int t4, t7;
-    if ((F(a0, 40, int) == (F(a0, 36, int) + (unsigned short)F(a0, 46, short)))) {
-        t7 = 0;
-        goto L2;
-    }
-    t4 = (unsigned short)F(a0, 48, short);
-    t7 = t4;
-L2:
-    return t7;
-}
-
 int f_093c2cdc(int a0) __asm__("FUN_093c2cdc");
 int f_093c2cdc(int a0)
 {

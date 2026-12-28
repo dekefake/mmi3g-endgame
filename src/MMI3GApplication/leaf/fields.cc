@@ -6324,9 +6324,6 @@ int FUN_093b5594() { return 161638276; }
 void FUN_093b6408(int a) { *(int *)a = 161635304; }
 int FUN_093b6658(int a) { int t1 = *(int *)(a + 4); return (t1 + 17); }
 int FUN_093b666c() { return 161638500; }
-void FUN_093bc2bc(int a, int b) { int t1 = *(int *)(a + 4); *(int *)b = a; *(int *)(b + 4) = t1; *(int *)t1 = b; *(int *)(a + 4) = b; *(int *)(b + 8) = a; short t2 = *(short *)(a + 10); *(short *)(a + 10) = (t2 + 1); }
-void FUN_093bc62c(int a, int b) { *(int *)(b + 4) = a; int t1 = *(int *)a; *(int *)b = t1; *(int *)(t1 + 4) = b; *(int *)a = b; *(int *)(b + 8) = a; short t2 = *(short *)(a + 10); *(short *)(a + 10) = (t2 + 1); }
-void FUN_093bc958(int a, int b, int c) { *(int *)(c + 8) = a; short t1 = *(short *)(a + 10); *(short *)(a + 10) = (t1 + 1); int t2 = *(int *)b; *(int *)(c + 4) = b; *(int *)c = t2; *(int *)(t2 + 4) = c; *(int *)b = c; }
 void FUN_093bc97c() { int t1 = *(int *)165325084; *(int *)(t1 + 4) = 1; }
 void FUN_093bcd44(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_093c33c4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 1; }
