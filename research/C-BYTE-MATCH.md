@@ -15999,3 +15999,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   and a copy constructor (`Entry e(data[i])`) make it memory from the start (ndr `sortList`).
 - An inline function's static gets a `.gnu.linkonce.b` section of its own, without the padding of the file's `.bss`. When all callers
   are in other files, a dropped function that returns its address makes GCC write it out (ndr `CResMgr::instance`).
+- **A call's `add #-8,r15` left at the branch, the rest of the call elsewhere** (`bf L; add #-8,r15; bra X; mov rN,r4`), where ours branches
+  straight to the call with `bt.s X`: look at the other arm. A loop counter set ahead of the `if` (`i = 0; if (t != 1) { while (cmds[i] ...) i++; ... }
+  else f(...);`) belongs in the arm, `for (i = 0; ...)`; the compiled `mov #0` sits above the test either way, so the
+  firmware does not show it (PSSBSSProcess `SieHfp_UrcCpin.c`, `SieHfp_InitSeqDone.c`, `Hfp15_InitSeqDone.c`).

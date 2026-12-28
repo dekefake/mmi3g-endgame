@@ -154,8 +154,7 @@ greedily combined, with and without `-fno-if-conversion`) and a two-flag sweep o
 Round b12 checked every callee prototype in the drafts from the SAP driver entry on against its matched definition.
 The mismatches are all deliberate or neutral: sSMS_CreateDevice tests the result of the `void` sSMS_DevPropSet (an
 `int` that returns its callee's r0), avrcpdev_write passes a third `press` argument the 2-parameter
-avrcp_connSendKey ignores (the 2-argument call is 1392), `void *` returns for bt_memcpy/bt_memset worsen scd_d, and the
-SieHfp_InitSeqDone callees as `void` go from 98 to 104-112.
+avrcp_connSendKey ignores (the 2-argument call is 1392), `void *` returns for bt_memcpy/bt_memset worsen scd_d.
 
 Round a10 rescored every draft from the start of this list to bt_l2chEvent with `-fno-if-conversion` (aligned lines)
 and re-ran the flag/expect/asm sweeps under it (drafts and `.best.flags` in out/wip/unpark-pss-a10). Gains, flag
@@ -272,7 +271,7 @@ SMS_GcfMsgMgr_Call_GetPropertiesCB (a `long *` storage list in both) and wrote t
 sVCardDyn_PDIParser_PropertyCallback draft. `longsw.py` (each `int`/`unsigned` declaration of a draft as `long`, one
 at a time, over the drafts in `lslist.txt`) moved none of Psc_UrcPpbl, Psc_FrameReadAck, sSMS_CreateDevice,
 DataAccess_GetPhonebookInfo, smltObex_Event, SermuxLink_RecvCtrl, obex_srvAddHeader, SMS_GcfMsgMgr_Call_DeleteEntryCB,
-RingBuf_Write, sppcrd_write, DA_vcExport_Encode_strcat, sDA_BssOppWrite_callDataComposeFunc, SieHfp_UrcCpin and
+RingBuf_Write, sppcrd_write, DA_vcExport_Encode_strcat, sDA_BssOppWrite_callDataComposeFunc and
 Mds_PbDecodeUcs2 (fields in shared headers were not swept). No other entry was retried.
 Round b29 (scripts in out/wip/unpark-pss-b29: `sibs.py` runs `tools/callsibs.py` and names each sibling's C file,
 `var.py`/`flags.py` build variants, `wrn.sh` compiles a draft with `-Wall -W`) ran callsibs over every entry from
@@ -324,8 +323,7 @@ StarRec_utf8vsnprintf to 19 and sppch_chEvent to 55 (entries below).
 
 Round hp16 (out/wip/unpark-hp16: `twins.py` compares opcode sequences, literals masked, with `MASKREG=1` registers
 and immediates too) ran every hard-parked entry against every function in the binary. MD5Transform was sml_auth.c's
-matched copy (now in C); the other hits are known siblings (GsmSia_InitSeqDone for Hfp15_InitSeqDone at 0.62, no
-push-then-`bra` stub in it; DataBase_AddNewPhonebookEntries at 0.62) or below 0.55.
+matched copy (now in C); the other hits are known siblings (DataBase_AddNewPhonebookEntries at 0.62) or below 0.55.
 
 Round a29 (out/wip/unpark-pss-a29: lt.py, greedy.py over list.txt) swept `long`/`int` and an enum on every integer
 declaration of every draft from the start of this list to bt_scoConnRequest (fields read or stored, locals,
@@ -449,65 +447,5 @@ rounds, counted from the entries and from the job lists, score files and drafts 
 (`rcount.py`, `tag.py`), reach 3. DeviceData_Init stays untagged: its draft never compiled, so the sweeps that list
 it scored nothing; it was not started this round.
 
-- **Hard-parked.** Rounds b20, b23, b24, hp4. SieHfp_UrcCpin (08189f54, C in out/wip/unpark-pss-b20/SieHfp_UrcCpin.c): the `add #-8,r15` of the SMS-type-1 call sits at the branch site in the
-  original (`bf L; add #-8,r15; bra X`), ours schedules it into the call block. `==`/`!=` swaps, a goto to a shared
-  call and a `cmds` variable don't move it.
-  Rebuilt (unpark-pss-b20): 3 aligned lines, the SieHfp_InitSeqDone Cnmi block inside `pin == 2 && pin != st`,
-  else `TestBit(flags, 19)` clears it and cancels the CLCC query; then SetParam7(pin) and SetParam27(1).
-  Retry (unpark-pss-b23): the firmware has the push-then-`bra` stub in only one other place,
-  BssGap_CallServiceListGetCB (matched): `mov.l str,r4; add #-4,r15; bra X; mov.l r12,@r15`, where three identical
-  BssGap_RespServiceListGet calls differing only in `r4` are crossjumped and the `add #-4` of each copy stays at its
-  site. So the stub here probably marks the sms1 call's remainder as a crossjump target shared with a second,
-  identical call; no such second call was found. No varargs, alloca, 64-bit or struct-return local is involved.
-  Retry (unpark-pss-b24): only the stub enters X in all three originals, so no second call site survives. A second
-  sms1 call on the not-found path (4 aligned lines, merged fully into one block), one in a `default:` of the
-  Cnmi switch (19), `if (sms == 1)` first (11) and `t = sms; if (t != 1) {loop} Fn(t == 1 ? SmsCmds1 : CnmiCmds)`
-  (24: one push before the test, not threaded) do not split it. A partner whose code from `mov r9,r4` on is
-  identical but has no `add #-8` before it would give the stub: a 6-argument call right after another one has none
-  (the deferred pop cancels the push; seen with the sms1 call written after the Cnmi call), but that leaves two
-  `jsr`s.
-  Round hp4: before dbr the stub is `add #-8,r15; bra X` with X starting at `mov r9,r4` (dbr filled the `bra` from
-  its target), so the kept copy of the sms1 call is the one at X and the branch site lost everything after its
-  push. flow2 crossjumps, then combine_stack_adjustments, then ce3 crossjumps again (toplev.c), so a partner whose
-  push was cancelled against a preceding pop between the two would be merged in ce3 with the push left at the
-  branch site; the partner's own entry must then disappear, and no source shape found does that.
-  Ruled out since (all three): the push as `register ... __asm__ ("r15")` with `goto` or `&&label` forms folds back into one block (19 to 29 lines).
-- **Hard-parked.** Rounds b3, b4, b5, b7, b17, b19, b21, b23, b24, hp4. SieHfp_InitSeqDone (081883c8, C in out/wip): the `type == 1` call's `add #-8,r15` placement, same as
-  SieHfp_UrcCpin. Needed so far: `while (cmds[i] && strncmp(cmds[i], s_cnmi, 7) != 0) i++;`, an int-declared
-  GPhoneInd_QueryCIND and an unsigned `type`. Best draft (out/wip/unpark-pss-b3, 98 halfwords, mostly a 2-byte
-  shift): `struct SieHfp *p = h;`, `if (type != 1) { loop; Cnmi call } else Sms1 call`, a case 2/0/3 switch. The
-  original's `bf loop; add #-8,r15; bra X; mov r11,r4` against our `bt.s X; mov r11,r4` looks like a far-branch
-  stub; inline helpers, goto/ternary forms and the flag sweep don't give it. The stub occurs only in these three
-  functions, in the same inlined block (type test, Cnmi loop, the two FUN_081a588c calls), so it is one shared
-  helper or macro. It is no far branch: the sms1 call is split after its push and the `r4 = p` copy (stub `add
-  #-8; bra D; mov r11,r4`), D (the rest of its arguments) sits after the Cnmi call and falls into the call both
-  share, so the two halves were separate blocks before sched2 (unpark-pss-b21: X is not the C/S crossjump, `r5 =
-  SmsCmds1` is in it; in the pre-sched2 RTL the push and the `r4` copy are not adjacent, so the split is likely
-  made by sh_reorg/dbr). `-freorder-blocks`, `-fsched2-use-traces`/`superblocks`, `-ftracer`, `-fno-crossjumping`,
-  a duplicated Sms call (fully merged) and ternary/cmds/local forms stay at 3. A `t == 1 ? SmsCmds1 : CnmiCmds` argument to one
-  call does evaluate the test after the push (`add #-8; cmp/eq #1`), but nothing threads it (draft
-  `SieHfp_InitSeqDone_tern.c` in out/wip/unpark-pss-b4); `cmds` locals, an early `return` and `== 1` order
-  don't either, and `-ftracer`/`-fsched2-use-superblocks` only move other blocks.
-  Retry (unpark-pss-b5): the ternary with the Cnmi loop as an inline returning `CnmiCmds` (153), `do { if (t == 1) {
-  sms; break; } ... } while (0)`, `for (;;)` with breaks, gotos in both directions and `switch (t)`/`switch (t == 1)`
-  (98-162, out/wip/unpark-pss-b5) don't split the sms1 call.
-  Retry (unpark-pss-b7): the stub is dbr output: before dbr the sms1 arm is `add #-8,r15; bra X` with X (`mov r11,r4`,
-  the rest of its arguments) laid out after the Cnmi call's arguments, falling into the shared `jsr` tail, and dbr
-  steals `mov r11,r4` into the `bra` slot and retargets it. So the sms1 block was split at the push before dbr, which
-  ours never does; `-freorder-blocks`, `-fno-crossjumping` and both together are 117-183.
-  Retry (unpark-pss-b17): the file-flag sweep with `-fno-thread-jumps` (alone and with the cse flags) changes nothing.
-  Retry (unpark-pss-b19): GPhoneInd_QueryCIND, GPhoneClcc_Query (081a23e0) and GPhoneCpin_Query (081a3048) are
-  `void` in their C units but this caller needs them `int`: any of the 7 `void` combinations is worse (8-21 aligned
-  lines against 3), as is `void` for FUN_081a588c, 081a3538, 081a3800 or GPhoneAtReq_Set (5-8).
-  Retry (unpark-pss-b23, b24): see SieHfp_UrcCpin's notes (a crossjump stub like BssGap_CallServiceListGetCB's).
-  Round hp4: see SieHfp_UrcCpin's.
-- **Hard-parked.** Rounds b8, b20, b23, b24, hp4. Hfp15_InitSeqDone (0818b5c4, C in out/wip/unpark-pss-b20/Hfp15_InitSeqDone.c): the `type == 1` call's `add #-8,r15` placement, same as
-  SieHfp_InitSeqDone and SieHfp_UrcCpin.
-  Retry (unpark-pss-b8): the matched SieHfp_/Hfp15_ neighbours all build with plain `-Os -fno-gcse`, and ours
-  never splits the sms1 block, so there is no `bra` target for an empty asm to act on.
-  Rebuilt (unpark-pss-b20): the SieHfp_InitSeqDone draft with Hfp15 offsets is 3 aligned lines (the sms1 stub
-  only); the `sms == 1` call first is 15.
-  Retry (unpark-pss-b23, b24): see SieHfp_UrcCpin's notes (a crossjump stub like BssGap_CallServiceListGetCB's).
-  Round hp4: see SieHfp_UrcCpin's.
 
 - 08048b0c is a PLT-style jump stub, not C.
