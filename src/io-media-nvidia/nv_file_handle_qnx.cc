@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 stat64=0x080450cc close=0x08045e10 _ZN19CNvFileHandleCommonC2EPKc=0x08172b40 _ZN19CNvFileHandleCommonD2Ev=0x08172ea0 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char nv_rc_expr[] __asm__("s_082b6984");
-extern const char nv_rc_fmt[] __asm__("s_082b69a8");
-extern const char nv_rc_file[] __asm__("s_082b69c8");
+extern const char nv_rc_expr[] __asm__("nv_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_rc_fmt");
+extern const char nv_rc_file[] __asm__("nv_rc_file");
 #include "nv_file_handle.h"
 
 struct nv_stat {
@@ -25,9 +25,7 @@ struct nv_stat {
 extern "C" int stat(const char *path, nv_stat *st) __asm__("stat64");
 extern "C" int close(int fd);
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894\n"
-        ".set _ZTVN7INvFile7IHandleE, 0x082b6b30\n"
-        ".set _ZTV16CNvFileHandleQnx, 0x082b6668\n"
+__asm__(        ".set _ZTV16CNvFileHandleQnx, 0x082b6668\n"
         ".set _ZTT16CNvFileHandleQnx, 0x082b67c4\n"
         ".set _ZN10CNvFileBufC1Ej, FUN_08171600\n"
         ".set _ZN10CNvFileBufD1Ev, FUN_08171680\n"

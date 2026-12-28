@@ -1,9 +1,11 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZdlPv=0x08045420 */
+__asm__(".set vt_CDiscICallback, _ZTVN5CDisc9ICallbackE + 8");
+__asm__(".set vt_INvHdecCallbacks, _ZTV19INvH264decCallbacks + 8");
 extern "C" void _ZdlPv(void *p);
 
-extern char icallback_vt[] __asm__("d_082ae54c");
-extern char h264cb_vt[] __asm__("d_082ae4e8");
+extern char icallback_vt[] __asm__("vt_CDiscICallback");
+extern char h264cb_vt[] __asm__("vt_INvHdecCallbacks");
 
 int dr_e6de0(char *p) __asm__("FUN_080e6de0");
 int dr_e6f00(char *p) __asm__("FUN_080e6f00");

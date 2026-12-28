@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=2.95 -qnx -O2 -fno-function-cse */
 /* asmtree-syms: __divdi3_i4=0x08045630 */
-extern int mpega_bitrates[16][5] __asm__("d_082a4414");
-extern int mpega_samplerates[] __asm__("d_082a4554");
+extern int mpega_bitrates[16][5] __asm__("mpega_bitrates");
+extern int mpega_samplerates[] __asm__("mpega_samplerates");
 
 int FUN_0808f780(unsigned char *h)
 {

@@ -15,8 +15,8 @@ struct input_tag {
 void *memcpy(void *d, const void *s, unsigned n);
 void throw_length_error(const char *s) __asm__("_ZSt20__throw_length_errorPKc");
 void throw_out_of_range(const char *s) __asm__("_ZSt20__throw_out_of_rangePKc");
-extern const char s_replace[] __asm__("s_082a6da0");
-extern const char s_m_replace[] __asm__("s_082a6dd0");
+extern const char s_replace[] __asm__("ustr_replace_replace");
+extern const char s_m_replace[] __asm__("ustr_ctor_sub_basic_string_m_replace");
 void ustr_mutate(struct ustr *s, unsigned pos, unsigned len1, unsigned len2) __asm__("FUN_080afe40");
 struct ustr_rep *ustr_rep_create(unsigned cap, const void *a) __asm__("FUN_080b0120");
 void ustr_reserve(struct ustr *s, unsigned n) __asm__("FUN_080bab80");

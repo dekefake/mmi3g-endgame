@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN14nedl_iq_threadD1Ev=FUN_080a3240,_ZN14nedl_iq_threadD0Ev=FUN_080a3300 -lsda=FUN_080a3240=d_0837aa0a,FUN_080a3300=d_0837aa10 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN14nedl_iq_threadD1Ev=FUN_080a3240,_ZN14nedl_iq_threadD0Ev=FUN_080a3300 -lsda=FUN_080a3240=0837aa0a,FUN_080a3300=0837aa10 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 _ZN9hc_ThreadD2Ev=0x08167780 */
 inline void *operator new(unsigned, void *p) throw() { return p; }
 
@@ -8,7 +8,7 @@ struct hc_Thread {
     int pad[15];
 };
 __asm__(".set _ZN9hc_ThreadD2Ev, FUN_08167780");
-__asm__(".set _ZTV14nedl_iq_thread, 0x082a5b90");
+__asm__(".set _ZTV14nedl_iq_thread, _ZTV15CNvWorkerThreadI16NvVipCaptureTaskLj32EE");
 __asm__(".set _ZN8hc_QueueIPvED1Ev, FUN_080a2220");
 
 struct hc_QListener;

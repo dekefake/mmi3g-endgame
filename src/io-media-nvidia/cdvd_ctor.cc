@@ -26,10 +26,6 @@ struct CDvd : CUopEncoder, INvDvdNavObject {
     CDvdImpl m_impl;
 };
 
-__asm__(".set _ZTVN6NvmDvd4IUopE, 0x082b2d88");
-__asm__(".set _ZTV15INvDvdNavObject, 0x082b2d74");
-__asm__(".set _ZTV11CUopEncoder, 0x082bb38c");
-__asm__(".set _ZTV4CDvd, 0x082b2c10");
 __asm__(".set _ZN8CDvdImplC1EPS_Pvi, FUN_081f8940");
 __asm__(".set _ZN8CDvdImplD1Ev, FUN_081f9a40");
 __asm__(".set _ZN8CDvdImpl4CallEPN6NvmDvd6UopMsgE, FUN_081fb580");

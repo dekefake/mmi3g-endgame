@@ -1,7 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 
-extern const int hd_blk_x[16] __asm__("d_0837a544");
-extern const int hd_blk_y[16] __asm__("d_0837a584");
+extern const int hd_blk_x[16] __asm__("hd_x_of_blk");
+extern const int hd_blk_y[16] __asm__("hd_y_of_blk");
+__asm__(".set hd_x_of_blk, hd_blk_x\n\t.set hd_y_of_blk, hd_blk_y");
 
 struct hd_mb {
     unsigned short f0;

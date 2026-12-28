@@ -76,27 +76,15 @@ struct nv_track {
     unsigned ev_flags;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_track_mutex[] __asm__("s_08298474");
-extern const char msg_read[] __asm__("s_08298aa4");
-extern const char msg_gr_mutex[] __asm__("s_08298f58");
-extern const char msg_copier[] __asm__("s_0829956c");
-extern const char msg_source[] __asm__("s_08299580");
-extern const char msg_metadata[] __asm__("s_082995a0");
-extern const char msg_collected[] __asm__("s_082995c0");
-extern const char msg_metadata_end[] __asm__("s_08299600");
-extern const char msg_title[] __asm__("s_08299618");
-extern const char fmt_title[] __asm__("s_0829965c");
-extern const char msg_target[] __asm__("s_08299660");
-extern const char msg_progress[] __asm__("s_08299680");
-extern const char msg_write_failed[] __asm__("s_082996b8");
-extern const char msg_exists[] __asm__("s_082996f8");
-extern const char msg_open_failed[] __asm__("s_08299750");
-extern const char str_null[] __asm__("s_08299788");
-extern const char msg_mkdir_failed[] __asm__("s_082997a4");
-extern const char msg_failed[] __asm__("s_082997e0");
-extern const char msg_complete[] __asm__("s_082997fc");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern const char msg_track_mutex[] __asm__("nvaudio_emit_status_gr_event_mutex");
+extern const char msg_read[] __asm__("nvaudio_encoder_writing");
+extern const char msg_gr_mutex[] __asm__("nvaudio_on_ptm_gr_gr_mutex");
+extern const char nvaudio_track_copy_copier[] = "in copy thread...";
+extern const char nvaudio_track_copy_source[] = "%.8s  (( %d )) source open: %s\n";
+extern const char nvaudio_track_copy_metadata[] = "copy source metadata extract";
+extern const char nvaudio_track_copy_collected[] = "%.8s  (( %d )) metadata collected for track id %lld path == %s\n";
 
 extern "C" {
 long time(long *t);
@@ -147,7 +135,7 @@ void *nv_copier(void *arg)
     char *p;
     char *name;
 
-    TRACE(0, fmt_s, msg_copier);
+    TRACE(0, fmt_s, nvaudio_track_copy_copier);
     memset(&ev, 0, 16);
     if (d->copy_prio <= 0)
         prio = d->prio;
@@ -157,14 +145,14 @@ void *nv_copier(void *arg)
     param_hi.sched_priority = d->prio;
     pthread_setschedparam(pthread_self(), 2, &param_hi);
     if (t->target != 0 && (t->fd = open(t->path, 0)) >= 0) {
-        TRACE(0, msg_source, t->path);
+        TRACE(0, nvaudio_track_copy_source, t->path);
         if (fstat(t->fd, &st) == 0 && (t->size = st.st_size) != 0) {
             if (t->ev_flags & 2) {
-                TRACE(0, fmt_s, msg_metadata);
+                TRACE(0, fmt_s, nvaudio_track_copy_metadata);
                 if (nv_track_load_info(t, t->path, &t->title, &t->title_charset, t->cc) == 0) {
-                    TRACE(0, msg_collected, t->id, t->path);
+                    TRACE(0, nvaudio_track_copy_collected, t->id, t->path);
                 }
-                TRACE(0, fmt_s, msg_metadata_end);
+                TRACE(0, fmt_s, "back from load_trkinfo");
                 if (t->has_title) {
                     t->flags &= ~0x100;
                     ev.code = 0x40003;
@@ -176,8 +164,8 @@ void *nv_copier(void *arg)
                     name = strdup(p);
                     if ((p = nv_strrchr(name, '.')) != 0)
                         *p = 0;
-                    TRACE(0, msg_title, name);
-                    snprintf(t->title_buf, 64, fmt_title, name);
+                    TRACE(0, "%.8s  (( %d )) No Title in Metadata, using basename %s instead \n", name);
+                    snprintf(t->title_buf, 64, "%s", name);
                     free(name);
                     t->title_charset = FOURCC("UTF8");
                     t->title = t->title_buf;
@@ -190,7 +178,7 @@ void *nv_copier(void *arg)
                     st.st_size = 0;
                     if ((stat(t->target, &st) != 0 || st.st_size != (int)t->size)
                         && (t->target_fd = open(t->target, 0x301, 0666)) >= 0) {
-                        TRACE(0, msg_target, t->target);
+                        TRACE(0, "%.8s  (( %d )) target open: %s\n", t->target);
                         pthread_setschedparam(pthread_self(), 2, &param);
                         while ((t->flags & 0x100) && (nread = read(t->fd, buf, 0x10000)) > 0) {
                             off = 0;
@@ -203,10 +191,10 @@ void *nv_copier(void *arg)
                                     if (!(t->flags & 0x200) && total - t->copied >= t->step) {
                                         t->copied = total;
                                         nv_emit(t->owner, 2, &t->start, 32);
-                                        TRACE(1, msg_progress, total, t->size, total * 100 / t->size, '%');
+                                        TRACE(1, "%.8s  (( %d )) Copy Progress %llu / %llu == %llu%c \n", total, t->size, total * 100 / t->size, '%');
                                     }
                                 } else if (n == 0 || (n == -1 && errno != 11)) {
-                                    TRACE(0, msg_write_failed, errno);
+                                    TRACE(0, "%.8s  (( %d )) Copy aborting due to write error, errno = %d\n", errno);
                                     ev.code = 0x50002;
                                     ev.count = 1;
                                     ev.err = errno;
@@ -221,16 +209,16 @@ void *nv_copier(void *arg)
                         pthread_setschedparam(pthread_self(), 2, &param_hi);
                         close(t->target_fd);
                     } else if (st.st_size != 0) {
-                        TRACE(0, msg_exists, t->target);
+                        TRACE(0, "%.8s  (( %d )) target %s already exists, import successful without having to copy :-)\n", t->target);
                     } else {
-                        TRACE(0, msg_open_failed, t->target ? t->target : str_null, errno);
+                        TRACE(0, "%.8s  (( %d )) Open of target %s failed with errno %d\n", t->target ? t->target : "No target file specified", errno);
                         t->flags &= ~0x100;
                         ev.code = 0x40001;
                         ev.count = 1;
                         ev.err = errno;
                     }
                 } else {
-                    TRACE(0, msg_mkdir_failed, t->target);
+                    TRACE(0, "%.8s  (( %d )) path for |%s| can't be accessed or created\n", t->target);
                     t->flags &= ~0x100;
                     ev.code = 0x40001;
                     ev.count = 1;
@@ -248,7 +236,7 @@ void *nv_copier(void *arg)
     }
     nv_lock(t->gr_mutex, msg_gr_mutex, src_file, 1617);
     if (!(t->flags & 0x100) || nread < 0) {
-        TRACE(0, fmt_s, msg_failed);
+        TRACE(0, fmt_s, "copy terminated with error");
         if (t->target_fd != -1)
             unlink(t->target);
         if (!(t->flags & 0x200)) {
@@ -259,7 +247,7 @@ void *nv_copier(void *arg)
             nv_unlock(t->mutex, msg_track_mutex);
         }
     } else {
-        TRACE(0, fmt_s, msg_complete);
+        TRACE(0, fmt_s, "copy completed...");
     }
     t->flags &= ~0x100;
     t->copy_done = 1;

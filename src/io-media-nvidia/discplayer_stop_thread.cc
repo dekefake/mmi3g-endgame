@@ -37,14 +37,12 @@ struct iom_graph {
     int stop_thread;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_stop_mutex[] __asm__("s_0829cae4");
-extern const char msg_gating[] __asm__("s_0829caa0");
-extern const char msg_post_gate[] __asm__("s_0829cab4");
-extern const char msg_locking[] __asm__("s_0829cacc");
-extern const char msg_acquired[] __asm__("s_0829caf4");
-extern const char msg_post_play[] __asm__("s_0829cb14");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char discplayer_stop_thread_gating[] = "dsp resume gating";
+extern const char discplayer_stop_thread_post_gate[] = "dsp resume post-gate";
+extern const char discplayer_stop_thread_locking[] = "dsp resume locking stop";
+extern const char discplayer_stop_thread_stop_mutex[] = "&gr->stop_mutex";
 
 extern "C" {
 namespace std {
@@ -69,18 +67,18 @@ void *dp_stop_thread(void *arg)
     nv_sync sync;
     struct iom_graph *gr = (struct iom_graph *)arg;
 
-    TRACE(fmt_line, msg_gating);
+    TRACE(fmt_line, discplayer_stop_thread_gating);
     nv_dsp_wait_idle();
-    TRACE(fmt_line, msg_post_gate);
+    TRACE(fmt_line, discplayer_stop_thread_post_gate);
     sleep(2);
-    TRACE(fmt_line, msg_locking);
-    dp_mutex_lock(gr->stop_mutex, msg_stop_mutex, src_file, 751);
-    TRACE(fmt_line, msg_acquired);
-    dp_mutex_lock(gr->stop_mutex, msg_stop_mutex, src_file, 753);
+    TRACE(fmt_line, discplayer_stop_thread_locking);
+    dp_mutex_lock(gr->stop_mutex, discplayer_stop_thread_stop_mutex, src_file, 751);
+    TRACE(fmt_line, "dsp resume acquired stop mutex");
+    dp_mutex_lock(gr->stop_mutex, discplayer_stop_thread_stop_mutex, src_file, 753);
     dp_play(gr, 0);
-    dp_mutex_unlock(gr->stop_mutex, msg_stop_mutex);
-    TRACE(fmt_line, msg_post_play);
-    dp_mutex_unlock(gr->stop_mutex, msg_stop_mutex);
+    dp_mutex_unlock(gr->stop_mutex, discplayer_stop_thread_stop_mutex);
+    TRACE(fmt_line, "dsp resume post play");
+    dp_mutex_unlock(gr->stop_mutex, discplayer_stop_thread_stop_mutex);
     gr->stop_thread = -1;
     pthread_detach(pthread_self());
     return 0;

@@ -35,7 +35,6 @@ struct Mp4EsDesc {
     void *extensions;
 };
 
-extern const char s_esdesc_name[] __asm__("s_082b2f94");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_make_list(void **list) __asm__("FUN_08133900");
@@ -60,7 +59,7 @@ int mp4_create_es_desc(u32 tag, u32 size, u32 bytes_read, Mp4EsDesc **out)
     }
     self->tag = tag;
     self->size = size;
-    self->name = s_esdesc_name;
+    self->name = "MP4ES_Descriptor";
     self->bytes_read = bytes_read;
     self->create_from = (void *)create_from;
     self->calculate_size = (void *)calculate_size;

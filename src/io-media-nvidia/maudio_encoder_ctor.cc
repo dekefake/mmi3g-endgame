@@ -1,6 +1,5 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
 /* asmtree-syms: fprintf=0x0804557c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Resume=0x082958a0 _Unwind_SjLj_Unregister=0x082952a0 */
-__asm__("_ZTV13MAudioEncoder = 0x08298100");
 __asm__(".set _ZN15INvmEncodeAudio9ICallbackC2Ev, FUN_0804f888");
 __asm__(".set _ZN15INvmEncodeAudio9ICallbackD2Ev, FUN_0804f89c");
 __asm__(".set _ZN5NvPtrC1Ev, FUN_0804f768");
@@ -10,11 +9,10 @@ __asm__(".set _ZN5NvPtradEv, FUN_0804f778");
 
 #define NV_STDERR ((void *)0x08380678)
 #define NV_ASSERT(x, line, s) \
-    if (x) ; else (fprintf(NV_STDERR, msg_assert, src_file, line, s) && --*(volatile int *)0)
+    if (x) ; else (fprintf(NV_STDERR, maudio_encoder_ctor_assert, src_file, line, s) && --*(volatile int *)0)
 
-extern const char msg_assert[] __asm__("s_082970f4");
-extern const char src_file[] __asm__("s_08296ed4");
-extern const char str_succeeded[] __asm__("s_08297114");
+extern const char maudio_encoder_ctor_assert[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char src_file[] __asm__("mixer_dsp_gate_src_file");
 
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
@@ -78,13 +76,13 @@ MAudioEncoder::MAudioEncoder(graph_ref *g)
     int r;
 
     r = nv_encoder_create(&codec);
-    NV_ASSERT(nv_succeeded(r), 180, str_succeeded);
+    NV_ASSERT(nv_succeeded(r), 180, "IsSucceeded(er)");
     {
         NvFactoryEntry e[2] = { { 1, nv_fac_a }, { 36, nv_fac_b } };
         r = nv_factory_register(e, 2);
     }
-    NV_ASSERT(nv_succeeded(r), 183, str_succeeded);
+    NV_ASSERT(nv_succeeded(r), 183, "IsSucceeded(er)");
     r = codec->set_callback((ICodecCb *)this);
-    NV_ASSERT(nv_succeeded(r), 185, str_succeeded);
+    NV_ASSERT(nv_succeeded(r), 185, "IsSucceeded(er)");
     gr = g;
 }

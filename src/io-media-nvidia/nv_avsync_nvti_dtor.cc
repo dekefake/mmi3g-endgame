@@ -3,9 +3,9 @@
 #include <list>
 #include <algorithm>
 #include <vector>
-extern const char nv_rc_expr[] __asm__("s_082a6a20");
-extern const char nv_rc_fmt[] __asm__("s_082a6a44");
-extern const char nv_rc_file[] __asm__("s_082a6a64");
+extern const char nv_rc_expr[] __asm__("au_clock_ctor_nv_rc_expr");
+extern const char nv_rc_fmt[] __asm__("au_clock_ctor_nv_rc_fmt");
+extern const char nv_rc_file[] __asm__("au_clock_ctor_nv_rc_file");
 #include "au_clock_class.h"
 
 struct INvProfiler {
@@ -31,9 +31,6 @@ struct CNvAvSyncNVTI : CNvAvSyncBase {
     ~CNvAvSyncNVTI();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV13CNvAvSyncNVTI, 0x082b7308");
-__asm__(".set _ZTT13CNvAvSyncNVTI, 0x082b743c");
 __asm__(".set _ZN9gt_avsyncD1Ev, FUN_082260a0");
 __asm__(".set _ZN13CNvAvSyncBaseD2Ev, FUN_080b1840");
 __asm__(".global FUN_08179280\n.set FUN_08179280, _ZN13CNvAvSyncNVTID2Ev");

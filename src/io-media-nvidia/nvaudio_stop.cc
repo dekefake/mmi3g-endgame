@@ -114,45 +114,11 @@ struct nv_track {
     struct track_info b;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_event_mutex[] __asm__("s_08298474");
-extern const char msg_gr_mutex[] __asm__("s_08298f58");
-extern const char msg_pre[] __asm__("s_0829a09c");
-extern const char msg_user_stop[] __asm__("s_0829a0b0");
-extern const char msg_route[] __asm__("s_0829a0d4");
-extern const char msg_stop[] __asm__("s_0829a0ec");
-extern const char msg_copier[] __asm__("s_0829a0fc");
-extern const char msg_joining[] __asm__("s_0829a110");
-extern const char msg_joined[] __asm__("s_0829a13c");
-extern const char msg_self_cleaned[] __asm__("s_0829a16c");
-extern const char msg_video_close[] __asm__("s_0829a188");
-extern const char msg_video_release[] __asm__("s_0829a1a4");
-extern const char msg_audio_stop[] __asm__("s_0829a1c4");
-extern const char msg_audio_close[] __asm__("s_0829a1e4");
-extern const char msg_audio_release[] __asm__("s_0829a200");
-extern const char msg_cdda_close[] __asm__("s_0829a220");
-extern const char msg_cdda_release[] __asm__("s_0829a234");
-extern const char msg_api_stop[] __asm__("s_0829a24c");
-extern const char msg_cond[] __asm__("s_0829a260");
-extern const char msg_enc_stopped[] __asm__("s_0829a26c");
-extern const char msg_ripper_down[] __asm__("s_0829a284");
-extern const char msg_ripper_stopped[] __asm__("s_0829a29c");
-extern const char msg_closed[] __asm__("s_0829a2ac");
-extern const char msg_no_transition[] __asm__("s_0829a2c0");
-extern const char msg_no_ev_track[] __asm__("s_0829a2ec");
-extern const char msg_noop[] __asm__("s_0829a30c");
-extern const char msg_destroying[] __asm__("s_0829a33c");
-extern const char msg_api_called[] __asm__("s_0829a364");
-extern const char msg_url_null[] __asm__("s_0829a390");
-extern const char msg_finished[] __asm__("s_0829a3b8");
-extern const char msg_eof[] __asm__("s_0829a3d0");
-extern const char msg_release_api[] __asm__("s_0829a42c");
-extern const char msg_stop_end[] __asm__("s_0829a448");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern const char msg_event_mutex[] __asm__("nvaudio_emit_status_gr_event_mutex");
+extern const char msg_gr_mutex[] __asm__("nvaudio_on_ptm_gr_gr_mutex");
 
-#define STR_NO ((const char *)0x0829a334)
-#define STR_YES ((const char *)0x0829a338)
-#define STR_NO_LC ((const char *)0x0829a38c)
 
 extern "C" {
 long time(long *t);
@@ -184,7 +150,7 @@ int nvAudio_stop(struct nv_track *gr, int api)
     struct nv_src *src = gr->src;
     int tid;
 
-    TRACE(0, fmt_s, msg_pre);
+    TRACE(0, fmt_s, "nvAudio_stop... pre");
     nv_lock(gr->gr_mutex, msg_gr_mutex, src_file, 2242);
     gr->a.flags |= 0x40000;
     if (!api && !(gr->a.flags & 0x2000) && !(gr->state & 2) && gr->pos.valid) {
@@ -200,22 +166,22 @@ int nvAudio_stop(struct nv_track *gr, int api)
         }
     }
     if (api)
-        TRACE(0, fmt_s, msg_user_stop);
-    TRACE(0, fmt_s, msg_route);
+        TRACE(0, fmt_s, "user triggered (indirectly?) STOP");
+    TRACE(0, fmt_s, "disabling audio route");
     nv_io_disable(&gr->io, 1);
     if (!(gr->a.flags & 96) && (api || (gr->b.flags & 0x200)))
         nv_track_term(gr);
-    TRACE(0, fmt_s, msg_stop);
+    TRACE(0, fmt_s, "nvAudio_stop");
     if (gr->a.flags & 128) {
-        TRACE(0, fmt_s, msg_copier);
+        TRACE(0, fmt_s, "terminating copier");
         gr->a.flags &= ~0x100;
         nv_unlock(gr->gr_mutex, msg_gr_mutex);
         if (gr->copy_thread != -1) {
-            TRACE(0, msg_joining, tid = gr->copy_thread);
+            TRACE(0, "%.8s  (( %d )) joining copier thread %d\n", tid = gr->copy_thread);
             pthread_join(gr->copy_thread, 0);
-            TRACE(0, msg_joined, tid);
+            TRACE(0, "%.8s  (( %d )) copy thread %d join completed\n", tid);
         } else {
-            TRACE(0, fmt_s, msg_self_cleaned);
+            TRACE(0, fmt_s, "copy thread self cleaned");
         }
         gr->a.flags &= ~0x40000;
         return 0;
@@ -228,26 +194,26 @@ int nvAudio_stop(struct nv_track *gr, int api)
     }
     nv_unlock(gr->gr_mutex, msg_gr_mutex);
     if (gr->graph->video) {
-        TRACE(0, fmt_s, msg_video_close);
+        TRACE(0, fmt_s, "m_spNvmFileVideo->Close()");
         hr = gr->graph->video->Close();
-        TRACE(0, fmt_s, msg_video_release);
+        TRACE(0, fmt_s, "\tm_spNvmFileVideo->Release()");
         gr->graph->video->Release();
         gr->graph->video = 0;
         stopped = 1;
     } else if (gr->graph->audio) {
-        TRACE(0, fmt_s, msg_audio_stop);
+        TRACE(0, fmt_s, "\tm_spNvmFileAudio->PlayStop();");
         hr = gr->graph->audio->PlayStop();
-        TRACE(0, fmt_s, msg_audio_close);
+        TRACE(0, fmt_s, "\tm_spNvmFileAudio->Close();");
         hr = gr->graph->audio->Close();
-        TRACE(0, fmt_s, msg_audio_release);
+        TRACE(0, fmt_s, "\tm_spNvmFileAudio->Release()");
         gr->graph->audio->Release();
         gr->graph->audio = 0;
         stopped = 1;
     } else if (gr->graph->cdda) {
         nv_tracks_update();
-        TRACE(0, fmt_s, msg_cdda_close);
+        TRACE(0, fmt_s, "\tm_spCdda->Close();");
         hr = gr->graph->cdda->Close();
-        TRACE(0, fmt_s, msg_cdda_release);
+        TRACE(0, fmt_s, "\tm_spCdda->Release()");
         gr->graph->cdda->Release();
         gr->graph->cdda = 0;
         stopped = 1;
@@ -255,48 +221,48 @@ int nvAudio_stop(struct nv_track *gr, int api)
     if (gr->graph->ripper && (gr->a.flags & 96)) {
         if (api) {
             if (!(gr->a.flags & 0x800)) {
-                TRACE(0, fmt_s, msg_api_stop);
+                TRACE(0, fmt_s, "API: Stop issued");
                 nv_lock(gr->event_mutex, msg_event_mutex, src_file, 2333);
                 gr->a.flags |= 0x800;
                 while (!(gr->a.flags & 0x400))
-                    nv_wait(gr->cond, msg_cond, gr->event_mutex, msg_event_mutex);
+                    nv_wait(gr->cond, "&gr->cond", gr->event_mutex, msg_event_mutex);
                 gr->a.flags &= ~0x400;
                 nv_unlock(gr->event_mutex, msg_event_mutex);
             }
-            TRACE(0, fmt_s, msg_enc_stopped);
+            TRACE(0, fmt_s, "Encoder graph STOPPED");
             return 0;
         }
-        TRACE(0, fmt_s, msg_ripper_down);
+        TRACE(0, fmt_s, "shutting down ripper");
         nv_encoder_stop(gr->graph->ripper);
-        TRACE(0, fmt_s, msg_ripper_stopped);
+        TRACE(0, fmt_s, "ripper stopped");
         delete gr->graph->ripper;
         gr->graph->ripper = 0;
         stopped = 1;
     }
-    TRACE(0, fmt_s, msg_closed);
+    TRACE(0, fmt_s, "audio closed ok.");
     nv_lock(gr->gr_mutex, msg_gr_mutex, src_file, 2352);
     if (stopped && !(gr->b.flags & 0x200) && !api && gr->a.next_path) {
         gr->pos.speed = gr->pos.next_speed;
         gr->b.flags |= 8;
         pthread_create(&gr->api_thread, 0, nv_track_restart, gr);
-        TRACE(0, fmt_s, msg_no_transition);
+        TRACE(0, fmt_s, "// NO TRANSITION THROUGH THE STOPPED STATE");
     } else {
         gr->b.flags &= ~8;
         gr->count = 1;
-        TRACE(0, fmt_s, msg_no_ev_track);
-        TRACE(0, msg_noop, stopped ? STR_NO : STR_YES);
-        TRACE(0, msg_destroying, (gr->b.flags & 0x200) ? STR_YES : STR_NO);
-        TRACE(0, msg_api_called, api ? STR_YES : STR_NO_LC);
-        TRACE(0, msg_url_null, gr->a.next_path ? STR_NO : STR_YES);
+        TRACE(0, fmt_s, "NOT sending EV_TRACK because:");
+        TRACE(0, "%.8s  (( %d )) \tStop was a no-op  : %s\n", stopped ? "NO" : "YES");
+        TRACE(0, "%.8s  (( %d )) \tIS_DESTROYING  : %s\n", (gr->b.flags & 0x200) ? "YES" : "NO");
+        TRACE(0, "%.8s  (( %d )) \tAPI called stop: %s\n", api ? "YES" : "no");
+        TRACE(0, "%.8s  (( %d )) \tInput url is NULL: %s\n", gr->a.next_path ? "NO" : "YES");
         if (!(gr->a.flags & 0x2000) && !(gr->state & 2)) {
             if (!api) {
                 if ((gr->a.flags & 0x18200) == 0x8000) {
-                    TRACE(0, fmt_s, msg_finished);
+                    TRACE(0, fmt_s, "Sending FINISHED event");
                     nv_emit(gr->owner, 5, 0, 0);
                     gr->a.flags |= 0x10000;
                 }
                 if (!(gr->a.flags & 2)) {
-                    TRACE(0, fmt_s, msg_eof);
+                    TRACE(0, fmt_s, "Emitting EOF : EOF             EOF            EOF           EOF          EOF          EOF");
                     nv_emit(gr->owner, 1, &gr->pos.start, 8);
                     gr->a.flags |= 2;
                 }
@@ -308,7 +274,7 @@ int nvAudio_stop(struct nv_track *gr, int api)
             nvaudio_emit_status(gr);
         }
         if ((gr->a.flags & 96) && !api) {
-            TRACE(0, fmt_s, msg_release_api);
+            TRACE(0, fmt_s, "release api thread if any");
             gr->a.flags |= 0x400;
             pthread_cond_signal(gr->cond);
         }
@@ -317,6 +283,6 @@ int nvAudio_stop(struct nv_track *gr, int api)
         gr->a.x4 = 0;
     gr->a.flags &= ~0x40000;
     nv_unlock(gr->gr_mutex, msg_gr_mutex);
-    TRACE(0, fmt_s, msg_stop_end);
+    TRACE(0, fmt_s, "/nvAudio_stop");
     return 0;
 }

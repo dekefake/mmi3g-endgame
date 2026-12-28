@@ -39,7 +39,7 @@ struct gq_Stsd : gq_Atom {
 };
 
 extern const char s_082bc1b4[] __asm__("s_082bc1b4");
-extern u32 s_0837a48c[] __asm__("s_0837a48c");
+extern u32 mp4_stsd_formats[] __asm__("mp4_stsd_formats");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(gq_Atom *a) __asm__("FUN_081365c0");
@@ -117,7 +117,7 @@ int gq_stsd_read(gq_Atom *s, gq_Atom *proto, gq_Stream *is)
     GET32_V(entryCount)
     for (i = 0; i < entryCount; i++) {
         gq_Atom *atom;
-        err = mp4_parse_atom_proto(is, s_0837a48c, 0x21676e72, &atom);
+        err = mp4_parse_atom_proto(is, mp4_stsd_formats, 0x21676e72, &atom);
         if (err)
             goto bail;
         self->bytes_read += atom->size;

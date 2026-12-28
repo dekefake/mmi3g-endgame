@@ -24,12 +24,11 @@ struct nv_uni {
 
 struct sv_vec;
 
-extern char nvidia_mutex[] __asm__("d_082c41ec");
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_nvidia_mutex[] __asm__("s_082994ac");
-extern const char str_cd0[] __asm__("s_082994bc");
-extern const char msg_update[] __asm__("s_08299544");
+extern char nvidia_mutex[] __asm__("nvidia_mutex");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern const char msg_nvidia_mutex[] __asm__("nvaudio_add_drive_nvidia_mutex");
+extern const char str_cd0[] __asm__("nvaudio_add_drive_cd0");
 
 extern "C" {
 long time(long *t);
@@ -51,7 +50,7 @@ void nv_tracks_update(void)
         sv_vec *v;
 
         sv_get(&v);
-        TRACE(0, fmt_s, msg_update);
+        TRACE(0, fmt_s, "pNvCdDvdManager->RemoveDrive(\"/dev/cd0\"");
         sv_remove(v, nv_uni() = str_cd0);
         CD_CHANGED = 0;
     }

@@ -34,7 +34,7 @@ FrDrDt::~FrDrDt()
 }
 
 __asm__(".weak _ZNSs20_S_empty_rep_storageE");
-__asm__(".set _ZTV6FrDrDt, d_082b95b8\n\t.set _ZTV8FrDrBase, d_082b8945 + 0x3f\n\t.set _ZN6FrDrDt5CloseEv, FUN_0819bba0");
+__asm__(".set _ZTV6FrDrDt, _ZTV14CFileDirectory\n\t.set _ZTV8FrDrBase, _ZTV5IFile\n\t.set _ZN6FrDrDt5CloseEv, FUN_0819bba0");
 extern "C" void FUN_0819a880(void)
     __attribute__((alias("_ZN6FrDrDtC2Ev")));
 extern "C" void FUN_0819ab40(void)

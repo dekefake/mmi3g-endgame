@@ -1,9 +1,9 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -nopad */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 _Znaj=0x08044fdc atexit=0x08045b1c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #pragma interface
-extern const char nv_rc_expr[] __asm__("s_082bc780");
-extern const char nv_rc_fmt[] __asm__("s_082bc7a4");
-extern const char nv_rc_file[] __asm__("s_082bc7c4");
+extern const char nv_rc_expr[] __asm__("nv_i2c_ctor_nv_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_i2c_ctor_nv_rc_fmt");
+extern const char nv_rc_file[] __asm__("nv_i2c_ctor_nv_rc_file");
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern "C" int atexit(void (*f)(void));
 extern "C" void *_Znaj(unsigned int n);
@@ -19,8 +19,8 @@ struct gt_trace {
     char *buf;
 };
 
-extern gt_trace gt_trace_obj __asm__("d_083807ac");
-extern char gt_trace_guard __asm__("d_0838079c");
+extern gt_trace gt_trace_obj __asm__("nv_trace_obj");
+extern char gt_trace_guard __asm__("nv_trace_guard");
 
 void gt_trace_print(gt_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void gt_trace_tcf(void) __asm__("FUN_08228a40");
@@ -40,9 +40,9 @@ static inline gt_trace *gt_trace_get(void)
     return &gt_trace_obj;
 }
 
-extern const char gt_s_client[] __asm__("s_082bc7e4");
-extern const char gt_s_device[] __asm__("s_082bc800");
-extern const char gt_s_post[] __asm__("s_082bc81c");
+extern const char gt_s_client[] __asm__("nv_i2c_ctor_gt_s_client");
+extern const char gt_s_device[] __asm__("nv_i2c_ctor_gt_s_device");
+extern const char gt_s_post[] __asm__("nv_i2c_ctor_gt_s_post");
 
 int nvma_send(int op, void *msg, int len) __asm__("FUN_0815a4a0");
 int nvrm_query_client(int id, int dev, int arg) __asm__("FUN_0815bc20");
@@ -99,10 +99,6 @@ struct CNvGPIO : INvGPIO, INvRefCountImpl {
     nv_rm_handle rm;
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV7INvGPIO, 0x082bc904");
-__asm__(".set _ZTV7CNvGPIO, 0x082bc668");
-__asm__(".set _ZTT7CNvGPIO, 0x082bc6b4");
 __asm__(".global FUN_08227cc0\n.set FUN_08227cc0, _ZN7CNvGPIOC2EiPi");
 __asm__(".global FUN_08227fe0\n.set FUN_08227fe0, _ZN7CNvGPIOC1EiPi");
 

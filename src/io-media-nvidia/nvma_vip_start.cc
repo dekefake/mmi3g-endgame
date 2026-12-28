@@ -22,7 +22,7 @@ struct nvma_vip_ops {
     void *pad0[8];
     int (*enable)(nvma_vip *v, int on);
 };
-extern nvma_vip_ops nvma_vip_ops_obj __asm__("d_082c5474");
+extern nvma_vip_ops nvma_vip_ops_obj __asm__("nvma_disp_ops_obj");
 
 int nvma_vip_start(nvma_vip *v) __asm__("FUN_08156740");
 int nvma_vip_start(nvma_vip *v)

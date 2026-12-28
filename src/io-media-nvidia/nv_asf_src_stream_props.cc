@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fpcc-struct-return -linkonce=_ZN9CDemuxAsf13OnStreamPropsILi0EEEiP16NvAsfStreamProps=FUN_080fed00 -lsda=FUN_080fed00=d_0837c06b -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fpcc-struct-return -linkonce=_ZN9CDemuxAsf13OnStreamPropsILi0EEEiP16NvAsfStreamProps=FUN_080fed00 -lsda=FUN_080fed00=0837c06b -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: _ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj=0x08045ac8 _ZdaPv=0x08045984 _Znaj=0x08044fdc memcpy=0x0804524c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include <string.h>
 #include <map>
@@ -98,8 +98,9 @@ extern template void std::_List_base<NvAvItem, std::allocator<NvAvItem> >::__cle
 extern template NvAvTree::iterator NvAvTree::insert_unique(NvAvTree::iterator, const NvAvMap::value_type &);
 
 
-extern const NvGuid g_asf_audio_media __asm__("d_082b20e4");
-extern const NvGuid g_asf_video_media __asm__("d_082b20f4");
+__asm__(".set asf_audio_media, asf_guids + 576\n\t.set asf_video_media, asf_guids + 592");
+extern const NvGuid g_asf_audio_media __asm__("asf_audio_media");
+extern const NvGuid g_asf_video_media __asm__("asf_video_media");
 
 struct NvWaveFormat {
     unsigned short tag;

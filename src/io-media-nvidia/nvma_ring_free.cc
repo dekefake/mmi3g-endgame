@@ -42,7 +42,7 @@ struct nvma_ring_ops {
     void *pad4[7];
     int (*release)(nvma_obj *o, int mem, nvma_dev *dev, unsigned int *buf);
 };
-extern nvma_ring_ops nvma_ring_ops_obj __asm__("d_082c5438");
+extern nvma_ring_ops nvma_ring_ops_obj __asm__("nv_fifo_ops_obj");
 
 void nvma_ring_term(nvma_ring *r) __asm__("FUN_081608c0");
 

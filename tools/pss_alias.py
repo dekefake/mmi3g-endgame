@@ -17,8 +17,10 @@ def main():
         out = subprocess.run(["sh4-unknown-linux-gnu-objdump", "-t", o], capture_output=True, text=True).stdout
         for line in out.splitlines():
             p = line.replace(" .hidden ", " ").split()
-            if len(p) >= 6 and p[1] == "g" and (base, p[-3]) in placed:
-                at[placed[(base, p[-3])] + int(p[0], 16)] = p[-1]
+            if len(p) >= 6 and p[1] in "gw" and (base, p[-3]) in placed:
+                addr = placed[(base, p[-3])] + int(p[0], 16)
+                if p[1] == "g" or addr not in at:
+                    at[addr] = p[-1]
     want = {}
     for line in open(extern):
         name, addr = line.split()

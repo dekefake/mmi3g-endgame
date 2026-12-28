@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: s_082bc288=0x082bc288 */
+/* asmtree-syms: "media"=0x082bc288 */
 typedef unsigned u32;
 typedef unsigned char u8;
 typedef unsigned long long u64;
@@ -32,7 +32,6 @@ struct Mp4MdiaAtom : Mp4Atom {
     void *atom_list;
 };
 
-extern const char s_082bc288[] __asm__("s_082bc288");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -65,7 +64,7 @@ int gr_create_mdia_atom(Mp4MdiaAtom **outAtom)
         goto bail;
     }
     self->type = 0x6d646961;
-    self->name = s_082bc288;
+    self->name = "media";
     self->create_from = gr_mdia_read;
     self->destroy = gr_mdia_destroy;
     err = mp4_list_create(&self->atom_list);

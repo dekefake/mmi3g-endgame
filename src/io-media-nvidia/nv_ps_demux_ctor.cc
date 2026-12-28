@@ -2,8 +2,8 @@
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 _ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj=0x08045ac8 */
 #include <vector>
 
-__asm__(".set _ZTV9psdc_base, 0x082ba494 - 8");
-__asm__(".set _ZTV8psdc_sub, 0x082bb194 - 8");
+__asm__(".set _ZTV9psdc_base, _ZTV16INvH264decParser");
+__asm__(".set _ZTV8psdc_sub, _ZTV8decode_c");
 __asm__(".set _ZTV10psdc_demux, 0x082ba3c0 - 8");
 __asm__(".set _ZN9CNvThreadC2EPKcii, FUN_08166c80");
 __asm__(".set _ZN9CNvThreadD2Ev, FUN_08167780");
@@ -18,7 +18,6 @@ __asm__(".set _ZN9psdc_poolD1Ev, FUN_081d4960");
 __asm__(".set _ZN10psdc_demux5CloseEv, FUN_081cea20");
 __asm__(".set _Z12psdc_new_objv, FUN_08258440");
 
-extern const char psdc_name[] __asm__("s_082ba384");
 
 struct CNvThread {
     CNvThread(const char *name, int prio, int x);
@@ -120,7 +119,7 @@ struct psdc_demux : psdc_base, CNvThread, psdc_state {
     virtual ~psdc_demux();
 };
 
-psdc_demux::psdc_demux() : CNvThread(psdc_name, 0, 0)
+psdc_demux::psdc_demux() : CNvThread("parser_c", 0, 0)
 {
     int i;
 

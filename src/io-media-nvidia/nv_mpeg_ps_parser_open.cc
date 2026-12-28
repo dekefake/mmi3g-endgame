@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: memset=0x08045954 _ZdlPv=0x08045420 */
+__asm__(".set vt__ZTSNCNvAsfParserICallback_27, _ZTSN12CNvAsfParser9ICallbackE + 27");
 extern "C" void *memset(void *d, int c, unsigned int n);
 void operator delete(void *p) throw();
 
@@ -124,7 +125,7 @@ struct CNvMpegPsParser {
     void UseBuf(int i);
 };
 
-extern char ps_parser_vt[] __asm__("d_082b236f");
+extern char ps_parser_vt[] __asm__("vt__ZTSNCNvAsfParserICallback_27");
 
 void ps_parser_d2(CNvMpegPsParser *p) __asm__("_ZN15CNvMpegPsParserD2Ev");
 void ps_parser_d2(CNvMpegPsParser *p)

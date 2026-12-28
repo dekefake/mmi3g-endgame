@@ -57,24 +57,6 @@ struct DspWatch;
 
 int dsp_msg_send(DspWatch *w, int id, DspMsg *m, int b) __asm__("FUN_081596e0");
 
-extern const char s_mp2v[] __asm__("s_082b40f8");
-extern const char s_mpg4[] __asm__("s_082b4100");
-extern const char s_pcm[] __asm__("s_082b4108");
-extern const char s_mp3dec[] __asm__("s_082b410c");
-extern const char s_mp3enc[] __asm__("s_082b4114");
-extern const char s_ac3dec[] __asm__("s_082b411c");
-extern const char s_wmadec[] __asm__("s_082b4124");
-extern const char s_div3[] __asm__("s_082b412c");
-extern const char s_dtsdec[] __asm__("s_082b4134");
-extern const char s_aacdec[] __asm__("s_082b413c");
-extern const char s_sbcenc[] __asm__("s_082b4144");
-extern const char s_wmvdec[] __asm__("s_082b414c");
-extern const char s_h264bp[] __asm__("s_082b4154");
-extern const char s_h264mp[] __asm__("s_082b4160");
-extern const char s_sbcdec[] __asm__("s_082b416c");
-extern const char s_unsupported[] __asm__("s_082b4174");
-extern const char s_start_failed[] __asm__("s_082b41b4");
-extern const char s_abort_failed[] __asm__("s_082b41d4");
 
 int dsp_codec_cmd(DspWatch *w, DspCodec *c, unsigned short cmd, unsigned short flags, int a, int b) __asm__("FUN_081469a0");
 int dsp_codec_cmd(DspWatch *w, DspCodec *c, unsigned short cmd, unsigned short flags, int a, int b)
@@ -104,53 +86,53 @@ int dsp_codec_info(const char *name, unsigned short *type, DspChanInfo *ci)
 {
     unsigned short t;
     int kind;
-    if (strcmp(name, s_mp2v) == 0) {
+    if (strcmp(name, "MP2V") == 0) {
         t = 0x600;
         kind = 2;
-    } else if (strcmp(name, s_mpg4) == 0) {
+    } else if (strcmp(name, "MPG4") == 0) {
         t = 0x500;
         kind = 2;
-    } else if (strcmp(name, s_pcm) == 0) {
+    } else if (strcmp(name, "PCM") == 0) {
         t = 0x100;
         kind = 1;
-    } else if (strcmp(name, s_mp3dec) == 0) {
+    } else if (strcmp(name, "MP3DEC") == 0) {
         t = 0x400;
         kind = 0;
-    } else if (strcmp(name, s_mp3enc) == 0) {
+    } else if (strcmp(name, "MP3ENC") == 0) {
         t = 0xa00;
         kind = 1;
-    } else if (strcmp(name, s_ac3dec) == 0) {
+    } else if (strcmp(name, "AC3DEC") == 0) {
         t = 0x200;
         kind = 0;
-    } else if (strcmp(name, s_wmadec) == 0) {
+    } else if (strcmp(name, "WMADEC") == 0) {
         t = 0x900;
         kind = 0;
-    } else if (strcmp(name, s_div3) == 0) {
+    } else if (strcmp(name, "DIV3") == 0) {
         t = 0xe00;
         kind = 2;
-    } else if (strcmp(name, s_dtsdec) == 0) {
+    } else if (strcmp(name, "DTSDEC") == 0) {
         t = 0x1200;
         kind = 0;
-    } else if (strcmp(name, s_aacdec) == 0) {
+    } else if (strcmp(name, "AACDEC") == 0) {
         t = 0x1300;
         kind = 0;
-    } else if (strcmp(name, s_sbcenc) == 0) {
+    } else if (strcmp(name, "SBCENC") == 0) {
         t = 0x1500;
         kind = 1;
-    } else if (strcmp(name, s_wmvdec) == 0) {
+    } else if (strcmp(name, "WMVDEC") == 0) {
         t = 0xf00;
         kind = 2;
-    } else if (strcmp(name, s_h264bp) == 0) {
+    } else if (strcmp(name, "H264BPDEC") == 0) {
         t = 0x1000;
         kind = 2;
-    } else if (strcmp(name, s_h264mp) == 0) {
+    } else if (strcmp(name, "H264MPDEC") == 0) {
         t = 0x1100;
         kind = 2;
-    } else if (strcmp(name, s_sbcdec) == 0) {
+    } else if (strcmp(name, "SBCDEC") == 0) {
         t = 0x1600;
         kind = 0;
     } else {
-        puts(s_unsupported);
+        puts("*** ERROR: This codec is not supported in NVTI framework!!! ");
         return -1;
     }
     *type = t;
@@ -172,7 +154,7 @@ int dsp_codec_start(DspWatch *w, DspCodec *c) __asm__("FUN_08146c40");
 int dsp_codec_start(DspWatch *w, DspCodec *c)
 {
     if (dsp_codec_cmd(w, c, 0x4000, 4, 0, 0) < 0) {
-        puts(s_start_failed);
+        puts("*** ERROR: CodecStart Failed. ");
         return -1;
     }
     return 0;
@@ -194,7 +176,7 @@ int dsp_codec_abort(DspWatch *w, DspCodec *c) __asm__("FUN_08146ce0");
 int dsp_codec_abort(DspWatch *w, DspCodec *c)
 {
     if (dsp_codec_cmd(w, c, 0x4000, 7, 0, 0) < 0) {
-        puts(s_abort_failed);
+        puts("*** ERROR: CodecAbort Failed. ");
         return -1;
     }
     dsp_codec_reset(c);

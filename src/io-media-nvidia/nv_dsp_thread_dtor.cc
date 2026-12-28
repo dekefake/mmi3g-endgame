@@ -88,7 +88,7 @@ struct FrDtTh : FrTh, FrSb {
     virtual ~FrDtTh();
 };
 
-__asm__(".set _ZTV6FrDtTh, d_082b97d3 + 1\n\t.set _ZTV4FrSb, d_082ab9c8\n\t.set _ZTV9FrCbFixed, d_082b0b08\n\t"
+__asm__(".set _ZTV6FrDtTh, _ZTV5CDisc\n\t.set _ZTV4FrSb, _ZTVN13CBuffersFixed9ICallbackE\n\t.set _ZTV9FrCbFixed, _ZTV13CBuffersFixed\n\t"
         ".set _ZN4FrCbD2Ev, FUN_08105f40\n\t.set _ZN4FrThD2Ev, FUN_08167780\n\t.set _ZN4FrTh4StopEv, FUN_081680e0\n\t"
         ".set _ZN6FrM15cD1Ev, FUN_081a2460\n\t.set _ZNSt10_List_baseI6FrNodeSaIS0_EE7__clearEv, FUN_081a22c0\n\t"
         ".global FUN_081a0300\n\t.global FUN_081a0500\n\t.global FUN_081a0700\n\t"

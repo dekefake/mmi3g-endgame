@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_begin_catch=0x08045bb8 __cxa_end_catch=0x08045480 memcpy=0x0804524c __udivsi3_i4=0x0804548c */
-__asm__(".set _ZTIi, d_082a9f28");
+__asm__(".set _ZTIi, _ZTI8NvResult");
 extern "C" {
 namespace std {
 void *memcpy(void *d, const void *s, unsigned n);
@@ -18,12 +18,12 @@ struct nv_parse {
 __asm__(".set _ZN8nv_parseC1EiPhjj, FUN_08181fe0");
 __asm__(".set _ZTV8nv_parse, 0x082b836c - 8");
 
-extern const unsigned long nv_mpa_srate[4][3] __asm__("d_082aef9c");
-extern const unsigned nv_mpa_brate[2][3][15] __asm__("d_082aefcc");
-extern const unsigned nv_mpa_samples[2][3] __asm__("d_082af134");
-extern const unsigned nv_mpa_coef[2][3] __asm__("d_082af14c");
-extern const unsigned nv_mpa_slot[3] __asm__("d_082af164");
-extern const unsigned nv_mpa_side[2][2] __asm__("d_082af170");
+extern const unsigned long nv_mpa_srate[4][3] __asm__("nv_mpa_srate");
+extern const unsigned nv_mpa_brate[2][3][15] __asm__("nv_mpa_brate");
+extern const unsigned nv_mpa_samples[2][3] __asm__("nv_mpa_samples");
+extern const unsigned nv_mpa_coef[2][3] __asm__("nv_mpa_coef");
+extern const unsigned nv_mpa_slot[3] __asm__("nv_mpa_slot");
+extern const unsigned nv_mpa_side[2][2] __asm__("nv_mpa_side");
 
 struct NvMpaHdr {
     int x0;

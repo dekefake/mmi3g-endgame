@@ -41,11 +41,11 @@ struct dp_owner {
     struct disc_player *player;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_send_error[] __asm__("s_0829c5c8");
-extern const char msg_error_sent[] __asm__("s_0829c600");
-extern const char msg_event_mutex[] __asm__("s_0829c614");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char discplayer_send_error_send_error[] = "%.8s  (( %d )) Sending error event: iom_errno == %0x\n";
+extern const char discplayer_send_error_error_sent[] = "error event sent";
+extern const char discplayer_send_error_event_mutex[] = "&iom_graph->event_mutex";
 
 extern "C" {
 long time(long *t);
@@ -73,7 +73,7 @@ int dp_mkdirs(const char *path) __asm__("FUN_08064650");
 
 void dp_send_error(struct disc_player *p, struct dp_event *ev, int fatal)
 {
-    TRACE(msg_send_error, ev->code);
+    TRACE(discplayer_send_error_send_error, ev->code);
     pthread_mutex_lock(p->mutex);
     if (fatal == 1) {
         p->failed = 1;
@@ -82,7 +82,7 @@ void dp_send_error(struct disc_player *p, struct dp_event *ev, int fatal)
     }
     nv_emit(p->owner, 8, ev, 16);
     pthread_mutex_unlock(p->mutex);
-    TRACE(fmt_line, msg_error_sent);
+    TRACE(fmt_line, discplayer_send_error_error_sent);
     if (fatal == 1)
         dp_stop(p);
 }
@@ -93,9 +93,9 @@ void dp_on_error(struct dp_owner *o, unsigned hr)
 
     memset(&ev, 0, 16);
     ev.code = dp_map_error(hr);
-    dp_mutex_lock(o->player->event_mutex, msg_event_mutex, src_file, 347);
+    dp_mutex_lock(o->player->event_mutex, discplayer_send_error_event_mutex, src_file, 347);
     dp_send_error(o->player, &ev, 1);
-    dp_mutex_unlock(o->player->event_mutex, msg_event_mutex);
+    dp_mutex_unlock(o->player->event_mutex, discplayer_send_error_event_mutex);
 }
 
 int dp_mkdirs(const char *path)

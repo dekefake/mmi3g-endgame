@@ -19,8 +19,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void dsp_usage_trace_tcf(void) __asm__("FUN_080b09c0");
 
@@ -45,8 +45,7 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const unsigned long dsp_usage_sizes[] __asm__("d_082a6974");
-extern const char s_usage_over[] __asm__("s_082a6914");
+extern const unsigned long dsp_usage_sizes[] __asm__("dsp_usage_sizes");
 
 struct dsp_usage {
     int x0;
@@ -62,7 +61,7 @@ int dsp_usage::Add(int kind)
     fpm_lock l(lock);
     used += dsp_usage_sizes[kind];
     if (used > cap)
-        nv_trace_print(nv_trace_get(), 3, s_usage_over);
+        nv_trace_print(nv_trace_get(), 3, "NvCaps shows more resources used than available\n");
     return 0;
 }
 __asm__(".global FUN_080b0660\n.set FUN_080b0660, _ZN9dsp_usage3AddEi");

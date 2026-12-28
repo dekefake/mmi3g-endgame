@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-__asm__(".set _ZTV6gd_dec, 0x082bb18c\n"
+__asm__(".set _ZTV6gd_dec, _ZTV8decode_c\n"
         ".set _ZN6gd_ctxC1Ev, FUN_081e0600\n"
         ".global FUN_081e5de2\n.set FUN_081e5de2, _ZN6gd_decC2Ev\n"
         ".global FUN_081e5ec0\n.set FUN_081e5ec0, _ZN6gd_decC1Ev");

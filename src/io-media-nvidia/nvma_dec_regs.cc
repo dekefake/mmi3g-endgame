@@ -3,7 +3,7 @@ struct nvma_ops {
     void *pad0[16];
     void (*yield)(void *dev);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 struct nvma_slot {
     char pad0[14];

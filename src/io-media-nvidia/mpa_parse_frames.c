@@ -30,13 +30,13 @@ struct mpega_xing {
     unsigned char toc[100];
 };
 
-extern const char s_duration[] __asm__("s_082a4364");
-extern const char s_track_count[] __asm__("s_082a47b4");
-extern const char s_media_type[] __asm__("s_082a47c0");
-extern const char s_fourcc[] __asm__("s_082a47cc");
-extern const char s_bitrate[] __asm__("s_082a47d4");
-extern const char s_samplerate[] __asm__("s_082a47dc");
-extern const char s_channels[] __asm__("s_082a47e8");
+extern const char s_duration[] __asm__("mpa_duration");
+const char s_track_count[] = "TrackCount";
+const char s_media_type[] = "MediaType";
+const char s_fourcc[] = "Fourcc";
+const char s_bitrate[] = "Bitrate";
+const char s_samplerate[] = "Samplerate";
+const char s_channels[] = "Channels";
 int mpega_frame_bitrate(unsigned char *h, int *rate) __asm__("FUN_0808f6a0");
 int mpega_find_header(unsigned char *buf, int len, int *offset, unsigned char *ref) __asm__("FUN_08090600");
 int mpega_xing_parse(struct mpega_xing *x, unsigned char *h, int len) __asm__("FUN_0808f8c0");

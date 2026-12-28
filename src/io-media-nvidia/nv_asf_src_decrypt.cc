@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fpcc-struct-return -linkonce=_ZN9CDemuxAsf7DecryptILi0EEEiP8NvAsfPktPh=FUN_08101c60 -lsda=FUN_08101c60=d_0837c0c7 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fpcc-struct-return -linkonce=_ZN9CDemuxAsf7DecryptILi0EEEiP8NvAsfPktPh=FUN_08101c60 -lsda=FUN_08101c60=0837c0c7 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: _ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj=0x08045ac8 _ZdaPv=0x08045984 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include <map>
 #include <list>
@@ -61,7 +61,7 @@ __asm__(".set _ZN8NvAvConfC1Ev, FUN_08101b20\n"
 extern template void std::_List_base<NvAvItem, std::allocator<NvAvItem> >::__clear();
 extern template NvAvTree::iterator NvAvTree::insert_unique(NvAvTree::iterator, const NvAvMap::value_type &);
 
-extern const NvGuid nv_asf_guid_iv __asm__("s_082b2284");
+extern const NvGuid asf_guids[];
 
 struct fn_aes {
     unsigned encrypt(const unsigned char *in, unsigned char *out, unsigned len) __asm__("FUN_08185c60");
@@ -110,7 +110,7 @@ template <int N> int CDemuxAsf::Decrypt(NvAsfPkt *p, unsigned char *d)
                 ext += 2;
             } else
                 len = it->size;
-            if (it->guid == nv_asf_guid_iv)
+            if (it->guid == asf_guids[62])
                 break;
             ext += len;
         }

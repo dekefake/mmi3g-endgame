@@ -13,15 +13,13 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_tcf(void) __asm__("FUN_080a0d20");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
-extern const char s_menu_cb_null[] __asm__("s_082a58d8");
-extern const char s_spu_update_failed[] __asm__("s_082a5904");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 struct nv_place {
 };
@@ -224,14 +222,14 @@ int nv_render_frame(rf_cap *self, long long ts, int d)
                         if (self->ntf)
                             self->ntf->vt->notify(self->ntf);
                         else
-                            nv_trace_print(nv_trace_get(), 1, s_menu_cb_null);
+                            nv_trace_print(nv_trace_get(), 1, "ERROR:  DvdMenuNotifyCallback pointer NULL\n");
                     }
                     if (neg && self->x30c) {
                         self->x30c = 0;
                         nedl_reset_a(self->reset, 1);
                     }
                     if (!r)
-                        nv_trace_print(nv_trace_get(), 1, s_spu_update_failed);
+                        nv_trace_print(nv_trace_get(), 1, "ERROR: NVMASubPictureSurfaceUpdate failed");
                 } else {
                     memcpy(self->buf, data, self->lines * self->pitch);
                     self->clear = 1;

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CDemuxAviD1Ev,_ZTv0_n20_N9CDemuxAviD1Ev,_ZThn132_N9CDemuxAviD1Ev,_ZThn128_N9CDemuxAviD1Ev,_ZThn8_N9CDemuxAviD1Ev,_ZN9CDemuxAviD0Ev,_ZTv0_n20_N9CDemuxAviD0Ev,_ZThn132_N9CDemuxAviD0Ev,_ZThn128_N9CDemuxAviD0Ev,_ZThn8_N9CDemuxAviD0Ev,_ZThn132_N9CDemuxAvi6NotifyEv,_ZThn128_N9CDemuxAvi2m0Ev,_ZThn128_N9CDemuxAvi2m1Ev,_ZThn128_N9CDemuxAvi2m2Ev,_ZThn128_N9CDemuxAvi2m3Ev,_ZThn128_N9CDemuxAvi2m4Ev,_ZThn128_N9CDemuxAvi2m5Ev,_ZThn128_N9CDemuxAvi2m6Ev,_ZThn128_N9CDemuxAvi2m7Ev -lsda=_ZN9CDemuxAviD1Ev=d_0837beec,_ZN9CDemuxAviD0Ev=d_0837bf04 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CDemuxAviD1Ev,_ZTv0_n20_N9CDemuxAviD1Ev,_ZThn132_N9CDemuxAviD1Ev,_ZThn128_N9CDemuxAviD1Ev,_ZThn8_N9CDemuxAviD1Ev,_ZN9CDemuxAviD0Ev,_ZTv0_n20_N9CDemuxAviD0Ev,_ZThn132_N9CDemuxAviD0Ev,_ZThn128_N9CDemuxAviD0Ev,_ZThn8_N9CDemuxAviD0Ev,_ZThn132_N9CDemuxAvi6NotifyEv,_ZThn128_N9CDemuxAvi2m0Ev,_ZThn128_N9CDemuxAvi2m1Ev,_ZThn128_N9CDemuxAvi2m2Ev,_ZThn128_N9CDemuxAvi2m3Ev,_ZThn128_N9CDemuxAvi2m4Ev,_ZThn128_N9CDemuxAvi2m5Ev,_ZThn128_N9CDemuxAvi2m6Ev,_ZThn128_N9CDemuxAvi2m7Ev -lsda=_ZN9CDemuxAviD1Ev=0837beec,_ZN9CDemuxAviD0Ev=0837bf04 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include <pthread.h>
 #pragma weak pthread_create
@@ -7,9 +7,9 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #include <string>
 #include <stdio.h>
 
-extern const char nv_rc_expr[] __asm__("s_082afae0");
-extern const char nv_rc_fmt[] __asm__("s_082afb04");
-extern const char nv_rc_file[] __asm__("s_082afb24");
+extern const char nv_rc_expr[] __asm__("nv_bt_src_parse_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_bt_src_read_assert");
+extern const char nv_rc_file[] __asm__("nv_bt_src_parse_rc_file");
 #include "nv_demux_base.h"
 
 struct NvBuf : INvRefCount {
@@ -95,11 +95,6 @@ struct CDemuxAvi : CDemuxBase, CNvAviParser::ICallback, CBuffersHeap::ICallback 
     inline virtual void x();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN12CNvAviParser9ICallbackE, 0x082b1dfc - 8");
-__asm__(".set _ZTVN12CBuffersHeap9ICallbackE, 0x082aec18 - 8");
-__asm__(".set _ZTV9CDemuxAvi, 0x082b0018 - 24");
-__asm__(".set _ZTT9CDemuxAvi, 0x082b0120");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN12CNvAviParserC1Ev, FUN_08113cc0");
@@ -107,7 +102,6 @@ __asm__(".set _ZN12CNvAviParserD1Ev, FUN_08113d00");
 __asm__(".set _ZN4FqEvC1Ev, FUN_0819ab40");
 __asm__(".set _ZN4FqEvD1Ev, FUN_0819b1a0");
 __asm__(".set _ZN12CBuffersHeapC1EPNS_9ICallbackEii, FUN_08106dc0");
-__asm__(".set _ZTV12CBuffersHeap, 0x082b0af0");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 __asm__(".set _ZN9CDemuxAvi6NotifyEv, FUN_080f91c0");

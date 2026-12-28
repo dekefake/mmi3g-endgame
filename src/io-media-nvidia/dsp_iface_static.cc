@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI9dsp_ifcmdEC1Ej=FUN_08142900,_ZN8hc_QueueI9dsp_ifcmdED1Ev=FUN_08142a80 -lsda=FUN_08142900=d_0837c466,FUN_08142a80=d_0837c470 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI9dsp_ifcmdEC1Ej=FUN_08142900,_ZN8hc_QueueI9dsp_ifcmdED1Ev=FUN_08142a80 -lsda=FUN_08142900=0837c466,FUN_08142a80=0837c470 */
 /* asmtree-syms: _ZdaPv=0x08045984 atexit=0x08045b1c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc */
 extern "C" int atexit(void (*f)(void));
 extern "C" void _ZdaPv(void *p);
@@ -11,7 +11,7 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
 
 struct DspIface {
     virtual void v0();
@@ -46,8 +46,8 @@ struct DspIfaceObj {
     char iface[0x10];
 };
 
-extern DspIfaceObj dsp_iface_obj __asm__("d_0838206c");
-extern char dsp_iface_guard __asm__("d_08382064");
+extern DspIfaceObj dsp_iface_obj __asm__("dsp_iface_obj");
+extern char dsp_iface_guard __asm__("dsp_iface_guard");
 
 void dsp_iface_ctor(DspIfaceObj *o) __asm__("FUN_08140d60");
 void dsp_iface_dtor(DspIfaceObj *o) __asm__("FUN_081413a0");
@@ -80,7 +80,7 @@ void dsp_iface_trace_tcf(void)
 }
 
 void nv_mutex_destroy(void *m) __asm__("FUN_08165400");
-extern char nv_mutex_obj __asm__("d_08380ee0");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
 
 void dsp_iface_mutex_tcf(void) __asm__("FUN_08142760");
 void dsp_iface_mutex_tcf(void)

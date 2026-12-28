@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CAmgi_MatD1Ev,_ZN9CAmgi_MatD0Ev */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_call_unexpected=0x08045228 _ZdlPv=0x08045420 */
-__asm__(".set _ZTIi, d_082a9f28");
-__asm__(".set _ZTV5CBase, 0x082bb72c - 8");
-__asm__(".set _ZTV9CAmgi_Mat, 0x082c30f4 - 8");
+__asm__(".set _ZTIi, _ZTI8NvResult");
 
 struct sr_stream {
     virtual void v0();
@@ -21,7 +19,6 @@ struct sr_stream {
     virtual void advance(int n);
 };
 
-extern const char amgi_mat_id[] __asm__("d_082c30dc");
 
 struct vt_vattr {
     unsigned short w;
@@ -88,7 +85,7 @@ CAmgi_Mat::CAmgi_Mat(sr_title *o) : CBase(o)
 
 void CAmgi_Mat::load(sr_stream *const p) throw(int)
 {
-    p->check(amgi_mat_id, 12);
+    p->check("DVDAUDIO-AMG", 12);
     p->skip(26);
     unsigned short a = p->u16();
     unsigned short b = p->u16();

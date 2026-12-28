@@ -9,9 +9,7 @@ struct nv_uni {
     nv_uni &append(const char *s) __asm__("FUN_080b7360");
 };
 
-extern const char md_media[] __asm__("d_082c314c");
-extern const char md_nvidia[] __asm__("d_082c31a8");
-extern const char md_nstant[] __asm__("d_082c31bc");
+extern const char md_media[] __asm__("nv_special_folder_sf_media");
 
 extern "C" int FUN_08292200(nv_uni *out, int vendor, int product)
 {
@@ -37,9 +35,9 @@ extern "C" int FUN_08292200(nv_uni *out, int vendor, int product)
     }
     out->assign(md_media);
     if (vendor) {
-        out->append(md_nvidia);
+        out->append("/NVIDIA Corporation");
         if (product)
-            out->append(md_nstant);
+            out->append("/nStant Media");
     }
     return 0;
 }

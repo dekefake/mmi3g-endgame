@@ -25,8 +25,8 @@ struct nvma_ops {
     void *pad7;
     int (*release)(nvma_dev *dev, nvma_mem *mem);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
-extern int nvma_error __asm__("d_0838215c");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_rect {
     short x0;

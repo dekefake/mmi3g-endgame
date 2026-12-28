@@ -10,7 +10,7 @@ struct ustr_rep {
     int ref;
 };
 void throw_length_error(const char *s) __asm__("_ZSt20__throw_length_errorPKc");
-extern const char s_resize[] __asm__("s_082a6d48");
+extern const char s_resize[] __asm__("ustr_resize_resize");
 struct ustr *ustr_append_aux(struct ustr *s, unsigned n, uchar16 c) __asm__("FUN_080bae00");
 struct ustr *ustr_replace_buf(struct ustr *s, unsigned pos, unsigned n1, const uchar16 *p, unsigned n2) __asm__("FUN_080bb080");
 

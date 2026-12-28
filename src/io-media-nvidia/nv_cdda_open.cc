@@ -1,5 +1,23 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc _ZnwjRKSt9nothrow_t=0x08045d08 _ZdlPvRKSt9nothrow_t=0x08045c9c _ZSt7nothrow=0x083806d0 atexit=0x08045b1c fprintf=0x0804557c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
+extern const char nv_cdda_open_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
+extern const char nv_cdda_open_assert_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_cdda_open_rc_file[] = "common/include/NvRefCountImpl.h";
+extern const char nv_cdda_open_cdda[] = "Cdda#%p";
+extern const char nv_cdda_open_ptr_null_expr[] = "!m_pT";
+extern const char nv_cdda_open_ptr_file[] = "common/include/NvPtr.h";
+extern const char nv_cdda_open_open[] = "Open";
+extern const char nv_cdda_open_close[] = "Close";
+extern const char nv_cdda_open_setaudioconf[] = "SetAudioConf";
+extern const char nv_cdda_open_configure[] = "Configure";
+extern const char nv_cdda_open_getinfo[] = "GetInfo";
+extern const char nv_cdda_open_playstart[] = "PlayStart";
+extern const char nv_cdda_open_playstop[] = "PlayStop";
+extern const char nv_cdda_open_setspeed[] = "SetSpeed";
+extern const char nv_cdda_open_setpositiontrack[] = "SetPositionTrack";
+extern const char nv_cdda_open_setpositiondisc[] = "SetPositionDisc";
+extern const char nv_cdda_open_setposition[] = "SetPosition";
+extern const char nv_cdda_open_waitforcommand[] = "WaitForCommand";
 extern "C" {
 int fprintf(void *f, const char *fmt, ...);
 int atexit(void (*fn)(void));
@@ -13,19 +31,15 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_cdda_trace_tcf(void) __asm__("FUN_0810d980");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_m_pt[] __asm__("s_082b0fc4");
-extern const char s_assert[] __asm__("s_082b0ec4");
-extern const char s_nvptr_h[] __asm__("s_082b0f14");
-extern const char s_avsync_failed[] __asm__("s_082b0fcc");
-extern const char s_create_failed[] __asm__("s_082b0ffc");
-extern const char s_open_demux_failed[] __asm__("s_082b1020");
-extern const char s_open_audio_failed[] __asm__("s_082b1044");
+extern const char nv_cdda_open_m_pt[] = "m_pT";
+extern const char s_assert[] __asm__("nv_cdda_open_assert_fmt");
+extern const char s_nvptr_h[] __asm__("nv_cdda_open_ptr_file");
 
 #define NV_STDERR ((void *)0x08380678)
 
@@ -66,7 +80,7 @@ template <class T> struct NvPtr {
     T *m_pT;
     T *operator->()
     {
-        (m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x85, nv_cdda_open_m_pt) && --*(volatile int *)0);
         return m_pT;
     }
     template <class U> NvPtr &operator=(U *p)
@@ -169,20 +183,20 @@ int NvCdda::open(void *snk)
     sink = snk;
     int r = clock->Attach(&vt20);
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_avsync_failed);
+        nv_trace_print(nv_trace_get(), 1, "*** Cdda: Failed to register avsync callback!\n");
         sink = 0;
         return r;
     }
     demux = new (std::nothrow) CFsReader;
     if (!demux) {
-        nv_trace_print(nv_trace_get(), 1, s_create_failed);
+        nv_trace_print(nv_trace_get(), 1, "*** Cdda: Failed to create demux!\n");
         clock->Detach(&vt20);
         sink = 0;
         return 0x80000010;
     }
     r = demux->Open(&vt16);
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_open_demux_failed);
+        nv_trace_print(nv_trace_get(), 1, "*** Cdda: Failed to open demux!\n");
         demux.Reset();
         clock->Detach(&vt20);
         sink = 0;
@@ -190,7 +204,7 @@ int NvCdda::open(void *snk)
     }
     r = q.Open(&vt12, clock.get());
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_open_audio_failed);
+        nv_trace_print(nv_trace_get(), 1, "*** Cdda: Failed to open audio!\n");
         demux->Close();
         demux.Reset();
         clock->Detach(&vt20);

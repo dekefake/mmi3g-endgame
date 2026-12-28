@@ -55,9 +55,7 @@ CNvH264PredVP1::CNvH264PredVP1()
     hist[3] = 0;
 }
 
-__asm__(".set _ZTV6ddsp_i, d_082bf962 + 2\n\t"
-        ".set _ZTV14CNvH264PredVP1, d_082bf9ac\n\t"
-        ".global FUN_0824ff20\n\t"
+__asm__(        ".global FUN_0824ff20\n\t"
         ".global FUN_08250040\n\t"
         ".set FUN_0824ff20, _ZN14CNvH264PredVP1C2Ev\n\t"
         ".set FUN_08250040, _ZN14CNvH264PredVP1C1Ev");

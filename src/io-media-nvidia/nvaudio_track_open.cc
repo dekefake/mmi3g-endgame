@@ -159,43 +159,11 @@ struct nv_track {
     unsigned ev_flags;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_bt_mutex[] __asm__("s_082985f8");
-extern const char msg_gr_mutex[] __asm__("s_08298f58");
-extern const char msg_meta[] __asm__("s_082995c0");
-extern const char msg_play[] __asm__("s_08299c54");
-extern const char msg_playing[] __asm__("s_08299c64");
-extern const char msg_no_input[] __asm__("s_08299c74");
-extern const char msg_copying[] __asm__("s_08299ca4");
-extern const char msg_need_targets[] __asm__("s_08299cb4");
-extern const char msg_no_copier[] __asm__("s_08299cdc");
-extern const char msg_copy_launched[] __asm__("s_08299cf4");
-extern const char msg_no_output[] __asm__("s_08299d48");
-extern const char msg_play4[] __asm__("s_08299d64");
-extern const char msg_bt_start[] __asm__("s_08299d6c");
-extern const char msg_mmstart_failed[] __asm__("s_08299d80");
-extern const char msg_mmstart[] __asm__("s_08299d90");
-extern const char msg_play41[] __asm__("s_08299da8");
-extern const char msg_protected[] __asm__("s_08299df0");
-extern const char msg_play_protected[] __asm__("s_08299e04");
-extern const char msg_play5[] __asm__("s_08299e2c");
-extern const char msg_play6[] __asm__("s_08299e34");
-extern const char msg_play_failed[] __asm__("s_08299e4c");
-extern const char msg_eof[] __asm__("s_08299e58");
-extern const char msg_play7[] __asm__("s_08299eac");
-extern const char msg_video_start[] __asm__("s_08299eb4");
-extern const char msg_speed_neg[] __asm__("s_08299ed4");
-extern const char msg_wrap[] __asm__("s_08299f10");
-extern const char msg_wrap_failed[] __asm__("s_08299f4c");
-extern const char msg_seek[] __asm__("s_08299f88");
-extern const char msg_audio_start[] __asm__("s_08299fa0");
-extern const char msg_wrap_ok[] __asm__("s_08299fc0");
-extern const char msg_cdda_start[] __asm__("s_08299ff8");
-extern const char msg_wrap_ok2[] __asm__("s_0829a010");
-extern const char msg_start_failed[] __asm__("s_0829a048");
-extern const char msg_bad_type[] __asm__("s_0829a064");
-extern const char msg_play_end[] __asm__("s_0829a08c");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern const char msg_bt_mutex[] __asm__("a2dp_status_thread_gr_bt_mutex");
+extern const char msg_gr_mutex[] __asm__("nvaudio_on_ptm_gr_gr_mutex");
+extern const char msg_meta[] __asm__("nvaudio_track_copy_collected");
 
 extern "C" {
 long time(long *t);
@@ -244,7 +212,7 @@ int nv_track_open(struct nv_track *t, int x)
     int i;
     long long st;
 
-    TRACE(0, fmt_s, msg_play);
+    TRACE(0, fmt_s, "nVAudio_play");
     memset(&ev, 0, 16);
     nv_io_enable(&t->io, 0);
     if ((t->b.flags & 0x200) || (x == 0 && (t->b.flags & 8) && t->count <= 1)) {
@@ -253,12 +221,12 @@ int nv_track_open(struct nv_track *t, int x)
     }
     if (t->graph->audio || t->graph->video || t->graph->cdda) {
         if (x)
-            graph_set_error(t, 0x20002, msg_playing);
+            graph_set_error(t, 0x20002, "Already playing");
         return -1;
     }
     if (t->a.next_path == 0) {
         if (x)
-            graph_set_error(t, 0x20002, msg_no_input);
+            graph_set_error(t, 0x20002, "input/device not specified or already serviced");
         nv_io_disable(&t->io, 0);
         return -1;
     }
@@ -266,7 +234,7 @@ int nv_track_open(struct nv_track *t, int x)
     if (t->b.flags & 0x80) {
         if (t->a.x28 == 0 || (t->a.flags & 0x100)) {
             if (x)
-                graph_set_error(t, 0x20002, (t->a.flags & 0x100) ? msg_copying : msg_need_targets);
+                graph_set_error(t, 0x20002, (t->a.flags & 0x100) ? "Already copying" : "Need input and output targets specified");
             return -1;
         }
         t->b.flags |= 0x100;
@@ -275,33 +243,33 @@ int nv_track_open(struct nv_track *t, int x)
         if (pthread_create(&t->copy_thread, 0, nv_copier, t) != 0) {
             t->a.flags &= ~0x100;
             if (x)
-                graph_set_error(t, *__get_errno_ptr(), msg_no_copier);
+                graph_set_error(t, *__get_errno_ptr(), "Unable to create copier");
             nv_unlock(t->gr_mutex, msg_gr_mutex);
             return -1;
         }
         t->count = t->pos.speed == 0 ? 2 : 4;
         nvaudio_emit_status(t);
         nv_unlock(t->gr_mutex, msg_gr_mutex);
-        TRACE(0, msg_copy_launched, t->copy_thread, t->src->prio);
+        TRACE(0, "%.8s  (( %d )) Launched copy thread %d at prio %d! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! !\n", t->copy_thread, t->src->prio);
         return 0;
     }
     if (t->output == 0) {
         if (x)
-            graph_set_error(t, 0x20002, msg_no_output);
+            graph_set_error(t, 0x20002, "No output target specified");
         nv_io_disable(&t->io, 0);
         return -1;
     }
-    TRACE(0, fmt_s, msg_play4);
+    TRACE(0, fmt_s, "play 4");
     if (t->src->state == 2 && (t->a.flags & 0x1000) == 0) {
-        TRACE(0, fmt_s, msg_bt_start);
+        TRACE(0, fmt_s, "Starting bt player");
         r = MmStart(t->mm, 0, 0);
         if (r != 0) {
-            TRACE(0, fmt_s, msg_mmstart_failed);
+            TRACE(0, fmt_s, "MMStart failed");
             nv_io_disable(&t->io, 0);
             return -1;
         }
         t->b.flags |= 0x1000;
-        TRACE(0, fmt_s, msg_mmstart);
+        TRACE(0, fmt_s, "4.0.1 MMstart returned");
         if (t->pos.speed == 0 || (r = nv_set_speed(t->mm, t->pos.speed)) == 0) {
             nvaudio_emit_status(t);
             nv_lock(t->bt_mutex, msg_bt_mutex, src_file, 2013);
@@ -310,7 +278,7 @@ int nv_track_open(struct nv_track *t, int x)
         }
     }
     if (t->ev_flags & 2) {
-        TRACE(0, fmt_s, msg_play41);
+        TRACE(0, fmt_s, "play 4.1 -- metadata extract (if not ripping/copying or from BT source)");
         if (t->b.flags & 0x10e4) {
             t->b.flags |= 0x100000;
         } else if (nv_track_load_info(t, t->a.next_path, (char *)t + 0x12c, (char *)t + 0x184, (char *)t + 0x7a0) == 0) {
@@ -318,7 +286,7 @@ int nv_track_open(struct nv_track *t, int x)
             if (t->prot) {
                 if (x) {
                     nv_track_next(t);
-                    graph_set_error(t, nv_check_path(t, 0x40003), msg_protected);
+                    graph_set_error(t, nv_check_path(t, 0x40003), "File is protected");
                 } else {
                     nv_track_next(t);
                     ev.code = nv_check_path(t, 0x40003);
@@ -326,19 +294,19 @@ int nv_track_open(struct nv_track *t, int x)
                     nv_emit(t->owner, 8, &ev, 16);
                 }
                 nv_io_disable(&t->io, 0);
-                TRACE(0, fmt_s, msg_play_protected);
+                TRACE(0, fmt_s, "play failed, content protected!!!!!!!!");
                 return -1;
             }
         }
     }
-    TRACE(0, fmt_s, msg_play5);
+    TRACE(0, fmt_s, "play 5");
     t->state &= ~26;
     e = nv_track_prepare(t, x);
     if (e != 0) {
-        TRACE(0, fmt_s, msg_play6);
+        TRACE(0, fmt_s, "play 6:: prep failed");
         if (x) {
             nv_track_next(t);
-            graph_set_error(t, nv_check_path(t, e), msg_play_failed);
+            graph_set_error(t, nv_check_path(t, e), "Play failed");
         } else {
             nv_track_next(t);
             ev.code = nv_check_path(t, 0x40002);
@@ -349,20 +317,20 @@ int nv_track_open(struct nv_track *t, int x)
         nv_track_flush(t, x);
         return -1;
     }
-    TRACE(0, fmt_s, msg_eof);
+    TRACE(0, fmt_s, "CLEARING EOF_SENT    CLEARING EOF_SENT       CLEARING EOF_SENT  CLEARING EOF_SENT");
     t->a.flags &= ~2;
-    TRACE(0, fmt_s, msg_play7);
+    TRACE(0, fmt_s, "play 7");
     pthread_create(&t->thread, 0, nv_track_thread, t);
     if ((t->b.flags & 96) && nv_track_route(t, x) == -1)
         return -1;
     nv_io_enable(&t->io, 1);
     if (t->graph->video) {
-        TRACE(0, fmt_s, msg_video_start);
+        TRACE(0, fmt_s, "m_spNvmFileVideo->PlayStart()");
         hr = t->graph->video->play_start();
         if (nv_succeeded(hr)) {
             if (t->a.x4 == 0 && t->pos.speed < 0) {
                 t->a.x4 = t->pos.len;
-                TRACE(0, fmt_s, msg_speed_neg);
+                TRACE(0, fmt_s, "SPEED NEGATIVE::       JUMP TO END AND PLAY BACKWARDS!!!");
             }
             if (t->a.x4 != 0) {
                 r = 0;
@@ -374,14 +342,14 @@ int nv_track_open(struct nv_track *t, int x)
                         st >>= 1;
                     if (r > 3)
                         st >>= 1;
-                    TRACE(0, msg_wrap, st / 90, t->pos.speed);
+                    TRACE(0, "%.8s  (( %d )) WRAP_BACK setting time to %lld, speed %d!!!\n", st / 90, t->pos.speed);
                     hr = t->graph->video->set_position(st);
                     i += 5000;
                 } while (nv_failed(hr) && r++ <= 4);
                 if (nv_failed(hr)) {
-                    TRACE(0, msg_wrap_failed, t->pos.len - i);
+                    TRACE(0, "%.8s  (( %d )) WRAP BACK FAILED!, couldn't jump to %lld\n", t->pos.len - i);
                     if (x) {
-                        graph_set_error(t, 0x50001, msg_seek);
+                        graph_set_error(t, 0x50001, "Can't seek to position");
                     } else {
                         nv_track_next(t);
                         memset(&ev, 0, 16);
@@ -401,12 +369,12 @@ int nv_track_open(struct nv_track *t, int x)
                 nv_emit(t->owner, 12, &vs, 12);
         }
     } else if (t->graph->audio) {
-        TRACE(0, fmt_s, msg_audio_start);
+        TRACE(0, fmt_s, "m_spNvmFileAudio->PlayStart()");
         hr = t->graph->audio->play_start();
         if (nv_succeeded(hr) && t->mm == 0) {
             if (t->a.x4 == 0 && t->pos.speed < 0) {
                 t->a.x4 = t->pos.len;
-                TRACE(0, fmt_s, msg_speed_neg);
+                TRACE(0, fmt_s, "SPEED NEGATIVE::       JUMP TO END AND PLAY BACKWARDS!!!");
             }
             if (t->a.x4 != 0) {
                 t->graph->audio->set_speed(0.0f);
@@ -418,14 +386,14 @@ int nv_track_open(struct nv_track *t, int x)
                         st >>= 1;
                     if (i > 3)
                         st >>= 1;
-                    TRACE(0, msg_wrap, st / 90, t->pos.speed);
+                    TRACE(0, "%.8s  (( %d )) WRAP_BACK setting time to %lld, speed %d!!!\n", st / 90, t->pos.speed);
                     hr = t->graph->audio->set_position(st);
                     r += 5000;
                 } while (nv_failed(hr) && i++ <= 4);
                 if (nv_failed(hr)) {
-                    TRACE(0, msg_wrap_failed, t->pos.len - r);
+                    TRACE(0, "%.8s  (( %d )) WRAP BACK FAILED!, couldn't jump to %lld\n", t->pos.len - r);
                     if (x) {
-                        graph_set_error(t, 0x50001, msg_seek);
+                        graph_set_error(t, 0x50001, "Can't seek to position");
                     } else {
                         nv_track_next(t);
                         memset(&ev, 0, 16);
@@ -438,17 +406,17 @@ int nv_track_open(struct nv_track *t, int x)
                     return -1;
                 }
                 t->pos.start = t->pos.len - r;
-                TRACE(0, msg_wrap_ok, t->pos.len - r);
+                TRACE(0, "%.8s  (( %d )) WRAP BACK SUCCEEDED!, jump to %lld OK.\n", t->pos.len - r);
             }
             hr = t->graph->audio->set_speed(t->pos.speed / 1000.0);
         }
     } else if (t->graph->cdda) {
-        TRACE(0, fmt_s, msg_cdda_start);
+        TRACE(0, fmt_s, "m_spCdda->PlayStart()");
         hr = t->graph->cdda->play_start();
         if (nv_succeeded(hr)) {
             if (t->a.x4 == 0 && t->pos.speed < 0) {
                 t->a.x4 = t->pos.len;
-                TRACE(0, fmt_s, msg_speed_neg);
+                TRACE(0, fmt_s, "SPEED NEGATIVE::       JUMP TO END AND PLAY BACKWARDS!!!");
             }
             if (t->a.x4 != 0) {
                 t->graph->cdda->set_speed(0.0f);
@@ -460,13 +428,13 @@ int nv_track_open(struct nv_track *t, int x)
                         st >>= 1;
                     if (i > 3)
                         st >>= 1;
-                    TRACE(0, msg_wrap, st / 90, t->pos.speed);
+                    TRACE(0, "%.8s  (( %d )) WRAP_BACK setting time to %lld, speed %d!!!\n", st / 90, t->pos.speed);
                     hr = t->graph->cdda->set_position(st);
                     r += 5000;
                 } while (nv_failed(hr) && i++ <= 4);
                 if (nv_failed(hr)) {
                     if (x) {
-                        graph_set_error(t, nv_check_path(t, 0x50001), msg_seek);
+                        graph_set_error(t, nv_check_path(t, 0x50001), "Can't seek to position");
                     } else {
                         nv_track_next(t);
                         memset(&ev, 0, 16);
@@ -475,29 +443,29 @@ int nv_track_open(struct nv_track *t, int x)
                     }
                     free(t->a.next_path);
                     t->a.next_path = 0;
-                    TRACE(0, msg_wrap_failed, t->pos.len - r);
+                    TRACE(0, "%.8s  (( %d )) WRAP BACK FAILED!, couldn't jump to %lld\n", t->pos.len - r);
                     nv_track_flush(t, x);
                     return -1;
                 }
                 t->pos.start = t->pos.len - r;
-                TRACE(0, msg_wrap_ok2, t->pos.len - r);
+                TRACE(0, "%.8s  (( %d )) WRAP BACK SUCCEEDED!, jump to %lld OK\n", t->pos.len - r);
             }
             hr = t->graph->cdda->set_speed(t->pos.speed / 1000.0);
         }
     }
     if (nv_failed(hr)) {
-        TRACE(0, fmt_s, msg_start_failed);
+        TRACE(0, fmt_s, "Play or setspeed FAILED!");
         free(t->a.next_path);
         t->a.next_path = 0;
         nv_track_flush(t, x);
         if (x)
-            graph_set_error(t, nv_map_error(0, hr), msg_bad_type);
+            graph_set_error(t, nv_map_error(0, hr), "Play failed (unexpected content type)");
         return -1;
     }
     t->count = t->pos.speed == 0 ? 2 : 4;
     nv_track_next(t);
     nvaudio_emit_status(t);
-    TRACE(0, fmt_s, msg_play_end);
+    TRACE(0, fmt_s, "/nVAudio_play");
     return 0;
 }
 

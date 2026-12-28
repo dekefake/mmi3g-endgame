@@ -13,8 +13,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void avi_trace_tcf(void) __asm__("FUN_08117180");
 void avi_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
@@ -34,8 +34,6 @@ static inline struct nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_bad_avi[] __asm__("s_082b1e24");
-extern const char s_bad_video[] __asm__("s_082b1e44");
 
 struct NvDmxCtl;
 struct NvDmxCtlVt {
@@ -158,11 +156,11 @@ int nv_dmx_parse_chunk(NvDemux *d, unsigned char x)
             long long b = nv_dmx_ts(d, 0);
             long long t = a - b;
             if (t > 2000000) {
-                avi_trace_nop(nv_trace_get(), 3, s_bad_avi);
+                avi_trace_nop(nv_trace_get(), 3, "Badly interleaved avi file..\n");
                 d->x924 = 0;
                 nv_dmx_idx_seek(d, 0);
             } else if (t < -2000000) {
-                avi_trace_nop(nv_trace_get(), 3, s_bad_video);
+                avi_trace_nop(nv_trace_get(), 3, "Badly interleaved video file..\n");
                 d->x924 = 0;
                 nv_dmx_idx_seek(d, 1);
             }

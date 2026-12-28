@@ -1,9 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN6CStateD1Ev=FUN_081fd520 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 */
-__asm__(".set _ZTV7sr_base, 0x082bb68c - 8");
-__asm__(".set _ZTV8sr_owner, 0x082bb72c - 8");
-__asm__(".set _ZTV5CSprm, 0x082c0ab4 - 8");
-__asm__(".set _ZTV6CState, 0x082bb654");
+__asm__(".set _ZTV7sr_base, _ZTV11CControlCmd");
+__asm__(".set _ZTV8sr_owner, _ZTV5CBase");
 __asm__(".set _ZN8sr_mutexD1Ev, FUN_08165400");
 __asm__(".set _ZN8sr_timerD1Ev, FUN_081661c0");
 __asm__(".set _ZN5CGprmD1Ev, FUN_081fd260");

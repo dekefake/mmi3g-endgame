@@ -23,7 +23,7 @@ def main():
 
     data = sorted((l for l in objs if l.split()[1].startswith("v_")), key=position)
     objs = sorted((l for l in objs if l not in data), key=position)
-    for l in data:
+    for l in reversed(data):
         own = spans(l)
         objs.insert(next((i for i, o in enumerate(objs)
                           if any(spans(o).get(sec, (0,))[0] > addr for sec, (addr, _) in own.items())), len(objs)), l)

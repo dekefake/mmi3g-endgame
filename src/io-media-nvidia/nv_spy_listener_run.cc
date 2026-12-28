@@ -14,8 +14,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) throw() __asm__("FUN_080acae0");
@@ -44,8 +44,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_connected[] __asm__("s_082b5b84");
-extern const char s_lost[] __asm__("s_082b5ba8");
 
 static inline bool IsFailed(int er)
 {
@@ -194,14 +192,14 @@ int CNvSpyRequestListenerThread::ThreadProc()
         if (client) {
             client->SetNoDelay(1);
             client->SetBlocking(1);
-            nv_trace_nop(nv_trace_get(), 3, s_connected, addr);
+            nv_trace_nop(nv_trace_get(), 3, "Connected to socket from host %x \n", addr);
             if (!m_bQuit) {
                 void *t = new CNvSpyServerThread(this, client, addr);
                 m_clients.push_back(t);
             } else
                 client->Release();
         } else {
-            nv_trace_print(nv_trace_get(), 3, s_lost);
+            nv_trace_print(nv_trace_get(), 3, "Lost network connection!!!\n");
             m_bQuit = 1;
         }
     }

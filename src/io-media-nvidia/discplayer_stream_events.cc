@@ -23,8 +23,8 @@ struct video_ar {
     short y;
 };
 
-extern int video_sizes[4][2] __asm__("d_082c46bc");
-extern struct video_ar video_ars[4] __asm__("d_082c46dc");
+int video_sizes[4][2] = {{720, 480}, {704, 480}, {352, 480}, {352, 240}};
+struct video_ar video_ars[4] = {{4, 3}, {4, 3}, {4, 3}, {16, 9}};
 
 struct video_event {
     int width;
@@ -75,18 +75,18 @@ struct dp_nav {
     struct iom_graph *graph;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_gr_mutex[] __asm__("s_0829c9c0");
-extern const char str_on_audio[] __asm__("s_0829c9d8");
-extern const char msg_on_audio[] __asm__("s_0829c9e0");
-extern const char msg_audio_streams[] __asm__("s_0829c9f8");
-extern const char msg_on_audio_end[] __asm__("s_0829ca34");
-extern const char msg_on_video[] __asm__("s_0829ca40");
-extern const char msg_ar_index[] __asm__("s_0829ca48");
-extern const char msg_on_video_end[] __asm__("s_0829ca80");
-extern const char msg_on_angle[] __asm__("s_0829ca8c");
-extern const char msg_on_angle_end[] __asm__("s_0829ca94");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_gr_mutex[] __asm__("discplayer_dvd_attr_gr_mutex");
+extern const char discplayer_stream_events_on_audio[] = "OnAudio";
+extern const char discplayer_stream_events_on_audio2[] = "%.8s  (( %d )) OnAudio\n";
+extern const char discplayer_stream_events_audio_streams[] = "%.8s  (( %d )) %s: uAudioStream = %u, uAudioStreams = %u\n";
+extern const char discplayer_stream_events_on_audio_end[] = "/OnAudio";
+extern const char discplayer_stream_events_on_video[] = "OnVideo";
+extern const char discplayer_stream_events_ar_index[] = "%.8s  (( %d )) ar index is %d (0,1,2 == 4:3, 3== 16:9)\n";
+extern const char discplayer_stream_events_on_video_end[] = "/OnVideo";
+extern const char discplayer_stream_events_on_angle[] = "OnAngle";
+extern const char discplayer_stream_events_on_angle_end[] = "/OnAngle";
 
 extern "C" {
 long time(long *t);
@@ -107,15 +107,15 @@ void dp_on_angle(struct dp_nav *n, int x, int angle, int angles, int fa) __asm__
 
 void dp_on_audio(struct dp_nav *n, unsigned stream, unsigned streams, int x)
 {
-    TRACE0(msg_on_audio);
+    TRACE0(discplayer_stream_events_on_audio2);
     dp_mutex_lock(n->graph->gr_mutex, msg_gr_mutex, src_file, 679);
     n->graph->ev.audio_stream = n->audio_stream = stream;
     n->graph->ev.audio_streams = n->audio_streams = streams;
-    TRACE(msg_audio_streams, str_on_audio, stream, streams);
+    TRACE(discplayer_stream_events_audio_streams, discplayer_stream_events_on_audio, stream, streams);
     n->graph->ev.x50 = 16;
     nv_emit(n->graph->owner, 11, &n->graph->ev, 88);
     dp_mutex_unlock(n->graph->gr_mutex, msg_gr_mutex);
-    TRACE(fmt_line, msg_on_audio_end);
+    TRACE(fmt_line, discplayer_stream_events_on_audio_end);
 }
 
 void dp_on_video(struct dp_nav *n, void *v, int x)
@@ -123,7 +123,7 @@ void dp_on_video(struct dp_nav *n, void *v, int x)
     int ar;
     int size;
 
-    TRACE(fmt_line, msg_on_video);
+    TRACE(fmt_line, discplayer_stream_events_on_video);
     ar = vattr_aspect(v);
     size = vattr_size(v);
     n->graph->video.x0c = x;
@@ -132,18 +132,18 @@ void dp_on_video(struct dp_nav *n, void *v, int x)
         n->graph->video.width = video_sizes[size][0];
         n->graph->video.height = video_sizes[size][1];
     }
-    TRACE(msg_ar_index, ar);
+    TRACE(discplayer_stream_events_ar_index, ar);
     if (ar <= 3) {
         n->graph->video.ar_x = video_ars[ar].x;
         n->graph->video.ar_y = video_ars[ar].y;
     }
     nv_emit(n->graph->owner, 12, &n->graph->video, 12);
-    TRACE(fmt_line, msg_on_video_end);
+    TRACE(fmt_line, discplayer_stream_events_on_video_end);
 }
 
 void dp_on_angle(struct dp_nav *n, int x, int angle, int angles, int fa)
 {
-    TRACE(fmt_line, msg_on_angle);
+    TRACE(fmt_line, discplayer_stream_events_on_angle);
     dp_mutex_lock(n->graph->gr_mutex, msg_gr_mutex, src_file, 732);
     n->graph->title = n->graph->ev.x10;
     n->graph->x_fa = fa;
@@ -152,5 +152,5 @@ void dp_on_angle(struct dp_nav *n, int x, int angle, int angles, int fa)
     n->graph->ev.x50 = 8;
     nv_emit(n->graph->owner, 11, &n->graph->ev, 88);
     dp_mutex_unlock(n->graph->gr_mutex, msg_gr_mutex);
-    TRACE(fmt_line, msg_on_angle_end);
+    TRACE(fmt_line, discplayer_stream_events_on_angle_end);
 }

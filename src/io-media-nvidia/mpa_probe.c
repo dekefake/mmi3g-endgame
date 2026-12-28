@@ -6,11 +6,7 @@ int strncmp(const char *, const char *, unsigned);
 char *strrchr(const char *, int);
 int strnicmp(const char *, const char *, unsigned);
 
-extern const char s_id3[] __asm__("s_082a45ec");
-extern const char s_mp1[] __asm__("s_082a45f0");
-extern const char s_mp2[] __asm__("s_082a45f8");
-extern const char s_mp3[] __asm__("s_082a4600");
-extern const char s_mpa[] __asm__("s_082a4608");
+const char mpa_probe_id3[] = "ID3";
 
 struct strm_ops {
     int pad0[2];
@@ -48,7 +44,7 @@ ret0:
         free(buf);
         goto ret0;
     }
-    if (!strncmp((char *)buf, s_id3, 3)) {
+    if (!strncmp((char *)buf, mpa_probe_id3, 3)) {
         found = 0;
         tag = (buf[6] << 21) | (buf[7] << 14)
             | (buf[8] << 7) | buf[9];
@@ -70,8 +66,8 @@ ret0:
             return 80;
         }
         ext = strrchr(st->name, '.');
-        if (ext && (!strnicmp(ext, s_mp1, 4) || !strnicmp(ext, s_mp2, 4)
-                    || !strnicmp(ext, s_mp3, 4) || !strnicmp(ext, s_mpa, 4)))
+        if (ext && (!strnicmp(ext, ".mp1", 4) || !strnicmp(ext, ".mp2", 4)
+                    || !strnicmp(ext, ".mp3", 4) || !strnicmp(ext, ".mpa", 4)))
             return 40;
         return 20;
     }

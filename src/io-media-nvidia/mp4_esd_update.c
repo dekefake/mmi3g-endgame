@@ -39,7 +39,6 @@ typedef struct gs_Esdu {
     void *ext;
 } gs_Esdu;
 
-extern const char s_082bc354[] __asm__("s_082bc354");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -70,7 +69,7 @@ int mp4_create_esd_update(u32 tag, u32 size, u32 bytes_read, gs_Desc **out)
     }
     self->tag = tag;
     self->size = size;
-    self->name = s_082bc354;
+    self->name = "MP4ESDescriptorUpdate";
     self->bytes_read = bytes_read;
     self->create_from = gs_esdu_read;
     self->calc_size = gs_esdu_calc_size;

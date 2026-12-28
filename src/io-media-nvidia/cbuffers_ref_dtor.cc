@@ -1,12 +1,13 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueIP9cbref_bufEC1EP12hc_QListenerj=FUN_081076a0,_ZN8hc_QueueIP9cbref_bufED1Ev=FUN_08107800 -lsda=FUN_081076a0=d_0837c1a8,FUN_08107800=d_0837c1b2 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueIP9cbref_bufEC1EP12hc_QListenerj=FUN_081076a0,_ZN8hc_QueueIP9cbref_bufED1Ev=FUN_08107800 -lsda=FUN_081076a0=0837c1a8,FUN_08107800=0837c1b2 */
 /* asmtree-syms: _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc _ZdaPv=0x08045984 */
+__asm__(".set vt_CBuffersReference, _ZTV17CBuffersReference + 8");
 void operator delete(void *p) throw();
 
 struct CBuffers {
     void *vt;
 };
 
-extern char cbuffers_reference_vt __asm__("d_082b0ae0");
+extern char cbuffers_reference_vt __asm__("vt_CBuffersReference");
 
 void cbuffers_dtor(CBuffers *p) __asm__("FUN_08105f40");
 

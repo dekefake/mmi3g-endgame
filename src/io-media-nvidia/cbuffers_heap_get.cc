@@ -64,7 +64,7 @@ struct CBuffersHeap {
     int waiting;
 };
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 int q_get(CNvQueue *q, CBuffer **b, int t) __asm__("FUN_08107ae0");
 void mutex_lock(void *m) __asm__("FUN_08165460");

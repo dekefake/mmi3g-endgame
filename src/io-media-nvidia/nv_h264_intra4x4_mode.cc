@@ -51,12 +51,12 @@ struct gi_ctx {
     gi_pb b;
 };
 
-extern const int gi_a_blk[16] __asm__("d_08379764");
-extern const int gi_b_blk[16] __asm__("d_083797a4");
-extern const int gi_a_in[16] __asm__("d_083797e4");
-extern const int gi_b_in[16] __asm__("d_08379824");
-extern const int gi_a8_in[4] __asm__("d_08379864");
-extern const int gi_b8_in[4] __asm__("d_08379874");
+int gi_a_blk[16] = {5, 0, 7, 2, 1, 4, 3, 6, 13, 8, 15, 10, 9, 12, 11, 14};
+int gi_b_blk[16] = {10, 11, 0, 1, 14, 15, 4, 5, 2, 3, 8, 9, 6, 7, 12, 13};
+int gi_a_in[16] = {0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1};
+int gi_b_in[16] = {0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
+int gi_a8_in[4] = {0, 1, 0, 1};
+int gi_b8_in[4] = {0, 0, 1, 1};
 
 int gi_is_inter(int t) __asm__("FUN_0824da40");
 int gi_avail_a(gi_ctx *c, int blk) __asm__("FUN_081e14a0");

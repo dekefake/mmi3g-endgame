@@ -71,7 +71,7 @@ __asm__(".set _ZN9fsq_eventD1Ev, FUN_081659a0");
 __asm__(".set _ZN9fsq_event6handleEv, FUN_08165b40");
 __asm__(".set _ZN9fsq_event4waitEi, FUN_08165a00");
 
-extern unsigned fsq_no_event __asm__("d_082b5314");
+extern unsigned fsq_no_event __asm__("nv_thread_prio_default");
 
 fsq_threading *fsq_threading_get(void) __asm__("FUN_08162ee0");
 int fsq_queue_put(fsq_queue *q, fsq_msg *m, int timeout) __asm__("FUN_081a2700");

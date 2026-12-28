@@ -1,0 +1,47 @@
+/* asmtree-cflags: -gcc=q3.3 -O2 */
+__asm__(".set _ZN18CControlCmdDecoderD0Ev, FUN_08216b80");
+__asm__(".set _ZN18CControlCmdDecoderD1Ev, FUN_08216ba0");
+__asm__(".set _ZN18CControlCmdEncoderD0Ev, FUN_08216b60");
+__asm__(".set _ZN18CControlCmdEncoderD1Ev, FUN_08216b40");
+__asm__(".set _ZN8CControlD0Ev, FUN_08216d20");
+__asm__(".set _ZN8CControlD1Ev, FUN_08216bc0");
+__asm__(".set _ZThn16_N8CControl8ClearPosEv, FUN_08217240");
+__asm__(".set _ZThn16_N8CControlD0Ev, FUN_08216e20");
+__asm__(".set _ZThn16_N8CControlD1Ev, FUN_08216cc0");
+__asm__(".set _ZThn4_N8CControl2F0Ev, FUN_08216e80");
+__asm__(".set _ZThn4_N8CControl2F1Ev, FUN_08216ea0");
+__asm__(".set _ZThn4_N8CControl2F2Ev, FUN_08216ec0");
+__asm__(".set _ZThn4_N8CControl2F3Ev, FUN_08216ee0");
+__asm__(".set _ZThn4_N8CControl2F4Ev, FUN_08216f00");
+__asm__(".set _ZThn4_N8CControl2F5Ev, FUN_08216f20");
+__asm__(".set _ZThn4_N8CControl2F6Ev, FUN_08216f40");
+__asm__(".set _ZThn4_N8CControl2F7Ev, FUN_08216f60");
+__asm__(".set _ZThn4_N8CControl2F8Ev, FUN_08216f80");
+__asm__(".set _ZThn4_N8CControl2F9Ev, FUN_08216fa0");
+__asm__(".set _ZThn4_N8CControl3F10Ev, FUN_08216fc0");
+__asm__(".set _ZThn4_N8CControl3F12Ev, FUN_08217000");
+__asm__(".set _ZThn4_N8CControl3F13Ev, FUN_08217020");
+__asm__(".set _ZThn4_N8CControl3F14Ev, FUN_08217040");
+__asm__(".set _ZThn4_N8CControl3F15Ev, FUN_08217060");
+__asm__(".set _ZThn4_N8CControl3F16Ev, FUN_08217080");
+__asm__(".set _ZThn4_N8CControl3F17Ev, FUN_082170a0");
+__asm__(".set _ZThn4_N8CControl3F18Ev, FUN_082170c0");
+__asm__(".set _ZThn4_N8CControl3F19Ev, FUN_082170e0");
+__asm__(".set _ZThn4_N8CControl3F20Ev, FUN_08217100");
+__asm__(".set _ZThn4_N8CControl3F21Ev, FUN_08217120");
+__asm__(".set _ZThn4_N8CControl3F22Ev, FUN_08217140");
+__asm__(".set _ZThn4_N8CControl3F23Ev, FUN_08217160");
+__asm__(".set _ZThn4_N8CControl3F24Ev, FUN_08217180");
+__asm__(".set _ZThn4_N8CControl3F25Ev, FUN_082171a0");
+__asm__(".set _ZThn4_N8CControl3F26Ev, FUN_082171c0");
+__asm__(".set _ZThn4_N8CControl3F27Ev, FUN_082171e0");
+__asm__(".set _ZThn4_N8CControl3F28Ev, FUN_08217200");
+__asm__(".set _ZThn4_N8CControl6JumpTkEv, FUN_08217220");
+__asm__(".set _ZThn4_N8CControl6ResumeEv, FUN_08216fe0");
+__asm__(".set _ZThn4_N8CControlD0Ev, FUN_08216e60");
+__asm__(".set _ZThn4_N8CControlD1Ev, FUN_08216d00");
+__asm__(".set _ZThn8_N8CControlD0Ev, FUN_08216e40");
+__asm__(".set _ZThn8_N8CControlD1Ev, FUN_08216ce0");
+
+#pragma implementation "control_class.h"
+#include "control_class.h"

@@ -79,7 +79,6 @@ struct sr_obj {
     struct sr_chan *ch;
 };
 
-extern const char s_retry[] __asm__("s_082a3bd8");
 
 int pthread_mutex_lock(void *m);
 int pthread_mutex_unlock(void *m);
@@ -114,7 +113,7 @@ int FUN_0808eea0(struct sr_chan *ch, const struct src_ops *src, void *x)
         ops = p->ops;
         if (ops) {
             v[0] = 1;
-            ops->set(p->s->handle, s_retry, v);
+            ops->set(p->s->handle, "StreamerEnableReadRetry", v);
         }
     }
     l = &ch->link;

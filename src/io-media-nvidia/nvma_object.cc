@@ -27,9 +27,9 @@ struct nvma_ops {
     void *pad0[10];
     int (*op10)(nvma_obj *o, unsigned char x);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 void nvma_rec_update(nvma_rec *r) __asm__("FUN_08150b80");
 int nvma_obj1_destroy(nvma_obj *o) __asm__("FUN_0814d580");
@@ -120,7 +120,7 @@ struct nvma_ops2 {
     void *pad0[9];
     int (*get)(nvma_obj *o, unsigned char x, void *c, void *d);
 };
-extern nvma_ops2 nvma_ops2_obj __asm__("d_082c5474");
+extern nvma_ops2 nvma_ops2_obj __asm__("nvma_disp_ops_obj");
 
 int nvma_obj_get(nvma_obj *o, unsigned char x, void *c, void *d, int *out) __asm__("FUN_08151e00");
 int nvma_obj_get(nvma_obj *o, unsigned char x, void *c, void *d, int *out)

@@ -63,18 +63,13 @@ struct iom_graph {
     int pml_wait;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_stop_mutex[] __asm__("s_0829cae4");
-extern const char msg_pml_wait[] __asm__("s_0829e894");
-extern const char msg_get_sprms_in[] __asm__("s_0829f750");
-extern const char fmt_sprms_error[] __asm__("s_0829f768");
-extern const char msg_sprms_not_playing[] __asm__("s_0829f77c");
-extern const char msg_get_sprms_out[] __asm__("s_0829f7a0");
-extern const char msg_save_state_in[] __asm__("s_0829f7b8");
-extern const char msg_no_restore_data[] __asm__("s_0829f7d0");
-extern const char msg_get_bookmark[] __asm__("s_0829f7f4");
-extern const char msg_save_state_out[] __asm__("s_0829f818");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
+extern const char msg_pml_wait[] __asm__("discplayer_command_pml_wait");
+extern const char discplayer_sprms_get_sprms_in[] = "discplayer_get_sprms";
+extern const char discplayer_sprms_fmt_sprms_error[] = "Get sprms error: %s";
+extern const char discplayer_sprms_sprms_not_playing[] = "Get sprms error: Dvd not playing";
 
 extern "C" {
 long time(long *t);
@@ -102,7 +97,7 @@ int discplayer_get_sprms(struct iom_graph *g, void *buf)
     int hr;
     struct graph_err err;
 
-    TRACEL(0, fmt_line, msg_get_sprms_in);
+    TRACEL(0, fmt_line, discplayer_sprms_get_sprms_in);
     memset(&err, 0, 16);
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 2909);
     if (nvptr_get(g->clock)) {
@@ -118,14 +113,14 @@ int discplayer_get_sprms(struct iom_graph *g, void *buf)
         if ((err.code = dp_map_error(hr)) != 0) {
             err.a = 0;
             err.b = 0;
-            graph_error(g->err_handle, &err, fmt_sprms_error, nv_error_string(hr));
+            graph_error(g->err_handle, &err, discplayer_sprms_fmt_sprms_error, nv_error_string(hr));
         }
     } else {
         err.code = 0x20002;
-        graph_error(g->err_handle, &err, msg_sprms_not_playing);
+        graph_error(g->err_handle, &err, discplayer_sprms_sprms_not_playing);
     }
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
-    TRACEL(0, fmt_line, msg_get_sprms_out);
+    TRACEL(0, fmt_line, "/discplayer_get_sprms");
     return err.code;
 }
 
@@ -133,12 +128,12 @@ int discplayer_save_state(struct iom_graph *g, void *buf, unsigned size)
 {
     struct graph_err err;
 
-    TRACEL(0, fmt_line, msg_save_state_in);
+    TRACEL(0, fmt_line, "discplayer_save_state");
     memset(&err, 0, 16);
     dp_mutex_lock(g->stop_mutex, msg_stop_mutex, src_file, 2939);
     if (!nvptr_get(g->clock)) {
         err.code = 0x20002;
-        graph_error(g->err_handle, &err, msg_no_restore_data);
+        graph_error(g->err_handle, &err, "Disc not playing, no restore data.");
         dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
         return -1;
     }
@@ -151,19 +146,19 @@ int discplayer_save_state(struct iom_graph *g, void *buf, unsigned size)
     dp_uop *uop = nvptr_deref(&dp_nav(g->clock)->player)->uop();
     nv_sync s;
     int hr;
-    TRACEL(0, fmt_line, msg_get_bookmark);
+    TRACEL(0, fmt_line, "pUop->GetBookmark(buf, sync_obj);");
     if (size >= 96) {
         hr = dp_block_wait(&s, uop->get_bookmark(buf, &s));
         if (nv_failed(hr)) {
             err.code = dp_map_error(hr);
-            graph_error(g->err_handle, &err, msg_no_restore_data);
-            TRACEL(0, fmt_line, msg_save_state_out);
+            graph_error(g->err_handle, &err, "Disc not playing, no restore data.");
+            TRACEL(0, fmt_line, "/discplayer_save_state");
             dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
             return -1;
         }
     }
     dp_mutex_unlock(g->stop_mutex, msg_stop_mutex);
-    TRACEL(0, fmt_line, msg_save_state_out);
+    TRACEL(0, fmt_line, "/discplayer_save_state");
     return 96;
 }
 

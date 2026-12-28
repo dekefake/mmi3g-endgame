@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI8h264_frmEC1Ej=FUN_0812b4e0,_ZN8hc_QueueI8h264_frmED1Ev=FUN_0812b660,_ZN8hc_QueueIP8h264_bufEC1EP12hc_QListenerj=FUN_0812b7a0,_ZN8hc_QueueIP8h264_bufED1Ev=FUN_0812b900 -lsda=FUN_0812b4e0=d_0837c3b6,FUN_0812b660=d_0837c3c0,FUN_0812b7a0=d_0837c3c8,FUN_0812b900=d_0837c3d2 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueI8h264_frmEC1Ej=FUN_0812b4e0,_ZN8hc_QueueI8h264_frmED1Ev=FUN_0812b660,_ZN8hc_QueueIP8h264_bufEC1EP12hc_QListenerj=FUN_0812b7a0,_ZN8hc_QueueIP8h264_bufED1Ev=FUN_0812b900 -lsda=FUN_0812b4e0=0837c3b6,FUN_0812b660=0837c3c0,FUN_0812b7a0=0837c3c8,FUN_0812b900=0837c3d2 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc _ZdaPv=0x08045984 */
 struct Frame16 {
     void *d[4];
@@ -133,7 +133,7 @@ int pq_get(PtrQueue *q, void **v, int timeout) __asm__("FUN_0812b1c0");
 int fq_put(FrameQueue *q, const HdMsg *v, int timeout) __asm__("FUN_0812b2a0");
 int fq_get(FrameQueue *q, HdMsg *v, int timeout) __asm__("FUN_0812b380");
 NvSignal *nv_signal_get(void) __asm__("FUN_08162ee0");
-extern int nv_no_done __asm__("d_082b5314");
+extern int nv_no_done __asm__("nv_thread_prio_default");
 void h264dec_dtor(char *p) __asm__("FUN_0812a460");
 void h264dec_ddtor(char *p) __asm__("FUN_0812a6e0");
 

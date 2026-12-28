@@ -14,12 +14,11 @@ static inline int unr_gthr_() { return &pthread_create != 0; }
 #include <bits/stl_function.h>
 #include <bits/basic_string.h>
 
-extern const char s_substr[] __asm__("s_082c1230");
 
 template<> inline std::string std::string::substr(size_type pos, size_type n) const
 {
     if (pos > this->size())
-        __throw_out_of_range(s_substr);
+        __throw_out_of_range("basic_string::substr");
     return basic_string(*this, pos, n);
 }
 
@@ -34,7 +33,7 @@ struct nv_uni {
     nv_uni Mid(unsigned pos, unsigned n) const __asm__("FUN_080ba5c0");
 };
 
-extern const char s_slash[] __asm__("s_082c122c");
+extern const char unc_path_resolve_slash[] = "/";
 int unr_get_path(const nv_uni *p, std::string &s) __asm__("FUN_080b8820");
 int nv_socket_inet_addr(unsigned *out, const char *str) __asm__("FUN_0816e8c0");
 
@@ -45,7 +44,7 @@ int unc_path_resolve(const nv_uni &in, nv_uni &out, unsigned *addr)
     std::string s;
     unr_get_path(&in, s);
     if (s.size() > 1 && s[0] == '/' && s[1] == '/') {
-        std::string::size_type pos = s.find(s_slash, 2);
+        std::string::size_type pos = s.find(unc_path_resolve_slash, 2);
         if (pos != std::string::npos) {
             {
                 std::string host = s.substr(2, pos - 2);

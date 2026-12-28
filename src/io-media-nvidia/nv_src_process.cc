@@ -1,13 +1,13 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: fprintf=0x0804557c _ZNSs6assignEPKcj=0x08044fe8 _ZNSs4_Rep11_S_terminalE=0x08380540 strlen=0x08045d20 */
+extern const char nv_src_process_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
 extern "C" {
 unsigned strlen(const char *s);
 int fprintf(void *f, const char *fmt, ...);
 }
-extern const char s_m_pt[] __asm__("s_082adefc");
-extern const char s_not_m_pt[] __asm__("s_082adf1c");
-extern const char s_assert[] __asm__("s_082adeb8");
-extern const char s_nvptr_h[] __asm__("s_082adf04");
+extern const char s_m_pt[] __asm__("nv_src_d_process_ptr_expr");
+extern const char s_not_m_pt[] __asm__("nv_src_d_process_ptr_null_expr");
+extern const char s_nvptr_h[] __asm__("nv_src_d_process_ptr_file");
 #define NV_STDERR ((void *)0x08380678)
 struct NvStr {
     struct Rep {
@@ -76,12 +76,12 @@ template <class T> struct NvPtr {
     T *m_pT;
     T *operator->()
     {
-        (m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
+        (m_pT) || (fprintf(NV_STDERR, "%s:%d: NV_ASSERT failed: %s\n", s_nvptr_h, 0x85, s_m_pt) && --*(volatile int *)0);
         return m_pT;
     }
     T **operator&()
     {
-        (!m_pT) || (fprintf(NV_STDERR, s_assert, s_nvptr_h, 0x6a, s_not_m_pt) && --*(volatile int *)0);
+        (!m_pT) || (fprintf(NV_STDERR, "%s:%d: NV_ASSERT failed: %s\n", s_nvptr_h, 0x6a, s_not_m_pt) && --*(volatile int *)0);
         return &m_pT;
     }
     T *get() { return m_pT; }

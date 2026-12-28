@@ -5,8 +5,8 @@ extern "C" void *_Znaj(unsigned int n);
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
 struct nv_trace { int x0; int x4; int level; int size; char *buf; };
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 void ipc_trace_tcf(void) __asm__("FUN_08112540");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
@@ -22,12 +22,9 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_pal[] __asm__("s_082b1ae4");
-extern const char s_ntsc[] __asm__("s_082b1ae8");
-extern const char s_switch_fmt[] __asm__("s_082b1af0");
-extern const char s_m_pt[] __asm__("s_082b1738");
-extern const char s_assert[] __asm__("s_082b163c");
-extern const char s_nvptr_h[] __asm__("s_082b165c");
+extern const char s_m_pt[] __asm__("nv_ipc_capture_acquire_m_pt");
+extern const char s_assert[] __asm__("nv_video_ipc_thread_ctor_ptr_fmt");
+extern const char s_nvptr_h[] __asm__("nv_video_ipc_thread_ctor_ptr_file");
 #define NV_STDERR ((void *)0x08380678)
 
 template <class T> struct NvPtr {
@@ -97,7 +94,7 @@ int NvIpcCap::SwitchSource(void *in_, int *res)
     if (b->has_b && changed)
         b->b->stop();
     st.busy = in->src;
-    nv_trace_print(nv_trace_get(), 3, s_switch_fmt, st.busy, in->format == 2 ? s_pal : s_ntsc);
+    nv_trace_print(nv_trace_get(), 3, "NEDL: Switching source to %d (Format = %s)\n", st.busy, in->format == 2 ? "PAL" : "NTSC");
     st.dev->set(6, st.busy != 0);
     NvDisp *d = nv_display_get();
     d->vt->source(d, st.busy);

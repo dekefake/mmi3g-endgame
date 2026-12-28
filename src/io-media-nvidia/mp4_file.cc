@@ -54,7 +54,7 @@ struct Mp4File {
     Mp4Ext *ext;
 };
 
-extern int d_08381fc8;
+extern int mp4_movie_count;
 
 void *mp4_alloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -87,11 +87,11 @@ int mp4_file_close(Mp4File *f)
     if (f->x10)
         f->x10->release(f->x10);
     mp4_free(f);
-    if (d_08381fc8 == 1) {
+    if (mp4_movie_count == 1) {
         mp4_lib_fini_a();
         mp4_lib_fini_b();
     }
-    d_08381fc8--;
+    mp4_movie_count--;
 out:
     return e;
 }
@@ -107,7 +107,7 @@ int mp4_file_open_buf(void *a, unsigned char **buf, void *c)
         goto out;
     }
     f->type = 1;
-    d_08381fc8++;
+    mp4_movie_count++;
     f->moov = 0;
     e = mp4_buf_size(buf, &n);
     if (e)
@@ -130,7 +130,7 @@ int mp4_file_open(void *a, void *b, void *c)
         goto fail;
     }
     f->type = 1;
-    d_08381fc8++;
+    mp4_movie_count++;
     f->moov = 0;
     e = mp4_src_open(b, &f->src);
     if (e)

@@ -99,7 +99,7 @@ int cr_req_shares(cr_link *const l, int kind, const CNvUnicode &n, cr_names &out
     }
 }
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
 ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
 ".set _ZNSt6vectorI10CNvUnicodeSaIS0_EEaSERKS2_, FUN_082453c0\n"
 ".set _ZTV13INvSerializer, 0x082b5f44 - 8\n"

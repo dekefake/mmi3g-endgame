@@ -26,7 +26,6 @@ extern const char s_perm[] __asm__("s_082b5208");
 extern const char s_reg_fail[] __asm__("s_082b5250");
 extern const char s_fb_fail[] __asm__("s_082b528c");
 extern const char s_dup_handle[] __asm__("s_082b52c8");
-extern const char s_shm_fmt[] __asm__("s_082b52fc");
 
 struct nv_map {
     long start;
@@ -72,10 +71,10 @@ struct nv_version {
     int minor;
 };
 
-extern nv_version nv_rm_version __asm__("d_08382300");
-extern char nv_map_mutex[] __asm__("d_08374fb8");
+extern nv_version nv_rm_version __asm__("nv_rm_version");
+extern char nv_map_mutex[] __asm__("nv_map_mutex");
 
-extern nv_clidev *nv_clidevs __asm__("d_08382248");
+extern nv_clidev *nv_clidevs __asm__("nv_clidevs");
 
 void nv_map_unmap(nv_map *m) __asm__("FUN_0815cc60");
 int nv_rm_free_client(nv_clidev *c, int id) __asm__("FUN_0815ccc0");
@@ -113,7 +112,7 @@ void *nv_mmap(int fd, unsigned int region, unsigned long long off, unsigned long
     }
     case 14: {
         char *name = (char *)malloc(32);
-        sprintf(name, s_shm_fmt, id);
+        sprintf(name, "/dev/shmem/NVshm-%04X", id);
         int sfd = shm_open(name, 2, 0777);
         if (sfd >= 0) {
             int prot = 0x300;

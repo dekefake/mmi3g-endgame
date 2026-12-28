@@ -14,8 +14,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nv_spy_trace_tcf(void) __asm__("FUN_0816cb40");
@@ -35,19 +35,19 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_change[] __asm__("s_082b5c98");
-extern const char s_version[] __asm__("s_082b5cac");
-extern const char s_date[] __asm__("s_082b5cb4");
-extern const char s_time[] __asm__("s_082b5cc0");
-extern const char s_build[] __asm__("s_082b5ccc");
-extern const char s_build_fmt[] __asm__("s_082b5cd4");
 extern const char s_ntsc[] __asm__("s_082b5d0c");
 extern const char s_external[] __asm__("s_082b5d18");
 extern const char s_internal[] __asm__("s_082b5d24");
 extern const char s_standard_fmt[] __asm__("s_082b5d30");
 extern const char s_no_health[] __asm__("s_082b5d64");
 
-#define S_SPACE ((const char *)0x082b5c94)
+extern const char nv_spy_version_space[] = " ";
+extern const char nv_spy_version_change[] = "$Change: 3201412 $";
+extern const char nv_spy_version_version[] = "6.0097";
+extern const char nv_spy_version_date[] = "Dec  9 2008";
+extern const char nv_spy_version_time[] = "07:43:41";
+extern const char nv_spy_version_build[] = "0033";
+extern const char nv_spy_version_build_fmt[] = "nMSDK Build %d_%d_%d, Identifier:%s.%s, Timestamp:%s %s";
 #define S_PAL ((const char *)0x082b5d14)
 
 struct NvVideoStd {
@@ -149,11 +149,11 @@ bool nv_spy_get_version(NvSpyHandler *s) __asm__("FUN_0816bfa0");
 bool nv_spy_get_version(NvSpyHandler *const s)
 {
     NvVersionReply *r = &s->ver;
-    r->change = atoi(strstr(s_change, S_SPACE));
+    r->change = atoi(strstr(nv_spy_version_change, nv_spy_version_space));
     r->date = 20081209;
     r->major = 39;
     s->len = 1005;
-    sprintf(s->raw + 0x18, s_build_fmt, atoi(strstr(s_change, S_SPACE)), 39, 20081209, s_version, s_build, s_date, s_time);
+    sprintf(s->raw + 0x18, nv_spy_version_build_fmt, atoi(strstr(nv_spy_version_change, nv_spy_version_space)), 39, 20081209, nv_spy_version_version, nv_spy_version_build, nv_spy_version_date, nv_spy_version_time);
     r->err = 0;
     return true;
 }

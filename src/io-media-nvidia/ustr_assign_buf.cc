@@ -20,7 +20,7 @@ template<> inline unsigned short *char_traits<unsigned short>::move(unsigned sho
 
 typedef std::basic_string<unsigned short> ustr;
 extern template ustr &ustr::_M_replace_safe(ustr::iterator, ustr::iterator, const unsigned short *, const unsigned short *);
-extern const char s_assign[] __asm__("s_082a6d60");
+extern const char s_assign[] __asm__("ustr_assign_buf_assign");
 
 template<> ustr &ustr::assign(const unsigned short *__s, size_type __n)
 {

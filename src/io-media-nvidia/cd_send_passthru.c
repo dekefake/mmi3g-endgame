@@ -66,9 +66,9 @@ struct cd_drive {
     unsigned timeout;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
 #define NV_TRACE (&nv_trace_obj)
-extern char nv_trace_guard __asm__("d_0838079c");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 #define NV_TRACE_GUARD (&nv_trace_guard)
 
 int atexit(void (*fn)(void));
@@ -83,11 +83,7 @@ void cd_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 int cd_check_sense(struct cd_drive *d, void *cmd, void *sense, int *a, int *again, int c) __asm__("FUN_080ab280");
 
-extern const char s_start[] __asm__("s_082a6458");
-extern const char s_stop[] __asm__("s_082a6440");
-extern const char s_bail[] __asm__("s_082a6430");
-extern const char s_cd0[] __asm__("s_082a62a4");
-extern const char s_open_failed[] __asm__("s_082a6470");
+extern const char s_cd0[] __asm__("cd_dev_name_082a62a4");
 
 static __inline__ struct nv_trace *nv_trace_get(void)
 {
@@ -123,7 +119,7 @@ int cd_send_passthru(struct cd_drive *d)
     int good;
     int r;
 
-    clock_read(0, &start, s_start);
+    clock_read(0, &start, "Err clk gettime start");
     for (;;) {
         struct timespec now;
 
@@ -156,16 +152,16 @@ int cd_send_passthru(struct cd_drive *d)
             struct timespec t0, t1;
             int failed = 1;
 
-            clock_read(retry, &t0, s_start);
+            clock_read(retry, &t0, "Err clk gettime start");
             while (failed) {
                 retry++;
                 close(d->fd);
                 usleep(250000);
                 d->fd = open(s_cd0, 0);
                 if (__builtin_expect(d->fd == -1, 1)) {
-                    nv_trace_print(nv_trace_get(), 1, s_open_failed, retry);
+                    nv_trace_print(nv_trace_get(), 1, "CNvAtapiQnx::Open failed %d Retry\n", retry);
                 } else {
-                    clock_read(0, &t1, s_stop);
+                    clock_read(0, &t1, "Err clk gettime stop");
                     failed = 0;
                     if (t1.tv_sec - t0.tv_sec > d->timeout) {
                         d->timed_out = 1;
@@ -182,7 +178,7 @@ int cd_send_passthru(struct cd_drive *d)
             struct timespec t0, t1;
 
             usleep(250000);
-            clock_read(0, &t0, s_start);
+            clock_read(0, &t0, "Err clk gettime start");
             for (;;) {
                 if (!NV_FAILED(d->dev->vt->load(d->dev, d->x172, d->x176, d->x168)))
                     break;
@@ -190,7 +186,7 @@ int cd_send_passthru(struct cd_drive *d)
                     return 0x8000000a;
                 usleep(250000);
                 if (clock_gettime(0, &t1) == -1)
-                    puts(s_stop);
+                    puts("Err clk gettime stop");
                 if (t1.tv_sec - t0.tv_sec > d->timeout) {
                     d->dev->vt->abort(d->dev);
                     d->timed_out = 1;
@@ -202,9 +198,9 @@ int cd_send_passthru(struct cd_drive *d)
             return 0x8000000a;
         retry = 1;
         if (clock_gettime(0, &now) == -1)
-            puts(s_stop);
+            puts("Err clk gettime stop");
         if (__builtin_expect(now.tv_sec - start.tv_sec > d->timeout, 1)) {
-            nv_trace_print(nv_trace_get(), 3, s_bail);
+            nv_trace_print(nv_trace_get(), 3, "Bailing out \n");
             d->timed_out = 1;
             return 0x8000000a;
         }

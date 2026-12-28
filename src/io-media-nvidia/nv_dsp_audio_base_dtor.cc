@@ -6,22 +6,15 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #define __gthread_active_p(x) fr_gthr_##x()
 #include <string>
 
-extern const char nv_rc_expr[] __asm__("s_082b8d34");
-extern const char nv_rc_fmt[] __asm__("s_082b8d58");
-extern const char nv_rc_file[] __asm__("s_082b8d78");
+extern const char nv_rc_expr[] __asm__("nvdec_base_open_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nvdec_base_open_assert_fmt");
+extern const char nv_rc_file[] __asm__("nvdec_base_open_rc_file");
 
 #include "dsp_media_audio_base.h"
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN8INvAudio9ICallbackE, 0x082ab9e4 - 8");
-__asm__(".set _ZTV15CMediaAudioBase, 0x082ad784");
-__asm__(".set _ZTV18CDspMediaAudioBase, 0x082b8b20");
-__asm__(".set _ZTT18CDspMediaAudioBase, 0x082b8c84");
 __asm__(".set _ZN6CMediaD2Ev, FUN_080e0c80");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".set _ZN8CNvEventD1Ev, FUN_081659a0");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b10 - 8");
 __asm__(".global FUN_0818d420\n.set FUN_0818d420, _ZN18CDspMediaAudioBaseD2Ev");
 __asm__(".global FUN_0818dd00\n.set FUN_0818dd00, _ZN18CDspMediaAudioBaseD1Ev");
 __asm__(".global FUN_0818e580\n.set FUN_0818e580, _ZN18CDspMediaAudioBaseD0Ev");

@@ -20,8 +20,6 @@ struct CNvCaps : INvCaps {
     CNvMutex m_mutex;
 };
 
-__asm__(".set _ZTV7INvCaps, 0x082a69f8 - 8");
-__asm__(".set _ZTV7CNvCaps, 0x082a6908 - 8");
 __asm__(".set _ZN8CNvMutexC1Ev, FUN_08165320");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 __asm__(".global FUN_080b0260\n.set FUN_080b0260, _ZN7CNvCapsC2Ev");

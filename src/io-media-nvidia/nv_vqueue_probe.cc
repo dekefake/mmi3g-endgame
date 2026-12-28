@@ -9,9 +9,9 @@ void *operator new[](unsigned int n, const std::nothrow_t &) throw();
 
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
-extern const char nv_ptr_expr[] __asm__("s_082ae484");
-extern const char nv_ptr_fmt[] __asm__("s_082ae3c8");
-extern const char nv_ptr_file[] __asm__("s_082ae48c");
+extern const char nv_ptr_fmt[] __asm__("nv_vqueue_probe_nv_ptr_fmt");
+extern const char nv_ptr_expr[] = "m_pT";
+extern const char nv_ptr_file[] = "common/include/NvPtr.h";
 
 #define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, nv_ptr_fmt, nv_ptr_file, l, s) && --*(volatile int *)0))
 

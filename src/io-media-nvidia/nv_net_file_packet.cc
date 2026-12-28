@@ -6,7 +6,6 @@ struct INvNetFilePacket {
     virtual ~INvNetFilePacket() {}
 };
 
-__asm__(".set _ZTV16INvNetFilePacket, 0x082c2358 - 8");
 
 template <class T> void make(void *p)
 {

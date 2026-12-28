@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -linkonce= */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 fopen=0x08045930 fclose=0x08045990 open=0x08045d38 close=0x08045e10 _ZN16CNvFileHandleQnxC1EPKci=0x08170940 strcat=0x080455a0 strerror=0x080450b4 __get_errno_ptr=0x08045684 _Znaj=0x08044fdc atexit=0x08045b1c _ZnwjRKSt9nothrow_t=0x08045d08 _ZdlPvRKSt9nothrow_t=0x08045c9c _ZSt7nothrow=0x083806d0 _ZN18CNvFileHandleLinuxC1EPKcP4FILEi=0x08171f20 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char nv_rc_expr[] __asm__("s_082b6f14");
-extern const char nv_rc_fmt[] __asm__("s_082b6f38");
-extern const char nv_rc_file[] __asm__("s_082b6f58");
+extern const char nv_rc_expr[] __asm__("nv_file_linux_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_file_linux_assert_fmt");
+extern const char nv_rc_file[] __asm__("nv_file_linux_rc_file");
 #include "nv_file_handle.h"
 
 extern "C" {
@@ -36,8 +36,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) throw() __asm__("FUN_080acae0");
@@ -66,12 +66,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_qt[] __asm__("s_082b69e8");
-extern const char s_qusing[] __asm__("s_082b69ec");
-extern const char s_qopen_err[] __asm__("s_082b6a04");
-extern const char s_lusing[] __asm__("s_082b6a44");
-extern const char s_lopen_err[] __asm__("s_082b6a60");
-extern const char s_qb[] __asm__("s_082b6a9c");
 
 extern "C" {
 int open(const char *path, int oflag, ...);
@@ -110,10 +104,10 @@ int nv_fs_open_qnx(NvFs *fs, const char *path, int access, int mode, INvFile::IH
     }
     switch (__builtin_expect(access, 1)) {
     case 0:
-        strcat(m, s_qb);
+        strcat(m, "b");
         break;
     case 1:
-        strcat(m, s_qt);
+        strcat(m, "t");
         break;
     default:
         return 0x8000000a;
@@ -125,10 +119,10 @@ int nv_fs_open_qnx(NvFs *fs, const char *path, int access, int mode, INvFile::IH
         int fd = open(path, 0);
         if (fd == -1) {
             const int &err = int(*__get_errno_ptr());
-            nv_trace_print(nv_trace_get(), 1, s_qopen_err, path, err, strerror(err));
+            nv_trace_print(nv_trace_get(), 1, "*** Error opening file (%s, O_RDONLY), errno = %d, error = %s\n", path, err, strerror(err));
             return 0x8000000a;
         }
-        nv_trace_nop(nv_trace_get(), 3, s_qusing);
+        nv_trace_nop(nv_trace_get(), 3, "Using CNvFileHandleQnx\n");
         ih = new (std::nothrow) CNvFileHandleQnx(path, fd);
         *out = ih;
         if (!ih) {
@@ -139,10 +133,10 @@ int nv_fs_open_qnx(NvFs *fs, const char *path, int access, int mode, INvFile::IH
         FILE *fp = fopen(path, m);
         if (!fp) {
             const int &err = int(*__get_errno_ptr());
-            nv_trace_print(nv_trace_get(), 1, s_lopen_err, path, m, err, strerror(err));
+            nv_trace_print(nv_trace_get(), 1, "*** Error opening file (%s, %s), errno = %d, error = %s\n", path, m, err, strerror(err));
             return 0x8000000a;
         }
-        nv_trace_nop(nv_trace_get(), 3, s_lusing);
+        nv_trace_nop(nv_trace_get(), 3, "Using CNvFileHandleLinux\n");
         ih = new (std::nothrow) CNvFileHandleLinux(path, fp, mode != 0);
         *out = ih;
         if (!ih) {

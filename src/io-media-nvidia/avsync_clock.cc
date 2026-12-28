@@ -11,8 +11,8 @@ struct gt_trace {
     char *buf;
 };
 
-extern gt_trace gt_trace_obj __asm__("d_083807ac");
-extern char gt_trace_guard __asm__("d_0838079c");
+extern gt_trace gt_trace_obj __asm__("nv_trace_obj");
+extern char gt_trace_guard __asm__("nv_trace_guard");
 
 void gt_trace_print(gt_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void gt_trace_tcf(void) __asm__("FUN_082267e0");
@@ -32,16 +32,7 @@ static inline gt_trace *gt_trace_get(void)
     return &gt_trace_obj;
 }
 
-extern const char gt_s_destroy[] __asm__("s_082bc3dc");
-extern const char gt_s_attach[] __asm__("s_082bc3fc");
-extern const char gt_s_create[] __asm__("s_082bc41c");
-extern const char gt_s_detach[] __asm__("s_082bc43c");
-extern const char gt_s_start[] __asm__("s_082bc45c");
-extern const char gt_s_set_speed[] __asm__("s_082bc474");
-extern const char gt_s_get_speed[] __asm__("s_082bc490");
-extern const char gt_s_set_clock[] __asm__("s_082bc4ac");
-extern const char gt_s_get_clock[] __asm__("s_082bc4c8");
-extern const char gt_s_abort[] __asm__("s_082bc4e4");
+extern const char gt_s_destroy[] __asm__("avsync_ctor_gs_s_destroy");
 
 int nvTiAVSyncCreateClock(void *ctx, void **clock) __asm__("FUN_08226840");
 int nvTiAVSyncAttachCodec(void *ctx, void *clock, void *codec) __asm__("FUN_08226980");
@@ -84,12 +75,12 @@ int gt_avsync::Attach(void *codec)
         return 0x8000000e;
     if (!clock) {
         if (__builtin_expect(nvTiAVSyncCreateClock(ctx, &clock) != 0, 0)) {
-            gt_trace_print(gt_trace_get(), 1, gt_s_create);
+            gt_trace_print(gt_trace_get(), 1, "nvTiAVSyncCreateClock failed\n");
             return 0x8000000a;
         }
     }
     if (__builtin_expect(nvTiAVSyncAttachCodec(ctx, clock, codec) != 0, 0)) {
-        gt_trace_print(gt_trace_get(), 1, gt_s_attach);
+        gt_trace_print(gt_trace_get(), 1, "nvTiAVSyncAttachCodec failed\n");
         return 0x8000000a;
     }
     return 0;
@@ -102,7 +93,7 @@ int gt_avsync::Detach(void *codec)
     if (__builtin_expect(!clock, 0))
         return 0x8000000a;
     if (__builtin_expect(nvTiAVSyncDetachCodec(ctx, clock, codec) != 0, 0)) {
-        gt_trace_print(gt_trace_get(), 1, gt_s_detach);
+        gt_trace_print(gt_trace_get(), 1, "nvTiAVSyncDetachCodec failed\n");
         return 0x8000000a;
     }
     return 0;
@@ -113,7 +104,7 @@ int gt_avsync::Start()
     if (__builtin_expect(!clock, 0))
         return 0x8000000a;
     if (__builtin_expect(nvTiAVSyncStart(ctx, clock) != 0, 0)) {
-        gt_trace_print(gt_trace_get(), 1, gt_s_start);
+        gt_trace_print(gt_trace_get(), 1, "nvTiAVSyncStart failed\n");
         return 0x8000000a;
     }
     return 0;
@@ -124,7 +115,7 @@ int gt_avsync::SetSpeed()
     if (__builtin_expect(!clock, 0))
         return 0x8000000a;
     if (__builtin_expect(nvTiAVSyncSetSpeed(ctx, clock) != 0, 0)) {
-        gt_trace_print(gt_trace_get(), 1, gt_s_set_speed);
+        gt_trace_print(gt_trace_get(), 1, "nvTiAVSyncSetSpeed failed\n");
         return 0x8000000a;
     }
     return 0;
@@ -135,7 +126,7 @@ int gt_avsync::GetSpeed(void *speed)
     if (__builtin_expect(!clock, 0))
         return 0x8000000a;
     if (__builtin_expect(nvTiAVSyncGetSpeed(ctx, clock, speed) != 0, 0)) {
-        gt_trace_print(gt_trace_get(), 1, gt_s_get_speed);
+        gt_trace_print(gt_trace_get(), 1, "nvTiAVSyncGetSpeed failed\n");
         return 0x8000000a;
     }
     return 0;
@@ -146,7 +137,7 @@ int gt_avsync::SetClock(long long t)
     if (__builtin_expect(!clock, 0))
         return 0x8000000a;
     if (__builtin_expect(nvTiAVSyncSetClock(ctx, clock, t) != 0, 0)) {
-        gt_trace_print(gt_trace_get(), 1, gt_s_set_clock);
+        gt_trace_print(gt_trace_get(), 1, "nvTiAVSyncSetClock failed\n");
         return 0x8000000a;
     }
     return 0;
@@ -157,7 +148,7 @@ int gt_avsync::GetClock(long long *t)
     if (__builtin_expect(!clock, 0))
         return 0x8000000a;
     if (__builtin_expect(nvTiAVSyncGetClock(ctx, clock, t) != 0, 0)) {
-        gt_trace_print(gt_trace_get(), 1, gt_s_get_clock);
+        gt_trace_print(gt_trace_get(), 1, "nvTiAVSyncGetClock failed\n");
         return 0x8000000a;
     }
     return 0;
@@ -168,7 +159,7 @@ int gt_avsync::Abort()
     if (__builtin_expect(!clock, 0))
         return 0x8000000a;
     if (__builtin_expect(nvTiAVSyncAbort(ctx, clock) != 0, 0)) {
-        gt_trace_print(gt_trace_get(), 1, gt_s_abort);
+        gt_trace_print(gt_trace_get(), 1, "nvTiAVSyncAbort failed\n");
         return 0x8000000a;
     }
     return 0;

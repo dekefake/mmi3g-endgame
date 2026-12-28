@@ -8,9 +8,9 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
 #define NV_TRACE (&nv_trace_obj)
-extern char nv_trace_guard __asm__("d_0838079c");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 #define NV_TRACE_GUARD (&nv_trace_guard)
 
 int atexit(void (*fn)(void));
@@ -21,7 +21,6 @@ void *memcpy(void *d, const void *s, unsigned int n);
 void cd_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_cdromread_failed[] __asm__("s_082a6398");
 
 static __inline__ struct nv_trace *nv_trace_get(void)
 {
@@ -199,7 +198,7 @@ int cd_cdromread(struct cd_drive *d, int lba, int n, int *hdr)
     r = devctl(d->fd, 0xc00c0c3d, hdr, n * 2352, 0);
     if (r == 0)
         return 0;
-    nv_trace_print(nv_trace_get(), 1, s_cdromread_failed, r, lba);
+    nv_trace_print(nv_trace_get(), 1, "QNX DCMD_CAM_CDROMREAD devctl failed %d (Sector Number = %d)\n", r, lba);
     return 0x8000000b;
 }
 

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: s_082b3280=0x082b3280 */
+/* asmtree-syms: "ESD"=0x082b3280 */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -40,7 +40,6 @@ struct Mp4EsdAtom : Mp4Atom {
     Mp4Desc *descriptor;
 };
 
-extern const char s_082b3280[] __asm__("s_082b3280");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -69,7 +68,7 @@ int mp4_create_esds_atom(Mp4EsdAtom **outAtom)
         goto bail;
     }
     self->type = 0x65736473;
-    self->name = s_082b3280;
+    self->name = "ESD";
     self->create_from = esds_read;
     self->destroy = esds_destroy;
     self->calc_size = esds_calc_size;

@@ -33,7 +33,6 @@ struct CNvMixer : INvMixer {
     int m5() { return 0; }
 };
 
-__asm__(".set _ZTV8INvMixer, 0x082a60c0 - 8");
 
 template <class T> void make(void *p)
 {

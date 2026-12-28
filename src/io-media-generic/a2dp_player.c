@@ -1,6 +1,5 @@
 #include <errno.h>
 #include <pthread.h>
-#include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
@@ -43,15 +42,6 @@ struct a2dp {
 };
 
 int a2dp_spare;
-
-void a2dp_error(struct a2dp *g, int code, const char *fmt, ...)
-{
-    struct errinfo e = { code };
-    va_list ap;
-
-    va_start(ap, fmt);
-    graph_verror(g->errors, &e, fmt, ap);
-}
 
 static const char *setting(const struct options *global, const struct settings *s, const char *name)
 {

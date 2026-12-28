@@ -13,8 +13,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
@@ -35,11 +35,11 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_cdx_clearing[] __asm__("s_082b9b5c");
-extern const char s_cdx_setcont[] __asm__("s_082b9b48");
-extern const char s_cdx_setting[] __asm__("s_082b9b7c");
-extern const char s_cdx_range[] __asm__("s_082b9b08");
-extern const char s_cdx_notconf[] __asm__("s_082b9ba8");
+extern const char nv_cdda_demux_cont_cdx_setcont[] = "SetContinuousPlay";
+extern const char nv_cdda_demux_cont_cdx_clearing[] = "%s: Clearing track boundaries\n";
+extern const char nv_cdda_demux_cont_cdx_setting[] = "%s: Setting track %u boundaries to %u, %u\n";
+extern const char nv_cdda_demux_cont_cdx_notconf[] = "*** CddaDemux: Not configured!\n";
+extern const char s_cdx_range[] __asm__("nv_cdda_demux_cont_vector_access_out_of");
 
 typedef std::vector<unsigned int> cdx_vec4;
 
@@ -69,18 +69,18 @@ struct cdx_demux {
 int cdx_demux::set_continuous_play(int clear)
 {
     if (__builtin_expect(!config, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_cdx_notconf);
+        nv_trace_print(nv_trace_get(), 1, nv_cdda_demux_cont_cdx_notconf);
         return 0x8000000a;
     }
     if (clear) {
-        nv_trace_nop(nv_trace_get(), 3, s_cdx_clearing, s_cdx_setcont);
+        nv_trace_nop(nv_trace_get(), 3, nv_cdda_demux_cont_cdx_clearing, nv_cdda_demux_cont_cdx_setcont);
         start = 0;
         end = 0;
     } else {
         unsigned idx = --std::upper_bound(starts.begin(), starts.end(), pos) - starts.begin();
         start = cdx_at(starts, idx);
         end = cdx_at(starts, idx) + cdx_at(lengths, idx);
-        nv_trace_nop(nv_trace_get(), 3, s_cdx_setting, s_cdx_setcont, idx, start, end);
+        nv_trace_nop(nv_trace_get(), 3, nv_cdda_demux_cont_cdx_setting, nv_cdda_demux_cont_cdx_setcont, idx, start, end);
     }
     return 0;
 }

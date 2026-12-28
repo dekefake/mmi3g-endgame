@@ -1,5 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZdlPv=0x08045420 */
+__asm__(".set vt_CNvmRenderManagerIpc, _ZTV20CNvmRenderManagerIpc + 8");
+__asm__(".set vt_INvmRenderManager, _ZTV17INvmRenderManager + 8");
 struct NvRgba {
     unsigned char r;
     unsigned char g;
@@ -54,8 +56,8 @@ struct CNvmRenderManagerIpc {
     int x8;
 };
 
-extern char ipc_vt[] __asm__("d_082b13f8");
-extern char irm_vt[] __asm__("d_082b1cd4");
+extern char ipc_vt[] __asm__("vt_CNvmRenderManagerIpc");
+extern char irm_vt[] __asm__("vt_INvmRenderManager");
 
 int CNvmRenderManager:: f3()
 {

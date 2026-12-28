@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: memcpy=0x0804524c s_082b3258=0x082b3258 s_082b3264=0x082b3264 */
+/* asmtree-syms: memcpy=0x0804524c "free space"=0x082b3258 "data"=0x082b3264 */
 typedef unsigned u32;
 typedef unsigned char u8;
 typedef unsigned long long u64;
@@ -32,8 +32,6 @@ typedef struct Mp4Atom {
 } Mp4Atom;
 
 void *memcpy(void *d, const void *s, unsigned n);
-extern const char s_082b3258[] __asm__("s_082b3258");
-extern const char s_082b3264[] __asm__("s_082b3264");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -62,7 +60,7 @@ int mp4_create_free_space_atom(Mp4Atom **outAtom)
         goto bail;
     }
     self->type = 0x66726565;
-    self->name = s_082b3258;
+    self->name = "free space";
     self->destroy = free_destroy;
     self->create_from = free_read;
     self->data = 0;
@@ -125,7 +123,7 @@ int free_read(Mp4Atom *self, Mp4Atom *proto, Mp4Stream *is)
         err = -3;
         if (self->data == 0)
             goto bail;
-        err = is->read_data(is, bytes_to_read, self->data, s_082b3264);
+        err = is->read_data(is, bytes_to_read, self->data, "data");
         if (err)
             goto bail;
         self->bytes_read += bytes_to_read;

@@ -99,7 +99,6 @@ int mp4_serialize_base_fields(Mp4Atom *self, char *buffer) __asm__("FUN_08137300
     buffer += n; \
     self->bytes_written += n;
 
-extern const char s_082b3378[] __asm__("s_082b3378");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -126,7 +125,7 @@ int mp4_create_audio_sample_entry(Mp4AudioSampleEntry **out)
         goto bail;
     }
     self->type = 0x6d703461;
-    self->name = s_082b3378;
+    self->name = "audio sample entry";
     self->create_from = mp4_mp4a_read;
     self->destroy = mp4_mp4a_destroy;
     self->calc_size = mp4_mp4a_calc_size;

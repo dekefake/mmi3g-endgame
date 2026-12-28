@@ -24,7 +24,7 @@ struct nv_fifo_ops {
     void *pad0[4];
     int (*create_obj)(nv_gr *g, int chid, int cls, int *handle);
 };
-extern nv_fifo_ops nv_fifo_ops_obj __asm__("d_082c5438");
+extern nv_fifo_ops nv_fifo_ops_obj __asm__("nv_fifo_ops_obj");
 
 struct nv_gr_ops {
     char pad0[12];

@@ -1,11 +1,11 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -lsda=_ZN4gp_XC2Ei=d_0837e518,_ZN4gp_XC1Ei=d_0837e520 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -lsda=_ZN4gp_XC2Ei=0837e518,_ZN4gp_XC1Ei=0837e520 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-__asm__("_ZTV4gp_A = 0x082bb684");
-__asm__("_ZTV4gp_B = 0x082bb69c");
-__asm__("_ZTV4gp_C = 0x082bb724");
-__asm__("_ZTV5gp_A1 = 0x082bbda8");
-__asm__("_ZTV5gp_B1 = 0x082c0bb4");
-__asm__("_ZTV4gp_X = 0x082bbc3c");
+__asm__(".set _ZTV4gp_A, _ZTV11CControlCmd");
+__asm__(".set _ZTV4gp_B, _ZTV7INavCmd");
+__asm__(".set _ZTV4gp_C, _ZTV5CBase");
+__asm__(".set _ZTV5gp_A1, _ZTV18CControlCmdDecoder");
+__asm__(".set _ZTV5gp_B1, _ZTV14CNavCmdDecoder");
+__asm__(".set _ZTV4gp_X, _ZTV8CControl");
 __asm__(".set _ZN4gp_DC2Eii, FUN_08165e60");
 __asm__(".set _ZN4gp_DD2Ev, FUN_08165fe0");
 

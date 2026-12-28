@@ -3,7 +3,7 @@
 extern "C" void *calloc(unsigned int n, unsigned int size);
 extern "C" void free(void *p);
 
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_mem {
     unsigned char id;
@@ -58,7 +58,7 @@ struct nvma_ops {
     void *pad24[7];
     nvma_ctx_ops ctx;
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 struct nvma_obj8 {
     int type;

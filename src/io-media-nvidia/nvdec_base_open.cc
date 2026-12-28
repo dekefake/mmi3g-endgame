@@ -11,8 +11,8 @@ struct fp_trace {
     char *buf;
 };
 
-extern fp_trace fp_trace_obj __asm__("d_083807ac");
-extern char fp_trace_guard __asm__("d_0838079c");
+extern fp_trace fp_trace_obj __asm__("nv_trace_obj");
+extern char fp_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void fp_dec_trace_tcf(void) __asm__("FUN_0818f6c0");
@@ -42,11 +42,6 @@ static inline fp_trace *fp_trace_get(void)
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 
-extern const char fp_s_boot[] __asm__("s_082b8df0");
-extern const char fp_s_reopen[] __asm__("s_082b8e08");
-extern const char fp_s_conf[] __asm__("s_082b8e34");
-extern const char fp_s_load[] __asm__("s_082b8e54");
-extern const char fp_s_inst[] __asm__("s_082b8e70");
 
 struct FpNotify;
 struct FpNotifyVt {
@@ -117,11 +112,11 @@ int fp_dec_open(FpMedia *const m, int cfg)
     m->priv.dsp = fp_dsp_get();
     err = fp_dsp_boot(m->priv.dsp);
     if (NV_FAILED(err)) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_boot);
+        fp_trace_print(fp_trace_get(), 1, "*** Unable to boot DSP\n");
         return err;
     }
     if (m->priv.sink) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_reopen);
+        fp_trace_print(fp_trace_get(), 1, "*** Trying to open codec without closing!\n");
         m->priv.sink->Stop();
         m->priv.sink->Close();
         delete m->priv.sink;
@@ -129,17 +124,17 @@ int fp_dec_open(FpMedia *const m, int cfg)
     }
     m->priv.sink = new (std::nothrow) FpSink(m->priv.dsp);
     if (__builtin_expect(!m->priv.sink, 0)) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_inst);
+        fp_trace_print(fp_trace_get(), 1, "*** Unable to instantiate decoder instance\n");
         return 0x80000010;
     }
     err = m->priv.sink->SetInfo(fp_base_mode(m));
     if (NV_FAILED(err)) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_conf);
+        fp_trace_print(fp_trace_get(), 1, "*** Unable to set audio conf\n");
         return err;
     }
     err = m->priv.sink->Load(m->priv.open_name.c_str(), fp_base_mode(m)->xc, cfg);
     if (NV_FAILED(err)) {
-        fp_trace_print(fp_trace_get(), 1, fp_s_load);
+        fp_trace_print(fp_trace_get(), 1, "*** Unable to load codec\n");
         return err;
     }
     return 0;

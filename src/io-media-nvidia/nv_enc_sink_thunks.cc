@@ -1,5 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZdaPv=0x08045984 _ZdlPv=0x08045420 */
+__asm__(".set vt_INvRefCount, _ZTV11INvRefCount + 8");
+__asm__(".set vt_CMediaAudioICallback, _ZTVN11CMediaAudio9ICallbackE + 8");
+__asm__(".set vt_CDemuxICallback, _ZTVN6CDemux9ICallbackE + 8");
 struct nv_trace {
     int x0;
     int x4;
@@ -8,11 +11,11 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_mutex_obj __asm__("d_08380ee0");
-extern char vt_689c __asm__("d_082a689c");
-extern char vt_9b2c __asm__("d_082a9b2c");
-extern char vt_9b08 __asm__("d_082a9b08");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
+extern char vt_689c __asm__("vt_INvRefCount");
+extern char vt_9b2c __asm__("vt_CMediaAudioICallback");
+extern char vt_9b08 __asm__("vt_CDemuxICallback");
 
 extern "C" {
 void _ZdaPv(void *p);

@@ -1,11 +1,6 @@
 /* asmtree-cflags: -gcc=2.95 -O1 */
 /* asmtree-syms: strlen=0x08045d20 wctomb=0x0804539c strncmp=0x0804572c strtol=0x080454bc memcpy=0x0804524c _Mbcurmax=0x083805ac */
 extern char _Mbcurmax;
-extern const char str_amp[] __asm__("s_082a1790");
-extern const char str_gt[] __asm__("s_082a1798");
-extern const char str_lt[] __asm__("s_082a179c");
-extern const char str_apos[] __asm__("s_082a17a0");
-extern const char str_quot[] __asm__("s_082a17a8");
 
 unsigned strlen(const char *s);
 int wctomb(char *s, int wc);
@@ -42,15 +37,15 @@ int xml_unescape(const char *s, int n, char *out, int max)
                 ;
             if (p[i] != ';')
                 break;
-            if (strncmp(p, str_amp, 4) == 0)
+            if (strncmp(p, "amp;", 4) == 0)
                 c = '&';
-            else if (strncmp(p, str_gt, 3) == 0)
+            else if (strncmp(p, "gt;", 3) == 0)
                 c = '>';
-            else if (strncmp(p, str_lt, 3) == 0)
+            else if (strncmp(p, "lt;", 3) == 0)
                 c = '<';
-            else if (strncmp(p, str_apos, 5) == 0)
+            else if (strncmp(p, "apos;", 5) == 0)
                 c = '\'';
-            else if (strncmp(p, str_quot, 5) == 0)
+            else if (strncmp(p, "quot;", 5) == 0)
                 c = '"';
             else if (*p == '#') {
                 base = 10;

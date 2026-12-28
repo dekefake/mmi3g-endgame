@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-extern int ge_no_tag __asm__("d_082b5314");
+extern int ge_no_tag __asm__("nv_thread_prio_default");
 
 struct ge_item {
     int cmd;

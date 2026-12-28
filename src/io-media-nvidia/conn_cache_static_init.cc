@@ -34,8 +34,8 @@ static inline void ci_vec_init(ci_vec_words *w, const std::allocator<ci_ent> &)
     w->end = 0;
 }
 
-extern ci_vec ci_list __asm__("d_08383448");
-extern ci_lock ci_mutex __asm__("d_08383454");
+extern ci_vec ci_list __asm__("cr_list");
+extern ci_lock ci_mutex __asm__("cr_mutex");
 
 void ci_static_init(int init, int prio) __asm__("FUN_08273d80");
 void ci_static_init(int init, int prio)

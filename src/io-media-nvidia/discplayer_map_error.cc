@@ -26,16 +26,14 @@ struct nv_statvfs {
     char raw[168];
 };
 
-extern const char msg_dsp_mutex[] __asm__("s_0829c42c");
-extern const char src_file[] __asm__("s_0829c444");
-extern const char msg_reset_check[] __asm__("s_0829c4b8");
-extern const char path_video_ts[] __asm__("s_0829c508");
-extern const char path_cd0[] __asm__("s_0829c528");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_no_media[] __asm__("s_0829c548");
-extern const char msg_map_error[] __asm__("s_0829c590");
-extern char dsp_mutex[] __asm__("d_08380778");
-extern char dsp_cond[] __asm__("d_08380780");
+extern const char discplayer_map_error_dsp_mutex[] = "&nv_global.dsp_mutex";
+extern const char discplayer_map_error_src_file[] = "/home/builder/cruisecontrol-bin/projects/mediaware_12.7/svn/services/io-media/graph/nvidia_discplayer/discplayer.cc";
+extern const char discplayer_map_error_reset_check[] = "%.8s  (( %d )) dsp_reset_check:: terming player count at 0 kicking... %d (%p)\n";
+extern const char discplayer_map_error_path_video_ts[] = "/fs/cd0/video_ts/video_ts.ifo";
+extern const char discplayer_map_error_path_cd0[] = "/dev/cd0";
+extern const char discplayer_map_error_fmt_line[] = "%.8s  (( %d )) %s\n";
+extern char dsp_mutex[] __asm__("dsp_mutex");
+extern char dsp_cond[] __asm__("dsp_cond");
 
 extern "C" {
 long time(long *t);
@@ -55,15 +53,15 @@ int dp_map_error(unsigned hr) __asm__("FUN_08063e20");
 
 void dp_dsp_reset_check(struct disc_player *p)
 {
-    dp_mutex_lock(dsp_mutex, msg_dsp_mutex, src_file, 126);
+    dp_mutex_lock(dsp_mutex, discplayer_map_error_dsp_mutex, discplayer_map_error_src_file, 126);
     if (p->flags & 2) {
         p->flags &= ~2;
         if (DBG->dsp_busy > 0 && --NV->dsp_busy == 0) {
-            TRACE(msg_reset_check, DBG->dsp_busy, DBG);
+            TRACE(discplayer_map_error_reset_check, DBG->dsp_busy, DBG);
             pthread_cond_broadcast(dsp_cond);
         }
     }
-    dp_mutex_unlock(dsp_mutex, msg_dsp_mutex);
+    dp_mutex_unlock(dsp_mutex, discplayer_map_error_dsp_mutex);
 }
 
 int dp_map_error(unsigned hr)
@@ -111,10 +109,10 @@ int dp_map_error(unsigned hr)
         }
     } else
         err = 0;
-    if (err != 0x40002 && access(path_video_ts, 0) != 0 && statvfs(path_cd0, &st) == -1) {
-        TRACE(fmt_line, msg_no_media);
+    if (err != 0x40002 && access(discplayer_map_error_path_video_ts, 0) != 0 && statvfs(discplayer_map_error_path_cd0, &st) == -1) {
+        TRACE(discplayer_map_error_fmt_line, "Media not available... No ACCESS or Statvfs !!!!!!!!!!!!!!!!!!!!!!!\n\n");
         err = 0x40001;
     }
-    TRACE(msg_map_error, err, hr);
+    TRACE("%.8s  (( %d )) map error returning %0X for nVErr %0X\n", err, hr);
     return err;
 }

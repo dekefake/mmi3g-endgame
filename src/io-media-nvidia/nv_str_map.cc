@@ -142,7 +142,8 @@ struct FqDevBase {
     void *vt;
 };
 
-extern char fq_dev_vtbl __asm__("d_082b94e4");
+__asm__(".set fq_dev_vtbl, _ZTV7CParser + 8");
+extern char fq_dev_vtbl;
 void fq_base_ctor(FqDevBase *d) __asm__("FUN_081810c0");
 
 void fq_dev_ctor2(FqDevBase *d)

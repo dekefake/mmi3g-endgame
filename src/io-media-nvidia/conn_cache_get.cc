@@ -78,8 +78,6 @@ struct cg_cache {
     unsigned short port;
 };
 
-extern const char cg_assert_msg[] __asm__("s_082c1418");
-extern const char cg_file[] __asm__("s_082c1434");
 void cg_assert_fail(const char *msg, const char *file, int line) __asm__("FUN_08275ce0");
 int cg_purge(cg_cache *c) __asm__("FUN_08274880");
 int cg_create(cg_sock **p) __asm__("FUN_0816fe80");
@@ -89,7 +87,7 @@ static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 
 #define CG_ASSERT_SUCCEEDED(x, line)                              \
     if (NV_FAILED(x)) {                                           \
-        cg_assert_fail(cg_assert_msg, cg_file, line);          \
+        cg_assert_fail("AssertSucceeded failed in", "common/NvUtils/NvConnectionCache.cpp", line);          \
         volatile int cg_crash = *(volatile int *)0;               \
         cg_crash;                                                 \
     }

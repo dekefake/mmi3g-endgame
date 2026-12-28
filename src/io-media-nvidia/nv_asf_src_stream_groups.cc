@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fpcc-struct-return -linkonce=_ZN9CDemuxAsf14OnStreamGroupsILi0EEEiP17NvAsfStreamGroups=FUN_08100920 -lsda=FUN_08100920=d_0837c0ab -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fpcc-struct-return -linkonce=_ZN9CDemuxAsf14OnStreamGroupsILi0EEEiP17NvAsfStreamGroups=FUN_08100920 -lsda=FUN_08100920=0837c0ab -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: _ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj=0x08045ac8 _ZdaPv=0x08045984 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include <map>
 #include <list>
@@ -63,7 +63,7 @@ struct NvGuid {
     bool operator!=(const NvGuid &o) const __asm__("FUN_08117220");
 };
 
-extern const NvGuid g_asf_group_guid __asm__("d_082b21a4");
+extern const NvGuid asf_guids[];
 
 struct NvAsfGroupEntry {
     unsigned short type;
@@ -103,7 +103,7 @@ template NvAvTree::iterator NvAvTree::lower_bound(const unsigned &);
 template <int N> int CDemuxAsf::OnStreamGroups(NvAsfStreamGroups *o)
 {
     for (unsigned i = 0; i < o->count; i++) {
-        if (o->groups[i].id != g_asf_group_guid)
+        if (o->groups[i].id != asf_guids[48])
             continue;
         for (unsigned j = 0; j < o->groups[i].count; j++) {
             if (o->groups[i].entries[j].type != 1)

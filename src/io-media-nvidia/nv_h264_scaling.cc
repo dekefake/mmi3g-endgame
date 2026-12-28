@@ -9,15 +9,12 @@ struct hf_scl_src {
     int use_default8[2];
 };
 
-extern const unsigned char hf_flat4[16];
-extern const unsigned char hf_def4_intra[16];
-extern const unsigned char hf_def4_inter[16];
-extern const unsigned char hf_flat8[64];
-extern const unsigned char hf_def8_intra[64];
-extern const unsigned char hf_def8_inter[64];
-__asm__(".set hf_flat4, d_0837a4c5 + 0xff\n\t.set hf_def4_intra, d_0837a4c5 + 0x10f\n\t"
-        ".set hf_def4_inter, d_0837a4c5 + 0x11f\n\t.set hf_flat8, d_0837a4c5 + 0x12f\n\t"
-        ".set hf_def8_intra, d_0837a4c5 + 0x16f\n\t.set hf_def8_inter, d_0837a4c5 + 0x1af");
+extern const unsigned char hf_flat4[16] __asm__("hf_flat4");
+extern const unsigned char hf_def4_intra[16] __asm__("hf_def4_intra");
+extern const unsigned char hf_def4_inter[16] __asm__("hf_def4_inter");
+extern const unsigned char hf_flat8[64] __asm__("hf_flat8");
+extern const unsigned char hf_def8_intra[64] __asm__("hf_def8_intra");
+extern const unsigned char hf_def8_inter[64] __asm__("hf_def8_inter");
 
 struct hf_scl {
     int present;
@@ -43,7 +40,6 @@ struct hf_zz {
 extern "C" void *memcpy(void *, const void *, unsigned) throw();
 extern const hf_zz hf_zz4[16];
 extern const hf_zz hf_zz8[64];
-__asm__(".set hf_zz4, d_082bfb02 + 2\n\t.set hf_zz8, d_082bfb02 + 0x82");
 
 void hf_scl::sps_lists(hf_scl_src *s)
 {

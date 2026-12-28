@@ -112,7 +112,7 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
 
 extern "C" void _ZdaPv(void *p);
 extern "C" void _ZdlPv(void *p);

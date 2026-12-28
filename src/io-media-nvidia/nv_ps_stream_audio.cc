@@ -1,5 +1,11 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c */
+extern const char nv_ps_stream_audio_empty[] = "";
+extern const char nv_ps_stream_audio_none[] = "-none- ";
+extern const char nv_ps_stream_audio_pes_end_of_stream[] = "PES end of stream (%lx) sample %lu (%ld bytes): pos %lu, pts %s%ld\n";
+extern const char nv_ps_stream_audio_es_sample_bytes_pos[] = "ES %d sample %lu (%ld bytes): pos %lu, time %ld ms\n";
+extern const char nv_ps_stream_audio_es_sample_bytes_pos_[] = "ES %d sample %lu (%ld bytes): pos %lu\n";
+extern const char nv_ps_stream_audio_nvmpegpsstreamparser_invalid_state[] = "NvMpegPsStreamParser: invalid state!\n";
 struct nv_trace {
     int x0;
     int x4;
@@ -8,8 +14,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 int atexit(void (*fn)(void));
@@ -21,9 +27,6 @@ __asm__(".set __divdi3, FUN_08045630");
 void nv_ps_trace_tcf(void) __asm__("FUN_08128520");
 void nv_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 
-extern const char s_mp3[] __asm__("s_082b2688");
-extern const char s_mpeg[] __asm__("s_082b268c");
-extern const char s_audio[] __asm__("s_082b2694");
 
 static inline struct nv_trace *nv_trace_get(void)
 {
@@ -212,7 +215,7 @@ int NvMpegPsStreamParser:: Audio()
         }
     } else
         return Skip();
-    nv_trace_nop(nv_trace_get(), 4, s_audio, fmt == 5 ? s_mp3 : s_mpeg, code, x52, len - hdrlen, x56,
+    nv_trace_nop(nv_trace_get(), 4, "PES %s audio packet (%lx) sample %lu (%ld bytes): pos %lu time %ld ms\n", fmt == 5 ? "mp3" : "mpeg", code, x52, len - hdrlen, x56,
                  x128 ? (int)(Time() / 1000) : 0);
     int r = PayloadPkt(1, hdrlen, 0);
     rc = r;

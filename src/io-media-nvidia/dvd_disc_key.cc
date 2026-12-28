@@ -5,9 +5,9 @@ void *memset(void *d, int c, unsigned int n);
 int fprintf(void *f, const char *fmt, ...);
 }
 
-extern const char s_m_pt[] __asm__("s_082a8abc");
-extern const char s_assert[] __asm__("s_082a8ac4");
-extern const char s_nvptr_h[] __asm__("s_082a8ae4");
+extern const char s_m_pt[] __asm__("dvd_open_m_pt");
+extern const char s_assert[] __asm__("dvd_open_assert");
+extern const char s_nvptr_h[] __asm__("dvd_open_nvptr_h");
 
 #define NV_STDERR ((void *)0x08380678)
 

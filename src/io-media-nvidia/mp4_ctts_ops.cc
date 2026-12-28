@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: s_082b32b8=0x082b32b8 */
+/* asmtree-syms: "decoding offset"=0x082b32b8 */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -36,7 +36,6 @@ struct Mp4CttsAtom : Mp4Atom {
     u32 final_sample_number;
 };
 
-extern const char s_082b32b8[] __asm__("s_082b32b8");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -73,7 +72,7 @@ int mp4_create_ctts_atom(Mp4CttsAtom **outAtom)
     if (err)
         goto bail;
     self->type = 0x63747473;
-    self->name = s_082b32b8;
+    self->name = "decoding offset";
     self->create_from = ctts_read;
     self->destroy = ctts_destroy;
     self->get_offset = ctts_get_offset;

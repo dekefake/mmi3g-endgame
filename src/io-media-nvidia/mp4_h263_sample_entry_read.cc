@@ -49,15 +49,6 @@ struct Mp4H263SampleEntry : Mp4Atom {
     Mp4Atom *d263;
 };
 
-extern const char s_reserved_6[] __asm__("s_082b31a8");
-extern const char s_reserved_16[] __asm__("s_082b31b4");
-extern const char s_reserved_4_0[] __asm__("s_082b31c0");
-extern const char s_reserved_4_1[] __asm__("s_082b31d0");
-extern const char s_reserved_4_2[] __asm__("s_082b31e0");
-extern const char s_reserved_2_0[] __asm__("s_082b31f0");
-extern const char s_reserved_32[] __asm__("s_082b3200");
-extern const char s_reserved_2_1[] __asm__("s_082b320c");
-extern const char s_reserved_2_2[] __asm__("s_082b321c");
 
 int mp4_parse_atom(Mp4Stream *is, Mp4Atom **out) __asm__("FUN_081374e0");
 
@@ -90,18 +81,18 @@ int mp4_h263_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
     err = self->super->create_from(s, proto, is);
     if (err)
         goto bail;
-    GETBYTES(self->reserved_6, 6, s_reserved_6)
+    GETBYTES(self->reserved_6, 6, "reserved_6")
     GET16(self->data_ref_index)
-    GETBYTES(self->reserved_16, 16, s_reserved_16)
+    GETBYTES(self->reserved_16, 16, "reserved_16")
     GET16(self->width)
     GET16(self->height)
-    GETBYTES(self->reserved_4_0, 4, s_reserved_4_0)
-    GETBYTES(self->reserved_4_1, 4, s_reserved_4_1)
-    GETBYTES(self->reserved_4_2, 4, s_reserved_4_2)
-    GETBYTES(self->reserved_2_0, 2, s_reserved_2_0)
-    GETBYTES(self->reserved_32, 32, s_reserved_32)
-    GETBYTES(self->reserved_2_1, 2, s_reserved_2_1)
-    GETBYTES(self->reserved_2_2, 2, s_reserved_2_2)
+    GETBYTES(self->reserved_4_0, 4, "reserved_4_0")
+    GETBYTES(self->reserved_4_1, 4, "reserved_4_1")
+    GETBYTES(self->reserved_4_2, 4, "reserved_4_2")
+    GETBYTES(self->reserved_2_0, 2, "reserved_2_0")
+    GETBYTES(self->reserved_32, 32, "reserved_32")
+    GETBYTES(self->reserved_2_1, 2, "reserved_2_1")
+    GETBYTES(self->reserved_2_2, 2, "reserved_2_2")
     err = mp4_parse_atom(is, &self->d263);
     if (err)
         goto bail;

@@ -2,9 +2,9 @@
 /* asmtree-syms: fprintf=0x0804557c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 
-extern const char s_m_pt[] __asm__("s_082b0fc4");
-extern const char s_assert[] __asm__("s_082b0ec4");
-extern const char s_nvptr_h[] __asm__("s_082b0f14");
+extern const char s_m_pt[] __asm__("nv_cdda_open_m_pt");
+extern const char s_assert[] __asm__("nv_cdda_open_assert_fmt");
+extern const char s_nvptr_h[] __asm__("nv_cdda_open_ptr_file");
 
 #define NV_STDERR ((void *)0x08380678)
 

@@ -5,8 +5,6 @@ extern "C" unsigned int fwrite(const void *p, unsigned int sz, unsigned int n, v
 extern "C" int msync(void *p, unsigned int len, int flags);
 extern "C" int *__get_errno_ptr(void) __attribute__((const));
 extern "C" char _Stderr[];
-extern const char s_mmap_failed[] __asm__("s_082b5018");
-extern const char s_mmap_hint[] __asm__("s_082b5058");
 
 struct nv_map {
     unsigned int start;
@@ -30,7 +28,7 @@ struct nv_clidev {
     nv_clidev *next;
 };
 
-extern nv_clidev *nv_clidevs __asm__("d_08382248");
+extern nv_clidev *nv_clidevs __asm__("nv_clidevs");
 
 nv_map *nv_clidev_find_map(nv_clidev *c, unsigned int a, unsigned int n) __asm__("FUN_0815c040");
 void *nv_mmap(int fd, int region, unsigned long long off, unsigned long long len, int flags, int id) __asm__("FUN_0815cac0");
@@ -50,11 +48,11 @@ nv_map *nv_map_region(nv_clidev *c, nv_map **list, int region, unsigned long lon
             msync(p, len, 4);
         return nv_map_add(c, list, region, p, len, 0, handle, id);
     }
-    fprintf(_Stderr, s_mmap_failed, base, len >> 10, region);
+    fprintf(_Stderr, "NV: mmap(offset=0x%llx, length=%luk, region = 0x%x) --> FAILED\n", base, len >> 10, region);
     int e = *__get_errno_ptr();
     if (e == 11)
-        fwrite(s_mmap_hint, 1, 413, _Stderr);
+        fwrite("    hint: there may be a ulimit restricting the amount of \n    virtual memory available. It may be a good idea to    \n    check your startup scripts for something like         \n                                                          \n      ulimit -v <number>                                  \n                                                          \n    and either boost this value or remove the line.       \n", 1, 413, _Stderr);
     else if (e == 12)
-        fwrite(s_mmap_hint, 1, 413, _Stderr);
+        fwrite("    hint: there may be a ulimit restricting the amount of \n    virtual memory available. It may be a good idea to    \n    check your startup scripts for something like         \n                                                          \n      ulimit -v <number>                                  \n                                                          \n    and either boost this value or remove the line.       \n", 1, 413, _Stderr);
     return 0;
 }

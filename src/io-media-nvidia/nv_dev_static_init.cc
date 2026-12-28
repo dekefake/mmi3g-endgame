@@ -13,7 +13,7 @@ inline void *operator new(std::size_t, nv_dev_map *p)
     return p;
 }
 
-extern nv_dev_map nv_dev_types __asm__("d_08381b9c");
+extern nv_dev_map nv_dev_types __asm__("nv_dev_types");
 
 void nv_dev_static_init(int init, int prio) __asm__("FUN_0810df20");
 void nv_dev_static_init(int init, int prio)

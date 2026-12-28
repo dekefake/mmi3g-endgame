@@ -8,29 +8,29 @@ static inline int cc_gthr_() { return &pthread_create != 0; }
 #include <vector>
 #include <stdio.h>
 
-extern const char nv_rc_expr[] __asm__("s_082b0ea0");
-extern const char nv_rc_fmt[] __asm__("s_082b0ec4");
-extern const char nv_rc_file[] __asm__("s_082b0ee4");
+extern const char nv_rc_expr[] __asm__("nv_cdda_open_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_cdda_open_assert_fmt");
+extern const char nv_rc_file[] __asm__("nv_cdda_open_rc_file");
 #include "nv_demux_base.h"
 #define NvPtr NvPtrFa
 #include "nv_file_audio_class.h"
 #undef NvPtr
 
-extern const char s_cd_name[] __asm__("s_082b0f04");
-extern const char s_cd_m_pt[] __asm__("s_082b0f0c");
-extern const char s_cd_nvptr_h[] __asm__("s_082b0f14");
-extern const char s_cd_open[] __asm__("s_082b0f2c");
-extern const char s_cd_close[] __asm__("s_082b0f34");
-extern const char s_cd_set_audio_conf[] __asm__("s_082b0f3c");
-extern const char s_cd_configure[] __asm__("s_082b0f4c");
-extern const char s_cd_get_info[] __asm__("s_082b0f58");
-extern const char s_cd_play_start[] __asm__("s_082b0f60");
-extern const char s_cd_play_stop[] __asm__("s_082b0f6c");
-extern const char s_cd_set_speed[] __asm__("s_082b0f78");
-extern const char s_cd_set_position_track[] __asm__("s_082b0f84");
-extern const char s_cd_set_position_disc[] __asm__("s_082b0f98");
-extern const char s_cd_set_position[] __asm__("s_082b0fa8");
-extern const char s_cd_wait[] __asm__("s_082b0fb4");
+extern const char s_cd_name[] __asm__("nv_cdda_open_cdda");
+extern const char s_cd_m_pt[] __asm__("nv_cdda_open_ptr_null_expr");
+extern const char s_cd_nvptr_h[] __asm__("nv_cdda_open_ptr_file");
+extern const char s_cd_open[] __asm__("nv_cdda_open_open");
+extern const char s_cd_close[] __asm__("nv_cdda_open_close");
+extern const char s_cd_set_audio_conf[] __asm__("nv_cdda_open_setaudioconf");
+extern const char s_cd_configure[] __asm__("nv_cdda_open_configure");
+extern const char s_cd_get_info[] __asm__("nv_cdda_open_getinfo");
+extern const char s_cd_play_start[] __asm__("nv_cdda_open_playstart");
+extern const char s_cd_play_stop[] __asm__("nv_cdda_open_playstop");
+extern const char s_cd_set_speed[] __asm__("nv_cdda_open_setspeed");
+extern const char s_cd_set_position_track[] __asm__("nv_cdda_open_setpositiontrack");
+extern const char s_cd_set_position_disc[] __asm__("nv_cdda_open_setpositiondisc");
+extern const char s_cd_set_position[] __asm__("nv_cdda_open_setposition");
+extern const char s_cd_wait[] __asm__("nv_cdda_open_waitforcommand");
 
 INvProfiler *nv_profiler() __asm__("FUN_080bde80");
 int NvAvSyncCreate(INvAvSync **p) __asm__("FUN_08179f40");
@@ -147,13 +147,6 @@ private:
     int m_id;
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN11CMediaAudio9ICallbackE, 0x082a9b2c - 8");
-__asm__(".set _ZTVN6CDemux9ICallbackE, 0x082a9b08 - 8");
-__asm__(".set _ZTVN9INvAvSync9ICallbackE, 0x082a6a9c - 8");
-__asm__(".set _ZTV8INvmCdda, 0x082b1334 - 8");
-__asm__(".set _ZTV5CCdda, 0x082b0d74");
-__asm__(".set _ZTT5CCdda, 0x082b0e64");
 __asm__(".set _ZN11CMediaAudioC1Ev, FUN_080e0400");
 __asm__(".set _ZN11CMediaAudioD1Ev, FUN_080e0460");
 __asm__(".set _ZN11CMediaAudio4ConfC1Ev, FUN_080e0280");

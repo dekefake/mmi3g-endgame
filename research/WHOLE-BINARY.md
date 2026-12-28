@@ -2406,8 +2406,8 @@ pointer types folds to `(a | b) == 0` only when `NULL` is `((void *)0)`; QNX's i
 directory in the output with the original build directory, for the `__FILE__` in asserts (an expanded string by
 then, so the linemarkers alone are not enough). `-linkonce=<a,b>` keeps only those `.gnu.linkonce` sections (inline
 functions, vtables, typeinfo) and leaves the rest as undefined weak symbols, for the copies ld kept from an earlier
-object; a kept vtable needs its address as `.gnu.linkonce.d._vt.<class>=ADDR`. An entry `<a>=<name>` keeps `a` under another symbol: a dead out-of-line ctype inline (`isalnum=FUN_<address>`) whose calls the original sends to the libc import, which stays weak. `-lsda=<function>=d_<address>,...` (io-media-nvidia) drops the object's
-`.gcc_except_table` and binds those functions' LSDA words to tables left in the asm: linkonce functions compiled
+object; a kept vtable needs its address as `.gnu.linkonce.d._vt.<class>=ADDR`. An entry `<a>=<name>` keeps `a` under another symbol: a dead out-of-line ctype inline (`isalnum=FUN_<address>`) whose calls the original sends to the libc import, which stays weak. `-lsda=<function>=<address>,...` (io-media-nvidia, `tools/bind_lsda.py`) moves the
+compiled tables of those functions into objects of their own at the addresses (`<function>=<symbol>` only binds the LSDA word): linkonce functions compiled
 before the unit's first `.text` function have their tables ahead of that object's, where ld cannot put a later
 object's section. The same holds for any object whose table address is lower than that of an object at a lower
 `.text` address (a constructor whose tables follow the destructors', placed elsewhere): ld lays out the tables in
@@ -2690,6 +2690,14 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
   their code. Compare each function's assembly before and after its data moved in; put such constants in a separate file.
 - **A class declared without its members** compiles, but its object gets 1 byte. The distance to the next variable is the real
   size; a sized struct for it goes into one file (`hb/frameworkObjects.cc`). A gap nothing refers to is an unused object.
+- **Check the gaps, not only the result**: while gaps are filled from the firmware, a data line that is missing in cobjects still
+  gives an identical file. List the ranges between the placed objects after each step. At the end link without the filler, reading
+  only an explicit span list (`layout/io-media-nvidia.stock`), and build once with every other byte of the firmware file blanked.
+- **Literal order**: 2.95 `-O1`/`-O2` C emits a function's literals in reverse, GCC 3.3 in source order.
+- **Class layout from the vtable**: the vbase offsets give the base sizes and the vcall offsets the overridden slots. An override only
+  shares a slot when its name is the base's, so renaming a slot means renaming it in every subclass.
+- **Tables of dropped functions**: the original linker dropped duplicate linkonce functions but kept their exception tables.
+- **An unnamed constant can be an export** (`std::basic_streambuf<char>::_S_pback_size`): dropping it from `.dynsym` shifts the image.
 - **Vtables no class in the sources emits in full** are typed constants in `vtables.cc`; a strong definition wins over the
   weak shorter one of a class.
 - **Zero in `.data`**: HB binaries were built with `-fno-zero-initialized-in-bss`; a variable there has `= 0`, one in `.bss` has no

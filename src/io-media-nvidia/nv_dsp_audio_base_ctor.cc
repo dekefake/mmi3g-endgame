@@ -6,30 +6,23 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #define __gthread_active_p(x) fr_gthr_##x()
 #include <string>
 
-extern const char nv_rc_expr[] __asm__("s_082b8d34");
-extern const char nv_rc_fmt[] __asm__("s_082b8d58");
-extern const char nv_rc_file[] __asm__("s_082b8d78");
+extern const char nv_rc_expr[] __asm__("nvdec_base_open_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nvdec_base_open_assert_fmt");
+extern const char nv_rc_file[] __asm__("nvdec_base_open_rc_file");
 #include "dsp_media_audio_base.h"
 
-extern const char s_wait[] __asm__("s_082b8d9c");
-extern const char s_open[] __asm__("s_082b8dac");
-extern const char s_close[] __asm__("s_082b8db4");
-extern const char s_abort[] __asm__("s_082b8dbc");
+extern const char s_wait[] __asm__("nvdec_base_open_waitforcommand");
+extern const char s_open[] __asm__("nvdec_base_open_open");
+extern const char s_close[] __asm__("nvdec_base_open_close");
+extern const char s_abort[] __asm__("nvdec_base_open_abort");
 #define s_end ((const char *)0x082b8dc4)
-extern const char s_configure[] __asm__("s_082b8dc8");
-extern const char s_decode[] __asm__("s_082b8dd4");
-extern const char s_set_conf[] __asm__("s_082b8ddc");
-#define s_empty ((const char *)0x082b8dec)
+extern const char s_configure[] __asm__("nvdec_base_open_configure");
+extern const char s_decode[] __asm__("nvdec_base_open_decode");
+extern const char s_set_conf[] __asm__("nvdec_base_open_setaudioconf");
+extern const char s_empty[] __asm__("nvdec_base_open_empty");
 
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN8INvAudio9ICallbackE, 0x082ab9e4 - 8");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b10 - 8");
-__asm__(".set _ZTV15CMediaAudioBase, 0x082ad784");
-__asm__(".set _ZTV18CDspMediaAudioBase, 0x082b8b20");
-__asm__(".set _ZTT18CDspMediaAudioBase, 0x082b8c84");
 __asm__(".set _ZN15CMediaAudioBaseC2Ev, FUN_080ded40");
 __asm__(".set _ZN6CMediaD2Ev, FUN_080e0c80");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");

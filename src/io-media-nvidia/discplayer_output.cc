@@ -81,34 +81,11 @@ struct iom_graph {
     char *out_file;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char msg_cl_mutex[] __asm__("s_0829dc2c");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_one_encoder[] __asm__("s_0829eba4");
-extern const char msg_attach_ripper[] __asm__("s_0829ebd4");
-extern const char str_ripper[] __asm__("s_0829ec14");
-extern const char str_sbc[] __asm__("s_0829ec28");
-extern const char str_mp3[] __asm__("s_0829ec2c");
-extern const char msg_set_to_rip[] __asm__("s_0829ec30");
-extern const char msg_unknown_mime[] __asm__("s_0829ec64");
-extern const char msg_bad_mime[] __asm__("s_0829ec80");
-extern const char msg_attach_output_failed[] __asm__("s_0829ecb4");
-extern const char msg_set_file_out[] __asm__("s_0829eccc");
-extern char nvidia_mutex[] __asm__("d_082c41ec");
-extern const char msg_nvidia_mutex[] __asm__("s_0829dbac");
-extern const char msg_attach_url[] __asm__("s_0829ece4");
-extern const char str_file_prefix[] __asm__("s_0829ed10");
-extern const char msg_output_file[] __asm__("s_0829ed18");
-extern const char msg_output_stripped[] __asm__("s_0829ed44");
-extern const char msg_mime_set[] __asm__("s_0829ed74");
-extern const char msg_attach_url_end[] __asm__("s_0829ed94");
-extern const char msg_no_mime[] __asm__("s_0829edb0");
-extern const char msg_lookup_result[] __asm__("s_0829ede8");
-extern const char msg_no_channels[] __asm__("s_0829ee1c");
-extern const char msg_no_entry[] __asm__("s_0829ee40");
-extern const char msg_attach_url_failed[] __asm__("s_0829ee68");
-extern const char msg_detach_output_in[] __asm__("s_0829ee8c");
-extern const char msg_detach_output_out[] __asm__("s_0829eeac");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char msg_cl_mutex[] __asm__("discplayer_create_cl_mutex");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern char nvidia_mutex[] __asm__("nvidia_mutex");
+extern const char msg_nvidia_mutex[] __asm__("discplayer_create_nvidia_mutex");
 
 extern "C" {
 long time(long *t);
@@ -186,23 +163,23 @@ int discplayer_attach_output(struct iom_graph *g, const char *file, const char *
 
     if (g->state & 0xc0000000) {
         err.code = 0x80002;
-        graph_error(g->err_handle, &err, msg_one_encoder);
+        graph_error(g->err_handle, &err, "Only one encoder target supported at a time.");
         return -1;
     }
     if ((g->out_file = strdup(file)) != 0) {
-        TRACE0(msg_attach_ripper);
-        if (nv_output_add(&g->io, str_ripper, &out) != -1) {
+        TRACE0("%.8s  (( %d )) \tattaching output to mixer:DSPOUT_PCI1_RIPPER\n");
+        if (nv_output_add(&g->io, "DSPOUT_PCI1_RIPPER", &out) != -1) {
             if (g->io.route != 0 || nv_route_alloc(&g->io, &rt) == 0) {
-                if (stricmp(mime, str_sbc) == 0)
+                if (stricmp(mime, "SBC") == 0)
                     g->state |= 0x80000000;
-                else if (stricmp(mime, str_mp3) == 0)
+                else if (stricmp(mime, "MP3") == 0)
                     g->state |= 0x40000000;
                 if (g->state & 0xc0000000) {
                     g->channel = g->io.route->channel;
-                    TRACE(msg_set_to_rip, g->channel);
+                    TRACE("%.8s  (( %d )) input channel id == %d\nSet to rip!\n", g->channel);
                     return 0;
                 }
-                TRACE(fmt_line, msg_unknown_mime);
+                TRACE(fmt_line, "unknown mime type for file\n");
             }
             nv_output_remove(&g->io, out);
         }
@@ -210,9 +187,9 @@ int discplayer_attach_output(struct iom_graph *g, const char *file, const char *
         g->out_file = 0;
     }
     err.code = 0x10004;
-    graph_error(g->err_handle, &err, msg_bad_mime);
-    TRACE(fmt_line, msg_attach_output_failed);
-    TRACE(fmt_line, msg_set_file_out);
+    graph_error(g->err_handle, &err, "Unsupported mimetype specified for encode target.");
+    TRACE(fmt_line, "attach output failed");
+    TRACE(fmt_line, "nVAudio_set_file: OUT");
     return -1;
 }
 
@@ -228,49 +205,49 @@ int discplayer_attach_output_url(struct iom_graph *g, const char *url, int *out)
     ret = 0;
     dp_mutex_lock(nvidia_mutex, msg_nvidia_mutex, src_file, 2332);
     memset(&err, 0, 16);
-    TRACE(msg_attach_url, url);
-    if (strnicmp(url, str_file_prefix, 5) == 0) {
+    TRACE("%.8s  (( %d )) discplayer_attach_output %s\n", url);
+    if (strnicmp(url, "file:", 5) == 0) {
         url += 5;
-        TRACE(msg_output_file, url);
+        TRACE("%.8s  (( %d )) Output file specified: %s", url);
         while (*url && url[1] == '/')
             url++;
-        TRACE(msg_output_stripped, url);
+        TRACE("%.8s  (( %d )) Output file with / stripped: %s", url);
         path = (char *)alloca(__builtin_strlen(url) + 1);
         strcpy(path, url);
         mime = nv_strrchr(path, '?');
         if (mime && mime != path) {
             *mime++ = 0;
-            TRACE(msg_mime_set, mime);
+            TRACE("%.8s  (( %d )) Mime set to %s\n", mime);
             ret = discplayer_attach_output(g, path, mime);
             dp_mutex_unlock(nvidia_mutex, msg_nvidia_mutex);
-            TRACE(fmt_line, msg_attach_url_end);
+            TRACE(fmt_line, "/discplayer_attach_output");
             return ret;
         }
         err.code = 0x10003;
-        graph_error(g->err_handle, &err, msg_no_mime);
+        graph_error(g->err_handle, &err, "Attach_output to file: unsupported or missing mimetype.");
     }
     if ((err.code = nv_mixer_lookup(&g->io, url, &rt)) == 0 || err.code == 0x80002) {
         g->io.route = rt;
         g->channel = rt->channel;
-        TRACE(msg_lookup_result, g->channel);
+        TRACE("%.8s  (( %d )) mixer channel lookup returned   %d.\n", g->channel);
         *out = 0;
         dp_mutex_unlock(nvidia_mutex, msg_nvidia_mutex);
-        TRACE(fmt_line, msg_attach_url_end);
+        TRACE(fmt_line, "/discplayer_attach_output");
         return 0;
     }
     if ((*out = nv_output_add(&g->io, url, &output)) != -1) {
         if (g->io.route != 0 || nv_route_alloc(&g->io, &rt) == 0) {
             g->channel = g->io.route->channel;
             dp_mutex_unlock(nvidia_mutex, msg_nvidia_mutex);
-            TRACE(fmt_line, msg_attach_url_end);
+            TRACE(fmt_line, "/discplayer_attach_output");
             return 0;
         }
         nv_output_remove(&g->io, output);
-        graph_error(g->err_handle, &err, msg_no_channels);
+        graph_error(g->err_handle, &err, "No mixer input channels available.");
     }
-    graph_error(g->err_handle, &err, msg_no_entry, url);
+    graph_error(g->err_handle, &err, "No mixer entry for %s: unknown channel.", url);
     dp_mutex_unlock(nvidia_mutex, msg_nvidia_mutex);
-    TRACE(fmt_line, msg_attach_url_failed);
+    TRACE(fmt_line, "/discplayer_attach_output :: FAILED");
     return ret;
 }
 
@@ -280,7 +257,7 @@ int discplayer_detach_output(struct iom_graph *g, void *out)
     struct nv_output **pp;
     int found;
 
-    TRACE(fmt_line, msg_detach_output_in);
+    TRACE(fmt_line, "discplayer_detach_output: IN");
     dp_mutex_lock(nvidia_mutex, msg_nvidia_mutex, src_file, 2389);
     pp = &g->io.outputs;
     found = 0;
@@ -300,6 +277,6 @@ int discplayer_detach_output(struct iom_graph *g, void *out)
     if (found && g->mode > 1)
         nv_mixer_update();
     dp_mutex_unlock(nvidia_mutex, msg_nvidia_mutex);
-    TRACE(fmt_line, msg_detach_output_out);
+    TRACE(fmt_line, "discplayer_detach_output: OUT");
     return 0;
 }

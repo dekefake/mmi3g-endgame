@@ -28,7 +28,7 @@ struct nvma_ops {
     void *pad8[20];
     void (*fifo_close)(void *fifo);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 void nvma_dev_unref(void *d) __asm__("FUN_0814bd40");
 int nvma_object_destroy_type(nvma_obj *o) __asm__("FUN_08151c60");

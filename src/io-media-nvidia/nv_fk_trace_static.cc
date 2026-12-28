@@ -8,8 +8,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_mutex_obj __asm__("d_08380ee0");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
 
 extern "C" void _ZdaPv(void *p);
 extern "C" int atexit(void (*fn)(void));
@@ -17,10 +17,11 @@ void nv_mutex_destroy(void *m) __asm__("FUN_08165400");
 
 struct fk_static_obj {
     int x[1];
+    char reserved[68];
 };
 
-extern fk_static_obj fk_static_obj_inst __asm__("d_083823b0");
-extern char fk_static_guard __asm__("d_083823a8");
+char fk_static_guard[8];
+fk_static_obj fk_static_obj_inst;
 
 void fk_static_obj_ctor(fk_static_obj *o) __asm__("FUN_0817a420");
 void fk_static_obj_tcf(void) __asm__("FUN_0817b600");
@@ -87,9 +88,9 @@ int fk_t_0817a1a0(char *p)
 fk_static_obj *fk_static_get(void) __asm__("FUN_0817a1c0");
 fk_static_obj *fk_static_get(void)
 {
-    if (__builtin_expect(fk_static_guard == 0, 0)) {
+    if (__builtin_expect(fk_static_guard[0] == 0, 0)) {
         fk_static_obj_ctor(&fk_static_obj_inst);
-        fk_static_guard = 1;
+        fk_static_guard[0] = 1;
         atexit(fk_static_obj_tcf);
     }
     return &fk_static_obj_inst;

@@ -35,9 +35,9 @@ struct fy_parser {
     fy_ctx ctx;
 };
 
-extern int fy_blk_x[16] __asm__("d_08377a10");
-extern int fy_blk_y[16] __asm__("d_08377a50");
-extern int fy_blk_idx[16] __asm__("d_08377a90");
+int fy_blk_x[16] = {0, 4, 0, 4, 8, 12, 8, 12, 0, 4, 0, 4, 8, 12, 8, 12};
+int fy_blk_y[16] = {0, 0, 4, 4, 0, 0, 4, 4, 8, 8, 12, 12, 8, 8, 12, 12};
+int fy_blk_idx[16] = {0, 1, 4, 5, 2, 3, 6, 7, 8, 9, 12, 13, 10, 11, 14, 15};
 
 void fy_aff_nbr(fy_parser *p, int xn, int yn, int maxw, int *mb, int *x, int *y) __asm__("FUN_081d3b40");
 

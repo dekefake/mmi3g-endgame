@@ -21,12 +21,8 @@ struct wms_info {
     int rate;
 };
 
-extern const char msg_wms[] __asm__("s_0829862c");
-extern const char fmt_trace[] __asm__("s_0829819c");
-extern const char msg_bt_stripped[] __asm__("s_0829ab84");
-extern const char msg_bt_connected[] __asm__("s_0829ab94");
-extern const char msg_bt_4[] __asm__("s_0829aba4");
-extern const char msg_bt_5[] __asm__("s_0829abac");
+extern const char msg_wms[] __asm__("a2dp_set_device_wms");
+extern const char fmt_trace[] __asm__("nvaudio_id3_fmt_s");
 
 typedef unsigned int size_t;
 long time(long *t);
@@ -57,19 +53,19 @@ int wms_bt_rate(const char *url, int *mode)
     if ((dev = strdup(url))) {
         while ((p = str_rchr(dev, '/')) && p[1] == 0)
             *p = 0;
-        TRACE(fmt_trace, msg_bt_stripped);
+        TRACE(fmt_trace, "bt /$ stripped");
         if ((fd = open(dev, 0)) != -1) {
             if (devctl(fd, 0x4004051e, &connected, sizeof connected, 0) == 0 && connected) {
-                TRACE(fmt_trace, msg_bt_connected);
+                TRACE(fmt_trace, "bt connected");
                 rate = 0;
                 if (devctl(fd, 0x400c0520, &info, sizeof info, 0) == 0 && info.valid == 1) {
-                    TRACE(fmt_trace, msg_bt_4);
+                    TRACE(fmt_trace, "bt 4");
                     if (mode) {
                         if (info.mode == 1)
                             *mode = 1;
                         else if (info.mode == 0)
                             *mode = 0;
-                        TRACE(fmt_trace, msg_bt_5);
+                        TRACE(fmt_trace, "bt 5");
                     }
                     switch (info.rate) {
                     case 0:

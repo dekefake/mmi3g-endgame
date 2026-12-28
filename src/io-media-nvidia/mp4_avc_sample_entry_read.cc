@@ -50,9 +50,6 @@ struct Mp4AvcSampleEntry : Mp4Atom {
     char pad[144];
 };
 
-extern const char s_reserved1[] __asm__("s_082b3170");
-extern const char s_reserved2[] __asm__("s_082b317c");
-extern const char s_compressor_name[] __asm__("s_082b3188");
 
 int mp4_parse_atom(Mp4Stream *is, Mp4Atom **out) __asm__("FUN_081374e0");
 
@@ -95,16 +92,16 @@ int mp4_avc_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
     err = self->super->create_from(s, proto, is);
     if (err)
         goto bail;
-    GETBYTES(self->reserved1, 6, s_reserved1)
+    GETBYTES(self->reserved1, 6, "reserved1")
     GET16(self->data_ref_index)
-    GETBYTES(self->reserved2, 16, s_reserved2)
+    GETBYTES(self->reserved2, 16, "reserved2")
     GET16(self->width)
     GET16(self->height)
     GET32(self->hres)
     GET32(self->vres)
     GET32(self->reserved3)
     GET16(self->frame_count)
-    GETBYTES(self->compressor_name, 32, s_compressor_name)
+    GETBYTES(self->compressor_name, 32, "compressorname")
     GET16(self->depth)
     GET16(self->reserved4)
     while (self->bytes_read < self->size) {

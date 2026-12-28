@@ -8,13 +8,12 @@ static inline int nv_gthr_() { return &pthread_create != 0; }
 
 typedef std::basic_string<unsigned short> ustr;
 char *nv_char_alloc(std::allocator<char> *a, size_t n, const void *hint) __asm__("_ZNSaIcE8allocateEjPKv");
-extern const char s_create[] __asm__("s_082a68e8");
 
 template<>
 ustr::_Rep *ustr::_Rep::_S_create(size_t capacity, const std::allocator<unsigned short> &alloc)
 {
     if (capacity > _S_max_size)
-        std::__throw_length_error(s_create);
+        std::__throw_length_error("basic_string::_S_create");
     size_t size = (capacity + 1) * sizeof(unsigned short) + sizeof(_Rep);
     const size_t pagesize = 4096;
     const size_t subpagesize = 128;

@@ -77,17 +77,9 @@ struct iom_graph {
     int speed;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_gr_mutex[] __asm__("s_0829cba0");
-extern const char fmt_set_speed_in[] __asm__("s_0829e7a0");
-extern const char msg_api_called[] __asm__("s_0829e7d8");
-extern const char msg_internal[] __asm__("s_0829e7e4");
-extern const char fmt_uop_set_speed[] __asm__("s_0829e7f0");
-extern const char fmt_set_speed_failed[] __asm__("s_0829e820");
-extern const char msg_set_speed_failed[] __asm__("s_0829e83c");
-extern const char msg_speed_recorded[] __asm__("s_0829e864");
-extern const char msg_set_speed_out[] __asm__("s_0829e874");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
+extern const char msg_gr_mutex[] __asm__("discplayer_async_play_gr_mutex");
 
 extern "C" {
 namespace std {
@@ -119,13 +111,13 @@ int dp_set_play_speed(struct iom_graph *g, int speed, int wait)
 {
     int hr = 0;
 
-    TRACE(fmt_set_speed_in, wait ? msg_api_called : msg_internal, speed);
+    TRACE("%.8s  (( %d )) IN %s:discplayer_set_play_speed to %d\n", wait ? "API CALLED " : "Internal", speed);
     if (nvptr_get(g->clock) && g->speed != speed && g->state > 1) {
         int fix;
         dp_uop *uop = nvptr_deref(&dp_nav(g->clock)->player)->uop();
         nv_sync sync;
         fix = (speed / 1000 << 16) + ((speed % 1000 << 16) / 1000 & 0xffff);
-        TRACE(fmt_uop_set_speed, fix);
+        TRACE("%.8s  (( %d )) \tpUop->SetSpeed ((S32) %0x);\n", fix);
         hr = dp_block_wait(&sync, uop->set_speed(fix, &sync));
         if (nv_succeeded(hr)) {
             dp_mutex_lock(g->gr_mutex, msg_gr_mutex, src_file, 2048);
@@ -150,16 +142,16 @@ int dp_set_play_speed(struct iom_graph *g, int speed, int wait)
             memset(&err, 0, 16);
             err.code = dp_map_error(hr);
             if (wait)
-                graph_error(g->err_handle, &err, fmt_set_speed_failed, nv_error_string(hr));
+                graph_error(g->err_handle, &err, "Set play speed failed: %s", nv_error_string(hr));
             else
                 dp_send_error(g, &err, 0);
-            TRACE(fmt_line, msg_set_speed_failed);
+            TRACE(fmt_line, "discplayer_set_play_speed <<<FAILED>>>");
             return -1;
         }
     } else {
         g->speed = speed;
-        TRACE(fmt_line, msg_speed_recorded);
+        TRACE(fmt_line, "\tspeed recorded");
     }
-    TRACE(fmt_line, msg_set_speed_out);
+    TRACE(fmt_line, "OUT : discplayer_set_play_speed");
     return dp_map_error(hr);
 }

@@ -200,7 +200,7 @@ int CNvNetDirectory::GetFileSize(const CNvUnicode &path, unsigned long long &siz
 }
 
 __asm__(".global FUN_0823ab00\n.set FUN_0823ab00, _ZN15CNvNetDirectory11GetFileSizeERK10CNvUnicodeRy\n"
-        ".set _ZNSs20_S_empty_rep_storageE, d_083807e8\n"
+        ".set _ZNSs20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSs4_Rep10_M_destroyERKSaIcE, FUN_08063618\n"
         ".set _ZNSs6assignERKSs, FUN_080ba480\n"
         ".set _ZNSaIcED1Ev, FUN_08063a36\n"

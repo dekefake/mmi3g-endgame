@@ -13,8 +13,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_mutex_obj __asm__("d_08380ee0");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
 void nv_mutex_destroy(void *m) __asm__("FUN_08165400");
 
 int nv_sf_m_21e0(char *p, int a, int b, int c) __asm__("FUN_081721e0");

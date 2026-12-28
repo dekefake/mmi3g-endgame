@@ -6,7 +6,6 @@ struct INvDiagnostics {
     virtual ~INvDiagnostics() {}
 };
 
-__asm__(".set _ZTV14INvDiagnostics, 0x082a88d4 - 8");
 
 template <class T> void make(void *p)
 {

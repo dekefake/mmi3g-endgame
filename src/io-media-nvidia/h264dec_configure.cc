@@ -10,8 +10,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void h264dec_trace_tcf(void) __asm__("FUN_080d6240");
@@ -33,16 +33,7 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_codec[] __asm__("s_082ab420");
-extern const char s_level3[] __asm__("s_082ab42c");
-extern const char s_configuring[] __asm__("s_082ab474");
-extern const char s_main[] __asm__("s_082ab4a0");
-extern const char s_unknown[] __asm__("s_082ab4d4");
-extern const char s_high444[] __asm__("s_082ab508");
-extern const char s_high422[] __asm__("s_082ab540");
-extern const char s_high10[] __asm__("s_082ab578");
-extern const char s_high[] __asm__("s_082ab5ac");
-extern const char s_extended[] __asm__("s_082ab5e0");
+extern const char s_codec[] __asm__("nv_h264_vdsp_ctor_h264_tag");
 
 struct NvMediaInfo {
     int width;
@@ -132,7 +123,7 @@ int h264dec_configure(NvMedia *m, NvFmtReq *r)
         unsigned char profile = r->profile;
         if (profile == 66 || r->cs0) {
             if (r->cs3 ? r->size.level != 11 : (unsigned)r->size.level > 39) {
-                nv_trace_print(nv_trace_get(), 1, s_level3);
+                nv_trace_print(nv_trace_get(), 1, "Baseline profile H.264 bitstreams exceeding level 3 are not supported\n");
                 return 0x80000018;
             }
             if (*(std::string *)((char *)m + 0x980) != s_codec) {
@@ -141,21 +132,21 @@ int h264dec_configure(NvMedia *m, NvFmtReq *r)
                     return err;
             }
         } else if (profile == 77 || r->cs1) {
-            nv_trace_print(nv_trace_get(), 1, s_main);
+            nv_trace_print(nv_trace_get(), 1, "Main profile H.264 bitstreams are not supported\n");
             return 0x80000018;
         } else {
             if (profile == 88)
-                nv_trace_print(nv_trace_get(), 1, s_extended);
+                nv_trace_print(nv_trace_get(), 1, "Extended profile H.264 bitstreams are not supported\n");
             else if (profile == 100)
-                nv_trace_print(nv_trace_get(), 1, s_high);
+                nv_trace_print(nv_trace_get(), 1, "High profile H.264 bitstreams are not supported\n");
             else if (profile == 110)
-                nv_trace_print(nv_trace_get(), 1, s_high10);
+                nv_trace_print(nv_trace_get(), 1, "High 10 profile H.264 bitstreams are not supported\n");
             else if (profile == 122)
-                nv_trace_print(nv_trace_get(), 1, s_high422);
+                nv_trace_print(nv_trace_get(), 1, "High 4:2:2 profile H.264 bitstreams are not supported\n");
             else if (profile == 144)
-                nv_trace_print(nv_trace_get(), 1, s_high444);
+                nv_trace_print(nv_trace_get(), 1, "High 4:4:4 profile H.264 bitstreams are not supported\n");
             else
-                nv_trace_print(nv_trace_get(), 1, s_unknown);
+                nv_trace_print(nv_trace_get(), 1, "Unknown profile H.264 bitstreams are not supported\n");
             return 0x80000018;
         }
         NvMediaInfo info;
@@ -164,7 +155,7 @@ int h264dec_configure(NvMedia *m, NvFmtReq *r)
         pi->width = s->u.video.width;
         pi->height = s->u.video.height;
         pi->format = media_format(m, r->fmt);
-        media_trace_nop(nv_trace_get(), 3, s_configuring, m->priv.name.c_str(), pi->width, pi->height);
+        media_trace_nop(nv_trace_get(), 3, "Configuring %s, Width = %d, Height = %d\n", m->priv.name.c_str(), pi->width, pi->height);
         err = m->priv.sink->Info(pi, sizeof(info));
     }
 done:

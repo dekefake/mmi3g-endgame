@@ -7,7 +7,6 @@ struct CNvTxtParserEvents {
     virtual int e2() { return 0; }
 };
 
-__asm__(".set _ZTV18CNvTxtParserEvents, 0x082c134c - 8");
 
 extern char tpe_vt[] __asm__("_ZTV18CNvTxtParserEvents");
 template <int N> void *tpe_ref() { return tpe_vt; }

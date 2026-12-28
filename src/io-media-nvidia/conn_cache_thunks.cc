@@ -75,3 +75,6 @@ void cx_t8(char *p)
 {
     cx_m8(p + *(int *)(*(char **)p - 24));
 }
+
+void (*cx_global_ctor_entry)(void) __attribute__((section(".ctors"))) = cx_global_ctor;
+void (*cx_global_dtor_entry)(void) __attribute__((section(".dtors"))) = cx_global_dtor;

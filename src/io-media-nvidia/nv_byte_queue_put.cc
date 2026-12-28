@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueIhEC1Ej=FUN_0824d280,_ZN8hc_QueueIhED1Ev=FUN_0824d3e0 -lsda=FUN_0824d280=d_0837ef78,FUN_0824d3e0=d_0837ef82 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8hc_QueueIhEC1Ej=FUN_0824d280,_ZN8hc_QueueIhED1Ev=FUN_0824d3e0 -lsda=FUN_0824d280=0837ef78,FUN_0824d3e0=0837ef82 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc _ZdaPv=0x08045984 */
 struct hc_Mutex {
     int d[2];

@@ -11,8 +11,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void ipc_trace_tcf(void) __asm__("FUN_08112540");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
@@ -32,8 +32,7 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_ipc_name[] __asm__("s_082b1708");
-extern const char s_fmt_s[] __asm__("s_082b1714");
+extern const char s_fmt_s[] __asm__("nv_ipc_capture_fmt_s");
 extern const char s_source_count[] __asm__("s_082b19e8");
 
 struct NvObj;
@@ -203,7 +202,7 @@ int NvIpcCap:: Init()
     t2[3] = &NvIpcCap::H2d;
     t2[4] = &NvIpcCap::LayerAcquire;
     t2[5] = &NvIpcCap::LayerRelease;
-    int r = ipc_open(&ipc, s_ipc_name);
+    int r = ipc_open(&ipc, "nMSDKIPC");
     Notify(0);
     if (!r)
         ipc_set_cb(ipc, ipc_cb, this);
@@ -219,8 +218,8 @@ struct NvIpcMsgA {
 struct NvIpcMsgB {
     long long a;
 };
-extern NvIpcMsgA ipc_msg_a __asm__("d_08381bb0");
-extern NvIpcMsgB ipc_msg_b __asm__("d_08381bdc");
+NvIpcMsgA ipc_msg_a;
+NvIpcMsgB ipc_msg_b;
 
 int NvIpcCap:: Close()
 {
@@ -236,7 +235,7 @@ int NvIpcCap:: Close()
     int h = 0;
     __builtin_memset(&ipc_msg_a, 0, sizeof(ipc_msg_a));
     __builtin_memset(&ipc_msg_b, 0, sizeof(ipc_msg_b));
-    int r = ipc_connect(&h, s_ipc_name);
+    int r = ipc_connect(&h, "nMSDKIPC");
     if (h != 0 && r == 0) {
         ipc_send(h, -1, &ipc_msg_a, 44, &ipc_msg_b, 8);
         ipc_close(h);

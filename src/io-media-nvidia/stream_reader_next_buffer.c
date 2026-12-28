@@ -96,12 +96,6 @@ int MmfSetMraPropertyElement(struct srn_mra *mra, int index, unsigned type, unsi
     __asm__("FUN_08096380");
 int MmfGetNextReadList(int handle, struct srn_list *list) __asm__("FUN_08095e00");
 void AoLog(int level, const char *fmt, ...);
-extern const char s_082a3a24[] __asm__("s_082a3a24");
-extern const char s_082a3a70[] __asm__("s_082a3a70");
-extern const char s_082a3ab8[] __asm__("s_082a3ab8");
-extern const char s_082a3b08[] __asm__("s_082a3b08");
-extern const char s_082a3b58[] __asm__("s_082a3b58");
-extern const char s_082a3b9c[] __asm__("s_082a3b9c");
 int reader_seek(struct srn_pad *p, int64_t t, int whence, int64_t off) __asm__("FUN_0808dea0");
 void reader_get_info(struct srn_pad *p, struct srn_info *info) __asm__("FUN_0808dcc0");
 void reader_get_status(struct srn_pad *p, struct srn_status *st) __asm__("FUN_0808dd00");
@@ -158,7 +152,7 @@ int FUN_0808e460(struct srn_pad *p, struct srn_mra **out)
                 MmfReleaseMra(mra, iface);
                 iface->put(buf);
                 pthread_mutex_unlock(&ops->m18);
-                AoLog(2, s_082a3a24, e->off,
+                AoLog(2, "stream_reader->NextBuffer() MM_DEFAULT_READ seek to %d mode = 0x%x failed", e->off,
                       e->whence);
                 info.pos.v = ops->f40;
                 reader_get_info(p, &info);
@@ -193,7 +187,7 @@ int FUN_0808e460(struct srn_pad *p, struct srn_mra **out)
             pthread_mutex_lock(&ops->m20);
             ops->f3c = 1;
             pthread_mutex_unlock(&ops->m20);
-            AoLog(2, s_082a3a70);
+            AoLog(2, "stream_reader->NextBuffer() MM_DEFAULT_READ detecting MM_STATUS_ERROR");
             info.pos.v = ops->f40;
             reader_get_info(p, &info);
             return 1;
@@ -231,7 +225,7 @@ int FUN_0808e460(struct srn_pad *p, struct srn_mra **out)
                 if (got != 0) {
                     if (got == -2)
                         return 16;
-                    AoLog(2, s_082a3ab8, len);
+                    AoLog(2, "stream_reader->NextBuffer() MM_READ_LIST toread = %d detecting MM_STATUS_ERROR", len);
                     pthread_mutex_lock(&ops->m20);
                     ops->f3c = 1;
                     pthread_mutex_unlock(&ops->m20);
@@ -266,7 +260,7 @@ int FUN_0808e460(struct srn_pad *p, struct srn_mra **out)
                 if ((rc = MmfGetNextReadList(ops->list->handle, ops->list)) != 0) {
                     MmfReleaseMra(mra, iface);
                     iface->put(buf);
-                    AoLog(2, s_082a3b08, rc);
+                    AoLog(2, "stream_reader->NextBuffer() MM_READ_LIST MmfGetNextReadList() failed err = 0x%x", rc);
                     return 1;
                 }
                 ops->f34 = 0;
@@ -277,7 +271,7 @@ int FUN_0808e460(struct srn_pad *p, struct srn_mra **out)
                 MmfReleaseMra(mra, iface);
                 iface->put(buf);
                 pthread_mutex_unlock(&ops->m18);
-                AoLog(2, s_082a3b58, e->off, e->whence);
+                AoLog(2, "stream_reader->NextBuffer() MM_READ_LIST seek %d failed mode 0x%x", e->off, e->whence);
                 info.pos.v = ops->f40;
                 reader_get_info(p, &info);
                 return 1;
@@ -348,7 +342,7 @@ int FUN_0808e460(struct srn_pad *p, struct srn_mra **out)
                     MmfReleaseMra(mra, iface);
                     iface->put(buf);
                     pthread_mutex_unlock(&ops->m18);
-                    AoLog(2, s_082a3b9c, got);
+                    AoLog(2, "stream_reader->NextBuffer() MM_READ_LIST ERROR detected %d", got);
                     pthread_mutex_lock(&ops->m20);
                     ops->f3c = 1;
                     pthread_mutex_unlock(&ops->m20);

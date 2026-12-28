@@ -11,8 +11,8 @@ struct gp_trace {
     char *buf;
 };
 
-extern gp_trace gp_trace_obj __asm__("d_083807ac");
-extern char gp_trace_guard __asm__("d_0838079c");
+extern gp_trace gp_trace_obj __asm__("nv_trace_obj");
+extern char gp_trace_guard __asm__("nv_trace_guard");
 
 void gp_trace_nop(gp_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void gp_trace_tcf(void) __asm__("FUN_08216b00");
@@ -32,9 +32,6 @@ static inline gp_trace *gp_trace_get(void)
     return &gp_trace_obj;
 }
 
-extern const char s_gp_menu[] __asm__("s_082bbf58");
-extern const char s_gp_jump[] __asm__("s_082bbf80");
-extern const char s_gp_final[] __asm__("s_082bbfa4");
 
 struct gp_info {
     bool jump_ok(int a, int b) __asm__("FUN_082012e0");
@@ -120,16 +117,16 @@ void gp_ats::NextAtt()
     if (gp_att_lookup(gp_title_info(dvd()->info()) + 64, title, att, &flags, &q) < 0)
         return;
     if (*flags >> 6 & 1) {
-        gp_trace_nop(gp_trace_get(), 3, s_gp_menu);
+        gp_trace_nop(gp_trace_get(), 3, "Next ATT Event: Return to menu bit set\n");
         Stop(0);
         return;
     }
     att++;
     if (dvd()->info()->jump_ok(title, att)) {
-        gp_trace_nop(gp_trace_get(), 3, s_gp_jump, att);
+        gp_trace_nop(gp_trace_get(), 3, "Next ATT Event: Jumping to uTkn=%d\n", att);
         jump(title, att);
         return;
     }
-    gp_trace_nop(gp_trace_get(), 3, s_gp_final);
+    gp_trace_nop(gp_trace_get(), 3, "Next ATT Event: End of final ATT\n");
     Stop(0);
 }

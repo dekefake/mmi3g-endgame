@@ -62,8 +62,6 @@ struct DspWatch {
     int dev;
 };
 
-extern const char s_end_failed[] __asm__("s_082b40b8");
-extern const char s_unload_failed[] __asm__("s_082b40d8");
 
 int dsp_codec_cmd(DspWatch *w, DspCodec *c, unsigned short cmd, unsigned short flags, int a, int b) __asm__("FUN_081469a0");
 void dsp_codec_reset(DspCodec *c) __asm__("FUN_08146a00");
@@ -104,7 +102,7 @@ int dsp_codec_end(DspWatch *w, DspCodec *c)
     dsp_ring_write(w, c, &pos, &c->x94, 4);
     *c->wrp = pos;
     if (dsp_codec_cmd(w, c, 0x4000, 9, c->x94, 0) < 0) {
-        puts(s_end_failed);
+        puts("*** ERROR: CodecEnd Failed. ");
         return -1;
     }
     dsp_codec_reset(c);
@@ -117,7 +115,7 @@ int dsp_codec_unload(DspWatch *w, DspCodec **pc)
     DspCodec *c = *pc;
     char *d = c->x28;
     if (dsp_codec_cmd(w, c, 0x4000, 1, 0, 0) < 0) {
-        puts(s_unload_failed);
+        puts("*** ERROR: CodecUnload Failed. ");
         return -1;
     }
     dsp_codec_detach(d, (*pc)->x8);

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: s_082b30bc=0x082b30bc */
+/* asmtree-syms: "JPEG 2000 file type atom"=0x082b30bc */
 typedef unsigned u32;
 typedef unsigned char u8;
 typedef unsigned long long u64;
@@ -31,7 +31,6 @@ struct Mp4Ftyp {
     u32 *list;
 };
 
-extern const char s_082b30bc[] __asm__("s_082b30bc");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -59,7 +58,7 @@ int mp4_create_ftyp_atom(Mp4Ftyp **outAtom)
         goto bail;
     }
     self->type = 0x66747970;
-    self->name = s_082b30bc;
+    self->name = "JPEG 2000 file type atom";
     self->destroy = ftyp_destroy;
     self->create = ftyp_create;
     self->calc_size = ftyp_calc_size;

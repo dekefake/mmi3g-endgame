@@ -8,7 +8,7 @@ struct au_lock {
 __asm__(".set _ZN7au_lockC1EPv, FUN_08165640");
 __asm__(".set _ZN7au_lockD1Ev, FUN_08165740");
 
-extern const long long au_time_invalid __asm__("d_082a6a18");
+extern const long long au_time_invalid __asm__("nv_time_invalid");
 
 struct au_sub {
     char pad[24];

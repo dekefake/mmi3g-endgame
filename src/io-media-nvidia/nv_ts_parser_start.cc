@@ -74,7 +74,6 @@ struct CNvTransportParser {
 };
 
 __asm__(".set _ZN6CNvCrcC1Eijjiii, FUN_0824b700\n"
-        ".set _ZTV25CNvTransportSectionFilter, d_082b9e40\n"
         ".set _ZN18CNvTransportParser9ResetPidsEv, FUN_081a8400\n"
         ".global FUN_081a84c0\n.set FUN_081a84c0, _ZN18CNvTransportParser5StartEv");
 

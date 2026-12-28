@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 _Znwj=0x08045c60 _Znaj=0x08044fdc */
-__asm__("_ZTV7fc_Base = 0x082bf4ec");
+__asm__(".set _ZTV7fc_Base, _ZTV15CNvWorkerThreadI22NvNetFileCacheCmdBlockLj32EE");
 __asm__("_ZTV8fc_Cache = 0x082bf018");
 __asm__(".set _Z16NvThreadPriorityi, FUN_080a2900");
 __asm__(".set _ZN9CNvThreadC2EPKcii, FUN_08166c80");
@@ -14,7 +14,6 @@ __asm__(".set _ZN7fc_ListD1Ev, FUN_0824b280");
 __asm__(".set _ZN8fc_Cache4readEv, FUN_0824adc0");
 __asm__(".set _ZN8fc_Cache5writeEv, FUN_0824ade0");
 
-extern const char fc_name[] __asm__("s_082bf468");
 
 int NvThreadPriority(int p) throw();
 
@@ -67,7 +66,7 @@ struct fc_Entry {
 
 struct fc_Base : CNvThread {
     fc_List list;
-    fc_Base() : CNvThread(fc_name, NvThreadPriority(11), 1), list(32) {}
+    fc_Base() : CNvThread("NvFileReadCacheAsync", NvThreadPriority(11), 1), list(32) {}
     virtual void b0();
     virtual ~fc_Base() {}
 };

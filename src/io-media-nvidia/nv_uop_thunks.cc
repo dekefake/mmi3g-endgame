@@ -161,8 +161,6 @@ inline int CUop::u29(int, int) { return 0; }
 
 inline CUopBase::~CUopBase() {}
 
-__asm__(".set _ZTVN6NvmDvd4IUopE, 0x082b2d90 - 8");
-__asm__(".set _ZTV5CBase, 0x082bb72c - 8");
 __asm__(".set _ZTV9CUopVideo, 0x082c27c8");
 __asm__(".set _ZTV9CUopAudio, 0x082c2c90");
 

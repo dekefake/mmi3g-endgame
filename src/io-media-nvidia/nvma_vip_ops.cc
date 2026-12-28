@@ -2,7 +2,7 @@
 /* asmtree-syms: free=0x08045e64 */
 extern "C" void free(void *p);
 
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nv_fifo;
 
@@ -29,7 +29,7 @@ struct nvma_vip_ops {
     void *pad0[8];
     int (*enable)(nvma_vip *v, int on);
 };
-extern nvma_vip_ops nvma_vip_ops_obj __asm__("d_082c5474");
+extern nvma_vip_ops nvma_vip_ops_obj __asm__("nvma_disp_ops_obj");
 
 void nvma_object_term(void *o) __asm__("FUN_08151fe0");
 void nv_fifo_finish(nv_fifo *f) __asm__("FUN_0814bd40");

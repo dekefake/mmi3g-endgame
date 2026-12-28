@@ -1,5 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
 /* asmtree-syms: _ZNSs6assignEPKcj=0x08044fe8 _ZNSs4_Rep11_S_terminalE=0x08380540 strlen=0x08045d20 _Znaj=0x08044fdc atexit=0x08045b1c */
+extern "C" int pthread_create(...);
+extern const char nv_vqueue_reconfigure_rc_file[] = "common/include/NvRefCountImpl.h";
+extern int (*const nv_vqueue_reconfigure_gthread_ptr)(...) = pthread_create;
 extern "C" unsigned strlen(const char *s);
 extern "C" int atexit(void (*f)(void));
 
@@ -11,8 +14,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void nv_vq_trace_tcf(void) __asm__("FUN_080e8060");
@@ -33,9 +36,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_size_differs[] __asm__("s_082ae40c");
-extern const char s_size_playing[] __asm__("s_082ae434");
-extern const char s_size_rejected[] __asm__("s_082ae458");
 
 struct NvStr {
     struct Rep {
@@ -194,9 +194,9 @@ int nv_vq_reconfigure(NvVq *q, const char *name, int type)
         nv_vq_stream_rename(&q->stream, name);
         return 0;
     }
-    nv_trace_print(nv_trace_get(), 1, s_size_differs);
-    nv_trace_print(nv_trace_get(), 1, s_size_playing, q->info.name.c_str(), w, h);
-    nv_trace_print(nv_trace_get(), 1, s_size_rejected, name, i->height, i->height);
+    nv_trace_print(nv_trace_get(), 1, "Cannot queue video of different size!\n");
+    nv_trace_print(nv_trace_get(), 1, "%s: width %d height %d is playing\n", q->info.name.c_str(), w, h);
+    nv_trace_print(nv_trace_get(), 1, "%s: width %d height %d cannot be queued.\n", name, i->height, i->height);
     __asm__ volatile ("");
     __asm__ volatile ("");
     __asm__ volatile ("");

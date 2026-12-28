@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c _ZdlPv=0x08045420 */
+__asm__(".set vt_INvVideoICallback, _ZTVN8INvVideo9ICallbackE + 8");
 extern "C" int atexit(void (*f)(void));
 extern "C" void *_Znaj(unsigned int n);
 extern "C" void _ZdlPv(void *p);
@@ -12,8 +13,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void vbase_trace_tcf(void) __asm__("FUN_080dece0");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
@@ -33,7 +34,7 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern char vt_d71c __asm__("d_082ad71c");
+extern char vt_d71c __asm__("vt_INvVideoICallback");
 
 struct NvObj;
 struct NvObjVt {
@@ -601,8 +602,8 @@ int nvholder_set_rect(NvHolder *h, NvRect *r)
     return 0;
 }
 
-extern const char s_size_zero[] __asm__("s_082ad758");
-extern const char s_configure[] __asm__("s_082ad74c");
+extern const char media_video_base_configure[] = "Configure";
+extern const char media_video_base_size_zero[] = "*** %s: Video width and/or height is 0!\n";
 
 int nvholder_check(NvHolder *h, int fmt) __asm__("FUN_080dec20");
 
@@ -610,7 +611,7 @@ int nvholder_configure(NvHolder *h, NvVReq *r) __asm__("FUN_080dea00");
 int nvholder_configure(NvHolder *h, NvVReq *r)
 {
     if (r->width == 0 || r->height == 0) {
-        nv_trace_print(nv_trace_get(), 1, s_size_zero, s_configure);
+        nv_trace_print(nv_trace_get(), 1, media_video_base_size_zero, media_video_base_configure);
         return 0x80000018;
     }
     int err = nvholder_check(h, r->x440);

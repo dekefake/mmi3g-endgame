@@ -75,8 +75,8 @@ struct fz_cctx {
     FZ_SET1(ctcb)
 };
 
-extern const char *const fz_ct_codes[68][3] __asm__("d_08377ad0");
-extern const char *const fz_ctc_codes[20] __asm__("d_08377e00");
+extern const char *const fz_ct_codes[68][3] __asm__("fz_ct_codes");
+extern const char *const fz_ctc_codes[20] __asm__("fz_ctc_codes");
 
 struct fz_cparser {
     char pad0[68];

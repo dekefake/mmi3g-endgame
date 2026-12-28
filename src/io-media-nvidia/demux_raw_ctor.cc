@@ -6,9 +6,9 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #define __gthread_active_p(x) fr_gthr_##x()
 #include <string>
 #include <stdio.h>
-extern const char nv_rc_expr[] __asm__("s_082afae0");
-extern const char nv_rc_fmt[] __asm__("s_082afb04");
-extern const char nv_rc_file[] __asm__("s_082afb24");
+extern const char nv_rc_expr[] __asm__("nv_bt_src_parse_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_bt_src_read_assert");
+extern const char nv_rc_file[] __asm__("nv_bt_src_parse_rc_file");
 #include "nv_demux_base.h"
 
 struct FqEv {
@@ -91,11 +91,6 @@ struct CDemuxRaw : CDemuxBase, CDisc::ICallback, INvH264decCallbacks {
     virtual void x(), y(), z();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN5CDisc9ICallbackE, 0x082ae54c - 8");
-__asm__(".set _ZTV19INvH264decCallbacks, 0x082ae4e8 - 8");
-__asm__(".set _ZTV9CDemuxRaw, 0x082ae1ac - 24");
-__asm__(".set _ZTT9CDemuxRaw, 0x082ae2f4");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN5CDiscC1EPNS_9ICallbackEii, FUN_0819ffa0");

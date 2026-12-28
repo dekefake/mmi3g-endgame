@@ -1,23 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -nopad */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 */
-__asm__(".set _ZTV5CMain, 0x082bb4e0");
-__asm__(".set _ZTV5IMain, 0x082bb73c");
-__asm__(".set _ZTV5CBase, 0x082bb724");
-__asm__(".set _ZTVN12CNvParseFile9ICallbackE, 0x082a8c24");
-__asm__(".set _ZTV11CControlCmd, 0x082bb684");
-__asm__(".set _ZTV7INavCmd, 0x082bb69c");
-__asm__(".set _ZTV18CControlCmdDecoder, 0x082bb684");
-__asm__(".set _ZTV14CNavCmdDecoder, 0x082bb69c");
-__asm__(".set _ZTV8CControl, 0x082bbc3c");
-__asm__(".set _ZTVN12INvDvdNavHal9ICallbackE, 0x082bb7a0");
-__asm__(".set _ZTV16CHalEventDecoder, 0x082bb990");
-__asm__(".set _ZTV16CHalEventEncoder, 0x082bb9cc");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9c8");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b08");
-__asm__(".set _ZTV5CPres, 0x082bb924");
-__asm__(".set _ZTV5CSprm, 0x082c0aac");
-__asm__(".set _ZTV5CGprm, 0x082bb66c");
-__asm__(".set _ZTV6CState, 0x082bb654");
+__asm__(".set _ZTV18CControlCmdDecoder, _ZTV11CControlCmd");
+__asm__(".set _ZTV14CNavCmdDecoder, _ZTV7INavCmd");
 __asm__(".set _ZN9CNvThreadD2Ev, FUN_08167780");
 __asm__(".set _ZN9CNvThread4StopEv, FUN_081680e0");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");

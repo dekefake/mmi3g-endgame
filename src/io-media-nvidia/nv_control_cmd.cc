@@ -6,7 +6,6 @@ struct CControlCmd {
     virtual ~CControlCmd() {}
 };
 
-__asm__(".set _ZTV11CControlCmd, 0x082bb68c - 8");
 
 template <class T> void make(void *p)
 {

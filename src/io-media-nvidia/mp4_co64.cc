@@ -42,7 +42,6 @@ struct Mp4Co64Atom : Mp4Atom {
     unsigned long long *offsets;
 };
 
-extern const char s_co64_name[] __asm__("s_082b3364");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -71,7 +70,7 @@ int mp4_create_co64_atom(Mp4Co64Atom **outAtom)
     if (err)
         goto bail;
     self->type = 0x636f3634;
-    self->name = s_co64_name;
+    self->name = "chunk large offset";
     self->create_from = co64_read;
     self->destroy = co64_destroy;
     self->get_chunk_offset = co64_get_chunk_offset;

@@ -48,13 +48,12 @@ struct Route {
     int val;
 };
 
-extern Route amixer_routes[5] __asm__("d_082c52e8");
+extern Route amixer_routes[5] __asm__("amixer_routes");
 
 extern const char s_no_ctx[] __asm__("s_082b4234");
 extern const char s_init_failed[] __asm__("s_082b4254");
 extern const char s_no_memmap[] __asm__("s_082b426c");
 extern const char s_load_failed[] __asm__("s_082b4288");
-extern const char s_route_failed[] __asm__("s_082b42a0");
 extern const char s_gain_failed[] __asm__("s_082b42b8");
 extern const char s_maxdelay_failed[] __asm__("s_082b42d0");
 extern const char s_delay_failed[] __asm__("s_082b42ec");
@@ -90,7 +89,7 @@ int amixer_route(Dsp *d, AMixer *m, Route *r, unsigned n)
     }
     memcpy(m->map->buf, amixer_routes, size);
     if (__builtin_expect(amixer_msg(d, m, 0x4000, 20, 0, 0) < 0, 0)) {
-        puts(s_route_failed);
+        puts(" AMixerRoute Failed. ");
         return -1;
     }
     return 0;

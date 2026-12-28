@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 enum gv_maskv { gv_mask_max = 0xffffffffu };
-extern const gv_maskv gv_mask[] __asm__("d_082bec08");
+extern const gv_maskv gv_mask[] __asm__("bit_masks");
 
 struct gv_bbits {
     const unsigned char *buf;

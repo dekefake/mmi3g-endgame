@@ -7,16 +7,6 @@ extern "C" int printf(const char *fmt, ...);
 extern "C" void exit(int code) __attribute__((noreturn));
 extern "C" int sem_wait(void *s);
 extern "C" int sem_post(void *s);
-extern const char s_map_fail[] __asm__("s_082b4c24");
-extern const char s_timeout[] __asm__("s_082b4c4c");
-extern const char s_error[] __asm__("s_082b4c94");
-extern const char s_query_fail[] __asm__("s_082b4cd8");
-extern const char s_free_fail[] __asm__("s_082b4d00");
-extern const char s_memmap_free_fail[] __asm__("s_082b4d20");
-extern const char s_send_fail[] __asm__("s_082b4d3c");
-extern const char s_recv_fd[] __asm__("s_082b4d64");
-extern const char s_recv_id[] __asm__("s_082b4d8c");
-extern const char s_recv_ev[] __asm__("s_082b4dbc");
 
 struct nvdsp_ids {
     int client;
@@ -161,7 +151,7 @@ void nvdsp_mem_map(int a, int b, int c, int d, int e, nvdsp_map_req *p)
     p->f = d + 0x80000000;
     p->g = e - 1;
     if (nvdsp_call(7, p, 32))
-        puts(s_map_fail);
+        puts("ERROR: Memory Mapping allocation failed");
 }
 
 int nvdsp_block(nvdsp_timeval *tv, int fd) __asm__("FUN_08159380");
@@ -178,9 +168,9 @@ int nvdsp_block(nvdsp_timeval *tv, int fd)
         if (r == 0) {
             if (tv)
                 break;
-            puts(s_timeout);
+            puts("*** ERROR: nvDspBlockForOSEvent() Timeout Occured. Blocking again...");
         } else if (r < 0)
-            puts(s_error);
+            puts("*** ERROR: nvDspBlockForOSEvent(). Error Occured. Blocking again ");
     } while (r <= 0);
     return r;
 }
@@ -193,7 +183,7 @@ int nvdsp_wait_event(nvdsp_chan *c, int fd, int *out)
         nvdsp_ev_query q = { fd };
         int err = nvdsp_query(c->ids.client, c->ids.dev, 14, &q);
         if (err) {
-            printf(s_query_fail, err);
+            printf("Error pending event query failed 0x%x.\n", err);
             exit(0);
         }
         if (out)
@@ -206,7 +196,7 @@ int nvdsp_chan_close(nvdsp_chan *c, int arg) __asm__("FUN_081594e0");
 int nvdsp_chan_close(nvdsp_chan *c, int arg)
 {
     if (nvdsp_mem_free(c, c->flags, c->size, &c->pb, &c->base))
-        puts(s_free_fail);
+        puts("ERROR: freeing buffer failed");
     nvdsp_event_free(c->ids.dev, c->ids.client, c->ev0);
     nvdsp_event_free(c->ids.dev, c->ids.client, c->ev1);
     nvdsp_triple t;
@@ -224,7 +214,7 @@ int nvdsp_memmap_free(int a, int b, int c)
     t.b = a;
     t.c = c + 64;
     if (nvdsp_call_free(9, &t)) {
-        puts(s_memmap_free_fail);
+        puts("Memmap free failed!!!!! ");
         return -1;
     }
     return 0;
@@ -287,10 +277,10 @@ int nvdsp_send_msg(nvdsp_ev_pool *e, int slot, nvdsp_dsp_msg *m, nvdsp_timeval *
             if (m->id != (code | 0x40)) {
                 if (e->closing)
                     return 2;
-                puts(s_send_fail);
-                printf(s_recv_fd, m->fd, m->queue);
-                printf(s_recv_id, m->seq, seq);
-                printf(s_recv_ev, m->id, code | 0x80);
+                puts(" ERROR: nvDspSendMessage() failed!!! ");
+                printf(" Received mesg: fd = %d, queueId=0x%x \n", m->fd, m->queue);
+                printf(" Received mesgId = %d, expected mesgId = %d\n", m->seq, seq);
+                printf(" Received eventId = 0x%x, expected eventId = 0x%x\n", m->id, code | 0x80);
             }
             return -1;
         }

@@ -25,8 +25,8 @@ struct nedl {
     void *extra;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);
@@ -38,7 +38,7 @@ int nv_free(void *p) __asm__("FUN_08151fa0");
 
 int nedl_capture_stop(nedl *self) __asm__("FUN_0809b820");
 
-extern const char s_stop_capture_failed[] __asm__("s_082a57ec");
+extern const char nedl_capture_stop_stop_capture_failed[] = "*** Failed to stop capture\n";
 
 static inline nv_trace *nv_trace_get()
 {
@@ -59,7 +59,7 @@ int nedl_capture_stop(nedl *self)
 {
     if (__builtin_expect(self->cap != 0, 0))
         if (__builtin_expect(nv_capture_stop(self->cap) < 0, 0))
-            nv_trace_print(nv_trace_get(), 1, s_stop_capture_failed);
+            nv_trace_print(nv_trace_get(), 1, nedl_capture_stop_stop_capture_failed);
     nedl_unbind(self);
     for (unsigned int i = 0; i < 5; i++) {
         if (__builtin_expect(self->bufs[i] != 0, 0)) {

@@ -30,9 +30,9 @@ struct nedl_msg {
     int *result;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
 #define NV_TRACE (&nv_trace_obj)
-extern char nv_trace_guard __asm__("d_0838079c");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 #define NV_TRACE_GUARD (&nv_trace_guard)
 
 int atexit(void (*fn)(void));
@@ -41,16 +41,6 @@ void nv_trace_tcf(void) __asm__("FUN_080a0d20");
 void nv_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 int nedl_send(void *self, struct nedl_msg *m) __asm__("FUN_08098520");
 
-extern const char s_output_get_info[] __asm__("s_082a4f34");
-extern const char s_output_get_display_modes[] __asm__("s_082a4f5c");
-extern const char s_output_get_tv_modes[] __asm__("s_082a4f8c");
-extern const char s_output_get_tv_connectors[] __asm__("s_082a4fb8");
-extern const char s_output_set_lut[] __asm__("s_082a4fe8");
-extern const char s_output_set_display_blanking[] __asm__("s_082a5010");
-extern const char s_output_set_panel_brightness[] __asm__("s_082a5044");
-extern const char s_output_get_panel_brightness[] __asm__("s_082a5078");
-extern const char s_set_power_save_mode[] __asm__("s_082a50ac");
-extern const char s_set_closed_caption_enable[] __asm__("s_082a50d8");
 
 static __inline__ struct nv_trace *nv_trace_get(void)
 {
@@ -120,25 +110,25 @@ int nedl_cmd2(void *self)
 
 int nedl_output_get_info(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_output_get_info);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::OutputGetInfo not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_output_get_display_modes(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_output_get_display_modes);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::OutputGetDisplayModes not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_output_get_tv_modes(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_output_get_tv_modes);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::OutputGetTvModes not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_output_get_tv_connectors(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_output_get_tv_connectors);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::OutputGetTvConnectors not implemented!\n");
     return 0x8000000a;
 }
 
@@ -177,37 +167,37 @@ int nedl_cmd5(void *self, int a, float f, int b)
 
 int nedl_output_set_lut(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_output_set_lut);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::OutputSetLUT not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_output_set_display_blanking(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_output_set_display_blanking);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::OutputSetDisplayBlanking not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_output_set_panel_brightness(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_output_set_panel_brightness);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::OutputSetPanelBrightness not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_output_get_panel_brightness(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_output_get_panel_brightness);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::OutputGetPanelBrightness not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_set_power_save_mode(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_set_power_save_mode);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::SetPowerSaveMode not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_set_closed_caption_enable(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_set_closed_caption_enable);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::SetClosedCaptionEnable not implemented!\n");
     return 0x8000000a;
 }
 

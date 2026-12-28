@@ -3,13 +3,13 @@
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 
-extern const char s_fmt[] __asm__("s_082b5568");
-extern const char s_file[] __asm__("s_082b5588");
-extern const char s_mutex_create[] __asm__("s_082b5534");
-extern const char s_mutex_destroy[] __asm__("s_082b55b4");
-extern const char s_event_create[] __asm__("s_082b5678");
-extern const char s_event_destroy[] __asm__("s_082b56bc");
-extern unsigned nv_invalid_handle __asm__("d_082b5314");
+extern const char s_fmt[] __asm__("nv_threading_classes_fmt");
+extern const char s_file[] __asm__("nv_threading_classes_file");
+extern const char s_mutex_create[] __asm__("nv_threading_classes_mutex_create");
+extern const char s_mutex_destroy[] __asm__("nv_threading_classes_mutex_destroy");
+extern const char s_event_create[] __asm__("nv_threading_classes_event_create");
+extern const char s_event_destroy[] __asm__("nv_threading_classes_event_destroy");
+extern unsigned nv_invalid_handle __asm__("nv_thread_prio_default");
 
 #define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, s_fmt, s_file, l, s) && --*(volatile int *)0))
 
@@ -83,7 +83,6 @@ struct CNvThread {
     int m_name;
 };
 
-__asm__(".set _ZTV9CNvThread, 0x082b54dc");
 __asm__(".global FUN_08167780\n.set FUN_08167780, _ZN9CNvThreadD2Ev");
 __asm__(".global FUN_081679c0\n.set FUN_081679c0, _ZN9CNvThreadD1Ev");
 __asm__(".global FUN_08167c00\n.set FUN_08167c00, _ZN9CNvThreadD0Ev");

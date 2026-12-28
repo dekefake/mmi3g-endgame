@@ -28,8 +28,6 @@ struct nv_triple {
     int c;
 };
 
-extern const char str_mutex[] __asm__("s_0829b9d8");
-extern const char graphs_file[] __asm__("s_0829b9e0");
 
 extern "C" {
 void *_Znaj(unsigned n);
@@ -92,12 +90,12 @@ void nv_sync_init(struct nv_sync *s)
 {
     pthread_mutex_init(s->mutex, 0);
     pthread_cond_init(s->cond, 0);
-    mutex_lock_dbg(s->mutex, str_mutex, graphs_file, 374);
+    mutex_lock_dbg(s->mutex, "&mutex", "/home/builder/cruisecontrol-bin/projects/mediaware_12.7/svn/services/io-media/graph/nvaudio/nvidia_graphs.h", 374);
 }
 
 void nv_sync_fini(struct nv_sync *s)
 {
-    mutex_unlock_dbg(s->mutex, str_mutex);
+    mutex_unlock_dbg(s->mutex, "&mutex");
     pthread_cond_destroy(s->cond);
     pthread_mutex_destroy(s->mutex);
 }

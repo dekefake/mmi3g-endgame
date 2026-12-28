@@ -46,4 +46,4 @@ int cbuffers_reference_destroy(CBuffersReference *p)
     return cbuffers_destroy(p);
 }
 
-__asm__(".set _ZN8CBuffersC2Ej, FUN_08105d00\n\t.set _ZTV17CBuffersReference, d_082b0ad7 + 1");
+__asm__(".set _ZN8CBuffersC2Ej, FUN_08105d00\n\t");

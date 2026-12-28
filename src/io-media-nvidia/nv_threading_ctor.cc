@@ -4,13 +4,10 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <pthread.h>
+extern const int nv_thread_prio_default = 0;
 
-extern const char nv_assert_init[] __asm__("s_082b5318");
-extern const char nv_assert_destroy[] __asm__("s_082b5398");
-extern const char nv_assert_fmt[] __asm__("s_082b534c");
-extern const char nv_assert_file[] __asm__("s_082b536c");
 
-#define NV_ASSERT(c, s, l) ((c) || (fprintf(stderr, nv_assert_fmt, nv_assert_file, l, s) && --*(volatile int *)0))
+#define NV_ASSERT(c, s, l) ((c) || (fprintf(stderr, "%s:%d: NV_ASSERT failed: %s\n", "platform/NvThreading/Qnx/NvThreadingQnx.cpp", l, s) && --*(volatile int *)0))
 
 struct NvThreadInfo;
 
@@ -75,7 +72,6 @@ struct CNvThreadingQnx : INvThreading {
 };
 
 __asm__(".set _ZNSt8_Rb_treeIiSt4pairIKiP12NvThreadInfoESt10_Select1stIS4_ESt4lessIiESaIS4_EE8_M_eraseEPSt13_Rb_tree_nodeIS4_E, FUN_08164860");
-__asm__(".set _ZTV12INvThreading, 0x082b5458");
 __asm__(".set _ZTV15CNvThreadingQnx, 0x082b53c8");
 __asm__(".global FUN_08163120\n.set FUN_08163120, _ZN15CNvThreadingQnxC1Ev");
 __asm__(".global FUN_08163300\n.set FUN_08163300, _ZN15CNvThreadingQnxD2Ev");
@@ -86,10 +82,10 @@ CNvThreadingQnx::CNvThreadingQnx()
 {
     seed = nv_get_ms();
     srand(seed);
-    NV_ASSERT(pthread_mutex_init(&mutex, 0) == 0, nv_assert_init, 49);
+    NV_ASSERT(pthread_mutex_init(&mutex, 0) == 0, "pthread_mutex_init(&m_mutexThreadMap, NULL) == 0", 49);
 }
 
 CNvThreadingQnx::~CNvThreadingQnx()
 {
-    NV_ASSERT(pthread_mutex_destroy(&mutex) == 0, nv_assert_destroy, 54);
+    NV_ASSERT(pthread_mutex_destroy(&mutex) == 0, "pthread_mutex_destroy(&m_mutexThreadMap) == 0", 54);
 }

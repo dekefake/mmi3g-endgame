@@ -32,20 +32,10 @@ struct a2dp {
     } run;
 };
 
-extern const char fmt_trace[] __asm__("s_0829819c");
-extern const char msg_bluetooth_set_device[] __asm__("s_08298608");
-extern const char msg_wms[] __asm__("s_0829862c");
-extern const char msg_a2dp_graph_already_running[] __asm__("s_08298634");
-extern const char str_a2dp_player[] __asm__("s_0829ba4c");
-extern const char msg_a2dp_mmf_control_graph_create_failed[] __asm__("s_08298650");
-extern const char str_wms_control[] __asm__("s_08298678");
-extern const char msg_couldn_t_load_the_wms_control_filter[] __asm__("s_08298684");
-extern const char msg_finalized[] __asm__("s_082986ac");
-extern const char msg_wmspath_set_to_s[] __asm__("s_082986d4");
-extern const char msg_attaching_input[] __asm__("s_0829871c");
-extern const char msg_input_attached[] __asm__("s_08298750");
-extern const char msg_input_attach_failed[] __asm__("s_08298774");
-extern const char msg_couldn_t_create_bluetooth_status_thr[] __asm__("s_082987a8");
+extern const char fmt_trace[] __asm__("nvaudio_id3_fmt_s");
+const char a2dp_set_device_bluetooth_set_device[] = "BLUETOOTH SET DEVICE............";
+const char a2dp_set_device_wms[] = "wms:";
+extern const char str_a2dp_player[] __asm__("a2dp_player_name");
 
 typedef unsigned int size_t;
 void *memset(void *s, int c, size_t n);
@@ -80,11 +70,11 @@ int a2dp_set_device(struct a2dp *c, const char *device)
     char *name;
 
     memset(err, 0, sizeof err);
-    TRACE(fmt_trace, msg_bluetooth_set_device);
-    if (strnicmp(device, msg_wms, 4) != 0) {
+    TRACE(fmt_trace, a2dp_set_device_bluetooth_set_device);
+    if (strnicmp(device, a2dp_set_device_wms, 4) != 0) {
         url = strdup(device);
         name = alloca(__builtin_strlen(device) + 5);
-        strcpy(name, msg_wms);
+        strcpy(name, a2dp_set_device_wms);
         strcat(name, device);
     } else {
         url = strdup(device + 4);
@@ -93,35 +83,35 @@ int a2dp_set_device(struct a2dp *c, const char *device)
     if (c->graph) {
         if ((c->run.b && __builtin_strcmp(c->run.b, name) == 0) || (c->run.a && __builtin_strcmp(c->run.a, name) == 0))
             return 0;
-        graph_set_error(c, 0x10, msg_a2dp_graph_already_running);
+        graph_set_error(c, 0x10, "A2DP graph already running");
         goto fail;
     }
     if (!(c->graph = MmCreateGraph(str_a2dp_player))) {
-        graph_set_error(c, *__get_errno_ptr(), msg_a2dp_mmf_control_graph_create_failed);
+        graph_set_error(c, *__get_errno_ptr(), "A2DP MMF control graph create failed.");
         goto fail;
     }
-    if (!(c->filter = MmFindFilter(c->graph, str_wms_control))) {
+    if (!(c->filter = MmFindFilter(c->graph, "wms_control"))) {
         err[0] = *__get_errno_ptr();
-        iom_set_error(c->owner, err, msg_couldn_t_load_the_wms_control_filter);
+        iom_set_error(c->owner, err, "Couldn't load the wms_control filter");
         goto destroy;
     }
     MmFinalizeGraph(c->graph);
-    TRACE(fmt_trace, msg_finalized);
+    TRACE(fmt_trace, "Finalized!!!!!!!!!!!!!!!!!!!!!!!!!!!");
     free(url);
-    TRACE(msg_wmspath_set_to_s, url);
+    TRACE("%.8s  (( %d )) WMSPath set to %s!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\n", url);
     if (pthread_create(&c->thread, 0, a2dp_status_thread, c) != 0)
         goto thread;
-    TRACE(fmt_trace, msg_attaching_input);
+    TRACE(fmt_trace, "Attaching input!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
     if (attach_input(c, name, 1, 0) == 0) {
-        TRACE(fmt_trace, msg_input_attached);
+        TRACE(fmt_trace, "Input Attached!!!!!!!!!!!!!!!!!!!!!");
         nvaudio_emit_status(c);
         return 0;
     }
-    TRACE(fmt_trace, msg_input_attach_failed);
+    TRACE(fmt_trace, "Input attach failed!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
     goto destroy;
 thread:
     err[0] = *__get_errno_ptr();
-    iom_set_error(c->owner, err, msg_couldn_t_create_bluetooth_status_thr);
+    iom_set_error(c->owner, err, "Couldn't create bluetooth status thread");
 destroy:
     MmDestroyGraph(c->graph);
     c->graph = 0;

@@ -12,8 +12,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) throw() __asm__("FUN_080acae0");
 void ft_ts_trace_tcf(void) __asm__("FUN_081c0220");
@@ -41,9 +41,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_ts_sdt[] __asm__("s_082b9e54");
-extern const char s_ts_seamless[] __asm__("s_082b9e5c");
-extern const char s_ts_scr[] __asm__("s_082b9e90");
 
 const unsigned char *nv_pes_payload(const unsigned char *p, unsigned *len) throw() __asm__("FUN_081cc960");
 
@@ -180,11 +177,11 @@ int CNvTransportParser::Input(const unsigned char *buf, unsigned len)
                     diff = m_pcr - m_last + 0x25800000000LL;
                 if (m_seamless) {
                     m_seamless = 0;
-                    nv_trace_nop(nv_trace_get(), 4, s_ts_seamless, diff);
+                    nv_trace_nop(nv_trace_get(), 4, "Seemless discontinuity encountered!! Diff = %I64d\n", diff);
                     if (m_listener)
                         m_listener->OnDiscontinuity(m_last, m_pcr);
                 } else if (diff > 0x80befc0) {
-                    nv_trace_nop(nv_trace_get(), 4, s_ts_scr, diff);
+                    nv_trace_nop(nv_trace_get(), 4, "SCR Discontinuity encountered!! Diff = %I64d\n", diff);
                     if (m_listener)
                         m_listener->OnDiscontinuity(m_last, m_pcr);
                 }
@@ -225,7 +222,7 @@ int CNvTransportParser::Input(const unsigned char *buf, unsigned len)
                 }
             }
             if (pkt.pid == 2)
-                nv_trace_nop(nv_trace_get(), 3, s_ts_sdt);
+                nv_trace_nop(nv_trace_get(), 3, "TSDT\n");
         }
         p += 188;
         n -= 188;

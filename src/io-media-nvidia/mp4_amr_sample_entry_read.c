@@ -67,8 +67,6 @@ typedef struct Mp4AmrSampleEntry {
     Mp4Atom *damr;
 } Mp4AmrSampleEntry;
 
-extern const char s_082b33cc[] __asm__("s_082b33cc");
-extern const char s_082b33d8[] __asm__("s_082b33d8");
 
 void *memmove(void *d, const void *s, unsigned n);
 int mp4_create_damr_atom(Mp4Atom **out) __asm__("FUN_0813f340");
@@ -125,13 +123,13 @@ int mp4_samr_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
     err = self->super->create_from(s, proto, is);
     if (err)
         goto bail;
-    err = is->read_data(is, 6, self->reserved1, s_082b33cc);
+    err = is->read_data(is, 6, self->reserved1, "reserved1");
     if (err)
         goto bail;
     self->bytes_read += 6;
     GET16(data_ref_index);
     GET16(version);
-    err = is->read_data(is, 6, self->reserved2, s_082b33d8);
+    err = is->read_data(is, 6, self->reserved2, "reserved2");
     if (err)
         goto bail;
     self->bytes_read += 6;

@@ -5,9 +5,9 @@ int fprintf(void *f, const char *fmt, ...);
 void *memcpy(void *d, const void *s, unsigned n);
 }
 
-extern const char s_m_pt[] __asm__("s_082ae808");
-extern const char s_assert[] __asm__("s_082ae7c8");
-extern const char s_nvptr_h[] __asm__("s_082ae810");
+extern const char s_m_pt[] __asm__("nv_ts_put_video_m_pt");
+extern const char s_assert[] __asm__("nv_ts_put_video_assert");
+extern const char s_nvptr_h[] __asm__("nv_ts_put_video_nvptr_h");
 
 #define NV_STDERR ((void *)0x08380678)
 

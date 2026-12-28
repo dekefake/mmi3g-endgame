@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8CNvQueueI8AuCmdMsgEC1Ej=FUN_080b4720,_ZN8CNvQueueI8AuCmdMsgED1Ev=FUN_080b4880 -lsda=FUN_080b4720=d_0837adbc,FUN_080b4880=d_0837adc6 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN8CNvQueueI8AuCmdMsgEC1Ej=FUN_080b4720,_ZN8CNvQueueI8AuCmdMsgED1Ev=FUN_080b4880 -lsda=FUN_080b4720=0837adbc,FUN_080b4880=0837adc6 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znaj=0x08044fdc _ZdaPv=0x08045984 */
 
 struct CNvMutex {

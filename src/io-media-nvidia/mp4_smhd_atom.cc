@@ -35,7 +35,6 @@ struct gq_Smhd : gq_Atom {
     u32 reserved;
 };
 
-extern const char s_082bc148[] __asm__("s_082bc148");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(gq_Atom *a) __asm__("FUN_081365c0");
@@ -59,7 +58,7 @@ int mp4_create_smhd_atom(gq_Smhd **outAtom)
     if (err)
         goto bail;
     self->type = 0x736d6864;
-    self->name = s_082bc148;
+    self->name = "sound media header";
     self->create_from = gq_smhd_read;
     self->destroy = gq_smhd_destroy;
     self->calc_size = gq_smhd_calc_size;

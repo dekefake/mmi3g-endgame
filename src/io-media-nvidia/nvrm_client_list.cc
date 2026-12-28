@@ -28,8 +28,8 @@ struct nvrm_client {
     nvrm_client *next;
 };
 
-extern char nvrm_lock[] __asm__("d_08374fb8");
-extern nvrm_client *nvrm_clients __asm__("d_08382248");
+extern char nvrm_lock[] __asm__("nv_map_mutex");
+extern nvrm_client *nvrm_clients __asm__("nv_clidevs");
 
 nvrm_client *nvrm_client_new(int id, int dev) __asm__("FUN_0815bf80");
 nvrm_client *nvrm_client_new(int id, int dev)

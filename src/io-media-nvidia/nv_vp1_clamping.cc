@@ -1,6 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-__asm__(".set _ZTV14CNvClampingVP1, 0x082c274c - 8");
-__asm__(".set _ZTV16CNvNoClampingVP1, 0x082c2724 - 8");
 __asm__(".global FUN_08286280\n.set FUN_08286280, _Z19CreateNvClampingVP1v");
 __asm__(".global FUN_082862a0\n.set FUN_082862a0, _Z21CreateNvNoClampingVP1v");
 

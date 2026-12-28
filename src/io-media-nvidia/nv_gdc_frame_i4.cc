@@ -2,8 +2,8 @@
 /* asmtree-syms: memset=0x08045954 */
 void *hd_memset(void *d, int c, unsigned n) __asm__("memset");
 
-extern const int hd_blk_x[16] __asm__("d_0837a544");
-extern const int hd_blk_y[16] __asm__("d_0837a584");
+int hd_blk_x[16] = {0, 4, 0, 4, 8, 12, 8, 12, 0, 4, 0, 4, 8, 12, 8, 12};
+int hd_blk_y[16] = {0, 0, 4, 4, 0, 0, 4, 4, 8, 8, 12, 12, 8, 8, 12, 12};
 
 typedef unsigned char nv_blk4[4];
 typedef unsigned char nv_blk8[8];

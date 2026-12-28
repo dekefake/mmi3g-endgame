@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_call_unexpected=0x08045228 */
-__asm__(".set _ZTIi, d_082a9f28");
+__asm__(".set _ZTIi, _ZTI8NvResult");
 struct sr_stream {
     virtual void v0();
     virtual void v1();
@@ -17,7 +17,6 @@ struct sr_stream {
     virtual void skip(int n);
 };
 
-extern const char asvs_id[] __asm__("d_082bb8b4");
 
 struct ifo_field2 {
     unsigned short a;
@@ -45,7 +44,7 @@ struct CAsvs {
 
 void CAsvs::load(sr_stream *p) throw(int)
 {
-    p->check(asvs_id, 12);
+    p->check("DVDAUDIOASVS", 12);
     n = p->u16() & 127;
     p->skip(2);
     x4 = p->u32();

@@ -10,8 +10,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void ac3dec_trace_tcf(void) __asm__("FUN_080da600");
@@ -32,8 +32,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_css_failed[] __asm__("s_082aca74");
-extern const char s_invalid_data[] __asm__("s_082aca8c");
 struct NvNotify;
 struct NvNotifyVt {
     void *v[4];
@@ -143,7 +141,7 @@ struct NvCss {
     int Decrypt(unsigned char *buf) { return vt->decrypt(this, buf); }
 };
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("nv_time_invalid");
 
 int nvdec_base_data(NvMedia *m, NvDataReq *r) __asm__("FUN_0818f560");
 NvStreamInfo *nvdec_stream_info(NvMedia *m) __asm__("FUN_080dfac0");
@@ -168,9 +166,9 @@ int ac3dec_data(NvMedia *m, NvDataReq *r)
         return 0;
     if (nvdec_stream_info(m)->type == 1) {
         if (NV_FAILED(nv_css_get()->Decrypt(r->buf)))
-            nv_trace_print(nv_trace_get(), 1, s_css_failed);
+            nv_trace_print(nv_trace_get(), 1, "***Failed to do CSS\n");
         if (!NV_SUCCEEDED(nv_frame_parse(m->priv.sub, r->buf, &r->len, &off, &valid, &t, 0))) {
-            nv_trace_print(nv_trace_get(), 1, s_invalid_data);
+            nv_trace_print(nv_trace_get(), 1, "** Invalid AC3 data\n");
             return 0;
         }
         sink_time(m->priv.sink, r->buf + off, r->len - off, valid, t);

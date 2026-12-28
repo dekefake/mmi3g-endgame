@@ -6,7 +6,7 @@ struct NvFs {
     void *vptr;
 };
 
-extern NvFs nv_fs_obj __asm__("d_083823a4");
+extern NvFs nv_fs_obj __asm__("nv_fs_obj");
 
 struct NvRefCount {
     void *vptr;

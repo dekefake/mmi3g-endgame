@@ -2,8 +2,6 @@
 /* asmtree-syms: puts=0x080452ac */
 extern "C" int puts(const char *s);
 extern "C" void *memset(void *d, int c, unsigned int n);
-extern const char s_pb_fail[] __asm__("s_082b4c00");
-extern const char s_ev_fail[] __asm__("s_082b4bc8");
 
 struct nvdsp_ids {
     int client;
@@ -79,7 +77,7 @@ int nvdsp_chan_open(nvdsp_chan *c, int arg, nvdsp_chan_cfg *g)
     nvdsp_quad e;
     int err = nvdsp_mem_alloc(c, c->flags, c->size, &c->pb, &c->base);
     if (err) {
-        puts(s_pb_fail);
+        puts("ERROR: allocating pushbuffer failed");
         goto fail;
     }
     memset(&q, 0, sizeof q);
@@ -91,14 +89,14 @@ int nvdsp_chan_open(nvdsp_chan *c, int arg, nvdsp_chan_cfg *g)
     q.b = c->ids.dev;
     q.c = 0;
     if (nvdsp_call(6, &q, 16))
-        puts(s_ev_fail);
+        puts("ERROR: OSEVent allocation failed, will not use OSEvents");
     c->ev0 = q.c;
     memset(&q, 0, sizeof q);
     q.a = c->ids.client;
     q.b = c->ids.dev;
     q.c = 0;
     if (nvdsp_call(6, &q, 16))
-        puts(s_ev_fail);
+        puts("ERROR: OSEVent allocation failed, will not use OSEvents");
     c->ev1 = q.c;
     memset(&s, 0, sizeof s);
     s.client = c->ids.client;

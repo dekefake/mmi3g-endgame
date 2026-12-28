@@ -2,8 +2,6 @@
 /* asmtree-syms: strncmp=0x0804572c */
 extern "C" int strncmp(const char *a, const char *b, unsigned n);
 
-extern const char s_gp_file1[] __asm__("s_082bc054");
-extern const char s_gp_file2[] __asm__("s_082bc05c");
 
 struct gp_file {
     virtual int Open(const char *path, int a, int b, struct gp_stream **s, int c);
@@ -78,7 +76,7 @@ int gp_fstrm_create(const char *path, gp_fstrm **out)
 int gp_fstrm_open_url(const char *url, gp_fstrm **out) __asm__("FUN_08217580");
 int gp_fstrm_open_url(const char *url, gp_fstrm **out)
 {
-    if (strncmp(url, s_gp_file1, 7) != 0 && strncmp(url, s_gp_file2, 7) != 0)
+    if (strncmp(url, "file://", 7) != 0 && strncmp(url, "file|//", 7) != 0)
         return gp_fstrm_create(url, out);
     return gp_fstrm_create(url + 7, out);
 }

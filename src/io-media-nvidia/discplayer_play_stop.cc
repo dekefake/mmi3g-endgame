@@ -21,8 +21,8 @@ struct iom_graph {
     int play_thread;
 };
 
-extern const char src_file[] __asm__("s_0829c444");
-extern const char msg_stop_mutex[] __asm__("s_0829cae4");
+extern const char src_file[] __asm__("discplayer_map_error_src_file");
+extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
 
 extern "C" {
 void *memset(void *d, int c, unsigned n);

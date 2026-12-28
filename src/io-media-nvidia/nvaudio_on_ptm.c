@@ -56,19 +56,14 @@ struct graph {
     unsigned flags128;
 };
 
-extern const char msg_nmsdk_onptm_orig_lld[] __asm__("s_08298e78");
-extern const char msg_llu_llu[] __asm__("s_08298ea0");
-extern const char msg_emitting_eof_based_on_remaining_ptm[] __asm__("s_08298ec0");
-extern const char msg_gr_gr_mutex[] __asm__("s_08298f58");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_onend_flagged_track_for_finished_eve[] __asm__("s_08298f68");
-extern const char msg_onend_attempting_stop[] __asm__("s_08298f94");
-extern const char msg_nvtrack_mme_track_id_lld_onptm_value[] __asm__("s_08298fac");
-extern const char msg_gr_event_mutex[] __asm__("s_08298474");
-extern const char msg_time_from_start_llu[] __asm__("s_08298ff8");
-extern const char msg_exceeded_scan_time_aborting[] __asm__("s_08299020");
-extern const char msg_ptm_notify_setting_ptm_seen[] __asm__("s_08299040");
-extern const char fmt_trace[] __asm__("s_0829819c");
+const char nvaudio_on_ptm_nmsdk_onptm_orig_lld[] = "%.8s  (( %d )) nMSDK:OnPtm orig == %lld";
+const char nvaudio_on_ptm_llu_llu[] = "%.8s  (( %d ))  (%llu/%llu)\n";
+const char nvaudio_on_ptm_emitting_eof_based_on_remaining_ptm[] = "%.8s  (( %d )) Emitting EOF based on remaining ptm (%lld) being < 3 seconds: EOF             EOF            EOF           EOF          EOF          EOF";
+const char nvaudio_on_ptm_gr_gr_mutex[] = "&gr->gr_mutex";
+const char nvaudio_on_ptm_onend_flagged_track_for_finished_eve[] = "\tOnEnd: flagged track for finished event";
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern const char msg_gr_event_mutex[] __asm__("nvaudio_emit_status_gr_event_mutex");
+extern const char fmt_trace[] __asm__("nvaudio_id3_fmt_s");
 
 long time(long *t);
 char *ctime(const long *t);
@@ -88,40 +83,40 @@ void nvaudio_on_ptm(struct graph *g, long long ptm)
     int k;
     long long remain;
 
-    TRACE(6, msg_nmsdk_onptm_orig_lld, ptm);
+    TRACE(6, nvaudio_on_ptm_nmsdk_onptm_orig_lld, ptm);
     if (g->run.flags & 0x10) {
         if (ptm < 0)
             ms = 0;
         else
             ms = (unsigned long long)ptm / 90;
-        TRACE(6, msg_llu_llu, ms, g->pos.duration);
+        TRACE(6, nvaudio_on_ptm_llu_llu, ms, g->pos.duration);
         if (g->speed < 0)
             remain = ms / ((k = g->speed / 1000) ? -k : 1);
         else
             remain = (g->pos.duration - ms) / ((k = g->speed / 1000) ? k : 1);
         if (!(g->run.flags & 2) && remain <= 2999) {
             g->run.flags |= 2;
-            TRACE(0, msg_emitting_eof_based_on_remaining_ptm, remain);
+            TRACE(0, nvaudio_on_ptm_emitting_eof_based_on_remaining_ptm, remain);
             iom_emit_event(g->owner, 1, &g->pos, 8);
         }
         if (remain <= 249 && (g->speed < 0 || !g->run.a || !(g->flags128 & 0x20000)) &&
-            mutex_lock_dbg(g->gr_mutex, msg_gr_gr_mutex, src_file, 1260) == 0) {
+            mutex_lock_dbg(g->gr_mutex, nvaudio_on_ptm_gr_gr_mutex, src_file, 1260) == 0) {
             if (!(g->run.flags & 0x60) && g->state > 1) {
                 if (!(g->run.flags & 0x2000) && !(g->flags64 & 2) && !(g->run.flags & 0x200) && !g->run.a) {
                     g->run.flags |= 0x8000;
-                    TRACE(0, fmt_trace, msg_onend_flagged_track_for_finished_eve);
+                    TRACE(0, fmt_trace, nvaudio_on_ptm_onend_flagged_track_for_finished_eve);
                 }
-                mutex_unlock_dbg(g->gr_mutex, msg_gr_gr_mutex);
-                TRACE(0, fmt_trace, msg_onend_attempting_stop);
+                mutex_unlock_dbg(g->gr_mutex, nvaudio_on_ptm_gr_gr_mutex);
+                TRACE(0, fmt_trace, "OnEnd: attempting stop");
                 nvaudio_on_end(g);
             } else {
                 nv_stop_request(g->x58, 1);
-                mutex_unlock_dbg(g->gr_mutex, msg_gr_gr_mutex);
+                mutex_unlock_dbg(g->gr_mutex, nvaudio_on_ptm_gr_gr_mutex);
             }
         }
         g->pos.ptm = ms;
         if (g->interval && ms - g->run.last >= g->interval) {
-            TRACE(4, msg_nvtrack_mme_track_id_lld_onptm_value, g->pos.track, ms, g->pos.duration);
+            TRACE(4, "%.8s  (( %d )) nVTrack: mme_track_id == %lld    OnPtm value == %lld / %lld\n", g->pos.track, ms, g->pos.duration);
             mutex_lock_dbg(g->event_mutex, msg_gr_event_mutex, src_file, 1281);
             iom_emit_event(g->owner, 2, &g->pos, 32);
             g->run.last = ms;
@@ -129,15 +124,15 @@ void nvaudio_on_ptm(struct graph *g, long long ptm)
         }
         if (g->scan && g->state > 1) {
             remain = g->speed < 0 ? (g->pos.duration - ms) / ((k = g->speed / 1000) ? -k : 1) : ms;
-            TRACE(0, msg_time_from_start_llu, remain);
+            TRACE(0, "%.8s  (( %d )) time from start = %llu\n", remain);
             if ((unsigned long long)remain >= g->scan) {
-                TRACE(4, fmt_trace, msg_exceeded_scan_time_aborting);
+                TRACE(4, fmt_trace, "Exceeded scan time, aborting");
                 g->run.flags |= 0x8000;
                 nvaudio_on_end(g);
             }
         }
     } else {
         g->run.flags |= 0x10;
-        TRACE(6, fmt_trace, msg_ptm_notify_setting_ptm_seen);
+        TRACE(6, fmt_trace, "ptm_notify Setting <<<PTM_SEEN>>>");
     }
 }

@@ -1,8 +1,8 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN15CMediaAudioBaseD0Ev,_ZTv0_n20_N15CMediaAudioBaseD0Ev,_ZThn204_N15CMediaAudioBaseD0Ev,_ZThn200_N15CMediaAudioBaseD0Ev,_ZThn76_N15CMediaAudioBaseD0Ev,_ZThn72_N15CMediaAudioBaseD0Ev,_ZThn8_N15CMediaAudioBaseD0Ev -lsda=_ZN15CMediaAudioBaseD0Ev=d_0837b662 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN15CMediaAudioBaseD0Ev,_ZTv0_n20_N15CMediaAudioBaseD0Ev,_ZThn204_N15CMediaAudioBaseD0Ev,_ZThn200_N15CMediaAudioBaseD0Ev,_ZThn76_N15CMediaAudioBaseD0Ev,_ZThn72_N15CMediaAudioBaseD0Ev,_ZThn8_N15CMediaAudioBaseD0Ev -lsda=_ZN15CMediaAudioBaseD0Ev=0837b662 */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char nv_rc_expr[] __asm__("s_082ab930");
-extern const char nv_rc_fmt[] __asm__("s_082ab954");
-extern const char nv_rc_file[] __asm__("s_082ab974");
+extern const char nv_rc_expr[] __asm__("nv_wma_dsp_ctor_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_wma_dsp_ctor_assert_fmt");
+extern const char nv_rc_file[] __asm__("nv_wma_dsp_ctor_rc_file");
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 
@@ -102,12 +102,6 @@ struct CMediaAudioBase : INvRefCountImpl, CMedia, INvAudio::ICallback, CBuffersF
     int m_798;
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN8INvAudio9ICallbackE, 0x082ab9e4 - 8");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b10 - 8");
-__asm__(".set _ZTV15CMediaAudioBase, 0x082ad784");
-__asm__(".set _ZTT15CMediaAudioBase, 0x082ad8e8");
 __asm__(".set _ZN6CMediaD2Ev, FUN_080e0c80");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".set _ZN8CNvEventD1Ev, FUN_081659a0");

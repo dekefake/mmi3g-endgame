@@ -1,13 +1,12 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char nv_rc_expr[] __asm__("s_082ad65c");
-extern const char nv_rc_fmt[] __asm__("s_082ad680");
-extern const char nv_rc_file[] __asm__("s_082ad6a0");
-extern const char media_video_base_name[] __asm__("s_082ad6c0");
+extern const char media_video_base_ctor_nv_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
+extern const char media_video_base_ctor_nv_rc_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char media_video_base_ctor_nv_rc_file[] = "common/include/NvRefCountImpl.h";
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 
-#define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, nv_rc_fmt, nv_rc_file, l, s) && --*(volatile int *)0))
+#define NV_ASSERT(c, s, l) ((c) || (fprintf(_Stderr, media_video_base_ctor_nv_rc_fmt, media_video_base_ctor_nv_rc_file, l, s) && --*(volatile int *)0))
 
 struct INvRefCount {
     virtual int AddRef() = 0;
@@ -18,7 +17,7 @@ struct INvRefCount {
 struct INvRefCountImpl : virtual INvRefCount {
     unsigned m_ulRefCount;
     INvRefCountImpl() : m_ulRefCount(1) {}
-    ~INvRefCountImpl() { NV_ASSERT(m_ulRefCount == 0, nv_rc_expr, 134); }
+    ~INvRefCountImpl() { NV_ASSERT(m_ulRefCount == 0, media_video_base_ctor_nv_rc_expr, 134); }
     int AddRef();
     int Release();
 };
@@ -92,10 +91,6 @@ struct CMediaVideoBase : INvRefCountImpl, CMedia, INvVideo::ICallback {
     int m_970, m_974, m_978;
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN8INvVideo9ICallbackE, 0x082ad71c - 8");
-__asm__(".set _ZTV15CMediaVideoBase, 0x082ad4c4");
-__asm__(".set _ZTT15CMediaVideoBase, 0x082ad624");
 __asm__(".set _Z16NvThreadPriorityi, FUN_080a2900");
 __asm__(".set _Z16nv_render_signalv, FUN_08162ea0");
 __asm__(".set _ZN6CMediaC2EiPKci, FUN_080e0740");
@@ -105,7 +100,7 @@ __asm__(".global FUN_080dcca0\n.set FUN_080dcca0, _ZN15CMediaVideoBaseC2Ev");
 __asm__(".global FUN_080dcee0\n.set FUN_080dcee0, _ZN15CMediaVideoBaseC1Ev");
 
 CMediaVideoBase::CMediaVideoBase()
-    : CMedia(0x100, media_video_base_name, NvThreadPriority(1)), m_signal(nv_render_signal()),
+    : CMedia(0x100, "CMediaVideoBase", NvThreadPriority(1)), m_signal(nv_render_signal()),
       m_964(0), m_968(0), m_96c(0)
 {
     for (unsigned i = 0; i < 87; i++) {

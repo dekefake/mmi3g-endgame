@@ -53,15 +53,6 @@ struct gt_clock {
     gt_map *map;
 };
 
-extern const char gt_s_no_clock[] __asm__("s_082bc4fc");
-extern const char gt_s_no_map[] __asm__("s_082bc520");
-extern const char gt_s_create_failed[] __asm__("s_082bc548");
-extern const char gt_s_attach_failed[] __asm__("s_082bc574");
-extern const char gt_s_detach_failed[] __asm__("s_082bc5a0");
-extern const char gt_s_start_failed[] __asm__("s_082bc5cc");
-extern const char gt_s_speed_failed[] __asm__("s_082bc5f0");
-extern const char gt_s_abort_failed[] __asm__("s_082bc618");
-extern const char gt_s_destroy_failed[] __asm__("s_082bc63c");
 
 int gt_mem_alloc(int dev, int client) __asm__("FUN_08159000");
 int gt_ctx_alloc(gt_dsp *d, int mem, int *id) __asm__("FUN_081598a0");
@@ -79,7 +70,7 @@ int nvTiAVSyncCreateClock(gt_dsp *d, gt_clock **out)
 {
     *out = (gt_clock *)malloc(sizeof(gt_clock));
     if (!*out) {
-        puts(gt_s_no_clock);
+        puts("*** ERROR: could not create clock");
         return -1;
     }
     (*out)->mem = gt_mem_alloc(d->dev, d->client);
@@ -88,7 +79,7 @@ int nvTiAVSyncCreateClock(gt_dsp *d, gt_clock **out)
         gt_event_free(d->dev, d->client, (*out)->mem);
         gt_ctx_free(d, (*out)->id);
         free(*out);
-        puts(gt_s_create_failed);
+        puts("*** ERROR: nvTiAVSyncCreateClock() failed ");
         return -1;
     }
     gt_msg *m = &(*out)->msg;
@@ -99,7 +90,7 @@ int nvTiAVSyncCreateClock(gt_dsp *d, gt_clock **out)
     int size = m->b;
     (*out)->map = (gt_map *)malloc(sizeof(gt_map));
     if (!(*out)->map) {
-        puts(gt_s_no_map);
+        puts("*** ERROR: could not create dspMemMap ");
         return -1;
     }
     gt_mem_map(d->dev, d->client, (*out)->ctx, addr, size, (*out)->map);
@@ -111,7 +102,7 @@ int nvTiAVSyncAttachCodec(gt_dsp *d, gt_clock *c, gt_codec *codec)
 {
     int video = codec->ci->kind == 2;
     if (gt_clock_cmd(d, c, 0x4000, 24, codec->ch, video) < 0) {
-        puts(gt_s_attach_failed);
+        puts("*** ERROR: nvTiAVSyncAttachCodec Failed. ");
         return -1;
     }
     return 0;
@@ -122,7 +113,7 @@ int nvTiAVSyncDetachCodec(gt_dsp *d, gt_clock *c, gt_codec *codec)
 {
     int video = codec->ci->kind == 2;
     if (gt_clock_cmd(d, c, 0x4000, 26, codec->ch, video) < 0) {
-        puts(gt_s_detach_failed);
+        puts("*** ERROR: nvTiAVSyncDetachCodec Failed. ");
         return -1;
     }
     return 0;
@@ -144,9 +135,9 @@ int nvTiAVSyncStart(gt_dsp *d, gt_clock *c)
 {
     c->speed = 1.0f;
     if (gt_clock_cmd(d, c, 0x4000, 25, (unsigned int)(c->speed * 4.0), 0) < 0)
-        puts(gt_s_speed_failed);
+        puts("*** ERROR: nvTiAVSyncSetSpeed Failed. ");
     if (gt_clock_cmd(d, c, 0x4000, 4, 0, 0) < 0) {
-        puts(gt_s_start_failed);
+        puts("*** ERROR: nvTiAVSyncStart Failed. ");
         return -1;
     }
     return 0;
@@ -157,7 +148,7 @@ int nvTiAVSyncSetSpeed(gt_dsp *d, gt_clock *c, float speed)
 {
     c->speed = speed;
     if (gt_clock_cmd(d, c, 0x4000, 25, (unsigned int)(speed * 4.0), 0) < 0) {
-        puts(gt_s_speed_failed);
+        puts("*** ERROR: nvTiAVSyncSetSpeed Failed. ");
         return -1;
     }
     return 0;
@@ -190,7 +181,7 @@ int nvTiAVSyncAbort(gt_dsp *d, gt_clock *c) __asm__("FUN_08226ca0");
 int nvTiAVSyncAbort(gt_dsp *d, gt_clock *c)
 {
     if (gt_clock_cmd(d, c, 0x4000, 7, 0, 0) < 0) {
-        puts(gt_s_abort_failed);
+        puts("*** ERROR: nvTiAVSyncAbort Failed. ");
         return -1;
     }
     return 0;
@@ -200,7 +191,7 @@ int nvTiAVSyncDestroyClock(gt_dsp *d, gt_clock *c) __asm__("FUN_08226d00");
 int nvTiAVSyncDestroyClock(gt_dsp *d, gt_clock *c)
 {
     if (gt_clock_cmd(d, c, 0x4000, 1, 0, 0) < 0) {
-        puts(gt_s_destroy_failed);
+        puts("*** ERROR: nvTiAVSyncDestroyClock Failed. ");
         return -1;
     }
     gt_event_free(d->dev, d->client, c->mem);

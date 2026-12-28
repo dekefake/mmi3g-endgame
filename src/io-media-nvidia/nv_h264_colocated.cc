@@ -106,8 +106,8 @@ struct gt_slice {
     gt_mb *mbs[32];
 };
 
-extern const int gt_xcol[16] __asm__("d_083795a4");
-extern const int gt_ycol[16] __asm__("d_083795e4");
+extern const int gt_xcol[16] __asm__("gt_xcol");
+extern const int gt_ycol[16] __asm__("gt_ycol");
 
 static inline int gt_abs(int v)
 {

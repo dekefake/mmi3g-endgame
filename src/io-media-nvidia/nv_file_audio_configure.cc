@@ -2,9 +2,9 @@
 /* asmtree-syms: fprintf=0x0804557c _Znaj=0x08044fdc atexit=0x08045b1c memcpy=0x0804524c strlen=0x08045d20 _ZNSs6assignEPKcj=0x08044fe8 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include "nv_file_audio.h"
 
-extern const char s_fa_demux_failed[] __asm__("s_082a9950");
-extern const char s_fa_conf_failed[] __asm__("s_082a997c");
-extern const char s_fa_audio_failed[] __asm__("s_082a99a8");
+extern const char nv_file_audio_configure_fa_demux_failed[] = "*** FileAudio: Failed to configure demux!\n";
+extern const char nv_file_audio_configure_fa_conf_failed[] = "*** FileAudio: Failed to get audio conf!\n";
+extern const char nv_file_audio_configure_fa_audio_failed[] = "*** FileAudio: Failed to configure audio!\n";
 
 __asm__(".set _ZN8NvFaConfC1Ev, FUN_080e0280");
 
@@ -41,7 +41,7 @@ int nv_file_audio_configure(NvFileAudio *const f, const char *url, int arg)
     f->started = 0;
     int r = nv_demux_open(&f->demux, url, arg);
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_fa_demux_failed);
+        nv_trace_print(nv_trace_get(), 1, nv_file_audio_configure_fa_demux_failed);
         return r;
     }
     NvFaConf *conf = &f->conf;
@@ -51,13 +51,13 @@ int nv_file_audio_configure(NvFileAudio *const f, const char *url, int arg)
     if (!f->conf.channels || !f->conf.rate)
         return 0x80000018;
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_init(), 1, s_fa_conf_failed);
+        nv_trace_print(nv_trace_init(), 1, nv_file_audio_configure_fa_conf_failed);
         return r;
     }
     if (r == 0) {
         r = f->enc.Start(&f->conf);
         if (NV_FAILED(r)) {
-            nv_trace_print(nv_trace_get(), 1, s_fa_audio_failed);
+            nv_trace_print(nv_trace_get(), 1, nv_file_audio_configure_fa_audio_failed);
             return r;
         }
         f->started = 1;

@@ -12,8 +12,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void cdx_trace_tcf(void) __asm__("FUN_081a46e0");
@@ -33,8 +33,8 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_cdx_range[] __asm__("s_082b9b08");
-extern const char s_cdx_notconf[] __asm__("s_082b9ba8");
+extern const char s_cdx_range[] __asm__("nv_cdda_demux_cont_vector_access_out_of");
+extern const char s_cdx_notconf[] __asm__("nv_cdda_demux_cont_cdx_notconf");
 
 struct cdx_track {
     int x0;

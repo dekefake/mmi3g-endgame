@@ -2,10 +2,9 @@
 /* asmtree-syms: fprintf=0x0804557c _Znaj=0x08044fdc atexit=0x08045b1c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include "nv_file_audio.h"
 
-extern const char s_fa_info_failed[] __asm__("s_082a99d4");
-extern const char s_fa_start_failed[] __asm__("s_082a9a00");
-extern const char s_fa_seek_failed[] __asm__("s_082a9a28");
-extern const char s_fa_speed_failed[] __asm__("s_082a9a58");
+extern const char s_fa_info_failed[] __asm__("nv_file_audio_get_info_fa_info_failed");
+extern const char s_fa_start_failed[] __asm__("nv_file_audio_play_start_fa_start_failed");
+extern const char nv_file_audio_set_speed_fa_seek_failed[] = "*** FileAudio: Failed to set demux position!\n";
 
 int nv_file_audio_set_speed(NvFileAudio *f, float speed) __asm__("FUN_080cda00");
 int nv_file_audio_set_speed(NvFileAudio *const f, float speed)
@@ -56,14 +55,14 @@ int nv_file_audio_set_speed(NvFileAudio *const f, float speed)
     f->speed = speed;
     r = nv_demux_seek(&f->demux, t, &f->start, t);
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_fa_seek_failed);
+        nv_trace_print(nv_trace_get(), 1, nv_file_audio_set_speed_fa_seek_failed);
         return r;
     }
     f->clock->Start(f->start, 0);
     f->clock->SetRate(speed);
     r = nv_demux_speed(&f->demux, f->start, speed);
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get(), 1, s_fa_speed_failed);
+        nv_trace_print(nv_trace_get(), 1, "*** FileAudio: Failed to set demux speed!\n");
         return r;
     }
     r = nv_demux_start(&f->demux);

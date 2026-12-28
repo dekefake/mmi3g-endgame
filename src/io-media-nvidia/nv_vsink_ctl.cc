@@ -41,7 +41,7 @@ struct NvVsink {
 
 struct NvVsMsgQueue;
 
-extern int nv_vs_tick __asm__("d_082b5314");
+extern int nv_vs_tick __asm__("nv_thread_prio_default");
 
 void nv_vs_msg_init(NvVsMsg *m, int type) __asm__("FUN_080e1780");
 int nv_vs_post_ctl(NvVsink *s, NvVsMsg *m) __asm__("FUN_080e17a0");

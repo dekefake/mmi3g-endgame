@@ -19,9 +19,9 @@ struct nedl_msg {
     int *result;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
 #define NV_TRACE (&nv_trace_obj)
-extern char nv_trace_guard __asm__("d_0838079c");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 #define NV_TRACE_GUARD (&nv_trace_guard)
 
 int atexit(void (*fn)(void));
@@ -30,14 +30,6 @@ void nv_trace_tcf(void) __asm__("FUN_080a0d20");
 void nv_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 int nedl_send(void *self, struct nedl_msg *m) __asm__("FUN_08098520");
 
-extern const char s_video_frame[] __asm__("s_082a54b4");
-extern const char s_video_render[] __asm__("s_082a54d8");
-extern const char s_video_capture[] __asm__("s_082a54fc");
-extern const char s_video_display[] __asm__("s_082a5524");
-extern const char s_video_pan[] __asm__("s_082a554c");
-extern const char s_video_line21_data[] __asm__("s_082a5570");
-extern const char s_video_step_forward[] __asm__("s_082a5598");
-extern const char s_video_transition[] __asm__("s_082a55c4");
 
 static __inline__ struct nv_trace *nv_trace_get(void)
 {
@@ -84,25 +76,25 @@ int nedl_cmd12(void *self, int a, const struct nedl_arg9 *p)
 
 int nedl_video_frame(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_video_frame);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::VideoFrame not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_video_render(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_video_render);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::VideoRender not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_video_capture(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_video_capture);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::VideoCapture not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_video_display(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_video_display);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::VideoDisplay not implemented!\n");
     return 0x8000000a;
 }
 
@@ -164,24 +156,24 @@ int nedl_video_nop2(void *self)
 
 int nedl_video_pan(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_video_pan);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::VideoPan not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_video_line21_data(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_video_line21_data);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::VideoLine21Data not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_video_step_forward(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_video_step_forward);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::VideoStepForward not implemented!\n");
     return 0x8000000a;
 }
 
 int nedl_video_transition(void *self)
 {
-    nv_trace_print(nv_trace_get(), 1, s_video_transition);
+    nv_trace_print(nv_trace_get(), 1, "NEDL::VideoTransition not implemented!\n");
     return 0x8000000a;
 }

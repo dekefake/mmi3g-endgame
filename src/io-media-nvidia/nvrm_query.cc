@@ -2,7 +2,6 @@
 /* asmtree-syms: devctl=0x08045690 memcpy=0x0804524c */
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 extern "C" int devctl(int fd, int cmd, void *data, int n, int *info);
-extern const char s_query[] __asm__("s_082b4e4c");
 
 struct nvrm_client {
     int id;
@@ -33,8 +32,12 @@ struct nvrm_list_args {
     unsigned long long list;
 };
 
-extern nvrm_client *nvrm_clients __asm__("d_08382248");
-extern const unsigned short nvrm_query_params[] __asm__("d_08374ec0");
+extern nvrm_client *nvrm_clients __asm__("nv_clidevs");
+unsigned short nvrm_query_params[57] = {
+    11, 8, 0, 14, 32, 0, 2, 8, 0, 10, 8, 0, 12, 24, 0, 9, 96, 0, 19, 96, 0, 1, 168, 0, 3, 24, 88,
+    6, 16, 144, 7, 28, 0, 8, 36, 0, 4, 16, 816, 5, 4, 0, 13, 24, 0, 20, 8, 0, 21, 12, 0, 18, 32, 0,
+    0, 0, 0
+};
 
 int getExtraParamSize(const char *name, unsigned int sub, const unsigned short *t, int *extra) __asm__("FUN_0815bd00");
 
@@ -68,7 +71,7 @@ int nvrm_query(int id, int dev, unsigned int cmd, void *p)
     q.id = id;
     q.dev = dev;
     q.cmd = cmd;
-    unsigned int size = getExtraParamSize(s_query, cmd, nvrm_query_params, &extra);
+    unsigned int size = getExtraParamSize("QUERY", cmd, nvrm_query_params, &extra);
     if (size > sizeof q.data)
         return 5;
     nvrm_client *c = nvrm_find(id, dev);

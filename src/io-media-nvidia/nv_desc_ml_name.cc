@@ -177,7 +177,7 @@ int CNvDescriptorParser::OnMlNetworkName(CNvDescriptor *const d)
     return r;
 }
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
         ".set _ZN10NvDescLStrC1ERKS_i, FUN_080b7040\n"
         ".set _ZNSt6vectorI14NvDescLangTextSaIS0_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS0_S2_EERKS0_, FUN_081c7960\n"

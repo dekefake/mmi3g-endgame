@@ -8,8 +8,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 int atexit(void (*fn)(void));
@@ -25,18 +25,18 @@ void dvd_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__(
 void dvd_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
 extern const char s_rpc_failed[] __asm__("s_082a8984");
-extern const char s_fpga_env[] __asm__("s_082a89b4");
-extern const char s_one[] __asm__("s_082a89c4");
-extern const char s_fpga_css[] __asm__("s_082a89c8");
-extern const char s_no_sector[] __asm__("s_082a89e0");
-extern const char s_no_auth[] __asm__("s_082a8a08");
-extern const char s_no_key[] __asm__("s_082a8a2c");
-extern const char s_no_enc[] __asm__("s_082a8a4c");
+extern const char s_fpga_env[] __asm__("dvd_open_title_fpga_env");
+extern const char s_one[] __asm__("dvd_open_title_one");
+extern const char s_fpga_css[] __asm__("dvd_open_title_fpga_css");
+extern const char s_no_sector[] __asm__("dvd_open_title_no_sector");
+extern const char s_no_auth[] __asm__("dvd_open_title_no_auth");
+extern const char s_no_key[] __asm__("dvd_open_title_no_key");
+extern const char s_no_enc[] __asm__("dvd_open_title_no_enc");
 extern const char s_descramble[] __asm__("s_082a8a68");
-extern const char s_open_failed[] __asm__("s_082a8a94");
-extern const char s_m_pt[] __asm__("s_082a8abc");
-extern const char s_assert[] __asm__("s_082a8ac4");
-extern const char s_nvptr_h[] __asm__("s_082a8ae4");
+extern const char s_open_failed[] __asm__("dvd_open_open_failed");
+extern const char s_m_pt[] __asm__("dvd_open_m_pt");
+extern const char s_assert[] __asm__("dvd_open_assert");
+extern const char s_nvptr_h[] __asm__("dvd_open_nvptr_h");
 
 #define NV_STDERR ((void *)0x08380678)
 

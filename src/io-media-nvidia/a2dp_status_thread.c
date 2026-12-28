@@ -37,16 +37,16 @@ struct a2dp {
     } run;
 };
 
-extern const char fmt_trace[] __asm__("s_0829819c");
-extern const char msg_mmstatus_stopped[] __asm__("s_08298554");
-extern const char msg_mmstatus_paused[] __asm__("s_08298568");
-extern const char msg_mmstatus_playing[] __asm__("s_08298578");
-extern const char str_a2dp_player[] __asm__("s_0829ba4c");
-extern const char msg_strange_filter_status_d[] __asm__("s_0829858c");
-extern const char msg_bt_state_reports_stopped_onend_cb_wi[] __asm__("s_082985a8");
-extern const char msg_gr_stop_mutex[] __asm__("s_082985e8");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_gr_bt_mutex[] __asm__("s_082985f8");
+extern const char fmt_trace[] __asm__("nvaudio_id3_fmt_s");
+const char a2dp_status_thread_mmstatus_stopped[] = "MMStatus stopped";
+const char a2dp_status_thread_mmstatus_paused[] = "MMStatus paused";
+const char a2dp_status_thread_mmstatus_playing[] = "MMStatus playing";
+const char a2dp_status_thread_strange_filter_status_d[] = "Strange filter status (%d)";
+const char a2dp_status_thread_bt_state_reports_stopped_onend_cb_wi[] = "BT state reports stopped.... OnEnd cb will cause graph to stop";
+const char a2dp_status_thread_gr_stop_mutex[] = "&gr->stop_mutex";
+const char a2dp_status_thread_gr_bt_mutex[] = "&gr->bt_mutex";
+extern const char str_a2dp_player[] __asm__("a2dp_player_name");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
 
 long time(long *t);
 char *ctime(const long *t);
@@ -87,19 +87,19 @@ void *a2dp_status_thread(void *arg)
         case 8:
         case 0x10:
             state = 1;
-            TRACE(6, fmt_trace, msg_mmstatus_stopped);
+            TRACE(6, fmt_trace, a2dp_status_thread_mmstatus_stopped);
             break;
         case 0x20:
         case 0x40:
             state = 2;
             speed = 0;
-            TRACE(6, fmt_trace, msg_mmstatus_paused);
+            TRACE(6, fmt_trace, a2dp_status_thread_mmstatus_paused);
             break;
         case 0x80:
         case 0x100:
             state = 4;
             speed = 1000;
-            TRACE(6, fmt_trace, msg_mmstatus_playing);
+            TRACE(6, fmt_trace, a2dp_status_thread_mmstatus_playing);
             break;
         case 0x200:
             if (speed <= 1000)
@@ -110,24 +110,24 @@ void *a2dp_status_thread(void *arg)
                 speed = -2000;
             break;
         default:
-            io_log(str_a2dp_player, 2, msg_strange_filter_status_d, status);
+            io_log(str_a2dp_player, 2, a2dp_status_thread_strange_filter_status_d, status);
             break;
         }
         if (state != c->state) {
             if (state == 1) {
-                TRACE(9, fmt_trace, msg_bt_state_reports_stopped_onend_cb_wi);
+                TRACE(9, fmt_trace, a2dp_status_thread_bt_state_reports_stopped_onend_cb_wi);
                 if (c->state == 1 && c->run.next && wms_bt_rate(c->run.next, 0) > 0) {
                     free(c->run.a);
                     c->run.a = strdup(c->run.next);
-                    mutex_lock_dbg(c->stop_mutex, msg_gr_stop_mutex, src_file, 551);
+                    mutex_lock_dbg(c->stop_mutex, a2dp_status_thread_gr_stop_mutex, src_file, 551);
                     nv_track_open(c, 0);
-                    mutex_unlock_dbg(c->stop_mutex, msg_gr_stop_mutex);
+                    mutex_unlock_dbg(c->stop_mutex, a2dp_status_thread_gr_stop_mutex);
                 }
             } else if (state == 4) {
-                TRACE(6, fmt_trace, msg_mmstatus_playing);
-                mutex_lock_dbg(c->stop_mutex, msg_gr_stop_mutex, src_file, 558);
+                TRACE(6, fmt_trace, a2dp_status_thread_mmstatus_playing);
+                mutex_lock_dbg(c->stop_mutex, a2dp_status_thread_gr_stop_mutex, src_file, 558);
                 nv_track_open(c, 0);
-                mutex_unlock_dbg(c->stop_mutex, msg_gr_stop_mutex);
+                mutex_unlock_dbg(c->stop_mutex, a2dp_status_thread_gr_stop_mutex);
             }
         }
         if (speed != c->speed) {
@@ -138,9 +138,9 @@ void *a2dp_status_thread(void *arg)
         ns = ts.tv_nsec + 500000000;
         ts.tv_nsec = ns % 1000000000;
         ts.tv_sec += ns / 1000000000;
-        mutex_lock_dbg(c->bt_mutex, msg_gr_bt_mutex, src_file, 571);
+        mutex_lock_dbg(c->bt_mutex, a2dp_status_thread_gr_bt_mutex, src_file, 571);
         pthread_cond_timedwait(c->cond, c->bt_mutex, &ts);
-        mutex_unlock_dbg(c->bt_mutex, msg_gr_bt_mutex);
+        mutex_unlock_dbg(c->bt_mutex, a2dp_status_thread_gr_bt_mutex);
     }
     pthread_detach(pthread_self());
     return 0;

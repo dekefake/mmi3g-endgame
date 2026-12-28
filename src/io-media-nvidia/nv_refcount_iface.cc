@@ -6,7 +6,6 @@ struct INvRefCount {
     virtual ~INvRefCount() {}
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a689c - 8");
 
 extern char nv_refcount_vt[] __asm__("_ZTV11INvRefCount");
 template <int N> void *nv_refcount_vtref() { return nv_refcount_vt; }

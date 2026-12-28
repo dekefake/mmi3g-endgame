@@ -42,7 +42,6 @@ struct gq_Stsh : gq_Atom {
     void *entries;
 };
 
-extern const char s_082bc15c[] __asm__("s_082bc15c");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -67,7 +66,7 @@ int mp4_create_stsh_atom(gq_Stsh **outAtom)
     if (err)
         goto bail;
     self->type = 0x73747368;
-    self->name = s_082bc15c;
+    self->name = "shadow sync";
     self->create_from = gq_stsh_read;
     self->destroy = gq_stsh_destroy;
     self->calc_size = gq_stsh_calc_size;

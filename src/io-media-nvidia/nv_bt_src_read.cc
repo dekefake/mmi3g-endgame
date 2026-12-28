@@ -8,8 +8,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 int atexit(void (*fn)(void));
@@ -21,12 +21,12 @@ unsigned fread(void *buf, unsigned size, unsigned n, void *fp);
 void nv_bt_trace_tcf(void) __asm__("FUN_080f63a0");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_assert[] __asm__("s_082afb04");
-extern const char s_bt_read_failed[] __asm__("s_082afd8c");
-extern const char s_bt_stopped[] __asm__("s_082afdb8");
-extern const char s_m_pt[] __asm__("s_082afde0");
-extern const char s_nvptr_h[] __asm__("s_082afde8");
-extern const char s_not_m_pt[] __asm__("s_082afe00");
+extern const char s_assert[] __asm__("nv_bt_src_read_assert");
+extern const char s_bt_read_failed[] = "FAILED to read data from bluetooth device\n";
+extern const char s_bt_stopped[] = "Bluetooth device has stopped streaming\n";
+extern const char s_m_pt[] = "m_pT";
+extern const char s_nvptr_h[] = "common/include/NvPtr.h";
+extern const char s_not_m_pt[] = "!m_pT";
 #define NV_STDERR ((void *)0x08380678)
 
 static inline nv_trace *nv_trace_get()

@@ -104,7 +104,6 @@ struct gq_Stbl : gq_Atom {
     gq_Atom *currentSampleEntry;
 };
 
-extern const char s_082bc198[] __asm__("s_082bc198");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -152,7 +151,7 @@ int mp4_create_stbl_atom(gq_Stbl **outAtom)
         goto bail;
     }
     self->type = 0x7374626c;
-    self->name = s_082bc198;
+    self->name = "sample table";
     err = mp4_list_create(&self->atomList);
     if (err)
         goto bail;

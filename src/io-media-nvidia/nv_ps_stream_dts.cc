@@ -52,8 +52,6 @@ struct FsMem : FsVal {
     virtual void Set(unsigned char *buf, unsigned start, unsigned size) throw(int);
 };
 
-extern const char s_peek[] __asm__("s_082b26dc");
-extern const char s_active[] __asm__("s_082b26f0");
 #define dts_kbps ((const long *)0x082b2844)
 #define dts_rate ((const int *)0x082b28c4)
 #define dts_chans ((const long *)0x082b2904)
@@ -111,7 +109,7 @@ struct NvMpegPsStreamParser {
 int NvMpegPsStreamParser::DtsInfo(NvAudioInfo *o)
 {
     unsigned n = 0;
-    puts(s_peek);
+    puts("__Peek Dts Format ");
     unsigned char win[11] = { 0 };
     while (n < 0x800) {
         memmove(win, win + 1, 10);
@@ -144,7 +142,7 @@ int NvMpegPsStreamParser::DtsInfo(NvAudioInfo *o)
         o->bitrate = dts_kbps[br];
         o->rate = rate;
         o->channels = dts_chans[amode] + (lff != 0);
-        printf(s_active, rate, o->channels);
+        printf("Sample Rate and Channels Active are %d %d \n", rate, o->channels);
         break;
     }
     return 0;

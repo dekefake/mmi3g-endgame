@@ -1,4 +1,5 @@
 /* asmtree-cflags: -gcc=2.95 -qnx -O1 */
+#include <stdarg.h>
 #include <stddef.h>
 #include "mediafs.h"
 #include "../iom_class.h"
@@ -10,7 +11,7 @@ struct mfs_param {
     unsigned char count;
     char values[37];
 };
-void mfs_error(struct mfs *m, int code, const char *fmt, ...) __asm__("FUN_0804a7a0");
+void mfs_error(struct mfs *m, int code, const char *fmt, ...);
 int FUN_0807e720(int h);
 int FUN_0807eca0(int h);
 
@@ -49,23 +50,6 @@ struct mfs_blk16 {
     int x[4];
 };
 
-typedef struct {
-    long *next_o;
-    long *next_o_limit;
-    float *next_fp;
-    float *next_fp_limit;
-    long *next_stack;
-} va_list;
-
-#define va_start(AP, LASTARG) \
-    __extension__ ({ \
-        (AP).next_fp = (float *)__builtin_saveregs(); \
-        (AP).next_fp_limit = (AP).next_fp + (__builtin_args_info(1) < 8 ? 8 - __builtin_args_info(1) : 0); \
-        (AP).next_o = (long *)(AP).next_fp_limit; \
-        (AP).next_o_limit = (AP).next_o + (__builtin_args_info(0) < 4 ? 4 - __builtin_args_info(0) : 0); \
-        (AP).next_stack = (long *)__builtin_next_arg(LASTARG); \
-    })
-
 struct mfs_trans {
     int a;
     int b;
@@ -89,6 +73,8 @@ struct mfs_errinfo {
     int b;
     int c;
 };
+
+void graph_verror(int sink, struct mfs_errinfo *e, const char *fmt, va_list ap) __asm__("FUN_0807c4a0");
 
 int strcmp(const char *a, const char *b);
 int clock_gettime(int id, struct timespec *ts);
@@ -1442,3 +1428,12 @@ int mfs_dll_init(void *dll, struct mfs_cfg *cfg)
 const struct module_funcs mediafs_2wire = {
     mfs_dll_init,
 };
+
+void mfs_error(struct mfs *m, int code, const char *fmt, ...)
+{
+    struct mfs_errinfo e = {code};
+    va_list ap;
+
+    va_start(ap, fmt);
+    graph_verror(m->x4, &e, fmt, ap);
+}

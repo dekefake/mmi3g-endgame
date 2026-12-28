@@ -103,24 +103,11 @@ struct nv_track {
     unsigned ev_flags;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_ptm_mutex[] __asm__("s_082985e8");
-extern const char msg_drv_mutex[] __asm__("s_08299824");
-extern const char msg_drv_free[] __asm__("s_082999ec");
-extern const char msg_drv_busy[] __asm__("s_082999fc");
-extern const char msg_drv_free_end[] __asm__("s_08299a4c");
-extern const char msg_track_free[] __asm__("s_08299a60");
-extern const char msg_track_free_mid[] __asm__("s_08299a90");
-extern const char msg_track_free_end[] __asm__("s_08299ab4");
-extern const char msg_track_mutex[] __asm__("s_08298474");
-extern const char msg_speed[] __asm__("s_08299ae4");
-extern const char msg_next[] __asm__("s_08299b04");
-extern const char msg_next_state[] __asm__("s_08299b48");
-extern const char str_yes[] __asm__("s_08299b68");
-extern const char str_no[] __asm__("s_08299b6c");
-extern const char msg_next_start[] __asm__("s_08299b70");
-extern const char msg_next_meta[] __asm__("s_08299b9c");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern const char msg_ptm_mutex[] __asm__("a2dp_status_thread_gr_stop_mutex");
+extern const char msg_drv_mutex[] __asm__("nvaudio_create_list_mutex");
+extern const char msg_track_mutex[] __asm__("nvaudio_emit_status_gr_event_mutex");
 
 extern "C" {
 long time(long *t);
@@ -174,23 +161,23 @@ struct nv_node *nv_node_new2(void *x)
 
 void nv_drv_free(struct nv_drv *d)
 {
-    TRACE(0, fmt_s, msg_drv_free);
+    TRACE(0, fmt_s, "nVAudio_cleanup");
     nv_lock(d->mutex, msg_drv_mutex, src_file, 1812);
     if (d->busy) {
-        TRACE(0, fmt_s, msg_drv_busy);
+        TRACE(0, fmt_s, "nVAudio graph's cleanup() was called before all the graphs have been destroyed!");
     }
     nv_unlock(d->mutex, msg_drv_mutex);
     pthread_mutex_destroy(d->mutex);
     delete d->buf;
     free(d);
-    TRACE(0, fmt_s, msg_drv_free_end);
+    TRACE(0, fmt_s, "/nVAudio_cleanup");
 }
 
 void nv_track_free(struct nv_track *t)
 {
     struct nv_drv *d = t->drv;
 
-    TRACE(0, msg_track_free, t->id);
+    TRACE(0, "%.8s  (( %d )) Destroying nVAudio graph #%u\n", t->id);
     nv_lock(d->mutex, msg_drv_mutex, src_file, 1828);
     t->b.flags |= 0x200;
     t->a.flags |= 0x200;
@@ -215,17 +202,17 @@ void nv_track_free(struct nv_track *t)
     delete t->list;
     pthread_mutex_destroy(t->ev_mutex);
     pthread_cond_destroy(t->ev_cond);
-    TRACE(0, fmt_s, msg_track_free_mid);
+    TRACE(0, fmt_s, "nvidia_render_manager_cleanup();");
     nv_dummy();
     nv_tracks_update();
     nv_unlock(d->mutex, msg_drv_mutex);
-    TRACE(0, msg_track_free_end, t->id);
+    TRACE(0, "%.8s  (( %d )) /Destroyed nVAudio graph #%u\n", t->id);
     free(t);
 }
 
 int nv_set_speed(void *x, int speed)
 {
-    TRACE(0, msg_speed, speed);
+    TRACE(0, "%.8s  (( %d )) apply_speed %d\n", speed);
     if (speed == 0)
         return MmPause(x);
     else if (speed == 1000)
@@ -240,15 +227,15 @@ void nv_track_next(struct nv_track *t)
 {
     struct nv_event ev;
 
-    TRACE(0, fmt_s, msg_next);
-    TRACE(0, msg_next_state, (t->b.flags & 8) ? str_yes : str_no);
+    TRACE(0, fmt_s, "Making new track current... should emit EV_TRACK if transitioning");
+    TRACE(0, "%.8s  (( %d )) Wrap back is %s\n", (t->b.flags & 8) ? "ON" : "OFF");
     free(t->a.path);
     t->a.path = t->a.next_path;
     t->a.next_path = 0;
     t->pos.len = t->a.x12 = 0;
     t->pos.start = t->io.ptm;
     if (t->b.flags & 8) {
-        TRACE(0, msg_next_start, t->pos.start);
+        TRACE(0, "%.8s  (( %d )) SENDING EV_TRACK (%lld)!\n", t->pos.start);
         nv_lock(t->mutex, msg_track_mutex, src_file, 1883);
         nv_emit(t->owner, 3, &t->pos.start, 8);
         nv_unlock(t->mutex, msg_track_mutex);
@@ -259,7 +246,7 @@ void nv_track_next(struct nv_track *t)
         ev.pos = t->pos.start;
         if (t->b.flags & 0x4000) {
             nv_emit(t->owner, 14, &ev, 32);
-            TRACE(0, fmt_s, msg_next_meta);
+            TRACE(0, fmt_s, "METADATA event sent");
         } else {
             nv_emit(t->owner, 14, 0, 0);
         }

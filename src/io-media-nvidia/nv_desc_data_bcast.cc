@@ -170,7 +170,7 @@ int CNvDescriptorParser::ParseDataBcast(CNvDescriptor *const d, NvDescDataBcast 
 __asm__(".set _ZN12CNvBitReaderC1EPKhj, FUN_08231840\n"
         ".set _ZN12CNvBitReaderD1Ev, FUN_08231880\n"
         ".set _ZNSt6vectorIhSaIhEE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPhS1_EERKh, FUN_081c11c0\n"
-        ".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+        ".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
         ".global FUN_081bc9c0\n"
         ".set FUN_081bc9c0, _ZN19CNvDescriptorParser14ParseDataBcastEP13CNvDescriptorP15NvDescDataBcast");

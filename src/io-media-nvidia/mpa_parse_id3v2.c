@@ -22,14 +22,14 @@ struct id3_alias {
     const char *to;
 };
 
-extern struct id3_alias id3v2_aliases[] __asm__("d_082c4d68");
-extern const char s_apic[] __asm__("s_082a4770");
-extern const char s_albumart[] __asm__("s_082a4778");
-extern const char s_tcon[] __asm__("s_082a46e8");
-extern const char s_trck[] __asm__("s_082a4784");
-extern const char s_track[] __asm__("s_082a478c");
-extern const char s_tpos[] __asm__("s_082a4794");
-extern const char s_disc[] __asm__("s_082a479c");
+extern struct id3_alias id3v2_aliases[] __asm__("id3v2_aliases");
+extern const char s_apic[] __asm__("id3_apic");
+extern const char s_albumart[] __asm__("id3_albumart");
+extern const char s_tcon[] __asm__("id3_tcon");
+extern const char s_trck[] __asm__("id3_trck");
+extern const char s_track[] __asm__("id3_track");
+extern const char s_tpos[] __asm__("id3_tpos");
+extern const char s_disc[] __asm__("id3_disc");
 
 void mpega_utf16_to_utf8(const unsigned char *src, char *dst, int len, int le) __asm__("FUN_0808f5c0");
 int mpega_parse_genre(struct id3_tags *t, char *s, int len) __asm__("FUN_08090960");

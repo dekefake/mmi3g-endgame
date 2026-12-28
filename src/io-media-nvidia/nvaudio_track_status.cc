@@ -62,21 +62,10 @@ struct nv_track {
     struct track_info b;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_ptm_mutex[] __asm__("s_082985e8");
-extern const char msg_file_mutex[] __asm__("s_08298f58");
-extern const char msg_play[] __asm__("s_0829ad20");
-extern const char msg_play_pos[] __asm__("s_0829ad3c");
-extern const char msg_play_stopped[] __asm__("s_0829ad7c");
-extern const char msg_play_busy[] __asm__("s_0829ad90");
-extern const char msg_play_end[] __asm__("s_0829ada4");
-extern const char msg_times[] __asm__("s_0829adc0");
-extern const char msg_times_start[] __asm__("s_0829add4");
-extern const char msg_times_end[] __asm__("s_0829ae0c");
-extern const char msg_status[] __asm__("s_0829ae20");
-extern const char msg_status_count[] __asm__("s_0829ae34");
-extern const char msg_set_x24[] __asm__("s_0829ae68");
+extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
+extern const char src_file[] __asm__("nvaudio_id3_src_file");
+extern const char msg_ptm_mutex[] __asm__("a2dp_status_thread_gr_stop_mutex");
+extern const char msg_file_mutex[] __asm__("nvaudio_on_ptm_gr_gr_mutex");
 
 extern "C" {
 long time(long *t);
@@ -98,14 +87,14 @@ int nv_track_set_x24(struct nv_track *t, int x) __asm__("FUN_0805fbc8");
 
 int nv_track_play(struct nv_track *t)
 {
-    TRACE(0, fmt_s, msg_play);
-    TRACE(0, msg_play_pos, t->pos.times.start);
+    TRACE(0, fmt_s, "nvaudio: detaching input");
+    TRACE(0, "%.8s  (( %d )) Detaching for audio == stop of input IDL %llu\n", t->pos.times.start);
     if (t->src->state == 2) {
-        nv_dev_event(t, 22, msg_play_stopped);
+        nv_dev_event(t, 22, "No input to detach");
         return -1;
     }
     if (t->count > 1 && (t->a.flags & 2) == 0) {
-        nv_dev_event(t, 0x20002, msg_play_busy);
+        nv_dev_event(t, 0x20002, "Track still playing");
         return -1;
     }
     nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, 2879);
@@ -117,24 +106,24 @@ int nv_track_play(struct nv_track *t)
         nvaudio_emit_status(t);
     }
     nv_unlock(t->ptm_mutex, msg_ptm_mutex);
-    TRACE(0, fmt_s, msg_play_end);
+    TRACE(0, fmt_s, "/nvaudio: detached input");
     return 0;
 }
 
 int nv_track_get_times(struct nv_track *t, struct nv_times *out)
 {
-    TRACE(3, fmt_s, msg_times);
+    TRACE(3, fmt_s, "nVAudio_get_time");
     nv_lock(t->file_mutex, msg_file_mutex, src_file, 2894);
     *out = t->pos.times;
-    TRACE(3, msg_times_start, out->start);
+    TRACE(3, "%.8s  (( %d )) returning time with track_id of %lld\n", out->start);
     nv_unlock(t->file_mutex, msg_file_mutex);
-    TRACE(3, fmt_s, msg_times_end);
+    TRACE(3, fmt_s, "/nVAudio_get_time");
     return 0;
 }
 
 int nv_track_get_status(struct nv_track *t, struct nv_status *st)
 {
-    TRACE(0, fmt_s, msg_status);
+    TRACE(0, fmt_s, "nVAudio_get_status");
     nv_lock(t->file_mutex, msg_file_mutex, src_file, 2904);
     st->start = t->pos.times.start;
     st->speed = t->pos.speed;
@@ -143,14 +132,14 @@ int nv_track_get_status(struct nv_track *t, struct nv_status *st)
     else
         st->count = t->count;
     nv_unlock(t->file_mutex, msg_file_mutex);
-    TRACE(0, msg_status_count, st->count);
+    TRACE(0, "%.8s  (( %d )) /nVAudio_get_status status was %d\n", st->count);
     return 0;
 }
 
 int nv_track_set_x24(struct nv_track *t, int x)
 {
     t->pos.x24 = x;
-    TRACE(0, msg_set_x24, x);
+    TRACE(0, "%.8s  (( %d )) <API Set PlaySpeed> to %d\n", x);
     if ((t->b.flags & 0x80000) == 0)
         return 0;
     return nv_track_apply(t, x, 1);

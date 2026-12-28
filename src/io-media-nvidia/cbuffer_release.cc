@@ -2,9 +2,6 @@
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
-extern const char s_expr[] __asm__("s_082b0b80");
-extern const char s_fmt[] __asm__("s_082b0b94");
-extern const char s_file[] __asm__("s_082b0bb4");
 
 struct CBuffers;
 struct CBuffer;
@@ -86,7 +83,7 @@ __asm__(".global FUN_08106700\n.set FUN_08106700, _ZN7CBuffer7ReleaseEv");
 int CBuffer::Release()
 {
     CNvAutoLock l(owner->mutex);
-    (m_uReferenceCount) || (fprintf(_Stderr, s_fmt, s_file, 139, s_expr) && --*(volatile int *)0);
+    (m_uReferenceCount) || (fprintf(_Stderr, "%s:%d: NV_ASSERT failed: %s\n", "codecs/NvMedia/Nvidia/Common/Buffers.cpp", 139, "m_uReferenceCount") && --*(volatile int *)0);
     int r = --m_uReferenceCount;
     l.Unlock();
     if (r == 0)

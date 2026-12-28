@@ -8,9 +8,9 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_mutex_obj __asm__("d_08380ee0");
-extern char nv_static_obj __asm__("d_0838099c");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
+extern char nv_static_obj __asm__("nv_iface_obj");
 
 void _ZdaPv(void *p);
 void nv_mutex_destroy(void *m) __asm__("FUN_08165400");

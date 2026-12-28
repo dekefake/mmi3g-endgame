@@ -45,7 +45,7 @@ struct nvma_ops {
     void *pad0[29];
     void (*poll)(nvma_disp *d, int chan, int *id, int *more);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 int nvma_chan_wait(int chan, long long timeout) __asm__("FUN_08151e60");
 unsigned long long nvma_time_conv(unsigned long long t) __asm__("FUN_0814bde0");

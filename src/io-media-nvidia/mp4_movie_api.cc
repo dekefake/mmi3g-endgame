@@ -124,7 +124,7 @@ int mp4_create_mdat(void **a) __asm__("FUN_082219a0");
 int mp4_create_mdat_dh(void *mdat, void **dh) __asm__("FUN_08222ba0");
 extern "C" unsigned strlen(const char *s);
 extern "C" char *strcpy(char *d, const char *s);
-extern int mp4_movie_count __asm__("d_08381fc8");
+int mp4_movie_count;
 
 int mp4_movie_profiles(Mp4Movie *m, u8 *od, u8 *scene, u8 *audio, u8 *visual, u8 *graphics) __asm__("FUN_0812fc00");
 int mp4_movie_profiles(Mp4Movie *m, u8 *od, u8 *scene, u8 *audio, u8 *visual, u8 *graphics)

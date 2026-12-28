@@ -75,22 +75,7 @@ struct dp_nav {
     struct iom_graph *graph;
 };
 
-extern const char fmt_line[] __asm__("s_0829c534");
-extern const char msg_on_title[] __asm__("s_0829d040");
-extern const char msg_title_event[] __asm__("s_0829d048");
-extern const char msg_title_info[] __asm__("s_0829d084");
-extern const char msg_on_title_end[] __asm__("s_0829d0c4");
-extern const char msg_on_chapter[] __asm__("s_0829d0d0");
-extern const char str_yes[] __asm__("s_0829d118");
-extern const char str_no[] __asm__("s_0829d11c");
-extern const char msg_assuming_dvd_audio[] __asm__("s_0829d120");
-extern const char msg_chapter_start[] __asm__("s_0829d144");
-extern const char msg_chapter_event[] __asm__("s_0829d170");
-extern const char msg_on_chapter_end[] __asm__("s_0829d1a8");
-extern const char msg_on_dvd_menu[] __asm__("s_0829d1b4");
-extern const char msg_dvd_menu_suppressed[] __asm__("s_0829d1f0");
-extern const char msg_dvd_read_err[] __asm__("s_0829d244");
-extern const char msg_cdda_read_err[] __asm__("s_0829d290");
+extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
 
 extern "C" {
 long time(long *t);
@@ -111,7 +96,7 @@ int dp_on_drive_read_err(struct dp_nav *n, int media, unsigned char sk, unsigned
 
 void dp_on_title(struct dp_nav *n, int title, int chapter, int chapters, void *length)
 {
-    TRACE(fmt_line, msg_on_title);
+    TRACE(fmt_line, "OnTitle");
     if (title != n->graph->info.title) {
         n->graph->state |= 0x40;
         n->chapter = chapter;
@@ -119,11 +104,11 @@ void dp_on_title(struct dp_nav *n, int title, int chapter, int chapters, void *l
         n->graph->ev.x50 = 2;
         n->graph->info.chapters = chapters;
         n->graph->info.length = nv_time_seconds(length) * 1000;
-        TRACE(fmt_line, msg_title_event);
+        TRACE(fmt_line, "iom_event( iom_graph->instance_attr, IOM_EV_DVD_STATUS,...");
         nv_emit(n->graph->owner, 11, &n->graph->ev, 88);
     }
-    TRACE(msg_title_info, title, chapters, nv_time_seconds(length));
-    TRACE(fmt_line, msg_on_title_end);
+    TRACE("%.8s  (( %d )) OnTitle: title %d, num chapters %d, length %d\n", title, chapters, nv_time_seconds(length));
+    TRACE(fmt_line, "/OnTitle");
 }
 
 void dp_on_chapter(struct dp_nav *n, int chapter, int x, void *length, void *start)
@@ -131,18 +116,18 @@ void dp_on_chapter(struct dp_nav *n, int chapter, int x, void *length, void *sta
     unsigned long long pos;
 
     pos = nv_time_seconds(start) * 1000;
-    TRACE(msg_on_chapter, chapter, n->graph->info.title, (n->graph->state & 4) ? str_yes : str_no, n->graph->status.code);
+    TRACE("%.8s  (( %d )) OnChapter %d of Title %d : TRACKPLAYER (%s) speed %d\n", chapter, n->graph->info.title, (n->graph->state & 4) ? "yes" : "no", n->graph->status.code);
     if ((n->graph->state & 4) && n->graph->status.code != 1000 && n->graph->status.code != 0 &&
         (chapter != n->graph->info.chapter || n->graph->info.pos != pos || (n->graph->state & 0x40))) {
-        TRACE(fmt_line, msg_assuming_dvd_audio);
+        TRACE(fmt_line, "ASSUMING DVD AUDIO... checking for");
         if (n->graph->status.code > 1000) {
             n->graph->info.pos = pos;
             n->graph->ev.pos = n->graph->info.pos;
-            TRACE(msg_chapter_start, n->graph->info.pos);
+            TRACE("%.8s  (( %d )) Chapter start time == %lld\n", n->graph->info.pos);
             n->graph->info.dur = nv_time_seconds(length) * 1000;
             n->graph->info.chapter = chapter;
             n->graph->ev.chapter = chapter;
-            TRACE(fmt_line, msg_chapter_event);
+            TRACE(fmt_line, "iom_event(iom_graph->instance_attr, IOM_EV_DVD_STATUS");
             n->graph->ev.x50 = 4;
             nv_emit(n->graph->owner, 11, &n->graph->ev, 88);
         }
@@ -151,26 +136,26 @@ void dp_on_chapter(struct dp_nav *n, int chapter, int x, void *length, void *sta
     } else {
         n->graph->info.pos = nv_time_seconds(start) * 1000;
         n->graph->ev.pos = pos;
-        TRACE(msg_chapter_start, n->graph->info.pos);
+        TRACE("%.8s  (( %d )) Chapter start time == %lld\n", n->graph->info.pos);
         n->graph->info.dur = nv_time_seconds(length) * 1000;
         n->graph->info.chapter = chapter;
         n->graph->ev.chapter = chapter;
-        TRACE(fmt_line, msg_chapter_event);
+        TRACE(fmt_line, "iom_event(iom_graph->instance_attr, IOM_EV_DVD_STATUS");
         n->graph->ev.x50 = 4;
         nv_emit(n->graph->owner, 11, &n->graph->ev, 88);
     }
     n->graph->state &= ~0x40;
-    TRACE(fmt_line, msg_on_chapter_end);
+    TRACE(fmt_line, "/OnChapter");
 }
 
 int dp_on_dvd_menu(struct dp_nav *n)
 {
     if (n->graph->ev.domain <= 4) {
-        TRACE(fmt_line, msg_on_dvd_menu);
+        TRACE(fmt_line, "OnDvdMenu .=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=.=");
         n->graph->ev.x50 = 128;
         nv_emit(n->graph->owner, 11, &n->graph->ev, 88);
     } else {
-        TRACE(fmt_line, msg_dvd_menu_suppressed);
+        TRACE(fmt_line, "OnDvdMenu supressed due to domain... .*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*");
     }
     return 0;
 }
@@ -179,12 +164,12 @@ int dp_on_drive_read_err(struct dp_nav *n, int media, unsigned char sk, unsigned
 {
     switch (media) {
     case 1:
-        printf(msg_dvd_read_err, sk, asc, ascq);
+        printf("CNvMediaPlayer:: Received DVD OnDriveReadErr SK 0x%x ASC 0x%x ASCQ 0x%x\n", sk, asc, ascq);
         *action = 3;
         break;
     case 0:
         *action = 2;
-        printf(msg_cdda_read_err, sk, asc, ascq);
+        printf("CNvMediaPlayer:: Received CDDA OnDriveReadErr SK 0x%x ASC 0x%x ASCQ 0x%x\n", sk, asc, ascq);
         break;
     }
     if (sk == 2 && asc == 4 && (ascq == 0 || ascq == 2))

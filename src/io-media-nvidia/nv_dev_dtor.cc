@@ -1,14 +1,14 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -linkonce= */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 */
-__asm__(".set _ZTV6fo_dev, 0x082b84d4 - 8");
-__asm__(".set _ZTV5fo_i0, 0x082b89cc - 8");
-__asm__(".set _ZTV5fo_i1, 0x082ae54c - 8");
-__asm__(".set _ZTV5fo_i2, 0x082b8a80 - 8");
-__asm__(".set _ZTV5fo_i3, 0x082b896c - 8");
-__asm__(".set _ZTV5fo_i4, 0x082a9b2c - 8");
-__asm__(".set _ZTV5fo_i5, 0x082b8950 - 8");
-__asm__(".set _ZTV7fo_list, 0x082b898c - 8");
-__asm__(".set _ZTV8fo_lists, 0x082b9550 - 8");
+__asm__(".set _ZTV6fo_dev, _ZTV10CDvdNavHal");
+__asm__(".set _ZTV5fo_i0, _ZTV12INvDvdNavHal");
+__asm__(".set _ZTV5fo_i1, _ZTVN5CDisc9ICallbackE");
+__asm__(".set _ZTV5fo_i2, _ZTVN9INvAvSync9IEventPtmE");
+__asm__(".set _ZTV5fo_i3, _ZTVN11CMediaVideo9ICallbackE");
+__asm__(".set _ZTV5fo_i4, _ZTVN11CMediaAudio9ICallbackE");
+__asm__(".set _ZTV5fo_i5, _ZTVN16CMediaSubPicture9ICallbackE");
+__asm__(".set _ZTV7fo_list, _ZTV5IFile");
+__asm__(".set _ZTV8fo_lists, _ZTV17CFileDirectoryCss");
 __asm__(".set _ZN8fo_nodesD1Ev, FUN_0819b1a0");
 __asm__(".set _ZN7fo_baseD1Ev, FUN_081a0500");
 __asm__(".set _ZN7fo_m23cD1Ev, FUN_08195440");

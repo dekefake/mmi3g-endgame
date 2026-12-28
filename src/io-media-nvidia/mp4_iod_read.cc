@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
-/* asmtree-syms: s_082b2f70=0x082b2f70 */
+/* asmtree-syms: "URLString"=0x082b2f70 */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -36,7 +36,6 @@ struct Mp4Iod : Mp4Desc {
     void *ext;
 };
 
-extern const char s_082b2f70[] __asm__("s_082b2f70");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_list_add(void *item, void *list) __asm__("FUN_08133780");
@@ -74,7 +73,7 @@ int mp4_iod_create_from(Mp4Desc *s, Mp4Stream *is)
             err = -3;
             goto bail;
         }
-        err = is->read_data(is, self->url_len, self->url, s_082b2f70);
+        err = is->read_data(is, self->url_len, self->url, "URLString");
         if (err)
             goto bail;
         self->bytes_read += self->url_len;

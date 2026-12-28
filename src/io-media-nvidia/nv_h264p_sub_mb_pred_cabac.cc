@@ -17,7 +17,7 @@ struct fy_sub_info {
     const fy_part *part;
 };
 
-extern const fy_sub_info fy_sub_tab[] __asm__("d_082bf880");
+extern const fy_sub_info fy_sub_tab[] __asm__("sub_mb_types");
 
 struct fy_mb {
     char pad0[8];

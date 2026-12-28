@@ -54,7 +54,6 @@ struct CNvSpecialFolders {
     static int EnumDrives(std::vector<NvDrive> &drives);
 };
 
-extern const char ed_windows[] __asm__("s_082c31cc");
 
 #define NV_SUCCEEDED(r) ((r) >= 0)
 
@@ -63,7 +62,7 @@ int CNvSpecialFolders::EnumDrives(std::vector<NvDrive> &drives)
     NvDrive drive;
     NvFileInfo info;
     CNvUnicode path;
-    path = ed_windows;
+    path = "/windows";
     int ok = NV_SUCCEEDED(CNvDirectory::GetFileInfo(path, info));
     if (__builtin_expect(ok, 1)) {
         drive.type = 1;

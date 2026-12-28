@@ -54,9 +54,6 @@ struct CNvCss : INvCss, CNvUdf::ICallback {
     CNvMutex m_mutex;
 };
 
-__asm__(".set _ZTV6INvCss, 0x082a8c40 - 8");
-__asm__(".set _ZTVN6CNvUdf9ICallbackE, 0x082a8c18 - 8");
-__asm__(".set _ZTV6CNvCss, 0x082a8924 - 8");
 __asm__(".set _ZN8CNvMutexC1Ev, FUN_08165320");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 __asm__(".global FUN_080c6fc0\n.set FUN_080c6fc0, _ZN6CNvCssC2Ev");

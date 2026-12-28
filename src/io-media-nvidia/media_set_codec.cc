@@ -14,8 +14,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void h264dec_trace_tcf(void) __asm__("FUN_080d6240");
@@ -55,9 +55,6 @@ static inline nv_trace *nv_trace_get2(void)
     return &nv_trace_obj;
 }
 
-extern const char s_switching[] __asm__("s_082ab61c");
-extern const char s_close_failed[] __asm__("s_082ab630");
-extern const char s_open_failed[] __asm__("s_082ab658");
 
 struct NvMedia;
 struct NvMediaVt {
@@ -86,18 +83,18 @@ int nv_vid_get28(NvMedia *v) __asm__("FUN_080dd920");
 int media_set_codec(NvMedia *m, const char *name) __asm__("FUN_080d5ac0");
 int media_set_codec(NvMedia *const m, const char *name)
 {
-    media_trace_nop(nv_trace_get(), 3, s_switching, m->priv.name.c_str(), name);
+    media_trace_nop(nv_trace_get(), 3, "Switching %s to %s\n", m->priv.name.c_str(), name);
     std::string old(m->priv.codec);
     int a = nv_vid_get28(m);
     int r = m->Detach();
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get2(), 1, s_close_failed, m->priv.name.c_str(), old.c_str(), name);
+        nv_trace_print(nv_trace_get2(), 1, "%s Failed to close %s to switch to %s\n", m->priv.name.c_str(), old.c_str(), name);
         return r;
     }
     m->priv.codec = name;
     r = m->Attach(a);
     if (NV_FAILED(r)) {
-        nv_trace_print(nv_trace_get2(), 1, s_open_failed, m->priv.name.c_str(), name, old.c_str());
+        nv_trace_print(nv_trace_get2(), 1, "%s Failed to open %s to switch from %s\n", m->priv.name.c_str(), name, old.c_str());
         return r;
     }
     return 0;

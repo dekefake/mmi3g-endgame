@@ -11,8 +11,8 @@ struct fr_tcf_trace {
     char *buf;
 };
 
-extern fr_tcf_trace fr_tcf_trace_obj __asm__("d_083807ac");
-extern char fr_tcf_mutex_obj __asm__("d_08380ee0");
+extern fr_tcf_trace fr_tcf_trace_obj __asm__("nv_trace_obj");
+extern char fr_tcf_mutex_obj __asm__("nv_mutex_obj");
 void fr_tcf_mutex_destroy(void *m) __asm__("FUN_08165400");
 
 void fr_tcf_trace(void) __asm__("FUN_0819d680");
@@ -46,4 +46,4 @@ FrDirObj::FrDirObj() : x4(0), dev(0), x28(0), size(0), start(0), pos(0)
 
 extern "C" void FUN_0819d720(void)
     __attribute__((alias("_ZN8FrDirObjC1Ev")));
-__asm__(".set _ZTV8FrDirObj, d_082b9725 + 3");
+__asm__(".set _ZTV8FrDirObj, _ZTV9CFileCdda");

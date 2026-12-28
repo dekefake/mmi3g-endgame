@@ -10,7 +10,7 @@ struct NvGuid {
     bool operator!=(const NvGuid &o) const { return memcmp(this, &o, 16) != 0; }
 };
 
-extern const unsigned char asf_guids[] __asm__("d_082b1ea3");
+extern const NvGuid asf_guids[];
 
 struct NvAsfObj {
     NvGuid guid;
@@ -81,7 +81,7 @@ int CNvAsfParser::Header(int *st)
     int r = ReadObject(&hdr);
     if (NV_FAILED(r) || r == 1)
         return r;
-    if (__builtin_expect(hdr.guid != *(const NvGuid *)(asf_guids + 1), 0))
+    if (__builtin_expect(hdr.guid != asf_guids[0], 0))
         return 0x80000018;
     r = ReadHeader(&hdr);
     if (NV_FAILED(r) || r == 1)

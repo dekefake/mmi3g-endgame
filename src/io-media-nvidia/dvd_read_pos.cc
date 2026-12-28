@@ -41,8 +41,6 @@ struct CNvUdf : CNvParseFile::ICallback {
 };
 
 __asm__(".set _ZN12CNvParseFileD1Ev, FUN_08182a40");
-__asm__(".set _ZTVN12CNvParseFile9ICallbackE, 0x082a8c24");
-__asm__(".set _ZTV6CNvUdf, 0x082b8274");
 __asm__(".set _ZN6CNvUdfC1Ei, FUN_0817fda0");
 __asm__(".set _ZN6CNvUdf7ReadVdsEP7ud_node, FUN_0817fe60");
 __asm__(".set _ZN6CNvUdf4FindEP7ud_nodePKcS1_, FUN_08180140");

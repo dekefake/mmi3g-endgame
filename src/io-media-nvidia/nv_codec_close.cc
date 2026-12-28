@@ -8,15 +8,14 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);
 void nv_codec_trace_tcf(void) __asm__("FUN_080d3d00");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_close_without_open[] __asm__("s_082aa9b8");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -98,7 +97,7 @@ int nv_codec_close(nv_codec *self)
     } else {
         unsigned int len = self->name.size();
         if (len)
-            nv_trace_print(nv_trace_get(), 1, s_close_without_open);
+            nv_trace_print(nv_trace_get(), 1, "*** Trying to close codec without opening!\n");
     }
     if (self->res)
         nv_res_free(self->res);

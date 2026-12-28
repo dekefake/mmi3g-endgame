@@ -18,7 +18,6 @@ extern "C" void *memset(void *p, int c, unsigned int n);
 extern "C" int close(int fd);
 extern "C" int msync(void *p, unsigned int len, int flags);
 extern const char s_dev_fmt[] __asm__("s_082b4b40");
-extern const char s_shm_fmt[] __asm__("s_082b4b50");
 
 struct nvdsp_map {
     unsigned int start;
@@ -57,10 +56,9 @@ struct nvdsp_client {
     nvdsp_client *next;
 };
 
-extern nvdsp_client *nvdsp_clients __asm__("d_08382160");
+extern nvdsp_client *nvdsp_clients __asm__("nvdsp_call_nvdsp_clients");
 extern char nvdsp_lock[] __asm__("nvdsp_lock");
 extern int nvdsp_closed __asm__("nvdsp_closed");
-__asm__(".set nvdsp_lock, d_082c53a3 + 0x1c9\n\t.set nvdsp_closed, d_082c53a3 + 0x1d9");
 
 void nvdsp_map_unmap(nvdsp_map *m) __asm__("FUN_08158e20");
 int nvdsp_free_client(nvdsp_client *c, int fd) __asm__("FUN_08158e80");
@@ -99,7 +97,7 @@ void *nvdsp_mmap(int fd, unsigned int region, unsigned int off, unsigned int len
     }
     case 14: {
         char *name = (char *)malloc(32);
-        sprintf(name, s_shm_fmt, id);
+        sprintf(name, "/dev/tsshmem/NVshm-%04X", id);
         int sfd = shm_open(name, 2, 0777);
         if (sfd >= 0) {
             int prot = 0x300;

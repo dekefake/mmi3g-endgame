@@ -10,7 +10,7 @@ struct ustr_rep {
     int ref;
 };
 void throw_out_of_range(const char *s) __asm__("_ZSt20__throw_out_of_rangePKc");
-extern const char s_assign[] __asm__("s_082a6d60");
+extern const char s_assign[] __asm__("ustr_assign_buf_assign");
 struct ustr *ustr_assign_buf(struct ustr *s, const uchar16 *p, unsigned n) __asm__("FUN_080baa60");
 
 static inline struct ustr_rep *ustr_rep(const struct ustr *s)

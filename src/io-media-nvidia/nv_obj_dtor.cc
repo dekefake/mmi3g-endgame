@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-__asm__("_ZTV7nv_base = d_082a60b8");
-__asm__("_ZTV6nv_obj = d_082a5ec8");
+__asm__(".set _ZTV7nv_base, _ZTV8INvMixer");
+__asm__(".set _ZTV6nv_obj, _ZTV12CNvMixerNVTI");
 __asm__(".global FUN_080a38a0\n.set FUN_080a38a0, _ZN6nv_objD2Ev");
 __asm__(".global FUN_080a3980\n.set FUN_080a3980, _ZN6nv_objD1Ev");
 __asm__(".global FUN_080a3a60\n.set FUN_080a3a60, _ZN6nv_objD0Ev");

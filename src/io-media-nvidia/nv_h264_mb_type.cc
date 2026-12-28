@@ -4,12 +4,9 @@ struct hc_Part {
     int x;
 };
 
-extern const int hc_tab_p[5][3] __asm__("hc_mbt_tab_p");
-extern const int hc_tab_b[23][3] __asm__("hc_mbt_tab_b");
-extern const hc_Part hc_tab_part[17] __asm__("hc_mbt_tab_part");
-__asm__(".set hc_mbt_tab_p, d_082bf5f7 + 0x139\n"
-        ".set hc_mbt_tab_b, d_082bf5f7 + 0x175\n"
-        ".set hc_mbt_tab_part, d_082bf5f7 + 0x289");
+extern const int hc_tab_p[5][3] __asm__("mb_types_p");
+extern const int hc_tab_b[23][3] __asm__("mb_types_b");
+extern const hc_Part hc_tab_part[17] __asm__("sub_mb_types");
 
 int hc_mb_part_pred(unsigned t, int i) __asm__("FUN_0824d940");
 int hc_mb_part_pred(unsigned t, int i)

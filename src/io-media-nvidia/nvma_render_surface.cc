@@ -71,7 +71,7 @@ struct nvma_ops {
     void *pad0[16];
     void (*wait)(int handle);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 struct nv_pb_layer {
     unsigned char x0;
@@ -94,8 +94,8 @@ struct nv_pb_layer {
 };
 
 typedef int (*nv_pb_emit)(unsigned int *pb, nv_pb_layer *s);
-extern const nv_pb_emit nv_pb_overlay_tab[][4] __asm__("d_083750b8");
-extern const short nv_pb_zero_mv[] __asm__("d_08382340");
+extern const nv_pb_emit nv_pb_overlay_tab[][4] __asm__("nv_pb_overlay_tab");
+short nv_pb_zero_mv[8];
 
 void nvma_ring_reserve(nvma_ring *r, unsigned int n) __asm__("FUN_0815e880");
 void nvma_ring_kick(nvma_ring *r) __asm__("FUN_0815e980");

@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_begin_catch=0x08045bb8 __cxa_end_catch=0x08045480 memcpy=0x0804524c */
-__asm__(".set _ZTIi, d_082a9f28");
+__asm__(".set _ZTIi, _ZTI8NvResult");
 extern "C" {
 namespace std {
 void *memcpy(void *d, const void *s, unsigned n);
@@ -19,10 +19,10 @@ struct nv_parse {
 __asm__(".set _ZN8nv_parseC1EiPhjj, FUN_08181fe0");
 __asm__(".set _ZTV8nv_parse, 0x082b836c - 8");
 
-extern const long ac3_frame_sizes[] __asm__("d_082b065c");
-extern const long ac3_bitrates[] __asm__("d_082b0824");
-extern const long ac3_rates[] __asm__("d_082b0870");
-extern const long ac3_chans[] __asm__("d_082b087c");
+extern const long ac3_frame_sizes[] __asm__("ac3_frame_sizes");
+extern const long ac3_bitrates[] __asm__("ac3_bitrates");
+extern const long ac3_rates[] __asm__("ac3_rates");
+extern const long ac3_chans[] __asm__("ac3_chans");
 
 struct nv_ac3_hdr {
     unsigned char raw[8];

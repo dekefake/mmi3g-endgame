@@ -1,5 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 #include "media_audio_base.h"
+extern const char nv_dts_dsp_ctor_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
+extern const char nv_dts_dsp_ctor_assert_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_dts_dsp_ctor_rc_file[] = "common/include/NvRefCountImpl.h";
 
 struct CNvPesParser {
     CNvPesParser();
@@ -14,18 +17,13 @@ struct CMediaAudioDtsDsp : CDspMediaAudioBase {
     CNvPesParser m_pes;
 };
 
-extern const char dts_name[] __asm__("s_082ac3e8");
-extern const char dts_tag[] __asm__("s_082ac3f4");
 
 __asm__(".set _ZN18CDspMediaAudioBaseC2EPKcS1_, FUN_0818c6a0");
 __asm__(".set _ZN18CDspMediaAudioBaseD2Ev, FUN_0818d420");
 __asm__(".set _ZN12CNvPesParserC1Ev, FUN_080dc920");
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV17CMediaAudioDtsDsp, 0x082ac0f8");
-__asm__(".set _ZTT17CMediaAudioDtsDsp, 0x082ac25c");
 __asm__(".global FUN_080d8b80\n.set FUN_080d8b80, _ZN17CMediaAudioDtsDspC2Ev");
 __asm__(".global FUN_080d8cc0\n.set FUN_080d8cc0, _ZN17CMediaAudioDtsDspC1Ev");
 
-CMediaAudioDtsDsp::CMediaAudioDtsDsp() : CDspMediaAudioBase(dts_name, dts_tag), m_x(0)
+CMediaAudioDtsDsp::CMediaAudioDtsDsp() : CDspMediaAudioBase("DtsDecoder", "DTSDEC"), m_x(0)
 {
 }

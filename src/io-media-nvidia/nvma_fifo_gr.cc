@@ -23,7 +23,7 @@ struct NvHal {
     void (*yield)(int);
 };
 
-extern NvHal nv_hal __asm__("d_082c53f8");
+extern NvHal nv_hal __asm__("nvma_ops_obj");
 void pb_make_room(Pb *pb, int n) __asm__("FUN_081518e0");
 void pb_kick(Pb *pb) __asm__("FUN_081519a0");
 

@@ -3,26 +3,22 @@
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern "C" void *node_alloc(unsigned n) __asm__("_ZNSt24__default_alloc_templateILb1ELi0EE8allocateEj");
 
-extern const char s_fmt[] __asm__("s_082b5568");
-extern const char s_file[] __asm__("s_082b5588");
-extern const char s_mutex_create[] __asm__("s_082b5534");
-extern const char s_mutex_destroy[] __asm__("s_082b55b4");
-extern const char s_mutex_acquire[] __asm__("s_082b55e8");
-extern const char s_try[] __asm__("s_082b561c");
-extern const char s_mutex_release[] __asm__("s_082b5644");
-extern const char s_event_create[] __asm__("s_082b5678");
-extern const char s_event_destroy[] __asm__("s_082b56bc");
-extern const char s_false[] __asm__("s_082b56f0");
-extern const char s_event_set[] __asm__("s_082b56f8");
-extern const char s_event_reset[] __asm__("s_082b5728");
-extern const char s_sem_create[] __asm__("s_082b575c");
-extern const char s_sem_destroy[] __asm__("s_082b57ac");
-extern const char s_sem_inc[] __asm__("s_082b57e4");
-extern char d_082b54db[];
-extern int nv_thread_prio __asm__("d_082b5314");
+extern const char nv_threading_classes_mutex_create[] = "m_pThreading->MutexCreate(&m_uHandle) == RESULT_OK";
+extern const char nv_threading_classes_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_threading_classes_file[] = "platform/NvThreading/NvThreadingClasses.cpp";
+extern const char nv_threading_classes_mutex_destroy[] = "m_pThreading->MutexDestroy(&m_uHandle) == RESULT_OK";
+extern const char nv_threading_classes_mutex_acquire[] = "m_pThreading->MutexAcquire(m_uHandle) == RESULT_OK";
+extern const char nv_threading_classes_try[] = "er == RESULT_OK || er == RESULT_FALSE";
+extern const char nv_threading_classes_mutex_release[] = "m_pThreading->MutexRelease(m_uHandle) == RESULT_OK";
+extern const char nv_threading_classes_event_create[] = "m_pThreading->EventCreate(&m_uHandle, bManual, bSet) == RESULT_OK";
+extern const char nv_threading_classes_event_destroy[] = "m_pThreading->EventDestroy(&m_uHandle) == RESULT_OK";
+extern const char nv_threading_classes_false[] = "false";
+extern const char nv_threading_classes_event_set[] = "m_pThreading->EventSet(m_uHandle) == RESULT_OK";
+extern char vt_timer[] __asm__("_ZTV8CNvTimer");
+extern int nv_thread_prio __asm__("nv_thread_prio_default");
 
 #define NV_STDERR ((void *)0x08380678)
-#define NV_ASSERT(c, s, l) ((c) || (fprintf(NV_STDERR, s_fmt, s_file, l, s) && --*(volatile int *)0))
+#define NV_ASSERT(c, s, l) ((c) || (fprintf(NV_STDERR, nv_threading_classes_fmt, nv_threading_classes_file, l, s) && --*(volatile int *)0))
 
 enum { RESULT_OK = 0, RESULT_FALSE = 1, RESULT_TIMEOUT = 0x80000014 };
 
@@ -92,22 +88,22 @@ struct CNvThread {
 static inline void mutex_ctor(CNvMutex *m)
 {
     m->m_pThreading = nv_threading_get();
-    NV_ASSERT(m->m_pThreading->MutexCreate(&m->m_uHandle) == RESULT_OK, s_mutex_create, 68);
+    NV_ASSERT(m->m_pThreading->MutexCreate(&m->m_uHandle) == RESULT_OK, nv_threading_classes_mutex_create, 68);
 }
 
 static inline void mutex_dtor(CNvMutex *m)
 {
-    NV_ASSERT(m->m_pThreading->MutexDestroy(&m->m_uHandle) == RESULT_OK, s_mutex_destroy, 73);
+    NV_ASSERT(m->m_pThreading->MutexDestroy(&m->m_uHandle) == RESULT_OK, nv_threading_classes_mutex_destroy, 73);
 }
 
 static inline void mutex_lock(CNvMutex *m)
 {
-    NV_ASSERT(m->m_pThreading->MutexAcquire(m->m_uHandle) == RESULT_OK, s_mutex_acquire, 78);
+    NV_ASSERT(m->m_pThreading->MutexAcquire(m->m_uHandle) == RESULT_OK, nv_threading_classes_mutex_acquire, 78);
 }
 
 static inline void mutex_unlock(CNvMutex *m)
 {
-    NV_ASSERT(m->m_pThreading->MutexRelease(m->m_uHandle) == RESULT_OK, s_mutex_release, 91);
+    NV_ASSERT(m->m_pThreading->MutexRelease(m->m_uHandle) == RESULT_OK, nv_threading_classes_mutex_release, 91);
 }
 
 static inline void autolock_ctor(CNvAutoLock *l, CNvMutex *m)
@@ -126,28 +122,28 @@ static inline void autolock_dtor(CNvAutoLock *l)
 static inline void event_ctor(CNvEvent *e, bool bManual, bool bSet)
 {
     e->m_pThreading = nv_threading_get();
-    NV_ASSERT(e->m_pThreading->EventCreate(&e->m_uHandle, bManual, bSet) == RESULT_OK, s_event_create, 122);
+    NV_ASSERT(e->m_pThreading->EventCreate(&e->m_uHandle, bManual, bSet) == RESULT_OK, nv_threading_classes_event_create, 122);
 }
 
 static inline void event_dtor(CNvEvent *e)
 {
-    NV_ASSERT(e->m_pThreading->EventDestroy(&e->m_uHandle) == RESULT_OK, s_event_destroy, 127);
+    NV_ASSERT(e->m_pThreading->EventDestroy(&e->m_uHandle) == RESULT_OK, nv_threading_classes_event_destroy, 127);
 }
 
 static inline void sem_ctor(CNvSemaphore *s, unsigned uInitCount, unsigned uMaxCount)
 {
     s->m_pThreading = nv_threading_get();
-    NV_ASSERT(s->m_pThreading->SemaphoreCreate(&s->m_uHandle, uInitCount, uMaxCount) == RESULT_OK, s_sem_create, 164);
+    NV_ASSERT(s->m_pThreading->SemaphoreCreate(&s->m_uHandle, uInitCount, uMaxCount) == RESULT_OK, "m_pThreading->SemaphoreCreate(&m_uHandle, uInitCount, uMaxCount) == RESULT_OK", 164);
 }
 
 static inline void sem_dtor(CNvSemaphore *s)
 {
-    NV_ASSERT(s->m_pThreading->SemaphoreDestroy(&s->m_uHandle) == RESULT_OK, s_sem_destroy, 169);
+    NV_ASSERT(s->m_pThreading->SemaphoreDestroy(&s->m_uHandle) == RESULT_OK, "m_pThreading->SemaphoreDestroy(&m_uHandle) == RESULT_OK", 169);
 }
 
 static inline void thread_ctor(CNvThread *t, int a, int b)
 {
-    t->vt = d_082b54db + 77;
+    t->vt = vt_timer + 8;
     t->m_pThreading = nv_threading_get();
     t->m_prio = nv_thread_prio;
     mutex_ctor(&t->m_mutex);
@@ -205,7 +201,7 @@ bool nv_mutex_trylock(CNvMutex *m)
 {
     int er = m->m_pThreading->MutexTryAcquire(m->m_uHandle);
 
-    NV_ASSERT(er == RESULT_OK || er == RESULT_FALSE, s_try, 84);
+    NV_ASSERT(er == RESULT_OK || er == RESULT_FALSE, nv_threading_classes_try, 84);
     return er == RESULT_OK;
 }
 
@@ -285,20 +281,20 @@ bool nv_event_wait(CNvEvent *e, unsigned ms)
         return true;
     if (er == (int)RESULT_TIMEOUT)
         return false;
-    NV_ASSERT(false, s_false, 139);
+    NV_ASSERT(false, nv_threading_classes_false, 139);
     return false;
 }
 
 void nv_event_set(CNvEvent *e) __asm__("FUN_08165a80");
 void nv_event_set(CNvEvent *e)
 {
-    NV_ASSERT(e->m_pThreading->EventSet(e->m_uHandle) == RESULT_OK, s_event_set, 148);
+    NV_ASSERT(e->m_pThreading->EventSet(e->m_uHandle) == RESULT_OK, nv_threading_classes_event_set, 148);
 }
 
 void nv_event_reset(CNvEvent *e) __asm__("FUN_08165ae0");
 void nv_event_reset(CNvEvent *e)
 {
-    NV_ASSERT(e->m_pThreading->EventReset(e->m_uHandle) == RESULT_OK, s_event_reset, 153);
+    NV_ASSERT(e->m_pThreading->EventReset(e->m_uHandle) == RESULT_OK, "m_pThreading->EventReset(m_uHandle) == RESULT_OK", 153);
 }
 
 unsigned nv_event_handle(CNvEvent *e) __asm__("FUN_08165b40");
@@ -334,7 +330,7 @@ void nv_sem_dtor(CNvSemaphore *s)
 void nv_sem_signal(CNvSemaphore *s) __asm__("FUN_08165d60");
 void nv_sem_signal(CNvSemaphore *s)
 {
-    NV_ASSERT(s->m_pThreading->SemaphoreIncrement(s->m_uHandle) == RESULT_OK, s_sem_inc, 174);
+    NV_ASSERT(s->m_pThreading->SemaphoreIncrement(s->m_uHandle) == RESULT_OK, "m_pThreading->SemaphoreIncrement(m_uHandle) == RESULT_OK", 174);
 }
 
 bool nv_sem_wait(CNvSemaphore *s, unsigned ms) __asm__("FUN_08165dc0");
@@ -346,7 +342,7 @@ bool nv_sem_wait(CNvSemaphore *s, unsigned ms)
         return true;
     if (er == (int)RESULT_TIMEOUT)
         return false;
-    NV_ASSERT(false, s_false, 186);
+    NV_ASSERT(false, nv_threading_classes_false, 186);
     return false;
 }
 

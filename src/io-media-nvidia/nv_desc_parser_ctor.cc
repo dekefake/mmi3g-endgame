@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c _ZdlPv=0x08045420 */
+__asm__(".set vt_INvDescriptorParser, _ZTV19INvDescriptorParser + 8");
 extern "C" int atexit(void (*f)(void));
 extern "C" void *_Znaj(unsigned int n);
 void operator delete(void *p) throw();
@@ -12,8 +13,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void ft_ts_trace_tcf(void) __asm__("FUN_081c0220");
@@ -33,7 +34,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_on_td[] __asm__("s_082ba058");
 
 struct CNvTransportSectionFilter;
 
@@ -44,7 +44,7 @@ struct CNvTransportParser {
 
 int CNvTransportParser::OnTDSection(CNvTransportSectionFilter *f)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_on_td);
+    nv_trace_nop(nv_trace_get(), 3, "CNvTransportParser::OnTDSection\n");
     return 0;
 }
 
@@ -210,7 +210,7 @@ CNvDescriptorParser::CNvDescriptorParser(INvDescriptorListener *l)
     table[114] = &CNvDescriptorParser::OnTag114;
 }
 
-extern char ft_idp_vt __asm__("d_082ba158");
+extern char ft_idp_vt __asm__("vt_INvDescriptorParser");
 
 struct ft_idp {
     void *vt;
@@ -235,4 +235,3 @@ void ft_idp_dtor0(ft_idp *p)
     operator delete(p);
 }
 
-__asm__(".set _ZTV19CNvDescriptorParser, d_082b9cb8");

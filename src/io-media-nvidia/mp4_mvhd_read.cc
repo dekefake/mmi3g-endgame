@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: memcpy=0x0804524c s_082bc224=0x082bc224 s_082bc234=0x082bc234 */
+/* asmtree-syms: memcpy=0x0804524c s_082bc224=0x082bc224 "qt_reserved"=0x082bc234 */
 typedef unsigned u32;
 typedef unsigned char u8;
 typedef unsigned long long u64;
@@ -74,7 +74,6 @@ struct Mp4MvhdAtom {
 extern "C" void *memcpy(void *d, const void *s, unsigned n);
 
 extern const char s_082bc224[] __asm__("s_082bc224");
-extern const char s_082bc234[] __asm__("s_082bc234");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(Mp4Atom *a) __asm__("FUN_081365c0");
@@ -192,7 +191,7 @@ int gr_mvhd_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
     }
     GET32(qt_preferred_rate);
     GET16(qt_preferred_volume);
-    err = is->read_data(is, 10, self->qt_reserved, s_082bc234);
+    err = is->read_data(is, 10, self->qt_reserved, "qt_reserved");
     if (err)
         goto bail;
     self->bytes_read += 10;

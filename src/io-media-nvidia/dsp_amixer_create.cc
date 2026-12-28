@@ -51,12 +51,8 @@ struct Route {
     int val;
 };
 
-extern Route amixer_routes[5] __asm__("d_082c52e8");
+Route amixer_routes[5] = {{1, 0, 0}, {2, 0, 0}, {3, 0, 0}, {4, 0, 0}, {5, 0, 0}};
 
-extern const char s_no_ctx[] __asm__("s_082b4234");
-extern const char s_init_failed[] __asm__("s_082b4254");
-extern const char s_no_memmap[] __asm__("s_082b426c");
-extern const char s_load_failed[] __asm__("s_082b4288");
 extern const char s_route_failed[] __asm__("s_082b42a0");
 extern const char s_gain_failed[] __asm__("s_082b42b8");
 extern const char s_maxdelay_failed[] __asm__("s_082b42d0");
@@ -82,7 +78,7 @@ int amixer_create(Dsp *d, AMixer **out)
     AMixer *m;
     *out = (AMixer *)malloc(56);
     if (!*out) {
-        puts(s_no_ctx);
+        puts("could not create amixerContext ");
         return -1;
     }
     (*out)->mem = dsp_mem_alloc(d->h, d->ch);
@@ -91,14 +87,14 @@ int amixer_create(Dsp *d, AMixer **out)
         dsp_mem_free(d->h, d->ch, (*out)->mem);
         dsp_ctx_free(d, (*out)->id);
         free(*out);
-        puts(s_load_failed);
+        puts(" AMixerLoad Failed. ");
         return -1;
     }
     m = *out;
     DspMsg *r = &m->msg;
     m->ctx = r->ctx;
     if (amixer_msg(d, m, 0x4000, 2, 0, 0) < 0) {
-        puts(s_init_failed);
+        puts(" AMixerInit Failed. ");
         return -1;
     }
     AMixer *n = *out;
@@ -107,7 +103,7 @@ int amixer_create(Dsp *d, AMixer **out)
     n->map = (DspMemMap *)malloc(32);
     n = *out;
     if (!n->map) {
-        puts(s_no_memmap);
+        puts("could not create dspMemMap ");
         return -1;
     }
     dsp_mem_map(d->h, d->ch, n->ctx, n->addr, n->size, n->map);

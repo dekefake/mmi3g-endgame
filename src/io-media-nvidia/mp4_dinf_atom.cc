@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: s_082b32d8=0x082b32d8 */
+/* asmtree-syms: "data information"=0x082b32d8 */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -39,7 +39,6 @@ struct Mp4Dinf : Mp4Atom {
     void *atom_list;
 };
 
-extern const char s_082b32d8[] __asm__("s_082b32d8");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -77,7 +76,7 @@ int mp4_create_dinf_atom(Mp4Dinf **outAtom)
         goto bail;
     }
     self->type = 0x64696e66;
-    self->name = s_082b32d8;
+    self->name = "data information";
     self->create_from = dinf_read;
     self->destroy = dinf_destroy;
     err = mp4_list_create(&self->atom_list);

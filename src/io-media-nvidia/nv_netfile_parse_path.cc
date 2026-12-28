@@ -6,14 +6,11 @@ static inline int pr_gthr_() { return &pthread_create != 0; }
 #define __gthread_active_p(x) pr_gthr_##x()
 #include <string>
 
-extern const char s_dslash[] __asm__("s_082b840c");
-extern const char s_slash[] __asm__("s_082b8410");
-extern const char s_substr[] __asm__("s_082b8414");
 
 static inline std::string pr_substr(const std::string &s, std::string::size_type pos, std::string::size_type n)
 {
     if (pos > s.size())
-        std::__throw_out_of_range(s_substr);
+        std::__throw_out_of_range("basic_string::substr");
     return std::string(s, pos, n);
 }
 
@@ -33,9 +30,9 @@ int INvNetFile::ParseRemotePath(const char *path, unsigned &addr, std::string &r
     std::string s(path);
     addr = 0;
     rest = s;
-    std::string::size_type a = s.find(s_dslash);
+    std::string::size_type a = s.find("//");
     if (a != std::string::npos) {
-        std::string::size_type b = s.find(s_slash, a + 2);
+        std::string::size_type b = s.find("/", a + 2);
         if (b != std::string::npos) {
             INvSocket::AddressStringToU32(&addr, pr_substr(s, a + 2, b - a - 2).c_str());
             if (addr != 0xffffffff && addr != 0) {

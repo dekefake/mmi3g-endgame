@@ -91,9 +91,7 @@ struct CNvNetDirectoryFileCopyResponse : CNvNetDirectoryGenericResponse {
 };
 
 #define NV_STDERR ((FILE *)0x08380678)
-extern const char nd_assert[] __asm__("s_082bee38");
-extern const char nd_nvptr_h[] __asm__("s_082bef00");
-extern const char nd_not_m_pt[] __asm__("s_082beef8");
+extern const char nd_assert[] __asm__("nv_netdir_ctor_nv_rc_fmt");
 
 template <class T> struct NvPtr {
     T *m_pT;
@@ -108,7 +106,7 @@ template <class T> struct NvPtr {
     operator T *() { return m_pT; }
     T **operator&()
     {
-        (!m_pT) || (fprintf(NV_STDERR, nd_assert, nd_nvptr_h, 0x6a, nd_not_m_pt) && --*(volatile int *)0);
+        (!m_pT) || (fprintf(NV_STDERR, nd_assert, "common/include/NvPtr.h", 0x6a, "!m_pT") && --*(volatile int *)0);
         return &m_pT;
     }
 };
@@ -216,7 +214,7 @@ int CNvNetDirectory::FileCopy(const CNvUnicode &src, const CNvUnicode &dst, IFil
 }
 
 __asm__(".global FUN_08241be0\n.set FUN_08241be0, _ZN15CNvNetDirectory8FileCopyERK10CNvUnicodeS2_P25IFileCopyProgressCallback\n"
-        ".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+        ".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
         ".set _ZN10CNvUnicodeaSERKS_, FUN_080ba480\n"
         ".set _ZNK10CNvUnicode11ExtractUTF8ERSs, FUN_080b8820\n"

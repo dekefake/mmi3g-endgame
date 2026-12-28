@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls */
-/* asmtree-syms: s_082b32a0=0x082b32a0 */
+/* asmtree-syms: "degradation prioritye"=0x082b32a0 */
 typedef unsigned u32;
 typedef unsigned char u8;
 
@@ -28,7 +28,6 @@ struct Mp4StdpAtom : Mp4Atom {
     u32 *priorities;
 };
 
-extern const char s_082b32a0[] __asm__("s_082b32a0");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");
@@ -55,7 +54,7 @@ int mp4_create_stdp_atom(Mp4StdpAtom **outAtom)
     if (err)
         goto bail;
     self->type = 0x73746470;
-    self->name = s_082b32a0;
+    self->name = "degradation prioritye";
     self->create_from = stdp_read;
     self->destroy = stdp_destroy;
     self->calc_size = stdp_calc_size;

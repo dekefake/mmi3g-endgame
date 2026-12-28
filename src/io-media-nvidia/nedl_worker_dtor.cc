@@ -1,9 +1,9 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN10NedlWorkerD2Ev=d_0837a950,_ZN10NedlWorkerD1Ev=d_0837a95e,_ZN10NedlWorkerD0Ev=d_0837a96c */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN10NedlWorkerD2Ev=0837a950,_ZN10NedlWorkerD1Ev=0837a95e,_ZN10NedlWorkerD0Ev=0837a96c */
 /* asmtree-syms: _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 __asm__(".set _ZN9CNvThreadD2Ev, FUN_08167780");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 __asm__(".set _ZN9NedlQueueD1Ev, FUN_080a2220");
-__asm__(".set _ZTV15CNvWorkerThreadI9NedlQueueE, 0x082a5b90");
+__asm__(".set _ZTV15CNvWorkerThreadI9NedlQueueE, _ZTV15CNvWorkerThreadI16NvVipCaptureTaskLj32EE");
 __asm__(".set _ZTV10NedlWorker, 0x082a4b2c");
 __asm__(".global FUN_0809f0a0\n.set FUN_0809f0a0, _ZN10NedlWorkerD2Ev");
 __asm__(".global FUN_0809f280\n.set FUN_0809f280, _ZN10NedlWorkerD1Ev");

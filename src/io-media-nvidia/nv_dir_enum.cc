@@ -13,7 +13,7 @@ typedef std::basic_string<unsigned short> de_ustr;
 template<> void de_ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
 template<> de_ustr::size_type de_ustr::_S_empty_rep_storage[4];
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618");
 
 struct CNvUnicode : de_ustr {
@@ -66,9 +66,9 @@ __asm__(".set _ZN10CNvUnicodeC1ERKS_j, FUN_080b7040\n"
         ".set _ZNSt6vectorI12NvEnumResultSaIS0_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS0_S2_EERKS0_, FUN_0822fba0\n"
         ".global FUN_08229360\n.set FUN_08229360, _ZN12CNvDirectory13EnumDirectoryERK10CNvUnicodeR13NvEnumRequestRSt6vectorI12NvEnumResultSaIS6_EE");
 
-extern const char de_lost[] __asm__("s_082bc97c");
-extern const char de_recycler[] __asm__("s_082bc988");
-extern const char de_slash[] __asm__("s_082bc994");
+extern const char nv_dir_enum_de_lost[] = "lost+found";
+extern const char nv_dir_enum_de_recycler[] = "RECYCLER";
+extern const char nv_dir_enum_de_slash[] = "/";
 
 static inline int NV_SUCCEEDED(int r) { return r >= 0; }
 
@@ -90,9 +90,9 @@ int CNvDirectory::EnumDirectory(const CNvUnicode &path, NvEnumRequest &req, std:
         name = e->d_name;
         if (name[0] == '.')
             continue;
-        if (name != de_lost && name != de_recycler && !name.empty()) {
+        if (name != nv_dir_enum_de_lost && name != nv_dir_enum_de_recycler && !name.empty()) {
             full.AssignUTF8(dir.c_str());
-            full.AppendLatin1(de_slash);
+            full.AppendLatin1(nv_dir_enum_de_slash);
             full.AppendUTF8(name.c_str());
             CNvSpecialFolders::ConvertPath(full, false);
             if (req.fullPath)

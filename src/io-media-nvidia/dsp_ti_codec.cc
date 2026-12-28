@@ -124,8 +124,6 @@ extern const char s_wrong_id[] __asm__("s_082b3f84");
 extern const char s_load_failed[] __asm__("s_082b3fb8");
 extern const char s_get_info[] __asm__("s_082b3fdc");
 extern const char s_init_failed[] __asm__("s_082b400c");
-extern const char s_memmap[] __asm__("s_082b402c");
-extern const char s_config_failed[] __asm__("s_082b4054");
 extern const char s_block[] __asm__("s_082b4078");
 
 int dsp_codec_cmd(DspWatch *w, DspCodec *c, unsigned short cmd, unsigned short flags, int a, int b) __asm__("FUN_081469a0");
@@ -149,14 +147,14 @@ int dsp_codec_configure(DspWatch *w, DspCodec *c, const void *cfg, unsigned int 
     if (c->map == 0) {
         c->map = (DspMemMap *)malloc(sizeof(DspMemMap));
         if (c->map == 0) {
-            puts(s_memmap);
+            puts("*** ERROR: could not create dspMemMap ");
             return -1;
         }
         dsp_mem_map(w->client, w->dev, c->ch, c->x16, c->x20, c->map);
     }
     memcpy(c->map->buf, cfg, len);
     if (dsp_codec_cmd(w, c, 0x4000, 8, 0, 0) < 0) {
-        puts(s_config_failed);
+        puts("*** ERROR: CodecConfigure Failed. ");
         return -1;
     }
     return 0;

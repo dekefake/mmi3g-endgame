@@ -11,8 +11,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void dsp_codec_trace_tcf(void) __asm__("FUN_08144880");
@@ -32,13 +32,12 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_on_dsp_error[] __asm__("s_082b398c");
 
 struct DspCodec;
 
 int dsp_codec_on_error(DspCodec *c, int level, int code) __asm__("FUN_081440c0");
 int dsp_codec_on_error(DspCodec *c, int level, int code)
 {
-    nv_trace_print(nv_trace_get(), 1, s_on_dsp_error, level, code);
+    nv_trace_print(nv_trace_get(), 1, "OnDspError is called: errorLevel = %d errorCode = %d \n", level, code);
     return 0;
 }

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-optimize-sibling-calls -fno-strict-aliasing */
-/* asmtree-syms: memcpy=0x0804524c s_082bc27c=0x082bc27c */
+/* asmtree-syms: memcpy=0x0804524c "rb"=0x082bc27c */
 typedef unsigned u32;
 typedef unsigned char u8;
 typedef unsigned long long u64;
@@ -34,7 +34,6 @@ struct Mp4MdatAtom : Mp4Atom {
 
 extern "C" void *memcpy(void *d, const void *s, unsigned n);
 
-extern const char s_082bc27c[] __asm__("s_082bc27c");
 
 void *mp4_realloc(void *p, u32 n) __asm__("FUN_0816ff00");
 int mp4_serialize_base_fields(Mp4Atom *self, char *buffer) __asm__("FUN_08137300");
@@ -64,7 +63,7 @@ int gr_mdat_serialize(Mp4Atom *s, char *buffer)
         self->bytes_written += (u32)self->data_size;
     } else {
         self->fp = 0;
-        self->fp = mp4_fopen(self->filename, s_082bc27c);
+        self->fp = mp4_fopen(self->filename, "rb");
         mp4_fseek(self->fp, 8, 0);
         mp4_fread(buffer, 1, self->fp, (u32)self->data_size);
         mp4_fclose(self->fp);

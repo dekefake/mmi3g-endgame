@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CVmgi_MatD1Ev,_ZN9CVmgi_MatD0Ev */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_call_unexpected=0x08045228 __cxa_allocate_exception=0x08045c00 __cxa_throw=0x080458e8 _ZdlPv=0x08045420 */
-__asm__(".set _ZTIi, d_082a9f28");
-__asm__(".set _ZTV5CBase, 0x082bb72c - 8");
-__asm__(".set _ZTV9CVmgi_Mat, 0x082c3034 - 8");
+__asm__(".set _ZTIi, _ZTI8NvResult");
 
 struct sr_stream {
     virtual void v0();
@@ -96,7 +94,6 @@ struct hc_Crc;
 hc_Crc *vt_crc_of(void *nav) __asm__("FUN_081fede0");
 void hc_crc_update(hc_Crc *c, const void *p, int n) __asm__("FUN_0824b920");
 
-extern const char vmgi_mat_id[] __asm__("d_082c301c");
 
 struct CBase {
     sr_title *const owner;
@@ -131,7 +128,7 @@ void CVmgi_Mat::load(sr_stream *const p) throw(int)
 {
     int err;
     hc_Crc *crc = vt_crc_of(title()->nav());
-    p->check(vmgi_mat_id, 12);
+    p->check("DVDVIDEO-VMG", 12);
     unsigned last = p->u32();
     hc_crc_update(crc, &last, 4);
     p->skip(18);

@@ -8,8 +8,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 int atexit(void (*fn)(void));
@@ -26,7 +26,6 @@ void nv_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("
 extern const char s_enable[] __asm__("s_082b2400");
 extern const char s_disabled[] __asm__("s_082b2408");
 extern const char s_enable_fmt[] __asm__("s_082b2414");
-extern const char s_position[] __asm__("s_082b2438");
 
 static inline struct nv_trace *nv_trace_get(void)
 {
@@ -141,6 +140,6 @@ int NvMpegPsStreamParser:: SetPosition(long long t)
     if (t <= pos && pos != NV_TIME_INVALID)
         return 0;
     pos = t;
-    nv_trace_nop(nv_trace_get(), 4, s_position, (long)(t / 1000), (unsigned)(t % 1000));
+    nv_trace_nop(nv_trace_get(), 4, "NvMpegPsStreamParser: sending position %6ld.%03u ms\n", (long)(t / 1000), (unsigned)(t % 1000));
     return owner->vt->position(owner, t);
 }

@@ -8,8 +8,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 int atexit(void (*fn)(void));
@@ -19,7 +19,6 @@ void *_Znaj(unsigned int n);
 void nv_cdda_trace_tcf(void) __asm__("FUN_0810d980");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_seek_fail[] __asm__("s_082b1294");
 
 static inline nv_trace *nv_trace_get(void)
 {
@@ -74,7 +73,7 @@ int NvCdda:: seek_time(long long t)
     cd_scope s(tracer, ctx, 9);
     int hr = seek(t, 0);
     if (__builtin_expect(hr < 0, 1)) {
-        nv_trace_print(nv_trace_get(), 1, s_seek_fail);
+        nv_trace_print(nv_trace_get(), 1, "*** Cdda: Failed to set disc position!\n");
         return hr;
     }
     return 0;

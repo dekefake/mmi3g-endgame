@@ -10,9 +10,6 @@ typedef std::basic_string<unsigned short> nd_ustr;
 template<> void nd_ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
 
 __asm__(".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618");
-__asm__(".set _ZTV21INvNetDirectoryPacket, 0x082bef5c - 8");
-__asm__(".set _ZTV13INvSerializer, 0x082b5f44 - 8");
-__asm__(".set _ZTV27CNvNetDirectoryBasicCommand, 0x082c1930 - 8");
 
 struct INvSerializer {
     virtual void s0() = 0;

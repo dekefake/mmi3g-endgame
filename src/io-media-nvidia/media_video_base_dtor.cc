@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-extern const char nv_rc_expr[] __asm__("s_082ad65c");
-extern const char nv_rc_fmt[] __asm__("s_082ad680");
-extern const char nv_rc_file[] __asm__("s_082ad6a0");
+extern const char nv_rc_expr[] __asm__("media_video_base_ctor_nv_rc_expr");
+extern const char nv_rc_fmt[] __asm__("media_video_base_ctor_nv_rc_fmt");
+extern const char nv_rc_file[] __asm__("media_video_base_ctor_nv_rc_file");
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 
@@ -65,10 +65,6 @@ struct CMediaVideoBase : INvRefCountImpl, CMedia, INvVideo::ICallback {
     char m_priv[0x97c - 0xcc];
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN8INvVideo9ICallbackE, 0x082ad71c - 8");
-__asm__(".set _ZTV15CMediaVideoBase, 0x082ad4c4");
-__asm__(".set _ZTT15CMediaVideoBase, 0x082ad624");
 __asm__(".set _ZN6CMediaD2Ev, FUN_080e0c80");
 __asm__(".global FUN_080dd140\n.set FUN_080dd140, _ZN15CMediaVideoBaseD2Ev");
 __asm__(".global FUN_080dd300\n.set FUN_080dd300, _ZN15CMediaVideoBaseD1Ev");

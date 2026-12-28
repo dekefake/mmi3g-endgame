@@ -75,9 +75,9 @@ struct nedl {
     struct nv_video_cfg *video;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
 #define NV_TRACE (&nv_trace_obj)
-extern char nv_trace_guard __asm__("d_0838079c");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 #define NV_TRACE_GUARD (&nv_trace_guard)
 
 int atexit(void (*fn)(void));
@@ -94,11 +94,6 @@ void *nvma_mixer_create(struct nv_device *dev, int fourcc, unsigned int w, unsig
 void *nvma_subpic_create(struct nv_device *dev, unsigned int w, unsigned int h) __asm__("FUN_08149c60");
 int nvma_subpic_set_palette(void *s, void *palette) __asm__("FUN_08149d40");
 
-extern const char s_clear_surface_failed[] __asm__("s_082a56a0");
-extern const char s_create_surface_failed[] __asm__("s_082a56c0");
-extern const char s_create_mixer_failed[] __asm__("s_082a56f4");
-extern const char s_set_palette_failed[] __asm__("s_082a571c");
-extern const char s_create_subpic_failed[] __asm__("s_082a5750");
 
 static __inline__ struct nv_trace *nv_trace_get(void)
 {
@@ -141,7 +136,7 @@ int nedl_surfaces_create(struct nedl *self)
         o = &self->out;
         self->nvma.surf[i] = nvma_surface_create(self->nvma.dev, o->width, o->height);
         if (__builtin_expect(self->nvma.surf[i] == 0, 0)) {
-            nv_trace_print(nv_trace_get(), 1, s_create_surface_failed, i, nv_error_str(nv_get_error()));
+            nv_trace_print(nv_trace_get(), 1, "*** Unable to create Output Surface %d, Error = %s\n", i, nv_error_str(nv_get_error()));
             return 0x8000000a;
         }
         self->nvma.surf[i]->b20 = 0;
@@ -153,7 +148,7 @@ int nedl_surfaces_create(struct nedl *self)
         self->nvma.surf[i]->b25 = 2;
         self->nvma.surf[i]->key = -1;
         if (nvma_surface_clear(self->nvma.surf[i], 0, 0, 0, 0, 0) == 0)
-            nv_trace_print(nv_trace_get(), 1, s_clear_surface_failed);
+            nv_trace_print(nv_trace_get(), 1, "Unable to clear NVMA surface\n");
     }
     return 0;
 }
@@ -177,7 +172,7 @@ int nedl_mixer_create(struct nedl *self)
     int f = s->dev->flags & 127;
     s->mixer = nvma_mixer_create(s->dev, 0x3231564e, self->video->width, self->video->height, f);
     if (__builtin_expect(s->mixer == 0, 0)) {
-        nv_trace_print(nv_trace_get(), 1, s_create_mixer_failed, nv_error_str(nv_get_error()));
+        nv_trace_print(nv_trace_get(), 1, "*** Unable to create Mixer, Error = %s\n", nv_error_str(nv_get_error()));
         return 0x8000000a;
     }
     return 0;
@@ -199,11 +194,11 @@ int nedl_subpic_create(struct nedl *self)
     if (c->enabled) {
         self->out.subpic = nvma_subpic_create(self->nvma.dev, c->width, c->height);
         if (__builtin_expect(self->out.subpic == 0, 0)) {
-            nv_trace_print(nv_trace_get(), 1, s_create_subpic_failed, nv_error_str(nv_get_error()));
+            nv_trace_print(nv_trace_get(), 1, "*** Unable to create SubPicture Surface, Error = %s\n", nv_error_str(nv_get_error()));
             return 0x8000000a;
         }
         if (__builtin_expect(nvma_subpic_set_palette(self->out.subpic, self->palette) == 0, 0)) {
-            nv_trace_print(nv_trace_get(), 1, s_set_palette_failed, nv_error_str(nv_get_error()));
+            nv_trace_print(nv_trace_get(), 1, "*** Unable to set subpicture palette, Error = %s\n", nv_error_str(nv_get_error()));
             return 0x8000000a;
         }
     }

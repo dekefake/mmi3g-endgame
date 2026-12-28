@@ -11,8 +11,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_nop(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");
 void ft_ts_trace_tcf(void) __asm__("FUN_081c0220");
@@ -32,8 +32,6 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_on_cat[] __asm__("s_082b9fcc");
-extern const char s_on_tsd[] __asm__("s_082b9ff0");
 
 struct CNvTransportSectionFilter;
 
@@ -44,12 +42,12 @@ struct CNvTransportParser {
 
 int CNvTransportParser::OnCATSection(CNvTransportSectionFilter *f)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_on_cat);
+    nv_trace_nop(nv_trace_get(), 3, "CNvTransportParser::OnCATSection\n");
     return 0;
 }
 
 int CNvTransportParser::OnTSDSection(CNvTransportSectionFilter *f)
 {
-    nv_trace_nop(nv_trace_get(), 3, s_on_tsd);
+    nv_trace_nop(nv_trace_get(), 3, "CNvTransportParser::OnTSDSection\n");
     return 0;
 }

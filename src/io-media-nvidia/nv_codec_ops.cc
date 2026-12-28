@@ -8,9 +8,9 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
-extern char nv_mutex_obj __asm__("d_08380ee0");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
 
 extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);
@@ -19,7 +19,6 @@ void nv_codec_trace_tcf(void) __asm__("FUN_080d3d00");
 void nv_mutex_destroy(void *m) __asm__("FUN_08165400");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
-extern const char s_unsupported_res[] __asm__("s_082aa9e4");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -113,7 +112,7 @@ int nv_codec_open(nv_codec *self, nv_fmt *f)
     int r = nv_codec_open_base(self, f);
     if (r >= 0) {
         if (f->w > 0x2d0 || f->h > 0x240) {
-            nv_trace_print(nv_trace_get(), 1, s_unsupported_res);
+            nv_trace_print(nv_trace_get(), 1, "*** Unsupported video resolution\n");
             r = 0x8000000a;
         }
     }

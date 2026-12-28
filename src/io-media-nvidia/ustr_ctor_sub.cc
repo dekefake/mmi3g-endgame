@@ -5,14 +5,15 @@
 static inline int nv_gthr_() { return &pthread_create != 0; }
 #define __gthread_active_p(x) nv_gthr_##x()
 #include <string>
+extern const char ustr_ctor_sub_basic_string_m_replace[] = "basic_string::_M_replace";
 
 typedef std::basic_string<unsigned short> ustr;
-extern const char s_check[] __asm__("s_082a6dec");
+extern const char ustr_ctor_sub_check[] = "basic_string::_M_check";
 
 template<> inline ustr::iterator ustr::_M_check(size_type pos) const
 {
     if (pos > this->size())
-        std::__throw_out_of_range(s_check);
+        std::__throw_out_of_range(ustr_ctor_sub_check);
     return _M_ibegin() + pos;
 }
 

@@ -23,8 +23,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void nvti_atapi_trace_tcf(void) __asm__("FUN_0817e080");
@@ -61,10 +61,6 @@ static inline nv_trace *nv_trace_get(void)
 
 extern const char s_atapi_decrypt_method_failed[] __asm__("s_082b79e4");
 extern const char s_atapi_decrypt_key_failed[] __asm__("s_082b7a1c");
-extern const char s_atapi_decrypt_disable_failed[] __asm__("s_082b7a50");
-extern const char s_atapi_clk_stop[] __asm__("s_082b7a88");
-extern const char s_atapi_open_retry[] __asm__("s_082b7aa0");
-extern const char s_atapi_clk_start[] __asm__("s_082b7ad8");
 extern const char s_atapi_reopen_failed[] __asm__("s_082b7af0");
 
 struct NvtiAtapiKey {
@@ -96,25 +92,25 @@ int NvtiAtapiQnx::Disable()
     int failed;
 
     if (clock_gettime(0, &ts[0]) == -1)
-        puts(s_atapi_clk_start);
+        puts("Err clk gettime start");
     register int zero __asm__("r13") = 0;
     do {
         struct timespec *t = ts;
         int r = devctl(fd, 0x1000, 0, 0, (int *)zero);
         failed = 0;
         if (r != 0) {
-            nv_trace_print(nv_trace_get_z(zero), 1, s_atapi_decrypt_disable_failed, r);
+            nv_trace_print(nv_trace_get_z(zero), 1, "QNX DCMD_HB_DECRYPT_DISABLE devctl failed error = %d\n", r);
             failed = 1;
             close(fd);
             fd = -1;
             usleep(250000);
             fd = open(path, 0);
             if (fd == -1)
-                nv_trace_print(nv_trace_get(), 1, s_atapi_open_retry, path, retry);
+                nv_trace_print(nv_trace_get(), 1, "NVDA :: 427 :: CNvAtapiQnx::Open (%s) failed %d Retry\n", path, retry);
             retry++;
         }
         if (clock_gettime(0, t + 1) == -1)
-            puts(s_atapi_clk_stop);
+            puts("Err clk gettime stop");
         if (ts[1].tv_sec - ts[0].tv_sec > retry_timeout) {
             status = zero;
             return 0x8000000a;

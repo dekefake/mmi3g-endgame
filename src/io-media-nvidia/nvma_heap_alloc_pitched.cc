@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing -fno-gcse */
 /* asmtree-syms: memset=0x08045954 __udivsi3_i4=0x0804548c */
 extern "C" void *memset(void *d, int c, unsigned int n);
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_rm_dev {
     char pad0[36];
@@ -19,7 +19,7 @@ struct nvma_heap {
     char pad2[2];
     int type;
 };
-extern nvma_heap nvma_heaps[] __asm__("d_082c53b8");
+extern nvma_heap nvma_heaps[] __asm__("nvma_heaps");
 
 struct nvma_mem {
     unsigned char id;

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CDemuxRawD1Ev,_ZTv0_n20_N9CDemuxRawD1Ev,_ZThn132_N9CDemuxRawD1Ev,_ZThn128_N9CDemuxRawD1Ev,_ZThn8_N9CDemuxRawD1Ev,_ZN9CDemuxRawD0Ev,_ZTv0_n20_N9CDemuxRawD0Ev,_ZThn132_N9CDemuxRawD0Ev,_ZThn128_N9CDemuxRawD0Ev,_ZThn8_N9CDemuxRawD0Ev -lsda=_ZN9CDemuxRawD1Ev=d_0837bb40,_ZN9CDemuxRawD0Ev=d_0837bb52 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CDemuxRawD1Ev,_ZTv0_n20_N9CDemuxRawD1Ev,_ZThn132_N9CDemuxRawD1Ev,_ZThn128_N9CDemuxRawD1Ev,_ZThn8_N9CDemuxRawD1Ev,_ZN9CDemuxRawD0Ev,_ZTv0_n20_N9CDemuxRawD0Ev,_ZThn132_N9CDemuxRawD0Ev,_ZThn128_N9CDemuxRawD0Ev,_ZThn8_N9CDemuxRawD0Ev -lsda=_ZN9CDemuxRawD1Ev=0837bb40,_ZN9CDemuxRawD0Ev=0837bb52 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include <pthread.h>
 #pragma weak pthread_create
@@ -6,9 +6,9 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #define __gthread_active_p(x) fr_gthr_##x()
 #include <string>
 #include <stdio.h>
-extern const char nv_rc_expr[] __asm__("s_082afae0");
-extern const char nv_rc_fmt[] __asm__("s_082afb04");
-extern const char nv_rc_file[] __asm__("s_082afb24");
+extern const char nv_rc_expr[] __asm__("nv_bt_src_parse_rc_expr");
+extern const char nv_rc_fmt[] __asm__("nv_bt_src_read_assert");
+extern const char nv_rc_file[] __asm__("nv_bt_src_parse_rc_file");
 #include "nv_demux_base.h"
 
 struct FqEv {
@@ -114,11 +114,6 @@ struct CDemuxRaw : CDemuxBase, CDisc::ICallback, INvH264decCallbacks {
     inline void h15();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN5CDisc9ICallbackE, 0x082ae54c - 8");
-__asm__(".set _ZTV19INvH264decCallbacks, 0x082ae4e8 - 8");
-__asm__(".set _ZTV9CDemuxRaw, 0x082ae1ac - 24");
-__asm__(".set _ZTT9CDemuxRaw, 0x082ae2f4");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN5CDiscC1EPNS_9ICallbackEii, FUN_0819ffa0");
