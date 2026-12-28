@@ -327,6 +327,39 @@ int main(int argc, char **argv)
 		      "bounded by what the reader took");
 		feed_reader_free(&r);
 	}
+	{
+		static const uint8_t cfg[] = { 0, 0, 0, 1, 0x67, 0x42, 0, 0, 0, 1, 0x68 };
+		static uint8_t pic[1000] = { 0, 0, 0, 1 };
+		struct feed_iov iov[FEED_IOV];
+		struct feed_reader a, b;
+		struct feed f;
+		int k;
+
+		memset(pic + 5, 0x55, sizeof(pic) - 5);
+		check(!feed_init(&f, 1 << 20), "probe", "feed");
+		feed_reset(&f);
+		f.lag_ms = 150;
+		feed_put(&f, cfg, sizeof(cfg), 0);
+		pic[4] = 0x65;
+		feed_put(&f, pic, sizeof(pic), 0);
+		pic[4] = 0x41;
+		for (s = 1; s <= 30; s++)
+			feed_put(&f, pic, sizeof(pic), 33 * s);
+		f.probe = 1;
+		feed_reader_init(&a);
+		check(feed_read(&f, &a, 0, 11011, 1000, iov, &k) == 11011 && !a.hold && !feed_take_want_idr(&f), "probe",
+		      "a probe gets the stored IDR and the data after it");
+		f.probe = 0;
+		feed_reader_init(&b);
+		feed_read(&f, &b, 0, 11011, 1000, iov, &k);
+		check(b.hold && feed_take_want_idr(&f), "probe", "the reader that plays waits for a new IDR");
+		pic[4] = 0x65;
+		feed_put(&f, pic, sizeof(pic), 1100);
+		check(feed_read(&f, &b, 11011, 1011, 1100, iov, &k) == 1011 && !b.hold && b.switches == 1, "probe",
+		      "and starts at it");
+		feed_reader_free(&a);
+		feed_reader_free(&b);
+	}
 	check(sims[3].r.overruns + sims[3].r.switches > 0, "slow", "slow reader caught up");
 	if (fails) {
 		printf("feed_test: %d failures\n", fails);

@@ -29,6 +29,7 @@ struct feed {
 	unsigned epoch;
 	int active;
 	int want_idr;
+	int probe;
 	unsigned pad_ms;
 	unsigned lag_ms;
 	uint64_t far;

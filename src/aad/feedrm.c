@@ -21,6 +21,7 @@ struct feed_ocb;
 #define LOG_OPS 16
 #define LIVE_READS 64
 #define DSP_AU_BYTES 48
+#define PROBE_BYTES 262144
 
 struct feed_ocb {
 	iofunc_ocb_t o;
@@ -123,6 +124,8 @@ static int serve(struct feed_ocb *o, uint64_t ms)
 	o->bytes += n;
 	o->reads++;
 	o->rcvid = -1;
+	if (o->bytes > PROBE_BYTES)
+		rm.f.probe = 0;
 	return !had_idr && rm.f.want_idr;
 }
 
@@ -265,6 +268,8 @@ static int do_close(resmgr_context_t *ctp, void *reserved, RESMGR_OCB_T *o)
 		MsgReply(o->rcvid, 0, NULL, 0);
 		o->rcvid = -1;
 	}
+	if (o->bytes >= PROBE_BYTES)
+		rm.f.probe = 0;
 	if (o->reads >= LIVE_READS && rm.f.active && !o->eof && !rm.closing) {
 		rm.lost = 1;
 		lost = 1;
@@ -386,6 +391,13 @@ void feedrm_reset(void)
 	pthread_mutex_lock(&rm.lock);
 	feed_reset(&rm.f);
 	rm.lost = 0;
+	pthread_mutex_unlock(&rm.lock);
+}
+
+void feedrm_probe(void)
+{
+	pthread_mutex_lock(&rm.lock);
+	rm.f.probe = 1;
 	pthread_mutex_unlock(&rm.lock);
 }
 

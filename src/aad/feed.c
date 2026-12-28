@@ -76,6 +76,11 @@ static uint64_t lag(const struct feed *f, uint64_t g, uint64_t ms)
 	return ms > f->au[k % FEED_AUS].ms ? ms - f->au[k % FEED_AUS].ms : 0;
 }
 
+static int stale(const struct feed *f, uint64_t g, uint64_t ms)
+{
+	return !f->probe && lag(f, g, ms) > f->lag_ms;
+}
+
 static uint64_t au_next(const struct feed *f, uint64_t g)
 {
 	long k = au_find(f, g);
@@ -537,7 +542,7 @@ void feed_reader_seek(struct feed_reader *r, uint64_t off)
 
 static int resync(struct feed *f, struct feed_reader *r, uint64_t pos, uint64_t ms)
 {
-	int hold = f->idr_end < tail(f) || (f->idr_end < f->head && lag(f, f->idr_end, ms) > f->lag_ms);
+	int hold = f->idr_end < tail(f) || (f->idr_end < f->head && stale(f, f->idr_end, ms));
 	size_t idr = hold ? 0 : f->idr_len;
 	size_t n = f->sps_len + f->pps_len + idr;
 	uint8_t *b = malloc(n);
@@ -676,7 +681,7 @@ long feed_read(struct feed *f, struct feed_reader *r, uint64_t off, size_t want,
 		}
 		if (g >= f->head)
 			break;
-		if (f->idr_start > g && (r->want || lag(f, g, ms) > f->lag_ms)) {
+		if (f->idr_start > g && (r->want || stale(f, g, ms))) {
 			if (au_start(f, g)) {
 				if (resync(f, r, pos, ms) < 0)
 					return FEED_WAIT;
@@ -685,7 +690,7 @@ long feed_read(struct feed *f, struct feed_reader *r, uint64_t off, size_t want,
 			}
 			end = au_next(f, g);
 		} else {
-			if (!r->want && lag(f, g, ms) > f->lag_ms) {
+			if (!r->want && stale(f, g, ms)) {
 				r->want = 1;
 				f->want_idr = 1;
 			}
