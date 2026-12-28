@@ -16279,3 +16279,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   members of the same class; a store to a base class member depends on all others, so a member that moves freely past them belongs to the derived class. A late barrier (addresses formed
   much earlier than ours) is a store without member information, such as a text cleared through `clear(char *)`. For the registers compute the local priority
   `floor_log2(references) * references / (2 * insns)`: moving one store by a statement flips it (`CLwtSDSFileHeader`, 100,000 orders had failed).
+- **Two call-saved registers swapped although the one that comes second has far more references**: it did not lose on priority, the lower register was taken in one block it lives through and
+  the other does not. Look there for the unused second half of an 8-byte value: `const SQueueLimits limits = *(const SQueueLimits *)&queue.m_size;` with only `limits.m_size` used. An
+  `__asm__("" : : : "r9")` in that block tells whether the guess is right (`readQueue`, 17 to 0 after 2,600 mixes).

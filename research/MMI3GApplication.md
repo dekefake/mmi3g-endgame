@@ -3316,11 +3316,6 @@ The drafts named `out/parked/` are not in the repository; the notes say what the
   address of the pending flag and both shift counts, ours `r2`, `r1`, `r2`. 20 flag changes do not alter it. Draft
   `out/drafts/09372aa0.cc`.
   Also ruled out: about 1,400 mixes. Draft `out/keep/09372aa0.cc`.
-- `09383164` (`readQueue`): right size, only `r9`/`r10` (the address of `peek` and of the queue) swap. The unused saved `r11` is a second pointer to
-  `size` (`int *length = size;` in the inlined helper), replaced by `r14` after reload. `closeQueue` returns `int`, the compare is `limit >= *length`.
-  Ruled out: the queue as reference, pointer or `this`, `do … while (0)` around every statement.
-  Also ruled out: about 2,600 mixes (the queue as `this`, pointer, global or mixed; helpers for skip, close and count). The queue pointer has 12 references over
-  98 and needs 7 or fewer. Draft `out/keep/09383164.cc`.
 - `09378f90` (`CSensorPhalanx::CSensorPhalanx`): score 9, right instructions and registers, two stores out of place. The member initialiser list in declaration
   order gives everything except the fields of `m_headings` at 3360, 3364 and 3368. The firmware clears them early, two ints relative to `this + 3324` and the
   short through that base plus 40, an address made for a 4-byte access. It comes out when the three are cleared ahead of `m_gpsDistance` with the short written
