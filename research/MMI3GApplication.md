@@ -2919,14 +2919,6 @@ Parked functions, with the best attempt and what was ruled out:
   register: r8 to r13 go to the temporaries, `isOk`, `size`, the zero, `this` and `data`. Ours has seven references to `&length` over 150
   instructions, which beats `this` and `data`. Also ruled out: `int *length = &copied` at the top of the function, the address made from `trace`
   (the store is forgotten or the pointer gets its own slot), register pins for `this`, `data` and the zero.
-- `CSNCNavLocationInputImpl::readLI_Error` (081e1b54), branch lengths only: with an "unhandled" flag set in the default
-  case the code is the same, but GCC takes the branch to case 51 as too far. A flag that starts at 1 has the right
-  lengths and shares the 1 with the range checks. Tried: flag types, an inline lookup function, a zero request,
-  `return` and `continue` in the default case, `goto` past the send and a warning block behind it. Retested: the
-  flag that starts at 1 still takes the branch to case 51 as too far (34 lines). Two decisions differ and both span the
-  first four case bodies: the branch to case 51 and the default branch of the 54/55 range check, which ours sends
-  through the nearer jump the earlier range checks use.
-  Best natural form 9 lines (233 of 231 instructions); 200 variants of the flag's name, type and scope and of the `send` arguments change nothing.
 
 ## Navigation core, 0x8200000-0x8220000
 

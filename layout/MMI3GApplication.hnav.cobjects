@@ -6871,6 +6871,7 @@ split src/MMI3GApplication/nav/CNavRouteGuidanceDTIInfo.cc
 split src/MMI3GApplication/nav/CNavRouteGuidanceTextInfo.cc
 split src/MMI3GApplication/nav/CNavRouteGuidanceTextInfo_readRing.cc
 split src/MMI3GApplication/nav/CSNCNavLocationInputImpl.cc
+split src/MMI3GApplication/nav/CSNCNavLocationInputImpl_error.cc
 split src/MMI3GApplication/nav/CSNCNavLocationInputImpl_lists.cc
 split src/MMI3GApplication/nav/CSNCNavLocationInputImpl_readRing.cc
 split src/MMI3GApplication/nav/CSNCNavLocationInputImpl_results.cc
