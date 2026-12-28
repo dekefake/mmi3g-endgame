@@ -3471,7 +3471,6 @@ Differences are the number of instructions of the best draft that differ.
   `extu.b` that only one side has, with `int`, `bool` and `|` forms of the test tried.
 - Same code, registers swapped: `08cd9434` restoreAddress (r8/r9, `this` and the second text) 48. Declaration
   order, extra locals and `*const` were tried.
-- `08cd72e0` enter 80: `index` is spilled in the firmware and stays in a register in ours.
 
 - `08ccb53c` 6: `not; and #1` where ours gives `xor`. `08ccded8` 37: column address before the increment.
 - `08cd2ce8` findCrossing 14:

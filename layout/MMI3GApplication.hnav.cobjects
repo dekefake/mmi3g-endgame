@@ -6002,6 +6002,7 @@ split src/MMI3GApplication/isdb/CISLitCharacter.cc
 split src/MMI3GApplication/isdb/CISLitDatabaseIterator.cc
 split src/MMI3GApplication/isdb/CISLitDatabaseIterator_seek.cc
 split src/MMI3GApplication/isdb/CISLitSearch.cc
+split src/MMI3GApplication/isdb/CISLitSearch_enter.cc
 split src/MMI3GApplication/isdb/CISLitSearchPool.cc
 split src/MMI3GApplication/isdb/CISLitIndexBuffer.cc
 split src/MMI3GApplication/isdb/CISLitNumberBuffer.cc
