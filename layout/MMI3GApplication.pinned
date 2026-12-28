@@ -68,3 +68,6 @@
 #: patch FUN_0860f0c8
 088c07f8 src/MMI3GApplication/datadisplay/CDataDisplayPresCtrl_init.cc
 #: patch FUN_088c07f8
+00000000 src/MMI3GApplication/swdl/CASWDLSvmManager.cc
+#: patch FUN_086c6cf0
+#: patch FUN_086c6eb8
