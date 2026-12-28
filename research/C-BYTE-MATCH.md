@@ -16763,3 +16763,76 @@ Most near misses came from what one cse block can see. It ends at a label and at
   one shared label (`audecCheckInitParams`). The copies merge later, but they count as references.
 - **A `return 0` or `return x` block placed at the very end**: the last test is written the other way round, `if (more) { ...; return 3; } return 0;`, not `if (!more) return 0;` (`WMAFileGetInput`).
 - **An argument constant loaded ahead of the compare before the call**: the size test and the call's test are separate `if`s with the call's result in a variable (`WMA_LoadClockObject`).
+- **Addresses of several array elements computed before the first store of one constant** (GCC 2.95): a chained assignment, `m[0] = m[7] = m[21] = 1.0f;`. The stores run right to left.
+- **A counter and a value derived from it (`j`, `j - 1`) with swapped registers**: initialise the counter ahead of an unrelated computation, `size = n / (1 << i); j = 1; limit = f(size); for (; j < n; j++)`.
+- **The load before a mode switch or call takes another scratch register**: a function-level scratch variable, assigned more than once, holds it (`value = a; if (x > value) x = value; value = b; y = value;`).
+- **Two `mulu.w` or a second `sts macl` of one product**: the product is assigned twice, `size = a * b; if (size != x) ...; size = b * a; if (size * r != y) ...`; the operand order picks the order in `mulu.w`.
+- **An `extu.w` of an argument shared by two calls**: both calls sit in a `static inline` whose parameter is `unsigned short`.
+- **`out[2 * i]`, `out[2 * i + 1]` with a loop test `cmp/pz` on the counter**: `2 * i` is a local of its own; written twice, the counter is eliminated and compared against an address.
+- **A long run of field initialisations in the wrong order**: list the store offsets of the original (follow the base registers), sort the assignments by them and compile; that matched a 139-statement constructor in one step where moving single statements had stalled.
+- **A field store through `@(r0,rn)` where ours forms a base register shared with the next store**: a pointer to the field, `int *mode = &s->sub.mode; *mode = 0;`; the two offsets then no longer share a base.
+- **`mov.w =392,r1; mov r10,r0; mov.l r8,@(r0,r1)` where ours has the offset in `r0` (GCC 2.95)**: the base is not a pointer variable. Regclass gives the offset the `R0_REGS` preference only when the
+  other register carries the pointer flag, which a pointer declaration sets; an integer handle that is cast at every use (`((struct file *)handle)->x`) does not (`WMAFileDecodeClose`, 41 to 0).
+- **A call result stored from `r0` behind its test, where ours stores another register that holds the same value**: cse takes `if (got != wanted)` as an equality and replaces `got`. It keeps `got` when the variable
+  that holds the constant is set again before the store (`if (got != 54) return ERR; wanted = 0; total = got;`, `WMA_LoadAudioObject`).
+- **Incoming stack arguments loaded ahead of the prologue's argument spills, and all later pseudos allocated globally**: a dead check at the top of the function (`if (!data && size) result = 0;`). Its block ends
+  the first scheduling region and is gone after combine, which shifts the block numbers (`audecInput`, 146 to 2).
+- **A `32 - n` shift count kept in a register for the whole function while its width is spilled**: all bit-field extractions share one function-level count variable, set in the macro
+  (`(shift = 32 - (n), w << s >> shift)`). Combine leaves a `(use reg)` at the block start for it, which keeps it live from the entry (`prvDecodeInfo`).
+- **Alignment `nop`s behind a `bra` that ours lacks, all instructions equal**: the block after it is reached through an `else if`, not through a second `if`.
+- **Two callee-saved registers swapped, the losing variable short of a reference**: `do { if (x != last) goto skip; } while (0);` counts the compare one loop level deeper and leaves no code;
+  the same wrapper around a whole block also weights everything else in it. An empty `do { } while (0);` only stops the scheduler from mixing the statements on its two sides (`auInvRlcCoefV3_Channel_Dec`).
+- **A value loaded ahead of a loop into a callee-saved register that an earlier, unrelated load of the same field also uses**: gcse gives an expression one register for the whole function. Both loops read
+  the field in place (`while (*next * ratio >> 12 >= edges[band + 1])`); a local in either of them splits the register and rotates all later ones (`auReconCoefficentsHighRate_Dec`, 88 to 35 differing lines).
+- **A loop that keeps `x` and a copy of it (`add #1,r3; mov r3,r6`), entered with `x = n - 1`**: the counter is `n` itself and the uses are `n - 1` (`while (n - 1 < count && v >= edges[n]) n++; f(n - 1);`).
+- **Stack slots of variables that got no register** follow the order of their declarations; read the original's slots and declare in that order before looking at anything else.
+- **A constant hoisted out of a loop although its uses don't reach the loop budget**: a dead second use. A pointer first set by an indexed lookup and then
+  set again for the same element leaves an unused `mul.l` until flow, which counts as a use of the element size (`prvAdaptTrigToSubframeConfig`).
+- **An unused stack slot and a loop counter in the last slot (GCC 2.95)**: strength reduction replaced `n - 1` of a counter that starts at 1. The reduced
+  counter gets the newest pseudo, hence the last slot, and the original counter's slot stays empty (`prvSetBarkIndex`).
+- **A zero's address formed ahead of the zero, and one more reference to the shared zero**: a chained assignment (`a->x = a->y = 0`) forms the address first;
+  a zero passed through an `s16` inline parameter adds the reference (`prvDecodeSubFrameHighRate`).
+- **Element pointers stepped by a register that holds the element size**: loop.c looks through a constant it moves itself and writes `add #24`. The size is
+  a variable set between the entry test and the loop, and the unit has `-fno-gcse` (`drcApplyDrcCurve`).
+- **`mov rP,rQ; add #16,rQ` in a loop where ours strength-reduces the field's address**: the pointer is set twice (`q = &p->level; q += 2;`), so it is no
+  induction variable (`drcApplyDrcCurve`).
+- GCC 2.95 gcse table size (see the stack slot entry above): the arguments of an inline whose result is unused count as well, `maskEnd(i, decoder->lastCoef, ...);`
+  as a statement (`prvInverseQuantizeMidRate`). `cc1 -dG` prints the size: "Expression hash table (N buckets".
+- 2.95 `loop.c` compares threshold * savings * life with the loop's insn count, dead insns included: an invariant hoisted only in ours can need
+  a few more zero initialisers in the loop, not another expression.
+- 2.95: `const` on a parameter (`int *const barks`) marks its spill slot as unchanging, so the scheduler moves loads of it across stores. Try it when only
+  the order of stack loads and stores differs.
+- 2.95: a register that is free but not chosen points at a variable reused elsewhere: the first allocated pseudo opens a call-saved register, and
+  later ones prefer the opened ones. Using the loop variable of the main loop for a later loop too fixed a whole function.
+- 2.95: which operand of `ptr[i]` goes to `r0` follows the pointer flag: read the member into a named pointer first (`float *weights = channel->bandWeight;`)
+  when the firmware keeps the pointer in the other register.
+- 2.95: `for (...; i++, index++)` and a separate `index++;` in the body initialise the induction variables in a different order. `result = value - previous;`
+  before the store of `value` gives `mov; sub` instead of a `sub` in place.
+- 2.95: an `if`/`else` that sets a pointer or `NULL` ends the cse path where a preset `NULL` does not, so addresses after it are computed again.
+- Check the branch targets by hand once the listing matches: a diff that normalises them hides code on the wrong side of a join.
+- **Spilled element pointers stepped right after their use, where ours steps them all at the loop's end** (GCC 2.95 `-O2`, unrolled loop): the second loop pass turned the reduced pointers
+  back into offsets of the walking pointer. It cannot when the walking pointer starts as a copy of another variable, `short *base = p->coefs; ... short *walk = base;`, with one statement
+  in between (a copy right behind the load is folded away). Two walking pointers with the same start, one for the even and one for the odd elements, give the register order 6 4 2 7 5 3 1.
+
+### Ties, spills and reduced loops (GCC 2.95 `-O2`, mme-becker's WMA decoder)
+
+- **A product or sum ends up in the register of the other operand (`fadd fr2,fr1` against `fadd fr1,fr2`)**: regmove ties the result to an operand that dies there. It leaves a
+  `const` parameter or local alone (`const float step`), and it stops at a loop note or when the result is set again (`prvLpcJLoopBottom`).
+- **Embedded assignments fix the order of address stores**: `c[14] = (e = 1.0f + a[7]) + (t = a[3] * k);`. Hoisted addresses are stored in the order in which the source first mentions them (`prvLpcToSpectrum`).
+- **Float registers rotated**: one temporary is reused by a later block, or one `angle` variable holds several constants. A sum passed to a call as its own variable (`position = a + b`) changes the
+  register the call address is loaded into.
+- **Two steppers for `i * sizeof(T)` where the original has one**: `loop.c` never combines a multiple that is used only once. `p = &a[i]; p->count = 0;` uses one multiple twice, because cse writes the
+  store as `@(offset,base)`; `a[i].count = 0` beside `p = &a[i]` makes two (`prvEntropyDecodeChannelXform`).
+- **An index register tied to a dying variable**: set the index in two steps (`offset = size >> 7; offset <<= 2;`), then regmove leaves it alone.
+- **An `if`/`else` that sets a loop's start to 1 or 0 becomes `movt`, or the 0 moves ahead of the test**: each arm holds a second statement. `data[i] = data[i];` in both arms is gone after cse
+  but keeps the branches (`prvDecodeSubFrameChannelResidueMono_Unified_MLLM_Or_PLLM`).
+- **A value stored to a stack slot that is never read back**: a pseudo that reload evicted from its register. Values evicted from the same hard register share a slot, so the slot does not
+  prove that two loops use the same variable (`prvDecodeTileHdr`).
+- **Several zero initialisers, one of them with a register of its own**: the order of the initialisers decides which one gets it. Try them in all orders.
+- **A field address that is reduced in a loop only in ours**: an instruction count in `loop.c` decides it. `do { left--; bit = 1 << left; } while (0);` around the first statements of the body changes it.
+- **Only registers differ and the block structure matches**: hill-climb over scopes, shared counters, statement order and operand order, keeping the best few (`prvFFT4DCT`). What it finds has odd
+  types and forms: reset each one to the plain form afterwards and keep those that still match.
+- **A variable and its shift temporary with swapped registers, the variable short of references**: it is an earlier variable reused. Look at what else lives in the wanted register. The clamped sample
+  count of `auGetPCM` also holds `adjustedSize >> 1` later. A value compared unsigned once and signed afterwards is two variables: the unsigned one is copied into an `int` by the first clamp.
+- **`mov #0,r1` right before a store, in the arm where a register was just tested to be 0**: cse stores the tested register for every zero set in that arm. The zero is a variable initialised at the top of
+  the function (`unsigned short empty = 0;`) and used only there; local-alloc moves its load next to the use.

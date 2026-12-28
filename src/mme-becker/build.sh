@@ -113,6 +113,7 @@ while read -r addr src rest; do
     linkonce=
     filepath=
     leaf=
+    extstr=
     for f in $flags; do
         case $f in
             -gcc=2.95) cc=$GCC_2_95_3/gcc ;;
@@ -124,6 +125,7 @@ while read -r addr src rest; do
             -linkonce=*) linkonce=${f#-linkonce=} ;;
             -filepath=*) filepath=${f#-filepath=} ;;
             -leaf=*) leaf=${f#-leaf=} ;;
+            -extstr=*) extstr=${f#-extstr=} ;;
             -I/*) cflags+=("$f") ;;
             -I*) cflags+=(-I"$root/${f#-I}") ;;
             *) cflags+=("$f") ;;
@@ -144,6 +146,7 @@ while read -r addr src rest; do
         "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore -I"$srcdir" "${cflags[@]}" -fcall-used-pr -S -o "c/$name.leaf.s" "$in"
         python3 -I "$root/tools/ccsplice.py" "c/$name.s" "c/$name.leaf.s" "$leaf"
     fi
+    [ -z "$extstr" ] || python3 -I "$root/tools/extstr.py" "c/$name.s" "" "$extstr"
     case " $flags " in *" -linkonce="*) python3 -I "$root/tools/drop_linkonce.py" "c/$name.s" "$linkonce" ;; esac
     "${as[@]}" --isa=sh4 "${asflags[@]}" -o "c/$name.tmp.o" "c/$name.s"
     sh4-unknown-linux-gnu-nm -g --defined-only "c/$name.tmp.o" | awk '{print $3}' | sort -u |
