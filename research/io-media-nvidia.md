@@ -838,14 +838,7 @@ they wait for a separate agent with a fresh approach.
   written inline (a `blk` member helper schedules the header loads early). The BSI parse
   (`nv_ac3_hdr_parse.cc`) stores its last bitfield, `lfeon`, as a mask through an `unsigned *` cast of the word.
 - NV source G (vtable 0x82b02ac, `nv_src_g*.cc`, `nv_dmx_src_c.cc`): a `__attribute__((may_alias))` int field keeps a
-  load outside a split 64-bit store where file-wide `-fno-strict-aliasing` breaks the NvPtr releases. **Hard-parked.** Rounds h2, h4, h6, h7, h8, h10. `FUN_080fd3e0`
-  (seek to time, `src/io-media-nvidia/park/nv_src_g_seek.cc`, asm-free, 104 halfwords but 7 normalized): `pos = s->x35c + idx * s->x350;` and a
-  `volatile` read of `p2`/`p3` in the wait loops make everything up to the end of the first loop and the whole index arm identical. Left: ours
-  loads `b` a second time after each loop, the rest is shifted by that load. The original reads the pointer once, through an address computed inside the loop
-  (`&s->p2`, turned into `@(r0,r14)` after reload). The second read has to survive cse2 and die in postreload, or the address has to
-  be used after the loop. If the constant 0x314 needs a reload into r0 (plain `!s->p2`, 77-83 halfwords), the reload registers at the top move from r1 to r0.
-  Ruled out: `b` assigned from the volatile read (address hoisted), the volatile read second, pointers or references to `p2`/`p3` (they take r13), with or
-  without `release()` through them, `may_alias` reads, `done` flags, top-tested loops.
+  load outside a split 64-bit store where file-wide `-fno-strict-aliasing` breaks the NvPtr releases.
 - NV demux (ASF/AVI) source (`nv_dmx_src*.cc`): ctl 0x88, demux 0x8c, ev 0xa20, queue 0xa3c, NvPtrs 0xaa4/0xaa8, dur
   0xaac, step 0xab4, skip 0xabc, trick 0xac0, has_audio 0xac8, video info 0xacc-0xae0, blob flag 0xae4 + 1024 bytes,
   format tag 0xee8, audio 0xeec-0xef8, time 0xefc, valid 0xf04. `nv_dmx_src.cc` needs `-fno-strict-aliasing`;

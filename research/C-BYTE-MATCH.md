@@ -16206,3 +16206,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   local in strict source order is the sign; `long long pos = *(volatile long long *)&r.pos;` copies an 8-byte struct that way (`nv_render_mgr_output.cc`, 8 to 0 after 15 rounds).
 - **One call-saved register too many in the original, next to a parameter that is never read**: two stack words of which the second is always 0 at the callers are one
   64-bit parameter; its upper half takes the register (`nv_rm_mmap.cc`, 47 to 0, `unsigned int len, int x` was `unsigned long long len`).
+- **An offset loaded into `r0` inside a loop and shared with nothing visible behind it, ours hoists the address or reads the member twice**: the address is used once more after the
+  loop by an insn that postreload deletes. A store of the value just read does it: `while (s->busy || !(b = s->p2)); s->p2 = b;` (`nv_src_g_seek.cc`, 104 to 0).
