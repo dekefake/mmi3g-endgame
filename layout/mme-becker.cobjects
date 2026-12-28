@@ -465,4 +465,6 @@
 08119540 src/dvdmeta/amg.cpp .rodata=081f8bbc -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
 0811b660 src/dvdmeta/ats.cpp .rodata=081f9374 -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
 0811c1e0 src/dvdmeta/tableread.cpp -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
+0811c580 src/dvdmeta/vmg.cpp -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
+0811ce60 src/dvdmeta/vmg_text.cpp .rodata=081f958c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new
 0811d080 src/dvdmeta/vts.cpp -gcc=2.95 -qnx -O -fno-delayed-branch -fno-exceptions -fcheck-new

@@ -16657,3 +16657,9 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **A list or loop pointer that loses its register to a colder variable** (GCC 2.95): a second variable for the start, `for (v = first; v < last; v++)`, shortens the live range of `v` and
   raises its priority (devg-fpga `alloc_linear`, 46 to 11).
 - **`align * (width / align) + align` against `width / align * align + align`**: the operand order decides whether the quotient shares the register of the result.
+- **`i * 14 + 4` computed first and then added to the base, afresh at every use** (GCC 2.95): an assignment inside the call argument, `Read(base + (offset = i * 14 + 4) + 1, ...)`. As a plain expression
+  fold moves the constant out, and a statement before the call computes it ahead of the stack arguments. `(pgc = p->offset - 8) + table` gives the mirrored operand order (mme-becker `CAMG::PrintDiscInfo`, 780 to 36).
+- **Every reload register of a function one step off in the rotation from the first statement on** (GCC 2.95): a variable that stays 0 and is only returned, `int ret = 0; ... return ret;`. Its register
+  is replaced by the constant, but it still took its turn in the rotation.
+- **A `mova` table whose entries all lead to the instruction behind it, with the `braf` turned into a `bra`** (GCC 2.95): a switch that sets a variable to different values, overwritten right after it.
+- **A constant loaded into the variable's own register, then a scaled value added to it** (`mov.w =256,r10; add r1,r10`): two statements, `a = 256; a += skip;`.

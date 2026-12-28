@@ -118,16 +118,25 @@ differs and what was ruled out. The procedure and the general source shapes are 
 
 ## Left in asm
 
-Proprietary, no public source, not to be decompiled (about 444 KB of code):
+Proprietary, no public source, not to be decompiled (about 421 KB of code):
 
 - Microsoft's WMA decoder and ASF parser, 08082c20-080a7da0 (152 KB): `WMAFile*`, `WMA_*`, `audec*`, `prv*`, `au*`, `drc*`,
   `ibstrm*`, `ltrt*`, `msaudio*`. FFmpeg's WMA decoders are independent code, not this one.
-- The DVD-IFO metadata library, 08118280-0811dbc0 (23 KB): `dvdMetaData*`, `dvdA*`, `dvdV*` and the C++ classes `CAMG`, `CATS`,
-  `CVMG`, `CVTS`, `CTableRead`. Its names, classes and debug texts ("Analyzing file: AUDIO_TS.IFO") are not libdvdread's
-  and no published source with them was found.
 - Gracenote eCDDB 4.2.7.6, 0811f7c0 and 081210e0-0816c6a0 (269 KB): the lookup, cache, list, GCSP and XML code, `_dbi_*`/`db_*`,
   `gnfs`, `gncomm`, the crypto wrappers (`gn_crypt*`, `gnmltc_*`, `gen_random`, `hash_data`) and the obfuscated key loaders.
   `gnencode_base64_*` (tables `a2bmap`/`b2amap`) and `gnencode_write_UTF8` have no identified public original.
+
+Parked in the DVD-IFO metadata library (`src/dvdmeta`, 08118280-0811dbc0, all `-O -fno-delayed-branch -fno-exceptions
+-fcheck-new`):
+
+- `CVMG::BuildDiscInfo` (0811c680, 2016 bytes): 48 of 1008 halfwords differ, all from the block that reads the audio
+  language (table bytes 270, 271, 273) and the extension switch after it. There the original adds
+  `m_vtsOffsets[i + 1] + base` in r1 and only then loads the constant into r2 (`mov.w =270,r2; mov r12,r5; add r2,r5;
+  add r1,r5`), and `#4` of the switch goes to r2 as well; ours gives the constant r1 every time. The earlier reads at
+  268 and 269 match with `base + m_vtsOffsets[i + 1] + (pos = offset + 268)`. The quantization switch before it only
+  matches with four different values in a variable that is set to 0 right after. Ruled out: about 450 combinations of
+  temporaries (shared or per read) for the sum, the constant and the language pointer, direct and wrapped reads, the
+  constants in variables outside the loop, and the block written twice.
 
 `_init`, `_start` and `_fini` come from `qnx/crt`, the PLT stubs from the linker.
 
