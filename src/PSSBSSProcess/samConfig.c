@@ -1,4 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "versions.h"
 #include "sam.h"
 
 void Main_SamStopCB() __asm__("FUN_0804980c");
@@ -185,7 +186,7 @@ struct SamComponent netAccessService_components[2] = {
 
 struct SamGcfService netAccessService_gcf[2] = {
     { "NetAccessService",
-        "CTRL REGS NetAccessService GCF_Version='1.0' INFO='NetAccessService : Temic SDS GmbH ID_NAS=1.8.41_001' VERSION='SCP__Rel_P001_Trunk__08451A' CONFIG={};",
+        "CTRL REGS NetAccessService GCF_Version='1.0' INFO='NetAccessService : Temic SDS GmbH ID_NAS=" PSS_NAS_VERSION "' VERSION='SCP__Rel_P001_Trunk__08451A' CONFIG={};",
         netAccessService_components },
     { 0 },
 };
@@ -478,7 +479,7 @@ struct SamComponent remoteCtrlService_components[6] = {
 
 struct SamGcfService remoteCtrlService_gcf[2] = {
     { "RemoteCtrlService",
-        "CTRL REGS RemoteCtrlService GCF_Version='1.0' INFO='RemoteCtrlService : Temic SDS GmbH ID_RCS=0.0.4' VERSION='SCP__Rel_P001_Trunk__08451A' CONFIG={};",
+        "CTRL REGS RemoteCtrlService GCF_Version='1.0' INFO='RemoteCtrlService : Temic SDS GmbH ID_RCS=" PSS_RCS_VERSION "' VERSION='SCP__Rel_P001_Trunk__08451A' CONFIG={};",
         remoteCtrlService_components },
     { 0 },
 };

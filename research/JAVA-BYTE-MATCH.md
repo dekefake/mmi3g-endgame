@@ -37,7 +37,8 @@ and a local's debug range ends its scope where jumps are resolved (`-g:none` lea
 see none (jar2jxe writes none into the image, with or without `-nog`).
 `TARGETS` in `tools/lsd.py` lists files the firmware compiled for a later target (`DSILog.java` 1.4: outer instance
 stored before the superclass constructor; `IRootWindowImplWin.java` 1.2: methods named by the receiver's type,
-inherited fields written `super.f` to keep the declaring class). javac 1.5.0 (`sun-jdk-1_5_0`, the GA `tools.jar` from the 1.5.0_22 Windows installer's base image) compiled the Harman code,
+inherited fields written `super.f` to keep the declaring class). A call that names the receiver's
+subclass for a method the superclass declares is the sign of 1.2 (`AbstractDSIServiceHelper.java`, US). javac 1.5.0 (`sun-jdk-1_5_0`, the GA `tools.jar` from the 1.5.0_22 Windows installer's base image) compiled the Harman code,
 kept apart in `src/lsd-harman/` (`com/harmanbecker`, `org/dsi`), and the two navigation map files in `JAVAC_1_5`. Its tells against
 1.4.2: a wide `iinc` for `n += 256` (1.4.2 writes `iload; sipush; iadd; istore` for any constant outside -128..127 and
 jar2jxe leaves that alone), the exit `goto` kept after a `synchronized` block that ends an `if` branch, and a second
@@ -151,6 +152,9 @@ variable is declared before the dispatch loop (`T l = null;`), the loop body is 
 { try { ... if (500L < dt) { if (1000L < dt) ERR else WARNING } } catch (Throwable t) {...} } } catch
 (ClassCastException e) { DSIListener d = l; if (null != d) {...} }`, and the first decoded element goes through an
 extra local: `int v_; int v = v_ = s.getElementInt();`.
+
+Two builds of one class with only other slots differ in where locals are declared: slots follow the order of declaration, so a
+variable declared before the `try` or the loop instead of inside it moves every slot after it.
 
 ## Jumps out of try blocks
 

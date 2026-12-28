@@ -28,7 +28,9 @@ extern template class CGIrcLog<E08047ef4>;
 extern template class CGIrcLog<E08046e1c>;
 extern template class CGIrcLog<E080483d4>;
 extern template class CGIrcLog<E08046eb0>;
+#ifndef HNAV_US
 extern template class CGIrcLog<E08051cbc>;
+#endif
 extern template class CGIrcLog<E0804840c>;
 extern template class CGIrcLog<E080484a8>;
 extern template class CGIrcLog<E080484e0>;
@@ -98,8 +100,10 @@ CGIrcLogBase *ircCreateLog(const CHBString &type, const CHBString &name, int siz
         log = new CGIrcLog<E080483d4>(id, name, size, fileName, ircBackupCount);
     else if (stricmp(typeName, "Exception") == 0)
         log = new CGIrcLog<E08046eb0>(id, name, size, fileName, ircBackupCount);
+#ifndef HNAV_US
     else if (stricmp(typeName, "Exception_RU") == 0)
         log = new CGIrcLog<E08051cbc>(id, name, size, fileName, ircBackupCount);
+#endif
     else if (stricmp(typeName, "TELFIX") == 0)
         log = new CGIrcLog<E0804840c>(id, name, size, fileName, ircBackupCount);
     else if (stricmp(typeName, "TEL") == 0)

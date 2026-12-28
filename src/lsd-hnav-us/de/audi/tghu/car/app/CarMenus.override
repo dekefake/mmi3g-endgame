@@ -1,0 +1,21 @@
+drop CarMenus/carViewOptionMKE =84055fc3
+edit CarMenus/readCarViewOptions()
+-        byte[] byArray2 = new byte[]{23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23};
++        byte[] byArray2 = new byte[]{23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23};
+@@
+-        byte[] byArray3 = byArray = new byte[]{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
++        byte[] byArray3 = byArray = new byte[]{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+@@
+-            this.carViewOptionMKE = byArray4[26];
+@@
+-            this.logChannel.log(1000000, "CarMenus.readCarViewOptions(): carViewOptionMKE               = %1", (Object)Integer.toBinaryString(this.carViewOptionMKE & 0x1F));
+edit CarMenus/enableCarViewOptions()
+-        this.carViewOptionMKE = 31;
+edit CarMenus/evaluateCarViewOptions()
+-        this.modelBank.carSystemMainEntryAvailableAudiActiveLaneAssistChoice.setStatus(0);
+@@
+-        this.modelBank.carSystemMainEntryAvailablePauseChoice.setStatus(0);
+@@
+-        this.modelBank.carSystemMainEntryAvailableAudiActiveLaneAssistChoice.setValue((this.carViewOptionLaneDeparture & 1) == 0 ? 0 : 1);
+@@
+-        this.modelBank.carSystemMainEntryAvailablePauseChoice.setValue((this.carViewOptionMKE & 1) == 0 ? 0 : 1);

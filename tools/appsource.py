@@ -69,7 +69,7 @@ class Flags:
 def compile(args, flags, output, *extra):
     home = os.environ[flags.gcc] + "/gcc"
     subprocess.run([home + "/xgcc", "-B%s/" % home, "-m4", "-ml", "-fno-leading-underscore",
-                    "-I" + os.path.dirname(args.source), *flags.cflags, *extra, "-Wp,-MD," + args.depfile, "-S",
+                    "-I" + os.path.dirname(args.source), *args.define, *flags.cflags, *extra, "-Wp,-MD," + args.depfile, "-S",
                     "-o", output, args.source], check=True)
 
 
@@ -165,6 +165,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--address", default="split", help="split, or the .text address of the whole source")
     ap.add_argument("--section", action="append", default=[], help=".section=address of a source with an address")
+    ap.add_argument("--define", action="append", default=[], help="-D<name>=<value> in front of the source's own flags")
     ap.add_argument("--data", type=lambda v: int(v, 16), required=True, help="where data starts: names below are FUN_")
     ap.add_argument("--names", required=True, help="the import and export lines of the link description")
     ap.add_argument("--exports", required=True)

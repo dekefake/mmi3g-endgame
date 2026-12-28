@@ -1,8 +1,8 @@
 # Emulator
 
 `emu/` is a QEMU machine for the 3G High (`-M mmi3g`) and the 3G Basic (`-M mmi3g-basic`, below): the SH7785 with its on-chip devices, and in time the board's
-chips as models of their registers and wire protocols, so the firmware runs unchanged. `emu/run.sh hnav|bnav [ifs]`
-boots the High or the BNav; without a name it asks in a terminal and fails in a script. It takes the built card
+chips as models of their registers and wire protocols, so the firmware runs unchanged. `emu/run.sh hnav|hnav-us|bnav [ifs]`
+boots the EU High, the US High or the BNav; without a name it asks in a terminal and fails in a script. It takes the built card
 (`out/build-hnav/fw/card`, `FW=` another firmware directory; the stock `fw/` or `fw-bnav/` when no card is built) with the
 console on SCIF1 at stdio; Ctrl-A x quits. Without an `ifs` argument (or with `''`) the board boots what the flash
 holds, as the IPL does: each reset loads ifs-root from 0x780000, or ifs-emg from 0x1c0000 when ifs-root has no
@@ -813,6 +813,12 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
     `-global mmi3g-fpga.car=b8|q5|d3|d4|c6|c7|q7|ab2|au250|tt` picks another, and
     `-global mmi3g-fpga.rhd=on` answers 0x15 with 1 (right-hand drive, SysConst 54). Nothing is persisted on the SH4
     side to set: SysConstManager reads the coding from the IOC at every start.
+  - Region: RpC id 0x39 is persistence key 0x11000f HB_REGIONCODE, 0 Europe, 2 North America, 3 and 5 Asia, 4 Japan.
+    `-global mmi3g-fpga.region=N` sets it, and `FW_REGION` in `layout/<fw>.fw` sets it for `emu/run.sh` (`hnav-us` 2).
+    `CPersistencePresCtrl` picks the visible languages by it when persistence has none yet: 2 gives en_US, fr_CA and
+    es_US, anything unknown the eight European ones. The US firmware has texts for the first three only, so with another
+    region its menus are empty. The list and the language are then stored on the disk: after a change of region
+    delete `flash.bin` in `out/emu-<fw>/`, which also makes a new `hdd.img`.
   - Gateway car functions (`mmi3g_car.c`, nodes 0xD8, 0xD9, 0xDA on `gateway`): the SPHCar* DSI services start at
     about 46 s (the car: 18 s) and then Get and subscribe the functions their CDEF handlers parse. Kombi 0xD9:
     0x450-0x454 RDK (0x452/0x453 pressures, 0x454 temperatures per wheel), 0x491 wipers, 0x500-0x502 central
@@ -939,7 +945,9 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
     - ATRegionCodeInfo 0xC06 is `[region]` and 12 u32 kHz (the devctrl divides by devctrl+0x110, 1): max, min,
       step for MW, LW, SW and FM, stored as the devctrl's band table indexed by DSI waveband - 1 (FM, SW, MW,
       LW); region 1 gets special MW handling. The model sends Europe (region 0, MW 531-1602/9, LW 153-279/3, SW
-      5900-6200/5, FM 87500-108000/100).
+      5900-6200/5, FM 87500-108000/100). The tuner numbers its regions 0 undefined, 1 Europe, 2 North America, 3 Japan
+      and so on to 11 (names at 0x9073fdc). With car region 2 the model sends 2 and the US bands (MW 530-1710/10, FM
+      87700-107900/200) and moves its FM stations onto that raster; LW and SW keep the European values.
     - CGAMFMTunerDevCtrl (0x8349e64 dispatches statuses by FktID) reports ready when 25 flags at devctrl+0x988
       are set (0x83472c8; config presets them in 0x83456fc); 8 is ATStationInfo, 0xc ATWaveband. It also needs
       six init steps at +0xa14 (0x8347910).

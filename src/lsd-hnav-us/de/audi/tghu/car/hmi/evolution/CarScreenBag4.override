@@ -1,0 +1,52 @@
+edit CarScreenBag4/carSystemPreview(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67021);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67209);
+edit CarScreenBag4/carSystemCharisma(CarScreenFactory)
+-        ComboBoxWidget comboBoxWidget7 = new ComboBoxWidget();
+-        comboBoxWidget7.setLabelId(67223);
+-        comboBoxWidget7.setContent(new int[]{67224, 67225, 67226});
+-        comboBoxWidget7.setBitmaps(new int[]{8135, 8136, 8137, 8138, -1});
+-        comboBoxWidget7.setFonts(FontFactory.getFonts(4));
+-        comboBoxWidget7.setModelID(60402);
+-        ComboBoxWidget comboBoxWidget8 = new ComboBoxWidget();
+-        comboBoxWidget8.setLabelId(67227);
+-        comboBoxWidget8.setContent(new int[]{67224, 67228, 67226});
+-        comboBoxWidget8.setBitmaps(new int[]{8135, 8136, 8137, 8138, -1});
+-        comboBoxWidget8.setFonts(FontFactory.getFonts(4));
+-        comboBoxWidget8.setModelID(60404);
+-        ComboBoxWidget comboBoxWidget9 = new ComboBoxWidget();
+-        comboBoxWidget9.setLabelId(67229);
+-        comboBoxWidget9.setContent(new int[]{67224, 67225, 67226});
+-        comboBoxWidget9.setBitmaps(new int[]{8135, 8136, 8137, 8138, -1});
+-        comboBoxWidget9.setFonts(FontFactory.getFonts(4));
+-        comboBoxWidget9.setModelID(60406);
+-        ComboBoxWidget comboBoxWidget10 = new ComboBoxWidget();
+-        comboBoxWidget10.setLabelId(67230);
+-        comboBoxWidget10.setContent(new int[]{67079, 67217, 67081});
+-        comboBoxWidget10.setBitmaps(new int[]{8135, 8136, 8137, 8138, -1});
+-        comboBoxWidget10.setFonts(FontFactory.getFonts(4));
+-        comboBoxWidget10.setModelID(60391);
+-        ComboBoxWidget comboBoxWidget11 = new ComboBoxWidget();
+-        comboBoxWidget11.setLabelId(67231);
+-        comboBoxWidget11.setContent(new int[]{67224, 67225, 67226});
+-        comboBoxWidget11.setBitmaps(new int[]{8135, 8136, 8137, 8138, -1});
+-        comboBoxWidget11.setFonts(FontFactory.getFonts(4));
+-        comboBoxWidget11.setModelID(60409);
+-        ComboBoxWidget comboBoxWidget12 = new ComboBoxWidget();
+-        comboBoxWidget12.setLabelId(67232);
+-        comboBoxWidget12.setContent(new int[]{67079, 67217, 67081});
+-        comboBoxWidget12.setBitmaps(new int[]{8135, 8136, 8137, 8138, -1});
+-        comboBoxWidget12.setFonts(FontFactory.getFonts(4));
+-        comboBoxWidget12.setModelID(60389);
+@@
+-        menuWidget.add(comboBoxWidget7);
+-        menuWidget.add(comboBoxWidget8);
+-        menuWidget.add(comboBoxWidget9);
+-        menuWidget.add(comboBoxWidget10);
+-        menuWidget.add(comboBoxWidget11);
+-        menuWidget.add(comboBoxWidget12);
+@@
+-        screenWidget.setViews(new HMIView[]{comboBoxWidget, comboBoxWidget2, comboBoxWidget3, comboBoxWidget4, comboBoxWidget5, comboBoxWidget6, comboBoxWidget7, comboBoxWidget8, comboBoxWidget9, comboBoxWidget10, comboBoxWidget11, comboBoxWidget12, CarScreenFactory.refWidgets[1], CarScreenFactory.refWidgets[2], CarScreenFactory.refWidgets[3], CarScreenFactory.refWidgets[4], CarScreenFactory.refWidgets[5], CarScreenFactory.refWidgets[6], CarScreenFactory.refWidgets[7], CarScreenFactory.refWidgets[8], CarScreenFactory.refWidgets[9], CarScreenFactory.refWidgets[10], CarScreenFactory.refWidgets[11], CarScreenFactory.refWidgets[12], CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[14]});
+-        screenWidget.setConditionWidgets(new int[]{-1, 65, 86, 60074, 60187, 60190, 60192, 60194, 60197, 60199, 60345, 60351, 60388, 60390, 60403, 60405, 60408, 60410}, new AbstractWidget[][]{{CarScreenFactory.refWidgets[21], CarScreenFactory.refWidgets[20]}, {CarScreenFactory.refWidgets[13]}, {CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[13]}, {CarScreenFactory.refWidgets[17], CarScreenFactory.refWidgets[16]}, {comboBoxWidget4, comboBoxWidget4}, {comboBoxWidget5, comboBoxWidget5}, {comboBoxWidget2, comboBoxWidget2}, {comboBoxWidget, comboBoxWidget}, {comboBoxWidget6, comboBoxWidget6}, {comboBoxWidget3, comboBoxWidget3}, {CarScreenFactory.refWidgets[19], CarScreenFactory.refWidgets[18]}, {CarScreenFactory.refWidgets[21], CarScreenFactory.refWidgets[20]}, {comboBoxWidget12, comboBoxWidget12}, {comboBoxWidget10, comboBoxWidget10}, {comboBoxWidget7, comboBoxWidget7}, {comboBoxWidget8, comboBoxWidget8}, {comboBoxWidget9, comboBoxWidget9}, {comboBoxWidget11, comboBoxWidget11}});
++        screenWidget.setViews(new HMIView[]{comboBoxWidget, comboBoxWidget2, comboBoxWidget3, comboBoxWidget4, comboBoxWidget5, comboBoxWidget6, CarScreenFactory.refWidgets[1], CarScreenFactory.refWidgets[2], CarScreenFactory.refWidgets[3], CarScreenFactory.refWidgets[4], CarScreenFactory.refWidgets[5], CarScreenFactory.refWidgets[6], CarScreenFactory.refWidgets[7], CarScreenFactory.refWidgets[8], CarScreenFactory.refWidgets[9], CarScreenFactory.refWidgets[10], CarScreenFactory.refWidgets[11], CarScreenFactory.refWidgets[12], CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[14]});
++        screenWidget.setConditionWidgets(new int[]{-1, 65, 86, 60074, 60187, 60190, 60192, 60194, 60197, 60199, 60345, 60351}, new AbstractWidget[][]{{CarScreenFactory.refWidgets[21], CarScreenFactory.refWidgets[20]}, {CarScreenFactory.refWidgets[13]}, {CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[13]}, {CarScreenFactory.refWidgets[17], CarScreenFactory.refWidgets[16]}, {comboBoxWidget4, comboBoxWidget4}, {comboBoxWidget5, comboBoxWidget5}, {comboBoxWidget2, comboBoxWidget2}, {comboBoxWidget, comboBoxWidget}, {comboBoxWidget6, comboBoxWidget6}, {comboBoxWidget3, comboBoxWidget3}, {CarScreenFactory.refWidgets[19], CarScreenFactory.refWidgets[18]}, {CarScreenFactory.refWidgets[21], CarScreenFactory.refWidgets[20]}});

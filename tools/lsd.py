@@ -14,10 +14,13 @@ import tempfile
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import java_override
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FW = os.environ.get("LSD_FW", "hnav")
 TREE = re.search(r"^FW_TREE=(\S+)$", open(os.path.join(ROOT, "layout", FW + ".fw")).read(), re.M).group(1)
-OTHER_SCREENS = "basic" if FW == "hnav" else "evolution"
+OTHER_SCREENS = "evolution" if FW == "bnav" else "basic"
 JXE = os.path.join(ROOT, "firmware/%sifs-root_41/mnt/ifs-root/lsd/lsd.jxe" % TREE)
 JXE2JAR_REPO = "https://github.com/luka-dev/jxe2jar.git"
 JXE2JAR_REV = "367e99bee3c90e72de0de1edc1be0529258fd7f2"
@@ -30,6 +33,8 @@ PROCYON = os.path.join(OUT, "procyon")
 SRC = os.path.join(ROOT, "src/lsd")
 HARMAN = os.path.join(ROOT, "src/lsd-harman")
 STUBS = os.path.join(ROOT, "src/lsd-stubs")
+OWN = os.path.join(ROOT, "src/lsd-" + FW)
+EXPANDED = os.path.join(OUT, "expanded")
 LSDSH = os.path.join(ROOT, "firmware/%sefs-system_41/lsd/lsd.sh" % TREE)
 CLASSLIB = os.path.join(OUT, "lib.jar")
 BLOBS = os.path.join(OUT, "ref/blobs")
@@ -41,7 +46,7 @@ STUB = re.compile(r"Decompilation failed|An error occurred while decompiling|Thi
 SUN_JDK_1_4_2 = os.environ.get("SUN_JDK_1_4_2", "")
 SUN_JDK_1_5_0 = os.environ.get("SUN_JDK_1_5_0", "")
 JAVAC = ["java", "-cp", os.path.join(SUN_JDK_1_4_2, "lib/tools.jar"), "com.sun.tools.javac.Main", "-nowarn", "-g", "-source", "1.2", "-target", "1.1", "-encoding", "UTF-8", "-Xmaxerrs", "100000", "-sourcepath", os.path.join(OUT, "nosrc")]
-TARGETS = {"com/harmanbecker/dsi/base/DSILog.java": "1.4", "de/audi/tghu/fwhmi/IRootWindowImplWin.java": "1.2"}
+TARGETS = {"de/audi/tghu/sim/tcpkeypanel/util/AbstractDSIServiceHelper.java": "1.2", "com/harmanbecker/dsi/base/DSILog.java": "1.4", "de/audi/tghu/fwhmi/IRootWindowImplWin.java": "1.2"}
 JAVAC_1_5 = ("de/audi/tghu/navi/app/map/CtxCrosshairMap.java", "de/audi/tghu/navi/app/map/CtxScrollOnRoute.java")
 UNWRITTEN_ABSTRACT = {
     "de/audi/atip/hmi/model/AbstractModel": {b"getModelType", b"isEmpty"},
@@ -51,16 +56,48 @@ UNWRITTEN_ABSTRACT = {
     "de/audi/tghu/sdsmanager/app/SDSAdapter": {b"isSDSInactive", b"removeVideoContext", b"sendSDSEvent"},
 }
 def src(f):
+    for top in (OWN, EXPANDED):
+        if os.path.exists(os.path.join(top, f)):
+            return os.path.join(top, f)
     return os.path.join(HARMAN if os.path.exists(os.path.join(HARMAN, f)) else SRC, f)
 
 
 def rel(path):
     path = os.path.abspath(path)
-    return os.path.relpath(path, HARMAN if path.startswith(HARMAN + "/") else SRC)
+    return os.path.relpath(path, next((d for d in (HARMAN, OWN, EXPANDED) if path.startswith(d + "/")), SRC))
 
 
 def harman(f):
     return os.path.exists(os.path.join(HARMAN, f))
+
+
+def expand():
+    """The shared classes this firmware changes, with its .override files and shifted ids (ids.txt) applied."""
+    shutil.rmtree(EXPANDED, ignore_errors=True)
+    ids = os.path.join(OWN, "ids.txt")
+    if not os.path.exists(ids):
+        return
+    overrides = {os.path.relpath(os.path.join(d, f), OWN)[:-9] + ".java" for d, _, fs in os.walk(OWN) for f in fs if f.endswith(".override")}
+    shared = set(java_files(SRC)) | set(java_files(HARMAN))
+    if overrides - shared:
+        sys.exit("overrides without a shared class: %s" % " ".join(sorted(overrides - shared)))
+    for f in sorted(shared):
+        shift = java_override.read_ids(ids, f)
+        if f not in overrides and not shift:
+            continue
+        with open(src(f), encoding="utf-8") as s:
+            text = s.read()
+        if f in overrides:
+            path = os.path.join(OWN, f[:-5] + ".override")
+            with open(path, encoding="utf-8") as o:
+                new = java_override.apply(text, o.read(), shift, os.path.relpath(path, ROOT))
+        else:
+            new = java_override.shift_ids(text, shift)
+        if new != text:
+            path = os.path.join(EXPANDED, f)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as o:
+                o.write(new)
 
 
 def javac_late(files, cp, out):
@@ -360,12 +397,19 @@ def ref(args):
 
 
 def build(args):
+    expand()
     lib = classlib()
     stubs = compile_stubs()
     if FW != "hnav":
         stubs += ":" + ORIG
     classes = os.path.join(OUT, "classes")
-    sources = sorted(set(java_files(SRC)) | set(java_files(HARMAN)))
+    sources = sorted(set(java_files(SRC)) | set(java_files(HARMAN)) | set(java_files(OWN)))
+    dropped = os.path.join(OWN, "dropped.txt")
+    if os.path.exists(dropped):
+        without = set(open(dropped).read().split())
+        if without - set(sources):
+            sys.exit("%s: no such class: %s" % (os.path.relpath(dropped, ROOT), " ".join(sorted(without - set(sources)))))
+        sources = [f for f in sources if f not in without]
     sources = [f for f in sources if "/%s/" % OTHER_SCREENS not in f]
     stubbed = [f for f in sources if STUB.search(open(src(f), encoding="utf-8", errors="replace").read())]
     sources = [f for f in sources if f not in stubbed]
@@ -441,8 +485,8 @@ def launcher():
         print("launcher: skipped, %s not present" % os.path.relpath(LSDSH, ROOT))
         return
     sh = open(LSDSH).read()
-    line = "j9 $VMOPTIONS -jxe:/lsd/lsd.jxe"
-    if line not in sh:
+    line = next((l for l in ("j9 $VMOPTIONS -jxe:/lsd/lsd.jxe", "j9 $VMOPTIONS -jxe:$JXE") if l in sh), None)
+    if not line:
         sys.exit("lsd.sh: launch line not found")
     sh = sh.replace(line, "j9 %s -Xbootclasspath:/lsd/lsd.jar $VMOPTIONS %s" % (opts, main))
     out = os.path.join(OUT, "lsd-jar.sh")
@@ -495,7 +539,8 @@ def remember_streams(digests, want, streams):
 def step_key():
     files = [f for top in (SRC, HARMAN, STUBS) for d, _, fs in os.walk(top) for f in (os.path.join(d, n) for n in fs)
              if f.endswith(".java")]
-    files += [os.path.join(ROOT, "tools", n) for n in ("lsd.py", "unlink.py", "jar2jxe.py", "JxeCompact.java")]
+    files += [os.path.join(d, f) for d, _, fs in os.walk(OWN) for f in fs]
+    files += [os.path.join(ROOT, "tools", n) for n in ("lsd.py", "unlink.py", "jar2jxe.py", "java_override.py", "JxeCompact.java")]
     files += glob.glob(os.path.join(ROOT, "tools/jxe_*.py")) + [os.path.join(ROOT, "layout", FW + ".fw"), JXE, LSDSH]
     h = hashlib.sha256()
     for word in (FW, JXE2JAR_REV, SUN_JDK_1_4_2, SUN_JDK_1_5_0, sys.executable, shutil.which("java"), shutil.which("javac")):

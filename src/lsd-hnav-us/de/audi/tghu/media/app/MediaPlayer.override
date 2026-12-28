@@ -1,0 +1,7 @@
+edit MediaPlayer/MediaPlayer(DSIServiceManager)
+-        this.sourceCtrl.init();
+edit MediaPlayer/MediaPlayer(DSIServiceManager, SourceController)
+-        this.sourceCtrl.init();
+edit MediaPlayer/fullInit()
+-        this.sourceCtrl.fullStartupDSI();
++        this.sourceCtrl.initSources();

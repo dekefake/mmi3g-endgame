@@ -1,0 +1,9 @@
+edit JDSIComponentList/showServiceInfo()
+-        stringWriter.write("DSICarSuspensionControl (0) - v2.0G1.138.3\n");
++        stringWriter.write("DSICarSuspensionControl (0) - v1.0G1.138.3\n");
+@@
+-        stringWriter.write("DSICarDriverAssistance (0) - v3.0G1.138.3\n");
++        stringWriter.write("DSICarDriverAssistance (0) - v2.0G1.138.3\n");
+@@
+-        stringWriter.write("DSIKeyPanel (0) - v2.4G1.138.3\n");
++        stringWriter.write("DSIKeyPanel (0) - v2.3G1.138.3\n");

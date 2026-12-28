@@ -1,0 +1,3 @@
+edit Navigation/getVirtualButton(int)
+-        if (n == 6) {
++        if (n == 4) {

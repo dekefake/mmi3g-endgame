@@ -1,0 +1,14 @@
+edit SMSHMIListener/keyTyped(int)
+-                this.sms.log(10000000, 198256, (Object)ModelAccess.getModels().selectedNumberLabel.getText());
+-                ModelAccess.setNumberOrDTMFSpeller(ModelAccess.getModels().selectedNumberLabel.getText());
+-                PhoneUtils.sendDTMFIfActiveCall(ModelAccess.getModels().selectedNumberLabel.getText());
++                String number = SMSUtils.getNumber(this.smsListModel, this.indexOfSelectedSMS);
++                this.sms.log(10000000, 198256, (Object)number);
++                ModelAccess.setNumberOrDTMFSpeller(number);
++                PhoneUtils.sendDTMFIfActiveCall(number);
+@@
+-                String string = ModelAccess.getModels().smsServiceCenterTextfield.getText1();
+-                ModelAccess.setSMSServiceCenterSpellerModel(string);
++                String string;
++                String serviceCenter = ModelAccess.getModels().smsServiceCenterTextfield.getText1();
++                ModelAccess.setSMSServiceCenterSpellerModel(serviceCenter);

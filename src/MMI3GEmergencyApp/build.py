@@ -1,7 +1,7 @@
 out = "MMI3GEmergencyApp"
 orig = "ifs-emg_41/usr/apps/MMI3GEmergencyApp"
 
-PADDR = {"hnav": "0x08724000", "bnav": "0x084f6000"}
+PADDR = {"hnav": "0x08724000", "hnav-us": "0x08724000", "bnav": "0x084f6000"}
 SHARED = "layout/MMI3GEmergencyApp.shared"
 ZLIB_FOLDER = ".cache/zlib-1.2.3"
 ZLIB = ("zlib-1.2.3.tar.gz", "1795c7d067a43174113fdf03447532f373e1c6c57c08d61d9e4e9be5e244b05e",

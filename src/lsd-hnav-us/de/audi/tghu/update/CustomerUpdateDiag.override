@@ -1,0 +1,15 @@
+add after CustomerUpdateDiag/LANGUAGE_MANAGER_DIAG_NAME
++    private static final String GET_SWDL_AVAILABLE = "SwdlAvailable";
++    private static final String GET_ERROR_CODE = "ErrorCode";
+replace CustomerUpdateDiag/KEYS =18ca50d1
++    private static final String[] KEYS = new String[]{"SwdlAvailable", "ErrorCode", "SwdlActive", "CUSourceList", "CUDestinationList", "CUPreselectedSource", "CUPreselectedDestination", "CUSourceMedium"};
+edit CustomerUpdateDiag/getValue(String)
+     public Object getValue(final String s) {
++        if ("SwdlAvailable".equals(s)) {
++            return "" + CustomerUpdateManager.getInstance().isSwdlAvailable();
++        }
+@@
+             return "" + CustomerUpdateManager.getInstance().isSwdlActive();
++        }
++        if ("ErrorCode".equals(s)) {
++            return "" + CustomerUpdateManager.getInstance().getErrorCode();

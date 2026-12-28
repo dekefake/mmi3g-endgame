@@ -759,6 +759,7 @@ d_0839ee78
 FUN_08061a5c
 FUN_08061e24
 FUN_0806253c
+object DataAccess_enumToStr
 FUN_080625a8
 FUN_080625e4
 FUN_08062600
@@ -791,12 +792,12 @@ FUN_0806291c
 FUN_08062938
 FUN_08062954
 FUN_08062a18
+object
 msg_INIT
 msg_EXECUTE
 msg_DEINIT
 msg_SYNCHRONIZE
 msg_ABORT
-object
 early d_08265300 40
 early d_08265098 0 1 2
 early d_082650b8 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61
@@ -914,7 +915,7 @@ FUN_08067ad8
 FUN_08067c50
 d_0826cbf8
 d_0826cd4c
-object
+object DA_Append_VCProperty_ParamList
 FUN_08067eb8
 FUN_08068744
 FUN_08068cf4
@@ -926,10 +927,12 @@ FUN_08069c78
 FUN_08069e48
 FUN_08069fd4
 FUN_0806a090
+object ObjectAccess_DeInit
 FUN_0806a7d0
-object
+object ObjectAccess_Init
 FUN_0806a948
 FUN_0806ae70
+object DataAccess_AllocBuf
 d_0839ee9c
 FUN_0806aeac
 FUN_0806aef8
@@ -1109,7 +1112,7 @@ msg_delete_from_DEVGROUP_where_DEVGROUP_PID
 msg_update_DEVGROUP_set_DEVGROUP_s_where
 FUN_080742b0
 FUN_080743f8
-object
+object ObjectAccessCore_DevGroup_GetDeviceCount
 d_0828195c shared
 FUN_08074548
 FUN_08074674
@@ -1122,7 +1125,7 @@ FUN_08074aa0
 msg_update_DEVICE_set_DEVICE_s_TIMESTAMP
 msg_update_DEVICE_set_DEVICE_s_TIMESTAMP_2
 FUN_08074b0c
-object
+object ObjectAccessCore_DevProp_GetCount
 FUN_08074bd0
 early FUN_0807514c 1 2 3
 FUN_08074d08
@@ -1136,7 +1139,7 @@ FUN_08074f14
 FUN_0807514c
 FUN_08075420
 FUN_08075688
-object
+object ObjectAccessCore_Object_GetCount
 d_08282590 shared s_08282590=0
 FUN_080757e4
 early FUN_08075924 0 1
@@ -1158,7 +1161,7 @@ FUN_0807628c
 FUN_08076308
 FUN_080769dc
 msg_select_count_from_OBJECT_TYPE
-object
+object ObjectAccessCore_ObjType_Add
 FUN_08076b08
 FUN_08076bf4
 msg_select_count_from_OBJECT_where_OBJECT
@@ -1170,7 +1173,7 @@ FUN_08076cf8
 FUN_08076e44
 msg_select_OBJECT_TYPE_PID_OBJECT_TYPE
 FUN_08076f98
-object
+object ObjectAccessCore_CmplxType_GetName
 FUN_08077004
 FUN_08077100
 FUN_08077254
@@ -1196,7 +1199,7 @@ FUN_080791fc
 FUN_08079264
 FUN_08079334
 msg_select_CMPLX_TYPE_PID_NAME_from
-object
+object sPrvObjectAccessCore_CheckVersion
 early FUN_080797fc 2
 FUN_08079360
 FUN_08079480
@@ -1213,9 +1216,10 @@ FUN_08079b48
 FUN_08079be4
 FUN_08079c74
 FUN_08079c8c
+object ObjectAccessCore_Destroy
 FUN_08079d80
 FUN_08079e20
-object
+object ObjectAccessCore_Begin
 FUN_08079ec4
 FUN_08079f1c
 FUN_08079f9c
@@ -1226,11 +1230,13 @@ FUN_0807a330
 FUN_0807a354
 FUN_0807a40c
 FUN_0807a470
+object DeviceData_DeInit
 FUN_0807a48c
 FUN_0807a6b4
+object DD_GcfMsgMgr_Event_StartupCB
 FUN_0807b844
 FUN_0807b89c
-object
+object sDeviceData_ClearMsgQueue
 DeviceData_zeroAddress shared
 FUN_0807b8e4
 FUN_0807b964
@@ -1279,8 +1285,8 @@ FUN_080807f8
 FUN_08080e18
 FUN_08081380
 FUN_08082858
+object sDeviceData_CreateSysCallName
 FUN_08083cb0
-object
 d_08290d14 shared
 FUN_08083d70
 FUN_08083ef8
@@ -1416,6 +1422,7 @@ FUN_08089720
 FUN_080897f8
 FUN_08089910
 FUN_08089960
+object DeviceData_enumFromStr
 FUN_08089a68
 FUN_08089ac8
 FUN_08089b00
@@ -1534,7 +1541,7 @@ d_0829a36c
 d_0829a3ec
 d_0829a5d4
 d_0829a63c
-object
+object DeviceData_RegisterCallbacks
 early d_082a26f0 0 1 2 3
 early FUN_0808a1e8 1
 early d_082a26f0 5 6 7 8 9 10 11 12
@@ -1588,7 +1595,7 @@ FUN_0808dd58
 FUN_0808df48
 d_082a26f0
 d_082a281c
-object
+object sDeviceData_InsertBasicData
 FUN_0808dfb8
 FUN_0808e440
 FUN_0808e6d4
@@ -1598,6 +1605,7 @@ FUN_0808ee20
 FUN_0808f144
 FUN_0808f2f8
 FUN_0808fe34
+object dsdk_ListAdd
 FUN_08090180
 FUN_080901ec
 FUN_08090298
@@ -1605,9 +1613,9 @@ FUN_080902cc
 FUN_080903a4
 FUN_08090444
 FUN_080904a0
+object dsdk_Create
 d_082a5bbc
 dsdk_devInf
-object
 early d_082a5cc0 0
 early d_082a5ddc 0
 FUN_0809050c
@@ -1620,6 +1628,7 @@ FUN_080908ac
 d_082a5cc0
 d_082a5ddc
 d_082a5df0
+object SMS_DeInit
 FUN_080909e4
 FUN_08090b30
 FUN_08090f1c
@@ -2115,7 +2124,7 @@ d_082c7b30
 FUN_080ab84c
 FUN_080ab9f8
 FUN_080aba8c
-object
+object DataBase_StopPlugins
 FUN_080abc48
 d_0839f498
 FUN_080abd10
@@ -2128,6 +2137,7 @@ FUN_080ac68c
 FUN_080acafc
 FUN_080aceb0
 FUN_080ad28c
+object dconn_Open
 FUN_080ae478
 FUN_080ae4c0
 FUN_080ae4f8
@@ -2223,7 +2233,7 @@ FUN_080b3c84
 FUN_080b3cb8
 FUN_080b3ce8
 dsdk_fns
-object
+object smltObex_Create
 FUN_080b3d28
 FUN_080b3dd4
 FUN_080b3dec
@@ -2240,6 +2250,7 @@ FUN_080b4154
 FUN_080b43cc
 FUN_080b4404
 FUN_080b4488
+object Unidb_MapResult
 FUN_080b4498
 FUN_080b455c
 d_0839fc10
@@ -2297,7 +2308,7 @@ FUN_080b5b68
 FUN_080b5c70
 FUN_080b5c9c
 FUN_080b5d9c
-object
+object sDCtrl_SendData_respDataDecompFunc
 FUN_080b5dd0
 FUN_080b5e40
 FUN_080b5f8c
@@ -2328,7 +2339,7 @@ FUN_080b6f1c
 FUN_080b6f88
 FUN_080b6fdc
 FUN_080b70ec
-object
+object DataAccess_Call_CloseCB
 FUN_080b7140
 FUN_080b7680
 FUN_080b77f4
@@ -2420,7 +2431,7 @@ FUN_080bcdec
 FUN_080bd0e0
 FUN_080bd198
 FUN_080bd1a8
-object
+object DataAccess_GetPhonebookInfo
 d_0839fc18 d_083a0718=2816
 FUN_080bd3e8
 FUN_080bd518
@@ -2481,19 +2492,21 @@ early d_082e22e8 0 1
 early d_082e2300 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 d_082e22e8
 d_082e2300
+object ObjectAccessCore_Blob_Add
 FUN_080c0ddc
-FUN_080c1094
 msg_select_VALUE_from_BLOB_ITEM_where
-object
+object sDataBase_GetPlugin
+FUN_080c1094
 FUN_080c10cc
 FUN_080c1300
 FUN_080c1500
 FUN_080c16b8
+object DataBase_enumToStr
 FUN_080c1880
 FUN_080c18bc
-FUN_080c18d8
-object
 d_082e3938
+object fbusl2cTransport_InitOps
+FUN_080c18d8
 d_083a07c8
 FUN_080c191c
 FUN_080c19c4
@@ -2506,7 +2519,7 @@ FUN_080c24ec
 FUN_080c25cc
 FUN_080c2688
 FUN_080c26cc
-object
+object fbusTransport_Open
 d_083a0808
 FUN_080c2778
 FUN_080c2820
@@ -2651,7 +2664,7 @@ d_082e41c8
 d_082e4228
 d_082e44cc
 file sqlite1
-object
+object DataAccess_SmlCheckArgs
 FUN_080d7358
 FUN_080d7376
 FUN_080d7388
@@ -2688,7 +2701,7 @@ FUN_080d94b4
 FUN_080d9660
 FUN_080d9734
 FUN_080d979c
-object
+object smlc_SyncHdr
 FUN_080d9970
 FUN_080d9c1c
 FUN_080d9ce8
@@ -2727,6 +2740,7 @@ msg_application_vnd_omads_file_xml
 msg_application_vnd_omads_folder_xml
 msg_text_directory_profile_vCard
 file sqlite2
+file sqlite3
 object
 dynstring_grow
 dynstring_init

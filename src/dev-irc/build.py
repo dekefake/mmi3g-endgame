@@ -12,7 +12,8 @@ def build(b):
 
     tables = b.run("crcTables.txt", "$python -I $in > $out", BASE + "crcTables_gen.py")
     b.header("crc32Table.inc", "sed -n '2s/,$$//p' $in > $out", tables)
-    objects = b.harman_objects(b.source("objects.txt"), b.folder)
+    us = {"extra": "-DHNAV_US", "without": b.source("hnav-us/dropped.txt")} if b.fw == "hnav-us" else {}
+    objects = b.harman_objects(b.source("objects.txt"), b.folder, **us)
 
     program = b.link("dev-irc.elf", *start, *objects, libsocket, b.pure(), libecpp, libgcc, libc, slog, *end)
     b.qnx_info(program, "dev-irc", "--load-paddr", "--fill-bss", usage_raw="dev-irc.use")

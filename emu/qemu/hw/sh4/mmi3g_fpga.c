@@ -60,6 +60,7 @@ struct MMI3GFPGAState {
     MMI3GFpgaI2C *i2c[2];
     char *audio_dir, *audio_in, *ami, *ipod_audio, *aux_in, *car;
     bool rhd;
+    uint8_t region;
     uint16_t devid;
 };
 
@@ -264,6 +265,7 @@ static void fpga_realize(PCIDevice *d, Error **errp)
     if (!fpga_ami_init(s, errp)) {
         return;
     }
+    mmi3g_car_set_region(s->region);
     if (s->car && !mmi3g_car_set_model(s->car)) {
         error_setg(errp, "mmi3g-fpga: car=%s, want b8, q5, d3, d4, c6, c7, "
                    "q7, ab2, au250 or tt", s->car);
@@ -345,6 +347,7 @@ static const Property fpga_properties[] = {
     DEFINE_PROP_STRING("aux-in", MMI3GFPGAState, aux_in),
     DEFINE_PROP_STRING("car", MMI3GFPGAState, car),
     DEFINE_PROP_BOOL("rhd", MMI3GFPGAState, rhd, false),
+    DEFINE_PROP_UINT8("region", MMI3GFPGAState, region, 0),
     DEFINE_PROP_UINT16("devid", MMI3GFPGAState, devid, 0x9308),
 };
 

@@ -64,7 +64,9 @@ extern const char finalizeResetToFactorySettingsResultTraceName[] __asm__("s_096
 extern const char processLockTEFTraceName[] __asm__("s_09682a24");
 extern const char ctorTraceName[] __asm__("s_09682a70");
 extern const char processEventTraceName[] __asm__("s_09682ab0");
+#ifndef HNAV_US
 extern const char responseDeleteDatabaseResultTraceName[] __asm__("s_09682af8");
+#endif
 
 CHBString icudt35l_datPath(icudt35l_datText);
 CHBTraceInfo requestInsertEntryTrace(requestInsertEntryTraceName);
@@ -127,4 +129,6 @@ CHBTraceInfo finalizeResetToFactorySettingsResultTrace(finalizeResetToFactorySet
 CHBTraceInfo processLockTEFTrace(processLockTEFTraceName);
 CHBTraceInfo ctorTrace(ctorTraceName);
 CHBTraceInfo processEventTrace(processEventTraceName);
+#ifndef HNAV_US
 CHBTraceInfo responseDeleteDatabaseResultTrace(responseDeleteDatabaseResultTraceName);
+#endif

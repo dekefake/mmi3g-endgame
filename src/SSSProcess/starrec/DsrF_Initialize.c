@@ -134,7 +134,7 @@ int DsrF_Initialize(void)
                 if (error != 0)
                     break;
                 error = RPS_declareParameter(*param, "DsrI_Info", 1, 0x20000001,
-                    "StarRec(TM) DSR 4.1.16.0 2222222221222222211 (Date: Aug 11 2011 ; Time: 13:39:01)");
+                    "StarRec(TM) DSR 4.1.16.0 2222222221222222211 (Date: " DSR_DATE " ; Time: " DSR_TIME ")");
                 if (error != 0)
                     break;
                 error = RPS_declareParameter(*param, "DsrH_Dslk", 2, 0x50000001, DSR_dslk);

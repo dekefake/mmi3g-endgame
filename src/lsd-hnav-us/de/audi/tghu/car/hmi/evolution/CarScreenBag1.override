@@ -1,0 +1,97 @@
+edit CarScreenBag1/carSystemMain(CarScreenFactory)
+-        submenuWidget6.setEvent(60088);
+-        submenuWidget6.setEnabled(false);
+-        submenuWidget6.setVisible(false);
++        submenuWidget6.setEvent(60054);
+@@
+-        submenuWidget7.setLabelId(67024);
++        submenuWidget7.setLabelId(67024);
+@@
+-        submenuWidget7.setEvent(60054);
++        submenuWidget7.setEvent(60056);
+@@
+-        submenuWidget8.setLabelId(67025);
++        submenuWidget8.setLabelId(67025);
+@@
+-        submenuWidget8.setEvent(60056);
++        submenuWidget8.setEvent(60011);
+@@
+-        submenuWidget9.setLabelId(67026);
++        submenuWidget9.setLabelId(67026);
+@@
+-        submenuWidget9.setEvent(60011);
++        submenuWidget9.setEvent(60012);
+@@
+-        submenuWidget10.setLabelId(67027);
++        submenuWidget10.setLabelId(67027);
+@@
+-        submenuWidget10.setEvent(60012);
++        submenuWidget10.setEvent(60003);
+@@
+-        submenuWidget11.setLabelId(67028);
++        submenuWidget11.setLabelId(67028);
+@@
+-        submenuWidget11.setEvent(60003);
++        submenuWidget11.setEvent(60010);
+@@
+-        submenuWidget12.setLabelId(67029);
++        submenuWidget12.setLabelId(67029);
+@@
+-        submenuWidget12.setEvent(60010);
++        submenuWidget12.setEvent(60007);
+@@
+-        submenuWidget13.setLabelId(67030);
++        submenuWidget13.setLabelId(67030);
+@@
+-        submenuWidget13.setEvent(60007);
++        submenuWidget13.setModelID(60258);
+@@
+-        submenuWidget14.setLabelId(67031);
++        submenuWidget14.setLabelId(67031);
+@@
+-        submenuWidget14.setModelID(60258);
++        submenuWidget14.setEvent(60013);
+@@
+-        submenuWidget15.setLabelId(67032);
++        submenuWidget15.setLabelId(67032);
+@@
+-        submenuWidget15.setEvent(60013);
++        submenuWidget15.setEvent(60008);
+@@
+-        submenuWidget16.setLabelId(67033);
++        submenuWidget16.setLabelId(67033);
+@@
+-        submenuWidget16.setEvent(60008);
++        submenuWidget16.setEvent(60001);
+@@
+-        submenuWidget17.setLabelId(67034);
++        submenuWidget17.setLabelId(67034);
+@@
+-        submenuWidget17.setEvent(60001);
++        submenuWidget17.setEvent(60002);
+@@
+-        submenuWidget18.setLabelId(67035);
++        submenuWidget18.setLabelId(67035);
+@@
+-        submenuWidget18.setEvent(60002);
+-        SubmenuWidget submenuWidget19 = new SubmenuWidget();
+-        submenuWidget19.setLabelId(67036);
+-        submenuWidget19.setBitmaps(new int[]{-1, 8140, 8103, 8104});
+-        submenuWidget19.setEvent(60004);
+-        ComboBoxWidget comboBoxWidget = new ComboBoxWidget();
+-        comboBoxWidget.setLabelId(67037);
+-        comboBoxWidget.setContent(new int[]{67038, 67039});
+-        comboBoxWidget.setBitmaps(new int[]{8135, 8136, 8137, 8138, -1});
+-        comboBoxWidget.setFonts(FontFactory.getFonts(4));
+-        comboBoxWidget.setModelID(60396);
+-        comboBoxWidget.setEnabled(false);
+-        comboBoxWidget.setVisible(false);
++        submenuWidget18.setEvent(60004);
+@@
+-        menuWidget.add(submenuWidget19);
+-        menuWidget.add(comboBoxWidget);
+@@
+-        screenWidget.setViews(new HMIView[]{submenuWidget14, comboBoxWidget, CarScreenFactory.refWidgets[1], CarScreenFactory.refWidgets[2], CarScreenFactory.refWidgets[3], CarScreenFactory.refWidgets[4], CarScreenFactory.refWidgets[5], CarScreenFactory.refWidgets[6], CarScreenFactory.refWidgets[7], CarScreenFactory.refWidgets[8], CarScreenFactory.refWidgets[9], CarScreenFactory.refWidgets[10], CarScreenFactory.refWidgets[11], CarScreenFactory.refWidgets[12], CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[14]});
+-        screenWidget.setConditionWidgets(new int[]{-1, 65, 86, 60074, 60259, 60260, 60261, 60262, 60263, 60264, 60265, 60266, 60267, 60268, 60269, 60270, 60271, 60272, 60273, 60274, 60275, 60276, 60345, 60351, 60395, 60397}, new AbstractWidget[][]{{CarScreenFactory.refWidgets[21], CarScreenFactory.refWidgets[20]}, {CarScreenFactory.refWidgets[13]}, {CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[13]}, {CarScreenFactory.refWidgets[17], CarScreenFactory.refWidgets[16]}, {submenuWidget2, submenuWidget2}, {submenuWidget14, submenuWidget14}, {submenuWidget3, submenuWidget3}, {submenuWidget, submenuWidget}, {submenuWidget5, submenuWidget5}, {submenuWidget4, submenuWidget4}, {submenuWidget7, submenuWidget7}, {submenuWidget18, submenuWidget18}, {submenuWidget12, submenuWidget12}, {submenuWidget13, submenuWidget13}, {submenuWidget17, submenuWidget17}, {submenuWidget8, submenuWidget8}, {submenuWidget19, submenuWidget19}, {submenuWidget9, submenuWidget9}, {submenuWidget15, submenuWidget15}, {submenuWidget10, submenuWidget10}, {submenuWidget16, submenuWidget16}, {submenuWidget11, submenuWidget11}, {CarScreenFactory.refWidgets[19], CarScreenFactory.refWidgets[18]}, {CarScreenFactory.refWidgets[21], CarScreenFactory.refWidgets[20]}, {comboBoxWidget, comboBoxWidget}, {submenuWidget6, submenuWidget6}});
++        screenWidget.setViews(new HMIView[]{submenuWidget13, CarScreenFactory.refWidgets[1], CarScreenFactory.refWidgets[2], CarScreenFactory.refWidgets[3], CarScreenFactory.refWidgets[4], CarScreenFactory.refWidgets[5], CarScreenFactory.refWidgets[6], CarScreenFactory.refWidgets[7], CarScreenFactory.refWidgets[8], CarScreenFactory.refWidgets[9], CarScreenFactory.refWidgets[10], CarScreenFactory.refWidgets[11], CarScreenFactory.refWidgets[12], CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[14]});
++        screenWidget.setConditionWidgets(new int[]{-1, 65, 86, 60074, 60259, 60260, 60261, 60262, 60263, 60264, 60265, 60266, 60267, 60268, 60269, 60270, 60271, 60272, 60273, 60274, 60275, 60276, 60345, 60351}, new AbstractWidget[][]{{CarScreenFactory.refWidgets[21], CarScreenFactory.refWidgets[20]}, {CarScreenFactory.refWidgets[13]}, {CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[13]}, {CarScreenFactory.refWidgets[17], CarScreenFactory.refWidgets[16]}, {submenuWidget2, submenuWidget2}, {submenuWidget13, submenuWidget13}, {submenuWidget3, submenuWidget3}, {submenuWidget, submenuWidget}, {submenuWidget5, submenuWidget5}, {submenuWidget4, submenuWidget4}, {submenuWidget6, submenuWidget6}, {submenuWidget17, submenuWidget17}, {submenuWidget11, submenuWidget11}, {submenuWidget12, submenuWidget12}, {submenuWidget16, submenuWidget16}, {submenuWidget7, submenuWidget7}, {submenuWidget18, submenuWidget18}, {submenuWidget8, submenuWidget8}, {submenuWidget14, submenuWidget14}, {submenuWidget9, submenuWidget9}, {submenuWidget15, submenuWidget15}, {submenuWidget10, submenuWidget10}, {CarScreenFactory.refWidgets[19], CarScreenFactory.refWidgets[18]}, {CarScreenFactory.refWidgets[21], CarScreenFactory.refWidgets[20]}});

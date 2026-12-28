@@ -40,7 +40,12 @@ void DataAccess_SCResponse_BssPBAPAbortCB(void *arg, int status)
             have = 1;
         }
         if (status == 1) {
+#ifdef HNAV_US
+            if (ctx->m->pbap != 0)
+                ctx->m->pbap->busy = 0;
+#else
             ctx->m->pbap->busy = 0;
+#endif
             if (have == 1 && resp != 0) {
                 if (DataAccess_SendGCFResp(ctx->m, resp, "result", "DA_RESULT_OK") != 0) {
                     CDispatcher_SendError2Router(ctx->m->owner,

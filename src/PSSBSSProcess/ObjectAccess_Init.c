@@ -1,4 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "versions.h"
 struct ObjectAccessInfo {
     const char *service;
     const char *component;
@@ -142,7 +143,7 @@ int ObjectAccess_Init(struct ObjectAccess **pp, void *owner, void *cfg, struct O
         ret = 1;
     else {
         CDispatcher_SendInfo2Router(owner,
-            "Object Access service component, //AudiMMI3G/Development/P001_CW0945/sw/dss, revision=3, date=2011-06-10");
+            "Object Access service component, " PSS_OBJECT_ACCESS_VERSION);
     char version[128] = "";
         StarRec_PAL_sprintf(version, "Object Access service component, component version of database=%d.%d.%d.", 4, 0,
             0);
