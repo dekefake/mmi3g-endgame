@@ -16066,3 +16066,21 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   wrapper (`openSystemTime`).
 - **An object pointer stored to a slot and read back at once**: a class parameter passed by value. Check how the
   caller declares it (`readRows`).
+- **An address or function pointer formed again although an earlier one still holds it**: at `-Os` classic gcse shares an
+  expression only if exactly one earlier computation reaches it on every path. A local flag set to a constant and tested
+  after a join (`bool ok = true; ... if (ok && setText(text))`) leaves no code, but its path is still in the flow graph
+  during gcse. One such test around the earlier use unshares the later one (`getState`, `responseNav_DiskInfo`). Try it before
+  `-fno-gcse` or opaque asm. A loop that can run zero times for gcse does the same (`checkForConflict`).
+- **A callee's address loaded into a scratch register ahead of the arguments, and later reloads one register off**: the address was
+  set outside the loop and used once inside, so `update_equiv_regs` could not move it. Use a function pointer local set before
+  the loop (`searchDbInfo`).
+- **`a && !b` as an argument: branches where ours has `negc`/`and`**: fold turns simple operands into a flag operation. A comma in the
+  second operand (`a && (0, !b)`) keeps the branches (`CGPRFont::createGlyph`).
+- **`angle / 90` computed twice, once in a byte and once in an `int`**: take the remainder first (`int rest = angle % 90;`), then
+  store the quotient.
+- **Compare with a zero register other than the counter**: the counter was initialised by a copy (`int i = result;`).
+- **The result address loaded once for both arms of a `?:`**: assign through an inline helper that takes the reference
+  (`unifyNodes`).
+- **A stack slot further along than ours, frame larger by a few bytes**: an unused local struct declared after the object
+  (`requestRouteNewTrip`).
+- **A clobber tied to a value** (`asm("" : "+r"(days) : : "r4")`) can be scheduled freely, a bare clobber cannot.
