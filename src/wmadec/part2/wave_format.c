@@ -54,3 +54,14 @@ int NeedExtensible(unsigned int bits, unsigned int channels, unsigned int channe
         needed = 1;
     return needed;
 }
+
+int ValidateWaveFormat(struct WaveFormat *wave)
+{
+    unsigned int value;
+
+    if ((value = wave->channels) == 0 || value > 32
+        || (value = wave->samplesPerSecond) == 0 || value > 384000
+        || (value = wave->blockAlign) == 0 || value > 0x100000)
+        return 0;
+    return 1;
+}

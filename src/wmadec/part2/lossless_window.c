@@ -55,18 +55,3 @@ int prvDecodeSubFrameReconWindowedFrameMono_Unified_MLLM_POLY(struct Decoder *de
         out[i] += (out[i - 1] * decoder->dcCoefs[0] + 32) >> 6;
     return 1;
 }
-
-void prvSubFrameDeQuantize(struct Decoder *decoder)
-{
-    short i;
-
-    for (i = 0; i < decoder->tileChannels; i++) {
-        struct Channel *channel = &decoder->channel[decoder->tileChannel[i]];
-        int size = channel->size;
-        int *data = channel->lossless + channel->layout->offsets[0];
-        int j;
-
-        for (j = 0; j < size; j++)
-            data[j] *= decoder->quantScale;
-    }
-}

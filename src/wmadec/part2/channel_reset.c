@@ -1,5 +1,13 @@
 #include "decoder.h"
 
+static inline int overlapBytes(struct Decoder *decoder)
+{
+    int channels = decoder->channels;
+
+    return decoder->doubleTransform ? (decoder->frameSamples * 3 / 2 << decoder->transformShift) * (channels << 2)
+                                    : decoder->frameSamples * 3 / 2 * (channels << 2);
+}
+
 int prvResetPcInfoCommon(struct Decoder *decoder, struct Channel *channels)
 {
     short i;
@@ -33,4 +41,20 @@ int prvInitCommonSecondaryAllocated(struct Decoder *decoder)
     if (result < 0)
         return result;
     return prvInitNoiseSubSecondaryAllocated(decoder);
+}
+
+int prvInitCommonResetOperational(struct Decoder *decoder)
+{
+    decoder->decodeState = 0;
+    decoder->coefState = 0;
+    memset(decoder->channelSamples, 0, decoder->channels * sizeof(int));
+    memset(decoder->overlap, 0, overlapBytes(decoder));
+    decoder->outputRead = 0;
+    decoder->outputWrite = 0;
+    decoder->transformPending = 0;
+    memset(decoder->channelStart, 0, decoder->channels * sizeof(int));
+    memset(decoder->channelInput, 0, decoder->channels * sizeof(int));
+    memset(decoder->channelOutput, 0, decoder->channels * sizeof(int));
+    decoder->quantStep = 0x40;
+    return 0;
 }

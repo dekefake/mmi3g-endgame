@@ -69,3 +69,57 @@ void prvReconMonoPureLLM_I16(struct Decoder *decoder, int *position, int end, sh
     *count = written;
     *out = (unsigned char *)samples;
 }
+
+int auReconMonoPureLLM(struct Decoder *decoder, struct Channel *channel, unsigned char *out, short *count, int bytes,
+                       short index)
+{
+    unsigned short channels = decoder->channels;
+    int *in = channel->lossless;
+    int position = (unsigned short)decoder->outputStart;
+    unsigned char *samples = out;
+    int end = *count + position;
+    int available;
+
+    *count = 0;
+    available = decoder->channelSamples[index];
+    if (position < available) {
+        if (end > available)
+            end = available;
+        if (available > decoder->frameSamples)
+            return WMA_E_FAIL;
+        switch (decoder->sampleFormat) {
+        case 0x5e:
+            prvReconMonoPureLLM_I24(decoder, &position, end, &count, &samples, &in, channels);
+            break;
+        case 0x4e:
+            prvReconMonoPureLLM_I2024(decoder, &position, end, &count, &samples, &in, channels);
+            break;
+        case 0x3d:
+            prvReconMonoPureLLM_I16(decoder, &position, end, &count, &samples, &in, channels);
+            break;
+        default:
+            prvReconMonoPureLLM(decoder, &position, end, &count, &samples, &in, channels);
+            break;
+        }
+    }
+    return 0;
+}
+
+int auReconstructPureLLM(struct Decoder *decoder, unsigned char **out, short *count, int bytes)
+{
+    int result = 0;
+    short i;
+    short samples;
+
+    for (i = 0; i < decoder->channels; i++) {
+        result = auReconMonoPureLLM(decoder, &decoder->channel[i], out[i], &count[i], bytes, i);
+        if (result < 0)
+            goto exit;
+    }
+    samples = count[0];
+    for (i = 0; i < decoder->channels; i++)
+        ;
+    decoder->outputStart += samples;
+exit:
+    return result;
+}

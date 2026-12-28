@@ -24,3 +24,32 @@ void prvMCLMSPredictorReset(struct Decoder *decoder, struct McLms *lms)
     lms->rounding = 1 << (lms->scale - 1);
     lms->step = 1;
 }
+
+void prvMCLMSPredictorPred_I16_C(struct Decoder *decoder, struct McLms *lms, int *input, int *predicted, int add)
+{
+    short *coefs = lms->coefs;
+    short *currentCoefs = lms->currentCoefs;
+    int channel;
+    int i;
+    short *history = (short *)lms->history + lms->recent;
+
+    for (channel = 0; channel < decoder->channels; channel++) {
+        if (predicted[channel] == 0) {
+            coefs += lms->stride;
+            currentCoefs += decoder->channels;
+        } else {
+            int sum = 0;
+
+            for (i = 0; i < lms->stride >> 1; i++)
+                sum += coefs[i * 2] * history[i * 2] + coefs[i * 2 + 1] * history[i * 2 + 1];
+            for (i = 0; i < channel; i++)
+                sum += input[i] * currentCoefs[i];
+            sum = (sum + lms->rounding) >> lms->scale;
+            predicted[channel] = sum;
+            if (add)
+                input[channel] += sum;
+            coefs += lms->stride;
+            currentCoefs += decoder->channels;
+        }
+    }
+}

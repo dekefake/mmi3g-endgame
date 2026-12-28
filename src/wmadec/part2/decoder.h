@@ -379,8 +379,8 @@ struct Decoder {
     void (*fft4)();
     void (*setSample)(int value, unsigned char *samples, struct Decoder *decoder, int index);
     int (*getSample)(unsigned char *samples, int bytes, int bits, int index);
-    int channelGroups;
-    int channelGroup;
+    int noiseValue;
+    int noiseSeed;
     float ***rotations;
     void *transformIn;
     void *transformOut;
@@ -540,9 +540,9 @@ void prvSetSample24(int value, unsigned char *samples, struct Decoder *decoder, 
 void prvSetSample2024(int value, unsigned char *samples, struct Decoder *decoder, int index);
 int auReconSample(struct Decoder *decoder, short *out, unsigned short count);
 void prvInverseQuantizeMidRate();
-void prvInverseQuantizeLowRate();
-void auDctIV();
-void prvFFT4DCT();
+int prvInverseQuantizeLowRate(struct Decoder *decoder, struct Channel *channel, float *weights);
+int auDctIV(float *data, int *shift, int size, void (*transform)(float *data, int order, int inverse), float scale);
+void prvFFT4DCT(float *data, int order, int inverse);
 
 void prvInitInverseQuadRootTable(struct Decoder *decoder);
 void prvSetAdjustedValues(struct Decoder *decoder);
