@@ -2644,13 +2644,6 @@ Parked:
   - `08fa60cc` (`CGSwdlIpcWorker::init`): ours hoists the `CHBTrace` destructor address of the last two exits into `r12`, the
     firmware loads it at each exit. Ruled out: `else if`, no early returns, inverted tests, a scoped block, event and result
     locals, `-fno-gcse`, `-fno-gcse-lm`, `-fno-cse-follow-jumps`, with and without the aliasing and rerun-cse flags.
-  - `08f90cb4` (`CSGExternalMediaPlayerDevCtrl` constructor): `r8`/`r9` swapped between the configuration and the notification
-    pointer of the `createConsumer` call. Ruled out: locals for either argument, inline casts, a consumer local or reference,
-    about 60 pairs of a test helper and a call helper. Global-alloc takes the configuration first (4 references over 22 insns, the
-    notification 3 over 14); one reference less on the configuration or one more on the notification would turn them around.
-    The configuration (4 references over 22) outranks the notification (3 over 14).
-    Also ruled out: about 2,900 mixes of locals and references for the configuration, the notification, the handler and the consumer with the forms of the
-    tests. Draft `out/keep/08f90cb4.cc`.
 
 ## HDD manager, wave player, time and map view (0x08530000-0x0855ffff, `hdd/CHddMgr*`, `waveplayer/`, `ndr/`, `tmc/`, `mapviewer/`, `iconrenderer/`)
 
@@ -2677,25 +2670,8 @@ Parked:
 
 ## Browser and audio management clients (0x8f60000-0x8f8ffff)
 
-- Parked: `08f77930` (`CSmsTimeStamp::encode`, the reverse of `decode` in `sms/CSmsTimeStamp.cc`: `CDateTime::split` into one local
-  struct of `CDate` and `CTime`, then `smsEncodeSemiOctet` per field, `unsigned full = fields.date.year; year = full % 100;`):
-  the firmware keeps the returned count in `r13` and recomputes the address of the `CTime` member, ours keeps that address
-  in `r13` and the count on the stack. Ruled out: separate locals, getters, pointer parameters, condition nesting, inheritance. Also ruled out: `used++` per octet,
-  early returns, the count set before the split. The count has 3 references over 120 instructions, the address 4 over 88, so
-  the count only wins with 6 or more references.
-  Dead branches change nothing.
-  Draft `out/drafts/08f77930.cc`: an early `return used` for `size < 7` gives every register, but adds two lines on that path (the rest is
-  identical), so the count needs one more reference that vanishes. Ruled out besides: `used` counted per octet (61 points with a struct),
-  `goto`, `do while (0)`, repeated `used = 0`, `used` as the index, `used += 7`, all places for `used = 7`.
-  Also ruled out: about 2,100 mixes. The address of `time` (4 references over 86) outranks the count (3 over 120), which needs 4 to 6 references. The draft
-  reuses `used` for the year and so returns the wrong value; the firmware returns 7. Draft `out/keep/08f77930.cc`.
 - `08f6be34` (`CSGBrowserPayload(CValueStream &)`) runs to `08f6bebc`; its `R` range in `layout/MMI3GApplication.hnav.bodies` stops at
   `08f6be7c`. The source covers the whole function.
-- `0935fc08` (`CGMapSoftScrollingCurveProfile::setSpeed`): 3 instructions: before `m_offset = m_fullOffset` the firmware reads the `y` it has just
-  stored back from memory, ours still has it in `fr0`/`fr1`. Ruled out: copies by member, setter, reference and pointer, reference locals for
-  either offset, every form of the speed test, `do … while (0)`.
-  Swapped arms are worse.
-  Also ruled out: about 1,250 forms of `isFaster` and the test. Draft `out/keep/0935fc08.cc`.
 
   087be91c 087cfe34` start inside another function or are static initialiser glue. `087913cc 087a3270 087baca8`
   read their caller's registers.
@@ -3141,6 +3117,9 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   through address registers. Left: the firmware stores `m_isUtf8` ahead of `m_amount` and `m_encoding` last of the ints, ours the other way round, and the
   vtable pointer goes ahead of `m_reserved[0]`. Swapping the two in the source moves the zero to `r3`. Ruled out: about 100,000 orders and chainings by search.
   Draft `out/keep/08f22e18.cc`.
+
+  address and the character pointer; ours spills the index, whose priority is halved by its constant first value. Ruled out: index and
+  pointer loops, other index types, order of the initialisations.
 - `08f18210` (`CLwtSDSPrepareList::handleResult`): the firmware frame is 200 bytes larger, because the search and collector objects of the
   four result blocks have their own stack slots; ours share them. Ruled out: a request reference, an inline helper for the blocks.
 - `08f19cb8` (`CLwtSDSGetListInfo::handleRequest`): the firmware reads the search type once for the index and the comparison but loads a new 1
@@ -3174,6 +3153,12 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   Also ruled out: about 3,700 mixes (the item through a reference, a pointer or a helper per use; the count by reference, pointer or inline helper). Left:
   `r14+24` against `r11+20`. Draft `out/keep/0928135c.cc`.
 
+- `09280c18` (`CGMapNameCollection::setTiles`): first draft only, about 310 of 695 lines (698 instructions against 695). The structure is right: two
+  passes over the current tiles and the requests, compared by kind first, then by 64-bit id, with kind 4 as the default for
+  an index out of range; `isKept` is `i >= 0` of the inner loop's counter. The frame is 4 bytes too small (`this` in r12, not
+  r11: the name count parameter's address is copied to a slot at entry) and the first loop keeps its products in other registers.
+  Reference parameters and loop shapes are not all tried.
+
 - `08cc6af8` directory load 6: loader and its vtable are loaded
 
 - `08cdcc68` tree match 3 (231/231 insns): only the `r4->r13` copy and the `r7->@(20,r15)` spill of `characters` swap into the first branch's delay slot (`-fno-delayed-branch` shows both in place before `dbr_schedule`, which cannot move the store past `*characters = 0` / `@(8,r15)`). Needs `FUN_08cdc4fc`, `hasMask(code, 3)`, `matched = 1` before `storeCode`, `char ch = *cursor`, `ch == pc`, `byteAt(skip, 56)`, `savedPrefix == prefix && savedText == text`. Ruled out: parameter/typed/reference/`__restrict__` copies, `const unsigned char *text`, `pure` callees, `-fstrict-aliasing`, `-fno-cse-skip-blocks`, `-fno-gcse`, `-fschedule-insns`. `08cc6af8` directory load 6: loader and its vtable are loaded
@@ -3206,10 +3191,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0924e6ec` `CGdbRouteTileAccessor::findPosition`: same 1085 instructions and frame (1884 bytes), only the scratch
   registers of reloads rotate, as `r5` is never picked in ours. `const unsigned vectorIndex` makes the count exact. Ruled out: about 4000
   combinations of const locals, expression forms and declaration order.
-- `09245aa0` `initializeGdbClient` (gdb client factories): the addresses of `operator new` and the trace info swap `r9`/`r10`. Ruled out:
-  10 forms, 41 flags, const locals. Its atlas, lit and terrain siblings match.
-  Also ruled out: about 160 forms. `operator new` has 4 references over 166, the trace context 3 over 64, and the firmware ranks them the other way round. Draft
-  `out/keep/09245aa0.cc`.
 - `CAtlasSceneryIterator::readPackedVertices` (`09247d74`, 62): same instructions. The vertices are read as separate members (one pointer that walks is
   worse, 190). The pointer to the packed fields outranks the one to the coordinate fields for `r8` (`r8`/`r9` swapped, `first` then lands in `r13`). Ruled out:
   every order of the locals, all 64 mixes of inline and macro reads, strict and non-strict aliasing.
@@ -3238,13 +3219,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 
 ## POI texts and intersection zoom (0x8f28000-0x8f2ffff, `lwt/`, `nav/CGraIZ*`)
 
-- `08f2e620` (`CGraIZManDescGenerator::buildLaneChunk`): right code, only `isBuilt` (`r11`) and the chunk size (`r10`) swap: global-alloc
-  ranks `isBuilt` (11 references over 250 insns) above `size` (10 over 278). The loop is `for (i = 0; isBuilt && i < sentCount; i++)` with
-  `if (!isSimulated && readLanes(…)) continue; if (isSimulated) simulateLanes(…);`. Ruled out: declaration orders, forms of the
-  `isBuilt` and `size` updates, returns.
-  The last statement is `isBuilt = (isBuilt & putShortAt(...)) != 0;`. `isBuilt` (12 references over 274) outranks the size
-  (10 over 278). Also ruled out: separate variables, `continue`, `goto`, `else`, return forms.
-  Also ruled out: about 3,000 mixes. `i` and `start` declared ahead of `isBuilt` and `size` give the right stack. Draft `out/keep/08f2e620.cc`.
 - `08f2f5e4` (`CGraIZServer::measureArms`): same instructions and size, but `xx`, `yy` and the first eigenvalue sum use `r10`, `r11`,
   `r9` in the firmware and `r9`, `r10`, `r12` in ours. The variables are reused through the function (the coordinate offsets are
   `xx`/`yy`, the axis is the last loop's difference). Ruled out: separate variables, declaration orders.
@@ -3394,11 +3368,6 @@ The drafts named `out/parked/` are not in the repository; the notes say what the
   address of the pending flag and both shift counts, ours `r2`, `r1`, `r2`. 20 flag changes do not alter it. Draft
   `out/drafts/09372aa0.cc`.
   Also ruled out: about 1,400 mixes. Draft `out/keep/09372aa0.cc`.
-- `09383164` (`readQueue`): right size, only `r9`/`r10` (the address of `peek` and of the queue) swap. The unused saved `r11` is a second pointer to
-  `size` (`int *length = size;` in the inlined helper), replaced by `r14` after reload. `closeQueue` returns `int`, the compare is `limit >= *length`.
-  Ruled out: the queue as reference, pointer or `this`, `do … while (0)` around every statement.
-  Also ruled out: about 2,600 mixes (the queue as `this`, pointer, global or mixed; helpers for skip, close and count). The queue pointer has 12 references over
-  98 and needs 7 or fewer. Draft `out/keep/09383164.cc`.
 - `09378f90` (`CSensorPhalanx::CSensorPhalanx`): score 9, right instructions and registers, two stores out of place. The member initialiser list in declaration
   order gives everything except the fields of `m_headings` at 3360, 3364 and 3368. The firmware clears them early, two ints relative to `this + 3324` and the
   short through that base plus 40, an address made for a 4-byte access. It comes out when the three are cleared ahead of `m_gpsDistance` with the short written

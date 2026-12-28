@@ -16313,3 +16313,16 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   register fields masked): the raw count rose or stayed while that one fell from 296 to 80 to 10 (`nvma_yuv_surf_upload.cc`).
 - **A `switch` with only register names left, wrong from the first line of one arm on**: permute the arms first. The renamer's count runs through them in source order while the
   output keeps its order, so nothing else shows it (`nvma_subpic_upload.cc`, 53 to 0 by putting the third case first, after twelve rounds on expressions).
+- **A member address (`mov r14,rN; add #24,rN`) formed at two uses, ours shares it through gcse, and a constant flag fixes the use but shifts registers at the top of the function**: any
+  jump gcse folds runs cse once more over the whole function. The second computation belongs to a value only the life pass deletes: a counter that is summed and never read
+  (`int names = 0; ... names += item.m_nameCount;` in the loop). It is a set of its own during gcse and leaves neither code nor a changed jump. The same dead sum
+  gives any variable an extra reference until flow (`CGMapNameCollection::writeStreet`, 2 to 0 after 4,000 other forms).
+- **Field stores of a constructor in another order with all registers right**: read the `-fsched-verbose=6` dependences in the sched2 dump. Two field stores are independent only if both are
+  members of the same class; a store to a base class member depends on all others, so a member that moves freely past them belongs to the derived class. A late barrier (addresses formed
+  much earlier than ours) is a store without member information, such as a text cleared through `clear(char *)`. For the registers compute the local priority
+  `floor_log2(references) * references / (2 * insns)`: moving one store by a statement flips it (`CLwtSDSFileHeader`, 100,000 orders had failed).
+- **Two call-saved registers swapped although the one that comes second has far more references**: it did not lose on priority, the lower register was taken in one block it lives through and
+  the other does not. Look there for the unused second half of an 8-byte value: `const SQueueLimits limits = *(const SQueueLimits *)&queue.m_size;` with only `limits.m_size` used. An
+  `__asm__("" : : : "r9")` in that block tells whether the guess is right (`readQueue`, 17 to 0 after 2,600 mixes).
+- **Two long-lived variables swapped, both set to a constant at their declaration**: a constant first value counts the live length twice, so each instruction weighs double. Move the initialisation
+  of one down to its first use (`size = 2;` right ahead of the loop). The scheduler puts the load back at the top, so the firmware does not show it (`buildLaneChunk`, 17 to 0 after 3,000 mixes).

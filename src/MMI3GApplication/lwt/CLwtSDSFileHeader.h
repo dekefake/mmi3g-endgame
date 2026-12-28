@@ -27,8 +27,6 @@ public:
     CLwtSDSFilePart();
     virtual ~CLwtSDSFilePart();
     virtual const char *getText() = 0;
-
-    int m_isUtf8;
 };
 
 class CLwtSDSFileHeader : public CLwtSDSFilePart {
@@ -72,6 +70,7 @@ public:
     void setUtf8(int isUtf8) __asm__("FUN_08f16fa8");
     int convertToUtf8(char *text, int size, char *buffer, int bufferSize) __asm__("FUN_08f23338");
 
+    int m_isUtf8;
     char m_text[TextSize];
     int m_amount;
     int m_format;

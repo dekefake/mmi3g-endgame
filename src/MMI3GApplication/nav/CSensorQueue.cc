@@ -5,6 +5,13 @@
 extern "C" void *memcpy(void *target, const void *source, unsigned size);
 
 int getQueuePercent() __asm__("FUN_09383034");
+int readQueue(void *data) __asm__("FUN_09383164");
+int closeQueue() __asm__("FUN_09382fc4");
+
+struct SQueueLimits {
+    int m_size;
+    int m_putAmount;
+};
 
 int getQueuePercent()
 {
@@ -27,6 +34,55 @@ void CSensorQueue::peek(void *target, int size, int isTaken)
     }
     if (isTaken)
         m_tail = (m_tail + size) % m_size;
+}
+
+static inline void skipEntry(int length)
+{
+    const SQueueLimits limits = *(const SQueueLimits *)&sensorQueue.m_size;
+    sensorQueue.m_tail = (sensorQueue.m_tail + length) % limits.m_size;
+    sensorQueue.m_takenAmount++;
+}
+
+static inline int *const &same(int *const &pointer)
+{
+    return pointer;
+}
+
+static inline int takeEntry(void *data, int *size, int limit)
+{
+    int result = 0;
+    int *length = size;
+    if (!sensorQueue.m_isOpen)
+        return -1;
+    if (sensorQueue.getAmount() > 0) {
+        sensorQueue.peek(size, sizeof(int), 0);
+        if (*length <= 0) {
+            sensorQueue.m_isOpen = 0;
+            closeQueue();
+            result = -1;
+        } else if (limit >= *length) {
+            sensorQueue.peek(length, sizeof(int), 1);
+            sensorQueue.peek(data, *length, 1);
+            sensorQueue.m_takenAmount++;
+            result = 1;
+        } else {
+            skipEntry(*length);
+            result = -1;
+        }
+    }
+    return result;
+}
+
+int readQueue(void *data)
+{
+    int result = 0;
+    if (data) {
+        int size;
+        result = takeEntry(data, same(&size), CSensorQueue::MaximumSize);
+        if (result > 0)
+            result = size;
+    }
+    return result;
 }
 
 void CSensorQueue::put(const void *data, int size)
