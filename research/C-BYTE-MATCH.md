@@ -16515,3 +16515,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A register that rename leaves alone at a branch test, twice the same one**: it is live into the call behind the test, so the tested value is one more argument
   (`if (d->sig) x->Signal(0, d->sig);`). A `void` callee changes the reloads of the arguments.
 - `@(0,rN)` comes from an object member behind offset 60 (`d->sub.q`): write the whole path, a local pointer to the sub-object gives `@rN` and lets gcse share its members.
+- **A sample loop with all its loads ahead of the first store reads the samples into locals**, and which locals two loops or arms share decides the registers of all of them
+  (`nv_mc_chroma.cc`, 824 to 0). Write a generator with a switch per variable (function scope, arm, loop body), score per arm, and once most arms match, sweep only the
+  sharing between the arms that are left. There the last 33 were one variable used by both clamped arms and by nothing else.
+- **`i * 8` for a start index is strength-reduced across the outer loop, `i << 3` is computed again in every pass**: the shift in the source is visible in the listing.
