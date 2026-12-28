@@ -168,11 +168,6 @@ In C in `src/gracenote/part2` (`db/` is the local database), next to `src/gnenco
 08082c20-08094280, own-written C in `src/wmadec` (the ASF parser in `asf/`), all `-O2 -fno-delayed-branch -fno-function-cse`; `resample.c` also
 `-fno-builtin`. Constant tables stay in the firmware's data. Parked, with the share of matching code of the best draft:
 
-- `WMAFileDecodeClose` (080830c0, .948): the metadata address goes through r0 instead of r1, as does `file` at the last `options` store. Ruled out: shared or
-  separate counters, all forms of the options block, a result variable.
-- `WMA_LoadAudioObject` (08085400, .991): the first read's size is stored from r0 after the test, ours goes through r11. One `u32 value` that every
-  `READ16`/`READ32` is assigned to gives the rest. Ruled out: other variables for that result, inline readers.
-- `audecInput` (080897e0, .823): the 64-bit time is loaded from the stack ahead of the argument stores. Ruled out: the body in a loop, `s64` time.
 - `prvDecodeInfo` (08089c20, .914): the original spills the version bits and keeps `32 - version_bits` in r13, ours the reverse. The two packet header
   fields of the bit stream are read as `volatile`. Ruled out: declaration orders, one variable for both widths.
 - `auReconCoefficentsHighRate_Dec` (0808bce0, .817): allocation.

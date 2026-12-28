@@ -16763,3 +16763,9 @@ Most near misses came from what one cse block can see. It ends at a label and at
   one shared label (`audecCheckInitParams`). The copies merge later, but they count as references.
 - **A `return 0` or `return x` block placed at the very end**: the last test is written the other way round, `if (more) { ...; return 3; } return 0;`, not `if (!more) return 0;` (`WMAFileGetInput`).
 - **An argument constant loaded ahead of the compare before the call**: the size test and the call's test are separate `if`s with the call's result in a variable (`WMA_LoadClockObject`).
+- **`mov.w =392,r1; mov r10,r0; mov.l r8,@(r0,r1)` where ours has the offset in `r0` (GCC 2.95)**: the base is not a pointer variable. Regclass gives the offset the `R0_REGS` preference only when the
+  other register carries the pointer flag, which a pointer declaration sets; an integer handle that is cast at every use (`((struct file *)handle)->x`) does not (`WMAFileDecodeClose`, 41 to 0).
+- **A call result stored from `r0` behind its test, where ours stores another register that holds the same value**: cse takes `if (got != wanted)` as an equality and replaces `got`. It keeps `got` when the variable
+  that holds the constant is set again before the store (`if (got != 54) return ERR; wanted = 0; total = got;`, `WMA_LoadAudioObject`).
+- **Incoming stack arguments loaded ahead of the prologue's argument spills, and all later pseudos allocated globally**: a dead check at the top of the function (`if (!data && size) result = 0;`). Its block ends
+  the first scheduling region and is gone after combine, which shifts the block numbers (`audecInput`, 146 to 2).
