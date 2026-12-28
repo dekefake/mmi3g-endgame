@@ -2,6 +2,7 @@
 #define NETFRONT_GRAPHICS_H
 
 typedef struct GraphicsOps GraphicsOps;
+typedef struct Rect Rect;
 typedef struct GraphicsDevice GraphicsDevice;
 typedef struct Graphics Graphics;
 
@@ -10,16 +11,20 @@ struct GraphicsOps {
 	int (*open)();
 	char pad_3c[0x4];
 	void (*drawBitmap)();
-	char pad_44[0x14];
+	char pad_44[0x10];
+	int (*copy)();
 	void (*fillRect)();
-	char pad_5c[0x8];
+	void (*tileImage)();
+	void (*stretchImage)();
 	void (*beginClip)();
 	void (*endClip)();
-	char pad_6c[0x14];
+	char pad_6c[0x8];
+	void (*setFont)();
+	char pad_78[0x8];
 	int (*op80)();
 	int (*op84)();
 	void (*op88)();
-	char pad_8c[0x4];
+	void (*op8c)();
 	int (*op90)();
 	int (*op94)();
 	void (*op98)();
@@ -29,13 +34,24 @@ struct GraphicsOps {
 	char pad_a8[0x20];
 	void (*opc8)();
 	void (*opcc)();
-	char pad_d0[0xc];
+	char pad_d0[0x4];
+	void (*opd4)();
+	void (*opd8)();
 	void (*opdc)();
 	void (*ope0)();
-	char pad_e4[0x8];
+	void (*ope4)();
+	char pad_e8[0x4];
 	void (*opec)();
-	char pad_f0[0x8];
+	char pad_f0[0x4];
+	void (*opf4)();
 	void (*opf8)();
+};
+
+struct Rect {
+	int x;
+	int y;
+	int w;
+	int h;
 };
 
 struct GraphicsDevice {

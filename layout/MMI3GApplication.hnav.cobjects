@@ -12062,3 +12062,8 @@ split src/MMI3GApplication/thunks/video.cc
 split src/MMI3GApplication/thunks/view.cc
 split src/MMI3GApplication/thunks/xac.cc
 split src/MMI3GApplication/netfront/graphicsdevice.c
+split src/MMI3GApplication/netfront/browsermain.c
+split src/MMI3GApplication/netfront/eventtarget.c
+split src/MMI3GApplication/netfront/inputevent.c
+split src/MMI3GApplication/netfront/preferences.c
+split src/MMI3GApplication/netfront/uirequest.c
