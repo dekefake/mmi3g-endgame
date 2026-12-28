@@ -521,3 +521,4 @@
 0808ccc0 src/wmadec/downmix_matrix.c
 0808a080 src/wmadec/decode_data.c
 080905a0 src/wmadec/inverse_channel_transform.c
+08088ae0 src/wmadec/decoder_init.c .rodata=081dd28c
