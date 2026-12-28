@@ -1406,6 +1406,7 @@
 0815cc60 src/io-media-nvidia/nv_rm_client_free.cc
 0815cdc0 src/io-media-nvidia/nvma_tv_mode_fit.cc
 0815d000 src/io-media-nvidia/nvma_rec_probe.cc
+0815d020 src/io-media-nvidia/nvma_obj8_create.cc
 0815d420 src/io-media-nvidia/nvma_obj8.cc
 0815d560 src/io-media-nvidia/nvma_obj8_fields.cc
 0815db60 src/io-media-nvidia/nvma_obj8_cadence.cc

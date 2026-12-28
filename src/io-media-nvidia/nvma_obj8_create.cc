@@ -99,19 +99,20 @@ nvma_obj8 *nvma_obj8_create(nvma_dev *dev, unsigned char mode, int fmt, unsigned
         nvma_error = 300;
         return 0;
     }
-    int ok;
     switch (mode) {
     case 0:
-        ok = dev->caps.bits & 8;
+        if (!(dev->caps.bits & 8)) {
+            nvma_error = 900;
+            return 0;
+        }
         break;
     case 1:
-        ok = dev->caps.bits & 16;
+        if (!(dev->caps.bits & 16)) {
+            nvma_error = 900;
+            return 0;
+        }
         break;
     default:
-        nvma_error = 900;
-        return 0;
-    }
-    if (!ok) {
         nvma_error = 900;
         return 0;
     }
@@ -127,39 +128,42 @@ nvma_obj8 *nvma_obj8_create(nvma_dev *dev, unsigned char mode, int fmt, unsigned
     s->h = h;
     s->threshold = 1000;
     unsigned int size, mb_size, n;
+    int crop_w;
+    int crop_h;
     if (!mode) {
-        int cw = (w - 16) & -64;
-        int x = (w - cw) >> 1;
-        unsigned short hh = h >> 1;
-        int ch = (hh - 8) & -16;
-        s->x0 = (short)x >> 2;
-        s->luma.h = ch >> 4;
-        s->x1 = (short)(x + cw) >> 2;
-        s->luma.w = cw >> 2;
-        s->y0 = (hh - ch) >> 1;
-        s->luma.pitch = ((cw >> 2) + 63) & -64;
-        s->y1 = s->y0 + ch;
-        s->mb.w = s->luma.w >> 4;
-        s->mb.h = (s->luma.h + 1) / 2;
+        crop_w = (w - 16) & -64;
+        int half_h = h >> 1;
+        crop_h = (half_h - 8) & -16;
+        int x = (w - crop_w) >> 1;
+        short left = x;
+        s->x1 = (s->x0 = left >> 2, (short)(x + crop_w) >> 2);
+        s->y0 = (half_h - crop_h) >> 1;
+        s->y1 = s->y0 + crop_h;
+        s->luma.w = crop_w >> 2;
+        s->luma.h = crop_h >> 4;
+        s->luma.pitch = ((crop_w >> 2) + 63) & -64;
         size = s->luma.pitch * ((s->luma.h + 1) & -2);
+        s->mb.w = s->luma.w >> 4;
+        s->mb.h = (s->luma.h + 1) >> 1;
         s->mb.pitch = (s->mb.w + 63) & -64;
         mb_size = s->mb.pitch * s->mb.w;
         n = s->mb.h * s->mb.w * 5;
     } else {
-        unsigned int hh = h >> 1;
-        int ch = (hh - 8) & -8;
-        unsigned int cw = (w - 16) & -32;
-        int x = (w - cw) >> 1;
-        s->x0 = x >> 2;
-        s->luma.h = ch;
-        s->luma.w = cw >> 2;
-        s->x1 = (short)(x + cw) >> 2;
-        s->y1 = ((hh - ch) >> 1) + ch;
-        s->mb.h = ch >> 2;
-        s->luma.pitch = ((cw >> 2) + 63) & -64;
-        s->y0 = (hh - ch) >> 1;
-        size = s->luma.h * s->luma.pitch;
+        crop_w = (w - 16) & -32;
+        int half_h = h >> 1;
+        crop_h = (half_h - 8) & -8;
+        int x = (w - crop_w) >> 1;
+        short left = x;
+        s->x0 = left >> 2;
+        s->x1 = (short)(x + crop_w) >> 2;
+        s->y0 = (half_h - crop_h) >> 1;
+        s->y1 = s->y0 + crop_h;
+        s->luma.w = crop_w >> 2;
+        s->luma.h = crop_h;
+        s->luma.pitch = ((crop_w >> 2) + 63) & -64;
+        size = s->luma.pitch * s->luma.h;
         s->mb.w = s->luma.w >> 3;
+        s->mb.h = s->luma.h >> 2;
         s->mb.pitch = (s->mb.w + 63) & -64;
         mb_size = s->mb.pitch * s->mb.w;
         n = s->mb.h * s->mb.w * 4;
@@ -192,8 +196,12 @@ nvma_obj8 *nvma_obj8_create(nvma_dev *dev, unsigned char mode, int fmt, unsigned
     }
     nvma_dev_blit(dev, 1, s->luma.mem.id, s->luma.mem.addr, s->luma.pitch, 0, 0, s->luma.pitch,
                   size / s->luma.pitch, 0);
-    s->type = 8;s->owner = dev;
+    s->type = 8;
+    s->owner = dev;
     nvma_object_init(s);
-    s->mode2 = mode;s->fmt2 = fmt;s->w2 = w;s->h2 = h;
+    s->mode2 = mode;
+    s->fmt2 = fmt;
+    s->w2 = w;
+    s->h2 = h;
     return s;
 }

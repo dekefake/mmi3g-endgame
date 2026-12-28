@@ -16429,3 +16429,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`nv_mc_chroma.cc`, 824 to 0). Write a generator with a switch per variable (function scope, arm, loop body), score per arm, and once most arms match, sweep only the
   sharing between the arms that are left. There the last 33 were one variable used by both clamped arms and by nothing else.
 - **`i * 8` for a start index is strength-reduced across the outer loop, `i << 3` is computed again in every pass**: the shift in the source is visible in the listing.
+- **Same instructions, only `-frename-registers` picks differ, and no form helps: simulate the renamer instead of sweeping C.** `-da` writes the chains and picks to `*.rnreg`; a
+  pick is the least recently used register that is neither live (`REG_DEAD` notes keep the old name, so a renamed chain stays live to the end of the block) nor the chain's own. A
+  short script that replays them reproduces every pick, then try other pre-rename registers until the picks are the original's. The answer names the register pressure to look
+  for: in `nvma_obj8_create.cc` the only solution had the address of `s->x1` alive before the store to `s->x0` (`s->x1 = (s->x0 = left >> 2, ...)`), after 40,000 statement orders.
+- **`mov rA,rB; shar rB` where `rA` dies in the copy: the variable is shared by both arms of an `if`** (declared before it). A block-local variable is shifted in place.

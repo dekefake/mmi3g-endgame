@@ -1136,11 +1136,6 @@ they wait for a separate agent with a fresh approach.
 - q3.3 C++; ring and pushbuffer files add `-fno-strict-aliasing`. Callee return types change register choice
   (`FUN_0815c860`, `FUN_0815d4e0` matched only with the right `int`/`void` callees). Overlay coefficients are written
   inline as `(s->off[i] / 2) & 1` and `(short)(s->off[i] / 2) >> 1` so they reload after each store.
-- `FUN_0815d020` (`park/nvma_obj8_create.cc`, object 8 create, 176 of 512, 209 lines, right size): the tail copies the
-  parameters, not the fields, the caps test is a `switch` whose `default` returns. Left are the two layout arms (store
-  order and registers of the rectangle and plane sizes). In mode 0 the original stores `x1`, `y0`, `y1`, `luma.w`, `x0`,
-  `luma.h`, `luma.pitch`, `mb.w`, `mb.pitch`, `mb.h` and halves `luma.h + 1` with a signed shift. About 40,000 valid
-  statement orders and `int`/`unsigned`/`short` locals tried; forms at 180 or less with worse lines read a field before it is set.
 - Parked in `park/`: **Hard-parked.** `FUN_0815c120` (`nv_rm_map_region.cc`, 10, normalized 4; `nv_mmap` has a 64-bit length and is not
   `pure`: only two renamer picks (low word r6, high word r11) and the place of the high word's copy after the add differ. Ruled out: over 1,000 forms of
   length, words, helpers and parameter types, about 17,000 orders of the offset and address copies). `nv_rm_map_add.cc` took `long`
