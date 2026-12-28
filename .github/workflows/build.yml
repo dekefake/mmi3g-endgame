@@ -1,12 +1,13 @@
 name: build
 
-on: workflow_dispatch
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'emu/**', 'research/**']
+  workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: build-${{ github.ref }}
 
 jobs:
   toolchain:
