@@ -383,7 +383,7 @@ def same(got, want):
 
 def got():
     from classdb import ROOT, word
-    a = next(int(line.split()[3], 16) for line in open(os.path.join(ROOT, "layout/MMI3GApplication.hnav.link"))
+    a = next(int(line.split()[3], 16) for line in open(os.path.join(ROOT, "layout/MMI3GApplication.link"))
              if line.startswith("# linker _DYNAMIC "))
     while word(a) != 3:
         a += 8

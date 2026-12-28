@@ -67,7 +67,7 @@ screen packages is the High's, `tools/lsd.py` leaves the other display's package
 the 119 basic screen classes without a source from the image. As on the High, only `ifs-root.ifs` (because of `lsd.jxe`)
 and `metainfo2.txt` differ from the stock update in `make fw-verify bnav`.
 
-MMI3GApplication is the same source on both, linked at other addresses. The sources and `layout/MMI3GApplication.hnav.*`
+MMI3GApplication is the same source on both, linked at other addresses. The sources and `layout/MMI3GApplication.*`
 name the High's addresses; `layout/MMI3GApplication.bnav.map` says where each address is on BNav, and the BNav build runs
 on a translated copy of both (`tools/fwmap.py apply`, `out/build-bnav/MMI3GApplication.src/`). The High build reads no
 map. The map's lines, all High addresses unless said otherwise:
@@ -79,13 +79,13 @@ map. The map's lines, all High addresses unless said otherwise:
 | `asm <address>` | the C for this function is not used on BNav, which keeps its own code |
 | `F`, `R` | BNav's own functions and code ranges (BNav addresses), as in a `.bodies` file |
 
-Conversions go into the `hnav` layouts as before and reach BNav through the map without another step. When
-`MMI3GApplication.hnav.bodies` or `.link` changes, remake the map:
+Conversions go into these layouts with High addresses and reach BNav through the map without another step. When
+`MMI3GApplication.bodies` or `.link` changes, remake the map:
 
 ```sh
 app=mnt/ifs-root/usr/apps/MMI3GApplication l=layout/MMI3GApplication
 python3 tools/fwmap.py derive firmware/3gh-k0257/*_ifs-root_41/$app firmware/3gb-k0260/*_ifs-root_41/$app \
-  $l.hnav.bodies $l.hnav.link $l.bnav.map
+  $l.bodies $l.link $l.bnav.map
 ```
 
 `sdcard/` holds tools that run from the SD card and ship only with the 3G+ firmware (showScreen). Their originals

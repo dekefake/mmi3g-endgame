@@ -2,10 +2,10 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 . "$root/tools/fw.sh" "${2:?usage: build.sh <outdir> <firmware>}"
-layout=$root/layout/MMI3GApplication.$fw_id
-if [ -f "$layout.map" ]; then
+layout=$root/layout/MMI3GApplication
+if [ -f "$layout.$fw_id.map" ]; then
     out=${1:?usage: build.sh <outdir> <firmware>}
-    python3 -I "$root/tools/fwmap.py" apply "$layout.map" "$root" MMI3GApplication hnav "$fw_id" "$out.src"
+    python3 -I "$root/tools/fwmap.py" apply "$layout.$fw_id.map" "$root" MMI3GApplication "$out.src"
     exec "$out.src/src/MMI3GApplication/build.sh" "$out" "$2"
 fi
 fw_place mnt/ifs-root/usr/apps/MMI3GApplication
@@ -275,7 +275,7 @@ awk '{print $1, $2}' cplace.txt >> members.txt
 awk '$1=="extern" {print $2, $3}' places.txt >> extern.txt
 awk -v out="$out" '{print out "/" $2}' cplace.txt | xargs -r ln -sf -t objs
 order=$(python3 -I "$root/tools/link_order.py" "$link" cobjects.txt members.txt link.txt)
-"$root/tools/fwasm.sh" "$ifs/mnt/ifs-root/usr/apps/MMI3GApplication" MMI3GApplication.$fw_id link.txt "$out"
+"$root/tools/fwasm.sh" "$ifs/mnt/ifs-root/usr/apps/MMI3GApplication" MMI3GApplication link.txt "$out"
 shopt -s nullglob
 python3 -I "$root/tools/pss_alias.py" placement.txt extern.txt c/*.o | while read -r o args; do
     sh4-unknown-linux-gnu-objcopy $args "$o"
