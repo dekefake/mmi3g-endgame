@@ -3052,6 +3052,15 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   value (`asm`) the index gets its place after `m_characters` and before the text, so the source has to hide the constant or give the
   index 8 references instead of 5 or 6. Ruled out: index and pointer loops, `for (;;)` with a separate `next` (34 lines, both pointers
   spilled, but the loop is not rotated), other index types, order of the initialisations, conditions through a `bool`.
+
+- `08f22e18` (`CLwtSDSFileHeader` constructor): score 15, right instructions and registers, five stores in another order. The clears are chained assignments:
+  `m_columnAmount = m_version[0] = m_language[0] = m_reserved[0] = 0;` and `m_amount = ... = 0;`, which keeps `r0` busy so that `m_version` and `m_language` go
+  through address registers. Left: the firmware stores `m_isUtf8` ahead of `m_amount` and `m_encoding` last of the ints, ours the other way round, and the
+  vtable pointer goes ahead of `m_reserved[0]`. Swapping the two in the source moves the zero to `r3`. Ruled out: about 100,000 orders and chainings by search.
+  Draft `out/keep/08f22e18.cc`.
+
+  address and the character pointer; ours spills the index, whose priority is halved by its constant first value. Ruled out: index and
+  pointer loops, other index types, order of the initialisations.
 - `08f18210` (`CLwtSDSPrepareList::handleResult`): the firmware frame is 200 bytes larger, because the search and collector objects of the
   four result blocks have their own stack slots; ours share them. Ruled out: a request reference, an inline helper for the blocks.
 - `08f19cb8` (`CLwtSDSGetListInfo::handleRequest`): the firmware reads the search type once for the index and the comparison but loads a new 1
@@ -3065,6 +3074,22 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   with label accessors (`left()`, `bottom()`), bit-fields for the panel byte and the height flag, and an `int` copy of the
   label count. Left: `100` hoisted out of the layout loop (r12), the order of the outer rectangle's point and size, and the
   reload registers that follow. A named point and size, a rectangle helper and the operand orders of the sums were tried.
+
+- `09285854` (`CGMapNameCollection::setTargets`): 93 points, registers and one stack slot (draft `out/drafts/09285854.cc`). Settled: the assert's test is an
+  inline `!(types >> type & 1)`, the list is filled through a named reference and passed on by its own name, `isChanged` is declared at the top. Left:
+  `x()` of the first trace loop is spilled in ours and in `r12` in the firmware. Ruled out: one counter for both trace loops, direct members in the traces, the usual flags.
+  Score 91 with `m_newTargets.count() > i` in the last loop. Also ruled out: about 2,300 mixes of one counter for all loops, a reference or locals for the
+  traced values, the type of `isChanged` and the forms of the last assignment. Draft `out/keep/09285854.cc`.
+- `0928135c` (`CGMapNameCollection::writeStreet`): 41 of 264 lines, 27 with an `int` store to the item's last field and a pointer local for the
+  points. The firmware computes the address `r14 + 24` of the item's name count into a register at each use, ours stores through `@(r0,r14)`;
+  the order around the address of the points before `readPoints` differs too. Ruled out: `volatile`, helpers, references,
+  declaration orders, `-fno-gcse`, `-fno-cse-*`, `-O2`,
+  bitfields, `short`, unions and nested structures for the item, path breaks by helper predicates.
+  A `while` loop with its own `i++` is nearer than the `for` loop.
+  Now 11 points (draft `out/drafts/0928135c.cc`): outer `while` with `i++` inside, inline `lineOf` returning `unsigned short`, a reference to the found
+  item in the inner `for (;;)`. Left: the count is read as `r14 + 24` in the firmware and `r11 + 20` in ours. About 250 more forms ruled out.
+  Also ruled out: about 3,700 mixes (the item through a reference, a pointer or a helper per use; the count by reference, pointer or inline helper). Left:
+  `r14+24` against `r11+20`. Draft `out/keep/0928135c.cc`.
 
 - `09280c18` (`CGMapNameCollection::setTiles`): first draft only, about 310 of 695 lines (698 instructions against 695). The structure is right: two
   passes over the current tiles and the requests, compared by kind first, then by 64-bit id, with kind 4 as the default for

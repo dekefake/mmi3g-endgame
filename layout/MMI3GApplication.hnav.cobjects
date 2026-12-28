@@ -11065,6 +11065,7 @@ split src/MMI3GApplication/mapviewer/CGMapPrimitiveSize.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleTMCMarker.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleCity_labels.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleCity_addText.cc
+split src/MMI3GApplication/mapviewer/CGMapStyleCity_drawLabels.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_step.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection_destruct.cc
 split src/MMI3GApplication/mapviewer/CGMapNameCollection_ctor.cc
