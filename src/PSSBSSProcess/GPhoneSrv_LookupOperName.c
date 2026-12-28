@@ -11,16 +11,15 @@ struct GPhoneSrvOperDbHdr {
 };
 
 extern struct GPhoneSrvOperDbHdr gphonesrv_operdb_hdr __asm__("d_083b7dac");
-extern const char s_fmtCode[] __asm__("d_08351e4f+61");
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int StarRec_PAL_fseek(void *fp, long off, int whence) __asm__("FUN_080485b0");
-unsigned int StarRec_PAL_fread(void *p, unsigned int size, unsigned int n, void *fp) __asm__("FUN_08048188");
-void *internStarRec_PAL_malloc(unsigned int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int StarRec_PAL_fseek(void *fp, long off, int whence) __asm__("StarRec_PAL_fseek");
+unsigned int StarRec_PAL_fread(void *p, unsigned int size, unsigned int n, void *fp) __asm__("StarRec_PAL_fread");
+void *internStarRec_PAL_malloc(unsigned int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 
 int GPhoneSrv_LookupOperName(struct GPhoneSrvOperDb *db, const char *code) __asm__("FUN_0816233c");
 
@@ -42,7 +41,7 @@ int GPhoneSrv_LookupOperName(struct GPhoneSrvOperDb *db, const char *code)
     if (StarRec_PAL_strcmp(db->mccMnc, code) == 0)
         return 0;
     if (db->fp == 0) {
-        StarRec_PAL_sprintf(db->mccMnc, s_fmtCode, code);
+        StarRec_PAL_sprintf(db->mccMnc, "%s", code);
         return 0;
     }
     if (StarRec_PAL_fseek(db->fp, 0, 0) != 0) {

@@ -33,14 +33,19 @@ struct Psc {
     char pad390[0x39c - 0x390];
     struct PscAtJob job;
 };
-
-extern const struct PscStep psc_poll_steps[] __asm__("d_083b2c05+0x1003");
-extern const struct PscStep psc_init_last[] __asm__("d_083b2c05+0xcd3");
+extern const struct PscStep psc_init_last[] __asm__("d_083b38d8");
 
 unsigned short Psc_RunStep(struct Psc *d, struct PscAtJob *job, const struct PscStep *step) __asm__("FUN_08181a64");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 
 void Psc_PollSeqStep(struct Psc *d, unsigned int status) __asm__("FUN_08181bb0");
+
+struct PscStep psc_poll_steps[] __asm__("d_083b3c08") = {
+    { 512, "", Psc_PollSeqStep, 100, 0, 1000 },
+    { 534, "", Psc_PollSeqStep, 100, 0, 1000 },
+    { 536, "", Psc_PollSeqStep, 100, 0, 1000 },
+    { 0 },
+};
 
 void Psc_PollSeqStep(struct Psc *d, unsigned int status)
 {

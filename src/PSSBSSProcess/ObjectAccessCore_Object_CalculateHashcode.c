@@ -16,16 +16,16 @@ struct OAStrArrays {
     void **items;
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
-int StarRec_Crc32Update(int crc, const void *p, int len) __asm__("FUN_08048bd0");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int dynstring_init(dynstring_t **pds) __asm__("FUN_080fc438");
-int dynstring_deInit(dynstring_t **pds) __asm__("FUN_080fc518");
-int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...) __asm__("FUN_080fc56c");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
+int StarRec_Crc32Update(int crc, const void *p, int len) __asm__("StarRec_Crc32Update");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int dynstring_init(dynstring_t **pds) __asm__("dynstring_init");
+int dynstring_deInit(dynstring_t **pds) __asm__("dynstring_deInit");
+int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...) __asm__("dynstring_sprintf");
 int Unidb_Exec(void *db, const char *sql, char **err) __asm__("FUN_080b46d4");
 int Unidb_GetTable(void *db, const char *sql, char ***res, int *rows, int *cols, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeTable(char **res) __asm__("FUN_080b4ef8");
@@ -41,20 +41,6 @@ int ObjectAccessCore_OICmplx_GetFiltered(struct ObjectAccessCore *core, int obje
     __asm__("FUN_08078f4c");
 
 extern const char oa_emptySql[] __asm__("s_08282590");
-extern const char oa_fmtInt[] __asm__("s_08282cac");
-extern const char oa_errHashMutexWait[] __asm__("s_08282cb4");
-extern const char oa_sqlObjectTypeOf[] __asm__("s_08282d10");
-extern const char oa_errHashNotContact[] __asm__("s_08282d4c");
-extern const char oa_errHashNotFound[] __asm__("s_08282da8");
-extern const char oa_hashNoName[] __asm__("s_08282df0");
-extern const char oa_errHashMultipleNames[] __asm__("s_08282df8");
-extern const char oa_orderCategoryNumber[] __asm__("s_08282e48");
-extern const char oa_orderType[] __asm__("s_08282e68");
-extern const char oa_sqlObjectSetHashcode[] __asm__("s_08282e78");
-extern const char oa_sqlSelectHashProperty[] __asm__("s_08282eb0");
-extern const char oa_hashPropertyName[] __asm__("s_08282f88");
-extern const char oa_sqlInsertHashProperty[] __asm__("s_08282f94");
-extern const char oa_sqlUpdateHashProperty[] __asm__("s_0828302c");
 
 int ObjectAccessCore_Object_CalculateHashcode(struct ObjectAccessCore *core, int object, int *hashcode)
     __asm__("FUN_08076308");
@@ -99,9 +85,10 @@ int ObjectAccessCore_Object_CalculateHashcode(struct ObjectAccessCore *core, int
         ret = 8;
     else if (StarRec_PAL_MutexWait(core->mutex) != 0) {
         ret = 7;
-        ObjectAccessCore_LogError(core, oa_errHashMutexWait);
+        ObjectAccessCore_LogError(core,
+            "ObjectAccessCore_Object_CalculateHashcode(): function call StarRec_PAL_MutexWait() failed.");
     } else {
-        StarRec_PAL_sprintf(sql, oa_sqlObjectTypeOf, object);
+        StarRec_PAL_sprintf(sql, "select OBJECT_TYPE_SID from OBJECT where (OBJECT_PID=%d);", object);
         if (Unidb_GetTable(core->db, sql, &res, &nrow, &ncol, &err) != 0) {
             ret = 8;
             ObjectAccessCore_LogError(core, err);
@@ -111,11 +98,13 @@ int ObjectAccessCore_Object_CalculateHashcode(struct ObjectAccessCore *core, int
                 int type = StarRec_PAL_atoi32(res[1]);
                 if (type != 1 && type != 2) {
                     ret = 4;
-                    ObjectAccessCore_LogError(core, oa_errHashNotContact);
+                    ObjectAccessCore_LogError(core,
+                        "ObjectAccessCore_Object_CalculateHashcode(): object isn't a CONTACT or CALLSTACK record.");
                 }
             } else {
                 ret = 10;
-                ObjectAccessCore_LogError(core, oa_errHashNotFound);
+                ObjectAccessCore_LogError(core,
+                    "ObjectAccessCore_Object_CalculateHashcode(): object record not found.");
             }
             Unidb_FreeTable(res);
         }
@@ -124,7 +113,7 @@ int ObjectAccessCore_Object_CalculateHashcode(struct ObjectAccessCore *core, int
             if (ret == 1) {
                 switch (count) {
                 case 0:
-                    hash = StarRec_Crc32Update(hash, oa_hashNoName, StarRec_PAL_strlen(oa_hashNoName));
+                    hash = StarRec_Crc32Update(hash, "1\037\037\037\0370", StarRec_PAL_strlen("1\037\037\037\0370"));
                     break;
                 case 1:
                     if (arrays.items != 0)
@@ -132,7 +121,8 @@ int ObjectAccessCore_Object_CalculateHashcode(struct ObjectAccessCore *core, int
                     break;
                 default:
                     if (count != 1) {
-                        ObjectAccessCore_LogError(core, oa_errHashMultipleNames);
+                        ObjectAccessCore_LogError(core,
+                            "ObjectAccessCore_Object_CalculateHashcode(): multiple NAME_ITEM records found.");
                         ret = 10;
                     }
                 }
@@ -141,14 +131,15 @@ int ObjectAccessCore_Object_CalculateHashcode(struct ObjectAccessCore *core, int
         if (ret == 1) {
             ret = ObjectAccessCore_FreeStrArrays(&arrays, count);
             if (ret == 1)
-                ret = ObjectAccessCore_OICmplx_GetFiltered(core, object, 2, 0, oa_orderCategoryNumber, &arrays, &count);
+                ret = ObjectAccessCore_OICmplx_GetFiltered(core, object, 2, 0, "CATEGORY_ENUM ASC, NUMBER ASC", &arrays,
+                    &count);
         }
         for (i = 0; i < count && ret == 1 && arrays.items != 0; i++)
             ret = ObjectAccessCore_Object_RowHashcode(&hash, 2, 8, arrays.items[i]);
         if (ret == 1) {
             ret = ObjectAccessCore_FreeStrArrays(&arrays, count);
             if (ret == 1)
-                ret = ObjectAccessCore_OICmplx_GetFiltered(core, object, 5, 0, oa_orderType, &arrays, &count);
+                ret = ObjectAccessCore_OICmplx_GetFiltered(core, object, 5, 0, "TYPE_ENUM ASC", &arrays, &count);
         }
         for (i = 0; i < count && ret == 1 && arrays.items != 0; i++)
             ret = ObjectAccessCore_Object_RowHashcode(&hash, 5, 9, arrays.items[i]);
@@ -162,22 +153,24 @@ int ObjectAccessCore_Object_CalculateHashcode(struct ObjectAccessCore *core, int
         if (ret == 1) {
             ret = ObjectAccessCore_FreeStrArrays(&arrays, count);
             if (ret == 1)
-                ret = ObjectAccessCore_OICmplx_GetFiltered(core, object, 3, 0, oa_orderType, &arrays, &count);
+                ret = ObjectAccessCore_OICmplx_GetFiltered(core, object, 3, 0, "TYPE_ENUM ASC", &arrays, &count);
         }
         for (i = 0; i < count && ret == 1 && arrays.items != 0; i++)
             ret = ObjectAccessCore_Object_RowHashcode(&hash, 3, 4, arrays.items[i]);
         if (ret == 1) {
             ret = ObjectAccessCore_FreeStrArrays(&arrays, count);
             if (ret == 1) {
-                StarRec_PAL_sprintf(num, oa_fmtInt, hash);
-                StarRec_PAL_sprintf(sql, oa_sqlObjectSetHashcode, hash, object);
+                StarRec_PAL_sprintf(num, "%d", hash);
+                StarRec_PAL_sprintf(sql, "update OBJECT set HASHCODE=%d where (OBJECT_PID=%d);", hash, object);
                 if (Unidb_Exec(core->db, sql, &err) != 0) {
                     ret = 8;
                     ObjectAccessCore_FreeResult(&err);
                 } else if (hashcode != 0)
                     *hashcode = hash;
                 if (ret == 1) {
-                    if (dynstring_sprintf(ds, oa_sqlSelectHashProperty, object, oa_hashPropertyName) != 0)
+                    if (dynstring_sprintf(ds,
+                        "select DEVICE_PROPERTY_VALUE from DEVICE, DEVICE_PROPERTY, OBJECT where OBJECT.OBJECT_PID=%d and DEVICE_PID=OBJECT.DEVICE_SID and DEVICE_PROPERTY.DEVICE_SID=DEVICE_PID and DEVICE_PROPERTY.DEVICE_PROPERTY_NAME='%s';",
+                        object, "HASHCODE") != 0)
                         ret = 8;
                     else if (Unidb_GetTable(core->db, ds ? ds->buf : 0, &res, &nrow, &ncol, &err) != 0) {
                         ret = 8;
@@ -187,13 +180,17 @@ int ObjectAccessCore_Object_CalculateHashcode(struct ObjectAccessCore *core, int
                         if (nrow == 0) {
                             Unidb_FreeTable(res);
                             v = StarRec_Crc32Update(0, num, StarRec_PAL_strlen(num));
-                            if (dynstring_sprintf(ds, oa_sqlInsertHashProperty, oa_hashPropertyName, v, object) != 0)
+                            if (dynstring_sprintf(ds,
+                                "insert into DEVICE_PROPERTY(DEVICE_PROPERTY_NAME,DEVICE_PROPERTY_VALUE,DEVICE_SID) values('%s',%d,(select DEVICE_SID from OBJECT where OBJECT_PID=%d));",
+                                "HASHCODE", v, object) != 0)
                                 ret = 8;
                         } else if (nrow == 1) {
                             v = StarRec_PAL_atoi32(res[ncol]);
                             Unidb_FreeTable(res);
                             v = StarRec_Crc32Update(v, num, StarRec_PAL_strlen(num));
-                            if (dynstring_sprintf(ds, oa_sqlUpdateHashProperty, v, object, oa_hashPropertyName) != 0)
+                            if (dynstring_sprintf(ds,
+                                "update DEVICE_PROPERTY set DEVICE_PROPERTY_VALUE=%d where DEVICE_SID=(select DEVICE_SID from OBJECT where OBJECT_PID=%d) and DEVICE_PROPERTY_NAME='%s';",
+                                v, object, "HASHCODE") != 0)
                                 ret = 8;
                         } else {
                             ret = 7;

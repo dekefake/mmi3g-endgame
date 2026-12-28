@@ -69,10 +69,8 @@ struct MotV3Hfp {
 
 typedef void (*GPhoneIndCb)(void);
 
-extern char s_model[] __asm__("s_08358a7c");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 int GPhoneJob_QueryState(void *j, int *state) __asm__("FUN_0816740c");
 int GPhoneJob_SetState(void *j, int state) __asm__("FUN_08167426");
 int GPhoneTask_Init(struct GPhoneTaskList *l, struct GPhoneTask *tasks, int count,
@@ -173,7 +171,7 @@ int MotV3Hfp_Create(struct MotV3Hfp *d, struct GPhoneSrv *srv, struct MotV3HfpCf
         GPhoneInd_SetCallback(h->ind, 7, FUN_0818e20c);
         GPhoneInd_SetCallback(h->ind, 3, FUN_0818e298);
         GPhoneInd_SetCallback(h->ind, 10, FUN_0818e2e0);
-        if (GPhoneSrv_SetNumber(h->srv, s_model, 2, 3, 12) != 0)
+        if (GPhoneSrv_SetNumber(h->srv, "P001:V3", 2, 3, 12) != 0)
             ret = -525;
         h->open = 1;
         feat = GPhoneSrv_GetType(h->srv)->f10

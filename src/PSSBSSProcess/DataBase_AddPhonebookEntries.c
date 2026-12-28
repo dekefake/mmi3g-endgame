@@ -1,28 +1,16 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int *DataBase_GetDb(void) __asm__("FUN_080a63b4");
 int BasePlugin_PhonebookCheck(int pbId) __asm__("FUN_080a6774");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("FUN_08047334");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("GCFStrArray_Get");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
 int Unidb_GetTable(int id, const char *sql, char ***result, int *nrow, int *ncol, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeResult(int id, char **result) __asm__("FUN_080b4648");
 int Unidb_Exec(int id, const char *sql, char **err) __asm__("FUN_080b46d4");
 char *Unidb_Quote(const char *s) __asm__("FUN_080b4e64");
 void Unidb_Free(char *p) __asm__("FUN_080b455c");
 void DataBase_FreeResult(char **res) __asm__("FUN_080a6438");
-
-extern const char s_countFmt[] __asm__("s_082d1fcc");
-extern const char s_entriesTable[] __asm__("s_082d1ea8");
-extern const char s_pbId[] __asm__("s_082d1ec4");
-extern const char s_devPbId[] __asm__("s_082d1fe8");
-extern const char s_name[] __asm__("s_082d1ff4");
-extern const char s_number[] __asm__("s_082d1ffc");
-extern const char s_nrType[] __asm__("s_082d2004");
-extern const char s_cat[] __asm__("d_082d200c");
-extern const char s_class[] __asm__("s_082d2010");
-extern const char s_sound[] __asm__("s_082d2018");
-extern const char s_insertFmt[] __asm__("s_082d2020");
 
 int DataBase_AddPhonebookEntries(int pbId, void *entries) __asm__("FUN_080ac2c0");
 
@@ -67,7 +55,7 @@ int DataBase_AddPhonebookEntries(int pbId, void *entries)
         ncol = 0;
         table = 0;
         count = 0;
-        StarRec_PAL_sprintf(sql, s_countFmt, s_entriesTable);
+        StarRec_PAL_sprintf(sql, "SELECT COUNT(*) FROM %s; ", "sys_base_phonebook_entries");
         if (Unidb_GetTable(*db, sql, &table, &nrow, &ncol, &err) == 0) {
             if (nrow == 1)
                 count = StarRec_PAL_atoi32(table[ncol]);
@@ -113,8 +101,10 @@ int DataBase_AddPhonebookEntries(int pbId, void *entries)
                     q4 = Unidb_Quote(s4);
                     q5 = Unidb_Quote(s5);
                     q6 = Unidb_Quote(s6);
-                    StarRec_PAL_sprintf(sql, s_insertFmt, s_entriesTable, s_pbId, s_devPbId, s_name, s_number, s_nrType,
-                                        s_cat, s_class, s_sound, pbId, q0, q1, q2, q3, q4, q5, q6);
+                    StarRec_PAL_sprintf(sql,
+                        "INSERT INTO %s (%s,%s,%s,%s,%s,%s,%s,%s) VALUES(%d,'%s','%s','%s','%s','%s',%s,'%s');",
+                        "sys_base_phonebook_entries", "PB_ID", "DEVPB_ID", "NAME", "NUMBER", "NR_TYPE",
+                                        "CAT", "CLASS", "SOUND", pbId, q0, q1, q2, q3, q4, q5, q6);
                     if (Unidb_Exec(*db, sql, &err) != 0) {
                         ret = 3;
                         DataBase_FreeResult(&err);

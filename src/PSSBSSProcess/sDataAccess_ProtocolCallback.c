@@ -67,45 +67,19 @@ struct ProtocolCmd {
     int arg[4];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, int n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, int n) __asm__("StarRec_PAL_memset");
 int Protocol_write(int protocol, struct ProtocolCmd *cmd) __asm__("FUN_080ae710");
 int DataAccess_Handle_PBEntryEvent(struct DataAccess *da, int type, char *entry, int index, int arg)
     __asm__("FUN_08069a7c");
 int PhoneVendor_toStr(int v, const char **out) __asm__("FUN_08062600");
 int PhoneModel_toStr(int v, const char **out) __asm__("FUN_0806261c");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int DataAccess_BssServiceReadAbort_SendCall(struct DataAccess *da, const char *pSysCallName) __asm__("FUN_080baeb8");
 int DataAccess_BssIrmcAbort_SendCall(struct DataAccess *da, const char *pSysCallName) __asm__("FUN_080bb5bc");
 int DataAccess_SendGCFResp(struct DataAccess *c, void *gcf, const char *ident, const char *value) __asm__("FUN_08065c18");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-
-extern const char key_result[] __asm__("s_082664bc");
-extern const char s_OK[] __asm__("s_082664c4");
-extern const char s_PARAMETER_ERROR[] __asm__("s_082664d4");
-extern const char msg_badCbParam[] __asm__("s_082664f0");
-extern const char s_SYSTEM_ERROR[] __asm__("s_0826652c");
-extern const char msg_badData[] __asm__("s_08266544");
-extern const char msg_continueFailed[] __asm__("s_08266588");
-extern const char msg_badResp[] __asm__("s_082665e4");
-extern const char msg_vendorFailed[] __asm__("s_08266630");
-extern const char id_vendor[] __asm__("s_0826668c");
-extern const char msg_appendVendorFailed[] __asm__("s_08266694");
-extern const char msg_modelFailed[] __asm__("s_082666f4");
-extern const char id_model[] __asm__("s_08266750");
-extern const char msg_appendModelFailed[] __asm__("s_08266758");
-extern const char id_version[] __asm__("s_082667b8");
-extern const char msg_appendVersionFailed[] __asm__("s_082667c0");
-extern const char msg_prepareFailed[] __asm__("s_0826681c");
-extern const char msg_entryFailed[] __asm__("s_0826686c");
-extern const char msg_fbusAbortFailed[] __asm__("s_082668c4");
-extern const char s_ABORTED[] __asm__("s_08266924");
-extern const char msg_badAbortResp[] __asm__("s_08266938");
-extern const char msg_sendFailed[] __asm__("s_08266980");
-extern const char msg_irmcAbortFailed[] __asm__("s_082669d0");
-extern const char msg_badService[] __asm__("s_08266a28");
-extern const char s_NOT_SUPPORTED[] __asm__("s_08266a68");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
 
 void sDataAccess_ProtocolCallback(struct DA_ProtoEvent *ev, void *cbParam) __asm__("FUN_08062fa0");
 
@@ -140,7 +114,8 @@ static int sDataAccess_Prepare_GetModel_Result(struct DA_ProtoEvent *ev, struct 
         ret = 1;
     else if (resp == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badResp);
+        CDispatcher_SendError2Router(m->owner,
+            "sDataAccess_Prepare_GetModel_Result(), invalid parameter [pRespGCFStruct]");
     } else {
         m->state.phone.vendor = ev->data.a;
         m->state.phone.model = ev->data.b;
@@ -246,24 +221,29 @@ unknown:
         }
         if (PhoneVendor_toStr(vendor, &str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_vendorFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_Prepare_GetModel_Result(): function call DataAccess_PhoneVendorString() failed.");
         }
-        if (GCFStruct_AppendStringFV(resp, id_vendor, str) != 0) {
+        if (GCFStruct_AppendStringFV(resp, "vendor", str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_appendVendorFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_Prepare_GetModel_Result(): function call GCFStruct_AppendStringFV(vendor) failed.");
         } else if (PhoneModel_toStr(model, &str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_modelFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_Prepare_GetModel_Result(): function call DataAccess_PhoneModelString() failed.");
         }
-        if (GCFStruct_AppendStringFV(resp, id_model, str) != 0) {
+        if (GCFStruct_AppendStringFV(resp, "model", str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_appendModelFailed);
-        } else if (GCFStruct_AppendIntFV(resp, id_version, version) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_Prepare_GetModel_Result(): function call GCFStruct_AppendStringFV(model) failed.");
+        } else if (GCFStruct_AppendIntFV(resp, "version", version) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_appendVersionFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_Prepare_GetModel_Result(): function call GCFStruct_AppendIntFV(version) failed.");
         }
-        *key = key_result;
-        *value = s_OK;
+        *key = "result";
+        *value = "DA_RESULT_OK";
         m->state.phone.vendor = ev->data.a;
         m->state.phone.model = ev->data.b;
         m->state.phone.version = ev->data.c;
@@ -281,9 +261,9 @@ static int sIsNext(int n)
 void sDataAccess_ProtocolCallback(struct DA_ProtoEvent *ev, void *cbParam)
 {
     struct DataAccess *m = 0;
-    const char *key = key_result;
+    const char *key = "result";
     void *req = 0;
-    const char *value = s_OK;
+    const char *value = "DA_RESULT_OK";
     int send = 1;
     int has;
 
@@ -291,22 +271,22 @@ void sDataAccess_ProtocolCallback(struct DA_ProtoEvent *ev, void *cbParam)
     if (m == 0)
         return;
     if (ev == 0) {
-        value = s_PARAMETER_ERROR;
-        CDispatcher_SendError2Router(m->owner, msg_badCbParam);
+        value = "DA_RESULT_PARAMETER_ERROR";
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_ProtocolCallback(), invalid parameter [cbParam]");
         return;
     }
     if (m->pendingReq != 0)
         req = m->pendingReq;
     if (ev->type == 0) {
         m->state.protocol = 4;
-        value = s_OK;
+        value = "DA_RESULT_OK";
     } else if (ev->type == 1) {
         m->state.protocol = 7;
         m->state.f08 = 9;
-        value = s_OK;
+        value = "DA_RESULT_OK";
     } else if (ev->type == 2) {
         if (ev->subtype != 4)
-            value = s_SYSTEM_ERROR;
+            value = "DA_RESULT_SYSTEM_ERROR";
         else {
             int type = sIsNext(m->state.count);
             if (&ev->data != 0) {
@@ -314,42 +294,48 @@ void sDataAccess_ProtocolCallback(struct DA_ProtoEvent *ev, void *cbParam)
                 m->state.count++;
                 if (DataAccess_Handle_PBEntryEvent(m, type, m->state.buf + ev->data.a * 0x148, m->state.entry, 0)
                     != 0) {
-                    value = s_SYSTEM_ERROR;
-                    CDispatcher_SendError2Router(m->owner, msg_entryFailed);
+                    value = "DA_RESULT_SYSTEM_ERROR";
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_ProtocolCallback(), function call DataAccess_Handle_PBEntryEvent() failed");
                 } else
                     send = 0;
             } else {
                 __asm__ ("" : : "r" (type));
-                value = s_SYSTEM_ERROR;
-                CDispatcher_SendError2Router(m->owner, msg_badData);
+                value = "DA_RESULT_SYSTEM_ERROR";
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_ProtocolCallback(), invalid parameter [dataReceivedPar]");
 
             }
         }
     } else if (ev->type == 3) {
         if (ev->subtype != 4)
-            value = s_SYSTEM_ERROR;
+            value = "DA_RESULT_SYSTEM_ERROR";
         else if (sDataAccess_GetPhoneBooks_Continue(m) != 0) {
-            value = s_SYSTEM_ERROR;
-            CDispatcher_SendError2Router(m->owner, msg_continueFailed);
+            value = "DA_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_ProtocolCallback(), function call sDataAccess_GetPhoneBooks_Continue() failed");
         } else
             send = 0;
     } else if (ev->type == 4) {
         switch (ev->subtype) {
         case 2:
             if (sDataAccess_Prepare_GetModel_Result(ev, m, req, &key, &value) != 0)
-                CDispatcher_SendError2Router(m->owner, msg_prepareFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_ProtocolCallback(), sDataAccess_Prepare_GetModel_Result() failure");
             else
                 send = 1;
             break;
         case 4:
         case 5:
             if (DataAccess_Handle_PBEntryEvent(m, 2, 0, m->state.entry, 0) != 0) {
-                value = s_SYSTEM_ERROR;
-                CDispatcher_SendError2Router(m->owner, msg_entryFailed);
+                value = "DA_RESULT_SYSTEM_ERROR";
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_ProtocolCallback(), function call DataAccess_Handle_PBEntryEvent() failed");
             } else {
                 if (m->state.mode == 1 && m->fbus->active == 1) {
                     if (DataAccess_BssServiceReadAbort_SendCall(m, m->fbusAbortName) != 0)
-                        CDispatcher_SendError2Router(m->owner, msg_fbusAbortFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDataAccess_ProtocolCallback(), DataAccess_BssServiceReadAbort_SendCall(fbusReadAbort) failed.");
                     send = 1;
                 } else
                     send = 1;
@@ -358,60 +344,64 @@ void sDataAccess_ProtocolCallback(struct DA_ProtoEvent *ev, void *cbParam)
             break;
         case 0:
         case 1:
-            value = s_OK;
+            value = "DA_RESULT_OK";
             break;
         case 9:
-            value = s_OK;
+            value = "DA_RESULT_OK";
             break;
         default:
-            value = s_NOT_SUPPORTED;
+            value = "DA_RESULT_NOT_SUPPORTED";
             break;
         }
     } else if (ev->type == 5)
-        value = s_SYSTEM_ERROR;
+        value = "DA_RESULT_SYSTEM_ERROR";
     else if (ev->type == 6) {
         if (m->state.mode == 1)
             ;
         else if (m->state.mode == 2)
             ;
         else if (m->state.mode == 0)
-            value = s_ABORTED;
+            value = "DA_RESULT_ABORTED";
     } else if (ev->type == 7)
-        value = s_NOT_SUPPORTED;
+        value = "DA_RESULT_NOT_SUPPORTED";
     else if (ev->type == 8) {
         if ((unsigned int)m->state.mode <= 2) {
             if (m->abortReq == 0)
-                CDispatcher_SendError2Router(m->owner, msg_badAbortResp);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_ProtocolCallback(): invalid pRespGCFStruct(abortSysCall) ");
             else {
-                if (DataAccess_SendGCFResp(m, m->abortReq, key_result, s_OK) != 0) {
-                    CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                if (DataAccess_SendGCFResp(m, m->abortReq, "result", "DA_RESULT_OK") != 0) {
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_ProtocolCallback(): function call DataAccess_SendGCFResp() failed.");
                     GCFStruct_FreeGCFStruct(m->abortReq);
                 }
                 m->abortCmd = 0xff;
                 m->abortReq = 0;
                 m->abortArg = 0;
             }
-            value = s_ABORTED;
+            value = "DA_RESULT_ABORTED";
             send = 1;
             if (m->state.mode == 0 && m->irmc->active == 1) {
                 if (DataAccess_BssIrmcAbort_SendCall(m, m->irmcAbortName) != 0)
-                    CDispatcher_SendError2Router(m->owner, msg_irmcAbortFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_ProtocolCallback(), DataAccess_Call_PhoneBookCancelCB(irmcAbort) failed.");
                 send = 0;
             }
         } else
-            CDispatcher_SendError2Router(m->owner, msg_badService);
+            CDispatcher_SendError2Router(m->owner, "sDataAccess_ProtocolCallback(): invalid btService (not handled)");
     } else if (ev->type == 9)
-        value = s_SYSTEM_ERROR;
+        value = "DA_RESULT_SYSTEM_ERROR";
     else if (ev->type == 10)
-        value = s_SYSTEM_ERROR;
+        value = "DA_RESULT_SYSTEM_ERROR";
     else if (ev->type == 11)
-        value = s_SYSTEM_ERROR;
+        value = "DA_RESULT_SYSTEM_ERROR";
     else
-        value = s_NOT_SUPPORTED;
+        value = "DA_RESULT_NOT_SUPPORTED";
     has = req != 0;
     if (send & has) {
         if (DataAccess_SendGCFResp(m, req, key, value) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_ProtocolCallback(): function call DataAccess_SendGCFResp() failed.");
             GCFStruct_FreeGCFStruct(req);
         }
         m->pendingCmd = 0;

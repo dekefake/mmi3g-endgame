@@ -40,7 +40,7 @@ int btport_flowOn(struct btport *p) __asm__("FUN_0820ba50");
 unsigned int obex_linkConnect(struct obex_link *l) __asm__("FUN_081e7e04");
 
 int obex_linkSniff(struct obex_link *l) __asm__("FUN_081e7ee4");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int btport_listen(struct btport *p, void *arg) __asm__("FUN_0820b8b4");
 int btport_destroy(struct btport **pp, unsigned char *ch) __asm__("FUN_0820b7e8");
 int btpc_lnkDrop(struct btpc *p, int link) __asm__("FUN_081f077c");

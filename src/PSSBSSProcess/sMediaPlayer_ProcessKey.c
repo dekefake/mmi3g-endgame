@@ -12,12 +12,9 @@ struct KeyIndication_evt {
     unsigned int action;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sMediaPlayer_SendCommand_Event(struct MediaPlayer *mp, int command) __asm__("FUN_0822f4dc");
 int sMediaPlayer_ProcessKey(struct MediaPlayer *mp, struct KeyIndication_evt *evt) __asm__("FUN_0822ebc4");
-
-extern const char msg_invalidEvtData[] __asm__("s_08398880");
-extern const char msg_illegalKey[] __asm__("s_083988bc");
 
 int sMediaPlayer_ProcessKey(struct MediaPlayer *mp, struct KeyIndication_evt *evt)
 {
@@ -28,7 +25,7 @@ int sMediaPlayer_ProcessKey(struct MediaPlayer *mp, struct KeyIndication_evt *ev
     if (mp == 0)
         ret = 5;
     else if (evt == 0) {
-        CDispatcher_SendError2Router(mp->owner, msg_invalidEvtData);
+        CDispatcher_SendError2Router(mp->owner, "sMediaPlayer_ProcessKey(), invalid parameter \"pEvtData\".");
         ret = 5;
     } else if (mp->notPlayer == 1) {
         switch (evt->key) {
@@ -170,7 +167,7 @@ int sMediaPlayer_ProcessKey(struct MediaPlayer *mp, struct KeyIndication_evt *ev
             }
             break;
         default:
-            CDispatcher_SendError2Router(mp->owner, msg_illegalKey);
+            CDispatcher_SendError2Router(mp->owner, "sMediaPlayer_ProcessKey(), illegal key");
             ret = 3;
             break;
         }

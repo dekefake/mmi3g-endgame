@@ -85,8 +85,7 @@ struct smlc_putView {
     void *meta;
 };
 
-extern struct smlc_itemMeta smlc_devInfMeta __asm__("d_083b7075+3263");
-extern const char s_devInfType[] __asm__("s_082e5f34");
+struct smlc_itemMeta smlc_devInfMeta __asm__("d_083b7d34");
 
 unsigned short bt_os_strlen(const char *s) __asm__("FUN_081d5cac");
 void wbxml_StrSetUInt(struct wbxml_in *s, unsigned int v) __asm__("FUN_080da144");
@@ -130,7 +129,7 @@ struct smlc_itemPkt *smlc_ItemCreate(struct smlc_itemSrc *n)
     case 0x1c:
         pkt->a.kind = 0x1c;
         list = &pkt->u.put.list;
-        smlc_devInfMeta.format.data = (char *)s_devInfType;
+        smlc_devInfMeta.format.data = (char *)"application/vnd.syncml-devinf+wbxml";
         smlc_devInfMeta.format.len = 36;
         data = n->data;
         ((struct smlc_putView *)pkt)->meta = &smlc_devInfMeta;
@@ -143,7 +142,7 @@ struct smlc_itemPkt *smlc_ItemCreate(struct smlc_itemSrc *n)
     case 0x21:
         pkt->a.kind = 0x21;
         list = &pkt->u.put.list;
-        smlc_devInfMeta.format.data = (char *)s_devInfType;
+        smlc_devInfMeta.format.data = (char *)"application/vnd.syncml-devinf+wbxml";
         smlc_devInfMeta.format.len = 36;
         data = n->data;
         ((struct smlc_putView *)pkt)->meta = &smlc_devInfMeta;
@@ -158,7 +157,7 @@ struct smlc_itemPkt *smlc_ItemCreate(struct smlc_itemSrc *n)
         list = &pkt->u.res.list;
         pkt->u.res.data.data = n->target;
         pkt->u.res.data.len = bt_os_strlen(pkt->u.res.data.data) + 1;
-        smlc_devInfMeta.format.data = (char *)s_devInfType;
+        smlc_devInfMeta.format.data = (char *)"application/vnd.syncml-devinf+wbxml";
         smlc_devInfMeta.format.len = 36;
         pkt->u.res.meta = &smlc_devInfMeta;
         pkt->u.res.loc.data = (char *)smlc.locUri;

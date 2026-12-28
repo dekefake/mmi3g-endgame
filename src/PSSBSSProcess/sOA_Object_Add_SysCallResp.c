@@ -18,50 +18,46 @@ struct OA_sysCall {
     int f44;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int OAResult_toStr(int v, const char **out) __asm__("FUN_080c0bc4");
 int sOA_Object_Add_SysCallResp(struct OA_sysCall *pData) __asm__("FUN_08070e08");
-
-extern const char str_systemError[] __asm__("s_0827a5f8");
-extern const char msg_invalidOA[] __asm__("s_0827ba48");
-extern const char msg_invalidResp[] __asm__("s_0827ba88");
-extern const char msg_resultStr[] __asm__("s_0827bad4");
-extern const char str_ident[] __asm__("s_0827a4fc");
-extern const char msg_appendIdent[] __asm__("s_0827bb24");
-extern const char str_result[] __asm__("s_0827a5f0");
-extern const char msg_appendResult[] __asm__("s_0827bb74");
-extern const char msg_send[] __asm__("s_0827bbc8");
 
 int sOA_Object_Add_SysCallResp(struct OA_sysCall *pData)
 {
     int ret;
-    const char *resultStr = str_systemError;
+    const char *resultStr = "OA_RESULT_SYSTEM_ERROR";
 
     if (pData == 0) {
         ret = 1;
     } else if (pData->pOA == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pData->pOA->owner, msg_invalidOA);
+        CDispatcher_SendError2Router(pData->pOA->owner,
+            "sOA_Object_Add_SysCallResp(), invalid parameter \"pData->pOA\".");
     } else if (pData->pRespGCFStruct == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pData->pOA->owner, msg_invalidResp);
+        CDispatcher_SendError2Router(pData->pOA->owner,
+            "sOA_Object_Add_SysCallResp(), invalid parameter \"pData->pRespGCFStruct\".");
     } else {
         if (OAResult_toStr(pData->f44, &resultStr) != 0) {
-            resultStr = str_systemError;
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_resultStr);
+            resultStr = "OA_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_Object_Add_SysCallResp(), function OA_ObjectAccessResultString() failed.");
         }
-        if (GCFStruct_AppendIntFV(pData->pRespGCFStruct, str_ident, pData->f8) != 0) {
-            resultStr = str_systemError;
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_appendIdent);
+        if (GCFStruct_AppendIntFV(pData->pRespGCFStruct, "object_id", pData->f8) != 0) {
+            resultStr = "OA_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_Object_Add_SysCallResp(), function GCFStruct_AppendIntFV(device_id) failed.");
         }
-        if (GCFStruct_AppendIdentFV(pData->pRespGCFStruct, str_result, resultStr) != 0)
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_appendResult);
+        if (GCFStruct_AppendIdentFV(pData->pRespGCFStruct, "result", resultStr) != 0)
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_Object_Add_SysCallResp(), function call GCFStruct_AppendIdentFV(result) failed.");
         if (CDispatcher_SendGCFStruct2Router(pData->pOA->owner, pData->pRespGCFStruct) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_send);
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_Object_Add_SysCallResp(), function call CDispatcher_SendGCFStruct2Router() failed.");
         } else {
             pData->pRespGCFStruct = 0;
             ret = 0;

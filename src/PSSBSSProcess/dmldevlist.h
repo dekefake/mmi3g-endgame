@@ -25,17 +25,17 @@ struct DmlMgrDeviceList {
     struct DmlMgrDevice *devices;
 };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *StarRec_PAL_fopen(const char *path, const char *mode) __asm__("FUN_080491b8");
-int StarRec_PAL_fclose(void *fp) __asm__("FUN_0804767c");
-unsigned int StarRec_Crc32Calc(const void *p, unsigned int len) __asm__("FUN_08046ba8");
-unsigned int StarRec_PAL_fread(void *p, unsigned int size, unsigned int n, void *fp) __asm__("FUN_08048188");
-unsigned int StarRec_PAL_fwrite(const void *p, unsigned int size, unsigned int n, void *fp) __asm__("FUN_08047510");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *StarRec_PAL_fopen(const char *path, const char *mode) __asm__("StarRec_PAL_fopen");
+int StarRec_PAL_fclose(void *fp) __asm__("StarRec_PAL_fclose");
+unsigned int StarRec_Crc32Calc(const void *p, unsigned int len) __asm__("StarRec_Crc32Calc");
+unsigned int StarRec_PAL_fread(void *p, unsigned int size, unsigned int n, void *fp) __asm__("StarRec_PAL_fread");
+unsigned int StarRec_PAL_fwrite(const void *p, unsigned int size, unsigned int n, void *fp) __asm__("StarRec_PAL_fwrite");
 
 int DmlMgrDeviceList_Destroy(struct DmlMgrDeviceList **pp) __asm__("FUN_0804abcc");
 int DmlMgrDeviceList_InitDevice(struct DmlMgrDevice *d) __asm__("FUN_0804ac14");

@@ -32,18 +32,18 @@ struct VCardMsg {
     int cmd;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_MsgQueueReceive(void *q, struct VCardMsg **msg) __asm__("FUN_08047adc");
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_LL_isEmpty(void *list, int *empty) __asm__("FUN_08047628");
-int StarRec_LL_getFirst(void *list, struct OppObject **item) __asm__("FUN_080480fc");
-int StarRec_LL_getLast(void *list, struct OppObject **item) __asm__("FUN_080488dc");
-int StarRec_LL_removeLast(void *list) __asm__("FUN_08047d98");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_MsgQueueReceive(void *q, struct VCardMsg **msg) __asm__("MsgQueue_ReceiveMsg");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_LL_isEmpty(void *list, int *empty) __asm__("StarRec_LL_isEmpty");
+int StarRec_LL_getFirst(void *list, struct OppObject **item) __asm__("StarRec_LL_getFirst");
+int StarRec_LL_getLast(void *list, struct OppObject **item) __asm__("StarRec_LL_getLast");
+int StarRec_LL_removeLast(void *list) __asm__("StarRec_LL_removeLast");
 int RingBuf_Write(struct RingBuf *r, const char *src, unsigned int n) __asm__("FUN_08051bb8");
 int RingBuf_Reset(struct RingBuf *r) __asm__("FUN_08051b7c");
 int RingBuf_GetCount(struct RingBuf *r, int *count) __asm__("FUN_08051b98");
@@ -53,27 +53,6 @@ int VCard_ServiceDisconnect_Event(struct VCard *vc, const char *service) __asm__
 int VCard_SendEvntRecvStatus(struct VCard *vc, const char *name, int id, int status, int last) __asm__("FUN_0804ee9c");
 int sVCard_OppObject_Trigger(struct VCard *vc) __asm__("FUN_0804d3bc");
 int VCard_ProcessThread(struct VCard *vc) __asm__("FUN_0804d7cc");
-
-extern const char msg_receive[] __asm__("s_082437e4");
-extern const char msg_mutexWait[] __asm__("s_08243828");
-extern const char msg_isEmpty[] __asm__("s_08243870");
-extern const char msg_rdIsEmpty[] __asm__("s_082438b4");
-extern const char msg_rdSignal[] __asm__("s_08243918");
-extern const char str_codec[] __asm__("s_08243968");
-extern const char msg_rdRead[] __asm__("s_08243974");
-extern const char msg_rdWait[] __asm__("s_082439c0");
-extern const char msg_rdGetFirst[] __asm__("s_08243a0c");
-extern const char msg_rdWrite[] __asm__("s_08243a58");
-extern const char msg_rdNoObject[] __asm__("s_08243aa4");
-extern const char msg_getLast[] __asm__("s_08243af8");
-extern const char msg_getCount[] __asm__("s_08243b3c");
-extern const char msg_reset[] __asm__("s_08243b84");
-extern const char msg_dlGetLast[] __asm__("s_08243bc8");
-extern const char msg_dlNull[] __asm__("s_08243c14");
-extern const char msg_dlRemove[] __asm__("s_08243c48");
-extern const char msg_dlDestroy[] __asm__("s_08243c98");
-extern const char msg_dlDeleted[] __asm__("s_08243ce4");
-extern const char msg_mutexSignal[] __asm__("s_08243d00");
 
 static __inline__ int sVCard_OppObject_ReadData(struct VCard *const vc)
 {
@@ -88,30 +67,36 @@ static __inline__ int sVCard_OppObject_ReadData(struct VCard *const vc)
         ret = 5;
     else if (StarRec_LL_isEmpty(vc->opp.list, &empty) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(vc->owner, msg_rdIsEmpty);
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCard_OppObject_ReadData(), invalid operation because function call StarRec_LL_isEmpty() failed.");
     } else if (empty == 0) {
         if (StarRec_PAL_MutexSignal(vc->opp.mutex) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(vc->owner, msg_rdSignal);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCard_OppObject_ReadData(), function call StarRec_PAL_MutexSignal() failed.");
         } else {
-            if (VCard_BssOppRead_Call(vc, vc->handle, str_codec, &order, &data) == 1) {
+            if (VCard_BssOppRead_Call(vc, vc->handle, "CODEC_HEX", &order, &data) == 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(vc->owner, msg_rdRead);
+                CDispatcher_SendError2Router(vc->owner,
+                    "sVCard_OppObject_ReadData(), function call VCard_BssOppRead_Call() failed.");
             }
             if (StarRec_PAL_MutexWait(vc->opp.mutex) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(vc->owner, msg_rdWait);
+                CDispatcher_SendError2Router(vc->owner,
+                    "sVCard_OppObject_ReadData(), function call StarRec_PAL_MutexWait() failed.");
             }
         }
         if (ret == 1) {
             if (StarRec_LL_getFirst(vc->opp.list, &obj) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(vc->owner, msg_rdGetFirst);
+                CDispatcher_SendError2Router(vc->owner,
+                    "sVCard_OppObject_ReadData(), function call StarRec_LL_getFirst() failed.");
             } else {
                 len = StarRec_PAL_strlen(data);
                 if (len != 0) {
                     if (RingBuf_Write(obj->ring, data, len) != 0)
-                        CDispatcher_SendError2Router(vc->owner, msg_rdWrite);
+                        CDispatcher_SendError2Router(vc->owner,
+                            "sVCard_OppObject_ReadData(), function call ExpRingBuffer_Write() failed.");
                     else
                         vc->opp.size += len;
                 } else
@@ -123,7 +108,8 @@ static __inline__ int sVCard_OppObject_ReadData(struct VCard *const vc)
             internStarRec_PAL_free(data);
     } else {
         ret = 5;
-        CDispatcher_SendError2Router(vc->owner, msg_rdNoObject);
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCard_OppObject_ReadData(), can't save read data, bacause no OPP object available.");
     }
     return ret;
 }
@@ -134,17 +120,20 @@ static __inline__ void sVCard_OppObject_DeleteLast(struct VCard *const vc)
 
     if (vc != 0) {
         if (StarRec_LL_getLast(vc->opp.list, &obj) != 0)
-            CDispatcher_SendError2Router(vc->owner, msg_dlGetLast);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCard_OppObject_DeleteLast(), function call StarRec_LL_getLast() failed.");
         else if (obj == 0)
-            CDispatcher_SendError2Router(vc->owner, msg_dlNull);
+            CDispatcher_SendError2Router(vc->owner, "sVCard_OppObject_DeleteLast(), pOppObject is NULL.");
         else if (StarRec_LL_removeLast(vc->opp.list) != 0)
-            CDispatcher_SendError2Router(vc->owner, msg_dlRemove);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCard_OppObject_DeleteLast(), function call StarRec_LL_removeLast() failed.");
         else {
             if (RingBuf_Destroy(&obj->ring) != 0)
-                CDispatcher_SendError2Router(vc->owner, msg_dlDestroy);
+                CDispatcher_SendError2Router(vc->owner,
+                    "sVCard_OppObject_DeleteLast(), function call ExpRingBuffer_DeInit() failed.");
             internStarRec_PAL_free(obj);
             obj = 0;
-            CDispatcher_SendInfo2Router(vc->owner, msg_dlDeleted);
+            CDispatcher_SendInfo2Router(vc->owner, "VCard: delete OPP object.");
         }
     }
 }
@@ -163,17 +152,20 @@ int VCard_ProcessThread(struct VCard *const vc)
     if (vc != 0) {
         do {
             if (StarRec_PAL_MsgQueueReceive(vc->opp.msgQueue, &msg) != 0)
-                CDispatcher_SendError2Router(vc->owner, msg_receive);
+                CDispatcher_SendError2Router(vc->owner,
+                    "VCard_ProcessThread(), function call MsgQueue_ReceiveMsg() failed.");
             else if (msg == 0)
                 run = 0;
             else {
                 switch (cmd = msg->cmd) {
                 case 1:
                 if (StarRec_PAL_MutexWait(vc->opp.mutex) != 0)
-                    CDispatcher_SendError2Router(vc->owner, msg_mutexWait);
+                    CDispatcher_SendError2Router(vc->owner,
+                        "VCard_ProcessThread(), function call StarRec_PAL_MutexWait() failed.");
                 else {
                     if (StarRec_LL_isEmpty(vc->opp.list, &empty) != 0)
-                        CDispatcher_SendError2Router(vc->owner, msg_isEmpty);
+                        CDispatcher_SendError2Router(vc->owner,
+                            "VCard_ProcessThread(), function call StarRec_LL_isEmpty() failed.");
                     else if (empty == 1) {
                         if (vc->opp.disconnected == 1 && vc->opp.notified == 0) {
                             VCard_ServiceDisconnect_Event(vc, vc->service);
@@ -193,9 +185,11 @@ int VCard_ProcessThread(struct VCard *const vc)
                                 trigger = 1;
                         }
                         if (StarRec_LL_getLast(vc->opp.list, &obj) != 0)
-                            CDispatcher_SendError2Router(vc->owner, msg_getLast);
+                            CDispatcher_SendError2Router(vc->owner,
+                                "VCard_ProcessThread(), function call StarRec_LL_getLast(1) failed.");
                         else if (RingBuf_GetCount(obj->ring, &count) != 0)
-                            CDispatcher_SendError2Router(vc->owner, msg_getCount);
+                            CDispatcher_SendError2Router(vc->owner,
+                                "VCard_ProcessThread(), function call ExpRingBuffer_GetCount() failed.");
                         else {
                             if ((obj->flags & 31) == 2) {
                                 VCard_SendEvntRecvStatus(vc, obj->name, obj->id, 1, 1);
@@ -207,7 +201,8 @@ int VCard_ProcessThread(struct VCard *const vc)
                             }
                             if ((obj->flags & 31) == 7 && count != 0) {
                                 if (RingBuf_Reset(obj->ring) != 0)
-                                    CDispatcher_SendError2Router(vc->owner, msg_reset);
+                                    CDispatcher_SendError2Router(vc->owner,
+                                        "VCard_ProcessThread(), function call ExpRingBuffer_Reset() failed.");
                                 else {
                                     vc->opp.size -= count;
                                     trigger = 1;
@@ -230,7 +225,8 @@ int VCard_ProcessThread(struct VCard *const vc)
                             sVCard_OppObject_Trigger(vc);
                     }
                     if (StarRec_PAL_MutexSignal(vc->opp.mutex) != 0)
-                        CDispatcher_SendError2Router(vc->owner, msg_mutexSignal);
+                        CDispatcher_SendError2Router(vc->owner,
+                            "VCard_ProcessThread(), function call StarRec_PAL_MutexSignal() failed.");
                 }
                     break;
                 case 0:

@@ -48,23 +48,9 @@ struct BssGapSdapMsg {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_eo_msg[] __asm__("s_0836a344");
-extern const char s_eo_ud[] __asm__("s_0836a368");
-extern const char s_eo_startup[] __asm__("s_0836a388");
-extern const char s_eo_bdm[] __asm__("s_0836a3ac");
-extern const char s_os_inval[] __asm__("s_0836a3cc");
-extern const char s_sdapPath[] __asm__("s_0836a3fc");
-extern const char s_os_open[] __asm__("s_0836a40c");
-extern const char s_os_matrix[] __asm__("s_0836a434");
-extern const char s_eo_sdap[] __asm__("s_0836a468");
-extern const char s_eo_dlinit[] __asm__("s_0836a488");
-extern const char s_eo_dlfile[] __asm__("s_0836a4a8");
-extern const char s_eo_dlcb[] __asm__("s_0836a4d0");
-extern const char s_eo_evnt[] __asm__("s_0836a4fc");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 int BSS_Startup(void) __asm__("FUN_081a8c98");
 int BSS_Shutdown(void) __asm__("FUN_081a8d0c");
 int BssGap_CloseBDM(void) __asm__("FUN_081a9828");
@@ -93,16 +79,16 @@ static int OpenSDAP(struct BssGap *g)
     struct BssGapIoConfig cfg;
 
     if (g->sdap != 0)
-        CDispatcher_SendError2Router(g->owner, s_os_inval);
+        CDispatcher_SendError2Router(g->owner, "OpenSDAP(): invalid SDAP handle; must be NULL.");
     else {
         cfg.callback = BssGap_SdapCallback;
         cfg.ctx = g;
-        g->sdap = io_open(s_sdapPath, &cfg);
+        g->sdap = io_open("/dev/bt/sdap/", &cfg);
         if (g->sdap == 0)
-            CDispatcher_SendError2Router(g->owner, s_os_open);
+            CDispatcher_SendError2Router(g->owner, "OpenSDAP(): _io_open() for SDAP failed.");
         mx.type = 20;
         if (io_write(g->bdm, &mx, 0) != 0) {
-            CDispatcher_SendError2Router(g->owner, s_os_matrix);
+            CDispatcher_SendError2Router(g->owner, "OpenSDAP(): getting driver matrix for SDAP failed.");
             BssGap_CloseSDAP();
         } else {
             sm.type = 3;
@@ -123,39 +109,39 @@ void BssGap_ExecOpen(struct BssMsg *m)
     int i;
 
     if (m == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_eo_msg);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecOpen(): invalid message handle.");
         return;
     }
     g = m->arg;
     if (g != &bssgap) {
-        CDispatcher_SendError2Router(bssgap.owner, s_eo_ud);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecOpen(): invalid userdata.");
         return;
     }
     if (BSS_Startup() == 0) {
         BssGap_RemoveRequest(g->openReq->hdr->name);
-        CDispatcher_SendError2Router(g->owner, s_eo_startup);
-        BssGap_RespOpen(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "ExecOpen(): BSS_Startup() failed.");
+        BssGap_RespOpen("BSS_GAP_ERROR_DEFAULT");
         return;
     } else if (BssGap_OpenBDM() == 0) {
         BSS_Shutdown();
         BssGap_RemoveRequest(g->openReq->hdr->name);
-        CDispatcher_SendError2Router(g->owner, s_eo_bdm);
-        BssGap_RespOpen(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "ExecOpen(): OpenBDM() failed.");
+        BssGap_RespOpen("BSS_GAP_ERROR_DEFAULT");
         return;
     } else if (OpenSDAP(g) == 0) {
         BssGap_CloseBDM();
         BSS_Shutdown();
         BssGap_RemoveRequest(bssgap.openReq->hdr->name);
-        CDispatcher_SendError2Router(bssgap.owner, s_eo_sdap);
-        BssGap_RespOpen(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecOpen(): OpenSDAP() failed.");
+        BssGap_RespOpen("BSS_GAP_ERROR_DEFAULT");
         return;
     } else if (db_init() == 0) {
         BssGap_CloseSDAP();
         BssGap_CloseBDM();
         BSS_Shutdown();
         BssGap_RemoveRequest(bssgap.openReq->hdr->name);
-        CDispatcher_SendError2Router(bssgap.owner, s_eo_dlinit);
-        BssGap_RespOpen(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecOpen(): DL_init() failed.");
+        BssGap_RespOpen("BSS_GAP_ERROR_DEFAULT");
         return;
     } else if (bt_devSetFlag(bssgap.devListFile) == 0) {
         db_deinit();
@@ -163,8 +149,8 @@ void BssGap_ExecOpen(struct BssMsg *m)
         BssGap_CloseBDM();
         BSS_Shutdown();
         BssGap_RemoveRequest(bssgap.openReq->hdr->name);
-        CDispatcher_SendError2Router(bssgap.owner, s_eo_dlfile);
-        BssGap_RespOpen(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecOpen(): DL_setFilename() failed.");
+        BssGap_RespOpen("BSS_GAP_ERROR_DEFAULT");
         return;
     } else if (bt_devSetHandler(BssGap_DeviceListEventCB, &bssgap) == 0) {
         db_deinit();
@@ -172,12 +158,12 @@ void BssGap_ExecOpen(struct BssMsg *m)
         BssGap_CloseBDM();
         BSS_Shutdown();
         BssGap_RemoveRequest(bssgap.openReq->hdr->name);
-        CDispatcher_SendError2Router(bssgap.owner, s_eo_dlcb);
-        BssGap_RespOpen(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecOpen(): DL_registerCallback() failed.");
+        BssGap_RespOpen("BSS_GAP_ERROR_DEFAULT");
         return;
     } else {
         if (bssgap.evnt != 0 && BssGap_EvntSendData() == 0) {
-            CDispatcher_SendInfo2Router(bssgap.owner, s_eo_evnt);
+            CDispatcher_SendInfo2Router(bssgap.owner, "ExecOpen(): EvntSendData() failed.");
             return;
         }
         for (i = 1; i <= bssgap.nconn; i++)

@@ -13,7 +13,7 @@ struct ATCmd_Csca {
 
 int AT_ParamString(void *args, int idx, char *buf, int len, unsigned int *outlen) __asm__("FUN_08158330");
 void AT_HexDecode(char *s) __asm__("FUN_08114c74");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
 int AT_ParamInt(void *args, int idx, unsigned int *out) __asm__("FUN_0815852c");
 int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len) __asm__("FUN_081074e4");
 void AT_Error(struct ATCtx *at, unsigned int code) __asm__("FUN_08114bf8");

@@ -1,12 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-strict-aliasing -fno-gcse */
 #include "oppclient.h"
 
-extern const char key_length[] __asm__("s_0837a47c");
-extern const char key_type[] __asm__("s_0837a484");
-extern const char key_name[] __asm__("s_0837a48c");
-extern const char key_result[] __asm__("s_0837a458");
-extern const char BSS_OPPCLIENT_ERROR_DEFAULT[] __asm__("s_0837a460");
-
 static inline int oppclient_io_push(struct oppclient *self, int length, const char *type, const char *name)
 {
     struct oppclient_msg msg;
@@ -39,9 +33,9 @@ int OPPCLIENT_callPushCb(struct oppclient_module *m, struct gcf_header *req)
     } else {
         oppclient_getGcfParamHandle(m, (int *)req, &handle);
     }
-    if (GCFStruct_GetInteger((int *)req, key_length, &length) != 0) {
+    if (GCFStruct_GetInteger((int *)req, "length", &length) != 0) {
         ret = 1;
-    } else if (GCFStruct_GetString(req, key_type, &type) == 0 && GCFStruct_GetString(req, key_name, &name) == 0) {
+    } else if (GCFStruct_GetString(req, "type", &type) == 0 && GCFStruct_GetString(req, "name", &name) == 0) {
         inst = &m->instances[handle - 1];
         if (inst->state != 0 && inst->io != 0 && inst->f12 != 0 && inst->data == 0 && inst->pending[2] == 0
             && inst->pending[3] == 0) {
@@ -53,7 +47,7 @@ int OPPCLIENT_callPushCb(struct oppclient_module *m, struct gcf_header *req)
         }
     }
     if (resp != 0 && !sent) {
-        ret = oppclient_sendGCFResp(m, resp, key_result, BSS_OPPCLIENT_ERROR_DEFAULT);
+        ret = oppclient_sendGCFResp(m, resp, "result", "BSS_OPPCLIENT_ERROR_DEFAULT");
         resp = 0;
     }
     bss_unlock();

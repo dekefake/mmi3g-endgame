@@ -1,10 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-
-extern const char msg_invalid_param[] __asm__("s_08255214");
-extern const char key_value[] __asm__("s_08253630");
-extern const char msg_append_failed[] __asm__("s_08255264");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 
 struct PBReq {
     void *owner;
@@ -22,10 +18,12 @@ int sPB_BssFbusClose_callDataComposeFunc(void *pCallGCFStruct, void *pData)
         ret = 2;
     else if (pCallGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pReq->owner, msg_invalid_param);
-    } else if (GCFStruct_AppendIntFV(pCallGCFStruct, key_value, pReq->value) != 0) {
+        CDispatcher_SendError2Router(pReq->owner,
+            "sPB_BssFbusClose_callDataComposeFunc(), invalid parameter \"ppCallGCFStruct\".");
+    } else if (GCFStruct_AppendIntFV(pCallGCFStruct, "handle", pReq->value) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->owner, msg_append_failed);
+        CDispatcher_SendError2Router(pReq->owner,
+            "sPB_BssFbusClose_callDataComposeFunc(), GCFStruct_AppendIntFV(handle) failed.");
     }
     return ret;
 }

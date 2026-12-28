@@ -2,7 +2,7 @@
 #include "btprof.h"
 
 int bt_loadServices(void) __asm__("FUN_081d5cc4");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int bt_stackEnable(const char *name, int on) __asm__("FUN_082021c0");
 
 int BDM_EnableService(const char *name, int enable) __asm__("FUN_081d7948");

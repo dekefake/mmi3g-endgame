@@ -34,8 +34,6 @@ struct a2dp_sconn {
 
 typedef void (*a2dp_slotFn)(struct a2dp_wev *ev, void *ctx);
 
-extern const char str_empty[] __asm__("d_08385d6a+6");
-
 struct a2dp_sconn *a2dp_findByAddr(const char *key, void *list) __asm__("FUN_081d86c0");
 int btaudio_decodeHex(const char *str, void **out, int *outLen) __asm__("FUN_082053e4");
 int a2dp_connConnect(struct a2dp_conn *c, const char *addr, const char *name) __asm__("FUN_08203000");
@@ -297,7 +295,7 @@ static __inline__ int a2dp_writeConnect(struct a2dp_wmsg *msg, struct a2dp_ref *
             ev.resp = msg->resp;
             ev.status = 1;
             ev.type = 4;
-            ev.str = str_empty;
+            ev.str = "";
             if (typeOk == 0)
                 ev.reason = 27;
             else if (seidOk == 0)

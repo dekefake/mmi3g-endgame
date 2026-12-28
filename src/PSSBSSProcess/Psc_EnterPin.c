@@ -33,9 +33,7 @@ struct Psc {
     char cmd[4];
 };
 
-extern const char s_cpin[] __asm__("s_08357c10");
-
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneSrv_SetParam7(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815ae9c");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneTask_Add(void *l, void *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
@@ -52,7 +50,7 @@ static __inline__ void Psc_SendPin(struct Psc *d, struct GPhoneReq *req, unsigne
         s = &d->seq;
         if (s->job.state == 0) {
             cmd = d->cmd;
-            StarRec_PAL_sprintf(cmd, s_cpin, pin);
+            StarRec_PAL_sprintf(cmd, "AT+CPIN=\"%s\"\r", pin);
             s->job.cmd = cmd;
             s->job.cb = (void (*)(void *, unsigned int))Psc_EnterPinDone;
             GPhoneTask_Add(d->tasks, &d->seq.job, 500, 0, 45000);

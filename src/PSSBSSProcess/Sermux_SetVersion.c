@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct Sermux {
     char pad0[0x1c];
     int version;

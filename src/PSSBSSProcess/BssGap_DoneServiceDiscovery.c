@@ -54,19 +54,13 @@ extern const unsigned char uuid_bths[16] __asm__("d_0836c020");
 extern const unsigned char uuid_fbus_rfcomm[16] __asm__("d_0836c010");
 extern const unsigned char uuid_fbus_l2cap[16] __asm__("d_0836c000");
 extern const unsigned char uuid_syncml[16] __asm__("d_0836bff0");
-extern const char s_sd_calloc_profile[] __asm__("s_08368bac");
-extern const char s_sd_profile[] __asm__("s_08368c08");
-extern const char s_sd_profile_uuid[] __asm__("s_08368c48");
-extern const char s_sd_calloc_service[] __asm__("s_08368c80");
-extern const char s_sd_service_uuid[] __asm__("s_08368cd0");
-extern const char s_sd_evnt[] __asm__("s_08368d08");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_PAL_memcmp(const void *a, const void *b, int n) __asm__("FUN_080492ec");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_PAL_memcmp(const void *a, const void *b, int n) __asm__("StarRec_PAL_memcmp");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 unsigned bt_devIndex(const char *addr) __asm__("FUN_081e0994");
 struct BtDev *bt_devGet(unsigned i) __asm__("FUN_081e08c8");
 int bt_devSetList(const char *addr, unsigned n, const struct BssProfileEntry *data) __asm__("FUN_081e0c34");
@@ -144,14 +138,17 @@ void BssGap_DoneServiceDiscovery(const char *address, struct BssServiceList *ser
 
         profileList = internStarRec_PAL_calloc(profiles->count + bssgap.maxConn, 4);
         if (profileList == 0)
-            CDispatcher_SendError2Router(bssgap.owner, s_sd_calloc_profile);
+            CDispatcher_SendError2Router(bssgap.owner,
+                "DoneServiceDiscovery(): StarRec_PAL_calloc() for bluetooth profile descriptor list failed.");
         else {
             for (i = 0; i < profiles->count; i++) {
                 p = profiles->items[i];
                 if (p == 0)
-                    CDispatcher_SendError2Router(bssgap.owner, s_sd_profile);
+                    CDispatcher_SendError2Router(bssgap.owner,
+                        "DoneServiceDiscovery(): invalid bluetooth profile descriptor.");
                 else if ((u = p->uuid) == 0)
-                    CDispatcher_SendError2Router(bssgap.owner, s_sd_profile_uuid);
+                    CDispatcher_SendError2Router(bssgap.owner,
+                        "DoneServiceDiscovery(): invalid bluetooth profile uuid.");
                 else if (u->type == 0) {
                     profileList[nprofiles].uuid = u->v.u16;
                     profileList[nprofiles].version = p->version;
@@ -181,11 +178,13 @@ void BssGap_DoneServiceDiscovery(const char *address, struct BssServiceList *ser
         bt_devSetList(address, nprofiles, profileList);
         serviceList = internStarRec_PAL_calloc(services->count + bssgap.maxConn, 2);
         if (serviceList == 0)
-            CDispatcher_SendError2Router(bssgap.owner, s_sd_calloc_service);
+            CDispatcher_SendError2Router(bssgap.owner,
+                "DoneServiceDiscovery(): StarRec_PAL_calloc() for service class id list failed.");
         else {
             for (s = 0; s < services->count; s++) {
                 if (services->items[s] == 0)
-                    CDispatcher_SendError2Router(bssgap.owner, s_sd_service_uuid);
+                    CDispatcher_SendError2Router(bssgap.owner,
+                        "DoneServiceDiscovery(): invalid service class id uuid.");
                 else if (services->items[s]->type == 0)
                     serviceList[nservices++] = services->items[s]->v.u16;
                 else if (services->items[s]->type == 2) {
@@ -203,7 +202,7 @@ void BssGap_DoneServiceDiscovery(const char *address, struct BssServiceList *ser
         }
         bt_devSetList2(address, nservices, serviceList);
         if (BssGap_EvntServiceListChanged(address, nprofiles, profileList, nservices, serviceList) != 1)
-            CDispatcher_SendError2Router(bssgap.owner, s_sd_evnt);
+            CDispatcher_SendError2Router(bssgap.owner, "DoneServiceDiscovery(): EvntServiceListChanged() failed.");
         internStarRec_PAL_free(profileList);
         internStarRec_PAL_free(serviceList);
     }

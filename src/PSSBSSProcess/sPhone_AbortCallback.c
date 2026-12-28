@@ -21,15 +21,10 @@ struct sPhone {
     void *respMgr;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int ResponseMgr_GetJobID(void *mgr, void *resp, int *id) __asm__("FUN_0813eeac");
 int GPhone_Execute(void *phone, struct sPhoneAbortCmd *cmd, int *id) __asm__("FUN_081591c8");
 int sPhone_AbortCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_08134a44");
-
-extern const char msg_abInvalid[] __asm__("s_0832b738");
-extern const char msg_abType[] __asm__("s_0832b764");
-extern const char msg_abJobId[] __asm__("s_0832b794");
-extern const char msg_abExecute[] __asm__("s_0832b7cc");
 
 int sPhone_AbortCallback(void *handle, struct GcfMsg *msg)
 {
@@ -43,10 +38,10 @@ int sPhone_AbortCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_abInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_AbortCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 3) {
-            CDispatcher_SendError2Router(p->owner, msg_abType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_AbortCallback(): invalid message type.");
             err = 1;
         } else {
             cmd.u.job = 0;
@@ -54,10 +49,10 @@ int sPhone_AbortCallback(void *handle, struct GcfMsg *msg)
             cmd.id = 0;
             cmd.flags = 0;
             if (ResponseMgr_GetJobID(p->respMgr, msg, &cmd.u.job) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_abJobId);
+                CDispatcher_SendError2Router(p->owner, "sPhone_AbortCallback(): ResponseMgr_GetJobID() failed.");
                 err = 1;
             } else if (GPhone_Execute(p->phone, &cmd, &id) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_abExecute);
+                CDispatcher_SendError2Router(p->owner, "sPhone_AbortCallback(): GPhone_Execute() failed.");
                 err = 1;
             }
         }

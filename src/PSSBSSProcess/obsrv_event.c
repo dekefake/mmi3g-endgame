@@ -92,11 +92,7 @@ struct obsrv_evt {
     unsigned char f224;
 };
 
-extern const char obsrv_irmcSync[] __asm__("s_08390380");
-extern const unsigned char obsrv_uuid1[] __asm__("d_0839039c");
-extern const unsigned char obsrv_uuid2[] __asm__("d_0839038c");
-
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
 unsigned short be16_get(const unsigned char *p) __asm__("FUN_081ea024");
 void bt_tmrStart(struct obsrv_tmr *t, unsigned int ms, int f) __asm__("FUN_081e99e8");
 int obsrv_notify(struct obsrv_e *p) __asm__("FUN_0820e9f2");
@@ -115,6 +111,10 @@ struct obsrv_app {
     unsigned short v;
     unsigned char b;
 };
+
+const unsigned char obsrv_uuid2[] __asm__("d_0839038c") = { 249, 236, 123, 196, 149, 60, 17, 210, 152, 78, 82, 84, 0, 220, 158, 9 };
+
+const unsigned char obsrv_uuid1[] __asm__("d_0839039c") = { 121, 97, 53, 240, 240, 197, 17, 216, 9, 102, 8, 0, 32, 12, 154, 102 };
 
 static inline void obsrv_appParams(unsigned char *d, unsigned int len, struct obsrv_app *s)
 {
@@ -380,7 +380,7 @@ void obsrv_event(struct obsrv_evt *ev)
         } else {
             switch (p->kind) {
             case 0:
-                p->req.target = obsrv_irmcSync;
+                p->req.target = "IRMC-SYNC";
                 p->req.tlen = 9;
                 break;
             case 1:

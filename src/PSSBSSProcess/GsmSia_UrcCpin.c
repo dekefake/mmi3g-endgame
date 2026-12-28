@@ -11,7 +11,7 @@ struct GsmSia {
     char infoSeq[4];
 };
 
-extern char *gsmsia_info_cmds[] __asm__("d_083b2c05+3179");
+extern char *gsmsia_info_cmds[] __asm__("d_083b3870");
 
 int GPhoneParse_Char(char **p, int *status, char c) __asm__("FUN_081639ac");
 int FUN_081a31b0(void *pin, char **line, int *status, int *out) __asm__("FUN_081a31b0");

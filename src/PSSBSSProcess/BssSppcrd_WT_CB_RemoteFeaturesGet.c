@@ -43,16 +43,11 @@ struct BssSppcrdMsg {
     int pad[4];
 };
 
-extern const char s_error[] __asm__("s_08375904");
-extern const char s_errorDefault[] __asm__("s_0837590c");
-extern const char s_errorNone[] __asm__("s_083773b0");
-extern const char msg_send[] __asm__("s_08377780");
-
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 int BssSppcrd_SendGCFResp(struct BssSppcrd *self, void *gcf, const char *ident, const char *value) __asm__("FUN_081c0cdc");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void BssSppcrd_WT_CB_RemoteFeaturesGet(struct BssSppcrdCtx *ctx) __asm__("FUN_081c3354");
 
@@ -84,12 +79,13 @@ void BssSppcrd_WT_CB_RemoteFeaturesGet(struct BssSppcrdCtx *ctx)
         feat->buf = zero;
         feat->arg = zero;
         if (ret < 0)
-            r = BssSppcrd_SendGCFResp(self, feat->resp, s_error, s_errorDefault);
+            r = BssSppcrd_SendGCFResp(self, feat->resp, "error", "BSS_SPPCRD_ERROR_DEFAULT");
         else
-            r = BssSppcrd_SendGCFResp(self, feat->resp, s_error, s_errorNone);
+            r = BssSppcrd_SendGCFResp(self, feat->resp, "error", "BSS_SPPCRD_ERROR_NONE");
         if (r != 0) {
             fail = 1;
-            CDispatcher_SendError2Router(self->owner, msg_send);
+            CDispatcher_SendError2Router(self->owner,
+                "BssSppcrd__WT_CB_RemoteFeaturesGet(): BssSppcrd__SendGCFResp() failed.");
         }
         if (fail)
             GCFStruct_FreeGCFStruct(feat->resp);

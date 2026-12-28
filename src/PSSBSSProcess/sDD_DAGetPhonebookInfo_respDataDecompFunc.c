@@ -21,22 +21,13 @@ struct DDPhonebookInfoResp {
     int result;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int DaResult_fromStr(const char *s, int *out) __asm__("FUN_08089c88");
-int GCFStruct_GetNextFV4Name(void *fields, const char *name, struct GcfNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct GcfNode *node, int *count) __asm__("FUN_080492d0");
+int GCFStruct_GetNextFV4Name(void *fields, const char *name, struct GcfNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct GcfNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int PbType_fromStr(const char *s, unsigned int *out) __asm__("FUN_08089ba8");
-
-extern const char msg_invalid[] __asm__("s_082947fc");
-extern const char key_result[] __asm__("s_08291108");
-extern const char msg_getIdentifier[] __asm__("s_08294850");
-extern const char msg_resultId[] __asm__("s_082948b4");
-extern const char key_phonebook_list[] __asm__("s_082916e0");
-extern const char msg_getNext[] __asm__("s_08294910");
-extern const char msg_count[] __asm__("s_08294970");
-extern const char msg_typeId[] __asm__("s_082949e0");
 
 int sDD_DAGetPhonebookInfo_respDataDecompFunc(struct GcfStruct *pRespGCFStruct, void *pv)
     __asm__("FUN_08086c8c");
@@ -55,20 +46,25 @@ int sDD_DAGetPhonebookInfo_respDataDecompFunc(struct GcfStruct *pRespGCFStruct, 
         ret = 2;
     else if (pRespGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pResp->owner, msg_invalid);
-    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, key_result, &ident) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sDD_DAGetPhonebookInfo_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, "result", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_getIdentifier);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sDD_DAGetPhonebookInfo_respDataDecompFunc(), function call GCFStruct_GetIdentifier(result) failed.");
     } else if (DaResult_fromStr(ident, &pResp->result) == 1) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_resultId);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sDD_DAGetPhonebookInfo_respDataDecompFunc(), function call DD_DataAccessResultID() failed.");
     } else if (pResp->result == 1) {
-        if (GCFStruct_GetNextFV4Name(pRespGCFStruct->fields, key_phonebook_list, &node) != 0) {
+        if (GCFStruct_GetNextFV4Name(pRespGCFStruct->fields, "phonebook_list", &node) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(pResp->owner, msg_getNext);
+            CDispatcher_SendError2Router(pResp->owner,
+                "sDD_DAGetPhonebookInfo_respDataDecompFunc(), function call GCFStruct_GetNextFV4Name() failed.");
         } else if (GCFStruct_CountListElements(node, &count) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(pResp->owner, msg_count);
+            CDispatcher_SendError2Router(pResp->owner,
+                "sDD_DAGetPhonebookInfo_respDataDecompFunc(), function call GCFStruct_CountListElements(phonebook_list) failed.");
         } else {
             StarRec_PAL_memset(pResp->pbs, 0, sizeof(*pResp->pbs));
             pResp->pbs->valid = 1;
@@ -80,7 +76,8 @@ int sDD_DAGetPhonebookInfo_respDataDecompFunc(struct GcfStruct *pRespGCFStruct, 
                         pResp->pbs->valid = 0;
                         ret = 1;
                         e = 0;
-                        CDispatcher_SendError2Router(pResp->owner, msg_typeId);
+                        CDispatcher_SendError2Router(pResp->owner,
+                            "sDD_DAGetPhonebookInfo_respDataDecompFunc(), function call DD_PhoneBookTypeID() failed.");
                     } else if (type <= 11) {
                         pResp->pbs->avail[type] = 1;
                         e = e->next;
@@ -88,7 +85,8 @@ int sDD_DAGetPhonebookInfo_respDataDecompFunc(struct GcfStruct *pRespGCFStruct, 
                         pResp->pbs->valid = 0;
                         ret = 1;
                         e = 0;
-                        CDispatcher_SendError2Router(pResp->owner, msg_typeId);
+                        CDispatcher_SendError2Router(pResp->owner,
+                            "sDD_DAGetPhonebookInfo_respDataDecompFunc(), function call DD_PhoneBookTypeID() failed.");
                     }
                 }
             }

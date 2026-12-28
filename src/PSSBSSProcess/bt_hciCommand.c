@@ -2,7 +2,7 @@
 #include "btmgr.h"
 #include "cvc.h"
 
-extern struct cvc_req btmgr_cmdReq __asm__("d_083c0ca0");
+struct cvc_req btmgr_cmdReq __asm__("d_083c0ca0");
 
 void btmgr_onConnEvent(struct cvc_req *r) __asm__("FUN_082011e4");
 

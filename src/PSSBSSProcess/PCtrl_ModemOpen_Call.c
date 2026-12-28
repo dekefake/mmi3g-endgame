@@ -47,51 +47,24 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_GetModemResultID(const char *s, int *out) __asm__("FUN_08149828");
 int sPCtrl_ModemOpen_callDataComposeFunc(void *gcf, struct ModemOpen_req *req) __asm__("FUN_08148234");
 int sPCtrl_ModemOpen_respDataDecompFunc(void *gcf, struct ModemOpen_resp *resp) __asm__("FUN_0814831c");
 int PCtrl_ModemOpen_Call(struct PCtrl *p, struct PCtrl_inst *pInstData, struct PCtrl_inst *pPhone) __asm__("FUN_08147fb4");
 
-extern const char str_empty[] __asm__("d_0833b0af+1");
-extern const char msg_moInst[] __asm__("s_0833fe0c");
-extern const char msg_moServiceCfg[] __asm__("s_0833fe44");
-extern const char str_modemReadData[] __asm__("s_0833fe88");
-extern const char msg_moReadTooLong[] __asm__("s_0833fe98");
-extern const char str_modemWriteData[] __asm__("s_0833fecc");
-extern const char msg_moWriteTooLong[] __asm__("s_0833fedc");
-extern const char str_open[] __asm__("s_0833b16c");
-extern const char msg_moTooLong[] __asm__("s_0833ff10");
-extern const char msg_moInitFailed[] __asm__("s_0833ff44");
-extern const char msg_moCallFailed[] __asm__("s_0833ff94");
-extern const char msg_moTimeout[] __asm__("s_0833ffd0");
-extern const char msg_moSendFailed[] __asm__("s_0834000c");
-extern const char msg_moComposeBadGcf[] __asm__("s_0834004c");
-extern const char id_handle[] __asm__("s_0833aa74");
-extern const char msg_moHandle[] __asm__("s_08340098");
-extern const char id_max_read[] __asm__("s_0833ee08");
-extern const char msg_moMaxRead[] __asm__("s_083400f4");
-extern const char id_max_write[] __asm__("s_0833ee14");
-extern const char msg_moMaxWrite[] __asm__("s_08340154");
-extern const char id_write_call_name[] __asm__("s_0833b570");
-extern const char msg_moWriteCallName[] __asm__("s_083401b4");
-extern const char id_read_call_name[] __asm__("s_0833b5e8");
-extern const char msg_moReadCallName[] __asm__("s_0834021c");
-extern const char msg_moDecompBadGcf[] __asm__("s_08340284");
-extern const char id_result[] __asm__("s_0833b794");
-extern const char msg_moResultFailed[] __asm__("s_083402d0");
-extern const char msg_moResultIdFailed[] __asm__("s_08340330");
+extern const char str_empty[] __asm__("d_0833b0b0");
 
 int PCtrl_ModemOpen_Call(struct PCtrl *p, struct PCtrl_inst *pInstData, struct PCtrl_inst *pPhone)
 {
@@ -116,26 +89,27 @@ int PCtrl_ModemOpen_Call(struct PCtrl *p, struct PCtrl_inst *pInstData, struct P
     }
     if (p != 0) {
         if (pInstData == 0)
-            CDispatcher_SendError2Router(p->owner, msg_moInst);
+            CDispatcher_SendError2Router(p->owner, "PCtrl_ModemOpen_Call(), invalid parameter \"pInstData\".");
         else if (pInstData->pServiceCfg == 0)
-            CDispatcher_SendError2Router(p->owner, msg_moServiceCfg);
+            CDispatcher_SendError2Router(p->owner,
+                "PCtrl_ModemOpen_Call(), invalid parameter \"pInstData->pServiceCfg\".");
         else {
             StarRec_PAL_memset(&req, 0, sizeof(req));
             StarRec_PAL_memset(&resp, 0, sizeof(resp));
             req.owner = p->owner;
             if (pPhone != 0) {
-                if (StarRec_PAL_strlen(pInstData->name) + StarRec_PAL_strlen(str_modemReadData) > 63)
-                    CDispatcher_SendError2Router(p->owner, msg_moReadTooLong);
+                if (StarRec_PAL_strlen(pInstData->name) + StarRec_PAL_strlen("_ModemReadData") > 63)
+                    CDispatcher_SendError2Router(p->owner, "PCtrl_ModemOpen_Call(), read call name too long.");
                 else {
                     StarRec_PAL_strcpy(readName, pPhone->name);
-                    StarRec_PAL_strcat(readName, str_modemReadData);
+                    StarRec_PAL_strcat(readName, "_ModemReadData");
                     req.readCallName = readName;
                 }
-                if (StarRec_PAL_strlen(pInstData->name) + StarRec_PAL_strlen(str_modemWriteData) > 63)
-                    CDispatcher_SendError2Router(p->owner, msg_moWriteTooLong);
+                if (StarRec_PAL_strlen(pInstData->name) + StarRec_PAL_strlen("_ModemWriteData") > 63)
+                    CDispatcher_SendError2Router(p->owner, "PCtrl_ModemOpen_Call(), write call name too long.");
                 else {
                     StarRec_PAL_strcpy(writeName, pPhone->name);
-                    StarRec_PAL_strcat(writeName, str_modemWriteData);
+                    StarRec_PAL_strcat(writeName, "_ModemWriteData");
                     req.writeCallName = writeName;
                 }
                 req.maxRead = pPhone->maxRead;
@@ -150,28 +124,32 @@ int PCtrl_ModemOpen_Call(struct PCtrl *p, struct PCtrl_inst *pInstData, struct P
             }
             resp.owner = p->owner;
             resp.result = 0;
-            if (StarRec_PAL_strlen(pInstData->name) + StarRec_PAL_strlen(str_open) > 63)
-                CDispatcher_SendError2Router(p->owner, msg_moTooLong);
+            if (StarRec_PAL_strlen(pInstData->name) + StarRec_PAL_strlen("_Open") > 63)
+                CDispatcher_SendError2Router(p->owner, "PCtrl_ModemOpen_Call(), system call name too long.");
             else {
                 StarRec_PAL_strcpy(name, pInstData->name);
-                StarRec_PAL_strcat(name, str_open);
+                StarRec_PAL_strcat(name, "_Open");
                 if (SysCallMgr_InitSysCallRespData(&sc, p->svc->router, name, &req,
                                                    sPCtrl_ModemOpen_callDataComposeFunc, &resp,
                                                    sPCtrl_ModemOpen_respDataDecompFunc) != 0)
-                    CDispatcher_SendError2Router(p->owner, msg_moInitFailed);
+                    CDispatcher_SendError2Router(p->owner,
+                        "PCtrl_ModemOpen_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
                 else {
                     switch (SysCallMgr_Send(p->sysCallMgr, &sc, 60)) {
                     case 0:
                         if (resp.result == 1)
                             ret = 0;
                         else
-                            CDispatcher_SendError2Router(p->owner, msg_moCallFailed);
+                            CDispatcher_SendError2Router(p->owner,
+                                "PCtrl_ModemOpen_Call(), system call <modem>_Open failed.");
                         break;
                     case 4:
-                        CDispatcher_SendError2Router(p->owner, msg_moTimeout);
+                        CDispatcher_SendError2Router(p->owner,
+                            "PCtrl_ModemOpen_Call(), system call <modem>_Open timeout.");
                         break;
                     default:
-                        CDispatcher_SendError2Router(p->owner, msg_moSendFailed);
+                        CDispatcher_SendError2Router(p->owner,
+                            "PCtrl_ModemOpen_Call(), function call SysCallMgr_Send() failed.");
                     }
                 }
             }
@@ -190,22 +168,28 @@ int sPCtrl_ModemOpen_callDataComposeFunc(void *gcf, struct ModemOpen_req *req)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(req->owner, msg_moComposeBadGcf);
-    } else if (GCFStruct_AppendIntFV(gcf, id_handle, req->handle) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sPCtrl_ModemOpen_callDataComposeFunc(), invalid parameter \"pCallGCFStruct\".");
+    } else if (GCFStruct_AppendIntFV(gcf, "handle", req->handle) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_moHandle);
-    } else if (GCFStruct_AppendIntFV(gcf, id_max_read, req->maxRead) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sPCtrl_ModemOpen_callDataComposeFunc(), function call GCFStruct_AppendIntFV(handle) failed.");
+    } else if (GCFStruct_AppendIntFV(gcf, "max_read", req->maxRead) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_moMaxRead);
-    } else if (GCFStruct_AppendIntFV(gcf, id_max_write, req->maxWrite) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sPCtrl_ModemOpen_callDataComposeFunc(), function call GCFStruct_AppendIntFV(max_read) failed.");
+    } else if (GCFStruct_AppendIntFV(gcf, "max_write", req->maxWrite) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_moMaxWrite);
-    } else if (GCFStruct_AppendStringFV(gcf, id_write_call_name, req->writeCallName) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sPCtrl_ModemOpen_callDataComposeFunc(), function call GCFStruct_AppendIntFV(max_write) failed.");
+    } else if (GCFStruct_AppendStringFV(gcf, "write_call_name", req->writeCallName) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_moWriteCallName);
-    } else if (GCFStruct_AppendStringFV(gcf, id_read_call_name, req->readCallName) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sPCtrl_ModemOpen_callDataComposeFunc(), function call GCFStruct_AppendStringFV(write_call_name) failed.");
+    } else if (GCFStruct_AppendStringFV(gcf, "read_call_name", req->readCallName) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_moReadCallName);
+        CDispatcher_SendError2Router(req->owner,
+            "sPCtrl_ModemOpen_callDataComposeFunc(), function call GCFStruct_AppendStringFV(read_call_name) failed.");
     }
     asm volatile ("" : : "r" (busy));
     return ret;
@@ -223,13 +207,16 @@ int sPCtrl_ModemOpen_respDataDecompFunc(void *gcf, struct ModemOpen_resp *resp)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(resp->owner, msg_moDecompBadGcf);
-    } else if (GCFStruct_GetIdentifier(gcf, id_result, &ident) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sPCtrl_ModemOpen_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_moResultFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sPCtrl_ModemOpen_respDataDecompFunc(), function call GCFStruct_GetIdentifier(result) failed.");
     } else if (PCtrl_GetModemResultID(ident, &resp->result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_moResultIdFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sPCtrl_ModemOpen_respDataDecompFunc(), function call PCtrl_GetModemResultID() failed.");
     }
     asm volatile ("" : : "r" (busy));
     return ret;

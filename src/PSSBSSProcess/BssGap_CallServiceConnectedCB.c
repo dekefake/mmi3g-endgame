@@ -33,30 +33,13 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_GAP_ERROR_NONE[] __asm__("s_0835f264");
-extern const char s_handle[] __asm__("s_0836649c");
-extern const char s_error[] __asm__("s_0835de5c");
-extern const char s_inval_comp[] __asm__("s_08366350");
-extern const char s_create[] __asm__("s_08366384");
-extern const char s_notbusy[] __asm__("s_083663c4");
-extern const char s_reset[] __asm__("s_08366410");
-extern const char s_hci[] __asm__("s_0836645c");
-extern const char s_get_handle[] __asm__("s_083664a4");
-extern const char s_inval_handle[] __asm__("s_083664f8");
-extern const char s_get_error[] __asm__("s_08366524");
-extern const char s_getconn[] __asm__("s_0836657c");
-extern const char s_inactive[] __asm__("s_083665b8");
-extern const char s_sendmsg[] __asm__("s_083665f4");
-extern const char s_discovery[] __asm__("s_08366624");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
@@ -85,49 +68,53 @@ int BssGap_CallServiceConnectedCB(struct BssGap *g, void *req)
 
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallServiceConnectedCB(): invalid component handle.");
     else if (GCFStruct_CreateRespHeader(req, &bssgap.connResp) != 0)
-        CDispatcher_SendError2Router(g->owner, s_create);
+        CDispatcher_SendError2Router(g->owner, "CallServiceConnectedCB(): GCFStruct_CreateRespHeader() failed.");
     else if (g->connReq == 0) {
-        CDispatcher_SendError2Router(g->owner, s_notbusy);
-        BssGap_RespServiceConnected(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner,
+            "CallServiceConnectedCB(): system call BSS_GAP_ServiceConnect is not busy.");
+        BssGap_RespServiceConnected("BSS_GAP_ERROR_DEFAULT");
     } else if (g->resetOngoing != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_reset);
+        CDispatcher_SendInfo2Router(g->owner,
+            "CallServiceConnectedCB(): stack reset ongoing caused by HCI fatal error .");
         BssGap_BusyCommon(req);
     } else if (g->state == 1) {
-        CDispatcher_SendError2Router(g->owner, s_hci);
-        BssGap_RespServiceConnected(s_GAP_ERROR_STATE);
-    } else if (GCFStruct_GetInteger(req, s_handle, &handle) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_get_handle);
-        BssGap_RespServiceConnected(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallServiceConnectedCB(): BSS openend to receive HCI commands.");
+        BssGap_RespServiceConnected("BSS_GAP_ERROR_STATE");
+    } else if (GCFStruct_GetInteger(req, "handle", &handle) != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallServiceConnectedCB(): GCFStruct_GetInteger() for GCF parameter 'handle' failed.");
+        BssGap_RespServiceConnected("BSS_GAP_ERROR_DEFAULT");
     } else if (g->connHandle != *handle) {
-        CDispatcher_SendError2Router(g->owner, s_inval_handle);
-        BssGap_RespServiceConnected(s_GAP_ERROR_DEFAULT);
-    } else if (GCFStruct_GetIdentifier(req, s_error, &error) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_get_error);
-        BssGap_RespServiceConnected(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallServiceConnectedCB(): invalid handle.");
+        BssGap_RespServiceConnected("BSS_GAP_ERROR_DEFAULT");
+    } else if (GCFStruct_GetIdentifier(req, "error", &error) != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallServiceConnectedCB(): GCFStruct_GetIdentifier() for GCF parameter 'error' failed.");
+        BssGap_RespServiceConnected("BSS_GAP_ERROR_DEFAULT");
     } else {
         g->f20 = 1;
         conn = BssGap_GetServiceConnection(*handle);
         if (conn == 0) {
-            CDispatcher_SendError2Router(g->owner, s_getconn);
-            BssGap_RespServiceConnected(s_GAP_ERROR_DEFAULT);
+            CDispatcher_SendError2Router(g->owner, "CallServiceConnectedCB(): GetServiceConnection() failed.");
+            BssGap_RespServiceConnected("BSS_GAP_ERROR_DEFAULT");
         } else if (conn->active == 0) {
-            CDispatcher_SendError2Router(g->owner, s_inactive);
-            BssGap_RespServiceConnected(s_GAP_ERROR_DEFAULT);
+            CDispatcher_SendError2Router(g->owner, "CallServiceConnectedCB(): service connection not active.");
+            BssGap_RespServiceConnected("BSS_GAP_ERROR_DEFAULT");
         } else {
-            if (StarRec_PAL_strcmp(error, s_GAP_ERROR_NONE) != 0) {
+            if (StarRec_PAL_strcmp(error, "BSS_GAP_ERROR_NONE") != 0) {
                 BssGap_RespServiceConnect(error);
                 BssGap_RemoveServiceConnection(*handle);
             } else {
                 if (SendRemoteNameGet(&g->ng, g) == 0)
-                    CDispatcher_SendError2Router(g->owner, s_sendmsg);
+                    CDispatcher_SendError2Router(g->owner, "CallServiceConnectedCB(): BSS_SendMsg() failed.");
                 if (BssGap_ExecServiceDiscovery(conn->addr) == 0) {
-                    CDispatcher_SendInfo2Router(g->owner, s_discovery);
-                    BssGap_RespServiceConnect(s_GAP_ERROR_NONE);
+                    CDispatcher_SendInfo2Router(g->owner, "CallServiceConnectedCB():  ExecServiceDiscovery() failed.");
+                    BssGap_RespServiceConnect("BSS_GAP_ERROR_NONE");
                 }
             }
-            BssGap_RespServiceConnected(s_GAP_ERROR_NONE);
+            BssGap_RespServiceConnected("BSS_GAP_ERROR_NONE");
         }
     }
     BSS_Unlock();

@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btdev.h"
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *internStarRec_PAL_calloc(int n, int size) __asm__("FUN_08046d14");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *internStarRec_PAL_calloc(int n, int size) __asm__("internStarRec_PAL_calloc");
 
 int bt_devAddService2(const char *addr, const unsigned short *svc) __asm__("FUN_081e0e50");
 

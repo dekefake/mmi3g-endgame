@@ -11,8 +11,6 @@ struct N3230 {
     char fb18[4];
 };
 
-extern char *N3230_InitCmds[] __asm__("d_083b2c05+0x4f7");
-
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
 int FUN_081a588c(void *seq, char **cmds, void (*cb)(struct N3230 *h), struct N3230 *h, unsigned int delay, unsigned int timeout) __asm__("FUN_081a588c");
 void N3230_InitSeqDone(struct N3230 *h) __asm__("FUN_08174194");
@@ -21,6 +19,10 @@ int FUN_081a677c(void *t) __asm__("FUN_081a677c");
 int GPhoneSrv_SyncLines(struct GPhoneSrv *s) __asm__("FUN_0815bbd8");
 
 void N3230_SlcDone(struct N3230 *h, int err) __asm__("FUN_081742b8");
+
+char *N3230_InitCmds[] __asm__("d_083b30fc") = {
+    "AT+NREC=0\r", "AT+CMEE=1\r", 0
+};
 
 void N3230_SlcDone(struct N3230 *h, int err)
 {

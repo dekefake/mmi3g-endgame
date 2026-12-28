@@ -7,9 +7,7 @@ struct Hfp10Clcc {
     char cmd[64];
 };
 
-extern char s_08359438[];
-
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(struct Hfp10Clcc *h, int err), struct Hfp10Clcc *h) __asm__("FUN_081672e4");
 void Hfp10Clcc_InfoSeqDone(struct Hfp10Clcc *h, int err) __asm__("FUN_08196714");
 
@@ -22,14 +20,14 @@ void Hfp10Clcc_NrecDone(struct Hfp10Clcc *h, int err)
         Hfp10Clcc_InfoSeqDone(h, 0);
         return;
     }
-    StarRec_PAL_sprintf(h->cmd, s_08359438);
+    StarRec_PAL_sprintf(h->cmd, "AT+NREC=0\r");
     if (GPhoneJob_Start(h->job, h->cmd, 500, 1000, 5000, Hfp10Clcc_InfoSeqDone, h) != 0)
         Hfp10Clcc_InfoSeqDone(h, err);
 }
 
 void Hfp10Clcc_NrecStart(struct Hfp10Clcc *h, int err)
 {
-    StarRec_PAL_sprintf(h->cmd, s_08359438);
+    StarRec_PAL_sprintf(h->cmd, "AT+NREC=0\r");
     if (GPhoneJob_Start(h->job, h->cmd, 500, 0, 5000, Hfp10Clcc_NrecDone, h) != 0)
         Hfp10Clcc_NrecDone(h, err);
 }

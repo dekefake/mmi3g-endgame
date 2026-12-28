@@ -26,10 +26,10 @@ struct PCtrl_DriverErrorEvent {
     struct PCtrl_Inst *inst;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 int sPCtrl_GetInstBySvcType(struct PCtrl *pc, int type, struct PCtrl_Inst **pp) __asm__("FUN_0814032c");
 int PCtrl_PhoneDisconnected_Event(struct PCtrl *pc, struct PCtrl_Inst *inst) __asm__("FUN_08146ba0");
 int sPCtrl_Disconnect(struct PCtrl *pc, struct PCtrl_Inst *inst, int type, int *out) __asm__("FUN_08140394");
@@ -39,14 +39,6 @@ int PCtrl_PhoneDeSelectModel_Call(struct PCtrl *pc, struct PCtrl_Inst *inst) __a
 int PCtrl_NetAccessSetPhonePower_Call(struct PCtrl *pc, const char *state) __asm__("FUN_081475dc");
 void PCtrlDump(struct PCtrl *pc) __asm__("FUN_081414bc");
 void PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(void *pEvt, int cmd) __asm__("FUN_08142f14");
-
-extern const char str_off[] __asm__("d_083395b8");
-extern const char msg_deServiceCfg[] __asm__("s_083394c4");
-extern const char msg_dePhoneDisc[] __asm__("s_0833951c");
-extern const char msg_deDisconnect[] __asm__("s_08339570");
-extern const char msg_deDisconnect2[] __asm__("s_083395bc");
-extern const char msg_deAborted[] __asm__("s_08339614");
-extern const char msg_deDiscarded[] __asm__("s_08339668");
 
 void PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(void *pEvt, int cmd)
 {
@@ -64,28 +56,32 @@ void PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(void *pEvt, int cmd)
     if (e->pc != 0) {
         if (cmd == 1) {
             if (e->inst->service == 0) {
-                CDispatcher_SendError2Router(e->pc->owner, msg_deServiceCfg);
+                CDispatcher_SendError2Router(e->pc->owner,
+                    "PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(), invalid parameter \"pInstData->pServiceCfg\".");
                 PCtrlDump(e->pc);
             } else if (e->inst->disposition == 0) {
                 if (*e->inst->service == 4) {
                     sPCtrl_GetInstBySvcType(e->pc, 3, &inst);
                     if (inst != 0) {
                         if (inst->service == 0) {
-                            CDispatcher_SendError2Router(e->pc->owner, msg_deServiceCfg);
+                            CDispatcher_SendError2Router(e->pc->owner,
+                                "PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(), invalid parameter \"pInstData->pServiceCfg\".");
                             PCtrlDump(e->pc);
                         } else {
                             handle = inst->gapHandle;
                             reason = 4;
                             StarRec_PAL_strcpy(addr, inst->addr);
                             if (PCtrl_PhoneDisconnected_Event(e->pc, inst) != 0)
-                                CDispatcher_SendError2Router(e->pc->owner, msg_dePhoneDisc);
+                                CDispatcher_SendError2Router(e->pc->owner,
+                                    "PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(), PCtrl_PhoneDisconnected_Event() failed.");
                             err = sPCtrl_Disconnect(e->pc, inst, 3, &out);
                             if (err != 0) {
                                 if (out == 1) {
                                     reason = 1;
                                     PCtrl_BssDeviceDisconnect_Call(e->pc, addr);
                                 } else
-                                    CDispatcher_SendError2Router(e->pc->owner, msg_deDisconnect);
+                                    CDispatcher_SendError2Router(e->pc->owner,
+                                        "PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(), sPCtrl_Disconnect() failed.");
                             }
                             if (PCtrl_BSSServiceDisconnected_Call(e->pc, handle, reason, err == 0) == 0)
                                 inst->gapHandle = -1;
@@ -94,15 +90,18 @@ void PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(void *pEvt, int cmd)
                     sPCtrl_GetInstBySvcType(e->pc, 6, &inst);
                     if (inst != 0) {
                         if (inst->service == 0) {
-                            CDispatcher_SendError2Router(e->pc->owner, msg_deServiceCfg);
+                            CDispatcher_SendError2Router(e->pc->owner,
+                                "PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(), invalid parameter \"pInstData->pServiceCfg\".");
                             PCtrlDump(e->pc);
                         } else {
                             handle = inst->gapHandle;
                             if (PCtrl_PhoneDisconnected_Event(e->pc, inst) != 0)
-                                CDispatcher_SendError2Router(e->pc->owner, msg_dePhoneDisc);
+                                CDispatcher_SendError2Router(e->pc->owner,
+                                    "PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(), PCtrl_PhoneDisconnected_Event() failed.");
                             err = sPCtrl_Disconnect(e->pc, inst, 6, &out);
                             if (err != 0)
-                                CDispatcher_SendError2Router(e->pc->owner, msg_deDisconnect);
+                                CDispatcher_SendError2Router(e->pc->owner,
+                                    "PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(), sPCtrl_Disconnect() failed.");
                             if (PCtrl_BSSServiceDisconnected_Call(e->pc, handle, 4, err == 0) == 0)
                                 inst->gapHandle = -1;
                         }
@@ -112,7 +111,7 @@ void PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(void *pEvt, int cmd)
                         e->inst->model = 0;
                     }
                     if (e->inst->powerMode == 2) {
-                        if (PCtrl_NetAccessSetPhonePower_Call(e->pc, str_off) != 0)
+                        if (PCtrl_NetAccessSetPhonePower_Call(e->pc, "OFF") != 0)
                             e->inst->power = 0;
                         else
                             e->inst->power = -1;
@@ -123,7 +122,8 @@ void PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(void *pEvt, int cmd)
             } else {
                 if (e->inst->f0 == 0)
                     if (PCtrl_PhoneDisconnected_Event(e->pc, e->inst) != 0)
-                        CDispatcher_SendError2Router(e->pc->owner, msg_dePhoneDisc);
+                        CDispatcher_SendError2Router(e->pc->owner,
+                            "PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(), PCtrl_PhoneDisconnected_Event() failed.");
                 handle = e->inst->gapHandle;
                 type = *e->inst->service;
                 StarRec_PAL_strcpy(addr, e->inst->addr);
@@ -133,15 +133,18 @@ void PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(void *pEvt, int cmd)
                         reason = 1;
                         PCtrl_BssDeviceDisconnect_Call(e->pc, addr);
                     } else
-                        CDispatcher_SendError2Router(e->pc->owner, msg_deDisconnect2);
+                        CDispatcher_SendError2Router(e->pc->owner,
+                            "PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(), function call sPCtrl_Disconnect() failed.");
                 }
                 PCtrl_BSSServiceDisconnected_Call(e->pc, handle, reason, err == 0);
                 e->inst->gapHandle = -1;
             }
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(e->pc->owner, msg_deAborted);
+            CDispatcher_SendInfo2Router(e->pc->owner,
+                "PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(), event PHONE_EV_DRIVER_ERROR aborted.");
         else
-            CDispatcher_SendInfo2Router(e->pc->owner, msg_deDiscarded);
+            CDispatcher_SendInfo2Router(e->pc->owner,
+                "PCtrl_GcfMsgMgr_Event_PhoneDriverErrorCB(), event PHONE_EV_DRIVER_ERROR discarded.");
     }
     internStarRec_PAL_free(e);
 }

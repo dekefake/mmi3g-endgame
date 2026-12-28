@@ -62,8 +62,8 @@ void btlink_chanEvent(struct btlink_chan *c, struct btlink_msg *ev) __asm__("FUN
 void btlink_chanData(struct btlink_chan *c, unsigned len, void *data) __asm__("FUN_081d4ff2");
 void btlink_dispatch(unsigned type, void *in) __asm__("FUN_081d4f54");
 int bt_respond(int handle, int reason) __asm__("FUN_081e8858");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
 
 struct btlink_entry {
     int used;

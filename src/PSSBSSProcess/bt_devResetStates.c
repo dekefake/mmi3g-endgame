@@ -3,6 +3,8 @@
 
 void bt_devResetStates(void) __asm__("FUN_081e0780");
 
+unsigned bt_devCount __asm__("d_083b6e8c") = 0;
+
 void bt_devResetStates(void)
 {
     int changed = 0;

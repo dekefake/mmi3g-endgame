@@ -20,15 +20,15 @@ struct SMS_downloadCall {
     int count;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 int SMS_GetControlMode(struct SMS *m) __asm__("FUN_080918e8");
 int sSMS_StorageFromPhone(unsigned int storage) __asm__("FUN_08090f46");
 int ObjectAccessCore_Begin(void *db, const char *name) __asm__("FUN_08079ec4");
@@ -45,27 +45,6 @@ int sSMS_Insert(struct SMS *m, void *data, int tag, int deviceId, int *entryId, 
 int SMS_Download_SysCallResp(struct SMS *m, void *resp, int result, int *infos, unsigned int count)
     __asm__("FUN_08099660");
 int SMS_Common_SysCallResp(struct SMS *m, void *resp, const char *name, const char *value) __asm__("FUN_08097df0");
-
-extern const char s_transaction[] __asm__("s_082a8ac0");
-extern const char msg_notOpen[] __asm__("s_082a8ad0");
-extern const char msg_mutexWait[] __asm__("s_082a8b08");
-extern const char msg_noStorages[] __asm__("s_082a8b58");
-extern const char msg_resultsSet[] __asm__("s_082a8b90");
-extern const char msg_noMemory[] __asm__("s_082a8bd0");
-extern const char msg_begin[] __asm__("s_082a8c0c");
-extern const char msg_delete[] __asm__("s_082a8c58");
-extern const char msg_create[] __asm__("s_082a8ca0");
-extern const char msg_notOpenDl[] __asm__("s_082a8cdc");
-extern const char msg_closed[] __asm__("s_082a8d10");
-extern const char msg_commit[] __asm__("s_082a8d3c");
-extern const char msg_rollback[] __asm__("s_082a8d88");
-extern const char msg_mutexSignal[] __asm__("s_082a8dd8");
-extern const char msg_respFailed[] __asm__("s_082a8e1c");
-extern const char id_result[] __asm__("s_082a7454");
-extern const char str_aborted[] __asm__("s_082a74ac");
-extern const char msg_abortFailed[] __asm__("s_082a8e70");
-extern const char msg_aborted[] __asm__("s_082a8ec0");
-extern const char msg_discarded[] __asm__("s_082a8f08");
 
 void SMS_GcfMsgMgr_Call_DownloadCB(void *arg, int status) __asm__("FUN_080931d0");
 
@@ -92,13 +71,13 @@ static __inline__ int sSMS_ProcessDownload(struct SMS *const m, unsigned int sto
     if (m != 0) {
         if (SMS_GetControlMode(m) != 2) {
             ret = 6;
-            CDispatcher_SendError2Router(m->owner, msg_notOpenDl);
+            CDispatcher_SendError2Router(m->owner, "sSMS_ProcessDownload(), SMS is not in OPEN mode.");
         } else {
             do {
                 if (SMS_GetControlMode(m) != 2) {
                     ret = 6;
                     state = 0;
-                    CDispatcher_SendInfo2Router(m->owner, msg_closed);
+                    CDispatcher_SendInfo2Router(m->owner, "sSMS_ProcessDownload(), abort AT download.");
                 } else {
                     switch (state) {
                     case 1:
@@ -175,13 +154,13 @@ static __inline__ int sSMS_Download(struct SMS *const m, int count, long *storag
         ret = 5;
     else if (storages == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_noStorages);
+        CDispatcher_SendError2Router(m->owner, "sSMS_Download(), invalid parameter \"pStorageTypeList\".");
     } else if (*results != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_resultsSet);
+        CDispatcher_SendError2Router(m->owner, "sSMS_Download(), invalid parameter \"*ppAryDownloadStorageInfo\".");
     } else if ((*results = internStarRec_PAL_calloc(count, 4)) == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_noMemory);
+        CDispatcher_SendError2Router(m->owner, "sSMS_Download(), function call StarRec_PAL_calloc() failed.");
     } else {
         StarRec_PAL_memset(*results, 0, count * 4);
         for (; i < count; i++)
@@ -194,21 +173,24 @@ static __inline__ int sSMS_Download(struct SMS *const m, int count, long *storag
                 (*results)[i] = 3;
                 continue;
             }
-            if (ObjectAccessCore_Begin(m->db, s_transaction) != 1) {
+            if (ObjectAccessCore_Begin(m->db, "_SMS_DOWNLOAD_") != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_begin);
+                CDispatcher_SendError2Router(m->owner,
+                    "sSMS_Download(), function call ObjectAccessCore_BeginTransaction() failed.");
                 continue;
             }
             ret = sSMS_GetDeviceID(m, storages[i], 0, &devId);
             if (ret == 1) {
                 if (devId != 0 && ObjectAccessCore_Device_Delete(m->db, devId) != 1) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_delete);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sSMS_Download(), function call ObjectAccessCore_Device_Delete() failed.");
                 }
                 if (ret == 1) {
                     ret = sSMS_CreateDevice(m, storages[i], 0, &devId);
                     if (ret != 1)
-                        CDispatcher_SendError2Router(m->owner, msg_create);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sSMS_Download(), function call sSMS_CreateDevice() failed.");
                     else {
                         r = sSMS_ProcessDownload(m, storages[i], devId);
                         switch (r) {
@@ -226,13 +208,15 @@ static __inline__ int sSMS_Download(struct SMS *const m, int count, long *storag
                 }
             }
             if ((unsigned int)(*results)[i] < 2) {
-                if (ObjectAccessCore_Commit(m->db, s_transaction) != 1) {
+                if (ObjectAccessCore_Commit(m->db, "_SMS_DOWNLOAD_") != 1) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_commit);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sSMS_Download(), function call ObjectAccessCore_CommitTransaction() failed.");
                 }
-            } else if (ObjectAccessCore_Rollback(m->db, s_transaction) != 1) {
+            } else if (ObjectAccessCore_Rollback(m->db, "_SMS_DOWNLOAD_") != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_rollback);
+                CDispatcher_SendError2Router(m->owner,
+                    "sSMS_Download(), function call ObjectAccessCore_RollbackTransaction() failed.");
             }
         }
     }
@@ -251,31 +235,37 @@ void SMS_GcfMsgMgr_Call_DownloadCB(void *arg, int status)
         if (status == 1) {
             if (SMS_GetControlMode(ctx->m) != 2) {
                 ret = 3;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_notOpen);
+                CDispatcher_SendError2Router(ctx->m->owner, "SMS_GcfMsgMgr_Call_DownloadCB(), sms not in OPEN mode.");
             } else if (StarRec_PAL_MutexWait(ctx->m->mutex) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_mutexWait);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_DownloadCB(), function call StarRec_PAL_MutexWait() failed.");
             } else {
                 ret = sSMS_Download(ctx->m, ctx->count, ctx->storages, &results);
                 if (StarRec_PAL_MutexSignal(ctx->m->mutex) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(ctx->m->owner, msg_mutexSignal);
+                    CDispatcher_SendError2Router(ctx->m->owner,
+                        "SMS_GcfMsgMgr_Call_DownloadCB(), StarRec_PAL_MutexSignal() failed.");
                 }
             }
             if (SMS_Download_SysCallResp(ctx->m, ctx->req, ret, results, ctx->count) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_DownloadCB(), function call SMS_Download_SysCallResp() failed.");
             else
                 ctx->req = 0;
             if (results != 0)
                 StarRec_PAL_MemFree(results);
         } else if (status == 2) {
-            if (SMS_Common_SysCallResp(ctx->m, ctx->req, id_result, str_aborted) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_abortFailed);
+            if (SMS_Common_SysCallResp(ctx->m, ctx->req, "result", "SMS_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_DownloadCB(), function call SMS_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "SMS_GcfMsgMgr_Call_DownloadCB(), system call <sms>_Download aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "SMS_GcfMsgMgr_Call_DownloadCB(), system call <sms>_Download discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

@@ -8,7 +8,7 @@ struct bths_conn {
     int f28;
 };
 
-extern void *bths_config __asm__("d_083b8b90");
+void *bths_config __asm__("d_083b8b90");
 extern struct bths_conn bths_conns[4] __asm__("d_083b8bb4");
 
 int bths_connEvent(void *ev, void *ctx) __asm__("FUN_081dd64c");
@@ -16,6 +16,8 @@ int btser_create(int *pp, int (*cb)(void *ev, void *ctx), unsigned idx) __asm__(
 int btser_listen(int handle) __asm__("FUN_0820c1ec");
 
 int bths_init(void *cfg) __asm__("FUN_081dd0ec");
+
+int bths_active __asm__("d_083b6d0c") = 0;
 
 int bths_init(void *cfg)
 {

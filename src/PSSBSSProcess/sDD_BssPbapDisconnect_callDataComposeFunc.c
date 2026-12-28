@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-
-extern const char key_first[] __asm__("s_0829232c");
-extern const char key_second[] __asm__("s_08292570");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 
 struct DDReq {
     const char *second;
@@ -21,9 +18,9 @@ int sDD_BssPbapDisconnect_callDataComposeFunc(void *pCallGCFStruct, void *pData)
         ret = 2;
     else if (pReq == 0)
         ret = 2;
-    else if (GCFStruct_AppendIntFV(pCallGCFStruct, key_first, pReq->first) != 0)
+    else if (GCFStruct_AppendIntFV(pCallGCFStruct, "handle", pReq->first) != 0)
         ret = 1;
-    else if (GCFStruct_AppendStringFV(pCallGCFStruct, key_second, pReq->second) != 0)
+    else if (GCFStruct_AppendStringFV(pCallGCFStruct, "address", pReq->second) != 0)
         ret = 1;
     return ret;
 }

@@ -13,10 +13,6 @@ int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *d
 int AT_Result(struct ATCtx *at, int rc) __asm__("FUN_08114cec");
 int RcssAddrBookParse_SelectProfile(struct ATCtx *at, void *args) __asm__("FUN_081178e8");
 
-extern const char msg_abspId[] __asm__("s_08305ac0");
-extern const char msg_abspPwd[] __asm__("s_08305b08");
-extern const char msg_abspCommand[] __asm__("s_08305b54");
-
 int RcssAddrBookParse_SelectProfile(struct ATCtx *at, void *args)
 {
     char pwd[164];
@@ -31,18 +27,21 @@ int RcssAddrBookParse_SelectProfile(struct ATCtx *at, void *args)
     rc = AT_ParamInt(args, 0, &id);
     if (rc != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abspId);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_SelectProfile: ATCParserParam_GetUInt (nId) failed.");
         ok = 0;
     } else if ((rc = AT_ParamString(args, 1, pwd, 161, &len)) != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abspPwd);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_SelectProfile: ATCParserParam_GetString (szPwd) failed.");
         ok = 0;
     } else {
         AT_HexDecode(pwd);
         if (GRemoteCtrl_SendCmd(grc, 73, pwd, id) == 0) {
             rc = 2;
             if (grc != 0)
-                CDispatcher_SendError2Router(grc->owner->owner, msg_abspCommand);
+                CDispatcher_SendError2Router(grc->owner->owner,
+                    "RcssAddrBookParse_SelectProfile: GRemote_onParserCommand failed.");
             ok = 0;
         }
     }

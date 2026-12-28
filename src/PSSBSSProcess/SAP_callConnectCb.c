@@ -1,26 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sap.h"
 
-extern const char BSS_SAP_ERROR_DEFAULT[] __asm__("s_08383c5c");
-extern const char BSS_SAP_ERROR_LINKKEY[] __asm__("s_083844bc");
-extern const char BSS_SAP_ERROR_NO_FREE_INSTANCE[] __asm__("s_08384538");
-extern const char key_result[] __asm__("s_08383c54");
-extern const char key_handle[] __asm__("s_08383924");
-extern const char key_address[] __asm__("s_08384460");
-extern const char sap_device[] __asm__("s_08384640");
-extern const char msg_resp_header_failed[] __asm__("s_08384424");
-extern const char msg_parse_address[] __asm__("s_08384468");
-extern const char msg_weak_linkkey[] __asm__("s_0838449c");
-extern const char msg_reset_failed[] __asm__("s_083844d4");
-extern const char msg_no_free_instance[] __asm__("s_08384504");
-extern const char msg_null_src_addr[] __asm__("s_08384558");
-extern const char msg_null_src_name[] __asm__("s_083845a4");
-extern const char msg_calloc_failed[] __asm__("s_083845f8");
-extern const char msg_open_failed[] __asm__("s_08384650");
-extern const char msg_connect_failed[] __asm__("s_0838467c");
-extern const char msg_close_failed[] __asm__("s_083846ac");
-extern const char msg_append_handle[] __asm__("s_083846d8");
-
 struct sap_io_config {
     int (*callback)(struct sap_event *ev, struct sap *inst);
     struct sap *ctx;
@@ -47,7 +27,7 @@ static inline int sap_getFreeInstance(struct sap_module *m, struct sap **out)
         for (j = 0; j < 5; j++)
             (*out)->pending[j] = 0;
         if (MsgQueue_Reset((*out)->queue) != 0)
-            sap_trace(3, m, msg_reset_failed);
+            sap_trace(3, m, "sap_getFreeInstance(): MsgQueue_Reset() failed.");
     } else {
         *out = 0;
         id = 0;
@@ -62,16 +42,16 @@ static inline int sap_getGcfHeaderSrcAddrName(struct sap_module *m, struct gcf_h
     int n;
 
     if (message->src_addr == 0) {
-        sap_trace(3, m, msg_null_src_addr);
+        sap_trace(3, m, "sap_getGcfHeaderSrcAddrName(): StarRec_NULL == message->gcfheader.src_addr.");
         fail = 1;
     } else if ((name = *message->src_addr) == 0) {
-        sap_trace(3, m, msg_null_src_name);
+        sap_trace(3, m, "sap_getGcfHeaderSrcAddrName(): StarRec_NULL == message->gcfheader.src_addr->name.");
         fail = 1;
     } else if (out != 0) {
         n = StarRec_PAL_strlen(name);
         *out = internStarRec_PAL_calloc(n + 1, 1);
         if (*out == 0) {
-            sap_trace(3, m, msg_calloc_failed);
+            sap_trace(3, m, "sap_getGcfHeaderSrcAddrName(): StarRec_PAL_calloc(GCFString) failed.");
             fail = 1;
         } else {
             StarRec_PAL_strncpy(*out, name, n);
@@ -86,7 +66,7 @@ static inline void *sap_io_open(struct sap *inst)
 
     config.callback = SAP_callback;
     config.ctx = inst;
-    return _io_open(sap_device, &config);
+    return _io_open("/dev/bt/simap", &config);
 }
 
 static inline int sap_io_connect(struct sap *inst, const char *addr)
@@ -103,7 +83,7 @@ int SAP_callConnectCb(struct sap_module *m, struct gcf_header *req)
     int ret = 0;
     void *resp = 0;
     const char *addr = 0;
-    const char *value = BSS_SAP_ERROR_DEFAULT;
+    const char *value = "BSS_SAP_ERROR_DEFAULT";
     int sent = 0;
     struct sap *inst;
 
@@ -111,32 +91,32 @@ int SAP_callConnectCb(struct sap_module *m, struct gcf_header *req)
     if (sap_checkParams(m, req) != 0) {
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(req, &resp) != 0) {
-        sap_trace(3, m, msg_resp_header_failed);
+        sap_trace(3, m, "SAP_callConnectCb(): GCFStruct_CreateRespHeader() failed.");
         ret = 1;
     } else if (sap_checkGcfHeaderContent(m, req, 1) != 0) {
-    } else if (GCFStruct_GetString(req, key_address, &addr) != 0) {
-        sap_trace(3, m, msg_parse_address);
+    } else if (GCFStruct_GetString(req, "address", &addr) != 0) {
+        sap_trace(3, m, "SAP_callConnectCb(): error when parsing BT address.");
     } else if (BT_IsWeakLinkKey(addr, 0) == 1) {
-        CDispatcher_SendInfo2Router(m->owner, msg_weak_linkkey);
-        value = BSS_SAP_ERROR_LINKKEY;
+        CDispatcher_SendInfo2Router(m->owner, "weak linkkey. for SAP service");
+        value = "BSS_SAP_ERROR_LINKKEY";
     } else if (sap_getFreeInstance(m, &inst) == 0) {
-        sap_trace(2, m, msg_no_free_instance);
-        value = BSS_SAP_ERROR_NO_FREE_INSTANCE;
+        sap_trace(2, m, "SAP_callConnectCb(): no free instance available.");
+        value = "BSS_SAP_ERROR_NO_FREE_INSTANCE";
     } else if (sap_getGcfHeaderSrcAddrName(m, req, (char **)&inst->buf) != 0) {
         inst->state = 0;
     } else {
         inst->io = sap_io_open(inst);
         if (inst->io == 0) {
-            sap_trace(3, m, msg_open_failed);
+            sap_trace(3, m, "SAP_callConnectCb(): sap_io_open() failed.");
             inst->state = 0;
             internStarRec_PAL_free(inst->buf);
             inst->buf = 0;
         } else {
             inst->pending[1] = resp;
             if (!sap_io_connect(inst, addr)) {
-                sap_trace(2, m, msg_connect_failed);
+                sap_trace(2, m, "SAP_callConnectCb(): sap_io_connect() failed.\n");
                 if (_io_close(inst->io) != 0)
-                    sap_trace(3, m, msg_close_failed);
+                    sap_trace(3, m, "SAP_callConnectCb(): _io_close() failed.\n");
                 inst->io = 0;
                 inst->state = 0;
                 inst->pending[1] = 0;
@@ -148,9 +128,9 @@ int SAP_callConnectCb(struct sap_module *m, struct gcf_header *req)
         }
     }
     if (resp != 0 && !sent) {
-        if (GCFStruct_AppendIntFV(resp, key_handle, 0) != 0)
-            sap_trace(3, m, msg_append_handle);
-        ret = sap_sendGCFResp(m, resp, key_result, value);
+        if (GCFStruct_AppendIntFV(resp, "handle", 0) != 0)
+            sap_trace(3, m, "SAP_callConnectCb(): GCFStruct_AppendIntFV() failed.");
+        ret = sap_sendGCFResp(m, resp, "result", value);
         resp = 0;
     }
     bss_unlock();

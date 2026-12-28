@@ -24,44 +24,26 @@ struct sPhone {
     int paused;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("FUN_08048268");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("GCFStruct_GetString");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int sPhone_SendGCFResp(void *p, void *gcf, const char *ident, const char *value) __asm__("FUN_081211c8");
 int ResponseMgr_Add(void *mgr, void *resp, int *id) __asm__("FUN_0813ee0c");
 int ResponseMgr_Remove(void *mgr, void *resp) __asm__("FUN_0813efc4");
 int GPhone_Execute(void *phone, struct sPhoneCmd *cmd, int id) __asm__("FUN_081591c8");
 int sPhone_WriteProductionDataCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_08122498");
 
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char msg_wpInvalid[] __asm__("s_08319594");
-extern const char msg_wpType[] __asm__("s_083195cc");
-extern const char msg_wpRespHeader[] __asm__("s_08319608");
-extern const char id_data[] __asm__("s_08319654");
-extern const char msg_wpData[] __asm__("s_0831965c");
-extern const char msg_wpNotOpen[] __asm__("s_083196a8");
-extern const char res_notOpen[] __asm__("s_083190a0");
-extern const char msg_wpPaused[] __asm__("s_083196e0");
-extern const char res_notAllowed[] __asm__("s_083190e0");
-extern const char res_paramError[] __asm__("s_08319054");
-extern const char msg_wpCalloc[] __asm__("s_08319718");
-extern const char msg_wpStrcpy[] __asm__("s_0831975c");
-extern const char msg_wpRespAdd[] __asm__("s_083197a0");
-extern const char msg_wpExecute[] __asm__("s_083197e0");
-extern const char id_result[] __asm__("s_08318674");
-extern const char msg_wpResp[] __asm__("s_08319820");
-
 int sPhone_WriteProductionDataCallback(void *handle, struct GcfMsg *msg)
 {
     int err = 0;
     struct sPhoneCmd cmd;
-    const char *result = res_ok;
+    const char *result = "PHONE_RESULT_OK";
     char *data = 0;
     void *resp = 0;
     int respId = 0;
@@ -72,10 +54,10 @@ int sPhone_WriteProductionDataCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_wpInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_WriteProductionDataCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_wpType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_WriteProductionDataCallback(): invalid message type.");
             err = 1;
         } else {
             cmd.type = 75;
@@ -84,31 +66,37 @@ int sPhone_WriteProductionDataCallback(void *handle, struct GcfMsg *msg)
             cmd.arg = 0;
             cmd.flags = 0;
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_wpRespHeader);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_WriteProductionDataCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
-            } else if (GCFStruct_GetString(msg, id_data, &data) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_wpData);
-                result = res_paramError;
+            } else if (GCFStruct_GetString(msg, "data", &data) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_WriteProductionDataCallback(): GCFStruct_GetString(number) failed.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             } else if (p->notOpen != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_wpNotOpen);
-                result = res_notOpen;
+                CDispatcher_SendError2Router(p->owner, "sPhone_WriteProductionDataCallback(): phone not opened.");
+                result = "PHONE_RESULT_NOT_OPEN";
             } else if (p->paused != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_wpPaused);
-                result = res_notAllowed;
+                CDispatcher_SendError2Router(p->owner, "sPhone_WriteProductionDataCallback(): driver paused.");
+                result = "PHONE_RESULT_NOT_ALLOWED";
             } else {
                 cmd.arg = (char *)(StarRec_PAL_strlen(data) + 1);
                 cmd.number = internStarRec_PAL_calloc(StarRec_PAL_strlen(data) + 1, 1);
                 if (cmd.number == 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_wpCalloc);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_WriteProductionDataCallback(): StarRec_PAL_calloc() failed.");
                     err = 1;
                 } else if (StarRec_PAL_strcpy(cmd.number, data) == 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_wpStrcpy);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_WriteProductionDataCallback(): StarRec_PAL_strcpy() failed.");
                     err = 1;
                 } else if (ResponseMgr_Add(p->respMgr, resp, &respId) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_wpRespAdd);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_WriteProductionDataCallback(): ResponseMgr_Add() failed.");
                     err = 1;
                 } else if (GPhone_Execute(p->phone, &cmd, respId) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_wpExecute);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_WriteProductionDataCallback(): GPhone_Execute() failed.");
                     ResponseMgr_Remove(p->respMgr, resp);
                     err = 1;
                 }
@@ -118,9 +106,10 @@ int sPhone_WriteProductionDataCallback(void *handle, struct GcfMsg *msg)
                     internStarRec_PAL_free(cmd.number);
                 if (resp != 0)
                     GCFStruct_FreeGCFStruct(resp);
-            } else if (StarRec_PAL_strcmp(result, res_ok) != 0) {
-                if (sPhone_SendGCFResp(p, resp, id_result, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_wpResp);
+            } else if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") != 0) {
+                if (sPhone_SendGCFResp(p, resp, "result", result) != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_WriteProductionDataCallback(): sPhone_SendGCFResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                     err = 1;
                 }

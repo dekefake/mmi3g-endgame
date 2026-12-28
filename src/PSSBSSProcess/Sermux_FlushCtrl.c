@@ -5,7 +5,7 @@ struct SermuxLink {
     unsigned char txbuf[32];
 };
 
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 unsigned char Sermux_CalcFCS(const unsigned char *p, int len) __asm__("FUN_0815d17c");
 
 int Sermux_FlushCtrl(struct SermuxLink *l, void *dst, unsigned int *plen) __asm__("FUN_0815ddd8");

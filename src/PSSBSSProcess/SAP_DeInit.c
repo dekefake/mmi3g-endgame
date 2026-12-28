@@ -1,14 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sap.h"
 
-extern const char BSS_SAP_Read[] __asm__("s_083834e8");
-extern const char BSS_SAP_Write[] __asm__("s_083834f8");
-extern const char key_error[] __asm__("s_08383c24");
-extern const char READ_ERROR_DEFAULT[] __asm__("s_08383c2c");
-extern const char WRITE_ERROR_DEFAULT[] __asm__("s_08383c40");
-extern const char key_result[] __asm__("s_08383c54");
-extern const char BSS_SAP_ERROR_DEFAULT[] __asm__("s_08383c5c");
-
 int SAP_DeInit(struct sap_module **pm) __asm__("FUN_081d2970");
 
 static inline void sap_freeInstance(struct sap *inst)
@@ -26,15 +18,15 @@ static inline void sap_freeInstance(struct sap *inst)
             ident = 0;
             value = 0;
             if (resp->src_addr != 0 && *resp->src_addr != 0) {
-                if (StarRec_PAL_strcmp(*resp->src_addr, BSS_SAP_Read) == 0) {
-                    ident = key_error;
-                    value = READ_ERROR_DEFAULT;
-                } else if (StarRec_PAL_strcmp(*resp->src_addr, BSS_SAP_Write) == 0) {
-                    ident = key_error;
-                    value = WRITE_ERROR_DEFAULT;
+                if (StarRec_PAL_strcmp(*resp->src_addr, "BSS_SAP_Read") == 0) {
+                    ident = "error";
+                    value = "READ_ERROR_DEFAULT";
+                } else if (StarRec_PAL_strcmp(*resp->src_addr, "BSS_SAP_Write") == 0) {
+                    ident = "error";
+                    value = "WRITE_ERROR_DEFAULT";
                 } else {
-                    ident = key_result;
-                    value = BSS_SAP_ERROR_DEFAULT;
+                    ident = "result";
+                    value = "BSS_SAP_ERROR_DEFAULT";
                 }
             }
             if (sap_sendGCFResp(inst->module, resp, ident, value) != 0)

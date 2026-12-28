@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 
 int MtagPlugin_CopyStr(char *dst, unsigned int size, const char *src) __asm__("FUN_080a6a4c");
 

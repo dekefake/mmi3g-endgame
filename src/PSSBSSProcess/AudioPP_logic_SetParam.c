@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "audiopp.h"
 
-extern const char fmt_hex[] __asm__("s_083859d4");
-
 int AudioPP_logic_SetParam(int id, const char *str)
 {
     int ret = 0;
@@ -19,7 +17,7 @@ int AudioPP_logic_SetParam(int id, const char *str)
         ret = 4;
     } else {
         max = 0;
-        if (StarRec_PAL_sscanf(str, fmt_hex, &value) != 1) {
+        if (StarRec_PAL_sscanf(str, "0x%X", &value) != 1) {
             ret = 4;
         } else {
             for (i = 0; i < param->bytes; i++)

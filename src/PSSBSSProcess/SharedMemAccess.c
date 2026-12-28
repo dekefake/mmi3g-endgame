@@ -5,14 +5,14 @@ struct SharedMemAccess {
     unsigned int size;
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-int StarRec_PAL_MutexInit(void **mutex) __asm__("FUN_08048380");
-int StarRec_PAL_MutexDeInit(void **mutex) __asm__("FUN_08046924");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+int StarRec_PAL_MutexInit(void **mutex) __asm__("StarRec_PAL_MutexInit");
+int StarRec_PAL_MutexDeInit(void **mutex) __asm__("StarRec_PAL_MutexDeInit");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 
 int SharedMemAccess_Destroy(struct SharedMemAccess **pp) __asm__("FUN_0805c768");
 int SharedMemAccess_Create(struct SharedMemAccess **pp, unsigned int size, const void *init) __asm__("FUN_0805c7cc");

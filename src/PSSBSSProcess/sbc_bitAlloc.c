@@ -1,10 +1,21 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sbc.h"
 
-extern const signed char sbc_offset4[4][4] __asm__("d_08390b00");
-extern const signed char sbc_offset8[4][8] __asm__("d_08390ae0");
-
 void sbc_bitAlloc(struct sbc *s, unsigned char ch) __asm__("FUN_08215598");
+
+const signed char sbc_offset8[4][8] __asm__("d_08390ae0") = {
+    { -2, 0, 0, 0, 0, 0, 0, 1 },
+    { -3, 0, 0, 0, 0, 0, 1, 2 },
+    { -4, 0, 0, 0, 0, 0, 1, 2 },
+    { -4, 0, 0, 0, 0, 0, 1, 2 },
+};
+
+const signed char sbc_offset4[4][4] __asm__("d_08390b00") = {
+    { -1 },
+    { -2, 0, 0, 1 },
+    { -2, 0, 0, 1 },
+    { -2, 0, 0, 1 },
+};
 
 void sbc_bitAlloc(struct sbc *s, unsigned char ch)
 {

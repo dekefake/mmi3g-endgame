@@ -11,16 +11,10 @@ struct DAEvent {
     char name[1];
 };
 
-extern const char msg_cb[] __asm__("s_082d8f28");
-extern const char msg_userdata[] __asm__("s_082d8f64");
-extern const char s_received[] __asm__("s_082d8fa8");
-extern const char msg_aborted[] __asm__("s_082d8fcc");
-extern const char msg_discarded[] __asm__("s_082d9028");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void StarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void StarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void DataAccess_Handle_FBusEvntCB(void *pEvent, int type) __asm__("FUN_080ba200");
 
@@ -32,15 +26,18 @@ void DataAccess_Handle_FBusEvntCB(void *pEvent, int type)
         return;
     if (ev->da != 0) {
         if (ev->da->fbusCb == 0)
-            CDispatcher_SendError2Router(ev->da->owner, msg_cb);
+            CDispatcher_SendError2Router(ev->da->owner, "DataAccess_Handle_FBusEvntCB(): Invalid Ptr (fbusParam.cb).");
         else if (ev->da->fbusUserdata == 0)
-            CDispatcher_SendError2Router(ev->da->owner, msg_userdata);
+            CDispatcher_SendError2Router(ev->da->owner,
+                "DataAccess_Handle_FBusEvntCB(): Invalid Ptr (fbusParam.userdata).");
         else if (type == 1)
-            StarRec_PAL_strcmp(ev->name, s_received);
+            StarRec_PAL_strcmp(ev->name, "DATA_ACCESS_EV_FBUS_DATA_RECEIVED");
         else if (type == 2)
-            CDispatcher_SendInfo2Router(ev->da->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ev->da->owner,
+                "DataAccess_Handle_FBusEvntCB(), event <DataAccess> DATA_ACCESS_EV_PULL_COMPLETE  aborted.");
         else
-            CDispatcher_SendInfo2Router(ev->da->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ev->da->owner,
+                "DataAccess_Handle_FBusEvntCB(), event <DataAccess> DATA_ACCESS_EV_PULL_COMPLETE discarded.");
     }
     StarRec_PAL_free(ev);
 }

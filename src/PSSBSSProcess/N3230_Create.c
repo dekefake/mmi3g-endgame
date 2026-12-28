@@ -51,9 +51,7 @@ struct N3230 {
     char fb18[0xb24 - 0xb18];
 };
 
-extern char s_n3230[] __asm__("s_0835683c");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_SetState() __asm__("FUN_08167426");
 int GPhoneJob_QueryState() __asm__("FUN_0816740c");
 int GPhoneTask_Init(void *l, void *tasks, int count, int (*getState)(), int (*notify)()) __asm__("FUN_0816337c");
@@ -154,7 +152,7 @@ int N3230_Create(struct N3230 *d, struct GPhoneSrv *srv, struct N3230Cfg *cfg)
         GPhoneInd_SetCallback(h->ind, 1, N3230_IndCallSetup);
         GPhoneInd_SetCallback(h->ind, 7, N3230_IndService);
         GPhoneInd_SetCallback(h->ind, 10, N3230_IndBattChg);
-        if (GPhoneSrv_SetNumber(h->srv, s_n3230, 2, 3, 12) != 0)
+        if (GPhoneSrv_SetNumber(h->srv, "P001:N3230", 2, 3, 12) != 0)
             ret = -525;
         h->open = 1;
         mask = GPhoneSrv_GetType(h->srv)->f10

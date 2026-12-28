@@ -14,13 +14,11 @@ struct Dun {
     int waiting;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int get_resp_data(void *resp, struct Dun *m, struct DunChannel *c) __asm__("FUN_08166ab0");
 int check_write_answer(void *resp, struct Dun *m, struct DunChannel *c) __asm__("FUN_081669f0");
 int put_data(struct Dun *m, struct DunChannel *c) __asm__("FUN_08166fe8");
 int send_driver_rx_request(struct Dun *m, struct DunChannel *c) __asm__("FUN_08166c34");
-
-extern const char msg_noResp[] __asm__("s_08354f40");
 
 int sDun_Common_RespCB(struct Dun *m, void *resp) __asm__("FUN_081671bc");
 
@@ -35,7 +33,7 @@ int sDun_Common_RespCB(struct Dun *m, void *resp)
         ret = 1;
     else if (resp == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noResp);
+        CDispatcher_SendError2Router(m->owner, "sDun_Common_RespCB(), invalid parameter\"pRespGCFStruct\".");
     } else {
         c0 = &d->ch[0];
         c1 = &d->ch[1];

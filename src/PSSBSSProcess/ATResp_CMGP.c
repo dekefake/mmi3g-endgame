@@ -9,13 +9,11 @@ struct ATSms {
     char pdu[1];
 };
 
-int StarRec_PAL_sscanf(const char *s, const char *fmt, ...) __asm__("FUN_0804920c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+int StarRec_PAL_sscanf(const char *s, const char *fmt, ...) __asm__("StarRec_PAL_sscanf");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int AT_HexEncode(char *dst, const char *src) __asm__("FUN_081194bc");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GRemoteCtrl_Write(struct GRemoteCtrl *grc, const void *data, unsigned int len, int dnl) __asm__("FUN_08107168");
-extern const char str_hex2[] __asm__("s_083074dc");
-extern const char str_cmgp[] __asm__("s_08307964");
 
 void ATResp_CMGP(struct GRemoteCtrl *grc, struct ATSms *m) __asm__("FUN_0811a578");
 
@@ -31,10 +29,11 @@ void ATResp_CMGP(struct GRemoteCtrl *grc, struct ATSms *m)
             buf[0] = m->pdu[0];
             buf[1] = m->pdu[1];
             buf[2] = 0;
-            StarRec_PAL_sscanf(buf, str_hex2, &sca);
+            StarRec_PAL_sscanf(buf, "%02X", &sca);
             len = StarRec_PAL_strlen(m->pdu) / 2 - sca - 1;
         }
         AT_HexEncode(addr, m->addr);
-        GRemoteCtrl_Write(grc, buf, StarRec_PAL_sprintf(buf, str_cmgp, m->index, m->stat, addr, len, m->pdu), 1);
+        GRemoteCtrl_Write(grc, buf, StarRec_PAL_sprintf(buf, "\r\n^CMGP: %u,%u,\"%s\",%u\r\n%s\r\n", m->index, m->stat,
+            addr, len, m->pdu), 1);
     }
 }

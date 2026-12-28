@@ -20,16 +20,10 @@ struct MediaRm_evt {
     int f10;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int MediaRm_ResMgr_StatusChange(struct MediaRm *m, int status) __asm__("FUN_081ffd38");
 int sMediaRm_Startup(struct MediaRm *m) __asm__("FUN_08230468");
-
-extern const char msg_connectionStateAborted[] __asm__("s_08399de8");
-extern const char msg_mediaStateAborted[] __asm__("s_08399e44");
-extern const char msg_revision[] __asm__("s_08399e98");
-extern const char msg_startupAborted[] __asm__("s_08399ed0");
-extern const char msg_mediaCommandAborted[] __asm__("s_08399f24");
 
 void MediaRm_GcfMsgMgr_Event_ConnectionStateCB(void *arg, int ok) __asm__("FUN_082300b0");
 void MediaRm_GcfMsgMgr_Event_MediaStateCB(void *arg, int ok) __asm__("FUN_08230120");
@@ -50,7 +44,8 @@ void MediaRm_GcfMsgMgr_Event_ConnectionStateCB(void *arg, int ok)
             evt->rm->f26c = evt->f10;
             MediaRm_ResMgr_StatusChange(evt->rm, 1);
         } else
-            CDispatcher_SendInfo2Router(evt->rm->owner, msg_connectionStateAborted);
+            CDispatcher_SendInfo2Router(evt->rm->owner,
+                "MediaRm_GcfMsgMgr_Event_ConnectionStateCB(), event BSS_EVENT_AVRCPKEYINDICATION aborted.");
     }
     internStarRec_PAL_free(evt);
 }
@@ -66,7 +61,8 @@ void MediaRm_GcfMsgMgr_Event_MediaStateCB(void *arg, int ok)
             evt->rm->connectionState = evt->f4;
             MediaRm_ResMgr_StatusChange(evt->rm, 2);
         } else
-            CDispatcher_SendInfo2Router(evt->rm->owner, msg_mediaStateAborted);
+            CDispatcher_SendInfo2Router(evt->rm->owner,
+                "MediaRm_GcfMsgMgr_Event_MediaStateCB(), event BSS_EVENT_AVRCPKEYINDICATION aborted.");
     }
     internStarRec_PAL_free(evt);
 }
@@ -79,10 +75,11 @@ void MediaRm_GcfMsgMgr_Event_StartupCB(void *arg, int ok)
         return;
     if (evt->rm != 0) {
         if (ok == 1) {
-            CDispatcher_SendInfo2Router(evt->rm->owner, msg_revision);
+            CDispatcher_SendInfo2Router(evt->rm->owner, "MediaRm service component, revision=2, date=2008-01-07");
             sMediaRm_Startup(evt->rm);
         } else
-            CDispatcher_SendInfo2Router(evt->rm->owner, msg_startupAborted);
+            CDispatcher_SendInfo2Router(evt->rm->owner,
+                "MediaRm_GcfMsgMgr_Event_StartupCB(), event BSS_EVENT_AVRCPKEYINDICATION aborted.");
     }
     internStarRec_PAL_free(evt);
 }
@@ -98,7 +95,8 @@ void MediaRm_GcfMsgMgr_Event_MediaCommandCB(void *arg, int ok)
             evt->rm->mediaCommand = evt->f4;
             MediaRm_ResMgr_StatusChange(evt->rm, 8);
         } else
-            CDispatcher_SendInfo2Router(evt->rm->owner, msg_mediaCommandAborted);
+            CDispatcher_SendInfo2Router(evt->rm->owner,
+                "MediaRm_GcfMsgMgr_Event_MediaCommandCB(), event BSS_EVENT_AVRCPKEYINDICATION aborted.");
     }
     internStarRec_PAL_free(evt);
 }

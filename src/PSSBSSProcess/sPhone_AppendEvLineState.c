@@ -7,13 +7,9 @@ struct PhoneLineEvent {
     const char *instance;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int sPhone_AppendEvLineState(void *gcf, void *data) __asm__("FUN_08137bec");
-
-extern const char id_lineState[] __asm__("s_0832e2d0");
-extern const char id_instance[] __asm__("s_0832df10");
-extern const char id_cause[] __asm__("s_0832e2dc");
 
 int sPhone_AppendEvLineState(void *gcf, void *data)
 {
@@ -24,8 +20,8 @@ int sPhone_AppendEvLineState(void *gcf, void *data)
         ret = 2;
     else if (ev == 0)
         ret = 2;
-    else if (GCFStruct_AppendIdentFV(gcf, id_lineState, ev->lineState) != 0) ret = 1;
-    else if (GCFStruct_AppendStringFV(gcf, id_instance, ev->instance) != 0) ret = 1;
-    else if (GCFStruct_AppendIdentFV(gcf, id_cause, ev->cause) != 0) ret = 1;
+    else if (GCFStruct_AppendIdentFV(gcf, "line_state", ev->lineState) != 0) ret = 1;
+    else if (GCFStruct_AppendStringFV(gcf, "instance", ev->instance) != 0) ret = 1;
+    else if (GCFStruct_AppendIdentFV(gcf, "cause", ev->cause) != 0) ret = 1;
     return ret;
 }

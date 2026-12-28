@@ -1,12 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "bsshspgw.h"
 
-extern const char key_data[] __asm__("s_0836ee8c");
-extern const char s_empty[] __asm__("d_0836eebc");
-extern const char key_error[] __asm__("s_0836ee3c");
-extern const char READ_ERROR_DEFAULT[] __asm__("s_0836ee44");
-
-int GCFStruct_CreateRespHeader(void *gcf, void **resp) __asm__("FUN_080489a0");
+int GCFStruct_CreateRespHeader(void *gcf, void **resp) __asm__("GCFStruct_CreateRespHeader");
 int BssHspgw_GetHandle(struct BssHspgwInst *inst, void *gcf, int *out) __asm__("FUN_081b7d48");
 int BssHspgw_GetCodec(struct BssHspgwInst *inst, void *gcf, const char **out) __asm__("FUN_081b7da0");
 int BssHspgw_IoRead(struct BssHspgwConn *c) __asm__("FUN_081b84ec");
@@ -42,8 +37,8 @@ int BssHspgw_GCF_CB_Read(struct BssHspgwInst *inst, void *gcf)
         }
     }
     if (resp != 0 && !written) {
-        GCFStruct_AppendStringFV(resp, key_data, s_empty);
-        ret = BssHspgw_SendGCFResp(inst, resp, key_error, READ_ERROR_DEFAULT);
+        GCFStruct_AppendStringFV(resp, "data", "");
+        ret = BssHspgw_SendGCFResp(inst, resp, "error", "READ_ERROR_DEFAULT");
         resp = 0;
     }
     BSS_Unlock();

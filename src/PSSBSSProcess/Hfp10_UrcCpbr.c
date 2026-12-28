@@ -28,17 +28,17 @@ struct Hfp10 {
 };
 
 int FUN_081a39f8(void *pb, char **line, int *status, int (*cb)(), int a, int b) __asm__("FUN_081a39f8");
-int FUN_08046bc4() __asm__("FUN_08046bc4");
-int gsm0_To_utf8() __asm__("FUN_08046e9c");
+int CSet_UCS2hex_To_UTF8();
+int gsm0_To_utf8() __asm__("gsm0_To_utf8");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 
 void Hfp10_UrcCpbr(struct Hfp10 *h, char **line, int *status) __asm__("FUN_081728e0");
 
 void Hfp10_UrcCpbr(struct Hfp10 *h, char **line, int *status)
 {
     if (h->charset == 4)
-        FUN_081a39f8(h->pb, line, status, FUN_08046bc4, 0, 0);
+        FUN_081a39f8(h->pb, line, status, CSet_UCS2hex_To_UTF8, 0, 0);
     else if (h->charset == 11)
         FUN_081a39f8(h->pb, line, status, 0, 0, 0);
     else

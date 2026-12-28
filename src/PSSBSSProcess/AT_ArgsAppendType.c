@@ -12,7 +12,7 @@ struct ATArgHdr {
     unsigned int len;
 };
 
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 
 int AT_ArgsAppendType(struct ATArgs *a, unsigned int v) __asm__("FUN_08158708");
 

@@ -1,7 +1,7 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gremotectrl.h"
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 const char *GRemoteCtrl_CurName(struct GRemoteCtrl *grc) __asm__("FUN_081075d8");
 int GRemoteCtrl_GetCur(struct GRemoteCtrl *grc) __asm__("FUN_08107608");
 void GRemoteCtrl_SetCur(struct GRemoteCtrl *grc, int v) __asm__("FUN_0810761a");

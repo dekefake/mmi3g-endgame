@@ -4,30 +4,15 @@ struct DeviceData {
 };
 
 int DdResult_toStr(int result, const char **out) __asm__("FUN_08089b00");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
 int DdStorageInfo_toStr(int v, const char **out) __asm__("FUN_08089da0");
-int GCFStruct_AppendIdentListFV(void *list, const char *ident) __asm__("FUN_08047388");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
-int GCFStruct_FreeFV(void *list) __asm__("FUN_080484b4");
+int GCFStruct_AppendIdentListFV(void *list, const char *ident) __asm__("GCFStruct_AppendIdentListFV");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
+int GCFStruct_FreeFV(void *list) __asm__("GCFStruct_FreeFV");
 int Protocol_toStr(int v, const char **out) __asm__("FUN_08089d14");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-
-extern const char s_DD_RESULT_SYSTEM_ERROR[] __asm__("s_0829bce8");
-extern const char s_storage_type_info[] __asm__("s_0829ce30");
-extern const char s_download_service[] __asm__("s_0829cea8");
-extern const char s_result[] __asm__("s_0829bd9c");
-extern const char msg_noGcf[] __asm__("s_0829cd98");
-extern const char msg_result[] __asm__("s_0829cde0");
-extern const char msg_initStorage[] __asm__("s_0829ce44");
-extern const char msg_initService[] __asm__("s_0829cebc");
-extern const char msg_storageToStr[] __asm__("s_0829cf1c");
-extern const char msg_appendList[] __asm__("s_0829cf78");
-extern const char msg_append[] __asm__("s_0829cfd0");
-extern const char msg_protocolToStr[] __asm__("s_0829d020");
-extern const char msg_appendResult[] __asm__("s_0829d070");
-extern const char msg_send[] __asm__("s_0829d0cc");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
 
 int DeviceData_Download_SysCallResp(struct DeviceData *dd, void *gcf, int result, int *storages, int *protocols,
                                     int count) __asm__("FUN_0808aecc");
@@ -37,7 +22,7 @@ int DeviceData_Download_SysCallResp(struct DeviceData *dd, void *gcf, int result
 {
     int ret = 0;
     const char *str = 0;
-    const char *resStr = s_DD_RESULT_SYSTEM_ERROR;
+    const char *resStr = "DD_RESULT_SYSTEM_ERROR";
     void *storageList = 0;
     void *serviceList = 0;
     int i;
@@ -46,59 +31,71 @@ int DeviceData_Download_SysCallResp(struct DeviceData *dd, void *gcf, int result
         ret = 1;
     else if (gcf == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(dd->owner, msg_noGcf);
+        CDispatcher_SendError2Router(dd->owner,
+            "DeviceData_Download_SysCallResp(), invalid parameter \"pRespGCFStruct\".");
     } else {
     if (DdResult_toStr(result, &resStr) != 0)
-        CDispatcher_SendError2Router(dd->owner, msg_result);
-    else if (GCFStruct_InitListFV(&storageList, s_storage_type_info) != 0) {
-        resStr = s_DD_RESULT_SYSTEM_ERROR;
-        CDispatcher_SendError2Router(dd->owner, msg_initStorage);
-    } else if (GCFStruct_InitListFV(&serviceList, s_download_service) != 0) {
-        resStr = s_DD_RESULT_SYSTEM_ERROR;
-        CDispatcher_SendError2Router(dd->owner, msg_initService);
+        CDispatcher_SendError2Router(dd->owner,
+            "DeviceData_Download_SysCallResp(), function DD_DeviceDataResultString() failed.");
+    else if (GCFStruct_InitListFV(&storageList, "storage_type_info") != 0) {
+        resStr = "DD_RESULT_SYSTEM_ERROR";
+        CDispatcher_SendError2Router(dd->owner,
+            "DeviceData_Download_SysCallResp(), function call GCFStruct_InitListFV(storage_type_info) failed.");
+    } else if (GCFStruct_InitListFV(&serviceList, "download_service") != 0) {
+        resStr = "DD_RESULT_SYSTEM_ERROR";
+        CDispatcher_SendError2Router(dd->owner,
+            "DeviceData_Download_SysCallResp(), function call GCFStruct_InitListFV(download_service) failed.");
     } else {
         if (storages != 0)
             for (i = 0; !ret & (i < count); i++) {
                 if (DdStorageInfo_toStr(storages[i], &str) == 1) {
                     ret = 1;
-                    resStr = s_DD_RESULT_SYSTEM_ERROR;
-                    CDispatcher_SendError2Router(dd->owner, msg_storageToStr);
+                    resStr = "DD_RESULT_SYSTEM_ERROR";
+                    CDispatcher_SendError2Router(dd->owner,
+                        "DeviceData_Download_SysCallResp(), function call DD_GetDownloadStorageInfoString() failed.");
                 } else if (GCFStruct_AppendIdentListFV(storageList, str) != 0) {
-                    resStr = s_DD_RESULT_SYSTEM_ERROR;
+                    resStr = "DD_RESULT_SYSTEM_ERROR";
                     ret = 1;
-                    CDispatcher_SendError2Router(dd->owner, msg_appendList);
+                    CDispatcher_SendError2Router(dd->owner,
+                        "DeviceData_Download_SysCallResp(), function call GCFStruct_AppendIdentListFV() failed.");
                 }
             }
         if (GCFStruct_AppendFV(gcf, storageList) != 0) {
             ret = 1;
             GCFStruct_FreeFV(storageList);
-            resStr = s_DD_RESULT_SYSTEM_ERROR;
-            CDispatcher_SendError2Router(dd->owner, msg_append);
+            resStr = "DD_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(dd->owner,
+                "DeviceData_Download_SysCallResp(), function call GCFStruct_AppendFV() failed.");
         }
         if (protocols != 0)
             for (i = 0; !ret & (i < count); i++) {
                 if (Protocol_toStr(protocols[i], &str) == 1) {
                     ret = 1;
-                    resStr = s_DD_RESULT_SYSTEM_ERROR;
-                    CDispatcher_SendError2Router(dd->owner, msg_protocolToStr);
+                    resStr = "DD_RESULT_SYSTEM_ERROR";
+                    CDispatcher_SendError2Router(dd->owner,
+                        "DeviceData_Download_SysCallResp(), function call DD_ServiceTypeString() failed.");
                 } else if (GCFStruct_AppendIdentListFV(serviceList, str) != 0) {
-                    resStr = s_DD_RESULT_SYSTEM_ERROR;
+                    resStr = "DD_RESULT_SYSTEM_ERROR";
                     ret = 1;
-                    CDispatcher_SendError2Router(dd->owner, msg_appendList);
+                    CDispatcher_SendError2Router(dd->owner,
+                        "DeviceData_Download_SysCallResp(), function call GCFStruct_AppendIdentListFV() failed.");
                 }
             }
         if (GCFStruct_AppendFV(gcf, serviceList) != 0) {
             GCFStruct_FreeFV(serviceList);
-            resStr = s_DD_RESULT_SYSTEM_ERROR;
-            CDispatcher_SendError2Router(dd->owner, msg_append);
+            resStr = "DD_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(dd->owner,
+                "DeviceData_Download_SysCallResp(), function call GCFStruct_AppendFV() failed.");
         }
     }
-    if (GCFStruct_AppendIdentFV(gcf, s_result, resStr) != 0)
-        CDispatcher_SendError2Router(dd->owner, msg_appendResult);
+    if (GCFStruct_AppendIdentFV(gcf, "result", resStr) != 0)
+        CDispatcher_SendError2Router(dd->owner,
+            "DeviceData_Download_SysCallResp(), function call GCFStruct_AppendIdentFV(result) failed.");
     ret = 0;
     if (CDispatcher_SendGCFStruct2Router(dd->owner, gcf) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(dd->owner, msg_send);
+        CDispatcher_SendError2Router(dd->owner,
+            "DeviceData_Download_SysCallResp(), function call CDispatcher_SendGCFStruct2Router() failed.");
     }
     }
     __asm__ volatile ("" : : "r"(ret));

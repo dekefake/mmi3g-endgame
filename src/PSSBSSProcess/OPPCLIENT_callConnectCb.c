@@ -1,13 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppclient.h"
 
-extern const char BSS_OPPCLIENT_ERROR_DEFAULT[] __asm__("s_0837a460");
-extern const char BSS_OPPCLIENT_ERROR_NO_FREE_INSTANCE[] __asm__("s_0837a4c4");
-extern const char key_result[] __asm__("s_0837a458");
-extern const char key_handle[] __asm__("s_0837a2fc");
-extern const char key_address[] __asm__("s_0837a4bc");
-extern const char oppclient_device[] __asm__("s_0837a4ec");
-
 struct oppclient_io_config {
     int (*callback)(struct oppclient_event *ev, struct oppclient *inst);
     int type;
@@ -81,7 +74,7 @@ static inline void *oppclient_io_open(struct oppclient *inst)
     config.callback = OPPCLIENT_callback;
     config.type = 3;
     config.ctx = inst;
-    return _io_open(oppclient_device, &config);
+    return _io_open("/dev/bt/oppClient", &config);
 }
 
 static inline int oppclient_io_connect(struct oppclient *inst, const char *addr)
@@ -99,16 +92,16 @@ int OPPCLIENT_callConnectCb(struct oppclient_module *m, struct gcf_header *req)
     void *resp = 0;
     const char *addr = 0;
     struct oppclient *inst;
-    const char *value = BSS_OPPCLIENT_ERROR_DEFAULT;
+    const char *value = "BSS_OPPCLIENT_ERROR_DEFAULT";
     int sent = 0;
 
     bss_lock();
     if (oppclient_CheckInstance(m, req) != 0 || oppclient_checkGcfHeaderContent(m, req, 1) != 0
         || GCFStruct_CreateRespHeader(req, &resp) != 0) {
         ret = 1;
-    } else if (GCFStruct_GetString(req, key_address, &addr) != 0) {
+    } else if (GCFStruct_GetString(req, "address", &addr) != 0) {
     } else if (oppclient_getFreeInstance(m, &inst) == 0) {
-        value = BSS_OPPCLIENT_ERROR_NO_FREE_INSTANCE;
+        value = "BSS_OPPCLIENT_ERROR_NO_FREE_INSTANCE";
     } else if (oppclient_getGcfHeaderSrcAddrName(m, req, (char **)&inst->buf) != 0) {
         inst->state = 0;
     } else {
@@ -130,8 +123,8 @@ int OPPCLIENT_callConnectCb(struct oppclient_module *m, struct gcf_header *req)
         }
     }
     if (resp != 0 && !sent) {
-        GCFStruct_AppendIntFV(resp, key_handle, 0);
-        ret = oppclient_sendGCFResp(m, resp, key_result, value);
+        GCFStruct_AppendIntFV(resp, "handle", 0);
+        ret = oppclient_sendGCFResp(m, resp, "result", value);
         resp = 0;
     }
     bss_unlock();

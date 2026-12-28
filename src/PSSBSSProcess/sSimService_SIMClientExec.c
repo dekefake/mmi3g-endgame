@@ -16,22 +16,13 @@ struct sSimService {
     const char *srcAddr;
 };
 
-int GCFStruct_Init(struct GCFStruct **gcf) __asm__("FUN_08046fd0");
-int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("FUN_08048e00");
+int GCFStruct_Init(struct GCFStruct **gcf) __asm__("GCFStruct_Init");
+int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("GCFStruct_AddGCFAddr");
 int sSimService_GetNextCallId(struct sSimService *s, int *id) __asm__("FUN_08154e58");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("FUN_08048134");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-
-extern const char msg_invalidParam[] __asm__("s_0834d980");
-extern const char msg_initFailed[] __asm__("s_0834d9b4");
-extern const char msg_invalidCmd[] __asm__("s_0834d9ec");
-extern const char msg_addAddrFailed[] __asm__("s_0834da1c");
-extern const char msg_callIdFailed[] __asm__("s_0834da5c");
-extern const char id_param[] __asm__("s_0834daa0");
-extern const char msg_appendFailed[] __asm__("s_0834daa8");
-extern const char msg_sendFailed[] __asm__("s_0834daec");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("CDispatcher_SendGCFStruct2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 
 int sSimService_SIMClientExec(struct sSimService *s, int cmd, const char *param) __asm__("FUN_08154eb0");
 
@@ -45,10 +36,10 @@ int sSimService_SIMClientExec(struct sSimService *handle, int cmd, const char *p
     if (handle == 0)
         ret = -1;
     else if (s = handle, param == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_invalidParam);
+        CDispatcher_SendError2Router(s->owner, "sSimService_SIMClientExec()  : invalid parameter.");
         ret = -1;
     } else if (GCFStruct_Init(&gcf) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_initFailed);
+        CDispatcher_SendError2Router(s->owner, "sSimService_SIMClientExec()  : GCFStruct_Init() failed.");
         ret = -1;
     } else {
         switch (cmd) {
@@ -60,23 +51,25 @@ int sSimService_SIMClientExec(struct sSimService *handle, int cmd, const char *p
             break;
         default:
             ret = -1;
-            CDispatcher_SendError2Router(s->owner, msg_invalidCmd);
+            CDispatcher_SendError2Router(s->owner, "sSimService_SIMClientExec()  : invalid command.");
             break;
         }
         if (GCFStruct_AddGCFAddr(&gcf->dst, addr) != 0
             || GCFStruct_AddGCFAddr(&gcf->src, s->srcAddr) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_addAddrFailed);
+            CDispatcher_SendError2Router(s->owner, "sSimService_SIMClientExec()  : GCFStruct_AddGCFAddr() failed.");
             ret = -1;
         } else if (sSimService_GetNextCallId(s, &gcf->seq) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_callIdFailed);
+            CDispatcher_SendError2Router(s->owner, "sSimService_SIMClientExec()  : SysCallMgr_GetNextCallId() failed.");
             ret = -1;
         } else {
             gcf->type = 1;
-            if (GCFStruct_AppendStringFV(gcf, id_param, param) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_appendFailed);
+            if (GCFStruct_AppendStringFV(gcf, "param", param) != 0) {
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_SIMClientExec()  : GCFStruct_AppendStringFV() failed.");
                 ret = -1;
             } else if (CDispatcher_SendGCFStruct2Router(s->owner, gcf) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_SIMClientExec()  : CDispatcher_SendGCFStruct2Router() failed.");
                 ret = -1;
             }
         }

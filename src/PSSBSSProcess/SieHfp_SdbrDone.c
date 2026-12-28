@@ -44,11 +44,9 @@ struct SieHfp {
     unsigned int retry;
 };
 
-extern char s_AT_SDBR[] __asm__("s_08357ff4");
-
 int GPhoneSrv_GetCalls(struct GPhoneSrv *d, struct GPhoneSrvLine **out) __asm__("FUN_0815b9e2");
 unsigned int GPhoneSrv_GetMode(struct GPhoneSrv *d) __asm__("FUN_0815b300");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(struct SieHfp *d, unsigned int status), struct SieHfp *d) __asm__("FUN_081672e4");
 struct GPhoneModel *GPhoneSrv_GetModel(struct GPhoneSrv *d) __asm__("FUN_0815b360");
 int GPhoneSrv_Complete(struct GPhoneSrv *d, struct GPhoneReq *req, struct GPhoneParam *p) __asm__("FUN_0815b8ec");
@@ -80,7 +78,7 @@ void SieHfp_SdbrDone(struct SieHfp *d, unsigned int status)
             return;
         } else {
             param->val++;
-            StarRec_PAL_sprintf(d->cmd, s_AT_SDBR, param->val);
+            StarRec_PAL_sprintf(d->cmd, "AT^SDBR=%d\r", param->val);
             ret = GPhoneJob_Start(d->job, d->cmd, 250, delay, 3000, SieHfp_SdbrDone, d);
         }
         break;

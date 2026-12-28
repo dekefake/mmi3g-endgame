@@ -26,31 +26,15 @@ struct sSimService {
     void *eventMgr;
 };
 
-int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out, int *outLen) __asm__("FUN_08049244");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out, int *outLen) __asm__("StarRec_StrCodecMgrEncode");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 int sSimService_SendWriteCall(struct sSimService *s, int handle, const char *dst, const char *data) __asm__("FUN_08156720");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sSimService_SendGCFResp(struct sSimService *s, void *resp, const char *name, const char *value) __asm__("FUN_08154c9c");
-int EventMgr_Send(void *mgr, const char *name, const void *data, void *composeFunc) __asm__("FUN_080483b8");
+int EventMgr_Send(void *mgr, const char *name, const void *data, void *composeFunc) __asm__("EventMgr_Send");
 int sSimService_ErrorEventDataComposeFunc(void *gcf, const char *reason) __asm__("FUN_08157784");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-
-extern const char msg_invalidMsg[] __asm__("s_0834f980");
-extern const char id_result[] __asm__("s_0834dc90");
-extern const char str_resultOk[] __asm__("s_0834db38");
-extern const char str_resultError[] __asm__("s_0834fa74");
-extern const char msg_sendRespFailed[] __asm__("s_0834dc98");
-extern const char msg_callocFailed[] __asm__("s_0834f9b0");
-extern const char msg_encodeFailed[] __asm__("s_0834f9ec");
-extern const char msg_writeCallFailed[] __asm__("s_0834fa30");
-extern const char str_evConnected[] __asm__("s_0834d258");
-extern const char str_evDisconnected[] __asm__("s_0834d270");
-extern const char str_evError[] __asm__("s_0834d28c");
-extern const char str_evDiscRemote[] __asm__("s_0834e728");
-extern const char str_reasonOther[] __asm__("s_0834fa8c");
-extern const char str_reasonServerTimeout[] __asm__("s_0834fadc");
-extern const char msg_eventSendFailed[] __asm__("s_0834faa4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 
 static __inline__ int sSimService_SIMServerWrite(struct sSimService *handle, const char *data, int len)
 {
@@ -62,20 +46,23 @@ static __inline__ int sSimService_SIMServerWrite(struct sSimService *handle, con
     if (handle == 0)
         ret = -1;
     else if (s = handle, data == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_invalidMsg);
+        CDispatcher_SendError2Router(s->owner, "sSimService_EventCallback()  : invalid message.");
         ret = -1;
     } else {
         if (StarRec_StrCodecMgrEncode(s->codecMgr, s->codec, data, len, 0, &outLen) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_encodeFailed);
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_SIMServerWrite() : StarRec_StrCodecMgrEncode() failed.");
             ret = -1;
         } else if ((buf = internStarRec_PAL_calloc(outLen, 1)) == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_callocFailed);
+            CDispatcher_SendError2Router(s->owner, "sSimService_SIMServerWrite() : StarRec_PAL_calloc() failed.");
             ret = -1;
         } else if (StarRec_StrCodecMgrEncode(s->codecMgr, s->codec, data, len, buf, &outLen) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_encodeFailed);
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_SIMServerWrite() : StarRec_StrCodecMgrEncode() failed.");
             ret = -1;
         } else if (sSimService_SendWriteCall(s, s->writeHandle, s->writeDst, buf) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_writeCallFailed);
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_SIMServerWrite() : sSimService_SendWriteCall() failed.");
             ret = -1;
         } else {
             ret = len;
@@ -104,7 +91,7 @@ void sSimService_ClientCallback(struct SimClientEvent *ev, struct sSimService *h
     if (handle == 0)
         return;
     if (s = handle, ev == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_invalidMsg);
+        CDispatcher_SendError2Router(s->owner, "sSimService_EventCallback()  : invalid message.");
         return;
     }
     prevSim = s->simState;
@@ -112,8 +99,9 @@ void sSimService_ClientCallback(struct SimClientEvent *ev, struct sSimService *h
     case 0:
         s->simState = 2;
         if (s->connectResp != 0) {
-            if (sSimService_SendGCFResp(s, s->connectResp, id_result, str_resultOk) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_sendRespFailed);
+            if (sSimService_SendGCFResp(s, s->connectResp, "result", "SIMSERVICE_RESULT_OK") != 0) {
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_ConnectCallback(): sSimService_SendGCFResp() failed.");
                 GCFStruct_FreeGCFStruct(s->connectResp);
             }
             s->connectResp = 0;
@@ -123,8 +111,9 @@ void sSimService_ClientCallback(struct SimClientEvent *ev, struct sSimService *h
     case 1:
         s->simState = 0;
         if (s->disconnectResp != 0) {
-            if (sSimService_SendGCFResp(s, s->disconnectResp, id_result, str_resultOk) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_sendRespFailed);
+            if (sSimService_SendGCFResp(s, s->disconnectResp, "result", "SIMSERVICE_RESULT_OK") != 0) {
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_ConnectCallback(): sSimService_SendGCFResp() failed.");
                 GCFStruct_FreeGCFStruct(s->disconnectResp);
             }
             s->disconnectResp = 0;
@@ -139,15 +128,17 @@ void sSimService_ClientCallback(struct SimClientEvent *ev, struct sSimService *h
     case 3:
         s->simState = 0;
         if (s->connectResp != 0) {
-            if (sSimService_SendGCFResp(s, s->connectResp, id_result, str_resultError) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_sendRespFailed);
+            if (sSimService_SendGCFResp(s, s->connectResp, "result", "SIMSERVICE_RESULT_ERROR") != 0) {
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_ConnectCallback(): sSimService_SendGCFResp() failed.");
                 GCFStruct_FreeGCFStruct(s->connectResp);
             }
             s->connectResp = 0;
         }
         if (s->disconnectResp != 0) {
-            if (sSimService_SendGCFResp(s, s->disconnectResp, id_result, str_resultError) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_sendRespFailed);
+            if (sSimService_SendGCFResp(s, s->disconnectResp, "result", "SIMSERVICE_RESULT_ERROR") != 0) {
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_ConnectCallback(): sSimService_SendGCFResp() failed.");
                 GCFStruct_FreeGCFStruct(s->disconnectResp);
             }
             s->disconnectResp = 0;
@@ -156,14 +147,15 @@ void sSimService_ClientCallback(struct SimClientEvent *ev, struct sSimService *h
         break;
     }
     if (s->error == 1) {
-        rc = EventMgr_Send(s->eventMgr, str_evError, str_reasonOther, sSimService_ErrorEventDataComposeFunc);
+        rc = EventMgr_Send(s->eventMgr, "SIMSERVICE_EV_ERROR", "SIMSERVICE_REASON_OTHER",
+            sSimService_ErrorEventDataComposeFunc);
         if (rc != 0 && rc != 3)
-            CDispatcher_SendError2Router(s->owner, msg_eventSendFailed);
+            CDispatcher_SendError2Router(s->owner, "sSimService_ClientCallback() : EventMgr_Send() failed.");
         else {
             if (prevSim == 2 || prevSim == 3) {
-                rc = EventMgr_Send(s->eventMgr, str_evDisconnected, 0, 0);
+                rc = EventMgr_Send(s->eventMgr, "SIMSERVICE_EV_DISCONNECTED", 0, 0);
                 if (rc != 0 && rc != 3)
-                    CDispatcher_SendError2Router(s->owner, msg_eventSendFailed);
+                    CDispatcher_SendError2Router(s->owner, "sSimService_ClientCallback() : EventMgr_Send() failed.");
             }
             errorSent = 1;
         }
@@ -172,19 +164,19 @@ void sSimService_ClientCallback(struct SimClientEvent *ev, struct sSimService *h
         send = 0;
         if (s->simState != 0) {
             if (s->simState == 2) {
-                evName = str_evConnected;
+                evName = "SIMSERVICE_EV_CONNECTED";
                 if (prevSim == 0 || prevSim == 1)
                     send = 1;
             }
         } else {
-            evName = str_evDisconnected;
+            evName = "SIMSERVICE_EV_DISCONNECTED";
             if (prevSim == 2 || prevSim == 3)
                 send = 1;
         }
         if (send == 1) {
             rc = EventMgr_Send(s->eventMgr, evName, 0, 0);
             if (rc != 0 && rc != 3)
-                CDispatcher_SendError2Router(s->owner, msg_eventSendFailed);
+                CDispatcher_SendError2Router(s->owner, "sSimService_ClientCallback() : EventMgr_Send() failed.");
         }
     }
     if (s->simState == 0) {
@@ -192,22 +184,25 @@ void sSimService_ClientCallback(struct SimClientEvent *ev, struct sSimService *h
             s->state = 1;
             if (errorSent == 0) {
                 if (ev->reason == 1)
-                    rc = EventMgr_Send(s->eventMgr, str_evError, str_reasonServerTimeout, sSimService_ErrorEventDataComposeFunc);
+                    rc = EventMgr_Send(s->eventMgr, "SIMSERVICE_EV_ERROR", "SIMSERVICE_REASON_SERVER_TIMEOUT",
+                        sSimService_ErrorEventDataComposeFunc);
                 else
-                    rc = EventMgr_Send(s->eventMgr, str_evDiscRemote, 0, 0);
+                    rc = EventMgr_Send(s->eventMgr, "SIMSERVICE_EV_DISC_REMOTE", 0, 0);
                 if (rc != 0 && rc != 3)
-                    CDispatcher_SendError2Router(s->owner, msg_eventSendFailed);
+                    CDispatcher_SendError2Router(s->owner, "sSimService_ClientCallback() : EventMgr_Send() failed.");
             }
         } else if (s->state == 2) {
             s->state = 1;
             if (errorSent == 0) {
-                rc = EventMgr_Send(s->eventMgr, str_evError, str_reasonOther, sSimService_ErrorEventDataComposeFunc);
+                rc = EventMgr_Send(s->eventMgr, "SIMSERVICE_EV_ERROR", "SIMSERVICE_REASON_OTHER",
+                    sSimService_ErrorEventDataComposeFunc);
                 if (rc != 0 && rc != 3)
-                    CDispatcher_SendError2Router(s->owner, msg_eventSendFailed);
+                    CDispatcher_SendError2Router(s->owner, "sSimService_ClientCallback() : EventMgr_Send() failed.");
             }
             if (s->connectResp != 0) {
-                if (sSimService_SendGCFResp(s, s->connectResp, id_result, str_resultError) != 0) {
-                    CDispatcher_SendError2Router(s->owner, msg_sendRespFailed);
+                if (sSimService_SendGCFResp(s, s->connectResp, "result", "SIMSERVICE_RESULT_ERROR") != 0) {
+                    CDispatcher_SendError2Router(s->owner,
+                        "sSimService_ConnectCallback(): sSimService_SendGCFResp() failed.");
                     GCFStruct_FreeGCFStruct(s->connectResp);
                 }
                 s->connectResp = 0;

@@ -8,7 +8,7 @@ void a2dp_q5Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_08207ab4
 void a2dp_q5Recycle(void *c, void *on) __asm__("FUN_0820726c");
 int a2dp_bufCopy(struct a2dp_buf *src, struct a2dp_buf *dst) __asm__("FUN_082036b0");
 int MediaRm_RingPush(void *r, void *data, unsigned int len, void (*cb)(void *arg, void *data), void *arg) __asm__("FUN_0822f8b4");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 
 int a2dp_encThread(struct a2dp_conn *c) __asm__("FUN_08207dfc");
 

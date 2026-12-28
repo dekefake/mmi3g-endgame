@@ -19,8 +19,8 @@ struct dsdk {
 
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
-int StarRec_PAL_SemaWait(void *sema) __asm__("FUN_08047dd0");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
+int StarRec_PAL_SemaWait(void *sema) __asm__("StarRec_PAL_SemaWait");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 int sml_Run(void *s) __asm__("FUN_080b3078");
 int sml_Process(void *s) __asm__("FUN_080b31e4");
 int sml_Free(void *s, unsigned short *sessionId) __asm__("FUN_080b3140");

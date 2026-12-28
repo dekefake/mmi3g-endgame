@@ -5,12 +5,10 @@ struct a2dp_cfg_rates {
     unsigned short rates[10];
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int ConfigMgr_GetArrayCount(void *cfg, const char *sec, const char *key, unsigned int *count) __asm__("FUN_080468ec");
-int ConfigMgr_GetIntArrayItem(void *cfg, const char *sec, const char *key, unsigned int idx, unsigned int *val) __asm__("FUN_08047e78");
-
-extern const char fmt_frequencies[] __asm__("s_08385d94");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int ConfigMgr_GetArrayCount(void *cfg, const char *sec, const char *key, unsigned int *count) __asm__("ConfigMgr_GetNumValueElems");
+int ConfigMgr_GetIntArrayItem(void *cfg, const char *sec, const char *key, unsigned int idx, unsigned int *val) __asm__("ConfigMgr_GetValueIntegerElem");
 
 int a2dp_readFrequencies(void *cfg, const char *sec, struct a2dp_cfg_rates *ep, const char *key) __asm__("FUN_081d9360");
 
@@ -32,7 +30,7 @@ int a2dp_readFrequencies(void *cfg, const char *sec, struct a2dp_cfg_rates *ep, 
         ret = 0;
     } else {
         StarRec_PAL_memset(buf, 0, sizeof(buf));
-        StarRec_PAL_sprintf(buf, fmt_frequencies, key);
+        StarRec_PAL_sprintf(buf, "%s_frequencies", key);
         if (ConfigMgr_GetArrayCount(cfg, sec, buf, &count) != 0) {
             ret = 0;
         } else {

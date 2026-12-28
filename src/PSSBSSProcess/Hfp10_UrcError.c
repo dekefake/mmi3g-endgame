@@ -12,11 +12,9 @@ struct Hfp10 {
     int retries;
 };
 
-extern char s_cpbr[] __asm__("s_08356480");
-
 int GPhoneTask_GetCurrent(void *l, struct GPhoneJob **out) __asm__("FUN_08163820");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
 int GPhoneJob_Finish(struct GPhoneJob *j, int result, unsigned int delay) __asm__("FUN_08167340");
 
 void Hfp10_UrcError(struct Hfp10 *h, char **line, int *status) __asm__("FUN_0817348c");
@@ -32,7 +30,7 @@ void Hfp10_UrcError(struct Hfp10 *h, char **line, int *status)
         if (GPhoneJob_GetState(h->job2) == 3)
             delay = 3000;
         res = 1;
-        if (StarRec_PAL_strncmp(cur->cmd, s_cpbr, 8) == 0)
+        if (StarRec_PAL_strncmp(cur->cmd, "AT+CPBR=", 8) == 0)
             res = 0;
         GPhoneJob_Finish(cur, res, delay);
         h->retries = 0;

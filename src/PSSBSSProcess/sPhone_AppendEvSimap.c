@@ -11,14 +11,10 @@ struct PhoneEvent {
     struct SimapState simap;
 };
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int sPhone_AppendEvSimap(void *gcf, struct PhoneEvent *ev) __asm__("FUN_081371cc");
-
-extern const char fmt_simap[] __asm__("s_0832de10");
-extern const char tmpl_simap[] __asm__("s_0832de48");
-extern const char id_state[] __asm__("s_0831cefc");
 
 int sPhone_AppendEvSimap(void *gcf, struct PhoneEvent *ev)
 {
@@ -31,10 +27,10 @@ int sPhone_AppendEvSimap(void *gcf, struct PhoneEvent *ev)
     else if (ev == 0)
         ret = 2;
     else {
-        memcpy(fmt, fmt_simap, 55);
-        memcpy(buf, tmpl_simap, 51);
+        memcpy(fmt, "dev_id=%d sap_role=%1d con_state=%1d link_ch_cause=%2d", 55);
+        memcpy(buf, "dev_id=xxx sap_role=x con_state=x link_ch_cause=xx", 51);
         StarRec_PAL_sprintf(buf, fmt, ev->simap.devId, ev->simap.sapRole, ev->simap.conState, ev->simap.linkChCause);
-        if (GCFStruct_AppendStringFV(gcf, id_state, buf) != 0)
+        if (GCFStruct_AppendStringFV(gcf, "state", buf) != 0)
             ret = 1;
     }
     return ret;

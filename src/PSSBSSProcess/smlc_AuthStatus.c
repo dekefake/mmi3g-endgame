@@ -1,10 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "smlc.h"
 
-extern const char smlc_authBasic[] __asm__("s_082e5f80");
-
 void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sml_B64Decode(struct smlc_msg *out, struct smlc_msg *in, char *state) __asm__("FUN_080d8738");
 int sml_SetCredData(struct smlc_chal *c, char *data, unsigned short len) __asm__("FUN_080d84d8");
 
@@ -63,7 +61,7 @@ int smlc_AuthStatus(struct smlc_dev *d, unsigned short code)
                 smlc.ev.rx = smlc.nonce;
                 smlc.ev.u.n = smlc.noncelen;
             } else {
-                smlc.ev.str = (char *)smlc_authBasic;
+                smlc.ev.str = (char *)"syncml:auth-basic";
             }
             smlc_Notify(1, 200);
             if (smlc.flags & 8)

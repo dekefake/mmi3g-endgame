@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppserver.h"
 
-extern const char scp_msgRejectCb[] __asm__("s_08386bc4");
-
 struct oppserver_addrmsg {
     int type;
     const char *address;
@@ -40,7 +38,7 @@ int oppserver_reject(const char *const address, void (*cb)(void *ctx, int status
         SCP_CHECK_STR(address, 240, scp_msgAddrNull, scp_msgAddrEmpty, return 2)
     } while (oppserver_busy);
     do {
-        SCP_CHECK_PTR(cb, 241, scp_msgRejectCb, return 2)
+        SCP_CHECK_PTR(cb, 241, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == rejectCb\".\n", return 2)
     } while (oppserver_busy);
     bt_strToAddr(address);
     self = oppserver_new();

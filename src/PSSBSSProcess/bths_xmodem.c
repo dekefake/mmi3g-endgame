@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 
 struct xmodem {
     unsigned char state;
@@ -10,7 +10,7 @@ struct xmodem {
     int size;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 int xmodem_init(struct xmodem *x, void *h) __asm__("FUN_08101b98");
 int xmodem_init(struct xmodem *x, void *h)

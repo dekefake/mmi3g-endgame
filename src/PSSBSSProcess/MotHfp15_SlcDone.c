@@ -9,8 +9,6 @@ struct MotHfp15 {
     char atseq[4];
 };
 
-extern char *MotHfp15_InitCmds[] __asm__("d_083b2c05+0x2393");
-
 int FUN_081a588c(void *seq, char **cmds, void (*cb)(struct MotHfp15 *h), struct MotHfp15 *h, unsigned int delay, unsigned int timeout) __asm__("FUN_081a588c");
 void MotHfp15_InitSeqDone(struct MotHfp15 *h) __asm__("FUN_08193204");
 int GPhoneFlags_SetBit(unsigned char *f, unsigned int n, int v) __asm__("FUN_081674ac");
@@ -18,6 +16,10 @@ int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_
 int GPhoneSrv_SyncLines(struct GPhoneSrv *s) __asm__("FUN_0815bbd8");
 
 void MotHfp15_SlcDone(struct MotHfp15 *h, int status) __asm__("FUN_08193330");
+
+char *MotHfp15_InitCmds[] __asm__("d_083b4f98") = {
+    "AT+CMEE=1\r", "AT+CCWA=1\r", "AT+CLIP=1\r", "AT+CSCS=?\r", "AT+CSCS?\r", "AT+BTRH?\r", "AT+NREC=0\r", 0
+};
 
 void MotHfp15_SlcDone(struct MotHfp15 *h, int status)
 {

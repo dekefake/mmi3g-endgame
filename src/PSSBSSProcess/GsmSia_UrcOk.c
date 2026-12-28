@@ -21,10 +21,8 @@ struct GsmSia {
     int retries;
 };
 
-extern const char s_083573ac[] __asm__("s_083573ac");
-
 int GPhoneTask_GetCurrent(void *l, struct GPhoneJob **out) __asm__("FUN_08163820");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GPhoneFlags_SetBit(unsigned char *f, unsigned int n, int v) __asm__("FUN_081674ac");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneJob_Finish(struct GPhoneJob *j, int result, unsigned int delay) __asm__("FUN_08167340");
@@ -40,7 +38,7 @@ void GsmSia_UrcOk(struct GsmSia *h, char **line, int *status)
     h->f98 = 0;
     GPhoneTask_GetCurrent(h->task, &cur);
     if (cur != 0) {
-        if (StarRec_PAL_strcmp(cur->cmd, s_083573ac) == 0)
+        if (StarRec_PAL_strcmp(cur->cmd, "AT+BTRH?\r") == 0)
             GPhoneFlags_SetBit(h->flags, 23, 1);
         if (GPhoneJob_GetState(h->job2) == 3)
             delay = 3000;

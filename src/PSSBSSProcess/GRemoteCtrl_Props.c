@@ -21,7 +21,7 @@ int GRemoteCtrl_CallActive(struct GRemoteCtrl *grc) __asm__("FUN_081078d0");
 int GRemoteCtrl_CallIncoming(struct GRemoteCtrl *grc) __asm__("FUN_0810791c");
 int GRemoteCtrl_CallWaiting(struct GRemoteCtrl *grc) __asm__("FUN_08107968");
 
-extern int GRemoteCtrl_mode __asm__("d_083aff34");
+int GRemoteCtrl_mode __asm__("d_083aff34") = 4;
 
 void GRemoteCtrl_ModeChanged(struct GRemoteCtrl *grc, int mode)
 {

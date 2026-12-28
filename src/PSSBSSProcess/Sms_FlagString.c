@@ -11,10 +11,9 @@ struct SmsFlagObj {
     int active;
 };
 
-extern char sms_flagString[] __asm__("d_083b7075+3363");
-extern const char str_fmtPtr[] __asm__("s_08350d0c");
+char sms_flagString[20] __asm__("d_083b7d98");
 
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 
 char *Sms_FlagString(struct SmsFlagObj *obj) __asm__("FUN_0815ab24");
 
@@ -22,7 +21,7 @@ char *Sms_FlagString(struct SmsFlagObj *obj)
 {
     char *p = sms_flagString + 7;
 
-    StarRec_PAL_sprintf(sms_flagString, str_fmtPtr, obj);
+    StarRec_PAL_sprintf(sms_flagString, "%06X ", obj);
     *p++ = obj->fI ? 'I' : '-';
     *p++ = obj->fO ? 'O' : '-';
     *p++ = obj->fStar ? '*' : '-';

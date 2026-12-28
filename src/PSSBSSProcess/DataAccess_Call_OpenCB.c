@@ -101,14 +101,14 @@ struct DA_openCtx {
     long type;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, int n) __asm__("FUN_08047174");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int DataAccess_SendGCFResp(struct DataAccess *c, void *gcf, const char *ident, const char *value) __asm__("FUN_08065c18");
 int sDataAccess_Build_SyscallName(struct DataAccess *m, const char *inst, const char *func, char **out) __asm__("FUN_080ba504");
 int sDataAccess_ProtocolOpen(struct DataAccess *m, int type) __asm__("FUN_08062a94");
@@ -118,53 +118,11 @@ int dsdk_Create(void **pp, void *cb, void *arg, int prio) __asm__("FUN_0809050c"
 int DA_PDIParser_PropertyCallback(void) __asm__("FUN_0806a090");
 int DataAccess_DataSync_EventCB(void) __asm__("FUN_080b85a4");
 
-extern const char s_OK[] __asm__("s_082d5e94");
-extern const char s_NOT_ALLOWED[] __asm__("s_082d5ea4");
-extern const char s_SYSTEM_ERROR[] __asm__("s_082d5ebc");
-extern const char s_ABORTED[] __asm__("s_082d5fc0");
-extern const char key_result[] __asm__("s_082d5fd4");
-extern const char name_pb[] __asm__("s_082d67f4");
-extern const char filter_sim[] __asm__("s_082d68b0");
-extern const char msg_callocContainer[] __asm__("s_082d95a4");
-extern const char msg_callocFailed[] __asm__("s_082d95e0");
-extern const char suf_Write[] __asm__("s_082d9628");
-extern const char msg_buildFailed[] __asm__("s_082d9630");
-extern const char suf_Read[] __asm__("s_082d9680");
-extern const char suf_ReadAbort[] __asm__("s_082d9688");
-extern const char msg_mallocFbus[] __asm__("s_082d9694");
-extern const char msg_mallocFbusL2c[] __asm__("s_082d96d8");
-extern const char msg_protocolOpen[] __asm__("s_082d9720");
-extern const char suf_Pull[] __asm__("s_082d976c");
-extern const char msg_buildPull[] __asm__("s_082d9774");
-extern const char msg_buildRead[] __asm__("s_082d97c8");
-extern const char suf_Abort[] __asm__("s_082d981c");
-extern const char msg_buildAbort[] __asm__("s_082d9824");
-extern const char msg_mallocIrmc[] __asm__("s_082d987c");
-extern const char msg_pdiInit[] __asm__("s_082d98c0");
-extern const char suf_Push[] __asm__("s_082d9908");
-extern const char msg_mallocOpp[] __asm__("s_082d9910");
-extern const char msg_vcardInit[] __asm__("s_082d9954");
-extern const char suf_PullPhoneBook[] __asm__("s_082d9998");
-extern const char msg_buildPbPull[] __asm__("s_082d99a8");
-extern const char suf_GetCount[] __asm__("s_082d9a0c");
-extern const char msg_buildPbCount[] __asm__("s_082d9a18");
-extern const char msg_buildPbRead[] __asm__("s_082d9a78");
-extern const char msg_buildPbAbort[] __asm__("s_082d9ad4");
-extern const char msg_mallocPbap[] __asm__("s_082d9b30");
-extern const char msg_mallocSync[] __asm__("s_082d9b74");
-extern const char msg_syncInit[] __asm__("s_082d9bb8");
-extern const char msg_unknown[] __asm__("s_082d9bf0");
-extern const char msg_version[] __asm__("s_082d9c20");
-extern const char msg_respFailed[] __asm__("s_082d9c68");
-extern const char msg_aborted[] __asm__("s_082d9cb8");
-extern const char msg_sendFailed[] __asm__("s_082d9cfc");
-extern const char msg_discarded[] __asm__("s_082d9d48");
-
 void DataAccess_Call_OpenCB(void *arg, int status) __asm__("FUN_080ba5f0");
 
 void DataAccess_Call_OpenCB(void *arg, int status)
 {
-    const char *str = s_OK;
+    const char *str = "DA_RESULT_OK";
     void *buf = 0;
     struct DA_openCtx *ctx = arg;
     struct DA_sync *sync;
@@ -178,14 +136,15 @@ void DataAccess_Call_OpenCB(void *arg, int status)
     if (ctx->m != 0) {
         if (status == 1) {
             if (ctx->m->opened != 3 || ctx->m->protocol != 7) {
-                str = s_NOT_ALLOWED;
+                str = "DA_RESULT_NOT_ALLOWED";
             } else {
                 ctx->m->mode = 11;
                 ctx->m->invalid = 0;
                 if (ctx->m->f60 == 0) {
                     if ((ctx->m->buf2b4 = internStarRec_PAL_calloc(1, 0x794)) == 0) {
-                        str = s_SYSTEM_ERROR;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_callocContainer);
+                        str = "DA_RESULT_SYSTEM_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_Call_OpenCB(): calloc pVCardContainer failed.");
                     }
                     ctx->m->buf2b4->b = 0;
                     ctx->m->buf2b4->a = 0;
@@ -194,8 +153,9 @@ void DataAccess_Call_OpenCB(void *arg, int status)
                 if (type == 1 || type == 2) {
                     buf = internStarRec_PAL_calloc(1, 0x19a0);
                     if (buf == 0) {
-                        str = s_SYSTEM_ERROR;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_callocFailed);
+                        str = "DA_RESULT_SYSTEM_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_Call_OpenCB(): function call StarRec_PAL_calloc() failed.");
                     } else {
                         ctx->m->bufe4 = buf;
                     }
@@ -205,22 +165,26 @@ void DataAccess_Call_OpenCB(void *arg, int status)
                     ctx->m->f104 = 0;
                     t2 = ctx->type;
                     if (t2 == 1) {
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_Write, &ctx->m->buf114) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildFailed);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_Write", &ctx->m->buf114) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName() failed.");
                         }
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_Read, &ctx->m->buf118) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildFailed);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_Read", &ctx->m->buf118) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName() failed.");
                         }
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_ReadAbort, &ctx->m->buf11c) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildFailed);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_ReadAbort", &ctx->m->buf11c) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName() failed.");
                         }
                         ctx->m->buf14c = internStarRec_PAL_malloc(0x10);
                         if (ctx->m->buf14c == 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_mallocFbus);
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(), StarRec_PAL_malloc(pFbusObject) failed.");
                         } else {
                             StarRec_PAL_memset(ctx->m->buf14c, 0, 0x10);
                             ctx->m->buf14c->f[0] = 1;
@@ -231,17 +195,20 @@ void DataAccess_Call_OpenCB(void *arg, int status)
                             ctx->m->ff4 = 0;
                         }
                     } else if (t2 == 2) {
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_Write, &ctx->m->buf120) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildFailed);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_Write", &ctx->m->buf120) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName() failed.");
                         }
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_Read, &ctx->m->buf124) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildFailed);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_Read", &ctx->m->buf124) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName() failed.");
                         }
                         if ((ctx->m->buf150 = internStarRec_PAL_malloc(0x10)) == 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_mallocFbusL2c);
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(), StarRec_PAL_malloc(pFbusL2cObject) failed.");
                         } else {
                             StarRec_PAL_memset(ctx->m->buf150, 0, 0x10);
                             ctx->m->buf150->f[0] = 1;
@@ -254,32 +221,38 @@ void DataAccess_Call_OpenCB(void *arg, int status)
                     }
                     StarRec_PAL_SemaSignal(ctx->m->sema);
                     if (sDataAccess_ProtocolOpen(ctx->m, ctx->type) != 0) {
-                        str = s_SYSTEM_ERROR;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_protocolOpen);
+                        str = "DA_RESULT_SYSTEM_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_Call_OpenCB(): function call sDataAccess_ProtocolOpen() failed.");
                     } else
                         ctx->m->opened = 1;
                 } else {
                     if (type == 0 || type == 6) {
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_Pull, &ctx->m->buf108) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildPull);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_Pull", &ctx->m->buf108) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName(Pull) failed.");
                         }
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_Read, &ctx->m->buf10c) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildRead);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_Read", &ctx->m->buf10c) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName(Read) failed.");
                         }
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_Abort, &ctx->m->buf110) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildAbort);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_Abort", &ctx->m->buf110) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName(Abort) failed.");
                         }
                         if ((ctx->m->buf148 = internStarRec_PAL_malloc(0x14)) == 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_mallocIrmc);
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(), StarRec_PAL_malloc(pIrmcObject) failed.");
                         } else {
                             StarRec_PAL_memset(ctx->m->buf148, 0, 0x14);
                             if (DataAccess_PDIParser_Init(ctx->m, DA_PDIParser_PropertyCallback, 2, 3) != 0) {
-                                str = s_SYSTEM_ERROR;
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_pdiInit);
+                                str = "DA_RESULT_SYSTEM_ERROR";
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DataAccess_Call_OpenCB(), function DataAccess_PDIParser_Init() failed.");
                             }
                             ctx->m->buf148->f[0] = 1;
                             ctx->m->buf148->f[1] = 0;
@@ -289,28 +262,33 @@ void DataAccess_Call_OpenCB(void *arg, int status)
                         }
                         ctx->m->opened = 1;
                     } else if (type == 3) {
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_Read, &ctx->m->buf128) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildFailed);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_Read", &ctx->m->buf128) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName() failed.");
                         }
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_Write, &ctx->m->buf130) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildFailed);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_Write", &ctx->m->buf130) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName() failed.");
                         }
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_Push, &ctx->m->buf12c) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildFailed);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_Push", &ctx->m->buf12c) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName() failed.");
                         }
                         ctx->m->buf154 = internStarRec_PAL_malloc(0x62d4);
                         if (ctx->m->buf154 == 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_mallocOpp);
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(), StarRec_PAL_malloc(pOppObject) failed.");
                         } else {
                             void *vp = (char *)ctx->m->buf154 + 0xb4;
                             StarRec_PAL_memset(ctx->m->buf154, 0, 0x62d4);
                             if (DataAccess_VCardParserInit(ctx->m, vp) != 0) {
-                                str = s_SYSTEM_ERROR;
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_vcardInit);
+                                str = "DA_RESULT_SYSTEM_ERROR";
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DataAccess_Call_OpenCB(), DataAccess_VCardParserInit(OPP) failed.");
                             }
                             ctx->m->buf154->f[0] = 0;
                             ctx->m->buf154->f[1] = 0;
@@ -328,33 +306,39 @@ void DataAccess_Call_OpenCB(void *arg, int status)
                         }
                         ctx->m->opened = 1;
                     } else if (type == 4) {
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_PullPhoneBook, &ctx->m->buf134) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildPbPull);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_PullPhoneBook", &ctx->m->buf134) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName(PBAP.PullPhoneBook) failed.");
                         }
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_GetCount, &ctx->m->buf138) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildPbCount);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_GetCount", &ctx->m->buf138) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName(PBAP.GetCount) failed.");
                         }
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_Read, &ctx->m->buf13c) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildPbRead);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_Read", &ctx->m->buf13c) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName(PBAP.Read) failed.");
                         }
-                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, suf_Abort, &ctx->m->buf140) != 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_buildPbAbort);
+                        if (sDataAccess_Build_SyscallName(ctx->m, ctx->name, "_Abort", &ctx->m->buf140) != 0) {
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(): function call sDataAccess_Build_SyscallName(PBAP.Abort) failed.");
                         }
                         ctx->m->buf158 = internStarRec_PAL_malloc(0x2c);
                         if (ctx->m->buf158 == 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_mallocPbap);
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(), StarRec_PAL_malloc(pPBAPObject) failed.");
                         } else {
                             pbap = ctx->m->buf158;
                             pull = &pbap->pull;
                             StarRec_PAL_memset(pbap, 0, 0x2c);
                             if (DataAccess_PDIParser_Init(ctx->m, DA_PDIParser_PropertyCallback, 2, 1) != 0) {
-                                str = s_SYSTEM_ERROR;
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_pdiInit);
+                                str = "DA_RESULT_SYSTEM_ERROR";
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DataAccess_Call_OpenCB(), function DataAccess_PDIParser_Init() failed.");
                             }
                             pull->vcFormat = 1;
                             ctx->m->buf158->open = 1;
@@ -364,50 +348,58 @@ void DataAccess_Call_OpenCB(void *arg, int status)
                             ctx->m->buf158->flow = 1;
                             pbap->pull.btHandle = ctx->m->btHandle;
                             pull->vcOffset = 0;
-                            pull->pObjectName = name_pb;
+                            pull->pObjectName = "telecom/pb.vcf";
                             pull->maxCount = 0xffff;
-                            pull->vcFilter = filter_sim;
+                            pull->vcFilter = "0000000000000000";
                         }
                         ctx->m->opened = 1;
                     } else if (type == 5) {
                         ctx->m->buf15c = internStarRec_PAL_malloc(0x58);
                         if (ctx->m->buf15c == 0) {
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_mallocSync);
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_OpenCB(), StarRec_PAL_malloc(pSyncMlObject) failed.");
                         } else {
                             sync = ctx->m->buf15c;
                             StarRec_PAL_memset(sync, 0, 0x58);
                             if (DataAccess_PDIParser_Init(ctx->m, DA_PDIParser_PropertyCallback, 2, 3) != 0) {
-                                str = s_SYSTEM_ERROR;
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_pdiInit);
+                                str = "DA_RESULT_SYSTEM_ERROR";
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DataAccess_Call_OpenCB(), function DataAccess_PDIParser_Init() failed.");
                             }
                             if (dsdk_Create(&sync->thr, DataAccess_DataSync_EventCB, ctx->m, ctx->m->prio) != 1) {
-                                str = s_SYSTEM_ERROR;
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_syncInit);
+                                str = "DA_RESULT_SYSTEM_ERROR";
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DataAccess_Call_OpenCB(), DataSync_init(SYNCML) failed.");
                             }
                             ctx->m->buf15c->f50 = 1;
                             ctx->m->buf15c->f54 = 1;
                         }
                         ctx->m->opened = 1;
                     } else {
-                        str = s_SYSTEM_ERROR;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_unknown);
+                        str = "DA_RESULT_SYSTEM_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner, "DataAccess_Call_OpenCB(): Unknown BSS-Service.");
                     }
                 }
-                CDispatcher_SendInfo2Router(ctx->m->owner, msg_version);
+                CDispatcher_SendInfo2Router(ctx->m->owner,
+                    "DataAccess service component, P001, ChangelistCnt=38, date=2008-10-16");
             }
-            if (DataAccess_SendGCFResp(ctx->m, ctx->req, key_result, str) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (DataAccess_SendGCFResp(ctx->m, ctx->req, "result", str) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DataAccess_Call_OpenCB(): function call Phonebook_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
-            if (DataAccess_SendGCFResp(ctx->m, ctx->req, key_result, s_ABORTED) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_sendFailed);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_Call_OpenCB(), system call <DataAccess>_Open aborted.");
+            if (DataAccess_SendGCFResp(ctx->m, ctx->req, "result", "DA_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DataAccess_Call_OpenCB(): function call DataAccess_SendGCFResp() failed.");
             else
                 ctx->req = 0;
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_Call_OpenCB(), system call <DataAccess>_Open discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

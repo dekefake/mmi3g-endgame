@@ -64,13 +64,13 @@ struct DdMsg {
     int result;
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-int StarRec_PAL_MsgQueueReceive(void *q, struct DdMsg **msg) __asm__("FUN_08047adc");
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+int StarRec_PAL_MsgQueueReceive(void *q, struct DdMsg **msg) __asm__("MsgQueue_ReceiveMsg");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
 int DeviceData_GetControlMode(struct DD *m) __asm__("FUN_0807ba30");
 int sDeviceData_DeleteMsgQueueData(struct DD *m, struct DdMsg **pp) __asm__("FUN_0807b8e4");
 int sDeviceData_ClearMsgQueue(struct DD *m) __asm__("FUN_0807b964");
@@ -90,9 +90,9 @@ int DeviceData_DAReadPhoneBook_AsyncCall(struct DD *m, int type) __asm__("FUN_08
 int DeviceData_InsertExtendedData(struct DD *m, void *entry, int type, int phone, int *inserted)
     __asm__("FUN_0808fe34");
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
 int itostr(int value, char **out);
 int ObjectAccessCore_SQLExecute(void *db, const char *sql, char ***result, int *nrow, int *ncol) __asm__("FUN_0807a354");
 int ObjectAccessCore_SQLFree(void *db, char **table) __asm__("FUN_0807a40c");
@@ -115,78 +115,7 @@ int DD_BssIrmcDisconnect_Call(struct DD *p, int handle, const char *address) __a
 int DD_PhoneDownloadDeviceData_Call(struct DD *m, int storage) __asm__("FUN_0808b7a8");
 int sDeviceData_InsertBasicData(struct DD *m, int storage, struct DdPbEntry *entry, int phone) __asm__("FUN_0808dfb8");
 
-extern const char str_serviceIrmc[] __asm__("s_08288978");
-extern const char str_empty[] __asm__("d_08288af3+1");
-extern const char str_formatNone[] __asm__("s_0828cc78");
-extern const char str_vendorSonyEricsson[] __asm__("s_0828d5ec");
-extern const char msg_invalidResults[] __asm__("s_0828ec60");
-extern const char msg_notOpen[] __asm__("s_0828eca8");
-extern const char msg_break[] __asm__("s_0828ece8");
-extern const char msg_atTry[] __asm__("s_0828ed20");
-extern const char msg_atAbort[] __asm__("s_0828ed50");
-extern const char msg_atBreak[] __asm__("s_0828ed80");
-extern const char msg_atUnsupported[] __asm__("s_0828edb8");
-extern const char msg_atSonyEricsson[] __asm__("s_0828edf0");
-extern const char str_vendorSamsung[] __asm__("s_0828ee40");
-extern const char msg_atSamsung[] __asm__("s_0828ee58");
-extern const char msg_propNotOpen[] __asm__("s_0828eea8");
-extern const char msg_propBreak[] __asm__("s_0828eef4");
-extern const char fmt_propRetry[] __asm__("s_0828ef38");
-extern const char msg_itostrFirst[] __asm__("s_0828ef84");
-extern const char str_storageFirst[] __asm__("s_0828efdc");
-extern const char msg_addFirst[] __asm__("s_0828eff0");
-extern const char msg_itostrLast[] __asm__("s_0828f060");
-extern const char str_storageLast[] __asm__("s_0828f0b8");
-extern const char msg_addLast[] __asm__("s_0828f0cc");
-extern const char msg_itostrUsed[] __asm__("s_0828f13c");
-extern const char str_storageUsed[] __asm__("s_0828f18c");
-extern const char msg_addUsed[] __asm__("s_0828f19c");
-extern const char msg_itostrTotal[] __asm__("s_0828f204");
-extern const char str_storageTotal[] __asm__("s_0828f258");
-extern const char msg_addTotal[] __asm__("s_0828f268");
-extern const char msg_itostrNameLength[] __asm__("s_0828f2d0");
-extern const char str_storageNameLength[] __asm__("s_0828f328");
-extern const char msg_addNameLength[] __asm__("s_0828f33c");
-extern const char msg_itostrNumberLength[] __asm__("s_0828f3ac");
-extern const char str_storageNumberLength[] __asm__("s_0828f408");
-extern const char msg_addNumberLength[] __asm__("s_0828f420");
-extern const char msg_entryNotOpen[] __asm__("s_0828f490");
-extern const char msg_entryBreak[] __asm__("s_0828f4d8");
-extern const char fmt_entryRetry[] __asm__("s_0828f518");
-extern const char msg_evtNotOpen[] __asm__("s_0828f560");
-extern const char msg_evtBreak[] __asm__("s_0828f5a8");
-extern const char msg_evtTry[] __asm__("s_0828f5ec");
-extern const char msg_evtAbort[] __asm__("s_0828f620");
-extern const char msg_evtGetStatusFailed[] __asm__("s_0828f664");
-extern const char msg_evtTimeout[] __asm__("s_0828f6b4");
-extern const char msg_evtReceiveFailed[] __asm__("s_0828f6e8");
-extern const char msg_evtInvalidEntry[] __asm__("s_0828f738");
-extern const char fmt_evtRetry[] __asm__("s_0828f778");
-extern const char msg_irmcNotOpen[] __asm__("s_0828f7b8");
-extern const char msg_irmcBreakMultiple[] __asm__("s_0828f800");
-extern const char msg_irmcBreak[] __asm__("s_0828f840");
-extern const char msg_irmcTry[] __asm__("s_0828f878");
-extern const char msg_irmcUnsupported[] __asm__("s_0828f8ac");
-extern const char msg_irmcOpenFailed[] __asm__("s_0828f908");
-extern const char msg_irmcConnectFailed[] __asm__("s_0828f954");
-extern const char msg_irmcSetEventDestFailed[] __asm__("s_0828f9a4");
-extern const char str_bssIrmc[] __asm__("s_0828f9fc");
-extern const char msg_irmcDaOpenFailed[] __asm__("s_0828fa08");
-extern const char msg_irmcSelectModelFailed[] __asm__("s_0828fa58");
-extern const char msg_irmcDaConnectFailed[] __asm__("s_0828faa8");
-extern const char msg_irmcReadPhoneBookFailed[] __asm__("s_0828fafc");
-extern const char msg_irmcGetStatusFailed[] __asm__("s_0828fb54");
-extern const char fmt_irmcTimeoutIn[] __asm__("s_0828fba0");
-extern const char msg_irmcTimeout[] __asm__("s_0828fbc4");
-extern const char msg_irmcReceiveFailed[] __asm__("s_0828fbfc");
-extern const char msg_irmcInvalidEntry[] __asm__("s_0828fc48");
-extern const char msg_irmcRetryDownload[] __asm__("s_0828fc84");
-extern const char str_vendorNokia[] __asm__("s_0828fcc0");
-extern const char msg_noteNokia[] __asm__("s_0828fcd4");
-extern const char msg_invalidService[] __asm__("s_0828fd60");
-extern const char str_crlf[] __asm__("s_0828fd95");
-extern const char fmt_deleteObjects[] __asm__("s_0828fdd8");
-extern const char msg_sqlFailed[] __asm__("s_0828fe04");
+extern const char str_empty[] __asm__("d_08288af4");
 
 int sDeviceData_ProcessDownload(struct DD *m, int type, int phone, int *results) __asm__("FUN_08081380");
 
@@ -207,11 +136,13 @@ static int sDeviceData_PhoneReadPhonebookProperty(struct DD *const m, const int 
         if (DeviceData_GetControlMode(m) != 2) {
             state = 3;
             ret = 6;
-            CDispatcher_SendError2Router(m->owner, msg_propNotOpen);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_PhoneReadPhonebookProperty(), Device Data is not in OPEN mode.");
         } else if (DeviceData_GetBreakDownload(m) == 1) {
             ret = 6;
             state = 3;
-            CDispatcher_SendError2Router(m->owner, msg_propBreak);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_PhoneReadPhonebookProperty(), break download signaled.");
         } else {
             switch (state) {
             case 0:
@@ -242,7 +173,8 @@ static int sDeviceData_PhoneReadPhonebookProperty(struct DD *const m, const int 
                     *buf = str_empty[0];
                     memset(buf + 1, 0, sizeof(buf) - 1);
                     state = 2;
-                    StarRec_PAL_sprintf(buf, fmt_propRetry, m->propWaits * 200);
+                    StarRec_PAL_sprintf(buf, "sDeviceData_PhoneReadPhonebookProperty(), retry system call after %d ms.",
+                        m->propWaits * 200);
                     waits = 0;
                     CDispatcher_SendInfo2Router(m->owner, buf);
                 }
@@ -272,12 +204,14 @@ static int sDeviceData_AddStorageProperties(struct DD *const m, const int device
     str = 0;
     if (itostr(prop->first, &str) == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_itostrFirst);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_AddStorageProperties(), function call itostr(STORAGE_FIRST_INDEX ) failed.");
     } else {
-        ret = sDeviceData_DevicePropertyAdd(m, deviceId, str_storageFirst, str, 0);
+        ret = sDeviceData_DevicePropertyAdd(m, deviceId, "STORAGE_FIRST_INDEX", str, 0);
         if (ret != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_addFirst);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_AddStorageProperties(), function call sDeviceData_DevicePropertyAdd(STORAGE_FIRST_INDEX ) failed.");
         }
         StarRec_PAL_MemFree(str);
         str = 0;
@@ -285,12 +219,14 @@ static int sDeviceData_AddStorageProperties(struct DD *const m, const int device
     if (ret == 1) {
         if (itostr(prop->last, &str) == 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_itostrLast);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_AddStorageProperties(), function call itostr(STORAGE_LAST_INDEX ) failed.");
         } else {
-            ret = sDeviceData_DevicePropertyAdd(m, deviceId, str_storageLast, str, 0);
+            ret = sDeviceData_DevicePropertyAdd(m, deviceId, "STORAGE_LAST_INDEX", str, 0);
             if (ret != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addLast);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_AddStorageProperties(), function call sDeviceData_DevicePropertyAdd(STORAGE_LAST_INDEX ) failed.");
             }
             StarRec_PAL_MemFree(str);
             str = 0;
@@ -299,12 +235,14 @@ static int sDeviceData_AddStorageProperties(struct DD *const m, const int device
     if (ret == 1) {
         if (itostr(prop->used, &str) == 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_itostrUsed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_AddStorageProperties(), function call itostr(STORAGE_USED ) failed.");
         } else {
-            ret = sDeviceData_DevicePropertyAdd(m, deviceId, str_storageUsed, str, 0);
+            ret = sDeviceData_DevicePropertyAdd(m, deviceId, "STORAGE_USED", str, 0);
             if (ret != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addUsed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_AddStorageProperties(), function call sDeviceData_DevicePropertyAdd(STORAGE_USED ) failed.");
             }
             StarRec_PAL_MemFree(str);
             str = 0;
@@ -313,12 +251,14 @@ static int sDeviceData_AddStorageProperties(struct DD *const m, const int device
     if (ret == 1) {
         if (itostr(prop->total, &str) == 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_itostrTotal);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_AddStorageProperties(), function call itostr(STORAGE_TOTAL ) failed.");
         } else {
-            ret = sDeviceData_DevicePropertyAdd(m, deviceId, str_storageTotal, str, 0);
+            ret = sDeviceData_DevicePropertyAdd(m, deviceId, "STORAGE_TOTAL", str, 0);
             if (ret != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addTotal);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_AddStorageProperties(), function call sDeviceData_DevicePropertyAdd(STORAGE_TOTAL ) failed.");
             }
             StarRec_PAL_MemFree(str);
             str = 0;
@@ -327,12 +267,14 @@ static int sDeviceData_AddStorageProperties(struct DD *const m, const int device
     if (ret == 1) {
         if (itostr(prop->nameLength, &str) == 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_itostrNameLength);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_AddStorageProperties(), function call itostr(STORAGE_NAME_LENGTH ) failed.");
         } else {
-            ret = sDeviceData_DevicePropertyAdd(m, deviceId, str_storageNameLength, str, 0);
+            ret = sDeviceData_DevicePropertyAdd(m, deviceId, "STORAGE_NAME_LENGTH", str, 0);
             if (ret != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addNameLength);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_AddStorageProperties(), function call sDeviceData_DevicePropertyAdd(STORAGE_NAME_LENGTH ) failed.");
             }
             StarRec_PAL_MemFree(str);
             str = 0;
@@ -341,12 +283,14 @@ static int sDeviceData_AddStorageProperties(struct DD *const m, const int device
     if (ret == 1) {
         if (itostr(prop->numberLength, &str) == 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_itostrNumberLength);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_AddStorageProperties(), function call itostr(STORAGE_NUMBER_LENGTH ) failed.");
         } else {
-            ret = sDeviceData_DevicePropertyAdd(m, deviceId, str_storageNumberLength, str, 0);
+            ret = sDeviceData_DevicePropertyAdd(m, deviceId, "STORAGE_NUMBER_LENGTH", str, 0);
             if (ret != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addNumberLength);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_AddStorageProperties(), function call sDeviceData_DevicePropertyAdd(STORAGE_NUMBER_LENGTH ) failed.");
             }
             StarRec_PAL_MemFree(str);
             str = 0;
@@ -373,11 +317,12 @@ static int sDeviceData_PhoneReadPhonebookEntry(struct DD *const m, const int typ
         if (DeviceData_GetControlMode(m) != 2) {
             state = 3;
             ret = 6;
-            CDispatcher_SendError2Router(m->owner, msg_entryNotOpen);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_PhoneReadPhonebookEntry(), Device Data is not in OPEN mode.");
         } else if (DeviceData_GetBreakDownload(m) == 1) {
             ret = 6;
             state = 3;
-            CDispatcher_SendError2Router(m->owner, msg_entryBreak);
+            CDispatcher_SendError2Router(m->owner, "sDeviceData_PhoneReadPhonebookEntry(), break download signaled.");
         } else {
             switch (state) {
             case 0:
@@ -408,7 +353,8 @@ static int sDeviceData_PhoneReadPhonebookEntry(struct DD *const m, const int typ
                     *buf = str_empty[0];
                     memset(buf + 1, 0, sizeof(buf) - 1);
                     state = 2;
-                    StarRec_PAL_sprintf(buf, fmt_entryRetry, m->entryWaits * 200);
+                    StarRec_PAL_sprintf(buf, "sDeviceData_PhoneReadPhonebookEntry(), retry system call after %d ms.",
+                        m->entryWaits * 200);
                     waits = 0;
                     CDispatcher_SendInfo2Router(m->owner, buf);
                 }
@@ -454,16 +400,16 @@ static int sDeviceData_DownloadViaAT(struct DD *const m, const int type, const i
     if (m == 0)
         ret = 4;
     else {
-        CDispatcher_SendInfo2Router(m->owner, msg_atTry);
+        CDispatcher_SendInfo2Router(m->owner, "Device Data Download: try to download via AT...");
         do {
             if (DeviceData_GetControlMode(m) != 2) {
                 ret = 6;
                 state = 0;
-                CDispatcher_SendInfo2Router(m->owner, msg_atAbort);
+                CDispatcher_SendInfo2Router(m->owner, "sDeviceData_DownloadViaAT(), abort AT download.");
             } else if (DeviceData_GetBreakDownload(m) == 1) {
                 ret = 6;
                 state = 0;
-                CDispatcher_SendError2Router(m->owner, msg_atBreak);
+                CDispatcher_SendError2Router(m->owner, "sDeviceData_DownloadViaAT(), break download signaled.");
             } else {
                 switch (state) {
                 case 1:
@@ -476,18 +422,20 @@ static int sDeviceData_DownloadViaAT(struct DD *const m, const int type, const i
                 case 2:
                     state = 3;
                     if (m->pbPhone[type] == 0) {
-                        CDispatcher_SendInfo2Router(m->owner, msg_atUnsupported);
+                        CDispatcher_SendInfo2Router(m->owner, "sDeviceData_DownloadViaAT(), AT download not supported");
                         ret = 2;
                         state = 0;
                     }
                     break;
                 case 3:
-                    if (StarRec_PAL_strcmp(m->phoneModelData, str_vendorSonyEricsson) == 0) {
+                    if (StarRec_PAL_strcmp(m->phoneModelData, "PHONE_VENDOR_SONYERICSSON") == 0) {
                         blockSize = 5;
-                        CDispatcher_SendInfo2Router(m->owner, msg_atSonyEricsson);
-                    } else if (StarRec_PAL_strcmp(m->phoneModelData, str_vendorSamsung) == 0) {
+                        CDispatcher_SendInfo2Router(m->owner,
+                            "sDeviceData_DownloadViaAT(), use fix block size for Sony Ericsson devices (#5)");
+                    } else if (StarRec_PAL_strcmp(m->phoneModelData, "PHONE_VENDOR_SAMSUNG") == 0) {
                         blockSize = 3;
-                        CDispatcher_SendInfo2Router(m->owner, msg_atSamsung);
+                        CDispatcher_SendInfo2Router(m->owner,
+                            "sDeviceData_DownloadViaAT(), use fix block size for SAMSUNG U700 devices (#3)");
                     } else
                         blockSize = m->atBlockSize;
                     ret = sDeviceData_PhoneReadPhonebookProperty(m, type, &prop, m->propRetries);
@@ -594,16 +542,18 @@ static int sDeviceData_DownloadViaEvtMode(struct DD *const m, const int type, co
     if (m == 0)
         ret = 4;
     else {
-        CDispatcher_SendInfo2Router(m->owner, msg_evtTry);
+        CDispatcher_SendInfo2Router(m->owner, "Device Data Download: try to download via ACC_AT...");
         do {
             if (DeviceData_GetControlMode(m) != 2) {
                 ret = 6;
                 state = 0;
-                CDispatcher_SendInfo2Router(m->owner, msg_evtAbort);
+                CDispatcher_SendInfo2Router(m->owner,
+                    "sDeviceData_DownloadViaEvtMode(), abort accelerated AT download.");
             } else if (DeviceData_GetBreakDownload(m) == 1) {
                 ret = 6;
                 state = 0;
-                CDispatcher_SendError2Router(m->owner, msg_evtBreak);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_DownloadViaEvtModeMultiple(), break download signaled.");
             } else {
                 switch (state) {
                 case 1:
@@ -621,7 +571,8 @@ static int sDeviceData_DownloadViaEvtMode(struct DD *const m, const int type, co
                 case 3:
                     if (MsgQueue_GetStatus(m->msgQueue, &st) != 0) {
                         state = 0;
-                        CDispatcher_SendError2Router(m->owner, msg_evtGetStatusFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DownloadViaEvtMode(), function call MsgQueue_GetStatus() failed.");
                     } else
                         state = st.count > 0 ? 5 : 4;
                     break;
@@ -632,7 +583,7 @@ static int sDeviceData_DownloadViaEvtMode(struct DD *const m, const int type, co
                     if (timeout == 0) {
                         ret = 11;
                         state = 0;
-                        CDispatcher_SendError2Router(m->owner, msg_evtTimeout);
+                        CDispatcher_SendError2Router(m->owner, "sDeviceData_DownloadViaEvtMode(), download timeout.");
                     } else
                         state = 3;
                     break;
@@ -641,11 +592,13 @@ static int sDeviceData_DownloadViaEvtMode(struct DD *const m, const int type, co
                     if (StarRec_PAL_MsgQueueReceive(m->msgQueue, &msg) != 0) {
                         ret = 5;
                         state = 0;
-                        CDispatcher_SendError2Router(m->owner, msg_evtReceiveFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DownloadViaEvtMode(), function call MsgQueue_ReceiveMsg() failed.");
                     } else if (msg == 0) {
                         ret = 5;
                         state = 0;
-                        CDispatcher_SendError2Router(m->owner, msg_evtInvalidEntry);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DownloadViaEvtMode(), invalid message queue entry.");
                     } else {
                         switch (msg->type) {
                         case 0:
@@ -717,11 +670,13 @@ static int sDeviceData_DownloadViaEvtModeMultiple(struct DD *const m, const int 
             if (DeviceData_GetControlMode(m) != 2) {
                 state = 3;
                 ret = 6;
-                CDispatcher_SendError2Router(m->owner, msg_evtNotOpen);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_DownloadViaEvtModeMultiple(), Device Data is in OPEN mode.");
             } else if (DeviceData_GetBreakDownload(m) == 1) {
                 ret = 6;
                 state = 3;
-                CDispatcher_SendError2Router(m->owner, msg_evtBreak);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_DownloadViaEvtModeMultiple(), break download signaled.");
             } else {
                 switch (state) {
                 case 0:
@@ -738,7 +693,8 @@ static int sDeviceData_DownloadViaEvtModeMultiple(struct DD *const m, const int 
                         *buf = str_empty[0];
                         memset(buf + 1, 0, sizeof(buf) - 1);
                         state = 2;
-                        StarRec_PAL_sprintf(buf, fmt_evtRetry, m->evtWaits * 200);
+                        StarRec_PAL_sprintf(buf, "sDeviceData_DownloadViaEvtModeMultiple(), retry after %d ms.",
+                            m->evtWaits * 200);
                         waits = 0;
                         CDispatcher_SendInfo2Router(m->owner, buf);
                     } else
@@ -815,11 +771,11 @@ static int sDeviceData_DownloadViaIrMC(struct DD *const m, const int type, const
             if (DeviceData_GetBreakDownload(m) == 1) {
                 ret = 6;
                 state = 17;
-                CDispatcher_SendError2Router(m->owner, msg_irmcBreak);
+                CDispatcher_SendError2Router(m->owner, "sDeviceData_DownloadViaIrMC(), break download signaled.");
             }
             switch (state) {
             case 1:
-                CDispatcher_SendInfo2Router(m->owner, msg_irmcTry);
+                CDispatcher_SendInfo2Router(m->owner, "Device Data Download: try to download via IRMC...");
                 state = 2;
                 break;
             case 2:
@@ -832,7 +788,8 @@ static int sDeviceData_DownloadViaIrMC(struct DD *const m, const int type, const
             case 3:
                 state = 4;
                 if (m->irmcStorage[type] == 0) {
-                    CDispatcher_SendInfo2Router(m->owner, msg_irmcUnsupported);
+                    CDispatcher_SendInfo2Router(m->owner,
+                        "sDeviceData_DownloadViaIrMC(), IRMC download of current storage is unsupported/blacklisted");
                     state = 0;
                     ret = 2;
                 }
@@ -840,7 +797,8 @@ static int sDeviceData_DownloadViaIrMC(struct DD *const m, const int type, const
             case 4:
                 if (DD_BssIrmcOpen_Call(m, &handle) != 0) {
                     state = 0;
-                    CDispatcher_SendError2Router(m->owner, msg_irmcOpenFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaIrMC(), function call DD_BssIrmcOpen_Call() failed.");
                 } else {
                     opened = -1;
                     state = 5;
@@ -850,7 +808,8 @@ static int sDeviceData_DownloadViaIrMC(struct DD *const m, const int type, const
                 if (DD_BssIrmcConnect_Call(m, handle, m->address) != 0) {
                     ret = 3;
                     state = 17;
-                    CDispatcher_SendInfo2Router(m->owner, msg_irmcConnectFailed);
+                    CDispatcher_SendInfo2Router(m->owner,
+                        "sDeviceData_DownloadViaIrMC(), function call DD_BssIrmcConnect_Call() failed.");
                 } else {
                     m->flags |= 1;
                     connected = -1;
@@ -861,14 +820,16 @@ static int sDeviceData_DownloadViaIrMC(struct DD *const m, const int type, const
                 state = 7;
                 if (DD_DASetEventDestination_Call(m) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_irmcSetEventDestFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaIrMC(), function call DD_DASetEventDestination_Call() failed.");
                 }
                 break;
             case 7:
                 state = 8;
-                if (DD_DAOpen_Call(m, str_bssIrmc, handle, str_serviceIrmc, str_formatNone) != 0) {
+                if (DD_DAOpen_Call(m, "BSS_IRMC", handle, "DA_BTSERVICE_IRMC", "PBAP_FORMAT_NONE") != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_irmcDaOpenFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaIrMC(), function call DD_DataAccessOpen_Call() failed.");
                 }
                 break;
             case 8:
@@ -876,13 +837,15 @@ static int sDeviceData_DownloadViaIrMC(struct DD *const m, const int type, const
                 if (DD_DASelectModel_Call(m, m->phoneModelData) != 0) {
                     ret = 3;
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_irmcSelectModelFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaIrMC(), function call DD_DASelectModel_Call() failed.");
                 }
                 break;
             case 9:
                 if (DD_DAConnect_Call(m) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_irmcDaConnectFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaIrMC(), function call DD_DataAccessConnect_Call() failed.");
                 } else {
                     daConnected = -1;
                     state = 10;
@@ -891,7 +854,8 @@ static int sDeviceData_DownloadViaIrMC(struct DD *const m, const int type, const
             case 10:
                 if (DeviceData_DAReadPhoneBook_AsyncCall(m, type) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_irmcReadPhoneBookFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaIrMC(), function call DeviceData_DAReadPhoneBook_Call() failed.");
                 } else {
                     reading = -1;
                     state = 11;
@@ -904,7 +868,8 @@ static int sDeviceData_DownloadViaIrMC(struct DD *const m, const int type, const
             case 13:
                 if (MsgQueue_GetStatus(m->msgQueue, &st) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_irmcGetStatusFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaIrMC(), function call MsgQueue_GetStatus() failed.");
                 } else {
                     if (st.count > 0) {
                         state = 17;
@@ -918,12 +883,12 @@ static int sDeviceData_DownloadViaIrMC(struct DD *const m, const int type, const
                 StarRec_PAL_msleep(200);
                 if (--timeout != 0) {
                     if (timeout * 200 % 1000 == 0) {
-                        StarRec_PAL_sprintf(text, fmt_irmcTimeoutIn, timeout * 200 / 1000);
+                        StarRec_PAL_sprintf(text, "IRMC download timeout in %u sec.", timeout * 200 / 1000);
                         CDispatcher_SendInfo2Router(m->owner, text);
                     }
                     state = 13;
                 } else {
-                    CDispatcher_SendError2Router(m->owner, msg_irmcTimeout);
+                    CDispatcher_SendError2Router(m->owner, "sDeviceData_DownloadViaIrMC(), IRMC download timeout.");
                     state = 17;
                     ret = 11;
                 }
@@ -933,11 +898,13 @@ static int sDeviceData_DownloadViaIrMC(struct DD *const m, const int type, const
                 if (StarRec_PAL_MsgQueueReceive(m->msgQueue, &msg) != 0) {
                     ret = 5;
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_irmcReceiveFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaIrMC(), function call MsgQueue_ReceiveMsg() failed.");
                 } else if (msg == 0) {
                     ret = 5;
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_irmcInvalidEntry);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaIrMC(), invalid message queue entry.");
                 } else {
                     switch (msg->type) {
                     case 1:
@@ -1026,11 +993,13 @@ static int sDeviceData_DownloadViaIRMCMultiple(struct DD *const m, const int typ
             if (DeviceData_GetControlMode(m) != 2) {
                 state = 3;
                 ret = 6;
-                CDispatcher_SendError2Router(m->owner, msg_irmcNotOpen);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_DownloadViaIRMCMultiple(), Device Data is not in OPEN mode.");
             } else if (DeviceData_GetBreakDownload(m) == 1) {
                 ret = 6;
                 state = 3;
-                CDispatcher_SendError2Router(m->owner, msg_irmcBreakMultiple);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_DownloadViaIRMCMultiple(), break download signaled.");
             } else {
                 switch (state) {
                 case 0:
@@ -1045,7 +1014,8 @@ static int sDeviceData_DownloadViaIRMCMultiple(struct DD *const m, const int typ
                     if (retries++ < m->irmcRetries) {
                         state = 2;
                         waits = 0;
-                        CDispatcher_SendInfo2Router(m->owner, msg_irmcRetryDownload);
+                        CDispatcher_SendInfo2Router(m->owner,
+                            "sDeviceData_DownloadViaIRMCMultiple(), retry IRMC download.");
                     }
                     break;
                 case 2:
@@ -1077,17 +1047,19 @@ int sDeviceData_ProcessDownload(struct DD *const m, const int type, int phone, i
     idx = 0;
     if (m != 0) {
         if (results == 0)
-            CDispatcher_SendError2Router(m->owner, msg_invalidResults);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_ProcessDownload(), invalid parameter \"pDownloadResults\".");
         else {
             if (m->callState == 1 && type == 0)
                 skip = 1;
             do {
                 if (DeviceData_GetControlMode(m) != 2) {
                     loop = 0;
-                    CDispatcher_SendError2Router(m->owner, msg_notOpen);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_ProcessDownload(), Device Data is not in OPEN mode.");
                 } else if (DeviceData_GetBreakDownload(m) == 1) {
                     loop = 0;
-                    CDispatcher_SendError2Router(m->owner, msg_break);
+                    CDispatcher_SendError2Router(m->owner, "sDeviceData_ProcessDownload(), break download signaled.");
                 } else {
                     ret = 2;
                     switch (m->services[idx]) {
@@ -1111,11 +1083,13 @@ int sDeviceData_ProcessDownload(struct DD *const m, const int type, int phone, i
                         if (skip == 0) {
                             if (DeviceData_IsValidAddress(m->address) != 0)
                                 ret = sDeviceData_DownloadViaFBUSMultiple(m, m->services[idx], type, phone);
-                            if (StarRec_PAL_strcmp(m->phoneModelData, str_vendorNokia) == 0 && m->services[idx] == 5
+                            if (StarRec_PAL_strcmp(m->phoneModelData, "PHONE_VENDOR_NOKIA") == 0
+                                && m->services[idx] == 5
                                 && (ret == 6 || ret == 11 || ret == 2 || ret == 3)) {
                                 char buf[160];
 
-                                StarRec_PAL_sprintf(buf, msg_noteNokia);
+                                StarRec_PAL_sprintf(buf,
+                                    "sDeviceData_ProcessDownload(): NOTE: FBUS-L2CAP download failed with a Nokia: this could be caused by a missing FBUS-plugin on the phone");
                                 CDispatcher_SendInfo2Router(m->owner, buf);
                             }
                         }
@@ -1136,7 +1110,7 @@ int sDeviceData_ProcessDownload(struct DD *const m, const int type, int phone, i
                         break;
                     default:
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, msg_invalidService);
+                        CDispatcher_SendError2Router(m->owner, "sDeviceData_ProcessDownload(), invalid service type.");
                         break;
                     }
                     results[idx] = ret;
@@ -1145,20 +1119,20 @@ int sDeviceData_ProcessDownload(struct DD *const m, const int type, int phone, i
                         || ret == 10 || (ret == 11 && m->background == 0))
                         loop = 0;
                     else {
-                        char sql[64];
+                        char sql[64] = { '\r', '\n' };
                         char **table;
                         int rows;
                         int cols;
 
-                        memcpy(sql, str_crlf, sizeof(sql));
                         loop = 1;
                         table = 0;
                         rows = 0;
                         cols = 0;
-                        StarRec_PAL_sprintf(sql, fmt_deleteObjects, phone);
+                        StarRec_PAL_sprintf(sql, "delete from OBJECT where DEVICE_SID = %d;", phone);
                         if (ObjectAccessCore_SQLExecute(m->db, sql, &table, &rows, &cols) != 1) {
                             loop = 0;
-                            CDispatcher_SendError2Router(m->owner, msg_sqlFailed);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sDeviceData_ProcessDownload(), ObjectAccessCore_SQLExecute(...)");
                             results[idx] = 6;
                         }
                         ObjectAccessCore_SQLFree(m->db, table);

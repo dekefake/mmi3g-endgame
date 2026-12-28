@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sapdrv.h"
 
 int SapDrv_GetStatus(struct SapDrv *d, int a, int b, int *out) __asm__("FUN_0816437a");

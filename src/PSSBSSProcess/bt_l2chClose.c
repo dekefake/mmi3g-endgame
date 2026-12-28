@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btstack.h"
 
 void bt_l2chFlushTx(struct bt_l2ch *c) __asm__("FUN_08229940");

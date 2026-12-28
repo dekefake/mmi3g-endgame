@@ -1,7 +1,11 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppsrv.h"
 
 int oppsrv_refuse(struct oppsrv *p) __asm__("FUN_082100f8");
+
+void *oppsrv_ctx __asm__("d_083d30a4");
+
+struct oppsrv_ops oppsrv_ops __asm__("d_083d30a8");
 
 int oppsrv_ack(struct oppsrv *p)
 {

@@ -72,9 +72,7 @@ struct MotHfp15 {
     char fbf8[0xc08 - 0xbf8];
 };
 
-extern char s_model[] __asm__("s_083592c8");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_QueryState(void *j, int *state) __asm__("FUN_0816740c");
 int GPhoneJob_SetState(void *j, int state) __asm__("FUN_08167426");
 int GPhoneTask_Init(struct GPhoneTaskList *l, struct GPhoneTask *tasks, int count,
@@ -183,7 +181,7 @@ int MotHfp15_Create(struct MotHfp15 *d, struct GPhoneSrv *srv, struct MotHfp15Cf
         GPhoneInd_SetCallback(h->ind, 7, MotHfp15_IndService);
         GPhoneInd_SetCallback(h->ind, 3, MotHfp15_IndSignal);
         GPhoneInd_SetCallback(h->ind, 10, MotHfp15_IndBattChg);
-        if (GPhoneSrv_SetNumber(h->srv, s_model, 2, 4, 18) != 0)
+        if (GPhoneSrv_SetNumber(h->srv, "P001:HFP15", 2, 4, 18) != 0)
             ret = -525;
         h->open = 1;
         feat = GPhoneSrv_GetType(h->srv)->f10

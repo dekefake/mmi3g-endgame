@@ -12,33 +12,33 @@ struct a2dp_peer {
     unsigned short nap;
 };
 
-extern struct a2dp_encoder *a2dp_srcs __asm__("d_083b7075+15");
-extern struct a2dp_decoder *a2dp_sinks __asm__("d_083b7075+7");
+extern struct a2dp_encoder *a2dp_srcs __asm__("d_083b7084");
+extern struct a2dp_decoder *a2dp_sinks __asm__("d_083b707c");
 
 struct a2dp_codecInfo *btp_info(struct a2dp_conn *c) __asm__("FUN_082143c8");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 void sbc_clear(void *p) __asm__("FUN_08215ba8");
 void sbc_synthClear(void *p) __asm__("FUN_08218420");
 void a2dp_sbcSetup(void *sbc, struct a2dp_codecInfo *info) __asm__("FUN_08204e3c");
 int a2dp_codecParams(struct a2dp_codecInfo *info, int *channels, int *rate) __asm__("FUN_08204fd8");
 int a2dp_adaptBitrate(struct a2dp_conn *c) __asm__("FUN_082055b8");
 int StarRec_PAL_Audio_CreateAudioOptionsParam(int a, int b, unsigned short channels, int d, void **opts)
-    __asm__("FUN_0804713c");
-int StarRec_PAL_AudioOut_Open(void **h, void *opts, unsigned short rate, int size, int count) __asm__("FUN_08047874");
-const char *StarRec_PAL_AudioOut_GetErrorText(int err) __asm__("FUN_08046e48");
+    __asm__("StarRec_PAL_Audio_CreateAudioOptionsParam");
+int StarRec_PAL_AudioOut_Open(void **h, void *opts, unsigned short rate, int size, int count) __asm__("StarRec_PAL_AudioOut_Open");
+const char *StarRec_PAL_AudioOut_GetErrorText(int err) __asm__("StarRec_PAL_AudioOut_GetErrorText");
 int StarRec_PAL_AudioIn_Open(void **h, void *opts, unsigned short rate, int size, int count,
                              int (*cb)(struct a2dp_conn *c, const void *src, unsigned int n, int flags),
-                             struct a2dp_conn *c) __asm__("FUN_080469b0");
-int StarRec_PAL_AudioIn_Start(void *h) __asm__("FUN_08047b4c");
-int StarRec_PAL_AudioIn_Stop(void *h) __asm__("FUN_08047f3c");
-int StarRec_PAL_AudioIn_Close(void **h) __asm__("FUN_08046aac");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+                             struct a2dp_conn *c) __asm__("StarRec_PAL_AudioIn_Open");
+int StarRec_PAL_AudioIn_Start(void *h) __asm__("StarRec_PAL_AudioIn_Start");
+int StarRec_PAL_AudioIn_Stop(void *h) __asm__("StarRec_PAL_AudioIn_Stop");
+int StarRec_PAL_AudioIn_Close(void **h) __asm__("StarRec_PAL_AudioIn_Close");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 const char *a2dp_channelModeStr(unsigned char mode) __asm__("FUN_08204f88");
 void a2dp_connData(struct a2dp_conn *c, void *arg) __asm__("FUN_08203680");
-int StarRec_PAL_ThreadInit(void **t, const char *name, int prio) __asm__("FUN_08048770");
-int StarRec_PAL_ThreadCreate(void *thread, void (*func)(struct a2dp_conn *), void *arg) __asm__("FUN_08048984");
-int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadDeInit(void **t) __asm__("FUN_08046a58");
+int StarRec_PAL_ThreadInit(void **t, const char *name, int prio) __asm__("StarRec_PAL_ThreadInit");
+int StarRec_PAL_ThreadCreate(void *thread, void (*func)(struct a2dp_conn *), void *arg) __asm__("StarRec_PAL_ThreadCreate");
+int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadDeInit(void **t) __asm__("StarRec_PAL_ThreadDeInit");
 void a2dp_sbcEncThread(struct a2dp_conn *c) __asm__("FUN_08208330");
 void a2dp_playThread(struct a2dp_conn *c) __asm__("FUN_08207ba4");
 void a2dp_encThread(struct a2dp_conn *c) __asm__("FUN_08207dfc");

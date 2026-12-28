@@ -10,16 +10,8 @@ struct DeviceData {
     int background;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-
-extern const char s_noResults[] __asm__("s_0828dca4");
-extern const char s_noStorageInfo[] __asm__("s_0828dcf8");
-extern const char s_noServiceType[] __asm__("s_0828dd50");
-extern const char s_emptyResults[] __asm__("s_0828dda8");
-extern const char s_stoppedAfter[] __asm__("s_0828ddf8");
-extern const char s_stopped[] __asm__("s_0828de84");
-extern const char s_unknownResult[] __asm__("s_0828deec");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 
 int sDeviceData_CalcStorageInfoAndServiceType(struct DeviceData *m, int *results, enum StorageInfo *storageInfo,
                                               int *serviceType) __asm__("FUN_08080310");
@@ -50,17 +42,20 @@ int sDeviceData_CalcStorageInfoAndServiceType(struct DeviceData *m, int *results
         goto out;
     if (results == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_noResults);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_CalcStorageInfoAndServiceType(), invalid parameter \"pDownloadResults\".");
         goto out;
     }
     if (storageInfo == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_noStorageInfo);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_CalcStorageInfoAndServiceType(), invalid parameter \"pDownloadStorageInfo\".");
         goto out;
     }
     if (serviceType == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_noServiceType);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_CalcStorageInfoAndServiceType(), invalid parameter \"pDownloadServiceType\".");
         goto out;
     }
     *serviceType = 0;
@@ -73,7 +68,8 @@ int sDeviceData_CalcStorageInfoAndServiceType(struct DeviceData *m, int *results
         }
     if (found == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_emptyResults);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_CalcStorageInfoAndServiceType(), unexpected empty results-vector");
         goto out;
     }
     i++;
@@ -106,7 +102,8 @@ int sDeviceData_CalcStorageInfoAndServiceType(struct DeviceData *m, int *results
                 *storageInfo = 6;
                 *serviceType = 0;
             } else {
-                CDispatcher_SendInfo2Router(m->owner, s_stoppedAfter);
+                CDispatcher_SendInfo2Router(m->owner,
+                    "sDeviceData_CalcStorageInfoAndServiceType(), download stopped unexpectedly after a ID_DD_RESULT_DOWNLOAD_ERROR: assume device disconnect");
                 *storageInfo = 2;
                 *serviceType = 0;
             }
@@ -129,12 +126,14 @@ int sDeviceData_CalcStorageInfoAndServiceType(struct DeviceData *m, int *results
                     *storageInfo = 5;
                 }
             } else {
-                CDispatcher_SendInfo2Router(m->owner, s_stopped);
+                CDispatcher_SendInfo2Router(m->owner,
+                    "sDeviceData_CalcStorageInfoAndServiceType(), download stopped unexpectedly: assume device disconnect");
                 *storageInfo = 2;
                 *serviceType = 0;
             }
         } else if (i != m->numResults - 1) {
-            CDispatcher_SendInfo2Router(m->owner, s_stopped);
+            CDispatcher_SendInfo2Router(m->owner,
+                "sDeviceData_CalcStorageInfoAndServiceType(), download stopped unexpectedly: assume device disconnect");
             *storageInfo = 2;
             *serviceType = 0;
         } else {
@@ -145,7 +144,7 @@ int sDeviceData_CalcStorageInfoAndServiceType(struct DeviceData *m, int *results
     case 8:
     default:
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_unknownResult);
+        CDispatcher_SendError2Router(m->owner, "sDeviceData_CalcStorageInfoAndServiceType(), unknown result.");
         if (m->background != 0) {
             *storageInfo = 6;
             *serviceType = 0;

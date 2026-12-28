@@ -21,32 +21,21 @@ struct sPhone {
     void *respMgr;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int sPhone_SendGetExtendedReleaseCauseResp(struct sPhone *p, void *gcf, const char *releaseCause, const char *result) __asm__("FUN_0812b114");
 int ResponseMgr_Add(void *mgr, void *resp, int *id) __asm__("FUN_0813ee0c");
 int ResponseMgr_Remove(void *mgr, void *resp) __asm__("FUN_0813efc4");
 int GPhone_Execute(void *phone, struct sPhoneRelCauseCmd *cmd, int id) __asm__("FUN_081591c8");
 int sPhone_GetExtendedReleaseCauseCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_0813c364");
 
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char msg_ercInvalid[] __asm__("s_0833233c");
-extern const char msg_ercType[] __asm__("s_08332378");
-extern const char msg_ercRespHeader[] __asm__("s_083323b8");
-extern const char msg_ercNotOpen[] __asm__("s_08332408");
-extern const char res_notOpen[] __asm__("s_083190a0");
-extern const char msg_ercRespAdd[] __asm__("s_08332444");
-extern const char msg_ercExecute[] __asm__("s_08332488");
-extern const char relcs_unknown[] __asm__("s_08324d9c");
-extern const char msg_ercResp[] __asm__("s_083324cc");
-
 int sPhone_GetExtendedReleaseCauseCallback(void *handle, struct GcfMsg *msg)
 {
     int err = 0;
     struct sPhoneRelCauseCmd cmd;
-    const char *result = res_ok;
+    const char *result = "PHONE_RESULT_OK";
     void *resp = 0;
     int respId = 0;
     struct sPhone *p;
@@ -56,10 +45,10 @@ int sPhone_GetExtendedReleaseCauseCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_ercInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_GetExtendedReleaseCauseCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_ercType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_GetExtendedReleaseCauseCallback(): invalid message type.");
             err = 1;
         } else {
             cmd.kind = 1;
@@ -67,25 +56,29 @@ int sPhone_GetExtendedReleaseCauseCallback(void *handle, struct GcfMsg *msg)
             cmd.id = 0;
             cmd.flags = 0;
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ercRespHeader);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_GetExtendedReleaseCauseCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
             } else if (p->notOpen != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ercNotOpen);
-                result = res_notOpen;
+                CDispatcher_SendError2Router(p->owner, "sPhone_GetExtendedReleaseCauseCallback(): phone not opened.");
+                result = "PHONE_RESULT_NOT_OPEN";
             } else if (ResponseMgr_Add(p->respMgr, resp, &respId) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ercRespAdd);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_GetExtendedReleaseCauseCallback(): ResponseMgr_Add() failed.");
                 err = 1;
             } else if (GPhone_Execute(p->phone, &cmd, respId) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_ercExecute);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_GetExtendedReleaseCauseCallback(): GPhone_Execute() failed.");
                 ResponseMgr_Remove(p->respMgr, resp);
                 err = 1;
             }
             if (err != 0) {
                 if (resp != 0)
                     GCFStruct_FreeGCFStruct(resp);
-            } else if (StarRec_PAL_strcmp(result, res_ok) != 0) {
-                if (sPhone_SendGetExtendedReleaseCauseResp(p, resp, relcs_unknown, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_ercResp);
+            } else if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") != 0) {
+                if (sPhone_SendGetExtendedReleaseCauseResp(p, resp, "PHONE_RELCS_EXT_UNKNOWN", result) != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_GetExtendedReleaseCauseCallback(): sPhone_SendGetExtendedReleaseCauseResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                     err = 1;
                 }

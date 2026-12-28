@@ -5,14 +5,10 @@ struct DCtrl {
     void *compList;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_LL_search(void *list, void *item, const void *key, void *cmp) __asm__("FUN_08047fe4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_LL_search(void *list, void *item, const void *key, void *cmp) __asm__("StarRec_LL_search");
 int sDCtrl_CompareVCardAddress(void *comp, const char *address) __asm__("FUN_080b5c70");
 int DCtrl_GetVCardCompDataByAddress(struct DCtrl *d, const char *address, void **ppCompData) __asm__("FUN_080b5818");
-
-extern const char msg_badKey[] __asm__("s_082d45d0");
-extern const char msg_badOut[] __asm__("s_082d4610");
-extern const char msg_unknown[] __asm__("s_082d4654");
 
 int DCtrl_GetVCardCompDataByAddress(struct DCtrl *d, const char *address, void **ppCompData)
 {
@@ -21,11 +17,12 @@ int DCtrl_GetVCardCompDataByAddress(struct DCtrl *d, const char *address, void *
 
     if (d != 0) {
         if (address == 0)
-            CDispatcher_SendError2Router(d->owner, msg_badKey);
+            CDispatcher_SendError2Router(d->owner, "DCtrl_GetVCardCompDataByAddress(), invalid parameter\"address\".");
         else if (ppCompData == 0)
-            CDispatcher_SendError2Router(d->owner, msg_badOut);
+            CDispatcher_SendError2Router(d->owner,
+                "DCtrl_GetVCardCompDataByAddress(), invalid parameter\"ppCompData\".");
         else if (StarRec_LL_search(d->compList, &comp, address, sDCtrl_CompareVCardAddress) != 0)
-            CDispatcher_SendError2Router(d->owner, msg_unknown);
+            CDispatcher_SendError2Router(d->owner, "DCtrl_GetVCardCompDataByAddress(), unknown Bluetooth address.");
         else {
             ret = 0;
             *ppCompData = comp;

@@ -18,7 +18,7 @@ struct Psc {
     struct PscSeq seq;
 };
 
-extern const char psc_seq_3c08[] __asm__("d_083b2c05+0x1003");
+extern const char psc_seq_3c08[] __asm__("d_083b3c08");
 
 unsigned short Psc_StartJob(struct Psc *d, struct PscJob *job, const void *def) __asm__("FUN_08181a64");
 

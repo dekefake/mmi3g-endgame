@@ -5,17 +5,10 @@ struct VCResp {
     int result;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("FUN_08048620");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("GCFStruct_GetIdentifier");
 int BssOppserver_fromStr(const char *s, int *out) __asm__("FUN_080a07a0");
-
-extern const char msg_invalid[] __asm__("s_082b9320");
-extern const char key_handle[] __asm__("s_082b86ac");
-extern const char msg_handle[] __asm__("s_082b9378");
-extern const char key_result[] __asm__("s_082b8378");
-extern const char msg_result[] __asm__("s_082b93e4");
-extern const char msg_resultId[] __asm__("s_082b9450");
 
 int sVCardDyn_BssOppServerAccept_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_0809ee0c");
 
@@ -30,16 +23,20 @@ int sVCardDyn_BssOppServerAccept_respDataDecompFunc(void *pRespGCFStruct, void *
         ret = 2;
     else if (pRespGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pResp->owner, msg_invalid);
-    } else if (GCFStruct_GetInteger(pRespGCFStruct, key_handle, &handle) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sVCardDyn_BssOppServerAccept_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetInteger(pRespGCFStruct, "handle", &handle) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_handle);
-    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, key_result, &result) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sVCardDyn_BssOppServerAccept_respDataDecompFunc(), function call GCFStruct_GetIdentifier(handle) failed.");
+    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, "result", &result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_result);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sVCardDyn_BssOppServerAccept_respDataDecompFunc(), function call GCFStruct_GetIdentifier(result) failed.");
     } else if (BssOppserver_fromStr(result, &pResp->result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_resultId);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sVCardDyn_BssOppServerAccept_respDataDecompFunc(), function call VCard_BssOppResultID() failed.");
     } else
         pResp->handle = *handle;
     return ret;

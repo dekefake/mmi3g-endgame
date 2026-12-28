@@ -20,21 +20,14 @@ struct SysCallResp {
     char data[0x18];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int RemoteCtrlResult_FromString(const char *s, int *value) __asm__("FUN_08102b24");
 int RcCtrl_RcClose_Call(struct RcCtrl *rc, struct RcData *pRcData) __asm__("FUN_0811d42c");
 int sRcCtrl_RcClose_respDataDecompFunc(void *gcf, int *result) __asm__("FUN_0811d4fc");
-
-extern const char msg_badRcData[] __asm__("s_0830aa1c");
-extern const char msg_initFailed[] __asm__("s_0830aa50");
-extern const char msg_callFailed[] __asm__("s_0830aaa0");
-extern const char msg_timeout[] __asm__("s_0830aae0");
-extern const char msg_sendFailed[] __asm__("s_0830ab20");
-extern const char id_result[] __asm__("s_0830a6d4");
 
 int RcCtrl_RcClose_Call(struct RcCtrl *rc, struct RcData *pRcData)
 {
@@ -45,26 +38,30 @@ int RcCtrl_RcClose_Call(struct RcCtrl *rc, struct RcData *pRcData)
 
     if (rc != 0) {
         if (pRcData == 0)
-            CDispatcher_SendError2Router(rc->owner, msg_badRcData);
+            CDispatcher_SendError2Router(rc->owner, "RcCtrl_RcClose_Call(), invalid parameter \"pRcData\".");
         else {
             result = 0;
             if (SysCallMgr_InitSysCallRespData(&sc, rc->svc->router, pRcData->closeCallName, 0, 0, &result,
                                                sRcCtrl_RcClose_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(rc->owner, msg_initFailed);
+                CDispatcher_SendError2Router(rc->owner,
+                    "RcCtrl_RcClose_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 r = SysCallMgr_Send(rc->sysCallMgr, &sc, 10);
                 switch (r) {
                 case 0:
                     if (result != 1)
-                        CDispatcher_SendError2Router(rc->owner, msg_callFailed);
+                        CDispatcher_SendError2Router(rc->owner,
+                            "RcCtrl_RcClose_Call(), system call <remotectrl>_Close failed.");
                     else
                         ret = 0;
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(rc->owner, msg_timeout);
+                    CDispatcher_SendError2Router(rc->owner,
+                        "RcCtrl_RcClose_Call(), system call <remotectrl>_Close timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(rc->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(rc->owner,
+                        "RcCtrl_RcClose_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }
@@ -82,7 +79,7 @@ int sRcCtrl_RcClose_respDataDecompFunc(void *gcf, int *result)
         ret = 2;
     else if (result == 0)
         ret = 2;
-    else if (GCFStruct_GetIdentifier(gcf, id_result, &ident) != 0
+    else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0
              || RemoteCtrlResult_FromString(ident, result) != 0)
         ret = 1;
     return ret;

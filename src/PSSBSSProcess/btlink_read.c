@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btlink.h"
 
-void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("StarRec_PAL_memcpy");
 
 int btlink_read(struct btlink_readctx **pctx, char *out, int n)
 {

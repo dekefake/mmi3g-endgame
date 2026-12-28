@@ -1,17 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sapdrv.h"
 
-extern const char sap_connFmt[] __asm__("s_083527cc");
-extern const char sap_connArgs[] __asm__("s_08352810");
-
 int sSapDrv_SendConnect(struct SapDrv *d)
 {
     int ret = 0;
     char fmt[65];
     char args[58];
 
-    memcpy(fmt, sap_connFmt, 65);
-    memcpy(args, sap_connArgs, 58);
+    memcpy(fmt, "dev_id=%d sap_role=%1d mux_chnl=%1d data_frmt=%1d beacon_per=%1d", 65);
+    memcpy(args, "dev_id=xxx sap_role=x mux_chnl=x data_frmt=x beacon_per=x", 58);
     if (d == 0)
         ret = 2;
     else if (d->open != 1)

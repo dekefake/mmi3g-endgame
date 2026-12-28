@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "cvc.h"
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int obex_sinkUnregister(void *sink) __asm__("FUN_081efef0");
 int bt_coreUnregister(struct dl *r) __asm__("FUN_081ea674");
 

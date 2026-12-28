@@ -1,7 +1,7 @@
 /* cflags: -gcc=2.95 -O -fno-delayed-branch */
 #include "iochar.h"
 
-int pstore_close(ps_objid_t *objid, TTYPSTORE *ps) __asm__("FUN_08239ee0");
+int pstore_close(ps_objid_t *objid, TTYPSTORE *ps);
 
 int pstore_delete(TTYDEV *dev)
 {

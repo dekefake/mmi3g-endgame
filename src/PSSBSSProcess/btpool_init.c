@@ -5,6 +5,10 @@ void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
 int btpool_clear(void) __asm__("FUN_08232154");
 int btpool_init(void) __asm__("FUN_08213ba8");
 
+struct btpool btpool __asm__("d_083e92dc");
+
+struct dl btpool_bufFree __asm__("d_083ea860");
+
 int btpool_init(void)
 {
     int ret = btpool_clear();

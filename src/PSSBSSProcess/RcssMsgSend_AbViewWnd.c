@@ -1,34 +1,34 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssAbViewWnd {
     int entryId;
     int move;
 };
 
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
 void *GcfClient_GetGcfStruct(struct RcssSrv *s, const char *dst) __asm__("FUN_080fd22c");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 const char *RcssEnum_ToName(const struct RcssEnum *t, int value) __asm__("FUN_08107bb0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int RemoteCtrl_SendGcfMsg(struct RcssSrv *s, void *gcf) __asm__("FUN_080fd3e0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int RcssMsgSend_AbViewWnd(struct RcssSrv *s, struct RcssAbViewWnd *v) __asm__("FUN_081130f8");
 
-extern const struct RcssEnum Rcss_abMoveEnum[] __asm__("d_08303f98");
-extern const char msg_avwNoServer[] __asm__("s_08302370");
-extern const char msg_avwParam[] __asm__("s_083023a4");
-extern const char sfx_abViewWindow[] __asm__("s_082f49e0");
-extern const char msg_avwNoGcf[] __asm__("s_083023cc");
-extern const char id_entryId[] __asm__("s_082faef4");
-extern const char msg_avwEntryId[] __asm__("s_083023f8");
-extern const char msg_avwMoveType[] __asm__("s_08302430");
-extern const char id_move[] __asm__("s_0830245c");
-extern const char msg_avwMove[] __asm__("s_08302464");
-extern const char msg_avwSend[] __asm__("s_0830249c");
+const struct RcssEnum Rcss_abMoveEnum[] __asm__("d_08303f98") = {
+    { 0, "current_page" },
+    { 1, "next_page" },
+    { 2, "previous_page" },
+    { 3, "last_page" },
+    { 4, "first_page" },
+    { 0 },
+};
 
 int RcssMsgSend_AbViewWnd(struct RcssSrv *s, struct RcssAbViewWnd *v)
 {
@@ -40,38 +40,38 @@ int RcssMsgSend_AbViewWnd(struct RcssSrv *s, struct RcssAbViewWnd *v)
     if (s == 0)
         return 0;
     if (s->server == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_avwNoServer);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbViewWnd: No BTHS server started yet!");
         ok = 0;
     } else if (v == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_avwParam);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbViewWnd: Parameter error!");
         ok = 0;
     }
     if (ok == 0)
         return 0;
     StarRec_PAL_strcpy(dst, s->server);
-    StarRec_PAL_strcat(dst, sfx_abViewWindow);
+    StarRec_PAL_strcat(dst, "_AB_ViewWindow");
     gcf = GcfClient_GetGcfStruct(s, dst);
     if (gcf == 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_avwNoGcf);
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbViewWnd: Got no GCFStruct!");
         ok = 0;
     } else {
-        if (GCFStruct_AppendIntFV(gcf, id_entryId, v->entryId) != 0) {
+        if (GCFStruct_AppendIntFV(gcf, "entry_id", v->entryId) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_avwEntryId);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbViewWnd: Error appending data SMS_INDEX.");
             ok = 0;
         } else if ((name = RcssEnum_ToName(Rcss_abMoveEnum, v->move)) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_avwMoveType);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbViewWnd: Not a valid AB_MOVE");
             ok = 0;
-        } else if (GCFStruct_AppendIdentFV(gcf, id_move, name) != 0) {
+        } else if (GCFStruct_AppendIdentFV(gcf, "move", name) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_avwMove);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbViewWnd: Error appending data AB_MOVE.");
             ok = 0;
         }
         if (ok != 0 && RemoteCtrl_SendGcfMsg(s, gcf) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_avwSend);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbViewWnd: Unable to send message!");
             ok = 0;
         }
         if (ok == 0)

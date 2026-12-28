@@ -1,12 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse --param max-cse-path-length=3 */
 #include "audiopp.h"
 
-extern const char key_param_id[] __asm__("s_083856c4");
-extern const char key_param[] __asm__("s_0838553c");
-extern const char key_result[] __asm__("s_083853e8");
-extern const char AUDIOPP_ERROR[] __asm__("s_083853f0");
-extern const char AUDIOPP_ERROR_BUSY[] __asm__("s_0838543c");
-
 int AudioPP_callSetParamCb(struct audiopp_module *m, struct gcf_header *req) __asm__("FUN_081d4554");
 
 int AudioPP_callSetParamCb(struct audiopp_module *m, struct gcf_header *req)
@@ -17,7 +11,7 @@ int AudioPP_callSetParamCb(struct audiopp_module *m, struct gcf_header *req)
     void *resp = 0;
     const char *param_id = 0;
     const char *param = 0;
-    const char *value = AUDIOPP_ERROR;
+    const char *value = "AUDIOPP_ERROR";
     struct audiopp *inst;
     unsigned id;
     int r;
@@ -27,8 +21,8 @@ int AudioPP_callSetParamCb(struct audiopp_module *m, struct gcf_header *req)
         || GCFStruct_CreateRespHeader(req, &resp) != 0) {
         __asm__ volatile ("" : : "r" (ret));
         ret = 1;
-    } else if (GCFStruct_GetString(req, key_param_id, &param_id) == 0
-               && GCFStruct_GetString(req, key_param, &param) == 0) {
+    } else if (GCFStruct_GetString(req, "param_id", &param_id) == 0
+               && GCFStruct_GetString(req, "param", &param) == 0) {
         inst = m->instances;
         if (inst->state != 0) {
             if (inst->pending[1] != 0) {
@@ -45,7 +39,7 @@ int AudioPP_callSetParamCb(struct audiopp_module *m, struct gcf_header *req)
                         sent = 1;
                         break;
                     case 3:
-                        value = AUDIOPP_ERROR_BUSY;
+                        value = "AUDIOPP_ERROR_BUSY";
                         inst->pending[1] = 0;
                         break;
                     default:
@@ -57,7 +51,7 @@ int AudioPP_callSetParamCb(struct audiopp_module *m, struct gcf_header *req)
     }
     if (!busy) {
         if (resp != 0 && !sent) {
-            ret = audiopp_sendGCFResp(m, resp, key_result, value);
+            ret = audiopp_sendGCFResp(m, resp, "result", value);
             resp = 0;
         }
     } else {

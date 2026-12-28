@@ -69,10 +69,9 @@ struct AC75 {
     char at1b44[4];
 };
 
-extern char ac75_dbg[] __asm__("d_083b7075+3431");
-extern char s_06X[] __asm__("s_08355d40");
+char ac75_dbg[20] __asm__("d_083b7ddc");
 
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 void AC75_SendParam(struct AC75 *d, unsigned int type) __asm__("FUN_081681f0");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int FUN_081a629c(void *p) __asm__("FUN_081a629c");
@@ -99,7 +98,7 @@ static __inline__ void AC75_DumpState(struct AC75 *d)
     char *p = ac75_dbg + 7;
     int i;
 
-    StarRec_PAL_sprintf(ac75_dbg, s_06X, d);
+    StarRec_PAL_sprintf(ac75_dbg, "%06X ", d);
     *p++ = d->open ? 'I' : '-';
     *p++ = ' ';
     for (i = 0; i < 4; i++)

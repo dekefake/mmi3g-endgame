@@ -15,23 +15,15 @@ struct SMS {
     void *mutex;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int SysCallMgr_AbortAll(void *m) __asm__("FUN_080490d8");
-int SysCallMgr_DeInit(void **m) __asm__("FUN_08047008");
-int EventMgr_DeInit(void **m) __asm__("FUN_080488a4");
-int GCFMsgMgr_DeInit(void **m) __asm__("FUN_08046d68");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int SysCallMgr_AbortAll(void *m) __asm__("SysCallMgr_AbortAll");
+int SysCallMgr_DeInit(void **m) __asm__("SysCallMgr_DeInit");
+int EventMgr_DeInit(void **m) __asm__("EventMgr_DeInit");
+int GCFMsgMgr_DeInit(void **m) __asm__("GCFMsgMgr_DeInit");
 int SharedMemAccess_Destroy(void **pp) __asm__("FUN_0805c768");
-int StarRec_PAL_MutexDeInit(void **mutex) __asm__("FUN_08046924");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-
-extern const char msg_abortAll[] __asm__("s_082a5e0c");
-extern const char msg_sysCallMgr[] __asm__("s_082a5e48");
-extern const char msg_eventMgr[] __asm__("s_082a5e7c");
-extern const char msg_gcfMsgMgr[] __asm__("s_082a5eb4");
-extern const char msg_shm[] __asm__("s_082a5eec");
-extern const char msg_mutex[] __asm__("s_082a5f2c");
-extern const char msg_strArray[] __asm__("s_082a5f6c");
+int StarRec_PAL_MutexDeInit(void **mutex) __asm__("StarRec_PAL_MutexDeInit");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int SMS_DeInit(struct SMS **pp) __asm__("FUN_080909e4");
 
@@ -48,32 +40,32 @@ int SMS_DeInit(struct SMS **pp)
         if (c->sysCallMgr != 0) {
             if (SysCallMgr_AbortAll(c->sysCallMgr) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_abortAll);
+                CDispatcher_SendError2Router(c->owner, "SMS_DeInit(), function call SysCallMgr_AbortAll() failed.");
             }
             if (SysCallMgr_DeInit(&c->sysCallMgr) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_sysCallMgr);
+                CDispatcher_SendError2Router(c->owner, "SMS_DeInit(), de-init system call manager failed");
             }
         }
         if (c->eventMgr != 0 && EventMgr_DeInit(&c->eventMgr) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_eventMgr);
+            CDispatcher_SendError2Router(c->owner, "SMS_DeInit(), function call EventMgr_DeInit() failed.");
         }
         if (c->gcfMsgMgr != 0 && GCFMsgMgr_DeInit(&c->gcfMsgMgr) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_gcfMsgMgr);
+            CDispatcher_SendError2Router(c->owner, "SMS_DeInit(), function call GCFMsgMgr_DeInit() failed.");
         }
         if (c->shm != 0 && SharedMemAccess_Destroy(&c->shm) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_shm);
+            CDispatcher_SendError2Router(c->owner, "SMS_DeInit(), function call SharedMemAccess_DeInit() failed.");
         }
         if (c->mutex != 0 && StarRec_PAL_MutexDeInit(&c->mutex) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_mutex);
+            CDispatcher_SendError2Router(c->owner, "SMS_DeInit(), function call StarRec_PAL_MutexDeInit() failed.");
         }
         if (c->strArray != 0 && GCFStrArray_DeInit(&c->strArray) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_strArray);
+            CDispatcher_SendError2Router(c->owner, "SMS_DeInit(), function call GCFStrArray_DeInit() failed.");
         }
         if (c->buffer != 0)
             internStarRec_PAL_free(c->buffer);

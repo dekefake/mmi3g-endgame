@@ -15,29 +15,17 @@ struct OA_sqlCall {
     int result;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("FUN_08048268");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("FUN_080472a8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("GCFStruct_GetString");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertSysCall");
 int ObjectAccess_Common_SysCallResp(struct OA *m, void *resp, const char *name, const char *value) __asm__("FUN_0806b18c");
 void sOA_SQLExecute_GcfMsgMgrCB(void) __asm__("FUN_0806cd04");
-
-extern const char msg_noCall[] __asm__("s_082729ec");
-extern const char msg_badType[] __asm__("s_08272a2c");
-extern const char msg_respFailed[] __asm__("s_08272a60");
-extern const char key_sql[] __asm__("s_08272ab0");
-extern const char msg_sqlFailed[] __asm__("s_08272ab4");
-extern const char msg_calloc1Failed[] __asm__("s_08272b00");
-extern const char msg_calloc2Failed[] __asm__("s_08272b48");
-extern const char msg_insertFailed[] __asm__("s_08272b90");
-extern const char str_result[] __asm__("s_082708b4");
-extern const char str_systemError[] __asm__("s_08270730");
-extern const char msg_sendFailed[] __asm__("s_08272bdc");
 
 int sOA_SQLExecute_SysCallCB(struct OA *m, int *call) __asm__("FUN_0806c8b0");
 
@@ -52,22 +40,25 @@ int sOA_SQLExecute_SysCallCB(struct OA *m, int *call)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner, "sOA_SQLExecute_SysCallCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (call[0] != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sOA_SQLExecute_SysCallCB(), invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sOA_SQLExecute_SysCallCB(), function call GCFStruct_CreateRespHeader() failed.");
     } else {
-        if (GCFStruct_GetString(call, key_sql, &sql) != 0) {
+        if (GCFStruct_GetString(call, "sql", &sql) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_sqlFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sOA_SQLExecute_SysCallCB(), function call GCFStruct_GetString(sql) failed.");
         }
         sc = internStarRec_PAL_calloc(1, sizeof(*sc));
         if (sc == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_calloc1Failed);
+            CDispatcher_SendError2Router(m->owner,
+                "sOA_SQLExecute_SysCallCB(), function call StarRec_PAL_calloc(1) failed.");
         } else {
             sc->pOA = m;
             sc->pRespGCFStruct = resp;
@@ -76,7 +67,8 @@ int sOA_SQLExecute_SysCallCB(struct OA *m, int *call)
                 if (sc->sql == 0) {
                     StarRec_PAL_MemFree(sc);
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_calloc2Failed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sOA_SQLExecute_SysCallCB(), function call StarRec_PAL_calloc(2) failed.");
                 } else
                     StarRec_PAL_strcpy(sc->sql, sql);
             }
@@ -84,13 +76,15 @@ int sOA_SQLExecute_SysCallCB(struct OA *m, int *call)
                 StarRec_PAL_MemFree(sc->sql);
                 StarRec_PAL_MemFree(sc);
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_insertFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sOA_SQLExecute_SysCallCB(), function call GCFMsgMgr_InsertSysCall() failed.");
             }
         }
         if (ret == 1) {
-            if (ObjectAccess_Common_SysCallResp(m, resp, str_result, str_systemError) != 0) {
+            if (ObjectAccess_Common_SysCallResp(m, resp, "result", "OA_RESULT_SYSTEM_ERROR") != 0) {
                 GCFStruct_FreeGCFStruct(resp);
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sOA_SQLExecute_SysCallCB(), function call ObjectAccess_Common_SysCallResp() failed.");
             } else
                 ret = 0;
         }

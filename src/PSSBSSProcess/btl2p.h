@@ -59,9 +59,9 @@ struct btl2p_uev {
 extern struct btl2p_slot btl2p_slots[2] __asm__("d_083c176c");
 extern void *btl2p_ctx __asm__("d_083c178c");
 
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 void btl2p_event(struct btl2p_ev *ev) __asm__("FUN_0820cf0c");
 void btl2p_reset(void) __asm__("FUN_0820ceac");
 int btl2p_lnkRelease(struct btl2p *p, int link, int reason, int b) __asm__("FUN_081f0674");

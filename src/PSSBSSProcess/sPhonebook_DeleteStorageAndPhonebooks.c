@@ -16,28 +16,14 @@ struct Phonebook {
     struct PbPhonebookData phonebooks[13];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_RemoveAll(void *a) __asm__("FUN_080473dc");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_RemoveAll(void *a) __asm__("GCFStrArray_RemoveAll");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
 int PB_DataBasePluginExec_Call(struct Phonebook *m, int handle, int id, int cmd, void *params, void *results)
     __asm__("FUN_0805b2c4");
 int PbType_toStr(int type, const char **str) __asm__("FUN_0805c570");
-
-extern const char msg_paramInitFailed[] __asm__("s_0824c428");
-extern const char msg_resultInitFailed[] __asm__("s_0824c484");
-extern const char msg_addDevIdFailed[] __asm__("s_0824c4e4");
-extern const char msg_addSimIdFailed[] __asm__("s_0824c53c");
-extern const char msg_mergeRemoveFailed[] __asm__("s_0824c594");
-extern const char msg_paramRemoveAllFailed[] __asm__("s_0824c610");
-extern const char msg_resultRemoveAllFailed[] __asm__("s_0824c674");
-extern const char msg_baseRemoveStorageFailed[] __asm__("s_0824c6d8");
-extern const char msg_mtParamRemoveAllFailed[] __asm__("s_0824c750");
-extern const char msg_mtResultRemoveAllFailed[] __asm__("s_0824c7a0");
-extern const char msg_typeFailed[] __asm__("s_0824c7f0");
-extern const char msg_addTypeFailed[] __asm__("s_0824c848");
-extern const char msg_baseRemovePhonebookFailed[] __asm__("s_0824c8a8");
 
 int sPhonebook_DeleteStorageAndPhonebooks(struct Phonebook *pb, const char *devId, const char *simId)
     __asm__("FUN_0805326c");
@@ -55,19 +41,24 @@ int sPhonebook_DeleteStorageAndPhonebooks(struct Phonebook *pb, const char *devI
         ret = 5;
     else if (GCFStrArray_Init(&params) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(pb->owner, msg_paramInitFailed);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_DeleteStorageAndPhonebooks(), function call GCFStrArray_Init(pParamList) failed.");
     } else if (GCFStrArray_Init(&results) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(pb->owner, msg_resultInitFailed);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_DeleteStorageAndPhonebooks(), function call GCFStrArray_Init(pResultList) failed.");
     } else if (GCFStrArray_Add(params, devId) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(pb->owner, msg_addDevIdFailed);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_DeleteStorageAndPhonebooks(), function call GCFStrArray_Add(pDevId) failed.");
     } else if (GCFStrArray_Add(params, simId) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(pb->owner, msg_addSimIdFailed);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_DeleteStorageAndPhonebooks(), function call GCFStrArray_Add(pSimId) failed.");
     } else if (PB_DataBasePluginExec_Call(pb, pb->mergeHandle, -1, 12, params, results) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(pb->owner, msg_mergeRemoveFailed);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_DeleteStorageAndPhonebooks(), function call PB_DataBasePluginExec_Call(DB_MERGE_PI_REMOVE_PB_BY_DEVICE) failed.");
     } else {
         for (i = 0; (i < 13) & (empty == 1); i++) {
             if (pb->phonebooks[i].state == 0)
@@ -76,19 +67,24 @@ int sPhonebook_DeleteStorageAndPhonebooks(struct Phonebook *pb, const char *devI
         if (empty == 1) {
             if (GCFStrArray_RemoveAll(params) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(pb->owner, msg_paramRemoveAllFailed);
+                CDispatcher_SendError2Router(pb->owner,
+                    "sPhonebook_DeleteStorageAndPhonebooks(), function call GCFStrArray_RemoveAll(pParamList) failed.");
             } else if (GCFStrArray_RemoveAll(results) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(pb->owner, msg_resultRemoveAllFailed);
+                CDispatcher_SendError2Router(pb->owner,
+                    "sPhonebook_DeleteStorageAndPhonebooks(), function call GCFStrArray_RemoveAll(pResultList) failed.");
             } else if (GCFStrArray_Add(params, devId) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(pb->owner, msg_addDevIdFailed);
+                CDispatcher_SendError2Router(pb->owner,
+                    "sPhonebook_DeleteStorageAndPhonebooks(), function call GCFStrArray_Add(pDevId) failed.");
             } else if (GCFStrArray_Add(params, simId) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(pb->owner, msg_addSimIdFailed);
+                CDispatcher_SendError2Router(pb->owner,
+                    "sPhonebook_DeleteStorageAndPhonebooks(), function call GCFStrArray_Add(pSimId) failed.");
             } else if (PB_DataBasePluginExec_Call(pb, pb->dbHandle, -1, 14, params, results) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(pb->owner, msg_baseRemoveStorageFailed);
+                CDispatcher_SendError2Router(pb->owner,
+                    "sPhonebook_DeleteStorageAndPhonebooks(), function call PB_DataBasePluginExec_Call(DB_BASE_PLUGIN_REMOVE_PHONE) failed.");
             }
         }
         if (ret == 1) {
@@ -96,25 +92,32 @@ int sPhonebook_DeleteStorageAndPhonebooks(struct Phonebook *pb, const char *devI
                 if (pb->phonebooks[i].state == 1) {
                     if (GCFStrArray_RemoveAll(params) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(pb->owner, msg_mtParamRemoveAllFailed);
+                        CDispatcher_SendError2Router(pb->owner,
+                            "sPhonebook_CreateMT(), function call GCFStrArray_RemoveAll(pParamList) failed.");
                     } else if (GCFStrArray_RemoveAll(results) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(pb->owner, msg_mtResultRemoveAllFailed);
+                        CDispatcher_SendError2Router(pb->owner,
+                            "sPhonebook_CreateMT(), function call GCFStrArray_RemoveAll(pResultList) failed.");
                     } else if (GCFStrArray_Add(params, devId) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(pb->owner, msg_addDevIdFailed);
+                        CDispatcher_SendError2Router(pb->owner,
+                            "sPhonebook_DeleteStorageAndPhonebooks(), function call GCFStrArray_Add(pDevId) failed.");
                     } else if (GCFStrArray_Add(params, simId) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(pb->owner, msg_addSimIdFailed);
+                        CDispatcher_SendError2Router(pb->owner,
+                            "sPhonebook_DeleteStorageAndPhonebooks(), function call GCFStrArray_Add(pSimId) failed.");
                     } else if (PbType_toStr(i, &type) == 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(pb->owner, msg_typeFailed);
+                        CDispatcher_SendError2Router(pb->owner,
+                            "sPhonebook_DeleteStorageAndPhonebooks(), function call GCFStrArray_Add(simId) failed.");
                     } else if (GCFStrArray_Add(params, type) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(pb->owner, msg_addTypeFailed);
+                        CDispatcher_SendError2Router(pb->owner,
+                            "sPhonebook_DeleteStorageAndPhonebooks(), function call GCFStrArray_Add(pPhoneBookType) failed.");
                     } else if (PB_DataBasePluginExec_Call(pb, pb->dbHandle, -1, 15, params, results) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(pb->owner, msg_baseRemovePhonebookFailed);
+                        CDispatcher_SendError2Router(pb->owner,
+                            "sPhonebook_DeleteStorageAndPhonebooks(), function call PB_DataBasePluginExec_Call(DB_BASE_PLUGIN_REMOVE_PB_BY_DEVICE_PBTYPE) failed.");
                     }
                 }
             }

@@ -20,21 +20,17 @@ struct OA_item {
 int dynstring_init(dynstring_t **pds);
 int dynstring_deInit(dynstring_t **pds);
 int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...);
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
 int Unidb_GetTable(void *db, const char *sql, char ***res, int *rows, int *cols, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeTable(char **res) __asm__("FUN_080b4ef8");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
-
-extern const char oa_sqlCmplxTypes[] __asm__("s_08283b38");
-extern const char oa_sqlCountByObject[] __asm__("s_082835b4");
-extern const char oa_sqlSelectByObject[] __asm__("s_08283b68");
 
 int ObjectAccessCore_OICmplx_GetAll(struct ObjectAccessCore *core, int object, struct OA_item **items, int *count)
     __asm__("FUN_080784e8");
@@ -81,13 +77,15 @@ int ObjectAccessCore_OICmplx_GetAll(struct ObjectAccessCore *const core, int obj
     else if (StarRec_PAL_MutexWait(core->mutex) != 0)
         ret = 7;
     else {
-        if (Unidb_GetTable(core->db, oa_sqlCmplxTypes, &tres, &trows, &tcols, &err) != 0) {
+        if (Unidb_GetTable(core->db, "select CMPLX_TYPE_PID, NAME from CMPLX_TYPE;", &tres, &trows, &tcols,
+            &err) != 0) {
             ret = 8;
             ObjectAccessCore_FreeResult(&err);
         } else {
             if (tcols == 2) {
                 for (i = 0; (i < trows) & (ret == 1); i++) {
-                    if (dynstring_sprintf(sql, oa_sqlCountByObject, tres[tcols * (i + 1) + 1], object) != 0)
+                    if (dynstring_sprintf(sql, "select count(*) from %s where (OBJECT_SID=%d);",
+                        tres[tcols * (i + 1) + 1], object) != 0)
                         ret = 7;
                     else if (Unidb_GetTable(core->db, sql ? sql->buf : 0, &res, &rows, &cols, &err) != 0) {
                         ret = 8;
@@ -109,7 +107,8 @@ int ObjectAccessCore_OICmplx_GetAll(struct ObjectAccessCore *const core, int obj
                         ret = 8;
                 }
                 for (i = 0; (i < trows) & (ret == 1); i++) {
-                    if (dynstring_sprintf(sql, oa_sqlSelectByObject, tres[tcols * (i + 1) + 1], object) != 0)
+                    if (dynstring_sprintf(sql, "select * from %s where (OBJECT_SID=%d);", tres[tcols * (i + 1) + 1],
+                        object) != 0)
                         ret = 7;
                     else if (Unidb_GetTable(core->db, sql ? sql->buf : 0, &res, &rows, &cols, &err) != 0) {
                         ret = 8;

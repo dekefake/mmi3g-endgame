@@ -32,9 +32,6 @@ struct Psc {
     struct PscAtJob job2;
 };
 
-extern const char s_ppblEnd[] __asm__("s_08357c7c");
-extern const char s_cr[] __asm__("d_08357c8b+1");
-
 int GPhoneTask_Remove(void *l, void *job, unsigned int delay) __asm__("FUN_08163518");
 unsigned char *Psc_GetResp(struct Psc *d, void *job) __asm__("FUN_0818368c");
 int Psc_SendMsg(struct Psc *d, unsigned char *f, unsigned short type, unsigned char len, const void *data) __asm__("FUN_08186a24");
@@ -51,7 +48,7 @@ void Psc_AbortReq(struct Psc *d, struct GPhoneReq *r)
     if (r->arg == cur->id) {
         if (d->job.state == 3) {
             f = Psc_GetResp(d, 0);
-            Psc_SendMsg(d, f, 1, 1, s_cr);
+            Psc_SendMsg(d, f, 1, 1, "\r");
         } else {
             if (d->job.state != 0) {
                 GPhoneTask_Remove(d->tasks, &d->job, 0);
@@ -64,19 +61,19 @@ void Psc_AbortReq(struct Psc *d, struct GPhoneReq *r)
         if (d->req2.code == 85) {
             if (d->job2.state == 3) {
                 f = Psc_GetResp(d, 0);
-                Psc_SendMsg(d, f, 1, 1, s_cr);
+                Psc_SendMsg(d, f, 1, 1, "\r");
             } else if (d->job2.state != 0) {
                 GPhoneTask_Remove(d->tasks, &d->job2, 0);
                 d->job2.state = zero;
                 GPhoneSrv_Dispatch(d->srv, &d->req2, 1, 0);
             } else {
                 f = Psc_GetResp(d, 0);
-                Psc_SendMsg(d, f, 1, 14, s_ppblEnd);
+                Psc_SendMsg(d, f, 1, 14, "AT+PPBL=\"END\"\r");
             }
         } else {
             if (d->job2.state == 3) {
                 f = Psc_GetResp(d, 0);
-                Psc_SendMsg(d, f, 1, 1, s_cr);
+                Psc_SendMsg(d, f, 1, 1, "\r");
             } else {
                 if (d->job2.state != 0) {
                     GPhoneTask_Remove(d->tasks, &d->job2, 0);

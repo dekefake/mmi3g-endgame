@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-/* asmtree-syms: memcpy=0x08047040 */
 struct NetAccessSerial {
     int port;
     int baud;
@@ -123,35 +122,35 @@ struct NetAccess {
     struct NetAccessLog log;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("FUN_08047174");
-void *StarRec_PAL_memmove(void *d, const void *s, int n) __asm__("FUN_08049340");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-char *StarRec_PAL_strcat(char *d, const char *s) __asm__("FUN_080468b4");
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-unsigned int StarRec_PAL_GetTickCount(void) __asm__("FUN_080490bc");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-int StarRec_PAL_SemaTryWait(void *sema) __asm__("FUN_08048524");
-int StarRec_PAL_SemaDeInit(void **s) __asm__("FUN_080480a8");
-int StarRec_PAL_ThreadCreate(void *thread, void *func, void *arg) __asm__("FUN_08048984");
-int StarRec_PAL_ThreadWait(void *thread, int *ret) __asm__("FUN_080472fc");
-int StarRec_PAL_NADWakeup(void *nad) __asm__("FUN_08047708");
-int StarRec_PAL_NADGetPowerState(void *nad) __asm__("FUN_08047468");
-int StarRec_PAL_NADEnableOutputs(void *nad, int enable) __asm__("FUN_0804775c");
-int ConfigMgr_StoreFile(void *cfg, const char *file, const char *mode, int flags) __asm__("FUN_08046e10");
-int ConfigMgr_SetValueStringElem(void *cfg, const char *section, const char *key, const char *value) __asm__("FUN_08048ad4");
-int EventMgr_Send(void *mgr, const char *name, const void *data, void *composeFunc) __asm__("FUN_080483b8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *StarRec_PAL_memmove(void *d, const void *s, int n) __asm__("StarRec_PAL_memmove");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+char *StarRec_PAL_strcat(char *d, const char *s) __asm__("StarRec_PAL_strcat");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+unsigned int StarRec_PAL_GetTickCount(void) __asm__("StarRec_PAL_getCurrentTime");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+int StarRec_PAL_SemaTryWait(void *sema) __asm__("StarRec_PAL_SemaTryWait");
+int StarRec_PAL_SemaDeInit(void **s) __asm__("StarRec_PAL_SemaDeInit");
+int StarRec_PAL_ThreadCreate(void *thread, void *func, void *arg) __asm__("StarRec_PAL_ThreadCreate");
+int StarRec_PAL_ThreadWait(void *thread, int *ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_NADWakeup(void *nad) __asm__("StarRec_PAL_NADWakeup");
+int StarRec_PAL_NADGetPowerState(void *nad) __asm__("StarRec_PAL_NADGetStatus");
+int StarRec_PAL_NADEnableOutputs(void *nad, int enable) __asm__("StarRec_PAL_NADEnableOutputs");
+int ConfigMgr_StoreFile(void *cfg, const char *file, const char *mode, int flags) __asm__("ConfigMgr_StoreFile");
+int ConfigMgr_SetValueStringElem(void *cfg, const char *section, const char *key, const char *value) __asm__("ConfigMgr_SetValueString");
+int EventMgr_Send(void *mgr, const char *name, const void *data, void *composeFunc) __asm__("EventMgr_Send");
 int DPool_Init(struct DPool *pool, unsigned int initial, unsigned int max, unsigned int grow, unsigned int size) __asm__("FUN_0815d24c");
 int MuxChan_Create(struct Sermux *mux, unsigned int id, unsigned int txsize, unsigned int rxsize, int arg, struct MuxChan **out) __asm__("FUN_0815d8bc");
 int Sermux_Create(void *owner, struct Sermux **pm) __asm__("FUN_0815e4fc");
@@ -174,92 +173,6 @@ void *sNetAccess_ESCSequenceThread(void *arg) __asm__("FUN_08151090");
 void *sNetAccess_ProcessThread(void *arg) __asm__("FUN_08151344");
 void sNetAccess_WriteFunction(void *n, const void *buf, int len) __asm__("FUN_08151a2c");
 int sNetAccess_PhonePower_eventDataComposeFunc(void *gcf, const void *data) __asm__("FUN_08151b34");
-
-extern const char at_check[] __asm__("s_08346d50");
-extern const char str_undefined[] __asm__("s_083478e0");
-extern const char str_check[] __asm__("s_083478ec");
-extern const char str_off[] __asm__("s_083478f4");
-extern const char str_on[] __asm__("s_08347908");
-extern const char str_result[] __asm__("s_08347acc");
-extern const char str_resultOk[] __asm__("s_08347ad4");
-extern const char str_shutdown[] __asm__("s_08347ba8");
-extern const char str_systemError[] __asm__("s_08347c30");
-extern const char at_sfdl[] __asm__("s_08347c50");
-extern const char at_append[] __asm__("s_08347eb4");
-extern const char str_evPhonePower[] __asm__("s_083482b0");
-extern const char msg_openEventSend[] __asm__("s_083482cc");
-extern const char str_section[] __asm__("s_08348f78");
-extern const char key_swRevision[] __asm__("s_0834a5d8");
-extern const char key_hwRevision[] __asm__("s_0834a5ec");
-extern const char msg_checkStrcpy[] __asm__("s_0834aa1c");
-extern const char msg_processEventSend[] __asm__("s_0834bacc");
-extern const char msg_mutexWait[] __asm__("s_0834be8c");
-extern const char msg_wakeUp[] __asm__("s_0834becc");
-extern const char msg_stillOff[] __asm__("s_0834bf08");
-extern const char msg_enableOutputs[] __asm__("s_0834bf68");
-extern const char msg_startDelay[] __asm__("s_0834bfbc");
-extern const char msg_wakeupFailed[] __asm__("s_0834c004");
-extern const char msg_mutexSignal[] __asm__("s_0834c048");
-extern const char fmt_switch[] __asm__("s_0834c088");
-extern const char msg_cannotSwitch[] __asm__("s_0834c0c4");
-extern const char msg_semaDeInit[] __asm__("s_0834c0fc");
-extern const char msg_idCalloc[] __asm__("s_0834c158");
-extern const char msg_idSprintf[] __asm__("s_0834c194");
-extern const char msg_idWrite[] __asm__("s_0834c1d0");
-extern const char msg_idShort[] __asm__("s_0834c20c");
-extern const char msg_idRead[] __asm__("s_0834c24c");
-extern const char msg_idNoResponse[] __asm__("s_0834c288");
-extern const char msg_writeCustomerId[] __asm__("s_0834c2d8");
-extern const char msg_stillOn[] __asm__("s_0834c31c");
-extern const char msg_offAfterRestore[] __asm__("s_0834c36c");
-extern const char msg_onAgain[] __asm__("s_0834c3bc");
-extern const char msg_notWokenUp[] __asm__("s_0834c3f0");
-extern const char msg_secondDelay[] __asm__("s_0834c424");
-extern const char msg_eventSend[] __asm__("s_0834c468");
-extern const char msg_onAfterReset[] __asm__("s_0834c4a0");
-extern const char msg_notAvailable[] __asm__("s_0834c4f8");
-extern const char msg_openIO[] __asm__("s_0834c538");
-extern const char msg_threadCreate[] __asm__("s_0834c570");
-extern const char msg_gcfResp[] __asm__("s_0834c5b0");
-extern const char msg_invalidNew[] __asm__("s_0834c5ec");
-extern const char fmt_statusOn[] __asm__("s_0834c620");
-extern const char msg_runRead[] __asm__("s_0834c664");
-extern const char str_sysstart[] __asm__("s_0834c698");
-extern const char msg_runMemmove[] __asm__("s_0834c6a4");
-extern const char msg_runMutex[] __asm__("s_0834c6dc");
-extern const char msg_runReadTo[] __asm__("s_0834c714");
-extern const char msg_runCalloc[] __asm__("s_0834c748");
-extern const char msg_runStrcpy[] __asm__("s_0834c780");
-extern const char msg_runSetValue[] __asm__("s_0834c7b0");
-extern const char msg_runMemcpy[] __asm__("s_0834c7f4");
-extern const char msg_getVerSetValue[] __asm__("s_0834c82c");
-extern const char str_lineEnd[] __asm__("s_0834c874");
-extern const char msg_runType[] __asm__("s_0834c878");
-extern const char str_00[] __asm__("s_0834c8a8");
-extern const char msg_runIOPort[] __asm__("s_0834c8ac");
-extern const char msg_recoveryOpen[] __asm__("s_0834c8e8");
-extern const char msg_recoveryRead[] __asm__("s_0834c924");
-extern const char msg_storeFile[] __asm__("s_0834c960");
-extern const char msg_inoperable[] __asm__("s_0834c99c");
-extern const char msg_lastAttempt[] __asm__("s_0834c9e0");
-extern const char msg_versionResponse[] __asm__("s_0834ca2c");
-extern const char msg_initSermux[] __asm__("s_0834ca74");
-extern const char at_cmux[] __asm__("s_0834cab4");
-extern const char msg_sermuxRead[] __asm__("s_0834cac0");
-extern const char fmt_attempt[] __asm__("s_0834caf8");
-extern const char msg_offAfterWakeup[] __asm__("s_0834cb3c");
-extern const char msg_switchingOn[] __asm__("s_0834cb7c");
-extern const char msg_offWhileOn[] __asm__("s_0834cbb0");
-extern const char fmt_statusOff[] __asm__("s_0834cbf8");
-extern const char msg_illegal[] __asm__("s_0834cc3c");
-extern const char msg_invalidActive[] __asm__("s_0834cc6c");
-extern const char msg_inoperableRestore[] __asm__("s_0834cca4");
-extern const char msg_mutexSignal2[] __asm__("s_0834ccec");
-extern const char msg_inoperableNotAvail[] __asm__("s_0834cd2c");
-extern const char msg_onByItself[] __asm__("s_0834cd7c");
-extern const char msg_invalidPower[] __asm__("s_0834cdcc");
-extern const char msg_semaTryWait[] __asm__("s_0834ce04");
-extern const char str_ok[] __asm__("d_08346d49+11");
 
 void *sNetAccess_NADPowerThread(void *arg) __asm__("FUN_08151cb4");
 
@@ -287,25 +200,25 @@ static __inline__ int sNetAccess_writeCustomerID(struct NetAccess *const n)
     char cmd[] = "AT^SCFG=\"Misc/CId\",\"%s\"\r";
     char buf[116];
 
-    StarRec_PAL_strcat(n->customerId, at_append);
+    StarRec_PAL_strcat(n->customerId, ";x");
     size = StarRec_PAL_strlen(cmd) + StarRec_PAL_strlen(n->customerId) - 2;
     str = internStarRec_PAL_calloc(size + 1, 1);
     if (str == 0) {
-        CDispatcher_SendError2Router(n->owner, msg_idCalloc);
+        CDispatcher_SendError2Router(n->owner, "sNetAccess_writeCustomerID(): StarRec_PAL_calloc() failed.");
         err = 1;
     } else {
         if (StarRec_PAL_sprintf(str, cmd, n->customerId) == 0) {
-            CDispatcher_SendError2Router(n->owner, msg_idSprintf);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_writeCustomerID(): StarRec_PAL_sprintf() failed.");
             err = 1;
         } else if (writeNetAccessIO(n->io, str, size, &written) != 0) {
-            CDispatcher_SendError2Router(n->owner, msg_idWrite);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_writeCustomerID(): writeNetAccessIO() failed.");
         } else if (size != written) {
-            CDispatcher_SendError2Router(n->owner, msg_idShort);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_writeCustomerID(): could not write entire message.");
         } else {
             timeout = 1000;
             do {
                 if (readNetAccessIO(n->io, buf + len, 115 - len, &nread, 10) != 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_idRead);
+                    CDispatcher_SendError2Router(n->owner, "sNetAccess_writeCustomerID(): readTONetAccessIO() failed.");
                     err = 1;
                 } else {
                     if (nread < 0)
@@ -316,7 +229,7 @@ static __inline__ int sNetAccess_writeCustomerID(struct NetAccess *const n)
                         p = buf;
                         buf[end] = 0;
                         while (p != 0 && waiting == 1) {
-                            q = StarRec_PAL_strstr(p, str_ok);
+                            q = StarRec_PAL_strstr(p, "OK");
                             if (q != 0) {
                                 waiting = 0;
                                 p = q + 2;
@@ -336,7 +249,8 @@ static __inline__ int sNetAccess_writeCustomerID(struct NetAccess *const n)
                 timeout -= 10;
             } while (waiting && timeout > 0);
             if (timeout <= 0) {
-                CDispatcher_SendError2Router(n->owner, msg_idNoResponse);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_writeCustomerID(): did not receive response on writing Customer ID.");
                 err = 1;
             }
         }
@@ -366,7 +280,7 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
         timeout = 5000;
         while (*recover == 0 && timeout > 0) {
             if (readNetAccessIO(n->io, buf + len, 115 - len, &nread, 10) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_runRead);
+                CDispatcher_SendError2Router(n->owner, "sNetAccess_RunIOPort(): readNetAccessIO() failed.");
                 err = 1;
             } else {
                 if (nread < 0)
@@ -382,8 +296,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                     pos = 0;
                     p = buf;
                     while (end > 6 && *recover == 0) {
-                        q = StarRec_PAL_strstr(p, str_sysstart);
-                        ok = StarRec_PAL_strstr(p, str_ok);
+                        q = StarRec_PAL_strstr(p, "SYSSTART");
+                        ok = StarRec_PAL_strstr(p, "OK");
                         if (q != 0 || ok != 0) {
                             if (q != 0) {
                                 pos = q - p;
@@ -408,7 +322,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                         int rest = end - pos;
 
                         if (StarRec_PAL_memmove(buf, p + pos, rest) == 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_runMemmove);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_RunIOPort(): StarRec_PAL_memmove() failed.");
                             err = 1;
                         } else
                             end = rest;
@@ -421,7 +336,7 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
             timeout -= 10;
             if (timeout <= 0 && !probed) {
                 probed = 1;
-                StarRec_PAL_strcpy(at, at_check);
+                StarRec_PAL_strcpy(at, "AT\r");
                 size = StarRec_PAL_strlen(at);
                 if (writeNetAccessIO(n->io, at, size, &written) != 0)
                     err = 1;
@@ -431,7 +346,7 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                     timeout = 1000;
             }
             if (sNetAccess_checkEvent(n) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_runMutex);
+                CDispatcher_SendError2Router(n->owner, "sNetAccess_RunIOPort(): StarRec_PAL_MutexWait() failed.");
                 err = 1;
             }
         }
@@ -449,7 +364,7 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                 timeout = 1000;
                 while (cmd == resp && timeout > 0) {
                     if (readNetAccessIO(n->io, buf + len, 115 - len, &nread, 10) != 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_runReadTo);
+                        CDispatcher_SendError2Router(n->owner, "sNetAccess_RunIOPort(): readTONetAccessIO() failed.");
                         err = 1;
                     } else {
                         if (nread < 0)
@@ -470,14 +385,18 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                             if (end >= pos + 15) {
                                                 n->swRevision = internStarRec_PAL_calloc(9, 1);
                                                 if (n->swRevision == 0) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_runCalloc);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_RunIOPort(): StarRec_PAL_calloc() failed.");
                                                     err = 1;
                                                 } else if (StarRec_PAL_strncpy(n->swRevision, buf + pos + 9, 6) == 0) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_runStrcpy);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_RunIOPort(): gcf_strcpy() failed.");
                                                     err = 1;
                                                 } else if (n->config != 0) {
-                                                    if (ConfigMgr_SetValueStringElem(n->config, 0, key_swRevision, n->swRevision) != 0) {
-                                                        CDispatcher_SendError2Router(n->owner, msg_runSetValue);
+                                                    if (ConfigMgr_SetValueStringElem(n->config, 0, "SWRevision",
+                                                        n->swRevision) != 0) {
+                                                        CDispatcher_SendError2Router(n->owner,
+                                                            "sNetAccess_RunIOPort(): ConfigMgr_GetValueIntegerElemDef() failed.");
                                                         err = 1;
                                                     }
                                                 }
@@ -486,7 +405,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                                     int rest = end - pos;
 
                                                     if (StarRec_PAL_memmove(buf, buf + pos, rest) == 0) {
-                                                        CDispatcher_SendError2Router(n->owner, msg_runMemmove);
+                                                        CDispatcher_SendError2Router(n->owner,
+                                                            "sNetAccess_RunIOPort(): StarRec_PAL_memmove() failed.");
                                                         err = 1;
                                                     } else
                                                         end = rest;
@@ -497,7 +417,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                                 int rest = end - pos;
 
                                                 if (StarRec_PAL_memmove(buf, buf + pos, rest) == 0) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_runMemmove);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_RunIOPort(): StarRec_PAL_memmove() failed.");
                                                     err = 1;
                                                 } else
                                                     end = rest;
@@ -523,11 +444,14 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
 
                                                 StarRec_PAL_memcpy(tail, buf + off, 2);
                                                 if (StarRec_PAL_strcat(n->swRevision, tail) == 0) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_runMemcpy);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_RunIOPort(): StarRec_PAL_memcpy() failed.");
                                                     err = 1;
                                                 } else if (n->config != 0) {
-                                                    if (ConfigMgr_SetValueStringElem(n->config, 0, key_swRevision, n->swRevision) != 0) {
-                                                        CDispatcher_SendError2Router(n->owner, msg_runSetValue);
+                                                    if (ConfigMgr_SetValueStringElem(n->config, 0, "SWRevision",
+                                                        n->swRevision) != 0) {
+                                                        CDispatcher_SendError2Router(n->owner,
+                                                            "sNetAccess_RunIOPort(): ConfigMgr_GetValueIntegerElemDef() failed.");
                                                         err = 1;
                                                     }
                                                 }
@@ -536,7 +460,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                                     int rest = end - pos;
 
                                                     if (StarRec_PAL_memmove(buf, buf + pos, rest) == 0) {
-                                                        CDispatcher_SendError2Router(n->owner, msg_runMemmove);
+                                                        CDispatcher_SendError2Router(n->owner,
+                                                            "sNetAccess_RunIOPort(): StarRec_PAL_memmove() failed.");
                                                         err = 1;
                                                     } else
                                                         end = rest;
@@ -547,7 +472,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                                 int rest = end - pos;
 
                                                 if (StarRec_PAL_memmove(buf, buf + pos, rest) == 0) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_runMemmove);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_RunIOPort(): StarRec_PAL_memmove() failed.");
                                                     err = 1;
                                                 } else
                                                     end = rest;
@@ -571,10 +497,12 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                             if (end >= pos + 6) {
                                                 n->hwRevision = internStarRec_PAL_calloc(4, 1);
                                                 if (n->hwRevision == 0) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_runCalloc);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_RunIOPort(): StarRec_PAL_calloc() failed.");
                                                     err = 1;
                                                 } else if (StarRec_PAL_strncpy(n->hwRevision, buf + pos + 3, 3) == 0) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_checkStrcpy);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_CheckDefValues(): gcf_strcpy() failed.");
                                                     err = 1;
                                                 } else {
                                                     for (; i < 2; i++) {
@@ -585,8 +513,10 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                                             pos++;
                                                     }
                                                     if (n->config != 0) {
-                                                        if (ConfigMgr_SetValueStringElem(n->config, 0, key_hwRevision, n->hwRevision) != 0) {
-                                                            CDispatcher_SendError2Router(n->owner, msg_getVerSetValue);
+                                                        if (ConfigMgr_SetValueStringElem(n->config, 0, "HWRevision",
+                                                            n->hwRevision) != 0) {
+                                                            CDispatcher_SendError2Router(n->owner,
+                                                                "sNetAccess_GetVerCallback(): ConfigMgr_GetValueIntegerElemDef() failed.");
                                                             err = 1;
                                                         }
                                                     }
@@ -596,7 +526,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                                     int rest = end - pos;
 
                                                     if (StarRec_PAL_memmove(buf, buf + pos, rest) == 0) {
-                                                        CDispatcher_SendError2Router(n->owner, msg_runMemmove);
+                                                        CDispatcher_SendError2Router(n->owner,
+                                                            "sNetAccess_RunIOPort(): StarRec_PAL_memmove() failed.");
                                                         err = 1;
                                                     } else
                                                         end = rest;
@@ -607,7 +538,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                                 int rest = end - pos;
 
                                                 if (StarRec_PAL_memmove(buf, buf + pos, rest) == 0) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_runMemmove);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_RunIOPort(): StarRec_PAL_memmove() failed.");
                                                     err = 1;
                                                 } else
                                                     end = rest;
@@ -629,15 +561,17 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                         p = StarRec_PAL_strstr(buf, resp->response);
                                         if (p != 0) {
                                             pos = p - buf;
-                                            q = StarRec_PAL_strstr(p + 19, str_lineEnd);
+                                            q = StarRec_PAL_strstr(p + 19, "\"");
                                             if (q != 0) {
                                                 size = q - p - 19;
                                                 n->customerId = internStarRec_PAL_calloc(size + 3, 1);
                                                 if (n->customerId == 0) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_runCalloc);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_RunIOPort(): StarRec_PAL_calloc() failed.");
                                                     err = 1;
                                                 } else if (StarRec_PAL_strncpy(n->customerId, buf + pos + 19, size) == 0) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_runStrcpy);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_RunIOPort(): gcf_strcpy() failed.");
                                                     err = 1;
                                                 }
                                                 pos += size;
@@ -646,7 +580,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                                     int rest = end - pos;
 
                                                     if (StarRec_PAL_memmove(buf, buf + pos, rest) == 0) {
-                                                        CDispatcher_SendError2Router(n->owner, msg_runMemmove);
+                                                        CDispatcher_SendError2Router(n->owner,
+                                                            "sNetAccess_RunIOPort(): StarRec_PAL_memmove() failed.");
                                                         err = 1;
                                                     } else
                                                         end = rest;
@@ -657,7 +592,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                                 int rest = end - pos;
 
                                                 if (StarRec_PAL_memmove(buf, buf + pos, rest) == 0) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_runMemmove);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_RunIOPort(): StarRec_PAL_memmove() failed.");
                                                     err = 1;
                                                 } else
                                                     end = rest;
@@ -671,7 +607,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                 done = 1;
                                 break;
                             default:
-                                CDispatcher_SendError2Router(n->owner, msg_runType);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_RunIOPort(): invalid response type.");
                                 break;
                             }
                             if (end > 1 && done == 1) {
@@ -684,7 +621,7 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                 p[end] = 0;
                                 response = resp->response;
                                 while (response != 0 && p != 0) {
-                                    q = StarRec_PAL_strstr(p, str_ok);
+                                    q = StarRec_PAL_strstr(p, "OK");
                                     if (q != 0) {
                                         resp++;
                                         done = 0;
@@ -706,7 +643,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                     }
                     timeout -= 10;
                     if (sNetAccess_checkEvent(n) != 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                         err = 1;
                     }
                 }
@@ -719,10 +657,11 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                         len = 0;
                         buf[len] = 0;
                         if (n->swRevision != 0)
-                            StarRec_PAL_strcat(n->swRevision, str_00);
+                            StarRec_PAL_strcat(n->swRevision, "00");
                         if (n->config != 0) {
-                            if (ConfigMgr_SetValueStringElem(n->config, 0, key_swRevision, n->swRevision) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_runSetValue);
+                            if (ConfigMgr_SetValueStringElem(n->config, 0, "SWRevision", n->swRevision) != 0) {
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_RunIOPort(): ConfigMgr_GetValueIntegerElemDef() failed.");
                                 err = 1;
                             }
                         }
@@ -765,24 +704,25 @@ static __inline__ int sNetAccess_CheckNADRecovery(struct NetAccess *const n)
         cfg = n->serialCur;
         cfg.baud = 11;
         if (openNetAccessIO(&n->io, n->portType, &cfg) != 0) {
-            CDispatcher_SendError2Router(n->owner, msg_recoveryOpen);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_CheckNADRecovery(): openNetAccessIO() failed.");
         } else {
-            StarRec_PAL_strcpy(cmd, at_sfdl);
+            StarRec_PAL_strcpy(cmd, "AT^SFDL\r");
             size = StarRec_PAL_strlen(cmd);
             if (writeNetAccessIO(n->io, cmd, size, &written) == 0 && size == written) {
                 timeout = 2000;
                 remain = 32;
                 do {
                     if (readNetAccessIO(n->io, buf + len, remain, &nread, 10) != 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_recoveryRead);
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_CheckNADRecovery(): readTONetAccessIO() failed.");
                         err = 1;
                     } else {
                         end = len + nread;
                         if (nread > 0) {
                             buf[end] = 0;
-                            if (StarRec_PAL_strstr(buf, str_ok) != 0)
+                            if (StarRec_PAL_strstr(buf, "OK") != 0)
                                 found = 1;
-                            else if (StarRec_PAL_strstr(buf, str_shutdown) != 0)
+                            else if (StarRec_PAL_strstr(buf, "SHUTDOWN") != 0)
                                 err = 1;
                             else {
                                 if (end > 7) {
@@ -865,10 +805,10 @@ static __inline__ int sNetAccess_StartSermux(struct NetAccess *const n)
     int end;
 
     if (sNetAccess_InitSermux(n) != 0) {
-        CDispatcher_SendError2Router(n->owner, msg_initSermux);
+        CDispatcher_SendError2Router(n->owner, "sNetAccess_NADPowerThread(): sNetAccess_InitSermux() failed.");
         err = 1;
     } else {
-        StarRec_PAL_strcpy(cmd, at_cmux);
+        StarRec_PAL_strcpy(cmd, "AT+CMUX=0\r");
         size = StarRec_PAL_strlen(cmd);
         if (writeNetAccessIO(n->io, cmd, size, &written) != 0)
             err = 1;
@@ -879,14 +819,14 @@ static __inline__ int sNetAccess_StartSermux(struct NetAccess *const n)
             remain = 115;
             while (!found && timeout > 0 && err == 0) {
                 if (readNetAccessIO(n->io, buf + len, remain, &nread, 10) != 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_sermuxRead);
+                    CDispatcher_SendError2Router(n->owner, "sNetAccess_StartSermux(): readTONetAccessIO() failed.");
                     err = 1;
                 } else {
                     end = len + nread;
                     if (nread > 0) {
                         __asm__ ("" : : : "r0");
                         buf[end] = 0;
-                        if (StarRec_PAL_strstr(buf, str_ok) != 0)
+                        if (StarRec_PAL_strstr(buf, "OK") != 0)
                             found = 1;
                     }
                 }
@@ -918,30 +858,35 @@ void *sNetAccess_NADPowerThread(void *arg)
     if (arg != 0) {
         n = arg;
         if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-            CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
             err = 1;
         } else {
             if (n->powerStatus == 2) {
-                CDispatcher_SendInfo2Router(n->owner, msg_wakeUp);
+                CDispatcher_SendInfo2Router(n->owner, "sNetAccess_NADPowerThread(): wake up NAD for initial check.");
                 n->powerStatus = 1;
                 if (StarRec_PAL_NADWakeup(n->nad) == 0) {
                     state = StarRec_PAL_NADGetPowerState(n->nad);
                     if (state == 1) {
-                        CDispatcher_SendInfo2Router(n->owner, msg_stillOff);
+                        CDispatcher_SendInfo2Router(n->owner,
+                            "sNetAccess_NADPowerThread(): NAD status still OFF after wakeup -> activeNADStatus = INOPERABLE.");
                         if (StarRec_PAL_NADEnableOutputs(n->nad, 0) != 0)
-                            CDispatcher_SendInfo2Router(n->owner, msg_enableOutputs);
+                            CDispatcher_SendInfo2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): StarRec_PAL_NADEnableOutputs(FALSE) returned ERROR.");
                         n->nadStatus = 7;
                         n->retries = n->wakeUpRetries;
-                        CDispatcher_SendInfo2Router(n->owner, msg_startDelay);
+                        CDispatcher_SendInfo2Router(n->owner,
+                            "sNetAccess_NADPowerThread(): start delay for another wakeup attempt.");
                         n->delay = n->wakeUpDelay;
                     } else
                         n->newStatus = 2;
                 } else
-                    CDispatcher_SendInfo2Router(n->owner, msg_wakeupFailed);
+                    CDispatcher_SendInfo2Router(n->owner,
+                        "sNetAccess_NADPowerThread(): StarRec_PAL_NADWakeup returned ERROR.");
             } else
                 state = StarRec_PAL_NADGetPowerState(n->nad);
             if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                 err = 1;
             }
         }
@@ -952,7 +897,8 @@ void *sNetAccess_NADPowerThread(void *arg)
                 break;
             case 1:
                 if (n->newStatus != 0 && n->nadStatus != n->newStatus) {
-                    StarRec_PAL_sprintf(msg, fmt_switch, sNetAccess_NADStatusToString(&n->newStatus),
+                    StarRec_PAL_sprintf(msg, "sNetAccess_NADPowerThread(): switch to status %s from %s",
+                        sNetAccess_NADStatusToString(&n->newStatus),
                                         sNetAccess_NADStatusToString(&n->nadStatus));
                     CDispatcher_SendInfo2Router(n->owner, msg);
                     switch (n->newStatus) {
@@ -964,7 +910,7 @@ void *sNetAccess_NADPowerThread(void *arg)
                     case 0:
                     case 1:
                     case 7:
-                        CDispatcher_SendError2Router(n->owner, msg_cannotSwitch);
+                        CDispatcher_SendError2Router(n->owner, "sNetAccess_NADPowerThread(): cannot switch to status.");
                         break;
                     case 3:
                         if (n->nadStatus == 5) {
@@ -976,7 +922,8 @@ void *sNetAccess_NADPowerThread(void *arg)
                             }
                             if (n->updSema != 0) {
                                 if (StarRec_PAL_SemaDeInit(&n->updSema) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_semaDeInit);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_SemaDeInit() failed.");
                                     err = 1;
                                 } else
                                     n->updSema = 0;
@@ -993,31 +940,37 @@ void *sNetAccess_NADPowerThread(void *arg)
                                         state = r = StarRec_PAL_NADGetPowerState(n->nad);
                                         if (state == 1) {
                                             if (StarRec_PAL_NADEnableOutputs(n->nad, 0) != 0)
-                                                CDispatcher_SendInfo2Router(n->owner, msg_enableOutputs);
+                                                CDispatcher_SendInfo2Router(n->owner,
+                                                    "sNetAccess_NADPowerThread(): StarRec_PAL_NADEnableOutputs(FALSE) returned ERROR.");
                                         } else {
                                             StarRec_PAL_msleep(3000);
                                             r = 0;
                                             if (sNetAccess_writeCustomerID(n) != 0)
-                                                CDispatcher_SendError2Router(n->owner, msg_writeCustomerId);
+                                                CDispatcher_SendError2Router(n->owner,
+                                                    "sNetAccess_NADPowerThread(): sNetAccess_writeCustomerID() failed.");
                                             sNetAccess_resetNAD(n, 10);
                                         }
                                     } else
-                                        CDispatcher_SendInfo2Router(n->owner, msg_wakeupFailed);
+                                        CDispatcher_SendInfo2Router(n->owner,
+                                            "sNetAccess_NADPowerThread(): StarRec_PAL_NADWakeup returned ERROR.");
                                 }
                                 n->nadStatus = 3;
                                 closeNetAccessIO(&n->io);
                             } else {
                                 if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                                     err = 1;
                                 } else {
                                     state = StarRec_PAL_NADGetPowerState(n->nad);
                                     if (state == 0) {
-                                        CDispatcher_SendInfo2Router(n->owner, msg_stillOn);
+                                        CDispatcher_SendInfo2Router(n->owner,
+                                            "sNetAccess_NADPowerThread(): NAD still ON after failed UPDATE switch it OFF.");
                                         sNetAccess_resetNAD(n, 10);
                                     }
                                     if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                        CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                        CDispatcher_SendError2Router(n->owner,
+                                            "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                         err = 1;
                                     }
                                 }
@@ -1031,44 +984,58 @@ void *sNetAccess_NADPowerThread(void *arg)
                             }
                             closeNetAccessIO(&n->io);
                             if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                                 err = 1;
                             } else {
-                                CDispatcher_SendInfo2Router(n->owner, msg_offAfterRestore);
+                                CDispatcher_SendInfo2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): Switch NAD OFF after factory settings restored.");
                                 if (sNetAccess_resetNAD(n, 10) == 0) {
-                                    CDispatcher_SendInfo2Router(n->owner, msg_onAgain);
+                                    CDispatcher_SendInfo2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): Switch NAD ON again.");
                                     if (StarRec_PAL_NADWakeup(n->nad) == 0) {
                                         state = StarRec_PAL_NADGetPowerState(n->nad);
                                         if (state == 1) {
-                                            CDispatcher_SendInfo2Router(n->owner, msg_notWokenUp);
+                                            CDispatcher_SendInfo2Router(n->owner,
+                                                "sNetAccess_NADPowerThread(): NAD did not wake up.");
                                             if (StarRec_PAL_NADEnableOutputs(n->nad, 0) != 0)
-                                                CDispatcher_SendInfo2Router(n->owner, msg_enableOutputs);
-                                            CDispatcher_SendInfo2Router(n->owner, msg_secondDelay);
+                                                CDispatcher_SendInfo2Router(n->owner,
+                                                    "sNetAccess_NADPowerThread(): StarRec_PAL_NADEnableOutputs(FALSE) returned ERROR.");
+                                            CDispatcher_SendInfo2Router(n->owner,
+                                                "sNetAccess_NADPowerThread(): start delay for second wakeup attempt.");
                                             n->retries = n->wakeUpRetries;
                                             n->delay = n->wakeUpDelay;
                                             n->powerStatus = 1;
                                             n->nadStatus = 7;
-                                            r = EventMgr_Send(n->eventMgr, str_evPhonePower, str_check, sNetAccess_PhonePower_eventDataComposeFunc);
+                                            r = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "CHECK",
+                                                sNetAccess_PhonePower_eventDataComposeFunc);
                                             if (r != 0 && r != 3)
-                                                CDispatcher_SendError2Router(n->owner, msg_eventSend);
+                                                CDispatcher_SendError2Router(n->owner,
+                                                    "sNetAccess_NADPowerThread(): EventMgr_Send() failed.");
                                         } else {
                                             n->powerStatus = 3;
                                             n->nadStatus = 3;
                                             n->nadStatusSent = 3;
                                         }
                                     } else
-                                        CDispatcher_SendInfo2Router(n->owner, msg_wakeupFailed);
+                                        CDispatcher_SendInfo2Router(n->owner,
+                                            "sNetAccess_NADPowerThread(): StarRec_PAL_NADWakeup returned ERROR.");
                                 } else {
-                                    CDispatcher_SendInfo2Router(n->owner, msg_onAfterReset);
+                                    CDispatcher_SendInfo2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): NAD status ON after reset -> nadPowerStatus = UNDEFINED.");
                                     n->powerStatus = 0;
-                                    r = EventMgr_Send(n->eventMgr, str_evPhonePower, str_undefined, sNetAccess_PhonePower_eventDataComposeFunc);
+                                    r = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "UNDEFINED",
+                                        sNetAccess_PhonePower_eventDataComposeFunc);
                                     if (r != 0 && r != 3)
-                                        CDispatcher_SendError2Router(n->owner, msg_eventSend);
-                                    CDispatcher_SendInfo2Router(n->owner, msg_notAvailable);
+                                        CDispatcher_SendError2Router(n->owner,
+                                            "sNetAccess_NADPowerThread(): EventMgr_Send() failed.");
+                                    CDispatcher_SendInfo2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): activeNADStatus = NOT AVAILABLE.");
                                     n->nadStatus = 1;
                                 }
                                 if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                     err = 1;
                                 }
                             }
@@ -1077,9 +1044,11 @@ void *sNetAccess_NADPowerThread(void *arg)
                         break;
                     case 5:
                         if (n->powerStatus == 4 && n->readRunning != 0) {
-                            r = EventMgr_Send(n->eventMgr, str_evPhonePower, str_off, sNetAccess_PhonePower_eventDataComposeFunc);
+                            r = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "OFF",
+                                sNetAccess_PhonePower_eventDataComposeFunc);
                             if (r != 0 && r != 3) {
-                                CDispatcher_SendError2Router(n->owner, msg_eventSend);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): EventMgr_Send() failed.");
                                 err = 1;
                             }
                             if (n->mux.nmux != 0)
@@ -1095,10 +1064,12 @@ void *sNetAccess_NADPowerThread(void *arg)
                             closeNetAccessIO(&n->io);
                         }
                         if (openNetAccessIO(&n->io, n->portType, &n->serialCur) != 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_openIO);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): openNetAccessIO() failed.");
                             err = 1;
                         } else if (StarRec_PAL_ThreadCreate(n->updateThread, sNetAccess_UpdateThread, n) != 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_threadCreate);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): StarRec_PAL_ThreadCreate() failed.");
                             err = 1;
                             closeNetAccessIO(&n->io);
                         } else {
@@ -1108,12 +1079,14 @@ void *sNetAccess_NADPowerThread(void *arg)
                                 n->swRevision = 0;
                             }
                             if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                                 err = 1;
                             } else {
                                 n->powerStatus = 5;
                                 if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                     err = 1;
                                 }
                             }
@@ -1123,9 +1096,11 @@ void *sNetAccess_NADPowerThread(void *arg)
                     case 4:
                         if (n->powerStatus == 4) {
                             if (n->readRunning != 0) {
-                                r = EventMgr_Send(n->eventMgr, str_evPhonePower, str_off, sNetAccess_PhonePower_eventDataComposeFunc);
+                                r = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "OFF",
+                                    sNetAccess_PhonePower_eventDataComposeFunc);
                                 if (r != 0 && r != 3) {
-                                    CDispatcher_SendError2Router(n->owner, msg_eventSend);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): EventMgr_Send() failed.");
                                     err = 1;
                                 }
                                 if (n->mux.nmux != 0)
@@ -1141,21 +1116,25 @@ void *sNetAccess_NADPowerThread(void *arg)
                                 closeNetAccessIO(&n->io);
                             }
                             if (openNetAccessIO(&n->io, n->portType, &n->serial) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_openIO);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): openNetAccessIO() failed.");
                                 err = 1;
                             } else if (StarRec_PAL_ThreadCreate(n->restoreThread, sNetAccess_RestoreThread, n) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_threadCreate);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_ThreadCreate() failed.");
                                 err = 1;
                                 closeNetAccessIO(&n->io);
                             } else {
                                 n->restoreRunning = 1;
                                 if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                                     err = 1;
                                 } else {
                                     n->powerStatus = 6;
                                     if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                        CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                        CDispatcher_SendError2Router(n->owner,
+                                            "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                         err = 1;
                                     }
                                 }
@@ -1163,12 +1142,15 @@ void *sNetAccess_NADPowerThread(void *arg)
                             n->nadStatus = 4;
                             n->nadStatusSent = 4;
                         } else if (StarRec_PAL_MutexWait(n->mutex44) != 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                             err = 1;
                         } else {
                             if (n->restoreGcf != 0) {
-                                if (sNetAccess_SendGCFResp(n, n->restoreGcf, str_result, str_systemError) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_gcfResp);
+                                if (sNetAccess_SendGCFResp(n, n->restoreGcf, "result",
+                                    "NET_ACCESS_RESULT_SYSTEM_ERROR") != 0) {
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): sPhone_SendGCFResp() failed.");
                                     internStarRec_PAL_free(n->restoreGcf);
                                     n->restoreGcf = 0;
                                     err = 1;
@@ -1176,27 +1158,29 @@ void *sNetAccess_NADPowerThread(void *arg)
                                 n->restoreGcf = 0;
                             }
                             if (StarRec_PAL_MutexSignal(n->mutex44) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                 err = 1;
                             }
                         }
                         break;
                     case 6:
                     default:
-                        CDispatcher_SendError2Router(n->owner, msg_invalidNew);
+                        CDispatcher_SendError2Router(n->owner, "sNetAccess_NADPowerThread(): invalid newNADStatus.");
                         break;
                     }
                     n->newStatus = 0;
                 } else if (n->powerStatus == 3 || n->powerStatus == 1) {
                     if (state == 0) {
-                        StarRec_PAL_sprintf(msg, fmt_statusOn, sNetAccess_NADPowerStateToString(&n->powerStatus));
+                        StarRec_PAL_sprintf(msg, "sNetAccess_NADPowerThread(): NAD status ON with nadPowerStatus %s",
+                            sNetAccess_NADPowerStateToString(&n->powerStatus));
                         CDispatcher_SendInfo2Router(n->owner, msg);
                         switch (n->nadStatus) {
                         case 0:
                         case 1:
                         case 4:
                         case 5:
-                            CDispatcher_SendError2Router(n->owner, msg_illegal);
+                            CDispatcher_SendError2Router(n->owner, "sNetAccess_NADPowerThread(): illegal status.");
                             break;
                         case 2:
                         case 3:
@@ -1218,10 +1202,12 @@ void *sNetAccess_NADPowerThread(void *arg)
                                 n->customerId = 0;
                             }
                             if (openNetAccessIO(&n->io, n->portType, &n->serial) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_openIO);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): openNetAccessIO() failed.");
                                 err = 1;
                             } else if (sNetAccess_RunIOPort(n, n->cmds, &recover) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_runIOPort);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): sNetAccess_RunIOPort() failed.");
                                 closeNetAccessIO(&n->io);
                                 if (recover == 0) {
                                     int found = sNetAccess_CheckNADRecovery(n);
@@ -1243,16 +1229,19 @@ void *sNetAccess_NADPowerThread(void *arg)
                                 StarRec_PAL_memset(&n->log, 0, sizeof(n->log));
                             }
                             if (n->config != 0) {
-                                if (ConfigMgr_StoreFile(n->config, n->settingsFile, str_section, 0) != 0)
-                                    CDispatcher_SendError2Router(n->owner, msg_storeFile);
+                                if (ConfigMgr_StoreFile(n->config, n->settingsFile, "*", 0) != 0)
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): ConfigMgr_StoreFile() failed.");
                             }
                             if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                                 err = 1;
                             } else {
                                 if (n->nadStatus == 7) {
                                     last = 0;
-                                    CDispatcher_SendInfo2Router(n->owner, msg_inoperable);
+                                    CDispatcher_SendInfo2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): NAD status INOPERABLE, switch it OFF.");
                                     if (sNetAccess_resetNAD(n, 10) == 0) {
                                         if (n->retries > 0)
                                             n->retries--;
@@ -1261,42 +1250,54 @@ void *sNetAccess_NADPowerThread(void *arg)
                                         if (n->retries <= 0) {
                                             n->retries = -1;
                                             n->delay = -1;
-                                            CDispatcher_SendInfo2Router(n->owner, msg_lastAttempt);
+                                            CDispatcher_SendInfo2Router(n->owner,
+                                                "sNetAccess_NADPowerThread(): last attempt failed, set NAD power UNDEFINED.");
                                             n->powerStatus = 0;
-                                            r = EventMgr_Send(n->eventMgr, str_evPhonePower, str_undefined, sNetAccess_PhonePower_eventDataComposeFunc);
+                                            r = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "UNDEFINED",
+                                                sNetAccess_PhonePower_eventDataComposeFunc);
                                             if (r != 0 && r != 3)
-                                                CDispatcher_SendError2Router(n->owner, msg_eventSend);
+                                                CDispatcher_SendError2Router(n->owner,
+                                                    "sNetAccess_NADPowerThread(): EventMgr_Send() failed.");
                                             last = 1;
                                         } else {
-                                            CDispatcher_SendInfo2Router(n->owner, msg_startDelay);
+                                            CDispatcher_SendInfo2Router(n->owner,
+                                                "sNetAccess_NADPowerThread(): start delay for another wakeup attempt.");
                                             n->delay = n->wakeUpDelay;
                                             if (n->powerStatus != 1) {
                                                 n->powerStatus = 1;
-                                                r = EventMgr_Send(n->eventMgr, str_evPhonePower, str_check, sNetAccess_PhonePower_eventDataComposeFunc);
+                                                r = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "CHECK",
+                                                    sNetAccess_PhonePower_eventDataComposeFunc);
                                                 if (r != 0 && r != 3) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_eventSend);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_NADPowerThread(): EventMgr_Send() failed.");
                                                     err = 1;
                                                 }
                                             }
                                         }
                                     } else {
-                                        CDispatcher_SendInfo2Router(n->owner, msg_onAfterReset);
+                                        CDispatcher_SendInfo2Router(n->owner,
+                                            "sNetAccess_NADPowerThread(): NAD status ON after reset -> nadPowerStatus = UNDEFINED.");
                                         n->powerStatus = 0;
-                                        CDispatcher_SendInfo2Router(n->owner, msg_notAvailable);
+                                        CDispatcher_SendInfo2Router(n->owner,
+                                            "sNetAccess_NADPowerThread(): activeNADStatus = NOT AVAILABLE.");
                                         n->nadStatus = 1;
                                         last = 1;
                                     }
                                     if (last == 1 && n->versionGcf != 0) {
-                                        if (sNetAccess_SendVersionResponse(n, n->versionGcf, str_systemError) != 0) {
-                                            CDispatcher_SendError2Router(n->owner, msg_versionResponse);
+                                        if (sNetAccess_SendVersionResponse(n, n->versionGcf,
+                                            "NET_ACCESS_RESULT_SYSTEM_ERROR") != 0) {
+                                            CDispatcher_SendError2Router(n->owner,
+                                                "sNetAccess_NADPowerThread(): sNetAccess_SendVersionResponse() failed.");
                                             err = 1;
                                         }
                                         n->versionGcf = 0;
                                     }
                                 } else {
                                     if (n->versionGcf != 0) {
-                                        if (sNetAccess_SendVersionResponse(n, n->versionGcf, str_resultOk) != 0) {
-                                            CDispatcher_SendError2Router(n->owner, msg_versionResponse);
+                                        if (sNetAccess_SendVersionResponse(n, n->versionGcf,
+                                            "NET_ACCESS_RESULT_OK") != 0) {
+                                            CDispatcher_SendError2Router(n->owner,
+                                                "sNetAccess_NADPowerThread(): sNetAccess_SendVersionResponse() failed.");
                                             err = 1;
                                         }
                                         n->versionGcf = 0;
@@ -1310,9 +1311,11 @@ void *sNetAccess_NADPowerThread(void *arg)
                                             closeNetAccessIO(&n->io);
                                             if (sNetAccess_resetNAD(n, 10) == 0) {
                                                 n->powerStatus = 2;
-                                                r = EventMgr_Send(n->eventMgr, str_evPhonePower, str_off, sNetAccess_PhonePower_eventDataComposeFunc);
+                                                r = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "OFF",
+                                                    sNetAccess_PhonePower_eventDataComposeFunc);
                                                 if (r != 0 && r != 3)
-                                                    CDispatcher_SendError2Router(n->owner, msg_openEventSend);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_OpenCallback(): EventMgr_Send() failed.");
                                             } else
                                                 n->powerStatus = 0;
                                         }
@@ -1320,7 +1323,8 @@ void *sNetAccess_NADPowerThread(void *arg)
                                         n->powerStatus = 4;
                                 }
                                 if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                     err = 1;
                                 }
                                 if (n->nadStatus == 3 && n->powerStatus == 4) {
@@ -1334,24 +1338,29 @@ void *sNetAccess_NADPowerThread(void *arg)
                                             StarRec_PAL_msleep(100);
                                     }
                                     if (ret != 0) {
-                                        CDispatcher_SendError2Router(n->owner, msg_initSermux);
+                                        CDispatcher_SendError2Router(n->owner,
+                                            "sNetAccess_NADPowerThread(): sNetAccess_InitSermux() failed.");
                                         err = 1;
                                     } else if (StarRec_PAL_ThreadCreate(n->readThread, sNetAccess_ProcessThread, n) != 0) {
-                                        CDispatcher_SendError2Router(n->owner, msg_threadCreate);
+                                        CDispatcher_SendError2Router(n->owner,
+                                            "sNetAccess_NADPowerThread(): StarRec_PAL_ThreadCreate() failed.");
                                         err = 1;
                                         closeNetAccessIO(&n->io);
                                     } else {
                                         n->readRunning = 1;
                                         if (StarRec_PAL_ThreadCreate(n->escThread, sNetAccess_ESCSequenceThread, n) != 0) {
-                                            CDispatcher_SendError2Router(n->owner, msg_threadCreate);
+                                            CDispatcher_SendError2Router(n->owner,
+                                                "sNetAccess_NADPowerThread(): StarRec_PAL_ThreadCreate() failed.");
                                             err = 1;
                                             closeNetAccessIO(&n->io);
                                         } else {
                                             n->escRunning = 1;
                                             if (n->mux.nmux == 0) {
-                                                r = EventMgr_Send(n->eventMgr, str_evPhonePower, str_on, sNetAccess_PhonePower_eventDataComposeFunc);
+                                                r = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "ON",
+                                                    sNetAccess_PhonePower_eventDataComposeFunc);
                                                 if (r != 0 && r != 3) {
-                                                    CDispatcher_SendError2Router(n->owner, msg_processEventSend);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_ProcessThread(): EventMgr_Send() failed.");
                                                     err = 1;
                                                 }
                                             }
@@ -1362,18 +1371,21 @@ void *sNetAccess_NADPowerThread(void *arg)
                             break;
                         case 6:
                             if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                                 err = 1;
                             } else {
                                 n->powerStatus = 4;
                                 if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                     err = 1;
                                 }
                             }
                             break;
                         default:
-                            CDispatcher_SendError2Router(n->owner, msg_invalidActive);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): invalid activeNADStatus.");
                             err = 1;
                             break;
                         }
@@ -1387,58 +1399,74 @@ void *sNetAccess_NADPowerThread(void *arg)
                             break;
                         case 7:
                             if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                                 err = 1;
                             } else {
                                 if (n->delay > 0) {
                                     n->delay--;
                                     if (n->delay <= 0) {
-                                        StarRec_PAL_sprintf(msg, fmt_attempt, n->wakeUpRetries - n->retries + 1);
+                                        StarRec_PAL_sprintf(msg,
+                                            "sNetAccess_NADPowerThread(): attempt #%d to wakeup NAD after delay",
+                                            n->wakeUpRetries - n->retries + 1);
                                         CDispatcher_SendInfo2Router(n->owner, msg);
                                         if (n->powerStatus != 3) {
                                             if (StarRec_PAL_NADWakeup(n->nad) == 0) {
                                                 state = StarRec_PAL_NADGetPowerState(n->nad);
                                                 if (state == 1) {
-                                                    CDispatcher_SendInfo2Router(n->owner, msg_offAfterWakeup);
+                                                    CDispatcher_SendInfo2Router(n->owner,
+                                                        "sNetAccess_NADPowerThread(): NAD status still OFF after wakeup.");
                                                     if (StarRec_PAL_NADEnableOutputs(n->nad, 0) != 0)
-                                                        CDispatcher_SendInfo2Router(n->owner, msg_enableOutputs);
+                                                        CDispatcher_SendInfo2Router(n->owner,
+                                                            "sNetAccess_NADPowerThread(): StarRec_PAL_NADEnableOutputs(FALSE) returned ERROR.");
                                                     n->retries--;
                                                     if (n->retries <= 0) {
-                                                        CDispatcher_SendInfo2Router(n->owner, msg_lastAttempt);
+                                                        CDispatcher_SendInfo2Router(n->owner,
+                                                            "sNetAccess_NADPowerThread(): last attempt failed, set NAD power UNDEFINED.");
                                                         n->retries = -1;
                                                         n->delay = -1;
                                                         n->powerStatus = 0;
-                                                        r = EventMgr_Send(n->eventMgr, str_evPhonePower, str_undefined, sNetAccess_PhonePower_eventDataComposeFunc);
+                                                        r = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER",
+                                                            "UNDEFINED", sNetAccess_PhonePower_eventDataComposeFunc);
                                                         if (r != 0 && r != 3)
-                                                            CDispatcher_SendError2Router(n->owner, msg_eventSend);
+                                                            CDispatcher_SendError2Router(n->owner,
+                                                                "sNetAccess_NADPowerThread(): EventMgr_Send() failed.");
                                                         if (n->versionGcf != 0) {
-                                                            if (sNetAccess_SendVersionResponse(n, n->versionGcf, str_systemError) != 0) {
-                                                                CDispatcher_SendError2Router(n->owner, msg_versionResponse);
+                                                            if (sNetAccess_SendVersionResponse(n, n->versionGcf,
+                                                                "NET_ACCESS_RESULT_SYSTEM_ERROR") != 0) {
+                                                                CDispatcher_SendError2Router(n->owner,
+                                                                    "sNetAccess_NADPowerThread(): sNetAccess_SendVersionResponse() failed.");
                                                                 err = 1;
                                                             }
                                                             n->versionGcf = 0;
                                                         }
                                                     } else {
-                                                        CDispatcher_SendInfo2Router(n->owner, msg_startDelay);
+                                                        CDispatcher_SendInfo2Router(n->owner,
+                                                            "sNetAccess_NADPowerThread(): start delay for another wakeup attempt.");
                                                         n->delay = n->wakeUpDelay;
                                                     }
                                                 }
                                             } else
-                                                CDispatcher_SendInfo2Router(n->owner, msg_wakeupFailed);
+                                                CDispatcher_SendInfo2Router(n->owner,
+                                                    "sNetAccess_NADPowerThread(): StarRec_PAL_NADWakeup returned ERROR.");
                                         } else
-                                            CDispatcher_SendInfo2Router(n->owner, msg_switchingOn);
+                                            CDispatcher_SendInfo2Router(n->owner,
+                                                "sNetAccess_NADPowerThread(): allready switching ON.");
                                     }
                                 }
                                 if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                     err = 1;
                                 }
                             }
                             break;
                         case 3:
-                            CDispatcher_SendInfo2Router(n->owner, msg_offWhileOn);
+                            CDispatcher_SendInfo2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): NAD switched OFF again while switching ON.");
                             if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                                 err = 1;
                             } else {
                                 n->retries = n->wakeUpRetries;
@@ -1447,45 +1475,53 @@ void *sNetAccess_NADPowerThread(void *arg)
                                     n->nadStatus = 7;
                                 if (n->powerStatus != 1) {
                                     n->powerStatus = 1;
-                                    r = EventMgr_Send(n->eventMgr, str_evPhonePower, str_check, sNetAccess_PhonePower_eventDataComposeFunc);
+                                    r = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "CHECK",
+                                        sNetAccess_PhonePower_eventDataComposeFunc);
                                     if (r != 0 && r != 3) {
-                                        CDispatcher_SendError2Router(n->owner, msg_eventSend);
+                                        CDispatcher_SendError2Router(n->owner,
+                                            "sNetAccess_NADPowerThread(): EventMgr_Send() failed.");
                                         err = 1;
                                     }
                                 }
                                 if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                     err = 1;
                                 }
                             }
                             break;
                         default:
-                            CDispatcher_SendError2Router(n->owner, msg_invalidActive);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): invalid activeNADStatus.");
                             err = 1;
                             break;
                         }
                     }
                 } else if (n->powerStatus == 4) {
                     if (state == 1) {
-                        StarRec_PAL_sprintf(msg, fmt_statusOff, sNetAccess_NADPowerStateToString(&n->powerStatus));
+                        StarRec_PAL_sprintf(msg, "sNetAccess_NADPowerThread(): NAD status OFF with nadPowerStatus %s",
+                            sNetAccess_NADPowerStateToString(&n->powerStatus));
                         CDispatcher_SendInfo2Router(n->owner, msg);
                         if (StarRec_PAL_NADEnableOutputs(n->nad, 0) != 0)
-                            CDispatcher_SendInfo2Router(n->owner, msg_enableOutputs);
+                            CDispatcher_SendInfo2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): StarRec_PAL_NADEnableOutputs(FALSE) returned ERROR.");
                         switch (n->nadStatus) {
                         case 0:
                         case 1:
                         case 7:
-                            CDispatcher_SendError2Router(n->owner, msg_illegal);
+                            CDispatcher_SendError2Router(n->owner, "sNetAccess_NADPowerThread(): illegal status.");
                             break;
                         case 2:
                         case 3:
                             if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                                 err = 1;
                             } else {
                                 n->powerStatus = 2;
                                 if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                     err = 1;
                                 }
                             }
@@ -1520,9 +1556,11 @@ void *sNetAccess_NADPowerThread(void *arg)
                                 dump[i] = 0;
                                 CDispatcher_SendInfo2Router(n->owner, dump);
                             }
-                            r = EventMgr_Send(n->eventMgr, str_evPhonePower, str_off, sNetAccess_PhonePower_eventDataComposeFunc);
+                            r = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "OFF",
+                                sNetAccess_PhonePower_eventDataComposeFunc);
                             if (r != 0 && r != 3) {
-                                CDispatcher_SendError2Router(n->owner, msg_eventSend);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): EventMgr_Send() failed.");
                                 err = 1;
                             }
                             break;
@@ -1530,29 +1568,34 @@ void *sNetAccess_NADPowerThread(void *arg)
                             break;
                         case 6:
                             if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                                 err = 1;
                             } else {
                                 n->powerStatus = 2;
                                 if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                     err = 1;
                                 }
                             }
                             break;
                         case 4:
                         default:
-                            CDispatcher_SendError2Router(n->owner, msg_invalidActive);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): invalid activeNADStatus.");
                             err = 1;
                             break;
                         }
                     }
                 } else if (n->powerStatus == 5) {
                     if (state == 1) {
-                        StarRec_PAL_sprintf(msg, fmt_statusOff, sNetAccess_NADPowerStateToString(&n->powerStatus));
+                        StarRec_PAL_sprintf(msg, "sNetAccess_NADPowerThread(): NAD status OFF with nadPowerStatus %s",
+                            sNetAccess_NADPowerStateToString(&n->powerStatus));
                         CDispatcher_SendInfo2Router(n->owner, msg);
                         if (StarRec_PAL_NADEnableOutputs(n->nad, 0) != 0)
-                            CDispatcher_SendInfo2Router(n->owner, msg_enableOutputs);
+                            CDispatcher_SendInfo2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): StarRec_PAL_NADEnableOutputs(FALSE) returned ERROR.");
                         switch (n->nadStatus) {
                         case 0:
                         case 1:
@@ -1574,7 +1617,8 @@ void *sNetAccess_NADPowerThread(void *arg)
                             }
                             if (n->updSema != 0) {
                                 if (StarRec_PAL_SemaDeInit(&n->updSema) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_semaDeInit);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_SemaDeInit() failed.");
                                     err = 1;
                                 } else
                                     n->updSema = 0;
@@ -1583,27 +1627,32 @@ void *sNetAccess_NADPowerThread(void *arg)
                             n->serialCur = n->serial;
                             break;
                         default:
-                            CDispatcher_SendError2Router(n->owner, msg_invalidActive);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): invalid activeNADStatus.");
                             err = 1;
                             break;
                         }
                         if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                             err = 1;
                         } else {
                             n->powerStatus = 2;
                             if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                 err = 1;
                             }
                         }
                     }
                 } else if (n->powerStatus == 6) {
                     if (state == 1) {
-                        StarRec_PAL_sprintf(msg, fmt_statusOff, sNetAccess_NADPowerStateToString(&n->powerStatus));
+                        StarRec_PAL_sprintf(msg, "sNetAccess_NADPowerThread(): NAD status OFF with nadPowerStatus %s",
+                            sNetAccess_NADPowerStateToString(&n->powerStatus));
                         CDispatcher_SendInfo2Router(n->owner, msg);
                         if (StarRec_PAL_NADEnableOutputs(n->nad, 0) != 0)
-                            CDispatcher_SendInfo2Router(n->owner, msg_enableOutputs);
+                            CDispatcher_SendInfo2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): StarRec_PAL_NADEnableOutputs(FALSE) returned ERROR.");
                         switch (n->nadStatus) {
                         case 0:
                         case 1:
@@ -1620,8 +1669,10 @@ void *sNetAccess_NADPowerThread(void *arg)
                             }
                             closeNetAccessIO(&n->io);
                             if (n->restoreGcf != 0) {
-                                if (sNetAccess_SendGCFResp(n, n->restoreGcf, str_result, str_systemError) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_gcfResp);
+                                if (sNetAccess_SendGCFResp(n, n->restoreGcf, "result",
+                                    "NET_ACCESS_RESULT_SYSTEM_ERROR") != 0) {
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): sPhone_SendGCFResp() failed.");
                                     internStarRec_PAL_free(n->restoreGcf);
                                     n->restoreGcf = 0;
                                     err = 1;
@@ -1629,29 +1680,35 @@ void *sNetAccess_NADPowerThread(void *arg)
                                 n->restoreGcf = 0;
                             }
                             if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                                 err = 1;
                             } else {
                                 n->nadStatus = 7;
-                                CDispatcher_SendInfo2Router(n->owner, msg_inoperableRestore);
+                                CDispatcher_SendInfo2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): switch to status INOPERABLE from RESTORE.");
                                 if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_mutexSignal2);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed..");
                                     err = 1;
                                 }
                             }
                             break;
                         default:
-                            CDispatcher_SendError2Router(n->owner, msg_invalidActive);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): invalid activeNADStatus.");
                             err = 1;
                             break;
                         }
                         if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                             err = 1;
                         } else {
                             n->powerStatus = 2;
                             if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                 err = 1;
                             }
                         }
@@ -1667,70 +1724,86 @@ void *sNetAccess_NADPowerThread(void *arg)
                         case 7:
                             break;
                         case 1:
-                            StarRec_PAL_sprintf(msg, fmt_statusOff, sNetAccess_NADPowerStateToString(&n->powerStatus));
+                            StarRec_PAL_sprintf(msg,
+                                "sNetAccess_NADPowerThread(): NAD status OFF with nadPowerStatus %s",
+                                sNetAccess_NADPowerStateToString(&n->powerStatus));
                             CDispatcher_SendInfo2Router(n->owner, msg);
                             if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                                 err = 1;
                             } else {
                                 n->nadStatus = 7;
-                                CDispatcher_SendInfo2Router(n->owner, msg_inoperableNotAvail);
+                                CDispatcher_SendInfo2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): switch to status INOPERABLE from NOT AVAILABLE.");
                                 if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                     err = 1;
                                 }
                             }
                             break;
                         default:
-                            CDispatcher_SendError2Router(n->owner, msg_invalidActive);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): invalid activeNADStatus.");
                             err = 1;
                             break;
                         }
                     }
                 } else if (n->powerStatus == 2) {
                     if (state == 0) {
-                        StarRec_PAL_sprintf(msg, fmt_statusOn, sNetAccess_NADPowerStateToString(&n->powerStatus));
+                        StarRec_PAL_sprintf(msg, "sNetAccess_NADPowerThread(): NAD status ON with nadPowerStatus %s",
+                            sNetAccess_NADPowerStateToString(&n->powerStatus));
                         CDispatcher_SendInfo2Router(n->owner, msg);
                         if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                             err = 1;
                         } else {
                             if (n->powerStatus == 2) {
-                                CDispatcher_SendInfo2Router(n->owner, msg_onByItself);
+                                CDispatcher_SendInfo2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): NAD switched ON by itself -> switch it OFF again.");
                                 if (sNetAccess_resetNAD(n, 10) != 0) {
-                                    CDispatcher_SendInfo2Router(n->owner, msg_onAfterReset);
+                                    CDispatcher_SendInfo2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): NAD status ON after reset -> nadPowerStatus = UNDEFINED.");
                                     n->powerStatus = 0;
-                                    CDispatcher_SendInfo2Router(n->owner, msg_notAvailable);
+                                    CDispatcher_SendInfo2Router(n->owner,
+                                        "sNetAccess_NADPowerThread(): activeNADStatus = NOT AVAILABLE.");
                                     n->nadStatus = 1;
                                 }
                             }
                             if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                                CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                                 err = 1;
                             }
                         }
                     }
                 } else
-                    CDispatcher_SendError2Router(n->owner, msg_invalidPower);
+                    CDispatcher_SendError2Router(n->owner, "sNetAccess_NADPowerThread(): Invalid nadPowerStatus.");
                 if (sNetAccess_checkEvent(n) != 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                    CDispatcher_SendError2Router(n->owner,
+                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                     err = 1;
                 }
                 StarRec_PAL_msleep(100);
                 if (StarRec_PAL_MutexWait(n->mutex28) != 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                    CDispatcher_SendError2Router(n->owner,
+                        "sNetAccess_NADPowerThread(): StarRec_PAL_MutexWait() failed.");
                     err = 1;
                 } else {
                     state = StarRec_PAL_NADGetPowerState(n->nad);
                     if (StarRec_PAL_MutexSignal(n->mutex28) != 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_NADPowerThread(): StarRec_PAL_MutexSignal() failed.");
                         err = 1;
                     }
                 }
                 sem = StarRec_PAL_SemaTryWait(n->powerSema);
                 break;
             default:
-                CDispatcher_SendError2Router(n->owner, msg_semaTryWait);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_NADPowerThread(): StarRec_PAL_SemaTryWait() failed.");
                 err = 1;
                 break;
             }

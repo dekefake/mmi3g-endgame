@@ -81,7 +81,6 @@ extern struct sppch sppch __asm__("d_083d54bc");
 extern const unsigned char sppch_cls[] __asm__("d_08386ddc");
 extern const unsigned char sppch_proto[] __asm__("d_08386dd8");
 extern const unsigned char sppch_attrInit[] __asm__("d_08386d48");
-extern const unsigned char sppch_name[] __asm__("d_08386d2c");
 
 void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
 void be16_put(unsigned char *p, unsigned short v) __asm__("FUN_081ea0d2");
@@ -91,6 +90,10 @@ void sppch_rfEvent(void *c) __asm__("FUN_081e92ac");
 void sppch_chEvent(void *ev) __asm__("FUN_081e8d88");
 
 int sppch_init(struct sppch_cfg *cfg) __asm__("FUN_081e81ac");
+
+const unsigned char sppch_name[28] __asm__("d_08386d2c") = {
+    53, 9, 25, 17, 31, 25, 1, 0, 25, 0, 3, 0, 100, 53, 12, 9, 0, 4, 9, 0, 9, 9, 3, 1, 9, 3, 17
+};
 
 static __inline__ void dl_init(struct dl *l)
 {

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-char *StarRec_PAL_strrchr(const char *s, int c) __asm__("FUN_080491d4");
+char *StarRec_PAL_strrchr(const char *s, int c) __asm__("StarRec_PAL_strrchr");
 int GPhoneParse_SkipSpaces(char **p, int *status) __asm__("FUN_08163984");
 int GPhoneParse_Char(char **p, int *status, char c) __asm__("FUN_081639ac");
 

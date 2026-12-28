@@ -1,86 +1,59 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 const char *sPhone_ReasonToString(int reason) __asm__("FUN_0812b338");
 
-extern const char reason_unknown[] __asm__("s_08319278");
-extern const char reason_1[] __asm__("s_08323d40");
-extern const char reason_2[] __asm__("s_08323d60");
-extern const char reason_3[] __asm__("s_08323d80");
-extern const char reason_4[] __asm__("s_08323da0");
-extern const char reason_5[] __asm__("s_08323dc0");
-extern const char reason_6[] __asm__("s_08323de0");
-extern const char reason_7[] __asm__("s_08323dfc");
-extern const char reason_8[] __asm__("s_08323e14");
-extern const char reason_9[] __asm__("s_08323e34");
-extern const char reason_10[] __asm__("s_08323e54");
-extern const char reason_11[] __asm__("s_08323e74");
-extern const char reason_12[] __asm__("s_08323e90");
-extern const char reason_13[] __asm__("s_08323eac");
-extern const char reason_14[] __asm__("s_08323ec8");
-extern const char reason_15[] __asm__("s_08323eec");
-extern const char reason_16[] __asm__("s_08323f18");
-extern const char reason_17[] __asm__("s_08323f3c");
-extern const char reason_18[] __asm__("s_08323f68");
-extern const char reason_19[] __asm__("s_08323f88");
-extern const char reason_20[] __asm__("s_08323fac");
-extern const char reason_21[] __asm__("s_08323fd8");
-extern const char reason_22[] __asm__("s_08324000");
-extern const char reason_23[] __asm__("s_0832401c");
-extern const char reason_24[] __asm__("s_08324034");
-extern const char reason_25[] __asm__("s_08324050");
-
 const char *sPhone_ReasonToString(int reason)
 {
     switch (reason) {
     case 1:
-        return reason_1;
+        return "PHONE_REASON_OPP_NOT_ALLOWED";
     case 2:
-        return reason_2;
+        return "PHONE_REASON_OPP_NOT_SUPPORTED";
     case 3:
-        return reason_3;
+        return "PHONE_REASON_SIM_NOT_INSERTED";
     case 4:
-        return reason_4;
+        return "PHONE_REASON_SIM_PIN_REQUIRED";
     case 5:
-        return reason_5;
+        return "PHONE_REASON_SIM_PUK_REQUIRED";
     case 6:
-        return reason_6;
+        return "PHONE_REASON_SIM_FAILURE";
     case 7:
-        return reason_7;
+        return "PHONE_REASON_SIM_BUSY";
     case 8:
-        return reason_8;
+        return "PHONE_REASON_INCORRECT_PASSWORD";
     case 9:
-        return reason_9;
+        return "PHONE_REASON_SIM_PIN2_REQUIRED";
     case 10:
-        return reason_10;
+        return "PHONE_REASON_SIM_PUK2_REQUIRED";
     case 11:
-        return reason_11;
+        return "PHONE_REASON_MEMORY_FULL";
     case 12:
-        return reason_12;
+        return "PHONE_REASON_INVALID_INDEX";
     case 13:
-        return reason_13;
+        return "PHONE_REASON_MEMORY_FAILURE";
     case 14:
-        return reason_14;
+        return "PHONE_REASON_TEXT_STRING_TOO_LONG";
     case 15:
-        return reason_15;
+        return "PHONE_REASON_INVALID_CHARS_IN_TEXT_STRING";
     case 16:
-        return reason_16;
+        return "PHONE_REASON_DIAL_STRING_TOO_LONG";
     case 17:
-        return reason_17;
+        return "PHONE_REASON_INVALID_CHARS_IN_DIAL_STRING";
     case 18:
-        return reason_18;
+        return "PHONE_REASON_NO_NETWORK_SERVICE";
     case 19:
-        return reason_19;
+        return "PHONE_REASON_NETWORK_NOT_ALLOWED";
     case 20:
-        return reason_20;
+        return "PHONE_REASON_SERVICE_OPTION_NOT_SUPPORTED";
     case 21:
-        return reason_21;
+        return "PHONE_REASON_OPERATION_TEMP_NOT_ALLOWED";
     case 22:
-        return reason_22;
+        return "PHONE_REASON_CALL_BARRED";
     case 23:
-        return reason_23;
+        return "PHONE_REASON_PHONE_BUSY";
     case 24:
-        return reason_24;
+        return "PHONE_REASON_SIM_BLOCKED";
     case 25:
-        return reason_25;
+        return "PHONE_REASON_CALLSETUP_IN_PROGRESS";
     }
-    return reason_unknown;
+    return "PHONE_REASON_UNKNOWN";
 }

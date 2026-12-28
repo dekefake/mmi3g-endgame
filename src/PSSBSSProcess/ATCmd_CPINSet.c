@@ -15,7 +15,7 @@ struct ATPin {
 int AT_ParamCount(void *args, int *count) __asm__("FUN_08158618");
 int AT_ParamString(void *args, int idx, char *buf, int len, int *outlen) __asm__("FUN_08158330");
 int AT_Result(struct ATCtx *at, int rc) __asm__("FUN_08114cec");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len) __asm__("FUN_081074e4");
 
 int ATCmd_CPINSet(struct ATCtx *at, void *args) __asm__("FUN_08115590");

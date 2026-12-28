@@ -8,8 +8,6 @@ struct obsrv_pathReq {
     int fc;
 };
 
-extern const char s_08390464[] __asm__("s_08390464");
-
 int obex_srvAddHeader(struct obsrv *p, unsigned char id, void *data, unsigned short len) __asm__("FUN_08223d24");
 int obex_srvSetPath(struct obsrv *p, struct obsrv_pathReq *r, int flags) __asm__("FUN_08224c74");
 int obsrv_pullVcard(struct obsrv *p, const char *name, unsigned char *info) __asm__("FUN_0820fbb4");
@@ -41,7 +39,7 @@ int obsrv_pullVcard(struct obsrv *p, const char *name, unsigned char *info)
     w = obsrv_wideName(name);
     if (w != 0) {
         req.name = w;
-        req.type = s_08390464;
+        req.type = "x-bt/vcard";
         req.p = p;
         req.fc = 0;
         p->st = 2;

@@ -3,11 +3,6 @@
 
 int RcssMsgReceive_SmsSend(struct RcssSrv *s, void *msg) __asm__("FUN_0810cd88");
 
-extern const char id_smsSendKey[] __asm__("s_082fc4b0");
-extern const char msg_smsSendInvalid[] __asm__("s_082fc484");
-extern const char msg_smsSendGet[] __asm__("s_082fc4b8");
-extern const char msg_smsSendResp[] __asm__("s_082fc500");
-
 int RcssMsgReceive_SmsSend(struct RcssSrv *s, void *msg)
 {
     int *value = 0;
@@ -16,16 +11,18 @@ int RcssMsgReceive_SmsSend(struct RcssSrv *s, void *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_smsSendInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_SmsSend(): invalid message.");
         ok = 0;
     } else {
-        if (GCFStruct_GetInteger(msg, id_smsSendKey, &value) != 0) {
+        if (GCFStruct_GetInteger(msg, "sms_ref", &value) != 0) {
             ok = 0;
-            CDispatcher_SendError2Router(s->owner, msg_smsSendGet);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_SmsSend(): GCFStruct_GetInteger(pSmsReference) failed.");
         }
         if (ok != 0) {
             if (GRemote_onSendResp(s->grc, 177, value, 0) == 0) {
-                CDispatcher_SendError2Router(s->owner, msg_smsSendResp);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_SmsSend: GRemote_onSendResp (GREMOTE_CMD_SmsSend) failed.");
                 ok = 0;
             }
         }

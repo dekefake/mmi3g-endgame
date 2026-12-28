@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "obsrv.h"
 
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 void obsrv_event(void *ev) __asm__("FUN_0820f0f4");
 int obex_srvCreate(struct obsrv *p, struct obsrv_ops *ops) __asm__("FUN_0822374c");
 int obsrv_destroy(struct obsrv **pp) __asm__("FUN_0820ef10");

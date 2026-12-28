@@ -21,39 +21,22 @@ struct sPhone {
     void *respMgr;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("FUN_08048620");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetIdentifier");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int sPhone_SendGCFResp(void *p, void *gcf, const char *ident, const char *value) __asm__("FUN_081211c8");
 int ResponseMgr_Add(void *mgr, void *resp, int *id) __asm__("FUN_0813ee0c");
 int ResponseMgr_Remove(void *mgr, void *resp) __asm__("FUN_0813efc4");
 int GPhone_Execute(void *phone, struct sPhoneDriverModeCmd *cmd, int id) __asm__("FUN_081591c8");
 int sPhone_SetDriverModeCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_0813c7f4");
 
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char msg_dmInvalid[] __asm__("s_08332784");
-extern const char msg_dmType[] __asm__("s_083327b8");
-extern const char msg_dmRespHeader[] __asm__("s_083327f0");
-extern const char id_mode[] __asm__("s_0831c054");
-extern const char msg_dmGetMode[] __asm__("s_0831ad1c");
-extern const char res_paramError[] __asm__("s_08319054");
-extern const char msg_dmNotOpen[] __asm__("s_08332838");
-extern const char res_notOpen[] __asm__("s_083190a0");
-extern const char mode_paused[] __asm__("s_0833286c");
-extern const char mode_running[] __asm__("s_08332884");
-extern const char msg_dmBadMode[] __asm__("s_083328a0");
-extern const char msg_dmRespAdd[] __asm__("s_083328d8");
-extern const char msg_dmExecute[] __asm__("s_08332914");
-extern const char id_result[] __asm__("s_08318674");
-extern const char msg_dmResp[] __asm__("s_08332950");
-
 int sPhone_SetDriverModeCallback(void *handle, struct GcfMsg *msg)
 {
     int err = 0;
     struct sPhoneDriverModeCmd cmd;
-    const char *result = res_ok;
+    const char *result = "PHONE_RESULT_OK";
     void *resp = 0;
     const char *mode;
     int respId = 0;
@@ -66,10 +49,10 @@ int sPhone_SetDriverModeCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_dmInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SetDriverModeCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_dmType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SetDriverModeCallback(): invalid message type.");
             err = 1;
         } else {
             cmd.type = 8;
@@ -77,29 +60,33 @@ int sPhone_SetDriverModeCallback(void *handle, struct GcfMsg *msg)
             cmd.mode = 0;
             cmd.flags = 0;
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_dmRespHeader);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_SetDriverModeCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
-            } else if (GCFStruct_GetIdentifier(msg, id_mode, &mode) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_dmGetMode);
-                result = res_paramError;
+            } else if (GCFStruct_GetIdentifier(msg, "mode", &mode) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_UnlockCallback(): GCFStruct_GetIdentifier(lock_code_type) failed.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             } else if (p->notOpen != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_dmNotOpen);
-                result = res_notOpen;
+                CDispatcher_SendError2Router(p->owner, "sPhone_SetDriverModeCallback(): phone not opened.");
+                result = "PHONE_RESULT_NOT_OPEN";
             } else {
-                if (StarRec_PAL_strcmp(mode, mode_paused) == 0)
+                if (StarRec_PAL_strcmp(mode, "PHONE_DRIVERMODE_PAUSED") == 0)
                     cmd.mode = 1;
-                else if (StarRec_PAL_strcmp(mode, mode_running) == 0)
+                else if (StarRec_PAL_strcmp(mode, "PHONE_DRIVERMODE_RUNNING") == 0)
                     cmd.mode = 0;
                 else {
-                    CDispatcher_SendError2Router(p->owner, msg_dmBadMode);
-                    result = res_paramError;
+                    CDispatcher_SendError2Router(p->owner, "sPhone_SetDriverModeCallback(): Invalid driver mode.");
+                    result = "PHONE_RESULT_PARAMETER_ERROR";
                 }
-                if (StarRec_PAL_strcmp(result, res_ok) == 0) {
+                if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") == 0) {
                     if (ResponseMgr_Add(p->respMgr, resp, &respId) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_dmRespAdd);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_SetDriverModeCallback(): ResponseMgr_Add() failed.");
                         err = 1;
                     } else if (GPhone_Execute(p->phone, &cmd, respId) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_dmExecute);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_SetDriverModeCallback(): GPhone_Execute() failed.");
                         ResponseMgr_Remove(p->respMgr, resp);
                         err = 1;
                     }
@@ -108,9 +95,10 @@ int sPhone_SetDriverModeCallback(void *handle, struct GcfMsg *msg)
             if (err != 0) {
                 if (resp != 0)
                     GCFStruct_FreeGCFStruct(resp);
-            } else if (StarRec_PAL_strcmp(result, res_ok) != 0) {
-                if (sPhone_SendGCFResp(p, resp, id_result, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_dmResp);
+            } else if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") != 0) {
+                if (sPhone_SendGCFResp(p, resp, "result", result) != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_SetDriverModeCallback(): sPhone_SendGCFResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                     err = 1;
                 }

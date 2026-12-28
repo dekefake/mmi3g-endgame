@@ -10,11 +10,9 @@ struct DDMsgQueueData {
     void *b;
 };
 
-extern const char msg_invalid[] __asm__("s_08288648");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-void StarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+void StarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int sDeviceData_DeleteMsgQueueData(struct DeviceData *dd, struct DDMsgQueueData **pp) __asm__("FUN_0807b8e4");
 
@@ -26,7 +24,8 @@ int sDeviceData_DeleteMsgQueueData(struct DeviceData *dd, struct DDMsgQueueData 
         ret = 5;
     else if (pp == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(dd->owner, msg_invalid);
+        CDispatcher_SendError2Router(dd->owner,
+            "sDeviceData_DeleteMsgQueueData(), invalid parameter \"ppMsgQueueData\".");
     } else if (*pp != 0) {
         if ((*pp)->type == 3) {
             if ((*pp)->a != 0)

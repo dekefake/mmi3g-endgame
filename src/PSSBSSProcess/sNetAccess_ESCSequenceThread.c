@@ -24,40 +24,35 @@ struct NetAccess {
     unsigned int escDoneTick;
 };
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-int StarRec_PAL_SemaTryWait(void *sema) __asm__("FUN_08048524");
-int StarRec_PAL_SemaWait(void *sema) __asm__("FUN_08047dd0");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-unsigned int StarRec_PAL_GetTickCount(void) __asm__("FUN_080490bc");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+int StarRec_PAL_SemaTryWait(void *sema) __asm__("StarRec_PAL_SemaTryWait");
+int StarRec_PAL_SemaWait(void *sema) __asm__("StarRec_PAL_SemaWait");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+unsigned int StarRec_PAL_GetTickCount(void) __asm__("StarRec_PAL_getCurrentTime");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int Sermux_SendEscape(void *queue) __asm__("FUN_0815d9bc");
 void sNetAccess_XmitSermuxPort(struct NetAccess *n, int port, const void *data, int len) __asm__("FUN_08150b1c");
-
-extern const char esc_seq[3] __asm__("s_0834b4a5");
-extern const char msg_mutexWait[] __asm__("s_0834b948");
-extern const char msg_mutexSignal[] __asm__("s_0834b988");
-extern const char msg_semaTryWait[] __asm__("s_0834b9cc");
 
 void *sNetAccess_ESCSequenceThread(void *arg) __asm__("FUN_08151090");
 
 void *sNetAccess_ESCSequenceThread(void *arg)
 {
-    char esc[3];
+    char esc[3] = { '+', '+', '+' };
     int rc = 0;
     struct NetAccess *n = 0;
     int err = 0;
 
-    memcpy(esc, esc_seq, 3);
     if (arg != 0) {
         n = arg;
         rc = StarRec_PAL_SemaTryWait(n->escSema);
         while (rc != 0 && err == 0) {
             if (rc == 1) {
                 if (StarRec_PAL_MutexWait(n->escMutex) != 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                    CDispatcher_SendError2Router(n->owner,
+                        "sNetAccess_ESCSequencThread(): StarRec_PAL_MutexWait() failed.");
                     err = 1;
                 } else {
                     if (n->escCount == 3) {
@@ -72,14 +67,16 @@ void *sNetAccess_ESCSequenceThread(void *arg)
                         }
                     }
                     if (StarRec_PAL_MutexSignal(n->escMutex) != 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_ESCSequencThread(): StarRec_PAL_MutexSignal() failed.");
                         err = 1;
                     }
                 }
                 StarRec_PAL_msleep(50);
                 rc = StarRec_PAL_SemaTryWait(n->escSema);
             } else {
-                CDispatcher_SendError2Router(n->owner, msg_semaTryWait);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_ESCSequencThread(): StarRec_PAL_SemaTryWait() failed.");
                 err = 1;
             }
         }
@@ -87,11 +84,11 @@ void *sNetAccess_ESCSequenceThread(void *arg)
     if (rc == 1)
         StarRec_PAL_SemaWait(n->escSema);
     if (StarRec_PAL_MutexWait(n->escMutex) != 0) {
-        CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+        CDispatcher_SendError2Router(n->owner, "sNetAccess_ESCSequencThread(): StarRec_PAL_MutexWait() failed.");
     } else {
         StarRec_PAL_memset(n->escState, 0, 20);
         if (StarRec_PAL_MutexSignal(n->escMutex) != 0)
-            CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_ESCSequencThread(): StarRec_PAL_MutexSignal() failed.");
     }
     n->escRunning = 0;
     return arg;

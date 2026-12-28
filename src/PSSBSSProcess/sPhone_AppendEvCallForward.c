@@ -13,37 +13,10 @@ struct PhoneEvent {
     struct PhoneCallForward *cf;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int sPhone_AppendEvCallForward(void *gcf, struct PhoneEvent *ev) __asm__("FUN_081383e8");
-
-extern const char sss_inactive[] __asm__("s_0832e2f0");
-extern const char sss_active[] __asm__("s_0832e308");
-extern const char sss_tempRestricted[] __asm__("s_0832e320");
-extern const char sss_tempAllowed[] __asm__("s_0832e340");
-extern const char sss_unknown[] __asm__("s_0832e35c");
-extern const char rsn_uncond[] __asm__("s_08329644");
-extern const char rsn_busy[] __asm__("s_08329660");
-extern const char rsn_noReply[] __asm__("s_08329678");
-extern const char rsn_noReach[] __asm__("s_08329694");
-extern const char rsn_allCond[] __asm__("s_083296c8");
-extern const char rsn_all[] __asm__("s_083296b0");
-extern const char d_0830d8e2[] __asm__("d_0830d8e2");
-extern const char cls_voice[] __asm__("s_0831b3bc");
-extern const char cls_data[] __asm__("s_0831b3d4");
-extern const char cls_fax[] __asm__("s_0831b3ec");
-extern const char cls_sms[] __asm__("s_0831b400");
-extern const char cls_dataCircuitSync[] __asm__("s_0831b414");
-extern const char cls_dataCircuitAsync[] __asm__("s_0831b438");
-extern const char cls_dedPacketAccess[] __asm__("s_0831b45c");
-extern const char cls_dedPadAccess[] __asm__("s_0831b480");
-extern const char id_status[] __asm__("s_08320578");
-extern const char id_reason[] __asm__("s_08318ea0");
-extern const char id_class[] __asm__("s_0831b10c");
-extern const char id_number[] __asm__("s_08319010");
-extern const char id_type[] __asm__("s_0831b018");
-extern const char id_time[] __asm__("s_0832958c");
 
 int sPhone_AppendEvCallForward(void *gcf, struct PhoneEvent *ev)
 {
@@ -59,81 +32,81 @@ int sPhone_AppendEvCallForward(void *gcf, struct PhoneEvent *ev)
         c = ev->cf;
         switch (c->status) {
         case 0:
-            v = sss_inactive;
+            v = "PHONE_SSSTATUS_INACTIVE";
             break;
         case 1:
-            v = sss_active;
+            v = "PHONE_SSSTATUS_ACTIVE";
             break;
         case 3:
-            v = sss_tempRestricted;
+            v = "PHONE_SSSTATUS_TEMP_RESTRICTED";
             break;
         case 4:
-            v = sss_tempAllowed;
+            v = "PHONE_SSSTATUS_TEMP_ALLOWED";
             break;
         default:
-            v = sss_unknown;
+            v = "PHONE_SSSTATUS_UNKNOWN";
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_status, v) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "status", v) != 0)
             ret = 1;
         switch (c->reason) {
         case 0:
-            v = rsn_uncond;
+            v = "PHONE_SSCF_REASON_UNCOND";
             break;
         case 1:
-            v = rsn_busy;
+            v = "PHONE_SSCF_REASON_BUSY";
             break;
         case 2:
-            v = rsn_noReply;
+            v = "PHONE_SSCF_REASON_NO_REPLY";
             break;
         case 3:
-            v = rsn_noReach;
+            v = "PHONE_SSCF_REASON_NO_REACH";
             break;
         case 4:
-            v = rsn_all;
+            v = "PHONE_SSCF_REASON_ALL";
             break;
         case 5:
-            v = rsn_allCond;
+            v = "PHONE_SSCF_REASON_ALL_COND";
             break;
         default:
-            v = d_0830d8e2 + 2;
+            v = "";
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_reason, v) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "reason", v) != 0)
             ret = 1;
         switch (c->callClass) {
         case 1:
-            v = cls_voice;
+            v = "PHONE_CALLCLASS_VOICE";
             break;
         case 2:
-            v = cls_data;
+            v = "PHONE_CALLCLASS_DATA";
             break;
         case 4:
-            v = cls_fax;
+            v = "PHONE_CALLCLASS_FAX";
             break;
         case 8:
-            v = cls_sms;
+            v = "PHONE_CALLCLASS_SMS";
             break;
         case 16:
-            v = cls_dataCircuitSync;
+            v = "PHONE_CALLCLASS_DATA_CIRCUIT_SYNC";
             break;
         case 32:
-            v = cls_dataCircuitAsync;
+            v = "PHONE_CALLCLASS_DATA_CIRCUIT_ASYNC";
             break;
         case 64:
-            v = cls_dedPacketAccess;
+            v = "PHONE_CALLCLASS_DED_PACKET_ACCESS";
             break;
         case 128:
-            v = cls_dedPadAccess;
+            v = "PHONE_CALLCLASS_DED_PAD_ACCESS";
             break;
         default:
-            v = cls_voice;
+            v = "PHONE_CALLCLASS_VOICE";
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_class, v) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "class", v) != 0)
             ret = 1;
-        if (GCFStruct_AppendStringFV(gcf, id_number, c->number) != 0)
+        if (GCFStruct_AppendStringFV(gcf, "number", c->number) != 0)
             ret = 1;
-        else if (GCFStruct_AppendIntFV(gcf, id_type, c->type) != 0)
+        else if (GCFStruct_AppendIntFV(gcf, "type", c->type) != 0)
             ret = 1;
-        else if (GCFStruct_AppendIntFV(gcf, id_time, c->time) != 0)
+        else if (GCFStruct_AppendIntFV(gcf, "time", c->time) != 0)
             ret = 1;
     }
     return ret;

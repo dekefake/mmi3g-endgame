@@ -14,21 +14,15 @@ struct GCFStruct {
     void *dst;
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_Init(struct GCFStruct **gcf) __asm__("FUN_08046fd0");
-int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("FUN_08048e00");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-
-extern const char d_0829dfba[] __asm__("d_0829dfba");
-extern const char str_sysCall[] __asm__("s_0829ed24");
-extern const char msg_tooLong[] __asm__("s_0829fdbc");
-extern const char msg_headerFailed[] __asm__("s_0829fe18");
-extern const char msg_sendFailed[] __asm__("s_0829fe70");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_Init(struct GCFStruct **gcf) __asm__("GCFStruct_Init");
+int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("GCFStruct_AddGCFAddr");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 
 static inline int sDeviceData_CreateGCFHeader(struct GCFStruct **ppGcf, const char *dst, const char *src, int callId)
 {
@@ -57,22 +51,23 @@ int DeviceData_DASynchronize_Abort(struct DD *m, int callId) __asm__("FUN_0808c8
 int DeviceData_DASynchronize_Abort(struct DD *m, int callId)
 {
     int ret = 1;
-    char name[64];
     struct GCFStruct *gcf = 0;
 
-    name[0] = d_0829dfba[2];
-    memset(name + 1, 0, sizeof(name) - 1);
+    char name[64] = "";
     if (m != 0) {
-        if (StarRec_PAL_strlen(m->daPrefix) + StarRec_PAL_strlen(str_sysCall) > 63)
-            CDispatcher_SendError2Router(m->owner, msg_tooLong);
+        if (StarRec_PAL_strlen(m->daPrefix) + StarRec_PAL_strlen("_Synchronize") > 63)
+            CDispatcher_SendError2Router(m->owner,
+                "DeviceData_DASynchronize_Abort(), system call name for <data_access>__Synchronize too long.");
         else {
             StarRec_PAL_strcpy(name, m->daPrefix);
-            StarRec_PAL_strcat(name, str_sysCall);
+            StarRec_PAL_strcat(name, "_Synchronize");
             if (sDeviceData_CreateGCFHeader(&gcf, name, m->router, callId) != 0)
-                CDispatcher_SendError2Router(m->owner, msg_headerFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "DeviceData_DASynchronize_Abort(), function call sDeviceData_CreateGCFHeader() failed.");
             else if (CDispatcher_SendGCFStruct2Router(m->owner, gcf) != 0) {
                 GCFStruct_FreeGCFStruct(gcf);
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "DeviceData_DASynchronize_Abort(), send GCF message to router failed.");
             } else
                 ret = 0;
         }

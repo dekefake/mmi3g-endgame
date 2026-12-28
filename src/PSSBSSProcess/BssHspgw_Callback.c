@@ -12,65 +12,48 @@ struct BssHspgwEvent {
     } u;
 };
 
-extern const char s_ok[] __asm__("s_0836eeec");
-extern const char key_handle[] __asm__("s_0836ed24");
-extern const char key_result[] __asm__("s_0836ee6c");
-extern const char s_errDefault[] __asm__("s_0836ee74");
-extern const char key_error[] __asm__("s_0836ee3c");
-extern const char s_readErrNone[] __asm__("s_0836ee94");
-extern const char s_writeErrNone[] __asm__("s_0836eefc");
-extern const char s_writeErrDefault[] __asm__("s_0836ee58");
-extern const char s_reasonRemote[] __asm__("s_0836ef10");
-extern const char s_reasonLinkLoss[] __asm__("s_0836ef3c");
-extern const char s_reasonLocal[] __asm__("s_0836ef5c");
-extern const char s_reasonOther[] __asm__("s_0836ef84");
-extern const char s_disconnected[] __asm__("s_0836efa0");
-extern const char key_reason[] __asm__("s_0836efb8");
-extern const char s_connectedSco[] __asm__("s_0836efc0");
-extern const char s_disconnectedSco[] __asm__("s_0836efd8");
-
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_CreateEvnt(const char *dest, const char *name, void **evt) __asm__("FUN_08048ab8");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("FUN_08048c94");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_CreateEvnt(const char *dest, const char *name, void **evt) __asm__("GCFStruct_CreateEvnt");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("MsgQueue_SendMsg");
 int BssHspgw_IoRead(struct BssHspgwConn *c) __asm__("FUN_081b84ec");
 
 int BssHspgw_Callback(struct BssHspgwEvent *ev, struct BssHspgwConn *c) __asm__("FUN_081b8e08");
 
 static void Disconnected(struct BssHspgwConn *c, struct BssHspgwEvent *ev)
 {
-    BssHspgw_RespondCall(c, 6, key_error, s_readErrNone);
+    BssHspgw_RespondCall(c, 6, "error", "READ_ERROR_NONE");
     if (c->entry[7] != 0)
-        BssHspgw_RespondCall(c, 7, key_error, s_writeErrNone);
+        BssHspgw_RespondCall(c, 7, "error", "WRITE_ERROR_NONE");
     if (ev->type == 5) {
         if (c->entry[3] != 0)
-            BssHspgw_RespondCall(c, 3, key_result, s_ok);
+            BssHspgw_RespondCall(c, 3, "result", "BSS_HSPGW_OK");
         else if (c->entry[1] != 0)
-            BssHspgw_RespondCall(c, 1, key_result, s_ok);
+            BssHspgw_RespondCall(c, 1, "result", "BSS_HSPGW_OK");
         else if (c->entry[0] != 0)
-            BssHspgw_RespondCall(c, 0, key_result, s_errDefault);
+            BssHspgw_RespondCall(c, 0, "result", "BSS_HSPGW_ERROR_DEFAULT");
         else {
             void *evt = 0;
             const char *reason;
 
             switch (ev->u.reason) {
             case 19:
-                reason = s_reasonRemote;
+                reason = "BSS_DISCONNECT_REASON_REMOTE_TERMINATION";
                 break;
             case 8:
-                reason = s_reasonLinkLoss;
+                reason = "BSS_DISCONNECT_REASON_LINK_LOSS";
                 break;
             case 22:
-                reason = s_reasonLocal;
+                reason = "BSS_DISCONNECT_REASON_LOCAL_TERMINATION";
                 break;
             default:
-                reason = s_reasonOther;
+                reason = "BSS_DISCONNECT_REASON_OTHER";
                 break;
             }
-            if (GCFStruct_CreateEvnt(c->dest, s_disconnected, &evt) == 0) {
-                GCFStruct_AppendIntFV(evt, key_handle, c->id);
-                BssHspgw_SendGCFResp(c->module, evt, key_reason, reason);
+            if (GCFStruct_CreateEvnt(c->dest, "BSS_HSPGW_DISCONNECTED", &evt) == 0) {
+                GCFStruct_AppendIntFV(evt, "handle", c->id);
+                BssHspgw_SendGCFResp(c->module, evt, "reason", reason);
             }
             evt = 0;
         }
@@ -137,14 +120,14 @@ int BssHspgw_Callback(struct BssHspgwEvent *ev, struct BssHspgwConn *c)
         return 1;
     switch (ev->type) {
     case 2:
-        res = s_ok;
+        res = "BSS_HSPGW_OK";
         if (ev->type == 2) {
             if (c->entry[2] != 0) {
-                GCFStruct_AppendIntFV(c->entry[2], key_handle, c->id);
-                BssHspgw_RespondCall(c, 2, key_result, res);
+                GCFStruct_AppendIntFV(c->entry[2], "handle", c->id);
+                BssHspgw_RespondCall(c, 2, "result", res);
             } else if (c->entry[0] != 0) {
-                GCFStruct_AppendIntFV(c->entry[0], key_handle, c->id);
-                BssHspgw_RespondCall(c, 0, key_result, res);
+                GCFStruct_AppendIntFV(c->entry[0], "handle", c->id);
+                BssHspgw_RespondCall(c, 0, "result", res);
             }
         }
         c->connected = 1;
@@ -152,8 +135,8 @@ int BssHspgw_Callback(struct BssHspgwEvent *ev, struct BssHspgwConn *c)
         break;
     case 3:
         if (c->connected == 0 && ev->type == 3 && c->entry[0] != 0) {
-            GCFStruct_AppendIntFV(c->entry[0], key_handle, 0);
-            BssHspgw_RespondCall(c, 0, key_result, s_errDefault);
+            GCFStruct_AppendIntFV(c->entry[0], "handle", 0);
+            BssHspgw_RespondCall(c, 0, "result", "BSS_HSPGW_ERROR_DEFAULT");
             io_close(c->io);
             internStarRec_PAL_free(c->dest);
             BssHspgw_ClearQueue(c);
@@ -166,10 +149,10 @@ int BssHspgw_Callback(struct BssHspgwEvent *ev, struct BssHspgwConn *c)
         c->connected = 0;
         break;
     case 6:
-        BssHspgw_RespondCall(c, 7, key_error, s_writeErrNone);
+        BssHspgw_RespondCall(c, 7, "error", "WRITE_ERROR_NONE");
         break;
     case 7:
-        BssHspgw_RespondCall(c, 7, key_error, s_writeErrDefault);
+        BssHspgw_RespondCall(c, 7, "error", "WRITE_ERROR_DEFAULT");
         break;
     case 8:
         DataReceived(c, ev);
@@ -177,12 +160,12 @@ int BssHspgw_Callback(struct BssHspgwEvent *ev, struct BssHspgwConn *c)
     case 10:
         if (ev->type == 10) {
             if (c->entry[4] != 0)
-                BssHspgw_RespondCall(c, 4, key_result, s_ok);
+                BssHspgw_RespondCall(c, 4, "result", "BSS_HSPGW_OK");
             else {
                 void *evt = 0;
 
-                if (GCFStruct_CreateEvnt(c->dest, s_connectedSco, &evt) == 0) {
-                    GCFStruct_AppendIntFV(evt, key_handle, c->id);
+                if (GCFStruct_CreateEvnt(c->dest, "BSS_HSPGW_CONNECTED_SCO", &evt) == 0) {
+                    GCFStruct_AppendIntFV(evt, "handle", c->id);
                     if (CDispatcher_SendGCFStruct2Router((void *)((struct BssHspgwInst *)c->module)->f0, evt) != 0)
                         GCFStruct_FreeGCFStruct(evt);
                 }
@@ -193,12 +176,12 @@ int BssHspgw_Callback(struct BssHspgwEvent *ev, struct BssHspgwConn *c)
     case 12:
         if (ev->type == 12) {
             if (c->entry[5] != 0)
-                BssHspgw_RespondCall(c, 5, key_result, s_ok);
+                BssHspgw_RespondCall(c, 5, "result", "BSS_HSPGW_OK");
             else {
                 void *evt = 0;
 
-                if (GCFStruct_CreateEvnt(c->dest, s_disconnectedSco, &evt) == 0) {
-                    GCFStruct_AppendIntFV(evt, key_handle, c->id);
+                if (GCFStruct_CreateEvnt(c->dest, "BSS_HSPGW_DISCONNECTED_SCO", &evt) == 0) {
+                    GCFStruct_AppendIntFV(evt, "handle", c->id);
                     if (CDispatcher_SendGCFStruct2Router((void *)((struct BssHspgwInst *)c->module)->f0, evt) != 0)
                         GCFStruct_FreeGCFStruct(evt);
                 }
@@ -208,7 +191,7 @@ int BssHspgw_Callback(struct BssHspgwEvent *ev, struct BssHspgwConn *c)
         break;
     case 11:
         if (ev->type == 11 && c->entry[4] != 0)
-            BssHspgw_RespondCall(c, 4, key_result, s_errDefault);
+            BssHspgw_RespondCall(c, 4, "result", "BSS_HSPGW_ERROR_DEFAULT");
         break;
     }
     return c->f48;

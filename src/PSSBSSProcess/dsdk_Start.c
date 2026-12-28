@@ -41,25 +41,22 @@ struct dsdk {
     unsigned short sessionId;
 };
 
-extern const char dsdk_hdrTmpl[] __asm__("d_082a5cf9+247");
-extern const char dsdk_opsTmpl[] __asm__("d_082a5cf9+227");
-extern const char dsdk_cfgTmpl[] __asm__("d_082a5cbb+5");
-extern const char dsdk_opsData[] __asm__("d_082a5cac");
-extern const char dsdk_path[] __asm__("s_082a5cb0");
-extern const char dsdk_cfgData[] __asm__("d_082a5cbb+1");
-extern const struct dsdk_pair dsdk_pairTmpl __asm__("d_082a5bb9+3");
+extern const char dsdk_hdrTmpl[] __asm__("d_082a5df0");
+extern const char dsdk_opsTmpl[] __asm__("d_082a5ddc");
+extern const char dsdk_cfgTmpl[] __asm__("d_082a5cc0");
+extern const struct dsdk_pair dsdk_pairTmpl __asm__("d_082a5bbc");
 
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int sml_Init(struct dsdk *d, void **sml) __asm__("FUN_080b29f8");
 int sml_Reset(void *sml, int a, int b) __asm__("FUN_080b2b84");
 int sml_Configure(void *sml, struct dsdk_cfg *cfg, struct dsdk_pair *pair) __asm__("FUN_080b2df8");
-int StarRec_PAL_SemaInit(void *sema, int value) __asm__("FUN_08047120");
-int StarRec_PAL_SemaDeInit(void **s) __asm__("FUN_080480a8");
-int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadCreate(void *thread, void *(*func)(struct dsdk *), void *arg) __asm__("FUN_08048984");
+int StarRec_PAL_SemaInit(void *sema, int value) __asm__("StarRec_PAL_SemaInit");
+int StarRec_PAL_SemaDeInit(void **s) __asm__("StarRec_PAL_SemaDeInit");
+int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadCreate(void *thread, void *(*func)(struct dsdk *), void *arg) __asm__("StarRec_PAL_ThreadCreate");
 void *dsdk_Thread(struct dsdk *d) __asm__("FUN_080908ac");
 
 int dsdk_Start(struct dsdk *d, const char *name, const int *mode) __asm__("FUN_080905f0");
@@ -82,7 +79,7 @@ int dsdk_Start(struct dsdk *d, const char *name, const int *mode)
         if (*mode == 2)
             d->f24 = 1;
         memcpy(&d->ops64, dsdk_opsTmpl, 20);
-        d->ops64.f8 = dsdk_opsData;
+        d->ops64.f8 = "/";
         StarRec_PAL_strncpy(d->name, name, 18);
         *(d->name + 17) = 0;
         d->ops64.name = d->name;
@@ -92,13 +89,13 @@ int dsdk_Start(struct dsdk *d, const char *name, const int *mode)
             ret = 0;
         else {
             memcpy(&d->cfg, dsdk_cfgTmpl, sizeof(d->cfg));
-            d->cfg.path = dsdk_path;
+            d->cfg.path = "./Contacts";
             switch (*mode) {
             case 2:
                 d->cfg.f8 = 0;
                 break;
             case 4:
-                d->cfg.f8 = dsdk_cfgData;
+                d->cfg.f8 = "";
                 break;
             default:
                 d->cfg.f8 = 0;

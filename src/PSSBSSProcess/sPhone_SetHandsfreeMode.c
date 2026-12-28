@@ -23,17 +23,11 @@ struct sPhone {
     int fa8;
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int EventMgr_Send(void *mgr, const char *name, void *data, void *composeFunc) __asm__("FUN_080483b8");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int EventMgr_Send(void *mgr, const char *name, void *data, void *composeFunc) __asm__("EventMgr_Send");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sPhone_HandsfreeEventComposeFunc(void *gcf, void *p) __asm__("FUN_08137c68");
 int sPhone_SetHandsfreeMode(struct sPhone *p, int mode) __asm__("FUN_081290d0");
-
-extern const char hf_off[] __asm__("s_0831799c");
-extern const char audio_on[] __asm__("s_08321788");
-extern const char hf_on[] __asm__("s_08321798");
-extern const char ev_handsfree[] __asm__("s_08317764");
-extern const char msg_shSend[] __asm__("s_083217ac");
 
 int sPhone_SetHandsfreeMode(struct sPhone *p, int mode)
 {
@@ -43,19 +37,19 @@ int sPhone_SetHandsfreeMode(struct sPhone *p, int mode)
 
     if (p == 0)
         err = 1;
-    hf = hf_off;
+    hf = "PHONE_HANDSFREE_OFF";
     if (p->fa4 == 1) {
         if (p->fa8 == 0 && (mode == 1 || p->fa0 == 1))
-            hf = hf_on;
-    } else if (StarRec_PAL_strcmp(p->audioMode, audio_on) == 0 && (mode == 1 || p->fa0 == 1)
+            hf = "PHONE_HANDSFREE_ON";
+    } else if (StarRec_PAL_strcmp(p->audioMode, "PHONE_AUDIO_ON") == 0 && (mode == 1 || p->fa0 == 1)
                && (p->call[p->curCall].state != 4 || p->f88 != 0))
-        hf = hf_on;
+        hf = "PHONE_HANDSFREE_ON";
     if (StarRec_PAL_strcmp(p->handsfreeMode, hf) != 0) {
         p->handsfreeMode = hf;
-        r = EventMgr_Send(p->eventMgr, ev_handsfree, p, sPhone_HandsfreeEventComposeFunc);
+        r = EventMgr_Send(p->eventMgr, "PHONE_EV_HANDSFREE", p, sPhone_HandsfreeEventComposeFunc);
         if (r != 0 && r != 3) {
             err = 1;
-            CDispatcher_SendError2Router(p->owner, msg_shSend);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SetHandsfreeMode(): EventMgr_Send() failed.");
         }
     }
     return err;

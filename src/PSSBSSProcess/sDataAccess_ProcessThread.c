@@ -8,8 +8,8 @@ struct DataAccess {
     unsigned int cycleTime;
 };
 
-int StarRec_PAL_SemaWait(void *sema) __asm__("FUN_08047dd0");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
+int StarRec_PAL_SemaWait(void *sema) __asm__("StarRec_PAL_SemaWait");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 int sDataAccess_ProtocolProcess(struct DataAccess *self) __asm__("FUN_08062b94");
 int sDataAccess_ProcessThread(void *arg) __asm__("FUN_0806253c");
 

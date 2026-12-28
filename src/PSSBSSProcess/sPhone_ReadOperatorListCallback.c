@@ -27,14 +27,14 @@ struct sPhone {
     int paused;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-struct GcfS; int GCFStruct_CreateRespHeader(void *req, struct GcfS **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_InitListFV(void **list, const char *ident) __asm__("FUN_08048738");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+struct GcfS; int GCFStruct_CreateRespHeader(void *req, struct GcfS **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_InitListFV(void **list, const char *ident) __asm__("GCFStruct_InitListFV");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPhone_SendReadOperatorListResp(struct sPhone *p, void *gcf, int count, void *stateList, void *codeList,
                                     void *nameList, void *shortNameList, const char *reason,
                                     const char *result) __asm__("FUN_081264a4");
@@ -43,33 +43,11 @@ int ResponseMgr_Remove(void *mgr, void *resp) __asm__("FUN_0813efc4");
 int GPhone_Execute(void *phone, struct sPhoneCmd *cmd, int id) __asm__("FUN_081591c8");
 int sPhone_ReadOperatorListCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_081265c4");
 
-extern const char msg_olInvalid[] __asm__("s_0831e6cc");
-extern const char msg_olType[] __asm__("s_0831e700");
-extern const char msg_olRespHeader[] __asm__("s_0831e73c");
-extern const char str_maxCount[] __asm__("s_0831e2d4");
-extern const char msg_olGetString[] __asm__("s_0831e784");
-extern const char msg_olNotOpen[] __asm__("s_0831e7d0");
-extern const char msg_olPaused[] __asm__("s_0831e808");
-extern const char msg_olCalloc[] __asm__("s_0831e83c");
-extern const char msg_olRespAdd[] __asm__("s_0831e87c");
-extern const char msg_olExecute[] __asm__("s_0831e8bc");
-extern const char str_stateList[] __asm__("s_0831e8f8");
-extern const char str_codeList[] __asm__("s_0831e904");
-extern const char str_nameList[] __asm__("s_0831e910");
-extern const char str_shortNameList[] __asm__("s_0831e91c");
-extern const char res_reasonUnknown[] __asm__("s_08319278");
-extern const char msg_olInitList[] __asm__("s_0831e92c");
-extern const char msg_olResp[] __asm__("s_0831e970");
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char res_notOpen[] __asm__("s_083190a0");
-extern const char res_notAllowed[] __asm__("s_083190e0");
-extern const char res_paramError[] __asm__("s_08319054");
-
 int sPhone_ReadOperatorListCallback(void *handle, struct GcfMsg *msg)
 {
     int err = 0;
     struct sPhoneCmd cmd;
-    const char *result = res_ok;
+    const char *result = "PHONE_RESULT_OK";
     struct GcfS *resp = 0;
     int *maxCount = 0;
     int respId = 0;
@@ -84,10 +62,10 @@ int sPhone_ReadOperatorListCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_olInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_ReadOperatorListCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_olType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_ReadOperatorListCallback(): invalid message type.");
             err = 1;
         } else {
             cmd.type = 36;
@@ -95,28 +73,33 @@ int sPhone_ReadOperatorListCallback(void *handle, struct GcfMsg *msg)
             cmd.id = 0;
             cmd.flags = 0;
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_olRespHeader);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ReadOperatorListCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
-            } else if (GCFStruct_GetInteger(msg, str_maxCount, &maxCount) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_olGetString);
-                result = res_paramError;
+            } else if (GCFStruct_GetInteger(msg, "max_count", &maxCount) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ReadOperatorListCallback(): GCFStruct_GetString(max_count) failed.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             } else if (p->notOpen != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_olNotOpen);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ReadOperatorListCallback(): phone not opened.");
 { register int k __asm__ ("r10"); __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (err) : "r" (k)); }
-                result = res_notOpen;
+                result = "PHONE_RESULT_NOT_OPEN";
             } else if (p->paused != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_olPaused);
-                result = res_notAllowed;
+                CDispatcher_SendError2Router(p->owner, "sPhone_ReadOperatorListCallback(): driver paused.");
+                result = "PHONE_RESULT_NOT_ALLOWED";
             } else if ((cmd.u.list = internStarRec_PAL_calloc(*maxCount, 48)) == 0) {
-                CDispatcher_SendError2Router(p->owner, msg_olCalloc);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ReadOperatorListCallback(): StarRec_PAL_calloc() failed.");
                 err = 1;
             } else {
                 cmd.max.p = (void *)(unsigned int)(unsigned short)*maxCount;
                 if (ResponseMgr_Add(p->respMgr, resp, &respId) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_olRespAdd);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ReadOperatorListCallback(): ResponseMgr_Add() failed.");
                     err = 1;
                 } else if (GPhone_Execute(p->phone, &cmd, respId) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_olExecute);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ReadOperatorListCallback(): GPhone_Execute() failed.");
                     ResponseMgr_Remove(p->respMgr, resp);
                     err = 1;
                 }
@@ -128,16 +111,18 @@ int sPhone_ReadOperatorListCallback(void *handle, struct GcfMsg *msg)
                 }
                 if (resp != 0)
                     GCFStruct_FreeGCFStruct(resp);
-            } else if (StarRec_PAL_strcmp(result, res_ok) != 0) {
-                if (GCFStruct_InitListFV(&stateList, str_stateList) != 0
-                    || GCFStruct_InitListFV(&codeList, str_codeList) != 0
-                    || GCFStruct_InitListFV(&nameList, str_nameList) != 0
-                    || GCFStruct_InitListFV(&shortNameList, str_shortNameList) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_olInitList);
+            } else if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") != 0) {
+                if (GCFStruct_InitListFV(&stateList, "state_list") != 0
+                    || GCFStruct_InitListFV(&codeList, "code_list") != 0
+                    || GCFStruct_InitListFV(&nameList, "name_list") != 0
+                    || GCFStruct_InitListFV(&shortNameList, "short_name_list") != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ReadOperatorListCallback(): GCFStruct_InitListFV() failed.");
                     err = 1;
                 } else if (sPhone_SendReadOperatorListResp(p, resp, 0, stateList, codeList, nameList, shortNameList,
-                                                           res_reasonUnknown, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_olResp);
+                                                           "PHONE_REASON_UNKNOWN", result) != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ReadOperatorListCallback(): sPhone_SendReadOperatorListResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                     err = 1;
                 }

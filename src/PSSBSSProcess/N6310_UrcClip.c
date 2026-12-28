@@ -17,7 +17,7 @@ struct N6310 {
 };
 
 void FUN_081a2578(void *c, char **p, int *status, int (*conv)(), struct HfpClip **clip, int a, int b) __asm__("FUN_081a2578");
-int gsm0_To_utf8() __asm__("FUN_08046e9c");
+int gsm0_To_utf8() __asm__("gsm0_To_utf8");
 int GPhoneInd_GetValue(void *ind, unsigned int n) __asm__("FUN_08167ae4");
 int GPhoneInd_IsKnown(void *ind, unsigned int n) __asm__("FUN_08167afc");
 int GPhoneSrv_SetLine(struct GPhoneSrv *d, int idx, const char *number, unsigned int type, const char *name) __asm__("FUN_0815c270");

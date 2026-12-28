@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "muxchan.h"
 
 void MuxChan_SetRemoteMSC(struct MuxChan *c, unsigned char msc) __asm__("FUN_0815d530");

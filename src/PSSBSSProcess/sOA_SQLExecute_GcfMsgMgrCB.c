@@ -15,19 +15,15 @@ struct OA_sqlCall {
     int result;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int ObjectAccessCore_SQLBegin(void *db) __asm__("FUN_0807a330");
 int ObjectAccessCore_SQLExecute(void *db, char *sql, void **rows, int *rowCount, int *colCount) __asm__("FUN_0807a354");
 int ObjectAccessCore_SQLFree(void *db, void *rows) __asm__("FUN_0807a40c");
 int sOA_SQLExecute_SysCallResp(struct OA_sqlCall *pData) __asm__("FUN_0806ca3c");
 void sOA_SQLExecute_GcfMsgMgrCB(void *pCtx, int cmd) __asm__("FUN_0806cd04");
-
-extern const char msg_respFailed[] __asm__("s_082730e8");
-extern const char msg_aborted[] __asm__("s_0827313c");
-extern const char msg_discarded[] __asm__("s_0827318c");
 
 void sOA_SQLExecute_GcfMsgMgrCB(void *pCtx, int cmd)
 {
@@ -41,14 +37,18 @@ void sOA_SQLExecute_GcfMsgMgrCB(void *pCtx, int cmd)
             if (pData->result == 1)
                 pData->result = ObjectAccessCore_SQLExecute(pData->pOA->db, pData->sql, &pData->rows, &pData->rowCount, &pData->colCount);
             if (sOA_SQLExecute_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_SQLExecute_GcfMsgMgrCB(), function call sOA_SQLExecute_SysCallResp() failed.");
         } else if (cmd == 2) {
             pData->result = 11;
             if (sOA_SQLExecute_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_aborted);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_SQLExecute_GcfMsgMgrCB(), function call sOA_SQLExecute_SysCallResp() failed.");
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_SQLExecute_GcfMsgMgrCB(), system call <object access>_SQLExecute aborted.");
         } else
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_SQLExecute_GcfMsgMgrCB(), system call <object access>_SQLExecute discarded.");
     }
     if (pData->pRespGCFStruct != 0)
         GCFStruct_FreeGCFStruct(pData->pRespGCFStruct);

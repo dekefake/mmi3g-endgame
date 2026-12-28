@@ -21,13 +21,12 @@ struct dss_open {
     void *ctx;
 };
 
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 int FbusPhonet_Init(void *p, void *notify, void *write, void *ctx, unsigned int mode) __asm__("FUN_080c3318");
 void fbusTransport_Notify(void) __asm__("FUN_080c2a58");
 void fbusTransport_Write(void) __asm__("FUN_080c2d58");
 void fbusTransport_ReadCb(void) __asm__("FUN_080c2de4");
 void *_dss_io_open(const char *path, struct dss_open *o) __asm__("FUN_080bd0e0");
-extern const char fbusTransport_path[] __asm__("s_082e3a38");
 
 int fbusTransport_Open(void *h, const char *name, void *cb, void *ctx) __asm__("FUN_080c2778");
 
@@ -56,7 +55,7 @@ int fbusTransport_Open(void *h, const char *name, void *cb, void *ctx)
     FbusPhonet_Init(t->phonet, fbusTransport_Notify, fbusTransport_Write, t, 0);
     o.drv = fbusTransport_ReadCb;
     o.ctx = t;
-    t->fd = _dss_io_open(fbusTransport_path, &o);
+    t->fd = _dss_io_open("/dev/bt/fbus/dev0", &o);
     if (t->fd == 0)
         return 3;
     return 0;

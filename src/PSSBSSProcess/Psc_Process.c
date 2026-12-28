@@ -105,7 +105,7 @@ struct PscMsg {
 
 struct PscMap {
     int key;
-    int val;
+    void (*val)();
 };
 
 typedef void (*PscUrcFn)(struct Psc *d, char **line, int *status);
@@ -120,31 +120,25 @@ enum PscCode {
     PSC_CODE_DIAL = 10
 };
 
-extern const struct PscMap psc_reqMap[] __asm__("d_083b2c05+0xef3");
-extern const struct PscMap psc_cmdMap[] __asm__("d_083b2c05+0xdeb");
-extern const struct PscMap psc_cmd2Map[] __asm__("d_083b2c05+0xddb");
-extern const struct PscUrc psc_urcs[] __asm__("d_083b2c05+0x1063");
-extern const struct PscStep psc_seq0[] __asm__("d_083b2c05+0x147b");
-extern const struct PscStep psc_seq1[] __asm__("d_083b2c05+0x141b");
-extern const struct PscStep psc_seq2[] __asm__("d_083b2c05+0x13bb");
-extern const struct PscStep psc_seq3[] __asm__("d_083b2c05+0x12fb");
-extern const struct PscStep psc_seq4[] __asm__("d_083b2c05+0x12e3");
-extern const struct PscStep psc_seq5[] __asm__("d_083b2c05+0x11f3");
-extern const struct PscStep psc_seq6[] __asm__("d_083b2c05+0x11c3");
-extern const char s_psc_noSim[] __asm__("s_08357d54");
-extern const char s_psc_noSim2[] __asm__("s_08357d7c");
-extern const char s_psc_timeout[] __asm__("s_08357da4");
-extern const char s_psc_ping[] __asm__("s_08357dd0");
+extern const struct PscMap psc_reqMap[] __asm__("d_083b3af8");
+extern const struct PscMap psc_cmdMap[] __asm__("d_083b39f0");
+extern const struct PscStep psc_seq0[] __asm__("d_083b4080");
+extern const struct PscStep psc_seq1[] __asm__("d_083b4020");
+extern const struct PscStep psc_seq2[] __asm__("d_083b3fc0");
+extern const struct PscStep psc_seq3[] __asm__("d_083b3f00");
+extern const struct PscStep psc_seq4[] __asm__("d_083b3ee8");
+extern const struct PscStep psc_seq5[] __asm__("d_083b3df8");
+extern const struct PscStep psc_seq6[] __asm__("d_083b3dc8");
 
 int Psc_MapLookup(int key, const struct PscMap *m) __asm__("FUN_08180768");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_printf(const char *fmt, ...) __asm__("FUN_080471c8");
-unsigned int StarRec_PAL_GetTickCount(void) __asm__("FUN_080490bc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_printf(const char *fmt, ...) __asm__("StarRec_PAL_printf");
+unsigned int StarRec_PAL_GetTickCount(void) __asm__("StarRec_PAL_getCurrentTime");
 int pdu_InitString(void *pdu, const char *str, int flag) __asm__("FUN_08159bcc");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
@@ -169,6 +163,104 @@ unsigned char *Psc_FrameGet(struct Psc *d) __asm__("FUN_08186d7c");
 void Psc_ApplyFlags(struct Psc *d) __asm__("FUN_08186f6c");
 unsigned short Psc_RunStep(struct Psc *d, struct PscJob *job, const struct PscStep *step) __asm__("FUN_08181a64");
 int Psc_Process(struct Psc *d, struct GPhoneReq *req) __asm__("FUN_0818778c");
+
+void Psc_PbLoad() __asm__("FUN_08182ad4");
+
+struct PscMap psc_cmd2Map[] __asm__("d_083b39e0") = {
+    { 85, Psc_PbLoad },
+    { 0 },
+};
+
+void Psc_UrcBsir() __asm__("FUN_081838fc");
+void Psc_UrcCcfc() __asm__("FUN_08183994");
+void Psc_UrcCcwa() __asm__("FUN_08183a7c");
+void Psc_UrcCeer() __asm__("FUN_08183b04");
+void Psc_UrcCiev() __asm__("FUN_08183bcc");
+void Psc_UrcCind() __asm__("FUN_08183cc4");
+void Psc_UrcClcc() __asm__("FUN_08183dfc");
+void Psc_UrcClip() __asm__("FUN_08184048");
+void Psc_UrcClir() __asm__("FUN_081840d8");
+void Psc_UrcCmeError() __asm__("FUN_08185af8");
+void Psc_UrcCmsError() __asm__("FUN_08185bb4");
+void Psc_UrcCmgl() __asm__("FUN_08184164");
+void Psc_UrcCmgr() __asm__("FUN_08184280");
+void Psc_UrcPmgr() __asm__("FUN_0818449c");
+void Psc_UrcCmgs() __asm__("FUN_081846d8");
+void Psc_UrcCmgw() __asm__("FUN_08184740");
+void Psc_UrcCmss() __asm__("FUN_081847a8");
+void Psc_UrcCmti() __asm__("FUN_08184810");
+void Psc_UrcCmut() __asm__("FUN_081848d8");
+void Psc_UrcColp() __asm__("FUN_08184930");
+void Psc_UrcColr() __asm__("FUN_08184968");
+void Psc_UrcCops() __asm__("FUN_081849d4");
+void Psc_UrcCpas() __asm__("FUN_08184b0c");
+void Psc_UrcCpbr() __asm__("FUN_08184b4c");
+void Psc_UrcMpbr() __asm__("FUN_08184cd4");
+void Psc_UrcPpbl() __asm__("FUN_081855d4");
+void Psc_UrcCpbs() __asm__("FUN_08184eac");
+void Psc_UrcCpin() __asm__("FUN_08184fb8");
+void Psc_UrcCpms() __asm__("FUN_081850f0");
+void Psc_UrcCreg() __asm__("FUN_081852ec");
+void Psc_UrcCsq() __asm__("FUN_08185398");
+void Psc_UrcCusd() __asm__("FUN_08185410");
+void Psc_UrcCscs() __asm__("FUN_081854ac");
+void Psc_UrcCsvm() __asm__("FUN_08185548");
+void Psc_UrcBusy() __asm__("FUN_0818395c");
+void Psc_UrcError() __asm__("FUN_081857c8");
+void Psc_UrcNoAnswer() __asm__("FUN_0818582c");
+void Psc_UrcNoCarrier() __asm__("FUN_081858a4");
+void Psc_UrcNoDialtone() __asm__("FUN_0818592c");
+void Psc_UrcOk() __asm__("FUN_08185964");
+void Psc_UrcPrompt() __asm__("FUN_08185a5c");
+void Psc_UrcConnect() __asm__("FUN_081859c8");
+void Psc_UrcCring() __asm__("FUN_08185ad4");
+
+struct PscUrc psc_urcs[] __asm__("d_083b3c68") = {
+    { "+BSIR:", Psc_UrcBsir },
+    { "+CCFC:", Psc_UrcCcfc },
+    { "+CCWA:", Psc_UrcCcwa },
+    { "+CEER:", Psc_UrcCeer },
+    { "+CIEV:", Psc_UrcCiev },
+    { "+CIND:", Psc_UrcCind },
+    { "+CLCC:", Psc_UrcClcc },
+    { "+CLIP:", Psc_UrcClip },
+    { "+CLIR:", Psc_UrcClir },
+    { "+CME ERROR:", Psc_UrcCmeError },
+    { "+CMS ERROR:", Psc_UrcCmsError },
+    { "+CMGL:", Psc_UrcCmgl },
+    { "+CMGR:", Psc_UrcCmgr },
+    { "+PMGR:", Psc_UrcPmgr },
+    { "+CMGS:", Psc_UrcCmgs },
+    { "+CMGW:", Psc_UrcCmgw },
+    { "+CMSS:", Psc_UrcCmss },
+    { "+CMTI:", Psc_UrcCmti },
+    { "+CMUT:", Psc_UrcCmut },
+    { "+COLP:", Psc_UrcColp },
+    { "+COLR:", Psc_UrcColr },
+    { "+COPS:", Psc_UrcCops },
+    { "+CPAS:", Psc_UrcCpas },
+    { "+CPBR:", Psc_UrcCpbr },
+    { "+MPBR:", Psc_UrcMpbr },
+    { "+PPBL:", Psc_UrcPpbl },
+    { "+CPBS:", Psc_UrcCpbs },
+    { "+CPIN:", Psc_UrcCpin },
+    { "+CPMS:", Psc_UrcCpms },
+    { "+CREG:", Psc_UrcCreg },
+    { "+CSQ:", Psc_UrcCsq },
+    { "+CUSD:", Psc_UrcCusd },
+    { "+CSCS:", Psc_UrcCscs },
+    { "+CSVM:", Psc_UrcCsvm },
+    { "BUSY", Psc_UrcBusy },
+    { "ERROR", Psc_UrcError },
+    { "NO ANSWER", Psc_UrcNoAnswer },
+    { "NO CARRIER", Psc_UrcNoCarrier },
+    { "NO DIALTONE", Psc_UrcNoDialtone },
+    { "OK", Psc_UrcOk },
+    { "> ", Psc_UrcPrompt },
+    { "CONNECT", Psc_UrcConnect },
+    { "+CRING: VOICE", Psc_UrcCring },
+    { 0 },
+};
 
 static void Psc_HandleReq(struct Psc *d, struct GPhoneReq *req)
 {
@@ -201,7 +293,7 @@ static void Psc_HandleReq(struct Psc *d, struct GPhoneReq *req)
             if (f > 1 || (unsigned int)(d->req.code - 79) <= 5)
                 fn(d, &d->req);
             else {
-                StarRec_PAL_printf(s_psc_noSim);
+                StarRec_PAL_printf("PA: PSC: PHONE_RESULT_NOT_ALLOWED 1\n");
                 GPhoneSrv_Dispatch(d->srv, &d->req, 3, 0);
             }
         } else
@@ -213,7 +305,7 @@ static void Psc_HandleReq(struct Psc *d, struct GPhoneReq *req)
             if (s == 5)
                 fn(d, &d->req2);
             else {
-                StarRec_PAL_printf(s_psc_noSim2);
+                StarRec_PAL_printf("PA: PSC: PHONE_RESULT_NOT_ALLOWED 2\n");
                 GPhoneSrv_Dispatch(d->srv, &d->req2, 3, 0);
                 d->f394 = 0;
             }
@@ -339,10 +431,10 @@ static void Psc_Poll(struct Psc *d)
             cb(d, 2);
         if (d->f1b8 == 3) {
             if (d->retries > 24) {
-                StarRec_PAL_printf(s_psc_timeout);
+                StarRec_PAL_printf("PA: --- PHONE_POWERSTATE_ERROR - 1 --- \n");
                 GPhoneSrv_SetSimState(d->srv, 6);
             } else if (d->job48c.state == 0) {
-                d->job48c.cmd = s_psc_ping;
+                d->job48c.cmd = "AT\r";
                 d->job48c.cb = 0;
                 GPhoneTask_Add(d->task, &d->job48c, 5000, 0, 500);
             }

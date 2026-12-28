@@ -16,7 +16,7 @@ int sqlite3_create_collation(sqlite3 *db, const char *name, int enc, void *arg,
 char *sqlite3_mprintf(const char *fmt, ...);
 int sqlite3_busy_timeout(sqlite3 *db, int ms);
 void sqlite3_free_table(char **result);
-int StarRec_PAL_sscanf(const char *s, const char *fmt, ...) __asm__("FUN_0804920c");
+int StarRec_PAL_sscanf(const char *s, const char *fmt, ...) __asm__("StarRec_PAL_sscanf");
 
 int Unidb_GetDb(int id, sqlite3 **db) __asm__("FUN_080b4570");
 int Unidb_MapResult(int rc) __asm__("FUN_080b4498");
@@ -34,9 +34,6 @@ int Unidb_CreateCollation(int id, const char *name, int enc, void *arg,
 char *Unidb_Quote(const char *s) __asm__("FUN_080b4e64");
 int Unidb_SetBusyTimeout(int id, const char *opt) __asm__("FUN_080b4e8c");
 void Unidb_FreeTable(char **result) __asm__("FUN_080b4ef8");
-
-extern const char fmt_quote[] __asm__("d_082d35bc");
-extern const char fmt_busyTimeout[] __asm__("s_082d35c0");
 
 long long Unidb_LastInsertRowid(int id)
 {
@@ -145,7 +142,7 @@ char *Unidb_Quote(const char *s)
     char *ret = 0;
 
     if (s != 0)
-        ret = sqlite3_mprintf(fmt_quote, s);
+        ret = sqlite3_mprintf("%q", s);
     return ret;
 }
 
@@ -159,7 +156,7 @@ int Unidb_SetBusyTimeout(int id, const char *opt)
         ret = 102;
     else if (opt != 0) {
         ms = 0;
-        if (StarRec_PAL_sscanf(opt, fmt_busyTimeout, &ms) == 1)
+        if (StarRec_PAL_sscanf(opt, "BUSY_TIMEOUT=%d", &ms) == 1)
             if (sqlite3_busy_timeout(db, ms) == 0)
                 ret = 0;
             else

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sap.h"
 
-extern const char msg_found_pending[] __asm__("s_083838d0");
-
 int sap_findPendingCall(struct sap_module *self, struct gcf_header *msg, int slot, struct sap **out)
 {
     int ret = 1;
@@ -17,7 +15,7 @@ int sap_findPendingCall(struct sap_module *self, struct gcf_header *msg, int slo
         if (self->instances[i].state == 1 && call != 0) {
             sap_getTransaction(self, call, &pending);
             if (transaction == pending) {
-                sap_trace(0, 0, msg_found_pending);
+                sap_trace(0, 0, "found instance with pending call");
                 ret = 0;
                 *out = &self->instances[i];
                 break;

@@ -76,7 +76,7 @@ struct MdsMsg {
 
 struct MdsMap {
     int key;
-    int val;
+    void (*val)();
 };
 
 struct MdsUrc {
@@ -92,16 +92,6 @@ typedef void (*MdsReqFn)(struct Mds *d, struct GPhoneReq *req);
 
 extern const struct MdsMap mds_reqMap[] __asm__("d_083b3440");
 extern const struct MdsMap mds_cmdMap[] __asm__("d_083b32d8");
-extern const struct MdsMap mds_cmd2Map[] __asm__("d_083b32c8");
-extern const struct MdsMap mds_cmd3Map[] __asm__("d_083b32b8");
-extern const struct MdsUrc mds_urcs[] __asm__("d_083b3460");
-extern const char s_mds_ok[] __asm__("d_08356d4c");
-extern const char s_mds_error[] __asm__("d_08356d20");
-extern const char s_mds_noCarrier[] __asm__("d_08357204");
-extern const char s_mds_noDialtone[] __asm__("d_08357210");
-extern const char s_mds_ping[] __asm__("d_0835721c");
-extern const char s_mds_wake[] __asm__("d_08356e8c");
-extern const char s_mds_at[] __asm__("d_08356e28");
 
 int Mds_MapLookup(int key, const struct MdsMap *m) __asm__("FUN_08178820");
 void Mds_UrcOk(struct Mds *h, char **line, int *status) __asm__("FUN_0817b900");
@@ -110,12 +100,12 @@ void GPhoneSms_ParseCmtPdu(struct GPhoneSms *s, char **line, int *status) __asm_
 int pdu_InitString(void *pdu, const char *str, int flag) __asm__("FUN_08159bcc");
 void GPhoneInfo_Parse(void *p, char **line, int *status) __asm__("FUN_081a5e30");
 int GPhoneSs_IsDial(const char *s) __asm__("FUN_081a5198");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_ReadLine(struct GPhoneSrv *d, char **line, int *len, int ch) __asm__("FUN_0815b488");
@@ -138,6 +128,109 @@ int GPhoneSrv_FlushChannel(struct GPhoneSrv *d, unsigned int ch) __asm__("FUN_08
 const char *GPhoneJob_GetId(struct GPhoneJob *j) __asm__("FUN_081673e0");
 int GPhoneSrv_AddLine(struct GPhoneSrv *d, const char *text, int *out) __asm__("FUN_0815c1c0");
 int Mds_Process(struct Mds *d, struct GPhoneReq *req) __asm__("FUN_0817ca1c");
+
+void Mds_DataRead() __asm__("FUN_0817a670");
+
+struct MdsMap mds_cmd3Map[] __asm__("d_083b32b8") = {
+    { 100, Mds_DataRead },
+    { 0 },
+};
+
+void Mds_DataWrite() __asm__("FUN_0817a518");
+
+struct MdsMap mds_cmd2Map[] __asm__("d_083b32c8") = {
+    { 99, Mds_DataWrite },
+    { 0 },
+};
+
+void Mds_UrcClcc() __asm__("FUN_0817aa90");
+void Mds_UrcBsir() __asm__("FUN_0817a770");
+void Mds_UrcCcwa() __asm__("FUN_0817a8c4");
+void Mds_UrcCiev() __asm__("FUN_0817aa58");
+void Mds_UrcCind() __asm__("FUN_0817aa74");
+void Mds_UrcClip() __asm__("FUN_0817afc8");
+void Mds_UrcCops() __asm__("FUN_0817b2b8");
+void Mds_UrcCpas() __asm__("FUN_0817b4d0");
+void Mds_UrcCreg() __asm__("FUN_0817b5d4");
+void Mds_UrcCsq() __asm__("FUN_0817b66c");
+void Mds_UrcChld() __asm__("FUN_0817aa3c");
+void Mds_UrcCmeError() __asm__("FUN_0817ba8c");
+void Mds_UrcCpbr() __asm__("FUN_0817b538");
+void Mds_UrcCpbs() __asm__("FUN_0817b58c");
+void Mds_UrcInfo() __asm__("FUN_0817c314");
+void Mds_UrcCgsn() __asm__("FUN_0817a9f8");
+void Mds_UrcClir() __asm__("FUN_0817b1ac");
+void Mds_UrcColp() __asm__("FUN_0817b114");
+void Mds_UrcCmgl() __asm__("FUN_0817b6d4");
+void Mds_UrcCmgr() __asm__("FUN_0817b6f0");
+void Mds_UrcCmt() __asm__("FUN_0817b0d4");
+void Mds_UrcCmti() __asm__("FUN_0817b0f8");
+void Mds_UrcClck() __asm__("FUN_0817af30");
+void Mds_UrcCcfc() __asm__("FUN_0817a7d0");
+void Mds_UrcCpms() __asm__("FUN_0817b5b8");
+void Mds_UrcColr() __asm__("FUN_0817b244");
+void Mds_UrcCmut() __asm__("FUN_0817b8ac");
+void Mds_UrcCmgs() __asm__("FUN_0817b70c");
+void Mds_UrcCmgw() __asm__("FUN_0817b728");
+void Mds_UrcCmss() __asm__("FUN_0817b744");
+void Mds_UrcCsca() __asm__("FUN_0817b650");
+void Mds_UrcCusd() __asm__("FUN_0817b760");
+void Mds_UrcWsim() __asm__("FUN_0817ad90");
+void Mds_UrcBusy() __asm__("FUN_0817b9b4");
+void Mds_UrcNoAnswer() __asm__("FUN_0817bba8");
+void Mds_UrcNoCarrier() __asm__("FUN_0817c238");
+void Mds_UrcNoDialtone() __asm__("FUN_0817c2b4");
+void Mds_UrcPrompt() __asm__("FUN_0817c330");
+void Mds_UrcRing() __asm__("FUN_0817c34c");
+
+struct MdsUrc mds_urcs[] __asm__("d_083b3460") = {
+    { "+CLCC:", Mds_UrcClcc },
+    { "+BSIR:", Mds_UrcBsir },
+    { "+CCWA:", Mds_UrcCcwa },
+    { "+CIEV:", Mds_UrcCiev },
+    { "+CIND:", Mds_UrcCind },
+    { "+CLIP:", Mds_UrcClip },
+    { "+COPS:", Mds_UrcCops },
+    { "+CPAS:", Mds_UrcCpas },
+    { "+CREG:", Mds_UrcCreg },
+    { "+CSQ:", Mds_UrcCsq },
+    { "+CHLD:", Mds_UrcChld },
+    { "+CME ERROR:", Mds_UrcCmeError },
+    { "+CMS ERROR:", Mds_UrcError },
+    { "+CPBR:", Mds_UrcCpbr },
+    { "+CPBS:", Mds_UrcCpbs },
+    { "+CGMI:", Mds_UrcInfo },
+    { "+CGMM:", Mds_UrcInfo },
+    { "+CGMR:", Mds_UrcInfo },
+    { "+CIMI:", Mds_UrcInfo },
+    { "+CGSN:", Mds_UrcCgsn },
+    { "+CLIR:", Mds_UrcClir },
+    { "+COLP:", Mds_UrcColp },
+    { "+CMGL:", Mds_UrcCmgl },
+    { "+CMGR:", Mds_UrcCmgr },
+    { "+CMT:", Mds_UrcCmt },
+    { "+CMTI:", Mds_UrcCmti },
+    { "+CLCK:", Mds_UrcClck },
+    { "+CCFC:", Mds_UrcCcfc },
+    { "+CPMS:", Mds_UrcCpms },
+    { "+COLR:", Mds_UrcColr },
+    { "+CMUT:", Mds_UrcCmut },
+    { "+CMGS:", Mds_UrcCmgs },
+    { "+CMGW:", Mds_UrcCmgw },
+    { "+CMSS:", Mds_UrcCmss },
+    { "+CSCA:", Mds_UrcCsca },
+    { "+CUSD:", Mds_UrcCusd },
+    { "+WSIM:", Mds_UrcWsim },
+    { "BUSY", Mds_UrcBusy },
+    { "ERROR", Mds_UrcError },
+    { "NO ANSWER", Mds_UrcNoAnswer },
+    { "NO CARRIER", Mds_UrcNoCarrier },
+    { "NO DIALTONE", Mds_UrcNoDialtone },
+    { "OK", Mds_UrcOk },
+    { "> ", Mds_UrcPrompt },
+    { "RING", Mds_UrcRing },
+    { 0 },
+};
 
 static void Mds_HandleReq(struct Mds *d, struct GPhoneReq *req)
 {
@@ -346,11 +439,11 @@ static void Mds_ReadLines(struct Mds *d)
                     r->u.buf.data[n++] = 10;
                     r->u.buf.data[n] = 0;
                     r->u.buf.pos = n;
-                    if (StarRec_PAL_strncmp(line, s_mds_ok, 3) == 0)
+                    if (StarRec_PAL_strncmp(line, "OK", 3) == 0)
                         Mds_UrcOk(d, &line, &st);
-                    else if (StarRec_PAL_strncmp(line, s_mds_error, 6) == 0
-                             || StarRec_PAL_strncmp(line, s_mds_noCarrier, 11) == 0
-                             || StarRec_PAL_strncmp(line, s_mds_noDialtone, 11) == 0)
+                    else if (StarRec_PAL_strncmp(line, "ERROR", 6) == 0
+                             || StarRec_PAL_strncmp(line, "+CME ERROR", 11) == 0
+                             || StarRec_PAL_strncmp(line, "+CMS ERROR", 11) == 0)
                         Mds_UrcError(d, &line, &st);
                     GPhoneSrv_Complete(d->srv, r, data);
                 }
@@ -388,15 +481,15 @@ static void Mds_Poll(struct Mds *d)
         const char *ping;
 
         d->retries++;
-        ping = s_mds_ping;
+        ping = "[AT TIMEOUT]";
         GPhoneSrv_SendData(d->srv, 15, &ping, 14);
         if (GPhoneJob_GetState(d->job2) == 4)
-            GPhoneSrv_Write(d->srv, s_mds_wake, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
         GPhoneJob_Finish(job, 2, 100);
         if (d->retries > 9)
             GPhoneSrv_SetSimState(d->srv, 6);
         else if (GPhoneJob_GetState(d->job2) == 0)
-            GPhoneJob_Start(d->job2, s_mds_at, 5000, 0, 2000, 0, 0);
+            GPhoneJob_Start(d->job2, "AT+CIND?\r", 5000, 0, 2000, 0, 0);
         else
             GPhoneJob_Trigger(d->job2);
         GPhoneSrv_FlushChannel(d->srv, d->ch);

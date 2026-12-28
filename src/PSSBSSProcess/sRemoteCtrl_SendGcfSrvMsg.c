@@ -16,21 +16,16 @@ struct GcfSrv {
     int seq;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendGCFStruct2Router(void *owner, struct GCFStruct *gcf) __asm__("FUN_08048134");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, struct GCFStruct *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int MsgQ_Get(void *q, void *msg) __asm__("FUN_081595b4");
 int Timer_Start(void *timer, unsigned short ms) __asm__("FUN_08104e08");
 int Timer_Running(void *timer) __asm__("FUN_08104e80");
 int sRemoteCtrl_SendGcfSrvMsg(struct GcfSrv *c) __asm__("FUN_080fd2bc");
-
-extern const char msg_sgsMutexWait[] __asm__("s_082ebbdc");
-extern const char msg_sgsRespTimeout[] __asm__("s_082ebc1c");
-extern const char msg_sgsSend[] __asm__("s_082ebc60");
-extern const char msg_sgsMutexSignal[] __asm__("s_082ebca8");
 
 int sRemoteCtrl_SendGcfSrvMsg(struct GcfSrv *c)
 {
@@ -41,12 +36,13 @@ int sRemoteCtrl_SendGcfSrvMsg(struct GcfSrv *c)
     if (c == 0) {
         failed = 1;
     } else if (StarRec_PAL_MutexWait(c->mutex) != 0) {
-        CDispatcher_SendError2Router(c->owner, msg_sgsMutexWait);
+        CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_SendGcfSrvMsg(): StarRec_PAL_MutexWait() failed.");
         failed = 1;
     } else {
         if (c->waiting != 0) {
             if (Timer_Running(c->timer) == 0)
-                CDispatcher_SendInfo2Router(c->owner, msg_sgsRespTimeout);
+                CDispatcher_SendInfo2Router(c->owner,
+                    "sRemoteCtrl_SendGcfSrvMsg(): Handset server SysCall RESP timeout!");
         } else {
             do {
                 again = 0;
@@ -59,7 +55,8 @@ int sRemoteCtrl_SendGcfSrvMsg(struct GcfSrv *c)
                     }
                     if (CDispatcher_SendGCFStruct2Router(c->owner, gcf) != 0) {
                         c->waiting = 0;
-                        CDispatcher_SendError2Router(c->owner, msg_sgsSend);
+                        CDispatcher_SendError2Router(c->owner,
+                            "sRemoteCtrl_SendGcfSrvMsg(): CDispatcher_SendGCFStruct2Router() failed.");
                         failed = 1;
                         if (gcf != 0) {
                             GCFStruct_FreeGCFStruct(gcf);
@@ -73,7 +70,8 @@ int sRemoteCtrl_SendGcfSrvMsg(struct GcfSrv *c)
         }
         if (StarRec_PAL_MutexSignal(c->mutex) != 0) {
             if (c != 0)
-                CDispatcher_SendError2Router(c->owner, msg_sgsMutexSignal);
+                CDispatcher_SendError2Router(c->owner,
+                    "sRemoteCtrl_SendGcfSrvMsg(): StarRec_PAL_MutexSignal() failed.");
             failed = 1;
         }
     }

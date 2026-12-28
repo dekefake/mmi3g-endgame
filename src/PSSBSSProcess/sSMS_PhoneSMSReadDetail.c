@@ -5,11 +5,11 @@ struct SMS {
     unsigned int retries;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int SMS_GetControlMode(struct SMS *m) __asm__("FUN_080918e8");
 int sSMS_StorageFromPhone(unsigned int storage) __asm__("FUN_08090f46");
 int SMS_FromPhoneResult(int r) __asm__("FUN_08097b60");
@@ -17,10 +17,6 @@ int SMS_PhoneSMSPeekDetail_Call(struct SMS *m, int index, int storage, char *buf
     __asm__("FUN_080956cc");
 int SMS_PhoneSMSReadDetail_Call(struct SMS *m, int index, int storage, char *buf, int *result)
     __asm__("FUN_08095990");
-
-extern const char empty_str[] __asm__("d_082a6560");
-extern const char msg_notOpened[] __asm__("s_082a7594");
-extern const char fmt_retry[] __asm__("s_082a75c4");
 
 int sSMS_PhoneSMSReadDetail(struct SMS *m, unsigned int storage, const int index, char *buf, const unsigned int tries,
                             int mark, int *status) __asm__("FUN_08091d68");
@@ -33,7 +29,6 @@ int sSMS_PhoneSMSReadDetail(struct SMS *m, unsigned int storage, const int index
     unsigned int n = 0;
     unsigned int k = 0;
     int state = 0;
-    char msg[256];
 
     if (m == 0) {
         ret = 5;
@@ -54,7 +49,7 @@ int sSMS_PhoneSMSReadDetail(struct SMS *m, unsigned int storage, const int index
         if (SMS_GetControlMode(m) != 2) {
             state = 4;
             ret = 6;
-            CDispatcher_SendError2Router(m->owner, msg_notOpened);
+            CDispatcher_SendError2Router(m->owner, "sSMS_PhoneSMSReadDetail(), SMS is not opened.");
         } else
             switch (state) {
             case 0:
@@ -95,10 +90,10 @@ int sSMS_PhoneSMSReadDetail(struct SMS *m, unsigned int storage, const int index
             case 2:
                 state = 4;
                 if (n++ < tries) {
-                    msg[0] = empty_str[0];
-                    memset(msg + 1, 0, 255);
+    char msg[256] = "";
                     state = 3;
-                    StarRec_PAL_sprintf(msg, fmt_retry, m->retries * 200);
+                    StarRec_PAL_sprintf(msg, "sSMS_PhoneSMSReadDetail(), retry system call after %d ms.",
+                        m->retries * 200);
                     k = 0;
                     CDispatcher_SendInfo2Router(m->owner, msg);
                 }

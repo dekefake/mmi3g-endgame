@@ -27,7 +27,7 @@ struct AC75 {
     int retries[2];
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 int GPhoneTask_GetCurrent(void *l, struct GPhoneJob **out) __asm__("FUN_08163820");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneJob_Finish(struct GPhoneJob *j, int result, unsigned int delay) __asm__("FUN_08167340");

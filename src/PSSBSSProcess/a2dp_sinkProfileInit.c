@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fdelayed-branch */
-/* asmtree-syms: memcpy=0x08047040 */
 #include "a2dpconn.h"
 
 struct a2dp_slot {
@@ -15,47 +14,40 @@ struct a2dp_ep {
     int f12;
 };
 
-extern int a2dp_sinkActive __asm__("d_083b6c68");
-extern int a2dp_count[2] __asm__("d_083b6c70");
+const char a2dp_sinkFeatures[] __asm__("d_08385d74") = "0xFFFF0260";
+const char a2dp_sinkUseSbc[] __asm__("d_08385d80") = "YES";
 extern void *a2dp_sinkList __asm__("d_083b8b64");
 extern void *a2dp_sinkItems __asm__("d_083b8b6c");
 extern struct a2dp_slot *a2dp_sinkStreams __asm__("d_083b8b74");
 extern void *a2dpconf_current __asm__("d_083b6c80");
-extern void *a2dp_sinkCtrl __asm__("d_083b8b5c");
+void *a2dp_sinkCtrl __asm__("d_083b8b5c");
 
-extern const char sec_a2dp[] __asm__("s_08385da4");
-extern const char key_maxSource[] __asm__("s_08385db0");
-extern const char fmt_audioSource[] __asm__("s_08385dc8");
-extern const char str_sample[] __asm__("s_08385dd8");
-extern const char str_frame[] __asm__("s_08385de0");
-extern const char str_stream[] __asm__("s_08385de8");
-extern const char str_direct[] __asm__("s_08385df0");
-extern const char key_useInternal[] __asm__("s_08385df8");
-extern const char key_features[] __asm__("s_08385e10");
-extern const char key_additional[] __asm__("s_08385e2c");
-extern const char str_yes[] __asm__("d_08385d7f+1");
-extern const char str_defFeatures[] __asm__("s_08385d74");
-
-int Config_GetInt(void *cfg, const char *sect, const char *key, int a, int min, int max, int def, int *out) __asm__("FUN_080484d0");
-int StarRec_LL_init(void *list) __asm__("FUN_0804801c");
-int StarRec_LL_deInit(void *list) __asm__("FUN_08046be0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int ConfigMgr_GetIntArrayItem(void *cfg, const char *sec, const char *key, unsigned int idx, int *val) __asm__("FUN_08047e78");
-int ConfigMgr_GetValueStringElem(void *cfg, const char *section, const char *key, unsigned i, char **s, unsigned int *len) __asm__("FUN_08048070");
-int ConfigMgr_GetValueStringDef(void *cfg, const char *section, const char *key, const char *def, char **value, unsigned int *len) __asm__("FUN_08048000");
-int ConfigMgr_GetValueString(void *cfg, const char *section, const char *key, char **value, unsigned int *len) __asm__("FUN_08048054");
-int ConfigMgr_GetArrayCount(void *cfg, const char *sec, const char *key, unsigned int *count) __asm__("FUN_080468ec");
+int Config_GetInt(void *cfg, const char *sect, const char *key, int a, int min, int max, int def, int *out) __asm__("ConfigMgr_GetValueIntegerElemDef");
+int StarRec_LL_init(void *list) __asm__("StarRec_LL_init");
+int StarRec_LL_deInit(void *list) __asm__("StarRec_LL_deInit");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int ConfigMgr_GetIntArrayItem(void *cfg, const char *sec, const char *key, unsigned int idx, int *val) __asm__("ConfigMgr_GetValueIntegerElem");
+int ConfigMgr_GetValueStringElem(void *cfg, const char *section, const char *key, unsigned i, char **s, unsigned int *len) __asm__("ConfigMgr_GetValueStringElem");
+int ConfigMgr_GetValueStringDef(void *cfg, const char *section, const char *key, const char *def, char **value, unsigned int *len) __asm__("ConfigMgr_GetValueStringDef");
+int ConfigMgr_GetValueString(void *cfg, const char *section, const char *key, char **value, unsigned int *len) __asm__("ConfigMgr_GetValueString");
+int ConfigMgr_GetArrayCount(void *cfg, const char *sec, const char *key, unsigned int *count) __asm__("ConfigMgr_GetNumValueElems");
 char *a2dp_strndup(const char *src, unsigned int n) __asm__("FUN_08203578");
 int a2dp_freePtr(void *p) __asm__("FUN_082035c0");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int a2dp_readFrequencies(void *cfg, const char *sec, struct a2dp_audioCfg *ep, const char *key) __asm__("FUN_081d9360");
 int a2dp_sinkInit(struct a2dp_audioCfg *cfg, int count) __asm__("FUN_08204104");
 int btaudio_decodeHex(const char *str, void **out, int *outLen) __asm__("FUN_082053e4");
 int a2dp_addEndpoint(int type, struct a2dp_ep ep) __asm__("FUN_081d945c");
 
 int a2dp_sinkProfileInit(void *ctrl) __asm__("FUN_081d95a4");
+
+int a2dp_sinkActive __asm__("d_083b6c68") = 0;
+
+int a2dp_count[2] __asm__("d_083b6c70") = {
+    -1, -1
+};
 
 int a2dp_sinkProfileInit(void *ctrl)
 {
@@ -76,7 +68,8 @@ int a2dp_sinkProfileInit(void *ctrl)
 
     if (a2dp_sinkActive != 1) {
         if (a2dpconf_current == 0
-                || Config_GetInt(a2dpconf_current, sec_a2dp, key_maxSource, 0, 0, 4, 0, &a2dp_count[1]) != 0) {
+                || Config_GetInt(a2dpconf_current, "BSS_A2DP", "MaxSourceConnections", 0, 0, 4, 0,
+                    &a2dp_count[1]) != 0) {
             ret = 5;
         } else if (a2dp_count[1] > 0) {
             if (ctrl == 0) {
@@ -88,7 +81,7 @@ int a2dp_sinkProfileInit(void *ctrl)
                 } else {
                     {
                         void *cfg = a2dpconf_current;
-                        const char *sec = sec_a2dp;
+                        const char *sec = "BSS_A2DP";
                         int n = a2dp_count[1];
                         char *s1;
                         unsigned int l1;
@@ -125,7 +118,7 @@ int a2dp_sinkProfileInit(void *ctrl)
 
                         for (i = ret; i < n; i++) {
                             idx = 0;
-                            if (StarRec_PAL_sprintf(c->name, fmt_audioSource, i + 1) == 0)
+                            if (StarRec_PAL_sprintf(c->name, "AudioSource%i", i + 1) == 0)
                                 ok = 0;
                             else if (ConfigMgr_GetIntArrayItem(cfg, sec, c->name, idx++, &c->f04) != 0)
                                 ok = 0;
@@ -141,7 +134,8 @@ int a2dp_sinkProfileInit(void *ctrl)
                                 ok = 0;
                             else if ((mode = a2dp_strndup(s1, l1)) == 0)
                                 ok = 0;
-                            else if (StarRec_PAL_strncmp(mode, str_sample, 6) != 0 && StarRec_PAL_strncmp(mode, str_frame, 5) != 0)
+                            else if (StarRec_PAL_strncmp(mode, "Sample", 6) != 0 && StarRec_PAL_strncmp(mode, "Frame",
+                                5) != 0)
                                 ok = 0;
                             else if (StarRec_PAL_strcpy(c->f0c, mode) == 0)
                                 ok = 0;
@@ -163,11 +157,12 @@ int a2dp_sinkProfileInit(void *ctrl)
                                 ok = 0;
                             else if ((out = a2dp_strndup(s2, l2)) == 0)
                                 ok = 0;
-                            else if (StarRec_PAL_strncmp(out, str_stream, 7) != 0 && StarRec_PAL_strncmp(out, str_direct, 7) != 0)
+                            else if (StarRec_PAL_strncmp(out, "STREAM", 7) != 0 && StarRec_PAL_strncmp(out, "DIRECT",
+                                7) != 0)
                                 ok = 0;
-                            else if (StarRec_PAL_strncmp(out, str_stream, 7) == 0)
+                            else if (StarRec_PAL_strncmp(out, "STREAM", 7) == 0)
                                 c->outMode = 1;
-                            else if (StarRec_PAL_strncmp(out, str_direct, 7) == 0)
+                            else if (StarRec_PAL_strncmp(out, "DIRECT", 7) == 0)
                                 c->outMode = 0;
                             if (ConfigMgr_GetValueStringElem(cfg, sec, c->name, idx, &s3, &l3) != 0)
                                 c->rates[0] = 0;
@@ -199,21 +194,23 @@ int a2dp_sinkProfileInit(void *ctrl)
                             }
                         }
                         if (ret == 0) {
-                            if (ConfigMgr_GetValueStringDef(a2dpconf_current, sec_a2dp, key_useInternal, str_yes,
+                            if (ConfigMgr_GetValueStringDef(a2dpconf_current, "BSS_A2DP", "UseInternalSbcEncoder",
+                                a2dp_sinkUseSbc,
                                                             &useStr, &len) != 0) {
                                 ret = 5;
                             } else {
                                 dup = a2dp_strndup(useStr, len);
                                 if (dup == 0) {
                                     ret = 5;
-                                } else if (StarRec_PAL_strcmp(dup, str_yes) == 0) {
+                                } else if (StarRec_PAL_strcmp(dup, a2dp_sinkUseSbc) == 0) {
                                     internStarRec_PAL_free(dup);
                                     dup = 0;
-                                    r = ConfigMgr_GetValueString(a2dpconf_current, sec_a2dp, key_features, &feat, &len);
+                                    r = ConfigMgr_GetValueString(a2dpconf_current, "BSS_A2DP",
+                                        "InternalSbcEncoderFeatures", &feat, &len);
                                     if (r != 0) {
                                         if (r == 9) {
-                                            feat = (char *)str_defFeatures;
-                                            len = StarRec_PAL_strlen(str_defFeatures);
+                                            feat = (char *)a2dp_sinkFeatures;
+                                            len = StarRec_PAL_strlen(a2dp_sinkFeatures);
                                             r = 0;
                                         }
                                     }
@@ -243,7 +240,7 @@ int a2dp_sinkProfileInit(void *ctrl)
                                 }
                         if (ret == 0) {
                             count = 0;
-                            r = ConfigMgr_GetArrayCount(a2dpconf_current, sec_a2dp, key_additional, &count);
+                            r = ConfigMgr_GetArrayCount(a2dpconf_current, "BSS_A2DP", "AdditionalEncoders", &count);
                             if (r != 0) {
                                 if (r == 9) {
                                     if (internal != 1)
@@ -257,8 +254,10 @@ int a2dp_sinkProfileInit(void *ctrl)
                             } else if ((r = count & 1) != 1) {
                                 int half = count >> 1;
                                 for (k = 0; k < half; k++) {
-                                    if (ConfigMgr_GetIntArrayItem(a2dpconf_current, sec_a2dp, key_additional, k * 2, &id) != 0
-                                        || ConfigMgr_GetValueStringElem(a2dpconf_current, sec_a2dp, key_additional, k * 2 + 1, &s, &l) != 0) {
+                                    if (ConfigMgr_GetIntArrayItem(a2dpconf_current, "BSS_A2DP", "AdditionalEncoders",
+                                        k * 2, &id) != 0
+                                        || ConfigMgr_GetValueStringElem(a2dpconf_current, "BSS_A2DP",
+                                            "AdditionalEncoders", k * 2 + 1, &s, &l) != 0) {
                                         ret = 5;
                                     } else {
                                         dup = a2dp_strndup(s, l);

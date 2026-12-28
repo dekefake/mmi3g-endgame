@@ -20,17 +20,13 @@ struct OA_sysCall {
     int f44;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int ObjectAccessCore_Object_Add(void *db, int *a1) __asm__("FUN_08075924");
 int sOA_Object_Add_SysCallResp(struct OA_sysCall *pData) __asm__("FUN_08070e08");
 void sOA_Object_Add_GcfMsgMgrCB(void *pCtx, int cmd) __asm__("FUN_08070ef8");
-
-extern const char msg_respFailed[] __asm__("s_0827bc20");
-extern const char msg_aborted[] __asm__("s_0827bc74");
-extern const char msg_discarded[] __asm__("s_0827bcc4");
 
 void sOA_Object_Add_GcfMsgMgrCB(void *pCtx, int cmd)
 {
@@ -42,14 +38,18 @@ void sOA_Object_Add_GcfMsgMgrCB(void *pCtx, int cmd)
         if (cmd == 1) {
             pData->f44 = ObjectAccessCore_Object_Add(pData->pOA->db, &pData->f8);
             if (sOA_Object_Add_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_Object_Add_GcfMsgMgrCB(), function call sOA_Object_Add_SysCallResp() failed.");
         } else if (cmd == 2) {
             pData->f44 = 11;
             if (sOA_Object_Add_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_aborted);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_Object_Add_GcfMsgMgrCB(), function call sOA_Object_Add_SysCallResp() failed.");
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_Object_Add_GcfMsgMgrCB(), system call <object access>_Object_Add aborted.");
         } else
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_Object_Add_GcfMsgMgrCB(), system call <object access>_Object_Add discarded.");
     }
     if (pData->pRespGCFStruct != 0)
         GCFStruct_FreeGCFStruct(pData->pRespGCFStruct);

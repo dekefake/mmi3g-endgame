@@ -32,12 +32,9 @@ struct BssPbapMsg {
     struct BssPbapPullArgs args;
 };
 
-extern const char s_result[] __asm__("s_0837139c");
-extern const char s_errorDefault[] __asm__("s_083713a4");
-
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 int BssPbap_SendGCFResp2(void *self, void *gcf, const char *ident, const char *value) __asm__("FUN_081bc46c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void BssPbap_WT_CB_SetPhoneBook(struct BssPbapCtx *ctx) __asm__("FUN_081bd1b4");
 
@@ -54,7 +51,7 @@ void BssPbap_WT_CB_SetPhoneBook(struct BssPbapCtx *ctx)
         self = inst->self;
         msg.buf = inst->pull[3].buf;
         if (io_write(inst->io, &msg, 0) != 1) {
-            BssPbap_SendGCFResp2(self, inst->pull[3].resp, s_result, s_errorDefault);
+            BssPbap_SendGCFResp2(self, inst->pull[3].resp, "result", "BSS_PBAP_ERROR_DEFAULT");
             inst->pull[3].resp = 0;
         }
         internStarRec_PAL_free(inst->pull[3].buf);

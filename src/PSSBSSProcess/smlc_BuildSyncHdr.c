@@ -37,9 +37,6 @@ struct smlc_syncHdr {
 };
 
 extern struct smlc_syncHdr smlc_syncHdr __asm__("d_083d4d7c");
-extern const char smlc_verDTD[] __asm__("s_082e5f18");
-extern const char smlc_verDM[] __asm__("s_082e5f1c");
-extern const char smlc_verSyncML[] __asm__("s_082e5f24");
 
 unsigned short bt_os_strlen(const char *s) __asm__("FUN_081d5cac");
 void bt_memcpy(void *d, const void *s, unsigned short n) __asm__("FUN_081d5c38");
@@ -91,7 +88,7 @@ struct smlc_syncHdr *smlc_BuildSyncHdr(void)
     h->srcUri.len = bt_os_strlen(h->srcUri.data) + 1;
     h->tgtUri.data = smlc.tgtUri;
     h->tgtUri.len = smlc.tgtUriLen;
-    h->verDTD.data = (char *)smlc_verDTD;
+    h->verDTD.data = (char *)"1.1";
     h->verDTD.len = bt_os_strlen(h->verDTD.data) + 1;
     h->meta = wbxml_ArenaAlloc(&h->a, 76);
     h->meta->maxMsg.data = wbxml_ArenaAlloc(&h->a, 6);
@@ -102,9 +99,9 @@ struct smlc_syncHdr *smlc_BuildSyncHdr(void)
         wbxml_StrSetUInt(&h->meta->mem->maxObj, smlc.cb->maxObj);
     }
     if (smlc.cb->mode == 4)
-        h->verProto.data = (char *)smlc_verDM;
+        h->verProto.data = (char *)"DM/1.1";
     else
-        h->verProto.data = (char *)smlc_verSyncML;
+        h->verProto.data = (char *)"SyncML/1.1";
     h->verProto.len = bt_os_strlen(h->verProto.data) + 1;
     h->a.flags |= 4;
     return h;

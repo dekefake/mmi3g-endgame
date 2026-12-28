@@ -19,8 +19,6 @@ int Unidb_GetTable(void *db, const char *sql, char ***res, int *rows, int *cols,
 void Unidb_FreeTable(char **res) __asm__("FUN_080b4ef8");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
 
-extern const char oa_sqlCmplxTypeName[] __asm__("s_0828357c");
-
 int ObjectAccessCore_CmplxType_GetName(struct ObjectAccessCore *core, int id, dynstring_t *name)
     __asm__("FUN_08077004");
 
@@ -46,7 +44,7 @@ int ObjectAccessCore_CmplxType_GetName(struct ObjectAccessCore *core, int id, dy
         ret = 13;
     else if (dynstring_init(&ds) != 0)
         ret = 8;
-    else if (dynstring_sprintf(ds, oa_sqlCmplxTypeName, id) != 0)
+    else if (dynstring_sprintf(ds, "select NAME from CMPLX_TYPE where CMPLX_TYPE_PID=%d;", id) != 0)
         ret = 7;
     else {
         if (Unidb_GetTable(core->db, ds ? ds->buf : 0, &res, &rows, &cols, &err) != 0) {

@@ -126,20 +126,20 @@ struct DataAccess_OppReadCtx {
     struct DataAccess_OppObj *obj;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *internStarRec_PAL_malloc(unsigned int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void *, int)) __asm__("FUN_080472a8");
-int SysCallMgr_RecvResp(void *mgr, void *resp) __asm__("FUN_080480e0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *internStarRec_PAL_malloc(unsigned int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void *, int)) __asm__("GCFMsgMgr_InsertSysCall");
+int SysCallMgr_RecvResp(void *mgr, void *resp) __asm__("SysCallMgr_RecvResp");
 int PbapResult_fromStr(const char *s, enum DataAccess_Result *out) __asm__("FUN_0806283c");
 int OppResult_fromStr(const char *s, enum DataAccess_Result *out) __asm__("FUN_08062874");
 int PbftpResult_fromStr(const char *s, enum DataAccess_Result *out) __asm__("FUN_080628ac");
@@ -164,44 +164,6 @@ void DataAccess_SCResponse_BssPBAPAbortCB(void *arg, int status) __asm__("FUN_08
 void DataAccess_SCResponse_BssServiceWriteCB(void *arg, int status) __asm__("FUN_080b9f7c");
 int sDataAccess_Common_RespCB(struct DataAccess *m, struct DataAccess_Resp *resp) __asm__("FUN_08064738");
 
-extern const char key_result[] __asm__("s_082683e4");
-extern const char msg_rcResultIdent[] __asm__("s_082683ec");
-extern const char msg_rcIrmcResult[] __asm__("s_08268438");
-extern const char msg_rcBtService[] __asm__("s_08268488");
-extern const char msg_rcIrmcPull[] __asm__("s_082684c8");
-extern const char msg_rcPbftpResult[] __asm__("s_0826851c");
-extern const char msg_rcPbftpPull[] __asm__("s_0826856c");
-extern const char key_error[] __asm__("s_082685d0");
-extern const char msg_rcErrorIdent[] __asm__("s_082685d8");
-extern const char msg_rcIrmcAbortError[] __asm__("s_08268624");
-extern const char msg_rcPbftpAbort[] __asm__("s_08268670");
-extern const char msg_rcWriteError[] __asm__("s_082686c0");
-extern const char msg_rcServiceWrite[] __asm__("s_0826870c");
-extern const char msg_rcRecvResp[] __asm__("s_08268774");
-extern const char msg_rcOppResult[] __asm__("s_082687c0");
-extern const char msg_rcOppPush[] __asm__("s_08268810");
-extern const char msg_rcReadIdent[] __asm__("s_0826885c");
-extern const char msg_rcReadError[] __asm__("s_082688b0");
-extern const char key_data[] __asm__("s_08268900");
-extern const char msg_rcGetString[] __asm__("s_08268908");
-extern const char msg_rcReadLen[] __asm__("s_08268950");
-extern const char msg_rcReadCopy[] __asm__("s_08268990");
-extern const char msg_rcServiceRead[] __asm__("s_082689d4");
-extern const char msg_rcIrmcParseBuf[] __asm__("s_08268a20");
-extern const char msg_rcIrmcRead[] __asm__("s_08268a74");
-extern const char key_order[] __asm__("s_08268ac0");
-extern const char msg_rcGetInteger[] __asm__("s_08268ac8");
-extern const char msg_rcAppendVCard[] __asm__("s_08268b04");
-extern const char msg_rcOppRead[] __asm__("s_08268b4c");
-extern const char msg_rcPbapParseBuf[] __asm__("s_08268b98");
-extern const char msg_rcPbapRead[] __asm__("s_08268bf4");
-extern const char msg_rcPbapResult[] __asm__("s_08268c40");
-extern const char msg_rcPbapAbortResult[] __asm__("s_08268c8c");
-extern const char msg_rcMalloc[] __asm__("s_08268cd4");
-extern const char msg_rcInsertSysCall[] __asm__("s_08268d10");
-extern const char msg_rcFbusObj[] __asm__("s_08268d5c");
-extern const char fmt_rcUnhandled[] __asm__("s_08268d94");
-
 static __inline__ void sDataAccess_ServiceReadResp(struct DataAccess *const m, struct DataAccess_Resp *const resp)
 {
     const char *id = 0;
@@ -209,15 +171,18 @@ static __inline__ void sDataAccess_ServiceReadResp(struct DataAccess *const m, s
     int error = 0;
     const char *data = 0;
 
-    if (GCFStruct_GetIdentifier(resp, key_error, &id) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcReadIdent);
+    if (GCFStruct_GetIdentifier(resp, "error", &id) != 0) {
+        CDispatcher_SendError2Router(m->owner,
+            "ERROR sDataAccess_Read_respDataDecompFunc(): GCFStruct_GetIdentifier(error) failed.");
     } else if (ReadError_fromStr(id, &error) == 1) {
-        CDispatcher_SendError2Router(m->owner, msg_rcReadError);
-    } else if (GCFStruct_GetString(resp, key_data, &data) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcGetString);
+        CDispatcher_SendError2Router(m->owner,
+            "sDataAccess_Common_RespCB(), function call DataAccess_BssReadErrorID() failed.");
+    } else if (GCFStruct_GetString(resp, "data", &data) != 0) {
+        CDispatcher_SendError2Router(m->owner,
+            "sDataAccess_Common_RespCB(), function call GCFStruct_GetString() failed");
     }
     if ((p = internStarRec_PAL_malloc(sizeof(struct DataAccess_ServiceReadCtx))) == 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcMalloc);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): StarRec_PAL_malloc() failed.");
     } else {
         StarRec_PAL_memset(p, 0, sizeof(struct DataAccess_ServiceReadCtx));
         p->da = m;
@@ -225,26 +190,29 @@ static __inline__ void sDataAccess_ServiceReadResp(struct DataAccess *const m, s
         p->error = error;
         p->f814 = 0;
         if ((p->len = StarRec_PAL_strlen(data)) > sizeof(p->buf)) {
-            CDispatcher_SendError2Router(m->owner, msg_rcReadLen);
+            CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): GCF-String exceeds Read.pDataBuf.");
         } else if (StarRec_PAL_strcpy(p->buf, data) == 0) {
-            CDispatcher_SendError2Router(m->owner, msg_rcReadCopy);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_Common_RespCB(), StarRec_PAL_strcpy(pDataBuf) failed .");
         }
         if (sDataAccess_GetBtService(m->service, &p->type) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_rcBtService);
+            CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): sDataAccess_GetBtService() failed.");
         } else {
             switch (p->type) {
             case 1:
                 p->handle = m->serviceHandle;
                 if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_BssServiceReadCB) != 0) {
                     internStarRec_PAL_free(p);
-                    CDispatcher_SendError2Router(m->owner, msg_rcServiceRead);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(BssFBusReadCB) failed.");
                 }
                 break;
             case 2:
                 p->handle = m->serviceHandle;
                 if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_BssServiceReadCB) != 0) {
                     internStarRec_PAL_free(p);
-                    CDispatcher_SendError2Router(m->owner, msg_rcServiceRead);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(BssFBusReadCB) failed.");
                 }
                 break;
             default:
@@ -262,23 +230,28 @@ static __inline__ void sDataAccess_IrmcReadResp(struct DataAccess *const m, stru
     int error = 0;
     const char *data = 0;
 
-    if (GCFStruct_GetIdentifier(resp, key_error, &id) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcErrorIdent);
+    if (GCFStruct_GetIdentifier(resp, "error", &id) != 0) {
+        CDispatcher_SendError2Router(m->owner,
+            "ERROR sDataAccess_Common_RespCB(): GCFStruct_GetIdentifier(error) failed.");
     } else if (ReadError_fromStr(id, &error) == 1) {
-        CDispatcher_SendError2Router(m->owner, msg_rcReadError);
-    } else if (GCFStruct_GetString(resp, key_data, &data) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcGetString);
+        CDispatcher_SendError2Router(m->owner,
+            "sDataAccess_Common_RespCB(), function call DataAccess_BssReadErrorID() failed.");
+    } else if (GCFStruct_GetString(resp, "data", &data) != 0) {
+        CDispatcher_SendError2Router(m->owner,
+            "sDataAccess_Common_RespCB(), function call GCFStruct_GetString() failed");
     }
     if ((p = internStarRec_PAL_malloc(sizeof(struct DataAccess_ReadCtx))) == 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcMalloc);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): StarRec_PAL_malloc() failed.");
     } else {
         StarRec_PAL_memset(p, 0, sizeof(struct DataAccess_ReadCtx));
         if (m->irmcObj != 0 && m->irmcObj->state == 1) {
             if (DataAccess_AllocateParseBuffer(m, 0, data, StarRec_PAL_strlen(data), &p->buf, &p->len) != 0) {
-                CDispatcher_SendError2Router(m->owner, msg_rcIrmcParseBuf);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(): function call DataAccess_AllocateParseBuffer() failed.");
             }
             if (sDataAccess_GetBtService(m->service, &p->service) != 0) {
-                CDispatcher_SendError2Router(m->owner, msg_rcBtService);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(): sDataAccess_GetBtService() failed.");
             }
             p->da = m;
             p->handle = m->irmcHandle;
@@ -287,7 +260,8 @@ static __inline__ void sDataAccess_IrmcReadResp(struct DataAccess *const m, stru
             p->obj = m->irmcObj;
             if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_BssIrmcReadCB) != 0) {
                 internStarRec_PAL_free(p);
-                CDispatcher_SendError2Router(m->owner, msg_rcIrmcRead);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(BssIrmcReadCB) failed.");
             }
         } else if (p != 0)
             internStarRec_PAL_free(p);
@@ -302,26 +276,31 @@ static __inline__ void sDataAccess_OppReadResp(struct DataAccess *const m, struc
     const char *data = 0;
     int *order = 0;
 
-    if (GCFStruct_GetIdentifier(resp, key_error, &id) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcReadIdent);
+    if (GCFStruct_GetIdentifier(resp, "error", &id) != 0) {
+        CDispatcher_SendError2Router(m->owner,
+            "ERROR sDataAccess_Read_respDataDecompFunc(): GCFStruct_GetIdentifier(error) failed.");
     } else if (ReadError_fromStr(id, &error) == 1) {
-        CDispatcher_SendError2Router(m->owner, msg_rcReadError);
-    } else if (GCFStruct_GetString(resp, key_data, &data) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcGetString);
+        CDispatcher_SendError2Router(m->owner,
+            "sDataAccess_Common_RespCB(), function call DataAccess_BssReadErrorID() failed.");
+    } else if (GCFStruct_GetString(resp, "data", &data) != 0) {
+        CDispatcher_SendError2Router(m->owner,
+            "sDataAccess_Common_RespCB(), function call GCFStruct_GetString() failed");
     }
-    if (GCFStruct_GetInteger(resp, key_order, &order) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcGetInteger);
+    if (GCFStruct_GetInteger(resp, "order", &order) != 0) {
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): GCFStruct_GetInteger() failed.");
     }
     if ((p = internStarRec_PAL_malloc(sizeof(struct DataAccess_OppReadCtx))) == 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcMalloc);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): StarRec_PAL_malloc() failed.");
     } else {
         StarRec_PAL_memset(p, 0, sizeof(struct DataAccess_OppReadCtx));
         if (m->oppObj != 0 && m->oppObj->state == 1) {
             if (DataAccess_AppendVCardParserData(m, &m->oppObj->parser, m->f5c, data) != 0) {
-                CDispatcher_SendError2Router(m->owner, msg_rcAppendVCard);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(): DataAccess_AppendVCardParserData() failed.");
             }
             if (sDataAccess_GetBtService(m->service, &p->service) != 0) {
-                CDispatcher_SendError2Router(m->owner, msg_rcBtService);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(): sDataAccess_GetBtService() failed.");
             }
             m->oppObj->order = *order;
         if (*order == 1) {
@@ -338,7 +317,8 @@ static __inline__ void sDataAccess_OppReadResp(struct DataAccess *const m, struc
             p->obj = m->oppObj;
             if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_BssOppReadCB) != 0) {
                 internStarRec_PAL_free(p);
-                CDispatcher_SendError2Router(m->owner, msg_rcOppRead);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(BssOppReadCB) failed.");
             }
         } else if (p != 0)
             internStarRec_PAL_free(p);
@@ -352,23 +332,28 @@ static __inline__ void sDataAccess_PbapReadResp(struct DataAccess *const m, stru
     int error = 0;
     const char *data = 0;
 
-    if (GCFStruct_GetIdentifier(resp, key_error, &id) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcErrorIdent);
+    if (GCFStruct_GetIdentifier(resp, "error", &id) != 0) {
+        CDispatcher_SendError2Router(m->owner,
+            "ERROR sDataAccess_Common_RespCB(): GCFStruct_GetIdentifier(error) failed.");
     } else if (ReadError_fromStr(id, &error) == 1) {
-        CDispatcher_SendError2Router(m->owner, msg_rcReadError);
-    } else if (GCFStruct_GetString(resp, key_data, &data) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcGetString);
+        CDispatcher_SendError2Router(m->owner,
+            "sDataAccess_Common_RespCB(), function call DataAccess_BssReadErrorID() failed.");
+    } else if (GCFStruct_GetString(resp, "data", &data) != 0) {
+        CDispatcher_SendError2Router(m->owner,
+            "sDataAccess_Common_RespCB(), function call GCFStruct_GetString() failed");
     }
     if ((p = internStarRec_PAL_malloc(sizeof(struct DataAccess_ReadCtx))) == 0) {
-        CDispatcher_SendError2Router(m->owner, msg_rcMalloc);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): StarRec_PAL_malloc() failed.");
     } else {
         StarRec_PAL_memset(p, 0, sizeof(struct DataAccess_ReadCtx));
         if (m->pbapObj != 0 && m->pbapObj->state == 1) {
             if (DataAccess_AllocateParseBuffer(m, 0, data, StarRec_PAL_strlen(data), &p->buf, &p->len) != 0) {
-                CDispatcher_SendError2Router(m->owner, msg_rcPbapParseBuf);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_VCardParser_DeviceData(): function call DataAccess_AllocateParseBuffer() failed.");
             }
             if (sDataAccess_GetBtService(m->service, &p->service) != 0) {
-                CDispatcher_SendError2Router(m->owner, msg_rcBtService);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(): sDataAccess_GetBtService() failed.");
             }
             p->da = m;
             p->handle = m->pbapHandle;
@@ -377,7 +362,8 @@ static __inline__ void sDataAccess_PbapReadResp(struct DataAccess *const m, stru
             p->obj = m->pbapObj;
             if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_BssPBAPReadCB) != 0) {
                 internStarRec_PAL_free(p);
-                CDispatcher_SendError2Router(m->owner, msg_rcPbapRead);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(BssPBAPReadCB) failed.");
             }
         } else if (p != 0)
             internStarRec_PAL_free(p);
@@ -403,28 +389,32 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
             const char *id = 0;
             enum DataAccess_Result result = 15;
 
-            if (GCFStruct_GetIdentifier(resp, key_result, &id) != 0) {
+            if (GCFStruct_GetIdentifier(resp, "result", &id) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcResultIdent);
+                CDispatcher_SendError2Router(m->owner,
+                    "ERROR sDataAccess_Common_RespCB(): GCFStruct_GetIdentifier(result) failed.");
             } else if (IrmcResult_fromStr(id, &result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcIrmcResult);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(), function DataAccess_BssIrmcPullResultID() failed.");
             }
             if ((p = internStarRec_PAL_malloc(sizeof(struct DataAccess_PullCtx))) == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcMalloc);
+                CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): StarRec_PAL_malloc() failed.");
             } else {
                 StarRec_PAL_memset(p, 0, sizeof(struct DataAccess_PullCtx));
                 p->da = m;
                 p->result = result;
                 if (sDataAccess_GetBtService(m->service, &p->service) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_rcBtService);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_Common_RespCB(): sDataAccess_GetBtService() failed.");
                 }
                 if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_BssIrmcPullCB) != 0) {
                     internStarRec_PAL_free(p);
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_rcIrmcPull);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(IRMC_PullPhoneBookCB) failed.");
                 }
             }
         } else if (m->service == 6) {
@@ -432,28 +422,32 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
             const char *id = 0;
             enum DataAccess_Result result = 15;
 
-            if (GCFStruct_GetIdentifier(resp, key_result, &id) != 0) {
+            if (GCFStruct_GetIdentifier(resp, "result", &id) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcResultIdent);
+                CDispatcher_SendError2Router(m->owner,
+                    "ERROR sDataAccess_Common_RespCB(): GCFStruct_GetIdentifier(result) failed.");
             } else if (PbftpResult_fromStr(id, &result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcPbftpResult);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(), function DataAccess_BssPBFTPPullResultID() failed.");
             }
             if ((p = internStarRec_PAL_malloc(sizeof(struct DataAccess_PullCtx))) == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcMalloc);
+                CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): StarRec_PAL_malloc() failed.");
             } else {
                 StarRec_PAL_memset(p, 0, sizeof(struct DataAccess_PullCtx));
                 p->da = m;
                 p->result = result;
                 if (sDataAccess_GetBtService(m->service, &p->service) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_rcBtService);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_Common_RespCB(): sDataAccess_GetBtService() failed.");
                 }
                 if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_BssPBFTPPullCB) != 0) {
                     internStarRec_PAL_free(p);
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_rcPbftpPull);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(DataAccess_SCResponse_BssPBFTPPullCB) failed.");
                 }
             }
         }
@@ -463,16 +457,18 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
             const char *id = 0;
             enum DataAccess_Result result = 15;
 
-            if (GCFStruct_GetIdentifier(resp, key_error, &id) != 0) {
+            if (GCFStruct_GetIdentifier(resp, "error", &id) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcErrorIdent);
+                CDispatcher_SendError2Router(m->owner,
+                    "ERROR sDataAccess_Common_RespCB(): GCFStruct_GetIdentifier(error) failed.");
             } else if (IrmcResult_fromStr(id, &result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcIrmcAbortError);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(), function DataAccess_BssWriteErrorID() failed.");
             }
             if ((p = internStarRec_PAL_malloc(sizeof(struct DataAccess_AbortCtx))) == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcMalloc);
+                CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): StarRec_PAL_malloc() failed.");
             } else {
                 StarRec_PAL_memset(p, 0, sizeof(struct DataAccess_AbortCtx));
                 p->da = m;
@@ -480,7 +476,8 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
                 if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_BssIrmcAbortCB) != 0) {
                     internStarRec_PAL_free(p);
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_rcInsertSysCall);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(BssIrmcPullCB) failed.");
                 }
             }
         } else if (m->service == 6) {
@@ -488,16 +485,18 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
             enum DataAccess_Result result = 15;
             const char *id = 0;
 
-            if (GCFStruct_GetIdentifier(resp, key_error, &id) != 0) {
+            if (GCFStruct_GetIdentifier(resp, "error", &id) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcErrorIdent);
+                CDispatcher_SendError2Router(m->owner,
+                    "ERROR sDataAccess_Common_RespCB(): GCFStruct_GetIdentifier(error) failed.");
             } else if (PbftpResult_fromStr(id, &result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcPbftpResult);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(), function DataAccess_BssPBFTPPullResultID() failed.");
             }
             if ((p = internStarRec_PAL_malloc(sizeof(struct DataAccess_AbortCtx))) == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcMalloc);
+                CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): StarRec_PAL_malloc() failed.");
             } else {
                 StarRec_PAL_memset(p, 0, sizeof(struct DataAccess_AbortCtx));
                 p->da = m;
@@ -505,7 +504,8 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
                 if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_BssPBFTPAbortCB) != 0) {
                     internStarRec_PAL_free(p);
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_rcPbftpAbort);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(BssPBFTPAbortCB) failed.");
                 }
             }
         }
@@ -514,16 +514,18 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
         const char *id = 0;
         enum DataAccess_Result result = 2;
 
-        if (GCFStruct_GetIdentifier(resp, key_error, &id) != 0) {
+        if (GCFStruct_GetIdentifier(resp, "error", &id) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_rcResultIdent);
+            CDispatcher_SendError2Router(m->owner,
+                "ERROR sDataAccess_Common_RespCB(): GCFStruct_GetIdentifier(result) failed.");
         } else if (WriteError_fromStr(id, &result) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_rcWriteError);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_OpenCallback(), function DataAccess_BssWriteErrorID() failed.");
         }
         if ((p = internStarRec_PAL_malloc(sizeof(struct DataAccess_WriteCtx))) == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_rcMalloc);
+            CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): StarRec_PAL_malloc() failed.");
         } else {
             StarRec_PAL_memset(p, 0, sizeof(struct DataAccess_WriteCtx));
             p->da = m;
@@ -531,12 +533,14 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
             p->handle = m->serviceHandle;
             if (sDataAccess_GetBtService(m->service, &p->service) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcBtService);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(): sDataAccess_GetBtService() failed.");
             }
             if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_BssServiceWriteCB) != 0) {
                 internStarRec_PAL_free(p);
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcServiceWrite);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(DataAccess_SCResponse_BssServiceWriteCB) failed.");
             }
         }
     } else if (m->scOppOpen != 0 && StarRec_PAL_strcmp(m->scOppOpen, name) == 0) {
@@ -546,7 +550,8 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
             if (r != 0) {
                 if (r != 3) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_rcRecvResp);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_Common_RespCB(), function call SysCallMgr_RecvResp() failed.");
                 }
             }
         }
@@ -556,15 +561,17 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
         enum DataAccess_Result result = 1;
 
         if (m->open == 1 && m->oppObj != 0 && m->oppObj->state == 1) {
-            if (GCFStruct_GetIdentifier(resp, key_result, &id) != 0) {
+            if (GCFStruct_GetIdentifier(resp, "result", &id) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcResultIdent);
+                CDispatcher_SendError2Router(m->owner,
+                    "ERROR sDataAccess_Common_RespCB(): GCFStruct_GetIdentifier(result) failed.");
             } else if (OppResult_fromStr(id, &result) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcOppResult);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(), function DataAccess_BssOppPushResultID() failed.");
             } else if ((p = internStarRec_PAL_malloc(sizeof(struct DataAccess_AbortCtx))) == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcMalloc);
+                CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): StarRec_PAL_malloc() failed.");
             } else {
                 StarRec_PAL_memset(p, 0, sizeof(struct DataAccess_AbortCtx));
                 p->da = m;
@@ -572,7 +579,8 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
                 if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_BssOppPushCB) != 0) {
                     internStarRec_PAL_free(p);
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_rcOppPush);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(BssOppPushCB) failed.");
                 }
             }
         }
@@ -589,28 +597,32 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
         const char *id = 0;
         enum DataAccess_Result result = 15;
 
-        if (GCFStruct_GetIdentifier(resp, key_result, &id) != 0) {
+        if (GCFStruct_GetIdentifier(resp, "result", &id) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_rcResultIdent);
+            CDispatcher_SendError2Router(m->owner,
+                "ERROR sDataAccess_Common_RespCB(): GCFStruct_GetIdentifier(result) failed.");
         } else if (PbapResult_fromStr(id, &result) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_rcPbapResult);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_Common_RespCB(), function DataAccess_PBAP_ResultID() failed.");
         }
         if ((p = internStarRec_PAL_malloc(sizeof(struct DataAccess_PullCtx))) == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_rcMalloc);
+            CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): StarRec_PAL_malloc() failed.");
         } else {
             StarRec_PAL_memset(p, 0, sizeof(struct DataAccess_PullCtx));
             p->da = m;
             p->result = result;
             if (sDataAccess_GetBtService(m->service, &p->service) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcBtService);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(): sDataAccess_GetBtService() failed.");
             }
             if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_PBAP_PullPhoneBookCB) != 0) {
                 internStarRec_PAL_free(p);
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcInsertSysCall);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(BssIrmcPullCB) failed.");
             }
         }
     } else if (m->scPbapAbort != 0 && StarRec_PAL_strcmp(m->scPbapAbort, name) == 0) {
@@ -618,16 +630,18 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
         const char *id = 0;
         enum DataAccess_Result result = 15;
 
-        if (GCFStruct_GetIdentifier(resp, key_result, &id) != 0) {
+        if (GCFStruct_GetIdentifier(resp, "result", &id) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_rcResultIdent);
+            CDispatcher_SendError2Router(m->owner,
+                "ERROR sDataAccess_Common_RespCB(): GCFStruct_GetIdentifier(result) failed.");
         } else if (PbapResult_fromStr(id, &result) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_rcPbapAbortResult);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_OpenCallback(), function DataAccess_PBAP_ResultID() failed.");
         }
         if ((p = internStarRec_PAL_malloc(sizeof(struct DataAccess_AbortCtx))) == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_rcMalloc);
+            CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): StarRec_PAL_malloc() failed.");
         } else {
             StarRec_PAL_memset(p, 0, sizeof(struct DataAccess_AbortCtx));
             p->da = m;
@@ -635,17 +649,18 @@ int sDataAccess_Common_RespCB(struct DataAccess *const m, struct DataAccess_Resp
             if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, resp->id, p, DataAccess_SCResponse_BssPBAPAbortCB) != 0) {
                 internStarRec_PAL_free(p);
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_rcInsertSysCall);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Common_RespCB(), GCFMsgMgr_InsertSysCall(BssIrmcPullCB) failed.");
             }
         }
     } else if (m->scFbus != 0 && StarRec_PAL_strcmp(m->scFbus, name) == 0) {
         if (m->fbusObj == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_rcFbusObj);
+            CDispatcher_SendError2Router(m->owner, "sDataAccess_Common_RespCB(): invalid Ptr (pFbusObject)");
         }
         m->fbusObj->f4 = 0;
     } else {
-        StarRec_PAL_sprintf(buf, fmt_rcUnhandled, name);
+        StarRec_PAL_sprintf(buf, "sDataAccess_Common_RespCB(), system call <%s> could not be handled.", name);
         CDispatcher_SendInfo2Router(m->owner, buf);
     }
     return ret;

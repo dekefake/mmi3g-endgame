@@ -4,7 +4,7 @@ struct bt_bdaddr {
     unsigned char b[6];
 };
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 
 struct bt_bdaddr bt_strToAddr(const char *s) __asm__("FUN_081e981c");
 

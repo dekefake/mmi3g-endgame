@@ -13,15 +13,13 @@ struct DD {
     char imsi[0x40];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int DD_PhoneReadIMEI_Call(struct DD *m, char *value) __asm__("FUN_080875bc");
 int DD_PhoneReadIMSI_Call(struct DD *m, char *value) __asm__("FUN_080877d0");
 int DD_PhoneReadSIMID_Call(struct DD *m, char *value) __asm__("FUN_080879e4");
 int DD_Availability_EventV2(struct DD *m, int value) __asm__("FUN_08084b54");
-
-extern const char msg_availFailed[] __asm__("s_08288ff4");
 
 int sDeviceData_CheckAvailability(struct DD *m, int btAvail, int devAvail, int simReady, int phoneAvail)
     __asm__("FUN_0807c114");
@@ -82,7 +80,8 @@ int sDeviceData_CheckAvailability(struct DD *m, int btAvail, int devAvail, int s
         if (avail != m->avail) {
             m->avail = avail;
             if (DD_Availability_EventV2(m, avail) != 0)
-                CDispatcher_SendError2Router(m->owner, msg_availFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_CheckAvailability(), DD_Availability_EventV2() failed.");
         }
     }
     return ret;

@@ -16,9 +16,6 @@ struct Mds {
     char f10b8[4];
 };
 
-extern char s_cpas[] __asm__("s_08356e60");
-extern char *Mds_WsimCmds[] __asm__("d_083b2c05+0xa2b");
-
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
 int GPhoneInd_QueryCIND(void *ind, int queue, int a, int b) __asm__("FUN_0816782c");
@@ -34,6 +31,10 @@ void Mds_WsimSeqDone(struct Mds *h, int ok) __asm__("FUN_08178b50");
 
 void Mds_InitSeqDone(struct Mds *h) __asm__("FUN_08178bd8");
 
+char *Mds_WsimCmds[] __asm__("d_083b3630") = {
+    "AT+WSIM?\r", 0
+};
+
 void Mds_InitSeqDone(struct Mds *h)
 {
     if (GPhoneSrv_GetSimState(h->srv) == 1) {
@@ -41,7 +42,7 @@ void Mds_InitSeqDone(struct Mds *h)
         GPhoneInd_QueryCIND(h->ind, 1, 400, 3000);
         FUN_081a23e0(h->clcc, 1, 300, 3000, 0);
         FUN_081a2c18(h->cops, 1);
-        GPhoneAtReq_Set(h->cpas, 1, 300, 3000, s_cpas);
+        GPhoneAtReq_Set(h->cpas, 1, 300, 3000, "AT+CPAS\r");
         FUN_081a3538(h->creg, 1);
         FUN_081a3800(h->fb30, 1);
         GPhoneFlags_SetBit(h->flags, 19, 1);

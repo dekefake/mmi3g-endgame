@@ -27,40 +27,21 @@ struct sPhone {
     int modemState;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("FUN_08048620");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_StrCodecMgrDecode(void *mgr, const char *codec, const char *str, unsigned int len, void *out, int *outLen) __asm__("FUN_08047a34");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetIdentifier");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_StrCodecMgrDecode(void *mgr, const char *codec, const char *str, unsigned int len, void *out, int *outLen) __asm__("StarRec_StrCodecMgrDecode");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int ResponseMgr_Add(void *mgr, void *resp, int *id) __asm__("FUN_0813ee0c");
 int ResponseMgr_Remove(void *mgr, void *resp) __asm__("FUN_0813efc4");
 int GPhone_Execute(void *phone, struct sPhoneWriteCmd *cmd, int id) __asm__("FUN_081591c8");
 int sPhone_SendGCFResp(void *p, void *gcf, const char *ident, const char *value) __asm__("FUN_081211c8");
 int sPhone_ModemWriteDataCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_0813e6e0");
-
-extern const char res_none[] __asm__("s_08326da8");
-extern const char msg_mwInvalid[] __asm__("s_08333d30");
-extern const char msg_mwType[] __asm__("s_08333d64");
-extern const char msg_mwRespHeader[] __asm__("s_08333d9c");
-extern const char msg_mwNotOpen[] __asm__("s_08333de4");
-extern const char res_notOpen[] __asm__("s_08333e28");
-extern const char msg_mwState[] __asm__("s_08333e40");
-extern const char id_data[] __asm__("s_08319654");
-extern const char msg_mwGetData[] __asm__("s_08333e74");
-extern const char id_codec[] __asm__("s_08318550");
-extern const char msg_mwGetCodec[] __asm__("s_08333eb8");
-extern const char res_default[] __asm__("s_08324ecc");
-extern const char msg_mwDecode[] __asm__("s_08333f00");
-extern const char msg_mwCalloc[] __asm__("s_08333f48");
-extern const char msg_mwRespAdd[] __asm__("s_08333f88");
-extern const char msg_mwExecute[] __asm__("s_08333fc4");
-extern const char id_error[] __asm__("s_08324eb0");
-extern const char msg_mwResp[] __asm__("s_08334000");
 
 int sPhone_ModemWriteDataCallback(void *handle, struct GcfMsg *msg)
 {
@@ -74,7 +55,7 @@ int sPhone_ModemWriteDataCallback(void *handle, struct GcfMsg *msg)
     const char *result;
     struct sPhone *p;
 
-    result = res_none;
+    result = "WRITE_ERROR_NONE";
     outLen = 0;
     resp = 0;
     respId = 0;
@@ -86,10 +67,10 @@ int sPhone_ModemWriteDataCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_mwInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_ModemWriteDataCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_mwType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_ModemWriteDataCallback(): invalid message type.");
             err = 1;
         } else {
             cmd.type = 99;
@@ -98,39 +79,48 @@ int sPhone_ModemWriteDataCallback(void *handle, struct GcfMsg *msg)
             cmd.count = 0;
             cmd.flags = 0;
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_mwRespHeader);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ModemWriteDataCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
             } else if (p->modemOpen != 1) {
-                CDispatcher_SendError2Router(p->owner, msg_mwNotOpen);
-                result = res_notOpen;
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ModemWriteDataCallback(): modem part of phone not opened.");
+                result = "WRITE_ERROR_NOT_OPEN";
             } else if (p->modemState != 1) {
-                CDispatcher_SendError2Router(p->owner, msg_mwState);
-                result = res_default;
-            } else if (GCFStruct_GetString(msg, id_data, &data) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_mwGetData);
-                result = res_default;
-            } else if (GCFStruct_GetIdentifier(msg, id_codec, &codec) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_mwGetCodec);
-                result = res_default;
+                CDispatcher_SendError2Router(p->owner, "sPhone_ModemWriteDataCallback(): wrong phone type.");
+                result = "WRITE_ERROR_DEFAULT";
+            } else if (GCFStruct_GetString(msg, "data", &data) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ModemWriteDataCallback(): GCFStruct_GetString(data) failed.");
+                result = "WRITE_ERROR_DEFAULT";
+            } else if (GCFStruct_GetIdentifier(msg, "codec", &codec) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ModemWriteDataCallback(): GCFStruct_GetIdentifier(codec) failed.");
+                result = "WRITE_ERROR_DEFAULT";
             } else {
                 if (StarRec_StrCodecMgrDecode(p->codecMgr, codec, data, StarRec_PAL_strlen(data), 0, &outLen) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_mwDecode);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ModemWriteDataCallback(): StarRec_StrCodecMgrDecode() failed.");
                     err = 1;
                 } else {
                     cmd.buf = internStarRec_PAL_calloc(outLen, 1);
                     if (cmd.buf == 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_mwCalloc);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ModemWriteDataCallback(): StarRec_PAL_calloc() failed.");
                         err = 1;
                     } else if (StarRec_StrCodecMgrDecode(p->codecMgr, codec, data, StarRec_PAL_strlen(data), cmd.buf, &outLen) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_mwDecode);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ModemWriteDataCallback(): StarRec_StrCodecMgrDecode() failed.");
                         err = 1;
                     } else {
                         cmd.len = (void *)outLen;
                         if (ResponseMgr_Add(p->respMgr, resp, &respId) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_mwRespAdd);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ModemWriteDataCallback(): ResponseMgr_Add() failed.");
                             err = 1;
                         } else if (GPhone_Execute(p->phone, &cmd, respId) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_mwExecute);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ModemWriteDataCallback(): GPhone_Execute() failed.");
                             ResponseMgr_Remove(p->respMgr, resp);
                             err = 1;
                         }
@@ -138,9 +128,10 @@ int sPhone_ModemWriteDataCallback(void *handle, struct GcfMsg *msg)
                 }
             }
             if (err == 0) {
-                if (StarRec_PAL_strcmp(result, res_none) != 0) {
-                    if (sPhone_SendGCFResp(p, resp, id_error, result) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_mwResp);
+                if (StarRec_PAL_strcmp(result, "WRITE_ERROR_NONE") != 0) {
+                    if (sPhone_SendGCFResp(p, resp, "error", result) != 0) {
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ModemWriteDataCallback(): sPhone_SendGCFResp() failed.");
                         GCFStruct_FreeGCFStruct(resp);
                         err = 1;
                     }

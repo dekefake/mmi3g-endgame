@@ -23,7 +23,7 @@ struct AC75 {
 };
 
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneParse_Char(char **p, int *status, char c) __asm__("FUN_081639ac");
 int GPhoneParse_UInt(char **p, int *status, int *out, char c) __asm__("FUN_08163a84");
 unsigned int GPhoneParse_SkipTo(char **p, int *status, unsigned int max, char c) __asm__("FUN_08163a2a");

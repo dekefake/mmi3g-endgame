@@ -6,23 +6,13 @@ struct RcssAbDelete {
     int hash;
 };
 
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
 void *GcfClient_GetGcfStruct(struct RcssSrv *s, const char *dst) __asm__("FUN_080fd22c");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int RemoteCtrl_SendGcfMsg(struct RcssSrv *s, void *gcf) __asm__("FUN_080fd3e0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int RcssMsgSend_AbDelete(struct RcssSrv *s, struct RcssAbDelete *d) __asm__("FUN_0811411c");
-
-extern const char msg_adNoServer[] __asm__("s_08303464");
-extern const char msg_adParam[] __asm__("s_08303498");
-extern const char id_adSuffix[] __asm__("s_083034c0");
-extern const char msg_adNoGcf[] __asm__("s_083034cc");
-extern const char id_adEntryId[] __asm__("s_082faef4");
-extern const char msg_adEntryId[] __asm__("s_083034f4");
-extern const char id_adHash[] __asm__("s_082fd1f8");
-extern const char msg_adHash[] __asm__("s_0830352c");
-extern const char msg_adSend[] __asm__("s_08303560");
 
 int RcssMsgSend_AbDelete(struct RcssSrv *s, struct RcssAbDelete *d)
 {
@@ -33,33 +23,33 @@ int RcssMsgSend_AbDelete(struct RcssSrv *s, struct RcssAbDelete *d)
     if (s == 0)
         return 0;
     if (s->server == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_adNoServer);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbDelete: No BTHS server started yet!");
         ok = 0;
     } else if (d == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_adParam);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbDelete: Parameter error!");
         ok = 0;
     }
     if (ok == 0)
         return 0;
     StarRec_PAL_strcpy(dst, s->server);
-    StarRec_PAL_strcat(dst, id_adSuffix);
+    StarRec_PAL_strcat(dst, "_AB_Delete");
     gcf = GcfClient_GetGcfStruct(s, dst);
     if (gcf == 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_adNoGcf);
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbDelete: Got no GCFStruct!");
         ok = 0;
     } else {
-        if (GCFStruct_AppendIntFV(gcf, id_adEntryId, d->entryId) != 0) {
+        if (GCFStruct_AppendIntFV(gcf, "entry_id", d->entryId) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_adEntryId);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbDelete: Error appending data AB_ENTRY_ID.");
             ok = 0;
-        } else if (GCFStruct_AppendIntFV(gcf, id_adHash, d->hash) != 0) {
+        } else if (GCFStruct_AppendIntFV(gcf, "hash", d->hash) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_adHash);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbDelete: Error appending data AB_HASH.");
             ok = 0;
         } else if (RemoteCtrl_SendGcfMsg(s, gcf) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_adSend);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbDelete: Unable to send message!");
             ok = 0;
         }
         if (ok == 0)

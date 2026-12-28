@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dmldevlist.h"
 
-extern const char dml_modeRb[] __asm__("d_08240768");
-
 int DmlMgrDeviceList_Load(void *list, const char *path)
 {
     struct DmlMgrDeviceList *l = list;
@@ -18,7 +16,7 @@ int DmlMgrDeviceList_Load(void *list, const char *path)
     else if (path == 0)
         ret = 3;
     else {
-        fp = StarRec_PAL_fopen(path, dml_modeRb);
+        fp = StarRec_PAL_fopen(path, "rb");
         if (fp != 0) {
             if (StarRec_PAL_fread(&crc[0], 4, 1, fp) != 1)
                 ret = 1;

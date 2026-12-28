@@ -55,4 +55,3 @@ int sdp_attrListValid(unsigned char *p, unsigned short max)
     return 0;
 }
 
-

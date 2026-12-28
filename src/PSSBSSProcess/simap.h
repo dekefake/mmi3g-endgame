@@ -53,8 +53,8 @@ extern void (*simap_evCb)(void *p, int a) __asm__("d_083d3544");
 extern int simap_enabled __asm__("d_083b73c8");
 extern int simap_count __asm__("d_083b73c4");
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int simap_notify(struct simap *p) __asm__("FUN_08211256");
 void simap_handler(struct simap_ev *ev) __asm__("FUN_08211440");
 

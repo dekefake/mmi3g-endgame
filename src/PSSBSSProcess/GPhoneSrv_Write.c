@@ -11,7 +11,7 @@ struct GPhoneSrv {
     struct GPhoneSrvIo *io;
 };
 
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 char *GPhoneSrv_Status(struct GPhoneSrv *d) __asm__("FUN_0815ab24");
 int GPhoneSrv_SendData(struct GPhoneSrv *d, int type, const char **data, int len) __asm__("FUN_0815b2d0");
 

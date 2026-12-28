@@ -8,6 +8,16 @@ struct bt_step_event {
 
 int bt_stepRun(int id) __asm__("FUN_081d60a4");
 
+int bt_stepIdx __asm__("d_083b69ac") = 0;
+
+unsigned bt_step __asm__("d_083b69b0") = 0;
+
+unsigned char *bt_stepList __asm__("d_083b69b4") = 0;
+
+unsigned char *bt_stepCur __asm__("d_083b69b8") = 0;
+
+int bt_stepRetries __asm__("d_083b69bc") = 0;
+
 int bt_stepRun(int id)
 {
     int ret = 1;

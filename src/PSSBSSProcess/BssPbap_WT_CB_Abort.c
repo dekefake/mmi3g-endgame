@@ -41,17 +41,11 @@ struct BssPbapMsg {
     int pad[8];
 };
 
-extern const char s_result[] __asm__("s_0837139c");
-extern const char s_errorDefault[] __asm__("s_083713a4");
-extern const char s_ok[] __asm__("s_0837233c");
-extern const char msg_send[] __asm__("s_08372430");
-extern const char s_aborted[] __asm__("s_08372468");
-
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 int BssPbap_SendGCFResp(struct BssPbap *self, void *gcf, const char *ident, const char *value) __asm__("FUN_081bb844");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void BssPbap_WT_CB_Abort(struct BssPbapCtx *ctx) __asm__("FUN_081bd238");
 
@@ -70,9 +64,9 @@ void BssPbap_WT_CB_Abort(struct BssPbapCtx *ctx)
             msg.type = 6;
             ret = io_write(inst->io, &msg, 0);
             if (ret != 1) {
-                if (BssPbap_SendGCFResp(self, inst->abort.resp, s_result, s_errorDefault) != 0) {
+                if (BssPbap_SendGCFResp(self, inst->abort.resp, "result", "BSS_PBAP_ERROR_DEFAULT") != 0) {
                     fail = 1;
-                    CDispatcher_SendError2Router(self->owner, msg_send);
+                    CDispatcher_SendError2Router(self->owner, "BssPbap__WT_CB_Abort(): BssPbap__SendGCFResp() failed.");
                 }
                 if (fail)
                     GCFStruct_FreeGCFStruct(inst->abort.resp);
@@ -85,9 +79,9 @@ void BssPbap_WT_CB_Abort(struct BssPbapCtx *ctx)
             struct BssPbapPull *pull;
 
             inst->aborting = 0;
-            if (BssPbap_SendGCFResp(self, inst->abort.resp, s_result, s_ok) != 0) {
+            if (BssPbap_SendGCFResp(self, inst->abort.resp, "result", "BSS_PBAP_OK") != 0) {
                 fail = 1;
-                CDispatcher_SendError2Router(self->owner, msg_send);
+                CDispatcher_SendError2Router(self->owner, "BssPbap__WT_CB_Abort(): BssPbap__SendGCFResp() failed.");
             }
             if (fail)
                 GCFStruct_FreeGCFStruct(inst->abort.resp);
@@ -103,9 +97,9 @@ void BssPbap_WT_CB_Abort(struct BssPbapCtx *ctx)
             else if (inst->pull[2].resp != 0)
                 pull = &inst->pull[2];
             if (pull != 0) {
-                if (BssPbap_SendGCFResp(self, pull->resp, s_result, s_aborted) != 0) {
+                if (BssPbap_SendGCFResp(self, pull->resp, "result", "BSS_PBAP_ERROR_ABORTED") != 0) {
                     fail = 1;
-                    CDispatcher_SendError2Router(self->owner, msg_send);
+                    CDispatcher_SendError2Router(self->owner, "BssPbap__WT_CB_Abort(): BssPbap__SendGCFResp() failed.");
                 }
                 if (fail)
                     GCFStruct_FreeGCFStruct(pull->resp);

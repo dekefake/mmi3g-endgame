@@ -4,9 +4,7 @@ struct GPhoneInd {
     char tab[0x124 - 0x50];
 };
 
-extern const char s_empty[] __asm__("d_08355222+2");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 int GPhoneParse_UInt(char **p, int *status, int *out, char c) __asm__("FUN_08163a84");
 int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163b5c");
 int GPhoneParse_String(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163f38");
@@ -19,13 +17,11 @@ int GPhoneInd_ParseCIEV(struct GPhoneInd *ind, char **p, int *status) __asm__("F
 
 int GPhoneInd_ParseCIEV(struct GPhoneInd *ind, char **p, int *status)
 {
-    char name[25];
+    char name[25] = "";
     int idx;
     int val;
     int n;
 
-    name[0] = s_empty[0];
-    memset(name + 1, 0, 24);
     idx = 0;
     val = 0;
     if ((unsigned char)(**p - '0') <= 9) {

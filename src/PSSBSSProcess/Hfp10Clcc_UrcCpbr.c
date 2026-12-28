@@ -29,10 +29,10 @@ struct Hfp10Clcc {
 };
 
 int FUN_081a39f8(void *pb, char **line, int *status, int (*cb)(), int a, int b) __asm__("FUN_081a39f8");
-int FUN_08046bc4() __asm__("FUN_08046bc4");
-int FUN_08046e9c() __asm__("FUN_08046e9c");
+int CSet_UCS2hex_To_UTF8();
+int gsm0_To_utf8();
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 
 void Hfp10Clcc_UrcCpbr(struct Hfp10Clcc *h, char **line, int *status) __asm__("FUN_08198304");
 
@@ -43,11 +43,11 @@ void Hfp10Clcc_UrcCpbr(struct Hfp10Clcc *h, char **line, int *status)
     char *p = *line;
 
     if (h->charset == 4)
-        FUN_081a39f8(h->pb, line, status, FUN_08046bc4, 0, 0);
+        FUN_081a39f8(h->pb, line, status, CSet_UCS2hex_To_UTF8, 0, 0);
     else if (h->charset == 11)
         FUN_081a39f8(h->pb, line, status, 0, 0, 0);
     else {
-        FUN_081a39f8(h->pb, &p, status, FUN_08046e9c, 0, 0);
+        FUN_081a39f8(h->pb, &p, status, gsm0_To_utf8, 0, 0);
         if (GPhoneJob_GetState(h->job) == 3 && h->req->code == 41) {
             e = &h->req->sub.arg[h->pbIdx - 1];
             if (e->number[0] == 0 && *status == 1) {

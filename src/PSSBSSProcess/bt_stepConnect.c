@@ -6,11 +6,11 @@ struct bt_step_event {
     int reason;
     int pad[4];
 };
-
-extern int bt_connState __asm__("d_083b69c0");
 int bt_stepStart(int mode) __asm__("FUN_082028c4");
 
 int bt_stepConnect(int id) __asm__("FUN_081d63cc");
+
+int bt_connState __asm__("d_083b69c0") = 0;
 
 int bt_stepConnect(int id)
 {

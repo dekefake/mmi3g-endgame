@@ -5,7 +5,7 @@
 extern struct dl smlc_targets __asm__("d_083d4b80");
 
 void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 char *wbxml_StrDup(struct wbxml_in *s, const char *src) __asm__("FUN_080da20c");
 void smlc_OnItem(void) __asm__("FUN_080c5048");
 void smlc_OnEvent(struct wbxml_ev *ev) __asm__("FUN_080d979c");

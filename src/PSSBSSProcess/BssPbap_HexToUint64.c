@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 
 unsigned char BssPbap_HexToUint64(const char *s, void *out) __asm__("FUN_081bd748");
 

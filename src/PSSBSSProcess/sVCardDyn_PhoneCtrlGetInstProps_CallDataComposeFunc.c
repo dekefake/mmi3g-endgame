@@ -1,10 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-
-extern const char msg_invalid_param[] __asm__("s_082bb650");
-extern const char key_value[] __asm__("s_082bb6ac");
-extern const char msg_append_failed[] __asm__("s_082bb6b8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 
 struct VCardDynReq {
     void *owner;
@@ -22,10 +18,12 @@ int sVCardDyn_PhoneCtrlGetInstProps_CallDataComposeFunc(void *pCallGCFStruct, vo
         ret = 2;
     else if (pCallGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pReq->owner, msg_invalid_param);
-    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, key_value, pReq->value) != 0) {
+        CDispatcher_SendError2Router(pReq->owner,
+            "sVCardDyn_PhoneCtrlGetInstProps_CallDataComposeFunc(), invalid Parameter \"pCallGCFStruct\".");
+    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, "instance", pReq->value) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->owner, msg_append_failed);
+        CDispatcher_SendError2Router(pReq->owner,
+            "sVCardDyn_PhoneCtrlGetInstProps_CallDataComposeFunc(), GCFStruct_AppendIdentFV(instance) failed.");
     }
     return ret;
 }

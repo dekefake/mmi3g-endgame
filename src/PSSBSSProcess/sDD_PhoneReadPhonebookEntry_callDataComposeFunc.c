@@ -1,11 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int PbType_toStr(int storage, const char **out) __asm__("FUN_08089bc4");
-
-extern const char key_phonebook[] __asm__("s_0829103c");
-extern const char key_firstIndex[] __asm__("s_0829129c");
-extern const char key_lastIndex[] __asm__("s_08291310");
 
 struct DDReq {
     int storage;
@@ -27,11 +23,11 @@ int sDD_PhoneReadPhonebookEntry_callDataComposeFunc(void *pCallGCFStruct, void *
         ret = 2;
     else if (PbType_toStr(pReq->storage, &str) != 0)
         ret = 1;
-    else if (GCFStruct_AppendIdentFV(pCallGCFStruct, key_phonebook, str) != 0)
+    else if (GCFStruct_AppendIdentFV(pCallGCFStruct, "phonebook", str) != 0)
         ret = 1;
-    else if (GCFStruct_AppendIntFV(pCallGCFStruct, key_firstIndex, pReq->first) != 0)
+    else if (GCFStruct_AppendIntFV(pCallGCFStruct, "first_index", pReq->first) != 0)
         ret = 1;
-    else if (GCFStruct_AppendIntFV(pCallGCFStruct, key_lastIndex, pReq->last) != 0)
+    else if (GCFStruct_AppendIntFV(pCallGCFStruct, "last_index", pReq->last) != 0)
         ret = 1;
     return ret;
 }

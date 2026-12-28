@@ -35,10 +35,9 @@ struct Hfp15 {
     char sms[4];
 };
 
-extern char sehfp_state[] __asm__("d_083b7075+0xe17");
-extern char s_fmt[] __asm__("s_083586b4");
+char sehfp_state[20] __asm__("d_083b7e8c");
 
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int FUN_081a5694(void *p) __asm__("FUN_081a5694");
 int FUN_081a5860(void *p) __asm__("FUN_081a5860");
@@ -62,7 +61,7 @@ static __inline__ char *Hfp15_StateStr(struct Hfp15 *h)
 {
     char *p = sehfp_state + 7;
 
-    StarRec_PAL_sprintf(sehfp_state, s_fmt, h);
+    StarRec_PAL_sprintf(sehfp_state, "%06X ", h);
     *p++ = h->open ? 'I' : '-';
     *p++ = ' ';
     *p++ = h->req.id ? 'p' : '-';

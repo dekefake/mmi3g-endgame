@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_MutexDeInit(void **m) __asm__("FUN_08046924");
-int StarRec_PAL_SemaDeInit(void **s) __asm__("FUN_080480a8");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_MutexDeInit(void **m) __asm__("StarRec_PAL_MutexDeInit");
+int StarRec_PAL_SemaDeInit(void **s) __asm__("StarRec_PAL_SemaDeInit");
 
 struct a2dp_qbuf {
     int f00;
@@ -85,8 +85,9 @@ struct a2dp_sink {
     unsigned short f9a2;  /* 0x9a2 */
 };
 
-extern int a2dp_sinkCount __asm__("d_083b7075+3");
-extern struct a2dp_sink *a2dp_sinks __asm__("d_083b7075+7");
+int a2dp_sinkCount __asm__("d_083b7078") = 0;
+
+struct a2dp_sink *a2dp_sinks __asm__("d_083b707c") = 0;
 
 static void a2dp_sinkReset(struct a2dp_sink *s)
 {

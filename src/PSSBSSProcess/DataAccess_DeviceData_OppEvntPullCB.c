@@ -35,21 +35,10 @@ struct DD_OppEvnt {
     const char *name;
 };
 
-extern const char msg_noName[] __asm__("s_0826e0e0");
-extern const char msg_noOpp[] __asm__("s_0826e128");
-extern const char msg_noObjName[] __asm__("s_0826e170");
-extern const char msg_notOpen[] __asm__("s_0826e1b8");
-extern const char ev_pullStart[] __asm__("s_0826e1f4");
-extern const char msg_readFailed[] __asm__("s_0826e20c");
-extern const char ev_pullComplete[] __asm__("s_0826e268");
-extern const char msg_entryFailed[] __asm__("s_0826e284");
-extern const char msg_aborted[] __asm__("s_0826e2e8");
-extern const char msg_discarded[] __asm__("s_0826e34c");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int DataAccess_BssServiceRead_SendCall(struct DeviceData *da, int codec, const char *pSysCallName) __asm__("FUN_080bad5c");
 int DataAccess_DeviceData_VCEntryEvent(struct DeviceData *m, int id, int a, int b, int status, int c, void *entry)
     __asm__("FUN_08068744");
@@ -65,27 +54,31 @@ void DataAccess_DeviceData_OppEvntPullCB(struct DD_OppEvnt *ctx, int status)
         return;
     if (ctx->m != 0) {
         if (ctx->name == 0)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_noName);
+            CDispatcher_SendError2Router(ctx->m->owner,
+                "DataAccess_DeviceData_OppEvntPullCB(): invalid Parameter [pEvntName]");
         else if (ctx->opp == 0)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_noOpp);
+            CDispatcher_SendError2Router(ctx->m->owner,
+                "DataAccess_DeviceData_OppEvntPullCB(): invalid Parameter [pOppObject]");
         else if (ctx->opp->name == 0)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_noObjName);
+            CDispatcher_SendError2Router(ctx->m->owner,
+                "DataAccess_DeviceData_OppEvntPullCB(): invalid Parameter [objectName]");
         else if (ctx->m->oppOpen != 1 || ctx->m->oppState != 3)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_notOpen);
+            CDispatcher_SendError2Router(ctx->m->owner, "DataAccess_DeviceData_OppEvntPullCB(): OPP-Service not open");
         else if (status == 1) {
-            if ((r = StarRec_PAL_strcmp(ev_pullStart, ctx->name)) == 0) {
+            if ((r = StarRec_PAL_strcmp("VCARD_EV_OPP_PULLSTART", ctx->name)) == 0) {
                 ctx->opp->state = status;
                 ctx->m->rxCount = r;
                 ctx->m->rxSize = r;
                 ctx->opp->count = r;
                 if (ctx->opp->done == 1 && ctx->opp->pending == 0 && ctx->opp->busy == 0) {
                     if (DataAccess_BssServiceRead_SendCall(ctx->m, ctx->m->codec, ctx->m->readName) != 0)
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_readFailed);
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_DeviceData_OppEvntPullCB(), DataAccess_BssServiceRead_SendCall(OppRead) failed.");
                     else
                         ctx->opp->busy = status;
                 }
                 ctx->m->phase = 12;
-            } else if ((r2 = StarRec_PAL_strcmp(ev_pullComplete, ctx->name)) == 0) {
+            } else if ((r2 = StarRec_PAL_strcmp("VCARD_EV_OPP_PULLCOMPLETE", ctx->name)) == 0) {
                 if (ctx->opp->state == 1) {
                     ctx->opp->state = r2;
                     if (ctx->opp->type == 0)
@@ -95,14 +88,17 @@ void DataAccess_DeviceData_OppEvntPullCB(struct DD_OppEvnt *ctx, int status)
                     else
                         r = DataAccess_DeviceData_VCEntryEvent(ctx->m, -1, 0, 40, status, r2, ctx->opp->entry);
                     if (r != 0)
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_entryFailed);
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_DeviceData_OppEvntPullCB(), function call DataAccess_DeviceData_VCEntryEvent() failed");
                     ctx->m->phase = 11;
                 }
             }
         } else if (status == 2)
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_DeviceData_OppEvntPullCB(), event <DataAccess> DATA_ACCESS_EV_OPP_PUSHSTART  aborted.");
         else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_DeviceData_OppEvntPullCB(), event <DataAccess> DATA_ACCESS_EV_PULL_COMPLETE discarded.");
     }
     internStarRec_PAL_free(ctx);
 }

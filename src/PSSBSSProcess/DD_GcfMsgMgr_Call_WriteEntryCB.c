@@ -15,18 +15,18 @@ typedef struct {
     char *str;
 } dynstring_t;
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int GCFStrArray_GetAsInteger(void *a, int idx, int *v) __asm__("FUN_08046df4");
-int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("FUN_08047334");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int dynstring_init(dynstring_t **ds) __asm__("FUN_080fc438");
-int dynstring_free(dynstring_t **ds) __asm__("FUN_080fc518");
-int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...) __asm__("FUN_080fc56c");
-int dynstring_append(dynstring_t *ds, const char *fmt, ...) __asm__("FUN_080fc65c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int GCFStrArray_GetAsInteger(void *a, int idx, int *v) __asm__("GCFStrArray_GetAsInteger");
+int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("GCFStrArray_Get");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int dynstring_init(dynstring_t **ds) __asm__("dynstring_init");
+int dynstring_free(dynstring_t **ds) __asm__("dynstring_deInit");
+int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...) __asm__("dynstring_sprintf");
+int dynstring_append(dynstring_t *ds, const char *fmt, ...) __asm__("dynstring_append");
 int sDeviceData_CheckObject(struct DD *m, int id, int simuCS, unsigned int *pStorageType) __asm__("FUN_0807d314");
 int ObjectAccessCore_OICmplx_GetEqual(void *db, int objectId, int cmplxTypeId, void ***items, int *count)
     __asm__("FUN_08078884");
@@ -34,29 +34,6 @@ int DD_PhoneEditPhonebookEntry_Call(struct DD *m, int index, const char *name, c
                                     int category, int phonebook) __asm__("FUN_08088474");
 int DdResult_toStr(int result, const char **out) __asm__("FUN_08089b00");
 int DeviceData_Common_SysCallResp(struct DD *m, void *req, const char *ident, const char *value) __asm__("FUN_0808a3b8");
-
-extern const char str_systemError[] __asm__("s_082887bc");
-extern const char id_result[] __asm__("s_08288824");
-extern const char str_aborted[] __asm__("s_08288880");
-extern const char msg_badStorage[] __asm__("s_0828a8b8");
-extern const char msg_noNumbers[] __asm__("s_0828a8f8");
-extern const char msg_getEqual[] __asm__("s_0828a938");
-extern const char msg_names[] __asm__("s_0828a98c");
-extern const char msg_getIndex[] __asm__("s_0828a9d8");
-extern const char msg_noIndex[] __asm__("s_0828aa24");
-extern const char msg_mapStorage[] __asm__("s_0828aa84");
-extern const char msg_dsInit[] __asm__("s_0828aad4");
-extern const char msg_get[] __asm__("s_0828ab18");
-extern const char msg_sprintf[] __asm__("s_0828ab5c");
-extern const char fmt_append[] __asm__("s_0828aba0");
-extern const char msg_append[] __asm__("s_0828aba8");
-extern const char msg_getIndex2[] __asm__("s_0828abec");
-extern const char msg_edit[] __asm__("s_0828ac38");
-extern const char msg_state[] __asm__("s_0828ac8c");
-extern const char msg_resultString[] __asm__("s_0828acb8");
-extern const char msg_respFailed[] __asm__("s_0828ad0c");
-extern const char msg_aborted[] __asm__("s_0828ad64");
-extern const char msg_discarded[] __asm__("s_0828adb4");
 
 void DD_GcfMsgMgr_Call_WriteEntryCB(void *arg, int status) __asm__("FUN_0807d6ac");
 
@@ -120,7 +97,7 @@ static int sDeviceData_WriteEntry(struct DD *m, int objectId)
             default:
                 state = 0;
                 ret = 4;
-                CDispatcher_SendError2Router(m->owner, msg_badStorage);
+                CDispatcher_SendError2Router(m->owner, "sDeviceData_WriteEntry(), object has an invalid storage type.");
                 break;
             }
             break;
@@ -128,26 +105,29 @@ static int sDeviceData_WriteEntry(struct DD *m, int objectId)
             if (ObjectAccessCore_OICmplx_GetEqual(m->oacore, objectId, 2, &items, &count) != 1) {
                 state = 0;
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_getEqual);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_WriteEntry(), function call ObjectAccessCore_OICmplx_GetEqual() failed.");
             } else if (count != 0)
                 state = 3;
             else {
                 state = 0;
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_noNumbers);
+                CDispatcher_SendError2Router(m->owner, "sDeviceData_WriteEntry(), object has no phone numbers stored.");
             }
             break;
         case 3:
             if (ObjectAccessCore_OICmplx_GetEqual(m->oacore, objectId, 1, &names, &nameCount) != 1) {
                 state = 0;
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_getEqual);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_WriteEntry(), function call ObjectAccessCore_OICmplx_GetEqual() failed.");
             } else if (nameCount == 1)
                 state = 5;
             else {
                 state = 0;
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_names);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_WriteEntry(), object has to few or to much name item records.");
             }
             break;
         case 5:
@@ -156,11 +136,13 @@ static int sDeviceData_WriteEntry(struct DD *m, int objectId)
                 if (GCFStrArray_GetAsInteger(items != 0 ? items[i] : 0, 6, &index) != 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_getIndex);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_WriteEntry(), function call GCFStrArray_GetAsInteger() failed.");
                 } else if (index == 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_noIndex);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_WriteEntry(), index position of number entry is unknown, can't delete this entry.");
                 }
             }
             break;
@@ -203,7 +185,8 @@ static int sDeviceData_WriteEntry(struct DD *m, int objectId)
             default:
                 state = 0;
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_mapStorage);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_DeleteEntry(), invalid storage type, can't map to phonebook type.");
                 break;
             }
             break;
@@ -212,21 +195,25 @@ static int sDeviceData_WriteEntry(struct DD *m, int objectId)
             if (dynstring_init(&ds) != 0) {
                 state = 0;
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_dsInit);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_WriteEntry(), function call dynstring_init() failed.");
             } else if (GCFStrArray_Get(names != 0 ? names[0] : 0, 2, &first) != 0
                        || GCFStrArray_Get(names != 0 ? names[0] : 0, 3, &last) != 0) {
                 state = 0;
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_get);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_WriteEntry(), function call GCFStrArray_Get() failed.");
             } else if (dynstring_sprintf(ds, last) != 0) {
                 state = 0;
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_sprintf);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_WriteEntry(), function call dynstring_sprintf() failed.");
             } else if (StarRec_PAL_strlen(first) != 0) {
-                if (dynstring_append(ds, fmt_append, first) != 0) {
+                if (dynstring_append(ds, ", %s", first) != 0) {
                     state = 0;
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_append);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_WriteEntry(), function call dynstring_append() failed.");
                 }
             }
             break;
@@ -235,24 +222,28 @@ static int sDeviceData_WriteEntry(struct DD *m, int objectId)
             for (i = 0; i < count && ret == 1; i++) {
                 if (GCFStrArray_GetAsInteger(items != 0 ? items[i] : 0, 6, &index) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_getIndex2);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_WriteEntry(), function call GCFStrArray_GetAsInteger(2) failed.");
                 } else if (GCFStrArray_Get(items != 0 ? items[i] : 0, 2, &number) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_get);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_WriteEntry(), function call GCFStrArray_Get() failed.");
                 } else if (GCFStrArray_GetAsInteger(items != 0 ? items[i] : 0, 5, &numberType) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_getIndex2);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_WriteEntry(), function call GCFStrArray_GetAsInteger(2) failed.");
                 } else if (DD_PhoneEditPhonebookEntry_Call(m, index, ds != 0 ? ds->str : 0, number, numberType, 24,
                                                            phonebook) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_edit);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_WriteEntry(), function call DD_PhoneEditPhonebookEntry_Call() failed.");
                 }
             }
             break;
         default:
             state = 0;
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_state);
+            CDispatcher_SendError2Router(m->owner, "sDeviceData_WriteEntry(), invalid state.");
             break;
         }
     }
@@ -283,21 +274,26 @@ void DD_GcfMsgMgr_Call_WriteEntryCB(void *arg, int status)
     if (ctx->m != 0) {
         if (status == 1) {
             if (DdResult_toStr(sDeviceData_WriteEntry(ctx->m, ctx->objectId), &result) == 1) {
-                result = str_systemError;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_resultString);
+                result = "DD_RESULT_SYSTEM_ERROR";
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DD_GcfMsgMgr_Call_WriteEntryCB(), function call DD_DeviceDataResultString() failed.");
             }
-            if (DeviceData_Common_SysCallResp(ctx->m, ctx->req, id_result, result) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (DeviceData_Common_SysCallResp(ctx->m, ctx->req, "result", result) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DD_GcfMsgMgr_Call_WriteEntryCB(), function call DeviceData_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            if (DeviceData_Common_SysCallResp(ctx->m, ctx->req, id_result, str_aborted) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (DeviceData_Common_SysCallResp(ctx->m, ctx->req, "result", "DD_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DD_GcfMsgMgr_Call_WriteEntryCB(), function call DeviceData_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DD_GcfMsgMgr_Call_WriteEntryCB(), system call <DeviceData>_SetProfile aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DD_GcfMsgMgr_Call_WriteEntryCB(), system call <DeviceData>_WriteEntry discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

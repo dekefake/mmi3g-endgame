@@ -7,10 +7,10 @@ struct SMS {
     void *oacore;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int SMS_GetControlMode(struct SMS *m) __asm__("FUN_080918e8");
 int ObjectAccessCore_Begin(void *db, const char *name) __asm__("FUN_08079ec4");
 int ObjectAccessCore_Commit(void *db, const char *name) __asm__("FUN_08079f1c");
@@ -26,19 +26,6 @@ int sSMS_Insert(struct SMS *m, void *data, int tag, int deviceId, int *entryId, 
 int sSMS_SwitchTEStatus(struct SMS *m, int index, int *status) __asm__("FUN_08093e7c");
 
 extern const char empty_str[] __asm__("d_082a6560");
-extern const char s_smsRead[] __asm__("s_082a9378");
-extern const char msg_badObjectID[] __asm__("s_082a9384");
-extern const char msg_badStatusChanged[] __asm__("s_082a93b0");
-extern const char msg_notOpened[] __asm__("s_082a7594");
-extern const char msg_begin[] __asm__("s_082a93e4");
-extern const char msg_storageStr[] __asm__("s_082a942c");
-extern const char msg_createDevice[] __asm__("s_082a9464");
-extern const char fmt_idx[] __asm__("s_082a929c");
-extern const char msg_sprintf[] __asm__("s_082a948c");
-extern const char msg_getIDs[] __asm__("s_082a94c8");
-extern const char msg_delete[] __asm__("s_082a9518");
-extern const char msg_commit[] __asm__("s_082a955c");
-extern const char msg_rollback[] __asm__("s_082a95a4");
 
 int sSMS_Read(struct SMS *m, int index, unsigned int storage, int statusChange, const int pass, int *objectId,
               int *status)
@@ -67,26 +54,27 @@ int sSMS_Read(struct SMS *m, int index, unsigned int storage, int statusChange, 
         ret = 5;
     else if (objectId == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_badObjectID);
+        CDispatcher_SendError2Router(m->owner, "sSMS_Read(), invalid parameter \"pObjectID\".");
     } else if (status == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_badStatusChanged);
+        CDispatcher_SendError2Router(m->owner, "sSMS_Read(), invalid parameter \"pStatusChanged\".");
     } else {
         do {
             if (SMS_GetControlMode(m) != 2) {
                 state = 0;
                 ret = 6;
-                CDispatcher_SendError2Router(m->owner, msg_notOpened);
+                CDispatcher_SendError2Router(m->owner, "sSMS_PhoneSMSReadDetail(), SMS is not opened.");
             } else
                 switch (state) {
             case 1:
-                if (ObjectAccessCore_Begin(m->oacore, s_smsRead) != 1) {
+                if (ObjectAccessCore_Begin(m->oacore, "_SMS_READ_") != 1) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_begin);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sSMS_Read(), function call ObjectAccessCore_BeginTransaction() failed.");
                     state = 8;
                 } else if (SmsStorage_toStr(storage, &str) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_storageStr);
+                    CDispatcher_SendError2Router(m->owner, "sSMS_Read(), function call SMS_StorageString() failed.");
                     state = 8;
                 } else {
                     switch (storage) {
@@ -109,20 +97,21 @@ int sSMS_Read(struct SMS *m, int index, unsigned int storage, int statusChange, 
             case 2:
                 if (sSMS_OpenDevice(m, &deviceId, storage, pass) != 1) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_createDevice);
+                    CDispatcher_SendError2Router(m->owner, "sSMS_Read(), failed to create device");
                 }
                 state = 8;
                 if (ret == 1)
                     state = 3;
                 break;
             case 3:
-                if (StarRec_PAL_sprintf(filter, fmt_idx, index) == 0) {
+                if (StarRec_PAL_sprintf(filter, "IDX=%d", index) == 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_sprintf);
+                    CDispatcher_SendError2Router(m->owner, "sSMS_Read(), function call StarRec_PAL_sprintf() failed.");
                 } else if (ObjectAccessCore_OICmplx_GetObjects(m->oacore, deviceId, 6, filter, &objs, &items, &count)
                            != 1) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_getIDs);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sSMS_Read(), function call ObjectAccessCore_OICmplx_GetDevFilteredIDs() failed.");
                 }
                 state = 8;
                 if (ret == 1)
@@ -139,7 +128,8 @@ int sSMS_Read(struct SMS *m, int index, unsigned int storage, int statusChange, 
                 for (i = 0; i < count; i++)
                     if (ObjectAccessCore_Object_Delete(m->oacore, objs[i]) != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, msg_delete);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sSMS_Read(), function call ObjectAccessCore_Object_Delete() failed.");
                     }
                 state = 8;
                 if (ret == 1)
@@ -162,13 +152,15 @@ int sSMS_Read(struct SMS *m, int index, unsigned int storage, int statusChange, 
                 break;
             case 8:
                 if (ret == 1) {
-                    if (ObjectAccessCore_Commit(m->oacore, s_smsRead) != 1) {
+                    if (ObjectAccessCore_Commit(m->oacore, "_SMS_READ_") != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, msg_commit);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sSMS_Read(), function call ObjectAccessCore_CommitTransaction() failed.");
                     }
-                } else if (ObjectAccessCore_Rollback(m->oacore, s_smsRead) != 1) {
+                } else if (ObjectAccessCore_Rollback(m->oacore, "_SMS_READ_") != 1) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_rollback);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sSMS_Read(), function call ObjectAccessCore_RollbackTransaction() failed.");
                 }
                 state = 0;
                 break;

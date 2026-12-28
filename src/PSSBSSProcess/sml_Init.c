@@ -48,9 +48,9 @@ struct sml {
     struct sml_cfg *cfg;
 };
 
-void *internStarRec_PAL_malloc(unsigned int n) __asm__("FUN_08047b68");
+void *internStarRec_PAL_malloc(unsigned int n) __asm__("internStarRec_PAL_malloc");
 void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 void sml_NextTransport(void) __asm__("FUN_080b3a04");
 struct smlt *smlt_Create(struct smlt_ops *ops, struct smlt_cfg *c) __asm__("FUN_080b3ad0");
 int smlt_Send(struct smlt *t, struct smlt_len *len) __asm__("FUN_080b3b58");

@@ -24,14 +24,10 @@ struct AC75 {
     struct AC75Csim csim;
 };
 
-extern char s_08355cd4[] __asm__("s_08355cd4");
-extern char s_0835573c[] __asm__("s_0835573c");
-extern char s_0835587c[] __asm__("s_0835587c");
-
 int GPhoneParse_UInt(char **p, int *status, unsigned int *out, char c) __asm__("FUN_08163a84");
 int GPhoneTask_GetCurrent(void *l, struct GPhoneTaskCmd **out) __asm__("FUN_08163820");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GPhoneParse_String(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163f38");
 int hex2bin(char *hex, char *out) __asm__("hex2bin");
 
@@ -50,8 +46,8 @@ void AC75_UrcCRSM(struct AC75 *d, char **line, int *status, int idx)
     GPhoneParse_UInt(line, status, &sw1, ',');
     GPhoneParse_UInt(line, status, &sw2, ',');
     GPhoneTask_GetCurrent(d->task[idx], &cur);
-    if (StarRec_PAL_strncmp(cur->at, s_08355cd4, 20) == 0
-        || StarRec_PAL_strcmp(cur->at, s_0835573c) == 0) {
+    if (StarRec_PAL_strncmp(cur->at, "AT+CRSM=176,28599,0,", 20) == 0
+        || StarRec_PAL_strcmp(cur->at, "AT+CSIM=14,\"A0A40000026FB7\"\r") == 0) {
         GPhoneParse_String(line, status, resp, 40, 0);
         if (*status != 1)
             return;
@@ -72,7 +68,7 @@ void AC75_UrcCRSM(struct AC75 *d, char **line, int *status, int idx)
                 d->csim.rec = 5;
         } else
             *status = 2;
-    } else if (StarRec_PAL_strcmp(cur->at, s_0835587c) == 0) {
+    } else if (StarRec_PAL_strcmp(cur->at, "AT+CRSM=192,28484,0,0,15\r") == 0) {
         d->csim.f34 = 0;
         d->csim.f38 = 0;
         GPhoneParse_String(line, status, resp, 40, 0);

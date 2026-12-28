@@ -13,13 +13,11 @@ struct Modem {
     struct ModemChat chat;
 };
 
-int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadCreate(void *thread, void *(*func)(struct Modem *), void *arg) __asm__("FUN_08048984");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadCreate(void *thread, void *(*func)(struct Modem *), void *arg) __asm__("StarRec_PAL_ThreadCreate");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 void *sModem_ChatThread(struct Modem *m) __asm__("FUN_08165d00");
-
-extern const char msg_chatInit[] __asm__("s_08353844");
 
 int sModem_ChatStart(struct Modem *m, char *script) __asm__("FUN_08165de4");
 
@@ -45,7 +43,7 @@ int sModem_ChatStart(struct Modem *m, char *script)
         goto fail;
     if (StarRec_PAL_ThreadCreate(c->thread, sModem_ChatThread, m) != 0) {
 fail:
-        CDispatcher_SendError2Router(m->owner, msg_chatInit);
+        CDispatcher_SendError2Router(m->owner, "chat_init()  failed.");
         return 1;
     }
     c->running = 1;

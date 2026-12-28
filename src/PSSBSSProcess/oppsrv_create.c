@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppsrv.h"
 
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
 int oppsrv_create(struct oppsrv **pp, int (*cb)(struct oppsrv_ev *ev, void *ctx), void *ctx) __asm__("FUN_0820fea4");
 
 int oppsrv_create(struct oppsrv **pp, int (*cb)(struct oppsrv_ev *ev, void *ctx), void *ctx)

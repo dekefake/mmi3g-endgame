@@ -11,7 +11,7 @@ struct Timer {
     int running;
 };
 
-unsigned int StarRec_PAL_GetTickCount(void) __asm__("FUN_080490bc");
+unsigned int StarRec_PAL_GetTickCount(void) __asm__("StarRec_PAL_getCurrentTime");
 int RcCtrl_SwDlFsm(void *rc, void *slot, int cmd) __asm__("FUN_08104990");
 int sRcCtrl_SwDlTimerCallback(int id, struct SwDlTimerCtx *ctx) __asm__("FUN_08104de4");
 int Timer_Start(struct Timer *timer, unsigned short ms) __asm__("FUN_08104e08");

@@ -16,7 +16,7 @@ struct sml {
 };
 
 int smlt_Close(struct smlt *t) __asm__("FUN_080b3b30");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int sml_Free(struct sml *s, unsigned short *sessionId) __asm__("FUN_080b3140");
 

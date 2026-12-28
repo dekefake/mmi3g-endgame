@@ -34,50 +34,16 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_GAP_ERROR_NONE[] __asm__("s_0835f264");
-extern const char s_handle[] __asm__("s_0836649c");
-extern const char s_error[] __asm__("s_0835de5c");
-extern const char s_reason[] __asm__("s_0835eb04");
-extern const char s_device[] __asm__("s_08369134");
-extern const char s_instance[] __asm__("s_08369198");
-extern const char s_address[] __asm__("s_0835eeb4");
-extern const char s_service[] __asm__("s_08366818");
-extern const char s_evnt[] __asm__("s_0835cb0c");
-extern const char s_inval_comp[] __asm__("s_08368d44");
-extern const char s_create[] __asm__("s_08368d7c");
-extern const char s_hci[] __asm__("s_08368dc0");
-extern const char s_get_handle[] __asm__("s_08368e04");
-extern const char s_get_error[] __asm__("s_08368e5c");
-extern const char s_get_reason[] __asm__("s_08368eb8");
-extern const char s_getconn[] __asm__("s_08368f14");
-extern const char s_inactive[] __asm__("s_08368f50");
-extern const char s_ev_device[] __asm__("s_08368f8c");
-extern const char s_ev_instance[] __asm__("s_08368fd4");
-extern const char s_ev_address[] __asm__("s_08369020");
-extern const char s_ev_service[] __asm__("s_08369068");
-extern const char s_ev_reason[] __asm__("s_083690b0");
-extern const char s_ev_create[] __asm__("s_083690f8");
-extern const char s_ev_append_device[] __asm__("s_0836913c");
-extern const char s_ev_append_instance[] __asm__("s_083691a4");
-extern const char s_ev_append_address[] __asm__("s_08369200");
-extern const char s_ev_append_service[] __asm__("s_0836925c");
-extern const char s_ev_append_reason[] __asm__("s_083692b8");
-extern const char s_ev_send[] __asm__("s_08369310");
-extern const char s_evnt_failed[] __asm__("s_08369358");
-extern const char s_resp_failed[] __asm__("s_08369398");
-extern const char s_sendmsg[] __asm__("s_083693d8");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_CreateEvnt(const char *dest, const char *name, void **evt) __asm__("FUN_08048ab8");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_CreateEvnt(const char *dest, const char *name, void **evt) __asm__("GCFStruct_CreateEvnt");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
@@ -100,36 +66,47 @@ static int EvntServiceDisconnected(const char *device, const char *instance, con
     const char *dest;
 
     if (device == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_ev_device);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "EvntServiceDisconnected(): invalid parameter: StarRec_NULL == pDevice.");
     else if (instance == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_ev_instance);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "EvntServiceDisconnected(): invalid parameter: StarRec_NULL == pInstance.");
     else if (address == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_ev_address);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "EvntServiceDisconnected(): invalid parameter: StarRec_NULL == pAddress.");
     else if (service == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_ev_service);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "EvntServiceDisconnected(): invalid parameter: StarRec_NULL == pService.");
     else if (reason == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_ev_reason);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "EvntServiceDisconnected(): invalid parameter: StarRec_NULL == pReason.");
     else {
         iter = 0;
         ok = 1;
-        while ((dest = BssGap_NextEvntDest(&iter, s_evnt)) != 0) {
+        while ((dest = BssGap_NextEvntDest(&iter, "BSS_GAP_SERVICE_DISCONNECTED")) != 0) {
             evnt = 0;
             sent = 0;
-            if (GCFStruct_CreateEvnt(dest, s_evnt, &evnt) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_ev_create);
-            else if (GCFStruct_AppendStringFV(evnt, s_device, device) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_ev_append_device);
-            else if (GCFStruct_AppendStringFV(evnt, s_instance, instance) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_ev_append_instance);
-            else if (GCFStruct_AppendStringFV(evnt, s_address, address) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_ev_append_address);
-            else if (GCFStruct_AppendStringFV(evnt, s_service, service) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_ev_append_service);
-            else if (GCFStruct_AppendIdentFV(evnt, s_reason, reason) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_ev_append_reason);
+            if (GCFStruct_CreateEvnt(dest, "BSS_GAP_SERVICE_DISCONNECTED", &evnt) != 0)
+                CDispatcher_SendError2Router(bssgap.owner, "EvntServiceDisconnected(): GCFStruct_CreateEvnt() failed.");
+            else if (GCFStruct_AppendStringFV(evnt, "device", device) != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceDisconnected(): GCFStruct_AppendStringFV() for GCF parameter 'device' failed.");
+            else if (GCFStruct_AppendStringFV(evnt, "instance", instance) != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceDisconnected(): GCFStruct_AppendStringFV() for GCF parameter 'instance' failed.");
+            else if (GCFStruct_AppendStringFV(evnt, "address", address) != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceDisconnected(): GCFStruct_AppendStringFV() for GCF parameter 'address' failed.");
+            else if (GCFStruct_AppendStringFV(evnt, "service", service) != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceDisconnected(): GCFStruct_AppendStringFV() for GCF parameter 'service' failed.");
+            else if (GCFStruct_AppendIdentFV(evnt, "reason", reason) != 0)
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceDisconnected(): GCFStruct_AppendIdentFV() for GCF parameter 'reason' failed.");
             else if (CDispatcher_SendGCFStruct2Router(bssgap.owner, evnt) != 0) {
                 GCFStruct_FreeGCFStruct(evnt);
-                CDispatcher_SendError2Router(bssgap.owner, s_ev_send);
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "EvntServiceDisconnected(): CDispatcher_SendGCFStruct2Router() failed.");
             } else
                 sent = 1;
             ok = ok && sent;
@@ -148,55 +125,61 @@ int BssGap_CallServiceDisconnectedCB(struct BssGap *g, void *req)
 
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallServiceDisconnectedCB(): invalid component handle.");
     else if (GCFStruct_CreateRespHeader(req, &bssgap.discResp) != 0)
-        CDispatcher_SendError2Router(g->owner, s_create);
+        CDispatcher_SendError2Router(g->owner, "CallServiceDisconnectedCB(): GCFStruct_CreateRespHeader() failed.");
     else if (g->state == 1) {
-        CDispatcher_SendError2Router(g->owner, s_hci);
-        BssGap_RespServiceDisconnected(s_GAP_ERROR_STATE);
-    } else if (GCFStruct_GetInteger(req, s_handle, &handle) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_get_handle);
-        BssGap_RespServiceDisconnected(s_GAP_ERROR_DEFAULT);
-    } else if (GCFStruct_GetIdentifier(req, s_error, &error) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_get_error);
-        BssGap_RespServiceDisconnected(s_GAP_ERROR_DEFAULT);
-    } else if (GCFStruct_GetIdentifier(req, s_reason, &reason) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_get_reason);
-        BssGap_RespServiceDisconnected(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallServiceDisconnectedCB(): BSS openend to receive HCI commands.");
+        BssGap_RespServiceDisconnected("BSS_GAP_ERROR_STATE");
+    } else if (GCFStruct_GetInteger(req, "handle", &handle) != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallServiceDisconnectedCB(): GCFStruct_GetInteger() for GCF parameter 'handle' failed.");
+        BssGap_RespServiceDisconnected("BSS_GAP_ERROR_DEFAULT");
+    } else if (GCFStruct_GetIdentifier(req, "error", &error) != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallServiceDisconnectedCB(): GCFStruct_GetIdentifier() for GCF parameter 'error' failed.");
+        BssGap_RespServiceDisconnected("BSS_GAP_ERROR_DEFAULT");
+    } else if (GCFStruct_GetIdentifier(req, "reason", &reason) != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallServiceDisconnectedCB(): GCFStruct_GetIdentifier() for GCF parameter 'reason' failed.");
+        BssGap_RespServiceDisconnected("BSS_GAP_ERROR_DEFAULT");
     } else {
         g->f20 = 1;
         conn = BssGap_GetServiceConnection(*handle);
         if (conn == 0) {
-            CDispatcher_SendError2Router(g->owner, s_getconn);
-            BssGap_RespServiceDisconnected(s_GAP_ERROR_DEFAULT);
+            CDispatcher_SendError2Router(g->owner, "CallServiceDisconnectedCB(): GetServiceConnection() failed.");
+            BssGap_RespServiceDisconnected("BSS_GAP_ERROR_DEFAULT");
         } else if (conn->active == 0) {
-            CDispatcher_SendError2Router(g->owner, s_inactive);
-            BssGap_RespServiceDisconnected(s_GAP_ERROR_DEFAULT);
+            CDispatcher_SendError2Router(g->owner, "CallServiceDisconnectedCB(): service connection not active.");
+            BssGap_RespServiceDisconnected("BSS_GAP_ERROR_DEFAULT");
         } else {
             ok = 1;
             if (bssgap.connReq != 0 && *handle == bssgap.connHandle)
                 bssgap.connHandle = -1;
             else {
                 if (EvntServiceDisconnected(conn->device, conn->instance, conn->address, conn->service, reason) == 0) {
-                    CDispatcher_SendError2Router(bssgap.owner, s_evnt_failed);
-                    BssGap_RespServiceDisconnected(s_GAP_ERROR_DEFAULT);
+                    CDispatcher_SendError2Router(bssgap.owner,
+                        "CallServiceDisconnectedCB(): EvntServiceDisconnected() failed.");
+                    BssGap_RespServiceDisconnected("BSS_GAP_ERROR_DEFAULT");
                     ok = 0;
                 }
                 if (bssgap.discReq != 0 && bssgap.discHandle == *handle
                     && BssGap_RespServiceDisconnect(error, reason) == 0) {
-                    CDispatcher_SendError2Router(bssgap.owner, s_resp_failed);
-                    BssGap_RespServiceDisconnected(s_GAP_ERROR_DEFAULT);
+                    CDispatcher_SendError2Router(bssgap.owner,
+                        "CallServiceDisconnectedCB(): RespServiceDisconnect() failed.");
+                    BssGap_RespServiceDisconnected("BSS_GAP_ERROR_DEFAULT");
                     ok = 0;
                 }
             }
             BssGap_RemoveServiceConnection(*handle);
             if (ok == 1) {
-                BssGap_RespServiceDisconnected(s_GAP_ERROR_NONE);
+                BssGap_RespServiceDisconnected("BSS_GAP_ERROR_NONE");
                 if (bssgap.closeReq != 0 && bssgap.connCount == 0) {
                     bssgap.closeMsg.arg = &bssgap;
                     bssgap.closeMsg.fn = BssGap_ExecClose;
                     if (BSS_SendMsg(&bssgap.closeMsg) == 0)
-                        CDispatcher_SendError2Router(bssgap.owner, s_sendmsg);
+                        CDispatcher_SendError2Router(bssgap.owner,
+                            "CallServiceDisconnectedCB(): BSS_SendMsg() failed.");
                 }
             }
         }

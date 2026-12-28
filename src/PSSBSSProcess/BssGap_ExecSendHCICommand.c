@@ -29,13 +29,8 @@ struct BdmHciMsg {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_eh_msg[] __asm__("s_08367c50");
-extern const char s_eh_ud[] __asm__("s_08367c80");
-extern const char s_eh_bdm[] __asm__("s_08367ca8");
-extern const char s_eh_write[] __asm__("s_08367cd4");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 void BssGap_BdmCallback(void) __asm__("FUN_081b3cb4");
 int BssGap_RespSendHCICommand(const char *error, void *data) __asm__("FUN_081b12ec");
@@ -49,17 +44,17 @@ void BssGap_ExecSendHCICommand(struct BssMsg *m)
     void *bdm;
 
     if (m == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_eh_msg);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecSendHCICommand(): invalid message handle.");
         return;
     }
     g = m->arg;
     if (g != &bssgap) {
-        CDispatcher_SendError2Router(bssgap.owner, s_eh_ud);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecSendHCICommand(): invalid userdata.");
         return;
     }
     bdm = g->bdm;
     if (bdm == 0) {
-        CDispatcher_SendError2Router(g->owner, s_eh_bdm);
+        CDispatcher_SendError2Router(g->owner, "ExecSendHCICommand(): invalid BDM handle.");
     } else {
         msg.type = 11;
         msg.cb = BssGap_BdmCallback;
@@ -70,7 +65,7 @@ void BssGap_ExecSendHCICommand(struct BssMsg *m)
         msg.f18 = 14;
         if (io_write(bdm, &msg, 0) == 0)
             return;
-        CDispatcher_SendError2Router(g->owner, s_eh_write);
+        CDispatcher_SendError2Router(g->owner, "ExecSendHCICommand(): _io_write() failed.");
     }
-    BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+    BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
 }

@@ -10,9 +10,7 @@ struct PbEntry {
     int type;
 };
 
-extern const char msg_invalid[] __asm__("s_0824c23c");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 int sPhonebook_CheckIncomingFilter(struct Phonebook *pb, struct PbEntry *e) __asm__("FUN_08053128");
 
@@ -24,7 +22,7 @@ int sPhonebook_CheckIncomingFilter(struct Phonebook *pb, struct PbEntry *e)
         ret = 5;
     else if (e == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(pb->owner, msg_invalid);
+        CDispatcher_SendError2Router(pb->owner, "sPhonebook_CheckIncomingFilter(), invalid parameter \"pbEntry\".");
     } else if (pb->filter[e->type] == 0)
         ret = 8;
     return ret;

@@ -20,19 +20,12 @@ struct BSSSPPOpen_resp {
     int error;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sRcCtrl_BSSSPPOpen_respDataDecompFunc(void *gcf, void *arg) __asm__("FUN_0811eac8");
 int RcCtrl_BSSSPPOpen_Call(struct RcCtrl *rc, int *pSvcHandle) __asm__("FUN_0811e9f0");
-
-extern const char msg_badHandle[] __asm__("s_0830be58");
-extern const char str_open[] __asm__("s_0830be94");
-extern const char msg_initFailed[] __asm__("s_0830bea4");
-extern const char msg_callFailed[] __asm__("s_0830bef8");
-extern const char msg_timeout[] __asm__("s_0830bf38");
-extern const char msg_sendFailed[] __asm__("s_0830bf78");
 
 int RcCtrl_BSSSPPOpen_Call(struct RcCtrl *rc, int *pSvcHandle)
 {
@@ -43,13 +36,14 @@ int RcCtrl_BSSSPPOpen_Call(struct RcCtrl *rc, int *pSvcHandle)
 
     if (rc != 0) {
         if (pSvcHandle == 0)
-            CDispatcher_SendError2Router(rc->owner, msg_badHandle);
+            CDispatcher_SendError2Router(rc->owner, "RcCtrl_BSSSPPOpen_Call(), invalid parameter \"pSvcHandle\".");
         else {
             resp.handle = -1;
             resp.error = 3;
-            if (SysCallMgr_InitSysCallRespData(&sc, rc->svc->router, str_open, 0, 0, &resp,
+            if (SysCallMgr_InitSysCallRespData(&sc, rc->svc->router, "BSS_SPPCRD_Open", 0, 0, &resp,
                                                sRcCtrl_BSSSPPOpen_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(rc->owner, msg_initFailed);
+                CDispatcher_SendError2Router(rc->owner,
+                    "RcCtrl_BSSSPPOpen_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 r = SysCallMgr_Send(rc->sysCallMgr, &sc, 10);
                 switch (r) {
@@ -58,13 +52,16 @@ int RcCtrl_BSSSPPOpen_Call(struct RcCtrl *rc, int *pSvcHandle)
                         ret = 0;
                         *pSvcHandle = resp.handle;
                     } else
-                        CDispatcher_SendError2Router(rc->owner, msg_callFailed);
+                        CDispatcher_SendError2Router(rc->owner,
+                            "RcCtrl_BSSSPPOpen_Call(), system call BSS_SPPCRD_Open failed.");
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(rc->owner, msg_timeout);
+                    CDispatcher_SendError2Router(rc->owner,
+                        "RcCtrl_BSSSPPOpen_Call(), system call BSS_SPPCRD_Open timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(rc->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(rc->owner,
+                        "RcCtrl_BSSSPPOpen_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

@@ -11,27 +11,15 @@ struct HfpRemoteFeaturesGet_resp {
     void *pHfpResult;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int PCtrl_BssHfpError_fromStr(const char *s, void *out) __asm__("FUN_081495a4");
 int sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc(void *gcf, struct HfpRemoteFeaturesGet_req *req)
     __asm__("FUN_0814922c");
 int sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(void *gcf, struct HfpRemoteFeaturesGet_resp *resp)
     __asm__("FUN_08149294");
-
-extern const char msg_rfgComposeBadGcf[] __asm__("s_08341aa0");
-extern const char id_handle[] __asm__("s_0833aa74");
-extern const char msg_rfgHandleFailed[] __asm__("s_08341b00");
-extern const char msg_rfgDecompBadGcf[] __asm__("s_08341b6c");
-extern const char id_version[] __asm__("s_0833be08");
-extern const char msg_rfgVersionFailed[] __asm__("s_08341bc8");
-extern const char id_data[] __asm__("s_08341c34");
-extern const char msg_rfgDataFailed[] __asm__("s_08341c3c");
-extern const char id_error[] __asm__("s_0833a9b4");
-extern const char msg_rfgErrorFailed[] __asm__("s_08341ca8");
-extern const char msg_rfgResultIdFailed[] __asm__("s_08341d14");
 
 int sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc(void *gcf, struct HfpRemoteFeaturesGet_req *req)
 {
@@ -41,10 +29,12 @@ int sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc(void *gcf, struct HfpRemo
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(req->owner, msg_rfgComposeBadGcf);
-    } else if (GCFStruct_AppendIntFV(gcf, id_handle, req->handle) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc().\n, invalid parameter \"ppCallGCFStruct\".");
+    } else if (GCFStruct_AppendIntFV(gcf, "handle", req->handle) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_rfgHandleFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc(), function call GCFStruct_AppendIntFV(handle) failed.");
     }
     return ret;
 }
@@ -68,19 +58,24 @@ int sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(void *gcf, struct HfpRemot
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(resp->owner, msg_rfgDecompBadGcf);
-    } else if (GCFStruct_GetInteger(gcf, id_version, &version) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetInteger(gcf, "version", &version) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_rfgVersionFailed);
-    } else if (GCFStruct_GetInteger(gcf, id_data, &data) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(), function call GCFStruct_GetIdentifier(version) failed.");
+    } else if (GCFStruct_GetInteger(gcf, "data", &data) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_rfgDataFailed);
-    } else if (GCFStruct_GetIdentifier(gcf, id_error, &ident) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(), function call GCFStruct_GetIdentifier(data) failed.");
+    } else if (GCFStruct_GetIdentifier(gcf, "error", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_rfgErrorFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(), function call GCFStruct_GetIdentifier(error) failed.");
     } else if (PCtrl_BssHfpError_fromStr(ident, resp->pHfpResult) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_rfgResultIdFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(), function call PCtrl_GetBssHfpResultID() failed.");
     } else {
         *resp->pVersion = *version;
         *resp->pData = *data;

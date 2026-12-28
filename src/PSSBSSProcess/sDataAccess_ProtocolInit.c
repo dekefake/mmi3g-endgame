@@ -7,8 +7,8 @@ struct DataAccess {
     void *conn;
 };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int dproto_Init(void *h) __asm__("FUN_080ae4f8");
 int dconn_Open(void *c) __asm__("FUN_080ae478");
 

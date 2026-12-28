@@ -2,13 +2,6 @@
 #include "oppclient.h"
 
 extern struct oppclient_codec oppclient_codecs[] __asm__("d_083b60bc");
-extern const char key_codec[] __asm__("s_0837a494");
-extern const char key_data[] __asm__("s_0837a49c");
-extern const char key_more[] __asm__("s_0837a4a4");
-extern const char str_TRUE[] __asm__("s_0837a4ac");
-extern const char str_FALSE[] __asm__("s_0837a4b4");
-extern const char key_error[] __asm__("s_0837a428");
-extern const char WRITE_ERROR_DEFAULT[] __asm__("s_0837a444");
 
 struct oppclient_wmsg {
     int type;
@@ -60,7 +53,7 @@ static inline int oppclient_getGcfParamCodec(struct gcf_header *req, const char 
 {
     const char *codec = 0;
 
-    if (GCFStruct_GetIdentifier(req, key_codec, (void **)&codec) != 0)
+    if (GCFStruct_GetIdentifier(req, "codec", (void **)&codec) != 0)
         return 1;
     if (oppclient_codecIndex(codec) < 0)
         return 1;
@@ -73,11 +66,11 @@ static inline int oppclient_getGcfParamMore(struct gcf_header *req, int *more)
     int ret = 0;
     const char *value = 0;
 
-    if (GCFStruct_GetIdentifier(req, key_more, (void **)&value) != 0)
+    if (GCFStruct_GetIdentifier(req, "more", (void **)&value) != 0)
         ret = 1;
-    else if (StarRec_PAL_strncmp(str_TRUE, value, StarRec_PAL_strlen(str_TRUE)) == 0)
+    else if (StarRec_PAL_strncmp("TRUE", value, StarRec_PAL_strlen("TRUE")) == 0)
         *more = 1;
-    else if (StarRec_PAL_strncmp(str_FALSE, value, StarRec_PAL_strlen(str_FALSE)) == 0)
+    else if (StarRec_PAL_strncmp("FALSE", value, StarRec_PAL_strlen("FALSE")) == 0)
         *more = 0;
     else
         ret = 1;
@@ -110,7 +103,7 @@ int OPPCLIENT_callWriteCb(void *mv, struct gcf_header *req)
         ret = 1;
     } else if (oppclient_getGcfParamHandle(m, (int *)req, &handle) != 0) {
     } else if (oppclient_getGcfParamCodec(req, &codec) != 0) {
-    } else if (GCFStruct_GetString(req, key_data, &data) != 0) {
+    } else if (GCFStruct_GetString(req, "data", &data) != 0) {
     } else if (oppclient_getGcfParamMore(req, &more) != 0) {
     } else {
         inst = &m->instances[handle - 1];
@@ -141,7 +134,7 @@ int OPPCLIENT_callWriteCb(void *mv, struct gcf_header *req)
         }
     }
     if (resp != 0 && !sent) {
-        ret = oppclient_sendGCFResp(m, resp, key_error, WRITE_ERROR_DEFAULT);
+        ret = oppclient_sendGCFResp(m, resp, "error", "WRITE_ERROR_DEFAULT");
         resp = 0;
     }
     bss_unlock();

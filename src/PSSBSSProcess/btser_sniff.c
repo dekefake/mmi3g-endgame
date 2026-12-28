@@ -3,6 +3,16 @@
 
 int btser_sniff(struct btser *s) __asm__("FUN_0820bff8");
 
+void *btser_ctx __asm__("d_083c15bc");
+
+unsigned char btser_flag __asm__("d_083c15c0");
+
+struct btser_secReg btser_secReg __asm__("d_083c15c4");
+
+struct btser_sdpRec btser_sdpRec __asm__("d_083c15d8");
+
+struct btser_cfg btser_cfg __asm__("d_083c1670");
+
 int btser_sniff(struct btser *s)
 {
     int ret = 0;

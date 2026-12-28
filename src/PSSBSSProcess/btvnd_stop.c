@@ -1,12 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btvnd.h"
 
-extern unsigned char btvnd_cmd[] __asm__("d_083d3628");
+unsigned char btvnd_cmd[11] __asm__("d_083d3628");
 extern unsigned char btvnd_cmdData[] __asm__("d_083d3633");
-extern unsigned char btvnd_retry __asm__("d_083d3734");
-extern unsigned short btvnd_baud __asm__("d_083d3736");
-extern unsigned short btvnd_baud3 __asm__("d_083d3738");
-extern struct btvnd_seq btvnd_seq2 __asm__("d_083b745c");
+unsigned char btvnd_retry __asm__("d_083d3734");
+unsigned short btvnd_baud __asm__("d_083d3736");
+unsigned short btvnd_baud3 __asm__("d_083d3738");
 
 int bt_coreQueue(unsigned short op, unsigned char f, void *m, int now) __asm__("FUN_081ea4c4");
 void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
@@ -15,6 +14,12 @@ int btvnd_setBaud3(unsigned short baud) __asm__("FUN_082131e0");
 int btvnd_setBaud4(unsigned short baud) __asm__("FUN_082133f4");
 int btvnd_seq2Load(struct btvnd_seq *s) __asm__("FUN_08213b1c");
 int btvnd_stop(void) __asm__("FUN_082134ac");
+
+unsigned char btvnd_state __asm__("d_083d3730");
+
+unsigned short btvnd_op __asm__("d_083d3732");
+
+struct btvnd_seq btvnd_seq2 __asm__("d_083b745c") = { 0 };
 
 int btvnd_stop(void)
 {

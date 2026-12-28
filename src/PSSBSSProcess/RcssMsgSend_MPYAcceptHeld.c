@@ -5,10 +5,6 @@ int RcssMsgSend_Hangup(struct RcssSrv *s, void *msg) __asm__("FUN_0810edb8");
 int RcssMsgSend_MPYSwap(struct RcssSrv *s, void *msg) __asm__("FUN_0810efe0");
 int RcssMsgSend_MPYAcceptHeld(struct RcssSrv *s, void *msg) __asm__("FUN_0810fbbc");
 
-extern const char msg_mpyAcceptHeldNoServer[] __asm__("s_082ff314");
-extern const char msg_mpyAcceptHeldHangup[] __asm__("s_082ff34c");
-extern const char msg_mpyAcceptHeldSwap[] __asm__("s_082ff38c");
-
 int RcssMsgSend_MPYAcceptHeld(struct RcssSrv *s, void *msg)
 {
     int ok = 1;
@@ -16,14 +12,14 @@ int RcssMsgSend_MPYAcceptHeld(struct RcssSrv *s, void *msg)
     if (s == 0)
         return 0;
     if (s->server == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_mpyAcceptHeldNoServer);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_MPYAcceptHeld: No BTHS server started yet!");
         return 0;
     }
     if (RcssMsgSend_Hangup(s, msg) == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_mpyAcceptHeldHangup);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_MPYAcceptHeld: RcssMsgSend_HangupActiveCall failed!");
         ok = 0;
     } else if (RcssMsgSend_MPYSwap(s, msg) == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_mpyAcceptHeldSwap);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_MPYAcceptHeld: RcssMsgSend_MPYSwap failed!");
         ok = 0;
     }
     return ok * 2;

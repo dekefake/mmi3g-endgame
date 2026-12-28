@@ -22,34 +22,20 @@ struct PCtrl_DisconnectServiceData {
     struct GCFStruct *gcf;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, struct GCFStruct **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf) __asm__("FUN_08047c2c");
-int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("FUN_08048268");
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
-int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *p, int c, int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
-int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void *, int)) __asm__("FUN_080472a8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, struct GCFStruct **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *p, int c, int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
+int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void *, int)) __asm__("GCFMsgMgr_InsertSysCall");
 void PCtrl_GcfMsgMgr_Call_DisconnectServiceCB(void *pv, int cmd) __asm__("FUN_08142af8");
 int PCtrl_SendGCFResp(struct PCtrl *pc, struct GCFStruct *gcf, const char *name, const char *value) __asm__("FUN_08149a3c");
-
-extern const char msg_noCall[] __asm__("s_08345fd4");
-extern const char msg_badType[] __asm__("s_08346024");
-extern const char msg_respFailed[] __asm__("s_08346068");
-extern const char msg_mutexWait[] __asm__("s_083460c8");
-extern const char msg_mutexSignal[] __asm__("s_083458d8");
-extern const char str_instance[] __asm__("s_08343a98");
-extern const char msg_badInstance[] __asm__("s_0834617c");
-extern const char msg_getString[] __asm__("s_08346124");
-extern const char msg_mallocFailed[] __asm__("s_083461d4");
-extern const char msg_insertFailed[] __asm__("s_0834622c");
-extern const char str_result[] __asm__("s_083437e4");
-extern const char str_phoneCtrlError[] __asm__("s_083437ec");
-extern const char msg_sendFailed[] __asm__("s_0834627c");
 
 int sPCtrl_SysCallDisconnectServiceCallback(struct PCtrl *p, struct PCtrl_Call *call) __asm__("FUN_0814b480");
 
@@ -65,37 +51,44 @@ int sPCtrl_SysCallDisconnectServiceCallback(struct PCtrl *p, struct PCtrl_Call *
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(p->owner, msg_noCall);
+        CDispatcher_SendError2Router(p->owner,
+            "sPCtrl_SysCallDisconnectServiceCallback(), invalid parameter \"pCallGCFStruct\".");
     } else if (call->type != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(p->owner, msg_badType);
+        CDispatcher_SendError2Router(p->owner, "sPCtrl_SysCallDisconnectServiceCallback(), invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(p->owner, msg_respFailed);
+        CDispatcher_SendError2Router(p->owner,
+            "sPCtrl_SysCallDisconnectServiceCallback(), function  call GCFStruct_CreateRespHeader() failed");
     } else {
         if (StarRec_PAL_MutexWait(p->mutex) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(p->owner, msg_mutexWait);
+            CDispatcher_SendError2Router(p->owner,
+                "sPCtrl_SysCallDisconnectServiceCallback(), function call StarRec_PAL_MutexWait() failed.");
         } else {
             closing = p->closing;
             if (StarRec_PAL_MutexSignal(p->mutex) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_mutexSignal);
+                CDispatcher_SendError2Router(p->owner,
+                    "PhoneCtrl_SendData(), function call StarRec_PAL_MutexSignal() failed.");
             }
         }
         if (closing != 0)
             ret = 1;
-        else if (GCFStruct_GetString(call, str_instance, &instance) != 0) {
+        else if (GCFStruct_GetString(call, "instance", &instance) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(p->owner, msg_getString);
+            CDispatcher_SendError2Router(p->owner,
+                "sPCtrl_SysCallDisconnectServiceCallback(), function call GCFStruct_GetString() failed");
         } else if (StarRec_PAL_strlen(instance) == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(p->owner, msg_badInstance);
+            CDispatcher_SendError2Router(p->owner,
+                "sPCtrl_SysCallDisconnectServiceCallback(), invalid string length of parameter instance.");
         } else {
             d = internStarRec_PAL_malloc(sizeof(*d));
             if (d == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(p->owner, msg_mallocFailed);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPCtrl_SysCallDisconnectServiceCallback(), function call StarRec_PAL_malloc() failed.");
             } else {
                 d->pc = p;
                 d->gcf = resp;
@@ -104,15 +97,17 @@ int sPCtrl_SysCallDisconnectServiceCallback(struct PCtrl *p, struct PCtrl_Call *
                 if (GCFMsgMgr_InsertSysCall(p->gcfMsgMgr, call->id, d, PCtrl_GcfMsgMgr_Call_DisconnectServiceCB) != 0) {
                     internStarRec_PAL_free(d);
                     ret = 1;
-                    CDispatcher_SendError2Router(p->owner, msg_insertFailed);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPCtrl_SysCallDisconnectServiceCallback(), GCFMsgMgr_InsertSysCall() failed.");
                 }
             }
         }
         if (ret != 0) {
-            if (PCtrl_SendGCFResp(p, resp, str_result, str_phoneCtrlError) != 0) {
+            if (PCtrl_SendGCFResp(p, resp, "result", "PHONE_CTRL_ERROR") != 0) {
                 ret = 1;
                 GCFStruct_FreeGCFStruct(resp);
-                CDispatcher_SendError2Router(p->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPCtrl_SysCallDisconnectServiceCallback(), function call PCtrl_SendGCFResp() failed");
             }
         }
     }

@@ -21,22 +21,14 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_data[] __asm__("s_0836a5ac");
-extern const char s_ERROR_NONE[] __asm__("s_0836a5e0");
-extern const char s_ERROR_DEFAULT[] __asm__("s_0836a624");
-extern const char s_inval_comp[] __asm__("s_0836a520");
-extern const char s_inval_call[] __asm__("s_0836a54c");
-extern const char s_create[] __asm__("s_0836a574");
-extern const char s_copy[] __asm__("s_0836a5b4");
-extern const char s_evnt[] __asm__("s_0836a5f8");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetNextFV4Name(struct GcfNode *root, const char *name, struct GcfNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct GcfNode *node, int *count) __asm__("FUN_080492d0");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int StringList_Append(void *list, void *s) __asm__("FUN_08046a3c");
-int StringList_Destroy(void *list) __asm__("FUN_080484b4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetNextFV4Name(struct GcfNode *root, const char *name, struct GcfNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct GcfNode *node, int *count) __asm__("GCFStruct_CountListElements");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int StringList_Append(void *list, void *s) __asm__("GCFStruct_AppendStringListFV");
+int StringList_Destroy(void *list) __asm__("GCFStruct_FreeFV");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
 int BssGap_RespSendData(const char *error) __asm__("FUN_081aa52c");
@@ -73,19 +65,19 @@ int BssGap_CallSendDataCB(struct BssGap *g, struct Gcf *req)
 {
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallSendDataCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(g->owner, s_inval_call);
+        CDispatcher_SendError2Router(g->owner, "CallSendDataCB(): invalid call handle.");
     else if (GCFStruct_CreateRespHeader(req, &g->sendCall) != 0)
-        CDispatcher_SendError2Router(g->owner, s_create);
-    else if (!CopyStringList(req, s_data, &g->sendList)) {
-        CDispatcher_SendError2Router(bssgap.owner, s_copy);
-        BssGap_RespSendData(s_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallSendDataCB(): GCFStruct_CreateRespHeader() failed.");
+    else if (!CopyStringList(req, "data", &g->sendList)) {
+        CDispatcher_SendError2Router(bssgap.owner, "CallSendDataCB(): CopyStringList() failed.");
+        BssGap_RespSendData("SEND_DATA_ERROR_DEFAULT");
     } else if (BssGap_EvntSendData() == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_evnt);
-        BssGap_RespSendData(s_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(bssgap.owner, "CallSendDataCB(): EvntSendData() failed.");
+        BssGap_RespSendData("SEND_DATA_ERROR_DEFAULT");
     } else
-        BssGap_RespSendData(s_ERROR_NONE);
+        BssGap_RespSendData("SEND_DATA_ERROR_NONE");
     BSS_Unlock();
     return 0;
 }

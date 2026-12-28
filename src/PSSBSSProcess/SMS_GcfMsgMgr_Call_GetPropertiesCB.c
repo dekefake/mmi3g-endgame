@@ -21,11 +21,11 @@ struct SMS_getPropertiesCall {
     unsigned int count;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 int SMS_GetControlMode(struct SMS *m) __asm__("FUN_080918e8");
 int SMS_PhoneSMSReadStorages_Call(struct SMS *m, int **ppReadStorageList, unsigned int *pNumReadStorages,
                                   int **ppWriteStorageList, unsigned int *pNumWriteStorages, int **ppReceiveStorageList,
@@ -41,18 +41,6 @@ int SMS_GetProperties_SysCallResp(struct SMS *m, void *pCallGCFStruct, int resul
                                   struct SMS_property *smsProperties, const unsigned int count)
     __asm__("FUN_08098c40");
 
-extern const char msg_notAvailable[] __asm__("s_082a7e70");
-extern const char msg_notOpen[] __asm__("s_082a7eac");
-extern const char msg_readStorages[] __asm__("s_082a7ee8");
-extern const char msg_calloc[] __asm__("s_082a7f38");
-extern const char msg_readTEStorages[] __asm__("s_082a7f8c");
-extern const char msg_readProperty[] __asm__("s_082a7fe0");
-extern const char msg_openDevice[] __asm__("s_082a803c");
-extern const char msg_respFailed[] __asm__("s_082a806c");
-extern const char msg_abortRespFailed[] __asm__("s_082a80bc");
-extern const char msg_aborted[] __asm__("s_082a8120");
-extern const char msg_discarded[] __asm__("s_082a8178");
-
 static int sSMS_ReadTEStorages(struct SMS *m, int *pUsed, int *pTotal)
 {
     int ret = 1;
@@ -62,7 +50,7 @@ static int sSMS_ReadTEStorages(struct SMS *m, int *pUsed, int *pTotal)
 
     if (sSMS_GetDeviceID(m, 3, 1, &devId) != 1) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_openDevice);
+        CDispatcher_SendError2Router(m->owner, "sSMS_ReadTEStorages(), failed to open device");
     } else if (ObjectAccessCore_Object_GetIDs(m->oacore, devId, 3, &ids, &count) != 1) {
         *pTotal = -1;
         *pUsed = -1;
@@ -107,26 +95,30 @@ void SMS_GcfMsgMgr_Call_GetPropertiesCB(void *arg, int status)
             receiveList = 0;
             if (m->avail == 0) {
                 ret = 3;
-                CDispatcher_SendInfo2Router(m->owner, msg_notAvailable);
+                CDispatcher_SendInfo2Router(m->owner, "SMS_GcfMsgMgr_Call_GetPropertiesCB(), SMS is not available.");
             } else if (SMS_GetControlMode(m) != 2) {
                 ret = 3;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_notOpen);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_GetPropertiesCB(), sms not in OPEN mode.");
             } else if (SMS_PhoneSMSReadStorages_Call(ctx->m, &readList, &numRead, &writeList, &numWrite, &receiveList,
                                                      &numReceive, &phoneResult) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_readStorages);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_GetPropertiesCB(), SMS_PhoneSMSReadStorages_Call() failed.");
             } else if (phoneResult != 1)
                 ret = SMS_FromPhoneResult(phoneResult);
             else if ((props = StarRec_PAL_calloc(ctx->count, sizeof(*props))) == 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_calloc);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_GetPropertiesCB(), function call StarRec_PAL_calloc() failed.");
             } else {
                 for (i = 0, p = props; i < ctx->count; i++, p++) {
                     if (ctx->list[i] != 3) {
                         if (SMS_PhoneSMSReadProperty_Call(ctx->m, sSMS_StorageFromPhone(ctx->list[i]), &used, &total,
                                                           &phoneResult) != 0) {
                             ret = 5;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_readProperty);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "SMS_GcfMsgMgr_Call_GetPropertiesCB(), function call SMS_PhoneSMSReadProperty_Call() failed.");
                         } else if (phoneResult != 1) {
                             if (ctx->count == 1)
                                 ret = SMS_FromPhoneResult(phoneResult);
@@ -164,7 +156,8 @@ void SMS_GcfMsgMgr_Call_GetPropertiesCB(void *arg, int status)
                     } else {
                         ret = sSMS_ReadTEStorages(ctx->m, &p->usedSize, &p->totalSize);
                         if (ret != 1) {
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_readTEStorages);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "SMS_GcfMsgMgr_Call_GetPropertiesCB(), function call sSMS_ReadTEStorages() failed.");
                             break;
                         }
                         p->accessType = ret;
@@ -179,17 +172,21 @@ void SMS_GcfMsgMgr_Call_GetPropertiesCB(void *arg, int status)
             if (receiveList != 0)
                 StarRec_PAL_MemFree(receiveList);
             if (SMS_GetProperties_SysCallResp(ctx->m, ctx->req, ret, props, ctx->count) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_GetPropertiesCB(), SMS_GetProperties_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
             if (SMS_GetProperties_SysCallResp(ctx->m, ctx->req, 6, 0, 0) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_abortRespFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_GetPropertiesCB(), function call DeviceData_GetProperties_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "SMS_GcfMsgMgr_Call_GetPropertiesCB(), system call <SMS>_GetStorageProperties aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "SMS_GcfMsgMgr_Call_GetPropertiesCB(), system call <SMS>_GetStorageProperties discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

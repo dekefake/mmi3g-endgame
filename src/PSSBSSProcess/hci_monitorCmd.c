@@ -17,7 +17,7 @@ struct hci_cmd {
 extern int hci_monitorOn __asm__("d_083b6eb8");
 extern int hci_monitorMode __asm__("d_083b6ebc");
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
 int hci_monitorWrite(int len, void *data, int owned) __asm__("FUN_081e24c0");
 
 int hci_monitorCmd(struct hci_cmd *c) __asm__("FUN_081e256c");

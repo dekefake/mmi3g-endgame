@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "fbusphonet.h"
 
 int FbusPhonet_Request(struct FbusPhonet *p, struct FbusPhonetEvent *msg) __asm__("FUN_080c3608");

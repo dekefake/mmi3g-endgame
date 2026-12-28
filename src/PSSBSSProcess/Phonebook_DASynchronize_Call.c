@@ -9,68 +9,60 @@ struct PB {
     char bdAddr[1];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("FUN_08046fb4");
-int GCFStruct_CreateCallHeader(const char *router, const char *name, int callId, void **gcf) __asm__("FUN_0804752c");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("SysCallMgr_GetNextCallId");
+int GCFStruct_CreateCallHeader(const char *router, const char *name, int callId, void **gcf) __asm__("SysCallMgr_CreateCallHeader");
 int PbType_toStr(int type, const char **str) __asm__("FUN_0805c570");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-
-extern const char d_0825abb3[] __asm__("d_0825abb3");
-extern const char msg_badCallId[] __asm__("s_0825f984");
-extern const char str_sysCall[] __asm__("s_0825e910");
-extern const char msg_tooLong[] __asm__("s_0825f9c4");
-extern const char msg_callIdFailed[] __asm__("s_0825fa20");
-extern const char msg_headerFailed[] __asm__("s_0825fa74");
-extern const char msg_typeFailed[] __asm__("s_0825fac8");
-extern const char key_phonebookType[] __asm__("s_0825e470");
-extern const char msg_typeAppendFailed[] __asm__("s_0825fb0c");
-extern const char key_bdAddr[] __asm__("s_0825fb5c");
-extern const char msg_bdAddrFailed[] __asm__("s_0825fb64");
-extern const char msg_sendFailed[] __asm__("s_0825fbb0");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 
 int Phonebook_DASynchronize_Call(struct PB *m, int type, int *pCallId) __asm__("FUN_0805f8f4");
 
 int Phonebook_DASynchronize_Call(struct PB *m, int type, int *pCallId)
 {
     int ret = 1;
-    char name[64];
     void *gcf = 0;
     const char *typeStr;
 
-    name[0] = d_0825abb3[1];
-    memset(name + 1, 0, sizeof(name) - 1);
+    char name[64] = "";
     typeStr = 0;
     if (m != 0) {
         if (pCallId == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badCallId);
-        else if (StarRec_PAL_strlen(m->daPrefix) + StarRec_PAL_strlen(str_sysCall) > 63)
-            CDispatcher_SendError2Router(m->owner, msg_tooLong);
+            CDispatcher_SendError2Router(m->owner, "Phonebook_DASynchronize_Call(), invalid parameter \"pCallId\".");
+        else if (StarRec_PAL_strlen(m->daPrefix) + StarRec_PAL_strlen("_Synchronize") > 63)
+            CDispatcher_SendError2Router(m->owner,
+                "Phonebook_DASynchronize_Call(), system call name for <data_access>__Synchronize too long.");
         else if (SysCallMgr_GetNextCallId(m->sysCallMgr, pCallId) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_callIdFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "Phonebook_DASynchronize_Call(), function call SysCallMgr_GetNextCallId() failed.");
         else {
             StarRec_PAL_strcpy(name, m->daPrefix);
-            StarRec_PAL_strcat(name, str_sysCall);
+            StarRec_PAL_strcat(name, "_Synchronize");
             if (GCFStruct_CreateCallHeader(m->router, name, *pCallId, &gcf) != 0)
-                CDispatcher_SendError2Router(m->owner, msg_headerFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "Phonebook_DASynchronize_Call(), function call GCFStruct_CreateCallHeader() failed.");
             else if (PbType_toStr(type, &typeStr) != 0) {
                 GCFStruct_FreeGCFStruct(gcf);
-                CDispatcher_SendError2Router(m->owner, msg_typeFailed);
-            } else if (GCFStruct_AppendIdentFV(gcf, key_phonebookType, typeStr) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "Phonebook_DASynchronize_Call(), PB_PhoneBookTypeString() failed.");
+            } else if (GCFStruct_AppendIdentFV(gcf, "phonebook_type", typeStr) != 0) {
                 GCFStruct_FreeGCFStruct(gcf);
-                CDispatcher_SendError2Router(m->owner, msg_typeAppendFailed);
-            } else if (GCFStruct_AppendStringFV(gcf, key_bdAddr, m->bdAddr) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "Phonebook_DASynchronize_Call(), GCFStruct_AppendIdentFV(phonebook_type) failed.");
+            } else if (GCFStruct_AppendStringFV(gcf, "bd_addr", m->bdAddr) != 0) {
                 GCFStruct_FreeGCFStruct(gcf);
-                CDispatcher_SendError2Router(m->owner, msg_bdAddrFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "Phonebook_DASynchronize_Call(), GCFStruct_AppendStringFV(bd_addr) failed.");
             } else if (CDispatcher_SendGCFStruct2Router(m->owner, gcf) != 0) {
                 GCFStruct_FreeGCFStruct(gcf);
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "Phonebook_DASynchronize_Call(), send GCF message to router failed.");
             } else
                 ret = 0;
         }

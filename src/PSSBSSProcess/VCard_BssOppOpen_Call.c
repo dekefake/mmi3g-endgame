@@ -17,30 +17,17 @@ struct BssOppOpen_resp {
     int result;
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int BssOpp_fromStr(const char *s, int *out) __asm__("FUN_0804fdd4");
 int sVcard_BssOppOpen_respDataDecompFunc(void *pRespGCFStruct, struct BssOppOpen_resp *pResp)
     __asm__("FUN_0804e4cc");
 int VCard_BssOppOpen_Call(struct VCard *v, int *pSvcHandle) __asm__("FUN_0804e3ec");
-
-extern const char msg_badSvcHandle[] __asm__("s_08244874");
-extern const char str_oppOpen[] __asm__("s_082448b0");
-extern const char msg_initFailed[] __asm__("s_082448c0");
-extern const char msg_callFailed[] __asm__("s_08244910");
-extern const char msg_timeout[] __asm__("s_0824494c");
-extern const char msg_sendFailed[] __asm__("s_08244988");
-extern const char msg_badParam[] __asm__("s_082449cc");
-extern const char key_result[] __asm__("s_082447b8");
-extern const char msg_getResultFailed[] __asm__("s_08244a18");
-extern const char msg_resultIdFailed[] __asm__("s_08244a68");
-extern const char key_handle[] __asm__("s_08244ab0");
-extern const char msg_getHandleFailed[] __asm__("s_08244ab8");
 
 int VCard_BssOppOpen_Call(struct VCard *v, int *pSvcHandle)
 {
@@ -50,15 +37,16 @@ int VCard_BssOppOpen_Call(struct VCard *v, int *pSvcHandle)
 
     if (v != 0) {
         if (pSvcHandle == 0)
-            CDispatcher_SendError2Router(v->owner, msg_badSvcHandle);
+            CDispatcher_SendError2Router(v->owner, "VCard_BssOppOpen_Call(), invalid parameter \"pSvcHandle\".");
         else {
             resp.handle = -1;
             resp.result = 1;
             resp.owner = v->owner;
-            ret = SysCallMgr_InitSysCallRespData(&sc, v->router, str_oppOpen, 0, 0, &resp,
+            ret = SysCallMgr_InitSysCallRespData(&sc, v->router, "BSS_OPP_Open", 0, 0, &resp,
                                                  sVcard_BssOppOpen_respDataDecompFunc);
             if (ret != 0)
-                CDispatcher_SendError2Router(v->owner, msg_initFailed);
+                CDispatcher_SendError2Router(v->owner,
+                    "VCard_BssOppOpen_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 ret = SysCallMgr_Send(v->sysCallMgr, &sc, 10);
                 switch (ret) {
@@ -67,14 +55,17 @@ int VCard_BssOppOpen_Call(struct VCard *v, int *pSvcHandle)
                         *pSvcHandle = resp.handle;
                     else {
                         ret = 1;
-                        CDispatcher_SendError2Router(v->owner, msg_callFailed);
+                        CDispatcher_SendError2Router(v->owner,
+                            "VCard_BssOppOpen_Call(), system call BSS_OPP_Open failed.");
                     }
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(v->owner, msg_timeout);
+                    CDispatcher_SendError2Router(v->owner,
+                        "VCard_BssOppOpen_Call(), system call BSS_OPP_Open timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(v->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(v->owner,
+                        "VCard_BssOppOpen_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }
@@ -95,16 +86,20 @@ int sVcard_BssOppOpen_respDataDecompFunc(void *pRespGCFStruct, struct BssOppOpen
         ret = 2;
     else if (pRespGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pResp->owner, msg_badParam);
-    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, key_result, &result) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sVcard_BssOppOpen_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, "result", &result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_getResultFailed);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sVcard_BssOppOpen_respDataDecompFunc(), GCFStruct_GetIdentifier(result) failed.");
     } else if (BssOpp_fromStr(result, &pResp->result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_resultIdFailed);
-    } else if (GCFStruct_GetInteger(pRespGCFStruct, key_handle, &handle) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sVcard_BssOppOpen_respDataDecompFunc(), VCard_BssOppResultID() failed.");
+    } else if (GCFStruct_GetInteger(pRespGCFStruct, "handle", &handle) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_getHandleFailed);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sVcard_BssOppOpen_respDataDecompFunc(), GCFStruct_GetInteger(handle) failed.");
     } else {
         pResp->handle = *handle;
         asm volatile ("" : : "r" (busy));

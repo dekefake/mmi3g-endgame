@@ -9,11 +9,11 @@ struct RespEntry {
     int id;
 };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_LL_append(void *list, void *item) __asm__("FUN_080475f0");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_LL_append(void *list, void *item) __asm__("StarRec_LL_addFirst");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int ResponseMgr_Add(struct ResponseMgr *m, void *resp, int *id) __asm__("FUN_0813ee0c");
 
 int ResponseMgr_Add(struct ResponseMgr *m, void *resp, int *id)

@@ -21,29 +21,26 @@ struct RemoteCtrl {
     struct RcssSwDl swdl;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
 int RcssSwdl_GetFile(struct RemoteCtrl *rc, int *file) __asm__("FUN_08100684");
-
-extern const char msg_gfMutexWait[] __asm__("s_082ef3f0");
-extern const char msg_gfMutexSignal[] __asm__("s_082ef428");
-extern const char msg_gfSemaSignal[] __asm__("s_082ef464");
 
 int RcssSwdl_GetFile(struct RemoteCtrl *rc, int *file)
 {
     if (rc == 0)
         return;
     if (StarRec_PAL_MutexWait(rc->swdl.mutex) != 0) {
-        CDispatcher_SendError2Router(rc->ctx->owner, msg_gfMutexWait);
+        CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwdl_GetFile: StarRec_PAL_MutexWait(pMutex) failed.");
     } else {
         rc->swdl.file = *file;
         if (StarRec_PAL_MutexSignal(rc->swdl.mutex) != 0)
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_gfMutexSignal);
+            CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwdl_GetFile: StarRec_PAL_MutexSignal(pMutex) failed.");
     }
     if (StarRec_PAL_SemaSignal(rc->swdl.processSema) != 0) {
         if (rc != 0)
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_gfSemaSignal);
+            CDispatcher_SendError2Router(rc->ctx->owner,
+                "RcssSwdl_GetFile: StarRec_PAL_SemaSignal(pProcessSema) failed!\n");
     }
 }

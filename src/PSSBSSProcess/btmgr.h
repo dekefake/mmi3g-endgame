@@ -91,8 +91,8 @@ extern struct btmgr btmgr __asm__("d_083c0cec");
 extern struct btmgr_module btmgr_modules[] __asm__("d_083b6ef8");
 extern int btmgr_pending __asm__("d_083c15b0");
 
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int btlink_addrcmp(const void *a, int alen, const void *b, int blen) __asm__("FUN_081d5c4c");
 int btmgr_devAdd(const struct btmgr_dev *info, int owner) __asm__("FUN_08201074");
 struct btmgr_dev *btmgr_devFind(const unsigned char *addr, int *owner, int **state) __asm__("FUN_082010f0");

@@ -47,10 +47,9 @@ struct Mds {
     char f10b8[0x1110 - 0x10b8];
 };
 
-extern char mds_state[] __asm__("d_083b7075+0xdc7");
-extern char s_fmt[] __asm__("s_083571fc");
+char mds_state[20] __asm__("d_083b7e3c");
 
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int FUN_081a5694(void *p) __asm__("FUN_081a5694");
 int FUN_081a5860(void *p) __asm__("FUN_081a5860");
@@ -75,7 +74,7 @@ static __inline__ char *Mds_StateStr(struct Mds *h)
 {
     char *p = mds_state + 7;
 
-    StarRec_PAL_sprintf(mds_state, s_fmt, h);
+    StarRec_PAL_sprintf(mds_state, "%06X ", h);
     *p++ = h->open ? 'I' : '-';
     *p++ = ' ';
     *p++ = h->req.id ? 'p' : '-';

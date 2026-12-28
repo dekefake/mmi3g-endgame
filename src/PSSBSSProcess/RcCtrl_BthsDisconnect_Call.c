@@ -27,20 +27,13 @@ struct BthsDisconnect_req {
     int handle;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sRcCtrl_BthsDisconnect_callDataComposeFunc(void *gcf, struct BthsDisconnect_req *req) __asm__("FUN_0811f87c");
 int sRcCtrl_BthsDisconnect_respDataDecompFunc(void *gcf, int *resp) __asm__("FUN_0811f8d8");
 int RcCtrl_BthsDisconnect_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData) __asm__("FUN_0811f794");
-
-extern const char msg_badData[] __asm__("s_0830cb04");
-extern const char str_sysCall[] __asm__("s_0830cb40");
-extern const char msg_initFailed[] __asm__("s_0830cb54");
-extern const char msg_callFailed[] __asm__("s_0830cbac");
-extern const char msg_timeout[] __asm__("s_0830cbf4");
-extern const char msg_sendFailed[] __asm__("s_0830cc3c");
 
 int RcCtrl_BthsDisconnect_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData)
 {
@@ -52,29 +45,33 @@ int RcCtrl_BthsDisconnect_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData)
 
     if (rc != 0) {
         if (pRcData == 0)
-            CDispatcher_SendError2Router(rc->owner, msg_badData);
+            CDispatcher_SendError2Router(rc->owner, "RcCtrl_BthsDisconnect_Call(), invalid parameter \"pRcData\".");
         else {
             req.handle = pRcData->handle;
             req.address = pRcData->address;
             resp = 3;
-            if (SysCallMgr_InitSysCallRespData(&sc, rc->svc->router, str_sysCall, &req,
+            if (SysCallMgr_InitSysCallRespData(&sc, rc->svc->router, "BSS_BTHS_Disconnect", &req,
                                                sRcCtrl_BthsDisconnect_callDataComposeFunc, &resp,
                                                sRcCtrl_BthsDisconnect_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(rc->owner, msg_initFailed);
+                CDispatcher_SendError2Router(rc->owner,
+                    "RcCtrl_BthsDisconnect_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 r = SysCallMgr_Send(rc->sysCallMgr, &sc, 10);
                 switch (r) {
                 case 0:
                     if (resp != 0)
-                        CDispatcher_SendError2Router(rc->owner, msg_callFailed);
+                        CDispatcher_SendError2Router(rc->owner,
+                            "RcCtrl_BthsDisconnect_Call(), system call BSS_BTHS_Disconnect failed.");
                     else
                         ret = 0;
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(rc->owner, msg_timeout);
+                    CDispatcher_SendError2Router(rc->owner,
+                        "RcCtrl_BthsDisconnect_Call(), system call BSS_BTHS_Disconnect timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(rc->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(rc->owner,
+                        "RcCtrl_BthsDisconnect_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

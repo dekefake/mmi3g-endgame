@@ -2,22 +2,38 @@
 #include "oppserver_gcf.h"
 
 struct oppgcf_listener {
-    int msg;
-    int a;
-    int b;
-    int c;
+    const char *msg;
+    const char *a;
+    const char *b;
+    void (*c)();
 };
 
-extern struct oppgcf_listener oppgcf_listeners[] __asm__("d_083b615c");
+int StarRec_DynArray_Init(void **array, int n) __asm__("StarRec_DynArray_Init");
 
-extern const char msg_instanceNull[] __asm__("s_0837b3a8");
-extern const char msg_instanceSet[] __asm__("s_0837b3f0");
-extern const char msg_cdispatcher[] __asm__("s_0837a998");
-extern const char msg_config[] __asm__("s_0837b460");
-extern const char msg_dispatcher[] __asm__("s_0837b4a4");
-extern const char msg_addFailed[] __asm__("s_0837b4e8");
+void oppserver_gcfCallAccept() __asm__("FUN_081c8f10");
+void oppserver_gcfCallReject() __asm__("FUN_081c8df0");
+void oppserver_gcfCallContinue() __asm__("FUN_081c8cf8");
+void oppserver_gcfCallAbort() __asm__("FUN_081c8c00");
+void oppserver_gcfCallClose() __asm__("FUN_081c8b08");
 
-int StarRec_DynArray_Init(void **array, int n) __asm__("FUN_08046a90");
+struct oppgcf_listener oppgcf_listeners[] __asm__("d_083b615c") = {
+    { "BSS_OPPSERVER_Accept", "address:STRING",
+        "handle:INT, result:[BSS_OPPSERVER_OK,BSS_OPPSERVER_ERROR_DEFAULT,BSS_OPPSERVER_ERROR_INV_PARAM]",
+        oppserver_gcfCallAccept },
+    { "BSS_OPPSERVER_Reject", "address:STRING",
+        "result:[BSS_OPPSERVER_OK,BSS_OPPSERVER_ERROR_DEFAULT,BSS_OPPSERVER_ERROR_INV_PARAM]",
+        oppserver_gcfCallReject },
+    { "BSS_OPPSERVER_Continue", "handle:INT",
+        "result:[BSS_OPPSERVER_ERROR_OK,BSS_OPPSERVER_ERROR_DEFAULT,BSS_OPPSERVER_ERROR_INV_PARAM]",
+        oppserver_gcfCallContinue },
+    { "BSS_OPPSERVER_Abort", "handle:INT",
+        "result:[BSS_OPPSERVER_ERROR_OK,BSS_OPPSERVER_ERROR_DEFAULT,BSS_OPPSERVER_ERROR_INV_PARAM]",
+        oppserver_gcfCallAbort },
+    { "BSS_OPPSERVER_Disconnect", "handle:INT",
+        "result:[BSS_OPPSERVER_ERROR_OK,BSS_OPPSERVER_ERROR_DEFAULT,BSS_OPPSERVER_ERROR_INV_PARAM]",
+        oppserver_gcfCallClose },
+    { 0 },
+};
 
 static inline int oppserver_gcfRegister(struct oppgcf_server *instance)
 {
@@ -31,7 +47,7 @@ static inline int oppserver_gcfRegister(struct oppgcf_server *instance)
         if (CDispatcher_AddCallMsgListener(instance->cdispatcher, *instance->dispatcher, oppgcf_listeners[i].msg,
                 oppgcf_listeners[i].a, oppgcf_listeners[i].b, oppgcf_listeners[i].c, instance) != 0) {
             ok = 0;
-            CDispatcher_SendError2Router(instance->cdispatcher, msg_addFailed);
+            CDispatcher_SendError2Router(instance->cdispatcher, "CDispatcher_AddCallMsgListener() failed!");
         }
     }
     return ok;
@@ -46,21 +62,25 @@ int oppserver_gcfInit(struct oppgcf_server **pInstance, void *cdispatcher, void 
 
     do {
         if (pInstance == 0) {
-            internStarRec_PAL_assert(0, oppgcf_file, 240, msg_instanceNull);
+            internStarRec_PAL_assert(0, oppgcf_file, 240,
+                "SCP_CHECK_PTR_REF(): invalid pointer - \"StarRec_NULL == compHandle\".\n");
             return 1;
         } else if (*pInstance != 0) {
-            internStarRec_PAL_assert(0, oppgcf_file, 240, msg_instanceSet);
+            internStarRec_PAL_assert(0, oppgcf_file, 240,
+                "SCP_CHECK_PTR_REF(): invalid pointer -  \"StarRec_NULL != *compHandle\" - pointer not pre-initialized with NULL.\n");
             return 1;
         }
     } while (oppgcf_busy);
     do {
-        OPPGCF_CHECK_PTR(cdispatcher, 241, msg_cdispatcher, return 1)
+        OPPGCF_CHECK_PTR(cdispatcher, 241, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == cdispatcher\".\n",
+            return 1)
     } while (oppgcf_busy);
     do {
-        OPPGCF_CHECK_PTR(config, 242, msg_config, return 1)
+        OPPGCF_CHECK_PTR(config, 242, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == configMgr\".\n", return 1)
     } while (oppgcf_busy);
     do {
-        OPPGCF_CHECK_PTR(dispatcher, 243, msg_dispatcher, return 1)
+        OPPGCF_CHECK_PTR(dispatcher, 243, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == compParams\".\n",
+            return 1)
     } while (oppgcf_busy);
     instance = internStarRec_PAL_calloc(1, 20);
     if (instance != 0) {

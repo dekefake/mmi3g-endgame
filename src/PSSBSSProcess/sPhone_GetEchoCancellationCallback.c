@@ -21,32 +21,21 @@ struct sPhone {
     void *respMgr;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int sPhone_SendGetEchoCancellationResp(void *p, void *gcf, const char *value, const char *result) __asm__("FUN_08128e50");
 int ResponseMgr_Add(void *mgr, void *resp, int *id) __asm__("FUN_0813ee0c");
 int ResponseMgr_Remove(void *mgr, void *resp) __asm__("FUN_0813efc4");
 int GPhone_Execute(void *phone, struct sPhoneCmd *cmd, int id) __asm__("FUN_081591c8");
 int sPhone_GetEchoCancellationCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_08130aa8");
 
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char msg_invalid[] __asm__("s_08327780");
-extern const char msg_type[] __asm__("s_083277b8");
-extern const char msg_respHeader[] __asm__("s_083277f4");
-extern const char msg_notOpen[] __asm__("s_08327840");
-extern const char res_notOpen[] __asm__("s_083190a0");
-extern const char msg_respAdd[] __asm__("s_08327878");
-extern const char msg_execute[] __asm__("s_083278b8");
-extern const char value_undefined[] __asm__("s_08324abc");
-extern const char msg_resp[] __asm__("s_083278f8");
-
 int sPhone_GetEchoCancellationCallback(void *handle, struct GcfMsg *msg)
 {
     int err = 0;
     struct sPhoneCmd cmd;
-    const char *result = res_ok;
+    const char *result = "PHONE_RESULT_OK";
     void *resp = 0;
     int respId = 0;
     struct sPhone *p;
@@ -56,10 +45,10 @@ int sPhone_GetEchoCancellationCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_invalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_GetEchoCancellationCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_type);
+            CDispatcher_SendError2Router(p->owner, "sPhone_GetEchoCancellationCallback(): invalid message type.");
             err = 1;
         } else {
             cmd.type = 1;
@@ -67,25 +56,29 @@ int sPhone_GetEchoCancellationCallback(void *handle, struct GcfMsg *msg)
             cmd.id = 0;
             cmd.flags = 0;
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_respHeader);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_GetEchoCancellationCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
             } else if (p->notOpen != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_notOpen);
-                result = res_notOpen;
+                CDispatcher_SendError2Router(p->owner, "sPhone_GetEchoCancellationCallback(): phone not opened.");
+                result = "PHONE_RESULT_NOT_OPEN";
             } else if (ResponseMgr_Add(p->respMgr, resp, &respId) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_respAdd);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_GetEchoCancellationCallback(): ResponseMgr_Add() failed.");
                 err = 1;
             } else if (GPhone_Execute(p->phone, &cmd, respId) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_execute);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_GetEchoCancellationCallback(): GPhone_Execute() failed.");
                 ResponseMgr_Remove(p->respMgr, resp);
                 err = 1;
             }
             if (err != 0) {
                 if (resp != 0)
                     GCFStruct_FreeGCFStruct(resp);
-            } else if (StarRec_PAL_strcmp(result, res_ok) != 0) {
-                if (sPhone_SendGetEchoCancellationResp(p, resp, value_undefined, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_resp);
+            } else if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") != 0) {
+                if (sPhone_SendGetEchoCancellationResp(p, resp, "PHONE_ECHO_CANCELLATION_OFF", result) != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_GetEchoCancellationCallback(): sPhone_SendGetEchoCancellationResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                     err = 1;
                 }

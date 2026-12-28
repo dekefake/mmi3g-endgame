@@ -17,23 +17,16 @@ struct DmlMgrGetDeviceProperties_resp {
     int result;
 };
 
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
 int PCtrl_ResultToValue(const char *name, int *out) __asm__("FUN_08149764");
 int sPCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc(void *gcf, struct DmlMgrGetDeviceProperties_req *req)
     __asm__("FUN_08146f60");
 int sPCtrl_DmlMgrGetDeviceProperties_respDataDecompFunc(void *gcf, struct DmlMgrGetDeviceProperties_resp *resp)
     __asm__("FUN_08146fbc");
-
-extern const char id_address[] __asm__("s_0833aed8");
-extern const char id_service[] __asm__("s_0833e3a0");
-extern const char id_result[] __asm__("s_0833b794");
-extern const char id_manufacturer[] __asm__("s_0833ea34");
-extern const char id_model[] __asm__("s_0833bd9c");
-extern const char id_version[] __asm__("s_0833be08");
 
 int sPCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc(void *gcf, struct DmlMgrGetDeviceProperties_req *arg)
 {
@@ -44,8 +37,8 @@ int sPCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc(void *gcf, struct DmlMg
         ret = 2;
     else if (req == 0)
         ret = 2;
-    else if (GCFStruct_AppendStringFV(gcf, id_address, arg->pBTAddress) != 0
-             || GCFStruct_AppendStringFV(gcf, id_service, req->pService) != 0)
+    else if (GCFStruct_AppendStringFV(gcf, "address", arg->pBTAddress) != 0
+             || GCFStruct_AppendStringFV(gcf, "service", req->pService) != 0)
         ret = 1;
     return ret;
 }
@@ -63,15 +56,15 @@ int sPCtrl_DmlMgrGetDeviceProperties_respDataDecompFunc(void *gcf, struct DmlMgr
         ret = 2;
     else if (resp == 0)
         ret = 2;
-    else if (GCFStruct_GetIdentifier(gcf, id_result, &ident) != 0
+    else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0
              || PCtrl_ResultToValue(ident, &resp->result) != 0)
         ret = 1;
     else if (resp->result == 0) {
-        if (GCFStruct_GetString(gcf, id_manufacturer, &manufacturer) != 0
+        if (GCFStruct_GetString(gcf, "manufacturer", &manufacturer) != 0
             || StarRec_PAL_strlen(manufacturer) > 31
-            || GCFStruct_GetString(gcf, id_model, &model) != 0
+            || GCFStruct_GetString(gcf, "model", &model) != 0
             || StarRec_PAL_strlen(model) > 31
-            || GCFStruct_GetString(gcf, id_version, &version) != 0
+            || GCFStruct_GetString(gcf, "version", &version) != 0
             || StarRec_PAL_strlen(version) > 31)
             ret = 1;
         else {

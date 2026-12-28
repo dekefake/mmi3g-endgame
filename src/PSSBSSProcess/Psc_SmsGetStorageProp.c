@@ -35,10 +35,8 @@ struct Psc {
     char cmd[4];
 };
 
-extern const char s_cpms_test[] __asm__("s_08357870");
-
-void *StarRec_PAL_memset(void *p, int c, int n) __asm__("FUN_08047174");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+void *StarRec_PAL_memset(void *p, int c, int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneTask_Add(void *l, void *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
 void Psc_SmsReqDone(struct Psc *d, unsigned int status) __asm__("FUN_08180f2c");
 
@@ -52,7 +50,7 @@ void Psc_SmsGetStorageProp(struct Psc *d, struct GPhoneReq *req)
     if (s->job.state == 0) {
         StarRec_PAL_memset(d->param, 0, 60);
         cmd = d->cmd;
-        StarRec_PAL_sprintf(cmd, s_cpms_test);
+        StarRec_PAL_sprintf(cmd, "AT+CPMS=?\r");
         s->job.cmd = cmd;
         s->job.cb = (void (*)(void *, unsigned int))Psc_SmsReqDone;
         GPhoneTask_Add(d->tasks, &d->seq.job, 10, 0, 10000);

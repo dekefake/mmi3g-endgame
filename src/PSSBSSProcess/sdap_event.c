@@ -36,8 +36,6 @@ struct sdap_record {
 };
 
 extern struct sdap_iter sdap_iter __asm__("d_083b9794");
-extern unsigned char sdap_tmp[16] __asm__("d_083b6e24");
-extern const unsigned char sdap_req2[7] __asm__("d_083864e0");
 
 struct bt_bdaddr bt_strToAddr(const char *s) __asm__("FUN_081e981c");
 char *btmgr_getLocalInfo(void) __asm__("FUN_08201c34");
@@ -66,6 +64,10 @@ int sdp_uuidFree(struct sdap_uuid **u) __asm__("FUN_08210ab8");
 int sdp_refFree(struct sdp_ref **r) __asm__("FUN_08210b18");
 
 void sdap_event(struct sdap_msg *m, unsigned idx) __asm__("FUN_081df560");
+
+const unsigned char sdap_req2[7] __asm__("d_083864e0") = { 53, 3, 25, 16, 2, 0, 15 };
+
+unsigned char sdap_tmp[16] __asm__("d_083b6e24") = { 0, 0, 0, 0, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9 };
 
 void sdap_event(struct sdap_msg *m, unsigned idx)
 {

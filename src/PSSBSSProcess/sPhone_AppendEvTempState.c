@@ -4,16 +4,8 @@ struct PhoneEvent {
     int value;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int sPhone_AppendEvTempState(void *gcf, struct PhoneEvent *ev) __asm__("FUN_081373a8");
-
-extern const char temp_undefined[] __asm__("s_08324c9c");
-extern const char temp_normal[] __asm__("s_083267d8");
-extern const char temp_warningLow[] __asm__("s_083267f0");
-extern const char temp_warningHigh[] __asm__("s_0832680c");
-extern const char temp_alertLow[] __asm__("s_0832682c");
-extern const char temp_alertHigh[] __asm__("s_08326848");
-extern const char id_tempState[] __asm__("s_0832382c");
 
 int sPhone_AppendEvTempState(void *gcf, struct PhoneEvent *ev)
 {
@@ -27,24 +19,24 @@ int sPhone_AppendEvTempState(void *gcf, struct PhoneEvent *ev)
     else {
         switch (ev->value) {
         case 1:
-            v = temp_normal;
+            v = "PHONE_TEMPSTATE_NORMAL";
             break;
         case 2:
-            v = temp_warningLow;
+            v = "PHONE_TEMPSTATE_WARNING_LOW";
             break;
         case 3:
-            v = temp_warningHigh;
+            v = "PHONE_TEMPSTATE_WARNING_HIGH";
             break;
         case 4:
-            v = temp_alertLow;
+            v = "PHONE_TEMPSTATE_ALERT_LOW";
             break;
         case 5:
-            v = temp_alertHigh;
+            v = "PHONE_TEMPSTATE_ALERT_HIGH";
             break;
         default:
-            v = temp_undefined;
+            v = "PHONE_TEMPSTATE_UNDEFINED";
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_tempState, v) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "temp_state", v) != 0)
             ret = 1;
     }
     return ret;

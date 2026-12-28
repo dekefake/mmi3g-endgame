@@ -25,48 +25,22 @@ struct DataAccess_sysCall {
     void *valueList;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_GetNextFV4Name(void *fields, const char *name, void **node) __asm__("FUN_08047660");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_AddGcfFvStringList(void *a, void *list) __asm__("FUN_08048a80");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_GetNextFV4Name(void *fields, const char *name, void **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_AddGcfFvStringList(void *a, void *list) __asm__("GCFStrArray_AddGcfFvStringList");
 int VCardToken_fromStr(const char *s, int *out) __asm__("FUN_08062804");
 int VCardProperty_fromStr(const char *s, int *out) __asm__("FUN_080627e8");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, int n) __asm__("FUN_08047174");
-int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("FUN_080472a8");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, int n) __asm__("StarRec_PAL_memset");
+int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertSysCall");
 int DataAccess_SendGCFResp(struct DataAccess *c, void *gcf, const char *ident, const char *value) __asm__("FUN_08065c18");
 void DataAccess_Call_ExportVCardCB(void) __asm__("FUN_080b8900");
-
-extern const char s_OK[] __asm__("s_08269988");
-extern const char s_SYSTEM_ERROR[] __asm__("s_08269890");
-extern const char msg_badHandle[] __asm__("s_08269998");
-extern const char msg_badType[] __asm__("s_082699cc");
-extern const char msg_respFailed[] __asm__("s_08269a08");
-extern const char id_type[] __asm__("s_08269a50");
-extern const char msg_typeFailed[] __asm__("s_08269a58");
-extern const char id_complete[] __asm__("s_08269aa0");
-extern const char msg_completeFailed[] __asm__("s_08269aac");
-extern const char id_key[] __asm__("d_08269af6+2");
-extern const char msg_keyFailed[] __asm__("s_08269afc");
-extern const char id_param[] __asm__("s_08269b44");
-extern const char msg_paramFailed[] __asm__("s_08269b4c");
-extern const char id_value[] __asm__("s_08269b98");
-extern const char msg_valueFailed[] __asm__("s_08269ba0");
-extern const char msg_mallocFailed[] __asm__("s_08269bec");
-extern const char msg_tokenFailed[] __asm__("s_08269c38");
-extern const char msg_propertyFailed[] __asm__("s_08269c88");
-extern const char msg_paramInitFailed[] __asm__("s_08269cd8");
-extern const char msg_valueInitFailed[] __asm__("s_08269d20");
-extern const char msg_paramAddFailed[] __asm__("s_08269d68");
-extern const char msg_valueAddFailed[] __asm__("s_08269dc0");
-extern const char msg_insertFailed[] __asm__("s_08269e18");
-extern const char str_result[] __asm__("s_082683e4");
-extern const char msg_sendFailed[] __asm__("s_08269e58");
 
 int sDataAccess_ExportVCardCallback(struct DataAccess *m, struct GcfCall *call) __asm__("FUN_08065e10");
 
@@ -74,7 +48,7 @@ int sDataAccess_ExportVCardCallback(struct DataAccess *m, struct GcfCall *call)
 {
     int ret = 0;
     void *resp = 0;
-    const char *result = s_OK;
+    const char *result = "DA_RESULT_OK";
     const char *type = 0;
     const char *key = 0;
     int *complete = 0;
@@ -86,69 +60,84 @@ int sDataAccess_ExportVCardCallback(struct DataAccess *m, struct GcfCall *call)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badHandle);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_ExportVCardCallback(): invalid handle.");
     } else if (call->type != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_ExportVCardCallback(): invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sDataAccess_ExportVCardCallback(): GCFStruct_CreateRespHeader() failed.");
     } else {
-        if (GCFStruct_GetString(call, id_type, &type) != 0) {
+        if (GCFStruct_GetString(call, "type", &type) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_typeFailed);
-        } else if (GCFStruct_GetInteger(call, id_complete, &complete) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_ExportVCardCallback(): GCFStruct_GetString(pType) failed.");
+        } else if (GCFStruct_GetInteger(call, "complete", &complete) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_completeFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_ExportVCardCallback(): GCFStruct_GetInteger(complete) failed.");
         }
-        if (GCFStruct_GetString(call, id_key, &key) != 0) {
+        if (GCFStruct_GetString(call, "key", &key) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_keyFailed);
-        } else if (GCFStruct_GetNextFV4Name(call->fields, id_param, &param) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_ExportVCardCallback(): GCFStruct_GetString(pKey) failed.");
+        } else if (GCFStruct_GetNextFV4Name(call->fields, "param", &param) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_paramFailed);
-        } else if (GCFStruct_GetNextFV4Name(call->fields, id_value, &value) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_ExportVCardCallback(): GCFStruct_GetNextFV4Name(param) failed.");
+        } else if (GCFStruct_GetNextFV4Name(call->fields, "value", &value) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_valueFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_ExportVCardCallback(): GCFStruct_GetNextFV4Name(value) failed.");
         } else if ((sc = internStarRec_PAL_malloc(sizeof(*sc))) == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_mallocFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_ExportVCardCallback(): StarRec_PAL_malloc(pCallData) failed.");
         } else {
             StarRec_PAL_memset(sc, 0, sizeof(*sc));
             if (VCardToken_fromStr(type, &sc->token) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_tokenFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_ExportVCardCallback(), function DataAccess_vcParserTypeID() failed.");
             } else if (VCardProperty_fromStr(key, &sc->property) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_propertyFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_ExportVCardCallback(), function DataAccess_vcParserKeyID() failed.");
             } else if (GCFStrArray_Init(&sc->paramList) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_paramInitFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_ExportVCardCallback(): GCFStrArray_Init(pParamList) failed.");
             } else if (GCFStrArray_Init(&sc->valueList) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_valueInitFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_ExportVCardCallback(): GCFStrArray_Init(pValueList) failed.");
             } else if (GCFStrArray_AddGcfFvStringList(sc->paramList, param) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_paramAddFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_ExportVCardCallback(): GCFStrArray_AddGcfFvStringList(pParamList) failed.");
             } else if (GCFStrArray_AddGcfFvStringList(sc->valueList, value) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_valueAddFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_ExportVCardCallback(): GCFStrArray_AddGcfFvStringList(pValueList) failed.");
             } else {
                 sc->resp = resp;
                 sc->m = m;
                 sc->complete = *complete;
                 if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, call->id, sc, DataAccess_Call_ExportVCardCB) != 0) {
                     internStarRec_PAL_free(sc);
-                    result = s_SYSTEM_ERROR;
+                    result = "DA_RESULT_SYSTEM_ERROR";
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_insertFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_OpenCallback(), GCFMsgMgr_InsertSysCall() failed.");
                 }
             }
         }
         if (ret == 1) {
-            if (DataAccess_SendGCFResp(m, resp, str_result, result) != 0) {
+            if (DataAccess_SendGCFResp(m, resp, "result", result) != 0) {
                 GCFStruct_FreeGCFStruct(resp);
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_ExportVCardCallback(): function call DataAccess_SendGCFResp() failed.");
             }
         }
     }

@@ -67,7 +67,7 @@ void *GPhoneSrv_FindHandler(void *key, void *table) __asm__("FUN_0815aac4");
 int GPhone_Dispatch(struct GPhone *g, struct GPhoneReq *req, int status, int arg) __asm__("FUN_08158dd4");
 int GPhone_Complete(struct GPhone *g, struct GPhoneReq *req, struct GPhoneParam *p) __asm__("FUN_08158e34");
 
-extern char gphonesrv_handlers[] __asm__("d_083a0907+69893");
+extern char gphonesrv_handlers[] __asm__("d_083b1a0c");
 void GPhoneSrv_ExecQuery(struct GPhoneSrv *s, struct GPhoneReq *req) __asm__("FUN_0815b25c");
 
 void GPhoneSrv_ExecQuery(struct GPhoneSrv *s, struct GPhoneReq *req)

@@ -35,10 +35,9 @@ struct Mot {
     char fa00[0xa0c - 0xa00];
 };
 
-extern char mot_state[] __asm__("d_083b7075+0xe3f");
-extern char s_fmt[] __asm__("s_08358e5c");
+char mot_state[20] __asm__("d_083b7eb4");
 
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int FUN_081a5694(void *p) __asm__("FUN_081a5694");
 int FUN_081a5860(void *p) __asm__("FUN_081a5860");
@@ -62,7 +61,7 @@ static __inline__ char *Mot_StateStr(struct Mot *h)
 {
     char *p = mot_state + 7;
 
-    StarRec_PAL_sprintf(mot_state, s_fmt, h);
+    StarRec_PAL_sprintf(mot_state, "%06X ", h);
     *p++ = h->open ? 'I' : '-';
     *p++ = ' ';
     *p++ = h->req.id ? 'p' : '-';

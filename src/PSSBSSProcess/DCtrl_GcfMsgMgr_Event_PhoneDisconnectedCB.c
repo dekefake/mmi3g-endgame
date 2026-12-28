@@ -16,21 +16,16 @@ struct DCtrl_PhoneEvent {
     char address[0x40];
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_LL_getFirst(void *list, void *item) __asm__("FUN_080480fc");
-int StarRec_LL_getNext(void *list, void *item) __asm__("FUN_08047e5c");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_LL_getFirst(void *list, void *item) __asm__("StarRec_LL_getFirst");
+int StarRec_LL_getNext(void *list, void *item) __asm__("StarRec_LL_getNext");
 int DCtrl_PhonebookClose_Call(struct DCtrl *d, struct DCtrl_comp *comp) __asm__("FUN_080b604c");
 int DCtrl_DeviceDataClose_Call(struct DCtrl *d, struct DCtrl_comp *comp) __asm__("FUN_080b6c6c");
 int DCtrl_SMSClose_Call(struct DCtrl *d, struct DCtrl_comp *comp) __asm__("FUN_080b6fdc");
 void DCtrl_GcfMsgMgr_Event_PhoneDisconnectedCB(void *pEvt, int cmd) __asm__("FUN_080b55e0");
-
-extern const char msg_getFirstFailed[] __asm__("s_082d4130");
-extern const char msg_notAssigned[] __asm__("s_082d418c");
-extern const char msg_aborted[] __asm__("s_082d420c");
-extern const char msg_discarded[] __asm__("s_082d4268");
 
 void DCtrl_GcfMsgMgr_Event_PhoneDisconnectedCB(void *pEvt, int cmd)
 {
@@ -43,7 +38,8 @@ void DCtrl_GcfMsgMgr_Event_PhoneDisconnectedCB(void *pEvt, int cmd)
     if (e->d != 0) {
         if (cmd == 1) {
             if (StarRec_LL_getFirst(e->d->compList, &comp) != 0)
-                CDispatcher_SendError2Router(e->d->owner, msg_getFirstFailed);
+                CDispatcher_SendError2Router(e->d->owner,
+                    "DCtrl_GcfMsgMgr_Event_PhoneDisconnectedCB(), function call StarRec_LL_getFirst() failed.");
             else {
                 while (comp != 0) {
                     switch (comp->type) {
@@ -71,12 +67,15 @@ void DCtrl_GcfMsgMgr_Event_PhoneDisconnectedCB(void *pEvt, int cmd)
                         comp = 0;
                 }
                 if (n == 0)
-                    CDispatcher_SendInfo2Router(e->d->owner, msg_notAssigned);
+                    CDispatcher_SendInfo2Router(e->d->owner,
+                        "DCtrl_GcfMsgMgr_Event_PhoneDisconnectedCB(), device not assigned to any instance, ignore event PHONECTRL_PHONE_DISCONNECTED.");
             }
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(e->d->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(e->d->owner,
+                "DCtrl_GcfMsgMgr_Event_PhoneDisconnectedCB(), event PHONECTRL_PHONE_DISCONNECTED aborted.");
         else
-            CDispatcher_SendInfo2Router(e->d->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(e->d->owner,
+                "DCtrl_GcfMsgMgr_Event_PhoneDisconnectedCB(), event PHONECTRL_PHONE_DISCONNECTED discarded.");
     }
     internStarRec_PAL_free(e);
 }

@@ -47,8 +47,6 @@ struct smlc_evPend {
 void smlc_ItemFree(void *item) __asm__("FUN_080d91e8");
 void smlc_StartTimerRn(unsigned short timeout) __asm__("FUN_080c4d5c") __attribute__((renesas));
 
-extern const char str_082e5f58[] __asm__("s_082e5f58");
-
 void smlc_OnEvent(void *arg) __asm__("FUN_080d979c");
 
 void smlc_OnEvent(void *arg)
@@ -119,7 +117,7 @@ void smlc_OnEvent(void *arg)
                 smlc.done.cred = 0;
                 smlc.done.uri = smlc.tgtUri;
                 if (smlc.cb->mode <= 3)
-                    smlc.done.str = str_082e5f58;
+                    smlc.done.str = "application/vnd.syncml+wbxml";
                 smlc_Notify(5, 200);
             }
         }

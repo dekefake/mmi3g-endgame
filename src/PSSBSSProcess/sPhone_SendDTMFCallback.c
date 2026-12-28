@@ -23,44 +23,26 @@ struct sPhone {
     int paused;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("FUN_08048268");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("GCFStruct_GetString");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int sPhone_SendGCFResp(void *p, void *gcf, const char *ident, const char *value) __asm__("FUN_081211c8");
 int ResponseMgr_Add(void *mgr, void *resp, int *id) __asm__("FUN_0813ee0c");
 int ResponseMgr_Remove(void *mgr, void *resp) __asm__("FUN_0813efc4");
 int GPhone_Execute(void *phone, struct sPhoneCmd *cmd, int id) __asm__("FUN_081591c8");
 int sPhone_SendDTMFCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_081226b8");
 
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char msg_dtInvalid[] __asm__("s_08319864");
-extern const char msg_dtType[] __asm__("s_08319890");
-extern const char msg_dtRespHeader[] __asm__("s_083198c4");
-extern const char id_sequence[] __asm__("s_08319904");
-extern const char msg_dtData[] __asm__("s_08319910");
-extern const char msg_dtNotOpen[] __asm__("s_08319954");
-extern const char res_notOpen[] __asm__("s_083190a0");
-extern const char msg_dtPaused[] __asm__("s_08319984");
-extern const char res_notAllowed[] __asm__("s_083190e0");
-extern const char res_paramError[] __asm__("s_08319054");
-extern const char msg_dtCalloc[] __asm__("s_083199b0");
-extern const char msg_dtStrcpy[] __asm__("s_083199e8");
-extern const char msg_dtRespAdd[] __asm__("s_08319a20");
-extern const char msg_dtExecute[] __asm__("s_08319a58");
-extern const char id_result[] __asm__("s_08318674");
-extern const char msg_dtResp[] __asm__("s_08319a8c");
-
 int sPhone_SendDTMFCallback(void *handle, struct GcfMsg *msg)
 {
     int err = 0;
     struct sPhoneCmd cmd;
-    const char *result = res_ok;
+    const char *result = "PHONE_RESULT_OK";
     char *sequence = 0;
     void *resp = 0;
     int respId = 0;
@@ -71,10 +53,10 @@ int sPhone_SendDTMFCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_dtInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SendDTMFCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_dtType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SendDTMFCallback(): invalid message type.");
             err = 1;
         } else {
             cmd.type = 24;
@@ -82,30 +64,32 @@ int sPhone_SendDTMFCallback(void *handle, struct GcfMsg *msg)
             cmd.number = 0;
             cmd.flags = 0;
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_dtRespHeader);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_SendDTMFCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
-            } else if (GCFStruct_GetString(msg, id_sequence, &sequence) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_dtData);
-                result = res_paramError;
+            } else if (GCFStruct_GetString(msg, "sequence", &sequence) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_SendDTMFCallback(): GCFStruct_GetString(sequence) failed.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             } else if (p->notOpen != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_dtNotOpen);
-                result = res_notOpen;
+                CDispatcher_SendError2Router(p->owner, "sPhone_SendDTMFCallback(): phone not opened.");
+                result = "PHONE_RESULT_NOT_OPEN";
             } else if (p->paused != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_dtPaused);
-                result = res_notAllowed;
+                CDispatcher_SendError2Router(p->owner, "sPhone_SendDTMFCallback(): driver paused.");
+                result = "PHONE_RESULT_NOT_ALLOWED";
             } else {
                 cmd.number = internStarRec_PAL_calloc(StarRec_PAL_strlen(sequence) + 1, 1);
                 if (cmd.number == 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_dtCalloc);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_SendDTMFCallback(): StarRec_PAL_calloc() failed.");
                     err = 1;
                 } else if (StarRec_PAL_strcpy(cmd.number, sequence) == 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_dtStrcpy);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_SendDTMFCallback(): StarRec_PAL_strcpy() failed.");
                     err = 1;
                 } else if (ResponseMgr_Add(p->respMgr, resp, &respId) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_dtRespAdd);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_SendDTMFCallback(): ResponseMgr_Add() failed.");
                     err = 1;
                 } else if (GPhone_Execute(p->phone, &cmd, respId) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_dtExecute);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_SendDTMFCallback(): GPhone_Execute() failed.");
                     ResponseMgr_Remove(p->respMgr, resp);
                     err = 1;
                 }
@@ -115,9 +99,9 @@ int sPhone_SendDTMFCallback(void *handle, struct GcfMsg *msg)
                     internStarRec_PAL_free(cmd.number);
                 if (resp != 0)
                     GCFStruct_FreeGCFStruct(resp);
-            } else if (StarRec_PAL_strcmp(result, res_ok) != 0) {
-                if (sPhone_SendGCFResp(p, resp, id_result, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_dtResp);
+            } else if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") != 0) {
+                if (sPhone_SendGCFResp(p, resp, "result", result) != 0) {
+                    CDispatcher_SendError2Router(p->owner, "sPhone_SendDTMFCallback(): sPhone_SendGCFResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                     err = 1;
                 }

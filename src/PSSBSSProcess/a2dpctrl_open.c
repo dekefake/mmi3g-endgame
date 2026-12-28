@@ -1,9 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "a2dpdev.h"
 
-extern struct bt_handler a2dpctrl_handler __asm__("d_083b6c78");
-
 struct bt_ioh *a2dpctrl_open(const char *name, struct bt_handler *cb) __asm__("FUN_081d8470");
+
+struct bt_handler a2dpctrl_handler __asm__("d_083b6c78") = { 0 };
 
 struct bt_ioh *a2dpctrl_open(const char *name, struct bt_handler *cb)
 {

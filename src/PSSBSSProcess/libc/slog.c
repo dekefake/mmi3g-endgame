@@ -12,8 +12,9 @@
 #include <sys/neutrino.h>
 #include <sys/slog.h>
 
-extern int slog_fd __asm__("d_083b74c0");
-extern pthread_mutex_t slog_mux __asm__("d_083b74c4");
+int slog_fd __asm__("d_083b74c0") = 0x40000000;
+
+pthread_mutex_t slog_mux __asm__("d_083b74c4") = { 0x80000000, 0xffffffff };
 
 static ssize_t slogsend(iov_t iov[], int nparts, int nbytes)
 {

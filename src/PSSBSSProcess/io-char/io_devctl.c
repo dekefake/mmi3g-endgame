@@ -12,7 +12,7 @@ int devctl_wait_power(resmgr_context_t *ctp, TTYDEV *dev, int nonblock, uint32_t
 int wait_drain(resmgr_context_t *ctp, TTYDEV *dev);
 void set_fwd(TTYDEV *dev, unsigned char c);
 int tcflush_dev(TTYDEV *dev, int queue);
-int tto_checkclients(TTYDEV *dev) __asm__("FUN_08235ea0");
+int tto_checkclients(TTYDEV *dev);
 int job(resmgr_context_t *ctp, TTYDEV *dev, struct _client_info *info, int signo);
 void timer_queue(TTYDEV *dev);
 int FUN_082358a0(resmgr_context_t *ctp, TTYWAIT **queue, struct _client_info *cinfo, int nonblock, TTYWAIT **wpp);
@@ -20,8 +20,8 @@ void FUN_08235b00(void *unused, TTYWAIT **queue);
 TTYWAIT *wait_add(TTYWAIT **queue, resmgr_context_t *ctp, int offset);
 int iochar_pm_activate(TTYDEV *dev, unsigned flags);
 int tti_edit(TTYDEV *dev, unsigned c);
-extern int pmd_lock_shared_x(pmd_attr_t *pmd) __asm__("FUN_0823b280");
-extern int pmd_unlock_shared_x(pmd_attr_t *pmd) __asm__("FUN_0823b320");
+extern int pmd_lock_shared_x(pmd_attr_t *pmd) __asm__("pmd_lock_shared");
+extern int pmd_unlock_shared_x(pmd_attr_t *pmd) __asm__("pmd_unlock_shared");
 
 int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T *ocb)
 {

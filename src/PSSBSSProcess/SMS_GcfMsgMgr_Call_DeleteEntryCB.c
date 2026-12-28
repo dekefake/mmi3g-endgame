@@ -24,42 +24,13 @@ struct ObjectAccessObject {
     char timestamp[20];
 };
 
-extern const char msg_notOpen[] __asm__("s_082a9d38");
-extern const char msg_objectGet[] __asm__("s_082a9d68");
-extern const char msg_objectType[] __asm__("s_082a9db4");
-extern const char msg_storage[] __asm__("s_082a9dec");
-extern const char id_switched[] __asm__("s_082a69d4");
-extern const char str_true[] __asm__("s_082a6554");
-extern const char msg_switched[] __asm__("s_082a9e24");
-extern const char id_simid[] __asm__("s_082a66fc");
-extern const char id_imsi[] __asm__("s_082a6790");
-extern const char id_btaddr[] __asm__("s_082a6820");
-extern const char id_imei[] __asm__("s_082a68b4");
-extern const char msg_storageType[] __asm__("s_082a9e6c");
-extern const char msg_notConnected[] __asm__("s_082a9e98");
-extern const char msg_getEqual[] __asm__("s_082a9ee0");
-extern const char msg_getIndex[] __asm__("s_082a9f30");
-extern const char msg_noIndex[] __asm__("s_082a9f78");
-extern const char msg_getIndex2[] __asm__("s_082a9fd8");
-extern const char msg_deleteCall[] __asm__("s_082aa020");
-extern const char msg_getId[] __asm__("s_082aa070");
-extern const char msg_cmplxDelete[] __asm__("s_082aa0b8");
-extern const char msg_objectDelete[] __asm__("s_082aa104");
-extern const char str_systemError[] __asm__("s_082a73f0");
-extern const char msg_resultString[] __asm__("s_082aa150");
-extern const char id_result[] __asm__("s_082a7454");
-extern const char msg_respFailed[] __asm__("s_082aa1a8");
-extern const char str_aborted[] __asm__("s_082a74ac");
-extern const char msg_aborted[] __asm__("s_082aa1fc");
-extern const char msg_discarded[] __asm__("s_082aa248");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int GCFStrArray_GetAsInteger(void *a, int idx, int *v) __asm__("FUN_08046df4");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int GCFStrArray_GetAsInteger(void *a, int idx, int *v) __asm__("GCFStrArray_GetAsInteger");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
 int ObjectAccessCore_OICmplx_GetEqual(void *db, int objectId, int cmplxTypeId, void ***items, int *count)
     __asm__("FUN_08078884");
 int ObjectAccessCore_OICmplx_Delete(void *db, int id, int type) __asm__("FUN_08078d20");
@@ -84,37 +55,39 @@ static __inline__ int sSMS_CheckObject(struct SMS *const m, int objectId, unsign
     obj.id = objectId;
     if (ObjectAccessCore_Object_Get(m->oacore, &obj) != 1) {
         ret = 4;
-        CDispatcher_SendError2Router(m->owner, msg_objectGet);
+        CDispatcher_SendError2Router(m->owner,
+            "sSMS_CheckObject(), function call ObjectAccessCore_Object_GetV2() failed.");
     } else if (obj.type != 3) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_objectType);
+        CDispatcher_SendError2Router(m->owner, "sSMS_CheckObject(), only object type SMS is allowed.");
     } else if (sSMS_DevPropGetStorage(m->oacore, obj.device, pStorage) != 1) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_storage);
-    } else if (sSMS_DevPropCompare(m->oacore, obj.device, id_switched, str_true) != 1) {
+        CDispatcher_SendError2Router(m->owner, "sSMS_CheckObject(), call to sGetDeviceStorage() failed.");
+    } else if (sSMS_DevPropCompare(m->oacore, obj.device, "SWITCHED", "1") != 1) {
         ret = 3;
-        CDispatcher_SendError2Router(m->owner, msg_switched);
+        CDispatcher_SendError2Router(m->owner, "sSMS_CheckObject(), device, object is belonging to, is not switched.");
     } else {
         if (*pStorage <= 3) {
             if (*pStorage != 1)
-                if (sSMS_DevPropCompare(m->oacore, obj.device, id_simid, m->simid) == 1)
-                    match = sSMS_DevPropCompare(m->oacore, obj.device, id_imsi, m->imsi) == 1;
+                if (sSMS_DevPropCompare(m->oacore, obj.device, "SIMID", m->simid) == 1)
+                    match = sSMS_DevPropCompare(m->oacore, obj.device, "IMSI", m->imsi) == 1;
                 else
                     match = 0;
             if (*pStorage == 1 || *pStorage == 2) {
-                if (sSMS_DevPropCompare(m->oacore, obj.device, id_btaddr, m->btaddr) != 1)
+                if (sSMS_DevPropCompare(m->oacore, obj.device, "BTADDR", m->btaddr) != 1)
                     match = 0;
-                else if (sSMS_DevPropCompare(m->oacore, obj.device, id_imei, m->imei) != 1)
+                else if (sSMS_DevPropCompare(m->oacore, obj.device, "IMEI", m->imei) != 1)
                     match = 0;
             }
         } else {
             ret = 5;
             match = 0;
-            CDispatcher_SendError2Router(m->owner, msg_storageType);
+            CDispatcher_SendError2Router(m->owner, "sSMS_CheckObject(), unknown storage type");
         }
         if (match == 0) {
             ret = 3;
-            CDispatcher_SendError2Router(m->owner, msg_notConnected);
+            CDispatcher_SendError2Router(m->owner,
+                "sSMS_CheckObject(), object is not stored in currently connected device.");
         }
     }
     return ret;
@@ -138,19 +111,21 @@ static __inline__ int sSMS_DeleteEntry(struct SMS *const m, int objectId, unsign
     index = 0;
     if (SMS_GetControlMode(m) != 2) {
         ret = 3;
-        CDispatcher_SendError2Router(m->owner, msg_notOpen);
+        CDispatcher_SendError2Router(m->owner, "sSMS_DeleteEntry(), SMS is not in OPEN mode.");
     } else {
         ret = sSMS_CheckObject(m, objectId, &storage);
         if (ret == 1 && (mode == 1 || mode == 2)) {
             if (ObjectAccessCore_OICmplx_GetEqual(m->oacore, objectId, 6, &items, &count) != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_getEqual);
+                CDispatcher_SendError2Router(m->owner,
+                    "sSMS_DeleteEntry(), function call ObjectAccessCore_OICmplx_GetEqual() failed.");
             }
         }
         if (mode == 0) {
             if (ObjectAccessCore_Object_Delete(m->oacore, objectId) != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_objectDelete);
+                CDispatcher_SendError2Router(m->owner,
+                    "sSMS_DeleteEntry(), function call ObjectAccessCore_Object_Delete() failed.");
             }
         } else {
             switch (storage) {
@@ -160,28 +135,34 @@ static __inline__ int sSMS_DeleteEntry(struct SMS *const m, int objectId, unsign
                 for (i = 0; (i < count) & (ret == 1); i++) {
                     if (GCFStrArray_GetAsInteger(items != 0 ? items[i] : 0, 2, &index) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, msg_getIndex);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sSMS_DeleteEntry(), function call GCFStrArray_GetAsInteger() failed.");
                     } else if (index == 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, msg_noIndex);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_DeleteEntry(), index position of number entry is unknown, can't delete this entry.");
                     }
                 }
                 for (i = 0; (i < count) & (ret == 1); i++) {
                     value = 0;
                     if (GCFStrArray_GetAsInteger(items != 0 ? items[i] : 0, 2, &index) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, msg_getIndex2);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sSMS_DeleteEntry(), function call GCFStrArray_GetAsInteger(2) failed.");
                     } else if ((phoneStorage = sSMS_StorageFromPhone(storage), SMS_PhoneSMS_Delete_Call(m, index, phoneStorage, &result)) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, msg_deleteCall);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sSMS_DeleteEntry(), function call SMS_PhoneDeletePhonebookEntry_Call() failed.");
                     } else {
                         if ((ret = SMS_FromPhoneResult(result)) == 1 && mode == 1) {
                             if (GCFStrArray_GetAsInteger(items != 0 ? items[i] : 0, 0, &value) != 0) {
                                 ret = 5;
-                                CDispatcher_SendError2Router(m->owner, msg_getId);
+                                CDispatcher_SendError2Router(m->owner,
+                                    "sSMS_DeleteEntry(), function call GCFStrArray_GetAsInteger(3) failed.");
                             } else if (ObjectAccessCore_OICmplx_Delete(m->oacore, value, 6) != 1) {
                                 ret = 5;
-                                CDispatcher_SendError2Router(m->owner, msg_cmplxDelete);
+                                CDispatcher_SendError2Router(m->owner,
+                                    "sSMS_DeleteEntry(), function call ObjectAccessCore_OICmplx_Delete() failed.");
                             }
                         }
                     }
@@ -190,7 +171,8 @@ static __inline__ int sSMS_DeleteEntry(struct SMS *const m, int objectId, unsign
                 if ((ret == 1) & (mode == 1)) {
                     if (ObjectAccessCore_Object_Delete(m->oacore, objectId) != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, msg_objectDelete);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sSMS_DeleteEntry(), function call ObjectAccessCore_Object_Delete() failed.");
                     }
                 }
                 break;
@@ -218,21 +200,26 @@ void SMS_GcfMsgMgr_Call_DeleteEntryCB(void *arg, int status)
     if (ctx->m != 0) {
         if (status == 1) {
             if (SmsResult_toStr(sSMS_DeleteEntry(ctx->m, ctx->objectId, ctx->mode), &str) == 1) {
-                str = str_systemError;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_resultString);
+                str = "SMS_RESULT_SYSTEM_ERROR";
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_DeleteEntryCB(), function call SMS_DeviceDataResultString() failed.");
             }
-            if (SMS_Common_SysCallResp(ctx->m, ctx->req, id_result, str) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (SMS_Common_SysCallResp(ctx->m, ctx->req, "result", str) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_DeleteEntryCB(), function call SMS_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            if (SMS_Common_SysCallResp(ctx->m, ctx->req, id_result, str_aborted) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (SMS_Common_SysCallResp(ctx->m, ctx->req, "result", "SMS_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_DeleteEntryCB(), function call SMS_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "SMS_GcfMsgMgr_Call_DeleteEntryCB(), system call <SMS>_DeleteEntry aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "SMS_GcfMsgMgr_Call_DeleteEntryCB(), system call <SMS>_DeleteEntry discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

@@ -22,7 +22,7 @@ int bths_xmRecv(struct RcssSwDl *s, char *p, int n, int first)
 
 struct bths;
 
-extern FILE *bths_xmodem_file __asm__("d_083b7d80");
+FILE *bths_xmodem_file __asm__("d_083b7d80");
 
 int bths_send(struct bths *ctx, const char *data, int len) __asm__("FUN_08101124");
 

@@ -8,7 +8,7 @@ struct GPhoneSrv {
     char log[0x4280 - 0x4254];
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneLog_Open(void *log, void *name) __asm__("FUN_0816229c");
 char *GPhoneSrv_Status(struct GPhoneSrv *d) __asm__("FUN_0815ab24");
 int GPhoneLog_Close(void *log) __asm__("FUN_081622f8");

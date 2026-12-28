@@ -25,25 +25,11 @@ struct BssHfp {
     struct BssHfpInst *insts;
 };
 
-extern const char msg_invalid[] __asm__("s_0836d300");
-extern const char msg_type[] __asm__("s_0836d330");
-extern const char s_handle[] __asm__("s_0836cd50");
-extern const char msg_getHandle[] __asm__("s_0836d364");
-extern const char msg_range[] __asm__("s_0836d3a8");
-extern const char msg_multiple[] __asm__("s_0836d3dc");
-extern const char msg_notOpened[] __asm__("s_0836d408");
-extern const char msg_respHeader[] __asm__("s_0836d43c");
-extern const char msg_noSlc[] __asm__("s_0836d480");
-extern const char s_error[] __asm__("s_0836c7f8");
-extern const char s_errorNoSlc[] __asm__("s_0836d4ac");
-extern const char msg_send[] __asm__("s_0836d4c4");
-extern const char msg_queue[] __asm__("s_0836d500");
-
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
 int BssHfp_SendGCFResp(struct BssHfp *self, void *gcf, const char *ident, const char *value) __asm__("FUN_081b51b8");
 void BssHfp_WT_CB_ConnectSCO(void *arg) __asm__("FUN_081b6e1c");
@@ -61,33 +47,36 @@ int BssHfp_GCF_CB_ConnectSCO(struct BssHfp *p, int *req)
     else {
         self = p;
         if (req == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_invalid);
+            CDispatcher_SendError2Router(p->owner, "BssHfp__GCF_CB_ConnectSCO(): invalid message.");
             ret = 1;
         } else if (*req != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_type);
+            CDispatcher_SendError2Router(p->owner, "BssHfp__GCF_CB_ConnectSCO(): invalid message type.");
             ret = 1;
-        } else if (GCFStruct_GetInteger(req, s_handle, &handle) != 0) {
-            CDispatcher_SendError2Router(self->owner, msg_getHandle);
+        } else if (GCFStruct_GetInteger(req, "handle", &handle) != 0) {
+            CDispatcher_SendError2Router(self->owner,
+                "BssHfp__GCF_CB_ConnectSCO(): GCFStruct_GetInteger(handle) failed.");
             ret = 1;
         } else if (*handle < 1 || *handle > self->count) {
-            CDispatcher_SendError2Router(self->owner, msg_range);
+            CDispatcher_SendError2Router(self->owner, "BssHfp__GCF_CB_ConnectSCO(): handle out of range.");
             ret = 1;
         } else if (self->insts[*handle - 1].resp != 0) {
-            CDispatcher_SendError2Router(self->owner, msg_multiple);
+            CDispatcher_SendError2Router(self->owner, "BssHfp__GCF_CB_ConnectSCO(): multiple call.");
             ret = 1;
         } else if (self->insts[*handle - 1].io == 0) {
-            CDispatcher_SendError2Router(self->owner, msg_notOpened);
+            CDispatcher_SendError2Router(self->owner, "BssHfp__GCF_CB_ConnectSCO(): instance not opened.");
             ret = 1;
         }
         if (ret == 0) {
             if (GCFStruct_CreateRespHeader(req, &self->insts[*handle - 1].resp) != 0) {
-                CDispatcher_SendError2Router(self->owner, msg_respHeader);
+                CDispatcher_SendError2Router(self->owner,
+                    "BssHfp__GCF_CB_ConnectSCO(): GCFStruct_CreateRespHeader() failed.");
                 ret = 1;
             } else {
                 if (self->insts[*handle - 1].slc == 0) {
-                    CDispatcher_SendInfo2Router(self->owner, msg_noSlc);
-                    if (BssHfp_SendGCFResp(self, self->insts[*handle - 1].resp, s_error, s_errorNoSlc) != 0) {
-                        CDispatcher_SendError2Router(self->owner, msg_send);
+                    CDispatcher_SendInfo2Router(self->owner, "WARNING BssHfp__GCF_CB_ConnectSCO() no SLC.");
+                    if (BssHfp_SendGCFResp(self, self->insts[*handle - 1].resp, "error", "BSS_HFP_ERROR_NO_SLC") != 0) {
+                        CDispatcher_SendError2Router(self->owner,
+                            "BssHfp__GCF_CB_ConnectSCO(): BssHfp__SendGCFResp() failed.");
                         ret = 1;
                     }
                 } else {
@@ -96,7 +85,8 @@ int BssHfp_GCF_CB_ConnectSCO(struct BssHfp *p, int *req)
                     msg->fn = BssHfp_WT_CB_ConnectSCO;
                     msg->arg = &self->insts[*handle - 1];
                     if (BSS_SendMsg(msg) == 0) {
-                        CDispatcher_SendError2Router(self->owner, msg_queue);
+                        CDispatcher_SendError2Router(self->owner,
+                            "BssHfp__GCF_CB_ConnectSCO(): BSS_SendMsg(): Queue Error.");
                         ret = 1;
                     }
                 }

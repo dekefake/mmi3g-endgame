@@ -18,6 +18,8 @@ int avrcp_getElementAttrs(struct avctp *c, unsigned char mask) __asm__("FUN_0822
 int avrcp_getPlayStatus(struct avctp *c) __asm__("FUN_08222690");
 int avrcp_registerEvent(struct avctp *c, unsigned char event, unsigned interval) __asm__("FUN_082226c4");
 
+struct avct avct __asm__("d_083d5e7c");
+
 int avrcp_getCapabilities(struct avctp *c, unsigned char id)
 {
     struct avctp_req *r = &c->req;

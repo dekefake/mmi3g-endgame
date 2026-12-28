@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int GPhoneParse_Literal(char **p, int *status, const char *s) __asm__("FUN_081639d8");
 
 int GPhoneParse_Literal(char **p, int *status, const char *s)

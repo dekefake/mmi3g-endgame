@@ -12,8 +12,8 @@ struct GPhoneSrvOperDbHdr {
 
 extern struct GPhoneSrvOperDbHdr gphonesrv_operdb_hdr __asm__("d_083b7dac");
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int fclose(void *fp) __asm__("FUN_0804767c");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int fclose(void *fp) __asm__("StarRec_PAL_fclose");
 int GPhoneSrv_OperDbClose(struct GPhoneSrvOperDb *db) __asm__("FUN_081622f8");
 
 int GPhoneSrv_OperDbClose(struct GPhoneSrvOperDb *db)

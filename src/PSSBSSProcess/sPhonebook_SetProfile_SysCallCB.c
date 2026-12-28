@@ -11,29 +11,17 @@ struct Phonebook_sysCall {
     char type[64];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("FUN_080472a8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertSysCall");
 int Phonebook_Common_SysCallResp(struct Phonebook *m, void *resp, const char *name, const char *value) __asm__("FUN_0805cb18");
 void PB_GcfMsgMgr_Call_SetProfileCB(void) __asm__("FUN_08058664");
-
-extern const char str_paramError[] __asm__("s_0825a158");
-extern const char msg_noCall[] __asm__("s_0825fca4");
-extern const char msg_badType[] __asm__("s_0825fcec");
-extern const char msg_respFailed[] __asm__("s_0825fd28");
-extern const char key_type[] __asm__("s_0825fd80");
-extern const char msg_getStringFailed[] __asm__("s_0825fd88");
-extern const char str_systemError[] __asm__("s_0825a404");
-extern const char msg_mallocFailed[] __asm__("s_0825fddc");
-extern const char msg_insertFailed[] __asm__("s_0825fe2c");
-extern const char str_result[] __asm__("s_0825a4b4");
-extern const char msg_sendFailed[] __asm__("s_0825fe74");
 
 int sPhonebook_SetProfile_SysCallCB(struct Phonebook *m, int *call) __asm__("FUN_0805fbe8");
 
@@ -42,28 +30,32 @@ int sPhonebook_SetProfile_SysCallCB(struct Phonebook *m, int *call)
     int ret = 0;
     void *resp = 0;
     const char *type = 0;
-    const char *result = str_paramError;
+    const char *result = "PB_RESULT_PARAMETER_ERROR";
     struct Phonebook_sysCall *sc;
 
     if (m == 0)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner,
+            "sPhonebook_SetProfile_SysCallCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (call[0] != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sPhonebook_SetProfile_SysCallCB(), invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sPhonebook_SetProfile_SysCallCB(), function call GCFStruct_CreateRespHeader() failed");
     } else {
-        if (GCFStruct_GetString(call, key_type, &type) != 0) {
+        if (GCFStruct_GetString(call, "type", &type) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_getStringFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sPhonebook_SetProfile_SysCallCB(), function call GCFStruct_GetString(type) failed.");
         } else if ((sc = internStarRec_PAL_malloc(sizeof(*sc))) == 0) {
-            result = str_systemError;
+            result = "PB_RESULT_SYSTEM_ERROR";
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_mallocFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sPhonebook_SetProfile_SysCallCB(), function call StarRec_PAL_malloc() failed.");
         } else {
             StarRec_PAL_memset(sc, 0, sizeof(*sc));
             sc->m = m;
@@ -71,15 +63,17 @@ int sPhonebook_SetProfile_SysCallCB(struct Phonebook *m, int *call)
             StarRec_PAL_strncpy(sc->type, type, 63);
             if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, call[2], sc, PB_GcfMsgMgr_Call_SetProfileCB) != 0) {
                 internStarRec_PAL_free(sc);
-                result = str_systemError;
+                result = "PB_RESULT_SYSTEM_ERROR";
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_insertFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_SetProfile_SysCallCB(), GCFMsgMgr_InsertSysCall() failed.");
             }
         }
         if (ret == 1) {
-            if (Phonebook_Common_SysCallResp(m, resp, str_result, result) != 0) {
+            if (Phonebook_Common_SysCallResp(m, resp, "result", result) != 0) {
                 GCFStruct_FreeGCFStruct(resp);
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sPhonebook_SetProfile_SysCallCB(), function call Phonebook_Common_SysCallResp() failed.");
             }
         }
         ret = 0;

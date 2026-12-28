@@ -6,6 +6,10 @@ int sppcrd_connCreate(int *handle, void (*cb)(void *ev), unsigned idx) __asm__("
 
 int sppcrd_init(void *cfg) __asm__("FUN_081dfea4");
 
+int sppcrd_f7c __asm__("d_083b6e7c") = 0;
+
+int sppcrd_active __asm__("d_083b6e80") = 0;
+
 int sppcrd_init(void *cfg)
 {
     int ret = 0;

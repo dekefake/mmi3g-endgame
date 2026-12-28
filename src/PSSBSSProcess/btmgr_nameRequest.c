@@ -2,7 +2,7 @@
 #include "btmgr.h"
 #include "btlink.h"
 
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 char *bt_devFindInfo(const char *addr) __asm__("FUN_081e0958");
 int bt_nameRequest(struct btmgr_nameReq *r) __asm__("FUN_081f03f4");
 void btmgr_onNameEvent(void *ev) __asm__("FUN_082012dc");

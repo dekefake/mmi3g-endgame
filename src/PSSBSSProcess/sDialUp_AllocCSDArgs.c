@@ -6,7 +6,7 @@ struct DialUpCSDArgs {
     char *password;
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
 struct DialUpCSDArgs *sDialUp_AllocCSDArgs(int deviceLen, int numberLen, int usernameLen, int passwordLen) __asm__("FUN_08160c88");
 
 struct DialUpCSDArgs *sDialUp_AllocCSDArgs(int deviceLen, int numberLen, int usernameLen, int passwordLen)

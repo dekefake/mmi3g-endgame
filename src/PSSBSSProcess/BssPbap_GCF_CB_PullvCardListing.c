@@ -57,32 +57,17 @@ struct BssPbap {
     struct BssPbapInst *insts;
 };
 
-extern const char s_name[] __asm__("s_08371be0");
-extern const char s_maxCount[] __asm__("s_08373068");
-extern const char s_startOffset[] __asm__("s_08373074");
-extern const char s_order[] __asm__("s_08373080");
-extern const char s_searchAttribute[] __asm__("s_08373088");
-extern const char s_searchValue[] __asm__("s_08373098");
-extern const char BSS_PBAP_ORDER_INDEX[] __asm__("s_083730a4");
-extern const char BSS_PBAP_ORDER_NAME[] __asm__("s_083730bc");
-extern const char BSS_PBAP_ORDER_SOUND[] __asm__("s_083730d0");
-extern const char BSS_PBAP_SEARCH_NAME[] __asm__("s_083730e8");
-extern const char BSS_PBAP_SEARCH_NUMBER[] __asm__("s_08373100");
-extern const char BSS_PBAP_SEARCH_SOUND[] __asm__("s_08373118");
-extern const char s_result[] __asm__("s_0837139c");
-extern const char s_errorDefault[] __asm__("s_083713a4");
-
 int BssPbap_ArgsInvalid(void *a, void *b) __asm__("FUN_081bc368");
 int BssPbap_SessionInvalid(void *inst, void *s, int id) __asm__("FUN_081bc380");
 int BssPbap_GetHandle(struct BssPbap *inst, void *gcf, int *out) __asm__("FUN_081bc3a4");
 int BssPbap_StrDup(const char *s, char **out, unsigned int *len) __asm__("FUN_081bc3fc");
 int BssPbap_SendGCFResp2(struct BssPbap *p, void *gcf, const char *ident, const char *value) __asm__("FUN_081bc46c");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("FUN_08048620");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetIdentifier");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
 void BssPbap_WT_CB_PullvCardListing(void *arg) __asm__("FUN_081bd068");
 
@@ -94,11 +79,11 @@ static inline int BssPbap_OrderFromStr(const char *s, unsigned char *out)
 
     if (s == 0)
         ok = 0;
-    else if (StarRec_PAL_strcmp(s, BSS_PBAP_ORDER_INDEX) == 0)
+    else if (StarRec_PAL_strcmp(s, "BSS_PBAP_ORDER_INDEX") == 0)
         v = 0;
-    else if (StarRec_PAL_strcmp(s, BSS_PBAP_ORDER_NAME) == 0)
+    else if (StarRec_PAL_strcmp(s, "BSS_PBAP_ORDER_NAME") == 0)
         v = 1;
-    else if (StarRec_PAL_strcmp(s, BSS_PBAP_ORDER_SOUND) == 0)
+    else if (StarRec_PAL_strcmp(s, "BSS_PBAP_ORDER_SOUND") == 0)
         v = 2;
     else
         ok = 0;
@@ -116,11 +101,11 @@ static inline int BssPbap_SearchFromStr(const char *s, unsigned char *out)
 
     if (s == 0)
         ok = 0;
-    else if (StarRec_PAL_strcmp(s, BSS_PBAP_SEARCH_NAME) == 0)
+    else if (StarRec_PAL_strcmp(s, "BSS_PBAP_SEARCH_NAME") == 0)
         v = 0;
-    else if (StarRec_PAL_strcmp(s, BSS_PBAP_SEARCH_NUMBER) == 0)
+    else if (StarRec_PAL_strcmp(s, "BSS_PBAP_SEARCH_NUMBER") == 0)
         v = 1;
-    else if (StarRec_PAL_strcmp(s, BSS_PBAP_SEARCH_SOUND) == 0)
+    else if (StarRec_PAL_strcmp(s, "BSS_PBAP_SEARCH_SOUND") == 0)
         v = 2;
     else
         ok = 0;
@@ -154,12 +139,12 @@ int BssPbap_GCF_CB_PullvCardListing(struct BssPbap *p, void *req)
         ret = 1;
     else if (GCFStruct_CreateRespHeader(req, &resp) != 0)
         ret = 1;
-    else if (BssPbap_GetHandle(self, req, &handle) == 0 && GCFStruct_GetString(req, s_name, &name) == 0
-             && GCFStruct_GetInteger(req, s_maxCount, &maxCount) == 0
-             && GCFStruct_GetInteger(req, s_startOffset, &startOffset) == 0
-             && GCFStruct_GetIdentifier(req, s_order, &order) == 0
-             && GCFStruct_GetIdentifier(req, s_searchAttribute, &searchAttribute) == 0
-             && GCFStruct_GetString(req, s_searchValue, &searchValue) == 0) {
+    else if (BssPbap_GetHandle(self, req, &handle) == 0 && GCFStruct_GetString(req, "name", &name) == 0
+             && GCFStruct_GetInteger(req, "maxCount", &maxCount) == 0
+             && GCFStruct_GetInteger(req, "startOffset", &startOffset) == 0
+             && GCFStruct_GetIdentifier(req, "order", &order) == 0
+             && GCFStruct_GetIdentifier(req, "searchAttribute", &searchAttribute) == 0
+             && GCFStruct_GetString(req, "searchValue", &searchValue) == 0) {
         struct BssPbapInst *inst = &self->insts[handle - 1];
 
         if (inst->opened != 0 && inst->io != 0 && inst->connected != 0 && inst->list.resp == 0
@@ -207,7 +192,7 @@ int BssPbap_GCF_CB_PullvCardListing(struct BssPbap *p, void *req)
     }
 out:
     if ((resp != 0) & !sent) {
-        ret = BssPbap_SendGCFResp2(self, resp, s_result, s_errorDefault);
+        ret = BssPbap_SendGCFResp2(self, resp, "result", "BSS_PBAP_ERROR_DEFAULT");
         resp = 0;
     }
     return ret;

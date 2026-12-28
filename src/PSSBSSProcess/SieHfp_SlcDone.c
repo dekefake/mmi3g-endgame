@@ -10,8 +10,6 @@ struct SieHfp {
     char f9ec[4];
 };
 
-extern char *SieHfp_InitCmds[] __asm__("d_083b2c05+0x1b2b");
-
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
 int FUN_081a588c(void *seq, char **cmds, void (*cb)(struct SieHfp *h), struct SieHfp *h, unsigned int delay, unsigned int timeout) __asm__("FUN_081a588c");
 void SieHfp_InitSeqDone(struct SieHfp *h) __asm__("FUN_081883c8");
@@ -20,6 +18,10 @@ int FUN_081a677c(void *t) __asm__("FUN_081a677c");
 int GPhoneSrv_SyncLines(struct GPhoneSrv *s) __asm__("FUN_0815bbd8");
 
 void SieHfp_SlcDone(struct SieHfp *h, int err) __asm__("FUN_0818856c");
+
+char *SieHfp_InitCmds[] __asm__("d_083b4730") = {
+    "AT+NREC=0\r", "AT+CMEE=1\r", 0
+};
 
 void SieHfp_SlcDone(struct SieHfp *h, int err)
 {

@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CSet_UTF8_Decode(const char **p, unsigned int *cp) __asm__("FUN_08106dd8");
+int CSet_UTF8_Decode(const char **p, unsigned int *cp) __asm__("CSet_UTF8_Decode");
 int bt_utf8ToUtf16(const char *s, unsigned char *out, unsigned int *len) __asm__("FUN_0821281c");
 
 int bt_utf8ToUtf16(const char *s, unsigned char *out, unsigned int *len)

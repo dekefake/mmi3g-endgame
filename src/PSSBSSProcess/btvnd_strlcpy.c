@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 char *btvnd_strlcpy(char *dst, const char *src, int n) __asm__("FUN_08213940");
 
 char *btvnd_strlcpy(char *dst, const char *src, int n)

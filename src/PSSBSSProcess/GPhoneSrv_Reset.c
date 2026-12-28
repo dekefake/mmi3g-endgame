@@ -24,8 +24,6 @@ struct GPhoneSrv {
     int strCSet;
 };
 
-extern const char s_empty[] __asm__("d_08350d12+10");
-
 int GPhoneSrv_SetAudio(struct GPhoneSrv *s, int on) __asm__("FUN_0815ad48");
 int GPhoneSrv_SetParam8(struct GPhoneSrv *s, int on) __asm__("FUN_0815adcc");
 int GPhoneSrv_SetParam6(struct GPhoneSrv *s, int on) __asm__("FUN_0815ae14");
@@ -74,13 +72,13 @@ void GPhoneSrv_Reset(struct GPhoneSrv *s)
     GPhoneSrv_SetOperator(s, &op);
     GPhoneSrv_SetParam14(s, -1, -1);
     GPhoneSrv_SetParam15(s, -1);
-    GPhoneSrv_SetNumber(s, s_empty, 0, 0, 0);
+    GPhoneSrv_SetNumber(s, "", 0, 0, 0);
     GPhoneSrv_SetParam23(s, 0);
     GPhoneSrv_SetParam5(s, 0);
     GPhoneSrv_SetParam27(s, 0);
-    GPhoneSrv_SetImsi(s, s_empty);
-    GPhoneSrv_SetStrB(s, s_empty);
-    GPhoneSrv_SetStrC(s, s_empty);
+    GPhoneSrv_SetImsi(s, "");
+    GPhoneSrv_SetStrB(s, "");
+    GPhoneSrv_SetStrC(s, "");
     s->imsiSet = 0;
     s->strBSet = 0;
     s->strCSet = 0;

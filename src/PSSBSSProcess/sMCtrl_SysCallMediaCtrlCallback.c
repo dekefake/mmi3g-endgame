@@ -1,8 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-
-extern const char msg_noCall[] __asm__("s_08388f7c");
-extern const char msg_badType[] __asm__("s_08388fc4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 int sMCtrl_SysCallMediaCtrlCallback(void **m, int *call) __asm__("FUN_081fbd64");
 
@@ -14,10 +11,10 @@ int sMCtrl_SysCallMediaCtrlCallback(void **m, int *call)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(*m, msg_noCall);
+        CDispatcher_SendError2Router(*m, "sMCtrl_SysCallMediaCtrlCallback(), invalid parameter \"pCallGCFStruct\".");
     } else if (*call != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(*m, msg_badType);
+        CDispatcher_SendError2Router(*m, "sMCtrl_SysCallMediaCtrlCallback(), invalid message type.");
     }
     return ret;
 }

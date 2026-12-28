@@ -37,38 +37,20 @@ struct DA_oppEvnt {
     int f0c;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("FUN_08047d7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertEvent");
 int BssOppPullcompleteStatus_fromStr(const char *s, int *out) __asm__("FUN_08062890");
 void DataAccess_DeviceData_OppEvntPullCB(void) __asm__("FUN_08069c78");
 void DataAccess_Phonebook_OppEvntPullCB(void) __asm__("FUN_080ba29c");
-
-extern const char ev_pullStart[] __asm__("s_08267d94");
-extern const char ev_pullComplete[] __asm__("s_08267dac");
-extern const char id_status[] __asm__("s_0826a6fc");
-extern const char id_handle[] __asm__("s_0826bbac");
-extern const char id_name[] __asm__("s_0826c9f8");
-extern const char id_length[] __asm__("s_0826ca58");
-extern const char msg_noEvnt[] __asm__("s_0826c8b0");
-extern const char msg_badType[] __asm__("s_0826c8f8");
-extern const char msg_noObject[] __asm__("s_0826c930");
-extern const char msg_malloc[] __asm__("s_0826c974");
-extern const char msg_getInteger[] __asm__("s_0826c9b4");
-extern const char msg_name[] __asm__("s_0826ca00");
-extern const char msg_nameSize[] __asm__("s_0826ca60");
-extern const char msg_strcpy[] __asm__("s_0826cac0");
-extern const char msg_status[] __asm__("s_0826cb0c");
-extern const char msg_statusId[] __asm__("s_0826cb5c");
-extern const char msg_insert[] __asm__("s_0826cbb4");
 
 int sDataAccess_Handle_OppPullEvnt(struct DataAccess *m, struct DA_evnt *ev) __asm__("FUN_08067c50");
 
@@ -88,40 +70,45 @@ int sDataAccess_Handle_OppPullEvnt(struct DataAccess *m, struct DA_evnt *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noEvnt);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_Handle_OppPullEvnt(), invalid parameter [pEvntGCFStruct].");
     } else if (ev->type != 4) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_Handle_OppPullEvnt(), invalid message type.");
     } else if (m->oppObject == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noObject);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_Handle_OppPullEvnt(), invalid parameter [pOppObject].");
     } else if ((e = internStarRec_PAL_malloc(sizeof(*e))) == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_malloc);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_Handle_OppPullEvnt(), StarRec_PAL_malloc() failed.");
     } else {
         StarRec_PAL_memset(e, 0, sizeof(*e));
         __asm__ ("" : "+r" (e));
         evName = ev->name;
-        if (StarRec_PAL_strcmp(ev_pullStart, evName) == 0) {
+        if (StarRec_PAL_strcmp("VCARD_EV_OPP_PULLSTART", evName) == 0) {
             handle = 0;
             name = 0;
             length = 0;
-            if (GCFStruct_GetInteger(ev, id_handle, &handle) != 0) {
+            if (GCFStruct_GetInteger(ev, "handle", &handle) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_getInteger);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Handle_OppPullEvnt(): GCFStruct_GetInteger() failed.");
             }
-            if (GCFStruct_GetString(ev, id_name, &name) != 0) {
+            if (GCFStruct_GetString(ev, "name", &name) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_name);
-            } else if (GCFStruct_GetInteger(ev, id_length, &length) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Handle_OppPullEvnt(), GCFStruct_GetString() failed for parameter \"name\".");
+            } else if (GCFStruct_GetInteger(ev, "length", &length) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_getInteger);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Handle_OppPullEvnt(): GCFStruct_GetInteger() failed.");
             } else if (StarRec_PAL_strlen(name) > 127) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_nameSize);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Handle_OppPullEvnt(): pOppFileName exceeds Buffer [DATA_ACCESS_MAX_GCF_NAMESIZE].");
             } else if (StarRec_PAL_strcpy(m->oppObject->name, name) == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_strcpy);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Handle_OppPullEvnt(), function gcf_strcpy(pOppFileName) failed.");
             }
             {
                 struct DA_OppObject *o;
@@ -137,44 +124,50 @@ int sDataAccess_Handle_OppPullEvnt(struct DataAccess *m, struct DA_evnt *ev)
                 o->pulling = v;
                 o->length = *length;
                 o->f418c = m->f54;
-                e->ev = ev_pullStart;
+                e->ev = "VCARD_EV_OPP_PULLSTART";
             }
             if (m->mode == 1) {
                 if (GCFMsgMgr_InsertEvent(m->gcfMsgMgr, e, DataAccess_DeviceData_OppEvntPullCB) != 0) {
                     internStarRec_PAL_free(e);
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_insert);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_Handle_OppPullEvnt(), GCFMsgMgr_InsertEvent() failed.");
                 }
             } else if (GCFMsgMgr_InsertEvent(m->gcfMsgMgr, e, DataAccess_Phonebook_OppEvntPullCB) != 0) {
                 internStarRec_PAL_free(e);
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_insert);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Handle_OppPullEvnt(), GCFMsgMgr_InsertEvent() failed.");
             }
-        } else if (StarRec_PAL_strcmp(ev_pullComplete, evName) == 0) {
+        } else if (StarRec_PAL_strcmp("VCARD_EV_OPP_PULLCOMPLETE", evName) == 0) {
             statusStr = 0;
             status = 1;
-            if (GCFStruct_GetIdentifier(ev, id_status, &statusStr) != 0) {
+            if (GCFStruct_GetIdentifier(ev, "status", &statusStr) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_status);
+                CDispatcher_SendError2Router(m->owner,
+                    "ERROR sDataAccess_Handle_OppPullEvnt(): GCFStruct_GetIdentifier(error) failed.");
             } else if (BssOppPullcompleteStatus_fromStr(statusStr, &status) == 1) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_statusId);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Handle_OppPullEvnt(), function call DataAccess_BssOppPullStatusID() failed.");
             }
             e->m = m;
             obj = m->oppObject;
             obj->status = status;
             e->obj = obj;
-            e->ev = ev_pullComplete;
+            e->ev = "VCARD_EV_OPP_PULLCOMPLETE";
             if (m->mode == 1) {
                 if (GCFMsgMgr_InsertEvent(m->gcfMsgMgr, e, DataAccess_DeviceData_OppEvntPullCB) != 0) {
                     internStarRec_PAL_free(e);
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_insert);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDataAccess_Handle_OppPullEvnt(), GCFMsgMgr_InsertEvent() failed.");
                 }
             } else if (GCFMsgMgr_InsertEvent(m->gcfMsgMgr, e, DataAccess_Phonebook_OppEvntPullCB) != 0) {
                 internStarRec_PAL_free(e);
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_insert);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_Handle_OppPullEvnt(), GCFMsgMgr_InsertEvent() failed.");
             }
         }
     }

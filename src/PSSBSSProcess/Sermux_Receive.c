@@ -18,7 +18,7 @@ struct Sermux {
     unsigned long errors;
 };
 
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 unsigned char Sermux_CalcFCS(const unsigned char *p, int len) __asm__("FUN_0815d17c");
 void Sermux_GetFlowState(void *p, unsigned int len, int cmd, unsigned char *out) __asm__("FUN_0815e66a");
 void Sermux_DispatchFrame(struct Sermux *m, unsigned int dlci, unsigned char *buf, unsigned int len) __asm__("FUN_0815ce48");

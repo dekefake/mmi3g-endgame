@@ -1,11 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-extern const char *GPhoneSs_Exclude[] __asm__("d_083b2c05+11019");
 
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
 
 int GPhoneSs_IsCode(const char *s) __asm__("FUN_081a511c");
 int GPhoneSs_IsDial(const char *s) __asm__("FUN_081a5198");
+
+const char *GPhoneSs_Exclude[] __asm__("d_083b5710") = {
+    "**03", "*03", "**04", "**042", "**05", "**052", "*#0003", "*31#", "#31#", "*76#", "#76#", 0
+};
 
 int GPhoneSs_IsCode(const char *s)
 {

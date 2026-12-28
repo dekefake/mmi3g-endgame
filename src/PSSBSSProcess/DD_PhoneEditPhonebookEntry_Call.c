@@ -27,21 +27,15 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sDeviceData_CreateSysCallName(struct DD *m, const char *pPrefix, const char *pSysCall, char *completeSysCall) __asm__("FUN_08083cb0");
 int sDD_PhoneEditPhonebookEntry_callDataComposeFunc(void *gcf, void *req) __asm__("FUN_080885b0");
 int sDD_PhoneEditPhonebookEntry_respDataDecompFunc(void *gcf, struct DDResp *resp) __asm__("FUN_08088710");
-
-extern const char d_08290d14[] __asm__("d_08290d14");
-extern const char str_sysCall[] __asm__("s_082964ac");
-extern const char msg_initFailed[] __asm__("s_082964c0");
-extern const char msg_timeout[] __asm__("s_0829651c");
-extern const char msg_sendFailed[] __asm__("s_08296554");
 
 int DD_PhoneEditPhonebookEntry_Call(struct DD *m, int index, const char *name, const char *number, int numberType,
                                     int category, int phonebook) __asm__("FUN_08088474");
@@ -51,12 +45,10 @@ int DD_PhoneEditPhonebookEntry_Call(struct DD *m, int index, const char *name, c
 {
     struct DDReq req;
     struct SysCallResp sc = {0};
-    char sysCall[64];
+    char sysCall[64] = "";
     struct DDResp resp;
     int ret;
 
-    sysCall[0] = d_08290d14[0];
-    memset(sysCall + 1, 0, sizeof(sysCall) - 1);
     if (m == 0)
         ret = 2;
     else {
@@ -71,13 +63,14 @@ int DD_PhoneEditPhonebookEntry_Call(struct DD *m, int index, const char *name, c
         StarRec_PAL_memset(&resp, 0, sizeof(resp));
         resp.m = m;
         resp.result = 0;
-        ret = sDeviceData_CreateSysCallName(m, m->prefix, str_sysCall, sysCall);
+        ret = sDeviceData_CreateSysCallName(m, m->prefix, "_EditPhonebookEntry", sysCall);
         if (ret == 0) {
             ret = SysCallMgr_InitSysCallRespData(&sc, m->router, sysCall, &req,
                                                  sDD_PhoneEditPhonebookEntry_callDataComposeFunc, &resp,
                                                  sDD_PhoneEditPhonebookEntry_respDataDecompFunc);
             if (ret != 0)
-                CDispatcher_SendError2Router(m->owner, msg_initFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_PhoneEditPhonebookEntry_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 ret = SysCallMgr_Send(m->sysCallMgr, &sc, 10);
                 switch (ret) {
@@ -87,11 +80,12 @@ int DD_PhoneEditPhonebookEntry_Call(struct DD *m, int index, const char *name, c
                     break;
                 case 4:
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_timeout);
+                    CDispatcher_SendError2Router(m->owner, "DD_PhoneEditPhonebookEntry_Call(), system call timeout.");
                     break;
                 default:
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DD_PhoneEditPhonebookEntry_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

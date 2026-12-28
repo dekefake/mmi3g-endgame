@@ -32,20 +32,14 @@ struct VCard_devDataEvt {
     void *names;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFMsgMgr_GetQueueSize(void *mgr, unsigned int *n) __asm__("FUN_08048ff8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFMsgMgr_GetQueueSize(void *mgr, unsigned int *n) __asm__("GCFMsgMgr_GetFillLevel");
 int VCardDyn_DAFlowControl_Call(struct VCard *m, long on) __asm__("FUN_0809fd38");
 int VCardDyn_InsertExtendedData(struct VCard *vc, struct VCard_devDataEvt *evt) __asm__("FUN_080a4800");
 int VCard_ServiceDisconnect_Event(struct VCard *vc, void *service) __asm__("FUN_0809f150");
-
-extern const char msg_notOpened[] __asm__("s_082b680c");
-extern const char msg_fcFailed[] __asm__("s_082b6870");
-extern const char msg_ignore[] __asm__("s_082b68bc");
-extern const char msg_aborted[] __asm__("s_082b54c0");
-extern const char msg_discarded[] __asm__("s_082b5514");
 
 void VCardDyn_GcfMsgMgr_Event_DADeviceDataCB(void *arg, int status) __asm__("FUN_0809d2e0");
 
@@ -59,13 +53,15 @@ static void sVCardDyn_FlowControl(struct VCard *vc)
     if (vc->fcState == 1) {
         if (n <= vc->fcContinue) {
             if ((ret = VCardDyn_DAFlowControl_Call(vc, 1)) != 0)
-                CDispatcher_SendError2Router(vc->owner, msg_fcFailed);
+                CDispatcher_SendError2Router(vc->owner,
+                    "sVCardDyn_FlowControl(), function call VCard_DAFlowControl_Call() failed.");
             else
                 vc->fcState = ret;
         }
     } else if (n >= vc->fcStop) {
         if (VCardDyn_DAFlowControl_Call(vc, 0) != 0)
-            CDispatcher_SendError2Router(vc->owner, msg_fcFailed);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCardDyn_FlowControl(), function call VCard_DAFlowControl_Call() failed.");
         else
             vc->fcState = 1;
     }
@@ -81,7 +77,8 @@ void VCardDyn_GcfMsgMgr_Event_DADeviceDataCB(void *arg, int status)
     if (evt->vc != 0) {
         if (status == 1) {
             if (evt->vc->flags.b.opened == 0)
-                CDispatcher_SendError2Router(evt->vc->owner, msg_notOpened);
+                CDispatcher_SendError2Router(evt->vc->owner,
+                    "VCardDyn_GcfMsgMgr_Event_DADeviceDataCB(), vCardDyn service component is not opened, ignore event.");
             else {
                 sVCardDyn_FlowControl(evt->vc);
                 if ((evt->vc->flags.all & 4) == 0) {
@@ -99,12 +96,15 @@ void VCardDyn_GcfMsgMgr_Event_DADeviceDataCB(void *arg, int status)
                     if ((evt->vc->flags.all & 4) != 0)
                         VCard_ServiceDisconnect_Event(evt->vc, evt->vc->service);
                 } else
-                    CDispatcher_SendInfo2Router(evt->vc->owner, msg_ignore);
+                    CDispatcher_SendInfo2Router(evt->vc->owner,
+                        "VCardDyn_GcfMsgMgr_Event_DADeviceDataCB(), ignore event DATA_ACCESS_EV_DEVICEDATA.");
             }
         } else if (status == 2)
-            CDispatcher_SendInfo2Router(evt->vc->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(evt->vc->owner,
+                "VCardDyn_GcfMsgMgr_Event_DADeviceDataCB(), event DATA_ACCESS_EV_DEVICEDATA aborted.");
         else
-            CDispatcher_SendInfo2Router(evt->vc->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(evt->vc->owner,
+                "VCardDyn_GcfMsgMgr_Event_DADeviceDataCB(), event DATA_ACCESS_EV_DEVICEDATA discarded.");
     }
     if (evt->names != 0)
         GCFStrArray_DeInit(&evt->names);

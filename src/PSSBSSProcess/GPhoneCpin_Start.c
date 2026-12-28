@@ -22,12 +22,9 @@ struct GPhoneCpin {
     unsigned int state;
 };
 
-extern const char s_cpin2[] __asm__("s_0835a740");
-extern const char s_cpin1[] __asm__("s_0835a754");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneParse_String(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163f38");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(struct GPhoneCpin *c, unsigned int res), struct GPhoneCpin *c) __asm__("FUN_081672e4");
 int GPhoneSrv_Dispatch(void *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 void GPhoneCpin_Run(struct GPhoneCpin *c, unsigned int res) __asm__("FUN_081a3338");
@@ -52,11 +49,11 @@ void GPhoneCpin_Start(struct GPhoneCpin *c, struct GPhoneReq *req, void *job, un
         if (mode != 1)
             goto send;
         if (GPhoneParse_String(&p, &status, pin, 21, ',') == 1 && status == 1) {
-            sprintf(cmd, s_cpin2, pin, p);
+            sprintf(cmd, "AT+CPIN=\"%s\",\"%s\"\r", pin, p);
             goto send;
         }
     }
-    sprintf(cmd, s_cpin1, p);
+    sprintf(cmd, "AT+CPIN=\"%s\"\r", p);
 send:
     if (c->cmd[0] != 0) {
         if (GPhoneJob_Start(job, c->cmd, delay, 0, timeout, GPhoneCpin_Run, c) != 0)

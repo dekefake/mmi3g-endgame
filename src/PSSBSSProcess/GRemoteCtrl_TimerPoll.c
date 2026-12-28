@@ -7,9 +7,7 @@ struct GRemoteCtrl_TimerDef {
 };
 
 int GRemoteCtrl_TimerStart(struct GRemoteCtrl *grc, unsigned int idx) __asm__("FUN_0811b580");
-extern const char d_083a0907[] __asm__("d_083a0907");
-
-#define GRC_TIMERS ((const struct GRemoteCtrl_TimerDef *)(d_083a0907 + 0x1028d))
+extern const struct GRemoteCtrl_TimerDef AT_respTimeouts[] __asm__("d_083b0b94");
 
 void GRemoteCtrl_TimerPoll(struct GRemoteCtrl *grc) __asm__("FUN_0811b610");
 
@@ -18,7 +16,7 @@ void GRemoteCtrl_TimerPoll(struct GRemoteCtrl *grc)
     unsigned int i;
 
     for (i = 0; i < 18; i++)
-        if (GRC_TIMERS[i].ms == 0)
-            GRC_TIMERS[i].cb(grc);
+        if (AT_respTimeouts[i].ms == 0)
+            AT_respTimeouts[i].cb(grc);
     GRemoteCtrl_TimerStart(grc, 0);
 }

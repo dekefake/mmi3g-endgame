@@ -10,8 +10,6 @@ struct GPhoneCsq {
     int retry;
 };
 
-extern const char s_ATCSQ[] __asm__("s_0835a794");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneJob_Start(void *j, const char *cmd, int timeout, int a, int retry, int (*cb)(struct GPhoneCsq *, int), struct GPhoneCsq *r) __asm__("FUN_081672e4");
 int GPhoneJob_Trigger(void *j) __asm__("FUN_08167388");
@@ -26,7 +24,7 @@ int GPhoneCsq_Query(struct GPhoneCsq *r)
     if (r->armed) {
         r->done = 0;
         if (GPhoneJob_GetState(r->chan) == 0)
-            ret = GPhoneJob_Start(r->chan, s_ATCSQ, r->timeout, 0, r->retry, GPhoneCsq_RespCB, r);
+            ret = GPhoneJob_Start(r->chan, "AT+CSQ\r", r->timeout, 0, r->retry, GPhoneCsq_RespCB, r);
         else
             ret = GPhoneJob_Trigger(r->chan);
     }

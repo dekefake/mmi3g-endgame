@@ -1,7 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssAbNumber {
     char number[44];
@@ -19,48 +22,23 @@ struct RcssAbEntry {
     struct RcssAbNumber *nums;
 };
 
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
 void *GcfClient_GetGcfStruct(struct RcssSrv *s, const char *dst) __asm__("FUN_080fd22c");
 const char *RcssEnum_ToName(const struct RcssEnum *t, int value) __asm__("FUN_08107bb0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int StringList_Append(void *list, void *s) __asm__("FUN_08046a3c");
-int GCFStruct_AppendIntListFV(void *list, int value) __asm__("FUN_08048d58");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int StringList_Append(void *list, void *s) __asm__("GCFStruct_AppendStringListFV");
+int GCFStruct_AppendIntListFV(void *list, int value) __asm__("GCFStruct_AppendIntListFV");
 void *RcssMsg_BuildIdentList(const int *ids, unsigned int n) __asm__("FUN_08107c10");
-int GCFStruct_AppendListFV(void *list, void *sub) __asm__("FUN_08048834");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
+int GCFStruct_AppendListFV(void *list, void *sub) __asm__("GCFStruct_AppendListFV");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
 int RemoteCtrl_SendGcfMsg(struct RcssSrv *s, void *gcf) __asm__("FUN_080fd3e0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int RcssMsgSend_AbCreate(struct RcssSrv *s, struct RcssAbEntry *e) __asm__("FUN_08113aac");
 
 extern const struct RcssEnum Rcss_pbTypeEnum[] __asm__("d_08304050");
-extern const char msg_acNoServer[] __asm__("s_08302c0c");
-extern const char msg_acParam[] __asm__("s_08302c40");
-extern const char id_acSuffix[] __asm__("s_082f4a38");
-extern const char msg_acNoGcf[] __asm__("s_08302c68");
-extern const char msg_acType[] __asm__("s_08302c90");
-extern const char id_acPhonebook[] __asm__("s_082fa83c");
-extern const char msg_acTypeAppend[] __asm__("s_08302cc4");
-extern const char id_acFirstName[] __asm__("s_082fd25c");
-extern const char msg_acFirstName[] __asm__("s_08302d04");
-extern const char id_acLastName[] __asm__("s_082fd268");
-extern const char msg_acLastName[] __asm__("s_08302d40");
-extern const char id_acNumberList[] __asm__("s_082f6b90");
-extern const char msg_acNumList[] __asm__("s_08302d7c");
-extern const char id_acTypeList[] __asm__("s_082f9b20");
-extern const char msg_acTypeList[] __asm__("s_08302dbc");
-extern const char id_acCategoryList[] __asm__("s_082fb1ec");
-extern const char msg_acCatList[] __asm__("s_08302dfc");
-extern const char msg_acNumber[] __asm__("s_08302e40");
-extern const char msg_acNumType[] __asm__("s_08302e78");
-extern const char msg_acCatCreate[] __asm__("s_08302eb0");
-extern const char msg_acCatAppend[] __asm__("s_08302ee4");
-extern const char msg_acNumFV[] __asm__("s_08302f24");
-extern const char msg_acTypeFV[] __asm__("s_08302f64");
-extern const char msg_acCatFV[] __asm__("s_08302fa0");
-extern const char msg_acSend[] __asm__("s_08302fe0");
 
 int RcssMsgSend_AbCreate(struct RcssSrv *s, struct RcssAbEntry *e)
 {
@@ -77,75 +55,79 @@ int RcssMsgSend_AbCreate(struct RcssSrv *s, struct RcssAbEntry *e)
     if (s == 0)
         return 0;
     if (s->server == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_acNoServer);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbCreate: No BTHS server started yet!");
         ok = 0;
     } else if (e == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_acParam);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbCreate: Parameter error!");
         ok = 0;
     }
     if (ok == 0)
         return 0;
     StarRec_PAL_strcpy(dst, s->server);
-    StarRec_PAL_strcat(dst, id_acSuffix);
+    StarRec_PAL_strcat(dst, "_AB_Create");
     gcf = GcfClient_GetGcfStruct(s, dst);
     if (gcf == 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_acNoGcf);
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbCreate: Got no GCFStruct!");
         ok = 0;
     } else {
         type = RcssEnum_ToName(Rcss_pbTypeEnum, e->storage);
         if (type == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_acType);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbCreate: Not a valid AB_TYPE (Storage)");
             ok = 0;
-        } else if (GCFStruct_AppendIdentFV(gcf, id_acPhonebook, type) != 0) {
+        } else if (GCFStruct_AppendIdentFV(gcf, "phonebook", type) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_acTypeAppend);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbCreate: Error appending data AB_TYPE (Storage).");
             ok = 0;
-        } else if (GCFStruct_AppendStringFV(gcf, id_acFirstName, e->firstName) != 0) {
+        } else if (GCFStruct_AppendStringFV(gcf, "first_name", e->firstName) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_acFirstName);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbCreate: Error appending data AB_FIRST_NAME.");
             ok = 0;
-        } else if (GCFStruct_AppendStringFV(gcf, id_acLastName, e->lastName) != 0) {
+        } else if (GCFStruct_AppendStringFV(gcf, "last_name", e->lastName) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_acLastName);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbCreate: Error appending data AB_LAST_NAME.");
             ok = 0;
-        } else if (GCFStruct_InitListFV(&numList, id_acNumberList) != 0) {
+        } else if (GCFStruct_InitListFV(&numList, "number_list") != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_acNumList);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbCreate: Error cannot creating list AB_NUM_LIST!");
             ok = 0;
-        } else if (GCFStruct_InitListFV(&typeList, id_acTypeList) != 0) {
+        } else if (GCFStruct_InitListFV(&typeList, "type_list") != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_acTypeList);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgSend_AbCreate: Error cannot creating list AB_TYPE_LIST!");
             ok = 0;
-        } else if (GCFStruct_InitListFV(&catList, id_acCategoryList) != 0) {
+        } else if (GCFStruct_InitListFV(&catList, "category_list") != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_acCatList);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgSend_AbCreate: Error cannot creating list AB_CATEGORY_LIST!");
             ok = 0;
         } else {
             for (i = 0; i < e->numCount; i++) {
                 if (StringList_Append(numList, e->nums[i].number) != 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_acNumber);
+                        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbCreate: Error appending data szNumber!");
                     ok = 0;
                     break;
                 }
                 if (GCFStruct_AppendIntListFV(typeList, e->nums[i].numType) != 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_acNumType);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgSend_AbCreate: Error appending data nNumberType!");
                     ok = 0;
                     break;
                 }
                 cat = RcssMsg_BuildIdentList(e->nums[i].category, 13);
                 if (cat == 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_acCatCreate);
+                        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbCreate: CreateCategoryList failed!");
                     ok = 0;
                     break;
                 }
                 if (GCFStruct_AppendListFV(catList, cat) != 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_acCatAppend);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgSend_AbCreate: Error appending list pCategoryListList!");
                     ok = 0;
                     break;
                 }
@@ -154,19 +136,22 @@ int RcssMsgSend_AbCreate(struct RcssSrv *s, struct RcssAbEntry *e)
         if (ok != 0) {
             if (GCFStruct_AppendFV(gcf, numList) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_acNumFV);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgSend_AbCreate: Error appending append FV pNumberList!");
                 ok = 0;
             } else if (GCFStruct_AppendFV(gcf, typeList) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_acTypeFV);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgSend_AbCreate: Error appending append FV pTypeList!");
                 ok = 0;
             } else if (GCFStruct_AppendFV(gcf, catList) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_acCatFV);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgSend_AbCreate: Error appending append FV pCategoryList!");
                 ok = 0;
             } else if (RemoteCtrl_SendGcfMsg(s, gcf) == 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_acSend);
+                    CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbCreate: Unable to send message!");
                 ok = 0;
             }
         }

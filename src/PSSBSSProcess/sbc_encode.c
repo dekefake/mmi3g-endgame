@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sbc.h"
 
-extern const int sbc_ana4[8][4] __asm__("d_083907e0");
-extern const int sbc_ana8[16][8] __asm__("d_083905e0");
-
 unsigned short le16_get(const unsigned char *p) __asm__("FUN_081ea06c");
 int sbc_cfgValid(struct sbc_enc *s) __asm__("FUN_08215408");
 unsigned short sbc_frameLen(struct sbc_enc *s) __asm__("FUN_0821546c");
@@ -13,6 +10,36 @@ void sbc_packHeader(struct sbc_enc *s, unsigned char *out, unsigned short *pos) 
 void sbc_packSamples(struct sbc_enc *s, unsigned char *out, unsigned short *pos) __asm__("FUN_082186f0");
 int sbc_encode(struct sbc_enc *s, struct sbc_buf *pcm, unsigned short *frames, unsigned char *out, unsigned short *len,
                unsigned short cap) __asm__("FUN_0821893c");
+
+const int sbc_ana8[16][8] __asm__("d_083905e0") = {
+    { 0x2d413ccb, 0xd2bec335, 0xd2bec334, 0x2d413ccb, 0x2d413ccc, 0xd2bec335, 0xd2bec334, 0x2d413ccb },
+    { 0x3536cc51, 0xf383a3e3, 0xc13ad062, 0xdc71898e, 0x238e7672, 0x3ec52f9e, 0xc7c5c1d, 0xcac933af },
+    { 0x3b20d79d, 0x187de2a5, 0xe7821d5b, 0xc4df2863, 0xc4df2863, 0xe7821d5b, 0x187de2a5, 0x3b20d79d },
+    { 0x3ec52f9e, 0x3536cc51, 0x238e7672, 0xc7c5c1d, 0xf383a3e3, 0xdc71898e, 0xcac933af, 0xc13ad062 },
+    { 0x3fffffff, 0x3fffffff, 0x3fffffff, 0x3fffffff, 0x3fffffff, 0x3fffffff, 0x3fffffff, 0x3fffffff },
+    { 0x3ec52f9e, 0x3536cc51, 0x238e7672, 0xc7c5c1d, 0xf383a3e3, 0xdc71898e, 0xcac933af, 0xc13ad062 },
+    { 0x3b20d79d, 0x187de2a5, 0xe7821d5b, 0xc4df2863, 0xc4df2863, 0xe7821d5b, 0x187de2a5, 0x3b20d79d },
+    { 0x3536cc51, 0xf383a3e3, 0xc13ad062, 0xdc71898e, 0x238e7672, 0x3ec52f9e, 0xc7c5c1d, 0xcac933af },
+    { 0x2d413ccb, 0xd2bec335, 0xd2bec334, 0x2d413ccb, 0x2d413ccc, 0xd2bec335, 0xd2bec334, 0x2d413ccb },
+    { 0x238e7672, 0xc13ad062, 0xc7c5c1d, 0x3536cc51, 0xcac933af, 0xf383a3e3, 0x3ec52f9e, 0xdc71898e },
+    { 0x187de2a5, 0xc4df2863, 0x3b20d79d, 0xe7821d5b, 0xe7821d5b, 0x3b20d79d, 0xc4df2863, 0x187de2a5 },
+    { 0xc7c5c1d, 0xdc71898e, 0x3536cc51, 0xc13ad062, 0x3ec52f9e, 0xcac933af, 0x238e7672, 0xf383a3e3 },
+    { 0 },
+    { 0xf383a3e3, 0x238e7672, 0xcac933af, 0x3ec52f9e, 0xc13ad062, 0x3536cc51, 0xdc71898e, 0xc7c5c1d },
+    { 0xe7821d5b, 0x3b20d79d, 0xc4df2863, 0x187de2a5, 0x187de2a5, 0xc4df2863, 0x3b20d79d, 0xe7821d5b },
+    { 0xdc71898e, 0x3ec52f9e, 0xf383a3e3, 0xcac933af, 0x3536cc51, 0xc7c5c1d, 0xc13ad062, 0x238e7672 },
+};
+
+const int sbc_ana4[8][4] __asm__("d_083907e0") = {
+    { 0x2d413ccb, 0xd2bec335, 0xd2bec334, 0x2d413ccb },
+    { 0x3b20d79d, 0x187de2a5, 0xe7821d5b, 0xc4df2863 },
+    { 0x3fffffff, 0x3fffffff, 0x3fffffff, 0x3fffffff },
+    { 0x3b20d79d, 0x187de2a5, 0xe7821d5b, 0xc4df2863 },
+    { 0x2d413ccb, 0xd2bec335, 0xd2bec334, 0x2d413ccb },
+    { 0x187de2a5, 0xc4df2863, 0x3b20d79d, 0xe7821d5b },
+    { 0 },
+    { 0xe7821d5b, 0x3b20d79d, 0xc4df2863, 0x187de2a5 },
+};
 
 static inline __attribute__((always_inline)) int sbc_hi(int v)
 {

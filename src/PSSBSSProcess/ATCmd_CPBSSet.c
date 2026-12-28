@@ -6,7 +6,7 @@ struct ATCtx {
     struct GRemoteCtrl *grc;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int AT_ParamString(void *args, int idx, char *buf, int len, unsigned int *outlen) __asm__("FUN_08158330");
 unsigned int GRemoteCtrl_NameToId(const char *name) __asm__("FUN_0810762c");
 void GRemoteCtrl_SetCur(struct GRemoteCtrl *grc, int v) __asm__("FUN_0810761a");

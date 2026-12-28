@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int CSet_Ucs2HexToUtf8(const char *src, int len, char *dst, int size) __asm__("FUN_08046844");
-int CSet_Ucs2ToUtf8(unsigned short ucs, char *dst) __asm__("FUN_08106e3c");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int CSet_Ucs2HexToUtf8(const char *src, int len, char *dst, int size) __asm__("gsm_To_utf8");
+int CSet_Ucs2ToUtf8(unsigned short ucs, char *dst) __asm__("CSet_UTF8_Encode");
 
 int Mds_PbDecodeUcs2Ext(const char *in, int len, char *out, unsigned int max, unsigned short base) __asm__("FUN_081794c8");
 

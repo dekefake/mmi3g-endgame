@@ -12,12 +12,9 @@ struct PCtrl {
     struct PCtrl_Phone *phones;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int PCtrl_GetInstByName(struct PCtrl *pc, const char *name, struct PCtrl_Phone **pp) __asm__("FUN_0814029c");
-
-extern const char msg_gibnName[] __asm__("s_08335fa4");
-extern const char msg_gibnData[] __asm__("s_08335fdc");
 
 int PCtrl_GetInstByName(struct PCtrl *pc, const char *name, struct PCtrl_Phone **pp)
 {
@@ -27,9 +24,9 @@ int PCtrl_GetInstByName(struct PCtrl *pc, const char *name, struct PCtrl_Phone *
     if (pc == 0)
         ;
     else if (name == 0)
-        CDispatcher_SendError2Router(pc->owner, msg_gibnName);
+        CDispatcher_SendError2Router(pc->owner, "PCtrl_GetInstByName(), invalid parameter \"pInstName\".");
     else if (pp == 0)
-        CDispatcher_SendError2Router(pc->owner, msg_gibnData);
+        CDispatcher_SendError2Router(pc->owner, "PCtrl_GetInstByName(), invalid parameter \"ppInstData\".");
     else {
         *pp = 0;
         for (; i < pc->nPhones; i++)

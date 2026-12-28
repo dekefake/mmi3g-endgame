@@ -12,18 +12,14 @@ struct OA_sysCall {
     int result;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
 int ObjectAccessCore_Object_SectionCalcOfHashcode(int *hashcode, int context, void *fields) __asm__("FUN_08076188");
 int sOA_Object_SectionCalcOfHashcode_SysCallResp(struct OA_sysCall *pData) __asm__("FUN_08071478");
 void sOA_Object_SectionCalcOfHashcode_GcfMsgMgrCB(void *pCtx, int cmd) __asm__("FUN_08071568");
-
-extern const char msg_respFailed[] __asm__("s_0827c82c");
-extern const char msg_aborted[] __asm__("s_0827c8a4");
-extern const char msg_discarded[] __asm__("s_0827c914");
 
 void sOA_Object_SectionCalcOfHashcode_GcfMsgMgrCB(void *pCtx, int cmd)
 {
@@ -35,14 +31,18 @@ void sOA_Object_SectionCalcOfHashcode_GcfMsgMgrCB(void *pCtx, int cmd)
         if (cmd == 1) {
             pData->result = ObjectAccessCore_Object_SectionCalcOfHashcode(&pData->hashcode, pData->context, pData->fields);
             if (sOA_Object_SectionCalcOfHashcode_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_Object_SectionCalcOfHashcode_GcfMsgMgrCB(), function call sOA_Object_SectionCalcOfHashcode_SysCallResp() failed.");
         } else if (cmd == 2) {
             pData->result = 11;
             if (sOA_Object_SectionCalcOfHashcode_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_aborted);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_Object_SectionCalcOfHashcode_GcfMsgMgrCB(), function call sOA_Object_SectionCalcOfHashcode_SysCallResp() failed.");
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_Object_SectionCalcOfHashcode_GcfMsgMgrCB(), system call <object access>_Object_CalculateHashcode aborted.");
         } else
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_Object_SectionCalcOfHashcode_GcfMsgMgrCB(), system call <object access>_Object_CalculateHashcode discarded.");
     }
     if (pData->fields != 0)
         GCFStrArray_DeInit(&pData->fields);

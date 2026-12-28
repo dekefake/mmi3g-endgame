@@ -9,18 +9,9 @@ struct PhoneEvent {
     struct SmsLocation loc;
 };
 
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int sPhone_AppendEvSmsReceived(void *gcf, struct PhoneEvent *ev) __asm__("FUN_08137430");
-
-extern const char sms_sm[] __asm__("s_0831f364");
-extern const char sms_me[] __asm__("s_0831f37c");
-extern const char sms_mt[] __asm__("s_0831f394");
-extern const char sms_bm[] __asm__("s_0831f3ac");
-extern const char sms_ta[] __asm__("s_0831f3c4");
-extern const char sms_sr[] __asm__("s_0831f3dc");
-extern const char id_index[] __asm__("s_08319370");
-extern const char id_storage[] __asm__("s_0831f280");
 
 int sPhone_AppendEvSmsReceived(void *gcf, struct PhoneEvent *ev)
 {
@@ -36,28 +27,28 @@ int sPhone_AppendEvSmsReceived(void *gcf, struct PhoneEvent *ev)
         idx = ev->loc.index;
         switch (ev->loc.storage) {
         case 0:
-            v = sms_sm;
+            v = "PHONE_SMS_STORAGE_SM";
             break;
         case 1:
-            v = sms_me;
+            v = "PHONE_SMS_STORAGE_ME";
             break;
         case 2:
-            v = sms_mt;
+            v = "PHONE_SMS_STORAGE_MT";
             break;
         case 3:
-            v = sms_bm;
+            v = "PHONE_SMS_STORAGE_BM";
             break;
         case 4:
-            v = sms_ta;
+            v = "PHONE_SMS_STORAGE_TA";
             break;
         case 5:
-            v = sms_sr;
+            v = "PHONE_SMS_STORAGE_SR";
             break;
         default:
-            v = sms_sm;
+            v = "PHONE_SMS_STORAGE_SM";
         }
-        if (GCFStruct_AppendIntFV(gcf, id_index, idx) != 0
-            || GCFStruct_AppendIdentFV(gcf, id_storage, v) != 0)
+        if (GCFStruct_AppendIntFV(gcf, "index", idx) != 0
+            || GCFStruct_AppendIdentFV(gcf, "storage", v) != 0)
             ret = 1;
     }
     return ret;

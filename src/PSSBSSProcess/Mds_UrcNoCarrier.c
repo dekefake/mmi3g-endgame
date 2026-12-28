@@ -13,10 +13,8 @@ struct Mds {
     char ind[4];
 };
 
-extern char s_ata[] __asm__("s_083571e8");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 void Mds_UrcOk(struct Mds *h, char **line, int *status) __asm__("FUN_0817b900");
 int GPhoneSrv_SelectLine(struct GPhoneSrv *d, unsigned int sel) __asm__("FUN_0815bae8");
 int FUN_081a240c(void *t) __asm__("FUN_081a240c");
@@ -25,7 +23,7 @@ void Mds_UrcNoCarrier(struct Mds *h, char **line, int *status) __asm__("FUN_0817
 
 void Mds_UrcNoCarrier(struct Mds *h, char **line, int *status)
 {
-    if (GPhoneJob_GetState(h->job3) == 3 && (h->type == 10 || StarRec_PAL_strcmp(h->cmd, s_ata) == 0))
+    if (GPhoneJob_GetState(h->job3) == 3 && (h->type == 10 || StarRec_PAL_strcmp(h->cmd, "ATA\r") == 0))
         Mds_UrcOk(h, line, status);
     GPhoneSrv_SelectLine(h->srv, 2);
     FUN_081a240c(h->ind);

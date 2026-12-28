@@ -20,26 +20,18 @@ struct SysCallResp {
     char data[0x18];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *fmt, ...) __asm__("FUN_08047b84");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *fmt, ...) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int BssGapError_toStr(int v, const char **out) __asm__("FUN_081fb9e8");
 int BssGapError_fromStr(const char *s, int *out) __asm__("FUN_081fb9cc");
 int sMCtrl_BSSServiceConnected_callDataComposeFunc(void *gcf, void *arg) __asm__("FUN_0822dc58");
 int sMCtrl_BSSServiceConnected_respDataDecompFunc(void *gcf, int *error) __asm__("FUN_0822dccc");
 int MCtrl_BSSServiceConnected_Call(struct MCtrl *m, int handle, int connected) __asm__("FUN_0822db7c");
-
-extern const char str_serviceConnected[] __asm__("s_0839788c");
-extern const char msg_initFailed[] __asm__("s_083978a8");
-extern const char msg_callFailed[] __asm__("s_08397904");
-extern const char msg_timeout[] __asm__("s_08397954");
-extern const char msg_sendFailed[] __asm__("s_083979a4");
-extern const char id_error[] __asm__("s_083979f0");
-extern const char id_handle[] __asm__("s_08392f04");
 
 int MCtrl_BSSServiceConnected_Call(struct MCtrl *m, int handle, int connected)
 {
@@ -53,24 +45,28 @@ int MCtrl_BSSServiceConnected_Call(struct MCtrl *m, int handle, int connected)
         req.handle = handle;
         req.error = connected != 1 ? 2 : 0;
         error = ret;
-        if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, str_serviceConnected, &req,
+        if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, "BSS_GAP_ServiceConnected", &req,
                                            sMCtrl_BSSServiceConnected_callDataComposeFunc, &error,
                                            sMCtrl_BSSServiceConnected_respDataDecompFunc) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_initFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "MCtrl_BSSServiceConnected_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
         else {
             r = SysCallMgr_Send(m->sysCallMgr, &sc, 10);
             switch (r) {
             case 0:
                 if (error != 0)
-                    CDispatcher_SendError2Router(m->owner, msg_callFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "MCtrl_BSSServiceConnected_Call(), system call BSS_GAP_ServiceConnected failed.");
                 else
                     ret = 0;
                 break;
             case 4:
-                CDispatcher_SendError2Router(m->owner, msg_timeout);
+                CDispatcher_SendError2Router(m->owner,
+                    "MCtrl_BSSServiceConnected_Call(), system call BSS_GAP_ServiceConnected timeout.");
                 break;
             default:
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "MCtrl_BSSServiceConnected_Call(), function call SysCallMgr_Send() failed.");
             }
         }
     }
@@ -88,8 +84,8 @@ int sMCtrl_BSSServiceConnected_callDataComposeFunc(void *gcf, void *arg)
     else if (req == 0)
         ret = 2;
     else if (BssGapError_toStr(req->error, &error) != 0
-             || GCFStruct_AppendIdentFV(gcf, id_error, error) != 0
-             || GCFStruct_AppendIntFV(gcf, id_handle, req->handle) != 0)
+             || GCFStruct_AppendIdentFV(gcf, "error", error) != 0
+             || GCFStruct_AppendIntFV(gcf, "handle", req->handle) != 0)
         ret = 1;
     return ret;
 }
@@ -103,7 +99,7 @@ int sMCtrl_BSSServiceConnected_respDataDecompFunc(void *gcf, int *error)
         ret = 2;
     else if (error == 0)
         ret = 2;
-    else if (GCFStruct_GetIdentifier(gcf, id_error, &ident) != 0
+    else if (GCFStruct_GetIdentifier(gcf, "error", &ident) != 0
              || BssGapError_fromStr(ident, error) != 0)
         ret = 1;
     return ret;

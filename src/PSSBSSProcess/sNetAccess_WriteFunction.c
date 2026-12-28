@@ -6,10 +6,7 @@ struct NetAccess {
 };
 
 int writeNetAccessIO(void *io, const void *buf, int len, int *written) __asm__("FUN_08154600");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-
-extern const char msg_writeFailed[] __asm__("s_0834bd6c");
-extern const char msg_notEntire[] __asm__("s_0834bda4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 void sNetAccess_WriteFunction(struct NetAccess *n, const void *buf, int len) __asm__("FUN_08151a2c");
 
@@ -19,8 +16,8 @@ void sNetAccess_WriteFunction(struct NetAccess *n, const void *buf, int len)
 
     if (n != 0) {
         if (writeNetAccessIO(n->io, buf, len, &written) != 0)
-            CDispatcher_SendError2Router(n->owner, msg_writeFailed);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_WriteFunction(): writeNetAccessIO() failed.");
         else if (len - written > 0)
-            CDispatcher_SendError2Router(n->owner, msg_notEntire);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_WriteFunction(): could not write entire message.");
     }
 }

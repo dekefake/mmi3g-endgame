@@ -25,28 +25,15 @@ struct DeviceData {
     void *buf0;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int SysCallMgr_AbortAll(void *m) __asm__("FUN_080490d8");
-int SysCallMgr_DeInit(void **m) __asm__("FUN_08047008");
-int EventMgr_DeInit(void **m) __asm__("FUN_080488a4");
-int GCFMsgMgr_DeInit(void **m) __asm__("FUN_08046d68");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int SysCallMgr_AbortAll(void *m) __asm__("SysCallMgr_AbortAll");
+int SysCallMgr_DeInit(void **m) __asm__("SysCallMgr_DeInit");
+int EventMgr_DeInit(void **m) __asm__("EventMgr_DeInit");
+int GCFMsgMgr_DeInit(void **m) __asm__("GCFMsgMgr_DeInit");
 int SharedMemAccess_Destroy(void **pp) __asm__("FUN_0805c768");
-int MsgQueue_DeInit(void **queue) __asm__("FUN_08047900");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-
-extern const char msg_abortAll[] __asm__("s_08286b00");
-extern const char msg_sysCallMgr[] __asm__("s_08286b44");
-extern const char msg_eventMgr[] __asm__("s_08286b80");
-extern const char msg_gcfMsgMgr2[] __asm__("s_08286bc0");
-extern const char msg_gcfMsgMgr[] __asm__("s_08286c00");
-extern const char msg_shm1[] __asm__("s_08286c40");
-extern const char msg_shm2[] __asm__("s_08286c88");
-extern const char msg_shm3[] __asm__("s_08286cd0");
-extern const char msg_shm4[] __asm__("s_08286d18");
-extern const char msg_msgQueue[] __asm__("s_08286d60");
-extern const char msg_strArray[] __asm__("s_08286da0");
-extern const char msg_strArray2[] __asm__("s_08286de0");
+int MsgQueue_DeInit(void **queue) __asm__("MsgQueue_DeInit");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int DeviceData_DeInit(struct DeviceData **pp) __asm__("FUN_0807a48c");
 
@@ -63,52 +50,57 @@ int DeviceData_DeInit(struct DeviceData **pp)
         if (c->sysCallMgr != 0) {
             if (SysCallMgr_AbortAll(c->sysCallMgr) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_abortAll);
+                CDispatcher_SendError2Router(c->owner,
+                    "DeviceData_DeInit(), function call SysCallMgr_AbortAll() failed.");
             }
             if (SysCallMgr_DeInit(&c->sysCallMgr) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_sysCallMgr);
+                CDispatcher_SendError2Router(c->owner, "DeviceData_DeInit(), de-init system call manager failed.");
             }
         }
         if (c->eventMgr != 0 && EventMgr_DeInit(&c->eventMgr) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_eventMgr);
+            CDispatcher_SendError2Router(c->owner, "DeviceData_DeInit(), function call EventMgr_DeInit(1) failed.");
         }
         if (c->gcfMsgMgr2 != 0 && GCFMsgMgr_DeInit(&c->gcfMsgMgr2) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_gcfMsgMgr2);
+            CDispatcher_SendError2Router(c->owner, "DeviceData_DeInit(), function call GCFMsgMgr_DeInit(2) failed.");
         }
         if (c->gcfMsgMgr != 0 && GCFMsgMgr_DeInit(&c->gcfMsgMgr) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_gcfMsgMgr);
+            CDispatcher_SendError2Router(c->owner, "DeviceData_DeInit(), function call GCFMsgMgr_DeInit() failed.");
         }
         if (c->shm1 != 0 && SharedMemAccess_Destroy(&c->shm1) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_shm1);
+            CDispatcher_SendError2Router(c->owner,
+                "DeviceData_DeInit(), function call SharedMemAccess_DeInit(1) failed.");
         }
         if (c->shm2 != 0 && SharedMemAccess_Destroy(&c->shm2) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_shm2);
+            CDispatcher_SendError2Router(c->owner,
+                "DeviceData_DeInit(), function call SharedMemAccess_DeInit(2) failed.");
         }
         if (c->shm3 != 0 && SharedMemAccess_Destroy(&c->shm3) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_shm3);
+            CDispatcher_SendError2Router(c->owner,
+                "DeviceData_DeInit(), function call SharedMemAccess_DeInit(3) failed.");
         }
         if (c->shm4 != 0 && SharedMemAccess_Destroy(&c->shm4) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_shm4);
+            CDispatcher_SendError2Router(c->owner,
+                "DeviceData_DeInit(), function call SharedMemAccess_DeInit(4) failed.");
         }
         if (c->msgQueue != 0 && MsgQueue_DeInit(&c->msgQueue) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_msgQueue);
+            CDispatcher_SendError2Router(c->owner, "DeviceData_DeInit(), function call MsgQueue_DeInit() failed.");
         }
         if (c->strArray != 0 && GCFStrArray_DeInit(&c->strArray) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_strArray);
+            CDispatcher_SendError2Router(c->owner, "DeviceData_DeInit(), function call GCFStrArray_DeInit() failed.");
         }
         if (c->strArray2 != 0 && GCFStrArray_DeInit(&c->strArray2) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_strArray2);
+            CDispatcher_SendError2Router(c->owner, "DeviceData_DeInit(), function call GCFStrArray_DeInit(2) failed.");
         }
         internStarRec_PAL_free(c->buf0);
         c->buf0 = 0;

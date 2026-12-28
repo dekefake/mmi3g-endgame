@@ -24,8 +24,6 @@ struct Psc {
     unsigned char cpbsPoll;
 };
 
-extern const char s_cpbs[] __asm__("s_08357948");
-
 int GPhoneSrv_SetParam17(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815aee0");
 int GPhoneTask_Add(void *l, void *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
 
@@ -41,7 +39,7 @@ void Psc_CpbsPollDone(struct Psc *d, unsigned int status)
         if (status == 0) {
             s->state = 1;
             delay = 0;
-            d->job.cmd = s_cpbs;
+            d->job.cmd = "AT+CPBS?\r";
             __asm__ ("" : "+r" (d));
         }
         break;

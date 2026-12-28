@@ -1,13 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sap.h"
 
-extern const char msg_no_pending[] __asm__("s_08384f54");
-extern const char msg_disconnect_failed[] __asm__("s_08384f94");
-extern const char msg_append_handle[] __asm__("s_08384fc8");
-extern const char key_handle[] __asm__("s_08383924");
-extern const char key_result[] __asm__("s_08383c54");
-extern const char BSS_SAP_ERROR_DEFAULT[] __asm__("s_08383c5c");
-
 int SAP_abortConnectCb(struct sap_module *m, struct gcf_header *req) __asm__("FUN_081d3cb4");
 
 int SAP_abortConnectCb(struct sap_module *m, struct gcf_header *req)
@@ -24,19 +17,19 @@ int SAP_abortConnectCb(struct sap_module *m, struct gcf_header *req)
     } else if (sap_checkGcfHeaderContent(m, req, 3) != 0) {
         ret = 1;
     } else if (sap_findPendingCall(m, req, 1, &inst) != 0) {
-        sap_trace(3, m, msg_no_pending);
+        sap_trace(3, m, "SAP_abortConnectCb(): Couldn\264t find a pending call to abort.");
         ret = 1;
     } else {
         resp = inst->pending[1];
         if (sap_io_disconnect(inst) == 0)
-            sap_trace(2, m, msg_disconnect_failed);
+            sap_trace(2, m, "SAP_abortConnectCb(): sap_io_disconnect() failed.\n");
         else
             sent = 1;
     }
     if (resp != 0 && !sent && closed == 1) {
-        if (GCFStruct_AppendIntFV(resp, key_handle, 0) != 0)
-            sap_trace(3, m, msg_append_handle);
-        ret = sap_terminateCall(inst, 1, key_result, BSS_SAP_ERROR_DEFAULT);
+        if (GCFStruct_AppendIntFV(resp, "handle", 0) != 0)
+            sap_trace(3, m, "SAP_abortConnectCb(): GCFStruct_AppendIntFV(handle) failed.");
+        ret = sap_terminateCall(inst, 1, "result", "BSS_SAP_ERROR_DEFAULT");
         resp = 0;
         inst->pending[1] = resp;
         _io_close(inst->io);

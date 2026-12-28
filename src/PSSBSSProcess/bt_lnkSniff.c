@@ -9,7 +9,7 @@ struct bt_sniffPar {
 };
 
 int bt_lnkModeCheck(struct bt_lnk *l, unsigned char op) __asm__("FUN_081ef658");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 void bt_hciKick(void) __asm__("FUN_081ebc34");
 
 int bt_lnkSniff(struct bt_lnk *l, struct bt_sniffPar *p) __asm__("FUN_081f0ef4");

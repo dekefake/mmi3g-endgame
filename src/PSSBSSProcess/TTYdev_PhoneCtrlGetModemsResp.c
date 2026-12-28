@@ -14,11 +14,11 @@ struct TTYdevModems {
     struct TTYdev *t;
 };
 
-int ThreadCtl(int cmd, void *data) __asm__("FUN_080486c8");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
-int StarRec_PAL_ThreadCreate(void *thread, void (*func)(void *), void *arg) __asm__("FUN_08048984");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int ThreadCtl(int cmd, void *data) __asm__("ThreadCtl");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
+int StarRec_PAL_ThreadCreate(void *thread, void (*func)(void *), void *arg) __asm__("StarRec_PAL_ThreadCreate");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 void sTTYdev_ResMgrThread(void *arg) __asm__("FUN_08160840");
 unsigned char TTYdev_PhoneCtrlGetModemsResp(struct TTYdev *t, void *modems, unsigned int count) __asm__("FUN_08160bb8");
 

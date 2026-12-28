@@ -7,7 +7,7 @@ struct DataAccess {
     void *conn;
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int dconn_Close(void *c) __asm__("FUN_080ae4c0");
 int dproto_Close(void *h) __asm__("FUN_080ae552");
 

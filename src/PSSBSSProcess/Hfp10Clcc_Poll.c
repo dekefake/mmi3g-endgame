@@ -28,8 +28,6 @@ struct Hfp10Clcc {
     char cpas[4];
 };
 
-extern const char empty[] __asm__("d_0835944d+3");
-
 int GPhoneSrv_GetLines(struct GPhoneSrv *d, struct GPhoneSrvLine **out) __asm__("FUN_0815ba10");
 int GPhoneSrv_GetCalls(struct GPhoneSrv *d, struct GPhoneSrvLine **out) __asm__("FUN_0815b9e2");
 int FUN_081a240c(void *t) __asm__("FUN_081a240c");
@@ -188,7 +186,7 @@ int Hfp10Clcc_Poll(struct Hfp10Clcc *d, int force)
                     Timer_Start(h->timer, 35000);
                 if (Timer_Running(h->timer) == 0 && lines[i].state == 7) {
                     GPhoneSrv_SetLineState(h->srv, i + 1, 0);
-                    GPhoneSrv_SetLine(h->srv, i + 1, empty, 0, empty);
+                    GPhoneSrv_SetLine(h->srv, i + 1, "", 0, "");
                 }
             }
         }

@@ -15,7 +15,7 @@ struct bt_ldevInfo {
     char padc[0x14];
 };
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 struct bt_ldev *bt_ldevFind(unsigned char *addr) __asm__("FUN_081ef764");
 int bt_ldevRemove(unsigned char *addr) __asm__("FUN_081ef7b0");
 int FUN_081f0de8(unsigned char *addr, struct bt_ldevInfo *info);

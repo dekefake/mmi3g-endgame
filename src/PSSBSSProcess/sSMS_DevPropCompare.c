@@ -6,7 +6,7 @@ struct SMSDevProp {
     char value[64];
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 void sSMS_DevPropInit(struct SMSDevProp *p, int id, const char *name) __asm__("FUN_08090fd0");
 int ObjectAccessCore_DevProp_GetValueByName(void *db, struct SMSDevProp *p) __asm__("FUN_08075688");
 

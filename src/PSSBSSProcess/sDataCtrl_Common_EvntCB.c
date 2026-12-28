@@ -14,18 +14,28 @@ struct DataCtrl_evntHandler {
     int (*fn)(struct DataCtrl *m, struct DataCtrl_evnt *ev);
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-
-extern struct DataCtrl_evntHandler DataCtrl_evntHandlers[] __asm__("s_08262bb8");
-
-extern const char msg_noEvnt[] __asm__("s_08261c54");
-extern const char msg_badType[] __asm__("s_08261c94");
-extern const char msg_noFn[] __asm__("s_08261cc8");
-extern const char msg_unhandled[] __asm__("s_08261d00");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 
 int sDataCtrl_Common_EvntCB(struct DataCtrl *m, struct DataCtrl_evnt *ev) __asm__("FUN_08060fb4");
+
+void sDataCtrl_EvntServiceConnect() __asm__("FUN_08061648");
+void sDataCtrl_EvntServiceDisconnect() __asm__("FUN_080617c4");
+void sDataCtrl_EvntVCardServiceDisconnect() __asm__("FUN_08061988");
+void sDataCtrl_PhoneConnected_Evnt() __asm__("FUN_08061380");
+void sDataCtrl_PhoneDisconnected_Evnt() __asm__("FUN_080614dc");
+void sDataCtrl_Startup_Evnt() __asm__("FUN_080615b8");
+
+const struct DataCtrl_evntHandler DataCtrl_evntHandlers[] __asm__("d_08262bb8") = {
+    { "BSS_GAP_SERVICE_CONNECT", sDataCtrl_EvntServiceConnect },
+    { "BSS_GAP_SERVICE_DISCONNECT", sDataCtrl_EvntServiceDisconnect },
+    { "VCARD_SERVICE_DISCONNECT", sDataCtrl_EvntVCardServiceDisconnect },
+    { "PHONECTRL_PHONE_CONNECTED", sDataCtrl_PhoneConnected_Evnt },
+    { "PHONECTRL_PHONE_DISCONNECTED", sDataCtrl_PhoneDisconnected_Evnt },
+    { "STARTUP", sDataCtrl_Startup_Evnt },
+    { 0 },
+};
 
 int sDataCtrl_Common_EvntCB(struct DataCtrl *m, struct DataCtrl_evnt *ev)
 {
@@ -38,10 +48,10 @@ int sDataCtrl_Common_EvntCB(struct DataCtrl *m, struct DataCtrl_evnt *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noEvnt);
+        CDispatcher_SendError2Router(m->owner, "sDataCtrl_Common_EvntCB(), invalid parameter \"pEvntGCFStruct\".");
     } else if (ev->type != 4) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sDataCtrl_Common_EvntCB(), invalid message type.");
     } else {
         h = DataCtrl_evntHandlers;
         while (h->name != 0) {
@@ -49,7 +59,7 @@ int sDataCtrl_Common_EvntCB(struct DataCtrl *m, struct DataCtrl_evnt *ev)
                 handled = 1;
                 if (h->fn == 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_noFn);
+                    CDispatcher_SendError2Router(m->owner, "sDataCtrl_Common_EvntCB(), invalid function pointer.");
                 } else
                     ret = h->fn(m, ev);
             } else
@@ -58,7 +68,7 @@ int sDataCtrl_Common_EvntCB(struct DataCtrl *m, struct DataCtrl_evnt *ev)
                 break;
         }
         if (!handled) {
-            StarRec_PAL_sprintf(buf, msg_unhandled, ev->name);
+            StarRec_PAL_sprintf(buf, "sDataCtrl_Common_EvntCB() unhandled event=%s.", ev->name);
             ret = 1;
             CDispatcher_SendError2Router(m->owner, buf);
         }

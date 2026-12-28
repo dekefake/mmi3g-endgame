@@ -19,14 +19,8 @@ struct GPhoneSlcInfo {
     char ind[1];
 };
 
-extern char s_08355240[] __asm__("s_08355240");
-extern char s_0835524c[] __asm__("s_0835524c");
-extern char s_08355258[] __asm__("s_08355258");
-extern char s_08355264[] __asm__("s_08355264");
-extern char s_08355278[] __asm__("s_08355278");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneJob_Init(void *j, void *list) __asm__("FUN_081672c0");
 int GPhoneJob_DeInit(void *j) __asm__("FUN_081672d2");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(void *ctx, int result), void *ctx) __asm__("FUN_081672e4");
@@ -91,7 +85,7 @@ int GPhoneSlc_Start(struct GPhoneSlc *s, int hfFeatures, int agFeatures, void (*
             if (s->cb != 0)
                 s->cb(s->ctx, 0);
         } else {
-            StarRec_PAL_sprintf(s->cmd, s_08355240, hfFeatures);
+            StarRec_PAL_sprintf(s->cmd, "AT+BRSF=%d\r", hfFeatures);
             s->state = 0;
             if (GPhoneJob_Start(s->job, s->cmd, s->timeout, 1000, s->retry, GPhoneSlc_StepCB, s) != 0)
                 ret = -100;
@@ -114,20 +108,20 @@ void GPhoneSlc_StepCB(void *ctx, int result)
             GPhoneFlags_SetBit(s->feat, 9, 1);
         else
             GPhoneFlags_SetMask(s->feat, s->agFeatures);
-        cmd = s_0835524c;
+        cmd = "AT+CIND=?\r";
         break;
     case 1:
-        cmd = s_08355258;
+        cmd = "AT+CIND?\r";
         err = result;
         break;
     case 2:
-        cmd = s_08355264;
+        cmd = "AT+CMER=3,0,0,1\r";
         err = result;
         break;
     case 3:
         err = result;
         if (GPhoneFlags_TestBit(s->feat, 0) != 0 || GPhoneFlags_TestBit(s->feat, 9) == 0)
-            cmd = s_08355278;
+            cmd = "AT+CHLD=?\r";
         else
             s->state++;
         break;

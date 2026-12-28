@@ -30,49 +30,25 @@ struct VCard_recvGetDataCtx {
     ia_t maxLen;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int GCFStruct_AppendStringFV(void *gcf, const char *key, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
-void StarRec_PAL_msleep(int ms) __asm__("FUN_08046b70");
-int StarRec_LL_isEmpty(void *list, long *empty) __asm__("FUN_08047628");
-int StarRec_LL_getLast(void *list, void *item) __asm__("FUN_080488dc");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_AppendStringFV(void *gcf, const char *key, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
+void StarRec_PAL_msleep(int ms) __asm__("StarRec_PAL_msleep");
+int StarRec_LL_isEmpty(void *list, long *empty) __asm__("StarRec_LL_isEmpty");
+int StarRec_LL_getLast(void *list, void *item) __asm__("StarRec_LL_getLast");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int RingBuf_Read(void *rb, char *buf, int n) __asm__("FUN_08051adc");
 int RingBuf_GetCount(void *rb, int *count) __asm__("FUN_08051b98");
 int sVCard_OppObject_Trigger(struct VCard *p) __asm__("FUN_0804d3bc");
 int VcardResult_toStr(int v, const char **out) __asm__("FUN_0804fdb8");
 int VcardRecvMore_toStr(int v, const char **out) __asm__("FUN_0804fe7c");
 int VCard_Common_SysCallResp(struct VCard *m, void *resp, const char *name, const char *value) __asm__("FUN_08050128");
-
-extern const char str_systemError[] __asm__("s_08242a2c");
-extern const char id_result[] __asm__("s_08242bac");
-extern const char str_aborted[] __asm__("s_08242c04");
-extern const char str_empty[] __asm__("d_08242fa8");
-extern const char key_data[] __asm__("s_08243ff8");
-extern const char key_more[] __asm__("s_082440b8");
-extern const char msg_notOpened[] __asm__("s_08243d48");
-extern const char msg_wait[] __asm__("s_08243d8c");
-extern const char msg_isEmpty[] __asm__("s_08243dd8");
-extern const char msg_listEmpty[] __asm__("s_08243e20");
-extern const char msg_getLast[] __asm__("s_08243e58");
-extern const char msg_calloc[] __asm__("s_08243ea0");
-extern const char msg_read[] __asm__("s_08243ee8");
-extern const char msg_getCount[] __asm__("s_08243f30");
-extern const char msg_notAllowed[] __asm__("s_08243f7c");
-extern const char msg_signal[] __asm__("s_08243fa8");
-extern const char msg_appendData[] __asm__("s_08244000");
-extern const char msg_moreString[] __asm__("s_0824405c");
-extern const char msg_appendMore[] __asm__("s_082440c0");
-extern const char msg_resultString[] __asm__("s_0824411c");
-extern const char msg_sysCallResp[] __asm__("s_08244174");
-extern const char msg_aborted[] __asm__("s_082441cc");
-extern const char msg_discarded[] __asm__("s_08244218");
 
 static inline int sVCard_Action_RecvGetData(struct VCard *vc, int maxLen, char **pData, int *pMore)
 {
@@ -92,19 +68,23 @@ static inline int sVCard_Action_RecvGetData(struct VCard *vc, int maxLen, char *
         empty = 1;
         if (!(t & 1)) {
             st = 3;
-            CDispatcher_SendError2Router(vc->owner, msg_notOpened);
+            CDispatcher_SendError2Router(vc->owner, "sVCard_Action_RecvGetData(), vCard service component NOT opened.");
         } else if (StarRec_PAL_MutexWait(vc->opp.mutex) != 0)
-            CDispatcher_SendError2Router(vc->owner, msg_wait);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCard_Action_RecvGetData(), function call StarRec_PAL_MutexWait() failed.");
         else {
             if (StarRec_LL_isEmpty(vc->opp.list, &empty) != 0)
-                CDispatcher_SendError2Router(vc->owner, msg_isEmpty);
+                CDispatcher_SendError2Router(vc->owner,
+                    "sVCard_Action_RecvGetData(), function call StarRec_LL_isEmpty() failed.");
             else if (empty == 1)
-                CDispatcher_SendError2Router(vc->owner, msg_listEmpty);
+                CDispatcher_SendError2Router(vc->owner, "sVCard_Action_RecvGetData(), object push list is empty.");
             else if (StarRec_LL_getLast(vc->opp.list, &obj) != 0)
-                CDispatcher_SendError2Router(vc->owner, msg_getLast);
+                CDispatcher_SendError2Router(vc->owner,
+                    "sVCard_Action_RecvGetData(), function call StarRec_LL_getLast() failed.");
             else if ((obj->flags & 14) == 14) {
                 if (RingBuf_GetCount(obj->ring, &count) != 0)
-                    CDispatcher_SendError2Router(vc->owner, msg_getCount);
+                    CDispatcher_SendError2Router(vc->owner,
+                        "sVCard_Action_RecvGetData(), function call ExpRingBuffer_GetCount() failed.");
                 else if (count == 0) {
                     if (obj->flags & 32) {
                         obj->flags |= 64;
@@ -125,15 +105,18 @@ static inline int sVCard_Action_RecvGetData(struct VCard *vc, int maxLen, char *
                     else
                         n = count;
                     if ((*pData = internStarRec_PAL_calloc(n + 1, 1)) == 0)
-                        CDispatcher_SendError2Router(vc->owner, msg_calloc);
+                        CDispatcher_SendError2Router(vc->owner,
+                            "sVCard_Action_RecvGetData(), function call StarRec_PAL_calloc() failed.");
                     else {
                         StarRec_PAL_memset(*pData, 0, n + 1);
                         if (RingBuf_Read(obj->ring, *pData, n) != 0)
-                            CDispatcher_SendError2Router(vc->owner, msg_read);
+                            CDispatcher_SendError2Router(vc->owner,
+                                "sVCard_Action_RecvGetData(), function call ExpRingBuffer_Read() failed.");
                         else {
                             vc->opp.remaining -= n;
                             if (RingBuf_GetCount(obj->ring, &count) != 0)
-                                CDispatcher_SendError2Router(vc->owner, msg_getCount);
+                                CDispatcher_SendError2Router(vc->owner,
+                                    "sVCard_Action_RecvGetData(), function call ExpRingBuffer_GetCount() failed.");
                             else {
                                 if (count == 0 && (obj->flags & 32)) {
                                     obj->flags |= 64;
@@ -149,9 +132,10 @@ static inline int sVCard_Action_RecvGetData(struct VCard *vc, int maxLen, char *
                 }
                 sVCard_OppObject_Trigger(vc);
             } else
-                CDispatcher_SendError2Router(vc->owner, msg_notAllowed);
+                CDispatcher_SendError2Router(vc->owner, "sVCard_Action_RecvGetData(), not allowed.");
             if (StarRec_PAL_MutexSignal(vc->opp.mutex) != 0)
-                CDispatcher_SendError2Router(vc->owner, msg_signal);
+                CDispatcher_SendError2Router(vc->owner,
+                    "sVCard_Action_RecvGetData(), function call StarRec_PAL_MutexSignal() failed.");
         }
     }
     return st;
@@ -162,7 +146,7 @@ void VCard_GcfMsgMgr_Call_RecvGetDataCB(void *arg, int status) __asm__("FUN_0804
 void VCard_GcfMsgMgr_Call_RecvGetDataCB(void *arg, int status)
 {
     struct VCard_recvGetDataCtx *ctx = arg;
-    const char *result = str_systemError;
+    const char *result = "VCARD_RESULT_SYSTEM_ERROR";
     int more = 0;
     char *data = 0;
     const char *moreStr = 0;
@@ -176,29 +160,37 @@ void VCard_GcfMsgMgr_Call_RecvGetDataCB(void *arg, int status)
         if (status == 1) {
             ret = sVCard_Action_RecvGetData(m, ctx->maxLen, &data, &more);
             if (ret == 1 && data != 0)
-                rc = GCFStruct_AppendStringFV(ctx->req, key_data, data);
+                rc = GCFStruct_AppendStringFV(ctx->req, "data", data);
             else
-                rc = GCFStruct_AppendStringFV(ctx->req, key_data, str_empty);
+                rc = GCFStruct_AppendStringFV(ctx->req, "data", "");
             if (rc != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_appendData);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCard_GcfMsgMgr_Call_RecvGetDataCB(), function call GCFStruct_AppendStringFV(data) failed.");
             if (VcardRecvMore_toStr(more, &moreStr) == 1)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_moreString);
-            else if (GCFStruct_AppendIdentFV(ctx->req, key_more, moreStr) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_appendMore);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCard_GcfMsgMgr_Call_RecvGetDataCB(), function call VCard_RecvGetDataMoreString() failed.");
+            else if (GCFStruct_AppendIdentFV(ctx->req, "more", moreStr) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCard_GcfMsgMgr_Call_RecvGetDataCB(), function call GCFStruct_AppendIdentFV(more) failed.");
             if (VcardResult_toStr(ret, &result) == 1)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_resultString);
-            if (VCard_Common_SysCallResp(ctx->m, ctx->req, id_result, result) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_sysCallResp);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCard_GcfMsgMgr_Call_RecvGetDataCB(), function call VCard_VCardResultString() failed.");
+            if (VCard_Common_SysCallResp(ctx->m, ctx->req, "result", result) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCard_GcfMsgMgr_Call_RecvGetDataCB(), function call VCard_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            if (VCard_Common_SysCallResp(ctx->m, ctx->req, id_result, str_aborted) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_sysCallResp);
+            if (VCard_Common_SysCallResp(ctx->m, ctx->req, "result", "VCARD_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCard_GcfMsgMgr_Call_RecvGetDataCB(), function call VCard_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "VCard_GcfMsgMgr_Call_RecvGetDataCB(), system call <vcard>result aborted.");
         } else
-            CDispatcher_SendInfo2Router(m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(m->owner,
+                "VCard_GcfMsgMgr_Call_RecvGetDataCB(), system call <vcard>result discarded.");
     }
     if (data != 0)
         StarRec_PAL_MemFree(data);

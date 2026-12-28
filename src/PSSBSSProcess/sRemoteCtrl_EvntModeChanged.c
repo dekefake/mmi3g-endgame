@@ -10,16 +10,23 @@ struct GcfSrv {
     void *grc;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetString(void *msg, const char *name, const char **value) __asm__("FUN_08048268");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetString(void *msg, const char *name, const char **value) __asm__("GCFStruct_GetString");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 void GRemoteCtrl_ModeChanged(void *grc, int mode) __asm__("FUN_081076fc");
 int sRemoteCtrl_EvntModeChanged(void *handle, void *msg) __asm__("FUN_080fee50");
 
-extern const char str_mode[] __asm__("s_082ed9e8");
-extern const struct RcMode rcModes[] __asm__("d_082eed98");
-extern const char msg_emcInvalid[] __asm__("s_082edba0");
-extern const char msg_emcGetString[] __asm__("s_082edbd0");
+const struct RcMode rcModes[] __asm__("d_082eed98") = {
+    { 0, "BSS_BTHS_MODE_ACTIVE" },
+    { 1, "BSS_BTHS_MODE_SNIFF" },
+    { 2, "BSS_BTHS_MODE_PARK" },
+    { 3, "BSS_BTHS_MODE_HOLD" },
+    { 4, "BSS_SPPCRD_MODE_ACTIVE" },
+    { 5, "BSS_SPPCRD_MODE_SNIFF" },
+    { 6, "BSS_SPPCRD_MODE_PARK" },
+    { 7, "BSS_SPPCRD_MODE_HOLD" },
+    { 0 },
+};
 
 int sRemoteCtrl_EvntModeChanged(void *handle, void *msg)
 {
@@ -33,10 +40,11 @@ int sRemoteCtrl_EvntModeChanged(void *handle, void *msg)
     } else {
         c = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(c->owner, msg_emcInvalid);
+            CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_EvntModeChanged: Invalid message.");
             failed = 1;
-        } else if (GCFStruct_GetString(msg, str_mode, &mode) != 0) {
-            CDispatcher_SendError2Router(c->owner, msg_emcGetString);
+        } else if (GCFStruct_GetString(msg, "mode", &mode) != 0) {
+            CDispatcher_SendError2Router(c->owner,
+                "sRemoteCtrl_EvntModeChanged: GCFStruct_GetInteger(RCCTRL_EV_MODECHANGED_MODE) failed.");
             failed = 1;
         } else {
             for (m = rcModes; m->name != 0; m++)

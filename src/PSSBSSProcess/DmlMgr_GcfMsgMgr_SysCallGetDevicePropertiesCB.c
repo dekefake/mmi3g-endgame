@@ -25,47 +25,24 @@ struct DmlMgr_vendor {
     char (*prefixes)[9];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("FUN_08048134");
-int GCFStruct_AppendIdentFV(void *resp, const char *ident, const char *fmt, ...) __asm__("FUN_08047b84");
-int GCFStruct_AppendStringFV(void *resp, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
-int GCFStruct_FreeFV(void *list) __asm__("FUN_080484b4");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int StringList_Append(void *list, const char *s) __asm__("FUN_08046a3c");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
-char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n) __asm__("FUN_08048c40");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_AppendIdentFV(void *resp, const char *ident, const char *fmt, ...) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendStringFV(void *resp, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
+int GCFStruct_FreeFV(void *list) __asm__("GCFStruct_FreeFV");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int StringList_Append(void *list, const char *s) __asm__("GCFStruct_AppendStringListFV");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
+char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int DmlMgr_Common_SysCallResp(struct DmlMgr *m, void *resp, const char *name, const char *value) __asm__("FUN_0804bb1c");
 int sDmlMgr_IdentifyDevice(struct DmlMgr *m, const char *addr, const char *service, struct DmlMgrDevice **dev,
                            struct DmlMgrModelInfo **info) __asm__("FUN_0804a190");
 
 extern struct DmlMgr_vendor dml_vendors[] __asm__("d_0839ed2c");
 extern struct DmlMgrDevice dml_unknownDevice __asm__("d_083d37b0");
-extern const char str_vendorSonyEricsson[] __asm__("s_0823f614");
-extern const char dml_ok[] __asm__("s_0823f644");
-extern const char dml_error[] __asm__("s_0823f650");
-extern const char id_result[] __asm__("s_0823f660");
-extern const char str_modelUndefinedDml[] __asm__("s_0824027c");
-extern const char str_modelUndefined[] __asm__("s_08240290");
-extern const char str_vendorUndefined[] __asm__("s_082402a8");
-extern const char msg_invalidAddr[] __asm__("s_082402c0");
-extern const char msg_invalidModelData[] __asm__("s_08240304");
-extern const char id_manufacturer[] __asm__("s_08240348");
-extern const char msg_appendStringFailed[] __asm__("s_08240358");
-extern const char id_model[] __asm__("s_082403bc");
-extern const char id_version[] __asm__("s_082403c4");
-extern const char id_serviceList[] __asm__("s_082403cc");
-extern const char msg_initFailed[] __asm__("s_082403dc");
-extern const char msg_appendListFailed[] __asm__("s_08240438");
-extern const char msg_appendFailed[] __asm__("s_082404a0");
-extern const char id_featureList[] __asm__("s_082404fc");
-extern const char msg_appendIdentFailed[] __asm__("s_0824050c");
-extern const char msg_sendFailed[] __asm__("s_0824056c");
-extern const char msg_respFailed[] __asm__("s_082405d8");
-extern const char msg_aborted[] __asm__("s_0824063c");
-extern const char msg_discarded[] __asm__("s_082406a0");
 
 static void sDmlMgr_IdentifyVendorByBTAdr(struct DmlMgr *m, const char *pDeviceAddr, char *pModelData)
 {
@@ -77,9 +54,9 @@ static void sDmlMgr_IdentifyVendorByBTAdr(struct DmlMgr *m, const char *pDeviceA
     if (m == 0)
         ;
     else if (pDeviceAddr == 0)
-        CDispatcher_SendError2Router(m->owner, msg_invalidAddr);
+        CDispatcher_SendError2Router(m->owner, "sDmlMgr_IdentifyVendorByBTAdr(), invalid parameter \"pDeviceAddr\".");
     else if (pModelData == 0)
-        CDispatcher_SendError2Router(m->owner, msg_invalidModelData);
+        CDispatcher_SendError2Router(m->owner, "sDmlMgr_IdentifyVendorByBTAdr(), invalid parameter \"pModelData\".");
     else {
         i = 0;
         while (again) {
@@ -113,7 +90,7 @@ void DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(void *arg, int status)
     int err = 0;
     int found;
     void *serviceList = 0;
-    const char *result = dml_ok;
+    const char *result = "DML_MGR_OK";
     void *featureList = 0;
     struct DmlMgrDevice *dev = 0;
     struct DmlMgrModelInfo *info = 0;
@@ -131,7 +108,7 @@ void DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(void *arg, int status)
                 dev = 0;
             if (r == 0) {
                 found = 1;
-                if (StarRec_PAL_strcmp(info->model, str_modelUndefinedDml) == 0) {
+                if (StarRec_PAL_strcmp(info->model, "DML_MODEL_UNDEFINED") == 0) {
                     if (sDmlMgr_IdentifyDevice(ctx->m, ctx->addr, ctx->service, &dev, &info) != 1) {
                         dev = &dml_unknownDevice;
                         info = &dml_unknownDevice.models[0].info;
@@ -146,10 +123,10 @@ void DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(void *arg, int status)
             }
             if (found == 1)
                 dev->age = 0;
-            if (StarRec_PAL_strcmp(info->model, str_modelUndefined) == 0
-                && StarRec_PAL_strcmp(info->vendor, str_vendorUndefined) == 0) {
+            if (StarRec_PAL_strcmp(info->model, "PHONE_MODEL_UNDEFINED") == 0
+                && StarRec_PAL_strcmp(info->vendor, "PHONE_VENDOR_UNDEFINED") == 0) {
                 sDmlMgr_IdentifyVendorByBTAdr(ctx->m, ctx->addr, info->vendor);
-                if (ctx->m->seMax != 0 && StarRec_PAL_strcmp(str_vendorSonyEricsson, info->vendor) == 0) {
+                if (ctx->m->seMax != 0 && StarRec_PAL_strcmp("PHONE_VENDOR_SONYERICSSON", info->vendor) == 0) {
                     if (ctx->m->seCount == 0) {
                         StarRec_PAL_strcpy(ctx->m->seAddr, ctx->addr);
                         ctx->m->seCount++;
@@ -168,58 +145,67 @@ void DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(void *arg, int status)
                     }
                 }
             }
-            if (GCFStruct_AppendStringFV(ctx->req, id_manufacturer, info->vendor) != 0) {
+            if (GCFStruct_AppendStringFV(ctx->req, "manufacturer", info->vendor) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_appendStringFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), function call GCFStruct_AppendStringFV() failed");
             }
             if (err == 0) {
-                if (GCFStruct_AppendStringFV(ctx->req, id_model, info->model) != 0) {
+                if (GCFStruct_AppendStringFV(ctx->req, "model", info->model) != 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(ctx->m->owner, msg_appendStringFailed);
+                    CDispatcher_SendError2Router(ctx->m->owner,
+                        "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), function call GCFStruct_AppendStringFV() failed");
                 }
                 if (err == 0) {
-                    if (GCFStruct_AppendStringFV(ctx->req, id_version, info->version) != 0) {
+                    if (GCFStruct_AppendStringFV(ctx->req, "version", info->version) != 0) {
                         err = 1;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_appendStringFailed);
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), function call GCFStruct_AppendStringFV() failed");
                     }
                     if (err == 0) {
-                        if (GCFStruct_InitListFV(&serviceList, id_serviceList) != 0) {
+                        if (GCFStruct_InitListFV(&serviceList, "service_list") != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_initFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), function call GCFStruct_InitFV() failed");
                         } else {
                             for (i = 0; i < dev->nModels; i++) {
                                 if (StringList_Append(serviceList, dev->models[i].name) != 0) {
                                     err = 1;
                                     i = dev->nModels;
-                                    CDispatcher_SendError2Router(ctx->m->owner, msg_appendListFailed);
+                                    CDispatcher_SendError2Router(ctx->m->owner,
+                                        "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), function call GCFStruct_AppendStringListFV() failed");
                                 }
                             }
                             if (err == 0) {
                                 if (GCFStruct_AppendFV(ctx->req, serviceList) != 0) {
                                     err = 1;
                                     GCFStruct_FreeFV(serviceList);
-                                    CDispatcher_SendError2Router(ctx->m->owner, msg_appendFailed);
+                                    CDispatcher_SendError2Router(ctx->m->owner,
+                                        "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), function call GCFStruct_AppendFV() failed");
                                 }
                             } else
                                 GCFStruct_FreeFV(serviceList);
                         }
                         if (err == 0) {
-                            if (GCFStruct_InitListFV(&featureList, id_featureList) != 0) {
+                            if (GCFStruct_InitListFV(&featureList, "feature_list") != 0) {
                                 err = 1;
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_initFailed);
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), function call GCFStruct_InitFV() failed");
                             } else {
                                 for (i = 0; i < dev->nServices; i++) {
                                     if (StringList_Append(featureList, dev->services[i]) != 0) {
                                         err = 1;
                                         i = dev->nServices;
-                                        CDispatcher_SendError2Router(ctx->m->owner, msg_appendListFailed);
+                                        CDispatcher_SendError2Router(ctx->m->owner,
+                                            "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), function call GCFStruct_AppendStringListFV() failed");
                                     }
                                 }
                                 if (err == 0) {
                                     if (GCFStruct_AppendFV(ctx->req, featureList) != 0) {
                                         err = 1;
                                         GCFStruct_FreeFV(featureList);
-                                        CDispatcher_SendError2Router(ctx->m->owner, msg_appendFailed);
+                                        CDispatcher_SendError2Router(ctx->m->owner,
+                                            "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), function call GCFStruct_AppendFV() failed");
                                     }
                                 } else
                                     GCFStruct_FreeFV(featureList);
@@ -229,22 +215,27 @@ void DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(void *arg, int status)
                 }
             }
             if (found != 1 || err != 0)
-                result = dml_error;
-            if (GCFStruct_AppendIdentFV(ctx->req, id_result, result) != 0) {
+                result = "DML_MGR_ERROR";
+            if (GCFStruct_AppendIdentFV(ctx->req, "result", result) != 0) {
                 GCFStruct_FreeGCFStruct(ctx->req);
-                CDispatcher_SendError2Router(ctx->m->owner, msg_appendIdentFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), function call GCFStruct_AppendIdentFV() failed");
             } else if (CDispatcher_SendGCFStruct2Router(ctx->m->owner, ctx->req) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), function call CDispatcher_SendGCFStruct2Router() failed");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            if (DmlMgr_Common_SysCallResp(ctx->m, ctx->req, id_result, dml_error) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (DmlMgr_Common_SysCallResp(ctx->m, ctx->req, "result", "DML_MGR_ERROR") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), function call DmlMgr_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), system call DmlMgr_GetDeviceProperties aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DmlMgr_GcfMsgMgr_SysCallGetDevicePropertiesCB(), system call DmlMgr_GetDeviceProperties discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

@@ -20,9 +20,7 @@ struct Psc {
     struct PscJob job10e0;
 };
 
-extern const char s_empty[] __asm__("d_083576b5+3");
-
-void *StarRec_PAL_memset(void *p, int c, int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *p, int c, int n) __asm__("StarRec_PAL_memset");
 int GPhoneTask_GetCurrent(void *l, struct PscJob **out) __asm__("FUN_08163820");
 
 struct PscResp *Psc_GetResp(struct Psc *d, struct PscJob *job) __asm__("FUN_0818368c");
@@ -39,12 +37,12 @@ struct PscResp *Psc_GetResp(struct Psc *d, struct PscJob *job)
     if (j != 0) {
         if (j == &d->job378) {
             StarRec_PAL_memset(&d->resp[0], 0, sizeof d->resp[0]);
-            j->cmd = s_empty;
+            j->cmd = "";
             d->resp[0].used = 1;
             r = &d->resp[0];
         } else if (j == &d->job10e0) {
             StarRec_PAL_memset(&d->resp[1], 0, sizeof d->resp[1]);
-            j->cmd = s_empty;
+            j->cmd = "";
             d->resp[1].used = 1;
             r = &d->resp[1];
         } else {

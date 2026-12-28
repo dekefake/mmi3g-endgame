@@ -3,11 +3,9 @@ struct BssGap {
     void *owner;
 };
 
-extern struct BssGap bssgap __asm__("d_083b7075+0xedf");
-extern const char msg_userdata[] __asm__("s_08361d48");
-extern const char s_timeout[] __asm__("s_0835d98c");
+extern struct BssGap bssgap __asm__("d_083b7f54");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int BssGap_RespPasskeySet(const char *error) __asm__("FUN_081aa960");
 
 void BssGap_TimeoutPasskeySet(void *ud) __asm__("FUN_081acfd0");
@@ -15,7 +13,7 @@ void BssGap_TimeoutPasskeySet(void *ud) __asm__("FUN_081acfd0");
 void BssGap_TimeoutPasskeySet(void *ud)
 {
     if (ud != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, msg_userdata);
+        CDispatcher_SendError2Router(bssgap.owner, "TimeoutPasskeySet(): invalid userdata.");
     else
-        BssGap_RespPasskeySet(s_timeout);
+        BssGap_RespPasskeySet("BSS_GAP_ERROR_TIMEOUT");
 }

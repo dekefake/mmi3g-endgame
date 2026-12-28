@@ -28,13 +28,10 @@ struct BssHfpMsg {
     int pad[2];
 };
 
-extern const char s_errorDefault[] __asm__("s_0836c8e0");
-extern const char msg_send[] __asm__("s_0836e1ec");
-
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 int BssHfp_SendFeaturesResp(struct BssHfp *self, void *gcf, int a, int b, const char *value) __asm__("FUN_081b523c");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 
 void BssHfp_WT_CB_RemoteFeaturesGet(struct BssHfpCtx *ctx) __asm__("FUN_081b7170");
 
@@ -55,9 +52,10 @@ void BssHfp_WT_CB_RemoteFeaturesGet(struct BssHfpCtx *ctx)
         slots = self->slots;
         io = slots[id - 1].io;
         if (io_write(io, &msg, 0) != 0) {
-            if (BssHfp_SendFeaturesResp(self, inst->featResp, 0, 0, s_errorDefault) != 0) {
+            if (BssHfp_SendFeaturesResp(self, inst->featResp, 0, 0, "BSS_HFP_ERROR_DEFAULT") != 0) {
                 fail = 1;
-                CDispatcher_SendError2Router(self->owner, msg_send);
+                CDispatcher_SendError2Router(self->owner,
+                    "BssHfp__WT_CB_RemoteFeaturesGet(): BssHfp__SendGCFResp() failed.");
             }
             if (fail)
                 GCFStruct_FreeGCFStruct(inst->featResp);

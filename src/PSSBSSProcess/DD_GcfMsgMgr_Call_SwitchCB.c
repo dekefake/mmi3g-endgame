@@ -12,12 +12,12 @@ struct DD_switchCall {
     unsigned int count;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-void *StarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+void *StarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 int DeviceData_GetControlMode(struct DD *m) __asm__("FUN_0807ba30");
 int sDeviceData_GetDeviceID(struct DD *m, unsigned int storage, int create, int *id) __asm__("FUN_0807c3dc");
 int ObjectAccessCore_Begin(void *db, const char *name) __asm__("FUN_08079ec4");
@@ -27,23 +27,6 @@ int ObjectAccessCore_Device_Delete(void *db, int id) __asm__("FUN_08074b0c");
 int ObjectAccessCore_DevProp_Set(void *db, int device, const char *name, const char *value) __asm__("FUN_08074df4");
 int DeviceData_Switch_SysCallResp(struct DD *m, void *req, int result, int *ids, unsigned int count) __asm__("FUN_0808cf7c");
 int DeviceData_Common_SysCallResp(struct DD *m, void *req, const char *ident, const char *value) __asm__("FUN_0808a3b8");
-
-extern const char dd_bools[] __asm__("d_082893a2");
-extern const char str_switched[] __asm__("s_082897f0");
-extern const char trans_switch[] __asm__("s_08289a34");
-extern const char msg_notOpen[] __asm__("s_08289a44");
-extern const char msg_callocFailed[] __asm__("s_08289a84");
-extern const char msg_deleteFailed[] __asm__("s_08289ad0");
-extern const char msg_setFailed[] __asm__("s_08289b28");
-extern const char msg_beginFailed[] __asm__("s_08289b80");
-extern const char msg_commitFailed[] __asm__("s_08289bd8");
-extern const char msg_rollbackFailed[] __asm__("s_08289c34");
-extern const char msg_respFailed[] __asm__("s_08289c90");
-extern const char id_result[] __asm__("s_08288824");
-extern const char str_aborted[] __asm__("s_08288880");
-extern const char msg_abortRespFailed[] __asm__("s_08289ce0");
-extern const char msg_aborted[] __asm__("s_08289d34");
-extern const char msg_discarded[] __asm__("s_08289d7c");
 
 void DD_GcfMsgMgr_Call_SwitchCB(void *arg, int status) __asm__("FUN_0807c80c");
 
@@ -64,10 +47,12 @@ void DD_GcfMsgMgr_Call_SwitchCB(void *arg, int status)
             m = ctx->m;
             if (DeviceData_GetControlMode(m) != 2) {
                 ret = 3;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_notOpen);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DD_GcfMsgMgr_Call_SwitchCB(), Device Data is not in OPEN mode.");
             } else if ((ids = StarRec_PAL_calloc(ctx->count, sizeof(*ids))) == 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_callocFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DD_GcfMsgMgr_Call_SwitchCB(), function call StarRec_PAL_calloc() failed.");
             } else {
                 StarRec_PAL_memset(ids, 0, ctx->count * sizeof(*ids));
                 for (; i < ctx->count; i++) {
@@ -78,65 +63,78 @@ void DD_GcfMsgMgr_Call_SwitchCB(void *arg, int status)
                     if ((ret = sDeviceData_GetDeviceID(m, ctx->storages[i], 1, &devNew)) != 1)
                         continue;
                     if (devOld != 0 && devNew != 0) {
-                        if (ObjectAccessCore_Begin(m->oacore, trans_switch) != 1) {
+                        if (ObjectAccessCore_Begin(m->oacore, "_SWITCH_DEVICE_") != 1) {
                             ret = 5;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_beginFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DD_GcfMsgMgr_Call_SwitchCB(), function call ObjectAccessCore_BeginTransaction() failed.");
                         } else {
                             if (ObjectAccessCore_Device_Delete(m->oacore, devNew) != 1) {
                                 ret = 5;
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_deleteFailed);
-                            } else if (ObjectAccessCore_DevProp_Set(m->oacore, devOld, str_switched, dd_bools + 6) != 1) {
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DD_GcfMsgMgr_Call_SwitchCB(), function call ObjectAccessCore_Device_Delete() failed.");
+                            } else if (ObjectAccessCore_DevProp_Set(m->oacore, devOld, "SWITCHED", "1") != 1) {
                                 ret = 5;
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_setFailed);
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DD_GcfMsgMgr_Call_SwitchCB(), function call ObjectAccessCore_DevProp_SetV2() failed.");
                             }
                             if (ret == 1) {
-                                if (ObjectAccessCore_Commit(m->oacore, trans_switch) != 1) {
+                                if (ObjectAccessCore_Commit(m->oacore, "_SWITCH_DEVICE_") != 1) {
                                     ret = 5;
-                                    CDispatcher_SendError2Router(ctx->m->owner, msg_commitFailed);
+                                    CDispatcher_SendError2Router(ctx->m->owner,
+                                        "DD_GcfMsgMgr_Call_SwitchCB(), function call ObjectAccessCore_CommitTransaction() failed.");
                                 } else
                                     ids[i] = devOld;
-                            } else if (ObjectAccessCore_Rollback(m->oacore, trans_switch) != 1) {
+                            } else if (ObjectAccessCore_Rollback(m->oacore, "_SWITCH_DEVICE_") != 1) {
                                 ret = 5;
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_rollbackFailed);
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DD_GcfMsgMgr_Call_SwitchCB(), function call ObjectAccessCore_RollbackTransaction() failed.");
                             }
                         }
                     } else if (devOld == 0 && devNew != 0)
                         ids[i] = devNew;
                     else if (devOld != 0 && devNew == 0) {
-                        if (ObjectAccessCore_Begin(m->oacore, trans_switch) != 1) {
+                        if (ObjectAccessCore_Begin(m->oacore, "_SWITCH_DEVICE_") != 1) {
                             ret = 5;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_beginFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DD_GcfMsgMgr_Call_SwitchCB(), function call ObjectAccessCore_BeginTransaction() failed.");
                         } else {
-                            if (ObjectAccessCore_DevProp_Set(m->oacore, devOld, str_switched, dd_bools + 6) != 1) {
+                            if (ObjectAccessCore_DevProp_Set(m->oacore, devOld, "SWITCHED", "1") != 1) {
                                 ret = 5;
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_setFailed);
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DD_GcfMsgMgr_Call_SwitchCB(), function call ObjectAccessCore_DevProp_SetV2() failed.");
                             }
                             if (ret == 1) {
-                                if (ObjectAccessCore_Commit(m->oacore, trans_switch) != 1) {
+                                if (ObjectAccessCore_Commit(m->oacore, "_SWITCH_DEVICE_") != 1) {
                                     ret = 5;
-                                    CDispatcher_SendError2Router(ctx->m->owner, msg_commitFailed);
+                                    CDispatcher_SendError2Router(ctx->m->owner,
+                                        "DD_GcfMsgMgr_Call_SwitchCB(), function call ObjectAccessCore_CommitTransaction() failed.");
                                 } else
                                     ids[i] = devOld;
-                            } else if (ObjectAccessCore_Rollback(m->oacore, trans_switch) != 1) {
+                            } else if (ObjectAccessCore_Rollback(m->oacore, "_SWITCH_DEVICE_") != 1) {
                                 ret = 5;
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_rollbackFailed);
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DD_GcfMsgMgr_Call_SwitchCB(), function call ObjectAccessCore_RollbackTransaction() failed.");
                             }
                         }
                     }
                 }
             }
             if (DeviceData_Switch_SysCallResp(ctx->m, ctx->req, ret, ids, ctx->count) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DD_GcfMsgMgr_Call_SwitchCB(), function call DD_DeviceDataResultString() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            if (DeviceData_Common_SysCallResp(ctx->m, ctx->req, id_result, str_aborted) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_abortRespFailed);
+            if (DeviceData_Common_SysCallResp(ctx->m, ctx->req, "result", "DD_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DD_GcfMsgMgr_Call_SwitchCB(), function call DeviceData_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DD_GcfMsgMgr_Call_SwitchCB(), system call <device data>_Switch aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DD_GcfMsgMgr_Call_SwitchCB(), system call <device data>_Switch discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

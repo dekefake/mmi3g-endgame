@@ -9,12 +9,8 @@ struct VCardDyn {
     int oaOpened;
 };
 
-extern const char msg_opened[] __asm__("s_082b6910");
-extern const char s_default[] __asm__("s_082b6964");
-extern const char msg_getCore[] __asm__("s_082b696c");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 int ObjectAccessMgr_GetObjectAccessCore(void *mgr, const char *group, void **core) __asm__("FUN_080743f8");
 
 void VCardDyn_EvtObjectAccessOpenedCB(void *pUserData) __asm__("FUN_0809d450");
@@ -26,10 +22,12 @@ void VCardDyn_EvtObjectAccessOpenedCB(void *pUserData)
 
     if (pUserData == 0)
         return;
-    CDispatcher_SendInfo2Router(vc->owner, msg_opened);
-    r = ObjectAccessMgr_GetObjectAccessCore(vc->oaMgr, s_default, &vc->oaCore);
+    CDispatcher_SendInfo2Router(vc->owner,
+        "VCardDyn_EvtObjectAccessOpenedCB(), event Object Access database opened received.");
+    r = ObjectAccessMgr_GetObjectAccessCore(vc->oaMgr, "default", &vc->oaCore);
     if (r != 1)
-        CDispatcher_SendError2Router(vc->owner, msg_getCore);
+        CDispatcher_SendError2Router(vc->owner,
+            "VCardDyn_EvtObjectAccessOpenedCB(), function call ObjectAccessMgr_GetObjectAccessCore() failed: can't find 'default' device group.");
     else
         vc->oaOpened = r;
 }

@@ -5,21 +5,11 @@ struct OA {
     const char *dbFilename;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int ObjectAccess_Common_SysCallResp(struct OA *m, void *resp, const char *name, const char *value) __asm__("FUN_0806b18c");
-
-extern const char str_systemError[] __asm__("s_08270730");
-extern const char msg_noCall[] __asm__("s_08270748");
-extern const char msg_badType[] __asm__("s_08270798");
-extern const char msg_respFailed[] __asm__("s_082707d8");
-extern const char key_filename[] __asm__("s_08270834");
-extern const char msg_appendFailed[] __asm__("s_08270840");
-extern const char str_ok[] __asm__("s_082708a4");
-extern const char str_result[] __asm__("s_082708b4");
-extern const char msg_sendFailed[] __asm__("s_082708bc");
 
 int sObjectAccess_GetDBFilename_SysCallCB(void *arg, int *call) __asm__("FUN_0806b25c");
 
@@ -28,28 +18,32 @@ int sObjectAccess_GetDBFilename_SysCallCB(void *arg, int *call)
     struct OA *m = arg;
     int ret = 0;
     void *resp = 0;
-    const char *result = str_systemError;
+    const char *result = "OA_RESULT_SYSTEM_ERROR";
 
     if (m == 0)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner,
+            "sObjectAccess_GetDBFilename_SysCallCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (call[0] != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sObjectAccess_GetDBFilename_SysCallCB(), invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sObjectAccess_GetDBFilename_SysCallCB(), function call GCFStruct_CreateRespHeader() failed.");
     } else {
-        if (GCFStruct_AppendStringFV(resp, key_filename, m->dbFilename) != 0) {
+        if (GCFStruct_AppendStringFV(resp, "filename", m->dbFilename) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_appendFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sPB_DASelectModel_callDataComposeFunc(), function call GCFStruct_AppendIdentFV(filename) failed.");
         } else
-            result = str_ok;
-        if (ObjectAccess_Common_SysCallResp(m, resp, str_result, result) != 0) {
+            result = "OA_RESULT_OK";
+        if (ObjectAccess_Common_SysCallResp(m, resp, "result", result) != 0) {
             GCFStruct_FreeGCFStruct(resp);
-            CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sObjectAccess_GetDBFilename_SysCallCB(): function call ObjectAccess_Common_SysCallResp() failed.");
         } else
             ret = 0;
     }

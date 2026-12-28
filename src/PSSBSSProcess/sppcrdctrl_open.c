@@ -7,6 +7,24 @@ int sppcrd_listen(int handle) __asm__("FUN_082121f8");
 
 struct bt_ioh *sppcrdctrl_open(const char *name, struct bt_handler *cb) __asm__("FUN_081e038c");
 
+int bt_state __asm__("d_083b871c");
+
+struct bt_named bt_named[7] __asm__("d_083b8798");
+
+struct bt_handlers bt_handlers __asm__("d_083b8840");
+
+struct bt_entry bt_entries[5] __asm__("d_083b8860");
+
+struct bths_slot bths_slots[2] __asm__("d_083b8b94");
+
+void *sppcrd_config __asm__("d_083b97a0");
+
+struct bths_slot sppcrd_slot[1] __asm__("d_083b97a4");
+
+struct sppcrd_conn sppcrd_conns[2] __asm__("d_083b97b4");
+
+struct bt_handler sppcrdctrl_handler __asm__("d_083b6e74") = { 0 };
+
 struct bt_ioh *sppcrdctrl_open(const char *name, struct bt_handler *cb)
 {
     struct bt_ioh *h = 0;

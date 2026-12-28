@@ -18,7 +18,7 @@ struct GPhone {
     struct GPhoneCtx ctx;
 };
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 
 int GPhone_Open(struct GPhone *g, struct GPhoneOpenParam *p, struct GPhoneCtx *ctx) __asm__("FUN_0815904c");
 

@@ -35,14 +35,12 @@ struct Mds {
     struct GPhoneSrvOperIn oper;
 };
 
-extern char empty[] __asm__("d_08356f45+3");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneParse_UInt(char **p, int *status, void *out, char c) __asm__("FUN_08163a84");
 int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163b5c");
 int GPhoneParse_String(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163f38");
-char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n) __asm__("FUN_08048c40");
+char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int GPhoneFlags_SetBit(unsigned char *f, unsigned int n, int v) __asm__("FUN_081674ac");
 int GPhoneSrv_SetOperator(struct GPhoneSrv *s, struct GPhoneSrvOperIn *in) __asm__("FUN_0815c4b4");
 int GPhoneParse_Char(char **p, int *status, char c) __asm__("FUN_081639ac");
@@ -55,12 +53,10 @@ void Mds_UrcCops(struct Mds *d, char **line, int *status)
     unsigned short *count = &d->count;
     struct GPhoneReq *req = &d->req;
     unsigned int n = 0;
-    char name[27];
     int fmt = -1;
     unsigned int stat = 0;
 
-    name[0] = empty[0];
-    memset(name + 1, 0, 26);
+    char name[27] = "";
     if ((unsigned char)(**line - '0') <= 9) {
         d->oper.mccMnc[0] = 0;
         d->oper.longName[0] = 0;

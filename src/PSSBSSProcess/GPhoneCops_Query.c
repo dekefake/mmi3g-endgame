@@ -10,8 +10,6 @@ struct GPhoneCops {
     int retry;
 };
 
-extern const char s_ATCOPS[] __asm__("s_0835a6b8");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneJob_Start(void *j, const char *cmd, int timeout, int a, int retry, int (*cb)(struct GPhoneCops *, int), struct GPhoneCops *r) __asm__("FUN_081672e4");
 int GPhoneJob_Trigger(void *j) __asm__("FUN_08167388");
@@ -26,7 +24,7 @@ int GPhoneCops_Query(struct GPhoneCops *r)
     if (r->armed) {
         r->done = 0;
         if (GPhoneJob_GetState(r->chan) == 0)
-            ret = GPhoneJob_Start(r->chan, s_ATCOPS, r->timeout, 0, r->retry, GPhoneCops_RespCB, r);
+            ret = GPhoneJob_Start(r->chan, "AT+COPS?\r", r->timeout, 0, r->retry, GPhoneCops_RespCB, r);
         else
             ret = GPhoneJob_Trigger(r->chan);
     }

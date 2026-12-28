@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "avrcpconn.h"
 
-extern const char avrcp_unsupportedIdFmt[] __asm__("s_083900b0");
-
 int avrcp_connGetAttrText(struct avrcp_conn *c, unsigned int n, int *ids) __asm__("FUN_0820a0d8");
 
 int avrcp_connGetAttrText(struct avrcp_conn *c, unsigned int n, int *ids)
@@ -30,7 +28,7 @@ int avrcp_connGetAttrText(struct avrcp_conn *c, unsigned int n, int *ids)
             else if (id == 4)
                 mask |= 8;
             else {
-                StarRec_PAL_sprintf(buf, avrcp_unsupportedIdFmt, id);
+                StarRec_PAL_sprintf(buf, "Unsupported id received (id=%d)", id);
                 if (c != 0) {
                     status = c->msg.status;
                     c->msg.status = 50;

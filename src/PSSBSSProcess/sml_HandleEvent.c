@@ -150,8 +150,8 @@ struct sml_evt {
     const unsigned char *p24;
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
 unsigned char bt_os_strcmp(const char *a, const char *b) __asm__("FUN_081d5c94");
 unsigned short bt_os_strlen(const char *s) __asm__("FUN_081d5cac");
 void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
@@ -168,13 +168,6 @@ int smlt_Recv(struct smlt *t, void *buf, void *msg) __asm__("FUN_080b3cb8");
 int sml_Process(struct sml *s) __asm__("FUN_080b31e4");
 
 int sml_HandleEvent(struct sml *s, struct sml_evt *e) __asm__("FUN_080b32b4");
-
-extern const char str_authBasic[] __asm__("s_082d2ee0");
-extern const char str_authMd5[] __asm__("s_082d2ef4");
-extern const char str_authMac[] __asm__("s_082d2f04");
-extern const char str_devinfUri[] __asm__("s_082d2f14");
-extern const char str_devinfType[] __asm__("s_082d2f20");
-extern const char str_devinf12[] __asm__("s_082d2f44");
 
 static __inline__ unsigned int sml_StrToUInt(const char *p)
 {
@@ -256,17 +249,17 @@ int sml_HandleEvent(struct sml *self, struct sml_evt *e)
             smlc_SetPending(400, 0);
             break;
         }
-        if ((bt_os_strcmp((const char *)e->p24, str_devinfUri) == 0 || bt_os_strcmp(e->p24, str_devinf12) == 0)
+        if ((bt_os_strcmp((const char *)e->p24, "./devinf11") == 0 || bt_os_strcmp(e->p24, "./devinf12") == 0)
             && s->blob != 0 && s->blob->len != 0
             && (d = internStarRec_PAL_malloc(64)) != 0) {
             bt_memset(d, 0, 64);
             d->cmd = 35;
             d->kind = 1;
-            if (bt_os_strcmp((const char *)e->p24, str_devinfUri) == 0)
-                d->uri = str_devinfUri;
+            if (bt_os_strcmp((const char *)e->p24, "./devinf11") == 0)
+                d->uri = "./devinf11";
             else
-                d->uri = str_devinf12;
-            d->type = str_devinfType;
+                d->uri = "./devinf12";
+            d->type = "application/vnd.syncml-devinf+wbxml";
             d->data = s->blob->data;
             d->len = s->blob->len;
             if (smlc_AddItem(d) == 2) {
@@ -296,14 +289,14 @@ int sml_HandleEvent(struct sml *self, struct sml_evt *e)
         }
         if (s->cred.type != 0 && bt_os_strcmp(e->p8, s->cred.type) == 0)
             s->flags |= 2;
-        if (e->p8 != 0 && bt_os_strcmp(e->p8, str_authMd5) == 0
-            && (s->auth->type == 0 || bt_os_strcmp(s->auth->type, str_authMac) != 0))
-            s->cred.type = str_authMd5;
-        else if (e->p8 != 0 && bt_os_strcmp(e->p8, str_authMac) == 0)
-            s->cred.type = str_authMac;
-        else if (e->p8 != 0 && bt_os_strcmp(e->p8, str_authBasic) == 0 && s->auth->type != 0
-                 && bt_os_strcmp(s->auth->type, str_authBasic) == 0)
-            s->cred.type = str_authBasic;
+        if (e->p8 != 0 && bt_os_strcmp(e->p8, "syncml:auth-md5") == 0
+            && (s->auth->type == 0 || bt_os_strcmp(s->auth->type, "syncml:auth-MAC") != 0))
+            s->cred.type = "syncml:auth-md5";
+        else if (e->p8 != 0 && bt_os_strcmp(e->p8, "syncml:auth-MAC") == 0)
+            s->cred.type = "syncml:auth-MAC";
+        else if (e->p8 != 0 && bt_os_strcmp(e->p8, "syncml:auth-basic") == 0 && s->auth->type != 0
+                 && bt_os_strcmp(s->auth->type, "syncml:auth-basic") == 0)
+            s->cred.type = "syncml:auth-basic";
         else {
             smlc_Cancel();
             break;
@@ -324,13 +317,14 @@ int sml_HandleEvent(struct sml *self, struct sml_evt *e)
         }
         bt_memset(&c, 0, sizeof c);
         c.type = e->p8;
-        if (e->p8 != 0 && bt_os_strcmp(e->p8, str_authBasic) == 0 && s->srvAuth->type != 0
-            && bt_os_strcmp(s->srvAuth->type, str_authBasic) == 0) {
+        if (e->p8 != 0 && bt_os_strcmp(e->p8, "syncml:auth-basic") == 0 && s->srvAuth->type != 0
+            && bt_os_strcmp(s->srvAuth->type, "syncml:auth-basic") == 0) {
             c.x04 = s->srvAuth->x04;
             c.x08 = s->srvAuth->x08;
-        } else if ((e->p8 != 0 && bt_os_strcmp(e->p8, str_authMd5) == 0 && ((s->srvAuth->type != 0 && bt_os_strcmp(s->srvAuth->type, str_authBasic) == 0)
-                        || (s->srvAuth->type != 0 && bt_os_strcmp(s->srvAuth->type, str_authMd5) == 0)))
-                   || (e->p8 != 0 && bt_os_strcmp(e->p8, str_authMac) == 0)) {
+        } else if ((e->p8 != 0 && bt_os_strcmp(e->p8, "syncml:auth-md5") == 0 && ((s->srvAuth->type != 0
+            && bt_os_strcmp(s->srvAuth->type, "syncml:auth-basic") == 0)
+                        || (s->srvAuth->type != 0 && bt_os_strcmp(s->srvAuth->type, "syncml:auth-md5") == 0)))
+                   || (e->p8 != 0 && bt_os_strcmp(e->p8, "syncml:auth-MAC") == 0)) {
             c.x04 = s->srvAuth->x04;
             c.x08 = s->srvAuth->x08;
             c.x0c = s->srvAuth->x0c;

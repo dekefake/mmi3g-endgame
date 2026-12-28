@@ -6,13 +6,13 @@ int Unidb_Exec(int id, const char *sql, char **err) __asm__("FUN_080b46d4");
 int Unidb_GetTable(int id, const char *sql, char ***result, int *nrow, int *ncol, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeResult(int id, char **result) __asm__("FUN_080b4648");
 int Unidb_LastInsertRowid(int id) __asm__("FUN_080b4c08");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-int GCFStrArray_AddByInteger(void *a, int v) __asm__("FUN_08048a48");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_GetAsInteger(void *a, unsigned int i, int *v) __asm__("FUN_08046df4");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
+int GCFStrArray_AddByInteger(void *a, int v) __asm__("GCFStrArray_AddByInteger");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_GetAsInteger(void *a, unsigned int i, int *v) __asm__("GCFStrArray_GetAsInteger");
 int BasePlugin_PhonebookCheck(int pbId) __asm__("FUN_080a6774");
 int MtagPlugin_SelectInt(const char *table, const char *column, void *names, void *values, void *types,
                          int *out) __asm__("FUN_080a6708");
@@ -23,40 +23,6 @@ int MtagPlugin_CountEntries(int pbId, int *count) __asm__("FUN_080a7074");
 int MtagPlugin_GetPhonebookIds(void *params, void *list) __asm__("FUN_080a7188");
 
 extern int MtagPlugin_state __asm__("d_0839eecc");
-
-extern const char s_mtagPhonebooks[] __asm__("s_082c5d74");
-extern const char s_pbTypeId[] __asm__("s_082c5dc4");
-extern const char s_id[] __asm__("s_082c5e34");
-extern const char s_mtagEntries[] __asm__("s_082c5f00");
-extern const char s_pbId[] __asm__("s_082c5f1c");
-extern const char s_mtagPbType[] __asm__("s_082c5fa0");
-extern const char s_creationType[] __asm__("s_082c5fb4");
-extern const char s_tag[] __asm__("s_082c600c");
-extern const char s_mtag[] __asm__("s_082c6010");
-extern const char s_pbEntryId[] __asm__("s_082c60a8");
-extern const char s_devpbId[] __asm__("s_082c60b4");
-extern const char s_baseEntries[] __asm__("s_082c61fc");
-extern const char s_once[] __asm__("s_082c6310");
-extern const char s_string[] __asm__("s_082c6318");
-extern const char s_insertString[] __asm__("s_082c6320");
-extern const char s_begin[] __asm__("s_082c6344");
-extern const char s_insertInt[] __asm__("s_082c6370");
-extern const char s_tempTable[] __asm__("s_082c6390");
-extern const char s_dropTable[] __asm__("s_082c63a8");
-extern const char s_createTemp[] __asm__("s_082c63b8");
-extern const char s_createIndex[] __asm__("s_082c6454");
-extern const char s_indexName[] __asm__("s_082c6470");
-extern const char s_createTrigger[] __asm__("s_082c648c");
-extern const char s_triggerName[] __asm__("s_082c6568");
-extern const char s_insertBase[] __asm__("s_082c6580");
-extern const char s_insertEntries[] __asm__("s_082c65e0");
-extern const char s_commit[] __asm__("s_082c6628");
-extern const char s_rollback[] __asm__("s_082c6654");
-extern const char s_name[] __asm__("s_082c6680");
-extern const char s_number[] __asm__("s_082c6688");
-extern const char s_cat[] __asm__("s_082c6690");
-extern const char s_nrType[] __asm__("s_082c6694");
-extern const char s_selectEntries[] __asm__("s_082c669c");
 
 int MtagPlugin_Exec(int *handle, unsigned int cmd, void *params, void *values) __asm__("FUN_080a7354");
 
@@ -109,18 +75,18 @@ static __inline__ int sMtagPlugin_GetCreationType(int *const pbType)
         ret = 0;
     else if (GCFStrArray_Init(&types) != 0)
         ret = 0;
-    else if (GCFStrArray_Add(names, s_creationType) != 0)
+    else if (GCFStrArray_Add(names, "CREATION_TYPE") != 0)
         ret = 0;
-    else if (GCFStrArray_Add(values, s_once) != 0)
+    else if (GCFStrArray_Add(values, "ONCE") != 0)
         ret = 0;
-    else if (GCFStrArray_Add(types, s_string) != 0)
+    else if (GCFStrArray_Add(types, "STRING") != 0)
         ret = 0;
-    else if (MtagPlugin_SelectInt(s_mtagPbType, s_id, names, values, types, pbType) != 1) {
-        StarRec_PAL_sprintf(sql, s_insertString, s_mtagPbType, s_creationType, s_once);
+    else if (MtagPlugin_SelectInt("sys_mtag_pb_type", "ID", names, values, types, pbType) != 1) {
+        StarRec_PAL_sprintf(sql, "INSERT INTO %s (%s) VALUES('%s');", "sys_mtag_pb_type", "CREATION_TYPE", "ONCE");
         if (Unidb_Exec(*db, sql, &err) != 0) {
             ret = 0;
             DataBase_FreeResult(&err);
-        } else if (MtagPlugin_SelectInt(s_mtagPbType, s_id, names, values, types, pbType) != 1)
+        } else if (MtagPlugin_SelectInt("sys_mtag_pb_type", "ID", names, values, types, pbType) != 1)
             ret = 0;
     }
     if (names != 0 && GCFStrArray_DeInit(&names) != 0)
@@ -144,7 +110,7 @@ static __inline__ int sMtagPlugin_InsertPhonebook(const int pbType, int *const p
     else if (MtagPlugin_PbTypeCheck(pbType) == 0)
         ret = 0;
     else {
-        StarRec_PAL_sprintf(sql, s_insertInt, s_mtagPhonebooks, s_pbTypeId, pbType);
+        StarRec_PAL_sprintf(sql, "INSERT INTO %s (%s) VALUES(%d);", "sys_mtag_phonebooks", "PB_TYPE_ID", pbType);
         if (Unidb_Exec(*db, sql, &err) != 0) {
             ret = 0;
             DataBase_FreeResult(&err);
@@ -179,54 +145,62 @@ static __inline__ int sMtagPlugin_CreatePhonebook(void *const params, const int 
         ret = 1;
     else {
         err = 0;
-        if (Unidb_Exec(*db, s_begin, &err) == 0) {
+        if (Unidb_Exec(*db, "BEGIN TRANSACTION _CREATE_MTAG_PHONEBOOK", &err) == 0) {
             if (sMtagPlugin_InsertPhonebook(pbType, pbId) != 1)
                 ret = 4;
-            else if (Unidb_ObjectExists(*db, s_tempTable, 0) == 103) {
-                StarRec_PAL_sprintf(sql, s_dropTable, s_tempTable);
+            else if (Unidb_ObjectExists(*db, "sys_mtag_temp_creation", 0) == 103) {
+                StarRec_PAL_sprintf(sql, "DROP TABLE %s;", "sys_mtag_temp_creation");
                 if (Unidb_Exec(*db, sql, &err) != 0) {
                     DataBase_FreeResult(&err);
                     ret = 3;
                 }
             }
             if (ret == 0) {
-                StarRec_PAL_sprintf(sql, s_createTemp, s_tempTable, s_id, s_tag, s_mtag, s_pbId, s_pbEntryId, s_devpbId);
+                StarRec_PAL_sprintf(sql,
+                    "CREATE TEMPORARY TABLE %s (%s integer PRIMARY KEY AUTOINCREMENT, %s integer, %s integer, %s integer NOT NULL, %s integer NOT NULL, %s integer NOT NULL );",
+                    "sys_mtag_temp_creation", "ID", "TAG", "MTAG", "PB_ID", "PB_ENTRY_ID", "DEVPB_ID");
                 if (Unidb_Exec(*db, sql, &err) != 0) {
                     DataBase_FreeResult(&err);
                     ret = 3;
                 }
             }
             if (ret == 0) {
-                StarRec_PAL_sprintf(sql, s_createIndex, s_indexName, s_tempTable, s_devpbId);
+                StarRec_PAL_sprintf(sql, "CREATE INDEX %s ON %s(%s);", "sys_mtag_table_devpb_id_idx",
+                    "sys_mtag_temp_creation", "DEVPB_ID");
                 if (Unidb_Exec(*db, sql, &err) != 0) {
                     DataBase_FreeResult(&err);
                     ret = 3;
                 }
             }
             if (ret == 0) {
-                StarRec_PAL_sprintf(sql, s_createTrigger, s_triggerName, s_tempTable, s_tempTable, s_tag, s_mtag, s_id,
-                                    s_tempTable, s_devpbId, s_devpbId, s_tempTable, s_id);
+                StarRec_PAL_sprintf(sql,
+                    "CREATE TRIGGER %s AFTER INSERT ON %s BEGIN UPDATE %s SET %s = new.rowid, %s = (SELECT %s from %s mpb WHERE mpb.%s = (SELECT %s FROM %s WHERE rowid = new.rowid) ORDER BY mpb.%s ASC LIMIT 1) WHERE rowid = new.rowid; END;",
+                    "mtag_insert_trigger_tag", "sys_mtag_temp_creation", "sys_mtag_temp_creation", "TAG", "MTAG", "ID",
+                                    "sys_mtag_temp_creation", "DEVPB_ID", "DEVPB_ID", "sys_mtag_temp_creation", "ID");
                 if (Unidb_Exec(*db, sql, &err) != 0) {
                     DataBase_FreeResult(&err);
                     ret = 3;
                 }
             }
             if (ret == 0) {
-                StarRec_PAL_sprintf(sql, s_insertBase, s_tempTable, s_pbEntryId, s_devpbId, s_pbId, s_id, s_devpbId,
-                                    *pbId, s_baseEntries, s_pbId, basePbId, s_id);
+                StarRec_PAL_sprintf(sql,
+                    "INSERT INTO %s (%s, %s, %s) SELECT %s, %s, %d from %s pb WHERE pb.%s = %d ORDER BY pb.%s asc;",
+                    "sys_mtag_temp_creation", "PB_ENTRY_ID", "DEVPB_ID", "PB_ID", "ID", "DEVPB_ID",
+                                    *pbId, "sys_base_phonebook_entries", "PB_ID", basePbId, "ID");
                 if (Unidb_Exec(*db, sql, &err) != 0) {
                     DataBase_FreeResult(&err);
                     ret = 3;
                 }
             }
             if (ret == 0) {
-                StarRec_PAL_sprintf(sql, s_insertEntries, s_mtagEntries, s_pbId, s_pbEntryId, s_devpbId, s_tag, s_mtag,
-                                    s_pbId, s_pbEntryId, s_devpbId, s_tag, s_mtag, s_tempTable);
+                StarRec_PAL_sprintf(sql, "INSERT INTO %s (%s, %s, %s, %s, %s) SELECT %s, %s, %s, %s, %s FROM %s;",
+                    "sys_mtag_phonebook_entries", "PB_ID", "PB_ENTRY_ID", "DEVPB_ID", "TAG", "MTAG",
+                                    "PB_ID", "PB_ENTRY_ID", "DEVPB_ID", "TAG", "MTAG", "sys_mtag_temp_creation");
                 if (Unidb_Exec(*db, sql, &err) != 0) {
                     DataBase_FreeResult(&err);
                     ret = 3;
                 } else {
-                    StarRec_PAL_sprintf(sql, s_dropTable, s_tempTable);
+                    StarRec_PAL_sprintf(sql, "DROP TABLE %s;", "sys_mtag_temp_creation");
                     if (Unidb_Exec(*db, sql, &err) != 0) {
                         DataBase_FreeResult(&err);
                         ret = 3;
@@ -234,11 +208,11 @@ static __inline__ int sMtagPlugin_CreatePhonebook(void *const params, const int 
                 }
             }
             if (ret == 0) {
-                if (Unidb_Exec(*db, s_commit, &err) != 0) {
+                if (Unidb_Exec(*db, "COMMIT TRANSACTION _CREATE_MTAG_PHONEBOOK", &err) != 0) {
                     ret = 4;
                     DataBase_FreeResult(&err);
                 }
-            } else if (Unidb_Exec(*db, s_rollback, &err) != 0) {
+            } else if (Unidb_Exec(*db, "ROLLBACK TRANSACTION _CREATE_MTAG_PHONEBOOK", &err) != 0) {
                 ret = 4;
                 DataBase_FreeResult(&err);
             }
@@ -300,8 +274,11 @@ static __inline__ int sMtagPlugin_SelectEntries(const int pbId, void *const para
         ncol = 0;
         table = 0;
         cnt = to - from + 1;
-        StarRec_PAL_sprintf(sql, s_selectEntries, s_id, s_devpbId, s_name, s_number, s_cat, s_nrType, s_tag, s_mtag,
-                            s_mtagEntries, s_baseEntries, s_pbId, pbId, s_pbEntryId, s_id, s_id, cnt, from);
+        StarRec_PAL_sprintf(sql,
+            "SELECT mtagpb.%s, mtagpb.%s, pb.%s, pb.%s, pb.%s, pb.%s, mtagpb.%s, mtagpb.%s FROM %s mtagpb, %s pb WHERE mtagpb.%s = %d AND mtagpb.%s = pb.%s ORDER BY mtagpb.%s LIMIT %d OFFSET %d;",
+            "ID", "DEVPB_ID", "NAME", "NUMBER", "CAT", "NR_TYPE", "TAG", "MTAG",
+                            "sys_mtag_phonebook_entries", "sys_base_phonebook_entries", "PB_ID", pbId, "PB_ENTRY_ID",
+                                "ID", "ID", cnt, from);
         if (Unidb_GetTable(*db, sql, &table, &nrow, &ncol, &err) == 0) {
             if (cnt != nrow)
                 ret = 3;

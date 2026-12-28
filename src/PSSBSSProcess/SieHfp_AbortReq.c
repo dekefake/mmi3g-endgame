@@ -20,9 +20,6 @@ struct SieHfp {
     char ind[4];
 };
 
-extern const char d_08358000[] __asm__("d_08358000");
-extern const char s_cind[] __asm__("s_08358004");
-
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_Write(struct GPhoneSrv *d, const char *buf, int ch) __asm__("FUN_0815c9bc");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
@@ -40,9 +37,9 @@ void SieHfp_AbortReq(struct SieHfp *d, struct GPhoneReq *r)
     __asm__ ("" : "+r" (z) : "r" (x));
     if (r->arg == d->callId) {
         if (GPhoneJob_GetState(d->job) == 3) {
-            GPhoneSrv_Write(d->srv, d_08358000, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
             if (GPhoneJob_GetState(d->ind) == 0
-                && GPhoneJob_Start(d->ind, s_cind, 5000, 0, 2000, z, z) != 0)
+                && GPhoneJob_Start(d->ind, "AT+CIND?\r", 5000, 0, 2000, z, z) != 0)
                 GPhoneSrv_Dispatch(d->srv, r, 5, 0);
         } else
             GPhoneJob_Finish(d->job, 1, 0);
@@ -50,9 +47,9 @@ void SieHfp_AbortReq(struct SieHfp *d, struct GPhoneReq *r)
     }
     if (r->arg == d->callId2) {
         if (GPhoneJob_GetState(d->job2) == 3) {
-            GPhoneSrv_Write(d->srv, d_08358000, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
             if (GPhoneJob_GetState(d->ind) == 0
-                && GPhoneJob_Start(d->ind, s_cind, 5000, 0, 2000, 0, 0) != 0)
+                && GPhoneJob_Start(d->ind, "AT+CIND?\r", 5000, 0, 2000, 0, 0) != 0)
                 GPhoneSrv_Dispatch(d->srv, r, 5, 0);
         } else
             GPhoneJob_Finish(d->job2, 1, 0);

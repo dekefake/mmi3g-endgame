@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int sPhone_CheckSSString(const char *s) __asm__("FUN_08121c80");
 
 int sPhone_CheckSSString(const char *s)

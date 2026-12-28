@@ -20,41 +20,31 @@ struct Psc {
     int storage[3];
 };
 
-extern const char s_empty[] __asm__("d_083576b5+3");
-extern const char s_sm[] __asm__("d_083578e6+2");
-extern const char s_me[] __asm__("d_083578e6+6");
-extern const char s_mt[] __asm__("d_083578e6+26");
-extern const char s_bm[] __asm__("d_083578e6+30");
-extern const char s_ta[] __asm__("d_083578e6+34");
-extern const char s_sr[] __asm__("d_083578e6+38");
-extern const char s_cpms_read[] __asm__("s_08357970");
-extern const char s_cpms_write[] __asm__("s_08357980");
-
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneTask_Add(void *l, void *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
 
 static __inline__ const char *Psc_SmsStorageName(unsigned int storage)
 {
-    const char *name = s_empty;
+    const char *name = "";
 
     switch (storage) {
         case 0:
-            name = s_sm;
+            name = "SM";
             break;
         case 1:
-            name = s_me;
+            name = "ME";
             break;
         case 2:
-            name = s_mt;
+            name = "MT";
             break;
         case 3:
-            name = s_bm;
+            name = "BM";
             break;
         case 4:
-            name = s_ta;
+            name = "TA";
             break;
         case 5:
-            name = s_sr;
+            name = "SR";
             break;
     }
     return name;
@@ -72,10 +62,10 @@ int Psc_SmsSelectStorage(struct Psc *d, void (*cb)(void *d, unsigned int status)
     else if (d->job.list == 0) {
         switch (which) {
         case 0:
-            StarRec_PAL_sprintf(d->cmd, s_cpms_read, name);
+            StarRec_PAL_sprintf(d->cmd, "AT+CPMS=\"%s\"\r", name);
             break;
         case 1:
-            StarRec_PAL_sprintf(d->cmd, s_cpms_write, name);
+            StarRec_PAL_sprintf(d->cmd, "AT+CPMS=,\"%s\"\r", name);
             break;
         default:
             ret = -1;

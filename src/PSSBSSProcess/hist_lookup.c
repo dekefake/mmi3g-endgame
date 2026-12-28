@@ -3,7 +3,7 @@
 
 extern unsigned char hist_table[20][32] __asm__("d_083bc9f4");
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 int hist_find(const unsigned char *addr, unsigned *idx) __asm__("FUN_081e179c");
 
 int hist_lookup(const unsigned char *addr, void *out) __asm__("FUN_081e18d4");

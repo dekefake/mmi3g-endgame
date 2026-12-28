@@ -4,15 +4,7 @@ struct MediaRm_idEntry {
     const char *name;
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-
-extern const struct MediaRm_idEntry MediaRm_bssAvrcpMediaAttrs[] __asm__("d_0839c040");
-extern const struct MediaRm_idEntry MediaRm_codings[] __asm__("d_0839c080");
-extern const struct MediaRm_idEntry MediaRm_bssAvrcpResults[] __asm__("d_0839c098");
-extern const struct MediaRm_idEntry MediaRm_connectionStates[] __asm__("d_0839c0b0");
-extern const struct MediaRm_idEntry MediaRm_mediaPlayerCommands[] __asm__("d_0839c0c8");
-extern const struct MediaRm_idEntry MediaRm_mediaPlayerStates[] __asm__("d_0839c130");
-extern const struct MediaRm_idEntry MediaRm_mediaPlayerResults[] __asm__("d_0839c168");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 
 int MediaRm_NameToID(const char *s, int *out, const struct MediaRm_idEntry *table) __asm__("FUN_08230ff0");
 int MediaRm_IDToName(int id, const char **out, const struct MediaRm_idEntry *table) __asm__("FUN_08231050");
@@ -24,6 +16,72 @@ int MediaRm_ConnectionStateID(const char *s, int *out) __asm__("FUN_082310f8");
 int MediaRm_GetBssAvrcpResultID(const char *s, int *out) __asm__("FUN_08231114");
 int MediaRm_CodingID(const char *s, int *out) __asm__("FUN_08231130");
 int MediaRm_GetBssAvrcpMediaAttrID(const char *s, int *out) __asm__("FUN_0823114c");
+
+const struct MediaRm_idEntry MediaRm_bssAvrcpMediaAttrs[] __asm__("d_0839c040") = {
+    { 0, "BSS_AVRCP_MEDIA_ATTR_TITLE" },
+    { 1, "BSS_AVRCP_MEDIA_ATTR_ARTIST" },
+    { 2, "BSS_AVRCP_MEDIA_ATTR_ALBUM" },
+    { 3, "BSS_AVRCP_MEDIA_ATTR_TRACK" },
+    { 4, "BSS_AVRCP_MEDIA_ATTR_NUM_TRACKS" },
+    { 5, "BSS_AVRCP_MEDIA_ATTR_GENRE" },
+    { 6, "BSS_AVRCP_MEDIA_ATTR_DURATION" },
+    { -1 },
+};
+
+const struct MediaRm_idEntry MediaRm_codings[] __asm__("d_0839c080") = {
+    { 0, "CODED" },
+    { 1, "DECODED" },
+    { -1 },
+};
+
+const struct MediaRm_idEntry MediaRm_bssAvrcpResults[] __asm__("d_0839c098") = {
+    { 0, "BSS_AVRCP_OK" },
+    { 1, "BSS_AVRCP_ERROR" },
+    { -1 },
+};
+
+const struct MediaRm_idEntry MediaRm_connectionStates[] __asm__("d_0839c0b0") = {
+    { 0, "CONNECTION_STATE_DISCONNECTED" },
+    { 1, "CONNECTION_STATE_CONNECTED" },
+    { -1 },
+};
+
+const struct MediaRm_idEntry MediaRm_mediaPlayerCommands[] __asm__("d_0839c0c8") = {
+    { 1, "MEDIA_COMMAND_START" },
+    { 2, "MEDIA_COMMAND_STOP" },
+    { 3, "MEDIA_COMMAND_PAUSE" },
+    { 4, "MEDIA_COMMAND_REWIND" },
+    { 5, "MEDIA_COMMAND_FASTFORWARD" },
+    { 6, "MEDIA_COMMAND_RESUME" },
+    { 7, "MEDIA_COMMAND_NEXT" },
+    { 8, "MEDIA_COMMAND_PREVIOUS" },
+    { 9, "MEDIA_COMMAND_VOLUME_UP" },
+    { 10, "MEDIA_COMMAND_VOLUME_DOWN" },
+    { 11, "MEDIA_COMMAND_NEXT_GROUP" },
+    { 12, "MEDIA_COMMAND_PREVIOUS_GROUP" },
+    { -1 },
+};
+
+const struct MediaRm_idEntry MediaRm_mediaPlayerStates[] __asm__("d_0839c130") = {
+    { 0, "MEDIA_STATE_UNKNOWN" },
+    { 1, "MEDIA_STATE_PLAYING" },
+    { 2, "MEDIA_STATE_PAUSED" },
+    { 3, "MEDIA_STATE_STOPPED" },
+    { 4, "MEDIA_STATE_SEEKING" },
+    { 5, "MEDIA_STATE_SEEKING" },
+    { -1 },
+};
+
+const struct MediaRm_idEntry MediaRm_mediaPlayerResults[] __asm__("d_0839c168") = {
+    { 0, "MEDIA_RESULT_TIMEOUT" },
+    { 1, "MEDIA_RESULT_OK" },
+    { 2, "MEDIA_RESULT_NOT_SUPPORTED" },
+    { 3, "MEDIA_RESULT_NOT_ALLOWED" },
+    { 4, "MEDIA_RESULT_PARAMETER_ERROR" },
+    { 5, "MEDIA_RESULT_SYSTEM_ERROR" },
+    { 6, "MEDIA_RESULT_ABORTED" },
+    { -1 },
+};
 
 int MediaRm_NameToID(const char *s, int *out, const struct MediaRm_idEntry *table)
 {

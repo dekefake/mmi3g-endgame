@@ -130,11 +130,11 @@ struct avrcp_attrSel {
     int time;
 };
 
-void *internStarRec_PAL_calloc(int n, int size) __asm__("FUN_08046d14");
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
+void *internStarRec_PAL_calloc(int n, int size) __asm__("internStarRec_PAL_calloc");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int bt_parseAddr(const char *s, void *addr) __asm__("FUN_082022e4");
 int avctp_init(void) __asm__("FUN_0821f498");
 int avctp_register(struct avrcp_conn *c, void (*cb)(struct avrcp_conn *c, struct avrcp_ev *e), int uuid) __asm__("FUN_0821f4bc");
@@ -155,5 +155,5 @@ unsigned int avrcp_registerEvent1(struct avrcp_conn *c, unsigned char event, int
 unsigned int avrcp_connSetEvent(struct avrcp_conn *c, unsigned char event, int interval) __asm__("FUN_0820a26c");
 unsigned int avrcp_getAttrText(struct avrcp_conn *c, int mask) __asm__("FUN_08222328");
 void avrcp_connMsgNotify(struct avrcp_conn *c) __asm__("FUN_0820a0a0");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 void avrcp_connAvctpEvent(struct avrcp_conn *c, struct avrcp_ev *e) __asm__("FUN_0820a3f4");

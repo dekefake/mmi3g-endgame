@@ -122,7 +122,7 @@ struct btio_slot {
 extern struct btio_dev btio_devs[9] __asm__("d_083d1b8c");
 extern struct btio_slot btio_slots[3] __asm__("d_083d3030");
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int btio_devRelease(struct btio_dev *d) __asm__("FUN_08226bfc");
 int btio_devWrite(struct btio_dev *d, void *buf) __asm__("FUN_08226c54");
 void btio_devDrop(struct btio_dev *d) __asm__("FUN_0820e880");
@@ -136,7 +136,7 @@ struct btio_dev *btio_devClaim(const char *name, void *user, int excl) __asm__("
 int btio_devDisconnect(struct btio_dev *d, const char *addr) __asm__("FUN_0820e4c4");
 
 int btio_lnkRelease(struct btio_lnk *lnk, int link, int reason, int b) __asm__("FUN_081f0674");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 void btio_notify(int code, const void *addr, int arg) __asm__("FUN_0820ddec");
 short ring_read(struct btio_ring *r, int a, short n) __asm__("FUN_08212b0a");
 short ring_consume(struct btio_ring *r, int a, short n) __asm__("FUN_08212ab8");

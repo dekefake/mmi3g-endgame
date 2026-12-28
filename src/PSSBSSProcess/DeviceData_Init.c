@@ -61,132 +61,34 @@ struct DeviceData {
     char pad744[0x748 - 0x744];
 };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("FUN_08047174");
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int ConfigMgr_GetArrayCount(void *cfg, const char *sec, const char *key, unsigned int *count) __asm__("FUN_080468ec");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int ConfigMgr_GetArrayCount(void *cfg, const char *sec, const char *key, unsigned int *count) __asm__("ConfigMgr_GetNumValueElems");
 int ConfigMgr_GetValueStringElem(void *cfg, const char *section, const char *key, unsigned int i, const char **s,
-                                 unsigned int *len) __asm__("FUN_08048070");
+                                 unsigned int *len) __asm__("ConfigMgr_GetValueStringElem");
 int ConfigMgr_GetValueStringDef(void *cfg, const char *section, const char *key, const char *def, const char **value,
-                                unsigned int *len) __asm__("FUN_08048000");
+                                unsigned int *len) __asm__("ConfigMgr_GetValueStringDef");
 int Config_GetInt(void *cfg, const char *sect, const char *key, int a, int min, int max, int def, int *out)
-    __asm__("FUN_080484d0");
+    __asm__("ConfigMgr_GetValueIntegerElemDef");
 enum Protocol { PROTOCOL_NONE };
 
 int Protocol_fromStr(const char *s, enum Protocol *out) __asm__("FUN_08089cf8");
 int DataAccess_GetBuf(const char *name, void **val) __asm__("FUN_0806b070");
-int GCFMsgMgr_Init(void **m, int n, const char *name, int prio) __asm__("FUN_08047350");
+int GCFMsgMgr_Init(void **m, int n, const char *name, int prio) __asm__("GCFMsgMgr_Init");
 int SharedMemAccess_Create(void **pp, unsigned int size, const void *init) __asm__("FUN_0805c7cc");
-int SysCallMgr_Init(void **mgr, void *owner, int n, int timeout, int flags) __asm__("FUN_08048d3c");
-int EventMgr_Init(void **m, void *owner) __asm__("FUN_0804759c");
-int MsgQueue_Init(void **queue, int size) __asm__("FUN_08047af8");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
+int SysCallMgr_Init(void **mgr, void *owner, int n, int timeout, int flags) __asm__("SysCallMgr_Init");
+int EventMgr_Init(void **m, void *owner) __asm__("EventMgr_Init");
+int MsgQueue_Init(void **queue, int size) __asm__("MsgQueue_Init");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
 int DeviceData_RegisterCallbacks(struct DeviceData *m) __asm__("FUN_0808a1e8");
 void DeviceData_EvtObjectAccessOpenedCB(void *pUserData) __asm__("FUN_0807f910");
 void DeviceData_EvtObjectAccessSimuCSOpenedCB(void *pUserData) __asm__("FUN_0807f9b8");
 int ObjectAccessCore_AddCallback(void *mgr, void (*fn)(void *), void *arg) __asm__("FUN_0807a2c0");
 int DeviceData_DeInit(struct DeviceData **pp) __asm__("FUN_0807a48c");
-
-extern const char msg_malloc[] __asm__("s_08286e24");
-extern const char str_europe[] __asm__("s_08286e54");
-extern const char msg_service[] __asm__("s_08286e5c");
-extern const char msg_component[] __asm__("s_08286e88");
-extern const char str_zero[] __asm__("d_08286eb3+1");
-extern const char msg_noConfig[] __asm__("s_08286ef4");
-extern const char key_name[] __asm__("s_08286f34");
-extern const char msg_getName[] __asm__("s_08286f3c");
-extern const char msg_nameLong[] __asm__("s_08286f94");
-extern const char key_database[] __asm__("s_08286fe4");
-extern const char str_defOadb[] __asm__("s_08286ff0");
-extern const char msg_getDatabase[] __asm__("s_08286ffc");
-extern const char msg_calloc[] __asm__("s_08287058");
-extern const char key_databaseSimuCS[] __asm__("s_082870a4");
-extern const char msg_getDatabaseSimuCS[] __asm__("s_082870b4");
-extern const char msg_calloc2[] __asm__("s_08287118");
-extern const char key_dataAccess[] __asm__("s_08287164");
-extern const char str_empty[] __asm__("d_0828716f+1");
-extern const char msg_getDataAccess[] __asm__("s_08287174");
-extern const char msg_dataAccessLong[] __asm__("s_082871d4");
-extern const char key_dlIncStep[] __asm__("s_08287220");
-extern const char msg_dlTimeout[] __asm__("s_08287234");
-extern const char key_svcOrder[] __asm__("s_082872a4");
-extern const char msg_getSvcOrder[] __asm__("s_082872bc");
-extern const char msg_svcOrderEmpty[] __asm__("s_08287328");
-extern const char msg_svcType[] __asm__("s_08287388");
-extern const char key_dlTimeout[] __asm__("s_082873e0");
-extern const char key_blockSize[] __asm__("s_082873f8");
-extern const char msg_blockSize[] __asm__("s_0828740c");
-extern const char key_gcfQueue[] __asm__("s_08287478");
-extern const char msg_gcfQueue[] __asm__("s_0828748c");
-extern const char key_inQueue[] __asm__("s_082874f8");
-extern const char msg_inQueue[] __asm__("s_08287514");
-extern const char key_fcContinue[] __asm__("s_08287584");
-extern const char msg_fcContinue[] __asm__("s_082875a4");
-extern const char key_fcStop[] __asm__("s_08287618");
-extern const char msg_fcStop[] __asm__("s_08287634");
-extern const char key_ddLimit[] __asm__("s_082876a4");
-extern const char msg_ddLimit[] __asm__("s_082876b4");
-extern const char key_simuAddr[] __asm__("s_0828771c");
-extern const char msg_simuAddr[] __asm__("s_0828772c");
-extern const char key_cfgAt[] __asm__("s_08287790");
-extern const char msg_cfgAtCount[] __asm__("s_08287798");
-extern const char msg_cfgAt[] __asm__("s_082877f8");
-extern const char key_cfgIrmc[] __asm__("s_08287844");
-extern const char msg_cfgIrmcCount[] __asm__("s_0828784c");
-extern const char msg_cfgIrmc[] __asm__("s_082878b0");
-extern const char key_cfgPbftp[] __asm__("s_08287900");
-extern const char msg_cfgPbftpCount[] __asm__("s_0828790c");
-extern const char msg_cfgPbftp[] __asm__("s_08287970");
-extern const char key_cfgFbus[] __asm__("s_082879c0");
-extern const char msg_cfgFbusCount[] __asm__("s_082879c8");
-extern const char msg_cfgFbus[] __asm__("s_08287a2c");
-extern const char key_cfgSyncml[] __asm__("s_08287a7c");
-extern const char msg_cfgSyncmlCount[] __asm__("s_08287a88");
-extern const char msg_cfgSyncml[] __asm__("s_08287aec");
-extern const char key_cfgAccAt[] __asm__("s_08287b3c");
-extern const char msg_cfgAccAtCount[] __asm__("s_08287b48");
-extern const char msg_cfgAccAt[] __asm__("s_08287bac");
-extern const char key_supportSimuCs[] __asm__("s_08287bfc");
-extern const char msg_supportSimuCs[] __asm__("s_08287c14");
-extern const char key_simuCsLimit[] __asm__("s_08287c84");
-extern const char msg_simuCsLimit[] __asm__("s_08287c98");
-extern const char key_simDevice[] __asm__("s_08287d04");
-extern const char msg_simDevice[] __asm__("s_08287d18");
-extern const char msg_simDeviceLong[] __asm__("s_08287d80");
-extern const char key_syncmlTimeout[] __asm__("s_08287dd0");
-extern const char msg_syncmlTimeout[] __asm__("s_08287de4");
-extern const char key_contactsLimit[] __asm__("s_08287e50");
-extern const char msg_contactsLimit[] __asm__("s_08287e68");
-extern const char key_irmcTimeout[] __asm__("s_08287ed8");
-extern const char msg_irmcTimeout[] __asm__("s_08287eec");
-extern const char key_pbftpTimeout[] __asm__("s_08287f58");
-extern const char msg_pbftpTimeout[] __asm__("s_08287f70");
-extern const char key_pbapTimeout[] __asm__("s_08287fdc");
-extern const char msg_pbapTimeout[] __asm__("s_08287ff0");
-extern const char key_serviceFallback[] __asm__("s_0828805c");
-extern const char msg_serviceFallback[] __asm__("s_0828806c");
-extern const char msg_getConfig[] __asm__("s_082880d4");
-extern const char msg_oaCore[] __asm__("s_0828811c");
-extern const char msg_oaCoreSimuCS[] __asm__("s_08288174");
-extern const char str_msgMgrThread1[] __asm__("s_082881d4");
-extern const char msg_gcfMsgMgr1[] __asm__("s_082881f4");
-extern const char str_msgMgrThread2[] __asm__("s_08288230");
-extern const char msg_gcfMsgMgr2[] __asm__("s_08288250");
-extern const char msg_shm1[] __asm__("s_0828828c");
-extern const char msg_shm2[] __asm__("s_082882d0");
-extern const char msg_shm3[] __asm__("s_08288314");
-extern const char msg_shm4[] __asm__("s_08288358");
-extern const char msg_sysCallMgr[] __asm__("s_0828839c");
-extern const char msg_eventMgr[] __asm__("s_082883d8");
-extern const char msg_msgQueue[] __asm__("s_08288414");
-extern const char msg_strArray[] __asm__("s_08288450");
-extern const char msg_strArray2[] __asm__("s_08288490");
-extern const char msg_regCb[] __asm__("s_082884d0");
-extern const char msg_oaCb[] __asm__("s_08288518");
-extern const char msg_oaCbSimuCS[] __asm__("s_0828856c");
 
 int DeviceData_Init(struct DeviceData **pp, void *owner, void *cfg, struct DeviceDataInfo *info)
     __asm__("FUN_0807a6b4");
@@ -194,7 +96,6 @@ int DeviceData_Init(struct DeviceData **pp, void *owner, void *cfg, struct Devic
 static __inline__ int sDeviceData_GetConfigParams(struct DeviceData *const m, void *cfg)
 {
     int err = 0;
-    char key[64];
     const char *value;
     unsigned int len;
     int val;
@@ -205,91 +106,105 @@ static __inline__ int sDeviceData_GetConfigParams(struct DeviceData *const m, vo
     proto = 0;
     len = 0;
     val = 0;
-    key[0] = str_zero[0];
-    memset(key + 1, 0, sizeof(key) - 1);
+    char key[64] = "";
     if (cfg == 0) {
         err = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noConfig);
+        CDispatcher_SendError2Router(m->owner, "sDeviceData_GetConfigParams(), invalid parameter \"pConfigMgr\".");
     } else {
-        if (ConfigMgr_GetValueStringDef(cfg, m->info->component, key_name, m->info->component, &value, &len) != 0) {
+        if (ConfigMgr_GetValueStringDef(cfg, m->info->component, "Name", m->info->component, &value, &len) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_getName);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueStringDef(Name) failed.");
         } else if (len > 63) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, msg_nameLong);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_GetConfigParams(), device data  name too long (max. 63 characters).");
         } else
             StarRec_PAL_strncpy(m->name, value, len);
         if (err == 0) {
-            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, key_database, str_defOadb, &value, &len) != 0) {
+            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, "Database", "DEF_OADB", &value, &len) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_getDatabase);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueStringDef(Database) failed.");
             } else if ((m->database = internStarRec_PAL_calloc(len + 1, 1)) == 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_calloc);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call StarRec_PAL_calloc() failed.");
             } else {
                 StarRec_PAL_memset(m->database, 0, 4);
                 StarRec_PAL_strncpy(m->database, value, len);
             }
         }
         if (err == 0) {
-            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, key_databaseSimuCS, str_defOadb, &value, &len)
+            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, "DatabaseSimuCS", "DEF_OADB", &value, &len)
                 != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_getDatabaseSimuCS);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueStringDef(DatabaseSimuCS) failed.");
             } else if ((m->databaseSimuCS = internStarRec_PAL_calloc(len + 1, 1)) == 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_calloc2);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call StarRec_PAL_calloc(2) failed.");
             } else {
                 StarRec_PAL_memset(m->databaseSimuCS, 0, 4);
                 StarRec_PAL_strncpy(m->databaseSimuCS, value, len);
             }
         }
         if (err == 0) {
-            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, key_dataAccess, str_empty, &value, &len) != 0) {
+            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, "DataAccess", "", &value, &len) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_getDataAccess);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueStringDef( DataAccess) failed.");
             } else if (len > 63) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_dataAccessLong);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), name of assigned Data Access is too long.");
             } else
                 StarRec_PAL_strncpy(m->dataAccess, value, len);
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_dlIncStep, 0, 0, 0x7fffffff, 1, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "DownloadIncStepInfo", 0, 0, 0x7fffffff, 1, &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_dlTimeout);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(DownloadTimeoutCounter) failed.");
             } else
                 m->dlIncStep = val;
         }
         if (err == 0) {
-            switch (ConfigMgr_GetArrayCount(cfg, m->info->component, key_svcOrder, &m->svcCount)) {
+            switch (ConfigMgr_GetArrayCount(cfg, m->info->component, "PreferredServiceOrder", &m->svcCount)) {
             case 9:
                 m->svcCount = 1;
                 if ((m->svcOrder = internStarRec_PAL_calloc(1, sizeof(int))) == 0) {
                     m->svcCount = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_calloc);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_GetConfigParams(), function call StarRec_PAL_calloc() failed.");
                 } else
                     m->svcOrder[0] = 1;
                 break;
             case 0:
                 if ((m->svcOrder = internStarRec_PAL_calloc(m->svcCount, sizeof(int))) == 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_calloc);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_GetConfigParams(), function call StarRec_PAL_calloc() failed.");
                 } else {
                     for (i = 0; (i < m->svcCount) & !err; i++) {
-                        if (ConfigMgr_GetValueStringElem(cfg, m->info->component, key_svcOrder, i, &value, &len) != 0) {
+                        if (ConfigMgr_GetValueStringElem(cfg, m->info->component, "PreferredServiceOrder", i, &value,
+                            &len) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_getSvcOrder);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueStringElem(PreferredServiceOrder) failed.");
                         } else if (len == 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_svcOrderEmpty);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sDeviceData_GetConfigParams(), PreferredServiceOrder entry must have at least one character.");
                         } else {
                             StarRec_PAL_memset(key, 0, sizeof(key));
                             StarRec_PAL_strncpy(key, value, len);
                             if (Protocol_fromStr(key, &proto) == 1) {
                                 err = 1;
-                                CDispatcher_SendError2Router(m->owner, msg_svcType);
+                                CDispatcher_SendError2Router(m->owner,
+                                    "sDeviceData_GetConfigParams(), invalid service type (please check configuration file).");
                             } else
                                 m->svcOrder[i] = proto;
                         }
@@ -301,56 +216,65 @@ static __inline__ int sDeviceData_GetConfigParams(struct DeviceData *const m, vo
             }
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_dlTimeout, 0, 1, 0x7fffffff, 100, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "DownloadTimeoutCounter", 0, 1, 0x7fffffff, 100, &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_dlTimeout);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(DownloadTimeoutCounter) failed.");
             } else
                 m->dlTimeout = val;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_blockSize, 0, 1, 0x400, 10, &m->blockSizeAT) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "DownloadBlocksizeAT", 0, 1, 0x400, 10, &m->blockSizeAT) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_blockSize);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), functoin call ConfigMgr_GetValueIntegerElemDef(DownloadBlocksizeAT) failed.");
             }
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_gcfQueue, 0, 1, 0x1000, 0x400, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "GCFMessageQueueSize", 0, 1, 0x1000, 0x400, &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_gcfQueue);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(GCFMessageQueueSize) failed.");
             } else
                 m->gcfQueueSize = val;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_inQueue, 0, 0x80, 0x19000, 0x2800, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "IncomingMessageQueueSize", 0, 0x80, 0x19000, 0x2800,
+                &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_inQueue);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(IncomingMessageQueueSize) failed.");
             } else
                 m->inQueueSize = val;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_fcContinue, 0, 0, 100, 40, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "FlowControlContinueThreshold", 0, 0, 100, 40, &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_fcContinue);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(FlowControlContinueThreshold) failed.");
             } else
                 m->fcContinue = val * m->inQueueSize / 100;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_fcStop, 0, 0, 100, 50, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "FlowControlStopThreshold", 0, 0, 100, 50, &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_fcStop);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(FlowControlStopThreshold) failed.");
             } else
                 m->fcStop = val * m->inQueueSize / 100;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_ddLimit, 0, 1, 10000, 10000, &m->ddLimit) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "DeviceDataLimit", 0, 1, 10000, 10000, &m->ddLimit) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_ddLimit);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(DeviceDataLimit) failed.");
             }
         }
         if (err == 0) {
-            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, key_simuAddr, str_empty, &value, &len) != 0) {
+            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, "PBAPSimuAddress", "", &value, &len) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_simuAddr);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueStringDef( PBAPSimuAddress) failed.");
             } else
                 StarRec_PAL_strncpy(m->simuAddr, value, len);
         }
@@ -360,15 +284,17 @@ static __inline__ int sDeviceData_GetConfigParams(struct DeviceData *const m, vo
 
             n = 0;
             StarRec_PAL_memset(v, 0, sizeof(v));
-            if (ConfigMgr_GetArrayCount(cfg, m->info->component, key_cfgAt, &n) == 0) {
+            if (ConfigMgr_GetArrayCount(cfg, m->info->component, "CfgAT", &n) == 0) {
                 if (n != 6) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_cfgAtCount);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_GetConfigParams(), the number of items in configuration parameter CfgAT is invalid.");
                 } else {
                     for (i = 0; (i < n) & !err; i++)
-                        if (Config_GetInt(cfg, m->info->component, key_cfgAt, i, 0, 0x400, 0, &v[i]) != 0) {
+                        if (Config_GetInt(cfg, m->info->component, "CfgAT", i, 0, 0x400, 0, &v[i]) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_cfgAt);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sDeviceData_GetConfigParams(), ConfigMgr_GetValueStringElem(CfgAT) failed.");
                         }
                     if (err == 0) {
                         m->cfgAt[0] = v[0];
@@ -387,15 +313,17 @@ static __inline__ int sDeviceData_GetConfigParams(struct DeviceData *const m, vo
 
             n = 0;
             StarRec_PAL_memset(v, 0, sizeof(v));
-            if (ConfigMgr_GetArrayCount(cfg, m->info->component, key_cfgIrmc, &n) == 0) {
+            if (ConfigMgr_GetArrayCount(cfg, m->info->component, "CfgIRMC", &n) == 0) {
                 if (n != 2) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_cfgIrmcCount);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_GetConfigParams(), the number of items in configuration parameter CfgIRMC is invalid.");
                 } else {
                     for (i = 0; (i < n) & !err; i++)
-                        if (Config_GetInt(cfg, m->info->component, key_cfgIrmc, i, 0, 0x400, 0, &v[i]) != 0) {
+                        if (Config_GetInt(cfg, m->info->component, "CfgIRMC", i, 0, 0x400, 0, &v[i]) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_cfgIrmc);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sDeviceData_GetConfigParams(), ConfigMgr_GetValueStringElem(CfgIRMC) failed.");
                         }
                     if (err == 0) {
                         m->cfgIrmc[0] = v[0];
@@ -410,15 +338,17 @@ static __inline__ int sDeviceData_GetConfigParams(struct DeviceData *const m, vo
 
             n = 0;
             StarRec_PAL_memset(v, 0, sizeof(v));
-            if (ConfigMgr_GetArrayCount(cfg, m->info->component, key_cfgPbftp, &n) == 0) {
+            if (ConfigMgr_GetArrayCount(cfg, m->info->component, "CfgPBFTP", &n) == 0) {
                 if (n != 2) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_cfgPbftpCount);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_GetConfigParams(), the number of items in configuration parameter CfgPBFTP is invalid.");
                 } else {
                     for (i = 0; (i < n) & !err; i++)
-                        if (Config_GetInt(cfg, m->info->component, key_cfgPbftp, i, 0, 0x400, 0, &v[i]) != 0) {
+                        if (Config_GetInt(cfg, m->info->component, "CfgPBFTP", i, 0, 0x400, 0, &v[i]) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_cfgPbftp);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sDeviceData_GetConfigParams(), ConfigMgr_GetValueStringElem(CfgPBFTP) failed.");
                         }
                     if (err == 0) {
                         m->cfgPbftp[0] = v[0];
@@ -433,15 +363,17 @@ static __inline__ int sDeviceData_GetConfigParams(struct DeviceData *const m, vo
 
             n = 0;
             StarRec_PAL_memset(v, 0, sizeof(v));
-            if (ConfigMgr_GetArrayCount(cfg, m->info->component, key_cfgFbus, &n) == 0) {
+            if (ConfigMgr_GetArrayCount(cfg, m->info->component, "CfgFBUS", &n) == 0) {
                 if (n != 2) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_cfgFbusCount);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_GetConfigParams(), the number of items in configuration parameter CfgFBUS is invalid.");
                 } else {
                     for (i = 0; (i < n) & !err; i++)
-                        if (Config_GetInt(cfg, m->info->component, key_cfgFbus, i, 0, 0x400, 0, &v[i]) != 0) {
+                        if (Config_GetInt(cfg, m->info->component, "CfgFBUS", i, 0, 0x400, 0, &v[i]) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_cfgFbus);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sDeviceData_GetConfigParams(), ConfigMgr_GetValueStringElem(CfgFBUS) failed.");
                         }
                     if (err == 0) {
                         m->cfgFbus[0] = v[0];
@@ -456,7 +388,7 @@ static __inline__ int sDeviceData_GetConfigParams(struct DeviceData *const m, vo
 
             n = 0;
             StarRec_PAL_memset(v, 0, sizeof(v));
-            switch (ConfigMgr_GetArrayCount(cfg, m->info->component, key_cfgSyncml, &n)) {
+            switch (ConfigMgr_GetArrayCount(cfg, m->info->component, "CfgSYNCML", &n)) {
             case 9:
                 m->cfgSyncml[0] = 3;
                 m->cfgSyncml[1] = 30;
@@ -464,12 +396,14 @@ static __inline__ int sDeviceData_GetConfigParams(struct DeviceData *const m, vo
             case 0:
                 if (n != 2) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_cfgSyncmlCount);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_GetConfigParams(), the number of items in configuration parameter CfgSYNCML is invalid.");
                 } else {
                     for (i = 0; (i < n) & !err; i++)
-                        if (Config_GetInt(cfg, m->info->component, key_cfgSyncml, i, 0, 0x400, 0, &v[i]) != 0) {
+                        if (Config_GetInt(cfg, m->info->component, "CfgSYNCML", i, 0, 0x400, 0, &v[i]) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_cfgSyncml);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sDeviceData_GetConfigParams(), ConfigMgr_GetValueStringElem(CfgSYNCML) failed.");
                         }
                     if (err == 0) {
                         m->cfgSyncml[0] = v[0];
@@ -485,15 +419,17 @@ static __inline__ int sDeviceData_GetConfigParams(struct DeviceData *const m, vo
 
             n = 0;
             StarRec_PAL_memset(v, 0, sizeof(v));
-            if (ConfigMgr_GetArrayCount(cfg, m->info->component, key_cfgAccAt, &n) == 0) {
+            if (ConfigMgr_GetArrayCount(cfg, m->info->component, "CfgAccAT", &n) == 0) {
                 if (n != 2) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_cfgAccAtCount);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_GetConfigParams(), the number of items in configuration parameter CfgAccAT is invalid.");
                 } else {
                     for (i = 0; (i < n) & !err; i++)
-                        if (Config_GetInt(cfg, m->info->component, key_cfgAccAt, i, 0, 0x400, 0, &v[i]) != 0) {
+                        if (Config_GetInt(cfg, m->info->component, "CfgAccAT", i, 0, 0x400, 0, &v[i]) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(m->owner, msg_cfgAccAt);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sDeviceData_GetConfigParams(), ConfigMgr_GetValueStringElem(CfgAccAT) failed.");
                         }
                     if (err == 0) {
                         m->cfgAccAt[0] = v[0];
@@ -503,68 +439,79 @@ static __inline__ int sDeviceData_GetConfigParams(struct DeviceData *const m, vo
             }
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_supportSimuCs, 0, 0, 1, 0, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "SupportSimuCallstacks", 0, 0, 1, 0, &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_supportSimuCs);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(SupportSimuCallstacks) failed.");
             } else
                 m->supportSimuCs = val;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_simuCsLimit, 0, 1, 100, 100, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "SimuCallstackLimit", 0, 1, 100, 100, &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_simuCsLimit);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(SimuCallstackLimit) failed.");
             } else
                 m->simuCsLimit = val;
         }
         if (err == 0) {
-            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, key_simDevice, str_empty, &value, &len) != 0) {
+            if (ConfigMgr_GetValueStringDef(cfg, m->info->component, "AssignedSIMDevice", "", &value, &len) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_simDevice);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueStringDef( AssignedSIMDevice) failed.");
             } else if (len > 63) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_simDeviceLong);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), name of assigned SIM device value is too long.");
             } else
                 StarRec_PAL_strncpy(m->simDevice, value, len);
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_syncmlTimeout, 0, 0, 0x7fffffff, 90, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "SyncMLSyncTimeout", 0, 0, 0x7fffffff, 90, &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_syncmlTimeout);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(SyncMLSyncTimeout) failed.");
             } else
                 m->syncmlTimeout = val;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_contactsLimit, 0, 0, 100000, 100000, &m->contactsLimit)
+            if (Config_GetInt(cfg, m->info->component, "ContactsSummationLimit", 0, 0, 100000, 100000,
+                &m->contactsLimit)
                 != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_contactsLimit);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(ContactsSummationLimit) failed.");
             }
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_irmcTimeout, 0, 0, 0x7fffffff, 90, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "IRMCDownloadTimeout", 0, 0, 0x7fffffff, 90, &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_irmcTimeout);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(IRMCDownloadTimeout) failed.");
             } else
                 m->irmcTimeout = val;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_pbftpTimeout, 0, 0, 0x7fffffff, 90, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "PBFTPDownloadTimeout", 0, 0, 0x7fffffff, 90, &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_pbftpTimeout);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(PBFTPDownloadTimeout) failed.");
             } else
                 m->pbftpTimeout = val;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_pbapTimeout, 0, 0, 0x7fffffff, 720, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "PBAPDownloadTimeout", 0, 0, 0x7fffffff, 720, &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_pbapTimeout);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(PBAPDownloadTimeout) failed.");
             } else
                 m->pbapTimeout = val;
         }
         if (err == 0) {
-            if (Config_GetInt(cfg, m->info->component, key_serviceFallback, 0, 0, 1, 0, &val) != 0) {
+            if (Config_GetInt(cfg, m->info->component, "ServiceFallback", 0, 0, 1, 0, &val) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, msg_serviceFallback);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetConfigParams(), function call ConfigMgr_GetValueIntegerElemDef(ServiceFallback) failed.");
             } else
                 m->serviceFallback = val;
         }
@@ -581,69 +528,75 @@ int DeviceData_Init(struct DeviceData **pp, void *owner, void *cfg, struct Devic
         ret = 1;
     else if ((m = internStarRec_PAL_calloc(1, sizeof(struct DeviceData))) == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(owner, msg_malloc);
+        CDispatcher_SendError2Router(owner, "DeviceData_Init(), StarRec_PAL_malloc() failed.");
     } else {
         m->info = info;
         m->owner = owner;
-        StarRec_PAL_strcpy(m->region, str_europe);
+        StarRec_PAL_strcpy(m->region, "EUROPE");
         m->f84 = m->f80 = 0;
         if (m->info->service == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_service);
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(), invalid service name.");
         } else if (m->info->component == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_component);
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(), invalid component name.");
         } else if (sDeviceData_GetConfigParams(m, cfg) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_getConfig);
+            CDispatcher_SendError2Router(owner,
+                "DeviceData_Init(), function call sDeviceData_GetConfigParams() failed.");
         } else if (DataAccess_GetBuf(m->database, &m->oaMgr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_oaCore);
+            CDispatcher_SendError2Router(owner,
+                "DeviceData_Init(), function call ObjectAccessMgr_GetObjectAccessCore(pDatabase) failed.");
         } else if (DataAccess_GetBuf(m->databaseSimuCS, &m->oaMgrSimuCS) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_oaCoreSimuCS);
-        } else if (GCFMsgMgr_Init(&m->gcfMsgMgr, m->gcfQueueSize, str_msgMgrThread1, 1) != 0) {
+            CDispatcher_SendError2Router(owner,
+                "DeviceData_Init(), function call ObjectAccessMgr_GetObjectAccessCore(pDatabaseSimuCS) failed.");
+        } else if (GCFMsgMgr_Init(&m->gcfMsgMgr, m->gcfQueueSize, "DeviceData_GCFMsgMgrThread(1)", 1) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_gcfMsgMgr1);
-        } else if (GCFMsgMgr_Init(&m->gcfMsgMgr2, 16, str_msgMgrThread2, 1) != 0) {
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(1), function call GCFMsgMgr_Init() failed.");
+        } else if (GCFMsgMgr_Init(&m->gcfMsgMgr2, 16, "DeviceData_GCFMsgMgrThread(2)", 1) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_gcfMsgMgr2);
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(2), function call GCFMsgMgr_Init() failed.");
         } else if (SharedMemAccess_Create(&m->shm2, 4, 0) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_shm1);
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(), function call SharedMemAccess_Init(1) failed.");
         } else if (SharedMemAccess_Create(&m->shm3, 4, 0) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_shm2);
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(), function call SharedMemAccess_Init(2) failed.");
         } else if (SharedMemAccess_Create(&m->shm1, 4, 0) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_shm3);
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(), function call SharedMemAccess_Init(3) failed.");
         } else if (SharedMemAccess_Create(&m->shm4, 8, 0) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_shm4);
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(), function call SharedMemAccess_Init(4) failed.");
         } else if (SysCallMgr_Init(&m->sysCallMgr, owner, 4, 1000, 1) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_sysCallMgr);
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(), function call SysCallMgr_Init() failed.");
         } else if (EventMgr_Init(&m->eventMgr, owner) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_eventMgr);
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(), function call EventMgr_Init() failed.");
         } else if (MsgQueue_Init(&m->msgQueue, m->inQueueSize) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_msgQueue);
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(), function call MsgQueue_Init() failed.");
         } else if (GCFStrArray_Init(&m->strArray) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_strArray);
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(), function call GCFStrArray_Init(1) failed.");
         } else if (GCFStrArray_Init(&m->strArray2) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_strArray2);
+            CDispatcher_SendError2Router(owner, "DeviceData_Init(), function call GCFStrArray_Init(2) failed.");
         } else if (DeviceData_RegisterCallbacks(m) == 1) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_regCb);
+            CDispatcher_SendError2Router(owner,
+                "DeviceData_Init(), function call DeviceData_RegisterCallbacks() failed.");
         } else if (ObjectAccessCore_AddCallback(m->oaMgr, DeviceData_EvtObjectAccessOpenedCB, m) != 1) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_oaCb);
+            CDispatcher_SendError2Router(owner,
+                "DeviceData_Init(), function call ObjectAccessCore_AddOpenedEventListener(1) failed.");
         } else if (ObjectAccessCore_AddCallback(m->oaMgrSimuCS, DeviceData_EvtObjectAccessSimuCSOpenedCB, m) != 1) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_oaCbSimuCS);
+            CDispatcher_SendError2Router(owner,
+                "DeviceData_Init(), function call ObjectAccessCore_AddOpenedEventListener(2) failed.");
         } else
             *pp = m;
         if (ret != 0)

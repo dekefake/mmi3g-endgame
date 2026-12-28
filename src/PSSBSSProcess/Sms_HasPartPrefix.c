@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int Sms_HasPartPrefix(const unsigned char *s) __asm__("FUN_0815a998");
 
 int Sms_HasPartPrefix(const unsigned char *s)

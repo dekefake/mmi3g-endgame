@@ -4,10 +4,8 @@ struct sPhone {
     const char *instance;
 };
 
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int sPhone_AppendEvDriverError(void *gcf, struct sPhone *p) __asm__("FUN_081377e4");
-
-extern const char id_instance[] __asm__("s_0832df10");
 
 int sPhone_AppendEvDriverError(void *gcf, struct sPhone *p)
 {
@@ -17,7 +15,7 @@ int sPhone_AppendEvDriverError(void *gcf, struct sPhone *p)
         ret = 2;
     else if (p == 0)
         ret = 2;
-    else if (GCFStruct_AppendStringFV(gcf, id_instance, p->instance) != 0)
+    else if (GCFStruct_AppendStringFV(gcf, "instance", p->instance) != 0)
         ret = 1;
     return ret;
 }

@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_MutexDeInit(void **m) __asm__("FUN_08046924");
-int StarRec_PAL_SemaDeInit(void **s) __asm__("FUN_080480a8");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_MutexDeInit(void **m) __asm__("StarRec_PAL_MutexDeInit");
+int StarRec_PAL_SemaDeInit(void **s) __asm__("StarRec_PAL_SemaDeInit");
 
 struct a2dp_qbuf {
     int f00;
@@ -87,8 +87,9 @@ struct a2dp_src {
     unsigned short pad_d62;
 };
 
-extern int a2dp_srcCount __asm__("d_083b7075+11");
-extern struct a2dp_src *a2dp_srcs __asm__("d_083b7075+15");
+int a2dp_srcCount __asm__("d_083b7080") = 0;
+
+struct a2dp_src *a2dp_srcs __asm__("d_083b7084") = 0;
 
 static void a2dp_srcReset(struct a2dp_src *s)
 {

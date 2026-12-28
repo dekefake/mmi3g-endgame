@@ -74,19 +74,13 @@ struct GPhoneSms {
     char pad2b8[0x2cc - 0x2b8];
 };
 
-extern char s_at_csca_q[] __asm__("s_0835ab88");
-extern char s_at_csca_e[] __asm__("s_0835abe8");
-extern char s_at_csca_st[] __asm__("s_0835abf4");
-extern char s_at_csca_s[] __asm__("s_0835ac08");
-extern char s_at_cpms_t[] __asm__("s_0835ac18");
-
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-int FUN_08048444(const char *in, char *out, int n) __asm__("FUN_08048444");
-int FUN_080479c4(const char *in, char *out, int n, int c) __asm__("FUN_080479c4");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+int CSet_UTF8_To_UCS2hex(const char *in, char *out, int n);
+int utf8_To_gsm(const char *in, char *out, int n, int c);
 int GPhoneJob_Init(void *j, void *list) __asm__("FUN_081672c0");
 int GPhoneJob_DeInit(void *j) __asm__("FUN_081672d2");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");

@@ -20,7 +20,7 @@ struct obex_g {
     char pad5d8[0x30];
 };
 
-extern struct obex_g obex_g __asm__("d_083d4e54");
+struct obex_g obex_g __asm__("d_083d4e54");
 extern struct dl obex_clients __asm__("d_083d5414");
 extern struct dl obex_servers __asm__("d_083d541c");
 

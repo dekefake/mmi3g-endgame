@@ -1,7 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssNode {
     struct RcssNode *next;
@@ -16,58 +19,15 @@ struct RcssMsgIn {
 };
 
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name) __asm__("FUN_08107b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("FUN_080492d0");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("GCFStruct_CountListElements");
 struct GRemoteCtrl_Elem *GRemoteCtrl_Elem(struct GRemoteCtrl *grc, unsigned int i) __asm__("FUN_081075b0");
 int RcssMsgReceive_PhonebookEntry(struct RcssSrv *s, struct RcssMsgIn *msg) __asm__("FUN_0810be60");
 
 extern const struct RcssEnum Rcss_identEnum[] __asm__("d_08303fc8");
 extern const struct RcssEnum Rcss_pbTypeEnum[] __asm__("d_08304050");
-extern const char id_peBook[] __asm__("s_082fa83c");
-extern const char id_peIdent[] __asm__("s_082fa8b4");
-extern const char id_pbIndexList[] __asm__("s_082f8230");
-extern const char id_pbNumberList[] __asm__("s_082f6b90");
-extern const char id_pbNumTypeList[] __asm__("s_082f6be8");
-extern const char id_pbCategoryList[] __asm__("s_082fb1ec");
-extern const char id_pbNameList[] __asm__("s_082f6c4c");
-extern const char id_pbEntryIdList[] __asm__("s_082fb2a4");
-extern const char id_pbTimestampList[] __asm__("s_082f8aa4");
-extern const char id_pbEntryTypeList[] __asm__("s_082fb364");
-extern const char id_pbMotherIdList[] __asm__("s_082fb3cc");
-extern const char msg_pbInvalid[] __asm__("s_082faf9c");
-extern const char msg_pbBook[] __asm__("s_082fafd0");
-extern const char msg_pbIdent[] __asm__("s_082fb038");
-extern const char msg_pbEmpty[] __asm__("s_082fb088");
-extern const char msg_pbIndexGet[] __asm__("s_082fb0f4");
-extern const char msg_pbNumberGet[] __asm__("s_082fb144");
-extern const char msg_pbNumTypeGet[] __asm__("s_082fb194");
-extern const char msg_pbCategoryGet[] __asm__("s_082fb1fc");
-extern const char msg_pbNameGet[] __asm__("s_082fb254");
-extern const char msg_pbEntryIdGet[] __asm__("s_082fb2b4");
-extern const char msg_pbTimestampGet[] __asm__("s_082fb30c");
-extern const char msg_pbEntryTypeGet[] __asm__("s_082fb374");
-extern const char msg_pbMotherIdGet[] __asm__("s_082fb3dc");
-extern const char msg_pbIndexCount[] __asm__("s_082fb434");
-extern const char msg_pbIndexSize[] __asm__("s_082fb488");
-extern const char msg_pbNumberCount[] __asm__("s_082fb4cc");
-extern const char msg_pbNumberSize[] __asm__("s_082fb520");
-extern const char msg_pbNumTypeCount[] __asm__("s_082fb570");
-extern const char msg_pbNumTypeSize[] __asm__("s_082fb5c8");
-extern const char msg_pbCategoryCount[] __asm__("s_082fb61c");
-extern const char msg_pbCategorySize[] __asm__("s_082fb670");
-extern const char msg_pbNameCount[] __asm__("s_082fb6c4");
-extern const char msg_pbNameSize[] __asm__("s_082fb714");
-extern const char msg_pbEntryTypeCount[] __asm__("s_082fb764");
-extern const char msg_pbEntryTypeSize[] __asm__("s_082fb7bc");
-extern const char msg_pbEntryIdCount[] __asm__("s_082fb810");
-extern const char msg_pbEntryIdSize[] __asm__("s_082fb864");
-extern const char msg_pbMotherIdCount[] __asm__("s_082fb8b4");
-extern const char msg_pbMotherIdSize[] __asm__("s_082fb908");
-extern const char msg_pbTimestampCount[] __asm__("s_082fb95c");
-extern const char msg_pbTimestampSize[] __asm__("s_082fb9b4");
-extern const char msg_pbResp[] __asm__("s_082fba08");
 
 int RcssMsgReceive_PhonebookEntry(struct RcssSrv *s, struct RcssMsgIn *msg)
 {
@@ -94,80 +54,94 @@ int RcssMsgReceive_PhonebookEntry(struct RcssSrv *s, struct RcssMsgIn *msg)
         goto out;
     }
     if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_pbInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_PhonebookEntry(): invalid message.");
         ok = 0;
         goto out;
     }
     type = s->grc->cfg.f5c;
-    if (GCFStruct_GetIdentifier(msg, id_peBook, &book) != 0)
-        CDispatcher_SendInfo2Router(s->owner, msg_pbBook);
+    if (GCFStruct_GetIdentifier(msg, "phonebook", &book) != 0)
+        CDispatcher_SendInfo2Router(s->owner,
+            "RcssMsgReceive_PhonebookEntry(): GCFStruct_GetIdentifier(PB_TYPE) failed, assuming SelectedPhonebook!");
     else
         type = RcssEnum_ToValue(Rcss_pbTypeEnum, book);
-    if (GCFStruct_GetInteger(msg, id_peIdent, &ident) != 0) {
+    if (GCFStruct_GetInteger(msg, "identifier", &ident) != 0) {
         if (msg->type == 4) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbIdent);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): GCFStruct_GetInteger (PB_IDENTIFIER) failed.");
             ok = 0;
         } else if (s != 0)
-            CDispatcher_SendInfo2Router(s->owner, msg_pbEmpty);
+            CDispatcher_SendInfo2Router(s->owner,
+                "RcssMsgReceive_PhonebookEntry(): GCFStruct_GetInteger (PB_IDENTIFIER) failed, assuming an empty response!");
         goto out;
     }
-    if (GCFStruct_GetNextFV4Name(msg->root, id_pbIndexList, &indexL) != 0) {
+    if (GCFStruct_GetNextFV4Name(msg->root, "index_list", &indexL) != 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_pbIndexGet);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_PhonebookEntry(): GCFStruct_GetNextFV4Name (PB_IDX_LIST) failed.");
         ok = 0;
         goto out;
     }
-    if (GCFStruct_GetNextFV4Name(msg->root, id_pbNumberList, &numberL) != 0) {
+    if (GCFStruct_GetNextFV4Name(msg->root, "number_list", &numberL) != 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_pbNumberGet);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_PhonebookEntry(): GCFStruct_GetNextFV4Name (PB_NUM_LIST) failed.");
         ok = 0;
         goto out;
     }
-    if (GCFStruct_GetNextFV4Name(msg->root, id_pbNumTypeList, &numTypeL) != 0) {
+    if (GCFStruct_GetNextFV4Name(msg->root, "number_type_list", &numTypeL) != 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_pbNumTypeGet);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_PhonebookEntry(): GCFStruct_GetNextFV4Name (PB_NUM_TYPE_LIST) failed.");
         ok = 0;
         goto out;
     }
-    if (GCFStruct_GetNextFV4Name(msg->root, id_pbCategoryList, &categoryL) != 0) {
+    if (GCFStruct_GetNextFV4Name(msg->root, "category_list", &categoryL) != 0) {
         if (s != 0)
-            CDispatcher_SendInfo2Router(s->owner, msg_pbCategoryGet);
+            CDispatcher_SendInfo2Router(s->owner,
+                "RcssMsgReceive_PhonebookEntry(): GCFStruct_GetNextFV4Name (PB_CATEGORY_LIST) failed.");
     }
-    if (GCFStruct_GetNextFV4Name(msg->root, id_pbNameList, &nameL) != 0) {
+    if (GCFStruct_GetNextFV4Name(msg->root, "name_list", &nameL) != 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_pbNameGet);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_PhonebookEntry(): GCFStruct_GetNextFV4Name (name_list) failed.");
         ok = 0;
         goto out;
     }
-    if (GCFStruct_GetNextFV4Name(msg->root, id_pbEntryIdList, &entryIdL) != 0) {
+    if (GCFStruct_GetNextFV4Name(msg->root, "entry_id_list", &entryIdL) != 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_pbEntryIdGet);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_PhonebookEntry(): GCFStruct_GetNextFV4Name (PB_ENTRY_ID_LIST) failed.");
         ok = 0;
         goto out;
     }
-    if (GCFStruct_GetNextFV4Name(msg->root, id_pbTimestampList, &timestampL) != 0) {
+    if (GCFStruct_GetNextFV4Name(msg->root, "timestamp_list", &timestampL) != 0) {
         if (s != 0)
-            CDispatcher_SendInfo2Router(s->owner, msg_pbTimestampGet);
+            CDispatcher_SendInfo2Router(s->owner,
+                "RcssMsgReceive_PhonebookEntry(): GCFStruct_GetNextFV4Name (PB_TIMESTAMP_LIST) failed.");
     }
-    if (GCFStruct_GetNextFV4Name(msg->root, id_pbEntryTypeList, &entryTypeL) != 0) {
+    if (GCFStruct_GetNextFV4Name(msg->root, "entry_type_list", &entryTypeL) != 0) {
         if (s != 0)
-            CDispatcher_SendInfo2Router(s->owner, msg_pbEntryTypeGet);
+            CDispatcher_SendInfo2Router(s->owner,
+                "RcssMsgReceive_PhonebookEntry(): GCFStruct_GetNextFV4Name (PB_ENTRY_TYPE_LIST) failed.");
     }
-    if (GCFStruct_GetNextFV4Name(msg->root, id_pbMotherIdList, &motherIdL) != 0) {
+    if (GCFStruct_GetNextFV4Name(msg->root, "mother_id_list", &motherIdL) != 0) {
         if (s != 0)
-            CDispatcher_SendInfo2Router(s->owner, msg_pbMotherIdGet);
+            CDispatcher_SendInfo2Router(s->owner,
+                "RcssMsgReceive_PhonebookEntry(): GCFStruct_GetNextFV4Name (PB_MOTHER_ID_LIST) failed.");
     }
     if (indexL != 0) {
         if (GCFStruct_CountListElements(indexL, &n) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbIndexCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): GCFStruct_CountListElements(pIndexList) failed.");
             ok = 0;
             goto out;
         }
         if (n > 100) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbIndexSize);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): list sizes > PHONEBOOK_ENTRIES.");
             ok = 0;
             goto out;
         }
@@ -175,13 +149,15 @@ int RcssMsgReceive_PhonebookEntry(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (numberL != 0) {
         if (GCFStruct_CountListElements(numberL, &m) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbNumberCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): GCFStruct_CountListElements(pNumberList) failed.");
             ok = 0;
             goto out;
         }
         if (n != m) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbNumberSize);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): list sizes are not identical --> pNumberList.");
             ok = 0;
             goto out;
         }
@@ -189,13 +165,15 @@ int RcssMsgReceive_PhonebookEntry(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (numTypeL != 0) {
         if (GCFStruct_CountListElements(numTypeL, &m) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbNumTypeCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): GCFStruct_CountListElements(pNumberTypeList) failed.");
             ok = 0;
             goto out;
         }
         if (n != m) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbNumTypeSize);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): list sizes are not identical --> pNumberTypeList.");
             ok = 0;
             goto out;
         }
@@ -203,13 +181,15 @@ int RcssMsgReceive_PhonebookEntry(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (categoryL != 0) {
         if (GCFStruct_CountListElements(categoryL, &m) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbCategoryCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): GCFStruct_CountListElements(pCategoryList) failed.");
             ok = 0;
             goto out;
         }
         if (n != m) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbCategorySize);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): list sizes are not identical --> pCategoryList.");
             ok = 0;
             goto out;
         }
@@ -217,13 +197,15 @@ int RcssMsgReceive_PhonebookEntry(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (nameL != 0) {
         if (GCFStruct_CountListElements(nameL, &m) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbNameCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): GCFStruct_CountListElements(pNameList) failed.");
             ok = 0;
             goto out;
         }
         if (n != m) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbNameSize);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): list sizes are not identical --> pNameList.");
             ok = 0;
             goto out;
         }
@@ -231,13 +213,15 @@ int RcssMsgReceive_PhonebookEntry(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (entryTypeL != 0) {
         if (GCFStruct_CountListElements(entryTypeL, &m) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbEntryTypeCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): GCFStruct_CountListElements(pEntryTypeList) failed.");
             ok = 0;
             goto out;
         }
         if (n != m) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbEntryTypeSize);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): list sizes are not identical --> pEntryTypeList.");
             ok = 0;
             goto out;
         }
@@ -245,13 +229,15 @@ int RcssMsgReceive_PhonebookEntry(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (entryIdL != 0) {
         if (GCFStruct_CountListElements(entryIdL, &m) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbEntryIdCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): GCFStruct_CountListElements(pEntryIDList) failed.");
             ok = 0;
             goto out;
         }
         if (n != m) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbEntryIdSize);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): list sizes are not identical --> pEntryIDList.");
             ok = 0;
             goto out;
         }
@@ -259,13 +245,15 @@ int RcssMsgReceive_PhonebookEntry(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (motherIdL != 0) {
         if (GCFStruct_CountListElements(motherIdL, &m) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbMotherIdCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): GCFStruct_CountListElements(pMotherIDList) failed.");
             ok = 0;
             goto out;
         }
         if (n != m) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbMotherIdSize);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): list sizes are not identical --> pMotherIDList.");
             ok = 0;
             goto out;
         }
@@ -273,13 +261,15 @@ int RcssMsgReceive_PhonebookEntry(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (timestampL != 0) {
         if (GCFStruct_CountListElements(timestampL, &m) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbTimestampCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): GCFStruct_CountListElements(pTimeStampList) failed.");
             ok = 0;
             goto out;
         }
         if (n != m) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbTimestampSize);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): list sizes are not identical --> pTimeStampList.");
             ok = 0;
             goto out;
         }
@@ -348,7 +338,8 @@ int RcssMsgReceive_PhonebookEntry(struct RcssSrv *s, struct RcssMsgIn *msg)
         e->ident = *ident;
         if (GRemote_onSendResp(s->grc, 128, e, 0) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbResp);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PhonebookEntry(): GRemote_onSendResp (GREMOTE_CMD_PbkEntries) failed.");
             ok = 0;
         }
     }

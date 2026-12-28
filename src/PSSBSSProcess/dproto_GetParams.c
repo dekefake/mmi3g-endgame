@@ -17,21 +17,10 @@ struct dproto_params {
     unsigned char other;
 };
 
-void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08047db4") __attribute__((pure));
+void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("strncmp") __attribute__((pure));
 char *dproto_ToUpper(char *s, int n) __asm__("FUN_080af064");
-
-extern const char s_7bit[] __asm__("s_082d2c0c");
-extern const char s_8bit[] __asm__("s_082d2c14");
-extern const char s_qp[] __asm__("s_082d2c1c");
-extern const char s_base64[] __asm__("s_082d2c30");
-extern const char s_b[] __asm__("s_082d2de4");
-extern const char s_utf8[] __asm__("s_082d2bdc");
-extern const char s_jis[] __asm__("s_082d2be4");
-extern const char s_shiftJis[] __asm__("s_082d2be8");
-extern const char s_shiftJis2[] __asm__("s_082d2bf4");
-extern const char s_iso2022jp[] __asm__("s_082d2c00");
 
 int dproto_GetParams(struct dproto_param *list, struct dproto_params *out) __asm__("FUN_080afc34");
 
@@ -59,21 +48,21 @@ int dproto_GetParams(struct dproto_param *list, struct dproto_params *out)
 
             if (n > 1) {
                 v = p->value;
-                if (StarRec_PAL_strncmp(v, s_7bit, n) == 0) {
+                if (StarRec_PAL_strncmp(v, "7BIT", n) == 0) {
                     out->encoding = 1;
                     out->flag[4] = 1;
-                } else if (StarRec_PAL_strncmp(v, s_8bit, n) == 0) {
+                } else if (StarRec_PAL_strncmp(v, "8BIT", n) == 0) {
                     out->encoding = 2;
                     out->flag[5] = 1;
-                } else if (StarRec_PAL_strncmp(v, s_qp, n) == 0) {
+                } else if (StarRec_PAL_strncmp(v, "QUOTED-PRINTABLE", n) == 0) {
                     out->encoding = 3;
                     out->flag[6] = 1;
-                } else if (StarRec_PAL_strncmp(v, s_base64, n) == 0) {
+                } else if (StarRec_PAL_strncmp(v, "BASE64", n) == 0) {
                     out->encoding = 4;
                     out->flag[7] = 1;
                 } else
                     out->encoding = 5;
-            } else if (n == 1 && StarRec_PAL_strncmp(p->value, s_b, 1) == 0) {
+            } else if (n == 1 && StarRec_PAL_strncmp(p->value, "B", 1) == 0) {
                 out->encoding = 4;
                 out->flag[7] = 1;
             } else
@@ -84,16 +73,16 @@ int dproto_GetParams(struct dproto_param *list, struct dproto_params *out)
             char *v = p->value;
             int n = p->len;
 
-            if (StarRec_PAL_strncmp(v, s_utf8, n) == 0) {
+            if (StarRec_PAL_strncmp(v, "UTF-8", n) == 0) {
                 out->charset = 1;
                 out->flag[0] = 1;
-            } else if (StarRec_PAL_strncmp(v, s_jis, n) == 0) {
+            } else if (StarRec_PAL_strncmp(v, "JIS", n) == 0) {
                 out->charset = 2;
                 out->flag[1] = 1;
-            } else if (StarRec_PAL_strncmp(v, s_shiftJis, n) == 0 || StarRec_PAL_strncmp(v, s_shiftJis2, n) == 0) {
+            } else if (StarRec_PAL_strncmp(v, "SHIFT_JIS", n) == 0 || StarRec_PAL_strncmp(v, "Shift_JIS", n) == 0) {
                 out->charset = 3;
                 out->flag[2] = 1;
-            } else if (StarRec_PAL_strncmp(v, s_iso2022jp, n) == 0) {
+            } else if (StarRec_PAL_strncmp(v, "ISO2022-JP", n) == 0) {
                 out->charset = 4;
                 out->flag[3] = 1;
             } else

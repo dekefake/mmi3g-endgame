@@ -14,30 +14,18 @@ struct Dun {
     char pad54[0x140];
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("FUN_08047174");
-int ConfigMgr_GetValueStringDef(void *cfg, const char *section, const char *key, const char *def, char **value, unsigned int *len) __asm__("FUN_08048000");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int StarRec_StrCodecMgrInit(void **mgr, void *codecs) __asm__("FUN_08047c48");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int ConfigMgr_GetValueStringDef(void *cfg, const char *section, const char *key, const char *def, char **value, unsigned int *len) __asm__("ConfigMgr_GetValueStringDef");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int StarRec_StrCodecMgrInit(void **mgr, void *codecs) __asm__("StarRec_StrCodecMgrInit");
 int Dun_RegisterCallbacks(struct Dun *m) __asm__("FUN_08166640");
 int Dun_DeInit(struct Dun **pp) __asm__("FUN_0815ef2c");
 int Dun_Init(struct Dun **pp, void *owner, void *cfg, struct DunInfo *info) __asm__("FUN_0815ef8c");
 
-extern const char msg_malloc[] __asm__("s_08351244");
-extern const char str_codecHex[] __asm__("s_083511f8");
-extern const char msg_service[] __asm__("s_08351270");
-extern const char msg_component[] __asm__("s_08351294");
-extern const char msg_configMgr[] __asm__("s_083512b8");
-extern const char str_name[] __asm__("s_083512f0");
-extern const char msg_getName[] __asm__("s_083512f8");
-extern const char msg_nameLen[] __asm__("s_0835133c");
-extern const char msg_checkDef[] __asm__("s_0835137c");
-extern const char msg_strArray[] __asm__("s_083513a8");
-extern const char msg_codec[] __asm__("s_083513e0");
-extern const char msg_callbacks[] __asm__("s_08351418");
-extern char d_083a0907[] __asm__("d_083a0907");
+extern char gphonedev_writeCodecs[] __asm__("d_083b1a78");
 
 static __inline__ int sDun_CheckDefValues(struct Dun *m, void *cfg, const char *component)
 {
@@ -48,13 +36,13 @@ static __inline__ int sDun_CheckDefValues(struct Dun *m, void *cfg, const char *
     value = 0;
     if (cfg == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_configMgr);
-    } else if (ConfigMgr_GetValueStringDef(cfg, component, str_name, component, &value, &len) != 0) {
+        CDispatcher_SendError2Router(m->owner, "sDun_CheckDefValues(), invalid parameter \"pConfigMgr\".");
+    } else if (ConfigMgr_GetValueStringDef(cfg, component, "Name", component, &value, &len) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_getName);
+        CDispatcher_SendError2Router(m->owner, "sDun_CheckDefValues(), ConfigMgr_GetValueStringDef(Name) failed.");
     } else if (len > 63) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_nameLen);
+        CDispatcher_SendError2Router(m->owner, "sDun_CheckDefValues(), Dun name too long (max. 63 characters).");
     } else
         StarRec_PAL_strncpy(m->name, value, len);
     return ret;
@@ -69,30 +57,30 @@ int Dun_Init(struct Dun **pp, void *owner, void *cfg, struct DunInfo *info)
         ret = 1;
     else if ((m = internStarRec_PAL_malloc(sizeof(struct Dun))) == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(owner, msg_malloc);
+        CDispatcher_SendError2Router(owner, "Dun_Init(), StarRec_PAL_malloc() failed.");
     } else {
         StarRec_PAL_memset(m, 0, sizeof(struct Dun));
         m->info = info;
-        m->codecName = str_codecHex;
+        m->codecName = "CODEC_HEX";
         m->owner = owner;
         if (info->service == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_service);
+            CDispatcher_SendError2Router(owner, "Dun_Init(), invalid service name.");
         } else if (info->component == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_component);
+            CDispatcher_SendError2Router(owner, "Dun_Init(), invalid component name.");
         } else if (sDun_CheckDefValues(m, cfg, info->component) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_checkDef);
+            CDispatcher_SendError2Router(owner, "Dun_Init(),sDun_CheckDefValues() failed.");
         } else if (GCFStrArray_Init(&m->strArray) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_strArray);
-        } else if (StarRec_StrCodecMgrInit(&m->codecMgr, d_083a0907 + 0x11171) != 0) {
+            CDispatcher_SendError2Router(owner, "Dun_Init(), function call GCFStrArray_Init() failed.");
+        } else if (StarRec_StrCodecMgrInit(&m->codecMgr, gphonedev_writeCodecs) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_codec);
+            CDispatcher_SendError2Router(owner, "Dun_Init(), function StarRec_StrCodecMgrInit() failed.");
         } else if (Dun_RegisterCallbacks(m) == 1) {
             ret = 1;
-            CDispatcher_SendError2Router(owner, msg_callbacks);
+            CDispatcher_SendError2Router(owner, "Dun_Init(), Dun_RegisterCallbacks() failed.");
         } else
             *pp = m;
         if (ret == 1)

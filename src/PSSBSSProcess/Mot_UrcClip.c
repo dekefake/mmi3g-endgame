@@ -8,7 +8,7 @@ struct Mot {
 };
 
 void FUN_081a2578(void *c, char **p, int *status, int (*conv)(), struct MotClip **clip, int a, int b) __asm__("FUN_081a2578");
-int FUN_08046bc4() __asm__("FUN_08046bc4");
+int CSet_UCS2hex_To_UTF8();
 int FUN_081a240c(void *t) __asm__("FUN_081a240c");
 
 void Mot_UrcClip(struct Mot *d, char **p, int *status) __asm__("FUN_08191d74");
@@ -17,7 +17,7 @@ void Mot_UrcClip(struct Mot *d, char **p, int *status)
 {
     struct MotClip *clip = 0;
 
-    FUN_081a2578(d->clip, p, status, FUN_08046bc4, &clip, 0, 0);
+    FUN_081a2578(d->clip, p, status, CSet_UCS2hex_To_UTF8, &clip, 0, 0);
     if (clip != 0)
         FUN_081a240c(d->clcc);
     else

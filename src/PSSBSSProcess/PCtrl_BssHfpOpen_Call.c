@@ -21,30 +21,17 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int PCtrl_BssHfpError_fromStr(const char *s, void *out) __asm__("FUN_081495a4");
 int sPCtrl_BssHfpOpen_respDataDecompFunc(void *gcf, struct HfpOpen_resp *resp) __asm__("FUN_08143fc8");
 int PCtrl_BssHfpOpen_Call(struct PCtrl *p, int *pSvcHandle) __asm__("FUN_08143ed8");
-
-extern const char msg_hoSvcHandle[] __asm__("s_0833a810");
-extern const char str_hfpOpen[] __asm__("s_0833a84c");
-extern const char msg_hoInitFailed[] __asm__("s_0833a85c");
-extern const char msg_hoCallFailed[] __asm__("s_0833a8ac");
-extern const char msg_hoTimeout[] __asm__("s_0833a8e8");
-extern const char msg_hoSendFailed[] __asm__("s_0833a924");
-extern const char msg_hoDecompBadGcf[] __asm__("s_0833a968");
-extern const char id_error[] __asm__("s_0833a9b4");
-extern const char msg_hoErrorFailed[] __asm__("s_0833a9bc");
-extern const char msg_hoResultIdFailed[] __asm__("s_0833aa1c");
-extern const char id_handle[] __asm__("s_0833aa74");
-extern const char msg_hoHandleFailed[] __asm__("s_0833aa7c");
 
 int PCtrl_BssHfpOpen_Call(struct PCtrl *p, int *pSvcHandle)
 {
@@ -54,16 +41,17 @@ int PCtrl_BssHfpOpen_Call(struct PCtrl *p, int *pSvcHandle)
 
     if (p != 0) {
         if (pSvcHandle == 0)
-            CDispatcher_SendError2Router(p->owner, msg_hoSvcHandle);
+            CDispatcher_SendError2Router(p->owner, "PCtrl_BssHfpOpen_Call(), invalid parameter \"pSvcHandle\".");
         else {
             StarRec_PAL_memset(&resp, 0, sizeof(resp));
             resp.owner = p->owner;
             resp.handle = -1;
             resp.error = 4;
-            if (SysCallMgr_InitSysCallRespData(&sc, p->svc->router, str_hfpOpen, 0,
+            if (SysCallMgr_InitSysCallRespData(&sc, p->svc->router, "BSS_HFP_Open", 0,
                                                0, &resp,
                                                sPCtrl_BssHfpOpen_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(p->owner, msg_hoInitFailed);
+                CDispatcher_SendError2Router(p->owner,
+                    "PCtrl_BssHfpOpen_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 switch (SysCallMgr_Send(p->sysCallMgr, &sc, 10)) {
                 case 0:
@@ -71,13 +59,16 @@ int PCtrl_BssHfpOpen_Call(struct PCtrl *p, int *pSvcHandle)
                         ret = 0;
                         *pSvcHandle = resp.handle;
                     } else
-                        CDispatcher_SendError2Router(p->owner, msg_hoCallFailed);
+                        CDispatcher_SendError2Router(p->owner,
+                            "PCtrl_BssHfpOpen_Call(), system call BSS_HFP_Open failed.");
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(p->owner, msg_hoTimeout);
+                    CDispatcher_SendError2Router(p->owner,
+                        "PCtrl_BssHfpOpen_Call(), system call BSS_HFP_Open timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(p->owner, msg_hoSendFailed);
+                    CDispatcher_SendError2Router(p->owner,
+                        "PCtrl_BssHfpOpen_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }
@@ -98,16 +89,20 @@ int sPCtrl_BssHfpOpen_respDataDecompFunc(void *gcf, struct HfpOpen_resp *resp)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(resp->owner, msg_hoDecompBadGcf);
-    } else if (GCFStruct_GetIdentifier(gcf, id_error, &ident) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sPCtrl_BssHfpOpen_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(gcf, "error", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_hoErrorFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sPCtrl_BssHfpOpen_respDataDecompFunc(), function call GCFStruct_GetIdentifier(error) failed.");
     } else if (PCtrl_BssHfpError_fromStr(ident, &resp->error) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_hoResultIdFailed);
-    } else if (GCFStruct_GetInteger(gcf, id_handle, &handle) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sPCtrl_BssHfpOpen_respDataDecompFunc(), function call PCtrl_GetBssHfpResultID() failed.");
+    } else if (GCFStruct_GetInteger(gcf, "handle", &handle) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_hoHandleFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sPCtrl_BssHfpOpen_respDataDecompFunc(), function call GCFStruct_GetInteger(handle) failed.");
     } else {
         resp->handle = *handle;
         asm volatile ("" : : "r" (busy));

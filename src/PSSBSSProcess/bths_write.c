@@ -20,12 +20,12 @@ struct bths_sniff {
     unsigned int intv;
 };
 
-extern struct bths_conn bths_conns[4] __asm__("d_083b8bb4");
+struct bths_conn bths_conns[4] __asm__("d_083b8bb4");
 
 int btser_setSniff(int mode, unsigned int intv) __asm__("FUN_0820c05c");
 int btser_setMode(struct btser *s, int mode) __asm__("FUN_0820c0cc");
 int btser_send(struct btser *s, void *buf, unsigned short len) __asm__("FUN_0820bf70");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int btser_ctlOn(struct btser *s) __asm__("FUN_0820beec");
 int btser_connect(struct btser *s, const char *addr) __asm__("FUN_0820c530");
 int btser_disconnect(struct btser *s) __asm__("FUN_0820bf48");

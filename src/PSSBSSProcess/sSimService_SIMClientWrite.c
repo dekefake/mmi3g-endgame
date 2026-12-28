@@ -10,16 +10,11 @@ struct sSimService {
     const char *codec;
 };
 
-int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out, int *outLen) __asm__("FUN_08049244");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out, int *outLen) __asm__("StarRec_StrCodecMgrEncode");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 int sSimService_SendWriteCall(struct sSimService *s, int handle, const char *dst, const char *data) __asm__("FUN_08156720");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-
-extern const char msg_invalidParam[] __asm__("s_0834fb00");
-extern const char msg_callocFailed[] __asm__("s_0834fb34");
-extern const char msg_encodeFailed[] __asm__("s_0834fb70");
-extern const char msg_writeCallFailed[] __asm__("s_0834fbb4");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 int sSimService_SIMClientWrite(struct sSimService *s, const char *data, int len) __asm__("FUN_08156c8c");
 
@@ -33,20 +28,20 @@ int sSimService_SIMClientWrite(struct sSimService *handle, const char *data, int
     if (handle == 0)
         ret = -1;
     else if (s = handle, data == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_invalidParam);
+        CDispatcher_SendError2Router(s->owner, "sSimService_SIMClientWrite(): invalid parameter.");
         ret = -1;
     } else {
         if (StarRec_StrCodecMgrEncode(s->codecMgr, s->codec, data, len, 0, &outLen) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_encodeFailed);
+            CDispatcher_SendError2Router(s->owner, "sSimService_SIMClientWrite(): StarRec_StrCodecMgrEncode() failed.");
             ret = -1;
         } else if ((buf = internStarRec_PAL_calloc(outLen, 1)) == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_callocFailed);
+            CDispatcher_SendError2Router(s->owner, "sSimService_SIMClientWrite(): StarRec_PAL_calloc() failed.");
             ret = -1;
         } else if (StarRec_StrCodecMgrEncode(s->codecMgr, s->codec, data, len, buf, &outLen) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_encodeFailed);
+            CDispatcher_SendError2Router(s->owner, "sSimService_SIMClientWrite(): StarRec_StrCodecMgrEncode() failed.");
             ret = -1;
         } else if (sSimService_SendWriteCall(s, s->writeHandle, s->writeDst, buf) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_writeCallFailed);
+            CDispatcher_SendError2Router(s->owner, "sSimService_SIMClientWrite(): sSimService_SendWriteCall() failed.");
             ret = -1;
         } else {
             ret = len;

@@ -1,6 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GPhoneSrv;
-struct PscStep;
+struct PscStep {
+    unsigned short id;
+    char *cmd;
+    void (*cb)(void *d, unsigned int status);
+    unsigned short delay;
+    unsigned int arg;
+    unsigned int timeout;
+};
 
 struct PscJob {
     void *list;
@@ -45,8 +52,6 @@ struct Psc {
     unsigned char f10d1;
 };
 
-extern const struct PscStep Psc_InitSteps[] __asm__("d_083b38a8");
-
 unsigned short Psc_FrameType(unsigned char *f) __asm__("FUN_08185ea8");
 unsigned short Psc_StartJob(struct Psc *d, void *job, const struct PscStep *step) __asm__("FUN_08181a64");
 void Psc_ResetState(struct Psc *d, unsigned char sim) __asm__("FUN_08185c84");
@@ -55,13 +60,20 @@ void Psc_SetParam9(struct Psc *d, int v) __asm__("FUN_08180c00");
 int GPhoneSrv_SetParam14(struct GPhoneSrv *s, int a, int b) __asm__("FUN_0815afac");
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
 void Psc_InitSeqStep(struct Psc *d, unsigned int status) __asm__("FUN_08181b10");
-unsigned int StarRec_PAL_GetTickCount(void) __asm__("FUN_080490bc");
+unsigned int StarRec_PAL_GetTickCount(void) __asm__("StarRec_PAL_getCurrentTime");
 int GPhoneTask_GetCurrent(void *l, struct PscJob **out) __asm__("FUN_08163820");
 int GPhoneTask_Remove(void *l, struct PscJob *job, unsigned int delay) __asm__("FUN_08163518");
 int GPhoneTask_Restart(void *l, struct PscJob *j) __asm__("FUN_081635b0");
 int PscJob_GetCb(struct PscJob *job, void (**cb)(struct Psc *d, unsigned int status)) __asm__("FUN_081a19a8");
 
 int Psc_HandleFrame(struct Psc *d, unsigned char *f) __asm__("FUN_08185ec8");
+
+void Psc_ReadyDone() __asm__("FUN_08180f94");
+
+struct PscStep Psc_InitSteps[] __asm__("d_083b38a8") = {
+    { 0, "", Psc_ReadyDone, 100, 0, 1000 },
+    { 0 },
+};
 
 int Psc_HandleFrame(struct Psc *d, unsigned char *f)
 {

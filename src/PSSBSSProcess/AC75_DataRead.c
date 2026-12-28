@@ -21,7 +21,7 @@ struct AC75 {
 };
 
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int FUN_081672e4(void *t, char *cmd, int a, int b, int c, void (*cb)(struct AC75 *, unsigned int), struct AC75 *d) __asm__("FUN_081672e4");
 void AC75_AuxReqDone(struct AC75 *d, unsigned int status) __asm__("FUN_08168d44");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");

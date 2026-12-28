@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dmldevlist.h"
 
-extern const char dml_modeWb[] __asm__("d_08240764");
-
 int DmlMgrDeviceList_Save(void *list, const char *path)
 {
     struct DmlMgrDeviceList *l = list;
@@ -18,7 +16,7 @@ int DmlMgrDeviceList_Save(void *list, const char *path)
     else if (path == 0)
         ret = 3;
     else {
-        fp = StarRec_PAL_fopen(path, dml_modeWb);
+        fp = StarRec_PAL_fopen(path, "wb");
         if (fp == 0)
             ret = 1;
         else {

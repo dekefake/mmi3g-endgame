@@ -7,9 +7,9 @@ struct SmsUserData {
     int udl;
 };
 
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-int gsm0_To_utf8(const unsigned char *src, int srcLen, char *dst, unsigned int dstLen) __asm__("FUN_08046e9c");
-int CSet_UCS2_To_UTF8(const unsigned char *src, int srcLen, char *dst, unsigned int dstLen) __asm__("FUN_0804791c");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+int gsm0_To_utf8(const unsigned char *src, int srcLen, char *dst, unsigned int dstLen) __asm__("gsm0_To_utf8");
+int CSet_UCS2_To_UTF8(const unsigned char *src, int srcLen, char *dst, unsigned int dstLen) __asm__("CSet_UCS2_To_UTF8");
 int SmsPdu_DcsAlphabet(int dcs, int *alphabet) __asm__("FUN_0815a16e");
 int SmsPdu_Unpack7bit(const unsigned char *src, unsigned int srcLen, unsigned int skip, unsigned char *dst,
                       unsigned int dstLen) __asm__("FUN_0815a468");

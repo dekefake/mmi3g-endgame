@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
-int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
+int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 
 int smlp_GetField(const char *buf, const char *key, const char **val, int *len) __asm__("FUN_080b2174");
 

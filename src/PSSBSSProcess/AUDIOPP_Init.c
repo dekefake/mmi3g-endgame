@@ -1,13 +1,23 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-delete-null-pointer-checks */
 #include "audiopp.h"
 
-extern const char msg_calloc_component[] __asm__("s_0838522c");
-extern const char msg_calloc_instance[] __asm__("s_08385268");
-extern const char msg_register_callbacks[] __asm__("s_083852a4");
-extern const char msg_logic_open[] __asm__("s_083852d8");
-extern struct audiopp_callback audiopp_callbacks[] __asm__("d_083b65f0");
-
 int AUDIOPP_Init(struct audiopp_module **out, void *owner, void *config, void **dispatcher) __asm__("FUN_081d3e24");
+
+void AudioPP_callSetModeCb() __asm__("FUN_081d47dc");
+void AudioPP_callGetParamCb() __asm__("FUN_081d46a4");
+void AudioPP_callSetParamCb() __asm__("FUN_081d4554");
+
+struct audiopp_callback audiopp_callbacks[] __asm__("d_083b65f0") = {
+    { "AudioPP_SetMode",
+        "mode:[AUDIOPP_MODE_MUTE_MIC,AUDIOPP_MODE_MUTE_SPEAKER,AUDIOPP_MODE_MUTE_BOTH,AUDIOPP_MODE_CONNECTED,AUDIOPP_MODE_INVALID]",
+        "result:[AUDIOPP_OK,AUDIOPP_ERROR,AUDIOPP_ERROR_BUSY]", AudioPP_callSetModeCb },
+    { "AudioPP_GetParam",
+        "param_id:[AUDIOPP_PARAM_IDLE_TC,AUDIOPP_PARAM_SEND_TC,AUDIOPP_PARAM_SEND_ADJ,AUDIOPP_PARAM_SND_MULT,AUDIOPP_PARAM_SNDGAIN,AUDIOPP_PARAM_REFGAIN,AUDIOPP_PARAM_OMS_AGGRES,AUDIOPP_PARAM_DELAY_BUFF,AUDIOPP_PARAM_DBTBL0]",
+        "param:STRING,result:[AUDIOPP_OK,AUDIOPP_ERROR,AUDIOPP_ERROR_BUSY]", AudioPP_callGetParamCb },
+    { "AudioPP_SetParam", "param_id:STRING,param:STRING", "result:[AUDIOPP_OK,AUDIOPP_ERROR,AUDIOPP_ERROR_BUSY]",
+        AudioPP_callSetParamCb },
+    { 0 },
+};
 
 static inline int audiopp_registerCallbacks(struct audiopp_module *self)
 {
@@ -84,7 +94,7 @@ int AUDIOPP_Init(struct audiopp_module **out, void *owner, void *config, void **
         return 1;
     m = internStarRec_PAL_calloc(1, sizeof *m);
     if (m == 0) {
-        CDispatcher_SendError2Router(owner, msg_calloc_component);
+        CDispatcher_SendError2Router(owner, "AUDIOPP_Init(): StarRec_PAL_calloc( t_Component ) failed.");
         ret = 1;
     } else {
         m->owner = owner;
@@ -93,7 +103,7 @@ int AUDIOPP_Init(struct audiopp_module **out, void *owner, void *config, void **
         m->count = 1;
         m->instances = internStarRec_PAL_calloc(1, sizeof *m->instances);
         if (m->instances == 0) {
-            CDispatcher_SendError2Router(owner, msg_calloc_instance);
+            CDispatcher_SendError2Router(owner, "AUDIOPP_Init(): StarRec_PAL_calloc( t_Instance ) failed.");
             internStarRec_PAL_free(m);
             ret = 1;
         } else {
@@ -110,7 +120,7 @@ int AUDIOPP_Init(struct audiopp_module **out, void *owner, void *config, void **
                 m->instances = 0;
                 internStarRec_PAL_free(m);
             } else if (audiopp_registerCallbacks(m) != 0) {
-                CDispatcher_SendError2Router(owner, msg_register_callbacks);
+                CDispatcher_SendError2Router(owner, "AUDIOPP_Init(): audiopp_registerCallbacks() failed.");
                 StarRec_StrCodecMgrDeInit(&m->codec);
                 internStarRec_PAL_free(m->instances);
                 m->instances = 0;
@@ -125,7 +135,7 @@ int AUDIOPP_Init(struct audiopp_module **out, void *owner, void *config, void **
                     m->instances = 0;
                     internStarRec_PAL_free(m);
                 } else if (AudioPP_logic_Open((void (*)(int, void *, const char *))AudioPP_callback, inst) != 0) {
-                    CDispatcher_SendError2Router(owner, msg_logic_open);
+                    CDispatcher_SendError2Router(owner, "AUDIOPP_Init(): AudioPP_logic_Open() failed.");
                     StarRec_StrCodecMgrDeInit(&m->codec);
                     internStarRec_PAL_free(m->instances);
                     m->instances = 0;

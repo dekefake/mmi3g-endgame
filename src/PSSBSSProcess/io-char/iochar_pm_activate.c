@@ -1,7 +1,7 @@
 /* cflags: -gcc=2.95 -O -fno-delayed-branch */
 #include "iochar.h"
 
-extern int pmd_power_activate(pmd_attr_t *pmd, unsigned flags) __asm__("FUN_0823acc0");
+extern int pmd_power_activate(pmd_attr_t *pmd, unsigned flags) __asm__("pmd_activate");
 
 int iochar_pm_activate(TTYDEV *dev, unsigned flags)
 {

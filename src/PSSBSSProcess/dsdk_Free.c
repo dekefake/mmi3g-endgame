@@ -4,9 +4,9 @@ struct dsdk_thr {
     void *thread;
 };
 
-int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadDeInit(void **t) __asm__("FUN_08046a58");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadDeInit(void **t) __asm__("StarRec_PAL_ThreadDeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int dsdk_Free(struct dsdk_thr **pp) __asm__("FUN_080905a0");
 

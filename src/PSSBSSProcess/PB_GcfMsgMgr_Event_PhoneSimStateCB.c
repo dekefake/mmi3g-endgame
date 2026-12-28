@@ -12,15 +12,11 @@ struct PB_simStateData {
     int simState;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
 int Phonebook_GetControlMode(struct PB *m) __asm__("FUN_08053858");
 int PB_Availability_EventV2(struct PB *m, int value) __asm__("FUN_080595a4");
-
-extern const char msg_availFailed[] __asm__("s_0824db8c");
-extern const char msg_aborted[] __asm__("s_0824dbd4");
-extern const char msg_discarded[] __asm__("s_0824dc1c");
 
 void PB_GcfMsgMgr_Event_PhoneSimStateCB(void *pCtx, int cmd) __asm__("FUN_0805403c");
 
@@ -39,14 +35,17 @@ void PB_GcfMsgMgr_Event_PhoneSimStateCB(void *pCtx, int cmd)
                     d->m->simReady = 0;
                 if (d->m->simState != d->simState) {
                     if (PB_Availability_EventV2(d->m, d->m->simReady) != 0)
-                        CDispatcher_SendError2Router(d->m->owner, msg_availFailed);
+                        CDispatcher_SendError2Router(d->m->owner,
+                            "PB_GcfMsgMgr_Event_PhoneSimStateCB(), PB_Availability_EventV2() failed.");
                 }
             }
             d->m->simState = d->simState;
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(d->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(d->m->owner,
+                "PB_GcfMsgMgr_Event_PhoneSimStateCB(), event PHONE_EV_SIMSTATE aborted.");
         else
-            CDispatcher_SendInfo2Router(d->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(d->m->owner,
+                "PB_GcfMsgMgr_Event_PhoneSimStateCB(), event PHONE_EV_SIMSTATE discarded.");
     }
     StarRec_PAL_MemFree(d);
 }

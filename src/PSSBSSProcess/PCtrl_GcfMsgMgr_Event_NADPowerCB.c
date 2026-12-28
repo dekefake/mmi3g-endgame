@@ -32,9 +32,9 @@ struct PCtrl_NADPowerEvent {
     int state;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPCtrl_GetInstBySvcType(struct PCtrl *pc, int type, struct PCtrl_Inst **pp) __asm__("FUN_0814032c");
 int PCtrl_PhoneDisconnected_Event(struct PCtrl *pc, struct PCtrl_Inst *inst) __asm__("FUN_08146ba0");
 int sPCtrl_Disconnect(struct PCtrl *pc, struct PCtrl_Inst *inst, int type, int *out) __asm__("FUN_08140394");
@@ -44,16 +44,6 @@ int PCtrl_PhoneDeSelectModel_Call(struct PCtrl *pc, struct PCtrl_Inst *inst) __a
 int PCtrl_NetAccessSetPhonePower_Call(struct PCtrl *pc, const char *state) __asm__("FUN_081475dc");
 void PCtrlDump(struct PCtrl *pc) __asm__("FUN_081414bc");
 void PCtrl_GcfMsgMgr_Event_NADPowerCB(void *pEvt, int cmd) __asm__("FUN_08143450");
-
-extern const char str_on[] __asm__("d_08339c3b+1");
-extern const char msg_npServiceCfg[] __asm__("s_08339b14");
-extern const char msg_npPhoneDisc[] __asm__("s_08339b64");
-extern const char msg_npDisconnect[] __asm__("s_08339bb0");
-extern const char msg_npPhoneDisc2[] __asm__("s_08339bf0");
-extern const char msg_npNotOpened[] __asm__("s_08339c40");
-extern const char msg_npNoNad[] __asm__("s_08339cbc");
-extern const char msg_npAborted[] __asm__("s_08339d3c");
-extern const char msg_npDiscarded[] __asm__("s_08339d8c");
 
 void PCtrl_GcfMsgMgr_Event_NADPowerCB(void *pEvt, int cmd)
 {
@@ -95,15 +85,18 @@ void PCtrl_GcfMsgMgr_Event_NADPowerCB(void *pEvt, int cmd)
                             sPCtrl_GetInstBySvcType(e->pc, 3, &inst);
                             if (inst != 0) {
                                 if (inst->service == 0) {
-                                    CDispatcher_SendError2Router(e->pc->owner, msg_npServiceCfg);
+                                    CDispatcher_SendError2Router(e->pc->owner,
+                                        "PCtrl_GcfMsgMgr_Event_NADPowerCB(), invalid parameter \"pInstData->pServiceCfg\".");
                                     PCtrlDump(e->pc);
                                 } else {
                                     handle = inst->gapHandle;
                                     if (PCtrl_PhoneDisconnected_Event(e->pc, inst) != 0)
-                                        CDispatcher_SendError2Router(e->pc->owner, msg_npPhoneDisc);
+                                        CDispatcher_SendError2Router(e->pc->owner,
+                                            "PCtrl_GcfMsgMgr_Event_NADPowerCB(), PCtrl_PhoneDisconnected_Event() failed.");
                                     ret = sPCtrl_Disconnect(e->pc, inst, 3, &out);
                                     if (ret != 0)
-                                        CDispatcher_SendError2Router(e->pc->owner, msg_npDisconnect);
+                                        CDispatcher_SendError2Router(e->pc->owner,
+                                            "PCtrl_GcfMsgMgr_Event_NADPowerCB(), sPCtrl_Disconnect() failed.");
                                     if (PCtrl_BSSServiceDisconnected_Call(e->pc, handle, 4, ret == 0) == 0)
                                         inst->gapHandle = -1;
                                 }
@@ -111,33 +104,40 @@ void PCtrl_GcfMsgMgr_Event_NADPowerCB(void *pEvt, int cmd)
                             sPCtrl_GetInstBySvcType(e->pc, 6, &inst);
                             if (inst != 0) {
                                 if (inst->service == 0) {
-                                    CDispatcher_SendError2Router(e->pc->owner, msg_npServiceCfg);
+                                    CDispatcher_SendError2Router(e->pc->owner,
+                                        "PCtrl_GcfMsgMgr_Event_NADPowerCB(), invalid parameter \"pInstData->pServiceCfg\".");
                                     PCtrlDump(e->pc);
                                 } else {
                                     handle = inst->gapHandle;
                                     if (PCtrl_PhoneDisconnected_Event(e->pc, inst) != 0)
-                                        CDispatcher_SendError2Router(e->pc->owner, msg_npPhoneDisc2);
+                                        CDispatcher_SendError2Router(e->pc->owner,
+                                            "PCtrl_GcfMsgMgr_Event_NADPowerCB), PCtrl_PhoneDisconnected_Event() failed.");
                                     ret = sPCtrl_Disconnect(e->pc, inst, 6, &out);
                                     if (ret != 0)
-                                        CDispatcher_SendError2Router(e->pc->owner, msg_npDisconnect);
+                                        CDispatcher_SendError2Router(e->pc->owner,
+                                            "PCtrl_GcfMsgMgr_Event_NADPowerCB(), sPCtrl_Disconnect() failed.");
                                     if (PCtrl_BSSServiceDisconnected_Call(e->pc, handle, 4, ret == 0) == 0)
                                         inst->gapHandle = -1;
                                 }
                             }
                             if (nad->power == -1)
-                                PCtrl_NetAccessSetPhonePower_Call(e->pc, str_on);
+                                PCtrl_NetAccessSetPhonePower_Call(e->pc, "ON");
                             e->pc->f58 = 0;
                         }
                     }
                 } else
-                    CDispatcher_SendInfo2Router(e->pc->owner, msg_npNotOpened);
+                    CDispatcher_SendInfo2Router(e->pc->owner,
+                        "PCtrl_GcfMsgMgr_Event_NADPowerCB(), event NET_ACCESS_EV_PHONE_POWER will be ignored, because phone instance isn't opened.");
                 nad->power = 0;
             } else
-                CDispatcher_SendInfo2Router(e->pc->owner, msg_npNoNad);
+                CDispatcher_SendInfo2Router(e->pc->owner,
+                    "PCtrl_GcfMsgMgr_Event_NADPowerCB(), event NET_ACCESS_EV_PHONE_POWER will be ignored, because no NAD phone instance was found.");
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(e->pc->owner, msg_npAborted);
+            CDispatcher_SendInfo2Router(e->pc->owner,
+                "PCtrl_GcfMsgMgr_Event_NADPowerCB(), event NET_ACCESS_EV_PHONE_POWER aborted.");
         else
-            CDispatcher_SendInfo2Router(e->pc->owner, msg_npDiscarded);
+            CDispatcher_SendInfo2Router(e->pc->owner,
+                "PCtrl_GcfMsgMgr_Event_NADPowerCB(), event NET_ACCESS_EV_PHONE_POWER discarded.");
     }
     internStarRec_PAL_free(e);
 }

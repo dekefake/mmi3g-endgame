@@ -24,8 +24,6 @@ struct Ecall {
     int err;
 };
 
-extern char empty[] __asm__("d_08359f9f+1");
-
 int GPhoneSrv_Complete(struct GPhoneSrv *d, struct GPhoneReq *req, struct GPhoneParam *p) __asm__("FUN_0815b8ec");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetState(struct GPhoneSrv *d) __asm__("FUN_0815b32c");
@@ -55,11 +53,11 @@ void Ecall_SimInfoDone(struct Ecall *d, unsigned int status)
         switch (d->req.code) {
         case 46:
             if (GPhoneSrv_GetState(d->srv) == 2)
-                GPhoneSrv_SetImsi(d->srv, empty);
+                GPhoneSrv_SetImsi(d->srv, "");
             break;
         case 45:
             if (GPhoneSrv_GetState(d->srv) == 2)
-                GPhoneSrv_SetStrB(d->srv, empty);
+                GPhoneSrv_SetStrB(d->srv, "");
             break;
         }
         GPhoneSrv_Dispatch(d->srv, req, 3, d->err);

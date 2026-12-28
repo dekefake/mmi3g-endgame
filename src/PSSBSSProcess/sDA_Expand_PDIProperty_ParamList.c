@@ -12,14 +12,10 @@ struct PDIPropertyParam {
     int *List;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StringList_Append(void *list, const char *s) __asm__("FUN_08046a3c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StringList_Append(void *list, const char *s) __asm__("GCFStruct_AppendStringListFV");
 int sDA_Expand_PDIProperty_ParamList(struct DataAccess *da, struct PDIPropertyParam *pPropertyParam,
                                      void *pFVParamList) __asm__("FUN_080bc568");
-
-extern const char msg_badResponse[] __asm__("s_082dd100");
-extern const char msg_badParamList[] __asm__("s_082dd144");
-extern const char msg_badList[] __asm__("s_082dd18c");
 
 int sDA_Expand_PDIProperty_ParamList(struct DataAccess *da, struct PDIPropertyParam *pPropertyParam,
                                      void *pFVParamList)
@@ -35,13 +31,15 @@ int sDA_Expand_PDIProperty_ParamList(struct DataAccess *da, struct PDIPropertyPa
         ret = 1;
     else if (pPropertyParam == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_badResponse);
+        CDispatcher_SendError2Router(da->owner, "sDA_Expand_PDIProperty_ParamList(), invalid Parameter [pResponse].");
     } else if (pFVParamList == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_badParamList);
+        CDispatcher_SendError2Router(da->owner,
+            "sDA_Expand_PDIProperty_ParamList(), invalid Parameter [pFVParamList].");
     } else if (pPropertyParam->List == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_badList);
+        CDispatcher_SendError2Router(da->owner,
+            "sDA_Expand_PDIProperty_ParamList(), invalid Parameter [pPropertyParam->List].");
     } else {
         for (; pPropertyParam->List[i] != -1 && i < 10; i++) {
             param = 0;

@@ -35,10 +35,6 @@ struct AC75 {
     char job3[4];
 };
 
-extern char s_escCr[] __asm__("d_0835580f+1");
-extern char s_cusd2[] __asm__("s_08355804");
-extern char s_at[] __asm__("d_08355518");
-
 int FUN_081a511c(void *u) __asm__("FUN_081a511c");
 int GPhoneJob_GetId(void *j) __asm__("FUN_081673e0");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
@@ -63,20 +59,20 @@ void AC75_AbortReq(struct AC75 *d, struct GPhoneReq *r)
             if (FUN_081a511c(d->ussd) != 0) {
                 if (GPhoneJob_GetId(d->job) == 0) {
                     GPhoneJob_Finish(d->job, 1, 0);
-                    if (GPhoneJob_Start(d->job, s_cusd2, 500, 0, 30000, AC75_ReqCancel, d) != 0) {
+                    if (GPhoneJob_Start(d->job, "AT+CUSD=2\r", 500, 0, 30000, AC75_ReqCancel, d) != 0) {
                         GPhoneSrv_Dispatch(d->srv, r, 5, 0);
                         __asm__ volatile ("" : : "r" (fl));
                     }
                 } else
-                    GPhoneSrv_Write(d->srv, s_escCr, d->ch);
+                    GPhoneSrv_Write(d->srv, "\033\r", d->ch);
                 fl->ussdAbort = 1;
                 return;
             }
         } else {
             if (GPhoneJob_GetState(d->job) == 3) {
-                GPhoneSrv_Write(d->srv, s_escCr, d->ch);
+                GPhoneSrv_Write(d->srv, "\033\r", d->ch);
                 if (GPhoneJob_GetState(d->chJob[d->ch]) == 0
-                    && GPhoneJob_Start(d->chJob[d->ch], s_at, 5000, 0, 2000, (void *)fl, (void *)fl) != 0)
+                    && GPhoneJob_Start(d->chJob[d->ch], "AT\r", 5000, 0, 2000, (void *)fl, (void *)fl) != 0)
                     GPhoneSrv_Dispatch(d->srv, r, 5, 0);
             } else
                 GPhoneJob_Finish(d->job, 1, 0);
@@ -84,18 +80,18 @@ void AC75_AbortReq(struct AC75 *d, struct GPhoneReq *r)
         }
     } else if (r->arg == d->cur2) {
         if (GPhoneJob_GetState(d->job2) == 3) {
-            GPhoneSrv_Write(d->srv, s_escCr, d->ch2);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch2);
             if (GPhoneJob_GetState(d->chJob[d->ch2]) == 0
-                && GPhoneJob_Start(d->chJob[d->ch2], s_at, 5000, 0, 2000, (void *)fl, (void *)fl) != 0)
+                && GPhoneJob_Start(d->chJob[d->ch2], "AT\r", 5000, 0, 2000, (void *)fl, (void *)fl) != 0)
                 GPhoneSrv_Dispatch(d->srv, r, 5, 0);
         } else
             GPhoneJob_Finish(d->job2, 1, 0);
         return;
     } else if (r->arg == d->cur3) {
         if (GPhoneJob_GetState(d->job3) == 3) {
-            GPhoneSrv_Write(d->srv, s_escCr, d->ch2);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch2);
             if (GPhoneJob_GetState(d->chJob[d->ch2]) == 0
-                && GPhoneJob_Start(d->chJob[d->ch2], s_at, 5000, 0, 2000, 0, 0) != 0)
+                && GPhoneJob_Start(d->chJob[d->ch2], "AT\r", 5000, 0, 2000, 0, 0) != 0)
                 GPhoneSrv_Dispatch(d->srv, r, 5, 0);
         } else
             GPhoneJob_Finish(d->job3, 1, 0);

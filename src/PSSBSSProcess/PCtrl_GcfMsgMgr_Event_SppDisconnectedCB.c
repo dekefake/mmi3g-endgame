@@ -18,9 +18,9 @@ struct PCtrl_SppEvent {
     int reason;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPCtrl_GetInstBySvcHandle(struct PCtrl_Owner *o, int type, int svc, struct PCtrl_Inst **inst) __asm__("FUN_08140840");
 int PCtrl_PhoneDisconnected_Event(struct PCtrl_Owner *o, struct PCtrl_Inst *inst) __asm__("FUN_08146ba0");
 int sPCtrl_Disconnect(struct PCtrl_Owner *o, struct PCtrl_Inst *inst, int type, int *out) __asm__("FUN_08140394");
@@ -28,13 +28,6 @@ int PCtrl_BSSServiceDisconnected_Call(struct PCtrl_Owner *o, int handle, int rea
 
 void PCtrlDump(struct PCtrl_Owner *o) __asm__("FUN_081414bc");
 void PCtrl_GcfMsgMgr_Event_SppDisconnectedCB(void *pEvt, int type) __asm__("FUN_081428a0");
-
-extern const char msg_getInst[] __asm__("s_08338a90");
-extern const char msg_invalidService[] __asm__("s_08338ae0");
-extern const char msg_phoneDisc[] __asm__("s_08338b1c");
-extern const char msg_disconnect[] __asm__("s_08338b70");
-extern const char msg_aborted[] __asm__("s_08338bb8");
-extern const char msg_discarded[] __asm__("s_08338c0c");
 
 void PCtrl_GcfMsgMgr_Event_SppDisconnectedCB(void *pEvt, int type)
 {
@@ -50,27 +43,33 @@ void PCtrl_GcfMsgMgr_Event_SppDisconnectedCB(void *pEvt, int type)
     if (e->owner != 0) {
         if (type == 1) {
             if (sPCtrl_GetInstBySvcHandle(e->owner, 2, e->svcHandle, &inst) != 0) {
-                CDispatcher_SendError2Router(e->owner->router, msg_getInst);
+                CDispatcher_SendError2Router(e->owner->router,
+                    "PCtrl_GcfMsgMgr_Event_SppDisconnectedCB(), sPCtrl_GetInstBySvcHandle() failed.");
                 PCtrlDump(e->owner);
             } else if (inst->service == 0) {
-                CDispatcher_SendError2Router(e->owner->router, msg_invalidService);
+                CDispatcher_SendError2Router(e->owner->router,
+                    "PCtrl_GcfMsgMgr_Event_SppDisconnectedCB(), invalid service.");
                 PCtrlDump(e->owner);
             } else {
                 if (PCtrl_PhoneDisconnected_Event(e->owner, inst) != 0)
-                    CDispatcher_SendError2Router(e->owner->router, msg_phoneDisc);
+                    CDispatcher_SendError2Router(e->owner->router,
+                        "PCtrl_GcfMsgMgr_Event_SppDisconnectedCB(), PCtrl_PhoneDisconnected_Event() failed.");
                 inst->connected = 0;
                 reason = e->reason;
                 handle = inst->handle;
                 err = sPCtrl_Disconnect(e->owner, inst, 2, &out);
                 if (err != 0)
-                    CDispatcher_SendError2Router(e->owner->router, msg_disconnect);
+                    CDispatcher_SendError2Router(e->owner->router,
+                        "PCtrl_GcfMsgMgr_Event_SppDisconnectedCB(), sPCtrl_Disconnect() failed.");
                 if (PCtrl_BSSServiceDisconnected_Call(e->owner, handle, reason, err == 0) == 0)
                     inst->handle = -1;
             }
         } else if (type == 2)
-            CDispatcher_SendInfo2Router(e->owner->router, msg_aborted);
+            CDispatcher_SendInfo2Router(e->owner->router,
+                "PCtrl_GcfMsgMgr_Event_SppDisconnectedCB(), event BSS_SPPCRD_DISCONNECTED aborted.");
         else
-            CDispatcher_SendInfo2Router(e->owner->router, msg_discarded);
+            CDispatcher_SendInfo2Router(e->owner->router,
+                "PCtrl_GcfMsgMgr_Event_SppDisconnectedCB(), event BSS_SPPCRD_DISCONNECTED discarded.");
     }
     internStarRec_PAL_free(e);
 }

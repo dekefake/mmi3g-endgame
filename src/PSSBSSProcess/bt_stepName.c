@@ -8,9 +8,9 @@ struct bt_name_event {
     int pad[3];
 };
 
-extern long bt_nameState __asm__("d_083b69e0");
-
 int bt_stepName(int id) __asm__("FUN_081d6d2c");
+
+long bt_nameState __asm__("d_083b69e0") = 0;
 
 int bt_stepName(int id)
 {

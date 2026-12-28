@@ -7,7 +7,7 @@ void a2dp_q0Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_08206de4
 void a2dp_q2Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_082072e8");
 void a2dp_q3Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_082080c8");
 void a2dp_connData(struct a2dp_conn *c, void *arg) __asm__("FUN_08203680");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int sbc_decode(struct sbc *s, unsigned char *in, unsigned short len, unsigned short *used, struct sbc_buf *out,
                unsigned short mtu) __asm__("FUN_08215c2c");
 unsigned short sbc_frameLen(void *s) __asm__("FUN_0821546c");

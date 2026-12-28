@@ -14,10 +14,8 @@ struct dsdk {
     unsigned short f184;
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio) __asm__("FUN_08048770");
-
-extern const char s_threadName[] __asm__("s_082a5c98");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio) __asm__("StarRec_PAL_ThreadInit");
 
 int dsdk_Create(struct dsdk **pp, void *cb, void *arg, int prio) __asm__("FUN_0809050c");
 
@@ -42,7 +40,7 @@ int dsdk_Create(struct dsdk **pp, void *cb, void *arg, int prio)
         (*pp)->f84 = 0;
         (*pp)->f17c = 0;
         (*pp)->f180 = 0;
-        ret = StarRec_PAL_ThreadInit(&(*pp)->thread, s_threadName, prio) == 0;
+        ret = StarRec_PAL_ThreadInit(&(*pp)->thread, "DataSync SDK Thread", prio) == 0;
     }
     return ret;
 }

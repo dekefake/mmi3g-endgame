@@ -12,19 +12,11 @@ struct Dun {
     int open;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int Dun_Common_SysCallResp(struct Dun *m, void *resp, const char *name, const char *value) __asm__("FUN_08166834");
 void sDun_ClearChannel(struct DunChannel *c) __asm__("FUN_081667f8");
-
-extern const char str_paramError[] __asm__("s_0835449c");
-extern const char msg_noCall[] __asm__("s_083544b8");
-extern const char msg_badType[] __asm__("s_083544f4");
-extern const char msg_respHeader[] __asm__("s_08354524");
-extern const char str_ok[] __asm__("s_08354570");
-extern const char str_result[] __asm__("s_08354580");
-extern const char msg_resp[] __asm__("s_08354588");
 
 int sDun_Close_SysCallCB(struct Dun *s, int *call) __asm__("FUN_081668d0");
 
@@ -33,26 +25,28 @@ int sDun_Close_SysCallCB(struct Dun *s, int *call)
     struct Dun *m = s;
     int ret = 0;
     void *resp = 0;
-    const char *result = str_paramError;
+    const char *result = "DUN_RESULT_PARAMETER_ERROR";
 
     if (m == 0)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner, "sDun_Close_SysCallCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (call[0] != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sDun_Close_SysCallCB(), invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respHeader);
+        CDispatcher_SendError2Router(m->owner,
+            "sDun_Close_SysCallCB(), function call GCFStruct_CreateRespHeader() failed");
     }
     if (ret != 1)
-        result = str_ok;
-    if (Dun_Common_SysCallResp(m, resp, str_result, result) != 0) {
+        result = "DUN_RESULT_OK";
+    if (Dun_Common_SysCallResp(m, resp, "result", result) != 0) {
         ret = 1;
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(m->owner, msg_resp);
+        CDispatcher_SendError2Router(m->owner,
+            "sDun_Close_SysCallCB(), function call Dun_Common_SysCallResp() failed.");
     }
     m->open = 0;
     sDun_ClearChannel(&m->ch1);

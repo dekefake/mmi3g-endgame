@@ -1,8 +1,8 @@
 /* cflags: -gcc=2.95 -O -fno-delayed-branch */
 #include "iochar.h"
 
-extern int pmd_lock_exclusive(pmd_attr_t *pmd) __asm__("FUN_0823b140");
-extern int pmd_unlock_exclusive(pmd_attr_t *pmd) __asm__("FUN_0823b1e0");
+extern int pmd_lock_exclusive(pmd_attr_t *pmd);
+extern int pmd_unlock_exclusive(pmd_attr_t *pmd);
 void notify_waiting(resmgr_context_t *ctp, TTYDEV *dev, TTYWAIT **queue);
 void timer_queue(TTYDEV *dev);
 

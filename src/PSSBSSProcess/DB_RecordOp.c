@@ -32,24 +32,13 @@ struct DB_Record {
     unsigned short len;
 };
 
-extern const char msg_no_object[] __asm__("s_082e5cb8");
-extern const char msg_move[] __asm__("s_082e5ce0");
-extern const char msg_no_data[] __asm__("s_082e5d18");
-extern const char msg_luid[] __asm__("s_082e5d3c");
-extern const char msg_parse[] __asm__("s_082e5d70");
-extern const char msg_archive[] __asm__("s_082e5dac");
-extern const char msg_softdel[] __asm__("s_082e5de8");
-extern const char msg_delete[] __asm__("s_082e5e24");
-extern const char msg_cancel[] __asm__("s_082e5e5c");
-extern const char msg_signal[] __asm__("s_082e5e94");
-
 struct DB_SmlHandle *DataAccess_GetSmlHandle(void *user) __asm__("FUN_080b39ec");
 int DataAccess_SmlCheckUserHandle(struct DB_SmlHandle *self) __asm__("FUN_080d7388");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int gcf_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int gcf_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 int DB_RecordOp(struct DB_Record *rec) __asm__("FUN_080d73f8");
 
@@ -71,22 +60,22 @@ int DB_RecordOp(struct DB_Record *rec)
     else {
         obj = h->pSyncMlObject;
         if (obj == 0) {
-            CDispatcher_SendError2Router(h->owner, msg_no_object);
+            CDispatcher_SendError2Router(h->owner, "DB_RecordOp(), pSyncMlObject is NULL.");
             ret = 0x1ff;
         } else {
             data = rec->data;
             switch (rec->op) {
             case 0:
-                CDispatcher_SendError2Router(h->owner, msg_move);
+                CDispatcher_SendError2Router(h->owner, "DB_RecordOp(), State [SML_DBOP_MOVE] not handled yet.");
                 break;
             case 1:
             case 2:
                 if (data == 0) {
                     ret = 0x1ff;
-                    CDispatcher_SendError2Router(h->owner, msg_no_data);
+                    CDispatcher_SendError2Router(h->owner, "DB_RecordOp(), invalid Ptr, pData.");
                 }
                 if (gcf_strncpy(obj->luid, rec->luid, StarRec_PAL_strlen(rec->luid)) == 0)
-                    CDispatcher_SendError2Router(h->owner, msg_luid);
+                    CDispatcher_SendError2Router(h->owner, "DB_RecordOp(), function gcf_strncpy(luid) failed.");
                 if (data != 0 && rec->len != 0) {
                     r = h->parse(h->parser, rec->data, rec->len);
                     switch (r) {
@@ -95,7 +84,8 @@ int DB_RecordOp(struct DB_Record *rec)
                     case -3:
                         break;
                     default:
-                        CDispatcher_SendError2Router(h->owner, msg_parse);
+                        CDispatcher_SendError2Router(h->owner,
+                            "DB_RecordOp(): function call PDIParser_ParseData() failed");
                     }
                 }
                 StarRec_PAL_memset(obj->luid, 0, 16);
@@ -107,22 +97,25 @@ int DB_RecordOp(struct DB_Record *rec)
                     __asm__ ("" : : "r" (data));
                     ret = 0xd5;
                 } else if (rec[0].opt & 2)
-                    CDispatcher_SendError2Router(h->owner, msg_archive);
+                    CDispatcher_SendError2Router(h->owner,
+                        "DB_RecordOp(): option [SML_DBOPT_ARCHIVE] not handled yet.");
                 else if (rec[0].opt & 4)
-                    CDispatcher_SendError2Router(h->owner, msg_softdel);
+                    CDispatcher_SendError2Router(h->owner,
+                        "DB_RecordOp(): option [SML_DBOPT_SOFTDEL] not handled yet.");
                 break;
             case 3:
-                CDispatcher_SendError2Router(h->owner, msg_delete);
+                CDispatcher_SendError2Router(h->owner, "DB_RecordOp(), State [SML_DBOP_DELETE] not handled yet.");
                 break;
             case 4:
                 break;
             case 5:
-                CDispatcher_SendError2Router(h->owner, msg_cancel);
+                CDispatcher_SendError2Router(h->owner, "DB_RecordOp(), State [SML_DBOP_CANCEL] not handled yet.");
                 break;
             }
         }
         if (StarRec_PAL_MutexSignal(h->lockMutex) != 0) {
-            CDispatcher_SendError2Router(h->owner, msg_signal);
+            CDispatcher_SendError2Router(h->owner,
+                "DB_RecordOp(): StarRec_PAL_MutexSignal( pHandle->pLockMutex ) failed.");
             ret = 0x1ff;
         }
     }

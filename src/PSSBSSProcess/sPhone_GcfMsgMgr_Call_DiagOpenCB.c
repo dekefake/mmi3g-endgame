@@ -35,30 +35,15 @@ struct DiagOpenData {
     void *strs;
 };
 
-extern const char res_ok[] __asm__("s_08326018");
-extern const char res_diagNotAllowed[] __asm__("s_0832b62c");
-extern const char res_systemError[] __asm__("s_0832b838");
-extern const char msg_doNotOpen[] __asm__("s_0832c2dc");
-extern const char msg_doPaused[] __asm__("s_0832c314");
-extern const char msg_doAlreadyOpen[] __asm__("s_0832c348");
-extern const char res_alreadyOpened[] __asm__("s_0832c390");
-extern const char msg_doExecute[] __asm__("s_0832c3ac");
-extern const char msg_doSemaWait[] __asm__("s_0832c3ec");
-extern const char msg_doSysCall[] __asm__("s_0832c430");
-extern const char res_aborted[] __asm__("s_0832c474");
-extern const char msg_doResp[] __asm__("s_0832c488");
-extern const char msg_doAborted[] __asm__("s_0832c4d0");
-extern const char msg_doDiscarded[] __asm__("s_0832c51c");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 int GPhone_Execute(void *phone, struct sPhoneCmd *cmd, int id) __asm__("FUN_081591c8");
-int StarRec_PAL_SemaWait(void *sema) __asm__("FUN_08047dd0");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int StarRec_PAL_SemaWait(void *sema) __asm__("StarRec_PAL_SemaWait");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int sPhone_SendDiagOpenResp(struct sPhone *p, void *gcf, const char *result) __asm__("FUN_08134ae8");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void sPhone_GcfMsgMgr_Call_DiagOpenCB(void *arg, int status) __asm__("FUN_08135400");
 
@@ -66,21 +51,22 @@ void sPhone_GcfMsgMgr_Call_DiagOpenCB(void *arg, int status)
 {
     struct DiagOpenData *d = arg;
     struct sPhoneCmd cmd;
-    const char *result = res_ok;
+    const char *result = "DIAG_RESULT_OK";
 
     if (d == 0)
         return;
     if (d->p != 0) {
         if (status == 1) {
             if (d->p->notOpen != 0) {
-                CDispatcher_SendError2Router(d->p->owner, msg_doNotOpen);
-                result = res_diagNotAllowed;
+                CDispatcher_SendError2Router(d->p->owner, "sPhone_GcfMsgMgr_Call_DiagOpenCB(): phone not opened.");
+                result = "DIAG_RESULT_NOT_ALLOWED";
             } else if (d->p->paused != 0) {
-                CDispatcher_SendError2Router(d->p->owner, msg_doPaused);
-                result = res_diagNotAllowed;
+                CDispatcher_SendError2Router(d->p->owner, "sPhone_GcfMsgMgr_Call_DiagOpenCB(): driver paused.");
+                result = "DIAG_RESULT_NOT_ALLOWED";
             } else if (d->p->diagOpened != 0) {
-                CDispatcher_SendError2Router(d->p->owner, msg_doAlreadyOpen);
-                result = res_alreadyOpened;
+                CDispatcher_SendError2Router(d->p->owner,
+                    "sPhone_GcfMsgMgr_Call_DiagOpenCB(): diagnosis of phone already opened.");
+                result = "DIAG_RESULT_ALREADY_OPENED";
             } else {
                 switch (d->p->diagOpened = d->mode) {
                 case 1:
@@ -93,14 +79,17 @@ void sPhone_GcfMsgMgr_Call_DiagOpenCB(void *arg, int status)
                     cmd.flags = status;
                     *(long *)&d->p->sysResult = 0;
                     if (GPhone_Execute(d->p->phone, &cmd, 0) != 0) {
-                        CDispatcher_SendError2Router(d->p->owner, msg_doExecute);
-                        result = res_systemError;
+                        CDispatcher_SendError2Router(d->p->owner,
+                            "sPhone_GcfMsgMgr_Call_DiagOpenCB(): GPhone_Execute() failed.");
+                        result = "DIAG_RESULT_SYSTEM_ERROR";
                     } else if (StarRec_PAL_SemaWait(d->p->sema) != 0) {
-                        CDispatcher_SendError2Router(d->p->owner, msg_doSemaWait);
-                        result = res_systemError;
+                        CDispatcher_SendError2Router(d->p->owner,
+                            "sPhone_GcfMsgMgr_Call_DiagOpenCB(): StarRec_PAL_SemaWait() failed.");
+                        result = "DIAG_RESULT_SYSTEM_ERROR";
                     } else if (d->p->sysResult == 2) {
-                        CDispatcher_SendError2Router(d->p->owner, msg_doSysCall);
-                        result = res_systemError;
+                        CDispatcher_SendError2Router(d->p->owner,
+                            "sPhone_GcfMsgMgr_Call_DiagOpenCB(): System call returned an error.");
+                        result = "DIAG_RESULT_SYSTEM_ERROR";
                     } else
                         d->p->sysResult = 0;
                     break;
@@ -113,29 +102,35 @@ void sPhone_GcfMsgMgr_Call_DiagOpenCB(void *arg, int status)
                     cmd.flags = status;
                     d->p->sysResult = 0;
                     if (GPhone_Execute(d->p->phone, &cmd, 0) != 0)
-                        CDispatcher_SendError2Router(d->p->owner, msg_doExecute);
+                        CDispatcher_SendError2Router(d->p->owner,
+                            "sPhone_GcfMsgMgr_Call_DiagOpenCB(): GPhone_Execute() failed.");
                     else if (StarRec_PAL_SemaWait(d->p->sema) != 0)
-                        CDispatcher_SendError2Router(d->p->owner, msg_doSemaWait);
+                        CDispatcher_SendError2Router(d->p->owner,
+                            "sPhone_GcfMsgMgr_Call_DiagOpenCB(): StarRec_PAL_SemaWait() failed.");
                     else if (d->p->sysResult == 2)
-                        CDispatcher_SendError2Router(d->p->owner, msg_doSysCall);
+                        CDispatcher_SendError2Router(d->p->owner,
+                            "sPhone_GcfMsgMgr_Call_DiagOpenCB(): System call returned an error.");
                     else
                         d->p->sysResult = 0;
-                    result = res_ok;
+                    result = "DIAG_RESULT_OK";
                     break;
                 default:
-                    result = res_systemError;
+                    result = "DIAG_RESULT_SYSTEM_ERROR";
                 }
             }
             if (sPhone_SendDiagOpenResp(d->p, d->resp, result) != 1)
                 d->resp = 0;
         } else if (status == 2) {
-            if (sPhone_SendDiagOpenResp(d->p, d->resp, res_aborted) != 0)
-                CDispatcher_SendError2Router(d->p->owner, msg_doResp);
+            if (sPhone_SendDiagOpenResp(d->p, d->resp, "DIAG_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(d->p->owner,
+                    "sPhone_GcfMsgMgr_Call_DiagOpenCB(): sPhone_SendDiagOpenResp() failed.");
             else
                 d->resp = 0;
-            CDispatcher_SendInfo2Router(d->p->owner, msg_doAborted);
+            CDispatcher_SendInfo2Router(d->p->owner,
+                "sPhone_GcfMsgMgr_Call_DiagOpenCB(), system call <phone>_DiagOpen aborted.");
         } else
-            CDispatcher_SendInfo2Router(d->p->owner, msg_doDiscarded);
+            CDispatcher_SendInfo2Router(d->p->owner,
+                "DCtrl_GcfMsgMgr_Call_SendDataCB(), system call <phone>_DiagOpen discarded.");
     }
     if (d->resp != 0)
         GCFStruct_FreeGCFStruct(d->resp);

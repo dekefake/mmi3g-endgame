@@ -19,19 +19,12 @@ struct RcModeChangedEvt {
     int type;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sRcCtrl_GetRcDataPtrBySvcHandle(struct RcCtrl *rc, int handle, int type, struct RcData **ppRcData) __asm__("FUN_0811bab4");
 int RcCtrl_BthsModeChanged_Evnt(struct RcCtrl *rc, struct RcData *pRcData, struct RcModeChangedEvt *evt) __asm__("FUN_0811fe38");
 void RcCtrl_GcfMsgMgr_Event_ModeChangedCB(void *pEvt, int cmd) __asm__("FUN_0811bc68");
-
-extern const char msg_mcGetRcData[] __asm__("s_0830824c");
-extern const char msg_mcServiceCfg[] __asm__("s_083082f0");
-extern const char msg_mcServiceType[] __asm__("s_08308344");
-extern const char msg_mcEvent[] __asm__("s_08308394");
-extern const char msg_mcAborted[] __asm__("s_083083e4");
-extern const char msg_mcDiscarded[] __asm__("s_08308430");
 
 void RcCtrl_GcfMsgMgr_Event_ModeChangedCB(void *pEvt, int cmd)
 {
@@ -43,27 +36,33 @@ void RcCtrl_GcfMsgMgr_Event_ModeChangedCB(void *pEvt, int cmd)
     if (evt->rc != 0) {
         if (cmd == 1) {
             if (sRcCtrl_GetRcDataPtrBySvcHandle(evt->rc, evt->handle, evt->type, &pRcData) != 0)
-                CDispatcher_SendError2Router(evt->rc->owner, msg_mcGetRcData);
+                CDispatcher_SendError2Router(evt->rc->owner,
+                    "RcCtrl_GcfMsgMgr_Event_ModeChangedCB(), function call sRcCtrl_GetRcDataPtrBySvcHandle() failed. Possible invalid service handle to identify remotectrl instance.");
             else if (pRcData->pServiceCfg == 0)
-                CDispatcher_SendError2Router(evt->rc->owner, msg_mcServiceCfg);
+                CDispatcher_SendError2Router(evt->rc->owner,
+                    "RcCtrl_GcfMsgMgr_Event_ModeChangedCB(), internal failure, invalid service pointer.");
             else {
                 switch (pRcData->pServiceCfg->type) {
                 default:
-                    CDispatcher_SendError2Router(evt->rc->owner, msg_mcServiceType);
+                    CDispatcher_SendError2Router(evt->rc->owner,
+                        "RcCtrl_GcfMsgMgr_Event_ModeChangedCB(), internal failure, invalid service type.");
                     break;
                 case 1:
                 case 2:
                 case 3:
                 case 4:
                     if (RcCtrl_BthsModeChanged_Evnt(evt->rc, pRcData, evt) != 0)
-                        CDispatcher_SendError2Router(evt->rc->owner, msg_mcEvent);
+                        CDispatcher_SendError2Router(evt->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ModeChangedCB(), RcCtrl_RcDisconnected_Event() failed.");
                     break;
                 }
             }
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(evt->rc->owner, msg_mcAborted);
+            CDispatcher_SendInfo2Router(evt->rc->owner,
+                "RcCtrl_GcfMsgMgr_Event_ModeChangedCB(), event BSS_xxx_MODECHANGED aborted.");
         else
-            CDispatcher_SendInfo2Router(evt->rc->owner, msg_mcDiscarded);
+            CDispatcher_SendInfo2Router(evt->rc->owner,
+                "RcCtrl_GcfMsgMgr_Event_ModeChangedCB(), event BSS_xxx_MODECHANGED discarded.");
     }
     internStarRec_PAL_free(evt);
 }

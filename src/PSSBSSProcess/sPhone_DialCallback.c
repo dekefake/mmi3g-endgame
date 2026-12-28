@@ -32,16 +32,16 @@ struct sPhone {
     int paused;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("FUN_08048268");
-unsigned int StarRec_PAL_strlen(const void *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-char *StarRec_PAL_strcpy(void *dst, const void *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strncat(char *dst, const void *src, unsigned int n) __asm__("FUN_0804840c");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("GCFStruct_GetString");
+unsigned int StarRec_PAL_strlen(const void *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+char *StarRec_PAL_strcpy(void *dst, const void *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strncat(char *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_strncat");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 void sPhone_StripNumber(unsigned char *s) __asm__("FUN_08121c18");
 int sPhone_CheckSSString(const void *s) __asm__("FUN_08121c80");
 int sPhone_SendDialResp(struct sPhone *p, void *gcf, int callId, const char *reason, const char *result) __asm__("FUN_08121cf4");
@@ -50,35 +50,11 @@ int ResponseMgr_Remove(void *mgr, void *resp) __asm__("FUN_0813efc4");
 int GPhone_Execute(void *phone, struct sPhoneCmd *cmd, int id) __asm__("FUN_081591c8");
 int sPhone_DialCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_08121dc8");
 
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char msg_dcInvalid[] __asm__("s_08318f7c");
-extern const char msg_dcType[] __asm__("s_08318fa4");
-extern const char msg_dcRespHeader[] __asm__("s_08318fd4");
-extern const char id_number[] __asm__("s_08319010");
-extern const char msg_dcNumber[] __asm__("s_08319018");
-extern const char res_paramError[] __asm__("s_08319054");
-extern const char msg_dcNotOpen[] __asm__("s_08319074");
-extern const char res_notOpen[] __asm__("s_083190a0");
-extern const char msg_dcPaused[] __asm__("s_083190b8");
-extern const char res_notAllowed[] __asm__("s_083190e0");
-extern const char msg_dcDtmf[] __asm__("s_083190fc");
-extern const char msg_dcCalloc[] __asm__("s_0831913c");
-extern const char msg_dcStrcpy[] __asm__("s_08319170");
-extern const char msg_dcNoNumber[] __asm__("s_083191a4");
-extern const char ss_clirSuppress[] __asm__("s_083191d0");
-extern const char ss_clirInvoke[] __asm__("s_083191d8");
-extern const char d_0830d8e2[] __asm__("d_0830d8e2");
-extern const char msg_dcStrcat[] __asm__("s_083191e0");
-extern const char msg_dcRespAdd[] __asm__("s_08319214");
-extern const char msg_dcExecute[] __asm__("s_08319248");
-extern const char reason_unknown[] __asm__("s_08319278");
-extern const char msg_dcDialResp[] __asm__("s_08319290");
-
 int sPhone_DialCallback(void *handle, struct GcfMsg *msg)
 {
     int err = 0;
     struct sPhoneCmd cmd;
-    const char *result = res_ok;
+    const char *result = "PHONE_RESULT_OK";
     char *number = 0;
     void *resp = 0;
     int respId = 0;
@@ -95,10 +71,10 @@ int sPhone_DialCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_dcInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_DialCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_dcType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_DialCallback(): invalid message type.");
             err = 1;
         } else {
             cmd.type = 10;
@@ -106,49 +82,50 @@ int sPhone_DialCallback(void *handle, struct GcfMsg *msg)
             cmd.number = 0;
             cmd.flags = 0;
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_dcRespHeader);
+                CDispatcher_SendError2Router(p->owner, "sPhone_DialCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
-            } else if (GCFStruct_GetString(msg, id_number, &number) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_dcNumber);
-                result = res_paramError;
+            } else if (GCFStruct_GetString(msg, "number", &number) != 0) {
+                CDispatcher_SendError2Router(p->owner, "sPhone_DialCallback(): GCFStruct_GetString(number) failed.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             } else if (p->notOpen != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_dcNotOpen);
-                result = res_notOpen;
+                CDispatcher_SendError2Router(p->owner, "sPhone_DialCallback(): phone not opened.");
+                result = "PHONE_RESULT_NOT_OPEN";
             } else if (p->paused != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_dcPaused);
-                result = res_notAllowed;
+                CDispatcher_SendError2Router(p->owner, "sPhone_DialCallback(): driver paused.");
+                result = "PHONE_RESULT_NOT_ALLOWED";
             } else if (p->dtmfActive != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_dcDtmf);
-                result = res_notAllowed;
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_DialCallback(): DTMF sequence runninng, no dial allowed.");
+                result = "PHONE_RESULT_NOT_ALLOWED";
             } else {
                 dial = internStarRec_PAL_calloc(StarRec_PAL_strlen(number) + 1, 1);
                 if (dial == 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_dcCalloc);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_DialCallback(): StarRec_PAL_calloc() failed.");
                     err = 1;
                 } else if (StarRec_PAL_strcpy(dial, number) == 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_dcStrcpy);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_DialCallback(): StarRec_PAL_strcpy() failed.");
                     err = 1;
                 } else {
                     if (StarRec_PAL_strlen(dial) != 0) {
                         sPhone_StripNumber(dial);
                         len = StarRec_PAL_strlen(dial);
                         if (len == 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_dcNoNumber);
-                            result = res_paramError;
+                            CDispatcher_SendError2Router(p->owner, "sPhone_DialCallback(): no number to dial.");
+                            result = "PHONE_RESULT_PARAMETER_ERROR";
                         } else {
                             if (p->clirEnabled != 0 && sPhone_CheckSSString(dial) == 0) {
                                 switch (p->clirMode) {
                                 case 1:
-                                    StarRec_PAL_strcpy(cmd.prefix, ss_clirSuppress);
+                                    StarRec_PAL_strcpy(cmd.prefix, "*31#");
                                     break;
                                 case 2:
-                                    StarRec_PAL_strcpy(cmd.prefix, ss_clirInvoke);
+                                    StarRec_PAL_strcpy(cmd.prefix, "#31#");
                                     break;
                                 default:
-                                    StarRec_PAL_strcpy(cmd.prefix, d_0830d8e2 + 2);
+                                    StarRec_PAL_strcpy(cmd.prefix, "");
                                 }
                             } else
-                                StarRec_PAL_strcpy(cmd.prefix, d_0830d8e2 + 2);
+                                StarRec_PAL_strcpy(cmd.prefix, "");
                             if (sPhone_CheckSSString(dial) == 1) {
                                 s = dial;
                                 while (*s == ' ')
@@ -167,10 +144,12 @@ int sPhone_DialCallback(void *handle, struct GcfMsg *msg)
                             if (pause != 0) {
                                 p->dtmfSeq = internStarRec_PAL_calloc(len - i + 1, 1);
                                 if (p->dtmfSeq == 0) {
-                                    CDispatcher_SendError2Router(p->owner, msg_dcCalloc);
+                                    CDispatcher_SendError2Router(p->owner,
+                                        "sPhone_DialCallback(): StarRec_PAL_calloc() failed.");
                                     err = 1;
                                 } else if (StarRec_PAL_strcpy(p->dtmfSeq, dial + i) == 0) {
-                                    CDispatcher_SendError2Router(p->owner, msg_dcStrcpy);
+                                    CDispatcher_SendError2Router(p->owner,
+                                        "sPhone_DialCallback(): StarRec_PAL_strcpy() failed.");
                                     err = 1;
                                 } else {
                                     p->dtmfActive = 1;
@@ -179,23 +158,26 @@ int sPhone_DialCallback(void *handle, struct GcfMsg *msg)
                             }
                             cmd.number = internStarRec_PAL_calloc(len + 6, 1);
                             if (cmd.number == 0) {
-                                CDispatcher_SendError2Router(p->owner, msg_dcCalloc);
+                                CDispatcher_SendError2Router(p->owner,
+                                    "sPhone_DialCallback(): StarRec_PAL_calloc() failed.");
                                 err = 1;
                             } else if (StarRec_PAL_strcpy(cmd.number, cmd.prefix) == 0) {
-                                CDispatcher_SendError2Router(p->owner, msg_dcStrcpy);
+                                CDispatcher_SendError2Router(p->owner,
+                                    "sPhone_DialCallback(): StarRec_PAL_strcpy() failed.");
                                 err = 1;
                             } else if (StarRec_PAL_strncat(cmd.number, dial, len) == 0) {
-                                CDispatcher_SendError2Router(p->owner, msg_dcStrcat);
+                                CDispatcher_SendError2Router(p->owner,
+                                    "sPhone_DialCallback(): StarRec_PAL_strcat() failed.");
                                 err = 1;
                             }
                         }
                     }
-                    if (err == 0 && StarRec_PAL_strcmp(result, res_ok) == 0) {
+                    if (err == 0 && StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") == 0) {
                         if (ResponseMgr_Add(p->respMgr, resp, &respId) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_dcRespAdd);
+                            CDispatcher_SendError2Router(p->owner, "sPhone_DialCallback(): ResponseMgr_Add() failed.");
                             err = 1;
                         } else if (GPhone_Execute(p->phone, &cmd, respId) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_dcExecute);
+                            CDispatcher_SendError2Router(p->owner, "sPhone_DialCallback(): GPhone_Execute() failed.");
                             ResponseMgr_Remove(p->respMgr, resp);
                             err = 1;
                         } else
@@ -214,9 +196,9 @@ int sPhone_DialCallback(void *handle, struct GcfMsg *msg)
                 }
                 if (resp != 0)
                     GCFStruct_FreeGCFStruct(resp);
-            } else if (StarRec_PAL_strcmp(result, res_ok) != 0) {
-                if (sPhone_SendDialResp(p, resp, 0, reason_unknown, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_dcDialResp);
+            } else if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") != 0) {
+                if (sPhone_SendDialResp(p, resp, 0, "PHONE_REASON_UNKNOWN", result) != 0) {
+                    CDispatcher_SendError2Router(p->owner, "sPhone_DialCallback(): sPhone_SendDialResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                     err = 1;
                 }

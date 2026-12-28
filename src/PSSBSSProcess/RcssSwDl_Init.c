@@ -24,16 +24,16 @@ struct RemoteCtrl {
     struct RcssSwDl swdl;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_MutexInit(void **mutex) __asm__("FUN_08048380");
-int StarRec_PAL_SemaInit(void **sema, int count) __asm__("FUN_08047120");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio) __asm__("FUN_08048770");
-int StarRec_PAL_ThreadCreate(void *thread, void (*func)(void *), void *arg) __asm__("FUN_08048984");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_MutexInit(void **mutex) __asm__("StarRec_PAL_MutexInit");
+int StarRec_PAL_SemaInit(void **sema, int count) __asm__("StarRec_PAL_SemaInit");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio) __asm__("StarRec_PAL_ThreadInit");
+int StarRec_PAL_ThreadCreate(void *thread, void (*func)(void *), void *arg) __asm__("StarRec_PAL_ThreadCreate");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int MsgQ_Init(void *q, int size, int count, void *buf) __asm__("FUN_08159474");
 int bths_dld_init(struct RcssSwDl *s, struct RemoteCtrl *rc, void (*cb)(void)) __asm__("FUN_08101050");
 void RcssSwDl_DldCallback(void) __asm__("FUN_0810713c");
@@ -41,21 +41,6 @@ void RcssSwDlThread(void *arg) __asm__("FUN_0810084c");
 int RemoteCtrl_SendMsg(struct RemoteCtrl *rc, int id, void *data, int len) __asm__("FUN_08107198");
 int RcssSwDl_Done(struct RemoteCtrl *rc) __asm__("FUN_0810006c");
 int RcssSwDl_Init(struct RemoteCtrl *rc, int mode) __asm__("FUN_08100178");
-
-extern const char msg_initAlreadyWorking[] __asm__("s_082eef7c");
-extern const char msg_initMutexWait[] __asm__("s_082eefa8");
-extern const char msg_initMutexSignal[] __asm__("s_082eefe0");
-extern const char msg_initSemaSignal[] __asm__("s_082ef018");
-extern const char msg_initNextCommand[] __asm__("s_082ef054");
-extern const char msg_initMutexInit[] __asm__("s_082ef07c");
-extern const char msg_initShutdownSema[] __asm__("s_082ef0a4");
-extern const char msg_initProcessSema[] __asm__("s_082ef0e0");
-extern const char msg_initMsgQ[] __asm__("s_082ef11c");
-extern const char msg_initBthsDld[] __asm__("s_082ef158");
-extern const char name_rcssSwDlThread[] __asm__("s_082ef180");
-extern const char msg_initThreadInit[] __asm__("s_082ef190");
-extern const char msg_initThreadCreate[] __asm__("s_082ef1d0");
-extern const char msg_initProgress[] __asm__("s_082ef210");
 
 int RcssSwDl_Init(struct RemoteCtrl *rc, int mode)
 {
@@ -67,23 +52,24 @@ int RcssSwDl_Init(struct RemoteCtrl *rc, int mode)
     }
     if (rc->swdl.state != 0) {
         if (mode == 0) {
-            CDispatcher_SendInfo2Router(rc->ctx->owner, msg_initAlreadyWorking);
+            CDispatcher_SendInfo2Router(rc->ctx->owner, "RcssSwDl_Init: SW download already working.");
             return 1;
         }
         if (StarRec_PAL_MutexWait(rc->swdl.mutex) != 0) {
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_initMutexWait);
+            CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwDl_Init: StarRec_PAL_MutexWait(pMutex) failed.");
             ret = 0;
         } else {
             rc->swdl.mode = mode;
             if (StarRec_PAL_MutexSignal(rc->swdl.mutex) != 0) {
-                CDispatcher_SendError2Router(rc->ctx->owner, msg_initMutexSignal);
+                CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwDl_Init: StarRec_PAL_MutexSignal(pMutex) failed.");
                 ret = 0;
             }
             if (StarRec_PAL_SemaSignal(rc->swdl.processSema) != 0) {
-                CDispatcher_SendError2Router(rc->ctx->owner, msg_initSemaSignal);
+                CDispatcher_SendError2Router(rc->ctx->owner,
+                    "RcssSwDl_Init: StarRec_PAL_SemaSignal(pProcessSema) failed.");
                 ret = 0;
             } else {
-                CDispatcher_SendInfo2Router(rc->ctx->owner, msg_initNextCommand);
+                CDispatcher_SendInfo2Router(rc->ctx->owner, "RcssSwDl_Init: Next command started.");
             }
         }
     } else {
@@ -92,33 +78,35 @@ int RcssSwDl_Init(struct RemoteCtrl *rc, int mode)
         rc->swdl.rc = rc;
         rc->swdl.mode = mode;
         if (StarRec_PAL_MutexInit(&rc->swdl.mutex) != 0) {
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_initMutexInit);
+            CDispatcher_SendError2Router(rc->ctx->owner, "StarRec_PAL_MutexInit(pMutex) failed.");
             ret = 0;
         }
         if (StarRec_PAL_SemaInit(&rc->swdl.shutdownSema, 0) != 0) {
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_initShutdownSema);
+            CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwDl_Init: StarRec_PAL_SemaInit(pShutdownSema) failed.");
             ret = 0;
         } else if (StarRec_PAL_SemaInit(&rc->swdl.processSema, 0) != 0) {
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_initProcessSema);
+            CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwDl_Init: StarRec_PAL_SemaInit(pProcessSema) failed.");
             ret = 0;
         } else if (MsgQ_Init(rc->swdl.queue, 0x80, 1, rc->swdl.queueBuf) != 0) {
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_initMsgQ);
+            CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwDl_Init: MsgQ_Init (pGRemote->swdlData.Queue) failed.");
             ret = 0;
         } else if (bths_dld_init(&rc->swdl, rc, RcssSwDl_DldCallback) != 0) {
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_initBthsDld);
+            CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwDl_Init: bths_dld_init failed.");
             ret = 0;
-        } else if (StarRec_PAL_ThreadInit(&rc->swdl.thread, name_rcssSwDlThread, 3) != 0) {
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_initThreadInit);
+        } else if (StarRec_PAL_ThreadInit(&rc->swdl.thread, "RcssSwDlThread", 3) != 0) {
+            CDispatcher_SendError2Router(rc->ctx->owner,
+                "RcssSwDl_Init: StarRec_PAL_ThreadInit(RcssSwDlThread) failed.");
             ret = 0;
         } else if (StarRec_PAL_ThreadCreate(rc->swdl.thread, RcssSwDlThread, rc) != 0) {
-            CDispatcher_SendError2Router(rc->ctx->owner, msg_initThreadCreate);
+            CDispatcher_SendError2Router(rc->ctx->owner,
+                "RcssSwDl_Init: StarRec_PAL_ThreadCreate(RcssSwDlThread) failed.");
             ret = 0;
         } else {
             rc->swdl.state = 2;
         }
         if (RemoteCtrl_SendMsg(rc, 90, &ret, ret) == 0) {
             if (rc != 0)
-                CDispatcher_SendError2Router(rc->ctx->owner, msg_initProgress);
+                CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwDl_Init: GREMOTE_MSG_SwdlProgress failed.");
             ret = 0;
         }
         if (ret == 0)

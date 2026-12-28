@@ -5,14 +5,9 @@ struct MediaRm {
     int position;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("FUN_08048fc0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int MediaRm_ResMgr_StatusChange(struct MediaRm *m, int status) __asm__("FUN_081ffd38");
-
-extern const char msg_noEvnt[] __asm__("s_0838f38c");
-extern const char str_position[] __asm__("s_0838f3d4");
-extern const char msg_position[] __asm__("s_0838f3e0");
-extern const char msg_statusFailed[] __asm__("s_0838f440");
 
 int sMediaRm_EvntMediaPositionChange(void *p, void *ev) __asm__("FUN_08200538");
 
@@ -26,15 +21,18 @@ int sMediaRm_EvntMediaPositionChange(void *p, void *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noEvnt);
-    } else if (GCFStruct_GetInteger(ev, str_position, &pos) != 0) {
+        CDispatcher_SendError2Router(m->owner,
+            "sMediaRm_EvntMediaPositionChange(), invalid parameter \"pEvntGCFStruct\".");
+    } else if (GCFStruct_GetInteger(ev, "position", &pos) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_position);
+        CDispatcher_SendError2Router(m->owner,
+            "sMediaRm_EvntMediaPositionChange(), GCFStruct_GetIdentifier() failed for parameter position.");
     } else
         m->position = *pos;
     if (MediaRm_ResMgr_StatusChange(m, 32) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_statusFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sMediaRm_EvntMediaPositionChange(), MediaRm_ResMgr_StatusChange failed.");
     }
     return ret;
 }

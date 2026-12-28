@@ -29,9 +29,6 @@ unsigned short bt_os_strlen(const char *s) __asm__("FUN_081d5cac");
 int obex_putRaw(void *o, unsigned char id, const void *data, unsigned short len) __asm__("FUN_081e3f14");
 int obex_srvRequest(void *o, unsigned char op, void *arg, int final) __asm__("FUN_081e32a8");
 
-extern const char s_wbxml[] __asm__("s_082d2ff8");
-extern const char s_dmWbxml[] __asm__("s_082d3018");
-
 int smltObex_Send(struct smltObex_srv *t) __asm__("FUN_080b3f90");
 
 int smltObex_Send(struct smltObex_srv *t)
@@ -43,9 +40,9 @@ int smltObex_Send(struct smltObex_srv *t)
         register struct smltObex_srv *s __asm__("r10") = t;
         register char *ob __asm__("r8");
         if (t->conn->flags & 3)
-            t->req->type = s_wbxml;
+            t->req->type = "application/vnd.syncml+wbxml";
         else
-            t->req->type = s_dmWbxml;
+            t->req->type = "application/vnd.syncml.dm+wbxml";
         ob = s->obex;
         obex_putU32(ob, 0xcb, s->connId);
         r = s->req;

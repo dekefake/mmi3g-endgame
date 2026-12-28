@@ -1,19 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "bssfbus.h"
 
-extern const char msg_resp_header_failed[] __asm__("s_0837c8a8");
-extern const char key_codec[] __asm__("s_0837c6d4");
-extern const char msg_parse_codec[] __asm__("s_0837c8dc");
-extern const char msg_invalid_codec[] __asm__("s_0837c904");
-extern const char msg_invalid_instance[] __asm__("s_0837c924");
-extern const char msg_pending_read[] __asm__("s_0837c944");
-extern const char key_data[] __asm__("s_0837bc18");
-extern const char empty[] __asm__("s_0837bc18+8");
-extern const char msg_append_failed[] __asm__("s_0837c974");
-extern const char key_error[] __asm__("s_0837bb60");
-extern const char BSS_FBUS_ERROR_DEFAULT[] __asm__("s_0837bb98");
-extern const char msg_resp_failed[] __asm__("s_0837c9ac");
-
 int callFbusReadCb(struct bssfbus *self, void *req) __asm__("FUN_081ca768");
 
 int callFbusReadCb(struct bssfbus *self, void *req)
@@ -28,19 +15,19 @@ int callFbusReadCb(struct bssfbus *self, void *req)
     if (fbus_CheckInstance(self, req) != 0) {
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(req, &resp) != 0) {
-        fbus_SendError(self, msg_resp_header_failed);
+        fbus_SendError(self, "callReadCb(): GCFStruct_CreateRespHeader() failed.");
         ret = 1;
     } else if (fbus_checkGcfHeaderContent(req, self, &handle) != 0) {
-    } else if (GCFStruct_GetIdentifier(req, key_codec, (void **)&codec) != 0) {
-        fbus_SendError(self, msg_parse_codec);
+    } else if (GCFStruct_GetIdentifier(req, "codec", (void **)&codec) != 0) {
+        fbus_SendError(self, "callReadCb(): error when parsing codec.");
     } else if (fbus_getCodec(codec) < 0) {
-        fbus_SendError(self, msg_invalid_codec);
+        fbus_SendError(self, "callReadCb(): invalid codec.");
     } else {
         inst = &self->instances[*handle - 1];
         if (inst->used == 0) {
-            fbus_SendError(self, msg_invalid_instance);
+            fbus_SendError(self, "callReadCb(): invalid instance.");
         } else if (inst->reading == 1) {
-            fbus_SendError(self, msg_pending_read);
+            fbus_SendError(self, "callReadCb(): there is already a pending read.");
         } else {
             inst->codec = fbus_getCodec(codec);
             inst->reading = 1;
@@ -50,11 +37,11 @@ int callFbusReadCb(struct bssfbus *self, void *req)
         }
     }
     if (resp != 0) {
-        if (GCFStruct_AppendStringFV(resp, key_data, empty) != 0)
-            fbus_SendError(self, msg_append_failed);
+        if (GCFStruct_AppendStringFV(resp, "data", "") != 0)
+            fbus_SendError(self, "callReadCb(): GCFStruct_AppendStringFV(data) failed.");
         ret = 0;
-        if (fbus_sendGCFResp(self, resp, key_error, BSS_FBUS_ERROR_DEFAULT) != 0) {
-            fbus_SendError(self, msg_resp_failed);
+        if (fbus_sendGCFResp(self, resp, "error", "BSS_FBUS_ERROR_DEFAULT") != 0) {
+            fbus_SendError(self, "callReadCb(): fbus_sendGCFResp() failed.");
             ret = 1;
             GCFStruct_FreeGCFStruct(resp);
         }

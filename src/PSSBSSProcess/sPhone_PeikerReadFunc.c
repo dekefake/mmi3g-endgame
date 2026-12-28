@@ -19,17 +19,12 @@ struct sPhone {
     int readPos;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int MsgQueue_GetStatus(void *queue, struct MsgQueueStatus *status) __asm__("FUN_08048428");
-int MsgQueue_ReceiveMsg(void *queue, struct sPhoneReadItem **item) __asm__("FUN_08047adc");
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int MsgQueue_GetStatus(void *queue, struct MsgQueueStatus *status) __asm__("MsgQueue_GetStatus");
+int MsgQueue_ReceiveMsg(void *queue, struct sPhoneReadItem **item) __asm__("MsgQueue_ReceiveMsg");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPhone_PeikerReadFunc(void *handle, void *buf, int size) __asm__("FUN_08133710");
-
-extern const char msg_prInvalid[] __asm__("s_0832a4c4");
-extern const char msg_prStatus[] __asm__("s_0832a4f0");
-extern const char msg_prReceive[] __asm__("s_0832a528");
-extern const char msg_prCopy[] __asm__("s_0832a560");
 
 int sPhone_PeikerReadFunc(void *handle, void *buf, int size)
 {
@@ -42,16 +37,17 @@ int sPhone_PeikerReadFunc(void *handle, void *buf, int size)
     else {
         p = handle;
         if (buf == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_prInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_PeikerReadFunc(): invalid parameter.");
             ret = -1;
         } else {
             if (p->readItem == 0) {
                 if (MsgQueue_GetStatus(p->readQueue, &status) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_prStatus);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_PeikerReadFunc(): MsgQueue_GetStatus() failed.");
                     ret = -1;
                 } else if (status.count > 0) {
                     if (MsgQueue_ReceiveMsg(p->readQueue, &p->readItem) != 0) {
-                        CDispatcher_SendError2Router(p->owner, msg_prReceive);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_PeikerReadFunc(): MsgQueue_ReceiveMsg() failed.");
                         ret = -1;
                     }
                 } else
@@ -62,7 +58,7 @@ int sPhone_PeikerReadFunc(void *handle, void *buf, int size)
                     size = p->readItem->len - p->readPos;
                 if (StarRec_PAL_memcpy(buf, p->readItem->data + p->readPos, size) == 0) {
                     ret = -1;
-                    CDispatcher_SendError2Router(p->owner, msg_prCopy);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_PeikerReadFunc(): gcf_strncpy() failed.");
                 } else {
                     p->readPos += size;
                     if (p->readPos == p->readItem->len) {

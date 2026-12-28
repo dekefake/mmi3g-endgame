@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppserver_gcf.h"
 
-extern const char ident_address[] __asm__("s_0837b5f8");
-extern const char msg_missingAddress[] __asm__("s_0837b600");
-
 typedef void (*oppgcf_cb)();
 
 int oppserver_accept(const char *address, oppgcf_cb connected, void *connectedCtx, oppgcf_cb start, void *startCtx,
@@ -40,8 +37,8 @@ int oppserver_gcfCallAccept(struct oppgcf_server *instance, void *message)
         resp->handle = handle;
         if (handle == 0)
             err = 1;
-        else if (GCFStruct_GetString(message, ident_address, &address) != 0)
-            CDispatcher_SendError2Router(instance->cdispatcher, msg_missingAddress);
+        else if (GCFStruct_GetString(message, "address", &address) != 0)
+            CDispatcher_SendError2Router(instance->cdispatcher, "Missing parameter address!");
         else
             err = oppserver_accept(address, (oppgcf_cb)oppserver_gcfConnectResp, resp,
                                    (oppgcf_cb)oppserver_gcfPushStart, resp->handle,

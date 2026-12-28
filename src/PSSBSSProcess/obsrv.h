@@ -85,7 +85,7 @@ int obsrv_close(struct obsrv *p) __asm__("FUN_0820ea38");
 int obsrv_resume(struct obsrv *p) __asm__("FUN_0820ea98");
 char obex_srvClose(struct obsrv *p) __asm__("FUN_08223c38");
 int obex_srvResume(struct obsrv *p) __asm__("FUN_0822477c");
-void *obsrv_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
+void *obsrv_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int sppch_sdpAdd(struct obsrv_sdpRec *r) __asm__("FUN_081fa20c");
 int sppch_sdpRemove(struct obsrv_sdpRec *r) __asm__("FUN_081fa124");
 
@@ -108,6 +108,6 @@ int obsrv_sdpUnregister(void) __asm__("FUN_0820ec08");
 void *obsrv_wideName(const char *s) __asm__("FUN_0820ec28");
 int obsrv_abort(struct obsrv *p) __asm__("FUN_0820ee34");
 int obsrv_disconnect(struct obsrv *p) __asm__("FUN_0820ee6c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 #endif

@@ -3,11 +3,8 @@ struct GcfSrv {
     void *owner;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sRemoteCtrl_CallTestReadLoop(struct GcfSrv *c, int *msg) __asm__("FUN_080ffc9c");
-
-extern const char msg_trlInvalid[] __asm__("s_082ee8c0");
-extern const char msg_trlType[] __asm__("s_082ee8f4");
 
 int sRemoteCtrl_CallTestReadLoop(struct GcfSrv *c, int *msg)
 {
@@ -16,10 +13,10 @@ int sRemoteCtrl_CallTestReadLoop(struct GcfSrv *c, int *msg)
     if (c == 0) {
         failed = 1;
     } else if (msg == 0) {
-        CDispatcher_SendError2Router(c->owner, msg_trlInvalid);
+        CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_CallTestReadLoop(): invalid message.");
         failed = 1;
     } else if (*msg != 1) {
-        CDispatcher_SendError2Router(c->owner, msg_trlType);
+        CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_CallTestReadLoop(): invalid message type.");
         failed = 1;
     }
     return failed;

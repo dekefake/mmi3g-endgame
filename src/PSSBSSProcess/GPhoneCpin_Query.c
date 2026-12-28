@@ -6,8 +6,6 @@ struct GPhoneCpin {
     int b;
 };
 
-extern const char s_ATCPIN[] __asm__("s_0835a734");
-
 int GPhoneAtReq_Set(void *at, int queue, int a, int b, const char *cmd) __asm__("FUN_08167ca0");
 
 void GPhoneCpin_Query(struct GPhoneCpin *c, int queue, int a, int b) __asm__("FUN_081a3048");
@@ -15,5 +13,5 @@ void GPhoneCpin_Query(struct GPhoneCpin *c, int queue, int a, int b) __asm__("FU
 void GPhoneCpin_Query(struct GPhoneCpin *c, int queue, int a, int b)
 {
     c->b = b;
-    ({ GPhoneAtReq_Set(c->at, queue, a, b, s_ATCPIN); });
+    ({ GPhoneAtReq_Set(c->at, queue, a, b, "AT+CPIN?\r"); });
 }

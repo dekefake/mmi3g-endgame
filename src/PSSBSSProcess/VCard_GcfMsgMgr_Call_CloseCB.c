@@ -23,11 +23,11 @@ struct VCard_closeCtx {
     void *req;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-int GCFMsgMgr_AbortAll(void *mgr) __asm__("FUN_08046b54");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+int GCFMsgMgr_AbortAll(void *mgr) __asm__("GCFMsgMgr_AbortAll");
 int sVCard_OppObject_ClearAll(struct VCard *v) __asm__("FUN_0804d084");
 int VCard_BssOppClientDisconnect_Call(struct VCard *p, const char *address, int handle) __asm__("FUN_0804fb0c");
 int VCard_BssOppClose_Call(struct VCard *p, int handle) __asm__("FUN_0804ebdc");
@@ -36,24 +36,12 @@ int VcardResult_toStr(int v, const char **out) __asm__("FUN_0804fdb8");
 int VCard_SendEvntRecvStatus(struct VCard *p, const char *name, int a, int b, int c) __asm__("FUN_0804ee9c");
 int VCard_Common_SysCallResp(struct VCard *m, void *resp, const char *name, const char *value) __asm__("FUN_08050128");
 
-extern const char str_systemError[] __asm__("s_08242a2c");
-extern const char msg_notOpened[] __asm__("s_08242f74");
-extern const char empty_str[] __asm__("d_08242fa8");
-extern const char msg_invalidState[] __asm__("s_08242fac");
-extern const char msg_resultStringFailed[] __asm__("s_08242b5c");
-extern const char id_result[] __asm__("s_08242bac");
-extern const char msg_sysCallRespFailed[] __asm__("s_08242fcc");
-extern const char str_aborted[] __asm__("s_08242c04");
-extern const char msg_abortRespFailed[] __asm__("s_08243020");
-extern const char msg_aborted[] __asm__("s_08243078");
-extern const char msg_discarded[] __asm__("s_082430bc");
-
 void VCard_GcfMsgMgr_Call_CloseCB(void *arg, int status) __asm__("FUN_0804d14c");
 
 void VCard_GcfMsgMgr_Call_CloseCB(void *arg, int status)
 {
     struct VCard_closeCtx *ctx = arg;
-    const char *result = str_systemError;
+    const char *result = "VCARD_RESULT_SYSTEM_ERROR";
     struct VCard *m;
     int ret;
     int state;
@@ -73,12 +61,12 @@ void VCard_GcfMsgMgr_Call_CloseCB(void *arg, int status)
                     else {
                         ret = 3;
                         state = 0;
-                        CDispatcher_SendError2Router(m->owner, msg_notOpened);
+                        CDispatcher_SendError2Router(m->owner, "sVCard_Close(), vCard service component not opened.");
                     }
                     break;
                 case 2:
                     if (m->opp.busy == 0 && m->pending == 0)
-                        VCard_SendEvntRecvStatus(m, empty_str, 0, 0, 0);
+                        VCard_SendEvntRecvStatus(m, "", 0, 0, 0);
                     if (m->opp.flags & 16) {
                         VCard_BssOppClientDisconnect_Call(m, m->opp.address, m->opp.handle);
                         m->opp.flags &= ~16;
@@ -99,25 +87,30 @@ void VCard_GcfMsgMgr_Call_CloseCB(void *arg, int status)
                     state = 0;
                     break;
                 default:
-                    CDispatcher_SendError2Router(m->owner, msg_invalidState);
+                    CDispatcher_SendError2Router(m->owner, "sVCard_Close(), invalid state.");
                     state = 0;
                     break;
                 }
             } while (state != 0);
             if (VcardResult_toStr(ret, &result) == 1)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_resultStringFailed);
-            if (VCard_Common_SysCallResp(ctx->m, ctx->req, id_result, result) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_sysCallRespFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCard_GcfMsgMgr_Call_OpenCB(), function call VCard_VCardResultString() failed.");
+            if (VCard_Common_SysCallResp(ctx->m, ctx->req, "result", result) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCard_GcfMsgMgr_Call_CloseCB(), function call VCard_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            if (VCard_Common_SysCallResp(ctx->m, ctx->req, id_result, str_aborted) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_abortRespFailed);
+            if (VCard_Common_SysCallResp(ctx->m, ctx->req, "result", "VCARD_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "VCard_GcfMsgMgr_Call_CloseCB(): function call Phonebook_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "VCard_GcfMsgMgr_Call_CloseCB(), system call <vcard>_Close aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "VCard_GcfMsgMgr_Call_CloseCB(), system call <vcard>_Close discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

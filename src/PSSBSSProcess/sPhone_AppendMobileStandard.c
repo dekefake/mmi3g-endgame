@@ -4,13 +4,8 @@ struct sPhoneMobileStandard {
     unsigned int standard;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int sPhone_AppendMobileStandard(void *gcf, struct sPhoneMobileStandard *ms) __asm__("FUN_0813c4d0");
-
-extern const char id_mobileStandard[] __asm__("s_08323c2c");
-extern const char ms_undefined[] __asm__("s_08324e04");
-extern const char ms_gsm[] __asm__("s_08326c24");
-extern const char ms_cdma[] __asm__("s_08326c40");
 
 int sPhone_AppendMobileStandard(void *gcf, struct sPhoneMobileStandard *ms)
 {
@@ -23,11 +18,11 @@ int sPhone_AppendMobileStandard(void *gcf, struct sPhoneMobileStandard *ms)
         err = 2;
     else {
         switch (ms->standard) {
-        case 0: s = ms_undefined; break;
-        case 1: s = ms_gsm; break;
-        case 2: s = ms_cdma; break;
+        case 0: s = "PHONE_MOBILESTANDARD_UNDEFINED"; break;
+        case 1: s = "PHONE_MOBILESTANDARD_GSM"; break;
+        case 2: s = "PHONE_MOBILESTANDARD_CDMA"; break;
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_mobileStandard, s) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "mobile_standard", s) != 0)
             err = 1;
     }
     return err;

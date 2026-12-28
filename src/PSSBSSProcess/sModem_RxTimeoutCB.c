@@ -5,7 +5,7 @@ struct Modem {
     int rxState;
 };
 
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
 
 int sModem_RxTimeoutCB(void *timer, struct Modem *m) __asm__("FUN_08166510");
 

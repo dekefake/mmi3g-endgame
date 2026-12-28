@@ -14,23 +14,14 @@ struct sSimService {
     const char *srcAddr;
 };
 
-int GCFStruct_Init(struct GCFStruct **gcf) __asm__("FUN_08046fd0");
-int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("FUN_08048e00");
+int GCFStruct_Init(struct GCFStruct **gcf) __asm__("GCFStruct_Init");
+int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("GCFStruct_AddGCFAddr");
 int sSimService_GetNextCallId(struct sSimService *s, int *id) __asm__("FUN_08154e58");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *fmt, ...) __asm__("FUN_08047b84");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("FUN_08048134");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-
-extern const char msg_initFailed[] __asm__("s_0834f2d8");
-extern const char msg_addAddrFailed[] __asm__("s_0834f310");
-extern const char msg_callIdFailed[] __asm__("s_0834f350");
-extern const char id_handle[] __asm__("s_0834f394");
-extern const char msg_appendIntFailed[] __asm__("s_0834f39c");
-extern const char id_codec[] __asm__("s_0834f3dc");
-extern const char msg_appendCodecFailed[] __asm__("s_0834f3e4");
-extern const char msg_sendFailed[] __asm__("s_0834f42c");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *fmt, ...) __asm__("GCFStruct_AppendIdentFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("CDispatcher_SendGCFStruct2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 
 int sSimService_SendReadCall(struct sSimService *s, int handle, const char *dst) __asm__("FUN_08156350");
 
@@ -40,25 +31,27 @@ int sSimService_SendReadCall(struct sSimService *s, int handle, const char *dst)
     struct GCFStruct *gcf = 0;
 
     if (GCFStruct_Init(&gcf) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_initFailed);
+        CDispatcher_SendError2Router(s->owner, "sSimService_SendReadCall()   : GCFStruct_Init() failed.");
         ok = 1;
     } else if (GCFStruct_AddGCFAddr(&gcf->dst, dst) != 0
                || GCFStruct_AddGCFAddr(&gcf->src, s->srcAddr) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_addAddrFailed);
+        CDispatcher_SendError2Router(s->owner, "sSimService_SendReadCall()   : GCFStruct_AddGCFAddr() failed.");
         ok = 1;
     } else if (sSimService_GetNextCallId(s, &gcf->seq) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_callIdFailed);
+        CDispatcher_SendError2Router(s->owner, "sSimService_SendReadCall()   : SysCallMgr_GetNextCallId() failed.");
         ok = 1;
     } else {
         gcf->type = 1;
-        if (GCFStruct_AppendIntFV(gcf, id_handle, handle) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_appendIntFailed);
+        if (GCFStruct_AppendIntFV(gcf, "handle", handle) != 0) {
+            CDispatcher_SendError2Router(s->owner, "sSimService_SendReadCall()   : GCFStruct_AppendIntFV() failed.");
             ok = 1;
-        } else if (GCFStruct_AppendIdentFV(gcf, id_codec, s->codec) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_appendCodecFailed);
+        } else if (GCFStruct_AppendIdentFV(gcf, "codec", s->codec) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_SendReadCall()   : GCFStruct_AppendIdentFV(codec) failed.");
             ok = 1;
         } else if (CDispatcher_SendGCFStruct2Router(s->owner, gcf) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_SendReadCall()   : CDispatcher_SendGCFStruct2Router() failed.");
             ok = 1;
         }
     }

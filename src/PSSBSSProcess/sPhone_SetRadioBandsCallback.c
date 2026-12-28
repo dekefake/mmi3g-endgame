@@ -32,48 +32,23 @@ struct sPhone {
     int paused;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-struct GcfS; int GCFStruct_CreateRespHeader(void *req, struct GcfS **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetNextFV4Name(void *fields, const char *name, struct GcfNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct GcfNode *list, long *count) __asm__("FUN_080492d0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+struct GcfS; int GCFStruct_CreateRespHeader(void *req, struct GcfS **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetNextFV4Name(void *fields, const char *name, struct GcfNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct GcfNode *list, long *count) __asm__("GCFStruct_CountListElements");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int sPhone_SendGCFResp(void *p, void *gcf, const char *ident, const char *value) __asm__("FUN_081211c8");
 int ResponseMgr_Add(void *mgr, void *resp, int *id) __asm__("FUN_0813ee0c");
 int ResponseMgr_Remove(void *mgr, void *resp) __asm__("FUN_0813efc4");
 int GPhone_Execute(void *phone, struct sPhoneCmd *cmd, int id) __asm__("FUN_081591c8");
 int sPhone_SetRadioBandsCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_0813b5b4");
 
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char res_paramError[] __asm__("s_08319054");
-extern const char res_notOpen[] __asm__("s_083190a0");
-extern const char res_notAllowed[] __asm__("s_083190e0");
-extern const char id_result[] __asm__("s_08318674");
-extern const char id_bands[] __asm__("s_0832294c");
-extern const char band_a[] __asm__("s_083229f8");
-extern const char band_b[] __asm__("s_08322994");
-extern const char band_c[] __asm__("s_08322a14");
-extern const char band_d[] __asm__("s_08322a30");
-extern const char band_all[] __asm__("s_08331788");
-extern const char msg_Invalid[] __asm__("s_0833160c");
-extern const char msg_Type[] __asm__("s_08331640");
-extern const char msg_RespHeader[] __asm__("s_08331678");
-extern const char msg_GetList[] __asm__("s_083316c0");
-extern const char msg_ParamType[] __asm__("s_08331708");
-extern const char msg_Count[] __asm__("s_08331740");
-extern const char msg_Band[] __asm__("s_083317a4");
-extern const char msg_Empty[] __asm__("s_083317d4");
-extern const char msg_NotOpen[] __asm__("s_08331808");
-extern const char msg_Paused[] __asm__("s_0833183c");
-extern const char msg_RespAdd[] __asm__("s_0833186c");
-extern const char msg_Execute[] __asm__("s_083318a8");
-extern const char msg_Resp[] __asm__("s_08331108");
-
 int sPhone_SetRadioBandsCallback(void *handle, struct GcfMsg *msg)
 {
     int err = 0;
     struct sPhoneCmd cmd;
-    const char *result = res_ok;
+    const char *result = "PHONE_RESULT_OK";
     struct GcfS *resp = 0;
     int respId = 0;
     struct GcfNode *list = 0;
@@ -86,10 +61,10 @@ int sPhone_SetRadioBandsCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_Invalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SetRadioBandsCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_Type);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SetRadioBandsCallback(): invalid message type.");
             err = 1;
         } else {
             cmd.type = 73;
@@ -97,53 +72,57 @@ int sPhone_SetRadioBandsCallback(void *handle, struct GcfMsg *msg)
             cmd.bands = 0;
             cmd.flags = 0;
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_RespHeader);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_SetRadioBandsCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
-            } else if (GCFStruct_GetNextFV4Name(msg->fields, id_bands, &list) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_GetList);
-                result = res_paramError;
+            } else if (GCFStruct_GetNextFV4Name(msg->fields, "bands", &list) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_SetRadioBandsCallback(): GCFStruct_GetNextFV4Name(bands) failed.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             } else if (list == 0 || list->type != 5) {
-                CDispatcher_SendError2Router(p->owner, msg_ParamType);
-                result = res_paramError;
+                CDispatcher_SendError2Router(p->owner, "sPhone_SetRadioBandsCallback(): invalid parameter type.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             } else if (GCFStruct_CountListElements(list, &count) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_Count);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_SetRadioBandsCallback(): GCFStruct_CountListElements() failed.");
                 err = 1;
             } else if (count > 0) {
                 for (node = list->value; node != 0; node = node->next) {
                     if (node->type != 1) {
-                        CDispatcher_SendError2Router(p->owner, msg_ParamType);
-                        result = res_paramError;
-                    } else if (StarRec_PAL_strcmp(node->value, band_a) == 0)
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_SetRadioBandsCallback(): invalid parameter type.");
+                        result = "PHONE_RESULT_PARAMETER_ERROR";
+                    } else if (StarRec_PAL_strcmp(node->value, "PHONE_RADIO_BAND_GSM_850") == 0)
                         cmd.bands |= 8;
-                    else if (StarRec_PAL_strcmp(node->value, band_b) == 0)
+                    else if (StarRec_PAL_strcmp(node->value, "PHONE_RADIO_BAND_GSM_900") == 0)
                         cmd.bands |= 1;
-                    else if (StarRec_PAL_strcmp(node->value, band_c) == 0)
+                    else if (StarRec_PAL_strcmp(node->value, "PHONE_RADIO_BAND_GSM_1800") == 0)
                         cmd.bands |= 2;
-                    else if (StarRec_PAL_strcmp(node->value, band_d) == 0)
+                    else if (StarRec_PAL_strcmp(node->value, "PHONE_RADIO_BAND_GSM_1900") == 0)
                         cmd.bands |= 4;
-                    else if (StarRec_PAL_strcmp(node->value, band_all) == 0)
+                    else if (StarRec_PAL_strcmp(node->value, "PHONE_RADIO_BAND_GSM_ALL") == 0)
                         cmd.bands |= 15;
                     else {
-                        CDispatcher_SendError2Router(p->owner, msg_Band);
-                        result = res_paramError;
+                        CDispatcher_SendError2Router(p->owner, "sPhone_SetRadioBandsCallback(): invalid band.");
+                        result = "PHONE_RESULT_PARAMETER_ERROR";
                     }
                 }
             } else {
-                CDispatcher_SendError2Router(p->owner, msg_Empty);
-                result = res_paramError;
+                CDispatcher_SendError2Router(p->owner, "sPhone_SetRadioBandsCallback(): no band specified.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             }
-            if (StarRec_PAL_strcmp(result, res_ok) == 0) {
+            if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") == 0) {
                 if (p->notOpen != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_NotOpen);
-                    result = res_notOpen;
+                    CDispatcher_SendError2Router(p->owner, "sPhone_SetRadioBandsCallback(): phone not opened.");
+                    result = "PHONE_RESULT_NOT_OPEN";
                 } else if (p->paused != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_Paused);
-                    result = res_notAllowed;
+                    CDispatcher_SendError2Router(p->owner, "sPhone_SetRadioBandsCallback(): driver paused.");
+                    result = "PHONE_RESULT_NOT_ALLOWED";
                 } else if (ResponseMgr_Add(p->respMgr, resp, &respId) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_RespAdd);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_SetRadioBandsCallback(): ResponseMgr_Add() failed.");
                     err = 1;
                 } else if (GPhone_Execute(p->phone, &cmd, respId) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_Execute);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_SetRadioBandsCallback(): GPhone_Execute() failed.");
                     ResponseMgr_Remove(p->respMgr, resp);
                     err = 1;
                 }
@@ -151,9 +130,10 @@ int sPhone_SetRadioBandsCallback(void *handle, struct GcfMsg *msg)
             if (err != 0) {
                 if (resp != 0)
                     GCFStruct_FreeGCFStruct(resp);
-            } else if (StarRec_PAL_strcmp(result, res_ok) != 0) {
-                if (sPhone_SendGCFResp(p, resp, id_result, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_Resp);
+            } else if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") != 0) {
+                if (sPhone_SendGCFResp(p, resp, "result", result) != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_SetRingtoneCallback(): sPhone_SendGCFResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                     err = 1;
                 }

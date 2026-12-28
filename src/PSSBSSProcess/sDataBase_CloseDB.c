@@ -8,9 +8,7 @@ struct DataBase {
     int state;
 };
 
-extern const char msg_close[] __asm__("s_082c40e0");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int DataBase_Close(void) __asm__("FUN_080a6370");
 
 int sDataBase_CloseDB(struct DataBase *db) __asm__("FUN_080a5228");
@@ -24,7 +22,7 @@ int sDataBase_CloseDB(struct DataBase *db)
     else if (db->state == 1) {
         if (DataBase_Close() != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(db->owner, msg_close);
+            CDispatcher_SendError2Router(db->owner, "sDataBase_CloseDB(), DB_BaseInit() failed.");
         } else
             db->state = 0;
     }

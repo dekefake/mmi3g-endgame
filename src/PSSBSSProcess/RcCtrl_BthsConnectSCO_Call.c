@@ -20,23 +20,16 @@ struct SysCallResp {
     char data[0x18];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sRcCtrl_BthsConnectSCO_callDataComposeFunc(void *gcf, int *req) __asm__("FUN_0811fa48");
 int sRcCtrl_BthsConnectSCO_respDataDecompFunc(void *gcf, int *resp) __asm__("FUN_0811fa84");
 int RcCtrl_BthsConnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData,
                                const char **ppResultOfReceiver) __asm__("FUN_0811f934");
 
-extern const char *const RcCtrl_ResultNames[] __asm__("d_083a0907+0x10335");
-extern const char msg_badResult[] __asm__("s_0830cc84");
-extern const char msg_badData[] __asm__("s_0830ccd0");
-extern const char str_sysCall[] __asm__("s_0830cd0c");
-extern const char msg_initFailed[] __asm__("s_0830cd20");
-extern const char msg_callFailed[] __asm__("s_0830cd78");
-extern const char msg_timeout[] __asm__("s_0830cdc0");
-extern const char msg_sendFailed[] __asm__("s_0830ce08");
+extern const char *const RcCtrl_ResultNames[] __asm__("d_083b0c3c");
 
 int RcCtrl_BthsConnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData, const char **ppResultOfReceiver)
 {
@@ -47,26 +40,29 @@ int RcCtrl_BthsConnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData, c
     int r;
 
     if (ppResultOfReceiver == 0)
-        CDispatcher_SendError2Router(rc->owner, msg_badResult);
+        CDispatcher_SendError2Router(rc->owner,
+            "RcCtrl_BthsDisconnectSCO_Call(), invalid parameter \"ppResultOfReceiver\".");
     else if (rc == 0)
         *ppResultOfReceiver = RcCtrl_ResultNames[3];
     else if (pRcData == 0) {
         *ppResultOfReceiver = RcCtrl_ResultNames[3];
-        CDispatcher_SendError2Router(rc->owner, msg_badData);
+        CDispatcher_SendError2Router(rc->owner, "RcCtrl_BthsConnectSCO_Call(), invalid parameter \"pRcData\".");
     } else {
         *ppResultOfReceiver = RcCtrl_ResultNames[2];
         req = pRcData->handle;
         resp = 3;
-        if (SysCallMgr_InitSysCallRespData(&sc, rc->svc->router, str_sysCall, &req,
+        if (SysCallMgr_InitSysCallRespData(&sc, rc->svc->router, "BSS_BTHS_ConnectSCO", &req,
                                            sRcCtrl_BthsConnectSCO_callDataComposeFunc, &resp,
                                            sRcCtrl_BthsConnectSCO_respDataDecompFunc) != 0)
-            CDispatcher_SendError2Router(rc->owner, msg_initFailed);
+            CDispatcher_SendError2Router(rc->owner,
+                "RcCtrl_BthsConnectSCO_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
         else {
             r = SysCallMgr_Send(rc->sysCallMgr, &sc, 10);
             switch (r) {
             case 0:
                 if (resp != 0)
-                    CDispatcher_SendError2Router(rc->owner, msg_callFailed);
+                    CDispatcher_SendError2Router(rc->owner,
+                        "RcCtrl_BthsConnectSCO_Call(), system call BSS_BTHS_ConnectSCO failed.");
                 else {
                     *ppResultOfReceiver = RcCtrl_ResultNames[1];
                     ret = 0;
@@ -74,10 +70,12 @@ int RcCtrl_BthsConnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData, c
                 break;
             case 4:
                 *ppResultOfReceiver = RcCtrl_ResultNames[0];
-                CDispatcher_SendError2Router(rc->owner, msg_timeout);
+                CDispatcher_SendError2Router(rc->owner,
+                    "RcCtrl_BthsConnectSCO_Call(), system call BSS_BTHS_ConnectSCO timeout.");
                 break;
             default:
-                CDispatcher_SendError2Router(rc->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(rc->owner,
+                    "RcCtrl_BthsConnectSCO_Call(), function call SysCallMgr_Send() failed.");
             }
         }
     }

@@ -9,15 +9,12 @@ struct ATSms {
     char pdu[1];
 };
 
-int StarRec_PAL_sscanf(const char *s, const char *fmt, ...) __asm__("FUN_0804920c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+int StarRec_PAL_sscanf(const char *s, const char *fmt, ...) __asm__("StarRec_PAL_sscanf");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int AT_HexEncode(char *dst, const char *src) __asm__("FUN_081194bc");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 int GRemoteCtrl_Write(struct GRemoteCtrl *grc, const void *data, unsigned int len, int dnl) __asm__("FUN_08107168");
-extern const char str_hex2[] __asm__("s_083074dc");
-extern const char str_cmglPdu[] __asm__("s_08307910");
-extern const char str_cmgl[] __asm__("s_0830792c");
 
 void ATResp_CMGL(struct GRemoteCtrl *grc, struct ATSms *m) __asm__("FUN_0811a46c");
 
@@ -31,13 +28,14 @@ void ATResp_CMGL(struct GRemoteCtrl *grc, struct ATSms *m)
     buf[0] = m->pdu[0];
     buf[1] = m->pdu[1];
     buf[2] = 0;
-    StarRec_PAL_sscanf(buf, str_hex2, &sca);
+    StarRec_PAL_sscanf(buf, "%02X", &sca);
     len = StarRec_PAL_strlen(m->pdu) / 2 - sca - 1;
     if (grc->cfg.fcc >= 200) {
         AT_HexEncode(addr, m->addr);
-        GRemoteCtrl_Write(grc, buf, StarRec_PAL_sprintf(buf, str_cmglPdu, m->index, m->stat, addr, len, m->pdu), 1);
+        GRemoteCtrl_Write(grc, buf, StarRec_PAL_sprintf(buf, "\r\n^CMGL: %u,%u,\"%s\",%u\r\n%s", m->index, m->stat,
+            addr, len, m->pdu), 1);
     } else {
-        GRemoteCtrl_Write(grc, buf, StarRec_PAL_sprintf(buf, str_cmgl, m->index, m->stat, len), 1);
+        GRemoteCtrl_Write(grc, buf, StarRec_PAL_sprintf(buf, "\r\n^CMGL: %u,%u,%u\r\n", m->index, m->stat, len), 1);
         StarRec_PAL_strcpy(buf, m->pdu);
         GRemoteCtrl_Write(grc, buf, StarRec_PAL_strlen(buf), 1);
     }

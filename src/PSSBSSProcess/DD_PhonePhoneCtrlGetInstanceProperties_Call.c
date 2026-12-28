@@ -22,19 +22,14 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sDD_PhoneCtrlGetInstanceProperties_callDataComposeFunc(void *gcf, void *req) __asm__("FUN_08088b38");
 int sDD_PhoneCtrlGetInstanceProperties_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_08088ba0");
-
-extern const char str_sysCall[] __asm__("s_08296f14");
-extern const char msg_initFailed[] __asm__("s_08296f34");
-extern const char msg_timeout[] __asm__("s_08296f9c");
-extern const char msg_sendFailed[] __asm__("s_08296fe0");
 
 int DD_PhonePhoneCtrlGetInstanceProperties_Call(struct DD *m, void *instance, char *address) __asm__("FUN_08088a48");
 
@@ -55,11 +50,12 @@ int DD_PhonePhoneCtrlGetInstanceProperties_Call(struct DD *m, void *instance, ch
         resp.result = 2;
         resp.m = m;
         resp.address = address;
-        ret = SysCallMgr_InitSysCallRespData(&sc, m->router, str_sysCall, &req,
+        ret = SysCallMgr_InitSysCallRespData(&sc, m->router, "PhoneCtrl_GetInstanceProperties", &req,
                                              sDD_PhoneCtrlGetInstanceProperties_callDataComposeFunc, &resp,
                                              sDD_PhoneCtrlGetInstanceProperties_respDataDecompFunc);
         if (ret != 0)
-            CDispatcher_SendError2Router(m->owner, msg_initFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "DD_PhonePhoneCtrlGetInstanceProperties_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
         else {
             ret = SysCallMgr_Send(m->sysCallMgr, &sc, 10);
             switch (ret) {
@@ -68,10 +64,12 @@ int DD_PhonePhoneCtrlGetInstanceProperties_Call(struct DD *m, void *instance, ch
                     ret = 1;
                 break;
             case 4:
-                CDispatcher_SendError2Router(m->owner, msg_timeout);
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_PhonePhoneCtrlGetInstanceProperties_Call(), system call timeout.");
                 break;
             default:
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_PhonePhoneCtrlGetInstanceProperties_Call(), function call SysCallMgr_Send() failed.");
             }
         }
     }

@@ -38,9 +38,9 @@ int bt_chMuxFlag(void *c) __asm__("FUN_081f42b0");
 char *bt_addrToStr(const unsigned char *a, char *buf) __asm__("FUN_081e98cc");
 void simap_event(void *p) __asm__("FUN_0821127c");
 int simap_disconnect(struct simap *p) __asm__("FUN_0821129c");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int bt_chCredit(void *c, unsigned char n) __asm__("FUN_081f4234");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_0804927c");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("__movstrSI12_i4");
 void simap_dispatch(struct simap_q *q, struct simap_qEv *m) __asm__("FUN_08211884");
 
 void simap_dispatch(struct simap_q *q, struct simap_qEv *m)

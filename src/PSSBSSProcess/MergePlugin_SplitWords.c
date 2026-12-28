@@ -1,16 +1,17 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080482bc");
-char *StarRec_PAL_strchr(const char *s, int c) __asm__("FUN_080482bc");
-unsigned int StarRec_PAL_strspn(const char *s, const char *t) __asm__("FUN_08046978");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-
-extern const char *const mergeplugin_seps[] __asm__("d_0839f300");
-extern const char s_space[] __asm__("s_082c6dc4");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strchr");
+char *StarRec_PAL_strchr(const char *s, int c) __asm__("StarRec_PAL_strchr");
+unsigned int StarRec_PAL_strspn(const char *s, const char *t) __asm__("StarRec_PAL_strspn");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
 
 unsigned char MergePlugin_SplitWords(const char *s, void *list) __asm__("FUN_080a8b48");
+
+const char *mergeplugin_seps[] __asm__("d_0839f300") = {
+    (void *)32, (void *)44, (void *)59
+};
 
 unsigned char MergePlugin_SplitWords(const char *s, void *list)
 {
@@ -39,7 +40,7 @@ unsigned char MergePlugin_SplitWords(const char *s, void *list)
                 p = q + 1;
             }
         }
-        p = buf + StarRec_PAL_strspn(buf, s_space);
+        p = buf + StarRec_PAL_strspn(buf, " ");
         len = StarRec_PAL_strlen(buf);
         while (StarRec_PAL_strlen(p) != 0) {
             q = StarRec_PAL_strchr(p, ' ');

@@ -3,9 +3,18 @@
 
 int DeviceData_enumFromStr(const char *s, int *out, const struct enumtab *t) __asm__("FUN_08089a68");
 
-extern const struct enumtab adrTypeTab[] __asm__("d_08299e74");
-
 int AdrType_fromStr(const char *s, int *out) __asm__("FUN_0808a018");
+
+const struct enumtab adrTypeTab[] __asm__("d_08299e74") = {
+    { 0, "" },
+    { 1, "DOM" },
+    { 32, "WORK" },
+    { 16, "HOME" },
+    { 2, "INTL" },
+    { 4, "POSTAL" },
+    { 8, "PARCEL" },
+    { -1 },
+};
 
 int AdrType_fromStr(const char *s, int *out)
 {

@@ -8,7 +8,6 @@ struct btlink_event {
     int pad[3];
 };
 
-
 int bt_decode(void *in, void *out) __asm__("FUN_081e98cc");
 
 void btlink_dispatch(unsigned type, void *in)

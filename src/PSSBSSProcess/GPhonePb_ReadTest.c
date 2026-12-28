@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-builtin */
 struct GPhonePbArg {
     unsigned int storage;
     unsigned int index;
@@ -37,8 +37,6 @@ struct GPhonePb {
     char list[0x164 - 0x128];
 };
 
-extern const char s_at_cpbr_test[] __asm__("s_0835a8a4");
-
 int GPhoneSrv_GetSignal(void *s) __asm__("FUN_0815b3de");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneSrv_Dispatch(void *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
@@ -46,11 +44,11 @@ int GPhonePb_CpbsSet(struct GPhonePb *p, void *cb, unsigned int storage) __asm__
 int GPhonePb_CpbsRead(struct GPhonePb *p, void *cb) __asm__("FUN_081a4264");
 void GPhonePb_CpbsSetDone(struct GPhonePb *p, unsigned int res) __asm__("FUN_081a50ac");
 void GPhonePb_CpbrTestDone(struct GPhonePb *p, unsigned int res) __asm__("FUN_081a5018");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 int GPhoneSrv_Complete(void *d, struct GPhoneReq *req, void *p) __asm__("FUN_0815b8ec");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void *cb, struct GPhonePb *p) __asm__("FUN_081672e4");
 int GPhoneJob_Trigger(void *j) __asm__("FUN_08167388");
 
@@ -63,7 +61,7 @@ static int GPhonePb_CpbrTest(struct GPhonePb *p, const char *cmd)
         if (cmd != 0)
             StarRec_PAL_strncpy(p->cmd, cmd, sizeof(p->cmd) - 1);
         else
-            sprintf(p->cmd, s_at_cpbr_test);
+            sprintf(p->cmd, "AT+CPBR=?\r");
         if (GPhoneJob_Start(p->job, p->cmd, p->timeout, 0, p->retry, GPhonePb_CpbrTestDone, p) != 0)
             ret = -2;
         else

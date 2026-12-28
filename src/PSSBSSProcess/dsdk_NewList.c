@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_LL_init(void *list) __asm__("FUN_0804801c");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_LL_init(void *list) __asm__("StarRec_LL_init");
 int dsdk_FreeList(void ***pp) __asm__("FUN_08090444");
 
 int dsdk_NewList(void ***pp) __asm__("FUN_080904a0");

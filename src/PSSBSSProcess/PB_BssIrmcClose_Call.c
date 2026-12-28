@@ -11,19 +11,13 @@ struct SysCallResp {
     char data[0x18];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sPB_BssIrmcClose_callDataComposeFunc(void *gcf, int *req) __asm__("FUN_080598c4");
 int sPB_BssIrmcClose_respDataDecompFunc(void *gcf, int *resp) __asm__("FUN_08059900");
 int PB_BssIrmcClose_Call(struct PB *rc, int handle) __asm__("FUN_080597f8");
-
-extern const char str_close[] __asm__("s_08253638");
-extern const char msg_initFailed[] __asm__("s_08253648");
-extern const char msg_callFailed[] __asm__("s_08253698");
-extern const char msg_timeout[] __asm__("s_082536d4");
-extern const char msg_sendFailed[] __asm__("s_08253710");
 
 int PB_BssIrmcClose_Call(struct PB *rc, int handle)
 {
@@ -36,10 +30,11 @@ int PB_BssIrmcClose_Call(struct PB *rc, int handle)
     if (rc != 0) {
         resp = 15;
         req = handle;
-        if (SysCallMgr_InitSysCallRespData(&sc, rc->router, str_close, &req,
+        if (SysCallMgr_InitSysCallRespData(&sc, rc->router, "BSS_IRMC_Close", &req,
                                            sPB_BssIrmcClose_callDataComposeFunc, &resp,
                                            sPB_BssIrmcClose_respDataDecompFunc) != 0)
-            CDispatcher_SendError2Router(rc->owner, msg_initFailed);
+            CDispatcher_SendError2Router(rc->owner,
+                "PB_BssIrmcClose_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
         else {
             r = SysCallMgr_Send(rc->sysCallMgr, &sc, 10);
             switch (r) {
@@ -47,13 +42,15 @@ int PB_BssIrmcClose_Call(struct PB *rc, int handle)
                 if (resp == 0)
                     ret = 0;
                 else
-                    CDispatcher_SendError2Router(rc->owner, msg_callFailed);
+                    CDispatcher_SendError2Router(rc->owner,
+                        "PB_BssIrmcClose_Call(), system call BSS_IRMC_Close failed.");
                 break;
             case 4:
-                CDispatcher_SendError2Router(rc->owner, msg_timeout);
+                CDispatcher_SendError2Router(rc->owner, "PB_BssIrmcClose_Call(), system call BSS_IRMC_Close timeout.");
                 break;
             default:
-                CDispatcher_SendError2Router(rc->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(rc->owner,
+                    "PB_BssIrmcClose_Call(), function call SysCallMgr_Send() failed.");
             }
         }
     }

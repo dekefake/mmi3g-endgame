@@ -18,17 +18,10 @@ struct PCtrl_StartupEvent {
     struct PCtrl *pc;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPCtrl_Connect(struct PCtrl *pc, const char *addr, const char *service, const char *name, int a, int b) __asm__("FUN_08141828");
 void PCtrl_GcfMsgMgr_Event_StartupCB(void *pEvt, int cmd) __asm__("FUN_08142644");
-
-extern const char str_pcVersion[] __asm__("s_08338770");
-extern const char str_nullAddr[] __asm__("s_083387c8");
-extern const char str_nad[] __asm__("d_083387da+2");
-extern const char msg_suNotStatic[] __asm__("s_083387e0");
-extern const char msg_suAborted[] __asm__("s_08338824");
-extern const char msg_suDiscarded[] __asm__("s_08338860");
 
 static void sPCtrl_OpenStaticPhones(struct PCtrl *pc)
 {
@@ -39,9 +32,10 @@ static void sPCtrl_OpenStaticPhones(struct PCtrl *pc)
     for (; i < pc->nPhones; i++) {
         if (pc->phones[i].disposition == 0) {
             if (pc->phones[i].type == 1)
-                sPCtrl_Connect(pc, str_nullAddr, str_nad, pc->phones[i].name, -1, 0);
+                sPCtrl_Connect(pc, "00:00:00:00:00:00", "NAD", pc->phones[i].name, -1, 0);
             else
-                CDispatcher_SendInfo2Router(pc->owner, msg_suNotStatic);
+                CDispatcher_SendInfo2Router(pc->owner,
+                    "sPCtrl_OpenStaticPhones(), currently not supported as static phone.");
         }
     }
 }
@@ -54,12 +48,13 @@ void PCtrl_GcfMsgMgr_Event_StartupCB(void *pEvt, int cmd)
         return;
     if (e->pc != 0) {
         if (cmd == 1) {
-            CDispatcher_SendInfo2Router(e->pc->owner, str_pcVersion);
+            CDispatcher_SendInfo2Router(e->pc->owner,
+                "Phone controller service component, //pss/release/p001, revision=81, date=2008-10-21");
             sPCtrl_OpenStaticPhones(e->pc);
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(e->pc->owner, msg_suAborted);
+            CDispatcher_SendInfo2Router(e->pc->owner, "PCtrl_GcfMsgMgr_Event_StartupCB(), event STARTUP aborted.");
         else
-            CDispatcher_SendInfo2Router(e->pc->owner, msg_suDiscarded);
+            CDispatcher_SendInfo2Router(e->pc->owner, "PCtrl_GcfMsgMgr_Event_StartupCB(), event STARTUP discarded.");
     }
     internStarRec_PAL_free(e);
 }

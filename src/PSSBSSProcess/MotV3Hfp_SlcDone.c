@@ -10,8 +10,6 @@ struct MotV3Hfp {
     char f9a4[4];
 };
 
-extern char *MotV3Hfp_InitCmds[] __asm__("d_083b2c05+0x1f8f");
-
 int FUN_081a588c(void *seq, char **cmds, void (*cb)(struct MotV3Hfp *h), struct MotV3Hfp *h, unsigned int delay, unsigned int timeout) __asm__("FUN_081a588c");
 void MotV3Hfp_InitSeqDone(struct MotV3Hfp *h) __asm__("FUN_0818e360");
 int GPhoneFlags_SetBit(unsigned char *f, unsigned int n, int v) __asm__("FUN_081674ac");
@@ -19,6 +17,10 @@ int FUN_081a677c(void *t) __asm__("FUN_081a677c");
 int GPhoneSrv_SyncLines(struct GPhoneSrv *s) __asm__("FUN_0815bbd8");
 
 void MotV3Hfp_SlcDone(struct MotV3Hfp *h) __asm__("FUN_0818e46c");
+
+char *MotV3Hfp_InitCmds[] __asm__("d_083b4b94") = {
+    "AT+CMEE=1\r", "AT+CGMM\r", "AT+GMM\r", 0
+};
 
 void MotV3Hfp_SlcDone(struct MotV3Hfp *h)
 {

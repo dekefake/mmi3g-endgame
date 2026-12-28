@@ -6,6 +6,8 @@ int sdap_connCreate(int *handle, void (*cb)(void *ev), unsigned idx) __asm__("FU
 
 int sdap_init(void *cfg) __asm__("FUN_081deaac");
 
+int sdap_active __asm__("d_083b6e20") = 0;
+
 int sdap_init(void *cfg)
 {
     int ret = 0;

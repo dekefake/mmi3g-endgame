@@ -23,7 +23,7 @@ struct Ecall {
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(struct Ecall *d, unsigned int status), struct Ecall *d) __asm__("FUN_081672e4");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 void Ecall_DataReadDone(struct Ecall *d, unsigned int status) __asm__("FUN_0819f674");
 
 void Ecall_DataRead(struct Ecall *d, struct GPhoneReq *r) __asm__("FUN_081a0400");

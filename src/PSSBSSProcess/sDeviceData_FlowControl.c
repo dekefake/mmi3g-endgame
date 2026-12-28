@@ -8,13 +8,10 @@ struct DD {
     unsigned int lowMark;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int DeviceData_GetFlowControl(struct DD *m) __asm__("FUN_0807e090");
 int DD_DAFlowControl_Call(struct DD *m, int on) __asm__("FUN_08089258");
 int SharedMemAccess_Set(void *shm, int *value) __asm__("FUN_0805c884");
-
-extern const char msg_callFailed[] __asm__("s_0828c8f4");
-extern const char msg_setFailed[] __asm__("s_0828c940");
 
 int sDeviceData_FlowControl(struct DD *m, unsigned int level) __asm__("FUN_0807f160");
 
@@ -30,20 +27,24 @@ int sDeviceData_FlowControl(struct DD *m, unsigned int level)
             stopped = 0;
             if (DD_DAFlowControl_Call(m, 1) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_callFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_FlowControl(), function call DD_DAFlowControl_Call() failed.");
             } else if (SharedMemAccess_Set(m->shm, &stopped) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_setFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_FlowControl(), function call SharedMemAccess_Set() failed.");
             }
         }
     } else if (level >= m->lowMark) {
         stopped = 1;
         if (DD_DAFlowControl_Call(m, 0) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_callFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_FlowControl(), function call DD_DAFlowControl_Call() failed.");
         } else if (SharedMemAccess_Set(m->shm, &stopped) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_setFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_FlowControl(), function call SharedMemAccess_Set() failed.");
         }
     }
     return ret;

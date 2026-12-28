@@ -1,13 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "da_vcexport.h"
 
-extern const char msg_invalid_data[] __asm__("s_082de54c");
-extern const char msg_invalid_parser[] __asm__("s_082de57c");
-extern const char msg_num_failed[] __asm__("s_082de5b4");
-extern const char msg_invalid_num[] __asm__("s_082de600");
-extern const char msg_get_failed[] __asm__("s_082de634");
-extern const char key[] __asm__("s_082de674");
-
 int DA_vcExport_Key_NOTE(struct DA_Instance *self, struct DA_vcProp *pData, struct DA_vcParser *pParserObject)
     __asm__("FUN_080bdb38");
 
@@ -21,22 +14,23 @@ int DA_vcExport_Key_NOTE(struct DA_Instance *self, struct DA_vcProp *pData, stru
         ret = 1;
     } else if (pData == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_data);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_NOTE(), invalid Ptr [pData].");
     } else if (pParserObject == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_parser);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_NOTE(), invalid Ptr [pParserObject].");
     } else if (GCFStrArray_GetNumOfItems(pData->values, &num) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_num_failed);
+        CDispatcher_SendError2Router(self->owner,
+            "DA_vcExport_Key_NOTE(): function call GCFStrArray_GetNumOfItems() failed.");
     } else if (num != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_num);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_NOTE(): invalid number of values");
     } else if (GCFStrArray_Get(pData->values, 0, &value) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_get_failed);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_NOTE(): function call GCFStrArray_Get() failed.");
     } else {
         char *buf = pParserObject->buf;
-        StarRec_PAL_strcat(buf, key);
+        StarRec_PAL_strcat(buf, "NOTE");
         StarRec_PAL_strcat(buf, da_vcColon);
         StarRec_PAL_strcat(buf, value);
         StarRec_PAL_strcat(buf, da_vcCrlf);

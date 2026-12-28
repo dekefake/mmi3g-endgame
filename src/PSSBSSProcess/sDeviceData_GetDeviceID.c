@@ -12,51 +12,17 @@ struct DD {
     char imsi[64];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_GetAsInteger(void *a, unsigned int idx, unsigned int *v) __asm__("FUN_08046df4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_GetAsInteger(void *a, unsigned int idx, unsigned int *v) __asm__("GCFStrArray_GetAsInteger");
 int DdStorage_toStr(int v, const char **out) __asm__("FUN_08089b70");
 int DD_IsCallState(int state) __asm__("FUN_0807c3c0");
 int ObjectAccessCore_DevProp_GetDevices(void *db, int group, void *names, void *values, void *ids)
     __asm__("FUN_08075420");
 int ObjectAccessCore_Device_Delete(void *db, int id) __asm__("FUN_08074b0c");
-
-extern const char str_0[] __asm__("d_082893a4");
-extern const char str_1[] __asm__("d_082893a8");
-extern const char key_simId[] __asm__("s_082893e0");
-extern const char key_imsi[] __asm__("s_08289480");
-extern const char key_btAddr[] __asm__("s_08289520");
-extern const char key_imei[] __asm__("s_08289528");
-extern const char key_storage[] __asm__("s_0828974c");
-extern const char key_switched[] __asm__("s_082897f0");
-extern const char msg_id[] __asm__("s_08289220");
-extern const char msg_initNames[] __asm__("s_0828925c");
-extern const char msg_initValues[] __asm__("s_082892b0");
-extern const char msg_initIds[] __asm__("s_08289308");
-extern const char msg_storageStr[] __asm__("s_0828935c");
-extern const char msg_switch[] __asm__("s_082893ac");
-extern const char msg_addSimId[] __asm__("s_082893e8");
-extern const char msg_addSimIdValue[] __asm__("s_08289430");
-extern const char msg_addImsi[] __asm__("s_08289488");
-extern const char msg_addImsiValue[] __asm__("s_082894d0");
-extern const char msg_addBtAddr[] __asm__("s_08289530");
-extern const char msg_addBtAddrValue[] __asm__("s_0828957c");
-extern const char msg_addImei[] __asm__("s_082895dc");
-extern const char msg_addImeiValue[] __asm__("s_08289634");
-extern const char msg_addImsi2[] __asm__("s_08289694");
-extern const char msg_addImsiValue2[] __asm__("s_082896ec");
-extern const char msg_addStorage[] __asm__("s_08289754");
-extern const char msg_addStorageValue[] __asm__("s_082897a0");
-extern const char msg_addSwitched[] __asm__("s_082897fc");
-extern const char msg_addSwitchedValue[] __asm__("s_08289848");
-extern const char msg_getDevices[] __asm__("s_0828989c");
-extern const char msg_numItems[] __asm__("s_082898f4");
-extern const char msg_getId0[] __asm__("s_08289944");
-extern const char msg_getId[] __asm__("s_08289994");
-extern const char msg_deviceDelete[] __asm__("s_082899e0");
 
 int sDeviceData_GetDeviceID(struct DD *m, int storage, unsigned int switched, unsigned int *id) __asm__("FUN_0807c3dc");
 
@@ -76,54 +42,63 @@ int sDeviceData_GetDeviceID(struct DD *m, int storage, unsigned int switched, un
         ret = 5;
     else if (id == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_id);
+        CDispatcher_SendError2Router(m->owner, "sDeviceData_GetDeviceID(), invalid parameter \"pDeviceID\".");
     } else if (GCFStrArray_Init(&names) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_initNames);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_GetDeviceID(), function call GCFStrArray_Init(pPropNameList) failed.");
     } else if (GCFStrArray_Init(&values) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_initValues);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_GetDeviceID(), function call GCFStrArray_Init(pDevPropValueList) failed.");
     } else if (GCFStrArray_Init(&ids) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_initIds);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_GetDeviceID(), function call GCFStrArray_Init(pDeviceIDList) failed.");
     } else if (DdStorage_toStr(storage, &storageStr) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_storageStr);
+        CDispatcher_SendError2Router(m->owner, "sDeviceData_GetDeviceID(), function call DD_StorageTypeString(failed.");
     } else {
         switch (switched) {
         case 0:
-            switchedStr = str_0;
+            switchedStr = "0";
             break;
         case 1:
-            switchedStr = str_1;
+            switchedStr = "1";
             break;
         case 2:
             break;
         default:
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_switch);
+            CDispatcher_SendError2Router(m->owner, "sDeviceData_GetDeviceID(), unknown switch state.");
             break;
         }
         switch (storage) {
         case 0:
-            if (GCFStrArray_Add(names, key_simId) != 0) {
+            if (GCFStrArray_Add(names, "SIMID") != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addSimId);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(SIMID) failed.");
             } else if (GCFStrArray_Add(values, m->simId) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addSimIdValue);
-            } else if (GCFStrArray_Add(names, key_imsi) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(SIMID value) failed.");
+            } else if (GCFStrArray_Add(names, "IMSI") != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addImsi);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(IMSI) failed.");
             } else if (GCFStrArray_Add(values, m->imsi) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addImsiValue);
-            } else if (GCFStrArray_Add(names, key_storage) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(IMSI value) failed.");
+            } else if (GCFStrArray_Add(names, "STORAGE") != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addStorage);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(STORAGE) failed.");
             } else if (GCFStrArray_Add(values, storageStr) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addStorageValue);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(STORAGE value) failed.");
             }
             break;
         case 1:
@@ -136,54 +111,68 @@ int sDeviceData_GetDeviceID(struct DD *m, int storage, unsigned int switched, un
         case 12:
         case 13:
         case 14:
-            if (GCFStrArray_Add(names, key_btAddr) != 0) {
+            if (GCFStrArray_Add(names, "BTADDR") != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addBtAddr);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(BTADDR) failed.");
             } else if (GCFStrArray_Add(values, m->btAddr) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addBtAddrValue);
-            } else if (GCFStrArray_Add(names, key_imei) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_GcfMsgMgr_Call_GetAvailableStoragesCB(), function call GCFStrArray_Add(BTADDR value) failed.");
+            } else if (GCFStrArray_Add(names, "IMEI") != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addImei);
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_GcfMsgMgr_Call_GetAvailableStoragesCB(), function call GCFStrArray_Add(IMEI) failed.");
             } else if (GCFStrArray_Add(values, m->imei) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addImeiValue);
-            } else if (GCFStrArray_Add(names, key_storage) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_GcfMsgMgr_Call_GetAvailableStoragesCB(), function call GCFStrArray_Add(IMEI value) failed.");
+            } else if (GCFStrArray_Add(names, "STORAGE") != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addStorage);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(STORAGE) failed.");
             } else if (GCFStrArray_Add(values, storageStr) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addStorageValue);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(STORAGE value) failed.");
             }
             break;
         case 5:
         case 6:
         case 7:
         case 8:
-            if (GCFStrArray_Add(names, key_btAddr) != 0) {
+            if (GCFStrArray_Add(names, "BTADDR") != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addBtAddr);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(BTADDR) failed.");
             } else if (GCFStrArray_Add(values, m->btAddr) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addBtAddrValue);
-            } else if (GCFStrArray_Add(names, key_imei) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_GcfMsgMgr_Call_GetAvailableStoragesCB(), function call GCFStrArray_Add(BTADDR value) failed.");
+            } else if (GCFStrArray_Add(names, "IMEI") != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addImei);
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_GcfMsgMgr_Call_GetAvailableStoragesCB(), function call GCFStrArray_Add(IMEI) failed.");
             } else if (GCFStrArray_Add(values, m->imei) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addImeiValue);
-            } else if (GCFStrArray_Add(names, key_imsi) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_GcfMsgMgr_Call_GetAvailableStoragesCB(), function call GCFStrArray_Add(IMEI value) failed.");
+            } else if (GCFStrArray_Add(names, "IMSI") != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addImsi2);
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_GcfMsgMgr_Call_GetAvailableStoragesCB(), function call GCFStrArray_Add(IMSI) failed.");
             } else if (GCFStrArray_Add(values, m->imsi) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addImsiValue2);
-            } else if (GCFStrArray_Add(names, key_storage) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_GcfMsgMgr_Call_GetAvailableStoragesCB(), function call GCFStrArray_Add(IMSI value) failed.");
+            } else if (GCFStrArray_Add(names, "STORAGE") != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addStorage);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(STORAGE) failed.");
             } else if (GCFStrArray_Add(values, storageStr) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_addStorageValue);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(STORAGE value) failed.");
             }
             break;
         default:
@@ -193,12 +182,14 @@ int sDeviceData_GetDeviceID(struct DD *m, int storage, unsigned int switched, un
         }
         if (ret == 1) {
             if (switched != 2) {
-                if (GCFStrArray_Add(names, key_switched) != 0) {
+                if (GCFStrArray_Add(names, "SWITCHED") != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_addSwitched);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(SWITCHED) failed.");
                 } else if (GCFStrArray_Add(values, switchedStr) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_addSwitchedValue);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_GetDeviceID(), function call GCFStrArray_Add(SWITCHED value) failed.");
                 }
             }
         }
@@ -206,14 +197,17 @@ int sDeviceData_GetDeviceID(struct DD *m, int storage, unsigned int switched, un
             if (ObjectAccessCore_DevProp_GetDevices(DD_IsCallState(storage) == 1 ? m->oacoreCallStack : m->oacore,
                                                     m->devGroup, names, values, ids) != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_getDevices);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call ObjectAccessCore_DevProp_GetDevices() failed.");
             } else if (GCFStrArray_GetNumOfItems(ids, &numItems) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_numItems);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetDeviceID(), function call GCFStrArray_GetNumOfItems() failed.");
             } else if (numItems == 1) {
                 if (GCFStrArray_GetAsInteger(ids, 0, id) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_getId0);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_GetDeviceID(), function call GCFStrArray_GetAsInteger(0) failed.");
                 }
             } else if (numItems == 0)
                 *id = 0;
@@ -221,14 +215,16 @@ int sDeviceData_GetDeviceID(struct DD *m, int storage, unsigned int switched, un
                 for (; i < numItems; i++) {
                     if (GCFStrArray_GetAsInteger(ids, i, id) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, msg_getId);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDeviceData_GetDeviceID(), function call GCFStrArray_GetAsInteger() failed.");
                     } else if (maxId < *id) {
                         if (maxId != 0) {
                             if (ObjectAccessCore_Device_Delete(DD_IsCallState(storage) == 1 ? m->oacoreCallStack
                                                                                            : m->oacore,
                                                                maxId) != 1) {
                                 ret = 5;
-                                CDispatcher_SendError2Router(m->owner, msg_deviceDelete);
+                                CDispatcher_SendError2Router(m->owner,
+                                    "sDeviceData_GetDeviceID(), function call ObjectAccessCore_Device_Delete() failed.");
                             }
                         }
                         maxId = *id;

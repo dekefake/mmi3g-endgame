@@ -14,7 +14,7 @@ struct Sermux {
 
 void SermuxChan_Destroy(struct SermuxChan **pc) __asm__("FUN_0815d82c");
 void SermuxLink_Destroy(struct SermuxLink *l) __asm__("FUN_0815da54");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void Sermux_Destroy(struct Sermux **pm) __asm__("FUN_0815e494");
 

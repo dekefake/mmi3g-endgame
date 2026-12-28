@@ -1,12 +1,6 @@
 /* asmtree-cflags: -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
 #include "pss.h"
 
-extern const char key_batteryStatus[] __asm__("s_08380940");
-extern const char msg_invalid_instance[] __asm__("s_08380998");
-extern const char msg_io_write_failed[] __asm__("s_083809cc");
-extern const char msg_parse_failed[] __asm__("s_08380950");
-extern const char msg_resp_header_failed[] __asm__("s_083808f8");
-
 struct msg {
     int type;
     void *resp;
@@ -33,7 +27,7 @@ int callAvrcpInformBatteryStatus(struct avrcp *self, void *req)
         ret = 1;
         fail = 0;
     } else if (GCFStruct_CreateRespHeader(req, &resp) != 0) {
-        avrcp_SendError(self, msg_resp_header_failed);
+        avrcp_SendError(self, "callAvrcpInformBatteryStatus(): GCFStruct_CreateRespHeader() failed.");
         ret = 1;
         fail = 0;
     } else if (bss_stack_state() != 2) {
@@ -42,12 +36,12 @@ int callAvrcpInformBatteryStatus(struct avrcp *self, void *req)
     } else if (avrcp_GcfHeaderCheckHandle(req, self, &handle) != 0) {
         error = BSS_AVRCP_ERROR;
         reason = BSS_AVRCP_REASON_INVALID_HANDLE;
-    } else if (GCFStruct_GetIdentifier(req, key_batteryStatus, &ident) != 0) {
-        avrcp_SendError(self, msg_parse_failed);
+    } else if (GCFStruct_GetIdentifier(req, "batteryStatus", &ident) != 0) {
+        avrcp_SendError(self, "callAvrcpInformBatteryStatus(): error when parsing batteryStatus value.");
         error = BSS_AVRCP_ERROR;
         reason = BSS_AVRCP_REASON_INVALID_PARAMETER;
     } else if (!(s = &self->streams[*handle - 1])->active) {
-        avrcp_SendError(self, msg_invalid_instance);
+        avrcp_SendError(self, "callAvrcpInformBatteryStatus(): invalid instance.");
         error = BSS_AVRCP_ERROR;
         reason = BSS_AVRCP_REASON_INSTANCE_NOT_USED;
     } else {
@@ -56,7 +50,7 @@ int callAvrcpInformBatteryStatus(struct avrcp *self, void *req)
         msg.resp = resp;
         StarRec_LL_addFirst(s->pending, resp);
         if (_io_write(s->io, &msg, 0) < 0) {
-            CDispatcher_SendInfo2Router(*s->owner, msg_io_write_failed);
+            CDispatcher_SendInfo2Router(*s->owner, "callAvrcpInformBatteryStatus(): _io_write() failed.");
             StarRec_LL_removeFirst(s->pending);
             error = BSS_AVRCP_ERROR;
             reason = BSS_AVRCP_REASON_INTERNAL_ERROR;

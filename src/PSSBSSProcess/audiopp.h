@@ -65,10 +65,10 @@ struct cvc_event {
 
 extern struct audiopp_logic audiopp_logic __asm__("d_083b6630");
 extern void *cvc_handle __asm__("d_083b8654");
-extern struct audiopp_param audiopp_params[] __asm__("s_083858d8");
+extern const struct audiopp_param audiopp_params[] __asm__("s_083858d8");
 
 int cvc_setMode(void *handle, int mode) __asm__("FUN_082008e0");
-int StarRec_PAL_sscanf(const char *s, const char *fmt, ...) __asm__("FUN_0804920c");
+int StarRec_PAL_sscanf(const char *s, const char *fmt, ...) __asm__("StarRec_PAL_sscanf");
 int cvc_close(void **handle) __asm__("FUN_08200da8");
 struct audiopp_param *audiopp_findParam(int id) __asm__("FUN_081d4b64");
 
@@ -93,5 +93,8 @@ int AudioPP_logic_Open(void (*callback)(int event, void *ctx, const char *param)
 void AudioPP_callback(int event, struct audiopp *inst, const char *param) __asm__("FUN_081d4334");
 
 struct audiopp_callback {
-    int msg, a, b, c;
+    const char *msg;
+    const char *a;
+    const char *b;
+    void (*c)();
 };

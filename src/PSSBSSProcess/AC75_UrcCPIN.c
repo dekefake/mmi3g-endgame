@@ -17,9 +17,6 @@ struct AC75 {
     char r1154[4];
 };
 
-extern char *ac75_setup_cmds[] __asm__("d_083a0907+74281");
-extern char s_08355cec[] __asm__("s_08355cec");
-
 int FUN_081a31b0(void *pin, char **line, int *status, int *out) __asm__("FUN_081a31b0");
 int GPhoneFlags_TestBit(const unsigned char *f, unsigned int n) __asm__("FUN_08167534");
 int FUN_081a240c(void *t) __asm__("FUN_081a240c");
@@ -36,6 +33,10 @@ int GPhoneSrv_SetParam27(struct GPhoneSrv *s, int v) __asm__("FUN_0815b0d0");
 
 void AC75_UrcCPIN(struct AC75 *d, char **line, int *status) __asm__("FUN_0816c71c");
 
+char *ac75_setup_cmds[] __asm__("d_083b2b30") = {
+    "AT+CHLD=?\r", "AT+CCWA=1\r", "AT^SSET=1\r", "AT+CLIP=1\r", "AT+CMGF=0\r", 0
+};
+
 void AC75_UrcCPIN(struct AC75 *d, char **line, int *status)
 {
     int pin;
@@ -51,7 +52,7 @@ void AC75_UrcCPIN(struct AC75 *d, char **line, int *status)
                 GPhoneInd_AtStart(d->ind);
                 FUN_081a34c0(d->r111c);
                 FUN_081a3788(d->r1154);
-                GPhoneJob_Start(d->copsJob, s_08355cec, 101, 0, 10000, AC75_CopsDone, d);
+                GPhoneJob_Start(d->copsJob, "AT+COPS=3,2;+COPS?;+COPS=3,0;+COPS?\r", 101, 0, 10000, AC75_CopsDone, d);
             }
         } else if (GPhoneFlags_TestBit(d->flags, 19) != 0)
             GPhoneFlags_SetBit(d->flags, 19, 0);

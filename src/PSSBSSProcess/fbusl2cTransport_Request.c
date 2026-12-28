@@ -61,7 +61,7 @@ struct fbusl2cTransport_ctl {
 int _dss_io_ctl(void *ctx, void *fd, struct fbusl2cTransport_ctl *r, int n) __asm__("FUN_080bd1a8");
 int FbusPhonet_Request(void *p, struct FbusPhonet_req *r) __asm__("FUN_080c3608");
 unsigned int GPhoneTimer_Deadline(unsigned int ms) __asm__("FUN_0815cde4");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 
 int fbusl2cTransport_Request(void *h, struct fbusl2cTransport_req *r) __asm__("FUN_080c1a1c");
 

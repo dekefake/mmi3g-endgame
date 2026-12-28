@@ -23,11 +23,11 @@ struct DD_callCtx {
     void *req;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
 int DeviceData_GetControlMode(struct DD *m) __asm__("FUN_0807ba30");
 int DeviceData_IsValidAddress(const char *addr) __asm__("FUN_0807b89c");
 int sDeviceData_DataAccessGetPhonebooks(struct DD *m, int service) __asm__("FUN_0807bbc4");
@@ -35,11 +35,6 @@ int sDeviceData_PhoneGetPhonebooks(struct DD *m) __asm__("FUN_0807bcd0");
 int sDeviceData_GetDeviceID(struct DD *m, unsigned int storage, int create, int *id) __asm__("FUN_0807c3dc");
 int DeviceData_GetSupportedStorages_SysCallResp(struct DD *m, void *pCallGCFStruct, int result,
                                                 int *pStorageTypes, int *const pDeviceIds) __asm__("FUN_0808aac4");
-
-extern const char msg_notOpen[] __asm__("s_0828a008");
-extern const char msg_respFailed[] __asm__("s_0828a050");
-extern const char msg_aborted[] __asm__("s_0828a0c0");
-extern const char msg_discarded[] __asm__("s_0828a124");
 
 void DD_GcfMsgMgr_Call_GetSupportedStoragesCB(void *arg, int status) __asm__("FUN_0807ccac");
 
@@ -64,7 +59,8 @@ static int sDeviceData_GetSupportedStorages(struct DD *m, int *types)
         for (i = 0; i < m->serviceCount && ret == 1; i++) {
             if (DeviceData_GetControlMode(m) != 2) {
                 ret = 3;
-                CDispatcher_SendError2Router(m->owner, msg_notOpen);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_GetSupportedStorages(), Device Data is not in OPEN mode.");
                 continue;
             }
             switch (m->services[i]) {
@@ -169,17 +165,21 @@ void DD_GcfMsgMgr_Call_GetSupportedStoragesCB(void *arg, int status)
                         sDeviceData_GetDeviceID(ctx->m, i, 1, &ids[i]);
             }
             if (DeviceData_GetSupportedStorages_SysCallResp(ctx->m, ctx->req, result, types, ids) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DD_GcfMsgMgr_Call_GetSupportedStoragesCB(), function call DeviceData_GetSupportedStorages_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
             if (DeviceData_GetSupportedStorages_SysCallResp(ctx->m, ctx->req, 6, 0, 0) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DD_GcfMsgMgr_Call_GetSupportedStoragesCB(), function call DeviceData_GetSupportedStorages_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DD_GcfMsgMgr_Call_GetSupportedStoragesCB(), system call <DeviceData>_GetSupportedStorages aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DD_GcfMsgMgr_Call_GetSupportedStoragesCB(), system call <DeviceData>_GetSupportedStorages discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

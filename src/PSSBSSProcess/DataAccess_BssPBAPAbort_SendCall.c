@@ -17,22 +17,14 @@ struct DataAccess {
     int handle;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_Init(struct GCFStruct **gcf) __asm__("FUN_08046fd0");
-int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("FUN_08048e00");
-int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("FUN_08046fb4");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_Init(struct GCFStruct **gcf) __asm__("GCFStruct_Init");
+int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("GCFStruct_AddGCFAddr");
+int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("SysCallMgr_GetNextCallId");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int DataAccess_BssPBAPAbort_SendCall(struct DataAccess *da, const char *pSysCallName) __asm__("FUN_080bb6d4");
-
-extern const char msg_initFailed[] __asm__("s_082db4d0");
-extern const char msg_destFailed[] __asm__("s_082db510");
-extern const char msg_srcFailed[] __asm__("s_082db55c");
-extern const char msg_callIdFailed[] __asm__("s_082db5a8");
-extern const char id_handle[] __asm__("s_082d9f10");
-extern const char msg_handleFailed[] __asm__("s_082db5f0");
-extern const char msg_sendFailed[] __asm__("s_082db63c");
 
 int DataAccess_BssPBAPAbort_SendCall(struct DataAccess *da, const char *pSysCallName)
 {
@@ -47,24 +39,29 @@ int DataAccess_BssPBAPAbort_SendCall(struct DataAccess *da, const char *pSysCall
         ret = 1;
     else if (GCFStruct_Init(&gcf) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_initFailed);
+        CDispatcher_SendError2Router(da->owner, "DataAccess_BssPBAPAbort_SendCall(), GCFStruct_Init() failed.");
     } else {
         gcf->type = 1;
         if (GCFStruct_AddGCFAddr(&gcf->dst, pSysCallName) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_destFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAPAbort_SendCall(), GCFStruct_AddGCFAddr(dest_addr) failed.");
         } else if (GCFStruct_AddGCFAddr(&gcf->src, da->srcAddr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_srcFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAPAbort_SendCall(), GCFStruct_AddGCFAddr(src_addr) failed.");
         } else if (SysCallMgr_GetNextCallId(da->sysCallMgr, &gcf->seq) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_callIdFailed);
-        } else if (GCFStruct_AppendIntFV(gcf, id_handle, da->handle) != 0) {
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAPAbort_SendCall(), SysCallMgr_GetNextCallId() failed.");
+        } else if (GCFStruct_AppendIntFV(gcf, "handle", da->handle) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_handleFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAPAbort_SendCall(), GCFStruct_AppendIntFV(handle) failed.");
         } else if (CDispatcher_SendGCFStruct2Router(da->owner, gcf) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_BssPBAPAbort_SendCall(), CDispatcher_SendGCFStruct2Router() failed.");
         }
         if (ret != 0 && gcf != 0)
             GCFStruct_FreeGCFStruct(gcf);

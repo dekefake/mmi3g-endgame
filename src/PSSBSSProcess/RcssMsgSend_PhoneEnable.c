@@ -1,34 +1,33 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssPhoneEnable {
     int type;
     char code[1];
 };
 
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
 void *GcfClient_GetGcfStruct(struct RcssSrv *s, const char *dst) __asm__("FUN_080fd22c");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 const char *RcssEnum_ToName(const struct RcssEnum *t, int value) __asm__("FUN_08107bb0");
 int RemoteCtrl_SendGcfMsg(struct RcssSrv *s, void *gcf) __asm__("FUN_080fd3e0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int RcssMsgSend_PhoneEnable(struct RcssSrv *s, const struct RcssPhoneEnable *pe) __asm__("FUN_0810e934");
 
-extern const struct RcssEnum Rcss_lockTypeEnum[] __asm__("d_08304390");
-extern const char msg_noBthsServer[] __asm__("s_082fe390");
-extern const char dst_unlock[] __asm__("s_082fe728");
-extern const char msg_peNoGcf[] __asm__("s_082fe730");
-extern const char id_lockCodeType[] __asm__("s_082fe75c");
-extern const char str_locktypePin[] __asm__("s_082f5610");
-extern const char msg_peType[] __asm__("s_082fe76c");
-extern const char msg_peAdd[] __asm__("s_082fe79c");
-extern const char id_lockCode[] __asm__("s_082fe7cc");
-extern const char msg_peCode[] __asm__("s_082fe7d8");
-extern const char msg_peSend[] __asm__("s_082fe810");
+const struct RcssEnum Rcss_lockTypeEnum[] __asm__("d_08304390") = {
+    { 0, "LOCKTYPE_PIN" },
+    { 1, "LOCKTYPE_PIN2" },
+    { 2, "LOCKTYPE_PUK" },
+    { 3, "LOCKTYPE_PUK2" },
+    { 0 },
+};
 
 int RcssMsgSend_PhoneEnable(struct RcssSrv *s, const struct RcssPhoneEnable *pe)
 {
@@ -40,30 +39,30 @@ int RcssMsgSend_PhoneEnable(struct RcssSrv *s, const struct RcssPhoneEnable *pe)
     if (s == 0)
         return 0;
     if (s->server == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_noBthsServer);
+        CDispatcher_SendError2Router(s->owner, "No BTHS server started yet!");
         return 0;
     }
     StarRec_PAL_strcpy(dst, s->server);
-    StarRec_PAL_strcat(dst, dst_unlock);
+    StarRec_PAL_strcat(dst, "_Unlock");
     gcf = GcfClient_GetGcfStruct(s, dst);
     if (gcf == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_peNoGcf);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhoneEnable: Got no GCFStruct!");
         return 0;
     }
-    if (GCFStruct_AppendIdentFV(gcf, id_lockCodeType, str_locktypePin) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_peAdd);
+    if (GCFStruct_AppendIdentFV(gcf, "lock_code_type", "LOCKTYPE_PIN") != 0) {
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhoneEnable: Error appending data!");
         ok = 0;
     } else if ((type = RcssEnum_ToName(Rcss_lockTypeEnum, pe->type)) == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_peType);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhoneEnable: not a valid enableType");
         ok = 0;
-    } else if (GCFStruct_AppendIdentFV(gcf, id_lockCodeType, type) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_peAdd);
+    } else if (GCFStruct_AppendIdentFV(gcf, "lock_code_type", type) != 0) {
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhoneEnable: Error appending data!");
         ok = 0;
-    } else if (GCFStruct_AppendStringFV(gcf, id_lockCode, pe->code) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_peCode);
+    } else if (GCFStruct_AppendStringFV(gcf, "lock_code", pe->code) != 0) {
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhoneEnable: not able to append lock_code");
         ok = 0;
     } else if (RemoteCtrl_SendGcfMsg(s, gcf) == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_peSend);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhoneEnable: Unable to send message!");
         ok = 0;
     } else
         s->grc->data.f304 = 4;

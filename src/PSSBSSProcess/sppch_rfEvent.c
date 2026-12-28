@@ -16,7 +16,7 @@ struct sppch_info {
     unsigned char fc;
 };
 
-extern unsigned char sppch_localDisc __asm__("d_083c0af4");
+unsigned char sppch_localDisc __asm__("d_083c0af4");
 
 unsigned char sppch_findL2(void *l) __asm__("FUN_081e925c");
 void *bt_chMuxGet(void *c) __asm__("FUN_081f430c");

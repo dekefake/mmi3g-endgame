@@ -4,7 +4,6 @@ struct BssMsg {
     void *arg;
 };
 
-
 struct SecPair {
     int a;
     int b;
@@ -34,25 +33,6 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-
-extern const char s_es_msg[] __asm__("s_08360bcc");
-extern const char s_es_ud[] __asm__("s_08360bfc");
-extern const char s_es_bdm[] __asm__("s_08360c28");
-extern const char s_es_write[] __asm__("s_08360c54");
-extern const char s_cs_inval_comp[] __asm__("s_08360c80");
-extern const char s_cs_inval_call[] __asm__("s_08360cb4");
-extern const char s_cs_busy[] __asm__("s_08360cec");
-extern const char s_cs_reset[] __asm__("s_08360d20");
-extern const char s_cs_create[] __asm__("s_08360d6c");
-extern const char s_cs_hci[] __asm__("s_08360da0");
-extern const char s_security_mode[] __asm__("s_08360de0");
-extern const char s_cs_getident[] __asm__("s_08360df0");
-extern const char s_LEVEL2[] __asm__("s_08360e50");
-extern const char s_LEVEL3[] __asm__("s_08360e70");
-extern const char s_cs_value[] __asm__("s_08360e90");
-extern const char s_cs_send[] __asm__("s_08360edc");
 
 struct BdmSecMsg {
     int type;
@@ -62,8 +42,8 @@ struct BdmSecMsg {
     int pad[4];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
 void BssGap_BusyCommon(void *req) __asm__("FUN_081aa394");
@@ -71,8 +51,8 @@ int BssGap_RespSecurityModeSet(const char *error) __asm__("FUN_081aa860");
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 void BssGap_BdmCallback(void) __asm__("FUN_081b3cb4");
 int BSS_CreateResp(void *req, void **call, void (*cb)(void *ctx), void *ctx, int sec, void **timer) __asm__("FUN_081a8fd4");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
 void BssGap_TimeoutSecurityModeSet(void *ud) __asm__("FUN_081ac5e4");
 
@@ -86,16 +66,16 @@ void BssGap_ExecSecurityModeSet(struct BssMsg *m)
     int a, b;
 
     if (m == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_es_msg);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecSecurityModeSet(): invalid message handle.");
         return;
     }
     g = m->arg;
     if (g != &bssgap) {
-        CDispatcher_SendError2Router(bssgap.owner, s_es_ud);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecSecurityModeSet(): invalid userdata.");
         return;
     }
     if (g->bdm == 0) {
-        CDispatcher_SendError2Router(g->owner, s_es_bdm);
+        CDispatcher_SendError2Router(g->owner, "ExecSecurityModeSet(): invalid BDM handle.");
     } else {
         msg.type = 6;
         msg.cb = BssGap_BdmCallback;
@@ -106,9 +86,9 @@ void BssGap_ExecSecurityModeSet(struct BssMsg *m)
         msg.sec.b = b;
         if (io_write(g->bdm, &msg, 0) == 0)
             return;
-        CDispatcher_SendError2Router(g->owner, s_es_write);
+        CDispatcher_SendError2Router(g->owner, "ExecSecurityModeSet(): _io_write() failed.");
     }
-    BssGap_RespSecurityModeSet(s_GAP_ERROR_DEFAULT);
+    BssGap_RespSecurityModeSet("BSS_GAP_ERROR_DEFAULT");
 }
 
 int BssGap_CallSecurityModeSetCB(struct BssGap *g, void *req)
@@ -117,41 +97,44 @@ int BssGap_CallSecurityModeSetCB(struct BssGap *g, void *req)
 
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_cs_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallSecurityModeSetCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(g->owner, s_cs_inval_call);
+        CDispatcher_SendError2Router(g->owner, "CallSecurityModeSetCB(): invalid system call handle.");
     else if (g->secCall != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_cs_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallSecurityModeSetCB(): system call already busy.");
         BssGap_BusyCommon(req);
     } else if (g->resetOngoing != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_cs_reset);
+        CDispatcher_SendInfo2Router(g->owner,
+            "CallSecurityModeSetCB(): stack reset ongoing caused by HCI fatal error .");
         BssGap_BusyCommon(req);
     } else if (BSS_CreateResp(req, &g->secCall, BssGap_TimeoutSecurityModeSet, g, 10, &g->secTimer) == 0)
-        CDispatcher_SendError2Router(g->owner, s_cs_create);
+        CDispatcher_SendError2Router(g->owner, "CallSecurityModeSetCB(): BSS_CreateResp() failed.");
     else if (g->state == 1) {
-        CDispatcher_SendError2Router(g->owner, s_cs_hci);
-        BssGap_RespSecurityModeSet(s_GAP_ERROR_STATE);
-    } else if (GCFStruct_GetIdentifier(req, s_security_mode, &val) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_cs_getident);
-        BssGap_RespSecurityModeSet(s_GAP_ERROR_DEFAULT);
-    } else if (StarRec_PAL_strcmp(val, s_LEVEL2) != 0
-               && StarRec_PAL_strcmp(val, s_LEVEL3) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_cs_value);
-        BssGap_RespSecurityModeSet(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallSecurityModeSetCB(): BSS openend to receive HCI commands.");
+        BssGap_RespSecurityModeSet("BSS_GAP_ERROR_STATE");
+    } else if (GCFStruct_GetIdentifier(req, "security_mode", &val) != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallSecurityModeSetCB(): GCFStruct_GetIdentifier() for GCF parameter 'security_mode' failed.");
+        BssGap_RespSecurityModeSet("BSS_GAP_ERROR_DEFAULT");
+    } else if (StarRec_PAL_strcmp(val, "BSS_GAP_SECURITY_MODE_LEVEL2") != 0
+               && StarRec_PAL_strcmp(val, "BSS_GAP_SECURITY_MODE_LEVEL3") != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallSecurityModeSetCB(): invalid value of GCF parameter 'security_mode'.");
+        BssGap_RespSecurityModeSet("BSS_GAP_ERROR_DEFAULT");
     } else {
         bssgap.f20 = 1;
-        if (StarRec_PAL_strcmp(val, s_LEVEL2) == 0) {
+        if (StarRec_PAL_strcmp(val, "BSS_GAP_SECURITY_MODE_LEVEL2") == 0) {
             bssgap.sec.a = 0;
             bssgap.sec.b = 0;
-        } else if (StarRec_PAL_strcmp(val, s_LEVEL3) == 0) {
+        } else if (StarRec_PAL_strcmp(val, "BSS_GAP_SECURITY_MODE_LEVEL3") == 0) {
             bssgap.sec.a = 1;
             bssgap.sec.b = 1;
         }
         bssgap.secMsg.fn = BssGap_ExecSecurityModeSet;
         bssgap.secMsg.arg = &bssgap;
         if (BSS_SendMsg(&bssgap.secMsg) == 0) {
-            CDispatcher_SendError2Router(bssgap.owner, s_cs_send);
-            BssGap_RespSecurityModeSet(s_GAP_ERROR_DEFAULT);
+            CDispatcher_SendError2Router(bssgap.owner, "CallSecurityModeSetCB(): BSS_SendMsg() failed.");
+            BssGap_RespSecurityModeSet("BSS_GAP_ERROR_DEFAULT");
         }
     }
     BSS_Unlock();

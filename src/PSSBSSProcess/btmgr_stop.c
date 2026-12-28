@@ -2,7 +2,7 @@
 #include "btmgr.h"
 
 unsigned int bt_hwReady(unsigned int ms) __asm__("FUN_081f14b8");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 void bt_timerTick(void) __asm__("FUN_081e9a60");
 
 int btmgr_stop(void) __asm__("FUN_08202098");

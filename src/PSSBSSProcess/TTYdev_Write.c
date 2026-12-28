@@ -17,22 +17,17 @@ struct TTYdev_WriteCtx {
 
 int TTYdev_PhoneCtrlCreateCall(void *pc, void **gcf, const char *name) __asm__("FUN_0816016c");
 int TTYdev_PhoneCtrlSendCall(void *pc, void *gcf, void *cb, void *ctx, int flags) __asm__("FUN_081601b8");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out, int *outLen)
-    __asm__("FUN_08049244");
+    __asm__("StarRec_StrCodecMgrEncode");
 void sTTYdev_Write_respCallback(void) __asm__("FUN_0815fb64");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int TTYdev_Write(struct TTYdev *t, const char *callName, void *arg, void *cb, const void *data, int len, int handle)
     __asm__("FUN_0815fbbc");
-
-extern const char str_handle[] __asm__("s_08351524");
-extern const char str_codec[] __asm__("s_08351568");
-extern const char str_codecHex[] __asm__("s_0835155c");
-extern const char str_data[] __asm__("s_08351554");
 
 int TTYdev_Write(struct TTYdev *t, const char *callName, void *arg, void *cb, const void *data, int len, int handle)
 {
@@ -44,12 +39,12 @@ int TTYdev_Write(struct TTYdev *t, const char *callName, void *arg, void *cb, co
 
     if (TTYdev_PhoneCtrlCreateCall(t->data.phoneCtrl, &gcf, callName) == 0)
         return 0;
-    if (GCFStruct_AppendIntFV(gcf, str_handle, handle) == 0
-        && GCFStruct_AppendIdentFV(gcf, str_codec, str_codecHex) == 0) {
-        if (StarRec_StrCodecMgrEncode(t->data.codecMgr, str_codecHex, data, len, 0, &outLen) == 0
+    if (GCFStruct_AppendIntFV(gcf, "handle", handle) == 0
+        && GCFStruct_AppendIdentFV(gcf, "codec", "CODEC_HEX") == 0) {
+        if (StarRec_StrCodecMgrEncode(t->data.codecMgr, "CODEC_HEX", data, len, 0, &outLen) == 0
             && (buf = internStarRec_PAL_malloc(outLen + 1)) != 0) {
-            if (StarRec_StrCodecMgrEncode(t->data.codecMgr, str_codecHex, data, len, buf, &outLen) == 0
-                && GCFStruct_AppendStringFV(gcf, str_data, buf) == 0)
+            if (StarRec_StrCodecMgrEncode(t->data.codecMgr, "CODEC_HEX", data, len, buf, &outLen) == 0
+                && GCFStruct_AppendStringFV(gcf, "data", buf) == 0)
                 ok = 1;
             internStarRec_PAL_free(buf);
         }

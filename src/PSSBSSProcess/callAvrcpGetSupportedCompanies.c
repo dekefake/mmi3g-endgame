@@ -1,12 +1,7 @@
 /* asmtree-cflags: -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
 #include "pss.h"
 
-#define EMPTY ((const char *)0x08382978)
-extern const char key_companyIdList[] __asm__("s_08381668");
-extern const char msg_append_failed[] __asm__("s_08381678");
-extern const char msg_invalid_instance[] __asm__("s_083815fc");
-extern const char msg_io_write_failed[] __asm__("s_08381630");
-extern const char msg_resp_header_failed[] __asm__("s_083815b4");
+#define EMPTY ""
 
 struct msg {
     int type;
@@ -32,7 +27,7 @@ int callAvrcpGetSupportedCompanies(struct avrcp *self, void *req)
         ret = 1;
         fail = 0;
     } else if (GCFStruct_CreateRespHeader(req, &resp) != 0) {
-        avrcp_SendError(self, msg_resp_header_failed);
+        avrcp_SendError(self, "callAvrcpGetSupportedCompanies(): GCFStruct_CreateRespHeader() failed.");
         ret = 1;
         fail = 0;
     } else if (bss_stack_state() != 2) {
@@ -42,7 +37,7 @@ int callAvrcpGetSupportedCompanies(struct avrcp *self, void *req)
         error = BSS_AVRCP_ERROR;
         reason = BSS_AVRCP_REASON_INVALID_HANDLE;
     } else if (!(s = &self->streams[*handle - 1])->active) {
-        avrcp_SendError(self, msg_invalid_instance);
+        avrcp_SendError(self, "callAvrcpGetSupportedCompanies(): invalid instance.");
         error = BSS_AVRCP_ERROR;
         reason = BSS_AVRCP_REASON_INSTANCE_NOT_USED;
     } else {
@@ -50,7 +45,7 @@ int callAvrcpGetSupportedCompanies(struct avrcp *self, void *req)
         msg.resp = resp;
         StarRec_LL_addFirst(s->pending, resp);
         if (_io_write(s->io, &msg, 0) < 0) {
-            CDispatcher_SendInfo2Router(*s->owner, msg_io_write_failed);
+            CDispatcher_SendInfo2Router(*s->owner, "callAvrcpGetSupportedCompanies(): _io_write() failed.");
             StarRec_LL_removeFirst(s->pending);
             error = BSS_AVRCP_ERROR;
             reason = BSS_AVRCP_REASON_INTERNAL_ERROR;
@@ -63,8 +58,8 @@ int callAvrcpGetSupportedCompanies(struct avrcp *self, void *req)
             error = BSS_AVRCP_ERROR;
         if (!reason)
             reason = BSS_AVRCP_REASON_DEFAULT;
-        if (GCFStruct_AppendIdentFV(resp, key_companyIdList, EMPTY) != 0) {
-            avrcp_SendError(self, msg_append_failed);
+        if (GCFStruct_AppendIdentFV(resp, "companyIdList", EMPTY) != 0) {
+            avrcp_SendError(self, "callAvrcpGetSupportedCompanies(): error when appending companyIdList.");
         } else {
             ret = 0;
             if (avrcp_SendErrorResponse(self, resp, error, reason) != 0) {

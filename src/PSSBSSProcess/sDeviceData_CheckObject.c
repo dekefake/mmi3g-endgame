@@ -26,31 +26,15 @@ struct ObjectAccessDevProp {
     char value[64];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
 int ObjectAccessCore_Object_Get(void *core, struct ObjectAccessObject *o) __asm__("FUN_08075d94");
 int ObjectAccessCore_DevProp_GetAll(void *core, int device, struct ObjectAccessDevProp **props, int *count)
     __asm__("FUN_08074f14");
 int DdStorage_fromStr(const char *s, unsigned int *out) __asm__("FUN_08089b54");
-
-extern const char msg_param[] __asm__("s_0828a654");
-extern const char msg_get[] __asm__("s_0828a694");
-extern const char msg_getall[] __asm__("s_0828a6e8");
-extern const char msg_storage[] __asm__("s_0828a73c");
-extern const char msg_switched[] __asm__("s_0828a780");
-extern const char msg_device[] __asm__("s_0828a7c4");
-extern const char msg_contact[] __asm__("s_0828a814");
-extern const char msg_callstack[] __asm__("s_0828a864");
-extern const char str_storage[] __asm__("s_0828974c");
-extern const char str_simid[] __asm__("s_082893e0");
-extern const char str_imei[] __asm__("s_08289528");
-extern const char str_imsi[] __asm__("s_08289480");
-extern const char str_btaddr[] __asm__("s_08289520");
-extern const char str_switched[] __asm__("s_082897f0");
-extern const char str_0[] __asm__("d_082893a2+2");
 
 int sDeviceData_CheckObject(struct DeviceData *dd, int id, int simuCS, unsigned int *pStorageType) __asm__("FUN_0807d314");
 
@@ -76,7 +60,7 @@ int sDeviceData_CheckObject(struct DeviceData *dd, int id, int simuCS, unsigned 
         ret = 5;
     else if (pStorageType == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(dd->owner, msg_param);
+        CDispatcher_SendError2Router(dd->owner, "sDeviceData_CheckObject(), invalid parameter \"pStorageType\".");
     } else {
         StarRec_PAL_memset(btaddr, 0, sizeof(btaddr));
         StarRec_PAL_memset(imsi, 0, sizeof(imsi));
@@ -86,34 +70,38 @@ int sDeviceData_CheckObject(struct DeviceData *dd, int id, int simuCS, unsigned 
         obj.id = id;
         if (ObjectAccessCore_Object_Get(simuCS == 1 ? dd->oaCoreSimuCS : dd->oaCore, &obj) != 1) {
             ret = 4;
-            CDispatcher_SendError2Router(dd->owner, msg_get);
+            CDispatcher_SendError2Router(dd->owner,
+                "sDeviceData_CheckObject(), function call ObjectAccessCore_Object_GetV2() failed.");
         } else if (ObjectAccessCore_DevProp_GetAll(simuCS == 1 ? dd->oaCoreSimuCS : dd->oaCore, obj.device, &props,
                                                    &count) != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(dd->owner, msg_getall);
+            CDispatcher_SendError2Router(dd->owner,
+                "sDeviceData_CheckObject(), function call ObjectAccessCore_DevProp_GetAll() failed.");
         } else {
             for (i = 0; count > i && ret == 1; i++) {
-                if (StarRec_PAL_strcmp(str_storage, props[i].name) == 0) {
+                if (StarRec_PAL_strcmp("STORAGE", props[i].name) == 0) {
                     if (DdStorage_fromStr(props[i].value, pStorageType) == 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(dd->owner, msg_storage);
+                        CDispatcher_SendError2Router(dd->owner,
+                            "sDeviceData_CheckObject(), function call DD_StorageTypeID() failed.");
                     }
-                } else if (StarRec_PAL_strcmp(str_simid, props[i].name) == 0) {
+                } else if (StarRec_PAL_strcmp("SIMID", props[i].name) == 0) {
                     StarRec_PAL_strcpy(simid, props[i].value);
                     haveSimid = 1;
-                } else if (StarRec_PAL_strcmp(str_imei, props[i].name) == 0) {
+                } else if (StarRec_PAL_strcmp("IMEI", props[i].name) == 0) {
                     StarRec_PAL_strcpy(imei, props[i].value);
                     haveImei = 1;
-                } else if (StarRec_PAL_strcmp(str_imsi, props[i].name) == 0) {
+                } else if (StarRec_PAL_strcmp("IMSI", props[i].name) == 0) {
                     StarRec_PAL_strcpy(imsi, props[i].value);
                     haveImsi = 1;
-                } else if (StarRec_PAL_strcmp(str_btaddr, props[i].name) == 0) {
+                } else if (StarRec_PAL_strcmp("BTADDR", props[i].name) == 0) {
                     StarRec_PAL_strcpy(btaddr, props[i].value);
                     haveBtaddr = 1;
-                } else if (StarRec_PAL_strcmp(str_switched, props[i].name) == 0
-                           && StarRec_PAL_strcmp(str_0, props[i].value) == 0) {
+                } else if (StarRec_PAL_strcmp("SWITCHED", props[i].name) == 0
+                           && StarRec_PAL_strcmp("0", props[i].value) == 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(dd->owner, msg_switched);
+                    CDispatcher_SendError2Router(dd->owner,
+                        "sDeviceData_CheckObject(), object is not in a switched storages.");
                 }
             }
             if (ret == 1) {
@@ -136,20 +124,23 @@ int sDeviceData_CheckObject(struct DeviceData *dd, int id, int simuCS, unsigned 
                 }
                 if (match == 0) {
                     ret = 3;
-                    CDispatcher_SendError2Router(dd->owner, msg_device);
+                    CDispatcher_SendError2Router(dd->owner,
+                        "sDeviceData_CheckObject(), object is not stored in currently connected device.");
                 }
                 if (ret == 1) {
                     switch (*pStorageType) {
                     case 0: case 1: case 9: case 10: case 11: case 12: case 13:
                         if (obj.type != 1) {
                             ret = 5;
-                            CDispatcher_SendError2Router(dd->owner, msg_contact);
+                            CDispatcher_SendError2Router(dd->owner,
+                                "sDeviceData_CheckObject(), for this object is only object type CONTACT allowed.");
                         }
                         break;
                     case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 14:
                         if (obj.type != 2) {
                             ret = 5;
-                            CDispatcher_SendError2Router(dd->owner, msg_callstack);
+                            CDispatcher_SendError2Router(dd->owner,
+                                "sDeviceData_CheckObject(), for this object is only object type CALLSTACK allowed.");
                         }
                         break;
                     default:

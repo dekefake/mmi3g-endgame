@@ -10,7 +10,7 @@ struct GPhoneCsq {
     int delay;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_Init(void *j, void *list) __asm__("FUN_081672c0");
 
 int GPhoneCsq_Init(struct GPhoneCsq *c, unsigned char *flags, void *list, int delay, int timeout, int retry) __asm__("FUN_081a36f8");

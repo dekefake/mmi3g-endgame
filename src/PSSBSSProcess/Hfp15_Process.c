@@ -44,7 +44,7 @@ struct Hfp15 {
 
 struct Hfp15Map {
     int key;
-    int val;
+    void (*val)();
 };
 
 struct Hfp15Urc {
@@ -56,14 +56,10 @@ typedef void (*Hfp15ReqFn)(struct Hfp15 *d, struct GPhoneReq *req);
 
 extern const struct Hfp15Map hfp15_reqMap[] __asm__("d_083b482c");
 extern const struct Hfp15Map hfp15_cmdMap[] __asm__("d_083b473c");
-extern const struct Hfp15Urc hfp15_urcs[] __asm__("d_083b484c");
-extern const char s_hfp15_ping[] __asm__("d_083586bc");
-extern const char s_hfp15_wake[] __asm__("d_0835846c");
-extern const char s_hfp15_at[] __asm__("d_08358470");
 
 int Hfp15_MapLookup(int key, const struct Hfp15Map *m) __asm__("FUN_0818b404");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_ReadLine(struct GPhoneSrv *d, char **line, int *len, int ch) __asm__("FUN_0815b488");
@@ -87,6 +83,83 @@ void GPhoneSms_ParseCmtPdu(struct GPhoneSms *s, char **line, int *status) __asm_
 int GPhoneSrv_AddLine(struct GPhoneSrv *d, const char *text, int *out) __asm__("FUN_0815c1c0");
 
 int Hfp15_Process(struct Hfp15 *d, struct GPhoneReq *req) __asm__("FUN_0818dbfc");
+
+void Hfp15_UrcBrsf() __asm__("FUN_0818c5e4");
+void Hfp15_UrcBsir() __asm__("FUN_0818c634");
+void Hfp15_UrcCcwa() __asm__("FUN_0818c694");
+void Hfp15_UrcInfo() __asm__("FUN_0818d52c");
+void Hfp15_UrcChld() __asm__("FUN_0818c6c8");
+void Hfp15_UrcCiev() __asm__("FUN_0818c6e4");
+void Hfp15_UrcCind() __asm__("FUN_0818c700");
+void Hfp15_UrcClcc() __asm__("FUN_0818c71c");
+void Hfp15_UrcClip() __asm__("FUN_0818c970");
+void Hfp15_UrcCmeError() __asm__("FUN_0818d254");
+void Hfp15_UrcCmgl() __asm__("FUN_0818d008");
+void Hfp15_UrcCmgr() __asm__("FUN_0818d024");
+void Hfp15_UrcCmgs() __asm__("FUN_0818d040");
+void Hfp15_UrcCmgw() __asm__("FUN_0818d05c");
+void Hfp15_UrcCmss() __asm__("FUN_0818d078");
+void Hfp15_UrcCmsError() __asm__("FUN_0818d370");
+void Hfp15_UrcCmt() __asm__("FUN_0818d094");
+void Hfp15_UrcCmti() __asm__("FUN_0818d0b0");
+void Hfp15_UrcCops() __asm__("FUN_0818c9a4");
+void Hfp15_UrcCpas() __asm__("FUN_0818c9f0");
+void Hfp15_UrcCpbr() __asm__("FUN_0818cd60");
+void Hfp15_UrcCpbs() __asm__("FUN_0818ce84");
+void Hfp15_UrcCpms() __asm__("FUN_0818d0cc");
+void Hfp15_UrcCreg() __asm__("FUN_0818ceb0");
+void Hfp15_UrcCsca() __asm__("FUN_0818d0e8");
+void Hfp15_UrcCsq() __asm__("FUN_0818cf2c");
+void Hfp15_UrcBusy() __asm__("FUN_0818d17c");
+void Hfp15_UrcError() __asm__("FUN_0818d1dc");
+void Hfp15_UrcNoAnswer() __asm__("FUN_0818d3f0");
+void Hfp15_UrcNoCarrier() __asm__("FUN_0818d450");
+void Hfp15_UrcNoDialtone() __asm__("FUN_0818d4cc");
+void Hfp15_UrcOk() __asm__("FUN_0818d104");
+void Hfp15_UrcPrompt() __asm__("FUN_0818d548");
+void Hfp15_UrcRing() __asm__("FUN_0818d564");
+
+struct Hfp15Urc hfp15_urcs[] __asm__("d_083b484c") = {
+    { "+BRSF:", Hfp15_UrcBrsf },
+    { "+BSIR:", Hfp15_UrcBsir },
+    { "+CCWA:", Hfp15_UrcCcwa },
+    { "+CGMI:", Hfp15_UrcInfo },
+    { "+CGMM:", Hfp15_UrcInfo },
+    { "+CGMR:", Hfp15_UrcInfo },
+    { "+CGSN:", Hfp15_UrcInfo },
+    { "+CHLD:", Hfp15_UrcChld },
+    { "+CIEV:", Hfp15_UrcCiev },
+    { "+CIMI:", Hfp15_UrcInfo },
+    { "+CIND:", Hfp15_UrcCind },
+    { "+CLCC:", Hfp15_UrcClcc },
+    { "+CLIP:", Hfp15_UrcClip },
+    { "+CME ERROR:", Hfp15_UrcCmeError },
+    { "+CMGL:", Hfp15_UrcCmgl },
+    { "+CMGR:", Hfp15_UrcCmgr },
+    { "+CMGS:", Hfp15_UrcCmgs },
+    { "+CMGW:", Hfp15_UrcCmgw },
+    { "+CMSS:", Hfp15_UrcCmss },
+    { "+CMS ERROR:", Hfp15_UrcCmsError },
+    { "+CMT:", Hfp15_UrcCmt },
+    { "+CMTI:", Hfp15_UrcCmti },
+    { "+COPS:", Hfp15_UrcCops },
+    { "+CPAS:", Hfp15_UrcCpas },
+    { "+CPBR:", Hfp15_UrcCpbr },
+    { "+CPBS:", Hfp15_UrcCpbs },
+    { "+CPMS:", Hfp15_UrcCpms },
+    { "+CREG:", Hfp15_UrcCreg },
+    { "+CSCA:", Hfp15_UrcCsca },
+    { "+CSQ:", Hfp15_UrcCsq },
+    { "BUSY", Hfp15_UrcBusy },
+    { "ERROR", Hfp15_UrcError },
+    { "NO ANSWER", Hfp15_UrcNoAnswer },
+    { "NO CARRIER", Hfp15_UrcNoCarrier },
+    { "NO DIALTONE", Hfp15_UrcNoDialtone },
+    { "OK", Hfp15_UrcOk },
+    { "> ", Hfp15_UrcPrompt },
+    { "RING", Hfp15_UrcRing },
+    { 0 },
+};
 
 static void Hfp15_HandleReq(struct Hfp15 *d, struct GPhoneReq *req)
 {
@@ -214,15 +287,15 @@ static void Hfp15_Poll(struct Hfp15 *d)
         const char *ping;
 
         d->retries++;
-        ping = s_hfp15_ping;
+        ping = "[AT TIMEOUT]";
         GPhoneSrv_SendData(d->srv, 15, &ping, 14);
         if (GPhoneJob_GetState(d->job2) == 4)
-            GPhoneSrv_Write(d->srv, s_hfp15_wake, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
         GPhoneJob_Finish(job, 2, 100);
         if (d->retries > 9)
             GPhoneSrv_SetSimState(d->srv, 6);
         else if (GPhoneJob_GetState(d->job2) == 0)
-            GPhoneJob_Start(d->job2, s_hfp15_at, 5000, 0, 2000, 0, 0);
+            GPhoneJob_Start(d->job2, "AT+CIND?\r", 5000, 0, 2000, 0, 0);
         else
             GPhoneJob_Trigger(d->job2);
         GPhoneSrv_FlushChannel(d->srv, d->ch);

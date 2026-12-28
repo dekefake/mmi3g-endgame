@@ -5,8 +5,8 @@ struct OACore {
     void *mutex;
 };
 
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 void Unidb_FreeTable(char **result) __asm__("FUN_080b4ef8");
 
 int ObjectAccessCore_FreeTable(struct OACore *db, char **result) __asm__("FUN_0807a40c");

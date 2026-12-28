@@ -28,19 +28,19 @@ struct Bss {
 
 extern struct Bss bss __asm__("d_083b7f28");
 
-extern int bss_running __asm__("d_083b5748");
-
-int StarRec_PAL_TimerDeInit(void **timer) __asm__("FUN_08046dbc");
-int StarRec_PAL_TimerUninitializeTiming(void) __asm__("FUN_08047024");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadDeInit(void **thread) __asm__("FUN_08046a58");
-int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("FUN_08048c94");
-int MsgQueue_DeInit(void **queue) __asm__("FUN_08047900");
-int StarRec_PAL_MutexDeInit(void **mutex) __asm__("FUN_08046924");
+int StarRec_PAL_TimerDeInit(void **timer) __asm__("StarRec_PAL_TimerDeInit");
+int StarRec_PAL_TimerUninitializeTiming(void) __asm__("StarRec_PAL_TimerUninitializeTiming");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadDeInit(void **thread) __asm__("StarRec_PAL_ThreadDeInit");
+int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("MsgQueue_SendMsg");
+int MsgQueue_DeInit(void **queue) __asm__("MsgQueue_DeInit");
+int StarRec_PAL_MutexDeInit(void **mutex) __asm__("StarRec_PAL_MutexDeInit");
 int BDM_deInit(void) __asm__("FUN_081d7830");
 
 int BSS_DeInit(void) __asm__("FUN_081a8b6c");
+
+int bss_running __asm__("d_083b5748") = 0;
 
 int BSS_DeInit(void)
 {

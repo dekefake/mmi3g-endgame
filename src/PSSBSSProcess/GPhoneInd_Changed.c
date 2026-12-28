@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 typedef void (*GPhoneIndCb)(void *ctx, unsigned int n, int old, int v);
 
 struct GPhoneInd {

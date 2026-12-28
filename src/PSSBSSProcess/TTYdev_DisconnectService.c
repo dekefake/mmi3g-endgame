@@ -16,20 +16,18 @@ struct SysCallResp {
 };
 
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sTTYdev_DisconnectService_callDataComposeFunc(void *gcf, const char **instance) __asm__("FUN_0815f674");
 int sTTYdev_DisconnectService_respDataDecompFunc(void *gcf, int *result) __asm__("FUN_0815f69c");
 int TTYdev_DisconnectService(struct TTYdev *t, const char *instance) __asm__("FUN_0815f6dc");
-
-extern const char str_disconnectService[] __asm__("s_083514e8");
 
 int TTYdev_DisconnectService(struct TTYdev *t, const char *instance)
 {
     struct SysCallResp sc;
     int result;
 
-    if (SysCallMgr_InitSysCallRespData(&sc, t->cfg->router, str_disconnectService, &instance,
+    if (SysCallMgr_InitSysCallRespData(&sc, t->cfg->router, "PhoneCtrl_DisconnectService", &instance,
                                        sTTYdev_DisconnectService_callDataComposeFunc, &result,
                                        sTTYdev_DisconnectService_respDataDecompFunc) != 0)
         return 0;

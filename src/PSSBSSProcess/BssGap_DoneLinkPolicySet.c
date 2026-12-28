@@ -4,7 +4,6 @@ struct BssMsg {
     void *arg;
 };
 
-
 struct BssGap {
     void *owner;
     void *cfg;
@@ -33,8 +32,6 @@ struct BssGap {
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
 
-extern const char s_dl_fail[] __asm__("s_08361368");
-
 struct BdmLinkMsg {
     int type;
     int inMss;
@@ -47,7 +44,7 @@ struct BdmLinkMsg {
     int outPark;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int BssGap_RespLinkPolicySet(const char *error) __asm__("FUN_081aa8fc");
 
 int BssGap_DoneLinkPolicySet(void **call, const char *error) __asm__("FUN_081acae0");
@@ -57,7 +54,7 @@ int BssGap_DoneLinkPolicySet(void **call, const char *error)
     int ok = 0;
 
     if (BssGap_RespLinkPolicySet(error) == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_dl_fail);
+        CDispatcher_SendError2Router(bssgap.owner, "DoneLinkPolicySet(): RespLinkPolicySet() failed.");
     else
         ok = 1;
     return ok;

@@ -3,7 +3,7 @@
 #include "iochar.h"
 
 static const char save_err[] = "io-char: pstore_save_state: ps_obj_store for %s = %d: %s";
-extern int ps_obj_write_x(ps_handle_t *hdl, void *data, size_t size, unsigned flags) __asm__("FUN_0823c1a0");
+extern int ps_obj_write_x(ps_handle_t *hdl, void *data, size_t size, unsigned flags) __asm__("ps_obj_store");
 
 int pstore_save_state(TTYDEV *dev)
 {

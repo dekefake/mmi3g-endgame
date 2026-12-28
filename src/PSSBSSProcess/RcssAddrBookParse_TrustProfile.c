@@ -11,9 +11,6 @@ int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *d
 int AT_Result(struct ATCtx *at, int rc) __asm__("FUN_08114cec");
 int RcssAddrBookParse_TrustProfile(struct ATCtx *at, void *args) __asm__("FUN_08118f24");
 
-extern const char msg_abtMode[] __asm__("s_08306c48");
-extern const char msg_abtCommand[] __asm__("s_08306c90");
-
 int RcssAddrBookParse_TrustProfile(struct ATCtx *at, void *args)
 {
     unsigned int mode;
@@ -26,11 +23,13 @@ int RcssAddrBookParse_TrustProfile(struct ATCtx *at, void *args)
     rc = AT_ParamInt(args, 0, &mode);
     if (rc != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abtMode);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_TrustProfile: ATCParserParam_GetUInt (mode) failed.");
         ok = 0;
     } else if (GRemoteCtrl_SendCmd(grc, 84, &mode, 0) == 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abtCommand);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_TrustProfile: GRemote_onParserCommand failed.");
         ok = 0;
     }
     if (rc == 0 && (ok ^ 1))

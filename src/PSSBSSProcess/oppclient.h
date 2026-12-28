@@ -39,9 +39,9 @@ struct oppclient_msg {
     int pad[5];
 };
 
-int MsgQueue_GetStatus(void *queue, int *status) __asm__("FUN_08048428");
-int MsgQueue_ReceiveMsg(void *queue, struct oppclient_qmsg **msg) __asm__("FUN_08047adc");
-int MsgQueue_Reset(void *queue) __asm__("FUN_08046cc0");
+int MsgQueue_GetStatus(void *queue, int *status) __asm__("MsgQueue_GetStatus");
+int MsgQueue_ReceiveMsg(void *queue, struct oppclient_qmsg **msg) __asm__("MsgQueue_ReceiveMsg");
+int MsgQueue_Reset(void *queue) __asm__("MsgQueue_Reset");
 
 int oppclient_CheckInstance(struct oppclient_module *m, void *req) __asm__("FUN_081c646c");
 int oppclient_checkGcfHeaderContent(struct oppclient_module *m, struct gcf_header *msg, int type) __asm__("FUN_081c6484");
@@ -52,22 +52,27 @@ int oppclient_getTransaction(struct oppclient_module *m, struct gcf_header *msg,
 int oppclient_findPendingCall(struct oppclient_module *m, struct gcf_header *msg, int slot, struct oppclient **out) __asm__("FUN_081c661c");
 int oppclient_io_disconnect(struct oppclient *self) __asm__("FUN_081c66b4");
 int oppclient_sendGCFResp(struct oppclient_module *m, void *resp, const char *ident, const char *value) __asm__("FUN_081c6a2c");
-int MsgQueue_DeInit(void **queue) __asm__("FUN_08047900");
+int MsgQueue_DeInit(void **queue) __asm__("MsgQueue_DeInit");
 struct oppclient_codec {
     const char *codec;
-    int pad[2];
+    void (*encode)();
+    void (*decode)();
 };
 
 struct oppclient_callback {
-    int msg, a, b, c;
+    const char *msg;
+    const char *a;
+    const char *b;
+    void (*c)();
 };
 
 struct oppclient_abort_callback {
-    int msg, a;
+    const char *msg;
+    void (*a)();
 };
 
-int CDispatcher_AddAbrtMsgListener(void *owner, void *dispatcher, int msg, int a, void *ctx) __asm__("FUN_08048e54");
-int MsgQueue_Init(void **queue, int size) __asm__("FUN_08047af8");
+int CDispatcher_AddAbrtMsgListener(void *owner, void *dispatcher, int msg, int a, void *ctx) __asm__("CDispatcher_AddAbrtMsgListener");
+int MsgQueue_Init(void **queue, int size) __asm__("MsgQueue_Init");
 int oppclient_terminateCall(struct oppclient *inst, unsigned slot, const char *ident, const char *value) __asm__("FUN_081c73e4");
 struct oppclient_event {
     int type;

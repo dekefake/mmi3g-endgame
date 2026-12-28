@@ -51,22 +51,15 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sPCtrl_SimServiceOpen_callDataComposeFunc(void *gcf, struct SimServiceOpen_req *req) __asm__("FUN_08146438");
 int sPCtrl_SimServiceOpen_respDataDecompFunc(void *gcf, struct SimServiceOpen_resp *resp) __asm__("FUN_08146568");
 int PCtrl_SimServiceOpen_Call(struct PCtrl *p, struct PCtrl_inst *pInstData, struct PCtrl_inst *pPhone) __asm__("FUN_081462fc");
-
-extern const char msg_badInst[] __asm__("s_0833d350");
-extern const char str_simServiceOpen[] __asm__("s_0833d38c");
-extern const char msg_initFailed[] __asm__("s_0833d39c");
-extern const char msg_callFailed[] __asm__("s_0833d3f0");
-extern const char msg_timeout[] __asm__("s_0833d434");
-extern const char msg_sendFailed[] __asm__("s_0833d478");
 
 int PCtrl_SimServiceOpen_Call(struct PCtrl *p, struct PCtrl_inst *const pInstData, struct PCtrl_inst *const pPhone)
 {
@@ -80,7 +73,7 @@ int PCtrl_SimServiceOpen_Call(struct PCtrl *p, struct PCtrl_inst *const pInstDat
             goto bad;
         if (pPhone == 0) {
 bad:
-            CDispatcher_SendError2Router(p->owner, msg_badInst);
+            CDispatcher_SendError2Router(p->owner, "PCtrl_SimServiceOpen_Call(), invalid parameter \"pInstData\".");
         } else {
             StarRec_PAL_memset(&req, 0, sizeof(req));
             StarRec_PAL_memset(&resp, 0, sizeof(resp));
@@ -95,24 +88,28 @@ bad:
             req.nad_write_name = pPhone->pServiceCfg->writeCallName;
             resp.owner = p->owner;
             resp.result = 2;
-            if (SysCallMgr_InitSysCallRespData(&sc, ((struct PCtrl_svc *)p->svc)->router, str_simServiceOpen,
+            if (SysCallMgr_InitSysCallRespData(&sc, ((struct PCtrl_svc *)p->svc)->router, "SIMService_Open",
                                                &req,
                                                sPCtrl_SimServiceOpen_callDataComposeFunc, &resp,
                                                sPCtrl_SimServiceOpen_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(p->owner, msg_initFailed);
+                CDispatcher_SendError2Router(p->owner,
+                    "PCtrl_SimServiceOpen_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 switch (SysCallMgr_Send(p->sysCallMgr, &sc, 60)) {
                 case 0:
                     if (resp.result == 0)
                         ret = 0;
                     else
-                        CDispatcher_SendError2Router(p->owner, msg_callFailed);
+                        CDispatcher_SendError2Router(p->owner,
+                            "PCtrl_SimServiceOpen_Call(), system call SIMService_Open failed.");
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(p->owner, msg_timeout);
+                    CDispatcher_SendError2Router(p->owner,
+                        "PCtrl_SimServiceOpen_Call(), system call SIMService_Open timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(p->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(p->owner,
+                        "PCtrl_SimServiceOpen_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

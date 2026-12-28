@@ -19,10 +19,8 @@ struct btvnd_cmd2 {
     struct btvnd_evt *evt;
 };
 
-extern struct btvnd_timer btvnd_timer __asm__("d_083d3610");
-extern int btvnd_cfgPending __asm__("d_083b7474");
+struct btvnd_timer btvnd_timer __asm__("d_083d3610");
 extern unsigned char btvnd_cmdData[] __asm__("d_083d3633");
-extern const unsigned char btvnd_cfgData2[] __asm__("d_083b742c");
 
 unsigned short le16_get(const unsigned char *p) __asm__("FUN_081ea06c");
 int getSpeedOption(void);
@@ -33,6 +31,10 @@ void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
 int bt_coreQueue(unsigned short op, unsigned char f, void *m, int now) __asm__("FUN_081ea4c4");
 int btvnd_sendCfg(void) __asm__("FUN_08213900");
 void btvnd_cmdDone4(unsigned char ev, struct btvnd_cmd2 *c) __asm__("FUN_082135f4");
+
+unsigned char btvnd_cfgData2[24] __asm__("d_083b742c") = { 2, 1, 0, 231, 130, 2, 0, 253, 130, 3, 0, 18, 131, 6, 0, 40, 131, 32, 0, 61, 131 };
+
+int btvnd_cfgPending __asm__("d_083b7474") = 1;
 
 void btvnd_cmdDone4(unsigned char ev, struct btvnd_cmd2 *c)
 {

@@ -36,13 +36,29 @@ struct Psc {
     struct PscAtJob job;
 };
 
-extern const struct PscStep psc_init_steps[] __asm__("d_083b2c05+0xd03");
-extern const struct PscStep psc_init_last[] __asm__("d_083b2c05+0xcd3");
-
 unsigned short Psc_RunStep(struct Psc *d, struct PscAtJob *job, const struct PscStep *step) __asm__("FUN_08181a64");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 
 void Psc_InitSeqStep(struct Psc *d, unsigned int status) __asm__("FUN_08181b10");
+
+void Psc_ParamReqDone() __asm__("FUN_08181744");
+
+struct PscStep psc_init_last[] __asm__("d_083b38d8") = {
+    { 538, "", Psc_ParamReqDone, 100, 0, 1000 },
+    { 0 },
+};
+
+struct PscStep psc_init_steps[] __asm__("d_083b3908") = {
+    { 512, "", Psc_InitSeqStep, 100, 0, 1000 },
+    { 530, "", Psc_InitSeqStep, 100, 0, 1000 },
+    { 514, "", Psc_InitSeqStep, 100, 0, 1000 },
+    { 516, "", Psc_InitSeqStep, 100, 0, 1000 },
+    { 522, "", Psc_InitSeqStep, 100, 0, 1000 },
+    { 524, "", Psc_InitSeqStep, 100, 0, 1000 },
+    { 526, "", Psc_InitSeqStep, 100, 0, 1000 },
+    { 528, "", Psc_InitSeqStep, 100, 0, 1000 },
+    { 0 },
+};
 
 void Psc_InitSeqStep(struct Psc *d, unsigned int status)
 {

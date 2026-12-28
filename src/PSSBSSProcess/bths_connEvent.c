@@ -28,10 +28,9 @@ struct bths_ctlEv {
 extern void *bths_config __asm__("d_083b8b90");
 extern struct bths_slot bths_slots[2] __asm__("d_083b8b94");
 extern struct bths_conn bths_conns[4] __asm__("d_083b8bb4");
-extern const char bths_empty[] __asm__("d_083864c0");
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 void bthsctrl_notify(void *ev) __asm__("FUN_081dd608");
 int bths_connNotify(struct bths_conn *c, void *ev) __asm__("FUN_081dd628");
 
@@ -63,7 +62,7 @@ int bths_connEvent(struct bths_serEv *ev, unsigned int idx)
         ret = bths_connNotify(&bths_conns[idx], ev);
         bths_slots[bths_conns[idx].slot].f12 = 4;
         bths_conns[idx].slot = 2;
-        StarRec_PAL_strcpy(bths_conns[idx].addr, bths_empty);
+        StarRec_PAL_strcpy(bths_conns[idx].addr, "");
         bths_conns[idx].state = 0;
         break;
     case 5:
@@ -76,7 +75,7 @@ int bths_connEvent(struct bths_serEv *ev, unsigned int idx)
             bths_slots[bths_conns[idx].slot].f12 = 4;
         }
         bths_conns[idx].slot = 2;
-        StarRec_PAL_strcpy(bths_conns[idx].addr, bths_empty);
+        StarRec_PAL_strcpy(bths_conns[idx].addr, "");
         bths_conns[idx].state = 0;
         break;
     case 8:

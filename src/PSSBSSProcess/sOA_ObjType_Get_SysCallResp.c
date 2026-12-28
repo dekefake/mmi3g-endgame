@@ -11,49 +11,45 @@ struct OA_sysCall {
     char s16[64];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int OAResult_toStr(int v, const char **out) __asm__("FUN_080c0bc4");
 int sOA_ObjType_Get_SysCallResp(struct OA_sysCall *pData) __asm__("FUN_0806fa68");
-
-extern const char str_systemError[] __asm__("s_0827916c");
-extern const char msg_invalidOA[] __asm__("s_082791dc");
-extern const char msg_invalidResp[] __asm__("s_0827921c");
-extern const char msg_resultStr[] __asm__("s_08279268");
-extern const char str_count[] __asm__("s_082792b8");
-extern const char msg_appendCount[] __asm__("s_082792c4");
-extern const char str_result[] __asm__("s_08279164");
-extern const char msg_appendResult[] __asm__("s_08279310");
-extern const char msg_send[] __asm__("s_08279368");
 
 int sOA_ObjType_Get_SysCallResp(struct OA_sysCall *pData)
 {
     int ret;
-    const char *resultStr = str_systemError;
+    const char *resultStr = "OA_RESULT_SYSTEM_ERROR";
 
     if (pData == 0) {
         ret = 1;
     } else if (pData->pOA == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pData->pOA->owner, msg_invalidOA);
+        CDispatcher_SendError2Router(pData->pOA->owner,
+            "sOA_ObjType_Get_SysCallResp(), invalid parameter \"pData->pOA\".");
     } else if (pData->pRespGCFStruct == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pData->pOA->owner, msg_invalidResp);
+        CDispatcher_SendError2Router(pData->pOA->owner,
+            "sOA_ObjType_Get_SysCallResp(), invalid parameter \"pData->pRespGCFStruct\".");
     } else {
         if (OAResult_toStr(pData->f12, &resultStr) != 0) {
-            resultStr = str_systemError;
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_resultStr);
-        } else if (GCFStruct_AppendStringFV(pData->pRespGCFStruct, str_count, pData->s16) != 0) {
-            resultStr = str_systemError;
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_appendCount);
+            resultStr = "OA_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_ObjType_Get_SysCallResp(), function OA_ObjectAccessResultString() failed.");
+        } else if (GCFStruct_AppendStringFV(pData->pRespGCFStruct, "object_type", pData->s16) != 0) {
+            resultStr = "OA_RESULT_SYSTEM_ERROR";
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_ObjType_Get_SysCallResp(), function GCFStruct_AppendStringFV() failed.");
         }
-        if (GCFStruct_AppendIdentFV(pData->pRespGCFStruct, str_result, resultStr) != 0)
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_appendResult);
+        if (GCFStruct_AppendIdentFV(pData->pRespGCFStruct, "result", resultStr) != 0)
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_ObjType_Get_SysCallResp(), function call GCFStruct_AppendIdentFV(result) failed.");
         if (CDispatcher_SendGCFStruct2Router(pData->pOA->owner, pData->pRespGCFStruct) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(pData->pOA->owner, msg_send);
+            CDispatcher_SendError2Router(pData->pOA->owner,
+                "sOA_ObjType_Get_SysCallResp(), function call CDispatcher_SendGCFStruct2Router() failed.");
         } else {
             pData->pRespGCFStruct = 0;
             ret = 0;

@@ -2,8 +2,8 @@
 #include <string.h>
 #include "iochar.h"
 
-extern int ps_obj_loadable_x(ps_handle_t *hdl, unsigned flags) __asm__("FUN_0823c0c0");
-extern int ps_obj_load_x(ps_handle_t *hdl, void *buffer, size_t size, unsigned flags) __asm__("FUN_0823bfc0");
+extern int ps_obj_loadable_x(ps_handle_t *hdl, unsigned flags) __asm__("ps_obj_loadable");
+extern int ps_obj_load_x(ps_handle_t *hdl, void *buffer, size_t size, unsigned flags) __asm__("ps_obj_load");
 
 int pstore_restore_state(TTYDEV *dev)
 {

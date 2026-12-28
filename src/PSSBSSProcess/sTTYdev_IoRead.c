@@ -40,8 +40,8 @@ struct TTYdevDev {
     int mutex[2];
 };
 
-int pthread_mutex_lock(void *m) __asm__("FUN_08048bb4");
-int pthread_mutex_unlock(void *m) __asm__("FUN_08048540");
+int pthread_mutex_lock(void *m) __asm__("pthread_mutex_lock");
+int pthread_mutex_unlock(void *m) __asm__("pthread_mutex_unlock");
 void sTTYdev_DevReadCallback(int status, struct TTYdevDev *dev, unsigned char *data, int len) __asm__("FUN_08160464");
 int sTTYdev_IoRead(void *ctp, void *msg, struct TTYdevDev **ocb) __asm__("FUN_081605e0");
 

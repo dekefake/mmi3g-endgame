@@ -15,21 +15,13 @@ struct DD_suppServiceData {
     int value;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_GetNextFV4Name(void *fields, const char *name, void **node) __asm__("FUN_08047660");
-int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void *, int)) __asm__("FUN_08047d7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_GetNextFV4Name(void *fields, const char *name, void **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void *, int)) __asm__("GCFMsgMgr_InsertEvent");
 void DD_GcfMsgMgr_Event_SuppServiceCB(void *pCtx, int cmd) __asm__("FUN_0807d03c");
-
-extern const char msg_noEvnt[] __asm__("s_082a163c");
-extern const char key_state[] __asm__("s_082a1688");
-extern const char msg_stateFailed[] __asm__("s_082a1690");
-extern const char key_action[] __asm__("s_082a16f0");
-extern const char msg_actionFailed[] __asm__("s_082a16f8");
-extern const char msg_mallocFailed[] __asm__("s_082a1758");
-extern const char msg_insertFailed[] __asm__("s_082a17ac");
 
 int sDeviceData_PhoneSuppService_EvntCB(struct DeviceData *c, struct GcfEvnt *ev) __asm__("FUN_0808d630");
 
@@ -44,17 +36,21 @@ int sDeviceData_PhoneSuppService_EvntCB(struct DeviceData *c, struct GcfEvnt *ev
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(c->owner, msg_noEvnt);
+        CDispatcher_SendError2Router(c->owner,
+            "sDeviceData_PhoneSuppService_EvntCB(), invalid parameter \"pEvntGCFStruct\".");
     } else {
-        if (GCFStruct_GetNextFV4Name(ev->fields, key_state, &state) != 0) {
+        if (GCFStruct_GetNextFV4Name(ev->fields, "state", &state) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(c->owner, msg_stateFailed);
-        } else if (GCFStruct_GetNextFV4Name(ev->fields, key_action, &action) != 0) {
+            CDispatcher_SendError2Router(c->owner,
+                "sDeviceData_PhoneSuppService_EvntCB(), function call GCFStruct_GetNextFV4Name(state) failed.");
+        } else if (GCFStruct_GetNextFV4Name(ev->fields, "action", &action) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(c->owner, msg_actionFailed);
+            CDispatcher_SendError2Router(c->owner,
+                "sDeviceData_PhoneSuppService_EvntCB(), function call GCFStruct_GetNextFV4Name(action) failed.");
         } else if ((e = internStarRec_PAL_malloc(sizeof(*e))) == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(c->owner, msg_mallocFailed);
+            CDispatcher_SendError2Router(c->owner,
+                "sDeviceData_PhoneSuppService_EvntCB(), function call StarRec_PAL_malloc() failed.");
         } else {
             StarRec_PAL_memset(e, 0, sizeof(*e));
             e->m = c;
@@ -64,7 +60,8 @@ int sDeviceData_PhoneSuppService_EvntCB(struct DeviceData *c, struct GcfEvnt *ev
             if (GCFMsgMgr_InsertEvent(c->gcfMsgMgr, e, DD_GcfMsgMgr_Event_SuppServiceCB) != 0) {
                 internStarRec_PAL_free(e);
                 ret = 1;
-                CDispatcher_SendError2Router(c->owner, msg_insertFailed);
+                CDispatcher_SendError2Router(c->owner,
+                    "sDeviceData_PhoneSuppService_EvntCB(), function call GCFMsgMgr_InsertEvent() failed.");
             }
         } else
             internStarRec_PAL_free(e);

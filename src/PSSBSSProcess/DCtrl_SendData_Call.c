@@ -21,20 +21,15 @@ struct SysCallResp {
 };
 
 void *memset(void *d, int c, unsigned n);
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int GCFStruct_FreeFV(void *fv) __asm__("FUN_080484b4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int GCFStruct_FreeFV(void *fv) __asm__("GCFStruct_FreeFV");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sDCtrl_SendData_callDataComposeFunc(void *gcf, void *req) __asm__("FUN_080b5d9c");
 int sDCtrl_SendData_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_080b5dd0");
 int DCtrl_SendData_Call(struct DCtrl *d, void *pFeatureValue, char **pResult) __asm__("FUN_080b5c9c");
-
-extern const char msg_badFeatureValue[] __asm__("s_082d4ee8");
-extern const char msg_badResult[] __asm__("s_082d4f24");
-extern const char msg_noDestination[] __asm__("s_082d4f64");
-extern const char msg_initFailed[] __asm__("s_082d4fd0");
 
 int DCtrl_SendData_Call(struct DCtrl *d, void *pFV, char **pResult)
 {
@@ -49,14 +44,15 @@ int DCtrl_SendData_Call(struct DCtrl *d, void *pFV, char **pResult)
         ret = 2;
     else if (pFeatureValue == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(d->owner, msg_badFeatureValue);
+        CDispatcher_SendError2Router(d->owner, "DCtrl_SendData_Call(), invalid parameter \"pFeatureValue\".");
     } else if (pResult == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(d->owner, msg_badResult);
+        CDispatcher_SendError2Router(d->owner, "DCtrl_SendData_Call(), invalid parameter \"ppResultOfReceiver\".");
     } else if (StarRec_PAL_strlen(d->destination) == 0) {
         ret = 2;
         GCFStruct_FreeFV(pFeatureValue);
-        CDispatcher_SendError2Router(d->owner, msg_noDestination);
+        CDispatcher_SendError2Router(d->owner,
+            "DCtrl_SendData_Call(), destination of send data not defined (see configuration entry: SendDataDestination.");
     } else {
         resp.p = (char *)ret;
         req.featureValue = pFeatureValue;
@@ -64,7 +60,8 @@ int DCtrl_SendData_Call(struct DCtrl *d, void *pFV, char **pResult)
                                            sDCtrl_SendData_callDataComposeFunc, &resp,
                                            sDCtrl_SendData_respDataDecompFunc) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(d->owner, msg_initFailed);
+            CDispatcher_SendError2Router(d->owner,
+                "DCtrl_SendData_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
         } else {
             ret = SysCallMgr_Send(d->sysCallMgr, &sc, 20);
             if (ret == 0)

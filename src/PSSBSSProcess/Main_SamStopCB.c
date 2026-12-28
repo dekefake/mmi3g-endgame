@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
 
 extern void *main_sema __asm__("d_0839ecfc");
 

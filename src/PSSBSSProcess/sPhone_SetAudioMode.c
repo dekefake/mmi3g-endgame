@@ -8,17 +8,12 @@ struct sPhone {
     void *eventMgr;
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int EventMgr_Send(void *mgr, const char *name, void *data, void *composeFunc) __asm__("FUN_080483b8");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int EventMgr_Send(void *mgr, const char *name, void *data, void *composeFunc) __asm__("EventMgr_Send");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sPhone_AudioEventComposeFunc(void *gcf, void *p) __asm__("FUN_0813c6a4");
 int sPhone_SetHandsfreeMode(struct sPhone *p, int mode) __asm__("FUN_081290d0");
 int sPhone_SetAudioMode(struct sPhone *p, const char *mode) __asm__("FUN_081291c4");
-
-extern const char msg_saParam[] __asm__("s_083217e0");
-extern const char ev_audio[] __asm__("s_08317754");
-extern const char msg_saSend[] __asm__("s_0832180c");
-extern const char msg_saHandsfree[] __asm__("s_0832183c");
 
 int sPhone_SetAudioMode(struct sPhone *p, const char *mode)
 {
@@ -28,19 +23,19 @@ int sPhone_SetAudioMode(struct sPhone *p, const char *mode)
     if (p == 0)
         err = 1;
     else if (mode == 0) {
-        CDispatcher_SendError2Router(p->owner, msg_saParam);
+        CDispatcher_SendError2Router(p->owner, "sPhone_SetAudioMode(): invalid parameter.");
         err = 1;
     } else {
         if (StarRec_PAL_strcmp(mode, p->audioMode) != 0) {
             p->audioMode = mode;
-            r = EventMgr_Send(p->eventMgr, ev_audio, p, sPhone_AudioEventComposeFunc);
+            r = EventMgr_Send(p->eventMgr, "PHONE_EV_AUDIO", p, sPhone_AudioEventComposeFunc);
             if (r != 0 && r != 3) {
                 err = 1;
-                CDispatcher_SendError2Router(p->owner, msg_saSend);
+                CDispatcher_SendError2Router(p->owner, "sPhone_SetAudioMode(): EventMgr_Send() failed.");
             }
         }
         if (sPhone_SetHandsfreeMode(p, (p->flags >> 20) & 1) != 0) {
-            CDispatcher_SendError2Router(p->owner, msg_saHandsfree);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SetAudioMode(): sPhone_SetHandsfreeMode() failed.");
             err = 1;
         }
     }

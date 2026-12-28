@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 int GPhoneFlags_DeInit(unsigned char *f) __asm__("FUN_0816745c");
 

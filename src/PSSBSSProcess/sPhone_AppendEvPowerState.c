@@ -4,17 +4,8 @@ struct PhoneEvent {
     int value;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int sPhone_AppendEvPowerState(void *gcf, struct PhoneEvent *ev) __asm__("FUN_08137690");
-
-extern const char pwr_undefined[] __asm__("s_0831ce64");
-extern const char pwr_init[] __asm__("s_0832de7c");
-extern const char pwr_off[] __asm__("s_08326470");
-extern const char pwr_on[] __asm__("s_083264a8");
-extern const char pwr_switchingOff[] __asm__("s_08326450");
-extern const char pwr_switchingOn[] __asm__("s_08326488");
-extern const char pwr_error[] __asm__("s_083264bc");
-extern const char id_powerState[] __asm__("s_0831cc68");
 
 int sPhone_AppendEvPowerState(void *gcf, struct PhoneEvent *ev)
 {
@@ -28,27 +19,27 @@ int sPhone_AppendEvPowerState(void *gcf, struct PhoneEvent *ev)
     else {
         switch (ev->value) {
         case 1:
-            v = pwr_init;
+            v = "PHONE_POWERSTATE_INIT";
             break;
         case 3:
-            v = pwr_off;
+            v = "PHONE_POWERSTATE_OFF";
             break;
         case 5:
-            v = pwr_on;
+            v = "PHONE_POWERSTATE_ON";
             break;
         case 2:
-            v = pwr_switchingOff;
+            v = "PHONE_POWERSTATE_SWITCHING_OFF";
             break;
         case 4:
-            v = pwr_switchingOn;
+            v = "PHONE_POWERSTATE_SWITCHING_ON";
             break;
         case 6:
-            v = pwr_error;
+            v = "PHONE_POWERSTATE_ERROR";
             break;
         default:
-            v = pwr_undefined;
+            v = "PHONE_POWERSTATE_UNDEFINED";
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_powerState, v) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "power_state", v) != 0)
             ret = 1;
     }
     return ret;

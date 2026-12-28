@@ -29,22 +29,15 @@ struct PB_entryResp {
     int result;
 };
 
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PhoneResult_fromStr(const char *s, int *out) __asm__("FUN_0805c538");
 int PbCat_fromStr(const char *s, int *out) __asm__("FUN_0805c4ac");
-int GCFStruct_GetNextFV4Name(void *fields, const char *name, struct GcfNode **fv) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct GcfNode *node, int *count) __asm__("FUN_080492d0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n) __asm__("FUN_08048c40");
-
-extern const char key_result[] __asm__("s_082526d4");
-extern const char key_indexList[] __asm__("s_08253118");
-extern const char key_numberList[] __asm__("s_08253124");
-extern const char key_numberTypeList[] __asm__("s_08253130");
-extern const char key_categoryList[] __asm__("s_08253144");
-extern const char key_nameList[] __asm__("s_08253154");
+int GCFStruct_GetNextFV4Name(void *fields, const char *name, struct GcfNode **fv) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct GcfNode *node, int *count) __asm__("GCFStruct_CountListElements");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n) __asm__("StarRec_PAL_strncpy");
 
 int sPB_PhoneReadPhonebookEntry_respDataDecompFunc(struct PB_gcf *gcf, struct PB_entryResp *resp) __asm__("FUN_080590e4");
 
@@ -66,20 +59,20 @@ int sPB_PhoneReadPhonebookEntry_respDataDecompFunc(struct PB_gcf *gcf, struct PB
         ret = 2;
     else if (resp == 0)
         ret = 2;
-    else if (GCFStruct_GetIdentifier(gcf, key_result, &ident) != 0)
+    else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0)
         ret = 1;
     else if (PhoneResult_fromStr(ident, &resp->result) != 0)
         ret = 1;
     else if (resp->result == 1) {
-        if (GCFStruct_GetNextFV4Name(gcf->fields, key_indexList, &index) != 0)
+        if (GCFStruct_GetNextFV4Name(gcf->fields, "index_list", &index) != 0)
             ret = 1;
-        else if (GCFStruct_GetNextFV4Name(gcf->fields, key_numberList, &number) != 0)
+        else if (GCFStruct_GetNextFV4Name(gcf->fields, "number_list", &number) != 0)
             ret = 1;
-        else if (GCFStruct_GetNextFV4Name(gcf->fields, key_numberTypeList, &numberType) != 0)
+        else if (GCFStruct_GetNextFV4Name(gcf->fields, "number_type_list", &numberType) != 0)
             ret = 1;
-        else if (GCFStruct_GetNextFV4Name(gcf->fields, key_categoryList, &category) != 0)
+        else if (GCFStruct_GetNextFV4Name(gcf->fields, "category_list", &category) != 0)
             ret = 1;
-        else if (GCFStruct_GetNextFV4Name(gcf->fields, key_nameList, &name) != 0)
+        else if (GCFStruct_GetNextFV4Name(gcf->fields, "name_list", &name) != 0)
             ret = 1;
         else if (GCFStruct_CountListElements(index, &count) != 0)
             ret = 1;

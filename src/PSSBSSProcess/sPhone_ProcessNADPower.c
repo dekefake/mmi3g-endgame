@@ -32,40 +32,20 @@ struct sPhone {
     void *powerReq;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int Timer_Stop(int timer, int arg) __asm__("FUN_0804855c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int Timer_Stop(int timer, int arg) __asm__("StarRec_PAL_TimerStop");
 int sPhone_SendGCFResp(void *p, void *gcf, const char *ident, const char *value) __asm__("FUN_081211c8");
-int EventMgr_Send(void *mgr, const char *name, void *data, void *composeFunc) __asm__("FUN_080483b8");
+int EventMgr_Send(void *mgr, const char *name, void *data, void *composeFunc) __asm__("EventMgr_Send");
 int sPhone_AppendEvPowerState(void *gcf, struct PhoneEvent *ev) __asm__("FUN_08137690");
 int sPhone_AppendNadPower(void *gcf, struct sPhone *p) __asm__("FUN_08137720");
-int GCFStruct_Init(struct GCFStruct **gcf) __asm__("FUN_08046fd0");
-int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("FUN_08048e00");
-int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("FUN_08046fb4");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFStruct_Init(struct GCFStruct **gcf) __asm__("GCFStruct_Init");
+int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("GCFStruct_AddGCFAddr");
+int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("SysCallMgr_GetNextCallId");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPhone_ProcessNADPower(void *h, void *gcf) __asm__("FUN_0813c9e4");
-
-extern const char msg_invalid[] __asm__("s_08332990");
-extern const char id_powerState[] __asm__("s_0831cc68");
-extern const char msg_getIdent[] __asm__("s_083329c0");
-extern const char pwr_undefined[] __asm__("s_08332a04");
-extern const char pwr_check[] __asm__("s_08332a10");
-extern const char pwr_off[] __asm__("d_08317e8c");
-extern const char pwr_on[] __asm__("d_08317e90");
-extern const char id_result[] __asm__("s_08318674");
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char msg_sendResp[] __asm__("s_08332a18");
-extern const char ev_powerState[] __asm__("s_083176c8");
-extern const char msg_eventSend[] __asm__("s_08326f64");
-extern const char msg_dumpInit[] __asm__("s_08332a50");
-extern const char addr_ioDump[] __asm__("s_08332a80");
-extern const char msg_dumpAddr[] __asm__("s_08332a94");
-extern const char msg_dumpCallId[] __asm__("s_08332acc");
-extern const char msg_dumpSend[] __asm__("s_08332b08");
-extern const char msg_nadSend[] __asm__("s_08332b4c");
-extern const char ev_nadPower[] __asm__("s_0832199c");
 
 static int sPhone_GetNADIODump(struct sPhone *p)
 {
@@ -73,21 +53,21 @@ static int sPhone_GetNADIODump(struct sPhone *p)
     struct GCFStruct *gcf = 0;
 
     if (GCFStruct_Init(&gcf) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_dumpInit);
+        CDispatcher_SendError2Router(p->owner, "sPhone_GetNADIODump(): GCFStruct_Init() failed.");
         fail = 1;
-    } else if (GCFStruct_AddGCFAddr(&gcf->dst, addr_ioDump) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_dumpAddr);
+    } else if (GCFStruct_AddGCFAddr(&gcf->dst, "NetAccess_GetIODump") != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_GetNADIODump(): GCFStruct_AddGCFAddr() failed.");
         fail = 1;
     } else if (GCFStruct_AddGCFAddr(&gcf->src, p->dstAddr) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_dumpAddr);
+        CDispatcher_SendError2Router(p->owner, "sPhone_GetNADIODump(): GCFStruct_AddGCFAddr() failed.");
         fail = 1;
     } else if (SysCallMgr_GetNextCallId(p->sysCallMgr, &gcf->seq) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_dumpCallId);
+        CDispatcher_SendError2Router(p->owner, "sPhone_GetNADIODump(): SysCallMgr_GetNextCallId() failed.");
         fail = 1;
     } else {
         gcf->type = 1;
         if (CDispatcher_SendGCFStruct2Router(p->owner, gcf) != 0) {
-            CDispatcher_SendError2Router(p->owner, msg_dumpSend);
+            CDispatcher_SendError2Router(p->owner, "sPhone_GetNADIODump(): CDispatcher_SendGCFStruct2Router() failed.");
             fail = 1;
         }
     }
@@ -110,51 +90,52 @@ int sPhone_ProcessNADPower(void *h, void *gcf)
     if (h == 0)
         err = 1;
     else if (p = h, gcf == 0) {
-        CDispatcher_SendError2Router(p->owner, msg_invalid);
+        CDispatcher_SendError2Router(p->owner, "sPhone_ProcessNADPower(): invalid parameter.");
         err = 1;
-    } else if (GCFStruct_GetIdentifier(gcf, id_powerState, &state) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_getIdent);
+    } else if (GCFStruct_GetIdentifier(gcf, "power_state", &state) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_ProcessNADPower(): GCFStruct_GetIdentifier(state) failed.");
         err = 1;
     } else {
-        if (StarRec_PAL_strcmp(state, pwr_undefined) == 0)
+        if (StarRec_PAL_strcmp(state, "UNDEFINED") == 0)
             p->nadPower = 0;
-        else if (StarRec_PAL_strcmp(state, pwr_check) == 0)
+        else if (StarRec_PAL_strcmp(state, "CHECK") == 0)
             p->nadPower = 1;
-        else if (StarRec_PAL_strcmp(state, pwr_off) == 0) {
+        else if (StarRec_PAL_strcmp(state, "OFF") == 0) {
             if ((unsigned int)(p->nadState - 4) <= 1 || p->powerState == 2 || p->nadPower == 1
                 || p->nadPower == 0 || p->powerState == 3) {
                 if (p->powerState == 2 && p->powerReq != 0) {
                     Timer_Stop(p->timer, p->timerArg);
-                    if (sPhone_SendGCFResp(p, p->powerReq, id_result, res_ok) != 0) {
+                    if (sPhone_SendGCFResp(p, p->powerReq, "result", "PHONE_RESULT_OK") != 0) {
                         err = 1;
-                        CDispatcher_SendError2Router(p->owner, msg_sendResp);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ProcessNADPower(): sPhone_SendGCFResp() failed.");
                     }
                     p->powerReq = 0;
                 }
                 p->nadPower = 2;
                 p->powerState = 3;
                 ev.value.v = 3;
-                r = EventMgr_Send(p->eventMgr, ev_powerState, &ev, sPhone_AppendEvPowerState);
+                r = EventMgr_Send(p->eventMgr, "PHONE_EV_POWERSTATE", &ev, sPhone_AppendEvPowerState);
                 if (r != 0 && r != 3) {
-                    CDispatcher_SendError2Router(p->owner, msg_eventSend);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessEvent(): EventMgr_Send() failed.");
                     err = 1;
                 }
             } else {
                 dump = 1;
                 p->nadPower = 4;
                 if ((r = sPhone_GetNADIODump(p)) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_nadSend);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessNADPower(): EventMgr_Send() failed.");
                     err = 1;
                 }
             }
-        } else if (StarRec_PAL_strcmp(state, pwr_on) == 0)
+        } else if (StarRec_PAL_strcmp(state, "ON") == 0)
             p->nadPower = 3;
         else
             p->nadPower = 0;
         if (dump == 0) {
-            r = EventMgr_Send(p->eventMgr, ev_nadPower, p, sPhone_AppendNadPower);
+            r = EventMgr_Send(p->eventMgr, "PHONE_EV_NADPOWER", p, sPhone_AppendNadPower);
             if (r != 0 && r != 3) {
-                CDispatcher_SendError2Router(p->owner, msg_nadSend);
+                CDispatcher_SendError2Router(p->owner, "sPhone_ProcessNADPower(): EventMgr_Send() failed.");
                 err = 1;
             }
         }

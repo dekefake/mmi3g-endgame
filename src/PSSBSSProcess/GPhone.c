@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GPhoneParam {
     int type;
     int val;
@@ -66,10 +66,10 @@ struct GPhone {
     void *owner;
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int MsgQ_Init(void *q, int size, int count, void *buf) __asm__("FUN_08159474");
 int MsgQ_DeInit(void *q) __asm__("FUN_081594e0");
 int GPhoneSm_Init(void *sm, struct GPhone *g, void *arg) __asm__("FUN_0815caec");
@@ -80,10 +80,7 @@ int GPhoneLoader_Start(void *l, void *a, void *b, int c) __asm__("FUN_0816265c")
 int GPhoneLoader_Poll(void *l, struct GPhoneParam *p) __asm__("FUN_08162d2c");
 int GPhoneLoader_GetInfo(void *l, void *info) __asm__("FUN_08162854");
 int GPhoneLoader_Stop(void *l) __asm__("FUN_081628f0");
-
-extern struct GPhoneHandlerEntry gphone_handlers[] __asm__("d_083a0907+69837");
-extern char gphone_state[] __asm__("d_083b7075+3343");
-extern const char s_06X[] __asm__("s_083508f8");
+extern char gphone_state[] __asm__("d_083b7d84");
 
 GPhoneHandler GPhone_FindHandler(int code, struct GPhoneHandlerEntry *t) __asm__("FUN_081587e0");
 void GPhone_SendParamEvent(struct GPhone *g, struct GPhoneParam *p) __asm__("FUN_0815880c");
@@ -105,6 +102,16 @@ int GPhone_Complete(struct GPhone *g, struct GPhoneReq *req, struct GPhoneParam 
 void *GPhone_GetInfo(struct GPhone *g) __asm__("FUN_08158e58");
 int GPhone_Init(struct GPhone *g, void *owner, GPhoneCb cb, void *arg) __asm__("FUN_08158e7c");
 int GPhone_DeInit(struct GPhone *g) __asm__("FUN_08158f30");
+
+struct GPhoneHandlerEntry gphone_handlers[] __asm__("d_083b19d4") = {
+    { 4, GPhone_ExecReject },
+    { 1, GPhone_ExecGetParam },
+    { 2, GPhone_ExecQuery },
+    { 5, GPhone_ExecLoad },
+    { 6, GPhone_ExecConnect },
+    { 7, GPhone_ExecDisconnect },
+    { 0 },
+};
 
 GPhoneHandler GPhone_FindHandler(int code, struct GPhoneHandlerEntry *t)
 {

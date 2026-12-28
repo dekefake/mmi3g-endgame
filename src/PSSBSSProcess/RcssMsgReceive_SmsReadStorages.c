@@ -1,7 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-if-conversion */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssNode {
     struct RcssNode *next;
@@ -16,25 +19,11 @@ struct RcssMsgIn {
 };
 
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name) __asm__("FUN_08107b68");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("FUN_080492d0");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int RcssMsgReceive_SmsReadStorages(struct RcssSrv *s, struct RcssMsgIn *msg) __asm__("FUN_081098f8");
 
 extern const struct RcssEnum Rcss_smsStorageEnum[] __asm__("d_08303ee8");
-extern const char msg_rsInvalid[] __asm__("s_082f7de0");
-extern const char id_storageList[] __asm__("s_082f7e14");
-extern const char msg_rsStorageList[] __asm__("s_082f7e24");
-extern const char id_usedList[] __asm__("s_082f7e80");
-extern const char msg_rsUsedList[] __asm__("s_082f7e8c");
-extern const char id_totalList[] __asm__("s_082f7ee0");
-extern const char msg_rsTotalList[] __asm__("s_082f7eec");
-extern const char msg_rsCountStorage[] __asm__("s_082f7f40");
-extern const char msg_rsCountUsed[] __asm__("s_082f7f98");
-extern const char msg_rsCountTotal[] __asm__("s_082f7fe8");
-extern const char msg_rsCountDiffer[] __asm__("s_082f8038");
-extern const char msg_rsStorageCount[] __asm__("s_082f8088");
-extern const char msg_rsUsedCount[] __asm__("s_082f80dc");
-extern const char msg_rsResp[] __asm__("s_082f8130");
 
 int RcssMsgReceive_SmsReadStorages(struct RcssSrv *s, struct RcssMsgIn *msg)
 {
@@ -52,22 +41,25 @@ int RcssMsgReceive_SmsReadStorages(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_rsInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_SmsReadStorages: Invalid message.");
         ok = 0;
     } else {
-        if (GCFStruct_GetNextFV4Name(msg->root, id_storageList, &storageL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "storage_list", &storageL) != 0) {
             ok = 0;
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_rsStorageList);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_SmsReadStorages: GCFStruct_GetNextFV4Name (SMS_STORAGE_TYPE_LIST) failed.");
         }
-        if (GCFStruct_GetNextFV4Name(msg->root, id_usedList, &usedL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "used_list", &usedL) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_rsUsedList);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_SmsReadStorages: GCFStruct_GetNextFV4Name (SMS_USED_LIST) failed.");
             ok = 0;
         }
-        if (GCFStruct_GetNextFV4Name(msg->root, id_totalList, &totalL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "total_list", &totalL) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_rsTotalList);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_SmsReadStorages: GCFStruct_GetNextFV4Name (SMS_TOTAL_LIST) failed.");
             ok = 0;
         }
     }
@@ -75,21 +67,25 @@ int RcssMsgReceive_SmsReadStorages(struct RcssSrv *s, struct RcssMsgIn *msg)
         return 0;
     if (GCFStruct_CountListElements(storageL, &nStorage) != 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_rsCountStorage);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_SmsReadStorages: GCFStruct_CountListElements(pStorageTypeList) failed.");
         ok = 0;
     }
     if (GCFStruct_CountListElements(usedL, &nUsed) != 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_rsCountUsed);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_SmsReadStorages: GCFStruct_CountListElements(pUsedList) failed.");
         ok = 0;
     }
     if (GCFStruct_CountListElements(totalL, &nTotal) != 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_rsCountTotal);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_SmsReadStorages: GCFStruct_CountListElements(pTotalList) failed.");
         ok = 0;
     } else if (nUsed != nTotal) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_rsCountDiffer);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_SmsReadStorages: List sizes are not identical --> pTotalList.");
         ok = 0;
     }
     if (nStorage == 1 && nUsed > 1)
@@ -97,12 +93,14 @@ int RcssMsgReceive_SmsReadStorages(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (flag) {
         if (nUsed != 3) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_rsStorageCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_SmsReadStorages: Expecting 3 values for used and total storage size!");
             ok = 0;
         }
     } else if (nStorage != nUsed) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_rsUsedCount);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_SmsReadStorages: List sizes are not identical --> pStorageTypeList.");
         ok = 0;
     }
     if (ok == 0)
@@ -131,7 +129,8 @@ int RcssMsgReceive_SmsReadStorages(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (ok != 0) {
         if (GRemote_onSendResp(s->grc, 0xa6, s->grc->data.sms, 0) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_rsResp);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_SmsReadStorages: GRemote_onSendResp (GREMOTE_CMD_SMSStoreState) failed.");
             ok = 0;
         }
     }

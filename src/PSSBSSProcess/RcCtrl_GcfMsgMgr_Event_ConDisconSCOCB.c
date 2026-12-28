@@ -23,16 +23,11 @@ struct RcConDisconSCOEvt {
     int type;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sRcCtrl_GetRcDataPtrBySvcHandle(struct RcCtrl *rc, int handle, int type, struct RcData **ppRcData) __asm__("FUN_0811bab4");
 void RcCtrl_GcfMsgMgr_Event_ConDisconSCOCB(void *pEvt, int cmd) __asm__("FUN_0811c7fc");
-
-extern const char msg_csGetRcData[] __asm__("s_083093c8");
-extern const char msg_csServiceCfg[] __asm__("s_0830941c");
-extern const char msg_csService[] __asm__("s_08309470");
-extern const char msg_csAborted[] __asm__("s_083094b8");
 
 void RcCtrl_GcfMsgMgr_Event_ConDisconSCOCB(void *pEvt, int cmd)
 {
@@ -44,9 +39,11 @@ void RcCtrl_GcfMsgMgr_Event_ConDisconSCOCB(void *pEvt, int cmd)
     if (evt->rc != 0) {
         if (cmd == 1) {
             if (sRcCtrl_GetRcDataPtrBySvcHandle(evt->rc, evt->handle, evt->type, &pRcData) != 0)
-                CDispatcher_SendError2Router(evt->rc->owner, msg_csGetRcData);
+                CDispatcher_SendError2Router(evt->rc->owner,
+                    "RcCtrl_GcfMsgMgr_Event_ConDisconSCOCB(), sRcCtrl_GetRcDataPtrBySvcHandle() failed.");
             else if (pRcData->pServiceCfg == 0)
-                CDispatcher_SendError2Router(evt->rc->owner, msg_csServiceCfg);
+                CDispatcher_SendError2Router(evt->rc->owner,
+                    "RcCtrl_GcfMsgMgr_Event_ConDisconSCOCB(), invalid remotectrl service config data.");
             else {
                 switch (pRcData->pServiceCfg->type) {
                 case 1:
@@ -78,12 +75,14 @@ void RcCtrl_GcfMsgMgr_Event_ConDisconSCOCB(void *pEvt, int cmd)
                         pRcData->bths &= ~4;
                     break;
                 default:
-                    CDispatcher_SendError2Router(evt->rc->owner, msg_csService);
+                    CDispatcher_SendError2Router(evt->rc->owner,
+                        "RcCtrl_GcfMsgMgr_Event_ConDisconSCOCB(), invalid remotectrl service.");
                     break;
                 }
             }
         } else
-            CDispatcher_SendInfo2Router(evt->rc->owner, msg_csAborted);
+            CDispatcher_SendInfo2Router(evt->rc->owner,
+                "RcCtrl_GcfMsgMgr_Event_ConDisconSCOCB(), event BSS_<service>_DISCONNECTED_SCO / BSS_<service>_CONNECTED_SCO aborted.");
     }
     internStarRec_PAL_free(evt);
 }

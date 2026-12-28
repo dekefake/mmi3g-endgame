@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GPhoneLoaderSeq {
     char pad00[0x10];
-    int *cur;
+    const char **cur;
 };
 
 struct GPhoneLoaderDev {
@@ -29,13 +29,15 @@ struct GPhoneLoader {
     struct GPhoneLoaderSeq seq;
 };
 
-extern int loader_seq[] __asm__("d_083a0907+70181");
-
 int FUN_081672e4(void *t, int cmd, int a, int b, int c, void (*cb)(struct GPhoneLoader *), struct GPhoneLoader *l) __asm__("FUN_081672e4");
 int FUN_08167534(void *s, int n) __asm__("FUN_08167534");
 
 void GPhoneLoader_Begin(struct GPhoneLoader *l, int x) __asm__("FUN_08162978");
 void GPhoneLoader_Step(struct GPhoneLoader *l) __asm__("FUN_081629d8");
+
+const char *loader_seq[] __asm__("d_083b1b2c") = {
+    "ATE0\r", "AT+CGMI\r", "AT+CGMM\r", "AT+CGMR\r", "AT+GMI\r", "AT+GMM\r", "AT+GMR\r", "ATI\r", "AT+CLCC\r", 0
+};
 
 void GPhoneLoader_Begin(struct GPhoneLoader *l, int x)
 {

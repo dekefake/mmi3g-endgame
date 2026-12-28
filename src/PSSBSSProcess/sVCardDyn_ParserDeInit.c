@@ -12,12 +12,8 @@ struct VCardDyn {
     struct PdiParserInfo *pdi;
 };
 
-extern const char msg_info[] __asm__("s_082b4a00");
-extern const char msg_parser[] __asm__("s_082b4a4c");
-extern const char msg_deinit[] __asm__("s_082b4aa4");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void StarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void StarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int sVCardDyn_ParserDeInit(struct VCardDyn *vc) __asm__("FUN_0809bb4c");
 
@@ -32,14 +28,17 @@ int sVCardDyn_ParserDeInit(struct VCardDyn *vc)
         pdi = vc->pdi;
         if (pdi == 0) {
             ret = 4;
-            CDispatcher_SendError2Router(vc->owner, msg_info);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCardDyn_ParserDeInit(), invalid parameter \"pVCardDyn->pPdiParserInfo\".");
         } else if (pdi->parser == 0) {
             ret = 4;
-            CDispatcher_SendError2Router(vc->owner, msg_parser);
+            CDispatcher_SendError2Router(vc->owner,
+                "sVCardDyn_ParserDeInit(), invalid parameter \"pVCardDyn->pPdiParserInfo->pParserObject\".");
         } else {
             if (pdi->deInit(&pdi->parser) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(vc->owner, msg_deinit);
+                CDispatcher_SendError2Router(vc->owner,
+                    "sVCardDyn_ParserDeInit(), error returned by PDIParser_DeInit()");
             }
             if (vc->pdi != 0) {
                 StarRec_PAL_free(vc->pdi);

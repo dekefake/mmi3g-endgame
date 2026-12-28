@@ -23,10 +23,9 @@ struct Psc {
     char tasks[4];
 };
 
-extern char psc_state[] __asm__("d_083b7075+0xdef");
-extern char s_06X[] __asm__("s_08357d4c");
+char psc_state[20] __asm__("d_083b7e64");
 
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 void Psc_SendParam(struct Psc *d, unsigned int type) __asm__("FUN_08180b98");
 void Psc_SetParam3(struct Psc *d, int v) __asm__("FUN_08180bd0");
@@ -39,7 +38,7 @@ static __inline__ void Psc_StateStr(struct Psc *d)
 {
     char *p = psc_state + 7;
 
-    StarRec_PAL_sprintf(psc_state, s_06X, d);
+    StarRec_PAL_sprintf(psc_state, "%06X ", d);
     *p++ = d->open ? 'I' : '-';
     *p++ = ' ';
     *p++ = d->req.id ? 'p' : '-';

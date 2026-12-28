@@ -28,24 +28,15 @@ struct GcfSrv {
     void *mq;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, struct GCFStruct *gcf) __asm__("FUN_08048134");
-int GCFStruct_Init(struct GCFStruct **gcf) __asm__("FUN_08046fd0");
-int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("FUN_08048e00");
-int GCFStruct_AppendIntFV(struct GCFStruct *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf) __asm__("FUN_08047c2c");
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, struct GCFStruct *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_Init(struct GCFStruct **gcf) __asm__("GCFStruct_Init");
+int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("GCFStruct_AddGCFAddr");
+int GCFStruct_AppendIntFV(struct GCFStruct *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
 int sRemoteCtrl_SendReadCall(void *handle) __asm__("FUN_080fe5c8");
-
-extern const char str_handle[] __asm__("s_082ed0dc");
-extern const char str_codec[] __asm__("s_082ed120");
-extern const char msg_srcGetStatus[] __asm__("s_082ed02c");
-extern const char msg_srcInit[] __asm__("s_082ed068");
-extern const char msg_srcAddAddr[] __asm__("s_082ed0a0");
-extern const char msg_srcAppendInt[] __asm__("s_082ed0e4");
-extern const char msg_srcAppendCodec[] __asm__("s_082ed128");
-extern const char msg_srcSend[] __asm__("s_082ed16c");
 
 int sRemoteCtrl_SendReadCall(void *handle)
 {
@@ -60,25 +51,27 @@ int sRemoteCtrl_SendReadCall(void *handle)
         c = handle;
         if (MsgQueue_GetStatus(c->mq, &st) != 0) {
             failed = 1;
-            CDispatcher_SendError2Router(c->owner, msg_srcGetStatus);
+            CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_SendReadCall(): MsgQueue_GetStatus() failed.");
         }
         if (GCFStruct_Init(&gcf) != 0) {
-            CDispatcher_SendError2Router(c->owner, msg_srcInit);
+            CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_SendReadCall(): GCFStruct_Init() failed.");
             failed = 1;
         } else if (GCFStruct_AddGCFAddr(&gcf->dst, c->dstAddr) != 0 || GCFStruct_AddGCFAddr(&gcf->src, c->addr) != 0) {
-            CDispatcher_SendError2Router(c->owner, msg_srcAddAddr);
+            CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_SendReadCall(): GCFStruct_AddGCFAddr() failed.");
             failed = 1;
         } else {
             gcf->seq = c->seq++;
             gcf->type = 1;
-            if (GCFStruct_AppendIntFV(gcf, str_handle, c->handle) != 0) {
-                CDispatcher_SendError2Router(c->owner, msg_srcAppendInt);
+            if (GCFStruct_AppendIntFV(gcf, "handle", c->handle) != 0) {
+                CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_SendReadCall(): GCFStruct_AppendIntFV() failed.");
                 failed = 1;
-            } else if (GCFStruct_AppendIdentFV(gcf, str_codec, c->codec) != 0) {
-                CDispatcher_SendError2Router(c->owner, msg_srcAppendCodec);
+            } else if (GCFStruct_AppendIdentFV(gcf, "codec", c->codec) != 0) {
+                CDispatcher_SendError2Router(c->owner,
+                    "sRemoteCtrl_SendReadCall(): GCFStruct_AppendIdentFV(codec) failed.");
                 failed = 1;
             } else if (CDispatcher_SendGCFStruct2Router(c->owner, gcf) != 0) {
-                CDispatcher_SendError2Router(c->owner, msg_srcSend);
+                CDispatcher_SendError2Router(c->owner,
+                    "sRemoteCtrl_SendReadCall(): CDispatcher_SendGCFStruct2Router() failed.");
                 failed = 1;
             }
         }

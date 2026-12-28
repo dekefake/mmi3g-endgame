@@ -38,18 +38,18 @@ struct DA_vcParser {
     int pending;
 };
 
-int GCFStrArray_GetNumOfItems(void *a, int *n) __asm__("FUN_08047580");
-int GCFStrArray_Get(void *a, int i, char **s) __asm__("FUN_08047334");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-char *StarRec_PAL_strcat(char *d, const char *s) __asm__("FUN_080468b4");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int GCFStrArray_GetNumOfItems(void *a, int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Get(void *a, int i, char **s) __asm__("GCFStrArray_Get");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+char *StarRec_PAL_strcat(char *d, const char *s) __asm__("StarRec_PAL_strcat");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int DA_vcExport_Encode_strcat(struct DA_Instance *self, char *dst, int max, const char *src, int charset, int encoding)
     __asm__("FUN_080be534");
 int DA_vcExport_Encode_strcatFold(char *dst, const char *src) __asm__("FUN_080be48c");
 int DA_vcExport_Extract_PropParam(struct DA_Instance *self, void *pParamList, char *dst, int version, int charset,
                                   int encoding) __asm__("FUN_080be5d8");
 
-extern const char da_vcColon[] __asm__("s_082de67c");
-extern const char da_vcCrlf[] __asm__("s_082de458");
+#define da_vcColon ":"
+#define da_vcCrlf "\r\n"
 
 #endif

@@ -10,13 +10,9 @@ struct PhoneEvent {
     struct PhoneUssd *ussd;
 };
 
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int sPhone_AppendEvUssd(void *gcf, struct PhoneEvent *ev) __asm__("FUN_08138768");
-
-extern const char id_data[] __asm__("s_08319654");
-extern const char d_0832e3a1[] __asm__("d_0832e3a1");
-extern const char id_state[] __asm__("s_0831cefc");
 
 int sPhone_AppendEvUssd(void *gcf, struct PhoneEvent *ev)
 {
@@ -29,11 +25,11 @@ int sPhone_AppendEvUssd(void *gcf, struct PhoneEvent *ev)
         ret = 2;
     else {
         u = ev->ussd;
-        if (GCFStruct_AppendStringFV(gcf, id_data, u->data) != 0)
+        if (GCFStruct_AppendStringFV(gcf, "data", u->data) != 0)
             ret = 1;
-        else if (GCFStruct_AppendIntFV(gcf, d_0832e3a1 + 3, u->dcs) != 0)
+        else if (GCFStruct_AppendIntFV(gcf, "dcs", u->dcs) != 0)
             ret = 1;
-        else if (GCFStruct_AppendIntFV(gcf, id_state, u->state) != 0)
+        else if (GCFStruct_AppendIntFV(gcf, "state", u->state) != 0)
             ret = 1;
     }
     return ret;

@@ -7,15 +7,9 @@ struct BssHspgwIoMsg {
     int f08;
 };
 
-extern const char key_handle[] __asm__("s_0836ed24");
-extern const char key_result[] __asm__("s_0836ee6c");
-extern const char key_address[] __asm__("s_0836eec0");
-extern const char ERROR_DEFAULT[] __asm__("s_0836ee74");
-extern const char ERROR_NO_FREE_INSTANCE[] __asm__("s_0836eec8");
-
-int GCFStruct_CreateRespHeader(void *gcf, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int GCFStruct_CreateRespHeader(void *gcf, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int BssHspgw_ConnAlloc(struct BssHspgwInst *inst, struct BssHspgwConn **out) __asm__("FUN_081b7b94");
 int BssHspgw_GetEntryName(struct BssHspgwInst *inst, void *gcf, char **out) __asm__("FUN_081b7ce0");
 void *BssHspgw_IoOpen(struct BssHspgwConn *c) __asm__("FUN_081b7e98");
@@ -30,7 +24,7 @@ int BssHspgw_GCF_CB_Connect(struct BssHspgwInst *inst, void *gcf)
     int written = 0;
     void *resp = 0;
     const char *addr = 0;
-    const char *err = ERROR_DEFAULT;
+    const char *err = "BSS_HSPGW_ERROR_DEFAULT";
     struct BssHspgwConn *c;
     int ok;
 
@@ -41,10 +35,10 @@ int BssHspgw_GCF_CB_Connect(struct BssHspgwInst *inst, void *gcf)
         ret = 1;
     else if (GCFStruct_CreateRespHeader(gcf, &resp) != 0)
         ret = 1;
-    else if (GCFStruct_GetString(gcf, key_address, &addr) == 0) {
+    else if (GCFStruct_GetString(gcf, "address", &addr) == 0) {
         c = 0;
         if (BssHspgw_ConnAlloc(inst, &c) == 0)
-            err = ERROR_NO_FREE_INSTANCE;
+            err = "BSS_HSPGW_ERROR_NO_FREE_INSTANCE";
         else if (BssHspgw_GetEntryName(inst, gcf, &c->dest) != 0)
             c->used = 0;
         else {
@@ -69,8 +63,8 @@ int BssHspgw_GCF_CB_Connect(struct BssHspgwInst *inst, void *gcf)
         }
     }
     if (resp != 0 && !written) {
-        GCFStruct_AppendIntFV(resp, key_handle, 0);
-        ret = BssHspgw_SendGCFResp(inst, resp, key_result, err);
+        GCFStruct_AppendIntFV(resp, "handle", 0);
+        ret = BssHspgw_SendGCFResp(inst, resp, "result", err);
         resp = 0;
     }
     BSS_Unlock();

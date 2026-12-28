@@ -15,8 +15,6 @@ struct Psc {
     char job4cc[4];
 };
 
-extern char s_chld3[] __asm__("s_08357b68");
-
 void Psc_CallCtrlDone(void *d, unsigned int status) __asm__("FUN_08180ee8");
 int GPhoneTask_Add(void *l, void *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
 int GPhoneTask_Trigger(void *l, void *job) __asm__("FUN_08163862");
@@ -26,7 +24,7 @@ void Psc_Conference(struct Psc *d, struct GPhoneReq *req) __asm__("FUN_08182764"
 void Psc_Conference(struct Psc *d, struct GPhoneReq *req)
 {
     if (d->job.list == 0) {
-        d->job.cmd = s_chld3;
+        d->job.cmd = "AT+CHLD=3\r";
         d->job.cb = Psc_CallCtrlDone;
         GPhoneTask_Add(d->tasks, &d->job, 500, 0, 2000);
         GPhoneTask_Trigger(d->tasks, d->job4cc);

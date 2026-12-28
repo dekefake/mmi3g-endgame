@@ -19,9 +19,9 @@ struct DPool {
     unsigned int grow;
 };
 
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 int DPool_Grow(struct DPool *pool) __asm__("FUN_0815d1ac");
 int DPool_Init(struct DPool *pool, unsigned int initial, unsigned int max, unsigned int grow, unsigned int size) __asm__("FUN_0815d24c");

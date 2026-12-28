@@ -1,11 +1,18 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sap.h"
 
-extern const char key_codec[] __asm__("s_0838399c");
-extern const char msg_parse_codec[] __asm__("s_083839a4");
-extern const char msg_invalid_codec[] __asm__("s_083839d8");
-
 int sap_getGcfParamCodec(struct sap_module *m, void *req, const char **out) __asm__("FUN_081d2554");
+
+void StarRec_NoneCodecEncode();
+void StarRec_NoneCodecDecode();
+void StarRec_HexCodecEncode();
+void StarRec_HexCodecDecode();
+
+struct sap_codec sap_codecs[] __asm__("d_083b6554") = {
+    { "CODEC_NONE", StarRec_NoneCodecEncode, StarRec_NoneCodecDecode },
+    { "CODEC_HEX", StarRec_HexCodecEncode, StarRec_HexCodecDecode },
+    { 0 },
+};
 
 static inline int sap_codecIndex(const char *codec)
 {
@@ -51,12 +58,12 @@ int sap_getGcfParamCodec(struct sap_module *m, void *req, const char **out)
         codec = z;
     }
 
-    if (GCFStruct_GetIdentifier(req, key_codec, (void **)&codec) != 0) {
-        sap_trace(3, m, msg_parse_codec);
+    if (GCFStruct_GetIdentifier(req, "codec", (void **)&codec) != 0) {
+        sap_trace(3, m, "sap_getGcfParamCodec(): error when parsing codec.");
         return 1;
     }
     if (sap_codecIndex(codec) < 0) {
-        sap_trace(3, m, msg_invalid_codec);
+        sap_trace(3, m, "sap_getGcfParamCodec(): invalid codec (not found in list).");
         return 1;
     }
     *out = sap_codecName(codec);

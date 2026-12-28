@@ -1,11 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "audiopp.h"
 
-extern const char AudioPP_SetMode[] __asm__("s_08385004");
-extern const char AudioPP_GetParam[] __asm__("s_083850c8");
-extern const char key_result[] __asm__("s_083853e8");
-extern const char AUDIOPP_ERROR[] __asm__("s_083853f0");
-
 int AUDIOPP_DeInit(struct audiopp_module **pm) __asm__("FUN_081d4124");
 
 static inline void audiopp_freeInstance(struct audiopp *inst)
@@ -23,15 +18,15 @@ static inline void audiopp_freeInstance(struct audiopp *inst)
             ident = 0;
             value = 0;
             if (resp->src_addr != 0 && *resp->src_addr != 0) {
-                if (StarRec_PAL_strcmp(*resp->src_addr, AudioPP_SetMode) == 0) {
-                    ident = key_result;
-                    value = AUDIOPP_ERROR;
-                } else if (StarRec_PAL_strcmp(*resp->src_addr, AudioPP_GetParam) == 0) {
-                    ident = key_result;
-                    value = AUDIOPP_ERROR;
+                if (StarRec_PAL_strcmp(*resp->src_addr, "AudioPP_SetMode") == 0) {
+                    ident = "result";
+                    value = "AUDIOPP_ERROR";
+                } else if (StarRec_PAL_strcmp(*resp->src_addr, "AudioPP_GetParam") == 0) {
+                    ident = "result";
+                    value = "AUDIOPP_ERROR";
                 } else {
-                    ident = key_result;
-                    value = AUDIOPP_ERROR;
+                    ident = "result";
+                    value = "AUDIOPP_ERROR";
                 }
             }
             if (audiopp_sendGCFResp(inst->module, resp, ident, value) != 0)

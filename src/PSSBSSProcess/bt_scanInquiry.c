@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btstack.h"
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 int bt_scanParValid(unsigned short ival, unsigned short win) __asm__("FUN_081edbac");
 int bt_addrEq4(unsigned short *a, unsigned short *b) __asm__("FUN_081ed9e4");
 extern unsigned char bt_scanCur __asm__("d_083d8d96");

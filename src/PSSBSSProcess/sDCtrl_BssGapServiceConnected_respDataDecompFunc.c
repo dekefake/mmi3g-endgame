@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int BssGapError_fromStr(const char *s, int *out) __asm__("FUN_08060c24");
-
-extern const char key_error[] __asm__("s_082d5020");
 
 int sDCtrl_BssGapServiceConnected_respDataDecompFunc(void *pRespGCFStruct, int *pResult) __asm__("FUN_080b682c");
 
@@ -15,7 +13,7 @@ int sDCtrl_BssGapServiceConnected_respDataDecompFunc(void *pRespGCFStruct, int *
         ret = 2;
     else if (pResult == 0)
         ret = 2;
-    else if (GCFStruct_GetIdentifier(pRespGCFStruct, key_error, &error) != 0
+    else if (GCFStruct_GetIdentifier(pRespGCFStruct, "error", &error) != 0
              || BssGapError_fromStr(error, pResult) != 0)
         ret = 1;
     return ret;

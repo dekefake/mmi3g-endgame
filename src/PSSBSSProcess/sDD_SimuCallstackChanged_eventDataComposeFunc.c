@@ -9,16 +9,10 @@ struct DDEvent {
     int deviceId;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int DdStorage_toStr(int v, const char **out) __asm__("FUN_08089b70");
-
-extern const char msg_storage_failed[] __asm__("s_08295eac");
-extern const char key_storage_type[] __asm__("s_08295f0c");
-extern const char msg_append_storage_failed[] __asm__("s_08295f1c");
-extern const char key_device_id[] __asm__("s_08295f8c");
-extern const char msg_append_device_failed[] __asm__("s_08295f98");
 
 int sDD_SimuCallstackChanged_eventDataComposeFunc(void *pEvntGCFStruct, void *pData) __asm__("FUN_08087f50");
 
@@ -36,12 +30,15 @@ int sDD_SimuCallstackChanged_eventDataComposeFunc(void *pEvntGCFStruct, void *pD
         ret = 2;
     else if (DdStorage_toStr(pEvent->storageType, &str) == 1) {
         ret = 1;
-        CDispatcher_SendError2Router(pEvent->inst->owner, msg_storage_failed);
-    } else if (GCFStruct_AppendIdentFV(pEvntGCFStruct, key_storage_type, str) != 0)
-        CDispatcher_SendError2Router(pEvent->inst->owner, msg_append_storage_failed);
-    else if (GCFStruct_AppendIntFV(pEvntGCFStruct, key_device_id, pEvent->deviceId) != 0) {
+        CDispatcher_SendError2Router(pEvent->inst->owner,
+            "sDD_SimuCallstackChanged_eventDataComposeFunc(), function call DD_StorageTypeString() failed .");
+    } else if (GCFStruct_AppendIdentFV(pEvntGCFStruct, "storage_type", str) != 0)
+        CDispatcher_SendError2Router(pEvent->inst->owner,
+            "sDD_SimuCallstackChanged_eventDataComposeFunc(), function call GCFStruct_AppendIdentFV(storage_type) failed .");
+    else if (GCFStruct_AppendIntFV(pEvntGCFStruct, "device_id", pEvent->deviceId) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pEvent->inst->owner, msg_append_device_failed);
+        CDispatcher_SendError2Router(pEvent->inst->owner,
+            "sDD_SimuCallstackChanged_eventDataComposeFunc(), function call GCFStruct_AppendIntFV(device_id) failed .");
     }
     return ret;
 }

@@ -10,7 +10,7 @@ struct bt_histKey {
 };
 
 struct bt_lnk *bt_lnkByAddr(unsigned char *addr) __asm__("FUN_081edfe8");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
 int bt_histStore(struct bt_histKey *e) __asm__("FUN_081f0d90");
 

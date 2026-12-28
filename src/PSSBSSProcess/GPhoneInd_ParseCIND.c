@@ -6,9 +6,7 @@ struct GPhoneInd {
     char tab[0x124 - 0x50];
 };
 
-extern const char s_empty[] __asm__("d_08355222+2");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 int GPhoneTask_GetCurrent(void *l, void **out) __asm__("FUN_08163820");
 int GPhoneJob_Restart(void *j) __asm__("FUN_081673c4");
 int GPhoneParse_Char(char **p, int *status, char c) __asm__("FUN_081639ac");
@@ -27,12 +25,10 @@ int GPhoneInd_ParseCIND(struct GPhoneInd *ind, char **p, int *status)
 {
     int ret;
     int i = 1;
-    char name[25];
+    char name[25] = "";
     void *job;
     int val;
 
-    name[0] = s_empty[0];
-    memset(name + 1, 0, 24);
     val = 0;
     ret = 0;
     job = 0;

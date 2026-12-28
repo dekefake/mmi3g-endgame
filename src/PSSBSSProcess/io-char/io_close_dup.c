@@ -2,9 +2,9 @@
 #include "iochar.h"
 #include <sys/dispatch.h>
 
-extern void pmd_handler_x(pmd_attr_t *pmd) __asm__("FUN_0823b5c0");
-extern int pmd_confirm_x(void *pmd, int status) __asm__("FUN_0823b4e0");
-extern int io_unblock(resmgr_context_t *ctp, io_pulse_t *msg, RESMGR_OCB_T *ocb) __asm__("FUN_08239700");
+extern void pmd_handler_x(pmd_attr_t *pmd) __asm__("pmd_handler");
+extern int pmd_confirm_x(void *pmd, int status) __asm__("pmd_confirm");
+extern int io_unblock(resmgr_context_t *ctp, io_pulse_t *msg, RESMGR_OCB_T *ocb);
 
 int iochar_pm_pulse(message_context_t *ctp, int code, unsigned flags, void *handle)
 {

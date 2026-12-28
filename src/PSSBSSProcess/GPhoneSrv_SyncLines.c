@@ -66,16 +66,13 @@ struct GPhoneSrv {
     int f40fc;
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 void GPhoneSrv_NotifyParam(struct GPhoneSrv *s, int type) __asm__("FUN_0815ad10");
 int GPhone_SendBlob(struct GPhone *g, struct GPhoneBlob *b) __asm__("FUN_08158db0");
-
-extern const char s_112[] __asm__("d_08350d12+2");
-extern const char s_911[] __asm__("d_08350d12+6");
 
 int GPhoneSrv_SyncLines(struct GPhoneSrv *d) __asm__("FUN_0815bbd8");
 
@@ -124,7 +121,7 @@ int GPhoneSrv_SyncLines(struct GPhoneSrv *d)
             active = 1;
         if (StarRec_PAL_strncmp(d->lines[i].text, d->prev[i].text, 0xa0) != 0) {
             d->lines[i].changed |= 2;
-            if (StarRec_PAL_strcmp(d->lines[i].text, s_112) == 0 || StarRec_PAL_strcmp(d->lines[i].text, s_911) == 0)
+            if (StarRec_PAL_strcmp(d->lines[i].text, "112") == 0 || StarRec_PAL_strcmp(d->lines[i].text, "911") == 0)
                 d->lines[i].emergency = 1;
             else
                 d->lines[i].emergency = 0;

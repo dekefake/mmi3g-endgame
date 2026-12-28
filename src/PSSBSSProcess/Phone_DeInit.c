@@ -62,28 +62,28 @@ struct sPhone {
     void *timer;
 };
 
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadDeInit(void **t) __asm__("FUN_08046a58");
-int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("FUN_08048c94");
-int StarRec_PAL_TimerDeInit(void *timer) __asm__("FUN_08046dbc");
-int RcSwdl_TimerClose(void) __asm__("FUN_08047024");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadDeInit(void **t) __asm__("StarRec_PAL_ThreadDeInit");
+int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("MsgQueue_SendMsg");
+int StarRec_PAL_TimerDeInit(void *timer) __asm__("StarRec_PAL_TimerDeInit");
+int RcSwdl_TimerClose(void) __asm__("StarRec_PAL_TimerUninitializeTiming");
 int PhoneDev_Close(void *dev) __asm__("FUN_081590e4");
 int PhoneDev_DeInit(void *dev) __asm__("FUN_08158f30");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
-int MsgQueue_ReceiveMsg(void *mq, struct PhoneItem **item) __asm__("FUN_08047adc");
-int MsgQueue_DeInit(void **queue) __asm__("FUN_08047900");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
+int MsgQueue_ReceiveMsg(void *mq, struct PhoneItem **item) __asm__("MsgQueue_ReceiveMsg");
+int MsgQueue_DeInit(void **queue) __asm__("MsgQueue_DeInit");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int ResponseMgr_DeInit(void **t) __asm__("FUN_0813ecf0");
-int SysCallMgr_AbortAll(void *m) __asm__("FUN_080490d8");
-int SysCallMgr_DeInit(void **m) __asm__("FUN_08047008");
-int EventMgr_DeInit(void **m) __asm__("FUN_080488a4");
-int GCFMsgMgr_DeInit(void **m) __asm__("FUN_08046d68");
-int StarRec_PAL_SemaDeInit(void **sema) __asm__("FUN_080480a8");
-int StarRec_PAL_MutexDeInit(void **mutex) __asm__("FUN_08046924");
-int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("FUN_08048e1c");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
+int SysCallMgr_AbortAll(void *m) __asm__("SysCallMgr_AbortAll");
+int SysCallMgr_DeInit(void **m) __asm__("SysCallMgr_DeInit");
+int EventMgr_DeInit(void **m) __asm__("EventMgr_DeInit");
+int GCFMsgMgr_DeInit(void **m) __asm__("GCFMsgMgr_DeInit");
+int StarRec_PAL_SemaDeInit(void **sema) __asm__("StarRec_PAL_SemaDeInit");
+int StarRec_PAL_MutexDeInit(void **mutex) __asm__("StarRec_PAL_MutexDeInit");
+int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("StarRec_StrCodecMgrDeInit");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
 int Phone_DeInit(struct sPhone **pp) __asm__("FUN_08120338");
 
 int Phone_DeInit(struct sPhone **pp)

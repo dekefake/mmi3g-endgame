@@ -24,23 +24,20 @@ struct Sermux {
     struct SermuxLink link;
 };
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 unsigned char Sermux_CalcFCS(const unsigned char *p, int len) __asm__("FUN_0815d17c");
 int SermuxRing_Write(struct SermuxRing *r, const void *p, int len) __asm__("FUN_081640ec");
 void Sermux_Process(struct Sermux *m) __asm__("FUN_0815e768");
-
-extern const unsigned char sermux_sabm[6] __asm__("d_08350d90+256");
 
 int Sermux_SendSABM(struct Sermux *m, int dlci, int addr) __asm__("FUN_0815daa4");
 
 int Sermux_SendSABM(struct Sermux *m, int dlci, int addr)
 {
-    unsigned char frame[6];
+    unsigned char frame[6] = { 0xf9, 0, 0x3f, 1, 0, 0xf9 };
     int ret = 0;
     int *state;
     struct SermuxRing *ring;
 
-    memcpy(frame, sermux_sabm, 6);
     state = &m->link.state;
     if (dlci != 0) {
         if (m->chan[dlci] == 0)

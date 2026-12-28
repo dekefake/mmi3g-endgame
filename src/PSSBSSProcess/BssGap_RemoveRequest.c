@@ -12,9 +12,9 @@ struct BssGap {
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memmove(void *d, const void *s, unsigned int n) __asm__("FUN_08049340");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memmove(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memmove");
 
 int BssGap_RemoveRequest(const char *name) __asm__("FUN_081b1ee4");
 

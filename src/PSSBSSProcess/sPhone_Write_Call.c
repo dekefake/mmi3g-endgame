@@ -19,24 +19,16 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sPhone_Write_callDataComposeFunc(void *gcf, struct sPhoneWriteReq *req) __asm__("FUN_08131504");
 int sPhone_Write_respDataDecompFunc(void *gcf, const char **result) __asm__("FUN_08131578");
 int sPhone_Write_Call(struct sPhone *p, int handle, const char *codec, const char *data) __asm__("FUN_081312e8");
-
-extern const char res_default[] __asm__("s_08324ecc");
-extern const char msg_wcInit[] __asm__("s_0832811c");
-extern const char res_none[] __asm__("s_08326da8");
-extern const char res_phoneOff[] __asm__("s_08328160");
-extern const char msg_wcPhoneOff[] __asm__("s_08328178");
-extern const char msg_wcResult[] __asm__("s_083281a4");
-extern const char msg_wcTimeout[] __asm__("s_083281e8");
 
 int sPhone_Write_Call(struct sPhone *p, int handle, const char *codec, const char *data)
 {
@@ -47,27 +39,30 @@ int sPhone_Write_Call(struct sPhone *p, int handle, const char *codec, const cha
 
     memset(&sc, 0, sizeof(sc));
     if (p != 0) {
-        result = res_default;
+        result = "WRITE_ERROR_DEFAULT";
         req.handle = handle;
         req.codec = codec;
         req.data = data;
         if (SysCallMgr_InitSysCallRespData(&sc, p->dstAddr, p->callName, &req,
                                            sPhone_Write_callDataComposeFunc, &result,
                                            sPhone_Write_respDataDecompFunc) != 0)
-            CDispatcher_SendError2Router(p->owner, msg_wcInit);
+            CDispatcher_SendError2Router(p->owner,
+                "ERROR sPhone_Write_Call(): SysCallMgr_InitSysCallRespData() failed.");
         else {
             ret = SysCallMgr_Send(p->callMgr, &sc, 3);
             if (ret == 0) {
-                if (StarRec_PAL_strcmp(result, res_none) != 0) {
-                    if (StarRec_PAL_strcmp(result, res_phoneOff) == 0)
-                        CDispatcher_SendInfo2Router(p->owner, msg_wcPhoneOff);
+                if (StarRec_PAL_strcmp(result, "WRITE_ERROR_NONE") != 0) {
+                    if (StarRec_PAL_strcmp(result, "WRITE_ERROR_PHONE_OFF") == 0)
+                        CDispatcher_SendInfo2Router(p->owner, "ERROR sPhone_Write_Call(): Phone is OFF.");
                     else {
-                        CDispatcher_SendError2Router(p->owner, msg_wcResult);
+                        CDispatcher_SendError2Router(p->owner,
+                            "ERROR sPhone_Write_Call(): system call result supplied an error.");
                         ret = 1;
                     }
                 }
             } else
-                CDispatcher_SendError2Router(p->owner, msg_wcTimeout);
+                CDispatcher_SendError2Router(p->owner,
+                    "ERROR sPhone_Write_Call(): Writing data to phone signaled timeout.");
         }
     }
     return ret;

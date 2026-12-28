@@ -9,7 +9,7 @@ struct dsdk {
 int sml_IsIdle(void *s) __asm__("FUN_080b32b4");
 int sml_IsActive(void *s) __asm__("FUN_080b3794");
 void sml_Process(void *s) __asm__("FUN_080b31e4");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
 
 void dsdk_Event(struct dsdk *d, const char *ev) __asm__("FUN_08090824");
 void dsdk_Poll(struct dsdk *d) __asm__("FUN_08090874");

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int SysCallMgr_RecvResp(void *mgr, void *resp) __asm__("FUN_080480e0");
-
-extern const char msg_recv_failed[] __asm__("s_08261d30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int SysCallMgr_RecvResp(void *mgr, void *resp) __asm__("SysCallMgr_RecvResp");
 
 struct DataCtrl {
     void *owner;
@@ -25,7 +23,8 @@ int sDataCtrl_Common_RespCB(struct DataCtrl *self, void *pRespGCFStruct)
         if (r != 0) {
             if (r != 3) {
                 ret = 1;
-                CDispatcher_SendError2Router(self->owner, msg_recv_failed);
+                CDispatcher_SendError2Router(self->owner,
+                    "sDataCtrl_Common_RespCB(), function call SysCallMgr_RecvResp() failed.");
             }
         }
     }

@@ -14,7 +14,7 @@ struct GPhonePb {
     char pad10c[0x164 - 0x10c];
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_Init(void *j, void *list) __asm__("FUN_081672c0");
 
 int GPhonePb_Init(struct GPhonePb *p, void *list, void *srv, void *ctx, int timeout, int retry, void *arg) __asm__("FUN_081a3944");

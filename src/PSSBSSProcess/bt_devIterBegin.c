@@ -3,6 +3,8 @@
 
 void bt_devIterBegin(void) __asm__("FUN_081e07ec");
 
+unsigned bt_devIter __asm__("d_083b6eb0") = 40;
+
 void bt_devIterBegin(void)
 {
     for (bt_devIter = 0; bt_devIter < 40 && (bt_devs[bt_devIter].state - 1 > 1 || bt_devs[bt_devIter].f12c == 1); bt_devIter++)

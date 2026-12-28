@@ -24,18 +24,9 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_rs_inval_comp[] __asm__("s_08366ee4");
-extern const char s_rs_inval_call[] __asm__("s_08366f18");
-extern const char s_rs_busy[] __asm__("s_08366f4c");
-extern const char s_rs_reset[] __asm__("s_08366f80");
-extern const char s_rs_create[] __asm__("s_08366fc8");
-extern const char s_rs_hci[] __asm__("s_08366ffc");
-extern const char s_rs_send[] __asm__("s_0836703c");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 int BSS_CreateResp(void *req, struct Gcf **resp, void (*cb)(void *ud), void *ctx, int sec, void **timer) __asm__("FUN_081a8fd4");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
@@ -53,27 +44,28 @@ int BssGap_CallRadioStatusGetCB(struct BssGap *g, void *req)
 
     BSS_Lock();
     if (self != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_rs_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallRadioStatusGetCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(self->owner, s_rs_inval_call);
+        CDispatcher_SendError2Router(self->owner, "CallRadioStatusGetCB(): invalid system call handle.");
     else if (self->radio.call != 0) {
-        CDispatcher_SendInfo2Router(self->owner, s_rs_busy);
+        CDispatcher_SendInfo2Router(self->owner, "CallRadioStatusGetCB(): system call already busy.");
         BssGap_BusyRadioStatusGet(g, req);
     } else if (self->resetOngoing != 0) {
-        CDispatcher_SendInfo2Router(self->owner, s_rs_reset);
+        CDispatcher_SendInfo2Router(self->owner,
+            "CallRadioStatusGetCB(): stack reset ongoing caused by HCI fatal error .");
         BssGap_BusyRadioStatusGet(g, req);
     } else if (!BSS_CreateResp(req, &self->radio.call, BssGap_TimeoutRadioStatusGet, self, 10, &self->radio.timer))
-        CDispatcher_SendError2Router(self->owner, s_rs_create);
+        CDispatcher_SendError2Router(self->owner, "CallRadioStatusGetCB(): BSS_CreateResp() failed.");
     else if (self->state == 1) {
-        CDispatcher_SendError2Router(self->owner, s_rs_hci);
-        BssGap_RespRadioStatusGet(s_GAP_ERROR_STATE, 0, 0);
+        CDispatcher_SendError2Router(self->owner, "CallRadioStatusGetCB(): BSS openend to receive HCI commands.");
+        BssGap_RespRadioStatusGet("BSS_GAP_ERROR_STATE", 0, 0);
     } else {
         self->f20 = 1;
         self->radioMsg.arg = self;
         self->radioMsg.fn = BssGap_ExecRadioStatusGet;
         if (!BSS_SendMsg(&self->radioMsg)) {
-            CDispatcher_SendError2Router(self->owner, s_rs_send);
-            BssGap_RespRadioStatusGet(s_GAP_ERROR_DEFAULT, 0, 0);
+            CDispatcher_SendError2Router(self->owner, "CallRadioStatusGetCB(): BSS_SendMsg() failed.");
+            BssGap_RespRadioStatusGet("BSS_GAP_ERROR_DEFAULT", 0, 0);
         }
     }
     BSS_Unlock();

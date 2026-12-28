@@ -7,6 +7,8 @@ int hsp_register(int handle) __asm__("FUN_0820d8c4");
 
 int hsp_init(void *cfg) __asm__("FUN_081ddb80");
 
+int hsp_active __asm__("d_083b6d68") = 0;
+
 int hsp_init(void *cfg)
 {
     int ret = 0;

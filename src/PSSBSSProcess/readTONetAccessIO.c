@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int StarRec_PAL_SerialPortReadTO(void *io, void *buf, int len, int *nread, void *timeout) __asm__("FUN_08048d04");
+int StarRec_PAL_SerialPortReadTO(void *io, void *buf, int len, int *nread, void *timeout) __asm__("StarRec_PAL_SerialPortReadTO");
 
 int readTONetAccessIO(void *io, void *buf, int len, int *nread, void *timeout) __asm__("FUN_081545b4");
 

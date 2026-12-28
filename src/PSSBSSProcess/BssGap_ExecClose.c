@@ -72,19 +72,8 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_empty[] __asm__("s_0835b3c0");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_GAP_ERROR_NONE[] __asm__("s_0835f264");
-extern const char s_REASON_OTHER[] __asm__("s_08365938");
-extern const char s_ec_msg[] __asm__("s_08365834");
-extern const char s_ec_ud[] __asm__("s_0836585c");
-extern const char s_ec_dlcb[] __asm__("s_0836587c");
-extern const char s_ec_dldeinit[] __asm__("s_083658ac");
-extern const char s_ec_sdap[] __asm__("s_083658d0");
-extern const char s_ec_bdm[] __asm__("s_083658f4");
-extern const char s_ec_shutdown[] __asm__("s_08365914");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int BSS_Shutdown(void) __asm__("FUN_081a8d0c");
 int BssGap_CloseBDM(void) __asm__("FUN_081a9828");
 int BssGap_CloseSDAP(void) __asm__("FUN_081a9900");
@@ -129,82 +118,82 @@ void BssGap_ExecClose(struct BssMsg *m)
     int i;
 
     if (m == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_ec_msg);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecClose(): invalid message handle.");
         return;
     }
     g = m->arg;
     if (g != &bssgap) {
-        CDispatcher_SendError2Router(bssgap.owner, s_ec_ud);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecClose(): invalid userdata.");
         return;
     }
     if (bt_devClearHandler() == 0)
-        CDispatcher_SendError2Router(g->owner, s_ec_dlcb);
+        CDispatcher_SendError2Router(g->owner, "ExecClose(): DL_unregisterCallback() failed.");
     else if (db_deinit() == 0)
-        CDispatcher_SendError2Router(g->owner, s_ec_dldeinit);
+        CDispatcher_SendError2Router(g->owner, "ExecClose(): DL_deinit() failed.");
     if (BssGap_CloseSDAP() == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_ec_sdap);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecClose(): CloseSDAP() failed.");
     if (BssGap_CloseBDM() == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_ec_bdm);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecClose(): CloseBDM() failed.");
     if (BSS_Shutdown() == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_ec_shutdown);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecClose(): BSS_Shutdown() failed.");
     for (i = 1; i <= bssgap.nconn; i++)
         BssGap_RemoveServiceConnection(i);
     if (bssgap.sendDataReq != 0)
-        BssGap_RespSendData(s_GAP_ERROR_DEFAULT);
+        BssGap_RespSendData("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.openReq != 0)
-        BssGap_RespOpen(s_GAP_ERROR_DEFAULT);
+        BssGap_RespOpen("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.versionReq != 0)
-        BssGap_RespVersionGet(s_GAP_ERROR_DEFAULT, s_empty, s_empty, s_empty, s_empty, s_empty);
+        BssGap_RespVersionGet("BSS_GAP_ERROR_DEFAULT", "", "", "", "", "");
     if (bssgap.localAddressReq != 0)
-        BssGap_RespLocalAddressGet(s_GAP_ERROR_DEFAULT, s_empty);
+        BssGap_RespLocalAddressGet("BSS_GAP_ERROR_DEFAULT", "");
     if (bssgap.localNameReq != 0)
-        BssGap_RespLocalNameSet(s_GAP_ERROR_DEFAULT);
+        BssGap_RespLocalNameSet("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.codReq != 0)
-        BssGap_RespClassOfDeviceSet(s_GAP_ERROR_DEFAULT);
+        BssGap_RespClassOfDeviceSet("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.accessibilityReq != 0)
-        BssGap_RespAccessibilitySet(s_GAP_ERROR_DEFAULT);
+        BssGap_RespAccessibilitySet("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.securityModeReq != 0)
-        BssGap_RespSecurityModeSet(s_GAP_ERROR_DEFAULT);
+        BssGap_RespSecurityModeSet("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.connectionRoleReq != 0)
-        BssGap_DoneConnectionRoleSet(&bssgap.connectionRoleReq, s_GAP_ERROR_DEFAULT);
+        BssGap_DoneConnectionRoleSet(&bssgap.connectionRoleReq, "BSS_GAP_ERROR_DEFAULT");
     if (bssgap.linkPolicyReq != 0)
-        BssGap_RespLinkPolicySet(s_GAP_ERROR_DEFAULT);
+        BssGap_RespLinkPolicySet("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.passkeyReq != 0)
-        BssGap_RespPasskeySet(s_GAP_ERROR_DEFAULT);
+        BssGap_RespPasskeySet("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.connect.req != 0)
-        BssGap_DoneDeviceConnect(&bssgap.connect, s_GAP_ERROR_DEFAULT);
+        BssGap_DoneDeviceConnect(&bssgap.connect, "BSS_GAP_ERROR_DEFAULT");
     if (bssgap.disconnect.req != 0)
-        BssGap_DoneDeviceDisconnect(&bssgap.disconnect, s_GAP_ERROR_DEFAULT);
+        BssGap_DoneDeviceDisconnect(&bssgap.disconnect, "BSS_GAP_ERROR_DEFAULT");
     if (bssgap.searchReq != 0)
-        BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
     if (bssgap.deviceListReq != 0)
-        BssGap_RespDeviceListGet(s_GAP_ERROR_DEFAULT);
+        BssGap_RespDeviceListGet("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.deviceAddReq != 0)
-        BssGap_RespDeviceAdd(s_GAP_ERROR_DEFAULT);
+        BssGap_RespDeviceAdd("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.deviceRemoveReq != 0)
-        BssGap_RespDeviceRemove(s_GAP_ERROR_DEFAULT);
+        BssGap_RespDeviceRemove("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.trustReq != 0)
-        BssGap_RespDeviceTrustSet(s_GAP_ERROR_DEFAULT);
+        BssGap_RespDeviceTrustSet("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.remoteNameReq != 0)
-        BssGap_RespRemoteNameSet(s_GAP_ERROR_DEFAULT);
+        BssGap_RespRemoteNameSet("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.serviceListReq != 0)
-        BssGap_RespServiceListGet(s_GAP_ERROR_DEFAULT, 0, 0, 0, 0);
+        BssGap_RespServiceListGet("BSS_GAP_ERROR_DEFAULT", 0, 0, 0, 0);
     if (bssgap.serviceQueryReq != 0)
-        BssGap_RespServiceListQuery(s_GAP_ERROR_DEFAULT, 0, 0);
+        BssGap_RespServiceListQuery("BSS_GAP_ERROR_DEFAULT", 0, 0);
     if (bssgap.serviceConnectReq != 0)
-        BssGap_RespServiceConnect(s_GAP_ERROR_DEFAULT);
+        BssGap_RespServiceConnect("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.serviceConnectedReq != 0)
-        BssGap_RespServiceConnected(s_GAP_ERROR_DEFAULT);
+        BssGap_RespServiceConnected("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.serviceDisconnectReq != 0)
-        BssGap_RespServiceDisconnect(s_GAP_ERROR_DEFAULT, s_REASON_OTHER);
+        BssGap_RespServiceDisconnect("BSS_GAP_ERROR_DEFAULT", "BSS_DISCONNECT_REASON_OTHER");
     if (bssgap.serviceDisconnectedReq != 0)
-        BssGap_RespServiceDisconnected(s_GAP_ERROR_DEFAULT);
+        BssGap_RespServiceDisconnected("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.serviceRejectReq != 0)
-        BssGap_RespServiceReject(s_GAP_ERROR_DEFAULT);
+        BssGap_RespServiceReject("BSS_GAP_ERROR_DEFAULT");
     if (bssgap.radioStatusReq != 0)
-        BssGap_RespRadioStatusGet(s_GAP_ERROR_DEFAULT, 0, 0);
+        BssGap_RespRadioStatusGet("BSS_GAP_ERROR_DEFAULT", 0, 0);
     if (bssgap.historyReq != 0)
-        BssGap_RespConnectionHistoryGet(s_GAP_ERROR_DEFAULT);
-    BssGap_RespClose(s_GAP_ERROR_NONE);
+        BssGap_RespConnectionHistoryGet("BSS_GAP_ERROR_DEFAULT");
+    BssGap_RespClose("BSS_GAP_ERROR_NONE");
     bssgap.hciUsed = 0;
 }

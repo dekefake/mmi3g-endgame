@@ -11,7 +11,7 @@ struct fbusTransport {
     char queue[4];
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int MsgQ_DeInit(void *q) __asm__("FUN_081594e0");
 
 int fbusTransport_Deinit(void *h) __asm__("FUN_080c26cc");

@@ -1,8 +1,12 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btl2p.h"
 
 int btl2p_send(struct btl2p *p, void *buf, unsigned short len) __asm__("FUN_0820d3c4");
 int btl2p_check(struct btl2p *p) __asm__("FUN_0820d43c");
+
+struct btl2p_slot btl2p_slots[2] __asm__("d_083c176c");
+
+void *btl2p_ctx __asm__("d_083c178c");
 
 int btl2p_send(struct btl2p *p, void *buf, unsigned short len)
 {

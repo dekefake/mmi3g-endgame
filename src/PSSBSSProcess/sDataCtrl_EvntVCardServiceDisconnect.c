@@ -10,20 +10,14 @@ struct DataCtrl_vcSvcDiscEvnt {
     char address[20];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n) __asm__("FUN_08048c40");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void *, int)) __asm__("FUN_08047d7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void *, int)) __asm__("GCFMsgMgr_InsertEvent");
 void DCtrl_GcfMsgMgr_Event_VCardServiceDisconnectCB(void *pEvt, int cmd) __asm__("FUN_080b5b68");
-
-extern const char msg_noEvnt[] __asm__("s_08262a28");
-extern const char key_address[] __asm__("s_082621cc");
-extern const char msg_getAddress[] __asm__("s_08262a74");
-extern const char msg_mallocFailed[] __asm__("s_08262ac4");
-extern const char msg_insertFailed[] __asm__("s_08262b0c");
 
 int sDataCtrl_EvntVCardServiceDisconnect(struct DataCtrl *c, void *ev) __asm__("FUN_08061988");
 
@@ -37,13 +31,15 @@ int sDataCtrl_EvntVCardServiceDisconnect(struct DataCtrl *c, void *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(c->owner, msg_noEvnt);
-    } else if (GCFStruct_GetString(ev, key_address, &address) != 0) {
+        CDispatcher_SendError2Router(c->owner,
+            "sDataCtrl_EvntVCardServiceDisconnect(), invalid parameter \"pEvntGCFStruct\".");
+    } else if (GCFStruct_GetString(ev, "address", &address) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(c->owner, msg_getAddress);
+        CDispatcher_SendError2Router(c->owner,
+            "sDataCtrl_EvntVCardServiceDisconnect(address), GCFStruct_GetString() failed.");
     } else if ((e = internStarRec_PAL_malloc(sizeof(*e))) == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(c->owner, msg_mallocFailed);
+        CDispatcher_SendError2Router(c->owner, "sDataCtrl_EvntVCardServiceDisconnect(): StarRec_PAL_malloc() failed.");
     } else {
         StarRec_PAL_memset(e, 0, sizeof(*e));
         StarRec_PAL_strncpy(e->address, address, 17);
@@ -51,7 +47,8 @@ int sDataCtrl_EvntVCardServiceDisconnect(struct DataCtrl *c, void *ev)
         if (GCFMsgMgr_InsertEvent(c->gcfMsgMgr, e, DCtrl_GcfMsgMgr_Event_VCardServiceDisconnectCB) != 0) {
             internStarRec_PAL_free(e);
             ret = 1;
-            CDispatcher_SendError2Router(c->owner, msg_insertFailed);
+            CDispatcher_SendError2Router(c->owner,
+                "sDataCtrl_EvntVCardServiceDisconnect(), GCFMsgMgr_InsertEvent() failed.");
         }
     }
     return ret;

@@ -26,10 +26,6 @@ struct GPhoneCall {
     int state;
 };
 
-extern char s_ath[] __asm__("s_0835a4dc");
-extern char s_chld0[] __asm__("s_0835a4e4");
-extern char s_chup[] __asm__("s_0835a4f0");
-
 unsigned int GPhoneSrv_GetFeatures(struct GPhoneSrv *s) __asm__("FUN_0815b300");
 int GPhoneSrv_GetState(struct GPhoneSrv *d) __asm__("FUN_0815b32c");
 int GPhoneFlags_TestBit(const unsigned char *f, unsigned int n) __asm__("FUN_08167534");
@@ -51,7 +47,7 @@ void GPhoneCall_Hangup(struct GPhoneCall *p, unsigned int status0)
     switch (c->state) {
     case 0:
         if (GPhoneFlags_TestBit(c->flags, 19) == 0 || ((f >> 8) & 7) != 0) {
-            cmd = s_chld0;
+            cmd = "AT+CHLD=0\r";
             c->state = 1;
             break;
         }
@@ -59,9 +55,9 @@ void GPhoneCall_Hangup(struct GPhoneCall *p, unsigned int status0)
     case 1:
         if ((f & 0x30f8) != 0) {
         hangup:
-            cmd = s_chup;
+            cmd = "AT+CHUP\r";
             if (GPhoneSrv_GetState(c->srv) != 2)
-                cmd = s_ath;
+                cmd = "ATH\r";
         } else
             c->cb(c->ctx, status);
         c->state = 2;
