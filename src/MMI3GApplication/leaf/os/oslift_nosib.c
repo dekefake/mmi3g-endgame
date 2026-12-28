@@ -48992,15 +48992,6 @@ int f_08285cd8(void *a0, int a1)
     return (unsigned short)({ unsigned short __r; __asm__("swap.b %0, %0;" : "=r"(__r) : "0"(F((F(a0, 4, int) + (a1 * 6)), 0, short))); __r; });
 }
 
-void f_089f0a52(void *a0, void *a1, void *a2, int a3) __asm__("FUN_089f0a52");
-void f_089f0a52(void *a0, void *a1, void *a2, int a3)
-{
-    int t2;
-    t2 = ((unsigned short)a3 * (unsigned short)a2);
-    F(a0, 0, short) = ((unsigned)((unsigned short)a3 * (unsigned short)a2) >> 16);
-    F(a1, 0, short) = t2;
-}
-
 int f_08f05114(void *a0, int a1) __asm__("FUN_08f05114");
 int f_08f05114(void *a0, int a1)
 {
