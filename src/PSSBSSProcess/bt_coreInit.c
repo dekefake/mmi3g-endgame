@@ -27,10 +27,13 @@ int bt_coreOsInit(void) __asm__("FUN_082276b8");
 
 int bt_coreInit(void) __asm__("FUN_081ea1c0");
 
+unsigned int bt_coreInits = 0;     /* counts every (re)start of the stack */
+
 int bt_coreInit(void)
 {
     unsigned int i;
 
+    bt_coreInits++;
     bt_coreCfgA = 0x8efe;
     bt_coreCfgB = 0x4eff;
     bt_coreReset();

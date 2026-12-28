@@ -3,6 +3,9 @@
 #include "btcore.h"
 #include "byteorder.h"
 
+/* No list here can be that long. bt_coreInit sets up all heads again afterwards. */
+#define MORE(head) ((head)->next != (head) && n++ < 1000)
+
 struct bt_coreDeinitEv {
     int status;
     unsigned short handle;
@@ -28,6 +31,7 @@ void bt_coreDeinit(void)
     unsigned char buf[8];
     unsigned int i;
     struct dl *m;
+    unsigned int n = 0;
 
     bt_coreState = 2;
     buf[0] = 5;
@@ -41,7 +45,8 @@ void bt_coreDeinit(void)
         struct dl *q;
         if (!(bt_glob.conn[i].flags & 1))
             continue;
-        while ((q = &bt_glob.conn[i].q)->next != q) {
+        q = &bt_glob.conn[i].q;
+        while (MORE(q)) {
             ev.p = dl_removeHead(q);
             ev.handle = bt_glob.conn[i].handle;
             ev.status = 17;
@@ -60,7 +65,7 @@ void bt_coreDeinit(void)
             bt_hciEventIn(&pkt);
         }
     }
-    while (bt_coreListE.next != &bt_coreListE) {
+    while (MORE(&bt_coreListE)) {
         m = dl_removeHead(&bt_coreListE);
         if (m != &bt_coreCmd.dl) {
             ev.status = 17;
@@ -68,13 +73,13 @@ void bt_coreDeinit(void)
             bt_coreNotify(4, (struct bt_coreEv *)&ev);
         }
     }
-    while (bt_corePendQ.next != &bt_corePendQ) {
+    while (MORE(&bt_corePendQ)) {
         m = dl_removeHead(&bt_corePendQ);
         ev.status = 17;
         ev.p = m;
         bt_coreNotify(4, (struct bt_coreEv *)&ev);
     }
-    while (bt_coreTxQ.next != &bt_coreTxQ) {
+    while (MORE(&bt_coreTxQ)) {
         m = dl_removeHead(&bt_coreTxQ);
         if (m != &bt_coreCmd.dl) {
             ev.status = 17;
