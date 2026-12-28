@@ -2039,3 +2039,13 @@
 08112108 src/SSSProcess/codec/Acelp_Cos.c .rodata=0817d28c
 08112208 src/SSSProcess/codec/Lsf_Decode.c
 0811250c src/SSSProcess/codec/Lsp_ToLpc.c
+08112348 src/SSSProcess/codec/Lsp_ToPolynomial.c
+08114cbc src/SSSProcess/codec/Lpc_Weight.c
+08114d70 src/SSSProcess/codec/Lpc_ToLsp.c
+08114f90 src/SSSProcess/codec/Lsp_ToPolynomialFine.c
+0811511c src/SSSProcess/codec/Lsp_ToLpc12.c
+08116464 src/SSSProcess/codec/Lsf_Spread.c
+08116f58 src/SSSProcess/codec/Gain_Quantise.c .rodata=0817d858
+081129a0 src/SSSProcess/codec/Acelp_ResetEncoder.c
+081176c4 src/SSSProcess/codec/Filter_Synthesis.c
+081177b8 src/SSSProcess/codec/Filter.c

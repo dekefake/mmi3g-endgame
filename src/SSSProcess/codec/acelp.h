@@ -31,3 +31,58 @@ typedef struct {
     short *output;
     AcelpDecoder *state;
 } AcelpStream;
+
+typedef struct {
+    short order;
+    short maxTotal;
+    short parities;
+    short base[2];
+    short count[2];
+    short bits;
+    int steps;
+    short parity[2];
+    short offset[2];
+    short least[2];
+    short most[2];
+    short start[2];
+} AcelpSearchLattice;
+
+typedef struct {
+    short flags;
+    short input[243];
+    int quantisedLpc[4][15];
+    int weightedMemory[14];
+    int speechMemory[14];
+    int pitchWeightedMemory[14];
+    int pitchSynthesisMemory[14];
+    int pitchFilterMemory[14];
+    int residualMemory[14];
+    int zeroMemory[14];
+    int codeWeightedMemory[14];
+    int codeSpeechMemory[14];
+    int codeTargetMemory[14];
+    int codeSynthesisMemory[14];
+    int codeFilterMemory[14];
+    int pending;
+    int shift;
+    int gainMemory[7];
+    int excitation[254];
+    short speech[1500];
+    int lpc[6][15];
+    int lsp[15];
+    int lastLsp[15];
+    int residual[1257];
+    short correlation[34][34];
+    int matrix[931];
+    AcelpSearchLattice lattice[4];
+    int spare[3];
+    int first;
+    int level;
+    int *window;
+} AcelpEncoder;
+
+typedef struct {
+    int input;
+    int output;
+    AcelpEncoder *state;
+} AcelpEncoderStream;
