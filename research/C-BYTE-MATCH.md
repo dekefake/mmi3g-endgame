@@ -16652,3 +16652,8 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **A parameter used as a walking pointer, copied to its register after the loop's entry test** (`tst; bt.s end; mov r5,r12`) and the
   test repeated at the bottom, where ours copies it in the prologue and jumps back to one test: index it, `f(text[n])`, not
   `f(*text++)`. An output parameter that keeps its own argument register is `out[i] = v` for the same reason (SSSProcess `LexiconEntry_*`).
+- **A constant argument loaded late, in register order, with stack arguments in the call** (GCC 2.95 `-O1`): ours copies the constant to its register ahead of the stack arguments. The call sat in a
+  `static inline` wrapper that got the constant as a parameter (devg-fpga's `set_physical` around `shm_ctl`).
+- **A list or loop pointer that loses its register to a colder variable** (GCC 2.95): a second variable for the start, `for (v = first; v < last; v++)`, shortens the live range of `v` and
+  raises its priority (devg-fpga `alloc_linear`, 46 to 11).
+- **`align * (width / align) + align` against `width / align * align + align`**: the operand order decides whether the quotient shares the register of the result.

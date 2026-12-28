@@ -101,7 +101,7 @@ int fpga_init(disp_adapter_t *adapter, const char *options)
     }
     fpga->pciAttached = 1;
 
-    base = adapter->baseAddr0 & ~0xfULL;
+    base = adapter->baseAddr[0] & ~0xfULL;
     if (!base)
         goto fail;
     fpga->regsAddr = base + fpga->regmap.regsOffset;

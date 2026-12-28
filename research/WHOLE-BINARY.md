@@ -2159,6 +2159,8 @@ plain ones leave a `TEXTREL`. `__clz_tab` has to be `.hidden` there for the GOT 
 match (deva-ctrl-hbfab). An exported `__clz_tab` and `__ashldi3`, `__divdi3_i4`, `__udivdi3_i4` and
 `__udivmoddi4` in one 32-byte aligned run padded with `nop`s are GCC 3.4's own `libgcc2` object
 (`qnx/libgcc/libgcc-3.4-fpic.s`, assembled without `--no-pad-sections`).
+Zero fill after some functions of a library block and `nop`s after the others mark where its objects end: the zeros
+are ld's, between objects assembled with `--no-pad-sections` (devg-fpga's `libcache`: three objects, not one).
 
 An undefined global `_start` in a shared library's `.symtab` (not in `.dynsym`) comes from `-u _start` on the link;
 `-e _start` does not add it. Local `__pic__`/`__PIC__` symbols right after the C object's FILE symbol mean it was
