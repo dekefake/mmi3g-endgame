@@ -2243,20 +2243,6 @@ they wait for a separate agent with a fresh approach.
   as its own inline helper that computes the shifted index inside the array index, `map[y][(xl = x - 1) & 3]`, and
   reuses `xl` for `xl * 4 != bx[p]` (a parameter computes it before the `mbs[b]` multiply), and the zeros as chains
   after `rb0 = rb1 = ra0 = ra1 = -1;`.
-- Parked **Hard-parked.** Rounds h2, h4, h8, hp27. `park/nv_h264_dblk_frame.cc` (0x81e9140, the per-picture deblock driver called from
-  `nv_h264_dblk_cmd.cc`): a first draft, 693 halfwords differ and ours ends at 0x81e9720 against 0x81e9780. With
-  `sub.sw` set it filters in software (plane pointers in a stack array, each written twice: `p[1] = stride * h16`
-  then `p[1] += p[0]`, chroma height `(mbh << 4) >> 1`; bottom fields start one line down; MBAFF filters pairs and
-  tests the 0x20 field flag of the luma strengths); otherwise it hands the strengths to the queue at `sub.q`
-  (vtable 10 begin, 11 get buffer, 13 put a 60-byte job at sp0, 14 end), 136 bytes per macroblock (72 luma + 64
-  chroma) or 200 per MBAFF pair (96 + 104, the row count rounded down to even above 2). The original frame is 132
-  bytes with every loop bound and pointer in a fixed slot (job sp0-56, get outputs sp60-68, `pic` sp72, row step
-  sp76, bytes per row sp80/84, planes sp88-96, pair row sp100, MBAFF strength pointers sp104/108, row sp112,
-  strength pointers sp116/120, row ends sp124/128); ours is 128 and keeps more in registers.
-  hp27: strict aliasing is 664 (from 667); a virtual base on `df_dblk`, strict or not, changes nothing.
-- Parked `park/nv_h264_dblk_bs_mbaff.cc` (0x81eb1a0, its MBAFF twin, 7488 bytes): first draft, 7512 bytes, 3483 halfwords differ, about 670 of
-  3744 register-blind. The luma edges are 48 bytes (`e[5]`), the chroma ones 52 (`f[3]`, `tc[3][4]`). The original clears `l[0]` before
-  `l[1]`, reads `aoff` before `boff` and has a frame 4 bytes larger. Next: the forms of the matched `nv_h264_dblk_bs.cc`.
 - Parked `park/nv_h264_dblk_filter_mbaff.cc` (0x81ed680, the MBAFF twin of `nv_h264_dblk_filter_mb.cc`): six
   sections like 0x81ecee0, each with a mixed-edge part first (left edge: `e[(k & mask) == 0]` per row with
   alpha/beta from two 4-entry `int` arrays at sp0/sp16, swapped for chroma; top edge: `n` over both fields with
@@ -2271,8 +2257,6 @@ they wait for a separate agent with a fresh approach.
   hoisted pair must outrank beta (1493839). With `-fno-gcse` d is spilled but the hoisted `tc` pointers go.
   No change from `stride << 1`, `stride + stride`, `*const` parameters, `int` stride, `unsigned char fl`. A generic search reached
   1981 only with dead stores of `alpha`, `beta` and `off`.
-- 0x81eb1a0 (7488 bytes) is the MBAFF twin of the parked 0x81e9ca0: it clears the 96-byte luma and 104-byte chroma
-  edge structs at d+316 and d+412 and calls the motion-vector edge tests (0x81eae40 and others). Left in asm.
 
 ## Net file and directory packets (0x8276560 on)
 

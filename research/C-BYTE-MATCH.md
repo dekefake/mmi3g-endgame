@@ -16505,3 +16505,13 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Only two renamer picks differ around a 64-bit stack parameter**: check the parameter order. On SH-4 a `long long` that does not fit in the free argument registers goes to the stack and leaves them to
   the next parameter, so `f(a, b, c, u64 off, unsigned len)` passes `len` in r7 like `f(a, b, c, len, off)`; only the order of the parameter loads tells them apart. Callers match both ways
   (`nv_rm_map_region.cc`, parked for 18,000 forms).
+- **Two globals whose registers are swapped and whose live lengths are nearly equal**: global allocation cuts the priority to a small integer, so 80 and 83 insns can tie, and a tie goes
+  to the variable declared first. Move the declaration ahead of the other one (`int ya, yu, yv, xa, xu, xv;`) before reordering code (`nv_h264_dblk_bs_mbaff.cc`, 205 to 0).
+- `if (c) x; else if (mix) y; else if (moved(...)) y;` with the same body written twice is not `mix || moved(...)`: the arms are merged after reload, which up to then inherits nothing between them.
+- **Slots of spilled variables are numbered in the order of the variables, compiler-made ones last**: a loop bound with the last slot of the frame is not a variable but an expression
+  written out each time (`row + n`), which partial redundancy elimination merged. The slot order of two arms shows which stands first in the source, wherever the blocks ended up
+  (`nv_h264_dblk_frame.cc`).
+- **A loop with its test at the top and a `bra` back, others rotated**: the condition holds a product (`i < n * w`, not a variable `k`).
+- **A register that rename leaves alone at a branch test, twice the same one**: it is live into the call behind the test, so the tested value is one more argument
+  (`if (d->sig) x->Signal(0, d->sig);`). A `void` callee changes the reloads of the arguments.
+- `@(0,rN)` comes from an object member behind offset 60 (`d->sub.q`): write the whole path, a local pointer to the sub-object gives `@rN` and lets gcse share its members.
