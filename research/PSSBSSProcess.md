@@ -1,6 +1,6 @@
 # PSSBSSProcess
 
-The phone and Bluetooth services process (`usr/bin/PSSBSSProcess`), C. `src/PSSBSSProcess/build.sh` builds it from source without
+The phone and Bluetooth services process (`usr/bin/PSSBSSProcess`), C. `src/PSSBSSProcess/build.py` builds it from source without
 the stock file; both firmwares have the same file but for the load address.
 
 ## Build facts

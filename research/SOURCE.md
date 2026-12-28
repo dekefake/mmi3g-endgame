@@ -169,7 +169,7 @@ path of what they build, to pass on to the next one. `b.gcc` and `b.ld` set the 
 | `b.link`, `b.link_shared` | a program or a library |
 | `b.mkifs_strip`, `b.qnx_info`, `b.qnx_usemsg` | the finished file |
 | `b.speech_library`, `b.DATA_REL` | a Harman speech library from its objects: runtime, stubs, link and strip; the `.data.rel` edit its sources need |
-| `b.regroup` | one compiled file split into the original's objects |
+| `b.regroup` | compiled files split into the original's objects; `files=` gives the objects that `file` lines of `objects.txt` name |
 | `b.harman`, `b.pure` | a Harman program from its sources' flags lines |
 | `b.soshdr`, `b.split`, `b.firmware_asm` | a binary still partly in asm (`src/multicored/build.py`) |
 | `b.header`, `b.fetch`, `b.write`, `b.changed` | a generated header, a downloaded source tree, a text file, a file kept when its content is the same |
