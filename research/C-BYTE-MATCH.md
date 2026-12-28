@@ -16664,3 +16664,9 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **Matrix products**: operands read in place in every product (`m[0] * *c[0] + ...`), not through temporaries; cse shares the loads and the first row's addresses live longer.
 - **An address calculation without its load ahead of a test** is an unused `int n = p->count;`: the load is dead, the address is not.
 - **Jump-table cases in an unexpected order**: the cases after a loop's first exit test are rotated in front of the others; look for the source order across that cut (`prvDecodeData`).
+- **A constant or short-lived value in a call-saved register for no visible reason (GCC 2.95)**: it is assigned to a variable that an earlier block already uses for something else, so
+  both share one pseudo (`stream->bit_count <= (value = 32)`, mme-becker `ibstrmAttach`).
+- **A constant loaded twice where ours shares it, and the result variable one register too high**: every failure site sets the result itself (`{ result = E; goto done; }`) instead of jumping to
+  one shared label (`audecCheckInitParams`). The copies merge later, but they count as references.
+- **A `return 0` or `return x` block placed at the very end**: the last test is written the other way round, `if (more) { ...; return 3; } return 0;`, not `if (!more) return 0;` (`WMAFileGetInput`).
+- **An argument constant loaded ahead of the compare before the call**: the size test and the call's test are separate `if`s with the call's result in a variable (`WMA_LoadClockObject`).
