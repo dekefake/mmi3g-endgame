@@ -565,30 +565,7 @@ they wait for a separate agent with a fresh approach.
   0x578. No `-fno-strict-aliasing`; `ctl->done` returns `void`; `.set __lshrdi3, FUN_08294fc0`. In `NvAvConf` the audio codec is an enum (its own alias set lets the wave-format loads pass its store), the stream object's stream id and encrypted flag are bitfields, and the byte-array holder reads its pointer through an inline conversion (`nv_asf_src_stream_props.cc`). `nv_asf_src_build_index.cc` picks the stream id with `if (vid) id = vid; else if
   (aid) id = aid; else return 0;`: a ternary or `if (!id) id = aid;` puts `id` in the argument register. Put
   (`nv_asf_src_put.cc`) stores its first release's zero as `m_pT = (T *)(p == 0)` (`movt`) under
-  `-fno-thread-jumps`, with an r0 hard-register dummy set after that release and used after `nv_queue_get`. Parked in
-  `src/io-media-nvidia/park/`:
-  **Hard-parked.** Rounds h2, h4, h12, hp12. `FUN_080ffbc0` (extended stream properties, `nv_asf_src_ext_stream.cc`): 475 of 832 halfwords differ from +0xb8,
-  ours 16 bytes short with frame 0xb3c (original 0xb40). The original keeps a second pseudo for `sp+0xa7c` in an extra
-  spill slot (0xb30), allocates the copied item before the `memcpy` temporary and hoists more loop-invariant
-  addresses into slots 0xb14-0xb2c. `memcpy` stays a call only through an `NvAvItem(const NvGuid &, ...)` constructor
-  (or `-fno-builtin`). Item declared outside the loop, `int` counter and `insert(end(), it)` change nothing.
-  h12: 184 instructions differ by an alignment-robust count (`out/wip/unpark-iom-h12/ld.py`); an unused
-  `char[4]`/`char[8]` local (the ts parser ctor's frame-word fix) at four places is 517-557, `int[1]` no change.
-  A search over 2500 forms of the item constructor, the copies and the counters stays at 144 (the matched twin `nv_asf_ext_stream.cc` as the model).
-  hp12 (ld.py 184/135 to 161/106): three `"+r"` launders of `size` in the `NvAvItem(const NvGuid &, unsigned short)`
-  constructor and an expected-true `r < 0`. A sweep that swapped `id` and `size` in `NvAsfPayloadExt` scored 10 lines
-  better and is wrong (`nv_asf_ext_stream.cc` fills `guid` first).
-  neon5: stripped all 3 empty asms, gave `NvGuid` `aligned(4)` and `NvAsfPayloadExt` 2-byte alignment (size 28,
-  so `memcpy` stays a call while `size` loads with `mov.w`), used `tmp` + `p = (NvAvItem *)memcpy(...)` +
-  memberwise copy `it.id = tmp.id; it.size = tmp.size;`: 471/816 -> 144/832 (exact size 832, exact frame `0xb40`,
-  first diff at `+0x1dc`, zero asm/volatile). Ruled out: `NvAvItem(const NvAsfPayloadExt &)` (183/832, frame `0xb44`),
-  `MakeExt(o, i)` (173-175/832), `operator=` (173/832), `*(NvGuid1 *)&tmp.id = o->exts[i].id` (174/832), direct
-  `tmp.id = o->exts[i].id` (651/848, byte-copied), `const unsigned char *src` local (179/832), `int`/`unsigned short`
-  loop counter (175/205). Left: `09.cse` keeps `reg(r14+0xa64)` alive across `memcpy` and `12.loop` hoists it,
-  whereas the original remats `r15+0xa64` at `memcpy` and hoists `r15+0xa74` (`&tmp.size`) and `r15+0xa3c` (`&tmp-40`,
-  `sh.c:legitimize_address` splitting `MEM(fp-24)` into `(fp-64)+40`). Also ruled out: plain `memcpy` without `p =`
-  (`it` first or `tmp` first, 174-175/832), `make_item` returning by value (181-183/832), 4-`unsigned` `NvGuid`
-  (478/816, frame `0xb3c`), `it` outside loop (174/832), unaligned `NvGuid` (173/832).
+  `-fno-thread-jumps`, with an r0 hard-register dummy set after that release and used after `nv_queue_get`.
 - CBuffers pool (`cbuffers*.cc`, RTTI at 0x82b0cb4): 56-byte element; field +40 needs its own pointer type so strict
   aliasing lets its load pass the stack store; ctor stores vtable, owner, refs, then the rest in member order; C1
   ctors via `__attribute__((alias))` to the second label.

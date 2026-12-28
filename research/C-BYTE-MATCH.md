@@ -16417,3 +16417,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   allocation hands out a register that another value prefers only when no free one has been used before, and a block-local value in `r8` or `r10` counts as used.
   In the original that block managed without them: its helper was a macro, not an inline function (`NV_TAP6` in `nv_qpel_hv_center.cc`, 329 to 0 after six rounds on
   the parameters). Try the macro form of every arithmetic helper.
+- **A struct read from the stack at `@(40..52,rN)` with `rN` a rounded frame address, written through a pointer**: only an unnamed temporary is read that way, the
+  address of a named variable always goes into a register first. The element was built by an aggregate initialiser, `NvAvItem it = { exts[i].guid, exts[i].size };`
+  (memberwise into a temporary, then copied with its 18 bytes). A `memcpy` call for 16 bytes there is the copy of a byte-aligned struct, not a call in the source
+  (`nv_asf_src_ext_stream.cc`, 144 to 0 after 3,000 forms with constructors).
