@@ -35,6 +35,7 @@ split src/MMI3GApplication/leaf/calls.cc
 split src/MMI3GApplication/leaf/fields.cc
 split src/MMI3GApplication/leaf/calls_nosib.cc
 split src/MMI3GApplication/leaf/goto.cc
+split src/MMI3GApplication/leaf/pairCopy.cc
 split src/MMI3GApplication/leaf/goto_nosib.cc
 split src/MMI3GApplication/leaf/calls_nofp.cc
 split src/MMI3GApplication/leaf/calls_nosib_nofp.cc
@@ -12026,6 +12027,7 @@ split src/MMI3GApplication/thunks/hydra.cc
 split src/MMI3GApplication/thunks/iconrenderer.cc
 split src/MMI3GApplication/thunks/infotainmentrecorder.cc
 split src/MMI3GApplication/thunks/iocontroller.cc
+split src/MMI3GApplication/thunks/isdb.cc
 split src/MMI3GApplication/thunks/keypanel.cc
 split src/MMI3GApplication/thunks/lwt.cc
 split src/MMI3GApplication/thunks/mapviewer.cc
