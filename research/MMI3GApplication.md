@@ -3147,10 +3147,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 ## Map style and name functions (0x927-0x928, `mapviewer/`)
 
-- `09270c20` (`CGNamingTexturedInitializer::initialize`): 34 of 513 lines. The counter's zero in `r8` is reused for the glyph
-  constructor's zeros (the firmware has a separate `r3`), and the first parameter spill and the arguments of the last `upload` call are
-  ordered differently. Ruled out: about 40 single flags, places and types of the counter, length helpers, `?:`.
-  Down to 4 lines, two stores of the inlined `CGPRFGlyph` constructor in another order; 240 more variants ruled out. Draft `out/best/09270c20.cc`.
 - `09286b90` (`CGMapNameManager::setModes`): 10 of 132 lines, only registers in the first loop: the pointer to `m_modes[i]`, the index and
   the second flag are in `r6`, `r7`, `r5`, ours `r7`, `r5`, `r6`. Ruled out: orders of the three clears, `|=`, `?:`, mode accessors.
 - `09285854` (`CGMapNameCollection::setTargets`): 93 points, registers and one stack slot (draft `out/drafts/09285854.cc`). Settled: the assert's test is an
