@@ -4027,6 +4027,7 @@ Differences are the number of instructions of the best draft that differ. The fl
   and the search loop settles the walk; the spill registers are left. Ruled out: 745 forms of the first loop, 544 places of a `list = &fes`, dead
   conditionals and repeated assignments at every statement, by-value helpers, 78 flag variants.
   Three hidden reloads are missing, two ahead of the first `addVirtualLayer` loop and one in the second; 30 more variants and every `const` ruled out.
+  Addresses of the calls to `addVirtualLayer`, `groupIndex` and `removeViews` that gcse does not share: no gain. Draft also in `out/keep/08ec4e0c.cc` of t3/mmi-opus17.
 - `08eaaa74` (`loadLocationTables`: loads the `.tlt` files of the database, uses the declarations of `nav/dbmTableLoading.cc`): 15 lines left, registers
   only. The file loop is a `for` with `getNextFile` twice, the name parser zeroes its results behind null checks (`clrt; movt`). The reload
   registers for the spilled callee address, that zero and the pass counter are `r0` in the original and `r1`, `r2`, `r2` in ours. Ruled out: loop
