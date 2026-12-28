@@ -16771,3 +16771,6 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **`out[2 * i]`, `out[2 * i + 1]` with a loop test `cmp/pz` on the counter**: `2 * i` is a local of its own; written twice, the counter is eliminated and compared against an address.
 - **A long run of field initialisations in the wrong order**: list the store offsets of the original (follow the base registers), sort the assignments by them and compile; that matched a 139-statement constructor in one step where moving single statements had stalled.
 - **A field store through `@(r0,rn)` where ours forms a base register shared with the next store**: a pointer to the field, `int *mode = &s->sub.mode; *mode = 0;`; the two offsets then no longer share a base.
+- **Spilled element pointers stepped right after their use, where ours steps them all at the loop's end** (GCC 2.95 `-O2`, unrolled loop): the second loop pass turned the reduced pointers
+  back into offsets of the walking pointer. It cannot when the walking pointer starts as a copy of another variable, `short *base = p->coefs; ... short *walk = base;`, with one statement
+  in between (a copy right behind the load is folded away). Two walking pointers with the same start, one for the even and one for the odd elements, give the register order 6 4 2 7 5 3 1.
