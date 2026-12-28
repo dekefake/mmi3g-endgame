@@ -41,7 +41,7 @@ counterpart, and no published source is known.
 | Code | Module | Functions | Bytes |
 |---|---|---|---|
 | `080433e0`-`08048f00` | `cam_trackplayer`, `cdda_trackplayer` | 91 | 16518 |
-| `0804ec60`-`08050ec0` | `trackcopier` | 28 | 6228 |
+| `08050d20` | `trackcopier` | 1 | 256 |
 | `08050f60`-`08052c20` | trackplayer graph builder | 31 | 4974 |
 | `080584c0`-`0805b1a0` | `trackplayer` | 38 | 8618 |
 | `080666e0`-`0806b400` | `audio_writer`, `wavfile_writer`, `rawfile_writer` | 79 | 13974 |
@@ -61,3 +61,12 @@ counterpart, and no published source is known.
   the module leaves empty, `struct settings`, and the `reserved` and `spare` fields are guesses.
 - Stock behaviour kept as it is: `set_time_notification` ignores the interval, no track change events are sent and a pause on
   the phone is not followed.
+
+## Writers, copier and graph builder
+
+- `src/io-media-generic/trackcopier.c` and `trackcopier_class.c` are one object of the original (`.text` `0804ec60`-`08050ec0`,
+  `.rodata` `08086a20`-`08087460`), cut in two around the parked `08050d20` (`trackcopier_get_resource`).
+- Parked `08050d20`: everything matches but `g->bitrate = *p`, which wants the field's address in `r1` and the value in
+  `r2`. The rest needs the clamped size in its own local (`n = size > 4 ? 4 : size`) and a separate return value. A local for
+  the value gives the registers but loads it ahead of the address. Ruled out: `memcpy`, struct, float, pointer, enum
+  and 64-bit copies, a volatile access, inline setters, reuse of `size` or the return value.

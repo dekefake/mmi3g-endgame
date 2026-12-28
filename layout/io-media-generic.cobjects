@@ -12,9 +12,8 @@
 0804c140 src/io-media/mediafs/mediafs_2wire_input.c
 0804d280 src/io-media/mediafs/mediafs_2wire_param.c
 0804d740 src/io-media-generic/a2dp_player.c .rodata=080864a4
-0804ed80 src/io-media-generic/graph_class_cleanup.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_class_cleanup=trackcopier_cleanup -redefine-sym=module_name=s_08086a20 -redefine-sym=graphs_left=s_08086a74
-08050220 src/io-media-generic/trackcopier_seek.c
-08050e80 src/io-media-generic/graph_module_init.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_module_init=trackcopier_module_init -redefine-sym=module_class=d_0808742c
+0804ec60 src/io-media-generic/trackcopier.c .rodata=08086a20
+08050e20 src/io-media-generic/trackcopier_class.c .rodata=080873cc
 08050ec0 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=1 -redefine-sym=graph_error=trackcopier_error
 080511e0 src/io-media-generic/trackplayer_free.c
 08052b80 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=1 -redefine-sym=graph_error=trackplayer_builder_error
