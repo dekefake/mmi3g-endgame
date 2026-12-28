@@ -12081,3 +12081,9 @@ split src/MMI3GApplication/netfront/browserwindow.c
 split src/MMI3GApplication/netfront/certificatepart.c
 split src/MMI3GApplication/netfront/diskcache.c
 split src/MMI3GApplication/netfront/formfield.c
+split src/MMI3GApplication/netfront/cacheentries.c
+split src/MMI3GApplication/netfront/calendarmath.c
+split src/MMI3GApplication/netfront/elementstate.c
+split src/MMI3GApplication/netfront/requestoptions.c
+split src/MMI3GApplication/netfront/slimextra.c
+split src/MMI3GApplication/netfront/slotpool.c

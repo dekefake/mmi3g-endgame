@@ -68,3 +68,85 @@ int readInteger(const unsigned char *data, int length, DerItem *value)
         return -1;
     return size;
 }
+
+int derPutLength(int length, unsigned char *to) __asm__("FUN_08a604f0");
+int derPutLength(int length, unsigned char *to)
+{
+    int extra;
+
+    if (length <= 0x7f)
+        extra = 0;
+    else if (length <= 0xff)
+        extra = 1;
+    else if (length <= 0xffff)
+        extra = 2;
+    else if (length <= 0xffffff)
+        extra = 3;
+    else if (length <= 0xfffffff)
+        extra = 4;
+    else
+        return -2;
+    if (to) {
+        if (extra == 0)
+            *to++ = length;
+        else {
+            *to++ = extra | 0x80;
+            switch (extra) {
+            case 4:
+                *to++ = length >> 24;
+            case 3:
+                *to++ = length >> 16;
+            case 2:
+                *to++ = length >> 8;
+            case 1:
+                *to++ = length;
+            }
+        }
+    }
+    return extra + 1;
+}
+
+typedef struct CipherSuite {
+    unsigned int flags;
+    int unknown4;
+    int cipher;
+    int hash;
+} CipherSuite;
+
+int suiteCount(void *list) __asm__("FUN_08a5ec18");
+void suiteAt(void *list, int index, CipherSuite *suite) __asm__("FUN_08a5edc4");
+int findSuite(void *list, int cipher, int hash) __asm__("FUN_08a5ef04");
+int findSuite(void *list, int cipher, int hash)
+{
+    int count = suiteCount(list);
+    int i;
+
+    for (i = 0; i < count; i++) {
+        CipherSuite suite;
+        suiteAt(list, i, &suite);
+        if (!((suite.flags >> 11) & 1) && suite.cipher == cipher && suite.hash == hash)
+            break;
+    }
+    return i < count ? i : -1;
+}
+
+typedef struct Verifier Verifier;
+
+struct Verifier {
+    char unknown0[52];
+    int (*verify)(Verifier *verifier, void *a, void *b, void *c, void *d, void *e, void *f);
+};
+
+int findIssuer(Verifier *verifier, void *b, void *c, void *d, void **issuer, void *f) __asm__("FUN_08a5df08");
+int verifyIssuer(Verifier *verifier, void *a, void *issuer, void *e, void *f) __asm__("FUN_08a5dd80");
+int verifyChain(Verifier *verifier, void *a, void *b, void *c, void *d, void *e, void *f) __asm__("FUN_08a5dfb4");
+int verifyChain(Verifier *verifier, void *a, void *b, void *c, void *d, void *e, void *f)
+{
+    void *issuer;
+
+    if (verifier->verify)
+        return verifier->verify(verifier, a, b, c, d, e, f);
+    if (!findIssuer(verifier, b, c, d, &issuer, f))
+        return -1;
+    return verifyIssuer(verifier, a, issuer, e, f);
+}
