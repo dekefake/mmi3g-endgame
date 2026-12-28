@@ -152,6 +152,16 @@ struct CNvMpegPsParser {
     int SetTime(long long t) __asm__("FUN_08124d60");
 };
 
+int CNvMpegPsParser::X5()
+{
+    return 0;
+}
+
+int CNvMpegPsParser::X7()
+{
+    return 0;
+}
+
 int CNvMpegPsParser::SetInfo(long long a, unsigned rate, int c, int d)
 {
     xa18 = d;

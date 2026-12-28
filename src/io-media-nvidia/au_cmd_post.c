@@ -44,6 +44,11 @@ int f_080b2ca0(void *self, int a) __asm__("FUN_080b2ca0");
 int f_080b2cc0(struct au_obj *self) __asm__("FUN_080b2cc0");
 void *f_080b2d00(char *self) __asm__("FUN_080b2d00");
 
+int au_clock_x96(struct au_obj *self)
+{
+    return *(int *)((char *)self + 96);
+}
+
 int f_080b2b00(void *self)
 {
     struct au_cmd c;

@@ -40,6 +40,12 @@ int fp_spu_base_open(FpSpu *s, int a) __asm__("FUN_080e1140");
 int fp_spu_base_close(FpSpu *s) __asm__("FUN_080e1180");
 void fp_spu_base_flush(FpSpu *s) __asm__("FUN_080e11c0");
 
+int fp_spu_unsupported(FpSpu *s) __asm__("FUN_08193080");
+int fp_spu_unsupported(FpSpu *s)
+{
+    return 0x8000000a;
+}
+
 int fp_spu_open(FpSpu *s, int active, int a) __asm__("FUN_081930a0");
 int fp_spu_open(FpSpu *s, int active, int a)
 {

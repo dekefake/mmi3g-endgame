@@ -14,6 +14,18 @@ struct NvMedia {
     NvSub *sub;
 };
 
+char *media_iface(NvMedia *m) __asm__("FUN_080d06c0");
+char *media_iface(NvMedia *m)
+{
+    return (char *)m + 12;
+}
+
+void media_set_sub(NvMedia *m, NvSub *s) __asm__("FUN_080d06e0");
+void media_set_sub(NvMedia *m, NvSub *s)
+{
+    m->sub = s;
+}
+
 int media_sub_f2(NvMedia *m) __asm__("FUN_080d0700");
 int media_sub_f2(NvMedia *m)
 {

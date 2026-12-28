@@ -23,6 +23,11 @@ struct NvFileM : NvFile {
     int seek(long long off, int whence) __asm__("FUN_081711a0");
 };
 
+int nv_file_flush(NvFile *f)
+{
+    return 0;
+}
+
 int NvFileM::seek(long long off, int whence)
 {
     if (__builtin_expect(fd == -1, 0))

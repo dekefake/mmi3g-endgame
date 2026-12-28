@@ -214,5 +214,11 @@ void gl_store(int *p, int v)
     *p = v;
 }
 
+void gl_store_b(int *p, int v) __asm__("FUN_08206a80");
+void gl_store_b(int *p, int v)
+{
+    *p = v;
+}
+
 __asm__(".set _ZN6NvHmsfC1Ev, FUN_08112da0\n"
         ".set _ZNK6NvHmsfneERKS_, FUN_08113000");
