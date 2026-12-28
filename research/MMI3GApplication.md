@@ -3360,7 +3360,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   ours. Constructor, reset, setter, base class, reference and separate variables were tried.
 - `08cc2aa8` checkRoutePart 40: from the test of the best candidate on, the spilled variables are loaded in other registers. All orders
   of the three best values and five forms of the test were tried.
-- `08ccb6cc` prepare 108: registers rotated (-1 and the column in r12, the columns in r13, the search in r8).
 - The layout has the start of `08cc7224` (complete destructor of the lit block) at 08cc7230.
 
 ## NavCore base library (0x8e80000-0x8e8ffff, `navcore/`)
