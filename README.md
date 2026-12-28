@@ -46,7 +46,7 @@ Android Auto, Bluetooth audio and more for the Audi MMI 3G.
 | **Volume pop-up** | ✅ | ✅ | The 3G+'s [volume pop-up](docs/images/volume-popup.png): turning the volume knob shows what is being adjusted and its level. A checkbox in SETUP MMI turns it off. |
 | **Latin letters in the cluster** | ✅ | ✅ | For clusters that leave out Russian or Greek letters: writes them, and typographic quotes and dashes, in plain Latin letters. Off by default, a checkbox in SETUP MMI turns it on. |
 | **MMI 3G endgame page** | ✅ | ✅ | A settings page of its own in SETUP MMI. |
-| **Unattended update** | ✅ | ✅ | No more waiting around to press OK; the update runs through and restarts by itself. |
+| **Unattended update** | ✅ | ✅ | No more waiting around to press OK; the update runs through, restarts by itself and leaves no fault code 03276 (software version management) behind. |
 
 ✅ included, ❌ not included. The 3G Basic build has only run in the emulator.
 

@@ -28,6 +28,7 @@ extern const char s_slash[] __asm__("s_095c7300");
 extern const char s_blank[] __asm__("s_095c72fc");
 extern const char s_infoFile[] __asm__("s_095c7160");
 extern const char s_oldFile[] __asm__("s_095c7180");
+extern const char s_packed[] __asm__("s_095c722c");
 extern const char s_errorMemory[] __asm__("s_095c7304");
 extern const char s_file[] __asm__("s_095c72a8");
 extern const char s_noErrorMemory[] __asm__("s_095c7310");
@@ -56,6 +57,8 @@ extern const char s_replaceTo[] __asm__("d_095c73a4");
 extern const char s_openLogFailed[] __asm__("s_095c73a8");
 extern const char s_logNewline[] __asm__("d_095c73c4");
 extern const char s_writeLogFailed[] __asm__("s_095c73c8");
+
+static int s_isAdopting;
 
 static inline int isFalse(int value)
 {
@@ -278,6 +281,18 @@ void CASWDLSvmManager::saveNewRandomValue()
     m_messages.append(message);
 }
 
+bool CASWDLSvmManager::isListMissing()
+{
+    CSWFileReader reader;
+    return !m_table->isRetryNeeded() && !reader.CSWFileReader::exists(CSWString(s_infoFile) + CSWString(s_packed), 0);
+}
+
+void CASWDLSvmManager::adoptVersions()
+{
+    m_table->setConfirmed(true);
+    writeAck(-1);
+}
+
 void CASWDLSvmManager::checkDevice(const CSWString &id)
 {
     CSWModule *module = m_container->dataBase()->findModule(id, CSWString(s_empty));
@@ -288,6 +303,10 @@ void CASWDLSvmManager::checkDevice(const CSWString &id)
     if (result) {
         CSWString error;
         int isOk = m_table->checkVersion(module, m_dtcInfo, error);
+        if (!isOk && s_isAdopting) {
+            adoptVersions();
+            return;
+        }
         if (!isOk && m_devices.find(name) == -1) {
             m_devices.append(name);
             CSWString message = name + CSWString(s_separator) + error;
@@ -296,6 +315,8 @@ void CASWDLSvmManager::checkDevice(const CSWString &id)
             m_isOk = isOk;
             update();
         }
+    } else if (s_isAdopting) {
+        adoptVersions();
     } else if (m_devices.find(name) == -1) {
         m_devices.append(name);
         CSWString message = name + CSWString(s_newDevice);
@@ -310,9 +331,15 @@ bool CASWDLSvmManager::checkAllDevices()
 {
     CHBTrace trace(&s_trace);
     m_table->collectErrors(m_messages);
+    if (isListMissing())
+        s_isAdopting = 1;
     CSWDeviceList devices(1, 1);
     CSWDeviceList errors(1, 1);
     m_table->checkDevices(devices, m_dtcInfo, errors);
+    if (devices.count() > 0 && s_isAdopting) {
+        adoptVersions();
+        return true;
+    }
     if (devices.count() > 0) {
         trace.info(s_checkStart, devices.count());
         for (signed char i = 0; i < devices.count(); ++i) {

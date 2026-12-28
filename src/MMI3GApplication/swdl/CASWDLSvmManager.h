@@ -41,6 +41,7 @@ public:
     CASWDLSvmTable(const CSWString &file, const CSWString &oldFile);
     ~CASWDLSvmTable();
     void setFiles(const CSWString &file, const CSWString &oldFile) __asm__("FUN_086d8bfc");
+    int isRetryNeeded() __asm__("FUN_086d8f7c");
     bool isIgnored(CSWModule *module) __asm__("FUN_086d8fa0");
     int checkModule(CSWModule *module, CASWDLSvmDtcInfo *info) __asm__("FUN_086d9da0");
     int checkVersion(CSWModule *module, CASWDLSvmDtcInfo *info, CSWString &text) __asm__("FUN_086d9ec8");
@@ -76,6 +77,8 @@ public:
     void saveRandomValue(unsigned short value) __asm__("FUN_086c6964");
     void saveNewRandomValue() __asm__("FUN_086c6b7c");
     void update() __asm__("FUN_086c6ca8");
+    bool isListMissing();
+    void adoptVersions();
     void checkDevice(const CSWString &id) __asm__("FUN_086c6cf0");
     bool checkAllDevices() __asm__("FUN_086c6eb8");
 
