@@ -9,14 +9,14 @@ void LabelUpdateColors(Window *w) __asm__("FUN_08a20bb0");
 int LabelSetup(Window *w, int *init) __asm__("FUN_08a20d24");
 int UiGetFont() __asm__("FUN_08a3123e");
 int WindowGetUi() __asm__("FUN_08a36cf0");
-char * WindowLockData() __asm__("FUN_08a36d04");
+char *WindowLockData() __asm__("FUN_08a36d04");
 void WindowUnlockData() __asm__("FUN_08a36d24");
 void * WindowLock() __asm__("FUN_08a36d3c");
 void WindowUnlock() __asm__("FUN_08a36d54");
 int WindowGetTheme() __asm__("FUN_08a37098");
 void WindowSetSize() __asm__("FUN_08a37488");
-void FontGetMetrics() __asm__("FUN_08a39440");
-int FontTextWidth() __asm__("FUN_08a39564");
+void WindowGetFontMetrics() __asm__("FUN_08a39440");
+int WindowTextWidth() __asm__("FUN_08a39564");
 int SlimMemcpy() __asm__("FUN_08a6812a");
 char * StrHandleLock() __asm__("FUN_08b03f08");
 void StrHandleUnlock() __asm__("FUN_08b03f30");
@@ -67,7 +67,7 @@ void LabelMeasure(Window *w)
 	if (l[0]) {
 		char *s = StrHandleLock(l[0]);
 
-		l[14] = FontTextWidth(UiGetFont(WindowGetUi(w)), l[2], s, StrHandleLength(l[0]), l[1]);
+		l[14] = WindowTextWidth(UiGetFont(WindowGetUi(w)), l[2], s, StrHandleLength(l[0]), l[1]);
 		StrHandleUnlock(l[0]);
 	}
 	WindowUnlockData(w);
@@ -81,7 +81,7 @@ void LabelSetFont(Window *w, int font)
 	((int *)WindowLock(w))[2] = font;
 	WindowUnlock(w);
 	l = (int *)WindowLockData(w);
-	FontGetMetrics(UiGetFont(WindowGetUi(w)), l[2], &m);
+	WindowGetFontMetrics(UiGetFont(WindowGetUi(w)), l[2], &m);
 	l[13] = FontHeight(&m);
 	WindowUnlockData(w);
 	LabelMeasure(w);

@@ -18,6 +18,7 @@ int ListKeyHome() __asm__("FUN_08a2a5e4");
 int ListKeyEnd() __asm__("FUN_08a2a654");
 int ListPointerRelease() __asm__("FUN_08a2a898");
 int ListGetScrollKeys() __asm__("FUN_08a2a914");
+int WindowOpenGraphics() __asm__("FUN_08a36118");
 int WindowGetUi() __asm__("FUN_08a36cf0");
 void WindowInvalidate() __asm__("FUN_08a374c4");
 void WindowSetClip() __asm__("FUN_08a38f10");
@@ -36,7 +37,6 @@ int FUN_08a31298();
 int FUN_08a338ec();
 int FUN_08a33ec4();
 void FUN_08a34cdc();
-int FUN_08a36118();
 void FUN_08a36148();
 void FUN_08a36d7c();
 int FUN_08a36fe8();
@@ -60,7 +60,7 @@ void DropDownInvalidateOwner(int w)
 	parent = FUN_08a36fe8(popup);
 	top = FUN_08a33ec4(parent);
 	FUN_08a34cdc(parent, area, area);
-	g = FUN_08a36118(top, area);
+	g = WindowOpenGraphics(top, area);
 	if (g) {
 		FUN_08a3900c(top, g, clip);
 		WindowSetClip(top, g, area);

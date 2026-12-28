@@ -44,4 +44,26 @@ struct WindowEvent {
 	int fc;
 };
 
+#define WINDOW_EXTRA(w) ((int *)((char *)(w)->d + 0xc4))
+
+static inline void WindowSetFlag40(Window *w, int on)
+{
+	int *flags = (int *)((char *)w->d + 12);
+
+	if (on)
+		*flags |= 0x40;
+	else
+		*flags &= ~0x40;
+}
+
+static inline void WindowSetFlag80(Window *w, int on)
+{
+	int *flags = (int *)((char *)w->d + 12);
+
+	if (on)
+		*flags |= 0x80;
+	else
+		*flags &= ~0x80;
+}
+
 #endif

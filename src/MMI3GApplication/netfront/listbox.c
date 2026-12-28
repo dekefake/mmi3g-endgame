@@ -36,7 +36,7 @@ int ListIsPicked(int w) __asm__("FUN_08a27ae0");
 int ListValueAt(int w, int index) __asm__("FUN_08a27db8");
 int ListMeasureItemHeight(Window *w, int *item) __asm__("FUN_08a27e28");
 void ListSetTopIndex(int w, int index) __asm__("FUN_08a27f14");
-int ListHasMoreBelow() __asm__("FUN_08a28110");
+int ListHasMoreBelow(int w) __asm__("FUN_08a28110");
 void ListFindSelected(int w, int *index, int *item) __asm__("FUN_08a285d0");
 int ListGetSelectedIndex(int w) __asm__("FUN_08a286a8");
 int ListIndexAfterRemove(int w, int removed, int index) __asm__("FUN_08a28a7c");
@@ -61,14 +61,16 @@ int ListGetTextByName(int w, int *request) __asm__("FUN_08a2afe4");
 int ListGetTextByValue(int w, int *request) __asm__("FUN_08a2b064");
 int ListGetPreferredSizeRequest(int w, int *request) __asm__("FUN_08a2b114");
 int ListSetColors(int w, int *request) __asm__("FUN_08a2bbd4");
-char * WindowLockData() __asm__("FUN_08a36d04");
+char *WindowLockData() __asm__("FUN_08a36d04");
 void WindowUnlockData() __asm__("FUN_08a36d24");
 void * WindowLock() __asm__("FUN_08a36d3c");
 void WindowUnlock() __asm__("FUN_08a36d54");
 void WindowSetSize() __asm__("FUN_08a37488");
 void WindowInvalidate() __asm__("FUN_08a374c4");
-void FontGetMetrics() __asm__("FUN_08a39440");
-int FontTextWidth() __asm__("FUN_08a39564");
+int WindowIsRightToLeft() __asm__("FUN_08a376e8");
+void WindowMirrorChild() __asm__("FUN_08a3828c");
+void WindowGetFontMetrics() __asm__("FUN_08a39440");
+int WindowTextWidth() __asm__("FUN_08a39564");
 int RectSet() __asm__("FUN_08aeeb24");
 void RectCopy() __asm__("FUN_08aeeb60");
 char * HeapLock() __asm__("FUN_08b03e80");
@@ -80,6 +82,7 @@ char * StoreDeref() __asm__("FUN_08b04d18");
 int StrHandleDup() __asm__("FUN_08b8f718");
 int StrHandleLength() __asm__("FUN_08b8f848");
 int FUN_08a265ac();
+int FUN_08a26694();
 int FUN_08a266c8();
 void FUN_08a26ab8();
 void FUN_08a26af4();
@@ -96,6 +99,7 @@ void FUN_08a27e7c();
 int FUN_08a27eac();
 int FUN_08a27ee0();
 int FUN_08a27f8c();
+int FUN_08a280c0();
 int FUN_08a28370();
 int FUN_08a2870c();
 void FUN_08a28e34();
@@ -135,8 +139,6 @@ void FUN_08a37624();
 void FUN_08a3766c();
 int FUN_08a376a0();
 void FUN_08a376ba();
-int FUN_08a376e8();
-void FUN_08a3828c();
 int FUN_08a6bd54();
 int FUN_08a6bef8();
 int FUN_08aef036();
@@ -447,7 +449,7 @@ int ListMeasureItem(Window *w, int *item)
 	if (item[0]) {
 		List *l = (List *)WindowLockData(w);
 
-		n = FontTextWidth(FUN_08a36fe8(w), item[2], StrHandleLock(item[0]), StrHandleLength(item[0]), l->encoding);
+		n = WindowTextWidth(FUN_08a36fe8(w), item[2], StrHandleLock(item[0]), StrHandleLength(item[0]), l->encoding);
 		StrHandleUnlock(item[0]);
 		WindowUnlockData(w);
 	}
@@ -535,7 +537,7 @@ int ListMeasureItemHeight(Window *w, int *item)
 {
 	FontMetrics m;
 
-	FontGetMetrics(FUN_08a36fe8(w), item[2], &m);
+	WindowGetFontMetrics(FUN_08a36fe8(w), item[2], &m);
 	return FontHeight(&m) + ((Box *)w->d)->padding.top + ((Box *)w->d)->padding.bottom;
 }
 
@@ -546,6 +548,20 @@ void ListSetTopIndex(int w, int index)
 	l->f2c = index;
 	l->f28 = ListItemAt(w, index);
 	WindowUnlock(w);
+}
+
+int ListHasMoreBelow(int w)
+{
+	int line = FUN_08a280c0(w);
+	int last;
+
+	if (line == -1)
+		return 0;
+	last = FUN_08a26694(w);
+	if (last < ListIndexAtLine(w, line))
+		return 1;
+	else
+		return 0;
 }
 
 void ListFindSelected(int w, int *index, int *item)
@@ -615,8 +631,8 @@ void ListLayoutScrollBar(Window *w)
 	b = (Box *)w->d;
 	RectSet(bar, area[0] + area[2] - width - b->margin.left, area[1] + b->margin.top, width, area[3] - (b->margin.top + b->margin.bottom));
 	FUN_08a36d9c(scrollbar, bar);
-	if (FUN_08a376e8(w))
-		FUN_08a3828c(w, scrollbar);
+	if (WindowIsRightToLeft(w))
+		WindowMirrorChild(w, scrollbar);
 }
 
 void ListLayoutClient(Window *w)
@@ -631,7 +647,7 @@ void ListLayoutClient(Window *w)
 	scrollbar = FUN_08a2739c(w);
 	if (FUN_08a37348(scrollbar)) {
 		area[2] -= FUN_08a2c1b4(scrollbar);
-		if (FUN_08a376e8(w))
+		if (WindowIsRightToLeft(w))
 			area[0] += FUN_08a2c1b4(scrollbar);
 	}
 	FUN_08a36dd8(w, area);
@@ -853,7 +869,7 @@ int ListSetup(int w, int *init)
 	ListGetPreferredSize(w, 0, font, &width, &height);
 	WindowSetSize(w, width, height);
 	l->f8 = init[6];
-	if (FUN_08a376e8(w))
+	if (WindowIsRightToLeft(w))
 		l->fa4 = 0x74;
 	FUN_08a376ba(l->scrollbar, init[29]);
 	if (init[11])

@@ -3,7 +3,7 @@
 
 int IconGetSize(int w, int *width, int *height) __asm__("FUN_08a2553c");
 void IconDraw(int w, int state, int g) __asm__("FUN_08a255e4");
-char * WindowLockData() __asm__("FUN_08a36d04");
+char *WindowLockData() __asm__("FUN_08a36d04");
 void WindowUnlockData() __asm__("FUN_08a36d24");
 void * WindowLock() __asm__("FUN_08a36d3c");
 void WindowUnlock() __asm__("FUN_08a36d54");

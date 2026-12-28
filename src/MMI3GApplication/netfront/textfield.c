@@ -12,12 +12,15 @@ int TextFieldGetState(int w) __asm__("FUN_08a2f31c");
 void TextFieldSetDisabled(Window *w, int disabled) __asm__("FUN_08a30820");
 int UiGetFont() __asm__("FUN_08a3123e");
 int WindowGetUi() __asm__("FUN_08a36cf0");
-char * WindowLockData() __asm__("FUN_08a36d04");
+char *WindowLockData() __asm__("FUN_08a36d04");
 void WindowUnlockData() __asm__("FUN_08a36d24");
 void * WindowLock() __asm__("FUN_08a36d3c");
 void WindowUnlock() __asm__("FUN_08a36d54");
 void WindowSetSize() __asm__("FUN_08a37488");
-void FontGetMetrics() __asm__("FUN_08a39440");
+int WindowIsRightToLeft() __asm__("FUN_08a376e8");
+int WindowHasFocus() __asm__("FUN_08a37714");
+int WindowRequest() __asm__("FUN_08a37a90");
+void WindowGetFontMetrics() __asm__("FUN_08a39440");
 void MemHandleFree() __asm__("FUN_08b03ec4");
 int StrHandleDup() __asm__("FUN_08b8f718");
 void FUN_08a2e59c();
@@ -37,10 +40,7 @@ void FUN_08a37624();
 void FUN_08a3766c();
 int FUN_08a376a0();
 void FUN_08a376ba();
-int FUN_08a376e8();
-int FUN_08a37714();
 void FUN_08a377f0();
-int FUN_08a37a90();
 
 void TextFieldDestroy(int w)
 {
@@ -81,7 +81,7 @@ void TextFieldSetFont(int w, int font)
 	((TextField *)WindowLock(w))->font = font;
 	WindowUnlock(w);
 	t = (TextField *)WindowLockData(w);
-	FontGetMetrics(UiGetFont(WindowGetUi(w)), t->font, &m);
+	WindowGetFontMetrics(UiGetFont(WindowGetUi(w)), t->font, &m);
 	if (!(t->flags & 0x80))
 		t->lineHeight = FontHeight(&m);
 	t->step = (m.ascent + m.descent + 1) / 2;
@@ -126,7 +126,7 @@ int TextFieldSetup(Window *w, int *init)
 		t->flags |= 0x100;
 	else
 		t->flags &= ~0x100;
-	if (FUN_08a376e8(w))
+	if (WindowIsRightToLeft(w))
 		t->f7c = 0x74;
 	FUN_08a2ecd8(w, init[7]);
 	t->encoding = init[2];
@@ -161,7 +161,7 @@ int TextFieldGetState(int w)
 {
 	if (FUN_08a376a0(w))
 		return 1;
-	return FUN_08a37714(w) ? 2 : 0;
+	return WindowHasFocus(w) ? 2 : 0;
 }
 
 void TextFieldSetDisabled(Window *w, int disabled)
@@ -178,6 +178,6 @@ void TextFieldSetDisabled(Window *w, int disabled)
 		*(int *)(d + 12) &= ~16;
 	request[0] = 8;
 	request[1] = disabled;
-	FUN_08a37a90(TextFieldGetScrollBar(w, 1), request);
-	FUN_08a37a90(TextFieldGetScrollBar(w, 0), request);
+	WindowRequest(TextFieldGetScrollBar(w, 1), request);
+	WindowRequest(TextFieldGetScrollBar(w, 0), request);
 }

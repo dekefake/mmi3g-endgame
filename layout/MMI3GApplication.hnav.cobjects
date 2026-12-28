@@ -12078,3 +12078,8 @@ split src/MMI3GApplication/netfront/scrollbar.c
 split src/MMI3GApplication/netfront/textfield.c
 split src/MMI3GApplication/netfront/ui.c
 split src/MMI3GApplication/netfront/widgetdraw.c
+split src/MMI3GApplication/netfront/container.c
+split src/MMI3GApplication/netfront/devicecall.c
+split src/MMI3GApplication/netfront/displaylink.c
+split src/MMI3GApplication/netfront/focusframe.c
+split src/MMI3GApplication/netfront/window.c
