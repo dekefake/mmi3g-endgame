@@ -5238,6 +5238,7 @@ split src/MMI3GApplication/hydra/CGdbTileAccessor_points.cc
 split src/MMI3GApplication/hydra/CGdbNameLanguage.cc
 split src/MMI3GApplication/hydra/CGdbTileContent.cc
 split src/MMI3GApplication/hydra/CGdbRouteTileAccessor.cc
+split src/MMI3GApplication/hydra/CGdbRouteTileAccessor_findPosition.cc
 split src/MMI3GApplication/hydra/CGdbRouteTileAccessor_points.cc
 split src/MMI3GApplication/hydra/CGdbTileElement_names.cc
 split src/MMI3GApplication/hydra/CAtlasSurfaceData_unpack.cc
@@ -10599,6 +10600,7 @@ split src/MMI3GApplication/mapviewer/CGMapViewImpl_scrolling.cc
 split src/MMI3GApplication/mapviewer/CGMapViewImpl_requests.cc
 split src/MMI3GApplication/mapviewer/CGMapViewImpl_test.cc
 split src/MMI3GApplication/mapviewer/CGMapViewImpl_testFeature.cc
+split src/MMI3GApplication/mapviewer/CGMapViewImpl_requestShowLimits.cc
 split src/MMI3GApplication/mapviewer/CGMapView_camera.cc
 split src/MMI3GApplication/mapviewer/CGMapView_dragCenter.cc
 split src/MMI3GApplication/mapviewer/CGMapView_changes.cc

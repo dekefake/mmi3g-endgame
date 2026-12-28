@@ -16449,3 +16449,22 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   address of a named variable always goes into a register first. The element was built by an aggregate initialiser, `NvAvItem it = { exts[i].guid, exts[i].size };`
   (memberwise into a temporary, then copied with its 18 bytes). A `memcpy` call for 16 bytes there is the copy of a byte-aligned struct, not a call in the source
   (`nv_asf_src_ext_stream.cc`, 144 to 0 after 3,000 forms with constructors).
+- **Only the scratch registers of reloads rotate, and the firmware uses one that ours never picks**: reload rotates through the registers any instruction of the function had to spill, so one instruction
+  decides it for all. First prove it with an `__asm__ __volatile__("" : : "r"(x) : "r1", "r2", ...)` that leaves only the missing register free: it shows what else is wrong. Then look for a
+  reload where all registers before the missing one (order `r1 r2 r3 r7 r6 r5 r4 r0`) are live, or would be if the operands were loaded in the other order; the scheduler hides that order
+  (`const int right = tile->m_right; if (position.m_x >= right)`, `findPosition`, 191 to 0).
+- **The parameter stores of the prologue in another order**: a `const` parameter's slot counts as unchanging, so later loads do not wait for its store and it moves down. Drop the `const`.
+- **Two fields loaded before either is stored** into a local struct: a constructor `(int x, int y)`, not two assignments. The second load then no longer waits for the first store, which moves
+  every address around it (41 to 16).
+- **A conversion in the delay slot of a branch, in `r2` where ours has `r1`**: the value was computed ahead of the branch (`const unsigned first = ...; return a && index >= first;`).
+- **A pointer that is formed for a single read (`add #40,r1; mov.l @(4,r1),r9`) although combine would fold it**: the read is volatile (`const volatile T &origin = ...`).
+- **The scheduler moves settings of call-saved registers up across calls**: `i = 0` seen at the top may stand right ahead of the loop. Writing it there shortens its life and changes the
+  priorities (`moveToFirst`, 36 to 0).
+- **Instructions between a compare and its branch that both arms use** were hoisted out of the arms: write the expression in each arm.
+- **Two stores whose order the firmware keeps although ours swaps them**: fields of different classes. Making the fields `volatile` in a scratch copy tests it.
+- **A sum kept in `r0` and copied to several variables**: one function-level temporary shared by all cases (`ny = y + r; y = ny; cy = ny;`, `parsePaths`, 31 to 0).
+- **64-bit operands in the same register pairs in every branch**: function-level `long long` variables shared by the branches. A helper `long long sum = 0; sum += a * b; return sum;`
+  differs from `return a * b` (`findIndex`, 493 to 0).
+- **Frame slots tell where temporaries end**: slots still taken when the next object gets its own mean that all was built in one call expression. A struct with a `const` member never has its slot
+  reused. A layout that is off altogether: try `-fno-strict-aliasing` first.
+- **An indexed accessor with a bounds check** folds away for constant indexes but leaves block boundaries during cse, so addresses are formed again (`drawShadow`, 125 to 9).

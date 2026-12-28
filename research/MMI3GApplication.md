@@ -2900,21 +2900,6 @@ Differences are the number of instructions of the best draft that differ.
   (*this)[j]` and the edge, each case ends with `goto` past both loops. Same with an inline helper that returns. Leaving by `break`
   gives r13 but keeps the tests of the flag. Tried: flags as return values, one flag for both loops, the flag outside the loops.
 
-## Map viewer value types and proxies (0x08d20000-0x08d3ffff)
-
-- `08d3cdc8` (`CGMapViewImpl::requestShowLimits`): two spots are left. The firmware compares the from and to positions through one saved
-  pointer to `m_to`, ours computes the address of `m_to.m_y` anew; and it loads the rect's width before the middle and the lower edge.
-  `scale` rounded up by an inline function returning `float`, and the differences taken by an inline function of two `const double &`, give
-  the rest. Ruled out: 15 forms of the compare and 25 of the middle.
-
-- `08d3cdc8` (`CGMapViewImpl::requestShowLimits`): 3 lines are left, all else matches with `CGMAPPOSITION_MEMBER_COPY`, an inline
-  `same2(double, double)` for the compare, `m_iconId = m_nameMode` and `(int)camera.center().x()` in the trace. The firmware loads the
-  rect's width through `limits` first and its upper edge through a pointer to the rect that has no other use left (`add #40,r1; mov.l @(4,r1),r9`);
-  ours reads both through that pointer, or, with one use, folds it away. Ruled out: about 300 forms of the middle and the edge (locals
-  in all orders, `origin()`/`extent()` accessors, inline center helpers, a copied point or area). The order fits a three-insn combine that
-  splits the address from the first read (`combine` keeps two independent sets only when it started from three insns), so the address or
-  the width probably went through one more copy; `const CGMapArea &area = rect` and values passed to inline helpers do not leave one.
-
 ## Map viewer and TMC classes, 0x8d40000-0x8d6ffff
 
 - `08d65468` (`CTmcMessageStore::collect`) needs `-fno-loop-optimize`: its loop exits stay inside the loops. The other
@@ -3104,6 +3089,12 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `0924e6ec` `CGdbRouteTileAccessor::findPosition`: same 1085 instructions and frame (1884 bytes), only the scratch
   registers of reloads rotate, as `r5` is never picked in ours. `const unsigned vectorIndex` makes the count exact. Ruled out: about 4000
   combinations of const locals, expression forms and declaration order.
+
+- `CAtlasSceneryIterator::readPackedVertices` (`09247d74`, 62): same instructions. The vertices are read as separate members (one pointer that walks is
+  worse, 190). The pointer to the packed fields outranks the one to the coordinate fields for `r8` (`r8`/`r9` swapped, `first` then lands in `r13`). Ruled out:
+  every order of the locals, all 64 mixes of inline and macro reads, strict and non-strict aliasing.
+  Also ruled out: about 2,600 mixes of declaration order, macro or inline, pointers and references (r8 and r9 of the coordinate fields at 508 and the packed
+  fields at 592). Draft `out/keep/09247d74.cc`.
 
 ## Map name classes (0x929-0x92a, `mapviewer/`)
 
