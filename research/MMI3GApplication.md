@@ -2798,11 +2798,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   lists; the error info stream of `sendError` is passed by value.
 - Parked: `08c6f830` (disconnect): firmware computes `&m_functions` at the loop head before the compare and saves an unused
   `r12`; ruled out: `for`/`while` shapes, a reference to the list inside and outside the loop, inline accessors for the count, the id and the step.
-- Parked: `08c60bd8` (CHBLogFuncPropArrayOfRecord GET check, otherwise the SET check on the get mask): only the `m_posY = 0` after
-  `m_posX = posXOf(start)` differs, firmware loads the zero after the `m_posX` store (`r2`, offset in `r1`), ours before it;
-  ruled out: statement orders, a zero local, conditions and one-pass loops around the pair, scopes of the loop variables.
-
-
   From the dumps: the zero is a QImode pseudo that must be born before the index constant; a zero local at the function start gets
   r2 and the offset r1, but loses the indexed address. 64-bit, struct and union zeros and setters ruled out too.
 - Skipped: `08c53250`-`08c53e2c` (11 functions before the MOST framework) are browser text-style code.

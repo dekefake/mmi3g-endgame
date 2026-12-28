@@ -1,10 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most -fno-omit-frame-pointer */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN15CHBLogFuncEventC1Ei=0x0808e734 _ZN15CHBLogFuncEventD1Ev=0x0808e7ba _ZN18CHBLogFuncPropertyC2EP16CHBLogFuncConfig=0x08c5cc74 _ZTV27CHBLogFuncPropArrayOfRecord=0x09802d5c _ZN27CHBLogFuncPropArrayOfRecordC2EP16CHBLogFuncConfig=0x08c60388 _ZN27CHBLogFuncPropArrayOfRecord19canCreateSETMessageEv=0x08c60530 _ZN27CHBLogFuncPropArrayOfRecord22canCreateSETGETMessageEv=0x08c60824 _ZN27CHBLogFuncPropArrayOfRecord11writeParamsEP16CHBMessageStreamP16CHBParameterList=0x08c60f80 _ZN27CHBLogFuncPropArrayOfRecord17readSTATUSMessageEP16CHBMessageStream=0x08c61264 __sdivsi3_i4=0x08048e3c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN15CHBLogFuncEventC1Ei=0x0808e734 _ZN15CHBLogFuncEventD1Ev=0x0808e7ba _ZN18CHBLogFuncPropertyC2EP16CHBLogFuncConfig=0x08c5cc74 _ZTV27CHBLogFuncPropArrayOfRecord=0x09802d5c _ZN27CHBLogFuncPropArrayOfRecordC2EP16CHBLogFuncConfig=0x08c60388 _ZN27CHBLogFuncPropArrayOfRecord19canCreateSETMessageEv=0x08c60530 _ZN27CHBLogFuncPropArrayOfRecord22canCreateSETGETMessageEv=0x08c60824 _ZN27CHBLogFuncPropArrayOfRecord19canCreateGETMessageEv=0x08c60bd8 _ZN27CHBLogFuncPropArrayOfRecord11writeParamsEP16CHBMessageStreamP16CHBParameterList=0x08c60f80 _ZN27CHBLogFuncPropArrayOfRecord17readSTATUSMessageEP16CHBMessageStream=0x08c61264 __sdivsi3_i4=0x08048e3c */
 #include "CHBLogFuncPropArrayOfRecord.h"
 #include "CHBValueParameter.h"
 
 extern const CHBTraceInfo traceCanSet __asm__("d_09d0a954");
 extern const CHBTraceInfo traceCanSetGet __asm__("d_09d0a948");
+extern const CHBTraceInfo traceCanGet __asm__("d_09d0a93c");
 extern const CHBTraceInfo traceWriteParams __asm__("d_09d0a924");
 extern const CHBTraceInfo traceReadStatus __asm__("d_09d0a930");
 extern const CHBTraceInfo traceSend __asm__("d_09d0a960");
@@ -17,6 +18,10 @@ extern const char msgSetGetElement[] __asm__("s_09802e70");
 extern const char msgSetGetRecord[] __asm__("s_09802e9c");
 extern const char msgSetGetColumn[] __asm__("s_09802ebc");
 extern const char msgSetGetArray[] __asm__("s_09802ed8");
+extern const char msgGetElement[] __asm__("s_09802f00");
+extern const char msgGetRecord[] __asm__("s_09802f2c");
+extern const char msgGetColumn[] __asm__("s_09802f44");
+extern const char msgGetArray[] __asm__("s_09802f5c");
 extern const char msgWriteError[] __asm__("s_09802f84");
 extern const char msgWriteParamError[] __asm__("s_09802f98");
 extern const char msgReadArray[] __asm__("s_09802fb0");
@@ -243,6 +248,80 @@ int CHBLogFuncPropArrayOfRecord::canCreateSETGETMessage()
                     trace.info(msgSetGetArray, count);
                 }
             }
+            }
+        }
+    }
+    return result;
+}
+
+int CHBLogFuncPropArrayOfRecord::canCreateGETMessage()
+{
+    CHBTrace trace(&traceCanGet);
+    int result = 0;
+    unsigned char count;
+    int incomplete;
+    int pos;
+    if (supports(SUPPORTS_GET)) {
+        if (m_getMask.count() > 0) {
+            if (m_getMask.count() == 1) {
+                result = 1;
+                m_posX = pos = posXOf(m_statusParams.indexOf(m_getMask.first(&m_statusParams)));
+                m_posY = posYOf(m_statusParams.indexOf(m_getMask.first(&m_statusParams))) + 1;
+                trace.info(msgGetElement, m_posX, m_posY);
+            } else {
+                if (m_getMask.count() == m_recordWidth) {
+                    int start = recordStart(m_statusParams.indexOf(m_getMask.first(&m_statusParams)));
+                    result = isRecordSet(&m_getMask, &m_statusParams, start);
+                    m_posX = posXOf(start);
+                    m_posY = pos = 0;
+                    trace.info(msgGetRecord, m_posX);
+                }
+                if (!result) {
+                    count = 0;
+                    incomplete = 0;
+                    int posY = posYOf(m_statusParams.indexOf(m_getMask.first(&m_statusParams)));
+                    for (int i = posY; i < m_recordCount * m_recordWidth; i += m_recordWidth) {
+                        if (m_getMask.isSet(i)) {
+                            result = 0;
+                            if (!incomplete) {
+                                result = 1;
+                                count++;
+                            }
+                        } else {
+                            incomplete = 1;
+                        }
+                    }
+                    if (result) {
+                        m_posX = 0;
+                        m_posY = posY + 1;
+                        if (count == m_getMask.count())
+                            trace.info(msgGetColumn, m_posY);
+                        else
+                            result = 0;
+                    }
+                }
+                if (!result) {
+                    count = 0;
+                    incomplete = 0;
+                    for (int i = 0; i < m_recordCount * m_recordWidth; i += m_recordWidth) {
+                        if (isRecordSet(&m_getMask, &m_statusParams, i)) {
+                            result = 0;
+                            if (!incomplete) {
+                                result = 1;
+                                count++;
+                            }
+                        } else {
+                            incomplete = 1;
+                        }
+                    }
+                    if (result) {
+                        m_size = count;
+                        m_emptySelected = 0;
+                        m_posX = 0;
+                        m_posY = 0;
+                        trace.info(msgGetArray, count);
+                    }
+                }
             }
         }
     }
