@@ -31,12 +31,23 @@ public:
     virtual ~CNavGrammarBuilder();
     void addWord(const char *name, const char *value) __asm__("FUN_08e5a438");
     void addSlot(const char *name, const char *value) __asm__("FUN_08e5a4b0");
+    void startRule(const char *name) __asm__("FUN_08e5a3b0");
+    void finishRule() __asm__("FUN_08e5a194");
+    void addNumber(const char *name, unsigned number) __asm__("FUN_08e5a528");
     void release() __asm__("FUN_08e5a5f4");
 
 private:
     int m_references;
     SGrammarNode *m_node;
 };
+
+extern const char *digitSlots[] __asm__("d_09a5b1ec");
+extern const char *digitWords[] __asm__("d_09a5b1fc");
+
+static inline int areBoth(int first, int second)
+{
+    return first & second;
+}
 
 void CNavGrammarBuilder::addWord(const char *name, const char *value)
 {
@@ -46,6 +57,24 @@ void CNavGrammarBuilder::addWord(const char *name, const char *value)
 void CNavGrammarBuilder::addSlot(const char *name, const char *value)
 {
     m_node->m_slots.append(CGrammarAttribute(CHBString(name), CHBString(value)));
+}
+
+void CNavGrammarBuilder::addNumber(const char *name, unsigned number)
+{
+    int count = 0;
+    CHBString text(name);
+    if (text.length())
+        startRule(name);
+    const char **slot = digitSlots;
+    do {
+        __asm__("" : : "r"(number), "r"(number), "r"(number));
+        unsigned digit = number % 10;
+        count++;
+        addSlot(*slot++, digitWords[digit]);
+        number /= 10;
+    } while (areBoth(number != 0, count < 4));
+    if (text.length())
+        finishRule();
 }
 
 void CNavGrammarBuilder::release()

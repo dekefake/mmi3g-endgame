@@ -3280,8 +3280,6 @@ Differences are the number of instructions of the best draft that differ.
     into `r1` after them. Ruled out: order, type and position of the flags, a shared zero (also set before the trace scope), clearing helpers, an info pointer.
   - `08e31b34` `CNavTripSegment::setValues` (-1 +2): our copy loop counts down from `count + 0` (`mov r2,r7; add #0,r7`), the firmware's
     from `count`. Ruled out: one or two index variables, unsigned index, `!=` and `<=` bounds, pointers, copy helpers, `do` loops.
-  - `08e5a528` `CNavGrammarBuilder::addNumber` (-8 +8): only the registers of `number` (`r8`) and the quotient (`r10`) differ;
-    tried digit locals, a stepping slot pointer, quotient by hand and signed/long types.
 
 ## Speech dialogue and map viewer 08da0000..08dcffff (`nav/CGSNav*`, `mapviewer/`)
 
