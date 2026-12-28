@@ -12061,3 +12061,5 @@ split src/MMI3GApplication/thunks/vcardexchange.cc
 split src/MMI3GApplication/thunks/video.cc
 split src/MMI3GApplication/thunks/view.cc
 split src/MMI3GApplication/thunks/xac.cc
+split src/MMI3GApplication/netfront/itemMargins.c
+split src/MMI3GApplication/netfront/newItem.c
