@@ -29,10 +29,10 @@ int box_of_marker(BoxTree *tree, int marker)
     int box = 0;
     int event;
     int done = 0;
-    nf_iterate_from(&iterator, *(int *)((char *)tree + 52), 1);
+    nf_iterate_from(&iterator, tree->root, 1);
     while (!done) {
         Box *row;
-        if (nf_iterate_at(&iterator, *(int *)((char *)tree + 52), 0))
+        if (nf_iterate_at(&iterator, tree->root, 0))
             break;
         nf_iterate(&iterator, &tree->pool, &box, &event);
         if (event != 1)

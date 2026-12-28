@@ -12070,3 +12070,4 @@ split src/MMI3GApplication/netfront/dom_timer.c
 split src/MMI3GApplication/netfront/dom_box.c
 split src/MMI3GApplication/netfront/dom_box_find.c
 split src/MMI3GApplication/netfront/dom_box_point.c
+split src/MMI3GApplication/netfront/dom_box_element.c

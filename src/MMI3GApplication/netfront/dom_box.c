@@ -8,9 +8,9 @@ static inline void box_insert(BoxTree *tree, int parent, int before, int box)
     nf_node_prepend(&tree->pool, parent, before, box);
 }
 
-int box_add_text(BoxTree *tree, int parent, int before, int kind)
+int box_add_block(BoxTree *tree, int parent, int before, int kind)
 {
-    int text = box_new_text(tree, kind, 0);
+    int text = box_new_block(tree, kind, 0);
     int previous;
     if (!text)
         return 0;
@@ -21,9 +21,9 @@ int box_add_text(BoxTree *tree, int parent, int before, int kind)
     return text;
 }
 
-int box_add_anonymous_text(BoxTree *tree, int parent, int before, int kind)
+int box_add_anonymous_block(BoxTree *tree, int parent, int before, int kind)
 {
-    int text = box_new_text(tree, kind, BOX_ANONYMOUS);
+    int text = box_new_block(tree, kind, BOX_ANONYMOUS);
     int previous;
     if (!text)
         return 0;
@@ -34,9 +34,9 @@ int box_add_anonymous_text(BoxTree *tree, int parent, int before, int kind)
     return text;
 }
 
-int box_add_columns(BoxTree *tree, int parent, int before)
+int box_add_run(BoxTree *tree, int parent, int before)
 {
-    int box = box_new_row_group(tree);
+    int box = box_new_run(tree);
     if (!box)
         return 0;
     if (parent) {
@@ -48,9 +48,9 @@ int box_add_columns(BoxTree *tree, int parent, int before)
     return box;
 }
 
-int box_new_cell_content(BoxTree *tree, int parent, int before, int *content)
+int box_new_cell(BoxTree *tree, int parent, int before, int *content)
 {
-    int cell, inner, text, columns;
+    int cell, inner, text, run;
     Box *row;
     cell = box_add_cell(tree, parent, before, BOX_ANONYMOUS);
     if (!cell)
@@ -58,15 +58,15 @@ int box_new_cell_content(BoxTree *tree, int parent, int before, int *content)
     inner = box_add_inner(tree, cell);
     if (!inner)
         return 0;
-    text = box_add_anonymous_text(tree, inner, 0, 240);
+    text = box_add_anonymous_block(tree, inner, 0, 240);
     if (!text)
         return 0;
-    columns = box_add_columns(tree, 0, 0);
-    if (!columns)
+    run = box_add_run(tree, 0, 0);
+    if (!run)
         return 0;
     row = NF_BOX(tree, text);
     row->value_8 |= 0x100000;
-    row->value_32 = columns;
+    row->value_32 = run;
     row = NF_BOX(tree, cell);
     row->value_8 = 1;
     row->value_4 = 1;
@@ -77,9 +77,9 @@ int box_new_cell_content(BoxTree *tree, int parent, int before, int *content)
     return cell;
 }
 
-int box_add_column_group(BoxTree *tree, int parent, int before)
+int box_add_positioned_run(BoxTree *tree, int parent, int before)
 {
-    int box = box_new_column_group(tree);
+    int box = box_new_positioned_run(tree);
     if (!box)
         return 0;
     if (parent) {
@@ -171,19 +171,19 @@ int box_add_marker(BoxTree *tree, int parent, int before, int item)
     return box;
 }
 
-int box_add_link(BoxTree *tree, int parent, int before, int href, int target, int *link)
+int box_add_element(BoxTree *tree, int parent, int before, int href, int target, int *link)
 {
     int box = *link;
     if (!box) {
-        box = box_new_link(tree, href, target);
+        box = box_new_element(tree, href, target);
         if (!box)
             return 0;
         *link = box;
     } else {
-        void *cache = tree->view + 1176;
+        void *cache = &tree->view->styles;
         Box *row = NF_LOCK_NODE(Box, &tree->pool, box);
-        if ((href && !box_text_equals(&row->value_16, href, cache)) ||
-            (target && !box_text_equals(&row->value_20, target, cache))) {
+        if ((href && !box_name_equals(&row->value_16, href, cache)) ||
+            (target && !box_name_equals(&row->value_20, target, cache))) {
             nf_pool_unlock(&tree->pool, box);
             return 0;
         }
@@ -193,19 +193,19 @@ int box_add_link(BoxTree *tree, int parent, int before, int href, int target, in
     return 1;
 }
 
-int box_add_area(BoxTree *tree, int parent, int before, int href, int target, int shape, int *link)
+int box_add_pseudo_element(BoxTree *tree, int parent, int before, int href, int target, int shape, int *link)
 {
     int box = *link;
     if (!box) {
-        box = box_new_area(tree, href, target, shape);
+        box = box_new_pseudo_element(tree, href, target, shape);
         if (!box)
             return 0;
         *link = box;
     } else {
-        void *cache = tree->view + 1176;
+        void *cache = &tree->view->styles;
         Box *row = NF_LOCK_NODE(Box, &tree->pool, box);
-        if ((href && !box_text_equals(&row->value_16, href, cache)) ||
-            (target && !box_text_equals(&row->value_20, target, cache))) {
+        if ((href && !box_name_equals(&row->value_16, href, cache)) ||
+            (target && !box_name_equals(&row->value_20, target, cache))) {
             nf_pool_unlock(&tree->pool, box);
             return 0;
         }
@@ -255,7 +255,7 @@ void box_move_cell_children(BoxTree *tree, int from, int end, int to, int before
     }
 }
 
-void box_move_caption_children(BoxTree *tree, int from, int end, int to, int before)
+void box_move_column_group_children(BoxTree *tree, int from, int end, int to, int before)
 {
     int child = nf_first_child(&tree->pool, from);
     while (child && child != end) {
@@ -332,7 +332,7 @@ int box_split_cell(BoxTree *tree, int box, int split, int end, int *parent, int 
     if (!split) {
         previous = nf_node_previous(&tree->pool, outer);
     } else {
-        previous = box_new_cell_content(tree, upper, outer, &body);
+        previous = box_new_cell(tree, upper, outer, &body);
         if (!previous)
             return 0;
         box_move_cell_children(tree, box, end, body, 0);
@@ -343,17 +343,17 @@ int box_split_cell(BoxTree *tree, int box, int split, int end, int *parent, int 
     return 1;
 }
 
-int box_split_caption(BoxTree *tree, int box, int split, int end, int *parent, int *before, int *after)
+int box_split_column_group(BoxTree *tree, int box, int split, int end, int *parent, int *before, int *after)
 {
     int upper = box_parent(tree, box);
     int previous;
     if (!split) {
         previous = nf_node_previous(&tree->pool, box);
     } else {
-        previous = box_add_caption(tree, upper, box, 0, BOX_ANONYMOUS);
+        previous = box_add_column_group(tree, upper, box, 0, BOX_ANONYMOUS);
         if (!previous)
             return 0;
-        box_move_caption_children(tree, box, end, previous, 0);
+        box_move_column_group_children(tree, box, end, previous, 0);
     }
     *parent = upper;
     *before = previous;
@@ -364,7 +364,7 @@ int box_split_caption(BoxTree *tree, int box, int split, int end, int *parent, i
 static inline int box_split_at(BoxTree *tree, int box, int child)
 {
     int upper = box_parent(tree, box);
-    int copy = box_clone(tree, upper, nf_next_sibling(&tree->pool, box));
+    int copy = box_add_inline(tree, upper, nf_next_sibling(&tree->pool, box));
     if (!copy)
         return 0;
     if ((tree->flags >> 11) & 1)
@@ -456,7 +456,7 @@ int box_need_cell(BoxTree *tree, int parent, int previous, int before, int *box,
         *last = nf_last_child(&tree->pool, *box);
         *next = 0;
     } else {
-        if (!box_new_cell_content(tree, parent, before, box))
+        if (!box_new_cell(tree, parent, before, box))
             return 0;
         *last = 0;
         *next = 0;
