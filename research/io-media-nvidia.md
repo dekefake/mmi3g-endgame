@@ -35,7 +35,7 @@ per-field `int`/`long`/`unsigned` swaps, `"=z"` dummies and `else v = init` arms
 matching two, the drafts now hold: `nvma_open.cc` 18, `nv_spu_render_ent.cc` 40, `nv_ts_open.cc` 56,
 `nv_rm_map_region.cc` 63, `dsp_ti_read.cc` 45, `nvma_vip_capture.cc` 74, `nv_sprm_proxy_exec.cc` 75,
 `nv_h264p_luma_nbr.cc` 92, `nv_ts_restart.cc` 99, `nv_spu_pes_header.cc` 112, `nvma_dma_download.cc` 118,
-`nvti_atapi_wakeup.cc` 129, `nvma_tv_mode_fit.cc` 133, and 1-9 fewer in thirty-eight others.
+`nvma_tv_mode_fit.cc` 133, and 1-9 fewer in thirty-eight others.
 
 b34 extended that sweep (`out/wip/unpark-iom-b34/mut2.py`: `int`/`long`/`unsigned` per struct field, a `"=z"`
 dummy before and after each statement, a `"=r"` dummy before each local's store, r8-r14 pins per constant
@@ -1172,37 +1172,7 @@ they wait for a separate agent with a fresh approach.
 - `CNvAtapiQnx` Open/Close only match as member functions, the ctors and dtors only as the real hierarchy
   (`INvAtapi`, `INvRefCountImpl : virtual INvRefCount`); `AddRef`
   declared before the destructor keeps the vtable, VTT and the `INvRefCountImpl` linkonce dtors (and their LSDAs)
-  out. Command is in `nvti_atapi_open.cc` (its unit), with the trace getter's guard test unexpected. Parked in `park/`: **Hard-parked.** Rounds m3, m5, m6, m8, m9, hp23, hp27, hp32. `nvti_atapi_wakeup.cc` (`FUN_0817d260`, same shape;
-  hp32, on hp27's 19 (`out/wip/unpark-hp27/wakeup_19.cc`: a virtual base on the class, `-fshort-enums` enum cdb
-  bytes): `-fsched-verbose=9` gives the `0x11c` constant priority 23 through the `x11c` store, whose anti
-  dependence on the iov-address `r0` (`mov r15,r0` before the call) gives it 20; every early pick the original
-  differs in (the constant, `#52`, `r4` copied before `#18`, the `cdb_len` byte) fits that store at 18 or less, but
-  the tail's dependence graph is the same in both. `"+r"` launders on each constant (27-145), `x11c` through a
-  pointer, an `int o = 0x11c` offset or a `(short)` offset (39-166), `unsigned long`/`int`/`const void *`/`long`
-  iov fields (19-31), a `this` copy, `fd`/`cmd`/`parts` locals (19-72) and an `always_inline` member helper
-  taking `cdblen`/`op`/`arg`/`flags`/`len` as parameters (19-208) don't lower it; nor does a `"+r"` sweep;
-  declaring `cpt = {0}, sense[18], iov[3], r` in that order gives the 100-byte frame (cpt 0, sense 52, iov 72, r 96);
-  the 33rd pending memory access of the entry block makes sched2 flush its lists at the last stack-argument store, which shapes the
-  priorities; `x11c = 0` inside any call argument, inline wrappers of `devctlv` and empty asm with memory operands are 29 or worse;
-  hp23: rewritten in Command's statements (`SETIOV`, `if (res != 0 || cpt.cam_status != 1) { int r; ... }`, the
-  trace getter without expect, no `-fno-strict-aliasing`) it is 41, from 128, and everything after the entry block
-  matches; standalone or appended to `nvti_atapi_open.cc` scores the same. Left: sched2's order of the `cpt` stores
-  (the constants' registers already match). The original issues the zero words in insn order after `@20` and the
-  `cdb[0]`, `cdb[4]` and `sense_len` bytes after `@48`, so those bytes have one priority less than ours: in ours they
-  conflict with the `SETIOV` stores (`<variable>.base`, char alias set 0). All 40320 orders of the eight field
-  stores (41), every placement of the two `SETIOV`s and `x11c = 0` among them (990, 41-46), direct `iov[n].x` or
-  struct-member iov stores (they take an `sp+72` base, 152), `memset`, a `cdb` pointer, a `p->` pointer, cdb bytes
-  from a local array (167-234), `x11c`/`len` types, the bytes as `-fshort-enums` enums (no conflicts: they drop
-  behind the iov stores, 42; its 40320 orders 42) and single `-f` flags stay 41 or worse.)
-  Wakeup, hp27 (41 to 19, the draft): a virtual base on `NvtiAtapiQnx` (strict; `x11c` and the other fields in alias set 0)
-  is 33, and with it the `cdb_len`, `cdb` and `sense_len` bytes as `-fshort-enums` enums (one `nb` enum type) 19:
-  alone the enums are 42 and the virtual base 33, so the bytes must conflict with the `x11c` store but not with the
-  `SETIOV` stores. All 40320 orders of the eight field stores (50 at 19), the `SETIOV`s and `x11c` at every place
-  (990) and the four bytes at every place (7920) stay 19 or worse; distinct enum types per byte field, `may_alias`
-  on any subset of the word fields or iov members (256, 33-41), `int`/`unsigned`/`short` field types and hp18's
-  flag sweep don't help. Left: sched2 issues the `#52` and `0x11c` constants at the top of the block where the
-  original loads them just before their stores, `cdb_len` after the `@44` zero (original right after `@4`) and the
-  `@36`/`@40` zeros before `@8`/`@12`/`@28` (original after).
+  out. Command is in `nvti_atapi_open.cc` (its unit), with the trace getter's guard test unexpected.
 - `nvti_atapi_disable.cc`: `struct timespec ts[2]; volatile int retry = 0;` gives ts at 0/8 and retry at 16; the
   zero in r13 is `register int zero __asm__("r13") = 0;` declared after the first `clock_gettime`, and the
   decrypt-failed trace's `x4 = 0` takes it through a second inline trace getter with a zero parameter. The stop
@@ -1477,25 +1447,6 @@ they wait for a separate agent with a fresh approach.
 - `nv_h264_decode_c_wait.cc` (0x81e8240)
   computes the mask inside the inline (`busy(idx)` shifting after the two loads), which gives it r1,
   hp27: strict aliasing alone is 15; a virtual base on `gd_dec` 31.
-  The 21 large decode functions are left in asm.
-- Parked **Hard-parked.** Rounds m3, m5, m6, m8, m9, m10, m11. `park/nv_h264_decode_c_start.cc` (`FUN_081e6360`, picture start: PPS copy with the slice-group ids,
-  slice header copy, field geometry, the free-picture wait, plane pointers and structure): 40 of 416 halfwords (one
-  union field among the plane pointers),
-  size, flow and pool match. What placed it: `b0` read back from the info struct (`info.c`, the original reloads it
-  from sp+8), `int` returns for `SetSlice`, `SetPic` and `Mode` (`Reset` now `void`: 48 to 45), `h << 4`/`h << 3` in their own locals,
-  `int pw = d->w * h; int ws = d->w << 4; d->pwh = pw;` (the `pwh` store after the shift orders the rename chains
-  so the shift constant gets r1), the wait mask computed inside the inline `busy(idx)` after the two loads (the
-  shift then reads the copied index, `shld r12,r1`), the strides as `d->ls = d->sl->field ? d->lstride * 2 :
-  d->lstride;`. Left: regrename gives the division's address r8 where the original has r7 (the first differing
-  chain, `.rnreg` insn of the `sdivsi3_i4` load), then the wait loop's reload and the stores after the wait
-  (the original keeps `d + 0x1c3c` and `d + 0x19bc` in r8, ours r9/r8). Orders of the `h`/`ph*` statements don't
-  move it. The diagnostic compiler shows the address chain as the last renamed of its block with r8 the oldest
-  free register (tick 15); the original's r7 (tick 26) needs r2, r3, r6, r8 and r9 all unavailable, and no
-  block walk order replays that, so the original's address load overlaps more of the block (computing `h`
-  before the `mbaff` store or from `slice->field` breaks the rest, 225+). A search over accessor forms of the field and `mbaff` flags, the
-  division, the wait loop and the store orders (4400) stays at 40; so does swapping the arms of either `if`.
-  Also at 40 or worse: every return type of the callees, 768 spellings of the division and shifts. The renamer's clock counts only its
-  own picks, so an asm clobber does not age r8, and an empty asm holding r8 across the division moves the block's schedule (119+).
 - `nv_h264_pred_mv.cc` (motion-vector prediction with the 16x8/8x16 rules): separate neighbour locals (a `{n, x,
   y, mv, ref}` struct per neighbour lets cse address `C.ref` and `C.mv` from `&B.ref`), element-wise `out` copies,
   and the `w == h` call first as its own then-arm, the four rules and the shared call in the `else`.
@@ -1729,17 +1680,6 @@ they wait for a separate agent with a fresh approach.
   (37..63 fall through to `default: break;`, matching the jump table and placing `default:` after `case 34:`);
   writing `c->p.ref` before `register unsigned m __asm__("r11") = 0xffff0000; unsigned v = sp->shape & m; __asm__("" : "+r" (v));`
   matches `v` in `r2`, the `mov #1,r1` crossjump hoist, and `r10..r14` (`#3`, `0xffff0000`, `0x08080000`, `104`, `0x5c0`) without `__builtin_expect`.
-- Parked `park/nv_vp1_dec_x.cc` (`dec_x`, 0x82517a0, packs the 28/36-byte luma and chroma descriptors and the residual
-  blocks; 81 of 1360 halfwords, no asm). Levers: `int w`, `h` and `f92` (their loads must not conflict with the `short`
-  stores), `dec_b`'s flat `dc[8]`, `qp[3]` and its `if (mb->dc[i])` arm order, `put4` offsets as their own local, `q->fl = 3`
-  between the two steps of `e`. Left: the start of the second descriptor loop (the `e` loads against the `fl` store), and
-  in the 4x4 loop the registers of `j`, `y` and the `j * 32` giv: `d0` prefers r8, which keeps `y` and `j` off it
-  (the preference comes from its load through `&p`, which local allocation puts in r8; `d` first, a later copy and an inline wrapper for
-  `get` don't move it).
-  Ruled out: `d0`/`d`/`q0`/`q` declarations and types, load and mask orders of `x` and `y`, loop bounds, a `slot` member, loop forms, accessors, a nested
-  struct and `unsigned`/`void *` for the pointers (380 forms). In the original `&p` is in r9 before renaming, because a constant local to that block (0xf3c) took r8 first; in
-  ours the loop pass sets it again in the preheader and cse2 turns that into a copy of the block's register, so it is global. Loop shapes with
-  their own entry test, `goto` loops, all return types of the virtuals (1024) and empty asm on `d0`, `p`, `y` or r8 don't move it.
 - `nv_vp1_dxva2_open.cc` (`FUN_0824e180`, fills packed `DXVA_PicParams_H264`): matched by keeping the `r0` `"=z"` tie
   on a fresh `hp_src *s_ = src;` copy *after* the `r2`-pinned `vt_ = *(void ***)src;` load inside the non-field
   `top_poc` call, so `mov.l @r10,r1` is not blocked and `mov r7,r5` has no asm between `and r5,r7` and `jsr` and
