@@ -3054,8 +3054,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 
 Differences are the number of instructions of the best draft that differ. The flags of the C files are in their `cflags` lines.
 
-- Registers swapped: `08e823ac` initializeNobss (r9/r10; the settings value is read from
-  0x987496c with `mov #188,r0; mov.l @(r0,r1)` in both branches) 62.
 - `08e8a2e0` watchDebugLevel 35 with `-fno-gcse` and the wait in an inline function that returns the "still open" flag in a `for` over all
   opened files: all that is left is that the firmware keeps the addresses of three functions and of `g_isEnabled` in registers, which gcse does.
   With gcse 49: the flag has to be a `char` to be tested again, and the address of the file set is shared with the text buffer's.

@@ -16486,3 +16486,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`this` in `r9` and another value in `r8`, the rest equal**: a result variable reused for every step (`parent = findParent(index, 3); ... parent = findParent(index, 4);`) is one register with the
   references of all steps and is allocated first. One local per step (`int street = ...; int category = ...;`) leaves `this` the first register (`CISLitSearch::restoreAddress`, 48 to 0). The other way
   round to merging locals: check `used N times ... set N times` in the `-dl` dump.
+- **`mov.w #188,r0; mov.l @(r0,r1)` on a symbol, where ours loads `symbol + 188`**: the symbol is the start of one struct and neighbouring "variables" are its fields. SH splits an offset into
+  a base of `offset & ~60` (124 for 176) and the rest, so `d_098749ac` with `@(44)` is offset 108 of the struct at `d_0987496c`, and `d_09874970` its field at 4. One declaration for all three also put
+  `r9`/`r10` right (`initializeNobss`, 62 to 0).
