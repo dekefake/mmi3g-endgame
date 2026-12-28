@@ -16224,3 +16224,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   references (`nv_vp1_dec_b8.cc`, 10 to 0 with `int k` for both).
 - **Two shift counts swapped, everything else equal**: the renamer serves the last computed one first, so the shifts were computed in the other order. Move one into the
   store that uses it (`hdr->a = ((3 - k) << 4) | 3;` behind the other shift) and let `sched2` move it back up.
+- **Calls and arms agree but the arguments of a long call are computed in another order, and gcse shares addresses the original computes again**: the offsets were locals ahead of
+  the call, `off = y * pitch + x; p = src + ...; copy(d, base + off, ..., p, ...);`. Compare variants by a register-blind distance (`difflib` on the halfwords with
+  register fields masked): the raw count rose or stayed while that one fell from 296 to 80 to 10 (`nvma_yuv_surf_upload.cc`).

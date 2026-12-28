@@ -389,6 +389,9 @@ they wait for a separate agent with a fresh approach.
   the function top (227-242), `r` taking the `nv_parse_id` result (255), every statement moved to every slot
   (the only gains move `a`/`b = -1` into another arm, which changes the code) and 40 single flags (225 with
   `-fno-rerun-cse-after-loop`) don't get below 225.
+  `nv_sem_count` is not `throw()`: without it its call-site store and the missing one ahead of `nv_sem_unget` are right (register-blind
+  distance 134 to 130, but 214 raw). `nedl_cmd36(self->nedl, v, a, 0, b)` as an inline sender gives the separate zero of `arg[2]` (116). Left then:
+  the original reads `a` straight from its frame slot, not through the saved `&a`, and two call-site stores take the `sp + 64` form.
 - `nedl_ctor.cc` (`Nedl::Nedl` C2/C1, 0x8096800/0x80970a0): matched with `m498 = 720` before `m49c = 480` (keeps `720`
   out of `r7`, restoring `order_regs_for_reload` for `0x3bc`), `long long m4fc` (0x4fc..0x504), a shared `unsigned i`
   across the three init loops, seven individual `long long` fields `m3b0..m3e0`, and a `nedl_ev_thread::StartThread()`
@@ -1050,10 +1053,6 @@ they wait for a separate agent with a fresh approach.
 
 - q3.3 C++. `__builtin_memset(e, 0, sizeof(ShmEntry))` gives the 28-byte entry init in shm_attach; the NV12 size
   helper needs `-fno-strict-aliasing`.
-- `FUN_08147dc0` (`park/nvma_yuv_surf_upload.cc`, YUV surface upload, 442 of 656, right size): calls, switch and arms agree. gcse shares
-  the addresses of `r.y0`, `r.x1` and `r.y1` between the clip code and the copy arms, which takes r8, r10 and r11; the original computes
-  them again in each arm and has `src` in r10, `fourcc` in r11. Ruled out: `-fno-gcse` (640), a clip or shift helper, a
-  pointer to `r` in the arms, the setup or both, the order of the locals and of the cases.
 - The DSP callees at 0x08159xxx return `int`; declaring them `void` swaps callee-saved registers in their callers.
 - `dsp_amixer_create.cc`: `FUN_081598a0` takes the slot id pointer as a third argument (`&(*out)->id`),
   `FUN_08159600` returns `void` there, and the size is read through the message pointer (`r->size`). The rename

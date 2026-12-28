@@ -1280,6 +1280,7 @@
 08147b00 src/io-media-nvidia/dsp_ipc_send.cc
 08147bc0 src/io-media-nvidia/dsp_ipc_close.cc
 08147c20 src/io-media-nvidia/nvma_yuv_surf_create.cc
+08147dc0 src/io-media-nvidia/nvma_yuv_surf_upload.cc
 081482e0 src/io-media-nvidia/nvma_yuv_surf_fill.cc
 08148520 src/io-media-nvidia/nvma_yuv_surf_size.cc
 08148640 src/io-media-nvidia/nvma_mixer_create.cc
