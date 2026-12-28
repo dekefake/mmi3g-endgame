@@ -11229,6 +11229,7 @@ split src/MMI3GApplication/mapviewer/CG3DRenderer_bufferedRect.cc
 split src/MMI3GApplication/mapviewer/CG3DFrustum.cc
 split src/MMI3GApplication/mapviewer/CGGRImageInstance.cc
 split src/MMI3GApplication/mapviewer/CGGRImageInstanceGroup.cc
+split src/MMI3GApplication/mapviewer/CGGRRectangleInstance_drawShadow.cc
 split src/MMI3GApplication/mapviewer/CGGR2DRenderJob.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_surface.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_projection.cc
@@ -11839,6 +11840,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameManager_streetSign.cc
 split src/MMI3GApplication/mapviewer/CGMapNameManager_redraw.cc
 split src/MMI3GApplication/nav/SManeuver_copy.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_selectMeshTiles.cc
+split src/MMI3GApplication/mapviewer/CG3DRenderer_finishRender.cc
 split src/MMI3GApplication/nav/SotWayPointTracer_reduceByTime.cc
 split src/MMI3GApplication/nav/CSensorPhalanx_encodeCalibration.cc
 split src/MMI3GApplication/nav/CGyroKalman_store.cc
