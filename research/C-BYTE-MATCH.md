@@ -16066,3 +16066,15 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   wrapper (`openSystemTime`).
 - **An object pointer stored to a slot and read back at once**: a class parameter passed by value. Check how the
   caller declares it (`readRows`).
+- **A call's `add #-8,r15` left at the branch, the rest of the call elsewhere** (`bf L; add #-8,r15; bra X; mov rN,r4`), where ours branches
+  straight to the call with `bt.s X`: look at the other arm. A loop counter set ahead of the `if` (`i = 0; if (t != 1) { while (cmds[i] ...) i++; ... }
+  else f(...);`) belongs in the arm, `for (i = 0; ...)`; the compiled `mov #0` sits above the test either way, so the
+  firmware does not show it (PSSBSSProcess `SieHfp_UrcCpin.c`, `SieHfp_InitSeqDone.c`, `Hfp15_InitSeqDone.c`).
+- **Block order in the source shows after bbro has undone it**: when the blocks and their order match but the registers don't, permute the
+  statement blocks of the loop with labels (multicored `log_loop.c`, 232 to 264 of 264). Two traces of the original order:
+  - An address hoisted for two uses, built in one register and copied to another (`add r1,r2; mov.l r2,slot; mov r2,r12`), where ours builds
+    it in the second: cse2 turns the copy round only if the two hoisted insns are adjacent. In the original loop.c hoisted something else
+    between them (the address of a function called in a block that sits between the two uses in the source).
+  - Call addresses in the wrong one of `r0`-`r3`, everything else right: reload hands them out in turn, in source order.
+- Values that hold separate registers although ours lets them share one, all in a retry loop: they are live around the loop. An empty
+  `asm` that uses them ahead of the loop test shows which ones, and how many uses it takes to rank them (multicored `log_loop.c`: `n` and `ret`).
