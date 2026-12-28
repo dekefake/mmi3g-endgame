@@ -35,19 +35,15 @@ Working notes for the io-media-generic whole link (`PLAN.md`): QNX's io-media wi
 
 ## Left in asm
 
-QNX's stock graph modules, 312 of 1088 functions and 58.7 of 196.3 KB of code. Neither the High nor mme-becker has a close
+QNX's stock graph modules, 143 of 1088 functions and 28.5 of 196.3 KB of code. Neither the High nor mme-becker has a close
 counterpart, and no published source is known.
 
 | Code | Module | Functions | Bytes |
 |---|---|---|---|
 | `080433e0`-`08048f00` | `cam_trackplayer`, `cdda_trackplayer` | 91 | 16518 |
-| `0804ec60`-`08050ec0` | `trackcopier` | 28 | 6228 |
-| `08050f60`-`08052c20` | trackplayer graph builder | 31 | 4974 |
+| `08050d20` | `trackcopier` | 1 | 256 |
 | `080584c0`-`0805b1a0` | `trackplayer` | 38 | 8618 |
-| `080666e0`-`0806b400` | `audio_writer`, `wavfile_writer`, `rawfile_writer` | 79 | 13974 |
 | `08070580`-`08071dc0` | `cdda_parser` | 13 | 3828 |
-| `0807eb40`-`0807fae0` | `queue_filter` | 21 | 3232 |
-| `0807fae0`-`080802e0` | `wms_streamer` | 11 | 1334 |
 
 ## Bluetooth module
 
@@ -61,3 +57,15 @@ counterpart, and no published source is known.
   the module leaves empty, `struct settings`, and the `reserved` and `spare` fields are guesses.
 - Stock behaviour kept as it is: `set_time_notification` ignores the interval, no track change events are sent and a pause on
   the phone is not followed.
+
+## Copier
+
+- `src/io-media-generic/trackcopier.c` and `trackcopier_class.c` are one object of the original (`.text` `0804ec60`-`08050ec0`,
+  `.rodata` `08086a20`-`08087460`), cut in two around the parked `08050d20` (`trackcopier_get_resource`).
+- Parked `08050d20`: everything matches but `g->bitrate = *p`, which wants the field's address in `r1` and the value in
+  `r2`. The rest needs the clamped size in its own local (`n = size > 4 ? 4 : size`), `ret = -1` on every error path and one
+  `return ret`. Address first with those registers means the value was allocated after the block's locals, so it is probably a
+  variable with a second use in another block. Taking it from the `strcmp` result is the closest (2 halfwords), but puts it in
+  `r0`. A local for the value gives the registers but loads it ahead of the address. Ruled out: `memcpy`, struct, float,
+  pointer, enum, union and 64-bit copies, a volatile access, inline getters and setters, reuse of `n`, `r->offset`, the
+  mutex results or the return value.

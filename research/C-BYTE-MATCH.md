@@ -16663,3 +16663,9 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
   is replaced by the constant, but it still took its turn in the rotation.
 - **A `mova` table whose entries all lead to the instruction behind it, with the `braf` turned into a `bra`** (GCC 2.95): a switch that sets a variable to different values, overwritten right after it.
 - **A constant loaded into the variable's own register, then a scaled value added to it** (`mov.w =256,r10; add r1,r10`): two statements, `a = 256; a += skip;`.
+- **Two spilled or shared-register locals where the original keeps one per branch** (GCC 2.95): declare them in the block that uses them. A block-scoped constant (`uint64_t scale = 50; *out = a * b / scale;`)
+  also moves its load ahead of the other operand's work, which a literal in the expression does not (io-media-generic `units_to_bytes`, 171 to 16).
+- **`&local` read back through its call-saved register in one block and through a stack slot in the others**: an extra unsigned local in the arithmetic (`+= size - offset`, `offset = 0`) folds away and leaves
+  that register use (`rawfile_writer.c`, 194 to 0).
+- **The stack pop after a call with stack arguments sits before the next call instead of after it**: the statement in between was the condition of an `if`, even one with an empty body.
+- **A field's address set up ahead of a test that picks the stored value**: `p->x = c ? a : b;`, not two assignments.

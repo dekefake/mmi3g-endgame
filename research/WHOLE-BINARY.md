@@ -5997,3 +5997,5 @@ addresses to the other's, so one set of sources and layouts builds both (`resear
 - Two different programs with common code (the two io-media) can share sources too: keep one program's addresses in the
   source and translate the labels and pool constants of the compiler output (`tools/relabel.py` with a `fwmap.py` map).
   Names, flags and layouts stay per binary. Compare the flags first: the same source can be another compiler's there.
+- A zero word in front of an object's `.rodata` can be link padding: an object that holds a 64-bit constant aligns its section to 8.
+  If adding such an object moves everything behind it by 4, start the `.link` section after the padding word.

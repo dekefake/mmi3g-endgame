@@ -12,11 +12,11 @@
 0804c140 src/io-media/mediafs/mediafs_2wire_input.c
 0804d280 src/io-media/mediafs/mediafs_2wire_param.c
 0804d740 src/io-media-generic/a2dp_player.c .rodata=080864a4
-0804ed80 src/io-media-generic/graph_class_cleanup.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_class_cleanup=trackcopier_cleanup -redefine-sym=module_name=s_08086a20 -redefine-sym=graphs_left=s_08086a74
-08050220 src/io-media-generic/trackcopier_seek.c
-08050e80 src/io-media-generic/graph_module_init.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_module_init=trackcopier_module_init -redefine-sym=module_class=d_0808742c
+0804ec60 src/io-media-generic/trackcopier.c .rodata=08086a20
+08050e20 src/io-media-generic/trackcopier_class.c .rodata=080873cc
 08050ec0 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=1 -redefine-sym=graph_error=trackcopier_error
-080511e0 src/io-media-generic/trackplayer_free.c
+08050f60 src/io-media-generic/trackcopier_mm_error.c
+080510a0 src/io-media-generic/graph_builder.c .rodata=08087460
 08052b80 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=1 -redefine-sym=graph_error=trackplayer_builder_error
 08052c20 src/io-media/attr_node.c
 080532e0 src/io-media/mm_object.c
@@ -144,12 +144,9 @@
 08066320 src/io-media/mm_media_buf_ref.c
 080664a0 src/io-media/aoi_vlog.c
 080664e0 src/io-media/aoi_load.c
-08067800 src/io-media-generic/audio_writer_open.c -qnx -O2 -fno-function-cse -fno-delayed-branch
-08067a00 src/io-media-generic/audio_writer_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch
-080690c0 src/io-media-generic/file_writer_open.c -qnx -O2 -fno-function-cse -fno-delayed-branch -redefine-sym=file_writer_open=wavfile_writer_open
-08069220 src/io-media-generic/file_writer_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch -redefine-sym=file_writer_set_output=wavfile_writer_set_output -redefine-sym=file_writer_set_reader=wavfile_writer_set_reader
-0806a420 src/io-media-generic/file_writer_open.c -qnx -O2 -fno-function-cse -fno-delayed-branch -redefine-sym=file_writer_open=rawfile_writer_open
-0806a520 src/io-media-generic/file_writer_pad.c -qnx -O2 -fno-function-cse -fno-delayed-branch -redefine-sym=file_writer_set_output=rawfile_writer_set_output -redefine-sym=file_writer_set_reader=rawfile_writer_set_reader
+080666e0 src/io-media-generic/audio_writer.c .rodata=0808aa98 .data=0808fc40 -qnx -O2 -fno-function-cse -fno-delayed-branch
+08068da0 src/io-media-generic/wavfile_writer.c .rodata=0808b518 .data=0808fd54 -qnx -O2 -fno-function-cse -fno-delayed-branch
+0806a120 src/io-media-generic/rawfile_writer.c .rodata=0808b848 .data=0808fe24 -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806b400 src/mme-becker/fildes_open.c .rodata=0808bba8 -qnx -O2 -fno-function-cse -fno-delayed-branch -fno-builtin
 0806b680 src/mme-becker/fildes_streamer.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 0806b940 src/io-media/cdda_toc.c
@@ -233,6 +230,8 @@ v_08090600 .cache/libgsm-1.0.10/src/table.c .data=08090600 -qnx -O2 -fno-delayed
 0807dc60 src/mme-becker/mpega_time.c -qnx -O2 -fno-function-cse -fno-delayed-branch
 0807dfc0 src/mme-becker/mpega_stream.c .rodata=0808dcac -qnx -O2 -fno-function-cse -fno-delayed-branch
 0807e980 src/mme-becker/mpega_parser_ifaces.c .rodata=0808dcf0 -qnx -O2 -fno-function-cse -fno-delayed-branch
+0807eb40 src/io-media-generic/queue_filter.c .rodata=0808de60 .data=08090b34 -qnx -O2 -fno-function-cse -fno-delayed-branch
+0807fae0 src/io-media-generic/wms_streamer.c .rodata=0808e1c4 .data=08090c34 -qnx -O2 -fno-function-cse -fno-delayed-branch
 080802e0 src/io-media/wms_dcmd.c
 08080360 src/io-media/meta_tag_add.c
 080804a0 src/io-media/wms_wait_event.c
