@@ -31,14 +31,21 @@ extern const char s_versionLanguage[] __asm__("s_0991a12c");
 extern const char s_none[] __asm__("s_0991a130");
 extern const char s_dummy[] __asm__("s_0991a138");
 extern const char s_file[] __asm__("s_0991a160");
+extern const char s_onSelect[] __asm__("s_0991a1d4");
 extern const char s_mainPage[] __asm__("s_0991a1f0");
+extern const char s_selectLanguage[] __asm__("s_0991a1fc");
+extern const char s_configLanguage[] __asm__("s_0991a210");
 extern const char s_selectData[] __asm__("s_0991a220");
 extern const char s_configData[] __asm__("s_0991a23c");
+extern const char s_onSpeakerSelect[] __asm__("s_0991a24c");
+extern const char s_selectSpeaker[] __asm__("s_0991a260");
 
 int getLanguages(SMostSpokenLanguage *languages, int amount) __asm__("FUN_082f6a38");
 void readDataLanguage(char *code) __asm__("FUN_08e84ec0");
 void readSpeechLanguage(char *code) __asm__("FUN_08e84f00");
+int *addData(void *data, int size) __asm__("FUN_0938cdb0");
 void resetLanguages(void) __asm__("FUN_08e84f40");
+void saveLanguageCode(const char *code) __asm__("FUN_08e84bfc");
 void saveDataLanguageCode(const char *code) __asm__("FUN_08e84c3c");
 
 int mostSendLanguages(SMostOwner *owner, SMostEvent *event, int isAnswer) __asm__("FUN_08ef7740");
@@ -47,6 +54,7 @@ int mostSendSpeakers(SMostOwner *owner, SMostEvent *event, int isAnswer) __asm__
 int mostGetLanguageId(int isData) __asm__("FUN_08ef7b1c");
 int mostReadSpeechVersion(SMostSpeechVersion *version) __asm__("FUN_08ef7b7c");
 int mostSendSpeechState(SMostOwner *owner, SMostEvent *event) __asm__("FUN_08ef7c18");
+int mostSelectLanguage(SMostOwner *owner, SMostEvent *event) __asm__("FUN_08ef7e5c");
 int mostEndSelect(SMostOwner *owner, SMostEvent *event, SMostEvent *answer) __asm__("FUN_08ef82f4");
 int mostEndSpeechSelect(SMostOwner *owner, SMostEvent *event, SMostEvent *answer) __asm__("FUN_08ef8344");
 
@@ -218,6 +226,153 @@ int mostSendSpeechState(SMostOwner *owner, SMostEvent *event)
     mostSendResult(owner);
     mostSendSpeakers(owner, event, 0);
     return 0;
+}
+
+static int selectSpeechLanguage(SMostOwner *owner, SMostEvent *event)
+{
+    SMostContext *context = owner->m_context;
+    SMostLanguageId *id = &context->m_order->m_language;
+    const SMostLanguage *language;
+    SMostJob job;
+    int index = mostFindLanguage((unsigned char)id->m_high, (unsigned char)id->m_low, (unsigned short)id->m_country);
+    SMostOrder *result = mostOpenResult(owner);
+    if (!result) {
+        navTrace(&mostError, s_line, 557, s_full);
+        return -4;
+    }
+    result->m_type = 3022;
+    result->m_id = context->m_order->m_id;
+    navTrace(&mostInfo, s_onSelect, index);
+    if (index < 0 || !(language = mostGetLanguage(index))) {
+        navTrace(&mostError, s_file, 566, 0);
+        result->m_languageResult = 255;
+        result->m_language.m_high = 0;
+        result->m_language.m_low = 0;
+        result->m_language.m_country = 0;
+        result->m_languageName[0] = 0;
+        mostSendResult(owner);
+        openPage(owner, 0, s_mainPage);
+        return 0;
+    }
+    navTrace(&mostInfo, s_selectLanguage, language->m_name);
+    saveLanguageCode(language->m_code);
+    saveDataLanguageCode(language->m_code);
+    initJob(&job, owner, event, s_configLanguage, 5, 2);
+    if (startJob(jobQueue, &job) != 1)
+        navTrace(&mostError, s_file, 589, 0);
+    result->m_languageResult = 0;
+    result->m_language.m_high = (unsigned char)language->m_country[0];
+    result->m_language.m_low = (unsigned char)language->m_country[1];
+    result->m_language.m_country = language->m_countryCode;
+    strcpy(result->m_languageName, language->m_name);
+    mostSendResult(owner);
+    return 0;
+}
+
+static int selectDataLanguage(SMostOwner *owner, SMostEvent *event)
+{
+    SMostContext *context = owner->m_context;
+    SMostLanguageId *id = &context->m_order->m_language;
+    const SMostLanguage *language;
+    SMostJob job;
+    int index = mostFindLanguage((unsigned char)id->m_high, (unsigned char)id->m_low, (unsigned short)id->m_country);
+    SMostOrder *result = mostOpenResult(owner);
+    if (!result) {
+        navTrace(&mostError, s_line, 618, s_full);
+        return -4;
+    }
+    result->m_type = 3016;
+    result->m_id = context->m_order->m_id;
+    if (index < 0 || !(language = mostGetLanguage(index))) {
+        navTrace(&mostError, s_file, 625, 0);
+        result->m_languageResult = 255;
+        result->m_language.m_high = 0;
+        result->m_language.m_low = 0;
+        result->m_language.m_country = 0;
+        result->m_languageName[0] = 0;
+        mostSendResult(owner);
+        openPage(owner, 0, s_mainPage);
+        return 0;
+    }
+    navTrace(&mostInfo, s_selectData, language->m_name);
+    saveDataLanguageCode(language->m_code);
+    initJob(&job, owner, event, s_configData, 5, 2);
+    if (startJob(jobQueue, &job) != 1)
+        navTrace(&mostError, s_file, 645, 0);
+    result->m_languageResult = 0;
+    result->m_language.m_high = (unsigned char)language->m_country[0];
+    result->m_language.m_low = (unsigned char)language->m_country[1];
+    result->m_language.m_country = language->m_countryCode;
+    strcpy(result->m_languageName, language->m_name);
+    mostSendResult(owner);
+    return 0;
+}
+
+static int selectSpeaker(SMostOwner *owner, SMostEvent *event)
+{
+    SMostContext *context = owner->m_context;
+    SMostSpokenLanguage languages[16];
+    char code[4];
+    navTrace(&mostInfo, s_onSpeakerSelect);
+    int speaker = owner->m_context->m_order->m_speaker - 1;
+    code[0] = 0;
+    int amount = getLanguages(languages, 16);
+    if (speaker >= 0 && speaker < amount) {
+        const SMostLanguage *language = mostGetLanguage(
+            mostFindLanguage((unsigned char)languages[speaker].m_high, (unsigned char)languages[speaker].m_low,
+                (unsigned short)languages[speaker].m_country));
+        if (language)
+            strncpy(code, language->m_code, 4);
+    }
+    SMostOrder *result = mostOpenResult(owner);
+    if (!result) {
+        navTrace(&mostError, s_line, 789, s_full);
+        return -4;
+    }
+    result->m_type = 3024;
+    result->m_id = context->m_order->m_id;
+    if (!code[0]) {
+        navTrace(&mostError, s_file, 796, -1);
+        result->m_speaker = 0;
+        result->m_speakerResult = 255;
+        mostSendResult(owner);
+        openPage(owner, 0, s_mainPage);
+        return 0;
+    }
+    navTrace(&mostInfo, s_selectSpeaker, speaker, code);
+    saveLanguageCode(code);
+    result->m_speakerResult = 0;
+    result->m_speaker = speaker;
+    mostSendResult(owner);
+    result = mostOpenResult(owner);
+    if (!result) {
+        navTrace(&mostError, s_line, 819, s_full);
+        return -4;
+    }
+    result->m_type = 3024;
+    result->m_id = context->m_order->m_id;
+    SMostState *state = &result->m_state;
+    state->m_state = speaker;
+    state->m_value = 255;
+    mostSendResult(owner);
+    return 0;
+}
+
+int mostSelectLanguage(SMostOwner *owner, SMostEvent *event)
+{
+    event->m_size = 4;
+    *addData(event->m_24, 4) = 0;
+    switch (owner->m_context->m_order->m_type) {
+    case 3021:
+        return selectSpeechLanguage(owner, event);
+    case 3015:
+        return selectDataLanguage(owner, event);
+    case 3023:
+        return selectSpeaker(owner, event);
+    default:
+        navTrace(&mostError, s_file, 1072, 0);
+        return -3;
+    }
 }
 
 int mostEndSelect(SMostOwner *owner, SMostEvent *event, SMostEvent *answer)

@@ -16185,3 +16185,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - Every block matches but the renamed registers and small scheduling ties differ from some block on: the source has the `if`/`else` the other way round
   (`if (kind != 5) {...} else {...}`). The layout can be the same, but the renamer walks the blocks in source order. Try both arms of every `if`
   (`nv_h264_cabac_residual.cc`, 131 lines to 0).
+- A load that must stay before a store through another pointer to the same struct type: two different fields of one struct type
+  never alias, so the scheduler swaps them. Writing the store through a pointer to the nested part
+  (`SMostState *state = &result->m_state; state->m_state = speaker;`) brings the dependence back.
+- Reload registers that rotate through a whole function: find the insns that need one spill register more than the firmware ever uses
+  (`Using reg N for reload` in the `-dg` dump, then the insn number). There a value sits in another register than in the firmware. Two
+  block-local `int length` in different blocks are allocated apart by local-alloc (`r1`); one `length` declared at the top is allocated
+  once by global (`r0`), which frees the spill register and puts every later reload back.
+- C++: `if (a < b || a > c)` leaves an `extu.b` after the `or` of the two `movt`; `if ((a < b || a > c) != 0)` tests the `int` and
+  drops it.
