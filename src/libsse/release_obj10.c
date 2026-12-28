@@ -16,8 +16,8 @@ typedef struct {
     void *f0;
 } Aux;
 
-extern void pool_free(void *a, void *b);
-extern void call_27180(void *a, void *b);
+extern void memory_free_area(void *a, void *b);
+extern void free_if_pool(void *a, void *b);
 extern int release_box(void *a, void *pp);
 
 int release_obj10(void *a, Obj **p, Aux **q)
@@ -25,21 +25,21 @@ int release_obj10(void *a, Obj **p, Aux **q)
     int i;
 
     if (q != 0 && *q != 0) {
-        pool_free(a, (*q)->f0);
-        pool_free(a, *q);
+        memory_free_area(a, (*q)->f0);
+        memory_free_area(a, *q);
         *q = 0;
     }
     if (p == 0 || *p == 0)
         return 0;
     if ((*p)->sub.f16 != 0) {
         for (i = 0; i < 32; i++)
-            pool_free(a, (*p)->sub.f16[i]);
-        pool_free(a, (*p)->sub.f16);
+            memory_free_area(a, (*p)->sub.f16[i]);
+        memory_free_area(a, (*p)->sub.f16);
     }
     release_box(a, &(*p)->f36);
-    pool_free(a, (*p)->f24);
-    call_27180(a, (*p)->f44);
-    pool_free(a, *p);
+    memory_free_area(a, (*p)->f24);
+    free_if_pool(a, (*p)->f44);
+    memory_free_area(a, *p);
     *p = 0;
     return 0;
 }

@@ -1,42 +1,7 @@
 #include "sse.h"
+#include "value_names.h"
+#include "value_text.h"
 
-extern const char nameGainAndShape[] __asm__("d_0003cc68");
-extern const char nameGainOnly[] __asm__("d_0003cc78");
-extern const char nameInput3[] __asm__("d_0003cc84");
-extern const char nameInput2[] __asm__("d_0003cc90");
-extern const char nameInput1[] __asm__("d_0003cc9c");
-extern const char nameInput0[] __asm__("d_0003cca8");
-extern const char nameNoInput[] __asm__("d_0003ccb4");
-extern const char nameHFETime[] __asm__("d_0003ccc0");
-extern const char nameHFEFreq[] __asm__("d_0003cccc");
-extern const char nameLookAheadLimit[] __asm__("d_0003ccd8");
-extern const char nameHardLimit[] __asm__("d_0003ccec");
-extern const char nameCombined[] __asm__("d_0003ccfc");
-extern const char nameMultiChannel[] __asm__("d_0003cd08");
-extern const char nameSingleChannel[] __asm__("d_0003cd18");
-extern const char nameFixedMix[] __asm__("d_0003cd2c");
-extern const char nameAgileMix[] __asm__("d_0003cd38");
-extern const char nameStickyMix[] __asm__("d_0003cd44");
-extern const char nameMethodCc[] __asm__("d_0003cd54");
-extern const char nameMethodB[] __asm__("d_0003cd60");
-extern const char nameDualMicAdapt1[] __asm__("d_0003cd6c");
-extern const char nameDualMicFix[] __asm__("d_0003cd80");
-extern const char nameAdaptiveBeam2[] __asm__("d_0003cd90");
-extern const char nameAdaptiveBeam1[] __asm__("d_0003cda4");
-extern const char nameFilterSumBeam[] __asm__("d_0003cdb8");
-extern const char nameDelaySumBeam[] __asm__("d_0003cdcc");
-extern const char nameAcousticEchoPos2[] __asm__("d_0003cddc");
-extern const char nameAcousticEchoPos1[] __asm__("d_0003cdf0");
-extern const char namePassThroughVR[] __asm__("d_0003ce04");
-extern const char namePassThroughHF[] __asm__("d_0003ce18");
-extern const char namePassThrough[] __asm__("d_0003ce2c");
-extern const char nameVoiceRecog[] __asm__("d_0003ce3c");
-extern const char nameHandsFree[] __asm__("d_0003ce4c");
-extern const char nameDisabled[] __asm__("d_0003ce5c");
-extern const char nameOff[] __asm__("d_0003ce68");
-extern const char nameOn[] __asm__("d_0003ce70");
-extern const char g_blank[] __asm__("d_0003b264") __attribute__((visibility("hidden")));
-extern const char g_flag_blank[] __asm__("d_0003b268") __attribute__((visibility("hidden")));
 extern unsigned int StarRec_PAL_strspn(const char *s, const char *set);
 extern unsigned int StarRec_PAL_strcspn(const char *s, const char *set);
 extern int StarRec_PAL_strcmp(const char *a, const char *b);
@@ -218,11 +183,11 @@ int read_value(const char *text, int elem, void *buf, unsigned int *size, int *c
             case 19: {
                 int *v = (int *)out;
 
-                if (StarRec_PAL_strcmp(token, nameOn) == 0)
+                if (StarRec_PAL_strcmp(token, SSE_ON_STR) == 0)
                     *v++ = 2;
-                else if (StarRec_PAL_strcmp(token, nameOff) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_OFF_STR) == 0)
                     *v++ = 1;
-                else if (StarRec_PAL_strcmp(token, nameDisabled) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_DISABLED_STR) == 0)
                     *v++ = 3;
                 else
                     ret = 0x10f;
@@ -232,15 +197,15 @@ int read_value(const char *text, int elem, void *buf, unsigned int *size, int *c
             case 20: {
                 int *v = (int *)out;
 
-                if (StarRec_PAL_strcmp(token, nameHandsFree) == 0)
+                if (StarRec_PAL_strcmp(token, SSE_HANDSFREE_STR) == 0)
                     *v++ = 1;
-                else if (StarRec_PAL_strcmp(token, nameVoiceRecog) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_VOICERECOG_STR) == 0)
                     *v++ = 2;
-                else if (StarRec_PAL_strcmp(token, namePassThrough) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_PASSTHROUGH_STR) == 0)
                     *v++ = 4;
-                else if (StarRec_PAL_strcmp(token, namePassThroughHF) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_PASSTHROUGHHF_STR) == 0)
                     *v++ = 5;
-                else if (StarRec_PAL_strcmp(token, namePassThroughVR) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_PASSTHROUGHVR_STR) == 0)
                     *v++ = 6;
                 else
                     ret = 0x10f;
@@ -250,11 +215,11 @@ int read_value(const char *text, int elem, void *buf, unsigned int *size, int *c
             case 26: {
                 int *v = (int *)out;
 
-                if (StarRec_PAL_strcmp(token, nameAgileMix) == 0)
+                if (StarRec_PAL_strcmp(token, SSE_AGILEMIX_STR) == 0)
                     *v++ = 1;
-                else if (StarRec_PAL_strcmp(token, nameStickyMix) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_STICKYMIX_STR) == 0)
                     *v++ = 2;
-                else if (StarRec_PAL_strcmp(token, nameFixedMix) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_FIXEDMIX_STR) == 0)
                     *v++ = 3;
                 else
                     ret = 0x10f;
@@ -264,11 +229,11 @@ int read_value(const char *text, int elem, void *buf, unsigned int *size, int *c
             case 27: {
                 int *v = (int *)out;
 
-                if (StarRec_PAL_strcmp(token, nameSingleChannel) == 0)
+                if (StarRec_PAL_strcmp(token, SSE_SINGLECHANNELS_NAME) == 0)
                     *v++ = 1;
-                else if (StarRec_PAL_strcmp(token, nameMultiChannel) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_MULTICHANNELMODE_NAME) == 0)
                     *v++ = 2;
-                else if (StarRec_PAL_strcmp(token, nameCombined) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_COMBINEDMODE_STR) == 0)
                     *v++ = 3;
                 else
                     ret = 0x10f;
@@ -278,9 +243,9 @@ int read_value(const char *text, int elem, void *buf, unsigned int *size, int *c
             case 28: {
                 int *v = (int *)out;
 
-                if (StarRec_PAL_strcmp(token, nameHardLimit) == 0)
+                if (StarRec_PAL_strcmp(token, SSE_HARDLIMIT_STR) == 0)
                     *v++ = 1;
-                else if (StarRec_PAL_strcmp(token, nameLookAheadLimit) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_LOOKAHEADLIMIT_STR) == 0)
                     *v++ = 2;
                 else
                     ret = 0x10f;
@@ -290,9 +255,9 @@ int read_value(const char *text, int elem, void *buf, unsigned int *size, int *c
             case 30: {
                 int *v = (int *)out;
 
-                if (StarRec_PAL_strcmp(token, nameHFETime) == 0)
+                if (StarRec_PAL_strcmp(token, SSE_HFETIME_STR) == 0)
                     *v++ = 2;
-                else if (StarRec_PAL_strcmp(token, nameHFEFreq) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_HFEFREQ_STR) == 0)
                     *v++ = 1;
                 else
                     ret = 0x10f;
@@ -302,9 +267,9 @@ int read_value(const char *text, int elem, void *buf, unsigned int *size, int *c
             case 31: {
                 int *v = (int *)out;
 
-                if (StarRec_PAL_strcmp(token, nameGainOnly) == 0)
+                if (StarRec_PAL_strcmp(token, SSE_GAINONLY_STR) == 0)
                     *v++ = 1;
-                else if (StarRec_PAL_strcmp(token, nameGainAndShape) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_GAINANDSHAPE_STR) == 0)
                     *v++ = 2;
                 else
                     ret = 0x10f;
@@ -314,9 +279,9 @@ int read_value(const char *text, int elem, void *buf, unsigned int *size, int *c
             case 23: {
                 int *v = (int *)out;
 
-                if (StarRec_PAL_strcmp(token, nameMethodB) == 0)
+                if (StarRec_PAL_strcmp(token, SSE_METHODB_STR) == 0)
                     *v++ = 1;
-                else if (StarRec_PAL_strcmp(token, nameMethodCc) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_METHODCC_STR) == 0)
                     *v++ = 2;
                 else
                     ret = 0x10f;
@@ -326,17 +291,17 @@ int read_value(const char *text, int elem, void *buf, unsigned int *size, int *c
             case 22: {
                 int *v = (int *)out;
 
-                if (StarRec_PAL_strcmp(token, nameDelaySumBeam) == 0)
+                if (StarRec_PAL_strcmp(token, SSE_DELAYSUM_STR) == 0)
                     *v++ = 1;
-                else if (StarRec_PAL_strcmp(token, nameFilterSumBeam) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_FILTERSUM_STR) == 0)
                     *v++ = 2;
-                else if (StarRec_PAL_strcmp(token, nameAdaptiveBeam1) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_ADAPT_BEAM1_NAME) == 0)
                     *v++ = 3;
-                else if (StarRec_PAL_strcmp(token, nameAdaptiveBeam2) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_ADAPTBEAM2_STR) == 0)
                     *v++ = 4;
-                else if (StarRec_PAL_strcmp(token, nameDualMicFix) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_DUALMICFIX_STR) == 0)
                     *v++ = 5;
-                else if (StarRec_PAL_strcmp(token, nameDualMicAdapt1) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_DUALMICADAPT1_STR) == 0)
                     *v++ = 6;
                 else
                     ret = 0x10f;
@@ -346,9 +311,9 @@ int read_value(const char *text, int elem, void *buf, unsigned int *size, int *c
             case 21: {
                 int *v = (int *)out;
 
-                if (StarRec_PAL_strcmp(token, nameAcousticEchoPos1) == 0)
+                if (StarRec_PAL_strcmp(token, SSE_ACOUSTIC_ECHO_POS1_STR) == 0)
                     *v++ = 1;
-                else if (StarRec_PAL_strcmp(token, nameAcousticEchoPos2) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_ACOUSTICECHO_POS2_STRING) == 0)
                     *v++ = 2;
                 else
                     ret = 0x10f;
@@ -360,15 +325,15 @@ int read_value(const char *text, int elem, void *buf, unsigned int *size, int *c
 
                 if (n == 1)
                     *v = 0;
-                if (StarRec_PAL_strcmp(token, nameNoInput) == 0)
+                if (StarRec_PAL_strcmp(token, SSE_NOINPUT_STR) == 0)
                     *v |= 1;
-                else if (StarRec_PAL_strcmp(token, nameInput0) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_INPUT0_STR) == 0)
                     *v |= 2;
-                else if (StarRec_PAL_strcmp(token, nameInput1) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_INPUT1_STR) == 0)
                     *v |= 4;
-                else if (StarRec_PAL_strcmp(token, nameInput2) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_INPUT2_STR) == 0)
                     *v |= 8;
-                else if (StarRec_PAL_strcmp(token, nameInput3) == 0)
+                else if (StarRec_PAL_strcmp(token, SSE_INPUT3_STR) == 0)
                     *v |= 16;
                 else
                     ret = 0x10f;

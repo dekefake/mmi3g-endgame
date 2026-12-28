@@ -3,6 +3,18 @@
 #include "framework/core/base/HBError.hpp"
 #include "framework/core/oswrapper/HBSyslog.hpp"
 
+void exitHandlerFunc(void*)
+{
+    HBSyslog::logMsg(0, HBSyslog::CriticalError, "terminating process using exit()");
+    exit(EXIT_FAILURE);
+}
+
+void abortHandlerFunc(void*)
+{
+    HBSyslog::logMsg(0, HBSyslog::CriticalError, "terminating process using abort()");
+    abort();
+}
+
 void HBError::criticalError(Int32 appID, char const* pFmt, ...)
 {
     va_list args;

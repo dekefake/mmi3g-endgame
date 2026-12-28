@@ -1,10 +1,5 @@
-typedef struct {
-    char p[32];
-    int type, f36;
-    short h40;
-} PEntry;
+#include "param_table.h"
 
-extern const PEntry g_params[] __asm__("d_0003b2a0");
 extern unsigned table_lookup(int i);
 extern float level_exp(float);
 extern void fill_one(float *, float, int);
@@ -38,20 +33,20 @@ typedef struct {
 int set_reduction_param(O *o, const int idx, const int size, const void *const buf)
 {
     int ret = 0;
-    const int count = g_params[idx].h40;
+    const int count = g_parameter_table_all[idx].count;
 
     if (o == 0)
         ret = 0x102;
     else if (buf == 0)
         ret = 0x101;
-    else if (size != count * table_lookup(g_params[idx].f36))
+    else if (size != count * table_lookup(g_parameter_table_all[idx].type))
         ret = 0x10e;
-    else if ((g_params[idx].type & 0xfc00) == 0x4000)
+    else if ((g_parameter_table_all[idx].id & 0xfc00) == 0x4000)
         ret = set_smoothing_param(o->f216, idx, size, buf);
     else {
         O *reduction = (O *)(void *)o;
 
-        switch (g_params[idx].type) {
+        switch (g_parameter_table_all[idx].id) {
         case 0x3200: {
             const unsigned short *const p = buf;
 

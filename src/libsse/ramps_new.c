@@ -75,7 +75,7 @@ int ramps_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
             p = *pb;
         }
         if (ret == 0)
-            ret = mem_alloc(m, c->f0, 2, &p->f0);
+            ret = mem_get_elems(m, c->f0, 2, &p->f0);
         if (ret == 0) {
             ret = mem_bytes(m, 104, (void **)pa);
             o = *pa;
@@ -94,7 +94,7 @@ int ramps_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
             o->f56 = 0;
             o->f20 = size;
         }
-        ret = mem_alloc(m, o->f20, 4, &o->f44);
+        ret = mem_get_elems(m, o->f20, 4, &o->f44);
     }
     if (ret == 0 && c->f32 != 0) {
         o->f40 = &c->f32[(int)c->f32[0]];
@@ -120,7 +120,7 @@ int ramps_new(SseMem *m, Cfg *c, Obj **pa, Out **pb)
         ret = mem_scratch(m, o->f12, 8, &o->f48);
     }
     if (ret == 0)
-        ret = mem_alloc(m, o->f12, 8, (void **)&o->f64);
+        ret = mem_get_elems(m, o->f12, 8, (void **)&o->f64);
     if (ret == 0) {
         fill_one(o->f64, 1.0f, o->f12);
         if (get_word(o->f28, &limit) != 0 || limit < o->f8)

@@ -284,7 +284,7 @@ int core_step(Complex **spec, Complex **ref, SseFrame *f, void *o, CoreOut *out)
 int band_monitor(Complex **in, void *s, BandLevels *o);
 int suppressor_step(Complex **rows, int track, void *o, BeamOut *s, float mean, float excess);
 int beam_step(Complex **in, Complex *echo, const void *flags, void *o, float rate, float level, Complex **p);
-int call_17b60(Complex *a, void *s, float *c);
+int run_limiter(Complex *a, void *s, float *c);
 int spectrum_levels(const Complex *spectrum, SseFrame *f, void *t, Levels *out);
 int suppress_run(int count, Stage *s, void *o, Levels *out);
 int mixer_step(Complex **spec, Stage *s, SseFrame *f, void *o, MixOut *out);
@@ -589,11 +589,11 @@ int process_input(SseHandle *h, int k, short **in0, short **in1, short **opt)
         if (cfg->f88 == 2 && cfg->f8c != 1) {
             n = 0;
             if (on0) {
-                call_17b60(spec[0], h->f25c, h->f238[0]->f4);
+                run_limiter(spec[0], h->f25c, h->f238[0]->f4);
                 n = 1;
             }
             if (on1)
-                call_17b60(spec[n], h->f264, h->f238[n]->f4);
+                run_limiter(spec[n], h->f264, h->f238[n]->f4);
         }
         for (i = 0; i < cfg->fec; i++) {
             Stage *const t = &stages[i];

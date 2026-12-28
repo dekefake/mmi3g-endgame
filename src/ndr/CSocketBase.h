@@ -15,6 +15,7 @@ public:
 
     int send(const void *buf, int len) __asm__("FUN_08087dd0");
     int receive(void *buf, int *len) __asm__("FUN_08087f6c");
+    void setAddress(struct sockaddr_in *a, unsigned addr, int port);
     int fd() __asm__("FUN_08088048");
     int setOption(char on) __asm__("FUN_08088058");
     int state() __asm__("FUN_08088098");

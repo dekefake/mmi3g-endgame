@@ -71,6 +71,33 @@ CHBTraceHelper* CHBTraceHelper::getHelperPtr()
     return spThis;
 }
 
+void CHBTraceHelper::setProcessName(char const* pProcessName)
+{
+    if (pProcessName == 0)
+    {
+        pProcessName = "";
+    }
+    delete[] mpProcessName;
+    size_t const len = strlen(pProcessName) + 1;
+    mpProcessName = new char[len];
+    memcpy(mpProcessName, pProcessName, len);
+}
+
+void CHBTraceHelper::requestRegister(char const* pTraceProxyName)
+{
+    if (!isServerCompatibleWith(sRequiredServerVersion))
+    {
+        HBSyslog::logMsg(0, HBSyslog::ExpectedError,
+            "Cannot use trace server: version is '%d.%d.%d', app requires '%d.%d.%d'. Please update!",
+            mTSVersion.getMajor(), mTSVersion.getMinor(), mTSVersion.getPatch(), sRequiredServerVersion.getMajor(),
+            sRequiredServerVersion.getMinor(), sRequiredServerVersion.getPatch());
+    }
+    else if (pTraceProxyName != 0)
+    {
+        sendLogMessage(HBTraceTypes::TRACE_TYPE_MSG, HBTraceTypes::FLASH_LOAD_OK, pTraceProxyName);
+    }
+}
+
 void CHBTraceHelper::loadPersistent()
 {
     if (mpProcessName != 0 && mpPersistence != 0 && mpPersistence != &CHBNullTracePersistence::sInstance)
@@ -109,6 +136,14 @@ void CHBTraceHelper::killPersistent()
         mpPersistence->kill(mpProcessName);
         sendLogMessage(HBTraceTypes::TRACE_TYPE_MSG, HBTraceTypes::FLASH_ERASED, 0);
     }
+}
+
+void CHBTraceHelper::sendCallbackList()
+{
+    CHBTraceMessageData msg(HBTraceTypes::TRACE_MSG_LOG, HBTraceTypes::TRACE_TYPE_MSG, 0);
+    msg.getBodyToWrite().writeString("DoesNotReallyExist", HBTraceTypes::MAX_NAME_SIZE, 0);
+    msg.setTraceDataLen(msg.getBody().size());
+    sendTraceMessage(msg);
 }
 
 void CHBTraceHelper::sendTraceMsg(
@@ -245,6 +280,56 @@ void CHBTraceHelper::setHandler(UInt8 mediaType, tMessageFunction pFunction, cha
                 typeFound = true;
             }
         }
+    }
+}
+
+bool const CHBTraceHelper::isServerCompatibleWith(CHBVersion const& requiredVersion)
+{
+    return mTSVersion.isCompatible(requiredVersion);
+}
+
+void CHBTraceHelper::initialize(Int32 argc, char const* const* argv, bool doStore)
+{
+    for (Int32 i = 1; i < argc; ++i)
+    {
+        char fileName[256];
+        if (strncmp(argv[i], "--tp=", 5) == 0)
+        {
+            if (sscanf(argv[i] + 5, "%255s", fileName) == 1)
+            {
+                mPersistenceLoadOrder.push_back(CHBString(fileName));
+            }
+        }
+        else if (strcmp(argv[i], "--bp") == 0)
+        {
+            loadPersistent();
+        }
+    }
+    if (doStore)
+    {
+        storePersistent();
+    }
+}
+
+void CHBTraceHelper::executeCmd(UInt32 command, Int32 value)
+{
+    switch (command)
+    {
+    case 0:
+        sendCallbackList();
+        break;
+    case 1:
+        loadPersistent();
+        break;
+    case 2:
+        storePersistent();
+        break;
+    case 3:
+        killPersistent();
+        break;
+    default:
+        printf("Unknown command %d:%d\n", command, value);
+        break;
     }
 }
 

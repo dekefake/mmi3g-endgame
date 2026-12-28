@@ -18,7 +18,7 @@ extern int read_type_list(Rd *c, int k, int count, signed char *types, int *out)
 extern int reader_magic(Rd *c, int sum);
 static int read_typed(MStream *s, int count, signed char *types, int *vals, char *base, int *psum, int *psum2, int *rem);
 
-int read_types(Rd *c, int count, signed char *types, int *vals, char *e)
+int read_typed_data(Rd *c, int count, signed char *types, int *vals, char *e)
 {
     int len;
     int sum;

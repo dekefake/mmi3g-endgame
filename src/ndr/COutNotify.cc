@@ -1,8 +1,5 @@
-/* asmtree-syms: _ZTV10COutNotify=0x0808f918 _ZN10COutNotifyC1EiPKcS1_=0x0805f284 _ZN10COutNotifyC2EiPKcS1_=0x0805f2d0 _ZN10COutNotifyD0Ev=0x0805f0bc _ZN10COutNotifyD1Ev=0x0805f148 _ZN10COutNotifyD2Ev=0x0805f1cc _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 */
-/* asmtree-syms: _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x0804643c _ZN5TListIP10CIOSObjectED1Ev=0x08046194 _ZN5TListIP10CIOSObjectE3addEiS1_=0x08046334 _ZN5TListIP10CIOSObjectE6removeEiS1_=0x08045a28 _ZN5TListIP10CIOSObjectE5countEv=0x08045b0c _ZN5TListIP10CIOSObjectE5objAtEi=0x08045b1c _ZN5TListIP10CIOSObjectE5clearEv=0x08046154 */
+/* asmtree-syms: _ZTV10COutNotify=0x0808f918 _ZN10COutNotifyC1EiPKcS1_=0x0805f284 _ZN10COutNotifyC2EiPKcS1_=0x0805f2d0 _ZN10COutNotifyD0Ev=0x0805f0bc _ZN10COutNotifyD1Ev=0x0805f148 _ZN10COutNotifyD2Ev=0x0805f1cc _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x0804643c _ZN5TListIP10CIOSObjectED1Ev=0x08046194 _ZN5TListIP10CIOSObjectE3addEiS1_=0x08046334 _ZN5TListIP10CIOSObjectE6removeEiS1_=0x08045a28 _ZN5TListIP10CIOSObjectE5countEv=0x08045b0c _ZN5TListIP10CIOSObjectE5objAtEi=0x08045b1c _ZN5TListIP10CIOSObjectE5clearEv=0x08046154 */
 #include "COutNotify.h"
-
-extern template class TList<CIOSObject *>;
 
 class CResMgr {
 public:
@@ -41,13 +38,6 @@ void COutNotify::notify(CIOSObject *src, int arg)
     send(v.header(), v.totalSize());
 }
 
-COutNotify::~COutNotify()
-{
-    for (int i = 0; i < mClients.count(); i++)
-        mClients.objAt(i)->removeListener(this);
-    mClients.clear();
-}
-
 int COutNotify::sendData()
 {
     CValue v;
@@ -74,6 +64,13 @@ int COutNotify::sendData()
         checkTimeDbg(t, 1, "Ndr::COutNotify::sendData rest");
     }
     return sent;
+}
+
+COutNotify::~COutNotify()
+{
+    for (int i = 0; i < mClients.count(); i++)
+        mClients.objAt(i)->removeListener(this);
+    mClients.clear();
 }
 
 void COutNotify::addClient(CIOSObject *o)

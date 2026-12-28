@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV15CTransTelBuffer=0x08090e1c _ZN15CTransTelBufferC1Ei=0x08064564 _ZN15CTransTelBufferD1Ev=0x08064448 _ZN15CTransTelBufferD0Ev=0x080643c8 _ZN9CTransTelC1Eiii=0x08064754 _ZN9CTransTelD1Ev=0x08064a24 _ZN6CMutexC1EPKc=0x08081f10 _ZN6CMutexD1Ev=0x08081ffc _ZN3Ndr11TCollectionD1Ev=0x080643b4 */
+/* asmtree-syms: _ZTV15CTransTelBuffer=0x08090e1c _ZN15CTransTelBufferC1Ei=0x08064564 _ZN15CTransTelBufferD1Ev=0x08064448 _ZN15CTransTelBufferD0Ev=0x080643c8 _ZN9CTransTelC1Eiii=0x08064754 _ZN9CTransTelD1Ev=0x08064a24 _ZN6CMutexC1EPKc=0x08081f10 _ZN6CMutexD1Ev=0x08081ffc _ZN3Ndr11TCollectionI9CTransTelED1Ev=0x080643b4 _ZN3Ndr11TCollectionI9CTransTelE5clearEv=0x08064374 _ZN3Ndr11TCollectionI9CTransTelE4growERKi=0x080644bc _ZN3Ndr11TCollectionI9CTransTelE4initEPS1_iRKiS5_=0x08064538 _Z41__static_initialization_and_destruction_0ii=0x08064630 _GLOBAL__D_d_0809b544=0x080646b0 _GLOBAL__I_d_0809b544=0x08064694 */
 #include <stdlib.h>
 #include <string.h>
 #include "CIOSObject.h"
@@ -11,15 +11,15 @@ struct TEntry {
     void *obj;
 };
 
-class TCollection {
+template <class T> class TCollection {
 public:
-    TCollection(void *invalid, int x, int initial, int growBy) { init(invalid, x, initial, growBy); }
-    void init(void *invalid, int x, const int &initial, const int &growBy) __asm__("FUN_08064538");
-    int grow(const int &by) __asm__("FUN_080644bc");
-    void clear() __asm__("FUN_08064374");
+    TCollection(T *invalid, int x, int initial, int growBy) { init(invalid, x, initial, growBy); }
+    void init(T *invalid, int x, const int &initial, const int &growBy);
+    int grow(const int &by);
+    void clear();
     ~TCollection();
 
-    void *mInvalid;
+    T *mInvalid;
     int mCount;
     int mCapacity;
     int mGrowBy;
@@ -29,7 +29,7 @@ public:
     TEntry *mData;
 };
 
-void TCollection::init(void *invalid, int x, const int &initial, const int &growBy)
+template <class T> void TCollection<T>::init(T *invalid, int x, const int &initial, const int &growBy)
 {
     mInvalid = invalid;
     mCount = 0;
@@ -42,7 +42,7 @@ void TCollection::init(void *invalid, int x, const int &initial, const int &grow
     grow(initial);
 }
 
-int TCollection::grow(const int &by)
+template <class T> int TCollection<T>::grow(const int &by)
 {
     if (by > 0) {
         int n = mCapacity + by;
@@ -60,7 +60,7 @@ int TCollection::grow(const int &by)
     return -2;
 }
 
-void TCollection::clear()
+template <class T> void TCollection<T>::clear()
 {
     if (mData != 0) {
         free(mData);
@@ -70,14 +70,12 @@ void TCollection::clear()
     mCapacity = 0;
 }
 
-TCollection::~TCollection()
+template <class T> TCollection<T>::~TCollection()
 {
     clear();
 }
 
 }
-
-extern char transTelInvalid __asm__("d_0809b544");
 
 class CTransTel {
 public:
@@ -89,6 +87,8 @@ public:
     int m4;
     int m8;
 };
+
+CTransTel transTelInvalid __asm__("d_0809b544")(0, 0, 0);
 
 class CTransTelBuffer {
 public:
@@ -105,7 +105,7 @@ public:
     int mSize;
     int mNeed;
     int mState;
-    Ndr::TCollection mList;
+    Ndr::TCollection<CTransTel> mList;
     CMutex mMutex;
 };
 
@@ -230,29 +230,4 @@ int CTransTelBuffer::append(int len, const void *data)
         }
     }
     return ret;
-}
-
-void transTelInit(void *t, int a, int b, int c) __asm__("FUN_08064754");
-void transTelExit(void *t) __asm__("FUN_08064a24");
-
-void staticInit(int init, int prio) __asm__("FUN_08064630");
-void globalInit() __asm__("FUN_08064694");
-void globalExit() __asm__("FUN_080646b0");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        transTelInit(&transTelInvalid, 0, 0, 0);
-    if (int c = (prio == 0xffff) & (init == 0))
-        transTelExit(&transTelInvalid);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

@@ -11,6 +11,7 @@ extern "C" void doCheapFatalError(UInt32 lineNr, char const* fileName);
 namespace HBError
 {
 void criticalError(Int32 appID, char const* pFmt, ...) __attribute__((noreturn));
+void reportOSError(Int32 appID, Int32 errorCode, char const* pMsg);
 void fatalError(Int32 appID, char const* pMsg) __attribute__((noreturn));
 }
 

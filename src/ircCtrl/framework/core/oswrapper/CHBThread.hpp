@@ -119,8 +119,23 @@ private:
     static CHBThreadParam const sInvalidThreadParam;
 
     HBOSTypes::ThreadContextID const getContextIndex();
+    char const* getName();
+    void run(IHBRunnable& runnable);
+    void prepareForTerminate();
+    void wakeup();
+    void writeThreadInfo(HBOSTypes::SHBThreadInfo& info) const;
+    bool start(void* pArgs);
+    static HBOSTypes::ErrorCode setCurrent(CHBThread* pThread);
+    static bool setOSPriority(HBOSTypes::ThreadPriority prio, HBOSTypes::ThreadContextID contextID);
+    static void runThreadProc(void* pArgs);
+    static void* startThreadProc(void* p);
     static CHBThreadLocalStorage::TLSEntry* getTLSEntry(Int32 idx);
     static CHBThread* getCurrentThread();
+    bool doSetOSPriority(HBOSTypes::ThreadPriority prio);
+    CHBThread(char const* pName, HBOSTypes::SHBThreadParam const& param, CHBWDog::TimerHandle watchdogTimerHandle,
+        HBTimer::SHBTimerServer& timerServer, CHBWatchdogHandler::CLIENT_CHANNEL_HANDLE const& errorChannel,
+        bool watchdogEnabled, Int32 watchdogWarningLevel, HBOSTypes::ProcessContextID processContextID,
+        HBOSTypes::ThreadContextID const threadContextID);
     ~CHBThread();
     CHBThread(CHBThread const&);
     CHBThread& operator=(CHBThread const&);

@@ -1,48 +1,11 @@
 #include "sse.h"
+#include "value_names.h"
+#include "value_text.h"
 
-extern const char nameGainAndShape[] __asm__("d_0003cc68");
-extern const char nameGainOnly[] __asm__("d_0003cc78");
-extern const char nameInput3[] __asm__("d_0003cc84");
-extern const char nameInput2[] __asm__("d_0003cc90");
-extern const char nameInput1[] __asm__("d_0003cc9c");
-extern const char nameInput0[] __asm__("d_0003cca8");
-extern const char nameNoInput[] __asm__("d_0003ccb4");
-extern const char nameHFETime[] __asm__("d_0003ccc0");
-extern const char nameHFEFreq[] __asm__("d_0003cccc");
-extern const char nameLookAheadLimit[] __asm__("d_0003ccd8");
-extern const char nameHardLimit[] __asm__("d_0003ccec");
-extern const char nameCombined[] __asm__("d_0003ccfc");
-extern const char nameMultiChannel[] __asm__("d_0003cd08");
-extern const char nameSingleChannel[] __asm__("d_0003cd18");
-extern const char nameFixedMix[] __asm__("d_0003cd2c");
-extern const char nameAgileMix[] __asm__("d_0003cd38");
-extern const char nameStickyMix[] __asm__("d_0003cd44");
-extern const char nameMethodCc[] __asm__("d_0003cd54");
-extern const char nameMethodB[] __asm__("d_0003cd60");
-extern const char nameDualMicAdapt1[] __asm__("d_0003cd6c");
-extern const char nameDualMicFix[] __asm__("d_0003cd80");
-extern const char nameAdaptiveBeam2[] __asm__("d_0003cd90");
-extern const char nameAdaptiveBeam1[] __asm__("d_0003cda4");
-extern const char nameFilterSumBeam[] __asm__("d_0003cdb8");
-extern const char nameDelaySumBeam[] __asm__("d_0003cdcc");
-extern const char nameAcousticEchoPos2[] __asm__("d_0003cddc");
-extern const char nameAcousticEchoPos1[] __asm__("d_0003cdf0");
-extern const char namePassThroughVR[] __asm__("d_0003ce04");
-extern const char namePassThroughHF[] __asm__("d_0003ce18");
-extern const char namePassThrough[] __asm__("d_0003ce2c");
-extern const char nameVoiceRecog[] __asm__("d_0003ce3c");
-extern const char nameHandsFree[] __asm__("d_0003ce4c");
-extern const char nameDisabled[] __asm__("d_0003ce5c");
-extern const char nameOff[] __asm__("d_0003ce68");
-extern const char nameOn[] __asm__("d_0003ce70");
-extern const unsigned short g_widths[] __asm__("d_0003b208") __attribute__((visibility("hidden")));
-extern const char g_space[] __asm__("d_0003b254") __attribute__((visibility("hidden")));
-extern const char g_unknown[] __asm__("d_0003b258") __attribute__((visibility("hidden")));
-extern const char g_bar[] __asm__("d_0003b260") __attribute__((visibility("hidden")));
 extern char *StarRec_PAL_strcat(char *dst, const char *src);
 extern char *StarRec_PAL_strcpy(char *dst, const char *src);
 extern unsigned int StarRec_PAL_strlen(const char *s);
-extern char *int_to_text(char *out, unsigned int value, int is_signed);
+extern char *int_print_hex_string(char *out, unsigned int value, int is_signed);
 extern char *byte_to_hex(char *out, unsigned char value);
 extern void format_list(const void *o, unsigned short flag, char *buf);
 
@@ -61,10 +24,10 @@ typedef struct {
         StarRec_PAL_strcat(dst, buf); \
     }
 #define LIST(T, S) \
-    int_to_text(buf, *(const T *)data, S); \
+    int_print_hex_string(buf, *(const T *)data, S); \
     PUT \
     for (i = 1; i < n; i++) { \
-        int_to_text(buf, ((const T *)data)[i], S); \
+        int_print_hex_string(buf, ((const T *)data)[i], S); \
         len += StarRec_PAL_strlen(buf) + 1; \
         JOIN \
     }
@@ -92,7 +55,7 @@ int write_value(const void *data, int type, int n, char *dst, int *plen, unsigne
         else if (type == 25)
             *plen = n;
         else if (type <= 31)
-            *plen = n * (g_widths[type] + 1);
+            *plen = n * (g_value_widths[type] + 1);
         else
             *plen = 0;
         return 0x119a;
@@ -126,13 +89,13 @@ int write_value(const void *data, int type, int n, char *dst, int *plen, unsigne
     case 16: {
         const Pair *const p = data;
 
-        int_to_text(buf, p->a, 0);
+        int_print_hex_string(buf, p->a, 0);
         StarRec_PAL_strcat(buf, g_space);
-        int_to_text(buf + StarRec_PAL_strlen(buf), p->b, 0);
+        int_print_hex_string(buf + StarRec_PAL_strlen(buf), p->b, 0);
         StarRec_PAL_strcat(buf, g_space);
-        int_to_text(buf + StarRec_PAL_strlen(buf), p->c, 1);
+        int_print_hex_string(buf + StarRec_PAL_strlen(buf), p->c, 1);
         StarRec_PAL_strcat(buf, g_space);
-        int_to_text(buf + StarRec_PAL_strlen(buf), p->d, 1);
+        int_print_hex_string(buf + StarRec_PAL_strlen(buf), p->d, 1);
         PUT
         break;
     }
@@ -168,170 +131,170 @@ int write_value(const void *data, int type, int n, char *dst, int *plen, unsigne
     case 19:
         switch (*(const unsigned *)data) {
         case 2:
-            text = nameOn;
+            text = SSE_ON_STR;
             break;
         case 1:
-            text = nameOff;
+            text = SSE_OFF_STR;
             break;
         case 3:
-            text = nameDisabled;
+            text = SSE_DISABLED_STR;
             break;
         default:
-            text = g_unknown;
+            text = g_unknown_value;
         }
         break;
     case 20:
         switch (*(const unsigned *)data) {
         case 1:
-            text = nameHandsFree;
+            text = SSE_HANDSFREE_STR;
             break;
         case 2:
-            text = nameVoiceRecog;
+            text = SSE_VOICERECOG_STR;
             break;
         case 4:
-            text = namePassThrough;
+            text = SSE_PASSTHROUGH_STR;
             break;
         case 5:
-            text = namePassThroughHF;
+            text = SSE_PASSTHROUGHHF_STR;
             break;
         case 6:
-            text = namePassThroughVR;
+            text = SSE_PASSTHROUGHVR_STR;
             break;
         default:
-            text = g_unknown;
+            text = g_unknown_value;
         }
         break;
     case 21:
         switch (*(const unsigned *)data) {
         case 1:
-            text = nameAcousticEchoPos1;
+            text = SSE_ACOUSTIC_ECHO_POS1_STR;
             break;
         case 2:
-            text = nameAcousticEchoPos2;
+            text = SSE_ACOUSTICECHO_POS2_STRING;
             break;
         default:
-            text = g_unknown;
+            text = g_unknown_value;
         }
         break;
     case 22:
         switch (*(const unsigned *)data) {
         case 1:
-            text = nameDelaySumBeam;
+            text = SSE_DELAYSUM_STR;
             break;
         case 2:
-            text = nameFilterSumBeam;
+            text = SSE_FILTERSUM_STR;
             break;
         case 3:
-            text = nameAdaptiveBeam1;
+            text = SSE_ADAPT_BEAM1_NAME;
             break;
         case 4:
-            text = nameAdaptiveBeam2;
+            text = SSE_ADAPTBEAM2_STR;
             break;
         case 5:
-            text = nameDualMicFix;
+            text = SSE_DUALMICFIX_STR;
             break;
         case 6:
-            text = nameDualMicAdapt1;
+            text = SSE_DUALMICADAPT1_STR;
             break;
         default:
-            text = g_unknown;
+            text = g_unknown_value;
         }
         break;
     case 23:
         switch (*(const unsigned *)data) {
         case 1:
-            text = nameMethodB;
+            text = SSE_METHODB_STR;
             break;
         case 2:
-            text = nameMethodCc;
+            text = SSE_METHODCC_STR;
             break;
         default:
-            text = g_unknown;
+            text = g_unknown_value;
         }
         break;
     case 26:
         switch (*(const unsigned *)data) {
         case 2:
-            text = nameStickyMix;
+            text = SSE_STICKYMIX_STR;
             break;
         case 1:
-            text = nameAgileMix;
+            text = SSE_AGILEMIX_STR;
             break;
         case 3:
-            text = nameFixedMix;
+            text = SSE_FIXEDMIX_STR;
             break;
         default:
-            text = g_unknown;
+            text = g_unknown_value;
         }
         break;
     case 27:
         switch (*(const unsigned *)data) {
         case 1:
-            text = nameSingleChannel;
+            text = SSE_SINGLECHANNELS_NAME;
             break;
         case 2:
-            text = nameMultiChannel;
+            text = SSE_MULTICHANNELMODE_NAME;
             break;
         case 3:
-            text = nameCombined;
+            text = SSE_COMBINEDMODE_STR;
             break;
         default:
-            text = g_unknown;
+            text = g_unknown_value;
         }
         break;
     case 28:
         switch (*(const unsigned *)data) {
         case 1:
-            text = nameHardLimit;
+            text = SSE_HARDLIMIT_STR;
             break;
         case 2:
-            text = nameLookAheadLimit;
+            text = SSE_LOOKAHEADLIMIT_STR;
             break;
         default:
-            text = g_unknown;
+            text = g_unknown_value;
         }
         break;
     case 30:
         switch (*(const unsigned *)data) {
         case 1:
-            text = nameHFEFreq;
+            text = SSE_HFEFREQ_STR;
             break;
         case 2:
-            text = nameHFETime;
+            text = SSE_HFETIME_STR;
             break;
         default:
-            text = g_unknown;
+            text = g_unknown_value;
         }
         break;
     case 31:
         switch (*(const unsigned *)data) {
         case 1:
-            text = nameGainOnly;
+            text = SSE_GAINONLY_STR;
             break;
         case 2:
-            text = nameGainAndShape;
+            text = SSE_GAINANDSHAPE_STR;
             break;
         default:
-            text = g_unknown;
+            text = g_unknown_value;
         }
         break;
     case 24:
-        text = g_unknown;
+        text = g_unknown_value;
         break;
     case 29: {
         const int v = *(const int *)data;
 
         if (v == 0)
-            text = g_unknown;
+            text = g_unknown_value;
         else if (v == 1)
-            text = nameNoInput;
+            text = SSE_NOINPUT_STR;
         else {
             buf[0] = 0;
             if (v & 2)
-                StarRec_PAL_strcat(buf, nameInput0);
-            FLAG(4, nameInput1)
-            FLAG(8, nameInput2)
-            FLAG(16, nameInput3)
+                StarRec_PAL_strcat(buf, SSE_INPUT0_STR);
+            FLAG(4, SSE_INPUT1_STR)
+            FLAG(8, SSE_INPUT2_STR)
+            FLAG(16, SSE_INPUT3_STR)
             PUT
         }
         break;

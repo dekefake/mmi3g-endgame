@@ -1,4 +1,4 @@
-extern void pool_free(void *a, void *b);
+extern void memory_free_area(void *a, void *b);
 
 void free_all2(void *a, int n, int m, void ***arr)
 {
@@ -8,9 +8,9 @@ void free_all2(void *a, int n, int m, void ***arr)
         for (i = 0; i < n; i++)
             if (arr[i] != 0) {
                 for (j = 0; j < m; j++)
-                    pool_free(a, arr[i][j]);
-                pool_free(a, arr[i]);
+                    memory_free_area(a, arr[i][j]);
+                memory_free_area(a, arr[i]);
             }
-        pool_free(a, arr);
+        memory_free_area(a, arr);
     }
 }

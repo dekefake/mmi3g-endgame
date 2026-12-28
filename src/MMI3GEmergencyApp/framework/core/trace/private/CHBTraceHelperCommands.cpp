@@ -22,8 +22,9 @@ void CHBTraceHelper::callCallback(CHBTraceCommand const& command)
     }
 }
 
-void CHBTraceHelper::handleCommand(UInt32 command, UInt32 value)
+void CHBTraceHelper::executeCmd(UInt32 command, Int32 data)
 {
+    UInt32 value = data;
     switch (command)
     {
     case HBTraceTypes::IPC_CODE_GET_PROCESS_INFO:
@@ -41,8 +42,8 @@ void CHBTraceHelper::handleCommand(UInt32 command, UInt32 value)
     case HBTraceTypes::IPC_CODE_SET_FILTER_RANGE:
     {
         Int16 firstID = value;
-        UInt16 data = value >> 16;
-        mScopeManager.setFilterRange(firstID, firstID + (data >> 8) - 1, data);
+        UInt16 range = value >> 16;
+        mScopeManager.setFilterRange(firstID, firstID + (range >> 8) - 1, range);
         break;
     }
     case HBTraceTypes::IPC_CODE_SET_MEDIA:
@@ -54,8 +55,8 @@ void CHBTraceHelper::handleCommand(UInt32 command, UInt32 value)
     case HBTraceTypes::IPC_CODE_SET_MEDIA_RANGE:
     {
         Int16 firstID = value;
-        UInt16 data = value >> 16;
-        mScopeManager.setMediaRange(firstID, firstID + (data >> 8) - 1, data);
+        UInt16 range = value >> 16;
+        mScopeManager.setMediaRange(firstID, firstID + (range >> 8) - 1, range);
         break;
     }
     case HBTraceTypes::IPC_CODE_GET_CALLBACK_COUNT:

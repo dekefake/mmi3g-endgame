@@ -1,14 +1,12 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV10CIOSSocket=0x0808fc1c _ZN10CIOSSocketC1Ei=0x0805fdec _ZN10CIOSSocketC1Eii=0x0805fe4c _ZN10CIOSSocketD1Ev=0x0805feb4 _ZN10CIOSSocketD0Ev=0x0805ff34 _ZN10COutNotifyC2EiPKcS1_=0x0805f2d0 _ZN10COutNotifyD2Ev=0x0805f1cc */
+/* asmtree-syms: _ZTV10CIOSSocket=0x0808fc1c _ZN10CIOSSocketC1Ei=0x0805fdec _ZN10CIOSSocketC1Eii=0x0805fe4c _ZN10CIOSSocketD1Ev=0x0805feb4 _ZN10CIOSSocketD0Ev=0x0805ff34 _ZN10COutNotifyC2EiPKcS1_=0x0805f2d0 _ZN10COutNotifyD2Ev=0x0805f1cc _Z41__static_initialization_and_destruction_0ii=0x080605d8 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b508=0x08060670 _GLOBAL__I_d_0809b508=0x08060654 */
 /* asmtree-syms: _ZN11CSocketBaseC1Ei=0x08087d10 _ZN11CSocketBaseD1Ev=0x08087f20 _ZN9CMsgQueueC1Ei=0x08064564 _ZN9CMsgQueueD1Ev=0x08064448 _ZN7CIOSMsgC1EiiiRK6CValue=0x080647e0 _ZN7CIOSMsgD1Ev=0x08064a24 _ZN7CIOSMsgC1Eiii=0x08064754 _ZN6CValueC1EjPKvi=0x08048894 _ZN6CValueD1Ev=0x08046a20 */
 #include <stdlib.h>
 #include "CIOSSocket.h"
 #include "CTrace.h"
 
-extern template class TList<CIOSObject *>;
-
-extern CClassInfo iosSocketClass __asm__("d_0809b504");
-extern int iosSocketType __asm__("d_0809b508");
+int iosSocketType __asm__("d_0809b508") = newType();
+CClassInfo iosSocketClass __asm__("d_0809b504")("CIOSSocket");
 
 const char *CIOSSocket::className()
 {
@@ -197,28 +195,4 @@ int CIOSSocket::isA(const void *type)
     if (type == &iosSocketType)
         return 1;
     return CIOSObject::isA(type);
-}
-
-void staticInit(int init, int prio) __asm__("FUN_080605d8");
-void globalInit() __asm__("FUN_08060654");
-void globalExit() __asm__("FUN_08060670");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        iosSocketType = newType();
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&iosSocketClass, "CIOSSocket");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&iosSocketClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

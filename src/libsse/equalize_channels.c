@@ -1,6 +1,6 @@
 #include "sse.h"
 extern void mag2_sum(float *acc, const Complex *src, int n);
-extern void complex_scale(Complex *, const Complex *, int, float);
+extern void complex_scale_vec(Complex *, const Complex *, int, float);
 void equalize_channels(Complex **dst, Complex **src, float **gain, float **power, float level, float *rate, int *count, const unsigned short *edges, const int n)
 {
     float tmp[4];
@@ -63,7 +63,7 @@ void equalize_channels(Complex **dst, Complex **src, float **gain, float **power
                     d[k].im = s[k].im * g;
                 }
             } else
-                complex_scale(d + edges[b], s + edges[b], edges[b + 1] - edges[b], g);
+                complex_scale_vec(d + edges[b], s + edges[b], edges[b + 1] - edges[b], g);
         }
     }
 }

@@ -25,7 +25,7 @@ public:
     void GetTemps(int *tmin, int *temp, int *tmax) __asm__("FUN_08073ed0");
     void GetCoeffs(float *c0, float *c1, float *c2, float *c3) __asm__("FUN_08073ef2");
     int Update(float bias) __asm__("FUN_08073f98");
-    int IsValid() __asm__("FUN_080741b8");
+    __attribute__((noinline)) int IsValid() __asm__("FUN_080741b8");
 
     float mBias;
     int mValid;

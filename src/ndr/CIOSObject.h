@@ -7,45 +7,45 @@
 
 class CIOSObject;
 
-struct TListEntry {
-    TListEntry(int k, int a, CIOSObject *o) : key(k), arg(a), obj(o) {}
+template <class T> struct TListEntry {
+    TListEntry(int k, int a, T o) : key(k), arg(a), obj(o) {}
 
     int key;
     int arg;
-    CIOSObject *obj;
+    T obj;
 };
 
-class TList2 {
+template <class T> class TList2 {
 public:
-    TList2(CIOSObject *invalid, const int &initial, const int &grow) __asm__("FUN_08045358");
+    TList2(T invalid, const int &initial, const int &grow);
     virtual ~TList2();
-    virtual int add(int key, CIOSObject *obj, int arg) __asm__("FUN_08045204");
-    virtual int remove(CIOSObject *obj, int arg) __asm__("FUN_08044ad8");
-    virtual int remove(int key, CIOSObject *obj, int arg) __asm__("FUN_08045528");
-    virtual int removeChecked(int i) __asm__("FUN_08044bce");
-    virtual int replace(CIOSObject *obj, int arg) __asm__("FUN_0804555e");
-    virtual int replace(int key, CIOSObject *obj, int arg) __asm__("FUN_080455ac");
-    virtual int findKey(int key) __asm__("FUN_080455ec");
-    virtual int find(CIOSObject *obj) __asm__("FUN_08044b94");
-    virtual CIOSObject *objOfKey(int key) __asm__("FUN_08045622");
-    virtual CIOSObject *objAt(int i) __asm__("FUN_08044ca0");
-    virtual int keyAt(int i) __asm__("FUN_08045662");
-    virtual int argAt(int i) __asm__("FUN_08044cce");
-    virtual int count() __asm__("FUN_08044c90");
-    virtual void clear() __asm__("FUN_08044fd8");
-    virtual int find(int key, CIOSObject *obj, int arg) __asm__("FUN_08045144");
-    virtual void removeAt(int i) __asm__("FUN_08045404");
-    virtual void setArg(int i, int arg) __asm__("FUN_08045690");
+    virtual int add(int key, T obj, int arg);
+    virtual int remove(T obj, int arg);
+    virtual int remove(int key, T obj, int arg);
+    virtual int removeChecked(int i);
+    virtual int replace(T obj, int arg);
+    virtual int replace(int key, T obj, int arg);
+    virtual int findKey(int key);
+    virtual int find(T obj);
+    virtual T objOfKey(int key);
+    virtual T objAt(int i);
+    virtual int keyAt(int i);
+    virtual int argAt(int i);
+    virtual int count();
+    virtual void clear();
+    virtual int find(int key, T obj, int arg);
+    virtual void removeAt(int i);
+    virtual void setArg(int i, int arg);
 
-    void init(const int &initial, const int &grow) __asm__("FUN_08045338");
-    int grow(const int &by) __asm__("FUN_08045190");
-    int freeIndex() __asm__("FUN_08044fc0");
+    void init(const int &initial, const int &grow);
+    int grow(const int &by);
+    int freeIndex();
 
-    CIOSObject *mInvalid;
+    T mInvalid;
     int mCount;
     int mCapacity;
     int mGrowBy;
-    TListEntry *mData;
+    TListEntry<T> *mData;
     int m24;
 };
 
@@ -56,8 +56,6 @@ public:
     const char *mName;
 };
 
-void classInfoInit(CClassInfo *info, const char *name) __asm__("FUN_080467e8");
-void classInfoExit(CClassInfo *info) __asm__("FUN_080467f8");
 extern int typeCount __asm__("d_080994c8");
 
 inline int newType()
@@ -118,7 +116,7 @@ public:
 
     int setIn(const CValue &v, int mode) __asm__("FUN_08044e7c");
 
-    TList2 mListeners;
+    TList2<CIOSObject *> mListeners;
     int mId;
     CValue mName;
     CValue m52;

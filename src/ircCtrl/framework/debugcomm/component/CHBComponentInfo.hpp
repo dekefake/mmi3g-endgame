@@ -28,6 +28,8 @@ public:
     static CHBComponentInfo const& getNull();
     static CHBComponentInfo const& getComponentInfo(HBComponentReference const& reference);
     static CHBComponentInfo const& getCurrent();
+    bool isRegistryAccessRejected(Int32 pos) const;
+    static bool checkLogDevDeclaration(UInt32 fBlockID);
 
 private:
     CHBComponentInfo(char const* pName);

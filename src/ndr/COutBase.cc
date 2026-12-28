@@ -34,16 +34,16 @@ struct OutMsg {
 
 unsigned short sensorMsgSize(const void *msg, int n) __asm__("FUN_0807cd34");
 
-extern const char coldMsg[] __asm__("d_0808fb94");
 extern int gOldGyrCalc __asm__("d_08099558");
-extern int gGyrSumFactor __asm__("d_080997a8");
-extern unsigned short gGyrLastDt __asm__("d_080997ac");
-extern unsigned short gGyrLastCount __asm__("d_080997ae");
+unsigned short gGyrLastCount __asm__("d_080997ae") = 0;
+unsigned short gGyrLastDt __asm__("d_080997ac") = 0;
+int gGyrSumFactor __asm__("d_080997a8") = 0;
 
 class COutBase : public CContainer {
 public:
     COutBase(int id, const char *name, const char *b);
     virtual ~COutBase();
+    static const char *typeName();
     virtual void notify(CIOSObject *src, int arg) __asm__("FUN_0805fc00");
     virtual void send(const void *data, unsigned short len) __asm__("FUN_0805f3e0");
 
@@ -66,6 +66,17 @@ public:
     unsigned short mA0;
     int mA4;
 };
+
+
+extern CClassInfo containerClass __asm__("d_0809ac90");
+
+const char *COutBase::typeName()
+{
+    const char *n = containerClass.mName;
+    if (n == 0)
+        n = "unknown";
+    return n;
+}
 
 COutBase::COutBase(int id, const char *name, const char *b)
     : CContainer(id, name, b)
@@ -134,46 +145,6 @@ int COutBase::sendGps(CValue &v)
         debugInfo("processNavGPS, wrong sensorUnion.mTypeid = %i)\n", m.type);
     }
     send(&m, n);
-    return 1;
-}
-
-int COutBase::sendTemp(CValue &v)
-{
-    OutMsg m;
-    int count = 0;
-    m.type = 22;
-    CValueIter it(v);
-    it.reset(1);
-    do {
-        int key = 0;
-        CValue e = it.next(&key);
-        if (key == 0x20307) {
-            if (e.type() == 9)
-                memcpy(&count, e.payload(), 4);
-            if (count != 8)
-                debugStd("arraySize temperature error = %i)\n", count);
-            short t = e.at(0).shortValue();
-            m.w[1] = toTemp(t);
-            m.w[2] = 1;
-            send(&m, sizeof(m));
-            e.at(1).shortValue();
-            t = e.at(2).shortValue();
-            m.w[1] = toTemp(t);
-            m.w[2] = 0;
-        } else if (key == 0x20316) {
-            m.w[0] = e.ushortValue();
-        }
-    } while (!it.done());
-    send(&m, 10);
-    return 1;
-}
-
-int COutBase::sendRaw(CValue &v)
-{
-    OutMsg m;
-    m.type = 5;
-    v.get(0x104, m.w);
-    send(&m, sensorMsgSize(&m, 4));
     return 1;
 }
 
@@ -251,8 +222,48 @@ unsigned short COutBase::toTemp(int t)
     if (t >= -400)
         r = t + 400;
     else
-        debugStd(coldMsg, t);
+        debugStd("to cold for msq (under -40\260C!) %i)\n", t);
     return r;
+}
+
+int COutBase::sendTemp(CValue &v)
+{
+    OutMsg m;
+    int count = 0;
+    m.type = 22;
+    CValueIter it(v);
+    it.reset(1);
+    do {
+        int key = 0;
+        CValue e = it.next(&key);
+        if (key == 0x20307) {
+            if (e.type() == 9)
+                memcpy(&count, e.payload(), 4);
+            if (count != 8)
+                debugStd("arraySize temperature error = %i)\n", count);
+            short t = e.at(0).shortValue();
+            m.w[1] = toTemp(t);
+            m.w[2] = 1;
+            send(&m, sizeof(m));
+            e.at(1).shortValue();
+            t = e.at(2).shortValue();
+            m.w[1] = toTemp(t);
+            m.w[2] = 0;
+        } else if (key == 0x20316) {
+            m.w[0] = e.ushortValue();
+        }
+    } while (!it.done());
+    send(&m, 10);
+    return 1;
+}
+
+int COutBase::sendRaw(CValue &v)
+{
+    OutMsg m;
+    m.type = 5;
+    v.get(0x104, m.w);
+    send(&m, sensorMsgSize(&m, 4));
+    return 1;
 }
 
 void COutBase::notify(CIOSObject *src, int arg)
@@ -293,4 +304,3 @@ void COutBase::notify(CIOSObject *src, int arg)
         break;
     }
 }
-

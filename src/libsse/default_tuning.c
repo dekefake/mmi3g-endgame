@@ -107,7 +107,7 @@ typedef struct {
     short fb4;
 } Tuning;
 
-extern const int offsets[] __asm__("d_00034e8c") __attribute__((visibility("hidden")));
+static const int offsets[] = { 2, 8, 270, 430, 640, 890, 1190, 1540, 2050, 2650 };
 
 int default_tuning(const SseConfig *c, Tuning *p)
 {

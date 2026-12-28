@@ -4,11 +4,12 @@
 #include <fcntl.h>
 #include <sys/slog.h>
 
-extern int consoleFd __asm__("d_0809a918");
 extern int consoleChar __asm__("d_080997e8");
-extern int mcStop __asm__("d_0809a91c");
-extern int mcOpenWarned __asm__("d_0809a924");
-extern int mcRootWarned __asm__("d_0809a928");
+int mcRootWarned __asm__("d_0809a928") = 0;
+int mcOpenWarned __asm__("d_0809a924") = 0;
+int lineLen __asm__("d_0809a920") = 0;
+int mcStop __asm__("d_0809a91c") = 0;
+int consoleFd __asm__("d_0809a918") = -1;
 unsigned mcNow(void) __asm__("FUN_0806f120");
 const char *mcRoot(void) __asm__("FUN_0806d77c");
 unsigned mcRootLen(void) __asm__("FUN_0806d794");

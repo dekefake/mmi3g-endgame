@@ -1,6 +1,10 @@
 #include <errno.h>
+#include <process.h>
+#include <pthread.h>
 #include <stdio.h>
+#include <string.h>
 #include <sys/neutrino.h>
+#include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
 #include "framework/core/base/HBError.hpp"
@@ -45,6 +49,21 @@ HBOSTypes::PID HBOperatingSystem::getCurrentPID()
     return getpid();
 }
 
+HBOSTypes::PROCESS_HANDLE HBOperatingSystem::spawnProcess(char const* pExecutableName, char const* pArg)
+{
+    HBOSTypes::PROCESS_HANDLE result = spawnlp(P_NOWAIT, pExecutableName, pExecutableName, pArg, 0);
+    if (result == -1)
+    {
+        UInt32 const siz = strlen(pExecutableName) + 3;
+        char* pExe = new char[siz];
+        strcpy(pExe, "./");
+        strcat(pExe, pExecutableName);
+        result = spawnlp(P_NOWAIT, pExe, pExe, pArg, 0);
+        delete[] pExe;
+    }
+    return result;
+}
+
 Int32 HBOperatingSystem::vsnprintf(char* buf, Int32 count, char const* format, va_list arg)
 {
     Int32 ret = 0;
@@ -59,4 +78,36 @@ Int32 HBOperatingSystem::vsnprintf(char* buf, Int32 count, char const* format, v
         }
     }
     return ret;
+}
+
+void HBOperatingSystem::setThreadName(char const* name)
+{
+    Int32 const errCode = pthread_setname_np(0, name);
+    if (errCode != 0)
+    {
+        char const* msg = name != 0 ? "cannot set thread name" : "cannot reset thread name";
+        HBError::reportOSError(0, errCode, msg);
+    }
+}
+
+Int32 HBOperatingSystem::waitForProcesses(THBVector<Int32>& processHandles)
+{
+    TRACE_SCOPE(framework_core_oswrapper_HBOperatingSystem_waitForProcesses);
+    Int32 exitStatus = 0;
+    while (processHandles.size() > 0)
+    {
+        Int32 status = 0;
+        Int32 const pid = wait(&status);
+        if (pid == -1)
+        {
+            processHandles.clear();
+        }
+        else
+        {
+            localTraceServerScope.sendFormattedMessage("process %d has terminated with exit code %d", pid, status);
+            processHandles.remove(pid);
+            exitStatus |= status;
+        }
+    }
+    return exitStatus;
 }

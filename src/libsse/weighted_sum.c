@@ -1,7 +1,7 @@
 #include "sse.h"
 
 extern void fill_float(Complex *p, float v, int n);
-extern void copy_complex(Complex *dst, const Complex *src, int n);
+extern void cvec_dup_array(Complex *dst, const Complex *src, int n);
 
 void weighted_sum(const int rows, Complex *const *const src, Complex *const dst, float *const *const weight, const int n,
     const int total)
@@ -20,5 +20,5 @@ void weighted_sum(const int rows, Complex *const *const src, Complex *const dst,
         }
     }
     if (rest > 0)
-        copy_complex(dst + n, src[0] + n, rest);
+        cvec_dup_array(dst + n, src[0] + n, rest);
 }

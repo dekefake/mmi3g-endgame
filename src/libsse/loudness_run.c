@@ -7,7 +7,7 @@ typedef struct {
     float f60, f64, f68, f72, f76, f80, f84, f88, f92, f96, f100, f104, f108, f112, f116, f120, f124, f128, f132, f136, f140, f144, f148, f152, f156, f160, f164, f168, f172, f176, f180, f184, f188, f192, f196, f200, f204, f208, f212, f216, f220, f224;
 } Obj;
 
-extern void biquad(void *s, const void *c, float *x, int n);
+extern void iir_float(void *s, const void *c, float *x, int n);
 #define ABS(x) ((x) > 0.0f ? (x) : -(x))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 static __inline__ float larger(float a, float b)
@@ -25,7 +25,7 @@ void loudness_run(float *x, Obj *o)
     float a;
 
     StarRec_PAL_memcpy(o->f40, x, n * 4);
-    biquad(o->f24, o->f20, o->f40, n);
+    iir_float(o->f24, o->f20, o->f40, n);
     pos = o->f52;
     for (i = 0; i < n; i++)
         o->f36[i] = o->f40[i] * o->f44[pos++];
@@ -36,7 +36,7 @@ void loudness_run(float *x, Obj *o)
             pos -= o->f48;
     }
     o->f52 = pos;
-    biquad(o->f32, o->f28, o->f36, n);
+    iir_float(o->f32, o->f28, o->f36, n);
     k = o->f4;
     if (k > n)
         k = n;
@@ -118,7 +118,7 @@ void loudness_run(float *x, Obj *o)
         }
         o->f8++;
     }
-    biquad(o->f16, o->f12, o->f40, n);
+    iir_float(o->f16, o->f12, o->f40, n);
     for (i = 0; i < n; i++)
         x[i] += o->f40[i];
 }

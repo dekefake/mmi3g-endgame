@@ -1,6 +1,10 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV11CTimeAccess=0x0808ae70 _ZN11CTimeAccessC1EiPKcS1_ii=0x08043894 _ZN11CTimeAccessD1Ev=0x08043614 _ZN11CTimeAccessD0Ev=0x08043678 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c */
+/* asmtree-syms: _ZTV11CTimeAccess=0x0808ae70 _ZN11CTimeAccessC1EiPKcS1_ii=0x08043894 _ZN11CTimeAccessD1Ev=0x08043614 _ZN11CTimeAccessD0Ev=0x08043678 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _Z41__static_initialization_and_destruction_0ii=0x08043e70 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_080994ac=0x08043f3c _GLOBAL__I_d_080994ac=0x08043f20 */
 /* asmtree-syms: _ZN10CTimerListC1ERKiS1_i=0x08043a08 _ZN6CMutexC1Ei=0x08081f74 _ZN6CMutexD1Ev=0x08081ffc */
+#include <pthread.h>
+#include <time.h>
+#include <sys/neutrino.h>
+#include <sys/syspage.h>
 #include <stdlib.h>
 #include <string.h>
 #include "CContainer.h"
@@ -56,16 +60,22 @@ public:
     int mPoll;
 };
 
-extern CClassInfo timeAccessClass __asm__("d_0809abac");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 extern CClassInfo containerClass __asm__("d_0809ac90");
 extern CClassInfo iosObjectClass __asm__("d_0809abf8");
 extern CIOSErrorObject errorObject __asm__("d_0809ac10");
-extern int invalidTimer __asm__("d_080994ac");
-extern CTimerList timerList __asm__("d_0809abb0");
+int invalidTimer __asm__("d_080994ac") = -1;
+CTimerList timerList __asm__("d_0809abb0")(50, 25, -1);
+CClassInfo timeAccessClass __asm__("d_0809abac")("CTimeAccess");
 extern int nextTimerId __asm__("d_0809aba8");
 unsigned getTime(unsigned div) __asm__("FUN_0804370c");
 void sleepMs(unsigned ms) __asm__("FUN_080822f8");
+
+int debugPrint2(const char *fmt, ...) __asm__("FUN_08044544");
+extern struct qtime_entry *gQtime __asm__("d_0809abe4");
+unsigned getTimeMs() __asm__("FUN_0804379c");
+void checkTime(int start, int max, const char *name) __asm__("FUN_080437b8");
+void checkTimeDbg(int start, int max, const char *name) __asm__("FUN_08043840");
 
 CIOSObject *CContainer::cast(const CClassInfo *info)
 {
@@ -98,6 +108,50 @@ CIOSObject *CTimeAccess::cast(const CClassInfo *info)
     if (__builtin_expect(info == &threadOwnerClass, 1))
         return (CIOSObject *)(CThreadOwner *)this;
     return CContainer::cast(info);
+}
+
+unsigned getTime(unsigned div)
+{
+    unsigned long long ns;
+    struct qtime_entry *p = gQtime;
+    if (p == 0)
+        p = gQtime = (struct qtime_entry *)((char *)_syspage_ptr + _syspage_ptr->qtime.entry_off);
+    unsigned long long a, b;
+    do {
+        a = p->nsec;
+        b = p->nsec;
+    } while (b != a);
+    if (p->nsec_inc == 0)
+        goto clock;
+    if (a == (unsigned long long)-1) {
+clock:
+        if (ClockTime_r(CLOCK_MONOTONIC, 0, &ns) != 0)
+            return 0;
+        a = ns;
+    }
+    return a / div;
+}
+
+unsigned getTimeMs()
+{
+    return getTime(1000000);
+}
+
+void checkTime(int start, int max, const char *name)
+{
+    int d = getTime(1000000) - start;
+    if (d > max) {
+        CTrace::instance();
+        CTrace::point(1400, 14);
+        CTrace::log(5, "timeError %s %ldms/%ld/%d\n", name, d, start, pthread_self());
+    }
+}
+
+void checkTimeDbg(int start, int max, const char *name)
+{
+    int d = getTime(1000000) - start;
+    if (d > max)
+        debugPrint2("timeError %s %ldms/%ld\n", name, d, start);
 }
 
 CTimeAccess::CTimeAccess(int id, const char *name, const char *b, int prio, int policy)
@@ -263,31 +317,4 @@ int CTimeAccess::threadRun()
     unlock();
     sleepMs(mPoll);
     return 1;
-}
-
-void timerListInit(CTimerList *list, const int &initial, const int &grow, int timeout) __asm__("FUN_08043a08");
-void staticInit(int init, int prio) __asm__("FUN_08043e70");
-void globalInit() __asm__("FUN_08043f20");
-void globalExit() __asm__("FUN_08043f3c");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        timerListInit(&timerList, 50, 25, -1);
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&timeAccessClass, "CTimeAccess");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&timeAccessClass);
-    if (int c = (prio == 0xffff) & (init == 0))
-        timerList.~CTimerList();
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

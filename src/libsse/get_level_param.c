@@ -1,10 +1,5 @@
-typedef struct {
-    char p[32];
-    int type, f36;
-    short h40;
-} PEntry;
+#include "param_table.h"
 
-extern PEntry g_params[] __asm__("d_0003b2a0");
 extern unsigned table_lookup(int i);
 
 typedef struct {
@@ -15,9 +10,9 @@ typedef struct {
 int get_level_param(const LevelState *state, const int idx, unsigned *size, short *const buf)
 {
     int ret = 0;
-    const PEntry *const entry = &g_params[idx];
-    const int type = entry->type;
-    const int count = entry->h40;
+    const ParamEntry *const entry = &g_parameter_table_all[idx];
+    const int type = entry->id;
+    const int count = entry->count;
 
     if (state == 0)
         ret = 0x102;
@@ -25,7 +20,7 @@ int get_level_param(const LevelState *state, const int idx, unsigned *size, shor
         ret = 0x101;
     else {
         const unsigned have = *size;
-        const int unit = entry->f36;
+        const int unit = entry->type;
         const unsigned need = count * table_lookup(unit);
 
         *size = need;

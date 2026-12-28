@@ -3,6 +3,107 @@
 #include "navutil.h"
 
 void swap16(unsigned short *p) __asm__("FUN_08080846");
+
+void swap32(unsigned long *p) __asm__("FUN_0808086a");
+
+struct BitStream {
+    const unsigned char *p;
+    int ok;
+    unsigned acc;
+    int nbits;
+};
+
+void bitInit(BitStream *s, const unsigned char *p) __asm__("FUN_0808092c");
+
+char *rleDecode(const char *src, char *dst, int size, int *len) __asm__("FUN_08080a12");
+
+char *rleDecode(const char *src, char *dst, int size) __asm__("FUN_08080b00");
+
+struct BitWriter {
+    char *buf;
+    int pos;
+    int size;
+    int ok;
+    int acc;
+    int nbits;
+};
+
+void bitWriterInit(BitWriter *w, char *buf, int size) __asm__("FUN_08080b18");
+
+extern const unsigned short bitMask[17] __asm__("d_08095dc0");
+
+void bitPut(BitWriter *w, int v, int n) __asm__("FUN_08080b4c");
+
+char *bitFinish(BitWriter *w) __asm__("FUN_08080bf8");
+
+char *rleEncode(char *s, int *len) __asm__("FUN_08080c4c");
+
+char *rleEncode(char *s) __asm__("FUN_08080d54");
+
+class Parser {
+public:
+    Parser(const char *buf, unsigned pos, int x);
+    int hex(int n) __asm__("FUN_08080d6c");
+    int dec(int n) __asm__("FUN_08080e06");
+    void setDelims(const char *d) __asm__("FUN_08080e74");
+    void set(const char *buf, unsigned pos, int x) __asm__("FUN_08080e84");
+    void reset() __asm__("FUN_08080f28");
+    int atEnd() __asm__("FUN_08080f58");
+    const char *current() __asm__("FUN_08080f70");
+
+    const char *m_buf;
+    int m_len;
+    int m_pos;
+    const char *m_delims;
+    int m_skip;
+    int m_ok;
+    int m_count;
+    int m_x;
+};
+
+int bitRead(BitStream *s, unsigned long *out, int n) __asm__("FUN_0808094a");
+
+int stricmp(const char *a, const char *b) __asm__("FUN_080807a4");
+int strnicmp(const char *a, const char *b, int n) __asm__("FUN_080807ee");
+
+static inline int toUpper(int c)
+{
+    if (c >= 'a' && c <= 'z')
+        c ^= 0x20;
+    return c;
+}
+
+int stricmp(const char *a, const char *b)
+{
+    int d;
+    for (;;) {
+        unsigned char ca = *a++;
+        int cb = (unsigned char)*b++;
+        ca = toUpper(ca);
+        cb = toUpper(cb);
+        d = ca - cb;
+        if (d != 0 || ca == 0)
+            break;
+    }
+    return d;
+}
+
+int strnicmp(const char *a, const char *b, int n)
+{
+    int d = 0;
+    while (n) {
+        unsigned char ca = *a++;
+        int cb = (unsigned char)*b++;
+        ca = toUpper(ca);
+        cb = toUpper(cb);
+        d = ca - cb;
+        if (d != 0 || ca == 0)
+            break;
+        n--;
+    }
+    return d;
+}
+
 void swap16(unsigned short *p)
 {
     unsigned short t = *p;
@@ -12,7 +113,6 @@ void swap16(unsigned short *p)
     d[1] = s[0];
 }
 
-void swap32(unsigned long *p) __asm__("FUN_0808086a");
 void swap32(unsigned long *p)
 {
     unsigned long t = *p;
@@ -54,14 +154,6 @@ unsigned short getU16(const void *p)
     return v;
 }
 
-struct BitStream {
-    const unsigned char *p;
-    int ok;
-    unsigned acc;
-    int nbits;
-};
-
-void bitInit(BitStream *s, const unsigned char *p) __asm__("FUN_0808092c");
 void bitInit(BitStream *s, const unsigned char *p)
 {
     if (s) {
@@ -72,24 +164,107 @@ void bitInit(BitStream *s, const unsigned char *p)
     }
 }
 
-char *rleDecode(const char *src, char *dst, int size, int *len) __asm__("FUN_08080a12");
+int bitRead(BitStream *s, unsigned long *out, int n)
+{
+    unsigned v;
+    int shift;
 
-char *rleDecode(const char *src, char *dst, int size) __asm__("FUN_08080b00");
+    if (!s)
+        return -1;
+    if (!out || n <= 0 || n > 32 || !s->ok) {
+        s->ok = 0;
+        return -1;
+    }
+    v = 0;
+    shift = 0;
+    for (;;) {
+        int have = s->nbits;
+        unsigned c;
+        if (have >= n) {
+            v |= (s->acc & ((1u << n) - 1)) << shift;
+            s->nbits -= n;
+            s->acc >>= n;
+            *out = v;
+            return 0;
+        }
+        if (have > 0) {
+            v |= s->acc << shift;
+            n -= have;
+            shift += have;
+            s->nbits = 0;
+            s->acc = 0;
+        }
+        c = *s->p;
+        if (c > 36) {
+            c -= 37;
+            if (c > 127) {
+                s->ok = 0;
+                return -1;
+            }
+            s->acc |= c << s->nbits;
+            s->nbits += 7;
+            s->p++;
+        } else {
+            s->ok = 0;
+            return -1;
+        }
+    }
+}
+
+char *rleDecode(const char *src, char *dst, int size, int *len)
+{
+    int n = 0;
+    int i = 0;
+    if (!src)
+        return 0;
+    while (src[i]) {
+        if (src[i] == '\xa8') {
+            i++;
+            char ch = src[i];
+            i++;
+            int cnt = 3;
+            while (cnt-- > 0) {
+                if (n < size)
+                    dst[n] = ch;
+                n++;
+            }
+        } else if (src[i] == '\xa9') {
+            i++;
+            char ch = src[i++];
+            int cnt = (unsigned char)src[i++] - 0x21;
+            while (cnt-- > 0) {
+                if (n < size)
+                    dst[n] = ch;
+                n++;
+            }
+        } else if ((unsigned char)src[i] > 0xa9) {
+            int cnt = (unsigned char)src[i++] - 0xa8;
+            while (cnt-- > 0) {
+                if (n < size)
+                    dst[n] = '%';
+                n++;
+            }
+        } else {
+            if (n < size)
+                dst[n] = src[i];
+            n++;
+            i++;
+        }
+    }
+    if (len)
+        *len = n;
+    if (n < size) {
+        dst[n] = 0;
+        return dst;
+    }
+    return 0;
+}
+
 char *rleDecode(const char *src, char *dst, int size)
 {
     return rleDecode(src, dst, size, 0);
 }
 
-struct BitWriter {
-    char *buf;
-    int pos;
-    int size;
-    int ok;
-    int acc;
-    int nbits;
-};
-
-void bitWriterInit(BitWriter *w, char *buf, int size) __asm__("FUN_08080b18");
 void bitWriterInit(BitWriter *w, char *buf, int size)
 {
     memset(w, 0, sizeof(*w));
@@ -98,9 +273,6 @@ void bitWriterInit(BitWriter *w, char *buf, int size)
     w->ok = 1;
 }
 
-extern const unsigned short bitMask[17] __asm__("d_08095dc0");
-
-void bitPut(BitWriter *w, int v, int n) __asm__("FUN_08080b4c");
 void bitPut(BitWriter *w, int v, int n)
 {
     if (!w->ok)
@@ -123,7 +295,6 @@ void bitPut(BitWriter *w, int v, int n)
     }
 }
 
-char *bitFinish(BitWriter *w) __asm__("FUN_08080bf8");
 char *bitFinish(BitWriter *w)
 {
     if (!w->ok)
@@ -139,34 +310,10 @@ char *bitFinish(BitWriter *w)
     return w->buf;
 }
 
-char *rleEncode(char *s, int *len) __asm__("FUN_08080c4c");
-
-char *rleEncode(char *s) __asm__("FUN_08080d54");
 char *rleEncode(char *s)
 {
     return rleEncode(s, 0);
 }
-
-class Parser {
-public:
-    Parser(const char *buf, unsigned pos, int x);
-    int hex(int n) __asm__("FUN_08080d6c");
-    int dec(int n) __asm__("FUN_08080e06");
-    void setDelims(const char *d) __asm__("FUN_08080e74");
-    void set(const char *buf, unsigned pos, int x) __asm__("FUN_08080e84");
-    void reset() __asm__("FUN_08080f28");
-    int atEnd() __asm__("FUN_08080f58");
-    const char *current() __asm__("FUN_08080f70");
-
-    const char *m_buf;
-    int m_len;
-    int m_pos;
-    const char *m_delims;
-    int m_skip;
-    int m_ok;
-    int m_count;
-    int m_x;
-};
 
 int Parser::hex(int n)
 {
@@ -217,6 +364,49 @@ int Parser::dec(int n)
 void Parser::setDelims(const char *d)
 {
     m_delims = d;
+}
+
+char *rleEncode(char *s, int *len)
+{
+    char *d = s;
+    int i = 0;
+    int o = 0;
+    if (!s)
+        return 0;
+    while (s[i]) {
+        int n = 1;
+        while (s[i + n] && s[i] == s[i + n])
+            n++;
+        while (n > 0) {
+            if (n > 1 && s[i] == '%') {
+                int k = n > 15 ? 15 : n;
+                d[o++] = k + 0xa8;
+                i += k;
+                n -= k;
+            } else if (n == 3) {
+                char c = s[i];
+                d[o++] = 0xa8;
+                d[o++] = c;
+                i += 3;
+                n = 0;
+            } else if (n > 3) {
+                int k = n > 19 ? 19 : n;
+                char c = s[i];
+                d[o++] = 0xa9;
+                d[o++] = c;
+                d[o++] = ((k - 4) & 0x7f) + 0x25;
+                n -= k;
+                i += k;
+            } else {
+                d[o++] = s[i++];
+                n--;
+            }
+        }
+    }
+    d[o] = 0;
+    if (len)
+        *len = o;
+    return d;
 }
 
 void Parser::set(const char *buf, unsigned pos, int x)

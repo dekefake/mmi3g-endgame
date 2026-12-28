@@ -43,7 +43,7 @@ public:
     virtual void v26();
     virtual void v27();
     virtual void e28();
-    float GetSpeed() __asm__("FUN_080742f4");
+    __attribute__((noinline)) float GetSpeed() __asm__("FUN_080742f4");
     void Trace(int level, const char *fmt, ...) __asm__("FUN_08064e44");
     int UseManufacturerCalib() __asm__("FUN_0807125c");
     int WheelSeen() __asm__("FUN_08071c2c");
@@ -57,7 +57,9 @@ public:
     int mWheelValid;
     char m4c0[0x4d4 - 0x4c0];
     long mPolarityChanges;
-    char m4d8[0x5a0 - 0x4d8];
+    char m4d8[0x504 - 0x4d8];
+    float mSpeed;
+    char m508[0x5a0 - 0x508];
     int mStill;
     char m5a4[0xcac - 0x5a4];
     int mIgnition;

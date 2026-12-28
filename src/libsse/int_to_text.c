@@ -1,6 +1,6 @@
-extern const char g_hex[] __asm__("d_0003b1f4") __attribute__((visibility("hidden")));
+#include "value_text.h"
 
-char *int_to_text(char *out, unsigned int value, int is_signed)
+char *int_print_hex_string(char *out, unsigned int value, int is_signed)
 {
     char digits[12];
     char *p = out;
@@ -17,7 +17,7 @@ char *int_to_text(char *out, unsigned int value, int is_signed)
         while (value != 0) {
             const unsigned int q = value / 10;
 
-            digits[n++] = g_hex[value - q * 10];
+            digits[n++] = g_hex_digits[value - q * 10];
             value = q;
         }
         while (n-- > 0)
@@ -31,8 +31,8 @@ char *byte_to_hex(char *out, unsigned char value)
 {
     char *p = out;
 
-    *p++ = g_hex[value >> 4];
-    *p++ = g_hex[value & 15];
+    *p++ = g_hex_digits[value >> 4];
+    *p++ = g_hex_digits[value & 15];
     *p = 0;
     return out;
 }

@@ -12,10 +12,13 @@ Order file, one item per line:
   ref <name>...           names only functions that the original link dropped refer to
   early <function> <n>... literals of a function that come here already (they belong to functions inlined into it)
   .ctors <function>...    static constructors, the same for .dtors
+  again <function> <n>... literals of a function that get a copy of their own although the object has the string already
+  file <name>...          objects regroup.py does not write link here; <outdir>/order.txt has the link order
   lits <function> <n>...  the order of a function's new literals, where it is not the compiler's
 Names are those of the assembly after the `asmtree-syms` line of the source. Items no line names are dropped.
 
 usage: regroup.py [--function-sections] <order> <outdir> <source>=<in.s>..."""
+import copy
 import os
 import re
 import sys
@@ -128,14 +131,15 @@ class Object:
         self.sections = {k: [] for k in ("text", "rodata", "data", "bss", "ctors", "dtors")}
         self.strings, self.names, self.own = {}, {}, own
 
-    def literals(self, names, items, perm):
+    def literals(self, names, items, perm, again=()):
         new = []
         for n in names:
             body = tuple(items[n].lines)
-            if body in self.strings:
+            if body in self.strings and n not in again:
                 self.names[n] = self.strings[body]
             elif n not in self.names:
-                self.strings[body] = self.names[n] = n
+                self.names[n] = n
+                self.strings.setdefault(body, n)
                 new.append(items[n])
         new.sort(key=lambda x: x.number)
         for x in [new[i] for i in perm] if perm else new:
@@ -154,7 +158,8 @@ class Object:
             out += [l for l in it.lines if re.match(r"\t\.align", l)][:1]
             body = it.lines[1:] if it.lines and it.lines[0].startswith("\t.align") else it.lines
             out += ["\t.global\t" + it.name, "\t.type\t%s, @function" % it.name, it.name + ":"] + names + body
-            out.append("\t.size\t%s, .-%s" % (it.name, it.name))
+            for n in [it.name] + [name for name, off in extra if not off]:
+                out.append("\t.size\t%s, .-%s" % (n, n))
             return
         out.append("\t.align %d" % it.align)
         local = it.name.startswith(".L")
@@ -209,10 +214,14 @@ def main():
     known = {p[0] for p in lines} | {x.split("=")[0] for p in lines for x in p[1:]}
     items = load(args[2:], known)
     perms = {p[1]: [int(x) for x in p[2:]] for p in lines if p[0] == "lits"}
-    objects, missing = [], []
+    copies = {p[1]: {int(x) for x in p[2:]} for p in lines if p[0] == "again"}
+    objects, missing, order = [], [], []
     for p, join in zip(lines, joined):
         if p[0] == "object":
             objects.append(Object(own))
+            order.append("%s/%03d.o" % (os.path.basename(args[1]), len(objects) - 1))
+        elif p[0] == "file":
+            order += p[1:]
         elif p[0] == "ref":
             objects[-1].sections["text"] += ["\t.global\t" + n for n in p[1:]]
         elif p[0] in (".ctors", ".dtors"):
@@ -221,7 +230,7 @@ def main():
             objects[-1].literals([items[p[1]].literals[int(x)] for x in p[2:]], items, None)
         elif p[0] == "section":
             objects[-1].split()
-        elif p[0] == "lits":
+        elif p[0] in ("lits", "again"):
             continue
         elif p[0] not in items:
             missing.append(p[0])
@@ -230,7 +239,14 @@ def main():
             if "shared" in p:
                 p.remove("shared")
                 objects[-1].strings[tuple(it.lines)] = it.name
-            objects[-1].literals(it.literals, items, perms.get(it.name))
+            again = set()
+            for n in copies.get(it.name, ()):
+                old, it.literals[n] = it.literals[n], it.literals[n] + "_again"
+                items[it.literals[n]] = copy.copy(items[old])
+                items[it.literals[n]].name = it.literals[n]
+                it.lines = [re.sub(re.escape(old) + r"(?![\w$])", it.literals[n], l) for l in it.lines]
+                again.add(it.literals[n])
+            objects[-1].literals(it.literals, items, perms.get(it.name), again)
             objects[-1].add(it, [(n, int(o)) for n, o in (x.split("=") for x in p[1:])], join)
     if missing:
         sys.exit("no source defines: " + " ".join(missing))
@@ -238,6 +254,9 @@ def main():
     for i, o in enumerate(objects):
         with open(os.path.join(args[1], "%03d.s" % i), "w", encoding="latin-1") as f:
             f.write(o.text())
+    if any(p[0] == "file" for p in lines):
+        with open(os.path.join(args[1], "order.txt"), "w") as f:
+            f.write("\n".join(order) + "\n")
 
 
 if __name__ == "__main__":

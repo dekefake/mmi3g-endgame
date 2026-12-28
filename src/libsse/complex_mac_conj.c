@@ -1,6 +1,6 @@
 #include "sse.h"
 
-void complex_mac_conj(Complex *const dst, const Complex *const a, const Complex *const b, const int n)
+void cvec_madd_conj_n(Complex *const dst, const Complex *const a, const Complex *const b, const int n)
 {
     int i;
 

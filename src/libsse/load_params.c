@@ -128,22 +128,22 @@ typedef struct {
 
 typedef int Handler(void *dst, char *name, int type, int count, Record *rec);
 
-extern Handler init_types4;
-extern Handler init_types5;
-extern Handler init_types;
-extern Handler init_types22;
-extern Handler init_types20;
-extern Handler init_types76;
-extern Handler init_types28;
-extern Handler init_types3;
-extern Handler init_types10;
-extern Handler init_types_dispatch;
-extern Handler init_types16;
-extern Handler init_types12;
-extern Handler init_types14;
-extern Handler init_types15;
-extern Handler init_types_multi;
-extern Handler init_types6;
+extern Handler restore_analysis_tuning;
+extern Handler import_synthesis_config;
+extern Handler read_power_config;
+extern Handler load_spec_cfg;
+extern Handler import_noise_data;
+extern Handler parse_echo_params;
+extern Handler read_nr_tuning;
+extern Handler get_joint_cfg;
+extern Handler read_abf_settings;
+extern Handler read_fbf_settings;
+extern Handler load_mixer_config_block;
+extern Handler read_pest_params;
+extern Handler load_auto_gain_tuning;
+extern Handler bsd_import_wndb_table;
+extern Handler read_receive_config_table;
+extern Handler read_hfef_table;
 
 static int mem_ptrs(SseMem *m, int n, void *out);
 static int reader_open(void *r, char *buf, int len, int mode, char *name, int namelen);
@@ -152,7 +152,7 @@ static int read_header(void *r, Header *hdr, char *buf, int size);
 static int skip_data(void *r);
 static void set_type(int i, int type, int val, char *types, int *vals);
 static void set_type_ext(int i, int type, int val, char *types, int *vals);
-static int call_1f85c(void *out, int n, char *types, int *vals, int size, Record *rec);
+static int read_config_array(void *out, int n, char *types, int *vals, int size, Record *rec);
 
 static __inline__ int has_prefix(char *s, const char *tag)
 {
@@ -182,7 +182,7 @@ static __inline__ int load_phone(Phone *t, int *nconfig, int *neq, char *name, i
             set_type(6, 0, 17, types, vals);
             set_type(7, 3, 18, types, vals);
             set_type(8, 3, 20, types, vals);
-            ret = call_1f85c(&p, 9, types, vals, 22, rec);
+            ret = read_config_array(&p, 9, types, vals, 22, rec);
             if (ret == 0) {
                 PhoneConfig *q = p;
                 unsigned i;
@@ -208,7 +208,7 @@ static __inline__ int load_phone(Phone *t, int *nconfig, int *neq, char *name, i
                 set_type(0, 1, 0, types, vals);
                 set_type_ext(1, 0, 1, types, vals);
                 types[2] = -7;
-                ret = call_1f85c(&p, 3, types, vals, 8, rec);
+                ret = read_config_array(&p, 3, types, vals, 8, rec);
                 break;
             }
             case 1: {
@@ -218,7 +218,7 @@ static __inline__ int load_phone(Phone *t, int *nconfig, int *neq, char *name, i
                 set_type(0, 1, 0, types, vals);
                 set_type_ext(1, 1, 1, types, vals);
                 types[2] = -7;
-                ret = call_1f85c(&p, 3, types, vals, 8, rec);
+                ret = read_config_array(&p, 3, types, vals, 8, rec);
                 break;
             }
             default:
@@ -305,88 +305,88 @@ int load_params(Config *cfg, Params *obj, char *msg, SseMem *mem, Source *src, S
 
                                             ret = 0x102;
                                             if (has_prefix(tag, g_anal_mic)) {
-                                                handler = init_types4;
+                                                handler = restore_analysis_tuning;
                                                 dst = obj->anal_mic;
                                             } else if (has_prefix(tag, g_anal_ref)) {
                                                 if (cfg->f64 != 1) {
-                                                    handler = init_types4;
+                                                    handler = restore_analysis_tuning;
                                                     dst = obj->anal_ref;
                                                 }
                                             } else if (has_prefix(tag, g_synth)) {
-                                                handler = init_types5;
+                                                handler = import_synthesis_config;
                                                 dst = obj->synth;
                                             } else if (has_prefix(tag, g_power)) {
-                                                handler = init_types;
+                                                handler = read_power_config;
                                                 dst = obj->power;
                                             } else if (has_prefix(tag, g_spec)) {
-                                                handler = init_types22;
+                                                handler = load_spec_cfg;
                                                 dst = obj->spec;
                                             } else if (has_prefix(tag, g_noise)) {
-                                                handler = init_types20;
+                                                handler = import_noise_data;
                                                 dst = obj->noise;
                                             } else if (has_prefix(tag, g_aec)) {
                                                 if (cfg->f64 != 1) {
-                                                    handler = init_types76;
+                                                    handler = parse_echo_params;
                                                     dst = obj->aec;
                                                 }
                                             } else if (has_prefix(tag, g_nr)) {
                                                 if (cfg->nr != 0) {
-                                                    handler = init_types28;
+                                                    handler = read_nr_tuning;
                                                     dst = obj->nr;
                                                 }
                                             } else if (has_prefix(tag, g_jbf)) {
                                                 if (cfg->mics > 1) {
-                                                    handler = init_types3;
+                                                    handler = get_joint_cfg;
                                                     dst = obj->jbf;
                                                 }
                                             } else if (has_prefix(tag, g_abf_driver)) {
                                                 if (cfg->mics > 1 && cfg->f80 != 1) {
-                                                    handler = init_types10;
+                                                    handler = read_abf_settings;
                                                     dst = obj->abf_driver;
                                                 }
                                             } else if (has_prefix(tag, g_abf_codriver)) {
                                                 if (cfg->mics > 1 && cfg->f100 != 1) {
-                                                    handler = init_types10;
+                                                    handler = read_abf_settings;
                                                     dst = obj->abf_codriver;
                                                 }
                                             } else if (has_prefix(tag, g_fbf_driver)) {
                                                 if (cfg->mics > 1 && cfg->f80 != 1) {
-                                                    handler = init_types_dispatch;
+                                                    handler = read_fbf_settings;
                                                     dst = obj->fbf_driver;
                                                 }
                                             } else if (has_prefix(tag, g_fbf_codriver)) {
                                                 if (cfg->mics > 1 && cfg->f100 != 1) {
-                                                    handler = init_types_dispatch;
+                                                    handler = read_fbf_settings;
                                                     dst = obj->fbf_codriver;
                                                 }
                                             } else if (has_prefix(tag, g_mixer)) {
                                                 if (cfg->mics > 1 && cfg->f120 != 1) {
-                                                    handler = init_types16;
+                                                    handler = load_mixer_config_block;
                                                     dst = obj->mixer;
                                                 }
                                             } else if (has_prefix(tag, g_pest)) {
                                                 if (cfg->f132 != 1) {
-                                                    handler = init_types12;
+                                                    handler = read_pest_params;
                                                     dst = obj->pest;
                                                 }
                                             } else if (has_prefix(tag, g_agc)) {
                                                 if (cfg->f144 != 1) {
-                                                    handler = init_types14;
+                                                    handler = load_auto_gain_tuning;
                                                     dst = obj->agc;
                                                 }
                                             } else if (has_prefix(tag, g_wndb)) {
                                                 if (cfg->f136 != 1 && cfg->f140 != 2) {
-                                                    handler = init_types15;
+                                                    handler = bsd_import_wndb_table;
                                                     dst = obj->wndb;
                                                 }
                                             } else if (has_prefix(tag, g_recv)) {
                                                 if (cfg->recv != 0) {
-                                                    handler = init_types_multi;
+                                                    handler = read_receive_config_table;
                                                     dst = obj->recv;
                                                 }
                                             } else if (has_prefix(tag, g_hfef)) {
                                                 if (cfg->f168 != 1) {
-                                                    handler = init_types6;
+                                                    handler = read_hfef_table;
                                                     dst = obj->hfef;
                                                 }
                                             } else if (has_prefix(tag, g_phone))

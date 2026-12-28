@@ -68,22 +68,22 @@ int limits_create(SseMem *m, Cfg *cfg, St **out1, Lim **out2)
         n2 = cfg->f4;
     }
     if (ret == 0) {
-        ret = mem_alloc(m, n2, 8, &o->f8);
+        ret = mem_get_elems(m, n2, 8, &o->f8);
         if (ret == 0)
-            ret = mem_alloc(m, n2, 4, &o->f28);
+            ret = mem_get_elems(m, n2, 4, &o->f28);
         if (ret == 0)
-            ret = mem_alloc(m, n1, 4, &o->f24);
+            ret = mem_get_elems(m, n1, 4, &o->f24);
         if (ret == 0)
-            ret = mem_alloc(m, n1, 4, &o->f32);
+            ret = mem_get_elems(m, n1, 4, &o->f32);
         if (ret == 0)
-            ret = mem_alloc(m, n1, 4, &o->f16);
+            ret = mem_get_elems(m, n1, 4, &o->f16);
         if (ret == 0)
-            ret = mem_alloc(m, n1, 4, &o->f12);
+            ret = mem_get_elems(m, n1, 4, &o->f12);
         if (ret == 0)
-            ret = mem_alloc(m, n1, 4, &o->f20);
+            ret = mem_get_elems(m, n1, 4, &o->f20);
         if (ret == 0) {
             o->f0 = cfg->f68;
-            ret = mem_alloc(m, cfg->f68, 64, &o->f4);
+            ret = mem_get_elems(m, cfg->f68, 64, &o->f4);
         }
         if (ret == 0) {
             s->f12 = cfg->f12;
@@ -110,7 +110,7 @@ int limits_create(SseMem *m, Cfg *cfg, St **out1, Lim **out2)
                 s->f44 = cfg->f64;
                 s->f48 = cfg->f48 * 0.01f;
                 s->f52 = cfg->f52 * 0.01f;
-                ret = mem_alloc(m, 21, 4, (void **)&s->f16);
+                ret = mem_get_elems(m, 21, 4, (void **)&s->f16);
                 if (ret == 0) {
                     float k = n1 * 0.05f;
                     p = s->f16;

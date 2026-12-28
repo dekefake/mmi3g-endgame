@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Merge C object lines into a link description in .text order and print the link line's input order: units and
 objects alternate. An object named @X stands for whatever the build script links there (a library, say). A data-only
-object with an empty .text range goes ahead of what else starts at that address."""
+object with an empty .text range goes ahead of what else starts at that address. Variables (v_xxxxxxxx) go ahead of the
+first object that has the same section further up."""
 import sys
 
 
@@ -11,13 +12,20 @@ def main():
     objs = [l for l in lines if l.startswith("object ")]
     objs += [l for l in open(extra).read().splitlines() if l.startswith("object ")]
 
+    def spans(line):
+        p = line.split()
+        return {s: (int(a, 16), int(b, 16)) for s, a, b in zip(p[2::3], p[3::3], p[4::3])}
+
     def position(line):
         p = line.split()
-        spans = {s: (int(a, 16), int(b, 16)) for s, a, b in zip(p[2::3], p[3::3], p[4::3])}
-        start, end = spans.get(".text", (int(p[3], 16), None))
+        start, end = spans(line).get(".text", (int(p[3], 16), None))
         return start, p[1].startswith("@") or start != end
 
-    objs.sort(key=position)
+    data = sorted((l for l in objs if l.split()[1].startswith("v_")), key=position)
+    objs = sorted((l for l in objs if l not in data), key=position)
+    for l in data:
+        (sec, (addr, _)), = spans(l).items()
+        objs.insert(next((i for i, o in enumerate(objs) if spans(o).get(sec, (0,))[0] > addr), len(objs)), l)
     with open(out, "w") as f:
         done = False
         for l in lines:

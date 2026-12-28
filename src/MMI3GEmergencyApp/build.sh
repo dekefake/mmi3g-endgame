@@ -3,19 +3,14 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 . "$root/tools/fw.sh" "${2:?usage: build.sh <outdir> <firmware>}"
 . "$root/tools/qnxlink.sh"
+. "$root/tools/hbsrc.sh"
 case $fw_id in
     hnav) paddr=0x08724000 ;;
     bnav) paddr=0x084f6000 ;;
 esac
-ifs=$root/firmware/${FW_TREE}ifs-emg_41
-original=$ifs/usr/apps/MMI3GEmergencyApp
 out=${1:?usage: build.sh <outdir> <firmware>}
-gen=$out/gen
-image=$out/image
-layout=$root/layout/MMI3GEmergencyApp
-link=$layout.link
-cobjects=$layout.cobjects
-rodata=0x0808f28c
+src=$root/src/MMI3GEmergencyApp
+shared=$root/layout/MMI3GEmergencyApp.shared
 
 ztar=$root/.cache/src/zlib-1.2.3.tar.gz
 "$root/tools/fetch_src.sh" "$ztar" 1795c7d067a43174113fdf03447532f373e1c6c57c08d61d9e4e9be5e244b05e \
@@ -23,188 +18,71 @@ ztar=$root/.cache/src/zlib-1.2.3.tar.gz
     https://downloads.sourceforge.net/project/libpng/zlib/1.2.3/zlib-1.2.3.tar.gz
 
 rm -rf "$out"
-mkdir -p "$out/units" "$out/c" "$out/cs" "$out/objs"
+mkdir -p "$out/cs"
 cd "$out"
 
-variant=(--defsym VARIANT_a=1 --defsym VARIANT_le=1 --defsym VARIANT_startup=1)
-pic=(--defsym __PIC__=1)
-sdk_obj() {
-    local name=$1 abs=$2
-    shift 2
-    sed '/^\t\.section \.note,/{N;d}' "$sdk/$name.s" > "$name.s"
-    "${as[@]}" "$@" -o "$name.o" "$name.s"
-    if [ "$abs" = abs ]; then
-        sh4-unknown-linux-gnu-objcopy --add-symbol '*ABS*=0,local' "$name.o"
-    fi
-}
-sdk_obj crt1 abs "${variant[@]}"
-sdk_obj crti - "${pic[@]}" "${variant[@]}" --defsym SHARED=1
-sdk_obj crtn - "${pic[@]}" "${variant[@]}" --defsym SHARED=1
-sdk_obj crtbegin abs "${pic[@]}" "${variant[@]}" --defsym SHARED=1
-sdk_obj crtend abs "${pic[@]}" "${variant[@]}" --defsym SHARED=1
-qnxdefs=(-D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__)
-inc=$QNX_INCLUDE
-"${as[@]}" --isa=sh4 -o _floatdisf.o "$sdk/_floatdisf.s"
+qnx_crt nonote
+qnx_libgcc sh4 floatdisf
+qnx_stub sdk12.sizes libgf.so.1 libFF-T2K.so.2 libsocket.so.2 libecpp-ne.so.4 libc.so.2
 
-awk '$1=="export" {print $2}' "$link" | sort -u > exports.txt
-
-mkdir zlib
 tar -xzf "$ztar"
 patch -s -d zlib-1.2.3 -p1 < "$root/src/MMI3GApplication/zlib-1.2.3.patch"
 zlib=(inflate inffast deflate crc32 adler32 zutil trees inftrees)
+declare -A dropped=(
+    [inflate]=".text.inflateCopy .text.inflateGetHeader .text.inflatePrime .text.inflateSetDictionary .text.inflateSync
+        .text.inflateSyncPoint .text.syncsearch"
+    [deflate]=".rodata.deflate_copyright .rodata.my_version.0 .text.deflateBound .text.deflateCopy .text.deflateParams
+        .text.deflatePrime .text.deflateSetDictionary .text.deflateSetHeader .text.deflateTune"
+    [crc32]=".text.crc32_combine .text.get_crc_table .text.gf2_matrix_square .text.gf2_matrix_times"
+    [adler32]=.text.adler32_combine
+    [zutil]=".text.zError .text.zlibCompileFlags .text.zlibVersion"
+    [trees]=.text._tr_tally
+    [inftrees]=.rodata.inflate_copyright
+)
 for name in "${zlib[@]}"; do
-    "$GCC_3_4_4/gcc/xgcc" -B"$GCC_3_4_4/gcc/" -m4 -ml -fno-leading-underscore -nostdinc -I"$inc" -D__LANGUAGE_C \
-        -D_LANGUAGE_C "${qnxdefs[@]}" -Izlib-1.2.3 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing \
-        -fno-rerun-cse-after-loop -ffunction-sections -fdata-sections -S -o "zlib/$name.s" "zlib-1.2.3/$name.c"
-    drop=($(sed -n 's/^\t\.section\t\(\.[^,]*\).*/\1/p' "zlib/$name.s" | sort -u |
-        grep -vxFf <(awk -v o="$name.o" '$1==o {print $2}' "$layout.placement") || true))
-    python3 -I "$root/tools/drop_sections.py" "zlib/$name.s" "${drop[@]}"
-    "${as[@]}" --isa=sh4 -o "zlib/$name.o" "zlib/$name.s"
+    qnx_cc -m4 sh4 "zlib-1.2.3/$name.c" -Izlib-1.2.3 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing \
+        -fno-rerun-cse-after-loop -ffunction-sections -fdata-sections
+    python3 -I "$root/tools/drop_sections.py" "$name.s" ${dropped[$name]:-}
+    "${as[@]}" --isa=sh4 -o "$name.o" "$name.s"
 done
-{ cat "$link"; awk '$2 ~ /^\.text\./ {print "import", substr($2, 7), $3}' "$layout.placement"; } > names.link
-hbflags=(-Os -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop)
-ircflags=(-gcc=sjlj -Os -finline-limit=47 -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin
-          -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-zero-initialized-in-bss)
-compile() {
-    local path=$1 to=$2 flags=$3 cc=$GCC_3_4_4/gcc cflags=() incs=() f
-    shift 3
-    [ -n "$flags" ] || flags=$(sed -n 's|^/\* cflags: \(.*\) \*/$|\1|p' "$path" | head -1)
-    if [ -z "$flags" ]; then
-        case $path in
-            *.cpp) flags=${ircflags[*]} ;;
-            *.cc) flags="${hbflags[*]} -fno-exceptions -fno-rtti -fno-builtin" ;;
-            *) flags=${hbflags[*]} ;;
-        esac
-    fi
-    for f in $flags; do
-        case $f in
-            -gcc=2.95) cc=$GCC_2_95_3/gcc ;;
-            -gcc=3.3) cc=$GCC_3_3_5/gcc ;;
-            -gcc=q3.3) cc=$GCC_3_3_QNX/gcc ;;
-            -gcc=sjlj) cc=$GCC_3_4_4_SJLJ/gcc ;;
-            -gcc=3.4|-qnx|-weak=*) ;;
-            -I\$GCC_3_3_QNX_SRC/*) incs+=("-I$GCC_3_3_QNX_SRC/${f#-I\$GCC_3_3_QNX_SRC/}") ;;
-            -I\$CC/*) incs+=("-I$cc/${f#-I\$CC/}") ;;
-            -I*) incs+=("-I$root/${f#-I}") ;;
-            *) cflags+=("$f") ;;
-        esac
-    done
-    case $path in "$root"/src/MMI3GEmergencyApp/*) incs+=(-I"$root/src/MMI3GEmergencyApp" -I"$out") ;; esac
-    case $path in
-        *.cpp) incs+=(-DHB_SOURCE_FILE="\"${path##*/}\"" -I"$root/src/ircCtrl") ;;&
-        *.cc|*.cpp) cflags=(-nostdinc -nostdinc++ "${incs[@]}" -I"$inc/cpp/c" -I"$inc/cpp" -I"$inc" "${cflags[@]}") ;;
-        *) cflags=(-nostdinc "${incs[@]}" -I"$inc" -D__LANGUAGE_C -D_LANGUAGE_C "${cflags[@]}") ;;
-    esac
-    "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore "${qnxdefs[@]}" -I"$(dirname "$path")" "${cflags[@]}" "$@" \
-        -S -o "$to" "$path"
-}
-awk '$1=="objend" {for (i = 2; i <= NF; i++) print $i}' "$cobjects" > objend.txt
-awk '$1=="section" && ($2==".ctors" || $2==".dtors") {at[substr($2, 2)] = strtonum("0x" $3)}
-    $1=="ctors" || $1=="dtors" {for (i = 2; i <= NF; i++) {printf "%s .%s %08x\n", $i, $1, at[$1]; at[$1] += 4}}' \
-    "$link" "$cobjects" > initfini.txt
-split_source() {
-    local src=$1 base n o a args
-    base=$(echo "${1%.*}" | tr / _)
-    compile "$root/$src" "cs/$base.s" "" -ffunction-sections
-    sed -n 's|^/\* asmtree-syms: \(.*\) \*/$|\1|p' "$root/$src" | tr ' ' '\n' | tr '=' ' ' |
-        awk 'NF == 2 {printf "%s %08x\n", $1, strtonum($2)}' > "cs/$base.syms"
-    mv "cs/$base.s" "cs/$base.shared.s"
-    python3 -I "$root/tools/sharesyms.py" "$layout.shared" "$src" "cs/$base.shared.s" "cs/$base.syms" $rodata "cs/$base.s"
-    : > "cs/$base.syms"
-    python3 -I "$root/tools/splitfuncs.py" --data=$rodata --lits="cs/$base.lits.s" --objend=objend.txt "cs/$base.s" cs \
-        exports.txt names.link "cs/$base.syms" > "cs/$base.split"
-    awk 'NR==FNR {sec[$1]=$2; at[$1]=$3; next}
-        $3 in sec {
-            s = $2; sub(/o$/, "s", s)
-            printf "\t.section\t%s,\"aw\",@progbits\n\t.align 2\n\t.long\tFUN_%s\n", sec[$3], $3 >> s
-            $0 = $0 " " sec[$3] "=" at[$3]
-        } {print}' initfini.txt "cs/$base.split" > "cs/$base.placed"
-    mv "cs/$base.placed" "cs/$base.split"
-    "${as[@]}" --isa=sh4 -o "cs/$base.lits.o" "cs/$base.lits.s"
-    while read -r n o a; do
-        "${as[@]}" --isa=sh4 --no-pad-sections -o "$o" "${o%.o}.s"
-    done < "cs/$base.split"
-    python3 -I "$root/tools/litplace.py" "$layout.literals" "cs/$base.lits" "cs/$base.lits.o" \
-        $(awk '{print $2}' "cs/$base.split") > "cs/$base.bind"
-    while read -r o args; do
-        sh4-unknown-linux-gnu-objcopy $args "$o"
-    done < "cs/$base.bind"
-    rm "cs/$base.lits.o"
-}
-python3 -I "$root/src/MMI3GEmergencyApp/framework/core/base/private/crcTables_gen.py" > crcTables.inc
-splits=($(awk '$1=="split" {print $2}' "$cobjects"))
+python3 -I "$src/framework/core/base/private/crcTables_gen.py" > crcTables.inc
+ircflags="-gcc=sjlj -Os -finline-limit=47 -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin
+    -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop"
+mapfile -t srcs < <({ awk '$1 == "source" {print $2}' "$shared"
+    cd "$root" && find src/MMI3GEmergencyApp -name '*.c' -o -name '*.cc' -o -name '*.cpp'; } | LC_ALL=C sort -u)
 jobs=${BUILD_JOBS:-$(nproc)}
+pids=()
 for ((j = 0; j < jobs; j++)); do
-    for ((i = j; i < ${#splits[@]}; i += jobs)); do
-        split_source "${splits[i]}"
+    for ((i = j; i < ${#srcs[@]}; i += jobs)); do
+        path=$root/${srcs[i]}
+        flags=$(sed -n 's|^/\* cflags: \(.*\) \*/$|\1|p' "$path" | head -1)
+        defs=()
+        case $path in
+            *.cpp)
+                flags="${flags:-$ircflags} -Isrc/ircCtrl"
+                defs=(-DHB_SOURCE_FILE="\"${path##*/}\"") ;;&
+            "$src"/*.cpp) flags="-Isrc/MMI3GEmergencyApp $flags" ;;
+        esac
+        hb_compile "$path" "cs/$i.in.s" "$flags" -ffunction-sections -fno-zero-initialized-in-bss "${defs[@]}"
+        python3 -I "$root/tools/sharesyms.py" "$shared" "${srcs[i]}" "cs/$i.in.s" 0x0808f28c "cs/$i.s"
     done &
-    pids[j]=$!
+    pids+=($!)
 done
-for p in "${pids[@]}"; do
-    wait "$p"
+for i in "${pids[@]}"; do
+    wait "$i"
 done
-shopt -s nullglob
-cat cs/*.split /dev/null > cplace.txt
-dup=$(awk '{print $3}' cplace.txt | sort | uniq -d)
-[ -z "$dup" ] || { echo "defined in two sources:" $dup >&2; exit 1; }
-while read -r addr src sections flags; do
-    case $addr in ''|'#'*|split|objend|ctors|dtors) continue ;; esac
-    compile "${src//\$GCC_3_3_QNX_SRC/$GCC_3_3_QNX_SRC}" "c/c_$addr.s" "$flags"
-    "${as[@]}" --isa=sh4 -o "c/c_$addr.o" "c/c_$addr.s"
-    sh4-unknown-linux-gnu-objcopy -R .comment -R .ident -W __cxa_pure_virtual "c/c_$addr.o"
-    echo "c_$addr c/c_$addr.o $addr $sections" >> cplace.txt
-done < "$cobjects"
-shared=()
-for src in "${splits[@]}"; do
-    base=$(echo "${src%.*}" | tr / _)
-    shared+=("$src=cs/$base.shared.s")
+args=()
+for ((i = 0; i < ${#srcs[@]}; i++)); do
+    args+=("/dev/null=cs/$i.s")
 done
-python3 -I "$root/tools/sharedata.py" "$layout.shared" "$layout.literals" "$link" cplace.txt zlib cs data_order.txt \
-    "${shared[@]}" cs/*.lits > data.txt
-while read -r name o rest; do
-    "${as[@]}" --isa=sh4 --no-pad-sections -o "$o" "${o%.o}.s"
-done < data.txt
-cat data.txt >> cplace.txt
-sh4-unknown-linux-gnu-nm -g --defined-only _floatdisf.o zlib/*.o | awk 'NF==3 {print $3}' > real.txt
-python3 -I "$root/tools/cplace.py" --real real.txt "$link" cplace.txt c
-awk -v OFS=' ' '{print $1, $2}' cplace.txt > members.txt
-{ printf zlib; printf ' zlib/%s.o' "${zlib[@]}"; echo; } >> members.txt
-awk '$1=="object" {print > "cobjects.txt"} $1=="place" {print $2, $3, $4 > "placement.txt"} $1=="extern" {print $2, $3 > "extern.txt"}' c/*.place
-awk 'NR==FNR {at[$1]=$2; next} $2 in at {$2 = $2 " .text " at[$2] " " at[$2]} {print}' data_order.txt cobjects.txt \
-    > cobjects.placed
-mv cobjects.placed cobjects.txt
-cat "$layout.placement" >> placement.txt
-ln -sf -t objs "$out"/c/*.o "$out"/cs/*.o "$out"/zlib/*.o
-order=$(python3 -I "$root/tools/link_order.py" "$link" cobjects.txt members.txt link.txt)
-"$root/tools/fwasm.sh" "$original" MMI3GEmergencyApp link.txt "$out"
-objs=(c/*.o cs/*.o zlib/*.o)
-sh4-unknown-linux-gnu-nm --defined-only "${objs[@]}" | awk 'NF==3 {print $3}' | sort -u > defined.txt
-sh4-unknown-linux-gnu-nm -u "${objs[@]}" | awk 'NF==2 {print $2}' | sort -u > undefined.txt
-sort -u extern.txt | awk 'NR==FNR {def[$1]=1; next} FILENAME=="undefined.txt" {und[$1]=1; next} ($1 in und) && !($1 in def)' \
-    defined.txt undefined.txt - > need.txt
-python3 "$root/tools/linkasm.py" --objects objs --placement placement.txt --need-file need.txt \
-    "$image" "$gen" link.txt units
-for u in units/unit*.s; do
-    "${as[@]}" --isa=sh4 --no-pad-sections -o "${u%.s}.o" "$u"
+python3 -I "$root/tools/regroup.py" "$src/objects.txt" objs "${args[@]}"
+for s in objs/*.s; do
+    "${as[@]}" --isa=sh4 -o "${s%.s}.o" "$s"
 done
+hb_pure
+mapfile -t objs < <(sed "s/^zlib$/${zlib[*]/%/.o}/" objs/order.txt | tr ' ' '\n')
 
-awk '$1=="names" {f = "names" $2 ".s"; for (i = 3; i <= NF; i++) print "\t.global " $i > f}' "$link"
-for f in names@*.s; do
-    "${as[@]}" --isa=sh4 -o "${f%.s}.o" "$f"
-done
-
-qnx_stub sdk12.sizes libgf.so.1 libFF-T2K.so.2 libsocket.so.2 libecpp-ne.so.4 libc.so.2
-
-inputs=()
-for x in $order; do
-    case $x in
-        @GF) inputs+=(libgf.so.1 libFF-T2K.so.2) ;;
-        @LIBS) inputs+=(libsocket.so.2) ;;
-        @LIBC) inputs+=(libecpp-ne.so.4 _floatdisf.o libc.so.2) ;;
-        @*) inputs+=("names$x.o") ;;
-        *) inputs+=("$x") ;;
-    esac
-done
-"$ld" -EL -m shlelf_nto -dynamic-linker /usr/lib/ldqnx.so.2 -z now -z nocombreloc -o MMI3GEmergencyApp.elf \
-    crt1.o crti.o crtbegin.o "${inputs[@]}" crtend.o crtn.o
-python3 "$root/tools/mkifs_strip.py" --paddr $paddr --size 0x60818 --zero-rw-paddr MMI3GEmergencyApp.elf MMI3GEmergencyApp
+qnx_link MMI3GEmergencyApp.elf libgf.so.1 libFF-T2K.so.2 "${objs[@]}" pure.o libsocket.so.2 libecpp-ne.so.4 \
+    libgcc.a libc.so.2
+python3 "$root/tools/mkifs_strip.py" --paddr $paddr --size 0x60818 --zero-rw-paddr \
+    MMI3GEmergencyApp.elf MMI3GEmergencyApp

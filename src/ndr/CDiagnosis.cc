@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN5TListIP10CIOSObjectED1Ev=0x08067a2c _ZN5TListIP10CIOSObjectED0Ev=0x08067b94 _ZN5TListIP10CIOSObjectE3addEiS1_=0x080684f0 _ZN5TListIP10CIOSObjectE9removeObjES1_=0x08068580 _ZN5TListIP10CIOSObjectE6removeEiS1_=0x080685de _ZN5TListIP10CIOSObjectE7replaceES1_S1_=0x08068610 _ZN5TListIP10CIOSObjectE7replaceEiS1_S1_=0x0806865e _ZN5TListIP10CIOSObjectE7findKeyEi=0x0806869a _ZN5TListIP10CIOSObjectE7findObjES1_=0x080686d0 _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x0806870a _ZN5TListIP10CIOSObjectE5objAtEi=0x0806874a _ZN5TListIP10CIOSObjectE5keyAtEi=0x08068778 _ZN5TListIP10CIOSObjectE5countEv=0x080687a4 _ZN5TListIP10CIOSObjectE5clearEv=0x080679ec _ZN5TListIP10CIOSObjectE4findEiS1_=0x080687b4 _ZN5TListIP10CIOSObjectE8removeAtEi=0x080687f8 _ZN5TListIP10CIOSObjectE6setObjEiS1_=0x08068874 _ZN5TListIP10CIOSObjectE4initERKiS4_=0x08067c38 _ZN5TListIP10CIOSObjectE4growERKi=0x08067bc0 _ZN5TListIP10CIOSObjectE9freeIndexEv=0x080684d8 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x08067c58 _ZTV5TListIP10CIOSObjectE=0x08091664 */
+/* asmtree-syms: _ZN5TListIP10CIOSObjectED1Ev=0x08067a2c _ZN5TListIP10CIOSObjectED0Ev=0x08067b94 _ZN5TListIP10CIOSObjectE3addEiS1_=0x080684f0 _ZN5TListIP10CIOSObjectE9removeObjES1_=0x08068580 _ZN5TListIP10CIOSObjectE6removeEiS1_=0x080685de _ZN5TListIP10CIOSObjectE7replaceES1_S1_=0x08068610 _ZN5TListIP10CIOSObjectE7replaceEiS1_S1_=0x0806865e _ZN5TListIP10CIOSObjectE7findKeyEi=0x0806869a _ZN5TListIP10CIOSObjectE7findObjES1_=0x080686d0 _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x0806870a _ZN5TListIP10CIOSObjectE5objAtEi=0x0806874a _ZN5TListIP10CIOSObjectE5keyAtEi=0x08068778 _ZN5TListIP10CIOSObjectE5countEv=0x080687a4 _ZN5TListIP10CIOSObjectE5clearEv=0x080679ec _ZN5TListIP10CIOSObjectE4findEiS1_=0x080687b4 _ZN5TListIP10CIOSObjectE8removeAtEi=0x080687f8 _ZN5TListIP10CIOSObjectE6setObjEiS1_=0x08068874 _ZN5TListIP10CIOSObjectE4initERKiS4_=0x08067c38 _ZN5TListIP10CIOSObjectE4growERKi=0x08067bc0 _ZN5TListIP10CIOSObjectE9freeIndexEv=0x080684d8 _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x08067c58 _ZTV5TListIP10CIOSObjectE=0x08091664 _Z41__static_initialization_and_destruction_0ii=0x08068428 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D__ZN9CDiagNullC2Ei=0x080688c0 _GLOBAL__I__ZN9CDiagNullC2Ei=0x080688a4 */
 /* asmtree-syms: _ZTV10CDiagnosis=0x080915d8 _ZN10CDiagnosisD1Ev=0x08067af4 _ZN10CDiagnosisD0Ev=0x08067a4c _ZN6CSeActD2Ev=0x08088148 _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN10CDiagnosisC1EiPKc=0x08067c7c _ZN10CDiagStateC1EiPKcS1_S1_=0x08088ce8 _ZN14CGyroDiagBD315C1EiPKciii=0x08068904 _ZN13CGpsDiagBD320C1EiPKci=0x08068d34 _ZN10CDiagStateD1Ev=0x08088d40 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1Eb=0x080486b4 _ZN6CValueC1Ea=0x080486b4 _ZN6CValueC1Eh=0x08048634 _ZN6CValueC1Ei=0x080484b4 _ZN9CDiagNullC1Ei=0x08067410 _ZN6CValueC1Ev=0x08048910 */
 #define CVALUE_IMPL
 #include "CComponent.h"
@@ -91,10 +91,10 @@ CDiagNull::CDiagNull(int id) : mId(id)
 {
 }
 
-extern CDiagNull diagNull __asm__("d_0809bd20");
-extern CClassInfo diagnosisClass __asm__("d_0809bd38");
 extern CClassInfo inputCastClass __asm__("d_0809abac");
-extern int diagnosisType __asm__("d_0809bd3c");
+int diagnosisType __asm__("d_0809bd3c") = newType();
+CClassInfo diagnosisClass __asm__("d_0809bd38")("CDiagnosis");
+CDiagNull diagNull __asm__("d_0809bd20")(-1);
 CContainer *rootObject() __asm__("FUN_08048abc");
 
 const char *CDiagnosis::className()
@@ -304,34 +304,3 @@ CDiagnosis::~CDiagnosis()
 }
 
 
-template class TList<CIOSObject *>;
-
-void diagNullInit(CDiagNull *n, int id) __asm__("FUN_08067410");
-
-void staticInit(int init, int prio) __asm__("FUN_08068428");
-void globalInit() __asm__("FUN_080688a4");
-void globalExit() __asm__("FUN_080688c0");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        diagnosisType = newType();
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&diagnosisClass, "CDiagnosis");
-    if (int c = (prio == 0xffff) & (init == 1))
-        diagNullInit(&diagNull, -1);
-    if (int c = (prio == 0xffff) & (init == 0))
-        diagNull.~CDiagNull();
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&diagnosisClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
-}

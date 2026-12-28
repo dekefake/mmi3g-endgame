@@ -455,7 +455,7 @@ each has a file of its own for build facts and parked functions (`PSSBSSProcess.
     alignment, but QNX's scheduler puts pc-relative loads above the prologue pushes, which no FSF build does.
     SjLj functions are replaced one at a time: the cobjects line places the object's LSDA with
     `.gcc_except_table=<addr>` (see io-media-nvidia.md).
-  - ndr (C++ and C, no exceptions or RTTI): FSF GCC 3.4.4 `-O2 -fno-gcse -frename-registers -fno-regmove
+  - ndr (C++ and C, no exceptions or RTTI): QNX's GCC 3.4.4 with 4-byte `bool` (`$GCC_3_4_4_SJLJ`) `-O2 -fno-gcse -frename-registers -fno-regmove
     -fno-align-jumps -fno-align-functions -fno-strict-aliasing`. Call addresses in `r2`-`r13` that change from call to call, loaded
     above earlier calls into callee-saved registers, are regrename followed by sched2, not sched1 (SH never runs
     it). Its libgcc is GCC 3.4's own, non-PIC: `lib1funcs-3.4.s` pieces, the QNX branch's `config/sh/divdi.c`
@@ -2361,11 +2361,6 @@ blocks go to FILE as global `__lit_` labels, `.gnu.linkonce.r`/`.d` blocks (temp
 firmware pool word at the same offset holds, after checking the literal's bytes there. Names a static libc object or
 libgcc defines (`slogf`) go to `cplace.py --real` so the final link resolves them.
 
-To stop reading the firmware for the data of such a build (MMI3GEmergencyApp), list the literals' addresses per function in
-`layout/<name>.literals`: `tools/litplace.py` then binds them without the file, and `tools/sharedata.py` links the
-literals and every table, variable and vtable a source defines at an address of the map as objects of their own. Assemble them with
-`--no-pad-sections`. `ctors`/`dtors` lines in the cobjects list replace the pointer tables.
-
 A flex scanner's tables decode back to its rules: walk `yy_ec`, `yy_base`, `yy_def`, `yy_nxt`, `yy_chk` and `yy_accept` to list each
 state's transitions and rules, write the `.l` from that, and compare flex's output. flex 2.6.4 gives the tables of the
 2009 build (`yy_acclist` means `%option reject`). A CRC table is its polynomial: entry 1 (shift left) or 128 (shift right).
@@ -2443,8 +2438,7 @@ object with lower text gets its bytes emitted twice and the build grows; keep th
 C object; those are the ones to rename. After a function moves to C, the next build's prune drops the regions
 now built from source; `<outdir>/asm` shows what is left.
 
-PIC shared objects (ifs-root `lib/dll`) take `tools/linkso.py <image> <link.txt> <outdir>` in place of linkasm; copy
-`src/libsse/build.sh`. Bodies without Ghidra ranges can be `F`/`R` pairs from each entry to the next. Everything
+PIC shared objects (ifs-root `lib/dll`) take `tools/linkso.py <image> <link.txt> <outdir>` in place of linkasm. Bodies without Ghidra ranges can be `F`/`R` pairs from each entry to the next. Everything
 links at its original address, so code stays raw halfwords and GOTOFF, GOTPC and `bsrf` offsets keep their values.
 Only the pool words ld needs to see are symbolic: `sym@PLT` calls (`mov.l L,rn; bsrf rn`, also hoisted out of a loop
 with the `bsrf` above the load; and `mova L,r0; mov.l L,rn; add r0,rn; jsr @rn` for libgcc's `__udivsi3_i4`) and
@@ -2571,10 +2565,12 @@ units call or `.dynsym` exports (with their size), and the unit's `.ident` bytes
 object's ISA: gas 2.16.1 without `--isa` guesses per object and the merge misses SH3E; showScreen assembles every
 object `--isa=sh3e`.
 
-An executable with `.symtab` and debug info whose objects were built with `-ffunction-sections` can go to source file by
-file (`ircCtrl`): `layout/<name>.units` lists the objects in link order with their section starts, `tools/symunit.py` writes
-each object's assembly from GCC's output plus the functions and literals the source lacks, and ld links with
-`--gc-sections` as the original did. `tools/elftail.py` appends the non-loaded sections.
+An executable with `.symtab` and debug info whose objects were built with `-ffunction-sections` links from GCC's output with
+`--gc-sections` as the original did (`ircCtrl`). The string constants of removed functions stay in `.rodata`: write those
+functions from the debug info (names, parameters, locals, emission order) around their strings. `tools/dedup_linkonce.py`
+drops repeated `.gnu.linkonce` sections, `tools/funcorder.py` moves functions whose place depended on removed callers, and
+the `.dynsym` names from last to first as `.global` lines in the first object give that table's order. `tools/elftail.py`
+appends the non-loaded sections.
 
 ### From the asm-first link to a normal one
 
@@ -2587,6 +2583,10 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
 - **Objects**: a string or constant used by functions of several files once, and again by others, shows the original files: GCC keeps one
   copy per file, ld merges none of them. Join sources until each string occurs once per file. Pieces split off a file only for
   matching go back together, with one struct and one set of declarations.
+- **File boundaries** (C++): an object's `.rodata` starts with its vtables and its static initializer comes near the end of its `.text`,
+  so a vtable group between strings or functions behind an initializer start another file. A first function at 2 mod 4 is not
+  the first of its file, and an empty string range at the end of one file is a small file (a version string).
+- **One object at a time**: `tools/wholeunit.py` links a source as one object while others are still split (ndr's `unit` lines).
 - **Order inside an object**: `-fno-unit-at-a-time` writes variables and strings in source order (a function's strings with the
   function), unit-at-a-time writes variables in reverse order. `= 0` goes to `.bss` (`.data` with `-fno-zero-initialized-in-bss`); a
   global without initializer is COMMON and ends up behind all `.bss`.
@@ -2605,6 +2605,9 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
 - **GOT order**: ld writes the slots in the order of its hash table (`bfd_hash_hash` of the name modulo 4051, versioned imports as
   `name@@VERSION`), hidden globals included. The slots between two known names give the range a lost name must hash into. Try the real
   names first: strings, exports of sibling libraries and public sources (zlib) often fit as they are. Only then choose a name in the range.
+  Variables that hold strings are often named after them: apply one pattern (`SSE_` + upper case + `_STR`, camel humps to `_`) to all
+  the strings and count how many hash into their range; the right pattern stands far above the chance level (libsse: 31 of 35 against 18),
+  and its names narrow the ranges of the rest. Upper-case `SSE_*` stays local under an `sse*` export pattern, lower case does not.
 - **Unreferenced data**: bytes no code reads (a version string, a statistics array) are variables with `used`. They
   are real data of the file next to them, so look there for the type.
 - **Tables from public data**: check large tables against public sources before typing them out. libtools' 230 KB of Unicode tables come
@@ -2629,6 +2632,16 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
   In a binary built without `-ffunction-sections` (dev-irc) the gaps in `.text` tell the units apart: `0900` before a 4-aligned
   function ends an object, `0000` ends a `.gnu.linkonce` section without a pool inside one; `section` lines mark those.
   `shared` after a string keeps it in the mergeable section, `early` places the first strings a function uses.
+- **Sources of another component** (MMI3GEmergencyApp takes most of the HB framework from ircCtrl, srv_drivehandler, dev-mv2trace,
+  dev-irc and MMI3GApplication): `layout/<name>.shared` lists per file the functions to take (`defines`) and the address here
+  of every name they use, `names <dir>` for a whole component. `tools/sharesyms.py` renames GCC's output with it before
+  `regroup.py`; shared data becomes weak, so a definition in the binary's own sources (`names <dir> own`) wins. Take a function from the
+  file with the original class and member names if there is one. A string that names the process or a build is the
+  binary's own.
+- **Functions with the same code** (`start` and `stop` of a small class) cannot be told apart by their bytes; the
+  vtable slot shows which is which. When a vtable differs from the file, correct the map or the class (a function that is not virtual, or
+  not pure) before anything else.
+- `again` in `objects.txt` is for a string that is in one object twice, `file` for an object that is built separately (zlib).
 - **Strings a header declares** go in a source of their own (`strings.cc`): defined where they are used, GCC folds
   `extern const char x[]` into a literal. Strings of dropped functions are in `droppedStrings.cc`.
 - **this-adjusting thunks** come from classes with a second base (`thunks.cc`); GCC 3.4.4 crashes on one unless an ordinary function

@@ -27,7 +27,7 @@ typedef struct {
 
 extern int mem_bytes(SseMem *m, int n, void **out);
 extern int track_new(SseMem *m, void **out);
-extern int mem_alloc(SseMem *m, int size, int count, void **out);
+extern int mem_get_elems(SseMem *m, int size, int count, void **out);
 int row_view_new(SseMem *m, RowConfig *q, RowView **pa, RowNames **pb)
 {
     int ret = 0;
@@ -75,7 +75,7 @@ int row_view_new(SseMem *m, RowConfig *q, RowView **pa, RowNames **pb)
         }
         if (ret == 0) {
             b->n = n;
-            ret = mem_alloc(m, n * 65, 1, (void **)&b->name[0]);
+            ret = mem_get_elems(m, n * 65, 1, (void **)&b->name[0]);
         }
         if (ret == 0)
             for (i = 1; i < n; i++)

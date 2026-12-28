@@ -1,10 +1,5 @@
-typedef struct {
-    char p[32];
-    int type, f36;
-    short h40;
-} PEntry;
+#include "param_table.h"
 
-extern const PEntry g_params[] __asm__("d_0003b2a0");
 extern unsigned table_lookup(int i);
 
 typedef struct {
@@ -21,16 +16,16 @@ typedef struct {
 int set_smoothing_param(O *o, const int idx, int size, const short *const buf)
 {
     int ret = 0;
-    const int count = g_params[idx].h40;
+    const int count = g_parameter_table_all[idx].count;
 
     if (o == 0)
         ret = 0x102;
     else if (buf == 0)
         ret = 0x101;
-    else if (size != count * table_lookup(g_params[idx].f36))
+    else if (size != count * table_lookup(g_parameter_table_all[idx].type))
         ret = 0x10e;
     else
-        switch (g_params[idx].type) {
+        switch (g_parameter_table_all[idx].id) {
         case 0x4000: {
             const short *p = buf;
             int percent = *p;

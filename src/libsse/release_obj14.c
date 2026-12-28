@@ -22,8 +22,8 @@ typedef struct {
     void *f0;
 } Aux;
 
-extern void pool_free(void *a, void *b);
-extern void call_27180(void *a, void *b);
+extern void memory_free_area(void *a, void *b);
+extern void free_if_pool(void *a, void *b);
 extern void free_all(void *a, int n, void **arr);
 extern int release_obj3(void *a, void *p, void *q);
 
@@ -34,8 +34,8 @@ int release_obj14(void *a, Obj **p, Aux **q)
     Aux *u;
 
     if (q != 0 && (u = *q) != 0) {
-        pool_free(a, u->f0);
-        pool_free(a, u);
+        memory_free_area(a, u->f0);
+        memory_free_area(a, u);
         *q = 0;
     }
     if (p != 0) {
@@ -45,18 +45,18 @@ int release_obj14(void *a, Obj **p, Aux **q)
         o = t;
         if (t->sub.f32 != 0) {
             for (i = 0; i < 32; i++)
-                pool_free(a, o->sub.f32[i]);
-            pool_free(a, o->sub.f32);
+                memory_free_area(a, o->sub.f32[i]);
+            memory_free_area(a, o->sub.f32);
         }
-        call_27180(a, o->sub124.f56);
-        pool_free(a, o->sub124.f44);
+        free_if_pool(a, o->sub124.f56);
+        memory_free_area(a, o->sub124.f44);
         free_all(a, 2, o->sub124.f40);
-        pool_free(a, o->sub124.f36);
-        pool_free(a, o->sub124.f48);
-        pool_free(a, o->sub124.f52);
+        memory_free_area(a, o->sub124.f36);
+        memory_free_area(a, o->sub124.f48);
+        memory_free_area(a, o->sub124.f52);
         release_obj3(a, (char *)o + 216, (char *)o + 212);
-        pool_free(a, o->f224);
-        pool_free(a, o);
+        memory_free_area(a, o->f224);
+        memory_free_area(a, o);
         *p = 0;
     }
     return 0;

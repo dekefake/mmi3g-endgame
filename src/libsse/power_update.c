@@ -1,6 +1,6 @@
 #include "sse.h"
 
-extern void copy_complex(Complex *dst, const Complex *src, int n);
+extern void cvec_dup_array(Complex *dst, const Complex *src, int n);
 extern void vec_mag2_acc(float *dst, const Complex *src, int n);
 
 void power_update(const Complex *const src, Complex *const *const rows, float *const power, float *const inverse, int *pos,
@@ -14,7 +14,7 @@ void power_update(const Complex *const src, Complex *const *const rows, float *c
         s = row[i].re * row[i].re + row[i].im * row[i].im;
         power[i] -= s;
     }
-    copy_complex(row, src, n);
+    cvec_dup_array(row, src, n);
     vec_mag2_acc(power, row, n);
     i = *pos - 1;
     if (i < 0 || i >= n)

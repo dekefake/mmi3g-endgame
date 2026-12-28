@@ -1,7 +1,11 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-rerun-cse-after-loop -funswitch-loops -fweb */
+/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-rerun-cse-after-loop -fweb */
 #include <stdio.h>
 #include <string.h>
 #include "tokenizer.h"
+
+unsigned long tokReadHex(CTokenizer *t) __asm__("FUN_080810a4");
+
+long tokReadLong(CTokenizer *t) __asm__("FUN_08081178");
 
 void skipDelims(CTokenizer *t)
 {
@@ -47,6 +51,21 @@ void tokSkip(CTokenizer *t)
 }
 
 float tokReadFloat(CTokenizer *t) __asm__("FUN_08081110");
+
+unsigned long tokReadHex(CTokenizer *t)
+{
+    unsigned long v;
+    if (!t->mValid)
+        return 0;
+    v = 0;
+    if (sscanf(t->mBuf + t->mPos, " %lx", &v) == 1) {
+        tokSkip(t);
+        return v;
+    }
+    t->mValid = 0;
+    return 0;
+}
+
 float tokReadFloat(CTokenizer *t)
 {
     float v;
@@ -62,6 +81,21 @@ float tokReadFloat(CTokenizer *t)
 }
 
 char tokReadChar(CTokenizer *t) __asm__("FUN_080811ec");
+
+long tokReadLong(CTokenizer *t)
+{
+    long v;
+    if (!t->mValid)
+        return 0;
+    v = 0;
+    if (sscanf(t->mBuf + t->mPos, " %ld", &v) != 1 && t->mLenient) {
+        t->mValid = 0;
+        return 0;
+    }
+    tokSkip(t);
+    return v;
+}
+
 char tokReadChar(CTokenizer *t)
 {
     if (!t->mValid)
@@ -80,6 +114,7 @@ char tokReadChar(CTokenizer *t)
 }
 
 char tokPeekChar(CTokenizer *t) __asm__("FUN_08081230");
+
 char tokPeekChar(CTokenizer *t)
 {
     if (!t->mValid)
@@ -95,6 +130,7 @@ char tokPeekChar(CTokenizer *t)
 }
 
 char *tokQuoted(CTokenizer *t, char *dst, int size) __asm__("FUN_08081258");
+
 char *tokQuoted(CTokenizer *t, char *dst, int size)
 {
     int n;
@@ -165,6 +201,7 @@ fail:
 }
 
 char *tokToken(CTokenizer *t, char *dst, int size) __asm__("FUN_080813cc");
+
 char *tokToken(CTokenizer *t, char *dst, int size)
 {
     int n;

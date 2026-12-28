@@ -1,7 +1,7 @@
 #include "sse.h"
 
 extern void fill_float(Complex *p, float v, int n);
-extern void complex_mac_conj(Complex *const dst, const Complex *const a, const Complex *const b, const int n);
+extern void cvec_madd_conj_n(Complex *const dst, const Complex *const a, const Complex *const b, const int n);
 
 void ring_adapt(Complex *const *const ring, Complex *const *const dst, const Complex *const src, Complex *const tmp,
     const float *level, const float *floor, const float *gain, const float *weight, int d, const int n, const int rows)
@@ -17,7 +17,7 @@ void ring_adapt(Complex *const *const ring, Complex *const *const dst, const Com
             tmp[i].im = t * src[i].im;
         }
     for (j = 0; j < rows; j++) {
-        complex_mac_conj(dst[j], tmp, ring[d], n);
+        cvec_madd_conj_n(dst[j], tmp, ring[d], n);
         if (d == 0)
             d = rows;
         d--;

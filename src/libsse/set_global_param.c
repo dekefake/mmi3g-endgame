@@ -1,12 +1,5 @@
 #include "config.h"
-
-typedef struct {
-    char pad0[32];
-    int id;
-    int type;
-    short count;
-    char pad42[2];
-} ParamEntry;
+#include "param_table.h"
 
 typedef struct {
     int magic;
@@ -36,8 +29,6 @@ typedef struct {
     void *hfe;
 } Handle;
 
-extern int g_pcount __asm__("d_0003b29c");
-extern const ParamEntry g_params[] __asm__("d_0003b2a0");
 extern const char g_no_aec[] __attribute__((visibility("hidden")));
 extern const char g_unknown_id[] __attribute__((visibility("hidden")));
 
@@ -117,14 +108,14 @@ static inline int set_block(Handle *h, const char *p, unsigned size)
         } else {
             len = 0;
             err = 0x10b;
-            for (i = 0; i < g_pcount; i++) {
-                if (g_params[i].id == id) {
-                    const int n = g_params[i].count;
+            for (i = 0; i < num_parameter; i++) {
+                if (g_parameter_table_all[i].id == id) {
+                    const int n = g_parameter_table_all[i].count;
                     int width;
 
                     err = 0;
                     size--;
-                    width = table_lookup(g_params[i].type);
+                    width = table_lookup(g_parameter_table_all[i].type);
                     len = width * n;
                     p++;
                     if (id == 51) {
@@ -175,7 +166,7 @@ static inline int set_block(Handle *h, const char *p, unsigned size)
                             err = 0x10e;
                     } else
                         first = 0x10e;
-                    i = g_pcount;
+                    i = num_parameter;
                 }
             }
             if (err != 0)
@@ -198,12 +189,12 @@ int set_global_param(Handle *h, int idx, int channel, unsigned size, const void 
     Config *c = &h->cfg;
     int ret = 0;
     int v;
-    const int id = g_params[idx].id;
-    int count = g_params[idx].count;
+    const int id = g_parameter_table_all[idx].id;
+    int count = g_parameter_table_all[idx].count;
 
     if ((id == 51 || id == 59) && size != 0)
         count = size;
-    if (size != count * table_lookup(g_params[idx].type))
+    if (size != count * table_lookup(g_parameter_table_all[idx].type))
         ret = 0x10e;
     else
         switch (id) {

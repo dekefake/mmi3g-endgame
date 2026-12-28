@@ -1,14 +1,9 @@
-/* asmtree-syms: _ZTV7CKalmanILi5EE=0x08094950 _ZN7CKalmanILi5EEC2Ev=0x08073394 _ZN7CKalmanILi5EE12PredictStateEv=0x08073d40 _ZN7CKalmanILi5EE6AddRowEii=0x08073d5c _ZN7CKalmanILi5EE10PredictCovEv=0x08073e00 _ZN7CKalmanILi5EE6AddColEii=0x08073e38 _ZN7CKalmanILi5EE8AddNoiseEi=0x08073f1c _ZN7CKalmanILi5EE7PredictEi=0x08073f5c _ZN7CKalmanILi5EE7MeasureEiff=0x080739e8 _ZTV17CISGyroBiasKalman=0x08094918 _ZN17CISGyroBiasKalmanC1Ev=0x08073458 */
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
+/* asmtree-syms: _ZTV7CKalmanILi5EE=0x08094950 _ZN7CKalmanILi5EEC2Ev=0x08073394 _ZN7CKalmanILi5EE12PredictStateEv=0x08073d40 _ZN7CKalmanILi5EE6AddRowEii=0x08073d5c _ZN7CKalmanILi5EE10PredictCovEv=0x08073e00 _ZN7CKalmanILi5EE6AddColEii=0x08073e38 _ZN7CKalmanILi5EE8AddNoiseEi=0x08073f1c _ZN7CKalmanILi5EE7PredictEi=0x08073f5c _ZN7CKalmanILi5EE7MeasureEiff=0x080739e8 _ZTV17CISGyroBiasKalman=0x08094918 _ZN17CISGyroBiasKalmanC1Ev=0x08073458 */
 #include <math.h>
 #include "CIFFDataBlock.h"
 #include "GyroBiasKalman.h"
 #include "SenTrace.h"
-
-const char *CISGyroBiasKalman::Version()
-{
-    return "SEN 12.168.0";
-}
 
 CISGyroBiasKalman::CISGyroBiasKalman()
     : mBias(0.0f), mValid(0), mTemp(0), mTmin(0), mTmax(0), mT1(0.0f), mT2(0.0f), mT3(0.0f), mC0(0.0f), mC1(0.0f),
@@ -273,12 +268,4 @@ int CISGyroBiasKalman::Update(float bias)
     mLast = bias;
     mLastTemp = mTemp;
     return Check();
-}
-
-int CISGyroBiasKalman::IsValid()
-{
-    int r = 0;
-    if (mValid != 0 && mTemp >= mTmin && mTemp <= mTmax)
-        r = 1;
-    return r;
 }

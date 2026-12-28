@@ -9,6 +9,40 @@
 
 void gpsWatchdog(const char *why) __asm__("FUN_0807d548");
 
+struct GpsRaw {
+    char m00;
+    char mHour;
+    char mMinute;
+    char mSecond;
+    char mMsec10;
+    char mDay;
+    char mMonth;
+    char mYear;
+    long mLon;
+    long mLat;
+    long mHeight;
+    long m14;
+    short m18;
+    short mHeading;
+    short mSpeed;
+    short m1e;
+    long m20;
+    long m24;
+    long m28;
+    short m2c;
+    short m2e;
+    short m30;
+    unsigned char m32;
+    unsigned char m33;
+    short m34;
+    unsigned short mTime;
+};
+
+static inline short hourOf(const GpsData *g)
+{
+    return g->m_hour;
+}
+
 CGpsCheck::CGpsCheck(CWheelSensor *w)
     : mValid(0), mCount(0), mUsed(0), mNew(0), mGps(), m1c4(0), mWheel(w), m1cc(0), mHeights(), mHeightCount(0),
       mLastHeight(-250000), mJumps(0), mJumpHeight(0), mJumpEnd(0), mJumpTime(0), mJumpEndTime(0), m1f4(0), m1f8(0),
@@ -18,6 +52,36 @@ CGpsCheck::CGpsCheck(CWheelSensor *w)
 
 CGpsCheck::~CGpsCheck()
 {
+}
+
+void CGpsCheck::Init()
+{
+    memset(m204, 0, sizeof(m204));
+    m204[9] = -1;
+    memset(&mGps, 0, sizeof(mGps));
+    mGps.m_x0 = -1;
+    mValid = 0;
+    m1c4 = 0;
+    mCount = 0;
+    mUsed = 0;
+    mNew = 0;
+    m1cc = 0;
+    mHeightCount = 0;
+    mJumpTime = 0;
+    mLastHeight = -250000;
+    mJumpEndTime = 0;
+    mJumps = 0;
+    mJumpHeight = 0;
+    mJumpEnd = 0;
+    m1f4 = 0;
+    m1f8 = 0;
+    m1fc = 0;
+    m200 = 0;
+    m23c = 0;
+    m240 = 0;
+    m244 = 0;
+    m248 = 0;
+    m24c = 0;
 }
 
 void CGpsCheck::Clear()
@@ -81,6 +145,11 @@ int CGpsCheck::CheckHeight()
     return r;
 }
 
+void CGpsCheck::TraceHeight()
+{
+    senTrace(senTracer(), 1, "SOP GPS LMHGT %ld", mGps.m_x38);
+}
+
 void CGpsCheck::CheckRanges()
 {
     if (mValid == 0 || mGps.m_x8 == 0)
@@ -117,24 +186,6 @@ void CGpsCheck::UpdateTime()
         m248 = t;
 }
 
-int CGpsCheck::Has2D()
-{
-    int r = 0;
-    if (mValid != 0)
-        r = (mGps.m_x8 & 3) > 1;
-    return r;
-}
-
-int CGpsCheck::Accuracy()
-{
-    short a = mGps.m_x4c;
-    if (a < 10)
-        return 10;
-    if (a > 1000)
-        return 1000;
-    return a;
-}
-
 void CGpsCheck::Reset()
 {
     if (mGps.m_x8 > 1)
@@ -156,54 +207,6 @@ void CGpsCheck::Reset()
     mGps.m_satValid = 0;
     senPhalanx->SetGps(&mGps);
 }
-
-void CGpsCheck::Tick()
-{
-    if (mValid != 0 && senPhalanx->Time() - m1f8 > 500) {
-        Reset();
-        mValid = 0;
-        senTrace(senTracer(), 4, "GPS NO DATA!");
-    }
-    if (senPhalanx->Time() - m1f8 > 3000) {
-        if (m1f8 != 0 && m200 <= 2) {
-            gpsWatchdog("No-Data-GPS-Watchdog (or invalid height)");
-            m200++;
-        }
-        m1f8 = senPhalanx->Time();
-    } else if (senPhalanx->Time() - m1fc > 30000) {
-        gpsWatchdog("No-Fix-GPS-Watchdog");
-        m1fc = senPhalanx->Time();
-    }
-}
-
-struct GpsRaw {
-    char m00;
-    char mHour;
-    char mMinute;
-    char mSecond;
-    char mMsec10;
-    char mDay;
-    char mMonth;
-    char mYear;
-    long mLon;
-    long mLat;
-    long mHeight;
-    long m14;
-    short m18;
-    short mHeading;
-    short mSpeed;
-    short m1e;
-    long m20;
-    long m24;
-    long m28;
-    short m2c;
-    short m2e;
-    short m30;
-    unsigned char m32;
-    unsigned char m33;
-    short m34;
-    unsigned short mTime;
-};
 
 void CGpsCheck::Set1(GpsData *g)
 {
@@ -272,11 +275,6 @@ void CGpsCheck::Set1(GpsData *g)
     if (senPhalanx->UseManufacturerCalib())
         Reset();
     senPhalanx->SetGps(&mGps);
-}
-
-static inline short hourOf(const GpsData *g)
-{
-    return g->m_hour;
 }
 
 void CGpsCheck::Set2(GpsData *src)
@@ -349,32 +347,39 @@ void CGpsCheck::Set2(GpsData *src)
     senPhalanx->SetGps(&mGps);
 }
 
-void CGpsCheck::Init()
+int CGpsCheck::Has2D()
 {
-    memset(m204, 0, sizeof(m204));
-    m204[9] = -1;
-    memset(&mGps, 0, sizeof(mGps));
-    mGps.m_x0 = -1;
-    mValid = 0;
-    m1c4 = 0;
-    mCount = 0;
-    mUsed = 0;
-    mNew = 0;
-    m1cc = 0;
-    mHeightCount = 0;
-    mJumpTime = 0;
-    mLastHeight = -250000;
-    mJumpEndTime = 0;
-    mJumps = 0;
-    mJumpHeight = 0;
-    mJumpEnd = 0;
-    m1f4 = 0;
-    m1f8 = 0;
-    m1fc = 0;
-    m200 = 0;
-    m23c = 0;
-    m240 = 0;
-    m244 = 0;
-    m248 = 0;
-    m24c = 0;
+    int r = 0;
+    if (mValid != 0)
+        r = (mGps.m_x8 & 3) > 1;
+    return r;
+}
+
+int CGpsCheck::Accuracy()
+{
+    short a = mGps.m_x4c;
+    if (a < 10)
+        return 10;
+    if (a > 1000)
+        return 1000;
+    return a;
+}
+
+void CGpsCheck::Tick()
+{
+    if (mValid != 0 && senPhalanx->Time() - m1f8 > 500) {
+        Reset();
+        mValid = 0;
+        senTrace(senTracer(), 4, "GPS NO DATA!");
+    }
+    if (senPhalanx->Time() - m1f8 > 3000) {
+        if (m1f8 != 0 && m200 <= 2) {
+            gpsWatchdog("No-Data-GPS-Watchdog (or invalid height)");
+            m200++;
+        }
+        m1f8 = senPhalanx->Time();
+    } else if (senPhalanx->Time() - m1fc > 30000) {
+        gpsWatchdog("No-Fix-GPS-Watchdog");
+        m1fc = senPhalanx->Time();
+    }
 }

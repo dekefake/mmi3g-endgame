@@ -15,6 +15,7 @@ public:
     virtual ~CGpsCheck();
     void Init() __asm__("FUN_080792b8");
     int CheckHeight() __asm__("FUN_080793ec");
+    void TraceHeight();
     void CheckRanges() __asm__("FUN_08079534");
     void UpdateTime() __asm__("FUN_08079660");
     void Reset() __asm__("FUN_080796d8");

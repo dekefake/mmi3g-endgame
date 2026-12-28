@@ -151,3 +151,20 @@ int CGdbRefTableCache::findReferences(unsigned id, int kind, CGdbLineRef *refere
         return 0;
     return index > 0 ? -3 : -1;
 }
+
+void CGdbRefTableCache::addReference(const CGdbLineRef &reference)
+{
+    int count = m_entryCount;
+    if (count && !m_isEmpty) {
+        if (m_referenceCount < REFERENCES) {
+            m_references[m_referenceCount] = reference;
+            unsigned short end = m_referenceCount + 1;
+            const SGdbRefTableEntry *entry = m_entries + --count;
+            m_referenceCount++;
+            m_entries[count].m_end = end;
+        } else {
+            m_entryCount--;
+            m_isEmpty = 1;
+        }
+    }
+}

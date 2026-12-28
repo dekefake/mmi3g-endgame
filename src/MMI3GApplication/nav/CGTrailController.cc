@@ -30,6 +30,12 @@ extern const char differenceText[] __asm__("s_09814a28");
 extern const char noSizeText[] __asm__("s_09814ab8");
 extern const char sizeText[] __asm__("s_09814af4");
 
+extern const CGTraceInfo rangeInfo __asm__("d_09815118");
+extern const char noFirstText[] __asm__("s_09814658");
+extern const char sameText[] __asm__("s_09814678");
+extern const char noLastText[] __asm__("s_098146a0");
+extern const char rangeText[] __asm__("s_098146c0");
+
 extern const CGTraceInfo cloneInfo __asm__("d_09815100");
 extern const CGTraceInfo freeInfo __asm__("d_098150d0");
 extern const char cloneCondition[] __asm__("s_09814584");
@@ -359,4 +365,48 @@ void CGTrailController::requestFreeContainer(const CHydraAccessor &accessor)
         if (reinterpret_cast<char *>(tile) == end - 72 && *reinterpret_cast<const unsigned char *>(end - 57) == 20 && tile->isUsed())
             CTrailTile::release(tile);
     }
+}
+
+void CGTrailController::findRange(unsigned first, unsigned last, int &firstIndex, int &lastIndex)
+{
+    CGTraceScope scope(&rangeInfo);
+    int result = 0;
+    int isBefore = result;
+    int isAfter = result;
+    firstIndex = -1;
+    lastIndex = -1;
+    if (!m_tile.isValid())
+        return;
+    result = findStamp(first, firstIndex, isBefore, isAfter);
+    if (result && isAfter) {
+        if (firstIndex < m_tile->lastIndex())
+            firstIndex++;
+        else
+            firstIndex = -1;
+    }
+    if (firstIndex < 0) {
+        CGTRACE(CGTRACE_CALL, &rangeInfo, (noFirstText, first));
+        return;
+    }
+    if (first == last && first == m_tile->list()[firstIndex].m_stamp) {
+        CGTRACE(CGTRACE_CALL, &rangeInfo, (sameText, firstIndex, first));
+        lastIndex = firstIndex;
+        return;
+    }
+    if (!findStamp(last, lastIndex, isBefore, isAfter)) {
+        CGTRACE(CGTRACE_CALL, &rangeInfo, (noLastText, last));
+        firstIndex = -1;
+        return;
+    }
+    if (isBefore) {
+        if (lastIndex > 0)
+            lastIndex--;
+        else
+            lastIndex = -1;
+    }
+    if (lastIndex < 0)
+        firstIndex = -1;
+    if (lastIndex < firstIndex)
+        lastIndex = firstIndex;
+    CGTRACE(CGTRACE_CALL, &rangeInfo, (rangeText, firstIndex, first, lastIndex, last));
 }

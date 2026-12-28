@@ -51,18 +51,10 @@ recorder, uni audio reader. It links from firmware asm with `tools/linkasm.py` (
 `layout/SSSProcess.cobjects` one function at a time. Looks like PSSBSSProcess's GCC 3.4.4 `-Os -fno-gcse` and shares
 its `main.c` skeleton (`research/SSSProcess.md`).
 
-## libsse
-
-Harman's StarRec speech signal enhancement library (`SSE (float) 2.6.7.10004`), about 410 functions of float DSP
-code behind the `sse*` API. Built with `tools/linkso.py` from the firmware asm, C objects by `object` lines in
-`layout/libsse.link`. GCC 3.4.4 with libpdiparser's flags (`research/libsse.md`).
-
 ## ndr
 
-Navigation dead reckoning (`usr/bin/ndr`, NavLibs Sensors 4.2.0), C++ against libecpp-ne, about 1700 functions.
-Links with ld 2.16.1 from firmware asm; one object (`main`) sits before `libsocket`/`libm` on the link line,
-libsupc++'s `pure.cc` (QNX GCC 3.3.5 `-O2 -fPIC`) and libgcc between `libecpp-ne` and `libc`, libc.a objects after
-`libc` (`research/ndr.md`).
+Navigation dead reckoning (`usr/bin/ndr`, NavLibs Sensors 4.2.0), C++ against libecpp-ne. Every function is in source; open is the move
+from the asm-first link to a normal one, source by source (`split` to `unit` lines in `layout/ndr.cobjects`, `research/ndr.md`).
 
 ## pci-sh7785
 
@@ -89,12 +81,6 @@ asm-first link (ld 2.16.1, `hashorder split`, `linkasm.py --pic`). `_pcidma_setu
 
 Harman's FPGA I2C resource manager, GCC 3.4.4 `-m4a` C. Four functions with unaligned loads wait for a `movua.l`
 pattern in the compiler patch that cse and combine leave alone (`research/dev-i2c-hbfpga.md`).
-
-## MMI3GEmergencyApp
-
-The emergency update application. All functions are built from source; strings, vtables and variables that only functions in
-shared per-function files use are still read from the firmware file. Move those functions into the framework's original
-files and classes, then link in object order without `linkasm.py` (`research/MMI3GEmergencyApp.md`).
 
 ## Out of scope
 

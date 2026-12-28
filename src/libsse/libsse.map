@@ -1,0 +1,6 @@
+VERSION {
+    global:
+        sse*;
+    local:
+        *;
+};

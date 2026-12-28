@@ -1,5 +1,5 @@
-/* asmtree-syms: _ZN6UbxMsgD2Ev=0x0807d040 _ZN13UbxNavTIMEUTCC1EPKhi=0x0807d34c _ZN13UbxNavTIMEUTCD1Ev=0x0807fa18 _ZTV13UbxNavTIMEUTC=0x08095bd8 */
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fno-inline -funswitch-loops */
+/* asmtree-syms: _ZN6UbxMsgD2Ev=0x0807d040 _ZN13UbxNavTIMEUTCC1EPKhi=0x0807d34c _ZN13UbxNavTIMEUTCD1Ev=0x0807fa18 _ZTV13UbxNavTIMEUTC=0x08095bd8 */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

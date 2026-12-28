@@ -109,7 +109,7 @@ static __inline__ void *mem_take(SseMem *m, unsigned n)
     return p;
 }
 
-int mem_alloc(SseMem *m, int size, int count, void **out)
+int mem_get_elems(SseMem *m, int size, int count, void **out)
 {
     int ret = 0;
     int n;
@@ -185,7 +185,7 @@ int mem_create(SseMem **out, char *buf, unsigned int size, char *buf2, unsigned 
             m->f20 = reserve;
             m->total = (sizeof(SseMem) + 7) & ~7;
             if (reserve != 0)
-                ret = mem_alloc(m, 1, reserve, (void **)&m->f10);
+                ret = mem_get_elems(m, 1, reserve, (void **)&m->f10);
             if (ret == 0)
                 *out = m;
             else

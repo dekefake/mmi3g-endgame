@@ -24,7 +24,7 @@ static __inline__ void ratio_to(const float x, float *r)
     }
 }
 
-void FUN_00017b60(const unsigned frames, const int k, int off, const int n, const float a, float g, const float over,
+void limit_spectrum(const unsigned frames, const int k, int off, const int n, const float a, float g, const float over,
                   const float b, float db, int hold, int *cnt, const int on, const int flag, Complex *c,
                   const float *lim, const float *tab, float *w)
 {

@@ -12,8 +12,8 @@
 namespace GIrc
 {
 Int32 gi32VerboseLevel = 0;
-static Int32 gi32ExitCode = 0;
-static bool gbKeepRunning = true;
+extern Int32 gi32ExitCode;
+extern bool gbKeepRunning;
 
 void printError(char const* format, ...)
 {

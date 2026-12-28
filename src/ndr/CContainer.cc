@@ -1,12 +1,21 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV10CContainer=0x0808b3fc _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerC1EiPKcS1_=0x08046460 _ZN10CContainerD0Ev=0x080461b4 _ZN10CContainerD1Ev=0x080461ec _ZN10CContainerD2Ev=0x0804621c _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 */
-/* asmtree-syms: _ZN5TListIP10CIOSObjectED1Ev=0x08046194 _ZN5TListIP10CIOSObjectED0Ev=0x0804624c _ZN5TListIP10CIOSObjectE3addEiS1_=0x08046334 _ZN5TListIP10CIOSObjectE6removeEiS1_=0x08045a28 _ZN5TListIP10CIOSObjectE7replaceES1_S1_=0x0804665a _ZN5TListIP10CIOSObjectE7replaceEiS1_S1_=0x080466a8 _ZN5TListIP10CIOSObjectE7findObjES1_=0x0804671a _ZN5TListIP10CIOSObjectE9removeObjES1_=0x080465fc _ZN5TListIP10CIOSObjectE7findKeyEi=0x080466e4 _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x08045ab4 _ZN5TListIP10CIOSObjectE8removeAtEi=0x08046518 _ZN5TListIP10CIOSObjectE5objAtEi=0x08045b1c _ZN5TListIP10CIOSObjectE5keyAtEi=0x08046754 _ZN5TListIP10CIOSObjectE5countEv=0x08045b0c _ZN5TListIP10CIOSObjectE5clearEv=0x08046154 _ZN5TListIP10CIOSObjectE4findEiS1_=0x08046278 _ZN5TListIP10CIOSObjectE6setObjEiS1_=0x08046780 _ZN5TListIP10CIOSObjectE4initERKiS4_=0x0804641c _ZN5TListIP10CIOSObjectE4growERKi=0x080462bc _ZN5TListIP10CIOSObjectE9freeIndexEv=0x0804613a _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x0804643c _ZTV5TListIP10CIOSObjectE=0x0808b498 */
+/* asmtree-syms: _ZTV10CContainer=0x0808b3fc _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerC1EiPKcS1_=0x08046460 _ZN10CContainerD0Ev=0x080461b4 _ZN10CContainerD1Ev=0x080461ec _ZN10CContainerD2Ev=0x0804621c _ZN10CIOSObjectC2EiPKcS1_S1_=0x0804537c _ZN10CIOSObjectD2Ev=0x080450d0 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _Z41__static_initialization_and_destruction_0ii=0x08046594 _ZN5TListIP10CIOSObjectED1Ev=0x08046194 _ZN5TListIP10CIOSObjectED0Ev=0x0804624c _ZN5TListIP10CIOSObjectE3addEiS1_=0x08046334 _ZN5TListIP10CIOSObjectE6removeEiS1_=0x08045a28 _ZN5TListIP10CIOSObjectE7replaceES1_S1_=0x0804665a _ZN5TListIP10CIOSObjectE7replaceEiS1_S1_=0x080466a8 _ZN5TListIP10CIOSObjectE7findObjES1_=0x0804671a _ZN5TListIP10CIOSObjectE9removeObjES1_=0x080465fc _ZN5TListIP10CIOSObjectE7findKeyEi=0x080466e4 _ZN5TListIP10CIOSObjectE8objOfKeyEi=0x08045ab4 _ZN5TListIP10CIOSObjectE8removeAtEi=0x08046518 _ZN5TListIP10CIOSObjectE5objAtEi=0x08045b1c _ZN5TListIP10CIOSObjectE5keyAtEi=0x08046754 _ZN5TListIP10CIOSObjectE5countEv=0x08045b0c _ZN5TListIP10CIOSObjectE5clearEv=0x08046154 _ZN5TListIP10CIOSObjectE4findEiS1_=0x08046278 _ZN5TListIP10CIOSObjectE6setObjEiS1_=0x08046780 _ZN5TListIP10CIOSObjectE4initERKiS4_=0x0804641c _ZN5TListIP10CIOSObjectE4growERKi=0x080462bc _ZN5TListIP10CIOSObjectE9freeIndexEv=0x0804613a _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x0804643c _ZTV5TListIP10CIOSObjectE=0x0808b498 _GLOBAL__D_d_0809ac90=0x080467cc _GLOBAL__I_d_0809ac90=0x080467b0 _ZN10CValueIterC1ERK6CValue=0x08046884 _ZN6CValueD1Ev=0x08046a20 */
 #include "CContainer.h"
 
 
-extern CClassInfo containerClass __asm__("d_0809ac90");
+CClassInfo containerClass __asm__("d_0809ac90")("CContainer");
 extern CIOSObject errorObject __asm__("d_0809ac10");
 extern int lockCount __asm__("d_080994c4");
+
+static inline CValue &iosV68(CIOSObject *o)
+{
+    return o->m68;
+}
+
+CContainer::CContainer(int id, const char *name, const char *b)
+    : CIOSObject(id, name, b, "CContainer"), mMembers(&errorObject, 20, 10), mStamp(0)
+{
+}
 
 const char *CContainer::className()
 {
@@ -16,9 +25,20 @@ const char *CContainer::className()
     return n;
 }
 
+CContainer::~CContainer()
+{
+}
+
 void CContainer::addMember(CIOSObject *obj, int listen)
 {
     addMember(obj->id(), obj, listen);
+}
+
+void CContainer::addMember(int id, CIOSObject *obj, int listen)
+{
+    if (listen)
+        obj->addListener(this, -1);
+    mMembers.add(id, obj);
 }
 
 void CContainer::removeMember(CIOSObject *obj, int listen)
@@ -95,11 +115,6 @@ CValue &CContainer::name()
     return v;
 }
 
-static inline CValue &iosV68(CIOSObject *o)
-{
-    return o->m68;
-}
-
 CValue &CContainer::v68()
 {
     CValue &v = val();
@@ -134,36 +149,6 @@ int CContainer::setModeAll(unsigned mode)
     return CIOSObject::setMode(mode);
 }
 
-void CContainer::notify(CIOSObject *src, int arg)
-{
-    if (mStamp != lockCount) {
-        mStamp = lockCount;
-        changed();
-        notifyListeners();
-    }
-}
-
-CValue &CContainer::get()
-{
-    return value(-1);
-}
-
-CContainer::~CContainer()
-{
-}
-
-void CContainer::addMember(int id, CIOSObject *obj, int listen)
-{
-    if (listen)
-        obj->addListener(this, -1);
-    mMembers.add(id, obj);
-}
-
-CContainer::CContainer(int id, const char *name, const char *b)
-    : CIOSObject(id, name, b, "CContainer"), mMembers(&errorObject, 20, 10), mStamp(0)
-{
-}
-
 TList<CIOSObject *> *CContainer::members()
 {
     return &mMembers;
@@ -177,34 +162,49 @@ void CContainer::notifyMembers()
         l->objAt(i++)->notifyListeners();
 }
 
-CClassInfo::CClassInfo(const char *name)
+class CValueIter {
+public:
+    CValueIter(const CValue &v);
+    void reset(int recurse) __asm__("FUN_0804681c");
+    int done() __asm__("FUN_0804680a");
+    CValue next(int *key) __asm__("FUN_080468b8");
+
+    CValue mValue;
+    char *mCur;
+    char *mEnd;
+    int mDone;
+    int mRecurse;
+};
+
+CContainer *rootObject() __asm__("FUN_08048abc");
+
+int CContainer::set(const CValue &v)
 {
-    mName = name;
+    int ret = 0;
+    if (((CValue &)v).type() == 11) {
+        CValueIter it(v);
+        it.reset(1);
+        while (!it.done()) {
+            int key = -1;
+            CValue item = it.next(&key);
+            if (key != -1)
+                rootObject()->member(key)->set(item);
+        }
+        ret = 1;
+    }
+    return ret;
 }
 
-CClassInfo::~CClassInfo()
+void CContainer::notify(CIOSObject *src, int arg)
 {
-    mName = 0;
+    if (mStamp != lockCount) {
+        mStamp = lockCount;
+        changed();
+        notifyListeners();
+    }
 }
 
-void staticInit(int init, int prio) __asm__("FUN_08046594");
-void globalInit() __asm__("FUN_080467b0");
-void globalExit() __asm__("FUN_080467cc");
-
-void staticInit(int init, int prio)
+CValue &CContainer::get()
 {
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&containerClass, "CContainer");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&containerClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
+    return value(-1);
 }

@@ -157,9 +157,9 @@ int suppressor_new(SseMem *const m, const SuppressorConfig *cfg, Suppressor **ou
             s->channels = cfg->channels;
             ret = mem_array(m, cfg->channels, cfg->size, 8, (void ***)&s->rows);
             if (ret == 0)
-                ret = mem_alloc(m, cfg->size, 8, &s->sum);
+                ret = mem_get_elems(m, cfg->size, 8, &s->sum);
             if (ret == 0 && mode != 1)
-                ret = mem_alloc(m, n, 1, &s->flags);
+                ret = mem_get_elems(m, n, 1, &s->flags);
             if (ret == 0) {
                 ret = mem_bytes(m, 260, (void **)out);
                 o = *out;
@@ -198,19 +198,19 @@ int suppressor_new(SseMem *const m, const SuppressorConfig *cfg, Suppressor **ou
             o->f236 = cfg->f140;
             o->f240 = cfg->f144;
             o->f244 = cfg->f148;
-            ret = mem_alloc(m, o->channels, 4, &o->f180);
+            ret = mem_get_elems(m, o->channels, 4, &o->f180);
             if (ret == 0)
-                ret = mem_alloc(m, o->channels, 4, &o->f184);
+                ret = mem_get_elems(m, o->channels, 4, &o->f184);
             if (ret == 0)
-                ret = mem_alloc(m, o->channels, 4, &o->f188);
+                ret = mem_get_elems(m, o->channels, 4, &o->f188);
             if (ret == 0)
-                ret = mem_alloc(m, o->channels, 4, &o->f192);
+                ret = mem_get_elems(m, o->channels, 4, &o->f192);
             if (ret == 0)
-                ret = mem_alloc(m, o->channels, 4, &o->f196);
+                ret = mem_get_elems(m, o->channels, 4, &o->f196);
             if (ret == 0)
-                ret = mem_alloc(m, o->channels, 4, &o->f200);
+                ret = mem_get_elems(m, o->channels, 4, &o->f200);
             if (ret == 0)
-                ret = mem_alloc(m, n, 4, &o->f228);
+                ret = mem_get_elems(m, n, 4, &o->f228);
             if (ret == 0)
                 ret = mem_scratch(m, MAX(o->channels, 3) * n, 4, &o->f252);
         }
@@ -227,7 +227,7 @@ int suppressor_new(SseMem *const m, const SuppressorConfig *cfg, Suppressor **ou
         if (ret == 0 && o->bypass == 0) {
             ret = mem_array(m, o->channels, n, 8, (void ***)&o->weights);
             if (ret == 0)
-                ret = mem_alloc(m, n, 4, (void **)&o->mix);
+                ret = mem_get_elems(m, n, 4, (void **)&o->mix);
             if (ret == 0) {
                 delay_weights(o->channels, cfg->speed, cfg->rate, cfg->delay, o->weights, n);
                 init_mix(o->mix, cfg->mix, o->channels, n);
@@ -235,9 +235,9 @@ int suppressor_new(SseMem *const m, const SuppressorConfig *cfg, Suppressor **ou
             if (ret == 0 && o->f252 == 0)
                 ret = mem_scratch(m, o->size, 4, &o->f252);
             if (ret == 0 && o->mode != 1) {
-                ret = mem_alloc(m, n, 4, &o->f28);
+                ret = mem_get_elems(m, n, 4, &o->f28);
                 if (ret == 0)
-                    ret = mem_alloc(m, n, 4, &o->f32);
+                    ret = mem_get_elems(m, n, 4, &o->f32);
                 if (ret == 0)
                     ret = mem_array(m, o->channels, 5, 4, (void ***)&o->f56);
                 if (ret == 0)
@@ -245,11 +245,11 @@ int suppressor_new(SseMem *const m, const SuppressorConfig *cfg, Suppressor **ou
                 if (ret == 0)
                     ret = mem_array(m, o->channels, o->size, 8, (void ***)&o->f68);
                 if (ret == 0)
-                    ret = mem_alloc(m, o->f104, 4, &o->f84);
+                    ret = mem_get_elems(m, o->f104, 4, &o->f84);
                 if (ret == 0)
-                    ret = mem_alloc(m, o->f104, 4, &o->f88);
+                    ret = mem_get_elems(m, o->f104, 4, &o->f88);
                 if (ret == 0)
-                    ret = mem_alloc(m, o->f104, 4, &o->f92);
+                    ret = mem_get_elems(m, o->f104, 4, &o->f92);
             }
         }
         if (ret == 0)
