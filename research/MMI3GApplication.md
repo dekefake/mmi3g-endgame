@@ -3455,8 +3455,6 @@ Parked functions, each complete in logic; the differences are what is left after
 - Parked in the client: `08c85944` (`processAttributeEvent`:
   copy of the frame address and load of the proxy swapped around the inner jump table; proxy locals and the place of the switch ruled
   out).
-- Parked: `08c949d4` (`CGGdbController::close`: same instructions, the index and the database's address swap r9 and r10; index types,
-  references, pointers, loop forms and an expanded reset ruled out).
 - Parked in the Lit classes: `08c9e8ec` (extended element information task: 663 of 664 instructions, 26 lines left, all from one register: the
   container's address, set in the block that tests it, gets r13 in the firmware up to the destructor; ours gives r13 to the address of
   `m_elementIndex`, which the test and `case 3` share, and builds the container's address at each use. In global-alloc the container's address
