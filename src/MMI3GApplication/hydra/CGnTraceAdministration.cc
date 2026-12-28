@@ -125,3 +125,8 @@ void CGnTraceAssert::print(const char *format, ...) const
     __builtin_va_start(arguments, format);
     printAssert(*this, format, arguments);
 }
+
+bool CGnTraceAdministration::isEnabled(int)
+{
+    return true;
+}

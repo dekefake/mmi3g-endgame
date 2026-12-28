@@ -18,7 +18,7 @@ public:
     CGResourceAdministrator(CGHydraServer *server);
     virtual ~CGResourceAdministrator();
     virtual void destroy() __asm__("FUN_080b3fa4");
-    virtual void updateResourceNamePatterns() = 0;
+    virtual void updateResourceNamePatterns() __asm__("FUN_080b3fbc");
 
     CGHydraServer *m_server;
 };

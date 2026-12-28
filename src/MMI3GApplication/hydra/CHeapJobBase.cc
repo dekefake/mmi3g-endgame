@@ -1,4 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
+/* asmtree-syms: _ZN12CHeapJobBaseD1Ev=0x080b7e14 _ZN12CHeapJobBaseD0Ev=0x080b7e20 _ZTV12CHeapJobBase=0x093df270 _ZdlPv=0x0807e414 */
 #include "CHeapJobBase.h"
 #include "CMutex.h"
 #include "CGnTrace.h"
@@ -12,6 +13,10 @@ extern const char s_notFree[] __asm__("s_093df2d8");
 extern const char s_alreadyFree[] __asm__("s_093df2e4");
 extern const char s_false[] __asm__("s_093df368");
 extern const char s_noJobWaiter[] __asm__("s_093df370");
+
+CHeapJobBase::~CHeapJobBase()
+{
+}
 
 void CHeapJobBase::freeJob()
 {
@@ -46,4 +51,8 @@ void CHeapJobBase::finish(int error)
 {
     for (int i = 0; i < m_waiterAmount; i++)
         m_waiters[i]->finish(m_jobId, error);
+}
+
+void CHeapJobBase::invalidateDataBuffer()
+{
 }

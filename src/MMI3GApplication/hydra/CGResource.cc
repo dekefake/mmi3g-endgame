@@ -15,3 +15,15 @@ CGResource::~CGResource()
     CGnTraceNull trace;
     memset(m_header, 0, sizeof(m_header));
 }
+
+bool CGResource::read(long long, unsigned, void *)
+{
+    CGnTraceNull trace;
+    return false;
+}
+
+bool CGResource::read(int, long long, unsigned, void *)
+{
+    CGnTraceNull trace;
+    return false;
+}
