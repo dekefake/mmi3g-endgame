@@ -3493,11 +3493,6 @@ Parked functions, with the best attempt and what was ruled out:
   `CRouteText text`, the end link as `bool isReverse` before the link, the end length through `list->m_maneuver`, `index` between link and
   distance. The registers follow from the spill set of the whole function; inline helpers with `const int &` for link or distance fix the
   address forms but change that set (98 lines). The functions in front of it, `const` locals and `const` parameters change nothing.
-- `CRouteManager::getHRSectionsLevel1FromLevel0` (08200dac), only the order of argument moves at five calls: the firmware sets
-  `r4` first and the constant in the delay slot, ours the other way round (`setOption(0)`, the two list getters, `execute`). The
-  message, options and map display parameters are `const`. Tried: every mix of `const`, 26 single flags, the visitor through a
-  pointer; without the job destructor it gets worse. 4 lines now, all at `send()`: the firmware pops with `add #4,r15` where ours has `mov r12,r4`. 110 forms of an
-  inline `send`, of the list getters and of loops around them give the same 4 lines.
 
 ## NavCore TMC decoder and scout (0x08240000-0x0825ffff, `navcore/`)
 

@@ -15777,3 +15777,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **The original tests a flag again after a loop although it is known there**: jump bypassing proves the value over the loop's back edge. `__asm__("" : "+r"(flag));` as the last
   statement of the loop body hides it on that edge only, so the entry guard is still bypassed. The asm raises the flag's use count; name the register it
   displaced as an input of the same asm (`"r"(&count)`, twice if needed) to restore the order (`CWayFlagReader::append`, 3 to 0).
+- **`mov rX,r4; jsr; add #4,r15` where ours pops first** (a call after one with a stack argument): the pop is emitted with the next call, before its arguments. An
+  argument that is already in its register comes ahead of it: `register T *object __asm__("r4") = message; object->send();` (`getFirstLevelSections`).
