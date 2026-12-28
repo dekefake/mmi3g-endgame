@@ -9,6 +9,85 @@
 #define HEADER_SIZE 0x1f0
 #define COMPARE_BLOCK 1024
 
+gn_error gn_edb_im_open_db(gn_uint32 mode, void *handle)
+{
+    gn_edbim_state *state = handle;
+    gn_error error = 0;
+    gn_edbim_group *group = NULL;
+    int fd = 0;
+    gn_bool all_missing = 0;
+    int readonly = 0;
+    gn_edbim_file *file;
+    gn_char *path = NULL;
+
+    if (handle == NULL)
+        return IMERR(GNERR_BADARG);
+    edbim_reset_groups(state->groups);
+    error = gn_edbim_open_check(mode, handle, &all_missing);
+    if (error)
+        return error;
+    if (all_missing == 1 && (mode & 0x20))
+        return 0;
+    for (group = state->groups; group != NULL && group->id != 0; group++) {
+        for (file = group->files; file != NULL && file->type != 0; file++) {
+            int open_mode;
+            int attr;
+
+            edbim_path_buf[0] = '\0';
+            gn_strcpy(edbim_path_buf, state->path);
+            gn_strcat(edbim_path_buf, file->name);
+            path = edbim_path_buf;
+            if (!_gnfs_exists(path)) {
+                if ((mode & 2) && !(mode & 0x20) && (file->flags & GN_EDBIM_UPDATE)) {
+                    if (file->create != NULL) {
+                        error = file->create(&fd, path);
+                        if (error)
+                            return error;
+                        if ((file->flags & GN_EDBIM_INDEX) && !(mode & 8))
+                            file->db = (db_t)fd;
+                        else
+                            file->fd = fd;
+                    } else if (!(file->flags & GN_EDBIM_INDEX)) {
+                        file->fd = _gnfs_create(path, 4, 3);
+                    }
+                }
+            } else {
+                if ((mode & 2) && (file->flags & GN_EDBIM_UPDATE)) {
+                    attr = 3;
+                    open_mode = 4;
+                    error = _gnfs_set_attr(path, attr);
+                    if (error)
+                        return error;
+                } else {
+                    open_mode = 1;
+                    attr = 1;
+                }
+                if ((file->flags & GN_EDBIM_INDEX) && !(mode & 8)) {
+                    if (file->open != NULL) {
+                        readonly = attr == 1;
+                        error = file->open(&file->db, path, readonly);
+                    } else {
+                        error = db_open(&file->db, path, attr);
+                    }
+                    if (error)
+                        return error;
+                } else {
+                    if (file->open != NULL && !(mode & 8)) {
+                        if (open_mode == 1)
+                            readonly = 1;
+                        file->open(&file->fd, path, readonly);
+                    } else {
+                        file->fd = _gnfs_open(path, open_mode);
+                    }
+                    if (file->fd == GN_INVALID_FD)
+                        return gnfs_get_error();
+                }
+            }
+        }
+    }
+    return 0;
+}
+
 void edbim_init_status(gn_edbim_file_status *status)
 {
     if (status == NULL)
