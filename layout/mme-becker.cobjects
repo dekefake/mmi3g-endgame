@@ -478,7 +478,7 @@
 08090f60 src/wmadec/bitstream_init.c
 080911c0 src/wmadec/bitstream.c
 08091ae0 src/wmadec/format.c
-080920e0 src/wmadec/memory.c
+08092060 src/wmadec/memory.c
 080921a0 src/wmadec/buffer_filter.c
 080924e0 src/wmadec/scale_delay.c
 080927c0 src/wmadec/downmix_free.c
@@ -523,3 +523,6 @@
 080905a0 src/wmadec/inverse_channel_transform.c
 08088ae0 src/wmadec/decoder_init.c .rodata=081dd28c
 08092880 src/wmadec/downmix_init.c
+08084080 src/wmadec/asf/file_decode.c
+08087380 src/wmadec/asf/load_clock.c
+08094020 src/wmadec/drc_scale_tables.c

@@ -120,8 +120,9 @@ differs and what was ruled out. The procedure and the general source shapes are 
 
 Proprietary, no public source, not to be decompiled (about 444 KB of code):
 
-- Microsoft's WMA decoder and ASF parser, 08082c20-080a7da0 (152 KB): `WMAFile*`, `WMA_*`, `audec*`, `prv*`, `au*`, `drc*`,
-  `ibstrm*`, `ltrt*`, `msaudio*`. FFmpeg's WMA decoders are independent code, not this one.
+- Microsoft's WMA decoder, second half, 08094280-080a7da0: `drc*`, `ibstrm*`, `ltrt*`, `msaudio*`. FFmpeg's WMA decoders are independent code, not
+  this one. The first half is decompiled, see "WMA parser and decoder, first half".
+- `WMA_LoadEncryptionObject` (08085cc0): reads the content-key fields of protected files.
 - The DVD-IFO metadata library, 08118280-0811dbc0 (23 KB): `dvdMetaData*`, `dvdA*`, `dvdV*` and the C++ classes `CAMG`, `CATS`,
   `CVMG`, `CVTS`, `CTableRead`. Its names, classes and debug texts ("Analyzing file: AUDIO_TS.IFO") are not libdvdread's
   and no published source with them was found.
@@ -130,6 +131,30 @@ Proprietary, no public source, not to be decompiled (about 444 KB of code):
   `gnencode_base64_*` (tables `a2bmap`/`b2amap`) and `gnencode_write_UTF8` have no identified public original.
 
 `_init`, `_start` and `_fini` come from `qnx/crt`, the PLT stubs from the linker.
+
+## WMA parser and decoder, first half
+
+08082c20-08094280, own-written C in `src/wmadec` (the ASF parser in `asf/`), all `-O2 -fno-delayed-branch -fno-function-cse`; `resample.c` also
+`-fno-builtin`. Constant tables stay in the firmware's data. Parked, with the share of matching code of the best draft:
+
+- `WMAFileDecodeClose` (080830c0, .942): metadata address in r0 instead of r1, and the registers of the end block.
+- `WMAFileSeekBase` (08083d60, .705): 64-bit packet arithmetic, only drafted.
+- `WMAFileGetInput` (080843c0, .933): the `*size = 0; return 0;` tail is at the very end, the first
+  `memcpy` takes its size from `*size` and the second from the spilled `wanted`. Ruled out: `break`/`goto` tails, other size expressions, an inverted size test.
+- `WMA_LoadAudioObject` (08085400, .867): allocation.
+- `audecCheckInitParams` (080888e0, .916): the original loads 44100 twice, ours shares it through cse. Ruled out: nested tests, `switch`, test order.
+- `audecInput` (080897e0, .905): the 64-bit time is loaded before the arguments are stored.
+- `prvDecodeInfo` (08089c20, .914): the version bits are spilled in ours.
+- `auReconCoefficentsHighRate_Dec` (0808bce0, .817): allocation.
+- `auInvRlcCoefV3_Channel_Dec` (0808c0a0, .797): `coefficients[*position]` in the tail gives the right shape, with r10/r11 swapped.
+- `prvDecodeSubFrameHighRate` (0808c1c0, .982): r12/r13 of a hoisted zero and of a decoder field address are swapped in one case; the zero needs more
+  priority. Ruled out: dead zero stores, the order of the resets, declaration and zero-initialisation orders.
+- `prvMultiXIDCTInit` (0808e6c0, .851): ours hoists 0.125f.
+- `prvSetBarkIndex` (0808f400, .58): the frame is 52 bytes against 32, with the config pointer spilled.
+- `prvCalcQ3Q4` (0808fee0, .979): one extra `exts.w`. Ruled out: about 40 spellings of the end value, `s16` and `int` offsets.
+- `prvAdaptTrigToSubframeConfig` (0808ff80, .977): the constant 0xa8c is hoisted out of the loop, then rematerialised in r0.
+- `ibstrmAttach` (08090fc0, .986): the constant 32 sits in r8. Ruled out: declaration orders, zero-initialisation.
+- `drcApplyDrcCurve` (08093e00, .734): the 24-byte step sits in a register that both element pointers add, and the count is copied to a second one.
 
 ## Libraries
 

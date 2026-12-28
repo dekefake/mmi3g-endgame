@@ -16657,3 +16657,10 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **A list or loop pointer that loses its register to a colder variable** (GCC 2.95): a second variable for the start, `for (v = first; v < last; v++)`, shortens the live range of `v` and
   raises its priority (devg-fpga `alloc_linear`, 46 to 11).
 - **`align * (width / align) + align` against `width / align * align + align`**: the operand order decides whether the quotient shares the register of the result.
+- **Only the stack slots of hoisted addresses differ (GCC 2.95 `-O2`)**: gcse sizes its hash table from the instruction count, and the table's order gives the slots. Dead
+  initialisers count: `int x = 0; T *p = NULL;`. Empty `__asm__ __volatile__("")`s show how far the count is off (mme-becker `audecInit`, `ltrtDownmixInit`).
+- **Loop counters and element pointers of several loops**: whether each loop has its own or they share one function-level variable moves pseudos between local and global allocation. Sweep all partitions.
+- **`while (x != 1) { ... }` against `do { ... } while (x != 1)`**: the rotated entry test keeps gcse from hoisting an address used in the body, which frees a register.
+- **Matrix products**: operands read in place in every product (`m[0] * *c[0] + ...`), not through temporaries; cse shares the loads and the first row's addresses live longer.
+- **An address calculation without its load ahead of a test** is an unused `int n = p->count;`: the load is dead, the address is not.
+- **Jump-table cases in an unexpected order**: the cases after a loop's first exit test are rotated in front of the others; look for the source order across that cut (`prvDecodeData`).
