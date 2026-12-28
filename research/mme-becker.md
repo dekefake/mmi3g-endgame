@@ -157,7 +157,7 @@ Parked, closest first (halfwords that differ, what differs, what was ruled out):
 - `prvDoLpc4` 106, `prvLpcJLoopBottom` 129: float register order.
 - `prvInitInverseQuadRootTable` 112: loop 1 keeps 1.0, 0x800 and its limit inside the loop, ours hoists them. Inlines with
   a union, an `int` or a `float`, and explicit counters ruled out.
-- `prvLMSPredictorPred_I16_C` 92 (ours 32 bytes longer), `auNew` 130 (statement order), `auReconSample` 159, `auGetPCM` 204,
+- `prvLMSPredictorPred_I16_C` 92 (ours 32 bytes longer), `auReconSample` 159, `auGetPCM` 204,
   `prvDecodeTileHdr` 313 (38 without register names), `prvDecLMSPredictor_I32_C` 189 (ours 64 bytes longer),
   `prvDecLMSPredictor_I16_C` 273, `prvFFT4DCT` 389, `auDctIV` 394, `prvInverseQuantizeLowRate` 445,
   `prvGetBandWeightMidRate` 609 (ours 96 bytes shorter: the power lookup is inlined four times, ours shares one).

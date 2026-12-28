@@ -497,6 +497,7 @@
 080a23e0 src/wmadec/part2/lms_update_32.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a2740 src/wmadec/part2/lpc.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a2a40 src/wmadec/part2/lsp.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
+080a39c0 src/wmadec/part2/new.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a3be0 src/wmadec/part2/release.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a3da0 src/wmadec/part2/channel_delete.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
 080a3e40 src/wmadec/part2/parameters.c -gcc=2.95 -qnx -O2 -fno-delayed-branch
