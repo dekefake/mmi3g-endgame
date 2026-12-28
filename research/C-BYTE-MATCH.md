@@ -16485,3 +16485,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   function means each loads its own address; ours shares one register that gcse made and spills it. A flag or pointer set to a constant ahead of an earlier join and tested before the first
   call (`const char *file = 0; ...; if (!file) file = getNextFile(&directory);`) keeps gcse from sharing and leaves no code (`loadLocationTables`, 14 to 0). An inline helper for the loop's only call
   shows first whether the sharing is the cause: the other differences vanish with it.
+- A branch slot and the block it jumps to both set the same constant (`bt.s L; mov #1,r11` ... `L: ... bt.s M; mov #1,r11`), while ours sets it
+  only in the first: reorg's `try_merge_delay_insns` deletes the second copy when the branch is the only user of `L`. An `__asm__("")` as the first
+  statement at `L` ends that search and leaves no code.
