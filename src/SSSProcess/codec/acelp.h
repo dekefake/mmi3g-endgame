@@ -71,15 +71,31 @@ typedef struct {
     int lpc[6][15];
     int lsp[15];
     int lastLsp[15];
-    int residual[1257];
+    signed char signs[32];
+    int code[60];
+    int filtered[254];
+    int response[254];
+    int target[254];
+    int work[427];
     short correlation[34][34];
-    int matrix[931];
+    int matrix[256];
+    int forward[225];
+    int backward[225];
+    int cross[225];
     AcelpSearchLattice lattice[4];
     const short *lsfTable[3];
     int first;
     int level;
     int *window;
 } AcelpEncoder;
+
+typedef struct {
+    short lsf[5];
+    short pitchGain[4];
+    short lag[4];
+    short codeGain[8];
+    short pulses[8];
+} AcelpFrame;
 
 typedef struct {
     int input;

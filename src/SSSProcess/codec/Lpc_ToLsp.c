@@ -19,9 +19,9 @@ int Lsp_Evaluate(int x, const int *poly)
     return next;
 }
 
-void Lpc_ToLsp(const int *lpc, int *lsp) __asm__("FUN_08114e14");
+int Lpc_ToLsp(const int *lpc, int *lsp) __asm__("FUN_08114e14");
 
-void Lpc_ToLsp(const int *lpc, int *lsp)
+int Lpc_ToLsp(const int *lpc, int *lsp)
 {
     int sum[8];
     int diff[8];
@@ -76,4 +76,5 @@ void Lpc_ToLsp(const int *lpc, int *lsp)
             ylow = Lsp_Evaluate(low, poly);
         }
     }
+    return count;
 }

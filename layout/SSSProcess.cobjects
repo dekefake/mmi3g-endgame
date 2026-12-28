@@ -2057,3 +2057,4 @@
 08116370 src/SSSProcess/codec/Lattice_Index.c
 08116120 src/SSSProcess/codec/Lattice_Quantise.c
 08116b00 src/SSSProcess/codec/Pitch_SearchClosed.c .rodata=0817d518
+081144a0 src/SSSProcess/codec/Acelp_EncodeFrame.c
