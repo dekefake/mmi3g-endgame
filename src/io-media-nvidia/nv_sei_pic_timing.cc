@@ -2,7 +2,7 @@
 struct hf_bits;
 unsigned int hf_bs_un(hf_bits *b, unsigned char n) __asm__("FUN_081dafa0");
 
-extern const int hf_num_clock_ts[] __asm__("d_082bfa70");
+extern const int hf_num_clock_ts[17] = {1, 1, 1, 2, 2, 3, 3, 2, 3, -1, -1, -1, -1, -1, -1, -1, 255};
 
 struct CImplSeiVui {
     int vptr;

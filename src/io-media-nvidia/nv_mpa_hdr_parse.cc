@@ -18,12 +18,12 @@ struct nv_parse {
 __asm__(".set _ZN8nv_parseC1EiPhjj, FUN_08181fe0");
 __asm__(".set _ZTV8nv_parse, 0x082b836c - 8");
 
-extern const unsigned long nv_mpa_srate[4][3] __asm__("d_082aef9c");
-extern const unsigned nv_mpa_brate[2][3][15] __asm__("d_082aefcc");
-extern const unsigned nv_mpa_samples[2][3] __asm__("d_082af134");
-extern const unsigned nv_mpa_coef[2][3] __asm__("d_082af14c");
-extern const unsigned nv_mpa_slot[3] __asm__("d_082af164");
-extern const unsigned nv_mpa_side[2][2] __asm__("d_082af170");
+extern const unsigned long nv_mpa_srate[4][3] __asm__("nv_mpa_srate");
+extern const unsigned nv_mpa_brate[2][3][15] __asm__("nv_mpa_brate");
+extern const unsigned nv_mpa_samples[2][3] __asm__("nv_mpa_samples");
+extern const unsigned nv_mpa_coef[2][3] __asm__("nv_mpa_coef");
+extern const unsigned nv_mpa_slot[3] __asm__("nv_mpa_slot");
+extern const unsigned nv_mpa_side[2][2] __asm__("nv_mpa_side");
 
 struct NvMpaHdr {
     int x0;

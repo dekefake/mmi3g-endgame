@@ -123,7 +123,7 @@ struct iom_graph {
 
 extern const char src_file[] __asm__("discplayer_map_error_src_file");
 extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
-extern char nav_check_mutex[] __asm__("d_082c4730");
+int nav_check_mutex[2] = {(int)0x80000000, -1};
 
 extern "C" {
 namespace std {

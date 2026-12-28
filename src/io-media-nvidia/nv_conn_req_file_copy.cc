@@ -214,7 +214,7 @@ int CNvNetDirectory::FileCopy(const CNvUnicode &src, const CNvUnicode &dst, IFil
 }
 
 __asm__(".global FUN_08241be0\n.set FUN_08241be0, _ZN15CNvNetDirectory8FileCopyERK10CNvUnicodeS2_P25IFileCopyProgressCallback\n"
-        ".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+        ".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
         ".set _ZN10CNvUnicodeaSERKS_, FUN_080ba480\n"
         ".set _ZNK10CNvUnicode11ExtractUTF8ERSs, FUN_080b8820\n"

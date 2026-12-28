@@ -83,8 +83,8 @@ extern const char src_file[] __asm__("nvaudio_id3_src_file");
 extern const char msg_ptm_mutex[] __asm__("a2dp_status_thread_gr_stop_mutex");
 extern const char msg_dsp_mutex[] __asm__("nvaudio_id3_dsp_mutex");
 extern const char msg_dsp_cond[] __asm__("nvaudio_id3_dsp_cond");
-extern char dsp_mutex[] __asm__("d_08380778");
-extern char dsp_cond[] __asm__("d_08380780");
+extern char dsp_mutex[] __asm__("dsp_mutex");
+extern char dsp_cond[] __asm__("dsp_cond");
 
 extern "C" {
 long time(long *t);

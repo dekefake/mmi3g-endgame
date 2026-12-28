@@ -23,8 +23,8 @@ struct video_ar {
     short y;
 };
 
-extern int video_sizes[4][2] __asm__("d_082c46bc");
-extern struct video_ar video_ars[4] __asm__("d_082c46dc");
+int video_sizes[4][2] = {{720, 480}, {704, 480}, {352, 480}, {352, 240}};
+struct video_ar video_ars[4] = {{4, 3}, {4, 3}, {4, 3}, {16, 9}};
 
 struct video_event {
     int width;

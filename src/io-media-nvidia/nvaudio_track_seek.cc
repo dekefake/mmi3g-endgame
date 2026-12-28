@@ -197,8 +197,8 @@ extern const char msg_ptm_mutex[] __asm__("a2dp_status_thread_gr_stop_mutex");
 extern const char msg_file_mutex[] __asm__("nvaudio_on_ptm_gr_gr_mutex");
 extern const char str_file[] __asm__("nvaudio_attach_input_file");
 extern const char msg_nvidia_mutex[] __asm__("nvaudio_add_drive_nvidia_mutex");
-extern char nvidia_mutex[] __asm__("d_082c41ec");
-extern struct render_mgr *render_mgr __asm__("d_083806f4");
+extern char nvidia_mutex[] __asm__("nvidia_mutex");
+extern struct render_mgr *render_mgr __asm__("render_mgr");
 
 extern "C" {
 long time(long *t);

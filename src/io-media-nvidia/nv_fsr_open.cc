@@ -13,7 +13,7 @@ template<> void gx_ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &
 template<> gx_ustr::size_type gx_ustr::_S_empty_rep_storage[4];
 
 gx_ustr *gx_from_utf8(gx_ustr *s, const char *c) __asm__("FUN_080b7640");
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618");
 
 extern const char nv_fsr_open_assert[] = "%s:%d: NV_ASSERT failed: %s\n";

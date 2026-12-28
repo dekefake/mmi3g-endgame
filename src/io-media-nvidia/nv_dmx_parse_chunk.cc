@@ -13,8 +13,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 void avi_trace_tcf(void) __asm__("FUN_08117180");
 void avi_trace_nop(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080acae0");

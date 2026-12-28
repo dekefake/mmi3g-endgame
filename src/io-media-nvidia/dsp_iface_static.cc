@@ -11,7 +11,7 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
 
 struct DspIface {
     virtual void v0();
@@ -46,8 +46,8 @@ struct DspIfaceObj {
     char iface[0x10];
 };
 
-extern DspIfaceObj dsp_iface_obj __asm__("d_0838206c");
-extern char dsp_iface_guard __asm__("d_08382064");
+extern DspIfaceObj dsp_iface_obj __asm__("dsp_iface_obj");
+extern char dsp_iface_guard __asm__("dsp_iface_guard");
 
 void dsp_iface_ctor(DspIfaceObj *o) __asm__("FUN_08140d60");
 void dsp_iface_dtor(DspIfaceObj *o) __asm__("FUN_081413a0");
@@ -80,7 +80,7 @@ void dsp_iface_trace_tcf(void)
 }
 
 void nv_mutex_destroy(void *m) __asm__("FUN_08165400");
-extern char nv_mutex_obj __asm__("d_08380ee0");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
 
 void dsp_iface_mutex_tcf(void) __asm__("FUN_08142760");
 void dsp_iface_mutex_tcf(void)

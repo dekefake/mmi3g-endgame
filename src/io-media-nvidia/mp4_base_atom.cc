@@ -23,8 +23,8 @@ struct Mp4Atom {
 };
 
 
-extern Mp4Atom *base_class __asm__("d_08381fcc");
-extern Mp4Atom base_atom __asm__("d_08381fd4");
+extern Mp4Atom *base_class __asm__("base_class");
+extern Mp4Atom base_atom __asm__("base_atom");
 
 const char *mp4_base_get_name(Mp4Atom *a) __asm__("FUN_08137540");
 void mp4_base_destroy(Mp4Atom *a) __asm__("FUN_08137560");

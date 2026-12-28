@@ -63,8 +63,8 @@ extern const char src_file[] __asm__("discplayer_map_error_src_file");
 extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
 extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
 extern const char msg_dsp_mutex[] __asm__("discplayer_map_error_dsp_mutex");
-extern char dsp_mutex[] __asm__("d_08380778");
-extern char dsp_cond[] __asm__("d_08380780");
+extern char dsp_mutex[] __asm__("dsp_mutex");
+extern char dsp_cond[] __asm__("dsp_cond");
 
 extern "C" {
 long time(long *t);

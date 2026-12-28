@@ -25,7 +25,7 @@ struct nvma_ring {
 struct nvma_ring_ops {
     void (*wait)(int handle);
 };
-extern nvma_ring_ops nvma_ring_ops_obj __asm__("d_082c5438");
+extern nvma_ring_ops nvma_ring_ops_obj __asm__("nv_fifo_ops_obj");
 
 void nvma_ring_reserve(nvma_ring *r, unsigned int n) __asm__("FUN_0815e880");
 void nvma_ring_reserve(nvma_ring *r, unsigned int n)

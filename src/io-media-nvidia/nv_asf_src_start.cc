@@ -67,7 +67,7 @@ struct NvGuid {
 __asm__(".set _ZN6NvGuidC1ERKS_, FUN_08183d40");
 __asm__(".set _ZNK6NvGuideqES_, FUN_08183d60");
 
-extern const NvGuid nv_asf_drm_guid __asm__("d_082c52d8");
+extern const NvGuid nv_asf_drm_guid __asm__("nv_asf_drm_guid");
 
 struct NvDrmItem {
     NvGuid id;

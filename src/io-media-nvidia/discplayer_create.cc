@@ -78,7 +78,7 @@ struct iom_graph {
 
 extern const char src_file[] __asm__("discplayer_map_error_src_file");
 extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
-extern char nvidia_mutex[] __asm__("d_082c41ec");
+extern char nvidia_mutex[] __asm__("nvidia_mutex");
 extern const char discplayer_create_nvidia_mutex[] = "&nvidia_mutex";
 extern const char discplayer_create_init_in[] = "discplayer_init: IN";
 extern const char discplayer_create_init_out[] = "discplayer_init: OUT";

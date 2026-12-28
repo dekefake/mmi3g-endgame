@@ -38,7 +38,7 @@ struct nv_dev_tree : nv_dev_tree_base {
     }
 };
 
-extern nv_dev_tree nv_dev_types __asm__("d_08381b9c");
+extern nv_dev_tree nv_dev_types __asm__("nv_dev_types");
 
 int nv_dev_register(const nv_dev_entry *e, unsigned n) __asm__("FUN_0810e0a0");
 int nv_dev_register(const nv_dev_entry *e, unsigned n)

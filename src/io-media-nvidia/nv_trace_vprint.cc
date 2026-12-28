@@ -16,8 +16,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern char nv_trace_mutex_guard __asm__("d_083807a4");
-extern char nv_mutex_obj __asm__("d_08380ee0");
+extern char nv_trace_mutex_guard __asm__("nv_trace_mutex_guard");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
 
 extern "C" int atexit(void (*f)(void));
 void nv_mutex_init(void *m) __asm__("FUN_08165320");

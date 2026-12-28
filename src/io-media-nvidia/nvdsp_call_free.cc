@@ -42,11 +42,10 @@ struct nvdsp_free_arg {
     int handle;
 };
 
-extern nvdsp_client *nvdsp_clients __asm__("d_08382160");
-extern int nvdsp_rm_fd __asm__("d_082c5574");
-extern const unsigned short nvdsp_free_params[] __asm__("d_082c551c");
+extern nvdsp_client *nvdsp_clients __asm__("nvdsp_call_nvdsp_clients");
+extern int nvdsp_rm_fd __asm__("nvdsp_rm_fd");
+extern const unsigned short nvdsp_free_params[] __asm__("nvdsp_free_params");
 extern char nvdsp_lock[] __asm__("nvdsp_lock");
-__asm__(".set nvdsp_lock, d_082c53a3 + 0x1c9");
 
 int nvdsp_extra_param_size(const char *name, unsigned int sub, const unsigned short *t, int *extra) __asm__("FUN_08158280");
 void nvdsp_map_remove(nvdsp_map **list, nvdsp_map *m) __asm__("FUN_081585e0");

@@ -27,8 +27,8 @@ struct hv_trace {
     int size;
     char *buf;
 };
-extern hv_trace hv_trace_obj __asm__("d_083807ac");
-extern char hv_trace_guard __asm__("d_0838079c");
+extern hv_trace hv_trace_obj __asm__("nv_trace_obj");
+extern char hv_trace_guard __asm__("nv_trace_guard");
 void hv_trace_print(hv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void hv_trace_tcf(void) __asm__("FUN_0824ae00");
 extern const char fh_s_cache[] __asm__("s_082bf3d8");

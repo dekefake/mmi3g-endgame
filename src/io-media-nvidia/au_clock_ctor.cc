@@ -3,10 +3,10 @@
 #include <list>
 #include <algorithm>
 #include <vector>
-extern const char nv_rc_expr[] __asm__("s_082a6a20");
-extern const char nv_rc_fmt[] __asm__("s_082a6a44");
-extern const char nv_rc_file[] __asm__("s_082a6a64");
-extern const char avsync_base_name[] __asm__("s_082a6a84");
+extern const char nv_rc_expr[] __asm__("au_clock_ctor_nv_rc_expr") = "__INvRefCountIMPL_m_ulRefCount == 0";
+extern const char nv_rc_fmt[] __asm__("au_clock_ctor_nv_rc_fmt") = "%s:%d: NV_ASSERT failed: %s\n";
+extern const char nv_rc_file[] __asm__("au_clock_ctor_nv_rc_file") = "common/include/NvRefCountImpl.h";
+extern const char avsync_base_name[] = "CNvAvSyncBase";
 #include "au_clock_class.h"
 
 __asm__(".set _ZTV11CNvSysClock, _ZTVN13CNvAvSyncBase15CReferenceClockE");

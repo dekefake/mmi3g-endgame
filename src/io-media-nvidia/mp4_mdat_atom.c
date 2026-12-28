@@ -50,8 +50,7 @@ struct Mp4MdatAtom {
 
 char *strcpy(char *d, const char *s);
 
-extern const char gr_mdat_hdr[] __asm__("gr_mdat_hdr");
-__asm__(".set gr_mdat_hdr, d_0837a4a9 + 3");
+extern const char gr_mdat_hdr[] __asm__("d_0837a4ac");
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 void mp4_free(void *p) __asm__("FUN_0816ff20");

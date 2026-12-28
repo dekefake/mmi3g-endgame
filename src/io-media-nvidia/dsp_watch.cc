@@ -83,7 +83,7 @@ struct DspMemMap {
     int x28;
 };
 
-extern int dsp_watch_last_hb __asm__("d_08382144");
+int dsp_watch_last_hb;
 
 
 void dsp_mem_sync(void *p, int n) __asm__("FUN_08159860");

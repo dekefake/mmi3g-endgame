@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-extern const char utf8_trailing[256] __asm__("d_082a6e30");
-extern const unsigned long utf8_offsets[6] __asm__("d_082a6f30");
+extern const char utf8_trailing[256] __asm__("utf8_trailing");
+extern const unsigned long utf8_offsets[6] __asm__("utf8_offsets");
 
 int utf8_legal(const unsigned char *s, int len) __asm__("FUN_080ba860");
 int utf8_to_utf16(const unsigned char *src, unsigned short *dst, int n) __asm__("FUN_080b5be0");

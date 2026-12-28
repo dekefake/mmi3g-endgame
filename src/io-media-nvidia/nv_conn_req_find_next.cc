@@ -199,7 +199,7 @@ int CNvNetDirectory::FindNext(unsigned &handle, std::vector<CNvNetDirectoryFindE
 
 
 __asm__(".global FUN_082414e0\n.set FUN_082414e0, _ZN15CNvNetDirectory8FindNextERjRSt6vectorI24CNvNetDirectoryFindEntrySaIS2_EE\n"
-        ".set _ZNSs20_S_empty_rep_storageE, d_083807e8\n"
+        ".set _ZNSs20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSs4_Rep10_M_destroyERKSaIcE, FUN_08063618\n"
         ".set _ZNSt6vectorI24CNvNetDirectoryFindEntrySaIS0_EEaSERKS2_, FUN_08244fc0\n"
         ".set _ZN12CNvDirectory8FindNextERjRSt6vectorI24CNvNetDirectoryFindEntrySaIS2_EE, FUN_0822ea60\n"

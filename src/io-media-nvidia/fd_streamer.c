@@ -26,7 +26,7 @@ struct fd_stat {
 
 extern const short *_Ctype;
 extern const short *_Tolotab;
-extern const char fd_ops[] __asm__("d_082c4890");
+extern const char fd_ops[] __asm__("fildes_streamer");
 
 void *mem_set(void *p, int c, unsigned n) __asm__("memset");
 char *strncpy(char *d, const char *s, unsigned n);

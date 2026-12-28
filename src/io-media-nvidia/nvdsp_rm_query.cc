@@ -26,10 +26,9 @@ struct nvdsp_req {
     char data[0x3b4];
 };
 
-extern nvdsp_client *nvdsp_clients __asm__("d_08382160");
+extern nvdsp_client *nvdsp_clients __asm__("nvdsp_call_nvdsp_clients");
 extern const unsigned short nvdsp_query_params[] __asm__("nvdsp_query_params");
 extern const unsigned short nvdsp_program_params[] __asm__("nvdsp_program_params");
-__asm__(".set nvdsp_query_params, d_082c53a3 + 0x18b\n\t.set nvdsp_program_params, d_082c53a3 + 0x1b5");
 
 int nvdsp_extra_param_size(const char *name, unsigned int sub, const unsigned short *t, int *extra) __asm__("FUN_08158280");
 

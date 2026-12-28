@@ -2,7 +2,7 @@
 /* asmtree-syms: memcpy=0x0804524c */
 extern "C" void *memcpy(void *d, const void *s, unsigned int n);
 
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_rect {
     short x0;

@@ -11,8 +11,8 @@ struct fp_trace {
     char *buf;
 };
 
-extern fp_trace fp_trace_obj __asm__("d_083807ac");
-extern char fp_trace_guard __asm__("d_0838079c");
+extern fp_trace fp_trace_obj __asm__("nv_trace_obj");
+extern char fp_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void fp_dec_trace_tcf(void) __asm__("FUN_0818f6c0");

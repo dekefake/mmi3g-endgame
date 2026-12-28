@@ -10,9 +10,9 @@ struct fp_trace {
     char *buf;
 };
 
-extern fp_trace fp_trace_obj __asm__("d_083807ac");
-extern char fp_trace_guard __asm__("d_0838079c");
-extern char fp_mutex_obj __asm__("d_08380ee0");
+extern fp_trace fp_trace_obj __asm__("nv_trace_obj");
+extern char fp_trace_guard __asm__("nv_trace_guard");
+extern char fp_mutex_obj __asm__("nv_mutex_obj");
 
 extern "C" void *_Znaj(unsigned int n);
 extern "C" void _ZdaPv(void *p);

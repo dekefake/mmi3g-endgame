@@ -5,7 +5,7 @@ extern "C" int devctl(int fd, int cmd, void *data, int n, int *info);
 extern "C" int getpid(void);
 extern "C" int pthread_mutex_lock(void *m);
 extern "C" int pthread_mutex_unlock(void *m);
-extern const unsigned short nvrm_free_params[] __asm__("d_08374e9c");
+unsigned short nvrm_free_params[18] = {12, 96, 0, 6, 96, 0, 13, 16, 0, 8, 16, 0, 65535, 12, 0, 0, 0, 0};
 
 struct nv_map {
     unsigned int start;
@@ -38,9 +38,9 @@ struct nvrm_free_msg {
     char data[0x3b8];
 };
 
-extern nv_clidev *nv_clidevs __asm__("d_08382248");
-extern char nv_map_mutex[] __asm__("d_08374fb8");
-extern int nvrm_ctl_fd __asm__("d_08374fc0");
+extern nv_clidev *nv_clidevs __asm__("nv_clidevs");
+extern char nv_map_mutex[] __asm__("nv_map_mutex");
+extern int nvrm_ctl_fd __asm__("nvrm_ctl_fd");
 
 int getExtraParamSize(const char *name, unsigned int sub, const unsigned short *t, int *extra) __asm__("FUN_0815bd00");
 void nv_map_remove(nv_map **list, nv_map *m) __asm__("FUN_0815c280");

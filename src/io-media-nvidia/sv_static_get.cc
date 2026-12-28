@@ -14,8 +14,8 @@ struct sv_vec {
     sv_vec(const sv_alloc &) : b(0), e(0), c(0) {}
 };
 
-extern sv_vec sv_obj __asm__("d_08380f90");
-extern char sv_guard __asm__("d_08380f88");
+extern sv_vec sv_obj __asm__("sv_obj");
+extern char sv_guard __asm__("sv_guard");
 
 void sv_tcf(void) __asm__("FUN_080afc20");
 

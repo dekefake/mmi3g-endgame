@@ -79,8 +79,8 @@ extern const char src_file[] __asm__("mixer_dsp_gate_src_file");
 extern const char s_nvidia_mutex[] __asm__("maudio_encoder_nvidia_mutex");
 extern const char str_mixer_prefix[] __asm__("mixer_io_mixer_prefix");
 extern struct mixer_channel input_channels[] __asm__("d_082c42d0");
-extern struct route nv_routes[5] __asm__("d_083806f8");
-extern char nvidia_mutex[] __asm__("d_082c41ec");
+extern struct route nv_routes[5] __asm__("nv_routes");
+extern char nvidia_mutex[] __asm__("nvidia_mutex");
 
 extern "C" {
 long time(long *t);

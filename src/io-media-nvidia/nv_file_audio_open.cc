@@ -2,9 +2,9 @@
 /* asmtree-syms: fprintf=0x0804557c _Znaj=0x08044fdc atexit=0x08045b1c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include "nv_file_audio.h"
 
-extern const char s_fa_attach_failed[] __asm__("s_082a98cc");
-extern const char s_fa_open_demux_failed[] __asm__("s_082a9900");
-extern const char s_fa_open_audio_failed[] __asm__("s_082a9928");
+extern const char s_fa_attach_failed[] = "*** FileAudio: Failed to register avsync callback!\n";
+extern const char s_fa_open_demux_failed[] = "*** FileAudio: Failed to open demux!\n";
+extern const char s_fa_open_audio_failed[] = "*** FileAudio: Failed to open audio!\n";
 
 int nv_file_audio_open(NvFileAudio *const f, void *sink) __asm__("FUN_080cc7c0");
 int nv_file_audio_open(NvFileAudio *const f, void *sink)

@@ -35,7 +35,7 @@ struct a2dp {
 extern const char fmt_trace[] __asm__("nvaudio_id3_fmt_s");
 const char a2dp_set_device_bluetooth_set_device[] = "BLUETOOTH SET DEVICE............";
 const char a2dp_set_device_wms[] = "wms:";
-extern const char str_a2dp_player[] __asm__("s_0829ba4c");
+extern const char str_a2dp_player[] __asm__("a2dp_player_name");
 
 typedef unsigned int size_t;
 void *memset(void *s, int c, size_t n);

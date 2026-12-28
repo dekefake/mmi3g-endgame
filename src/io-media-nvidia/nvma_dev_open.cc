@@ -4,7 +4,7 @@ extern "C" char *strdup(const char *s);
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 extern "C" void *memset(void *p, int c, unsigned int n);
 
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_dev {
     char pad0[36];
@@ -36,7 +36,7 @@ struct nvma_ops {
     void *pad0;
     int (*close)(nvma_dev *dev);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 struct nvma_open_msg {
     int size;

@@ -50,8 +50,8 @@ int pes_parse(void *self, const unsigned char *buf, unsigned int len, unsigned i
     return 0x8000000a;
 }
 
-extern const unsigned char pes_sub_ids[4] __asm__("d_082ad4ac");
-extern const unsigned char pes_sub_skips[4] __asm__("d_082ad4b0");
+extern const unsigned char pes_sub_ids[4] = {0x80, 0xa0, 0x88, 0x00};
+extern const unsigned char pes_sub_skips[4] = {10, 13, 10, 0};
 static inline unsigned char pes_sub_id(const int &t) { return pes_sub_ids[t]; }
 static inline unsigned char pes_sub_skip(const int &t) { return pes_sub_skips[t]; }
 

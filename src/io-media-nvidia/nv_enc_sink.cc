@@ -59,8 +59,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 int atexit(void (*fn)(void));

@@ -50,8 +50,8 @@ struct nvma_ops {
     int (*open)(nvma_dev *d);
     int (*close)(nvma_dev *d);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
-extern int nvma_error __asm__("d_0838215c");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 int nvma_dev_init(nvma_dev *d) __asm__("FUN_0814b420");
 

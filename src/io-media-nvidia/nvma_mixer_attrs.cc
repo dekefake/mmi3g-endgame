@@ -14,7 +14,7 @@ struct nvma_dev {
     unsigned char max_adjust;
 };
 
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_mixer {
     char pad0[28];

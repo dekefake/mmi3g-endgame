@@ -2,6 +2,7 @@
 /* asmtree-syms: memcpy=0x0804524c calloc=0x08045510 strncpy=0x0804575c strdup=0x080458d0 memset=0x08045954 strcmp=0x08045a50 strlen=0x08045d20 strchr=0x08045d50 free=0x08045e64 */
 #include <stdlib.h>
 #include <string.h>
+extern const char mpa_parse_id3v22_tco[] __asm__("id3_tco");
 
 #define FCC(s) ((s)[0] << 24 | (s)[1] << 16 | (s)[2] << 8 | (s)[3])
 
@@ -22,13 +23,13 @@ struct id3_alias {
     const char *to;
 };
 
-extern struct id3_alias id3v22_aliases[] __asm__("d_082c4d68");
-extern const char s_pic[] __asm__("s_082a47a4");
-extern const char s_albumart[] __asm__("s_082a4778");
-extern const char s_trk[] __asm__("s_082a47a8");
-extern const char s_track[] __asm__("s_082a478c");
-extern const char s_tpa[] __asm__("s_082a47ac");
-extern const char s_disc[] __asm__("s_082a479c");
+extern struct id3_alias id3v22_aliases[] __asm__("id3v2_aliases");
+extern const char s_pic[] __asm__("id3_pic");
+extern const char s_albumart[] __asm__("id3_albumart");
+extern const char s_trk[] __asm__("id3_trk");
+extern const char s_track[] __asm__("id3_track");
+extern const char s_tpa[] __asm__("id3_tpa");
+extern const char s_disc[] __asm__("id3_disc");
 
 void mpega_utf16_to_utf8(const unsigned char *src, char *dst, int len, int le) __asm__("FUN_0808f5c0");
 int mpega_parse_genre(struct id3_tags *t, char *s, int len) __asm__("FUN_08090960");
@@ -119,7 +120,7 @@ int FUN_080918a0(struct id3_tags *t)
             t->owned[t->count] = 0;
             t->len[t->count] = n;
             t->count++;
-        } else if (strcmp(t->name[t->count - 1], "TCO") == 0) {
+        } else if (strcmp(t->name[t->count - 1], mpa_parse_id3v22_tco) == 0) {
             unsigned char *q = t->value[t->count - 1];
             int n = t->len[t->count - 1];
             char *b;

@@ -8,8 +8,8 @@ struct gt_trace {
     char *buf;
 };
 
-extern gt_trace gt_trace_obj __asm__("d_083807ac");
-extern char gt_mutex_obj __asm__("d_08380ee0");
+extern gt_trace gt_trace_obj __asm__("nv_trace_obj");
+extern char gt_mutex_obj __asm__("nv_mutex_obj");
 
 extern "C" void _ZdaPv(void *p);
 void gt_mutex_destroy(void *m) __asm__("FUN_08165400");

@@ -2,7 +2,7 @@
 /* asmtree-syms: memset=0x08045954 sched_yield=0x08045dbc */
 extern "C" void *memset(void *d, int c, unsigned int n);
 extern "C" int sched_yield(void);
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_rm_dev {
     char pad0[36];

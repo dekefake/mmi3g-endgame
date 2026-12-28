@@ -24,7 +24,7 @@ struct fz_bctx {
     int mbaff;
 };
 
-extern const int fz_blk_tbl[] __asm__("d_082baf6c");
+extern const int fz_blk_tbl[] __asm__("fz_blk_tbl");
 
 struct fz_bparser {
     char pad0[68];

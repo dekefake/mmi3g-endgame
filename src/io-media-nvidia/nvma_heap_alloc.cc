@@ -19,7 +19,7 @@ struct nvma_heap {
     char pad2[2];
     int type;
 };
-extern nvma_heap nvma_heaps[] __asm__("d_082c53b8");
+extern nvma_heap nvma_heaps[] __asm__("nvma_heaps");
 
 struct nvma_mem {
     unsigned char id;

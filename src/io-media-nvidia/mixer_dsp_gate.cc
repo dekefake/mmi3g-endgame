@@ -14,8 +14,8 @@ extern const char mixer_dsp_gate_fmt_s[] = "%.8s  (( %d )) %s\n";
 extern const char mixer_dsp_gate_gate_open[] = "mixer_dsp_gate_open";
 extern const char mixer_dsp_gate_dsp_mutex[] = "&nv_global.dsp_mutex";
 extern const char mixer_dsp_gate_src_file[] = "/home/builder/cruisecontrol-bin/projects/mediaware_12.7/svn/services/io-media/graph/nvaudio/mixer.cc";
-extern char dsp_mutex[] __asm__("d_08380778");
-extern char dsp_cond[] __asm__("d_08380780");
+extern char dsp_mutex[] __asm__("dsp_mutex");
+extern char dsp_cond[] __asm__("dsp_cond");
 
 extern "C" {
 long time(long *t);

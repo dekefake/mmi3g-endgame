@@ -10,8 +10,8 @@ struct fq_trace {
     char *buf;
 };
 
-extern fq_trace fq_trace_obj __asm__("d_083807ac");
-extern char fq_trace_guard __asm__("d_0838079c");
+extern fq_trace fq_trace_obj __asm__("nv_trace_obj");
+extern char fq_trace_guard __asm__("nv_trace_guard");
 
 extern "C" {
 void *_Znaj(unsigned int n);

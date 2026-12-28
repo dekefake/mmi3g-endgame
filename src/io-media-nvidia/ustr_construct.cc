@@ -39,5 +39,5 @@ unsigned short *ustr::_S_construct(ustr::iterator b, ustr::iterator e, const std
     return r->_M_refdata();
 }
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".global FUN_080bb560\n.set FUN_080bb560, _ZNSbItSt11char_traitsItESaItEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPtS2_EEEES6_T_S8_RKS1_St20forward_iterator_tag");

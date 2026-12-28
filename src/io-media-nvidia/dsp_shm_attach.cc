@@ -32,8 +32,8 @@ struct ShmMsg {
     int i;
 };
 
-extern int shm_pid __asm__("d_08382148");
-extern ShmEntry **shm_tab[] __asm__("d_0838214c");
+int shm_pid;
+ShmEntry **shm_tab[4] __asm__("dsp_shm_attach_shm_tab");
 
 
 int ipc_open(int **out, const char *name) __asm__("FUN_08147a80");

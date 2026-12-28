@@ -67,8 +67,8 @@ struct fp_trace {
     char *buf;
 };
 
-extern fp_trace cd_trace_obj __asm__("d_083807ac");
-extern char cd_trace_guard __asm__("d_0838079c");
+extern fp_trace cd_trace_obj __asm__("nv_trace_obj");
+extern char cd_trace_guard __asm__("nv_trace_guard");
 extern "C" int atexit(void (*f)(void));
 void cd_trace_tcf(void) __asm__("FUN_0810d980");
 void cd_trace_print(fp_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");

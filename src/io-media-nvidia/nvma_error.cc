@@ -59,8 +59,8 @@ struct nvma_ops2 {
     int (*op4)(void *a, void *b, void *c, void *d);
     int (*op5)(void *a, void *b, void *c, void *d);
 };
-extern nvma_ops2 nvma_ops2_obj __asm__("d_082c5474");
-extern int nvma_error __asm__("d_0838215c");
+extern nvma_ops2 nvma_ops2_obj __asm__("nvma_disp_ops_obj");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 const char *nvma_error_str(int err) __asm__("FUN_081506a0");
 const char *nvma_error_str(int err)

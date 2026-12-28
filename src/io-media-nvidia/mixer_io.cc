@@ -69,9 +69,9 @@ extern const char mixer_io_output_add[] = "nv_output_add";
 extern const char mixer_io_mixer_prefix[] = "mixer:";
 extern const char msg_dsp_mutex[] __asm__("mixer_dsp_gate_dsp_mutex");
 extern struct mixer_channel mixer_channels[] __asm__("d_082c41f4");
-extern char nvidia_mutex[] __asm__("d_082c41ec");
-extern char dsp_mutex[] __asm__("d_08380778");
-extern char dsp_cond[] __asm__("d_08380780");
+extern char nvidia_mutex[] __asm__("nvidia_mutex");
+extern char dsp_mutex[] __asm__("dsp_mutex");
+extern char dsp_cond[] __asm__("dsp_cond");
 
 extern "C" {
 long time(long *t);
@@ -325,7 +325,7 @@ struct route {
     int b;
 };
 
-extern struct route nv_routes[5] __asm__("d_083806f8");
+extern struct route nv_routes[5] __asm__("nv_routes");
 #define ROUTES nv_routes
 
 void nv_route_init(void)

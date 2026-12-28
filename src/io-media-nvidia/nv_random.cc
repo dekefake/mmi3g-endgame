@@ -3,7 +3,7 @@ __asm__(".global FUN_08284fe0\n.set FUN_08284fe0, _ZN9CNvRandomC1Em");
 __asm__(".global FUN_08285000\n.set FUN_08285000, _ZN9CNvRandom4SeedEm");
 __asm__(".global FUN_08285180\n.set FUN_08285180, _ZN9CNvRandom4NextEj");
 
-extern const unsigned long nv_random_mag01[2] __asm__("d_082c2390");
+extern const unsigned long nv_random_mag01[2] = {0, 0x9908b0df};
 
 class CNvRandom {
 public:

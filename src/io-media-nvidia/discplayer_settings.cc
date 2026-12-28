@@ -34,9 +34,9 @@ extern const char src_file[] __asm__("discplayer_map_error_src_file");
 extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
 extern const char msg_pml_mutex[] __asm__("discplayer_parental_pml_mutex");
 extern const char msg_nvidia_mutex[] __asm__("discplayer_create_nvidia_mutex");
-extern char nvidia_mutex[] __asm__("d_082c41ec");
-extern char pml_mutex[] __asm__("d_08380788");
-extern char pml_cond[] __asm__("d_08380790");
+extern char nvidia_mutex[] __asm__("nvidia_mutex");
+extern char pml_mutex[] __asm__("pml_mutex");
+extern char pml_cond[] __asm__("pml_cond");
 
 extern "C" {
 long time(long *t);

@@ -11,7 +11,7 @@ struct CNvmRenderManager {
 
 struct CNvmRenderManagerIpc;
 
-extern CNvmRenderManagerIpc ipc_inst __asm__("d_08381be4");
+extern CNvmRenderManagerIpc ipc_inst __asm__("ipc_inst");
 extern const char irm_vt[] __asm__("vt_INvmRenderManager");
 extern const char cb_vt[] __asm__("vt_INvRenderICallback");
 

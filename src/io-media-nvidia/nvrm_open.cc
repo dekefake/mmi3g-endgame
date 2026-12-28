@@ -8,8 +8,8 @@ extern "C" int *__get_errno_ptr(void);
 extern "C" char *strerror(int e);
 extern "C" unsigned int delay(unsigned int ms);
 extern char _Stderr[];
-extern int nvrm_ctl_fd __asm__("d_08374fc0");
-extern int nvrm_fin_fd __asm__("d_08374fc4");
+extern int nvrm_ctl_fd __asm__("nvrm_ctl_fd");
+int nvrm_fin_fd = -1;
 
 struct nvrm_card {
     int flags;
@@ -26,7 +26,7 @@ struct nvrm_version {
     int c;
 };
 
-extern nvrm_card nvrm_cards[] __asm__("d_08382300");
+extern nvrm_card nvrm_cards[] __asm__("nv_rm_version");
 
 int nvrm_open(void) __asm__("FUN_0815bda0");
 int nvrm_open(void)

@@ -25,7 +25,7 @@ struct nv_fifo_ops {
     void *pad0[4];
     int (*create_obj)(void *dev, int chid, int cls, int *handle);
 };
-extern nv_fifo_ops nv_fifo_ops_obj __asm__("d_082c5438");
+extern nv_fifo_ops nv_fifo_ops_obj __asm__("nv_fifo_ops_obj");
 
 void nv_fifo_wait(nv_fifo *f, int n) __asm__("FUN_081518e0");
 void nv_fifo_kick(nv_fifo *f) __asm__("FUN_081519a0");

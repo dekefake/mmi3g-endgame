@@ -53,8 +53,8 @@ extern const char discplayer_parental_pml_request[] = "%.8s  (( %d )) PARENTAL C
 extern const char discplayer_parental_pml_continue[] = "%.8s  (( %d )) parental level requested is %d, currently at %d, continuing playback.";
 extern const char discplayer_parental_stop_mutex[] = "&iom_graph->stop_mutex";
 extern const char discplayer_parental_pml_mutex[] = "&nv_global.pml_mutex";
-extern char pml_mutex[] __asm__("d_08380788");
-extern char pml_cond[] __asm__("d_08380790");
+extern char pml_mutex[] __asm__("pml_mutex");
+extern char pml_cond[] __asm__("pml_cond");
 
 extern "C" {
 long time(long *t);

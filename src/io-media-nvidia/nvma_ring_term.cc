@@ -35,7 +35,7 @@ struct nvma_ops {
     void *pad0[16];
     void (*wait)(int handle);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 int nvma_ring_reserve(nvma_ring *r, unsigned int n) __asm__("FUN_0815e880");
 void nvma_ring_kick(nvma_ring *r) __asm__("FUN_0815e980");

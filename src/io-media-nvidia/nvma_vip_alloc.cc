@@ -13,7 +13,7 @@ extern "C" void *memcpy(void *d, const void *s, unsigned int n);
     } while (0)
 #define NV_OUT(f, v) ((f)->buf[(f)->put++] = (v))
 
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_dev;
 struct nvma_vip;
@@ -121,7 +121,7 @@ struct nvma_vip_ops {
     int (*teardown)(nvma_vip *v);
     int (*enable)(nvma_vip *v, int on);
 };
-extern nvma_vip_ops nvma_vip_ops_obj __asm__("d_082c5474");
+extern nvma_vip_ops nvma_vip_ops_obj __asm__("nvma_disp_ops_obj");
 
 struct nvma_mem_ops {
     void *pad0[6];
@@ -129,13 +129,13 @@ struct nvma_mem_ops {
     void *pad1c;
     int (*release)(nvma_dev *dev, nvma_vip_buf *b);
 };
-extern nvma_mem_ops nvma_mem_ops_obj __asm__("d_082c53f8");
+extern nvma_mem_ops nvma_mem_ops_obj __asm__("nvma_ops_obj");
 
 struct nv_fifo_ops {
     void *pad0[6];
     int (*close)(nv_fifo *f);
 };
-extern nv_fifo_ops nv_fifo_ops_obj __asm__("d_082c5438");
+extern nv_fifo_ops nv_fifo_ops_obj __asm__("nv_fifo_ops_obj");
 
 void nvma_object_init(void *o) __asm__("FUN_08151fc0");
 void nvma_object_term(void *o) __asm__("FUN_08151fe0");

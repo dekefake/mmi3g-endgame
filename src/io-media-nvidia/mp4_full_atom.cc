@@ -41,8 +41,8 @@ struct Mp4FullAtom {
 };
 
 
-extern Mp4FullAtom *full_class __asm__("d_08381fd0");
-extern Mp4FullAtom full_atom __asm__("d_08382018");
+extern Mp4FullAtom *full_class __asm__("full_class");
+extern Mp4FullAtom full_atom __asm__("full_atom");
 
 void mp4_full_destroy(Mp4Atom *a) __asm__("FUN_081375c0");
 int mp4_full_read(Mp4Atom *a, Mp4Atom *proto, Mp4Stream *s) __asm__("FUN_081375e0");

@@ -72,8 +72,8 @@ int memcmp(const void *, const void *, unsigned);
 int pthread_mutex_lock(void *);
 int pthread_mutex_unlock(void *);
 void *AoGetInterface(void *, const char *, int, int);
-extern struct pparam mpa_param_tab[] __asm__("d_082a42f8");
-extern struct pmime mpa_mime_tab[] __asm__("d_082a4988");
+extern struct pparam mpa_param_tab[] __asm__("mpa_param_template");
+extern struct pmime mpa_mime_tab[] __asm__("mpa_formats");
 
 struct pparams *FUN_080957e0(struct pfilter *f)
 {

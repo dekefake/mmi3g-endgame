@@ -44,8 +44,8 @@ struct render_mgr {
 
 extern const char fmt_str[] __asm__("nvaudio_id3_fmt_s");
 extern const char src_file[] __asm__("nvaudio_id3_src_file");
-extern struct render_mgr *render_mgr __asm__("d_083806f4");
-extern int render_users __asm__("d_083807c8");
+extern struct render_mgr *render_mgr __asm__("render_mgr");
+extern int render_users __asm__("render_users");
 
 extern "C" {
 namespace std {

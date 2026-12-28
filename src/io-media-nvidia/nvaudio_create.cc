@@ -83,7 +83,7 @@ extern const char src_file[] __asm__("nvaudio_id3_src_file");
 extern const char nvaudio_create_in[] = "nVAudio_create: IN";
 extern const char nvaudio_create_list_mutex[] = "&cl->mutex";
 extern const char msg_nvidia_mutex[] __asm__("nvaudio_add_drive_nvidia_mutex");
-extern char nvidia_mutex[] __asm__("d_082c41ec");
+extern char nvidia_mutex[] __asm__("nvidia_mutex");
 
 extern "C" {
 long time(long *t);

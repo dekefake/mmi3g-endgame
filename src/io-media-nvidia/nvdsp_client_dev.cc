@@ -56,10 +56,9 @@ struct nvdsp_client {
     nvdsp_client *next;
 };
 
-extern nvdsp_client *nvdsp_clients __asm__("d_08382160");
+extern nvdsp_client *nvdsp_clients __asm__("nvdsp_call_nvdsp_clients");
 extern char nvdsp_lock[] __asm__("nvdsp_lock");
 extern int nvdsp_closed __asm__("nvdsp_closed");
-__asm__(".set nvdsp_lock, d_082c53a3 + 0x1c9\n\t.set nvdsp_closed, d_082c53a3 + 0x1d9");
 
 void nvdsp_map_unmap(nvdsp_map *m) __asm__("FUN_08158e20");
 int nvdsp_free_client(nvdsp_client *c, int fd) __asm__("FUN_08158e80");

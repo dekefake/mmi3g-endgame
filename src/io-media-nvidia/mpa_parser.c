@@ -76,9 +76,9 @@ int AoLog(int level, const char *fmt, ...);
 unsigned get_be32(const unsigned char *p) __asm__("FUN_0808f580");
 void mpa_thread_stop(void *t) __asm__("FUN_080908c0");
 
-extern const int mpa_rates[4] __asm__("d_082a4554");
-extern const struct mpa_params mpa_param_template __asm__("d_082a42f8");
-extern int mpa_count __asm__("d_082c4d58");
+extern const int mpa_rates[4] __asm__("mpega_samplerates");
+extern const struct mpa_params mpa_param_template __asm__("mpa_param_template");
+int mpa_count = 0;
 
 int FUN_0808f8c0(struct xing *x, const unsigned char *h, int size)
 {

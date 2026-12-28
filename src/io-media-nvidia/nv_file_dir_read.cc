@@ -10,8 +10,8 @@ struct fr_rd_trace {
     char *buf;
 };
 
-extern fr_rd_trace fr_rd_trace_obj __asm__("d_083807ac");
-extern char fr_rd_trace_guard __asm__("d_0838079c");
+extern fr_rd_trace fr_rd_trace_obj __asm__("nv_trace_obj");
+extern char fr_rd_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void fr_rd_trace_print(fr_rd_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");

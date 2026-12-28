@@ -23,14 +23,14 @@ struct mpa_meta {
     int count;
 };
 
-extern const char *const mpa_genres[] __asm__("d_082c4b08");
-extern const char str_empty[] __asm__("s_082a42c4");
-extern const char str_comma[] __asm__("s_082a474c");
-extern const char str_rx[] __asm__("s_082a4750");
-extern const char str_cr[] __asm__("s_082a4758");
-extern const char str_remix[] __asm__("s_082a4760");
-extern const char str_cover[] __asm__("s_082a4768");
-const char mpa_genre_genre[] = "Genre";
+extern const char *const mpa_genres[] __asm__("id3_genres");
+extern const char str_empty[] __asm__("mpa_empty");
+extern const char str_comma[] __asm__("id3_comma");
+extern const char str_rx[] __asm__("id3_rx");
+extern const char str_cr[] __asm__("id3_cr");
+extern const char str_remix[] __asm__("id3_remix");
+extern const char str_cover[] __asm__("id3_cover");
+extern const char mpa_genre_genre[] __asm__("id3_genre");
 
 int FUN_08090960(struct mpa_meta *m, unsigned char *s, int len)
 {

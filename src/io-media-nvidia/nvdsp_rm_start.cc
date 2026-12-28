@@ -27,7 +27,7 @@ struct nvdsp_msg {
     unsigned int len;
 };
 
-extern nvdsp_client *nvdsp_clients __asm__("d_08382160");
+extern nvdsp_client *nvdsp_clients __asm__("nvdsp_call_nvdsp_clients");
 
 static inline int nvdsp_ioctl(int fd, int cmd, void *p, int n, void *out, int extra)
 {

@@ -49,7 +49,6 @@ struct gc_ctx {
 };
 
 extern const int gc_nb_top_in[] __asm__("gc_nb_top_in");
-__asm__(".set gc_nb_top_in, 0x083794a4");
 
 int gc_ctx_top_avail(gc_ctx *c, int blk) __asm__("FUN_081e1580");
 

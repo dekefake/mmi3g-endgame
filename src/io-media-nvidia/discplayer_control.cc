@@ -53,8 +53,8 @@ struct iom_graph {
 extern const char src_file[] __asm__("discplayer_map_error_src_file");
 extern const char msg_dsp_mutex[] __asm__("discplayer_map_error_dsp_mutex");
 extern const char msg_cl_mutex[] __asm__("discplayer_create_cl_mutex");
-extern char dsp_mutex[] __asm__("d_08380778");
-extern char dsp_cond[] __asm__("d_08380780");
+extern char dsp_mutex[] __asm__("dsp_mutex");
+extern char dsp_cond[] __asm__("dsp_cond");
 
 extern "C" {
 long time(long *t);

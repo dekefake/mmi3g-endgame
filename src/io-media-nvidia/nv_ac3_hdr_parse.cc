@@ -19,10 +19,10 @@ struct nv_parse {
 __asm__(".set _ZN8nv_parseC1EiPhjj, FUN_08181fe0");
 __asm__(".set _ZTV8nv_parse, 0x082b836c - 8");
 
-extern const long ac3_frame_sizes[] __asm__("d_082b065c");
-extern const long ac3_bitrates[] __asm__("d_082b0824");
-extern const long ac3_rates[] __asm__("d_082b0870");
-extern const long ac3_chans[] __asm__("d_082b087c");
+extern const long ac3_frame_sizes[] __asm__("ac3_frame_sizes");
+extern const long ac3_bitrates[] __asm__("ac3_bitrates");
+extern const long ac3_rates[] __asm__("ac3_rates");
+extern const long ac3_chans[] __asm__("ac3_chans");
 
 struct nv_ac3_hdr {
     unsigned char raw[8];

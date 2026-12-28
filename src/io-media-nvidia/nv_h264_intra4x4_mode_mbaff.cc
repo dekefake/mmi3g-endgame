@@ -56,14 +56,14 @@ struct gj_ctx {
     gj_pb b;
 };
 
-extern const int gj_a_blk[16] __asm__("d_08379624");
-extern const int gj_b_blk[16] __asm__("d_08379664");
-extern const int gj_a_blk_tf[16] __asm__("d_083796a4");
-extern const int gj_a_blk_bf[16] __asm__("d_083796e4");
-extern const int gj_a_blk_fr[16] __asm__("d_08379724");
-extern const int gj_a_in[16] __asm__("d_083797e4");
-extern const int gj_b_in[16] __asm__("d_08379824");
-extern const int gj_a_bot[16] __asm__("d_08379884");
+extern const int gj_a_blk[16] __asm__("gj_a_blk");
+extern const int gj_b_blk[16] __asm__("gj_b_blk");
+extern const int gj_a_blk_tf[16] __asm__("gj_a_blk_tf");
+extern const int gj_a_blk_bf[16] __asm__("gj_a_blk_bf");
+extern const int gj_a_blk_fr[16] __asm__("gj_a_blk_fr");
+extern const int gj_a_in[16] __asm__("gi_a_in");
+extern const int gj_b_in[16] __asm__("gi_b_in");
+extern const int gj_a_bot[16] __asm__("gj_a_bot");
 
 int gj_is_inter(int t) __asm__("FUN_0824da40");
 int gj_avail_a(gj_ctx *c, int blk) __asm__("FUN_081e14a0");

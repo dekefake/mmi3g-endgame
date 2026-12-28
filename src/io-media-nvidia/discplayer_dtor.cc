@@ -90,8 +90,8 @@ struct CDiscPlayer : DpNavI, DpEvent, CNvDriveReadErrNotify::INvDriveReadErrNoti
 };
 
 extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
-extern char audio_decoders[] __asm__("d_082c46ec");
-extern char video_decoders[] __asm__("d_082c4714");
+extern char audio_decoders[] __asm__("audio_decoders");
+extern char video_decoders[] __asm__("video_decoders");
 
 extern "C" {
 namespace std {

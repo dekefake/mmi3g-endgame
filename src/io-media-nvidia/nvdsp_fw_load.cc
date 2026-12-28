@@ -29,9 +29,8 @@ struct nvdsp_fw {
     char data[20];
 };
 
-extern nvdsp_client *nvdsp_clients __asm__("d_08382160");
-extern nvdsp_fw nvdsp_fw_hdr __asm__("nvdsp_fw_hdr");
-__asm__(".set nvdsp_fw_hdr, d_082c53a3 + 0x1dd");
+extern nvdsp_client *nvdsp_clients __asm__("nvdsp_call_nvdsp_clients");
+extern nvdsp_fw nvdsp_fw_hdr __asm__("d_082c5580");
 
 static inline int nvdsp_ioctl(int fd, int cmd, void *p, int n, void *out, int extra)
 {

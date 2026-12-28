@@ -19,9 +19,9 @@ struct nv_parse {
 __asm__(".set _ZN8nv_parseC1EiPhjj, FUN_08181fe0");
 __asm__(".set _ZTV8nv_parse, 0x082b836c - 8");
 
-extern const long dts_rates[] __asm__("d_082af3e8");
-extern const long dts_freqs[] __asm__("d_082af468");
-extern const long dts_chans[] __asm__("d_082af4a8");
+extern const long dts_rates[] __asm__("dts_rates");
+extern const long dts_freqs[] __asm__("dts_freqs");
+extern const long dts_chans[] __asm__("dts_chans");
 
 struct nv_dts_hdr {
     unsigned char raw[12];

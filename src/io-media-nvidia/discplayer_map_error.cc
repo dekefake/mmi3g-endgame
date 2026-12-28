@@ -32,8 +32,8 @@ extern const char discplayer_map_error_reset_check[] = "%.8s  (( %d )) dsp_reset
 extern const char discplayer_map_error_path_video_ts[] = "/fs/cd0/video_ts/video_ts.ifo";
 extern const char discplayer_map_error_path_cd0[] = "/dev/cd0";
 extern const char discplayer_map_error_fmt_line[] = "%.8s  (( %d )) %s\n";
-extern char dsp_mutex[] __asm__("d_08380778");
-extern char dsp_cond[] __asm__("d_08380780");
+extern char dsp_mutex[] __asm__("dsp_mutex");
+extern char dsp_cond[] __asm__("dsp_cond");
 
 extern "C" {
 long time(long *t);

@@ -11,8 +11,8 @@ struct fr_tcf_trace {
     char *buf;
 };
 
-extern fr_tcf_trace fr_tcf_trace_obj __asm__("d_083807ac");
-extern char fr_tcf_mutex_obj __asm__("d_08380ee0");
+extern fr_tcf_trace fr_tcf_trace_obj __asm__("nv_trace_obj");
+extern char fr_tcf_mutex_obj __asm__("nv_mutex_obj");
 void fr_tcf_mutex_destroy(void *m) __asm__("FUN_08165400");
 
 void fr_tcf_trace(void) __asm__("FUN_0819d680");

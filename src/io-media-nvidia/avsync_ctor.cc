@@ -11,8 +11,8 @@ struct gs_trace {
     char *buf;
 };
 
-extern gs_trace gs_trace_obj __asm__("d_083807ac");
-extern char gs_trace_guard __asm__("d_0838079c");
+extern gs_trace gs_trace_obj __asm__("nv_trace_obj");
+extern char gs_trace_guard __asm__("nv_trace_guard");
 
 void gs_trace_print(gs_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 void gs_trace_tcf(void) __asm__("FUN_082267e0");

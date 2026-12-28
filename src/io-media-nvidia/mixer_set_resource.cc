@@ -86,7 +86,7 @@ extern const char mixer_set_resource_verbose[] = "verbose";
 extern struct mixer_channel mixer_channels[] __asm__("d_082c41f4");
 extern struct mixer_channel input_channels[] __asm__("d_082c42d0");
 extern const char *mixer_resources[] __asm__("d_082c435c");
-extern char nvidia_mutex[] __asm__("d_082c41ec");
+extern char nvidia_mutex[] __asm__("nvidia_mutex");
 
 extern "C" {
 long time(long *t);

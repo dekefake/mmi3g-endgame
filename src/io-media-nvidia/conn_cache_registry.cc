@@ -55,8 +55,8 @@ cr_vec::iterator cr_erase(cr_vec *, cr_vec::iterator, cr_vec::iterator) throw() 
 template<> void cr_vec::_M_insert_aux(cr_vec::iterator, const cr_ent &);
 __asm__(".set _ZNSt6vectorI6cr_entSaIS0_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS0_S2_EERKS0_, FUN_08275840");
 
-extern cr_vec cr_list __asm__("d_08383448");
-extern char cr_mutex[8] __asm__("d_08383454");
+extern cr_vec cr_list __asm__("cr_list");
+extern char cr_mutex[8] __asm__("cr_mutex");
 
 int cr_get(unsigned short key, int arg, INvConnectionCache **out) __asm__("FUN_08274f00");
 int cr_get(const unsigned short key, int arg, INvConnectionCache **out)

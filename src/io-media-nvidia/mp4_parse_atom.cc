@@ -39,8 +39,8 @@ struct Mp4FullAtom : Mp4Atom {
     u32 flags;
 };
 
-extern Mp4Atom *base_class __asm__("d_08381fcc");
-extern Mp4FullAtom *full_class __asm__("d_08381fd0");
+extern Mp4Atom *base_class __asm__("base_class");
+extern Mp4FullAtom *full_class __asm__("full_class");
 extern "C" const short *_Ctype;
 extern "C" void *memcpy(void *d, const void *s, unsigned n);
 void mp4_free(void *p) __asm__("FUN_0816ff20");

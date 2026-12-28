@@ -30,6 +30,7 @@ struct nvdsp_dev {
     unsigned int fb_base;
     char path[128];
     nvdsp_map *maps;
+    char reserved[4];
 };
 
 struct nvdsp_client {
@@ -95,13 +96,12 @@ struct nvdsp_event_args {
     unsigned int get;
 };
 
-extern nvdsp_client *nvdsp_clients __asm__("d_08382160");
-extern nvdsp_dev nvdsp_device __asm__("d_08382164");
-extern nvdsp_info nvdsp_rm_info __asm__("d_08382210");
+nvdsp_client *nvdsp_clients __asm__("nvdsp_call_nvdsp_clients");
+nvdsp_dev nvdsp_device;
+nvdsp_info nvdsp_rm_info;
 extern char nvdsp_lock[] __asm__("nvdsp_lock");
 extern int nvdsp_closed __asm__("nvdsp_closed");
 extern int nvdsp_rm_fd __asm__("nvdsp_rm_fd");
-__asm__(".set nvdsp_lock, d_082c53a3 + 0x1c9\n\t.set nvdsp_closed, d_082c53a3 + 0x1d9\n\t.set nvdsp_rm_fd, d_082c53a3 + 0x1d1");
 
 int nvdsp_rm_open(void) __asm__("FUN_08158320");
 nvdsp_client *nvdsp_client_new(int id, int sub) __asm__("FUN_08158440");

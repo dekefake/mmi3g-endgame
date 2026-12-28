@@ -14,8 +14,8 @@ struct fq_trace {
     char *buf;
 };
 
-extern fq_trace fq_trace_obj __asm__("d_083807ac");
-extern char fq_static_obj __asm__("d_08380ee0");
+extern fq_trace fq_trace_obj __asm__("nv_trace_obj");
+extern char fq_static_obj __asm__("nv_mutex_obj");
 
 static inline bool FQ_FAILED(int r) { return r < 0; }
 

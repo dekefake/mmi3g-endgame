@@ -45,9 +45,9 @@ struct nedl {
     nedl_notifier ntf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
 #define NV_TRACE (&nv_trace_obj)
-extern char nv_trace_guard __asm__("d_0838079c");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 #define NV_TRACE_GUARD (&nv_trace_guard)
 
 extern "C" int atexit(void (*fn)(void));

@@ -13,7 +13,7 @@ template<> me_ustr::size_type me_ustr::_S_empty_rep_storage[4];
 template<> me_ustr::size_type me_ustr::rfind(unsigned short c, me_ustr::size_type pos) const;
 template<> me_ustr &me_ustr::replace(me_ustr::size_type pos, me_ustr::size_type n1, const unsigned short *s, me_ustr::size_type n2);
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
         ".set _ZNKSbItSt11char_traitsItESaItEE5rfindEtj, FUN_080bd380\n"
         ".set _ZNSbItSt11char_traitsItESaItEE7replaceEjjPKtj, FUN_080bb080");

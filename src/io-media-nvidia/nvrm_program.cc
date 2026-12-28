@@ -31,8 +31,12 @@ struct nvrm_mode_args {
     unsigned int clock;
 };
 
-extern nvrm_client *nvrm_clients __asm__("d_08382248");
-extern const unsigned short nvrm_program_params[] __asm__("d_08374f32");
+extern nvrm_client *nvrm_clients __asm__("nv_clidevs");
+unsigned short nvrm_program_params[67] = {
+    2, 16, 0, 3, 40, 0, 17, 124, 0, 5, 12, 0, 9, 104, 0, 4, 28, 0, 6, 8, 0, 7, 28, 0, 208, 8, 0,
+    209, 8, 0, 210, 8, 0, 211, 8, 0, 8, 24, 88, 10, 20, 0, 11, 36, 0, 1, 112, 0, 16, 116, 0, 12,
+    24, 0, 13, 28, 0, 14, 4104, 0, 15, 12, 0, 0, 0, 0, 0
+};
 
 int getExtraParamSize(const char *name, unsigned int sub, const unsigned short *t, int *extra) __asm__("FUN_0815bd00");
 

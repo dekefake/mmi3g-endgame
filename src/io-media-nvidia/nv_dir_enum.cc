@@ -13,7 +13,7 @@ typedef std::basic_string<unsigned short> de_ustr;
 template<> void de_ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
 template<> de_ustr::size_type de_ustr::_S_empty_rep_storage[4];
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618");
 
 struct CNvUnicode : de_ustr {

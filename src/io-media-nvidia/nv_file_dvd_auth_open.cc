@@ -15,7 +15,7 @@ template<> void gx_ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &
 template<> gx_ustr::size_type gx_ustr::_S_empty_rep_storage[4];
 
 gx_ustr *gx_from_utf8(gx_ustr *s, const char *c) __asm__("FUN_080b7640");
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618");
 
 struct fq_trace {
@@ -26,8 +26,8 @@ struct fq_trace {
     char *buf;
 };
 
-extern fq_trace fq_trace_obj __asm__("d_083807ac");
-extern char fq_trace_guard __asm__("d_0838079c");
+extern fq_trace fq_trace_obj __asm__("nv_trace_obj");
+extern char fq_trace_guard __asm__("nv_trace_guard");
 
 extern "C" void *_Znaj(unsigned int n);
 void fq_trace_print(fq_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");

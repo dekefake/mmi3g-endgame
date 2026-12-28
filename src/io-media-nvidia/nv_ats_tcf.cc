@@ -8,7 +8,7 @@ struct gp_trace {
     char *buf;
 };
 
-extern gp_trace gp_trace_obj __asm__("d_083807ac");
+extern gp_trace gp_trace_obj __asm__("nv_trace_obj");
 
 extern "C" void _ZdaPv(void *p);
 extern "C" void _ZdlPv(void *p);

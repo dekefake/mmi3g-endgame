@@ -3,7 +3,7 @@
 extern "C" void *calloc(unsigned int n, unsigned int size);
 extern "C" void free(void *p);
 
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_layer_cfg {
     unsigned short w;
@@ -64,7 +64,7 @@ struct nvma_ops {
     void *pad0[2];
     int (*layer_open)(nvma_layer *l);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 void nvma_object_init(void *o) __asm__("FUN_08151fc0");
 void nvma_head_cfg(nvma_disp *d, unsigned char head, nvma_layer_cfg *cfg) __asm__("FUN_081514a0");

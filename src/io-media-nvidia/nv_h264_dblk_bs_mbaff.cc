@@ -79,19 +79,42 @@ struct ge_dblk {
     ge_cbs c[2];
 };
 
-extern const int ge_ab_tab[2][52] __asm__("d_08379e4c");
-extern const int ge_tc0_tab[3][52] __asm__("d_08379fec");
-extern const int ge_blk_v[16] __asm__("d_0837a25c");
-extern const int ge_blk_h[16] __asm__("d_0837a29c");
-extern const int ge_top_blk[16] __asm__("d_0837a2dc");
-extern const int ge_mb_11[4] __asm__("d_0837a31c");
-extern const int ge_mb_m1[4] __asm__("d_0837a32c");
-extern const int ge_nb_same[4] __asm__("d_0837a33c");
-extern const int ge_nb_top[4] __asm__("d_0837a34c");
-extern const int ge_nb_bot[4] __asm__("d_0837a35c");
-extern const int ge_nb_a[4] __asm__("d_0837a36c");
-extern const int ge_nb_b[4] __asm__("d_0837a37c");
-extern int ge_mb_00[4] __asm__("d_083833f8");
+int ge_ab_tab[2][52] __asm__("nv_h264_dblk_bs_mbaff_ge_ab_tab") = {
+    {
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 5, 6, 7, 8, 9, 10, 12, 13, 15, 17,
+        20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 71, 80, 90, 101, 113, 127, 144, 162, 182, 203,
+        226, 255, 255
+    },
+    {
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 6, 7, 7,
+        8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18
+    }
+};
+int ge_tc0_tab[3][52] __asm__("nv_h264_dblk_bs_mbaff_ge_tc0_tab") = {
+    {
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1,
+        1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 6, 6, 7, 8, 9, 10, 11, 13
+    },
+    {
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+        1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 8, 8, 10, 11, 12, 13, 15, 17
+    },
+    {
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2,
+        2, 3, 3, 3, 4, 4, 4, 5, 6, 6, 7, 8, 9, 10, 11, 13, 14, 16, 18, 20, 23, 25
+    }
+};
+int ge_blk_v[16] = {0, 2, 8, 10, 1, 3, 9, 11, 4, 6, 12, 14, 5, 7, 13, 15};
+int ge_blk_h[16] = {0, 1, 4, 5, 2, 3, 6, 7, 8, 9, 12, 13, 10, 11, 14, 15};
+int ge_top_blk[16] __asm__("nv_h264_dblk_bs_mbaff_ge_top_blk") = {10, 11, 0, 1, 14, 15, 4, 5, 2, 3, 8, 9, 6, 7, 12, 13};
+int ge_mb_11[4] = {0, 0, 1, 1};
+int ge_mb_m1[4] = {1, 1, 1, 1};
+int ge_nb_same[4] = {5, 7, 13, 15};
+int ge_nb_top[4] = {5, 5, 7, 7};
+int ge_nb_bot[4] = {13, 13, 15, 15};
+int ge_nb_a[4] = {5, 13, 5, 13};
+int ge_nb_b[4] = {7, 15, 7, 15};
+extern int ge_mb_00[4] __asm__("ge_mb_00");
 
 int ge_mv_left(ge_dblk *d, int q, int p, int x, int y, int lx, int ly) __asm__("FUN_081eaae0");
 int ge_mv_top(ge_dblk *d, int q, int p, int x, int y, int lx, int ly) __asm__("FUN_081eae40");

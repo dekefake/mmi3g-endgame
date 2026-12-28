@@ -45,7 +45,7 @@ const char a2dp_status_thread_strange_filter_status_d[] = "Strange filter status
 const char a2dp_status_thread_bt_state_reports_stopped_onend_cb_wi[] = "BT state reports stopped.... OnEnd cb will cause graph to stop";
 const char a2dp_status_thread_gr_stop_mutex[] = "&gr->stop_mutex";
 const char a2dp_status_thread_gr_bt_mutex[] = "&gr->bt_mutex";
-extern const char str_a2dp_player[] __asm__("s_0829ba4c");
+extern const char str_a2dp_player[] __asm__("a2dp_player_name");
 extern const char src_file[] __asm__("nvaudio_id3_src_file");
 
 long time(long *t);

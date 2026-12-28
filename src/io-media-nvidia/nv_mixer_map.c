@@ -26,9 +26,9 @@ struct map {
     unsigned count;
 };
 
-extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_mutex_obj __asm__("d_08380ee0");
-extern char nv_mixer_obj __asm__("d_08380ef0");
+extern struct nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
+extern char nv_mixer_obj __asm__("nv_static_obj");
 
 void _ZdaPv(void *p);
 void node_free(void *p, unsigned n) __asm__("_ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvj");

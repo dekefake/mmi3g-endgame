@@ -33,8 +33,8 @@ struct NvTraceInit {
     NvTraceInit() : x0(1), x4(0), level(3), size(0x2000), buf(new char[0x2000]) {}
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
+extern char nv_trace_guard __asm__("nv_trace_guard");
 void nv_trace_tcf(void) __asm__("FUN_080ac220");
 void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
 
@@ -48,12 +48,12 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_drive_env[] __asm__("s_082a62dc");
-extern const char s_drive_fmt[] __asm__("s_082a62f0");
-extern const char s_media_env[] __asm__("s_082a6310");
-extern const char s_media_fmt[] __asm__("s_082a6328");
-extern const char s_media_def_fmt[] __asm__("s_082a6348");
-extern const char s_drive_def_fmt[] __asm__("s_082a6370");
+extern const char s_drive_env[] = "CDDVD_DRIVE_TIMEOUT";
+extern const char s_drive_fmt[] = "Using Drive Timeout %d secs!\n";
+extern const char s_media_env[] = "NVMEDIA_RETRY_TIMEOUT";
+extern const char s_media_fmt[] = "Using Media Timeout %d secs!\n";
+extern const char s_media_def_fmt[] = "Using Default Media Timeout %d secs!\n";
+extern const char s_drive_def_fmt[] = "Using Default Drive Timeout %d secs!\n";
 
 struct NvCss;
 NvCss *nv_css_get(void) __asm__("FUN_080c6f60");

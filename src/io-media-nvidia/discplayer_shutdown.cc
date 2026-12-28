@@ -124,9 +124,9 @@ extern const char discplayer_shutdown_auto_stop_out[] = "Auto discplayer_stop: O
 extern const char discplayer_shutdown_release_api[] = "release API thread if any";
 extern const char discplayer_shutdown_uop_close[] = "pUop->Close(&uop_async);";
 extern const char discplayer_shutdown_iom_event[] = "iom_event( gr->instance_attr, IOM_EV_STATUS,...";
-extern char pml_mutex[] __asm__("d_08380788");
-extern char pml_cond[] __asm__("d_08380790");
-extern struct render_mgr *render_mgr __asm__("d_083806f4");
+extern char pml_mutex[] __asm__("pml_mutex");
+extern char pml_cond[] __asm__("pml_cond");
+extern struct render_mgr *render_mgr __asm__("render_mgr");
 
 extern "C" {
 namespace std {

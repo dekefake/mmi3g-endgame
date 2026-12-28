@@ -2,7 +2,7 @@
 /* asmtree-syms: free=0x08045e64 */
 extern "C" void free(void *p);
 
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("nvma_yuv_surf_create_nvma_error");
 
 struct nvma_dev {
     char pad0[88];
@@ -17,13 +17,13 @@ struct nvma_ops {
     void *pad24[10];
     void (*free_ctx)(nvma_dev *dev, int a, int b, int c, int d);
 };
-extern nvma_ops nvma_ops_obj __asm__("d_082c53f8");
+extern nvma_ops nvma_ops_obj __asm__("nvma_ops_obj");
 
 struct nvma_ops2 {
     void *pad0[3];
     void (*free_ctx)(nvma_dev *dev, int a, int b, int c, int d);
 };
-extern nvma_ops2 nvma_ops2_obj __asm__("d_082c5438");
+extern nvma_ops2 nvma_ops2_obj __asm__("nv_fifo_ops_obj");
 
 struct nvma_surf {
     int type;

@@ -9,7 +9,7 @@ struct dbg {
 
 
 extern const char msg_file_mutex[] __asm__("nvaudio_on_ptm_gr_gr_mutex");
-extern int id3_frame_ids[16] __asm__("d_083807d0");
+extern int id3_frame_ids[16] __asm__("id3_frame_ids");
 #define ATOMIC_MUTEX ((void *)0x083806c8)
 
 struct vec;

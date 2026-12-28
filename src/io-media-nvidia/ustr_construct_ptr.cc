@@ -39,5 +39,5 @@ unsigned short *ustr::_S_construct(const unsigned short *b, const unsigned short
     return r->_M_refdata();
 }
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".global FUN_080bb980\n.set FUN_080bb980, _ZNSbItSt11char_traitsItESaItEE12_S_constructIPKtEEPtT_S7_RKS1_St20forward_iterator_tag");

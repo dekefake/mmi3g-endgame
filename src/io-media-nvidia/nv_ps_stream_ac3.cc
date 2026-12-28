@@ -45,7 +45,7 @@ struct FsMem : FsVal {
     virtual void Set(unsigned char *buf, unsigned start, unsigned size) throw(int);
 };
 
-extern const int ac3_kbps[] __asm__("d_082b27cc");
+extern const int ac3_kbps[] __asm__("ac3_kbps");
 #define ac3_rate ((const long *)0x082b2818)
 #define ac3_chans ((const long *)0x082b2824)
 

@@ -28,7 +28,7 @@ struct nv_clidev {
     nv_clidev *next;
 };
 
-extern nv_clidev *nv_clidevs __asm__("d_08382248");
+extern nv_clidev *nv_clidevs __asm__("nv_clidevs");
 
 nv_map *nv_clidev_find_map(nv_clidev *c, unsigned int a, unsigned int n) __asm__("FUN_0815c040");
 void *nv_mmap(int fd, int region, unsigned long long off, unsigned long long len, int flags, int id) __asm__("FUN_0815cac0");

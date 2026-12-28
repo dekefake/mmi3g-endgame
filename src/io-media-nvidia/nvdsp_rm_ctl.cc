@@ -38,7 +38,7 @@ struct nvdsp_rm_req {
     int fd;
 };
 
-extern nvdsp_client *nvdsp_clients __asm__("d_08382160");
+extern nvdsp_client *nvdsp_clients __asm__("nvdsp_call_nvdsp_clients");
 
 static inline int nvdsp_ioctl(int fd, int cmd, void *p, int n, void *out, int extra)
 {

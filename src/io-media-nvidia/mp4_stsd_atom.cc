@@ -38,7 +38,7 @@ struct gq_Stsd : gq_Atom {
     void *atomList;
 };
 
-extern u32 s_0837a48c[] __asm__("s_0837a48c");
+u32 mp4_stsd_formats[7] __asm__("mp4_stsd_formats") = {0x6d703473, 0x6d703476, 0x6d703461, 0x73616d72, 0x61766331, 0x73323633, 0x73617762};
 
 void *mp4_calloc(u32 n) __asm__("FUN_0816fee0");
 int mp4_create_full_atom(gq_Atom *a) __asm__("FUN_081365c0");

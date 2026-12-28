@@ -134,7 +134,7 @@ struct CNvThreadingQnx {
 void *nv_timer_thread(void *arg) __asm__("FUN_08163fc0");
 unsigned long long nv_get_ms(void) __asm__("FUN_08164680");
 
-extern unsigned long long nv_last_ms __asm__("d_08382384");
+extern unsigned long long nv_last_ms __asm__("nv_timer_create_nv_last_ms");
 
 int CNvThreadingQnx::nv_thread_join(int *ptid)
 {
@@ -213,7 +213,7 @@ int CNvThreadingQnx::nv_identity(int x)
 }
 
 void nv_threading_dtor(CNvThreadingQnx *t) __asm__("FUN_081634e0");
-extern CNvThreadingQnx nv_threading_obj __asm__("d_08382358");
+extern CNvThreadingQnx nv_threading_obj __asm__("nv_threading_obj");
 
 void nv_threading_tcf(void) __asm__("FUN_08164840");
 void nv_threading_tcf(void)

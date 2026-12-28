@@ -48,7 +48,7 @@ struct Route {
     int val;
 };
 
-extern Route amixer_routes[5] __asm__("d_082c52e8");
+extern Route amixer_routes[5] __asm__("amixer_routes");
 
 extern const char s_no_ctx[] __asm__("s_082b4234");
 extern const char s_init_failed[] __asm__("s_082b4254");

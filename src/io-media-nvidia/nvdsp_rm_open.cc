@@ -9,8 +9,7 @@ extern char _Stderr[];
 
 extern int nvdsp_finished_fd __asm__("nvdsp_finished_fd");
 extern int nvdsp_rm_fd __asm__("nvdsp_rm_fd");
-extern char nvdsp_rm_info[] __asm__("d_08382210");
-__asm__(".set nvdsp_finished_fd, d_082c53a3 + 0x1d5\n\t.set nvdsp_rm_fd, d_082c53a3 + 0x1d1");
+extern char nvdsp_rm_info[] __asm__("nvdsp_rm_info");
 
 int nvdsp_rm_open(void) __asm__("FUN_08158320");
 int nvdsp_rm_open(void)

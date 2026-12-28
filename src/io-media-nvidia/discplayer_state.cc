@@ -107,7 +107,7 @@ extern const char src_file[] __asm__("discplayer_map_error_src_file");
 extern const char fmt_line[] __asm__("discplayer_map_error_fmt_line");
 extern const char msg_stop_mutex[] __asm__("discplayer_stop_thread_stop_mutex");
 extern const char msg_sprms_not_playing[] __asm__("discplayer_sprms_sprms_not_playing");
-extern struct render_mgr *render_mgr __asm__("d_083806f4");
+extern struct render_mgr *render_mgr __asm__("render_mgr");
 
 extern "C" {
 long time(long *t);

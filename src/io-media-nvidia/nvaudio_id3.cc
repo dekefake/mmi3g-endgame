@@ -43,10 +43,11 @@ extern const char nvaudio_id3_wait_idle[] = "nv_dsp_gate";
 extern const char nvaudio_id3_dsp_mutex[] = "&nv_global.dsp_mutex";
 extern const char nvaudio_id3_src_file[] = "/home/builder/cruisecontrol-bin/projects/mediaware_12.7/svn/services/io-media/graph/nvaudio/nv-audio.cc";
 extern const char nvaudio_id3_dsp_cond[] = "&nv_global.dsp_cond";
-extern char dsp_mutex[] __asm__("d_08380778");
-extern char dsp_cond[] __asm__("d_08380780");
-extern struct nv_player nv_player_obj __asm__("d_08380740");
-extern int id3_frame_ids[16] __asm__("d_083807d0");
+extern char dsp_mutex[] __asm__("dsp_mutex");
+extern char dsp_cond[] __asm__("dsp_cond");
+extern struct nv_player nv_player_obj __asm__("nv_player_obj");
+__asm__(".set nv_player_obj, nv_global + 12");
+extern int id3_frame_ids[16] __asm__("id3_frame_ids");
 
 extern "C" {
 long time(long *t);

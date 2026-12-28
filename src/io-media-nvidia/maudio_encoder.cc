@@ -190,7 +190,7 @@ struct dsp_usage {
     virtual int get(void *buf);
 };
 
-extern char nvidia_mutex[] __asm__("d_082c41ec");
+char nvidia_mutex[8] = {0, 0, 0, 0, -1, -1, -1, -1};
 extern const char src_file[] __asm__("mixer_dsp_gate_src_file");
 
 extern "C" {

@@ -10,7 +10,7 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
 
 void gm_trace_tcf(void) __asm__("FUN_0820b8a0");
 void gm_trace_tcf(void)

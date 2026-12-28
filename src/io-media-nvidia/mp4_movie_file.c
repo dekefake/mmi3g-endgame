@@ -45,7 +45,10 @@ typedef struct gs_Movie {
 
 typedef struct gs_FILE gs_FILE;
 
-extern const char gs_ftyp_header[] __asm__("d_0837a4ac");
+char gs_ftyp_header[24] = {
+    0, 0, 0, 24, 102, 116, 121, 112, 51, 103, 112, 53, 0, 0, 2, 0, 51, 103, 112, 53, 51, 103, 112,
+    52
+};
 
 int mp4_movie_create_descriptors(gs_Movie *m) __asm__("FUN_08130300");
 int mp4_mdat_finish(gs_Atom *mdat) __asm__("FUN_08221900");

@@ -12,7 +12,7 @@ template<> void ge_ustr::_Rep::_M_destroy(const std::allocator<unsigned short> &
 template<> ge_ustr::size_type ge_ustr::_S_empty_rep_storage[4];
 template<> void ge_ustr::_M_leak_hard();
 
-__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, d_083807e8\n"
+__asm__(".set _ZNSbItSt11char_traitsItESaItEE20_S_empty_rep_storageE, wstring_empty_rep\n"
         ".set _ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_, FUN_08063618\n"
         ".set _ZNSbItSt11char_traitsItESaItEE12_M_leak_hardEv, FUN_080afe00");
 

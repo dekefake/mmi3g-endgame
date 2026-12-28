@@ -24,7 +24,7 @@ struct mixer_io {
 struct graph_funcs;
 
 extern const char fmt_s[] __asm__("mixer_dsp_gate_fmt_s");
-extern const struct graph_funcs nvaudio_graph_funcs __asm__("d_082980d4");
+extern const struct graph_funcs nvaudio_graph_funcs __asm__("mixer_class");
 
 extern "C" {
 long time(long *t);

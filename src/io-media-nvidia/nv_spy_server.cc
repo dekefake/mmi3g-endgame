@@ -11,7 +11,7 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
+extern nv_trace nv_trace_obj __asm__("nv_trace_obj");
 
 struct NvRect {
     int x;
@@ -100,8 +100,8 @@ NV_SPY_FWD(24, "FUN_0816ca80")
 NV_SPY_FWD(26, "FUN_0816caa0")
 NV_SPY_FWD(28, "FUN_0816cac0")
 
-extern CNvSpyServer nv_spy_server_obj __asm__("d_08382394");
-extern char nv_spy_server_guard __asm__("d_0838238c");
+char nv_spy_server_guard[8];
+CNvSpyServer nv_spy_server_obj;
 
 void nv_spy_server_ctor(CNvSpyServer *s) __asm__("FUN_0816c5a0");
 void nv_spy_server_dtor(CNvSpyServer *s) __asm__("FUN_0816c680");
@@ -110,9 +110,9 @@ void nv_spy_server_tcf(void) __asm__("FUN_0816cba0");
 CNvSpyServer *nv_spy_server_get(void) __asm__("FUN_0816cae0");
 CNvSpyServer *nv_spy_server_get(void)
 {
-    if (__builtin_expect(nv_spy_server_guard == 0, 0)) {
+    if (__builtin_expect(nv_spy_server_guard[0] == 0, 0)) {
         nv_spy_server_ctor(&nv_spy_server_obj);
-        nv_spy_server_guard = 1;
+        nv_spy_server_guard[0] = 1;
         atexit(nv_spy_server_tcf);
     }
     return &nv_spy_server_obj;
@@ -126,7 +126,7 @@ void nv_spy_trace_tcf(void)
 }
 
 void nv_mutex_destroy(void *m) __asm__("FUN_08165400");
-extern char nv_mutex_obj __asm__("d_08380ee0");
+extern char nv_mutex_obj __asm__("nv_mutex_obj");
 
 void nv_spy_mutex_tcf(void)
 {

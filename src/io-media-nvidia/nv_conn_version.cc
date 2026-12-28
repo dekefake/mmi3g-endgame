@@ -50,8 +50,8 @@ struct hv_trace {
     int size;
     char *buf;
 };
-extern hv_trace hv_trace_obj __asm__("d_083807ac");
-extern char hv_trace_guard __asm__("d_0838079c");
+extern hv_trace hv_trace_obj __asm__("nv_trace_obj");
+extern char hv_trace_guard __asm__("nv_trace_guard");
 void hv_trace_print(hv_trace *t, int level, const char *fmt, ...) throw() __asm__("FUN_080acae0");
 void hv_trace_tcf(void) __asm__("FUN_0824ae00");
 

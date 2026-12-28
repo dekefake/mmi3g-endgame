@@ -18,9 +18,9 @@ template <class T> struct NvFactoryEntry {
     int (*ctor)(T **out);
 };
 
-extern NvFactoryEntry<nv_sdev> nv_sdev_types[41] __asm__("d_08381bf0");
-extern NvFactoryEntry<NvVdevObj> nv_vdev_types[41] __asm__("d_08381d38");
-extern NvFactoryEntry<NvEncObj> nv_enc_types[41] __asm__("d_08381e80");
+extern NvFactoryEntry<nv_sdev> nv_sdev_types[41] __asm__("nv_sdev_types");
+extern NvFactoryEntry<NvVdevObj> nv_vdev_types[41] __asm__("nv_vdev_types");
+extern NvFactoryEntry<NvEncObj> nv_enc_types[41] __asm__("nv_enc_types");
 
 int nv_sdev_register(const NvFactoryEntry<nv_sdev> *e, unsigned n) __asm__("FUN_081135c0");
 int nv_sdev_register(const NvFactoryEntry<nv_sdev> *e, unsigned n)

@@ -24,7 +24,7 @@ struct nv_uni {
 
 struct sv_vec;
 
-extern char nvidia_mutex[] __asm__("d_082c41ec");
+extern char nvidia_mutex[] __asm__("nvidia_mutex");
 extern const char fmt_s[] __asm__("nvaudio_id3_fmt_s");
 extern const char src_file[] __asm__("nvaudio_id3_src_file");
 extern const char msg_nvidia_mutex[] __asm__("nvaudio_add_drive_nvidia_mutex");
