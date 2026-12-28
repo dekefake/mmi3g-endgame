@@ -16066,3 +16066,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - A `while` entered by a jump to a simple test at its bottom, with no copy of the test in front, has a label inside the test: an inline
   comparison helper with a result variable. `int isOver = 1; if (width <= maximum) isOver = 0; return isOver;` also keeps the first block
   of the body in place; `if (width > maximum) return 1; return 0;` moves it behind the test.
+- An address or constant that our build hoists above a branch and the firmware loads in both branches: code hoisting only looks at blocks
+  directly below the branch. An inline flag test written as `if (flags & 1) return 1; return 0;` splits the block (later it becomes a plain
+  `and #1`) and stops the hoisting.
+- `a | (b != 0)` is turned into a short-circuit test; with both sides as named `const int` values the `negc`/`or` stays.
