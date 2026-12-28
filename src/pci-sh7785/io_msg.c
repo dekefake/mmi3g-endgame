@@ -7,6 +7,9 @@
 #include <hw/pci.h>
 #include "server.h"
 
+typedef struct { uint32_t v; } __attribute__((packed)) u32p_t;
+#define NV(T, x) (*(T *)(uintptr_t)&(x))
+
 extern int pci_multi __asm__("d_0805209c");
 extern int pci_opt_h __asm__("d_08052448");
 extern int pci_mech __asm__("d_08052460");
@@ -19,6 +22,11 @@ extern uint8_t pci_cur_devfn __asm__("d_0805246c");
 extern struct pci_devinfo *pci_devices_tail __asm__("d_080524cc");
 
 extern struct pci_devinfo *find_class(uint32_t class, int index) __asm__("FUN_08046e40");
+static inline struct pci_devinfo *find_class_w(uint32_t c, int idx)
+{
+	__asm__ ("" : "+r" (c));
+	return find_class(c, idx);
+}
 extern struct pci_devinfo *find_device_masked(unsigned vendor, unsigned device, unsigned vmask, unsigned dmask, unsigned index) __asm__("FUN_08046e80");
 extern struct pci_devinfo *find_busdev(uint8_t bus, uint8_t devfn) __asm__("FUN_08046f00");
 extern int irq_line_writable(uint8_t bus, uint8_t devfn) __asm__("FUN_08046f60");
@@ -137,26 +145,26 @@ static inline int present(uint32_t *last, uint32_t *version, uint32_t *hardware)
 
 static inline int power_up(struct pci_devinfo *d, uint8_t bus, uint8_t devfn)
 {
-	uint16_t cmd2, cmd, ctl;
+	volatile uint16_t cmd2, cmd, ctl;
 	uint32_t regs[20];
 	uint8_t cap;
 	cap = d->pm_cap;
-	ctl = d->pm_ctl;
+	NV(uint16_t, ctl) = d->pm_ctl;
 
-	if (PCI_read_config16(bus, devfn, 4, 1, &cmd))
+	if (PCI_read_config16(bus, devfn, 4, 1, (uint16_t *)&cmd))
 		return -1;
-	cmd2 = cmd & ~7;
-	if (PCI_write_config16(bus, devfn, 4, 1, &cmd2))
+	NV(uint16_t, cmd2) = NV(uint16_t, cmd) & ~7;
+	if (PCI_write_config16(bus, devfn, 4, 1, (uint16_t *)&cmd2))
 		return -1;
 	if (PCI_read_config32(bus, devfn, 0, 20, regs))
 		return -1;
-	ctl &= ~3;
-	if (PCI_write_config16(bus, devfn, cap + 4, 1, &ctl))
+	NV(uint16_t, ctl) &= ~3;
+	if (PCI_write_config16(bus, devfn, cap + 4, 1, (uint16_t *)&ctl))
 		return -1;
 	delay(20);
 	if (PCI_write_config32(bus, devfn, 0, 20, regs))
 		return -1;
-	if (PCI_write_config16(bus, devfn, 4, 1, &cmd))
+	if (PCI_write_config16(bus, devfn, 4, 1, (uint16_t *)&cmd))
 		return -1;
 	if (pci_verbose > 2)
 		pci_slogf(SLOGC_PCI, _SLOG_INFO, "Powered up bus %x - devfunc %x", bus, devfn);
@@ -471,20 +479,28 @@ static inline struct pci_devinfo *PCI_attach_device(struct pci_devinfo *handle, 
 				vmask = info->SubsystemVendorId;
 			d = find_vendor(vendor, vmask, index);
 			break;
-		case PCI_SEARCH_VENDEV:
+		case PCI_SEARCH_VENDEV: {
+			uint32_t _f, _d0;
 			dmask = vmask = 0xffff;
-			if (flags & PCI_MASK_VENDDEV) {
+			__asm__ ("" : "=r" (_d0) : "r" (dmask));
+			_f = flags;
+			__asm__ ("" : "+r" (_f) : "r" (_d0));
+			if (_f & PCI_MASK_VENDDEV) {
 				vmask = info->SubsystemVendorId;
 				dmask = info->SubsystemId;
 			}
 			d = find_device_masked(vendor, device, vmask, dmask, index);
 			break;
+		}
 		case PCI_SEARCH_BUSDEV:
 			d = find_busdev(info->BusNumber, info->DevFunc);
 			break;
-		case PCI_SEARCH_CLASS:
-			d = find_class(info->Class, index);
+		case PCI_SEARCH_CLASS: {
+			u32p_t *p_ = (u32p_t *)&info->Class;
+			__asm__ ("" : "+r" (p_));
+			d = find_class_w(p_->v, index);
 			break;
+		}
 		default:
 			if (device || vendor) {
 				dmask = 0xffff;
@@ -494,10 +510,13 @@ static inline struct pci_devinfo *PCI_attach_device(struct pci_devinfo *handle, 
 					dmask = info->SubsystemId;
 				}
 				d = find_device_masked(vendor, device, vmask, dmask, index);
-			} else if (info->Class)
-				d = find_class(info->Class, index);
-			else
-				d = find_busdev(info->BusNumber, info->DevFunc);
+			} else {
+				uint32_t c_ = ((volatile struct attach_info *)info)->Class;
+				if (c_)
+					d = find_class_w(c_, index);
+				else
+					d = find_busdev(info->BusNumber, info->DevFunc);
+			}
 			break;
 		}
 		if (d == NULL) {
@@ -547,6 +566,8 @@ static inline struct pci_devinfo *PCI_attach_device(struct pci_devinfo *handle, 
 	*err = addup_resources(d, flags, noinit, shared, cardbus);
 	if (*err)
 		return NULL;
+	{
+		struct { uint8_t line; uint8_t pad; uint16_t cmd2; } lc;
 	for (i = 0, cmd = 0, mask = PCI_INIT_BASE0; i < (cardbus ? 1 : 6); i++, mask <<= 1) {
 		if (!(flags & mask))
 			continue;
@@ -598,8 +619,6 @@ static inline struct pci_devinfo *PCI_attach_device(struct pci_devinfo *handle, 
 		n = 0;
 		info->Irq = 0xff;
 		if (d->r11a && (flags & PCI_INIT_IRQ) && irq_line_writable(bus, devfn)) {
-			uint8_t line;
-
 			ibus = bus;
 			idevfn = devfn;
 			if ((devfn & 7) && d->r11a == 1 && not_bridge(bus, devfn) && same_irq_pin(bus, devfn)) {
@@ -649,8 +668,8 @@ static inline struct pci_devinfo *PCI_attach_device(struct pci_devinfo *handle, 
 				if (rc && pci_verbose > 2)
 					pci_slogf(SLOGC_PCI, _SLOG_ERROR, "%s: Map IRQ %x failed %x!", __FUNCTION__, d->irq, rc);
 			}
-			line = d->irq;
-			if (PCI_write_config8(ibus, idevfn, 0x3c, 1, &line)) {
+			lc.line = d->irq;
+			if (PCI_write_config8(ibus, idevfn, 0x3c, 1, &lc.line)) {
 				*err = ENXIO;
 				if (pci_verbose > 2)
 					pci_slogf(SLOGC_PCI, _SLOG_ERROR, "%s: Write IRQ failed", __FUNCTION__);
@@ -662,11 +681,10 @@ static inline struct pci_devinfo *PCI_attach_device(struct pci_devinfo *handle, 
 	if (flags & PCI_MASTER_ENABLE)
 		cmd |= 4;
 	if ((d->class & 0xff0000) == 0x30000) {
-		uint16_t cmd2;
-
-		PCI_read_config16(bus, devfn, 4, 1, &cmd2);
-		cmd |= cmd2;
+		PCI_read_config16(bus, devfn, 4, 1, &lc.cmd2);
+		cmd |= lc.cmd2;
 		cmd |= 1;
+	}
 	}
 	if (!noinit) {
 		pci_enable_command(bus, devfn, cmd);
@@ -763,7 +781,7 @@ static inline int rescan(void)
 	struct pci_devinfo *d;
 	int nseen;
 	struct pci_devinfo *prev = NULL;
-	int8_t hdr;
+	volatile int8_t hdr;
 	uint32_t found;
 	uint8_t *seen, *p;
 	nseen = 0;
@@ -784,9 +802,9 @@ static inline int rescan(void)
 				if (id == 0 || id == 0xffffffff)
 					continue;
 				if (fn == 0) {
-					if (PCI_read_config8(bus, devfn, 0xe, 1, &hdr))
+					if (PCI_read_config8(bus, devfn, 0xe, 1, (int8_t *)&hdr))
 						break;
-					if (hdr < 0)
+					if (NV(int8_t, hdr) < 0)
 						nfn = 8;
 				}
 				found = 0;
