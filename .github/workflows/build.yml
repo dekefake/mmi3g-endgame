@@ -66,3 +66,23 @@ jobs:
           path: ${{ matrix.out }}/*_endgame_*.zip
           if-no-files-found: error
           retention-days: 30
+
+  nightly:
+    needs: zip
+    if: github.event_name == 'push'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    concurrency:
+      group: nightly
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: gh run download "$GITHUB_RUN_ID" -D "$RUNNER_TEMP/zips"
+      - run: tools/nightly.sh "$GITHUB_SHA" "$RUNNER_TEMP"/zips/*/*.zip
