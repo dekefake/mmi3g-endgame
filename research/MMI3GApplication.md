@@ -3146,6 +3146,18 @@ Differences are the number of instructions of the best draft that differ. The fl
   right `x + 2 * width`, the fourth corner is written ahead of the third). Left: ours loses `this` to the address of the product function, the firmware keeps `this` in
   `r12`, `&m_rotation` in `r13` and `&m_pixelScale` in `r9`. Draft `out/keep/092ae0c8.cc`.
 
+- `0929e3ac` (`isSame`): registers of the position compare; case 4 is `isSame(position) ? 1 : id() == source.m_id`.
+  `(short)a == (short)b` with the count first leaves 4 lines.
+  Score 5. Also ruled out: about 420 forms with one or two reference, pointer or value locals for the element and the tile, one local reused for both, in both orders. Draft
+  `out/keep/0929e3ac.cc`.
+- `0929194c`, `09291c98` (`CGMapNameStreetSign`: `placeSign`, `placeOnElement`): the instructions agree (362 and 450), the reload registers
+  rotate from the parameter stores on: the firmware never reloads through `r5`/`r6` in `placeOnElement`. Its sibling `placeFirst` matches in
+  `CGMapNameStreetSign_place.cc`. Shapes that are right: inline `isOnScreen` with `-right < 0 && -bottom < 0`, an inline collision check with the
+  anchor and size as references, `isPlaced` declared before the tile. Ruled out: `const` on every parameter.
+  `0929194c`: 54 lines (35 without registers) with `isPlaced` declared behind the tile, although the firmware clears it ahead of the call. Left: x in `r5` and
+  the result in `r7`, the firmware saves `index` behind the load of the stack parameters. All parameter types, `const` parameters, struct forms of position
+  minus anchor and about 5,700 mixes ruled out. Draft `out/best/0929194c.cc`. `09291c98`: 136 lines (65 without registers), `const` parameters ruled out.
+
 ## POI texts and intersection zoom (0x8f28000-0x8f2ffff, `lwt/`, `nav/CGraIZ*`)
 
 - `08f2f5e4` (`CGraIZServer::measureArms`): same instructions and size, but `xx`, `yy` and the first eigenvalue sum use `r10`, `r11`,
@@ -3318,21 +3330,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   Cause: the firmware stores `count` before the `extu.b`; ours gives the `extu` priority 2 through its dependence on the barrier of the unconditional jump that
   ends the block, the store 1. The block would have to end without that jump. Draft `out/keep/093ca680.cc`.
 
-- `0929b394` (`CGMapNameIconWithText::placeText`): length and block layout match; the zeros of the default places and the spill
-  registers after them are allocated differently (107 instructions out of place, most of them only by register). The set of
-  places is `count` entries of the style or the twelve defaults; GCSE merges `&m_position` of the first block into the label loop
-  unless a case of the switch forms it too (`m_position.x()`). Ruled out: order and form of the two arithmetic sides, `set`
-  against member stores per case, struct or two points for the bounds. Draft `out/drafts/0929b394.cc` with its header patch.
-  Down to 205 lines (123 without registers): the switch arms are `start.x - (offset.x + width)`, `== 1 ? 8 : 9` is original (the `subc`), the view and context
-  parameters are `const`. Left: the zeros of the default places and `&defaults`, `r5` in the firmware and `r4` in ours. Draft `out/best/0929b394.cc`.
-- `092faa84` (`CG3DRenderer::makeDrawArraysFromSoar`, the vertices of a terrain tile): 183 lines, 1480 against 1464 bytes. All
-  calls, constants and conditions are there; the texture rectangle and the vertex area are one type (one constructor
-  address, `092e54c8`, kept in `r11`). Open: the firmware has the pixel rectangle at 44, its two offsets at 60 and 68 and the
-  area at 76, and forms `&m_heights` only after the last constructor. Temporaries in the call give the slots but form
-  `&m_heights` early and spill the grid pointer; named offsets give the registers but put the rectangle at 60. The remainder
-  of the column is taken from a copy, and the first tests have no `extu.b`. Ruled out: `const` references to the temporaries,
-  the call inside an inline member, `const` fields in the offsets or the area, helpers for the remainder, the order of the tests.
-  Down to 162 lines (109 without registers); temporaries for the calls are worse. Draft `out/best/092faa84.cc`.
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 

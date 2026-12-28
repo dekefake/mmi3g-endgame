@@ -25,7 +25,7 @@ public:
     virtual void poi7();
     virtual void poi8();
     virtual void releaseTexture(CGMapNameDrawContext *context, int isSingle);
-    virtual void poi10();
+    virtual int poi10(CGMapNameContext *view, const unsigned *name, unsigned short length, struct SGMapNameLabel *labels, int count);
     virtual void poi11();
     virtual void poi12();
     virtual int layout();

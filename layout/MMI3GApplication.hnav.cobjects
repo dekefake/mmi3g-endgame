@@ -10138,6 +10138,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_collect.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_refresh.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_draw.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_keepCentral.cc
+split src/MMI3GApplication/mapviewer/CGFaceRenderer_drawShadow.cc
 split src/MMI3GApplication/mapviewer/CGFaceRenderer_drawFace.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_place.cc
 split src/MMI3GApplication/mapviewer/CGMapNameStreetSign_placeSign.cc
@@ -10199,6 +10200,7 @@ split src/MMI3GApplication/mapviewer/CGMapCollisionGrid.cc
 split src/MMI3GApplication/mapviewer/CGMapNameIconWithText_hit.cc
 split src/MMI3GApplication/mapviewer/CGMapNameIconWithText_move.cc
 split src/MMI3GApplication/mapviewer/CGMapNameIconWithText_textRect.cc
+split src/MMI3GApplication/mapviewer/CGMapNameIconWithText_placeText.cc
 split src/MMI3GApplication/mapviewer/CGMapNameLine_hits.cc
 split src/MMI3GApplication/mapviewer/CGMapNameLine_releaseImages.cc
 split src/MMI3GApplication/mapviewer/CGMapNamePainter_corners.cc
@@ -11855,6 +11857,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameManager_redraw.cc
 split src/MMI3GApplication/nav/SManeuver_copy.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_selectMeshTiles.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_finishRender.cc
+split src/MMI3GApplication/mapviewer/CG3DRenderer_soar.cc
 split src/MMI3GApplication/nav/SotWayPointTracer_reduceByTime.cc
 split src/MMI3GApplication/nav/CSensorPhalanx_encodeCalibration.cc
 split src/MMI3GApplication/nav/CGyroKalman_store.cc
