@@ -3394,14 +3394,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   against member stores per case, struct or two points for the bounds. Draft `out/drafts/0929b394.cc` with its header patch.
   Down to 205 lines (123 without registers): the switch arms are `start.x - (offset.x + width)`, `== 1 ? 8 : 9` is original (the `subc`), the view and context
   parameters are `const`. Left: the zeros of the default places and `&defaults`, `r5` in the firmware and `r4` in ours. Draft `out/best/0929b394.cc`.
-- `092faa84` (`CG3DRenderer::makeDrawArraysFromSoar`, the vertices of a terrain tile): 183 lines, 1480 against 1464 bytes. All
-  calls, constants and conditions are there; the texture rectangle and the vertex area are one type (one constructor
-  address, `092e54c8`, kept in `r11`). Open: the firmware has the pixel rectangle at 44, its two offsets at 60 and 68 and the
-  area at 76, and forms `&m_heights` only after the last constructor. Temporaries in the call give the slots but form
-  `&m_heights` early and spill the grid pointer; named offsets give the registers but put the rectangle at 60. The remainder
-  of the column is taken from a copy, and the first tests have no `extu.b`. Ruled out: `const` references to the temporaries,
-  the call inside an inline member, `const` fields in the offsets or the area, helpers for the remainder, the order of the tests.
-  Down to 162 lines (109 without registers); temporaries for the calls are worse. Draft `out/best/092faa84.cc`.
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 

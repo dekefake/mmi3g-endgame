@@ -11842,6 +11842,7 @@ split src/MMI3GApplication/mapviewer/CGMapNameManager_redraw.cc
 split src/MMI3GApplication/nav/SManeuver_copy.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_selectMeshTiles.cc
 split src/MMI3GApplication/mapviewer/CG3DRenderer_finishRender.cc
+split src/MMI3GApplication/mapviewer/CG3DRenderer_soar.cc
 split src/MMI3GApplication/nav/SotWayPointTracer_reduceByTime.cc
 split src/MMI3GApplication/nav/CSensorPhalanx_encodeCalibration.cc
 split src/MMI3GApplication/nav/CGyroKalman_store.cc
