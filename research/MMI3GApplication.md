@@ -2925,14 +2925,11 @@ Differences are the number of instructions of the best draft that differ.
   points, coordinates per case or per function, `-fno-web`.
 - Swept without a match over `08ca1bf8`, `08d57f54`, `09287888`, `092b0fe4`:
   `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
+
+- Swept without a match over `08ca1bf8`, `08d57f54`, `09287888`, `092b0fe4`,
+  `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
 
-- Parked `08d5d734` (`CGXvpParser::parsePaths`, the path decoder of the vector pictures, operations 0 to 6: end, move, line, quad,
-  cubic, smooth quad, smooth cubic): 35 lines, all of them `r11` and `r12` swapped between `y` and the first fixed y value. Settled:
-  points as temporaries of a class with constructor and destructor (without a destructor their slots are not shared), fixed values
-  as `int`s of the whole function with plain `<< 12` (an inline conversion splits them per case), block-local sums in move and line.
-  `y` needs a higher allocation priority than the fixed value (0.542 against 0.561). Building the last point first gives the right
-  registers but the wrong store order. Ruled out: order of the assignments in each case, `y += ...`, named points, `2 * y`.
 
 - Swept without a match over `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
   `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
