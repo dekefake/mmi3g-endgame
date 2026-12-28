@@ -4,6 +4,7 @@ import shlex
 import shutil
 from glob import glob
 
+from cobjects import CObjects
 from harman import Harman, cflags
 from placed import Placed
 from runtime import ABS, CRT, Runtime
@@ -70,7 +71,7 @@ def python_tool(path):
     return found
 
 
-class Component(Runtime, Harman, Placed):
+class Component(Runtime, Harman, Placed, CObjects):
     gcc, ld = "3.4", "2.16.1"
     ABS, CRT = ABS, CRT
     cflags = staticmethod(cflags)
