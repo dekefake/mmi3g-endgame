@@ -1,5 +1,0 @@
-COMPONENTS += io-media-generic
-io-media-generic.out := io-media-generic
-io-media-generic.deps := src/io-media src/libgsm src/libmmfilter src/mme-becker src/mmf
-io-media-generic.orig := ifs-root_41/mnt/ifs-root/sbin/io-media-generic
-io-media-generic.fw := bnav
