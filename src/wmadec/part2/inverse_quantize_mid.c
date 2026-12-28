@@ -10,16 +10,8 @@
 extern const float rgiMaskMinusPower10[];
 extern const float rgiMaskPlusPower10[];
 
-struct SizeScale {
-    int half;
-    int shift;
-    int whole;
-};
-
 float qstCalcQuantStep(int step);
 float prvWeightedQuantization(struct Decoder *decoder, struct Channel *channel, int band);
-void prvGetBandWeightMidRate(struct Decoder *decoder, struct Channel *channel, int *limits, int *barks,
-                             struct SizeScale scale);
 
 static inline int nextNoise(struct Decoder *decoder)
 {
