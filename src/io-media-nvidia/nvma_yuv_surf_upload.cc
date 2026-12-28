@@ -96,13 +96,14 @@ int nvma_yuv_surf_upload(nvma_yuv_surf *s, const nvma_rect *rect, unsigned int f
         if (r.x0 >= r.x1 || r.y0 >= r.y1)
             return 1;
     } else {
+        rect = &r;
         r.x0 = 0;
         r.y0 = 0;
         r.x1 = s->width;
         r.y1 = s->height;
-        rect = &r;
     }
     int off;
+    const char *p;
     int u = 2;
     int v = 1;
     nvma_surf_flush(s, 3);
@@ -111,34 +112,37 @@ int nvma_yuv_surf_upload(nvma_yuv_surf *s, const nvma_rect *rect, unsigned int f
     if (s->fourcc == 0x3231564e) {
         switch (fourcc) {
         case 0x3231564e:
-            nvma_dev_copy(dev, s->mem.id, s->mem.addr + (r.y0 * s->pitch + r.x0), s->pitch, r.x1 - r.x0, r.y1 - r.y0,
-                          src[0] + (r.y0 - rect->y0) * pitches[0] + (r.x0 - rect->x0), pitches[0], 1);
+            off = r.y0 * s->pitch + r.x0;
+            p = src[0] + (r.y0 - rect->y0) * pitches[0] + (r.x0 - rect->x0);
+            nvma_dev_copy(dev, s->mem.id, s->mem.addr + off, s->pitch, r.x1 - r.x0, r.y1 - r.y0, p, pitches[0], 1);
             r.y0 >>= 1;
             r.y1 >>= 1;
-            nvma_dev_copy(dev, s->mem.id, s->uv + (r.y0 * s->pitch + r.x0), s->pitch, r.x1 - r.x0, r.y1 - r.y0,
-                          src[1] + (r.y0 - (rect->y0 >> 1)) * pitches[1] + (r.x0 - rect->x0), pitches[1], 1);
+            off = r.y0 * s->pitch + r.x0;
+            p = src[1] + (r.y0 - (rect->y0 >> 1)) * pitches[1] + (r.x0 - rect->x0);
+            nvma_dev_copy(dev, s->mem.id, s->uv + off, s->pitch, r.x1 - r.x0, r.y1 - r.y0, p, pitches[1], 1);
             break;
         case 0x56555949:
-            v = 2;
             u = 1;
+            v = 2;
         case 0x32315659:
             off = r.y0 * s->pitch + r.x0;
-            nvma_dev_copy(dev, s->mem.id, s->mem.addr + off, s->pitch, r.x1 - r.x0, r.y1 - r.y0,
-                          src[0] + (r.y0 - rect->y0) * pitches[0] + (r.x0 - rect->x0), pitches[0], 1);
+            p = src[0] + (r.y0 - rect->y0) * pitches[0] + (r.x0 - rect->x0);
+            nvma_dev_copy(dev, s->mem.id, s->mem.addr + off, s->pitch, r.x1 - r.x0, r.y1 - r.y0, p, pitches[0], 1);
             r.x0 >>= 1;
             r.x1 >>= 1;
             r.y0 >>= 1;
             r.y1 >>= 1;
             off = r.y0 * s->pitch + r.x0;
-            nvma_dev_copy(dev, s->mem.id, s->uv + off + 1, s->pitch, r.x1 - r.x0, r.y1 - r.y0,
-                          src[v] + (r.y0 - (rect->y0 >> 1)) * pitches[v] + (r.x0 - (rect->x0 >> 1)), pitches[v], 2);
-            nvma_dev_copy(dev, s->mem.id, s->uv + off, s->pitch, r.x1 - r.x0, r.y1 - r.y0,
-                          src[u] + (r.y0 - (rect->y0 >> 1)) * pitches[u] + (r.x0 - (rect->x0 >> 1)), pitches[u], 2);
+            p = src[v] + (r.y0 - (rect->y0 >> 1)) * pitches[v] + (r.x0 - (rect->x0 >> 1));
+            nvma_dev_copy(dev, s->mem.id, s->uv + off + 1, s->pitch, r.x1 - r.x0, r.y1 - r.y0, p, pitches[v], 2);
+            p = src[u] + (r.y0 - (rect->y0 >> 1)) * pitches[u] + (r.x0 - (rect->x0 >> 1));
+            nvma_dev_copy(dev, s->mem.id, s->uv + off, s->pitch, r.x1 - r.x0, r.y1 - r.y0, p, pitches[u], 2);
             break;
         case 0x32595559:
         case 0x59565955:
-            dev->upload(s, fourcc, r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0,
-                        src[0] + (r.y0 - rect->y0) * pitches[0] + (r.x0 - rect->x0) * 2, pitches[0]);
+            p = src[0] + (r.y0 - rect->y0) * pitches[0];
+            p += (r.x0 - rect->x0) * 2;
+            dev->upload(s, fourcc, r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0, p, pitches[0]);
             break;
         default:
             nvma_error = 301;

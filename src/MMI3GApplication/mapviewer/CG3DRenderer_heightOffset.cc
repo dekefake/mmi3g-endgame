@@ -23,7 +23,7 @@ float CG3DRenderer::heightOffset(float &height, float &tunnelHeight)
     if (m_styles && m_tunnels) {
         const SGGlobePosition &position = m_styles->m_position;
         float direction = m_styles->m_direction;
-        int isFound = m_tunnels->findHeight(tunnelHeight, position.x(), position.y(), direction, m_viewScale);
+        int isFound = m_tunnels->findHeight(position.x(), position.y(), tunnelHeight, direction, m_viewScale);
         if (isFound && tunnelHeight == 0 && !isFlat()) {
             trace.info(textWrongHeight);
             tunnelHeight = m_tunnelHeight * heightScale();

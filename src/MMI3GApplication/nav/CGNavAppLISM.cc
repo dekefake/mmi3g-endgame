@@ -48,6 +48,77 @@ extern const char s_mMultiCriteriaLD1[] __asm__("s_093fbc4c");
 extern const char s_mMultiCriteriaLD2[] __asm__("s_093fbc64");
 extern const char s_Could_not_process_LI_StartSpeller_Busy_at_the_mo[] __asm__("s_093fbc7c");
 extern const char s_Could_not_process_LI_RestoreState_Busy_at_the_mo[] __asm__("s_093fbcb4");
+extern const char sGetAvailableSelectionCriteriaNop[] __asm__("s_093fa88c");
+extern const char sGetAvailableSelectionCriteriaInvalid[] __asm__("s_093fa8e4");
+extern const char sGetAvailableSelectionCriteriaDataInvalid[] __asm__("s_093fa940");
+extern const char sGetAvailableSelectionCriteriaRequestError[] __asm__("s_093fa9a0");
+extern const char sGetAvailableSelectionCriteriaRequestBusy[] __asm__("s_093faa00");
+extern const char sUnexpectedGetAvailableSelectionCriteria[] __asm__("s_093faa60");
+extern const char sCouldNotReadResultCode[] __asm__("s_093faa9c");
+extern const char sErrorInGetAvailableSelectionCriteria[] __asm__("s_093faac8");
+extern const char sCouldNotReadSc[] __asm__("s_093fab04");
+extern const char sIsCountryLD[] __asm__("s_093fab28");
+extern const char sIsCityLD[] __asm__("s_093fab64");
+extern const char sCountryAbbreviationNop[] __asm__("s_093faba0");
+extern const char sCountryAbbreviationInvalid[] __asm__("s_093fabec");
+extern const char sCountryAbbreviationDataInvalid[] __asm__("s_093fac3c");
+extern const char sCountryAbbreviationRequestError[] __asm__("s_093fac94");
+extern const char sCountryAbbreviationRequestBusy[] __asm__("s_093facec");
+extern const char sUnexpectedCountryAbbreviation[] __asm__("s_093fad44");
+extern const char sErrorInCountryAbbreviation[] __asm__("s_093fad78");
+extern const char sCouldNotReadAbbreviation[] __asm__("s_093fada8");
+extern const char sCountrySetAbbreviationNop[] __asm__("s_093fadd4");
+extern const char sCountrySetAbbreviationInvalid[] __asm__("s_093fae24");
+extern const char sCountrySetAbbreviationDataInvalid[] __asm__("s_093fae78");
+extern const char sCountrySetAbbreviationRequestError[] __asm__("s_093faed0");
+extern const char sCountrySetAbbreviationRequestBusy[] __asm__("s_093faf2c");
+extern const char sUnexpectedCountrySetAbbreviation[] __asm__("s_093faf84");
+extern const char sErrorInCountrySetAbbreviation[] __asm__("s_093fafbc");
+extern const char sGetValueCountNop[] __asm__("s_093faff0");
+extern const char sGetValueCountInvalid[] __asm__("s_093fb038");
+extern const char sGetValueCountDataInvalid[] __asm__("s_093fb084");
+extern const char sGetValueCountRequestError[] __asm__("s_093fb0d4");
+extern const char sGetValueCountRequestBusy[] __asm__("s_093fb124");
+extern const char sUnexpectedGetValueCount[] __asm__("s_093fb174");
+extern const char sErrorInGetValueCount[] __asm__("s_093fb1a0");
+extern const char sCouldNotReadCount[] __asm__("s_093fb1cc");
+extern const char sGetSpellerDataNop[] __asm__("s_093fb1f4");
+extern const char sGetSpellerDataInvalid[] __asm__("s_093fb23c");
+extern const char sGetSpellerDataDataInvalid[] __asm__("s_093fb288");
+extern const char sGetSpellerDataRequestError[] __asm__("s_093fb2d8");
+extern const char sGetSpellerDataRequestBusy[] __asm__("s_093fb328");
+extern const char sUnexpectedGetSpellerData[] __asm__("s_093fb378");
+extern const char sErrorInGetSpellerData[] __asm__("s_093fb3a4");
+extern const char sGetValueListNop[] __asm__("s_093fb3d0");
+extern const char sGetValueListInvalid[] __asm__("s_093fb414");
+extern const char sGetValueListDataInvalid[] __asm__("s_093fb45c");
+extern const char sGetValueListRequestError[] __asm__("s_093fb4ac");
+extern const char sGetValueListRequestBusy[] __asm__("s_093fb4fc");
+extern const char sUnexpectedGetValueList[] __asm__("s_093fb54c");
+extern const char sErrorInGetValueList[] __asm__("s_093fb578");
+extern const char sCouldNotReadData[] __asm__("s_093fb5a0");
+extern const char sCouldNotReadHasNextPage[] __asm__("s_093fb5c4");
+extern const char sCouldNotReadHasPrevPage[] __asm__("s_093fb5f0");
+extern const char sExpandZipCodeNop[] __asm__("s_093fb61c");
+extern const char sExpandZipCodeInvalid[] __asm__("s_093fb664");
+extern const char sExpandZipCodeDataInvalid[] __asm__("s_093fb6b0");
+extern const char sExpandZipCodeRequestError[] __asm__("s_093fb700");
+extern const char sExpandZipCodeRequestBusy[] __asm__("s_093fb750");
+extern const char sUnexpectedExpandZipCode[] __asm__("s_093fb7a0");
+extern const char sErrorInExpandZipCode[] __asm__("s_093fb7cc");
+extern const char sCouldNotReadLd[] __asm__("s_093fb7f8");
+extern const char sCouldNotReadIsNavigable[] __asm__("s_093fb81c");
+extern const char sCouldNotReadIsExtendableByStreet[] __asm__("s_093fb848");
+extern const char sCouldNotReadIsExtendableByTown[] __asm__("s_093fb87c");
+extern const char sGetDetailsNop[] __asm__("s_093fb8b0");
+extern const char sGetDetailsInvalid[] __asm__("s_093fb8f4");
+extern const char sGetDetailsDataInvalid[] __asm__("s_093fb93c");
+extern const char sGetDetailsRequestError[] __asm__("s_093fb988");
+extern const char sGetDetailsRequestBusy[] __asm__("s_093fb9d4");
+extern const char sUnexpectedGetDetails[] __asm__("s_093fba20");
+extern const char sErrorInDetailGet[] __asm__("s_093fba48");
+extern const char sReceivedHouseNumberRange[] __asm__("s_093fba68");
+extern const char sHouseNumberRange[] __asm__("s_093fba88");
 
 #define LI_RESULT(operation, result) \
     m_app->onInputResult(operation, result); \
@@ -969,5 +1040,477 @@ void CGNavAppLISM::onMultiCriteriaData()
                 }
             }
         }
+    }
+}
+
+static inline const int &getExtendableByTown(const CSGNavAppProxy *proxy, int &state)
+{
+    state = *(const int *)((const char *)proxy + 5116);
+    register int offset __asm__("r1") = 5480;
+    return *(const int *)((const char *)proxy + offset);
+}
+
+void CGNavAppLISM::processEvent(const CSGNavAppNotificationEvent &event)
+{
+    const CSGNavAppProxy *proxy;
+    CHBTrace trace(&s_trace);
+    if (event.m_id == 0x80000002) {
+        NAV_CHECK_RESULT(event, sGetAvailableSelectionCriteriaNop, sGetAvailableSelectionCriteriaInvalid, sGetAvailableSelectionCriteriaDataInvalid,
+                         sGetAvailableSelectionCriteriaRequestError, sGetAvailableSelectionCriteriaRequestBusy)
+    }
+    if (event.m_id == 0x80000002) {
+        if (!m_isCriteriaPending) {
+            trace.warning(sUnexpectedGetAvailableSelectionCriteria);
+        } else {
+            int state;
+            int result = m_app->navDevCtrl()->getResultCode(state);
+            NAV_CHECK_STATE(state, sCouldNotReadResultCode)
+            if (state == NAV_STATE_VALID) {
+                if (result) {
+                    trace.warning(sErrorInGetAvailableSelectionCriteria);
+                    m_isCriteriaPending = 0;
+                    m_result = 1;
+                    checkDone();
+                    return;
+                }
+                CHBList<int> criteria;
+                int state;
+                criteria = m_app->navDevCtrl()->getLI_SelectionCriteria(state);
+                NAV_CHECK_STATE(state, sCouldNotReadSc)
+                if (state == NAV_STATE_VALID) {
+                    for (int i = 0; i < criteria.count(); i++) {
+                        if (m_criteriaRequestCount == m_criteriaLDs.count() + 1 ||
+                            (criteria[i] != LD_COORDINATES && criteria[i] != LD_POI))
+                        {
+                            int criterion = criteria[i];
+                            addCriterion(criterion, m_state.m_criteria);
+                        }
+                    }
+                    if (isCountryLD(m_criteriaLD)) {
+                        TRACE_DEBUG((sIsCountryLD, m_criteriaLD.toString().c_str()));
+                        for (int i = 0; i < criteria.count(); i++) {
+                            if (criteria[i] == LD_STREET) {
+                                m_state.m_isStreetInCountry = 1;
+                                break;
+                            }
+                        }
+                    }
+                    if (isCityLD(m_criteriaLD)) {
+                        TRACE_DEBUG((sIsCityLD, m_criteriaLD.toString().c_str()));
+                        for (int i = 0; i < criteria.count(); i++) {
+                            if (criteria[i] == LD_STREET) {
+                                m_state.m_isStreetInCity = 1;
+                                break;
+                            }
+                        }
+                    }
+                    if (m_criteriaLDs.count() > 0) {
+                        requestNextSelectionCriteria();
+                    } else {
+                        m_app->onStreetInCountryChanged(m_state.m_isStreetInCountry);
+                        m_app->onStreetInCityChanged(m_state.m_isStreetInCity);
+                        CNavLocation location(m_state.m_currentLD);
+                        location.remove(LD_COUNTRY_ABBREVIATION);
+                        removeUsedCriteria(location, m_state.m_criteria);
+                        m_app->onSelectionCriteriaChanged(m_state.m_criteria);
+                        m_isCriteriaPending = 0;
+                        checkDone();
+                    }
+                }
+            }
+        }
+        return;
+    }
+    if (event.m_id == 0x80000005) {
+        NAV_CHECK_RESULT(event, sCountryAbbreviationNop, sCountryAbbreviationInvalid, sCountryAbbreviationDataInvalid,
+                         sCountryAbbreviationRequestError, sCountryAbbreviationRequestBusy)
+    }
+    if (event.m_id == 0x80000005) {
+        if (!m_isAbbreviationPending) {
+            trace.warning(sUnexpectedCountryAbbreviation);
+        } else {
+            int state;
+            int result = m_app->navDevCtrl()->getResultCode(state);
+            NAV_CHECK_STATE(state, sCouldNotReadResultCode)
+            if (state == NAV_STATE_VALID) {
+                if (result) {
+                    trace.warning(sErrorInCountryAbbreviation);
+                    m_isAbbreviationPending = 0;
+                    m_result = 1;
+                    checkDone();
+                    return;
+                }
+                {
+                    int state;
+                    const CHBString &abbreviation = m_app->navDevCtrl()->getETC_CountryAbbreviation(state);
+                    NAV_CHECK_STATE(state, sCouldNotReadAbbreviation)
+                    if (state == NAV_STATE_VALID) {
+                        CNavLocation location;
+                        for (int i = 0; i < m_state.m_currentLD.size(); i++) {
+                            location.set(m_state.m_currentLD.entry(i));
+                            if (m_state.m_currentLD.entry(i).getCriterion() == LD_COUNTRY) {
+                                location.set(LD_COUNTRY_ABBREVIATION, abbreviation);
+                                if (i + 1 < m_state.m_currentLD.size() &&
+                                    m_state.m_currentLD.entry(i + 1).getCriterion() == LD_COUNTRY_ABBREVIATION)
+                                    i++;
+                                for (int j = i + 1; j < m_state.m_currentLD.size(); j++)
+                                    location.set(m_state.m_currentLD.entry(j));
+                                break;
+                            }
+                        }
+                        m_state.m_currentLD = location;
+                        m_app->onCurrentLDChanged(m_state.m_currentLD);
+                    }
+                    m_isAbbreviationPending = 0;
+                    checkDone();
+                }
+            }
+        }
+        return;
+    }
+    if (event.m_id == 0x80000014) {
+        NAV_CHECK_RESULT(event, sCountrySetAbbreviationNop, sCountrySetAbbreviationInvalid, sCountrySetAbbreviationDataInvalid,
+                         sCountrySetAbbreviationRequestError, sCountrySetAbbreviationRequestBusy)
+    }
+    if (event.m_id == 0x80000014) {
+        if (!m_isSetAbbreviationPending) {
+            trace.warning(sUnexpectedCountrySetAbbreviation);
+        } else {
+            int state;
+            int result = m_app->navDevCtrl()->getResultCode(state);
+            NAV_CHECK_STATE(state, sCouldNotReadResultCode)
+            if (state == NAV_STATE_VALID) {
+                if (result) {
+                    trace.warning(sErrorInCountrySetAbbreviation);
+                    m_isSetAbbreviationPending = 0;
+                    m_result = 1;
+                    checkDone();
+                    return;
+                }
+                {
+                    int state;
+                    const CHBString &abbreviation = m_app->navDevCtrl()->getETC_CountryAbbreviation(state);
+                    NAV_CHECK_STATE(state, sCouldNotReadAbbreviation)
+                    if (state == NAV_STATE_VALID) {
+                        CNavLocation location;
+                        for (int i = 0; i < m_state.m_currentLD.size(); i++) {
+                            location.set(m_state.m_currentLD.entry(i));
+                            if (m_state.m_currentLD.entry(i).getCriterion() == LD_COUNTRY_SET) {
+                                location.set(LD_COUNTRY_ABBREVIATION, abbreviation);
+                                if (i + 1 < m_state.m_currentLD.size() &&
+                                    m_state.m_currentLD.entry(i + 1).getCriterion() == LD_COUNTRY_ABBREVIATION)
+                                    i++;
+                                for (int j = i + 1; j < m_state.m_currentLD.size(); j++)
+                                    location.set(m_state.m_currentLD.entry(j));
+                                break;
+                            }
+                        }
+                        m_state.m_currentLD = location;
+                        m_app->onCurrentLDChanged(m_state.m_currentLD);
+                    }
+                    m_isSetAbbreviationPending = 0;
+                    checkDone();
+                }
+            }
+        }
+        return;
+    }
+    if (event.m_id == 0x80000008) {
+        NAV_CHECK_RESULT(event, sGetValueCountNop, sGetValueCountInvalid, sGetValueCountDataInvalid,
+                         sGetValueCountRequestError, sGetValueCountRequestBusy)
+    }
+    if (event.m_id == 0x80000008) {
+        if (!m_isValueCountPending) {
+            trace.warning(sUnexpectedGetValueCount);
+        } else {
+            int state;
+            int result = m_app->navDevCtrl()->getResultCode(state);
+            NAV_CHECK_STATE(state, sCouldNotReadResultCode)
+            if (state == NAV_STATE_VALID) {
+                if (result) {
+                    trace.warning(sErrorInGetValueCount);
+                    m_isValueCountPending = 0;
+                    m_result = 1;
+                    checkDone();
+                    return;
+                }
+                {
+                    int state;
+                    m_state.m_valueCount = m_app->navDevCtrl()->getLI_Count(state);
+                    NAV_CHECK_STATE(state, sCouldNotReadCount)
+                    if (state == NAV_STATE_VALID)
+                        m_app->onValueCountChanged(m_state.m_valueCount);
+                    m_isValueCountPending = 0;
+                    checkDone();
+                }
+            }
+        }
+        return;
+    }
+    if (event.m_id == 0x80000001) {
+        NAV_CHECK_RESULT(event, sGetSpellerDataNop, sGetSpellerDataInvalid, sGetSpellerDataDataInvalid,
+                         sGetSpellerDataRequestError, sGetSpellerDataRequestBusy)
+    }
+    if (event.m_id == 0x80000001) {
+        if (!m_isSpellerDataPending) {
+            trace.warning(sUnexpectedGetSpellerData);
+        } else {
+            int state;
+            int result = m_app->navDevCtrl()->getResultCode(state);
+            NAV_CHECK_STATE(state, sCouldNotReadResultCode)
+            if (state == NAV_STATE_VALID) {
+                if (result) {
+                    trace.warning(sErrorInGetSpellerData);
+                    m_isSpellerDataPending = 0;
+                    m_result = 1;
+                    checkDone();
+                    return;
+                }
+                if (m_state.m_isAmbiguous) {
+                    onMultiCriteriaData();
+                } else {
+                    int state;
+                    m_state.m_validCharacters = m_app->navDevCtrl()->getLI_ValidCharacters(state);
+                    NAV_CHECK_STATE(state, s_Could_not_read_LI_ValidCharacters)
+                    if (state == NAV_STATE_VALID) {
+                        int state;
+                        m_state.m_isFullMatch = m_app->navDevCtrl()->getLI_IsFullMatch(state);
+                        NAV_CHECK_STATE(state, s_Could_not_read_LI_IsFullMatch)
+                        if (state == NAV_STATE_VALID) {
+                            int state;
+                            m_state.m_input = m_app->navDevCtrl()->getLI_UniqueCharacters(state);
+                            NAV_CHECK_STATE(state, s_Could_not_read_LI_UniqueCharacters)
+                            if (state == NAV_STATE_VALID)
+                                updateValidCharacters(m_state.m_validCharacters, m_state.m_isFullMatch, m_state.m_input);
+                        }
+                    }
+                    m_isSpellerDataPending = 0;
+                }
+                checkDone();
+            }
+        }
+        return;
+    }
+    if (event.m_id == 0x80000000) {
+        NAV_CHECK_RESULT(event, sGetValueListNop, sGetValueListInvalid, sGetValueListDataInvalid,
+                         sGetValueListRequestError, sGetValueListRequestBusy)
+    }
+    if (event.m_id == 0x80000000) {
+        if (!m_isValueListPending && !m_isStreetNamePending) {
+            trace.warning(sUnexpectedGetValueList);
+        } else if (!m_isValueListPending && m_isStreetNamePending) {
+            int state;
+            int result = m_app->navDevCtrl()->getResultCode(state);
+            NAV_CHECK_STATE(state, sCouldNotReadResultCode)
+            if (state == NAV_STATE_VALID) {
+                if (result) {
+                    trace.warning(sErrorInGetValueList);
+                    m_isStreetNamePending = 0;
+                    m_result = 1;
+                    checkDone();
+                    return;
+                }
+                {
+                    int state;
+                    const CNavValueListPage &page = m_app->navDevCtrl()->getLI_Data(state);
+                    NAV_CHECK_STATE(state, sCouldNotReadData)
+                    if (state == NAV_STATE_VALID) {
+                        if (page.count() == 1 && !page[0].hasDetail()) {
+                            m_state.m_currentLD.set(LD_TOWN, page[0].getText());
+                            m_app->onCurrentLDChanged(m_state.m_currentLD);
+                        }
+                    }
+                    requestSelectionCriteria();
+                    m_isStreetNamePending = 0;
+                    checkDone();
+                }
+            }
+        } else {
+            int state;
+            int result = m_app->navDevCtrl()->getResultCode(state);
+            NAV_CHECK_STATE(state, sCouldNotReadResultCode)
+            if (state == NAV_STATE_VALID) {
+                if (result) {
+                    trace.warning(sErrorInGetValueList);
+                    m_isValueListPending = 0;
+                    m_result = 1;
+                    checkDone();
+                    return;
+                }
+                if (m_operation == LI_SET_CURRENT_LD) {
+                    int state;
+                    const CNavValueListPage &page = m_app->navDevCtrl()->getLI_Data(state);
+                    NAV_CHECK_STATE(state, sCouldNotReadData)
+                    if (state == NAV_STATE_VALID) {
+                        if (page.count() > 0) {
+                            NAV_UPDATE(m_state.m_isDetailAvailable, page[0].hasDetail(), onDetailAvailableChanged)
+                            NAV_UPDATE(m_state.m_isNavigable, page[0].isNavigable(), onNavigableChanged)
+                        } else {
+                            NAV_UPDATE(m_state.m_isDetailAvailable, 0, onDetailAvailableChanged)
+                            NAV_UPDATE(m_state.m_isNavigable, 0, onNavigableChanged)
+                        }
+                    }
+                } else {
+                    int state;
+                    const CNavValueListPage &page = (proxy = m_app->navDevCtrl())->getLI_Data(state);
+                    NAV_CHECK_STATE(state, sCouldNotReadData)
+                    if (state == NAV_STATE_VALID) {
+                        int state;
+                        int hasNextPage = m_app->navDevCtrl()->getLI_HasNextPage(state);
+                        NAV_CHECK_STATE(state, sCouldNotReadHasNextPage)
+                        if (state == NAV_STATE_VALID) {
+                            int state;
+                            int hasPrevPage = m_app->navDevCtrl()->getLI_HasPrevPage(state);
+                            NAV_CHECK_STATE(state, sCouldNotReadHasPrevPage)
+                            if (state == NAV_STATE_VALID) {
+                                if (m_direction) {
+                                    if (m_valueListRequestCount == 1) {
+                                        m_state.m_values.m_hasPrevPage = hasPrevPage;
+                                        m_state.m_values = page;
+                                    } else {
+                                        for (int i = 1; i < page.count(); i++)
+                                            m_state.m_values.append(page[i]);
+                                    }
+                                    if (m_state.m_values.count() < m_pageSize && hasNextPage) {
+                                        requestValues(page[page.count() - 1].getText(), m_direction,
+                                                      m_pageSize - m_state.m_values.count() + 1);
+                                        return;
+                                    }
+                                    m_state.m_values.m_hasNextPage = hasNextPage;
+                                    m_app->onValueListChanged(m_state.m_values);
+                                } else {
+                                    if (m_valueListRequestCount == 1) {
+                                        m_state.m_values.m_hasNextPage = hasNextPage;
+                                        m_state.m_values = page;
+                                    } else {
+                                        for (int i = page.count() - 2; i >= 0; i--)
+                                            m_state.m_values.insert(0, 1, &page[i]);
+                                    }
+                                    if (m_state.m_values.count() < m_pageSize && hasPrevPage) {
+                                        requestValues(page[0].getText(), m_direction,
+                                                      m_pageSize - m_state.m_values.count() + 1);
+                                        return;
+                                    }
+                                    m_state.m_values.m_hasPrevPage = hasPrevPage;
+                                    m_app->onValueListChanged(m_state.m_values);
+                                }
+                            }
+                        }
+                    }
+                }
+                m_isValueListPending = 0;
+                checkDone();
+            }
+        }
+        return;
+    }
+    if (event.m_id == 0x80000004) {
+        NAV_CHECK_RESULT(event, sExpandZipCodeNop, sExpandZipCodeInvalid, sExpandZipCodeDataInvalid,
+                         sExpandZipCodeRequestError, sExpandZipCodeRequestBusy)
+    }
+    if (event.m_id == 0x80000004) {
+        if (!m_isZipCodePending) {
+            trace.warning(sUnexpectedExpandZipCode);
+        } else {
+            int state;
+            int result = m_app->navDevCtrl()->getResultCode(state);
+            NAV_CHECK_STATE(state, sCouldNotReadResultCode)
+            if (state == NAV_STATE_VALID) {
+                if (result) {
+                    trace.warning(sErrorInExpandZipCode);
+                    m_isZipCodePending = 0;
+                    m_result = 1;
+                    checkDone();
+                    return;
+                }
+                {
+                    int state;
+                    m_state.m_currentLD = m_app->navDevCtrl()->getLI_TransformResult(state);
+                    NAV_CHECK_STATE(state, sCouldNotReadLd)
+                    if (state == NAV_STATE_VALID) {
+                        int state;
+                        m_state.m_isNavigable = m_app->navDevCtrl()->getLI_IsNavigable(state);
+                        NAV_CHECK_STATE(state, sCouldNotReadIsNavigable)
+                        if (state == NAV_STATE_VALID) {
+                            int state;
+                            m_state.m_isExtendableByStreet = m_app->navDevCtrl()->getLI_IsExtendableByStreet(state);
+                            NAV_CHECK_STATE(state, sCouldNotReadIsExtendableByStreet)
+                            if (state == NAV_STATE_VALID) {
+                                int state;
+                                m_state.m_isExtendableByTown = getExtendableByTown(proxy = m_app->navDevCtrl(), state);
+                                NAV_CHECK_STATE(state, sCouldNotReadIsExtendableByTown)
+                                if (state == NAV_STATE_VALID) {
+                                    m_app->onCurrentLDChanged(m_state.m_currentLD);
+                                    m_app->onNavigableChanged(m_state.m_isNavigable);
+                                    m_app->onExtendableByTownChanged(m_state.m_isExtendableByTown);
+                                    m_app->onExtendableByStreetChanged(m_state.m_isExtendableByStreet);
+                                    requestSelectionCriteria();
+                                }
+                            }
+                        }
+                    }
+                    m_isZipCodePending = 0;
+                    checkDone();
+                }
+            }
+        }
+        return;
+    }
+    if (event.m_id == 0x80000003) {
+        NAV_CHECK_RESULT(event, sGetDetailsNop, sGetDetailsInvalid, sGetDetailsDataInvalid,
+                         sGetDetailsRequestError, sGetDetailsRequestBusy)
+    }
+    if (event.m_id == 0x80000003) {
+        if (!m_isDetailsPending) {
+            trace.warning(sUnexpectedGetDetails);
+        } else {
+            int state;
+            int result = m_app->navDevCtrl()->getResultCode(state);
+            NAV_CHECK_STATE(state, sCouldNotReadResultCode)
+            if (state == NAV_STATE_VALID) {
+                if (result) {
+                    trace.warning(sErrorInDetailGet);
+                    m_isDetailsPending = 0;
+                    m_result = 1;
+                    checkDone();
+                    return;
+                }
+                {
+                    int state;
+                    const CNavLocation &details = m_app->navDevCtrl()->getLI_TransformResult(state);
+                    NAV_CHECK_STATE(state, sCouldNotReadLd)
+                    if (state == NAV_STATE_VALID) {
+                        TRACE_DEBUG((sReceivedHouseNumberRange, details.toString().c_str()));
+                        CHBString min;
+                        CHBString max;
+                        CHBString range;
+                        details.getHouseNumber(range);
+                        unsigned last;
+                        unsigned first = last = 0;
+                        for (; first < range.length(); first++) {
+                            if (range.c_str()[first] == '.')
+                                break;
+                        }
+                        last = first;
+                        for (; last < (unsigned) range.length(); last++) {
+                            if (range.c_str()[last] != '.')
+                                break;
+                        }
+                        if (first > 0)
+                            min = range.left(first);
+                        if (last < range.length())
+                            max = range.mid(range.length() - last);
+                        TRACE_DEBUG((sHouseNumberRange, min.c_str(), max.c_str()));
+                        if (m_state.m_houseNumberRange != CNavHouseNumberRange(min, max)) {
+                            m_state.m_houseNumberRange = CNavHouseNumberRange(min, max);
+                            m_app->onHouseNumberRangeChanged(CNavHouseNumberRange(min, max));
+                        }
+                    }
+                    m_isDetailsPending = 0;
+                    checkDone();
+                }
+            }
+        }
+        return;
     }
 }

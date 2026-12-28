@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV29CSGExternalMediaPlayerDevCtrl=0x0993fe6c _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN32CExternalMediaPlayerNotificationC2Ev=0x084496e4 _ZN32CExternalMediaPlayerNotificationD2Ev=0x08449710 _ZN14CDevctlHandlerC2Ev=0x08c75030 _ZN14CDevctlHandlerD2Ev=0x08c75048 _ZN26CExternalMediaPlayerResultC2Ev=0x08f94050 _ZN26CExternalMediaPlayerResultD2Ev=0x08f94068 _ZN29CExternalMediaPlayerEventListC1Ev=0x08073e7c _ZN29CExternalMediaPlayerEventListD1Ev=0x0804d504 _ZN29CSGExternalMediaPlayerDevCtrlD1Ev=0x08f90ac4 _ZN29CSGExternalMediaPlayerDevCtrlD0Ev=0x08f9099c _ZN29CSGExternalMediaPlayerDevCtrlD2Ev=0x08f90bbc _ZN29CSGExternalMediaPlayerDevCtrlC2EP33CExternalMediaPlayerConfiguration=0x08f90cb4 __movstrSI12_i4=0x0804d180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZTV29CSGExternalMediaPlayerDevCtrl=0x0993fe6c _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN32CExternalMediaPlayerNotificationC2Ev=0x084496e4 _ZN32CExternalMediaPlayerNotificationD2Ev=0x08449710 _ZN14CDevctlHandlerC2Ev=0x08c75030 _ZN14CDevctlHandlerD2Ev=0x08c75048 _ZN26CExternalMediaPlayerResultC2Ev=0x08f94050 _ZN26CExternalMediaPlayerResultD2Ev=0x08f94068 _ZN29CExternalMediaPlayerEventListC1Ev=0x08073e7c _ZN29CExternalMediaPlayerEventListD1Ev=0x0804d504 _ZN29CSGExternalMediaPlayerDevCtrlD1Ev=0x08f90ac4 _ZN29CSGExternalMediaPlayerDevCtrlD0Ev=0x08f9099c _ZN29CSGExternalMediaPlayerDevCtrlD2Ev=0x08f90bbc __movstrSI12_i4=0x0804d180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN29CSGExternalMediaPlayerDevCtrlC1EP33CExternalMediaPlayerConfiguration=0x08f90cb4 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CDevctlThreadC1EPKciP14CDevctlHandlerS1_=0x08c76888 */
 #include "CSGExternalMediaPlayerDevCtrl.h"
 #include "CHBTrace.h"
 
@@ -57,6 +57,66 @@ extern const char msgUnblockEject[] __asm__("s_099411b4");
 extern const char msgUnblockLoad[] __asm__("s_09941200");
 extern const char msgNotImplemented[] __asm__("s_0994124c");
 extern const char msgUnblockCall[] __asm__("s_09941280");
+extern const CHBTraceInfo traceConstructor __asm__("d_09d775a0");
+extern const char textNoConsumer[] __asm__("s_09940594");
+extern const char textDeviceName[] __asm__("s_099405dc");
+extern const char textWorkerThread[] __asm__("s_099405e4");
+extern const char textSignal[] __asm__("s_09940604");
+extern const char textSignalThread[] __asm__("s_0994060c");
+extern const char textNoConfiguration[] __asm__("s_0994062c");
+extern unsigned char instanceCount __asm__("d_09a5c8cc");
+
+CSGExternalMediaPlayerDevCtrl::CSGExternalMediaPlayerDevCtrl(CExternalMediaPlayerConfiguration *configuration)
+    : m_consumer(0)
+    , m_configuration(configuration->instance())
+    , m_worker(0)
+    , m_signal(0)
+    , m_statusRequest(invalidRequest)
+    , m_playTimeRequest(invalidRequest)
+    , m_trackPositionRequest(invalidRequest)
+    , m_timePositionRequest(invalidRequest)
+    , m_mediaTypeRequest(invalidRequest)
+    , m_selectedSlotRequest(invalidRequest)
+    , m_slotInfoRequest(invalidRequest)
+    , m_notificationRequest(invalidRequest)
+    , m_folderEntryRequest(invalidRequest)
+    , m_attributeRequest(invalidRequest)
+    , m_randomModeRequest(invalidRequest)
+    , m_scanModeRequest(invalidRequest)
+    , m_repeatModeRequest(invalidRequest)
+    , m_selectSlotRequest(invalidRequest)
+    , m_songRequest(invalidRequest)
+    , m_albumRequest(invalidRequest)
+    , m_artistRequest(invalidRequest)
+    , m_genreRequest(invalidRequest)
+    , m_composerRequest(invalidRequest)
+    , m_publisherRequest(invalidRequest)
+    , m_fileNameRequest(invalidRequest)
+    , m_commentRequest(invalidRequest)
+    , m_capabilitiesRequest(invalidRequest)
+    , m_pathRequest(invalidRequest)
+{
+    CHBTrace trace(&traceConstructor);
+    if (m_configuration) {
+        CExternalMediaPlayerNotification *notification;
+        m_consumer = m_configuration->createConsumer(notification = self(), self());
+        if (m_consumer) {
+            m_consumer->start(m_configuration->configuration());
+        } else {
+            __asm__("" : : "r"(notification));
+            hbAssertFailed(132, externalMediaPlayerFile);
+            hbAssertFailed(138, externalMediaPlayerFile, textNoConsumer);
+        }
+        CHBString name(m_configuration->deviceName());
+        name.format(textDeviceName, name.c_str(), ++instanceCount);
+        m_worker = new CDevctlThread(name.c_str(), 438, self(), textWorkerThread);
+        name.append(textSignal);
+        m_signal = new CDevctlThread(name.c_str(), 438, self(), textSignalThread);
+    } else {
+        hbAssertFailed(128, externalMediaPlayerFile);
+        hbAssertFailed(153, externalMediaPlayerFile, textNoConfiguration);
+    }
+}
 
 CSGExternalMediaPlayerDevCtrl::~CSGExternalMediaPlayerDevCtrl()
 {

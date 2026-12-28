@@ -101,7 +101,7 @@ public:
     CHBJobBase();
     virtual ~CHBJobBase();
     virtual int execute();
-    bool isCancelled() const { return m_cancelled != 0; }
+    int isCancelled() const { return m_cancelled != 0; }
 
 private:
     int m_4[4];

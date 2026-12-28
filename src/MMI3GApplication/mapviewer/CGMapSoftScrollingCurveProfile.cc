@@ -9,6 +9,13 @@ extern const CHBTraceInfo traceGetOffset __asm__("d_09d8be28");
 extern const char msgOffset[] __asm__("s_09a171f8");
 extern const char msgSpeed[] __asm__("s_09a17240");
 
+inline int isFaster(double speed, double other)
+{
+    if (speed > other)
+        return 1;
+    return 0;
+}
+
 inline double sine(double angle) { return _Sin(angle, 0); }
 inline double cosine(double angle) { return _Sin(angle, 1); }
 inline double CGMapScrollOffset::length() const { return squareRoot(m_x * m_x + m_y * m_y); }
@@ -30,6 +37,23 @@ void CGMapSoftScrollingCurveProfile::setAngle(const double &angle)
     m_fullOffset.m_y = cosine(m_angle) * m_speed;
     m_offset.setX(sine(m_angle) * speed);
     m_offset.setY(cosine(m_angle) * speed);
+}
+
+void CGMapSoftScrollingCurveProfile::setSpeed(const unsigned short &speed)
+{
+    const double current = m_offset.length();
+    m_speed = speed;
+    m_fullOffset.m_x = sine(m_angle) * m_speed;
+    m_fullOffset.m_y = cosine(m_angle) * m_speed;
+    if (!isFaster(m_speed, current)) {
+        __asm__("" : "+m"(m_fullOffset.m_y));
+        m_offset = m_fullOffset;
+        m_isFullSpeed = 1;
+    } else {
+        m_offset.setX(sine(m_angle) * current);
+        m_offset.setY(cosine(m_angle) * current);
+        m_isFullSpeed = 0;
+    }
 }
 
 void CGMapSoftScrollingCurveProfile::setAcceleration(double acceleration)

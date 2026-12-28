@@ -47,6 +47,7 @@ extern const char s_errorOccuredAfterMs[] __asm__("s_09923834");
 extern const char s_panicCouldnTSend[] __asm__("s_09923860");
 extern const char s_finishedAfterMs[] __asm__("s_09923890");
 
+int readLanes(int way, SGraIZLanes *lanes) __asm__("FUN_08f490b4");
 int readWayEnds(unsigned int way, int isReverse, SWayEnds *ends) __asm__("FUN_082731a4");
 int navTime() __asm__("FUN_08e882c4");
 
@@ -363,6 +364,52 @@ int CGraIZManDescGenerator::buildDescriptionChunk()
     }
     if (isBuilt)
         putLongAt(chunkSize, start);
+    return isBuilt;
+}
+
+int CGraIZManDescGenerator::buildLaneChunk()
+{
+    unsigned short sentCount;
+    SGraIZLanes lanes;
+    unsigned int i;
+    int start;
+    int isBuilt = 1;
+    unsigned int size;
+    unsigned short built = 0;
+    unsigned short count = m_vectors.count();
+    const unsigned short *sent = m_vectors.sent(&sentCount);
+    const CGraIZVector *vectors = m_vectors.items();
+    putShort(LaneChunk);
+    start = position();
+    putLong(0);
+    putShort((short)sentCount);
+    size = 2;
+    for (i = 0; isBuilt && i < sentCount; i++) {
+        unsigned short index = *sent++;
+        int isSimulated = (short)index < 0;
+        index &= 0x7fff;
+        if (index < count) {
+            if (!isSimulated && readLanes(vectors[index].m_id, &lanes))
+                continue;
+            if (isSimulated)
+                simulateLanes(&lanes);
+            putShort((short)index);
+            size += 2;
+            putByte(lanes.m_count);
+            size++;
+            int isPut = isBuilt && putShort(0);
+            isBuilt = isPut;
+            size += 2;
+            for (unsigned short j = 0; isBuilt && j < lanes.m_count; j++)
+                isBuilt = (isBuilt & putLong(laneAttributes(*(lanes.m_lanes + j)))) != 0;
+            size += lanes.m_count * 4;
+            built++;
+        }
+    }
+    if (isBuilt) {
+        putLongAt(size, start);
+        isBuilt = (isBuilt & putShortAt((short)built, start + 4)) != 0;
+    }
     return isBuilt;
 }
 

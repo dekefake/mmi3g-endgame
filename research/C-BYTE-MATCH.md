@@ -16253,3 +16253,76 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`~Point() {}`). Without one GCC first keeps them in registers and gives each its own slot when the address is taken.
 - One variable set in every case of a `switch` and spilled to one slot: assign it directly (`fixedX = x << 12;`); an inline conversion function
   gives every case its own temporary and slot.
+- **An address or function pointer formed again although an earlier one still holds it**: at `-Os` classic gcse shares an
+  expression only if exactly one earlier computation reaches it on every path. A local flag set to a constant and tested
+  after a join (`bool ok = true; ... if (ok && setText(text))`) leaves no code, but its path is still in the flow graph
+  during gcse. One such test around the earlier use unshares the later one (`getState`, `responseNav_DiskInfo`). Try it before
+  `-fno-gcse` or opaque asm. A loop that can run zero times for gcse does the same (`checkForConflict`).
+- **A callee's address loaded into a scratch register ahead of the arguments, and later reloads one register off**: the address was
+  set outside the loop and used once inside, so `update_equiv_regs` could not move it. Use a function pointer local set before
+  the loop (`searchDbInfo`).
+- **`a && !b` as an argument: branches where ours has `negc`/`and`**: fold turns simple operands into a flag operation. A comma in the
+  second operand (`a && (0, !b)`) keeps the branches (`CGPRFont::createGlyph`).
+- **`angle / 90` computed twice, once in a byte and once in an `int`**: take the remainder first (`int rest = angle % 90;`), then
+  store the quotient.
+- **Compare with a zero register other than the counter**: the counter was initialised by a copy (`int i = result;`).
+- **The result address loaded once for both arms of a `?:`**: assign through an inline helper that takes the reference
+  (`unifyNodes`).
+- **A stack slot further along than ours, frame larger by a few bytes**: an unused local struct declared after the object
+  (`requestRouteNewTrip`).
+- **A clobber tied to a value** (`asm("" : "+r"(days) : : "r4")`) can be scheduled freely, a bare clobber cannot.
+- **A stack parameter copied to a slot of its own at entry** (`mov.l @(56,r14),r0; mov.l r0,@(12,r14)`, frame 4 bytes larger than ours): the parameter itself is
+  `const` in the definition (`short *const removedCount`). Without it the register is equivalent to the caller's slot and is read from there. (`CGMapNameCollection::setTiles`)
+- **An index copied before each use** (`mov r8,r1; shll2 r1; add r9,r1`) where ours shifts the parameter's own register: the parameter is `const int state` in the
+  definition. No `asm` at the end of the function is needed to keep it alive. (`CTelephonyFSM::resetInitial`)
+- **Scratch registers rotated through the whole function**: one place needs more or fewer reload registers than ours. Diff with the register names ignored, fix the
+  place that differs in structure, and the rotation is gone. The round robin does not carry over from the function before.
+- **The loop test at the top and not copied to the bottom** (jump back to `add #-1,r5; cmp/pz r5`): the whole match is in the condition,
+  `while (--j >= 0 && !(a == b && c == d)) ;`. A `break` in the body lets the test be duplicated and the products be moved out of the loop.
+- **The object of a call taken from the register its search used** where ours reads the member again: search and call are one inline member (`removeTile(id) { remove(indexOf(id)); }`).
+- **The two halves of a 64-bit id in unrelated registers** (`r9`/`r8`): `int low = (int)id;` is a local of its own and the high word is shifted out at its use.
+- **cse forms an address again where ours keeps it**: its path holds at most ten branches. `--param max-cse-path-length=N` in the cflags shows whether that is the cause;
+  a test that folds away (`if (kind != WAY_POINT) return -1;` with a known kind) shortens the path at the right place.
+- **`negc`, `movt`, `tst rA,rB` without `extu.b`**: `(a != 0) & (b == 0)` of two ints, or an inline helper that returns it as `int`; the operand order matters.
+- An assignment inside a call argument (`getEventData(event->m_24, event->m_size = sizeof(T))`) changes the order of the arguments. A block around a local frees its
+  stack slot for later temporaries. The priorities of constants in saved registers show the statement order of an inline helper.
+- A small struct always accessed at its frame slot while ours keeps its address in a register: a local of a class with an empty destructor, used in
+  the function itself. A reference or pointer parameter of an inline helper makes an address pseudo.
+- A register that nothing seems to use inside a loop, but that stays blocked there: the variable set at the loop's exits is live around the loop.
+  The loop ends through a flag (`while (!isFound)`) and the result is tested as `if (isFound && next)`. The flag, its tests and the variable's initial value
+  disappear after register allocation, only the registers show them. An initial constant doubles the life (lower priority), a computed one does not. To test
+  such a guess put a volatile `asm("" : "+r"(next))` into a scratch copy.
+- The same test also explains a zero that is loaded again in the `else` branch although the tested variable is zero there.
+- Two variables initialised with the same constant that load it twice have another assignment between them (`lower = -1; upper = count; lowerBlock = -1;`).
+- In `x = (a - b) * (c - d)` the order of the loads follows the order of named differences, not that of the factors.
+- A constant that the firmware loads once before some calls and loads again for a store further down: two causes at once. The scheduler moves a load
+  over a call only if its variable already crosses a call, so the constant is a variable set before the calls (`int origin = 0;`). The second load
+  means that cse does not reach the store: its condition went through a `bool` (`bool isNew = false; if (a && b) isNew = true; if (isNew) ...`).
+- Two variables that get neighbouring registers (`r10`, `r11`) before others with more uses: a local struct of two words (`struct SOldest { UInt32
+  m_entry; int m_timestamp; } oldest;`). It is one 8-byte pseudo, and the size counts in the allocation priority.
+- Two results computed from the same inputs (`left` and `top` of a rotation) with only the registers of the inputs and results
+  swapped: the block-local allocator compares references with lifetimes, so move what lies between definition and use. Start the first
+  result before the second input is read (`left = x * c; y = ...; left -= y * s;`), or finish it with its conversion to `int` before
+  the second one starts. Two copies of the same formula in one function may need different orders.
+- **The counter of a second loop swapped with a strength-reduced pointer**: the original reuses one function-level counter for both loops, which doubles its
+  references (`nv_vp1_dec_b8.cc`, 10 to 0 with `int k` for both).
+- **Two shift counts swapped, everything else equal**: the renamer serves the last computed one first, so the shifts were computed in the other order. Move one into the
+  store that uses it (`hdr->a = ((3 - k) << 4) | 3;` behind the other shift) and let `sched2` move it back up.
+- **Calls and arms agree but the arguments of a long call are computed in another order, and gcse shares addresses the original computes again**: the offsets were locals ahead of
+  the call, `off = y * pitch + x; p = src + ...; copy(d, base + off, ..., p, ...);`. Compare variants by a register-blind distance (`difflib` on the halfwords with
+  register fields masked): the raw count rose or stayed while that one fell from 296 to 80 to 10 (`nvma_yuv_surf_upload.cc`).
+- **A `switch` with only register names left, wrong from the first line of one arm on**: permute the arms first. The renamer's count runs through them in source order while the
+  output keeps its order, so nothing else shows it (`nvma_subpic_upload.cc`, 53 to 0 by putting the third case first, after twelve rounds on expressions).
+- **A member address (`mov r14,rN; add #24,rN`) formed at two uses, ours shares it through gcse, and a constant flag fixes the use but shifts registers at the top of the function**: any
+  jump gcse folds runs cse once more over the whole function. The second computation belongs to a value only the life pass deletes: a counter that is summed and never read
+  (`int names = 0; ... names += item.m_nameCount;` in the loop). It is a set of its own during gcse and leaves neither code nor a changed jump. The same dead sum
+  gives any variable an extra reference until flow (`CGMapNameCollection::writeStreet`, 2 to 0 after 4,000 other forms).
+- **Field stores of a constructor in another order with all registers right**: read the `-fsched-verbose=6` dependences in the sched2 dump. Two field stores are independent only if both are
+  members of the same class; a store to a base class member depends on all others, so a member that moves freely past them belongs to the derived class. A late barrier (addresses formed
+  much earlier than ours) is a store without member information, such as a text cleared through `clear(char *)`. For the registers compute the local priority
+  `floor_log2(references) * references / (2 * insns)`: moving one store by a statement flips it (`CLwtSDSFileHeader`, 100,000 orders had failed).
+- **Two call-saved registers swapped although the one that comes second has far more references**: it did not lose on priority, the lower register was taken in one block it lives through and
+  the other does not. Look there for the unused second half of an 8-byte value: `const SQueueLimits limits = *(const SQueueLimits *)&queue.m_size;` with only `limits.m_size` used. An
+  `__asm__("" : : : "r9")` in that block tells whether the guess is right (`readQueue`, 17 to 0 after 2,600 mixes).
+- **Two long-lived variables swapped, both set to a constant at their declaration**: a constant first value counts the live length twice, so each instruction weighs double. Move the initialisation
+  of one down to its first use (`size = 2;` right ahead of the loop). The scheduler puts the load back at the top, so the firmware does not show it (`buildLaneChunk`, 17 to 0 after 3,000 mixes).

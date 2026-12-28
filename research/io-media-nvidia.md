@@ -389,6 +389,9 @@ they wait for a separate agent with a fresh approach.
   the function top (227-242), `r` taking the `nv_parse_id` result (255), every statement moved to every slot
   (the only gains move `a`/`b = -1` into another arm, which changes the code) and 40 single flags (225 with
   `-fno-rerun-cse-after-loop`) don't get below 225.
+  `nv_sem_count` is not `throw()`: without it its call-site store and the missing one ahead of `nv_sem_unget` are right (register-blind
+  distance 134 to 130, but 214 raw). `nedl_cmd36(self->nedl, v, a, 0, b)` as an inline sender gives the separate zero of `arg[2]` (116). Left then:
+  the original reads `a` straight from its frame slot, not through the saved `&a`, and two call-site stores take the `sp + 64` form.
 - `nedl_ctor.cc` (`Nedl::Nedl` C2/C1, 0x8096800/0x80970a0): matched with `m498 = 720` before `m49c = 480` (keeps `720`
   out of `r7`, restoring `order_regs_for_reload` for `0x3bc`), `long long m4fc` (0x4fc..0x504), a shared `unsigned i`
   across the three init loops, seven individual `long long` fields `m3b0..m3e0`, and a `nedl_ev_thread::StartThread()`
@@ -1050,10 +1053,6 @@ they wait for a separate agent with a fresh approach.
 
 - q3.3 C++. `__builtin_memset(e, 0, sizeof(ShmEntry))` gives the 28-byte entry init in shm_attach; the NV12 size
   helper needs `-fno-strict-aliasing`.
-- `FUN_08147dc0` (`park/nvma_yuv_surf_upload.cc`, YUV surface upload, 442 of 656, right size): calls, switch and arms agree. gcse shares
-  the addresses of `r.y0`, `r.x1` and `r.y1` between the clip code and the copy arms, which takes r8, r10 and r11; the original computes
-  them again in each arm and has `src` in r10, `fourcc` in r11. Ruled out: `-fno-gcse` (640), a clip or shift helper, a
-  pointer to `r` in the arms, the setup or both, the order of the locals and of the cases.
 - The DSP callees at 0x08159xxx return `int`; declaring them `void` swaps callee-saved registers in their callers.
 - `dsp_amixer_create.cc`: `FUN_081598a0` takes the slot id pointer as a third argument (`&(*out)->id`),
   `FUN_08159600` returns `void` there, and the size is read through the message pointer (`r->size`). The rename
@@ -1068,12 +1067,6 @@ they wait for a separate agent with a fresh approach.
   `if (s->no_sync) sync = 0;` gives the movt/neg/and sequence. The mixer render at 0x8148a40
   (`nvma_mixer_render.cc`) needs its `ret = 0` failure as an `else` after the whole body (its rename tick comes
   last), and a flag set after the test it guards, or jump threading skips the next test of the same pointer.
-- Parked in `park/`:
-  **Hard-parked.** Rounds h1, h2, h3, h4, h5, h6, h7, h8, h10, hp25, hp28, hp34. `FUN_08149f40` (`nvma_subpic_upload.cc`, 53 as a clean rewrite; before that 129: `rect = &r` before the default rect's stores and `src += ...` in
-  each arm give the original's frame and pitch/`ret` registers; left, `fourcc`/`rect`/`s` sit in r10/r8/r9 where
-  the original has r8/r9/r10; earlier, direct returns 299, a `const` pitch 328; h5, 100: the entry picks now match; launders
-  of `fourcc`, `rect`, `s`, `src` at entry, the `ret` declaration place and the default arm's `ret` launder or order
-  don't move the arms' scheduling; hp25: the dejunk drop-all pass is ld -n 43 against 48, the arms still scheduled apart; hp28: the default arm is the first block that differs: the original builds `nvma_error` in r13/r14 (`ret`'s and `pitch`'s registers, dead there), ours in r10/r8 (regrename's least-recently-used pick). Dropping every subset of the five asm lines (97 at best, none dropped), `const` masks and a virtual base on each struct are no better); hp34, 72 (ld -n 28): the `default` arm last in the switch with the `upload32`-less case reaching it by `goto bad`, which gives the original's `nvma_error` registers (r13/r14) without the `"=z"` dummy; each `src +=` split into its `y * pitch` and `x` terms with no launders; the YUV arm's `s->mem.addr + off` offset in an `int off` before the `src` updates. Left: `r.y0`/`rect->y0` in each other's r3/r4 in the 8-bit arm, and the YUV arm's scheduling; locals for either subtrahend, `dy`, the term order, `pitch * (...)` and the 729 launder/form combinations are no better), 
 
 ## NVMA device, errors and objects (0x8150160 on)
 
@@ -1923,16 +1916,6 @@ they wait for a separate agent with a fresh approach.
   (37..63 fall through to `default: break;`, matching the jump table and placing `default:` after `case 34:`);
   writing `c->p.ref` before `register unsigned m __asm__("r11") = 0xffff0000; unsigned v = sp->shape & m; __asm__("" : "+r" (v));`
   matches `v` in `r2`, the `mov #1,r1` crossjump hoist, and `r10..r14` (`#3`, `0xffff0000`, `0x08080000`, `104`, `0x5c0`) without `__builtin_expect`.
-- Parked `park/nv_vp1_dec_b8.cc` (`CNvH264PredVP1::dec_b8`, 0x8250fe0, the 8x8 form of `dec_b`; 22 of 608 halfwords, no asm).
-  Levers: the chroma header reuses `c` instead of a second pointer, `fl` and the first header byte go through a struct
-  (their stores then don't order each other). Left: in the 8x8 loop the `k >> 1` temporary and the
-  `<< 3` count swap r1 and r2 (the count's reload register would have to be the temporary's), which also moves its last
-  shift; in the chroma loop `i` and the `dc` giv swap r11 and r12 (priorities 657 against 699). Ruled out: every order and
-  split of `x`, `y` and the header bytes, `x`/`y`/`k` shared by both loops, forms of the chroma index expressions,
-  orders of `q` and `bx`, a function-scope or unsigned `i` (23), `j = c * 4`, a `dc` pointer, `!= 4`, pairs of expects.
-  `i` has the low priority because `update_equiv_regs` doubles the live length of a variable whose first set is a constant (93 to 186 insns). `i`
-  shared with `x`, `bx` or `z` of the first loop leaves only constant sets after combine (22), with `(k & 1) * 8` kept in it 101. Swapped arms and
-  a search over the header statements and the counter's variable (4000) stay at 22.
 - Parked `park/nv_vp1_dec_x.cc` (`dec_x`, 0x82517a0, packs the 28/36-byte luma and chroma descriptors and the residual
   blocks; 81 of 1360 halfwords, no asm). Levers: `int w`, `h` and `f92` (their loads must not conflict with the `short`
   stores), `dec_b`'s flat `dc[8]`, `qp[3]` and its `if (mb->dc[i])` arm order, `put4` offsets as their own local, `q->fl = 3`
