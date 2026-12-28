@@ -16763,3 +16763,13 @@ Most near misses came from what one cse block can see. It ends at a label and at
   one shared label (`audecCheckInitParams`). The copies merge later, but they count as references.
 - **A `return 0` or `return x` block placed at the very end**: the last test is written the other way round, `if (more) { ...; return 3; } return 0;`, not `if (!more) return 0;` (`WMAFileGetInput`).
 - **An argument constant loaded ahead of the compare before the call**: the size test and the call's test are separate `if`s with the call's result in a variable (`WMA_LoadClockObject`).
+- **A constant hoisted out of a loop although its uses don't reach the loop budget**: a dead second use. A pointer first set by an indexed lookup and then
+  set again for the same element leaves an unused `mul.l` until flow, which counts as a use of the element size (`prvAdaptTrigToSubframeConfig`).
+- **An unused stack slot and a loop counter in the last slot (GCC 2.95)**: strength reduction replaced `n - 1` of a counter that starts at 1. The reduced
+  counter gets the newest pseudo, hence the last slot, and the original counter's slot stays empty (`prvSetBarkIndex`).
+- **A zero's address formed ahead of the zero, and one more reference to the shared zero**: a chained assignment (`a->x = a->y = 0`) forms the address first;
+  a zero passed through an `s16` inline parameter adds the reference (`prvDecodeSubFrameHighRate`).
+- **Element pointers stepped by a register that holds the element size**: loop.c looks through a constant it moves itself and writes `add #24`. The size is
+  a variable set between the entry test and the loop, and the unit has `-fno-gcse` (`drcApplyDrcCurve`).
+- **`mov rP,rQ; add #16,rQ` in a loop where ours strength-reduces the field's address**: the pointer is set twice (`q = &p->level; q += 2;`), so it is no
+  induction variable (`drcApplyDrcCurve`).
