@@ -5398,6 +5398,7 @@ split src/MMI3GApplication/display/CDisplayManagementDevCtrl_display.cc
 split src/MMI3GApplication/display/CDisplayManagementDevCtrl_viewport.cc
 split src/MMI3GApplication/display/CDisplayManagementDevCtrl_picture.cc
 split src/MMI3GApplication/display/CDisplayManagementDevCtrl_lookup.cc
+split src/MMI3GApplication/display/CDisplayManagementDevCtrl_requestFade.cc
 split src/MMI3GApplication/nav/CLiPoiFSM_enterState.cc
 split src/MMI3GApplication/nav/CLiPoiFSM_poiResult.cc
 split src/MMI3GApplication/nav/CLiPoiFSM_liResult.cc

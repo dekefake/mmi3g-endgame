@@ -15856,3 +15856,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **An address (`fp + n`) formed again at every use, ours holds it in a register, and using one more variable there fixes it at the cost of another line**: that variable only occupied the register.
   Occupy it without code: `register int reserved __asm__("r11"); __asm__("" : "=r"(reserved));` where the range must start and `__asm__("" : : "r"(reserved));` where it may end
   (`CASWDLSummaryContainer::updateSummary`, 42 to 0; `r7` around a loop so its pointer gets `r4`, `CGPathStepperBase::setPath`). Each empty asm adds to the length estimate, which matters with a literal pool at its limit.
+- **From one call on every reload register is one off (`r1`, `r2`, `r3` for the function address)**: one earlier call has its function address in a register of its own in the original. Give that call an address
+  gcse does not share, `((GetId)((char *)idOf + 4 + ((((int)this & 2) >> 2) - 1 << 2)))(&displayable)` (`CDisplayManagementDevCtrl::requestFadeToOpacity`, 18 to 0).

@@ -3271,22 +3271,6 @@ Parked functions, with the best attempt and what was ruled out:
     the folder or the stored attribute, an inline constructor for the `memset`, declaration order,
     `-fno-cse-follow-jumps`, `-fno-cse-skip-blocks`.
     Earlier rounds: the real `memset`, `-fno-builtin`, by-reference mask helpers.
-  - `085eb11c` (`requestFadeToOpacity`, 49, same size): the reload registers rotate from the "already has opacity" block on.
-    The comparison is `static inline bool sameOpacity(const int &a, const int &b) { if (a == b) return true; return false; }`
-    tested as `if (sameOpacity(displayable.getRestoredOpacity(screen.getID()), opacity) != 0)`: that gives the firmware's
-    `movt; tst`. Ruled out: other `bool`, `int` and helper forms of the comparison and of `contains() != 1`, a do-while around
-    the lock block, the display name helper by value and by reference.
-    The reload dump shows the one cause: the `getID` address of the call in the "already has opacity" trace has a register of its own (`r0`) in the
-    original and is not reloaded from the shared one, so every later reload is one step off. Also ruled out: 540 forms of the comparison and its test, 12
-    forms of that trace call.
-    Retry: the firmware uses `r0` as a reload register at the `getID` call of the debug block, ours never does; 44
-    spellings of the `isEnabled`, `contains` and `sameOpacity` tests change nothing.
-    Third round: a dead `if (duration) change = 0;` ahead of the "not in context" trace (`change` is the opacity difference used for `m_step`) gives the
-    right size and leaves 6 register pairs (12 halfwords): `getID` then has its own register in that block instead of the "already has opacity" one.
-    Dead `if`s at every other statement and in pairs around both blocks do not move it. Draft: `out/drafts/085eb11c_requestFadeToOpacity.cc` of the
-    t3/mmi-opus8 worktree.
-    Fourth round (draft `out/s/fade.cc` of the t3/mmi-opus10 worktree, 12 halfwords), also ruled out: a dead `x = y ? 0 : -1;` at every place with and
-    without the dead `if`, `while (0)` pairs at the `getContext()` tests (193), repeated assignments (460), 78 flag variants.
 
 
     A flag (`int isKnown = 0; if (contains(...) == 1) isKnown = 1; if (!isKnown)`) does the same as the dead `if (duration) change = 0;`:
