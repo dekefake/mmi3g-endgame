@@ -2943,8 +2943,8 @@ Differences are the number of instructions of the best draft that differ.
   firmware keeps the position in `r13`/`r11` and both fixed y values in `r12`/`r8`, and spills the entry pointer and both bit
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
-- Swept without a match over `08ca1bf8`, `08d57f54`, `09287888`, `092b0fe4`,
-  `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
+- Swept without a match over `08ca1bf8`, `08d57f54`, `09287888`, `092b0fe4`:
+  `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
 
 - Parked `08d5d734` (`CGXvpParser::parsePaths`, the path decoder of the vector pictures, operations 0 to 6: end, move, line, quad,
@@ -3262,25 +3262,13 @@ Differences are the number of instructions of the best draft that differ. The fl
   180 parameter and copy forms of the separator, 6,480 orders of the zeros. `add(isUtf8 ? decodeUtf8(&current) : *current)` is settled. The older form with
   `m_isFinished = 0` behind `position = 0` scores 20 (`out/keep/093914b4.a.cc`).
 
+
 ## Navigation, sensors and the literature search (0x9350000-0x938ffff, `mapviewer/`, `nav/`, `lwt/`)
 
 The drafts named `out/parked/` are not in the repository; the notes say what they had.
 
 - `CGTmcData::checkDirectoryQueue` (`0934ff88`), 38 of 240: the firmware loads the list's offset 324 in the loop twice,
   ours keeps the list's address; `count()`, a named list and the loop flags do not change it.
-- `nalSysLldI2cReceived` (`09372aa0`): 8 lines. The firmware loads the shift count 24 once into r0 for both length
-  computations, ours twice. Ruled out: a flag or `goto` for the shared unmask, `bool`, the order of the zero sets. The
-  result is set to 0 ahead of the trace, which puts the zero in `r8`. What is left is the reload register: `r0` for the
-  address of the pending flag and both shift counts, ours `r2`, `r1`, `r2`. 20 flag changes do not alter it. Draft
-  `out/drafts/09372aa0.cc`.
-  Also ruled out: about 1,400 mixes. Draft `out/keep/09372aa0.cc`.
-- `09378f90` (`CSensorPhalanx::CSensorPhalanx`): score 9, right instructions and registers, two stores out of place. The member initialiser list in declaration
-  order gives everything except the fields of `m_headings` at 3360, 3364 and 3368. The firmware clears them early, two ints relative to `this + 3324` and the
-  short through that base plus 40, an address made for a 4-byte access. It comes out when the three are cleared ahead of `m_gpsDistance` with the short written
-  through a cast of a 4-byte object (`((P *)&m_3364)->a = 0`); the draft does this inside the initialiser of `m_gpsDistance`, which is no real source. The store
-  of the short belongs between `m_signalCount` and `m_signalTime`, that of 3368 ahead of it. Ruled out: about 1,700 forms: classes, unions, bit-fields and
-  structs with and without constructors, value initialisation (one 4 or 8 byte store), chains with every other member. The header of the draft is older than the
-  one in the tree. Draft `out/keep/09378f90.cc`.
 
 `.rodata=0x09a14d4c` for the container key): size equal, 29 lines differ, all scheduling at the start (the firmware loads the
 proxy and the address of `find` ahead of the key's shifts) and `r2`/`r3` swapped in the two attribute reads. The stack slots
@@ -3297,13 +3285,14 @@ centre coordinates are locals and the first argument is `int isActive; if (m_isA
 (the only form with `subc; add #1`). Ruled out: rotation, scale and time as locals, their order, forms of `changes`.
 The centre locals go ahead of `isActive` and are `double`. Also ruled out: a second variable for the first change, a helper returning the changes,
 `changes` set at the top, `x()`/`y()` compared separately.
+
+- `CGCityModelRendererBase::getBuildings` (`09365ce8`, virtual slot 14 of the city model renderer): 77 lines, size equal (1356). Overlap tests, hit and the three float traces match; the firmware reloads the area parameter from the stack for its width in the first trace, ours copies it from r3, and every later reload register is one step off. Ruled out: all argument orders and by-value or by-reference helpers for the first trace, the area's members instead of its getters, a separate buffers reference. Coordinates reach the trace as (west value, east reference, north value, south reference).
+  The class needs `getBuildings` in place of `v14` and a `SGMapNameHits` with the hit list first. Also ruled out: operand
+  order of the sums, a pointer or second reference to the area, a copy of the area, `hits.m_hits` through a reference.
 - `0823bee0` (scout way search, recursive; uses `scoutWaySearch.cc`'s types): 7 instructions; the `return 0` for a way that is
   already on the path stays inside the loop (`bf.s; add #1; add #-1`), ours moves it behind the loop, and the entry test of the
   next loop has no slot stolen. Nearest: `return none()` with a helper of `for (;;) return 0;`. Ruled out: inline helper with a
   flag, `goto`, nesting the rest, `do {} while (0)`. The draft `scoutWaySearch_searchWay.cc` (hmileft) needs `CSearchWay::isForward` and other members that `scoutWaySearch.cc` in the tree does not have yet.
-Score 60. The swap of `r11` and `r12` is almost a tie: `changes` has 8 references over 202 (0.1188), the address of `center()` 7 over 118 (0.1186); one more
-instruction in the life of `changes` outside that of the address flips it. Ruled out for it: about 10,700 mixes of locals for the camera, the points, the
-rotations, scales and every trace argument, of inline helpers for the tests and of the forms of `isActive`. Draft `out/keep/0935c650.cc`.
 
 MOST IPC decoder (`src/MMI3GApplication/most/CHBIpcDecoder.cc`), two members left:
 
@@ -3315,6 +3304,24 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   of the three resets, flags, `continue`, `goto`, `while (available > 1)` with the reset behind the loop, helpers for the reset.
   Cause: the firmware stores `count` before the `extu.b`; ours gives the `extu` priority 2 through its dependence on the barrier of the unconditional jump that
   ends the block, the store 1. The block would have to end without that jump. Draft `out/keep/093ca680.cc`.
+
+- `08275ac8` (`xacFindRegion`, C++ in the xaclib): 261 of 466 instructions differ, almost all by register. The first
+  corner is in r3 where the firmware has r4, and the bitmap pointer holds a register where the firmware spills it
+  at 52. Tried without effect: declaration order, conditional expressions for the clipping, a separate header pointer,
+  the order of the rounded ends.
+
+- `0929b394` (`CGMapNameIconWithText::placeText`): length and block layout match; the zeros of the default places and the spill
+  registers after them are allocated differently (107 instructions out of place, most of them only by register). The set of
+  places is `count` entries of the style or the twelve defaults; GCSE merges `&m_position` of the first block into the label loop
+  unless a case of the switch forms it too (`m_position.x()`). Ruled out: order and form of the two arithmetic sides, `set`
+  against member stores per case, struct or two points for the bounds. Draft `out/drafts/0929b394.cc` with its header patch.
+- `092faa84` (`CG3DRenderer::makeDrawArraysFromSoar`, the vertices of a terrain tile): 183 lines, 1480 against 1464 bytes. All
+  calls, constants and conditions are there; the texture rectangle and the vertex area are one type (one constructor
+  address, `092e54c8`, kept in `r11`). Open: the firmware has the pixel rectangle at 44, its two offsets at 60 and 68 and the
+  area at 76, and forms `&m_heights` only after the last constructor. Temporaries in the call give the slots but form
+  `&m_heights` early and spill the grid pointer; named offsets give the registers but put the rectangle at 60. The remainder
+  of the column is taken from a copy, and the first tests have no `extu.b`. Ruled out: `const` references to the temporaries,
+  the call inside an inline member, `const` fields in the offsets or the area, helpers for the remainder, the order of the tests.
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 

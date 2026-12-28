@@ -11386,6 +11386,7 @@ split src/MMI3GApplication/nav/mostAddTrip.c
 split src/MMI3GApplication/nav/mostSendPosition.c
 split src/MMI3GApplication/nav/setpos.c
 split src/MMI3GApplication/lwt/CLwtSpellSearch_add.cc
+split src/MMI3GApplication/lwt/CLwtSpellSearch_open.cc
 split src/MMI3GApplication/nav/mmi_most_setposition.c
 09398b3c src/MMI3GApplication/nav/mostVersionText.c .rodata=09a21318
 09395338 src/MMI3GApplication/nav/mostHandleLine.c .rodata=09a2029c
@@ -11451,6 +11452,7 @@ split src/MMI3GApplication/most/HBNalRun.cc
 split src/MMI3GApplication/most/HBNalCallbacks.cc
 split src/MMI3GApplication/nav/CSensorWheel.cc
 split src/MMI3GApplication/nav/CSensorGps.cc
+split src/MMI3GApplication/nav/CSensorPhalanx.cc
 split src/MMI3GApplication/nav/CSensorPhalanx_calibration.cc
 split src/MMI3GApplication/nav/CSensorPhalanx_signals.cc
 split src/MMI3GApplication/nav/CSensorPhalanx_texts.cc

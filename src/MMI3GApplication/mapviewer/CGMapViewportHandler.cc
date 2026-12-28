@@ -5,9 +5,12 @@
 
 extern "C" void *memset(void *data, int value, unsigned size);
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
+int hbMilliseconds() __asm__("FUN_080807ac");
 extern const char s_CGMapViewportHandler_cpp[] __asm__("s_09a166ec");
 extern const CHBTraceInfo traceSetViewport __asm__("d_09d8bd2c");
 extern const CHBTraceInfo traceNotifyMapSize __asm__("d_09d8bd38");
+extern const CHBTraceInfo traceUpdate __asm__("d_09d8bd50");
+extern const char msgUpdate[] __asm__("s_09a16708");
 extern const char msgViewport[] __asm__("s_09a1678c");
 
 template <class T> struct CHBValueSet : CHBList<T> {
@@ -40,6 +43,48 @@ CGMapViewportHandler::~CGMapViewportHandler()
             delete m_controllers[i];
         m_controllers[i] = 0;
     }
+}
+
+void CGMapViewportHandler::update(int isNotified, int isForced)
+{
+    CHBTrace trace(&traceUpdate);
+    CGMapViewportCamera old(m_camera);
+    CGMapViewportController *current = controller();
+    int now = hbMilliseconds();
+    int elapsed = 0;
+    if (m_isAnimating)
+        elapsed = now - m_updateTime;
+    m_updateTime = now;
+    if (isNotified)
+        m_camera = m_target;
+    if (!current)
+        hbAssertFailed(108, s_CGMapViewportHandler_cpp);
+    int next = current ? current->update(m_camera, m_target, elapsed) : 0;
+    if (next == 0) {
+        m_isAnimating = 0;
+        if (m_timer.isRunning())
+            m_timer.stop();
+    } else if (!m_timer.isRunning()) {
+        m_timer.start(next, 1);
+        m_isAnimating = 1;
+    }
+    int changes = 0;
+    if (!(m_camera.center() == old.center()))
+        changes |= ChangedCenter;
+    if (m_camera.m_rotation != old.m_rotation)
+        changes |= ChangedRotation;
+    if (m_camera.m_scale != old.m_scale)
+        changes |= ChangedScale;
+    if (trace.isEnabled(64)) {
+        double oldX = old.center().x();
+        double oldY = old.center().y();
+        double x = m_camera.center().x();
+        double y = m_camera.center().y();
+        trace.debug(msgUpdate, m_isAnimating && 1 ? 1 : 0, changes, m_116, old.m_rotation, oldX, oldY,
+            old.m_scale, m_camera.m_rotation, x, y, m_camera.m_scale);
+    }
+    if (isForced)
+        m_listener->viewportChanged(changes, m_camera);
 }
 
 void CGMapViewportHandler::setViewport(const CGMapViewportCamera &camera, int isNotified, int isForced)

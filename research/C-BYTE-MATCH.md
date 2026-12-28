@@ -16374,3 +16374,17 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   address it cannot tell apart, so the loads come first in the source and the constant is a local declared before them: `index = vertex.index(); float height = 0; accessors = ...; Point point(height, 0);`
   (`CGInterleavedSoarTerrain::setHeight`). Get all registers right first, whatever the line score says (24 was nearer than 20), then order the statements.
 - **An empty destructor or a user-written copy constructor moves stack slots** even if it never runs: keep both when a cleaned-up draft suddenly uses other offsets.
+- **`m_pair()` that clears a float with an integer zero and the short behind it with `mov.w` through a built address** (`mov.l r10,@(36,r1); mov r1,r2; add #40,r2; ...; mov.w r10,@r2`): the member is
+  a class of its own, `{ float; unsigned short; }` with **private** fields. Such a class is no POD, its size without the tail padding is 6, and zero-initialising it clears 4 + 2 bytes. A struct or
+  public fields clear 8. The int stored next to it is not part of the class, whatever the accessors suggest (`CSensorPhalanx::CSensorPhalanx`, 0 after 2,000 forms with one class for all three).
+- **A spilled variable is stored ahead of the last register computation of a block, the computation sits in the jump's delay slot** (`mov.l r3,@(r0,r14); bra L; extu.b r1,r8`): the jump gives the register
+  set the higher priority, so ours comes out the other way round. `int left = size - 2; __asm__("" : "+r"(left) : : "memory"); available = left;` between the store and the extension makes the
+  extension wait for the store. `"g"(count)` does not do it (cse puts the constant in), nor does an operand that needs its own extension.
+- **The spill of a parameter read from the stack is scheduled behind a store that comes after it in our order**: declare the parameter `const` (`const char separator`). Its spill slot is then
+  unchanging, which removes the order between it and the first stores of the body. Worth trying on every parked function whose last difference is a parameter's spill.
+- **A stack argument's address is built from a copy of `r15` (`mov r15,r2; add #12,r2`) that overlaps the registers of earlier arguments**: GCC copies the argument block's address into a pseudo and cse folds
+  it into `r15` unless its block ends in between. The end is the label of a condition evaluated as a register argument. An inline call or statement expression in an argument is evaluated before the
+  block is allocated, a plain `?:` after it. `x ? 1 : 0` is folded to `x != 0` and has no label; `x && 1 ? 1 : 0` keeps it, and gives `tst; subc; add #1`.
+- **The reload registers of the whole function are shifted and the firmware's set contains `r0`** (a spilled address or shift count in `r0`, ours in `r2`/`r1`): some instruction needs `r0` for a value held elsewhere and
+  the copy vanished later. Give the results of several calls one shared variable, set to 0 at its declaration (`int status = 0; … status = InterruptUnmask(…); if (status == -1)`): its register is not
+  `r0`, the compare with an immediate reloads it into `r0`, where the call result still is, and nothing of it shows in the code.
