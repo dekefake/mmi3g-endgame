@@ -3167,9 +3167,6 @@ Differences are the number of instructions of the best draft that differ.
     allocates them the other way round. Needs a reader object with a destructor (it then lives on the stack) whose
     `read(T &)` forms the whole value from `data[0..7]`, moves the pointer, then stores. Ruled out: wrapping the index
     pointer, `created` locals, a shared loop counter (needed anyway), counters from `m_amount`.
-  - `08ce1a1c` (`COrionIndex::getContainersInRange`): with `const UInt64 to` in the definition only two stack slots are swapped: the
-    firmware has the copy of `to` below the spilled `visitor`. Needs `first -= (m_offsets[first] == from) & (first != 0)` and
-    `break` in both loops; `offset` before `child` matches the `add #8`/`add #20` order. Ruled out: `const` on the other parameters, a local copy of `visitor`, non-const `to`, `-fno-cse-skip-blocks`, `-fno-cse-follow-jumps`, `-fno-gcse`, `-fno-if-conversion`, `-fno-loop-optimize`, `-fschedule-insns`, `-gcc=3.3`.
 
 ## Terrain and trail tiles (0x8cf0300-0x8cf0e00, `terrain/`, `trail/`)
 

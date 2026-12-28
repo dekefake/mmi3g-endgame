@@ -34,6 +34,60 @@ void COrionIndex::getDescription(char *description)
         sprintf(description, s_description, m_childAmount);
 }
 
+Bool COrionIndex::getContainersInRange(UInt64 from, const UInt64 to, IOrionContainerVisitor *visitor)
+{
+    CGnTraceNull trace;
+    if (m_amount == 0)
+        return false;
+    if (m_kind == Kind_Index) {
+        UInt32 first = 0;
+        UInt32 last = m_amount;
+        do {
+            UInt32 middle = (first + last) >> 1;
+            if (m_offsets[middle] > from)
+                last = middle;
+            else
+                first = middle;
+        } while (last - first > 1);
+        first -= (m_offsets[first] == from) & (first != 0);
+        do {
+            UInt64 offset = m_offsets[first];
+            SOrionIndexChild *child = &m_children[first];
+            SOrionLoadContext context(child, this);
+            COrionIndexPointer index(&child->m_pointer, &m_database->m_indexLoader, m_database->m_management, &context);
+            if (!index.get())
+                return false;
+            if (!index->getContainersInRange(from, to, visitor))
+                return false;
+            if (offset >= to)
+                break;
+            ++first;
+        } while (first < m_amount);
+        return true;
+    }
+    if (m_kind == Kind_Container) {
+        UInt32 first = 0;
+        UInt32 last = m_amount;
+        do {
+            UInt32 middle = (first + last) >> 1;
+            if (m_offsets[middle] > from)
+                last = middle;
+            else
+                first = middle;
+        } while (last - first > 1);
+        first -= (m_offsets[first] == from) & (first != 0);
+        do {
+            UInt64 offset = m_offsets[first];
+            visitor->visit(offset);
+            if (offset > to)
+                break;
+            ++first;
+        } while (first < m_amount);
+        return true;
+    }
+    return false;
+}
+
 Bool COrionIndex::getContainer(UInt64 container, COrionContainerPointer &pointer, Bool wait)
 {
     CGnTraceNull trace;
