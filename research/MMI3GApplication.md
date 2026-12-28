@@ -3433,13 +3433,6 @@ Parked functions, with the best attempt and what was ruled out:
   first four case bodies: the branch to case 51 and the default branch of the 54/55 range check, which ours sends
   through the nearer jump the earlier range checks use.
   Best natural form 9 lines (233 of 231 instructions); 200 variants of the flag's name, type and scope and of the `send` arguments change nothing.
-- `CRouteManager::checkRouteAfterInterDestination` (081fef64), registers: `this` and the done flag swap r11/r13, and the stop test
-  keeps `^ 1` in r0 behind the flag test where GCC makes `movt`. `-fno-cse-follow-jumps -fno-cse-skip-blocks -fcrossjumping` gives
-  the accessor address its r8 before and inside the loop. Inline helpers for the stop test and for the scout job keep both flag
-  tests as in the original. Tried: int and bool helpers, ternary and `||`, loops with break, a settings struct.
-  Retested, now with the same slots and all code equal but two allocations: the settings are not `const` (reloaded per use), the done
-  flag is set in the success and in the failure arm, the start flag is tested through `isSet(const int &)`, and `-fno-gcse` keeps the
-  accessor address in r8. Then `isIdle` is loaded twice (r9 in the original) and `&to` takes r9 from the done flag.
 
 ## Navigation core, 0x8200000-0x8220000
 

@@ -15844,3 +15844,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   second test as `b == a`; cse turns it into the test against zero.
 - **A local's address formed again at every use with `mov #4,rN; add r14,rN`, ours keeps it in a register**: take the address once at the top of the function (`SNavOrder *order = (SNavOrder *)&buffer;`,
   raw storage, placement `new`, explicit destructor). The pointer lives so long that it gets no register and reload forms it at each use; no asm needed (`CSNCNavRoute_NewTrip::writeRoute_NewTrip`, 57 to 0).
+- **A literal loaded again in each block, ours loads it once and keeps or hoists it**: gcse shares one symbol however it is written. Start one use from another constant, `(const char *)&isAlways + 4 +
+  ((((bits & 2) >> 2) - 1) << 2)`; combine folds it back to the same literal. If one arm of an `if` has two ways in (`if (prepare() && start()) {...} else {...}` with `start` an inline function that
+  returns a 0/1 variable), gcse does not hoist the symbol both arms load.
+- **A 0/1 result that the original stores in its stack slot and tests again**: add a zero only combine sees to it before the `return`; otherwise the jump on the known value is threaded.
+- **`mov #1,r11` in the slot of the `bra` that ends one arm, and once more at the end of the other**: a single `isDone = 1;` behind the `if`/`else`, not one in each arm
+  (`CRouteManager::checkRouteAfterInterDestination`, 112 to 0 with `describe`, the flag and the next route pinned to their registers).
