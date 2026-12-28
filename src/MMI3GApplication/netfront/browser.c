@@ -1,5 +1,5 @@
 /* asmtree-cflags: -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
-/* asmtree-syms: memcpy=08049910 */
+/* asmtree-syms: memcpy=0x08049910 */
 #include "browser.h"
 
 int Shell_enter(struct Shell *shell) __asm__("FUN_089f9694");

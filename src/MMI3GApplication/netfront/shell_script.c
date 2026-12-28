@@ -1,5 +1,5 @@
 /* asmtree-cflags: -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
-/* asmtree-syms: memcpy=08049910 */
+/* asmtree-syms: memcpy=0x08049910 */
 #include "shell.h"
 
 extern const char s_09728aa8[] __asm__("s_09728aa8");
