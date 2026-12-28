@@ -33,4 +33,4 @@ printf '%s\n\n> [!WARNING]\n> Pick the zip for your unit:\n> - HNav_endgame_%s.z
 
 git tag "$tag"
 git push origin "$tag"
-gh release create "$tag" "${zips[@]}" --prerelease --title "mmi3g-endgame $ver" --notes-file "$notes"
+gh release create "$tag" "${zips[@]}" --latest --title "mmi3g-endgame $ver" --notes-file "$notes"
