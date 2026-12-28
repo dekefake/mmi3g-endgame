@@ -351,6 +351,7 @@ public:
     SGMapNameSource *findCity(const CHBString &text) __asm__("FUN_09280008");
     void findStreet(const CNavLocation &location, CGMapNameElements *elements) __asm__("FUN_0928603c");
     void traceTmcSigns() __asm__("FUN_0928216c");
+    void dump(unsigned level) __asm__("FUN_0927e24c");
     int nextName(unsigned short tile) __asm__("FUN_0927f8a4");
     SGMapNameCandidate *takeCandidates(int isSorted) __asm__("FUN_0927f9cc");
     SGMapNameCandidate *collectCandidates(SGMapNameSize &size, int isSorted, int tile) __asm__("FUN_0927faf4");

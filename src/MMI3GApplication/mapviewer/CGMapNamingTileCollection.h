@@ -89,6 +89,10 @@ public:
     int isPoi(unsigned short index) const { return index < m_count && m_tiles[index].m_kind == SGMapNamingTile::KindPoi; }
     unsigned firstElement(unsigned short index) const { return index < m_count ? m_tiles[index].m_first[0] : 0xffffffff; }
     unsigned lastElement(unsigned short index) const { return index < m_count ? m_tiles[index].m_last[0] : 0xffffffff; }
+    const CGMapNameGeometry *geometryAt(unsigned short index) const { return m_data[index].geometry(); }
+    int handle(unsigned short index) const { return (int)m_tiles[index].m_id; }
+    int elementKind(unsigned short index, unsigned short element) const { return m_data[index].geometry()->elementKind(element); }
+    int elementNameCount(unsigned short index, unsigned short element) const { return m_data[index].geometry()->elementNameCount(element); }
     const CGMapNameGeometry *geometry(unsigned index) const { return m_data[index].geometry(); }
 
     unsigned short m_count;
