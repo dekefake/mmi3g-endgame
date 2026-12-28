@@ -3084,6 +3084,10 @@ Differences are the number of instructions of the best draft that differ.
     `isRotated ? 0 : angle` branches the other way. Needs a named colour, centre and rectangle parts in each branch, the background
     colour and `baseline + CScreenPoint(1, 1)` as temporaries. Ruled out: other parameter types, an angle
     variable, 18 forms of the conditional (helpers, `bool` tests, casts), two calls.
+
+  - `08cfa2f0` (`drawGlyph(glyph, target, stride, begin, end)`, the four rotations of the 4 bit glyphs, `CGLetterImageCreator`): the same code
+    with `const short &height = glyph.m_height` first in every case and `while (--x >= 0)` for the columns; the glyph data goes to `r2`
+    and the height address to `r3`, the firmware has them the other way round.
   - `08cfbbac` (`CGPRFEngine::arrange` with the ink box, ellipsis when wider than the area): one allocation tie, everything else matches: the firmware
     keeps the index of the search loop in `r13` and reloads `glyph.m_width` for the copy, ours keeps the width in `r13` and spills the index
     (priority 0.075 against 0.068 in `.greg`). An ungrouped `+ width - x` gives the index `r13` but another sum. Needs `int ellipsis` cast to
@@ -3144,12 +3148,6 @@ Differences are the number of instructions of the best draft that differ.
 - Swept without a match over `08ca1bf8`, `08d57f54`, `08ec6590`, `08ed3e6c`, `08ed96dc`, `08f1e9bc`, `09287888`, `092b0fe4`,
   `09372aa0`, `09378f90`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
-- `08d57f54` (plots a `CGManeuverTile`): 7 lines, one thing. For the slip roads the firmware loads `m_streets` and `m_nodes` for the end
-  `y` ahead of `width -= x`, ours behind it. Settled: the coordinates are whole conditionals, `width` is the end `x` reused, the
-  quarter points are locals, `roadClass` and `type` are locals of the first loop, one loop counter for the function. Ruled out: the
-  difference behind both conditionals, in an inline helper. In both arms of the `y` conditional gcse hoists it behind the loads as in the firmware, but
-  into a register of its own (`mov r1,r4`), which moves the rest. Draft `08d57f54.cc` with a patch for `CGManeuverTile.h`.
-  All 139 statement orders of the slip road block, a loop note and a reference local at each statement are ruled out.
 - Parked `08d52a30` (adds a text part to a line of a sign, about 45 lines): the address of the zero position at frame offset 56 is kept in `r9`
   for the later rectangle, ours computes it again. The empty rectangle comes from an inline function; 144 bytes of the frame are unused.
 - Parked `08d53724` (draws the texts of a sign line by line, 50 lines): the two loops that shorten the text test the width at the bottom without a
@@ -3294,6 +3292,18 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
 - `08f1d84c` (`CLwtPoiSearchManager::startSearch`), 395 instructions against 388: the same/sorted/change tests are separate branches in the firmware and joined in ours. Ruled out: `bool` flags, reordered condition.
 - `08f1d154` (`CLwtPoiSearchManager::getAttributeTypes`), 300 instructions against 299: address of the second entry in the naming block at the end. Ruled out: entry pointers, inline helper, type locals.
 
+- `08f1e9bc` (`CLwtNameListRequest::verify`), 4 lines: the 64-bit `types & finalTypes` has a constant 0 as high word in the firmware.
+  Body: `pool = getLwtLitAccess()->getNamePool()`, `copyLitText(columns->m_columns[columns->m_type].m_text, text, 120)`, both
+  results zeroed, `pool->prepare(columns, 0)`, `pool->openResult(0, columns, &types, 1, 0)`, type 34 sets `*isSelectable`, then the
+  mask test with `finalTypes` an `unsigned` at `d_099215e0`. `types && (types & finalTypes)` keeps `and r7,r2` on the zero (5 lines);
+  `types && (types & 0xffffffffULL & finalTypes)` drops it (4 lines) but loads `finalTypes` into the result register, where the
+  firmware copies the low word of `types` (`mov r6,r1`), loads `finalTypes` over its own address and ands that in. Ruled out: a
+  nested `if`, a local for the mask or the widened constant, helpers returning `int` or the 64-bit mask, either operand order, the
+  low-word mask in a helper, a 64-bit `finalTypes`.
+  Draft `out/drafts/08f1e9bc.cc` (the body sits in `if (pool)`). Also ruled out: a zero-extended 32-bit `and` (folds to one `tst`), in-place masking of
+  a 64-bit local, inline helpers taking the low word or returning the widened mask, a shift pair for the low word, six associations of the three-way
+  `and`.
+
   - `08ef7970` (`mostSendSpeakers` of mmi_most_lang): the pointer into the 16 spoken languages lives in r8 and the language code in r9 in the firmware, the
     other way round here. Ruled out: `if (amount > 0)` guard, pointer loop, forms of the language code.
   - `08ef3154` (`mostSelectName` of mmi_most_destinat): the result lives in r12 and the expanded name in r11 in the firmware, swapped here. Ruled
@@ -3301,9 +3311,6 @@ The library is also linked into the `ndr` binary, so `src/ndr/` holds most of it
   - `08eff93c` (`CLimTryBestMatchPlus::handleLwtResult`), 298 against 300: only the first `if (amount)` test and `r10`/`r11` are left with a
     `result = 0` set inside the `if (message->m_handle)` arm (it is the zero kept in r11) and `while (count < amount)`. With a guard around the loop
     the second test loads its own zero. Ruled out: `&&` in the loop, `amount != count`, `do`/`for` forms, `count` or `used` set from `result`.
-  - `08f02818` (`CLimDetailGet::handleRequest`), 309 against 310, 39 lines from one store: `data->m_flags = 0` has the base in r0 and the offset in
-    r1, which makes r0 a reload register for the whole function. Ruled out: orders, chained assignment, `result` as the zero, inline setters and
-    `isSet(0)`, pointer, reference and `job->m_data` as the base.
   - `08f0930c` (`CLwtManager` constructor), 109 against 111, 6 lines with `CLwtColumns` as the type of the columns: `this + 44` for the database
     monitor is computed before the call of `getQueue` here, after it in the firmware. Ruled out: reference, `int` or converted queue argument, default
     argument, inline constructors, a derived class or a member struct around the monitor, `-fcheck-new`.
@@ -3426,6 +3433,13 @@ Differences are the number of instructions of the best draft that differ. The fl
   the cached base, and a zero is in `r2` instead of `r1`. About 150 forms tried.
 - `08f11cd8` (`CLwtTryBestMatchPlus::getMatchingLocation`): 17 of 369; the text pointer is computed again in the second conversion
   branch, and one indexed load has its registers the other way round.
+
+- `08f21308` (`CLwtSDSDataCollectorStrTiles`, the ring's turn direction): 6 of 208, load order of corner and ring in the first and
+  the last block.
+  Draft `out/drafts/08f21308.cc`; it needs an inline member `restart(int isTurning)` (corner and step 0, then the flag) in the class, a helper taking
+  `m_spiral` gives other base addresses. Without the `ring` local the first block has the firmware's load order with the 0xb7c base and the ring in
+  each other's registers (12 lines). Ruled out: `m_spiral.m_corner == m_ring` in the last block (order right, base in r7, 13), locals for the corner,
+  `ring <= corner`.
 - `08f1375c` (`CLwtTryBestMatchPlus::request`): all 885 instructions agree, but the branch on an empty house number skips the
   `nearest < 0` test in the firmware and goes to it in ours. A plain `nearest < 0` has the right target and loses the `not; cmp/pz`.
   It needs `allocate()` (`FUN_08f140c8`) in `CLwtBestMatchInstancePool`. About 60 forms tried.
@@ -3458,6 +3472,7 @@ Differences are the number of instructions of the best draft that differ. The fl
 - `08ecdf48` (`buildWayInfo`): 15 lines left in the two restriction switches at the end (blocked, warning). The first result lives in `r2` and the
   second switch reuses it without a new zero; the jump past the warning test is not threaded only when that condition is first made an `int`
   (`int warn = !limit && (...)`), which then moves the second result to `r1`. Ruled out: shared and separate results, inline forms, all flag sets.
+
 - `08ec6590` (`initMemory` of the database header): 5 lines, all in clearing the last three size bytes. The original stores byte 11, 9, 10 with
   10 reached as `add #1,r2` from 9; `m_sizes[10] = m_sizes[9] = m_sizes[11] = 0` gives the store order but takes 10 from the previous address (`add #2,r3`).
   Ruled out: every order, chain and split of the three stores, a running pointer, stores through the header, all flag sets.

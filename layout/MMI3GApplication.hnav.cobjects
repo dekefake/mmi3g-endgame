@@ -11892,3 +11892,6 @@ split src/MMI3GApplication/swdl/saveIgnoredImages.cc
 split src/MMI3GApplication/nav/CISPosResult_collect.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_stopMessage.cc
 split src/MMI3GApplication/mapviewer/CGMapSymbolicJVStyleDB_updateCache.cc
+split src/MMI3GApplication/mapviewer/CGManeuverTile_plot.cc
+split src/MMI3GApplication/lwt/CLwtTBMRankingList_goToItem.cc
+split src/MMI3GApplication/lwt/CLwtTryBestMatchPlus_goToItem.cc
