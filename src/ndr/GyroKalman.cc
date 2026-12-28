@@ -1530,6 +1530,9 @@ void GyroKalman::UpdateBias(short temp)
                 mBias = k->mBias;
         } else if (gSenCfg.mUseTempCalib != 0 && k->IsValid()) {
             if (mWheelOk != 0) {
+                int direct = 0;
+                if (direct)
+                    MeasureBias(k->mBias, k->mP[0][0], 1);
                 register void (*m)(GyroKalman *, float, float, int) __asm__ ("r6") = gkMeasureBias;
                 m(this, k->mBias, k->mP[0][0], 1);
             } else {

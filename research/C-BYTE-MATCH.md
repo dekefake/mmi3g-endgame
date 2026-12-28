@@ -15950,3 +15950,9 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   strings are then plain source order (ndr `mcdebug.c`). A call through a pointer or an alias has no edge in the call graph and moves functions.
 - Vtable order of classes whose destructor is the key function follows the definitions; with an `inline virtual` destructor
   (declared so in the class) it follows the class order reversed. Try that when functions fit and only the vtables are swapped.
+- A single function out of place in an otherwise ordered GCC 3.4 file is often held there by a function that `--gc-sections` dropped. Add
+  one that calls it at every position in turn and read the order from the assembly: a class derived from it whose destructor is unused
+  moves D2 alone (ndr `CIFFDataBlock.cc`), an unused `MeasureAll` that calls `memcpy` and `Measure` moved three functions of
+  `GyroBiasKalman.cc` (the first call of an external function counts too).
+- A symbol whose address enters cse through `*&s.field` is not related to the struct's other fields, as if it were a variable of its
+  own (ndr `GyroKalman::StillGal`).

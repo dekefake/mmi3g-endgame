@@ -17,6 +17,7 @@ public:
     virtual int Load(CIFFDataBlock *b) __asm__("FUN_08073798");
     virtual void Save(CIFFDataBlock *b) __asm__("FUN_080738bc");
     void Print() __asm__("FUN_08073984");
+    void MeasureAll(const float *innov, float r);
     int Check() __asm__("FUN_08073afc");
     int SetTemp(short t) __asm__("FUN_08073c8c");
     virtual void Correct(int i) __asm__("FUN_08073cd0");

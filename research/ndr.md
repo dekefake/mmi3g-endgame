@@ -379,11 +379,6 @@ through `tools/regroup.py` with the `object` blocks of `src/ndr/objects.txt`:
 - `CResMgr.cc` and `CResMgr_sendReadReply.cc` are one file: `sendReadReply` has three registers rotated (count, ocb, result) under the
   file's flags. About 1000 shapes tried. The singleton of `CResMgr::instance` has a `.bss` of its own (no padding ahead of
   `hfsConfigure.cc`'s), so `instance` was inline.
-- `CIFFDataBlock.cc`: only `~CIFFDataBlock` (0x807a03c) is not where GCC puts it; 2340 function orders tried.
-- `GyroKalman.cc`: functions and strings are in the right order once `UpdateBias` calls `MeasureBias` itself (now a pinned pointer, so
-  the call graph lacks the edge); the direct call takes another register than r6 (7 halfwords, 320 shapes tried).
-- `GyroBiasKalman.cc`: every function matches, the order is not found. `CKalman<5>::Measure` has to come out before `Check`, so a
-  call is missing in the source; `cc1plus -dU` crashes on this file.
 
 `CHfsNodes.cc` is not built: all its functions are in the other `CHfs*`, `CIDNode*` and `CNode` sources.
 `tools/ndrcheck.py` reports `hfsConfigure.cc`'s 0x808453c (it counts the static initializer behind it) and cannot compile `multicore.cc`
