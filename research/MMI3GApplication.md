@@ -2850,13 +2850,6 @@ Differences are the number of instructions of the best draft that differ.
 
 ## XAC database (0x8cf0e00-0x8cf6100, `xac/`)
 
-## Map graphics (0x8cf6300-0x8cfff00, `mapviewer/`)
-
-  - `08cff164` (`CGPRFont` constructor, declared in `CGPRFont.h`): matches except that the firmware zero extends the first and last code
-    again for the size of the index table (combine drops both in ours) and reads the rotation step of old versions with `*position++` where
-    cse turns ours into `data + 8`. Both look like a cse block that ends earlier. Ruled out: reader return types, code locals, null loops.
-  - `08cfed3c` (`CGPRFont::createGlyph`): the firmware tests `angle < 0` again after the assertion and keeps `code` and `isExact` on the stack.
-
 ## Navigation MOST devices 0x8e0-0x8e2 (`nav/CNavExDevice*`, `nav/CNavExLogdev*`)
 
 - `CGPathStepperBase::setPath` (08d03dac), registers only. With standard flags the address of the second normal coordinate (8(r14)) stays
