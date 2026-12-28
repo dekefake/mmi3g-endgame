@@ -1642,10 +1642,6 @@ they wait for a separate agent with a fresh approach.
   block walk order replays that, so the original's address load overlaps more of the block (computing `h`
   before the `mbaff` store or from `slice->field` breaks the rest, 225+). A search over accessor forms of the field and `mbaff` flags, the
   division, the wait loop and the store orders (4400) stays at 40; so does swapping the arms of either `if`.
-- Parked: `park/nv_h264_implicit_wp.cc` (`FUN_081e5800`, implicit weighted-prediction weights), 28 of 368 halfwords. An empty asm on `cur` and `par` ahead of
-  `pc` gives the register allocation (107 to 62). Left is the last clip: the original loads -1024 into `r12` and copies it to the result ahead of the division, with -6 and 1023
-  loaded behind it. That is a second load of the constant which postreload turned into a copy, so the bound and the result were two constants before allocation; an asm on the bound (this draft)
-  keeps them apart but its register is then not renamed. A zero only combine sees (120 forms) is 52: postreload merges them the other way round.
 - `nv_h264_pred_mv.cc` (motion-vector prediction with the 16x8/8x16 rules): separate neighbour locals (a `{n, x,
   y, mv, ref}` struct per neighbour lets cse address `C.ref` and `C.mv` from `&B.ref`), element-wise `out` copies,
   and the `w == h` call first as its own then-arm, the four rules and the shared call in the `else`.

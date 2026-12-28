@@ -16453,3 +16453,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A field's address taken ahead of the store of the field before it (`mov r15,r8; add #2,r8; mov.w r13,@r15;
   mov.w r14,@r8`)**: the first store is evaluated inside the second assignment, `cfg.h = (cfg.w = w, h);`. A helper with
   two pointers gives the same registers but loses that the fields are disjoint, and the `add` lands behind the store.
+- **One value sits in another register than ours and nothing else differs**: `.greg` lists its conflicts and preferences.
+  Which registers have to be busy during its life, and during the life of its neighbours, says what to imitate: an empty
+  asm that ties the value to itself and clobbers those registers (`__asm__("" : "+r"(r) : : "r2")`) in the arm of an `if` that
+  holds a single instruction moves the choice without touching the schedule (`nv_h264_implicit_wp.cc`, 4 to 0). Only
+  after the natural forms: a pinned variable is copied and leaves the pseudo where it was.

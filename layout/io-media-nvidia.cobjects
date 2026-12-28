@@ -1997,6 +1997,7 @@
 081e4f60 src/io-media-nvidia/nv_h264_mv_nbrs.cc
 081e5380 src/io-media-nvidia/nv_h264_mv_nbr.cc
 081e5740 src/io-media-nvidia/nv_h264_mv_field.cc
+081e5800 src/io-media-nvidia/nv_h264_implicit_wp.cc
 081e5ae0 src/io-media-nvidia/nv_h264_qp_clip.cc
 081e5b40 src/io-media-nvidia/nv_h264_flush_pending.cc
 081e5c20 src/io-media-nvidia/nv_h264_mb_avail.cc
