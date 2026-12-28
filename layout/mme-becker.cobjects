@@ -495,6 +495,7 @@
 081301c0 src/gracenote/list_xml_token.c -gcc=2.95 -qnx -O -fno-delayed-branch
 081302e0 src/gracenote/gnllu_query_availability.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnllu_query_availability
 08130440 src/gracenote/gnllu_shutdown.c -gcc=2.95 -qnx -O -fno-delayed-branch
+081307a0 src/gracenote/gnllu_create_data_file.c -gcc=2.95 -qnx -O -fno-delayed-branch
 08130aa0 src/gracenote/gncdlu_open_db.c -gcc=2.95 -qnx -O -fno-delayed-branch
 08131060 src/gracenote/gnllu.c .rodata=081fb050 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnllu_has_album_match,gnllu_get_album_match_index,gnllu_get_match_count,FUN_08131680
 08131940 src/gracenote/result_mgr.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnResultMgr_clear,gnResultMgr_get_result_ptr,gnResultMgr_set_sort_spec,gnResultMgr_sort
@@ -512,3 +513,9 @@
 08139cc0 src/gracenote/get_build_date.c .rodata=081fb5ac -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_get_build_date,gn_get_build_time
 08139d40 src/gracenote/build.c .rodata=081fb5c4 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_get_eCDDB_version,gnsys_self_check,gnsys_recover,gnsys_reset
 08139dc0 src/gracenote/gntlu.c -gcc=2.95 -qnx -O -fno-delayed-branch
+0813d0a0 src/gracenote/db.c .rodata=081fb780 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=db_configure,db_get_cfg,db_initialize,db_shutdown,db_get_params,db_get_userdata_offset,db_get_user_info,db_set_user_info,db_get_free_allocation,db_compact,db_release,db_set_buffer,db_system_endianness,db_endianness
+0813e880 src/gracenote/db_delete_record.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=db_validate_record,db_compare_records,db_record_data_length,db_record_data,db_record_key_length,db_record_key,db_swap32,db_swap16
+0813f280 src/gracenote/dbio.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=_dbio_nuke_cache,_db2fs_mode,_fs2db_error
+0813f740 src/gracenote/dbi.c .rodata=081fb788 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08140d40
+08140f20 src/gracenote/cachex_db_error.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08140f20,gncachex_query_availability
+08141620 src/gracenote/cachex.c .rodata=081fb834 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_081417a0

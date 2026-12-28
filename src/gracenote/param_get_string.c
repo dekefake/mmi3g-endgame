@@ -59,8 +59,8 @@ void edb_params_clear(gn_edb_params *params)
     params->path.value = NULL;
     params->backup_path.value = NULL;
     params->no_backup.value = NULL;
-    params->query_cfg.value = NULL;
-    params->update_cfg.value = NULL;
+    params->query_cache_size.value = 0;
+    params->update_cache_size.value = 0;
 }
 
 gn_error edb_params_apply(gn_edb_params *params, gn_edb_cfg *cfg)
@@ -85,13 +85,13 @@ gn_error edb_params_apply(gn_edb_params *params, gn_edb_cfg *cfg)
             if (error)
                 return error;
         }
-        if (params->query_cfg.set == 1) {
-            error = param_get_uint(params->query_cfg.value, (gn_uint32 *)&cfg->query_cfg, &cfg->query_cfg_set);
+        if (params->query_cache_size.set == 1) {
+            error = param_get_uint(params->query_cache_size.value, (gn_uint32 *)&cfg->query_cache_size, &cfg->query_cache_size_set);
             if (error)
                 return error;
         }
-        if (params->update_cfg.set == 1) {
-            error = param_get_uint(params->update_cfg.value, (gn_uint32 *)&cfg->update_cfg, &cfg->update_cfg_set);
+        if (params->update_cache_size.set == 1) {
+            error = param_get_uint(params->update_cache_size.value, (gn_uint32 *)&cfg->update_cache_size, &cfg->update_cache_size_set);
             if (error)
                 return error;
         }

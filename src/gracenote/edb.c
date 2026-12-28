@@ -4,9 +4,9 @@
 
 gn_edb *_edb_file_info_head = NULL;
 
-gn_error gnedb_configure(int unused, void *cfg)
+gn_error gnedb_configure(void *cache, int cache_size)
 {
-    return db_configure(unused, cfg);
+    return db_configure(cache, cache_size);
 }
 
 gn_error gnedb_initialize(void)
@@ -19,9 +19,9 @@ gn_error gnedb_shutdown(void)
     return 0;
 }
 
-gn_error gnedb_get_cfg(int unused, void **cfg)
+gn_error gnedb_get_cfg(void **cache, int *cache_size)
 {
-    return db_get_cfg(unused, cfg);
+    return db_get_cfg(cache, cache_size);
 }
 
 gn_error gnedb_create(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle)
@@ -41,10 +41,10 @@ gn_error gnedb_create(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle)
     info.selector = selector;
     info.match_index = GN_INVALID_FD;
     if (cfg != NULL) {
-        if (cfg->query_cfg_set == 1)
-            info.query_cfg = cfg->query_cfg;
-        if (cfg->update_cfg_set == 1)
-            info.update_cfg = cfg->update_cfg;
+        if (cfg->query_cache_size_set == 1)
+            info.query_cache_size = cfg->query_cache_size;
+        if (cfg->update_cache_size_set == 1)
+            info.update_cache_size = cfg->update_cache_size;
     }
     error = gn_edb_im_create_state(info.selector, cfg, &info.im);
     if (error)
@@ -91,11 +91,11 @@ gn_error gnedb_open(gn_uint32 mode, void *handle)
             return EDBERR(GNERR_BUSY);
     }
     if (mode & 1) {
-        if (edb->query_cfg != NULL)
-            db_configure(0, edb->query_cfg);
+        if (edb->query_cache_size != 0)
+            db_configure(0, edb->query_cache_size);
     } else if (mode & 2) {
-        if (edb->update_cfg != NULL)
-            db_configure(0, edb->update_cfg);
+        if (edb->update_cache_size != 0)
+            db_configure(0, edb->update_cache_size);
     }
     error = gn_edb_im_open_db(mode, edb->im);
     if (error)

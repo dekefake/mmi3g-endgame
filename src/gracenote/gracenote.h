@@ -76,9 +76,9 @@ const gn_char *gn_get_product(void);
 
 typedef struct db_s *db_t;
 
-gn_error db_configure(int unused, void *cfg);
+gn_error db_configure(void *cache, int cache_size);
 gn_error db_initialize(void);
-gn_error db_get_cfg(int unused, void **cfg);
+gn_error db_get_cfg(void **cache, int *cache_size);
 gn_error db_open(db_t *db, const gn_char *path, int mode);
 gn_error db_close(db_t db);
 gn_error db_get_userdata(db_t db, void **data, gn_uint32 *size);
@@ -96,10 +96,10 @@ typedef struct gn_edb_cfg {
     gn_bool backup_path_set;
     gn_bool no_backup;
     gn_bool no_backup_set;
-    void *query_cfg;
-    gn_bool query_cfg_set;
-    void *update_cfg;
-    gn_bool update_cfg_set;
+    int query_cache_size;
+    gn_bool query_cache_size_set;
+    int update_cache_size;
+    gn_bool update_cache_size_set;
 } gn_edb_cfg;
 
 typedef struct gn_edb_handle_cfg {
@@ -211,10 +211,10 @@ typedef struct gn_edb {
     int spare[2];
     void *update_handle;
     int match_index;
-    int spare2;
+    struct db_record *last_record;
     gn_result_mgr results;
-    void *query_cfg;
-    void *update_cfg;
+    int query_cache_size;
+    int update_cache_size;
 } gn_edb;
 
 typedef struct gn_edb_cookie {
@@ -834,18 +834,18 @@ void gn_set_list_db_name(const gn_char *name);
 typedef struct gnllu_cfg {
     gn_char crypt_cfg[256];
     gn_bool crypt_cfg_set;
-    void *edb_cfg;
-    gn_bool edb_cfg_set;
+    int edb_cache_size;
+    gn_bool edb_cache_size_set;
     gn_uint32 sort_spec;
     gn_bool sort_spec_set;
 } gnllu_cfg;
 
 typedef struct db_index_cfg db_index_cfg;
 
-gn_error gnedb_configure(int unused, void *cfg);
+gn_error gnedb_configure(void *cache, int cache_size);
 gn_error gnedb_initialize(void);
 gn_error gnedb_shutdown(void);
-gn_error gnedb_get_cfg(int unused, void **cfg);
+gn_error gnedb_get_cfg(void **cache, int *cache_size);
 gn_error gnedb_create(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle);
 gn_error gnedb_destroy(gn_edb *edb);
 gn_error gnedb_open(gn_uint32 mode, void *handle);
@@ -962,8 +962,8 @@ typedef struct gn_edb_params {
     gn_param path;
     gn_param backup_path;
     gn_param no_backup;
-    gn_param query_cfg;
-    gn_param update_cfg;
+    gn_param query_cache_size;
+    gn_param update_cache_size;
 } gn_edb_params;
 
 typedef struct gn_init_cfg {
@@ -1007,7 +1007,7 @@ gn_error gnsys_revert_db(gn_uint32 selector, gn_edb_cfg *cfg);
 struct gnolu_handle *gnolu_get_handle(gn_uint32 selector);
 gn_error gnolu_close_olc(struct gnolu_handle *olc);
 gn_error gnolu_shutdown(void);
-gn_error gncachex_query_availability(int unused);
+gn_error gncachex_query_availability(gn_uint32 *features);
 gn_error gncachex_initialize(void);
 gn_error gncachex_shutdown(void);
 gn_error gn_cd_cache_open_db(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle);
@@ -1156,5 +1156,416 @@ gn_error gnedb_release_data(gn_edb_cookie *cookie);
 int match_cd(void *handle, const void *stored, gn_uint32 id, gn_edb_cookie *cookie) __asm__("FUN_08139f00");
 int match_dvd(void *handle, const void *stored, gn_uint32 id, gn_edb_cookie *cookie) __asm__("FUN_0813a1c0");
 void store_toc(gn_toc *toc, gn_result *result) __asm__("FUN_0813acc0");
+
+#define GNPKG_DB 2
+#define DBERR(code) GN_ERROR(GNPKG_DB, code)
+#define DBERR_LOCKED 0x401
+#define DBERR_READONLY 0x402
+#define DBERR_READ 0x403
+#define DBERR_VERSION 0x405
+#define DBERR_NOTDB 0x406
+#define DBERR_EXISTS 0x407
+#define DBERR_BADBLOCK 0x408
+#define DBERR_KEYSPACE 0x40a
+#define DBERR_CORRUPT 0x40b
+#define DBERR_BADRECORD 0x40d
+#define DBERR_MISMATCH 0x414
+#define DBERR_PARTIAL 0x415
+#define DBERR_ENDIAN 0x416
+#define DBERR_NOITERATOR 0x418
+#define DBERR_BADHEADER 0x419
+
+#define DB_VERSION 1
+#define DB_VERSION_SWAPPED 0x1000000
+#define DB_MAX_INDICES 16
+#define DB_HEADER_BLOCK 512
+#define DB_BIG_ENDIAN 1
+#define DB_LITTLE_ENDIAN 2
+#define DB_SWAP_ALWAYS 0x400
+
+#define DB_DIRTY 2
+#define DB_NODE_ROOT 0x20
+#define DB_LOCKED 0x100
+#define DB_ITERATING 0x200
+
+#define DB_COMMIT_ALWAYS 0x10
+#define DB_CHECK 0xf000
+
+#define DB_XFORM_READ 0x10
+#define DB_XFORM_WRITE 0x20
+#define DB_XFORM_IN_PLACE 0x100
+#define DB_XFORM_INTO 0x200
+
+#define DB_ALIGN(n) (((n) & 3) ? (n) - (((n) & 3) - 4) : (n))
+#define DB_HEADER_SIZE(count) (((count) - 1) * sizeof(db_index_info) + sizeof(db_header))
+#define DB_SIZE(count) (((count) - 1) * sizeof(db_index) + sizeof(struct db_s))
+#define DB_RECORD_HEADER_SIZE(count) ((count) * sizeof(db_key) + 12)
+
+struct db_index_cfg {
+    gn_uint32 flags;
+    int index_count;
+    const int *key_types;
+    const int *key_lengths;
+    int node_size;
+    int alignment;
+    int hash_size;
+    gn_uint32 userdata_size;
+};
+
+typedef struct db_index_info {
+    int key_type;
+    int key_length;
+    int root;
+} db_index_info;
+
+typedef struct db_header {
+    gn_char magic[4];
+    int version;
+    gn_uint32 flags;
+    gn_uint32 index_count;
+    int node_size;
+    int alignment;
+    int hash_size;
+    gn_uint32 userdata_size;
+    int free_list;
+    int free_index_list;
+    int userdata_offset;
+    db_index_info indices[1];
+} db_header;
+
+typedef struct db_key {
+    gn_uint32 offset;
+    gn_uint32 size;
+} db_key;
+
+typedef struct db_record_block {
+    gn_uint32 reserved;
+    gn_uint32 data_offset;
+    gn_uint32 data_size;
+    db_key keys[1];
+} db_record_block;
+
+typedef struct db_record {
+    int unused;
+    gn_uint32 offset;
+    gn_uint32 size;
+    db_record_block *block;
+} db_record;
+
+typedef struct db_node_entry {
+    gn_uint32 hash;
+    int offset;
+} db_node_entry;
+
+typedef struct db_node {
+    int type;
+    gn_uint32 count;
+    int next;
+    db_node_entry entries[1];
+} db_node;
+
+typedef struct db_hash_block {
+    int type;
+    int next;
+    gn_uint32 count;
+    int format;
+    int size;
+} db_hash_block;
+
+typedef struct db_wide_entry {
+    int offset;
+    gn_uint8 key[8];
+} db_wide_entry;
+
+typedef struct db_wide_block {
+    int type;
+    int next;
+    gn_uint32 count;
+    db_wide_entry entries[1];
+} db_wide_block;
+
+typedef struct db_ref_block {
+    int type;
+    int next;
+    gn_uint32 count;
+    int offsets[1];
+} db_ref_block;
+
+typedef struct db_free_entry {
+    int next;
+    gn_uint32 size;
+} db_free_entry;
+
+typedef struct db_node_ref {
+    gn_uint32 flags;
+    int spare[2];
+    int offset;
+    int spare2;
+    void *data;
+    int spare3;
+    void *swapped;
+    int spare4;
+} db_node_ref;
+
+typedef struct db_index {
+    db_node_ref node;
+    db_node_ref hash;
+} db_index;
+
+typedef struct db_free_list {
+    int spare[3];
+} db_free_list;
+
+typedef struct db_fetch {
+    int spare[6];
+} db_fetch;
+
+typedef struct db_iterator {
+    struct db_iterator *next;
+    gn_uint32 flags;
+    gn_uint32 index;
+    void *key;
+    gn_uint32 key_size;
+    int spare[6];
+} db_iterator;
+
+typedef struct db_swap_hooks {
+    int flags;
+    gn_error (*data)(db_t db, gn_uint32 flags, gn_uint32 keys, void *from, gn_uint32 size, void **to, gn_uint32 *to_size);
+    gn_error (*key)(db_t db, gn_uint32 flags, gn_uint32 index, void *from, gn_uint32 size, void **to, gn_uint32 *to_size);
+    gn_error (*block)(db_t db, gn_uint32 flags, gn_uint32 index, db_hash_block *from, gn_uint32 size, db_hash_block **to,
+                      gn_uint32 *to_size);
+} db_swap_hooks;
+
+typedef struct db_hash_helpers {
+    void *(*malloc)(gn_size size);
+    void *(*realloc)(void *p, gn_size size);
+    void (*free)(void *p);
+    gn_uint32 (*adjust_size)(db_t db, gn_uint32 size);
+    gn_error (*get_free_block)(db_t db, gn_uint32 *offset, gn_uint32 size);
+    gn_error (*free_block)(db_t db, gn_uint32 offset, gn_uint32 size);
+    gn_error (*read)(db_t db, gn_uint32 offset, void *buffer, gn_uint32 size, gn_uint32 *got);
+    gn_error (*new_record)(db_t db, const void *data, gn_uint32 size);
+    gn_error (*record_offset)(db_t db, db_record *record, gn_uint32 *offset);
+    gn_error (*free_record_block)(db_t db, db_record *record);
+} db_hash_helpers;
+
+typedef struct db_hash_type {
+    int id;
+    int spare;
+    void (*init)(db_hash_helpers *helpers, db_t db, int id);
+    void (*deinit)(db_hash_helpers *helpers, db_t db, int id);
+    int spare2[9];
+} db_hash_type;
+
+typedef struct db_hooks {
+    int spare;
+    db_swap_hooks *swap;
+    gn_uint32 hash_type_count;
+    db_hash_type *hash_types;
+} db_hooks;
+
+struct db_s {
+    gn_uint32 flags;
+    int mode;
+    int file;
+    db_header *header;
+    gn_char *path;
+    int spare;
+    int eof;
+    db_free_list free_blocks;
+    db_free_list free_indices;
+    int node_size;
+    db_swap_hooks swap;
+    int endianness;
+    int swapped;
+    void *user_info;
+    gn_uint32 hash_type_count;
+    db_hash_type *hash_types;
+    db_hash_helpers helpers;
+    void *cache;
+    int spare2;
+    gn_uint32 cache_count;
+    gn_uint32 max_keys;
+    db_fetch *fetch;
+    db_iterator *iterators;
+    db_index indices[1];
+};
+
+typedef struct db_copy_cookie {
+    db_t db;
+    int index;
+} db_copy_cookie;
+
+typedef int (*db_fetch_fn)(db_t db, db_record *record, void *cookie);
+typedef int gn_bool32;
+
+extern void *db_shared_cache __asm__("d_0822da80");
+extern int db_cache_size __asm__("d_082293e4");
+extern int db_cache_in_use __asm__("d_082293e8");
+extern const int default_key_type __asm__("d_082293ec");
+extern const int default_key_length __asm__("d_082293f0");
+extern int param_key_types[DB_MAX_INDICES] __asm__("d_0822da84");
+extern int param_key_lengths[DB_MAX_INDICES] __asm__("d_0822dac4");
+extern db_t cached_db __asm__("d_082293f4");
+extern gn_uint32 cached_offset __asm__("d_082293f8");
+extern gn_uint8 cached_block[DB_HEADER_BLOCK] __asm__("d_0822db04");
+
+int _gnfs_set_eof(gn_handle fd, int eof);
+int _gnfs_read_at(gn_handle fd, int offset, void *buf, gn_size n);
+int _gnfs_write_at(gn_handle fd, int offset, const void *buf, gn_size n);
+
+gn_error db_create_ex(db_t *db, const gn_char *path, int mode, const db_index_cfg *cfg, db_hooks *hooks, void *user_info);
+gn_error db_open_ex(db_t *db, const gn_char *path, int mode, db_hooks *hooks, void *user_info);
+gn_error db_check_ex(const gn_char *path, int mode, db_hooks *hooks);
+gn_error db_get_params(db_t db, db_index_cfg *cfg);
+gn_error db_free_userdata(db_t db, void *data);
+gn_error db_copy_record(db_t from, db_t to, db_record *record) __asm__("FUN_0813de00");
+int db_copy_callback(db_t from, db_record *record, void *cookie) __asm__("FUN_0813df00");
+int db_copy_unkeyed_callback(db_t from, db_record *record, void *cookie) __asm__("FUN_0813df40");
+int db_system_endianness(void);
+gn_error db_create_record(db_t db, db_record **record, const void *data, gn_uint32 size, gn_uint32 key_size);
+gn_error db_add_key(db_t db, db_record *record, gn_uint32 index, const void *key, gn_uint32 size);
+gn_error db_add_record(db_t db, db_record *record);
+gn_error db_delete_record(db_t db, db_record *record);
+gn_error db_free_record(db_t db, db_record *record);
+gn_error db_find_record(db_t db, db_record **record, gn_uint32 index, const void *key, gn_uint32 size);
+gn_error db_fetch_records(db_t db, db_fetch_fn callback, void *cookie, gn_uint32 index, const void *key, gn_uint32 size);
+gn_uint32 db_record_data_length(db_record *record);
+void *db_record_data(db_record *record);
+gn_uint32 db_record_key_length(db_record *record, gn_uint32 index);
+void *db_record_key(db_record *record, gn_uint32 index);
+gn_uint32 db_swap32(gn_uint32 value);
+gn_uint16 db_swap16(gn_uint16 value);
+void db_set_path(db_t db, const gn_char *path) __asm__("FUN_0813f220");
+
+void _dbio_nuke_cache(void);
+gn_bool32 dbio_is_cached(db_t db, gn_uint32 offset, int invalidate) __asm__("FUN_0813f2a0");
+gn_error _dbi_create(db_t db, const gn_char *path, int mode);
+gn_error _dbi_open(db_t db, const gn_char *path, int mode);
+gn_error _dbi_close(db_t db);
+gn_error _dbi_get_eof(db_t db, int *eof);
+gn_error _dbi_set_eof(db_t db, int eof);
+gn_error _dbi_read(db_t db, gn_uint32 offset, void *buffer, gn_uint32 size, gn_uint32 *got);
+gn_error _dbi_write(db_t db, gn_uint32 offset, const void *buffer, gn_uint32 size, gn_uint32 *written);
+gn_error _dbi_write_index(db_t db, gn_uint32 offset, const void *node);
+void _dbi_commit(db_t db);
+
+gn_error _dbi_new_database(db_t *db, db_index_cfg *cfg, void *cache, int cache_size, db_hooks *hooks, void *user_info);
+gn_error _dbi_old_database(db_t *db, db_t file, db_header *stored, gn_uint32 stored_size, void *cache, int cache_size,
+                           db_hooks *hooks, void *user_info, int swapped, gn_uint8 check);
+gn_error _dbi_free_database(db_t db, void *cache, int cache_size);
+gn_error _dbi_write_header(db_t db);
+gn_error _dbi_write_record(db_t db, db_record *record);
+gn_error _dbi_xform_header(db_t db, gn_uint32 flags, db_header *from, gn_uint32 size, db_header **result, gn_uint32 *result_size,
+                           gn_uint8 check);
+gn_error _dbi_xform_data(db_t db, gn_uint32 flags, db_record_block *from, gn_uint32 size, db_record_block **result,
+                         gn_uint32 *result_size, gn_uint8 check);
+gn_error _dbi_xform_key(db_t db, gn_uint32 flags, gn_uint32 index, void *from, gn_uint32 size, void **result,
+                        gn_uint32 *result_size, gn_uint8 check);
+gn_error _dbi_check_header(db_t db, db_header *header);
+void _dbi_init_hash_helpers(db_t db);
+void _dbi_deinit_hash_helpers(db_t db);
+gn_uint32 hash_adjust_size(db_t db, gn_uint32 size) __asm__("FUN_08140ca0");
+gn_error hash_read(db_t db, gn_uint32 offset, void *buffer, gn_uint32 size, gn_uint32 *got) __asm__("FUN_08140ce0");
+gn_error hash_new_record(db_t db, const void *data, gn_uint32 size) __asm__("FUN_08140d00");
+gn_error hash_record_offset(db_t db, db_record *record, gn_uint32 *offset) __asm__("FUN_08140d40");
+gn_error hash_free_record_block(db_t db, db_record *record) __asm__("FUN_08140d60");
+gn_error hash_get_free_block(db_t db, gn_uint32 *offset, gn_uint32 size) __asm__("FUN_08140dc0");
+gn_error hash_free_block(db_t db, gn_uint32 offset, gn_uint32 size) __asm__("FUN_08140de0");
+
+void _dbi_setup_cache(db_t db, int size);
+gn_error _dbi_init_free_list(db_t db);
+gn_error _dbi_check_free_list(db_t db, int offset);
+void _dbi_cleanup_free_list(db_t db);
+gn_error _dbi_write_free_list(db_t db);
+gn_error _dbi_get_free_space(db_free_list *list, gn_uint32 *count, gn_uint32 *size);
+gn_error _dbi_get_free_block(db_t db, gn_uint32 *offset, gn_uint32 size);
+gn_error _dbi_free_block(db_t db, gn_uint32 offset, gn_uint32 size);
+gn_error _dbi_free_indices(db_t db, gn_uint32 offset, gn_uint32 size);
+int _dbi_is_free(db_t db, int offset, gn_uint32 size);
+gn_uint32 _dbi_adjust_size(db_t db, gn_uint32 size);
+gn_error _dbi_new_index(db_t db, gn_uint32 index, int root);
+gn_error _dbi_check_index(db_t db, gn_uint32 index);
+int _dbi_is_hash_block(int type);
+gn_error _dbi_write_from_cache(db_t db, db_node_ref *node);
+gn_error _dbi_add_record_to_index(db_t db, db_record *record, gn_uint32 index);
+gn_error _dbi_delete_record_from_index(db_t db, db_record *record, gn_uint32 index);
+gn_error _dbi_add_block_to_index(db_t db, db_record *record, gn_uint32 index, const void *block);
+gn_error _dbi_find_record_in_index(db_t db, db_record **record, gn_uint32 index, const void *key, gn_uint32 size);
+gn_error _dbi_fetch_records_in_index(db_t db, db_fetch_fn callback, void *cookie, gn_uint32 index, const void *key, gn_uint32 size);
+gn_error _dbi_iterate_records_in_index(db_t db, db_record **record, db_iterator *iterator);
+gn_error _dbi_new_record_from_data(db_t db, int unused, int unused2, const void *data, gn_uint32 size);
+void _dbi_free_record(db_t db, db_record *record);
+
+#define GNPKG_CACHE 15
+#define GNPKG_OLU 7
+#define CACHEERR_TOOSMALL 10
+#define CACHEERR_BADKEY 16
+#define CACHEERR_NODATA 0x81
+#define CACHEERR_NODB 0x84
+#define CACHEERR_EXISTS 0x407
+#define GN_PACKAGE_LOCAL 0x1000
+#define GN_PACKAGE_CACHE 0x2000
+#define GN_PACKAGE_ONLINE 0x4000
+#define CACHE_KEY_TOC 0x10
+
+typedef struct cachex_entry {
+    gn_uint16 type;
+    gn_edb *cache;
+    gn_uint32 size;
+    gn_char data[4];
+} cachex_entry;
+
+typedef int (*cachex_fetch_fn)(db_record *record);
+
+extern gn_bool gncachex_initialized __asm__("d_082293fc");
+extern gn_bool cd_cache_open __asm__("d_082293fd");
+extern gn_bool cd_cache_cfg_saved __asm__("d_082293fe");
+extern gn_edb_cfg cd_cache_cfg __asm__("d_08229400");
+extern const db_index_cfg cd_cache_index __asm__("d_08229634");
+extern const db_index_cfg dvd_cache_index __asm__("d_0822966c");
+extern cachex_fetch_fn fetch_callback __asm__("d_0822968c");
+extern gn_edb *fetch_cache __asm__("d_08229690");
+
+void *memset(void *p, int c, gn_size n);
+gn_error convert_toc_string_to_array(const gn_char *text, gn_toc *toc);
+gn_error edb_im_revert_db(gn_edbim_state *state);
+gn_error edb_im_backup_db(gn_edbim_state *state);
+gn_error gnllu_get_album_data(void *handle, xml_tag **xml);
+gn_error gnolu_get_album_data(struct gnolu_handle *handle, xml_tag **xml);
+gn_error gnolu_get_pop_data(struct gnolu_handle *handle, xml_tag **xml);
+gn_error gnolu_get_link_data(struct gnolu_handle *handle, xml_tag **xml);
+void edb_im_set_update_state(gn_edbim_state *state, gn_uint16 update_state);
+gn_error db_free_iterator(db_t db, db_iterator *iterator);
+gn_error db_iterate_next(db_t db, db_iterator *iterator, db_record **record);
+gn_error db_create_iterator(db_t db, db_iterator **iterator, gn_uint32 index, const void *key, gn_uint32 size, gn_uint8 flags);
+
+gn_error cachex_db_error(gn_error error) __asm__("FUN_08140f20");
+int cachex_fetch_callback(db_t db, db_record *record, void *cookie) __asm__("FUN_08140f60");
+gn_error gnsys_manipulate_cache(gn_uint32 selector, gn_edb_cfg *cfg, gn_uint16 action);
+gn_error cachex_create(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle) __asm__("FUN_081413a0");
+gn_error cachex_destroy(gn_edb *cache) __asm__("FUN_08141400");
+gn_error cachex_open(gn_edb *cache, int access) __asm__("FUN_08141440");
+gn_error cachex_create_cd_db(db_t *db, const gn_char *path) __asm__("FUN_081414c0");
+gn_error cachex_create_dvd_db(db_t *db, const gn_char *path) __asm__("FUN_081414e0");
+gn_error cachex_create_db(db_t *db, const gn_char *path, const db_index_cfg *cfg) __asm__("FUN_08141500");
+gn_error cachex_close(gn_edb *cache) __asm__("FUN_08141620");
+gn_error cachex_key_index(gn_edb *cache, gn_uint16 key, gn_uint32 *index) __asm__("FUN_081417a0");
+gn_error cachex_find(void *handle, gn_uint16 key_type, const void *key, gn_uint32 size, db_record **result) __asm__("FUN_081418e0");
+gn_error cachex_fetch(void *handle, gn_uint16 key_type, const void *key, gn_uint32 size, cachex_fetch_fn callback) __asm__("FUN_081419c0");
+gn_error cachex_field(db_record *record, gn_uint16 field, void *out, gn_uint32 *size) __asm__("FUN_08141a80");
+gn_error cachex_open_for_update(void *handle) __asm__("FUN_08142420");
+gn_error cachex_new_record(db_record **record, void *handle, gn_uint32 gnid, gn_uint32 xid, const void *key, gn_uint32 key_size,
+                           const void *data, gn_uint32 data_size) __asm__("FUN_08142a00");
+gn_error gncachex_open_db(gn_uint32 selector, gn_edb_cfg *cfg, gn_edb **handle);
+gn_error gncachex_close_db(gn_edb *cache);
+gn_error gncachex_lookup_key(void *handle, const void *toc, gn_uint32 toc_size, db_record **result);
+gn_error gncachex_type(db_record *record, gn_uint16 *type);
+gn_error gncachex_release_data(db_record *record);
+gn_error gncachex_add_entry_data(void *handle, gn_uint32 gnid, gn_uint32 xid, const void *toc, gn_uint32 toc_size,
+                                 const void *data, gn_uint32 data_size);
+gn_error gncachex_update(void *handle, gn_uint32 gnid, gn_uint32 xid, const void *data, gn_uint32 size);
+gn_error gncachex_delete_record(void *handle, db_record *known, gn_uint32 gnid, gn_uint32 xid, const void *toc, gn_uint32 toc_size);
 
 #endif
