@@ -7,14 +7,301 @@
 #define GENRE_LIST_V2 0x10018
 #define GENRE_PARENT_MAP 0x88002e
 
-extern const gn_char str_ALBUM_MATCH[];
-extern const gn_char str_ALBUM[] __asm__("s_081fa978");
-extern const gn_char str_ALBUM_LOCATOR[];
-extern const gn_char str_ORD[] __asm__("s_081fa980");
-extern const gn_char str_TUI[];
 extern const gn_char str_ID[];
 extern const gn_char str_TITLE[];
 extern const gn_char str_NAME[];
+
+gn_error gn_GCSP_get_album_match_count(xml_element *response, gn_int32 *count)
+{
+    xml_element *match;
+    xml_element *sub;
+    const gn_char *name;
+    gn_uint32 total;
+    gn_uint32 i;
+
+    if (response == NULL || count == NULL)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_BADARG);
+    match = uXMLGetSubElementFromStr(response, "ALBUM_MATCH");
+    if (match == NULL) {
+        *count = 1;
+        return 0;
+    }
+    total = uXMLGetSubElementCount(match);
+    if (total == 0)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+    *count = 0;
+    for (i = 0; i < total; i++, (*count)++) {
+        sub = uXMLGetSubElement(match, i);
+        if (sub == NULL)
+            return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+        name = uXMLGetName(sub);
+        if (name == NULL)
+            return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+        if (gn_strcmp(name, "ALBUM_LOCATOR") != 0)
+            (*count)--;
+    }
+    if (*count == 0)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND);
+    return 0;
+}
+
+const gn_char str_TUI[] = "TUI";
+const gn_char str_TAG[] = "TAG";
+
+gn_error gn_GCSP_get_album_match_tui(xml_element *response, gn_int32 index, gn_char **id, gn_char **tag)
+{
+    xml_element *match;
+    xml_element *sub;
+    xml_element *tui;
+    const gn_char *str;
+    gn_uint32 total;
+    gn_uint32 i;
+    gn_int32 n = 0;
+
+    if (response == NULL)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_BADARG);
+    if (id == NULL)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_BADARG);
+    if (tag == NULL)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_BADARG);
+    match = uXMLGetSubElementFromStr(response, "ALBUM_MATCH");
+    if (match == NULL)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND);
+    total = uXMLGetSubElementCount(match);
+    if (total == 0)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+    for (i = 0; i < total; i++, n++) {
+        sub = uXMLGetSubElement(match, i);
+        if (sub == NULL)
+            return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+        str = uXMLGetName(sub);
+        if (str == NULL)
+            return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+        if (gn_strcmp(str, "ALBUM_LOCATOR") != 0) {
+            n--;
+            continue;
+        }
+        if (n == index) {
+            tui = uXMLGetSubElementFromStr(sub, str_TUI);
+            if (tui == NULL)
+                return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+            str = uXMLGetSubElementData(tui, str_ID);
+            if (str == NULL)
+                return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+            *id = gn_strdup(str);
+            if (*id == NULL)
+                return GN_ERROR(GNPKG_ALBUM, GNERR_NOMEM);
+            str = uXMLGetSubElementData(tui, str_TAG);
+            if (str == NULL)
+                return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+            *tag = gn_strdup(str);
+            if (*tag == NULL)
+                return GN_ERROR(GNPKG_ALBUM, GNERR_NOMEM);
+            return 0;
+        }
+    }
+    return GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND);
+}
+
+const gn_char str_ALBUM[] = "ALBUM";
+const gn_char str_ORD[] = "ORD";
+const gn_char str_TRACK[] = "TRACK";
+
+gn_error gn_GCSP_get_album_match(xml_tag *response, int index, xml_tag **album, gn_char **id, gn_char **tag, gn_char **track_ordinal,
+                                 gn_char **track_id, gn_char **track_tag)
+{
+    xml_element *match;
+    xml_element *sub;
+    xml_element *child;
+    xml_element *track_ord;
+    xml_element *album_tui;
+    gn_uint32 total;
+    gn_uint32 i;
+    int position = 0;
+    xml_element *tui = NULL;
+    int found = 0;
+    gn_uint32 count;
+    gn_uint32 j;
+    gn_error error = 0;
+    const gn_char *ordinal = NULL;
+    const gn_char *str;
+
+    if (response == NULL)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_BADARG);
+    match = uXMLGetSubElementFromStr(response, "ALBUM_MATCH");
+    if (match == NULL) {
+        if (index != 0)
+            return GN_ERROR(GNPKG_ALBUM, GNERR_BADARG);
+        sub = uXMLGetSubElementFromStr(response, str_ALBUM);
+        if (sub == NULL)
+            return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+        if (album != NULL)
+            *album = sub;
+        return 0;
+    }
+    total = uXMLGetSubElementCount(match);
+    if (total == 0)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+    for (i = 0; i < total && !found; i++, position++) {
+        sub = uXMLGetSubElement(match, i);
+        if (sub == NULL) {
+            error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+            break;
+        }
+        str = uXMLGetName(sub);
+        if (str == NULL) {
+            error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+            break;
+        }
+        if (gn_strcmp(str, "ALBUM_LOCATOR") != 0) {
+            position--;
+        } else if (position == index) {
+            tui = uXMLGetSubElementFromStr(sub, str_TUI);
+            if (tui == NULL) {
+                error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+                break;
+            }
+            ordinal = uXMLGetSubElementData(sub, str_ORD);
+            if (ordinal != NULL && track_ordinal != NULL) {
+                *track_ordinal = gn_strdup(ordinal);
+                if (*track_ordinal == NULL) {
+                    error = GN_ERROR(GNPKG_ALBUM, GNERR_NOMEM);
+                    break;
+                }
+            }
+            found = 1;
+        }
+    }
+    if (!found)
+        return GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND);
+    found = 0;
+    total = uXMLGetSubElementCount(response);
+    for (i = 0; i < total && !found && !error; i++) {
+        sub = uXMLGetSubElement(response, i);
+        if (sub == NULL) {
+            error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+            break;
+        }
+        str = uXMLGetName(sub);
+        if (str == NULL) {
+            error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+            break;
+        }
+        if (gn_strcmp(str, str_ALBUM) == 0) {
+            album_tui = uXMLGetSubElementFromStr(sub, str_TUI);
+            if (album_tui == NULL) {
+                error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+                break;
+            }
+            if (EqualXMLElements(album_tui, tui) == 1) {
+                if (ordinal == NULL) {
+                    found = 1;
+                } else {
+                    count = uXMLGetSubElementCount(sub);
+                    for (j = 0; j < count; j++) {
+                        child = uXMLGetSubElement(sub, j);
+                        if (child == NULL) {
+                            error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+                            break;
+                        }
+                        str = uXMLGetName(child);
+                        if (str == NULL) {
+                            error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+                            break;
+                        }
+                        if (gn_strcmp(str, str_TRACK) == 0) {
+                            track_ord = uXMLGetSubElementFromStr(child, str_ORD);
+                            if (track_ord == NULL) {
+                                error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+                                break;
+                            }
+                            str = uXMLGetData(track_ord);
+                            if (str == NULL) {
+                                error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+                                break;
+                            }
+                            if (gn_strcmp(str, ordinal) == 0) {
+                                tui = uXMLGetSubElementFromStr(child, str_TUI);
+                                if (tui == NULL) {
+                                    error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+                                    break;
+                                }
+                                if (track_id != NULL) {
+                                    str = uXMLGetSubElementData(tui, str_ID);
+                                    if (str == NULL) {
+                                        error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+                                        break;
+                                    }
+                                    *track_id = gn_strdup(str);
+                                    if (*track_id == NULL) {
+                                        error = GN_ERROR(GNPKG_ALBUM, GNERR_NOMEM);
+                                        break;
+                                    }
+                                }
+                                if (track_tag != NULL) {
+                                    str = uXMLGetSubElementData(tui, str_TAG);
+                                    if (str == NULL) {
+                                        error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+                                        break;
+                                    }
+                                    *track_tag = gn_strdup(str);
+                                    if (*track_tag == NULL) {
+                                        error = GN_ERROR(GNPKG_ALBUM, GNERR_NOMEM);
+                                        break;
+                                    }
+                                }
+                                found = 1;
+                            }
+                        }
+                    }
+                }
+                if (found == 1) {
+                    if (album != NULL)
+                        *album = sub;
+                    if (id != NULL) {
+                        str = uXMLGetSubElementData(album_tui, str_ID);
+                        if (str == NULL) {
+                            error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+                            break;
+                        }
+                        *id = gn_strdup(str);
+                        if (*id == NULL) {
+                            error = GN_ERROR(GNPKG_ALBUM, GNERR_NOMEM);
+                            break;
+                        }
+                    }
+                    if (tag != NULL) {
+                        str = uXMLGetSubElementData(album_tui, str_TAG);
+                        if (str == NULL) {
+                            error = GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
+                            break;
+                        }
+                        *tag = gn_strdup(str);
+                        if (*tag == NULL) {
+                            error = GN_ERROR(GNPKG_ALBUM, GNERR_NOMEM);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (!found)
+        error = GN_ERROR(GNPKG_ALBUM, GNERR_NOTFOUND);
+    if (error) {
+        if (id != NULL && *id != NULL)
+            _gnmem_free(id);
+        if (tag != NULL && *tag != NULL)
+            _gnmem_free(tag);
+        if (track_ordinal != NULL && *track_ordinal != NULL)
+            _gnmem_free(track_ordinal);
+        if (track_id != NULL && *track_id != NULL)
+            _gnmem_free(track_id);
+        if (track_tag != NULL && *track_tag != NULL)
+            _gnmem_free(track_tag);
+    }
+    return error;
+}
 
 gn_error gn_GCSP_get_album_match_by_tui(xml_element *response, const gn_char *id, const gn_char *ordinal, xml_element **album)
 {
@@ -33,7 +320,7 @@ gn_error gn_GCSP_get_album_match_by_tui(xml_element *response, const gn_char *id
         return GN_ERROR(GNPKG_ALBUM, GNERR_BADARG);
     if (album == NULL)
         return GN_ERROR(GNPKG_ALBUM, GNERR_BADARG);
-    match = uXMLGetSubElementFromStr(response, str_ALBUM_MATCH);
+    match = uXMLGetSubElementFromStr(response, "ALBUM_MATCH");
     if (match == NULL) {
         sub = uXMLGetSubElementFromStr(response, str_ALBUM);
         if (sub == NULL)
@@ -51,7 +338,7 @@ gn_error gn_GCSP_get_album_match_by_tui(xml_element *response, const gn_char *id
         str = uXMLGetName(sub);
         if (str == NULL)
             return GN_ERROR(GNPKG_ALBUM, GNERR_BADRESPONSE);
-        if (gn_strcmp(str, str_ALBUM_LOCATOR) != 0)
+        if (gn_strcmp(str, "ALBUM_LOCATOR") != 0)
             continue;
         if (ordinal != NULL) {
             element = uXMLGetSubElementFromStr(sub, str_ORD);

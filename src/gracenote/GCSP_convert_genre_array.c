@@ -12,11 +12,11 @@ extern const gn_char str_VERSION[] __asm__("s_081faa2c");
 extern const gn_char str_1_4[];
 extern const gn_char str_ID[];
 extern const gn_char str_NAME[];
-extern const gn_char str_ORD[] __asm__("s_081fa980");
+extern const gn_char str_ORD[];
 extern const gn_char str_TITLE[];
 extern const gn_char str_TUI[];
 extern const gn_char str_TAG[];
-extern const gn_char str_TRACK[] __asm__("s_081fa984");
+extern const gn_char str_TRACK[];
 
 gn_error gn_GCSP_convert_genre_array(xml_element *element, gn_genre ***genres, gn_uint32 *count, const gn_char *version)
 {

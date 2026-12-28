@@ -9,8 +9,8 @@
 
 extern const gn_char str_PRIMARY[];
 extern const gn_char str_Y[];
-extern const gn_char str_TRACK[] __asm__("s_081fa984");
-extern const gn_char str_ORD[] __asm__("s_081fa980");
+extern const gn_char str_TRACK[];
+extern const gn_char str_ORD[];
 
 gn_bool is_primary(xml_element *element)
 {

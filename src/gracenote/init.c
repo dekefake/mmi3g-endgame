@@ -198,3 +198,69 @@ gn_error gninit_backup_dvdcache(gn_init_cfg *cfg)
 {
     return manipulate_cache(GN_SELECTOR_DVD_CACHE, GN_MANIPULATE_BACKUP, cfg);
 }
+
+gn_error manipulate_cache(gn_uint32 selector, gn_uint16 action, gn_init_cfg *cfg)
+{
+    gn_bool disabled = 0;
+    gn_edb_cfg edb_cfg = {0};
+    int initialized = 0;
+    gn_bool mem = 0;
+    gn_bool fs = 0;
+    gn_error error;
+
+    error = init_mem_and_fs(&cfg->mem, &mem, &fs);
+    if (error)
+        return error;
+    do {
+        error = gncachex_query_availability(0);
+        if ((gn_uint16)error == GNERR_NOTREADY) {
+            initialized = 1;
+            error = gncachex_initialize();
+            if (error)
+                break;
+        } else if ((gn_uint16)error == GNERR_BUSY) {
+            error = 0;
+        } else {
+            goto done;
+        }
+        if (selector & 1) {
+            if (cfg != NULL && cfg->no_cache.set == 1) {
+                error = param_get_bool(cfg->no_cache.value, &disabled, NULL);
+                if (error)
+                    break;
+            }
+            if (disabled == 1)
+                break;
+            if (initialized == 0)
+                error = gn_cd_cache_close_db(gnedb_get_handle(GN_SELECTOR_CD_CACHE));
+            if (error)
+                return error;
+            if (cfg != NULL)
+                error = edb_params_apply(&cfg->cache_db, &edb_cfg);
+        }
+    } while (0);
+    if (!disabled) {
+        if (error == 0) {
+            if (action == GN_MANIPULATE_RECOVER)
+                error = gnsys_recover_cache(selector, &edb_cfg);
+            else if (action == GN_MANIPULATE_RESET)
+                error = gnsys_reset_cache(selector, &edb_cfg);
+            else if (action == GN_MANIPULATE_REVERT)
+                error = gnsys_revert_cache(selector, &edb_cfg);
+            else if (action == GN_MANIPULATE_BACKUP && initialized == 1)
+                error = gnsys_backup_cache(selector, &edb_cfg);
+        }
+        if (error == 0 && initialized == 0 && (selector & 1))
+            error = gn_cd_cache_open_db(GN_SELECTOR_CD_CACHE, &edb_cfg, NULL);
+    }
+    if (initialized == 1)
+        gncachex_shutdown();
+done:
+    shutdown_mem_and_fs(mem, fs);
+    return error;
+}
+
+gn_error gninit_check_index_crc(gn_uint32 selector)
+{
+    return gnsys_check_index_crc(selector);
+}

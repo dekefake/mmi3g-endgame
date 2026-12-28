@@ -1209,7 +1209,7 @@ void store_toc(gn_toc *toc, gn_result *result) __asm__("FUN_0813acc0");
 #define DB_XFORM_IN_PLACE 0x100
 #define DB_XFORM_INTO 0x200
 
-#define DB_ALIGN(n) (((n) & 3) ? (n) - (((n) & 3) - 4) : (n))
+#define DB_ALIGN(n) (((n) & 3) ? (gn_uint32)((gn_char *)(n) - (((n) & 3) - 4)) : (n))
 #define DB_HEADER_SIZE(count) (((count) - 1) * sizeof(db_index_info) + sizeof(db_header))
 #define DB_SIZE(count) (((count) - 1) * sizeof(db_index) + sizeof(struct db_s))
 #define DB_RECORD_HEADER_SIZE(count) ((count) * sizeof(db_key) + 12)
@@ -1848,8 +1848,8 @@ gn_error gn_GCSP_new_POPULARITY_XML_request(int unused, xml_tag *requests, const
 gn_error gn_GCSP_new_LINK_XML_request(int unused, xml_tag *requests, const gn_char *key, const gn_char *id, const gn_char *tag,
                                       const gn_char *content, const gn_char *source, const gn_char *data);
 gn_error gn_GCSP_get_album_match_count(xml_element *response, gn_int32 *count);
-gn_error gn_GCSP_get_album_match(xml_tag *response, int index, xml_tag **album, gn_char **id, gn_char **tag, gn_char **title,
-                                 gn_char **parent_id, gn_char **parent_tag);
+gn_error gn_GCSP_get_album_match(xml_tag *response, int index, xml_tag **album, gn_char **id, gn_char **tag, gn_char **track_ordinal,
+                                 gn_char **track_id, gn_char **track_tag);
 gn_error gn_GCSP_get_album_match_by_tui(xml_tag *response, const gn_char *id, const gn_char *tag, xml_tag **album);
 gn_error gn_GCSP_convert_all_dvd_video_sets(xml_tag *response, int **matches);
 gn_error gn_GCSP_DVD_LINK_LOOKUP(gn_http_request *request, gn_gcsp_headers *headers, struct gn_validation *validation,

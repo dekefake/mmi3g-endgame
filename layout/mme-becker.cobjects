@@ -463,17 +463,15 @@
 08160fa0 src/gnencode/tea.c -gcc=2.95 -qnx -O -fno-delayed-branch -redefine-sym=tea_code=FUN_08160fa0 -leaf=tea_swap
 081210e0 src/gracenote/edb.c .data=082282e8 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnedb_shutdown,gnedb_get_upd_handle,gnedb_set_upd_handle,_edb_check_status_handle,_edb_check_status_cookie,gnedb_get_selector,_edb_search_open_dbs
 081218e0 src/gracenote/edb_im_create_state.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=edb_im_set_update_state,edb_im_set_update_state_2
-08121be0 src/gracenote/edbim.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_edbim_set_filedb_handle,gn_edbim_get_db_handle,gn_edbim_get_file_handle,gn_edbim_set_create_call,gn_edbim_set_open_call,edb_im_get_db_handles,edb_im_get_cantadb_upd_handle
-08122880 src/gracenote/edbim_init_status.c .rodata=081fa7e8 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08122880
-08122fa0 src/gracenote/edbim_repair_groups.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08123160
+08121be0 src/gracenote/edb_im_load_revision_level.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_edbim_set_filedb_handle,gn_edbim_get_db_handle,gn_edbim_get_file_handle,gn_edbim_set_create_call,gn_edbim_set_open_call,edb_im_get_db_handles,edb_im_get_cantadb_upd_handle
+08122880 src/gracenote/edbim.c .rodata=081fa7e8 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08122880,FUN_08123160
 081236e0 src/gracenote/edbim_delete_file.c -gcc=2.95 -qnx -O -fno-delayed-branch
 08123d00 src/gracenote/album_data.c .rodata=081fa8a8 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_album_data_get_album_tuid,gn_album_data_get_album_tuid_tag,gn_album_data_get_track_tuid,gn_album_data_get_track_tuid_tag,gn_album_data_get_album_title,gn_album_data_get_language_id,gn_album_data_get_revision,gn_album_data_get_album_artist,gn_album_data_get_album_year,gn_album_data_get_album_artist_type,gn_album_data_get_primary_album_artist_era,gn_album_data_get_album_artist_era_array_size,gn_album_data_get_album_artist_era_by_index,gn_album_data_get_album_artist_origin,gn_album_data_get_album_track_count,gn_album_data_get_album_track_array_size,gn_album_data_get_album_track,gn_album_data_get_album_popularity,gn_album_data_get_track_ordinal,gn_album_data_get_track_title,gn_album_data_get_track_artist,gn_album_data_get_track_artist_type,gn_album_data_get_primary_track_artist_era,gn_album_data_get_track_artist_era_array_size,gn_album_data_get_track_artist_era_by_index,gn_album_data_get_track_artist_origin,gn_album_data_get_track_popularity,gn_album_data_get_track_year,gn_album_data_get_genre_name,gn_album_data_get_genre_id,gn_album_data_get_album_ptitle,gn_album_data_get_album_partist,gn_album_data_get_track_ptitle,gn_album_data_get_track_partist,gn_album_data_get_album_xid_array_size,gn_album_data_get_album_xid_by_index,gn_album_data_get_track_xid_array_size,gn_album_data_get_track_xid_by_index,gn_album_data_get_xid_id_string,gn_album_data_get_xid_token,gn_album_data_get_xid_data_source,gn_album_data_get_xid_data_type,gn_album_data_get_artist_type_name,gn_album_data_get_artist_era_name,gn_album_data_get_artist_origin_name,gn_album_data_get_album_label,gn_album_data_get_album_disc_in_set,gn_album_data_get_album_total_in_set,gn_album_data_get_title_array,gn_album_data_track_get_title_array,gn_album_data_title_array_get_size,gn_album_data_title_array_get_element,gn_album_data_title_get_display_string,gn_album_data_title_get_display_type,gn_album_data_get_artist_name_array,gn_album_data_track_get_artist_name_array,gn_album_data_name_array_get_size,gn_album_data_name_array_get_element,gn_album_data_name_get_display_string,gn_album_data_name_get_display_type,gn_album_data_get_credit_array,gn_album_data_track_get_credit_array,gn_album_data_credit_array_get_size,gn_album_data_credit_array_get_element,gn_album_data_credit_is_featured,gn_album_data_credit_get_name,gn_album_data_credit_get_role_id,gn_album_data_credit_get_role_name
 08127160 src/gracenote/ecddb.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_ECDDB_convert_string,gn_ECDDB_convert_string_attr,gn_ECDDB_convert_title,gn_ECDDB_convert_name,gn_ECDDB_convert_genre,gn_ECDDB_convert_tui_id,gn_ECDDB_convert_tui_id_tag,gn_ECDDB_convert_track_ordinality,gn_ECDDB_convert_track,gn_ECDDB_convert_data_revision,gn_ECDDB_convert_year,gn_ECDDB_convert_language,gn_ECDDB_convert_mediaclick_ID,gn_ECDDB_convert_track_count,gn_ECDDB_convert_track_array,gn_ECDDB_convert_track_phonetic_array,gn_ECDDB_convert_album,gn_ECDDB_convert_album_phonetic,gn_ECDDB_convert_and_add_phonetic_data_if_exists
 081273c0 src/gracenote/ext_data.c .rodata=081fa8c0 -gcc=2.95 -qnx -O -fno-delayed-branch
 08127d00 src/gracenote/ext_data_parse.c -gcc=2.95 -qnx -O -fno-delayed-branch
 08127fc0 src/gracenote/credit.c .rodata=081fa90c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08128960,FUN_08128ba0
-08128d20 src/gracenote/GCSP_get_album_match_count.c .rodata=081fa954 -gcc=2.95 -qnx -O -fno-delayed-branch
-08129460 src/gracenote/gcsp.c .rodata=081fa98c -gcc=2.95 -qnx -O -fno-delayed-branch
+08128d20 src/gracenote/gcsp.c .rodata=081fa954 -gcc=2.95 -qnx -O -fno-delayed-branch
 0812a380 src/gracenote/GCSP_convert_genre_array.c .rodata=081faa34 -gcc=2.95 -qnx -O -fno-delayed-branch
 0812b580 src/gracenote/is_primary.c -gcc=2.95 -qnx -O -fno-delayed-branch
 0812b7e0 src/gracenote/list.c .rodata=081faeac -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gn_lists_query_availability,gn_list_info_select,gn_list_get_list_selectors,gn_list_element_get_id,gn_list_element_get_name,gn_list_element_get_description,gn_list_element_get_ordinal
@@ -491,7 +489,6 @@
 081329a0 src/gracenote/param_get_string.c .rodata=081fb1cc -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08132b20,gnsys_init_playlist,gnsys_shutdown_playlist,gn_get_playlist_mgr,gn_get_playlist_results,gn_set_playlist_results
 081332e0 src/gracenote/gnsys_shutdown_local_lookups.c -gcc=2.95 -qnx -O -fno-delayed-branch
 08133960 src/gracenote/init.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnsys_init_local_updates,gnsys_shutdown_local_updates
-081342c0 src/gracenote/gninit_check_index_crc.c -gcc=2.95 -qnx -O -fno-delayed-branch
 081342e0 src/gracenote/xmltag.c .rodata=081fb24c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=GetXMLTagAttrCount,GetXMLTagAttrName,GetXMLTagAttrValue,GetXMLSubTagCount,GetXMLSubTag,GetXMLSiblingTag,AddXMLSubTag,GetXMLTagData,GetXMLTagName,SetMapXMLTagName,SetMapXMLAttrName,SetMapXMLAttrValue,FUN_08135620,FUN_08135640,FUN_08135660,gn_bufcmp
 08135880 src/gracenote/gnolu_query_availability.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnolu_query_availability,gnolu_initialize
 08135bc0 src/gracenote/gnolu_shutdown.c .rodata=081fb274 -gcc=2.95 -qnx -O -fno-delayed-branch
@@ -514,16 +511,14 @@
 0813c500 src/gracenote/crypt.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=crypt_get_private_key_size
 0813c7c0 src/gracenote/crypt_store_envelope_header.c -gcc=2.95 -qnx -O -fno-delayed-branch
 0813cb00 src/gracenote/crypt_get_encrypted_size.c -gcc=2.95 -qnx -O -fno-delayed-branch
-0813d0a0 src/gracenote/db.c .rodata=081fb780 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=db_configure,db_get_cfg,db_initialize,db_shutdown,db_get_params,db_get_userdata_offset,db_get_user_info,db_set_user_info,db_get_free_allocation,db_compact,db_release,db_set_buffer,db_system_endianness,db_endianness
-0813e880 src/gracenote/db_delete_record.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=db_validate_record,db_compare_records,db_record_data_length,db_record_data,db_record_key_length,db_record_key,db_swap32,db_swap16
+0813d0a0 src/gracenote/db.c .rodata=081fb780 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=db_configure,db_get_cfg,db_initialize,db_shutdown,db_get_params,db_get_userdata_offset,db_get_user_info,db_set_user_info,db_get_free_allocation,db_compact,db_release,db_set_buffer,db_system_endianness,db_endianness,db_validate_record,db_compare_records,db_record_data_length,db_record_data,db_record_key_length,db_record_key,db_swap32,db_swap16
 0813f280 src/gracenote/dbio.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=_dbio_nuke_cache,_db2fs_mode,_fs2db_error
 0813f740 src/gracenote/dbi.c .rodata=081fb788 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08140d40
 08140f20 src/gracenote/cachex_db_error.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08140f20,gncachex_query_availability
 08141620 src/gracenote/cachex.c .rodata=081fb834 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_081417a0
 08142fa0 src/gracenote/gnsys_check_index_crc.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=check_index_crc_db,reset_index_crc,crc32_file
 08143100 src/gracenote/gnedb_lookup_fuzzy.c -gcc=2.95 -qnx -O -fno-delayed-branch
-08143420 src/gracenote/gnedb_lookup_toc_id.c -gcc=2.95 -qnx -O -fno-delayed-branch
-08143c40 src/gracenote/edblookup.c .rodata=081fb9ac -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=fvals2fval,fval2fvals
+08143420 src/gracenote/edblookup.c .rodata=081fb9ac -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=fvals2fval,fval2fvals
 081442e0 src/gracenote/cdcache.c -gcc=2.95 -qnx -O -fno-delayed-branch
 081446e0 src/gracenote/comm.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_081446e0,FUN_08144740,gncomm_get_connect_timeout,gncomm_get_transfer_timeout,gncomm_set_connect_timeout,gncomm_set_transfer_timeout,gncomm_query_availability
 08144e40 src/gracenote/conf.c .rodata=081fb9c4 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnconf_query_availability,gnconf_initialize,gnconf_get_str_element
