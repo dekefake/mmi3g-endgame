@@ -128,7 +128,7 @@ public:
     virtual void move(CHeapObject *target) __asm__("FUN_08cb041c");
     virtual void getDescription(char *description) __asm__("FUN_08cb0354");
     virtual int load(CHeapObjectBasePointer *pointer, void *request);
-    virtual CHeapManagement *getManagement();
+    virtual CHeapManagement *getManagement() __asm__("FUN_08caec30");
 
     int findTile(int x, int y, int isRelative) __asm__("FUN_08caf7f8");
     CGdbTilePointer getTile(int index, CGdb *gdb, CGdbLevel *level, int loadAndWait, int *isAvailable)

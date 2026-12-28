@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/xac */
-/* asmtree-syms: _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZTV6CXacDb=0x0982c020 _ZN6CXacDbC1EPviiP15CHeapManagementP18CXacHeapFileLoader=0x08cf3ba4 _ZN8CXacGridC1Ev=0x08cf18ac _ZN10CXacBufferC1Ej=0x0924b5dc _ZN10CXacBufferD1Ev=0x0924b5ec _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN14CBlockIteratorC1EPKvj=0x080b625e __sdivsi3_i4=0x08048e3c sprintf=0x0804bf58 strcat=0x0804a8ec strcmp=0x0804bcd4 strncmp=0x0804b0cc memset=0x0804b7cc memcpy=0x08049910 */
+/* asmtree-syms: _Z12alignPointerI11SXacFeatureEPT_Pvi=0x08cf3198 _Z12alignPointerItEPT_Pvi=0x08cf31b0 _Z12alignPointerI16SXacFeatureGroupEPT_Pvi=0x08cf31c8 _Z12alignPointerIcEPT_Pvi=0x08cf31e0 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZTV6CXacDb=0x0982c020 _ZN6CXacDbC1EPviiP15CHeapManagementP18CXacHeapFileLoader=0x08cf3ba4 _ZN8CXacGridC1Ev=0x08cf18ac _ZN10CXacBufferC1Ej=0x0924b5dc _ZN10CXacBufferD1Ev=0x0924b5ec _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN14CBlockIteratorC1EPKvj=0x080b625e __sdivsi3_i4=0x08048e3c sprintf=0x0804bf58 strcat=0x0804a8ec strcmp=0x0804bcd4 strncmp=0x0804b0cc memset=0x0804b7cc memcpy=0x08049910 */
 #include "CXacDb.h"
 #include "CBlockIterator.h"
 #include "CHeapLock.h"
@@ -11,7 +11,6 @@ extern "C" int strncmp(const char *a, const char *b, unsigned size);
 extern "C" void *memset(void *memory, int value, unsigned size);
 
 void setIteratorData(CBlockIterator *iterator, const void *data, unsigned size) __asm__("FUN_080b6264");
-char *alignPointer(char *pointer, int alignment) __asm__("FUN_08cf31e0");
 SXacFeature *alignFeatures(void *pointer) __asm__("FUN_08cf31a4");
 UInt16 *alignBlockFeatures(void *pointer) __asm__("FUN_08cf31bc");
 SXacFeatureGroup *alignFeatureGroups(void *pointer) __asm__("FUN_08cf31d4");
@@ -138,9 +137,30 @@ Bool CXacDb::findSections(void *header)
     return true;
 }
 
+template <class T>
+T *alignPointer(void *pointer, int alignment)
+{
+    return (T *)((int)((char *)pointer + alignment - 1) & -alignment);
+}
+
+SXacFeature *alignFeatures(void *pointer)
+{
+    return alignPointer<SXacFeature>(pointer, 4);
+}
+
+UInt16 *alignBlockFeatures(void *pointer)
+{
+    return alignPointer<UInt16>(pointer, 2);
+}
+
+SXacFeatureGroup *alignFeatureGroups(void *pointer)
+{
+    return alignPointer<SXacFeatureGroup>(pointer, 4);
+}
+
 char *alignLevel3Groups(char *pointer)
 {
-    return alignPointer(pointer, 4);
+    return alignPointer<char>(pointer, 4);
 }
 
 CXacDb::CXacDb(void *header, int featureAmount, int blockAmount, CHeapManagement *const heap,

@@ -144,3 +144,8 @@ void CGdbRefTableMainDirectory::getDescription(char *description)
     if (description)
         sprintf(description, s_refTableMainDirectory, m_numberOfRefTables, loaded);
 }
+
+CHeapManagement *CGdbRefTableMainDirectory::getManagement()
+{
+    return m_gdb->getManagement();
+}

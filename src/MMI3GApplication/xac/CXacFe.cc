@@ -193,3 +193,11 @@ void CXacFe::move(CHeapObject *object)
 CXacFe::~CXacFe()
 {
 }
+
+extern const char s_cutId[] __asm__("s_0982d454");
+
+void CXacFe::getDescription(char *description)
+{
+    if (description)
+        sprintf(description, s_cutId, m_name);
+}

@@ -179,3 +179,8 @@ void CGdbBlobDirectory::getDescription(char *description)
     if (description)
         sprintf(description, s_blobDirectory, m_numberOfBlobs);
 }
+
+CHeapManagement *CGdbBlobDirectory::getManagement()
+{
+    return m_gdb->getManagement();
+}

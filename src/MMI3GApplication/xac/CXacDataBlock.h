@@ -26,6 +26,7 @@ public:
 
     CXacDataBlock(CXacDb *database, int subType, CHeapObjectBasePointer *pointer, int size, UInt16 featureAmount);
     virtual ~CXacDataBlock();
+    virtual void getDescription(char *description) __asm__("FUN_08cf4948");
     static void *operator new(unsigned size, CHeapManagement *management, unsigned additional) throw()
         __asm__("FUN_080b7314");
     static void operator delete(void *memory) __asm__("FUN_080b6afc");

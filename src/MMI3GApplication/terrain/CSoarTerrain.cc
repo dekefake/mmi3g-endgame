@@ -34,3 +34,8 @@ Bool CSoarTerrain::create(CHeapManagement &heap, IHeapSingleFileLoader &loader, 
     pointer.assign(terrain);
     return true;
 }
+
+CHeapManagement *CSoarTerrain::getManagement()
+{
+    return m_heap;
+}

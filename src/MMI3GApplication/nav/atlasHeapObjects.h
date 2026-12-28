@@ -76,7 +76,7 @@ public:
     virtual ~CAtlasSurfaceLevel();
     int getTile(unsigned long long key, CGHeapReference &tile) __asm__("FUN_08ca7478");
     virtual int loadObject(CGHeapHandle &handle, unsigned index);
-    virtual void table12();
+    virtual int getOwner() __asm__("FUN_08ca720c");
 
 private:
     enum { ENTRIES = 36 };
@@ -183,7 +183,7 @@ public:
     CGdbClusterPointer getCluster(int x, int y, int isLocked, CGdbDatabase *database, int *state) __asm__("FUN_08cae680");
     void getClusterBounds(int x, int y, CGdbDatabase *database, int &xMin, int &yMin, int &xMax, int &yMax) const __asm__("FUN_08cae7a4");
     virtual int loadObject(CGHeapHandle &handle, unsigned index);
-    virtual void table12();
+    virtual int getOwner() __asm__("FUN_08cae3e4");
 
 private:
     friend class CGdbCluster;

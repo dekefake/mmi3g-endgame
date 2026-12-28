@@ -243,3 +243,8 @@ int CGdbCluster::getTimestamp()
 {
     return CHeapObject::getTimestamp();
 }
+
+CHeapManagement *CGdbCluster::getManagement()
+{
+    return m_gdb->getManagement();
+}

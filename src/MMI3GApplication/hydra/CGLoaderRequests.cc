@@ -123,3 +123,9 @@ void CGLoader::freeLoader()
     CGnTraceScope trace(&traceFreeLoader);
     release();
 }
+
+int CGLoader::isAvailable()
+{
+    CGnTraceNull trace;
+    return true;
+}

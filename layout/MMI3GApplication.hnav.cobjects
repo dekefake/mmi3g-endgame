@@ -5301,6 +5301,7 @@ split src/MMI3GApplication/hydra/CGAtlasGetSurfaceContainersInAreaTask.cc
 08c8eefc src/MMI3GApplication/hydra/CGAtlasSurfaceContainerId.cc .rodata=0980c320
 08c8efdc src/MMI3GApplication/hydra/CGAtlasSurfaceContainerPosition.cc .rodata=0980c3e0
 split src/MMI3GApplication/hydra/CGAtlasGetContainersInAreaTask.cc
+split src/MMI3GApplication/hydra/COrionContainerReceiver.cc
 08c8fbe0 src/MMI3GApplication/hydra/CGAtlasGetContainersInAreaExecute.cc .rodata=0980c9b8
 split src/MMI3GApplication/hydra/CAtlasBaseContainer.cc
 split src/MMI3GApplication/hydra/CAtlasSurfaceContainer.cc
@@ -10530,6 +10531,7 @@ split src/MMI3GApplication/orion/CFloatPlainDecompression.cc
 split src/MMI3GApplication/orion/CBitDecompression_create.cc
 split src/MMI3GApplication/orion/CDecompression_create.cc
 split src/MMI3GApplication/orion/CHuffmanDecompression.cc
+split src/MMI3GApplication/orion/CDecompression.cc
 split src/MMI3GApplication/orion/CPlainDecompression_create.cc
 split src/MMI3GApplication/orion/COrionDatabase_containers.cc
 split src/MMI3GApplication/orion/COrionIndex.cc
