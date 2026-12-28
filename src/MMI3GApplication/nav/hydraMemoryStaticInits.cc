@@ -38,6 +38,20 @@ void staticInitObjectReferenceCounterSize(int initialize, int priority)
         referenceCounterSize.destroy();
 }
 
+void initializeObjectReferenceCounterSize() __asm__("FUN_080b7594");
+
+void initializeObjectReferenceCounterSize()
+{
+    staticInitObjectReferenceCounterSize(1, 0xffff);
+}
+
+void finalizeObjectReferenceCounterSize() __asm__("FUN_080b75a4");
+
+void finalizeObjectReferenceCounterSize()
+{
+    staticInitObjectReferenceCounterSize(0, 0xffff);
+}
+
 void staticInitJobSize(int initialize, int priority) __asm__("FUN_080b8118");
 
 void staticInitJobSize(int initialize, int priority)
@@ -48,6 +62,20 @@ void staticInitJobSize(int initialize, int priority)
         jobSize.destroy();
 }
 
+void initializeJobSize() __asm__("FUN_080b816c");
+
+void initializeJobSize()
+{
+    staticInitJobSize(1, 0xffff);
+}
+
+void finalizeJobSize() __asm__("FUN_080b817c");
+
+void finalizeJobSize()
+{
+    staticInitJobSize(0, 0xffff);
+}
+
 void staticInitQSortSize(int initialize, int priority) __asm__("FUN_08cabd44");
 
 void staticInitQSortSize(int initialize, int priority)
@@ -56,6 +84,20 @@ void staticInitQSortSize(int initialize, int priority)
         qsortSize.construct(nameOfQsortSize);
     if (int now = priority == 0xffff && initialize == 0)
         qsortSize.destroy();
+}
+
+void initializeQSortSize() __asm__("FUN_08cabd98");
+
+void initializeQSortSize()
+{
+    staticInitQSortSize(1, 0xffff);
+}
+
+void finalizeQSortSize() __asm__("FUN_08cabda8");
+
+void finalizeQSortSize()
+{
+    staticInitQSortSize(0, 0xffff);
 }
 
 void staticInitMemorySizes(int initialize, int priority) __asm__("FUN_080b7d50");
@@ -76,6 +118,20 @@ void staticInitMemorySizes(int initialize, int priority)
         heapSize.destroy();
 }
 
+void initializeMemorySizes() __asm__("FUN_080b7df4");
+
+void initializeMemorySizes()
+{
+    staticInitMemorySizes(1, 0xffff);
+}
+
+void finalizeMemorySizes() __asm__("FUN_080b7e04");
+
+void finalizeMemorySizes()
+{
+    staticInitMemorySizes(0, 0xffff);
+}
+
 void staticInitPositionUpdate(int initialize, int priority) __asm__("FUN_08c866dc");
 
 void staticInitPositionUpdate(int initialize, int priority)
@@ -88,4 +144,18 @@ void staticInitPositionUpdate(int initialize, int priority)
         positionUpdateSize.destroy();
     if (int now = priority == 0xffff && initialize == 0)
         positionList.destroy();
+}
+
+void initializePositionUpdate() __asm__("FUN_08c86760");
+
+void initializePositionUpdate()
+{
+    staticInitPositionUpdate(1, 0xffff);
+}
+
+void finalizePositionUpdate() __asm__("FUN_08c86770");
+
+void finalizePositionUpdate()
+{
+    staticInitPositionUpdate(0, 0xffff);
 }
