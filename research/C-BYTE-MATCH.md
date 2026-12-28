@@ -15787,3 +15787,7 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **The original computes an address again after an `if` with a call, ours keeps the first**: `__asm__(""); __asm__("" : "+r"(object));` as the last statement of that `if` makes
   gcse see two values. The first asm keeps the call's arguments in its delay slot.
 - `mov #-1; negc; movt; tst` in a row is `(mode != 4) & (cost < known)`, not `&&` (`scoutPassCosts`, 41 to 0).
+- **`bt body; add #N,r14; bra epilogue; mov result,r0` with the inner loop's body placed right behind it** where ours has `bf.s exit`: an early exit arm that the jump
+  passes did not turn round, because its body was removed only later. Two asm statements that use each other's output (`__asm__("" : "=r"(a) : "0"(b)); __asm__("" : "=r"(b) : "0"(a));`)
+  survive until the life pass and then vanish (a single dead one goes much earlier). An instruction after a `bt` without slot that also starts the exit block is
+  an annulled slot: the branch is predicted not taken, so `__builtin_expect(count <= 0, 1)` (`tmcMatchesSelection`, 4 to 0 after 300 forms).
