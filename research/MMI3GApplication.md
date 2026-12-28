@@ -1258,16 +1258,6 @@ Parked:
 
 - Matched (17, `misc27/MiscAV27A-E.cc`): A `08436990 0842635c 084265f8 0842406c 08431084 089b5fd4 084382b0 08602a68`, B `090c7a4c 090e4848 090e4a78` (own list/element types with ctor/dtor `asmtree-syms`), C `0908e6fc 090e4640 090dd070 090e4914`, D `0908e8a0` (five list types), E `090e9efc` (SA responder, `goto ok` after the error block).
 - Shapes: SA reader family is `lockStatus 086fb6d4` on `d_09cf5e04` plus readers `086ffbb4 086ffaec 086ffcc0 086fffa8` and assert `08084cfc`; the `register int k __asm__("r0") = 308` pin stops base CSE of a slot call; a callee taking only `v` is a method of the `V` type; a struct with a non-trivial destructor is returned sret in r2; the list accessor is `(L *)((char *)this + 0x144)`.
-- Parked: `0843146c` `CVideoControlInterface::convertVWDStatusToEventInfo(const SVWDStatus &)`, returns the
-  `CVideoEventInfo` of `video/CVideoRecords.cc` (ctor `084297b0`, state name `08429758`). Declaring a copy
-  constructor on the class builds the result in the return slot, which leaves 35 lines: the firmware keeps
-  `&info.m_sink` in r10 from the prologue, masks with 15 in a register three times (`mov #15,r3; and r2,r3`, r3
-  loaded twice, r0 for the state) and stores the sink before the first shift and the source in the `bt.s` delay
-  slot; ours masks the sink with `and #15,r0` and stores it last. It also pops the pushed `%d` argument in the
-  trace destructor's delay slot. Ruled out: a mask variable (before or after the trace), `>> 8 & 15` and `>> 16 & 15`
-  expressions on the field or a local, `% 16`, `/= 256`, `(unsigned char)` casts, byte locals stored afterwards
-  (32), pointers to the two bytes, bitfields in `SVWDStatus` (123), an `int` value, `unsigned long long`.
-  Later retry: 14 lines. Mutations, return types and folded null tests change nothing.
 - Untried: about 150 in 0x8420000-0x8439fff, 0x8600000-0x8610000, 0x89b0000-0x89c0000 (large traced handlers) and about 170 in 0x9080000-0x9110000 (SA writers with locals, `086fb7b4` enum switches).
 ## CBths, browser and SMS FSM, round 33 (mmi-bt33)
 
@@ -1439,8 +1429,6 @@ Parked:
 ## Round mmi-med28 (media 0x87b8000-0x87d4000, row family and untried)
 
 - Matched: `087c2fcc 087cdc5c` (constructors: `long long` members give the separate zero registers), `087b9b00` (forwarder; `int x = m_418; __asm__("" : "+r"(x))` loads it first), `087d0b0c` (`o` loaded before the call; `s = self + 124; __asm__("" : "+r"(s))` gives `mov r8,r1; add #124,r1`), `087ba5dc`, `087bbb6c` (row handlers in `media/CMed28B.cc`: `id == v.toUInt64()` with `id` a local gives the held zero register; `row.get(2).toUInt64()` on the temporary; `p[4] == rs && p[4] != 0` as two memory reads gives the branch form).
-- Parked: `087be04c` (`CPMMEPlayerFolderCtrl::vcCountTracks`: all but one register match with `unsigned count = 0` declared between `CMediaRow row` and `CHBVariant64 value`, `CMediaResultSet *folders = m_countFoldersQuery` read before the two `= count` stores, and each `A || (B && (C || lastEntry(m_path).type != 5)) || (D && lastEntry(m_path).type == 5)` condition kept in a `bool` local before its `if`; the firmware holds the `this + 0x43c` base of the two `m_countTracksQuery` loads in r10, ours in r8, so its pseudo must overlap the `0x33c` base of the `m_unknownCount` store, which the firmware sets up (`mov.w 0x33c,r8`) before the `row(0, row)` call. Ruled out: the row fetch inside the right-hand side (`(q->row(0, row), row.get(0)).toUInt()`, an inline `firstValue(q, row)` or `firstRow(q, row).get(0)`: 116-119 lines off), a reference to `m_unknownCount` taken before `row(0, row)` (gets r10 but addresses 0x360 directly and swaps r8/r9), dead reads of the counters, comma expressions, `count` as the row index, a `tracks` local, either order of the timestamp maximum. From the dumps: the base is a global pseudo that dies at the `m_countTracksQuery` load for `row(0, row)`; it conflicts with r9 through the result temporary at `r14+24`, and r8 stays free because the `0x33c` base is born after the call, so the firmware either sets an r8 pseudo before that load or has a conflicting pseudo that prefers r8. `(m_countTracksQuery->row(0, row), row).get(0).toUInt()` does give r10, but then the `row` result and the `get` value take two stack slots where the firmware reuses `r14+24`).
-  Later retry: 12 lines. Folded null tests change nothing.
 - Parked: `087b8e5c` (`CPMMEPlayerFolderCtrl::vcFolderList`, 64 lines off, all of one kind). Shape that gives the rest: `unsigned count = result->rowCount(); long long previousID = 0, nextID = 0; CHBString path(""); CMediaRow row; CHBVariant64 value;`, the search loop `for (i = 0; i < count; i++)` setting `bool found = true; break;` on `m_skipFolderID == folderID`, `if (found)` after it, `unsigned next = i + 1;` before `if (i != 0)`, `selectMode(previousID)` or `selectMode(nextID)` on `m_skipPrevious`. What differs: before each of the two tests (`i != 0`, `next < count`) the firmware loads `&row`, `&value` and the `~CHBVariant64` address into r9/r11/r12 and its row arm uses them; ours computes them inside the arm (`&value` in r10, the destructor in r1). The same three registers at both tests is one gcse hoisting pseudo per expression, so at gcse time each test had a second directly dominated block computing all three (they are what the row arm shares with the `value`/`row` cleanup), which the final code no longer shows; there is no sched1 at `-Os` on SH, and loop.c leaves the search loop's own addresses inside it. Ruled out: `if (i < count)` without the flag (the exit test stays), `i + 1` written twice (reloaded from the stack slot), the found code inside the loop before `break` (296 off), the `i == 0` arm first (243), `row`/`value` declared after the `looking for` trace (94), `i > 0` (no change). Neon retry: confirmed `if (result == m_skipQuery && result != 0)`; also ruled out early `if (!found) return;` (hoists `{&row, &value, ~CHBVariant64}` at `if (!found)` instead of at `i != 0` / `next < count`), `-fcrossjumping`, `-O2`, `-fgcse-sm`, `-fgcse-las`.
   Later retry: 40 lines. Inline `readPrevious`/`readNext` helpers that take the row and the value by reference and
   hold the test put `&row` and `&value` before both tests, as in the firmware; left is the address of `~CHBVariant64`,
@@ -3017,15 +3005,6 @@ calls of any other. Parked:
 
 ## Device data and recorder events (0x08480000-0x084fffff)
 
-- `084c4aa4` (`DDNotificationConsumer::processEvent`, device data notifications): 229 instructions on both sides; only in the
-  arms `0x8000000c` and `0x8000000b` the proxy pointer (firmware `r1`) and the state (`r2`) are swapped. Ruled out: statement
-  order, state type, state as value or reference getter, the same for service, user id and result, tests through a `bool`,
-  an inline helper or `^`, a local proxy pointer, 20 flags.
-  Also ruled out: one `state` variable shared by the arms and declared at function scope, before the trace object or
-  at the head of the response case; `const` locals; a `const` proxy pointer global (232 instructions).
-  Also ruled out: the states read as public members instead of through getters (no change); every value as a
-  member, the state tested without a local, values as `const int &` locals (224 to 227 instructions).
-  Later retry: 9 lines (10 before a folded null test ahead of `resp3State()`, which adds nothing else).
 
   `0853d9cc 0853ede8 08552be4 08557178 08557690 085577c4 08558510`.
 - AM/FM tuner devctrl and audio management, 0x835-0x838:

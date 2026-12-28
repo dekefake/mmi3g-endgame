@@ -449,6 +449,7 @@ split src/MMI3GApplication/mme/CMlDeviceInfoFind.cc
 split src/MMI3GApplication/hb/CSGBTTelephonyClientBase.cc
 split src/MMI3GApplication/hb/CSGDeviceDataClientBase.cc
 split src/MMI3GApplication/telephony/CSGDeviceDataClientMessages.cc
+split src/MMI3GApplication/telephony/DDNotificationConsumer_processEvent.cc
 split src/MMI3GApplication/hb/CSGDisplayManagementClientBase.cc
 split src/MMI3GApplication/hb/CSGDriveControlClientBase.cc
 split src/MMI3GApplication/hb/CSGDTCPParamsProviderClientBase.cc
@@ -3011,6 +3012,7 @@ split src/MMI3GApplication/video/CVideoControlInterface_enableWatchdog.cc
 split src/MMI3GApplication/video/CVideoControlInterface_setFeatureAtVP.cc
 split src/MMI3GApplication/video/CVideoControlInterface_findLastActiveViewport.cc
 split src/MMI3GApplication/video/CVideoControlInterface_switchVideoPath.cc
+split src/MMI3GApplication/video/CVideoControlInterface_convertStatus.cc
 split src/MMI3GApplication/video/CVideoWatchdog.cc
 split src/MMI3GApplication/video/CVideoRecords.cc
 split src/MMI3GApplication/video/CVideoManagementTestCommands.cc
@@ -7887,6 +7889,7 @@ split src/MMI3GApplication/mme/CMediaClientListener_dtor.cc
 split src/MMI3GApplication/mme/CPSyncSourceSRM_dtor.cc
 split src/MMI3GApplication/mme/CPMMEFolderSelectsFake_setMediaId.cc
 split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_publish.cc
+split src/MMI3GApplication/mme/CPMMEPlayerFolderCtrl_countTracks.cc
 split src/MMI3GApplication/mme/CRecorderRequests_ctor.cc
 split src/MMI3GApplication/mme/CHBLogDevMmePlayer.cc
 split src/MMI3GApplication/mme/CMmePlayerArrayFunctions.cc
