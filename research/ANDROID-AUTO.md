@@ -1219,6 +1219,35 @@ One switch and no reset of the adapter in either. The rest of the wait for the m
 radio first the media application starts at 55 s instead of 16 s. Open: a start after hours parked, with the adapter
 powering up together with the unit.
 
+With `/HBpersistence/aa_early` present when `aad` starts, the audio connection releases the video as well (`early: the
+media connection is up, ...` on `AM START 20`), whichever comes first. Off without the file.
+
+Two waits that are gone:
+
+- Stock gives the last source 8 s to load at the start (`AbstractMultiMediaSource.startupLoadingTimer`) and starts the
+  phone services only after it. `aad` starts with those services, so with Android Auto as the last source the 8 s
+  always ran out. `ExternalSource` ends the wait for source 12 at the first media list without it.
+- `iom_play` reads the feed twice before the reader that plays (11600 bytes, then 262144). Each of these waited for a
+  new IDR when the stored one was over 150 ms old, and the phone is asked for one at most every 2 s. From
+  `iom_attach` until a reader has taken 262144 bytes (`feedrm_probe`) they get the stored IDR; the reader that plays
+  still waits for a new one.
+
+Car, 2026-12-28, four restarts, last source Android Auto, cable, seconds since the start (`out/mmi/boot-aa`,
+`boot-notrace2`, `boot-noearly`, `boot-fast`). The first two are the build before these changes, the first with the
+debug switches on (`pss_monitor`, `hmi_trace`, `aa_trail`, `a2dp_dbg`, `iom_dbg`, `aa_bootlog`): measure with them off.
+
+| | Before, switches on | Before | After | After, `aa_early` |
+|---|---|---|---|---|
+| Session (service discovery) | 43.7 | 41.6 | 34.6 | 35.0 |
+| `AM START 20` | 61.8 | 52.0 | 40.1 | 45.9 |
+| `START_RECLAIM` runs, about | 69 | 63 | 57 | 72 |
+| First picture | 72.6 | 66.7 | 58.4 | 52.4 |
+| io-media reads the music | 69.6 | 66.8 | 58.0 | 74.2 |
+
+`aa_early` brings the picture 6 s forward and the music 16 s back: the video slows the rest of the start, and the music
+came near its end in all four. Open: what holds MMI3GApplication's playback state 1 (the HMI's `resume`) for 17 s after
+`AM START 20`.
+
 `touch /HBpersistence/aa_bootlog` saves `sloginfo` 5 s and 45 s after `PSSBSSProcess.sh` starts, in
 `/tmp/boot-slog-1.txt` and `/tmp/boot-slog-2.txt`. Check in `aad.log`:
 
