@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms:  */
+
 struct sigset_t {
     int m_bits[2];
 };

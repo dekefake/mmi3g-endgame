@@ -60,12 +60,12 @@ int hbThreadHandle(CHBThread *thread) __asm__("FUN_0805a690");
 void hbWatchdogExpired() __asm__("FUN_0805ec84");
 int hbPulseArm(CHBChannel *channel, int pulse, int milliseconds, void (*handler)(), void *owner) __asm__("FUN_08056080");
 void hbFatalSystemError(int channel, const char *text) __asm__("FUN_08058d44") __attribute__((noreturn));
-extern int s_signalInstalled __asm__("d_0807faf4");
-extern CHBSignalAction s_previousAction __asm__("d_080807bc");
-extern const CHBSystemPage *const g_systemPage __asm__("d_0807ffa4");
+int s_signalInstalled __asm__("d_0807faf4") = 0;
+CHBSignalAction s_previousAction __asm__("d_080807bc");
+extern const CHBSystemPage *const g_systemPage __asm__("_syspage_ptr");
 extern const char watchdogFile[] __asm__("s_08078390");
-extern const char messageExceeded[] __asm__("s_08078368");
-extern const char messageSetWatchdog[] __asm__("s_0807839c");
+extern const char messageExceeded[] __asm__("s_08078368") = "thread %d (%s) exceeded watchdog time";
+extern const char messageSetWatchdog[] __asm__("s_0807839c") = "cannot set watchdog timer";
 
 int hbInstallWatchdogSignal()
 {

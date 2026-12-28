@@ -16,12 +16,12 @@ typedef struct io_acdb {
     struct stat st;
 } io_acdb_t;
 
-io_obj_t *io_acdb_dev_open(io_acdb_t *p_ioacdb, int oflag) __asm__("FUN_08054c40");
-int io_acdb_dev_close(io_acdb_t *p_ioacdb) __asm__("FUN_08054d80");
-int io_acdb_dev_seek(io_acdb_t *p_ioacdb, int op, long long *pos) __asm__("FUN_08054da0");
-int io_acdb_dev_read(io_acdb_t *p_ioacdb, char *buf, int nbytes) __asm__("FUN_08054e40");
-int io_acdb_dev_stat(io_acdb_t *p_ioacdb, struct stat *p_stat) __asm__("FUN_08055340");
-int io_acdb_dev_add(const char *path) __asm__("FUN_080553e0");
+io_obj_t *io_acdb_dev_open(io_acdb_t *p_ioacdb, int oflag);
+int io_acdb_dev_close(io_acdb_t *p_ioacdb);
+int io_acdb_dev_seek(io_acdb_t *p_ioacdb, int op, long long *pos);
+int io_acdb_dev_read(io_acdb_t *p_ioacdb, char *buf, int nbytes);
+int io_acdb_dev_stat(io_acdb_t *p_ioacdb, struct stat *p_stat);
+int io_acdb_dev_add(const char *path);
 
 io_obj_t *io_acdb_dev_open(io_acdb_t *p_ioacdb, int oflag)
 {
@@ -191,6 +191,6 @@ int io_acdb_dev_add(const char *path)
         p_nioacdb->st.st_dev = 255;
     }
     LVM_TRACE(LVM_LOG_ERROR, 335, "Invoking io_dir_add_file, path: %s, newfile at %p, rootdir at 0x%p\n", path, p_nioacdb,
-              io_root);
-    return io_dir_add_file(io_root, p_nioacdb, path);
+              io_dir_root);
+    return io_dir_add_file(io_dir_root, p_nioacdb, path);
 }

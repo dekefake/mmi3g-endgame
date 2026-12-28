@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms:  */
+
 
 long long target080693b4(void *a, void *b) __asm__("FUN_0807125c");
 void *call080693b4(void *a, void *b) __asm__("FUN_080693b4");

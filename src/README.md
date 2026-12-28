@@ -75,6 +75,7 @@
 - `mme-update`: MME database symlink updater
 - `dev-nvram`: NVRAM resource manager
 - `vdev-medialaunch`: USB media device launcher
+- `vdev-logvolmgr`: navigation database volume manager
 - `srv-hddmgr`: hard disk resource manager
 - `dev-videoctrl`: video input resource manager
 - `dev-sysregs`: FPGA register set resource manager

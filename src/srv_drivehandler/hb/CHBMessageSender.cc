@@ -6,8 +6,8 @@
 
 const char *hbComponentName(unsigned threadId) __asm__("FUN_08046900");
 const char *hbThreadName(unsigned threadId, const char *fallback) __asm__("FUN_08046960");
-extern const char unknownName[] __asm__("s_080767c4");
-extern const char senderFormat[] __asm__("s_080767c8");
+extern const char unknownName[] __asm__("s_080767c4") = "?\??";
+extern const char senderFormat[] __asm__("s_080767c8") = "%s in Thread %s in Process %s";
 
 struct CHBThreadAddress {
     CHBThreadAddress(unsigned short thread, int process);

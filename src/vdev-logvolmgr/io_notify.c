@@ -1,8 +1,8 @@
 #include "io_resmgr.h"
 
-int io_notify_input(lvm_attr_t *attr) __asm__("FUN_080442a0");
-int io_notify_output(lvm_attr_t *attr) __asm__("FUN_080442c0");
-int io_notify_oband(lvm_attr_t *attr) __asm__("FUN_080442e0");
+int io_notify_input(lvm_attr_t *attr);
+int io_notify_output(lvm_attr_t *attr);
+int io_notify_oband(lvm_attr_t *attr);
 
 int io_notify_input(lvm_attr_t *attr)
 {

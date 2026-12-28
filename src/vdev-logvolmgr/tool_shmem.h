@@ -22,12 +22,12 @@ typedef struct tool_copy_env {
     res_process_t *process;
 } tool_copy_env_t;
 
-int tools_shmem_destroy(const char *name, void *mem) __asm__("FUN_08061ec0");
-int tools_shmem_create(const char *name, void **mem) __asm__("FUN_08061f00");
-pid_t tool_spawn(const char *cmd) __asm__("FUN_08062020");
-void *tools_copy_status_thread(void *arg) __asm__("FUN_08062220");
-int tool_delete_checkpoints(void) __asm__("FUN_08062500");
-char *tool_get_checkpoint_name_path(const char *path) __asm__("FUN_08062540");
-int tool_has_checkpoint(const char *path) __asm__("FUN_080627a0");
+int tools_shmem_destroy(const char *name, void *mem);
+int tools_shmem_create(const char *name, void **mem);
+pid_t tool_spawn(const char *cmd);
+void *tools_copy_status_thread(void *arg);
+int tool_delete_checkpoints(void);
+char *tool_get_checkpoint_name_path(const char *path);
+int tool_has_checkpoint(const char *path);
 
 #endif

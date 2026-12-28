@@ -9,7 +9,7 @@ void *dlsym(void *handle, const char *name);
 void *pthread_getspecific(int key);
 }
 
-extern int on0805781c __asm__("d_0807fa9c");
+int on0805781c __asm__("d_0807fa9c") = 0;
 extern int key0805781c __asm__("d_080806d0");
 void *get0805781c() __asm__("FUN_0805781c");
 
@@ -39,7 +39,7 @@ int get0804da3c(S0804da3c *s)
     return r;
 }
 
-extern S0804da3c cur0804da68 __asm__("d_080805e4");
+S0804da3c cur0804da68 __asm__("d_080805e4");
 int level0804da68() __asm__("FUN_0804da68");
 
 int level0804da68()
@@ -77,15 +77,20 @@ int level08059818()
     return r;
 }
 
-extern const char name08058424[] __asm__("s_08077768");
-extern char obj08058424[] __asm__("d_0807faa0");
+extern const char name08058424[] __asm__("s_08077768") = "memtracer_set_callback";
+void target0804da68() __asm__("FUN_0804da68");
+int get08058450() __asm__("FUN_08058450");
+struct {
+    void (*run)();
+    int (*get)();
+} obj08058424 __asm__("d_0807faa0") = { target0804da68, get08058450 };
 void hook08058424() __asm__("FUN_08058424");
 
 void hook08058424()
 {
     void (*f)(void *, int) = (void (*)(void *, int))dlsym((void *)-2, name08058424);
     if (f)
-        f(obj08058424, 8);
+        f(&obj08058424, 8);
 }
 
 int *a08058450() __asm__("FUN_08043804");
@@ -108,7 +113,7 @@ struct T08058bd8 {
 
 extern const T08058bd8 init08058bd8 __asm__("d_08077990");
 extern T08058bd8 cur08058bd8 __asm__("d_0807fac8");
-extern const char msg08058bd8[] __asm__("s_080779a0");
+extern const char msg08058bd8[] __asm__("s_080779a0") = "terminating process using exit()";
 void log08058bd8(int a, int b, const char *fmt, ...) __asm__("FUN_08059664");
 void die08058bd8() __asm__("FUN_08058bd8");
 

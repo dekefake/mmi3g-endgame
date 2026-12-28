@@ -3,10 +3,10 @@
 #pragma interface
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
-void hbAtomicAdd(int *value, int n) __asm__("FUN_08042918");
-void hbPostSemaphore(int *value, int n) __asm__("FUN_080431a0");
+void hbAtomicAdd(int *value, int n) __asm__("atomic_add");
+void hbPostSemaphore(int *value, int n) __asm__("atomic_sub");
 
-extern const char dispatcherFile[] __asm__("s_08076a78");
+extern const char dispatcherFile[] __asm__("s_08076a78") = "CHBDispatcher.cpp";
 
 struct CHBEventTarget {
     int m_0[2];
@@ -63,7 +63,7 @@ struct CHBWakeUpState {
     int m_0[3];
 };
 
-extern const CHBWakeUpState initialWakeUp __asm__("d_080774ec");
+extern const CHBWakeUpState initialWakeUp __asm__("d_080774ec") = { 0 };
 
 class CHBWakeUp {
 public:

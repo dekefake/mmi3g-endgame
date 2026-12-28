@@ -13,15 +13,15 @@ struct siginfo_t {
     int m_16[6];
 };
 
-int sigemptyset(sigset_t *set) __asm__("FUN_0804273c");
-int sigaddset(sigset_t *set, int signal) __asm__("FUN_08042abc");
-int SignalProcmask(int process, int thread, int how, const sigset_t *set, sigset_t *old) __asm__("FUN_08042a14");
-int SignalWaitinfo(const sigset_t *set, siginfo_t *info) __asm__("FUN_08042b9c");
-int pthread_self() __asm__("FUN_08043344");
-int pthread_mutex_lock(int *mutex) __asm__("FUN_080433ec");
-int pthread_mutex_unlock(int *mutex) __asm__("FUN_08043210");
-int *errnoLocation() __asm__("FUN_08042d78");
-void *fillMemory(void *to, int value, unsigned size) __asm__("FUN_0804306c");
+int sigemptyset(sigset_t *set) __asm__("sigemptyset");
+int sigaddset(sigset_t *set, int signal) __asm__("sigaddset");
+int SignalProcmask(int process, int thread, int how, const sigset_t *set, sigset_t *old) __asm__("SignalProcmask");
+int SignalWaitinfo(const sigset_t *set, siginfo_t *info) __asm__("SignalWaitinfo_r");
+int pthread_self() __asm__("pthread_self");
+int pthread_mutex_lock(int *mutex) __asm__("pthread_mutex_lock");
+int pthread_mutex_unlock(int *mutex) __asm__("pthread_mutex_unlock");
+int *errnoLocation() __asm__("__get_errno_ptr");
+void *fillMemory(void *to, int value, unsigned size) __asm__("memset");
 
 enum { SIGNAL_INT = 2, SIGNAL_QUIT = 3, SIGNAL_TERM = 15, SIGNAL_CHILD = 18, SIGNAL_POWER = 19 };
 

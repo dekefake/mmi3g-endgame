@@ -11,8 +11,8 @@ extern const char ircSourceFile[] __asm__("s_08070534");
 extern template class CGIrcRingBuffer<E08047e74>;
 extern template class CGIrcLog<E08047e74>;
 
-extern CGIrcLogBase **ircLogs __asm__("d_08074d34");
-extern int ircLogsCount __asm__("d_08074d3c");
+CGIrcLogBase **ircLogs __asm__("d_08074d34") = 0;
+int ircLogsCount __asm__("d_08074d3c") = 0;
 extern CHBMutex ircLogsMutex __asm__("d_080761e4");
 extern unsigned long long ircTriggered __asm__("d_08074d2c");
 extern unsigned char ircTriggerState __asm__("d_08074d2a");

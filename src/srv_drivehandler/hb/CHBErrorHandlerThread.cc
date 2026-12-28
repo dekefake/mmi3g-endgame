@@ -7,18 +7,18 @@ extern "C" int strcmp(const char *a, const char *b);
 extern "C" unsigned strlen(const char *text);
 extern "C" char *getenv(const char *name);
 
-extern const char disableWatchdog[] __asm__("s_08075eb4");
-extern const char enableWatchdog[] __asm__("s_08075ec8");
-extern const char enableKernelTrace[] __asm__("s_08075edc");
-extern const char disableKernelTrace[] __asm__("s_08075ef4");
-extern const char kernelTraceVariable[] __asm__("s_08075f0c");
-extern const char trueText[] __asm__("s_08075f28");
+extern const char disableWatchdog[] __asm__("s_08075eb4") = "--disable-watchdog";
+extern const char enableWatchdog[] __asm__("s_08075ec8") = "--enable-watchdog";
+extern const char enableKernelTrace[] __asm__("s_08075edc") = "--enable-kernel-trace";
+extern const char disableKernelTrace[] __asm__("s_08075ef4") = "--disable-kernel-trace";
+extern const char kernelTraceVariable[] __asm__("s_08075f0c") = "MOCCA_ENABLE_KERNEL_TRACE";
+extern const char trueText[] __asm__("s_08075f28") = "TRUE";
 struct CHBCaseEntry {
     char m_character;
     char m_high;
 };
 
-extern const CHBCaseEntry *const upperCase __asm__("d_0807ffa8");
+extern const CHBCaseEntry *const upperCase __asm__("_Touptab");
 
 class CHBRunnable {
 public:

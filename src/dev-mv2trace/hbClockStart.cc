@@ -2,8 +2,8 @@
 
 unsigned long long hbClockTime(unsigned long long *time) __asm__("FUN_08046b08");
 unsigned long long hbClockStart(unsigned long long *time) __asm__("FUN_0804cdb8");
-extern int s_clockStarted __asm__("d_08051620");
-extern unsigned long long s_clockStart __asm__("d_08051a2c");
+int s_clockStarted __asm__("d_08051620") = 0;
+unsigned long long s_clockStart __asm__("d_08051a2c");
 
 unsigned long long hbClockStart(unsigned long long *time)
 {

@@ -1,21 +1,21 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
-int MsgReceive(int channel, void *message, int size, void *info) __asm__("FUN_080432d4");
-int MsgReply(int receive, int status, const void *message, int size) __asm__("FUN_080435e4");
-int MsgError(int receive, int error) __asm__("FUN_08042c0c");
-int TimerSettime(int timer, int flags, const struct itimer *time, struct itimer *old) __asm__("FUN_08043590");
-int *errnoLocation() __asm__("FUN_08042d78");
+int MsgReceive(int channel, void *message, int size, void *info) __asm__("MsgReceive");
+int MsgReply(int receive, int status, const void *message, int size) __asm__("MsgReply");
+int MsgError(int receive, int error) __asm__("MsgError");
+int TimerSettime(int timer, int flags, const struct itimer *time, struct itimer *old) __asm__("TimerSettime");
+int *errnoLocation() __asm__("__get_errno_ptr");
 void hbSetThreadName(const char *name) __asm__("FUN_08057418");
 long long hbTime(int clock) __asm__("FUN_08057134");
 void hbSystemError(int thread, const char *text) __asm__("FUN_08058d44") __attribute__((noreturn));
 void hbFatalError(int thread, const char *text) __asm__("FUN_08058d20") __attribute__((noreturn));
 
-extern const char threadName[] __asm__("s_08077378");
-extern const char cannotSetTimer[] __asm__("s_08077388");
-extern const char cannotReply[] __asm__("s_080773a4");
-extern const char invalidPulse[] __asm__("s_080773bc");
-extern const char invalidCommand[] __asm__("s_080773e4");
-extern const char cannotReceive[] __asm__("s_08077408");
-extern const char invalidArgument[] __asm__("s_08077420");
+extern const char threadName[] __asm__("s_08077378") = "[timerServer]";
+extern const char cannotSetTimer[] __asm__("s_08077388") = "HBTimer: cannot set timer";
+extern const char cannotReply[] __asm__("s_080773a4") = "HBTimer: cannot reply";
+extern const char invalidPulse[] __asm__("s_080773bc") = "HBTimer: invalid pulse info received";
+extern const char invalidCommand[] __asm__("s_080773e4") = "HBTimer: invalid command received";
+extern const char cannotReceive[] __asm__("s_08077408") = "HBTimer: cannot receive";
+extern const char invalidArgument[] __asm__("s_08077420") = "HBTimer: invalid argument to timerThreadProc()";
 
 struct itimer {
     unsigned long long m_time;

@@ -13,7 +13,7 @@
 #include "tool.h"
 #include "tool_persistency.h"
 
-extern res_create_t res_storagedev_on_create __asm__("d_08070930");
+res_create_t res_storagedev_on_create = NULL;
 
 int res_storagedev_init_config_nfm(res_storagedev_t *dev, const char *path)
 {
@@ -77,6 +77,11 @@ int res_storagedev_if_dismount(res_object_t *obj)
         dev->base.info.mounted = 0;
     }
     return 0;
+}
+
+void res_storagedev_free(void *p)
+{
+    free(p);
 }
 
 static inline void hexdump(const unsigned char *data, int size)
@@ -470,11 +475,6 @@ int res_storagedev_if_ctl(res_object_t *obj, int cmd, void *arg)
         break;
     }
     return -1;
-}
-
-void res_storagedev_free(void *p)
-{
-    free(p);
 }
 
 res_object_t *res_storagedev_create(const char *name, const res_storagedev_args_t *args)

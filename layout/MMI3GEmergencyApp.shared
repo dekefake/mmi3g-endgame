@@ -2766,7 +2766,7 @@ _ZSt7nothrow 08090ec8
 _ZdaPv 08052908
 _ZdlPv 080525d0
 names src/dev-mv2trace
-080428e8 0805e2cc
+pthread_mutex_destroy 0805e2cc
 08043d00 080565ea
 08043d0e 0805a57e
 08043d48 0808a0de

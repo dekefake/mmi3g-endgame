@@ -123,7 +123,7 @@ void CHBSemaphore::post()
     }
 }
 
-extern const char hbSemaphoreDefault[32] __asm__("d_0804e914");
+extern const char hbSemaphoreDefault[32] __asm__("d_0804e914") = { 0 };
 void hbSemaphoreInit(CHBSemaphore *s, int shared, int initial, int max) __asm__("FUN_080466d4");
 
 CHBSemaphore::CHBSemaphore(int initial, int max)

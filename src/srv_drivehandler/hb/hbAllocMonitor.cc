@@ -1,18 +1,18 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms:  */
+
 #include "CHBHeap.h"
 
 extern "C" int memcmp(const void *a, const void *b, size_t size);
 extern "C" int pthread_mutex_lock(int *mutex);
 extern "C" int pthread_mutex_unlock(int *mutex);
 
-extern const char sBoundChecker[] __asm__("s_08077074");
-extern const char sCheckBegin[] __asm__("s_08077084");
-extern const char sStartTagDestroyed[] __asm__("s_080770a0");
-extern const char sStartTagFormat[] __asm__("s_080770c8");
-extern const char sEndTagDestroyed[] __asm__("s_08077104");
-extern const char sEndTagFormat[] __asm__("s_08077128");
-extern const char sCheckFinish[] __asm__("s_08077164");
+extern const char sBoundChecker[] __asm__("s_08077074") = "[boundchecker]";
+extern const char sCheckBegin[] __asm__("s_08077084") = "CyclicBoundsCheck: begin";
+extern const char sStartTagDestroyed[] __asm__("s_080770a0") = "CyclicBoundsCheck: starttag destroyed";
+extern const char sStartTagFormat[] __asm__("s_080770c8") = "startTag destroyed tag: %08x (expected: %08x) for memory %p";
+extern const char sEndTagDestroyed[] __asm__("s_08077104") = "CyclicBoundsCheck: endtag destroyed";
+extern const char sEndTagFormat[] __asm__("s_08077128") = "endTag destroyed tag: %08x (expected: %08x) for memory %p";
+extern const char sCheckFinish[] __asm__("s_08077164") = "CyclicBoundsCheck: finish";
 
 void hbSetThreadName(const char *name) __asm__("FUN_08057418");
 int hbKernelTrace(unsigned short code, const char *text) __asm__("FUN_08056178");

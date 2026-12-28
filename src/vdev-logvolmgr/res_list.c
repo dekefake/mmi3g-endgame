@@ -8,11 +8,12 @@
 
 #define RES_INVALID_NAME "INVALID_RESOURCE_NAME"
 
-extern pthread_t res_list_threads[] __asm__("d_08070124");
-extern const char *res_list_keywords[] __asm__("d_08070524");
-extern int res_list_depth __asm__("d_08070924");
-extern int res_list_initialised __asm__("d_08070928");
-extern pthread_mutex_t res_list_mutex __asm__("d_08070dd0");
+int res_list_initialised = 0;
+int res_list_depth = 0;
+const char *res_list_keywords[0x100] = { NULL };
+pthread_t res_list_threads[0x100] = { 0 };
+pthread_mutex_t res_list_mutex;
+res_list_entry_t res_list[RES_LIST_SIZE];
 
 int res_list_init(void)
 {

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms:  */
+
 
 struct Tab {
     int v0, v1, v2, v3, v4, z;
@@ -8,11 +8,11 @@ struct Tab {
 };
 
 
-extern int flag08068cb4 __asm__("d_0807fb2c");
-extern Tab tab08068cb4 __asm__("d_08080b44");
-extern const char *ptrA08068cb4 __asm__("d_0807fb34");
-extern const char *ptrP08068cb4 __asm__("d_0807fb30");
-extern const char strA08068cb4[] __asm__("d_0807b274");
+int flag08068cb4 __asm__("d_0807fb2c") = 0;
+Tab tab08068cb4 __asm__("d_08080b44");
+extern const char *ptrA08068cb4 __asm__("d_0807fb34") = 0;
+extern const char *ptrP08068cb4 __asm__("d_0807fb30") = 0;
+extern const char strA08068cb4[8] __asm__("d_0807b274") = { 0, 0, 0, 192, 0, 0, 0, 192 };
 
 Tab *get08068cb4() __asm__("FUN_08068cb4");
 

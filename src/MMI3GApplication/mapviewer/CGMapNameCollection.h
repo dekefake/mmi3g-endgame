@@ -371,7 +371,7 @@ private:
     int collectNames(unsigned short tile, int isSorted);
     const unsigned short &elementClass(unsigned short tile) const { return m_poiInfos[tile].m_class; }
     int isPointUnused(unsigned short tile, unsigned kinds) const;
-    void startTile(unsigned short tile, unsigned kinds);
+    void startTile(unsigned short tile, unsigned kinds, int isStarted);
     CGMapPlacedTarget *findNextTarget(const CGMapNameRect &area);
     CGMapPlacedTmcSign *findNextTmcSign(CHBList<CGMapPlacedTmcSign> &signs, const CGMapNameRect &area);
 

@@ -1,13 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fstrict-aliasing -fno-rerun-cse-after-loop */
 void *hbMalloc(unsigned size) __asm__("FUN_08054d14");
 void hbFree(void *data) __asm__("FUN_08054d7c");
-int *errnoLocation() __asm__("FUN_08042d78");
-int ChannelCreate(unsigned flags) __asm__("FUN_080430f8");
-int ConnectAttach(unsigned node, int process, int channel, unsigned index, int flags) __asm__("FUN_08042f8c");
-int ConnectDetach(int connection) __asm__("FUN_08042704");
-int ChannelDestroy(int channel) __asm__("FUN_080430a4");
-int TimerCreate(int clock, const struct sigevent *event) __asm__("FUN_08043088");
-int TimerDestroy(int timer) __asm__("FUN_080431d8");
+int *errnoLocation() __asm__("__get_errno_ptr");
+int ChannelCreate(unsigned flags) __asm__("ChannelCreate");
+int ConnectAttach(unsigned node, int process, int channel, unsigned index, int flags) __asm__("ConnectAttach");
+int ConnectDetach(int connection) __asm__("ConnectDetach_r");
+int ChannelDestroy(int channel) __asm__("ChannelDestroy_r");
+int TimerCreate(int clock, const struct sigevent *event) __asm__("TimerCreate");
+int TimerDestroy(int timer) __asm__("TimerDestroy_r");
 
 struct sigevent {
     int sigev_notify;
@@ -26,15 +26,15 @@ struct sched_param {
     int m_4[9];
 };
 
-int pthread_attr_init(pthread_attr_t *attributes) __asm__("FUN_08042790");
-int pthread_attr_destroy(pthread_attr_t *attributes) __asm__("FUN_080426cc");
-int pthread_attr_getschedparam(const pthread_attr_t *attributes, sched_param *param) __asm__("FUN_08043670");
-int pthread_attr_setschedparam(pthread_attr_t *attributes, const sched_param *param) __asm__("FUN_080435ac");
-int pthread_attr_setinheritsched(pthread_attr_t *attributes, int inherit) __asm__("FUN_08042cb4");
-int pthread_attr_setschedpolicy(pthread_attr_t *attributes, int policy) __asm__("FUN_08043520");
-int pthread_attr_setstacksize(pthread_attr_t *attributes, unsigned size) __asm__("FUN_08042e74");
+int pthread_attr_init(pthread_attr_t *attributes) __asm__("pthread_attr_init");
+int pthread_attr_destroy(pthread_attr_t *attributes) __asm__("pthread_attr_destroy");
+int pthread_attr_getschedparam(const pthread_attr_t *attributes, sched_param *param) __asm__("pthread_attr_getschedparam");
+int pthread_attr_setschedparam(pthread_attr_t *attributes, const sched_param *param) __asm__("pthread_attr_setschedparam");
+int pthread_attr_setinheritsched(pthread_attr_t *attributes, int inherit) __asm__("pthread_attr_setinheritsched");
+int pthread_attr_setschedpolicy(pthread_attr_t *attributes, int policy) __asm__("pthread_attr_setschedpolicy");
+int pthread_attr_setstacksize(pthread_attr_t *attributes, unsigned size) __asm__("pthread_attr_setstacksize");
 int pthread_create(int *thread, const pthread_attr_t *attributes, void *(*run)(void *), void *data)
-    __asm__("FUN_08042720");
+    __asm__("pthread_create");
 void *hbTimerThread(void *server) __asm__("FUN_08055860");
 
 struct HBTimer {

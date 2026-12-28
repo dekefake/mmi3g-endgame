@@ -13,7 +13,11 @@
 #include "tool_crc.h"
 #include "tool_scramble.h"
 
-extern const char *res_config_package_items[] __asm__("d_0806c774");
+const char *res_config_package_items[] = {
+    "version", "customer", "project", "market", "type", "description", "filedef", "name", "userflags", "[set]",
+    "[/set]", "current_disk", "overall_disks", "next_package", "fdefcrc", "checkcrc"
+};
+char res_config_package_delimiters[] = "=#";
 
 static int loader_pkgdesc_item(const char *item)
 {
@@ -52,9 +56,9 @@ static void loader_pkgdesc_parseline(res_package_config_t *config, const char *l
         lvm_strip(copy);
         if (raw != NULL)
             strcpy(raw, copy);
-        args[0] = strtok(copy, "=#");
+        args[0] = strtok(copy, res_config_package_delimiters);
         for (i = 1; i < 5; i++)
-            args[i] = strtok(NULL, "=#");
+            args[i] = strtok(NULL, res_config_package_delimiters);
         if (args[0] != NULL) {
             switch (loader_pkgdesc_item(args[0])) {
             case 9:

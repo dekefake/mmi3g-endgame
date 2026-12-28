@@ -95,7 +95,7 @@ private:
     int m_24;
 };
 
-extern const char sourceFile[] __asm__("s_0807def0");
+extern const char sourceFile[] __asm__("s_0807def0") = "CSPLoaderControlClientBase.cpp";
 
 CSPLoaderControlClientBase::CSPLoaderControlClientBase(void *context)
 {

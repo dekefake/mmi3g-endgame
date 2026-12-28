@@ -5,7 +5,7 @@
 
 #define POLYNOMIAL 0x04c11db7
 
-extern unsigned *crcTable __asm__("d_0804b5cc");
+int verbose = 0;
 
 unsigned crcCalc(unsigned char *buf, unsigned len, unsigned *crc)
 {

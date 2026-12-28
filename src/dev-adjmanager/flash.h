@@ -12,15 +12,15 @@
 #define FLASHIO_DENIED 0x11
 #define FLASHIO_FAILED 0x12
 
-extern unsigned dataWidth __asm__("d_0804b5d8");
-extern unsigned accessMode __asm__("d_0804b5e0");
-extern unsigned flashMapped __asm__("d_0804b5e4");
-extern unsigned flashBaseAddr __asm__("d_0804b5ec");
-extern unsigned sectorSize __asm__("d_0804b5f4");
-extern int flashError __asm__("d_0804b600");
-extern unsigned flashSize __asm__("d_0804b608");
-extern int verbose __asm__("d_0804b620");
+extern unsigned dataWidth;
+extern unsigned accessMode;
+extern unsigned flashMapped;
+extern unsigned flashBaseAddr;
+extern unsigned sectorSize;
+extern int flashError;
+extern unsigned flashSize;
+extern int verbose;
 
-int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg2) __asm__("FUN_08042ca0");
+int flashRawIo(int dev, int function, unsigned arg0, unsigned arg1, unsigned arg2);
 
 #endif

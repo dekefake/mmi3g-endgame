@@ -7,6 +7,7 @@ libgcc34() {
     case $member in
         movstr_i4|sdivsi3_i4|udivsi3_i4|set_fpscr)
             printf '\t.set\tL_%s,1\n' "$member" | cat - "$("$root/tools/qnxsdk.sh")/lib1funcs-3.4.s" > "$base.s" ;;
+        floatdisf) cp "$("$root/tools/qnxsdk.sh")/_floatdisf.s" "$base.s" ;;
         divdi) "$gcc/xgcc" -B"$gcc/" "${flags[@]}" -S -o "$base.s" "$GCC_3_3_QNX_SRC/gcc/config/sh/divdi.c" ;;
         *) "$gcc/xgcc" -B"$gcc/" "${flags[@]}" -DL_"$member" -S -o "$base.s" "$GCC_3_4_4_SRC/gcc/libgcc2.c" ;;
     esac

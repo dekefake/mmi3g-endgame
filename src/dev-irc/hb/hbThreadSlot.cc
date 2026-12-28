@@ -2,7 +2,7 @@
 extern "C" void *pthread_getspecific(int key);
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0806bc78");
-extern const char sourceFileThreadData[] __asm__("s_080738a0");
+extern const char sourceFileThreadData[] __asm__("s_080738a0") = "CHBThreadQNX.cpp";
 extern int hbThreadDataKey __asm__("d_080763f8");
 extern int hbThreadSlotCount __asm__("d_080752fc");
 

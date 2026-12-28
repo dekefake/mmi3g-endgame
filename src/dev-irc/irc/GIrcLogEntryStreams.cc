@@ -4,7 +4,10 @@ extern const char ircSourceFile[] __asm__("s_08070534");
 
 #include "GIrcLogEntryFields.h"
 
-extern int ircFileVersion2 __asm__("d_080761e0");
+int ircFileVersion4 __asm__("d_080761d8");
+int ircFileVersion3 __asm__("d_080761dc");
+
+int ircFileVersion2 __asm__("d_080761e0");
 
 int CGIrcLogEntryFields::read(IrcStream &s)
 {

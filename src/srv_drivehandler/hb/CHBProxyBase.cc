@@ -19,8 +19,8 @@ const char *hbServerName(CHBProcess *process, const char *name) __asm__("FUN_080
 
 extern const CHBTraceInfo traceStopNotification __asm__("d_08080d18");
 extern const char proxyFile[] __asm__("s_0807dc1c");
-extern const char proxyKeyFormat[] __asm__("s_0807dc30");
-extern const char unknownRequest[] __asm__("s_0807dd08");
+extern const char proxyKeyFormat[] __asm__("s_0807dc30") = "%s.%s";
+extern const char unknownRequest[] __asm__("s_0807dd08") = "<unknown>";
 extern const CHBString noProxyKey __asm__("d_08080614");
 
 static inline int isAttribute(unsigned id)

@@ -90,7 +90,7 @@ C0804637c::C0804637c(short a, int b, char c, int d, short e, short f)
     m18 = f;
 }
 
-extern char obj0804bd2c[] __asm__("d_08051a1c");
+char obj0804bd2c[8] __asm__("d_08051a1c");
 
 static inline void done0804bd2c()
 {
@@ -133,7 +133,7 @@ void global08045eb0()
 }
 
 int task08046164() __asm__("FUN_08045ff8");
-extern char obj08046164[] __asm__("d_08051904");
+char obj08046164[4] __asm__("d_08051904");
 void ctor08046164(void *p, int (*f)()) __asm__("FUN_0804611c");
 void dtor08046164(void *p) __asm__("FUN_08046154");
 void init08046164(int init, int prio) __asm__("FUN_08046164");
@@ -206,8 +206,8 @@ void init0804417c(int init, int prio)
         dtor0804417c(obj0804417c);
 }
 
-extern char hookObj080458e8[] __asm__("d_080518f8");
-extern char poolObj080458e8[] __asm__("d_080518f9");
+char hookObj080458e8[1] __asm__("d_080518f8");
+char poolObj080458e8[3] __asm__("d_080518f9") __attribute__((aligned(1)));
 void hook080458e8(void *p) __asm__("FUN_08045f98");
 void *pool080458e8() __asm__("FUN_08045628");
 void once080458e8(void *p, void *(*f)()) __asm__("FUN_080456c8");

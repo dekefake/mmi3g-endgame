@@ -5,7 +5,7 @@ extern "C" int ClockTime(int id, const unsigned long long *set, unsigned long lo
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0806bc78");
 unsigned long long hbClockTime(unsigned long long *time) __asm__("FUN_0806abd8");
 unsigned long long hbClockGet(int id) __asm__("FUN_0806ab84");
-extern const char sourceFileClock[] __asm__("s_08072f44");
+extern const char sourceFileClock[] __asm__("s_08072f44") = "HBOperatingSystemQNX.cpp";
 
 unsigned long long hbClockGet(int id)
 {

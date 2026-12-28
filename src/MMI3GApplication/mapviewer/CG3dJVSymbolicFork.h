@@ -54,12 +54,12 @@ private:
 
     int m_isSecond;
     CG3dJVLaneSelection m_selection;
-    CG3dVertex m_leftCurve[CurveAmount];
-    CG3dVertex m_leftEdge[EdgeAmount];
-    CG3dVertex m_rightCurve[CurveAmount];
-    CG3dVertex m_rightEdge[EdgeAmount];
-    CG3dVertex m_end[LineAmount];
-    CG3dVertex m_corners[CornerAmount];
+    float m_leftCurve[CurveAmount][3];
+    float m_leftEdge[EdgeAmount][3];
+    float m_rightCurve[CurveAmount][3];
+    float m_rightEdge[EdgeAmount][3];
+    float m_end[LineAmount][3];
+    float m_corners[CornerAmount][3];
     CG3dPolyline m_leftCurveLine;
     CG3dPolyline m_leftEdgeLine;
     CG3dPolyline m_rightCurveLine;

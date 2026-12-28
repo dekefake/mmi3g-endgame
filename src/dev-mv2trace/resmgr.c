@@ -315,3 +315,24 @@ int ioWrite(Ctp *ctp, IoWrite *msg, Ocb *ocb)
         ocb->attr->flags |= 5;
     return 0;
 }
+
+typedef struct OcbFuncs {
+    unsigned int nfuncs;
+    Ocb *(*ocb_calloc)(Ctp *ctp, Attr *attr);
+    void (*ocb_free)(Ocb *ocb);
+    int (*attr_lock)(Attr *attr);
+    int (*attr_unlock)(Attr *attr);
+    int (*attr_trylock)(Attr *attr);
+} OcbFuncs;
+
+typedef struct Mount {
+    unsigned int flags;
+    unsigned int conf;
+    unsigned int dev;
+    int blocksize;
+    OcbFuncs *funcs;
+    void *power;
+} Mount;
+
+OcbFuncs ocbFuncs __asm__("d_08050030") = { 5, ocbCalloc, ocbFree };
+Mount mount __asm__("d_08050018") = { 0, 0, 0, 0, &ocbFuncs };

@@ -3,7 +3,7 @@ extern "C" void *pthread_getspecific(int key);
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 extern const char sourceFileThreadData[] __asm__("s_0807770c");
-extern int hbThreadDataKey __asm__("d_080806d0");
+int hbThreadDataKey __asm__("d_080806d0");
 extern int hbThreadSlotCount __asm__("d_0807fadc");
 
 struct HBThreadData {

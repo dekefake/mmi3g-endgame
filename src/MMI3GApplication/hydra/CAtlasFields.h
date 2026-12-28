@@ -5,14 +5,16 @@
 
 #include "CGnTrace.h"
 
+typedef int SAtlasInt __attribute__((may_alias));
+
 struct SAtlasField {
-    int m_type;
-    int m_width;
-    int m_offset;
+    SAtlasInt m_type;
+    SAtlasInt m_width;
+    SAtlasInt m_offset;
 };
 
 struct SAtlasArray {
-    int m_dataOffset;
+    SAtlasInt m_dataOffset;
     SAtlasField m_count;
     unsigned m_stride;
 };

@@ -7,15 +7,15 @@
 extern "C" int strcmp(const char *a, const char *b);
 
 extern const CHBTraceInfo coreTrace __asm__("d_08080234");
-extern const char newline[] __asm__("s_08075abc");
-extern const char lineFormat[] __asm__("s_08075ac0");
-extern const char unknownThread[] __asm__("s_08075ac4");
-extern const char threadTableHead[] __asm__("s_08075938");
-extern const char threadTableLine[] __asm__("s_08075a20");
-extern const char threadTableTail[] __asm__("s_08075a48");
-extern const char threadDescription[] __asm__("s_08075a98");
-extern const char memoryUsage[] __asm__("s_08075ac8");
-extern const char ramName[] __asm__("s_08075934");
+extern const char newline[] __asm__("s_08075abc") = "\n";
+extern const char lineFormat[] __asm__("s_08075ac0") = "%s";
+extern const char unknownThread[] __asm__("s_08075ac4") = "?\??";
+extern const char threadTableHead[] __asm__("s_08075938") = "----------------------------------------------------------------------------\n mv2 pid |     OS pid | mv2 tid |     OS tid | CPU time ms | mv2 thread name\n----------------------------------------------------------------------------\n";
+extern const char threadTableLine[] __asm__("s_08075a20") = " %7d | %10d | %7d | %10d |  %10d | %s\n";
+extern const char threadTableTail[] __asm__("s_08075a48") = "----------------------------------------------------------------------------\n\n";
+extern const char threadDescription[] __asm__("s_08075a98") = "%s in %s TID(%d) from %s PID(%d)\n";
+extern const char memoryUsage[] __asm__("s_08075ac8") = "RAM available : %u kB free memory : %u kB usage %u";
+extern const char ramName[] __asm__("s_08075934") = "ram";
 
 struct CHBThreadStatus {
     unsigned short m_id;
@@ -102,7 +102,7 @@ extern const CHBTraceArg memorySample __asm__("d_08080194");
 extern const CHBTraceArg memoryFree __asm__("d_0808018c");
 extern const CHBTraceArg memoryUsed __asm__("d_08080184");
 extern const CHBTraceArg memoryPercent __asm__("d_08080164");
-extern int memorySamples __asm__("d_0807f4e4");
+int memorySamples __asm__("d_0807f4e4") = 0;
 
 struct SystemPageEntry {
     unsigned short m_offset;
@@ -126,7 +126,7 @@ struct AddressSpaceInfo {
     int m_20[3];
 };
 
-extern const SystemPage *systemPage __asm__("d_0807ffa4");
+extern const SystemPage *systemPage __asm__("_syspage_ptr");
 
 int hbThreadId() __asm__("FUN_08059818");
 CHBThreadList hbThreadList() __asm__("FUN_0804688c");

@@ -11,10 +11,10 @@
 
 #include "GIrcTypes.h"
 
-extern int ircTraceLevel __asm__("d_08074d44");
+int ircTraceLevel __asm__("d_08074d44") = 0;
 void ircTrace(const char *fmt, ...) __asm__("FUN_08067750");
 void ircError(const char *fmt, ...) __asm__("FUN_080676bc");
-extern int writeCacheSize __asm__("d_08074c00");
+int writeCacheSize __asm__("d_08074c00") = 307200;
 
 CGIrcTextFile::CGIrcTextFile(const char *name) : m_begin(0), m_position(0), m_end(0)
 {

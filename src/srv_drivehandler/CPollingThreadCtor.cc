@@ -4,7 +4,21 @@
 #include "CHBString.h"
 
 extern const CHBTraceInfo tracePollingCtor __asm__("d_08080ae4");
-extern char pollingEvents[] __asm__("d_0807fb08");
+void pollingEvent08066288() __asm__("FUN_08066288");
+void pollingEvent08066120() __asm__("FUN_08066120");
+void pollingEvent08065fb8() __asm__("FUN_08065fb8");
+void pollingEvent08065df8() __asm__("FUN_08065df8");
+void pollingEvent08065c4c() __asm__("FUN_08065c4c");
+void pollingEvent08065a64() __asm__("FUN_08065a64");
+void pollingEvent080658a8() __asm__("FUN_080658a8");
+void pollingEvent08065734() __asm__("FUN_08065734");
+struct {
+    int count;
+    void (*handlers[8])();
+} pollingEvents __asm__("d_0807fb08") = {
+    8, { pollingEvent08066288, pollingEvent08066120, pollingEvent08065fb8, pollingEvent08065df8,
+         pollingEvent08065c4c, pollingEvent08065a64, pollingEvent080658a8, pollingEvent08065734 }
+};
 
 struct PollingConfig {
     CHBString path;
@@ -66,7 +80,7 @@ CPollingThread::CPollingThread(const PollingConfig &config)
     settings.mode = config.mode;
     settings.path = config.path;
     settings.flags = config.flags;
-    settings.events = pollingEvents;
+    settings.events = (char *)&pollingEvents;
     m_wrapper->configure(settings);
     trace.info("Opening the DLL...");
     reopen();

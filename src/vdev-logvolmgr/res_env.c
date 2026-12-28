@@ -2,20 +2,22 @@
 #include <string.h>
 #include "res_env.h"
 
-extern pthread_key_t env_key __asm__("d_08070dc8");
-extern unsigned int env_flags __asm__("d_08070110");
-extern pthread_mutex_t env_mutex __asm__("d_0806e4a0");
-extern int env_sync_mode __asm__("d_0806f0a4");
-extern int env_option __asm__("d_0806f0a8");
-extern unsigned long long env_limit __asm__("d_0806c898");
-extern char env_acios_db[0x400] __asm__("d_0806c8a0");
-extern char env_dbc_utility[0x800] __asm__("d_0806cca0");
-extern char env_persistency_dir[0x800] __asm__("d_0806d4a0");
-extern char env_checkpoint_dir[0x800] __asm__("d_0806dca0");
-extern char env_repair_devices[0x800] __asm__("d_0806e8a4");
-extern char env_key_name[100] __asm__("d_0806f0ac");
-extern char env_persistent_types[0x800] __asm__("d_0806f110") __attribute__((aligned(4)));
-extern char env_script[0x800] __asm__("d_0806f910");
+pthread_key_t env_key;
+int res_recalc_blocked = 0;
+unsigned int env_flags = 0;
+char env_script[0x800] = { 0 };
+char env_persistent_types[0x800] = { 0 };
+char env_key_name[100] = { 0 };
+int env_option = 0;
+int env_sync_mode = 0;
+char env_repair_devices[0x800] = { 0 };
+pthread_mutex_t env_mutex = PTHREAD_MUTEX_INITIALIZER;
+char env_checkpoint_dir[0x800] = "/HBpersistence/lvm/checkpoints";
+char env_persistency_dir[0x800] = "/HBpersistence/lvm/persistency";
+char env_dbc_utility[0x800] = "/usr/bin/vdev-fsys-dbc";
+char env_acios_db[0x400] = "acios_db.ini";
+unsigned long long env_limit = 50000000;
+char env_config_dir[] = "";
 
 int res_env_message(int code, const char *text)
 {

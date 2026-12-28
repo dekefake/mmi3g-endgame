@@ -15,7 +15,7 @@ struct CHBChannel {
 
 extern const CHBProcess hbInvalidProcess __asm__("d_080804f8");
 extern const CHBChannel hbInvalidChannel __asm__("d_08080504");
-extern const char sourceFileAddress[] __asm__("s_08076408");
+extern const char sourceFileAddress[] __asm__("s_08076408") = "CHBServiceProxyInfo.cpp";
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c") __attribute__((noreturn));
 
 class CHBAddress {

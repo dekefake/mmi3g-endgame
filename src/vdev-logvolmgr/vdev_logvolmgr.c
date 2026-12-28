@@ -1,15 +1,18 @@
 #include <errno.h>
 #include <process.h>
+#include <pthread.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 #include <sys/slog.h>
 #include "io_resmgr.h"
 #include "lvm.h"
 #include "lvm_slog.h"
 #include "lvm_term.h"
+#include "lvm_util.h"
 #include "res_callback.h"
 #include "res_env.h"
 #include "res_filedb.h"
@@ -20,7 +23,26 @@
 #include "vdev_logvolmgr.h"
 
 extern char *__progname;
-extern unsigned char slog_level __asm__("d_0806e4c4");
+
+const char lvm_ident_text[0x100] =
+    "NAME=vdev-logvolmgr\0"
+    "DATE=2008/09/10_11-23-08_UTC\0"
+    "HOST=OEHHOBRUEGGMANN\0"
+    "USER=OBrueggmann\0"
+    "PLABEL=PL_qnx_vdev-logvolmgr_08373A\0"
+    "QNX_VERSION=632\0"
+    "QNX_LABEL=RL_qnx_os_632_PSP3_08204A\0"
+    "GCC_VERSION=3.4.4\0"
+    "CPU=sh";
+
+int lvm_running = 0;
+int lvm_argc = 0;
+int lvm_result = 0;
+int lvm_signals[] = { SIGTERM, SIGINT, SIGHUP, SIGALRM, SIGQUIT, SIGABRT, 0 };
+lvm_loglevel_t lvm_loglevel = LVM_LOG_ERROR;
+unsigned char slog_level = _SLOG_INFO;
+pthread_mutex_t lvm_mutex = PTHREAD_MUTEX_INITIALIZER;
+lvm_utility_t lvm_utilities[] = { { 0, { "qkcp", "vdev-fsys-dbc", "mount" }, "umount" } };
 
 void lvm_slogi(int code, int severity, int count, ...)
 {
@@ -42,27 +64,6 @@ void lvm_slogb(int code, int severity, void *data, int size)
     }
 }
 
-void lvm_vslog(int code, int severity, const char *fmt, va_list ap)
-{
-    int len = strlen(__progname);
-    char *text;
-    int ret;
-
-    if (severity <= slog_level) {
-        text = malloc(len + strlen(fmt) + 3);
-        if (text != NULL) {
-            strcpy(text, __progname);
-            text[len] = ':';
-            text[len + 1] = ' ';
-            strcpy(text + len + 2, fmt);
-            ret = vslogf(code, severity, text, ap);
-            free(text);
-            if (ret == -1)
-                perror("Fatal: Could not write slog event");
-        }
-    }
-}
-
 void lvm_slog(int code, int severity, const char *fmt, ...)
 {
     int len = strlen(__progname);
@@ -80,6 +81,27 @@ void lvm_slog(int code, int severity, const char *fmt, ...)
             va_start(ap, fmt);
             ret = vslogf(code, severity, text, ap);
             va_end(ap);
+            free(text);
+            if (ret == -1)
+                perror("Fatal: Could not write slog event");
+        }
+    }
+}
+
+void lvm_vslog(int code, int severity, const char *fmt, va_list ap)
+{
+    int len = strlen(__progname);
+    char *text;
+    int ret;
+
+    if (severity <= slog_level) {
+        text = malloc(len + strlen(fmt) + 3);
+        if (text != NULL) {
+            strcpy(text, __progname);
+            text[len] = ':';
+            text[len + 1] = ' ';
+            strcpy(text + len + 2, fmt);
+            ret = vslogf(code, severity, text, ap);
             free(text);
             if (ret == -1)
                 perror("Fatal: Could not write slog event");
@@ -124,6 +146,15 @@ void lvm_slog_terminated(void)
     lvm_slog(LVM_SLOG_TERMINATED | LVM_SLOG_CODE, _SLOG_INFO, "process terminated PID=0x%08X", getpid());
 }
 
+int lvm_time_ms(void)
+{
+    struct timespec ts;
+
+    if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0)
+        return -1;
+    return ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+}
+
 int lvm_check_utilities_present(void)
 {
     int ret = 0;
@@ -156,7 +187,7 @@ static inline const char *lvm_ident(const char *name)
 {
     int len = strlen(name);
     const char *p = lvm_ident_text;
-    const char *end = p + LVM_IDENT_SIZE;
+    const char *end = p + sizeof(lvm_ident_text);
 
     while (p < end && *p != '\0') {
         if (strncmp(p, name, len) == 0 && p[len] == '=')

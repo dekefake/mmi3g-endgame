@@ -966,6 +966,7 @@
 081138a0 src/io-media-nvidia/nv_descriptor.cc
 08113bc0 src/io-media-nvidia/nv_desc_parser_new.cc .gcc_except_table=0837c340
 08113cc0 src/io-media-nvidia/nv_dmx_core.cc
+08113d40 src/io-media-nvidia/nv_dmx_open.cc
 08113e60 src/io-media-nvidia/nv_dmx_close.cc
 08113fc0 src/io-media-nvidia/nv_dmx_parse.cc
 08114120 src/io-media-nvidia/nv_dmx_parse_hdr.cc
@@ -1480,6 +1481,7 @@
 08170040 src/io-media-nvidia/nv_fs_get.cc
 081700a0 src/io-media-nvidia/nv_fs_open_qnx.cc .gcc_except_table=0837c6b0
 08170720 src/io-media-nvidia/nv_file_handle_qnx.cc .gcc_except_table=0837c6b8
+081711a0 src/io-media-nvidia/nv_file_seek.cc
 08171340 src/io-media-nvidia/nv_file_read_buf.cc
 08171540 src/io-media-nvidia/nv_file_read.cc
 081715c0 src/io-media-nvidia/nv_file_buf.cc
@@ -1862,6 +1864,7 @@
 081d1700 src/io-media-nvidia/nv_h264p_mb_cavlc.cc
 081d1b80 src/io-media-nvidia/nv_h264p_mb_init.cc
 081d1ca0 src/io-media-nvidia/nv_h264p_mb_pred.cc
+081d20a0 src/io-media-nvidia/nv_h264p_mb_pred_cabac.cc
 081d2480 src/io-media-nvidia/nv_h264p_sub_mb_pred.cc
 081d27e0 src/io-media-nvidia/nv_h264p_sub_mb_pred_cabac.cc
 081d2ec0 src/io-media-nvidia/nv_h264p_resid_wrap.cc

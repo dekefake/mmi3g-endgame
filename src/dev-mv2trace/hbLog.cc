@@ -20,9 +20,9 @@ extern "C" int *__get_errno_ptr();
 extern "C" char *strerror(int err);
 extern "C" int fprintf(void *stream, const char *fmt, ...);
 
-extern const char msgPid[] __asm__("s_0804e8dc");
+extern const char msgPid[] __asm__("s_0804e8dc") = "pid %d: ";
 extern const char logData[] __asm__("d_0804e8e5");
-extern const char msgSyslogFailed[] __asm__("s_0804e8ec");
+extern const char msgSyslogFailed[] __asm__("s_0804e8ec") = "pid: %d: cannot write to syslog: %s\n";
 extern char hbStderr[] __asm__("_Stderr");
 
 void hbLogV(int module, int level, const char *fmt, va_list ap)

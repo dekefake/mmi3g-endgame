@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin-memset */
-/* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc __movstrSI12_i4=0x0804d180 __udivsi3_i4=0x0804a33c __udivdi3_i4=0x0804c428 _ZN11CTmcSegmentC1Ev=0x0826ef80 _ZN11CTmcSegmentD1Ev=0x08261ef4 */
 #pragma interface
 #include "CTmcRoadExpansion.h"
 #include "tmcTrace.h"
@@ -7,6 +7,7 @@
 extern "C" void *memset(void *target, int value, unsigned size);
 extern "C" void *memcpy(void *target, const void *source, unsigned size);
 
+extern const char textRouteSegment[] __asm__("s_0942fcdc");
 extern const char textNoSpace[] __asm__("s_0942fd10");
 extern const char textStopLayer[] __asm__("s_0942fd30");
 extern const char textStopFailed[] __asm__("s_0942fd5c");
@@ -33,6 +34,34 @@ void CTmcRoadExpansion::reset()
     m_segment = -2;
     for (unsigned i = 0; i < 10; i++)
         m_roads[i].reset();
+}
+
+void CTmcRoadExpansion::finish(CTmcOpenRoad *const road)
+{
+    CTmcSegment segment;
+    segment.m_start = road->m_start.m_segment;
+    segment.m_end = road->m_end.m_segment;
+    segment.m_road = road->m_road;
+    segment.m_startTime = road->m_start.m_distance;
+    segment.m_endTime = road->m_end.m_distance;
+    const int distance = segment.m_startTime - segment.m_endTime;
+    const unsigned time = road->m_start.m_time - road->m_end.m_time;
+    if ((distance > 0) & ((int)time > 0)) {
+        if (time <= 0x169b3d) {
+            segment.m_speed = (time * 2899 / (unsigned)distance + 2047) >> 12;
+        } else {
+            unsigned long long scaled = time;
+            scaled *= 2899;
+            scaled /= (unsigned)distance;
+            scaled += 2047;
+            scaled >>= 12;
+            segment.m_speed = scaled;
+        }
+    }
+    navTrace(&tmcDebug, textRouteSegment, 1, road->m_road.m_country, road->m_road.m_table, road->m_road.m_direction,
+             road->m_road.m_location, segment.m_start, segment.m_end, segment.m_startTime, segment.m_endTime,
+             segment.m_speed);
+    m_list->table()->add(&segment);
 }
 
 static inline int hasAny(bool a, bool b)

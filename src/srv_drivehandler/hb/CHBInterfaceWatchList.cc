@@ -61,7 +61,7 @@ public:
 
 extern CHBMutex watchLock __asm__("d_08080358");
 extern CHBList<CHBInterfaceWatch> watches __asm__("d_08080360");
-extern CHBComponentRegistry *componentRegistry __asm__("d_0807f4ec");
+CHBComponentRegistry *componentRegistry __asm__("d_0807f4ec") = 0;
 extern const CHBTraceCommand addByAddress __asm__("d_08080464");
 extern const CHBTraceParameter addThread __asm__("d_08080454");
 extern const CHBTraceParameter addProcess __asm__("d_08080444");

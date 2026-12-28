@@ -3,7 +3,7 @@
 
 #include <sys/types.h>
 
-void uptimeStart(void) __asm__("FUN_080444c0");
-_Uint64t uptimeMs(void) __asm__("FUN_08044500");
+void uptimeStart(void);
+_Uint64t uptimeMs(void);
 
 #endif

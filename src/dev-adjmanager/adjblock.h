@@ -42,17 +42,17 @@ typedef struct bios_header {
     unsigned unknown2;
 } bios_header_t;
 
-extern unsigned long adjBlock __asm__("d_0804b558");
-extern adj_header_t adjHeader __asm__("d_0804b55c");
-extern adj_vars_t adjVars __asm__("d_0804b568");
-extern unsigned long biosFlash __asm__("d_0804b598");
-extern bios_header_t biosRam __asm__("d_0804b59c");
+extern unsigned long adjBlock;
+extern adj_header_t adjHeader;
+extern adj_vars_t adjVars;
+extern unsigned long biosFlash;
+extern bios_header_t biosRam;
 
-int readBiosHeaderCrc(void) __asm__("FUN_080412e0");
-int readHeader(adj_header_t *header, unsigned addr) __asm__("FUN_08041760");
-int bcRestoreAdjustData(unsigned char *data, unsigned size, int fromRam) __asm__("FUN_08041840");
-int bcGetAdjustInfo(unsigned *start, unsigned *length) __asm__("FUN_08042220");
-int bcGetBiosPacketInfo(char *info) __asm__("FUN_08042960");
-int bcSetStart(void) __asm__("FUN_080448e0");
+int readBiosHeaderCrc(void);
+int readHeader(adj_header_t *header, unsigned addr);
+int bcRestoreAdjustData(unsigned char *data, unsigned size, int fromRam);
+int bcGetAdjustInfo(unsigned *start, unsigned *length);
+int bcGetBiosPacketInfo(char *info);
+int bcSetStart(void);
 
 #endif

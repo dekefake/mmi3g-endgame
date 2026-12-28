@@ -4,19 +4,20 @@
 #include <time.h>
 #include "lvm.h"
 
-io_obj_t *io_dir_dev_open(io_dir_t *dir, int oflag) __asm__("FUN_08043000");
-int io_dir_dev_close(io_dir_ocb_t *ocb) __asm__("FUN_08043040");
-int io_dir_dev_seek(io_dir_ocb_t *ocb, int op, long long *pos) __asm__("FUN_08043060");
-int io_dir_dev_read(io_dir_ocb_t *ocb, struct dirent *d, int nbytes) __asm__("FUN_080430c0");
-int io_dir_dev_stat(io_dir_ocb_t *ocb, struct stat *st) __asm__("FUN_08043240");
-io_dir_t *io_dir_create(void) __asm__("FUN_08043260");
-int io_dir_split_first(const char *path, char *name, const char **rest) __asm__("FUN_08043300");
-int io_dir_split_dirname(const char *path, char *name) __asm__("FUN_08043340");
-io_obj_t *io_dir_find_file(io_dir_t *dir, const char *path, int flags) __asm__("FUN_08043400");
-int io_dir_remove_file(const char *name) __asm__("FUN_08043c00");
+io_obj_t *io_dir_dev_open(io_dir_t *dir, int oflag);
+int io_dir_dev_close(io_dir_ocb_t *ocb);
+int io_dir_dev_seek(io_dir_ocb_t *ocb, int op, long long *pos);
+int io_dir_dev_read(io_dir_ocb_t *ocb, struct dirent *d, int nbytes);
+int io_dir_dev_stat(io_dir_ocb_t *ocb, struct stat *st);
+io_dir_t *io_dir_create(void);
+int io_dir_split_first(const char *path, char *name, const char **rest);
+int io_dir_split_dirname(const char *path, char *name);
+io_obj_t *io_dir_find_file(io_dir_t *dir, const char *path, int flags);
+int io_dir_remove_file(const char *name);
 
-extern int io_dir_num_files __asm__("d_08070940");
-extern io_dirent_t *io_dir_files[0x100] __asm__("d_08070944");
+io_dir_t *io_dir_root;
+int io_dir_num_files;
+io_dirent_t *io_dir_files[0x100];
 
 io_obj_t *io_dir_dev_open(io_dir_t *dir, int oflag)
 {

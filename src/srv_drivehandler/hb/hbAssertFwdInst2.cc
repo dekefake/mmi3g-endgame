@@ -1,9 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing  -fno-rerun-cse-after-loop */
-/* asmtree-syms:  */
+
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 
 
-extern const char f0805fe58[] __asm__("s_08078670");
+extern const char f0805fe58[] __asm__("s_08078670") = "CGRootServiceImpl.cpp";
 void g0805fe58(char *p) __asm__("FUN_08068c70");
 void fwd0805fe58(char *self) __asm__("FUN_0805fe58");
 
@@ -16,7 +16,7 @@ void fwd0805fe58(char *self)
         g0805fe58(p);
 }
 
-extern const char f08067410[] __asm__("s_0807ab8c");
+extern const char f08067410[] __asm__("s_0807ab8c") = "CSGDriveHandlerImpl.cpp";
 void g08067410(char *p) __asm__("FUN_08073aa0");
 void fwd08067410(char *self) __asm__("FUN_08067410");
 

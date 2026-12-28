@@ -3,7 +3,7 @@
 
 #include "GIrcLogs.h"
 
-void *ircMemcpy(void *d, const void *s, int n) __asm__("FUN_080424cc");
+void *ircMemcpy(void *d, const void *s, int n) __asm__("memcpy");
 
 static inline unsigned int swap32(unsigned int x)
 {

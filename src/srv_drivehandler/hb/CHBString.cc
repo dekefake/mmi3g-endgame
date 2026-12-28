@@ -148,9 +148,9 @@ void operator delete(void *p);
 void *operator new(unsigned size);
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 void hbCheckFailed(int line, const char *file, const char *text) __asm__("FUN_08055810");
-extern const char sourceFileString[] __asm__("s_08076aa0");
-extern const char msgBadCapacity[] __asm__("s_08076ab0");
-extern const char msgBadUtf8[] __asm__("s_08076ae0");
+extern const char sourceFileString[] __asm__("s_08076aa0") = "CHBString.cpp";
+extern const char msgBadCapacity[] __asm__("s_08076ab0") = "CHBString::addReference: Capacity %d not valid!";
+extern const char msgBadUtf8[] __asm__("s_08076ae0") = "The character sequence contains a wrong coded UTF-8 sequence !";
 
 void CHBString::release()
 {

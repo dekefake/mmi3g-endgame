@@ -22,7 +22,7 @@ C0804375c::C0804375c(short a, int b, char c, int d, short e, short f)
 }
 
 struct M0804d5c0;
-extern M0804d5c0 *map0804d5c0 __asm__("d_08075308");
+M0804d5c0 *map0804d5c0 __asm__("d_08075308") = 0;
 int indexOfKey0804d5c0(M0804d5c0 *map, const int &key) __asm__("FUN_0806c330");
 int *at0804d5c0(M0804d5c0 *map, int i) __asm__("FUN_0806bf30");
 int fallback0804d5c0() __asm__("FUN_0806bd4c");

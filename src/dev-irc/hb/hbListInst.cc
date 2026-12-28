@@ -6,7 +6,7 @@ extern "C" void *memcpy(void *dst, const void *src, unsigned int n);
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0806bc78");
 extern const char sourceFileShortList[] __asm__("s_08070534");
-extern const char sourceFileIntList[] __asm__("s_080719cc");
+extern const char sourceFileIntList[] __asm__("s_080719cc") = "CGIrcLogBase.cpp";
 
 template <> void hbListCopy<short>(short *dst, const short *src, int n)
 {

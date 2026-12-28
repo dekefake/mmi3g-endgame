@@ -29,8 +29,9 @@ struct SSignal {
 
 unsigned hbCrc32(const void *data, unsigned size) __asm__("FUN_0806a670");
 extern CHBMutex traceMutex __asm__("d_080762a4");
-extern int traceFile __asm__("d_08074ed0");
-extern CHBString (*describeProcess)(CHBString &name) __asm__("d_08074ed4");
+int traceFile __asm__("d_08074ed0") = -1;
+CHBString processInfo(CHBString &name) __asm__("FUN_0806a6a8");
+CHBString (*describeProcess)(CHBString &name) __asm__("d_08074ed4") = processInfo;
 
 void hbTraceFile(const CHBString &reason, const CHBString &directory, const CHBString &extension) __asm__("FUN_0806a724");
 

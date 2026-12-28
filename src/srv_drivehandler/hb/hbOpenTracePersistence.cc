@@ -39,13 +39,13 @@ void hbAssertFailed(int line, const char *file, const char *text) __asm__("FUN_0
 
 extern const CHBTraceInfo s_tracePersistence __asm__("d_080807b0");
 extern const CInterfaceVersion s_persistenceVersion __asm__("d_0808079c");
-extern const char managerFile[] __asm__("s_08077fd8");
-extern const char textRead[] __asm__("s_08077ff4");
-extern const char textNotOpened[] __asm__("s_08077ff8");
-extern const char textVersionFormat[] __asm__("s_08078038");
-extern const char textWrongVersion[] __asm__("s_08078058");
-extern const char textNoVersion[] __asm__("s_080780c0");
-extern const char textMissing[] __asm__("s_0807810c");
+extern const char managerFile[] __asm__("s_08077fd8") = "CHBTraceScopeManager.cpp";
+extern const char textRead[] __asm__("s_08077ff4") = "r";
+extern const char textNotOpened[] __asm__("s_08077ff8") = "Unable to load text trace persistence: %s could not be opened";
+extern const char textVersionFormat[] __asm__("s_08078038") = "HBTracePersistence %d.%d.%d\n";
+extern const char textWrongVersion[] __asm__("s_08078058") = "Unable to load text trace persistence: '%s' requires version %d.%d.%d, but current version is %d.%d.%d.";
+extern const char textNoVersion[] __asm__("s_080780c0") = "Unable to load text trace persistence: '%s' does not include version info.";
+extern const char textMissing[] __asm__("s_0807810c") = "Unable to load text trace persistence: '%s' does not exist";
 
 FILE *hbOpenTracePersistence(const char *path) __asm__("FUN_0805d6d8");
 

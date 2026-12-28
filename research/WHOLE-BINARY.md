@@ -2590,6 +2590,11 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
 - **Order inside an object**: `-fno-unit-at-a-time` writes variables and strings in source order (a function's strings with the
   function), unit-at-a-time writes variables in reverse order. `= 0` goes to `.bss` (`.data` with `-fno-zero-initialized-in-bss`); a
   global without initializer is COMMON and ends up behind all `.bss`.
+- **Order of variables, GCC 3.4 unit-at-a-time**: globals come in reverse source order, then the file's `static` ones; function-local
+  statics follow in function order (`md5.c`'s `w` and `pad`). A string that heads the file's `.rodata` ahead of the strings the first
+  function uses is a file-scope `static const char name[]`, not a macro. `char x[N] = ""` lies in `.data`, `= { 0 }` in `.bss`.
+- **A `.bss` end off its 8-byte alignment**: gas pads the section of an object with an 8-aligned variable, commons are not padded. The
+  last variable is then a common (no initializer).
 - **`-fdata-sections`**: a constant with addresses in it (an array initializer copied onto the stack) stays in plain `.data` and comes
   ahead of the file's own variables, which have a section each. Relocations of `.data` and `.data.rel*` are then in separate groups.
 - **Padding**: gas pads every section to its alignment. A table of 2-byte entries that ends on a halfword and has no gap behind it is
@@ -2615,6 +2620,28 @@ Object order goes into `src/<name>/objects.txt` when it is long, a library's exp
   changes; each step is one missing or surplus object. `--defsym <name>=<address>` for names not yet defined lets the link run before
   all of it is in source.
 - **lib1funcs members** come padded in some binaries and unpadded in others: `lib1funcs_asflags` in `tools/qnxlink.sh`.
+- **Sources grouped by topic** (dev-mv2trace: 619 functions from 63 files alternate in 400 runs): the files stay as they are.
+  `tools/regroup.py` cuts GCC's `-ffunction-sections` output into functions, strings and variables and writes them out again
+  in the order of `src/<name>/objects.txt`, as normal assembly for a normal link; `tools/hbsrc.sh` is the build part. Every
+  string and table is defined in a source, `extern const char x[] __asm__("d_<address>") = "..."` where it was only declared.
+  A new `object` starts where a string comes a second time or a byte-aligned variable is on a word boundary. `ref` lines are
+  for imports only dropped functions referred to, `+` for a thunk behind a function in the same section.
+  In a binary built without `-ffunction-sections` (dev-irc) the gaps in `.text` tell the units apart: `0900` before a 4-aligned
+  function ends an object, `0000` ends a `.gnu.linkonce` section without a pool inside one; `section` lines mark those.
+  `shared` after a string keeps it in the mergeable section, `early` places the first strings a function uses.
+- **Strings a header declares** go in a source of their own (`strings.cc`): defined where they are used, GCC folds
+  `extern const char x[]` into a literal. Strings of dropped functions are in `droppedStrings.cc`.
+- **this-adjusting thunks** come from classes with a second base (`thunks.cc`); GCC 3.4.4 crashes on one unless an ordinary function
+  precedes it in the file. `.ctors`/`.dtors` lines replace `__attribute__((constructor))`, for which C++ builds a `_GLOBAL__I_` wrapper.
+- **`.dynstr` order of a few imports at the end** (`fwrite` behind `free`) is the place of libsupc++'s `pure.o` in the link line.
+- **Constants in a source of their own**: GCC also folds `extern const int x = 63` into the functions of its file, which changes
+  their code. Compare each function's assembly before and after its data moved in; put such constants in a separate file.
+- **A class declared without its members** compiles, but its object gets 1 byte. The distance to the next variable is the real
+  size; a sized struct for it goes into one file (`hb/frameworkObjects.cc`). A gap nothing refers to is an unused object.
+- **Vtables no class in the sources emits in full** are typed constants in `vtables.cc`; a strong definition wins over the
+  weak shorter one of a class.
+- **Zero in `.data`**: HB binaries were built with `-fno-zero-initialized-in-bss`; a variable there has `= 0`, one in `.bss` has no
+  initializer. Scalars and structs of bytes lie unaligned next to each other, arrays only with `aligned(1)`.
 - **Library stubs**: `layout/so/<library>` lists names, sizes and versions in the library's order; `sdkN.sizes` holds sizes that an older
   SDK had. Imports get their size in `.dynsym` from there.
 - **Proof**: point `firmware` at a copy of the tree made of links, without the binary, build from an empty output folder for each firmware,

@@ -4,17 +4,17 @@ extern "C" void *memcpy(void *to, const void *from, unsigned size);
 extern "C" unsigned strlen(const char *text);
 extern "C" unsigned __stackavail();
 #define alloca(size) ((((size) + 3) & ~3) < __stackavail() ? __builtin_alloca(size) : 0)
-int TraceEvent(int code, ...) __asm__("FUN_080430dc");
+int TraceEvent(int code, ...) __asm__("TraceEvent");
 int hbLastError() __asm__("FUN_08058394");
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 void hbCheckFailed(int line, const char *file, const char *text) __asm__("FUN_08055810");
 unsigned hbAlignedSize(unsigned size) __asm__("FUN_08056114");
 
-extern const char kernelTraceFile[] __asm__("s_0807747c");
-extern const char notAligned[] __asm__("s_08077494");
-extern const char traceFailed[] __asm__("s_080774b8");
-extern const char dataFormat[] __asm__("s_080774d8");
-extern int traceEnabled __asm__("d_0807fa98");
+extern const char kernelTraceFile[] __asm__("s_0807747c") = "HBKernelTraceQNX.cpp";
+extern const char notAligned[] __asm__("s_08077494") = "framework events need to be aligned";
+extern const char traceFailed[] __asm__("s_080774b8") = "framework trace event failed";
+extern const char dataFormat[] __asm__("s_080774d8") = "MoCCA Data Format  ";
+int traceEnabled __asm__("d_0807fa98") = 1;
 
 void hbTraceEvent(int id, const void *data, unsigned size) __asm__("FUN_080561bc");
 void hbTraceEvent(int id, const void *data, unsigned size)

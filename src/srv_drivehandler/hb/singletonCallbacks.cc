@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-void closeDispatch(void *dispatch) __asm__("FUN_0804288c");
+void closeDispatch(void *dispatch) __asm__("dispatch_unblock");
 
 class CDeviceDispatcher {
 public:

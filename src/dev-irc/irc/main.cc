@@ -3,7 +3,7 @@ extern const char ircSourceFile[] __asm__("s_0806ed64");
 
 #include "irc.h"
 
-extern "C" int main(int argc, char **argv) __asm__("FUN_08042f3c");
+extern "C" int main(int argc, char **argv);
 int main(int argc, char **argv)
 {
     CGIrcConfig *config = ircReadConfig(argc, argv);

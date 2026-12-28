@@ -9,13 +9,13 @@ extern const nothrow_t nothrow;
 }
 
 void *operator new(__SIZE_TYPE__ size, const std::nothrow_t &) throw();
-void *fillMemory(void *to, int value, unsigned size) __asm__("FUN_0804306c");
+void *fillMemory(void *to, int value, unsigned size) __asm__("memset");
 
 extern const char errorHandlerFile[] __asm__("s_08075df0");
-extern const char cannotReply[] __asm__("s_08075e0c");
-extern const char watchdogExpired[] __asm__("s_08075e1c");
-extern const char cannotNotify[] __asm__("s_08075e60");
-extern const char invalidCommand[] __asm__("s_08075e94");
+extern const char cannotReply[] __asm__("s_08075e0c") = "cannot reply";
+extern const char watchdogExpired[] __asm__("s_08075e1c") = "watchdog warning timeout of thread %d [pid %d tid %d - %s] expired";
+extern const char cannotNotify[] __asm__("s_08075e60") = "cannot send error notification event to thread %d";
+extern const char invalidCommand[] __asm__("s_08075e94") = "received invalid command (%d)";
 
 struct CHBThreadInfo {
     int processId() const { return m_process; }
@@ -73,7 +73,7 @@ private:
 };
 
 int hbReceive(const int &channel, void *message, int size) __asm__("FUN_08057508");
-int MsgReply(int receive, int status, const void *message, int size) __asm__("FUN_080435e4");
+int MsgReply(int receive, int status, const void *message, int size) __asm__("MsgReply");
 void hbSystemError(int thread, const char *text) __asm__("FUN_08058d44") __attribute__((noreturn));
 void hbErrorLog(int thread, int level, const char *format, ...) __asm__("FUN_08059664");
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");

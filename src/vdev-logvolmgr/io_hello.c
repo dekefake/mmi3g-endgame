@@ -14,15 +14,15 @@ typedef struct io_hello {
     io_trigger_t notify;
 } io_hello_t;
 
-extern char io_hello_text[16] __asm__("d_0806c710");
+char io_hello_text[16] = "Hello World =)\n";
 
-io_obj_t *io_hello_dev_open(io_hello_t *p_iohello, int oflag) __asm__("FUN_08043d60");
-int io_hello_dev_close(io_hello_t *p_iohello) __asm__("FUN_08043e80");
-int io_hello_dev_seek(io_hello_t *p_iohello, int op, long long *pos) __asm__("FUN_08043ea0");
-int io_hello_dev_read(io_hello_t *p_iohello, void *buf, int nbytes) __asm__("FUN_08043f20");
-int io_hello_dev_notify(io_hello_t *p_iohello, io_trigger_t *notify) __asm__("FUN_08044020");
-int io_hello_dev_stat(io_hello_t *p_iohello, struct stat *p_stat) __asm__("FUN_08044060");
-int io_hello_dev_add(const char *path) __asm__("FUN_08044100");
+io_obj_t *io_hello_dev_open(io_hello_t *p_iohello, int oflag);
+int io_hello_dev_close(io_hello_t *p_iohello);
+int io_hello_dev_seek(io_hello_t *p_iohello, int op, long long *pos);
+int io_hello_dev_read(io_hello_t *p_iohello, void *buf, int nbytes);
+int io_hello_dev_notify(io_hello_t *p_iohello, io_trigger_t *notify);
+int io_hello_dev_stat(io_hello_t *p_iohello, struct stat *p_stat);
+int io_hello_dev_add(const char *path);
 
 io_obj_t *io_hello_dev_open(io_hello_t *p_iohello, int oflag)
 {
@@ -109,6 +109,6 @@ int io_hello_dev_add(const char *path)
         p_iohello->st.st_ino = (int)p_iohello;
         p_iohello->st.st_mtime = p_iohello->st.st_atime = time(NULL);
     }
-    LVM_TRACE(5, 164, "Invoking io_dir_add_file, path: %s, newfile at %p, rootdir at 0x%p\n", path, p_iohello, io_root);
-    return io_dir_add_file(io_root, p_iohello, path);
+    LVM_TRACE(5, 164, "Invoking io_dir_add_file, path: %s, newfile at %p, rootdir at 0x%p\n", path, p_iohello, io_dir_root);
+    return io_dir_add_file(io_dir_root, p_iohello, path);
 }

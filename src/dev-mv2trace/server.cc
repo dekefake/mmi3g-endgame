@@ -191,7 +191,7 @@ D08047d54::D08047d54(X08049178 *x)
     m2100 = start();
 }
 
-extern D08047d54 *instance08047f6c __asm__("d_080504c8");
+D08047d54 *instance08047f6c __asm__("d_080504c8") = 0;
 
 D08047d54 *D08047d54::instance()
 {
@@ -229,7 +229,7 @@ struct E08044668 {
 extern template class CHBSortedList<E08044668, CHBCompare<E08044668> >;
 extern template class CHBMap<E08044668, CHBCompare<E08044668>, V08044668>;
 
-extern CHBMap<E08044668, CHBCompare<E08044668>, V08044668> map08044f90 __asm__("d_080518cc");
+CHBMap<E08044668, CHBCompare<E08044668>, V08044668> map08044f90 __asm__("d_080518cc");
 extern char mutex08044f90[] __asm__("d_080518f0");
 
 void register_08044f90(int id)

@@ -16,7 +16,61 @@
 #include "tool_dbc.h"
 #include "tool_persistency.h"
 
-extern res_create_t res_filedef_on_create __asm__("d_0807011c");
+res_create_t res_filedef_on_create = NULL;
+
+int res_filedef_remove(res_filedef_t *def)
+{
+    char *path;
+
+    if (RES_BADOBJ(def))
+        return -22;
+    path = lvm_join_path(def->base.info.path, def->config.target);
+    if (path != NULL) {
+        LVM_TRACE(LVM_LOG_NOTICE, 664, "Deleting file %s\n", path);
+        if (unlink(path) != 0)
+            LVM_TRACE(LVM_LOG_NOTICE, 667, "Could not delete %s (errno=%d), removing anyway\n", path, errno);
+        tool_persistency_kill_file_bag("integrity_check", path, def->config.size);
+        free(path);
+    }
+    LVM_TRACE(LVM_LOG_INFO, 674, "Removing file definition %s\n", def->path);
+    if (unlink(def->path) != 0)
+        LVM_TRACE(LVM_LOG_NOTICE, 677, "Could not remove file definition %s\n", def->path);
+    if (tool_forced_delete_directory(def->base.info.path) != 0)
+        LVM_TRACE(LVM_LOG_NOTICE, 680, "Could not remove file definition directory %s\n", def->base.info.path);
+    if (access(def->base.info.path, R_OK) == 0)
+        return -20;
+    return 0;
+}
+
+int res_filedef_check_unclean(res_filedef_t *def)
+{
+    struct stat st;
+    char *path;
+    char *dir;
+
+    if (RES_BADOBJ(def))
+        return -22;
+    dir = strdup(def->path);
+    if (dir != NULL) {
+        path = lvm_join_path(dirname(dir), "lvm.unclean");
+        if (path != NULL) {
+            if (stat(path, &st) == 0)
+                return -1;
+            free(path);
+        }
+        free(dir);
+    }
+    return 0;
+}
+
+typedef struct res_filedef_bag {
+    long long reserved;
+    long long done;
+    long long size;
+    int crc;
+    md5_state_t md5;
+    char path[0x104];
+} res_filedef_bag_t;
 
 int res_filedef_check_chunk(int fd, off64_t offset, const void *digest, long long size)
 {
@@ -241,60 +295,6 @@ int res_filedef_check_three_chunks(res_filedef_t *def, int kbytes, int count, ch
     }
     return ret;
 }
-
-int res_filedef_remove(res_filedef_t *def)
-{
-    char *path;
-
-    if (RES_BADOBJ(def))
-        return -22;
-    path = lvm_join_path(def->base.info.path, def->config.target);
-    if (path != NULL) {
-        LVM_TRACE(LVM_LOG_NOTICE, 664, "Deleting file %s\n", path);
-        if (unlink(path) != 0)
-            LVM_TRACE(LVM_LOG_NOTICE, 667, "Could not delete %s (errno=%d), removing anyway\n", path, errno);
-        tool_persistency_kill_file_bag("integrity_check", path, def->config.size);
-        free(path);
-    }
-    LVM_TRACE(LVM_LOG_INFO, 674, "Removing file definition %s\n", def->path);
-    if (unlink(def->path) != 0)
-        LVM_TRACE(LVM_LOG_NOTICE, 677, "Could not remove file definition %s\n", def->path);
-    if (tool_forced_delete_directory(def->base.info.path) != 0)
-        LVM_TRACE(LVM_LOG_NOTICE, 680, "Could not remove file definition directory %s\n", def->base.info.path);
-    if (access(def->base.info.path, R_OK) == 0)
-        return -20;
-    return 0;
-}
-
-int res_filedef_check_unclean(res_filedef_t *def)
-{
-    struct stat st;
-    char *path;
-    char *dir;
-
-    if (RES_BADOBJ(def))
-        return -22;
-    dir = strdup(def->path);
-    if (dir != NULL) {
-        path = lvm_join_path(dirname(dir), "lvm.unclean");
-        if (path != NULL) {
-            if (stat(path, &st) == 0)
-                return -1;
-            free(path);
-        }
-        free(dir);
-    }
-    return 0;
-}
-
-typedef struct res_filedef_bag {
-    long long reserved;
-    long long done;
-    long long size;
-    int crc;
-    md5_state_t md5;
-    char path[0x104];
-} res_filedef_bag_t;
 
 int res_filedef_check_integrity(res_filedef_t *def, int checks)
 {

@@ -43,6 +43,9 @@ extern const char searchText[] __asm__("s_0981db08");
 extern const char writeCondition[] __asm__("s_0981db58");
 extern const char writeText[] __asm__("s_0981db7c");
 extern const char noWriteCacheText[] __asm__("s_0981dba0");
+extern const CGTraceInfo addInfo __asm__("d_0981dc64");
+extern const char knownCondition[] __asm__("s_0981dc18");
+extern const char knownText[] __asm__("s_0981dc24");
 
 void *operator new[](unsigned size) throw();
 
@@ -129,6 +132,26 @@ int CGdbRefCache::findInsertPos()
         }
     }
     return -1;
+}
+
+int CGdbRefCache::addItem(int twid, CGdbLineRef *references, int count)
+{
+    CGTraceScope scope(&addInfo);
+    if (count > 2)
+        return 0;
+    if (findTwid(twid) >= 0)
+        CGCHECK(2, &addInfo, 170, knownCondition, (knownText));
+    int position = findInsertPos();
+    if (position < 0 || isMissing(references))
+        return 0;
+    SGdbRefCacheItem &item = m_cache[position];
+    item.m_twid = twid;
+    item.m_isUsed = 1;
+    item.m_wasUsed = 0;
+    item.m_count = count;
+    for (int i = 0; i < count; i++)
+        item.m_references[i] = references[i];
+    return 1;
 }
 
 int CGdbRefCache::getItem(int twid, CGdbLineRef *references)

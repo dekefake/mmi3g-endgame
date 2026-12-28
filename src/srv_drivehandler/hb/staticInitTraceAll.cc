@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
-/* asmtree-syms:  */
+
 #include "CHBTrace.h"
 
 void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080507d4");
@@ -8,7 +8,7 @@ void eventInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_0805
 void eventInfoFini(const CHBTraceInfo *info) __asm__("FUN_0805b40c");
 
 extern const CHBTraceInfo trace08046b10 __asm__("d_080802f8");
-extern const char name08046b10[] __asm__("s_08075d80");
+extern const char name08046b10[] __asm__("s_08075d80") = "framework_appbase_application_HBApplication_startupError";
 void staticInit08046b10(int initialize, int priority) __asm__("FUN_08046b10");
 
 void staticInit08046b10(int initialize, int priority)
@@ -37,7 +37,7 @@ void globalFini08046b10()
 }
 
 extern const CHBTraceInfo trace0804995c __asm__("d_0808033c");
-extern const char name0804995c[] __asm__("s_0807637c");
+extern const char name0804995c[] __asm__("s_0807637c") = "framework_debugcomm_component_CHBComponentRegistry_findComponentAddress";
 void staticInit0804995c(int initialize, int priority) __asm__("FUN_0804995c");
 
 void staticInit0804995c(int initialize, int priority)
@@ -66,7 +66,7 @@ void globalFini0804995c()
 }
 
 extern const CHBTraceInfo trace0804c264 __asm__("d_080804f4");
-extern const char name0804c264[] __asm__("s_08076754");
+extern const char name0804c264[] __asm__("s_08076754") = "CHBProxyEvent";
 void staticInit0804c264(int initialize, int priority) __asm__("FUN_0804c264");
 
 void staticInit0804c264(int initialize, int priority)
@@ -95,7 +95,7 @@ void globalFini0804c264()
 }
 
 extern const CHBTraceInfo trace0804c89c __asm__("d_08080500");
-extern const char name0804c89c[] __asm__("s_080767e8");
+extern const char name0804c89c[] __asm__("s_080767e8") = "CHBComponentEvent";
 void staticInit0804c89c(int initialize, int priority) __asm__("FUN_0804c89c");
 
 void staticInit0804c89c(int initialize, int priority)
@@ -124,7 +124,7 @@ void globalFini0804c89c()
 }
 
 extern const CHBTraceInfo trace0804eec8 __asm__("d_08080610");
-extern const char name0804eec8[] __asm__("s_08076a6c");
+extern const char name0804eec8[] __asm__("s_08076a6c") = "CHBEvent";
 void staticInit0804eec8(int initialize, int priority) __asm__("FUN_0804eec8");
 
 void staticInit0804eec8(int initialize, int priority)
@@ -153,7 +153,7 @@ void globalFini0804eec8()
 }
 
 extern const CHBTraceInfo trace0805746c __asm__("d_080806c4");
-extern const char name0805746c[] __asm__("s_08077698");
+extern const char name0805746c[] __asm__("s_08077698") = "framework_core_oswrapper_HBOperatingSystem_waitForProcesses";
 void staticInit0805746c(int initialize, int priority) __asm__("FUN_0805746c");
 
 void staticInit0805746c(int initialize, int priority)
@@ -182,7 +182,7 @@ void globalFini0805746c()
 }
 
 extern const CHBTraceInfo trace0805b270 __asm__("d_08080738");
-extern const char name0805b270[] __asm__("s_08077c98");
+extern const char name0805b270[] __asm__("s_08077c98") = "IHBRuntimeInfo";
 void staticInit0805b270(int initialize, int priority) __asm__("FUN_0805b270");
 
 void staticInit0805b270(int initialize, int priority)
@@ -211,7 +211,7 @@ void globalFini0805b270()
 }
 
 extern const CHBTraceInfo trace0805f6cc __asm__("d_080807ec");
-extern const char name0805f6cc[] __asm__("s_0807847c");
+extern const char name0805f6cc[] __asm__("s_0807847c") = "CHBTimerEvent";
 void staticInit0805f6cc(int initialize, int priority) __asm__("FUN_0805f6cc");
 
 void staticInit0805f6cc(int initialize, int priority)
@@ -240,7 +240,7 @@ void globalFini0805f6cc()
 }
 
 extern const CHBTraceInfo trace08064ccc __asm__("d_08080a48");
-extern const char name08064ccc[] __asm__("s_08079f60");
+extern const char name08064ccc[] __asm__("s_08079f60") = "CConnectionStatusInfoEvent";
 void staticInit08064ccc(int initialize, int priority) __asm__("FUN_08064ccc");
 
 void staticInit08064ccc(int initialize, int priority)
@@ -269,7 +269,7 @@ void globalFini08064ccc()
 }
 
 extern const CHBTraceInfo trace08064dd0 __asm__("d_08080a4c");
-extern const char name08064dd0[] __asm__("s_08079f7c");
+extern const char name08064dd0[] __asm__("s_08079f7c") = "CDriveInfoEvent";
 void staticInit08064dd0(int initialize, int priority) __asm__("FUN_08064dd0");
 
 void staticInit08064dd0(int initialize, int priority)
@@ -284,7 +284,7 @@ void staticInit08064dd0(int initialize, int priority)
 }
 
 extern const CHBTraceInfo trace08064f48 __asm__("d_08080a54");
-extern const char name08064f48[] __asm__("s_08079f9c");
+extern const char name08064f48[] __asm__("s_08079f9c") = "CTemperatureInfoEvent";
 void staticInit08064f48(int initialize, int priority) __asm__("FUN_08064f48");
 
 void staticInit08064f48(int initialize, int priority)
@@ -313,7 +313,7 @@ void globalFini08064f48()
 }
 
 extern const CHBTraceInfo trace08064ff4 __asm__("d_08080a58");
-extern const char name08064ff4[] __asm__("s_08079fb4");
+extern const char name08064ff4[] __asm__("s_08079fb4") = "CErrorCodeInfoEvent";
 void staticInit08064ff4(int initialize, int priority) __asm__("FUN_08064ff4");
 
 void staticInit08064ff4(int initialize, int priority)
@@ -342,7 +342,7 @@ void globalFini08064ff4()
 }
 
 extern const CHBTraceInfo trace080650b8 __asm__("d_08080a5c");
-extern const char name080650b8[] __asm__("s_08079fc8");
+extern const char name080650b8[] __asm__("s_08079fc8") = "CSlotInfoEvent";
 void staticInit080650b8(int initialize, int priority) __asm__("FUN_080650b8");
 
 void staticInit080650b8(int initialize, int priority)
@@ -371,7 +371,7 @@ void globalFini080650b8()
 }
 
 extern const CHBTraceInfo trace08065164 __asm__("d_08080a60");
-extern const char name08065164[] __asm__("s_08079fd8");
+extern const char name08065164[] __asm__("s_08079fd8") = "CDiscStatusInfoEvent";
 void staticInit08065164(int initialize, int priority) __asm__("FUN_08065164");
 
 void staticInit08065164(int initialize, int priority)
@@ -386,7 +386,7 @@ void staticInit08065164(int initialize, int priority)
 }
 
 extern const CHBTraceInfo trace08065210 __asm__("d_08080a64");
-extern const char name08065210[] __asm__("s_08079ff0");
+extern const char name08065210[] __asm__("s_08079ff0") = "CMechanicalStatusInfoEvent";
 void staticInit08065210(int initialize, int priority) __asm__("FUN_08065210");
 
 void staticInit08065210(int initialize, int priority)
@@ -415,7 +415,7 @@ void globalFini08065210()
 }
 
 extern const CHBTraceInfo trace080652bc __asm__("d_08080a68");
-extern const char name080652bc[] __asm__("s_0807a00c");
+extern const char name080652bc[] __asm__("s_0807a00c") = "CDoorStatusInfoEvent";
 void staticInit080652bc(int initialize, int priority) __asm__("FUN_080652bc");
 
 void staticInit080652bc(int initialize, int priority)
@@ -444,7 +444,7 @@ void globalFini080652bc()
 }
 
 extern const CHBTraceInfo trace08069224 __asm__("d_08080b64");
-extern const char name08069224[] __asm__("s_0807b2d8");
+extern const char name08069224[] __asm__("s_0807b2d8") = "CSGDriveHandlerNotificationEvent";
 void staticInit08069224(int initialize, int priority) __asm__("FUN_08069224");
 
 void staticInit08069224(int initialize, int priority)
@@ -473,7 +473,7 @@ void globalFini08069224()
 }
 
 extern const CHBTraceInfo trace0807342c __asm__("d_08080d4c");
-extern const char name0807342c[] __asm__("s_0807de70");
+extern const char name0807342c[] __asm__("s_0807de70") = "CHBPOSIXDeviceEvent";
 void staticInit0807342c(int initialize, int priority) __asm__("FUN_0807342c");
 
 void staticInit0807342c(int initialize, int priority)

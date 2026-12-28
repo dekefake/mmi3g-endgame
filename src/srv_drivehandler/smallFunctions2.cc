@@ -261,14 +261,14 @@ unsigned char f08052ef2(const P08052ed8 *p)
     return p->m_16 ? (unsigned char)*p->m_16 : 0;
 }
 
-extern "C" int *__get_errno_ptr() __asm__("FUN_08042d78");
+extern "C" int *__get_errno_ptr() __asm__("__get_errno_ptr");
 void f08057360(int e) __asm__("FUN_08057360");
 void f08057360(int e)
 {
     *__get_errno_ptr() = e;
 }
 
-extern const char s08077b70[] __asm__("s_08077b70");
+extern const char s08077b70[] __asm__("s_08077b70") = "THBPtrVector.hpp";
 void g0805aea4(int a, const char *s, int b) __asm__("FUN_0805aea4");
 int f0805ae84(int a, int b) __asm__("FUN_0805ae84");
 int f0805ae84(int a, int b)
@@ -284,7 +284,7 @@ void f0805b0a4(int *p)
     *p = v > 0 ? v - 1 : 0;
 }
 
-extern char d08080738[] __asm__("d_08080738");
+char d08080738[4] __asm__("d_08080738");
 void *f0805b254(void *p, void *q) __asm__("FUN_0805b254");
 void *f0805b254(void *p, void *q)
 {
@@ -322,7 +322,7 @@ X0805ea64::~X0805ea64()
     m_40 = 0;
 }
 
-extern long long d080807cc __asm__("d_080807cc");
+long long d080807cc __asm__("d_080807cc");
 long long g0805ed24(int a) __asm__("FUN_0805ed24");
 void f0805ed70() __asm__("FUN_0805ed70");
 void f0805ed70()
@@ -641,7 +641,7 @@ int f08070b54(P08070b54 *p)
     return g08070e84(p->m_8);
 }
 
-extern "C" int iofunc_notify_trigger_(void *nop, int cnt, int index) __asm__("FUN_080429f8");
+extern "C" int iofunc_notify_trigger_(void *nop, int cnt, int index) __asm__("iofunc_notify_trigger");
 int f08070ee8(char *p, int index) __asm__("FUN_08070ee8");
 int f08070ee8(char *p, int index)
 {

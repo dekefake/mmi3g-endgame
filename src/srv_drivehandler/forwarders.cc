@@ -1,8 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-void target08042870(void *p) __asm__("FUN_08042870");
-void target08043210(void *p) __asm__("FUN_08043210");
-void target08043344(void *p) __asm__("FUN_08043344");
-void target080433d0(void *p) __asm__("FUN_080433d0");
+void target08042870(void *p) __asm__("getpid");
+void target08043210(void *p) __asm__("pthread_mutex_unlock");
+void target08043344(void *p) __asm__("pthread_self");
+void target080433d0(void *p) __asm__("pthread_mutex_destroy");
 void target0804382c(void *p) __asm__("FUN_0804382c");
 void target0804383c(void *p) __asm__("FUN_0804383c");
 void target08043850(void *p) __asm__("FUN_08043850");
@@ -22,9 +22,7 @@ void target0804f088(void *p) __asm__("FUN_0804f088");
 void target0804fce4(void *p) __asm__("FUN_0804fce4");
 void target080511a0(void *p) __asm__("FUN_080511a0");
 void target08053ad4(void *p) __asm__("FUN_08053ad4");
-void target08054d14(void *p) __asm__("FUN_08054d14");
 void target08054d7c(void *p) __asm__("FUN_08054d7c");
-void target08054ff8(void *p) __asm__("FUN_08054ff8");
 void target08056e10(void *p) __asm__("FUN_08056e10");
 void target080587d4(void *p) __asm__("FUN_080587d4");
 void target0805b08c(void *p) __asm__("FUN_0805b08c");
@@ -160,54 +158,6 @@ void forward08053aec(void *p) __asm__("FUN_08053aec");
 void forward08053aec(void *p)
 {
     target08053ad4(p);
-}
-
-void forward08054dcc(void *p) __asm__("FUN_08054dcc");
-void forward08054dcc(void *p)
-{
-    target08054d7c(p);
-}
-
-void forward080550a0(void *p) __asm__("FUN_080550a0");
-void forward080550a0(void *p)
-{
-    target08054ff8(p);
-}
-
-void forward080550b4(void *p) __asm__("FUN_080550b4");
-void forward080550b4(void *p)
-{
-    target08054d14(p);
-}
-
-void forward080550c8(void *p) __asm__("FUN_080550c8");
-void forward080550c8(void *p)
-{
-    target08054ff8(p);
-}
-
-void forward080550dc(void *p) __asm__("FUN_080550dc");
-void forward080550dc(void *p)
-{
-    target08054d14(p);
-}
-
-void forward080550f0(void *p) __asm__("FUN_080550f0");
-void forward080550f0(void *p)
-{
-    target08054d7c(p);
-}
-
-void forward08055104(void *p) __asm__("FUN_08055104");
-void forward08055104(void *p)
-{
-    target08054d7c(p);
-}
-
-void forward08055118(void *p) __asm__("FUN_08055118");
-void forward08055118(void *p)
-{
-    target08054d7c(p);
 }
 
 void forward08055810(void *p) __asm__("FUN_08055810");

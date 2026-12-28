@@ -25,16 +25,17 @@ typedef struct Attr {
 } Attr;
 
 extern unsigned char verbose __asm__("d_0805004c");
-extern char progname[] __asm__("d_08051a60");
-extern unsigned int deviceCount __asm__("d_08051b3c");
-extern char **devices __asm__("d_08051b38");
-extern Attr **attrs __asm__("d_08051a5c");
-extern int resmgrId __asm__("d_08051a7c");
-extern void *dispatch __asm__("d_08051b14");
-extern char resmgrAttr[] __asm__("d_08051b18");
-extern char connectFuncs[] __asm__("d_08051af0");
+char progname[28] __asm__("d_08051a60");
+unsigned int deviceCount __asm__("d_08051b3c");
+char **devices __asm__("d_08051b38");
+Attr **attrs __asm__("d_08051a5c");
+int resmgrId __asm__("d_08051a7c");
+void *dispatch __asm__("d_08051b14");
+char resmgrAttr[32] __asm__("d_08051b18");
+char connectFuncs[36] __asm__("d_08051af0");
 extern char ioFuncs[] __asm__("d_08051a80");
-extern char mountFuncs[] __asm__("d_08050018");
+typedef struct Mount Mount;
+extern Mount mount __asm__("d_08050018");
 
 int addDevice(const char *name) __asm__("FUN_08042fa4");
 
@@ -98,7 +99,7 @@ int addDevice(const char *name)
     if (verbose > 2)
         printf("%s: attaching extra pathname '%s' (#%d)\n", progname, name, deviceCount - 1);
     iofunc_attr_init(attrs[deviceCount - 1], 0x21b6, 0, 0);
-    attrs[deviceCount - 1]->mount = mountFuncs;
+    attrs[deviceCount - 1]->mount = &mount;
     attrs[deviceCount - 1]->prj.device = deviceCount - 1;
     resmgrId = resmgr_attach(dispatch, resmgrAttr, name, 0, 0, connectFuncs, ioFuncs, attrs[deviceCount - 1]);
     if (resmgrId == -1) {
