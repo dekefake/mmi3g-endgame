@@ -15770,3 +15770,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`mov #1,r1; cmp/ge r1,rX` where ours has `cmp/pl rX`** (a switch's lower bound): combine folds the 1. Test the bound ahead of the switch against a variable that
   combine cannot see through (`first = 1; __asm__("" : "+r"(first)); if (type < first) goto wrong;`) and give the first case an open lower end
   (`case -0x7fffffff - 1 ... 3:`), which takes the bound out of the switch; `wrong:` stands in the `default` arm so both share its block (`tmcAddScoutJob`).
+- One constant in the wrong scratch register: a pin alone (`register int k __asm__("r2") = 0; p->m = k;`) is folded away by cse; with `__asm__("" : "+r"(k));` between it
+  and the store it holds, and the load still reaches the delay slot (`combineManeuvers`).
