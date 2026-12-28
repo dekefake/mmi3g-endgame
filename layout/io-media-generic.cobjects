@@ -2,9 +2,6 @@
 080433e0 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=2 -redefine-sym=graph_error=cam_trackplayer_error
 08045540 src/io-media-generic/graph_class_cleanup.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_class_cleanup=cam_trackplayer_cleanup -redefine-sym=module_name=s_08084868 -redefine-sym=graphs_left=s_08084bc0
 080455a0 src/io-media-generic/graph_module_init.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_module_init=cam_trackplayer_module_init -redefine-sym=module_class=d_08084c68
-080455e0 src/io-media-generic/graph_error.c -qnx -O1 -fno-function-cse -fno-delayed-branch -DIOM_SLOT=2 -redefine-sym=graph_error=cdda_trackplayer_error
-08048e60 src/io-media-generic/graph_class_cleanup.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_class_cleanup=cdda_trackplayer_cleanup -redefine-sym=module_name=s_08084ca0 -redefine-sym=graphs_left=s_08085a90
-08048ec0 src/io-media-generic/graph_module_init.c -qnx -O1 -fno-function-cse -fno-delayed-branch -redefine-sym=graph_module_init=cdda_trackplayer_module_init -redefine-sym=module_class=d_08085b38
 08048f00 src/io-media/mediafs/mediafs_tick.c
 08049200 src/io-media/mediafs/mediafs_2wire.c
 08049820 src/io-media/mediafs/mediafs_status_thread.c
@@ -255,3 +252,4 @@ v_08090600 .cache/libgsm-1.0.10/src/table.c .data=08090600 -qnx -O2 -fno-delayed
 08082e40 $GCC_2_95_QNX_SRC/gcc/config/sh/divdi.c -qnx -nopad -O2 -fno-delayed-branch
 08082ee0 $GCC_2_95_QNX_SRC/gcc/libgcc2.c .rodata=0808eabc -Isrc/mme-becker/libgcc -I$GCC_2_95_QNX_SRC/gcc -I$GCC_2_95_QNX_SRC/gcc/config -I$GCC_2_95_QNX_SRC/include -qnx -nopad -D_PTHREADS -DIN_GCC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -Dinhibit_libc -DL_udivmoddi4 -O2 -fno-delayed-branch
 08083400 $QNX_SLOG/slog.c .bss=080913ac .data=08090d54 .rodata=0808ebbc -nopad -qnx -O2 -fdelayed-branch -msmallpools
+080455e0 src/io-media-generic/cdda_trackplayer.c .rodata=08084ca0

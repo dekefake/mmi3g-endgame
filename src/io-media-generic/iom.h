@@ -4,6 +4,9 @@
 #include <stdint.h>
 
 #define LOG_ERROR 2
+#define LOG_WARNING 3
+#define LOG_NOTICE 4
+#define LOG_INFO 5
 #define LOG_DEBUG1 6
 #define LOG_DEBUG2 7
 
@@ -11,6 +14,7 @@
 
 #define IOM_STOPPED 1
 #define IOM_PAUSED 2
+#define IOM_BUFFERING 3
 #define IOM_PLAYING 4
 
 #define IOM_ENOTSUP 48
@@ -43,7 +47,9 @@ typedef struct {
 
 typedef struct {
     uint8_t fourcc[4];
-    char pad[60];
+    char pad1[28];
+    uint32_t bitrate;
+    char pad2[28];
 } iom_audio_info_t;
 
 typedef struct {

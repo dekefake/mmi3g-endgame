@@ -1,10 +1,10 @@
 # io-media-generic link: unit section ranges, library positions on the link line (object @...), then the symbols it
 # exports and imports, newest .dynsym entry last.
 section .text 080433c0 08083800
-section .rodata 08083874 0808ebc6
+section .rodata 08083878 0808ebc6
 section .data 0808fbcc 08090d58
 section .bss 08091210 080913bc
-object @ASOUND .text 0804a7a0 0804a7a0 .rodata 08083874 08083874 .data 0808fbcc 0808fbcc .bss 08091210 08091210
+object @ASOUND .text 0804a7a0 0804a7a0 .rodata 08083878 08083878 .data 0808fbcc 0808fbcc .bss 08091210 08091210
 object @SOCKET .text 08075600 08075600
 object @LIBC .text 08083400 08083400 .rodata 0808ebbc 0808ebbc .data 08090d54 08090d54 .bss 080913ac 080913ac
 hashorder split
