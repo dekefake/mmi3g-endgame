@@ -236,6 +236,23 @@ char XMLNode::maybeAddTxT(void *pa, XMLCSTR tokenPStr)
     return 0;
 }
 
+static inline int findPosition(XMLNode::XMLNodeData *d, int index, XMLElementType xtype)
+{
+    if (index < 0) return -1;
+    int i = 0, j = (int)((index << 2) + xtype), *o = d->pOrder;
+    while (o[i] != j) i++;
+    return i;
+}
+
+int XMLNode::removeOrderElement(XMLNodeData *d, XMLElementType t, int index)
+{
+    int n = d->nChild + d->nText + d->nClear, *o = d->pOrder, i = findPosition(d, index, t);
+    memmove(o + i, o + i + 1, (n - i) * sizeof(int));
+    for (; i < n; i++)
+        if ((o[i] & 3) == (int)t) o[i] -= 4;
+    return i;
+}
+
 int XMLNode::detachFromParent(XMLNodeData *d)
 {
     XMLNode *pa = d->pParent->pChild;

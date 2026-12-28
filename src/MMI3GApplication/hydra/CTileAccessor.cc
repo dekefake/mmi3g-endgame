@@ -142,3 +142,91 @@ int CPointArrayReceiver::addPoint(unsigned short index, int x, int y, short heig
     }
     return index < m_first;
 }
+
+EAccessorType CTileAccessor::getType() const
+{
+    return AccessorTile;
+}
+
+const CTileAccessor *CTileAccessor::getTileAccessor() const
+{
+    return this;
+}
+
+unsigned CTileAccessor::getNumberOfElements() const
+{
+    return 0;
+}
+
+unsigned CTileAccessor::getNumberOfElementsOfForm(int) const
+{
+    return 0;
+}
+
+unsigned CTileAccessor::getFirstIndexOfForm(int) const
+{
+    return 0;
+}
+
+int CTileAccessor::getLastIndexOfForm(int) const
+{
+    return -1;
+}
+
+unsigned CTileAccessor::getFirstDrawnIndexOfForm(int) const
+{
+    return 0;
+}
+
+unsigned CTileAccessor::getNumberOfNamingItems() const
+{
+    return 0;
+}
+
+int CTileAccessor::getNamingItem(unsigned, void *, unsigned size, char *name, SGdbNamingItem &item) const
+{
+    if ((name && size) + 0)
+        *name = 0;
+    item.m_element = 0xffff;
+    item.m_nameKind = 0;
+    item.m_size = 0;
+    item.m_minimumScale = 0;
+    item.m_maximumScale = 0;
+    item.m_language[0] = 0;
+    item.m_count = 0;
+    return 0;
+}
+
+unsigned CTileAccessor::getNumberOfNamedElements() const
+{
+    return 0;
+}
+
+bool CTileAccessor::getNamedElement(unsigned, unsigned short &element, unsigned short &name, unsigned short *count) const
+{
+    element = 0;
+    name = 0;
+    if (count)
+        *count = 0;
+    return false;
+}
+
+unsigned CTileAccessor::getNumberOfNames(unsigned) const
+{
+    return 0;
+}
+
+NameComparator CTileAccessor::getNameComparator() const
+{
+    return 0;
+}
+
+void CTileAccessor::getOrigin(STileOrigin &origin, char &shift) const
+{
+    origin.m_x = 0;
+    origin.m_y = 0;
+    origin.m_height = 0;
+    origin.m_12 = 0;
+    origin.m_14 = 0;
+    shift = 0;
+}

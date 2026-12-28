@@ -30,6 +30,7 @@ extern const char kernelFormat[] __asm__("s_093d5654");
 extern const char tracePathOption[] __asm__("s_093d565c");
 extern const char pathFormat[] __asm__("s_093d5664");
 extern const char bootPersistentOption[] __asm__("s_093d566c");
+extern const char unknownRequestFormat[] __asm__("s_093d5674");
 extern char standardOutput[] __asm__("d_09a61098");
 extern char standardError[] __asm__("d_09a61720");
 
@@ -101,6 +102,9 @@ struct CHBTracerBase {
 
 class CHBTraceInfoRegistry {
 public:
+    void setLevel(int i, unsigned char level) __asm__("FUN_0807a1e0");
+    void setBinaryLevel(unsigned first, unsigned last, unsigned char level) __asm__("FUN_080956c0");
+    void setTextLevel(unsigned first, unsigned last, unsigned char level) __asm__("FUN_08095704");
     CHBTraceInfo *at(int i) __asm__("FUN_08095694");
     int load(const char *path) __asm__("FUN_08095484");
     int load(CHBTracePersistence *persistence, const char *name) __asm__("FUN_08095794");
@@ -123,8 +127,23 @@ public:
     const char *m_help;
 };
 
+struct CHBTraceInput {
+    int m_0;
+};
+
+class CHBTraceRequest {
+public:
+    void readShort(unsigned short &value) const __asm__("FUN_0807b6d4");
+
+    unsigned char m_type;
+    int m_data;
+    int m_8;
+    CHBTraceInput m_input;
+};
+
 class CHBTraceCommandRegistry {
 public:
+    int execute(unsigned short sequence, unsigned short index, const CHBTraceInput &input) __asm__("FUN_0807bea4");
     int count() const __asm__("FUN_0807bdb0");
     CHBTraceCommand *at(short i) __asm__("FUN_0807be7c");
 };
@@ -154,6 +173,11 @@ public:
     void connect(const char *name) __asm__("FUN_0807a540");
     void loadPersistent() __asm__("FUN_0807a7bc");
     void savePersistent() __asm__("FUN_0807a71c");
+    void dropPersistent() __asm__("FUN_0807a768");
+    void sendCommandCount() __asm__("FUN_0807a5d8");
+    void executeCommand(const CHBTraceRequest &request) __asm__("FUN_0807a848");
+    void sendSinks();
+    void handleRequest(int type, unsigned data) __asm__("FUN_0807b1f8");
     void sendProgress(int kind, int count) __asm__("FUN_0807a928");
     void sendCommands() __asm__("FUN_0807a9b0");
     void sendInfos() __asm__("FUN_0807adcc");
@@ -180,6 +204,7 @@ void hbTraceToClient(CHBTraceRecord *record) __asm__("FUN_0807ab4c");
 void hbTraceToKernel(CHBTraceRecord *record) __asm__("FUN_0807b000");
 void hbTraceToSystemLog(CHBTraceRecord *record) __asm__("FUN_0807acbc");
 void hbTraceToConsole(CHBTraceRecord *record) __asm__("FUN_0807ac58");
+void hbTraceToNowhere(CHBTraceRecord *record) __asm__("FUN_0807ad34");
 const char *hbTraceLevelName(int level) __asm__("FUN_0807ac04");
 
 static inline void setLength(CHBTraceMessage &message)
@@ -305,6 +330,102 @@ void hbTraceToClient(CHBTraceRecord *record)
         message.m_stream.writeString(record->m_text, 400, 0);
         setLength(message);
         hbTracer()->send(&message);
+    }
+}
+
+void CHBTracer::executeCommand(const CHBTraceRequest &request)
+{
+    unsigned short index = 0;
+    request.readShort(index);
+    if (index < m_commands->count()) {
+        unsigned short sequence = 0;
+        request.readShort(sequence);
+        int result = m_commands->execute(sequence, index, request.m_input);
+        CHBTraceMessage message(30, 0, 0);
+        CHBTraceStream &stream = message.m_stream;
+        stream.writeLong(m_process);
+        stream.writeLong(index);
+        stream.writeShort(sequence);
+        stream.writeShort(0);
+        stream.writeLong(result);
+        unsigned short length = stream.m_size;
+        message.m_header[2] = length;
+        message.m_header[3] = length >> 8;
+        send(&message);
+    }
+}
+
+inline void CHBTracer::sendSinks()
+{
+    CHBTraceMessage message(45, 0, 0);
+    message.m_stream.writeLong(m_process);
+    unsigned char bit = 1;
+    for (int i = 0; bit <= 8; i++) {
+        if (m_sinks[i].m_write && m_sinks[i].m_write != hbTraceToNowhere) {
+            message.m_stream.writeByte(bit);
+            message.m_stream.writeString(m_sinks[i].m_name, 400 - message.m_stream.m_size, 0);
+        }
+        bit <<= 1;
+    }
+    setLength(message);
+    send(&message);
+}
+
+void CHBTracer::handleRequest(int type, unsigned data)
+{
+    switch (type) {
+    case 1:
+        sendClient();
+        break;
+    case 4:
+        m_infos->m_20 = data != 0;
+        break;
+    case 2:
+        sendInfos();
+        break;
+    case 3:
+        m_infos->setLevel((unsigned short)data, data >> 16);
+        break;
+    case 11: {
+        int first = (short)data;
+        unsigned short range = data >> 16;
+        m_infos->setTextLevel(first, first + (range >> 8) - 1, range);
+        break;
+    }
+    case 14:
+        m_infos->setBinaryLevel((unsigned short)data, (unsigned short)data, data >> 16);
+        break;
+    case 15: {
+        int first = (short)data;
+        unsigned short range = data >> 16;
+        m_infos->setBinaryLevel(first, first + (range >> 8) - 1, range);
+        break;
+    }
+    case 7:
+        sendCommandCount();
+        break;
+    case 8:
+        sendCommands();
+        break;
+    case 16:
+        sendSinks();
+        break;
+    case 13:
+        switch (data) {
+        case 0:
+            savePersistent();
+            break;
+        case 1:
+            dropPersistent();
+            break;
+        }
+        break;
+    case 17:
+        applyArguments();
+        break;
+    default:
+        fprintf(standardError, unknownRequestFormat, type, data);
+        break;
     }
 }
 

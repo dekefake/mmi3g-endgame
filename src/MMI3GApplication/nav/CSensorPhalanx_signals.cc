@@ -128,3 +128,37 @@ int CSensorPhalanx::isGpsUsed()
     }
     return 0;
 }
+
+template <class T> static inline T magnitude(T value)
+{
+    T zero = 0;
+    return value < zero ? zero - value : value;
+}
+
+void CSensorPhalanx::setPositionTime(unsigned short time)
+{
+    m_data.m_clock++;
+    m_data.m_number++;
+    m_data.m_direction = (short)m_gpsDistance;
+    m_gpsDistance -= m_data.m_direction;
+    m_mileage += magnitude(m_data.m_direction);
+    m_data.m_way = m_mileage;
+    m_data.m_20 = 0.0f;
+    m_data.m_24 = 0.0f;
+    m_data.m_28 = 0.0f;
+    m_data.m_32 = 0.0f;
+    m_data.m_48 = 0.0f;
+    m_data.m_40 = 0.0f;
+    m_data.m_44 = 0.0f;
+    m_data.m_time = time;
+    m_data.m_speed = 0.0f;
+    onData(m_data);
+}
+
+void CSensorPhalanx::onCalibrationState(int state)
+{
+}
+
+void CSensorPhalanx::dump(const char *name, const char *data, int length)
+{
+}

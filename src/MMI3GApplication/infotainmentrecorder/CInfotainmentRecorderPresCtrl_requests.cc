@@ -10,6 +10,7 @@ void logClock(int hour, int minute, int second, unsigned char day, long long sou
 void logState(int component, int state, int value, int time, int flags) __asm__("FUN_09027ab0");
 void logMessage(int component, int level, int code, int line, int count, int flags, const char *text, int time,
                 int sequence) __asm__("FUN_09027ba0");
+void logMemoryUsage(unsigned total, unsigned free, int time, int flags) __asm__("FUN_09027cfc");
 
 void CInfotainmentRecorderPresCtrl::requestLogClock(const unsigned char &hour, const unsigned char &minute,
                                                     const unsigned char &second, const unsigned char &day,
@@ -65,4 +66,9 @@ void CInfotainmentRecorderPresCtrl::requestEnableTrigger(const int &enabled, con
         m_persistence->writeData(4, 0x3003, data);
         applyTriggers(m_triggers);
     }
+}
+
+void CInfotainmentRecorderPresCtrl::requestLogMemory(const unsigned &total, const unsigned &free)
+{
+    logMemoryUsage(total, free, 0, 0);
 }

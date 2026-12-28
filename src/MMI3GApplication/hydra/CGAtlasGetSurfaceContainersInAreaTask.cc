@@ -194,3 +194,9 @@ void CGAtlasGetSurfaceContainersInAreaTask::deliver(unsigned long long container
         m_containers.insert(m_containers.count(), 1, &element);
     }
 }
+
+bool CGAtlasGetSurfaceContainersInAreaTask::descend(unsigned long long minimum, unsigned long long maximum)
+{
+    CGnTraceNull trace;
+    return true;
+}

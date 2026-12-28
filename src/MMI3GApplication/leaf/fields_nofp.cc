@@ -85,7 +85,6 @@ int FUN_08cdd424(int a) { int t1 = *(int *)a; return t1; }
 void FUN_08cdeea8(int a) { *(int *)a = 0; }
 int FUN_08cdeed8(int a) { int t1 = *(int *)a; return t1; }
 void FUN_08cdeedc(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-extern char R_d_09828718[] __asm__("d_09828718"); void FUN_08cdf788(int a) { *(int *)a = (int)R_d_09828718; }
 void FUN_08ce4a18(int a, int b) { *(int *)(a + 8) = b; *(int *)a = 1; *(int *)(a + 4) = 0; }
 void FUN_08ce4a52(int a, int b) { *(int *)(a + 8) = b; *(int *)a = 1; *(int *)(a + 4) = 0; }
 void FUN_08ce4a8c(int a, int b) { *(int *)(a + 8) = b; *(int *)a = 1; *(int *)(a + 4) = 0; }

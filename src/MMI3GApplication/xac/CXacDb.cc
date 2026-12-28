@@ -156,7 +156,13 @@ Bool CXacDb::checkIsFree()
     return true;
 }
 
-void CXacDb::describe(char *description)
+void CXacDb::getDescription(char *description)
 {
-    sprintf(description, s_description, m_featureAmount, m_blockAmount, m_featureGroupAmount, m_level3GroupAmount);
+    if (description)
+        sprintf(description, s_description, m_featureAmount, m_blockAmount, m_featureGroupAmount, m_level3GroupAmount);
+}
+
+CHeapManagement *CXacDb::getManagement()
+{
+    return m_heap;
 }

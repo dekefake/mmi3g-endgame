@@ -108,8 +108,8 @@ public:
     virtual ~CXacDb();
     virtual int isFree();
     virtual void onRemove();
-    virtual void getDescription(char *description);
-    virtual CHeapManagement *getManagement();
+    virtual void getDescription(char *description) __asm__("FUN_08cf315c");
+    virtual CHeapManagement *getManagement() __asm__("FUN_08cf17ac");
     virtual int load(CHeapObjectBasePointer *pointer, void *context);
     static void *operator new(unsigned size, CHeapManagement *management, unsigned additional) throw()
         __asm__("FUN_080b7314");
@@ -137,7 +137,6 @@ public:
     void destroyPointers() __asm__("FUN_08cf2c18");
     Bool loadObject(CHeapObjectBasePointer *pointer, int feature) __asm__("FUN_08cf2ec8");
     Bool checkIsFree() __asm__("FUN_08cf2fb8");
-    void describe(char *description) __asm__("FUN_08cf3160");
     Bool initFeTable() __asm__("FUN_08cf31f8");
 
     CHeapManagement *m_heap;

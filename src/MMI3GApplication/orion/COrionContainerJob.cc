@@ -102,3 +102,10 @@ bool COrionContainerJob::waitJob(CMutex *unlockBefore)
     m_jobQueue->finishJob(m_jobId, 5);
     return false;
 }
+
+void COrionContainerJob::start()
+{
+    CGnTraceNull trace;
+    if (m_parent)
+        m_parent->m_childAmount++;
+}

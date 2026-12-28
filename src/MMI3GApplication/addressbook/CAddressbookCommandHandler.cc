@@ -7,6 +7,8 @@
 extern const CHBTraceInfo traceCAddressbookCommandHandlerCmdDeleteEntry __asm__("d_09cff69c");
 extern const CHBTraceInfo traceCAddressbookCommandHandlerCmdDeleteAllVoiceTags __asm__("d_09cff678");
 
+extern const CHBTraceInfo traceCAddressbookCommandHandlerCmdDeleteVoiceTags __asm__("d_09cff684");
+
 class CAddressbookCommand {
 public:
     virtual ~CAddressbookCommand();
@@ -30,6 +32,13 @@ public:
     void setEntry(const long long &id) __asm__("FUN_0888a704");
 };
 
+class CAddressbookIdList;
+
+class CAddressbookDeleteVoiceTags : public CAddressbookCommand {
+public:
+    void setEntries(const CAddressbookIdList &ids) __asm__("FUN_08888bc0");
+};
+
 class CAddressbookCommandHandlerStub {
 public:
     virtual ~CAddressbookCommandHandlerStub();
@@ -39,6 +48,7 @@ class CAddressbookCommandHandler : public CAddressbookCommandHandlerStub {
 public:
     virtual ~CAddressbookCommandHandler();
     void cmdDeleteEntry(const long long &id) __asm__("FUN_08883798");
+    void cmdDeleteVoiceTags(const CAddressbookIdList &ids) __asm__("FUN_08883824");
     void cmdDeleteAllVoiceTags() __asm__("FUN_08883874");
 
 private:
@@ -47,7 +57,7 @@ private:
     CAddressbookCommand *m_updateEntry;
     CAddressbookDeleteEntry *m_deleteEntry;
     CAddressbookCommand *m_deleteAll;
-    CAddressbookCommand *m_deleteVoiceTags;
+    CAddressbookDeleteVoiceTags *m_deleteVoiceTags;
     CAddressbookCommand *m_deleteAllVoiceTags;
     CAddressbookCommand *m_deleteAllProfileVoiceTags;
 };
@@ -77,6 +87,13 @@ void CAddressbookCommandHandler::cmdDeleteEntry(const long long &id)
     CHBTrace trace(&traceCAddressbookCommandHandlerCmdDeleteEntry);
     m_deleteEntry->setEntry(id);
     m_deleteEntry->performCommand();
+}
+
+void CAddressbookCommandHandler::cmdDeleteVoiceTags(const CAddressbookIdList &ids)
+{
+    CHBTrace trace(&traceCAddressbookCommandHandlerCmdDeleteVoiceTags);
+    m_deleteVoiceTags->setEntries(ids);
+    m_deleteVoiceTags->performCommand();
 }
 
 void CAddressbookCommandHandler::cmdDeleteAllVoiceTags()

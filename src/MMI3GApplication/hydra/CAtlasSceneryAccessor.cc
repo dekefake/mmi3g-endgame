@@ -31,3 +31,23 @@ CAtlasSceneryAccessor::~CAtlasSceneryAccessor()
     CGnTraceNull trace;
     m_level = -1;
 }
+
+unsigned long long CAtlasSceneryAccessor::getIdentifier() const
+{
+    return m_container->m_handle;
+}
+
+unsigned CAtlasSceneryAccessor::getModelCount() const
+{
+    return m_container->m_modelCount;
+}
+
+unsigned CAtlasSceneryAccessor::getPlacementCount() const
+{
+    return m_container->m_placementCount;
+}
+
+unsigned CAtlasSceneryAccessor::getGroupCount() const
+{
+    return m_container->m_groupCount;
+}

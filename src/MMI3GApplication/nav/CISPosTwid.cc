@@ -7,3 +7,8 @@ CISPosTwid &CISPosTwid::operator=(const CISPosTwid &other)
     m_isReverse = other.m_isReverse;
     return *this;
 }
+
+float CISPosXY::getX() const
+{
+    return m_x;
+}

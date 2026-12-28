@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN19CGdbRawRoutePointerC1ERKS_=0x08cbbe28 _ZN12CGdbRawRouteC1Ejt=0x08cbbe34 _ZN12CGdbRawRouteD1Ev=0x08cbbf54 _ZN12CGdbRawRouteD0Ev=0x08cbbff4 _ZTV12CGdbRawRoute=0x09823024 _ZN16CGdbRawRouteDataC1Eiii=0x08ca9240 _ZN16CGdbRawRouteDataD1Ev=0x08ca92a4 _ZN20CGdbConvRoutePointerC1Ev=0x08c901b4 _ZN17CGdbRouteTileListC1EP22CHeapObjectBasePointer=0x08cb70ec */
+/* asmtree-syms: sprintf=0x0804bf58 __movstrSI12_i4=0x0804d180 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN18CHeapObjectPointerC2ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC1ERKS_=0x08cc4888 _ZN18CHeapObjectPointerC2ER22CHeapObjectBasePointer=0x08cc48b4 _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN19CGdbRawRoutePointerC1ERKS_=0x08cbbe28 _ZN12CGdbRawRouteC1Ejt=0x08cbbe34 _ZN12CGdbRawRouteD1Ev=0x08cbbf54 _ZN12CGdbRawRouteD0Ev=0x08cbbff4 _ZTV12CGdbRawRoute=0x09823024 _ZN16CGdbRawRouteDataC1Eiii=0x08ca9240 _ZN16CGdbRawRouteDataD1Ev=0x08ca92a4 _ZN20CGdbConvRoutePointerC1Ev=0x08c901b4 _ZN17CGdbRouteTileListC1EP22CHeapObjectBasePointer=0x08cb70ec */
 #include "CGdbRawRoute.h"
 #include "CGdb.h"
 #include "CGnTrace.h"
@@ -236,4 +236,23 @@ void CGdbRawRoute::copyFrom(const CGdbRawRoute &value)
     m_lastPositionIndex = value.m_lastPositionIndex;
     m_lastPosition.m_x = value.m_lastPosition.m_x;
     m_lastPosition.m_y = value.m_lastPosition.m_y;
+}
+
+extern "C" int sprintf(char *text, const char *format, ...);
+extern const char s_rawRoute[] __asm__("s_09823158");
+
+void CGdbRawRoute::getDescription(char *description)
+{
+    if (description)
+        sprintf(description, s_rawRoute, m_data.getId(), m_data.getVectorAmount());
+}
+
+int CGdbRawRoute::getTimestamp()
+{
+    return 0;
+}
+
+void CGdbRawRoute::destroy()
+{
+    freeAllConvRoutes();
 }

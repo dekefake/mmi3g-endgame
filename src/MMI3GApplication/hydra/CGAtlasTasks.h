@@ -57,8 +57,8 @@ class COrionContainerReceiver {
 public:
     COrionContainerReceiver();
     virtual ~COrionContainerReceiver();
-    virtual void deliver(unsigned long long container) = 0;
-    virtual bool descend(unsigned long long minimum, unsigned long long maximum) = 0;
+    virtual void deliver(unsigned long long container) __asm__("FUN_08cdf7c0");
+    virtual bool descend(unsigned long long minimum, unsigned long long maximum) __asm__("FUN_08cdf7c4");
 };
 
 struct CGSurfaceModule : public CHeapObject {
@@ -111,7 +111,7 @@ public:
     virtual bool execute() __asm__("FUN_08c8fbe0");
     virtual void complete();
     virtual void deliver(unsigned long long container);
-    virtual bool descend(unsigned long long minimum, unsigned long long maximum);
+    virtual bool descend(unsigned long long minimum, unsigned long long maximum) __asm__("FUN_08c8f8c4");
     static bool create(CGAtlasController *controller, SGAtlasDatabase *database, int token, int client, unsigned layer,
                        const CHBList<SGPoint> &area, CGAtlasGetContainersInAreaTask *&task) __asm__("FUN_08c8f958");
 

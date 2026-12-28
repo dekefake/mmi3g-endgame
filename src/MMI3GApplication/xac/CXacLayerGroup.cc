@@ -208,3 +208,11 @@ CXacDataBlockPointer CXacLayerGroup::getNames(int feature, Bool loadAndWait)
     }
     return CXacDataBlockPointer(&entry->m_pointer);
 }
+
+extern const char s_layerGroup[] __asm__("s_0982bf34");
+
+void CXacLayerGroup::getDescription(char *description)
+{
+    if (description)
+        sprintf(description, s_layerGroup, m_layer, m_group);
+}

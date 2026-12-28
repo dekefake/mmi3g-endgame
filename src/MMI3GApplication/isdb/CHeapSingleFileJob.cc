@@ -80,3 +80,10 @@ void CHeapSingleFileJob::handleData(const void *data, unsigned long long offset,
     if (isFinished)
         m_jobQueue->finishJob(m_jobId, m_error ? ErrorNone : ErrorRead);
 }
+
+void CHeapSingleFileJob::invalidateDataBuffer()
+{
+    m_data = 0;
+    m_dataSize = 0;
+    m_position = 0;
+}

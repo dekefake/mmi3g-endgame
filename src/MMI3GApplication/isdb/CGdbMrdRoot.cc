@@ -260,3 +260,9 @@ void CGdbMrdRoot::Destroy()
     m_change.m_flags = 0;
     m_change.m_offset = 0;
 }
+
+unsigned CGdbMrdRoot::GetType()
+{
+    CGnTraceNull trace;
+    return ObjectTypeRoot;
+}

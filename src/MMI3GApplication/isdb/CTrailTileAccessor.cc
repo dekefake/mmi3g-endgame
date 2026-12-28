@@ -60,3 +60,43 @@ unsigned short CTrailTileAccessor::getPoints(unsigned short elementIndex, unsign
     }
     return amount;
 }
+
+int CTrailTileAccessor::isOutdated() const
+{
+    return m_content->m_version != m_version;
+}
+
+unsigned CTrailTileAccessor::getNumberOfElements() const
+{
+    return 1;
+}
+
+unsigned CTrailTileAccessor::getNumberOfElementsOfForm(int form) const
+{
+    return form == 2;
+}
+
+unsigned CTrailTileAccessor::getFirstIndexOfForm(int) const
+{
+    return 0;
+}
+
+int CTrailTileAccessor::getLastIndexOfForm(int form) const
+{
+    return form == 2 ? 0 : -1;
+}
+
+int CTrailTileAccessor::getForm(unsigned) const
+{
+    return 2;
+}
+
+unsigned CTrailTileAccessor::getFirstDrawnIndexOfForm(int) const
+{
+    return 0;
+}
+
+int CTrailTileAccessor::getLastDrawnIndexOfForm(int form) const
+{
+    return form == TElementAttributes::Kind_Trail ? 0 : -1;
+}

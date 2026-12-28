@@ -40,6 +40,11 @@ public:
     void skipPoints(int count) __asm__("FUN_092515d4");
     int getAverageExtra() const __asm__("FUN_092513b4");
     void calculateBounds() __asm__("FUN_09251be8");
+    void readPoint8(int &x, int &y) __asm__("FUN_0925174c");
+    void readPoint12(int &x, int &y) __asm__("FUN_0925176e");
+    void readFirstPackedStep(int &x, int &y) __asm__("FUN_09251944");
+    void readFirstPackedStepWithEdges(int &x, int &y) __asm__("FUN_09251968");
+    void readRectanglePoint(int &x, int &y) __asm__("FUN_09251b88");
     void readPackedPoint(int &x, int &y) __asm__("FUN_0925183c");
     void readPackedPointWithEdges(int &x, int &y) __asm__("FUN_092518a0");
     void readPackedStep(int &x, int &y) __asm__("FUN_092519a0");
@@ -61,6 +66,8 @@ private:
     static const SReader s_firstStepReaderWithEdges __asm__("d_099f503c");
     static const SReader s_noReader __asm__("d_099f5328");
     static const ReadMember s_noMember __asm__("d_099f5328");
+    static const ReadMember s_packedStep __asm__("d_099f5024");
+    static const ReadMember s_packedStepWithEdges __asm__("d_099f5034");
     static const ReadMember s_firstStep __asm__("d_099f502c");
     static const ReadMember s_firstStepWithEdges __asm__("d_099f503c");
     static const ReadMember s_reader8 __asm__("d_099f5330");

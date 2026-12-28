@@ -38,3 +38,13 @@ void CHeapMemory::getDescription(char *description)
     if (description)
         strcpy(description, s_heapMemory);
 }
+
+unsigned CHeapMemory::getMemorySize() const
+{
+    return m_size - sizeof(CHeapMemory);
+}
+
+void *CHeapMemory::getMemory()
+{
+    return this + 1;
+}

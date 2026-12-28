@@ -59,6 +59,7 @@ public:
 
 class CISLitTreeCache {
 public:
+    ~CISLitTreeCache();
     enum { TreeAmount = 2, EntryAmount = 20, VariantAmount = 2 };
 
     void clear() __asm__("FUN_08cdcff8");

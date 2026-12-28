@@ -89,6 +89,17 @@ struct CGTmcSignList {
     int m_0[12];
 };
 
+struct CGTmcChangeQueue : public CGTmcChangeList {
+    CGTmcChangeQueue();
+    ~CGTmcChangeQueue();
+    void insert(int index, int n, const CGTmcChange *changes) __asm__("FUN_0934ad4c");
+    void append(const CGTmcChange &change) { insert(count(), 1, &change); }
+
+    int m_capacity;
+    CGTmcChange *m_data;
+    CGTmcChange m_default;
+};
+
 struct CGTmcTextList {
     CGTmcTextList();
     ~CGTmcTextList();
@@ -103,6 +114,8 @@ struct CGTmcTextList {
         else
             insert(count(), 1, &value);
     }
+
+    void clear() { resize(0, CGTmcChangeQueue()); }
 
     int m_0[9];
 };

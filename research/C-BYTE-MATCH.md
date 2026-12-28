@@ -16630,3 +16630,14 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   the shifted field is `volatile`. The same fields being read again further down, and a word loaded with `mov.l` for a one-bit test, point to it too (`nvma_pack_format.cc`, `nv_spu_make_dcsq.cc`).
 - **`x << 4 | (y >> 8) & 3` stored to a byte, with `x` read by `mov.b`**: the shift alone is cast, `(unsigned char)(x << 4) | ...`; without the cast the halfword is loaded and extended.
 - **Consecutive bytes of one struct loaded through separate `mov r4,rN; add #28+i,rN`** where ours walks one pointer with `@r4+`: `-fno-regmove`; no spelling of the expression changes it.
+- **A member's offset loaded again in both copies of a loop test and used only by the body** (`mov.w =324,r2; cmp/ge; bt` ahead
+  of the loop and at its end, `mov r10,r8; add r2,r8` in the body), while the entry test still reads through the address kept
+  from before: the first cse pass ended between the two, a later one did not. A statement that runs once in front of the loop does
+  that, e.g. a scoped lock written as `for (bool isLocked = tryLock() == 0; isLocked; isLocked = false) { ... }`: its loop note ends
+  the cse block and is gone after gcse. Flags and inline lock helpers give one half of it only (`CGTmcData_directoryQueue.cc`, 13 to 0).
+- **A zero loaded into its own register well ahead of the store that uses it**: a variable that already holds 0 there and is
+  assigned again later (`int total = 0; ...; total = f();`). A zero with a single set and a single use is moved next to its use.
+- **`sub; tst` where ours has `cmp/eq`, and the difference used as a zero afterwards**: an inline compare that returns the
+  difference (`return a - b;`), tested with `== 0`.
+- **One cleanup block shared by all exits, and a later `= 0` stored from the register the error test used**: an error variable that every
+  step sets, not early returns.

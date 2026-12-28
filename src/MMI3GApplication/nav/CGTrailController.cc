@@ -439,3 +439,20 @@ void CGTrailController::requestGetSingleContainer(int session, int context, int 
     accessor.m_points = reinterpret_cast<int>(m_nextTile->points()) - m_server->pool().base();
     m_server->responseSingleContainer(session, context, reinterpret_cast<const CHydraIdList &>(accessor));
 }
+
+int CGTrailController::open(void *)
+{
+    CGTraceScope scope(0);
+    return 0;
+}
+
+int CGTrailController::close(void *)
+{
+    CGTraceScope scope(0);
+    return 0;
+}
+
+void CGTrailController::requestGetMultipleContainers(int, int, int)
+{
+    CGHydraScope scope;
+}

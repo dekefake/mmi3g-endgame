@@ -26,16 +26,6 @@ struct SGdbTileHeader {
 
 const char *sectionEnd(const SGdbTileHeader *header) __asm__("FUN_08caac34");
 
-struct SGdbNamingItem {
-    unsigned short m_element;
-    unsigned short m_nameKind;
-    unsigned m_size;
-    int m_minimumScale;
-    int m_maximumScale;
-    char m_language[4];
-    unsigned short m_count;
-};
-
 struct SGdbTmcRange {
     CGdbTmcLocation m_location;
     unsigned short m_first;
@@ -47,6 +37,11 @@ enum { TileAreas = 1, TileWays = 2, TileElements = 3, TileRoads = 4, TileBridges
 class CGdbTileAccessor : public CTileAccessor {
 public:
     CGdbTileAccessor(const void *tile, const CGdbTileElements *elements);
+    virtual unsigned getNumberOfElements() const __asm__("FUN_0924b6e8");
+    virtual unsigned getNumberOfNamingItems() const __asm__("FUN_0924ca1a");
+    virtual unsigned getNumberOfNamedElements() const __asm__("FUN_0924ca32");
+    virtual NameComparator getNameComparator() const __asm__("FUN_0924d638");
+    virtual void getOrigin(STileOrigin &origin, char &shift) const __asm__("FUN_0924ca00");
     unsigned readNumberOfLayerElements(int layer) const __asm__("FUN_0924b6f0");
     unsigned readFirstLayerElement(int layer) const __asm__("FUN_0924b784");
     int readLayerIndex(int layer) const __asm__("FUN_0924b84c");
@@ -71,7 +66,6 @@ public:
     bool readNamingItem(unsigned index, SGdbNameOptions options, unsigned size, char *name, SGdbNamingItem &item) const
         __asm__("FUN_0924d388");
 
-    int m_4;
     const SGdbTileHeader *m_tile;
     const CGdbTileElements *m_elements;
     unsigned short m_numberOfElements;

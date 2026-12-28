@@ -1,10 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
-/* asmtree-syms: _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZN18CLitPoiTilePointerC1Ev=0x08cdeea8 _ZN18CLitPoiTilePointerC1ER22CHeapObjectBasePointer=0x08cdeeb0 _ZN23CLitPoiTileSubDirectoryC1EP22CHeapObjectBasePointer=0x08cdf408 _ZN23CLitPoiTileSubDirectoryD1Ev=0x08cdf454 _ZN23CLitPoiTileSubDirectoryD0Ev=0x08cdf49c _ZTV23CLitPoiTileSubDirectory=0x09828608 */
+/* asmtree-syms: strcpy=0x08048cd0 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZN18CLitPoiTilePointerC1Ev=0x08cdeea8 _ZN18CLitPoiTilePointerC1ER22CHeapObjectBasePointer=0x08cdeeb0 _ZN23CLitPoiTileSubDirectoryC1EP22CHeapObjectBasePointer=0x08cdf408 _ZN23CLitPoiTileSubDirectoryD1Ev=0x08cdf454 _ZN23CLitPoiTileSubDirectoryD0Ev=0x08cdf49c _ZTV23CLitPoiTileSubDirectory=0x09828608 */
 #include "CLitPoiTileSubDirectory.h"
 #include "CGnTrace.h"
 
+extern "C" char *strcpy(char *target, const char *source);
+
 extern const CGnTraceContext traceSetTile __asm__("d_098286f4");
 extern const char s_indexInSubDirSizeOfLitTileSubDirectory[] __asm__("s_098286ac");
+extern const char s_subDirectory[] __asm__("s_098286dc");
 extern const char s_text[] __asm__("s_098286d8");
 
 CLitPoiTileSubDirectory::CLitPoiTileSubDirectory(CHeapObjectBasePointer *selfReference) : CHeapObject(18, selfReference)
@@ -49,4 +52,30 @@ void CLitPoiTileSubDirectory::move(CHeapObject *target)
             m_tiles[index].destroy();
     }
     CHeapObject::move(target);
+}
+
+void CLitPoiTileSubDirectory::getDescription(char *description)
+{
+    if (description)
+        strcpy(description, s_subDirectory);
+}
+
+int CLitPoiTileSubDirectory::isFree()
+{
+    int isUnreferenced = 0;
+    if (m_references == 0 && m_time != -1)
+        isUnreferenced = 1;
+    int isFree = isUnreferenced;
+    if (isFree) {
+        while (m_lowestTile < SizeOfLitTileSubDirectory && !m_tiles[m_lowestTile].m_object)
+            m_lowestTile++;
+        if (m_lowestTile < SizeOfLitTileSubDirectory)
+            isFree = 0;
+    }
+    return isFree;
+}
+
+int CLitPoiTileSubDirectory::getTimestamp()
+{
+    return CHeapObject::getTimestamp();
 }

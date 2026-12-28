@@ -25,6 +25,7 @@ class CGdbBlob : public CHeapObject {
 public:
     CGdbBlob(CGdbBlobEntry &entry);
     virtual ~CGdbBlob();
+    virtual void move(CHeapObject *target) __asm__("FUN_08cb0f18");
     virtual void getDescription(char *buffer) __asm__("FUN_08cb0ea0");
 
     char *getData() const { return m_data; }

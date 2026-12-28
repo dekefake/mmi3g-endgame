@@ -20,7 +20,7 @@ public:
     CGHeapRequest();
     virtual ~CGHeapRequest();
     virtual void request2();
-    virtual void request3();
+    virtual void begin();
     virtual int execute(CGHeapMutex *mutex);
     virtual void request5();
     virtual void request6();
@@ -41,6 +41,7 @@ class CAtlasContainerJob : public CGHeapRequest {
 public:
     CAtlasContainerJob(CGHeapReference source, unsigned long long key);
     virtual ~CAtlasContainerJob();
+    virtual void begin() __asm__("FUN_08ca7774");
     virtual int execute(CGHeapMutex *mutex);
     virtual void destroy();
     static int create(unsigned long long key, CGHeapReference source, CAtlasContainerJob *&job) __asm__("FUN_08ca79c0");

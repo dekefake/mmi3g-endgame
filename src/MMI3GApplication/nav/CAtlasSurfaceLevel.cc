@@ -87,3 +87,8 @@ int CAtlasSurfaceLevel::getTile(unsigned long long key, CGHeapReference &tile)
     CGCHECK(2, &getTileInfo, 249, falseCondition, (noEntryText));
     return 0;
 }
+
+int CAtlasSurfaceLevel::getOwner()
+{
+    return m_owner;
+}

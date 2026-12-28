@@ -33,8 +33,8 @@ class CGResource {
 public:
     CGResource(const CHBString &name, unsigned long long size);
     virtual ~CGResource();
-    virtual bool read(long long offset, unsigned length, void *buffer) = 0;
-    virtual bool read(int jobIdentifier, long long offset, unsigned length, void *buffer) = 0;
+    virtual bool read(long long offset, unsigned length, void *buffer) __asm__("FUN_080b40b0");
+    virtual bool read(int jobIdentifier, long long offset, unsigned length, void *buffer) __asm__("FUN_080b40b8");
 
     CHBString m_name;
     unsigned long long m_size;

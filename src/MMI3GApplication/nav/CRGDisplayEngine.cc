@@ -25,7 +25,8 @@ public:
     int isEmpty() const __asm__("FUN_082bf7d4");
     void clear() __asm__("FUN_082bf390");
 
-    int m_0[22];
+    int m_0[21];
+    int m_count;
 };
 
 class CRGWidgetCollector {
@@ -80,4 +81,9 @@ void CRGDisplayEngine::update(const void *state)
             m_data->update(state);
     }
     m_isChanged = 0;
+}
+
+void CRGWidgetList::clear()
+{
+    m_count = 0;
 }

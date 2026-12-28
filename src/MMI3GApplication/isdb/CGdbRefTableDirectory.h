@@ -11,11 +11,12 @@ class CGdbRefTableDirectory : public CHeapObject, public CHeapObjectLoader {
 public:
     CGdbRefTableDirectory(CHeapObjectBasePointer *pointer, int tableAmount, int firstTable, const char *initFrom, CGdb *gdb);
     virtual ~CGdbRefTableDirectory();
+    virtual int isFree() __asm__("FUN_08cb5928");
     virtual void onLoaded(CHeapJobBase *job) __asm__("FUN_08cb54d8");
     virtual void getDescription(char *description) __asm__("FUN_08cb59fc");
     virtual void move(CHeapObject *target) __asm__("FUN_08cb5984");
     virtual int load(CHeapObjectBasePointer *pointer, void *blockIndex) __asm__("FUN_08cb56dc");
-    virtual CHeapManagement *getManagement();
+    virtual CHeapManagement *getManagement() __asm__("FUN_08cb5318");
 
     static CGdbRefTableDirectory *create(CHeapObjectBasePointer *pointer, int tableAmount, int firstTable,
                                          const char *initFrom, CGdb *gdb) __asm__("FUN_08cb5398");

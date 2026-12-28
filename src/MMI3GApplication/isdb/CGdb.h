@@ -30,7 +30,7 @@ public:
 
     CGdb(CHeapManagement *management);
     virtual ~CGdb();
-    virtual void getDescription(char *description) __asm__("FUN_08cb3a5c");
+    virtual void getDescription(char *description) __asm__("FUN_08cb3a58");
 
     static bool create(CHeapManagement *management, CGdbPointer &gdb) __asm__("FUN_08cb117c");
     void close() __asm__("FUN_08cb1228");

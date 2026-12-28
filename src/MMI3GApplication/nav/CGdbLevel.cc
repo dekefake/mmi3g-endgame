@@ -111,3 +111,8 @@ int CGdbLevel::loadObject(CGHeapHandle &handle, unsigned index)
     }
     return isLoaded;
 }
+
+int CGdbLevel::getOwner()
+{
+    return m_database->owner();
+}

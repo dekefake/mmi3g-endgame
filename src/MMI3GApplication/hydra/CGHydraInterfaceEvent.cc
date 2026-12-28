@@ -38,3 +38,14 @@ void CGHydraInterfaceEvent::send(int type, int parameter, int id, int value, CHB
     event->m_target = target;
     event->send();
 }
+
+class CGHydraInterfaceNotifier {
+public:
+    virtual ~CGHydraInterfaceNotifier();
+    virtual void notify(int parameter, int id, int value, CHBEventTarget *target) __asm__("FUN_08c89964");
+};
+
+void CGHydraInterfaceNotifier::notify(int parameter, int id, int value, CHBEventTarget *target)
+{
+    CGHydraInterfaceEvent::send((int)this, parameter, id, value, target);
+}

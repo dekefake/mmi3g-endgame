@@ -19,6 +19,7 @@ public:
     void dump() __asm__("FUN_080ba098");
     void getAllocatedMemorySize(int amount, const int *times, unsigned *sizes, int *counts) __asm__("FUN_080ba1f4");
     void getFreeMemorySize(int *counts, unsigned *sizes) __asm__("FUN_080ba2c4");
+    char *getMemory() const { return m_memory; }
     int hasMemory() const { return m_memory != 0; }
 
     char *m_memory;

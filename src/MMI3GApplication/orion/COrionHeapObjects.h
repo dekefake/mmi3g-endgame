@@ -79,7 +79,7 @@ public:
 
     COrionIndex(COrionDatabase &database, COrionIndex *parent, CHeapObjectBasePointer *basePointer);
     virtual ~COrionIndex();
-    virtual int isFree();
+    virtual int isFree() __asm__("FUN_08ce19d8");
     virtual void getDescription(char *description);
     static void *operator new(unsigned size, CHeapManagement *management, unsigned additional) throw()
         __asm__("FUN_080b7314");

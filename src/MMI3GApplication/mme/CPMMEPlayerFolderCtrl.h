@@ -36,14 +36,6 @@ private:
     int m_0[7];
 };
 
-struct CFolderEntryRange {
-    int m_0[2];
-};
-
-struct CFolderEntryNames {
-    int m_0;
-};
-
 class CFolderDetailInfo;
 
 class CFolderResponses {
@@ -74,7 +66,7 @@ public:
                               const CHBString &playlistName, const CFolderPath &path, const long long &parentID);
     virtual void updatePlaylistPath(const CPlaylistEntryList &path, const CHBString &file, const long long &entryID,
                                     const long long &parentID, int flags);
-    virtual void updateSelection(const unsigned long long &entryID, const CFolderEntryRange &range, const CFolderEntryNames &names,
+    virtual void updateSelection(const long long &entryID, const long long &parentID, const CHBString &name,
                                  const CPlaylistEntryList &entries, const long long &position);
     virtual void requestTracksession(const long long &mediumID, int restart);
     virtual void responseSlot25();
@@ -393,6 +385,7 @@ public:
 
 struct SFolderSelectionEntry {
     SFolderSelectionEntry();
+    SFolderSelectionEntry &operator=(const SFolderSelectionEntry &entry) __asm__("FUN_087b8a84");
 
     long long folderID;
     long long parentID;
@@ -400,25 +393,32 @@ struct SFolderSelectionEntry {
     long long position;
 };
 
+struct SFolderSelectionItem {
+    long long fid;
+    SFolderSelectionEntry entry;
+};
+
 class CFolderSelection {
 public:
     ~CFolderSelection();
+    int count() const { return m_count; }
+    const SFolderSelectionItem &at(int index) const __asm__("FUN_087bbae4");
+    const SFolderSelectionEntry &entryAt(int index) const __asm__("FUN_087bbb1c");
+    int indexOf(const long long &fid) const __asm__("FUN_087bd3dc");
     void reset() __asm__("FUN_087bda78");
     void set(const long long &fid, const SFolderSelectionEntry &entry) __asm__("FUN_087bd69c");
 
 private:
-    int m_0[14];
+    int m_count;
+    int m_4[13];
 };
 
 class CFolderEntryCache {
 public:
     ~CFolderEntryCache();
 
-    union {
-        CFolderEntryRange m_range;
-        long long m_parentID;
-    };
-    CFolderEntryNames m_names;
+    long long m_parentID;
+    CHBString m_name;
     CPlaylistEntry m_entry;
     int m_state;
 };
@@ -504,6 +504,7 @@ public:
     virtual ~CPMMEPlayerFolderCtrl();
     virtual void selectRoot(const long long &mediaID);
     virtual void selectContent();
+    virtual void selectionChanged() __asm__("FUN_087be5d0");
     void setActive(const int &active) __asm__("FUN_087c0a64");
     void updatePlaybackModes() __asm__("FUN_087bd01c");
     void setFolderTrackSize() __asm__("FUN_087ba254");

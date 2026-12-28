@@ -29,3 +29,18 @@ CAtlasImageAccessor::~CAtlasImageAccessor()
 {
     CGnTraceNull trace;
 }
+
+EAccessorType CAtlasImageAccessor::getType() const
+{
+    return AccessorImage;
+}
+
+const CImageAccessor *CAtlasImageAccessor::getImageAccessor() const
+{
+    return this;
+}
+
+unsigned CAtlasImageAccessor::getImageCount() const
+{
+    return m_container->m_imageCount;
+}

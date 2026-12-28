@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN11CHeapObjectC1EhP22CHeapObjectBasePointer=0x080b6a9c _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN11CHeapObjectD1Ev=0x080b6c50 _ZN11CHeapObjectD0Ev=0x080b6da0 _ZTV11CHeapObject=0x093debf4 _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN15CHeapFreeObjectC1Ev=0x080b8990 */
+/* asmtree-syms: strcpy=0x08048cd0 sprintf=0x0804bf58 _ZN11CHeapObjectC1EhP22CHeapObjectBasePointer=0x080b6a9c _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN11CHeapObjectD1Ev=0x080b6c50 _ZN11CHeapObjectD0Ev=0x080b6da0 _ZTV11CHeapObject=0x093debf4 _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN15CHeapFreeObjectC1Ev=0x080b8990 */
 #include "CHeapObject.h"
 #include "CHeapManagement.h"
 #include "CHeapObjectBasePointer.h"
@@ -14,6 +14,11 @@ extern const CGnTraceContext traceAddSoftLock __asm__("d_093df044");
 extern const CGnTraceContext traceReleaseSoftLock __asm__("d_093df050");
 extern const CGnTraceContext traceMove __asm__("d_093df05c");
 extern const CGnTraceContext traceShrink __asm__("d_093df068");
+extern "C" char *strcpy(char *destination, const char *source);
+extern "C" int sprintf(char *buffer, const char *format, ...);
+
+extern const char s_userDefinedObject[] __asm__("s_093deea0");
+extern const char s_uninitializedObject[] __asm__("s_093deeb4");
 extern const char s_noSelfReference[] __asm__("s_093dec7c");
 extern const char s_destructReferenced[] __asm__("s_093dec94");
 extern const char s_destructSoftLocked[] __asm__("s_093decf4");
@@ -181,4 +186,39 @@ void CHeapObject::shrink(unsigned size)
         rest->m_next = m_next;
         m_next = rest;
     }
+}
+
+int CHeapObject::isFree()
+{
+    return m_references == 0 && m_time != -1;
+}
+
+void CHeapObject::getDescription(char *description)
+{
+    if (description) {
+        if (m_type == CHeapObjectType::UserDefined)
+            strcpy(description, s_userDefinedObject);
+        else
+            sprintf(description, s_uninitializedObject, m_type);
+    }
+}
+
+int CHeapObject::isAbandoned()
+{
+    return m_references == 0 && m_selfReference == 0 && m_time != -1;
+}
+
+void CHeapObject::destroy()
+{
+}
+
+int CHeapObject::getTimestamp()
+{
+    if (m_references == 0 && m_selfReference == 0)
+        return 0;
+    return m_time;
+}
+
+void CHeapObject::onLoaded(CHeapJobBase *)
+{
 }

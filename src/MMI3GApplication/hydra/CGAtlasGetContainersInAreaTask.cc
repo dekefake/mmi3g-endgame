@@ -50,3 +50,9 @@ CGAtlasGetContainersInAreaTask::~CGAtlasGetContainersInAreaTask()
     removeAll(m_containers);
     m_result = 0;
 }
+
+bool CGAtlasGetContainersInAreaTask::descend(unsigned long long minimum, unsigned long long maximum)
+{
+    CGnTraceNull trace;
+    return true;
+}

@@ -13,8 +13,9 @@ public:
 
     CGdbRefTableMainDirectory(int refTableAmount, int offset, int size, CGdb *gdb);
     virtual ~CGdbRefTableMainDirectory();
+    virtual void getDescription(char *description) __asm__("FUN_08cb52d0");
     virtual int load(CHeapObjectBasePointer *pointer, void *directoryIndex) __asm__("FUN_08cb4fd4");
-    virtual CHeapManagement *getManagement();
+    virtual CHeapManagement *getManagement() __asm__("FUN_08cb4c20");
 
     void freeAll() __asm__("FUN_08cb5264");
     CGdbRefTableDirectoryPointer getDirectory(int directoryIndex, int loadAndWait) __asm__("FUN_08cb4da0");

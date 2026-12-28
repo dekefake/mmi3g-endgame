@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZTV8CGLoader=0x099f12ac _ZN8CGLoaderC1Ev=0x0924612c _ZN8CGLoaderD0Ev=0x092461b0 _ZN8CGLoader6createEP15CHeapManagementR14CHeapReference=0x09246200 */
+/* asmtree-syms: _ZThn28_N8CGLoader12startLoadJobEP18CHeapSingleFileJob=0x09246428 _ZThn28_N8CGLoader20acknowledgeLoadedJobEv=0x09246560 _ZThn28_N8CGLoader17isJobAcknowledgedEv=0x092465c8 _ZThn28_N8CGLoader11isAvailableEv=0x09246634 _ZThn28_N8CGLoader10freeLoaderEv=0x0924666c _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZTV8CGLoader=0x099f12ac _ZN8CGLoaderC1Ev=0x0924612c _ZN8CGLoaderD0Ev=0x092461b0 _ZN8CGLoader6createEP15CHeapManagementR14CHeapReference=0x09246200 */
 #include "CGLoaderRequests.h"
 
 extern const CGnTraceContext traceCreate __asm__("d_099f1500");
@@ -122,4 +122,10 @@ void CGLoader::freeLoader()
 {
     CGnTraceScope trace(&traceFreeLoader);
     release();
+}
+
+int CGLoader::isAvailable()
+{
+    CGnTraceNull trace;
+    return true;
 }

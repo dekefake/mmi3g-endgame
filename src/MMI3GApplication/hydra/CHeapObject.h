@@ -10,22 +10,22 @@ class CHeapManagement;
 class CHeapObjectBasePointer;
 
 struct CHeapObjectType {
-    enum { Allocated = 1, Destroyed = 2 };
+    enum { Allocated = 1, Destroyed = 2, UserDefined = 48 };
 };
 
 class CHeapObject {
 public:
     CHeapObject(unsigned char type, CHeapObjectBasePointer *selfReference);
     virtual ~CHeapObject();
-    virtual int isFree();
-    virtual int getTimestamp();
+    virtual int isFree() __asm__("FUN_080b6a22");
+    virtual int getTimestamp() __asm__("FUN_080b7162");
     virtual int isInUse();
     virtual void move(CHeapObject *target) __asm__("FUN_080b7390");
     virtual void onRemove();
-    virtual void onLoaded(CHeapJobBase *job);
-    virtual void getDescription(char *description);
-    virtual void slot9();
-    virtual void destroy();
+    virtual void onLoaded(CHeapJobBase *job) __asm__("FUN_080b72ec");
+    virtual void getDescription(char *description) __asm__("FUN_080b710c");
+    virtual int isAbandoned() __asm__("FUN_080b7140");
+    virtual void destroy() __asm__("FUN_080b715e");
     static void *operator new(unsigned size, void *memory, unsigned memorySize) __asm__("FUN_080b6a18");
     static void *operator new(unsigned size, CHeapManagement *management, unsigned dataSize) __asm__("FUN_080b7314");
     static void operator delete(void *object) __asm__("FUN_080b6afc");
@@ -56,6 +56,8 @@ public:
 class CHeapFreeObject : public CHeapObject {
 public:
     CHeapFreeObject();
+    virtual int getTimestamp() __asm__("FUN_080b89b4");
+    virtual void getDescription(char *description) __asm__("FUN_080b89b8");
 };
 
 extern CMutex heapObjectMutex __asm__("d_09a6c110");

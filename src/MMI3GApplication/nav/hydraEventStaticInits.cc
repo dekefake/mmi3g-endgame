@@ -47,6 +47,20 @@ void staticInitGHydraTaskEvent(int initialize, int priority)
         taskEvent.destroy();
 }
 
+void initializeGHydraTaskEvent() __asm__("FUN_080b3c30");
+
+void initializeGHydraTaskEvent()
+{
+    staticInitGHydraTaskEvent(1, 0xffff);
+}
+
+void finalizeGHydraTaskEvent() __asm__("FUN_080b3c40");
+
+void finalizeGHydraTaskEvent()
+{
+    staticInitGHydraTaskEvent(0, 0xffff);
+}
+
 void staticInitGHydraResourceCheckEvent(int initialize, int priority) __asm__("FUN_080b3ee4");
 
 void staticInitGHydraResourceCheckEvent(int initialize, int priority)
@@ -55,6 +69,20 @@ void staticInitGHydraResourceCheckEvent(int initialize, int priority)
         resourceCheckEvent.construct(nameOfResourceCheckEvent);
     if (int now = priority == 0xffff && initialize == 0)
         resourceCheckEvent.destroy();
+}
+
+void initializeGHydraResourceCheckEvent() __asm__("FUN_080b3f38");
+
+void initializeGHydraResourceCheckEvent()
+{
+    staticInitGHydraResourceCheckEvent(1, 0xffff);
+}
+
+void finalizeGHydraResourceCheckEvent() __asm__("FUN_080b3f48");
+
+void finalizeGHydraResourceCheckEvent()
+{
+    staticInitGHydraResourceCheckEvent(0, 0xffff);
 }
 
 void staticInitEventLayerEvent(int initialize, int priority) __asm__("FUN_080b510c");
@@ -67,6 +95,20 @@ void staticInitEventLayerEvent(int initialize, int priority)
         layerEvent.destroy();
 }
 
+void initializeEventLayerEvent() __asm__("FUN_080b5160");
+
+void initializeEventLayerEvent()
+{
+    staticInitEventLayerEvent(1, 0xffff);
+}
+
+void finalizeEventLayerEvent() __asm__("FUN_080b5170");
+
+void finalizeEventLayerEvent()
+{
+    staticInitEventLayerEvent(0, 0xffff);
+}
+
 void staticInitEventGHydraInterfaceNotificationEvent(int initialize, int priority) __asm__("FUN_08c8a554");
 
 void staticInitEventGHydraInterfaceNotificationEvent(int initialize, int priority)
@@ -75,6 +117,20 @@ void staticInitEventGHydraInterfaceNotificationEvent(int initialize, int priorit
         gHydraInterfaceNotificationEvent.construct(nameOfGHydraInterfaceNotificationEvent);
     if (int now = priority == 0xffff && initialize == 0)
         gHydraInterfaceNotificationEvent.destroy();
+}
+
+void initializeEventGHydraInterfaceNotificationEvent() __asm__("FUN_08c8a5a8");
+
+void initializeEventGHydraInterfaceNotificationEvent()
+{
+    staticInitEventGHydraInterfaceNotificationEvent(1, 0xffff);
+}
+
+void finalizeEventGHydraInterfaceNotificationEvent() __asm__("FUN_08c8a5b8");
+
+void finalizeEventGHydraInterfaceNotificationEvent()
+{
+    staticInitEventGHydraInterfaceNotificationEvent(0, 0xffff);
 }
 
 void staticInitHydraInterfaceResponseEvent(int initialize, int priority) __asm__("FUN_08c8b4b8");
@@ -91,6 +147,20 @@ void staticInitHydraInterfaceResponseEvent(int initialize, int priority)
         responseEvent.destroy();
 }
 
+void initializeHydraInterfaceResponseEvent() __asm__("FUN_08c8b544");
+
+void initializeHydraInterfaceResponseEvent()
+{
+    staticInitHydraInterfaceResponseEvent(1, 0xffff);
+}
+
+void finalizeHydraInterfaceResponseEvent() __asm__("FUN_08c8b554");
+
+void finalizeHydraInterfaceResponseEvent()
+{
+    staticInitHydraInterfaceResponseEvent(0, 0xffff);
+}
+
 void staticInitHydraInterfaceRequestEvent(int initialize, int priority) __asm__("FUN_08c8baf4");
 
 void staticInitHydraInterfaceRequestEvent(int initialize, int priority)
@@ -105,6 +175,20 @@ void staticInitHydraInterfaceRequestEvent(int initialize, int priority)
         requestEvent.destroy();
 }
 
+void initializeHydraInterfaceRequestEvent() __asm__("FUN_08c8bb80");
+
+void initializeHydraInterfaceRequestEvent()
+{
+    staticInitHydraInterfaceRequestEvent(1, 0xffff);
+}
+
+void finalizeHydraInterfaceRequestEvent() __asm__("FUN_08c8bb90");
+
+void finalizeHydraInterfaceRequestEvent()
+{
+    staticInitHydraInterfaceRequestEvent(0, 0xffff);
+}
+
 void staticInitHydraClientVersion(int initialize, int priority) __asm__("FUN_08c8965c");
 
 void staticInitHydraClientVersion(int initialize, int priority)
@@ -115,6 +199,20 @@ void staticInitHydraClientVersion(int initialize, int priority)
         clientVersion.destroy();
 }
 
+void initializeHydraClientVersion() __asm__("FUN_08c896ac");
+
+void initializeHydraClientVersion()
+{
+    staticInitHydraClientVersion(1, 0xffff);
+}
+
+void finalizeHydraClientVersion() __asm__("FUN_08c896bc");
+
+void finalizeHydraClientVersion()
+{
+    staticInitHydraClientVersion(0, 0xffff);
+}
+
 void staticInitHydraServerVersion(int initialize, int priority) __asm__("FUN_08c8a2b8");
 
 void staticInitHydraServerVersion(int initialize, int priority)
@@ -123,4 +221,18 @@ void staticInitHydraServerVersion(int initialize, int priority)
         serverVersion.construct(1, 0);
     if (int now = priority == 0xffff && initialize == 0)
         serverVersion.destroy();
+}
+
+void initializeHydraServerVersion() __asm__("FUN_08c8a308");
+
+void initializeHydraServerVersion()
+{
+    staticInitHydraServerVersion(1, 0xffff);
+}
+
+void finalizeHydraServerVersion() __asm__("FUN_08c8a318");
+
+void finalizeHydraServerVersion()
+{
+    staticInitHydraServerVersion(0, 0xffff);
 }

@@ -297,3 +297,9 @@ void CGdbMrdTrip::Destroy()
     m_root = CGdbMrdObjectPointer();
     
 }
+
+unsigned CGdbMrdTrip::GetType()
+{
+    CGnTraceNull trace;
+    return ObjectTypeTrip;
+}

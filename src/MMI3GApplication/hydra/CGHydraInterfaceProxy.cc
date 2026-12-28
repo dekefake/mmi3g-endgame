@@ -78,3 +78,10 @@ int CGHydraInterfaceProxy::requestGetExtendedElementInformation(CGHydraInterface
     send(message);
     return m_sequence;
 }
+
+void closeProxy(CGHydraInterfaceProxy *proxy, int, int) __asm__("FUN_08093b48");
+
+void closeHydraInterface(CGHydraInterfaceProxy *proxy)
+{
+    closeProxy(proxy, 0, 0);
+}

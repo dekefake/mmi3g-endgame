@@ -37,7 +37,7 @@ class COrionContainerJob : public CHeapJob {
 public:
     COrionContainerJob(COrionDatabase &database, COrionIndex *parent);
     virtual ~COrionContainerJob();
-    virtual void start();
+    virtual void start() __asm__("FUN_08ce0cfc");
     virtual bool waitJob(CMutex *unlockBefore);
     virtual void invalidateDataBuffer();
     static void *operator new(unsigned size) throw() __asm__("FUN_0807e738");
@@ -56,7 +56,7 @@ class COrionIndexJob : public CHeapJob {
 public:
     COrionIndexJob(COrionDatabase &database, COrionIndex *parent);
     virtual ~COrionIndexJob();
-    virtual void start();
+    virtual void start() __asm__("FUN_08ce1240");
     virtual bool waitJob(CMutex *unlockBefore);
     virtual void invalidateDataBuffer();
     static void *operator new(unsigned size) throw() __asm__("FUN_0807e738");

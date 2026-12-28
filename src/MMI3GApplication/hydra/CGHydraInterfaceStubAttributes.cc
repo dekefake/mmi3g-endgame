@@ -205,3 +205,11 @@ bool SGMatchedPosition::operator==(const SGMatchedPosition &other) const
     return m_valid == other.m_valid && m_4 == other.m_4 && m_8 == other.m_8 && m_24 == other.m_24
         && m_28 == other.m_28 && m_68 == other.m_68 && m_76 == other.m_76;
 }
+
+void CGHydraInterfaceStub::onClientAdded(int client)
+{
+}
+
+void CGHydraInterfaceStub::onClientRemoved(int client)
+{
+}

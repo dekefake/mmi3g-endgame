@@ -27,7 +27,8 @@ public:
     CGdbRefTable(CHeapObjectBasePointer *pointer, char levelAmount, char formatVersion, int isExternal,
                  unsigned short blockNumber);
     virtual ~CGdbRefTable();
-
+    virtual void move(CHeapObject *target) __asm__("FUN_08cb5cbc");
+    virtual void getDescription(char *description) __asm__("FUN_08cb6504");
     virtual void onLoaded(CHeapJobBase *job) __asm__("FUN_08cb5b14");
 
     unsigned char *getData() __asm__("FUN_08cb6524");

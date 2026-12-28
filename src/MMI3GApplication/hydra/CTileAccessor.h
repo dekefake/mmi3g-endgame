@@ -3,8 +3,11 @@
 
 #pragma interface
 
+#include "CAtlasFields.h"
 #include "CGHydraInterface.h"
 #include "CGnTrace.h"
+
+struct SGdbMapPoint;
 
 struct STilePoint {
     int m_x;
@@ -13,6 +16,28 @@ struct STilePoint {
     short m_12;
     unsigned short m_identifier;
 };
+
+struct STileOrigin {
+    int m_x;
+    int m_y;
+    int m_height;
+    short m_12;
+    short m_14;
+};
+
+struct SGdbNamingItem {
+    unsigned short m_element;
+    unsigned short m_nameKind;
+    unsigned m_size;
+    int m_minimumScale;
+    int m_maximumScale;
+    char m_language[4];
+    unsigned short m_count;
+};
+
+struct SGdbNameReference;
+
+typedef int (*NameComparator)(const SGdbNameReference &first, const SGdbNameReference &second);
 
 struct STileRect {
     void clear() __asm__("FUN_092467c8");
@@ -90,49 +115,51 @@ public:
     STilePoint *m_points;
 };
 
-class CTileAccessor {
+class CTileAccessor : public CAtlasAccessorBase {
 public:
     CTileAccessor();
     virtual ~CTileAccessor();
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
-    virtual void slot8() = 0;
-    virtual void slot9() = 0;
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void slot12() = 0;
-    virtual void slot13() = 0;
-    virtual unsigned getNumberOfElements() const;
-    virtual void slot15() = 0;
-    virtual void slot16() = 0;
-    virtual void slot17() = 0;
+    virtual EAccessorType getType() const __asm__("FUN_09246850");
+    virtual const CTileAccessor *getTileAccessor() const __asm__("FUN_09246854");
+    virtual unsigned getNumberOfElements() const __asm__("FUN_09246858");
+    virtual unsigned getNumberOfElementsOfForm(int form) const __asm__("FUN_0924685c");
+    virtual unsigned getFirstIndexOfForm(int form) const __asm__("FUN_09246860");
+    virtual int getLastIndexOfForm(int form) const __asm__("FUN_09246864");
     virtual int getForm(unsigned elementIndex) const;
-    virtual void slot19() = 0;
-    virtual void slot20() = 0;
-    virtual void slot21() = 0;
-    virtual void slot22() = 0;
-    virtual void slot23() = 0;
+    virtual unsigned getFirstDrawnIndexOfForm(int form) const __asm__("FUN_092468ec");
+    virtual int getLastDrawnIndexOfForm(int form) const __asm__("FUN_092468f0");
+    virtual unsigned getNumberOfNamingItems() const __asm__("FUN_09246900");
+    virtual int getNamingItem(unsigned index, void *options, unsigned size, char *name, SGdbNamingItem &item) const
+        __asm__("FUN_09246904");
+    virtual unsigned getNumberOfNamedElements() const __asm__("FUN_09246938");
     virtual bool getNamedElement(unsigned index, unsigned short &element, unsigned short &name,
-                                 unsigned short *count) const = 0;
-    virtual void slot25() = 0;
+                                 unsigned short *count) const __asm__("FUN_0924693c");
+    virtual unsigned getNumberOfNames(unsigned elementIndex) const __asm__("FUN_0924694e");
     virtual int getDisplayName(unsigned elementIndex, unsigned nameIndex, void *context, unsigned size, char *name,
                                unsigned short *type, bool *isLast) const;
-    virtual void slot27() = 0;
+    virtual NameComparator getNameComparator() const __asm__("FUN_09246a0c");
     virtual void getBasicAttributes(unsigned elementIndex, STileBasicAttributes &attributes) const;
     virtual int getExtendedAttribute(unsigned elementIndex) const;
     virtual void getBoundings(unsigned elementIndex, STileRect &rect) const;
     virtual unsigned getNumberOfPoints(unsigned elementIndex) const;
     virtual unsigned getPoints(unsigned elementIndex, unsigned short first, unsigned step,
                                IPointsReceiver &receiver) const;
-    virtual void slot33() = 0;
+    virtual void getOrigin(STileOrigin &origin, char &shift) const __asm__("FUN_09246d0c");
     virtual unsigned getTmcRanges(unsigned elementIndex) const;
 
     unsigned readPoints(unsigned elementIndex, unsigned short first, unsigned step, unsigned short size,
                               STilePoint *points) const;
+};
+
+class CRouteTileAccessor : public CTileAccessor {
+public:
+    CRouteTileAccessor();
+    virtual ~CRouteTileAccessor();
+    virtual EAccessorType getType() const __asm__("FUN_093c2f70");
+    virtual const CRouteTileAccessor *getRouteTileAccessor() const __asm__("FUN_093c2f74");
+    virtual int findPosition(unsigned vectorIndex, STilePoint &position, unsigned short &line, unsigned short &first,
+                             unsigned short &last, SGdbMapPoint *mapPosition) const __asm__("FUN_093c2f78");
+    virtual void getVectorRange(int &first, int &last) const __asm__("FUN_093c2f7c");
 };
 
 #endif

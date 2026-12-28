@@ -38,7 +38,7 @@ inline int isOutside(int index, int last)
     return index < 0 | index > last;
 }
 
-int CGdbRawRouteContent::moveAlong(unsigned id, int isExact, int first, int x, int y, int distance, int isOnRoute, int *const movedIndex, int *const movedX, int *const movedY)
+int CGdbRawRouteContent::moveAlong(unsigned id, int isExact, int first, int x, int y, int distance, int isOnRoute, int *const movedIndex, int *const movedX, int *const movedY) const
 {
     CGHydraScope scope;
     int index = first;

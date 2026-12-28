@@ -30,7 +30,7 @@ public:
                              const char *format, __builtin_va_list arguments) = 0;
     virtual void traceContext(double time, const CGnTraceContext &context, const CGnThreadInfo *thread,
                               unsigned depth) = 0;
-    virtual bool isEnabled(int level) = 0;
+    virtual bool isEnabled(int level) __asm__("FUN_080b5b24");
 };
 
 void openTrace() __asm__("FUN_080b57bc");

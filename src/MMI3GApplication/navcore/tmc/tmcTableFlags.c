@@ -1,4 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
+#include "tmcTableCursor.h"
 #include "tmcTableFlags.h"
 
 int countBits(const void *data, unsigned size, unsigned limit) __asm__("FUN_08edb590");
@@ -122,8 +123,9 @@ typedef struct TmcRangeKey {
     char m_reserved0;
     unsigned char m_country;
     unsigned char m_table;
-    char m_reserved3[3];
-    char m_byTable;
+    char m_reserved3[2];
+    unsigned char m_version;
+    unsigned char m_byTable;
     char m_reserved7;
     union {
         unsigned m_range;
@@ -136,7 +138,7 @@ typedef struct TmcRangeKey {
 
 typedef struct TmcRangeSource {
     int m_value;
-    int m_reserved4;
+    int m_time;
     TmcTableList m_tables;
 } TmcRangeSource;
 
@@ -151,4 +153,33 @@ int tmcKeyCovers(const TmcRangeSource *source, const TmcRangeKey *const key)
     if (key->m_last >= source->m_value && source->m_value >= key->m_first)
         return 1;
     return 0;
+}
+
+int tmcDayNumber(void) __asm__("FUN_08261eb4");
+int tmcMilliseconds(void) __asm__("FUN_08e882c4");
+int tmcIsNewer(unsigned flags, unsigned newFlags) __asm__("FUN_0825635c");
+int tmcIsTableIncluded(const TmcTableFlags *table) __asm__("FUN_0825638c");
+void tmcLoadRangeSource(TmcRangeSource *source) __asm__("FUN_082563a0");
+
+void tmcLoadRangeSource(TmcRangeSource *source)
+{
+    TmcTableCursor cursor;
+    source->m_value = tmcDayNumber();
+    source->m_time = tmcMilliseconds();
+    if (source->m_time == -1)
+        source->m_time = 0;
+    source->m_tables.m_count = 0;
+    tmcOpenTables(&cursor);
+    while (tmcNextTable(&cursor)) {
+        const TmcRangeKey *key = (const TmcRangeKey *)&cursor.m_record;
+        if (key->m_byTable == 1) {
+            tmcSetTableFlags(&source->m_tables, key->m_country, key->m_table, ~key->m_version, tmcIsNewer);
+        } else if (key->m_byTable == 2) {
+            if (key->m_last < source->m_value || source->m_value < key->m_first)
+                tmcSetTableFlags(&source->m_tables, key->m_country, key->m_table, ~key->m_version, tmcIsNewer);
+            else
+                tmcSetTableFlags(&source->m_tables, key->m_country, key->m_table, key->m_version + 1, tmcIsNewer);
+        }
+    }
+    tmcFilterTables(&source->m_tables, tmcIsTableIncluded);
 }

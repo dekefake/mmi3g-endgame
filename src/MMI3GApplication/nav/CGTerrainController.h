@@ -222,6 +222,7 @@ public:
     CGTerrainController(CGHydraServer *server);
     virtual ~CGTerrainController();
     static int create(CGHydraServer *server, CGTerrainController *&controller) __asm__("FUN_08ca0bd8");
+    int close(CSoarResource *resource) __asm__("FUN_08ca0828");
     int addResource(const CSoarResource &resource) __asm__("FUN_08ca0210");
     int readHeader(const CSoarResource &resource) __asm__("FUN_08c9fef4");
     void requestGetSingleContainer(int session, int context, int layer, unsigned long long container) __asm__("FUN_08ca0d20");

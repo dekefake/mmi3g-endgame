@@ -130,3 +130,9 @@ void CGdbMrdObject::Destroy()
     m_change.m_flags = 0;
     m_change.m_offset = 0;
 }
+
+unsigned CGdbMrdObject::GetType()
+{
+    CGnTraceNull trace;
+    return 0;
+}

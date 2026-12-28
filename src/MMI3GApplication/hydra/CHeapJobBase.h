@@ -17,7 +17,7 @@ public:
     virtual void start() = 0;
     virtual bool waitJob(CMutex *unlockBefore) __asm__("FUN_080b7ea4");
     virtual void finish(int error) __asm__("FUN_080b7fb0");
-    virtual void invalidateDataBuffer() = 0;
+    virtual void invalidateDataBuffer() __asm__("FUN_080b7ea0");
 
     unsigned short m_jobId;
     int m_isFree;

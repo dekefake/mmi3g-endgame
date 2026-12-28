@@ -43594,22 +43594,6 @@ void f_0929df10(int a0)
     FUN_0807970c_v((int)fr);
 }
 
-int f_0929fd88(void) __asm__("FUN_0929fd88");
-int f_0929fd88(void)
-{
-    int t1;
-    FUN_08084cfc_v(306, (int)d_09a00ed4);
-    t1 = F((int)d_09d88e84, 0, char);
-    if (!(F((int)d_09d88e84, 0, char) == 0))
-        goto L2;
-    F((int)d_09d88e8c, 0, int) = t1;
-    F((int)d_09d88e8c, 4, int) = t1;
-    F((int)d_09d88e84, 0, char) = 1;
-    FUN_0804bfac(153746808);
-L2:
-    return (int)d_09d88e8c;
-}
-
 void f_092a0b4c(int a0) __asm__("FUN_092a0b4c");
 void f_092a0b4c(int a0)
 {

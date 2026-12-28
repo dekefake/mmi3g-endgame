@@ -117,6 +117,7 @@ public:
     virtual void release(CGMapNameDrawContext *context) __asm__("FUN_0929911c");
     virtual void resetImages(CGMapNameDrawContext *context) __asm__("FUN_092991d0");
     virtual int releaseImages(CGMapNameContext *view, const SGMapNamePoint &offset, CGMapNameDrawContext *context, void *target, int mode);
+    virtual void location(SGMapNameLocation &location) __asm__("FUN_09299d58");
     virtual int isSame(const SGMapTmcMessageSource &source) __asm__("FUN_09299cb4");
     virtual int place(CGMapNameContext *view, int changes, CGMapNameDrawContext *context, int mode) __asm__("FUN_09299b08");
     virtual int collect(CGMapNameContext *view, CGMapNameContext *faceView, const SGMapNamePoint &point, int radius, CGMapObjectSelection *hits) __asm__("FUN_09299d94");

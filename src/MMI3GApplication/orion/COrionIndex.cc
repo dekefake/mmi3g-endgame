@@ -140,3 +140,11 @@ Bool COrionIndex::getContainer(UInt64 container, COrionContainerPointer &pointer
     }
     return false;
 }
+
+int COrionIndex::isFree()
+{
+    int isFree = 0;
+    if (m_references == 0 && m_time != -1 && m_childAmount == 0)
+        isFree = 1;
+    return isFree;
+}

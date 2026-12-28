@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer */
-/* asmtree-syms: _ZN11CGdbClusterD0Ev=0x08caee04 _ZN11CGdbClusterD1Ev=0x08caeda0 _ZN12CGHeapHandleD1Ev=0x080b8bec _ZN12CGHeapObjectC2EiP12CGHeapHandle=0x080b6a3c _ZN12CGHeapObjectD2Ev=0x080b6b00 _ZN15CGHeapReferenceC1ERKS_=0x08cc4888 _ZN15CGHeapReferenceD1Ev=0x08cc48ec _ZN17CAtlasSurfaceTileC1EP12CGHeapHandle=0x08ca7a5c _ZN17CAtlasSurfaceTileD0Ev=0x08ca7b20 _ZN17CAtlasSurfaceTileD1Ev=0x08ca7b04 _ZN18CAtlasSurfaceLevelD0Ev=0x08ca732c _ZN18CAtlasSurfaceLevelD1Ev=0x08ca7390 _ZN18CGdbTileElementBagD0Ev=0x08caac70 _ZN18CGdbTileElementBagD1Ev=0x08caac54 _ZN19CAtlasSurfaceModuleC1EiRK15CGHeapReference=0x08ca708c _ZN23CAtlasSoarTerrainModuleC1EiRK15CGHeapReference=0x08ca6930 _ZN23CAtlasSoarTerrainModuleD0Ev=0x08ca5be4 _ZN23CAtlasSoarTerrainModuleD1Ev=0x08ca5c1c _ZN9CGdbLevelD0Ev=0x08cae87c _ZN9CGdbLevelD1Ev=0x08cae828 _ZTV11CGdbCluster=0x0981e42c _ZTV17CAtlasSurfaceTile=0x098163d4 _ZTV18CAtlasSurfaceLevel=0x0981615c _ZTV18CGdbTileElementBag=0x0981c5a4 _ZTV19CAtlasSurfaceModule=0x09815c28 _ZTV23CAtlasSoarTerrainModule=0x09815908 _ZTV9CGdbLevel=0x0981e06c */
+/* asmtree-syms: sprintf=0x0804bf58 _ZN11CGdbClusterD0Ev=0x08caee04 _ZN11CGdbClusterD1Ev=0x08caeda0 _ZN12CGHeapHandleD1Ev=0x080b8bec _ZN12CGHeapObjectC2EiP12CGHeapHandle=0x080b6a3c _ZN12CGHeapObjectD2Ev=0x080b6b00 _ZN15CGHeapReferenceC1ERKS_=0x08cc4888 _ZN15CGHeapReferenceD1Ev=0x08cc48ec _ZN17CAtlasSurfaceTileC1EP12CGHeapHandle=0x08ca7a5c _ZN17CAtlasSurfaceTileD0Ev=0x08ca7b20 _ZN17CAtlasSurfaceTileD1Ev=0x08ca7b04 _ZN18CAtlasSurfaceLevelD0Ev=0x08ca732c _ZN18CAtlasSurfaceLevelD1Ev=0x08ca7390 _ZN18CGdbTileElementBagD0Ev=0x08caac70 _ZN18CGdbTileElementBagD1Ev=0x08caac54 _ZN19CAtlasSurfaceModuleC1EiRK15CGHeapReference=0x08ca708c _ZN23CAtlasSoarTerrainModuleC1EiRK15CGHeapReference=0x08ca6930 _ZN23CAtlasSoarTerrainModuleD0Ev=0x08ca5be4 _ZN23CAtlasSoarTerrainModuleD1Ev=0x08ca5c1c _ZN9CGdbLevelD0Ev=0x08cae87c _ZN9CGdbLevelD1Ev=0x08cae828 _ZTV11CGdbCluster=0x0981e42c _ZTV17CAtlasSurfaceTile=0x098163d4 _ZTV18CAtlasSurfaceLevel=0x0981615c _ZTV18CGdbTileElementBag=0x0981c5a4 _ZTV19CAtlasSurfaceModule=0x09815c28 _ZTV23CAtlasSoarTerrainModule=0x09815908 _ZTV9CGdbLevel=0x0981e06c */
 #include "atlasHeapObjects.h"
 
 CAtlasSurfaceTile::CAtlasSurfaceTile(CGHeapHandle *handle)
@@ -67,4 +67,25 @@ CGdbTileElementBag::~CGdbTileElementBag()
 {
     CGHydraScope scope;
     CGHydraScope streamScope;
+}
+
+extern "C" int sprintf(char *text, const char *format, ...);
+extern const char s_atlasSurfaceTile[] __asm__("s_098164f4");
+extern const char s_tileElementBag[] __asm__("s_0981c738");
+
+void CAtlasSurfaceTile::getDescription(char *description)
+{
+    if (description)
+        sprintf(description, s_atlasSurfaceTile);
+}
+
+void CGdbTileElementBag::getDescription(char *description)
+{
+    if (description)
+        sprintf(description, s_tileElementBag, m_content.getId());
+}
+
+void CGdbTileElementBag::object5(CGHeapObject *target)
+{
+    CGHeapObject::object5(target);
 }

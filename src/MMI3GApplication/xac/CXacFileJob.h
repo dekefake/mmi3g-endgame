@@ -30,7 +30,7 @@ public:
     CXacFileJob();
     virtual ~CXacFileJob();
     virtual void start();
-    virtual void invalidateDataBuffer();
+    virtual void invalidateDataBuffer() __asm__("FUN_08cf4f40");
     virtual void onData(const void *data, UInt64 offset, UInt32 size);
     static void *operator new(unsigned size) throw() __asm__("FUN_0807e738");
     static void operator delete(void *memory) __asm__("FUN_0807e414");

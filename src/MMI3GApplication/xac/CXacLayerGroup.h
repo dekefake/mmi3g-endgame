@@ -25,6 +25,7 @@ public:
     CXacLayerGroup(CXacDb *database, CHeapObjectBasePointer *pointer, int group, int layer, UInt16 featureAmount);
     virtual ~CXacLayerGroup();
     virtual int isFree();
+    virtual void getDescription(char *description) __asm__("FUN_08cf1340");
     static void *operator new(unsigned size, CHeapManagement *management, unsigned additional) throw()
         __asm__("FUN_080b7314");
     static void operator delete(void *memory) __asm__("FUN_080b6afc");
