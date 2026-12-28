@@ -3000,8 +3000,8 @@ Differences are the number of instructions of the best draft that differ.
   firmware keeps the position in `r13`/`r11` and both fixed y values in `r12`/`r8`, and spills the entry pointer and both bit
   widths. Operations 0 to 6: end, move, line, quad, cubic, smooth quad, smooth cubic. Ruled out: temporary points, named
   points, coordinates per case or per function, `-fno-web`.
-- Swept without a match over `08ca1bf8`, `08d57f54`, `09287888`, `092b0fe4`,
-  `09372aa0`: `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
+- Swept without a match over `08ca1bf8`, `08d57f54`, `09287888`, `092b0fe4`:
+  `const` on every parameter and local (up to four at once), a loop note at each statement, a reference local for each
   member or element read.
 
 - Parked `08d5d734` (`CGXvpParser::parsePaths`, the path decoder of the vector pictures, operations 0 to 6: end, move, line, quad,
@@ -3249,12 +3249,6 @@ The drafts named `out/parked/` are not in the repository; the notes say what the
 
 - `CGTmcData::checkDirectoryQueue` (`0934ff88`), 38 of 240: the firmware loads the list's offset 324 in the loop twice,
   ours keeps the list's address; `count()`, a named list and the loop flags do not change it.
-- `nalSysLldI2cReceived` (`09372aa0`): 8 lines. The firmware loads the shift count 24 once into r0 for both length
-  computations, ours twice. Ruled out: a flag or `goto` for the shared unmask, `bool`, the order of the zero sets. The
-  result is set to 0 ahead of the trace, which puts the zero in `r8`. What is left is the reload register: `r0` for the
-  address of the pending flag and both shift counts, ours `r2`, `r1`, `r2`. 20 flag changes do not alter it. Draft
-  `out/drafts/09372aa0.cc`.
-  Also ruled out: about 1,400 mixes. Draft `out/keep/09372aa0.cc`.
 
 - `CGCityModelRendererBase::getBuildings` (`09365ce8`, virtual slot 14 of the city model renderer): 77 lines, size equal (1356). Overlap tests, hit and the three float traces match; the firmware reloads the area parameter from the stack for its width in the first trace, ours copies it from r3, and every later reload register is one step off. Ruled out: all argument orders and by-value or by-reference helpers for the first trace, the area's members instead of its getters, a separate buffers reference. Coordinates reach the trace as (west value, east reference, north value, south reference).
   The class needs `getBuildings` in place of `v14` and a `SGMapNameHits` with the hit list first. Also ruled out: operand

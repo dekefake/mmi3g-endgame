@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __get_errno_ptr=0x0804acc0 close=0x0804d12c devctl=0x0804acdc memcpy=0x08049910 open=0x0804cc5c strerror=0x080491bc strlen=0x0804cc08 write=0x0804a72c ThreadCtl=0x0804bfe4 InterruptAttachEvent=0x0804d1f0 usleep=0x08049638 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: __get_errno_ptr=0x0804acc0 close=0x0804d12c devctl=0x0804acdc memcpy=0x08049910 open=0x0804cc5c strerror=0x080491bc strlen=0x0804cc08 write=0x0804a72c ThreadCtl=0x0804bfe4 InterruptAttachEvent=0x0804d1f0 InterruptUnmask=0x080498f4 usleep=0x08049638 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "HBNalSys.h"
 #include "CHBTrace.h"
 
@@ -20,7 +20,8 @@ enum {
     DCMD_MLB_RESET = 0x00000501,
     DCMD_MLB_SET_QUEUE_SIZE = 0x80040505,
     DCMD_MLB_LOAD_FILTER = 0x80c80506,
-    DCMD_I2C_SEND = 0x80100505
+    DCMD_I2C_SEND = 0x80100505,
+    DCMD_I2C_RECEIVE = 0xc0100506
 };
 
 enum {
@@ -29,6 +30,8 @@ enum {
     EPERM = 1,
     I2C_INTERRUPT = 2,
     I2C_TIMEOUT = 5000,
+    I2C_HEADER_SIZE = 16,
+    I2C_LENGTH_SIZE = 2,
     MLB_QUEUE_SIZE = 1100
 };
 
@@ -43,6 +46,7 @@ unsigned strlen(const char *text);
 void *memcpy(void *to, const void *from, unsigned size);
 int ThreadCtl(int command, void *data);
 int InterruptAttachEvent(int interrupt, const void *event, unsigned flags);
+int InterruptUnmask(int interrupt, int id);
 unsigned usleep(unsigned microseconds);
 }
 
@@ -66,6 +70,8 @@ extern int controlDevice __asm__("d_09d8dd98");
 extern int dataDevice __asm__("d_09d8e598");
 extern int isControlRxPending __asm__("d_09d8dd9c");
 extern int i2cInterrupt __asm__("d_09d8dda0");
+extern CGNalI2cMessage i2cRxMessage __asm__("d_09d8dda4");
+extern int isRxPending __asm__("d_09d8e19c");
 extern CGNalI2cMessage i2cTxMessage __asm__("d_09d8e1a0");
 extern unsigned char mlbTxMessage[] __asm__("d_09d8e59c");
 extern CGNalI2cDevice i2cDevice __asm__("d_09d8d7ec");
@@ -98,6 +104,12 @@ extern const char textRxPending[] __asm__("s_09a19a2c");
 extern const char textInvalidLength[] __asm__("s_09a19a3c");
 extern const char textMlbWriteError[] __asm__("s_09a19c60");
 extern const char mlbTxName[] __asm__("s_09a19c88");
+extern const CHBTraceInfo traceLldI2cReceived __asm__("d_09d8d8d4");
+extern const char textReadLengthError[] __asm__("s_09a19a78");
+extern const char textReadError[] __asm__("s_09a19aa8");
+extern const char i2cRxName[] __asm__("s_09a19adc");
+extern const char textUnmaskError[] __asm__("s_09a19ae8");
+extern const char textSkipped[] __asm__("s_09a19b2c");
 
 int nalSysInit(CGNalMostConfig *mostConfiguration)
 {
@@ -249,6 +261,42 @@ int nalSysLldHandleRxMessage(const unsigned char *message, const char *name)
         }
     }
     return handled;
+}
+
+int nalSysLldI2cReceived()
+{
+    CHBTrace trace(&traceLldI2cReceived);
+    int status = 0;
+    int isRead;
+    if (!isRxPending) {
+        i2cRxMessage.m_length = I2C_LENGTH_SIZE;
+        isRead = i2cDevice.control(DCMD_I2C_RECEIVE, &i2cRxMessage, I2C_HEADER_SIZE + I2C_LENGTH_SIZE, 0, I2C_TIMEOUT);
+        if (!isRead) {
+            trace.info(textReadLengthError, strerror(errno));
+        } else {
+            i2cRxMessage.m_length += (i2cRxMessage.m_data[0] << 8) + i2cRxMessage.m_data[1];
+            isRead = i2cDevice.control(DCMD_I2C_RECEIVE, &i2cRxMessage, i2cRxMessage.m_length + I2C_HEADER_SIZE, 0, I2C_TIMEOUT);
+            if (!isRead)
+                trace.info(textReadError, strerror(errno), i2cRxMessage.m_length);
+        }
+        if (isRead) {
+            status = nalSysLldHandleRxMessage(i2cRxMessage.m_data, i2cRxName);
+            if (!status) {
+                isRxPending = 1;
+            } else {
+                status = InterruptUnmask(I2C_INTERRUPT, i2cInterrupt);
+                if (status == -1)
+                    trace.info(textUnmaskError, strerror(errno));
+            }
+        } else {
+            status = InterruptUnmask(I2C_INTERRUPT, i2cInterrupt);
+            if (status == -1)
+                trace.info(textUnmaskError, strerror(errno));
+        }
+    } else {
+        trace.info(textSkipped);
+    }
+    return 0;
 }
 
 unsigned char nalSysLldSendMlbMessage(CGNalBuffer *buffer, const unsigned char *data, int length)

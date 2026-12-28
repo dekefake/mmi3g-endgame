@@ -16322,3 +16322,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A stack argument's address is built from a copy of `r15` (`mov r15,r2; add #12,r2`) that overlaps the registers of earlier arguments**: GCC copies the argument block's address into a pseudo and cse folds
   it into `r15` unless its block ends in between. The end is the label of a condition evaluated as a register argument. An inline call or statement expression in an argument is evaluated before the
   block is allocated, a plain `?:` after it. `x ? 1 : 0` is folded to `x != 0` and has no label; `x && 1 ? 1 : 0` keeps it, and gives `tst; subc; add #1`.
+- **The reload registers of the whole function are shifted and the firmware's set contains `r0`** (a spilled address or shift count in `r0`, ours in `r2`/`r1`): some instruction needs `r0` for a value held elsewhere and
+  the copy vanished later. Give the results of several calls one shared variable, set to 0 at its declaration (`int status = 0; … status = InterruptUnmask(…); if (status == -1)`): its register is not
+  `r0`, the compare with an immediate reloads it into `r0`, where the call result still is, and nothing of it shows in the code.
