@@ -168,11 +168,7 @@ In C in `src/gracenote/part2` (`db/` is the local database), next to `src/gnenco
 08082c20-08094280, own-written C in `src/wmadec` (the ASF parser in `asf/`), all `-O2 -fno-delayed-branch -fno-function-cse`; `resample.c` also
 `-fno-builtin`. Constant tables stay in the firmware's data. Parked, with the share of matching code of the best draft:
 
-- `prvDecodeInfo` (08089c20, .914): the original spills the version bits and keeps `32 - version_bits` in r13, ours the reverse. The two packet header
-  fields of the bit stream are read as `volatile`. Ruled out: declaration orders, one variable for both widths.
 - `auReconCoefficentsHighRate_Dec` (0808bce0, .817): allocation.
-- `auInvRlcCoefV3_Channel_Dec` (0808c0a0, .797): `coefficients[*position]` in the tail gives the right shape but swaps r10/r11, and the result is in r7
-  instead of r6. Ruled out: other forms of the tail's test and value.
 - `prvDecodeSubFrameHighRate` (0808c1c0, .982): r12/r13 of a hoisted zero and of a decoder field address are swapped in one case; the zero needs more
   priority. Ruled out: dead zero stores, the order of the resets, declaration and zero-initialisation orders.
 - `prvMultiXIDCTInit` (0808e6c0, .851): the original keeps 0.5f in fr15 and reloads 0.125f in the loop, ours the reverse. Ruled out: `/ 8`, constants in variables.

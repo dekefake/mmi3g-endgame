@@ -16769,3 +16769,8 @@ Most near misses came from what one cse block can see. It ends at a label and at
   that holds the constant is set again before the store (`if (got != 54) return ERR; wanted = 0; total = got;`, `WMA_LoadAudioObject`).
 - **Incoming stack arguments loaded ahead of the prologue's argument spills, and all later pseudos allocated globally**: a dead check at the top of the function (`if (!data && size) result = 0;`). Its block ends
   the first scheduling region and is gone after combine, which shifts the block numbers (`audecInput`, 146 to 2).
+- **A `32 - n` shift count kept in a register for the whole function while its width is spilled**: all bit-field extractions share one function-level count variable, set in the macro
+  (`(shift = 32 - (n), w << s >> shift)`). Combine leaves a `(use reg)` at the block start for it, which keeps it live from the entry (`prvDecodeInfo`).
+- **Alignment `nop`s behind a `bra` that ours lacks, all instructions equal**: the block after it is reached through an `else if`, not through a second `if`.
+- **Two callee-saved registers swapped, the losing variable short of a reference**: `do { if (x != last) goto skip; } while (0);` counts the compare one loop level deeper and leaves no code;
+  the same wrapper around a whole block also weights everything else in it. An empty `do { } while (0);` only stops the scheduler from mixing the statements on its two sides (`auInvRlcCoefV3_Channel_Dec`).
