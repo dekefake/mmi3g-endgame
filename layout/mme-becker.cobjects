@@ -458,3 +458,6 @@
 08164ba0 src/gnltc/bn_mp_div.c -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse -include=src/gnltc/tommath.h
 081635a0 src/gnltc/mpi_to_ltc_error.c .rodata=081fd448 -gcc=nto2.95 -qnx -O -fno-delayed-branch -fno-function-cse -include=src/gnltc/tommath.h
 081635e0 src/gnltc/packet.c -gcc=nto2.95 -qnx -O -fno-delayed-branch -fno-function-cse -include=src/gnltc/tommath.h
+08147160 src/gnencode/crc_32.c .data=082298f0 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=updateCRC32
+08147360 src/gnencode/md5.c .data=08229cf0 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=MD5Init,Transform
+08160fa0 src/gnencode/tea.c -gcc=2.95 -qnx -O -fno-delayed-branch -redefine-sym=tea_code=FUN_08160fa0 -leaf=tea_swap
