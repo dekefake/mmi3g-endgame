@@ -3387,13 +3387,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
   Cause: the firmware stores `count` before the `extu.b`; ours gives the `extu` priority 2 through its dependence on the barrier of the unconditional jump that
   ends the block, the store 1. The block would have to end without that jump. Draft `out/keep/093ca680.cc`.
 
-- `0929b394` (`CGMapNameIconWithText::placeText`): length and block layout match; the zeros of the default places and the spill
-  registers after them are allocated differently (107 instructions out of place, most of them only by register). The set of
-  places is `count` entries of the style or the twelve defaults; GCSE merges `&m_position` of the first block into the label loop
-  unless a case of the switch forms it too (`m_position.x()`). Ruled out: order and form of the two arithmetic sides, `set`
-  against member stores per case, struct or two points for the bounds. Draft `out/drafts/0929b394.cc` with its header patch.
-  Down to 205 lines (123 without registers): the switch arms are `start.x - (offset.x + width)`, `== 1 ? 8 : 9` is original (the `subc`), the view and context
-  parameters are `const`. Left: the zeros of the default places and `&defaults`, `r5` in the firmware and `r4` in ours. Draft `out/best/0929b394.cc`.
 
 ## Junction view (0x80b0000-0x80cffff, `mapviewer/CGMapJV*`)
 
