@@ -15772,3 +15772,5 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`case -0x7fffffff - 1 ... 3:`), which takes the bound out of the switch; `wrong:` stands in the `default` arm so both share its block (`tmcAddScoutJob`).
 - One constant in the wrong scratch register: a pin alone (`register int k __asm__("r2") = 0; p->m = k;`) is folded away by cse; with `__asm__("" : "+r"(k));` between it
   and the store it holds, and the load still reaches the delay slot (`combineManeuvers`).
+- **A load or move one place too early inside a block, after a store it does not depend on**: `__asm__("");` between the two statements ends the scheduler's
+  group there and adds no code (`CNavDeviceRouteGuidanceCtrl::updateTurnList`, after 150 source forms had not moved it).
