@@ -1,7 +1,9 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZdlPv=0x08045420 */
-extern char vt_689c __asm__("d_082a689c");
-extern char vt_9d40 __asm__("d_082a9d40");
+__asm__(".set vt_INvRefCount, _ZTV11INvRefCount + 8");
+__asm__(".set vt_CEncodeAudioSourceICallback, _ZTVN18CEncodeAudioSource9ICallbackE + 8");
+extern char vt_689c __asm__("vt_INvRefCount");
+extern char vt_9d40 __asm__("vt_CEncodeAudioSourceICallback");
 
 extern "C" {
 void _ZdlPv(void *p);

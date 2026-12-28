@@ -1,6 +1,5 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
 /* asmtree-syms: fprintf=0x0804557c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Resume=0x082958a0 _Unwind_SjLj_Unregister=0x082952a0 */
-__asm__("_ZTV13MAudioEncoder = 0x08298100");
 __asm__(".set _ZN15INvmEncodeAudio9ICallbackC2Ev, FUN_0804f888");
 __asm__(".set _ZN15INvmEncodeAudio9ICallbackD2Ev, FUN_0804f89c");
 __asm__(".set _ZN5NvPtrC1Ev, FUN_0804f768");

@@ -24,7 +24,7 @@ struct gp_obj {
     void *vt;
 };
 
-__asm__(".set gp_vt_b68c, 0x082bb68c");
+__asm__(".set gp_vt_b68c, _ZTV11CControlCmd + 8");
 extern char gp_vt_b68c[];
 
 void gp_a_d1(gp_obj *p) __asm__("FUN_08216b40");

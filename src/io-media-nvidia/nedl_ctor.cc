@@ -2,12 +2,12 @@
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #pragma interface
 __asm__(".set _ZTV4Nedl, 0x082a4b78 - 8");
-__asm__(".set _ZTV7nedl_i0, 0x082a5d08 - 8");
-__asm__(".set _ZTV7nedl_i1, 0x082a5c48 - 8");
-__asm__(".set _ZTV7nedl_i2, 0x082a5c20 - 8");
-__asm__(".set _ZTV7nedl_i3, 0x082a5bf4 - 8");
-__asm__(".set _ZTV7nedl_i4, 0x082a5bdc - 8");
-__asm__(".set _ZTV14nedl_ev_thread, 0x082a5b4c");
+__asm__(".set _ZTV7nedl_i0, _ZTV8INvVideo");
+__asm__(".set _ZTV7nedl_i1, _ZTV9INvRender");
+__asm__(".set _ZTV7nedl_i2, _ZTV15INvLayerControl");
+__asm__(".set _ZTV7nedl_i3, _ZTV20INvVipCaptureControl");
+__asm__(".set _ZTV7nedl_i4, _ZTV18INvDvdMenuNotifier");
+__asm__(".set _ZTV14nedl_ev_thread, _ZTV15CNvWorkerThreadI12NvRenderTaskLj32EE");
 __asm__(".set _ZN9hc_ThreadC2EPKcii, FUN_08166c80");
 __asm__(".set _ZN9hc_ThreadD2Ev, FUN_08167780");
 __asm__(".set _ZN8hc_QueueI8nedl_qevEC1Ej, FUN_080a2600");

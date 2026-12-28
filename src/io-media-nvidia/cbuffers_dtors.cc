@@ -1,5 +1,8 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZdlPv=0x08045420 */
+__asm__(".set vt_INvRefCount, _ZTV11INvRefCount + 8");
+__asm__(".set vt_CBuffersClient, _ZTV14CBuffersClient + 8");
+__asm__(".set vt_CBuffersFixed, _ZTV13CBuffersFixed + 8");
 void operator delete(void *p) throw();
 
 struct CNvQueueCallback;
@@ -28,10 +31,10 @@ struct VtObj {
     void *vt;
 };
 
-extern char vt_689c __asm__("d_082a689c");
+extern char vt_689c __asm__("vt_INvRefCount");
 extern char vt_0d10 __asm__("d_082b0d10");
-extern char cbuffers_client_vt __asm__("d_082b0b28");
-extern char cbuffers_fixed_vt __asm__("d_082b0b10");
+extern char cbuffers_client_vt __asm__("vt_CBuffersClient");
+extern char cbuffers_fixed_vt __asm__("vt_CBuffersFixed");
 
 void cbuffers_dtor(CBuffers *p) __asm__("FUN_08105f40");
 

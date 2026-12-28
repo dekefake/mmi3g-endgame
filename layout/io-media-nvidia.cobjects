@@ -1965,7 +1965,6 @@
 081e82a0 src/io-media-nvidia/nv_h264_decode_c_cb.cc
 081e8360 src/io-media-nvidia/nv_h264_decode_c_dbk.cc
 081e84c0 src/io-media-nvidia/nv_h264_decode_c_dtor.cc
-081e8520 src/io-media-nvidia/nv_h264_dblk_class.cc .gcc_except_table=0837de3a
 081e8ce0 src/io-media-nvidia/nv_h264_dblk_run.cc
 081e8da0 src/io-media-nvidia/nv_h264_dblk_send.cc .gcc_except_table=0837de76
 081e8ee0 src/io-media-nvidia/nv_h264_dblk_cmd.cc
@@ -2673,3 +2672,300 @@
 08295080 $GCC_3_3_QNX_SRC/gcc/libgcc2.c -gcc=q3.3 -libgcc -DL_floatdisf
 08295120 $GCC_3_3_QNX_SRC/gcc/unwind-sjlj.c .data=0837a6bc .bss=0838345c -gcc=q3.3 -libgcc -DHAVE_GTHR_DEFAULT
 08295c20 $QNX_SLOG/slog.c .rodata=082c31d8 .data=0837a6cc .bss=08383464 -nopad -gcc=2.95 -qnx -O2 -fdelayed-branch -msmallpools
+v_082b1ea4 src/io-media-nvidia/nv_asf_guids.cc .rodata=082b1ea4
+v_08298100 src/io-media-nvidia/m_audio_encoder_class.cc .gnu.linkonce.r=08298100
+v_08298150 src/io-media-nvidia/encode_audio_callback_class.cc .gnu.linkonce.r=08298150
+v_0829bbd8 src/io-media-nvidia/player_class.cc .gnu.linkonce.r=0829bbd8
+v_0829bd28 src/io-media-nvidia/file_video_callback_class.cc .gnu.linkonce.r=0829bd28
+v_082a0200 src/io-media-nvidia/d_player_class.cc .gnu.linkonce.r=082a0200
+v_082a0350 src/io-media-nvidia/dvd_menu_notifier_dvd_menu_notifier_callback_class.cc .gnu.linkonce.r=082a0350
+v_082a5b4c src/io-media-nvidia/worker_thread_class.cc .gnu.linkonce.r=082a5b4c
+v_082a5ec8 src/io-media-nvidia/mixer_nvti_class.cc .gnu.linkonce.r=082a5ec8 -gcc=q3.3 -O2 -linkonce=_ZTV12CNvMixerNVTI
+v_082a609c src/io-media-nvidia/mixer_nvti_class.cc .gnu.linkonce.r=082a609c -gcc=q3.3 -O2 -linkonce=_ZTI12CNvMixerNVTI,_ZTS12CNvMixerNVTI
+v_082a60b8 src/io-media-nvidia/mixer_class.cc .gnu.linkonce.r=082a60b8
+v_082a612c src/io-media-nvidia/cd_dvd_handle_qnx_class.cc .gnu.linkonce.r=082a612c -gcc=q3.3 -O2 -linkonce=_ZTV17CNvCdDvdHandleQnx,_ZTT17CNvCdDvdHandleQnx,_ZTC17CNvCdDvdHandleQnx4_15INvRefCountImpl
+v_082a67bc src/io-media-nvidia/cd_dvd_handle_qnx_class.cc .gnu.linkonce.r=082a67bc -gcc=q3.3 -O2 -linkonce=_ZTI15INvRefCountImpl,_ZTI17CNvCdDvdHandleQnx,_ZTS17CNvCdDvdHandleQnx,_ZTS15INvRefCountImpl
+v_082a682c src/io-media-nvidia/cd_dvd_handle_qnx_class.cc .gnu.linkonce.r=082a682c -gcc=q3.3 -O2 -linkonce=_ZTV15INvRefCountImpl,_ZTT15INvRefCountImpl
+v_082a685c src/io-media-nvidia/cd_dvd_handle_class.cc .gnu.linkonce.r=082a685c
+v_082a6900 src/io-media-nvidia/caps_class.cc .gnu.linkonce.r=082a6900 -gcc=q3.3 -O2 -linkonce=_ZTV7CNvCaps
+v_082a69d8 src/io-media-nvidia/caps_class.cc .gnu.linkonce.r=082a69d8 -gcc=q3.3 -O2 -linkonce=_ZTI7CNvCaps,_ZTS7CNvCaps
+v_082a69f0 src/io-media-nvidia/caps_class2.cc .gnu.linkonce.r=082a69f0
+v_082a6a94 src/io-media-nvidia/av_sync_callback_class.cc .gnu.linkonce.r=082a6a94 -gcc=q3.3 -O2 -linkonce=_ZTVN9INvAvSync9ICallbackE
+v_082a6aac src/io-media-nvidia/av_sync_callback_class.cc .gnu.linkonce.r=082a6aac -gcc=q3.3 -O2 -linkonce=_ZTV13CNvAvSyncBase,_ZTT13CNvAvSyncBase,_ZTC13CNvAvSyncBase4_15INvRefCountImpl
+v_082a6c18 src/io-media-nvidia/av_sync_callback_class.cc .gnu.linkonce.r=082a6c18 -gcc=q3.3 -O2 -linkonce=_ZTVN13CNvAvSyncBase15CReferenceClockE
+v_082a6c2c src/io-media-nvidia/av_sync_callback_class.cc .gnu.linkonce.r=082a6c2c -gcc=q3.3 -O2 -linkonce=_ZTIN9INvAvSync9ICallbackE
+v_082a6c34 src/io-media-nvidia/av_sync_callback_class.cc .gnu.linkonce.r=082a6c34 -gcc=q3.3 -O2 -linkonce=_ZTIN13CNvAvSyncBase15CReferenceClockE
+v_082a6c40 src/io-media-nvidia/av_sync_callback_class.cc .gnu.linkonce.r=082a6c40 -gcc=q3.3 -O2 -linkonce=_ZTI13CNvAvSyncBase
+v_082a6c70 src/io-media-nvidia/av_sync_callback_class.cc .gnu.linkonce.r=082a6c70 -gcc=q3.3 -O2 -linkonce=_ZTS13CNvAvSyncBase
+v_082a6c80 src/io-media-nvidia/av_sync_callback_class.cc .gnu.linkonce.r=082a6c80 -gcc=q3.3 -O2 -linkonce=_ZTSN13CNvAvSyncBase15CReferenceClockE
+v_082a6ca4 src/io-media-nvidia/av_sync_callback_class.cc .gnu.linkonce.r=082a6ca4 -gcc=q3.3 -O2 -linkonce=_ZTSN9INvAvSync9ICallbackE
+v_082a6cbc src/io-media-nvidia/av_sync_class.cc .gnu.linkonce.r=082a6cbc
+v_082a87f4 src/io-media-nvidia/diagnostics_class.cc .gnu.linkonce.r=082a87f4 -gcc=q3.3 -O2 -linkonce=_ZTV14CNvDiagnostics
+v_082a88ac src/io-media-nvidia/diagnostics_class.cc .gnu.linkonce.r=082a88ac -gcc=q3.3 -O2 -linkonce=_ZTI14CNvDiagnostics,_ZTS14CNvDiagnostics
+v_082a88cc src/io-media-nvidia/diagnostics_class2.cc .gnu.linkonce.r=082a88cc
+v_082a891c src/io-media-nvidia/css_class.cc .gnu.linkonce.r=082a891c -gcc=q3.3 -O2 -linkonce=_ZTV6CNvCss
+v_082a8be0 src/io-media-nvidia/css_class.cc .gnu.linkonce.r=082a8be0 -gcc=q3.3 -O2 -linkonce=_ZTI6CNvCss,_ZTS6CNvCss
+v_082a8c10 src/io-media-nvidia/udf_callback_class.cc .gnu.linkonce.r=082a8c10
+v_082a9698 src/io-media-nvidia/file_audio_class.cc .gnu.linkonce.r=082a9698 -gcc=q3.3 -O2 -linkonce=_ZTV10CFileAudio,_ZTT10CFileAudio,_ZTC10CFileAudio4_15INvRefCountImpl
+v_082a9ab0 src/io-media-nvidia/file_audio_class.cc .gnu.linkonce.r=082a9ab0 -gcc=q3.3 -O2 -linkonce=_ZTI10CFileAudio,_ZTS10CFileAudio
+v_082a9b00 src/io-media-nvidia/demux_callback_class.cc .gnu.linkonce.r=082a9b00
+v_082a9bd8 src/io-media-nvidia/encode_audio_class.cc .gnu.linkonce.r=082a9bd8 -gcc=q3.3 -O2 -linkonce=_ZTV12CEncodeAudio,_ZTT12CEncodeAudio,_ZTC12CEncodeAudio4_15INvRefCountImpl
+v_082a9cf8 src/io-media-nvidia/encode_audio_class.cc .gnu.linkonce.r=082a9cf8 -gcc=q3.3 -O2 -linkonce=_ZTI12CEncodeAudio,_ZTS12CEncodeAudio
+v_082a9d38 src/io-media-nvidia/encode_audio_source_callback_class.cc .gnu.linkonce.r=082a9d38
+v_082a9dcc src/io-media-nvidia/dvd_nav_class.cc .gnu.linkonce.r=082a9dcc -gcc=q3.3 -O2 -linkonce=_ZTV7CDvdNav,_ZTT7CDvdNav,_ZTC7CDvdNav4_15INvRefCountImpl
+v_082a9ec0 src/io-media-nvidia/dvd_nav_class.cc .gnu.linkonce.r=082a9ec0 -gcc=q3.3 -O2 -linkonce=_ZTI7CDvdNav,_ZTS7CDvdNav
+v_082a9ef4 src/io-media-nvidia/nvm_dvd_dvd_nav_class.cc .gnu.linkonce.r=082a9ef4 -gcc=q3.3 -O2 -linkonce=_ZTVN6NvmDvd7IDvdNavE,_ZTIN6NvmDvd7IDvdNavE
+v_082a9f3c src/io-media-nvidia/nvm_dvd_dvd_nav_class.cc .gnu.linkonce.r=082a9f3c -gcc=q3.3 -O2 -linkonce=_ZTSN6NvmDvd7IDvdNavE
+v_082a9f50 src/io-media-nvidia/media_video_mpeg4_dsp_class.cc .gnu.linkonce.r=082a9f50 -gcc=q3.3 -O2 -linkonce=_ZTV19CMediaVideoMpeg4Dsp,_ZTT19CMediaVideoMpeg4Dsp,_ZTC19CMediaVideoMpeg4Dsp0_18CDspMediaVideoBase,_ZTC19CMediaVideoMpeg4Dsp0_15CMediaVideoBase,_ZTC19CMediaVideoMpeg4Dsp0_15INvRefCountImpl
+v_082aa2b0 src/io-media-nvidia/media_video_mpeg4_dsp_class.cc .gnu.linkonce.r=082aa2b0 -gcc=q3.3 -O2 -linkonce=_ZTI19CMediaVideoMpeg4Dsp,_ZTS19CMediaVideoMpeg4Dsp
+v_082aa2d4 src/io-media-nvidia/media_video_divx3_dsp_class.cc .gnu.linkonce.r=082aa2d4 -gcc=q3.3 -O2 -linkonce=_ZTV19CMediaVideoDivx3Dsp,_ZTT19CMediaVideoDivx3Dsp,_ZTC19CMediaVideoDivx3Dsp0_18CDspMediaVideoBase,_ZTC19CMediaVideoDivx3Dsp0_15CMediaVideoBase,_ZTC19CMediaVideoDivx3Dsp0_15INvRefCountImpl
+v_082aa634 src/io-media-nvidia/media_video_divx3_dsp_class.cc .gnu.linkonce.r=082aa634 -gcc=q3.3 -O2 -linkonce=_ZTI19CMediaVideoDivx3Dsp,_ZTS19CMediaVideoDivx3Dsp
+v_082aa658 src/io-media-nvidia/dsp_media_video_base_class.cc .gnu.linkonce.r=082aa658 -gcc=q3.3 -O2 -linkonce=_ZTV18CDspMediaVideoBase,_ZTT18CDspMediaVideoBase,_ZTC18CDspMediaVideoBase0_15CMediaVideoBase,_ZTC18CDspMediaVideoBase0_15INvRefCountImpl
+v_082aaa08 src/io-media-nvidia/dsp_media_video_base_class.cc .gnu.linkonce.r=082aaa08 -gcc=q3.3 -O2 -linkonce=_ZTI18CDspMediaVideoBase,_ZTS18CDspMediaVideoBase
+v_082aaa2c src/io-media-nvidia/media_video_wmv_dsp_class.cc .gnu.linkonce.r=082aaa2c -gcc=q3.3 -O2 -linkonce=_ZTV17CMediaVideoWmvDsp,_ZTT17CMediaVideoWmvDsp,_ZTC17CMediaVideoWmvDsp0_18CDspMediaVideoBase,_ZTC17CMediaVideoWmvDsp0_15CMediaVideoBase,_ZTC17CMediaVideoWmvDsp0_15INvRefCountImpl
+v_082aad88 src/io-media-nvidia/media_video_wmv_dsp_class.cc .gnu.linkonce.r=082aad88 -gcc=q3.3 -O2 -linkonce=_ZTI17CMediaVideoWmvDsp,_ZTS17CMediaVideoWmvDsp
+v_082aada8 src/io-media-nvidia/media_video_mpg_dsp_class.cc .gnu.linkonce.r=082aada8 -gcc=q3.3 -O2 -linkonce=_ZTV17CMediaVideoMpgDsp,_ZTT17CMediaVideoMpgDsp,_ZTC17CMediaVideoMpgDsp0_18CDspMediaVideoBase,_ZTC17CMediaVideoMpgDsp0_15CMediaVideoBase,_ZTC17CMediaVideoMpgDsp0_15INvRefCountImpl
+v_082ab0d8 src/io-media-nvidia/media_video_mpg_dsp_class.cc .gnu.linkonce.r=082ab0d8 -gcc=q3.3 -O2 -linkonce=_ZTI17CMediaVideoMpgDsp,_ZTS17CMediaVideoMpgDsp
+v_082ab0f8 src/io-media-nvidia/media_video_h264_dsp_class.cc .gnu.linkonce.r=082ab0f8 -gcc=q3.3 -O2 -linkonce=_ZTV18CMediaVideoH264Dsp,_ZTT18CMediaVideoH264Dsp,_ZTC18CMediaVideoH264Dsp0_18CDspMediaVideoBase,_ZTC18CMediaVideoH264Dsp0_15CMediaVideoBase,_ZTC18CMediaVideoH264Dsp0_15INvRefCountImpl
+v_082ab680 src/io-media-nvidia/media_video_h264_dsp_class.cc .gnu.linkonce.r=082ab680 -gcc=q3.3 -O2 -linkonce=_ZTI18CMediaVideoH264Dsp,_ZTS18CMediaVideoH264Dsp
+v_082ab6a4 src/io-media-nvidia/media_audio_wma_dsp_class.cc .gnu.linkonce.r=082ab6a4 -gcc=q3.3 -O2 -linkonce=_ZTV17CMediaAudioWmaDsp,_ZTT17CMediaAudioWmaDsp,_ZTC17CMediaAudioWmaDsp0_18CDspMediaAudioBase,_ZTC17CMediaAudioWmaDsp0_15CMediaAudioBase,_ZTC17CMediaAudioWmaDsp0_15INvRefCountImpl
+v_082ab9a8 src/io-media-nvidia/media_audio_wma_dsp_class.cc .gnu.linkonce.r=082ab9a8 -gcc=q3.3 -O2 -linkonce=_ZTI17CMediaAudioWmaDsp,_ZTS17CMediaAudioWmaDsp
+v_082ab9c8 src/io-media-nvidia/buffers_fixed_callback_class.cc .gnu.linkonce.r=082ab9c8
+v_082aba3c src/io-media-nvidia/media_audio_mp3_dsp_class.cc .gnu.linkonce.r=082aba3c -gcc=q3.3 -O2 -linkonce=_ZTV17CMediaAudioMp3Dsp,_ZTT17CMediaAudioMp3Dsp,_ZTC17CMediaAudioMp3Dsp0_18CDspMediaAudioBase,_ZTC17CMediaAudioMp3Dsp0_15CMediaAudioBase,_ZTC17CMediaAudioMp3Dsp0_15INvRefCountImpl
+v_082abd7c src/io-media-nvidia/media_audio_mp3_dsp_class.cc .gnu.linkonce.r=082abd7c -gcc=q3.3 -O2 -linkonce=_ZTI17CMediaAudioMp3Dsp,_ZTS17CMediaAudioMp3Dsp
+v_082abd9c src/io-media-nvidia/media_audio_lpcm_dsp_class.cc .gnu.linkonce.r=082abd9c -gcc=q3.3 -O2 -linkonce=_ZTV18CMediaAudioLpcmDsp,_ZTT18CMediaAudioLpcmDsp,_ZTC18CMediaAudioLpcmDsp0_18CDspMediaAudioBase,_ZTC18CMediaAudioLpcmDsp0_15CMediaAudioBase,_ZTC18CMediaAudioLpcmDsp0_15INvRefCountImpl
+v_082ac0d4 src/io-media-nvidia/media_audio_lpcm_dsp_class.cc .gnu.linkonce.r=082ac0d4 -gcc=q3.3 -O2 -linkonce=_ZTI18CMediaAudioLpcmDsp,_ZTS18CMediaAudioLpcmDsp
+v_082ac0f8 src/io-media-nvidia/media_audio_dts_dsp_class.cc .gnu.linkonce.r=082ac0f8 -gcc=q3.3 -O2 -linkonce=_ZTV17CMediaAudioDtsDsp,_ZTT17CMediaAudioDtsDsp,_ZTC17CMediaAudioDtsDsp0_18CDspMediaAudioBase,_ZTC17CMediaAudioDtsDsp0_15CMediaAudioBase,_ZTC17CMediaAudioDtsDsp0_15INvRefCountImpl
+v_082ac42c src/io-media-nvidia/media_audio_dts_dsp_class.cc .gnu.linkonce.r=082ac42c -gcc=q3.3 -O2 -linkonce=_ZTI17CMediaAudioDtsDsp,_ZTS17CMediaAudioDtsDsp
+v_082ac44c src/io-media-nvidia/media_audio_cdda_dsp_class.cc .gnu.linkonce.r=082ac44c -gcc=q3.3 -O2 -linkonce=_ZTV18CMediaAudioCddaDsp,_ZTT18CMediaAudioCddaDsp,_ZTC18CMediaAudioCddaDsp0_18CDspMediaAudioBase,_ZTC18CMediaAudioCddaDsp0_15CMediaAudioBase,_ZTC18CMediaAudioCddaDsp0_15INvRefCountImpl
+v_082ac74c src/io-media-nvidia/media_audio_cdda_dsp_class.cc .gnu.linkonce.r=082ac74c -gcc=q3.3 -O2 -linkonce=_ZTI18CMediaAudioCddaDsp,_ZTS18CMediaAudioCddaDsp
+v_082ac770 src/io-media-nvidia/media_audio_ac3_dsp_class.cc .gnu.linkonce.r=082ac770 -gcc=q3.3 -O2 -linkonce=_ZTV17CMediaAudioAc3Dsp,_ZTT17CMediaAudioAc3Dsp,_ZTC17CMediaAudioAc3Dsp0_18CDspMediaAudioBase,_ZTC17CMediaAudioAc3Dsp0_15CMediaAudioBase,_ZTC17CMediaAudioAc3Dsp0_15INvRefCountImpl
+v_082acaa4 src/io-media-nvidia/media_audio_ac3_dsp_class.cc .gnu.linkonce.r=082acaa4 -gcc=q3.3 -O2 -linkonce=_ZTI17CMediaAudioAc3Dsp,_ZTS17CMediaAudioAc3Dsp
+v_082acac4 src/io-media-nvidia/media_audio_aac_dsp_class.cc .gnu.linkonce.r=082acac4 -gcc=q3.3 -O2 -linkonce=_ZTV17CMediaAudioAacDsp,_ZTT17CMediaAudioAacDsp,_ZTC17CMediaAudioAacDsp0_18CDspMediaAudioBase,_ZTC17CMediaAudioAacDsp0_15CMediaAudioBase,_ZTC17CMediaAudioAacDsp0_15INvRefCountImpl
+v_082acdc8 src/io-media-nvidia/media_audio_aac_dsp_class.cc .gnu.linkonce.r=082acdc8 -gcc=q3.3 -O2 -linkonce=_ZTI17CMediaAudioAacDsp,_ZTS17CMediaAudioAacDsp
+v_082ace60 src/io-media-nvidia/encode_audio_sbc_dsp_class.cc .gnu.linkonce.r=082ace60
+v_082ad024 src/io-media-nvidia/encode_audio_mp3_dsp_class.cc .gnu.linkonce.r=082ad024
+v_082ad170 src/io-media-nvidia/media_audio_sbc_dsp_class.cc .gnu.linkonce.r=082ad170 -gcc=q3.3 -O2 -linkonce=_ZTV17CMediaAudioSbcDsp,_ZTT17CMediaAudioSbcDsp,_ZTC17CMediaAudioSbcDsp0_18CDspMediaAudioBase,_ZTC17CMediaAudioSbcDsp0_15CMediaAudioBase,_ZTC17CMediaAudioSbcDsp0_15INvRefCountImpl
+v_082ad474 src/io-media-nvidia/media_audio_sbc_dsp_class.cc .gnu.linkonce.r=082ad474 -gcc=q3.3 -O2 -linkonce=_ZTI17CMediaAudioSbcDsp,_ZTS17CMediaAudioSbcDsp
+v_082ad494 src/io-media-nvidia/pes_parser_class.cc .gnu.linkonce.r=082ad494 -gcc=q3.3 -O2 -linkonce=_ZTV12CNvPesParser,_ZTI12CNvPesParser
+v_082ad4b4 src/io-media-nvidia/pes_parser_class.cc .gnu.linkonce.r=082ad4b4 -gcc=q3.3 -O2 -linkonce=_ZTS12CNvPesParser
+v_082ad4c4 src/io-media-nvidia/media_video_base_class.cc .gnu.linkonce.r=082ad4c4 -gcc=q3.3 -O2 -linkonce=_ZTV15CMediaVideoBase,_ZTT15CMediaVideoBase,_ZTC15CMediaVideoBase0_15INvRefCountImpl
+v_082ad6d0 src/io-media-nvidia/media_video_base_class.cc .gnu.linkonce.r=082ad6d0 -gcc=q3.3 -O2 -linkonce=_ZTI15CMediaVideoBase,_ZTS15CMediaVideoBase
+v_082ad714 src/io-media-nvidia/video_callback_class.cc .gnu.linkonce.r=082ad714
+v_082ad784 src/io-media-nvidia/media_audio_base_class.cc .gnu.linkonce.r=082ad784 -gcc=q3.3 -O2 -linkonce=_ZTV15CMediaAudioBase,_ZTT15CMediaAudioBase,_ZTC15CMediaAudioBase0_15INvRefCountImpl
+v_082ad990 src/io-media-nvidia/media_audio_base_class.cc .gnu.linkonce.r=082ad990 -gcc=q3.3 -O2 -linkonce=_ZTI15CMediaAudioBase,_ZTS15CMediaAudioBase
+v_082ad9dc src/io-media-nvidia/media_class.cc .gnu.linkonce.r=082ad9dc -gcc=q3.3 -O2 -linkonce=_ZTV6CMedia
+v_082adad4 src/io-media-nvidia/media_class.cc .gnu.linkonce.r=082adad4 -gcc=q3.3 -O2 -linkonce=_ZTI6CMedia,_ZTS6CMedia
+v_082adb0c src/io-media-nvidia/queue_callback_class.cc .gnu.linkonce.r=082adb0c
+v_082adb58 src/io-media-nvidia/encode_audio_source_class.cc .gnu.linkonce.r=082adb58 -gcc=q3.3 -O2 -linkonce=_ZTV18CEncodeAudioSource
+v_082adbb0 src/io-media-nvidia/encode_audio_source_class.cc .gnu.linkonce.r=082adbb0 -gcc=q3.3 -O2 -linkonce=_ZTI18CEncodeAudioSource,_ZTS18CEncodeAudioSource
+v_082adbe8 src/io-media-nvidia/encode_audio_base_class.cc .gnu.linkonce.r=082adbe8 -gcc=q3.3 -O2 -linkonce=_ZTV16CEncodeAudioBase,_ZTT16CEncodeAudioBase,_ZTC16CEncodeAudioBase0_15INvRefCountImpl
+v_082adcdc src/io-media-nvidia/encode_audio_base_class.cc .gnu.linkonce.r=082adcdc -gcc=q3.3 -O2 -linkonce=_ZTI16CEncodeAudioBase,_ZTS16CEncodeAudioBase
+v_082add18 src/io-media-nvidia/demux_sbc_class.cc .gnu.linkonce.r=082add18 -gcc=q3.3 -O2 -linkonce=_ZTV8DemuxSbc,_ZTT8DemuxSbc,_ZTC8DemuxSbc0_10CDemuxBase,_ZTC8DemuxSbc0_15INvRefCountImpl
+v_082adf24 src/io-media-nvidia/demux_sbc_class.cc .gnu.linkonce.r=082adf24 -gcc=q3.3 -O2 -linkonce=_ZTI8DemuxSbc,_ZTS8DemuxSbc
+v_082adf58 src/io-media-nvidia/demux_wav_class.cc .gnu.linkonce.r=082adf58 -gcc=q3.3 -O2 -linkonce=_ZTV9CDemuxWav,_ZTT9CDemuxWav,_ZTC9CDemuxWav0_10CDemuxBase,_ZTC9CDemuxWav0_15INvRefCountImpl
+v_082ae160 src/io-media-nvidia/demux_wav_class.cc .gnu.linkonce.r=082ae160 -gcc=q3.3 -O2 -linkonce=_ZTI9CDemuxWav,_ZTS9CDemuxWav
+v_082ae194 src/io-media-nvidia/demux_raw_class.cc .gnu.linkonce.r=082ae194 -gcc=q3.3 -O2 -linkonce=_ZTV9CDemuxRaw,_ZTT9CDemuxRaw,_ZTC9CDemuxRaw0_10CDemuxBase,_ZTC9CDemuxRaw0_15INvRefCountImpl
+v_082ae4a4 src/io-media-nvidia/demux_raw_class.cc .gnu.linkonce.r=082ae4a4 -gcc=q3.3 -O2 -linkonce=_ZTI9CDemuxRaw,_ZTS9CDemuxRaw
+v_082ae4e0 src/io-media-nvidia/h264dec_callbacks_class.cc .gnu.linkonce.r=082ae4e0
+v_082ae5a4 src/io-media-nvidia/demux_mpg_ts_class.cc .gnu.linkonce.r=082ae5a4 -gcc=q3.3 -O2 -linkonce=_ZTV11CDemuxMpgTs,_ZTT11CDemuxMpgTs,_ZTC11CDemuxMpgTs0_10CDemuxBase,_ZTC11CDemuxMpgTs0_15INvRefCountImpl
+v_082ae828 src/io-media-nvidia/demux_mpg_ts_class.cc .gnu.linkonce.r=082ae828 -gcc=q3.3 -O2 -linkonce=_ZTI11CDemuxMpgTs,_ZTS11CDemuxMpgTs
+v_082ae870 src/io-media-nvidia/transport_parser_callback_class.cc .gnu.linkonce.r=082ae870
+v_082ae914 src/io-media-nvidia/demux_mpg_ps_class.cc .gnu.linkonce.r=082ae914 -gcc=q3.3 -O2 -linkonce=_ZTV11CDemuxMpgPs,_ZTT11CDemuxMpgPs,_ZTC11CDemuxMpgPs0_10CDemuxBase,_ZTC11CDemuxMpgPs0_15INvRefCountImpl
+v_082aeb90 src/io-media-nvidia/demux_mpg_ps_class.cc .gnu.linkonce.r=082aeb90 -gcc=q3.3 -O2 -linkonce=_ZTI11CDemuxMpgPs,_ZTS11CDemuxMpgPs
+v_082aebd0 src/io-media-nvidia/mpeg_ps_parser_callback_class.cc .gnu.linkonce.r=082aebd0
+v_082aec9c src/io-media-nvidia/demux_mp4_class.cc .gnu.linkonce.r=082aec9c -gcc=q3.3 -O2 -linkonce=_ZTV9CDemuxMp4,_ZTT9CDemuxMp4,_ZTC9CDemuxMp40_10CDemuxBase,_ZTC9CDemuxMp40_15INvRefCountImpl
+v_082aef24 src/io-media-nvidia/demux_mp4_class.cc .gnu.linkonce.r=082aef24 -gcc=q3.3 -O2 -linkonce=_ZTI9CDemuxMp4,_ZTS9CDemuxMp4
+v_082aef60 src/io-media-nvidia/mp4_3gp_parser_callback_class.cc .gnu.linkonce.r=082aef60
+v_082af238 src/io-media-nvidia/demux_mp3_class.cc .gnu.linkonce.r=082af238
+v_082af574 src/io-media-nvidia/demux_dts_class.cc .gnu.linkonce.r=082af574
+v_082af724 src/io-media-nvidia/demux_cdda_class.cc .gnu.linkonce.r=082af724 -gcc=q3.3 -O2 -linkonce=_ZTV10CDemuxCdda,_ZTT10CDemuxCdda,_ZTC10CDemuxCdda0_10CDemuxBase,_ZTC10CDemuxCdda0_15INvRefCountImpl
+v_082af92c src/io-media-nvidia/demux_cdda_class.cc .gnu.linkonce.r=082af92c -gcc=q3.3 -O2 -linkonce=_ZTI10CDemuxCdda,_ZTS10CDemuxCdda
+v_082af964 src/io-media-nvidia/demux_bts_class.cc .gnu.linkonce.r=082af964 -gcc=q3.3 -O2 -linkonce=_ZTV9CDemuxBts,_ZTT9CDemuxBts,_ZTC9CDemuxBts0_10CDemuxBase,_ZTC9CDemuxBts0_15INvRefCountImpl
+v_082afe08 src/io-media-nvidia/demux_bts_class.cc .gnu.linkonce.r=082afe08 -gcc=q3.3 -O2 -linkonce=_ZTI9CDemuxBts,_ZTS9CDemuxBts
+v_082b0000 src/io-media-nvidia/demux_avi_class.cc .gnu.linkonce.r=082b0000 -gcc=q3.3 -O2 -linkonce=_ZTV9CDemuxAvi,_ZTT9CDemuxAvi,_ZTC9CDemuxAvi0_10CDemuxBase,_ZTC9CDemuxAvi0_15INvRefCountImpl
+v_082b0258 src/io-media-nvidia/demux_avi_class.cc .gnu.linkonce.r=082b0258 -gcc=q3.3 -O2 -linkonce=_ZTI9CDemuxAvi,_ZTS9CDemuxAvi
+v_082b0294 src/io-media-nvidia/demux_asf_class.cc .gnu.linkonce.r=082b0294 -gcc=q3.3 -O2 -linkonce=_ZTV9CDemuxAsf,_ZTT9CDemuxAsf,_ZTC9CDemuxAsf0_10CDemuxBase,_ZTC9CDemuxAsf0_15INvRefCountImpl
+v_082b0618 src/io-media-nvidia/demux_asf_class.cc .gnu.linkonce.r=082b0618 -gcc=q3.3 -O2 -linkonce=_ZTI9CDemuxAsf,_ZTS9CDemuxAsf
+v_082b0928 src/io-media-nvidia/demux_ac3_class.cc .gnu.linkonce.r=082b0928
+v_082b0ad8 src/io-media-nvidia/buffers_reference_class.cc .gnu.linkonce.r=082b0ad8 -gcc=q3.3 -O2 -linkonce=_ZTV17CBuffersReference,_ZTV12CBuffersHeap,_ZTV13CBuffersFixed,_ZTV14CBuffersClient,_ZTVN8CBuffers16CNvQueueCallbackE,_ZTVN8CBuffers7CBufferE,_ZTV8CBuffers
+v_082b0be0 src/io-media-nvidia/buffers_reference_class.cc .gnu.linkonce.r=082b0be0 -gcc=q3.3 -O2 -linkonce=_ZTIN8CBuffers7CBufferE,_ZTIN8CBuffers16CNvQueueCallbackE
+v_082b0bf8 src/io-media-nvidia/buffers_reference_class.cc .gnu.linkonce.r=082b0bf8 -gcc=q3.3 -O2 -linkonce=_ZTI8CBuffers
+v_082b0c00 src/io-media-nvidia/buffers_reference_class.cc .gnu.linkonce.r=082b0c00 -gcc=q3.3 -O2 -linkonce=_ZTI14CBuffersClient,_ZTI13CBuffersFixed,_ZTI12CBuffersHeap,_ZTI17CBuffersReference,_ZTS17CBuffersReference,_ZTS12CBuffersHeap,_ZTS13CBuffersFixed,_ZTS14CBuffersClient
+v_082b0cc8 src/io-media-nvidia/buffers_reference_class.cc .gnu.linkonce.r=082b0cc8 -gcc=q3.3 -O2 -linkonce=_ZTS8CBuffers
+v_082b0cd4 src/io-media-nvidia/buffers_reference_class.cc .gnu.linkonce.r=082b0cd4 -gcc=q3.3 -O2 -linkonce=_ZTSN8CBuffers16CNvQueueCallbackE,_ZTSN8CBuffers7CBufferE
+v_082b0d74 src/io-media-nvidia/cdda_class.cc .gnu.linkonce.r=082b0d74 -gcc=q3.3 -O2 -linkonce=_ZTV5CCdda,_ZTT5CCdda,_ZTC5CCdda4_15INvRefCountImpl
+v_082b12e4 src/io-media-nvidia/cdda_class.cc .gnu.linkonce.r=082b12e4 -gcc=q3.3 -O2 -linkonce=_ZTI5CCdda,_ZTS5CCdda
+v_082b132c src/io-media-nvidia/cdda_class2.cc .gnu.linkonce.r=082b132c
+v_082b138c src/io-media-nvidia/video_ipc_thread_class.cc .gnu.linkonce.r=082b138c -gcc=q3.3 -O2 -linkonce=_ZTV17CNvVideoIpcThread
+v_082b13f0 src/io-media-nvidia/video_ipc_thread_class.cc .gnu.linkonce.r=082b13f0 -gcc=q3.3 -O2 -linkonce=_ZTV20CNvmRenderManagerIpc
+v_082b1434 src/io-media-nvidia/video_ipc_thread_class.cc .gnu.linkonce.r=082b1434 -gcc=q3.3 -O2 -linkonce=_ZTV17CNvmRenderManager
+v_082b1bb4 src/io-media-nvidia/video_ipc_thread_class.cc .gnu.linkonce.r=082b1bb4 -gcc=q3.3 -O2 -linkonce=_ZTI17CNvmRenderManager,_ZTI17CNvVideoIpcThread,_ZTI20CNvmRenderManagerIpc,_ZTS20CNvmRenderManagerIpc,_ZTS17CNvVideoIpcThread,_ZTS17CNvmRenderManager
+v_082b1c50 src/io-media-nvidia/worker_thread_class2.cc .gnu.linkonce.r=082b1c50
+v_082b1dc8 src/io-media-nvidia/descriptor_class.cc .gnu.linkonce.r=082b1dc8
+v_082b1df4 src/io-media-nvidia/avi_parser_callback_class.cc .gnu.linkonce.r=082b1df4 -gcc=q3.3 -O2 -linkonce=_ZTVN12CNvAviParser9ICallbackE
+v_082b1e80 src/io-media-nvidia/avi_parser_callback_class.cc .gnu.linkonce.r=082b1e80 -gcc=q3.3 -O2 -linkonce=_ZTIN12CNvAviParser9ICallbackE,_ZTSN12CNvAviParser9ICallbackE
+v_082b2294 src/io-media-nvidia/asf_parser_callback_class.cc .gnu.linkonce.r=082b2294
+v_082b2370 src/io-media-nvidia/mpeg_ps_parser_class.cc .gnu.linkonce.r=082b2370 -gcc=q3.3 -O2 -linkonce=_ZTV15CNvMpegPsParser,_ZTI15CNvMpegPsParser,_ZTS15CNvMpegPsParser,_ZTI29INvMpegPsStreamParserCallback,_ZTS29INvMpegPsStreamParserCallback
+v_082b29cc src/io-media-nvidia/h264dec_class.cc .gnu.linkonce.r=082b29cc -gcc=q3.3 -O2 -linkonce=_ZTV10CNvH264dec
+v_082b2a88 src/io-media-nvidia/h264dec_class.cc .gnu.linkonce.r=082b2a88 -gcc=q3.3 -O2 -linkonce=_ZTI10CNvH264dec,_ZTS10CNvH264dec
+v_082b2ac8 src/io-media-nvidia/queue_callback_class3.cc .gnu.linkonce.r=082b2ac8
+v_082b2b68 src/io-media-nvidia/nvm_dvd_event_class.cc .gnu.linkonce.r=082b2b68
+v_082b2c10 src/io-media-nvidia/dvd_class.cc .gnu.linkonce.r=082b2c10
+v_082b2d74 src/io-media-nvidia/dvd_nav_object_class.cc .gnu.linkonce.r=082b2d74
+v_082b3420 src/io-media-nvidia/dsp_health_monitor_thread_class.cc .gnu.linkonce.r=082b3420 -gcc=q3.3 -O2 -linkonce=_ZTV25CNvDspHealthMonitorThread
+v_082b36d4 src/io-media-nvidia/dsp_health_monitor_thread_class.cc .gnu.linkonce.r=082b36d4 -gcc=q3.3 -O2 -linkonce=_ZTI25CNvDspHealthMonitorThread,_ZTS25CNvDspHealthMonitorThread
+v_082b3718 src/io-media-nvidia/worker_thread_class3.cc .gnu.linkonce.r=082b3718
+v_082b3918 src/io-media-nvidia/dsp_decoder_instance_class.cc .gnu.linkonce.r=082b3918
+v_082b3964 src/io-media-nvidia/dsp_codec_instance_class.cc .gnu.linkonce.r=082b3964 -gcc=q3.3 -O2 -linkonce=_ZTV19CNvDspCodecInstance
+v_082b3b84 src/io-media-nvidia/dsp_codec_instance_class.cc .gnu.linkonce.r=082b3b84 -gcc=q3.3 -O2 -linkonce=_ZTI19CNvDspCodecInstance,_ZTS19CNvDspCodecInstance
+v_082b5458 src/io-media-nvidia/threading_class.cc .gnu.linkonce.r=082b5458 -gcc=q3.3 -O2 -linkonce=_ZTV12INvThreading
+v_082b54c4 src/io-media-nvidia/threading_class.cc .gnu.linkonce.r=082b54c4 -gcc=q3.3 -O2 -linkonce=_ZTI12INvThreading,_ZTS12INvThreading
+v_082b54dc src/io-media-nvidia/thread_class.cc .gnu.linkonce.r=082b54dc -gcc=q3.3 -O2 -linkonce=_ZTV9CNvThread,_ZTV8CNvTimer
+v_082b5a28 src/io-media-nvidia/thread_class.cc .gnu.linkonce.r=082b5a28 -gcc=q3.3 -O2 -linkonce=_ZTI8CNvTimer,_ZTI9CNvThread,_ZTS9CNvThread,_ZTS8CNvTimer
+v_082b5a50 src/io-media-nvidia/spy_server_class.cc .gnu.linkonce.r=082b5a50 -gcc=q3.3 -O2 -linkonce=_ZTV12CNvSpyServer
+v_082b5a98 src/io-media-nvidia/spy_server_class.cc .gnu.linkonce.r=082b5a98 -gcc=q3.3 -O2 -linkonce=_ZTV18CNvSpyServerThread
+v_082b5adc src/io-media-nvidia/spy_server_class.cc .gnu.linkonce.r=082b5adc -gcc=q3.3 -O2 -linkonce=_ZTV27CNvSpyRequestListenerThread
+v_082b5e00 src/io-media-nvidia/spy_server_class.cc .gnu.linkonce.r=082b5e00 -gcc=q3.3 -O2 -linkonce=_ZTI27CNvSpyRequestListenerThread,_ZTI12CNvSpyServer,_ZTI18CNvSpyServerThread,_ZTS18CNvSpyServerThread,_ZTS12CNvSpyServer,_ZTS27CNvSpyRequestListenerThread
+v_082b5e6c src/io-media-nvidia/worker_thread_class4.cc .gnu.linkonce.r=082b5e6c
+v_082b6b1c src/io-media-nvidia/file_class.cc .gnu.linkonce.r=082b6b1c -gcc=q3.3 -O2 -linkonce=_ZTV7INvFile
+v_082b6b30 src/io-media-nvidia/file_class.cc .gnu.linkonce.r=082b6b30 -gcc=q3.3 -O2 -linkonce=_ZTVN7INvFile7IHandleE
+v_082b6bc4 src/io-media-nvidia/file_class.cc .gnu.linkonce.r=082b6bc4 -gcc=q3.3 -O2 -linkonce=_ZTIN7INvFile7IHandleE
+v_082b6bd0 src/io-media-nvidia/file_class.cc .gnu.linkonce.r=082b6bd0 -gcc=q3.3 -O2 -linkonce=_ZTI7INvFile
+v_082b6bd8 src/io-media-nvidia/file_class.cc .gnu.linkonce.r=082b6bd8 -gcc=q3.3 -O2 -linkonce=_ZTS7INvFile
+v_082b6be4 src/io-media-nvidia/file_class.cc .gnu.linkonce.r=082b6be4 -gcc=q3.3 -O2 -linkonce=_ZTSN7INvFile7IHandleE
+v_082b7308 src/io-media-nvidia/av_sync_nvti_class.cc .gnu.linkonce.r=082b7308 -gcc=q3.3 -O2 -linkonce=_ZTV13CNvAvSyncNVTI,_ZTT13CNvAvSyncNVTI,_ZTC13CNvAvSyncNVTI0_13CNvAvSyncBase,_ZTC13CNvAvSyncNVTI4_15INvRefCountImpl
+v_082b7684 src/io-media-nvidia/av_sync_nvti_class.cc .gnu.linkonce.r=082b7684 -gcc=q3.3 -O2 -linkonce=_ZTI13CNvAvSyncNVTI,_ZTS13CNvAvSyncNVTI
+v_082b76a0 src/io-media-nvidia/audio_nvti_audio_class.cc .gnu.linkonce.r=082b76a0 -gcc=q3.3 -O2 -linkonce=_ZTVN12CNvAudioNVTI6CAudioE,_ZTV12CNvAudioNVTI
+v_082b7724 src/io-media-nvidia/audio_nvti_audio_class.cc .gnu.linkonce.r=082b7724 -gcc=q3.3 -O2 -linkonce=_ZTIN12CNvAudioNVTI6CAudioE
+v_082b7744 src/io-media-nvidia/audio_nvti_audio_class.cc .gnu.linkonce.r=082b7744 -gcc=q3.3 -O2 -linkonce=_ZTI12CNvAudioNVTI
+v_082b7750 src/io-media-nvidia/audio_nvti_audio_class.cc .gnu.linkonce.r=082b7750 -gcc=q3.3 -O2 -linkonce=_ZTS12CNvAudioNVTI
+v_082b7760 src/io-media-nvidia/audio_nvti_audio_class.cc .gnu.linkonce.r=082b7760 -gcc=q3.3 -O2 -linkonce=_ZTSN12CNvAudioNVTI6CAudioE
+v_082b7778 src/io-media-nvidia/buffers_client_callback_class.cc .gnu.linkonce.r=082b7778
+v_082b77f8 src/io-media-nvidia/atapi_qnx_class.cc .gnu.linkonce.r=082b77f8 -gcc=q3.3 -O2 -linkonce=_ZTV11CNvAtapiQnx,_ZTT11CNvAtapiQnx,_ZTC11CNvAtapiQnx4_15INvRefCountImpl
+v_082b7e64 src/io-media-nvidia/atapi_qnx_class.cc .gnu.linkonce.r=082b7e64 -gcc=q3.3 -O2 -linkonce=_ZTI11CNvAtapiQnx,_ZTS11CNvAtapiQnx
+v_082b7e9c src/io-media-nvidia/atapi_class.cc .gnu.linkonce.r=082b7e9c
+v_082b7eec src/io-media-nvidia/binary_serializer_class.cc .gnu.linkonce.r=082b7eec -gcc=q3.3 -O2 -linkonce=_ZTV19CNvBinarySerializer,_ZTT19CNvBinarySerializer
+v_082b8058 src/io-media-nvidia/binary_serializer_class.cc .gnu.linkonce.r=082b8058 -gcc=q3.3 -O2 -linkonce=_ZTI19CNvBinarySerializer,_ZTS19CNvBinarySerializer
+v_082b81cc src/io-media-nvidia/base_object_class.cc .gnu.linkonce.r=082b81cc
+v_082b8274 src/io-media-nvidia/udf_class.cc .gnu.linkonce.r=082b8274
+v_082b842c src/io-media-nvidia/aes_encryption_class.cc .gnu.linkonce.r=082b842c
+v_082b8498 src/io-media-nvidia/encryption_class.cc .gnu.linkonce.r=082b8498
+v_082b84cc src/io-media-nvidia/dvd_nav_hal_class.cc .gnu.linkonce.r=082b84cc -gcc=q3.3 -O2 -linkonce=_ZTV10CDvdNavHal
+v_082b88f0 src/io-media-nvidia/dvd_nav_hal_class.cc .gnu.linkonce.r=082b88f0 -gcc=q3.3 -O2 -linkonce=_ZTI10CDvdNavHal,_ZTS10CDvdNavHal
+v_082b8948 src/io-media-nvidia/media_sub_picture_callback_class.cc .gnu.linkonce.r=082b8948
+v_082b8b20 src/io-media-nvidia/dsp_media_audio_base_class.cc .gnu.linkonce.r=082b8b20 -gcc=q3.3 -O2 -linkonce=_ZTV18CDspMediaAudioBase,_ZTT18CDspMediaAudioBase,_ZTC18CDspMediaAudioBase0_15CMediaAudioBase,_ZTC18CDspMediaAudioBase0_15INvRefCountImpl
+v_082b8eec src/io-media-nvidia/dsp_media_audio_base_class.cc .gnu.linkonce.r=082b8eec -gcc=q3.3 -O2 -linkonce=_ZTI18CDspMediaAudioBase,_ZTS18CDspMediaAudioBase
+v_082b8f10 src/io-media-nvidia/dsp_encode_audio_base_class.cc .gnu.linkonce.r=082b8f10 -gcc=q3.3 -O2 -linkonce=_ZTV19CDspEncodeAudioBase,_ZTT19CDspEncodeAudioBase,_ZTC19CDspEncodeAudioBase0_16CEncodeAudioBase,_ZTC19CDspEncodeAudioBase0_15INvRefCountImpl
+v_082b9174 src/io-media-nvidia/dsp_encode_audio_base_class.cc .gnu.linkonce.r=082b9174 -gcc=q3.3 -O2 -linkonce=_ZTI19CDspEncodeAudioBase,_ZTS19CDspEncodeAudioBase
+v_082b9198 src/io-media-nvidia/media_sub_picture_class.cc .gnu.linkonce.r=082b9198 -gcc=q3.3 -O2 -linkonce=_ZTV16CMediaSubPicture
+v_082b92bc src/io-media-nvidia/media_sub_picture_class.cc .gnu.linkonce.r=082b92bc -gcc=q3.3 -O2 -linkonce=_ZTI16CMediaSubPicture,_ZTS16CMediaSubPicture
+v_082b92dc src/io-media-nvidia/file_dvd_class.cc .gnu.linkonce.r=082b92dc -gcc=q3.3 -O2 -linkonce=_ZTV8CFileDvd
+v_082b9490 src/io-media-nvidia/file_dvd_class.cc .gnu.linkonce.r=082b9490 -gcc=q3.3 -O2 -linkonce=_ZTI8CFileDvd,_ZTS8CFileDvd
+v_082b9548 src/io-media-nvidia/file_directory_css_class.cc .gnu.linkonce.r=082b9548 -gcc=q3.3 -O2 -linkonce=_ZTV17CFileDirectoryCss
+v_082b9598 src/io-media-nvidia/file_directory_css_class.cc .gnu.linkonce.r=082b9598 -gcc=q3.3 -O2 -linkonce=_ZTI17CFileDirectoryCss,_ZTS17CFileDirectoryCss
+v_082b95b8 src/io-media-nvidia/file_directory_class.cc .gnu.linkonce.r=082b95b8 -gcc=q3.3 -O2 -linkonce=_ZTV14CFileDirectory
+v_082b9708 src/io-media-nvidia/file_directory_class.cc .gnu.linkonce.r=082b9708 -gcc=q3.3 -O2 -linkonce=_ZTI14CFileDirectory,_ZTS14CFileDirectory
+v_082b9728 src/io-media-nvidia/file_cdda_class.cc .gnu.linkonce.r=082b9728 -gcc=q3.3 -O2 -linkonce=_ZTV9CFileCdda
+v_082b97bc src/io-media-nvidia/file_cdda_class.cc .gnu.linkonce.r=082b97bc -gcc=q3.3 -O2 -linkonce=_ZTI9CFileCdda,_ZTS9CFileCdda
+v_082b97d4 src/io-media-nvidia/disc_class.cc .gnu.linkonce.r=082b97d4 -gcc=q3.3 -O2 -linkonce=_ZTV5CDisc
+v_082b98e0 src/io-media-nvidia/disc_class.cc .gnu.linkonce.r=082b98e0 -gcc=q3.3 -O2 -linkonce=_ZTI5CDisc,_ZTS5CDisc
+v_082b9910 src/io-media-nvidia/cdda_demux_class.cc .gnu.linkonce.r=082b9910 -gcc=q3.3 -O2 -linkonce=_ZTV10CCddaDemux,_ZTT10CCddaDemux,_ZTC10CCddaDemux0_10CDemuxBase,_ZTC10CCddaDemux0_15INvRefCountImpl
+v_082b9c80 src/io-media-nvidia/cdda_demux_class.cc .gnu.linkonce.r=082b9c80 -gcc=q3.3 -O2 -linkonce=_ZTI10CCddaDemux,_ZTS10CCddaDemux
+v_082b9cb8 src/io-media-nvidia/descriptor_parser_class.cc .gnu.linkonce.r=082b9cb8 -gcc=q3.3 -O2 -linkonce=_ZTV19CNvDescriptorParser,_ZTV18CNvTransportParser,_ZTV25CNvTransportSectionFilter
+v_082ba0b4 src/io-media-nvidia/descriptor_parser_class.cc .gnu.linkonce.r=082ba0b4 -gcc=q3.3 -O2 -linkonce=_ZTI25CNvTransportSectionFilter,_ZTI18CNvTransportParser,_ZTI19CNvDescriptorParser,_ZTS19CNvDescriptorParser,_ZTS18CNvTransportParser,_ZTS25CNvTransportSectionFilter
+v_082ba13c src/io-media-nvidia/section_filter_listener_class.cc .gnu.linkonce.r=082ba13c
+v_082ba48c src/io-media-nvidia/h264dec_parser_class.cc .gnu.linkonce.r=082ba48c -gcc=q3.3 -O2 -linkonce=_ZTV16INvH264decParser
+v_082ba4d4 src/io-media-nvidia/h264dec_parser_class.cc .gnu.linkonce.r=082ba4d4 -gcc=q3.3 -O2 -linkonce=_ZTI16INvH264decParser
+v_082ba50c src/io-media-nvidia/h264dec_parser_class.cc .gnu.linkonce.r=082ba50c -gcc=q3.3 -O2 -linkonce=_ZTS16INvH264decParser
+v_082bb058 src/io-media-nvidia/h264dec_dpb_class.cc .gnu.linkonce.r=082bb058
+v_082bb0f4 src/io-media-nvidia/h264dec_dpb_class2.cc .gnu.linkonce.r=082bb0f4
+v_082bb18c src/io-media-nvidia/decode_c_class.cc .gnu.linkonce.r=082bb18c
+v_082bb1e8 src/io-media-nvidia/h264deblock_class.cc .gnu.linkonce.r=082bb1e8 -gcc=q3.3 -O2 -linkonce=_ZTV12CH264deblock
+v_082bb23c src/io-media-nvidia/h264deblock_class.cc .gnu.linkonce.r=082bb23c -gcc=q3.3 -O2 -linkonce=_ZTI12CH264deblock,_ZTS12CH264deblock
+v_082bb270 src/io-media-nvidia/uop_decoder_class.cc .gnu.linkonce.r=082bb270
+v_082bb4e0 src/io-media-nvidia/main_class.cc .gnu.linkonce.r=082bb4e0 -gcc=q3.3 -O2 -linkonce=_ZTV5CMain
+v_082bb61c src/io-media-nvidia/main_class.cc .gnu.linkonce.r=082bb61c -gcc=q3.3 -O2 -linkonce=_ZTI5CMain,_ZTS5CMain
+v_082bb654 src/io-media-nvidia/state_class.cc .gnu.linkonce.r=082bb654
+v_082bb870 src/io-media-nvidia/data_class.cc .gnu.linkonce.r=082bb870
+v_082bb89c src/io-media-nvidia/asvsi_class.cc .gnu.linkonce.r=082bb89c -gcc=q3.3 -O2 -linkonce=_ZTV6CAsvsi
+v_082bb8c4 src/io-media-nvidia/asvsi_class.cc .gnu.linkonce.r=082bb8c4 -gcc=q3.3 -O2 -linkonce=_ZTI6CAsvsi,_ZTS6CAsvsi
+v_082bb924 src/io-media-nvidia/pres_class.cc .gnu.linkonce.r=082bb924 -gcc=q3.3 -O2 -linkonce=_ZTV5CPres,_ZTV16CHalEventDecoder,_ZTV16CHalEventEncoder
+v_082bbba8 src/io-media-nvidia/pres_class.cc .gnu.linkonce.r=082bbba8 -gcc=q3.3 -O2 -linkonce=_ZTI16CHalEventEncoder,_ZTI16CHalEventDecoder,_ZTI5CPres,_ZTS5CPres,_ZTS16CHalEventDecoder,_ZTS16CHalEventEncoder
+v_082bbc3c src/io-media-nvidia/control_class.cc .gnu.linkonce.r=082bbc3c -gcc=q3.3 -O2 -linkonce=_ZTV8CControl
+v_082bbd8c src/io-media-nvidia/control_class.cc .gnu.linkonce.r=082bbd8c -gcc=q3.3 -O2 -linkonce=_ZTV18CControlCmdEncoder
+v_082bbda8 src/io-media-nvidia/control_class.cc .gnu.linkonce.r=082bbda8 -gcc=q3.3 -O2 -linkonce=_ZTV18CControlCmdDecoder
+v_082bbfc8 src/io-media-nvidia/control_class.cc .gnu.linkonce.r=082bbfc8 -gcc=q3.3 -O2 -linkonce=_ZTI18CControlCmdEncoder,_ZTI18CControlCmdDecoder,_ZTI8CControl,_ZTS8CControl,_ZTS18CControlCmdDecoder,_ZTS18CControlCmdEncoder
+v_082bc390 src/io-media-nvidia/dsp_encoder_instance_class.cc .gnu.linkonce.r=082bc390
+v_082bc668 src/io-media-nvidia/gpio_class.cc .gnu.linkonce.r=082bc668 -gcc=q3.3 -O2 -linkonce=_ZTV7CNvGPIO,_ZTT7CNvGPIO,_ZTC7CNvGPIO4_15INvRefCountImpl,_ZTV6CNvI2C,_ZTT6CNvI2C,_ZTC6CNvI2C4_15INvRefCountImpl
+v_082bc8a0 src/io-media-nvidia/gpio_class.cc .gnu.linkonce.r=082bc8a0 -gcc=q3.3 -O2 -linkonce=_ZTI6CNvI2C,_ZTI7CNvGPIO,_ZTS7CNvGPIO,_ZTS6CNvI2C
+v_082bc904 src/io-media-nvidia/gpio_class2.cc .gnu.linkonce.r=082bc904
+v_082bca34 src/io-media-nvidia/directory_monitor_class.cc .gnu.linkonce.r=082bca34
+v_082bef54 src/io-media-nvidia/net_directory_packet_class.cc .gnu.linkonce.r=082bef54
+v_082bf4ec src/io-media-nvidia/worker_thread_class5.cc .gnu.linkonce.r=082bf4ec
+v_082bf584 src/io-media-nvidia/h264dec_memory_class.cc .gnu.linkonce.r=082bf584
+v_082bf5c0 src/io-media-nvidia/h264dec_memory_class2.cc .gnu.linkonce.r=082bf5c0
+v_082bf908 src/io-media-nvidia/h264_pred_vp1_dxva2_class.cc .gnu.linkonce.r=082bf908
+v_082bf964 src/io-media-nvidia/ddsp_i_class.cc .gnu.linkonce.r=082bf964
+v_082bf9ac src/io-media-nvidia/h264_pred_vp1_class.cc .gnu.linkonce.r=082bf9ac
+v_082bfa04 src/io-media-nvidia/ddsp_c_class.cc .gnu.linkonce.r=082bfa04
+v_082bfa50 src/io-media-nvidia/impl_sei_vui_class.cc .gnu.linkonce.r=082bfa50 -gcc=q3.3 -O2 -linkonce=_ZTV11CImplSeiVui
+v_082bfab4 src/io-media-nvidia/impl_sei_vui_class.cc .gnu.linkonce.r=082bfab4 -gcc=q3.3 -O2 -linkonce=_ZTI11CImplSeiVui,_ZTS11CImplSeiVui
+v_082bfad0 src/io-media-nvidia/sei_vui_i_class.cc .gnu.linkonce.r=082bfad0
+v_082c0aac src/io-media-nvidia/sprm_class.cc .gnu.linkonce.r=082c0aac
+v_082c0b10 src/io-media-nvidia/nav_cmd_ins_class.cc .gnu.linkonce.r=082c0b10
+v_082c0d44 src/io-media-nvidia/vtsm_pgci_ut_class.cc .gnu.linkonce.r=082c0d44
+v_082c0d78 src/io-media-nvidia/pgci_ut_class.cc .gnu.linkonce.r=082c0d78 -gcc=q3.3 -O2 -linkonce=_ZTI8CPgci_Ut,_ZTS8CPgci_Ut
+v_082c0da0 src/io-media-nvidia/vtsi_mat_class.cc .gnu.linkonce.r=082c0da0
+v_082c0dd0 src/io-media-nvidia/vtsi_class.cc .gnu.linkonce.r=082c0dd0
+v_082c0dfc src/io-media-nvidia/vts_tmapt_class.cc .gnu.linkonce.r=082c0dfc
+v_082c0e30 src/io-media-nvidia/vts_ptt_srpt_class.cc .gnu.linkonce.r=082c0e30
+v_082c0e64 src/io-media-nvidia/vts_pgcit_class.cc .gnu.linkonce.r=082c0e64
+v_082c0e98 src/io-media-nvidia/vmgm_pgci_ut_class.cc .gnu.linkonce.r=082c0e98
+v_082c0ecc src/io-media-nvidia/vmgi_class.cc .gnu.linkonce.r=082c0ecc
+v_082c0ef8 src/io-media-nvidia/txtdt_mg_class.cc .gnu.linkonce.r=082c0ef8
+v_082c0f28 src/io-media-nvidia/tt_srpt_class.cc .gnu.linkonce.r=082c0f28
+v_082c0f58 src/io-media-nvidia/ptl_mait_class.cc .gnu.linkonce.r=082c0f58
+v_082c0f88 src/io-media-nvidia/pgci_ut_class.cc .gnu.linkonce.r=082c0f88 -gcc=q3.3 -O2 -linkonce=_ZTV8CPgci_Ut
+v_082c0fa0 src/io-media-nvidia/pgci_class.cc .gnu.linkonce.r=082c0fa0
+v_082c0fcc src/io-media-nvidia/pci_class.cc .gnu.linkonce.r=082c0fcc
+v_082c0ff8 src/io-media-nvidia/hli_class.cc .gnu.linkonce.r=082c0ff8
+v_082c1024 src/io-media-nvidia/dsi_class.cc .gnu.linkonce.r=082c1024
+v_082c1050 src/io-media-nvidia/sappt_class.cc .gnu.linkonce.r=082c1050
+v_082c107c src/io-media-nvidia/aott_srpt_class.cc .gnu.linkonce.r=082c107c
+v_082c10e0 src/io-media-nvidia/atsi_class.cc .gnu.linkonce.r=082c10e0
+v_082c110c src/io-media-nvidia/ats_pgcit_class.cc .gnu.linkonce.r=082c110c
+v_082c1140 src/io-media-nvidia/ats_pgci_class.cc .gnu.linkonce.r=082c1140
+v_082c1170 src/io-media-nvidia/amgm_pgci_ut_class.cc .gnu.linkonce.r=082c1170
+v_082c11a4 src/io-media-nvidia/amgi_class.cc .gnu.linkonce.r=082c11a4
+v_082c120c src/io-media-nvidia/dir_list_parser_class.cc .gnu.linkonce.r=082c120c -gcc=q3.3 -O2 -linkonce=_ZTV16CNvDirListParser
+v_082c1324 src/io-media-nvidia/dir_list_parser_class.cc .gnu.linkonce.r=082c1324 -gcc=q3.3 -O2 -linkonce=_ZTI16CNvDirListParser,_ZTS16CNvDirListParser
+v_082c1344 src/io-media-nvidia/txt_parser_events_class.cc .gnu.linkonce.r=082c1344
+v_082c13c0 src/io-media-nvidia/connection_cache_factory_connection_cache_class.cc .gnu.linkonce.r=082c13c0 -gcc=q3.3 -O2 -linkonce=_ZTVN25INvConnectionCacheFactory18CNvConnectionCacheE,_ZTTN25INvConnectionCacheFactory18CNvConnectionCacheE
+v_082c145c src/io-media-nvidia/connection_cache_factory_connection_cache_class.cc .gnu.linkonce.r=082c145c -gcc=q3.3 -O2 -linkonce=_ZTIN25INvConnectionCacheFactory18CNvConnectionCacheE,_ZTSN25INvConnectionCacheFactory18CNvConnectionCacheE
+v_082c14b0 src/io-media-nvidia/connection_cache_class.cc .gnu.linkonce.r=082c14b0
+v_082c1570 src/io-media-nvidia/net_directory_find_next_response_class.cc .gnu.linkonce.r=082c1570 -gcc=q3.3 -O2 -linkonce=_ZTV31CNvNetDirectoryFindNextResponse,_ZTV30CNvNetDirectoryFindNextRequest,_ZTV32CNvNetDirectoryFindFirstResponse,_ZTV31CNvNetDirectoryFindFirstRequest,_ZTV30CNvNetDirectoryVersionResponse,_ZTV29CNvNetDirectoryVersionRequest,_ZTV31CNvNetDirectoryFileCopyResponse,_ZTV30CNvNetDirectoryFileCopyRequest,_ZTV33CNvNetDirectoryDeleteFileResponse,_ZTV32CNvNetDirectoryDeleteFileRequest,_ZTV33CNvNetDirectoryExpandPathResponse,_ZTV32CNvNetDirectoryExpandPathRequest,_ZTV33CNvNetDirectoryDeletePathResponse,_ZTV32CNvNetDirectoryDeletePathRequest,_ZTV33CNvNetDirectoryCreatePathResponse,_ZTV32CNvNetDirectoryCreatePathRequest,_ZTV43CNvNetDirectoryFileModificationTimeResponse,_ZTV42CNvNetDirectoryFileModificationTimeRequest,_ZTV31CNvNetDirectoryFileSizeResponse,_ZTV30CNvNetDirectoryFileSizeRequest,_ZTV31CNvNetDirectoryFileInfoResponse,_ZTV30CNvNetDirectoryFileInfoRequest,_ZTV35CNvNetDirectorySharedFolderResponse,_ZTV34CNvNetDirectorySharedFolderRequest,_ZTV36CNvNetDirectoryEnumDirectoryResponse,_ZTV35CNvNetDirectoryEnumDirectoryRequest
+v_082c1848 src/io-media-nvidia/net_directory_find_next_response_class.cc .gnu.linkonce.r=082c1848 -gcc=q3.3 -O2 -linkonce=_ZTV27CNvNetDirectoryBoolResponse
+v_082c1864 src/io-media-nvidia/net_directory_find_next_response_class.cc .gnu.linkonce.r=082c1864 -gcc=q3.3 -O2 -linkonce=_ZTV33CNvNetDirectoryIsDirectoryRequest,_ZTV28CNvNetDirectoryIsFileRequest
+v_082c189c src/io-media-nvidia/net_directory_find_next_response_class.cc .gnu.linkonce.r=082c189c -gcc=q3.3 -O2 -linkonce=_ZTV28CNvNetDirectoryExistsRequest
+v_082c18b8 src/io-media-nvidia/net_directory_find_next_response_class.cc .gnu.linkonce.r=082c18b8 -gcc=q3.3 -O2 -linkonce=_ZTV31CNvNetDirectoryCleanPathRequest
+v_082c18d4 src/io-media-nvidia/net_directory_find_next_response_class.cc .gnu.linkonce.r=082c18d4 -gcc=q3.3 -O2 -linkonce=_ZTV30CNvNetDirectoryGenericResponse
+v_082c18f0 src/io-media-nvidia/net_directory_find_next_response_class.cc .gnu.linkonce.r=082c18f0 -gcc=q3.3 -O2 -linkonce=_ZTV32CNvNetDirectoryDeleteTreeRequest,_ZTV32CNvNetDirectoryCreateTreeRequest,_ZTV27CNvNetDirectoryBasicCommand
+v_082c1948 src/io-media-nvidia/net_directory_find_next_response_class.cc .gnu.linkonce.r=082c1948 -gcc=q3.3 -O2 -linkonce=_ZTI27CNvNetDirectoryBasicCommand,_ZTI32CNvNetDirectoryCreateTreeRequest,_ZTI32CNvNetDirectoryDeleteTreeRequest,_ZTI31CNvNetDirectoryCleanPathRequest,_ZTI30CNvNetDirectoryGenericResponse,_ZTI28CNvNetDirectoryExistsRequest,_ZTI27CNvNetDirectoryBoolResponse,_ZTI28CNvNetDirectoryIsFileRequest,_ZTI33CNvNetDirectoryIsDirectoryRequest,_ZTI35CNvNetDirectoryEnumDirectoryRequest,_ZTI36CNvNetDirectoryEnumDirectoryResponse,_ZTI34CNvNetDirectorySharedFolderRequest,_ZTI35CNvNetDirectorySharedFolderResponse,_ZTI30CNvNetDirectoryFileInfoRequest,_ZTI31CNvNetDirectoryFileInfoResponse,_ZTI30CNvNetDirectoryFileSizeRequest,_ZTI31CNvNetDirectoryFileSizeResponse,_ZTI42CNvNetDirectoryFileModificationTimeRequest,_ZTI43CNvNetDirectoryFileModificationTimeResponse,_ZTI32CNvNetDirectoryCreatePathRequest,_ZTI33CNvNetDirectoryCreatePathResponse,_ZTI32CNvNetDirectoryDeletePathRequest,_ZTI33CNvNetDirectoryDeletePathResponse,_ZTI32CNvNetDirectoryExpandPathRequest,_ZTI33CNvNetDirectoryExpandPathResponse,_ZTI32CNvNetDirectoryDeleteFileRequest,_ZTI33CNvNetDirectoryDeleteFileResponse,_ZTI30CNvNetDirectoryFileCopyRequest,_ZTI31CNvNetDirectoryFileCopyResponse,_ZTI29CNvNetDirectoryVersionRequest,_ZTI30CNvNetDirectoryVersionResponse,_ZTI31CNvNetDirectoryFindFirstRequest,_ZTI32CNvNetDirectoryFindFirstResponse,_ZTI30CNvNetDirectoryFindNextRequest,_ZTI31CNvNetDirectoryFindNextResponse,_ZTS31CNvNetDirectoryFindNextResponse,_ZTS30CNvNetDirectoryFindNextRequest,_ZTS32CNvNetDirectoryFindFirstResponse,_ZTS31CNvNetDirectoryFindFirstRequest,_ZTS30CNvNetDirectoryVersionResponse,_ZTS29CNvNetDirectoryVersionRequest,_ZTS31CNvNetDirectoryFileCopyResponse,_ZTS30CNvNetDirectoryFileCopyRequest,_ZTS33CNvNetDirectoryDeleteFileResponse,_ZTS32CNvNetDirectoryDeleteFileRequest,_ZTS33CNvNetDirectoryExpandPathResponse,_ZTS32CNvNetDirectoryExpandPathRequest,_ZTS33CNvNetDirectoryDeletePathResponse,_ZTS32CNvNetDirectoryDeletePathRequest,_ZTS33CNvNetDirectoryCreatePathResponse,_ZTS32CNvNetDirectoryCreatePathRequest,_ZTS43CNvNetDirectoryFileModificationTimeResponse,_ZTS42CNvNetDirectoryFileModificationTimeRequest,_ZTS31CNvNetDirectoryFileSizeResponse,_ZTS30CNvNetDirectoryFileSizeRequest,_ZTS31CNvNetDirectoryFileInfoResponse,_ZTS30CNvNetDirectoryFileInfoRequest,_ZTS35CNvNetDirectorySharedFolderResponse,_ZTS34CNvNetDirectorySharedFolderRequest,_ZTS36CNvNetDirectoryEnumDirectoryResponse,_ZTS35CNvNetDirectoryEnumDirectoryRequest,_ZTS33CNvNetDirectoryIsDirectoryRequest,_ZTS28CNvNetDirectoryIsFileRequest,_ZTS27CNvNetDirectoryBoolResponse,_ZTS28CNvNetDirectoryExistsRequest,_ZTS30CNvNetDirectoryGenericResponse,_ZTS31CNvNetDirectoryCleanPathRequest,_ZTS32CNvNetDirectoryDeleteTreeRequest,_ZTS32CNvNetDirectoryCreateTreeRequest,_ZTS27CNvNetDirectoryBasicCommand
+v_082c1fec src/io-media-nvidia/net_file_version_response_class.cc .gnu.linkonce.r=082c1fec -gcc=q3.3 -O2 -linkonce=_ZTV25CNvNetFileVersionResponse,_ZTV24CNvNetFileVersionRequest
+v_082c2024 src/io-media-nvidia/net_file_version_response_class.cc .gnu.linkonce.r=082c2024 -gcc=q3.3 -O2 -linkonce=_ZTV22CNvNetFileFlushCommand
+v_082c2040 src/io-media-nvidia/net_file_version_response_class.cc .gnu.linkonce.r=082c2040 -gcc=q3.3 -O2 -linkonce=_ZTV18CNvNetFileResponse,_ZTV27CNvNetFileDisconnectCommand,_ZTV21CNvNetFileSizeCommand,_ZTV20CNvNetFilePosCommand
+v_082c20b0 src/io-media-nvidia/net_file_version_response_class.cc .gnu.linkonce.r=082c20b0 -gcc=q3.3 -O2 -linkonce=_ZTV21CNvNetFileSeekCommand,_ZTV22CNvNetFileWriteCommand,_ZTV21CNvNetFileReadCommand
+v_082c2104 src/io-media-nvidia/net_file_version_response_class.cc .gnu.linkonce.r=082c2104 -gcc=q3.3 -O2 -linkonce=_ZTV22CNvNetFileBasicCommand
+v_082c2120 src/io-media-nvidia/net_file_version_response_class.cc .gnu.linkonce.r=082c2120 -gcc=q3.3 -O2 -linkonce=_ZTV22CNvNetFileCloseCommand,_ZTV21CNvNetFileOpenCommand
+v_082c215c src/io-media-nvidia/net_file_version_response_class.cc .gnu.linkonce.r=082c215c -gcc=q3.3 -O2 -linkonce=_ZTI22CNvNetFileBasicCommand,_ZTI21CNvNetFileOpenCommand,_ZTI22CNvNetFileCloseCommand,_ZTI21CNvNetFileReadCommand,_ZTI22CNvNetFileWriteCommand,_ZTI21CNvNetFileSeekCommand,_ZTI22CNvNetFileFlushCommand,_ZTI20CNvNetFilePosCommand,_ZTI21CNvNetFileSizeCommand,_ZTI27CNvNetFileDisconnectCommand,_ZTI18CNvNetFileResponse,_ZTI24CNvNetFileVersionRequest,_ZTI25CNvNetFileVersionResponse,_ZTS25CNvNetFileVersionResponse,_ZTS24CNvNetFileVersionRequest,_ZTS18CNvNetFileResponse,_ZTS27CNvNetFileDisconnectCommand,_ZTS21CNvNetFileSizeCommand,_ZTS20CNvNetFilePosCommand,_ZTS22CNvNetFileFlushCommand,_ZTS21CNvNetFileSeekCommand,_ZTS22CNvNetFileWriteCommand,_ZTS21CNvNetFileReadCommand,_ZTS22CNvNetFileCloseCommand,_ZTS21CNvNetFileOpenCommand,_ZTS22CNvNetFileBasicCommand
+v_082c2350 src/io-media-nvidia/net_file_packet_class.cc .gnu.linkonce.r=082c2350
+v_082c2398 src/io-media-nvidia/h264dec_transform_class.cc .gnu.linkonce.r=082c2398 -gcc=q3.3 -O2 -linkonce=_ZTV19CNvH264decTransform
+v_082c26d8 src/io-media-nvidia/h264dec_transform_class.cc .gnu.linkonce.r=082c26d8 -gcc=q3.3 -O2 -linkonce=_ZTI19CNvH264decTransform,_ZTS19CNvH264decTransform,_ZTI19INvH264decTransform,_ZTS19INvH264decTransform
+v_082c271c src/io-media-nvidia/no_clamping_vp1_class.cc .gnu.linkonce.r=082c271c
+v_082c2b28 src/io-media-nvidia/uop_base_class.cc .gnu.linkonce.r=082c2b28
+v_082c2fec src/io-media-nvidia/vts_atrt_class.cc .gnu.linkonce.r=082c2fec
+v_082c302c src/io-media-nvidia/vmgi_mat_class.cc .gnu.linkonce.r=082c302c
+v_082c306c src/io-media-nvidia/sappti_class.cc .gnu.linkonce.r=082c306c
+v_082c30ac src/io-media-nvidia/atsi_mat_class.cc .gnu.linkonce.r=082c30ac
+v_082c30ec src/io-media-nvidia/amgi_mat_class.cc .gnu.linkonce.r=082c30ec

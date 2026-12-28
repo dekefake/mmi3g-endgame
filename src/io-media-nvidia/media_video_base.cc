@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c _ZdlPv=0x08045420 */
+__asm__(".set vt_INvVideoICallback, _ZTVN8INvVideo9ICallbackE + 8");
 extern "C" int atexit(void (*f)(void));
 extern "C" void *_Znaj(unsigned int n);
 extern "C" void _ZdlPv(void *p);
@@ -33,7 +34,7 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern char vt_d71c __asm__("d_082ad71c");
+extern char vt_d71c __asm__("vt_INvVideoICallback");
 
 struct NvObj;
 struct NvObjVt {

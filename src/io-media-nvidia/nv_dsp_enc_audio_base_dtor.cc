@@ -12,15 +12,8 @@ extern const char nv_rc_file[] __asm__("s_082b9030");
 
 #include "dsp_encode_audio_base.h"
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV19CDspEncodeAudioBase, 0x082b8f10");
-__asm__(".set _ZTT19CDspEncodeAudioBase, 0x082b8f68");
-__asm__(".set _ZTV16CEncodeAudioBase, 0x082adbe8");
-__asm__(".set _ZTT16CEncodeAudioBase, 0x082adc40");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".set _ZN8CNvEventD1Ev, FUN_081659a0");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b10 - 8");
 __asm__(".global FUN_08190520\n.set FUN_08190520, _ZN19CDspEncodeAudioBaseD2Ev");
 __asm__(".global FUN_08190d00\n.set FUN_08190d00, _ZN19CDspEncodeAudioBaseD1Ev");
 __asm__(".global FUN_081914a0\n.set FUN_081914a0, _ZN19CDspEncodeAudioBaseD0Ev");

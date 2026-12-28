@@ -19,8 +19,6 @@ struct CBase {
 struct CNavCmdIns : CNavCmdEncoder, CBase {
 };
 
-__asm__(".set _ZTV7INavCmd, 0x082bb6a4 - 8");
-__asm__(".set _ZTV5CBase, 0x082bb72c - 8");
 
 template <class T> void make(void *p)
 {

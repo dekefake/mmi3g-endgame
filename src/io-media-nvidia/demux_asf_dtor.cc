@@ -175,12 +175,6 @@ struct CDemuxAsf : CDemuxBase, CNvAsfParser::ICallback, CBuffersHeap::ICallback,
     inline int Notify();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN12CNvAsfParser9ICallbackE, 0x082b229c - 8");
-__asm__(".set _ZTVN17CBuffersReference9ICallbackE, 0x082ae8b8 - 8");
-__asm__(".set _ZTVN12CBuffersHeap9ICallbackE, 0x082aec18 - 8");
-__asm__(".set _ZTV9CDemuxAsf, 0x082b02ac - 24");
-__asm__(".set _ZTT9CDemuxAsf, 0x082b0460");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN12CNvAsfParserC1Ev, FUN_08117420");
@@ -205,7 +199,6 @@ __asm__(".set _ZN9CDemuxAsf3m36Ev, FUN_08101220");
 __asm__(".set _ZN9CDemuxAsf3m37Ev, FUN_081015e0");
 __asm__(".set _ZN9CDemuxAsf3m38Ev, FUN_08101640");
 __asm__(".set _ZNSt8_Rb_treeIiSt4pairIKi9NvAsfBlobESt10_Select1stIS3_ESt4lessIiESaIS3_EE8_M_eraseEPSt13_Rb_tree_nodeIS3_E, FUN_08103620");
-__asm__(".set _ZTV12CBuffersHeap, 0x082b0af0");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 

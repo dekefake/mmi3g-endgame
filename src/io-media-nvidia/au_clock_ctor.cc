@@ -9,11 +9,7 @@ extern const char nv_rc_file[] __asm__("s_082a6a64");
 extern const char avsync_base_name[] __asm__("s_082a6a84");
 #include "au_clock_class.h"
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV9INvAvSync, 0x082a6cc4 - 8");
-__asm__(".set _ZTV11CNvSysClock, 0x082a6c20 - 8");
-__asm__(".set _ZTV13CNvAvSyncBase, 0x082a6ab8 - 12");
-__asm__(".set _ZTT13CNvAvSyncBase, 0x082a6be0 - 4");
+__asm__(".set _ZTV11CNvSysClock, _ZTVN13CNvAvSyncBase15CReferenceClockE");
 __asm__(".set _ZN11CNvSysClockD1Ev, FUN_080b4540");
 __asm__(".set _Z16NvThreadPriorityi, FUN_080a2900");
 __asm__(".set _Z14NvThreadingGetv, FUN_08162ee0");

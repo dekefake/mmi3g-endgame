@@ -176,9 +176,7 @@ void CNvH264PredVP1::decode(int x, short *a, unsigned char *b, hd_slice *s)
     hist[3] = m160[6] != 0;
 }
 
-__asm__(".set _ZTV6ddsp_i, d_082bf962 + 2\n\t"
-        ".set _ZTV14CNvH264PredVP1, d_082bf9ac\n\t"
-        ".global FUN_08250160\n\t"
+__asm__(        ".global FUN_08250160\n\t"
         ".global FUN_082501a0\n\t"
         ".global FUN_082501e0\n\t"
         ".global FUN_08250240\n\t"

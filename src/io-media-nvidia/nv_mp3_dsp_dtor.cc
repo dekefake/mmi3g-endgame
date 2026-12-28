@@ -17,9 +17,6 @@ struct CMediaAudioMp3Dsp : CDspMediaAudioBase {
 
 __asm__(".set _ZN18CDspMediaAudioBaseD2Ev, FUN_0818d420");
 __asm__(".set _ZN12CNvPesParserD1Ev, FUN_080dc960");
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV17CMediaAudioMp3Dsp, 0x082aba3c");
-__asm__(".set _ZTT17CMediaAudioMp3Dsp, 0x082abba0");
 __asm__(".set _ZN17CMediaAudioMp3Dsp2m8Ev, FUN_080d7860");
 
 inline void *operator new(unsigned, void *p) throw()

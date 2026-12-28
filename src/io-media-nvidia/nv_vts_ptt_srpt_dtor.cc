@@ -9,7 +9,6 @@ struct CBase {
 struct CVts_Ptt_Srpt : CBase {
 };
 
-__asm__(".set _ZTV5CBase, 0x082bb72c - 8");
 
 template <class T> void make(void *p)
 {

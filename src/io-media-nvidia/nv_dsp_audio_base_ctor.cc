@@ -23,13 +23,6 @@ extern const char s_set_conf[] __asm__("s_082b8ddc");
 
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN8INvAudio9ICallbackE, 0x082ab9e4 - 8");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b10 - 8");
-__asm__(".set _ZTV15CMediaAudioBase, 0x082ad784");
-__asm__(".set _ZTV18CDspMediaAudioBase, 0x082b8b20");
-__asm__(".set _ZTT18CDspMediaAudioBase, 0x082b8c84");
 __asm__(".set _ZN15CMediaAudioBaseC2Ev, FUN_080ded40");
 __asm__(".set _ZN6CMediaD2Ev, FUN_080e0c80");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");

@@ -64,5 +64,3 @@ struct CNvDiagnostics : INvDiagnostics {
     int ListGet(std::vector<T12> *out);
     ~CNvDiagnostics();
 };
-__asm__(".set _ZTV14CNvDiagnostics, 0x082a87f4");
-__asm__(".set _ZTV14INvDiagnostics, 0x082a88cc");

@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZnajRKSt9nothrow_t=0x08045e1c _ZSt7nothrow=0x083806d0 _ZdaPv=0x08045984 */
+__asm__(".set vt_CBuffersCBuffer, _ZTVN8CBuffers7CBufferE + 8");
 namespace std {
 struct nothrow_t {
 };
@@ -67,7 +68,7 @@ struct CBuffers {
     int Put(CBuffer *e) __asm__("FUN_081065c0");
 };
 
-extern CBufferVt cbuffer_vt __asm__("d_082b0b58");
+extern CBufferVt cbuffer_vt __asm__("vt_CBuffersCBuffer");
 extern const long long nv_time_invalid __asm__("d_082a6a18");
 
 int q_init(CNvQueue *q) __asm__("FUN_08107940");

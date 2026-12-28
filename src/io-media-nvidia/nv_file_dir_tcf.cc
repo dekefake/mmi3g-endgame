@@ -46,4 +46,4 @@ FrDirObj::FrDirObj() : x4(0), dev(0), x28(0), size(0), start(0), pos(0)
 
 extern "C" void FUN_0819d720(void)
     __attribute__((alias("_ZN8FrDirObjC1Ev")));
-__asm__(".set _ZTV8FrDirObj, d_082b9725 + 3");
+__asm__(".set _ZTV8FrDirObj, _ZTV9CFileCdda");

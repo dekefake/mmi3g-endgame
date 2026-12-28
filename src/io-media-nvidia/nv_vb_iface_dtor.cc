@@ -1,11 +1,12 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZdlPv=0x08045420 */
+__asm__(".set vt_INvRefCount, _ZTV11INvRefCount + 8");
 extern "C" void _ZdlPv(void *p);
 
-extern char ha_base_vt __asm__("d_082a689c");
+extern char ha_base_vt __asm__("vt_INvRefCount");
 extern char ha_marshal_vt[] __asm__("ha_vt_082b7f4c");
 extern char ha_iface_vt[] __asm__("ha_vt_082bef5c");
-__asm__(".set ha_vt_082b7f4c, d_082b7eea + 0x62\n\t.set ha_vt_082bef5c, d_082bef52 + 10");
+__asm__(".set ha_vt_082b7f4c, _ZTV19CNvBinarySerializer + 96\n\t.set ha_vt_082bef5c, _ZTV21INvNetDirectoryPacket + 8");
 
 void ha_base_dtor(void **p) __asm__("FUN_08245f00");
 void ha_base_dtor(void **p)

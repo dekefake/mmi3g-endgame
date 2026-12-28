@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c _ZdlPv=0x08045420 */
+__asm__(".set vt_INvDescriptorParser, _ZTV19INvDescriptorParser + 8");
 extern "C" int atexit(void (*f)(void));
 extern "C" void *_Znaj(unsigned int n);
 void operator delete(void *p) throw();
@@ -210,7 +211,7 @@ CNvDescriptorParser::CNvDescriptorParser(INvDescriptorListener *l)
     table[114] = &CNvDescriptorParser::OnTag114;
 }
 
-extern char ft_idp_vt __asm__("d_082ba158");
+extern char ft_idp_vt __asm__("vt_INvDescriptorParser");
 
 struct ft_idp {
     void *vt;
@@ -235,4 +236,3 @@ void ft_idp_dtor0(ft_idp *p)
     operator delete(p);
 }
 
-__asm__(".set _ZTV19CNvDescriptorParser, d_082b9cb8");

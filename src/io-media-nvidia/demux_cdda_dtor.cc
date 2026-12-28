@@ -42,15 +42,10 @@ struct CDemuxCdda : CDemuxBase, CBuffersFixed::ICallback {
     inline int Notify();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV10CDemuxCdda, 0x082af73c - 24");
-__asm__(".set _ZTT10CDemuxCdda, 0x082af7f0");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN13CNvSectorFileC1Ev, FUN_0819d720");
 __asm__(".set _ZN13CNvSectorFileD1Ev, FUN_0819d8c0");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b10 - 8");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".set _ZN13CBuffersFixedC1EPNS_9ICallbackEi, FUN_08106b40");
 __asm__(".set _ZN10CDemuxCdda6NotifyEv, FUN_080f4800");

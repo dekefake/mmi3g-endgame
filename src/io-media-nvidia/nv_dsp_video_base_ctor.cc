@@ -18,9 +18,6 @@ extern const char s_decode[] __asm__("s_082aa920");
 
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV18CDspMediaVideoBase, 0x082aa658");
-__asm__(".set _ZTT18CDspMediaVideoBase, 0x082aa7bc");
 __asm__(".set _ZN15CMediaVideoBaseC2Ev, FUN_080dcca0");
 __asm__(".set _ZN15CMediaVideoBaseD2Ev, FUN_080dd140");
 __asm__(".global FUN_080d1d40\n.set FUN_080d1d40, _ZN18CDspMediaVideoBaseC2EPKcS1_");

@@ -89,11 +89,6 @@ struct CDemuxAvi : CDemuxBase, CNvAviParser::ICallback, CBuffersHeap::ICallback 
     virtual void x();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN12CNvAviParser9ICallbackE, 0x082b1dfc - 8");
-__asm__(".set _ZTVN12CBuffersHeap9ICallbackE, 0x082aec18 - 8");
-__asm__(".set _ZTV9CDemuxAvi, 0x082b0018 - 24");
-__asm__(".set _ZTT9CDemuxAvi, 0x082b0120");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN12CNvAviParserC1Ev, FUN_08113cc0");

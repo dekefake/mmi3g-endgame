@@ -1,9 +1,11 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZdlPv=0x08045420 */
+__asm__(".set vt_CBuffersHeapICallback, _ZTVN12CBuffersHeap9ICallbackE + 8");
+__asm__(".set vt_CNvMpegPsParserICallback, _ZTVN15CNvMpegPsParser9ICallbackE + 8");
 extern "C" void _ZdlPv(void *p);
 
-extern char ps_cb_a_vt[] __asm__("d_082aec18");
-extern char ps_cb_b_vt[] __asm__("d_082aebd8");
+extern char ps_cb_a_vt[] __asm__("vt_CBuffersHeapICallback");
+extern char ps_cb_b_vt[] __asm__("vt_CNvMpegPsParserICallback");
 
 int ps_c060(char *p, int a, int b, int *c, void **d) __asm__("FUN_080ec060");
 int ps_c160(char *p) __asm__("FUN_080ec160");

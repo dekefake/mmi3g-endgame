@@ -9,7 +9,7 @@ struct NvGuid {
     bool operator!=(const NvGuid &o) const { return memcmp(this, &o, 16) != 0; }
 };
 
-extern const unsigned char asf_guids[] __asm__("d_082b1ea3");
+extern const NvGuid asf_guids[];
 
 template <class T> static inline void NvRead(unsigned n, const unsigned char *&p, T &v)
 {
@@ -200,7 +200,7 @@ int CNvAsfParser::ExtStream(NvAsfExtStream *o)
         r = ReadObject(&o->props.h);
         if (NV_FAILED(r) || r == 1)
             return r;
-        if (o->props.h.guid != *(const NvGuid *)(asf_guids + 1 + 16 * 7) || o->props.h.size > rem)
+        if (o->props.h.guid != asf_guids[7] || o->props.h.size > rem)
             return 0x80000018;
         r = StreamProps(&o->props);
         if (NV_FAILED(r) || r == 1)

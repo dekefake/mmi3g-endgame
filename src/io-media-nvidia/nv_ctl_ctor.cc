@@ -58,11 +58,10 @@ struct CNvCtl : INvCtl, INvRefCountImpl, INvCtlSink {
     int g2();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a689c - 8");
-__asm__(".set _ZTV6INvCtl, 0x082a9d5c - 8");
-__asm__(".set _ZTV10INvCtlSink, 0x082a9d40 - 8");
-__asm__(".set _ZTV6CNvCtl, 0x082a9be4 - 12");
-__asm__(".set _ZTT6CNvCtl, 0x082a9c58");
+__asm__(".set _ZTV6INvCtl, _ZTV15INvmEncodeAudio");
+__asm__(".set _ZTV10INvCtlSink, _ZTVN18CEncodeAudioSource9ICallbackE");
+__asm__(".set _ZTV6CNvCtl, _ZTV12CEncodeAudio");
+__asm__(".set _ZTT6CNvCtl, _ZTT12CEncodeAudio");
 __asm__(".set _ZN14EncAudioSourceC1Ev, FUN_080e2860");
 __asm__(".global FUN_080cf2a0\n.set FUN_080cf2a0, _ZN6CNvCtlC2Ev\n"
         ".global FUN_080cf440\n.set FUN_080cf440, _ZN6CNvCtlC1Ev");

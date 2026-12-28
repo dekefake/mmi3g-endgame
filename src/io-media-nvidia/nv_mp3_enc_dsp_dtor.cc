@@ -7,9 +7,6 @@ struct CEncodeAudioMp3Dsp : CDspEncodeAudioBase {
 };
 
 __asm__(".set _ZN19CDspEncodeAudioBaseD2Ev, FUN_08190520");
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV18CEncodeAudioMp3Dsp, 0x082ad024");
-__asm__(".set _ZTT18CEncodeAudioMp3Dsp, 0x082ad07c");
 
 inline void *operator new(unsigned, void *p) throw()
 {

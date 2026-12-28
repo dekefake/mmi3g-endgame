@@ -9,11 +9,11 @@ struct NvGuid {
     bool operator!=(const NvGuid &o) const { return memcmp(this, &o, 16) != 0; }
 };
 
-extern const unsigned char asf_guids[] __asm__("d_082b1ea3");
+extern const NvGuid asf_guids[];
 
 static inline const NvGuid &AsfGuid(int i)
 {
-    return ((const NvGuid *)(asf_guids + 1))[i];
+    return asf_guids[i];
 }
 
 template <class T> static inline void NvRead(const unsigned char *&p, T &v, unsigned n = sizeof(T))
@@ -25,8 +25,6 @@ template <class T> static inline void NvRead(const unsigned char *&p, T &v, unsi
 
 void NvReadGuid(const unsigned char *&p, NvGuid &g) __asm__("FUN_081203a0");
 
-extern const NvGuid asf_guid41 __asm__("nv_asf_guid41");
-extern const NvGuid asf_guid42 __asm__("nv_asf_guid42");
 
 struct NvAsfWaveFmt {
     unsigned short tag;
@@ -214,7 +212,7 @@ struct NvAsfType41 {
 
 bool NvAsfTypeObj::Parse41(NvAsfType41 *t) const
 {
-    if (type != asf_guid41 && type != asf_guid42)
+    if (type != asf_guids[41] && type != asf_guids[42])
         return false;
     const unsigned char *p = data;
     NvReadGuid(p, t->g0);
@@ -306,5 +304,3 @@ int CNvAsfParser::Object47(NvAsfObj47 *o)
 out:
     return r;
 }
-
-__asm__(".set nv_asf_guid41, d_082b1ea3 + 0x291\n.set nv_asf_guid42, d_082b1ea3 + 0x2a1\n");

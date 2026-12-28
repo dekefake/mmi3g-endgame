@@ -1,4 +1,5 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+__asm__(".set vt_DspMon, _ZTV6DspMon + 8");
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -139,7 +140,7 @@ extern const char msg_suspend_end[] __asm__("s_08298ba4");
 extern const char msg_resume[] __asm__("s_08298bb8");
 extern const char msg_resume_init[] __asm__("s_08298bcc");
 extern const char msg_resume_end[] __asm__("s_08298bdc");
-extern char nv_device_vtable[] __asm__("d_0829bc64");
+extern char nv_device_vtable[] __asm__("vt_DspMon");
 
 extern "C" {
 long time(long *t);

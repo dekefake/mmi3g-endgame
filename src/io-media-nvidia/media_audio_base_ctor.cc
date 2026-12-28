@@ -123,12 +123,6 @@ struct CMediaAudioBase : INvRefCountImpl, CMedia, INvAudio::ICallback, CBuffersF
     int m_798;
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN8INvAudio9ICallbackE, 0x082ab9e4 - 8");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b10 - 8");
-__asm__(".set _ZTV15CMediaAudioBase, 0x082ad784");
-__asm__(".set _ZTT15CMediaAudioBase, 0x082ad8e8");
 __asm__(".set _Z16NvThreadPriorityi, FUN_080a2900");
 __asm__(".set _ZN6CMediaC2EiPKci, FUN_080e0740");
 __asm__(".set _ZN6CMediaD2Ev, FUN_080e0c80");

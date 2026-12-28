@@ -31,9 +31,6 @@ struct CNvAvSyncNVTI : CNvAvSyncBase {
     ~CNvAvSyncNVTI();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV13CNvAvSyncNVTI, 0x082b7308");
-__asm__(".set _ZTT13CNvAvSyncNVTI, 0x082b743c");
 __asm__(".set _ZN9gt_avsyncD1Ev, FUN_082260a0");
 __asm__(".set _ZN13CNvAvSyncBaseD2Ev, FUN_080b1840");
 __asm__(".global FUN_08179280\n.set FUN_08179280, _ZN13CNvAvSyncNVTID2Ev");

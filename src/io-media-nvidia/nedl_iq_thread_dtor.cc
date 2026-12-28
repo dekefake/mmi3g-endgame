@@ -8,7 +8,7 @@ struct hc_Thread {
     int pad[15];
 };
 __asm__(".set _ZN9hc_ThreadD2Ev, FUN_08167780");
-__asm__(".set _ZTV14nedl_iq_thread, 0x082a5b90");
+__asm__(".set _ZTV14nedl_iq_thread, _ZTV15CNvWorkerThreadI16NvVipCaptureTaskLj32EE");
 __asm__(".set _ZN8hc_QueueIPvED1Ev, FUN_080a2220");
 
 struct hc_QListener;

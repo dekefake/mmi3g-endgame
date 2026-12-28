@@ -3,7 +3,7 @@
 
 extern "C" void *memset(void *, int, unsigned int) throw();
 
-__asm__(".set _ZTV6gb_dpb, 0x082bb060 - 8");
+__asm__(".set _ZTV6gb_dpb, _ZTV13CNvH264decDPB");
 
 struct gb_fs {
     int flags;

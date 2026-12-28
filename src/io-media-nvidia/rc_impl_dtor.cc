@@ -19,8 +19,6 @@ struct INvRefCountImpl : virtual INvRefCount {
     ~INvRefCountImpl() { NV_ASSERT(m_ulRefCount == 0, rc_expr, 134); }
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a689c - 8");
-__asm__(".set _ZTV15INvRefCountImpl, 0x082a682c");
 __asm__(".set _ZN15INvRefCountImplD1Ev, FUN_080ac2e0");
 __asm__(".set _ZN15INvRefCountImplD0Ev, FUN_080ac400");
 extern char rc_vt[] __asm__("_ZTV15INvRefCountImpl");

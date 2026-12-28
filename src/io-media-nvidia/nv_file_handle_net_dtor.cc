@@ -7,8 +7,7 @@ extern const char nv_rc_file[] __asm__("s_082bf3b4");
 #include "nv_file_handle.h"
 #include "nv_file_handle_net.h"
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894\n"
-        ".set _ZTV16CNvFileHandleNet, 0x082bf05c\n"
+__asm__(        ".set _ZTV16CNvFileHandleNet, 0x082bf05c\n"
         ".set _ZTT16CNvFileHandleNet, 0x082bf1c4\n"
         ".global FUN_08246aa0\n.set FUN_08246aa0, _ZN16CNvFileHandleNetD2Ev\n"
         ".global FUN_08246de0\n.set FUN_08246de0, _ZN16CNvFileHandleNetD1Ev\n"

@@ -13,9 +13,7 @@ using std::strlen;
 using std::strcpy;
 #include "nv_file_handle.h"
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894\n"
-        ".set _ZTVN7INvFile7IHandleE, 0x082b6b30\n"
-        ".set _ZTV19CNvFileHandleCommon, 0x082b701c\n"
+__asm__(        ".set _ZTV19CNvFileHandleCommon, 0x082b701c\n"
         ".set _ZTT19CNvFileHandleCommon, 0x082b7178\n"
         ".global FUN_08172b40\n.set FUN_08172b40, _ZN19CNvFileHandleCommonC2EPKc\n"
         ".global FUN_08172ca0\n.set FUN_08172ca0, _ZN19CNvFileHandleCommonC1EPKc\n"

@@ -59,7 +59,7 @@ struct gl_Raw {
 
 int gl_busy(int v) __asm__("FUN_082092c0");
 
-__asm__(".set gl_vt_b9d4, 0x082bb9d4");
+__asm__(".set gl_vt_b9d4, _ZTV16CHalEventEncoder + 8");
 extern char gl_vt_b9d4[];
 
 void gl_cmd_ctor2(gl_Raw *p, int v) __asm__("FUN_08206aa0");

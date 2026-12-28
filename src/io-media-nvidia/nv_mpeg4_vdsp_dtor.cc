@@ -8,9 +8,6 @@ struct CMediaVideoMpeg4Dsp : CDspMediaVideoBase {
 };
 
 __asm__(".set _ZN18CDspMediaVideoBaseD2Ev, FUN_080d2660");
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV19CMediaVideoMpeg4Dsp, 0x082a9f50");
-__asm__(".set _ZTT19CMediaVideoMpeg4Dsp, 0x082aa0b4");
 __asm__(".set _ZN19CMediaVideoMpeg4Dsp2m8Ev, FUN_080d0ce0");
 
 inline void *operator new(unsigned, void *p) throw()

@@ -1,6 +1,6 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer -linkonce=_ZN2B1D2Ev=FUN_08077898,_ZN2B2C2Ev=FUN_080778c4,_ZN2B2D2Ev=FUN_080778d8 */
-__asm__("_ZTV2B1 = d_082b2b70 - 8");
-__asm__("_ZTV2B2 = d_082a0358 - 8");
+__asm__(".set _ZTV2B1, _ZTVN6NvmDvd6IEventE");
+__asm__(".set _ZTV2B2, _ZTVN18INvDvdMenuNotifier26INvDvdMenuNotifierCallbackE");
 
 struct B1 {
     virtual void key();

@@ -22,7 +22,6 @@ struct CNvMpegPsParser {
 __asm__(".set _ZN9NvPsFlagsC1Ev, FUN_08125020");
 __asm__(".set _ZN9NvPsFlagsD1Ev, FUN_08125060");
 __asm__(".set _ZN15CNvMpegPsParser4InitEv, FUN_08122780");
-__asm__(".set _ZTV15CNvMpegPsParser, 0x082b2370");
 __asm__(".global FUN_081222c0\n.set FUN_081222c0, _ZN15CNvMpegPsParserC2Ev");
 __asm__(".global FUN_081223c0\n.set FUN_081223c0, _ZN15CNvMpegPsParserC1Ev");
 

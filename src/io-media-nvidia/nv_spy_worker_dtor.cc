@@ -3,8 +3,8 @@
 __asm__(".set _ZN9CNvThreadD2Ev, FUN_08167780");
 __asm__(".set _ZN11SpyReqQueueD1Ev, FUN_0816cd40");
 __asm__(".set _ZN11SpyCmdQueueD1Ev, FUN_0816d280");
-__asm__(".set _ZTV15CNvWorkerThreadI11SpyReqQueueE, 0x082b5eb0");
-__asm__(".set _ZTV15CNvWorkerThreadI11SpyCmdQueueE, 0x082b5e6c");
+__asm__(".set _ZTV15CNvWorkerThreadI11SpyReqQueueE, _ZTV15CNvWorkerThreadI26NvSpyRequestListenerPacketLj32EE");
+__asm__(".set _ZTV15CNvWorkerThreadI11SpyCmdQueueE, _ZTV15CNvWorkerThreadI18NvSpyCommandPacketLj32EE");
 
 struct CNvThread {
     virtual ~CNvThread();

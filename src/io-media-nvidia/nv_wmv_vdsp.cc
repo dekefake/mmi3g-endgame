@@ -15,9 +15,6 @@ extern const char wmv_tag[] __asm__("s_082aad54");
 
 __asm__(".set _ZN18CDspMediaVideoBaseC2EPKcS1_, FUN_080d1d40");
 __asm__(".set _ZN18CDspMediaVideoBaseD2Ev, FUN_080d2660");
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV17CMediaVideoWmvDsp, 0x082aaa2c");
-__asm__(".set _ZTT17CMediaVideoWmvDsp, 0x082aab90");
 __asm__(".global FUN_080d3f40\n.set FUN_080d3f40, _ZN17CMediaVideoWmvDspC2Ev");
 __asm__(".global FUN_080d4060\n.set FUN_080d4060, _ZN17CMediaVideoWmvDspC1Ev");
 __asm__(".global FUN_080d4160\n.set FUN_080d4160, _ZN17CMediaVideoWmvDspD2Ev");

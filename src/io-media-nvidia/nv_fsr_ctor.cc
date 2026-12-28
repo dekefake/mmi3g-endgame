@@ -65,14 +65,11 @@ struct CFsReader : CDemuxBase, CBuffersFixed::ICallback {
     virtual void x0(), x1(), x2(), x3(), x4();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV9CFsReader, 0x082b9928 - 24");
-__asm__(".set _ZTT9CFsReader, 0x082b99f0");
+__asm__(".set _ZTV9CFsReader, _ZTV10CCddaDemux");
+__asm__(".set _ZTT9CFsReader, _ZTT10CCddaDemux");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN13CBuffersFixedC1EPNS_9ICallbackEi, FUN_08106b40");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b10 - 8");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".global FUN_081a28a0\n.set FUN_081a28a0, _ZN9CFsReaderC2Ev");
 __asm__(".global FUN_081a2b20\n.set FUN_081a2b20, _ZN9CFsReaderC1Ev");

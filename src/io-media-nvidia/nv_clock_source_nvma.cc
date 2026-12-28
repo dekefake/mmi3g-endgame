@@ -31,7 +31,6 @@ struct CNvClockSourceNVMA : INvAvSync::IReferenceClock {
     CNvMutex m_mutex;
 };
 
-__asm__(".set _ZTVN9INvAvSync15IReferenceClockE, 0x082a5d7c - 8");
 __asm__(".set _ZTV18CNvClockSourceNVMA, 0x082a4b20 - 8");
 __asm__(".set _ZN8CNvMutexC1Ev, FUN_08165320");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");

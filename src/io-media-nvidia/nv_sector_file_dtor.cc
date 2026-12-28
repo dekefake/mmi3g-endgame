@@ -50,7 +50,7 @@ FrSfDt::~FrSfDt()
     Close();
 }
 
-__asm__(".set _ZTV6FrSfDt, d_082b9725 + 3\n\t.set _ZTV8FrSfBase, d_082b8945 + 0x3f\n\t.set _ZN6FrSfDt5CloseEv, FUN_0819dbc0");
+__asm__(".set _ZTV6FrSfDt, _ZTV9CFileCdda\n\t.set _ZTV8FrSfBase, _ZTV5IFile\n\t.set _ZN6FrSfDt5CloseEv, FUN_0819dbc0");
 extern "C" void FUN_0819d760(void)
     __attribute__((alias("_ZN6FrSfDtD2Ev")));
 extern "C" void FUN_0819d8c0(void)

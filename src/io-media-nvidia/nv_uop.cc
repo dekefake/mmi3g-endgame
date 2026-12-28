@@ -4,8 +4,6 @@
 
 __asm__(".set _ZTV4CUop, 0x082bfebc - 12");
 __asm__(".set _ZTT4CUop, 0x082c0288");
-__asm__(".set _ZTVN6NvmDvd4IUopE, 0x082b2d88");
-__asm__(".set _ZTV5CBase, 0x082bb72c - 8");
 __asm__(".set _ZN8CUopBaseC2EPv, FUN_0828d7e0");
 __asm__(".set _ZN9CUopVideoC2EPv, FUN_0828b320");
 __asm__(".set _ZN9CUopAudioC2EPv, FUN_0828e720");

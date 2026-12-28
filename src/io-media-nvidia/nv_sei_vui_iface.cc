@@ -6,7 +6,6 @@ struct CSeiVuiI {
     virtual ~CSeiVuiI() {}
 };
 
-__asm__(".set _ZTV8CSeiVuiI, 0x082bfad8 - 8");
 
 template <class T> void make(void *p)
 {

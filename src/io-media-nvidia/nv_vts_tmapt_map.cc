@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_call_unexpected=0x08045228 _ZdlPv=0x08045420 */
 __asm__(".set _ZTIi, d_082a9f28");
-__asm__(".set _ZTV5CBase, 0x082bb72c - 8");
-__asm__(".set _ZTV10CVts_Tmapt, 0x082c0e04 - 8");
 
 __asm__(".global FUN_08268260\n.set FUN_08268260, _ZN10CVts_Tmapt6sectorEi");
 __asm__(".global FUN_08268280\n.set FUN_08268280, _ZN10CVts_Tmapt7discontEi");

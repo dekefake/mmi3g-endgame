@@ -138,7 +138,4 @@ __asm__(".set _ZNSaIcED1Ev, FUN_08063a36\n"
         ".set _ZN10nd_genericC2Ev, _ZN30CNvNetDirectoryGenericResponseC2Ev\n"
         ".set _ZN10nd_genericD2Ev, _ZN30CNvNetDirectoryGenericResponseD2Ev\n"
         ".set _ZN10nd_generic11DeserializeEP9INvBuffer, _ZN30CNvNetDirectoryGenericResponse11DeserializeEP9INvBuffer\n"
-        ".set _ZTV13INvSerializer, 0x082b5f44 - 8\n"
-        ".set _ZTV21INvNetDirectoryPacket, 0x082bef5c - 8\n"
-        ".set _ZTV42CNvNetDirectoryFileModificationTimeRequest, 0x082c1754 - 8\n"
-        ".set _ZTV43CNvNetDirectoryFileModificationTimeResponse, 0x082c1738 - 8");
+        "");

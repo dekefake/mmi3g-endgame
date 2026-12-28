@@ -51,9 +51,6 @@ struct IEvent {
 };
 }
 
-__asm__(".set _ZTV10INvH264dec, 0x082b2ae8 - 8");
-__asm__(".set _ZTVN8CNvQueueIPhLj1EE9ICallbackE, 0x082b2ad0 - 8");
-__asm__(".set _ZTVN6NvmDvd6IEventE, 0x082b2b70 - 8");
 
 template <class T> void make(void *p)
 {

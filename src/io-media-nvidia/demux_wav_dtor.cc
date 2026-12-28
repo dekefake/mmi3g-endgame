@@ -49,10 +49,6 @@ struct CDemuxWav : CDemuxBase, CBuffersFixed::ICallback {
     inline int Notify();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV9CDemuxWav, 0x082adf70 - 24");
-__asm__(".set _ZTT9CDemuxWav, 0x082ae024");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZTV8CNvParse, 0x082b836c - 8");
@@ -60,7 +56,6 @@ __asm__(".set _ZTV15CNvStreamDevice, 0x082b94e4 - 8");
 __asm__(".set _ZN15CNvStreamDeviceC1Ei, FUN_081986a0");
 __asm__(".set _ZN4FqEvC1Ev, FUN_0819ab40");
 __asm__(".set _ZN4FqEvD1Ev, FUN_0819b1a0");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b10 - 8");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".set _ZN13CBuffersFixedC1EPNS_9ICallbackEi, FUN_08106b40");
 __asm__(".set _ZN9CDemuxWav6NotifyEv, FUN_080e58a0");

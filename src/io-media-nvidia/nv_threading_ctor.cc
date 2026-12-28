@@ -75,7 +75,6 @@ struct CNvThreadingQnx : INvThreading {
 };
 
 __asm__(".set _ZNSt8_Rb_treeIiSt4pairIKiP12NvThreadInfoESt10_Select1stIS4_ESt4lessIiESaIS4_EE8_M_eraseEPSt13_Rb_tree_nodeIS4_E, FUN_08164860");
-__asm__(".set _ZTV12INvThreading, 0x082b5458");
 __asm__(".set _ZTV15CNvThreadingQnx, 0x082b53c8");
 __asm__(".global FUN_08163120\n.set FUN_08163120, _ZN15CNvThreadingQnxC1Ev");
 __asm__(".global FUN_08163300\n.set FUN_08163300, _ZN15CNvThreadingQnxD2Ev");

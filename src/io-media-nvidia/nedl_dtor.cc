@@ -1,12 +1,12 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN4NedlD2Ev=d_0837a8d4,_ZN4NedlD1Ev=d_0837a8e8,_ZN4NedlD0Ev=d_0837a8fc */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 _ZdaPv=0x08045984 */
 __asm__(".set _ZTV4Nedl, 0x082a4b78 - 8");
-__asm__(".set _ZTV7nedl_i0, 0x082a5d08 - 8");
-__asm__(".set _ZTV7nedl_i1, 0x082a5c48 - 8");
-__asm__(".set _ZTV7nedl_i2, 0x082a5c20 - 8");
-__asm__(".set _ZTV7nedl_i3, 0x082a5bf4 - 8");
-__asm__(".set _ZTV7nedl_i4, 0x082a5bdc - 8");
-__asm__(".set _ZTV14nedl_ev_thread, 0x082a5b4c");
+__asm__(".set _ZTV7nedl_i0, _ZTV8INvVideo");
+__asm__(".set _ZTV7nedl_i1, _ZTV9INvRender");
+__asm__(".set _ZTV7nedl_i2, _ZTV15INvLayerControl");
+__asm__(".set _ZTV7nedl_i3, _ZTV20INvVipCaptureControl");
+__asm__(".set _ZTV7nedl_i4, _ZTV18INvDvdMenuNotifier");
+__asm__(".set _ZTV14nedl_ev_thread, _ZTV15CNvWorkerThreadI12NvRenderTaskLj32EE");
 __asm__(".set _ZN9hc_ThreadD2Ev, FUN_08167780");
 __asm__(".set _ZN8hc_QueueI8nedl_qevED1Ev, FUN_080a1c40");
 __asm__(".set _ZN8hc_QueueIP9nedl_qcmdED1Ev, FUN_080a1840");

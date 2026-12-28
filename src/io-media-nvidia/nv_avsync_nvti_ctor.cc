@@ -48,9 +48,6 @@ extern const char s_set_clock[] __asm__("s_082b761c");
 extern const char s_get_clock[] __asm__("s_082b7628");
 extern const char s_abort[] __asm__("s_082b7634");
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV13CNvAvSyncNVTI, 0x082b7308");
-__asm__(".set _ZTT13CNvAvSyncNVTI, 0x082b743c");
 __asm__(".set _ZN13CNvAvSyncBaseC2Ev, FUN_080b0ac0");
 __asm__(".set _ZN13CNvAvSyncBaseD2Ev, FUN_080b1840");
 __asm__(".global FUN_08178a40\n.set FUN_08178a40, _ZN13CNvAvSyncNVTIC2Ev");

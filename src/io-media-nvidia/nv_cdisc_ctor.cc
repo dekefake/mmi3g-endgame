@@ -111,7 +111,7 @@ struct FrDtTh : FrTh, FrSb {
     FrDtTh(int a, int b, int c);
 };
 
-__asm__(".set _ZTV6FrDtTh, d_082b97d3 + 1\n\t.set _ZTV4FrSb, d_082ab9c8\n\t.set _ZTV9FrCbFixed, d_082b0b08\n\t"
+__asm__(".set _ZTV6FrDtTh, _ZTV5CDisc\n\t.set _ZTV4FrSb, _ZTVN13CBuffersFixed9ICallbackE\n\t.set _ZTV9FrCbFixed, _ZTV13CBuffersFixed\n\t"
 ".set _ZN4FrCbD2Ev, FUN_08105f40\n\t.set _ZN4FrThD2Ev, FUN_08167780\n\t"
 ".set _ZN4FrThC2EPKcii, FUN_08166c80\n\t.set _ZN9FrCbFixedC1EP4FrSbi, FUN_08106b40\n\t"
 ".set _ZN6FrM15cC1Ej, FUN_081a2300\n\t.set _ZN4FrTh6CreateEi, FUN_08167fa0\n\t"

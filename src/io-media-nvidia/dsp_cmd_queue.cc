@@ -98,7 +98,7 @@ struct hc_Thread {
     int pad[15];
 };
 __asm__(".set _ZN9hc_ThreadD2Ev, FUN_08167780");
-__asm__(".set _ZTV10dsp_worker, 0x082b3718");
+__asm__(".set _ZTV10dsp_worker, _ZTV15CNvWorkerThreadI22NvDspHealthMonitorTaskLj32EE");
 __asm__(".set _ZN8hc_QueueI9dsp_ifcmdED1Ev, FUN_08142a80");
 
 struct dsp_ifcmd {

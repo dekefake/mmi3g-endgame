@@ -125,5 +125,4 @@ int dsp_encoder_ret1b(void *p)
 }
 
 __asm__(".set _ZN19CNvDspCodecInstanceC2EPv, FUN_08143c00\n\t"
-        ".set _ZTV21CNvDspEncoderInstance, d_082bc38e + 2\n\t"
         ".set FUN_08225da0, _ZN21CNvDspEncoderInstanceC1EPv");

@@ -23,16 +23,9 @@ extern const char s_decode[] __asm__("s_082b908c");
 
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV19CDspEncodeAudioBase, 0x082b8f10");
-__asm__(".set _ZTT19CDspEncodeAudioBase, 0x082b8f68");
-__asm__(".set _ZTV16CEncodeAudioBase, 0x082adbe8");
-__asm__(".set _ZTT16CEncodeAudioBase, 0x082adc40");
 __asm__(".set _ZN16CEncodeAudioBaseC2Ev, FUN_080e2d60");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".set _ZN8CNvEventD1Ev, FUN_081659a0");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b10 - 8");
 __asm__(".global FUN_0818f940\n.set FUN_0818f940, _ZN19CDspEncodeAudioBaseC2EPKcS1_");
 __asm__(".global FUN_0818ff40\n.set FUN_0818ff40, _ZN19CDspEncodeAudioBaseC1EPKcS1_");
 

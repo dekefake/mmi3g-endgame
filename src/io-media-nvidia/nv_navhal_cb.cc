@@ -19,8 +19,8 @@ void gm_trace_tcf(void)
         _ZdaPv(nv_trace_obj.buf);
 }
 
-__asm__(".set gm_vt_b7a8, 0x082bb7a8");
-__asm__(".set gm_vt_b72c, 0x082bb72c");
+__asm__(".set gm_vt_b7a8, _ZTVN12INvDvdNavHal9ICallbackE + 8");
+__asm__(".set gm_vt_b72c, _ZTV5CBase + 8");
 extern char gm_vt_b7a8[];
 extern char gm_vt_b72c[];
 

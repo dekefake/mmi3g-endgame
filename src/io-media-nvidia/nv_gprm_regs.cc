@@ -7,8 +7,7 @@ struct sr_lock {
 };
 __asm__(".set _ZN7sr_lockC1EPv, FUN_08165640");
 __asm__(".set _ZN7sr_lockD1Ev, FUN_08165740");
-__asm__(".set _ZTV8sr_owner, 0x082bb72c - 8");
-__asm__(".set _ZTV5CGprm, 0x082bb674 - 8");
+__asm__(".set _ZTV8sr_owner, _ZTV5CBase");
 
 struct sr_mutex {
     int d[2];

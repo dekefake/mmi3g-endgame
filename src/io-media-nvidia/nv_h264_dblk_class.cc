@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 */
-__asm__("_ZTV7ge_Dblk = 0x082bb1e8");
+__asm__(".set _ZTV7ge_Dblk, _ZTV12CH264deblock");
 __asm__(".set _ZN9CNvThreadC2EPKcii, FUN_08166c80");
 __asm__(".set _ZN9CNvThread6CreateEi, FUN_08167fa0");
 __asm__(".set _ZN8CNvEventC1Eii, FUN_081658c0");

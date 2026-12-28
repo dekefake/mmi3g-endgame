@@ -95,11 +95,6 @@ struct CDemuxAvi : CDemuxBase, CNvAviParser::ICallback, CBuffersHeap::ICallback 
     inline virtual void x();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN12CNvAviParser9ICallbackE, 0x082b1dfc - 8");
-__asm__(".set _ZTVN12CBuffersHeap9ICallbackE, 0x082aec18 - 8");
-__asm__(".set _ZTV9CDemuxAvi, 0x082b0018 - 24");
-__asm__(".set _ZTT9CDemuxAvi, 0x082b0120");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN12CNvAviParserC1Ev, FUN_08113cc0");
@@ -107,7 +102,6 @@ __asm__(".set _ZN12CNvAviParserD1Ev, FUN_08113d00");
 __asm__(".set _ZN4FqEvC1Ev, FUN_0819ab40");
 __asm__(".set _ZN4FqEvD1Ev, FUN_0819b1a0");
 __asm__(".set _ZN12CBuffersHeapC1EPNS_9ICallbackEii, FUN_08106dc0");
-__asm__(".set _ZTV12CBuffersHeap, 0x082b0af0");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 __asm__(".set _ZN9CDemuxAvi6NotifyEv, FUN_080f91c0");

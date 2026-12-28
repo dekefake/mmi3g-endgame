@@ -44,7 +44,6 @@ int ub_nav_e780(ub_media *n, int a) __asm__("FUN_0820e780");
 int ub_nav_e960(ub_media *n, int a) __asm__("FUN_0820e960");
 int ub_nav_e940(ub_media *n, int a) __asm__("FUN_0820e940");
 
-__asm__(".set _ZTV8CUopBase, 0x082c2b28");
 __asm__(".global FUN_0828d7e0\n.set FUN_0828d7e0, _ZN8CUopBaseC2EP8ub_title");
 __asm__(".global FUN_0828d800\n.set FUN_0828d800, _ZN8CUopBaseC1EP8ub_title");
 

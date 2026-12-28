@@ -57,11 +57,6 @@ struct CEncodeAudioBase : INvRefCountImpl, CBuffersFixed::ICallback {
     CNvEvent m_sync;
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a689c - 8");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b10 - 8");
-__asm__(".set _ZTV16CEncodeAudioBase, 0x082adbe8");
-__asm__(".set _ZTT16CEncodeAudioBase, 0x082adc40");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".set _ZN13CBuffersFixedC1EPNS_9ICallbackEi, FUN_08106b40");
 __asm__(".set _ZN8CNvEventC1Eii, FUN_081658c0");

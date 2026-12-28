@@ -100,11 +100,6 @@ struct CDemuxMpgPs : CDemuxBase, CNvMpegPsParser::ICallback, CBuffersHeap::ICall
     void m11();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN15CNvMpegPsParser9ICallbackE, 0x082aebd8 - 8");
-__asm__(".set _ZTVN12CBuffersHeap9ICallbackE, 0x082aec18 - 8");
-__asm__(".set _ZTV11CDemuxMpgPs, 0x082ae92c - 24");
-__asm__(".set _ZTT11CDemuxMpgPs, 0x082aea50");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN15CNvMpegPsParserC1Ev, FUN_081223c0");

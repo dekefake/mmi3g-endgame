@@ -75,18 +75,11 @@ struct CDemuxMpgTs : CDemuxBase, INvTransportParserCallback, CBuffersFixed::ICal
     void p11() {}
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV26INvTransportParserCallback, 0x082ae878 - 8");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTVN17CBuffersReference9ICallbackE, 0x082ae8b8 - 8");
-__asm__(".set _ZTV11CDemuxMpgTs, 0x082ae5bc - 24");
-__asm__(".set _ZTT11CDemuxMpgTs, 0x082ae6f4");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN4FqEvC1Ev, FUN_0819ab40");
 __asm__(".set _ZN4FqEvD1Ev, FUN_0819b1a0");
 __asm__(".set _ZN13CBuffersFixedC1EPNS_9ICallbackEi, FUN_08106b40");
-__asm__(".set _ZTV13CBuffersFixed, 0x082b0b10 - 8");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
 __asm__(".set _ZN11CDemuxMpgTs6NotifyEv, FUN_080e9a60");
 

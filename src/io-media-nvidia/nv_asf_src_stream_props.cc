@@ -98,8 +98,9 @@ extern template void std::_List_base<NvAvItem, std::allocator<NvAvItem> >::__cle
 extern template NvAvTree::iterator NvAvTree::insert_unique(NvAvTree::iterator, const NvAvMap::value_type &);
 
 
-extern const NvGuid g_asf_audio_media __asm__("d_082b20e4");
-extern const NvGuid g_asf_video_media __asm__("d_082b20f4");
+__asm__(".set asf_audio_media, asf_guids + 576\n\t.set asf_video_media, asf_guids + 592");
+extern const NvGuid g_asf_audio_media __asm__("asf_audio_media");
+extern const NvGuid g_asf_video_media __asm__("asf_video_media");
 
 struct NvWaveFormat {
     unsigned short tag;

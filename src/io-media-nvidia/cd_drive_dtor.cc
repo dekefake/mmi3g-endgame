@@ -48,9 +48,8 @@ struct CNvCdDrive : ICdDrive, INvRefCountImpl {
 
 int cd_close(CNvCdDrive *d) __asm__("FUN_080aa440");
 
-__asm__(".set _ZTV11INvRefCount, 0x082a689c - 8");
-__asm__(".set _ZTV10CNvCdDrive, 0x082a612c");
-__asm__(".set _ZTT10CNvCdDrive, 0x082a6190");
+__asm__(".set _ZTV10CNvCdDrive, _ZTV17CNvCdDvdHandleQnx");
+__asm__(".set _ZTT10CNvCdDrive, _ZTT17CNvCdDvdHandleQnx");
 __asm__(".global FUN_080a9ea0\n.set FUN_080a9ea0, _ZN10CNvCdDriveD2Ev\n"
         ".global FUN_080aa080\n.set FUN_080aa080, _ZN10CNvCdDriveD1Ev\n"
         ".global FUN_080aa260\n.set FUN_080aa260, _ZN10CNvCdDriveD0Ev");

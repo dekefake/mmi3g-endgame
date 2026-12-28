@@ -3,7 +3,7 @@
 void operator delete(void *p) throw();
 
 extern void *const hc_mem_vt[] __asm__("hc_h264dec_memory_vt");
-__asm__(".set hc_h264dec_memory_vt, d_082bf5bf + 9");
+__asm__(".set hc_h264dec_memory_vt, _ZTV16INvH264decMemory + 8");
 
 struct hc_Mem {
     void *const *vt;

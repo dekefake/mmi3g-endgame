@@ -136,4 +136,4 @@ void dsp_decoder_delete(DspDecoderRaw *p)
 }
 
 __asm__(".set _ZN19CNvDspCodecInstanceC2EPv, FUN_08143c00\n\t"
-        ".set _ZTV21CNvDspDecoderInstance, d_082b3915 + 3");
+        "");

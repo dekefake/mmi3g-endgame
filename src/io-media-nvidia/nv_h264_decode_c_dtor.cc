@@ -2,7 +2,7 @@
 /* asmtree-syms: _ZdlPv=0x08045420 */
 void operator delete(void *p) throw();
 
-extern const char gd_decode_c_vt[] __asm__("d_082bb18c");
+extern const char gd_decode_c_vt[] __asm__("_ZTV8decode_c");
 
 struct gd_member {
     void Destroy() __asm__("thunk_FUN_081e5b40");

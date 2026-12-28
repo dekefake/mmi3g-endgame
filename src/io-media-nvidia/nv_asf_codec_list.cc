@@ -9,11 +9,11 @@ struct NvGuid {
     bool operator!=(const NvGuid &o) const { return memcmp(this, &o, 16) != 0; }
 };
 
-extern const unsigned char asf_guids[] __asm__("d_082b1ea3");
+extern const NvGuid asf_guids[];
 
 static inline const NvGuid &AsfGuid(int i)
 {
-    return ((const NvGuid *)(asf_guids + 1))[i];
+    return asf_guids[i];
 }
 
 struct NvWStr {

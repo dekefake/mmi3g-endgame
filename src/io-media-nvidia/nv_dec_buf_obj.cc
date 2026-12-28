@@ -3,8 +3,8 @@
 void operator delete(void *p) throw();
 void operator delete[](void *p) throw();
 
-__asm__(".set gh_vt_b8a4, 0x082bb8a4");
-__asm__(".set gh_vt_b72c, 0x082bb72c");
+__asm__(".set gh_vt_b8a4, _ZTV6CAsvsi + 8");
+__asm__(".set gh_vt_b72c, _ZTV5CBase + 8");
 extern char gh_vt_b8a4[];
 extern char gh_vt_b72c[];
 

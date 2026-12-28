@@ -104,9 +104,7 @@ ddsp_c::ddsp_c() : conv(he_conv_new())
     pred[8] = &ddsp_c::he_op_082883e0;
 }
 
-__asm__(".set _ZTV6ddsp_i, d_082bf962 + 2\n\t"
-        ".set _ZTV6ddsp_c, d_082bfa01 + 3\n\t"
-        ".global FUN_082524c0\n\t"
+__asm__(        ".global FUN_082524c0\n\t"
         ".global FUN_08252760\n\t"
         ".set FUN_082524c0, _ZN6ddsp_cC2Ev\n\t"
         ".set FUN_08252760, _ZN6ddsp_cC1Ev");

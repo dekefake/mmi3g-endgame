@@ -61,7 +61,7 @@ __asm__(".set _ZN8NvAvConfC1Ev, FUN_08101b20\n"
 extern template void std::_List_base<NvAvItem, std::allocator<NvAvItem> >::__clear();
 extern template NvAvTree::iterator NvAvTree::insert_unique(NvAvTree::iterator, const NvAvMap::value_type &);
 
-extern const NvGuid nv_asf_guid_iv __asm__("s_082b2284");
+extern const NvGuid asf_guids[];
 
 struct fn_aes {
     unsigned encrypt(const unsigned char *in, unsigned char *out, unsigned len) __asm__("FUN_08185c60");
@@ -110,7 +110,7 @@ template <int N> int CDemuxAsf::Decrypt(NvAsfPkt *p, unsigned char *d)
                 ext += 2;
             } else
                 len = it->size;
-            if (it->guid == nv_asf_guid_iv)
+            if (it->guid == asf_guids[62])
                 break;
             ext += len;
         }

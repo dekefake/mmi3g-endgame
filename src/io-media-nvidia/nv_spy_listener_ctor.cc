@@ -135,8 +135,7 @@ __asm__(".set _ZN9CNvThreadC2EPKcii, FUN_08166c80");
 __asm__(".set _ZN8hc_QueueI26NvSpyRequestListenerPacketEC1Ej, FUN_0816cbc0");
 __asm__(".set _ZN9CNvThreadD2Ev, FUN_08167780");
 __asm__(".set _ZN8hc_QueueI26NvSpyRequestListenerPacketED1Ev, FUN_0816cd40");
-__asm__(".set _ZTV15CNvWorkerThreadI26NvSpyRequestListenerPacketLi32EE, 0x082b5eb0");
-__asm__(".set _ZTV27CNvSpyRequestListenerThread, 0x082b5adc");
+__asm__(".set _ZTV15CNvWorkerThreadI26NvSpyRequestListenerPacketLi32EE, _ZTV15CNvWorkerThreadI26NvSpyRequestListenerPacketLj32EE");
 __asm__(".global FUN_08168ba0\n.set FUN_08168ba0, _ZN27CNvSpyRequestListenerThreadC2Ev");
 __asm__(".global FUN_08168de0\n.set FUN_08168de0, _ZN27CNvSpyRequestListenerThreadC1Ev");
 

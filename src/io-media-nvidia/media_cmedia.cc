@@ -70,9 +70,6 @@ struct CMedia : CNvThread, INvAvSync::ICallback, CNvQueue<INvmBuffer *, 1>::ICal
     int m_id;
 };
 
-__asm__(".set _ZTVN9INvAvSync9ICallbackE, 0x082a6a9c - 8");
-__asm__(".set _ZTVN8CNvQueueIP10INvmBufferLj1EE9ICallbackE, 0x082adb14 - 8");
-__asm__(".set _ZTV6CMedia, 0x082ad9e4 - 8");
 __asm__(".set _ZN9CNvThreadC2EPKcii, FUN_08166c80");
 __asm__(".set _ZN9CNvThreadD2Ev, FUN_08167780");
 __asm__(".set _ZN9CNvThread6CreateEi, FUN_08167fa0");

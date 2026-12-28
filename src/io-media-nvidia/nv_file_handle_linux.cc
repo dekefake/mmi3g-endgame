@@ -8,9 +8,7 @@ extern const char nv_rc_file[] __asm__("s_082b6f58");
 extern "C" int fclose(FILE *fp);
 extern "C" void sync(void);
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894\n"
-        ".set _ZTVN7INvFile7IHandleE, 0x082b6b30\n"
-        ".set _ZTV18CNvFileHandleLinux, 0x082b6bf8\n"
+__asm__(        ".set _ZTV18CNvFileHandleLinux, 0x082b6bf8\n"
         ".set _ZTT18CNvFileHandleLinux, 0x082b6d54\n"
         ".global FUN_08171e20\n.set FUN_08171e20, _ZN18CNvFileHandleLinuxC2EPKcP4FILEi\n"
         ".global FUN_08171f20\n.set FUN_08171f20, _ZN18CNvFileHandleLinuxC1EPKcP4FILEi\n"

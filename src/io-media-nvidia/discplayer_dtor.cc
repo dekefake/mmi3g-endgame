@@ -1,6 +1,6 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer -linkonce= */
 /* asmtree-syms: _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Resume=0x082958a0 _Unwind_SjLj_Unregister=0x082952a0 */
-__asm__("_ZTV11CDiscPlayer = 0x082a0200");
+__asm__(".set _ZTV11CDiscPlayer, _ZTV7DPlayer");
 __asm__(".set _ZN6DpNavID2Ev, FUN_08077898");
 __asm__(".set _ZN7DpEventD2Ev, FUN_080778d8");
 __asm__(".set _ZN21CNvDriveReadErrNotify29INvDriveReadErrNotifyCallbackD2Ev, FUN_08063310");

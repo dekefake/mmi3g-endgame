@@ -49,6 +49,7 @@ awk '$1=="export" {print $2}' "$link" | sort -u > exports.txt
 compile() {
     local addr=$1 src=$2 rest=$3
     local name=c_$addr sections flags path cc cflags asflags linkonce lsda f
+    case $addr in v_*) name=$addr addr=${addr#v_} ;; esac
     sections=
     flags=
     for f in $rest; do
@@ -112,7 +113,7 @@ while read -r addr src rest; do
         wait -n
         jobs=$((jobs - 1))
     fi
-    names+=("c/c_$addr.cplace")
+    case $addr in v_*) names+=("c/$addr.cplace") ;; *) names+=("c/c_$addr.cplace") ;; esac
     compile "$addr" "$src" "$rest" < /dev/null &
     jobs=$((jobs + 1))
 done < "$cobjects"

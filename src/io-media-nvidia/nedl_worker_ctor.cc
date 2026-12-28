@@ -6,7 +6,7 @@ __asm__(".set _ZN8CNvMutexC1Ev, FUN_08165320");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 __asm__(".set _ZN9NedlQueueC1Ej, FUN_080a2780");
 __asm__(".set _ZN9NedlQueueD1Ev, FUN_080a2220");
-__asm__(".set _ZTV15CNvWorkerThreadI9NedlQueueE, 0x082a5b90");
+__asm__(".set _ZTV15CNvWorkerThreadI9NedlQueueE, _ZTV15CNvWorkerThreadI16NvVipCaptureTaskLj32EE");
 __asm__(".set _ZTV10NedlWorker, 0x082a4b2c");
 __asm__(".set _Z16NvThreadPriorityi, FUN_080a2900");
 __asm__(".set _ZN10NedlWorker5StartEPv, FUN_080a01c0");

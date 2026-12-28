@@ -1,5 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZdlPv=0x08045420 */
+__asm__(".set vt_INvmRenderManager, _ZTV17INvmRenderManager + 8");
+__asm__(".set vt_INvRenderICallback, _ZTVN9INvRender9ICallbackE + 8");
 extern "C" void _ZdlPv(void *p);
 
 struct CNvmRenderManager {
@@ -10,8 +12,8 @@ struct CNvmRenderManager {
 struct CNvmRenderManagerIpc;
 
 extern CNvmRenderManagerIpc ipc_inst __asm__("d_08381be4");
-extern const char irm_vt[] __asm__("d_082b1cd4");
-extern const char cb_vt[] __asm__("d_082b1cb8");
+extern const char irm_vt[] __asm__("vt_INvmRenderManager");
+extern const char cb_vt[] __asm__("vt_INvRenderICallback");
 
 void ipc_dtor1(CNvmRenderManagerIpc *p) __asm__("FUN_0810ef60");
 int rm_set_callback(char *p, int x) __asm__("FUN_0810ee20");

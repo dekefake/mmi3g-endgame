@@ -8,9 +8,6 @@ struct CMediaAudioSbcDsp : CDspMediaAudioBase {
 };
 
 __asm__(".set _ZN18CDspMediaAudioBaseD2Ev, FUN_0818d420");
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV17CMediaAudioSbcDsp, 0x082ad170");
-__asm__(".set _ZTT17CMediaAudioSbcDsp, 0x082ad2d4");
 __asm__(".set _ZN17CMediaAudioSbcDsp2m8Ev, FUN_080dc3a0");
 
 inline void *operator new(unsigned, void *p) throw()

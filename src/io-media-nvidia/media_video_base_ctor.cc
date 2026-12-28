@@ -92,10 +92,6 @@ struct CMediaVideoBase : INvRefCountImpl, CMedia, INvVideo::ICallback {
     int m_970, m_974, m_978;
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN8INvVideo9ICallbackE, 0x082ad71c - 8");
-__asm__(".set _ZTV15CMediaVideoBase, 0x082ad4c4");
-__asm__(".set _ZTT15CMediaVideoBase, 0x082ad624");
 __asm__(".set _Z16NvThreadPriorityi, FUN_080a2900");
 __asm__(".set _Z16nv_render_signalv, FUN_08162ea0");
 __asm__(".set _ZN6CMediaC2EiPKci, FUN_080e0740");

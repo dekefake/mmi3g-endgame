@@ -18,7 +18,6 @@ struct INvCdDvdHandle : INvRefCount {
     virtual ~INvCdDvdHandle() {}
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a689c - 8");
 
 extern char nv_cddvd_handle_vt[] __asm__("_ZTV14INvCdDvdHandle");
 template <int N> void *nv_cddvd_handle_vtref() { return nv_cddvd_handle_vt; }

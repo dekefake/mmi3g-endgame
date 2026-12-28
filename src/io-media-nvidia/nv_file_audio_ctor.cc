@@ -30,13 +30,6 @@ int NvAvSyncCreate(INvAvSync **p) __asm__("FUN_08179f40");
 
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV13INvmFileAudio, 0x082a9b40");
-__asm__(".set _ZTVN11CMediaAudio9ICallbackE, 0x082a9b2c - 8");
-__asm__(".set _ZTVN6CDemux9ICallbackE, 0x082a9b08 - 8");
-__asm__(".set _ZTVN9INvAvSync9ICallbackE, 0x082a6a9c - 8");
-__asm__(".set _ZTV10CFileAudio, 0x082a9698");
-__asm__(".set _ZTT10CFileAudio, 0x082a977c");
 __asm__(".set _ZN6CDemuxC1Ev, FUN_08105880");
 __asm__(".set _ZN6CDemuxD1Ev, FUN_081058e0");
 __asm__(".set _ZN11CMediaAudioC1Ev, FUN_080e0400");

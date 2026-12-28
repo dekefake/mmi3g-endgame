@@ -25,9 +25,7 @@ struct nv_stat {
 extern "C" int stat(const char *path, nv_stat *st) __asm__("stat64");
 extern "C" int close(int fd);
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894\n"
-        ".set _ZTVN7INvFile7IHandleE, 0x082b6b30\n"
-        ".set _ZTV16CNvFileHandleQnx, 0x082b6668\n"
+__asm__(        ".set _ZTV16CNvFileHandleQnx, 0x082b6668\n"
         ".set _ZTT16CNvFileHandleQnx, 0x082b67c4\n"
         ".set _ZN10CNvFileBufC1Ej, FUN_08171600\n"
         ".set _ZN10CNvFileBufD1Ev, FUN_08171680\n"

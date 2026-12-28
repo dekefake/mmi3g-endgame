@@ -7,9 +7,6 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 #include <string>
 #include "dsp_media_video_base.h"
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV18CDspMediaVideoBase, 0x082aa658");
-__asm__(".set _ZTT18CDspMediaVideoBase, 0x082aa7bc");
 __asm__(".set _ZN15CMediaVideoBaseD2Ev, FUN_080dd140");
 __asm__(".global FUN_080d2660\n.set FUN_080d2660, _ZN18CDspMediaVideoBaseD2Ev");
 __asm__(".global FUN_080d2b20\n.set FUN_080d2b20, _ZN18CDspMediaVideoBaseD1Ev");

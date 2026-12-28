@@ -1,4 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+__asm__(".set vt_CBuffersCNvQueueCallback, _ZTVN8CBuffers16CNvQueueCallbackE + 8");
 struct CBuffer;
 
 struct CRef;
@@ -61,7 +62,7 @@ struct CBuffersFixed : CBuffers {
     CNvQueueCallback *cb;
 };
 
-extern CNvQueueCallbackVt cnvqueuecallback_vt __asm__("d_082b0b40");
+extern CNvQueueCallbackVt cnvqueuecallback_vt __asm__("vt_CBuffersCNvQueueCallback");
 extern const long long nv_time_invalid __asm__("d_082a6a18");
 
 int cbuffers_init(CBuffers *p, unsigned esize) __asm__("FUN_08106380");
@@ -179,5 +180,5 @@ int cbuffers_fixed_get(CBuffersFixed *p, CBuffer **out)
     return cbuffers_get(p, out);
 }
 
-__asm__(".set _ZN8CBuffersC2Ej, FUN_08105d00\n\t.set _ZTV14CBuffersClient, d_082b0b20\n\t"
-        ".set _ZTV13CBuffersFixed, d_082b0b08");
+__asm__(".set _ZN8CBuffersC2Ej, FUN_08105d00\n\t"
+        "");

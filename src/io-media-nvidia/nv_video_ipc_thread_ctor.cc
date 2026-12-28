@@ -222,9 +222,8 @@ __asm__(".set _ZN8CNvEventC1Eii, FUN_081658c0");
 __asm__(".set _ZN8CNvEventD1Ev, FUN_081659a0");
 __asm__(".set _ZN8CNvMutexC1Ev, FUN_08165320");
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
-__asm__(".set _ZTV15CNvWorkerThreadI16NvVideoIpcPacketLi32EE, 0x082b1c50");
-__asm__(".set _ZTV14NvVideoIpcBase, 0x082b1c94");
-__asm__(".set _ZTV17CNvVideoIpcThread, 0x082b138c");
+__asm__(".set _ZTV15CNvWorkerThreadI16NvVideoIpcPacketLi32EE, _ZTV15CNvWorkerThreadI16NvVideoIpcPacketLj32EE");
+__asm__(".set _ZTV14NvVideoIpcBase, _ZTVN15INvLayerControl16INvBufferControlE");
 __asm__(".global FUN_0810f420\n.set FUN_0810f420, _ZN17CNvVideoIpcThreadC2ERK13NvVideoIpcCfg\n"
         ".global FUN_0810fa40\n.set FUN_0810fa40, _ZN17CNvVideoIpcThreadC1ERK13NvVideoIpcCfg");
 

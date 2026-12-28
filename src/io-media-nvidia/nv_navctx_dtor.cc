@@ -1,6 +1,6 @@
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 */
-__asm__("_ZTV5nc_nb = 0x082bb724");
-__asm__("_ZTV6nc_ctx = 0x082bb870");
+__asm__(".set _ZTV5nc_nb, _ZTV5CBase");
+__asm__(".set _ZTV6nc_ctx, _ZTV5CData");
 
 struct nc_nb {
     virtual void c0();

@@ -33,9 +33,6 @@ struct CNvDirectoryMonitor : INvDirectoryMonitor, INvRefCountImpl {
     }
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV19CNvDirectoryMonitor, 0x082bca34");
-__asm__(".set _ZTT19CNvDirectoryMonitor, 0x082bca78");
 __asm__(".set _ZN19CNvDirectoryMonitorD0Ev, FUN_08230e00");
 __asm__(".set _ZN19CNvDirectoryMonitorD1Ev, FUN_08230fc0");
 

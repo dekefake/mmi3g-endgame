@@ -24,7 +24,7 @@ struct hc_Thread {
     int pad[15];
 };
 __asm__(".set _ZN9hc_ThreadD2Ev, FUN_08167780");
-__asm__(".set _ZTV9hc_Worker, 0x082bf4ec");
+__asm__(".set _ZTV9hc_Worker, _ZTV15CNvWorkerThreadI22NvNetFileCacheCmdBlockLj32EE");
 __asm__(".set _ZN8hc_QueueI7hc_MsgEED1Ev, FUN_0824b280");
 struct hc_Msg {
     long long d;

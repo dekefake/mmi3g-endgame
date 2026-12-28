@@ -51,10 +51,9 @@ struct CNvmEncodeAudio : INvmEncodeAudio, INvRefCountImpl {
     int f3();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a689c - 8");
-__asm__(".set _ZTV15INvmEncodeAudio, 0x082a9efc - 8");
-__asm__(".set _ZTV15CNvmEncodeAudio, 0x082a9dcc");
-__asm__(".set _ZTT15CNvmEncodeAudio, 0x082a9e20");
+__asm__(".set _ZTV15INvmEncodeAudio, _ZTVN6NvmDvd7IDvdNavE");
+__asm__(".set _ZTV15CNvmEncodeAudio, _ZTV7CDvdNav");
+__asm__(".set _ZTT15CNvmEncodeAudio, _ZTT7CDvdNav");
 __asm__(".set _ZN6fo_devC1Ev, FUN_08186500");
 __asm__(".set _ZN6fo_devD1Ev, FUN_08186f00");
 __asm__(".global FUN_080cfe00\n.set FUN_080cfe00, _ZN15CNvmEncodeAudioC2Ev\n"

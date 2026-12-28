@@ -23,4 +23,4 @@ struct FrWsDir : FrWsBase {
 template <class T> void _swd_root(void *p) { new (p) T(); }
 template void _swd_root<FrWsDir>(void *p);
 
-__asm__(".set _ZTV7FrWsDir, d_082b9545 + 3\n\t.set _ZTV8FrWsBase, d_082b8945 + 0x3f\n\t.set _ZN8FrWsDirMD1Ev, FUN_0819b1a0");
+__asm__(".set _ZTV7FrWsDir, _ZTV17CFileDirectoryCss\n\t.set _ZTV8FrWsBase, _ZTV5IFile\n\t.set _ZN8FrWsDirMD1Ev, FUN_0819b1a0");

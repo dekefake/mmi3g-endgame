@@ -3,7 +3,7 @@
 void operator delete(void *p);
 
 extern void *const hd_ddsp_vt[];
-__asm__(".set hd_ddsp_vt, d_082bf962 + 10");
+__asm__(".set hd_ddsp_vt, _ZTV6ddsp_i + 8");
 
 struct hd_ddsp {
     void *const *vptr;

@@ -1,4 +1,5 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+__asm__(".set vt_NvmDvdIEvent, _ZTVN6NvmDvd6IEventE + 8");
 struct nv_unknown {
     virtual void v0();
     virtual void v1();
@@ -51,7 +52,7 @@ extern const char msg_assert[] __asm__("s_0829fd9c");
 extern const char nvptr_file[] __asm__("s_0829fdbc");
 extern const char str_not_m_pt[] __asm__("s_0829fe24");
 extern const char str_m_pt[] __asm__("s_0829fe2c");
-extern char vt_dp_a[] __asm__("d_082b2b70");
+extern char vt_dp_a[] __asm__("vt_NvmDvdIEvent");
 
 extern "C" {
 int pthread_create(void *t, void *a, void *(*f)(void *), void *arg) __attribute__((weak));

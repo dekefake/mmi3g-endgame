@@ -1,5 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZdlPv=0x08045420 */
+__asm__(".set vt_INvVipCaptureControl, _ZTV20INvVipCaptureControl + 8");
+__asm__(".set vt_INvDvdMenuNotifier, _ZTV18INvDvdMenuNotifier + 8");
 struct nv_rect {
     int x;
     int y;
@@ -45,8 +47,8 @@ struct nv_vobj {
     const void *vt;
 };
 
-extern const void *nv_vt_a[] __asm__("d_082a5bf4");
-extern const void *nv_vt_b[] __asm__("d_082a5bdc");
+extern const void *nv_vt_a[] __asm__("vt_INvVipCaptureControl");
+extern const void *nv_vt_b[] __asm__("vt_INvDvdMenuNotifier");
 
 void _ZdlPv(void *p);
 

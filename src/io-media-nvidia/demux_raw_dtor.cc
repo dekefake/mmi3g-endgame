@@ -114,11 +114,6 @@ struct CDemuxRaw : CDemuxBase, CDisc::ICallback, INvH264decCallbacks {
     inline void h15();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN5CDisc9ICallbackE, 0x082ae54c - 8");
-__asm__(".set _ZTV19INvH264decCallbacks, 0x082ae4e8 - 8");
-__asm__(".set _ZTV9CDemuxRaw, 0x082ae1ac - 24");
-__asm__(".set _ZTT9CDemuxRaw, 0x082ae2f4");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN5CDiscC1EPNS_9ICallbackEii, FUN_0819ffa0");

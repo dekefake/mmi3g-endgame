@@ -1,5 +1,6 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: atexit=0x08045b1c _ZdaPv=0x08045984 _ZdlPv=0x08045420 __udivdi3_i4=0x08045bac */
+__asm__(".set vt_INvCaps, _ZTV7INvCaps + 8");
 struct dsp_usage {
     int x[1];
 };
@@ -16,7 +17,7 @@ extern struct dsp_usage dsp_usage_obj __asm__("d_08380fa4");
 extern char dsp_usage_guard __asm__("d_08380f9c");
 extern struct nv_trace nv_trace_obj __asm__("d_083807ac");
 extern char obj_08380ee0[] __asm__("d_08380ee0");
-extern char vt_082a69f8[] __asm__("d_082a69f8");
+extern char vt_082a69f8[] __asm__("vt_INvCaps");
 
 void dsp_usage_ctor(struct dsp_usage *o) __asm__("FUN_080b0320");
 void dsp_usage_dtor(struct dsp_usage *o) __asm__("FUN_080b04a0");

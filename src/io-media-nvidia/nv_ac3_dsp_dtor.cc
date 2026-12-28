@@ -18,9 +18,6 @@ struct CMediaAudioAc3Dsp : CDspMediaAudioBase {
 
 __asm__(".set _ZN18CDspMediaAudioBaseD2Ev, FUN_0818d420");
 __asm__(".set _ZN12CNvPesParserD1Ev, FUN_080dc960");
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV17CMediaAudioAc3Dsp, 0x082ac770");
-__asm__(".set _ZTT17CMediaAudioAc3Dsp, 0x082ac8d4");
 __asm__(".set _ZN17CMediaAudioAc3Dsp3m14Ev, FUN_080da180");
 __asm__(".set _ZN17CMediaAudioAc3Dsp2m8Ev, FUN_080da260");
 

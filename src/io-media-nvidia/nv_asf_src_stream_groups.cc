@@ -63,7 +63,7 @@ struct NvGuid {
     bool operator!=(const NvGuid &o) const __asm__("FUN_08117220");
 };
 
-extern const NvGuid g_asf_group_guid __asm__("d_082b21a4");
+extern const NvGuid asf_guids[];
 
 struct NvAsfGroupEntry {
     unsigned short type;
@@ -103,7 +103,7 @@ template NvAvTree::iterator NvAvTree::lower_bound(const unsigned &);
 template <int N> int CDemuxAsf::OnStreamGroups(NvAsfStreamGroups *o)
 {
     for (unsigned i = 0; i < o->count; i++) {
-        if (o->groups[i].id != g_asf_group_guid)
+        if (o->groups[i].id != asf_guids[48])
             continue;
         for (unsigned j = 0; j < o->groups[i].count; j++) {
             if (o->groups[i].entries[j].type != 1)

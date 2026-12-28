@@ -60,10 +60,8 @@ struct CDemuxSbc : CDemuxBase, CBuffersFixed::ICallback {
     int Notify();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN13CBuffersFixed9ICallbackE, 0x082ab9d0 - 8");
-__asm__(".set _ZTV9CDemuxSbc, 0x082add30 - 24");
-__asm__(".set _ZTT9CDemuxSbc, 0x082adde4");
+__asm__(".set _ZTV9CDemuxSbc, _ZTV8DemuxSbc");
+__asm__(".set _ZTT9CDemuxSbc, _ZTT8DemuxSbc");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN13CBuffersFixedC1EPNS_9ICallbackEi, FUN_08106b40");

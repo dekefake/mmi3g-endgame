@@ -2,7 +2,6 @@
 /* asmtree-syms: _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 __asm__(".set _ZN8CNvMutexD1Ev, FUN_08165400");
 __asm__(".set _ZN8CBuffersD2Ev, FUN_08105f40");
-__asm__(".set _ZTV12CBuffersHeap, 0x082b0af0");
 
 struct CNvMutex {
     CNvMutex();

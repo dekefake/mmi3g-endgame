@@ -1,8 +1,10 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-strict-aliasing */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZN29CNvNetDirectoryVersionRequestC1Ev=0x08278da0 _ZN29CNvNetDirectoryVersionRequest9SerializeEP9INvBuffer=0x08278dc0 _ZN30CNvNetDirectoryVersionResponseC1Ev=0x08278f00 _ZN30CNvNetDirectoryVersionResponse11DeserializeEP9INvBuffer=0x08278fa0 */
+__asm__(".set vt_INvNetDirectoryPacket, _ZTV21INvNetDirectoryPacket + 8");
+__asm__(".set vt_INvSerializer, _ZTV13INvSerializer + 8");
 struct INvBuffer;
-extern char lv_iface_vt[] __asm__("d_082bef5c");
-extern char lv_sub_vt[] __asm__("d_082b5f44");
+extern char lv_iface_vt[] __asm__("vt_INvNetDirectoryPacket");
+extern char lv_sub_vt[] __asm__("vt_INvSerializer");
 
 struct lv_link {
     void *vt;

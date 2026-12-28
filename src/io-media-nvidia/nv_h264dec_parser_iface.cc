@@ -6,7 +6,6 @@ struct INvH264decParser {
     virtual ~INvH264decParser() {}
 };
 
-__asm__(".set _ZTV16INvH264decParser, 0x082ba494 - 8");
 
 template <class T> void make(void *p)
 {

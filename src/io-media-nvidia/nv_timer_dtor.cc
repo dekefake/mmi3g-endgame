@@ -51,7 +51,6 @@ struct CNvTimer {
     int m_bPaused;
 };
 
-__asm__(".set _ZTV8CNvTimer, 0x082b5520");
 __asm__(".global FUN_08165fe0\n.set FUN_08165fe0, _ZN8CNvTimerD2Ev");
 __asm__(".global FUN_081661c0\n.set FUN_081661c0, _ZN8CNvTimerD1Ev");
 __asm__(".global FUN_081663a0\n.set FUN_081663a0, _ZN8CNvTimerD0Ev");

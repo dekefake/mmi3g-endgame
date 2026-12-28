@@ -37,4 +37,4 @@ int fm_disc_read(FmDiscReader *r, int unused, long long off, int unused2, int n,
 template <class T> void _fdr_root(void *p) { new (p) T(); }
 template void _fdr_root<FmDiscReader>(void *p);
 
-__asm__(".set _ZTV12FmDiscReader, 0x082b8274\n\t.set _ZTV6FmBase, 0x082a8c24\n\t.set _ZN5FmBufD1Ev, FUN_08182a40");
+__asm__(".set _ZTV12FmDiscReader, _ZTV6CNvUdf\n\t.set _ZTV6FmBase, _ZTVN12CNvParseFile9ICallbackE\n\t.set _ZN5FmBufD1Ev, FUN_08182a40");

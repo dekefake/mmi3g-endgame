@@ -1,13 +1,15 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: _ZdlPv=0x08045420 */
+__asm__(".set vt_NvmDvdIUop, _ZTVN6NvmDvd4IUopE + 8");
+__asm__(".set vt_INvDvdNavObject, _ZTV15INvDvdNavObject + 8");
 typedef const unsigned short *W;
 typedef const unsigned char *B;
 
 int cdvd_m380(char *p) __asm__("FUN_0812c380");
 int cdvd_m460(char *p) __asm__("FUN_0812c460");
 int cdvd_m560(char *p) __asm__("FUN_0812c560");
-extern void *vt_d90[] __asm__("d_082b2d90");
-extern void *vt_d7c[] __asm__("d_082b2d7c");
+extern void *vt_d90[] __asm__("vt_NvmDvdIUop");
+extern void *vt_d7c[] __asm__("vt_INvDvdNavObject");
 
 int v_format(W p) __asm__("FUN_0812c5c0");
 int v_format(W p)

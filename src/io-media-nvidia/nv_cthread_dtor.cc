@@ -83,7 +83,6 @@ struct CNvThread {
     int m_name;
 };
 
-__asm__(".set _ZTV9CNvThread, 0x082b54dc");
 __asm__(".global FUN_08167780\n.set FUN_08167780, _ZN9CNvThreadD2Ev");
 __asm__(".global FUN_081679c0\n.set FUN_081679c0, _ZN9CNvThreadD1Ev");
 __asm__(".global FUN_08167c00\n.set FUN_08167c00, _ZN9CNvThreadD0Ev");

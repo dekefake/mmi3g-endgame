@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-__asm__(".set _ZTV19CNvH264decTransform, 0x082c23a0 - 8");
 __asm__(".global FUN_08285280\n.set FUN_08285280, _Z24CreateNvH264decTransformv");
 
 extern const unsigned char nv_dq4[6][16] __asm__("d_082c23c8");

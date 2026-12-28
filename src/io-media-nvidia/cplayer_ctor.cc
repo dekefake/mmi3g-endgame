@@ -1,6 +1,5 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer -linkonce= -nopad */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Resume=0x082958a0 _Unwind_SjLj_Unregister=0x082952a0 */
-__asm__("_ZTV7CPlayer = 0x0829bbd8");
 __asm__(".global FUN_08053f0c\n.set FUN_08053f0c, _ZN7CPlayerD1Ev");
 __asm__(".global FUN_08054150\n.set FUN_08054150, _ZN7CPlayerD0Ev");
 __asm__(".set _ZN13INvmFileAudio9ICallbackC2Ev, FUN_080632bc");

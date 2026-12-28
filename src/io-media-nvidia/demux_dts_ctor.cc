@@ -50,10 +50,6 @@ struct CDemuxDts : CDemuxBase, CBuffersHeap::ICallback {
     int Notify();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN12CBuffersHeap9ICallbackE, 0x082aec18 - 8");
-__asm__(".set _ZTV9CDemuxDts, 0x082af58c - 24");
-__asm__(".set _ZTT9CDemuxDts, 0x082af640");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZN4FqEvC1Ev, FUN_0819ab40");

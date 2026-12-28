@@ -108,8 +108,6 @@ struct CNvNetDirectory : virtual INvDirectory, INvRefCountImpl {
     nd_cache *m_cache;
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV13INvSerializer, 0x082b5f44 - 8");
 __asm__(".set _ZTV15CNvNetDirectory, 0x082bec8c");
 __asm__(".set _ZTT15CNvNetDirectory, 0x082bedd8");
 __asm__(".global FUN_082323c0\n.set FUN_082323c0, _ZN15CNvNetDirectoryD2Ev");

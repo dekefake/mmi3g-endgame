@@ -1,7 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN4CDsiD1Ev,_ZN4CDsiD0Ev */
 /* asmtree-syms: _ZdlPv=0x08045420 */
-__asm__(".set _ZTV5CBase, 0x082bb72c - 8");
-__asm__(".set _ZTV4CDsi, 0x082c102c - 8");
 
 struct CBase {
     void *owner;

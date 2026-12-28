@@ -84,10 +84,6 @@ struct CDemuxMp3 : CDemuxBase, CBuffersHeap::ICallback {
     int Notify();
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN12CBuffersHeap9ICallbackE, 0x082aec18 - 8");
-__asm__(".set _ZTV9CDemuxMp3, 0x082af250 - 24");
-__asm__(".set _ZTT9CDemuxMp3, 0x082af304");
 __asm__(".set _ZN10CDemuxBaseC2Ev, FUN_080f6be0");
 __asm__(".set _ZN10CDemuxBaseD2Ev, FUN_080f6fe0");
 __asm__(".set _ZTV8CNvParse, 0x082b836c - 8");

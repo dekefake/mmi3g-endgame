@@ -14,12 +14,6 @@ extern const char nv_rc_file[] __asm__("s_082b0ee4");
 #include "nv_demux_base.h"
 #include "nv_file_audio_class.h"
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTVN11CMediaAudio9ICallbackE, 0x082a9b2c - 8");
-__asm__(".set _ZTVN6CDemux9ICallbackE, 0x082a9b08 - 8");
-__asm__(".set _ZTVN9INvAvSync9ICallbackE, 0x082a6a9c - 8");
-__asm__(".set _ZTV5CCdda, 0x082b0d74");
-__asm__(".set _ZTT5CCdda, 0x082b0e64");
 __asm__(".set _ZN11CMediaAudioD1Ev, FUN_080e0460");
 __asm__(".global FUN_08108cc0\n.set FUN_08108cc0, _ZN5CCddaD2Ev");
 __asm__(".global FUN_081093c0\n.set FUN_081093c0, _ZN5CCddaD1Ev");

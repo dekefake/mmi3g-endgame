@@ -137,10 +137,9 @@ struct CNvCdDrive : ICdDrive, INvRefCountImpl {
 };
 
 __asm__(".set _ZN21CNvDriveReadErrNotify11GetInstanceEv, FUN_080ac180");
-__asm__(".set _ZTV11INvRefCount, 0x082a689c - 8");
-__asm__(".set _ZTV8ICdDrive, 0x082a6864 - 8");
-__asm__(".set _ZTV10CNvCdDrive, 0x082a612c");
-__asm__(".set _ZTT10CNvCdDrive, 0x082a6190");
+__asm__(".set _ZTV8ICdDrive, _ZTV14INvCdDvdHandle");
+__asm__(".set _ZTV10CNvCdDrive, _ZTV17CNvCdDvdHandleQnx");
+__asm__(".set _ZTT10CNvCdDrive, _ZTT17CNvCdDvdHandleQnx");
 __asm__(".global FUN_080a9580\n.set FUN_080a9580, _ZN10CNvCdDriveC2Ei\n"
         ".global FUN_080a9a00\n.set FUN_080a9a00, _ZN10CNvCdDriveC1Ei");
 

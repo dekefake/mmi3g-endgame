@@ -26,7 +26,6 @@ __asm__(".set _ZN8hc_MutexC1Ev, FUN_08165320");
 __asm__(".set _ZN8hc_MutexD1Ev, FUN_08165400");
 __asm__(".set _Z14dsp_boot_statePv, FUN_08143900");
 __asm__(".set _ZN19CNvDspCodecInstance5CloseEv, FUN_08144500");
-__asm__(".set _ZTV19CNvDspCodecInstance, 0x082b3964");
 __asm__(".global FUN_08143c00\n.set FUN_08143c00, _ZN19CNvDspCodecInstanceC2EPv");
 __asm__(".global FUN_08143d00\n.set FUN_08143d00, _ZN19CNvDspCodecInstanceC1EPv");
 __asm__(".global FUN_08143e00\n.set FUN_08143e00, _ZN19CNvDspCodecInstanceD2Ev");

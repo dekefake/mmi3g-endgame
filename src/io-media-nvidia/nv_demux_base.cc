@@ -6,7 +6,6 @@ extern const char nv_rc_file[] __asm__("s_082aff6c");
 extern const char demux_base_name[] __asm__("s_082aff8c");
 #include "nv_demux_base.h"
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
 __asm__(".set _ZTV10CDemuxBase, 0x082afe54 - 24");
 __asm__(".set _ZTT10CDemuxBase, 0x082afef0");
 __asm__(".set _Z16NvThreadPriorityi, FUN_080a2900");

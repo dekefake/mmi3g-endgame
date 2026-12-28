@@ -11,7 +11,6 @@ struct INvConnectionCache {
     virtual ~INvConnectionCache() {}
 };
 
-__asm__(".set _ZTV18INvConnectionCache, 0x082c14b8 - 8");
 
 extern char ncc_vt[] __asm__("_ZTV18INvConnectionCache");
 template <int N> void *ncc_ref() { return ncc_vt; }

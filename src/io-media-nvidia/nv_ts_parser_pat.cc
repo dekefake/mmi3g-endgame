@@ -137,7 +137,6 @@ struct CNvTransportParser {
 __asm__(".set _ZN12CNvBitReaderC1EPKhj, FUN_08231840\n"
         ".set _ZN12CNvBitReaderD1Ev, FUN_08231880\n"
         ".set _ZN6CNvCrcC1Eijjiii, FUN_0824b700\n"
-        ".set _ZTV25CNvTransportSectionFilter, d_082b9e40\n"
         ".set _ZNSt6vectorI9TsProgramSaIS0_EE5eraseEN9__gnu_cxx17__normal_iteratorIPS0_S2_EES6_, FUN_081c05a0\n"
         ".set _ZNSt6vectorI9TsProgramSaIS0_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS0_S2_EERKS0_, FUN_081c0620\n"
         ".global FUN_081ac760\n"

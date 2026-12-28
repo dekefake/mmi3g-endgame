@@ -18,7 +18,7 @@ extern const char s_event_reset[] __asm__("s_082b5728");
 extern const char s_sem_create[] __asm__("s_082b575c");
 extern const char s_sem_destroy[] __asm__("s_082b57ac");
 extern const char s_sem_inc[] __asm__("s_082b57e4");
-extern char d_082b54db[];
+extern char vt_timer[] __asm__("_ZTV8CNvTimer");
 extern int nv_thread_prio __asm__("d_082b5314");
 
 #define NV_STDERR ((void *)0x08380678)
@@ -147,7 +147,7 @@ static inline void sem_dtor(CNvSemaphore *s)
 
 static inline void thread_ctor(CNvThread *t, int a, int b)
 {
-    t->vt = d_082b54db + 77;
+    t->vt = vt_timer + 8;
     t->m_pThreading = nv_threading_get();
     t->m_prio = nv_thread_prio;
     mutex_ctor(&t->m_mutex);

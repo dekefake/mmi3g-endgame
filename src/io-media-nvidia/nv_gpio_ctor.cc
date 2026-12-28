@@ -99,10 +99,6 @@ struct CNvGPIO : INvGPIO, INvRefCountImpl {
     nv_rm_handle rm;
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV7INvGPIO, 0x082bc904");
-__asm__(".set _ZTV7CNvGPIO, 0x082bc668");
-__asm__(".set _ZTT7CNvGPIO, 0x082bc6b4");
 __asm__(".global FUN_08227cc0\n.set FUN_08227cc0, _ZN7CNvGPIOC2EiPi");
 __asm__(".global FUN_08227fe0\n.set FUN_08227fe0, _ZN7CNvGPIOC1EiPi");
 

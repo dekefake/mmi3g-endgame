@@ -46,8 +46,6 @@ struct CNvAudioNVTI : INvAudio {
     CNvTimer m_timer;
 };
 
-__asm__(".set _ZTV8INvAudio, 0x082b7790");
-__asm__(".set _ZTV12CNvAudioNVTI, 0x082b76b8");
 __asm__(".set _ZN12CNvAudioNVTI7OnTimerEPv, FUN_0817b5e0");
 __asm__(".set _ZNSt8_Rb_treeIjSt4pairIKjPvESt10_Select1stIS3_ESt4lessIjESaIS3_EE8_M_eraseEPSt13_Rb_tree_nodeIS3_E, FUN_0817bb60");
 

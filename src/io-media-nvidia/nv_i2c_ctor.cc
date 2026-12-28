@@ -103,10 +103,6 @@ struct CNvI2C : INvI2C, INvRefCountImpl {
     nv_rm_handle rm;
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV6INvI2C, 0x082bc924");
-__asm__(".set _ZTV6CNvI2C, 0x082bc6f0");
-__asm__(".set _ZTT6CNvI2C, 0x082bc744");
 __asm__(".global FUN_08226ea0\n.set FUN_08226ea0, _ZN6CNvI2CC2EiPi");
 __asm__(".global FUN_082271c0\n.set FUN_082271c0, _ZN6CNvI2CC1EiPi");
 

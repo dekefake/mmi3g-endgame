@@ -144,7 +144,6 @@ struct CNvSocket : virtual INvSocket, INvRefCountImpl {
     int x[4];
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
 __asm__(".set _ZTV9CNvSocket, 0x082b6074");
 __asm__(".set _ZTT9CNvSocket, 0x082b635c");
 __asm__(".global FUN_0816d8a0\n.set FUN_0816d8a0, _Z13nv_socket_newv");

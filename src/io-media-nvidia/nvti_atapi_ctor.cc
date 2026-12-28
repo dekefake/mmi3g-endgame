@@ -62,10 +62,6 @@ struct CNvAtapiQnx : INvAtapi, INvRefCountImpl {
     int retry_timeout;
 };
 
-__asm__(".set _ZTV11INvRefCount, 0x082a6894");
-__asm__(".set _ZTV8INvAtapi, 0x082b7e9c");
-__asm__(".set _ZTV11CNvAtapiQnx, 0x082b77f8");
-__asm__(".set _ZTT11CNvAtapiQnx, 0x082b785c");
 __asm__(".set _ZN11CNvAtapiQnx5CloseEv, FUN_0817ca20");
 __asm__(".global FUN_0817c0e0\n.set FUN_0817c0e0, _Z18nvti_atapi_qnx_newPP8INvAtapi");
 __asm__(".global FUN_0817c4a0\n.set FUN_0817c4a0, _ZN11CNvAtapiQnxD1Ev");

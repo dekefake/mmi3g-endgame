@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -nopad */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-__asm__("_ZTV7nv_base = d_082a60b8");
-__asm__("_ZTV6nv_obj = d_082a5ec8");
+__asm__(".set _ZTV7nv_base, _ZTV8INvMixer");
+__asm__(".set _ZTV6nv_obj, _ZTV12CNvMixerNVTI");
 __asm__(".global FUN_080a3460\n.set FUN_080a3460, _ZN6nv_objC2Ev");
 __asm__(".global FUN_080a3680\n.set FUN_080a3680, _ZN6nv_objC1Ev");
 

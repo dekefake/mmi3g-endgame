@@ -1,8 +1,8 @@
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _ZdlPv=0x08045420 */
-__asm__("_ZTV4gp_A = 0x082bb684");
-__asm__("_ZTV4gp_B = 0x082bb69c");
-__asm__("_ZTV4gp_C = 0x082bb724");
-__asm__("_ZTV4gp_X = 0x082bbc3c");
+__asm__(".set _ZTV4gp_A, _ZTV11CControlCmd");
+__asm__(".set _ZTV4gp_B, _ZTV7INavCmd");
+__asm__(".set _ZTV4gp_C, _ZTV5CBase");
+__asm__(".set _ZTV4gp_X, _ZTV8CControl");
 __asm__(".set _ZN4gp_DD2Ev, FUN_08165fe0");
 __asm__(".global FUN_08216bc0\n.set FUN_08216bc0, _ZN4gp_XD1Ev");
 __asm__(".global FUN_08216d20\n.set FUN_08216d20, _ZN4gp_XD0Ev");
