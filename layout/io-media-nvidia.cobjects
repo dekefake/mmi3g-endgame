@@ -2018,6 +2018,7 @@
 081e6a00 src/io-media-nvidia/nv_h264_decode_c_pics.cc
 081e6ac0 src/io-media-nvidia/nv_h264_decode_c_alloc.cc
 081e6bc0 src/io-media-nvidia/nv_h264_decode_c_refs.cc
+081e6c40 src/io-media-nvidia/nv_h264_decode_c_mb.cc
 081e79e0 src/io-media-nvidia/nv_h264_mb_pos3.cc
 081e7bc0 src/io-media-nvidia/nv_h264_mb_pos.cc
 081e7d60 src/io-media-nvidia/nv_h264_decode_c_refsel.cc
@@ -2042,6 +2043,7 @@
 081eae40 src/io-media-nvidia/nv_h264_dblk_mv_top.cc
 081eb1a0 src/io-media-nvidia/nv_h264_dblk_bs_mbaff.cc
 081ecee0 src/io-media-nvidia/nv_h264_dblk_filter_mb.cc
+081ed680 src/io-media-nvidia/nv_h264_dblk_filter_mbaff.cc
 081eeae0 src/io-media-nvidia/nv_h264_dblk_luma.cc
 081eee00 src/io-media-nvidia/nv_h264_dblk_chroma.cc
 081eefc0 src/io-media-nvidia/nv_h264_dblk_luma_intra.cc
