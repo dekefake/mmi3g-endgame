@@ -15855,4 +15855,4 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   all its stores (`CGMapSymbolicJVStyleDB::updateCache`, 4 to 0 after four rounds).
 - **An address (`fp + n`) formed again at every use, ours holds it in a register, and using one more variable there fixes it at the cost of another line**: that variable only occupied the register.
   Occupy it without code: `register int reserved __asm__("r11"); __asm__("" : "=r"(reserved));` where the range must start and `__asm__("" : : "r"(reserved));` where it may end
-  (`CASWDLSummaryContainer::updateSummary`, 42 to 0). Each empty asm adds to the length estimate, which matters with a literal pool at its limit.
+  (`CASWDLSummaryContainer::updateSummary`, 42 to 0; `r7` around a loop so its pointer gets `r4`, `CGPathStepperBase::setPath`). Each empty asm adds to the length estimate, which matters with a literal pool at its limit.

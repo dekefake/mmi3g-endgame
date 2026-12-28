@@ -29,6 +29,11 @@ public:
         m_value -= other.m_value;
         return *this;
     }
+    CGFloatValue &operator*=(const CGFloatValue &other)
+    {
+        m_value *= other.m_value;
+        return *this;
+    }
     CGFloatValue &operator/=(const CGFloatValue &other)
     {
         m_value /= other.m_value;

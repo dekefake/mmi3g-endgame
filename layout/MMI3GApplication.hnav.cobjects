@@ -10258,6 +10258,7 @@ split src/MMI3GApplication/mapviewer/CGMapViewTimes_print.cc
 split src/MMI3GApplication/mapviewer/CGPathStepper_isReversed.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperLinear.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperLinear_moveBy.cc
+split src/MMI3GApplication/mapviewer/CGPathStepperBase_setPath.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperSpline.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperSpline_ctor.cc
 split src/MMI3GApplication/mapviewer/CGPathStepperSpline_move.cc
