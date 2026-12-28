@@ -2326,17 +2326,9 @@ they wait for a separate agent with a fresh approach.
   sp76, bytes per row sp80/84, planes sp88-96, pair row sp100, MBAFF strength pointers sp104/108, row sp112,
   strength pointers sp116/120, row ends sp124/128); ours is 128 and keeps more in registers.
   hp27: strict aliasing is 664 (from 667); a virtual base on `df_dblk`, strict or not, changes nothing.
-- Parked `park/nv_h264_dblk_bs.cc` (0x81e9ca0, boundary strengths and alpha/beta/tc0 of one macroblock): 104 halfwords differ (from 1288),
-  no asm, only caller-saved registers and the head of the left `e` loop; exact outside 0x19c-0x224, 0xa60-0xb3a, 0xb66-0xb92 and 0xcf0-0xd98. One
-  `f` and one `j` serve every loop, the tail included. Left are the renamer and reload order of the two left loops, the rest follows from them
-  (RTL order is 0xce0, 0xb60, 0x16e, 0xa60, 0x940). In the left `e` loop the two coefficient tests as separate arms give an exact body
-  and a wrong head (19), as one `||` nearly the right head (6) and `q`/`sh` swapped between r3 and r7. Sharing `sh` between the two left loops only
-  gives `mbt` r2 as in the original (loop 1 at 9 instead of 25), but shifts later names (131). `bool x = !field` is a dead read that
-  stands for something: without it 131 more differ. Tried without gain: `GE_BLK` as an inline function, helpers for the bit tests, two names each for
-  `q` and `sh`, statement order inside the arms, `on` forms.
 - Parked `park/nv_h264_dblk_bs_mbaff.cc` (0x81eb1a0, its MBAFF twin, 7488 bytes): first draft, 7512 bytes, 3483 halfwords differ, about 670 of
   3744 register-blind. The luma edges are 48 bytes (`e[5]`), the chroma ones 52 (`f[3]`, `tc[3][4]`). The original clears `l[0]` before
-  `l[1]`, reads `aoff` before `boff` and has a frame 4 bytes larger. Next: the shared `f`, `j`, `q`, `sh` as above.
+  `l[1]`, reads `aoff` before `boff` and has a frame 4 bytes larger. Next: the forms of the matched `nv_h264_dblk_bs.cc`.
 - Parked `park/nv_h264_dblk_filter_mbaff.cc` (0x81ed680, the MBAFF twin of `nv_h264_dblk_filter_mb.cc`): six
   sections like 0x81ecee0, each with a mixed-edge part first (left edge: `e[(k & mask) == 0]` per row with
   alpha/beta from two 4-entry `int` arrays at sp0/sp16, swapped for chroma; top edge: `n` over both fields with

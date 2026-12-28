@@ -16436,3 +16436,8 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`bf.s; mov.w ...; bra <end>; mov #0,r0` for an early exit** is `if (x) { ... } return 0;` around the rest. `if (!x) return 0;` sets `r0` ahead of the branch and shifts the reload
   registers of everything behind it, so repair the first difference of a rotation before the later ones.
 - **`& 0x7ffe` missing or left over after a doubling**: `x *= 2` lets GCC drop the mask, `x += x` keeps it.
+- **`-frename-registers` skips the longest unused register for one chain**: a chain of two or more insns never gets the register reload gave it, because it
+  counts as live inside itself. So the register that was skipped is the one before renaming, and shows how far reload's round robin had come. One step more than
+  ours ahead of a call was a constant argument in a variable (`int xlim = 4;` in the loop body, hoisted and without a register) instead of a literal
+  (`nv_h264_dblk_bs.cc`, 104 to 0).
+- A draft that got close by a sweep can hold wrong forms that make up for each other: write twin code (left and top edge) the same way first, even if the count rises.
