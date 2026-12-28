@@ -2502,15 +2502,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
   `COnOffPresCtrl_ctor.cc`. `COnOffPresCtrl_kombi.cc` still declares its own view of the class; its date/time at
   `+2028`/`+2032` are the header's `date`/`time`, and its `clockActive`/`timeValid`/`dateValid` at `+2040..2048`
   the header's `networkPending`/`networkUp`/`networkReady`.
-- Parked: `088dbebc` (`COnOffPresCtrl` persistence response switch on `0x80000000..5` by key): only the `KeyHwInfo` case
-  differs, by one line: the `hwIndex` load comes before the `extu.b` of the low byte. The registers match with `COnOffPresCtrl *const self` and
-  the reference to the variant bound after the high byte is read (`high = dataAt(1); VT &variant = self->m_1994; low = dataAt(2); low += high << 8;
-  t.info(text, self->m_1992, (unsigned short)(variant = low))`). Needs a `CHBString` behind `data` in `CPersistenceBroker`.
-  Known shapes: a free function on `self`; `value` set in both the error and the read branch and tested after the join
-  (else `&self->broker` is shared); `if (mode == 0 && ..) {} if (mode != 0 && ..) {}` in sequence; a `CPersistencySysListener *`
-  local before `0903053c`, which returns int; `struct stat` declared for the whole case and again inside the mount branch;
-  the high byte as `unsigned short` of a signed char. Ruled out for the last line: types of the bytes and the sum, inline trace and
-  store helpers, `const` parameters (1,900 forms).
 
 ## Round mmi-r3 (0x846fdd4-0x86dab70, `famr3/`, `tools/famtpl/famr3_*.in`, `tools/genviewlistctor.py`)
 

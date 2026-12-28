@@ -7250,6 +7250,7 @@ split src/MMI3GApplication/car/comfortRequestFanOut.cc
 split src/MMI3GApplication/car/kombiRequestFanOut.cc
 split src/MMI3GApplication/car/flagBits.cc
 split src/MMI3GApplication/car/COnOffPresCtrl.cc
+split src/MMI3GApplication/car/COnOffPresCtrl_persistenceEvent.cc
 split src/MMI3GApplication/car/COnOffPresCtrl_persistenceResult.cc
 split src/MMI3GApplication/car/COnOffPresCtrl_readInt.cc
 split src/MMI3GApplication/car/COnOffPresCtrl_parkingSystem.cc
