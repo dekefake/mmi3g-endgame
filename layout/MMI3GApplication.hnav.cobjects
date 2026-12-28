@@ -10923,6 +10923,7 @@ split src/MMI3GApplication/nav/CLimTrip.cc
 split src/MMI3GApplication/nav/CGraIZManDescGenerator.cc
 split src/MMI3GApplication/nav/CGraIZServer.cc
 split src/MMI3GApplication/nav/CGraIZServer_ways.cc
+split src/MMI3GApplication/nav/CGraIZServer_measureArms.cc
 split src/MMI3GApplication/nav/intersectionZoom.cc
 split src/MMI3GApplication/navcore/acbs/CNavCoreWorkerThread.cc
 split src/MMI3GApplication/navcore/acbs/acbsBitReader.c
