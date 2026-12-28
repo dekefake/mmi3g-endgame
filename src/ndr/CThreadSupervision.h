@@ -27,7 +27,7 @@ public:
     virtual CThread *thread() __asm__("FUN_0804937c");
 
     CThread mThread;
-    TList<CIOSObject *> mList;
+    TList<CThreadInfo *> mList;
     pthread_t mTid;
     int mLoops;
 };

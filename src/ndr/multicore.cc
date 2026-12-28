@@ -3,16 +3,12 @@
 #include <string.h>
 extern const unsigned short crcTable[256] __asm__("d_08097f64");
 unsigned short crc16(unsigned short crc, const unsigned char *p, int n) __asm__("FUN_08089fdc");
-unsigned short crc16(unsigned short crc, const unsigned char *p, int n)
-{
-    while (n--)
-        crc = (crc << 8) ^ crcTable[(crc >> 8) ^ *p++];
-    return crc;
-}
+
 extern int consoleFd __asm__("d_0809a918");
 extern int consoleChar __asm__("d_080997e8");
 int consoleSetLevel(int c) __asm__("FUN_0806d904");
 int consoleRead() __asm__("FUN_08089d5c");
+
 int consoleRead()
 {
     char c;
@@ -28,12 +24,14 @@ int consoleRead()
         r = -1;
     return r;
 }
+
 const char *aclineCommand(char *cmd) __asm__("FUN_080898c8");
 extern int lineLen __asm__("d_0809a920");
 extern char lineBuf[] __asm__("d_080a4120");
 int consoleReadLine(int ch, char *buf, int n) __asm__("FUN_0806dc5c");
 void consoleClose(int ch) __asm__("FUN_0806dd18");
 void consoleInput(int fd) __asm__("FUN_08089da8");
+
 void consoleInput(int fd)
 {
     char ch = fd;
@@ -68,6 +66,7 @@ void consoleInput(int fd)
     } else if (n < 0)
         consoleClose(ch);
 }
+
 unsigned mcNow() __asm__("FUN_0806f120");
 int channelFd(char ch) __asm__("FUN_0806dbf0");
 void mcLock() __asm__("FUN_0806dd60");
@@ -76,6 +75,7 @@ extern int mcStop __asm__("d_0809a91c");
 int waitInput(int *fd, unsigned until) __asm__("FUN_08089c1c");
 int openConsole(unsigned until) __asm__("FUN_08089a24");
 int multicoreFlush(int module, int ms) __asm__("FUN_08089eb4");
+
 int multicoreFlush(int module, int ms)
 {
     char ch = module;
@@ -100,4 +100,11 @@ int multicoreFlush(int module, int ms)
     } while (r != -1 && mcStop == 0 && mcNow() < end);
     mcUnlock();
     return consoleFd >= 0;
+}
+
+unsigned short crc16(unsigned short crc, const unsigned char *p, int n)
+{
+    while (n--)
+        crc = (crc << 8) ^ crcTable[(crc >> 8) ^ *p++];
+    return crc;
 }

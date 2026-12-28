@@ -1,7 +1,7 @@
 #include "CIOSObject.h"
 
-int iosObjectMode(CIOSObject *o) __asm__("FUN_08043568");
-int iosObjectReconstruct(CIOSObject *o, const CValue &v) __asm__("FUN_0804357a");
+int iosObjectMode(CIOSObject *o) __asm__("_ZN10CIOSObject4modeEv");
+int iosObjectReconstruct(CIOSObject *o, const CValue &v) __asm__("_ZN10CIOSObject11reconstructERK6CValue");
 
 int iosObjectMode(CIOSObject *o)
 {

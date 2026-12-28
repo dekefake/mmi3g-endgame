@@ -33,6 +33,7 @@ public:
     virtual void threadExit(int timeout) __asm__("FUN_08061694");
     virtual CThread *thread() __asm__("FUN_080613c8");
 
+    int convertBinaryGpsToUblox(int gpsDev, unsigned long length);
     int isRegularFile(int fd) __asm__("FUN_080616d4");
     int getVersion(int fd) __asm__("FUN_08061728");
     int startTimer(int *handle, int ms) __asm__("FUN_08061950");
@@ -53,7 +54,7 @@ public:
     int mTimerMs;
     int mTimerStarts;
     char m8d8[0x10c];
-    char m9e4[0x1b0];
+    char mBinaryGpsData[0x1b0];
     char mb94[0x1b4];
     CGpsState md48;
     int mf4c;

@@ -135,6 +135,34 @@ CBinaryParser::~CBinaryParser()
         free(mData);
 }
 
+int CBinaryParser::init()
+{
+    int n;
+    int r = -1;
+    if (mSize > 2) {
+        mSize -= 2;
+        mData = (char *)malloc(mSize + 1);
+        if (mData != 0)
+            goto loaded;
+        debugErr("CBinaryParser::init: could not read the required amount of bytes\n");
+    }
+    close(mFd);
+    return -1;
+
+loaded:
+    mPos = mData;
+    read(mFd, mData, 2);
+    n = read(mFd, mData, mSize);
+    close(mFd);
+    if (mSize != n) {
+        debugErr("CBinaryParser::init: could not read the required amount of bytes\n");
+    } else {
+        mEnd = mData + mSize;
+        r = 0;
+    }
+    return r;
+}
+
 int CBinaryParser::readList(TokList *t, int *d)
 {
     if (d == 0)
@@ -188,34 +216,6 @@ int CBinaryParser::readStr2(TokStr2 *t, char *d)
     int n = t->len1;
     memcpy(t->buf2, d + n, t->len2);
     return 0;
-}
-
-int CBinaryParser::init()
-{
-    int n;
-    int r = -1;
-    if (mSize > 2) {
-        mSize -= 2;
-        mData = (char *)malloc(mSize + 1);
-        if (mData != 0)
-            goto loaded;
-        debugErr("CBinaryParser::init: could not read the required amount of bytes\n");
-    }
-    close(mFd);
-    return -1;
-
-loaded:
-    mPos = mData;
-    read(mFd, mData, 2);
-    n = read(mFd, mData, mSize);
-    close(mFd);
-    if (mSize != n) {
-        debugErr("CBinaryParser::init: could not read the required amount of bytes\n");
-    } else {
-        mEnd = mData + mSize;
-        r = 0;
-    }
-    return r;
 }
 
 int CBinaryParser::readStr4(TokStr4 *t, char *d)

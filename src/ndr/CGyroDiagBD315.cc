@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV14CGyroDiagBD315=0x08091964 _ZN14CGyroDiagBD315C1EiPKciii=0x08068904 _ZN14CGyroDiagBD315D1Ev=0x08068968 _ZN14CGyroDiagBD315D0Ev=0x08068988 _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActD2Ev=0x08088148 */
+/* asmtree-syms: _ZTV14CGyroDiagBD315=0x08091964 _ZN14CGyroDiagBD315C1EiPKciii=0x08068904 _ZN14CGyroDiagBD315D1Ev=0x08068968 _ZN14CGyroDiagBD315D0Ev=0x08068988 _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActD2Ev=0x08088148 _Z41__static_initialization_and_destruction_0ii=0x08068c6c _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809bd40=0x08068cf0 _GLOBAL__I_d_0809bd40=0x08068cd4 */
 #include "CComponent.h"
 #include "CContainer.h"
 #include "CTrace.h"
@@ -22,7 +22,7 @@ public:
     int mActive;
 };
 
-extern CClassInfo gyroDiagClass __asm__("d_0809bd40");
+CClassInfo gyroDiagClass __asm__("d_0809bd40")("CGyroDiagBD315");
 CContainer *rootObject() __asm__("FUN_08048abc");
 
 const char *CGyroDiagBD315::className()
@@ -115,26 +115,4 @@ CIOSObject *CGyroDiagBD315::cast(const CClassInfo *info)
     if (__builtin_expect(info == &gyroDiagClass, 1))
         return this;
     return CSeAct::cast(info);
-}
-
-void staticInit(int init, int prio) __asm__("FUN_08068c6c");
-void globalInit() __asm__("FUN_08068cd4");
-void globalExit() __asm__("FUN_08068cf0");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&gyroDiagClass, "CGyroDiagBD315");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&gyroDiagClass);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

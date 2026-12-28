@@ -60,10 +60,38 @@ done
 : > cobjects.txt
 : > extern.txt
 : > placement.txt
-: > cplace.txt
+: > cplace.in
 awk '$1=="export" {print $2}' "$link" | sort -u > exports.txt
 ndrflags=(-O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing
           -fno-zero-initialized-in-bss)
+unit_syms() {
+    sed -n 's|^/\* asmtree-syms: \(.*\) \*/$|\1|p' "$1" | tr ' ' '\n' | tr '=' ' ' |
+        awk 'NF == 2 {printf "%s %08x\n", $1, strtonum($2)}'
+}
+split_unit() {
+    local base=$1 path=$2 o args
+    "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore "${qnxdefs[@]}" -I"$(dirname "$path")" "${cflags[@]}" \
+        -ffunction-sections -fdata-sections -S -o "cs/$base.s" "$path"
+    unit_syms "$path" > "cs/$base.syms"
+    python3 -I "$root/tools/splitfuncs.py" --data=0x0808ad0c --sections="$sections" --lits="cs/$base.lits.s" \
+        "cs/$base.s" cs exports.txt "$link" "cs/$base.syms" > "cs/$base.split"
+    "${as[@]}" --isa=sh4 -o "cs/$base.lits.o" "cs/$base.lits.s"
+    while read -r _ o _; do
+        "${as[@]}" --isa=sh4 -o "$o" "${o%.o}.s"
+    done < "cs/$base.split"
+    python3 -I "$root/tools/litresolve.py" "$original" "cs/$base.lits.o" $(awk '{print $2}' "cs/$base.split") |
+        while read -r o args; do
+            sh4-unknown-linux-gnu-objcopy $args "$o"
+        done
+}
+whole_unit() {
+    local base=$1 path=$2
+    "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore "${qnxdefs[@]}" -I"$(dirname "$path")" "${cflags[@]}" \
+        -ffunction-sections -S -o "cs/$base.s" "$path"
+    unit_syms "$path" > "cs/$base.syms"
+    python3 -I "$root/tools/wholeunit.py" "cs/$base.s" "c/$base.s" exports.txt "$link" "cs/$base.syms"
+    "${as[@]}" --isa=sh4 -o "c/$base.o" "c/$base.s"
+}
 while read -r addr src rest; do
     case $addr in ''|'#'*) continue ;; esac
     name=c_$addr
@@ -81,7 +109,7 @@ while read -r addr src rest; do
         flags="${ndrflags[*]}"
         case $path in *.cc) flags+=" -fno-exceptions -fno-rtti -fno-builtin" ;; esac
     fi
-    cc=$GCC_3_4_4/gcc
+    cc=$GCC_3_4_4_SJLJ/gcc
     cflags=()
     incs=()
     asflags=()
@@ -102,41 +130,40 @@ while read -r addr src rest; do
         *.cc) cflags=(-nostdinc -nostdinc++ "${incs[@]}" -I"$inc/cpp/c" -I"$inc/cpp" -I"$inc" "${cflags[@]}") ;;
         *) cflags=(-nostdinc "${incs[@]}" -I"$inc" -D__LANGUAGE_C -D_LANGUAGE_C "${cflags[@]}") ;;
     esac
-    if [ "$addr" = split ]; then
-        base=$(basename "${path%.*}")
-        "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore "${qnxdefs[@]}" -I"$(dirname "$path")" "${cflags[@]}" \
-            -ffunction-sections -S -o "cs/$base.s" "$path"
-        sed -n 's|^/\* asmtree-syms: \(.*\) \*/$|\1|p' "$path" | tr ' ' '\n' | tr '=' ' ' |
-            awk 'NF == 2 {printf "%s %08x\n", $1, strtonum($2)}' > "cs/$base.syms"
-        python3 -I "$root/tools/splitfuncs.py" --data=0x0808ad0c --lits="cs/$base.lits.s" "cs/$base.s" cs exports.txt \
-            "$link" "cs/$base.syms" > "cs/$base.split"
-        "${as[@]}" --isa=sh4 -o "cs/$base.lits.o" "cs/$base.lits.s"
-        while read -r n o a; do
-            "${as[@]}" --isa=sh4 -o "$o" "${o%.o}.s"
-            echo "$n $o $a" >> cplace.txt
-        done < "cs/$base.split"
-        python3 -I "$root/tools/litresolve.py" "$original" "cs/$base.lits.o" $(awk '{print $2}' "cs/$base.split") |
-            while read -r o args; do
-                sh4-unknown-linux-gnu-objcopy $args "$o"
-            done
-        continue
-    fi
+    base=$(basename "${path%.*}")
+    [ "$(jobs -rp | wc -l)" -lt "${BUILD_JOBS:-4}" ] || wait -n
+    case $addr in
+        split)
+            split_unit "$base" "$path" &
+            echo "@$base" >> cplace.in
+            continue ;;
+        unit)
+            whole_unit "$base" "$path" &
+            text=${sections#* .text=}
+            echo "$base c/$base.o ${text%% *}$sections" >> cplace.in
+            continue ;;
+    esac
     "$cc/xgcc" -B"$cc/" -m4 -ml -fno-leading-underscore "${qnxdefs[@]}" -I"$(dirname "$path")" "${cflags[@]}" \
         -S -o "c/$name.s" "$path"
     "${as[@]}" --isa=sh4 "${asflags[@]}" -o "c/$name.o" "c/$name.s"
     sh4-unknown-linux-gnu-objcopy -R .comment -R .ident "${weak[@]}" "c/$name.o"
-    echo "$name c/$name.o $addr$sections" >> cplace.txt
-done < <(cat "$cobjects" 2>/dev/null || true)
+    echo "$name c/$name.o $addr$sections" >> cplace.in
+done < "$cobjects"
+while [ -n "$(jobs -p)" ]; do
+    wait -n
+done
+while read -r line; do
+    case $line in @*) cat "cs/${line#@}.split" ;; *) echo "$line" ;; esac
+done < cplace.in > cplace.txt
 if [ -s cplace.txt ]; then
     sh4-unknown-linux-gnu-nm -g --defined-only slog.o "${libgcc[@]}" | awk 'NF==3 {print $3}' > real.txt
     python3 -I "$root/tools/cplace.py" --real real.txt "$link" cplace.txt c
-    while read -r name obj rest; do
-        grep '^object ' "c/$name.place" >> cobjects.txt
-        awk '$1=="place" {print $2, $3, $4}' "c/$name.place" >> placement.txt
-        echo "$name $obj" >> members.txt
-        awk '$1=="extern" {print $2, $3}' "c/$name.place" >> extern.txt
-        ln -sf "$out/$obj" objs/
-    done < cplace.txt
+    awk '{print $1, $2}' cplace.txt > members.txt
+    mapfile -t places < <(awk '{print "c/" $1 ".place"}' cplace.txt)
+    mapfile -t paths < <(awk -v d="$out" '{print d "/" $2}' cplace.txt)
+    awk '$1=="object" {print > "cobjects.txt"} $1=="place" {print $2, $3, $4 > "placement.txt"}
+         $1=="extern" {print $2, $3 > "extern.txt"}' "${places[@]}"
+    ln -sf -t objs "${paths[@]}"
 fi
 order=$(python3 -I "$root/tools/link_order.py" "$link" cobjects.txt members.txt link.txt)
 "$root/tools/fwasm.sh" "$original" ndr link.txt "$out"

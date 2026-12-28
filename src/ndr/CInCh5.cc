@@ -1,4 +1,4 @@
-/* asmtree-syms: _ZTV6CInCh5=0x0808ffc4 _ZN6CInCh5C1EiPKcS1_ii=0x08060b6c _ZN6CInCh5D1Ev=0x08060c64 _ZN6CInCh5D0Ev=0x08060cec _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActC1EiPKcS1_S1_=0x08088114 _ZN6CSeActD2Ev=0x08088148 _ZN6CSeActD1Ev=0x08088168 _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1Ei=0x080484b4 */
+/* asmtree-syms: _ZTV6CInCh5=0x0808ffc4 _ZN6CInCh5C1EiPKcS1_ii=0x08060b6c _ZN6CInCh5D1Ev=0x08060c64 _ZN6CInCh5D0Ev=0x08060cec _ZN6CSeActC2EiPKcS1_S1_=0x080880e0 _ZN6CSeActC1EiPKcS1_S1_=0x08088114 _ZN6CSeActD2Ev=0x08088148 _ZN6CSeActD1Ev=0x08088168 _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _ZN6CValueC1Ei=0x080484b4 _Z41__static_initialization_and_destruction_0ii=0x080612e0 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b514=0x08061378 _GLOBAL__I_d_0809b514=0x0806135c */
 #define CVALUE_IMPL
 #include <fcntl.h>
 #include <string.h>
@@ -37,19 +37,17 @@ public:
     int mIsFile;
 };
 
-extern CClassInfo inCh5Class __asm__("d_0809b510");
-extern int inCh5Type __asm__("d_0809b514");
+int inCh5Type __asm__("d_0809b514") = newType();
+CClassInfo inCh5Class __asm__("d_0809b510")("CInCh5");
 extern CClassInfo inputCastClass __asm__("d_0809abac");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 extern char ch5Arg[] __asm__("d_080994d4") __attribute__((weak));
-extern const char *ch5DefaultPath __asm__("d_080997b4");
 CContainer *rootObject() __asm__("FUN_08048abc");
-extern unsigned char ch5OpenRetries __asm__("d_080997ba");
 extern char ch5SimGuard __asm__("d_0809b518");
 extern unsigned ch5SimLast __asm__("d_0809b520");
-extern unsigned short ch5SimPrev __asm__("d_080997b8");
 void sleepMs(int ms) __asm__("FUN_080822f8");
 void checkTimeDbg(int start, int max, const char *name) __asm__("FUN_08043840");
+
 
 const char *CInCh5::className()
 {
@@ -81,6 +79,7 @@ CInCh5::~CInCh5()
 
 int CInCh5::threadInit()
 {
+    static const char *ch5DefaultPath __asm__("d_080997b4") = "/dev/ipc/ioc/ch5";
     debugStd("Ndr::CInCh5::startThread()\n");
     if (ch5Arg != 0 && ch5Arg[0] != 0) {
         strncpy(mPath, ch5Arg, sizeof mPath - 1);
@@ -135,8 +134,44 @@ CIOSObject *CInCh5::cast(const CClassInfo *info)
     return CSeAct::cast(info);
 }
 
+int CInCh5::fileSimu(const char *buf, int n, int len)
+{
+    static unsigned short ch5SimPrev __asm__("d_080997b8") = 0;
+    if (!ch5SimGuard) {
+        ch5SimLast = getTimeMs();
+        ch5SimGuard = 1;
+    }
+    unsigned now = getTimeMs();
+    int rem = n % 2;
+    lseek(mFd, len - (n - rem), SEEK_CUR);
+    unsigned short cur = *(const unsigned short *)(buf + len - rem - 2);
+    unsigned short diff;
+    if (ch5SimPrev <= cur)
+        diff = cur - ch5SimPrev;
+    else
+        diff = (unsigned short)(0x10000 + cur - ch5SimPrev);
+    if (diff > 1000) {
+        debugCrit("CInCh5::ch5FileSimu (1000 < diffIOCTime) -> %i\n", diff);
+        diff = 0;
+    }
+    ch5SimLast += diff;
+    int delay = ch5SimLast - now;
+    if (delay < 0) {
+        debugInfo("CInCh5::ch5FileSimu ch5Delay is shorter than expected! = %i\n", delay);
+        delay = 0;
+    }
+    if (delay > 1100) {
+        debugCrit("Error: CInCh5::ch5FileSimu mCh5SimDelay = %i, set to 1100\n", delay);
+        delay = 1100;
+    }
+    sleepMs(delay);
+    ch5SimPrev = cur;
+    return 1;
+}
+
 int CInCh5::threadRun()
 {
+    static unsigned char ch5OpenRetries __asm__("d_080997ba") = 0;
     if (mPos.mValue.intValue() != 0) {
         sleepMs(mPollMs);
         return 1;
@@ -180,63 +215,5 @@ int CInCh5::threadRun()
     update(m240, -1);
     notifyListeners();
     unlock();
-    return 1;
-}
-
-void staticInit(int init, int prio) __asm__("FUN_080612e0");
-void globalInit() __asm__("FUN_0806135c");
-void globalExit() __asm__("FUN_08061378");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        inCh5Type = newType();
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&inCh5Class, "CInCh5");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&inCh5Class);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
-}
-
-int CInCh5::fileSimu(const char *buf, int n, int len)
-{
-    if (!ch5SimGuard) {
-        ch5SimLast = getTimeMs();
-        ch5SimGuard = 1;
-    }
-    unsigned now = getTimeMs();
-    int rem = n % 2;
-    lseek(mFd, len - (n - rem), SEEK_CUR);
-    unsigned short cur = *(const unsigned short *)(buf + len - rem - 2);
-    unsigned short diff;
-    if (ch5SimPrev <= cur)
-        diff = cur - ch5SimPrev;
-    else
-        diff = (unsigned short)(0x10000 + cur - ch5SimPrev);
-    if (diff > 1000) {
-        debugCrit("CInCh5::ch5FileSimu (1000 < diffIOCTime) -> %i\n", diff);
-        diff = 0;
-    }
-    ch5SimLast += diff;
-    int delay = ch5SimLast - now;
-    if (delay < 0) {
-        debugInfo("CInCh5::ch5FileSimu ch5Delay is shorter than expected! = %i\n", delay);
-        delay = 0;
-    }
-    if (delay > 1100) {
-        debugCrit("Error: CInCh5::ch5FileSimu mCh5SimDelay = %i, set to 1100\n", delay);
-        delay = 1100;
-    }
-    sleepMs(delay);
-    ch5SimPrev = cur;
     return 1;
 }

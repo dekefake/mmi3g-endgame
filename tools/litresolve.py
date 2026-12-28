@@ -42,7 +42,7 @@ def main():
         syms = list(symbols(o, secs))
         bind = {}
         for i, s in enumerate(secs):
-            m = re.match(r"\.text\.FUN_([0-9a-f]{8})$", s[0])
+            m = re.match(r"\.(?:text\.FUN|data\.d)_([0-9a-f]{8})$", s[0])
             if not m:
                 continue
             base = int(m.group(1), 16)

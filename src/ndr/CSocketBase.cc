@@ -3,6 +3,8 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
 #include "CSocketBase.h"
 #include "CTrace.h"
 
@@ -41,6 +43,12 @@ int CSocketBase::create()
     return ok;
 }
 
+CSocketBase::~CSocketBase()
+{
+    if (mState == 2)
+        close();
+}
+
 int CSocketBase::send(const void *buf, int len)
 {
     if ((mState != 2 || buf == 0) != 0)
@@ -56,6 +64,18 @@ int CSocketBase::send(const void *buf, int len)
         mMutex.unlock();
     }
     return r;
+}
+
+void CSocketBase::close()
+{
+    mMutex.lock(-1);
+    if (mState != 3) {
+        if (mFd != -1)
+            ::close(mFd);
+        mFd = -1;
+        mState = 3;
+    }
+    mMutex.unlock();
 }
 
 int CSocketBase::receive(void *buf, int *len)
@@ -84,22 +104,11 @@ int CSocketBase::receive(void *buf, int *len)
     return r;
 }
 
-void CSocketBase::close()
+void CSocketBase::setAddress(struct sockaddr_in *a, unsigned addr, int port)
 {
-    mMutex.lock(-1);
-    if (mState != 3) {
-        if (mFd != -1)
-            ::close(mFd);
-        mFd = -1;
-        mState = 3;
-    }
-    mMutex.unlock();
-}
-
-CSocketBase::~CSocketBase()
-{
-    if (mState == 2)
-        close();
+    a->sin_family = AF_INET;
+    a->sin_addr.s_addr = htonl(addr);
+    a->sin_port = port;
 }
 
 int CSocketBase::fd()

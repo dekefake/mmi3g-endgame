@@ -53,10 +53,8 @@ its `main.c` skeleton (`research/SSSProcess.md`).
 
 ## ndr
 
-Navigation dead reckoning (`usr/bin/ndr`, NavLibs Sensors 4.2.0), C++ against libecpp-ne, about 1700 functions.
-Links with ld 2.16.1 from firmware asm; one object (`main`) sits before `libsocket`/`libm` on the link line,
-libsupc++'s `pure.cc` (QNX GCC 3.3.5 `-O2 -fPIC`) and libgcc between `libecpp-ne` and `libc`, libc.a objects after
-`libc` (`research/ndr.md`).
+Navigation dead reckoning (`usr/bin/ndr`, NavLibs Sensors 4.2.0), C++ against libecpp-ne. Every function is in source; open is the move
+from the asm-first link to a normal one, source by source (`split` to `unit` lines in `layout/ndr.cobjects`, `research/ndr.md`).
 
 ## pci-sh7785
 

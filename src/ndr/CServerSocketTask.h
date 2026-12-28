@@ -32,7 +32,7 @@ public:
 
     CThread mThread;
     CSocketBase mSock;
-    TList<CIOSObject *> mClients;
+    TList<CIOSSocket *> mClients;
     int mPort;
     int mBacklog;
     struct sockaddr_in mAddr;

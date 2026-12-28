@@ -611,7 +611,7 @@ void CDrAdapter::v29()
     setGpsReset(gpsReset);
 }
 
-static CDrAdapter *gSensor __asm__("d_080997cc");
+static CDrAdapter *gSensor __asm__("d_080997cc") = 0;
 extern unsigned short gResetId __asm__("d_080997ca");
 extern int gMapFeedbackOff __asm__("d_08099570");
 void aclineRegister(const char *name, int (*f)(const char *, const char *), const char *help) __asm__("FUN_0806d4a4");
@@ -819,7 +819,7 @@ void CDrAdapter::Log(int kind, const char *fmt, va_list ap)
     }
 }
 
-extern unsigned gLastLog __asm__("d_080997d0");
+unsigned gLastLog __asm__("d_080997d0") = 0;
 
 struct DrRaw {
     int lat;

@@ -9,7 +9,7 @@
 
 extern char traceGuard __asm__("d_0809abec");
 extern CTrace traceInstance __asm__("d_0809abf4");
-extern short tracePoint __asm__("d_080994b0");
+short tracePoint __asm__("d_080994b0") = 0;
 extern TraceOut traceOut0 __asm__("d_080994b4");
 extern TraceOut traceOut1 __asm__("d_080994b8");
 extern TraceOut traceOut2 __asm__("d_080994bc");
@@ -19,6 +19,11 @@ extern char *__progname;
 inline void *operator new(unsigned, void *p) { return p; }
 
 static void traceDestroy() __asm__("FUN_08044354");
+
+static void consoleOutput0(const char *fmt, va_list ap) __asm__("FUN_08044860");
+static void consoleOutput1(const char *fmt, va_list ap) __asm__("FUN_080448c4");
+static void consoleOutput2(const char *fmt, va_list ap) __asm__("FUN_0804493c");
+static void consoleOutput3(const char *fmt, va_list ap) __asm__("FUN_080449c4");
 
 CTrace *CTrace::instance()
 {
@@ -30,13 +35,13 @@ CTrace *CTrace::instance()
     return &traceInstance;
 }
 
-CTrace::~CTrace()
-{
-}
-
 static void traceDestroy()
 {
     traceInstance.~CTrace();
+}
+
+CTrace::~CTrace()
+{
 }
 
 int CTrace::write(int id, int level, const char *fmt, va_list ap)
@@ -54,11 +59,6 @@ int CTrace::write(int id, int level, const char *fmt, va_list ap)
     return ret;
 }
 
-void CTrace::point(int id, int state)
-{
-    tracePoint = state + id;
-}
-
 int CTrace::log(int level, const char *fmt, ...)
 {
     va_list ap;
@@ -66,6 +66,11 @@ int CTrace::log(int level, const char *fmt, ...)
     int r = write(tracePoint, level, fmt, ap);
     va_end(ap);
     return r;
+}
+
+void CTrace::point(int id, int state)
+{
+    tracePoint = state + id;
 }
 
 void debugCrit(const char *fmt, ...)
@@ -105,7 +110,16 @@ int traceLevel()
     return getTraceLevel(114);
 }
 
+void traceInit()
+{
+    traceOut0 = consoleOutput0;
+    traceOut1 = consoleOutput1;
+    traceOut2 = consoleOutput2;
+    traceOut3 = consoleOutput3;
+}
+
 void multicoreCritOutput(const char *fmt, va_list ap) __asm__("FUN_08044700");
+
 void multicoreCritOutput(const char *fmt, va_list ap)
 {
     unsigned start = getTimeMs();
@@ -114,6 +128,7 @@ void multicoreCritOutput(const char *fmt, va_list ap)
 }
 
 void multicoreErrOutput(const char *fmt, va_list ap) __asm__("FUN_08044758");
+
 void multicoreErrOutput(const char *fmt, va_list ap)
 {
     unsigned start = getTimeMs();
@@ -122,6 +137,7 @@ void multicoreErrOutput(const char *fmt, va_list ap)
 }
 
 void multicoreStdOutput(const char *fmt, va_list ap) __asm__("FUN_080447b0");
+
 void multicoreStdOutput(const char *fmt, va_list ap)
 {
     unsigned start = getTimeMs();
@@ -130,17 +146,13 @@ void multicoreStdOutput(const char *fmt, va_list ap)
 }
 
 void multicoreInfoOutput(const char *fmt, va_list ap) __asm__("FUN_08044808");
+
 void multicoreInfoOutput(const char *fmt, va_list ap)
 {
     unsigned start = getTimeMs();
     multicoreOutput(114, 3, fmt, ap);
     checkTime(start, 2, "Ndr::multicoreInfoOutput");
 }
-
-static void consoleOutput0(const char *fmt, va_list ap) __asm__("FUN_08044860");
-static void consoleOutput1(const char *fmt, va_list ap) __asm__("FUN_080448c4");
-static void consoleOutput2(const char *fmt, va_list ap) __asm__("FUN_0804493c");
-static void consoleOutput3(const char *fmt, va_list ap) __asm__("FUN_080449c4");
 
 static void consoleOutput0(const char *fmt, va_list ap)
 {
@@ -178,12 +190,4 @@ static void consoleOutput3(const char *fmt, va_list ap)
         buf[511] = 0;
         printf("%s", buf);
     }
-}
-
-void traceInit()
-{
-    traceOut0 = consoleOutput0;
-    traceOut1 = consoleOutput1;
-    traceOut2 = consoleOutput2;
-    traceOut3 = consoleOutput3;
 }

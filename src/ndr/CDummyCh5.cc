@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV9CDummyCh5=0x0808fe94 _ZN9CDummyCh5C1EiPKcS1_ii=0x080606dc _ZN9CDummyCh5D1Ev=0x08060754 _ZN9CDummyCh5D0Ev=0x080607c8 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 */
+/* asmtree-syms: _ZTV9CDummyCh5=0x0808fe94 _ZN9CDummyCh5C1EiPKcS1_ii=0x080606dc _ZN9CDummyCh5D1Ev=0x08060754 _ZN9CDummyCh5D0Ev=0x080607c8 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _Z41__static_initialization_and_destruction_0ii=0x08060a84 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_080997b0=0x08060b08 _GLOBAL__I_d_080997b0=0x08060aec */
 #include "CContainer.h"
 #include "CThread.h"
 #include "CTrace.h"
@@ -27,10 +27,13 @@ public:
 };
 
 extern int ch5StdTrace __asm__("d_0809977c");
-extern unsigned short dummyGyro __asm__("d_080997b0");
-extern CClassInfo dummyCh5Class __asm__("d_0809b50c");
+unsigned short dummyGyro __asm__("d_080997b0") = 0;
+CClassInfo dummyCh5Class __asm__("d_0809b50c")("CDummyCh5");
 extern CClassInfo threadOwnerClass __asm__("d_0809abe8");
 void sleepMs(int ms) __asm__("FUN_080822f8");
+
+extern const char tagIGyro[] __asm__("d_0808ff74") = "IGyro";
+extern const char tagDummy[] __asm__("d_0808ff6c") = "dummy";
 
 const char *CDummyCh5::className()
 {
@@ -62,9 +65,9 @@ int CDummyCh5::threadInit()
 static inline void traceGyro(int ticks, int time)
 {
     if (ch5StdTrace == 0)
-        debugInfo("[%010lu]!%s %04X %04X %08X %s\n", getTimeMs(), "IGyro", time, dummyGyro, ticks, "dummy");
+        debugInfo("[%010lu]!%s %04X %04X %08X %s\n", getTimeMs(), tagIGyro, time, dummyGyro, ticks, tagDummy);
     else
-        debugInfo("[%010lu]!%s %i %s\n", getTimeMs(), "IGyro", time, dummyGyro, ticks, "dummy");
+        debugInfo("[%010lu]!%s %i %s\n", getTimeMs(), tagIGyro, time, dummyGyro, ticks, tagDummy);
 }
 
 int CDummyCh5::process()
@@ -110,26 +113,4 @@ CIOSObject *CDummyCh5::cast(const CClassInfo *info)
 void CDummyCh5::threadExit(int timeout)
 {
     mThread.stop(-1);
-}
-
-void staticInit(int init, int prio) __asm__("FUN_08060a84");
-void globalInit() __asm__("FUN_08060aec");
-void globalExit() __asm__("FUN_08060b08");
-
-void staticInit(int init, int prio)
-{
-    if (int c = (prio == 0xffff) & (init == 1))
-        classInfoInit(&dummyCh5Class, "CDummyCh5");
-    if (int c = (prio == 0xffff) & (init == 0))
-        classInfoExit(&dummyCh5Class);
-}
-
-void globalInit()
-{
-    staticInit(1, 0xffff);
-}
-
-void globalExit()
-{
-    staticInit(0, 0xffff);
 }

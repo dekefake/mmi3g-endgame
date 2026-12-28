@@ -47,133 +47,6 @@ void CWheelSensor::Idle()
 {
 }
 
-void CWheelSensor::Jitter(unsigned short *t)
-{
-    if (m44 > 9) {
-        int j = gSenCfg.mJitter;
-        if (((j != 0) & (t != 0)) != 0) {
-            short dt = *t - mTime;
-            if (dt <= 0) {
-                if (dt >= -j << 1)
-                    *t = mTime;
-                else
-                    senTrace(senTracer(), 4, "Wheel jitter corr. negative dTime: %f", dt / 100.0f);
-            } else {
-                if (dt <= j)
-                    *t = mTime + gSenCfg.mJitter;
-                else
-                    *t = mTime + dt / j * j;
-            }
-        }
-    }
-}
-
-void CWheelSensor::Shift(int keep, WheelOut *o)
-{
-    if (keep == 0) {
-        mCt0 = mCt2_0;
-        mCt1 = mCt2_1;
-        mCt2 = mCt2_2;
-        mCt3 = mCt2_3;
-        mTime = mTime2;
-        mCt2_0 = mCt3_0;
-        mCt2_1 = mCt3_1;
-        mCt2_2 = mCt3_2;
-        mCt2_3 = mCt3_3;
-        mTime2 = mTime3;
-        mBad++;
-    } else if (mBad != 0) {
-        mBad--;
-    }
-    mValid++;
-}
-
-unsigned short CWheelSensor::Count(int i)
-{
-    if (i == 0)
-        return mCt0;
-    if (i == 1)
-        return mCt1;
-    if (i == 2)
-        return mCt2;
-    if (i == 3)
-        return mCt3;
-    return 0;
-}
-
-void CWheelSensor::Report()
-{
-    senTrace(senTracer(), 1, "SOP CPWHEEL TOTAL MMP16P %d ", (int)(Scale() * 16384.0f));
-}
-
-void CWheelSensor::Process(const WheelIn *d, WheelOut *o)
-{
-    senPhalanx->WheelTick(d->ct[0], d->time);
-    o->Clear();
-    if (Check(d))
-        return;
-    unsigned short t = d->time;
-    unsigned short dt = 0;
-    if (mValid == 0 && mTime == 0 && gSenCfg.mWheelStart != 0) {
-        mTime = t > 50 ? t - 50 : 1;
-        mValid = 2;
-    }
-    if (mValid > 1) {
-        dt = t - mTime;
-        if (dt > 1000)
-            wheelKalman()->mScaleSum2 = dt / 100.0f;
-        Jitter(&t);
-        m3c = (unsigned short)(t - mTime);
-        if (!Accept(d->ct[0], d->ct[1], d->ct[2], d->ct[3]))
-            return;
-    }
-    mCt3_0 = mCt2_0;
-    mCt3_1 = mCt2_1;
-    mCt3_2 = mCt2_2;
-    mCt3_3 = mCt2_3;
-    mTime3 = mTime2;
-    mCt2_0 = mCt0;
-    mCt2_1 = mCt1;
-    mCt2_2 = mCt2;
-    mCt2_3 = mCt3;
-    mTime2 = mTime;
-    mCt0 = d->ct[0];
-    mCt1 = d->ct[1];
-    mCt2 = d->ct[2];
-    mCt3 = d->ct[3];
-    mTime = t;
-    if (dt > 1000)
-        return;
-    int ok = CheckAxes();
-    if (ok && mValid > 1) {
-        int diff = 0;
-        if (mAxis2 != 0) {
-            if (mAxis3 != 0)
-                diff = mW2 - mW3;
-            else
-                diff = mW0 - mW1;
-
-        }
-        float t3c = m3c;
-        o->Set(t3c, diff, Speed());
-    }
-    Shift(ok, o);
-}
-
-float CWheelSensor::Speed()
-{
-    float v = mW0;
-    if (mAxis2 == 0)
-        return v;
-    v += mW1;
-    if (mAxis3 != 0) {
-        v += mW2;
-        v += mW3;
-        return v * 0.25f;
-    }
-    return v * 0.5f;
-}
-
 int CWheelSensor::Check(const WheelIn *d)
 {
     if (mBad == 5) {
@@ -237,6 +110,20 @@ int CWheelSensor::CheckAxes()
             senTrace(senTracer(), 3, "Missing second axis data");
     }
     return 1;
+}
+
+float CWheelSensor::Speed()
+{
+    float v = mW0;
+    if (mAxis2 == 0)
+        return v;
+    v += mW1;
+    if (mAxis3 != 0) {
+        v += mW2;
+        v += mW3;
+        return v * 0.25f;
+    }
+    return v * 0.5f;
 }
 
 int CWheelSensor::Accept(const unsigned short c0, const unsigned short c1, const unsigned short c2,
@@ -318,4 +205,117 @@ int CWheelSensor::Accept(const unsigned short c0, const unsigned short c1, const
         return 0;
     }
     return 1;
+}
+
+void CWheelSensor::Jitter(unsigned short *t)
+{
+    if (m44 > 9) {
+        int j = gSenCfg.mJitter;
+        if (((j != 0) & (t != 0)) != 0) {
+            short dt = *t - mTime;
+            if (dt <= 0) {
+                if (dt >= -j << 1)
+                    *t = mTime;
+                else
+                    senTrace(senTracer(), 4, "Wheel jitter corr. negative dTime: %f", dt / 100.0f);
+            } else {
+                if (dt <= j)
+                    *t = mTime + gSenCfg.mJitter;
+                else
+                    *t = mTime + dt / j * j;
+            }
+        }
+    }
+}
+
+void CWheelSensor::Shift(int keep, WheelOut *o)
+{
+    if (keep == 0) {
+        mCt0 = mCt2_0;
+        mCt1 = mCt2_1;
+        mCt2 = mCt2_2;
+        mCt3 = mCt2_3;
+        mTime = mTime2;
+        mCt2_0 = mCt3_0;
+        mCt2_1 = mCt3_1;
+        mCt2_2 = mCt3_2;
+        mCt2_3 = mCt3_3;
+        mTime2 = mTime3;
+        mBad++;
+    } else if (mBad != 0) {
+        mBad--;
+    }
+    mValid++;
+}
+
+void CWheelSensor::Process(const WheelIn *d, WheelOut *o)
+{
+    senPhalanx->WheelTick(d->ct[0], d->time);
+    o->Clear();
+    if (Check(d))
+        return;
+    unsigned short t = d->time;
+    unsigned short dt = 0;
+    if (mValid == 0 && mTime == 0 && gSenCfg.mWheelStart != 0) {
+        mTime = t > 50 ? t - 50 : 1;
+        mValid = 2;
+    }
+    if (mValid > 1) {
+        dt = t - mTime;
+        if (dt > 1000)
+            wheelKalman()->mScaleSum2 = dt / 100.0f;
+        Jitter(&t);
+        m3c = (unsigned short)(t - mTime);
+        if (!Accept(d->ct[0], d->ct[1], d->ct[2], d->ct[3]))
+            return;
+    }
+    mCt3_0 = mCt2_0;
+    mCt3_1 = mCt2_1;
+    mCt3_2 = mCt2_2;
+    mCt3_3 = mCt2_3;
+    mTime3 = mTime2;
+    mCt2_0 = mCt0;
+    mCt2_1 = mCt1;
+    mCt2_2 = mCt2;
+    mCt2_3 = mCt3;
+    mTime2 = mTime;
+    mCt0 = d->ct[0];
+    mCt1 = d->ct[1];
+    mCt2 = d->ct[2];
+    mCt3 = d->ct[3];
+    mTime = t;
+    if (dt > 1000)
+        return;
+    int ok = CheckAxes();
+    if (ok && mValid > 1) {
+        int diff = 0;
+        if (mAxis2 != 0) {
+            if (mAxis3 != 0)
+                diff = mW2 - mW3;
+            else
+                diff = mW0 - mW1;
+
+        }
+        float t3c = m3c;
+        o->Set(t3c, diff, Speed());
+    }
+    Shift(ok, o);
+}
+
+unsigned short CWheelSensor::Count(int i)
+{
+    if (i == 0)
+        return mCt0;
+    if (i == 1)
+        return mCt1;
+    if (i == 2)
+        return mCt2;
+    if (i == 3)
+        return mCt3;
+    return 0;
+}
+
+void CWheelSensor::Report()
+{
+    senTrace(senTracer(), 1, "SOP CPWHEEL TOTAL MMP16P %d ", (int)(Scale() * 16384.0f));
 }

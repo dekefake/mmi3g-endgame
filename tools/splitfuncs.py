@@ -4,9 +4,12 @@ hidden unless the exports list names it, so every function links as its own obje
 of an import's PLT entry or of an export, and to the d_ address of an imported object, use that name. An optional map of 'symbol address' lines first renames
 symbols GCC names itself (constructors, destructors, thunks, vtables) to their FUN_/d_ address; a .rodata run whose
 .LC literals are all in the map is dropped, its firmware copy is used; functions left
-without an address are dropped as unused; --data=ADDR is where d_ names start, --lits=FILE moves the
+without an address are dropped as unused, weak ones below the source's first own function as the link's copy from an
+earlier object; --data=ADDR is where d_ names start, --lits=FILE moves the
 literals and __FUNCTION__ arrays GCC puts in .rodata into FILE as global __lit_ labels (tools/litresolve.py binds them), --objend=FILE lists the
-addresses of functions that end an original object: two zero bytes follow them. Prints 'name file address' lines for cplace.py."""
+addresses of functions that end an original object: two zero bytes follow them. Variables named d_xxxxxxxx in
+sections of their own (-fdata-sections) link as objects too. --sections='.ctors=ADDR .dtors=ADDR' places the entries of the
+unit's static constructor and destructor. Prints 'name file address' lines for cplace.py."""
 import os
 import re
 import sys
@@ -14,6 +17,8 @@ import sys
 SEC = re.compile(r"^\t\.section\t\.(?:text|gnu\.linkonce\.t)\.([^,]+),|^\.section\t\.(FUN_[0-9a-f]{8}),")
 REF = re.compile(r"\bFUN_([0-9a-f]{8})\b")
 DREF = re.compile(r"\bd_([0-9a-f]{8})\b")
+VAR = re.compile(r"^(?:\t\.global\td_\w+\n)?(\t\.section\t\.(data|bss)\.d_([0-9a-f]{8}),[^\n]*\n"
+                 r"(?:(?!\t\.(?:section|text|global|weak|local|comm|ident)\b).*\n)*)", re.M)
 
 
 def drop_bound_literals(text, syms):
@@ -24,11 +29,13 @@ def drop_bound_literals(text, syms):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith(("--data=", "--lits=", "--objend="))]
+    args = [a for a in sys.argv[1:] if not a.startswith(("--data=", "--lits=", "--objend=", "--sections="))]
     data = int(next((a[7:] for a in sys.argv[1:] if a.startswith("--data=")), "0x093caf60"), 16)
     lits = next((a[7:] for a in sys.argv[1:] if a.startswith("--lits=")), None)
     objend = next((a[9:] for a in sys.argv[1:] if a.startswith("--objend=")), None)
     objend = set(open(objend).read().split()) if objend else set()
+    sections = next((a[11:] for a in sys.argv[1:] if a.startswith("--sections=")), "")
+    sections = dict(p.split("=") for p in sections.split())
     src, outdir, exports, link = args[:4]
     syms = {}
     if len(args) > 4:
@@ -62,6 +69,13 @@ def main():
         tag = re.sub(r"\W", "_", os.path.basename(lits).split(".")[0])
         text = re.sub(r"\.LC(\d+)\b", lambda r: "__lit_%s_%s" % (tag, r.group(1)), text)
         text = re.sub(r"\b__(?:FUNCTION|func|PRETTY_FUNCTION)__\.(\d+)\b", lambda r: "__lit_%s_f%s" % (tag, r.group(1)), text)
+    tors = re.findall(r"^\t\.section\t\.([cd]tors),.*\n(?:\t\.align.*\n)?\t\.long\t(FUN_\w+)\n", text, re.M)
+    text = re.sub(r"^\t\.section\t\.[cd]tors,.*\n(?:\t\.align.*\n)?\t\.long\tFUN_\w+\n", "", text, flags=re.M)
+    tors = {f: s for s, f in tors}
+    first = min(re.findall(r"^\t\.section\t\.text\.FUN_([0-9a-f]{8}),", text, re.M), default="")
+    weak = set(re.findall(r"^\t\.section\t\.gnu\.linkonce\.t\.(FUN_[0-9a-f]{8}),", text, re.M))
+    variables = []
+    text = VAR.sub(lambda r: variables.append(r.groups()) or "", text)
     for line in text.splitlines():
         m = SEC.match(line)
         if lits and re.match(r"^\t\.section\t\.rodata(\.|$|,)", line):
@@ -92,7 +106,7 @@ def main():
             head.append(line)
     for sec, body in funcs:
         m = re.match(r"FUN_([0-9a-f]{8})$", sec)
-        if not m:
+        if not m or sec in weak and m.group(1) < first:
             continue
         addr = m.group(1)
         if any(l.startswith("\t.section") for l in body[1:]):
@@ -107,7 +121,16 @@ def main():
                 f.write("\t.global %s\n" % name)
             if name not in exported:
                 f.write("\t.hidden %s\n" % name)
-        print("c_%s %s.o %s" % (addr, path[:-2], addr))
+            if sec in tors:
+                f.write("\t.section\t.%s,\"aw\",@progbits\n\t.align 2\n\t.long\t%s\n" % (tors[sec], name))
+        place = " .%s=%s" % (tors[sec], sections["." + tors[sec]]) if sec in tors else ""
+        print("c_%s %s.o %s%s" % (addr, path[:-2], addr, place))
+    for body, sec, addr in variables:
+        path = os.path.join(outdir, "v_%s.s" % addr)
+        body = REF.sub(lambda r: named.get(r.group(1), r.group(0)), body)
+        with open(path, "w") as f:
+            f.write("\t.little\n%s\t.global d_%s\n\t.hidden d_%s\n" % (body, addr, addr))
+        print("v_%s %s.o 0 .%s.d_%s=%s" % (addr, path[:-2], sec, addr, addr))
     if lits:
         with open(lits, "w") as f:
             f.write("\n".join(litlines) + "\n")
