@@ -17,3 +17,17 @@ into r0 and `bandwidth` into r1 before the `jsr`). The `-m4a` pattern clobbers r
 
 What differs besides the division: `extu.b r1,r14; add #1,r14` for `index` (ours adds first), and the registers of
 the zeroed `rsrc_alloc_t` fields (original: name in r2, both high words in r4, value in r7).
+
+- Newly verified and ruled out with the repo compilers:
+  - Both non-division shapes are now identified: declaring `index` as `int` (not `uint8_t`) emits the exact
+    `extu.b r1, rX; add #1, rX` sequence, and initializing `rsrc_alloc_t` in the order `name = NULL`, `flags`,
+    `end = irq`, `start = irq` (with `uint8_t irq = val;`) puts both high words in `r4`, stores `name` first, and
+    matches the `0xff` compare.
+  - Confirmed the division blocker is hard across all repo GCC 3.4.4 target flags selectable from
+    `layout/pci-sh7785.cobjects`: `-m4a` (`divsi3_i4_sh4a`) clobbers `r0`/`r1` (so `&pci_verbose` in `r0` and
+    `bandwidth` in `r1` cannot be live across `jsr @r2`), `-m4` (`divsi3_i4`) clobbers `r0`..`r3`, and `-m4-single`
+    (`divsi3_i4_single`) allows `r0`/`r1`/`r3` live across the call but clobbers `r2` — which conflicts even with the
+    `jsr @%1` address operand itself (verified in RTL: `jsr @r3` instead of `jsr @r2`, pushing `&dev->max_lat` to `r6`
+    and even spilling `r1` to the stack rather than allocating `operands[1]` to `r2` when all other registers are live).
+  - `GCC_3_3_QNX` has an unpatched `divsi3_i4` without `r0`..`r3` clobbers, but is not selectable from
+    `layout/pci-sh7785.cobjects` and produces GCC 3.3 codegen (1318/1488 halfwords off).
