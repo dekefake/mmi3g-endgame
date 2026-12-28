@@ -16177,3 +16177,20 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`this + N` formed again in the middle of a long function (and spilled), ours shares the first one**: from there on go through a second pointer that cse takes for another value,
   `T *self = (T *)((char *)this + (((int)this & 2) >> 2));`, one per group of members with a different mask (`& 4) >> 3`) for the next group, declared right before its first use
   (`CAMFMTunerPresCtrl` constructor, 410 to 0).
+- **A call-saved register that no instruction of a loop uses, yet nothing got it**: global allocation kicked a block-local value (a frame or function address) out of it; the value is formed again at each
+  use, the conflict stays. Read the order from the registers: the first properties take what is free, later ones kick. A value too low in that order needs one more reference to pass the `floor_log2` step
+  (7 to 8 references), e.g. `__asm__("" : : "r"(range));` after the loop (`CtemicphonebookmostdeviceCtrl::RespGetTelephonebookEntries`, 899 to 0).
+- **The loop keeps a byte offset and adds the base each round, ours walks one pointer**: the element pointer is set twice in the loop, so it is no induction variable: `const T *entry = 0; entry = (const T *)(offset + (unsigned)entries);`
+  with `offset = i * sizeof(T)` in a variable of its own.
+- **Every scratch register after one virtual call is one off, with `mov #n,r2; add r14,r2` before that call**: the method returns a small class with a copy constructor whose result is ignored. Declaring the
+  return type fixed 200 lines (`CTelephonyCallListsImpl::updateMELists`). To test such a rotation first, put `register int a __asm__("macl"), b __asm__("mach"), c __asm__("fpul"); __asm__ volatile("" : "=r"(a), "=r"(b), "=r"(c));`
+  somewhere: it makes reload use a third register and leaves no code.
+- **A slot load passes a store to another variable's slot** and the pointer is a member's address: index it, `int at = 0; kindOf((&m_from)[at].m_attributes)`. The address then goes in a temporary without a
+  declaration, which the scheduler takes to overlap (`SRoadChange::readCrossing`, 2 to 0 after 200 other forms).
+- **`negc r1,r8` on both arms and one `tst r8,r8` after the join**: the variable tested is the one the value was read into, `current = current != 1;` / `current = current != 0;`.
+- An `unsigned char` stack parameter read with `mov.b @r1; extu.b` is C++; `mov.l; extu.b` is C.
+- Start values in named locals change registers: `short widest = 180; ... if (widest != nearest)` puts the constant first in `cmp/eq`, a `bool none = false;` used in one of many resets gives the rest a zero register of their own,
+  `int none = 0;` before two calls keeps the zero over them.
+- `(a & b)` of two comparisons without the `extu.b`: in C++ write `if (((x == 0) & (y == 0)) != 0)`.
+- `short *place = &obj->field; offset = m; *place = m;` forms the address before the load.
+- An address shared by gcse with a later block: take the later use out of the nested `if` and test after the join; cse still threads the jump and the first computation no longer reaches it.
