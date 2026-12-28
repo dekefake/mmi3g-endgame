@@ -1917,19 +1917,6 @@ they wait for a separate agent with a fresh approach.
 - The slot flushes (`nv_gdc_mem_flush.cc`) fill the request `buf, buf2, idx, used2, handle, used, handle2,
   used2x2`: regrename's picks follow the store order. `nv_gdc_mem.cc` (`0x8255400`) matches cleanly with zero asms/pins once `he_slot::buf`/`buf2` are `unsigned char *` (matching `out`/`out2` TBAA) while `he_mem_req::buf`/`buf2` stay `void *` (separate alias set so `req.buf = s->buf` schedules right), with `req` stored in `idx, buf, buf2, used2, handle, used, handle2, used2x2` order and `size = 0` before `Free2`. Five
   large decode functions are left in asm.
-- Parked **Hard-parked.** Rounds h2, h4, h8, hp12. `park/nv_gdc_frame_i8.cc` (`hd_frame_i8`,
-  0x8253c40). The clamp needs `int m = 255` inside the inline (the constant is loaded
-  before the `>= 0` test), and the i4 add is an inline helper taking `d`, `stride`, `p`, `b` with sixteen explicit
-  stores (written in the loop body, `&b[1]` is hoisted into r14). The i4 mode call is
-  `(g->*g->ops[16 + mode])(...)`; `pred8` gets `(top == 0) & (y == 0)` and `(left == 0) & (x == 0)`. The
-  declaration order of the counters sets the spill slots.
-  Now 214 of 704, normalized 100, size right, as a member function without `-fno-strict-aliasing` like its matched siblings
-  `nv_gdc_frame_i4.cc` and `nv_gdc_frame_i16.cc`, with `int` returns for `idct8` and `dequant8` and inline getters in the `dequant8` line. The
-  chroma half has the original's shape. Left: the original computes `&q` for the `cbp8` test and `scan8` and takes the spilled one from its slot twice
-  for `dequant8`; ours keeps the first one in r8 across `scan8`. Plain member accesses and `int c` at function scope give the
-  original's inner loops (598, normalized 69) but the function is 16 bytes short. Ruled out there: every mix of `int`/`void` returns, a `&q` pointer at the top or
-  in the loop, forms of the `lossless` flag, helpers for the two calls, forms of the two availability flags. Ruled out: strict aliasing (70, but 16 bytes short), block-scope `x`/`y`, a reference to `g->q`,
-  `(k >> 1) * 8`, a chained `z[]` clear, operand swaps, other virtuals returning `int`.
 - The asm at 0x8288860..0x828b320 is the `ddsp_c` decoder's own code: `ops` members the constructor stores and
   helpers called from its decode functions. The `ops[16..29]` members before it are the 4x4 intra prediction,
   `nv_pred4.cc`, `nv_pred4_vertical_left4.cc` and `nv_pred4_horizontal_up.cc` (free functions taking the context first). The top row is read
@@ -2021,11 +2008,7 @@ they wait for a separate agent with a fresh approach.
   virtual base `INvDirectory`'s own vptr (0x82bef78). `nv_netdir_dtor.cc` (`CNvNetDirectory` D2/D1/D0,
   0x82323c0..0x82329e0) matched by passing `m_dev` to `m_cache->v1(m_dev)` (returning `int`, as in
   `CNvFileHandleNet::~CNvFileHandleNet`), keeping `r5` live into the branch and aligning the vptr stores and regrename.
-- Parked in `park/`: **Hard-parked.** Rounds m3, m4, m5, m6, m8, m9. `nv_bits_get.cc` (0x8231480, 21 lines, 10 normalized; everything from the refill arm's start to the `left` store is identical): the original does not schedule the
-  refill into the tail, so a loop ends there (`while (n > bits) { ...; break; }` gives it, `do { } while (0)` does not). `int b = bits - n; bits = b; val = cur >> b; return
-  gv_mask[n] & val;` makes the first arm identical, but only with `val` stored straight from both shift arms, and that loses r5 in the refill. Left: the first
-  arm's registers and the tail, where the original copies `w` (r3 to r6) before shifting it. Ruled out (about 250000 forms): one result variable for both arms, helpers for mask and
-  shift, `refill` returning `w`, `cur` or nothing, all int types of the fields. The pthread/mutex, catch-block,
+- The pthread/mutex, catch-block,
   NvRefCountImpl and VTT ctor functions (SjLj) are left in asm.
 
 ## Connection and UTF-16 string wrappers (0x8232000 on)

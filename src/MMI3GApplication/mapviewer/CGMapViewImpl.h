@@ -4,6 +4,8 @@
 
 #include "CGMapView.h"
 
+struct CGMapViewLimits;
+
 struct CMapPerspective {
     float m_angle;
     float m_tilt;
@@ -222,6 +224,8 @@ public:
     void viewPropertyChanged(const unsigned &properties) __asm__("FUN_08d3f5c0");
     void requestTest(const unsigned &test, const unsigned &value, const unsigned &option) __asm__("FUN_08d45758");
     void requestTestFeature(const int &feature, const CGMapTestParameters &parameters) __asm__("FUN_08d4746c");
+    void requestShowLimits(const CGMapViewLimits &limits) __asm__("FUN_08d3cdc8");
+    void sendLimits(const CGMapViewLimits &limits) __asm__("FUN_08d291f4");
 
 private:
     CGMapShapeListener &shapeListener() { return reinterpret_cast<CGMapShapeListener &>(m_marker); }

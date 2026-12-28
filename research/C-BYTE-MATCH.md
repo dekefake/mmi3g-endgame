@@ -16449,3 +16449,31 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   address of a named variable always goes into a register first. The element was built by an aggregate initialiser, `NvAvItem it = { exts[i].guid, exts[i].size };`
   (memberwise into a temporary, then copied with its 18 bytes). A `memcpy` call for 16 bytes there is the copy of a byte-aligned struct, not a call in the source
   (`nv_asf_src_ext_stream.cc`, 144 to 0 after 3,000 forms with constructors).
+- **Only the scratch registers of reloads rotate, and the firmware uses one that ours never picks**: reload rotates through the registers any instruction of the function had to spill, so one instruction
+  decides it for all. First prove it with an `__asm__ __volatile__("" : : "r"(x) : "r1", "r2", ...)` that leaves only the missing register free: it shows what else is wrong. Then look for a
+  reload where all registers before the missing one (order `r1 r2 r3 r7 r6 r5 r4 r0`) are live, or would be if the operands were loaded in the other order; the scheduler hides that order
+  (`const int right = tile->m_right; if (position.m_x >= right)`, `findPosition`, 191 to 0).
+- **The parameter stores of the prologue in another order**: a `const` parameter's slot counts as unchanging, so later loads do not wait for its store and it moves down. Drop the `const`.
+- **Two fields loaded before either is stored** into a local struct: a constructor `(int x, int y)`, not two assignments. The second load then no longer waits for the first store, which moves
+  every address around it (41 to 16).
+- **A conversion in the delay slot of a branch, in `r2` where ours has `r1`**: the value was computed ahead of the branch (`const unsigned first = ...; return a && index >= first;`).
+- **A pointer that is formed for a single read (`add #40,r1; mov.l @(4,r1),r9`) although combine would fold it**: the read is volatile (`const volatile T &origin = ...`).
+- **The scheduler moves settings of call-saved registers up across calls**: `i = 0` seen at the top may stand right ahead of the loop. Writing it there shortens its life and changes the
+  priorities (`moveToFirst`, 36 to 0).
+- **Instructions between a compare and its branch that both arms use** were hoisted out of the arms: write the expression in each arm.
+- **Two stores whose order the firmware keeps although ours swaps them**: fields of different classes. Making the fields `volatile` in a scratch copy tests it.
+- **A sum kept in `r0` and copied to several variables**: one function-level temporary shared by all cases (`ny = y + r; y = ny; cy = ny;`, `parsePaths`, 31 to 0).
+- **64-bit operands in the same register pairs in every branch**: function-level `long long` variables shared by the branches. A helper `long long sum = 0; sum += a * b; return sum;`
+  differs from `return a * b` (`findIndex`, 493 to 0).
+- **Frame slots tell where temporaries end**: slots still taken when the next object gets its own mean that all was built in one call expression. A struct with a `const` member never has its slot
+  reused. A layout that is off altogether: try `-fno-strict-aliasing` first.
+- **An indexed accessor with a bounds check** folds away for constant indexes but leaves block boundaries during cse, so addresses are formed again (`drawShadow`, 125 to 9).
+- **A value copied into the result's register before it is shifted (`mov r3,r6; ...; shld r0,r6`), where ours shifts in place**: the result overlaps another value of the block. A member that is
+  changed and used in one go (`bits -= n; val = cur >> bits;`) may be used first and changed after: `r = (cur >> (bits - n + 32) | val) & mask[n]; bits = bits - n + 32;`. cse makes one value of
+  the two differences, but its store now ends its life behind the result (`nv_bits_get.cc`, 13 to 0 after 250,000 forms with the update first).
+- **A bound the firmware copies from another register (`mov r12,r6`) and ours loads twice or shares**: cse2 merges a constant gcse put back if its first load is in the same extended block. Set the
+  bound in a local ahead of an earlier join (`int lo = -1024;` before the clip above); only constants that need a load are concerned.
+- **Two `tst`/`movt` pairs and an `and` where ours ORs the values and tests once** (`(p->left == 0) & (x == 0)`): GCC merges the two tests only if both sides have the
+  same type, so one of them is `unsigned` (`nv_gdc_frame_i8.cc`: `unsigned left, top;`, 220 to 0). Swapping the operands also stops the merge, but gives the loads the wrong order.
+- **Compare every jump target of the original with the draft before trying forms**: here the `memset` arm rejoined ahead of `dequant8`, not behind it, so the draft had a call in the
+  wrong arm and four rounds went into the registers of a function that did something else.
