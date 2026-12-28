@@ -126,3 +126,6 @@ void nv_trace_set_level(struct nv_trace *t, int level)
 {
     t->level = level;
 }
+
+void (*nv_global_init_entry)(void) __attribute__((section(".ctors"))) = nv_global_init;
+void (*nv_global_fini_entry)(void) __attribute__((section(".dtors"))) = nv_global_fini;

@@ -311,3 +311,5 @@ void nv_delete(void *p)
 {
     nv_dtor(p);
 }
+
+void (*global_init_entry)(void) __attribute__((section(".ctors"))) = global_init;

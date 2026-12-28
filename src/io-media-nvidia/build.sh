@@ -3,7 +3,8 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 . "$root/tools/fw.sh" "${2:?usage: build.sh <outdir> <firmware>}"
 fw_place mnt/ifs-root/sbin/io-media-nvidia
-ifs=$root/firmware/${FW_TREE}ifs-root_41
+. "$root/tools/qnxlink.sh"
+stock=$root/firmware/${FW_TREE}ifs-root_41/mnt/ifs-root/sbin/io-media-nvidia
 sdk=$("$root/tools/qnxsdk.sh")
 out=${1:?usage: build.sh <outdir> <firmware>}
 gen=$out/gen
@@ -96,7 +97,7 @@ compile() {
     if [ -n "$lsda" ]; then
         for f in $(python3 -I "$root/tools/bind_lsda.py" "c/$name.s" "$lsda" c); do
             "${as[@]}" --isa=sh4 --no-pad-sections -o "c/v_$f.o" "c/v_$f.s"
-            echo "v_$f c/v_$f.o $f .gcc_except_table=$f" > "c/v_$f.lsda"
+            echo "v_$f c/v_$f.o $f .gcc_except_table=$f" > "c/v_$f.placed"
         done
     fi
     if [ ${#asflags[@]} -gt 0 ] && [ "$cc" = "$GCC_3_3_QNX/gcc" ]; then
@@ -126,11 +127,19 @@ while [ "$jobs" -gt 0 ]; do
     wait -n
     jobs=$((jobs - 1))
 done
+dsp_image() {
+    local addr=$1 offset=$2 size=$3
+    printf '\t.data\n\t.global\td_%s\n\t.hidden\td_%s\nd_%s:\n\t.incbin\t"%s", %d, %d\n' \
+        "$addr" "$addr" "$addr" "$stock" "$offset" "$size" > "c/v_$addr.s"
+    "${as[@]}" --isa=sh4 -o "c/v_$addr.o" "c/v_$addr.s"
+    echo "v_$addr c/v_$addr.o $addr .data=$addr" > "c/v_$addr.placed"
+}
+dsp_image 082c5580 2639230 719068
 printf '%s\0' "${names[@]}" | xargs -0 cat > cplace.txt
-find c -name '*.lsda' | sort | xargs -r cat >> cplace.txt
+find c -name '*.placed' | sort | xargs -r cat >> cplace.txt
 if [ -f "$pinned" ]; then
     python3 -I "$root/tools/pinned.py" --link "$link" --pinned "$pinned" --objects cplace.txt --ld "$ld" \
-        "$ifs/mnt/ifs-root/sbin/io-media-nvidia" io-media-nvidia
+        "$stock" io-media-nvidia
     exit
 fi
 python3 -I "$root/tools/cplace.py" "$link" cplace.txt c
@@ -142,7 +151,7 @@ awk '$1=="place" {print $2, $3, $4}' places.txt > placement.txt
 awk '$1=="extern" {print $2, $3}' places.txt > extern.txt
 awk -v out="$out" '{printf "%s/%s%c", out, $2, 0}' cplace.txt | xargs -0 ln -sf -t objs/
 order=$(python3 -I "$root/tools/link_order.py" "$link" cobjects.txt members.txt link.txt)
-"$root/tools/fwasm.sh" "$ifs/mnt/ifs-root/sbin/io-media-nvidia" io-media-nvidia link.txt "$out"
+"$root/tools/fwasm.sh" "$stock" io-media-nvidia link.txt "$out"
 shopt -s nullglob
 python3 -I "$root/tools/pss_alias.py" placement.txt extern.txt c/*.o | while read -r o args; do
     sh4-unknown-linux-gnu-objcopy $args "$o"
@@ -156,14 +165,19 @@ python3 "$root/tools/linkasm.py" --objects objs --placement placement.txt --need
 printf '%s\n' units/unit*.s | sed 's/\.s$//' |
     xargs -P "${BUILD_JOBS:-4}" -I{} "${as[@]}" --isa=sh4 --no-pad-sections -o {}.o {}.s
 
-python3 "$root/tools/soshdr.py" --sizes-from "$image" --undefine-from "$ifs/proc/boot/libc.so.2" \
-    --drop strcat,__movstr_i4_odd \
-    "$ifs/mnt/ifs-root/usr/lib/libasound.so.2" libasound.so.2
-for l in usr/lib/libsocket.so.2 usr/lib/libaoi.so.1 usr/lib/libmmedia.so.1 lib/libstdc++.so.5 \
-    usr/lib/libm.so.2; do
-    python3 "$root/tools/soshdr.py" --sizes-from "$image" "$ifs/mnt/ifs-root/$l" "$(basename "$l")"
-done
-python3 "$root/tools/soshdr.py" --sizes-from "$image" "$ifs/proc/boot/libc.so.2" libc.so.2
+{
+    echo soname libasound.so.2
+    awk 'FNR == 1 { file++ }
+         NF < 5 { next }
+         file == 1 { if ($5 != "0x0") libc[$1]; next }
+         $1 == "strcat" || $1 == "__movstr_i4_odd" { next }
+         $1 in libc { $2 = "0x0"; $5 = "0x0" }
+         { print }' "$root/layout/so/libc.so.2" "$root/layout/so/libasound.so.2"
+} | tac > asound.spec
+"$root/tools/sostub.py" --sizes-from "$root/layout/so/sdk18.sizes" asound.spec asound.s > /dev/null
+"${as[@]}" -o asound.o asound.s
+"$ld" -EL -m shlelf_nto -shared -soname libasound.so.2 -o libasound.so.2 asound.o
+qnx_stub sdk18.sizes libsocket.so.2 libaoi.so.1 libmmedia.so.1 libstdc++.so.5 libm.so.2 libc.so.2
 
 inputs=()
 for x in $order; do

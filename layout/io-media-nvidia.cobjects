@@ -16,7 +16,7 @@
 0804f240 src/io-media-nvidia/mixer_io_release.cc .rodata=08297ebc
 0804f32c src/io-media-nvidia/mixer_static_init.cc
 0804f3c0 src/io-media-nvidia/mutex_dbg.cc .rodata=08297f5c
-0804f698 src/io-media-nvidia/mixer_runtime.cc
+0804f698 src/io-media-nvidia/mixer_runtime.cc .ctors=0838000c .dtors=08380024
 0804f888 src/io-media-nvidia/nv_object_vt.cc
 0804f89c src/io-media-nvidia/nv_enc_cb_dtor.cc
 0804f8c8 src/io-media-nvidia/nv_quad_init.cc
@@ -59,7 +59,7 @@
 0805fc80 src/io-media-nvidia/nvaudio_track_speed.cc .rodata=0829ae94
 080604bc src/io-media-nvidia/nvaudio_send_command.c .rodata=0829affc
 08060610 src/io-media-nvidia/nvaudio_track_seek.cc .rodata=0829b044
-080624a4 src/io-media-nvidia/nvaudio_runtime.cc .rodata=0829b7c4
+080624a4 src/io-media-nvidia/nvaudio_runtime.cc .rodata=0829b7c4 .ctors=08380010
 08062e24 src/io-media-nvidia/nv_ustr_dtor.cc .gcc_except_table=0837a798
 08062f3c src/io-media-nvidia/nvaudio_get_allocator.cc
 08062f68 src/io-media-nvidia/nvaudio_string_inlines.cc
@@ -858,7 +858,7 @@
 0810d980 src/io-media-nvidia/nv_cdda_tcf.cc
 0810da20 src/io-media-nvidia/ccdda_refcount.cc
 0810df20 src/io-media-nvidia/nv_dev_static_init.cc .gcc_except_table=0837c2a8
-0810e0a0 src/io-media-nvidia/nv_dev_factory.cc
+0810e0a0 src/io-media-nvidia/nv_dev_factory.cc .ctors=08380014 .dtors=08380028
 0810e420 src/io-media-nvidia/nv_map_tree.cc
 0810ec60 src/io-media-nvidia/nv_render_mgr.cc
 0810efa0 src/io-media-nvidia/nv_video_ipc_create.cc .gcc_except_table=0837c2b0 .rodata=082b1598
@@ -2583,7 +2583,7 @@
 08274e40 src/io-media-nvidia/nv_ent_list_clear.cc
 08274ec0 src/io-media-nvidia/conn_cache_ent_ctor.cc
 08274f00 src/io-media-nvidia/conn_cache_registry.cc .gcc_except_table=0837f91a
-08275320 src/io-media-nvidia/conn_cache_thunks.cc
+08275320 src/io-media-nvidia/conn_cache_thunks.cc .ctors=08380018 .dtors=0838002c
 08275480 src/io-media-nvidia/vec16_vec12_ops.cc
 08275ca0 src/io-media-nvidia/conn_cache_dtor.cc
 08275ce0 src/io-media-nvidia/nv_error_log.cc .gcc_except_table=0837f948 .rodata=082c1500
@@ -3145,3 +3145,5 @@ v_082a9f28 src/io-media-nvidia/nv_result_typeinfo.cc .gnu.linkonce.r=082a9f28 -g
 v_082b725c src/io-media-nvidia/nv_file_handle_common_strings.cc .rodata=082b725c
 v_082b6f14 src/io-media-nvidia/nv_file_linux_strings.cc .rodata=082b6f14
 v_082bf370 src/io-media-nvidia/nv_file_handle_net_strings.cc .rodata=082bf370
+v_08374fc8 src/io-media-nvidia/nvrm_need_open.cc .data=08374fc8
+v_0838346c src/io-media-nvidia/common_spare.cc .bss=0838346c

@@ -132,3 +132,6 @@ nv_dev_tree::iterator nv_dev_tree::find_(const unsigned &__k)
     iterator __j = iterator(__y);
     return (__j == end() || _M_key_compare(__k, _S_key(__j._M_node))) ? end() : __j;
 }
+
+void (*nv_dev_global_init_entry)(void) __attribute__((section(".ctors"))) = nv_dev_global_init;
+void (*nv_dev_global_fini_entry)(void) __attribute__((section(".dtors"))) = nv_dev_global_fini;
