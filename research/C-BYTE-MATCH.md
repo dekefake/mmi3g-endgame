@@ -15767,3 +15767,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   (`SPosResult::collect`, 64 to 0).
 - An asm operand counts twice in a register's use count; a use count that crosses 8 or 16 moves its priority by a step. `register T *x __asm__("r6")` in an
   inline helper takes the value as a plain copy and counts once; setting `r4`, `r5` and `r6` this way in argument order also keeps the scheduler's tie order.
+- **`mov #1,r1; cmp/ge r1,rX` where ours has `cmp/pl rX`** (a switch's lower bound): combine folds the 1. Test the bound ahead of the switch against a variable that
+  combine cannot see through (`first = 1; __asm__("" : "+r"(first)); if (type < first) goto wrong;`) and give the first case an open lower end
+  (`case -0x7fffffff - 1 ... 3:`), which takes the bound out of the switch; `wrong:` stands in the `default` arm so both share its block (`tmcAddScoutJob`).

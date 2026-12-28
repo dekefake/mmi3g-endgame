@@ -3521,15 +3521,6 @@ Parked functions, with the best attempt and what was ruled out:
   loop, as if they were an inner loop's exit block. `int n = first(); while ((result < 0) & (n > 0)) { while (a && b) { if (...) result = 1;
   break; } n = next(); }` gives the rest. An early return next to it gives 18, `do ... while` 22. Only the entry branch is left: the firmware
   reaches the comparisons with a long jump.
-- Parked: `0824b354` (adds a scout job, 1 of 88): `mov #1,r1; cmp/ge r1,r4` where ours has `cmp/pl r4`. Everything else matches with:
-  `int result; if (s_freeJobs) { switch (type) { case 1: case 2: case 3: if (!message) { result = -1; goto done; } fill; break; case 4: ...;
-  default: result = -1; goto done; } next; s_freeJobs--; if (s_fewestFree > s_freeJobs) {...} result = -(s_freeJobs > 1); result += 1; }
-  else { trace; s_jobsLost = 1; result = 1; } done: return result;`. The `cmp/ge` is the switch's own `type < 1` test, which combine turns
-  into `cmp/pl` when the register holding 1 has no second use. `int result = 1;` at the top gives that second use (and the firmware's
-  compare) but keeps the 1 in `r8` across the calls. Ruled out besides: range helper, `if` chain, case ranges, case order, an explicit
-  case 0, `result = 1` at the head of the arm, a `for (;;) { ... break; }` around the switch or the arm.
-  About 4,000 more forms of the switch, the result and the counter leave the same one line.
-  The 1 has to stay live behind the range test without crossing a call; the call-free paths (default, null message, case 4) have no use for it.
 - Parked: `082492dc` (attaches a label to its parent, 11 of 196 with `-fno-if-conversion` and no `-fno-gcse`): each test sets a short 0 or 1 of its own (`bt.s; mov #1,r2; mov #0,r2; extu.w`).
   `unsigned short` variables, nested `if`s, ternaries, inline helpers, C++ and `-fno-gcse` ruled out, and 1,800 combinations of them.
   An assignment used as a value (`l->m_isPenalised = (x = p->m_flags & 4 ? 1 : ...)`) gets 7 of 196, with an `extu.w` in each arm instead of one after the join.
