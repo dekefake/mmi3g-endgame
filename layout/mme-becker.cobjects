@@ -514,3 +514,4 @@
 08086f80 src/wmadec/asf/load_metadata.c
 08087980 src/wmadec/asf/packet_header.c
 08087f60 src/wmadec/asf/payload_header.c
+08083400 src/wmadec/asf/file_init.c .rodata=081dcf90

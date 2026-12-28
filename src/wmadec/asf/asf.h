@@ -36,6 +36,7 @@ enum asf_error {
     ASF_NO_MEMORY,
     ASF_NO_MORE_FRAMES,
     ASF_BAD_LICENSE = 7,
+    ASF_BAD_PROTECTION = 12,
     ASF_NOT_PROTECTED = 13,
     ASF_NO_LICENSE = 14,
     ASF_BAD_STATE = 17,
@@ -136,9 +137,13 @@ struct pcm_format {
 };
 
 struct decode_options {
-    u32 unused;
+    u16 flags;
     int *fold_down;
-    u32 rest[5];
+    u32 peak_reference;
+    u32 average_reference;
+    u32 peak_target;
+    u32 average_target;
+    u16 boost;
 };
 
 struct wma_file_info {
@@ -276,7 +281,7 @@ struct wma_file {
     struct decoder *decoder;
     int decode_status;
     u8 *buffer;
-    struct decode_options *options;
+    void *options;
 };
 
 int WMA_CompareWToC(const u8 *pattern, const u8 *text, u16 bytes, int *values);
@@ -305,6 +310,10 @@ int WMAFileDecodeClose(struct wma_file **handle);
 int WMAFileDecodeInitEx(struct wma_file *file, u16 options, u16 boost, u32 rate, struct pcm_format *pcm);
 int WMAFileSeekBase(struct wma_file *file, u32 *time, u32 *packet, u32 *actual, int nearest, int by_packet);
 int WMAFileGetInput(struct wma_file *file, u8 **data, u32 *size, struct payload_info *info);
+struct decoder *audecNew(int count, int limit);
+int audecInit(struct decoder *decoder, struct wma_format *format, struct pcm_format *pcm, struct decode_options *options,
+              int *status, int unused);
+void WMAFormat2PCMFormat(const struct wma_format *format, struct pcm_format *pcm);
 int audecInput(struct decoder *decoder, u8 *data, u32 size, int no_more, int lost, int has_time, unsigned long long time,
                int *status, int unused);
 int audecDecode(struct decoder *decoder, u32 *samples, int *status, int unused);
