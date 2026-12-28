@@ -16,28 +16,11 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_GAP_ERROR_NONE[] __asm__("s_0835f264");
-extern const char s_address_list[] __asm__("s_08362e20");
-extern const char s_service_list[] __asm__("s_0835f7f0");
-extern const char s_inval_comp[] __asm__("s_0836706c");
-extern const char s_inval_call[] __asm__("s_083670a4");
-extern const char s_addr_notempty[] __asm__("s_083670e0");
-extern const char s_svc_notempty[] __asm__("s_0836711c");
-extern const char s_addr_init[] __asm__("s_08367158");
-extern const char s_svc_init[] __asm__("s_083671a8");
-extern const char s_create[] __asm__("s_083671f8");
-extern const char s_hci[] __asm__("s_0836723c");
-extern const char s_addr_noinit[] __asm__("s_08367280");
-extern const char s_svc_noinit[] __asm__("s_083672c0");
-extern const char s_record[] __asm__("s_08367300");
-extern const char s_addr_append[] __asm__("s_08367338");
-extern const char s_svc_append[] __asm__("s_0836738c");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int StringList_Append(void *list, void *s) __asm__("FUN_08046a3c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int StringList_Append(void *list, void *s) __asm__("GCFStruct_AppendStringListFV");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
 int BssGap_RespConnectionHistoryGet(const char *error) __asm__("FUN_081ab0d4");
@@ -53,21 +36,23 @@ static void ExecConnectionHistoryGet(void)
     struct hist_entry *e;
 
     if (bssgap.addrList == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_addr_noinit);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecConnectionHistoryGet(): address list is not initialized.");
     else if (bssgap.svcList == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_svc_noinit);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecConnectionHistoryGet(): service list is not initialized.");
     else {
         n = history_count();
         for (i = 0; i < n; i++) {
             e = history_get(i);
             if (e == 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_record);
+                CDispatcher_SendError2Router(bssgap.owner, "ExecConnectionHistoryGet(): CH_getRecordPtr() failed.");
             else if (StringList_Append(bssgap.addrList, e->address) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_addr_append);
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "ExecConnectionHistoryGet(): GCFStruct_AppendStringListFV() for address list failed.");
             else if (StringList_Append(bssgap.svcList, e->service) != 0)
-                CDispatcher_SendError2Router(bssgap.owner, s_svc_append);
+                CDispatcher_SendError2Router(bssgap.owner,
+                    "ExecConnectionHistoryGet(): GCFStruct_AppendStringListFV() for service list failed.");
         }
-        BssGap_RespConnectionHistoryGet(s_GAP_ERROR_NONE);
+        BssGap_RespConnectionHistoryGet("BSS_GAP_ERROR_NONE");
     }
 }
 
@@ -75,22 +60,24 @@ int BssGap_CallConnectionHistoryGetCB(struct BssGap *g, void *req)
 {
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallConnectionHistoryGetCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(g->owner, s_inval_call);
+        CDispatcher_SendError2Router(g->owner, "CallConnectionHistoryGetCB(): invalid system call handle.");
     else if (g->addrList != 0)
-        CDispatcher_SendError2Router(g->owner, s_addr_notempty);
+        CDispatcher_SendError2Router(g->owner, "CallConnectionHistoryGetCB(): address list is not empty.");
     else if (g->svcList != 0)
-        CDispatcher_SendError2Router(g->owner, s_svc_notempty);
-    else if (GCFStruct_InitListFV(&g->addrList, s_address_list) != 0)
-        CDispatcher_SendError2Router(g->owner, s_addr_init);
-    else if (GCFStruct_InitListFV(&g->svcList, s_service_list) != 0)
-        CDispatcher_SendError2Router(g->owner, s_svc_init);
+        CDispatcher_SendError2Router(g->owner, "CallConnectionHistoryGetCB(): service list is not empty.");
+    else if (GCFStruct_InitListFV(&g->addrList, "address_list") != 0)
+        CDispatcher_SendError2Router(g->owner,
+            "CallConnectionHistoryGetCB(): GCFStruct_InitListFV() for address list failed.");
+    else if (GCFStruct_InitListFV(&g->svcList, "service_list") != 0)
+        CDispatcher_SendError2Router(g->owner,
+            "CallConnectionHistoryGetCB(): GCFStruct_InitListFV() for service list failed.");
     else if (GCFStruct_CreateRespHeader(req, &g->histCall) != 0)
-        CDispatcher_SendError2Router(g->owner, s_create);
+        CDispatcher_SendError2Router(g->owner, "CallConnectionHistoryGetCB(): GCFStruct_CreateRespHeader() failed.");
     else if (g->state == 1) {
-        CDispatcher_SendError2Router(g->owner, s_hci);
-        BssGap_RespConnectionHistoryGet(s_GAP_ERROR_STATE);
+        CDispatcher_SendError2Router(g->owner, "CallConnectionHistoryGetCB(): BSS openend to receive HCI commands.");
+        BssGap_RespConnectionHistoryGet("BSS_GAP_ERROR_STATE");
     } else {
         g->f20 = 1;
         ExecConnectionHistoryGet();

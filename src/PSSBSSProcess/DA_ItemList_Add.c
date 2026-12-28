@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "daitemlist.h"
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 int DA_ItemList_Add(void *list, int id, void *cb, void *ctx, struct DA_ListItem **out) __asm__("FUN_080c0d44");
 

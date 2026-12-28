@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int DD_IsCallState(int state) __asm__("FUN_0807c3c0");
 
 int DD_IsCallState(int state)

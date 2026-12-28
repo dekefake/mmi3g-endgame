@@ -33,16 +33,16 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
 int PCtrl_ResultToValue(const char *name, int *out) __asm__("FUN_08149764");
 int sPCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc(void *gcf, struct DmlMgrGetDeviceProperties_req *req)
     __asm__("FUN_08146f60");
@@ -51,22 +51,6 @@ int sPCtrl_DmlMgrGetDeviceProperties_respDataDecompFunc(void *gcf, struct DmlMgr
 int PCtrl_DmlMgrGetDeviceProperties_Call(struct PCtrl *m, char *pBTAddress, char *pService,
                                          struct PhoneModelData *pPhoneModelData, void *pppServiceList,
                                          void *pServiceCount) __asm__("FUN_08146e3c");
-
-extern const char msg_badAddress[] __asm__("s_0833e784");
-extern const char msg_badService[] __asm__("s_0833e7cc");
-extern const char msg_badModelData[] __asm__("s_0833e814");
-extern const char msg_badServiceList[] __asm__("s_0833e864");
-extern const char str_getDeviceProperties[] __asm__("s_0833e8b0");
-extern const char msg_initFailed[] __asm__("s_0833e8cc");
-extern const char msg_callFailed[] __asm__("s_0833e92c");
-extern const char msg_timeout[] __asm__("s_0833e988");
-extern const char msg_sendFailed[] __asm__("s_0833e9e4");
-extern const char id_address[] __asm__("s_0833aed8");
-extern const char id_service[] __asm__("s_0833e3a0");
-extern const char id_result[] __asm__("s_0833b794");
-extern const char id_manufacturer[] __asm__("s_0833ea34");
-extern const char id_model[] __asm__("s_0833bd9c");
-extern const char id_version[] __asm__("s_0833be08");
 
 int PCtrl_DmlMgrGetDeviceProperties_Call(struct PCtrl *m, char *pBTAddress, char *pService,
                                          struct PhoneModelData *pPhoneModelData, void *pppServiceList,
@@ -80,13 +64,17 @@ int PCtrl_DmlMgrGetDeviceProperties_Call(struct PCtrl *m, char *pBTAddress, char
     memset(&sc, 0, sizeof(sc));
     if (m != 0) {
         if (pBTAddress == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badAddress);
+            CDispatcher_SendError2Router(m->owner,
+                "PCtrl_DmlMgrGetDeviceProperties_Call(), invalid parameter \"pBTAddress\".");
         else if (pService == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badService);
+            CDispatcher_SendError2Router(m->owner,
+                "PCtrl_DmlMgrGetDeviceProperties_Call(), invalid parameter \"pService\".");
         else if (pPhoneModelData == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badModelData);
+            CDispatcher_SendError2Router(m->owner,
+                "PCtrl_DmlMgrGetDeviceProperties_Call(), invalid parameter \"pPhoneModelData\".");
         else if (pppServiceList == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badServiceList);
+            CDispatcher_SendError2Router(m->owner,
+                "PCtrl_DmlMgrGetDeviceProperties_Call(), invalid parameter \"pppServiceList\".");
         else {
             resp.result = 0;
             resp.pServiceCount = pServiceCount;
@@ -94,23 +82,27 @@ int PCtrl_DmlMgrGetDeviceProperties_Call(struct PCtrl *m, char *pBTAddress, char
             req.pService = pService;
             resp.pppServiceList = pppServiceList;
             resp.pPhoneModelData = pPhoneModelData;
-            if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, str_getDeviceProperties, &req,
+            if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, "DmlMgr_GetDeviceProperties", &req,
                                                sPCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc, &resp,
                                                sPCtrl_DmlMgrGetDeviceProperties_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(m->owner, msg_initFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "PCtrl_DmlMgrGetDeviceProperties_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 switch (SysCallMgr_Send(m->sysCallMgr, &sc, 60)) {
                 case 0:
                     if (resp.result != 0)
-                        CDispatcher_SendError2Router(m->owner, msg_callFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "PCtrl_DmlMgrGetDeviceProperties_Call(), system call \"DmlMgr_GetDeviceProperties\" failed.");
                     else
                         ret = 0;
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(m->owner, msg_timeout);
+                    CDispatcher_SendError2Router(m->owner,
+                        "PCtrl_DmlMgrGetDeviceProperties_Call(), system call \"DmlMgr_GetDeviceProperties\" timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "PCtrl_DmlMgrGetDeviceProperties_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

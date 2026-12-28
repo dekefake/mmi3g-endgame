@@ -8,7 +8,7 @@ struct ATCtx {
 
 int AT_ParamString(void *args, int idx, char *buf, int len, int *outlen) __asm__("FUN_08158330");
 void AT_HexDecode(char *s) __asm__("FUN_08114c74");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len) __asm__("FUN_081074e4");
 int AT_Result(struct ATCtx *at, int rc) __asm__("FUN_08114cec");
 

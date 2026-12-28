@@ -1,13 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "obcli.h"
 
-extern const unsigned char obcli_uuid[0x12] __asm__("d_08390d60");
-
 void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
 void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
 void obcli_event(void *ev) __asm__("FUN_08225e38");
 void obcli_timeout(void *c) __asm__("FUN_0822631c");
 int obcli_register(struct obcli *c, void (*cb)(struct obcli *c, void *res)) __asm__("FUN_08225a4c");
+
+const unsigned char obcli_uuid[0x12] __asm__("d_08390d60") = { 53, 9, 25, 17, 45, 25, 1, 0, 25, 0, 3, 0, 100, 53, 3, 9, 0, 4 };
 
 int obcli_register(struct obcli *c, void (*cb)(struct obcli *c, void *res))
 {

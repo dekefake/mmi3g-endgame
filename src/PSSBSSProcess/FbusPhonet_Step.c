@@ -1,15 +1,17 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "fbusphonet.h"
 
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 int FbusPhonet_Error(struct FbusPhonet *p, unsigned char code) __asm__("FUN_080c3438");
 
 extern const unsigned char fbusphonet_req1[] __asm__("d_082e3a4c");
 extern const unsigned char fbusphonet_req2[] __asm__("d_082e3a54");
-extern const unsigned char fbusphonet_reqState[16] __asm__("d_082e3a60");
-extern const unsigned char fbusphonet_reqEntry[24] __asm__("d_082e3a70");
 
 int FbusPhonet_Step(struct FbusPhonet *p) __asm__("FUN_080c3468");
+
+const unsigned char fbusphonet_reqState[16] __asm__("d_082e3a60") = { 25, 0, 16, 3, 0, 10, 0, 43, 0, 3, 255, 5 };
+
+const unsigned char fbusphonet_reqEntry[24] __asm__("d_082e3a70") = { 25, 0, 16, 3, 0, 18, 0, 1, 0, 7, 1, 1, 0, 1, 254, 5, 0, 0, 0, 0, 0, 255 };
 
 static int sFbusPhonet_SendReq1(struct FbusPhonet *p)
 {

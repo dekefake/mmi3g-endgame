@@ -55,27 +55,19 @@ struct BssPbap {
     struct BssPbapInst *insts;
 };
 
-extern const char s_name[] __asm__("s_08371be0");
-extern const char s_maxCount[] __asm__("s_08373068");
-extern const char s_startOffset[] __asm__("s_08373074");
-extern const char s_filter[] __asm__("s_08373058");
-extern const char s_format[] __asm__("s_08373060");
-extern const char s_result[] __asm__("s_0837139c");
-extern const char s_errorDefault[] __asm__("s_083713a4");
-
 int BssPbap_ArgsInvalid(void *a, void *b) __asm__("FUN_081bc368");
 int BssPbap_SessionInvalid(void *inst, void *s, int id) __asm__("FUN_081bc380");
 int BssPbap_GetHandle(struct BssPbap *inst, void *gcf, int *out) __asm__("FUN_081bc3a4");
 int BssPbap_StrDup(const char *s, char **out, unsigned int *len) __asm__("FUN_081bc3fc");
 int BssPbap_SendGCFResp2(struct BssPbap *p, void *gcf, const char *ident, const char *value) __asm__("FUN_081bc46c");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("FUN_08048620");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetIdentifier");
 unsigned char BssPbap_HexToUint64(const char *s, void *out) __asm__("FUN_081bd748");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int BssPbap_FormatFromStr(const char *s, unsigned char *out) __asm__("FUN_081be210");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
 void BssPbap_WT_CB_PullPhoneBook(void *arg) __asm__("FUN_081bcfcc");
 
@@ -96,11 +88,11 @@ int BssPbap_GCF_CB_PullPhoneBook(struct BssPbap *p, void *req)
     if (BssPbap_ArgsInvalid(p, req) != 0 || BssPbap_SessionInvalid(p, req, 1) != 0
         || GCFStruct_CreateRespHeader(req, &resp) != 0)
         ret = 1;
-    else if (BssPbap_GetHandle(p, req, &handle) == 0 && GCFStruct_GetString(req, s_name, &name) == 0
-             && GCFStruct_GetInteger(req, s_maxCount, &maxCount) == 0
-             && GCFStruct_GetInteger(req, s_startOffset, &startOffset) == 0
-             && GCFStruct_GetString(req, s_filter, &filter) == 0
-             && GCFStruct_GetIdentifier(req, s_format, &format) == 0) {
+    else if (BssPbap_GetHandle(p, req, &handle) == 0 && GCFStruct_GetString(req, "name", &name) == 0
+             && GCFStruct_GetInteger(req, "maxCount", &maxCount) == 0
+             && GCFStruct_GetInteger(req, "startOffset", &startOffset) == 0
+             && GCFStruct_GetString(req, "filter", &filter) == 0
+             && GCFStruct_GetIdentifier(req, "format", &format) == 0) {
         struct BssPbapInst *inst = &p->insts[handle - 1];
 
         if (inst->opened != 0 && inst->io != 0 && inst->connected != 0 && inst->pullPhoneBook.resp == 0
@@ -142,7 +134,7 @@ int BssPbap_GCF_CB_PullPhoneBook(struct BssPbap *p, void *req)
         }
     }
     if ((resp != 0) & !sent) {
-        ret = BssPbap_SendGCFResp2(p, resp, s_result, s_errorDefault);
+        ret = BssPbap_SendGCFResp2(p, resp, "result", "BSS_PBAP_ERROR_DEFAULT");
         resp = 0;
     }
     return ret;

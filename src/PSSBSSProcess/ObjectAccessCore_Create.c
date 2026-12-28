@@ -11,10 +11,10 @@ struct OACore {
     int f32;
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_MutexInit(void **m) __asm__("FUN_08048380");
-int ObjectAccessCore_InitF20(void **p) __asm__("FUN_080fc438");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_MutexInit(void **m) __asm__("StarRec_PAL_MutexInit");
+int ObjectAccessCore_InitF20(void **p) __asm__("dynstring_init");
 int dsdk_NewList(void ***pp) __asm__("FUN_080904a0");
 int ObjectAccessCore_Destroy(struct OACore **pp) __asm__("FUN_08079d80");
 

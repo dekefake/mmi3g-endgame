@@ -1,18 +1,4 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-extern const char str_invalidErrorCode[] __asm__("s_0839991c");
-extern const char str_error0[] __asm__("s_08399930");
-extern const char str_error1[] __asm__("s_08399944");
-extern const char str_error2[] __asm__("s_08399978");
-extern const char str_error3[] __asm__("s_08399994");
-extern const char str_error4[] __asm__("s_083999cc");
-extern const char str_error5[] __asm__("s_08399a00");
-extern const char str_error6[] __asm__("s_08399a58");
-extern const char str_error7[] __asm__("s_08399a8c");
-extern const char str_error8[] __asm__("s_08399ac8");
-extern const char str_error9[] __asm__("s_08399af4");
-extern const char str_error10[] __asm__("s_08399b28");
-extern const char str_error11[] __asm__("s_08399b64");
-extern const char str_error12[] __asm__("s_08399b98");
 
 struct MediaRm_format {
     int f0;
@@ -35,19 +21,19 @@ struct MediaRm_pcm {
     int started;
 };
 
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_MutexInit(void **mutex) __asm__("FUN_08048380");
-int StarRec_PAL_MutexDeInit(void **mutex) __asm__("FUN_08046924");
-int StarRec_PAL_SemaInit(void *sema, int value) __asm__("FUN_08047120");
-int StarRec_PAL_SemaDeInit(void *sema) __asm__("FUN_080480a8");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_MutexInit(void **mutex) __asm__("StarRec_PAL_MutexInit");
+int StarRec_PAL_MutexDeInit(void **mutex) __asm__("StarRec_PAL_MutexDeInit");
+int StarRec_PAL_SemaInit(void *sema, int value) __asm__("StarRec_PAL_SemaInit");
+int StarRec_PAL_SemaDeInit(void *sema) __asm__("StarRec_PAL_SemaDeInit");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int MediaRm_RingDecodeFormat(unsigned int id, struct MediaRm_format *fmt) __asm__("FUN_0822f65c");
 
-extern struct MediaRm_pcm *MediaRm_pcms[] __asm__("d_083e925c");
+struct MediaRm_pcm *MediaRm_pcms[16] __asm__("d_083e925c");
 
 const char *MediaRm_ErrorString(int err) __asm__("FUN_0822fc40");
 int MediaRm_PcmOpen(struct MediaRm_pcm **out, unsigned int id, int f24, int p4, unsigned int count,
@@ -63,47 +49,47 @@ int MediaRm_PcmGetInfo(struct MediaRm_pcm *p, int *opened, int *started, int *f2
 
 const char *MediaRm_ErrorString(int err)
 {
-    const char *s = str_invalidErrorCode;
+    const char *s = "Invalid error code.";
 
     switch (err) {
     case 0:
-        s = str_error0;
+        s = "No error occured.";
         break;
     case 1:
-        s = str_error1;
+        s = "One or more parameter to the function are invalid.";
         break;
     case 2:
-        s = str_error2;
+        s = "An internal error occurred.";
         break;
     case 3:
-        s = str_error3;
+        s = "The device identifier of the audio device is invalid.";
         break;
     case 4:
-        s = str_error4;
+        s = "The sample rate is not supported from audio device.";
         break;
     case 5:
-        s = str_error5;
+        s = "The size of audio device buffer ( uMaxNumberFrames * uMaxSizeFrame ) is not supported.";
         break;
     case 6:
-        s = str_error6;
+        s = "An error occurred while opening the audio device.";
         break;
     case 7:
-        s = str_error7;
+        s = "An error occurred while writing to the audio device buffer.";
         break;
     case 8:
-        s = str_error8;
+        s = "The size of the audio package is invalid.";
         break;
     case 9:
-        s = str_error9;
+        s = "An error occurred while stopping the audio device.";
         break;
     case 10:
-        s = str_error10;
+        s = "An error occurred while clearing the audio device buffer.";
         break;
     case 11:
-        s = str_error11;
+        s = "An error occurred while closing the audio device.";
         break;
     case 12:
-        s = str_error12;
+        s = "An error occured because maximum number packages reached.";
     }
     return s;
 }

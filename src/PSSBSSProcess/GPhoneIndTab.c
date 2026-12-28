@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GPhoneIndTab {
     const char *name[17];
     int value[17];
@@ -11,11 +11,9 @@ struct GPhoneIndDescr {
     const char *name;
 };
 
-extern const struct GPhoneIndDescr GPhoneInd_descr[19] __asm__("d_0835a421+3");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 
 int GPhoneIndTab_Init(struct GPhoneIndTab *t, void (*cb)(void *, unsigned int, int, int), void *ctx) __asm__("FUN_081a1a2c");
 int GPhoneIndTab_DeInit(struct GPhoneIndTab *t) __asm__("FUN_081a1a70");
@@ -27,6 +25,28 @@ unsigned int GPhoneIndTab_FindByName(struct GPhoneIndTab *t, const char *name, u
 int GPhoneIndTab_SetName(struct GPhoneIndTab *t, const char *name, const char *alias) __asm__("FUN_081a1bd8");
 int GPhoneIndTab_FindByIndex(struct GPhoneIndTab *t, const char *name, int *out) __asm__("FUN_081a1c14");
 int GPhoneIndTab_GetValue(struct GPhoneIndTab *t, unsigned int n, int *out) __asm__("FUN_081a1c46");
+
+const struct GPhoneIndDescr GPhoneInd_descr[19] __asm__("d_0835a424") = {
+    { 10, "battchg" },
+    { 0, "call" },
+    { 1, "callsetup" },
+    { 1, "call_setup" },
+    { 1, "call setup" },
+    { 2, "callheld" },
+    { 5, "message" },
+    { 4, "rssi" },
+    { 7, "service" },
+    { 3, "signal" },
+    { 6, "smsfull" },
+    { 11, "sounder" },
+    { 8, "roam" },
+    { 9, "voice mail" },
+    { 12, "simlocal" },
+    { 13, "simstatus" },
+    { 14, "holdincom" },
+    { 15, "heldcalls" },
+    { 16, "recmsg" },
+};
 
 int GPhoneIndTab_Init(struct GPhoneIndTab *t, void (*cb)(void *, unsigned int, int, int), void *ctx)
 {

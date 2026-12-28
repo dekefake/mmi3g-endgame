@@ -7,18 +7,10 @@ struct Modem {
     char started;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
 int Modem_Common_SysCallResp(struct Modem *m, void *resp, const char *name, const char *value) __asm__("FUN_081650b8");
-
-extern const char str_parameterError[] __asm__("s_0835311c");
-extern const char msg_noCall[] __asm__("s_0835313c");
-extern const char msg_badType[] __asm__("s_0835317c");
-extern const char msg_respFailed[] __asm__("s_083531ac");
-extern const char str_ok[] __asm__("s_083530b8");
-extern const char str_result[] __asm__("s_083530c8");
-extern const char msg_sendFailed[] __asm__("s_083531f8");
 
 int sModem_Close_SysCallCB(struct Modem *m, int *call) __asm__("FUN_081652dc");
 
@@ -27,26 +19,28 @@ int sModem_Close_SysCallCB(struct Modem *m, int *call)
     struct Modem *p = m;
     int ret = 0;
     void *resp = 0;
-    const char *result = str_parameterError;
+    const char *result = "MODEM_RESULT_PARAMETER_ERROR";
 
     if (m == 0)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner, "sModem_Close_SysCallCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (*call != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sModem_Close_SysCallCB(), invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sModem_Close_SysCallCB(), function call GCFStruct_CreateRespHeader() failed");
     }
     if (ret != 1)
-        result = str_ok;
-    if (Modem_Common_SysCallResp(p, resp, str_result, result) != 0) {
+        result = "MODEM_RESULT_OK";
+    if (Modem_Common_SysCallResp(p, resp, "result", result) != 0) {
         ret = 1;
         GCFStruct_FreeGCFStruct(resp);
-        CDispatcher_SendError2Router(p->owner, msg_sendFailed);
+        CDispatcher_SendError2Router(p->owner,
+            "sModem_Close_SysCallCB(), function call Modem_Common_SysCallResp() failed.");
     }
     p->started = 0;
     p->opened = 0;

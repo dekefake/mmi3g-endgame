@@ -16,10 +16,8 @@ struct SieHfp {
     char pb[4];
 };
 
-extern char s_AT_SDBR_test[] __asm__("s_08358190");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int FUN_081672e4(void *t, char *cmd, int a, int b, int c, void (*cb)(struct SieHfp *, unsigned int), struct SieHfp *d) __asm__("FUN_081672e4");
 void SieHfp_AtReqDone(struct SieHfp *d, unsigned int status) __asm__("FUN_081885f0");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
@@ -33,7 +31,7 @@ void SieHfp_PbReadTest(struct SieHfp *d, struct GPhoneReq *req)
 
     if (req->arg == 1) {
         if (GPhoneJob_GetState(d->job) == 0) {
-            StarRec_PAL_sprintf(d->cmd, s_AT_SDBR_test);
+            StarRec_PAL_sprintf(d->cmd, "AT^SDBR=?\r");
             ret = FUN_081672e4(d->job, d->cmd, 250, 0, 5000, SieHfp_AtReqDone, d);
             if (ret != 0)
                 GPhoneSrv_Dispatch(d->srv, req, 5, 0);

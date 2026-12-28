@@ -1,7 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssNode {
     struct RcssNode *next;
@@ -22,27 +25,29 @@ struct RcssCallBarring {
 };
 
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name) __asm__("FUN_08107b68");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("FUN_080492d0");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int RcssMsgReceive_CallBarring(struct RcssSrv *s, struct RcssMsgIn *msg) __asm__("FUN_0810ae78");
 
-extern const struct RcssEnum Rcss_cbStateEnum[] __asm__("d_08304128");
-extern const struct RcssEnum Rcss_cbTypeEnum[] __asm__("d_08304148");
-extern const char id_cbState[] __asm__("s_082f7648");
-extern const char id_cbClass[] __asm__("s_082f9ac0");
-extern const char id_cbType[] __asm__("s_082f9b20");
-extern const char msg_cbInvalid[] __asm__("s_082f9a38");
-extern const char msg_cbStateGet[] __asm__("s_082f9a68");
-extern const char msg_cbClassGet[] __asm__("s_082f9acc");
-extern const char msg_cbTypeGet[] __asm__("s_082f9b2c");
-extern const char msg_cbTypeUnexpected[] __asm__("s_082f9b84");
-extern const char msg_cbStateCount[] __asm__("s_082f9bc8");
-extern const char msg_cbClassCount[] __asm__("s_082f9c18");
-extern const char msg_cbClassSize[] __asm__("s_082f9c68");
-extern const char msg_cbTypeCount[] __asm__("s_082f9cb4");
-extern const char msg_cbTypeSize[] __asm__("s_082f9d04");
-extern const char msg_cbStateResp[] __asm__("s_082f9d50");
-extern const char msg_cbResponse[] __asm__("s_082f9da8");
+const struct RcssEnum Rcss_cbStateEnum[] __asm__("d_08304128") = {
+    { 0, "UNLOCK" },
+    { 1, "LOCK" },
+    { 2, "QUERY_STATUS" },
+    { 0 },
+};
+
+const struct RcssEnum Rcss_cbTypeEnum[] __asm__("d_08304148") = {
+    { 0, "BAR_CALLS_OUT" },
+    { 1, "BAR_CALLS_OUT_INT" },
+    { 2, "BAR_CALLS_OUT_INT_EXPT_HOME" },
+    { 3, "BAR_CALLS_IN_INT" },
+    { 4, "BAR_CALLS_IN_ROAMING" },
+    { 5, "BAR_SERVICES_ALL" },
+    { 6, "BAR_SERVICES_OUT" },
+    { 7, "BAR_SERVICES_IN" },
+    { 8, "BAR_SIM_PIN" },
+    { 0 },
+};
 
 int RcssMsgReceive_CallBarring(struct RcssSrv *s, struct RcssMsgIn *msg)
 {
@@ -57,55 +62,64 @@ int RcssMsgReceive_CallBarring(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_cbInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_CallBarring(): invalid message.");
         ok = 0;
     }
     if (ok != 0) {
-        if (GCFStruct_GetNextFV4Name(msg->root, id_cbState, &stateL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "state_list", &stateL) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_cbStateGet);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_CallBarring(): GCFStruct_GetNextFV4Name (CALLBARRING_STATE_LIST) failed.");
             ok = 0;
         }
-        if (GCFStruct_GetNextFV4Name(msg->root, id_cbClass, &classL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "class_list", &classL) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_cbClassGet);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_CallBarring(): GCFStruct_GetNextFV4Name (CALL_SS_CLASS_LIST) failed.");
             ok = 0;
         }
-        if (GCFStruct_GetNextFV4Name(msg->root, id_cbType, &typeL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "type_list", &typeL) != 0) {
             if (msg->type == 4) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cbTypeGet);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallBarring(): GCFStruct_GetNextFV4Name (CALLBARRING_TYPE_LIST) failed.");
                 ok = 0;
             }
         } else if (msg->type != 4) {
             typeL = 0;
             if (s != 0)
-                CDispatcher_SendInfo2Router(s->owner, msg_cbTypeUnexpected);
+                CDispatcher_SendInfo2Router(s->owner,
+                    "RcssMsgReceive_CallBarring(): CALLBARRING_TYPE_LIST not expected.");
         }
     }
     if (ok != 0) {
         if (GCFStruct_CountListElements(stateL, &nState) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_cbStateCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_CallBarring(): GCFStruct_CountListElements(pStateList) failed.");
             ok = 0;
         }
         if (GCFStruct_CountListElements(classL, &n) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_cbClassCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_CallBarring(): GCFStruct_CountListElements(pClassList) failed.");
             ok = 0;
         } else if (nState != n) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_cbClassSize);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_CallBarring(): List sizes are not identical --> pClassList.");
             ok = 0;
         }
         if (typeL != 0) {
             if (GCFStruct_CountListElements(typeL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cbTypeCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallBarring(): GCFStruct_CountListElements(pTypeList) failed.");
                 ok = 0;
             } else if (nState != n) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cbTypeSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallBarring(): List sizes are not identical --> pTypeList.");
                 ok = 0;
             }
         }
@@ -134,12 +148,14 @@ int RcssMsgReceive_CallBarring(struct RcssSrv *s, struct RcssMsgIn *msg)
             if (msg->type == 4) {
                 if (GRemote_onSendResp(s->grc, 0x92, &e, 0) == 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_cbStateResp);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgReceive_CallBarring(): GRemote_onSendResp (GREMOTE_CMD_CallBarringState) failed.");
                     ok = 0;
                 }
             } else if (GRemote_onSendResp(s->grc, 0x93, &e, 0) == 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cbResponse);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallBarring(): GRemote_onSendResp (GREMOTE_CMD_CallBarringResponse) failed.");
                 ok = 0;
             }
         }

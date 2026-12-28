@@ -116,33 +116,31 @@ struct TTYdevResmgrAttr {
     unsigned reserved[4];
 };
 
-void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("FUN_08047174");
-int pthread_mutexattr_init(void *attr) __asm__("FUN_08048930");
-int pthread_mutexattr_settype(void *attr, int type) __asm__("FUN_08048968");
-int pthread_mutexattr_destroy(void *attr) __asm__("FUN_08047104");
-int pthread_mutex_init(void *m, void *attr) __asm__("FUN_08048f18");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void *StarRec_PAL_memset(void *p, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int pthread_mutexattr_init(void *attr) __asm__("pthread_mutexattr_init");
+int pthread_mutexattr_settype(void *attr, int type) __asm__("pthread_mutexattr_setrecursive");
+int pthread_mutexattr_destroy(void *attr) __asm__("pthread_mutexattr_destroy");
+int pthread_mutex_init(void *m, void *attr) __asm__("pthread_mutex_init");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int ttc(int type, void *ptr, int arg);
 void tx_inject(struct TTYdevDev *dev, unsigned char c);
 void kick(struct TTYdevDev *dev);
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
 int resmgr_attach(void *dpp, struct TTYdevResmgrAttr *attr, const char *path, int type, unsigned flags,
-                  void *connect, void *io, void *handle) __asm__("FUN_08047094");
-int resmgr_devino(int id, int *devno, long long *inode) __asm__("FUN_08046ef0");
+                  void *connect, void *io, void *handle) __asm__("resmgr_attach");
+int resmgr_devino(int id, int *devno, long long *inode) __asm__("resmgr_devino");
 int TTYdev_ConnectService(struct TTYdev *t, const char *instance, const char *service) __asm__("FUN_0815f604");
 int TTYdev_DisconnectService(struct TTYdev *t, const char *instance) __asm__("FUN_0815f6dc");
 int sTTYdev_IoOpen(void *ctp, void *msg, struct TTYdevDev *dev, void *extra) __asm__("FUN_08160654");
 int sTTYdev_IoRead(void *ctp, void *msg, struct TTYdevDev **ocb) __asm__("FUN_081605e0");
 void *sTTYdev_ResMgrThread(struct TTYdevModems *arg) __asm__("FUN_08160840");
 
-extern struct TTYdevCtrl ttyctrl __asm__("d_083b7075+122255");
-extern struct TTYdevIoFuncs iochar_io_funcs __asm__("d_083b7075+213455");
-extern struct TTYdevConnectFuncs iochar_connect_funcs __asm__("d_083b7075+213563");
-extern const char str_dev[] __asm__("s_08351754");
-extern const char str_dunad[] __asm__("s_0835175c");
+struct TTYdevCtrl ttyctrl __asm__("d_083d4e04");
+struct TTYdevIoFuncs iochar_io_funcs __asm__("d_083eb244");
+struct TTYdevConnectFuncs iochar_connect_funcs __asm__("d_083eb2b0");
 
 void *sTTYdev_ResMgrThread(struct TTYdevModems *arg)
 {
@@ -191,7 +189,7 @@ fail:
         dev->cbuf.size = 0;
         dev->ibuf.size = 0;
         dev->obuf.size = 0;
-        StarRec_PAL_strcpy(dev->name, str_dev);
+        StarRec_PAL_strcpy(dev->name, "/dev/");
         StarRec_PAL_strcat(dev->name, arg->modems + i * 36);
         dev->baud = init.baud;
         dev->flags = 0x10000;
@@ -199,7 +197,7 @@ fail:
         dev->c_iflag = init.c_iflag;
         dev->c_lflag = init.c_lflag;
         dev->c_oflag = init.c_oflag;
-        if (dev->type == 1 && TTYdev_ConnectService(t, dev->instance, str_dunad) == 0)
+        if (dev->type == 1 && TTYdev_ConnectService(t, dev->instance, "DUNAD") == 0)
             continue;
         if (ttc(1, dev, 0) < 0)
             ok = 0;

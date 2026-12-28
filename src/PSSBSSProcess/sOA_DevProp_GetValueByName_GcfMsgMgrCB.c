@@ -45,18 +45,14 @@ struct OA_sysCall {
     int f144;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
 int ObjectAccessCore_DevProp_GetValueByName(void *db, int *a1) __asm__("FUN_08075688");
 int sOA_DevProp_GetValueByName_SysCallResp(struct OA_sysCall *pData) __asm__("FUN_0806e66c");
 void sOA_DevProp_GetValueByName_GcfMsgMgrCB(void *pCtx, int cmd) __asm__("FUN_0806e760");
-
-extern const char msg_respFailed[] __asm__("s_082767d4");
-extern const char msg_aborted[] __asm__("s_08276840");
-extern const char msg_discarded[] __asm__("s_082768a8");
 
 void sOA_DevProp_GetValueByName_GcfMsgMgrCB(void *pCtx, int cmd)
 {
@@ -68,14 +64,18 @@ void sOA_DevProp_GetValueByName_GcfMsgMgrCB(void *pCtx, int cmd)
         if (cmd == 1) {
             pData->f144 = ObjectAccessCore_DevProp_GetValueByName(pData->pOA->db, &pData->f8);
             if (sOA_DevProp_GetValueByName_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_DevProp_GetValueByName_GcfMsgMgrCB(), function call sOA_DevProp_GetValueByName_SysCallResp() failed.");
         } else if (cmd == 2) {
 
             if (sOA_DevProp_GetValueByName_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_aborted);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_DevProp_GetValueByName_GcfMsgMgrCB(), function call sOA_DevProp_GetValueByName_SysCallResp() failed.");
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_DevProp_GetValueByName_GcfMsgMgrCB(), system call <object access>_DevProp_GetValueByName aborted.");
         } else
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_DevProp_GetValueByName_GcfMsgMgrCB(), system call <object access>_DevProp_GetValueByName discarded.");
     }
     if (pData->pRespGCFStruct != 0)
         GCFStruct_FreeGCFStruct(pData->pRespGCFStruct);

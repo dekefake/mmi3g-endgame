@@ -36,23 +36,81 @@ struct Psc {
     unsigned char f10c3;
 };
 
-extern const struct PscStep psc_cfg_steps0[] __asm__("d_083b2c05+0x147b");
-extern const struct PscStep psc_cfg_steps1[] __asm__("d_083b2c05+0x141b");
-extern const struct PscStep psc_cfg_steps2[] __asm__("d_083b2c05+0x13bb");
-extern const struct PscStep psc_cfg_steps3[] __asm__("d_083b2c05+0x12fb");
-extern const struct PscStep psc_cfg_steps4[] __asm__("d_083b2c05+0x12e3");
-extern const struct PscStep psc_cfg_steps5[] __asm__("d_083b2c05+0x11f3");
-extern const struct PscStep psc_cfg_steps6[] __asm__("d_083b2c05+0x11c3");
-extern const char s_cscs_ucs2[] __asm__("s_0835799c");
-extern const char s_cscs_8859[] __asm__("s_083579ac");
-
 unsigned short Psc_RunStep(struct Psc *d, struct PscAtJob *job, const struct PscStep *step) __asm__("FUN_08181a64");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneFlags_SetBit(unsigned char *f, unsigned int n, int v) __asm__("FUN_081674ac");
 int GPhoneTask_Add(void *l, void *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
 void Psc_Nop(void *d, unsigned int status) __asm__("FUN_081816f4");
 
 void Psc_ConfigSeqStep(struct Psc *d) __asm__("FUN_08181c28");
+
+struct PscStep psc_cfg_steps6[] __asm__("d_083b3dc8") = {
+    { 1, "AT+COPS?\r", Psc_ConfigSeqStep, 100, 0, 2000 },
+    { 0 },
+};
+
+struct PscStep psc_cfg_steps5[] __asm__("d_083b3df8") = {
+    { 1, "AT+CMUT?\r", Psc_ConfigSeqStep, 100, 0, 2000 },
+    { 1, "AT+CLIP=1\r", Psc_ConfigSeqStep, 100, 0, 2000 },
+    { 1, "AT+COLP=1\r", Psc_ConfigSeqStep, 100, 0, 2000 },
+    { 1, "AT+CCWA=1\r", Psc_ConfigSeqStep, 100, 0, 2000 },
+    { 1, "AT+CSCS=?\r", Psc_ConfigSeqStep, 100, 0, 2000 },
+    { 1, "AT+CPMS=?\r", Psc_ConfigSeqStep, 100, 0, 2000 },
+    { 1, "AT+CPMS=\"MT\",\"MT\"\r", Psc_ConfigSeqStep, 100, 0, 2000 },
+    { 1, "AT+CNMI=3,1\r", Psc_ConfigSeqStep, 100, 0, 2000 },
+    { 1, "AT+CMGF=1\r", Psc_ConfigSeqStep, 100, 0, 2000 },
+    { 0 },
+};
+
+struct PscStep psc_cfg_steps4[1] __asm__("d_083b3ee8") = { 0 };
+
+struct PscStep psc_cfg_steps3[] __asm__("d_083b3f00") = {
+    { 1, "AT+CMEE=1\r", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 1, "AT+CREG=1\r", Psc_ConfigSeqStep, 100, 0, 1500 },
+    { 1, "AT+CIND=?\r", Psc_ConfigSeqStep, 100, 0, 2000 },
+    { 1, "AT+CIND?\r", Psc_ConfigSeqStep, 100, 0, 2000 },
+    { 374, "", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 370, "", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 1, "AT+CPIN?\r", Psc_ConfigSeqStep, 500, 0, 2000 },
+    { 0 },
+};
+
+struct PscStep psc_cfg_steps2[] __asm__("d_083b3fc0") = {
+    { 324, "", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 288, "", Psc_ConfigSeqStep, 100, 0, 5000 },
+    { 294, "", Psc_ConfigSeqStep, 100, 0, 5000 },
+    { 0 },
+};
+
+struct PscStep psc_cfg_steps1[] __asm__("d_083b4020") = {
+    { 324, "", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 306, "", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 278, "", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 0 },
+};
+
+void Psc_NopDone3() __asm__("FUN_08181858");
+void Psc_NopDone1() __asm__("FUN_0818183c");
+void Psc_NopDone2() __asm__("FUN_0818184a");
+
+struct PscStep psc_cfg_steps0[] __asm__("d_083b4080") = {
+    { 324, "", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 336, "", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 306, "", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 294, "", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 328, "", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 278, "", Psc_ConfigSeqStep, 100, 0, 1000 },
+    { 0 },
+    { 272, "", Psc_NopDone3, 200, 0, 2000 },
+    { 275, "", Psc_NopDone3, 200, 0, 2000 },
+    { 278, "", Psc_NopDone3, 200, 0, 2000 },
+    { 288, "", Psc_NopDone1, 200, 0, 2000 },
+    { 291, "", Psc_NopDone2, 200, 0, 2000 },
+    { 294, "", Psc_NopDone3, 200, 0, 2000 },
+    { 306, "", Psc_NopDone3, 200, 0, 2000 },
+    { 320, "", Psc_NopDone3, 200, 0, 2000 },
+    { 322, "", Psc_NopDone3, 200, 0, 2000 },
+};
 
 void Psc_ConfigSeqStep(struct Psc *d)
 {
@@ -142,10 +200,10 @@ void Psc_ConfigSeqStep(struct Psc *d)
                     Psc_RunStep(d, &d->job, step);
                 } else {
                     if (d->f10c3 & 1) {
-                        StarRec_PAL_sprintf(d->cscsCmd, s_cscs_ucs2);
+                        StarRec_PAL_sprintf(d->cscsCmd, "AT+CSCS=\"UCS2\"\r");
                         GPhoneFlags_SetBit(d->features, 25, 1);
                     } else {
-                        StarRec_PAL_sprintf(d->cscsCmd, s_cscs_8859);
+                        StarRec_PAL_sprintf(d->cscsCmd, "AT+CSCS=\"8859-15\"\r");
                         GPhoneFlags_SetBit(d->features, 28, 1);
                     }
                     d->cscs.list = 0;

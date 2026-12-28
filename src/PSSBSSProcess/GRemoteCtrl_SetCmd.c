@@ -1,19 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gremotectrl.h"
 
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 int GRemoteCtrl_PostMsg(struct RcSrv *c, unsigned int id, const void *data, int len) __asm__("FUN_0810e414");
 void AT_SendError(struct GRemoteCtrl *grc, unsigned int code) __asm__("FUN_081193e4");
 int AT_Command(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len) __asm__("FUN_08118fbc");
 int GRemoteCtrl_SetCmd(struct GRemoteCtrl *grc, unsigned int cmd, int start) __asm__("FUN_0810742c");
 int GRemote_onSendResp(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len) __asm__("FUN_081074d0");
 int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len) __asm__("FUN_081074e4");
-
-extern const char msg_cmdRetrialed[] __asm__("s_082f431c");
-extern const char msg_cmdBusy[] __asm__("s_082f433c");
-extern const char msg_noCmd[] __asm__("s_082f4378");
 
 int GRemoteCtrl_SetCmd(struct GRemoteCtrl *grc, unsigned int cmd, int start)
 {
@@ -24,11 +20,11 @@ int GRemoteCtrl_SetCmd(struct GRemoteCtrl *grc, unsigned int cmd, int start)
     if (start == 1) {
         if (grc->cmd != 0) {
         if (grc->cmd == cmd) {
-            StarRec_PAL_sprintf(buf, msg_cmdRetrialed, cmd);
+            StarRec_PAL_sprintf(buf, "INFO: Command %d is retrialed!", cmd);
             CDispatcher_SendInfo2Router(s->owner, buf);
             ret = 4;
         } else {
-            StarRec_PAL_sprintf(buf, msg_cmdBusy, grc->cmd, cmd);
+            StarRec_PAL_sprintf(buf, "ERROR: Command %d is currently processed! New command %d", grc->cmd, cmd);
             CDispatcher_SendError2Router(s->owner, buf);
             ret = 3;
         }
@@ -36,7 +32,7 @@ int GRemoteCtrl_SetCmd(struct GRemoteCtrl *grc, unsigned int cmd, int start)
             grc->cmd = cmd;
     } else {
         if (grc->cmd == 0) {
-            StarRec_PAL_sprintf(buf, msg_noCmd);
+            StarRec_PAL_sprintf(buf, "WARNING: Currently is no command processed!");
             CDispatcher_SendInfo2Router(s->owner, buf);
             ret = 5;
         }

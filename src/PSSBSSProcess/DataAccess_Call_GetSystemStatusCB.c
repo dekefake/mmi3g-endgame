@@ -17,28 +17,17 @@ struct DA_callCtx {
     void *req;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
 int DataAccess_SendGCFResp(struct DataAccess *c, void *gcf, const char *ident, const char *value) __asm__("FUN_08065c18");
-
-extern const char s_UNKNOWN[] __asm__("s_082d6ed8");
-extern const char s_IDLE[] __asm__("s_082d6eec");
-extern const char s_BUSY[] __asm__("s_082d6efc");
-extern const char s_ERROR[] __asm__("s_082d6f0c");
-extern const char key_status[] __asm__("s_082d6f1c");
-extern const char msg_aborted[] __asm__("s_082d6f24");
-extern const char key_call[] __asm__("s_082d6f7c");
-extern const char s_ABORTED[] __asm__("s_082d5fc0");
-extern const char msg_respFailed[] __asm__("s_082d6f90");
-extern const char msg_discarded[] __asm__("s_082d6fe4");
 
 void DataAccess_Call_GetSystemStatusCB(void *arg, int status) __asm__("FUN_080b84cc");
 
 void DataAccess_Call_GetSystemStatusCB(void *arg, int status)
 {
-    const char *str = s_UNKNOWN;
+    const char *str = "DA_STATUS_UNKNOWN";
     struct DA_callCtx *ctx = arg;
 
     if (ctx == 0)
@@ -47,24 +36,28 @@ void DataAccess_Call_GetSystemStatusCB(void *arg, int status)
         if (status == 1) {
             if (ctx->m->state.opened == 1) {
                 if (ctx->m->state.status == 11)
-                    str = s_IDLE;
+                    str = "DA_STATUS_IDLE";
                 else if (ctx->m->state.status == 12)
-                    str = s_BUSY;
+                    str = "DA_STATUS_BUSY";
                 else
-                    str = s_ERROR;
+                    str = "DA_STATUS_ERROR";
             }
-            if (DataAccess_SendGCFResp(ctx->m, ctx->req, key_status, str) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (DataAccess_SendGCFResp(ctx->m, ctx->req, "status", str) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DataAccess_Call_GetSystemStatusCB(): function call DataAccess_SendGCFResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
-            if (DataAccess_SendGCFResp(ctx->m, ctx->req, key_call, s_ABORTED) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_Call_GetSystemStatusCB(), system call <DataAccess>_GetSystemStatus aborted.");
+            if (DataAccess_SendGCFResp(ctx->m, ctx->req, "_GetSystemStatus", "DA_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DataAccess_Call_GetSystemStatusCB(): function call DataAccess_SendGCFResp() failed.");
             else
                 ctx->req = 0;
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_Call_GetSystemStatusCB(), system call <DataAccess>_GetSystemStatus discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

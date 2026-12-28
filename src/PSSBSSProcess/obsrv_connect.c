@@ -1,14 +1,17 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "obsrv.h"
 
-extern const char obsrv_target0[] __asm__("d_083903ec");
-extern const char obsrv_target1[] __asm__("d_083903d4");
-extern const char obsrv_target2[] __asm__("d_083903c0");
-extern const char obsrv_target3[] __asm__("d_083903ac");
-
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 int obex_srvConnect(struct obsrv *p, struct obsrv_conn *c) __asm__("FUN_08223a84");
 int obsrv_connect(struct obsrv *p, const void *addr) __asm__("FUN_0820ecec");
+
+const char obsrv_target3[20] __asm__("d_083903ac") = { 53, 9, 25, 17, 5, 25, 1, 0, 25, 0, 3, 0, 100, 53, 3, 9, 0, 4 };
+
+const char obsrv_target2[20] __asm__("d_083903c0") = { 53, 9, 25, 17, 6, 25, 1, 0, 25, 0, 3, 0, 100, 53, 3, 9, 0, 4 };
+
+const char obsrv_target1[] __asm__("d_083903d4") = { 53, 9, 25, 17, 47, 25, 1, 0, 25, 0, 3, 0, 100, 53, 9, 9, 0, 4, 9, 0, 9, 9, 3, 20 };
+
+const char obsrv_target0[20] __asm__("d_083903ec") = { 53, 9, 25, 17, 4, 25, 1, 0, 25, 0, 3, 0, 100, 53, 3, 9, 0, 4 };
 
 int obsrv_connect(struct obsrv *p, const void *addr)
 {

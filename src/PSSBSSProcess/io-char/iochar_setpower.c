@@ -1,11 +1,11 @@
 /* cflags: -gcc=2.95 -O -fno-delayed-branch */
 #include "iochar.h"
 
-extern int pmd_confirm_x(pmd_attr_t *pmd, int status) __asm__("FUN_0823b4e0");
-int tto_checkclients(TTYDEV *dev) __asm__("FUN_08235ea0");
-int pstore_create(TTYDEV *dev) __asm__("FUN_08239940");
-int pstore_delete(TTYDEV *dev) __asm__("FUN_08239a00");
-int pstore_save_state(TTYDEV *dev) __asm__("FUN_08239a80");
+extern int pmd_confirm_x(pmd_attr_t *pmd, int status) __asm__("pmd_confirm");
+int tto_checkclients(TTYDEV *dev);
+int pstore_create(TTYDEV *dev);
+int pstore_delete(TTYDEV *dev);
+int pstore_save_state(TTYDEV *dev);
 int tti_page(TTYDEV *dev);
 void tti_unpage(TTYDEV *dev);
 int tcflush_dev(TTYDEV *dev, int queue);

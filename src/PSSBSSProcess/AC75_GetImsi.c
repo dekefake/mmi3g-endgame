@@ -21,14 +21,11 @@ struct AC75 {
     struct AC75Buf resp;
 };
 
-extern char empty[] __asm__("d_08355796+2");
-extern char s_cimi[] __asm__("s_08355afc");
-
 int GPhoneSrv_GetState(struct GPhoneSrv *d) __asm__("FUN_0815b32c");
 int GPhoneSrv_IsImsiValid(struct GPhoneSrv *d) __asm__("FUN_0815b3f8");
 char *GPhoneSrv_GetImsi(struct GPhoneSrv *d) __asm__("FUN_0815b434");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_Complete(struct GPhoneSrv *d, struct GPhoneReq *req, struct AC75Buf *p) __asm__("FUN_0815b8ec");
 void AC75_SimCmd(struct AC75 *d, struct GPhoneReq *req, char *at) __asm__("FUN_08169f64") __attribute__((nothrow));
@@ -52,10 +49,10 @@ void AC75_GetImsi(struct AC75 *d, struct GPhoneReq *req)
         resp = &d->resp;
         resp->buf = r->arg.buf;
         resp->len = 0;
-        if (StarRec_PAL_strcmp(imsi, empty) == 0)
+        if (StarRec_PAL_strcmp(imsi, "") == 0)
             GPhoneSrv_Dispatch(d->srv, req, 3, 0);
         else
             GPhoneSrv_Complete(d->srv, r, resp);
     } else
-        AC75_SimCmd(d, req, s_cimi);
+        AC75_SimCmd(d, req, "+CIMI");
 }

@@ -2,7 +2,7 @@
 #include "btstack.h"
 
 void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 struct bt_ldev *bt_ldevFind(unsigned char *addr) __asm__("FUN_081ef764");
 int bt_ldevAdd(struct bt_ldev *src, struct bt_ldev **out) __asm__("FUN_081ef818");
 int FUN_081f0ed4(int i, unsigned char *addr);

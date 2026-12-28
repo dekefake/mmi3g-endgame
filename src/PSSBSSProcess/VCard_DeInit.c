@@ -19,33 +19,22 @@ struct VCard {
     void *gcf124;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("FUN_08048c94");
-int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadDeInit(void **t) __asm__("FUN_08046a58");
-int MsgQueue_DeInit(void **queue) __asm__("FUN_08047900");
-int SysCallMgr_AbortAll(void *m) __asm__("FUN_080490d8");
-int SysCallMgr_DeInit(void **m) __asm__("FUN_08047008");
-int EventMgr_DeInit(void **m) __asm__("FUN_080488a4");
-int GCFMsgMgr_DiscardAll(void *m) __asm__("FUN_08046ae4");
-int GCFMsgMgr_DeInit(void **m) __asm__("FUN_08046d68");
-int StarRec_PAL_MutexDeInit(void **mutex) __asm__("FUN_08046924");
-int StarRec_LL_deInit(void **list) __asm__("FUN_08046be0");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int MsgQueue_SendMsg(void *queue, void *msg, int flags) __asm__("MsgQueue_SendMsg");
+int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadDeInit(void **t) __asm__("StarRec_PAL_ThreadDeInit");
+int MsgQueue_DeInit(void **queue) __asm__("MsgQueue_DeInit");
+int SysCallMgr_AbortAll(void *m) __asm__("SysCallMgr_AbortAll");
+int SysCallMgr_DeInit(void **m) __asm__("SysCallMgr_DeInit");
+int EventMgr_DeInit(void **m) __asm__("EventMgr_DeInit");
+int GCFMsgMgr_DiscardAll(void *m) __asm__("GCFMsgMgr_DiscardAll");
+int GCFMsgMgr_DeInit(void **m) __asm__("GCFMsgMgr_DeInit");
+int StarRec_PAL_MutexDeInit(void **mutex) __asm__("StarRec_PAL_MutexDeInit");
+int StarRec_LL_deInit(void **list) __asm__("StarRec_LL_deInit");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int sVCard_OppObject_ClearAll(struct VCard *v) __asm__("FUN_0804d084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-
-extern const char msg_abortAll[] __asm__("s_08242230");
-extern const char msg_sysCallMgr[] __asm__("s_0824226c");
-extern const char msg_threadWait[] __asm__("s_082422a0");
-extern const char msg_threadDeInit[] __asm__("s_082422e0");
-extern const char msg_listDeInit[] __asm__("s_08242324");
-extern const char msg_msgQueue[] __asm__("s_0824235c");
-extern const char msg_eventMgr[] __asm__("s_08242394");
-extern const char msg_mutexDeInit[] __asm__("s_082423cc");
-extern const char msg_gcfMsgMgr[] __asm__("s_0824240c");
-extern const char msg_strArray[] __asm__("s_0824244c");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int VCard_DeInit(struct VCard **pp) __asm__("FUN_0804c65c");
 
@@ -60,11 +49,11 @@ int VCard_DeInit(struct VCard **pp)
         if (c->sysCallMgr != 0) {
             if (SysCallMgr_AbortAll(c->sysCallMgr) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_abortAll);
+                CDispatcher_SendError2Router(c->owner, "VCard_DeInit(), function call SysCallMgr_AbortAll() failed.");
             }
             if (SysCallMgr_DeInit(&c->sysCallMgr) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_sysCallMgr);
+                CDispatcher_SendError2Router(c->owner, "VCard_DeInit(), de-init system call manager failed");
             }
         }
         if (c->thread != 0) {
@@ -72,42 +61,45 @@ int VCard_DeInit(struct VCard **pp)
                 MsgQueue_SendMsg(c->threadQueue, 0, 0);
             if (StarRec_PAL_ThreadWait(c->thread, 0) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_threadWait);
+                CDispatcher_SendError2Router(c->owner,
+                    "VCard_DeInit(), function call StarRec_PAL_ThreadWait() failed.");
             }
             if (StarRec_PAL_ThreadDeInit(&c->thread) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_threadDeInit);
+                CDispatcher_SendError2Router(c->owner,
+                    "VCard_DeInit(), function call StarRec_PAL_ThreadDeInit() failed.");
             }
         }
         if (c->list != 0) {
             sVCard_OppObject_ClearAll(c);
             if (StarRec_LL_deInit(&c->list) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_listDeInit);
+                CDispatcher_SendError2Router(c->owner, "VCard_Init(), function call StarRec_LL_deInit() failed.");
             }
         }
         if (c->threadQueue != 0 && MsgQueue_DeInit(&c->threadQueue) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_msgQueue);
+            CDispatcher_SendError2Router(c->owner, "VCard_DeInit(), function call MsgQueue_DeInit() failed.");
         }
         if (c->eventMgr != 0 && EventMgr_DeInit(&c->eventMgr) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_eventMgr);
+            CDispatcher_SendError2Router(c->owner, "VCard_DeInit(), function call EventMgr_DeInit() failed.");
         }
         if (c->mutex != 0 && StarRec_PAL_MutexDeInit(&c->mutex) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_mutexDeInit);
+            CDispatcher_SendError2Router(c->owner, "VCard_DeInit(), function call StarRec_PAL_MutexDeInit() failed.");
         }
         if (c->gcfMsgMgr != 0) {
             GCFMsgMgr_DiscardAll(c->gcfMsgMgr);
             if (GCFMsgMgr_DeInit(&c->gcfMsgMgr) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(c->owner, msg_gcfMsgMgr);
+                CDispatcher_SendError2Router(c->owner,
+                    "VCard_DeInit(), function call StarRec_PAL_MutexSignal() failed.");
             }
         }
         if (c->strArray != 0 && GCFStrArray_DeInit(&c->strArray) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(c->owner, msg_strArray);
+            CDispatcher_SendError2Router(c->owner, "VCard_Init(), function call GCFStrArray_DeInit() failed.");
         }
         if (c->gcf120 != 0)
             GCFStruct_FreeGCFStruct(c->gcf120);

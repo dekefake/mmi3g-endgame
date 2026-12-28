@@ -1,12 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int BssFbus_fromStr(const char *s, int *out) __asm__("FUN_08089cdc");
-
-extern const char msg_invalid_param[] __asm__("s_08293fd4");
-extern const char key_result[] __asm__("s_08291108");
-extern const char msg_get_failed[] __asm__("s_08294020");
-extern const char msg_conv_failed[] __asm__("s_08294070");
 
 struct DDResp {
     void *owner;
@@ -27,13 +22,16 @@ int sDD_BssFbusClose_respDataDecompFunc(void *pRespGCFStruct, struct DDResp *pRe
         ret = 2;
     else if (pRespGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pResp->owner, msg_invalid_param);
-    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, key_result, &result) != 0) {
+        CDispatcher_SendError2Router(pResp->owner,
+            "sDD_BssFbusClose_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(pRespGCFStruct, "result", &result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_get_failed);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sDD_BssFbusClose_respDataDecompFunc(), GCFStruct_GetIdentifier(result) failed.");
     } else if (BssFbus_fromStr(result, &pResp->result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_conv_failed);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sDD_BssFbusClose_respDataDecompFunc(), DD_BssFbusResultID() failed.");
     }
     asm volatile ("" : : "r" (busy));
     return ret;

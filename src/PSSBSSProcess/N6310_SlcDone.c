@@ -11,8 +11,6 @@ struct N6310 {
     char f928[4];
 };
 
-extern char *N6310_InitCmds[] __asm__("d_083b2c05+0x69b");
-
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
 int FUN_081a588c(void *seq, char **cmds, void (*cb)(struct N6310 *h), struct N6310 *h, unsigned int delay, unsigned int timeout) __asm__("FUN_081a588c");
 void N6310_InitSeqDone(struct N6310 *h) __asm__("FUN_081766d8");
@@ -21,6 +19,10 @@ int FUN_081a677c(void *t) __asm__("FUN_081a677c");
 int GPhoneSrv_SyncLines(struct GPhoneSrv *s) __asm__("FUN_0815bbd8");
 
 void N6310_SlcDone(struct N6310 *h, int err) __asm__("FUN_0817679c");
+
+char *N6310_InitCmds[] __asm__("d_083b32a0") = {
+    "AT+NREC=0\r", "AT+CMEE=1\r", "AT+CSCS=\"GSM\"\r", "AT+CLIP=1\r", "AT+CCWA=1\r", 0
+};
 
 void N6310_SlcDone(struct N6310 *h, int err)
 {

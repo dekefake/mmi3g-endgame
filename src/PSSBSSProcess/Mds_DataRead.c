@@ -23,7 +23,7 @@ struct Mds {
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(struct Mds *d, unsigned int status), struct Mds *d) __asm__("FUN_081672e4");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 void Mds_DataReadDone(struct Mds *d, unsigned int status) __asm__("FUN_08178d88");
 
 void Mds_DataRead(struct Mds *d, struct GPhoneReq *r) __asm__("FUN_0817a670");

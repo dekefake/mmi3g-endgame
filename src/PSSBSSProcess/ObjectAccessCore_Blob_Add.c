@@ -5,12 +5,12 @@ struct ObjectAccessCore {
     void *mutex;
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 int Unidb_GetTable(void *db, const char *sql, char ***res, int *rows, int *cols, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeTable(char **res) __asm__("FUN_080b4ef8");
 int Unidb_LastInsertRowid(void *db) __asm__("FUN_080b4c08");
@@ -21,18 +21,12 @@ int Unidb_Finalize(void *stmt) __asm__("FUN_080b4dac");
 int Unidb_Reset(void *stmt) __asm__("FUN_080b4dd8");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
 
-extern const char oa_emptySql[] __asm__("d_082e2380");
-extern const char oa_sqlObjectCount[] __asm__("s_082e2580");
-extern const char oa_sqlInsertBlob[] __asm__("s_082e25b4");
-extern const char oa_sqlBlobByRowid[] __asm__("s_082e25f8");
-
 int ObjectAccessCore_Blob_Add(struct ObjectAccessCore *core, int objectId, int type, const void *data, int dataLen,
                               int *const itemId) __asm__("FUN_080c0ddc");
 
 int ObjectAccessCore_Blob_Add(struct ObjectAccessCore *core, int objectId, int type, const void *data, int dataLen,
                               int *const itemId)
 {
-    char sql[512];
     int cols;
     char *err = 0;
     char **res;
@@ -42,8 +36,7 @@ int ObjectAccessCore_Blob_Add(struct ObjectAccessCore *core, int objectId, int t
     int ret = 1;
     int rowid;
 
-    sql[0] = oa_emptySql[0];
-    memset(sql + 1, 0, sizeof(sql) - 1);
+    char sql[512] = "";
     res = 0;
     rows = 0;
     cols = 0;
@@ -61,7 +54,7 @@ int ObjectAccessCore_Blob_Add(struct ObjectAccessCore *core, int objectId, int t
     else if (StarRec_PAL_MutexWait(core->mutex) != 0)
         ret = 7;
     else {
-        StarRec_PAL_sprintf(sql, oa_sqlObjectCount, objectId);
+        StarRec_PAL_sprintf(sql, "select count(*) from OBJECT where OBJECT_PID=%d;", objectId);
         if (Unidb_GetTable(core->db, sql, &res, &rows, &cols, &err) != 0) {
             ret = 8;
             ObjectAccessCore_FreeResult(&err);
@@ -72,7 +65,8 @@ int ObjectAccessCore_Blob_Add(struct ObjectAccessCore *core, int objectId, int t
             ret = 8;
         Unidb_FreeTable(res);
         if (ret == 1) {
-            StarRec_PAL_sprintf(sql, oa_sqlInsertBlob, objectId, type);
+            StarRec_PAL_sprintf(sql, "INSERT INTO BLOB_ITEM (OBJECT_SID,TYPE_ENUM,VALUE) VALUES(%d,%d,?);", objectId,
+                type);
             if (Unidb_Prepare(core->db, sql, StarRec_PAL_strlen(sql), &stmt, &tail) != 0) {
                 ret = 7;
                 ObjectAccessCore_FreeResult(&err);
@@ -95,7 +89,7 @@ int ObjectAccessCore_Blob_Add(struct ObjectAccessCore *core, int objectId, int t
                 ObjectAccessCore_FreeResult(&err);
             }
             if (ret == 1) {
-                StarRec_PAL_sprintf(sql, oa_sqlBlobByRowid, rowid);
+                StarRec_PAL_sprintf(sql, "select OBJ_ITEM_PID from BLOB_ITEM where rowid=%d;", rowid);
                 res = 0;
                 if (Unidb_GetTable(core->db, sql, &res, &rows, &cols, &err) != 0) {
                     ret = 8;

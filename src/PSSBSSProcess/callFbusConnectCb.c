@@ -1,14 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "bssfbus.h"
 
-extern const char msg_resp_header_failed[] __asm__("s_0837bfc4");
-extern const char BSS_FBUS_ERROR_DEFAULT[] __asm__("s_0837bb98");
-extern const char key_address[] __asm__("s_0837bf30");
-extern const char msg_parse_address[] __asm__("s_0837bffc");
-extern const char msg_invalid_instance[] __asm__("s_0837c02c");
-extern const char msg_write_failed[] __asm__("s_0837bf94");
-extern const char key_result[] __asm__("s_0837bb90");
-
 int callFbusConnectCb(struct bssfbus *self, void *req) __asm__("FUN_081c9ad8");
 
 int callFbusConnectCb(struct bssfbus *self, void *req)
@@ -26,22 +18,22 @@ int callFbusConnectCb(struct bssfbus *self, void *req)
     if (fbus_CheckInstance(self, req) != 0) {
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(req, &resp) != 0) {
-        fbus_SendError(self, msg_resp_header_failed);
+        fbus_SendError(self, "callConnectCb(): GCFStruct_CreateRespHeader() failed.");
         ret = 1;
     } else if (fbus_checkGcfHeaderContent(req, self, &handle) != 0) {
-        value = BSS_FBUS_ERROR_DEFAULT;
-    } else if (GCFStruct_GetString(req, key_address, &addr) != 0) {
-        fbus_SendError(self, msg_parse_address);
+        value = "BSS_FBUS_ERROR_DEFAULT";
+    } else if (GCFStruct_GetString(req, "address", &addr) != 0) {
+        fbus_SendError(self, "callConnectCb(): error when parsing BT address.");
     } else {
         inst = &self->instances[*handle - 1];
         if (inst->used == 0) {
-            fbus_SendError(self, msg_invalid_instance);
+            fbus_SendError(self, "callConnectCb(): invalid instance.");
         } else {
             inst->calls[3] = resp;
             msg.type = 1;
             msg.addr = addr;
             if (_io_write(inst->io, &msg, 0) <= 0) {
-                CDispatcher_SendInfo2Router(inst->module->owner, msg_write_failed);
+                CDispatcher_SendInfo2Router(inst->module->owner, "BssIrmc__WT_CB_Connect(): _io_write() failed.");
                 inst->calls[3] = 0;
             } else {
                 sent = 1;
@@ -50,8 +42,8 @@ int callFbusConnectCb(struct bssfbus *self, void *req)
     }
     if (resp != 0 && !sent) {
         if (value == 0)
-            value = BSS_FBUS_ERROR_DEFAULT;
-        if (fbus_sendGCFResp(self, resp, key_result, value) != 0) {
+            value = "BSS_FBUS_ERROR_DEFAULT";
+        if (fbus_sendGCFResp(self, resp, "result", value) != 0) {
             ret = 1;
             GCFStruct_FreeGCFStruct(resp);
         }

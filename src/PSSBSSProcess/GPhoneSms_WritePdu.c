@@ -22,9 +22,6 @@ struct GPhoneSms {
     struct GPhoneSmsReq *req;
 };
 
-extern const char s_ESC[] __asm__("s_0835ac24");
-extern const char s_CTRLZ[] __asm__("s_0835ac28");
-
 int SmsPdu_ToHex(struct SmsPdu *pdu, char *out, unsigned int size) __asm__("FUN_0815a048");
 int GPhoneSrv_Write(struct GPhoneSrv *d, const char *buf, int ch) __asm__("FUN_0815c9bc");
 int GPhoneTask_GetCurrent(void *l, struct GPhoneJob **out) __asm__("FUN_08163820");
@@ -48,7 +45,7 @@ void GPhoneSms_WritePdu(struct GPhoneSms *s)
             goto fail;
         if (GPhoneJob_GetState(s->ownJob) != 0)
             goto fail;
-        if (GPhoneJob_Start(s->ownJob, s_ESC, 5000, 0, 1000, (void *)abort, (void *)abort) != 0)
+        if (GPhoneJob_Start(s->ownJob, "\033", 5000, 0, 1000, (void *)abort, (void *)abort) != 0)
             goto fail;
     } else {
         switch (req->code) {
@@ -63,12 +60,12 @@ void GPhoneSms_WritePdu(struct GPhoneSms *s)
         }
         SmsPdu_ToHex(pdu, buf, sizeof buf);
         GPhoneSrv_Write(s->srv, buf, s->ch);
-        GPhoneSrv_Write(s->srv, s_CTRLZ, s->ch);
+        GPhoneSrv_Write(s->srv, "\032\r", s->ch);
     }
     goto out;
 fail:
     abort = 1;
 out:
     if (abort)
-        GPhoneSrv_Write(s->srv, s_ESC, s->ch);
+        GPhoneSrv_Write(s->srv, "\033", s->ch);
 }

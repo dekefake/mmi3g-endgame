@@ -1,10 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dmldevlist.h"
 
-extern const char dml_vendorUndefined[] __asm__("s_08240704");
-extern const char dml_modelUndefined[] __asm__("s_0824071c");
-extern const char dml_versionUndefined[] __asm__("s_08240730");
-
 int DmlMgrDeviceList_InitDevice(struct DmlMgrDevice *d)
 {
     int ret = 0;
@@ -18,9 +14,9 @@ int DmlMgrDeviceList_InitDevice(struct DmlMgrDevice *d)
         d->nModels = 0;
         for (i = 0; i < 8; i++) {
             StarRec_PAL_memset(&d->models[i], 0, sizeof(struct DmlMgrModel));
-            StarRec_PAL_strcpy(d->models[i].info.vendor, dml_vendorUndefined);
-            StarRec_PAL_strcpy(d->models[i].info.model, dml_modelUndefined);
-            StarRec_PAL_strcpy(d->models[i].info.version, dml_versionUndefined);
+            StarRec_PAL_strcpy(d->models[i].info.vendor, "DML_VENDOR_UNDEFINED");
+            StarRec_PAL_strcpy(d->models[i].info.model, "DML_MODEL_UNDEFINED");
+            StarRec_PAL_strcpy(d->models[i].info.version, "DML_VERSION_UNDEFINED");
         }
         d->nServices = i = 0;
         StarRec_PAL_memset(d->services, 0, sizeof(d->services));

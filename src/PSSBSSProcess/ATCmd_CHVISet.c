@@ -28,8 +28,7 @@ struct ATCtx {
     struct GRemoteCtrl *grc;
 };
 
-#define CHVI_3G ((const char *)0x0830483c)
-#define CHVI_CODES ((const char *const *)0x083b0864)
+#define CHVI_3G "3G"
 
 int AT_ParamCount(void *args, int *count) __asm__("FUN_08158618");
 int AT_ParamType(void *args, int idx, int *type) __asm__("FUN_08158650");
@@ -39,11 +38,15 @@ int AT_Exec(struct ATCtx *at, unsigned int cmd) __asm__("FUN_08114c40");
 int AT_Result(struct ATCtx *at, int rc) __asm__("FUN_08114cec");
 void GRemoteCtrl_LinkSet(struct GRemoteCtrl *grc, int v) __asm__("FUN_08107574");
 int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len) __asm__("FUN_081074e4");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
 
 int ATCmd_CHVISet(struct ATCtx *at, void *args) __asm__("FUN_08115968");
+
+const char *chvi_codes[] __asm__("d_083b0864") = {
+    "3130", "3140", "3150"
+};
 
 int ATCmd_CHVISet(struct ATCtx *at, void *args)
 {
@@ -123,7 +126,7 @@ int ATCmd_CHVISet(struct ATCtx *at, void *args)
             at->cfg->fac = 1;
         else {
             for (len = 0; len <= 2; len++)
-                if (StarRec_PAL_strncmp(CHVI_CODES[len], at->cfg->fea, StarRec_PAL_strlen(CHVI_CODES[len])) == 0)
+                if (StarRec_PAL_strncmp(chvi_codes[len], at->cfg->fea, StarRec_PAL_strlen(chvi_codes[len])) == 0)
                     break;
             if (len > 2) {
                 at->cfg->fac = 1;

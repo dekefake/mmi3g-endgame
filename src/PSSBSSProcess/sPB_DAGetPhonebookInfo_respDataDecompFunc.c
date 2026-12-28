@@ -10,19 +10,11 @@ struct PB_infoResp {
     int result;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int DaResult_fromStr(const char *s, int *out) __asm__("FUN_0805c634");
-int GCFStruct_GetNextFV4Name(void *fields, const char *name, void **fv) __asm__("FUN_08047660");
-int GCFStrArray_AddGcfFvStringList(void *list, void *fv) __asm__("FUN_08048a80");
-
-extern const char msg_badGcf[] __asm__("s_08256a90");
-extern const char key_result[] __asm__("s_082526d4");
-extern const char msg_result[] __asm__("s_08256ae4");
-extern const char msg_resultId[] __asm__("s_08256b48");
-extern const char key_list[] __asm__("s_08252c68");
-extern const char msg_nextFv[] __asm__("s_08256ba4");
-extern const char msg_addList[] __asm__("s_08256c04");
+int GCFStruct_GetNextFV4Name(void *fields, const char *name, void **fv) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStrArray_AddGcfFvStringList(void *list, void *fv) __asm__("GCFStrArray_AddGcfFvStringList");
 
 int sPB_DAGetPhonebookInfo_respDataDecompFunc(struct PB_gcf *gcf, struct PB_infoResp *resp) __asm__("FUN_0805b8a8");
 
@@ -38,20 +30,25 @@ int sPB_DAGetPhonebookInfo_respDataDecompFunc(struct PB_gcf *gcf, struct PB_info
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(resp->owner, msg_badGcf);
-    } else if (GCFStruct_GetIdentifier(gcf, key_result, &ident) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sPB_DAGetPhonebookInfo_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_result);
+        CDispatcher_SendError2Router(resp->owner,
+            "sPB_DAGetPhonebookInfo_respDataDecompFunc(), function call GCFStruct_GetIdentifier(result) failed.");
     } else if (DaResult_fromStr(ident, &resp->result) == 1) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultId);
+        CDispatcher_SendError2Router(resp->owner,
+            "sPB_DAGetPhonebookInfo_respDataDecompFunc(), function call PB_DataAccessResultID() failed.");
     } else if (resp->result == 1) {
-        if (GCFStruct_GetNextFV4Name(gcf->fields, key_list, &fv) != 0) {
+        if (GCFStruct_GetNextFV4Name(gcf->fields, "phonebook_list", &fv) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(resp->owner, msg_nextFv);
+            CDispatcher_SendError2Router(resp->owner,
+                "sPB_DAGetPhonebookInfo_respDataDecompFunc(), function call GCFStruct_GetNextFV4Name() failed.");
         } else if (GCFStrArray_AddGcfFvStringList(resp->list, fv) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(resp->owner, msg_addList);
+            CDispatcher_SendError2Router(resp->owner,
+                "sPB_DAGetPhonebookInfo_respDataDecompFunc(), function call GCFStrArray_AddGcfFvStringList() failed.");
         }
     }
     asm volatile ("" : : "r" (busy));

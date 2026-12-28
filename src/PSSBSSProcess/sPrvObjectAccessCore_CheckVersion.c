@@ -15,11 +15,8 @@ struct OAVersion {
 int Unidb_GetTable(void *db, const char *sql, char ***res, int *rows, int *cols, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeTable(char **res) __asm__("FUN_080b4ef8");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-
-extern const char s_selectVersion[] __asm__("s_082862fc");
-extern const char s_incompatible[] __asm__("s_08286350");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 
 int sPrvObjectAccessCore_CheckVersion(struct OACore *db, const struct OAVersion ver) __asm__("FUN_08079360");
 
@@ -37,7 +34,9 @@ int sPrvObjectAccessCore_CheckVersion(struct OACore *db, const struct OAVersion 
 
     if (db == 0)
         ret = 4;
-    else if (Unidb_GetTable(db->db, s_selectVersion, &table, &nrow, &ncol, &err) != 0) {
+    else if (Unidb_GetTable(db->db,
+        "select MAJOR_VERSION, MINOR_VERSION, REVISION_VERSION from OBJECT_ACCESS_SYS_TABLE", &table, &nrow, &ncol,
+        &err) != 0) {
         ret = 8;
         ObjectAccessCore_FreeResult(&err);
     } else {
@@ -46,7 +45,9 @@ int sPrvObjectAccessCore_CheckVersion(struct OACore *db, const struct OAVersion 
             minor = StarRec_PAL_atoi32(table[ncol + 1]);
             revision = StarRec_PAL_atoi32(table[ncol + 2]);
             if (major != ver.major) {
-                StarRec_PAL_sprintf(msg, s_incompatible, major, minor, revision);
+                StarRec_PAL_sprintf(msg,
+                    "ObjectAccessCore: database incompatible, because database version of file is %d.%d.%d!", major,
+                    minor, revision);
                 if (db->notify != 0)
                     db->notify(db->ctx, 0, msg);
                 ret = 9;

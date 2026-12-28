@@ -39,8 +39,7 @@ struct btl2p_psm {
     unsigned short f8;
 };
 
-extern struct btl2p_svc btl2p_svc __asm__("d_083c16f8");
-extern const unsigned char btl2p_uuids[] __asm__("d_083901a4");
+struct btl2p_svc btl2p_svc __asm__("d_083c16f8");
 
 struct btl2p *btl2p_find(char *h) __asm__("FUN_0820ced4");
 int btl2p_svcSearch(struct btl2p_svc *s, unsigned char a) __asm__("FUN_081f86f8");
@@ -51,6 +50,10 @@ void btl2p_chEvent(unsigned short cid, void *ev) __asm__("FUN_0820d454");
 int bt_l2PsmRegister(struct btl2p_psm *p) __asm__("FUN_08227918");
 int bt_l2Connect(struct btl2p_psm *p, unsigned short psm, int link, int a, unsigned short *cid) __asm__("FUN_08227bec");
 int btl2p_release(struct btl2p *p) __asm__("FUN_0820d128");
+
+const unsigned char btl2p_uuids[28] __asm__("d_083901a4") = {
+    53, 17, 28, 0, 0, 80, 1, 0, 0, 16, 0, 128, 0, 0, 2, 238, 0, 0, 1, 0, 100, 53, 3, 9, 0, 4
+};
 
 void btl2p_event(struct btl2p_ev *e)
 {

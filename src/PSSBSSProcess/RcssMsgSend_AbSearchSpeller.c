@@ -1,34 +1,33 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssAbSearchSpeller {
     int mode;
     char character[1];
 };
 
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
 void *GcfClient_GetGcfStruct(struct RcssSrv *s, const char *dst) __asm__("FUN_080fd22c");
 const char *RcssEnum_ToName(const struct RcssEnum *t, int value) __asm__("FUN_08107bb0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int RemoteCtrl_SendGcfMsg(struct RcssSrv *s, void *gcf) __asm__("FUN_080fd3e0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int RcssMsgSend_AbSearchSpeller(struct RcssSrv *s, struct RcssAbSearchSpeller *sp) __asm__("FUN_0811334c");
 
-extern const struct RcssEnum Rcss_abSpellerModeEnum[] __asm__("d_08303f70");
-extern const char msg_assNoServer[] __asm__("s_083025d4");
-extern const char msg_assParam[] __asm__("s_08302610");
-extern const char sfx_abSearchSpeller[] __asm__("s_082f4a10");
-extern const char msg_assNoGcf[] __asm__("s_08302640");
-extern const char msg_assModeType[] __asm__("s_08302670");
-extern const char id_spellerMode[] __asm__("s_083026ac");
-extern const char msg_assMode[] __asm__("s_083026bc");
-extern const char id_character[] __asm__("s_08302700");
-extern const char msg_assCharacter[] __asm__("s_0830270c");
-extern const char msg_assSend[] __asm__("s_0830274c");
+const struct RcssEnum Rcss_abSpellerModeEnum[] __asm__("d_08303f70") = {
+    { 0, "SPELLER_ADD" },
+    { 1, "SPELLER_REMOVE" },
+    { 2, "SPELLER_FLUSH" },
+    { 3, "SPELLER_REPLACE" },
+    { 0 },
+};
 
 int RcssMsgSend_AbSearchSpeller(struct RcssSrv *s, struct RcssAbSearchSpeller *sp)
 {
@@ -40,38 +39,40 @@ int RcssMsgSend_AbSearchSpeller(struct RcssSrv *s, struct RcssAbSearchSpeller *s
     if (s == 0)
         return 0;
     if (s->server == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_assNoServer);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbSearchSpeller: No BTHS server started yet!");
         ok = 0;
     } else if (sp == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_assParam);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbSearchSpeller: Parameter error!");
         ok = 0;
     }
     if (ok == 0)
         return 0;
     StarRec_PAL_strcpy(dst, s->server);
-    StarRec_PAL_strcat(dst, sfx_abSearchSpeller);
+    StarRec_PAL_strcat(dst, "_AB_SearchSpeller");
     gcf = GcfClient_GetGcfStruct(s, dst);
     if (gcf == 0) {
         if (s != 0)
-            CDispatcher_SendError2Router(s->owner, msg_assNoGcf);
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbSearchSpeller: Got no GCFStruct!");
         ok = 0;
     } else {
         mode = RcssEnum_ToName(Rcss_abSpellerModeEnum, sp->mode);
         if (mode == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_assModeType);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbSearchSpeller: Not a valid AB_SPELLER_MODE");
             ok = 0;
-        } else if (GCFStruct_AppendIdentFV(gcf, id_spellerMode, mode) != 0) {
+        } else if (GCFStruct_AppendIdentFV(gcf, "speller_mode", mode) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_assMode);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgSend_AbSearchSpeller: Error appending data AB_SPELLER_MODE.");
             ok = 0;
-        } else if (GCFStruct_AppendStringFV(gcf, id_character, sp->character) != 0) {
+        } else if (GCFStruct_AppendStringFV(gcf, "character", sp->character) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_assCharacter);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgSend_AbSearchSpeller: Error appending data AB_CHARACTER.");
             ok = 0;
         } else if (RemoteCtrl_SendGcfMsg(s, gcf) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_assSend);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_AbSearchSpeller: Unable to send message!");
             ok = 0;
         }
         if (ok == 0)

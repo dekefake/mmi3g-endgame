@@ -36,8 +36,6 @@ struct smlc_cmdName {
     const char *name;
 };
 
-extern struct smlc_cmdName smlc_cmdNames[] __asm__("d_082e44cc");
-
 void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
 unsigned short bt_os_strlen(const char *s) __asm__("FUN_081d5cac");
 void wbxml_StrSetUInt(struct wbxml_in *s, unsigned int v) __asm__("FUN_080da144");
@@ -45,6 +43,83 @@ int smlc_DispatchCmd(void *ctx, struct smlc_stCmd *c, unsigned short status) __a
 void smlc_ItemFree(void *item) __asm__("FUN_080d91e8");
 
 struct smlc_stItem *smlc_ItemStatus(struct smlc_stCmd *cmd, unsigned short status) __asm__("FUN_080d92d0");
+
+const struct smlc_cmdName smlc_cmdNames[] __asm__("d_082e44cc") = {
+    { 5920, "LocURI" },
+    { 3872, "Data" },
+    { 2848, "CmdID" },
+    { 0x2720, "Source" },
+    { 3104, "CmdRef" },
+    { 7200, "MsgRef" },
+    { 2592, "Cmd" },
+    { 0x2920, "Status" },
+    { 0x2e20, "Target" },
+    { 0x1a20, "Meta" },
+    { 0x2820, "SourceRef" },
+    { 0x2f20, "TargetRef" },
+    { 0x1420, "Item" },
+    { 0x1b20, "MsgID" },
+    { 0x2520, "SessionID" },
+    { 11040, "SyncBody" },
+    { 0x2c20, "SyncHdr" },
+    { 0x2d20, "SyncML" },
+    { 0x3120, "VerDTD" },
+    { 0x3220, "VerProto" },
+    { 4640, "Final" },
+    { 0x2a20, "Sync" },
+    { 1312, "Add" },
+    { 0x1020, "Delete" },
+    { 0x2020, "Replace" },
+    { 1568, "Alert" },
+    { 2336, "Chal" },
+    { 3616, "Cred" },
+    { 0x1320, "Get" },
+    { 0x1520, "Lang" },
+    { 0x1620, "LocName" },
+    { 0x1d20, "NoResp" },
+    { 0x1e20, "NoResults" },
+    { 0x1f20, "Put" },
+    { 8480, "RespURI" },
+    { 0x2220, "Results" },
+    { 0x3320, "NumberOfChanges" },
+    { 0x3420, "MoreData" },
+    { 9760, "SftDel" },
+    { 1824, "Archive" },
+    { 2080, "Atomic" },
+    { 0x2420, "Sequence" },
+    { 3360, "Copy" },
+    { 0x1120, "Exec" },
+    { 0x2320, "Search" },
+    { 0x1820, "Map" },
+    { 0x1920, "MapItem" },
+    { 13600, "Field" },
+    { 0x3620, "Filter" },
+    { 0x3720, "Record" },
+    { 0x3820, "FilterType" },
+    { 0x3920, "SourceParent" },
+    { 14880, "TargetParent" },
+    { 0x3b20, "Move" },
+    { 0x3c20, "Correlator" },
+    { 1313, "Anchor" },
+    { 1825, "Format" },
+    { 2593, "Last" },
+    { 3873, "Next" },
+    { 0x1221, "Size" },
+    { 0x1321, "Type" },
+    { 0x1021, "NextNonce" },
+    { 3105, "MaxMsgSize" },
+    { 0x1521, "MaxObjSize" },
+    { 1569, "EMI" },
+    { 2081, "FreeID" },
+    { 2337, "FreeMem" },
+    { 2849, "Mark" },
+    { 3361, "Mem" },
+    { 3617, "MetInf" },
+    { 0x1121, "SharedMem" },
+    { 0x1421, "Version" },
+    { 0x1621, "FieldLevel" },
+    { 0 },
+};
 
 struct smlc_stItem *smlc_ItemStatus(struct smlc_stCmd *cmd, unsigned short status)
 {

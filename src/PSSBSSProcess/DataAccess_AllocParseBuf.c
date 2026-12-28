@@ -5,22 +5,13 @@ struct DataAccess {
     void *strCodecMgr;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int DataAccess_StrCodecString(int codec, const char **out) __asm__("FUN_08062670");
 int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const char *src, unsigned int srcLen, char *dst,
-                              unsigned int *dstLen) __asm__("FUN_08047a34");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-
-extern const char msg_badDataBuf[] __asm__("s_08266a80");
-extern const char msg_badParseBuf[] __asm__("s_08266ab4");
-extern const char msg_badParseLen[] __asm__("s_08266aec");
-extern const char msg_codecFailed[] __asm__("s_08266b24");
-extern const char msg_callocFailed[] __asm__("s_08266b74");
-extern const char msg_encodeFailed[] __asm__("s_08266bbc");
-extern const char msg_tooSmall[] __asm__("s_08266c0c");
-extern const char msg_memcpyFailed[] __asm__("s_08266c48");
+                              unsigned int *dstLen) __asm__("StarRec_StrCodecMgrDecode");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
 
 int DataAccess_AllocParseBuf(struct DataAccess *m, int codec, const char *pDataBuf, unsigned int len, char **ppParseBuf,
                              unsigned int *pParseLen) __asm__("FUN_080635d0");
@@ -39,33 +30,38 @@ int DataAccess_AllocParseBuf(struct DataAccess *m, int codec, const char *pDataB
         ret = 1;
     else if (pDataBuf == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badDataBuf);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_AllocParseBuf(), Ptr (pDataBuf) invalid.");
     } else if (ppParseBuf == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badParseBuf);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_AllocParseBuf(), Ptr (ppParseBuf) invalid.");
     } else if (pParseLen == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badParseLen);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_AllocParseBuf(), Ptr (pParseLen) invalid.");
     } else if (DataAccess_StrCodecString(codec, &codecStr) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_codecFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "DataAccess_AllocParseBuf(): function call DataAccess_StrCodecString() failed.");
     } else if (StarRec_StrCodecMgrEncode(m->strCodecMgr, codecStr, pDataBuf, len, 0, &parseLen) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_encodeFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "DataAccess_AllocParseBuf(): function call StarRec_StrCodecMgrEncode() failed.");
     } else if ((buf = internStarRec_PAL_calloc(parseLen + 1, 1)) == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_callocFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "DataAccess_AllocParseBuf(): function call StarRec_PAL_calloc() failed.");
     } else if (codec == 0) {
         if (StarRec_StrCodecMgrEncode(m->strCodecMgr, codecStr, pDataBuf, len, buf, &parseLen) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_encodeFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "DataAccess_AllocParseBuf(): function call StarRec_StrCodecMgrEncode() failed.");
         }
     } else if (len > parseLen) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_tooSmall);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_AllocParseBuf(): Buffer (pParseBuf) to small.");
     } else if (StarRec_PAL_memcpy(buf, pDataBuf, len) == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_memcpyFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "DataAccess_AllocParseBuf(): function call StarRec_PAL_memcpy() failed.");
     }
     if (ret != 0) {
         *ppParseBuf = 0;

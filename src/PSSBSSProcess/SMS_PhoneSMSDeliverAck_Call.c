@@ -12,52 +12,44 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sSMS_PhoneSMSDeliverAck_respDataDecompFunc(void *gcf, int *resp) __asm__("FUN_08097600");
-
-extern const char d_082aa541[] __asm__("d_082aa541");
-extern const char msg_badResult[] __asm__("s_082acd88");
-extern const char str_sysCall[] __asm__("s_082acdcc");
-extern const char msg_tooLong[] __asm__("s_082acde0");
-extern const char msg_initFailed[] __asm__("s_082ace38");
-extern const char msg_timeout[] __asm__("s_082ace90");
-extern const char msg_sendFailed[] __asm__("s_082acec4");
 
 int SMS_PhoneSMSDeliverAck_Call(struct SMS *m, int *pResult) __asm__("FUN_080974bc");
 
 int SMS_PhoneSMSDeliverAck_Call(struct SMS *m, int *pResult)
 {
     struct SysCallResp sc = {0};
-    char name[128];
+    char name[128] = "";
     int resp;
     int ret = 0;
 
-    name[0] = d_082aa541[3];
-    memset(name + 1, 0, sizeof(name) - 1);
     if (m == 0)
         ret = 2;
     else if (pResult == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(m->owner, msg_badResult);
+        CDispatcher_SendError2Router(m->owner, "SMS_PhoneSMSDeliverAck_Call(), invalid parameter \"pPhoneResult\".");
     } else {
         resp = 0;
-        if (StarRec_PAL_strlen(m->prefix) + StarRec_PAL_strlen(str_sysCall) > 127) {
+        if (StarRec_PAL_strlen(m->prefix) + StarRec_PAL_strlen("_SMS_DeliverAck ") > 127) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_tooLong);
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_PhoneSMSDeliverAck_Call(), system call name for <phone>_SMS_DeliverAck  too long.");
         } else {
             StarRec_PAL_strcpy(name, m->prefix);
-            StarRec_PAL_strcat(name, str_sysCall);
+            StarRec_PAL_strcat(name, "_SMS_DeliverAck ");
             if (SysCallMgr_InitSysCallRespData(&sc, m->router, name, 0, 0, &resp,
                                                sSMS_PhoneSMSDeliverAck_respDataDecompFunc) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_initFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "SMS_PhoneSMSDeliverAck_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             } else {
                 ret = SysCallMgr_Send(m->sysCallMgr, &sc, 30);
                 switch (ret) {
@@ -65,10 +57,11 @@ int SMS_PhoneSMSDeliverAck_Call(struct SMS *m, int *pResult)
                     *pResult = resp;
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(m->owner, msg_timeout);
+                    CDispatcher_SendError2Router(m->owner, "SMS_PhoneSMSDeliverAck_Call(), system call timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "SMS_PhoneSMSDeliverAck_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

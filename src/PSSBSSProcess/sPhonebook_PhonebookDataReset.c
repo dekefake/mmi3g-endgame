@@ -15,9 +15,7 @@ struct PbPhonebookData {
     int f20;
 };
 
-extern const char msg_invalid[] __asm__("s_0824c930");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 int sPhonebook_PhonebookDataReset(struct Phonebook *pb, struct PbPhonebookData *d) __asm__("FUN_0805350c");
 
@@ -27,7 +25,8 @@ int sPhonebook_PhonebookDataReset(struct Phonebook *pb, struct PbPhonebookData *
 
     if (pb != 0) {
         if (d == 0)
-            CDispatcher_SendError2Router(pb->owner, msg_invalid);
+            CDispatcher_SendError2Router(pb->owner,
+                "sPhonebook_PhonebookDataReset(), invalid parameter \"pPhonebookData\".");
         else {
             d->f0c = -1;
             d->f10 = 0;

@@ -19,14 +19,6 @@ struct SieHfp {
     char atseq[4];
 };
 
-extern char *SieHfp_SmsCmds1[] __asm__("d_083b46e8");
-extern char *SieHfp_CnmiCmds[] __asm__("d_083b4710");
-extern char *s_cnmi0 __asm__("d_083b470c");
-extern char *s_cnmi2 __asm__("d_083b4708");
-extern char *s_cnmi3 __asm__("d_083b4704");
-extern const char s_at[] __asm__("s_08357fe0");
-extern const char s_cnmi[] __asm__("s_08357fec");
-
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
 int FUN_081a3048(void *t, int a, int b, int c) __asm__("FUN_081a3048");
@@ -37,11 +29,27 @@ int FUN_081a3538(void *t, int a) __asm__("FUN_081a3538");
 int FUN_081a3800(void *t, int a) __asm__("FUN_081a3800");
 int GPhoneSrv_GetState(struct GPhoneSrv *d) __asm__("FUN_0815b32c");
 struct GPhoneSrvType *GPhoneSrv_GetType(struct GPhoneSrv *d) __asm__("FUN_0815b37a");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
 int FUN_081a588c(void *seq, char **cmds, void (*cb)(struct SieHfp *h), struct SieHfp *h, unsigned int delay, unsigned int timeout) __asm__("FUN_081a588c");
 void SieHfp_InfoSeqDone(struct SieHfp *h) __asm__("FUN_08188340");
 
 void SieHfp_InitSeqDone(struct SieHfp *h) __asm__("FUN_081883c8");
+
+char *SieHfp_SmsCmds1[] __asm__("d_083b46e8") = {
+    "AT+CSCS=\"UCS2\"\r", "AT+CLIP=1\r", "AT+CCWA=1\r", "AT+CMGF=0\r", "AT+CPMS=\"SM\",\"SM\",\"ME\"\r",
+    "AT+CNMI=1,1\r", 0
+};
+
+char *s_cnmi3 __asm__("d_083b4704") = "AT+CNMI=1,3\r";
+
+char *s_cnmi2 __asm__("d_083b4708") = "AT+CNMI=1,2\r";
+
+char *s_cnmi0 __asm__("d_083b470c") = "AT+CNMI=1,0\r";
+
+char *SieHfp_CnmiCmds[] __asm__("d_083b4710") = {
+    "AT+CSCS=\"UCS2\"\r", "AT+CLIP=1\r", "AT+CCWA=1\r", "AT+CMGF=0\r", "AT+CPMS=\"SM\",\"SM\",\"ME\"\r",
+    "AT+CSMS=1\r", "AT+CNMI=1,1\r", 0
+};
 
 void SieHfp_InitSeqDone(struct SieHfp *h)
 {
@@ -52,14 +60,14 @@ void SieHfp_InitSeqDone(struct SieHfp *h)
         GPhoneSrv_SetSimState(h->srv, 5);
         GPhoneInd_QueryCIND(h->ind, 1, 350, 5000);
         FUN_081a23e0(h->clcc, 1, 300, 5000, 0);
-        GPhoneAtReq_Set(h->at, 1, 300, 5000, s_at);
+        GPhoneAtReq_Set(h->at, 1, 300, 5000, "AT+CPAS\r");
         FUN_081a3048(h->pin, 0, 150, 5000);
         FUN_081a3538(h->creg, 1);
         FUN_081a3800(h->csq, 1);
     }
     if (GPhoneSrv_GetState(h->srv) == 2) {
         if (GPhoneSrv_GetType(p->srv)->sms != 1) {
-            for (i = 0; SieHfp_CnmiCmds[i] != 0 && StarRec_PAL_strncmp(SieHfp_CnmiCmds[i], s_cnmi, 7) != 0; i++)
+            for (i = 0; SieHfp_CnmiCmds[i] != 0 && StarRec_PAL_strncmp(SieHfp_CnmiCmds[i], "AT+CNMI", 7) != 0; i++)
                 ;
             if (SieHfp_CnmiCmds[i] != 0) {
                 switch (GPhoneSrv_GetType(p->srv)->sms) {

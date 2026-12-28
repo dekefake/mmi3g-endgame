@@ -5,7 +5,7 @@ struct GPhoneLoaderMap {
     void *arg;
 };
 
-extern struct GPhoneLoaderMap loader_vendors[] __asm__("d_083a0907+70221");
+extern struct GPhoneLoaderMap loader_vendors[] __asm__("d_083b1b54");
 
 int GPhoneLoader_MapVendor(int key, struct GPhoneLoaderMap **out) __asm__("FUN_081631a8");
 int GPhoneLoader_MapModel(int key, struct GPhoneLoaderMap *in, void **out) __asm__("FUN_081631c0");

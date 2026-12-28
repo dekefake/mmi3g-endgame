@@ -8,7 +8,7 @@ struct GPhoneClcc {
     unsigned char *feat;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneAtReq_Init(void *at, void *timer, int (*cb)(void *, int), void *ctx) __asm__("FUN_08167ba4");
 int GPhoneClcc_AtCheck(void *ctx, int res) __asm__("FUN_081a246c");
 

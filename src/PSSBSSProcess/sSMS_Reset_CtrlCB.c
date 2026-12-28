@@ -1,9 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-
-extern const char msg_invalid_param[] __asm__("s_082af890");
-extern const char msg_invalid_type[] __asm__("s_082af8cc");
-extern const char msg_invalid_ctrl[] __asm__("s_082af8f8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 struct SMS {
     void *owner;
@@ -19,13 +15,13 @@ int sSMS_Reset_CtrlCB(struct SMS *self, int *pCallGCFStruct)
         ret = 1;
     else if (pCallGCFStruct == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_param);
+        CDispatcher_SendError2Router(self->owner, "sSMS_Reset_CtrlCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (pCallGCFStruct[0] != 5) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_type);
+        CDispatcher_SendError2Router(self->owner, "sSMS_Reset_CtrlCB(), invalid message type.");
     } else if (pCallGCFStruct[1] != 12) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_ctrl);
+        CDispatcher_SendError2Router(self->owner, "sSMS_Reset_CtrlCB(), invalid control type.");
     }
     return ret;
 }

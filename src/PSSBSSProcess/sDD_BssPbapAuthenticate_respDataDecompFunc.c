@@ -4,13 +4,9 @@ struct DDResp {
     int result;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("FUN_08048620");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("GCFStruct_GetIdentifier");
 int DD_GetBssPbapResultID(const char *s, int *out) __asm__("FUN_08089d84");
-
-extern const char key_result[] __asm__("s_08291108");
-extern const char msg_ident_failed[] __asm__("s_08297d2c");
-extern const char msg_result_failed[] __asm__("s_08297d90");
 
 int sDD_BssPbapAuthenticate_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_08089620");
 
@@ -24,12 +20,14 @@ int sDD_BssPbapAuthenticate_respDataDecompFunc(void *pRespGCFStruct, void *pData
         ret = 2;
     else if (pResp == 0)
         ret = 2;
-    else if (GCFStruct_GetIdentifier(pRespGCFStruct, key_result, &result) != 0) {
+    else if (GCFStruct_GetIdentifier(pRespGCFStruct, "result", &result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_ident_failed);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sDD_BssPbapAuthenticate_respDataDecompFunc(), function call GCFStruct_GetIdentifier(result) failed.");
     } else if (DD_GetBssPbapResultID(result, &pResp->result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pResp->owner, msg_result_failed);
+        CDispatcher_SendError2Router(pResp->owner,
+            "sDD_BssPbapAuthenticate_respDataDecompFunc(), function call DD_GetBssPbapResultID() failed.");
     }
     return ret;
 }

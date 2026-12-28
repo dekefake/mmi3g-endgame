@@ -44,11 +44,11 @@ struct GPhoneSrv {
     struct GPhoneReq cur;
 };
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 int GPhone_Dispatch(void *g, struct GPhoneReq *req, int status, int arg) __asm__("FUN_08158dd4");
 GPhoneSrvHandler GPhoneSrv_FindHandler(int code, struct GPhoneSrvHandlerEntry *t) __asm__("FUN_0815aac4");
 
-extern struct GPhoneSrvHandlerEntry gphonedev_handlers[] __asm__("d_083a0907+69893");
+extern struct GPhoneSrvHandlerEntry gphonedev_handlers[] __asm__("d_083b1a0c");
 
 int GPhoneSrv_Process(struct GPhoneSrv *d, struct GPhoneReq *req) __asm__("FUN_0815cd1c");
 

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GPhoneSrv;
 
 struct GPhoneFeat {
@@ -8,7 +8,7 @@ struct GPhoneFeat {
     struct GPhoneSrv *srv;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 int GPhoneFeat_Init(struct GPhoneFeat *f, const unsigned char *flags, struct GPhoneSrv *srv) __asm__("FUN_081a6708");
 int GPhoneFeat_DeInit(struct GPhoneFeat *f) __asm__("FUN_081a6754");

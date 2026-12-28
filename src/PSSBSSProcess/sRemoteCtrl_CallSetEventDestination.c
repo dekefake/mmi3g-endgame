@@ -9,28 +9,16 @@ struct GcfSrv {
     char *eventDest;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(struct GcfMsg *msg, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetString(struct GcfMsg *msg, const char *name, char **value) __asm__("FUN_08048268");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(struct GcfMsg *msg, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetString(struct GcfMsg *msg, const char *name, char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int RemoteCtrl_SendGCFResp(struct GcfSrv *c, void *gcf, const char *ident, const char *value) __asm__("FUN_080fd4f0");
 int sRemoteCtrl_CallSetEventDestination(void *handle, struct GcfMsg *msg) __asm__("FUN_080fe440");
-
-extern const char str_bthsResultOk[] __asm__("s_082ece0c");
-extern const char str_bthsResultParamError[] __asm__("s_082ecf3c");
-extern const char str_result[] __asm__("s_082ecca4");
-extern const char str_destination[] __asm__("s_082ecee0");
-extern const char msg_sedInvalid[] __asm__("s_082ece1c");
-extern const char msg_sedType[] __asm__("s_082ece54");
-extern const char msg_sedRespHeader[] __asm__("s_082ece94");
-extern const char msg_sedGetString[] __asm__("s_082eceec");
-extern const char msg_sedCalloc[] __asm__("s_082ecf58");
-extern const char msg_sedStrcpy[] __asm__("s_082ecf9c");
-extern const char msg_sedSendResp[] __asm__("s_082ecfe0");
 
 int sRemoteCtrl_CallSetEventDestination(void *handle, struct GcfMsg *msg)
 {
@@ -38,42 +26,47 @@ int sRemoteCtrl_CallSetEventDestination(void *handle, struct GcfMsg *msg)
     struct GcfSrv *c;
     char *dest = 0;
     void *resp = 0;
-    const char *result = str_bthsResultOk;
+    const char *result = "BTHS_RESULT_OK";
 
     if (handle == 0) {
         failed = 1;
     } else {
         c = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(c->owner, msg_sedInvalid);
+            CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_CallSetEventDestination(): invalid message.");
             failed = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(c->owner, msg_sedType);
+            CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_CallSetEventDestination(): invalid message type.");
             failed = 1;
         } else {
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(c->owner, msg_sedRespHeader);
+                CDispatcher_SendError2Router(c->owner,
+                    "sRemoteCtrl_CallSetEventDestination(): GCFStruct_CreateRespHeader() failed.");
                 failed = 1;
-            } else if (GCFStruct_GetString(msg, str_destination, &dest) != 0) {
-                CDispatcher_SendError2Router(c->owner, msg_sedGetString);
-                result = str_bthsResultParamError;
+            } else if (GCFStruct_GetString(msg, "destination", &dest) != 0) {
+                CDispatcher_SendError2Router(c->owner,
+                    "sRemoteCtrl_CallSetEventDestination(): GCFStruct_GetString(destination) failed.");
+                result = "BTHS_RESULT_PARAMETER_ERROR";
             } else {
                 internStarRec_PAL_free(c->eventDest);
                 c->eventDest = 0;
                 if (*dest != 0) {
                     c->eventDest = internStarRec_PAL_calloc(StarRec_PAL_strlen(dest) + 1, 1);
                     if (c->eventDest == 0) {
-                        CDispatcher_SendError2Router(c->owner, msg_sedCalloc);
+                        CDispatcher_SendError2Router(c->owner,
+                            "sRemoteCtrl_CallSetEventDestination(): StarRec_PAL_calloc() failed.");
                         failed = 1;
                     } else if (StarRec_PAL_strcpy(c->eventDest, dest) == 0) {
-                        CDispatcher_SendError2Router(c->owner, msg_sedStrcpy);
+                        CDispatcher_SendError2Router(c->owner,
+                            "sRemoteCtrl_CallSetEventDestination(): StarRec_PAL_strcpy() failed.");
                         failed = 1;
                     }
                 }
             }
             if (failed == 0) {
-                if (RemoteCtrl_SendGCFResp(c, resp, str_result, result) != 0) {
-                    CDispatcher_SendError2Router(c->owner, msg_sedSendResp);
+                if (RemoteCtrl_SendGCFResp(c, resp, "result", result) != 0) {
+                    CDispatcher_SendError2Router(c->owner,
+                        "sRemoteCtrl_CallSetEventDestination(): RemoteCtrl_SendGCFResp () failed.");
                     GCFStruct_FreeGCFStruct(resp);
                     internStarRec_PAL_free(c->eventDest);
                     c->eventDest = 0;

@@ -7,47 +7,23 @@ struct DeviceData {
     int availability;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("FUN_08048268");
-int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int EventMgr_DeRegisterEvent(void *mgr, const char *ev, const char *dest) __asm__("FUN_08047e40");
-int EventMgr_RegisterEvent(void *mgr, const char *ev, const char *dest) __asm__("FUN_080476ec");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int EventMgr_DeRegisterEvent(void *mgr, const char *ev, const char *dest) __asm__("EventMgr_DeRegisterEvent");
+int EventMgr_RegisterEvent(void *mgr, const char *ev, const char *dest) __asm__("EventMgr_RegisterEvent");
 int DeviceData_Common_SysCallResp(struct DeviceData *m, void *resp, const char *name, const char *value)
     __asm__("FUN_0808a3b8");
 int DD_Availability_EventV2(struct DeviceData *m, int value) __asm__("FUN_08084b54");
-
-extern const char str_systemError[] __asm__("s_0829bce8");
-extern const char msg_noCall[] __asm__("s_0829d50c");
-extern const char msg_badType[] __asm__("s_0829d560");
-extern const char msg_respFailed[] __asm__("s_0829d5a4");
-extern const char str_destination[] __asm__("s_0829adf4");
-extern const char str_parameterError[] __asm__("s_0829ba40");
-extern const char msg_getString[] __asm__("s_0829d604");
-extern const char msg_badLength[] __asm__("s_0829d660");
-extern const char str_evAvail[] __asm__("s_0829d6c0");
-extern const char msg_deregAvail[] __asm__("s_0829d6d0");
-extern const char msg_regAvail[] __asm__("s_0829d748");
-extern const char str_evEntries[] __asm__("s_0829d7c0");
-extern const char msg_deregEntries[] __asm__("s_0829d7d8");
-extern const char msg_regEntries[] __asm__("s_0829d858");
-extern const char str_evCallStack[] __asm__("s_0829d8d4");
-extern const char msg_deregCallStack[] __asm__("s_0829d8f0");
-extern const char msg_regCallStack[] __asm__("s_0829d974");
-extern const char str_evAuth[] __asm__("s_0829d9f4");
-extern const char msg_deregAuth[] __asm__("s_0829da10");
-extern const char msg_regAuth[] __asm__("s_0829da94");
-extern const char str_resultOk[] __asm__("s_0829db18");
-extern const char str_result[] __asm__("s_0829bd9c");
-extern const char msg_sendFailed[] __asm__("s_0829db28");
 
 int sDeviceData_SetEventDestination_SysCallCB(struct DeviceData *m, int *call) __asm__("FUN_0808b308");
 
 int sDeviceData_SetEventDestination_SysCallCB(struct DeviceData *m, int *call)
 {
     int ret = 0;
-    const char *result = str_systemError;
+    const char *result = "DD_RESULT_SYSTEM_ERROR";
     void *resp = 0;
     const char *dest = 0;
 
@@ -55,52 +31,65 @@ int sDeviceData_SetEventDestination_SysCallCB(struct DeviceData *m, int *call)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_SetEventDestination_SysCallCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (*call != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sDeviceData_SetEventDestination_SysCallCB(), invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_SetEventDestination_SysCallCB(), function call GCFStruct_CreateRespHeader() failed.");
     } else {
-        if (GCFStruct_GetString(call, str_destination, &dest) != 0) {
+        if (GCFStruct_GetString(call, "destination", &dest) != 0) {
             ret = 1;
-            result = str_parameterError;
-            CDispatcher_SendError2Router(m->owner, msg_getString);
+            result = "DD_RESULT_PARAMETER_ERROR";
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_SetEventDestination_SysCallCB(), function call GCFStruct_GetString() failed.");
         } else if (StarRec_PAL_strlen(dest) == 0) {
             ret = 1;
-            result = str_parameterError;
-            CDispatcher_SendError2Router(m->owner, msg_badLength);
-        } else if (EventMgr_DeRegisterEvent(m->eventMgr, str_evAvail, dest) != 0) {
+            result = "DD_RESULT_PARAMETER_ERROR";
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_SetEventDestination_SysCallCB(), invalid string length of parameter destination.");
+        } else if (EventMgr_DeRegisterEvent(m->eventMgr, "DD_AVAILABILITY", dest) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_deregAvail);
-        } else if (EventMgr_RegisterEvent(m->eventMgr, str_evAvail, dest) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_SetEventDestination_SysCallCB(), function call EventMgr_DeRegisterEvent() for event DD_AVAILABILITY failed.");
+        } else if (EventMgr_RegisterEvent(m->eventMgr, "DD_AVAILABILITY", dest) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_regAvail);
-        } else if (EventMgr_DeRegisterEvent(m->eventMgr, str_evEntries, dest) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_SetEventDestination_SysCallCB(), function call EventMgr_RegisterEvent() for event DD_AVAILABILITY failed.");
+        } else if (EventMgr_DeRegisterEvent(m->eventMgr, "DD_DOWNLOADED_ENTRIES", dest) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_deregEntries);
-        } else if (EventMgr_RegisterEvent(m->eventMgr, str_evEntries, dest) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_SetEventDestination_SysCallCB(), function call EventMgr_DeRegisterEvent() for event DD_DOWNLOADED_ENTRIES failed.");
+        } else if (EventMgr_RegisterEvent(m->eventMgr, "DD_DOWNLOADED_ENTRIES", dest) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_regEntries);
-        } else if (EventMgr_DeRegisterEvent(m->eventMgr, str_evCallStack, dest) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_SetEventDestination_SysCallCB(), function call EventMgr_RegisterEvent() for event DD_DOWNLOADED_ENTRIES failed.");
+        } else if (EventMgr_DeRegisterEvent(m->eventMgr, "DD_SIMU_CALLSTACK_CHANGED", dest) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_deregCallStack);
-        } else if (EventMgr_RegisterEvent(m->eventMgr, str_evCallStack, dest) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_SetEventDestination_SysCallCB(), function call EventMgr_DeRegisterEvent() for event DD_SIMU_CALLSTACK_CHANGED failed.");
+        } else if (EventMgr_RegisterEvent(m->eventMgr, "DD_SIMU_CALLSTACK_CHANGED", dest) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_regCallStack);
-        } else if (EventMgr_DeRegisterEvent(m->eventMgr, str_evAuth, dest) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_SetEventDestination_SysCallCB(), function call EventMgr_RegisterEvent() for event DD_SIMU_CALLSTACK_CHANGED failed.");
+        } else if (EventMgr_DeRegisterEvent(m->eventMgr, "DD_AUTHENTICATION_REQUIRED", dest) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_deregAuth);
-        } else if (EventMgr_RegisterEvent(m->eventMgr, str_evAuth, dest) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_SetEventDestination_SysCallCB(), function call EventMgr_DeRegisterEvent() for event DD_AUTHENTICATION_REQUIRED failed.");
+        } else if (EventMgr_RegisterEvent(m->eventMgr, "DD_AUTHENTICATION_REQUIRED", dest) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_regAuth);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_SetEventDestination_SysCallCB(), function call EventMgr_RegisterEvent() for event DD_AUTHENTICATION_REQUIRED failed.");
         } else
-            result = str_resultOk;
-        if (DeviceData_Common_SysCallResp(m, resp, str_result, result) == 1) {
+            result = "DD_RESULT_OK";
+        if (DeviceData_Common_SysCallResp(m, resp, "result", result) == 1) {
             ret = 1;
             GCFStruct_FreeGCFStruct(resp);
-            CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_SetEventDestination_SysCallCB(), function call DeviceData_Common_SysCallResp() failed.");
         }
         if (ret == 0)
             DD_Availability_EventV2(m, m->availability);

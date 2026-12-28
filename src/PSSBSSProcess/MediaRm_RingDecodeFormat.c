@@ -30,18 +30,18 @@ struct MediaRm_ring {
     struct MediaRm_ringEntry *buf;
 };
 
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_MutexInit(void **mutex) __asm__("FUN_08048380");
-int StarRec_PAL_MutexDeInit(void **mutex) __asm__("FUN_08046924");
-int StarRec_PAL_SemaInit(void *sema, int value) __asm__("FUN_08047120");
-int StarRec_PAL_SemaDeInit(void *sema) __asm__("FUN_080480a8");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_MutexInit(void **mutex) __asm__("StarRec_PAL_MutexInit");
+int StarRec_PAL_MutexDeInit(void **mutex) __asm__("StarRec_PAL_MutexDeInit");
+int StarRec_PAL_SemaInit(void *sema, int value) __asm__("StarRec_PAL_SemaInit");
+int StarRec_PAL_SemaDeInit(void *sema) __asm__("StarRec_PAL_SemaDeInit");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
-extern struct MediaRm_ring *MediaRm_rings[] __asm__("d_083e929c");
+struct MediaRm_ring *MediaRm_rings[16] __asm__("d_083e929c");
 
 int MediaRm_RingDecodeFormat(unsigned int id, struct MediaRm_format *fmt) __asm__("FUN_0822f65c");
 int MediaRm_RingPeek(struct MediaRm_ring *r, struct MediaRm_ringEntry **out) __asm__("FUN_0822f6c4");

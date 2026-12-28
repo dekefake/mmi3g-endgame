@@ -3,22 +3,19 @@ struct OACore {
     int id;
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int Unidb_GetTable(int id, const char *sql, char ***result, int *nrow, int *ncol, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeTable(char **result) __asm__("FUN_080b4ef8");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
 
-extern const char d_08286430[] __asm__("d_08286430");
-extern const char sql_integrityCheck[] __asm__("s_08286940");
-extern const char d_0828695a[] __asm__("d_0828695a");
-
 int prvObjectAccessCore_IntegrityCheck(struct OACore *db) __asm__("FUN_08079c8c");
+
+const char d_08286430[512] __asm__("d_08286430") = "";
 
 int prvObjectAccessCore_IntegrityCheck(struct OACore *db)
 {
-    char sql[512];
     int ncol;
     char *err;
     char **result;
@@ -31,12 +28,11 @@ int prvObjectAccessCore_IntegrityCheck(struct OACore *db)
     err = 0;
     result = 0;
     ncol = 0;
-    sql[0] = d_08286430[0];
-    memset(sql + 1, 0, sizeof(sql) - 1);
+    char sql[512] = "";
     if (db == 0)
         ret = 4;
     else {
-        StarRec_PAL_sprintf(sql, sql_integrityCheck);
+        StarRec_PAL_sprintf(sql, "PRAGMA integrity_check=1;");
         r = Unidb_GetTable(db->id, sql, &result, &nrow, &ncol, pErr = &err);
         if (r != 0) {
             __asm__ ("" : : "m" (ncol));
@@ -47,7 +43,7 @@ int prvObjectAccessCore_IntegrityCheck(struct OACore *db)
             ObjectAccessCore_FreeResult(pErr);
         } else {
             if (nrow > 0 && ncol == 1) {
-                if (StarRec_PAL_strcmp(result[1], d_0828695a + 2) != 0) {
+                if (StarRec_PAL_strcmp(result[1], "ok") != 0) {
                     ret = 15;
                     __asm__ ("" : : "m" (nrow));
                 }

@@ -12,15 +12,11 @@ struct SMS_simStateData {
     int simState;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
 int SMS_GetControlMode(struct SMS *m) __asm__("FUN_080918e8");
 int sSMS_CheckAvailability(struct SMS *m, int btAvail, int simReady, int phoneAvail) __asm__("FUN_0809298c");
-
-extern const char msg_checkFailed[] __asm__("s_082a8334");
-extern const char msg_aborted[] __asm__("s_082a838c");
-extern const char msg_discarded[] __asm__("s_082a83d4");
 
 void SMS_GcfMsgMgr_Event_PhoneSimStateCB(void *pCtx, int cmd) __asm__("FUN_08092b94");
 
@@ -34,12 +30,15 @@ void SMS_GcfMsgMgr_Event_PhoneSimStateCB(void *pCtx, int cmd)
         if (cmd == 1) {
             if (SMS_GetControlMode(d->m) == 2) {
                 if (sSMS_CheckAvailability(d->m, d->m->btAvail, d->simState == 3, d->m->phoneAvail) != 1)
-                    CDispatcher_SendError2Router(d->m->owner, msg_checkFailed);
+                    CDispatcher_SendError2Router(d->m->owner,
+                        "SMS_GcfMsgMgr_Event_PhoneSimStateCB(), function call sSMS_CheckAvailability() failed.");
             }
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(d->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(d->m->owner,
+                "SMS_GcfMsgMgr_Event_PhoneSimStateCB(), event PHONE_EV_SIMSTATE aborted.");
         else
-            CDispatcher_SendInfo2Router(d->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(d->m->owner,
+                "SMS_GcfMsgMgr_Event_PhoneSimStateCB(), event PHONE_EV_SIMSTATE discarded.");
     }
     StarRec_PAL_MemFree(d);
 }

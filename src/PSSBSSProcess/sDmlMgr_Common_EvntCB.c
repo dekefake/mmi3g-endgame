@@ -14,18 +14,18 @@ struct DmlMgr_evntHandler {
     int (*fn)(struct DmlMgr *m, struct DmlMgr_evnt *ev);
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-
-extern struct DmlMgr_evntHandler DmlMgr_evntHandlers[] __asm__("s_08242220");
-
-extern const char msg_noEvnt[] __asm__("s_08241e44");
-extern const char msg_badType[] __asm__("s_08241e84");
-extern const char msg_noFn[] __asm__("s_08241eb4");
-extern const char msg_unhandled[] __asm__("s_08241ee8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 
 int sDmlMgr_Common_EvntCB(struct DmlMgr *m, struct DmlMgr_evnt *ev) __asm__("FUN_0804c3e4");
+
+void sDmlMgr_Startup_Evnt() __asm__("FUN_0804c5d0");
+
+const struct DmlMgr_evntHandler DmlMgr_evntHandlers[] __asm__("d_08242220") = {
+    { "STARTUP", sDmlMgr_Startup_Evnt },
+    { 0 },
+};
 
 int sDmlMgr_Common_EvntCB(struct DmlMgr *m, struct DmlMgr_evnt *ev)
 {
@@ -38,10 +38,10 @@ int sDmlMgr_Common_EvntCB(struct DmlMgr *m, struct DmlMgr_evnt *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noEvnt);
+        CDispatcher_SendError2Router(m->owner, "sDmlMgr_Common_EvntCB(), invalid parameter \"pEvntGCFStruct\".");
     } else if (ev->type != 4) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sDmlMgr_Common_EvntCB(), invalid message type.");
     } else {
         h = DmlMgr_evntHandlers;
         while (h->name != 0) {
@@ -49,7 +49,7 @@ int sDmlMgr_Common_EvntCB(struct DmlMgr *m, struct DmlMgr_evnt *ev)
                 handled = 1;
                 if (h->fn == 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_noFn);
+                    CDispatcher_SendError2Router(m->owner, "sDmlMgr_Common_EvntCB(), invalid function pointer.");
                 } else
                     ret = h->fn(m, ev);
             } else
@@ -58,7 +58,7 @@ int sDmlMgr_Common_EvntCB(struct DmlMgr *m, struct DmlMgr_evnt *ev)
                 break;
         }
         if (!handled) {
-            StarRec_PAL_sprintf(buf, msg_unhandled, ev->name);
+            StarRec_PAL_sprintf(buf, "sDmlMgr_Common_EvntCB() unhandled event=%s.", ev->name);
             ret = 1;
             CDispatcher_SendError2Router(m->owner, buf);
         }

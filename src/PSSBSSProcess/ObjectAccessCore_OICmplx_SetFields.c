@@ -23,27 +23,20 @@ int dynstring_reset(dynstring_t *ds);
 int dynstring_deInit(dynstring_t **pds);
 int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...);
 int dynstring_append(dynstring_t *ds, const char *fmt, ...);
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void StarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void StarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int Unidb_GetTable(void *db, const char *sql, char ***res, int *rows, int *cols, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeTable(char **res) __asm__("FUN_080b4ef8");
 int Unidb_Exec(void *db, const char *sql, char **err) __asm__("FUN_080b46d4");
 char *Unidb_Quote(const char *s) __asm__("FUN_080b4e64");
 void Unidb_Free(char *p) __asm__("FUN_080b455c");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("FUN_08047334");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("GCFStrArray_Get");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
 int sObjectAccessCore_CmplxType_GetFields(struct ObjectAccessCore *core, int type, struct ObjectAccessCmplxField **fields,
                                           int *count) __asm__("FUN_08073c3c");
-
-extern const char oa_sqlCmplxTypeNameByPid[] __asm__("s_0828387c");
-extern const char oa_sqlUpdateSet[] __asm__("s_082839dc");
-extern const char oa_sqlComma[] __asm__("d_082834be+1066");
-extern const char oa_sqlFieldAssign[] __asm__("d_082834be+1366");
-extern const char oa_sqlQuoted[] __asm__("s_08283a18");
-extern const char oa_sqlWhereItemPid[] __asm__("s_08283a20");
 
 int ObjectAccessCore_OICmplx_SetFields(struct ObjectAccessCore *core, int item, int type, void *names, void *values)
     __asm__("FUN_08077ecc");
@@ -101,7 +94,7 @@ int ObjectAccessCore_OICmplx_SetFields(struct ObjectAccessCore *core, int item, 
     else if (StarRec_PAL_MutexWait(core->mutex) != 0)
         ret = 7;
     else {
-        if (dynstring_sprintf(sql, oa_sqlCmplxTypeNameByPid, type) != 0)
+        if (dynstring_sprintf(sql, "select NAME from CMPLX_TYPE where CMPLX_TYPE_PID = %d;", type) != 0)
             ret = 7;
         else if (Unidb_GetTable(core->db, sql ? sql->buf : 0, &res, &rows, &cols, &err) != 0) {
             ret = 8;
@@ -110,7 +103,7 @@ int ObjectAccessCore_OICmplx_SetFields(struct ObjectAccessCore *core, int item, 
             ret = 8;
         if (ret == 1) {
             if ((ret = sObjectAccessCore_CmplxType_GetFields(core, type, &flds, &nflds)) == 1) {
-                if (dynstring_reset(sql) != 0 || dynstring_sprintf(sql, oa_sqlUpdateSet, name ? name->buf : 0) != 0)
+                if (dynstring_reset(sql) != 0 || dynstring_sprintf(sql, "update %s set ", name ? name->buf : 0) != 0)
                     ret = 8;
             }
         }
@@ -119,11 +112,11 @@ int ObjectAccessCore_OICmplx_SetFields(struct ObjectAccessCore *core, int item, 
                 field = 0;
                 value = 0;
                 if (i != 0) {
-                    if (dynstring_append(sql, oa_sqlComma) != 0)
+                    if (dynstring_append(sql, ",") != 0)
                         ret = 8;
                 }
                 if (GCFStrArray_Get(names, i, &field) != 0 || GCFStrArray_Get(values, i, &value) != 0
-                    || dynstring_append(sql, oa_sqlFieldAssign, field) != 0)
+                    || dynstring_append(sql, "%s=", field) != 0)
                     ret = 8;
                 for (j = 0; flds != 0 && j < nflds && ret == 1; j++) {
                     if (StarRec_PAL_strcmp(flds[j].name, field) == 0) {
@@ -134,7 +127,7 @@ int ObjectAccessCore_OICmplx_SetFields(struct ObjectAccessCore *core, int item, 
                             break;
                         case 2:
                             q = Unidb_Quote(value);
-                            if (dynstring_append(sql, oa_sqlQuoted, q) != 0)
+                            if (dynstring_append(sql, "'%s'", q) != 0)
                                 ret = 8;
                             Unidb_Free(q);
                             break;
@@ -146,7 +139,7 @@ int ObjectAccessCore_OICmplx_SetFields(struct ObjectAccessCore *core, int item, 
                 }
             }
             if (ret == 1) {
-                if (dynstring_append(sql, oa_sqlWhereItemPid, item) != 0)
+                if (dynstring_append(sql, " where OBJ_ITEM_PID=%d;", item) != 0)
                     ret = 8;
                 else if (Unidb_Exec(core->db, sql ? sql->buf : 0, &err) != 0) {
                     ret = 8;

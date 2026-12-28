@@ -1,10 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int StarRec_PAL_printf(const char *fmt, ...) __asm__("FUN_080471c8");
+int StarRec_PAL_printf(const char *fmt, ...) __asm__("StarRec_PAL_printf");
 int Collation_JapanUtf8ToUcs4(const char *src, unsigned int len, unsigned int *dst, unsigned int *count,
                               unsigned int max) __asm__("FUN_080aaf8c");
 int Collation_JapanClassify(unsigned int c, unsigned int *out) __asm__("FUN_080ab3cc");
-
-extern const char msg_invalid2[] __asm__("s_082c7ae4");
 
 int UTF8CollationWritingEntryJapan(void *pArg, int nKey1, const void *pKey1, int nKey2, const void *pKey2)
     __asm__("FUN_080ab428");
@@ -40,7 +38,7 @@ int UTF8CollationWritingEntryJapan(void *pArg, int nKey1, const void *pKey1, int
         done = 0;
         Collation_JapanUtf8ToUcs4(pKey1, nKey1, ucs1, &n1, 64);
         if (Collation_JapanUtf8ToUcs4(pKey2, nKey2, ucs2, &n2, 64) != 1)
-            StarRec_PAL_printf(msg_invalid2, pKey2);
+            StarRec_PAL_printf("UTF8CollationWritingEntryJapan() 2: ignoring invalid UTF8sequence in '%s' \n", pKey2);
         if (n1 > n2)
             min = n2;
         else

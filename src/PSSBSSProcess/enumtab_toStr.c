@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enumtab.h"
 
 int enumtab_toStr(int v, const char **out, const struct enumtab *t)

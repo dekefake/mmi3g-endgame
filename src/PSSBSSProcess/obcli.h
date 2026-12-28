@@ -72,7 +72,7 @@ struct obcli_sdp {
     unsigned char *val;
 };
 
-extern struct {
+extern struct obcli_tab {
     struct dl list;
     void (*open)(struct obcli *c, unsigned char *ev);
     void (*event)(struct obcli *c, unsigned char *ev);

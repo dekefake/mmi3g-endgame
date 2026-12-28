@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "pss.h"
-#include "avctp.h"
-#include "mediarm_ext.h"
+#include "../pss.h"
+#include "../avctp.h"
+#include "../mediarm_ext.h"
 
 struct a2dp_absvol {
     struct avctp *c;
@@ -24,10 +24,10 @@ struct MediaRm_ringHead {
 extern struct MediaRm_ringHead *MediaRm_rings[16] __asm__("d_083e929c");
 
 void MediaRm_ReplyPending(void *dev) __asm__("FUN_081fed0c");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 void BSS_NotifyEvm(void) __asm__("FUN_081a93d0");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void *arg, int ok)) __asm__("FUN_08047d7c");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void *arg, int ok)) __asm__("GCFMsgMgr_InsertEvent");
 int avctp_vendor(struct avctp *c, struct avctp_req *r, unsigned char pdu, unsigned char arg, unsigned char type) __asm__("FUN_0821ff54");
 void a2dp_dbg_conn(const char *tag, int a, int b, int c);
 

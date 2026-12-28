@@ -28,25 +28,16 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sSMS_PhoneSMSPeekDetail_callDataComposeFunc(void *gcf, void *req) __asm__("FUN_08095844");
 int sSMS_PhoneSMSPeekDetail_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_080958b8");
-
-extern const char d_082aa541[] __asm__("d_082aa541");
-extern const char msg_badEntry[] __asm__("s_082aafb8");
-extern const char msg_badResult[] __asm__("s_082aaff8");
-extern const char str_sysCall[] __asm__("s_082ab03c");
-extern const char msg_tooLong[] __asm__("s_082ab050");
-extern const char msg_initFailed[] __asm__("s_082ab0a8");
-extern const char msg_timeout[] __asm__("s_082ab100");
-extern const char msg_sendFailed[] __asm__("s_082ab134");
 
 int SMS_PhoneSMSPeekDetail_Call(struct SMS *m, int index, int storage, struct SMSEntry *pSMSEntry, int *pPhoneResult) __asm__("FUN_080956cc");
 
@@ -62,36 +53,36 @@ static __inline__ void sInitResp(struct SMSDetailResp *r, struct SMSEntry *e)
 int SMS_PhoneSMSPeekDetail_Call(struct SMS *m, int index, int storage, struct SMSEntry *const pSMSEntry, int *const pPhoneResult)
 {
     struct SysCallResp sc = {0};
-    char name[64];
     struct SMSDetailReq req;
     struct SMSDetailResp resp;
     int ret = 0;
 
-    name[0] = d_082aa541[3];
-    memset(name + 1, 0, sizeof(name) - 1);
+    char name[64] = "";
     if (m == 0)
         ret = 2;
     else if (pSMSEntry == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(m->owner, msg_badEntry);
+        CDispatcher_SendError2Router(m->owner, "SMS_PhoneSMSPeekDetail_Call(), invalid parameter \"pSMSEntry\".");
     } else if (pPhoneResult == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(m->owner, msg_badResult);
+        CDispatcher_SendError2Router(m->owner, "SMS_PhoneSMSPeekDetail_Call(), invalid parameter \"pPhoneResult\".");
     } else {
         req.index = index;
         req.storage = storage;
         sInitResp(&resp, pSMSEntry);
-        if (StarRec_PAL_strlen(m->prefix) + StarRec_PAL_strlen(str_sysCall) > 63) {
+        if (StarRec_PAL_strlen(m->prefix) + StarRec_PAL_strlen("_SMS_PeekDetailPDU") > 63) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_tooLong);
+            CDispatcher_SendError2Router(m->owner,
+                "SMS_PhoneSMSPeekDetail_Call(), system call name for <phone>_SMS_PeekDetailPDU too long.");
         } else {
             StarRec_PAL_strcpy(name, m->prefix);
-            StarRec_PAL_strcat(name, str_sysCall);
+            StarRec_PAL_strcat(name, "_SMS_PeekDetailPDU");
             if (SysCallMgr_InitSysCallRespData(&sc, m->router, name, &req,
                                                sSMS_PhoneSMSPeekDetail_callDataComposeFunc, &resp,
                                                sSMS_PhoneSMSPeekDetail_respDataDecompFunc) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_initFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "SMS_PhoneSMSPeekDetail_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             } else {
                 ret = SysCallMgr_Send(m->sysCallMgr, &sc, 30);
                 switch (ret) {
@@ -99,10 +90,11 @@ int SMS_PhoneSMSPeekDetail_Call(struct SMS *m, int index, int storage, struct SM
                     *pPhoneResult = resp.result;
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(m->owner, msg_timeout);
+                    CDispatcher_SendError2Router(m->owner, "SMS_PhoneSMSPeekDetail_Call(), system call timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "SMS_PhoneSMSPeekDetail_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

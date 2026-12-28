@@ -3,7 +3,7 @@
 
 extern const struct enumtab telTypeTab[] __asm__("d_082bc7a4");
 
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
 
 int VCardDyn_TelTypeToStrArray(int mask, void *arr) __asm__("FUN_080a0a60");
 

@@ -18,25 +18,13 @@ struct NetAccess_Call {
     int type;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int sNetAccess_SendGCFResp(struct NetAccess *n, void *gcf, const char *name, const char *value) __asm__("FUN_0814bd50");
-
-extern const char str_resultOk[] __asm__("s_08347ad4");
-extern const char msg_invalidMsg[] __asm__("s_0834a120");
-extern const char msg_badType[] __asm__("s_0834a150");
-extern const char msg_respFailed[] __asm__("s_0834a188");
-extern const char msg_notReady[] __asm__("s_0834a1cc");
-extern const char str_resultNotAllowed[] __asm__("s_0834813c");
-extern const char msg_mutexWait[] __asm__("s_0834a20c");
-extern const char msg_powerOn[] __asm__("s_0834a24c");
-extern const char msg_mutexSignal[] __asm__("s_0834a284");
-extern const char str_result[] __asm__("s_08347acc");
-extern const char msg_sendFailed[] __asm__("s_0834a2c8");
 
 int sNetAccess_RestFactCallback(void *h, struct NetAccess_Call *call) __asm__("FUN_0814e84c");
 
@@ -44,7 +32,7 @@ int sNetAccess_RestFactCallback(void *h, struct NetAccess_Call *call)
 {
     struct NetAccess *n;
     int err = 0;
-    const char *result = str_resultOk;
+    const char *result = "NET_ACCESS_RESULT_OK";
     void *resp;
 
     resp = 0;
@@ -53,46 +41,52 @@ int sNetAccess_RestFactCallback(void *h, struct NetAccess_Call *call)
     else {
         n = h;
         if (call == 0) {
-            CDispatcher_SendError2Router(n->owner, msg_invalidMsg);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_RestFactCallback(): invalid message.");
             err = 1;
         } else if (call->type != 1) {
-            CDispatcher_SendError2Router(n->owner, msg_badType);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_RestFactCallback(): invalid message type.");
             err = 1;
         } else {
             if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_respFailed);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_RestFactCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
             } else if (n->status != 3) {
-                CDispatcher_SendError2Router(n->owner, msg_notReady);
-                result = str_resultNotAllowed;
+                CDispatcher_SendError2Router(n->owner, "sNetAccess_RestFactCallback(): NetAccess not in status READY.");
+                result = "NET_ACCESS_RESULT_NOT_ALLOWED";
             } else if (StarRec_PAL_MutexWait(n->readMutex) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_RestFactCallback(): StarRec_PAL_MutexWait() failed.");
                 err = 1;
             } else {
                 if (n->powerState != 4) {
-                    CDispatcher_SendError2Router(n->owner, msg_powerOn);
-                    result = str_resultNotAllowed;
+                    CDispatcher_SendError2Router(n->owner, "sNetAccess_RestFactCallback(): power state must be ON.");
+                    result = "NET_ACCESS_RESULT_NOT_ALLOWED";
                 } else
                     n->state = 4;
                 if (StarRec_PAL_MutexSignal(n->readMutex) != 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                    CDispatcher_SendError2Router(n->owner,
+                        "sNetAccess_RestFactCallback(): StarRec_PAL_MutexSignal() failed.");
                     err = 1;
                 }
             }
             if (err == 0) {
-                if (StarRec_PAL_strcmp(result, str_resultOk) == 0) {
+                if (StarRec_PAL_strcmp(result, "NET_ACCESS_RESULT_OK") == 0) {
                     if (StarRec_PAL_MutexWait(n->mutex) != 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_RestFactCallback(): StarRec_PAL_MutexWait() failed.");
                         err = 1;
                     } else {
                         n->resp = resp;
                         if (StarRec_PAL_MutexSignal(n->mutex) != 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_RestFactCallback(): StarRec_PAL_MutexSignal() failed.");
                             err = 1;
                         }
                     }
-                } else if (sNetAccess_SendGCFResp(n, resp, str_result, result) != 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_sendFailed);
+                } else if (sNetAccess_SendGCFResp(n, resp, "result", result) != 0) {
+                    CDispatcher_SendError2Router(n->owner,
+                        "sNetAccess_RestFactCallback(): sPhone_SendGCFResp() failed.");
                     err = 1;
                 }
             }

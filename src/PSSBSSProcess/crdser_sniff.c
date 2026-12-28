@@ -4,6 +4,18 @@
 int crdser_sniff(struct crdser *s) __asm__("FUN_08211ff4");
 int crdser_nop(void) __asm__("FUN_08212058");
 
+void *btport_ctx __asm__("d_083c15b8");
+
+struct crdser_cfg crdser_cfg __asm__("d_083d354c");
+
+void *crdser_ctx __asm__("d_083d355c");
+
+unsigned char crdser_flag __asm__("d_083d3560");
+
+struct crdser_secReg crdser_secReg __asm__("d_083d3564");
+
+struct crdser_sdpRec crdser_sdpRec __asm__("d_083d3578");
+
 int crdser_sniff(struct crdser *s)
 {
     int ret = 0;

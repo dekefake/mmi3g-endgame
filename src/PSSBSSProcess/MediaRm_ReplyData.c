@@ -9,9 +9,9 @@ struct resmgr_context {
     int status;
 };
 
-int resmgr_msgwrite(struct resmgr_context *ctp, const void *msg, int size, int offset) __asm__("FUN_08048b0c");
-int iofunc_attr_lock(struct iofunc_attr *attr) __asm__("FUN_080479fc");
-int iofunc_attr_unlock(struct iofunc_attr *attr) __asm__("FUN_08047c80");
+int resmgr_msgwrite(struct resmgr_context *ctp, const void *msg, int size, int offset) __asm__("resmgr_msgwrite");
+int iofunc_attr_lock(struct iofunc_attr *attr) __asm__("iofunc_attr_lock");
+int iofunc_attr_unlock(struct iofunc_attr *attr) __asm__("iofunc_attr_unlock");
 
 int MediaRm_ReplyData(struct iofunc_attr *attr, struct resmgr_context *ctp, const void *buf, int n) __asm__("FUN_081fec9c");
 

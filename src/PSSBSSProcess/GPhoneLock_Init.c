@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GPhoneLock {
     unsigned int open : 1;
     unsigned int : 31;
@@ -7,7 +7,7 @@ struct GPhoneLock {
     int f48;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 int GPhoneLock_Init(struct GPhoneLock *l, void *srv) __asm__("FUN_081a6254");
 int GPhoneLock_DeInit(struct GPhoneLock *l) __asm__("FUN_081a629c");

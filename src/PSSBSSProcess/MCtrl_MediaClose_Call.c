@@ -35,64 +35,57 @@ struct MediaClose_resp {
     int result;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 void *memset(void *d, int c, unsigned n);
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *d, const char *s) __asm__("FUN_080468b4");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *d, const char *s) __asm__("StarRec_PAL_strcat");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
-extern const char str_pad[] __asm__("d_0839714a");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sMCtrl_MediaClose_respDataDecompFunc(void *gcf, struct MediaClose_resp *resp) __asm__("FUN_0822daec");
 int MCtrl_MediaClose_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822d990");
-
-extern const char msg_badInst[] __asm__("s_08397608");
-extern const char str_close[] __asm__("s_08397640");
-extern const char msg_nameTooLong[] __asm__("s_08397648");
-extern const char msg_initFailed[] __asm__("s_0839767c");
-extern const char msg_callFailed[] __asm__("s_083976cc");
-extern const char msg_timeout[] __asm__("s_08397708");
-extern const char msg_sendFailed[] __asm__("s_08397744");
 
 int MCtrl_MediaClose_Call(struct MCtrl *m, struct MCtrl_inst *inst)
 {
     int ret = 1;
     struct SysCallResp sc = {0};
-    char name[64];
+    char name[64] = "";
     struct MediaClose_resp resp;
 
-    name[0] = str_pad[2];
-    memset(name + 1, 0, 63);
     if (m != 0) {
         if (inst == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badInst);
+            CDispatcher_SendError2Router(m->owner, "MCtrl_MediaClose_Call(), invalid parameter \"pInstData\".");
         else {
             StarRec_PAL_memset(&resp, 0, sizeof(resp));
             resp.owner = m->owner;
             resp.result = 0;
-            if (StarRec_PAL_strlen(inst->name) + StarRec_PAL_strlen(str_close) > 63)
-                CDispatcher_SendError2Router(m->owner, msg_nameTooLong);
+            if (StarRec_PAL_strlen(inst->name) + StarRec_PAL_strlen("_Close") > 63)
+                CDispatcher_SendError2Router(m->owner, "MCtrl_MediaClose_Call(), system call name too long.");
             else {
                 StarRec_PAL_strcpy(name, inst->name);
-                StarRec_PAL_strcat(name, str_close);
+                StarRec_PAL_strcat(name, "_Close");
                 if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, name, 0, 0, &resp,
                                                    sMCtrl_MediaClose_respDataDecompFunc) != 0)
-                    CDispatcher_SendError2Router(m->owner, msg_initFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "MCtrl_MediaClose_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
                 else {
                     switch (SysCallMgr_Send(m->sysCallMgr, &sc, 10)) {
                     case 0:
                         if (resp.result != 1)
-                            CDispatcher_SendError2Router(m->owner, msg_callFailed);
+                            CDispatcher_SendError2Router(m->owner,
+                                "MCtrl_MediaClose_Call(), system call <media>_Close failed.");
                         else
                             ret = 0;
                         break;
                     case 4:
-                        CDispatcher_SendError2Router(m->owner, msg_timeout);
+                        CDispatcher_SendError2Router(m->owner,
+                            "MCtrl_MediaClose_Call(), system call <media>_Close timeout.");
                         break;
                     default:
-                        CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "MCtrl_MediaClose_Call(), function call SysCallMgr_Send() failed.");
                     }
                 }
             }

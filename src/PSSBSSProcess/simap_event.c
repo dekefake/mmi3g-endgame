@@ -8,6 +8,8 @@ int simap_disconnect(struct simap *p) __asm__("FUN_0821129c");
 int simap_init(void *cb) __asm__("FUN_082112e8");
 int simap_shutdown(void) __asm__("FUN_08211318");
 
+int simap_enabled __asm__("d_083b73c8") = 0;
+
 void simap_event(void *p)
 {
     if (simap_evCb != 0)

@@ -42,21 +42,21 @@ struct sSimService {
     unsigned int clientState;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("FUN_08048268");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, char **value) __asm__("FUN_08048620");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int StarRec_StrCodecMgrDecode(void *mgr, const char *codec, const char *str, unsigned int len, void *out, unsigned int *outLen) __asm__("FUN_08047a34");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *d, const char *s) __asm__("FUN_080468b4");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_GetString(void *gcf, const char *key, char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, char **value) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int StarRec_StrCodecMgrDecode(void *mgr, const char *codec, const char *str, unsigned int len, void *out, unsigned int *outLen) __asm__("StarRec_StrCodecMgrDecode");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *d, const char *s) __asm__("StarRec_PAL_strcat");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int SIMClient_disconnect(void *client, int mode) __asm__("FUN_0815ea50");
 int SIMClient_write(void *client, void *data, int len, int *written) __asm__("FUN_0815eae8");
 int SIMClient_continue(void *client, int mode, char *state) __asm__("FUN_0815eb34");
@@ -64,75 +64,23 @@ int SIMClient_handover(void *client) __asm__("FUN_0815eb72");
 int sSimService_SendReadCall(struct sSimService *s, int handle, const char *dst) __asm__("FUN_08156350");
 int sSimService_SendGCFResp(struct sSimService *s, void *resp, const char *name, const char *value) __asm__("FUN_08154c9c");
 
-extern const char str_resultOk[] __asm__("s_0834db38");
-extern const char id_result[] __asm__("s_0834dc90");
-extern const char id_data[] __asm__("s_0834f8e4");
-extern const char id_error[] __asm__("s_0834fed4");
-extern const char id_simapResult[] __asm__("s_083506dc");
-extern const char str_writeErrorNone[] __asm__("s_0834ff24");
-extern const char str_readErrorNone[] __asm__("s_08350078");
-extern const char str_readErrorPhoneOff[] __asm__("s_08350488");
-extern const char str_separator[] __asm__("d_083507b0");
-extern const char msg_invalidMsg[] __asm__("s_0834fe6c");
-extern const char msg_invalidType[] __asm__("s_0834fe9c");
-extern const char msg_wsGetError[] __asm__("s_0834fedc");
-extern const char msg_wsHandover[] __asm__("s_0834ff38");
-extern const char msg_wsContinue[] __asm__("s_0834ff70");
-extern const char msg_wsSemaSignal[] __asm__("s_0834ffac");
-extern const char msg_rsGetData[] __asm__("s_0834ffec");
-extern const char msg_rsGetError[] __asm__("s_08350030");
-extern const char msg_rsSendRead[] __asm__("s_08350088");
-extern const char msg_rsDisconnect[] __asm__("s_083500cc");
-extern const char msg_rsDisconnected[] __asm__("s_0835010c");
-extern const char msg_rsCalloc[] __asm__("s_08350158");
-extern const char msg_rsDecode[] __asm__("s_08350194");
-extern const char msg_rsWrite[] __asm__("s_083501d8");
-extern const char msg_rsWriteFailed[] __asm__("s_08350214");
-extern const char msg_rsWriteShort[] __asm__("s_0835025c");
-extern const char msg_wcGetError[] __asm__("s_083502ac");
-extern const char msg_wcDisconnected[] __asm__("s_083502f4");
-extern const char msg_wcHandover[] __asm__("s_08350348");
-extern const char msg_wcSendRead[] __asm__("s_08350380");
-extern const char msg_rcGetData[] __asm__("s_083503c4");
-extern const char msg_rcGetError[] __asm__("s_08350408");
-extern const char msg_rcDisconnected[] __asm__("s_08350450");
-extern const char msg_rcPhoneOff[] __asm__("s_083504a0");
-extern const char msg_rcSendResp[] __asm__("s_083504d0");
-extern const char msg_rcAllowRead[] __asm__("s_08350514");
-extern const char msg_rcMutexWait[] __asm__("s_08350554");
-extern const char msg_rcCalloc[] __asm__("s_08350594");
-extern const char msg_rcDecode[] __asm__("s_083505d0");
-extern const char msg_rcMutexSignal[] __asm__("s_08350614");
-extern const char msg_rcSemaSignal[] __asm__("s_08350658");
-extern const char msg_startGetResult[] __asm__("s_08350698");
-extern const char msg_startGetSimap[] __asm__("s_083506ec");
-extern const char msg_startCalloc[] __asm__("s_08350738");
-extern const char msg_startStrcpy[] __asm__("s_08350774");
-extern const char msg_startStrcat[] __asm__("s_083507b4");
-extern const char msg_startSetResponse[] __asm__("s_083507f0");
-extern const char msg_stopGetData[] __asm__("s_08350830");
-extern const char msg_stopCalloc[] __asm__("s_0834fcc4");
-extern const char msg_stopStrcpy[] __asm__("s_0834fd00");
-extern const char msg_stopStrcat[] __asm__("s_08350874");
-extern const char msg_stopSetResponse[] __asm__("s_083508b0");
-
 static __inline__ int sSimService_HnWrSIMSrvrResp(struct sSimService *s, struct GcfMsg *msg)
 {
     int err = 0;
     char *error = 0;
 
-    if (GCFStruct_GetIdentifier(msg, id_error, &error) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_wsGetError);
+    if (GCFStruct_GetIdentifier(msg, "error", &error) != 0) {
+        CDispatcher_SendError2Router(s->owner, "sSimService_HnWrSIMSrvrResp(): GCFStruct_GetIdentifier(error) failed.");
         err = 1;
-    } else if (StarRec_PAL_strcmp(error, str_writeErrorNone) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_wsHandover);
+    } else if (StarRec_PAL_strcmp(error, "WRITE_ERROR_NONE") != 0) {
+        CDispatcher_SendError2Router(s->owner, "sSimService_HnWrSIMSrvrResp(): data handover failed.");
         err = 1;
     } else if (s->state == 2 || s->state == 3 || s->state == 4) {
         if (SIMClient_handover(s->client) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_wsContinue);
+            CDispatcher_SendError2Router(s->owner, "sSimService_HnWrSIMSrvrResp(): SIMClient_continue() failed.");
             err = 1;
         } else if (StarRec_PAL_SemaSignal(s->sema) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_wsSemaSignal);
+            CDispatcher_SendError2Router(s->owner, "sSimService_HnWrSIMSrvrResp(): StarRec_PAL_SemaSignal() failed.");
             err = 1;
         }
     }
@@ -148,53 +96,60 @@ static __inline__ int sSimService_HnRdSIMSrvrResp(struct sSimService *s, struct 
     int written = 0;
     char *buf;
 
-    if (GCFStruct_GetString(msg, id_data, &data) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_rsGetData);
+    if (GCFStruct_GetString(msg, "data", &data) != 0) {
+        CDispatcher_SendError2Router(s->owner, "sSimService_HnRdSIMSrvrResp(): GCFStruct_GetString(data) failed.");
         err = 1;
-    } else if (GCFStruct_GetIdentifier(msg, id_error, &error) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_rsGetError);
+    } else if (GCFStruct_GetIdentifier(msg, "error", &error) != 0) {
+        CDispatcher_SendError2Router(s->owner, "sSimService_HnRdSIMSrvrResp(): GCFStruct_GetIdentifier(error) failed.");
         err = 1;
-    } else if (StarRec_PAL_strcmp(error, str_readErrorNone) != 0) {
+    } else if (StarRec_PAL_strcmp(error, "READ_ERROR_NONE") != 0) {
         if (s->state == 2 || s->state == 3 || s->state == 4) {
             if (StarRec_PAL_strlen(data) != 0) {
                 if (sSimService_SendReadCall(s, s->sapHandle, s->sapReadName) != 0) {
-                    CDispatcher_SendError2Router(s->owner, msg_rsSendRead);
+                    CDispatcher_SendError2Router(s->owner,
+                        "sSimService_HnRdSIMSrvrResp(): sSimService_SendReadCall() failed.");
                     err = 1;
                 }
             } else if (s->clientState != 3) {
                 if (SIMClient_disconnect(s->client, 1) != 0) {
-                    CDispatcher_SendError2Router(s->owner, msg_rsDisconnect);
+                    CDispatcher_SendError2Router(s->owner,
+                        "sSimService_HnRdSIMSrvrResp(): SIMClient_disconnect() failed.");
                     err = 1;
                 } else
                     s->clientState = 3;
             }
         }
     } else if (s->clientState != 1 && s->clientState != 2 && s->clientState != 3)
-        CDispatcher_SendInfo2Router(s->owner, msg_rsDisconnected);
+        CDispatcher_SendInfo2Router(s->owner,
+            "sSimService_HnRdSIMSrvrResp(): data received with SIMClient disconnected.");
     else if (StarRec_PAL_strlen(data) != 0) {
         if (StarRec_StrCodecMgrDecode(s->codecMgr, s->codec, data, StarRec_PAL_strlen(data), 0, &outLen) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_rsDecode);
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_HnRdSIMSrvrResp(): StarRec_StrCodecMgrDecode() failed.");
             err = 1;
         } else if ((buf = internStarRec_PAL_calloc(outLen, 1)) == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_rsCalloc);
+            CDispatcher_SendError2Router(s->owner, "sSimService_HnRdSIMSrvrResp(): StarRec_PAL_calloc() failed.");
             err = 1;
         } else if (StarRec_StrCodecMgrDecode(s->codecMgr, s->codec, data, StarRec_PAL_strlen(data), buf, &outLen) != 0) {
             internStarRec_PAL_free(buf);
-            CDispatcher_SendError2Router(s->owner, msg_rsDecode);
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_HnRdSIMSrvrResp(): StarRec_StrCodecMgrDecode() failed.");
             err = 1;
         } else {
             if (SIMClient_write(s->client, buf, outLen, &written) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_rsWrite);
+                CDispatcher_SendError2Router(s->owner, "sSimService_HnRdSIMSrvrResp(): SIMClient_write() failed.");
                 err = 1;
             } else if (written < 0)
-                CDispatcher_SendError2Router(s->owner, msg_rsWriteFailed);
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_HnRdSIMSrvrResp(): failed to write data in SIMClient_write.");
             else if (outLen > (unsigned int)written)
-                CDispatcher_SendError2Router(s->owner, msg_rsWriteShort);
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_HnRdSIMSrvrResp(): could not write entire data in SIMClient_write.");
             internStarRec_PAL_free(buf);
         }
     } else if (s->state == 2 || s->state == 3 || s->state == 4) {
         if (sSimService_SendReadCall(s, s->sapHandle, s->sapReadName) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_rsSendRead);
+            CDispatcher_SendError2Router(s->owner, "sSimService_HnRdSIMSrvrResp(): sSimService_SendReadCall() failed.");
             err = 1;
         }
     }
@@ -206,19 +161,20 @@ static __inline__ int sSimService_HnWrSIMClntResp(struct sSimService *s, struct 
     int err = 0;
     char *error = 0;
 
-    if (GCFStruct_GetIdentifier(msg, id_error, &error) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_wcGetError);
+    if (GCFStruct_GetIdentifier(msg, "error", &error) != 0) {
+        CDispatcher_SendError2Router(s->owner, "sSimService_HnWrSIMClntResp(): GCFStruct_GetIdentifier(error) failed.");
         err = 1;
-    } else if (StarRec_PAL_strcmp(error, str_writeErrorNone) != 0) {
+    } else if (StarRec_PAL_strcmp(error, "WRITE_ERROR_NONE") != 0) {
         if (s->clientState != 2 && s->clientState != 3)
-            CDispatcher_SendInfo2Router(s->owner, msg_wcDisconnected);
+            CDispatcher_SendInfo2Router(s->owner,
+                "sSimService_HnWrSIMClntResp(): data handover failed with SIMClient disconnected.");
         else {
-            CDispatcher_SendError2Router(s->owner, msg_wcHandover);
+            CDispatcher_SendError2Router(s->owner, "sSimService_HnWrSIMClntResp(): data handover failed.");
             err = 1;
         }
     } else if (s->state == 2 || s->state == 3 || s->state == 4) {
         if (sSimService_SendReadCall(s, s->sapHandle, s->sapReadName) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_wcSendRead);
+            CDispatcher_SendError2Router(s->owner, "sSimService_HnWrSIMClntResp(): sSimService_SendReadCall() failed.");
             err = 1;
         }
     }
@@ -232,55 +188,59 @@ static __inline__ int sSimService_HnRdSIMClntResp(struct sSimService *s, struct 
     char *data = 0;
     unsigned int outLen = 0;
 
-    if (GCFStruct_GetString(msg, id_data, &data) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_rcGetData);
+    if (GCFStruct_GetString(msg, "data", &data) != 0) {
+        CDispatcher_SendError2Router(s->owner, "sSimService_HnRdSIMClntResp(): GCFStruct_GetString(data) failed.");
         err = 1;
-    } else if (GCFStruct_GetIdentifier(msg, id_error, &error) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_rcGetError);
+    } else if (GCFStruct_GetIdentifier(msg, "error", &error) != 0) {
+        CDispatcher_SendError2Router(s->owner, "sSimService_HnRdSIMClntResp(): GCFStruct_GetIdentifier(error) failed.");
         err = 1;
-    } else if (StarRec_PAL_strcmp(error, str_readErrorNone) != 0) {
+    } else if (StarRec_PAL_strcmp(error, "READ_ERROR_NONE") != 0) {
         if (s->clientState != 2 && s->clientState != 3)
-            CDispatcher_SendInfo2Router(s->owner, msg_rcDisconnected);
-        else if (StarRec_PAL_strcmp(error, str_readErrorPhoneOff) == 0) {
-            CDispatcher_SendInfo2Router(s->owner, msg_rcPhoneOff);
+            CDispatcher_SendInfo2Router(s->owner, "sSimService_HnRdSIMClntResp(): SIMClient disconnected.");
+        else if (StarRec_PAL_strcmp(error, "READ_ERROR_PHONE_OFF") == 0) {
+            CDispatcher_SendInfo2Router(s->owner, "sSimService_HnRdSIMClntResp(): Phone is off.");
             if (s->state == 2 || s->state == 3 || s->state == 4) {
                 s->state = 1;
                 if (s->connectResp != 0) {
-                    if (sSimService_SendGCFResp(s, s->connectResp, id_result, str_resultOk) != 0) {
-                        CDispatcher_SendError2Router(s->owner, msg_rcSendResp);
+                    if (sSimService_SendGCFResp(s, s->connectResp, "result", "SIMSERVICE_RESULT_OK") != 0) {
+                        CDispatcher_SendError2Router(s->owner,
+                            "sSimService_HnRdSIMClntResp(): sSimService_SendGCFResp() failed.");
                         GCFStruct_FreeGCFStruct(s->connectResp);
                     }
                     s->connectResp = 0;
                 }
             }
         } else {
-            CDispatcher_SendInfo2Router(s->owner, msg_rcAllowRead);
+            CDispatcher_SendInfo2Router(s->owner, "sSimService_HnRdSIMClntResp(): allow another read from Client.");
             s->readPending = 0;
         }
     } else if (StarRec_PAL_MutexWait(s->mutex) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_rcMutexWait);
+        CDispatcher_SendError2Router(s->owner, "sSimService_HnRdSIMClntResp(): StarRec_PAL_MutexWait() failed.");
         err = 1;
     } else {
         if (StarRec_StrCodecMgrDecode(s->codecMgr, s->codec, data, StarRec_PAL_strlen(data), 0, &outLen) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_rcDecode);
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_HnRdSIMClntResp(): StarRec_StrCodecMgrDecode() failed.");
             err = 1;
         } else if ((s->readBuf = internStarRec_PAL_calloc(outLen, 1)) == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_rcCalloc);
+            CDispatcher_SendError2Router(s->owner, "sSimService_HnRdSIMClntResp(): StarRec_PAL_calloc() failed.");
             err = 1;
         } else if (StarRec_StrCodecMgrDecode(s->codecMgr, s->codec, data, StarRec_PAL_strlen(data), s->readBuf, &outLen) != 0) {
             internStarRec_PAL_free(s->readBuf);
             s->readBuf = 0;
-            CDispatcher_SendError2Router(s->owner, msg_rcDecode);
+            CDispatcher_SendError2Router(s->owner,
+                "sSimService_HnRdSIMClntResp(): StarRec_StrCodecMgrDecode() failed.");
             err = 1;
         } else
             s->readSize = outLen;
         if (StarRec_PAL_MutexSignal(s->mutex) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_rcMutexSignal);
+            CDispatcher_SendError2Router(s->owner, "sSimService_HnRdSIMClntResp(): StarRec_PAL_MutexSignal() failed.");
             err = 1;
         }
         if (s->state == 2 || s->state == 3 || s->state == 4) {
             if (StarRec_PAL_SemaSignal(s->sema) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_rcSemaSignal);
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_HnRdSIMClntResp(): StarRec_PAL_SemaSignal() failed.");
                 err = 1;
             }
         }
@@ -296,28 +256,30 @@ static __inline__ int sSimService_HnStrtSimAPResp(struct sSimService *s, struct 
     char *buf;
     unsigned int len;
 
-    if (GCFStruct_GetIdentifier(msg, id_result, &result) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_startGetResult);
+    if (GCFStruct_GetIdentifier(msg, "result", &result) != 0) {
+        CDispatcher_SendError2Router(s->owner, "sSimService_HnStrtSimAPResp(): GCFStruct_GetString(result) failed.");
         err = 1;
-    } else if (GCFStruct_GetIdentifier(msg, id_simapResult, &simapResult) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_startGetSimap);
+    } else if (GCFStruct_GetIdentifier(msg, "simap_result", &simapResult) != 0) {
+        CDispatcher_SendError2Router(s->owner,
+            "sSimService_HnStrtSimAPResp(): GCFStruct_GetString(simap_result) failed.");
         err = 1;
     } else {
         len = StarRec_PAL_strlen(result) + 1;
         len += StarRec_PAL_strlen(simapResult);
         buf = internStarRec_PAL_calloc(len + 1, 1);
         if (buf == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_startCalloc);
+            CDispatcher_SendError2Router(s->owner, "sSimService_HnStrtSimAPResp(): StarRec_PAL_calloc() failed.");
             err = 1;
         } else {
             if (StarRec_PAL_strcpy(buf, result) == 0) {
-                CDispatcher_SendError2Router(s->owner, msg_startStrcpy);
+                CDispatcher_SendError2Router(s->owner, "sSimService_HnStrtSimAPResp(): StarRec_PAL_strcpy() failed.");
                 err = 1;
-            } else if (StarRec_PAL_strcat(buf, str_separator) == 0 || StarRec_PAL_strcat(buf, simapResult) == 0) {
-                CDispatcher_SendError2Router(s->owner, msg_startStrcat);
+            } else if (StarRec_PAL_strcat(buf, " ") == 0 || StarRec_PAL_strcat(buf, simapResult) == 0) {
+                CDispatcher_SendError2Router(s->owner, "sSimService_HnStrtSimAPResp(): StarRec_PAL_strcat() failed.");
                 err = 1;
             } else if (SIMClient_continue(s->client, 0, buf) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_startSetResponse);
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_HnStrtSimAPResp(): SIMClient_SetResponse() failed.");
                 err = 1;
             }
             internStarRec_PAL_free(buf);
@@ -334,25 +296,27 @@ static __inline__ int sSimService_HnStopSimAPResp(struct sSimService *s, struct 
     char *buf;
     unsigned int len;
 
-    if (GCFStruct_GetIdentifier(msg, id_result, &result) != 0 || GCFStruct_GetIdentifier(msg, id_simapResult, &simapResult) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_stopGetData);
+    if (GCFStruct_GetIdentifier(msg, "result", &result) != 0 || GCFStruct_GetIdentifier(msg, "simap_result",
+        &simapResult) != 0) {
+        CDispatcher_SendError2Router(s->owner, "sSimService_HnStopSimAPResp(): GCFStruct_GetString(data) failed.");
         err = 1;
     } else {
         len = StarRec_PAL_strlen(result) + 1;
         len += StarRec_PAL_strlen(simapResult);
         buf = internStarRec_PAL_calloc(len + 1, 1);
         if (buf == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_stopCalloc);
+            CDispatcher_SendError2Router(s->owner, "sSimService_HnStopSimAPResp(): StarRec_PAL_calloc() failed.");
             err = 1;
         } else {
             if (StarRec_PAL_strcpy(buf, result) == 0) {
-                CDispatcher_SendError2Router(s->owner, msg_stopStrcpy);
+                CDispatcher_SendError2Router(s->owner, "sSimService_HnStopSimAPResp(): StarRec_PAL_strcpy() failed.");
                 err = 1;
-            } else if (StarRec_PAL_strcat(buf, str_separator) == 0 || StarRec_PAL_strcat(buf, simapResult) == 0) {
-                CDispatcher_SendError2Router(s->owner, msg_stopStrcat);
+            } else if (StarRec_PAL_strcat(buf, " ") == 0 || StarRec_PAL_strcat(buf, simapResult) == 0) {
+                CDispatcher_SendError2Router(s->owner, "sSimService_HnStopSimAPResp(): StarRec_PAL_strcat() failed.");
                 err = 1;
             } else if (SIMClient_continue(s->client, 1, buf) != 0) {
-                CDispatcher_SendError2Router(s->owner, msg_stopSetResponse);
+                CDispatcher_SendError2Router(s->owner,
+                    "sSimService_HnStopSimAPResp(): SIMClient_SetResponse() failed.");
                 err = 1;
             }
             internStarRec_PAL_free(buf);
@@ -373,10 +337,10 @@ int sSimService_ResponseCallbck(void *handle, struct GcfMsg *msg)
     else {
         s = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_invalidMsg);
+            CDispatcher_SendError2Router(s->owner, "sSimService_ResponseCallbck(): invalid message.");
             err = 1;
         } else if (msg->type != 2) {
-            CDispatcher_SendError2Router(s->owner, msg_invalidType);
+            CDispatcher_SendError2Router(s->owner, "sSimService_ResponseCallbck(): invalid message type.");
             err = 1;
         } else if (s->sapWriteName != 0 && StarRec_PAL_strcmp(s->sapWriteName, msg->src->name) == 0)
             err = sSimService_HnWrSIMSrvrResp(s, msg);

@@ -21,13 +21,11 @@ struct GPhoneInfo {
     int len;
 };
 
-extern const char s_empty[] __asm__("d_0835aaf9+3");
-
 int GPhoneSrv_GetSimState(void *s) __asm__("FUN_0815b3aa");
 int GPhoneSrv_IsImeiValid(void *s) __asm__("FUN_0815b40c");
 char *GPhoneSrv_GetImei(void *s) __asm__("FUN_0815b448");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GPhoneSrv_Dispatch(void *d, struct GPhoneInfoReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_Complete(void *d, struct GPhoneInfoReq *req, void *p) __asm__("FUN_0815b8ec");
 void GPhoneInfo_Query(struct GPhoneInfo *i, struct GPhoneInfoReq *req, void *job, unsigned int delay, unsigned int timeout, char *cmd) __asm__("FUN_081a59d4");
@@ -47,7 +45,7 @@ void GPhoneInfo_GetImei(struct GPhoneInfo *i, struct GPhoneInfoReq *req, void *j
         StarRec_PAL_strncpy(req->out.buf, imei, b->len);
         i->resp = req->out;
         i->resp.len = 0;
-        if (StarRec_PAL_strcmp(imei, s_empty) == 0)
+        if (StarRec_PAL_strcmp(imei, "") == 0)
             GPhoneSrv_Dispatch(i->srv, req, 3, 0);
         else
             GPhoneSrv_Complete(i->srv, req, &i->resp);

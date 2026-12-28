@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dmldevlist.h"
 
-extern const char dml_version[] __asm__("s_08240748");
-
 int DmlMgrDeviceList_Create(struct DmlMgrDeviceList **pp, unsigned int n)
 {
     int ret = 0;
@@ -19,7 +17,7 @@ int DmlMgrDeviceList_Create(struct DmlMgrDeviceList **pp, unsigned int n)
         if (l == 0)
             ret = 2;
         else {
-            StarRec_PAL_strcpy(l->name, dml_version);
+            StarRec_PAL_strcpy(l->name, "SCP__Rel_P001_Trunk__09031A");
             l->count = n;
             l->devices = internStarRec_PAL_calloc(n, sizeof(struct DmlMgrDevice));
             if (l->devices == 0)

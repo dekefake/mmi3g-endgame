@@ -15,7 +15,7 @@ struct SmsTime {
     int tz;
 };
 
-void *StarRec_PAL_memset(void *s, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *s, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int SmsPdu_DecodeBcd(unsigned char octet) __asm__("FUN_0815a24c");
 
 int SmsPdu_GetTimestamp(struct SmsPdu *pdu, struct SmsTime *t) __asm__("FUN_0815a280");

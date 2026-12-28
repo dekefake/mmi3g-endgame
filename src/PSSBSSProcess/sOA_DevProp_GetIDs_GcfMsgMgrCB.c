@@ -27,24 +27,16 @@ struct OA_sysCall {
     int count;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int DA_ItemList_Find(void *list, int id, struct OA_IDsItem **out) __asm__("FUN_080c0cbc");
 int DA_ItemList_Add(void *list, int id, int *ids, int count, struct OA_IDsItem **out) __asm__("FUN_080c0d44");
 int DA_ItemList_RemoveId(void *list, struct OA_IDsItem *item) __asm__("FUN_080c0c2c");
 int ObjectAccessCore_DevProp_GetIDs(void *db, int id, int **ids, int *count) __asm__("FUN_08074d08");
 int sOA_DevProp_GetIDs_SysCallResp(struct OA_sysCall *pData) __asm__("FUN_0806e144");
 void sOA_DevProp_GetIDs_GcfMsgMgrCB(void *pCtx, int cmd) __asm__("FUN_0806e2e8");
-
-extern const char msg_addFailed[] __asm__("s_08276058");
-extern const char msg_nullItem[] __asm__("s_082760a4");
-extern const char msg_respFailed[] __asm__("s_082760e4");
-extern const char msg_abortRespFailed[] __asm__("s_0827618c");
-extern const char msg_deleteFailed[] __asm__("s_0827613c");
-extern const char msg_aborted[] __asm__("s_082761e8");
-extern const char msg_discarded[] __asm__("s_08276240");
 
 void sOA_DevProp_GetIDs_GcfMsgMgrCB(void *pCtx, int cmd)
 {
@@ -63,7 +55,8 @@ void sOA_DevProp_GetIDs_GcfMsgMgrCB(void *pCtx, int cmd)
                     pData->result = 4;
                 else if (item == 0) {
                     pData->result = 7;
-                    CDispatcher_SendError2Router(pData->pOA->owner, msg_nullItem);
+                    CDispatcher_SendError2Router(pData->pOA->owner,
+                        "sOA_DevProp_GetIDs_GcfMsgMgrCB(), null pointer of ID list item.");
                 } else {
                     rest = item->count - item->pos;
                     if (pData->maxCount >= rest) {
@@ -86,10 +79,12 @@ void sOA_DevProp_GetIDs_GcfMsgMgrCB(void *pCtx, int cmd)
                         pData->pIDs = ids;
                     } else if (DA_ItemList_Add(pData->pOA->idsList, pData->pOA->nextTag, ids, count, &item) == 1) {
                         pData->result = 7;
-                        CDispatcher_SendError2Router(pData->pOA->owner, msg_addFailed);
+                        CDispatcher_SendError2Router(pData->pOA->owner,
+                            "sOA_DevProp_GetIDs_GcfMsgMgrCB(), function call OAGetIDsMgr_AddV2() failed.");
                     } else if (item == 0) {
                         pData->result = 7;
-                        CDispatcher_SendError2Router(pData->pOA->owner, msg_nullItem);
+                        CDispatcher_SendError2Router(pData->pOA->owner,
+                            "sOA_DevProp_GetIDs_GcfMsgMgrCB(), null pointer of ID list item.");
                     } else {
                         pData->pIDs = ids;
                         ids = 0;
@@ -102,20 +97,25 @@ void sOA_DevProp_GetIDs_GcfMsgMgrCB(void *pCtx, int cmd)
             }
             if (sOA_DevProp_GetIDs_SysCallResp(pData) != 0) {
                 pData->result = 7;
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_respFailed);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_DevProp_GetIDs_GcfMsgMgrCB(), function call sOA_Device_GetIDs_SysCallResp() failed.");
             }
             if (item != 0 && pData->result != 12)
                 if (DA_ItemList_RemoveId(pData->pOA->idsList, item) == 1)
-                    CDispatcher_SendError2Router(pData->pOA->owner, msg_deleteFailed);
+                    CDispatcher_SendError2Router(pData->pOA->owner,
+                        "sOA_DevProp_GetIDs_GcfMsgMgrCB(), function call OAGetIDsMgr_Delete() failed.");
         } else if (cmd == 2) {
             pData->pIDs = 0;
             pData->result = 11;
             pData->count = 0;
             if (sOA_DevProp_GetIDs_SysCallResp(pData) != 0)
-                CDispatcher_SendError2Router(pData->pOA->owner, msg_abortRespFailed);
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_aborted);
+                CDispatcher_SendError2Router(pData->pOA->owner,
+                    "sOA_DevProp_GetIDs_GcfMsgMgrCB(), function call sOA_DevProp_GetIDs_SysCallResp() failed.");
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_DevProp_GetIDs_GcfMsgMgrCB(), system call <object access>_DevProp_GetIDs aborted.");
         } else
-            CDispatcher_SendInfo2Router(pData->pOA->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(pData->pOA->owner,
+                "sOA_DevProp_GetIDs_GcfMsgMgrCB(), system call <object access>_DevProp_GetIDs discarded.");
     }
     if (ids != 0)
         internStarRec_PAL_free(ids);

@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int dsdk_ClearList(void **list) __asm__("FUN_080903a4");
-int StarRec_LL_deInit(void *list) __asm__("FUN_08046be0");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int StarRec_LL_deInit(void *list) __asm__("StarRec_LL_deInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int dsdk_FreeList(void ***pp) __asm__("FUN_08090444");
 

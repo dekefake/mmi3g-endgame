@@ -21,14 +21,12 @@ struct GPhoneSms {
     int mode;
 };
 
-extern const char s_empty[] __asm__("s_0835ab94");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, int n) __asm__("FUN_08047174");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-int CSet_GsmToUtf8(const char *src, int len, char *dst, int size) __asm__("FUN_08046bc4");
-int CSet_Ucs2HexToUtf8(const char *src, int len, char *dst, int size) __asm__("FUN_08046844");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, int n) __asm__("StarRec_PAL_memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+int CSet_GsmToUtf8(const char *src, int len, char *dst, int size) __asm__("CSet_UCS2hex_To_UTF8");
+int CSet_Ucs2HexToUtf8(const char *src, int len, char *dst, int size) __asm__("gsm_To_utf8");
 int GPhoneParse_UInt(char **p, int *status, int *out, char c) __asm__("FUN_08163a84");
 int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163b5c");
 
@@ -39,9 +37,7 @@ void GPhoneSms_ParseCsca(struct GPhoneSms *s, char **line, int *status0)
     register int *status __asm__("r9") = status0;
     struct GPhoneSmsReq *req = s->req;
     struct GPhoneSmsCenter *c;
-    char buf[81];
-    buf[0] = s_empty[0];
-    memset(buf + 1, 0, sizeof buf - 1);
+    char buf[81] = "";
 
     if (req == 0 || (c = req->center, req->code != 60)) {
         s->unexpected = 1;

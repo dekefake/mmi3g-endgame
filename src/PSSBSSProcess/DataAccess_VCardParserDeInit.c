@@ -17,10 +17,8 @@ struct VCardParser {
     int f4160;
 };
 
-extern const char msg_invalid[] __asm__("s_08266d18");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 int DataAccess_VCardParserDeInit(struct DataAccess *da, struct VCardParser *p) __asm__("FUN_0806388c");
 
@@ -32,7 +30,7 @@ int DataAccess_VCardParserDeInit(struct DataAccess *da, struct VCardParser *p)
         ret = 1;
     else if (p == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(da->owner, msg_invalid);
+        CDispatcher_SendError2Router(da->owner, "DataAccess_VCardParserDeInit(): Invalid Ptr (pParserObject).");
     }
     StarRec_PAL_memset(p->buf, 0, sizeof(p->buf));
     p->f363c = 0;

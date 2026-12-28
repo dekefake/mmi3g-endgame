@@ -7,10 +7,8 @@ struct ATLock {
     unsigned int cls;
 };
 
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GRemoteCtrl_ATSend(struct GRemoteCtrl *grc, const char *s, unsigned int len) __asm__("FUN_0810713c");
-extern const char str_clckClass[] __asm__("s_08307aec");
-extern const char str_clck[] __asm__("s_08307b00");
 
 int ATResp_CLCK(struct GRemoteCtrl *grc, const struct ATLock *lck) __asm__("FUN_0811ab44");
 
@@ -20,8 +18,8 @@ int ATResp_CLCK(struct GRemoteCtrl *grc, const struct ATLock *lck)
     int n;
 
     if (lck->cls != 0)
-        n = StarRec_PAL_sprintf(buf, str_clckClass, lck->status, lck->cls);
+        n = StarRec_PAL_sprintf(buf, "\r\n+CLCK: %u,%u\r\n", lck->status, lck->cls);
     else
-        n = StarRec_PAL_sprintf(buf, str_clck, lck->status);
+        n = StarRec_PAL_sprintf(buf, "\r\n+CLCK: %u", lck->status);
     return GRemoteCtrl_ATSend(grc, buf, n);
 }

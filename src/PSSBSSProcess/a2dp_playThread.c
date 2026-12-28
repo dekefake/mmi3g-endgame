@@ -11,11 +11,11 @@ void a2dp_q5RecycleWait(void *c, void *on) __asm__("FUN_082072ac");
 int a2dp_rateAdjust(struct a2dp_conn *c) __asm__("FUN_082055b8");
 int a2dp_resample(struct a2dp_conn *c, struct a2dp_buf *in, struct a2dp_buf *out) __asm__("FUN_082056fc");
 int MediaRm_RingPush(void *r, void *data, unsigned int len, void (*cb)(void *arg, void *data), void *arg) __asm__("FUN_0822f8b4");
-int StarRec_PAL_AudioOut_Write(void *h, void *data, unsigned int n, void (*cb)(void *arg, void *data), void *arg) __asm__("FUN_08048dc8");
-void *StarRec_SRC_AddrOfMedFilterIIR2ParamSet(void) __asm__("FUN_08046f0c");
-int StarRec_SRC_Write_open(void **h, struct a2dp_srcParams *p) __asm__("FUN_08046f28");
-int StarRec_SRC_Write_close(void **h) __asm__("FUN_080489d8");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
+int StarRec_PAL_AudioOut_Write(void *h, void *data, unsigned int n, void (*cb)(void *arg, void *data), void *arg) __asm__("StarRec_PAL_AudioOut_Write");
+void *StarRec_SRC_AddrOfMedFilterIIR2ParamSet(void) __asm__("StarRec_SRC_AddrOfMedFilterIIR2ParamSet");
+int StarRec_SRC_Write_open(void **h, struct a2dp_srcParams *p) __asm__("StarRec_SRC_Write_open");
+int StarRec_SRC_Write_close(void **h) __asm__("StarRec_SRC_Write_close");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 
 void a2dp_dbg_stack(void *ring, int kind, unsigned int n);
 

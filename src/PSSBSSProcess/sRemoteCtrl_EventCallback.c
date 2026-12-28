@@ -15,18 +15,14 @@ struct RcEvent {
     int (*fn)(struct GcfSrv *c, struct RcMsg *msg);
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int sRemoteCtrl_DefaultEvent(struct GcfSrv *c, struct RcMsg *msg) __asm__("FUN_08107d0c");
 int sRemoteCtrl_EventCallback(void *handle, struct RcMsg *msg) __asm__("FUN_080ff9dc");
 
 extern const struct RcEvent rcEvents[] __asm__("d_083a0908");
-extern const char msg_ecInvalid[] __asm__("s_082ee5b4");
-extern const char msg_ecType[] __asm__("s_082ee5e4");
-extern const char msg_ecNoName[] __asm__("s_082ee618");
-extern const char msg_ecUnexpected[] __asm__("s_082ee648");
 
 int sRemoteCtrl_EventCallback(void *handle, struct RcMsg *msg)
 {
@@ -40,13 +36,13 @@ int sRemoteCtrl_EventCallback(void *handle, struct RcMsg *msg)
     } else {
         c = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(c->owner, msg_ecInvalid);
+            CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_EventCallback(): invalid message.");
             failed = 1;
         } else if (msg->type != 4) {
-            CDispatcher_SendError2Router(c->owner, msg_ecType);
+            CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_EventCallback(): invalid message type.");
             failed = 1;
         } else if (msg->name == 0) {
-            CDispatcher_SendError2Router(c->owner, msg_ecNoName);
+            CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_EventCallback(): EventName is NULL.");
             failed = 1;
         } else {
             for (e = rcEvents; e->name != 0 || e->resp != 0 || e->fn != 0; e++) {
@@ -58,7 +54,7 @@ int sRemoteCtrl_EventCallback(void *handle, struct RcMsg *msg)
             }
             failed = sRemoteCtrl_DefaultEvent(c, msg);
             if (failed != 0) {
-                StarRec_PAL_sprintf(buf, msg_ecUnexpected, msg->name);
+                StarRec_PAL_sprintf(buf, "sRemoteCtrl_EventCallback(): Unexpected event \"%s\" received.", msg->name);
                 if (c != 0)
                     CDispatcher_SendWarning2Router(c->owner, buf);
                 failed = 0;

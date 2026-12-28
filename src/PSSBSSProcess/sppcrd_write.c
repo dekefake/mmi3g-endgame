@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sppcrd.h"
 
-#define EMPTY ((const char *)0x083866b4)
+#define EMPTY ""
 
 struct sppcrd_msg {
     int type;

@@ -22,4 +22,3 @@ void bt_sdpSendRsp(struct bt_sdpSrv *s, struct bt_sdpFrame *f, int n, int hdr)
         s->conn->busy = 0;
 }
 
-

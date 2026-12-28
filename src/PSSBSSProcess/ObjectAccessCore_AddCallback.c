@@ -8,7 +8,7 @@ struct OACore {
     void *cbs;
 };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 int dsdk_ListAdd(void *list, void *data, void *free) __asm__("FUN_08090180");
 int ObjectAccessCore_FreeCb(void *p) __asm__("FUN_08079c74");
 

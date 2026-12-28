@@ -51,9 +51,7 @@ struct Iphone {
     char f9dc[0xb38 - 0x9dc];
 };
 
-extern char s_hfp10ccap[] __asm__("s_08359a7c");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_SetState() __asm__("FUN_08167426");
 int GPhoneJob_QueryState() __asm__("FUN_0816740c");
 int GPhoneTask_Init(void *l, void *tasks, int count, int (*getState)(), int (*notify)()) __asm__("FUN_0816337c");
@@ -157,7 +155,7 @@ int Iphone_Create(struct Iphone *d, struct GPhoneSrv *srv, struct IphoneCfg *cfg
         GPhoneInd_SetCallback(h->ind, 10, Iphone_IndBattChg);
         GPhoneInd_SetCallback(h->ind, 15, Iphone_IndCallHeld);
         GPhoneInd_SetCallback(h->ind, 14, Iphone_IndLineId);
-        if (GPhoneSrv_SetNumber(h->srv, s_hfp10ccap, 2, 4, 4) != 0)
+        if (GPhoneSrv_SetNumber(h->srv, "P001:HFP10CCAP", 2, 4, 4) != 0)
             ret = -525;
         h->open = 1;
         mask = GPhoneSrv_GetType(h->srv)->f10

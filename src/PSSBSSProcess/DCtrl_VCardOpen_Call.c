@@ -22,14 +22,14 @@ struct SysCallResp {
 };
 
 void *memset(void *d, int c, unsigned n);
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *d, const char *s) __asm__("FUN_080468b4");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *d, const char *s) __asm__("StarRec_PAL_strcat");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 struct VCardOpen_req {
     const char *pAddress;
     const char *pService;
@@ -40,72 +40,62 @@ int sDCtrl_VCardOpen_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_080b
 int DCtrl_VCardOpen_Call(struct DCtrl *d, struct DCtrl_comp *comp, const char *pAddress,
                          const char *pService) __asm__("FUN_080b62f8");
 
-extern const char str_empty[] __asm__("d_082d5026+2");
-extern const char msg_badComp[] __asm__("s_082d53d8");
-extern const char msg_badAddress[] __asm__("s_082d5410");
-extern const char msg_badService[] __asm__("s_082d5448");
-extern const char str_open[] __asm__("s_082d511c");
-extern const char msg_nameTooLong[] __asm__("s_082d5480");
-extern const char msg_initFailed[] __asm__("s_082d54c4");
-extern const char msg_callFailed[] __asm__("s_082d5514");
-extern const char msg_timeout[] __asm__("s_082d5550");
-extern const char msg_sendFailed[] __asm__("s_082d5580");
-
 int DCtrl_VCardOpen_Call(struct DCtrl *d, struct DCtrl_comp *comp, const char *pAddress,
                          const char *pService)
 {
     int ret = 0;
     struct SysCallResp sc;
-    char name[64];
     struct VCardOpen_req req;
     int resp;
 
     memset(&sc, 0, sizeof(sc));
-    name[0] = str_empty[0];
-    memset(name + 1, 0, sizeof(name) - 1);
+    char name[64] = "";
     if (d == 0)
         ret = 2;
     else if (comp == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(d->owner, msg_badComp);
+        CDispatcher_SendError2Router(d->owner, "DCtrl_VCardOpen_Call(), invalid parameter \"pCompData\".");
     } else if (pAddress == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(d->owner, msg_badAddress);
+        CDispatcher_SendError2Router(d->owner, "DCtrl_VCardOpen_Call(), invalid parameter \"pAddress\".");
     } else if (pService == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(d->owner, msg_badService);
+        CDispatcher_SendError2Router(d->owner, "DCtrl_VCardOpen_Call(), invalid parameter \"pService\".");
     } else {
         StarRec_PAL_memset(&req, 0, sizeof(req));
         StarRec_PAL_memset(&resp, 0, sizeof(resp));
         req.pAddress = pAddress;
         req.pService = pService;
         resp = ret;
-        if (StarRec_PAL_strlen(comp->name) + StarRec_PAL_strlen(str_open) > 63) {
+        if (StarRec_PAL_strlen(comp->name) + StarRec_PAL_strlen("_Open") > 63) {
             ret = 1;
-            CDispatcher_SendError2Router(d->owner, msg_nameTooLong);
+            CDispatcher_SendError2Router(d->owner, "DCtrl_VCardOpen_Call(), system call name for open vCard too long.");
         } else {
             StarRec_PAL_strcpy(name, comp->name);
-            StarRec_PAL_strcat(name, str_open);
+            StarRec_PAL_strcat(name, "_Open");
             ret = SysCallMgr_InitSysCallRespData(&sc, d->svc->router, name, &req,
                                                  sDCtrl_VCardOpen_callDataComposeFunc, &resp,
                                                  sDCtrl_VCardOpen_respDataDecompFunc);
             if (ret != 0)
-                CDispatcher_SendError2Router(d->owner, msg_initFailed);
+                CDispatcher_SendError2Router(d->owner,
+                    "DCtrl_VCardOpen_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 ret = SysCallMgr_Send(d->sysCallMgr, &sc, 60);
                 switch (ret) {
                 case 0:
                     if (resp != 1) {
                         ret = 1;
-                        CDispatcher_SendError2Router(d->owner, msg_callFailed);
+                        CDispatcher_SendError2Router(d->owner,
+                            "DCtrl_VCardOpen_Call(), system call <vcard>_Open failed.");
                     }
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(d->owner, msg_timeout);
+                    CDispatcher_SendError2Router(d->owner, "DCtrl_VCardOpen_Call(), system call timeout.");
                     break;
                 default:
                     ret = 1;
-                    CDispatcher_SendError2Router(d->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(d->owner,
+                        "DCtrl_VCardOpen_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

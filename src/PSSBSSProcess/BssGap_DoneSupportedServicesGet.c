@@ -4,17 +4,10 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_enable_list[] __asm__("s_0835f908");
-extern const char s_service_list[] __asm__("s_0835f7f0");
-extern const char s_ds_init_en[] __asm__("s_0835fc0c");
-extern const char s_ds_init_svc[] __asm__("s_0835fc58");
-extern const char s_ds_fv_en[] __asm__("s_0835fca4");
-extern const char s_ds_fv_svc[] __asm__("s_0835fd00");
-extern const char s_ds_common[] __asm__("s_0835fd5c");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
 int BssGap_RespCommon(void **call, const char *error) __asm__("FUN_081aa30c");
 
 int BssGap_DoneSupportedServicesGet(void **call, const char *error, void *enList, void *svcList) __asm__("FUN_081aba6c");
@@ -23,27 +16,31 @@ int BssGap_DoneSupportedServicesGet(void **call, const char *error, void *enList
 {
     int ok = 1;
 
-    if (enList == 0 && GCFStruct_InitListFV(&enList, s_enable_list) != 0) {
+    if (enList == 0 && GCFStruct_InitListFV(&enList, "enable_list") != 0) {
         ok = 0;
-        CDispatcher_SendError2Router(bssgap.owner, s_ds_init_en);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "DoneSupportedServicesGet(): GCFStruct_InitListFV() for enable_list failed.");
     }
-    if (svcList == 0 && GCFStruct_InitListFV(&svcList, s_service_list) != 0) {
+    if (svcList == 0 && GCFStruct_InitListFV(&svcList, "service_list") != 0) {
         ok = 0;
-        CDispatcher_SendError2Router(bssgap.owner, s_ds_init_svc);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "DoneSupportedServicesGet(): GCFStruct_InitListFV() for service_list failed.");
     }
     if (ok == 1) {
         if (GCFStruct_AppendFV(*call, enList) != 0) {
             ok = 0;
-            CDispatcher_SendError2Router(bssgap.owner, s_ds_fv_en);
+            CDispatcher_SendError2Router(bssgap.owner,
+                "DoneSupportedServicesGet(): GCFStruct_AppendFV() for GCF parameter 'enable_list' failed.");
         }
         if (GCFStruct_AppendFV(*call, svcList) != 0) {
             ok = 0;
-            CDispatcher_SendError2Router(bssgap.owner, s_ds_fv_svc);
+            CDispatcher_SendError2Router(bssgap.owner,
+                "DoneSupportedServicesGet(): GCFStruct_AppendFV() for GCF parameter 'service_list' failed.");
         }
     }
     if (BssGap_RespCommon(call, error) == 0) {
         ok = 0;
-        CDispatcher_SendError2Router(bssgap.owner, s_ds_common);
+        CDispatcher_SendError2Router(bssgap.owner, "DoneSupportedServicesGet(): RespCommon() failed.");
     }
     return ok;
 }

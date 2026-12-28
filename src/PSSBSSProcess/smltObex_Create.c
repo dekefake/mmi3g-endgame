@@ -23,13 +23,11 @@ struct smlt {
     unsigned char buf[0x344 - 0x308];
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
 void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
 int obex_start(struct smlt_obex *o, void *cb, unsigned char mode) __asm__("FUN_081e3178");
 int smltObex_Event() __asm__("FUN_080b4154");
 int smlt_Free(struct smlt *t) __asm__("FUN_080b3ce8");
-
-extern const char smltObex_ops[] __asm__("d_082d2f88");
 
 struct smlt *smltObex_Create(struct smlt_state *st, unsigned char mode) __asm__("FUN_080b3d28");
 
@@ -49,7 +47,7 @@ struct smlt *smltObex_Create(struct smlt_state *st, unsigned char mode)
     t->st = st;
     o->buf = t->buf;
     o->len = 52;
-    o->ops = smltObex_ops;
+    o->ops = "";
     if (obex_start(o, smltObex_Event, mode) != 0) {
         smlt_Free(t);
         return 0;

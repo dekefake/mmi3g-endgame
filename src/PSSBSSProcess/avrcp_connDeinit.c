@@ -8,12 +8,12 @@ extern int avrcp_count[2] __asm__("d_083b6cc8");
 extern void *avrcp_tgList __asm__("d_083b8b84");
 extern void *avrcp_ctList __asm__("d_083b8b80");
 
-int StarRec_LL_getFirst(void *list, void *item) __asm__("FUN_080480fc");
-int StarRec_LL_getNext(void *list, void *item) __asm__("FUN_08047e5c");
-int StarRec_LL_remove(void *list, void *item) __asm__("FUN_08046710");
+int StarRec_LL_getFirst(void *list, void *item) __asm__("StarRec_LL_getFirst");
+int StarRec_LL_getNext(void *list, void *item) __asm__("StarRec_LL_getNext");
+int StarRec_LL_remove(void *list, void *item) __asm__("StarRec_LL_remove");
 int avrcp_connUnregister(int handle) __asm__("FUN_082099ac");
 int avrcp_connFree(int *handle) __asm__("FUN_082098e8");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int avrcp_connDeinit(int which) __asm__("FUN_081dc6e8");
 

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btmgr.h"
 
 int btmgr_evToState(unsigned char ev, const unsigned char *addr) __asm__("FUN_08201170");

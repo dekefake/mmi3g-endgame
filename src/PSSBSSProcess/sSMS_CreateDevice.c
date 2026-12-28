@@ -23,33 +23,14 @@ struct SMSDev {
     char pad[20];
 };
 
-extern const char d_082a6bbb[] __asm__("d_082a6bbb");
-extern const char msg_storage[] __asm__("s_082a6b7c");
-extern const char msg_add[] __asm__("s_082a6bc0");
-extern const char key_simid[] __asm__("s_082a66fc");
-extern const char msg_simid[] __asm__("s_082a6c0c");
-extern const char key_imsi[] __asm__("s_082a6790");
-extern const char msg_imsi[] __asm__("s_082a6c54");
-extern const char key_btaddr[] __asm__("s_082a6820");
-extern const char msg_btaddr[] __asm__("s_082a6c98");
-extern const char key_imei[] __asm__("s_082a68b4");
-extern const char msg_imei[] __asm__("s_082a6ce0");
-extern const char msg_switchStr[] __asm__("s_082a6d24");
-extern const char msg_switchInvalid[] __asm__("s_082a6d74");
-extern const char key_switched[] __asm__("s_082a69d4");
-extern const char msg_switched[] __asm__("s_082a6da0");
-extern const char key_storage[] __asm__("s_082a6558");
-extern const char msg_storageProp[] __asm__("s_082a6de8");
-extern const char msg_unknown[] __asm__("s_082a6e30");
-
 int SmsStorage_toStr(int v, const char **out) __asm__("FUN_08097a80");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-char *StarRec_PAL_strncat(char *d, const char *s, unsigned int n) __asm__("FUN_0804840c");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+char *StarRec_PAL_strncat(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncat");
 int ObjectAccessCore_Device_AddV2(void *db, int handle, struct SMSDev *dev) __asm__("FUN_08074674");
 int sSMS_AddDeviceProperty(void *db, int id, const char *name, const char *value) __asm__("FUN_08091010");
 int sSMS_GetSwitchStatePropertyString(unsigned int v, const char **out) __asm__("FUN_08090f94");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 int sSMS_CreateDevice(struct SMS *sms, unsigned int storage, unsigned int sw, int *id) __asm__("FUN_0809148c");
 
@@ -64,56 +45,64 @@ int sSMS_CreateDevice(struct SMS *sms, unsigned int storage, unsigned int sw, in
     e = SmsStorage_toStr(storage, &storageStr);
     if (e != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(sms->owner, msg_storage);
+        CDispatcher_SendError2Router(sms->owner, "sSMS_CreateDevice(), function call SMS_StorageString() failed.");
     } else {
         StarRec_PAL_memset(&dev, 0, sizeof(dev));
         StarRec_PAL_strncpy(dev.name, sms->name, 63);
-        StarRec_PAL_strncat(dev.name, d_082a6bbb + 1, 63);
+        StarRec_PAL_strncat(dev.name, "/", 63);
         StarRec_PAL_strncat(dev.name, storageStr, 63);
         dev.name[63] = 0;
         if (ObjectAccessCore_Device_AddV2(sms->db.db, sms->db.handle, &dev) != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(sms->owner, msg_add);
+            CDispatcher_SendError2Router(sms->owner,
+                "sSMS_CreateDevice(), function call ObjectAccessCore_Device_AddV2() failed.");
         } else {
             *id = dev.id;
             if (storage <= 3) {
                 if (storage != 1) {
-                    if (sSMS_AddDeviceProperty(sms->db.db, dev.id, key_simid, sms->simid) != 1) {
+                    if (sSMS_AddDeviceProperty(sms->db.db, dev.id, "SIMID", sms->simid) != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(sms->owner, msg_simid);
-                    } else if (sSMS_AddDeviceProperty(sms->db.db, dev.id, key_imsi, sms->imsi) != 1) {
+                        CDispatcher_SendError2Router(sms->owner,
+                            "sSMS_CreateDevice(), function call sAddDeviceProperty(SIMID) failed.");
+                    } else if (sSMS_AddDeviceProperty(sms->db.db, dev.id, "IMSI", sms->imsi) != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(sms->owner, msg_imsi);
+                        CDispatcher_SendError2Router(sms->owner,
+                            "sSMS_CreateDevice(), function call sAddDeviceProperty(IMSI) failed.");
                     }
                 }
                 if (ret == 1 && (storage == 1 || storage == 2)) {
-                    if (sSMS_AddDeviceProperty(sms->db.db, dev.id, key_btaddr, sms->btaddr) != 1) {
+                    if (sSMS_AddDeviceProperty(sms->db.db, dev.id, "BTADDR", sms->btaddr) != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(sms->owner, msg_btaddr);
-                    } else if (sSMS_AddDeviceProperty(sms->db.db, dev.id, key_imei, sms->imei) != 1) {
+                        CDispatcher_SendError2Router(sms->owner,
+                            "sSMS_CreateDevice(), function call sAddDeviceProperty(BTADDR) failed.");
+                    } else if (sSMS_AddDeviceProperty(sms->db.db, dev.id, "IMEI", sms->imei) != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(sms->owner, msg_imei);
+                        CDispatcher_SendError2Router(sms->owner,
+                            "sSMS_CreateDevice(), function call sAddDeviceProperty(IMEI) failed.");
                     }
                 }
                 if (ret == 1) {
                 __asm__ ("" : : "X" (storage == 1));
                     if (sSMS_GetSwitchStatePropertyString(sw, &swStr) != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(sms->owner, msg_switchStr);
+                        CDispatcher_SendError2Router(sms->owner,
+                            "sSMS_CreateDevice(), function call sSMS_GetSwitchStatePropertyString() failed.");
                     } else if (swStr == 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(sms->owner, msg_switchInvalid);
-                    } else if (sSMS_AddDeviceProperty(sms->db.db, dev.id, key_switched, swStr) != 1) {
+                        CDispatcher_SendError2Router(sms->owner, "sSMS_CreateDevice(), invalid switch state.");
+                    } else if (sSMS_AddDeviceProperty(sms->db.db, dev.id, "SWITCHED", swStr) != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(sms->owner, msg_switched);
-                    } else if (sSMS_AddDeviceProperty(sms->db.db, dev.id, key_storage, storageStr) != 1) {
+                        CDispatcher_SendError2Router(sms->owner,
+                            "sSMS_CreateDevice(), function call sAddDeviceProperty(SWITCHED) failed.");
+                    } else if (sSMS_AddDeviceProperty(sms->db.db, dev.id, "STORAGE", storageStr) != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(sms->owner, msg_storageProp);
+                        CDispatcher_SendError2Router(sms->owner,
+                            "sSMS_CreateDevice(), function call sAddDeviceProperty(STORAGE) failed.");
                     }
                 }
             } else {
                 ret = 5;
-                CDispatcher_SendError2Router(sms->owner, msg_unknown);
+                CDispatcher_SendError2Router(sms->owner, "sSMS_CreateDevice(), unknown storage type");
             }
         }
     }

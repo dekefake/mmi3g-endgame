@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "hsp.h"
 
-#define EMPTY ((const char *)0x083864c4)
+#define EMPTY ""
 
 void hspctrl_event(struct hsp_conn *conn, int *ev) __asm__("FUN_081de124");
 int hsp_connNotify(struct hsp_conn *c, int *ev) __asm__("FUN_081de100");

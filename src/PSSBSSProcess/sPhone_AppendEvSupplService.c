@@ -5,47 +5,8 @@ struct PhoneSsEvent {
     unsigned int action;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int sPhone_AppendEvSupplService(void *gcf, struct PhoneSsEvent *ev) __asm__("FUN_081379f4");
-
-extern const char ssa_unknown[] __asm__("s_0832df1c");
-extern const char ssa_query[] __asm__("s_0831b374");
-extern const char ssa_activate[] __asm__("s_0831b340");
-extern const char ssa_deactivate[] __asm__("s_0831b358");
-extern const char ssa_erase[] __asm__("s_08329738");
-extern const char ssa_register[] __asm__("s_08329720");
-extern const char ssa_suppress[] __asm__("s_0832df34");
-extern const char ssa_invoke[] __asm__("s_0832df4c");
-extern const char sst_notAllowed[] __asm__("s_0832df64");
-extern const char sst_imei[] __asm__("s_0832df84");
-extern const char sst_changePin[] __asm__("s_0832df9c");
-extern const char sst_changePin2[] __asm__("s_0832dfb8");
-extern const char sst_unblockingPin[] __asm__("s_0832dfd8");
-extern const char sst_unblockingPin2[] __asm__("s_0832dff8");
-extern const char sst_masterPhoneCode[] __asm__("s_0832e01c");
-extern const char sst_netPassword[] __asm__("s_0832e040");
-extern const char sst_clip[] __asm__("s_0832e060");
-extern const char sst_clir[] __asm__("s_0832e078");
-extern const char sst_waiting[] __asm__("s_0832e090");
-extern const char sst_colp[] __asm__("s_0832e0ac");
-extern const char sst_colr[] __asm__("s_0832e0c4");
-extern const char sst_forwardCfu[] __asm__("s_0832e0dc");
-extern const char sst_forwardCfBusy[] __asm__("s_0832e0fc");
-extern const char sst_forwardCfNoReply[] __asm__("s_0832e120");
-extern const char sst_forwardCfNoReach[] __asm__("s_0832e148");
-extern const char sst_forwardCfAll[] __asm__("s_0832e170");
-extern const char sst_forwardCfAllCond[] __asm__("s_0832e190");
-extern const char sst_barrBaoc[] __asm__("s_0832e1b8");
-extern const char sst_barrBaoic[] __asm__("s_0832e1d4");
-extern const char sst_barrBaoicExcHome[] __asm__("s_0832e1f0");
-extern const char sst_barrBaic[] __asm__("s_0832e218");
-extern const char sst_barrBaicRoam[] __asm__("s_0832e234");
-extern const char sst_barrAll[] __asm__("s_0832e254");
-extern const char sst_barrAllOut[] __asm__("s_0832e270");
-extern const char sst_barrAllInc[] __asm__("s_0832e290");
-extern const char sst_unstructured[] __asm__("s_0832e2b0");
-extern const char id_state[] __asm__("s_0831cefc");
-extern const char id_action[] __asm__("s_0831b068");
 
 int sPhone_AppendEvSupplService(void *gcf, struct PhoneSsEvent *ev)
 {
@@ -60,116 +21,116 @@ int sPhone_AppendEvSupplService(void *gcf, struct PhoneSsEvent *ev)
     else {
         switch (ev->action) {
         case 2:
-            a = ssa_query;
+            a = "PHONE_SSACTION_QUERY";
             break;
         case 1:
-            a = ssa_activate;
+            a = "PHONE_SSACTION_ACTIVATE";
             break;
         case 0:
-            a = ssa_deactivate;
+            a = "PHONE_SSACTION_DEACTIVATE";
             break;
         case 4:
-            a = ssa_erase;
+            a = "PHONE_SSACTION_ERASE";
             break;
         case 3:
-            a = ssa_register;
+            a = "PHONE_SSACTION_REGISTER";
             break;
         case 5:
-            a = ssa_suppress;
+            a = "PHONE_SSACTION_SUPPRESS";
             break;
         case 6:
-            a = ssa_invoke;
+            a = "PHONE_SSACTION_INVOKE";
             break;
         default:
-            a = ssa_unknown;
+            a = "PHONE_SSACTION_UNKNOWN";
         }
         switch (ev->type) {
         case 0:
-            t = sst_notAllowed;
+            t = "PHONE_SSERV_TYPE_NOT_ALLOWED";
             break;
         case 2:
-            t = sst_imei;
+            t = "PHONE_SSERV_TYPE_IMEI";
             break;
         case 3:
-            t = sst_changePin;
+            t = "PHONE_SSERV_TYPE_CHANGE_PIN";
             break;
         case 4:
-            t = sst_changePin2;
+            t = "PHONE_SSERV_TYPE_CHANGE_PIN2";
             break;
         case 5:
-            t = sst_unblockingPin;
+            t = "PHONE_SSERV_TYPE_UNBLOCKING_PIN";
             break;
         case 6:
-            t = sst_unblockingPin2;
+            t = "PHONE_SSERV_TYPE_UNBLOCKING_PIN2";
             break;
         case 7:
-            t = sst_masterPhoneCode;
+            t = "PHONE_SSERV_TYPE_MASTER_PHONE_CODE";
             break;
         case 8:
-            t = sst_netPassword;
+            t = "PHONE_SSERV_TYPE_NET_PASSWORD";
             break;
         case 9:
-            t = sst_clip;
+            t = "PHONE_SSERV_TYPE_CLIP";
             break;
         case 10:
-            t = sst_clir;
+            t = "PHONE_SSERV_TYPE_CLIR";
             break;
         case 11:
-            t = sst_waiting;
+            t = "PHONE_SSERV_TYPE_WAITING";
             break;
         case 12:
-            t = sst_colp;
+            t = "PHONE_SSERV_TYPE_COLP";
             break;
         case 13:
-            t = sst_colr;
+            t = "PHONE_SSERV_TYPE_COLR";
             break;
         case 14:
-            t = sst_forwardCfu;
+            t = "PHONE_SSERV_TYPE_FORWARD_CFU";
             break;
         case 15:
-            t = sst_forwardCfBusy;
+            t = "PHONE_SSERV_TYPE_FORWARD_CF_BUSY";
             break;
         case 16:
-            t = sst_forwardCfNoReply;
+            t = "PHONE_SSERV_TYPE_FORWARD_CF_NO_REPLY";
             break;
         case 17:
-            t = sst_forwardCfNoReach;
+            t = "PHONE_SSERV_TYPE_FORWARD_CF_NO_REACH";
             break;
         case 18:
-            t = sst_forwardCfAll;
+            t = "PHONE_SSERV_TYPE_FORWARD_CF_ALL";
             break;
         case 19:
-            t = sst_forwardCfAllCond;
+            t = "PHONE_SSERV_TYPE_FORWARD_CF_ALL_COND";
             break;
         case 20:
-            t = sst_barrBaoc;
+            t = "PHONE_SSERV_TYPE_BARR_BAOC";
             break;
         case 21:
-            t = sst_barrBaoic;
+            t = "PHONE_SSERV_TYPE_BARR_BAOIC";
             break;
         case 22:
-            t = sst_barrBaoicExcHome;
+            t = "PHONE_SSERV_TYPE_BARR_BAOIC_EXC_HOME";
             break;
         case 23:
-            t = sst_barrBaic;
+            t = "PHONE_SSERV_TYPE_BARR_BAIC";
             break;
         case 24:
-            t = sst_barrBaicRoam;
+            t = "PHONE_SSERV_TYPE_BARR_BAIC_ROAM";
             break;
         case 25:
-            t = sst_barrAll;
+            t = "PHONE_SSERV_TYPE_BARR_ALL";
             break;
         case 26:
-            t = sst_barrAllOut;
+            t = "PHONE_SSERV_TYPE_BARR_ALL_OUT";
             break;
         case 27:
-            t = sst_barrAllInc;
+            t = "PHONE_SSERV_TYPE_BARR_ALL_INC";
             break;
         default:
-            t = sst_unstructured;
+            t = "PHONE_SSERV_TYPE_UNSTRUCTURED";
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_state, t) != 0
-            || GCFStruct_AppendIdentFV(gcf, id_action, a) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "state", t) != 0
+            || GCFStruct_AppendIdentFV(gcf, "action", a) != 0)
             ret = 1;
     }
     return ret;

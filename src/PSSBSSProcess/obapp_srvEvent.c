@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "obapp.h"
 
 void obapp_srvEvent(struct obapp_ent1 *e, unsigned char ev) __asm__("FUN_08223efc");

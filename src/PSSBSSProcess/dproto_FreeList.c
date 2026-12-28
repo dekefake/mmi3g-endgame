@@ -11,7 +11,7 @@ struct dproto_node {
     struct dproto_node *next;
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int dproto_FreeList(struct dproto_node **head) __asm__("FUN_080aec34");
 
 int dproto_FreeList(struct dproto_node **head)

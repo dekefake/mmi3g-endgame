@@ -26,22 +26,15 @@ struct MCtrl {
     struct MCtrl_inst *inst;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
-int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
+int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sMCtrl_GetInstBySvcHandle(struct MCtrl *m, int type, int handle, struct MCtrl_inst **out) __asm__("FUN_08229fdc");
 int MCtrl_BssA2dpStartAccept_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822be9c");
 void MCtrl_GcfMsgMgr_Ctrl_ResetCB(struct MCtrl *m, unsigned int execType) __asm__("FUN_0822a548");
 void MCtrl_GcfMsgMgr_Event_A2dpStartRequest(void *arg, int status) __asm__("FUN_0822a5e8");
-
-extern const char msg_badExecType[] __asm__("s_0839188c");
-extern const char msg_waitFailed[] __asm__("s_083918cc");
-extern const char msg_signalFailed[] __asm__("s_0839191c");
-extern const char msg_startNoInst[] __asm__("s_0839196c");
-extern const char msg_startAcceptFailed[] __asm__("s_083919bc");
-extern const char msg_startAborted[] __asm__("s_08391a1c");
 
 void MCtrl_GcfMsgMgr_Ctrl_ResetCB(struct MCtrl *m, unsigned int execType)
 {
@@ -50,7 +43,7 @@ void MCtrl_GcfMsgMgr_Ctrl_ResetCB(struct MCtrl *m, unsigned int execType)
     if (m == 0)
         return;
     if (execType > 2) {
-        CDispatcher_SendError2Router(m->owner, msg_badExecType);
+        CDispatcher_SendError2Router(m->owner, "MCtrl_GcfMsgMgr_Ctrl_ResetCB(): invalid parameter \"execType\".");
         return;
     }
     for (; i < m->count; i++) {
@@ -64,12 +57,14 @@ void MCtrl_GcfMsgMgr_Ctrl_ResetCB(struct MCtrl *m, unsigned int execType)
         m->inst[i].f15c = 0;
     }
     if (StarRec_PAL_MutexWait(m->mutex) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_waitFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "MCtrl_GcfMsgMgr_Ctrl_ResetCB(), function call StarRec_PAL_MutexWait() failed.");
         return;
     }
     m->busy = 0;
     if (StarRec_PAL_MutexSignal(m->mutex) != 0)
-        CDispatcher_SendError2Router(m->owner, msg_signalFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "MCtrl_GcfMsgMgr_Ctrl_ResetCB(), function call StarRec_PAL_MutexSignal() failed.");
 }
 
 void MCtrl_GcfMsgMgr_Event_A2dpStartRequest(void *arg, int status)
@@ -82,13 +77,16 @@ void MCtrl_GcfMsgMgr_Event_A2dpStartRequest(void *arg, int status)
     if (d->m != 0) {
         if (status == 1) {
             if (sMCtrl_GetInstBySvcHandle(d->m, 1, d->handle, &inst) != 0)
-                CDispatcher_SendError2Router(d->m->owner, msg_startNoInst);
+                CDispatcher_SendError2Router(d->m->owner,
+                    "MCtrl_GcfMsgMgr_Event_A2dpStartRequest(), sMCtrl_GetInstBySvcHandle() failed.");
             else if (MCtrl_BssA2dpStartAccept_Call(d->m, inst) != 0)
-                CDispatcher_SendError2Router(d->m->owner, msg_startAcceptFailed);
+                CDispatcher_SendError2Router(d->m->owner,
+                    "MCtrl_GcfMsgMgr_Event_A2dpStartRequest(), function call MCtrl_BssA2dpStartAccept_Call() failed.");
             else
                 inst->streaming = 1;
         } else
-            CDispatcher_SendWarning2Router(d->m->owner, msg_startAborted);
+            CDispatcher_SendWarning2Router(d->m->owner,
+                "MCtrl_GcfMsgMgr_Event_A2dpStartRequest(), event BSS_A2DP_START_REQUEST aborted.");
     }
     internStarRec_PAL_free(d);
 }

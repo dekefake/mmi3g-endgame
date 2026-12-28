@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keep the loaded data plus QNX_info (and QNX_usage) and .shstrtab, as in the ifs-root files. With --pack each
 PT_LOAD after the first is moved up to the end of the previous one's data (PT_DYNAMIC keeps ld's offset):
-qnx_info.py --paddr ADDR [--size N] [--usage SOURCE.c] [--pack] [--no-trim] <in> <out> KEY=value..."""
+qnx_info.py --paddr ADDR [--size N [--grow]] [--usage SOURCE.c] [--pack] [--no-trim] <in> <out> KEY=value..."""
 import argparse
 import struct
 
@@ -21,6 +21,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--paddr", type=lambda v: int(v, 0), required=True)
     ap.add_argument("--size", type=lambda v: int(v, 0))
+    ap.add_argument("--grow", action="store_true", help="a file larger than --size grows to whole pages")
     ap.add_argument("--usage")
     ap.add_argument("--crlf", action="store_true", help="QNX_usage lines end in CRLF, as written on Windows")
     ap.add_argument("--no-final-newline", action="store_true", help="QNX_usage does not end in a newline")
@@ -110,6 +111,8 @@ def main():
             out[int(at, 0):int(at, 0) + len(data)] = data
     struct.pack_into("<HHH", out, 0x2E, 40, len(sections) + 1, len(sections))
     size = args.size or (vend + PAGE - 1) // PAGE * PAGE
+    if args.grow:
+        size = max(size, (len(out) + PAGE - 1) // PAGE * PAGE)
     if size < len(out):
         raise SystemExit("output (%#x bytes) does not fit in %#x" % (len(out), size))
     open(args.output, "wb").write(bytes(out) + bytes(size - len(out)))

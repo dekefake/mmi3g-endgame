@@ -4,14 +4,8 @@ struct PhoneEvent {
     unsigned int value;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int sPhone_AppendEvCradleState(void *gcf, struct PhoneEvent *ev) __asm__("FUN_0813798c");
-
-extern const char cs_connected[] __asm__("s_0832673c");
-extern const char cs_notConnected[] __asm__("s_08326758");
-extern const char cs_attached[] __asm__("s_08326778");
-extern const char cs_undefined[] __asm__("s_08324bec");
-extern const char id_cradleState[] __asm__("s_08323758");
 
 int sPhone_AppendEvCradleState(void *gcf, struct PhoneEvent *ev)
 {
@@ -25,18 +19,18 @@ int sPhone_AppendEvCradleState(void *gcf, struct PhoneEvent *ev)
     else {
         switch (ev->value) {
         case 2:
-            v = cs_connected;
+            v = "PHONE_CRADLESTATE_CONNECTED";
             break;
         case 1:
-            v = cs_notConnected;
+            v = "PHONE_CRADLESTATE_NOT_CONNECTED";
             break;
         case 3:
-            v = cs_attached;
+            v = "PHONE_CRADLESTATE_ATTACHED";
             break;
         default:
-            v = cs_undefined;
+            v = "PHONE_CRADLESTATE_UNDEFINED";
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_cradleState, v) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "cradle_state", v) != 0)
             ret = 1;
     }
     return ret;

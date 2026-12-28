@@ -7,7 +7,7 @@ struct OAItem {
     void *name;
 };
 
-void StarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void StarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 struct OAItem *ObjectAccessCore_FreeName(struct OAItem *it) __asm__("FUN_08079480");
 

@@ -6,18 +6,19 @@ struct UnidbEntry {
     sqlite3 *db;
 };
 
-int StarRec_LL_init(void *list) __asm__("FUN_0804801c");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_LL_addLast(void *list, void *item) __asm__("FUN_080481a4");
-int StarRec_LL_deInit(void *list) __asm__("FUN_08046be0");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int StarRec_LL_init(void *list) __asm__("StarRec_LL_init");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_LL_addLast(void *list, void *item) __asm__("StarRec_LL_addLast");
+int StarRec_LL_deInit(void *list) __asm__("StarRec_LL_deInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int Unidb_Setup(int id) __asm__("FUN_080b488c");
 
 extern void *unidb_list __asm__("d_0839fc10");
-extern int unidb_lastId __asm__("d_0839fc14");
 
 int Unidb_Register(sqlite3 *db, int *id) __asm__("FUN_080b49d4");
+
+int unidb_lastId __asm__("d_0839fc14") = 0;
 
 int Unidb_Register(sqlite3 *db, int *id)
 {

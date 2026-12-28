@@ -58,10 +58,8 @@ struct SieHfp {
     char sms[0xcc4 - 0x9f8];
 };
 
-extern char s_08358254[] __asm__("s_08358254");
-
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_SetState(struct GPhoneJob *j, int state) __asm__("FUN_08167426");
 int GPhoneJob_QueryState(struct GPhoneJob *j, int *state) __asm__("FUN_0816740c");
 int GPhoneTask_Init(void *l, void *tasks, int count, int (*getState)(struct GPhoneJob *, int *), int (*notify)(struct GPhoneJob *, int)) __asm__("FUN_0816337c");
@@ -167,7 +165,7 @@ int SieHfp_Create(struct SieHfp *h, struct GPhoneSrv *srv, struct SieHfpCfg *cfg
         GPhoneInd_SetCallback(d->ind, 7, SieHfp_IndService);
         GPhoneInd_SetCallback(d->ind, 3, SieHfp_IndSignal);
         GPhoneInd_SetCallback(d->ind, 10, SieHfp_IndBattChg);
-        if (GPhoneSrv_SetNumber(d->srv, s_08358254, 3, 3, 12))
+        if (GPhoneSrv_SetNumber(d->srv, "P001:S55", 3, 3, 12))
             ret = -518;
         d->open = 1;
         feat = GPhoneSrv_GetType(d->srv)->b0

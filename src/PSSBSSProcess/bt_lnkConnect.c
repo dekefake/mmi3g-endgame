@@ -3,7 +3,7 @@
 
 struct bt_lnk *bt_lnkByAddr(unsigned char *addr) __asm__("FUN_081edfe8");
 struct bt_lnk *bt_lnkAlloc(void) __asm__("FUN_081ee054");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 void bt_hciKick(void) __asm__("FUN_081ebc34");
 
 extern struct dl bt_hq1 __asm__("d_083d6d74");

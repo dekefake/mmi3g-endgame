@@ -11,14 +11,10 @@ struct PCtrl_ServiceConnectEvent {
     int f98;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPCtrl_Connect(struct PCtrl *pc, const char *addr, const char *service, const char *name, int a, int b) __asm__("FUN_08141828");
 void PCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd) __asm__("FUN_08142710");
-
-extern const char str_pcVersion[] __asm__("s_08338770");
-extern const char msg_scAborted[] __asm__("s_0833889c");
-extern const char msg_scDiscarded[] __asm__("s_083388f0");
 
 void PCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
 {
@@ -28,12 +24,15 @@ void PCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
         return;
     if (e->pc != 0) {
         if (cmd == 1) {
-            CDispatcher_SendInfo2Router(e->pc->owner, str_pcVersion);
+            CDispatcher_SendInfo2Router(e->pc->owner,
+                "Phone controller service component, //pss/release/p001, revision=81, date=2008-10-21");
             sPCtrl_Connect(e->pc, e->addr, e->service, e->name, e->f98, cmd);
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(e->pc->owner, msg_scAborted);
+            CDispatcher_SendInfo2Router(e->pc->owner,
+                "PCtrl_GcfMsgMgr_Event_ServiceConnectCB(), event BSS_GAP_SERVICE_CONNECT aborted.");
         else
-            CDispatcher_SendInfo2Router(e->pc->owner, msg_scDiscarded);
+            CDispatcher_SendInfo2Router(e->pc->owner,
+                "PCtrl_GcfMsgMgr_Event_ServiceConnectCB(), event BSS_GAP_SERVICE_CONNECT discarded.");
     }
     internStarRec_PAL_free(e);
 }

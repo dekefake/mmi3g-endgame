@@ -11,8 +11,8 @@ struct AbSearchSpeller {
     char chars[44];
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int AT_ParamCount(void *args, unsigned int *count) __asm__("FUN_08158618");
 int AT_ParamInt(void *args, int idx, unsigned int *out) __asm__("FUN_0815852c");
 int AT_ParamString(void *args, int idx, char *buf, int len, unsigned int *outlen) __asm__("FUN_08158330");
@@ -20,10 +20,6 @@ void AT_HexDecode(char *s) __asm__("FUN_08114c74");
 int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len) __asm__("FUN_081074e4");
 int AT_Result(struct ATCtx *at, int rc) __asm__("FUN_08114cec");
 int RcssAddrBookParse_SearchSpeller(struct ATCtx *at, void *args) __asm__("FUN_08118338");
-
-extern const char msg_abssStart[] __asm__("s_083062e0");
-extern const char msg_abssChar[] __asm__("s_0830632c");
-extern const char msg_abssCommand[] __asm__("s_08306378");
 
 int RcssAddrBookParse_SearchSpeller(struct ATCtx *at, void *args)
 {
@@ -42,14 +38,16 @@ int RcssAddrBookParse_SearchSpeller(struct ATCtx *at, void *args)
     rc = AT_ParamInt(args, 0, &req.start);
     if (rc != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abssStart);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_SearchSpeller: ATCParserParam_GetUInt (nStart) failed.");
         ok = 0;
     } else {
         if (count > 1) {
             rc = AT_ParamString(args, 1, tmp, 321, &len);
             if (rc != 0) {
                 if (grc != 0)
-                    CDispatcher_SendError2Router(grc->owner->owner, msg_abssChar);
+                    CDispatcher_SendError2Router(grc->owner->owner,
+                        "RcssAddrBookParse_SearchSpeller: ATCParserParam_GetString (szChar) failed.");
                 ok = 0;
                 goto out;
             }
@@ -58,7 +56,8 @@ int RcssAddrBookParse_SearchSpeller(struct ATCtx *at, void *args)
         }
         if (GRemoteCtrl_SendCmd(grc, 79, &req, 0) == 0) {
             if (grc != 0)
-                CDispatcher_SendError2Router(grc->owner->owner, msg_abssCommand);
+                CDispatcher_SendError2Router(grc->owner->owner,
+                    "RcssAddrBookParse_SearchSpeller: GRemote_onParserCommand failed.");
             ok = 0;
         }
     }

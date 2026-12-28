@@ -7,18 +7,9 @@ struct VCard {
     unsigned int flags;
 };
 
-extern const char msg_noEvnt[] __asm__("s_08248744");
-extern const char msg_type[] __asm__("s_0824878c");
-extern const char key_name[] __asm__("s_082487c4");
-extern const char msg_name[] __asm__("s_082487cc");
-extern const char key_length[] __asm__("s_08248820");
-extern const char msg_length[] __asm__("s_08248828");
-extern const char key_handle[] __asm__("s_08248880");
-extern const char msg_handle[] __asm__("s_08248888");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int VCard_OppPullstart_Event(struct VCard *vc, const char *name, int length, int handle) __asm__("FUN_0804ed8c");
 int sVCard_Action_PullStart(struct VCard *vc, const char *name, int length) __asm__("FUN_0804d518");
 
@@ -35,19 +26,23 @@ int sVCard_BssOppPullStart_EvntCB(struct VCard *vc, int *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(vc->owner, msg_noEvnt);
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCard_BssOppPullStart_EvntCB(), invalid parameter \"pEvntGCFStruct\".");
     } else if (ev[0] != 4) {
         ret = 1;
-        CDispatcher_SendError2Router(vc->owner, msg_type);
-    } else if (GCFStruct_GetString(ev, key_name, &name) != 0) {
+        CDispatcher_SendError2Router(vc->owner, "sVCard_BssOppPullStart_EvntCB(), invalid message type.");
+    } else if (GCFStruct_GetString(ev, "name", &name) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(vc->owner, msg_name);
-    } else if (GCFStruct_GetInteger(ev, key_length, &length) != 0) {
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCard_BssOppPullStart_EvntCB(), GCFStruct_GetString() failed for parameter name.");
+    } else if (GCFStruct_GetInteger(ev, "length", &length) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(vc->owner, msg_length);
-    } else if (GCFStruct_GetInteger(ev, key_handle, &handle) != 0) {
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCard_BssOppPullStart_EvntCB(), GCFStruct_GetInteger() failed for parameter length.");
+    } else if (GCFStruct_GetInteger(ev, "handle", &handle) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(vc->owner, msg_handle);
+        CDispatcher_SendError2Router(vc->owner,
+            "sVCard_BssOppPullStart_EvntCB(), GCFStruct_GetInteger() failed for parameter handle.");
     } else {
         vc->flags |= 8;
         if (vc->serverPull != 0)

@@ -21,14 +21,8 @@ struct DmlMgr {
     unsigned int nServices;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int DmlMgr_IdentifyModel_Call(struct DmlMgr *m, const char *name, void *deviceData) __asm__("FUN_0804b7c0");
-
-extern const char msg_noAddress[] __asm__("s_0823fd98");
-extern const char msg_noService[] __asm__("s_0823fdd4");
-extern const char msg_noDevice[] __asm__("s_0823fe0c");
-extern const char msg_saveFailed[] __asm__("s_0823fe44");
-extern const char msg_removeFailed[] __asm__("s_0823fe8c");
 
 int sDmlMgr_IdentifyDevice(struct DmlMgr *m, const char *addr, const char *service, struct DmlMgrDevice **dev,
                            struct DmlMgrModelInfo **info) __asm__("FUN_0804a190");
@@ -57,11 +51,11 @@ int sDmlMgr_IdentifyDevice(struct DmlMgr *m, const char *addr, const char *servi
     if (m == 0)
         ;
     else if (addr == 0) {
-        CDispatcher_SendError2Router(m->owner, msg_noAddress);
+        CDispatcher_SendError2Router(m->owner, "sDmlMgr_IdentifyDevice(), invalid parameter \"pDeviceAddr\".");
     } else if (service == 0) {
-        CDispatcher_SendError2Router(m->owner, msg_noService);
+        CDispatcher_SendError2Router(m->owner, "sDmlMgr_IdentifyDevice(), invalid parameter \"pService\".");
     } else if (dev == 0) {
-        CDispatcher_SendError2Router(m->owner, msg_noDevice);
+        CDispatcher_SendError2Router(m->owner, "sDmlMgr_IdentifyDevice(), invalid parameter \"ppDevice\".");
     } else {
         svc = service;
         a = addr;
@@ -107,12 +101,14 @@ int sDmlMgr_IdentifyDevice(struct DmlMgr *m, const char *addr, const char *servi
                     (*dev)->nModels++;
                     if (DmlMgrDeviceList_Save(m->devList, m->listPath) != 0) {
                         ret = 0;
-                        CDispatcher_SendError2Router(m->owner, msg_saveFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sDmlMgr_IdentifyDevice(), function call DmlMgrDeviceList_Save() failed.");
                     }
                 } else {
                     if (acquired == 1) {
                         if (DmlMgrDeviceList_Remove(m->devList, addr) != 0)
-                            CDispatcher_SendError2Router(m->owner, msg_removeFailed);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sDmlMgr_IdentifyDevice(), could not delete unused entry from DeviceList.");
                     }
                     ret = 0;
                 }

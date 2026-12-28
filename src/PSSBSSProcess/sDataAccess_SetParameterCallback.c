@@ -5,27 +5,14 @@ struct DataAccess {
     char bdAddr[32];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *StarRec_PAL_memset(void *d, int c, int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *StarRec_PAL_memset(void *d, int c, int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int DataAccess_SendGCFResp(struct DataAccess *c, void *gcf, const char *ident, const char *value) __asm__("FUN_08065c18");
-
-extern const char msg_badHandle[] __asm__("s_08269eac");
-extern const char msg_badType[] __asm__("s_08269ee0");
-extern const char msg_badAddr[] __asm__("s_08269f1c");
-extern const char msg_respFailed[] __asm__("s_08269f5c");
-extern const char id_bdAddr[] __asm__("s_08269fa8");
-extern const char msg_bdAddrFailed[] __asm__("s_08269fb0");
-extern const char str_nullAddr[] __asm__("s_0826a000");
-extern const char msg_addrLong[] __asm__("s_0826a014");
-extern const char msg_strncpyFailed[] __asm__("s_0826a058");
-extern const char str_result[] __asm__("s_082683e4");
-extern const char s_OK[] __asm__("s_08269988");
-extern const char msg_sendFailed[] __asm__("s_0826a0a8");
 
 int sDataAccess_SetParameterCallback(struct DataAccess *m, int *call) __asm__("FUN_08066098");
 
@@ -39,35 +26,39 @@ int sDataAccess_SetParameterCallback(struct DataAccess *m, int *call)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badHandle);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_SetParameterCallback(): invalid handle.");
     } else if (call[0] != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_SetParameterCallback(): invalid message type.");
     } else if (m->bdAddr == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badAddr);
+        CDispatcher_SendError2Router(m->owner, "sDataAccess_SetParameterCallback(): invalid Ptr [bdAddrString].");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sDataAccess_SetParameterCallback(): GCFStruct_CreateRespHeader() failed.");
     } else {
-        if (GCFStruct_GetString(call, id_bdAddr, &bdAddr) != 0) {
+        if (GCFStruct_GetString(call, "bd_addr", &bdAddr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_bdAddrFailed);
-            bdAddr = str_nullAddr;
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_SetParameterCallback(): GCFStruct_GetString(pBDAddrString) failed.");
+            bdAddr = "00:00:00:00:00:00";
         }
         if (StarRec_PAL_strlen(bdAddr) > 31) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_addrLong);
+            CDispatcher_SendError2Router(m->owner, "sDataAccess_SetParameterCallback(): Size [bdAddrString] exceeds.");
         } else {
             StarRec_PAL_memset(m->bdAddr, 0, sizeof(m->bdAddr));
             if (StarRec_PAL_strncpy(m->bdAddr, bdAddr, StarRec_PAL_strlen(bdAddr)) == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_strncpyFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDataAccess_SetParameterCallback(), function gcf_strncpy(bdAddrString) failed.");
             }
         }
-        if (DataAccess_SendGCFResp(m, resp, str_result, s_OK) != 0) {
+        if (DataAccess_SendGCFResp(m, resp, "result", "DA_RESULT_OK") != 0) {
             GCFStruct_FreeGCFStruct(resp);
-            CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDataAccess_SetParameterCallback(): function call Phonebook_Common_SysCallResp() failed.");
         }
     }
     return ret;

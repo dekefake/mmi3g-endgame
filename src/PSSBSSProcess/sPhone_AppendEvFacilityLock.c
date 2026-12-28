@@ -10,37 +10,9 @@ struct PhoneEvent {
     struct PhoneFacilityLock *fl;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int sPhone_AppendEvFacilityLock(void *gcf, struct PhoneEvent *ev) __asm__("FUN_081385a0");
-
-extern const char fl_unknown[] __asm__("s_0832e374");
-extern const char fl_outgoing[] __asm__("s_0831b238");
-extern const char fl_outgoingInt[] __asm__("s_0831b254");
-extern const char fl_outgoingIntEx[] __asm__("s_0831b274");
-extern const char fl_incoming[] __asm__("s_0831b294");
-extern const char fl_incomingRoam[] __asm__("s_0831b2b0");
-extern const char fl_all[] __asm__("s_0831b2d0");
-extern const char fl_allOutgoing[] __asm__("s_0831b2e4");
-extern const char fl_allIncoming[] __asm__("s_0831b304");
-extern const char fl_pinEntry[] __asm__("s_0831b324");
-extern const char sss_inactive[] __asm__("s_0832e2f0");
-extern const char sss_active[] __asm__("s_0832e308");
-extern const char sss_tempRestricted[] __asm__("s_0832e320");
-extern const char sss_tempAllowed[] __asm__("s_0832e340");
-extern const char sss_unknown[] __asm__("s_0832e35c");
-extern const char cls_none[] __asm__("s_0832e38c");
-extern const char cls_voice[] __asm__("s_0831b3bc");
-extern const char cls_data[] __asm__("s_0831b3d4");
-extern const char cls_fax[] __asm__("s_0831b3ec");
-extern const char cls_sms[] __asm__("s_0831b400");
-extern const char cls_dataCircuitSync[] __asm__("s_0831b414");
-extern const char cls_dataCircuitAsync[] __asm__("s_0831b438");
-extern const char cls_dedPacketAccess[] __asm__("s_0831b45c");
-extern const char cls_dedPadAccess[] __asm__("s_0831b480");
-extern const char id_type[] __asm__("s_0831b018");
-extern const char id_lockState[] __asm__("s_0831b624");
-extern const char id_class[] __asm__("s_0831b10c");
 
 int sPhone_AppendEvFacilityLock(void *gcf, struct PhoneEvent *ev)
 {
@@ -57,89 +29,90 @@ int sPhone_AppendEvFacilityLock(void *gcf, struct PhoneEvent *ev)
         f = ev->fl;
         switch (f->type) {
         case 0:
-            t = fl_outgoing;
+            t = "PHONE_SSFL_TYPE_OUTGOING";
             break;
         case 1:
-            t = fl_outgoingInt;
+            t = "PHONE_SSFL_TYPE_OUTGOING_INT";
             break;
         case 2:
-            t = fl_outgoingIntEx;
+            t = "PHONE_SSFL_TYPE_OUTGOING_INT_EX";
             break;
         case 3:
-            t = fl_incoming;
+            t = "PHONE_SSFL_TYPE_INCOMING";
             break;
         case 4:
-            t = fl_incomingRoam;
+            t = "PHONE_SSFL_TYPE_INCOMING_ROAM";
             break;
         case 5:
-            t = fl_all;
+            t = "PHONE_SSFL_TYPE_ALL";
             break;
         case 6:
-            t = fl_allOutgoing;
+            t = "PHONE_SSFL_TYPE_ALL_OUTGOING";
             break;
         case 7:
-            t = fl_allIncoming;
+            t = "PHONE_SSFL_TYPE_ALL_INCOMING";
             break;
         case 8:
-            t = fl_pinEntry;
+            t = "PHONE_SSFL_TYPE_PIN_ENTRY";
             break;
         default:
-            t = fl_unknown;
+            t = "PHONE_SSFL_TYPE_UNKNOWN";
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_type, t) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "type", t) != 0)
             ret = 1;
         else {
             switch (f->status) {
             case 0:
-                v = sss_inactive;
+                v = "PHONE_SSSTATUS_INACTIVE";
                 break;
             case 1:
-                v = sss_active;
+                v = "PHONE_SSSTATUS_ACTIVE";
                 break;
             case 3:
-                v = sss_tempRestricted;
+                v = "PHONE_SSSTATUS_TEMP_RESTRICTED";
                 break;
             case 4:
-                v = sss_tempAllowed;
+                v = "PHONE_SSSTATUS_TEMP_ALLOWED";
                 break;
             default:
-                v = sss_unknown;
+                v = "PHONE_SSSTATUS_UNKNOWN";
             }
-            if (GCFStruct_AppendIdentFV(gcf, id_lockState, v) != 0)
+            if (GCFStruct_AppendIdentFV(gcf, "lock_state", v) != 0)
                 ret = 1;
             else {
-                if (StarRec_PAL_strcmp(fl_pinEntry, t) != 0 && StarRec_PAL_strcmp(fl_unknown, t) != 0) {
+                if (StarRec_PAL_strcmp("PHONE_SSFL_TYPE_PIN_ENTRY", t) != 0
+                    && StarRec_PAL_strcmp("PHONE_SSFL_TYPE_UNKNOWN", t) != 0) {
                     switch (f->callClass) {
                     case 1:
-                        v = cls_voice;
+                        v = "PHONE_CALLCLASS_VOICE";
                         break;
                     case 2:
-                        v = cls_data;
+                        v = "PHONE_CALLCLASS_DATA";
                         break;
                     case 4:
-                        v = cls_fax;
+                        v = "PHONE_CALLCLASS_FAX";
                         break;
                     case 8:
-                        v = cls_sms;
+                        v = "PHONE_CALLCLASS_SMS";
                         break;
                     case 16:
-                        v = cls_dataCircuitSync;
+                        v = "PHONE_CALLCLASS_DATA_CIRCUIT_SYNC";
                         break;
                     case 32:
-                        v = cls_dataCircuitAsync;
+                        v = "PHONE_CALLCLASS_DATA_CIRCUIT_ASYNC";
                         break;
                     case 64:
-                        v = cls_dedPacketAccess;
+                        v = "PHONE_CALLCLASS_DED_PACKET_ACCESS";
                         break;
                     case 128:
-                        v = cls_dedPadAccess;
+                        v = "PHONE_CALLCLASS_DED_PAD_ACCESS";
                         break;
                     default:
-                        v = cls_voice;
+                        v = "PHONE_CALLCLASS_VOICE";
                     }
                 } else
-                    v = cls_none;
-                if (GCFStruct_AppendIdentFV(gcf, id_class, v) != 0)
+                    v = "PHONE_CALLCLASS_NONE";
+                if (GCFStruct_AppendIdentFV(gcf, "class", v) != 0)
                     ret = 1;
             }
         }

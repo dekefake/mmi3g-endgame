@@ -25,7 +25,7 @@ int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneParse_SkipSpaces(char **p, int *status) __asm__("FUN_08163984");
 int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163b5c");
 int GPhoneParse_String(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163f38");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int GPhoneParse_Char(char **p, int *status, char c) __asm__("FUN_081639ac");
 
 void GPhoneInfo_Parse(struct GPhoneInfo *i, char **line, int *status) __asm__("FUN_081a5e30");

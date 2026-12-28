@@ -8,9 +8,7 @@ struct oppserver_ev {
     int c;
 };
 
-extern const char scp_msgEvNull[] __asm__("s_08386c88");
-
-void *internStarRec_PAL_realloc(void *p, unsigned int n) __asm__("FUN_080488f8");
+void *internStarRec_PAL_realloc(void *p, unsigned int n) __asm__("internStarRec_PAL_realloc");
 
 int oppserver_event(struct oppserver_ev *ev, struct oppserver *self) __asm__("FUN_081e2fd0");
 
@@ -21,7 +19,7 @@ int oppserver_event(struct oppserver_ev *ev, struct oppserver *self)
     void *p;
 
     do {
-        SCP_CHECK_PTR(ev, 565, scp_msgEvNull, return 1)
+        SCP_CHECK_PTR(ev, 565, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == event\".\n", return 1)
     } while (oppserver_busy);
     do {
         SCP_CHECK_SELF(self, 566, return 1)

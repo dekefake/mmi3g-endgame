@@ -24,7 +24,7 @@ extern struct dl smlc_targets __asm__("d_083d4b80");
 extern void *smlc_out[] __asm__("d_083d46cc");
 
 int smlc_TargetSync(struct smlc_target *t, struct smlc_anchor *a, unsigned short status) __asm__("FUN_080d762c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
 void smlc_ItemFree(void *item) __asm__("FUN_080d91e8");
 
 int smlc_SyncTargets(unsigned short status) __asm__("FUN_080c4eb8");

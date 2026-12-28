@@ -1,9 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "mediarm_io.h"
 
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
-void iofunc_notify_trigger(void *nop, int count, int index) __asm__("FUN_08047200");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
+void iofunc_notify_trigger(void *nop, int count, int index) __asm__("iofunc_notify_trigger");
 
 int MediaRm_ResMgr_StatusChange(struct MediaRm_buf *rm, int status) __asm__("FUN_081ffd38");
 

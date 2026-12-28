@@ -13,12 +13,12 @@ struct ATFacLock {
     char pwd[20];
 };
 
-extern char d_083a0907[] __asm__("d_083a0907");
+extern const char *lock_facilities[] __asm__("d_083b06ac");
 
 int AT_ParamCount(void *args, int *count) __asm__("FUN_08158618");
 int AT_ParamInt(void *args, int idx, unsigned int *out) __asm__("FUN_0815852c");
 int AT_ParamString(void *args, int idx, char *buf, int len, unsigned int *outlen) __asm__("FUN_08158330");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *data, int len) __asm__("FUN_081074e4");
 int AT_Result(struct ATCtx *at, int rc) __asm__("FUN_08114cec");
 
@@ -40,7 +40,7 @@ int ATCmd_CLCKSet(struct ATCtx *at, void *args)
     if (rc != 0)
         goto out;
     for (i = 0; i <= 8; i++)
-        if (StarRec_PAL_strcmp(((const char *const *)(d_083a0907 + 0xfda5))[i], fac) == 0)
+        if (StarRec_PAL_strcmp(lock_facilities[i], fac) == 0)
             break;
     if (i > 8) {
         rc = 3;

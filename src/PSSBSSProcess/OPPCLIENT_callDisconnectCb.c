@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppclient.h"
 
-extern const char key_result[] __asm__("s_0837a458");
-extern const char BSS_OPPCLIENT_ERROR_DEFAULT[] __asm__("s_0837a460");
-
 static inline int oppclient_io_close(struct oppclient *self)
 {
     struct oppclient_msg msg;
@@ -38,7 +35,7 @@ int OPPCLIENT_callDisconnectCb(struct oppclient_module *m, struct gcf_header *re
         }
     }
     if (resp != 0 && !sent) {
-        ret = oppclient_sendGCFResp(m, resp, key_result, BSS_OPPCLIENT_ERROR_DEFAULT);
+        ret = oppclient_sendGCFResp(m, resp, "result", "BSS_OPPCLIENT_ERROR_DEFAULT");
         resp = 0;
     }
     bss_unlock();

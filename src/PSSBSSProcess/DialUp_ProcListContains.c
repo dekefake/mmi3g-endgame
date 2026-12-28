@@ -11,7 +11,7 @@ struct DialUpProcList {
     struct DialUpProc proc[10];
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int DialUp_ProcListContains(struct DialUpProcList *l, const char *name) __asm__("FUN_0816169c");
 
 int DialUp_ProcListContains(struct DialUpProcList *l, const char *name)

@@ -11,13 +11,20 @@ struct obex_evg {
 
 extern struct obex_evg obex_evg __asm__("d_083d4e54");
 extern unsigned char obex_evOp __asm__("d_083d542d");
-extern void (*const obex_cliStateTab[])(struct obex *o, unsigned char ev) __asm__("d_08386cc8");
 
 unsigned int obex_chConnId(struct obex_ch *c) __asm__("FUN_081ea03e");
 void obex_finish(struct obex *o, unsigned char status) __asm__("FUN_081e36f0");
 void obex_chClose(struct obex_ch *c) __asm__("FUN_081e426e");
 
 void obex_cliChEvent(struct obex *o, unsigned char ev) __asm__("FUN_081e372c");
+
+void obex_chEvent() __asm__("FUN_081e3868");
+void obex_cliPutEvent() __asm__("FUN_081e3908");
+void obex_cliGetEvent() __asm__("FUN_081e3a84");
+
+void (*const obex_cliStateTab[5])(struct obex *o, unsigned char ev) __asm__("d_08386cc8") = {
+    0, obex_chEvent, obex_cliPutEvent, obex_cliGetEvent, 0
+};
 
 void obex_cliChEvent(struct obex *o, unsigned char ev)
 {

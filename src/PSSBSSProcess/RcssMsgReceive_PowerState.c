@@ -1,30 +1,44 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name) __asm__("FUN_08107b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int RcssMsgReceive_PowerState(struct RcssSrv *s, void *msg) __asm__("FUN_08108710");
 
-extern const struct RcssEnum Rcss_powerStateEnum[] __asm__("d_08304420");
-extern const struct RcssEnum Rcss_btaModeEnum[] __asm__("d_08304330");
-extern const char msg_powerInvalid[] __asm__("s_082f6504");
-extern const char id_powerState[] __asm__("s_082f6530");
-extern const char msg_powerState[] __asm__("s_082f653c");
-extern const char id_btaMode[] __asm__("s_082f6584");
-extern const char msg_btaMode[] __asm__("s_082f6590");
-extern const char id_modemReady[] __asm__("s_082f65d8");
-extern const char msg_modemReady[] __asm__("s_082f65e4");
-extern const char str_modemReadyOn[] __asm__("s_082f662c");
-extern const char msg_resp98[] __asm__("s_082f663c");
-extern const char msg_resp97[] __asm__("s_082f668c");
-extern const char msg_resp100[] __asm__("s_082f66dc");
-extern const char msg_resp144[] __asm__("s_082f672c");
-extern const char msg_resp102[] __asm__("s_082f677c");
-extern const char msg_resp108[] __asm__("s_082f67d0");
-extern const char msg_resp101[] __asm__("s_082f682c");
+const struct RcssEnum Rcss_btaModeEnum[] __asm__("d_08304330") = {
+    { 1, "BTAMODE_HFP" },
+    { 2, "BTAMODE_SIMAP_EXT" },
+    { 3, "BTAMODE_SIMAP_INT_THIS" },
+    { 4, "BTAMODE_SIMAP_INT_OTHER" },
+    { 5, "BTAMODE_HU" },
+    { 0, "BTAMODE_UNKNOWN" },
+    { 1, "BTAMODE_BTHS_NOT_OP" },
+    { 2, "BTAMODE_RFP" },
+    { 3, "BTAMODE_NO_SMS" },
+    { 4, "BTAMODE_NO_SMS_ALL" },
+    { 5, "BTAMODE_NO_SMS_READ_ONLY" },
+    { 0 },
+};
+
+const struct RcssEnum Rcss_powerStateEnum[] __asm__("d_08304420") = {
+    { 1, "POWERSTATE_OFF" },
+    { 3, "POWERSTATE_READY" },
+    { 4, "POWERSTATE_OFF_INITIATED" },
+    { 2, "POWERSTATE_INIT_ON" },
+    { 5, "POWERSTATE_OFF_HIGHTEMP" },
+    { 8, "POWERSTATE_INIT" },
+    { 9, "POWERSTATE_READY_NOT_FUNCT" },
+    { 10, "POWERSTATE_READY_NOSIM" },
+    { 0, "POWERSTATE_INIT_STARTUP" },
+    { 12, "POWERSTATE_INVALID" },
+    { 0 },
+};
 
 int RcssMsgReceive_PowerState(struct RcssSrv *s, void *msg)
 {
@@ -40,18 +54,21 @@ int RcssMsgReceive_PowerState(struct RcssSrv *s, void *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_powerInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_PowerState: invalid message.");
         ok = 0;
     } else {
-        if (GCFStruct_GetIdentifier(msg, id_powerState, &power) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_powerState);
+        if (GCFStruct_GetIdentifier(msg, "power_state", &power) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_PowerState: GCFStruct_GetIdentifier(power_state) failed.");
             ok = 0;
         } else {
-            if (GCFStruct_GetIdentifier(msg, id_btaMode, &bta) != 0)
-                CDispatcher_SendInfo2Router(s->owner, msg_btaMode);
-            if (GCFStruct_GetIdentifier(msg, id_modemReady, &modem) != 0)
-                CDispatcher_SendInfo2Router(s->owner, msg_modemReady);
-            else if (StarRec_PAL_strcmp(str_modemReadyOn, modem) == 0)
+            if (GCFStruct_GetIdentifier(msg, "bta_mode", &bta) != 0)
+                CDispatcher_SendInfo2Router(s->owner,
+                    "RcssMsgReceive_PowerState: GCFStruct_GetIdentifier(bta_mode) failed.");
+            if (GCFStruct_GetIdentifier(msg, "modem_ready", &modem) != 0)
+                CDispatcher_SendInfo2Router(s->owner,
+                    "RcssMsgReceive_PowerState: GCFStruct_GetIdentifier(modem_state) failed.");
+            else if (StarRec_PAL_strcmp("MODEM_READY_ON", modem) == 0)
                 s->grc->data.f30c = ok;
             else
                 s->grc->data.f30c = flag;
@@ -77,37 +94,44 @@ int RcssMsgReceive_PowerState(struct RcssSrv *s, void *msg)
         }
         if (GRemote_onSendResp(s->grc, 98, &old310, 0) == 0) {
             if (s != 0)
-                CDispatcher_SendInfo2Router(s->owner, msg_resp98);
+                CDispatcher_SendInfo2Router(s->owner,
+                    "RcssMsgReceive_PowerState: GRemote_onSendResp (GREMOTE_CMD_ModeChanged) failed.");
         }
         if (GRemote_onSendResp(s->grc, 97, 0, 0) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_resp97);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_PowerState: GRemote_onSendResp (GREMOTE_CMD_PowerState) failed.");
             ok = 0;
         } else if (flag != 0 && s->grc->data.f310 <= 11) {
             if (GRemote_onSendResp(s->grc, 100, 0, 0) == 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_resp100);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_PowerState: GRemote_onSendResp (GREMOTE_CMD_LockState) failed.");
                 ok = 0;
             } else if (s->grc->data.f308 == 3) {
                 if (GRemote_onSendResp(s->grc, 144, 0, 0) == 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_resp144);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgReceive_PowerState: GRemote_onSendResp (GREMOTE_CMD_PinRetries) failed.");
                     ok = 0;
                 } else {
                     if (s->grc->data.f304 != 4) {
                         if (GRemote_onSendResp(s->grc, 102, 0, 0) == 0) {
                             if (s != 0)
-                                CDispatcher_SendError2Router(s->owner, msg_resp102);
+                                CDispatcher_SendError2Router(s->owner,
+                                    "RcssMsgReceive_PowerState: GRemote_onSendResp (GREMOTE_CMD_RegisterState) failed.");
                             ok = 0;
                         } else if (s->grc->data.oper.name[0] != 0 && GRemote_onSendResp(s->grc, 108, 0, 0) == 0) {
                             if (s != 0)
-                                CDispatcher_SendError2Router(s->owner, msg_resp108);
+                                CDispatcher_SendError2Router(s->owner,
+                                    "RcssMsgReceive_PowerState: GRemote_onSendResp (GREMOTE_CMD_PropertyNetworkOperator) failed.");
                             ok = 0;
                         }
                     }
                     if (GRemote_onSendResp(s->grc, 101, 0, 0) == 0) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_resp101);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_PowerState: GRemote_onSendResp (GREMOTE_CMD_CallList) failed.");
                         ok = 0;
                     }
                 }

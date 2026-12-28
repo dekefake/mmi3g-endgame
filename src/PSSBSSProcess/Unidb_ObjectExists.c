@@ -8,10 +8,6 @@ int Unidb_GetDb(int id, sqlite3 **db) __asm__("FUN_080b4570");
 void Unidb_FreeResult(int id, char **result) __asm__("FUN_080b4648");
 int Unidb_GetTable(int id, const char *sql, char ***result, int *nrow, int *ncol, char **err) __asm__("FUN_080b4738");
 
-extern const char fmt_table[] __asm__("s_082d3074");
-extern const char fmt_index[] __asm__("s_082d30f0");
-extern const char fmt_trigger[] __asm__("s_082d316c");
-
 int Unidb_ObjectExists(int id, const char *name, int type) __asm__("FUN_080b47bc");
 
 int Unidb_ObjectExists(int id, const char *name, int type)
@@ -30,11 +26,14 @@ int Unidb_ObjectExists(int id, const char *name, int type)
     else if (name == 0)
         ret = 1;
     else if (type == 0)
-        sql = sqlite3_mprintf(fmt_table, name);
+        sql = sqlite3_mprintf("SELECT name FROM (SELECT * FROM sqlite_master UNION ALL  SELECT * FROM sqlite_temp_master) WHERE type='table' and name='%s'",
+            name);
     else if (type == 2)
-        sql = sqlite3_mprintf(fmt_index, name);
+        sql = sqlite3_mprintf("SELECT name FROM (SELECT * FROM sqlite_master UNION ALL  SELECT * FROM sqlite_temp_master) WHERE type='index' and name='%s'",
+            name);
     else if (type == 1)
-        sql = sqlite3_mprintf(fmt_trigger, name);
+        sql = sqlite3_mprintf("SELECT name FROM (SELECT * FROM sqlite_master UNION ALL  SELECT * FROM sqlite_temp_master) WHERE type='trigger' and name='%s'",
+            name);
     else
         ret = 1;
     if (ret == 0) {

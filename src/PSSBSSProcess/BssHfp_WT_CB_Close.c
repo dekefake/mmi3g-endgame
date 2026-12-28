@@ -19,16 +19,12 @@ struct BssHfpCtx {
     struct BssHfpInst *inst;
 };
 
-extern const char s_error[] __asm__("s_0836c7f8");
-extern const char s_none[] __asm__("s_0836de90");
-extern const char msg_send[] __asm__("s_0836df18");
-
 int io_close(void *io) __asm__("FUN_081d8098");
 void BssHfp_RespondAllCalls(struct BssHfpInst *inst, void *resp) __asm__("FUN_081b53e8");
 int BssHfp_SendGCFResp(struct BssHfp *self, void *gcf, const char *ident, const char *value) __asm__("FUN_081b51b8");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void BssHfp_WT_CB_Close(struct BssHfpCtx *ctx) __asm__("FUN_081b6c30");
 
@@ -42,9 +38,9 @@ void BssHfp_WT_CB_Close(struct BssHfpCtx *ctx)
 
         if (io_close(inst->io) == 0) {
             BssHfp_RespondAllCalls(inst, inst->resp);
-            if (BssHfp_SendGCFResp(self, inst->resp, s_error, s_none) != 0) {
+            if (BssHfp_SendGCFResp(self, inst->resp, "error", "BSS_HFP_ERROR_NONE") != 0) {
                 fail = 1;
-                CDispatcher_SendError2Router(self->owner, msg_send);
+                CDispatcher_SendError2Router(self->owner, "BssHfp__WT_CB_Close(): BssHfp__SendGCFResp() failed.");
             }
         }
         if (fail)

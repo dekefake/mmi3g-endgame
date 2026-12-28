@@ -31,20 +31,14 @@ struct SysCallResp {
 };
 
 void *memset(void *d, int c, unsigned n);
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sDA_BssOppWrite_callDataComposeFunc(void *gcf, void *req) __asm__("FUN_080bbde8");
 int sDA_BssOppWrite_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_080bbfe4");
 int DataAccess_OppWrite_Call(struct DataAccess *da, void *pOppObject, void *pParserObject,
                              const char *pSysCallName, int handle, int *pResponse) __asm__("FUN_080bbce8");
-
-extern const char msg_badOppObject[] __asm__("s_082dbfe4");
-extern const char msg_badParserObject[] __asm__("s_082dc01c");
-extern const char msg_badSysCallName[] __asm__("s_082dc058");
-extern const char msg_badResponse[] __asm__("s_082dc090");
-extern const char msg_initFailed[] __asm__("s_082dc0c8");
 
 int DataAccess_OppWrite_Call(struct DataAccess *da, void *pOppObject, void *pParserObject,
                              const char *pSysCallName, int handle, int *pResponse)
@@ -58,13 +52,13 @@ int DataAccess_OppWrite_Call(struct DataAccess *da, void *pOppObject, void *pPar
     if (da == 0 || da->owner == 0)
         ;
     else if (pOppObject == 0)
-        CDispatcher_SendError2Router(da->owner, msg_badOppObject);
+        CDispatcher_SendError2Router(da->owner, "DataAccess_OppWrite_Call(), Ptr [pOppObject] invalid.");
     else if (pParserObject == 0)
-        CDispatcher_SendError2Router(da->owner, msg_badParserObject);
+        CDispatcher_SendError2Router(da->owner, "DataAccess_OppWrite_Call(), Ptr [pParserObject] invalid.");
     else if (pSysCallName == 0)
-        CDispatcher_SendError2Router(da->owner, msg_badSysCallName);
+        CDispatcher_SendError2Router(da->owner, "DataAccess_OppWrite_Call(), Ptr [pSysCallName] invalid.");
     else if (pResponse == 0)
-        CDispatcher_SendError2Router(da->owner, msg_badResponse);
+        CDispatcher_SendError2Router(da->owner, "DataAccess_OppWrite_Call(), Ptr [pResponse] invalid.");
     else {
         req.da = da;
         req.opp = da->opp;
@@ -76,7 +70,8 @@ int DataAccess_OppWrite_Call(struct DataAccess *da, void *pOppObject, void *pPar
                                            sDA_BssOppWrite_callDataComposeFunc, &resp,
                                            sDA_BssOppWrite_respDataDecompFunc) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(da->owner, msg_initFailed);
+            CDispatcher_SendError2Router(da->owner,
+                "DataAccess_OppWrite_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
         } else {
             ret = SysCallMgr_Send(da->sysCallMgr, &sc, 300);
             *pResponse = resp.error;

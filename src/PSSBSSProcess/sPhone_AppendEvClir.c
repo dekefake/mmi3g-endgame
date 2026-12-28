@@ -9,19 +9,8 @@ struct PhoneEvent {
     struct PhoneClir *clir;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int sPhone_AppendEvClir(void *gcf, struct PhoneEvent *ev) __asm__("FUN_08138128");
-
-extern const char sss_inactive[] __asm__("s_0832e2f0");
-extern const char sss_active[] __asm__("s_0832e308");
-extern const char sss_tempRestricted[] __asm__("s_0832e320");
-extern const char sss_tempAllowed[] __asm__("s_0832e340");
-extern const char sss_unknown[] __asm__("s_0832e35c");
-extern const char clir_invoke[] __asm__("s_08328f14");
-extern const char clir_suppress[] __asm__("s_08328f48");
-extern const char clir_dependant[] __asm__("s_08328f2c");
-extern const char id_status[] __asm__("s_08320578");
-extern const char id_mode[] __asm__("s_0831c054");
 
 int sPhone_AppendEvClir(void *gcf, struct PhoneEvent *ev)
 {
@@ -38,33 +27,33 @@ int sPhone_AppendEvClir(void *gcf, struct PhoneEvent *ev)
         c = ev->clir;
         switch (c->status) {
         case 0:
-            st = sss_inactive;
+            st = "PHONE_SSSTATUS_INACTIVE";
             break;
         case 1:
-            st = sss_active;
+            st = "PHONE_SSSTATUS_ACTIVE";
             break;
         case 3:
-            st = sss_tempRestricted;
+            st = "PHONE_SSSTATUS_TEMP_RESTRICTED";
             break;
         case 4:
-            st = sss_tempAllowed;
+            st = "PHONE_SSSTATUS_TEMP_ALLOWED";
             break;
         default:
-            st = sss_unknown;
+            st = "PHONE_SSSTATUS_UNKNOWN";
         }
         switch (c->mode) {
         case 1:
-            m = clir_invoke;
+            m = "PHONE_CLIRMODE_INVOKE";
             break;
         case 2:
-            m = clir_suppress;
+            m = "PHONE_CLIRMODE_SUPPRESS";
             break;
         default:
-            m = clir_dependant;
+            m = "PHONE_CLIRMODE_DEPENDANT";
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_status, st) != 0)
+        if (GCFStruct_AppendIdentFV(gcf, "status", st) != 0)
             ret = 1;
-        else if (GCFStruct_AppendIdentFV(gcf, id_mode, m) != 0)
+        else if (GCFStruct_AppendIdentFV(gcf, "mode", m) != 0)
             ret = 1;
     }
     return ret;

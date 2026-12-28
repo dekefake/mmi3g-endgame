@@ -46,7 +46,7 @@ struct SieHfp {
 
 struct SieHfpMap {
     int key;
-    int val;
+    void (*val)();
 };
 
 struct SieHfpUrc {
@@ -58,15 +58,10 @@ typedef void (*SieHfpReqFn)(struct SieHfp *d, struct GPhoneReq *req);
 
 extern const struct SieHfpMap siehfp_reqMap[] __asm__("d_083b4570");
 extern const struct SieHfpMap siehfp_cmdMap[] __asm__("d_083b4468");
-extern const struct SieHfpMap siehfp_cmd2Map[] __asm__("d_083b4458");
-extern const struct SieHfpUrc siehfp_urcs[] __asm__("d_083b4590");
-extern const char s_siehfp_ping[] __asm__("d_08358268");
-extern const char s_siehfp_wake[] __asm__("d_08358000");
-extern const char s_siehfp_at[] __asm__("d_08358004");
 
 int SieHfp_MapLookup(int key, const struct SieHfpMap *m) __asm__("FUN_0818820c");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_ReadLine(struct GPhoneSrv *d, char **line, int *len, int ch) __asm__("FUN_0815b488");
@@ -91,6 +86,95 @@ int GPhoneSrv_SetParam7(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815ae
 int GPhoneSrv_AddLine(struct GPhoneSrv *d, const char *text, int *out) __asm__("FUN_0815c1c0");
 
 int SieHfp_Process(struct SieHfp *d, struct GPhoneReq *req) __asm__("FUN_0818af50");
+
+void SieHfp_QuerySdbr() __asm__("FUN_081893d8");
+
+struct SieHfpMap siehfp_cmd2Map[] __asm__("d_083b4458") = {
+    { 85, SieHfp_QuerySdbr },
+    { 0 },
+};
+
+void SieHfp_UrcBrsf() __asm__("FUN_081897f0");
+void SieHfp_UrcBsir() __asm__("FUN_08189840");
+void SieHfp_UrcCcwa() __asm__("FUN_081898a0");
+void SieHfp_UrcInfo() __asm__("FUN_0818a814");
+void SieHfp_UrcChld() __asm__("FUN_081898d4");
+void SieHfp_UrcCiev() __asm__("FUN_081898f0");
+void SieHfp_UrcCind() __asm__("FUN_0818990c");
+void SieHfp_UrcClcc() __asm__("FUN_08189928");
+void SieHfp_UrcClip() __asm__("FUN_08189bb8");
+void SieHfp_UrcCmeError() __asm__("FUN_0818a4f4");
+void SieHfp_UrcCmgl() __asm__("FUN_0818a1fc");
+void SieHfp_UrcCmgr() __asm__("FUN_0818a218");
+void SieHfp_UrcCmgs() __asm__("FUN_0818a234");
+void SieHfp_UrcCmgw() __asm__("FUN_0818a250");
+void SieHfp_UrcCmss() __asm__("FUN_0818a26c");
+void SieHfp_UrcError() __asm__("FUN_0818a45c");
+void SieHfp_UrcCmt() __asm__("FUN_0818a288");
+void SieHfp_UrcCmti() __asm__("FUN_0818a2a4");
+void SieHfp_UrcCops() __asm__("FUN_08189bec");
+void SieHfp_UrcCpas() __asm__("FUN_08189c38");
+void SieHfp_UrcCpbr() __asm__("FUN_08189ca0");
+void SieHfp_UrcCpms() __asm__("FUN_0818a2c0");
+void SieHfp_UrcSdbr() __asm__("FUN_08189d14");
+void SieHfp_UrcCpbs() __asm__("FUN_08189ccc");
+void SieHfp_UrcCpin() __asm__("FUN_08189f54");
+void SieHfp_UrcCreg() __asm__("FUN_0818a0d0");
+void SieHfp_UrcCsca() __asm__("FUN_0818a2dc");
+void SieHfp_UrcCsq() __asm__("FUN_0818a194");
+void SieHfp_UrcBusy() __asm__("FUN_0818a3c4");
+void SieHfp_UrcNoAnswer() __asm__("FUN_0818a634");
+void SieHfp_UrcNoCarrier() __asm__("FUN_0818a6cc");
+void SieHfp_UrcNoDialtone() __asm__("FUN_0818a77c");
+void SieHfp_UrcOk() __asm__("FUN_0818a2f8");
+void SieHfp_UrcPrompt() __asm__("FUN_0818a830");
+void SieHfp_UrcRing() __asm__("FUN_0818a84c");
+
+struct SieHfpUrc siehfp_urcs[] __asm__("d_083b4590") = {
+    { "+BRSF:", SieHfp_UrcBrsf },
+    { "+BSIR:", SieHfp_UrcBsir },
+    { "+CCWA:", SieHfp_UrcCcwa },
+    { "+CGMI:", SieHfp_UrcInfo },
+    { "+CGMM:", SieHfp_UrcInfo },
+    { "+CGMR:", SieHfp_UrcInfo },
+    { "+CGSN:", SieHfp_UrcInfo },
+    { "+CHLD:", SieHfp_UrcChld },
+    { "+CIEV:", SieHfp_UrcCiev },
+    { "+CIMI:", SieHfp_UrcInfo },
+    { "+CIND:", SieHfp_UrcCind },
+    { "+CLCC:", SieHfp_UrcClcc },
+    { "+CLIP:", SieHfp_UrcClip },
+    { "+CME ERROR:", SieHfp_UrcCmeError },
+    { "+CMGL:", SieHfp_UrcCmgl },
+    { "+CMGR:", SieHfp_UrcCmgr },
+    { "+CMGS:", SieHfp_UrcCmgs },
+    { "+CMGW:", SieHfp_UrcCmgw },
+    { "+CMSS:", SieHfp_UrcCmss },
+    { "+CMS ERROR:", SieHfp_UrcError },
+    { "+CMT:", SieHfp_UrcCmt },
+    { "+CMTI:", SieHfp_UrcCmti },
+    { "+COPS:", SieHfp_UrcCops },
+    { "+CPAS:", SieHfp_UrcCpas },
+    { "+CPBR:", SieHfp_UrcCpbr },
+    { "+CPMS:", SieHfp_UrcCpms },
+    { "^SDBR:", SieHfp_UrcSdbr },
+    { "+CPBS:", SieHfp_UrcCpbs },
+    { "+CPIN:", SieHfp_UrcCpin },
+    { "+CREG:", SieHfp_UrcCreg },
+    { "+CSCA:", SieHfp_UrcCsca },
+    { "+CSQ:", SieHfp_UrcCsq },
+    { "BUSY", SieHfp_UrcBusy },
+    { "ERROR", SieHfp_UrcError },
+    { "NO ANSWER", SieHfp_UrcNoAnswer },
+    { "NO CARRIER", SieHfp_UrcNoCarrier },
+    { "NO DIALTONE", SieHfp_UrcNoDialtone },
+    { "OK", SieHfp_UrcOk },
+    { "> ", SieHfp_UrcPrompt },
+    { "RING", SieHfp_UrcRing },
+    { "^SCID:", SieHfp_UrcInfo },
+    { "^SMGR:", SieHfp_UrcCmgr },
+    { 0 },
+};
 
 static void SieHfp_HandleReq(struct SieHfp *d, struct GPhoneReq *req)
 {
@@ -239,15 +323,15 @@ static void SieHfp_Poll(struct SieHfp *d)
         const char *ping;
 
         d->retries++;
-        ping = s_siehfp_ping;
+        ping = "[AT TIMEOUT]";
         GPhoneSrv_SendData(d->srv, 15, &ping, 14);
         if (GPhoneJob_GetState(d->job2) == 4)
-            GPhoneSrv_Write(d->srv, s_siehfp_wake, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
         GPhoneJob_Finish(job, 2, 100);
         if (d->retries > 9)
             GPhoneSrv_SetSimState(d->srv, 6);
         else if (GPhoneJob_GetState(d->job2) == 0)
-            GPhoneJob_Start(d->job2, s_siehfp_at, 5000, 0, 2000, 0, 0);
+            GPhoneJob_Start(d->job2, "AT+CIND?\r", 5000, 0, 2000, 0, 0);
         else
             GPhoneJob_Trigger(d->job2);
         GPhoneSrv_FlushChannel(d->srv, d->ch);

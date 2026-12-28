@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 
 int DA_vcExport_Encode_strcatFold(char *dst, const char *src) __asm__("FUN_080be48c");
 

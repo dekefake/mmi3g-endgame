@@ -30,7 +30,7 @@ struct smlt {
     struct smlt_cb *cb;
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void smlt_Notify(int ev, struct smlt *t, int status) __asm__("FUN_080b3b80");
 

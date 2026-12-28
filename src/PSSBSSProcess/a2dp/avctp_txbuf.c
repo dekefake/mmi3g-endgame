@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "avctp.h"
+#include "../avctp.h"
 
 enum { CONNS = 4 };
 

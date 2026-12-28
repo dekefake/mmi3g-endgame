@@ -34,10 +34,9 @@ struct Ecall {
     char f95c[4];
 };
 
-extern char ecall_state[] __asm__("d_083b7075+0xe9f");
-extern char s_fmt[] __asm__("s_0835a1ec");
+char ecall_state[20] __asm__("d_083b7f14");
 
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int FUN_081a2bec(void *p) __asm__("FUN_081a2bec");
 int FUN_081a3494(void *p) __asm__("FUN_081a3494");
@@ -53,7 +52,7 @@ static __inline__ char *Ecall_StateStr(struct Ecall *h)
 {
     char *p = ecall_state + 7;
 
-    StarRec_PAL_sprintf(ecall_state, s_fmt, h);
+    StarRec_PAL_sprintf(ecall_state, "%06X ", h);
     *p++ = h->open ? 'I' : '-';
     *p++ = ' ';
     *p++ = h->req.id ? 'p' : '-';

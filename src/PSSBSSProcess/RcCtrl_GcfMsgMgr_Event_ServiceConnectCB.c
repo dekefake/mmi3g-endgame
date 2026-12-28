@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-/* asmtree-syms: memcpy=0x08047040 */
 struct RcService {
     int type;
     char pad4[12 - 4];
@@ -56,17 +55,17 @@ struct RcServiceConnectEvt {
     int gapHandle;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
 int Profile_FromString(const char *s, int *value) __asm__("FUN_08102be8");
 int RcCtrl_FindRemote(struct RcCtrl *rc, const char *name, struct RcData **remote) __asm__("FUN_0811b7b8");
 int sRcCtrl_Disconnect(struct RcCtrl *rc, struct RcData *pRcData, int service) __asm__("FUN_0811b848");
@@ -83,32 +82,7 @@ int RcCtrl_BthsConnect_Call(struct RcCtrl *rc, struct RcData *pRcData) __asm__("
 int RcCtrl_RcConnected_Event(struct RcCtrl *rc, struct RcData *pRcData) __asm__("FUN_0811fc88");
 int RcCtrl_DmlMgrGetDeviceProperties_Call(struct RcCtrl *rc, const char *address, const char *service, struct RcModel *model, void *values, void *names) __asm__("FUN_0811ff70");
 
-extern const struct RcModel rcModel_empty __asm__("d_08309530");
-extern const char str_spp[] __asm__("s_0830979c");
-extern const char msg_scMutexWait[] __asm__("s_08309574");
-extern const char msg_scMode[] __asm__("s_083095d0");
-extern const char msg_scMutexSignal[] __asm__("s_08309614");
-extern const char msg_scFindRemote[] __asm__("s_08309670");
-extern const char msg_scSlotState[] __asm__("s_08309710");
-extern const char msg_gsServiceName[] __asm__("s_083097a0");
-extern const char msg_gsServiceType[] __asm__("s_083097e8");
-extern const char msg_scGetService[] __asm__("s_08309840");
-extern const char msg_scAlreadyConnected[] __asm__("s_083098bc");
-extern const char msg_scSwdlActive[] __asm__("s_08309934");
-extern const char msg_scServiceConnected[] __asm__("s_08309998");
-extern const char msg_scInvalidPointer[] __asm__("s_083099ec");
-extern const char msg_scUnknownService[] __asm__("s_08309a60");
-extern const char msg_scSwDlFsm[] __asm__("s_08309ab8");
-extern const char msg_scCopyRcModel[] __asm__("s_08309afc");
-extern const char msg_scInvalidRcData[] __asm__("s_08309b44");
-extern const char msg_scArrayInit1[] __asm__("s_08309b9c");
-extern const char msg_scArrayInit2[] __asm__("s_08309bf4");
-extern const char msg_scArrayDeInit1[] __asm__("s_08309c4c");
-extern const char msg_scArrayDeInit2[] __asm__("s_08309ca4");
-extern const char msg_scRcConnected[] __asm__("s_08309cfc");
-extern const char msg_scInvalidState[] __asm__("s_08309d58");
-extern const char msg_scAborted[] __asm__("s_08309d94");
-extern const char msg_scDiscarded[] __asm__("s_08309de8");
+const struct RcModel rcModel_empty __asm__("d_08309530") = { "" };
 
 static __inline__ int sRcCtrl_GetServiceDataPtrByName(struct RcCtrl *rc, const char *name, struct RcService **ppService)
 {
@@ -119,9 +93,11 @@ static __inline__ int sRcCtrl_GetServiceDataPtrByName(struct RcCtrl *rc, const c
 
     if (rc != 0) {
         if (name == 0)
-            CDispatcher_SendError2Router(rc->owner, msg_gsServiceName);
+            CDispatcher_SendError2Router(rc->owner,
+                "sRcCtrl_GetServiceDataPtrByName(), invalid parameter \"pServiceName\".");
         else if (Profile_FromString(name, &type) == 1)
-            CDispatcher_SendError2Router(rc->owner, msg_gsServiceType);
+            CDispatcher_SendError2Router(rc->owner,
+                "sRcCtrl_GetServiceDataPtrByName(), function call RcCtrl_GetRcServiceTypeID() failed.");
         else {
             cfg = rc->cfg;
             i = 0;
@@ -171,7 +147,8 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
             do {
                 if (StarRec_PAL_MutexWait(e->rc->mutex) != 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(e->rc->owner, msg_scMutexWait);
+                    CDispatcher_SendError2Router(e->rc->owner,
+                        "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), function call StarRec_PAL_MutexWait() failed.");
                 } else {
                     switch (e->rc->mode) {
                     case 0:
@@ -184,12 +161,14 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                         break;
                     default:
                         state = 0;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scMode);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), invalid control mode.");
                         break;
                     }
                     if (StarRec_PAL_MutexSignal(e->rc->mutex) != 0) {
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scMutexSignal);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), function call StarRec_PAL_MutexSignal() failed.");
                     }
                 }
                 switch (state) {
@@ -199,40 +178,47 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     if (RcCtrl_FindRemote(e->rc, e->name, &pRcData) != 0) {
                         state = 16;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scFindRemote);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), RcCtrl_GetRcDataPtrByName() failed, wrong or unknown remotectrl instance (please check remotectrl configuration).");
                     } else if (pRcData->slotState == 1)
                         state = 2;
                     else {
                         state = 16;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scSlotState);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), remotectrl disposition isn't set to RC_DISPOS_DYNAMIC (please check remotectrl configuration).");
                     }
                     break;
                 case 2:
                     type = 0;
                     if (Profile_FromString(e->service, &type) == 0 && type == 5) {
                         renamed = 1;
-                        StarRec_PAL_strcpy(e->service, str_spp);
+                        StarRec_PAL_strcpy(e->service, "SPP");
                     }
                     if (sRcCtrl_GetServiceDataPtrByName(e->rc, e->service, &pService) != 0) {
                         state = 16;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scGetService);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), sRcCtrl_GetServiceDataPtrByName() failed, wrong or unknown service identifier.");
                     } else
                         state = 3;
                     break;
                 case 3:
                     if (pRcData->pService != 0) {
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scAlreadyConnected);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), remotectrl instance already connected to service, please dissconnect first.");
                         if (RcCtrl_BSSServiceConnected_Call(e->rc, e->gapHandle, 0) != 0)
-                            CDispatcher_SendError2Router(e->rc->owner, msg_scServiceConnected);
+                            CDispatcher_SendError2Router(e->rc->owner,
+                                "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), RcCtrl_BTServiceConnected_Call() failed.");
                         state = 0;
                     } else if (pRcData->swdlActive != 0 && renamed == 0) {
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scSwdlActive);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), remotectrl instance is in SW download, please try later.");
                         if (RcCtrl_BSSServiceConnected_Call(e->rc, e->gapHandle, 0) != 0)
-                            CDispatcher_SendError2Router(e->rc->owner, msg_scServiceConnected);
+                            CDispatcher_SendError2Router(e->rc->owner,
+                                "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), RcCtrl_BTServiceConnected_Call() failed.");
                         state = 0;
                     } else
                         state = 4;
@@ -241,7 +227,8 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     if (pRcData == 0 || pService == 0) {
                         state = 0;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scInvalidPointer);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), internal failure, invalid pRcData and pServiceCfg pointer respectively.");
                     } else {
                         pRcData->gapHandle = e->gapHandle;
                         pRcData->pService = pService;
@@ -263,7 +250,8 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                         default:
                             state = 16;
                             err = 1;
-                            CDispatcher_SendError2Router(e->rc->owner, msg_scUnknownService);
+                            CDispatcher_SendError2Router(e->rc->owner,
+                                "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), internal failure, unknown service identifer.");
                             break;
                         }
                     }
@@ -272,7 +260,8 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     if (pRcData == 0) {
                         state = 0;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scInvalidRcData);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), internal failure, invalid pRcData pointer.");
                     } else if (RcCtrl_BSSHFPOpen_Call(e->rc, &pRcData->svcHandle) != 0) {
                         pRcData->hfp.opened = 0;
                         state = 16;
@@ -287,7 +276,8 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     if (pRcData == 0) {
                         state = 0;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scInvalidRcData);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), internal failure, invalid pRcData pointer.");
                     } else if (RcCtrl_BSSSPPOpen_Call(e->rc, &pRcData->svcHandle) != 0) {
                         pRcData->spp.opened = 0;
                         state = 16;
@@ -303,7 +293,8 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     if (pRcData == 0) {
                         state = 0;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scInvalidRcData);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), internal failure, invalid pRcData pointer.");
                     } else if (RcCtrl_BthsOpen_Call(e->rc, &pRcData->svcHandle) != 0) {
                         pRcData->bths.opened = 0;
                         state = 16;
@@ -318,7 +309,8 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     if (pRcData == 0) {
                         state = 0;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scInvalidRcData);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), internal failure, invalid pRcData pointer.");
                     } else if (RcCtrl_BSSHSPConnect_Call(e->rc, pRcData) != 0) {
                         pRcData->hsp.opened = 0;
                         pRcData->hsp.connected = 0;
@@ -337,7 +329,8 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     if (pRcData == 0) {
                         state = 0;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scInvalidRcData);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), internal failure, invalid pRcData pointer.");
                     } else if (RcCtrl_BSSHFPConnect_Call(e->rc, pRcData) != 0) {
                         pRcData->hfp.connected = 0;
                         state = 16;
@@ -351,7 +344,8 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     if (pRcData == 0) {
                         state = 0;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scInvalidRcData);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), internal failure, invalid pRcData pointer.");
                     } else if (RcCtrl_BSSSPPConnect_Call(e->rc, pRcData) != 0) {
                         pRcData->spp.connected = 0;
                         state = 16;
@@ -365,7 +359,8 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     if (pRcData == 0) {
                         state = 0;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scInvalidRcData);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), internal failure, invalid pRcData pointer.");
                     } else if (RcCtrl_BthsConnect_Call(e->rc, pRcData) != 0) {
                         pRcData->bths.connected = 0;
                         state = 16;
@@ -379,10 +374,12 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     if (pRcData == 0) {
                         state = 0;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scInvalidRcData);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), internal failure, invalid pRcData pointer.");
                     } else {
                         if (RcCtrl_SwDlFsm(e->rc, pRcData, 6) != 0)
-                            CDispatcher_SendError2Router(e->rc->owner, msg_scSwDlFsm);
+                            CDispatcher_SendError2Router(e->rc->owner,
+                                "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB: RcCtrl_SwDlFsm() failed.");
                         if (RcCtrl_RcOpen_Call(e->rc, pRcData) != 0) {
                             pRcData->rc.opened = 0;
                             state = 16;
@@ -397,7 +394,8 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     if (pRcData == 0) {
                         state = 0;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scInvalidRcData);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), internal failure, invalid pRcData pointer.");
                     } else {
                         unsigned int manufacturerLen = StarRec_PAL_strlen(pRcData->model.manufacturer);
                         unsigned int modelLen = StarRec_PAL_strlen(pRcData->model.model);
@@ -408,7 +406,8 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                             else {
                                 state = 16;
                                 err = 1;
-                                CDispatcher_SendError2Router(e->rc->owner, msg_scCopyRcModel);
+                                CDispatcher_SendError2Router(e->rc->owner,
+                                    "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), RcCtrl_CopyRcModel() failed.");
                             }
                         } else
                             state = 15;
@@ -418,17 +417,20 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     if (pRcData == 0) {
                         state = 0;
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scInvalidRcData);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), internal failure, invalid pRcData pointer.");
                     } else {
                         StarRec_PAL_memset(&model, 0, sizeof(model));
                         if (GCFStrArray_Init(&values) != 0) {
                             state = 16;
                             err = 1;
-                            CDispatcher_SendError2Router(e->rc->owner, msg_scArrayInit1);
+                            CDispatcher_SendError2Router(e->rc->owner,
+                                "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), function call GCFStrArray_Init(1) failed.");
                         } else if (GCFStrArray_Init(&names) != 0) {
                             state = 16;
                             err = 1;
-                            CDispatcher_SendError2Router(e->rc->owner, msg_scArrayInit2);
+                            CDispatcher_SendError2Router(e->rc->owner,
+                                "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), function call GCFStrArray_Init(2) failed.");
                         } else {
                             state = 16;
                             if (RcCtrl_DmlMgrGetDeviceProperties_Call(e->rc, e->address, e->service, &model, values, names) != 0)
@@ -438,14 +440,16 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                             if (GCFStrArray_DeInit(&values) != 0) {
                                 state = 16;
                                 err = 1;
-                                CDispatcher_SendError2Router(e->rc->owner, msg_scArrayDeInit1);
+                                CDispatcher_SendError2Router(e->rc->owner,
+                                    "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), function call GCFStrArray_DeInit(1) failed.");
                             }
                         }
                         if (names != 0) {
                             if (GCFStrArray_DeInit(&names) != 0) {
                                 state = 16;
                                 err = 1;
-                                CDispatcher_SendError2Router(e->rc->owner, msg_scArrayDeInit2);
+                                CDispatcher_SendError2Router(e->rc->owner,
+                                    "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), function call GCFStrArray_DeInit(2) failed.");
                             }
                         }
                     }
@@ -455,12 +459,14 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                         sRcCtrl_Disconnect(e->rc, pRcData, pService->type);
                     if (RcCtrl_BSSServiceConnected_Call(e->rc, e->gapHandle, err ^ 1) != 0) {
                         err = 1;
-                        CDispatcher_SendError2Router(e->rc->owner, msg_scServiceConnected);
+                        CDispatcher_SendError2Router(e->rc->owner,
+                            "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), RcCtrl_BTServiceConnected_Call() failed.");
                     }
                     if (err == 0) {
                         if (RcCtrl_RcConnected_Event(e->rc, pRcData) != 0) {
                             err = 1;
-                            CDispatcher_SendError2Router(e->rc->owner, msg_scRcConnected);
+                            CDispatcher_SendError2Router(e->rc->owner,
+                                "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), function call RcCtrl_RcConnected_Event() failed.");
                         }
                     }
                     state = 0;
@@ -468,14 +474,17 @@ void RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                 default:
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(e->rc->owner, msg_scInvalidState);
+                    CDispatcher_SendError2Router(e->rc->owner,
+                        "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), invalid state.");
                     break;
                 }
             } while (state != 0);
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(e->rc->owner, msg_scAborted);
+            CDispatcher_SendInfo2Router(e->rc->owner,
+                "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), event BSS_GAP_SERVICE_CONNECT aborted.");
         else
-            CDispatcher_SendInfo2Router(e->rc->owner, msg_scDiscarded);
+            CDispatcher_SendInfo2Router(e->rc->owner,
+                "RcCtrl_GcfMsgMgr_Event_ServiceConnectCB(), event BSS_GAP_SERVICE_CONNECT discarded.");
     }
     internStarRec_PAL_free(e);
 }

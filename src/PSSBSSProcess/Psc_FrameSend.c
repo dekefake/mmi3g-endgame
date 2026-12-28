@@ -13,9 +13,8 @@ struct Psc {
     unsigned int deadline;
 };
 
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int GPhoneSrv_WriteData(struct GPhoneSrv *d, const char *buf, unsigned int len, int ch) __asm__("FUN_0815ca70");
-
 
 int Psc_FrameSend(struct Psc *d, unsigned char *f) __asm__("FUN_08186868");
 

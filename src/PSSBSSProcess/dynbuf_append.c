@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dynbuf.h"
 
-void *internStarRec_PAL_realloc(void *p, unsigned n) __asm__("FUN_080488f8");
+void *internStarRec_PAL_realloc(void *p, unsigned n) __asm__("internStarRec_PAL_realloc");
 
 unsigned dynbuf_append(struct dynbuf *b, const void *src, unsigned n) __asm__("FUN_081e12f8");
 

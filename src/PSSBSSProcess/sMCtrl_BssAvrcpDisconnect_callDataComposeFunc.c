@@ -10,25 +10,14 @@ struct AvrcpDisconnect_resp {
     int reason;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
 int MCtrl_GetBssAvrcpResultID(const char *s, int *out) __asm__("FUN_081fb8ac");
 int MCtrl_GetBssAvrcpReasonID(const char *s, int *out) __asm__("FUN_081fb8c8");
 int sMCtrl_BssAvrcpDisconnect_callDataComposeFunc(void *gcf, struct AvrcpDisconnect_req *req) __asm__("FUN_0822d504");
 int sMCtrl_BssAvrcpDisconnect_respDataDecompFunc(void *gcf, struct AvrcpDisconnect_resp *resp) __asm__("FUN_0822d56c");
-
-extern const char msg_composeBadGcf[] __asm__("s_08396ea4");
-extern const char id_handle[] __asm__("s_08392f04");
-extern const char msg_handleFailed[] __asm__("s_08396efc");
-extern const char msg_decompBadGcf[] __asm__("s_08396f64");
-extern const char id_result[] __asm__("s_08392d70");
-extern const char msg_resultFailed[] __asm__("s_08396fb8");
-extern const char msg_resultIdFailed[] __asm__("s_08397020");
-extern const char id_reason[] __asm__("s_08392e3c");
-extern const char msg_reasonFailed[] __asm__("s_08397084");
-extern const char msg_reasonIdFailed[] __asm__("s_083970e8");
 
 int sMCtrl_BssAvrcpDisconnect_callDataComposeFunc(void *gcf, struct AvrcpDisconnect_req *req)
 {
@@ -38,10 +27,12 @@ int sMCtrl_BssAvrcpDisconnect_callDataComposeFunc(void *gcf, struct AvrcpDisconn
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(req->owner, msg_composeBadGcf);
-    } else if (GCFStruct_AppendIntFV(gcf, id_handle, req->handle) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sMCtrl_BssAvrcpDisconnect_callDataComposeFunc().\n, invalid parameter \"ppCallGCFStruct\".");
+    } else if (GCFStruct_AppendIntFV(gcf, "handle", req->handle) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_handleFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMCtrl_BssAvrcpDisconnect_callDataComposeFunc(), function call GCFStruct_AppendStringFV(handle) failed.");
     }
     return ret;
 }
@@ -56,19 +47,24 @@ int sMCtrl_BssAvrcpDisconnect_respDataDecompFunc(void *gcf, struct AvrcpDisconne
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(resp->owner, msg_decompBadGcf);
-    } else if (GCFStruct_GetIdentifier(gcf, id_result, &ident) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssAvrcpDisconnect_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssAvrcpDisconnect_respDataDecompFunc(), function call GCFStruct_GetIdentifier(result) failed.");
     } else if (MCtrl_GetBssAvrcpResultID(ident, &resp->result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultIdFailed);
-    } else if (GCFStruct_GetString(gcf, id_reason, &reason) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssAvrcpDisconnect_respDataDecompFunc(), function call MCtrl_GetBssAvrcpResultID() failed.");
+    } else if (GCFStruct_GetString(gcf, "reason", &reason) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_reasonFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssAvrcpDisconnect_respDataDecompFunc(), function call GCFStruct_GetString(reason) failed.");
     } else if (MCtrl_GetBssAvrcpReasonID(reason, &resp->reason) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_reasonIdFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssAvrcpDisconnect_respDataDecompFunc(), function call MCtrl_GetBssAvrcpReasonID() failed.");
     }
     return ret;
 }

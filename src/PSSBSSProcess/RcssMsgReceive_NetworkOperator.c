@@ -1,24 +1,23 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name) __asm__("FUN_08107b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int RcssMsgReceive_NetworkOperator(struct RcssSrv *s, void *msg) __asm__("FUN_081091e0");
 
-extern const struct RcssEnum Rcss_selectModeEnum[] __asm__("d_083042c8");
-extern const char id_opCode[] __asm__("s_082f73d8");
-extern const char id_opName[] __asm__("s_082f7434");
-extern const char id_opShortName[] __asm__("s_082f7490");
-extern const char id_opMode[] __asm__("s_082f74f8");
-extern const char msg_opInvalid[] __asm__("s_082f73a4");
-extern const char msg_opCode[] __asm__("s_082f73e0");
-extern const char msg_opName[] __asm__("s_082f743c");
-extern const char msg_opShortName[] __asm__("s_082f749c");
-extern const char msg_opMode[] __asm__("s_082f7500");
-extern const char msg_opResp[] __asm__("s_082f7558");
+const struct RcssEnum Rcss_selectModeEnum[] __asm__("d_083042c8") = {
+    { 0, "SELECT_NETWORK_AUTO" },
+    { 1, "SELECT_NETWORK_MANU" },
+    { 2, "SELECT_NETWORK_DEREGISTER" },
+    { 3, "SELECT_NETWORK_MANU_AUTO" },
+    { 0 },
+};
 
 int RcssMsgReceive_NetworkOperator(struct RcssSrv *s, void *msg)
 {
@@ -31,20 +30,24 @@ int RcssMsgReceive_NetworkOperator(struct RcssSrv *s, void *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_opInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_NetworkOperator(): invalid message.");
         ok = 0;
     } else {
-        if (GCFStruct_GetString(msg, id_opCode, &code) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_opCode);
+        if (GCFStruct_GetString(msg, "code", &code) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_NetworkOperator(): GCFStruct_GetString(NETWORKOPERATOR_CODE) failed.");
             ok = 0;
-        } else if (GCFStruct_GetString(msg, id_opName, &name) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_opName);
+        } else if (GCFStruct_GetString(msg, "name", &name) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_NetworkOperator(): GCFStruct_GetString(NETWORKOPERATOR_NAME) failed.");
             ok = 0;
-        } else if (GCFStruct_GetString(msg, id_opShortName, &shortName) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_opShortName);
+        } else if (GCFStruct_GetString(msg, "short_name", &shortName) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_NetworkOperator(): GCFStruct_GetString(NETWORKOPERATOR_SHORTNAME) failed.");
             ok = 0;
-        } else if (GCFStruct_GetIdentifier(msg, id_opMode, &mode) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_opMode);
+        } else if (GCFStruct_GetIdentifier(msg, "mode", &mode) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_NetworkOperator(): GCFStruct_GetIdentifier(NETWORK_SELECT_MODE) failed.");
             ok = 0;
         }
         if (ok == 0)
@@ -56,7 +59,8 @@ int RcssMsgReceive_NetworkOperator(struct RcssSrv *s, void *msg)
         s->grc->data.selectMode = RcssEnum_ToValue(Rcss_selectModeEnum, mode);
         if (GRemote_onSendResp(s->grc, 108, 0, 0) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_opResp);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_NetworkOperator(): GRemote_onSendResp (GREMOTE_CMD_PropertyNetworkOperator) failed.");
             ok = 0;
         }
     }

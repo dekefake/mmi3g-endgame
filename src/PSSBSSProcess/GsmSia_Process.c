@@ -32,7 +32,7 @@ struct GsmSia {
 
 struct GsmSiaMap {
     int key;
-    int val;
+    void (*val)();
 };
 
 struct GsmSiaUrc {
@@ -44,14 +44,10 @@ typedef void (*GsmSiaReqFn)(struct GsmSia *d, struct GPhoneReq *req);
 
 extern const struct GsmSiaMap gsmsia_reqMap[] __asm__("d_083b3708");
 extern const struct GsmSiaMap gsmsia_cmdMap[] __asm__("d_083b3638");
-extern const struct GsmSiaUrc gsmsia_urcs[] __asm__("d_083b3728");
-extern const char s_gsmsia_ping[] __asm__("d_083576a8");
-extern const char s_gsmsia_wake[] __asm__("d_08357434");
-extern const char s_gsmsia_at[] __asm__("d_08357438");
 
 int GsmSia_MapLookup(int key, const struct GsmSiaMap *m) __asm__("FUN_0817d2f8");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_ReadLine(struct GPhoneSrv *d, char **line, int *len, int ch) __asm__("FUN_0815b488");
@@ -73,6 +69,86 @@ const char *GPhoneJob_GetId(struct GPhoneJob *j) __asm__("FUN_081673e0");
 int GPhoneSrv_AddLine(struct GPhoneSrv *d, const char *text, int *out) __asm__("FUN_0815c1c0");
 
 int GsmSia_Process(struct GsmSia *d, struct GPhoneReq *req) __asm__("FUN_081803c4");
+
+void GsmSia_UrcBrsf() __asm__("FUN_0817e8a4");
+void GsmSia_UrcBsir() __asm__("FUN_0817e8f4");
+void GsmSia_UrcBtrh() __asm__("FUN_0817e954");
+void GsmSia_UrcCbc() __asm__("FUN_0817ea8c");
+void GsmSia_UrcCcwa() __asm__("FUN_0817ead8");
+void GsmSia_UrcInfo() __asm__("FUN_0817fb44");
+void GsmSia_UrcCgsn() __asm__("FUN_0817eba4");
+void GsmSia_UrcChld() __asm__("FUN_0817ebe8");
+void GsmSia_UrcCiev() __asm__("FUN_0817ec04");
+void GsmSia_UrcCind() __asm__("FUN_0817ec20");
+void GsmSia_UrcClcc() __asm__("FUN_0817ec3c");
+void GsmSia_UrcClip() __asm__("FUN_0817ef20");
+void GsmSia_UrcCmeError() __asm__("FUN_0817f8c8");
+void GsmSia_UrcError() __asm__("FUN_0817f804");
+void GsmSia_UrcCnum() __asm__("FUN_0817efec");
+void GsmSia_UrcCops() __asm__("FUN_0817f088");
+void GsmSia_UrcCpas() __asm__("FUN_0817f0d4");
+void GsmSia_UrcCpbr() __asm__("FUN_0817f13c");
+void GsmSia_UrcCpbs() __asm__("FUN_0817f2ac");
+void GsmSia_UrcCpin() __asm__("FUN_0817f2d8");
+void GsmSia_UrcCreg() __asm__("FUN_0817f3f0");
+void GsmSia_UrcCsq() __asm__("FUN_0817f4b4");
+void GsmSia_UrcCscs() __asm__("FUN_0817f51c");
+void GsmSia_UrcBlacklisted() __asm__("FUN_0817f7a4");
+void GsmSia_UrcBusy() __asm__("FUN_0817f744");
+void GsmSia_UrcDelayed() __asm__("FUN_0817f6e4");
+void GsmSia_UrcNoAnswer() __asm__("FUN_0817fa08");
+void GsmSia_UrcNoCarrier() __asm__("FUN_0817fa68");
+void GsmSia_UrcNoDialtone() __asm__("FUN_0817fae4");
+void GsmSia_UrcOk() __asm__("FUN_0817f608");
+void GsmSia_UrcPrompt() __asm__("FUN_0817fb60");
+void GsmSia_UrcRing() __asm__("FUN_0817fb80");
+void GsmSia_UrcHhwv() __asm__("FUN_0817fb9c");
+void GsmSia_UrcHswv() __asm__("FUN_0817fbd0");
+void GsmSia_UrcHmut() __asm__("FUN_0817fbfc");
+
+struct GsmSiaUrc gsmsia_urcs[] __asm__("d_083b3728") = {
+    { "+BRSF:", GsmSia_UrcBrsf },
+    { "+BSIR:", GsmSia_UrcBsir },
+    { "+BTRH:", GsmSia_UrcBtrh },
+    { "+CBC:", GsmSia_UrcCbc },
+    { "+CCWA:", GsmSia_UrcCcwa },
+    { "+CGMI:", GsmSia_UrcInfo },
+    { "+CGMM:", GsmSia_UrcInfo },
+    { "+CGMR:", GsmSia_UrcInfo },
+    { "+CGSN:", GsmSia_UrcCgsn },
+    { "+CHLD:", GsmSia_UrcChld },
+    { "+CIEV:", GsmSia_UrcCiev },
+    { "+CIMI:", GsmSia_UrcInfo },
+    { "+CIND:", GsmSia_UrcCind },
+    { "+CLCC:", GsmSia_UrcClcc },
+    { "+CLIP:", GsmSia_UrcClip },
+    { "+CME ERROR:", GsmSia_UrcCmeError },
+    { "+CMS ERROR:", GsmSia_UrcError },
+    { "+CNUM", GsmSia_UrcCnum },
+    { "+COPS:", GsmSia_UrcCops },
+    { "+CPAS:", GsmSia_UrcCpas },
+    { "+CPBR:", GsmSia_UrcCpbr },
+    { "+CPBS:", GsmSia_UrcCpbs },
+    { "+CPIN:", GsmSia_UrcCpin },
+    { "+CREG:", GsmSia_UrcCreg },
+    { "+CSQ:", GsmSia_UrcCsq },
+    { "+CSCS:", GsmSia_UrcCscs },
+    { "BLACKLISTED", GsmSia_UrcBlacklisted },
+    { "BUSY", GsmSia_UrcBusy },
+    { "DELAYED", GsmSia_UrcDelayed },
+    { "ERROR", GsmSia_UrcError },
+    { "NO ANSWER", GsmSia_UrcNoAnswer },
+    { "NO CARRIER", GsmSia_UrcNoCarrier },
+    { "NO DIALTONE", GsmSia_UrcNoDialtone },
+    { "OK", GsmSia_UrcOk },
+    { "> ", GsmSia_UrcPrompt },
+    { "RING", GsmSia_UrcRing },
+    { "+HHWV:", GsmSia_UrcHhwv },
+    { "+HSWV:", GsmSia_UrcHswv },
+    { "+HPIN:", GsmSia_UrcCpin },
+    { "+HMUT:", GsmSia_UrcHmut },
+    { 0 },
+};
 
 static void GsmSia_HandleReq(struct GsmSia *d, struct GPhoneReq *req)
 {
@@ -187,15 +263,15 @@ static void GsmSia_Poll(struct GsmSia *d)
         const char *ping;
 
         d->retries++;
-        ping = s_gsmsia_ping;
+        ping = "[AT TIMEOUT]";
         GPhoneSrv_SendData(d->srv, 15, &ping, 14);
         if (GPhoneJob_GetState(d->job2) == 4)
-            GPhoneSrv_Write(d->srv, s_gsmsia_wake, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
         GPhoneJob_Finish(job, 2, 100);
         if (d->retries > 9)
             GPhoneSrv_SetSimState(d->srv, 6);
         else if (GPhoneJob_GetState(d->job2) == 0)
-            GPhoneJob_Start(d->job2, s_gsmsia_at, 5000, 0, 2000, 0, 0);
+            GPhoneJob_Start(d->job2, "AT+CIND?\r", 5000, 0, 2000, 0, 0);
         else
             GPhoneJob_Trigger(d->job2);
         GPhoneSrv_FlushChannel(d->srv, d->ch);

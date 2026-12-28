@@ -15,7 +15,7 @@ struct smlp {
     char queue[4];
 };
 
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int MsgQ_Put(void *q, const void *msg) __asm__("FUN_08159514");
 
 int smlp_ReadCb(struct smlp_ev *ev, void *ctx) __asm__("FUN_080b2018");

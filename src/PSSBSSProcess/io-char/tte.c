@@ -6,10 +6,10 @@ int job(resmgr_context_t *ctp, TTYDEV *dev, struct _client_info *info, int signo
 void notify_waiting(resmgr_context_t *ctp, TTYDEV *dev, TTYWAIT **queue);
 void check_drain(resmgr_context_t *ctp, TTYDEV *dev);
 int tcflush_dev(TTYDEV *dev, int queue);
-int tto_checkclients(TTYDEV *dev) __asm__("FUN_08235ea0");
-extern int pmd_lock_shared_x(pmd_attr_t *pmd) __asm__("FUN_0823b280");
-extern int pmd_unlock_shared_x(pmd_attr_t *pmd) __asm__("FUN_0823b320");
-extern int pmd_power_activate(pmd_attr_t *pmd, unsigned flags) __asm__("FUN_0823acc0");
+int tto_checkclients(TTYDEV *dev);
+extern int pmd_lock_shared_x(pmd_attr_t *pmd) __asm__("pmd_lock_shared");
+extern int pmd_unlock_shared_x(pmd_attr_t *pmd) __asm__("pmd_unlock_shared");
+extern int pmd_power_activate(pmd_attr_t *pmd, unsigned flags) __asm__("pmd_activate");
 
 int tte(resmgr_context_t *ctp, int code, unsigned flags, void *handle)
 {

@@ -36,10 +36,23 @@ int GPhone_Dispatch(void *g, struct GPhoneReq *req, int status, int arg) __asm__
 int GPhone_Complete(void *g, struct GPhoneReq *req, struct GPhoneParam *p) __asm__("FUN_08158e34");
 GPhoneSrvHandler GPhoneSrv_FindHandler(int code, struct GPhoneSrvHandlerEntry *t) __asm__("FUN_0815aac4");
 
-extern struct GPhoneSrvHandlerEntry gphonedev_handlers[] __asm__("d_083a0907+69893");
-
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_Complete(struct GPhoneSrv *d, struct GPhoneReq *req, struct GPhoneParam *p) __asm__("FUN_0815b8ec");
+
+void GPhoneSrv_ExecGetCalls() __asm__("FUN_0815b100");
+void GPhoneSrv_ExecGetParam() __asm__("FUN_0815b158");
+void GPhoneSrv_ExecQuery() __asm__("FUN_0815b25c");
+void GPhoneSrv_ExecGetInfo() __asm__("FUN_0815b1ac");
+void GPhoneSrv_ExecGetDevice() __asm__("FUN_0815b200");
+
+struct GPhoneSrvHandlerEntry gphonedev_handlers[] __asm__("d_083b1a0c") = {
+    { 19, GPhoneSrv_ExecGetCalls },
+    { 1, GPhoneSrv_ExecGetParam },
+    { 2, GPhoneSrv_ExecQuery },
+    { 17, GPhoneSrv_ExecGetInfo },
+    { 18, GPhoneSrv_ExecGetDevice },
+    { 0 },
+};
 
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg)
 {

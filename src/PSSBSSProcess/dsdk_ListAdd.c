@@ -4,9 +4,9 @@ struct dsdk_entry {
     void *data;
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-int StarRec_LL_addLast(void *list, void *item) __asm__("FUN_080481a4");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+int StarRec_LL_addLast(void *list, void *item) __asm__("StarRec_LL_addLast");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int dsdk_ListAdd(void **list, void *data, int type) __asm__("FUN_08090180");
 

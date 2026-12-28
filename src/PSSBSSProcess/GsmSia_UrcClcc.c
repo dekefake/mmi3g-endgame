@@ -16,9 +16,7 @@ struct GsmSia {
     char ccwa[4];
 };
 
-extern const char empty[] __asm__("d_083575c9+3");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 struct HfpClip *FUN_081a2536(void *c) __asm__("FUN_081a2536");
 struct HfpClip *FUN_081a287e(void *c) __asm__("FUN_081a287e");
 int GPhoneParse_UInt(char **p, int *status, unsigned int *out, char c) __asm__("FUN_08163a84");
@@ -35,7 +33,6 @@ void GsmSia_UrcClcc(struct GsmSia *h, char **line, int *status) __asm__("FUN_081
 
 void GsmSia_UrcClcc(struct GsmSia *h, char **line, int *status)
 {
-    char number[161];
     unsigned int id = 0;
     unsigned int dir = 0;
     unsigned int stat;
@@ -53,8 +50,7 @@ void GsmSia_UrcClcc(struct GsmSia *h, char **line, int *status)
     type = mpty = mode = stat = 0;
     state = 10;
     pnumber = 0;
-    number[0] = empty[0];
-    memset(number + 1, 0, sizeof number - 1);
+    char number[161] = "";
     clip = FUN_081a2536(h->clip);
     ccwa = FUN_081a287e(h->ccwa);
     GPhoneParse_UInt(line, status, &id, ',');

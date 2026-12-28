@@ -10,18 +10,12 @@ struct MediaCtrl_svcDisconnect {
     int handle;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("FUN_08048fc0");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("FUN_08047d7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertEvent");
 void sMCtrl_A2dpReopenRequestEvent(void) __asm__("FUN_0822a7ec");
-
-extern const char msg_noEvnt[] __asm__("s_08389e74");
-extern const char str_handle[] __asm__("s_083892c8");
-extern const char msg_handle[] __asm__("s_08389eb8");
-extern const char msg_mallocFailed[] __asm__("s_08389f10");
-extern const char msg_insertFailed[] __asm__("s_08389f50");
 
 int sMCtrl_EvntA2dpReopenRequest(struct MediaCtrl *m, void *ev) __asm__("FUN_081fc7f4");
 
@@ -35,22 +29,24 @@ int sMCtrl_EvntA2dpReopenRequest(struct MediaCtrl *m, void *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noEvnt);
-    } else if (GCFStruct_GetInteger(ev, str_handle, &handle) != 0) {
+        CDispatcher_SendError2Router(m->owner, "sMCtrl_EvntA2dpReopenRequest(), invalid parameter \"pEvntGCFStruct\".");
+    } else if (GCFStruct_GetInteger(ev, "handle", &handle) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_handle);
+        CDispatcher_SendError2Router(m->owner,
+            "sMCtrl_EvntA2dpReopenRequest(), GCFStruct_GetInteger() failed for parameter \"handle\".");
     } else {
         sd = internStarRec_PAL_malloc(sizeof(*sd));
         if (sd == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_mallocFailed);
+            CDispatcher_SendError2Router(m->owner, "sMCtrl_EvntA2dpReopenRequest(), StarRec_PAL_malloc() failed.");
         } else {
             sd->m = m;
             sd->handle = *handle;
             if (GCFMsgMgr_InsertEvent(m->gcfMsgMgr, sd, sMCtrl_A2dpReopenRequestEvent) != 0) {
                 internStarRec_PAL_free(sd);
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_insertFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sMCtrl_EvntA2dpReopenRequest(), GCFMsgMgr_InsertEvent() failed.");
             }
         }
     }

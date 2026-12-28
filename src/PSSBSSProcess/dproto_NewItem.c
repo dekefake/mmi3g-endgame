@@ -8,7 +8,7 @@ struct dproto_item {
     int f20;
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
 int dproto_NewItem(struct dproto_item **out) __asm__("FUN_080af360");
 
 int dproto_NewItem(struct dproto_item **out)

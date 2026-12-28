@@ -54,9 +54,7 @@ struct AppleIphone {
     char fbe8[0xbf8 - 0xbe8];
 };
 
-extern char s_iphone[] __asm__("s_08359ed4");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_SetState() __asm__("FUN_08167426");
 int GPhoneJob_QueryState() __asm__("FUN_0816740c");
 int GPhoneTask_Init(void *l, void *tasks, int count, int (*getState)(), int (*notify)()) __asm__("FUN_0816337c");
@@ -165,7 +163,7 @@ int AppleIphone_Create(struct AppleIphone *d, struct GPhoneSrv *srv, struct Appl
         GPhoneInd_SetCallback(h->ind, 7, AppleIphone_IndService);
         GPhoneInd_SetCallback(h->ind, 3, AppleIphone_IndSignal);
         GPhoneInd_SetCallback(h->ind, 10, AppleIphone_IndBattChg);
-        if (GPhoneSrv_SetNumber(h->srv, s_iphone, 1, 3, 15) != 0)
+        if (GPhoneSrv_SetNumber(h->srv, "P001:IPHONE", 1, 3, 15) != 0)
             ret = -525;
         h->open = 1;
         mask = GPhoneSrv_GetType(h->srv)->f10

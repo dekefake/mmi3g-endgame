@@ -35,9 +35,7 @@ struct Psc {
     char cmd[4];
 };
 
-extern const char s_mpbr[] __asm__("s_08357960");
-
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneSrv_Complete(struct GPhoneSrv *d, struct GPhoneReq *req, void *p) __asm__("FUN_0815b8ec");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneTask_Add(void *l, void *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
@@ -58,7 +56,7 @@ void Psc_PbReadStep(struct Psc *d, unsigned int status)
         case 0:
             s->step = 1;
             cmd = d->cmd;
-            StarRec_PAL_sprintf(cmd, s_mpbr, req->first, req->last);
+            StarRec_PAL_sprintf(cmd, "AT+MPBR=%d,%d\r", req->first, req->last);
             break;
         case 1:
             s->step = 0;

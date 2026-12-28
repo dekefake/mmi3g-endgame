@@ -17,20 +17,13 @@ struct RcssEmergencyNumber {
     char number[41];
 };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("FUN_080492d0");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int RcssMsgReceive_EmergenyNumbers(struct RcssSrv *s, struct RcssMsgIn *msg) __asm__("FUN_0810e25c");
-
-extern const char id_enNumberList[] __asm__("s_082f6b90");
-extern const char msg_enInvalid[] __asm__("s_082fe150");
-extern const char msg_enNumberGet[] __asm__("s_082fe184");
-extern const char msg_enNumberCount[] __asm__("s_082fe1e0");
-extern const char msg_enAlloc[] __asm__("s_082fe234");
-extern const char msg_enResp[] __asm__("s_082fe270");
 
 int RcssMsgReceive_EmergenyNumbers(struct RcssSrv *s, struct RcssMsgIn *msg)
 {
@@ -43,19 +36,21 @@ int RcssMsgReceive_EmergenyNumbers(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_enInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_EmergenyNumbers: Invalid message.");
         ok = 0;
-    } else if (GCFStruct_GetNextFV4Name(msg->root, id_enNumberList, &numberL) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_enNumberGet);
+    } else if (GCFStruct_GetNextFV4Name(msg->root, "number_list", &numberL) != 0) {
+        CDispatcher_SendError2Router(s->owner,
+            "RcssMsgReceive_EmergenyNumbers: GCFStruct_GetNextFV4Name (EMERGENCYNUMBERS_LIST) failed.");
         ok = 0;
     } else if (GCFStruct_CountListElements(numberL, &n) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_enNumberCount);
+        CDispatcher_SendError2Router(s->owner,
+            "RcssMsgReceive_EmergenyNumbers: GCFStruct_CountListElements(pFVNumberList) failed.");
         ok = 0;
     } else if (n != 0) {
         list = internStarRec_PAL_calloc(n, sizeof(*list));
         if (list == 0) {
             ok = 0;
-            CDispatcher_SendError2Router(s->owner, msg_enAlloc);
+            CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_EmergenyNumbers: Can not allocate pNumList");
         } else {
             StarRec_PAL_memset(list, 0, n * sizeof(*list));
             numberL = numberL->value;
@@ -70,7 +65,8 @@ int RcssMsgReceive_EmergenyNumbers(struct RcssSrv *s, struct RcssMsgIn *msg)
         }
         if (GRemote_onSendResp(s->grc, 119, list, n) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_enResp);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_EmergenyNumbers: GRemote_onSendResp (GREMOTE_CMD_EmergenyNumbers) failed.");
             ok = 0;
         }
         internStarRec_PAL_free(list);

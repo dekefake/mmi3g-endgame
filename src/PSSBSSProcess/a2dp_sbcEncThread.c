@@ -10,8 +10,8 @@ void a2dp_q4Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_08207030
 void a2dp_q3Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_082080c8");
 unsigned short bt_linkMtu(unsigned short h) __asm__("FUN_082279c0");
 unsigned short sbc_frameLen(void *s) __asm__("FUN_0821546c");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 int sbc_encode(struct sbc_enc *s, struct sbc_buf *pcm, unsigned short *frames, unsigned char *out, unsigned short *len,
                unsigned short cap) __asm__("FUN_0821893c");
 int btp_write(struct a2dp_conn *c, struct btp_pkt *p, void *h) __asm__("FUN_082145e8");

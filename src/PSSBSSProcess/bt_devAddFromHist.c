@@ -9,7 +9,7 @@ struct hist_rec {
 extern unsigned char hist_table[20][32] __asm__("d_083bc9f4");
 extern unsigned hist_count __asm__("d_083b6e88");
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 int bt_addrFormat(unsigned lap, unsigned short nap, char *buf) __asm__("FUN_0820230c");
 int hist_find(const void *addr, unsigned *idx) __asm__("FUN_081e179c");
 

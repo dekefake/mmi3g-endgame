@@ -26,39 +26,16 @@ struct PbPropertyEvt {
     int idx;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int EvStatus_toStr(int v, const char **out) __asm__("FUN_08062638");
 int PbCat_toStr(int v, const char **out) __asm__("FUN_080625e4");
 int VCardClass_toStr(int v, const char **out) __asm__("FUN_08062654");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 char *sDA_StrToUpper(char *s, int n) __asm__("FUN_080bc64c");
-
-extern const char msg_status[] __asm__("s_082dd75c");
-extern const char id_status[] __asm__("s_082dbed8");
-extern const char msg_appendStatus[] __asm__("s_082dd7b4");
-extern const char id_index[] __asm__("s_082dd80c");
-extern const char msg_appendIndex[] __asm__("s_082dd814");
-extern const char str_empty[] __asm__("s_082dd334");
-extern const char id_name[] __asm__("s_082da92c");
-extern const char msg_appendName[] __asm__("s_082dd86c");
-extern const char id_numberType[] __asm__("s_082dd8c4");
-extern const char msg_appendNumberType[] __asm__("s_082dd8d0");
-extern const char id_number[] __asm__("s_082dd92c");
-extern const char msg_appendNumber[] __asm__("s_082dd934");
-extern const char msg_category[] __asm__("s_082dd98c");
-extern const char id_category[] __asm__("s_082dd9e8");
-extern const char msg_append[] __asm__("s_082dd22c");
-extern const char id_sound[] __asm__("s_082dd9f4");
-extern const char msg_appendSound[] __asm__("s_082dd9fc");
-extern const char str_public[] __asm__("s_082dda54");
-extern const char str_private[] __asm__("s_082dda5c");
-extern const char str_confidential[] __asm__("s_082dda64");
-extern const char id_class[] __asm__("s_082dda74");
-extern const char id_luid[] __asm__("s_082dda7c");
 
 int sPDIPropertyEventComposeFunc(void *gcf, struct PbPropertyEvt *e) __asm__("FUN_080bcdec");
 
@@ -80,34 +57,40 @@ int sPDIPropertyEventComposeFunc(void *gcf, struct PbPropertyEvt *e)
         num = &e->entry->numbers[e->idx];
         if (EvStatus_toStr(e->entry->status, &str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(e->m->owner, msg_status);
-        } else if (GCFStruct_AppendIdentFV(gcf, id_status, str) != 0) {
+            CDispatcher_SendError2Router(e->m->owner,
+                "sPDIPropertyEventComposeFunc(): function call DataAccess_PbEntryStatusString() failed.");
+        } else if (GCFStruct_AppendIdentFV(gcf, "status", str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(e->m->owner, msg_appendStatus);
+            CDispatcher_SendError2Router(e->m->owner,
+                "sPDIPropertyEventComposeFunc(): function call GCFStruct_AppendStringFV(status) failed.");
         }
-        if (GCFStruct_AppendIntFV(gcf, id_index, e->entry->status == 2 ? 0 : e->entry->index) != 0) {
+        if (GCFStruct_AppendIntFV(gcf, "index", e->entry->status == 2 ? 0 : e->entry->index) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(e->m->owner, msg_appendIndex);
+            CDispatcher_SendError2Router(e->m->owner,
+                "sPDIPropertyEventComposeFunc(): function call GCFStruct_AppendStringFV(index) failed.");
         }
         if (e->entry->status == 2)
-            str = str_empty;
+            str = "";
         else
             str = e->entry->name;
-        if (GCFStruct_AppendStringFV(gcf, id_name, str) != 0) {
+        if (GCFStruct_AppendStringFV(gcf, "name", str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(e->m->owner, msg_appendName);
+            CDispatcher_SendError2Router(e->m->owner,
+                "sPDIPropertyEventComposeFunc(): function call GCFStruct_AppendStringFV(name) failed.");
         }
-        if (GCFStruct_AppendIntFV(gcf, id_numberType, 0) != 0) {
+        if (GCFStruct_AppendIntFV(gcf, "number_type", 0) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(e->m->owner, msg_appendNumberType);
+            CDispatcher_SendError2Router(e->m->owner,
+                "sPDIPropertyEventComposeFunc(): function call GCFStruct_AppendStringFV(number_type) failed.");
         }
         if (e->entry->status == 2)
-            str = str_empty;
+            str = "";
         else
             str = num->number;
-        if (GCFStruct_AppendStringFV(gcf, id_number, str) != 0) {
+        if (GCFStruct_AppendStringFV(gcf, "number", str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(e->m->owner, msg_appendNumber);
+            CDispatcher_SendError2Router(e->m->owner,
+                "sPDIPropertyEventComposeFunc(): function call GCFStruct_AppendStringFV(number) failed.");
         }
         cat = 0;
         if (e->entry->status != 2) {
@@ -117,29 +100,32 @@ int sPDIPropertyEventComposeFunc(void *gcf, struct PbPropertyEvt *e)
         }
         if (PbCat_toStr(cat, &str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(e->m->owner, msg_category);
+            CDispatcher_SendError2Router(e->m->owner,
+                "sPDIPropertyEventComposeFunc(): function call GCFStruct_AppendStringFV(category) failed.");
         }
-        if (GCFStruct_AppendIdentFV(gcf, id_category, str) != 0) {
+        if (GCFStruct_AppendIdentFV(gcf, "category", str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(e->m->owner, msg_append);
+            CDispatcher_SendError2Router(e->m->owner,
+                "sPDIPropertyEventComposeFunc(): function call GCFStruct_AppendStringFV(type) failed.");
         }
         if (e->entry->status == 2 || e->entry->sound == 0)
-            str = str_empty;
+            str = "";
         else
             str = e->entry->sound;
-        if (GCFStruct_AppendStringFV(gcf, id_sound, str) != 0) {
+        if (GCFStruct_AppendStringFV(gcf, "sound", str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(e->m->owner, msg_appendSound);
+            CDispatcher_SendError2Router(e->m->owner,
+                "sPDIPropertyEventComposeFunc(): function call GCFStruct_AppendStringFV(sound) failed.");
         }
         {
             register struct PbEntry *ent __asm__("r1") = e->entry;
             if (ent->status != 2 && e->entry->cls[0] != 0) {
                 sDA_StrToUpper(e->entry->cls, StarRec_PAL_strlen(e->entry->cls));
-                if (StarRec_PAL_strcmp(e->entry->cls, str_public) == 0)
+                if (StarRec_PAL_strcmp(e->entry->cls, "PUBLIC") == 0)
                     cls = 1;
-                else if (StarRec_PAL_strcmp(e->entry->cls, str_private) == 0)
+                else if (StarRec_PAL_strcmp(e->entry->cls, "PRIVATE") == 0)
                     cls = 2;
-                else if (StarRec_PAL_strcmp(e->entry->cls, str_confidential) == 0)
+                else if (StarRec_PAL_strcmp(e->entry->cls, "CONFIDENTIAL") == 0)
                     cls = 3;
                 else
                     cls = 0;
@@ -148,18 +134,21 @@ int sPDIPropertyEventComposeFunc(void *gcf, struct PbPropertyEvt *e)
         }
         if (VCardClass_toStr(cls, &str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(e->m->owner, msg_status);
-        } else if (GCFStruct_AppendIdentFV(gcf, id_class, str) != 0) {
+            CDispatcher_SendError2Router(e->m->owner,
+                "sPDIPropertyEventComposeFunc(): function call DataAccess_PbEntryStatusString() failed.");
+        } else if (GCFStruct_AppendIdentFV(gcf, "class", str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(e->m->owner, msg_append);
+            CDispatcher_SendError2Router(e->m->owner,
+                "sPDIPropertyEventComposeFunc(): function call GCFStruct_AppendStringFV(type) failed.");
         }
         if (e->entry->status == 2)
-            str = str_empty;
+            str = "";
         else
             str = e->entry->luid;
-        if (GCFStruct_AppendStringFV(gcf, id_luid, str) != 0) {
+        if (GCFStruct_AppendStringFV(gcf, "luid", str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(e->m->owner, msg_append);
+            CDispatcher_SendError2Router(e->m->owner,
+                "sPDIPropertyEventComposeFunc(): function call GCFStruct_AppendStringFV(type) failed.");
         }
     }
     return ret;

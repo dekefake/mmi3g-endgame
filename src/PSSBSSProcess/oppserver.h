@@ -22,13 +22,13 @@ struct oppserver {
 
 extern int oppserver_busy __asm__("d_083b6ec0");
 
-void internStarRec_PAL_assert(int cond, const char *file, int line, const char *msg) __asm__("FUN_080474bc");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_assert(int cond, const char *file, int line, const char *msg) __asm__("internStarRec_PAL_assert");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
-extern const char opp_file[] __asm__("s_08386960");
-extern const char scp_msgNull[] __asm__("s_08386988");
-extern const char scp_msgFreed[] __asm__("s_083869c8");
-extern const char scp_msgBad[] __asm__("s_08386a3c");
+#define opp_file "bss/sw/core/oppserver/bss_oppserver.c"
+#define scp_msgNull "SCP_CHECK_SELF(): invalid pointer - \"StarRec_NULL == self\".\n"
+#define scp_msgFreed "SCP_CHECK_SELF(): invalid self pointer - \"StarRec_NULL == self->pSelf\" - data structure already signed as freed.\n"
+#define scp_msgBad "SCP_CHECK_SELF(): invalid self pointer - \"self->pSelf != self\" - data structure pointer unequal data structure self pointer.\n"
 
 #define SCP_CHECK_SELF(self, line, fail) \
     if ((self) == 0) { \
@@ -42,8 +42,8 @@ extern const char scp_msgBad[] __asm__("s_08386a3c");
         fail; \
     }
 
-extern const char scp_msgAbortCb[] __asm__("s_08386acc");
-extern const char scp_msgContinueCb[] __asm__("s_08386b0c");
+#define scp_msgAbortCb "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == abortCb\".\n"
+#define scp_msgContinueCb "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == continueCb\".\n"
 
 void bss_lock(void) __asm__("FUN_081a8e2c");
 void bss_unlock(void) __asm__("FUN_081a8e4c");
@@ -54,8 +54,8 @@ struct oppserver_msg {
     int arg;
 };
 
-extern const char scp_msgAddrNull[] __asm__("s_08386b50");
-extern const char scp_msgAddrEmpty[] __asm__("s_08386b90");
+#define scp_msgAddrNull "SCP_CHECK_STR(): invalid pointer - \"StarRec_NULL == address\".\n"
+#define scp_msgAddrEmpty "SCP_CHECK_STR(): empty string - \"0 == *address\".\n"
 
 #define SCP_CHECK_STR(s, line, nullmsg, emptymsg, fail) \
     if ((s) == 0) { \

@@ -23,9 +23,6 @@ struct Psc {
     struct PscAtJob job;
 };
 
-extern const char s_ctrlz[] __asm__("d_08357c70+4");
-extern const char s_esc[] __asm__("d_08357c70+8");
-
 int SmsPdu_ToHex(struct SmsPdu *pdu, char *out, unsigned int size) __asm__("FUN_0815a048");
 int GPhoneSrv_Write(struct GPhoneSrv *d, const char *buf, int ch) __asm__("FUN_0815c9bc");
 
@@ -42,9 +39,9 @@ void Psc_UrcPrompt(struct Psc *d, char **p, int *status)
         case 63:
             SmsPdu_ToHex(req->arg, buf, sizeof buf);
             GPhoneSrv_Write(d->srv, buf, d->ch);
-            GPhoneSrv_Write(d->srv, s_ctrlz, d->ch);
+            GPhoneSrv_Write(d->srv, "\032", d->ch);
             return;
         }
     }
-    GPhoneSrv_Write(d->srv, s_esc, d->ch);
+    GPhoneSrv_Write(d->srv, "\033", d->ch);
 }

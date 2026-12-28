@@ -22,46 +22,21 @@ struct NetAccess_Call {
     int type;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_PAL_NADWakeup(void *nad) __asm__("FUN_08047708");
-int StarRec_PAL_NADGetPowerState(void *nad) __asm__("FUN_08047468");
-int StarRec_PAL_NADEnableOutputs(void *nad, int enable) __asm__("FUN_0804775c");
-int EventMgr_Send(void *mgr, const char *name, const void *data, void *composeFunc) __asm__("FUN_080483b8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_PAL_NADWakeup(void *nad) __asm__("StarRec_PAL_NADWakeup");
+int StarRec_PAL_NADGetPowerState(void *nad) __asm__("StarRec_PAL_NADGetStatus");
+int StarRec_PAL_NADEnableOutputs(void *nad, int enable) __asm__("StarRec_PAL_NADEnableOutputs");
+int EventMgr_Send(void *mgr, const char *name, const void *data, void *composeFunc) __asm__("EventMgr_Send");
 void sNetAccess_PhonePower_eventDataComposeFunc(void) __asm__("FUN_08151b34");
 int sNetAccess_resetNAD(struct NetAccess *n, unsigned int delay) __asm__("FUN_0814bb9c");
 int sNetAccess_SendGCFResp(struct NetAccess *n, void *gcf, const char *name, const char *value) __asm__("FUN_0814bd50");
-
-extern const char str_resultOk[] __asm__("s_08347ad4");
-extern const char msg_invalidMsg[] __asm__("s_08348a58");
-extern const char msg_badType[] __asm__("s_08348a88");
-extern const char msg_respFailed[] __asm__("s_08348ac0");
-extern const char str_powerState[] __asm__("s_08348a10");
-extern const char msg_getIdentifier[] __asm__("s_08348b04");
-extern const char str_resultParamError[] __asm__("s_08348084");
-extern const char msg_mutexWait[] __asm__("s_08348b4c");
-extern const char str_on[] __asm__("d_08347905+3");
-extern const char msg_stillOff[] __asm__("s_08348b8c");
-extern const char msg_enableOutputs[] __asm__("s_08348bd0");
-extern const char msg_startDelay[] __asm__("s_08348c24");
-extern const char str_evPhonePower[] __asm__("s_083482b0");
-extern const char str_check[] __asm__("s_083478ec");
-extern const char msg_eventSend[] __asm__("s_08348c6c");
-extern const char msg_wakeupError[] __asm__("s_08348ca4");
-extern const char msg_alreadyOn[] __asm__("s_08348cec");
-extern const char msg_willSwitchOn[] __asm__("s_08348d24");
-extern const char str_off[] __asm__("d_083478f2+2");
-extern const char str_resultSystemError[] __asm__("s_08347c30");
-extern const char str_resultNotAllowed[] __asm__("s_0834813c");
-extern const char msg_mutexSignal[] __asm__("s_08348d6c");
-extern const char str_result[] __asm__("s_08347acc");
-extern const char msg_sendFailed[] __asm__("s_08348db0");
 
 int sNetAccess_SetPowerCallback(void *h, struct NetAccess_Call *call) __asm__("FUN_0814d490");
 
@@ -70,7 +45,7 @@ int sNetAccess_SetPowerCallback(void *h, struct NetAccess_Call *call)
     struct NetAccess *n;
     int err = 0;
     int state = 1;
-    const char *result = str_resultOk;
+    const char *result = "NET_ACCESS_RESULT_OK";
     void *resp;
     const char *value = 0;
     int rc;
@@ -81,77 +56,89 @@ int sNetAccess_SetPowerCallback(void *h, struct NetAccess_Call *call)
     else {
         n = h;
         if (call == 0) {
-            CDispatcher_SendError2Router(n->owner, msg_invalidMsg);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_SetPowerCallback(): invalid message.");
             err = 1;
         } else if (call->type != 1) {
-            CDispatcher_SendError2Router(n->owner, msg_badType);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_SetPowerCallback(): invalid message type.");
             err = 1;
         } else {
             if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_respFailed);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_SetPowerCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
-            } else if (GCFStruct_GetIdentifier(call, str_powerState, &value) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_getIdentifier);
-                result = str_resultParamError;
+            } else if (GCFStruct_GetIdentifier(call, "power_state", &value) != 0) {
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_SetPowerCallback(): GCFStruct_GetIdentifier(handle) failed.");
+                result = "NET_ACCESS_RESULT_PARAMETER_ERROR";
             } else if (StarRec_PAL_MutexWait(n->readMutex) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_SetPowerCallback(): StarRec_PAL_MutexWait() failed.");
                 err = 1;
             } else {
-                if (StarRec_PAL_strcmp(value, str_on) == 0) {
+                if (StarRec_PAL_strcmp(value, "ON") == 0) {
                     if (n->reqPowerState != 4)
                         n->reqPowerState = 4;
                     if (n->powerState == 1 || n->powerState == 2 || (n->powerState == 0 && n->status != 1)) {
                         if (StarRec_PAL_NADWakeup(n->nad) == 0) {
                             if ((state = StarRec_PAL_NADGetPowerState(n->nad)) == 1) {
-                                CDispatcher_SendInfo2Router(n->owner, msg_stillOff);
+                                CDispatcher_SendInfo2Router(n->owner,
+                                    "sNetAccess_SetPowerCallback(): NAD status still OFF after wakeup.");
                                 if (StarRec_PAL_NADEnableOutputs(n->nad, 0) != 0)
-                                    CDispatcher_SendInfo2Router(n->owner, msg_enableOutputs);
-                                CDispatcher_SendInfo2Router(n->owner, msg_startDelay);
+                                    CDispatcher_SendInfo2Router(n->owner,
+                                        "sNetAccess_SetPowerCallback(): StarRec_PAL_NADEnableOutputs(FALSE) returned ERROR.");
+                                CDispatcher_SendInfo2Router(n->owner,
+                                    "sNetAccess_SetPowerCallback(): start delay for second wakeup attempt.");
                                 n->timer2 = n->delay2;
                                 n->timer1 = n->delay1;
                                 if (n->status != 7)
                                     n->status = 7;
                                 if (n->powerState != 1) {
                                     n->powerState = state;
-                                    rc = EventMgr_Send(n->eventMgr, str_evPhonePower, str_check, sNetAccess_PhonePower_eventDataComposeFunc);
+                                    rc = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "CHECK",
+                                        sNetAccess_PhonePower_eventDataComposeFunc);
                                     if (rc != 0 && rc != 3) {
-                                        CDispatcher_SendError2Router(n->owner, msg_eventSend);
+                                        CDispatcher_SendError2Router(n->owner,
+                                            "sNetAccess_SetPowerCallback(): EventMgr_Send() failed.");
                                         err = 1;
                                     }
                                 }
-                                result = str_resultSystemError;
+                                result = "NET_ACCESS_RESULT_SYSTEM_ERROR";
                             } else {
                                 n->powerState = 3;
                                 if (n->timer2 > 0)
                                     n->timer2 = n->delay2;
                             }
                         } else {
-                            CDispatcher_SendInfo2Router(n->owner, msg_wakeupError);
-                            result = str_resultSystemError;
+                            CDispatcher_SendInfo2Router(n->owner,
+                                "sNetAccess_SetPowerCallback(): StarRec_PAL_NADWakeup returned ERROR.");
+                            result = "NET_ACCESS_RESULT_SYSTEM_ERROR";
                         }
                     } else if (n->powerState == 3)
-                        CDispatcher_SendInfo2Router(n->owner, msg_alreadyOn);
+                        CDispatcher_SendInfo2Router(n->owner, "sNetAccess_SetPowerCallback(): allready switching ON.");
                     else if (n->powerState == 6)
-                        CDispatcher_SendInfo2Router(n->owner, msg_willSwitchOn);
+                        CDispatcher_SendInfo2Router(n->owner,
+                            "sNetAccess_SetPowerCallback(): will switch ON after restoring settings.");
                     else
-                        result = str_resultNotAllowed;
-                } else if (StarRec_PAL_strcmp(value, str_off) == 0) {
+                        result = "NET_ACCESS_RESULT_NOT_ALLOWED";
+                } else if (StarRec_PAL_strcmp(value, "OFF") == 0) {
                     if (n->powerState == 4) {
                         if (sNetAccess_resetNAD(n, 10) != 0)
-                            result = str_resultSystemError;
+                            result = "NET_ACCESS_RESULT_SYSTEM_ERROR";
                     } else
-                        result = str_resultNotAllowed;
+                        result = "NET_ACCESS_RESULT_NOT_ALLOWED";
                 } else
-                    result = str_resultParamError;
+                    result = "NET_ACCESS_RESULT_PARAMETER_ERROR";
                 if (StarRec_PAL_MutexSignal(n->readMutex) != 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                    CDispatcher_SendError2Router(n->owner,
+                        "sNetAccess_SetPowerCallback(): StarRec_PAL_MutexSignal() failed.");
                     err = 1;
                 }
             }
             if (err == 0) {
-                if (sNetAccess_SendGCFResp(n, resp, str_result, result) != 0) {
+                if (sNetAccess_SendGCFResp(n, resp, "result", result) != 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(n->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(n->owner,
+                        "sNetAccess_SetPowerCallback(): sPhone_SendGCFResp() failed.");
                 }
             }
             if (err != 0 && resp != 0)

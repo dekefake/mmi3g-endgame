@@ -23,13 +23,6 @@ struct GsmSia {
     char hmut[4];
 };
 
-extern char s_cpas[] __asm__("s_083573f4");
-extern char s_hmut[] __asm__("s_083573d0");
-extern char s_cscs_ucs2[] __asm__("s_08357400");
-extern char s_cscs_utf8[] __asm__("s_08357410");
-extern char s_cscs_gsm[] __asm__("s_08357424");
-extern char *GsmSia_InfoCmds[] __asm__("d_083b2c05+0xc6b");
-
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
 int GPhoneSrv_SetParam7(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815ae9c");
@@ -53,6 +46,10 @@ void GsmSia_Refresh(struct GsmSia *h) __asm__("FUN_0817d620");
 
 void GsmSia_InitSeqDone(struct GsmSia *h) __asm__("FUN_0817d714");
 
+char *GsmSia_InfoCmds[] __asm__("d_083b3870") = {
+    "AT+CLIP=1\r", "AT+CCWA=1\r", 0
+};
+
 void GsmSia_InitSeqDone(struct GsmSia *h)
 {
     struct GsmSia *g = h;
@@ -66,20 +63,20 @@ void GsmSia_InitSeqDone(struct GsmSia *h)
         GPhoneInd_QueryCIND(h->ind, 1, 400, 3000);
         FUN_081a23e0(h->clcc, 1, 300, 3000, 0);
         FUN_081a2c18(h->cops, 1);
-        GPhoneAtReq_Set(h->cpas, 1, 300, 3000, s_cpas);
+        GPhoneAtReq_Set(h->cpas, 1, 300, 3000, "AT+CPAS\r");
         FUN_081a3048(h->f8c8, 0, 150, 3000);
         FUN_081a3538(h->creg, 1);
-        GPhoneAtReq_Set(h->hmut, 1, 200, 3000, s_hmut);
+        GPhoneAtReq_Set(h->hmut, 1, 200, 3000, "AT+HMUT?\r");
         h->init = 1;
         if (*GPhoneSrv_GetModel(h->srv) != 6)
             FUN_081a3800(h->csq, 1);
         if (GPhoneSrv_GetState(h->srv) == 2)
             FUN_081a588c(h->infoseq, GsmSia_InfoCmds, GsmSia_InfoSeqDone, h, 1000, 3000);
         if (GPhoneFlags_TestBit(h->flags, 25) != 0)
-            GPhoneJob_Start(h->job, s_cscs_ucs2, 1000, 0, 3000, GsmSia_Refresh, h);
+            GPhoneJob_Start(h->job, "AT+CSCS=\"UCS2\"\r", 1000, 0, 3000, GsmSia_Refresh, h);
         else if (GPhoneFlags_TestBit(h->flags, 26) != 0)
-            GPhoneJob_Start(h->job, s_cscs_utf8, 1000, 0, 3000, GsmSia_Refresh, h);
+            GPhoneJob_Start(h->job, "AT+CSCS=\"UTF-8\"\r", 1000, 0, 3000, GsmSia_Refresh, h);
         else
-            GPhoneJob_Start(g->job, s_cscs_gsm, 1000, 0, 3000, GsmSia_Refresh, g);
+            GPhoneJob_Start(g->job, "AT+CSCS=\"GSM\"\r", 1000, 0, 3000, GsmSia_Refresh, g);
     }
 }

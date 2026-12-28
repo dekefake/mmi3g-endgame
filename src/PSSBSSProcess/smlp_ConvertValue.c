@@ -3,8 +3,8 @@ int iso8859_1_To_utf8(const char *src, int len, char *dst, unsigned int dstSize)
 int utf8_quotedPrintable_To_utf8(const char *src, int len, char *dst, unsigned int dstSize);
 int iso8859_1_quotedPrintable_To_utf8(const char *src, int len, char *dst, unsigned int dstSize);
 int base64_To_utf8(const char *src, int len, unsigned char *dst, unsigned int dstSize);
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 
 void smlp_ConvertValue(char *dst, int dstSize, const char *src, int len, unsigned int encoding,
                        int charset) __asm__("FUN_080b2084");

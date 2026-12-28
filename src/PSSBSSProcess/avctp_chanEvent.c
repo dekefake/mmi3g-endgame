@@ -40,7 +40,6 @@ struct avctp_cev {
 };
 
 extern const unsigned char avctp_btsig[3] __asm__("d_08390c4c");
-extern const unsigned char avctp_company[3] __asm__("d_08390c4c+4");
 
 void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
 int bt_os_memeq(const void *a, unsigned short alen, const void *b, unsigned short blen) __asm__("FUN_081d5c4c");
@@ -58,6 +57,8 @@ int avctp_vendorCmd(struct avctp *c, unsigned char ctype) __asm__("FUN_08220100"
 void avctp_vendorRsp(struct avctp *c, unsigned char type) __asm__("FUN_08221058");
 int avctp_abortContinue(struct avctp *c, unsigned char pdu) __asm__("FUN_0822183c");
 int avctp_continue(struct avctp *c, unsigned char pdu) __asm__("FUN_08221878");
+
+const unsigned char avctp_company[3] __asm__("d_08390c50") = { 255, 255, 255 };
 
 static __inline__ int avctp_keyRsp(struct avctp *c, struct avctp_cev *ev)
 {

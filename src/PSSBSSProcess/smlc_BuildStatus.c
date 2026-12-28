@@ -36,7 +36,6 @@ struct smlc_statusEl {
     struct smlc_cfg *cfg;
 };
 
-
 unsigned short bt_os_strlen(const char *s) __asm__("FUN_081d5cac");
 void wbxml_StrSetUInt(struct wbxml_in *s, unsigned int v) __asm__("FUN_080da144");
 unsigned short DB_RecordOp(void *rec) __asm__("FUN_080d73f8");

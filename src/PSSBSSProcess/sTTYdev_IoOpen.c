@@ -45,18 +45,16 @@ struct TTYdevDev {
     int mutex[2];
 };
 
-int pthread_mutex_lock(void *m) __asm__("FUN_08048bb4");
-int pthread_mutex_unlock(void *m) __asm__("FUN_08048540");
+int pthread_mutex_lock(void *m) __asm__("pthread_mutex_lock");
+int pthread_mutex_unlock(void *m) __asm__("pthread_mutex_unlock");
 int TTYdev_Start(struct TTYdev *t, const char *instance, char *writeName, int writeLen, char *readName, int readLen,
                  int *handle, int *readSize, int *writeSize) __asm__("FUN_0815f874");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
 int TTYdev_Read(struct TTYdev *t, const char *callName, void *arg, void *cb, int handle, int *call)
     __asm__("FUN_0815faa0");
 void sTTYdev_DevReadCallback(int status, struct TTYdevDev *dev, unsigned char *data, int len) __asm__("FUN_08160464");
 int sTTYdev_IoOpen(void *ctp, void *msg, struct TTYdevDev *dev, void *extra) __asm__("FUN_08160654");
-
-extern const char str_void[] __asm__("s_0835174c");
 
 static __inline__ int sTTYdev_AllocBufs(struct TTYdevDev *dev, int size, int wsize)
 {
@@ -97,7 +95,7 @@ int sTTYdev_IoOpen(void *ctp, void *msg, struct TTYdevDev *dev, void *extra)
     if (dev->opened == 0) {
         if (TTYdev_Start(dev->tty, dev->instance, dev->writeName, 32, dev->readName, 32, &dev->handle, &size, &wsize) == 0
             || dev->writeName[0] == 0 || dev->readName[0] == 0
-            || StarRec_PAL_strcmp(dev->writeName, str_void) == 0 || StarRec_PAL_strcmp(dev->readName, str_void) == 0) {
+            || StarRec_PAL_strcmp(dev->writeName, "void") == 0 || StarRec_PAL_strcmp(dev->readName, "void") == 0) {
             pthread_mutex_unlock(&dev->mutex);
             return 5;
         }

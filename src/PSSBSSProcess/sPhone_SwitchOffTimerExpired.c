@@ -15,26 +15,16 @@ struct sPhone {
     const char *dstAddr;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_Init(struct GCFStruct **gcf) __asm__("FUN_08046fd0");
-int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("FUN_08048e00");
-int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("FUN_08046fb4");
-int GCFStruct_InitListFV(void **list, const char *ident) __asm__("FUN_08047a6c");
-int GCFStruct_setFVValueIdentifier(void *list, const char *value) __asm__("FUN_0804886c");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_Init(struct GCFStruct **gcf) __asm__("GCFStruct_Init");
+int GCFStruct_AddGCFAddr(void **field, const char *addr) __asm__("GCFStruct_AddGCFAddr");
+int SysCallMgr_GetNextCallId(void *mgr, int *id) __asm__("SysCallMgr_GetNextCallId");
+int GCFStruct_InitListFV(void **list, const char *ident) __asm__("GCFStruct_InitFV");
+int GCFStruct_setFVValueIdentifier(void *list, const char *value) __asm__("GCFStruct_setFVValueIdentifier");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPhone_SwitchOffTimerExpired(void *timer, void *handle) __asm__("FUN_0813ebc8");
-
-extern const char msg_soInit[] __asm__("s_083342b8");
-extern const char call_setPhonePower[] __asm__("s_083342f4");
-extern const char msg_soAddAddr[] __asm__("s_0833430c");
-extern const char msg_soCallId[] __asm__("s_0833434c");
-extern const char id_powerState[] __asm__("s_0831cc68");
-extern const char msg_soListFV[] __asm__("s_08334390");
-extern const char power_off[] __asm__("d_08317e88+4");
-extern const char msg_soSetFV[] __asm__("s_083343d0");
-extern const char msg_soSend[] __asm__("s_0833441c");
 
 int sPhone_SwitchOffTimerExpired(void *timer, void *handle)
 {
@@ -50,25 +40,28 @@ int sPhone_SwitchOffTimerExpired(void *timer, void *handle)
     else {
         p = handle;
         if (GCFStruct_Init(&gcf) != 0) {
-            CDispatcher_SendError2Router(p->owner, msg_soInit);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SwitchOffTimerExpired(): GCFStruct_Init() failed.");
             err = 1;
-        } else if (GCFStruct_AddGCFAddr(&gcf->dst, call_setPhonePower) != 0
+        } else if (GCFStruct_AddGCFAddr(&gcf->dst, "NetAccess_SetPhonePower") != 0
                    || GCFStruct_AddGCFAddr(&gcf->src, p->dstAddr) != 0) {
-            CDispatcher_SendError2Router(p->owner, msg_soAddAddr);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SwitchOffTimerExpired(): GCFStruct_AddGCFAddr() failed.");
             err = 1;
         } else if (SysCallMgr_GetNextCallId(p->callMgr, &gcf->seq) != 0) {
-            CDispatcher_SendError2Router(p->owner, msg_soCallId);
+            CDispatcher_SendError2Router(p->owner,
+                "sPhone_SwitchOffTimerExpired(): SysCallMgr_GetNextCallId() failed.");
             err = 1;
-        } else if (GCFStruct_InitListFV(&list, id_powerState) != 0) {
-            CDispatcher_SendError2Router(p->owner, msg_soListFV);
+        } else if (GCFStruct_InitListFV(&list, "power_state") != 0) {
+            CDispatcher_SendError2Router(p->owner, "sPhone_SwitchOffTimerExpired(): GCFStruct_InitListFV() failed.");
             err = 1;
-        } else if (GCFStruct_setFVValueIdentifier(list, power_off) != 0 || GCFStruct_AppendFV(gcf, list) != 0) {
-            CDispatcher_SendError2Router(p->owner, msg_soSetFV);
+        } else if (GCFStruct_setFVValueIdentifier(list, "OFF") != 0 || GCFStruct_AppendFV(gcf, list) != 0) {
+            CDispatcher_SendError2Router(p->owner,
+                "sPhone_SwitchOffTimerExpired(): GCFStruct_setFVValueIdentifier() failed.");
             err = 1;
         } else {
             gcf->type = 1;
             if (CDispatcher_SendGCFStruct2Router(p->owner, gcf) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_soSend);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_SwitchOffTimerExpired(): CDispatcher_SendGCFStruct2Router() failed.");
                 err = 1;
             }
         }

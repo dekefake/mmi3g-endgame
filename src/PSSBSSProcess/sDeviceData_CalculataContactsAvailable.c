@@ -8,14 +8,11 @@ struct DD {
     int maxContacts;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int DD_IsCallState(int state) __asm__("FUN_0807c3c0");
 int ObjectAccessCore_ObjType_GetObjectCount(void *core, int type, int *count) __asm__("FUN_080769dc");
 int ObjectAccessCore_Object_GetCount(void *core, int device, int type, int *count) __asm__("FUN_080757e4");
 int sDeviceData_ObjectSummation(struct DD *m, int state, int type, int *device) __asm__("FUN_0807c3dc");
-
-extern const char msg_summationFailed[] __asm__("s_0828d008");
-extern const char msg_getCountFailed[] __asm__("s_0828d06c");
 
 int sDeviceData_CalculataContactsAvailable(struct DD *m, int state, int *pAvailable) __asm__("FUN_0807f818");
 
@@ -35,12 +32,14 @@ int sDeviceData_CalculataContactsAvailable(struct DD *m, int state, int *pAvaila
         if (ObjectAccessCore_ObjType_GetObjectCount(DD_IsCallState(state) == 1 ? m->callCore : m->core, 1, &total) != 1
             || sDeviceData_ObjectSummation(m, state, 1, &device) != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_summationFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_CalculataContactsAvailable(), function call ObjectAccessCore_Object_Summation() failed.");
         } else if (device != 0) {
             if (ObjectAccessCore_Object_GetCount(DD_IsCallState(state) == 1 ? m->callCore : m->core, device, 1,
                                                  &count) != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_getCountFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_CalculataContactsAvailable(), function call ObjectAccessCore_Object_GetCount() failed.");
             } else
                 avail = m->maxContacts - total + count;
         } else

@@ -65,16 +65,16 @@ struct PCtrl {
     const char *dunGWCompName;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *d, const char *s) __asm__("FUN_080468b4");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *d, const char *s) __asm__("StarRec_PAL_strcat");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
 int PCtrl_GetInstByName(struct PCtrl *pc, const char *name, struct PCtrl_Phone **pp) __asm__("FUN_0814029c");
 int sPCtrl_GetInstBySvcType(struct PCtrl *pc, int type, struct PCtrl_Phone **pp) __asm__("FUN_0814032c");
 int sPCtrl_Disconnect(struct PCtrl *pc, struct PCtrl_Phone *inst, int svcType, int *pResult) __asm__("FUN_08140394");
@@ -103,57 +103,9 @@ int PCtrl_BssHfpRemoteFeaturesGet_Call(struct PCtrl *pc, int handle, int *versio
 int PCtrl_GetServiceTypeID(const char *s, unsigned int *value) __asm__("FUN_08149668");
 int sPCtrl_Connect(struct PCtrl *pc, char *addr, char *service, char *name, int handle, int dispos) __asm__("FUN_08141828");
 
-extern const char msg_cnGetInst[] __asm__("s_08336110");
-extern const char msg_cnAddress[] __asm__("s_08337b34");
-extern const char msg_cnService[] __asm__("s_08337b68");
-extern const char msg_cnInstance[] __asm__("s_08337b98");
-extern const char msg_cnWait[] __asm__("s_08337bcc");
-extern const char msg_cnMode[] __asm__("s_08337c0c");
-extern const char msg_cnSignal[] __asm__("s_08337c34");
-extern const char msg_cnInstByName[] __asm__("s_08337c78");
-extern const char msg_cnDispos[] __asm__("s_08337cf8");
-extern const char msg_cnType[] __asm__("s_08337d50");
-extern const char msg_svcName[] __asm__("s_08337de0");
-extern const char msg_svcTypeId[] __asm__("s_08337e20");
-extern const char msg_cnSvcByName[] __asm__("s_08337e6c");
-extern const char msg_cnInst1[] __asm__("s_08337ec8");
-extern const char msg_cnConnected[] __asm__("s_08337f0c");
-extern const char msg_cnInstSvc[] __asm__("s_08337f64");
-extern const char str_identifyModel[] __asm__("s_08337fc0");
-extern const char msg_cnSysCallLen[] __asm__("s_08337fd0");
-extern const char msg_cnSvcId[] __asm__("s_08338000");
-extern const char msg_cnInst2[] __asm__("s_08338040");
-extern const char msg_cnInst3[] __asm__("s_08338084");
-extern const char msg_cnInst4[] __asm__("s_083380c8");
-extern const char msg_cnInst5[] __asm__("s_08338144");
-extern const char msg_cnInst6[] __asm__("s_08338188");
-extern const char msg_cnInst7[] __asm__("s_083381cc");
-extern const char msg_cnInst7b[] __asm__("s_08338210");
-extern const char msg_cnInst8[] __asm__("s_08338254");
-extern const char msg_cnInstSap[] __asm__("s_08338298");
-extern const char msg_cnInst9[] __asm__("s_083382d8");
-extern const char msg_cnInst10[] __asm__("s_0833831c");
-extern const char msg_cnInst11[] __asm__("s_08338360");
-extern char str_dunGWData[] __asm__("s_083383a4");
-extern const char msg_cnNetAccessOpen[] __asm__("s_083383b0");
-extern const char msg_cnInst12[] __asm__("s_083383e8");
-extern const char msg_cnInst13[] __asm__("s_0833842c");
-extern char str_simapData[] __asm__("s_08338470");
-extern const char msg_cnInst14[] __asm__("s_0833847c");
-extern const char msg_cnInst15[] __asm__("s_083384c0");
-extern const char msg_cnInst16[] __asm__("s_08338504");
-extern const char msg_cnArrayInit1[] __asm__("s_08338548");
-extern const char msg_cnArrayInit2[] __asm__("s_08338584");
-extern const char msg_cnArrayDeInit1[] __asm__("s_083385c0");
-extern const char msg_cnArrayDeInit2[] __asm__("s_08338600");
-extern const char msg_cnInst16a[] __asm__("s_08338640");
-extern const char msg_cnSelectModel[] __asm__("s_08338688");
-extern const char msg_cnSvcConnected[] __asm__("s_083386c4");
-extern const char msg_cnPhoneConnected[] __asm__("s_08338704");
-extern const char msg_cnState[] __asm__("s_0833874c");
-extern const struct PhoneModelData emptyModel __asm__("d_08337ad1");
-extern const struct PCtrlNames netPhoneNames __asm__("d_08338124");
-extern const struct PCtrlNames netModemNames __asm__("d_0833813c");
+const struct PCtrlNames netPhoneNames __asm__("d_08338124") = { { "PHONE_ATC", "PHONE_AT2" } };
+
+const struct PCtrlNames netModemNames __asm__("d_0833813c") = { { "MODEM_PORT", "" } };
 
 static __inline__ int sPCtrl_GetServiceByName(struct PCtrl *const pc, const char *const name, struct PCtrl_Service **svc)
 {
@@ -163,9 +115,10 @@ static __inline__ int sPCtrl_GetServiceByName(struct PCtrl *const pc, const char
 
     if (pc != 0) {
         if (name == 0)
-            CDispatcher_SendError2Router(pc->owner, msg_svcName);
+            CDispatcher_SendError2Router(pc->owner, "sPCtrl_GetServiceByName(), invalid parameter \"pServiceName\".");
         else if (PCtrl_GetServiceTypeID(name, &type) == 1)
-            CDispatcher_SendError2Router(pc->owner, msg_svcTypeId);
+            CDispatcher_SendError2Router(pc->owner,
+                "sPCtrl_GetServiceByName(), function call PCtrl_GetServiceTypeID() failed.");
         else {
             i = 0;
             *svc = 0;
@@ -190,7 +143,7 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
     struct PCtrl_Service *svc = 0;
     void *services = 0;
     void *handles = 0;
-    struct PhoneModelData model = emptyModel;
+    struct PhoneModelData model = { "" };
     int hfpVersion = 0;
     int features = 0;
     unsigned int hfpError;
@@ -210,18 +163,19 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
         err = 1;
     else if (addr == 0) {
         err = 1;
-        CDispatcher_SendError2Router(pc->owner, msg_cnAddress);
+        CDispatcher_SendError2Router(pc->owner, "sPCtrl_Connect(), invalid parameter \"BTAddress\".");
     } else if (service == 0) {
         err = 1;
-        CDispatcher_SendError2Router(pc->owner, msg_cnService);
+        CDispatcher_SendError2Router(pc->owner, "sPCtrl_Connect(), invalid parameter \"pService\".");
     } else if (name == 0) {
         err = 1;
-        CDispatcher_SendError2Router(pc->owner, msg_cnInstance);
+        CDispatcher_SendError2Router(pc->owner, "sPCtrl_Connect(), invalid parameter \"pInstance\".");
     } else {
         do {
             if (StarRec_PAL_MutexWait(pc->mutex) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(pc->owner, msg_cnWait);
+                CDispatcher_SendError2Router(pc->owner,
+                    "sPCtrl_Connect(), function call StarRec_PAL_MutexWait() failed.");
             } else {
                 switch (pc->busy) {
                 case 0:
@@ -234,12 +188,13 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                     break;
                 default:
                     state = 0;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnMode);
+                    CDispatcher_SendError2Router(pc->owner, "sPCtrl_Connect(), invalid control mode.");
                     break;
                 }
                 if (StarRec_PAL_MutexSignal(pc->mutex) != 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnSignal);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), function call StarRec_PAL_MutexSignal() failed.");
                 }
             }
             switch (state) {
@@ -249,17 +204,20 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (PCtrl_GetInstByName(pc, name, &inst) != 0) {
                     state = 25;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInstByName);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), PhoneCtrl_GetPhoneDataPtrByName() failed, wrong or unknown phone instance (please check phone configuration).");
                     PCtrlDump(pc);
                 } else if (dispos != inst->dispos) {
                     state = 25;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnDispos);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), phone disposition isn't correct (please check phone configuration).");
                     PCtrlDump(pc);
                 } else if ((inst->type > 1) & (inst->type != 3)) {
                     state = 25;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnType);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), phone type isn't set to neither PHONE_TYPE_BT nor PHONE_TYPE_NAD nor PHONE_TYPE_PEIKER (please check phone configuration).");
                     PCtrlDump(pc);
                 } else
                     state = 2;
@@ -268,7 +226,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (sPCtrl_GetServiceByName(pc, service, &svc) != 0) {
                     state = 25;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnSvcByName);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), sPCtrl_GetServiceByName() failed, wrong or unknown service identifier.");
                     PCtrlDump(pc);
                 } else
                     state = 3;
@@ -277,13 +236,15 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst1);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [1].");
                     PCtrlDump(pc);
                 } else if (inst->svc != 0) {
                     state = 25;
                     err = 1;
                     result = 5;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnConnected);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), phone instance already connected to service, please disconnect first.");
                     PCtrlDump(pc);
                 } else
                     state = 4;
@@ -292,19 +253,20 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0 || svc == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInstSvc);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData and pServiceCfg pointer respectively.");
                     PCtrlDump(pc);
                 } else {
                     if (svc->type == 1 || svc->type == 2) {
                         char callName[64] = "";
 
-                        if (StarRec_PAL_strlen(inst->name) + StarRec_PAL_strlen(str_identifyModel) > 63) {
+                        if (StarRec_PAL_strlen(inst->name) + StarRec_PAL_strlen("_IdentifyModel") > 63) {
                             state = 0;
                             err = 1;
-                            CDispatcher_SendError2Router(pc->owner, msg_cnSysCallLen);
+                            CDispatcher_SendError2Router(pc->owner, "sPCtrl_Connect(), system call name too long.");
                         } else {
                             StarRec_PAL_strcpy(callName, inst->name);
-                            StarRec_PAL_strcat(callName, str_identifyModel);
+                            StarRec_PAL_strcat(callName, "_IdentifyModel");
                             if (PCtrl_DmlMgrRegisterDmlService_Call(pc, addr, service, callName) != 0) {
                                 state = 0;
                                 err = 1;
@@ -342,7 +304,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                             state = 24;
                             err = 1;
                             result = 5;
-                            CDispatcher_SendError2Router(pc->owner, msg_cnSvcId);
+                            CDispatcher_SendError2Router(pc->owner,
+                                "sPCtrl_Connect(), internal failure, unknown service identifer.");
                             PCtrlDump(pc);
                         }
                     }
@@ -352,7 +315,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst2);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [2].");
                 } else {
                     if (PCtrl_BssHfpOpen_Call(pc, &inst->ids[0]) != 0) {
                         inst->fbc = 0;
@@ -370,7 +334,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst3);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [3].");
                 } else {
                     if (PCtrl_BssSppOpen_Call(pc, &inst->ids[0]) != 0) {
                         inst->fc8 = 0;
@@ -388,7 +353,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst4);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [4].");
                 } else {
                     struct PCtrlNames phoneNames = netPhoneNames;
                     struct PCtrlNames modemNames = netModemNames;
@@ -433,7 +399,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst5);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [5].");
                 } else {
                     if (PCtrl_BssDunGWAccept_Call(pc, inst->btAddr, &inst->ids[0]) != 0) {
                         inst->fec = 0;
@@ -450,7 +417,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst6);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [6].");
                 } else {
                     if (PCtrl_BssDunConnect_Call(pc, inst->btAddr, &inst->ids[0], &inst->maxRead, &inst->maxWrite) != 0) {
                         inst->fe4 = 0;
@@ -467,7 +435,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst7);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [7].");
                 } else {
                     hfpError = 4;
                     if (PCtrl_BssHfpConnect_Call(pc, inst, &inst->ids[0], &hfpError) != 0) {
@@ -503,7 +472,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst7b);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [7b].");
                 } else {
                     rfError = 4;
                     if (PCtrl_BssHfpRemoteFeaturesGet_Call(pc, inst->ids[0], &hfpVersion, &features, &rfError) != 0) {
@@ -534,7 +504,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst8);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [8].");
                 } else {
                     if (PCtrl_BssSppConnect_Call(pc, inst, &inst->ids[0]) != 0) {
                         inst->fcc = 0;
@@ -551,7 +522,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInstSap);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer.");
                 } else {
                     sapError = 3;
                     if (PCtrl_BssSapConnect_Call(pc, inst, &sapError) != 0) {
@@ -586,7 +558,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst9);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer  [9].");
                 } else {
                     if (PCtrl_PhoneOpen_Call(pc, inst, &inst->ids[0], hfpVersion, features) != 0) {
                         inst->ff8 = 0;
@@ -603,7 +576,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst10);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [10].");
                 } else {
                     if (PCtrl_ModemOpen_Call(pc, inst, 0) != 0) {
                         inst->ff8 = 0;
@@ -620,19 +594,22 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst11);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [11].");
                 } else {
                     gwModem = 0;
                     if (sPCtrl_GetInstBySvcType(pc, 4, &gwModem) != 0)
-                        CDispatcher_SendError2Router(pc->owner, msg_cnGetInst);
+                        CDispatcher_SendError2Router(pc->owner, "sPCtrl_Connect(), sPCtrl_GetInstBySvcType() failed.");
                     if (gwModem == 0) {
                         inst->fe8 = 0;
                         state = 24;
                         err = 1;
                         result = 5;
                     } else {
-                        if (PCtrl_NetAccessOpen_Call(pc, str_dunGWData, &inst->gwHandle, &inst->dlci[0], &inst->maxRead, &inst->maxWrite) != 0)
-                            CDispatcher_SendError2Router(pc->owner, msg_cnNetAccessOpen);
+                        if (PCtrl_NetAccessOpen_Call(pc, "DUNGW_DATA", &inst->gwHandle, &inst->dlci[0], &inst->maxRead,
+                            &inst->maxWrite) != 0)
+                            CDispatcher_SendError2Router(pc->owner,
+                                "sPCtrl_Connect(), PCtrl_NetAccessOpen_Call() failed.");
                         if (PCtrl_DunGWOpen_Call(pc, pc->dunGWCompName, inst, gwModem) != 0) {
                             inst->fe8 = 0;
                             state = 24;
@@ -649,11 +626,12 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst12);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [12].");
                 } else {
                     phModem = 0;
                     if (sPCtrl_GetInstBySvcType(pc, 4, &phModem) != 0)
-                        CDispatcher_SendError2Router(pc->owner, msg_cnGetInst);
+                        CDispatcher_SendError2Router(pc->owner, "sPCtrl_Connect(), sPCtrl_GetInstBySvcType() failed.");
                     if (phModem == 0) {
                         inst->ff8 = 0;
                         state = 24;
@@ -682,19 +660,22 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst13);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [13].");
                 } else {
                     simModem = 0;
                     if (sPCtrl_GetInstBySvcType(pc, 4, &simModem) != 0)
-                        CDispatcher_SendError2Router(pc->owner, msg_cnGetInst);
+                        CDispatcher_SendError2Router(pc->owner, "sPCtrl_Connect(), sPCtrl_GetInstBySvcType() failed.");
                     if (simModem == 0) {
                         inst->ff0 = 0;
                         state = 24;
                         err = 1;
                         result = 5;
                     } else {
-                        if (PCtrl_NetAccessOpen_Call(pc, str_simapData, &inst->gwHandle, &inst->dlci[0], &inst->maxRead, &inst->maxWrite) != 0)
-                            CDispatcher_SendError2Router(pc->owner, msg_cnNetAccessOpen);
+                        if (PCtrl_NetAccessOpen_Call(pc, "SIMAP_DATA", &inst->gwHandle, &inst->dlci[0], &inst->maxRead,
+                            &inst->maxWrite) != 0)
+                            CDispatcher_SendError2Router(pc->owner,
+                                "sPCtrl_Connect(), PCtrl_NetAccessOpen_Call() failed.");
                         if (PCtrl_SimServiceOpen_Call(pc, inst, simModem) != 0) {
                             inst->ff0 = 0;
                             state = 24;
@@ -711,7 +692,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst14);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [14].");
                 } else {
                     if (PCtrl_SimServiceConnect_Call(pc, inst) != 0) {
                         inst->ff4 = 0;
@@ -728,7 +710,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst15);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [15].");
                 } else {
                     vendorLen = StarRec_PAL_strlen(inst->model.vendor);
                     modelLen = StarRec_PAL_strlen(inst->model.model);
@@ -743,19 +726,22 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst16);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [16].");
                 } else {
                     StarRec_PAL_memset(&model, 0, sizeof(model));
                     if (GCFStrArray_Init(&services) != 0) {
                         state = 24;
                         err = 1;
                         result = 5;
-                        CDispatcher_SendError2Router(pc->owner, msg_cnArrayInit1);
+                        CDispatcher_SendError2Router(pc->owner,
+                            "sPCtrl_Connect(), function call GCFStrArray_Init(1) failed.");
                     } else if (GCFStrArray_Init(&handles) != 0) {
                         state = 24;
                         err = 1;
                         result = 5;
-                        CDispatcher_SendError2Router(pc->owner, msg_cnArrayInit2);
+                        CDispatcher_SendError2Router(pc->owner,
+                            "sPCtrl_Connect(), function call GCFStrArray_Init(2) failed.");
                     } else {
                         state = 23;
                         if (PCtrl_DmlMgrGetDeviceProperties_Call(pc, addr, service, &model, services, handles) != 0) {
@@ -768,13 +754,15 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                         state = 24;
                         err = 1;
                         result = 5;
-                        CDispatcher_SendError2Router(pc->owner, msg_cnArrayDeInit1);
+                        CDispatcher_SendError2Router(pc->owner,
+                            "sPCtrl_Connect(), function call GCFStrArray_DeInit(1) failed.");
                     }
                     if (handles != 0 && GCFStrArray_DeInit(&handles) != 0) {
                         state = 24;
                         err = 1;
                         result = 5;
-                        CDispatcher_SendError2Router(pc->owner, msg_cnArrayDeInit2);
+                        CDispatcher_SendError2Router(pc->owner,
+                            "sPCtrl_Connect(), function call GCFStrArray_DeInit(2) failed.");
                     }
                 }
                 break;
@@ -782,7 +770,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 if (inst == 0) {
                     state = 0;
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnInst16a);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), internal failure, invalid pInstData pointer [16a].");
                 } else {
                     switch (svc->type) {
                     case 1:
@@ -792,7 +781,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                             state = 24;
                             err = 1;
                             result = 5;
-                            CDispatcher_SendError2Router(pc->owner, msg_cnSelectModel);
+                            CDispatcher_SendError2Router(pc->owner,
+                                "sPCtrl_Connect(), PhoneCtrl_PhoneSelectModel_Call() failed.");
                         } else {
                             state = 25;
                             inst->f100 = -1;
@@ -813,7 +803,8 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
                 break;
             case 25:
                 if ((handle != -1) & (dispos == 1) && PCtrl_BSSServiceConnected_Call(pc, handle, result) != 0)
-                    CDispatcher_SendError2Router(pc->owner, msg_cnSvcConnected);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), PhoneCtrl_BTServiceConnected_Call() failed.");
                 if (err == 1)
                     state = 0;
                 else
@@ -822,14 +813,15 @@ int sPCtrl_Connect(struct PCtrl *const pc, char *const addr, char *const service
             case 26:
                 if (inst != 0 && inst->used == 0 && PCtrl_PhoneConnected_Event(pc, inst) != 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(pc->owner, msg_cnPhoneConnected);
+                    CDispatcher_SendError2Router(pc->owner,
+                        "sPCtrl_Connect(), function call PCtrl_PhoneConnected_Event() failed.");
                 }
                 state = 0;
                 break;
             default:
                 state = 0;
                 err = 1;
-                CDispatcher_SendError2Router(pc->owner, msg_cnState);
+                CDispatcher_SendError2Router(pc->owner, "sPCtrl_Connect(), invalid state.");
                 break;
             }
         } while (state != 0);

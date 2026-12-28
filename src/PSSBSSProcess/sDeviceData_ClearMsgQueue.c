@@ -14,14 +14,11 @@ struct DD {
     } mq;
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
-int StarRec_PAL_MsgQueueReceive(void *q, void **msg) __asm__("FUN_08047adc");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
+int StarRec_PAL_MsgQueueReceive(void *q, void **msg) __asm__("MsgQueue_ReceiveMsg");
 int sDeviceData_DeleteMsgQueueData(struct DD *m, void **ppMsgQueueData) __asm__("FUN_0807b8e4");
-
-extern const char msg_statusFailed[] __asm__("s_08288690");
-extern const char msg_receiveFailed[] __asm__("s_082886d8");
 
 int sDeviceData_ClearMsgQueue(struct DD *m) __asm__("FUN_0807b964");
 
@@ -37,17 +34,20 @@ int sDeviceData_ClearMsgQueue(struct DD *m)
         ret = 5;
     else if (MsgQueue_GetStatus(m->mq.queue, &st) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_statusFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_ClearMsgQueue(), function call MsgQueue_GetStatus() failed.");
     } else {
         while (st.count > 0 && ret == 1) {
             if (StarRec_PAL_MsgQueueReceive(m->mq.queue, &msg) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_receiveFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_ClearMsgQueue(), function call MsgQueue_ReceiveMsg() failed.");
             } else {
                 sDeviceData_DeleteMsgQueueData(m, &msg);
                 if (MsgQueue_GetStatus(m->mq.queue, &st) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, msg_statusFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_ClearMsgQueue(), function call MsgQueue_GetStatus() failed.");
                 }
             }
         }

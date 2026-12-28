@@ -4,12 +4,12 @@
 #include <stdlib.h>
 #include "iochar.h"
 
-extern int pmd_lock_shared_x(pmd_attr_t *pmd) __asm__("FUN_0823b280");
-extern int pmd_unlock_shared_x(pmd_attr_t *pmd) __asm__("FUN_0823b320");
-extern int pmd_setmode_x(pmd_attr_t *pmd, pm_power_mode_t mode, unsigned flags) __asm__("FUN_0823ba40");
+extern int pmd_lock_shared_x(pmd_attr_t *pmd) __asm__("pmd_lock_shared");
+extern int pmd_unlock_shared_x(pmd_attr_t *pmd) __asm__("pmd_unlock_shared");
+extern int pmd_setmode_x(pmd_attr_t *pmd, pm_power_mode_t mode, unsigned flags) __asm__("pmd_setmode");
 
-extern ps_objid_t *ps_objid_addr64(uint64_t addr, ps_objid_t *objid) __asm__("FUN_0823bd00");
-extern int iochar_setpower(pmd_attr_t *pmd, unsigned flags) __asm__("FUN_082364a0");
+extern ps_objid_t *ps_objid_addr64(uint64_t addr, ps_objid_t *objid) __asm__("drv_ps_obj_id_from_addr64");
+extern int iochar_setpower(pmd_attr_t *pmd, unsigned flags);
 
 void *iochar_power_thread(void *arg)
 {

@@ -79,23 +79,23 @@ struct NetAccess {
     void *eventMgr;
 };
 
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadDeInit(void **t) __asm__("FUN_08046a58");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadDeInit(void **t) __asm__("StarRec_PAL_ThreadDeInit");
 void sNetAccess_CloseSermuxPorts(struct NetAccess *n, int wait) __asm__("FUN_0814f17c");
 void sNetAccess_ResetSermuxPorts(struct NetAccess *n) __asm__("FUN_0814f120");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int StarRec_PAL_SemaDeInit(void **s) __asm__("FUN_080480a8");
-int StarRec_PAL_MutexDeInit(void **mutex) __asm__("FUN_08046924");
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
-int MsgQueue_ReceiveMsg(void *mq, struct NetAccessItem **item) __asm__("FUN_08047adc");
-int MsgQueue_DeInit(void **queue) __asm__("FUN_08047900");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int EventMgr_DeInit(void **m) __asm__("FUN_080488a4");
-int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("FUN_08048e1c");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int StarRec_PAL_SemaDeInit(void **s) __asm__("StarRec_PAL_SemaDeInit");
+int StarRec_PAL_MutexDeInit(void **mutex) __asm__("StarRec_PAL_MutexDeInit");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
+int MsgQueue_ReceiveMsg(void *mq, struct NetAccessItem **item) __asm__("MsgQueue_ReceiveMsg");
+int MsgQueue_DeInit(void **queue) __asm__("MsgQueue_DeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int EventMgr_DeInit(void **m) __asm__("EventMgr_DeInit");
+int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("StarRec_StrCodecMgrDeInit");
 void closeNetAccessIO(void **io) __asm__("FUN_081545a0");
-int StarRec_PAL_NADClose(void **nad) __asm__("FUN_080487c4");
-int ConfigMgr_DeInit(void **cfg) __asm__("FUN_08048a10");
+int StarRec_PAL_NADClose(void **nad) __asm__("StarRec_PAL_NADClose");
+int ConfigMgr_DeInit(void **cfg) __asm__("ConfigMgr_DeInit");
 int NetAccess_DeInit(struct NetAccess **pp) __asm__("FUN_0814f2ac");
 
 int NetAccess_DeInit(struct NetAccess **pp)

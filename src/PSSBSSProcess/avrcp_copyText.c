@@ -1,9 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "avrcpconn.h"
 
-char *StarRec_PAL_strncpy(char *dst, const char *src, int n) __asm__("FUN_08048c40");
+char *StarRec_PAL_strncpy(char *dst, const char *src, int n) __asm__("StarRec_PAL_strncpy");
 
 int avrcp_copyText(const char *src, short len, unsigned short charset, char **out) __asm__("FUN_0820a38c");
+
+void *avrcp_ctx __asm__("d_083c15b4");
 
 int avrcp_copyText(const char *src, short len, unsigned short charset, char **out)
 {

@@ -1,10 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "cvc.h"
 
-extern struct cvc_req cvc_disconnect_req __asm__("d_083c0b34");
-extern unsigned char cvc_disconnect_buf[] __asm__("d_083b6edc");
+struct cvc_req cvc_disconnect_req __asm__("d_083c0b34");
 
 int cvc_disconnect(struct cvc_dev *dev) __asm__("FUN_08200818");
+
+unsigned char cvc_disconnect_buf[8] __asm__("d_083b6edc") = { 205, 3, 0, 0, 2, 3, 96 };
 
 int cvc_disconnect(struct cvc_dev *dev)
 {

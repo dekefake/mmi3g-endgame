@@ -9,9 +9,21 @@ struct smlp {
     int mode;
 };
 
-extern struct smlp_mode smlp_modes[] __asm__("d_0839fba0");
-
 int smlp_SetMode(struct smlp *p, int mode) __asm__("FUN_080b1bf8");
+
+struct smlp_mode smlp_modes[] __asm__("d_0839fba0") = {
+    { 2, 4 },
+    { 4, 10 },
+    { 8, 532 },
+    { 16, 1568 },
+    { 32, 1104 },
+    { 64, 1456 },
+    { 128, 1360 },
+    { 256, 1040 },
+    { 512, 1028 },
+    { 1024, 4 },
+    { 1, 1 },
+};
 
 int smlp_SetMode(struct smlp *p, int mode)
 {

@@ -17,10 +17,8 @@ struct Mot {
     char ring[4];
 };
 
-extern char s_ata[] __asm__("s_08358e38");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 void Mot_UrcOk(struct Mot *d, char **line, int *status) __asm__("FUN_08192378");
 int GPhoneSrv_SelectLine(struct GPhoneSrv *d, unsigned int sel) __asm__("FUN_0815bae8");
 int FUN_081a240c(void *t) __asm__("FUN_081a240c");
@@ -31,7 +29,7 @@ void Mot_UrcNoCarrier(struct Mot *d, char **line, int *status) __asm__("FUN_0819
 
 void Mot_UrcNoCarrier(struct Mot *d, char **line, int *status)
 {
-    if (GPhoneJob_GetState(d->job3) == 3 && (d->type == 10 || StarRec_PAL_strcmp(d->cmd, s_ata) == 0))
+    if (GPhoneJob_GetState(d->job3) == 3 && (d->type == 10 || StarRec_PAL_strcmp(d->cmd, "ATA\r") == 0))
         Mot_UrcOk(d, line, status);
     GPhoneSrv_SelectLine(d->srv, 2);
     FUN_081a240c(d->ring);

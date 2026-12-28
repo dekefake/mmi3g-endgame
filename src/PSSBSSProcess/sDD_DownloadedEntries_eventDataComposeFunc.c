@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-
-extern const char key_value[] __asm__("s_08292168");
-extern const char msg_append_failed[] __asm__("s_08292170");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 
 struct DDInst {
     void *owner;
@@ -27,9 +24,10 @@ int sDD_DownloadedEntries_eventDataComposeFunc(void *pEvntGCFStruct, void *pData
         ret = 2;
     else if (pEvent->inst == 0)
         ret = 2;
-    else if (GCFStruct_AppendIntFV(pEvntGCFStruct, key_value, pEvent->value) != 0) {
+    else if (GCFStruct_AppendIntFV(pEvntGCFStruct, "count", pEvent->value) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pEvent->inst->owner, msg_append_failed);
+        CDispatcher_SendError2Router(pEvent->inst->owner,
+            "sDD_DownloadedEntries_eventDataComposeFunc(), function call GCFStruct_AppendIntFV(count) failed .");
     }
     return ret;
 }

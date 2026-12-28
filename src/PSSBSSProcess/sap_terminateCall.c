@@ -1,13 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sap.h"
 
-extern const char key_handle[] __asm__("s_08383924");
-extern const char key_data[] __asm__("s_08383d18");
-extern const char str_empty[] __asm__("s_083840e8");
-extern const char msg_append_handle[] __asm__("s_08384710");
-extern const char msg_append_data[] __asm__("s_0838474c");
-extern const char msg_send_failed[] __asm__("s_08384788");
-
 int sap_terminateCall(struct sap *inst, unsigned slot, const char *ident, const char *value)
 {
     struct gcf_header *call;
@@ -23,14 +16,14 @@ int sap_terminateCall(struct sap *inst, unsigned slot, const char *ident, const 
     data = 0;
     switch (slot) {
     case 1:
-        if (GCFStruct_GetInteger((int *)call, key_handle, &handle) != 0)
-            if (GCFStruct_AppendIntFV(call, key_handle, 0) != 0)
-                sap_trace(3, inst->module, msg_append_handle);
+        if (GCFStruct_GetInteger((int *)call, "handle", &handle) != 0)
+            if (GCFStruct_AppendIntFV(call, "handle", 0) != 0)
+                sap_trace(3, inst->module, "sap_terminateCall(): GCFStruct_AppendIntFV(handle) failed.");
         break;
     case 3:
-        if (GCFStruct_GetString(call, key_data, &data) != 0)
-            if (GCFStruct_AppendStringFV(call, key_data, str_empty) != 0)
-                sap_trace(3, inst->module, msg_append_data);
+        if (GCFStruct_GetString(call, "data", &data) != 0)
+            if (GCFStruct_AppendStringFV(call, "data", "") != 0)
+                sap_trace(3, inst->module, "sap_terminateCall(): GCFStruct_AppendStringFV(data) failed.");
         break;
     case 4:
         internStarRec_PAL_free(inst->data);
@@ -39,7 +32,7 @@ int sap_terminateCall(struct sap *inst, unsigned slot, const char *ident, const 
         break;
     }
     if (sap_sendGCFResp(inst->module, inst->pending[slot], ident, value) != 0)
-        sap_trace(3, inst->module, msg_send_failed);
+        sap_trace(3, inst->module, "sap_terminateCall(): sap_sendGCFResp() failed.");
     inst->pending[slot] = 0;
     switch (slot) {
     case 3:

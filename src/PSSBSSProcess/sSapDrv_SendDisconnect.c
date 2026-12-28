@@ -13,12 +13,9 @@ struct SapDrv {
     char timer[4];
 };
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int Timer_Start(void *timer, unsigned short ms) __asm__("FUN_08104e08");
-
-extern const char sap_discFmt[] __asm__("s_0835284c");
-extern const char sap_discArgs[] __asm__("s_08352864");
 
 int sSapDrv_SendDisconnect(struct SapDrv *d, int type) __asm__("FUN_081648c4");
 
@@ -28,8 +25,8 @@ int sSapDrv_SendDisconnect(struct SapDrv *d, int type)
     char fmt[24];
     char args[23];
 
-    memcpy(fmt, sap_discFmt, 24);
-    memcpy(args, sap_discArgs, 23);
+    memcpy(fmt, "dev_id=%d disc_type=%1d", 24);
+    memcpy(args, "dev_id=xxx disc_type=x", 23);
     if (d == 0)
         ret = 2;
     else if (d->open != 1)

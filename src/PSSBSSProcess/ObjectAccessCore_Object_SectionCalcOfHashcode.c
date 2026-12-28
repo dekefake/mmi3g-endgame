@@ -10,12 +10,9 @@ int dynstring_init(dynstring_t **pds);
 int dynstring_deInit(dynstring_t **pds);
 int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...);
 int dynstring_append(dynstring_t *ds, const char *fmt, ...);
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("FUN_08047334");
-int StarRec_Crc32Update(int crc, const void *p, int len) __asm__("FUN_08048bd0");
-
-extern const char oa_fmtContext[] __asm__("d_08282caa+2");
-extern const char oa_fmtField[] __asm__("d_08282caa+6");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("GCFStrArray_Get");
+int StarRec_Crc32Update(int crc, const void *p, int len) __asm__("StarRec_Crc32Update");
 
 int ObjectAccessCore_Object_SectionCalcOfHashcode(int *hashcode, int context, void *fields) __asm__("FUN_08076188");
 
@@ -36,13 +33,13 @@ int ObjectAccessCore_Object_SectionCalcOfHashcode(int *hashcode, int context, vo
     else if (GCFStrArray_GetNumOfItems(fields, &n) != 0)
         ret = 7;
     else {
-        if (dynstring_sprintf(ds, oa_fmtContext, context) != 0)
+        if (dynstring_sprintf(ds, "%d", context) != 0)
             ret = 7;
         for (; i < n && ret == 1; i++) {
             s = 0;
             if (GCFStrArray_Get(fields, i, &s) != 0)
                 ret = 7;
-            else if (dynstring_append(ds, oa_fmtField, s) != 0)
+            else if (dynstring_append(ds, "\037%s", s) != 0)
                 ret = 7;
         }
         if (ret == 1)

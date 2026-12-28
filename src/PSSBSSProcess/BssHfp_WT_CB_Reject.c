@@ -39,19 +39,14 @@ struct BssHfpMsg {
     void *buf;
 };
 
-extern const char s_devPath[] __asm__("s_0836de0c");
-extern const char s_result[] __asm__("s_0836ded8");
-extern const char s_errorDefault[] __asm__("s_0836c8e0");
-extern const char msg_send[] __asm__("s_0836dee0");
-
 void *io_open(const char *path, void *config) __asm__("FUN_081d8018");
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 int io_close(void *io) __asm__("FUN_081d8098");
 void BssHfp_Callback(void *ctx) __asm__("FUN_081b7210");
 int BssHfp_SendGCFResp(struct BssHfp *self, void *gcf, const char *ident, const char *value) __asm__("FUN_081b51b8");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void BssHfp_WT_CB_Reject(struct BssHfpCtx *ctx) __asm__("FUN_081b6b14");
 
@@ -68,15 +63,15 @@ void BssHfp_WT_CB_Reject(struct BssHfpCtx *ctx)
 
         cfg.callback = BssHfp_Callback;
         cfg.ctx = inst;
-        inst->io = io_open(s_devPath, &cfg);
+        inst->io = io_open("/dev/bt/hfp/", &cfg);
         if (inst->io == 0) {
             inst->used = zero;
             inst->f0c = zero;
             internStarRec_PAL_free(inst->rejBuf);
             inst->rejBuf = zero;
             inst->rejArg = zero;
-            if (BssHfp_SendGCFResp(self, inst->rejResp, s_result, s_errorDefault) != 0) {
-                CDispatcher_SendError2Router(self->owner, msg_send);
+            if (BssHfp_SendGCFResp(self, inst->rejResp, "result", "BSS_HFP_ERROR_DEFAULT") != 0) {
+                CDispatcher_SendError2Router(self->owner, "BssHfp__WT_CB_Reject(): BssHfp__SendGCFResp() failed.");
                 GCFStruct_FreeGCFStruct(inst->rejResp);
             }
             inst->rejResp = zero;
@@ -92,8 +87,8 @@ void BssHfp_WT_CB_Reject(struct BssHfpCtx *ctx)
                 inst->io = 0;
                 inst->used = 0;
                 inst->f0c = 0;
-                if (BssHfp_SendGCFResp(self, inst->rejResp, s_result, s_errorDefault) != 0) {
-                    CDispatcher_SendError2Router(self->owner, msg_send);
+                if (BssHfp_SendGCFResp(self, inst->rejResp, "result", "BSS_HFP_ERROR_DEFAULT") != 0) {
+                    CDispatcher_SendError2Router(self->owner, "BssHfp__WT_CB_Reject(): BssHfp__SendGCFResp() failed.");
                     GCFStruct_FreeGCFStruct(inst->rejResp);
                 }
                 inst->rejResp = 0;

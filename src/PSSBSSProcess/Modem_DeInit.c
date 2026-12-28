@@ -13,15 +13,13 @@ struct Modem {
     char padf8[0x1c];
 };
 
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_ThreadDeInit(void **t) __asm__("FUN_08046a58");
-int StarRec_PAL_SemaDeInit(void **s) __asm__("FUN_080480a8");
-int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("FUN_08048e1c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_ThreadDeInit(void **t) __asm__("StarRec_PAL_ThreadDeInit");
+int StarRec_PAL_SemaDeInit(void **s) __asm__("StarRec_PAL_SemaDeInit");
+int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("StarRec_StrCodecMgrDeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int Modem_DeInit(struct Modem **pp) __asm__("FUN_0815ec70");
-
-extern const char msg_strArrayDeInit[] __asm__("s_08350f0c");
 
 int Modem_DeInit(struct Modem **pp)
 {
@@ -33,7 +31,7 @@ int Modem_DeInit(struct Modem **pp)
     else {
         if (m->strArray != 0 && GCFStrArray_DeInit(&m->strArray) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_strArrayDeInit);
+            CDispatcher_SendError2Router(m->owner, "Phonebook_DeInit(), function call GCFStrArray_DeInit() failed.");
         }
         if (m->thread != 0 && StarRec_PAL_ThreadDeInit(&m->thread) == 0)
             m->thread = 0;

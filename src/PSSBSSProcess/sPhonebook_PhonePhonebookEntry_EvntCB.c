@@ -16,35 +16,18 @@ struct PbEntry {
     char pad14c[0x254 - 0x14c];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
 int PB_CategoryID(const char *s, int *out) __asm__("FUN_0805c4ac");
-int MsgQueue_TrySendMsg(int q, void *msg, int prio) __asm__("FUN_08048c78");
+int MsgQueue_TrySendMsg(int q, void *msg, int prio) __asm__("MsgQueue_TrySendMsg");
 int Phonebook_GetControlMode(struct Phonebook *m) __asm__("FUN_08053858");
-
-extern const char msg_noEvnt[] __asm__("s_0825df48");
-extern const char msg_ignore[] __asm__("s_0825df98");
-extern const char msg_notEnabled[] __asm__("s_0825dfdc");
-extern const char id_index[] __asm__("s_0825c050");
-extern const char msg_index[] __asm__("s_0825e034");
-extern const char id_category[] __asm__("s_0825c170");
-extern const char msg_category[] __asm__("s_0825e090");
-extern const char id_name[] __asm__("s_0825dad0");
-extern const char msg_name[] __asm__("s_0825e0f4");
-extern const char id_number[] __asm__("s_0825c110");
-extern const char msg_number[] __asm__("s_0825e158");
-extern const char id_numberType[] __asm__("s_0825c1d8");
-extern const char msg_numberType[] __asm__("s_0825e1b4");
-extern const char msg_malloc[] __asm__("s_0825e214");
-extern const char msg_categoryId[] __asm__("s_0825e268");
-extern const char msg_send[] __asm__("s_0825e2b8");
 
 int sPhonebook_PhonePhonebookEntry_EvntCB(struct Phonebook *pb, void *ev) __asm__("FUN_0805e9a8");
 
@@ -67,35 +50,45 @@ int sPhonebook_PhonePhonebookEntry_EvntCB(struct Phonebook *pb, void *ev)
     if (pb == 0)
         ;
     else if (ev == 0)
-        CDispatcher_SendError2Router(pb->owner, msg_noEvnt);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_PhonePhonebookEntry_EvntCB(), invalid parameter \"pEvntGCFStruct\".");
     else if (Phonebook_GetControlMode(pb) != 2)
-        CDispatcher_SendInfo2Router(pb->owner, msg_ignore);
+        CDispatcher_SendInfo2Router(pb->owner, "sPhonebook_PhonePhonebookEntry_EvntCB(), ignore phone book entry.");
     else if (!(pb->flags & 1))
-        CDispatcher_SendError2Router(pb->owner, msg_notEnabled);
-    else if (GCFStruct_GetInteger(ev, id_index, &index) != 0)
-        CDispatcher_SendError2Router(pb->owner, msg_index);
-    else if (GCFStruct_GetIdentifier(ev, id_category, &category) != 0)
-        CDispatcher_SendError2Router(pb->owner, msg_category);
-    else if (GCFStruct_GetString(ev, id_name, &name) != 0)
-        CDispatcher_SendError2Router(pb->owner, msg_name);
-    else if (GCFStruct_GetString(ev, id_number, &number) != 0)
-        CDispatcher_SendError2Router(pb->owner, msg_number);
-    else if (GCFStruct_GetInteger(ev, id_numberType, &numberType) != 0)
-        CDispatcher_SendError2Router(pb->owner, msg_numberType);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_PhonePhonebookEntry_EvntCB(), download of phone book entries not enabled.");
+    else if (GCFStruct_GetInteger(ev, "index", &index) != 0)
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_PhonePhonebookEntry_EvntCB(), function call GCFStruct_GetInteger(index) failed.");
+    else if (GCFStruct_GetIdentifier(ev, "category", &category) != 0)
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_PhonePhonebookEntry_EvntCB(), function call GCFStruct_GetIdentifier(category) failed.");
+    else if (GCFStruct_GetString(ev, "name", &name) != 0)
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_PhonePhonebookEntry_EvntCB(), function GCFStruct_GetString() failed for parameter name.");
+    else if (GCFStruct_GetString(ev, "number", &number) != 0)
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_PhonePhonebookEntry_EvntCB(), function call GCFStruct_GetString(number) failed.");
+    else if (GCFStruct_GetInteger(ev, "number_type", &numberType) != 0)
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_PhonePhonebookEntry_EvntCB(), function call GCFStruct_GetString(number_type) failed.");
     else if ((e = internStarRec_PAL_malloc(sizeof(*e))) == 0)
-        CDispatcher_SendError2Router(pb->owner, msg_malloc);
+        CDispatcher_SendError2Router(pb->owner,
+            "sPhonebook_PhonePhonebookEntry_EvntCB(), function call StarRec_PAL_malloc() failed.");
     else {
         StarRec_PAL_memset(e, 0, sizeof(*e));
         if (PB_CategoryID(category, &e->category) == 1) {
             internStarRec_PAL_free(e);
-            CDispatcher_SendError2Router(pb->owner, msg_categoryId);
+            CDispatcher_SendError2Router(pb->owner,
+                "sPhonebook_PhonePhonebookEntry_EvntCB(), function call PB_CategoryID() failed.");
         } else {
             e->index = *index;
             StarRec_PAL_strncpy(e->name, name, 255);
             StarRec_PAL_strncpy(e->number, number, 63);
             if (MsgQueue_TrySendMsg(pb->queue, e, 0) != 0) {
                 internStarRec_PAL_free(e);
-                CDispatcher_SendError2Router(pb->owner, msg_send);
+                CDispatcher_SendError2Router(pb->owner,
+                    "sPhonebook_PhonePhonebookEntry_EvntCB(), function call MsgQueue_TrySendMsg() failed.");
             } else
                 ret = 0;
         }

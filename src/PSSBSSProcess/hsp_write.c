@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "hsp.h"
 
-#define EMPTY ((const char *)0x083864c4)
+#define EMPTY ""
 
 struct hsp_msg {
     int type;
@@ -17,9 +17,9 @@ int btpc_disconnect(int p) __asm__("FUN_0820d738");
 int btpc_flowOn(int p) __asm__("FUN_0820d788");
 int btpc_linkConnect(int p) __asm__("FUN_0820d7b0");
 int btpc_sniff(int p) __asm__("FUN_0820d7ec");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 
 int hsp_write(struct bt_ioh *h, void *arg) __asm__("FUN_081ddd6c");
 

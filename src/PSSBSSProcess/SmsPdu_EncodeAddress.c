@@ -5,7 +5,7 @@ struct SmsAddress {
     unsigned char digits[11];
 };
 
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 int SmsPdu_CharToSemiOctet(char c) __asm__("FUN_0815a6cc");
 
 int SmsPdu_EncodeAddress(const char *number, unsigned char noType, struct SmsAddress *out) __asm__("FUN_0815a6ec");

@@ -3,6 +3,8 @@
 
 int btcli_send(struct btcli *c, void *buf, unsigned short len) __asm__("FUN_0820cc5c");
 
+void *btcli_ctx __asm__("d_083c16f4");
+
 int btcli_send(struct btcli *c, void *buf, unsigned short len)
 {
     int ret = 0;

@@ -15,14 +15,12 @@ struct ObjectAccessCore {
 int dynstring_init(dynstring_t **pds);
 int dynstring_deInit(dynstring_t **pds);
 int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...);
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 int Unidb_Exec(void *db, const char *sql, char **err) __asm__("FUN_080b46d4");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
 int ObjectAccessCore_CmplxType_GetName(struct ObjectAccessCore *core, int id, dynstring_t *name)
     __asm__("FUN_08077004");
-
-extern const char oa_sqlCmplxDelete[] __asm__("s_08283b90");
 
 int ObjectAccessCore_OICmplx_Delete(struct ObjectAccessCore *core, int item, int type) __asm__("FUN_08078d20");
 
@@ -49,7 +47,7 @@ int ObjectAccessCore_OICmplx_Delete(struct ObjectAccessCore *core, int item, int
     else {
         ret = ObjectAccessCore_CmplxType_GetName(core, type, name);
         if (ret == 1) {
-            if (dynstring_sprintf(sql, oa_sqlCmplxDelete, name ? name->buf : 0, item) != 0)
+            if (dynstring_sprintf(sql, "delete from %s where (OBJ_ITEM_PID=%d);", name ? name->buf : 0, item) != 0)
                 ret = 7;
             else if (Unidb_Exec(core->db, sql ? sql->buf : 0, &err) != 0) {
                 ret = 8;

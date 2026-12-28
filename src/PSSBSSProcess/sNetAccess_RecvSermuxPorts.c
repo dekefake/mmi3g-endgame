@@ -65,12 +65,10 @@ struct NetAccess {
     struct RxBuf rxb[4];
 };
 
-int MsgQueue_GetStatus(void *q, struct MsgQueueStatus *st) __asm__("FUN_08048428");
+int MsgQueue_GetStatus(void *q, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
 void *DPoolGet(void *pool) __asm__("FUN_0815d2dc");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 void Sermux_RecvKick(struct SermuxQueue *q) __asm__("FUN_0815d5c0");
-
-extern const char msg_dpoolGet[] __asm__("s_0834ba10");
 
 void sNetAccess_RecvSermuxPorts(struct NetAccess *n) __asm__("FUN_08151234");
 
@@ -94,7 +92,7 @@ void sNetAccess_RecvSermuxPorts(struct NetAccess *n)
                     len = 128 - rb->used;
                 x = DPoolGet(s->port[port].pool);
                 if (x == 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_dpoolGet);
+                    CDispatcher_SendError2Router(n->owner, "sNetAccess_RecvSermuxPorts(): DPoolGet() failed.");
                 } else {
                     struct SermuxQueue *q;
                     struct SermuxNode *h;

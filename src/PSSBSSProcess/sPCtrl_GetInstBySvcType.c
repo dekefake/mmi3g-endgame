@@ -18,10 +18,8 @@ struct PCtrl {
     struct PCtrl_Phone *phones;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sPCtrl_GetInstBySvcType(struct PCtrl *pc, int type, struct PCtrl_Phone **pp) __asm__("FUN_0814032c");
-
-extern const char msg_gibsData[] __asm__("s_08336014");
 
 int sPCtrl_GetInstBySvcType(struct PCtrl *pc, int type, struct PCtrl_Phone **pp)
 {
@@ -31,7 +29,7 @@ int sPCtrl_GetInstBySvcType(struct PCtrl *pc, int type, struct PCtrl_Phone **pp)
     if (pc == 0)
         ;
     else if (pp == 0)
-        CDispatcher_SendError2Router(pc->owner, msg_gibsData);
+        CDispatcher_SendError2Router(pc->owner, "sPCtrl_GetInstBySvcType(), invalid parameter \"ppInstData\".");
     else {
         *pp = 0;
         for (; i < pc->nPhones; i++)

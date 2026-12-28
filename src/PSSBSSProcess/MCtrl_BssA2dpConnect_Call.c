@@ -48,22 +48,15 @@ struct SysCallResp {
     char data[0x18];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08048c40");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n) __asm__("StarRec_PAL_strncpy");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sMCtrl_BssA2dpConnect_callDataComposeFunc(void *gcf, struct A2dpConnect_req *req) __asm__("FUN_0822b528");
 int sMCtrl_BssA2dpConnect_respDataDecompFunc(void *gcf, struct A2dpConnect_resp *resp) __asm__("FUN_0822b61c");
 int MCtrl_BssA2dpConnect_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822b3cc");
-
-extern const char msg_badInst[] __asm__("s_08392924");
-extern const char str_connect[] __asm__("s_08392960");
-extern const char msg_initFailed[] __asm__("s_08392974");
-extern const char msg_callFailed[] __asm__("s_083929c8");
-extern const char msg_timeout[] __asm__("s_08392a0c");
-extern const char msg_sendFailed[] __asm__("s_08392a50");
 
 int MCtrl_BssA2dpConnect_Call(struct MCtrl *m, struct MCtrl_inst *inst)
 {
@@ -75,7 +68,7 @@ int MCtrl_BssA2dpConnect_Call(struct MCtrl *m, struct MCtrl_inst *inst)
 
     if (m != 0) {
         if (inst == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badInst);
+            CDispatcher_SendError2Router(m->owner, "MCtrl_BssA2dpConnect_Call(), invalid parameter \"pInstData\".");
         else {
             StarRec_PAL_memset(&req, 0, sizeof(req));
             StarRec_PAL_memset(&resp, 0, sizeof(resp));
@@ -86,16 +79,18 @@ int MCtrl_BssA2dpConnect_Call(struct MCtrl *m, struct MCtrl_inst *inst)
             req.audioConf = inst->f90;
             resp.owner = m->owner;
             resp.status = ret;
-            if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, str_connect, &req,
+            if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, "BSS_A2DP_Connect", &req,
                                                sMCtrl_BssA2dpConnect_callDataComposeFunc, &resp,
                                                sMCtrl_BssA2dpConnect_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(m->owner, msg_initFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "MCtrl_BssA2dpConnect_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 r = SysCallMgr_Send(m->sysCallMgr, &sc, 60);
                 switch (r) {
                 case 0:
                     if (resp.status != 0)
-                        CDispatcher_SendError2Router(m->owner, msg_callFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "MCtrl_BssA2dpConnect_Call(), system call BSS_A2DP_Connect failed.");
                     else {
                         inst->a2dpHandle = resp.handle;
                         inst->f17c = resp.f17c;
@@ -104,10 +99,12 @@ int MCtrl_BssA2dpConnect_Call(struct MCtrl *m, struct MCtrl_inst *inst)
                     }
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(m->owner, msg_timeout);
+                    CDispatcher_SendError2Router(m->owner,
+                        "MCtrl_BssA2dpConnect_Call(), system call BSS_A2DP_Connect timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "MCtrl_BssA2dpConnect_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

@@ -15,7 +15,8 @@ Order file, one item per line:
   again <function> <n>... literals of a function that get a copy of their own although the object has the string already
   file <name>...          objects regroup.py does not write link here; <outdir>/order.txt has the link order
   lits <function> <n>...  the order of a function's new literals, where it is not the compiler's
-Names are those of the assembly after the `asmtree-syms` line of the source. Items no line names are dropped.
+Names are those of the assembly after the `asmtree-syms` line of the source. Items no line names are dropped, except
+file-local ones that a named item of the same source uses: they follow it.
 
 usage: regroup.py [--function-sections] <order> <outdir> <source>=<in.s>..."""
 import copy
@@ -220,7 +221,7 @@ def main():
     items = load(args[2:], known)
     perms = {p[1]: [int(x) for x in p[2:]] for p in lines if p[0] == "lits"}
     copies = {p[1]: {int(x) for x in p[2:]} for p in lines if p[0] == "again"}
-    objects, missing, order = [], [], []
+    objects, missing, order, placed = [], [], [], set()
     for p, join in zip(lines, joined):
         if p[0] == "object":
             objects.append(Object(own))
@@ -253,6 +254,15 @@ def main():
                 again.add(it.literals[n])
             objects[-1].literals(it.literals, items, perms.get(it.name), again)
             objects[-1].add(it, [(n, int(o)) for n, o in (x.split("=") for x in p[1:])], join)
+            pending = list(it.uses)
+            while pending:
+                n = pending.pop(0)
+                if not n.startswith(".Ls") or n in known or n in placed or n not in items:
+                    continue
+                placed.add(n)
+                objects[-1].literals(items[n].literals, items, None)
+                objects[-1].add(items[n], [], False)
+                pending += items[n].uses
     if missing:
         sys.exit("no source defines: " + " ".join(missing))
     os.makedirs(args[1], exist_ok=True)

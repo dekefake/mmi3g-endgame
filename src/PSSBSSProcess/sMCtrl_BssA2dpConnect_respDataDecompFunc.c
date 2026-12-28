@@ -9,35 +9,16 @@ struct A2dpConnect_resp {
     int reason;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08048c40");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n) __asm__("StarRec_PAL_strncpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int MCtrl_GetBssA2dpResultID(const char *s, int *out) __asm__("FUN_081fb850");
 int MCtrl_GetBssA2dpReasonID(const char *s, int *out) __asm__("FUN_081fb86c");
 int MCtrl_GetOutputTypeID(const char *s, int *out) __asm__("FUN_081fba58");
 int sMCtrl_BssA2dpConnect_respDataDecompFunc(void *gcf, struct A2dpConnect_resp *resp) __asm__("FUN_0822b61c");
-
-extern const char msg_badGcf[] __asm__("s_08392d20");
-extern const char id_result[] __asm__("s_08392d70");
-extern const char msg_resultFailed[] __asm__("s_08392d78");
-extern const char msg_resultIdFailed[] __asm__("s_08392ddc");
-extern const char id_reason[] __asm__("s_08392e3c");
-extern const char msg_reasonFailed[] __asm__("s_08392e44");
-extern const char msg_reasonIdFailed[] __asm__("s_08392ea4");
-extern const char id_handle[] __asm__("s_08392f04");
-extern const char msg_handleFailed[] __asm__("s_08392f0c");
-extern const char id_remoteFeatures[] __asm__("s_08392f6c");
-extern const char msg_remoteFeaturesFailed[] __asm__("s_08392f7c");
-extern const char msg_remoteFeaturesLong[] __asm__("s_08392fe4");
-extern const char id_contentProtection[] __asm__("s_08393038");
-extern const char msg_contentProtectionFailed[] __asm__("s_0839304c");
-extern const char msg_contentProtectionLong[] __asm__("s_083930b8");
-extern const char id_output[] __asm__("s_08393118");
-extern const char msg_outputFailed[] __asm__("s_08393120");
-extern const char msg_outputIdFailed[] __asm__("s_08393184");
 
 int sMCtrl_BssA2dpConnect_respDataDecompFunc(void *gcf, struct A2dpConnect_resp *resp)
 {
@@ -54,41 +35,53 @@ int sMCtrl_BssA2dpConnect_respDataDecompFunc(void *gcf, struct A2dpConnect_resp 
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(resp->owner, msg_badGcf);
-    } else if (GCFStruct_GetIdentifier(gcf, id_result, &ident) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssA2dpConnect_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssA2dpConnect_respDataDecompFunc(), function call GCFStruct_GetIdentifier(result) failed.");
     } else if (MCtrl_GetBssA2dpResultID(ident, &resp->result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultIdFailed);
-    } else if (GCFStruct_GetString(gcf, id_reason, &reason) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssA2dpConnect_respDataDecompFunc(), function call MCtrl_GetBssA2dpResultID() failed.");
+    } else if (GCFStruct_GetString(gcf, "reason", &reason) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_reasonFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssA2dpConnect_respDataDecompFunc(), function call GCFStruct_GetString(reason) failed.");
     } else if (MCtrl_GetBssA2dpReasonID(reason, &resp->reason) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_reasonIdFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssA2dpConnect_respDataDecompFunc(), function call MCtrl_GetBssA2dpReasonID() failed.");
     } else if (resp->result == 0) {
-        if (GCFStruct_GetInteger(gcf, id_handle, &handle) != 0) {
+        if (GCFStruct_GetInteger(gcf, "handle", &handle) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(resp->owner, msg_handleFailed);
-        } else if (GCFStruct_GetString(gcf, id_remoteFeatures, &features) != 0) {
+            CDispatcher_SendError2Router(resp->owner,
+                "sMCtrl_BssA2dpConnect_respDataDecompFunc(), function call GCFStruct_GetInteger(handle) failed.");
+        } else if (GCFStruct_GetString(gcf, "remoteFeatures", &features) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(resp->owner, msg_remoteFeaturesFailed);
+            CDispatcher_SendError2Router(resp->owner,
+                "sMCtrl_BssA2dpConnect_respDataDecompFunc(), function call GCFStruct_GetString(remoteFeatures) failed.");
         } else if (StarRec_PAL_strlen(features) > 63) {
             ret = 1;
-            CDispatcher_SendError2Router(resp->owner, msg_remoteFeaturesLong);
-        } else if (GCFStruct_GetString(gcf, id_contentProtection, &cp) != 0) {
+            CDispatcher_SendError2Router(resp->owner,
+                "sMCtrl_BssA2dpConnect_respDataDecompFunc(), function call feature string too long");
+        } else if (GCFStruct_GetString(gcf, "contentProtection", &cp) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(resp->owner, msg_contentProtectionFailed);
+            CDispatcher_SendError2Router(resp->owner,
+                "sMCtrl_BssA2dpConnect_respDataDecompFunc(), function call GCFStruct_GetString(contentProtection) failed.");
         } else if (StarRec_PAL_strlen(cp) > 63) {
             ret = 1;
-            CDispatcher_SendError2Router(resp->owner, msg_contentProtectionLong);
-        } else if (GCFStruct_GetIdentifier(gcf, id_output, &ident) != 0) {
+            CDispatcher_SendError2Router(resp->owner,
+                "sMCtrl_BssA2dpConnect_respDataDecompFunc(), function call content protection string too long");
+        } else if (GCFStruct_GetIdentifier(gcf, "output", &ident) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(resp->owner, msg_outputFailed);
+            CDispatcher_SendError2Router(resp->owner,
+                "sMCtrl_BssA2dpConnect_respDataDecompFunc(), function call GCFStruct_GetIdentifier(output) failed.");
         } else if (MCtrl_GetOutputTypeID(ident, &resp->output) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(resp->owner, msg_outputIdFailed);
+            CDispatcher_SendError2Router(resp->owner,
+                "sMCtrl_BssA2dpConnect_respDataDecompFunc(), function call MCtrl_GetOutputTypeID() failed.");
         } else {
             resp->handle = *handle;
             StarRec_PAL_memcpy(resp->remoteFeatures, features, 0x40);

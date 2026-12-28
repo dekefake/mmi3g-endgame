@@ -5,11 +5,8 @@ struct MediaPlayer {
     void *sysCallMgr;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int SysCallMgr_RecvResp(void *mgr, void *resp) __asm__("FUN_080480e0");
-
-extern const char msg_noResp[] __asm__("s_0838cb48");
-extern const char msg_recvFailed[] __asm__("s_0838cb8c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int SysCallMgr_RecvResp(void *mgr, void *resp) __asm__("SysCallMgr_RecvResp");
 
 int sMediaPlayer_Common_RespCB(struct MediaPlayer *m, void *resp) __asm__("FUN_081fddc8");
 
@@ -22,13 +19,14 @@ int sMediaPlayer_Common_RespCB(struct MediaPlayer *m, void *resp)
         ret = 1;
     else if (resp == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noResp);
+        CDispatcher_SendError2Router(m->owner, "sMediaPlayer_Common_RespCB(), invalid parameter\"pRespGCFStruct\".");
     } else {
         r = SysCallMgr_RecvResp(m->sysCallMgr, resp);
         if (r != 0) {
             if (r != 3) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_recvFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sMediaPlayer_Common_RespCB(), function call SysCallMgr_RecvResp() failed.");
             }
         }
     }

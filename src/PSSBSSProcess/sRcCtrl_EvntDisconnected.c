@@ -12,27 +12,19 @@ struct RcDiscEvnt {
     int which;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int DisconnectReason_FromString(const char *s, int *value) __asm__("FUN_08102c58");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("FUN_08047d7c");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertEvent");
 void sRcCtrl_DisconnectedEvent(void) __asm__("FUN_0811c2a8");
 int sRcCtrl_EvntDisconnected(struct RcCtrl *rc, void *gcf, int which) __asm__("FUN_081041b4");
 int sRcCtrl_EvntBthsDisconnected(struct RcCtrl *rc, void *gcf) __asm__("FUN_081042b8");
 int sRcCtrl_EvntSppDisconnected(struct RcCtrl *rc, void *gcf) __asm__("FUN_081042d0");
 int sRcCtrl_EvntHfpDisconnected(struct RcCtrl *rc, void *gcf) __asm__("FUN_081042e8");
 int sRcCtrl_EvntHspDisconnected(struct RcCtrl *rc, void *gcf) __asm__("FUN_08104300");
-
-extern const char key_handle[] __asm__("s_082f20bc");
-extern const char key_reason[] __asm__("s_082f30fc");
-extern const char msg_edInvalid[] __asm__("s_082f30bc");
-extern const char msg_edHandle[] __asm__("s_082f3104");
-extern const char msg_edReason[] __asm__("s_082f3158");
-extern const char msg_edMalloc[] __asm__("s_082f31a0");
-extern const char msg_edInsert[] __asm__("s_082f31dc");
 
 int sRcCtrl_EvntDisconnected(struct RcCtrl *rc, void *gcf, int which)
 {
@@ -46,17 +38,19 @@ int sRcCtrl_EvntDisconnected(struct RcCtrl *rc, void *gcf, int which)
         failed = 1;
     } else if (gcf == 0) {
         failed = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_edInvalid);
-    } else if (GCFStruct_GetInteger(gcf, key_handle, &handle) != 0
-               || GCFStruct_GetIdentifier(gcf, key_reason, &reasonName) != 0) {
+        CDispatcher_SendError2Router(rc->owner, "sRcCtrl_EvntDisconnected(), invalid parameter \"pEvntGCFStruct\".");
+    } else if (GCFStruct_GetInteger(gcf, "handle", &handle) != 0
+               || GCFStruct_GetIdentifier(gcf, "reason", &reasonName) != 0) {
         failed = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_edHandle);
+        CDispatcher_SendError2Router(rc->owner,
+            "sRcCtrl_EvntDisconnected(), GCFStruct_GetInteger() failed for parameter \"handle\".");
     } else if (DisconnectReason_FromString(reasonName, &reason) != 0) {
         failed = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_edReason);
+        CDispatcher_SendError2Router(rc->owner,
+            "sRcCtrl_EvntDisconnected(), RcCtrl_GetBSSDisconnectReasonID() failed.");
     } else if ((ev = internStarRec_PAL_malloc(sizeof(*ev))) == 0) {
         failed = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_edMalloc);
+        CDispatcher_SendError2Router(rc->owner, "sRcCtrl_EvntDisconnected(), StarRec_PAL_malloc() failed.");
     } else {
         ev->rc = rc;
         ev->handle = *handle;
@@ -65,7 +59,7 @@ int sRcCtrl_EvntDisconnected(struct RcCtrl *rc, void *gcf, int which)
         if (GCFMsgMgr_InsertEvent(rc->msgMgr, ev, sRcCtrl_DisconnectedEvent) != 0) {
             internStarRec_PAL_free(ev);
             failed = 1;
-            CDispatcher_SendError2Router(rc->owner, msg_edInsert);
+            CDispatcher_SendError2Router(rc->owner, "sRcCtrl_EvntDisconnected(), GCFMsgMgr_InsertEvent() failed.");
         }
     }
     return failed;

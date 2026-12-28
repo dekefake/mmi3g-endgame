@@ -1,9 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppserver_gcf.h"
 
-extern const char msg_array[] __asm__("s_0837b578");
-
-int StarRec_DynArray_Grow(void *array, int n) __asm__("FUN_080475b8");
+int StarRec_DynArray_Grow(void *array, int n) __asm__("StarRec_DynArray_Inc");
 
 static inline int oppserver_gcfHandleAdd(struct oppgcf_handle *handle, void *array)
 {
@@ -14,7 +12,7 @@ static inline int oppserver_gcfHandleAdd(struct oppgcf_handle *handle, void *arr
         OPPGCF_CHECK_SELF(handle, 1248, oppgcf_msgHandleNull, oppgcf_msgHandleFreed, oppgcf_msgHandleBad, return 0)
     } while (oppgcf_busy);
     do {
-        OPPGCF_CHECK_PTR(array, 1249, msg_array, return 0)
+        OPPGCF_CHECK_PTR(array, 1249, "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == handleArray\".\n", return 0)
     } while (oppgcf_busy);
     if (StarRec_DynArray_GetSize(array, &count) == 0) {
         void *item = 0;
@@ -35,7 +33,6 @@ static inline int oppserver_gcfHandleAdd(struct oppgcf_handle *handle, void *arr
     }
     return i != -1;
 }
-
 
 struct oppgcf_handle *oppserver_gcfHandleCreate(struct oppgcf_server *instance, const char *dest)
 {

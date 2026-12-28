@@ -10,11 +10,8 @@ struct MotV3Hfp {
     char info[4];
 };
 
-extern const char s_cdma[] __asm__("s_08358a6c");
-extern const char s_gsm[] __asm__("s_08358a6c+8");
-
 int FUN_081a5e30(void *p, char **line, int *status) __asm__("FUN_081a5e30");
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
 int GPhoneSrv_SetParam27(struct GPhoneSrv *s, int v) __asm__("FUN_0815b0d0");
 
 void MotV3Hfp_UrcInfo(struct MotV3Hfp *d, char **line, int *status) __asm__("FUN_0818fca0");
@@ -32,9 +29,9 @@ void MotV3Hfp_UrcInfo(struct MotV3Hfp *d, char **line, int *status)
             FUN_081a5e30(d->info, line, status);
             return;
     }
-    if (StarRec_PAL_strstr(*line, s_cdma) != 0)
+    if (StarRec_PAL_strstr(*line, "CDMA") != 0)
         mode = 2;
-    else if (StarRec_PAL_strstr(*line, s_gsm) != 0)
+    else if (StarRec_PAL_strstr(*line, "GSM") != 0)
         mode = 1;
     GPhoneSrv_SetParam27(d->srv, mode);
 }

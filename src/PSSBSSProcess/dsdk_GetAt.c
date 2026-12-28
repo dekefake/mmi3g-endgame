@@ -4,9 +4,9 @@ struct dsdk_entry {
     void *data;
 };
 
-int StarRec_LL_size(void *list, unsigned int *n) __asm__("FUN_080489bc");
-int StarRec_LL_getFirst(void *list, void *item) __asm__("FUN_080480fc");
-int StarRec_LL_getNext(void *list, void *item) __asm__("FUN_08047e5c");
+int StarRec_LL_size(void *list, unsigned int *n) __asm__("StarRec_LL_size");
+int StarRec_LL_getFirst(void *list, void *item) __asm__("StarRec_LL_getFirst");
+int StarRec_LL_getNext(void *list, void *item) __asm__("StarRec_LL_getNext");
 
 int dsdk_GetAt(void **list, unsigned int idx, void **out) __asm__("FUN_080901ec");
 

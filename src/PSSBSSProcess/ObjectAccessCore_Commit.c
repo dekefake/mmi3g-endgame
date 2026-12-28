@@ -10,9 +10,7 @@ struct OACore {
 struct OACore *ObjectAccessCore_FreeName(struct OACore *db) __asm__("FUN_08079480");
 void ObjectAccessCore_SetError(struct OACore *db, const char *msg) __asm__("FUN_080794b0");
 int prvObjectAccessCore_Transaction(struct OACore *db, const char *name, int how) __asm__("FUN_080795f4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-
-extern const char s_mutexSignalFailed[] __asm__("s_08286990");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 
 int ObjectAccessCore_Commit(struct OACore *db, const char *name) __asm__("FUN_08079f1c");
 
@@ -27,7 +25,7 @@ int ObjectAccessCore_Commit(struct OACore *db, const char *name)
             n++;
         } while (ret != 1 && n <= 2);
         if (StarRec_PAL_MutexSignal(db ? db->mutex : 0) != 0) {
-            ObjectAccessCore_SetError(db, s_mutexSignalFailed);
+            ObjectAccessCore_SetError(db, "function call StarRec_PAL_MutexSignal() failed");
             ret = 7;
         }
     }

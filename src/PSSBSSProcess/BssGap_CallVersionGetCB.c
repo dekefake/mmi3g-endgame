@@ -22,33 +22,11 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_empty[] __asm__("s_0835b3c0");
-extern const char s_sw_version[] __asm__("s_0835ef90");
-extern const char s_stack_manufacturer[] __asm__("s_0835eff0");
-extern const char s_stack_sw_version[] __asm__("s_0835f060");
-extern const char s_baseband_hw_version[] __asm__("s_0835f0d0");
-extern const char s_baseband_sw_version[] __asm__("s_0835f144");
-extern const char s_GAP_ERROR_BUSY[] __asm__("s_0835df20");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_cv_inval_comp[] __asm__("s_0835f2a0");
-extern const char s_cv_inval_call[] __asm__("s_0835f2d0");
-extern const char s_cv_busy[] __asm__("s_0835f300");
-extern const char s_bv_create[] __asm__("s_0835f330");
-extern const char s_bv_sw[] __asm__("s_0835f368");
-extern const char s_bv_stack_man[] __asm__("s_0835f3bc");
-extern const char s_bv_stack_sw[] __asm__("s_0835f418");
-extern const char s_bv_bb_hw[] __asm__("s_0835f474");
-extern const char s_bv_bb_sw[] __asm__("s_0835f4d4");
-extern const char s_bv_common[] __asm__("s_0835f534");
-extern const char s_cv_create[] __asm__("s_0835f55c");
-extern const char s_cv_hci[] __asm__("s_0835f58c");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_cv_send[] __asm__("s_0835f5dc");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_CreateRespHeader(void *req, struct Gcf **resp) __asm__("FUN_080489a0");
-int GCFStruct_AppendStringFV(struct Gcf *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_CreateRespHeader(void *req, struct Gcf **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_AppendStringFV(struct Gcf *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int BssGap_RespCommon(struct Gcf **gcf, const char *error) __asm__("FUN_081aa30c");
 int BSS_CreateResp(void *req, struct Gcf **resp, void (*cb)(void *ud), void *ctx, int sec, void **timer) __asm__("FUN_081a8fd4");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
@@ -65,43 +43,48 @@ static void BusyVersionGet(struct BssGap *g, void *req)
 {
     struct Gcf *resp = 0;
     if (GCFStruct_CreateRespHeader(req, &resp) != 0)
-        CDispatcher_SendError2Router(g->owner, s_bv_create);
-    else if (GCFStruct_AppendStringFV(g->version.call, s_sw_version, s_empty) != 0)
-        CDispatcher_SendError2Router(g->owner, s_bv_sw);
-    else if (GCFStruct_AppendStringFV(g->version.call, s_stack_manufacturer, s_empty) != 0)
-        CDispatcher_SendError2Router(g->owner, s_bv_stack_man);
-    else if (GCFStruct_AppendStringFV(g->version.call, s_stack_sw_version, s_empty) != 0)
-        CDispatcher_SendError2Router(g->owner, s_bv_stack_sw);
-    else if (GCFStruct_AppendStringFV(g->version.call, s_baseband_hw_version, s_empty) != 0)
-        CDispatcher_SendError2Router(g->owner, s_bv_bb_hw);
-    else if (GCFStruct_AppendStringFV(g->version.call, s_baseband_sw_version, s_empty) != 0)
-        CDispatcher_SendError2Router(g->owner, s_bv_bb_sw);
-    else if (!BssGap_RespCommon(&resp, s_GAP_ERROR_BUSY))
-        CDispatcher_SendError2Router(g->owner, s_bv_common);
+        CDispatcher_SendError2Router(g->owner, "BusyVersionGet(): GCFStruct_CreateRespHeader() failed.");
+    else if (GCFStruct_AppendStringFV(g->version.call, "sw_version", "") != 0)
+        CDispatcher_SendError2Router(g->owner,
+            "BusyVersionGet(): GCFStruct_AppendStringFV() for GCF parameter 'sw_version' failed.");
+    else if (GCFStruct_AppendStringFV(g->version.call, "stack_manufacturer", "") != 0)
+        CDispatcher_SendError2Router(g->owner,
+            "BusyVersionGet(): GCFStruct_AppendStringFV() for GCF parameter 'stack_manufacturer' failed.");
+    else if (GCFStruct_AppendStringFV(g->version.call, "stack_sw_version", "") != 0)
+        CDispatcher_SendError2Router(g->owner,
+            "BusyVersionGet(): GCFStruct_AppendStringFV() for GCF parameter 'stack_sw_version' failed.");
+    else if (GCFStruct_AppendStringFV(g->version.call, "baseband_hw_version", "") != 0)
+        CDispatcher_SendError2Router(g->owner,
+            "BusyVersionGet(): GCFStruct_AppendStringFV() for GCF parameter 'baseband_hw_version' failed.");
+    else if (GCFStruct_AppendStringFV(g->version.call, "baseband_sw_version", "") != 0)
+        CDispatcher_SendError2Router(g->owner,
+            "BusyVersionGet(): GCFStruct_AppendStringFV() for GCF parameter 'baseband_sw_version' failed.");
+    else if (!BssGap_RespCommon(&resp, "BSS_GAP_ERROR_BUSY"))
+        CDispatcher_SendError2Router(g->owner, "BusyVersionGet(): RespCommon() failed.");
 }
 
 int BssGap_CallVersionGetCB(struct BssGap *g, void *req)
 {
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_cv_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallVersionGetCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(g->owner, s_cv_inval_call);
+        CDispatcher_SendError2Router(g->owner, "CallVersionGetCB(): invalid system call handle.");
     else if (g->version.call != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_cv_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallVersionGetCB(): system call already busy.");
         BusyVersionGet(g, req);
     } else if (!BSS_CreateResp(req, &g->version.call, BssGap_TimeoutVersionGet, g, 10, &g->version.timer))
-        CDispatcher_SendError2Router(g->owner, s_cv_create);
+        CDispatcher_SendError2Router(g->owner, "CallVersionGetCB(): BSS_CreateResp() failed.");
     else if (g->state == 1) {
-        CDispatcher_SendError2Router(g->owner, s_cv_hci);
-        BssGap_RespVersionGet(s_GAP_ERROR_STATE, s_empty, s_empty, s_empty, s_empty, s_empty);
+        CDispatcher_SendError2Router(g->owner, "CallVersionGetCB(): BSS openend to receive HCI commands.");
+        BssGap_RespVersionGet("BSS_GAP_ERROR_STATE", "", "", "", "", "");
     } else {
         g->f20 = 1;
         g->versionMsg.fn = BssGap_ExecVersionGet;
         g->versionMsg.arg = g;
         if (!BSS_SendMsg(&g->versionMsg)) {
-            CDispatcher_SendError2Router(g->owner, s_cv_send);
-            BssGap_RespVersionGet(s_GAP_ERROR_DEFAULT, s_empty, s_empty, s_empty, s_empty, s_empty);
+            CDispatcher_SendError2Router(g->owner, "CallVersionGetCB(): BSS_SendMsg() failed.");
+            BssGap_RespVersionGet("BSS_GAP_ERROR_DEFAULT", "", "", "", "", "");
         }
     }
     BSS_Unlock();

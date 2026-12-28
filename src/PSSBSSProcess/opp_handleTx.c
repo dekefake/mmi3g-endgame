@@ -15,33 +15,28 @@ struct bssopp_rx {
 
 struct opp_codec {
     const char *name;
-    int pad[2];
+    void (*encode)();
+    void (*decode)();
 };
 
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
-int StarRec_PAL_MsgQueueReceive(void *q, struct bssopp_rx **msg) __asm__("FUN_08047adc");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
+int StarRec_PAL_MsgQueueReceive(void *q, struct bssopp_rx **msg) __asm__("MsgQueue_ReceiveMsg");
 void opp_handlePullstartEvent(struct bssopp_inst *inst, struct bssopp_rx *rx) __asm__("FUN_081c59e0");
-
-extern struct opp_codec opp_codecs[] __asm__("d_083b6028");
-extern const char msg_getStatusFailed[] __asm__("s_083799e0");
-extern const char msg_noData[] __asm__("s_08379a10");
-extern const char msg_receiveFailed[] __asm__("s_08379a34");
-extern const char msg_noMoreData[] __asm__("s_08379a64");
-extern const char msg_encodeFailed[] __asm__("s_08379a8c");
-extern const char msg_callocFailed[] __asm__("s_08379ac4");
-extern const char key_data[] __asm__("s_08379900");
-extern const char key_order[] __asm__("s_08379908");
-extern const char msg_appendFailed[] __asm__("s_08379afc");
-extern const char key_error[] __asm__("s_0837994c");
-extern const char READ_ERROR_DATA_LEAK[] __asm__("s_08379b34");
-extern const char msg_leakSendFailed[] __asm__("s_08379b4c");
-extern const char READ_ERROR_NONE[] __asm__("s_08379954");
-extern const char msg_noneSendFailed[] __asm__("s_08379b7c");
-extern const char msg_invalid[] __asm__("s_08379bb4");
 
 int opp_handleDone(struct bssopp_inst *inst) __asm__("FUN_081c5bac");
 
 int opp_handleTx(struct bssopp_inst *inst) __asm__("FUN_081c5c74");
+
+void StarRec_NoneCodecEncode();
+void StarRec_NoneCodecDecode();
+void StarRec_HexCodecEncode();
+void StarRec_HexCodecDecode();
+
+struct opp_codec opp_codecs[] __asm__("d_083b6028") = {
+    { "CODEC_NONE", StarRec_NoneCodecEncode, StarRec_NoneCodecDecode },
+    { "CODEC_HEX", StarRec_HexCodecEncode, StarRec_HexCodecDecode },
+    { 0 },
+};
 
 int opp_handleTx(struct bssopp_inst *inst)
 {
@@ -56,15 +51,15 @@ int opp_handleTx(struct bssopp_inst *inst)
     char *buf;
 
     if (MsgQueue_GetStatus(inst->queue, &st) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_getStatusFailed);
+        CDispatcher_SendError2Router(m->owner, "opp_handleTx(): MsgQueue_GetStatus() failed.");
         ret = 1;
     }
     if (st.count == 0) {
         if (inst->pad1 == 0)
             return opp_handleDone(inst);
-        CDispatcher_SendInfo2Router(m->owner, msg_noData);
+        CDispatcher_SendInfo2Router(m->owner, "opp_handleTx() : no data available.");
     } else if (StarRec_PAL_MsgQueueReceive(inst->queue, &rx) != 0) {
-        CDispatcher_SendError2Router(m->owner, msg_receiveFailed);
+        CDispatcher_SendError2Router(m->owner, "opp_handleTx() : MsgQueue_ReceiveMsg() failed.");
         ret = 1;
     } else {
         if (st.count + 6 < st.max && inst->rxRet == 0 && inst->pad1 == 1) {
@@ -76,42 +71,42 @@ int opp_handleTx(struct bssopp_inst *inst)
             if (rx->type != 4) {
                 opp_handlePullstartEvent(inst, rx);
                 if (MsgQueue_GetStatus(inst->queue, &st) != 0) {
-                    CDispatcher_SendError2Router(m->owner, msg_getStatusFailed);
+                    CDispatcher_SendError2Router(m->owner, "opp_handleTx(): MsgQueue_GetStatus() failed.");
                     return 1;
                 }
                 if (st.count > 0) {
                     if (StarRec_PAL_MsgQueueReceive(inst->queue, &rx) != 0) {
-                        CDispatcher_SendError2Router(m->owner, msg_receiveFailed);
+                        CDispatcher_SendError2Router(m->owner, "opp_handleTx() : MsgQueue_ReceiveMsg() failed.");
                         return 1;
                     }
                 } else {
-                    CDispatcher_SendInfo2Router(m->owner, msg_noMoreData);
+                    CDispatcher_SendInfo2Router(m->owner, "opp_handleTx() : no more data 2 send.");
                     return ret;
                 }
             }
                 codec = opp_codecs[inst->codec].name;
             if (StarRec_StrCodecMgrEncode(m->codec, codec, rx->data, rx->len, 0, &len) != 0) {
-                CDispatcher_SendError2Router(m->owner, msg_encodeFailed);
+                CDispatcher_SendError2Router(m->owner, "opp_handleTx() : StarRec_StrCodecMgrEncode() failed.");
                 ret = 1;
             } else if ((buf = internStarRec_PAL_calloc(len + 1, 1)) == 0) {
-                CDispatcher_SendError2Router(m->owner, msg_callocFailed);
+                CDispatcher_SendError2Router(m->owner, "opp_handleTx() : StarRec_PAL_calloc(GCFString) failed.");
                 ret = 1;
             } else if (StarRec_StrCodecMgrEncode(m->codec, codec, rx->data, rx->len, buf, &len) != 0) {
-                CDispatcher_SendError2Router(m->owner, msg_encodeFailed);
+                CDispatcher_SendError2Router(m->owner, "opp_handleTx() : StarRec_StrCodecMgrEncode() failed.");
                 internStarRec_PAL_free(buf);
                 ret = 1;
             } else {
-                if (GCFStruct_AppendStringFV(resp, key_data, buf) != 0
-                    || GCFStruct_AppendIntFV(resp, key_order, inst->order++) != 0) {
-                    CDispatcher_SendError2Router(m->owner, msg_appendFailed);
+                if (GCFStruct_AppendStringFV(resp, "data", buf) != 0
+                    || GCFStruct_AppendIntFV(resp, "order", inst->order++) != 0) {
+                    CDispatcher_SendError2Router(m->owner, "opp_handleTx() : GCFStruct_AppendStringFV(data) failed.");
                     ret = 1;
                 } else if (len - 1 != StarRec_PAL_strlen(buf)) {
-                    if (opp_sendGCFResp(&m->owner, resp, key_error, READ_ERROR_DATA_LEAK) != 0) {
-                        CDispatcher_SendError2Router(m->owner, msg_leakSendFailed);
+                    if (opp_sendGCFResp(&m->owner, resp, "error", "READ_ERROR_DATA_LEAK") != 0) {
+                        CDispatcher_SendError2Router(m->owner, "opp_handleTx() : BssIrmc__SendGCFResp() failed.");
                         ret = 1;
                     }
-                } else if (opp_sendGCFResp(&m->owner, resp, key_error, READ_ERROR_NONE) != 0) {
-                    CDispatcher_SendError2Router(m->owner, msg_noneSendFailed);
+                } else if (opp_sendGCFResp(&m->owner, resp, "error", "READ_ERROR_NONE") != 0) {
+                    CDispatcher_SendError2Router(m->owner, "ERROR opp_handleTx(): BssIrmc__SendGCFResp() failed.");
                     ret = 1;
                 } else
                     inst->pending = 0;
@@ -126,7 +121,7 @@ int opp_handleTx(struct bssopp_inst *inst)
             internStarRec_PAL_free(rx);
             rx = 0;
         } else {
-            CDispatcher_SendError2Router(m->owner, msg_invalid);
+            CDispatcher_SendError2Router(m->owner, "BssIrmc__WT_CB_Read(): data in queue invalid.");
             ret = 1;
         }
     }

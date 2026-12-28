@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-unit-at-a-time -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-unit-at-a-time */
 int StarRec_UTF8_strnlen(const char *s, unsigned int size);
 char *StarRec_UTF8_strncpy(char *dst, const char *src, unsigned int n);
 char *StarRec_PAL_strncat(char *dst, const char *src, unsigned int n);

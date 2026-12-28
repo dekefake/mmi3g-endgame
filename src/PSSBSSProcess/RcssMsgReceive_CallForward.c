@@ -1,7 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
 struct RcssNode {
     struct RcssNode *next;
@@ -25,37 +28,21 @@ struct RcssCallForward {
 };
 
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name) __asm__("FUN_08107b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
-int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("FUN_080492d0");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
+int GCFStruct_CountListElements(struct RcssNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int RcssMsgReceive_CallForward(struct RcssSrv *s, struct RcssMsgIn *msg) __asm__("FUN_0810b0f0");
 
-extern const struct RcssEnum Rcss_cfReasonEnum[] __asm__("d_083040f0");
-extern const char id_cfState[] __asm__("s_082f7648");
-extern const char id_cfClass[] __asm__("s_082f9ac0");
-extern const char id_cfNumber[] __asm__("s_082f6b90");
-extern const char id_cfType[] __asm__("s_082f9b20");
-extern const char id_cfTime[] __asm__("s_082f9fd8");
-extern const char msg_cfInvalid[] __asm__("s_082f9e04");
-extern const char msg_cfReasonGet[] __asm__("s_082f9e34");
-extern const char msg_cfEmpty[] __asm__("s_082f9e90");
-extern const char msg_cfClassGet[] __asm__("s_082f9ed0");
-extern const char msg_cfNumberGet[] __asm__("s_082f9f24");
-extern const char msg_cfTypeGet[] __asm__("s_082f9f80");
-extern const char msg_cfTimeGet[] __asm__("s_082f9fe4");
-extern const char msg_cfStateCount[] __asm__("s_082fa03c");
-extern const char msg_cfReasonCount[] __asm__("s_082fa08c");
-extern const char msg_cfReasonSize[] __asm__("s_082fa0dc");
-extern const char msg_cfClassCount[] __asm__("s_082fa128");
-extern const char msg_cfClassSize[] __asm__("s_082fa178");
-extern const char msg_cfNumberCount[] __asm__("s_082fa1c4");
-extern const char msg_cfNumberSize[] __asm__("s_082fa214");
-extern const char msg_cfTypeCount[] __asm__("s_082fa260");
-extern const char msg_cfTypeSize[] __asm__("s_082fa2b0");
-extern const char msg_cfTimeCount[] __asm__("s_082fa2fc");
-extern const char msg_cfTimeSize[] __asm__("s_082fa34c");
-extern const char msg_cfResp[] __asm__("s_082fa398");
+const struct RcssEnum Rcss_cfReasonEnum[] __asm__("d_083040f0") = {
+    { 0, "UNCONDITIONAL" },
+    { 1, "BUSY" },
+    { 2, "NO_REPLY" },
+    { 3, "NOT_REACHABLE" },
+    { 4, "ALL" },
+    { 5, "ALL_CONDITIONAL" },
+    { 0 },
+};
 
 int RcssMsgReceive_CallForward(struct RcssSrv *s, struct RcssMsgIn *msg)
 {
@@ -73,96 +60,113 @@ int RcssMsgReceive_CallForward(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_cfInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_CallForward(): invalid message.");
         ok = 0;
     }
     if (ok != 0) {
-        if (GCFStruct_GetNextFV4Name(msg->root, id_cfState, &stateL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "state_list", &stateL) != 0) {
             if (msg->type == 4) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cfReasonGet);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): GCFStruct_GetNextFV4Name (CALLFORWARD_REASON_LIST) failed.");
                 ok = 0;
             } else {
                 if (s != 0)
-                    CDispatcher_SendInfo2Router(s->owner, msg_cfEmpty);
+                    CDispatcher_SendInfo2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): Assuming to be an empty response.");
                 return 3;
             }
         }
-        if (GCFStruct_GetNextFV4Name(msg->root, id_cfClass, &classL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "class_list", &classL) != 0) {
             if (s != 0)
-                CDispatcher_SendInfo2Router(s->owner, msg_cfClassGet);
+                CDispatcher_SendInfo2Router(s->owner,
+                    "RcssMsgReceive_CallForward(): GCFStruct_GetNextFV4Name (CALL_SS_CLASS_LIST) failed.");
         }
-        if (GCFStruct_GetNextFV4Name(msg->root, id_cfNumber, &numberL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "number_list", &numberL) != 0) {
             if (s != 0)
-                CDispatcher_SendInfo2Router(s->owner, msg_cfNumberGet);
+                CDispatcher_SendInfo2Router(s->owner,
+                    "RcssMsgReceive_CallForward(): GCFStruct_GetNextFV4Name (CALLFORWARD_NUMBER_LIST) failed.");
         }
-        if (GCFStruct_GetNextFV4Name(msg->root, id_cfType, &typeL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "type_list", &typeL) != 0) {
             if (s != 0)
-                CDispatcher_SendInfo2Router(s->owner, msg_cfTypeGet);
+                CDispatcher_SendInfo2Router(s->owner,
+                    "RcssMsgReceive_CallForward(): GCFStruct_GetNextFV4Name (CALLFORWARD_TYPE_LIST) failed.");
         }
-        if (GCFStruct_GetNextFV4Name(msg->root, id_cfTime, &timeL) != 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "time_list", &timeL) != 0) {
             if (s != 0)
-                CDispatcher_SendInfo2Router(s->owner, msg_cfTimeGet);
+                CDispatcher_SendInfo2Router(s->owner,
+                    "RcssMsgReceive_CallForward(): GCFStruct_GetNextFV4Name (CALLFORWARD_TIME_LIST) failed.");
         }
     }
     if (ok != 0) {
         if (GCFStruct_CountListElements(stateL, &nState) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_cfStateCount);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgReceive_CallForward(): GCFStruct_CountListElements(pStateList) failed.");
             ok = 0;
         }
         if (reasonL != 0) {
             if (GCFStruct_CountListElements(reasonL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cfReasonCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): GCFStruct_CountListElements(pReasonList) failed.");
                 ok = 0;
             } else if (nState != n) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cfReasonSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): List sizes are not identical --> pReasonList.");
                 ok = 0;
             }
         }
         if (classL != 0) {
             if (GCFStruct_CountListElements(classL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cfClassCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): GCFStruct_CountListElements(pClassList) failed.");
                 ok = 0;
             } else if (nState != n) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cfClassSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): List sizes are not identical --> pClassList.");
                 ok = 0;
             }
         }
         if (numberL != 0) {
             if (GCFStruct_CountListElements(numberL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cfNumberCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): GCFStruct_CountListElements(pNumberList) failed.");
                 ok = 0;
             } else if (nState != n) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cfNumberSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): List sizes are not identical --> pNumberList.");
                 ok = 0;
             }
         }
         if (typeL != 0) {
             if (GCFStruct_CountListElements(typeL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cfTypeCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): GCFStruct_CountListElements(pTypeList) failed.");
                 ok = 0;
             } else if (nState != n) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cfTypeSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): List sizes are not identical --> pTypeList.");
                 ok = 0;
             }
         }
         if (timeL != 0) {
             if (GCFStruct_CountListElements(timeL, &n) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cfTimeCount);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): GCFStruct_CountListElements(pTimeList) failed.");
                 ok = 0;
             } else if (nState != n) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cfTimeSize);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): List sizes are not identical --> pTimeList.");
                 ok = 0;
             }
         }
@@ -207,7 +211,8 @@ int RcssMsgReceive_CallForward(struct RcssSrv *s, struct RcssMsgIn *msg)
             }
             if (GRemote_onSendResp(s->grc, 0x95, &e, 0) == 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_cfResp);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_CallForward(): GRemote_onSendResp (GREMOTE_CMD_CallForwardResponse) failed.");
                 ok = 0;
             }
         }

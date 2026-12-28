@@ -12,15 +12,6 @@ int GRemoteCtrl_SendCmd(struct GRemoteCtrl *grc, unsigned int cmd, const void *d
 int AT_Result(struct ATCtx *at, int rc) __asm__("FUN_08114cec");
 int RcssAddrBookParse_CfgWnd(struct ATCtx *at, void *args) __asm__("FUN_08117c2c");
 
-extern const char msg_abcwMode[] __asm__("s_08305cf4");
-extern const char msg_abcwType[] __asm__("s_08305d38");
-extern const char msg_abcwFilter[] __asm__("s_08305d7c");
-extern const char msg_abcwSort[] __asm__("s_08305dc8");
-extern const char msg_abcwWindowSize[] __asm__("s_08305e14");
-extern const char msg_abcwPreSize[] __asm__("s_08305e5c");
-extern const char msg_abcwSearchSize[] __asm__("s_08305eac");
-extern const char msg_abcwCommand[] __asm__("s_08305efc");
-
 int RcssAddrBookParse_CfgWnd(struct ATCtx *at, void *args)
 {
     unsigned int cfg[7];
@@ -34,41 +25,50 @@ int RcssAddrBookParse_CfgWnd(struct ATCtx *at, void *args)
     AT_ParamCount(args, &n);
     if ((rc = AT_ParamInt(args, 0, &cfg[0])) != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abcwMode);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_CfgWnd: ATCParserParam_GetUInt (nMode) failed.");
         ok = 0;
     } else if ((rc = AT_ParamInt(args, 1, &cfg[1])) != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abcwType);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_CfgWnd: ATCParserParam_GetUInt (nType) failed.");
         ok = 0;
     } else if ((rc = AT_ParamInt(args, 2, &cfg[2])) != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abcwFilter);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_CfgWnd: ATCParserParam_GetUInt (nFilterCriterion) failed.");
         ok = 0;
     } else if ((rc = AT_ParamInt(args, 3, &cfg[3])) != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abcwSort);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_CfgWnd: ATCParserParam_GetUInt (nSortCriterion) failed.");
         ok = 0;
     } else if ((rc = AT_ParamInt(args, 4, &cfg[4])) != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abcwWindowSize);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_CfgWnd: ATCParserParam_GetUInt (nWindowSize) failed.");
         ok = 0;
     } else if (n <= 5) {
         if (GRemoteCtrl_SendCmd(grc, 75, cfg, 0) == 0) {
             if (grc != 0)
-                CDispatcher_SendError2Router(grc->owner->owner, msg_abcwCommand);
+                CDispatcher_SendError2Router(grc->owner->owner,
+                    "RcssAddrBookParse_CfgWnd: GRemote_onParserCommand failed.");
             ok = 0;
         }
     } else if ((rc = AT_ParamInt(args, 5, &cfg[5])) != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abcwPreSize);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_CfgWnd: ATCParserParam_GetUInt (nSearchWindowPreSize) failed.");
         ok = 0;
     } else if ((rc = AT_ParamInt(args, 6, &cfg[6])) != 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abcwSearchSize);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_CfgWnd: ATCParserParam_GetUInt (nSearchWindowSize) failed.");
         ok = 0;
     } else if (GRemoteCtrl_SendCmd(grc, 76, cfg, 0) == 0) {
         if (grc != 0)
-            CDispatcher_SendError2Router(grc->owner->owner, msg_abcwCommand);
+            CDispatcher_SendError2Router(grc->owner->owner,
+                "RcssAddrBookParse_CfgWnd: GRemote_onParserCommand failed.");
         ok = 0;
     }
     if (rc == 0 && (ok ^ 1))

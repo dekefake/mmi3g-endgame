@@ -1,14 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "a2dpconn.h"
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int StarRec_PAL_MutexInit(void **m) __asm__("FUN_08048380");
-int StarRec_PAL_SemaInit(void **s, int n) __asm__("FUN_08047120");
-int StarRec_PAL_MutexDeInit(void **m) __asm__("FUN_08046924");
-int StarRec_PAL_SemaDeInit(void **s) __asm__("FUN_080480a8");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int StarRec_PAL_MutexInit(void **m) __asm__("StarRec_PAL_MutexInit");
+int StarRec_PAL_SemaInit(void **s, int n) __asm__("StarRec_PAL_SemaInit");
+int StarRec_PAL_MutexDeInit(void **m) __asm__("StarRec_PAL_MutexDeInit");
+int StarRec_PAL_SemaDeInit(void **s) __asm__("StarRec_PAL_SemaDeInit");
 
-extern int a2dp_sinkCount __asm__("d_083b7075+3");
-extern struct a2dp_decoder *a2dp_sinks __asm__("d_083b7075+7");
+extern int a2dp_sinkCount __asm__("d_083b7078");
+extern struct a2dp_decoder *a2dp_sinks __asm__("d_083b707c");
 
 static void a2dp_sinkSetup(struct a2dp_decoder *d)
 {

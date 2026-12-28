@@ -23,26 +23,12 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_address[] __asm__("s_0835eeb4");
-extern const char s_inval_comp[] __asm__("s_08364288");
-extern const char s_inval_call[] __asm__("s_083642b8");
-extern const char s_busy[] __asm__("s_083642ec");
-extern const char s_conn_busy[] __asm__("s_0836431c");
-extern const char s_disc_busy[] __asm__("s_0836435c");
-extern const char s_reset[] __asm__("s_083643a0");
-extern const char s_create[] __asm__("s_083643e8");
-extern const char s_hci[] __asm__("s_08364418");
-extern const char s_getstring[] __asm__("s_08364454");
-extern const char s_toolong[] __asm__("s_083644a4");
-extern const char s_sendmsg[] __asm__("s_083644dc");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
@@ -61,40 +47,41 @@ int BssGap_CallDeviceRemoveCB(struct BssGap *g, void *req)
 
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallDeviceRemoveCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(g->owner, s_inval_call);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceRemoveCB(): invalid system call handle.");
     else if (g->rmReq != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallDeviceRemoveCB(): system call already busy.");
         BssGap_BusyCommon(req);
     } else if (g->svcConnReq != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_conn_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallDeviceRemoveCB(): system call BSS_GAP_ServiceConnect busy.");
         BssGap_BusyCommon(req);
     } else if (g->svcDiscReq != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_disc_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallDeviceRemoveCB(): system call BSS_GAP_ServiceDisconnect busy.");
         BssGap_BusyCommon(req);
     } else if (g->resetOngoing != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_reset);
+        CDispatcher_SendInfo2Router(g->owner, "CallDeviceRemoveCB(): stack reset ongoing caused by HCI fatal error .");
         BssGap_BusyCommon(req);
     } else if (BSS_CreateResp(req, &g->rmReq, BssGap_TimeoutDeviceRemove, g, 10, &g->rmTimer) == 0)
-        CDispatcher_SendError2Router(g->owner, s_create);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceRemoveCB(): BSS_CreateResp() failed.");
     else if (g->state == 1) {
-        CDispatcher_SendError2Router(g->owner, s_hci);
-        BssGap_RespDeviceRemove(s_GAP_ERROR_STATE);
-    } else if (GCFStruct_GetString(req, s_address, &addr) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_getstring);
-        BssGap_RespDeviceRemove(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceRemoveCB(): BSS openend to receive HCI commands.");
+        BssGap_RespDeviceRemove("BSS_GAP_ERROR_STATE");
+    } else if (GCFStruct_GetString(req, "address", &addr) != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallDeviceRemoveCB(): GCFStruct_GetString() for GCF parameter 'address' failed.");
+        BssGap_RespDeviceRemove("BSS_GAP_ERROR_DEFAULT");
     } else if (StarRec_PAL_strlen(addr) > 17) {
-        CDispatcher_SendError2Router(g->owner, s_toolong);
-        BssGap_RespDeviceRemove(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceRemoveCB(): GCF parameter 'address' too long.");
+        BssGap_RespDeviceRemove("BSS_GAP_ERROR_DEFAULT");
     } else {
         g->f20 = 1;
         StarRec_PAL_strcpy(g->rmAddr, addr);
         g->rmMsg.arg = g;
         g->rmMsg.fn = BssGap_ExecDeviceRemove;
         if (BSS_SendMsg(&g->rmMsg) == 0) {
-            CDispatcher_SendError2Router(g->owner, s_sendmsg);
-            BssGap_RespDeviceRemove(s_GAP_ERROR_DEFAULT);
+            CDispatcher_SendError2Router(g->owner, "CallDeviceRemoveCB(): BSS_SendMsg() failed.");
+            BssGap_RespDeviceRemove("BSS_GAP_ERROR_DEFAULT");
         }
     }
     BSS_Unlock();

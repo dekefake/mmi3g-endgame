@@ -3,19 +3,19 @@
 #include <stdlib.h>
 #include "iochar.h"
 
-extern void pmd_attr_init_x(pmd_attr_t *pmd) __asm__("FUN_0823af80");
-extern void pmd_attr_setmodes_x(pmd_attr_t *pmd, pm_power_mode_t mode, const pmd_mode_attr_t *modes, int nmodes) __asm__("FUN_0823b0e0");
-extern void pmd_attr_setpower_x(pmd_attr_t *pmd, pmd_setpower_t func, void *data) __asm__("FUN_0823afc0");
-extern int pmd_attach_x(const char *name, pmd_attr_t *pmd, const struct sigevent *event, mode_t mode) __asm__("FUN_0823ada0");
-extern int pm_valid_hdl_x(pm_hdl_t hdl) __asm__("FUN_0823abe0");
-extern int pmd_lock_exclusive_x(pmd_attr_t *pmd) __asm__("FUN_0823b140");
-extern int pmd_unlock_exclusive_x(pmd_attr_t *pmd) __asm__("FUN_0823b1e0");
+extern void pmd_attr_init_x(pmd_attr_t *pmd) __asm__("pmd_attr_init");
+extern void pmd_attr_setmodes_x(pmd_attr_t *pmd, pm_power_mode_t mode, const pmd_mode_attr_t *modes, int nmodes) __asm__("pmd_attr_setmodes");
+extern void pmd_attr_setpower_x(pmd_attr_t *pmd, pmd_setpower_t func, void *data) __asm__("pmd_attr_setpower");
+extern int pmd_attach_x(const char *name, pmd_attr_t *pmd, const struct sigevent *event, mode_t mode) __asm__("pmd_attach");
+extern int pm_valid_hdl_x(pm_hdl_t hdl) __asm__("pm_valid_hdl");
+extern int pmd_lock_exclusive_x(pmd_attr_t *pmd) __asm__("pmd_lock_exclusive");
+extern int pmd_unlock_exclusive_x(pmd_attr_t *pmd) __asm__("pmd_unlock_exclusive");
 pmd_mode_attr_t iochar_default_modes[] = {
 	{ PM_MODE_ACTIVE | _PM_MODE_DEVICE, 0, { 0x0fffffff } }
 };
 int iochar_pm_confirm(void *pmd);
-int pstore_create(TTYDEV *dev) __asm__("FUN_08239940");
-int pstore_restore_state(TTYDEV *dev) __asm__("FUN_08239bc0");
+int pstore_create(TTYDEV *dev);
+int pstore_restore_state(TTYDEV *dev);
 void set_fwd(TTYDEV *dev, int fwd);
 
 int iochar_init_power(TTYDEV *dev)

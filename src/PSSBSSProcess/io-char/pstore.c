@@ -2,9 +2,9 @@
 #include <string.h>
 #include "iochar.h"
 
-extern ps_handle_t *ps_obj_open_x(ps_objid_t *objid, uint32_t instance, size_t size, void *options, unsigned flags) __asm__("FUN_0823c280");
-extern int ps_obj_close_x(ps_handle_t *hdl, unsigned flags) __asm__("FUN_0823bda0");
-extern int ps_obj_unlink_x(ps_objid_t *objid, uint32_t instance, unsigned flags) __asm__("FUN_0823c3e0");
+extern ps_handle_t *ps_obj_open_x(ps_objid_t *objid, uint32_t instance, size_t size, void *options, unsigned flags) __asm__("ps_obj_open");
+extern int ps_obj_close_x(ps_handle_t *hdl, unsigned flags) __asm__("ps_obj_close");
+extern int ps_obj_unlink_x(ps_objid_t *objid, uint32_t instance, unsigned flags) __asm__("ps_obj_unlink");
 
 ps_handle_t *pstore_open(ps_objid_t *objid, TTYPSTORE *ps)
 {

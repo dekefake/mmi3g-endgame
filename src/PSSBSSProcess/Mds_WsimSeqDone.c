@@ -9,9 +9,6 @@ struct Mds {
     char smsseq[4];
 };
 
-extern char *Mds_SmsCmds[] __asm__("d_083b2c05+0x9cb");
-extern char *Mds_InfoCmds[] __asm__("d_083b2c05+0x9d7");
-
 int GPhoneSrv_SetParam17(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815aee0");
 int GPhoneSrv_SetParam7(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815ae9c");
 int FUN_081a588c(void *seq, char **cmds, void (*cb)(struct Mds *h), struct Mds *h, unsigned int delay, unsigned int timeout) __asm__("FUN_081a588c");
@@ -19,6 +16,14 @@ void Mds_InfoSeqDone(struct Mds *h) __asm__("FUN_08178a50");
 void Mds_SmsSeqDone(struct Mds *h) __asm__("FUN_08178ab0");
 
 void Mds_WsimSeqDone(struct Mds *h, int ok) __asm__("FUN_08178b50");
+
+char *Mds_SmsCmds[] __asm__("d_083b35d0") = {
+    "AT+CMGF=0\r", "AT+CPMS=\"SM\",\"SM\",\"SM\"\r", 0
+};
+
+char *Mds_InfoCmds[] __asm__("d_083b35dc") = {
+    "AT+CSCS=\"UCS2\"\r", "AT+CLIP=1\r", "AT+CCWA=1\r", "AT+VTD=0\r", 0
+};
 
 void Mds_WsimSeqDone(struct Mds *h, int ok)
 {

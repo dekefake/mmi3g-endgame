@@ -16,12 +16,10 @@ struct MotHfp15 {
     char cops[4];
 };
 
-extern const char s_08359248[] __asm__("s_08359248");
-
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
 int *GPhoneSrv_GetModel(struct GPhoneSrv *d) __asm__("FUN_0815b360");
 int FUN_081a2d48(void *c, char **line, int *status, struct GPhoneSrvOperIn *oper) __asm__("FUN_081a2d48");
 int GPhoneSrv_SetOperator(struct GPhoneSrv *s, struct GPhoneSrvOperIn *in) __asm__("FUN_0815c4b4");
@@ -36,7 +34,7 @@ void MotHfp15_UrcCops(struct MotHfp15 *h, char **line, int *status)
     char ext[5];
     char *p;
 
-    memcpy(ext, s_08359248, 5);
+    memcpy(ext, ".gif", 5);
     if (FUN_081a2d48(h->cops, line, status, &oper) == 0) {
         if (oper.mode != 0) {
             if (*GPhoneSrv_GetModel(h->srv) == 3) {

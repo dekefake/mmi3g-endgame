@@ -7,22 +7,27 @@ struct bt_step_event {
     unsigned char *f8;
     int pad[3];
 };
-
-extern int bt_discState __asm__("d_083b69c8");
-extern unsigned char *bt_discBuf __asm__("d_083b69cc");
-extern unsigned char *bt_discCur __asm__("d_083b69d0");
-extern int bt_discIdx __asm__("d_083b69d4");
-extern int bt_discCount __asm__("d_083b69d8");
-extern unsigned char *bt_discList __asm__("d_083b69dc");
-extern unsigned char bt_discCmd[3] __asm__("d_083b8754");
+unsigned char bt_discCmd[3] __asm__("d_083b8754");
 
 int btmgr_devCount(void) __asm__("FUN_08202b94");
 int btmgr_devList(unsigned char *list) __asm__("FUN_08202afc");
 unsigned short btmgr_handleByAddr(unsigned char *addr) __asm__("FUN_08202968");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
 
 int bt_stepDiscovery(int id) __asm__("FUN_081d6660");
+
+int bt_discState __asm__("d_083b69c8") = 0;
+
+unsigned char *bt_discBuf __asm__("d_083b69cc") = 0;
+
+unsigned char *bt_discCur __asm__("d_083b69d0") = 0;
+
+int bt_discIdx __asm__("d_083b69d4") = 0;
+
+int bt_discCount __asm__("d_083b69d8") = 0;
+
+unsigned char *bt_discList __asm__("d_083b69dc") = 0;
 
 int bt_stepDiscovery(int id)
 {

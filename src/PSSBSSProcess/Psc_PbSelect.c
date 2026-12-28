@@ -38,11 +38,9 @@ struct Psc {
     char cmd[4];
 };
 
-extern const char s_cpbs[] __asm__("s_08357b9c");
-
 const char *Psc_StorageName(unsigned int storage) __asm__("FUN_08180794");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 void Psc_PbSelectStep(void *d, unsigned int status) __asm__("FUN_081811fc");
 int GPhoneTask_Add(void *l, void *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
 
@@ -61,7 +59,7 @@ void Psc_PbSelect(struct Psc *d, struct GPhoneReq *req)
         if (s->job.list == 0) {
             param->type = 12;
             s->step = 0;
-            StarRec_PAL_sprintf(d->cmd, s_cpbs, name);
+            StarRec_PAL_sprintf(d->cmd, "AT+CPBS=\"%s\"\r", name);
             s->job.cmd = d->cmd;
             s->job.cb = Psc_PbSelectStep;
             GPhoneTask_Add(d->tasks, &d->seq.job, 10, 0, 3000);

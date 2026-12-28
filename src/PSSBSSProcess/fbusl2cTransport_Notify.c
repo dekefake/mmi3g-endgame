@@ -73,14 +73,23 @@ struct fbusCode {
 };
 
 int UTF16_To_UTF8(const char *src, int len, char *dst, int max) __asm__("UTF16_To_UTF8");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
 char *Sms_StrToUpper(char *s) __asm__("FUN_0815aa8c");
 
-extern struct fbusCode fbus_codes[] __asm__("d_083a07c8");
-
 void fbusl2cTransport_Notify(struct fbusEvent *ev, struct fbusl2cTransport *t) __asm__("FUN_080c1bdc");
+
+struct fbusCode fbus_codes[] __asm__("d_083a07c8") = {
+    { "NOKIA 6230", 5 },
+    { "NOKIA 6310I", 9 },
+    { "NOKIA 6310", 10 },
+    { "NOKIA 6650", 13 },
+    { "NOKIA 6810", 16 },
+    { "NOKIA 6820", 17 },
+    { "NOKIA 7600", 19 },
+    { 0 },
+};
 
 void fbusl2cTransport_Notify(struct fbusEvent *ev, struct fbusl2cTransport *t)
 {

@@ -90,9 +90,9 @@ void MuxChan_FreeBuf(struct MuxBuf *b) __asm__("FUN_0815d5a8");
 void MuxChan_Init(struct MuxChan *c, unsigned int maxlen) __asm__("FUN_0815d338");
 void MuxList_Flush(struct MuxList *l) __asm__("FUN_0815d7d8");
 void MuxChan_Destroy(struct MuxChan **pc) __asm__("FUN_0815d82c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 void MuxParser_Reset(void *p) __asm__("FUN_0815ce28");
 

@@ -13,25 +13,17 @@ struct RcSrv {
     char dnlQueue[4];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int MsgQ_Put(void *q, const void *msg) __asm__("FUN_08159514");
 int sRemoteCtrl_Flush(struct RcSrv *s) __asm__("FUN_080ff074");
 int RemoteCtrl_WriteFuncExt(struct RcSrv *s, const void *data, unsigned int len, int dnl) __asm__("FUN_080ff3c8");
 int RemoteCtrl_WriteFunc(struct RcSrv *s, const void *data, unsigned int len) __asm__("FUN_080ff52c");
-
-extern const char msg_wfNoData[] __asm__("s_082ee040");
-extern const char msg_wfMutexWait[] __asm__("s_082ee074");
-extern const char msg_wfCalloc[] __asm__("s_082ee0b0");
-extern const char msg_wfMemcpy[] __asm__("s_082ee0e8");
-extern const char msg_wfDnlQueue[] __asm__("s_082ee124");
-extern const char msg_wfQueue[] __asm__("s_082ee158");
-extern const char msg_wfMutexSignal[] __asm__("s_082ee188");
 
 int RemoteCtrl_WriteFuncExt(struct RcSrv *s, const void *data, unsigned int len, int dnl)
 {
@@ -42,29 +34,29 @@ int RemoteCtrl_WriteFuncExt(struct RcSrv *s, const void *data, unsigned int len,
     StarRec_PAL_memset(&msg, 0, 8);
     if (s != 0) {
         if (data == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_wfNoData);
+            CDispatcher_SendError2Router(s->owner, "ERROR RemoteCtrl_WriteFuncExt(): No data to sent!");
             failed = 1;
         } else if (StarRec_PAL_MutexWait(s->mutex) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_wfMutexWait);
+            CDispatcher_SendError2Router(s->owner, "RemoteCtrl_WriteFuncExt(): StarRec_PAL_MutexWait() failed.");
             failed = 1;
         } else {
             msg.data = internStarRec_PAL_calloc(len, 1);
             if (msg.data == 0) {
                 failed = 1;
-                CDispatcher_SendError2Router(s->owner, msg_wfCalloc);
+                CDispatcher_SendError2Router(s->owner, "RemoteCtrl_WriteFuncExt(): StarRec_PAL_calloc() failed.");
             } else {
                 msg.len = len;
                 if (StarRec_PAL_memcpy(msg.data, data, len) == 0) {
                     failed = 1;
-                    CDispatcher_SendError2Router(s->owner, msg_wfMemcpy);
+                    CDispatcher_SendError2Router(s->owner, "RemoteCtrl_WriteFuncExt(): StarRec_PAL_memcpy () failed.");
                 } else if (dnl != 0) {
                     if (MsgQ_Put(s->dnlQueue, &msg) != 0) {
-                        CDispatcher_SendError2Router(s->owner, msg_wfDnlQueue);
+                        CDispatcher_SendError2Router(s->owner, "RemoteCtrl_WriteFuncExt(): Write.DnlQueue failed.");
                         failed = 1;
                         internStarRec_PAL_free(msg.data);
                     }
                 } else if (MsgQ_Put(s->queue, &msg) != 0) {
-                    CDispatcher_SendError2Router(s->owner, msg_wfQueue);
+                    CDispatcher_SendError2Router(s->owner, "RemoteCtrl_WriteFuncExt(): Write.Queue failed.");
                     failed = 1;
                     internStarRec_PAL_free(msg.data);
                 }
@@ -72,7 +64,8 @@ int RemoteCtrl_WriteFuncExt(struct RcSrv *s, const void *data, unsigned int len,
             }
             if (StarRec_PAL_MutexSignal(s->mutex) != 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_wfMutexSignal);
+                    CDispatcher_SendError2Router(s->owner,
+                        "RemoteCtrl_WriteFuncExt(): StarRec_PAL_MutexSignal() failed.");
                 failed = 1;
             }
         }

@@ -1,14 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int GCFStruct_AppendStringListFV(void *list, char *s) __asm__("FUN_08046a3c");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
-
-extern const char msg_invalid_param[] __asm__("s_082ab444");
-extern const char key_event_list[] __asm__("s_082ab498");
-extern const char msg_initList_failed[] __asm__("s_082ab4a4");
-extern const char msg_append_failed[] __asm__("s_082ab500");
-extern const char msg_appendList_failed[] __asm__("s_082ab558");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int GCFStruct_AppendStringListFV(void *list, char *s) __asm__("GCFStruct_AppendStringListFV");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
 
 struct SMS {
     void *owner;
@@ -35,18 +29,22 @@ int sSMS_PhoneRegisterEvents_callDataComposeFunc(void *pCallGCFStruct, void *pDa
         ret = 2;
     else if (pCallGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pReq->m->owner, msg_invalid_param);
-    } else if (GCFStruct_InitListFV(&list, key_event_list) != 0) {
+        CDispatcher_SendError2Router(pReq->m->owner,
+            "sSMS_PhoneRegisterEvents_callDataComposeFunc(), invalid parameter \"pCallGCFStruct\".");
+    } else if (GCFStruct_InitListFV(&list, "event_list") != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->m->owner, msg_initList_failed);
+        CDispatcher_SendError2Router(pReq->m->owner,
+            "sSMS_PhoneRegisterEvents_callDataComposeFunc(), GCFStruct_InitListFV(event_list) failed.");
     } else if (GCFStruct_AppendFV(pCallGCFStruct, list) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->m->owner, msg_append_failed);
+        CDispatcher_SendError2Router(pReq->m->owner,
+            "sSMS_PhoneRegisterEvents_callDataComposeFunc(), GCFStruct_AppendFV(event_list) failed.");
     } else {
         for (i = 0; i < pReq->count; i++) {
             if (GCFStruct_AppendStringListFV(list, pReq->events[i]) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(pReq->m->owner, msg_appendList_failed);
+                CDispatcher_SendError2Router(pReq->m->owner,
+                    "sSMS_PhoneRegisterEvents_callDataComposeFunc(), GCFStruct_AppendStringListFV(event_list) failed.");
             }
         }
     }

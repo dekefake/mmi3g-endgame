@@ -3,11 +3,6 @@
 
 int RcssMsgReceive_GetMissedCalls(struct RcssSrv *s, void *msg) __asm__("FUN_0810c768");
 
-extern const char id_mcCount[] __asm__("s_082f75f4");
-extern const char msg_mcInvalid[] __asm__("s_082fbd70");
-extern const char msg_mcCount[] __asm__("s_082fbda4");
-extern const char msg_mcResp[] __asm__("s_082fbdf8");
-
 int RcssMsgReceive_GetMissedCalls(struct RcssSrv *s, void *msg)
 {
     int *count = 0;
@@ -16,15 +11,17 @@ int RcssMsgReceive_GetMissedCalls(struct RcssSrv *s, void *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_mcInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_GetMissedCalls(): invalid message.");
         ok = 0;
-    } else if (GCFStruct_GetInteger(msg, id_mcCount, &count) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_mcCount);
+    } else if (GCFStruct_GetInteger(msg, "count", &count) != 0) {
+        CDispatcher_SendError2Router(s->owner,
+            "RcssMsgReceive_GetMissedCalls(): GCFStruct_GetInteger(MISSEDCALLS_COUNT) failed.");
         ok = 0;
     } else {
         s->grc->data.missedCalls = *count;
         if (GRemote_onSendResp(s->grc, 110, count, 0) == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_mcResp);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_GetMissedCalls(): GRemote_onSendResp (GREMOTE_CMD_MissedCallsState) failed.");
             ok = 0;
         }
     }

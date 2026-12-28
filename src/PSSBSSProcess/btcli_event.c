@@ -34,16 +34,19 @@ struct btcli_sev {
 
 struct btcli_chEv;
 
-extern struct btcli_svc btcli_svc __asm__("d_083c1680");
-extern const unsigned char btcli_uuids[] __asm__("d_08390188");
+struct btcli_svc btcli_svc __asm__("d_083c1680");
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 struct btcli *btcli_find(char *h) __asm__("FUN_0820c7d8");
 int btcli_svcSearch(struct btcli_svc *s, unsigned char a) __asm__("FUN_081f86f8");
 int sdp_parse(struct btcli_svc *s) __asm__("FUN_081f7f48");
 int bt_chAccept(int link, unsigned char srv, struct bt_ch *c, unsigned char n) __asm__("FUN_081f3ca8");
 void btcli_chEvent(struct bt_ch *ch, struct btcli_chEv *ev) __asm__("FUN_0820cce4");
 int btcli_release(struct btcli *c) __asm__("FUN_0820c9f0");
+
+const unsigned char btcli_uuids[28] __asm__("d_08390188") = {
+    53, 17, 28, 0, 0, 80, 2, 0, 0, 16, 0, 128, 0, 0, 2, 238, 0, 0, 1, 0, 100, 53, 3, 9, 0, 4
+};
 
 void btcli_event(struct btcli_ev *e)
 {

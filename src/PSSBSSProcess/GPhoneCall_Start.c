@@ -27,19 +27,7 @@ struct GPhoneCall {
     int state;
 };
 
-extern char s_chld1[] __asm__("s_0835a4c8");
-extern char s_ata[] __asm__("s_0835a4d4");
-extern char s_ath[] __asm__("s_0835a4dc");
-extern char s_chld0[] __asm__("s_0835a4e4");
-extern char s_chup[] __asm__("s_0835a4f0");
-extern char s_chld2[] __asm__("s_0835a4fc");
-extern char s_chld3[] __asm__("s_0835a508");
-extern char s_chld4[] __asm__("s_0835a514");
-extern char s_btrh0[] __asm__("s_0835a520");
-extern char s_btrh1[] __asm__("s_0835a52c");
-extern char s_btrh2[] __asm__("s_0835a538");
-
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 unsigned int GPhoneSrv_GetFeatures(struct GPhoneSrv *s) __asm__("FUN_0815b300");
 int GPhoneSrv_GetState(struct GPhoneSrv *d) __asm__("FUN_0815b32c");
 int GPhoneSrv_GetCalls(struct GPhoneSrv *d, struct GPhoneSrvLine **out) __asm__("FUN_0815b9e2");
@@ -75,9 +63,9 @@ void GPhoneCall_Start(struct GPhoneCall *c, struct GPhoneCallReq *req, unsigned 
     switch (req->code) {
     case 11:
         if (((f >> 11) & 1) && GPhoneFlags_TestBit(c->flags, 13) != 0)
-            cmd = s_chld1;
+            cmd = "AT+CHLD=1\r";
         else
-            cmd = s_ata;
+            cmd = "ATA\r";
         break;
     case 15:
         line = req->line;
@@ -89,65 +77,65 @@ void GPhoneCall_Start(struct GPhoneCall *c, struct GPhoneCallReq *req, unsigned 
             if (GPhoneSrv_GetState(c->srv) == 2) {
                 if (line != 0 && count == 1 && lines[line - 1].state == 6
                     && GPhoneFlags_TestBit(c->flags, 12) != 0)
-                    cmd = s_chld0;
+                    cmd = "AT+CHLD=0\r";
                 else
-                    cmd = s_chup;
+                    cmd = "AT+CHUP\r";
             } else
-                cmd = s_ath;
+                cmd = "ATH\r";
         } else {
             if (line > 7)
                 GPhoneSrv_Dispatch(c->srv, req, 4, 0);
             else if (lines[line - 1].state == 7 && GPhoneFlags_TestBit(c->flags, 12) != 0)
-                cmd = s_chld0;
+                cmd = "AT+CHLD=0\r";
             else if (GPhoneFlags_TestBit(c->flags, 17) != 0) {
                 c->cmd[8] = '1';
                 c->cmd[9] = '0' + line;
                 cmd = c->cmd;
             } else if (lines[line - 1].state == 6 && GPhoneFlags_TestBit(c->flags, 12) != 0)
-                cmd = s_chld0;
+                cmd = "AT+CHLD=0\r";
             else
-                cmd = s_chup;
+                cmd = "AT+CHUP\r";
         }
         break;
     case 16:
         if ((f >> 11) & 1) {
             if (GPhoneFlags_TestBit(c->flags, 12) != 0) {
-                cmd = s_chld0;
+                cmd = "AT+CHLD=0\r";
                 done = GPhoneCall_Hangup;
                 c->state = 0;
             }
         } else if ((f >> 8) & 7) {
             if (GPhoneFlags_TestBit(c->flags, 12) != 0) {
-                cmd = s_chld0;
+                cmd = "AT+CHLD=0\r";
                 done = GPhoneCall_Hangup;
                 c->state = 1;
             }
         } else if (GPhoneFlags_TestBit(c->flags, 12) != 0 && GPhoneFlags_TestBit(c->flags, 19) == 0) {
-            cmd = s_chld0;
+            cmd = "AT+CHLD=0\r";
             done = GPhoneCall_Hangup;
             c->state = 1;
         } else {
-            cmd = s_chup;
+            cmd = "AT+CHUP\r";
             if (GPhoneSrv_GetState(c->srv) != 2)
-                cmd = s_ath;
+                cmd = "ATH\r";
             c->state = 2;
         }
         break;
     case 31:
         if (GPhoneFlags_TestBit(c->flags, 12) != 0)
-            cmd = s_chld0;
+            cmd = "AT+CHLD=0\r";
         break;
     case 32:
         if (GPhoneFlags_TestBit(c->flags, 13) != 0)
-            cmd = s_chld1;
+            cmd = "AT+CHLD=1\r";
         else {
-            cmd = s_chup;
+            cmd = "AT+CHUP\r";
             done = GPhoneCall_Answer;
         }
         break;
     case 34:
         if (GPhoneFlags_TestBit(c->flags, 14) != 0)
-            cmd = s_chld2;
+            cmd = "AT+CHLD=2\r";
         break;
     case 33:
         line = req->line;
@@ -161,11 +149,11 @@ void GPhoneCall_Start(struct GPhoneCall *c, struct GPhoneCallReq *req, unsigned 
         break;
     case 30:
         if (GPhoneFlags_TestBit(c->flags, 15) != 0)
-            cmd = s_chld3;
+            cmd = "AT+CHLD=3\r";
         break;
     case 29:
         if (GPhoneFlags_TestBit(c->flags, 16) != 0)
-            cmd = s_chld4;
+            cmd = "AT+CHLD=4\r";
         break;
     case 12:
         if (GPhoneFlags_TestBit(c->flags, 23) != 0) {
@@ -176,7 +164,7 @@ void GPhoneCall_Start(struct GPhoneCall *c, struct GPhoneCallReq *req, unsigned 
                     break;
                 }
             if (count == 0 && lines[0].state == 4)
-                cmd = s_btrh0;
+                cmd = "AT+BTRH=0\r";
             else
                 GPhoneSrv_Dispatch(c->srv, req, 3, 0);
         }
@@ -185,14 +173,14 @@ void GPhoneCall_Start(struct GPhoneCall *c, struct GPhoneCallReq *req, unsigned 
         if (GPhoneFlags_TestBit(c->flags, 23) != 0) {
             GPhoneSrv_GetCalls(c->srv, &lines);
             if (lines[0].dir == 1 && lines[0].state == 5)
-                cmd = s_btrh1;
+                cmd = "AT+BTRH=1\r";
             else
                 GPhoneSrv_Dispatch(c->srv, req, 3, 0);
         }
         break;
     case 14:
         if (GPhoneFlags_TestBit(c->flags, 23) != 0)
-            cmd = s_btrh2;
+            cmd = "AT+BTRH=2\r";
         break;
     }
     if (cmd != 0) {

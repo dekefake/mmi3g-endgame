@@ -8,11 +8,8 @@ struct Modem {
     int rxState;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-
-extern const char msg_noCall[] __asm__("s_08353c64");
-extern const char msg_badType[] __asm__("s_08353ca0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
 
 int sModem_Sys_AbortCB(struct Modem *m, int *call) __asm__("FUN_081662f4");
 
@@ -24,10 +21,10 @@ int sModem_Sys_AbortCB(struct Modem *m, int *call)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner, "sModem_Sys_AbortCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (call[0] != 3) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sModem_Sys_AbortCB(), invalid message type.");
     } else if (m->rxWait != 0) {
         m->rxState = 6;
         StarRec_PAL_SemaSignal(m->sema);

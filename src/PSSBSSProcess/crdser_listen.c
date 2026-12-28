@@ -1,10 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "crdser.h"
 
-#define CRDSER_SDP_ATTRS ((void *)0x083b7408)
-#define CRDSER_SDP_CH (*(unsigned char *)0x083b7405)
+extern unsigned char crdser_sdpChannel __asm__("d_083b7405");
+extern struct sdp_attr crdser_sdpAttrs[3] __asm__("d_083b7408");
 
 int crdser_listen(struct crdser *s) __asm__("FUN_082121f8");
+
+int crdser_refs __asm__("d_083b73f4") = 0;
 
 int crdser_listen(struct crdser *s)
 {
@@ -30,9 +32,9 @@ int crdser_listen(struct crdser *s)
         if (ok) {
             unsigned char ch2 = crdser_flag;
             crdser_sdpRec.nattr = 3;
-            crdser_sdpRec.attrs = CRDSER_SDP_ATTRS;
+            crdser_sdpRec.attrs = crdser_sdpAttrs;
             crdser_sdpRec.f10 = 0;
-            CRDSER_SDP_CH = ch2;
+            crdser_sdpChannel = ch2;
             if (sppch_sdpAdd(&crdser_sdpRec) == 0)
                 goto done;
         }

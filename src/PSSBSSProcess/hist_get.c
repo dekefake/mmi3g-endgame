@@ -4,7 +4,7 @@
 extern char hist_table[20][32] __asm__("d_083bc9f4");
 extern unsigned hist_count __asm__("d_083b6e88");
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 
 int hist_get(unsigned i, void *out) __asm__("FUN_081e0fd4");
 

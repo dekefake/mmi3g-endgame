@@ -4,7 +4,6 @@ struct BssMsg {
     void *arg;
 };
 
-
 struct BssGap {
     void *owner;
     void *cfg;
@@ -31,29 +30,6 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-
-extern const char s_GAP_ERROR_NONE[] __asm__("s_0835f264");
-extern const char s_rr_inval[] __asm__("s_08360f0c");
-extern const char s_rr_common[] __asm__("s_08360f38");
-extern const char s_dr_fail[] __asm__("s_08360f68");
-extern const char s_cr_inval_comp[] __asm__("s_08360fa0");
-extern const char s_cr_inval_call[] __asm__("s_08360fd8");
-extern const char s_cr_busy[] __asm__("s_08361010");
-extern const char s_cr_reset[] __asm__("s_08361048");
-extern const char s_cr_create[] __asm__("s_08361094");
-extern const char s_cr_hci[] __asm__("s_083610d4");
-extern const char s_connection_role[] __asm__("s_08361114");
-extern const char s_cr_getstr[] __asm__("s_08361124");
-extern const char s_ROLE_MASTER[] __asm__("s_08361184");
-extern const char s_ROLE_ANY[] __asm__("s_083611a4");
-extern const char s_cr_value[] __asm__("s_083611c0");
-extern const char s_er_bdm[] __asm__("s_08361210");
-extern const char s_er_conflict[] __asm__("s_08361250");
-extern const char s_er_write[] __asm__("s_083612c4");
-extern const char s_er_done[] __asm__("s_083612f4");
-extern const char s_cr_exec[] __asm__("s_08361330");
 
 struct BdmRoleMsg {
     int type;
@@ -61,16 +37,16 @@ struct BdmRoleMsg {
     int pad[7];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
 int BssGap_RespCommon(void **call, const char *error) __asm__("FUN_081aa30c");
 void BssGap_BusyCommon(void *req) __asm__("FUN_081aa394");
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 
 int BssGap_DoneConnectionRoleSet(void **call, const char *error) __asm__("FUN_081ac87c");
 int BssGap_CallConnectionRoleSetCB(struct BssGap *g, void *req) __asm__("FUN_081ac8f0");
@@ -80,9 +56,9 @@ static inline int BssGap_RespConnectionRoleSet(void **call, const char *error)
     int ok = 0;
 
     if (*call == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_rr_inval);
+        CDispatcher_SendError2Router(bssgap.owner, "RespConnectionRoleSet(): invalid response.");
     else if (BssGap_RespCommon(call, error) == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_rr_common);
+        CDispatcher_SendError2Router(bssgap.owner, "RespConnectionRoleSet(): RespCommon() failed.");
     else
         ok = 1;
     return ok;
@@ -93,7 +69,7 @@ int BssGap_DoneConnectionRoleSet(void **call, const char *error)
     int ok = 0;
 
     if (BssGap_RespConnectionRoleSet(call, error) == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_dr_fail);
+        CDispatcher_SendError2Router(bssgap.owner, "DoneConnectionRoleSet(): RespDeviceConnect() failed.");
     else
         ok = 1;
     return ok;
@@ -107,19 +83,20 @@ static inline int BssGap_ExecConnectionRoleSet(struct BssGap *g, int role)
     int n;
 
     if (g->bdm == 0) {
-        CDispatcher_SendError2Router(g->owner, s_er_bdm);
-        BssGap_DoneConnectionRoleSet(call, s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "ExecConnectionRoleSet(): invalid BDM handle; must not be NULL.");
+        BssGap_DoneConnectionRoleSet(call, "BSS_GAP_ERROR_DEFAULT");
     } else {
         msg.type = 16;
         msg.role = role;
         n = io_write(g->bdm, &msg, 0);
         if (n > 0)
-            CDispatcher_SendInfo2Router(g->owner, s_er_conflict);
+            CDispatcher_SendInfo2Router(g->owner,
+                "ExecConnectionRoleSet(): Connection role is conflicting with current link policy settings; check m/s-switch setting");
         if (n < 0) {
-            CDispatcher_SendError2Router(g->owner, s_er_write);
-            BssGap_DoneConnectionRoleSet(call, s_GAP_ERROR_DEFAULT);
-        } else if (BssGap_DoneConnectionRoleSet(call, s_GAP_ERROR_NONE) == 0)
-            CDispatcher_SendError2Router(g->owner, s_er_done);
+            CDispatcher_SendError2Router(g->owner, "ExecConnectionRoleSet(): _io_write() failed.");
+            BssGap_DoneConnectionRoleSet(call, "BSS_GAP_ERROR_DEFAULT");
+        } else if (BssGap_DoneConnectionRoleSet(call, "BSS_GAP_ERROR_NONE") == 0)
+            CDispatcher_SendError2Router(g->owner, "ExecConnectionRoleSet(): DoneConnectionRoleSet() failed.");
         else
             ok = 1;
     }
@@ -133,34 +110,37 @@ int BssGap_CallConnectionRoleSetCB(struct BssGap *g, void *req)
 
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_cr_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallConnectionRoleSetCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(g->owner, s_cr_inval_call);
+        CDispatcher_SendError2Router(g->owner, "CallConnectionRoleSetCB(): invalid system call handle.");
     else if (g->roleCall != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_cr_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallConnectionRoleSetCB(): system call already busy.");
         BssGap_BusyCommon(req);
     } else if (g->resetOngoing != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_cr_reset);
+        CDispatcher_SendInfo2Router(g->owner,
+            "CallConnectionRoleSetCB(): stack reset ongoing caused by HCI fatal error .");
         BssGap_BusyCommon(req);
     } else if (GCFStruct_CreateRespHeader(req, &g->roleCall) != 0)
-        CDispatcher_SendError2Router(g->owner, s_cr_create);
+        CDispatcher_SendError2Router(g->owner, "CallConnectionRoleSetCB(): GCFStruct_CreateRespHeader() failed.");
     else if (g->state == 1) {
-        CDispatcher_SendError2Router(g->owner, s_cr_hci);
-        BssGap_DoneConnectionRoleSet(&g->roleCall, s_GAP_ERROR_STATE);
-    } else if (GCFStruct_GetIdentifier(req, s_connection_role, &val) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_cr_getstr);
-        BssGap_DoneConnectionRoleSet(&g->roleCall, s_GAP_ERROR_DEFAULT);
-    } else if (StarRec_PAL_strcmp(val, s_ROLE_MASTER) != 0
-               && StarRec_PAL_strcmp(val, s_ROLE_ANY) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_cr_value);
-        BssGap_DoneConnectionRoleSet(&g->roleCall, s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallConnectionRoleSetCB(): BSS openend to receive HCI commands.");
+        BssGap_DoneConnectionRoleSet(&g->roleCall, "BSS_GAP_ERROR_STATE");
+    } else if (GCFStruct_GetIdentifier(req, "connection_role", &val) != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallConnectionRoleSetCB(): GCFStruct_GetString() for GCF parameter 'connection_role' failed.");
+        BssGap_DoneConnectionRoleSet(&g->roleCall, "BSS_GAP_ERROR_DEFAULT");
+    } else if (StarRec_PAL_strcmp(val, "BSS_GAP_CONNECTION_ROLE_MASTER") != 0
+               && StarRec_PAL_strcmp(val, "BSS_GAP_CONNECTION_ROLE_ANY") != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallConnectionRoleSetCB(): invalid value of GCF parameter 'connection_role'.");
+        BssGap_DoneConnectionRoleSet(&g->roleCall, "BSS_GAP_ERROR_DEFAULT");
     } else {
         bssgap.f20 = 1;
         role = 1;
-        if (StarRec_PAL_strcmp(val, s_ROLE_MASTER) == 0)
+        if (StarRec_PAL_strcmp(val, "BSS_GAP_CONNECTION_ROLE_MASTER") == 0)
             role = 0;
         if (BssGap_ExecConnectionRoleSet(&bssgap, role) == 0)
-            CDispatcher_SendError2Router(bssgap.owner, s_cr_exec);
+            CDispatcher_SendError2Router(bssgap.owner, "CallConnectionRoleSetCB(): ExecDeviceConnect() failed.");
     }
     BSS_Unlock();
     return 0;

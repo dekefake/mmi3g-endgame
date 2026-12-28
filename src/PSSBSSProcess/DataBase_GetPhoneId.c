@@ -1,20 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int *DataBase_GetDb(void) __asm__("FUN_080a63b4");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
 int MtagPlugin_SelectInt(const char *table, const char *col, void *names, void *values, void *types, int *out)
     __asm__("FUN_080a6708");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int Unidb_Exec(int id, const char *sql, char **err) __asm__("FUN_080b46d4");
 void DataBase_FreeResult(char **res) __asm__("FUN_080a6438");
-
-extern const char col_ID[] __asm__("d_082d1e40");
-extern const char s_simId[] __asm__("s_082d1f0c");
-extern const char s_string[] __asm__("s_082d1f14");
-extern const char s_devId[] __asm__("s_082d1f1c");
-extern const char s_phonesTable[] __asm__("s_082d1f24");
-extern const char s_insertFmt[] __asm__("s_082d1f34");
 
 int DataBase_GetPhoneId(const char *devId, const char *simId, int *id) __asm__("FUN_080abde8");
 
@@ -42,24 +35,25 @@ int DataBase_GetPhoneId(const char *devId, const char *simId, int *id)
         ret = 0;
     else if (GCFStrArray_Init(&types) != 0)
         ret = 0;
-    else if (GCFStrArray_Add(names, s_simId) != 0)
+    else if (GCFStrArray_Add(names, "SIM_ID") != 0)
         ret = 0;
     else if (GCFStrArray_Add(values, simId) != 0)
         ret = 0;
-    else if (GCFStrArray_Add(types, s_string) != 0)
+    else if (GCFStrArray_Add(types, "STRING") != 0)
         ret = 0;
-    else if (GCFStrArray_Add(names, s_devId) != 0)
+    else if (GCFStrArray_Add(names, "DEV_ID") != 0)
         ret = 0;
     else if (GCFStrArray_Add(values, devId) != 0)
         ret = 0;
-    else if (GCFStrArray_Add(types, s_string) != 0)
+    else if (GCFStrArray_Add(types, "STRING") != 0)
         ret = 0;
-    else if (MtagPlugin_SelectInt(s_phonesTable, col_ID, names, values, types, id) != 1) {
-        StarRec_PAL_sprintf(sql, s_insertFmt, s_phonesTable, s_simId, s_devId, simId, devId);
+    else if (MtagPlugin_SelectInt("sys_base_phones", "ID", names, values, types, id) != 1) {
+        StarRec_PAL_sprintf(sql, "INSERT INTO %s (%s,%s) VALUES('%s','%s');", "sys_base_phones", "SIM_ID", "DEV_ID",
+            simId, devId);
         if (Unidb_Exec(*db, sql, &err) != 0) {
             ret = 0;
             DataBase_FreeResult(&err);
-        } else if (MtagPlugin_SelectInt(s_phonesTable, col_ID, names, values, types, id) != 1)
+        } else if (MtagPlugin_SelectInt("sys_base_phones", "ID", names, values, types, id) != 1)
             ret = 0;
     }
     if (names != 0 && GCFStrArray_DeInit(&names) != 0)

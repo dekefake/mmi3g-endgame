@@ -4,7 +4,7 @@ struct GcfEnum {
     const char *name;
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 
 int GcfEnum_FromString(const char *s, int *value, const struct GcfEnum *t) __asm__("FUN_08102a88");
 

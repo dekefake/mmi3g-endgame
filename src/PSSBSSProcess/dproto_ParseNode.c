@@ -29,11 +29,6 @@ int dproto_SkipWs(const char *s, int len, char **out, int *outlen) __asm__("FUN_
 int dproto_SplitLine(char *data, int len, int *type, char **name, int *nameLen, char **value, int *valueLen,
                      char **rest, int *restLen) __asm__("FUN_080af14c");
 
-extern const char s_end[] __asm__("d_082d2a30");
-extern const char s_begin[] __asm__("s_082d2a28");
-extern const char s_quotedPrintable[] __asm__("s_082d2c1c");
-extern const char s_vcard[] __asm__("s_082d2ddc");
-
 int dproto_ParseNode(char *data, int len, struct dproto_node **node, char **rest, int *restLen) __asm__("FUN_080af39c");
 
 static inline int sDproto_ScanGroup(char *data, int len, char **out, int *outLen, char **rest, int *restLen)
@@ -383,11 +378,11 @@ int dproto_ParseNode(char *data, int len, struct dproto_node **node, char **rest
         return ret;
     if (n->nameLen > 0 && n->nameLen < 24)
         dproto_ToUpper(n->name, n->nameLen);
-    if (n->nameLen > 2 && dproto_MemCompare(s_end, 3, n->name, 3) == 0) {
+    if (n->nameLen > 2 && dproto_MemCompare("END", 3, n->name, 3) == 0) {
         n->nameLen = dproto_TrimLen(n->name, n->nameLen);
         beginEnd = 2;
     }
-    if ((n->nameLen > 4) & (beginEnd == 0) && dproto_MemCompare(s_begin, 5, n->name, 5) == 0) {
+    if ((n->nameLen > 4) & (beginEnd == 0) && dproto_MemCompare("BEGIN", 5, n->name, 5) == 0) {
         n->nameLen = dproto_TrimLen(n->name, n->nameLen);
         beginEnd = 1;
     }
@@ -407,7 +402,7 @@ int dproto_ParseNode(char *data, int len, struct dproto_node **node, char **rest
                                    &(*pp)->valueLen, rest, restLen);
             if (ret < 0)
                 return ret;
-            if ((*pp)->type == 1 && dproto_MemCompare((*pp)->value, (*pp)->valueLen, s_quotedPrintable, 16) == 0)
+            if ((*pp)->type == 1 && dproto_MemCompare((*pp)->value, (*pp)->valueLen, "QUOTED-PRINTABLE", 16) == 0)
                 qp = 1;
             if (len == *restLen)
                 break;
@@ -434,7 +429,7 @@ int dproto_ParseNode(char *data, int len, struct dproto_node **node, char **rest
     if (beginEnd != 0 && dproto_SkipWs(n->value, n->valueLen, &n->value, &n->valueLen) < 0)
         return -2;
     if (ret == -1) {
-        if (beginEnd == 2 && dproto_MemCompare(s_vcard, 5, n->value, n->valueLen) == 0) {
+        if (beginEnd == 2 && dproto_MemCompare("VCARD", 5, n->value, n->valueLen) == 0) {
             *rest = 0;
             *restLen = 0;
             return 0;

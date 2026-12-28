@@ -12,28 +12,17 @@ struct SMS_writeSCACall {
     int type;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-int GCFStruct_GetFVString(void *root, const char *name, const char **value) __asm__("FUN_08046eb8");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
-int GCFStruct_GetFVInteger(void *root, const char *name, int **value) __asm__("FUN_08049260");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("FUN_080472a8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_GetFVString(void *root, const char *name, const char **value) __asm__("GCFStruct_GetFVString");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
+int GCFStruct_GetFVInteger(void *root, const char *name, int **value) __asm__("GCFStruct_GetFVInteger");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertSysCall");
 int SMS_WriteSCA_SysCallResp(struct SMS *m, void *resp, int result) __asm__("FUN_08099020");
 void SMS_GcfMsgMgr_Call_WriteSCACB(void) __asm__("FUN_08091738");
-
-extern const char msg_noCall[] __asm__("s_082b0948");
-extern const char msg_badType[] __asm__("s_082b0988");
-extern const char msg_respFailed[] __asm__("s_082b09bc");
-extern const char key_number[] __asm__("s_082b0a0c");
-extern const char msg_number[] __asm__("s_082b0a14");
-extern const char key_numberType[] __asm__("s_082b0a70");
-extern const char msg_numberType[] __asm__("s_082b0a7c");
-extern const char msg_mallocFailed[] __asm__("s_082b0ae0");
-extern const char msg_insertFailed[] __asm__("s_082b0b28");
-extern const char msg_sendFailed[] __asm__("s_082b0b68");
 
 int sSMS_WriteSCA_SysCallCB(struct SMS *m, int *call) __asm__("FUN_080990c8");
 
@@ -50,24 +39,28 @@ int sSMS_WriteSCA_SysCallCB(struct SMS *m, int *call)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner, "sSMS_WriteSCA_SysCallCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (call[0] != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sSMS_WriteSCA_SysCallCB(), invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sSMS_WriteSCA_SysCallCB(), function call GCFStruct_CreateRespHeader() failed");
     } else {
-        if (GCFStruct_GetFVString((void *)call[6], key_number, &number) != 0) {
+        if (GCFStruct_GetFVString((void *)call[6], "number", &number) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_number);
-        } else if (GCFStruct_GetFVInteger((void *)call[6], key_numberType, &type) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sSMS_Write_SysCallCB(), function call GCFStruct_GetFVString() failed for parameter number.");
+        } else if (GCFStruct_GetFVInteger((void *)call[6], "number_type", &type) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_numberType);
+            CDispatcher_SendError2Router(m->owner,
+                "sSMS_Write_SysCallCB(), function call GCFStruct_GetFVInteger() failed for parameter number_type.");
         } else if ((sc = internStarRec_PAL_malloc(sizeof(*sc))) == 0) {
             ret = 1;
             result = 5;
-            CDispatcher_SendError2Router(m->owner, msg_mallocFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sSMS_WriteSCA_SysCallCB(), function call StarRec_PAL_malloc() failed.");
         } else {
             sc->m = m;
             sc->resp = resp;
@@ -78,13 +71,14 @@ int sSMS_WriteSCA_SysCallCB(struct SMS *m, int *call)
                 internStarRec_PAL_free(sc);
                 ret = 1;
                 result = 5;
-                CDispatcher_SendError2Router(m->owner, msg_insertFailed);
+                CDispatcher_SendError2Router(m->owner, "sSMS_WriteSCA_SysCallCB(), GCFMsgMgr_InsertSysCall() failed.");
             }
         }
         if (ret == 1) {
             if (SMS_WriteSCA_SysCallResp(m, resp, result) != 0) {
                 GCFStruct_FreeGCFStruct(resp);
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sSMS_WriteSCA_SysCallCB(), function call SMS_WriteSCA_SysCallResp() failed.");
             } else
                 ret = 0;
         }

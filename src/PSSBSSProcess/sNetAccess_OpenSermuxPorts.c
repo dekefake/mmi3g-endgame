@@ -32,25 +32,22 @@ struct NetAccess {
     struct SermuxCfg *cfg;
 };
 
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 int Sermux_OpenPort(void *mux, int port, void *param) __asm__("FUN_0815e58c");
 int Sermux_GetPortState(void *mux, int port) __asm__("FUN_0815e630");
 unsigned char Sermux_CalcFCS(const unsigned char *p, int len) __asm__("FUN_0815d17c");
 int writeNetAccessIO(void *io, const void *buf, int len, int *written) __asm__("FUN_08154600");
-
-extern const unsigned char sermux_closeDown[8] __asm__("d_0834a8b6");
 
 void sNetAccess_OpenSermuxPorts(struct NetAccess *n) __asm__("FUN_081509e4");
 
 void sNetAccess_OpenSermuxPorts(struct NetAccess *n)
 {
     struct Sermux *sm = &n->sermux;
-    unsigned char frame[8];
     int written = 0;
     int i = 0;
+    unsigned char frame[8] = { 0xf9, 3, 0xef, 5, 0xc3, 1, 0, 0xf9 };
     int found;
 
-    memcpy(frame, sermux_closeDown, 8);
     if (n->cur > n->nmux)
         return;
     if (n->connecting == 0) {

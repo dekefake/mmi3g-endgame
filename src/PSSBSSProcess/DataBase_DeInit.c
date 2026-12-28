@@ -20,14 +20,10 @@ struct DataBase {
     void *gcfMsgMgr;
 };
 
-extern const char msg_msgMgr[] __asm__("s_082c410c");
-extern const char msg_deInit[] __asm__("s_082c4150");
-extern const char msg_close[] __asm__("s_082c4184");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFMsgMgr_DeInit(void **m) __asm__("FUN_08046d68");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFMsgMgr_DeInit(void **m) __asm__("GCFMsgMgr_DeInit");
 int sDataBase_CloseDB(struct DataBase *db) __asm__("FUN_080a5228");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int DataBase_DeInit(struct DataBase **pdb) __asm__("FUN_080a527c");
 
@@ -42,7 +38,8 @@ int DataBase_DeInit(struct DataBase **pdb)
     else {
         if (db->gcfMsgMgr != 0 && GCFMsgMgr_DeInit(&db->gcfMsgMgr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(db->owner, msg_msgMgr);
+            CDispatcher_SendError2Router(db->owner,
+                "DataBase_DeInit(), function call StarRec_PAL_MutexSignal() failed.");
         }
         if (db->pluginTable != 0) {
             plugin = db->pluginTable->plugins;
@@ -51,7 +48,7 @@ int DataBase_DeInit(struct DataBase **pdb)
                     if (plugin->fpDeInitFunc() != 0) {
                         ret = 1;
                         plugin = 0;
-                        CDispatcher_SendError2Router(db->owner, msg_deInit);
+                        CDispatcher_SendError2Router(db->owner, "DataBase_DeInit(), pPlugin->fpDeInitFunc() failed.");
                     } else
                         plugin++;
                 } else
@@ -60,7 +57,7 @@ int DataBase_DeInit(struct DataBase **pdb)
         }
         if (sDataBase_CloseDB(db) == 1) {
             ret = 1;
-            CDispatcher_SendError2Router(db->owner, msg_close);
+            CDispatcher_SendError2Router(db->owner, "DataBase_DeInit(), function call sDataBase_CloseDB() failed.");
         }
         if (db->buf != 0)
             internStarRec_PAL_free(db->buf);

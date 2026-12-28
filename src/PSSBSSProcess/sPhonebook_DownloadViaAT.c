@@ -29,19 +29,13 @@ struct PbEntry {
     char data[0x250];
 };
 
-extern const char pb_empty[] __asm__("d_0825006e+2");
-extern const char msg_notOpened[] __asm__("s_082505a4");
-extern const char str_model[] __asm__("s_082505d4");
-extern const char msg_readNotOpened[] __asm__("s_082505f0");
-extern const char msg_retry[] __asm__("s_08250630");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 int Phonebook_GetControlMode(struct PB *m) __asm__("FUN_08053858");
 int sPhonebook_Insert(struct PB *pb, void *entry, struct PbData *pbData) __asm__("FUN_08054a4c");
 int sPhonebook_GetATPhonebookProperties(struct PB *pb, int type, struct PbData *pPB, unsigned int maxRetries)
@@ -55,7 +49,6 @@ int sPhonebook_DownloadViaAT(struct PB *pb, int type, int phone) __asm__("FUN_08
 static int sPhonebook_ReadATPhonebookEntries(struct PB *const pb, const int type, long first, long last, void **ppEntries,
                                              unsigned long *pNum)
 {
-    char msg[256];
     int result;
     int status;
     unsigned int rstate;
@@ -74,7 +67,8 @@ static int sPhonebook_ReadATPhonebookEntries(struct PB *const pb, const int type
             if (Phonebook_GetControlMode(pb) != 2) {
                 rstate = 3;
                 status = 6;
-                CDispatcher_SendError2Router(pb->owner, msg_readNotOpened);
+                CDispatcher_SendError2Router(pb->owner,
+                    "sPhonebook_PhoneReadPhonebookEntry(), phonebook is not opened.");
             } else {
                 switch (rstate) {
                 case 0:
@@ -101,10 +95,10 @@ static int sPhonebook_ReadATPhonebookEntries(struct PB *const pb, const int type
                 case 1:
                     rstate = 3;
                     if (retries++ < pb->entryRetries) {
-                        msg[0] = pb_empty[0];
-                        memset(msg + 1, 0, sizeof(msg) - 1);
+    char msg[256] = "";
                         rstate = 2;
-                        StarRec_PAL_sprintf(msg, msg_retry, pb->entryWaits * 200);
+                        StarRec_PAL_sprintf(msg, "sPhonebook_PhoneReadPhonebookEntry(), retry system call after %d ms.",
+                            pb->entryWaits * 200);
                         waits = 0;
                         CDispatcher_SendInfo2Router(pb->owner, msg);
                     }
@@ -157,7 +151,7 @@ int sPhonebook_DownloadViaAT(struct PB *const pb, const int type, int phone)
             if (Phonebook_GetControlMode(pb) != 2) {
                 ret = 6;
                 state = 0;
-                CDispatcher_SendInfo2Router(pb->owner, msg_notOpened);
+                CDispatcher_SendInfo2Router(pb->owner, "sPhonebook_DownloadViaAT(), abort AT download.");
             } else {
                 switch (state) {
                 case 1:
@@ -165,7 +159,7 @@ int sPhonebook_DownloadViaAT(struct PB *const pb, const int type, int phone)
                         pbData = &pb->simPbData[type];
                     else
                         pbData = &pb->phonePbData[type];
-                    if (StarRec_PAL_strcmp(pb->phoneModelData, str_model) != 0)
+                    if (StarRec_PAL_strcmp(pb->phoneModelData, "PHONE_VENDOR_SONYERICSSON") != 0)
                         chunk = pb->chunkSize;
                     else
                         chunk = 5;

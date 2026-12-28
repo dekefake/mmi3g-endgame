@@ -12,14 +12,10 @@ struct GcfSrv {
     struct RcFlags *grc;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("FUN_08048fc0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int RcssSwDl_IsActive(void *p) __asm__("FUN_081003dc");
 int sRemoteCtrl_EvntSwdl(void *handle, void *msg) __asm__("FUN_080ffc0c");
-
-extern const char str_mode[] __asm__("s_082ed9e8");
-extern const char msg_esInvalid[] __asm__("s_082ee850");
-extern const char msg_esGetInteger[] __asm__("s_082ee878");
 
 int sRemoteCtrl_EvntSwdl(void *handle, void *msg)
 {
@@ -32,10 +28,11 @@ int sRemoteCtrl_EvntSwdl(void *handle, void *msg)
     } else {
         c = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(c->owner, msg_esInvalid);
+            CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_EvntSwdl: Invalid message.");
             failed = 1;
-        } else if (GCFStruct_GetInteger(msg, str_mode, &mode) != 0) {
-            CDispatcher_SendError2Router(c->owner, msg_esGetInteger);
+        } else if (GCFStruct_GetInteger(msg, "mode", &mode) != 0) {
+            CDispatcher_SendError2Router(c->owner,
+                "sRemoteCtrl_EvntSwdl: GCFStruct_GetInteger(RCCTRL_SC_SWDL_MODE) failed.");
             failed = 1;
         } else {
             c->grc->swdl = *mode;

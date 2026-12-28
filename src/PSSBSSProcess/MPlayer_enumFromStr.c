@@ -3,7 +3,7 @@
 
 int MPlayer_enumFromStr(const char *s, int *out, const struct enumtab *t) __asm__("FUN_081fd0f8");
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 
 int MPlayer_enumFromStr(const char *s, int *out, const struct enumtab *t)
 {

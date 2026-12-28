@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "a2dpconn.h"
 
 int a2dp_pcmSplit(struct a2dp_buf *src, struct a2dp_buf *left, struct a2dp_buf *right) __asm__("FUN_08203724");

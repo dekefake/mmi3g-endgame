@@ -6,10 +6,10 @@ struct a2dp_buf *a2dp_q4Get(struct a2dp_conn *c, int wait) __asm__("FUN_08207958
 void a2dp_q0Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_08206de4");
 void a2dp_q5Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_08207ab4");
 int a2dp_resample(struct a2dp_conn *c, struct a2dp_buf *in, struct a2dp_buf *out) __asm__("FUN_082056fc");
-void *StarRec_SRC_AddrOfMedFilterIIR2ParamSet(void) __asm__("FUN_08046f0c");
-int StarRec_SRC_Write_open(void **h, struct a2dp_srcParams *p) __asm__("FUN_08046f28");
-int StarRec_SRC_Write_close(void **h) __asm__("FUN_080489d8");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
+void *StarRec_SRC_AddrOfMedFilterIIR2ParamSet(void) __asm__("StarRec_SRC_AddrOfMedFilterIIR2ParamSet");
+int StarRec_SRC_Write_open(void **h, struct a2dp_srcParams *p) __asm__("StarRec_SRC_Write_open");
+int StarRec_SRC_Write_close(void **h) __asm__("StarRec_SRC_Write_close");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 
 int a2dp_decThread(struct a2dp_conn *c) __asm__("FUN_08207efc");
 

@@ -1,10 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "cvc.h"
 
-extern struct cvc_req cvc_connect_req __asm__("d_083c0af8");
-extern unsigned char cvc_connect_buf[] __asm__("d_083b6ee4");
+struct cvc_req cvc_connect_req __asm__("d_083c0af8");
 
 int cvc_connect(struct cvc_dev *dev, unsigned short sco, int a2, int a3, int a4, int a5, int mode) __asm__("FUN_0820079c");
+
+unsigned char cvc_connect_buf[20] __asm__("d_083b6ee4") = { 205, 8, 0, 0, 1, 2, 96, 0, 0, 3, 1, 10, 0, 11, 0, 1 };
 
 int cvc_connect(struct cvc_dev *dev, unsigned short sco, int a2, int a3, int a4, int a5, int mode)
 {
@@ -30,5 +31,4 @@ int cvc_connect(struct cvc_dev *dev, unsigned short sco, int a2, int a3, int a4,
     }
     return ret;
 }
-
 

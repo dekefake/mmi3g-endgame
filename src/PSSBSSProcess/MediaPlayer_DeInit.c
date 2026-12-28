@@ -10,20 +10,14 @@ struct MediaPlayer {
     void *strArray;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int SysCallMgr_AbortAll(void *m) __asm__("FUN_080490d8");
-int SysCallMgr_DeInit(void **m) __asm__("FUN_08047008");
-int EventMgr_DeInit(void **m) __asm__("FUN_080488a4");
-int GCFMsgMgr_DiscardAll(void *m) __asm__("FUN_08046ae4");
-int GCFMsgMgr_DeInit(void **m) __asm__("FUN_08046d68");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-
-extern const char msg_abortAll[] __asm__("s_0838aa7c");
-extern const char msg_sysCallDeInit[] __asm__("s_0838aac0");
-extern const char msg_eventDeInit[] __asm__("s_0838aafc");
-extern const char msg_gcfDeInit[] __asm__("s_0838ab3c");
-extern const char msg_strArrayDeInit[] __asm__("s_0838ab84");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int SysCallMgr_AbortAll(void *m) __asm__("SysCallMgr_AbortAll");
+int SysCallMgr_DeInit(void **m) __asm__("SysCallMgr_DeInit");
+int EventMgr_DeInit(void **m) __asm__("EventMgr_DeInit");
+int GCFMsgMgr_DiscardAll(void *m) __asm__("GCFMsgMgr_DiscardAll");
+int GCFMsgMgr_DeInit(void **m) __asm__("GCFMsgMgr_DeInit");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int MediaPlayer_DeInit(struct MediaPlayer **pp) __asm__("FUN_081fcd5c");
 
@@ -39,27 +33,28 @@ int MediaPlayer_DeInit(struct MediaPlayer **pp)
     if (m->sysCallMgr != 0) {
         if (SysCallMgr_AbortAll(m->sysCallMgr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_abortAll);
+            CDispatcher_SendError2Router(m->owner, "MediaPlayer_DeInit(), function call SysCallMgr_AbortAll() failed.");
         }
         if (SysCallMgr_DeInit(&m->sysCallMgr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_sysCallDeInit);
+            CDispatcher_SendError2Router(m->owner, "MediaPlayer_DeInit(), de-init system call manager failed");
         }
     }
     if (m->eventMgr != 0 && EventMgr_DeInit(&m->eventMgr) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_eventDeInit);
+        CDispatcher_SendError2Router(m->owner, "MediaPlayer_DeInit(), function call EventMgr_DeInit() failed.");
     }
     if (m->gcfMsgMgr != 0) {
         GCFMsgMgr_DiscardAll(m->gcfMsgMgr);
         if (GCFMsgMgr_DeInit(&m->gcfMsgMgr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_gcfDeInit);
+            CDispatcher_SendError2Router(m->owner,
+                "MediaPlayer_DeInit(), function call StarRec_PAL_MutexSignal() failed.");
         }
     }
     if (m->strArray != 0 && GCFStrArray_DeInit(&m->strArray) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_strArrayDeInit);
+        CDispatcher_SendError2Router(m->owner, "Phonebook_DeInit(), function call GCFStrArray_DeInit() failed.");
     }
     internStarRec_PAL_free(m);
 out:

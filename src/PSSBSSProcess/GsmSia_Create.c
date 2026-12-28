@@ -83,9 +83,7 @@ struct GsmSia {
     char padcc8[0xcd0 - 0xcc8];
 };
 
-extern char s_model[] __asm__("s_08357690");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_QueryState(void *j, int *state) __asm__("FUN_0816740c");
 int GPhoneJob_SetState(void *j, int state) __asm__("FUN_08167426");
 int GPhoneTask_Init(struct GPhoneTaskList *l, struct GPhoneTask *tasks, int count,
@@ -202,7 +200,7 @@ int GsmSia_Create(struct GsmSia *d, struct GPhoneSrv *srv, struct GsmSiaCfg *cfg
         GPhoneInd_SetCallback(h->ind, 7, GsmSia_IndService);
         GPhoneInd_SetCallback(h->ind, 3, GsmSia_IndSignal);
         GPhoneInd_SetCallback(h->ind, 10, GsmSia_IndBattChg);
-        if (GPhoneSrv_SetNumber(h->srv, s_model, 2, 3, n) != 0)
+        if (GPhoneSrv_SetNumber(h->srv, "P001:GSM-SIA", 2, 3, n) != 0)
             ret = -525;
         h->fc74 = 0;
         StarRec_PAL_memset(h->fc78, 0, sizeof h->fc78);

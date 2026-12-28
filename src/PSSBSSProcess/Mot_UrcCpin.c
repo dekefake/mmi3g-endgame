@@ -28,7 +28,7 @@ struct Mot {
     char infoSeq[4];
 };
 
-extern char *mot_info_cmds[] __asm__("d_083b2c05+0x215f");
+extern char *mot_info_cmds[] __asm__("d_083b4d64");
 
 int FUN_081a31b0(void *pin, char **line, int *status, int *out) __asm__("FUN_081a31b0");
 int GPhoneSrv_GetState(struct GPhoneSrv *d) __asm__("FUN_0815b32c");

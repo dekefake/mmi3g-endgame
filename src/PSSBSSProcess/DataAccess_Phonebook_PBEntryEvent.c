@@ -18,45 +18,15 @@ struct DA_vcEntry {
     char luid[1];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_CreateEvnt(void *dest, const char *name, void **gcf) __asm__("FUN_08048ab8");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int GCFStruct_AppendStringFV(void *gcf, const char *key, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendIntFV(void *gcf, const char *key, int value) __asm__("FUN_080470b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_CreateEvnt(void *dest, const char *name, void **gcf) __asm__("GCFStruct_CreateEvnt");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_AppendStringFV(void *gcf, const char *key, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *key, int value) __asm__("GCFStruct_AppendIntFV");
 int EvStatus_toStr(int v, const char **out) __asm__("FUN_08062638");
 int PbCat_toStr(int v, const char **out) __asm__("FUN_080625e4");
-
-extern const char ev_entry[] __asm__("s_08265f94");
-extern const char key_status[] __asm__("s_08266054");
-extern const char key_index[] __asm__("s_082660f8");
-extern const char key_name[] __asm__("s_08266168");
-extern const char key_numberType[] __asm__("s_082661cc");
-extern const char key_number[] __asm__("s_0826623c");
-extern const char key_category[] __asm__("s_082662f8");
-extern const char key_sound[] __asm__("s_08266364");
-extern const char key_class[] __asm__("s_082663f0");
-extern const char key_luid[] __asm__("s_08266454");
-extern const char str_empty[] __asm__("d_08266162+2");
-extern const char str_unknown[] __asm__("s_082663c8");
-extern const char str_private[] __asm__("s_082663d0");
-extern const char str_confidential[] __asm__("s_082663d8");
-extern const char str_public[] __asm__("s_082663e8");
-extern const char msg_noDest[] __asm__("s_08265f54");
-extern const char msg_create[] __asm__("s_08265fb4");
-extern const char msg_statusStr[] __asm__("s_08265ff8");
-extern const char msg_status[] __asm__("s_0826605c");
-extern const char msg_noIndex[] __asm__("s_082660b8");
-extern const char msg_index[] __asm__("s_08266100");
-extern const char msg_name[] __asm__("s_08266170");
-extern const char msg_numberType[] __asm__("s_082661d8");
-extern const char msg_number[] __asm__("s_08266244");
-extern const char msg_categoryStr[] __asm__("s_082662a0");
-extern const char msg_category[] __asm__("s_08266304");
-extern const char msg_sound[] __asm__("s_0826636c");
-extern const char msg_class[] __asm__("s_082663f8");
-extern const char msg_send[] __asm__("s_0826645c");
 
 int DataAccess_Phonebook_PBEntryEvent(struct DataAccess *m, int status, struct DA_pbEntry *entry, int index,
                                       struct DA_vcEntry *vc) __asm__("FUN_08062c1c");
@@ -74,52 +44,59 @@ int DataAccess_Phonebook_PBEntryEvent(struct DataAccess *m, int status, struct D
         ret = 1;
     else if (m->eventDestination == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noDest);
-    } else if (GCFStruct_CreateEvnt(m->eventDestination, ev_entry, &gcf) != 0) {
+        CDispatcher_SendError2Router(m->owner, "DataAccess_Phonebook_PBEntryEvent(), no valid eventDestination.");
+    } else if (GCFStruct_CreateEvnt(m->eventDestination, "DATA_ACCESS_EV_PHONEBOOK_ENTRY", &gcf) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_create);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_Phonebook_PBEntryEvent(), GCFStruct_CreateEvnt() failed.");
     } else {
         if (EvStatus_toStr(status, &str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_statusStr);
+            CDispatcher_SendError2Router(m->owner,
+                "DataAccess_Phonebook_PBEntryEvent(): function call DataAccess_PbEntryStatusString() failed.");
             GCFStruct_FreeGCFStruct(gcf);
-        } else if (GCFStruct_AppendIdentFV(gcf, key_status, str) != 0) {
+        } else if (GCFStruct_AppendIdentFV(gcf, "status", str) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_status);
+            CDispatcher_SendError2Router(m->owner,
+                "DataAccess_Phonebook_PBEntryEvent(): function call GCFStruct_AppendIdentFV(status) failed.");
             GCFStruct_FreeGCFStruct(gcf);
         } else {
             if (index < 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_noIndex);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Phonebook_PBEntryEvent(): no valid VCard-EntryIndex.");
             }
             if (status != 2)
                 idx = index;
-            if (GCFStruct_AppendIntFV(gcf, key_index, idx) != 0) {
+            if (GCFStruct_AppendIntFV(gcf, "index", idx) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_index);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Phonebook_PBEntryEvent(): function call GCFStruct_AppendStringFV(vcEntryIndex) failed.");
                 GCFStruct_FreeGCFStruct(gcf);
             }
             if ((status == 2) | (entry == 0))
-                str = str_empty;
+                str = "";
             else
                 str = entry->name;
-            if (GCFStruct_AppendStringFV(gcf, key_name, str) != 0) {
+            if (GCFStruct_AppendStringFV(gcf, "name", str) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_name);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Phonebook_PBEntryEvent(): function call GCFStruct_AppendStringFV(name) failed.");
                 GCFStruct_FreeGCFStruct(gcf);
             }
-            if (GCFStruct_AppendIntFV(gcf, key_numberType, 0) != 0) {
+            if (GCFStruct_AppendIntFV(gcf, "number_type", 0) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_numberType);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Phonebook_PBEntryEvent(): function call GCFStruct_AppendStringFV(number_type) failed.");
                 GCFStruct_FreeGCFStruct(gcf);
             }
             if ((status == 2) | (entry == 0))
-                str = str_empty;
+                str = "";
             else
                 str = entry->number;
-            if (GCFStruct_AppendStringFV(gcf, key_number, str) != 0) {
+            if (GCFStruct_AppendStringFV(gcf, "number", str) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_number);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Phonebook_PBEntryEvent(): function call GCFStruct_AppendStringFV(number) failed.");
                 GCFStruct_FreeGCFStruct(gcf);
             }
             cat = 0;
@@ -162,59 +139,65 @@ int DataAccess_Phonebook_PBEntryEvent(struct DataAccess *m, int status, struct D
             }
             if (PbCat_toStr(cat, &str) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_categoryStr);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Phonebook_PBEntryEvent(): function call DataAccess_CategoryString() failed.");
                 GCFStruct_FreeGCFStruct(gcf);
-            } else if (GCFStruct_AppendIdentFV(gcf, key_category, str) != 0) {
+            } else if (GCFStruct_AppendIdentFV(gcf, "category", str) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_category);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Phonebook_PBEntryEvent(): function call GCFStruct_AppendIdentFV(category) failed.");
                 GCFStruct_FreeGCFStruct(gcf);
             }
             if ((status == 2) | (vc == 0))
-                str = str_empty;
+                str = "";
             else
                 str = vc->sound;
-            if (GCFStruct_AppendStringFV(gcf, key_sound, str) != 0) {
+            if (GCFStruct_AppendStringFV(gcf, "sound", str) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_sound);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Phonebook_PBEntryEvent(): function call GCFStruct_AppendStringFV(sound) failed.");
                 GCFStruct_FreeGCFStruct(gcf);
             }
             if ((status == 2) | (vc == 0))
-                str = str_unknown;
+                str = "UNKNOWN";
             else {
                 switch (vc->class_) {
                 case 1:
-                    str = str_public;
+                    str = "PUBLIC";
                     break;
                 case 2:
-                    str = str_private;
+                    str = "PRIVATE";
                     break;
                 case 3:
-                    str = str_confidential;
+                    str = "CONFIDENTIAL";
                     break;
                 default:
-                    str = str_public;
+                    str = "PUBLIC";
                     break;
                 }
             }
-            if (GCFStruct_AppendIdentFV(gcf, key_class, str) != 0) {
+            if (GCFStruct_AppendIdentFV(gcf, "class", str) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_class);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Phonebook_PBEntryEvent(): function call GCFStruct_AppendStringFV(class) failed.");
         __asm__ volatile ("" : : "r" (entry));
                 GCFStruct_FreeGCFStruct(gcf);
             }
             if ((status == 2) | (vc == 0))
-                str = str_empty;
+                str = "";
             else
                 str = vc->luid;
-            if (GCFStruct_AppendStringFV(gcf, key_luid, str) != 0) {
+            if (GCFStruct_AppendStringFV(gcf, "luid", str) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_sound);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_Phonebook_PBEntryEvent(): function call GCFStruct_AppendStringFV(sound) failed.");
                 GCFStruct_FreeGCFStruct(gcf);
             }
         }
         if (CDispatcher_SendGCFStruct2Router(m->owner, gcf) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_send);
+            CDispatcher_SendError2Router(m->owner,
+                "DataAccess_Phonebook_PBEntryEvent(): function call CDispatcher_SendGCFStruct2Router() failed.");
             GCFStruct_FreeGCFStruct(gcf);
         }
     }

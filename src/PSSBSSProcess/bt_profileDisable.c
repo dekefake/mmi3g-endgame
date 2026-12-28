@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btprof.h"
 
-
 int bt_profileDisable(struct bt_service *p)
 {
     int ret = 0;

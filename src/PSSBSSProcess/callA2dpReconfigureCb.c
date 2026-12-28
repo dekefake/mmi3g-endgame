@@ -1,12 +1,6 @@
 /* asmtree-cflags: -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
 #include "pss.h"
 
-extern const char key_feature[] __asm__("s_0837d9f0");
-extern const char msg_invalid_instance[] __asm__("s_0837e43c");
-extern const char msg_io_write_failed[] __asm__("s_0837e468");
-extern const char msg_parse_failed[] __asm__("s_0837e404");
-extern const char msg_resp_header_failed[] __asm__("s_0837e3c4");
-
 struct msg {
     int type;
     void *resp;
@@ -32,7 +26,7 @@ int callA2dpReconfigureCb(struct a2dp *self, void *req)
     if (a2dp_CheckInstance(self, req) != 0) {
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(req, &resp) != 0) {
-        a2dp_SendError(self, msg_resp_header_failed);
+        a2dp_SendError(self, "callA2dpReconfigureCb(): GCFStruct_CreateRespHeader() failed.");
         ret = 1;
     } else if (bss_stack_state() != 2) {
         error = BSS_A2DP_ERROR;
@@ -42,10 +36,10 @@ int callA2dpReconfigureCb(struct a2dp *self, void *req)
         error = BSS_A2DP_ERROR;
         reason = BSS_A2DP_REASON_INVALID_HANDLE;
         fail = 1;
-    } else if (GCFStruct_GetString(req, key_feature, &feature) != 0) {
-        a2dp_SendError(self, msg_parse_failed);
+    } else if (GCFStruct_GetString(req, "feature", &feature) != 0) {
+        a2dp_SendError(self, "callA2dpReconfigureCb(): error when parsing feature.");
     } else if (!(s = &self->streams[*handle - 1])->active) {
-        a2dp_SendError(self, msg_invalid_instance);
+        a2dp_SendError(self, "callA2dpReconfigureCb(): invalid instance.");
         error = BSS_A2DP_ERROR;
         reason = BSS_A2DP_REASON_INVALID_HANDLE;
         fail = 1;
@@ -56,7 +50,7 @@ int callA2dpReconfigureCb(struct a2dp *self, void *req)
         msg.type = 12;
         StarRec_LL_addFirst(s->pending, resp);
         if (_io_write(s->io, &msg, 0) < 0) {
-            CDispatcher_SendInfo2Router(*s->owner, msg_io_write_failed);
+            CDispatcher_SendInfo2Router(*s->owner, "callA2dpReconfigureCb(): _io_write() failed.");
             StarRec_LL_removeFirst(s->pending);
             fail = 1;
         }

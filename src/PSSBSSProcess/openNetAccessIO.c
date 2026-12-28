@@ -8,7 +8,7 @@ struct NetAccessIOCfg {
     int flow;
 };
 
-int StarRec_PAL_SerialPortOpen(void *io, int port, int baud, int dataBits, int parity, int stopBits, int flow) __asm__("FUN_08047d60");
+int StarRec_PAL_SerialPortOpen(void *io, int port, int baud, int dataBits, int parity, int stopBits, int flow) __asm__("StarRec_PAL_SerialPortOpen");
 
 int openNetAccessIO(void *io, int type, struct NetAccessIOCfg *cfg) __asm__("FUN_08154554");
 

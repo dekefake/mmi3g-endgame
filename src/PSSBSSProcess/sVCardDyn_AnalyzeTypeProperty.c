@@ -36,31 +36,31 @@ struct VCardDyn {
     int hash;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-int GCFStrArray_AddByInteger(void *a, int v) __asm__("FUN_08048a48");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("FUN_08047334");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
+int GCFStrArray_AddByInteger(void *a, int v) __asm__("GCFStrArray_AddByInteger");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_Get(void *a, unsigned int i, char **s) __asm__("GCFStrArray_Get");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
 int ObjectAccessCore_Blob_Add(void *db, int obj, int type, const void *p, int len, int *id) __asm__("FUN_080c0ddc");
 int ObjectAccessCore_OICmplx_Add(void *db, int obj, int n, void *a, int *out) __asm__("FUN_08077254");
 int ObjectAccessCore_OICmplx_GetCount(void *db, int obj, int n, int *cnt) __asm__("FUN_08077100");
 int ObjectAccessCore_OICmplx_GetIDs(void *db, int obj, int n, int **ids, int *cnt) __asm__("FUN_0807766c");
 int ObjectAccessCore_OICmplx_SetFields(void *db, int id, int n, void *a, void *b) __asm__("FUN_08077ecc");
 int PhotoType_fromStr(const char *s, int *out) __asm__("FUN_080a0954");
-int StarRec_Base64Decode(const char *in, int len, void *out, int *outlen) __asm__("FUN_0804736c");
-int StarRec_Crc32Update(int crc, const void *p, int len) __asm__("FUN_08048bd0");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
-void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("FUN_08048e38");
-void *StarRec_PAL_memset(void *p, int c, int n) __asm__("FUN_08047174");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_calloc(int n, int s) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void *internStarRec_PAL_realloc(void *p, int n) __asm__("FUN_080488f8");
+int StarRec_Base64Decode(const char *in, int len, void *out, int *outlen) __asm__("StarRec_Base64Decode");
+int StarRec_Crc32Update(int crc, const void *p, int len) __asm__("StarRec_Crc32Update");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
+void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("StarRec_PAL_memcpy");
+void *StarRec_PAL_memset(void *p, int c, int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_calloc(int n, int s) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void *internStarRec_PAL_realloc(void *p, int n) __asm__("internStarRec_PAL_realloc");
 int sVCardDyn_AddFieldForHashing(struct VCardDyn *m, const char *s, dynstring_t *ds) __asm__("FUN_080a2408");
 int sVCardDyn_AnalyzeKeyAdr(struct VCardDyn *m, struct Cmd *c, int *obj) __asm__("FUN_080a2790");
 int sVCardDyn_AnalyzeKeyClass(struct VCardDyn *m, struct Cmd *c, int *obj) __asm__("FUN_080a37f4");
@@ -70,66 +70,10 @@ int sVCardDyn_AnalyzeKeySound(struct VCardDyn *m, struct Cmd *c, int *obj) __asm
 int sVCardDyn_AnalyzeKeyTel(struct VCardDyn *m, struct Cmd *c, int *obj) __asm__("FUN_080a2478");
 int sVCardDyn_AnalyzeKeyTitle(struct VCardDyn *m, struct Cmd *c, int *obj) __asm__("FUN_080a31d8");
 int sVCardDyn_IsPropertyFilteredOutByCfgFile(struct VCardDyn *m, const char *k) __asm__("FUN_080a22f4");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int dynstring_init(dynstring_t **ds) __asm__("FUN_080fc438");
-int dynstring_deInit(dynstring_t **ds) __asm__("FUN_080fc518");
-int dynstring_length(dynstring_t *ds) __asm__("FUN_080fc804");
-
-extern const char s_082c03a4[] __asm__("d_082c03a1+3");
-extern const char s_082c0ae0[] __asm__("d_082c0add+3");
-extern const char s_082c0ee0[] __asm__("s_082c0ee0");
-extern const char s_082c0f70[] __asm__("s_082c0f70");
-extern const char s_082c105c[] __asm__("d_082c1059+3");
-extern const char s_082c1074[] __asm__("s_082c1074");
-extern const char s_082c11f0[] __asm__("d_082c11ed+3");
-extern const char s_082c1458[] __asm__("s_082c1458");
-extern const char s_082c1a8c[] __asm__("s_082c1a8c");
-extern const char s_082c2000[] __asm__("d_082c1ffd+3");
-extern const char s_082c24f8[] __asm__("s_082c24f8");
-extern const char s_082c254c[] __asm__("s_082c254c");
-extern const char s_082c258c[] __asm__("d_082c258b+1");
-extern const char s_082c2590[] __asm__("s_082c2590");
-extern const char s_082c25e0[] __asm__("s_082c25e0");
-extern const char s_082c2620[] __asm__("s_082c2620");
-extern const char s_082c2664[] __asm__("s_082c2664");
-extern const char s_082c26b4[] __asm__("s_082c26b4");
-extern const char s_082c270c[] __asm__("s_082c270c");
-extern const char s_082c2744[] __asm__("s_082c2744");
-extern const char s_082c2794[] __asm__("s_082c2794");
-extern const char s_082c27f0[] __asm__("s_082c27f0");
-extern const char s_082c2850[] __asm__("s_082c2850");
-extern const char s_082c288c[] __asm__("s_082c288c");
-extern const char s_082c28dc[] __asm__("s_082c28dc");
-extern const char s_082c28e8[] __asm__("s_082c28e8");
-extern const char s_082c28f4[] __asm__("s_082c28f4");
-extern const char s_082c2954[] __asm__("s_082c2954");
-extern const char s_082c29a4[] __asm__("s_082c29a4");
-extern const char s_082c29f0[] __asm__("s_082c29f0");
-extern const char s_082c2a2c[] __asm__("s_082c2a2c");
-extern const char s_082c2a7c[] __asm__("s_082c2a7c");
-extern const char s_082c2ab8[] __asm__("s_082c2ab8");
-extern const char s_082c2b08[] __asm__("s_082c2b08");
-extern const char s_082c2b58[] __asm__("s_082c2b58");
-extern const char s_082c2bc4[] __asm__("s_082c2bc4");
-extern const char s_082c2c0c[] __asm__("s_082c2c0c");
-extern const char s_082c2c68[] __asm__("s_082c2c68");
-extern const char s_082c2cb8[] __asm__("s_082c2cb8");
-extern const char s_082c2d04[] __asm__("s_082c2d04");
-extern const char s_082c2d0c[] __asm__("s_082c2d0c");
-extern const char s_082c2d58[] __asm__("s_082c2d58");
-extern const char s_082c2d60[] __asm__("s_082c2d60");
-extern const char s_082c2db0[] __asm__("s_082c2db0");
-extern const char s_082c2dec[] __asm__("s_082c2dec");
-extern const char s_082c2e28[] __asm__("s_082c2e28");
-extern const char s_082c2e78[] __asm__("s_082c2e78");
-extern const char s_082c2eb8[] __asm__("s_082c2eb8");
-extern const char s_082c2f00[] __asm__("s_082c2f00");
-extern const char s_082c2f5c[] __asm__("d_082c2f59+3");
-extern const char s_082c2f64[] __asm__("s_082c2f64");
-extern const char s_082c2fb8[] __asm__("s_082c2fb8");
-extern const char s_082c3000[] __asm__("s_082c3000");
-extern const char s_082c304c[] __asm__("s_082c304c");
-extern const char s_082c3098[] __asm__("s_082c3098");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int dynstring_init(dynstring_t **ds) __asm__("dynstring_init");
+int dynstring_deInit(dynstring_t **ds) __asm__("dynstring_deInit");
+int dynstring_length(dynstring_t *ds) __asm__("dynstring_stringSize");
 
 int sVCardDyn_AnalyzeTypeProperty(struct VCardDyn *const m, struct Cmd *const c) __asm__("FUN_080a3b14");
 
@@ -166,100 +110,125 @@ static __inline__ int sVCardDyn_AnalyzeKeyName(struct VCardDyn *const m, struct 
         ret = 5;
     } else if (pRecData == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_082c254c);
+        CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeTypeProperty(), invalid parameter \"pRecData\".");
     } else if (pObjectID == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_082c0f70);
+        CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeKeyName(), invalid parameter \"pObjectID\".");
     } else {
         if (GCFStrArray_GetNumOfItems(pRecData->vals, &num) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2590);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_GetNumOfItems() failed.");
         } else if (num < 5) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c25e0);
+            CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeKeyName(), invalid number of values (NAME).");
         } else if (GCFStrArray_Get(pRecData->vals, 0, &last) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2620);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Get() failed.");
         } else if (GCFStrArray_Get(pRecData->vals, 1, &first) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2620);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Get() failed.");
         } else if (GCFStrArray_Get(pRecData->vals, 2, &mid) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2620);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Get() failed.");
         } else if (GCFStrArray_Get(pRecData->vals, 3, &pre) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2620);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Get() failed.");
         } else if (GCFStrArray_Get(pRecData->vals, 4, &suf) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2620);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Get() failed.");
         } else if (GCFStrArray_Init(&list) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2664);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Init(pValueList) failed.");
         } else if (ObjectAccessCore_OICmplx_GetCount(m->core, *pObjectID, 1, &count) != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c26b4);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call ObjectAccessCore_OICmplx_GetCount() failed.");
         } else if (count > 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c270c);
+            CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeKeyName(), too many NAME_ITEM records.");
         } else if (count == 0) {
             if (GCFStrArray_Add(list, first) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c2744);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Add(pValueList) failed.");
             } else if (GCFStrArray_Add(list, last) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c2744);
-            } else if (GCFStrArray_Add(list, s_082c11f0) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Add(pValueList) failed.");
+            } else if (GCFStrArray_Add(list, "") != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c2744);
-            } else if (GCFStrArray_Add(list, s_082c11f0) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Add(pValueList) failed.");
+            } else if (GCFStrArray_Add(list, "") != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c2744);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Add(pValueList) failed.");
             } else if (GCFStrArray_AddByInteger(list, 0) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c2744);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Add(pValueList) failed.");
             } else if (ObjectAccessCore_OICmplx_Add(m->core, *pObjectID, 1, list, &itemId) != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c2794);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyName(), function call ObjectAccessCore_OICmplx_Add(NAME_ITEM) failed.");
             }
         } else if (ObjectAccessCore_OICmplx_GetIDs(m->core, *pObjectID, 1, &ids, &idCount) != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c27f0);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call ObjectAccessCore_OICmplx_GetIDs(NAME_ITEM) failed.");
         } else if (idCount != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2850);
+            CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeKeyName(), one object item ID expected.");
         } else if (GCFStrArray_Init(&names) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c288c);
-        } else if (GCFStrArray_Add(names, s_082c28dc) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Init(pNameList) failed.");
+        } else if (GCFStrArray_Add(names, "FIRST_NAME") != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2744);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Add(pValueList) failed.");
         } else if (GCFStrArray_Add(list, first) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2744);
-        } else if (GCFStrArray_Add(names, s_082c28e8) != 0) {
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Add(pValueList) failed.");
+        } else if (GCFStrArray_Add(names, "FAMILY_NAME") != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2744);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Add(pValueList) failed.");
         } else if (GCFStrArray_Add(list, last) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2744);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call GCFStrArray_Add(pValueList) failed.");
         } else if (ObjectAccessCore_OICmplx_SetFields(m->core, *ids, 1, names, list) != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c28f4);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyName(), function call ObjectAccessCore_OICmplx_SetFields(NAME_ITEM) failed.");
         }
         if (ret == 1) {
             ds = 0;
             if (dynstring_init(&ds) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c2954);
-            } else if (sVCardDyn_AddFieldForHashing(m, s_082c258c, ds) != 1) {
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyName(), function dynstring_init(&pDSStringToHash) failed.");
+            } else if (sVCardDyn_AddFieldForHashing(m, "N", ds) != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c29a4);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyName(), function sVCardDyn_AddFieldForHashing failed.");
             } else if (sVCardDyn_AddFieldForHashing(m, last, ds) != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c29a4);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyName(), function sVCardDyn_AddFieldForHashing failed.");
             } else if (sVCardDyn_AddFieldForHashing(m, first, ds) != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c29a4);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyName(), function sVCardDyn_AddFieldForHashing failed.");
             } else {
                 m->hash = StarRec_Crc32Update(m->hash, ds != 0 ? ds->buf : 0, dynstring_length(ds));
             }
@@ -289,44 +258,53 @@ static __inline__ int sVCardDyn_AnalyzeKeyUrl(struct VCardDyn *const m, struct C
         ret = 5;
     } else if (pRecData == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_082c254c);
+        CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeTypeProperty(), invalid parameter \"pRecData\".");
     } else if (pObjectID == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_082c29f0);
+        CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeKeyUrl(), invalid parameter \"pObjectID\".");
     } else {
         if (GCFStrArray_GetNumOfItems(pRecData->vals, &num) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2a2c);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyUrl(), function call GCFStrArray_GetNumOfItems() failed.");
         } else if (num < 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2a7c);
+            CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeKeyUrl(), invalid number of values (URL).");
         } else if (GCFStrArray_Get(pRecData->vals, 0, &url) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2ab8);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyUrl(), function call GCFStrArray_Get(pPostOffice) failed.");
         } else if (GCFStrArray_Init(&list) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2b08);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyUrl(), function call GCFStrArray_Init(pValueList) failed.");
         } else if (GCFStrArray_AddByInteger(list, 2) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2b58);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyUrl(), function call GCFStrArray_AddByInteger(OA_WEBDDATA_ITEM_TYPE_ENUM_URL) failed.");
         } else if (GCFStrArray_Add(list, url) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2bc4);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyUrl(), function call GCFStrArray_Add(pURL) failed.");
         } else if (ObjectAccessCore_OICmplx_Add(m->core, *pObjectID, 3, list, &itemId) != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2c0c);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyUrl(), function call ObjectAccessCore_OICmplx_Add(WEBDATA_ITEM) failed.");
         }
         if (ret == 1) {
             ds = 0;
             if (dynstring_init(&ds) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c2c68);
-            } else if (sVCardDyn_AddFieldForHashing(m, s_082c105c, ds) != 1) {
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyUrl(), function dynstring_init(&pDSStringToHash) failed.");
+            } else if (sVCardDyn_AddFieldForHashing(m, "URL", ds) != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c2cb8);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyUrl(), function sVCardDyn_AddFieldForHashing failed.");
             } else if (sVCardDyn_AddFieldForHashing(m, url, ds) != 1) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c2cb8);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_AnalyzeKeyUrl(), function sVCardDyn_AddFieldForHashing failed.");
             } else {
                 m->hash = StarRec_Crc32Update(m->hash, ds != 0 ? ds->buf : 0, dynstring_length(ds));
             }
@@ -353,25 +331,28 @@ static __inline__ int sVCardDyn_AnalyzeKeyPhoto(struct VCardDyn *const m, struct
         ret = 5;
     } else if (pRecData == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_082c2db0);
+        CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeKeyPhoto(), invalid parameter \"pRecData\".");
     } else if (pObjectID == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_082c2dec);
+        CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeKeyPhoto(), invalid parameter \"pObjectID\".");
     } else {
         if (GCFStrArray_GetNumOfItems(pRecData->vals, &cnt) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2e28);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyPhoto(), function call GCFStrArray_GetNumOfItems() failed.");
         } else if (cnt < 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2e78);
+            CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeKeyPhoto(), invalid number of values (NAME).");
         } else if (GCFStrArray_Get(pRecData->vals, 0, &data) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2eb8);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyPhoto(), function call GCFStrArray_Get() failed.");
         } else if (GCFStrArray_GetNumOfItems(pRecData->params, &cnt) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c2f00);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeKeyPhoto(), function call GCFStrArray_GetNumOfItems(pParamList) failed.");
         } else {
-            memcpy(hdr, s_082c2f5c, 7);
+            memcpy(hdr, "PHOTO\037", 7);
             if (m->photo == 0)
                 m->hash = StarRec_Crc32Update(m->hash, hdr, StarRec_PAL_strlen(hdr));
             len = StarRec_PAL_strlen(data);
@@ -380,7 +361,8 @@ static __inline__ int sVCardDyn_AnalyzeKeyPhoto(struct VCardDyn *const m, struct
                 m->photo = (struct PhotoBuf *)internStarRec_PAL_malloc(sizeof(struct PhotoBuf));
                 if (m->photo == 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c2f64);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_AnalyzeKeyPhoto(), function call StarRec_PAL_malloc(pParamList) failed.");
                 } else {
                     StarRec_PAL_memset(m->photo, 0, sizeof(struct PhotoBuf));
                     m->photo->isBase64 = 0;
@@ -388,8 +370,9 @@ static __inline__ int sVCardDyn_AnalyzeKeyPhoto(struct VCardDyn *const m, struct
                     for (i = 0; i < cnt; i++) {
                         if (GCFStrArray_Get(pRecData->params, i, &pt) != 0) {
                             ret = 5;
-                            CDispatcher_SendError2Router(m->owner, s_082c2eb8);
-                        } else if (StarRec_PAL_strcmp(s_082c1074, pt) == 0) {
+                            CDispatcher_SendError2Router(m->owner,
+                                "sVCardDyn_AnalyzeKeyPhoto(), function call GCFStrArray_Get() failed.");
+                        } else if (StarRec_PAL_strcmp("BASE64", pt) == 0) {
                             m->photo->isBase64 = 1;
                         } else {
                             PhotoType_fromStr(pt, &m->photo->type);
@@ -398,7 +381,8 @@ static __inline__ int sVCardDyn_AnalyzeKeyPhoto(struct VCardDyn *const m, struct
                     if (ret == 1) {
                         if ((m->photo->data = (char *)internStarRec_PAL_calloc(len, 1)) == 0) {
                             ret = 5;
-                            CDispatcher_SendError2Router(m->owner, s_082c2fb8);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sVCardDyn_AnalyzeKeyPhoto(), function call StarRec_PAL_calloc() failed.");
                         } else {
                             StarRec_PAL_memcpy(m->photo->data, data, len);
                             m->photo->len = len;
@@ -408,7 +392,8 @@ static __inline__ int sVCardDyn_AnalyzeKeyPhoto(struct VCardDyn *const m, struct
             } else if (len != 0) {
                 if ((m->photo->data = (char *)internStarRec_PAL_realloc(m->photo->data, len + m->photo->len)) == 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3000);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_AnalyzeKeyPhoto(), function call StarRec_PAL_realloc() failed.");
                 } else {
                     StarRec_PAL_memcpy(m->photo->data + m->photo->len, data, len);
                     m->photo->len += len;
@@ -429,13 +414,16 @@ static __inline__ int sVCardDyn_AnalyzeKeyPhoto(struct VCardDyn *const m, struct
                             m->photo->len--;
                         if (StarRec_Base64Decode(m->photo->data, m->photo->len, 0, &len) != 0) {
                             ret = 5;
-                            CDispatcher_SendError2Router(m->owner, s_082c304c);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sVCardDyn_AnalyzeKeyPhoto(), function call StarRec_Base64Decode() failed.");
                         } else if ((buf = internStarRec_PAL_malloc(len)) == 0) {
                             ret = 5;
-                            CDispatcher_SendError2Router(m->owner, s_082c2fb8);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sVCardDyn_AnalyzeKeyPhoto(), function call StarRec_PAL_calloc() failed.");
                         } else if (StarRec_Base64Decode(m->photo->data, m->photo->len, buf, &len) != 0) {
                             ret = 5;
-                            CDispatcher_SendError2Router(m->owner, s_082c304c);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sVCardDyn_AnalyzeKeyPhoto(), function call StarRec_Base64Decode() failed.");
                         } else {
                             blen = len;
                         }
@@ -445,11 +433,13 @@ static __inline__ int sVCardDyn_AnalyzeKeyPhoto(struct VCardDyn *const m, struct
                                                      buf != 0 ? buf : (const void *)m->photo->data,
                                                      buf != 0 ? blen : m->photo->len, &bid) != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c304c);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_AnalyzeKeyPhoto(), function call StarRec_Base64Decode() failed.");
                     }
                 } else {
                     char line[0x80];
-                    sprintf(line, s_082c3098, pRecData->name);
+                    sprintf(line, "sVCardDyn_AnalyzeKeyPhoto(), property [%s] is ignored (not stored in DB)",
+                        pRecData->name);
                     CDispatcher_SendInfo2Router(m->owner, line);
                 }
                 if (buf != 0)
@@ -477,86 +467,86 @@ int sVCardDyn_AnalyzeTypeProperty(struct VCardDyn *const m, struct Cmd *const c)
         ret = 5;
     } else if (c == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_082c254c);
-    } else if (StarRec_PAL_strcmp(s_082c258c, c->name) == 0) {
+        CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeTypeProperty(), invalid parameter \"pRecData\".");
+    } else if (StarRec_PAL_strcmp("N", c->name) == 0) {
         if (sVCardDyn_IsPropertyFilteredOutByCfgFile(m, c->name) == 0) {
             ret = sVCardDyn_AnalyzeKeyName(m, c, &m->objId);
         } else {
-            sprintf(fbuf, s_082c2d0c, c->name);
+            sprintf(fbuf, "sVCardDyn_AnalyzeTypeProperty(), property [%s] is filtered-out by cfg file", c->name);
             CDispatcher_SendInfo2Router(m->owner, fbuf);
         }
-    } else if (StarRec_PAL_strcmp(s_082c03a4, c->name) == 0) {
+    } else if (StarRec_PAL_strcmp("TEL", c->name) == 0) {
         if (sVCardDyn_IsPropertyFilteredOutByCfgFile(m, c->name) == 0) {
             ret = sVCardDyn_AnalyzeKeyTel(m, c, &m->objId);
         } else {
-            sprintf(fbuf, s_082c2d0c, c->name);
+            sprintf(fbuf, "sVCardDyn_AnalyzeTypeProperty(), property [%s] is filtered-out by cfg file", c->name);
             CDispatcher_SendInfo2Router(m->owner, fbuf);
         }
-    } else if (StarRec_PAL_strcmp(s_082c0ae0, c->name) == 0) {
+    } else if (StarRec_PAL_strcmp("ADR", c->name) == 0) {
         if (sVCardDyn_IsPropertyFilteredOutByCfgFile(m, c->name) == 0) {
             ret = sVCardDyn_AnalyzeKeyAdr(m, c, &m->objId);
         } else {
-            sprintf(fbuf, s_082c2d0c, c->name);
+            sprintf(fbuf, "sVCardDyn_AnalyzeTypeProperty(), property [%s] is filtered-out by cfg file", c->name);
             CDispatcher_SendInfo2Router(m->owner, fbuf);
         }
-    } else if (StarRec_PAL_strcmp(s_082c105c, c->name) == 0) {
+    } else if (StarRec_PAL_strcmp("URL", c->name) == 0) {
         if (sVCardDyn_IsPropertyFilteredOutByCfgFile(m, c->name) == 0) {
             ret = sVCardDyn_AnalyzeKeyUrl(m, c, &m->objId);
         } else {
-            sprintf(fbuf, s_082c2d0c, c->name);
+            sprintf(fbuf, "sVCardDyn_AnalyzeTypeProperty(), property [%s] is filtered-out by cfg file", c->name);
             CDispatcher_SendInfo2Router(m->owner, fbuf);
         }
-    } else if (StarRec_PAL_strcmp(s_082c0ee0, c->name) == 0) {
+    } else if (StarRec_PAL_strcmp("EMAIL", c->name) == 0) {
         if (sVCardDyn_IsPropertyFilteredOutByCfgFile(m, c->name) == 0) {
             ret = sVCardDyn_AnalyzeKeyEMail(m, c, &m->objId);
         } else {
-            sprintf(fbuf, s_082c2d0c, c->name);
+            sprintf(fbuf, "sVCardDyn_AnalyzeTypeProperty(), property [%s] is filtered-out by cfg file", c->name);
             CDispatcher_SendInfo2Router(m->owner, fbuf);
         }
-    } else if (StarRec_PAL_strcmp(s_082c1458, c->name) == 0) {
+    } else if (StarRec_PAL_strcmp("SOUND", c->name) == 0) {
         if (sVCardDyn_IsPropertyFilteredOutByCfgFile(m, c->name) == 0) {
             ret = sVCardDyn_AnalyzeKeySound(m, c, &m->objId);
         } else {
-            sprintf(fbuf, s_082c2d0c, c->name);
+            sprintf(fbuf, "sVCardDyn_AnalyzeTypeProperty(), property [%s] is filtered-out by cfg file", c->name);
             CDispatcher_SendInfo2Router(m->owner, fbuf);
         }
-    } else if (StarRec_PAL_strcmp(s_082c1a8c, c->name) == 0) {
+    } else if (StarRec_PAL_strcmp("TITLE", c->name) == 0) {
         if (sVCardDyn_IsPropertyFilteredOutByCfgFile(m, c->name) == 0) {
             ret = sVCardDyn_AnalyzeKeyTitle(m, c, &m->objId);
         } else {
-            sprintf(fbuf, s_082c2d0c, c->name);
+            sprintf(fbuf, "sVCardDyn_AnalyzeTypeProperty(), property [%s] is filtered-out by cfg file", c->name);
             CDispatcher_SendInfo2Router(m->owner, fbuf);
         }
-    } else if (StarRec_PAL_strcmp(s_082c2000, c->name) == 0) {
+    } else if (StarRec_PAL_strcmp("ORG", c->name) == 0) {
         if (sVCardDyn_IsPropertyFilteredOutByCfgFile(m, c->name) == 0) {
             ret = sVCardDyn_AnalyzeKeyOrg(m, c, &m->objId);
         } else {
-            sprintf(fbuf, s_082c2d0c, c->name);
+            sprintf(fbuf, "sVCardDyn_AnalyzeTypeProperty(), property [%s] is filtered-out by cfg file", c->name);
             CDispatcher_SendInfo2Router(m->owner, fbuf);
         }
-    } else if (StarRec_PAL_strcmp(s_082c24f8, c->name) == 0) {
+    } else if (StarRec_PAL_strcmp("CLASS", c->name) == 0) {
         if (sVCardDyn_IsPropertyFilteredOutByCfgFile(m, c->name) == 0) {
             ret = sVCardDyn_AnalyzeKeyClass(m, c, &m->objId);
         } else {
-            sprintf(fbuf, s_082c2d0c, c->name);
+            sprintf(fbuf, "sVCardDyn_AnalyzeTypeProperty(), property [%s] is filtered-out by cfg file", c->name);
             CDispatcher_SendInfo2Router(m->owner, fbuf);
         }
-    } else if (StarRec_PAL_strcmp(s_082c2d04, c->name) == 0) {
+    } else if (StarRec_PAL_strcmp("X-CLASS", c->name) == 0) {
         if (sVCardDyn_IsPropertyFilteredOutByCfgFile(m, c->name) == 0) {
             ret = sVCardDyn_AnalyzeKeyClass(m, c, &m->objId);
         } else {
-            sprintf(fbuf, s_082c2d0c, c->name);
+            sprintf(fbuf, "sVCardDyn_AnalyzeTypeProperty(), property [%s] is filtered-out by cfg file", c->name);
             CDispatcher_SendInfo2Router(m->owner, fbuf);
         }
-    } else if (StarRec_PAL_strcmp(s_082c2d58, c->name) == 0) {
+    } else if (StarRec_PAL_strcmp("PHOTO", c->name) == 0) {
         if (sVCardDyn_IsPropertyFilteredOutByCfgFile(m, c->name) == 0) {
             ret = sVCardDyn_AnalyzeKeyPhoto(m, c, &m->objId);
         } else {
-            sprintf(fbuf, s_082c2d0c, c->name);
+            sprintf(fbuf, "sVCardDyn_AnalyzeTypeProperty(), property [%s] is filtered-out by cfg file", c->name);
             CDispatcher_SendInfo2Router(m->owner, fbuf);
         }
     } else {
-        sprintf(fbuf, s_082c2d60, c->name);
+        sprintf(fbuf, "sVCardDyn_AnalyzeTypeProperty(), property [%s] is ignored (not stored in DB)", c->name);
         CDispatcher_SendInfo2Router(m->owner, fbuf);
     }
     return ret;

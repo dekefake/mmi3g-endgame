@@ -69,58 +69,20 @@ struct BssCall {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_GAP_ERROR_BUSY[] __asm__("s_0835df20");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_bd_create[] __asm__("s_083626b0");
-extern const char s_bd_append[] __asm__("s_083626ec");
-extern const char s_bd_common[] __asm__("s_08362740");
-extern const char s_cd_inval_comp[] __asm__("s_0836276c");
-extern const char s_cd_inval_call[] __asm__("s_0836279c");
-extern const char s_cd_busy[] __asm__("s_083627d0");
-extern const char s_cd_svc_busy[] __asm__("s_08362800");
-extern const char s_cd_reset[] __asm__("s_08362844");
-extern const char s_cd_create[] __asm__("s_0836288c");
-extern const char s_cd_hci[] __asm__("s_083628bc");
-extern const char s_search_mode[] __asm__("s_083628f8");
-extern const char s_cd_get_mode[] __asm__("s_08362904");
-extern const char s_MODE_STANDARD[] __asm__("s_0836295c");
-extern const char s_MODE_NAME[] __asm__("s_0836297c");
-extern const char s_MODE_PROFILES[] __asm__("s_083629a0");
-extern const char s_cd_val_mode[] __asm__("s_083629d0");
-extern const char s_max_devices[] __asm__("s_08362a14");
-extern const char s_cd_get_max[] __asm__("s_08362a20");
-extern const char s_cd_val_max[] __asm__("s_08362a78");
-extern const char s_timeout[] __asm__("s_08362ac4");
-extern const char s_cd_get_timeout[] __asm__("s_08362acc");
-extern const char s_cd_val_timeout[] __asm__("s_08362b20");
-extern const char s_cd_send[] __asm__("s_08362b68");
-extern const char s_ea_msg[] __asm__("s_08362b94");
-extern const char s_ea_ud[] __asm__("s_08362bc8");
-extern const char s_ea_bdm[] __asm__("s_08362bf4");
-extern const char s_ea_write[] __asm__("s_08362c24");
-extern const char s_ea_state[] __asm__("s_08362c54");
-extern const char s_ad_inval_comp[] __asm__("s_08362c7c");
-extern const char s_ad_inval_abrt[] __asm__("s_08362cac");
-extern const char s_ad_not_busy[] __asm__("s_08362cd8");
-extern const char s_ad_mismatch[] __asm__("s_08362d04");
-extern const char s_ad_reset[] __asm__("s_08362d2c");
-extern const char s_ad_send[] __asm__("s_08362d70");
-extern const char s_num_devices[] __asm__("s_08362328");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 unsigned bt_devGetCount(void) __asm__("FUN_081e08b0");
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 void BssGap_BdmCallback(void) __asm__("FUN_081b3cb4");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
 int BSS_CreateResp(void *req, void *call, void (*cb)(void *ctx), void *ctx, int sec, void **timer) __asm__("FUN_081a8fd4");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int BssGap_RespCommon(void *call, const char *error) __asm__("FUN_081aa30c");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
 
@@ -137,11 +99,12 @@ void BssGap_BusyDeviceSearch(void *req)
     void *resp = 0;
 
     if (GCFStruct_CreateRespHeader(req, &resp) != 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_bd_create);
-    else if (GCFStruct_AppendIntFV(resp, s_num_devices, -1) != 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_bd_append);
-    else if (BssGap_RespCommon(&resp, s_GAP_ERROR_BUSY) == 0)
-        CDispatcher_SendError2Router(bssgap.owner, s_bd_common);
+        CDispatcher_SendError2Router(bssgap.owner, "BusyDeviceSearch(): GCFStruct_CreateRespHeader() failed.");
+    else if (GCFStruct_AppendIntFV(resp, "num_devices", -1) != 0)
+        CDispatcher_SendError2Router(bssgap.owner,
+            "BusyDeviceSearch(): GCFStruct_AppendIntFV() for GCF parameter 'num_devices' failed.");
+    else if (BssGap_RespCommon(&resp, "BSS_GAP_ERROR_BUSY") == 0)
+        CDispatcher_SendError2Router(bssgap.owner, "BusyDeviceSearch(): RespCommon() failed.");
 }
 
 int BssGap_CallDeviceSearchCB(struct BssGap *g, void *req)
@@ -152,50 +115,55 @@ int BssGap_CallDeviceSearchCB(struct BssGap *g, void *req)
 
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_cd_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallDeviceSearchCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(g->owner, s_cd_inval_call);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceSearchCB(): invalid system call handle.");
     else if (g->srchCall != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_cd_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallDeviceSearchCB(): system call already busy.");
         BssGap_BusyDeviceSearch(req);
     } else if (g->svcQueryCall != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_cd_svc_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallDeviceSearchCB(): system call BSS_GAP_ServiceListQuery busy.");
         BssGap_BusyDeviceSearch(req);
     } else if (g->resetOngoing != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_cd_reset);
+        CDispatcher_SendInfo2Router(g->owner, "CallDeviceSearchCB(): stack reset ongoing caused by HCI fatal error .");
         BssGap_BusyDeviceSearch(req);
     } else if (BSS_CreateResp(req, &g->srchCall, BssGap_TimeoutDeviceSearch, g, 300, &g->srchTimer) == 0)
-        CDispatcher_SendError2Router(g->owner, s_cd_create);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceSearchCB(): BSS_CreateResp() failed.");
     else if (g->state == 1) {
-        CDispatcher_SendError2Router(g->owner, s_cd_hci);
-        BssGap_RespDeviceSearch(s_GAP_ERROR_STATE, -1);
-    } else if (GCFStruct_GetIdentifier(req, s_search_mode, &mode) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_cd_get_mode);
-        BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
-    } else if (StarRec_PAL_strcmp(mode, s_MODE_STANDARD) != 0
-               && StarRec_PAL_strcmp(mode, s_MODE_NAME) != 0
-               && StarRec_PAL_strcmp(mode, s_MODE_PROFILES) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_cd_val_mode);
-        BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
-    } else if (GCFStruct_GetInteger(req, s_max_devices, &maxDev) != 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_cd_get_max);
-        BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceSearchCB(): BSS openend to receive HCI commands.");
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_STATE", -1);
+    } else if (GCFStruct_GetIdentifier(req, "search_mode", &mode) != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallDeviceSearchCB(): GCFStruct_GetIdentifier() for GCF parameter 'search_mode' failed.");
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
+    } else if (StarRec_PAL_strcmp(mode, "BSS_GAP_SEARCH_MODE_STANDARD") != 0
+               && StarRec_PAL_strcmp(mode, "BSS_GAP_SEARCH_MODE_NAME_REQUEST") != 0
+               && StarRec_PAL_strcmp(mode, "BSS_GAP_SEARCH_MODE_NAME_AND_PROFILES_REQUEST") != 0) {
+        CDispatcher_SendError2Router(g->owner, "CallDeviceSearchCB(): invalid value of GCF parameter 'search_mode'.");
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
+    } else if (GCFStruct_GetInteger(req, "max_devices", &maxDev) != 0) {
+        CDispatcher_SendError2Router(bssgap.owner,
+            "CallDeviceSearchCB(): GCFStruct_GetInteger() for GCF parameter 'max_devices' failed.");
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
     } else if (*maxDev <= 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_cd_val_max);
-        BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
-    } else if (GCFStruct_GetInteger(req, s_timeout, &timeout) != 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_cd_get_timeout);
-        BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "CallDeviceSearchCB(): invalid value of GCF parameter 'max_devices' failed.");
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
+    } else if (GCFStruct_GetInteger(req, "timeout", &timeout) != 0) {
+        CDispatcher_SendError2Router(bssgap.owner,
+            "CallDeviceSearchCB(): GCFStruct_GetInteger() for GCF parameter 'timeout' failed.");
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
     } else if (*timeout <= 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_cd_val_timeout);
-        BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
+        CDispatcher_SendError2Router(bssgap.owner,
+            "CallDeviceSearchCB(): invalid value of GCF parameter 'timeout' failed.");
+        BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
     } else {
         bssgap.f20 = 1;
-        if (StarRec_PAL_strcmp(mode, s_MODE_STANDARD) == 0)
+        if (StarRec_PAL_strcmp(mode, "BSS_GAP_SEARCH_MODE_STANDARD") == 0)
             bssgap.srchMode = 2;
-        else if (StarRec_PAL_strcmp(mode, s_MODE_NAME) == 0)
+        else if (StarRec_PAL_strcmp(mode, "BSS_GAP_SEARCH_MODE_NAME_REQUEST") == 0)
             bssgap.srchMode = 3;
-        else if (StarRec_PAL_strcmp(mode, s_MODE_PROFILES) == 0)
+        else if (StarRec_PAL_strcmp(mode, "BSS_GAP_SEARCH_MODE_NAME_AND_PROFILES_REQUEST") == 0)
             bssgap.srchMode = 4;
         bssgap.srchMsg.fn = BssGap_ExecDeviceSearchS1;
         bssgap.srchMsg.arg = &bssgap;
@@ -205,8 +173,8 @@ int BssGap_CallDeviceSearchCB(struct BssGap *g, void *req)
         bssgap.srchStep = 0;
         bssgap.srchActive = 1;
         if (BSS_SendMsg(&bssgap.srchMsg) == 0) {
-            CDispatcher_SendError2Router(bssgap.owner, s_cd_send);
-            BssGap_RespDeviceSearch(s_GAP_ERROR_DEFAULT, -1);
+            CDispatcher_SendError2Router(bssgap.owner, "CallDeviceSearchCB(): BSS_SendMsg() failed.");
+            BssGap_RespDeviceSearch("BSS_GAP_ERROR_DEFAULT", -1);
         }
     }
     BSS_Unlock();
@@ -222,16 +190,16 @@ void BssGap_ExecDeviceSearchAbort(struct BssMsg *m)
     int r;
 
     if (m == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_ea_msg);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecDeviceSearchAbort(): invalid message handle.");
         return;
     }
     g = m->arg;
     if (g != &bssgap) {
-        CDispatcher_SendError2Router(bssgap.owner, s_ea_ud);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecDeviceSearchAbort(): invalid userdata.");
         return;
     }
     if (g->bdm == 0) {
-        CDispatcher_SendError2Router(g->owner, s_ea_bdm);
+        CDispatcher_SendError2Router(g->owner, "ExecDeviceSearchAbort(): invalid BDM handle.");
         return;
     }
     st = g->srchActive;
@@ -254,29 +222,29 @@ void BssGap_ExecDeviceSearchAbort(struct BssMsg *m)
         goto bad;
     }
     if (r != 0)
-        CDispatcher_SendError2Router(g->owner, s_ea_write);
+        CDispatcher_SendError2Router(g->owner, "ExecDeviceSearchAbort(): _io_write() failed.");
     return;
 bad:
-    CDispatcher_SendError2Router(g->owner, s_ea_state);
+    CDispatcher_SendError2Router(g->owner, "ExecDeviceSearchAbort(): unknown state.");
 }
 
 int BssGap_AbrtDeviceSearch(struct BssGap *g, struct BssAbrt *abrt)
 {
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_ad_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "AbrtDeviceSearch(): invalid component handle.");
     else if (abrt == 0)
-        CDispatcher_SendError2Router(g->owner, s_ad_inval_abrt);
+        CDispatcher_SendError2Router(g->owner, "AbrtDeviceSearch(): invalid abort handle.");
     else if (g->srchCall == 0)
-        CDispatcher_SendError2Router(g->owner, s_ad_not_busy);
+        CDispatcher_SendError2Router(g->owner, "AbrtDeviceSearch(): system call not busy.");
     else if (abrt->id != g->srchCall->id)
-        CDispatcher_SendError2Router(g->owner, s_ad_mismatch);
+        CDispatcher_SendError2Router(g->owner, "AbrtDeviceSearch(): call ID mismatch.");
     else if (g->resetOngoing != 0)
-        CDispatcher_SendError2Router(g->owner, s_ad_reset);
+        CDispatcher_SendError2Router(g->owner, "AbrtDeviceSearch(): stack reset ongoing caused by HCI fatal error .");
     else {
         g->abrtMsg.fn = BssGap_ExecDeviceSearchAbort;
         g->abrtMsg.arg = g;
         if (BSS_SendMsg(&g->abrtMsg) == 0)
-            CDispatcher_SendError2Router(g->owner, s_ad_send);
+            CDispatcher_SendError2Router(g->owner, "AbrtDeviceSearch(): BSS_SendMsg() failed.");
     }
     return 0;
 }

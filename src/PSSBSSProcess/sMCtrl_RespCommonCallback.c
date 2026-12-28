@@ -5,10 +5,8 @@ struct MediaCtrl {
     void *sysCallMgr;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int SysCallMgr_RecvResp(void *mgr, void *resp) __asm__("FUN_080480e0");
-
-extern const char msg_recvFailed[] __asm__("s_083894c4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int SysCallMgr_RecvResp(void *mgr, void *resp) __asm__("SysCallMgr_RecvResp");
 
 int sMCtrl_RespCommonCallback(struct MediaCtrl *m, void *resp) __asm__("FUN_081fc124");
 
@@ -24,7 +22,8 @@ int sMCtrl_RespCommonCallback(struct MediaCtrl *m, void *resp)
         if (r != 0) {
             if (r != 3) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_recvFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sMCtrl_RespCommonCallback(), function call SysCallMgr_RecvResp() failed.");
             }
         }
     }

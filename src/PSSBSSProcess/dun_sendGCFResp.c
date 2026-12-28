@@ -1,9 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
 #include "dun.h"
 
-extern const char msg_invalid_parameter[] __asm__("s_08382c00");
-extern const char msg_append_ident[] __asm__("s_08382c28");
-extern const char msg_send_failed[] __asm__("s_08382c60");
+int dun_timer __asm__("d_083b8650");
 
 int dun_sendGCFResp(void **owner, void *resp, const char *ident, const char *value)
 {
@@ -12,13 +10,13 @@ int dun_sendGCFResp(void **owner, void *resp, const char *ident, const char *val
     if (owner == 0) {
         ret = 1;
     } else if (resp == 0 || ident == 0 || value == 0) {
-        CDispatcher_SendError2Router(*owner, msg_invalid_parameter);
+        CDispatcher_SendError2Router(*owner, "dun_sendGCFResp(): invalid parameter.");
         ret = 1;
     } else if (GCFStruct_AppendIdentFV(resp, ident, value) != 0) {
-        CDispatcher_SendError2Router(*owner, msg_append_ident);
+        CDispatcher_SendError2Router(*owner, "dun_sendGCFResp(): GCFStruct_AppendIdentFV() failed.");
         ret = 1;
     } else if (CDispatcher_SendGCFStruct2Router(*owner, resp) != 0) {
-        CDispatcher_SendError2Router(*owner, msg_send_failed);
+        CDispatcher_SendError2Router(*owner, "dun_sendGCFResp(): CDispatcher_SendGCFStruct2Router() failed.");
         ret = 1;
     }
     return ret;

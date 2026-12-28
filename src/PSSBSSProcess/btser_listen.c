@@ -3,6 +3,8 @@
 
 int btser_listen(struct btser *s) __asm__("FUN_0820c1ec");
 
+int btser_refs __asm__("d_083b70b0") = 0;
+
 int btser_listen(struct btser *s)
 {
     int ret = 0;

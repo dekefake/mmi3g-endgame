@@ -3,6 +3,8 @@
 
 int bt_devSetHandler(void (*fn)(void *arg, void *ctx), void *ctx) __asm__("FUN_081e0708");
 
+struct bt_handler bt_devHandler __asm__("d_083b6e90") = { 0 };
+
 int bt_devSetHandler(void (*fn)(void *arg, void *ctx), void *ctx)
 {
     int ret = 1;

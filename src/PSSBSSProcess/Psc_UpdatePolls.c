@@ -1,6 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GPhoneSrv;
-struct PscStep;
+struct PscStep {
+    unsigned short id;
+    char *cmd;
+    void (*cb)(void *d, unsigned int status);
+    unsigned short delay;
+    unsigned int arg;
+    unsigned int timeout;
+};
 
 struct PscAtJob {
     int state;
@@ -45,16 +52,6 @@ struct Psc {
     struct PscAtJob seq;
 };
 
-extern const struct PscStep psc_poll_steps[] __asm__("d_083b2c05+0x15fb");
-extern char s_08357d14[] __asm__("s_08357d14");
-extern char s_083578dc[] __asm__("s_083578dc");
-extern char s_08357d20[] __asm__("s_08357d20");
-extern char s_083578d0[] __asm__("s_083578d0");
-extern char s_08357d2c[] __asm__("s_08357d2c");
-extern char s_08357d38[] __asm__("s_08357d38");
-extern char s_08357828[] __asm__("s_08357828");
-extern char s_08357b34[] __asm__("s_08357b34");
-
 int GPhoneTask_Add(void *l, void *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
 int GPhoneTask_Remove(void *l, void *job, unsigned int delay) __asm__("FUN_08163518");
 int GPhoneTask_Trigger(void *l, void *job) __asm__("FUN_08163862");
@@ -70,6 +67,37 @@ void Psc_CsqPollDone(void *d, unsigned int status) __asm__("FUN_08181628");
 void Psc_IndPollDone(void *d, unsigned int status) __asm__("FUN_081817d4");
 
 void Psc_UpdatePolls(struct Psc *d) __asm__("FUN_08186f6c");
+
+void Psc_ResetDone() __asm__("FUN_08185d00");
+void Psc_NopDone3() __asm__("FUN_08181858");
+
+struct PscStep psc_poll_steps[] __asm__("d_083b4200") = {
+    { 324, "", Psc_ResetDone, 0x1389, 5000, 2000 },
+    { 328, "", Psc_NopDone3, 200, 0, 2000 },
+    { 332, "", Psc_NopDone3, 200, 0, 2000 },
+    { 336, "", Psc_NopDone3, 200, 0, 2000 },
+    { 346, "", Psc_NopDone3, 200, 0, 2000 },
+    { 368, "", Psc_NopDone3, 200, 0, 2000 },
+    { 370, "", Psc_NopDone3, 200, 0, 2000 },
+    { 372, "", Psc_NopDone3, 200, 0, 2000 },
+    { 374, "", Psc_NopDone3, 200, 0, 2000 },
+    { 376, "", Psc_NopDone3, 200, 0, 2000 },
+    { 378, "", Psc_NopDone3, 200, 0, 2000 },
+    { 380, "", Psc_NopDone3, 200, 0, 2000 },
+    { 382, "", Psc_NopDone3, 200, 0, 2000 },
+    { 512, "", Psc_NopDone3, 200, 0, 2000 },
+    { 514, "", Psc_NopDone3, 200, 0, 2000 },
+    { 516, "", Psc_NopDone3, 200, 0, 2000 },
+    { 522, "", Psc_NopDone3, 200, 0, 2000 },
+    { 524, "", Psc_NopDone3, 200, 0, 2000 },
+    { 526, "", Psc_NopDone3, 200, 0, 2000 },
+    { 528, "", Psc_NopDone3, 200, 0, 2000 },
+    { 530, "", Psc_NopDone3, 200, 0, 2000 },
+    { 534, "", Psc_NopDone3, 200, 0, 2000 },
+    { 536, "", Psc_NopDone3, 200, 0, 2000 },
+    { 538, "", Psc_NopDone3, 200, 0, 2000 },
+    { 0 },
+};
 
 void Psc_UpdatePolls(struct Psc *d)
 {
@@ -117,7 +145,7 @@ void Psc_UpdatePolls(struct Psc *d)
     if (d->pollInd == 1) {
         if (d->ind.state == 0 || d->ind.state == 5) {
             d->ind.state = 0;
-            d->ind.cmd = s_08357d14;
+            d->ind.cmd = "AT+CPAS\r";
             d->ind.cb = Psc_IndPollDone;
             GPhoneTask_Add(d->tasks, &d->ind, 500, 0, 3000);
         }
@@ -126,7 +154,7 @@ void Psc_UpdatePolls(struct Psc *d)
     if (d->pollCpin == 1) {
         if (d->cpin.state == 0 || d->cpin.state == 5) {
             d->cpin.state = 0;
-            d->cpin.cmd = s_083578dc;
+            d->cpin.cmd = "AT+CPIN?\r";
             d->cpin.cb = Psc_CpinPollDone;
             GPhoneTask_Add(d->tasks, &d->cpin, 300, 0, 2000);
         }
@@ -135,7 +163,7 @@ void Psc_UpdatePolls(struct Psc *d)
     if (d->pollCreg == 1) {
         if (d->creg.state == 0 || d->creg.state == 5) {
             d->creg.state = 0;
-            d->creg.cmd = s_08357d20;
+            d->creg.cmd = "AT+CREG?\r";
             d->creg.cb = Psc_CregPollDone;
             GPhoneTask_Add(d->tasks, &d->creg, 100, 0, 2000);
         }
@@ -144,7 +172,7 @@ void Psc_UpdatePolls(struct Psc *d)
     if (d->pollCind == 1) {
         if (d->cind.state == 0 || d->cind.state == 5) {
             d->cind.state = 0;
-            d->cind.cmd = s_083578d0;
+            d->cind.cmd = "AT+CIND?\r";
             d->cind.cb = Psc_CindPollDone;
             GPhoneTask_Add(d->tasks, &d->cind, 300, 5000, 2000);
         }
@@ -153,7 +181,7 @@ void Psc_UpdatePolls(struct Psc *d)
     if (d->pollClcc == 1) {
         if (d->clcc.state == 0 || d->clcc.state == 5) {
             d->clcc.state = 0;
-            d->clcc.cmd = s_08357d2c;
+            d->clcc.cmd = "AT+CLCC\r";
             d->clcc.cb = Psc_ClccPollDone;
             GPhoneTask_Add(d->tasks, &d->clcc, 500, 0, 2000);
         }
@@ -162,7 +190,7 @@ void Psc_UpdatePolls(struct Psc *d)
     if (d->pollCsq == 1) {
         if (d->csq.state == 0 || d->csq.state == 5) {
             d->csq.state = 0;
-            d->csq.cmd = s_08357d38;
+            d->csq.cmd = "AT+CSQ\r";
             d->csq.cb = Psc_CsqPollDone;
             GPhoneTask_Add(d->tasks, &d->csq, 10, 60000, 2000);
         }
@@ -171,7 +199,7 @@ void Psc_UpdatePolls(struct Psc *d)
     if (d->pollCops == 1) {
         if (d->cops.state == 0 || d->cops.state == 5) {
             d->cops.state = 0;
-            d->cops.cmd = s_08357828;
+            d->cops.cmd = "AT+COPS?\r";
             d->cops.cb = Psc_CopsPollDone;
             GPhoneTask_Add(d->tasks, &d->cops, 1000, 15000, 2000);
         }
@@ -180,7 +208,7 @@ void Psc_UpdatePolls(struct Psc *d)
     if (d->pollCpbs == 1) {
         if ((d->cpbs.state == 0 || d->cpbs.state == 5) && GPhoneSrv_GetSignal(d->srv) != 3) {
             d->f398 = d->cpbs.state = 0;
-            d->cpbs.cmd = s_08357b34;
+            d->cpbs.cmd = "AT+CPBS=\"SM\"\r";
             d->cpbs.cb = Psc_CpbsPollDone;
             GPhoneTask_Add(d->tasks, &d->cpbs, 1, 0, 2000);
         }

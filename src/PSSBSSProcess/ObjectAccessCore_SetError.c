@@ -7,10 +7,10 @@ struct OAItem {
     char *error;
 };
 
-void StarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
+void StarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
 
 void ObjectAccessCore_SetError(struct OAItem *it, const char *msg) __asm__("FUN_080794b0");
 

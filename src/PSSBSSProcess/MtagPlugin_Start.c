@@ -1,33 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int *DataBase_GetDb(void) __asm__("FUN_080a63b4");
 int Unidb_ObjectExists(int id, const char *name, int type) __asm__("FUN_080b47bc");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int Unidb_Exec(int id, const char *sql, char **err) __asm__("FUN_080b46d4");
 void DataBase_FreeResult(char **res) __asm__("FUN_080a6438");
 
 extern int MtagPlugin_state __asm__("d_0839eecc");
-
-extern const char s_mtagPhonebooks[] __asm__("s_082c5d74");
-extern const char s_begin[] __asm__("s_082c5d88");
-extern const char s_pbTypeId[] __asm__("s_082c5dc4");
-extern const char s_createPhonebooks[] __asm__("s_082c5dd0");
-extern const char s_id[] __asm__("s_082c5e34");
-extern const char s_createInsertTrigger[] __asm__("s_082c5e38");
-extern const char s_insertTrigger[] __asm__("s_082c5eb0");
-extern const char s_deleteTrigger[] __asm__("s_082c5edc");
-extern const char s_mtagEntries[] __asm__("s_082c5f00");
-extern const char s_pbId[] __asm__("s_082c5f1c");
-extern const char s_createDeleteTrigger[] __asm__("s_082c5f24");
-extern const char s_mtagPbType[] __asm__("s_082c5fa0");
-extern const char s_creationType[] __asm__("s_082c5fb4");
-extern const char s_createPbType[] __asm__("s_082c5fc4");
-extern const char s_082c600c[] __asm__("s_082c600c");
-extern const char s_mtag[] __asm__("s_082c6010");
-extern const char s_createEntries[] __asm__("s_082c6018");
-extern const char s_pbEntryId[] __asm__("s_082c60a8");
-extern const char s_devpbId[] __asm__("s_082c60b4");
-extern const char s_commit[] __asm__("s_082c60c0");
-extern const char s_rollback[] __asm__("s_082c60f4");
 
 int MtagPlugin_Start(void) __asm__("FUN_080a6ac4");
 
@@ -47,21 +25,25 @@ static inline int sMtagPlugin_CreateSysTables(void)
         ret = 3;
         goto end;
     }
-    if (Unidb_ObjectExists(*db, s_mtagPhonebooks, 0) == 103)
+    if (Unidb_ObjectExists(*db, "sys_mtag_phonebooks", 0) == 103)
         goto end;
-    if (Unidb_Exec(*db, s_begin, &err) != 0) {
+    if (Unidb_Exec(*db, "BEGIN IMMEDIATE TRANSACTION _MTAG_PLUGIN_CREATE_SYSTABLES", &err) != 0) {
         ret = 4;
         DataBase_FreeResult(&err);
     } else
         began = 1;
     if (ret != 0)
         goto end;
-    StarRec_PAL_sprintf(sql, s_createPhonebooks, s_mtagPhonebooks, s_id, s_pbTypeId);
+    StarRec_PAL_sprintf(sql,
+        "CREATE TABLE %s (%s integer PRIMARY KEY AUTOINCREMENT, %s integer NOT NULL, ENTRY_DATE DATETIME );",
+        "sys_mtag_phonebooks", "ID", "PB_TYPE_ID");
     if (Unidb_Exec(*db, sql, &err) != 0) {
         ret = 4;
         DataBase_FreeResult(&err);
     } else {
-        StarRec_PAL_sprintf(sql, s_createInsertTrigger, s_insertTrigger, s_mtagPhonebooks, s_mtagPhonebooks);
+        StarRec_PAL_sprintf(sql,
+            "CREATE TRIGGER %s AFTER INSERT ON %s BEGIN UPDATE %s SET ENTRY_DATE = DATETIME('NOW') where rowid = new.rowid; end; ",
+            "sys_mtag_phonebook_insert_entrydate_trigger", "sys_mtag_phonebooks", "sys_mtag_phonebooks");
         if (Unidb_Exec(*db, sql, &err) != 0) {
             ret = 3;
             DataBase_FreeResult(&err);
@@ -69,9 +51,11 @@ static inline int sMtagPlugin_CreateSysTables(void)
     }
     if (ret != 0)
         goto end;
-    if (Unidb_ObjectExists(*db, s_deleteTrigger, 1) != 103) {
-        StarRec_PAL_sprintf(sql, s_createDeleteTrigger, s_deleteTrigger, s_mtagPhonebooks, s_mtagEntries, s_pbId,
-                            s_id, s_mtagPhonebooks);
+    if (Unidb_ObjectExists(*db, "sys_mtag_phonebooks_delete_trigger", 1) != 103) {
+        StarRec_PAL_sprintf(sql,
+            "CREATE TRIGGER %s BEFORE DELETE ON %s BEGIN DELETE FROM %s WHERE %s = (SELECT %s FROM %s WHERE rowid = old.rowid); end; ",
+            "sys_mtag_phonebooks_delete_trigger", "sys_mtag_phonebooks", "sys_mtag_phonebook_entries", "PB_ID",
+                            "ID", "sys_mtag_phonebooks");
         if (Unidb_Exec(*db, sql, &err) != 0) {
             ret = 3;
             DataBase_FreeResult(&err);
@@ -79,8 +63,9 @@ static inline int sMtagPlugin_CreateSysTables(void)
     }
     if (ret != 0)
         goto end;
-    if (Unidb_ObjectExists(*db, s_mtagPbType, 0) != 103) {
-        StarRec_PAL_sprintf(sql, s_createPbType, s_mtagPbType, s_id, s_creationType, 15);
+    if (Unidb_ObjectExists(*db, "sys_mtag_pb_type", 0) != 103) {
+        StarRec_PAL_sprintf(sql, "CREATE TABLE %s (%s integer PRIMARY KEY AUTOINCREMENT, %s varchar(%d));",
+            "sys_mtag_pb_type", "ID", "CREATION_TYPE", 15);
         if (Unidb_Exec(*db, sql, &err) != 0) {
             ret = 4;
             DataBase_FreeResult(&err);
@@ -88,9 +73,11 @@ static inline int sMtagPlugin_CreateSysTables(void)
     }
     if (ret != 0)
         goto end;
-    if (Unidb_ObjectExists(*db, s_mtagEntries, 0) != 103) {
-        StarRec_PAL_sprintf(sql, s_createEntries, s_mtagEntries, s_id, s_082c600c, s_mtag, s_pbEntryId, s_devpbId,
-                            s_pbId);
+    if (Unidb_ObjectExists(*db, "sys_mtag_phonebook_entries", 0) != 103) {
+        StarRec_PAL_sprintf(sql,
+            "CREATE TABLE %s (%s integer PRIMARY KEY AUTOINCREMENT, %s integer, %s integer, %s integer NOT NULL, %s integer NOT NULL, %s integer NOT NULL );",
+            "sys_mtag_phonebook_entries", "ID", "TAG", "MTAG", "PB_ENTRY_ID", "DEVPB_ID",
+                            "PB_ID");
         if (Unidb_Exec(*db, sql, &err) != 0) {
             ret = 4;
             DataBase_FreeResult(&err);
@@ -99,11 +86,11 @@ static inline int sMtagPlugin_CreateSysTables(void)
 end:
     if (db != 0 && began == 1) {
         if (ret == 0) {
-            if (Unidb_Exec(*db, s_commit, &err) != 0) {
+            if (Unidb_Exec(*db, "COMMIT TRANSACTION _MTAG_PLUGIN_CREATE_SYSTABLES", &err) != 0) {
                 ret = 4;
                 DataBase_FreeResult(&err);
             }
-        } else if (Unidb_Exec(*db, s_rollback, &err) != 0) {
+        } else if (Unidb_Exec(*db, "ROLLBACK TRANSACTION _MTAG_PLUGIN_CREATE_SYSTABLES", &err) != 0) {
             ret = 4;
             DataBase_FreeResult(&err);
         }

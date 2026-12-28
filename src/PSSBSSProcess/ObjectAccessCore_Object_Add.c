@@ -23,13 +23,13 @@ struct OA_Object {
     char timestamp[20];
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_getRealTime(struct StarRecRealTime *t) __asm__("FUN_08047c9c");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_getRealTime(struct StarRecRealTime *t) __asm__("StarRec_PAL_getRealTime");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 int Unidb_Exec(void *db, const char *sql, char **err) __asm__("FUN_080b46d4");
 int Unidb_LastInsertRowid(void *db) __asm__("FUN_080b4c08");
 int Unidb_GetTable(void *db, const char *sql, char ***res, int *rows, int *cols, char **err) __asm__("FUN_080b4738");
@@ -38,10 +38,7 @@ void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
 int ObjectAccessCore_Device_IsExisting(struct ObjectAccessCore *core, int id) __asm__("FUN_08074aa0");
 int ObjectAccessCore_ObjType_IsExisting(struct ObjectAccessCore *core, int id) __asm__("FUN_08076f98");
 
-extern const char oa_emptySql[] __asm__("d_0828258d+3");
-extern const char oa_sqlObjectInsertNow[] __asm__("s_082827dc");
-extern const char oa_sqlObjectInsert[] __asm__("s_08282850");
-extern const char oa_sqlObjectByRowid[] __asm__("s_082828dc");
+extern const char oa_emptySql[] __asm__("d_08282590");
 
 int ObjectAccessCore_Object_Add(struct ObjectAccessCore *core, struct OA_Object *obj) __asm__("FUN_08075924");
 
@@ -79,18 +76,23 @@ int ObjectAccessCore_Object_Add(struct ObjectAccessCore *core, struct OA_Object 
                     else {
                         if (t.year < 1900)
                             t.year += 1900;
-                        StarRec_PAL_sprintf(sql, oa_sqlObjectInsertNow, obj->device, obj->type, obj->hashcode,
+                        StarRec_PAL_sprintf(sql,
+                            "insert into OBJECT(DEVICE_SID,OBJECT_TYPE_SID,HASHCODE,TIMESTAMP) values(%d,%d,%d,'%04u-%02u-%02u %02u:%02u:%02u');",
+                            obj->device, obj->type, obj->hashcode,
                                             t.year, t.month, t.day, t.hour, t.min, t.sec);
                     }
                 } else
-                    StarRec_PAL_sprintf(sql, oa_sqlObjectInsert, obj->device, obj->type, obj->hashcode,
+                    StarRec_PAL_sprintf(sql,
+                        "insert into OBJECT(DEVICE_SID,OBJECT_TYPE_SID,HASHCODE,TIMESTAMP) values(%d,%d,%d,'%s');",
+                        obj->device, obj->type, obj->hashcode,
                                         obj->timestamp);
                 if (ret == 1) {
                     if (Unidb_Exec(core->db, sql, &err) != 0) {
                         ret = 8;
                         ObjectAccessCore_FreeResult(&err);
                     } else {
-                        StarRec_PAL_sprintf(sql, oa_sqlObjectByRowid, Unidb_LastInsertRowid(core->db));
+                        StarRec_PAL_sprintf(sql, "select OBJECT_PID from OBJECT where (rowid=%d);",
+                            Unidb_LastInsertRowid(core->db));
                         if (Unidb_GetTable(core->db, sql, &res, &rows, &cols, &err) != 0) {
                             ret = 8;
                             ObjectAccessCore_FreeResult(&err);

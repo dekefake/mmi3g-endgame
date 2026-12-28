@@ -14,12 +14,12 @@ struct SMS_switchStatusCall {
     int index;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 int SMS_GetControlMode(struct SMS *m) __asm__("FUN_080918e8");
 int sSMS_StorageFromPhone(unsigned int storage) __asm__("FUN_08090f46");
 int sSMS_SwitchTEStatus(struct SMS *m, int index, int *status) __asm__("FUN_08093e7c");
@@ -27,16 +27,6 @@ int sSMS_PhoneSMSReadDetail(struct SMS *m, int storage, int index, char *buf, in
     __asm__("FUN_08091d68");
 int SmsResult_toStr(int result, const char **out) __asm__("FUN_080979d8");
 int SMS_Common_SysCallResp(struct SMS *m, void *req, const char *ident, const char *value) __asm__("FUN_08097df0");
-
-extern const char msg_notOpen[] __asm__("s_082a97c8");
-extern const char msg_mutexWait[] __asm__("s_082a9804");
-extern const char msg_mutexSignal[] __asm__("s_082a9858");
-extern const char msg_resultString[] __asm__("s_082a98a0");
-extern const char id_result[] __asm__("s_082a7454");
-extern const char msg_respFailed[] __asm__("s_082a98f4");
-extern const char str_aborted[] __asm__("s_082a74ac");
-extern const char msg_aborted[] __asm__("s_082a9948");
-extern const char msg_discarded[] __asm__("s_082a9998");
 
 void SMS_GcfMsgMgr_Call_SwitchStatusCB(void *arg, int status) __asm__("FUN_080945ac");
 
@@ -74,31 +64,39 @@ void SMS_GcfMsgMgr_Call_SwitchStatusCB(void *arg, int status)
         if (status == 1) {
             if (SMS_GetControlMode(ctx->m) != 2) {
                 ret = 3;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_notOpen);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_SwitchStatusCB(), sms not in OPEN mode.");
             } else if (StarRec_PAL_MutexWait(ctx->m->mutex) != 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(ctx->m->owner, msg_mutexWait);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_SwitchStatusCB(), function call StarRec_PAL_MutexWait() failed.");
             } else {
                 ret = sSMS_SwitchStatus(ctx->m, ctx->index, ctx->storage);
                 if (StarRec_PAL_MutexSignal(ctx->m->mutex) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(ctx->m->owner, msg_mutexSignal);
+                    CDispatcher_SendError2Router(ctx->m->owner,
+                        "SMS_GcfMsgMgr_Call_SwitchStatusCB(), StarRec_PAL_MutexSignal() failed.");
                 }
             }
             if (SmsResult_toStr(ret, &result) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_resultString);
-            else if (SMS_Common_SysCallResp(ctx->m, ctx->req, id_result, result) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_SwitchStatusCB(), function call SMS_SMSResultString() failed.");
+            else if (SMS_Common_SysCallResp(ctx->m, ctx->req, "result", result) != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_SwitchStatusCB(), function call SMS_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            if (SMS_Common_SysCallResp(ctx->m, ctx->req, id_result, str_aborted) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (SMS_Common_SysCallResp(ctx->m, ctx->req, "result", "SMS_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_SwitchStatusCB(), function call SMS_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "SMS_GcfMsgMgr_Call_SwitchStatusCB(), system call <sms>_SwitchStatus aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "SMS_GcfMsgMgr_Call_SwitchStatusCB(), system call <sms>_Read discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

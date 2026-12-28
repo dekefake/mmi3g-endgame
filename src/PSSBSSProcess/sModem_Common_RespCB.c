@@ -24,25 +24,14 @@ struct GCFResp {
     const char **sender;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_StrCodecMgrDecode(void *mgr, const char *codec, const char *str, unsigned int len, void *out, unsigned int *outLen) __asm__("FUN_08047a34");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-
-extern const char msg_noResp[] __asm__("s_08353ccc");
-extern const char msg_busy[] __asm__("s_08353d08");
-extern const char str_data[] __asm__("s_0835372c");
-extern const char msg_getData[] __asm__("s_08353d2c");
-extern const char str_error[] __asm__("s_08353d60");
-extern const char msg_getError[] __asm__("s_08353d68");
-extern const char str_readErrorNone[] __asm__("s_08353d9c");
-extern const char msg_error[] __asm__("s_08353dac");
-extern const char msg_calloc[] __asm__("s_08353dcc");
-extern const char msg_decode[] __asm__("s_08353dfc");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_StrCodecMgrDecode(void *mgr, const char *codec, const char *str, unsigned int len, void *out, unsigned int *outLen) __asm__("StarRec_StrCodecMgrDecode");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
 
 int sModem_Common_RespCB(struct Modem *m, struct GCFResp *resp) __asm__("FUN_0816635c");
 
@@ -69,31 +58,31 @@ int sModem_Common_RespCB(struct Modem *m, struct GCFResp *resp)
         ret = 1;
     else if (resp == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noResp);
+        CDispatcher_SendError2Router(m->owner, "sModem_Common_RespCB(), invalid parameter\"pRespGCFStruct\".");
     } else if (StarRec_PAL_strcmp(m->writeName, *resp->sender) != 0 && StarRec_PAL_strcmp(m->readName, *resp->sender) == 0) {
         rx = &m->rx;
         data = 0;
         len = 0;
         if ((buf = rx->buf) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_busy);
+            CDispatcher_SendError2Router(m->owner, "sModem_Common_RespCB(),  rx busy.");
             ret = 1;
-        } else if (GCFStruct_GetString(resp, str_data, &data) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_getData);
+        } else if (GCFStruct_GetString(resp, "data", &data) != 0) {
+            CDispatcher_SendError2Router(m->owner, "sModem_Common_RespCB(), GCFStruct_GetString(data).");
             ret = 1;
-        } else if (GCFStruct_GetIdentifier(resp, str_error, &error) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_getError);
+        } else if (GCFStruct_GetIdentifier(resp, "error", &error) != 0) {
+            CDispatcher_SendError2Router(m->owner, "sModem_Common_RespCB(), GCFStruct_GetString(error).");
             ret = 1;
-        } else if (StarRec_PAL_strcmp(error, str_readErrorNone) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_error);
+        } else if (StarRec_PAL_strcmp(error, "READ_ERROR_NONE") != 0) {
+            CDispatcher_SendError2Router(m->owner, "sModem_Common_RespCB(),  error.");
             ret = 1;
         } else if (StarRec_StrCodecMgrDecode(m->codecMgr, m->codecName, data, StarRec_PAL_strlen(data), 0, &len) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_decode);
+            CDispatcher_SendError2Router(m->owner, "sModem_Common_RespCB(),  StarRec_StrCodecMgrDecode.");
             ret = 1;
         } else if ((buf = internStarRec_PAL_calloc(len, 1)) == 0) {
-            CDispatcher_SendError2Router(m->owner, msg_calloc);
+            CDispatcher_SendError2Router(m->owner, "sModem_Common_RespCB(),  StarRec_PAL_calloc.");
             ret = 1;
         } else if (StarRec_StrCodecMgrDecode(m->codecMgr, m->codecName, data, StarRec_PAL_strlen(data), buf, &len) != 0) {
-            CDispatcher_SendError2Router(m->owner, msg_decode);
+            CDispatcher_SendError2Router(m->owner, "sModem_Common_RespCB(),  StarRec_StrCodecMgrDecode.");
             ret = 1;
         } else
             putRx(m, rx, buf, len);

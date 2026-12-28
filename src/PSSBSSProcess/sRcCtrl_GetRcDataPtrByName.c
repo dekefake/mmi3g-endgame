@@ -10,12 +10,9 @@ struct RcCtrl {
     struct RcData *rcData;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int sRcCtrl_GetRcDataPtrByName(struct RcCtrl *rc, const char *pRcName, struct RcData **ppRcData) __asm__("FUN_0811b7b8");
-
-extern const char msg_badRcName[] __asm__("s_08307ed0");
-extern const char msg_badPpRcData[] __asm__("s_08307f0c");
 
 int sRcCtrl_GetRcDataPtrByName(struct RcCtrl *rc, const char *pRcName, struct RcData **ppRcData)
 {
@@ -24,9 +21,9 @@ int sRcCtrl_GetRcDataPtrByName(struct RcCtrl *rc, const char *pRcName, struct Rc
 
     if (rc != 0) {
         if (pRcName == 0)
-            CDispatcher_SendError2Router(rc->owner, msg_badRcName);
+            CDispatcher_SendError2Router(rc->owner, "sRcCtrl_GetRcDataPtrByName(), invalid parameter \"pRcName\".");
         else if (ppRcData == 0)
-            CDispatcher_SendError2Router(rc->owner, msg_badPpRcData);
+            CDispatcher_SendError2Router(rc->owner, "sRcCtrl_GetRcDataPtrByName(), invalid parameter \"ppRcData\".");
         else {
             *ppRcData = 0;
             for (; i < rc->nRcData; i++) {

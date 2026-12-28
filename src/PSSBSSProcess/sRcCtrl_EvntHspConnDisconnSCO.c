@@ -18,23 +18,14 @@ struct RcScoEvnt {
     void *profile;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("FUN_08048fc0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("FUN_08047d7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertEvent");
 void sRcCtrl_ScoEvent(void) __asm__("FUN_0811c7fc");
 int sRcCtrl_EvntHspConnDisconnSCO(struct RcCtrl *rc, struct RcMsg *msg) __asm__("FUN_08103c60");
-
-extern const char key_handle[] __asm__("s_082f20bc");
-extern const char evt_connected[] __asm__("s_082f12a4");
-extern const char evt_disconnected[] __asm__("s_082f12bc");
-extern const char msg_scoInvalid[] __asm__("s_082f2a18");
-extern const char msg_scoHandle[] __asm__("s_082f2a60");
-extern const char msg_scoMalloc[] __asm__("s_082f2ab8");
-extern const char msg_scoEvent[] __asm__("s_082f2af8");
-extern const char msg_scoInsert[] __asm__("s_082f2b28");
 
 int sRcCtrl_EvntHspConnDisconnSCO(struct RcCtrl *rc, struct RcMsg *msg)
 {
@@ -46,29 +37,31 @@ int sRcCtrl_EvntHspConnDisconnSCO(struct RcCtrl *rc, struct RcMsg *msg)
         failed = 1;
     } else if (msg == 0) {
         failed = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_scoInvalid);
-    } else if (GCFStruct_GetInteger(msg, key_handle, &handle) != 0) {
+        CDispatcher_SendError2Router(rc->owner,
+            "sRcCtrl_EvntHspConnDisconnSCO(), invalid parameter \"pEvntGCFStruct\".");
+    } else if (GCFStruct_GetInteger(msg, "handle", &handle) != 0) {
         failed = 1;
-        CDispatcher_SendError2Router(rc->owner, msg_scoHandle);
+        CDispatcher_SendError2Router(rc->owner,
+            "sRcCtrl_EvntHspConnDisconnSCO(), GCFStruct_GetInteger() failed for parameter \"handle\".");
     } else if ((ev = internStarRec_PAL_malloc(sizeof(*ev))) == 0) {
-        CDispatcher_SendError2Router(rc->owner, msg_scoMalloc);
+        CDispatcher_SendError2Router(rc->owner, "sRcCtrl_EvntHspConnDisconnSCO(), StarRec_PAL_malloc() failed.");
     } else {
         ev->rc = rc;
         ev->profile = (void *)1;
         ev->handle = *handle;
-        if (StarRec_PAL_strcmp(evt_connected, msg->name) == 0) {
+        if (StarRec_PAL_strcmp("BSS_HSPGW_CONNECTED_SCO", msg->name) == 0) {
             ev->connected = 1;
-        } else if (StarRec_PAL_strcmp(evt_disconnected, msg->name) == 0) {
+        } else if (StarRec_PAL_strcmp("BSS_HSPGW_DISCONNECTED_SCO", msg->name) == 0) {
             ev->connected = 0;
         } else {
             ev->connected = 0;
             failed = 1;
-            CDispatcher_SendError2Router(rc->owner, msg_scoEvent);
+            CDispatcher_SendError2Router(rc->owner, "sRcCtrl_EvntHspConnDisconnSCO(), invalid event.");
         }
         if (GCFMsgMgr_InsertEvent(rc->msgMgr, ev, sRcCtrl_ScoEvent) != 0) {
             internStarRec_PAL_free(ev);
             failed = 1;
-            CDispatcher_SendError2Router(rc->owner, msg_scoInsert);
+            CDispatcher_SendError2Router(rc->owner, "sRcCtrl_EvntHspConnDisconnSCO(), GCFMsgMgr_InsertEvent() failed.");
         }
     }
     return failed;

@@ -27,26 +27,18 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc(void *gcf, struct HfpRemoteFeaturesGet_req *req)
     __asm__("FUN_0814922c");
 int sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(void *gcf, struct HfpRemoteFeaturesGet_resp *resp)
     __asm__("FUN_08149294");
 int PCtrl_BssHfpRemoteFeaturesGet_Call(struct PCtrl *p, int handle, int *pVersion, int *pData, void *pHfpResult)
     __asm__("FUN_0814910c");
-
-extern const char msg_rfcData[] __asm__("s_083418b8");
-extern const char msg_rfcVersion[] __asm__("s_083418fc");
-extern const char msg_rfcResult[] __asm__("s_08341940");
-extern const char str_rfcName[] __asm__("s_08341988");
-extern const char msg_rfcInitFailed[] __asm__("s_083419a4");
-extern const char msg_rfcTimeout[] __asm__("s_08341a04");
-extern const char msg_rfcSendFailed[] __asm__("s_08341a50");
 
 int PCtrl_BssHfpRemoteFeaturesGet_Call(struct PCtrl *p, int handle, int *pVersion, int *pData, void *pHfpResult)
 {
@@ -61,11 +53,14 @@ int PCtrl_BssHfpRemoteFeaturesGet_Call(struct PCtrl *p, int handle, int *pVersio
     memset(&sc, 0, sizeof(sc));
     if (p != 0) {
         if (pData == 0)
-            CDispatcher_SendError2Router(p->owner, msg_rfcData);
+            CDispatcher_SendError2Router(p->owner,
+                "PCtrl_BssHfpRemoteFeaturesGet_Call(), invalid parameter \"pData\".");
         else if (pVersion == 0)
-            CDispatcher_SendError2Router(p->owner, msg_rfcVersion);
+            CDispatcher_SendError2Router(p->owner,
+                "PCtrl_BssHfpRemoteFeaturesGet_Call(), invalid parameter \"pVersion\".");
         else if (result == 0)
-            CDispatcher_SendError2Router(p->owner, msg_rfcResult);
+            CDispatcher_SendError2Router(p->owner,
+                "PCtrl_BssHfpRemoteFeaturesGet_Call(), invalid parameter \"pHfpResult\".");
         else {
             StarRec_PAL_memset(&req, 0, sizeof(req));
             __asm__ ("" : "+m" (result));
@@ -76,10 +71,11 @@ int PCtrl_BssHfpRemoteFeaturesGet_Call(struct PCtrl *p, int handle, int *pVersio
             resp.pVersion = pVersion;
             resp.pData = pData;
             resp.pHfpResult = result;
-            if (SysCallMgr_InitSysCallRespData(&sc, p->svc->router, str_rfcName, &req,
+            if (SysCallMgr_InitSysCallRespData(&sc, p->svc->router, "BSS_HFP_RemoteFeaturesGet", &req,
                                                sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc, &resp,
                                                sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(p->owner, msg_rfcInitFailed);
+                CDispatcher_SendError2Router(p->owner,
+                    "PCtrl_BssHfpRemoteFeaturesGet_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 switch (SysCallMgr_Send(p->sysCallMgr, &sc, 60)) {
                 case 0: {
@@ -89,10 +85,12 @@ int PCtrl_BssHfpRemoteFeaturesGet_Call(struct PCtrl *p, int handle, int *pVersio
                 }
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(p->owner, msg_rfcTimeout);
+                    CDispatcher_SendError2Router(p->owner,
+                        "PCtrl_BssHfpRemoteFeaturesGet_Call(), system call BSS_HFP_Connect timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(p->owner, msg_rfcSendFailed);
+                    CDispatcher_SendError2Router(p->owner,
+                        "PCtrl_BssHfpRemoteFeaturesGet_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

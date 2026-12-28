@@ -2,14 +2,18 @@
 #include "btmgr.h"
 #include "cvc.h"
 
-extern struct cvc_req btmgr_timeoutReq __asm__("d_083c0c60");
-extern unsigned char btmgr_timeoutBuf[4] __asm__("d_083c0c9c");
+struct cvc_req btmgr_timeoutReq __asm__("d_083c0c60");
+unsigned char btmgr_timeoutBuf[4] __asm__("d_083c0c9c");
 
 unsigned short bt_lnkHandle(void *l) __asm__("FUN_081f1208");
 int bt_hciCmdSubmitFlush(struct cvc_req *r) __asm__("FUN_081f11d0");
 void btmgr_cmdDone(struct cvc_req *r) __asm__("FUN_082011d4");
 
 int btmgr_writeSupervisionTimeout(struct btmgr_hciEvent *e) __asm__("FUN_08200fc4");
+
+struct btmgr btmgr __asm__("d_083c0cec");
+
+int btmgr_pending __asm__("d_083c15b0");
 
 int btmgr_writeSupervisionTimeout(struct btmgr_hciEvent *e)
 {

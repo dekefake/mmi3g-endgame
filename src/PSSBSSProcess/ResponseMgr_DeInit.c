@@ -4,11 +4,11 @@ struct ResponseMgr {
     void *mutex;
 };
 
-int StarRec_LL_getFirst(void *list, void *item) __asm__("FUN_080480fc");
-int StarRec_LL_removeFirst(void *list) __asm__("FUN_08046d4c");
-int StarRec_LL_deInit(void *list) __asm__("FUN_08046be0");
-int StarRec_PAL_MutexDeInit(void **mutex) __asm__("FUN_08046924");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int StarRec_LL_getFirst(void *list, void *item) __asm__("StarRec_LL_getFirst");
+int StarRec_LL_removeFirst(void *list) __asm__("StarRec_LL_removeFirst");
+int StarRec_LL_deInit(void *list) __asm__("StarRec_LL_deInit");
+int StarRec_PAL_MutexDeInit(void **mutex) __asm__("StarRec_PAL_MutexDeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int ResponseMgr_DeInit(struct ResponseMgr **pp) __asm__("FUN_0813ecf0");
 
 int ResponseMgr_DeInit(struct ResponseMgr **pp)

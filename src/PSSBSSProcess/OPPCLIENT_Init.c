@@ -1,16 +1,49 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppclient.h"
 
-extern const char msg_calloc_component[] __asm__("s_0837a304");
-extern const char msg_calloc_instance[] __asm__("s_0837a340");
-extern const char msg_codec_init[] __asm__("s_0837a37c");
-extern const char msg_queue_init[] __asm__("s_0837a3b0");
-extern const char msg_register_callbacks[] __asm__("s_0837a3dc");
-extern struct oppclient_codec oppclient_codecs[] __asm__("d_083b60bc");
-extern struct oppclient_callback oppclient_callbacks[] __asm__("d_083b6108");
-extern struct oppclient_abort_callback oppclient_abort_callbacks[] __asm__("d_083b60e0");
-
 int OPPCLIENT_Init(struct oppclient_module **out, void *owner, void *config, void **dispatcher);
+
+void StarRec_NoneCodecEncode();
+void StarRec_NoneCodecDecode();
+void StarRec_HexCodecEncode();
+void StarRec_HexCodecDecode();
+
+struct oppclient_codec oppclient_codecs[] __asm__("d_083b60bc") = {
+    { "CODEC_NONE", StarRec_NoneCodecEncode, StarRec_NoneCodecDecode },
+    { "CODEC_HEX", StarRec_HexCodecEncode, StarRec_HexCodecDecode },
+    { 0 },
+};
+
+void FUN_081c64fc();
+void FUN_081c650c();
+void FUN_081c6760();
+void FUN_081c66d8();
+
+struct oppclient_abort_callback oppclient_abort_callbacks[] __asm__("d_083b60e0") = {
+    { "BSS_OPPCLIENT_Connect", FUN_081c64fc },
+    { "BSS_OPPCLIENT_Disconnect", FUN_081c650c },
+    { "BSS_OPPCLIENT_Push", FUN_081c6760 },
+    { "BSS_OPPCLIENT_Write", FUN_081c66d8 },
+    { 0 },
+};
+
+void FUN_081c7194();
+void FUN_081c7088();
+void OPPCLIENT_callWriteCb() __asm__("FUN_081c6d80");
+void FUN_081c6c04();
+
+struct oppclient_callback oppclient_callbacks[] __asm__("d_083b6108") = {
+    { "BSS_OPPCLIENT_Connect", "address:STRING",
+        "handle:INT, result:[BSS_OPPCLIENT_OK,BSS_OPPCLIENT_ERROR_DEFAULT,BSS_OPPCLIENT_ERROR_NO_FREE_INSTANCE]",
+        FUN_081c7194 },
+    { "BSS_OPPCLIENT_Disconnect", "handle:INT",
+        "result:[BSS_OPPCLIENT_OK,BSS_OPPCLIENT_ERROR_DEFAULT,BSS_OPPCLIENT_ERROR_NO_FREE_INSTANCE]", FUN_081c7088 },
+    { "BSS_OPPCLIENT_Write", "handle:INT, codec:[CODEC_NONE,CODEC_HEX], data:STRING, more:[FALSE,TRUE]",
+        "error:[WRITE_ERROR_NONE,WRITE_ERROR_TIMEOUT,WRITE_ERROR_DEFAULT]", OPPCLIENT_callWriteCb },
+    { "BSS_OPPCLIENT_Push", "handle:INT, name:STRING, type:STRING, length:INT",
+        "result:[BSS_OPPCLIENT_OK,BSS_OPPCLIENT_ERROR_DEFAULT,BSS_OPPCLIENT_ERROR_NO_FREE_INSTANCE]", FUN_081c6c04 },
+    { 0 },
+};
 
 static inline int oppclient_registerCallbacks(struct oppclient_module *self)
 {
@@ -41,7 +74,7 @@ int OPPCLIENT_Init(struct oppclient_module **out, void *owner, void *config, voi
         return 1;
     m = internStarRec_PAL_calloc(1, sizeof *m);
     if (m == 0) {
-        CDispatcher_SendError2Router(owner, msg_calloc_component);
+        CDispatcher_SendError2Router(owner, "OPPCLIENT_Init(): StarRec_PAL_calloc( t_Component ) failed.");
         ret = 1;
     } else {
         m->count = 1;
@@ -51,11 +84,11 @@ int OPPCLIENT_Init(struct oppclient_module **out, void *owner, void *config, voi
         m->qsize = 16;
         m->instances = internStarRec_PAL_calloc(1, sizeof *m->instances);
         if (m->instances == 0) {
-            CDispatcher_SendError2Router(owner, msg_calloc_instance);
+            CDispatcher_SendError2Router(owner, "OPPCLIENT_Init(): StarRec_PAL_calloc( t_Instance ) failed.");
             internStarRec_PAL_free(m);
             ret = 1;
         } else if (StarRec_StrCodecMgrInit(&m->codec, oppclient_codecs) != 0) {
-            CDispatcher_SendError2Router(owner, msg_codec_init);
+            CDispatcher_SendError2Router(owner, "OPPCLIENT_Init(): StarRec_StrCodecMgrInit() failed.");
             internStarRec_PAL_free(m->instances);
             m->instances = 0;
             internStarRec_PAL_free(m);
@@ -69,7 +102,7 @@ int OPPCLIENT_Init(struct oppclient_module **out, void *owner, void *config, voi
                 m->instances[i].io = 0;
                 m->instances[i].buf = 0;
                 if (MsgQueue_Init(&m->instances[i].queue, m->qsize) != 0) {
-                    CDispatcher_SendError2Router(owner, msg_queue_init);
+                    CDispatcher_SendError2Router(owner, "OPPCLIENT_Init(): MsgQueue_Init() failed.");
                     ret = 1;
                 }
             }
@@ -82,7 +115,7 @@ int OPPCLIENT_Init(struct oppclient_module **out, void *owner, void *config, voi
                 m->instances = 0;
                 internStarRec_PAL_free(m);
             } else if (oppclient_registerCallbacks(m) != 0) {
-                CDispatcher_SendError2Router(owner, msg_register_callbacks);
+                CDispatcher_SendError2Router(owner, "OPPCLIENT_Init(): oppclient_registerCallbacks() failed.");
                 for (i = 0; i < m->count; i++)
                     if (m->instances[i].queue != 0)
                         MsgQueue_DeInit(&m->instances[i].queue);

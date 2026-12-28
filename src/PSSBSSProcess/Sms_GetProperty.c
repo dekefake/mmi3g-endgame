@@ -37,7 +37,7 @@ struct SmsProp {
     int len;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 void Sms_GetProperty(struct SmsPropObj *obj, unsigned int id, struct SmsProp *prop) __asm__("FUN_0815abf8");
 

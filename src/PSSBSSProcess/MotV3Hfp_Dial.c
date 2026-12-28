@@ -50,28 +50,12 @@ struct MotV3HfpDbgMsg {
     int f2e0;
 };
 
-extern char s_dbgPrefix[] __asm__("s_08358838");
-extern char s_dbg0[] __asm__("d_0835883e+2");
-extern char s_dbg0Fmt[] __asm__("s_08358844");
-extern char s_dbg01[] __asm__("d_08358863+1");
-extern char s_dbg01Fmt[] __asm__("s_08358868");
-extern char s_dbg1[] __asm__("d_08358886+2");
-extern char s_dbg1Fmt[] __asm__("s_0835888c");
-extern char s_dbg2[] __asm__("d_083588db+1");
-extern char s_dbg2Fmt[] __asm__("s_083588e0");
-extern char s_dbg3[] __asm__("d_0835892b+1");
-extern char s_dbg3Fmt[] __asm__("s_08358930");
-extern char s_dbg4[] __asm__("d_08358964");
-extern char s_dbg4Fmt[] __asm__("s_08358968");
-extern char s_bldn[] __asm__("s_083589a4");
-extern char s_atd[] __asm__("s_083589b0");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
 int GPhoneSrv_DetectSimType(struct GPhoneSrv *s) __asm__("FUN_0815c904");
 int GPhoneSrv_SendData(struct GPhoneSrv *d, int type, void **data, int len) __asm__("FUN_0815b2d0");
 int GPhoneSrv_SendParam(struct GPhoneSrv *s, struct GPhoneParam *p) __asm__("FUN_0815b2b0");
@@ -104,18 +88,20 @@ void MotV3Hfp_Dial(struct MotV3Hfp *d, struct GPhoneReq *req)
         return;
     if (GPhoneSs_IsCode(number) != 0) {
         level = GPhoneSrv_DetectSimType(d->srv);
-        if (level != 0 && StarRec_PAL_strncmp(s_dbgPrefix, number, 5) == 0) {
+        if (level != 0 && StarRec_PAL_strncmp("*#06*", number, 5) == 0) {
             code = number + 5;
             d->dbg.s.on = 1;
             st = 3;
-            if (StarRec_PAL_strcmp(s_dbg0, code) == 0) {
-                sprintf(msg.text, s_dbg0Fmt, d->srv->name, d->srv->drvMajor, d->srv->drvMinor,
+            if (StarRec_PAL_strcmp("0#", code) == 0) {
+                sprintf(msg.text, "%s\r\nDriver Version: (%d.%d.%d)", d->srv->name, d->srv->drvMajor, d->srv->drvMinor,
                         d->srv->drvPatch);
-            } else if (level > 2 && StarRec_PAL_strcmp(s_dbg01, code) == 0) {
-                sprintf(msg.text, s_dbg01Fmt, d->srv->name, d->srv->net == 1 ? '+' : '-',
+            } else if (level > 2 && StarRec_PAL_strcmp("01#", code) == 0) {
+                sprintf(msg.text, "%s\r\nNetwork: GSM(%c) CDMA(%c)", d->srv->name, d->srv->net == 1 ? '+' : '-',
                         d->srv->net == 2 ? '+' : '-');
-            } else if (level > 1 && StarRec_PAL_strcmp(s_dbg1, number + 5) == 0) {
-                sprintf(msg.text, s_dbg1Fmt, d->srv->name,
+            } else if (level > 1 && StarRec_PAL_strcmp("1#", number + 5) == 0) {
+                sprintf(msg.text,
+                    "%s\r\nBRSF:(%c)\r\n3W(%c) EC(%c) VR(%c) IB(%c)\r\nVT(%c) RJ(%c) CS(%c) CC(%c) ER(%c)",
+                    d->srv->name,
                         GPhoneFlags_TestBit(d->features, 9) ? '+' : '-',
                         GPhoneFlags_TestBit(d->features, 0) ? '+' : '-',
                         GPhoneFlags_TestBit(d->features, 1) ? '+' : '-',
@@ -126,8 +112,9 @@ void MotV3Hfp_Dial(struct MotV3Hfp *d, struct GPhoneReq *req)
                         GPhoneFlags_TestBit(d->features, 6) ? '+' : '-',
                         GPhoneFlags_TestBit(d->features, 7) ? '+' : '-',
                         GPhoneFlags_TestBit(d->features, 8) ? '+' : '-');
-            } else if (level > 1 && StarRec_PAL_strcmp(s_dbg2, number + 5) == 0) {
-                sprintf(msg.text, s_dbg2Fmt, d->srv->name,
+            } else if (level > 1 && StarRec_PAL_strcmp("2#", number + 5) == 0) {
+                sprintf(msg.text, "%s\r\nCallControl: CLCC(%c) BTRH(%c) CIND(%c)\r\n(CHLD=%c,%c,%cX,%c,%cX,%c,%c)",
+                    d->srv->name,
                         GPhoneFlags_TestBit(d->features, 19) ? '+' : '-',
                         GPhoneFlags_TestBit(d->features, 23) ? '+' : '-',
                         GPhoneFlags_TestBit(d->features, 11) ? '+' : '-',
@@ -138,14 +125,14 @@ void MotV3Hfp_Dial(struct MotV3Hfp *d, struct GPhoneReq *req)
                         GPhoneFlags_TestBit(d->features, 18) ? '2' : '-',
                         GPhoneFlags_TestBit(d->features, 15) ? '3' : '-',
                         GPhoneFlags_TestBit(d->features, 16) ? '4' : '-');
-            } else if (level > 1 && StarRec_PAL_strcmp(s_dbg3, number + 5) == 0) {
-                sprintf(msg.text, s_dbg3Fmt, d->srv->name,
+            } else if (level > 1 && StarRec_PAL_strcmp("3#", number + 5) == 0) {
+                sprintf(msg.text, "%s\r\nATIndicators: CBC(%c) COPS(%c) CREG(%c) CSQ(%c)", d->srv->name,
                         GPhoneFlags_TestBit(d->features, 10) ? '+' : '-',
                         GPhoneFlags_TestBit(d->features, 20) ? '+' : '-',
                         GPhoneFlags_TestBit(d->features, 21) ? '+' : '-',
                         GPhoneFlags_TestBit(d->features, 22) ? '+' : '-');
-            } else if (level > 1 && StarRec_PAL_strcmp(s_dbg4, number + 5) == 0) {
-                sprintf(msg.text, s_dbg4Fmt, d->srv->name,
+            } else if (level > 1 && StarRec_PAL_strcmp("4#", number + 5) == 0) {
+                sprintf(msg.text, "%s\r\nCharSet: GSM(%c) UCS2(%c) UTF8(%c) UTF_8(%c) 885915(%c)", d->srv->name,
                         GPhoneFlags_TestBit(d->features, 24) ? '+' : '-',
                         GPhoneFlags_TestBit(d->features, 25) ? '+' : '-',
                         GPhoneFlags_TestBit(d->features, 26) ? '+' : '-',
@@ -180,9 +167,9 @@ void MotV3Hfp_Dial(struct MotV3Hfp *d, struct GPhoneReq *req)
     }
     d->dialing = st;
     if (number == 0)
-        StarRec_PAL_strncpy(d->cmd, s_bldn, 100);
+        StarRec_PAL_strncpy(d->cmd, "AT+BLDN\r", 100);
     else
-        sprintf(d->cmd, s_atd, number);
+        sprintf(d->cmd, "ATD%s;\r", number);
     if (GPhoneJob_Start(d->job, d->cmd, 500, 0, 30000, MotV3Hfp_ReqDone, d) != 0)
         GPhoneSrv_Dispatch(d->srv, req, 5, 0);
 }

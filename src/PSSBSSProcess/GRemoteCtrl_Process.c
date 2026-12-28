@@ -1,19 +1,16 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gremotectrl.h"
 
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 void RcssSwDl_Poll(struct GRemoteCtrl *grc) __asm__("FUN_08100480");
 void RcssSwDl_Step(struct GRemoteCtrl *grc) __asm__("FUN_08100530");
 void GRemoteCtrl_AbortCmd(struct GRemoteCtrl *grc) __asm__("FUN_08107394");
 int AT_Process(void *at, const char *line, unsigned int len) __asm__("FUN_08114d48");
 void AT_CheckTimers(struct GRemoteCtrl *grc) __asm__("FUN_08119384");
 int GRemoteCtrl_ATSend(struct GRemoteCtrl *grc, const char *s, unsigned int len) __asm__("FUN_0810713c");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int GRemoteCtrl_SendMsg(struct GRemoteCtrl *grc, int id, const void *data, int len) __asm__("FUN_08107198");
 int GRemoteCtrl_Process(struct GRemoteCtrl *grc) __asm__("FUN_081079b4");
-
-extern const char msg_retry[] __asm__("s_082f43a4");
-extern const char msg_error[] __asm__("s_082f43c8");
 
 int GRemoteCtrl_Process(struct GRemoteCtrl *grc)
 {
@@ -55,11 +52,13 @@ int GRemoteCtrl_Process(struct GRemoteCtrl *grc)
             if (t > 0 && (grc->cfg.f28 = t - 1) == 0) {
                 if (grc->cfg.f24 == 0) {
                     grc->cfg.f24 = t;
-                    GRemoteCtrl_ATSend(grc, msg_retry, StarRec_PAL_strlen(msg_retry));
+                    GRemoteCtrl_ATSend(grc, "Harman/Becker Automotive Systems\r\n",
+                        StarRec_PAL_strlen("Harman/Becker Automotive Systems\r\n"));
                     grc->cfg.f28 = 600;
                 } else {
                     two = 2;
-                    CDispatcher_SendError2Router(grc->owner->owner, msg_error);
+                    CDispatcher_SendError2Router(grc->owner->owner,
+                        "Nothing received -> Try to continue with BTHS SWDL.");
                     grc->cfg.f24++;
                     GRemoteCtrl_SendMsg(grc, 85, &two, 0);
                     grc->cfg.f28 = -1;

@@ -68,9 +68,7 @@ struct Mot {
     char fa00[0xa0c - 0xa00];
 };
 
-extern char s_model[] __asm__("s_08358e50");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_QueryState(void *j, int *state) __asm__("FUN_0816740c");
 int GPhoneJob_SetState(void *j, int state) __asm__("FUN_08167426");
 int GPhoneTask_Init(struct GPhoneTaskList *l, struct GPhoneTask *tasks, int count,
@@ -174,7 +172,7 @@ int Mot_Create(struct Mot *d, struct GPhoneSrv *srv, struct MotCfg *cfg)
         GPhoneInd_SetCallback(h->ind, 7, FUN_08190930);
         GPhoneInd_SetCallback(h->ind, 3, FUN_0819094c);
         GPhoneInd_SetCallback(h->ind, 10, FUN_08190994);
-        if (GPhoneSrv_SetNumber(h->srv, s_model, 2, 3, 11) != 0)
+        if (GPhoneSrv_SetNumber(h->srv, "P001:V600", 2, 3, 11) != 0)
             ret = -525;
         h->open = 1;
         feat = GPhoneSrv_GetType(h->srv)->f10

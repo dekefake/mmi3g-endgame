@@ -55,7 +55,6 @@ void MD5Update(struct MD5_CTX *ctx, const unsigned char *buf, unsigned short len
 void MD5Final(unsigned char *digest, struct MD5_CTX *ctx) __asm__("FUN_08232048");
 int obex_authChallenge(struct obex *o, struct obex_authChal *ch, unsigned char *nonce) __asm__("FUN_082312fc");
 
-
 int obex_authChallenge(struct obex *o, struct obex_authChal *ch, unsigned char *nonce)
 {
     struct MD5_CTX ctx;

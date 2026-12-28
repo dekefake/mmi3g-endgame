@@ -18,10 +18,8 @@ struct RcCtrl {
     struct RcData *rcData;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sRcCtrl_GetRcDataPtrBySvcHandle(struct RcCtrl *rc, int handle, int type, struct RcData **ppRcData) __asm__("FUN_0811bab4");
-
-extern const char msg_badPpRcData[] __asm__("s_08307ff8");
 
 int sRcCtrl_GetRcDataPtrBySvcHandle(struct RcCtrl *rc, int handle, int type, struct RcData **ppRcData)
 {
@@ -30,7 +28,8 @@ int sRcCtrl_GetRcDataPtrBySvcHandle(struct RcCtrl *rc, int handle, int type, str
 
     if (rc != 0) {
         if (ppRcData == 0)
-            CDispatcher_SendError2Router(rc->owner, msg_badPpRcData);
+            CDispatcher_SendError2Router(rc->owner,
+                "sRcCtrl_GetRcDataPtrBySvcHandle(), invalid parameter \"ppRcData\".");
         else {
             *ppRcData = 0;
             for (; i < rc->nRcData; i++) {

@@ -33,7 +33,7 @@ struct Hfp10 {
 
 struct Hfp10Map {
     int key;
-    int val;
+    void (*val)();
 };
 
 struct Hfp10Urc {
@@ -45,14 +45,10 @@ typedef void (*Hfp10ReqFn)(struct Hfp10 *d, struct GPhoneReq *req);
 
 extern const struct Hfp10Map hfp10_reqMap[] __asm__("d_083b2e24");
 extern const struct Hfp10Map hfp10_cmdMap[] __asm__("d_083b2d94");
-extern const struct Hfp10Urc hfp10_urcs[] __asm__("d_083b2e44");
-extern const char s_hfp10_ping[] __asm__("d_083564ac");
-extern const char s_hfp10_wake[] __asm__("d_083561ec");
-extern const char s_hfp10_at[] __asm__("d_083561f0");
 
 int Hfp10_MapLookup(int key, const struct Hfp10Map *m) __asm__("FUN_08171578");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_ReadLine(struct GPhoneSrv *d, char **line, int *len, int ch) __asm__("FUN_0815b488");
@@ -74,6 +70,62 @@ const char *GPhoneJob_GetId(struct GPhoneJob *j) __asm__("FUN_081673e0");
 int GPhoneSrv_AddLine(struct GPhoneSrv *d, const char *text, int *out) __asm__("FUN_0815c1c0");
 
 int Hfp10_Process(struct Hfp10 *d, struct GPhoneReq *req) __asm__("FUN_08173cc8");
+
+void Hfp10_UrcBrsf() __asm__("FUN_08172424");
+void Hfp10_UrcBsir() __asm__("FUN_08172474");
+void Hfp10_UrcCcwa() __asm__("FUN_08172520");
+void Hfp10_UrcCbc() __asm__("FUN_081724d4");
+void Hfp10_UrcInfo() __asm__("FUN_08173654");
+void Hfp10_UrcChld() __asm__("FUN_081726ec");
+void Hfp10_UrcCiev() __asm__("FUN_08172708");
+void Hfp10_UrcCind() __asm__("FUN_08172724");
+void Hfp10_UrcClip() __asm__("FUN_08172740");
+void Hfp10_UrcError() __asm__("FUN_0817348c");
+void Hfp10_UrcCops() __asm__("FUN_08172894");
+void Hfp10_UrcCpbr() __asm__("FUN_081728e0");
+void Hfp10_UrcCpbs() __asm__("FUN_081729c8");
+void Hfp10_UrcCreg() __asm__("FUN_081729f4");
+void Hfp10_UrcCsq() __asm__("FUN_08172a70");
+void Hfp10_UrcBusy() __asm__("FUN_0817342c");
+void Hfp10_UrcNoAnswer() __asm__("FUN_08173518");
+void Hfp10_UrcNoCarrier() __asm__("FUN_08173578");
+void Hfp10_UrcNoDialtone() __asm__("FUN_081735f4");
+void Hfp10_UrcOk() __asm__("FUN_081733ac");
+void Hfp10_UrcPrompt() __asm__("FUN_08173670");
+void Hfp10_UrcRing() __asm__("FUN_08173690");
+void Hfp10_UrcCscs() __asm__("FUN_08173198");
+
+struct Hfp10Urc hfp10_urcs[] __asm__("d_083b2e44") = {
+    { "+BRSF:", Hfp10_UrcBrsf },
+    { "+BSIR:", Hfp10_UrcBsir },
+    { "+CCWA:", Hfp10_UrcCcwa },
+    { "+CBC:", Hfp10_UrcCbc },
+    { "+CGMI:", Hfp10_UrcInfo },
+    { "+CGMM:", Hfp10_UrcInfo },
+    { "+CGMR:", Hfp10_UrcInfo },
+    { "+CGSN:", Hfp10_UrcInfo },
+    { "+CIMI:", Hfp10_UrcInfo },
+    { "+CHLD:", Hfp10_UrcChld },
+    { "+CIEV:", Hfp10_UrcCiev },
+    { "+CIND:", Hfp10_UrcCind },
+    { "+CLIP:", Hfp10_UrcClip },
+    { "+CME ERROR", Hfp10_UrcError },
+    { "+COPS:", Hfp10_UrcCops },
+    { "+CPBR:", Hfp10_UrcCpbr },
+    { "+CPBS:", Hfp10_UrcCpbs },
+    { "+CREG:", Hfp10_UrcCreg },
+    { "+CSQ:", Hfp10_UrcCsq },
+    { "BUSY", Hfp10_UrcBusy },
+    { "ERROR", Hfp10_UrcError },
+    { "NO ANSWER", Hfp10_UrcNoAnswer },
+    { "NO CARRIER", Hfp10_UrcNoCarrier },
+    { "NO DIALTONE", Hfp10_UrcNoDialtone },
+    { "OK", Hfp10_UrcOk },
+    { "> ", Hfp10_UrcPrompt },
+    { "RING", Hfp10_UrcRing },
+    { "+CSCS:", Hfp10_UrcCscs },
+    { 0 },
+};
 
 static void Hfp10_HandleReq(struct Hfp10 *d, struct GPhoneReq *req)
 {
@@ -189,15 +241,15 @@ static void Hfp10_Poll(struct Hfp10 *d)
         const char *ping;
 
         d->retries++;
-        ping = s_hfp10_ping;
+        ping = "[AT TIMEOUT]";
         GPhoneSrv_SendData(d->srv, 15, &ping, 14);
         if (GPhoneJob_GetState(d->job2) == 4)
-            GPhoneSrv_Write(d->srv, s_hfp10_wake, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
         GPhoneJob_Finish(job, 2, 100);
         if (d->retries > 9)
             GPhoneSrv_SetSimState(d->srv, 6);
         else if (GPhoneJob_GetState(d->job2) == 0)
-            GPhoneJob_Start(d->job2, s_hfp10_at, 5000, 0, 2000, 0, 0);
+            GPhoneJob_Start(d->job2, "AT+CIND?\r", 5000, 0, 2000, 0, 0);
         else
             GPhoneJob_Trigger(d->job2);
         GPhoneSrv_FlushChannel(d->srv, d->ch);

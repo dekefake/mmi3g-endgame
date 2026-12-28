@@ -3,18 +3,12 @@ struct RcCtrl {
     void *owner;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("FUN_08048134");
-int GCFStruct_CreateEvnt(const char *dest, const char *name, void **evt) __asm__("FUN_08048ab8");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_CreateEvnt(const char *dest, const char *name, void **evt) __asm__("GCFStruct_CreateEvnt");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int RcCtrl_AudioSwitched_Evnt(struct RcCtrl *rc, const char *dest, int mode) __asm__("FUN_0811fd84");
-
-extern const char evt_audioSwitched[] __asm__("s_0830d164");
-extern const char msg_NoGcf[] __asm__("s_0830d17c");
-extern const char key_mode[] __asm__("s_0830a6cc");
-extern const char msg_Append[] __asm__("s_0830d1ac");
-extern const char msg_Send[] __asm__("s_0830d1e0");
 
 int RcCtrl_AudioSwitched_Evnt(struct RcCtrl *rc, const char *dest, int mode)
 {
@@ -25,13 +19,14 @@ int RcCtrl_AudioSwitched_Evnt(struct RcCtrl *rc, const char *dest, int mode)
         return 1;
     if (rc == 0)
         return 1;
-    if (GCFStruct_CreateEvnt(dest, evt_audioSwitched, &gcf) != 0 || gcf == 0) {
-        CDispatcher_SendError2Router(rc->owner, msg_NoGcf);
+    if (GCFStruct_CreateEvnt(dest, "RCCTRL_EV_AUDIOSWITCHED", &gcf) != 0 || gcf == 0) {
+        CDispatcher_SendError2Router(rc->owner, "RcCtrl_AudioSwitched_Evnt: Got no GCFStruct!");
     } else {
-        if (GCFStruct_AppendIntFV(gcf, key_mode, mode) != 0)
-            CDispatcher_SendError2Router(rc->owner, msg_Append);
+        if (GCFStruct_AppendIntFV(gcf, "mode", mode) != 0)
+            CDispatcher_SendError2Router(rc->owner, "RcCtrl_AudioSwitched_Evnt: Error appending data!");
         else if (CDispatcher_SendGCFStruct2Router(rc->owner, gcf) != 0)
-            CDispatcher_SendError2Router(rc->owner, msg_Send);
+            CDispatcher_SendError2Router(rc->owner,
+                "RcCtrl_AudioSwitched_Evnt: CDispatcher_SendGCFStruct2Router() failed.");
         else
             failed = 0;
         if (failed)

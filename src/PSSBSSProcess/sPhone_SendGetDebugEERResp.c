@@ -3,20 +3,11 @@ struct sPhone {
     void *owner;
 };
 
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sPhone_SendGetDebugEERResp(struct sPhone *p, void *gcf, int locationId, int reason, int ssRelease, const char *result) __asm__("FUN_0812b03c");
-
-extern const char msg_param[] __asm__("s_083239e8");
-extern const char id_locationId[] __asm__("s_08323a1c");
-extern const char id_reason[] __asm__("s_08318ea0");
-extern const char id_ssRelease[] __asm__("s_08323a28");
-extern const char msg_int[] __asm__("s_08323a34");
-extern const char id_result[] __asm__("s_08318674");
-extern const char msg_ident[] __asm__("s_08323a74");
-extern const char msg_send[] __asm__("s_08323ab4");
 
 int sPhone_SendGetDebugEERResp(struct sPhone *p, void *gcf, int locationId, int reason, int ssRelease, const char *result)
 {
@@ -25,22 +16,23 @@ int sPhone_SendGetDebugEERResp(struct sPhone *p, void *gcf, int locationId, int 
     if (p == 0)
         err = 1;
     else if (gcf == 0 || result == 0) {
-        CDispatcher_SendError2Router(p->owner, msg_param);
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetDebugEERResp(): invalid parameter.");
         err = 1;
-    } else if (GCFStruct_AppendIntFV(gcf, id_locationId, locationId) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_int);
+    } else if (GCFStruct_AppendIntFV(gcf, "location_id", locationId) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetDebugEERResp(): GCFStruct_AppendIntFV() failed.");
         err = 1;
-    } else if (GCFStruct_AppendIntFV(gcf, id_reason, reason) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_int);
+    } else if (GCFStruct_AppendIntFV(gcf, "reason", reason) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetDebugEERResp(): GCFStruct_AppendIntFV() failed.");
         err = 1;
-    } else if (GCFStruct_AppendIntFV(gcf, id_ssRelease, ssRelease) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_int);
+    } else if (GCFStruct_AppendIntFV(gcf, "ss_release", ssRelease) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetDebugEERResp(): GCFStruct_AppendIntFV() failed.");
         err = 1;
-    } else if (GCFStruct_AppendIdentFV(gcf, id_result, result) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_ident);
+    } else if (GCFStruct_AppendIdentFV(gcf, "result", result) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetDebugEERResp(): GCFStruct_AppendIdentFV() failed.");
         err = 1;
     } else if (CDispatcher_SendGCFStruct2Router(p->owner, gcf) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_send);
+        CDispatcher_SendError2Router(p->owner,
+            "sPhone_SendGetDebugEERResp(): CDispatcher_SendGCFStruct2Router() failed.");
         err = 1;
     }
     return err;

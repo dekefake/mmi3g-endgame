@@ -29,26 +29,14 @@ struct DA_respCtx {
     unsigned int result;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
 int DataAccess_DeviceData_PDIPropertyEvent(struct DataAccess *m, void *data, int a, int b) __asm__("FUN_080bc214");
 int DataAccess_Phonebook_PDIPropertyEvent(struct DataAccess *m, void *data, int a, int b) __asm__("FUN_080bc34c");
 int DataAccess_SendGCFResp(struct DataAccess *m, void *resp, const char *name, const char *value) __asm__("FUN_08065c18");
-
-extern const char s_OK[] __asm__("s_082d5e94");
-extern const char s_SYSTEM_ERROR[] __asm__("s_082d5ebc");
-extern const char s_ABORTED[] __asm__("s_082d5fc0");
-extern const char key_result[] __asm__("s_082d5fd4");
-extern const char s_NOT_SUPPORTED[] __asm__("s_082d6158");
-extern const char s_TIMEOUT[] __asm__("s_082d7480");
-extern const char msg_devDataFailed[] __asm__("s_082d8640");
-extern const char msg_pbFailed[] __asm__("s_082d86a8");
-extern const char msg_sendFailed[] __asm__("s_082d8710");
-extern const char msg_abort[] __asm__("s_082d8768");
-extern const char msg_discard[] __asm__("s_082d87a4");
 
 void DataAccess_SCResponse_BssPBFTPPullCB(void *arg, int status) __asm__("FUN_080b9934");
 
@@ -67,10 +55,10 @@ void DataAccess_SCResponse_BssPBFTPPullCB(void *arg, int status)
             have = 1;
         }
         if (status == 1) {
-            str = s_SYSTEM_ERROR;
+            str = "DA_RESULT_SYSTEM_ERROR";
             switch (ctx->result) {
             case 0:
-                str = s_OK;
+                str = "DA_RESULT_OK";
                 break;
             case 1:
             case 2:
@@ -80,34 +68,37 @@ void DataAccess_SCResponse_BssPBFTPPullCB(void *arg, int status)
             case 7:
             case 8:
             case 9:
-                str = s_NOT_SUPPORTED;
+                str = "DA_RESULT_NOT_SUPPORTED";
                 break;
             case 4:
             case 10:
-                str = s_SYSTEM_ERROR;
+                str = "DA_RESULT_SYSTEM_ERROR";
                 break;
             case 11:
-                str = s_ABORTED;
+                str = "DA_RESULT_ABORTED";
                 break;
             case 12:
-                str = s_TIMEOUT;
+                str = "DA_RESULT_TIMEOUT";
                 break;
             }
             ctx->m->pbftp->busy = 0;
             if (ctx->m->target == 1) {
                 if (DataAccess_DeviceData_PDIPropertyEvent(ctx->m, ctx->m->devData, 2, 38) != 0)
-                    CDispatcher_SendError2Router(ctx->m->owner, msg_devDataFailed);
+                    CDispatcher_SendError2Router(ctx->m->owner,
+                        "DataAccess_SCResponse_BssPBFTPPullCB(), function call DataAccess_DeviceData_PDIPropertyEvent() failed");
             } else if (ctx->m->pbEntry != 0) {
                 *ctx->m->pbEntry = 2;
                 if (DataAccess_Phonebook_PDIPropertyEvent(ctx->m, ctx->m->pbEntry, 2, 38) != 0)
-                    CDispatcher_SendError2Router(ctx->m->owner, msg_pbFailed);
+                    CDispatcher_SendError2Router(ctx->m->owner,
+                        "DataAccess_SCResponse_BssPBFTPPullCB(), function call DataAccess_Phonebook_PDIPropertyEvent(END) failed");
                 StarRec_PAL_memset(ctx->m->pbEntry, 0, 0x794);
             }
             if (ctx->m->notify != 0)
                 ctx->m->notify(ctx->m->notifyArg, ctx->m->notifyData);
             if (have == 1 && resp != 0) {
-                if (DataAccess_SendGCFResp(ctx->m, resp, key_result, str) != 0) {
-                    CDispatcher_SendError2Router(ctx->m->owner, msg_sendFailed);
+                if (DataAccess_SendGCFResp(ctx->m, resp, "result", str) != 0) {
+                    CDispatcher_SendError2Router(ctx->m->owner,
+                        "DataAccess_SCResponse_BssPBFTPPullCB(): function call DataAccess_SendGCFResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                 }
                 ctx->m->pendingCmd = 0xff;
@@ -115,9 +106,9 @@ void DataAccess_SCResponse_BssPBFTPPullCB(void *arg, int status)
                 ctx->m->pendingArg = 0;
             }
         } else if (status == 2)
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_abort);
+            CDispatcher_SendInfo2Router(ctx->m->owner, "DataAccess_SCResponse_BssPBFTPPullCB(), GCFMSGMGR_ABORT.");
         else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discard);
+            CDispatcher_SendInfo2Router(ctx->m->owner, "DataAccess_SCResponse_BssPBFTPPullCB(), GCFMSGMGR_DISCARD.");
     }
     internStarRec_PAL_free(ctx);
 }

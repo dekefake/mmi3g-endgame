@@ -86,10 +86,10 @@ struct ProtocolCmd {
     int arg[4];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int DataAccess_SendGCFResp(struct DataAccess *m, void *resp, const char *name, const char *value) __asm__("FUN_08065c18");
 int Protocol_write(void *protocol, struct ProtocolCmd *cmd) __asm__("FUN_080ae710");
 int DataAccess_BssServiceRead_SendCall(struct DataAccess *da, int codec, const char *pSysCallName) __asm__("FUN_080bad5c");
@@ -97,36 +97,13 @@ int DataAccess_BssIrmcPull_SendCall(struct DataAccess *da, const char *pObjectNa
 int DataAccess_Bss_PullPhoneBook_SendCall(struct DataAccess *da, const char *sysCall, struct PBAP_PullParam *pCallParam) __asm__("FUN_080bb3c4");
 int sDataAccess_CheckPhonebookType(struct DataAccess *m, unsigned int type) __asm__("FUN_080bd738");
 
-extern const char s_OK[] __asm__("s_082d5e94");
-extern const char s_NOT_ALLOWED[] __asm__("s_082d5ea4");
-extern const char s_SYSTEM_ERROR[] __asm__("s_082d5ebc");
-extern const char s_ABORTED[] __asm__("s_082d5fc0");
-extern const char key_result[] __asm__("s_082d5fd4");
-extern const char s_NOT_SUPPORTED[] __asm__("s_082d6158");
-extern const char msg_noMem[] __asm__("s_082d674c");
-extern const char msg_writeFailed[] __asm__("s_082d6794");
-extern const char name_pb[] __asm__("s_082d67f4");
-extern const char msg_irmcFailed[] __asm__("s_082d6804");
-extern const char msg_irmcReadFailed[] __asm__("s_082d6858");
-extern const char filter_sim[] __asm__("s_082d68b0");
-extern const char filter_phone[] __asm__("s_082d68c4");
-extern const char name_simPb[] __asm__("s_082d68d8");
-extern const char name_och[] __asm__("s_082d68ec");
-extern const char name_mch[] __asm__("s_082d68fc");
-extern const char name_ich[] __asm__("s_082d690c");
-extern const char msg_pullFailed[] __asm__("s_082d691c");
-extern const char msg_oppReadFailed[] __asm__("s_082d697c");
-extern const char msg_respFailed[] __asm__("s_082d69d4");
-extern const char msg_aborted[] __asm__("s_082d6a28");
-extern const char msg_discarded[] __asm__("s_082d6a7c");
-
 void DataAccess_Call_ReadPhoneBookCB(void *arg, int status) __asm__("FUN_080b7d54");
 
 void DataAccess_Call_ReadPhoneBookCB(void *arg, int status)
 {
     int ret = 0;
     unsigned int flags = 0;
-    const char *str = s_OK;
+    const char *str = "DA_RESULT_OK";
     struct DA_readPbCtx *ctx = arg;
     struct ProtocolCmd cmd;
     struct DataAccess *m;
@@ -136,11 +113,11 @@ void DataAccess_Call_ReadPhoneBookCB(void *arg, int status)
     if (ctx->m != 0) {
         if (status == 1) {
             if (ctx->m->svcOpen != 1)
-                str = s_NOT_ALLOWED;
+                str = "DA_RESULT_NOT_ALLOWED";
             else {
                 if (sDataAccess_CheckPhonebookType(ctx->m, ctx->book) != 0) {
                     ret = 1;
-                    str = s_NOT_SUPPORTED;
+                    str = "DA_RESULT_NOT_SUPPORTED";
                 }
                 m = ctx->m;
                 if (m->mode == 1 || m->mode == 2) {
@@ -167,8 +144,9 @@ void DataAccess_Call_ReadPhoneBookCB(void *arg, int status)
                     }
                     if (ctx->m->entries == 0) {
                         ret = 1;
-                        str = s_SYSTEM_ERROR;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_noMem);
+                        str = "DA_RESULT_SYSTEM_ERROR";
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_Call_ReadPhoneBookCB(): no memory vor PB-Entrys available.");
                     } else if (ok == 1) {
                         int r;
 
@@ -184,8 +162,9 @@ void DataAccess_Call_ReadPhoneBookCB(void *arg, int status)
                         ctx->m->pendingArg = 0;
                         if ((r = Protocol_write(ctx->m->protocol, &cmd)) != 0) {
                             ret = 1;
-                            str = s_SYSTEM_ERROR;
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_writeFailed);
+                            str = "DA_RESULT_SYSTEM_ERROR";
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_ReadPhoneBookCB(): function call Protocol_write(PROTOCOL_CMD_GET_MODEL) failed.");
                         } else {
                             if (ctx->m->mode == 1)
                                 ctx->m->fbus->aborted = r;
@@ -202,11 +181,13 @@ void DataAccess_Call_ReadPhoneBookCB(void *arg, int status)
                     m->pendingArg = 0;
                     m->entryCount = 0;
                     m->entryPos = 0;
-                    if (DataAccess_BssIrmcPull_SendCall(m, name_pb) != 0)
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_irmcFailed);
+                    if (DataAccess_BssIrmcPull_SendCall(m, "telecom/pb.vcf") != 0)
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_Call_ReadPhoneBookCB(), DataAccess_BssIrmcPull_SendCall(Pull) failed.");
                     if (irmc->flow == 1 && irmc->pending == 0) {
                         if (DataAccess_BssServiceRead_SendCall(ctx->m, ctx->m->irmcCodec, ctx->m->irmcSysCall) != 0)
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_irmcReadFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_ReadPhoneBookCB(), DataAccess_BssServiceRead_SendCall(irmcRead) failed.");
                         else
                             irmc->pending = 1;
                     }
@@ -218,34 +199,34 @@ void DataAccess_Call_ReadPhoneBookCB(void *arg, int status)
 
                     if (m->simBook == 1) {
                         p->btHandle = m->btHandle;
-                        p->pObjectName = name_pb;
+                        p->pObjectName = "telecom/pb.vcf";
                         p->maxCount = 0xffff;
                         p->vcOffset = 0;
-                        p->vcFilter = filter_sim;
+                        p->vcFilter = "0000000000000000";
                     } else {
                         p->btHandle = m->btHandle;
-                        p->pObjectName = name_pb;
+                        p->pObjectName = "telecom/pb.vcf";
                         p->maxCount = 0xffff;
                         p->vcOffset = 0;
-                        p->vcFilter = filter_phone;
+                        p->vcFilter = "000000001FFFFFF7";
                     }
                     p->vcFormat = m->vcardVersion != 1;
                     ok = 1;
                     switch (ctx->book) {
                     case 0:
-                        p->pObjectName = name_simPb;
+                        p->pObjectName = "SIM1/telecom/pb.vcf";
                         break;
                     case 1:
-                        p->pObjectName = name_pb;
+                        p->pObjectName = "telecom/pb.vcf";
                         break;
                     case 3:
-                        p->pObjectName = name_och;
+                        p->pObjectName = "telecom/och.vcf";
                         break;
                     case 4:
-                        p->pObjectName = name_mch;
+                        p->pObjectName = "telecom/mch.vcf";
                         break;
                     case 5:
-                        p->pObjectName = name_ich;
+                        p->pObjectName = "telecom/ich.vcf";
                         break;
                     case 6:
                     case 7:
@@ -262,10 +243,12 @@ void DataAccess_Call_ReadPhoneBookCB(void *arg, int status)
                         ctx->m->entryCount = 0;
                         ctx->m->entryPos = 0;
                         if (DataAccess_Bss_PullPhoneBook_SendCall(ctx->m, ctx->m->pbapSysCall, p) != 0)
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_pullFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_ReadPhoneBookCB(), DataAccess_Bss_PullPhoneBook_SendCall(PullPhoneBook) failed.");
                         if (opp->flow == 1 && opp->pending == 0) {
                             if (DataAccess_BssServiceRead_SendCall(ctx->m, ctx->m->oppCodec, ctx->m->oppSysCall) != 0)
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_oppReadFailed);
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DataAccess_Call_ReadPhoneBookCB(), DataAccess_BssServiceRead_SendCall(OppRead) failed.");
                             else
                                 opp->pending = 1;
                         }
@@ -274,8 +257,9 @@ void DataAccess_Call_ReadPhoneBookCB(void *arg, int status)
                 }
             }
             if (ret == 1) {
-                if (DataAccess_SendGCFResp(ctx->m, ctx->req, key_result, str) != 0)
-                    CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                if (DataAccess_SendGCFResp(ctx->m, ctx->req, "result", str) != 0)
+                    CDispatcher_SendError2Router(ctx->m->owner,
+                        "DataAccess_Call_ReadPhoneBookCB(): function call DataAccess_SendGCFResp() failed.");
                 else
                     ctx->req = 0;
                 ctx->m->pendingCmd = 0xff;
@@ -283,13 +267,16 @@ void DataAccess_Call_ReadPhoneBookCB(void *arg, int status)
                 ctx->m->pendingArg = 0;
             }
         } else if (status == 2) {
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
-            if (DataAccess_SendGCFResp(ctx->m, ctx->req, key_result, s_ABORTED) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_Call_SelectModelCB(), system call <DataAccess>_ReadPhoneBook aborted.");
+            if (DataAccess_SendGCFResp(ctx->m, ctx->req, "result", "DA_RESULT_ABORTED") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DataAccess_Call_ReadPhoneBookCB(): function call DataAccess_SendGCFResp() failed.");
             else
                 ctx->req = 0;
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DataAccess_Call_ReadPhoneBookCB(), system call <DataAccess>_ReadPhoneBook discarded.");
     }
     internStarRec_PAL_free(ctx);
 }

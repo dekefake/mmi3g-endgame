@@ -3,19 +3,11 @@ struct sPhone {
     void *owner;
 };
 
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sPhone_SendGetSignalQualityResp(struct sPhone *p, void *gcf, int rssi, int ber, const char *result) __asm__("FUN_0812550c");
-
-extern const char id_result[] __asm__("s_08318674");
-extern const char id_rssi[] __asm__("s_0831d198");
-extern const char d_0831d19d[] __asm__("d_0831d19d");
-extern const char msg_param[] __asm__("s_0831d160");
-extern const char msg_int[] __asm__("s_0831d1a4");
-extern const char msg_ident[] __asm__("s_0831d1e8");
-extern const char msg_send[] __asm__("s_0831d230");
 
 int sPhone_SendGetSignalQualityResp(struct sPhone *p, void *gcf, int rssi, int ber, const char *result)
 {
@@ -24,19 +16,20 @@ int sPhone_SendGetSignalQualityResp(struct sPhone *p, void *gcf, int rssi, int b
     if (p == 0)
         err = 1;
     else if (gcf == 0 || result == 0) {
-        CDispatcher_SendError2Router(p->owner, msg_param);
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetSignalQualityResp(): invalid parameter.");
         err = 1;
-    } else if (GCFStruct_AppendIntFV(gcf, id_rssi, rssi) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_int);
+    } else if (GCFStruct_AppendIntFV(gcf, "rssi", rssi) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetSignalQualityResp(): GCFStruct_AppendIntFV() failed.");
         err = 1;
-    } else if (GCFStruct_AppendIntFV(gcf, d_0831d19d + 3, ber) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_int);
+    } else if (GCFStruct_AppendIntFV(gcf, "ber", ber) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetSignalQualityResp(): GCFStruct_AppendIntFV() failed.");
         err = 1;
-    } else if (GCFStruct_AppendIdentFV(gcf, id_result, result) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_ident);
+    } else if (GCFStruct_AppendIdentFV(gcf, "result", result) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetSignalQualityResp(): GCFStruct_AppendIdentFV() failed.");
         err = 1;
     } else if (CDispatcher_SendGCFStruct2Router(p->owner, gcf) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_send);
+        CDispatcher_SendError2Router(p->owner,
+            "sPhone_SendGetSignalQualityResp(): CDispatcher_SendGCFStruct2Router() failed.");
         err = 1;
     }
     return err;

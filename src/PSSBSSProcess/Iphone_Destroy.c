@@ -37,10 +37,9 @@ struct Iphone {
     char ccwa[4];
 };
 
-extern char iphone_state[] __asm__("d_083b7075+0xe7b");
-extern char s_fmt[] __asm__("s_08359a8c");
+char iphone_state[16] __asm__("d_083b7ef0");
 
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int FUN_081a5694(void *p) __asm__("FUN_081a5694");
 int FUN_081a5860(void *p) __asm__("FUN_081a5860");
@@ -65,7 +64,7 @@ static __inline__ char *Iphone_StateStr(struct Iphone *h)
 {
     char *p = iphone_state + 9;
 
-    StarRec_PAL_sprintf(iphone_state, s_fmt, h);
+    StarRec_PAL_sprintf(iphone_state, "%08X ", h);
     *p++ = h->open ? 'I' : '-';
     *p++ = h->req.id ? 'p' : '-';
     *p++ = h->wait ? 'W' : '-';

@@ -1,21 +1,16 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dun.h"
 
-extern const char key_error[] __asm__("s_08382d0c");
-extern const char BSS_DUN_ERROR_DEFAULT[] __asm__("s_08382db0");
-extern const char msg_append_ident[] __asm__("s_08382dc8");
-extern const char msg_send_failed[] __asm__("s_08382e04");
-
 void dun_FreeInstanceData(struct dun *self)
 {
     unsigned i;
 
     for (i = 0; i < 7; i++) {
         if (self->slots[i] != 0) {
-            if (GCFStruct_AppendIdentFV(self->slots[i], key_error, BSS_DUN_ERROR_DEFAULT) != 0)
-                dun_SendError(*self->owner, msg_append_ident);
+            if (GCFStruct_AppendIdentFV(self->slots[i], "error", "BSS_DUN_ERROR_DEFAULT") != 0)
+                dun_SendError(*self->owner, "ERROR freeInstanceData(): GCFStruct_AppendIdentFV() failed.");
             if (CDispatcher_SendGCFStruct2Router(*self->owner, self->slots[i]) != 0) {
-                dun_SendError(*self->owner, msg_send_failed);
+                dun_SendError(*self->owner, "ERROR freeInstanceData(): CDispatcher_SendGCFStruct2Router() failed.");
                 GCFStruct_FreeGCFStruct(self->slots[i]);
             }
             self->slots[i] = 0;

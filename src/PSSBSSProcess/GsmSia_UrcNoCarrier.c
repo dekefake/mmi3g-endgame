@@ -13,10 +13,8 @@ struct GsmSia {
     char ind[4];
 };
 
-extern char s_ata[] __asm__("s_08357684");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 void GsmSia_UrcOk(struct GsmSia *h, char **line, int *status) __asm__("FUN_0817f608");
 int GPhoneSrv_SelectLine(struct GPhoneSrv *d, unsigned int sel) __asm__("FUN_0815bae8");
 int FUN_081a240c(void *t) __asm__("FUN_081a240c");
@@ -25,7 +23,7 @@ void GsmSia_UrcNoCarrier(struct GsmSia *h, char **line, int *status) __asm__("FU
 
 void GsmSia_UrcNoCarrier(struct GsmSia *h, char **line, int *status)
 {
-    if (GPhoneJob_GetState(h->job) == 3 && (h->code == 10 || StarRec_PAL_strcmp(h->cmd, s_ata) == 0))
+    if (GPhoneJob_GetState(h->job) == 3 && (h->code == 10 || StarRec_PAL_strcmp(h->cmd, "ATA\r") == 0))
         GsmSia_UrcOk(h, line, status);
     GPhoneSrv_SelectLine(h->srv, 2);
     FUN_081a240c(h->ind);

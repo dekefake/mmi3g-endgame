@@ -11,12 +11,9 @@ struct MCtrl {
     struct MCtrl_inst *inst;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int MCtrl_GetInstByName(struct MCtrl *m, const char *name, struct MCtrl_inst **out) __asm__("FUN_08229d14");
-
-extern const char msg_badName[] __asm__("s_08390da4");
-extern const char msg_badOut[] __asm__("s_08390ddc");
 
 int MCtrl_GetInstByName(struct MCtrl *m, const char *name, struct MCtrl_inst **out)
 {
@@ -25,9 +22,9 @@ int MCtrl_GetInstByName(struct MCtrl *m, const char *name, struct MCtrl_inst **o
 
     if (m != 0) {
         if (name == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badName);
+            CDispatcher_SendError2Router(m->owner, "MCtrl_GetInstByName(), invalid parameter \"pInstName\".");
         else if (out == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badOut);
+            CDispatcher_SendError2Router(m->owner, "MCtrl_GetInstByName(), invalid parameter \"ppInstData\".");
         else {
             *out = 0;
             for (; i < m->count; i++) {

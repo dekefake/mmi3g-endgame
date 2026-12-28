@@ -7,12 +7,12 @@ struct bt_key_event {
     void *f8;
     int pad[3];
 };
-
-extern int bt_keyState __asm__("d_083b69e4");
-extern unsigned char bt_hciBuf[] __asm__("d_083b8758");
+unsigned char bt_hciBuf[4] __asm__("d_083b8758");
 int bt_findHandle(unsigned char **list) __asm__("FUN_08202968");
 
 int bt_stepLinkKey(int id) __asm__("FUN_081d6f20");
+
+int bt_keyState __asm__("d_083b69e4") = 0;
 
 int bt_stepLinkKey(int id)
 {

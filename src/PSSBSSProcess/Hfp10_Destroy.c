@@ -38,10 +38,9 @@ struct Hfp10 {
     char f9c8[0xb24 - 0x9c8];
 };
 
-extern char hfp10_state[] __asm__("d_083b7075+0xd8f");
-extern char s_fmt[] __asm__("s_083564a4");
+char hfp10_state[16] __asm__("d_083b7e04");
 
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int FUN_081a5694(void *p) __asm__("FUN_081a5694");
 int FUN_081a5860(void *p) __asm__("FUN_081a5860");
@@ -65,7 +64,7 @@ static __inline__ char *Hfp10_StateStr(struct Hfp10 *h)
 {
     char *p = hfp10_state + 9;
 
-    StarRec_PAL_sprintf(hfp10_state, s_fmt, h);
+    StarRec_PAL_sprintf(hfp10_state, "%08X ", h);
     *p++ = h->open ? 'I' : '-';
     *p++ = h->req.id ? 'p' : '-';
     *p++ = h->wait ? 'W' : '-';

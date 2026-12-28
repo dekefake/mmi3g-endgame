@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "obsrv.h"
 
-#define STR_EMPTY ((const char *)0x08390470)
-#define STR_PARENT ((const char *)0x08390474)
+#define STR_EMPTY ""
+#define STR_PARENT ".."
 
 struct obsrv_getReq {
     unsigned short *name;
@@ -10,7 +10,7 @@ struct obsrv_getReq {
     int f8;
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int obex_srvGet(struct obsrv *p, struct obsrv_getReq *r) __asm__("FUN_08224b1c");
 
 int obsrv_getPath(struct obsrv *p, const char *name) __asm__("FUN_0820fc80");

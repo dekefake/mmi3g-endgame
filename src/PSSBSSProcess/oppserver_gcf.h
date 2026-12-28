@@ -2,12 +2,12 @@
 
 extern int oppgcf_busy __asm__("d_083b6158");
 
-void internStarRec_PAL_assert(int cond, const char *file, int line, const char *msg) __asm__("FUN_080474bc");
+void internStarRec_PAL_assert(int cond, const char *file, int line, const char *msg) __asm__("internStarRec_PAL_assert");
 
-extern const char oppgcf_file[] __asm__("s_0837a970");
-extern const char oppgcf_msgHandleNull[] __asm__("s_0837aa90");
-extern const char oppgcf_msgHandleFreed[] __asm__("s_0837aad0");
-extern const char oppgcf_msgHandleBad[] __asm__("s_0837ab44");
+#define oppgcf_file "bss/sw/bss_service/opp/oppserver_gcf.c"
+#define oppgcf_msgHandleNull "SCP_CHECK_SELF(): invalid pointer - \"StarRec_NULL == handle\".\n"
+#define oppgcf_msgHandleFreed "SCP_CHECK_SELF(): invalid self pointer - \"StarRec_NULL == handle->pSelf\" - data structure already signed as freed.\n"
+#define oppgcf_msgHandleBad "SCP_CHECK_SELF(): invalid self pointer - \"handle->pSelf != handle\" - data structure pointer unequal data structure self pointer.\n"
 
 #define OPPGCF_CHECK_SELF(self, line, m0, m1, m2, fail) \
     if ((self) == 0) { \
@@ -45,12 +45,12 @@ struct oppgcf_handle {
 
 void oppserver_gcfSend(void *cdispatcher, void **gcfStruct) __asm__("FUN_081c7784");
 const char *oppserver_gcfResultString(unsigned result) __asm__("FUN_081c76cc");
-int StarRec_HexCodecEncode(const char *in, int len, char *out, int *outLen) __asm__("FUN_080473c0");
-int StarRec_DynArray_Get(void *array, int index, void *item) __asm__("FUN_0804783c");
+int StarRec_HexCodecEncode(const char *in, int len, char *out, int *outLen) __asm__("StarRec_HexCodecEncode");
+int StarRec_DynArray_Get(void *array, int index, void *item) __asm__("StarRec_DynArray_Get");
 
-extern const char oppgcf_msgRespNull[] __asm__("s_0837b00c");
-extern const char oppgcf_msgRespFreed[] __asm__("s_0837b04c");
-extern const char oppgcf_msgRespBad[] __asm__("s_0837b0c0");
+#define oppgcf_msgRespNull "SCP_CHECK_SELF(): invalid pointer - \"StarRec_NULL == resp\".\n"
+#define oppgcf_msgRespFreed "SCP_CHECK_SELF(): invalid self pointer - \"StarRec_NULL == resp->pSelf\" - data structure already signed as freed.\n"
+#define oppgcf_msgRespBad "SCP_CHECK_SELF(): invalid self pointer - \"resp->pSelf != resp\" - data structure pointer unequal data structure self pointer.\n"
 
 struct oppgcf_resp {
     struct oppgcf_resp *pSelf;
@@ -61,16 +61,16 @@ struct oppgcf_resp {
 
 void oppserver_gcfRespFree(struct oppgcf_resp *resp) __asm__("FUN_081c7e08");
 void oppserver_gcfHandleFree(struct oppgcf_handle *handle) __asm__("FUN_081c8050");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_DynArray_Set(void *array, int index, void *item) __asm__("FUN_08048c5c");
-int StarRec_DynArray_GetSize(void *array, unsigned *size) __asm__("FUN_08046f44");
-int StarRec_DynArray_DeInit(void **array) __asm__("FUN_080469e8");
-extern const char oppgcf_msgInstNull[] __asm__("s_0837ae6c");
-extern const char oppgcf_msgInstFreed[] __asm__("s_0837aeb0");
-extern const char oppgcf_msgInstBad[] __asm__("s_0837af28");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_DynArray_Set(void *array, int index, void *item) __asm__("StarRec_DynArray_Set");
+int StarRec_DynArray_GetSize(void *array, unsigned *size) __asm__("StarRec_DynArray_GetSize");
+int StarRec_DynArray_DeInit(void **array) __asm__("StarRec_DynArray_DeInit");
+#define oppgcf_msgInstNull "SCP_CHECK_SELF(): invalid pointer - \"StarRec_NULL == instance\".\n"
+#define oppgcf_msgInstFreed "SCP_CHECK_SELF(): invalid self pointer - \"StarRec_NULL == instance->pSelf\" - data structure already signed as freed.\n"
+#define oppgcf_msgInstBad "SCP_CHECK_SELF(): invalid self pointer - \"instance->pSelf != instance\" - data structure pointer unequal data structure self pointer.\n"
 int oppserver_gcfDeInit(struct oppgcf_server **pInstance) __asm__("FUN_081c81a8");
 struct oppgcf_resp *oppserver_gcfRespCreate(void *cdispatcher, void *message) __asm__("FUN_081c8a60");
 void *oppserver_gcfGetInstance(struct oppgcf_server *instance, void *message) __asm__("FUN_081c7d20");
-extern const char oppgcf_msgMessage[] __asm__("s_0837afb0");
+#define oppgcf_msgMessage "SCP_CHECK_PTR(): invalid pointer - \"StarRec_NULL == message\".\n"
 struct oppserver;
 struct oppgcf_handle *oppserver_gcfHandleCreate(struct oppgcf_server *instance, const char *dest) __asm__("FUN_081c889c");

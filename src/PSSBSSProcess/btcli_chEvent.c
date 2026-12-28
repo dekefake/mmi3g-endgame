@@ -11,7 +11,7 @@ struct btcli_chEv {
     void *data;
 };
 
-void *StarRec_PAL_memset(void *d, int c, int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, int n) __asm__("StarRec_PAL_memset");
 char *btmgr_getLocalInfo(void) __asm__("FUN_08201c34");
 int obex_linkAdd(struct obex_link *l, void (*cb)(void)) __asm__("FUN_081e7adc");
 void btcli_nop(void) __asm__("FUN_0820c82c");

@@ -51,23 +51,12 @@ struct DA_pbapReadCtx {
     int len;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int DataAccess_StrCodecString(int codec, const char **out) __asm__("FUN_08062670");
 int DataAccess_BssServiceRead_SendCall(struct DataAccess *da, int codec, const char *pSysCallName) __asm__("FUN_080bad5c");
 int DataAccess_BssPBAPAbort_SendCall(struct DataAccess *da, const char *pSysCallName) __asm__("FUN_080bb6d4");
-
-extern const char msg_badPbap[] __asm__("s_082d8250");
-extern const char msg_badParser[] __asm__("s_082d8298");
-extern const char msg_badParseBuf[] __asm__("s_082d82e4");
-extern const char msg_codecFailed[] __asm__("s_082d832c");
-extern const char msg_notOpen[] __asm__("s_082d8388");
-extern const char msg_parseFailed[] __asm__("s_082d7bf0");
-extern const char msg_readFailed[] __asm__("s_082d697c");
-extern const char msg_abortFailed[] __asm__("s_082d83c8");
-extern const char msg_abort[] __asm__("s_082d8428");
-extern const char msg_discard[] __asm__("s_082d8460");
 
 void DataAccess_SCResponse_BssPBAPReadCB(void *arg, int status) __asm__("FUN_080b9568");
 
@@ -80,15 +69,19 @@ void DataAccess_SCResponse_BssPBAPReadCB(void *arg, int status)
 
     if (ctx != 0 && ctx->m != 0) {
         if (ctx->pbap == 0)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_badPbap);
+            CDispatcher_SendError2Router(ctx->m->owner,
+                "DataAccess_SCResponse_BssPBAPReadCB(): invalid Parameter [pPBAPObject]");
         else if (ctx->m->parser.obj == 0)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_badParser);
+            CDispatcher_SendError2Router(ctx->m->owner,
+                "DataAccess_SCResponse_BssPBAPReadCB(): invalid Parameter [pPDIParserObject]");
         else if (ctx->parseBuf == 0)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_badParseBuf);
+            CDispatcher_SendError2Router(ctx->m->owner,
+                "DataAccess_SCResponse_BssPBAPReadCB(): invalid Parameter [pParseBuf]");
         else if (DataAccess_StrCodecString(ctx->codec, &codec) != 0)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_codecFailed);
+            CDispatcher_SendError2Router(ctx->m->owner,
+                "DataAccess_SCResponse_BssPBAPReadCB(): function call DataAccess_StrCodecString() failed.");
         else if (ctx->m->svcOpen != 1 || ctx->m->svcType != 4)
-            CDispatcher_SendError2Router(ctx->m->owner, msg_notOpen);
+            CDispatcher_SendError2Router(ctx->m->owner, "DataAccess_SCResponse_BssPBAPReadCB(): PBAP-Service not open");
         else if (status == 1) {
             if (ctx->pbap->open == 1 && ctx->pbap->reading == 1 && ctx->pbap->aborted == 0
                 && ctx->pbap->active == 1) {
@@ -107,20 +100,23 @@ void DataAccess_SCResponse_BssPBAPReadCB(void *arg, int status)
                         break;
                     default:
                         ok = 0;
-                        CDispatcher_SendError2Router(ctx->m->owner, msg_parseFailed);
+                        CDispatcher_SendError2Router(ctx->m->owner,
+                            "DataAccess_SCResponse_BssPBAPReadCB(): function call PDIParser_ParseData() failed");
                         break;
                     }
                     if (ok == 1) {
                         if (ctx->pbap->more == 1 && ctx->pbap->reading == 0 && ctx->pbap->aborted == 0
                             && ctx->pbap->active == 1) {
                             if (DataAccess_BssServiceRead_SendCall(ctx->m, ctx->m->codec, ctx->m->readSysCall) != 0)
-                                CDispatcher_SendError2Router(ctx->m->owner, msg_readFailed);
+                                CDispatcher_SendError2Router(ctx->m->owner,
+                                    "DataAccess_Call_ReadPhoneBookCB(), DataAccess_BssServiceRead_SendCall(OppRead) failed.");
                             else
                                 ctx->pbap->reading = 1;
                         }
                     } else if (ctx->pbap->active == 1) {
                         if (DataAccess_BssPBAPAbort_SendCall(ctx->m, ctx->m->abortSysCall) != 0)
-                            CDispatcher_SendError2Router(ctx->m->owner, msg_abortFailed);
+                            CDispatcher_SendError2Router(ctx->m->owner,
+                                "DataAccess_Call_ReadPhoneBookCB(), DataAccess_BssPBAPAbort_SendCall(pbapSysCall.Abort) failed.");
                         else
                             ctx->pbap->aborted = 1;
                         ctx->m->state = 11;
@@ -129,9 +125,9 @@ void DataAccess_SCResponse_BssPBAPReadCB(void *arg, int status)
                 }
             }
         } else if (status == 2)
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_abort);
+            CDispatcher_SendInfo2Router(ctx->m->owner, "DataAccess_SCResponse_BssPBAPReadCB(), GCFMSGMGR_ABORT.");
         else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discard);
+            CDispatcher_SendInfo2Router(ctx->m->owner, "DataAccess_SCResponse_BssPBAPReadCB(), GCFMSGMGR_DISCARD.");
     }
     if (ctx->parseBuf != 0)
         internStarRec_PAL_free(ctx->parseBuf);

@@ -14,9 +14,6 @@ struct GPhoneCreg {
     int delay;
 };
 
-extern const char s_ATCREG1[] __asm__("s_0835a788");
-extern const char s_ATCREG[] __asm__("s_0835a77c");
-
 int GPhoneFlags_TestBit(const unsigned char *f, unsigned int n) __asm__("FUN_08167534");
 int GPhoneJob_Start(void *j, const char *cmd, int timeout, int a, int retry, void (*cb)(void *), void *c) __asm__("FUN_081672e4");
 
@@ -29,7 +26,7 @@ void GPhoneCreg_RespCB(void *p)
 
     if (!c->busy) {
         if (!c->urc) {
-            if (GPhoneJob_Start(c->job, s_ATCREG1, c->timeout, 0, c->retry, GPhoneCreg_RespCB, c) == 0) {
+            if (GPhoneJob_Start(c->job, "AT+CREG=1\r", c->timeout, 0, c->retry, GPhoneCreg_RespCB, c) == 0) {
                 c->busy = 1;
                 c->urc = 1;
             }
@@ -42,7 +39,7 @@ void GPhoneCreg_RespCB(void *p)
         if (!c->done) {
             if (GPhoneFlags_TestBit(c->flags, 21) != 0) {
                 c->busy = 0;
-                GPhoneJob_Start(c->job, s_ATCREG, c->timeout, delay, c->retry, GPhoneCreg_RespCB, c);
+                GPhoneJob_Start(c->job, "AT+CREG?\r", c->timeout, delay, c->retry, GPhoneCreg_RespCB, c);
             }
         }
     }

@@ -105,30 +105,17 @@ struct smlp {
     char q[1];
 };
 
-extern struct smlp_tab tab_mfr[] __asm__("d_0839fb78");
-extern struct smlp_tab tab_mod1[] __asm__("d_0839fb50");
-extern struct smlp_tab tab_mod2[] __asm__("d_0839fb48");
-extern struct smlp_tab tab_mod3[] __asm__("d_0839fb40");
-extern struct smlp_tab tab_mod4[] __asm__("d_0839fb10");
-
-extern const char str_empty[] __asm__("s_082d2e3c");
-extern const char str_utf8[] __asm__("s_082d2ed4");
-extern const char str_space[] __asm__("s_082d2edc");
-extern const char key_manu[] __asm__("s_082d2eb8");
-extern const char key_mod[] __asm__("s_082d2ec0");
-extern const char key_sw[] __asm__("s_082d2ec8");
-
 int MsgQ_Get(void *q, struct smlp_msg *m) __asm__("FUN_081595b4");
 int Sms_Crc16(const char *s) __asm__("FUN_0815aa48");
 int Sms_StrToUpper(char *s) __asm__("FUN_0815aa8c");
-void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("FUN_08048e38");
-char *StarRec_PAL_strcat(char *d, const char *s) __asm__("FUN_080468b4");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-int StarRec_PAL_strncmp(const char *a, const char *b, int n) __asm__("FUN_08046da0");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
-int StarRec_UTF8_strlen(const char *s) __asm__("FUN_08106a3c");
-char *StarRec_UTF8_strncpy(char *d, const char *s, int n) __asm__("FUN_08106ab0");
-char *StarRec_UTF8_strncat(char *d, const char *s, int n) __asm__("FUN_08106c54");
+void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("StarRec_PAL_memcpy");
+char *StarRec_PAL_strcat(char *d, const char *s) __asm__("StarRec_PAL_strcat");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+int StarRec_PAL_strncmp(const char *a, const char *b, int n) __asm__("StarRec_PAL_strncmp");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
+int StarRec_UTF8_strlen(const char *s) __asm__("StarRec_UTF8_strlen");
+char *StarRec_UTF8_strncpy(char *d, const char *s, int n) __asm__("StarRec_UTF8_strncpy");
+char *StarRec_UTF8_strncat(char *d, const char *s, int n) __asm__("StarRec_UTF8_strncat");
 int _dss_io_ctl(int a, int fd, struct smlp_req *r, int n) __asm__("FUN_080bd1a8");
 int dproto_FreeList(struct smlp_node **head) __asm__("FUN_080aec34");
 int dproto_GetEncoding(struct smlp_node *n) __asm__("FUN_080aef84");
@@ -142,6 +129,39 @@ int smlp_Start(struct smlp *p) __asm__("FUN_080b1dcc");
 void smlp_Stop(struct smlp *p) __asm__("FUN_080b1fa8");
 
 int smlp_Process(void *handle) __asm__("FUN_080b2200");
+
+struct smlp_tab tab_mod4[] __asm__("d_0839fb10") = {
+    { "K700I", 4 },
+    { "S700I", 6 },
+    { "T610 SERIES", 7 },
+    { "T630-T628", 9 },
+    { "Z600", 10 },
+    { "" },
+};
+
+struct smlp_tab tab_mod3[] __asm__("d_0839fb40") = {
+    { "" },
+};
+
+struct smlp_tab tab_mod2[] __asm__("d_0839fb48") = {
+    { "" },
+};
+
+struct smlp_tab tab_mod1[] __asm__("d_0839fb50") = {
+    { "S55", 3 },
+    { "S65", 5 },
+    { "SK6R", 7 },
+    { "SP65", 8 },
+    { "" },
+};
+
+struct smlp_tab tab_mfr[] __asm__("d_0839fb78") = {
+    { "SIEMENS", 1 },
+    { "NOKIA", 2 },
+    { "MOTOROLA", 3 },
+    { "SONY ERICSSON", 4 },
+    { "" },
+};
 
 static __inline__ void smlp_HandleMsg(struct smlp *p, struct smlp_msg *msg)
 {
@@ -282,7 +302,7 @@ static __inline__ int smlp_HandleDevInf(struct smlp *p)
     } else {
         p->buf[p->pending] = 0;
         p->pending++;
-        if (smlp_GetField(p->buf, key_manu, &fld, &flen) > 0) {
+        if (smlp_GetField(p->buf, "MANU:", &fld, &flen) > 0) {
             save = fld[flen];
             ((char *)fld)[flen] = 0;
             Sms_StrToUpper((char *)fld);
@@ -294,7 +314,7 @@ static __inline__ int smlp_HandleDevInf(struct smlp *p)
                 }
             }
         }
-        if (smlp_GetField(p->buf, key_mod, &fld, &flen) > 0) {
+        if (smlp_GetField(p->buf, "MOD:", &fld, &flen) > 0) {
             save = fld[flen];
             ((char *)fld)[flen] = 0;
             Sms_StrToUpper((char *)fld);
@@ -336,7 +356,7 @@ static __inline__ int smlp_HandleDevInf(struct smlp *p)
                 break;
             }
         }
-        if (smlp_GetField(p->buf, key_sw, &fld, &flen) > 0 && p->dev.mfr != 0) {
+        if (smlp_GetField(p->buf, "SW-VERSION:", &fld, &flen) > 0 && p->dev.mfr != 0) {
             ((char *)fld)[flen] = 0;
             p->dev.crc = Sms_Crc16(fld);
         }
@@ -367,7 +387,7 @@ static __inline__ void smlp_ParseVCard(struct smlp_node *node, struct smlp_entry
         return;
     if (ent == 0)
         return;
-    StarRec_PAL_strcpy(ent->name, str_empty);
+    StarRec_PAL_strcpy(ent->name, "");
     for (i = 0; i < 5; i++) {
         ent->nums[i].str[0] = 0;
         ent->nums[i].type = 7;
@@ -381,7 +401,7 @@ static __inline__ void smlp_ParseVCard(struct smlp_node *node, struct smlp_entry
             val = 0;
             enc = dproto_GetEncoding(cur);
             for (pr = cur->props; pr != 0; pr = pr->next) {
-                if (pr->id == 2 && StarRec_PAL_strncmp(pr->s, str_utf8, pr->len) == 0) {
+                if (pr->id == 2 && StarRec_PAL_strncmp(pr->s, "UTF-8", pr->len) == 0) {
                     val = 1;
                     break;
                 }
@@ -394,7 +414,7 @@ static __inline__ void smlp_ParseVCard(struct smlp_node *node, struct smlp_entry
                 smlp_ConvertValue(lc, 0x101, sp.f1.p, sp.f1.len, enc, val);
                 if (StarRec_UTF8_strlen(ent->name) < 0x3f) {
                     if (sp.f0.len > 0)
-                        StarRec_PAL_strcat(ent->name, str_space);
+                        StarRec_PAL_strcat(ent->name, " ");
                     StarRec_UTF8_strncat(ent->name, lc, 0x40 - StarRec_UTF8_strlen(ent->name));
                 }
             }

@@ -19,24 +19,16 @@ struct DCtrl_ServiceEvent {
     int gapHandle;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 int DCtrl_GetCompDataPtrByVCardName(struct DCtrl *d, const char *vCardName,
                                     struct DCtrl_comp **ppCompData) __asm__("FUN_080b5794");
 int DCtrl_VCardOpen_Call(struct DCtrl *d, struct DCtrl_comp *comp, const char *pAddress,
                          const char *pService) __asm__("FUN_080b62f8");
 int DCtrl_BssGapServiceConnected_Call(struct DCtrl *d, int handle, int status) __asm__("FUN_080b66d8");
 void DCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd) __asm__("FUN_080b589c");
-
-extern const char msg_getCompFailed[] __asm__("s_082d4694");
-extern const char msg_notFound[] __asm__("s_082d46e8");
-extern const char msg_hasHandle[] __asm__("s_082d4724");
-extern const char msg_alreadyOpen[] __asm__("s_082d47ac");
-extern const char msg_gapFailed[] __asm__("s_082d47fc");
-extern const char msg_aborted[] __asm__("s_082d4860");
-extern const char msg_discarded[] __asm__("s_082d48b4");
 
 void DCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
 {
@@ -49,13 +41,16 @@ void DCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
     if (e->d != 0) {
         if (cmd == 1) {
             if (DCtrl_GetCompDataPtrByVCardName(e->d, e->vCardName, &comp) != 0)
-                CDispatcher_SendError2Router(e->d->owner, msg_getCompFailed);
+                CDispatcher_SendError2Router(e->d->owner,
+                    "DCtrl_GcfMsgMgr_Event_ServiceConnectCB(), DCtrl_GetCompDataPtrByVCardName() failed.");
             else if (comp == 0)
-                CDispatcher_SendInfo2Router(e->d->owner, msg_notFound);
+                CDispatcher_SendInfo2Router(e->d->owner, "DCtrl_GcfMsgMgr_Event_ServiceConnectCB(), vCard not found.");
             else if (comp->gapHandle != -1)
-                CDispatcher_SendError2Router(e->d->owner, msg_hasHandle);
+                CDispatcher_SendError2Router(e->d->owner,
+                    "DCtrl_GcfMsgMgr_Event_ServiceConnectCB(), vCard service component has already a assigned a valid GAP handle. Please disconnect first.");
             else if (comp->state == 1)
-                CDispatcher_SendError2Router(e->d->owner, msg_alreadyOpen);
+                CDispatcher_SendError2Router(e->d->owner,
+                    "DCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(), vCard component already opened.");
             else if (DCtrl_VCardOpen_Call(e->d, comp, e->address, e->service) == 0) {
                 comp->state = 1;
                 status = 1;
@@ -64,11 +59,14 @@ void DCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                 __asm__ ("" : : "r" (cmd));
             }
             if (DCtrl_BssGapServiceConnected_Call(e->d, e->gapHandle, status) != 0)
-                CDispatcher_SendError2Router(e->d->owner, msg_gapFailed);
+                CDispatcher_SendError2Router(e->d->owner,
+                    "DCtrl_GcfMsgMgr_Event_ServiceConnectCB(), function call DCtrl_BssGapServiceConnected_Call() failed.");
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(e->d->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(e->d->owner,
+                "DCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(), event BSS_GAP_SERVICE_CONNECT aborted.");
         else
-            CDispatcher_SendInfo2Router(e->d->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(e->d->owner,
+                "DCtrl_GcfMsgMgr_Event_ServiceConnectCB(), event BSS_GAP_SERVICE_CONNECT discarded.");
     }
     internStarRec_PAL_free(e);
 }

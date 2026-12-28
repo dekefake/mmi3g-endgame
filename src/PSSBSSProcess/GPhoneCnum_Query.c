@@ -18,8 +18,6 @@ struct GPhoneCnum {
     void (*cb)(void *ctx);
 };
 
-extern char s_ATCNUM[] __asm__("s_0835ab00");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneSrv_Dispatch(void *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 void GPhoneCnum_Done(struct GPhoneCnum *n) __asm__("FUN_081a6240");
@@ -36,7 +34,7 @@ void GPhoneCnum_Query(struct GPhoneCnum *n, struct GPhoneReq *req, unsigned int 
         n->timeout = timeout;
         n->cb = cb;
         n->ctx = ctx;
-        if (GPhoneJob_Start(n->job, s_ATCNUM, delay, 0, timeout, GPhoneCnum_Done, n) != 0)
+        if (GPhoneJob_Start(n->job, "AT+CNUM\r", delay, 0, timeout, GPhoneCnum_Done, n) != 0)
             GPhoneSrv_Dispatch(n->srv, req, 5, 0);
     }
 }

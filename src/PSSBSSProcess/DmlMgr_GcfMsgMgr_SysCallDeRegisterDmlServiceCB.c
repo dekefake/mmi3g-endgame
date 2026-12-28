@@ -24,25 +24,12 @@ struct DmlMgr_deregCtx {
     char service[80];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("FUN_08048134");
-int GCFStruct_AppendIdentFV(void *resp, const char *ident, const char *fmt, ...) __asm__("FUN_08047b84");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_AppendIdentFV(void *resp, const char *ident, const char *fmt, ...) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int DmlMgr_Common_SysCallResp(struct DmlMgr *m, void *resp, const char *name, const char *value) __asm__("FUN_0804bb1c");
-
-extern const char dml_ok[] __asm__("s_0823f644");
-extern const char dml_error[] __asm__("s_0823f650");
-extern const char id_result[] __asm__("s_0823f660");
-extern const char msg_invalidAddr[] __asm__("s_0823fa98");
-extern const char msg_invalidService[] __asm__("s_0823fad8");
-extern const char msg_serviceNotFound[] __asm__("s_0823fb14");
-extern const char msg_deviceNotFound[] __asm__("s_0823fb54");
-extern const char msg_appendFailed[] __asm__("s_0823fb98");
-extern const char msg_sendFailed[] __asm__("s_0823fbfc");
-extern const char msg_respFailed[] __asm__("s_0823fc68");
-extern const char msg_aborted[] __asm__("s_0823fccc");
-extern const char msg_discarded[] __asm__("s_0823fd30");
 
 void DmlMgr_GcfMsgMgr_SysCallDeRegisterDmlServiceCB(void *arg, int status) __asm__("FUN_08049f28");
 
@@ -55,9 +42,9 @@ static int sDmlMgr_RemoveDmlService(struct DmlMgr *m, const char *addr, const ch
     unsigned int used;
 
     if (addr == 0)
-        CDispatcher_SendError2Router(m->owner, msg_invalidAddr);
+        CDispatcher_SendError2Router(m->owner, "sDmlMgr_RemoveDmlService(), invalid parameter \"pDeviceAddr\".");
     else if (service == 0)
-        CDispatcher_SendError2Router(m->owner, msg_invalidService);
+        CDispatcher_SendError2Router(m->owner, "sDmlMgr_RemoveDmlService(), invalid parameter \"pService\".");
     else {
         i = 0;
         while ((i < m->nSvc) & !found) {
@@ -80,9 +67,9 @@ static int sDmlMgr_RemoveDmlService(struct DmlMgr *m, const char *addr, const ch
                 if (used == 1)
                     StarRec_PAL_memset(m->svcTable, 0, sizeof(struct DmlServiceEntry));
             } else
-                CDispatcher_SendError2Router(m->owner, msg_serviceNotFound);
+                CDispatcher_SendError2Router(m->owner, "sDmlMgr_RemoveDmlService(), service not found in sysCallList.");
         } else
-            CDispatcher_SendError2Router(m->owner, msg_deviceNotFound);
+            CDispatcher_SendError2Router(m->owner, "sDmlMgr_RemoveDmlService(), device not found in DmlServiceTable.");
     }
     return found;
 }
@@ -90,7 +77,7 @@ static int sDmlMgr_RemoveDmlService(struct DmlMgr *m, const char *addr, const ch
 void DmlMgr_GcfMsgMgr_SysCallDeRegisterDmlServiceCB(void *arg, int status)
 {
     struct DmlMgr_deregCtx *ctx = arg;
-    const char *result = dml_ok;
+    const char *result = "DML_MGR_OK";
     _Bool ret;
 
     if (ctx == 0)
@@ -103,22 +90,27 @@ void DmlMgr_GcfMsgMgr_SysCallDeRegisterDmlServiceCB(void *arg, int status)
                 DmlMgrDeviceList_Save(ctx->m->devList, ctx->m->path);
             }
             if (ret != 1)
-                result = dml_error;
-            if (GCFStruct_AppendIdentFV(ctx->req, id_result, result) != 0) {
+                result = "DML_MGR_ERROR";
+            if (GCFStruct_AppendIdentFV(ctx->req, "result", result) != 0) {
                 GCFStruct_FreeGCFStruct(ctx->req);
-                CDispatcher_SendError2Router(ctx->m->owner, msg_appendFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DmlMgr_GcfMsgMgr_SysCallDeRegisterDmlServiceCB(), function call GCFStruct_AppendIdentFV() failed");
             } else if (CDispatcher_SendGCFStruct2Router(ctx->m->owner, ctx->req) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DmlMgr_GcfMsgMgr_SysCallDeRegisterDmlServiceCB(), function call CDispatcher_SendGCFStruct2Router() failed");
             else
                 ctx->req = 0;
         } else if (status == 2) {
-            if (DmlMgr_Common_SysCallResp(ctx->m, ctx->req, id_result, dml_error) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+            if (DmlMgr_Common_SysCallResp(ctx->m, ctx->req, "result", "DML_MGR_ERROR") != 0)
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "DmlMgr_GcfMsgMgr_SysCallDeRegisterDmlServiceCB(), function call DmlMgr_Common_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DmlMgr_GcfMsgMgr_SysCallDeRegisterDmlServiceCB(), system call DmlMgr_DeRegisterDmlService aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "DmlMgr_GcfMsgMgr_SysCallDeRegisterDmlServiceCB(), system call DmlMgr_DeRegisterDmlService discarded.");
     }
     if (ctx->req != 0)
         GCFStruct_FreeGCFStruct(ctx->req);

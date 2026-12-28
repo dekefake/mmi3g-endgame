@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int StarRec_PAL_SerialPortClose(void **io) __asm__("FUN_08048af0");
+int StarRec_PAL_SerialPortClose(void **io) __asm__("StarRec_PAL_SerialPortClose");
 
 void closeNetAccessIO(void **io) __asm__("FUN_081545a0");
 

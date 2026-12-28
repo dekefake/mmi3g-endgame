@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct RcssSwDl {
     void *rc;
     int mode;
@@ -19,9 +19,9 @@ struct RcssSwDl {
     char xmodem[0x1b0 - 0x198];
 };
 
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
 int MsgQ_Put(void *q, const void *msg) __asm__("FUN_08159514");
 int bths_process(struct RcssSwDl *s, char *data, int len) __asm__("FUN_08101844");
 void bths_onReceive(void) __asm__("FUN_08101ae0");

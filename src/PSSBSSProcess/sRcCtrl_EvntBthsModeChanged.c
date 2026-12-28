@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct RcCtrl;
 
 int sRcCtrl_EvntModeChanged(struct RcCtrl *rc, void *gcf, int which) __asm__("FUN_08104054");

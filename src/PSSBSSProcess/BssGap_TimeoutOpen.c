@@ -15,10 +15,8 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_userdata[] __asm__("s_08368678");
-extern const char s_timeout[] __asm__("s_0835d98c");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int bt_devClearHandler(void) __asm__("FUN_081e0738");
 int db_deinit(void) __asm__("FUN_081e1d9c");
 int BssGap_CloseSDAP(void) __asm__("FUN_081a9900");
@@ -32,7 +30,7 @@ void BssGap_TimeoutOpen(struct BssGap *g) __asm__("FUN_081b20dc");
 void BssGap_TimeoutOpen(struct BssGap *g)
 {
     if (g != &bssgap) {
-        CDispatcher_SendError2Router(bssgap.owner, s_userdata);
+        CDispatcher_SendError2Router(bssgap.owner, "TimeoutOpen(): invalid userdata.");
         return;
     }
     bt_devClearHandler();
@@ -41,5 +39,5 @@ void BssGap_TimeoutOpen(struct BssGap *g)
     BssGap_CloseBDM();
     BSS_Shutdown();
     BssGap_RemoveRequest(g->openReq->hdr->name);
-    BssGap_RespOpen(s_timeout);
+    BssGap_RespOpen("BSS_GAP_ERROR_TIMEOUT");
 }

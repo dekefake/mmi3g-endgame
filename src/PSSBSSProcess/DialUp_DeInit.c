@@ -6,8 +6,8 @@ struct DialUp {
 };
 
 int DialUp_ProcListDestroy(void **list) __asm__("FUN_08161ca8");
-int GCFMsgMgr_DeInit(void **m) __asm__("FUN_08046d68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFMsgMgr_DeInit(void **m) __asm__("GCFMsgMgr_DeInit");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int DialUp_DeInit(struct DialUp **pp) __asm__("FUN_08161548");
 
 int DialUp_DeInit(struct DialUp **pp)

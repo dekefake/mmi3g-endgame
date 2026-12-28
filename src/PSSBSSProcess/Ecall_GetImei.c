@@ -21,14 +21,11 @@ struct Ecall {
     struct EcallBuf resp;
 };
 
-extern char empty[] __asm__("d_08359f9f+1");
-extern char s_cgsn[] __asm__("s_0835a108");
-
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_IsImeiValid(struct GPhoneSrv *d) __asm__("FUN_0815b40c");
 char *GPhoneSrv_GetImei(struct GPhoneSrv *d) __asm__("FUN_0815b448");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_Complete(struct GPhoneSrv *d, struct GPhoneReq *req, struct EcallBuf *p) __asm__("FUN_0815b8ec");
 void Ecall_SimCmd(struct Ecall *d, struct GPhoneReq *req, char *at) __asm__("FUN_0819fff8") __attribute__((nothrow));
@@ -47,10 +44,10 @@ void Ecall_GetImei(struct Ecall *d, struct GPhoneReq *req)
         StarRec_PAL_strncpy(d->req.arg.buf, imei, a->len);
         d->resp = d->req.arg;
         d->resp.len = 0;
-        if (StarRec_PAL_strcmp(imei, empty) == 0)
+        if (StarRec_PAL_strcmp(imei, "") == 0)
             GPhoneSrv_Dispatch(d->srv, req, 3, 0);
         else
             GPhoneSrv_Complete(d->srv, &d->req, &d->resp);
     } else
-        Ecall_SimCmd(d, req, s_cgsn);
+        Ecall_SimCmd(d, req, "+CGSN");
 }

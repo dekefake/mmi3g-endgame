@@ -12,8 +12,8 @@ int tti_canon(TTYDEV *dev, int nbytes, int *done);
 int tti_raw(TTYDEV *dev, int nbytes, int cnt, int min, int time, int timeout, int *done);
 void tti_unpage(TTYDEV *dev);
 int iochar_pm_activate(TTYDEV *dev, unsigned flags);
-extern int pmd_lock_shared_x(pmd_attr_t *pmd) __asm__("FUN_0823b280");
-extern int pmd_unlock_shared_x(pmd_attr_t *pmd) __asm__("FUN_0823b320");
+extern int pmd_lock_shared_x(pmd_attr_t *pmd) __asm__("pmd_lock_shared");
+extern int pmd_unlock_shared_x(pmd_attr_t *pmd) __asm__("pmd_unlock_shared");
 
 int io_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb)
 {

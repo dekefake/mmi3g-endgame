@@ -11,7 +11,7 @@ struct DialUpProcList {
     struct DialUpProc proc[10];
 };
 
-void *internStarRec_PAL_calloc(int n, int size) __asm__("FUN_08046d14");
+void *internStarRec_PAL_calloc(int n, int size) __asm__("internStarRec_PAL_calloc");
 int DialUp_ProcListCreate(struct DialUpProcList **pl) __asm__("FUN_08161c7c");
 
 int DialUp_ProcListCreate(struct DialUpProcList **pl)

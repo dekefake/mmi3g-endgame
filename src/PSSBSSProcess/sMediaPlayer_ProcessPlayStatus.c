@@ -15,15 +15,12 @@ struct PlayStatus_evt {
     int status;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sMediaPlayer_SendMediaState(struct MediaPlayer *mp) __asm__("FUN_0822f404");
 int sMediaPlayer_ProcessPlayStatus(struct MediaPlayer *mp, struct PlayStatus_evt *evt) __asm__("FUN_0822e288");
 void MediaPlayer_GcfMsgMgr_Event_AvrcpPlayStatusChangedCB(void *arg, int ok) __asm__("FUN_0822e31c");
-
-extern const char msg_badEvtData[] __asm__("s_08397fa0");
-extern const char msg_aborted[] __asm__("s_08397fe0");
 
 int sMediaPlayer_ProcessPlayStatus(struct MediaPlayer *mp, struct PlayStatus_evt *evt)
 {
@@ -32,7 +29,7 @@ int sMediaPlayer_ProcessPlayStatus(struct MediaPlayer *mp, struct PlayStatus_evt
     if (mp == 0)
         ret = 5;
     else if (evt == 0) {
-        CDispatcher_SendError2Router(mp->owner, msg_badEvtData);
+        CDispatcher_SendError2Router(mp->owner, "sMediaPlayer_ProcessPlayStatus(), invalid parameter \"pEvtData\".");
         ret = 5;
     } else if (mp->closing == 0) {
         switch (evt->status) {
@@ -72,7 +69,8 @@ void MediaPlayer_GcfMsgMgr_Event_AvrcpPlayStatusChangedCB(void *arg, int ok)
         if (ok == 1)
             sMediaPlayer_ProcessPlayStatus(evt->mp, evt);
         else
-            CDispatcher_SendInfo2Router(evt->mp->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(evt->mp->owner,
+                "MediaPlayer_GcfMsgMgr_Event_AvrcpPlayStatusChangedCB(), event BSS_EVENT_AVRCPKEYINDICATION aborted.");
     }
     internStarRec_PAL_free(evt);
 }

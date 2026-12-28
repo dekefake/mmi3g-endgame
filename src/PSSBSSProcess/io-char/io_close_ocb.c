@@ -7,7 +7,7 @@
 void unblock_all(resmgr_context_t *ctp, RESMGR_OCB_T *ocb);
 int tcflush_dev(TTYDEV *dev, int queue);
 int tte(resmgr_context_t *ctp, int code, unsigned flags, void *handle);
-void timer_queue(TTYDEV *dev) __asm__("FUN_08232980");
+void timer_queue(TTYDEV *dev);
 
 int io_close_ocb(resmgr_context_t *ctp, void *reserved, RESMGR_OCB_T *ocb)
 {

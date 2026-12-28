@@ -5,14 +5,12 @@ struct ObjectAccessCore {
     void *mutex;
 };
 
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
 int Unidb_GetTable(void *db, const char *sql, char ***res, int *rows, int *cols, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeTable(char **res) __asm__("FUN_080b4ef8");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
-
-extern const char oa_sqlDevGroupCountAll[] __asm__("s_0828158c");
 
 int ObjectAccessCore_DevGroup_GetCount(struct ObjectAccessCore *core, int *count) __asm__("FUN_08073e9c");
 
@@ -33,7 +31,7 @@ int ObjectAccessCore_DevGroup_GetCount(struct ObjectAccessCore *core, int *count
     else if (StarRec_PAL_MutexWait(core->mutex) != 0)
         ret = 7;
     else {
-        if (Unidb_GetTable(core->db, oa_sqlDevGroupCountAll, &res, &rows, &cols, &err) != 0) {
+        if (Unidb_GetTable(core->db, "select COUNT(*) from DEVGROUP;", &res, &rows, &cols, &err) != 0) {
             ret = 8;
             ObjectAccessCore_FreeResult(&err);
         } else {

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "sdpde.h"
 #include "btstack.h"
-
-extern unsigned char sdp_classIdList[] __asm__("d_08386dfc");
-extern unsigned char sdp_versionList[] __asm__("d_08386df4");
 
 int bt_l2PsmRegister(struct bt_l2Psm *p) __asm__("FUN_08227918");
 void bt_sdpL2Event(void) __asm__("FUN_081f9f14");
@@ -11,6 +9,14 @@ void bt_putBE32(unsigned char *p, unsigned int v) __asm__("FUN_081ea0ec");
 void dl_append(struct dl *h, struct dl *n) __asm__("FUN_081ea116");
 
 int bt_sdpInit(void) __asm__("FUN_081f8ac4");
+
+const unsigned char sdp_versionList[] __asm__("d_08386df4") = {
+    SDP_SEQ(6), SDP_U16(0x0100), SDP_U16(0x0101)
+};
+
+const unsigned char sdp_classIdList[] __asm__("d_08386dfc") = {
+    SDP_SEQ(3), SDP_UUID16(0x1000)
+};
 
 int bt_sdpInit(void)
 {

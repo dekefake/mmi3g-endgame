@@ -18,8 +18,6 @@ struct Iphone {
     char ind[4];
 };
 
-extern char s_empty[] __asm__("d_08359863+1");
-
 int GPhoneSrv_GetCalls(struct GPhoneSrv *d, struct GPhoneSrvLine **out) __asm__("FUN_0815b9e2");
 int GPhoneInd_GetValue(void *ind, unsigned int n) __asm__("FUN_08167ae4");
 int GPhoneSrv_SetLine(struct GPhoneSrv *d, int idx, const char *number, unsigned int type, const char *name) __asm__("FUN_0815c270");
@@ -40,7 +38,7 @@ void Iphone_IndCall(struct Iphone *h, unsigned int n, int a, int v)
             if (lines[1].state == 7)
                 GPhoneSrv_SetLine(h->srv, 1, lines[1].text, lines[1].type, lines[1].name);
             else
-                GPhoneSrv_SetLine(h->srv, 1, s_empty, 0, s_empty);
+                GPhoneSrv_SetLine(h->srv, 1, "", 0, "");
             GPhoneSrv_SetLineState(g->srv, 1, 4);
         } else
             GPhoneSrv_SetLineState(h->srv, 1, 0);

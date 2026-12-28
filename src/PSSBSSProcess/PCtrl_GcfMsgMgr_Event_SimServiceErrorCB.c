@@ -15,22 +15,15 @@ struct PCtrl_SimServiceErrorEvent {
     int error;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPCtrl_GetInstBySvcType(struct PCtrl *pc, int type, struct PCtrl_Inst **pp) __asm__("FUN_0814032c");
 int PCtrl_PhoneDisconnected_Event(struct PCtrl *pc, struct PCtrl_Inst *inst) __asm__("FUN_08146ba0");
 int sPCtrl_Disconnect(struct PCtrl *pc, struct PCtrl_Inst *inst, int type, int *out) __asm__("FUN_08140394");
 int PCtrl_BSSServiceDisconnected_Call(struct PCtrl *pc, int handle, int reason, int ok) __asm__("FUN_0814525c");
 void PCtrlDump(struct PCtrl *pc) __asm__("FUN_081414bc");
 void PCtrl_GcfMsgMgr_Event_SimServiceErrorCB(void *pEvt, int cmd) __asm__("FUN_08143210");
-
-extern const char msg_seServiceCfg[] __asm__("s_083396bc");
-extern const char msg_sePhoneDisc[] __asm__("s_08339714");
-extern const char msg_seDisconnect[] __asm__("s_08339768");
-extern const char msg_seNoSap[] __asm__("s_083397b0");
-extern const char msg_seAborted[] __asm__("s_08339830");
-extern const char msg_seDiscarded[] __asm__("s_08339880");
 
 void PCtrl_GcfMsgMgr_Event_SimServiceErrorCB(void *pEvt, int cmd)
 {
@@ -48,26 +41,32 @@ void PCtrl_GcfMsgMgr_Event_SimServiceErrorCB(void *pEvt, int cmd)
             sPCtrl_GetInstBySvcType(e->pc, 3, &inst);
             if (inst != 0) {
                 if (inst->service == 0) {
-                    CDispatcher_SendError2Router(e->pc->owner, msg_seServiceCfg);
+                    CDispatcher_SendError2Router(e->pc->owner,
+                        "PCtrl_GcfMsgMgr_Event_SimServiceErrorCB(), invalid parameter \"pInstData->pServiceCfg\".");
                     PCtrlDump(e->pc);
                 } else {
                     handle = inst->gapHandle;
                     if (PCtrl_PhoneDisconnected_Event(e->pc, inst) != 0)
-                        CDispatcher_SendError2Router(e->pc->owner, msg_sePhoneDisc);
+                        CDispatcher_SendError2Router(e->pc->owner,
+                            "PCtrl_GcfMsgMgr_Event_SimServiceErrorCB(), PCtrl_PhoneDisconnected_Event() failed.");
                     err = sPCtrl_Disconnect(e->pc, inst, 3, &out);
                     if (err != 0)
-                        CDispatcher_SendError2Router(e->pc->owner, msg_seDisconnect);
+                        CDispatcher_SendError2Router(e->pc->owner,
+                            "PCtrl_GcfMsgMgr_Event_SimServiceErrorCB(), sPCtrl_Disconnect() failed.");
                     if (e->error == 1)
                         reason = 2;
                     if (PCtrl_BSSServiceDisconnected_Call(e->pc, handle, reason, err == 0) == 0)
                         inst->gapHandle = -1;
                 }
             } else
-                CDispatcher_SendInfo2Router(e->pc->owner, msg_seNoSap);
+                CDispatcher_SendInfo2Router(e->pc->owner,
+                    "PCtrl_GcfMsgMgr_Event_SimServiceErrorCB(), event SIMSERVICE_EV_ERROR will be ignored, because no SAP phone instance was found.");
         } else if (cmd == 2)
-            CDispatcher_SendInfo2Router(e->pc->owner, msg_seAborted);
+            CDispatcher_SendInfo2Router(e->pc->owner,
+                "PCtrl_GcfMsgMgr_Event_SimServiceErrorCB(), event SIMSERVICE_EV_ERROR aborted.");
         else
-            CDispatcher_SendInfo2Router(e->pc->owner, msg_seDiscarded);
+            CDispatcher_SendInfo2Router(e->pc->owner,
+                "PCtrl_GcfMsgMgr_Event_SimServiceErrorCB(), event SIMSERVICE_EV_ERROR discarded.");
     }
     internStarRec_PAL_free(e);
 }

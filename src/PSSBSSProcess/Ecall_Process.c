@@ -65,7 +65,7 @@ enum EcallCode {
 
 struct EcallMap {
     int key;
-    int val;
+    void (*val)();
 };
 
 struct EcallUrc {
@@ -78,21 +78,14 @@ typedef void (*EcallUrcFn)(struct Ecall *d, char **line, int *status);
 
 extern const struct EcallMap ecall_reqMap[] __asm__("d_083b5664");
 extern const struct EcallMap ecall_cmdMap[] __asm__("d_083b55dc");
-extern const struct EcallMap ecall_cmd2Map[] __asm__("d_083b55cc");
-extern const struct EcallMap ecall_cmd3Map[] __asm__("d_083b55bc");
-extern const struct EcallUrc ecall_urcs[] __asm__("d_083b567c");
-extern const char s_ecall_connect[] __asm__("d_0835a1f4");
-extern const char s_ecall_ping[] __asm__("d_0835a1fc");
-extern const char s_ecall_wake[] __asm__("d_08359fa4");
-extern const char s_ecall_at[] __asm__("d_08359f68");
 
 int Ecall_MapLookup(int key, const struct EcallMap *m) __asm__("FUN_0819f1c0");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_ReadLine(struct GPhoneSrv *d, char **line, int *len, int ch) __asm__("FUN_0815b488");
@@ -115,6 +108,51 @@ int GPhoneSrv_FlushChannel(struct GPhoneSrv *d, unsigned int ch) __asm__("FUN_08
 const char *GPhoneJob_GetId(struct GPhoneJob *j) __asm__("FUN_081673e0");
 int GPhoneSrv_AddLine(struct GPhoneSrv *d, const char *text, int *out) __asm__("FUN_0815c1c0");
 int Ecall_Process(struct Ecall *d, struct GPhoneReq *req) __asm__("FUN_081a11bc");
+
+void Ecall_DataRead() __asm__("FUN_081a0400");
+
+struct EcallMap ecall_cmd3Map[] __asm__("d_083b55bc") = {
+    { 100, Ecall_DataRead },
+    { 0 },
+};
+
+void Ecall_DataWrite() __asm__("FUN_081a0314");
+
+struct EcallMap ecall_cmd2Map[] __asm__("d_083b55cc") = {
+    { 99, Ecall_DataWrite },
+    { 0 },
+};
+
+void Ecall_UrcChld() __asm__("FUN_081a0560");
+void Ecall_UrcCiev() __asm__("FUN_081a057c");
+void Ecall_UrcCind() __asm__("FUN_081a0598");
+void Ecall_UrcClcc() __asm__("FUN_081a05b4");
+void Ecall_UrcCmeError() __asm__("FUN_081a09f0");
+void Ecall_UrcCops() __asm__("FUN_081a083c");
+void Ecall_UrcCreg() __asm__("FUN_081a0888");
+void Ecall_UrcCsq() __asm__("FUN_081a0904");
+void Ecall_UrcBusy() __asm__("FUN_081a0500");
+void Ecall_UrcError() __asm__("FUN_081a096c");
+void Ecall_UrcNoCarrier() __asm__("FUN_081a0bc8");
+void Ecall_UrcNoDialtone() __asm__("FUN_081a0c74");
+void Ecall_UrcOk() __asm__("FUN_081a0cd4");
+
+struct EcallUrc ecall_urcs[] __asm__("d_083b567c") = {
+    { "+CHLD:", Ecall_UrcChld },
+    { "+CIEV:", Ecall_UrcCiev },
+    { "+CIND:", Ecall_UrcCind },
+    { "+CLCC:", Ecall_UrcClcc },
+    { "+CME ERROR:", Ecall_UrcCmeError },
+    { "+COPS:", Ecall_UrcCops },
+    { "+CREG:", Ecall_UrcCreg },
+    { "+CSQ:", Ecall_UrcCsq },
+    { "BUSY", Ecall_UrcBusy },
+    { "ERROR", Ecall_UrcError },
+    { "NO CARRIER", Ecall_UrcNoCarrier },
+    { "NO DIALTONE", Ecall_UrcNoDialtone },
+    { "OK", Ecall_UrcOk },
+    { 0 },
+};
 
 static void Ecall_HandleReq(struct Ecall *d, struct GPhoneReq *req)
 {
@@ -292,7 +330,7 @@ static void Ecall_ReadLines(struct Ecall *d)
                 if (r->u.buf.pos != 0) {
                     char pat[8];
 
-                    memcpy(pat, s_ecall_connect, sizeof pat);
+                    memcpy(pat, "CONNECT", sizeof pat);
                     i = 0;
                     n = r->u.buf.pos;
                     if (d->matched == 0)
@@ -351,15 +389,15 @@ static void Ecall_Poll(struct Ecall *d)
         const char *ping;
 
         d->retries++;
-        ping = s_ecall_ping;
+        ping = "[AT TIMEOUT]";
         GPhoneSrv_SendData(d->srv, 15, &ping, 14);
         if (GPhoneJob_GetState(d->job2) == 4)
-            GPhoneSrv_Write(d->srv, s_ecall_wake, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
         GPhoneJob_Finish(job, 2, 100);
         if (d->retries > 9)
             GPhoneSrv_SetSimState(d->srv, 6);
         else if (GPhoneJob_GetState(d->job2) == 0)
-            GPhoneJob_Start(d->job2, s_ecall_at, 5000, 0, 2000, 0, 0);
+            GPhoneJob_Start(d->job2, "AT\r", 5000, 0, 2000, 0, 0);
         else
             GPhoneJob_Trigger(d->job2);
         GPhoneSrv_FlushChannel(d->srv, d->ch);

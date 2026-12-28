@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "cvc.h"
 
-void *internStarRec_PAL_malloc(unsigned int size) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void *internStarRec_PAL_malloc(unsigned int size) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int audio_sink_register(struct cvc_dev *sink) __asm__("FUN_081efeb8");
 int audio_sink_enable(struct cvc_dev *sink, int mask) __asm__("FUN_081eff24");
 int bt_coreRegister(struct cvc_core *r, unsigned char flags) __asm__("FUN_081ea5f8");

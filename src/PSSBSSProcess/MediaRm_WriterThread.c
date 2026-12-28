@@ -1,9 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "mediarm_io.h"
 
-int StarRec_PAL_SemaWait(void *s) __asm__("FUN_08047dd0");
-int resmgr_msgread(struct resmgr_context *ctp, void *msg, int size, int offset) __asm__("FUN_08047238");
-int MsgReply(int rcvid, int status, const void *msg, int size) __asm__("FUN_08049110");
+int StarRec_PAL_SemaWait(void *s) __asm__("StarRec_PAL_SemaWait");
+int resmgr_msgread(struct resmgr_context *ctp, void *msg, int size, int offset) __asm__("resmgr_msgread");
+int MsgReply(int rcvid, int status, const void *msg, int size) __asm__("MsgReply");
 
 void *MediaRm_WriterThread(void *arg) __asm__("FUN_081fee8c");
 

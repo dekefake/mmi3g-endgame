@@ -16,7 +16,7 @@ struct simap_evCfg {
     void (*cb)(void *p, int a);
 };
 
-extern void *simap_appCtx __asm__("d_083d3548");
+void *simap_appCtx __asm__("d_083d3548");
 
 struct simap_h *simap_hAlloc(void) __asm__("FUN_081d8190");
 void simap_hFree(struct simap_h *h) __asm__("FUN_081d81f8");
@@ -36,6 +36,8 @@ int simap_evCbClear(void *h) __asm__("FUN_08211830");
 int simap_ioctl(struct simap_h *h, struct simap_req2 *req) __asm__("FUN_08211c58");
 struct simap_h *simap_evOpen(void *a, struct simap_evCfg *cfg) __asm__("FUN_08211d08");
 int simap_evClose(struct simap_h *h) __asm__("FUN_08211d50");
+
+void (*simap_evCb)(void *p, int a) __asm__("d_083d3544");
 
 int simap_setAppCtx(void *ctx)
 {

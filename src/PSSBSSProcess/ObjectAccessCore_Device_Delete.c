@@ -5,27 +5,22 @@ struct ObjectAccessCore {
     void *mutex;
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 int Unidb_Exec(void *db, const char *sql, char **err) __asm__("FUN_080b46d4");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
 int ObjectAccessCore_Device_IsExisting(struct ObjectAccessCore *core, int id) __asm__("FUN_08074aa0");
-
-extern const char oa_emptySql[] __asm__("d_0828195b+1");
-extern const char oa_sqlDeviceDelete[] __asm__("s_08281e68");
 
 int ObjectAccessCore_Device_Delete(struct ObjectAccessCore *core, int id) __asm__("FUN_08074b0c");
 
 int ObjectAccessCore_Device_Delete(struct ObjectAccessCore *core, int id)
 {
-    char sql[512];
     char *err = 0;
     int ret = 4;
 
-    sql[0] = oa_emptySql[0];
-    memset(sql + 1, 0, sizeof(sql) - 1);
+    char sql[512] = "";
     if (core == 0)
         ret = 4;
     else if (core->f4 == 0)
@@ -35,7 +30,7 @@ int ObjectAccessCore_Device_Delete(struct ObjectAccessCore *core, int id)
     else {
         ret = ObjectAccessCore_Device_IsExisting(core, id);
         if (ret == 1) {
-            StarRec_PAL_sprintf(sql, oa_sqlDeviceDelete, id);
+            StarRec_PAL_sprintf(sql, "delete from DEVICE where (DEVICE_PID=%d);", id);
             if (Unidb_Exec(core->db, sql, &err) != 0) {
                 ret = 8;
                 ObjectAccessCore_FreeResult(&err);

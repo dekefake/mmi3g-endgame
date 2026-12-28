@@ -84,7 +84,6 @@ struct smlc_target {
 #define rxTarget ((struct smlc_cfg *)smlc.auth)
 
 extern struct smlc_cfg smlc_targets __asm__("d_083d4b80");
-extern const char s_textPlain[] __asm__("d_082e3af0");
 
 int smlc_SendItemStatus(void *cmd) __asm__("FUN_080d9660");
 int smlc_SendStatus(void *cmd, unsigned short status) __asm__("FUN_080d9734");
@@ -421,7 +420,7 @@ static int smlc_OnCmd(struct smlc_rxCmd *d)
                 else if (d->meta != 0 && d->meta->mtype.len != 0)
                     smlc.itemType = d->meta->mtype.data;
                 else
-                    smlc.itemType = s_textPlain;
+                    smlc.itemType = "";
             }
             if (smlc.cb->mode == 1) {
                 if (rxItem->tgt != 0) {

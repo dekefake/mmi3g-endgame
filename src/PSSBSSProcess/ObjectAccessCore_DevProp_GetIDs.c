@@ -5,30 +5,25 @@ struct ObjectAccessCore {
     void *mutex;
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 void Unidb_FreeTable(char **res) __asm__("FUN_080b4ef8");
 int ObjectAccessCore_QueryTable(struct ObjectAccessCore *core, const char *sql, char ***res, int *rows)
     __asm__("FUN_08079aac");
 int ObjectAccessCore_GetIDs(struct ObjectAccessCore *core, char **res, int rows, int *ids) __asm__("FUN_08079b48");
 int ObjectAccessCore_Device_IsExisting(struct ObjectAccessCore *core, int id) __asm__("FUN_08074aa0");
 
-extern const char oa_emptySql[] __asm__("d_08281e92+2");
-extern const char oa_sqlDevPropIDs[] __asm__("s_082821dc");
-
 int ObjectAccessCore_DevProp_GetIDs(struct ObjectAccessCore *core, int device, int *ids, int *count)
     __asm__("FUN_08074d08");
 
 int ObjectAccessCore_DevProp_GetIDs(struct ObjectAccessCore *core, int device, int *ids, int *count)
 {
-    char sql[512];
     char **res = 0;
     int ret;
 
-    sql[0] = oa_emptySql[0];
-    memset(sql + 1, 0, sizeof(sql) - 1);
+    char sql[512] = "";
     if (core == 0)
         ret = 4;
     else if (count == 0)
@@ -40,7 +35,7 @@ int ObjectAccessCore_DevProp_GetIDs(struct ObjectAccessCore *core, int device, i
     else {
         ret = ObjectAccessCore_Device_IsExisting(core, device);
         if (ret == 1) {
-            StarRec_PAL_sprintf(sql, oa_sqlDevPropIDs, device);
+            StarRec_PAL_sprintf(sql, "select DEVICE_PROPERTY_PID from DEVICE_PROPERTY where (DEVICE_SID=%d);", device);
             ret = ObjectAccessCore_QueryTable(core, sql, &res, count);
             if (ret == 1) {
                 if (*count > 0)

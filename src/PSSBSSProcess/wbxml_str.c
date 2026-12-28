@@ -5,6 +5,8 @@ unsigned short bt_os_strlen(const char *s) __asm__("FUN_081d5cac");
 unsigned char bt_os_strcmp(const char *a, const char *b) __asm__("FUN_081d5c94");
 
 void wbxml_StrSetUInt(struct wbxml_in *s, unsigned int v) __asm__("FUN_080da144");
+struct wbxml_glob wbxml_g __asm__("d_083d4550");
+
 void wbxml_StrSetUInt(struct wbxml_in *s, unsigned int v)
 {
     char *d = s->data;

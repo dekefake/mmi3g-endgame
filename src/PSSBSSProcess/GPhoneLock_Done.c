@@ -20,7 +20,7 @@ struct GPhoneLock {
     struct GPhoneReq *req;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneSrv_Complete(void *d, struct GPhoneReq *req, void *p) __asm__("FUN_0815b8ec");
 int GPhoneSrv_Dispatch(void *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 

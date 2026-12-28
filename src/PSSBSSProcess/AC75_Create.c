@@ -80,11 +80,7 @@ struct AC75 {
     char at1b44[0x1bb4 - 0x1b44];
 };
 
-extern char *ac75_init_list[] __asm__("d_083a0907+74333");
-extern char *ac75_sms_list[] __asm__("d_083a0907+74305");
-extern char s_P001_AC75[] __asm__("s_08355d34");
-
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneTask_Init(struct GPhoneTaskList *l, struct GPhoneTask *tasks, int count,
                     int (*getState)(int id, int *state), int (*notify)(int id, int event)) __asm__("FUN_0816337c");
 int GPhoneJob_QueryState(int id, int *state) __asm__("FUN_0816740c");
@@ -125,6 +121,13 @@ void AC75_SetSimMode() __asm__("FUN_081684c0");
 int GPhoneSrv_SetNumber(struct GPhoneSrv *s, const char *number, int a, int b, int c) __asm__("FUN_0815bb38");
 
 int AC75_Create(struct AC75 *d, struct GPhoneSrv *srv, struct AC75Cfg *cfg) __asm__("FUN_0816e364");
+
+char *ac75_sms_list[] __asm__("d_083b2b48") = {
+    "AT\r", "ATE0\r", "AT+CMEE=1\r", "AT+CMER=0,0,0,0\r", "AT^SCFG=\"URC/Ringline\",\"off\"\r",
+    "AT+CSCS=\"UCS2\"\r", 0
+};
+
+char *ac75_init_list[] __asm__("d_083b2b64") = { "AT\r" };
 
 int AC75_Create(struct AC75 *h, struct GPhoneSrv *srv, struct AC75Cfg *cfg)
 {
@@ -220,7 +223,7 @@ int AC75_Create(struct AC75 *h, struct GPhoneSrv *srv, struct AC75Cfg *cfg)
         GPhoneInd_SetCallback(d->ind, 11, AC75_SetActivity);
         GPhoneInd_SetCallback(d->ind, 12, AC75_SetParam18);
         GPhoneInd_SetCallback(d->ind, 13, AC75_SetSimMode);
-        if (GPhoneSrv_SetNumber(d->srv, s_P001_AC75, 3, 3, 48) != 0)
+        if (GPhoneSrv_SetNumber(d->srv, "P001:AC75", 3, 3, 48) != 0)
             ret = -513;
         d->open = 1;
     }

@@ -12,7 +12,7 @@ struct smlt {
 };
 
 int obex_stop(void *o) __asm__("FUN_081e323c");
-void StarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void StarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 int smlt_Free(struct smlt *t) __asm__("FUN_080b3ce8");
 

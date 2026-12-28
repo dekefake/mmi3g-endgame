@@ -12,7 +12,7 @@ struct sPhone {
     int fieldEcc;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
 void sPhone_ResetPeikerFrame(struct sPhone *p) __asm__("FUN_081202f8");
 
 void sPhone_ResetPeikerFrame(struct sPhone *p)

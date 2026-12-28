@@ -19,15 +19,8 @@ struct BssGapIoConfig {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_bdmPath[] __asm__("s_0835d11c");
-extern const char s_eo_msg[] __asm__("s_08367a58");
-extern const char s_eo_ud[] __asm__("s_08367a80");
-extern const char s_eo_startup[] __asm__("s_08367aa4");
-extern const char s_ob_open[] __asm__("s_08367acc");
-extern const char s_eo_open[] __asm__("s_08367af0");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int BSS_Startup(void) __asm__("FUN_081a8c98");
 int BSS_Shutdown(void) __asm__("FUN_081a8d0c");
 void *io_open(const char *path, void *config) __asm__("FUN_081d8018");
@@ -47,9 +40,9 @@ static int HCIOpenBDM(struct BssGap *g)
     } else {
         cfg.callback = BssGap_BDMHCIEventCB;
         cfg.ctx = g;
-        g->bdm = io_open(s_bdmPath, &cfg);
+        g->bdm = io_open("/dev/bt/bdm/dev0", &cfg);
         if (g->bdm == 0)
-            CDispatcher_SendError2Router(g->owner, s_ob_open);
+            CDispatcher_SendError2Router(g->owner, "HCIOpenBDM(): _io_open() failed.");
         else {
             g->bdmRefs++;
             ok = 1;
@@ -63,21 +56,21 @@ void BssGap_ExecHCIOpen(struct BssMsg *m)
     struct BssGap *g;
 
     if (m == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_eo_msg);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecHCIOpen(): invalid message handle.");
         return;
     }
     g = m->arg;
     if (g != &bssgap) {
-        CDispatcher_SendError2Router(bssgap.owner, s_eo_ud);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecHCIOpen(): invalid userdata.");
         return;
     }
     if (BSS_Startup() == 0)
-        CDispatcher_SendError2Router(g->owner, s_eo_startup);
+        CDispatcher_SendError2Router(g->owner, "ExecHCIOpen(): BSS_Startup() failed.");
     else if (HCIOpenBDM(g))
         return;
     else {
         BSS_Shutdown();
-        CDispatcher_SendError2Router(bssgap.owner, s_eo_open);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecHCIOpen(): HCIOpenBDM() failed.");
     }
-    BssGap_RespSendHCICommand(s_GAP_ERROR_DEFAULT, 0);
+    BssGap_RespSendHCICommand("BSS_GAP_ERROR_DEFAULT", 0);
 }

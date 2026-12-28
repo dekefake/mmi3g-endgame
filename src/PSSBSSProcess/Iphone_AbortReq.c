@@ -17,9 +17,6 @@ struct Iphone {
     char indJob[4];
 };
 
-extern char s_escCr[] __asm__("d_08359863+9");
-extern char s_08359870[] __asm__("s_08359870");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneJob_Finish(void *j, int result, unsigned int delay) __asm__("FUN_08167340");
 int GPhoneSrv_Write(struct GPhoneSrv *d, const char *buf, int ch) __asm__("FUN_0815c9bc");
@@ -32,9 +29,9 @@ void Iphone_AbortReq(struct Iphone *d, struct GPhoneReq *r)
 {
     if (r->arg == d->cur) {
         if (GPhoneJob_GetState(d->job) == 3) {
-            GPhoneSrv_Write(d->srv, s_escCr, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
             if (GPhoneJob_GetState(d->indJob) == 0
-                && FUN_081672e4(d->indJob, s_08359870, 5000, 0, 2000, 0, 0) != 0)
+                && FUN_081672e4(d->indJob, "AT+CIND?\r", 5000, 0, 2000, 0, 0) != 0)
                 GPhoneSrv_Dispatch(d->srv, r, 5, 0);
         } else
             GPhoneJob_Finish(d->job, 1, 0);

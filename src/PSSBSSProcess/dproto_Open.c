@@ -24,12 +24,23 @@ struct dproto {
     struct dproto_ops ops;
 };
 
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 void dproto_Event(void) __asm__("FUN_080ae9e4");
 
-extern const struct dproto_drv dproto_drivers[] __asm__("d_0839f498+4");
-
 int dproto_Open(struct dproto *h, const char *name, int type, int f8, int f12) __asm__("FUN_080ae574");
+
+void smlp_InitOps() __asm__("FUN_080b1bb4");
+void fbusTransport_InitOps() __asm__("FUN_080c2688");
+void fbusl2cTransport_InitOps() __asm__("FUN_080c18d8");
+void rawlp_GetOps() __asm__("FUN_080aeaa4");
+
+struct dproto_drv dproto_drivers[] __asm__("d_0839f49c") = {
+    { "IrMC vCard driver", 0, smlp_InitOps },
+    { "Nokia FBUS driver", 1, fbusTransport_InitOps },
+    { "Nokia FBUS L2CAP driver", 2, fbusl2cTransport_InitOps },
+    { "SyncML driver", 5, rawlp_GetOps },
+    { "", -1 },
+};
 
 static int sDproto_GetOps(struct dproto_ops *ops, int type)
 {

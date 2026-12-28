@@ -51,11 +51,10 @@ struct smlt_timer {
     char pad0[8];
     struct smlt *t;
     void (*fn)(void *ev);
+    char pad10[8];
 };
 
-extern struct smlt_timer smlt_timer __asm__("d_083b7c18");
-extern const char s_SYNCML_SYNC[] __asm__("s_082d2fe0");
-extern const char s_SYNCML_DM[] __asm__("s_082d2fec");
+struct smlt_timer smlt_timer __asm__("d_083b7c18");
 
 int obex_putStr(void *o, unsigned char id, const void *data, unsigned short len) __asm__("FUN_081e3f14");
 int obex_srvRequest(void *o, unsigned char op, int body, int more) __asm__("FUN_081e32a8");
@@ -78,9 +77,9 @@ void smltObex_Event(struct smlt_obexEv *ev)
     switch (ev->type) {
     case 1:
         if (t->cfg->mode & 3)
-            obex_putStr(t->obex, 70, s_SYNCML_SYNC, 11);
+            obex_putStr(t->obex, 70, "SYNCML-SYNC", 11);
         else
-            obex_putStr(t->obex, 70, s_SYNCML_DM, 9);
+            obex_putStr(t->obex, 70, "SYNCML-DM", 9);
         r = obex_srvRequest(t->obex, 0, 0, 0);
         t->connected = 2;
         t->retries = 0;

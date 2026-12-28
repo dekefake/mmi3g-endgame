@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 void Sms_PrependChar(char c, char *buf, unsigned int size) __asm__("FUN_0815aaf0");
 
 void Sms_PrependChar(char c, char *buf, unsigned int size)

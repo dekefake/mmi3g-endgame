@@ -1,7 +1,7 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gremotectrl.h"
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GRemoteCtrl_LinkInit(void *link, void *cfg) __asm__("FUN_08114b94");
 int GRemoteCtrl_LinkDeInit(void *link) __asm__("FUN_08114bdc");
 int RcssSwDl_Done(struct GRemoteCtrl *rc) __asm__("FUN_0810006c");

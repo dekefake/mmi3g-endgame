@@ -7,6 +7,8 @@ int opp_register(int handle) __asm__("FUN_0820ff10");
 
 int opp_init(void *cfg) __asm__("FUN_081de58c");
 
+int opp_active __asm__("d_083b6dec") = 0;
+
 int opp_init(void *cfg)
 {
     int ret = 0;

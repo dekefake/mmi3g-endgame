@@ -14,9 +14,6 @@ struct Mot {
     char infoseq[4];
 };
 
-extern char s_cpas[] __asm__("s_08358bf0");
-extern char *Mot_InfoCmds[] __asm__("d_083b2c05+0x215f");
-
 int GPhoneSrv_GetActivity(struct GPhoneSrv *d) __asm__("FUN_0815b346");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
@@ -34,6 +31,10 @@ void Mot_InfoSeqDone(struct Mot *h) __asm__("FUN_081909ac");
 
 void Mot_InitSeqDone(struct Mot *h) __asm__("FUN_08190a20");
 
+char *Mot_InfoCmds[] __asm__("d_083b4d64") = {
+    "AT+CSCS=\"UCS2\"\r", "AT+CLIP=1\r", "AT+CCWA=1\r", "AT+NREC=0\r", 0
+};
+
 void Mot_InitSeqDone(struct Mot *h)
 {
     int act = GPhoneSrv_GetActivity(h->srv);
@@ -43,7 +44,7 @@ void Mot_InitSeqDone(struct Mot *h)
         GPhoneInd_QueryCIND(h->ind, 1, 400, 3000);
         FUN_081a23e0(h->clcc, 1, 300, 3000, 0);
         FUN_081a2c18(h->cops, 1);
-        GPhoneAtReq_Set(h->cpas, 1, 300, 3000, s_cpas);
+        GPhoneAtReq_Set(h->cpas, 1, 300, 3000, "AT+CPAS\r");
         if (act == 1) {
             FUN_081a3048(h->f6d4, 0, 150, 3000);
         } else {

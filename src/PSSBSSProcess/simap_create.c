@@ -5,6 +5,8 @@ struct simap *simap_create(void) __asm__("FUN_08211334");
 int simap_dispatch(void *q) __asm__("FUN_08211884");
 int simap_queueAdd(void *q, int (*fn)(void *q)) __asm__("FUN_08225a4c");
 
+int simap_count __asm__("d_083b73c4") = 0;
+
 static inline struct simap *simap_alloc(void)
 {
     unsigned int i;

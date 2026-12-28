@@ -17,9 +17,7 @@ struct Psc {
     int f49c;
 };
 
-extern const char s_atd[] __asm__("d_08357c70");
-
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
 int GPhoneTask_GetCurrent(void *l, struct PscJob **out) __asm__("FUN_08163820");
 int GPhoneTask_Remove(void *l, struct PscJob *job, unsigned int delay) __asm__("FUN_08163518");
 int PscJob_GetCb(struct PscJob *job, void (**cb)(struct Psc *d, unsigned int status)) __asm__("FUN_081a19a8");
@@ -36,9 +34,9 @@ void Psc_UrcConnect(struct Psc *d, char **p, int *status)
     GPhoneTask_GetCurrent(d->tasks, &job);
     if (job != 0) {
         if (job->at != 0)
-            r = StarRec_PAL_strncmp(s_atd, job->at->cmd, 3);
+            r = StarRec_PAL_strncmp("ATD", job->at->cmd, 3);
         else
-            r = StarRec_PAL_strncmp(s_atd, job->cmd, 3);
+            r = StarRec_PAL_strncmp("ATD", job->cmd, 3);
         if (r == 0)
             dial = 1;
         if (dial == 1) {

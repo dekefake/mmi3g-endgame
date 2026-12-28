@@ -34,4 +34,4 @@ int db_save(void) __asm__("FUN_081e1358");
 
 
 int bt_devAdd(const char *addr, void *info, const char *name, unsigned state, struct bt_cod cod, int flag, int replace) __asm__("FUN_081e19ac");
-extern const char bt_emptyName[] __asm__("d_08386934");
+#define bt_emptyName ""

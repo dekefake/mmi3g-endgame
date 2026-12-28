@@ -47,57 +47,20 @@ struct VCParser {
     unsigned char *keyFilter;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int GCFStruct_CreateEvnt(void *dest, const char *name, void **gcf) __asm__("FUN_08048ab8");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int GCFStruct_FreeFV(void *list) __asm__("FUN_080484b4");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendStringListFV(void *list, const char *s) __asm__("FUN_08046a3c");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int GCFStruct_CreateEvnt(void *dest, const char *name, void **gcf) __asm__("GCFStruct_CreateEvnt");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int GCFStruct_FreeFV(void *list) __asm__("GCFStruct_FreeFV");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendStringListFV(void *list, const char *s) __asm__("GCFStruct_AppendStringListFV");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
 int VCardToken_toStr(int v, const char **out) __asm__("FUN_080626fc");
 int VCardProperty_toStr(int v, const char **out) __asm__("FUN_08062718");
 int DA_Append_VCProperty_ParamList(struct DataAccess *m, unsigned int type, void *data, struct VCParseResult *res,
                                    void *gcf) __asm__("FUN_08067eb8");
-
-extern const char msg_noEventDest[] __asm__("s_0826d038");
-extern const char msg_badType[] __asm__("s_0826d07c");
-extern const char msg_badKey[] __asm__("s_0826d0bc");
-extern const char msg_noParser[] __asm__("s_0826d0fc");
-extern const char msg_noResult[] __asm__("s_0826d140");
-extern const char msg_typeString[] __asm__("s_0826d184");
-extern const char msg_keyString[] __asm__("s_0826d1e0");
-extern const char str_evDeviceData[] __asm__("s_0826d23c");
-extern const char msg_createEvnt[] __asm__("s_0826d258");
-extern const char id_value[] __asm__("s_0826d2a0");
-extern const char msg_initList[] __asm__("s_0826d2a8");
-extern const char id_type[] __asm__("s_0826d2f0");
-extern const char msg_appendType[] __asm__("s_0826d2f8");
-extern const char id_complete[] __asm__("s_0826d354");
-extern const char msg_appendComplete[] __asm__("s_0826d360");
-extern const char id_key[] __asm__("d_0826d3bc");
-extern const char msg_appendKey[] __asm__("s_0826d3c0");
-extern const char msg_paramList[] __asm__("s_0826d41c");
-extern const char msg_appendList[] __asm__("s_0826d478");
-extern const char str_confidential[] __asm__("s_0826d4d4");
-extern const char str_private[] __asm__("s_0826d4e4");
-extern const char str_public[] __asm__("s_0826d4ec");
-extern const char msg_postOffice[] __asm__("s_0826d4f4");
-extern const char msg_extendAdr[] __asm__("s_0826d538");
-extern const char msg_street[] __asm__("s_0826d57c");
-extern const char msg_locality[] __asm__("s_0826d5bc");
-extern const char msg_region[] __asm__("s_0826d5fc");
-extern const char msg_postalCode[] __asm__("s_0826d63c");
-extern const char msg_country[] __asm__("s_0826d680");
-extern const char msg_orgName[] __asm__("s_0826d6c0");
-extern const char msg_orgUnit1[] __asm__("s_0826d700");
-extern const char msg_orgUnit2[] __asm__("s_0826d744");
-extern const char msg_orgUnit3[] __asm__("s_0826d788");
-extern const char msg_orgUnit4[] __asm__("s_0826d7cc");
-extern const char msg_appendFV[] __asm__("s_0826d810");
-extern const char msg_sendFailed[] __asm__("s_0826d868");
 
 int DataAccess_DeviceData_VCEntryEvent(struct DataAccess *m, void *data, unsigned int type, unsigned int key,
                                        int complete, int unused, struct VCParser *parser) __asm__("FUN_08068744");
@@ -118,193 +81,230 @@ int DataAccess_DeviceData_VCEntryEvent(struct DataAccess *m, void *data, unsigne
         ret = 1;
     else if (m->eventDest == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noEventDest);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_DeviceData_VCEntryEvent(), no valid eventDestination.");
     } else if (type > 3) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_DeviceData_VCEntryEvent(), invalid enum [eventType].");
     } else if (key > 40) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badKey);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_DeviceData_VCEntryEvent(), invalid enum [eventKey].");
     } else if (parser == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noParser);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_DeviceData_VCEntryEvent(), invalid Ptr [pParserObject].");
     } else if (&parser->result == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noResult);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_DeviceData_VCEntryEvent(), invalid Ptr [pParseResult].");
     } else if (VCardToken_toStr(type, &typeStr) == 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_typeString);
+        CDispatcher_SendError2Router(m->owner,
+            "DataAccess_DeviceData_VCEntryEvent(), function call DataAccess_vcParserTypeString() failed.");
     } else if (VCardProperty_toStr(key, &keyStr) == 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_keyString);
+        CDispatcher_SendError2Router(m->owner,
+            "DataAccess_DeviceData_VCEntryEvent(), function call DataAccess_vcParserKeyString() failed.");
     } else if (filter = parser->keyFilter, filter[key] != 0) {
-        if (GCFStruct_CreateEvnt(m->eventDest, str_evDeviceData, &gcf) != 0) {
+        if (GCFStruct_CreateEvnt(m->eventDest, "DATA_ACCESS_EV_DEVICEDATA", &gcf) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_createEvnt);
+            CDispatcher_SendError2Router(m->owner,
+                "DataAccess_DeviceData_VCEntryEvent(), GCFStruct_CreateEvnt() failed.");
         } else {
             res = &parser->result;
-            if (GCFStruct_InitListFV(&list, id_value) != 0) {
+            if (GCFStruct_InitListFV(&list, "value") != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_initList);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_DeviceData_VCEntryEvent(), GCFStruct_InitListFV() failed.");
             }
-            if (GCFStruct_AppendStringFV(gcf, id_type, typeStr) != 0) {
+            if (GCFStruct_AppendStringFV(gcf, "type", typeStr) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_appendType);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_DeviceData_VCEntryEvent(): function call GCFStruct_AppendStringFV(type) failed.");
                 GCFStruct_FreeGCFStruct(gcf);
             }
-            if (GCFStruct_AppendIntFV(gcf, id_complete, complete) != 0) {
+            if (GCFStruct_AppendIntFV(gcf, "complete", complete) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_appendComplete);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_DeviceData_VCEntryEvent(): function call GCFStruct_AppendIntFV(complete) failed.");
                 GCFStruct_FreeGCFStruct(gcf);
             }
-            if (GCFStruct_AppendStringFV(gcf, id_key, keyStr) != 0) {
+            if (GCFStruct_AppendStringFV(gcf, "key", keyStr) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_appendKey);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_DeviceData_VCEntryEvent(): function call GCFStruct_AppendStringFV(key) failed.");
                 GCFStruct_FreeGCFStruct(gcf);
             }
             if (DA_Append_VCProperty_ParamList(m, type, data, res, gcf) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_paramList);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_DeviceData_VCEntryEvent(), function call DA_Append_VCProperty_ParamList failed.");
             }
             switch (key) {
             case 2:
                 if (GCFStruct_AppendStringListFV(list, res->bday) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_appendList);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                 }
                 break;
             case 3:
                 if (GCFStruct_AppendStringListFV(list, res->name0) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_appendList);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->name1) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_appendList);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->name2) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_appendList);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->name3) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_appendList);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->name4) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_appendList);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                 }
                 break;
             case 4:
                 if (GCFStruct_AppendStringListFV(list, res->tel) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_appendList);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                 }
                 break;
             case 6:
                 if (res->enc0 == 1 || res->enc1 == 1 || res->enc2 == 1) {
                     if (GCFStruct_AppendStringListFV(list, res->value) != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_appendList);
+                        CDispatcher_SendError2Router(m->owner,
+                            "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                     }
                 } else {
                     if (GCFStruct_AppendStringListFV(list, res->fn0) != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_appendList);
+                        CDispatcher_SendError2Router(m->owner,
+                            "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                     }
                     if (GCFStruct_AppendStringListFV(list, res->fn1) != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_appendList);
+                        CDispatcher_SendError2Router(m->owner,
+                            "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                     }
                     if (GCFStruct_AppendStringListFV(list, res->fn2) != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_appendList);
+                        CDispatcher_SendError2Router(m->owner,
+                            "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                     }
                     if (GCFStruct_AppendStringListFV(list, res->fn3) != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_appendList);
+                        CDispatcher_SendError2Router(m->owner,
+                            "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                     }
                     if (GCFStruct_AppendStringListFV(list, res->fn4) != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_appendList);
+                        CDispatcher_SendError2Router(m->owner,
+                            "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                     }
                 }
                 break;
             case 7:
             case 8:
                 if (res->cls == 3) {
-                    if (GCFStruct_AppendStringListFV(list, str_confidential) != 0) {
+                    if (GCFStruct_AppendStringListFV(list, "CONFIDENTIAL") != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_appendList);
+                        CDispatcher_SendError2Router(m->owner,
+                            "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                     }
                 } else if (res->cls == 2) {
-                    if (GCFStruct_AppendStringListFV(list, str_private) != 0) {
+                    if (GCFStruct_AppendStringListFV(list, "PRIVATE") != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_appendList);
+                        CDispatcher_SendError2Router(m->owner,
+                            "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                     }
                 } else if (res->cls == 1) {
-                    if (GCFStruct_AppendStringListFV(list, str_public) != 0) {
+                    if (GCFStruct_AppendStringListFV(list, "PUBLIC") != 0) {
                         ret = 1;
-                        CDispatcher_SendError2Router(m->owner, msg_appendList);
+                        CDispatcher_SendError2Router(m->owner,
+                            "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                     }
                 }
                 break;
             case 10:
                 if (GCFStruct_AppendStringListFV(list, res->postOffice) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_postOffice);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), append [postOffice] failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->extendAdr) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_extendAdr);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), append [extendAdr] failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->street) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_street);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), append [street] failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->locality) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_locality);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), append [locality] failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->region) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_region);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), append [region] failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->postalCode) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_postalCode);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), append [postalCode] failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->country) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_country);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), append [country] failed.");
                 }
                 break;
             case 12:
                 if (GCFStruct_AppendStringListFV(list, res->orgName) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_orgName);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), append org.[name] failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->orgUnit1) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_orgUnit1);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), append org.[unit1] failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->orgUnit2) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_orgUnit2);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), append org.[unit2] failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->orgUnit3) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_orgUnit3);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), append org.[unit3] failed.");
                 }
                 if (GCFStruct_AppendStringListFV(list, res->orgUnit4) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_orgUnit4);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), append org.[unit4] failed.");
                 }
                 break;
             case 14:
                 if (GCFStruct_AppendStringListFV(list, res->note) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_appendList);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                 }
                 break;
             case 5: case 9: case 11: case 13: case 15: case 16: case 17: case 18: case 19: case 20: case 21:
@@ -312,19 +312,22 @@ int DataAccess_DeviceData_VCEntryEvent(struct DataAccess *m, void *data, unsigne
             case 33: case 34: case 35: case 36:
                 if (GCFStruct_AppendStringListFV(list, res->value) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_appendList);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(), function call GCFStruct_AppendStringListFV() failed.");
                 }
                 break;
             }
             if (GCFStruct_AppendFV(gcf, list) != 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_appendFV);
+                CDispatcher_SendError2Router(m->owner,
+                    "DataAccess_DeviceData_VCEntryEvent(): function call GCFStruct_AppendFV(value) failed.");
                 GCFStruct_FreeFV(list);
             }
             if (send == 1) {
                 if (CDispatcher_SendGCFStruct2Router(m->owner, gcf) != 0) {
                     ret = 1;
-                    CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DataAccess_DeviceData_VCEntryEvent(): function call CDispatcher_SendGCFStruct2Router() failed.");
                     GCFStruct_FreeGCFStruct(gcf);
                 }
             } else {

@@ -29,18 +29,9 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_inval_comp[] __asm__("s_0836989c");
-extern const char s_inval_call[] __asm__("s_083698c8");
-extern const char s_busy[] __asm__("s_083698f4");
-extern const char s_open_busy[] __asm__("s_08369920");
-extern const char s_reset[] __asm__("s_08369950");
-extern const char s_create[] __asm__("s_08369990");
-extern const char s_hci[] __asm__("s_083699b8");
-extern const char s_sendmsg[] __asm__("s_083699f0");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
@@ -60,23 +51,23 @@ int BssGap_CallCloseCB(struct BssGap *g, void *req)
 
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallCloseCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(g->owner, s_inval_call);
+        CDispatcher_SendError2Router(g->owner, "CallCloseCB(): invalid system call handle.");
     else if (g->closeReq != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallCloseCB(): system call already busy.");
         BssGap_BusyCommon(req);
     } else if (g->openReq != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_open_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallCloseCB(): system call BSS_GAP_Open busy.");
         BssGap_BusyCommon(req);
     } else if (g->resetOngoing != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_reset);
+        CDispatcher_SendInfo2Router(g->owner, "CallCloseCB(): stack reset ongoing caused by HCI fatal error .");
         BssGap_BusyCommon(req);
     } else if (BSS_CreateResp(req, &g->closeReq, BssGap_TimeoutClose, g, 30, &g->closeTimer) == 0)
-        CDispatcher_SendError2Router(g->owner, s_create);
+        CDispatcher_SendError2Router(g->owner, "CallCloseCB(): BSS_CreateResp() failed.");
     else if (g->state == 1) {
-        CDispatcher_SendError2Router(g->owner, s_hci);
-        BssGap_RespClose(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallCloseCB(): BSS openend via BSS_GAP_SendHCICommand.");
+        BssGap_RespClose("BSS_GAP_ERROR_DEFAULT");
     } else if (g->connCount > 0) {
         for (i = 0; i < bssgap.svcCount; i++)
             if (bssgap.svcList[i].used != 0)
@@ -85,8 +76,8 @@ int BssGap_CallCloseCB(struct BssGap *g, void *req)
         g->closeMsg.arg = g;
         g->closeMsg.fn = BssGap_ExecClose;
         if (BSS_SendMsg(&g->closeMsg) == 0) {
-            CDispatcher_SendError2Router(g->owner, s_sendmsg);
-            BssGap_RespClose(s_GAP_ERROR_DEFAULT);
+            CDispatcher_SendError2Router(g->owner, "CallCloseCB(): BSS_SendMsg() failed.");
+            BssGap_RespClose("BSS_GAP_ERROR_DEFAULT");
         }
     }
     BSS_Unlock();

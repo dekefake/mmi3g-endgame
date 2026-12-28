@@ -32,7 +32,7 @@ struct AppleIphone {
 
 struct AppleIphoneMap {
     int key;
-    int val;
+    void (*val)();
 };
 
 struct AppleIphoneUrc {
@@ -44,14 +44,10 @@ typedef void (*AppleIphoneReqFn)(struct AppleIphone *d, struct GPhoneReq *req);
 
 extern const struct AppleIphoneMap appleiphone_reqMap[] __asm__("d_083b545c");
 extern const struct AppleIphoneMap appleiphone_cmdMap[] __asm__("d_083b5394");
-extern const struct AppleIphoneUrc appleiphone_urcs[] __asm__("d_083b547c");
-extern const char s_appleiphone_ping[] __asm__("d_08359ee8");
-extern const char s_appleiphone_wake[] __asm__("d_08359c2c");
-extern const char s_appleiphone_at[] __asm__("d_08359c30");
 
 int AppleIphone_MapLookup(int key, const struct AppleIphoneMap *m) __asm__("FUN_0819c250");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneSrv_GetSimState(struct GPhoneSrv *d) __asm__("FUN_0815b3aa");
 int GPhoneSrv_ReadLine(struct GPhoneSrv *d, char **line, int *len, int ch) __asm__("FUN_0815b488");
@@ -73,6 +69,77 @@ const char *GPhoneJob_GetId(struct GPhoneJob *j) __asm__("FUN_081673e0");
 int GPhoneSrv_AddLine(struct GPhoneSrv *d, const char *text, int *out) __asm__("FUN_0815c1c0");
 
 int AppleIphone_Process(struct AppleIphone *d, struct GPhoneReq *req) __asm__("FUN_0819ee18");
+
+void AppleIphone_UrcBrsf() __asm__("FUN_0819d4e4");
+void AppleIphone_UrcBsir() __asm__("FUN_0819d534");
+void AppleIphone_UrcBtrh() __asm__("FUN_0819d594");
+void AppleIphone_UrcCbc() __asm__("FUN_0819d6cc");
+void AppleIphone_UrcCcwa() __asm__("FUN_0819d718");
+void AppleIphone_UrcInfo() __asm__("FUN_0819e734");
+void AppleIphone_UrcCgsn() __asm__("FUN_0819d7a8");
+void AppleIphone_UrcChld() __asm__("FUN_0819d7ec");
+void AppleIphone_UrcCiev() __asm__("FUN_0819d808");
+void AppleIphone_UrcCind() __asm__("FUN_0819d824");
+void AppleIphone_UrcClcc() __asm__("FUN_0819d840");
+void AppleIphone_UrcClip() __asm__("FUN_0819dbdc");
+void AppleIphone_UrcCmeError() __asm__("FUN_0819e4dc");
+void AppleIphone_UrcError() __asm__("FUN_0819e43c");
+void AppleIphone_UrcCnum() __asm__("FUN_0819dc6c");
+void AppleIphone_UrcCops() __asm__("FUN_0819dd08");
+void AppleIphone_UrcCpas() __asm__("FUN_0819dd54");
+void AppleIphone_UrcCpbr() __asm__("FUN_0819ddbc");
+void AppleIphone_UrcCpbs() __asm__("FUN_0819def4");
+void AppleIphone_UrcCreg() __asm__("FUN_0819df20");
+void AppleIphone_UrcCsq() __asm__("FUN_0819df9c");
+void AppleIphone_UrcCscs() __asm__("FUN_0819e004");
+void AppleIphone_UrcBlacklisted() __asm__("FUN_0819e3dc");
+void AppleIphone_UrcBusy() __asm__("FUN_0819e37c");
+void AppleIphone_UrcDelayed() __asm__("FUN_0819e31c");
+void AppleIphone_UrcNoAnswer() __asm__("FUN_0819e5f8");
+void AppleIphone_UrcNoCarrier() __asm__("FUN_0819e658");
+void AppleIphone_UrcNoDialtone() __asm__("FUN_0819e6d4");
+void AppleIphone_UrcOk() __asm__("FUN_0819e240");
+void AppleIphone_UrcPrompt() __asm__("FUN_0819e750");
+void AppleIphone_UrcRing() __asm__("FUN_0819e770");
+
+struct AppleIphoneUrc appleiphone_urcs[] __asm__("d_083b547c") = {
+    { "+BRSF:", AppleIphone_UrcBrsf },
+    { "+BSIR:", AppleIphone_UrcBsir },
+    { "+BTRH:", AppleIphone_UrcBtrh },
+    { "+CBC:", AppleIphone_UrcCbc },
+    { "+CCWA:", AppleIphone_UrcCcwa },
+    { "+CGMI:", AppleIphone_UrcInfo },
+    { "+CGMM:", AppleIphone_UrcInfo },
+    { "+CGMR:", AppleIphone_UrcInfo },
+    { "+CGSN:", AppleIphone_UrcCgsn },
+    { "+CHLD:", AppleIphone_UrcChld },
+    { "+CIEV:", AppleIphone_UrcCiev },
+    { "+CIMI:", AppleIphone_UrcInfo },
+    { "+CIND:", AppleIphone_UrcCind },
+    { "+CLCC:", AppleIphone_UrcClcc },
+    { "+CLIP:", AppleIphone_UrcClip },
+    { "+CME ERROR:", AppleIphone_UrcCmeError },
+    { "+CMS ERROR:", AppleIphone_UrcError },
+    { "+CNUM", AppleIphone_UrcCnum },
+    { "+COPS:", AppleIphone_UrcCops },
+    { "+CPAS:", AppleIphone_UrcCpas },
+    { "+CPBR:", AppleIphone_UrcCpbr },
+    { "+CPBS:", AppleIphone_UrcCpbs },
+    { "+CREG:", AppleIphone_UrcCreg },
+    { "+CSQ:", AppleIphone_UrcCsq },
+    { "+CSCS:", AppleIphone_UrcCscs },
+    { "BLACKLISTED", AppleIphone_UrcBlacklisted },
+    { "BUSY", AppleIphone_UrcBusy },
+    { "DELAYED", AppleIphone_UrcDelayed },
+    { "ERROR", AppleIphone_UrcError },
+    { "NO ANSWER", AppleIphone_UrcNoAnswer },
+    { "NO CARRIER", AppleIphone_UrcNoCarrier },
+    { "NO DIALTONE", AppleIphone_UrcNoDialtone },
+    { "OK", AppleIphone_UrcOk },
+    { "> ", AppleIphone_UrcPrompt },
+    { "RING", AppleIphone_UrcRing },
+    { 0 },
+};
 
 static void AppleIphone_HandleReq(struct AppleIphone *d, struct GPhoneReq *req)
 {
@@ -187,15 +254,15 @@ static void AppleIphone_Poll(struct AppleIphone *d)
         const char *ping;
 
         d->retries++;
-        ping = s_appleiphone_ping;
+        ping = "[AT TIMEOUT]";
         GPhoneSrv_SendData(d->srv, 15, &ping, 14);
         if (GPhoneJob_GetState(d->job2) == 4)
-            GPhoneSrv_Write(d->srv, s_appleiphone_wake, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
         GPhoneJob_Finish(job, 2, 100);
         if (d->retries > 9)
             GPhoneSrv_SetSimState(d->srv, 6);
         else if (GPhoneJob_GetState(d->job2) == 0)
-            GPhoneJob_Start(d->job2, s_appleiphone_at, 5000, 0, 2000, 0, 0);
+            GPhoneJob_Start(d->job2, "AT+CIND?\r", 5000, 0, 2000, 0, 0);
         else
             GPhoneJob_Trigger(d->job2);
         GPhoneSrv_FlushChannel(d->srv, d->ch);

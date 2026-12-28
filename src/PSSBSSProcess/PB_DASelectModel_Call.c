@@ -22,27 +22,17 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sPB_DASelectModel_callDataComposeFunc(void *pCallGCFStruct, void *pData) __asm__("FUN_0805a77c");
 int sPB_DASelectModel_respDataDecompFunc(void *pRespGCFStruct, struct PBResp *pResp) __asm__("FUN_0805a82c");
-
-extern const char d_0825213b[] __asm__("d_0825213b");
-extern const char msg_badModelData[] __asm__("s_08254374");
-extern const char str_sysCall[] __asm__("s_082543b4");
-extern const char msg_tooLong[] __asm__("s_082543c4");
-extern const char msg_initFailed[] __asm__("s_08254418");
-extern const char msg_notSupported[] __asm__("s_08254468");
-extern const char msg_failed[] __asm__("s_0825449c");
-extern const char msg_timeout[] __asm__("s_082544e4");
-extern const char msg_sendFailed[] __asm__("s_0825452c");
 
 int PB_DASelectModel_Call(struct PB *m, void *pPhoneModelData) __asm__("FUN_0805a60c");
 
@@ -50,42 +40,45 @@ int PB_DASelectModel_Call(struct PB *m, void *pPhoneModelData)
 {
     int ret = 1;
     struct SysCallResp sc = {0};
-    char name[64];
+    char name[64] = "";
     struct PBResp resp;
     struct PBReq req;
 
-    name[0] = d_0825213b[1];
-    memset(name + 1, 0, sizeof(name) - 1);
     if (m != 0) {
         if (pPhoneModelData == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badModelData);
-        else if (StarRec_PAL_strlen(m->prefix) + StarRec_PAL_strlen(str_sysCall) > 63)
-            CDispatcher_SendError2Router(m->owner, msg_tooLong);
+            CDispatcher_SendError2Router(m->owner, "PB_DASelectModel_Call(), invalid parameter \"pPhoneModelData\".");
+        else if (StarRec_PAL_strlen(m->prefix) + StarRec_PAL_strlen("_SelectModel") > 63)
+            CDispatcher_SendError2Router(m->owner,
+                "PB_DASelectModel_Call(), system call name for <data access>__SelectModel too long.");
         else {
             StarRec_PAL_strcpy(name, m->prefix);
-            StarRec_PAL_strcat(name, str_sysCall);
+            StarRec_PAL_strcat(name, "_SelectModel");
             req.owner = m->owner;
             resp.owner = m->owner;
             req.info = pPhoneModelData;
             resp.result = 0;
             if (SysCallMgr_InitSysCallRespData(&sc, m->router, name, &req, sPB_DASelectModel_callDataComposeFunc,
                                                &resp, sPB_DASelectModel_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(m->owner, msg_initFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "PB_DASelectModel_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 switch (SysCallMgr_Send(m->sysCallMgr, &sc, 10)) {
                 case 0:
                     if (resp.result == 1)
                         ret = 0;
                     else if (resp.result == 2)
-                        CDispatcher_SendInfo2Router(m->owner, msg_notSupported);
+                        CDispatcher_SendInfo2Router(m->owner, "PB_DASelectModel_Call(), phone model not supported.");
                     else
-                        CDispatcher_SendError2Router(m->owner, msg_failed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "PB_DASelectModel_Call(), system call <data access>_SelectModel failed.");
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(m->owner, msg_timeout);
+                    CDispatcher_SendError2Router(m->owner,
+                        "PB_DASelectModel_Call(), system call <data access>_SelectModel timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "PB_DASelectModel_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

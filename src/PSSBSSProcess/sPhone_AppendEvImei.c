@@ -4,10 +4,8 @@ struct PhoneEvent {
     const char *data;
 };
 
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int sPhone_AppendEvImei(void *gcf, struct PhoneEvent *ev) __asm__("FUN_081387dc");
-
-extern const char id_data[] __asm__("s_08319654");
 
 int sPhone_AppendEvImei(void *gcf, struct PhoneEvent *ev)
 {
@@ -17,7 +15,7 @@ int sPhone_AppendEvImei(void *gcf, struct PhoneEvent *ev)
         ret = 2;
     else if (ev == 0)
         ret = 2;
-    else if (GCFStruct_AppendStringFV(gcf, id_data, ev->data) != 0)
+    else if (GCFStruct_AppendStringFV(gcf, "data", ev->data) != 0)
         ret = 1;
     return ret;
 }

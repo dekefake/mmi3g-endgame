@@ -24,33 +24,14 @@ struct OATypeEntry {
 };
 
 extern const char oa_zero[] __asm__("d_082717bc");
-extern const struct OAOpenOpts oa_openOpts __asm__("d_082717bc+64");
-extern const struct OATypeEntry oa_types[4] __asm__("d_08271af2+2");
-extern const char fmt_busyTimeout[] __asm__("s_08271808");
-extern const char msg_recreated[] __asm__("s_0827181c");
-extern const char msg_incompatible[] __asm__("s_08271880");
-extern const char msg_cannotOpen[] __asm__("s_082718e4");
-extern const char msg_paramError[] __asm__("s_08271940");
-extern const char msg_memError[] __asm__("s_08271994");
-extern const char msg_alreadyOpen[] __asm__("s_082719e8");
-extern const char msg_openFailed[] __asm__("s_08271a18");
-extern const char msg_compressing[] __asm__("s_08271a5c");
-extern const char msg_compressFailed[] __asm__("s_08271a8c");
-extern const char msg_getVersion[] __asm__("s_08271b14");
-extern const char fmt_version[] __asm__("s_08271b6c");
-extern const char str_default[] __asm__("s_08271bb0");
-extern const char msg_groupAdd[] __asm__("s_08271bb8");
-extern const char msg_groupGetID[] __asm__("s_08271c10");
-extern const char msg_typeAdd[] __asm__("s_08271c6c");
-extern const char msg_typeGetID[] __asm__("s_08271cc4");
-extern const char msg_typeInvalid[] __asm__("s_08271d20");
-extern const char msg_checkFailed[] __asm__("s_08271d64");
+extern const struct OAOpenOpts oa_openOpts __asm__("d_082717fc");
+extern const struct OATypeEntry oa_types[4] __asm__("d_08271af4");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-void *memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08047040");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+void *memcpy(void *d, const void *s, unsigned int n) __asm__("memcpy");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int prvObjectAccessCore_Open(void *db, const char *path, const char *opts, struct OAOpenOpts o) __asm__("FUN_0807a04c");
 int prvObjectAccessCore_TraceOn(void *db, void *file) __asm__("FUN_08079724");
 int prvObjectAccessCore_Compress(void *db) __asm__("FUN_0807951c");
@@ -73,42 +54,49 @@ int ObjectAccess_Open(struct OA *const self)
     o = oa_openOpts;
     ret = 4;
     if (self != 0) {
-        StarRec_PAL_sprintf(opts, fmt_busyTimeout, self->busyTimeout);
+        StarRec_PAL_sprintf(opts, "BUSY_TIMEOUT=%d\n", self->busyTimeout);
         ret = prvObjectAccessCore_Open(self->db, self->path, opts, o);
         switch (ret) {
         case 15:
-            CDispatcher_SendError2Router(self->owner, msg_recreated);
+            CDispatcher_SendError2Router(self->owner,
+                "ObjectAccess_Open(), DB integrity-check failed: the database was deleted and recreated from scratch");
             ret = 1;
             break;
         case 9:
-            CDispatcher_SendError2Router(self->owner, msg_incompatible);
+            CDispatcher_SendError2Router(self->owner,
+                "ObjectAccess_Open(), function call ObjectAccessCore_Open() failed, database file is incompatible.");
             break;
         case 5:
-            CDispatcher_SendError2Router(self->owner, msg_cannotOpen);
+            CDispatcher_SendError2Router(self->owner,
+                "ObjectAccess_Open(), function call ObjectAccessCore_Open() failed, cannot open database.");
             break;
         case 4:
-            CDispatcher_SendError2Router(self->owner, msg_paramError);
+            CDispatcher_SendError2Router(self->owner,
+                "ObjectAccess_Open(), function call ObjectAccessCore_Open() failed, parameter error.");
             break;
         case 6:
-            CDispatcher_SendError2Router(self->owner, msg_memError);
+            CDispatcher_SendError2Router(self->owner,
+                "ObjectAccess_Open(), function call ObjectAccessCore_Open() failed, memory error.");
             break;
         case 14:
-            CDispatcher_SendInfo2Router(self->owner, msg_alreadyOpen);
+            CDispatcher_SendInfo2Router(self->owner, "ObjectAccess_Open(), database already opened.");
             break;
         case 1:
             break;
         default:
-            CDispatcher_SendError2Router(self->owner, msg_openFailed);
+            CDispatcher_SendError2Router(self->owner,
+                "ObjectAccess_Open(), function call ObjectAccessCore_Open() failed.");
             break;
         }
         if (ret == 1) {
             if (self->trace != 0)
                 prvObjectAccessCore_TraceOn(self->db, self->traceFile);
             if (self->compress != 0) {
-                CDispatcher_SendInfo2Router(self->owner, msg_compressing);
+                CDispatcher_SendInfo2Router(self->owner, "ObjectAccess_Open(), performing DB compression.");
                 if (prvObjectAccessCore_Compress(self->db) != 1) {
                     ret = 7;
-                    CDispatcher_SendError2Router(self->owner, msg_compressFailed);
+                    CDispatcher_SendError2Router(self->owner,
+                        "ObjectAccess_Open(), function call ObjectAccessCore_Compress() failed.");
                 }
             }
             if (ret == 1) {
@@ -128,23 +116,27 @@ int ObjectAccess_Open(struct OA *const self)
                 else {
                     if (prvObjectAccessCore_GetVersion(self->db, ver) != 1) {
                         fail = 1;
-                        CDispatcher_SendError2Router(self->owner, msg_getVersion);
+                        CDispatcher_SendError2Router(self->owner,
+                            "sObjectAccess_ConsistencyCheck(), function call ObjectAccessCore_GetVersion() failed.");
                     } else {
                         msg[0] = oa_zero[0];
                         memset(msg + 1, 0, sizeof(msg) - 1);
-                        StarRec_PAL_sprintf(msg, fmt_version, ver[0], ver[1], ver[2]);
+                        StarRec_PAL_sprintf(msg, "Object Access service component, file version of database=%d.%d.%d.",
+                            ver[0], ver[1], ver[2]);
                         CDispatcher_SendInfo2Router(self->owner, msg);
                     }
                     if (!fail) {
-                        r = ObjectAccessCore_DevGroup_GetID(self->db, str_default, &group);
+                        r = ObjectAccessCore_DevGroup_GetID(self->db, "default", &group);
                         if (r == 10) {
-                            if (ObjectAccessCore_DevGroup_Add(self->db, str_default, &group) != 1) {
+                            if (ObjectAccessCore_DevGroup_Add(self->db, "default", &group) != 1) {
                                 fail = 1;
-                                CDispatcher_SendError2Router(self->owner, msg_groupAdd);
+                                CDispatcher_SendError2Router(self->owner,
+                                    "sObjectAccess_ConsistencyCheck(), function call ObjectAccessCore_DevGroup_Add() failed.");
                             }
                         } else if (r != 1) {
                             fail = 1;
-                            CDispatcher_SendError2Router(self->owner, msg_groupGetID);
+                            CDispatcher_SendError2Router(self->owner,
+                                "sObjectAccess_ConsistencyCheck(), function call ObjectAccessCore_DevGroup_GetID() failed.");
                         }
                         if (!fail) {
                             i = 0;
@@ -153,14 +145,17 @@ int ObjectAccess_Open(struct OA *const self)
                                 if (r == 10) {
                                     if (ObjectAccessCore_ObjType_Add(self->db, types[i].id, types[i].name) != 1) {
                                         fail = 1;
-                                        CDispatcher_SendError2Router(self->owner, msg_typeAdd);
+                                        CDispatcher_SendError2Router(self->owner,
+                                            "sObjectAccess_ConsistencyCheck(), function call ObjectAccessCore_ObjType_Add() failed.");
                                     }
                                 } else if (r != 1) {
                                     fail = 1;
-                                    CDispatcher_SendError2Router(self->owner, msg_typeGetID);
+                                    CDispatcher_SendError2Router(self->owner,
+                                        "sObjectAccess_ConsistencyCheck(), function call ObjectAccessCore_ObjType_GetID() failed.");
                                 } else if (types[i].id != type) {
                                     fail = 1;
-                                    CDispatcher_SendError2Router(self->owner, msg_typeInvalid);
+                                    CDispatcher_SendError2Router(self->owner,
+                                        "sObjectAccess_ConsistencyCheck(), invalid ID of object type record.");
                                 }
                                 i++;
                             } while (!fail && i < 4);
@@ -169,7 +164,8 @@ int ObjectAccess_Open(struct OA *const self)
                 }
                 if (fail) {
                     ret = 7;
-                    CDispatcher_SendError2Router(self->owner, msg_checkFailed);
+                    CDispatcher_SendError2Router(self->owner,
+                        "ObjectAccess_Open(), function call sObjectAccess_ConsistencyCheck() failed.");
                 }
             }
         }

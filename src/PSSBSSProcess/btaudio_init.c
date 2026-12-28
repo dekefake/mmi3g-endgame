@@ -1,6 +1,19 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btaudio.h"
 
+void *btaudio_ctx __asm__("d_083b708c") = 0;
+
+void StarRec_HexCodecEncode();
+void StarRec_HexCodecDecode();
+
+void *btaudio_codecs[] __asm__("d_083b7090") = {
+    "CODEC_HEX", StarRec_HexCodecEncode, StarRec_HexCodecDecode, 0, 0, 0
+};
+
+int btaudio_sbcReady __asm__("d_083b70a8") = 0;
+
+int btaudio_avdtpReady __asm__("d_083b70ac") = 0;
+
 int btaudio_init(void *ctx)
 {
     int ret = 0;

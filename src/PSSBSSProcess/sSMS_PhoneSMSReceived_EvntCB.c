@@ -11,24 +11,15 @@ struct SMS_receivedEvnt {
     int index;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void *, int)) __asm__("FUN_08047d7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void *, int)) __asm__("GCFMsgMgr_InsertEvent");
 int PhoneSmsStorage_fromStr(const char *s, int *out) __asm__("FUN_08097a9c");
 void SMS_GcfMsgMgr_Event_PhoneSMSReceivedCB(void *pCtx, int cmd) __asm__("FUN_08091928");
-
-extern const char msg_noEvnt[] __asm__("s_082b1ebc");
-extern const char key_index[] __asm__("s_082b1f00");
-extern const char msg_getIntegerFailed[] __asm__("s_082b1f08");
-extern const char key_storage[] __asm__("s_082b1f54");
-extern const char msg_getIdentifierFailed[] __asm__("s_082b1f5c");
-extern const char msg_storageIdFailed[] __asm__("s_082b1fac");
-extern const char msg_mallocFailed[] __asm__("s_082b1ff8");
-extern const char msg_insertFailed[] __asm__("s_082b2038");
 
 int sSMS_PhoneSMSReceived_EvntCB(struct SMS *m, void *ev) __asm__("FUN_08099d60");
 
@@ -44,19 +35,22 @@ int sSMS_PhoneSMSReceived_EvntCB(struct SMS *m, void *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noEvnt);
-    } else if (GCFStruct_GetInteger(ev, key_index, &index) != 0) {
+        CDispatcher_SendError2Router(m->owner, "sSMS_PhoneSMSReceived_EvntCB(), invalid parameter \"pEvntGCFStruct\".");
+    } else if (GCFStruct_GetInteger(ev, "index", &index) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_getIntegerFailed);
-    } else if (GCFStruct_GetIdentifier(ev, key_storage, &ident) != 0) {
+        CDispatcher_SendError2Router(m->owner,
+            "sSMS_PhoneSMSReceived_EvntCB(), function call GCFStruct_GetInteger() failed");
+    } else if (GCFStruct_GetIdentifier(ev, "storage", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_getIdentifierFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sSMS_PhoneSMSReceived_EvntCB(), function call GCFStruct_GetIdentifier() failed");
     } else if (PhoneSmsStorage_fromStr(ident, &storage) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_storageIdFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sSMS_PhoneSMSReceived_EvntCB(), function call SMS_PhoneStorageID() failed");
     } else if ((e = internStarRec_PAL_malloc(sizeof(*e))) == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_mallocFailed);
+        CDispatcher_SendError2Router(m->owner, "sSMS_PhoneSMSReceived_EvntCB(), StarRec_PAL_malloc() failed.");
     } else {
         StarRec_PAL_memset(e, 0, sizeof(*e));
         e->storage = storage;
@@ -65,7 +59,7 @@ int sSMS_PhoneSMSReceived_EvntCB(struct SMS *m, void *ev)
         if (GCFMsgMgr_InsertEvent(m->gcfMsgMgr, e, SMS_GcfMsgMgr_Event_PhoneSMSReceivedCB) != 0) {
             internStarRec_PAL_free(e);
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_insertFailed);
+            CDispatcher_SendError2Router(m->owner, "sSMS_PhoneSMSReceived_EvntCB(), GCFMsgMgr_InsertEvent() failed.");
         }
     }
     return ret;

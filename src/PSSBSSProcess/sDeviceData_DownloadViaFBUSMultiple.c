@@ -34,12 +34,12 @@ struct DdMsg {
     union { int result; } u;
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-int StarRec_PAL_MsgQueueReceive(void *q, struct DdMsg **msg) __asm__("FUN_08047adc");
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+int StarRec_PAL_MsgQueueReceive(void *q, struct DdMsg **msg) __asm__("MsgQueue_ReceiveMsg");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
 int DeviceData_GetControlMode(struct DD *m) __asm__("FUN_0807ba30");
 int sDeviceData_DeleteMsgQueueData(struct DD *m, struct DdMsg **pp) __asm__("FUN_0807b8e4");
 int sDeviceData_ClearMsgQueue(struct DD *m) __asm__("FUN_0807b964");
@@ -63,33 +63,6 @@ int DeviceData_FromPhoneResult(int r) __asm__("FUN_08089c34");
 int DeviceData_DAReadPhoneBook_AsyncCall(struct DD *m, int type) __asm__("FUN_0808bb08");
 int DeviceData_InsertExtendedData(struct DD *m, void *entry, int type, int phone, int *inserted)
     __asm__("FUN_0808fe34");
-
-extern const char str_serviceFbus[] __asm__("s_0828898c");
-extern const char str_serviceFbusL2c[] __asm__("s_082889a0");
-extern const char msg_notOpen[] __asm__("s_0828c988");
-extern const char msg_breakMultiple[] __asm__("s_0828c9d0");
-extern const char msg_break[] __asm__("s_0828ca10");
-extern const char msg_tryL2cap[] __asm__("s_0828ca48");
-extern const char msg_tryRfcomm[] __asm__("s_0828ca80");
-extern const char msg_l2capUnsupported[] __asm__("s_0828cabc");
-extern const char msg_rfcommUnsupported[] __asm__("s_0828cb20");
-extern const char msg_fbusOpenFailed[] __asm__("s_0828cb84");
-extern const char msg_fbusConnectFailed[] __asm__("s_0828cbd0");
-extern const char msg_setEventDestFailed[] __asm__("s_0828cc20");
-extern const char str_formatNone[] __asm__("s_0828cc78");
-extern const char str_bssFbus[] __asm__("s_0828cc8c");
-extern const char msg_daOpenFailed[] __asm__("s_0828cc98");
-extern const char msg_selectModelFailed[] __asm__("s_0828cce8");
-extern const char msg_daConnectFailed[] __asm__("s_0828cd38");
-extern const char msg_readPhoneBookFailed[] __asm__("s_0828cd8c");
-extern const char msg_getStatusFailed[] __asm__("s_0828cde4");
-extern const char msg_retry[] __asm__("s_0828ce30");
-extern const char msg_getStatusTimeout[] __asm__("s_0828ce6c");
-extern const char msg_nonEmptyQueue[] __asm__("s_0828cecc");
-extern const char msg_timeout[] __asm__("s_0828cf10");
-extern const char msg_receiveFailed[] __asm__("s_0828cf44");
-extern const char msg_invalidEntry[] __asm__("s_0828cf90");
-extern const char msg_retryDownload[] __asm__("s_0828cfcc");
 
 int sDeviceData_DownloadViaFBUSMultiple(struct DD *m, int mode, int type, int phone) __asm__("FUN_0807f204");
 
@@ -157,20 +130,20 @@ static int sDeviceData_DownloadViaFBUS(struct DD *const m, const int mode, const
             if (DeviceData_GetBreakDownload(m) == 1) {
                 ret = 6;
                 state = 17;
-                CDispatcher_SendError2Router(m->owner, msg_break);
+                CDispatcher_SendError2Router(m->owner, "sDeviceData_DownloadViaFBUS(), break download signaled.");
             }
             switch (state) {
             case 1:
                 if (mode == 5) {
                     support = &m->fbusL2c;
                     l2c = 1;
-                    service = str_serviceFbusL2c;
-                    CDispatcher_SendInfo2Router(m->owner, msg_tryL2cap);
+                    service = "DA_BTSERVICE_FBUSL2C";
+                    CDispatcher_SendInfo2Router(m->owner, "Device Data Download: try to download via FBUS_L2CAP...");
                 } else {
                     support = &m->fbus;
                     l2c = 0;
-                    service = str_serviceFbus;
-                    CDispatcher_SendInfo2Router(m->owner, msg_tryRfcomm);
+                    service = "DA_BTSERVICE_FBUS";
+                    CDispatcher_SendInfo2Router(m->owner, "Device Data Download: try to download via FBUS (RFCOMM)...");
                 }
                 state = 2;
                 break;
@@ -190,9 +163,11 @@ static int sDeviceData_DownloadViaFBUS(struct DD *const m, const int mode, const
                     state = 4;
                     if (support->storage[type] == 0) {
                         if (mode == 5)
-                            CDispatcher_SendInfo2Router(m->owner, msg_l2capUnsupported);
+                            CDispatcher_SendInfo2Router(m->owner,
+                                "sDeviceData_DownloadViaFBUS(), FBUS_L2CAP download of current storage is unsupported/blacklisted");
                         else
-                            CDispatcher_SendInfo2Router(m->owner, msg_rfcommUnsupported);
+                            CDispatcher_SendInfo2Router(m->owner,
+                                "sDeviceData_DownloadViaFBUS(), FBUS (RFCOMM) download of current storage is unsupported/blacklisted");
                         state = 0;
                         ret = 2;
                     }
@@ -201,7 +176,8 @@ static int sDeviceData_DownloadViaFBUS(struct DD *const m, const int mode, const
             case 4:
                 if (DD_BssFbusOpen_Call(m, l2c, &handle) != 0) {
                     state = 0;
-                    CDispatcher_SendError2Router(m->owner, msg_fbusOpenFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaFBUS(), function call DD_BssFbusOpen_Call() failed.");
                 } else {
                     state = 5;
                     fbusOpened = -1;
@@ -211,7 +187,8 @@ static int sDeviceData_DownloadViaFBUS(struct DD *const m, const int mode, const
                 if (DD_BssFbusConnect_Call(m, handle, m->address) != 0) {
                     state = 17;
                     ret = 3;
-                    CDispatcher_SendInfo2Router(m->owner, msg_fbusConnectFailed);
+                    CDispatcher_SendInfo2Router(m->owner,
+                        "sDeviceData_DownloadViaFBUS(), function call DD_BssFbusConnect_Call() failed.");
                 } else {
                     m->flags |= 1;
                     state = 6;
@@ -222,14 +199,16 @@ static int sDeviceData_DownloadViaFBUS(struct DD *const m, const int mode, const
                 state = 7;
                 if (DD_DASetEventDestination_Call(m) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_setEventDestFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaFBUS(), function call DD_DASetEventDestination_Call() failed.");
                 }
                 break;
             case 7:
                 state = 8;
-                if (DD_DAOpen_Call(m, str_bssFbus, handle, service, str_formatNone) != 0) {
+                if (DD_DAOpen_Call(m, "BSS_FBUS", handle, service, "PBAP_FORMAT_NONE") != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_daOpenFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaFBUS(), function call DD_DataAccessOpen_Call() failed.");
                 }
                 break;
             case 8:
@@ -237,14 +216,16 @@ static int sDeviceData_DownloadViaFBUS(struct DD *const m, const int mode, const
                 if (DD_DASelectModel_Call(m, m->phoneModelData) != 0) {
                     ret = 3;
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_selectModelFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaFBUS(), function call DD_DASelectModel_Call() failed.");
                 }
                 break;
             case 9:
                 if (DD_DAConnect_Call(m) != 0) {
                     ret = 0;
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_daConnectFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaFBUS(), function call DD_DataAccessConnect_Call() failed.");
                 } else {
                     state = 10;
                     daConnected = -1;
@@ -253,7 +234,8 @@ static int sDeviceData_DownloadViaFBUS(struct DD *const m, const int mode, const
             case 10:
                 if (DeviceData_DAReadPhoneBook_AsyncCall(m, type) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_readPhoneBookFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaFBUS(), function call DeviceData_DAReadPhoneBook_Call() failed.");
                 } else {
                     state = 11;
                     reading = -1;
@@ -266,7 +248,8 @@ static int sDeviceData_DownloadViaFBUS(struct DD *const m, const int mode, const
             case 13:
                 if (MsgQueue_GetStatus(m->msgQueue, &st) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_getStatusFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaFBUS(), function call MsgQueue_GetStatus() failed.");
                 } else {
                     state = 14;
                     if (st.count > 0) {
@@ -284,21 +267,24 @@ static int sDeviceData_DownloadViaFBUS(struct DD *const m, const int mode, const
                     if (DD_DAGetSystemStatus_Call(m, &sysStatus) != 1) {
                         if (sysStatus == 2) {
                             state = 11;
-                            CDispatcher_SendInfo2Router(m->owner, msg_retry);
+                            CDispatcher_SendInfo2Router(m->owner,
+                                "sDeviceData_DownloadViaFBUS(), retry and start timer again.");
                         } else if (MsgQueue_GetStatus(m->msgQueue, &st) != 0) {
                             state = 17;
-                            CDispatcher_SendError2Router(m->owner, msg_getStatusTimeout);
+                            CDispatcher_SendError2Router(m->owner,
+                                "sDeviceData_DownloadViaFBUS(), function call MsgQueue_GetStatus() failed and download timeout.");
                             ret = 11;
                         } else if (st.count > 0 && sDeviceData_FlowControl(m, st.count) == 1) {
                             state = 15;
-                            CDispatcher_SendInfo2Router(m->owner, msg_nonEmptyQueue);
+                            CDispatcher_SendInfo2Router(m->owner,
+                                "sDeviceData_DownloadViaFBUS(), non empty message queue in timeout.");
                         } else {
-                            CDispatcher_SendError2Router(m->owner, msg_timeout);
+                            CDispatcher_SendError2Router(m->owner, "sDeviceData_DownloadViaFBUS(), download timeout.");
                             state = 17;
                             ret = 11;
                         }
                     } else {
-                        CDispatcher_SendError2Router(m->owner, msg_timeout);
+                        CDispatcher_SendError2Router(m->owner, "sDeviceData_DownloadViaFBUS(), download timeout.");
                         state = 17;
                         ret = 11;
                     }
@@ -308,10 +294,12 @@ static int sDeviceData_DownloadViaFBUS(struct DD *const m, const int mode, const
                 sDeviceData_DeleteMsgQueueData(m, &msg);
                 if (StarRec_PAL_MsgQueueReceive(m->msgQueue, &msg) != 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_receiveFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaFBUS(), function call MsgQueue_ReceiveMsg() failed.");
                 } else if (msg == 0) {
                     state = 17;
-                    CDispatcher_SendError2Router(m->owner, msg_invalidEntry);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sDeviceData_DownloadViaFBUS(), invalid message queue entry.");
                 } else {
                     switch (msg->type) {
                     case 1:
@@ -406,11 +394,13 @@ int sDeviceData_DownloadViaFBUSMultiple(struct DD *const m, const int mode, cons
             if (DeviceData_GetControlMode(m) != 2) {
                 state = 3;
                 ret = 6;
-                CDispatcher_SendError2Router(m->owner, msg_notOpen);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_DownloadViaFBUSMultiple(), Device Data is not in OPEN mode.");
             } else if (DeviceData_GetBreakDownload(m) == 1) {
                 ret = 6;
                 state = 3;
-                CDispatcher_SendError2Router(m->owner, msg_breakMultiple);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_DownloadViaFBUSMultiple(), break download signaled.");
             } else {
                 switch (state) {
                 case 0:
@@ -425,7 +415,8 @@ int sDeviceData_DownloadViaFBUSMultiple(struct DD *const m, const int mode, cons
                     if (retries++ < m->fbusRetries) {
                         state = 2;
                         waits = 0;
-                        CDispatcher_SendInfo2Router(m->owner, msg_retryDownload);
+                        CDispatcher_SendInfo2Router(m->owner,
+                            "sDeviceData_DownloadViaFBUSMultiple(), retry FBUS download.");
                     }
                     break;
                 case 2:

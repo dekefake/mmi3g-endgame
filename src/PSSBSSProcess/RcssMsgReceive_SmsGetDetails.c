@@ -35,21 +35,11 @@ struct RcssTextSms {
     void *text;
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("FUN_08047660");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_GetNextFV4Name(struct RcssNode *root, const char *name, struct RcssNode **node) __asm__("GCFStruct_GetNextFV4Name");
 int RcssMsgReceive_GetPduSmsFromGcf(struct RcssSrv *s, struct RcssMsgIn *msg, struct RcssSms **out) __asm__("FUN_08109b58");
 int RcssMsgReceive_GetTextSmsFromGcf(struct RcssSrv *s, struct RcssMsgIn *msg, struct RcssTextSms **out) __asm__("FUN_08109fd8");
 int RcssMsgReceive_SmsGetDetails(struct RcssSrv *s, struct RcssMsgIn *msg) __asm__("FUN_0810a518");
-
-extern const char id_sdPdu[] __asm__("s_082f8344");
-extern const char msg_sdInvalid[] __asm__("s_082f90e0");
-extern const char msg_sdNotify[] __asm__("s_082f9110");
-extern const char msg_sdPushPdu[] __asm__("s_082f9164");
-extern const char msg_sdPushConcat[] __asm__("s_082f91b8");
-extern const char msg_sdGetNewPdu[] __asm__("s_082f921c");
-extern const char msg_sdNoSms[] __asm__("s_082f9270");
-extern const char msg_sdPushText[] __asm__("s_082f92a0");
-extern const char msg_sdGetNewText[] __asm__("s_082f92f4");
 
 int RcssMsgReceive_SmsGetDetails(struct RcssSrv *s, struct RcssMsgIn *msg)
 {
@@ -60,21 +50,22 @@ int RcssMsgReceive_SmsGetDetails(struct RcssSrv *s, struct RcssMsgIn *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_sdInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_SmsGetDetails: Invalid message.");
         ok = 0;
     }
     if (ok != 0) {
-        if (GCFStruct_GetNextFV4Name(msg->root, id_sdPdu, &pdu) == 0) {
+        if (GCFStruct_GetNextFV4Name(msg->root, "pdu_list", &pdu) == 0) {
             struct RcssSms *list = 0;
             int n = RcssMsgReceive_GetPduSmsFromGcf(s, msg, &list);
 
             if (n == 0 || list == 0) {
                 if (msg->type != 4) {
                     if (s != 0)
-                        CDispatcher_SendInfo2Router(s->owner, msg_sdNoSms);
+                        CDispatcher_SendInfo2Router(s->owner, "RcssMsgReceive_SmsGetDetails: No SMS received!");
                 } else if (GRemote_onSendResp(s->grc, 0xa7, 0, 0) == 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_sdNotify);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgReceive_SmsGetDetails: GRemote_onSendResp (GREMOTE_CMD_SmsNewNotify) failed!");
                     ok = 0;
                 }
             } else {
@@ -82,19 +73,22 @@ int RcssMsgReceive_SmsGetDetails(struct RcssSrv *s, struct RcssMsgIn *msg)
                     i = 0;
                     if (GRemote_onSendResp(s->grc, 0xa7, &n, 0) == 0) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_sdNotify);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_SmsGetDetails: GRemote_onSendResp (GREMOTE_CMD_SmsNewNotify) failed!");
                         ok = 0;
                     } else {
                         for (; i < n; i++) {
                             if (list[i].smsId == 0 && list[i].part == 1 && list[i].total == 1) {
                                 if (GRemote_onSendResp(s->grc, 0xae, &list[i], i) == 0) {
                                     if (s != 0)
-                                        CDispatcher_SendInfo2Router(s->owner, msg_sdPushPdu);
+                                        CDispatcher_SendInfo2Router(s->owner,
+                                            "RcssMsgReceive_SmsGetDetails: GRemote_onSendResp (GREMOTE_CMD_SmsPushPdu) failed!");
                                     break;
                                 }
                             } else if (GRemote_onSendResp(s->grc, 0xaf, &list[i], i) == 0) {
                                 if (s != 0)
-                                    CDispatcher_SendInfo2Router(s->owner, msg_sdPushConcat);
+                                    CDispatcher_SendInfo2Router(s->owner,
+                                        "RcssMsgReceive_SmsGetDetails: GRemote_onSendResp (GREMOTE_CMD_SmsPushPduOfConcatenatedSMS) failed!");
                                 break;
                             }
                         }
@@ -103,7 +97,8 @@ int RcssMsgReceive_SmsGetDetails(struct RcssSrv *s, struct RcssMsgIn *msg)
                     for (i = 0; i < n; i++) {
                         if (GRemote_onSendResp(s->grc, 0xab, &list[i], 0) == 0) {
                             if (s != 0)
-                                CDispatcher_SendError2Router(s->owner, msg_sdGetNewPdu);
+                                CDispatcher_SendError2Router(s->owner,
+                                    "RcssMsgReceive_SmsGetDetails: GRemote_onSendResp (GREMOTE_CMD_SmsGetNewPdu) failed!");
                             ok = 0;
                             break;
                         }
@@ -118,10 +113,11 @@ int RcssMsgReceive_SmsGetDetails(struct RcssSrv *s, struct RcssMsgIn *msg)
             if (n == 0 || list == 0) {
                 if (msg->type != 4) {
                     if (s != 0)
-                        CDispatcher_SendInfo2Router(s->owner, msg_sdNoSms);
+                        CDispatcher_SendInfo2Router(s->owner, "RcssMsgReceive_SmsGetDetails: No SMS received!");
                 } else if (GRemote_onSendResp(s->grc, 0xa7, 0, 0) == 0) {
                     if (s != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_sdNotify);
+                        CDispatcher_SendError2Router(s->owner,
+                            "RcssMsgReceive_SmsGetDetails: GRemote_onSendResp (GREMOTE_CMD_SmsNewNotify) failed!");
                     ok = 0;
                 }
             } else {
@@ -129,13 +125,15 @@ int RcssMsgReceive_SmsGetDetails(struct RcssSrv *s, struct RcssMsgIn *msg)
                     i = 0;
                     if (GRemote_onSendResp(s->grc, 0xa7, &n, 0) == 0) {
                         if (s != 0)
-                            CDispatcher_SendError2Router(s->owner, msg_sdNotify);
+                            CDispatcher_SendError2Router(s->owner,
+                                "RcssMsgReceive_SmsGetDetails: GRemote_onSendResp (GREMOTE_CMD_SmsNewNotify) failed!");
                         ok = 0;
                     } else {
                         for (; i < n; i++) {
                             if (GRemote_onSendResp(s->grc, 0xaa, &list[i], i) == 0) {
                                 if (s != 0)
-                                    CDispatcher_SendInfo2Router(s->owner, msg_sdPushText);
+                                    CDispatcher_SendInfo2Router(s->owner,
+                                        "RcssMsgReceive_SmsGetDetails: GRemote_onSendResp (GREMOTE_CMD_SmsPushText) failed!");
                                 break;
                             }
                         }
@@ -144,7 +142,8 @@ int RcssMsgReceive_SmsGetDetails(struct RcssSrv *s, struct RcssMsgIn *msg)
                     for (i = 0; i < n; i++) {
                         if (GRemote_onSendResp(s->grc, 0xa8, &list[i], 0) == 0) {
                             if (s != 0)
-                                CDispatcher_SendError2Router(s->owner, msg_sdGetNewText);
+                                CDispatcher_SendError2Router(s->owner,
+                                    "RcssMsgReceive_SmsGetDetails: GRemote_onSendResp (GREMOTE_CMD_SmsGetNewText) failed!");
                             ok = 0;
                             break;
                         }

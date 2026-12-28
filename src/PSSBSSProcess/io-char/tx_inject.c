@@ -14,8 +14,7 @@ void tx_inject(TTYDEV *dev, unsigned char c)
 	InterruptUnlock(&ttyctrl.lock);
 }
 
-
-void timer_queue(TTYDEV *dev) __asm__("FUN_08232980");
+void timer_queue(TTYDEV *dev);
 
 void kick(TTYDEV *dev)
 {

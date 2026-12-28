@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
 int DialUp_SplitArgs(char ***argv, const char *cmd) __asm__("FUN_081616e8");
 
 int DialUp_SplitArgs(char ***argv, const char *cmd)

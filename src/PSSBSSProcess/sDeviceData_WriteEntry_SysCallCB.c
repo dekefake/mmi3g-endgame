@@ -11,28 +11,16 @@ struct DeviceData_sysCall {
     int objectId;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *resp) __asm__("FUN_08047c2c");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("FUN_080472a8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *resp) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+int GCFMsgMgr_InsertSysCall(void *mgr, int id, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertSysCall");
 int DeviceData_Common_SysCallResp(struct DeviceData *m, void *resp, const char *name, const char *value) __asm__("FUN_0808a3b8");
 void DD_GcfMsgMgr_Call_WriteEntryCB(void) __asm__("FUN_0807d6ac");
-
-extern const char str_paramError[] __asm__("s_0829ba40");
-extern const char msg_noCall[] __asm__("s_082a1804");
-extern const char msg_badType[] __asm__("s_082a184c");
-extern const char msg_respFailed[] __asm__("s_082a1888");
-extern const char key_objectId[] __asm__("s_0829f414");
-extern const char msg_getIntegerFailed[] __asm__("s_082a18e0");
-extern const char str_systemError[] __asm__("s_0829bce8");
-extern const char msg_mallocFailed[] __asm__("s_082a193c");
-extern const char msg_insertFailed[] __asm__("s_082a198c");
-extern const char str_result[] __asm__("s_0829bd9c");
-extern const char msg_sendFailed[] __asm__("s_082a19d4");
 
 int sDeviceData_WriteEntry_SysCallCB(struct DeviceData *m, int *call) __asm__("FUN_0808d738");
 
@@ -41,27 +29,31 @@ int sDeviceData_WriteEntry_SysCallCB(struct DeviceData *m, int *call)
     int ret = 0;
     void *resp = 0;
     int *objectId = 0;
-    const char *result = str_paramError;
+    const char *result = "DD_RESULT_PARAMETER_ERROR";
     struct DeviceData_sysCall *sc;
 
     if (m == 0)
         ret = 1;
     else if (call == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCall);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_WriteEntry_SysCallCB(), invalid parameter \"pCallGCFStruct\".");
     } else if (call[0] != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badType);
+        CDispatcher_SendError2Router(m->owner, "sDeviceData_WriteEntry_SysCallCB(), invalid message type.");
     } else if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_respFailed);
+        CDispatcher_SendError2Router(m->owner,
+            "sDeviceData_WriteEntry_SysCallCB(), function call GCFStruct_CreateRespHeader() failed");
     } else {
-        if (GCFStruct_GetInteger(call, key_objectId, &objectId) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_getIntegerFailed);
+        if (GCFStruct_GetInteger(call, "object_id", &objectId) != 0)
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_WriteEntry_SysCallCB(), function call GCFStruct_GetInteger(object_id) failed.");
         if ((sc = internStarRec_PAL_malloc(sizeof(*sc))) == 0) {
-            result = str_systemError;
+            result = "DD_RESULT_SYSTEM_ERROR";
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_mallocFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sDeviceData_WriteEntry_SysCallCB(), function call StarRec_PAL_malloc() failed.");
         } else {
             StarRec_PAL_memset(sc, 0, sizeof(*sc));
             sc->m = m;
@@ -69,15 +61,17 @@ int sDeviceData_WriteEntry_SysCallCB(struct DeviceData *m, int *call)
             sc->objectId = *objectId;
             if (GCFMsgMgr_InsertSysCall(m->gcfMsgMgr, call[2], sc, DD_GcfMsgMgr_Call_WriteEntryCB) != 0) {
                 internStarRec_PAL_free(sc);
-                result = str_systemError;
+                result = "DD_RESULT_SYSTEM_ERROR";
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_insertFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_WriteEntry_SysCallCB(), GCFMsgMgr_InsertSysCall() failed.");
             }
         }
         if (ret == 1) {
-            if (DeviceData_Common_SysCallResp(m, resp, str_result, result) == 1) {
+            if (DeviceData_Common_SysCallResp(m, resp, "result", result) == 1) {
                 GCFStruct_FreeGCFStruct(resp);
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sDeviceData_WriteEntry_SysCallCB(): function call DeviceData_Common_SysCallResp() failed.");
             } else
                 ret = 0;
         }

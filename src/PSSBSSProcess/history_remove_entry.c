@@ -6,6 +6,8 @@ unsigned history_remove_device(const char *addr);
 
 int history_remove_entry(const char *addr, const char *service) __asm__("FUN_081e10fc");
 
+struct hist_entry hist_entries[320] __asm__("d_083bcc74");
+
 unsigned history_remove_device(const char *addr)
 {
     unsigned i = 0;

@@ -39,8 +39,6 @@ struct AC75 {
     char at[4];
 };
 
-extern char s_0835573c[] __asm__("s_0835573c");
-
 int GPhoneSrv_SetParam17(struct GPhoneSrv *s, unsigned int v) __asm__("FUN_0815aee0");
 int GPhoneSrv_GetSignal(struct GPhoneSrv *d) __asm__("FUN_0815b3de");
 void FUN_0816828c(struct AC75 *d) __asm__("FUN_0816828c");
@@ -90,6 +88,6 @@ void AC75_SetSimMode(struct AC75 *d, int a, int b, int mode)
     }
     if (start && d->csim.busy == 0) {
         d->csim.busy = 1;
-        FUN_081672e4(d->at, s_0835573c, 500, 500, 30000, AC75_ReadSim, d);
+        FUN_081672e4(d->at, "AT+CSIM=14,\"A0A40000026FB7\"\r", 500, 500, 30000, AC75_ReadSim, d);
     }
 }

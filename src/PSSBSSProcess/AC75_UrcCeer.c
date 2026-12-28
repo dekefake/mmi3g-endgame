@@ -34,7 +34,7 @@ struct AC75 {
     struct AC75Ceer cur;
 };
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 unsigned int GPhoneSrv_GetMode(struct GPhoneSrv *d) __asm__("FUN_0815b300");
 int GPhoneParse_UInt(char **p, int *status, unsigned int *out, char c) __asm__("FUN_08163a84");
 void AC75_SendParam(struct AC75 *d, unsigned int type) __asm__("FUN_081681f0");

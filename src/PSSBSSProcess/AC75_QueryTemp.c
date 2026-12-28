@@ -14,8 +14,6 @@ struct AC75 {
     char job[4];
 };
 
-extern char s_08355844[] __asm__("s_08355844");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int FUN_081672e4(void *t, char *cmd, int a, int b, int c, void (*cb)(struct AC75 *, unsigned int), struct AC75 *d) __asm__("FUN_081672e4");
 void AC75_ReqDone(struct AC75 *d, unsigned int status) __asm__("FUN_08168b74");
@@ -26,6 +24,6 @@ void AC75_QueryTemp(struct AC75 *d, struct GPhoneReq *r) __asm__("FUN_08169ad4")
 void AC75_QueryTemp(struct AC75 *d, struct GPhoneReq *r)
 {
     if (GPhoneJob_GetState(d->job) == 0
-        && FUN_081672e4(d->job, s_08355844, 500, 0, 2000, AC75_ReqDone, d) != 0)
+        && FUN_081672e4(d->job, "AT^SCTM?\r", 500, 0, 2000, AC75_ReqDone, d) != 0)
         GPhoneSrv_Dispatch(d->srv, r, 5, 0);
 }

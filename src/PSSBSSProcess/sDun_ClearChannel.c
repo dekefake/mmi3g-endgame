@@ -7,7 +7,7 @@ struct DunChannel {
     int rxPos;
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void sDun_ClearChannel(struct DunChannel *c) __asm__("FUN_081667f8");
 

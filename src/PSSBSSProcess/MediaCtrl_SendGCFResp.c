@@ -1,13 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int GCFStruct_AppendIdentFV(void *resp, const char *ident, const char *fmt, ...) __asm__("FUN_08047b84");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("FUN_08048134");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-
-extern const char msg_noCall[] __asm__("s_08388c2c");
-extern const char msg_noName[] __asm__("s_08388c6c");
-extern const char msg_noValue[] __asm__("s_08388ca8");
-extern const char msg_appendFailed[] __asm__("s_08388ce4");
-extern const char msg_sendFailed[] __asm__("s_08388d2c");
+int GCFStruct_AppendIdentFV(void *resp, const char *ident, const char *fmt, ...) __asm__("GCFStruct_AppendIdentFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *resp) __asm__("CDispatcher_SendGCFStruct2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 int MediaCtrl_SendGCFResp(void **m, void *resp, const char *name, const char *value) __asm__("FUN_081fbbc4");
 
@@ -19,19 +13,20 @@ int MediaCtrl_SendGCFResp(void **m, void *resp, const char *name, const char *va
         ret = 1;
     else if (resp == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(*m, msg_noCall);
+        CDispatcher_SendError2Router(*m, "MediaCtrl_SendGCFResp(), invalid parameter \"pCallGCFStruct\".");
     } else if (name == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(*m, msg_noName);
+        CDispatcher_SendError2Router(*m, "MediaCtrl_SendGCFResp(), invalid parameter \"pRespFVName\".");
     } else if (value == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(*m, msg_noValue);
+        CDispatcher_SendError2Router(*m, "MediaCtrl_SendGCFResp(), invalid parameter \"pRespFVValue\".");
     } else if (GCFStruct_AppendIdentFV(resp, name, value) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(*m, msg_appendFailed);
+        CDispatcher_SendError2Router(*m, "MediaCtrl_SendGCFResp(), function call GCFStruct_AppendIdentFV() failed");
     } else if (CDispatcher_SendGCFStruct2Router(*m, resp) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(*m, msg_sendFailed);
+        CDispatcher_SendError2Router(*m,
+            "MediaCtrl_SendGCFResp(), function call CDispatcher_SendGCFStruct2Router() failed");
     }
     return ret;
 }

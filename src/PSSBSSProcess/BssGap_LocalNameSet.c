@@ -39,28 +39,12 @@ struct BssGap {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_el_msg[] __asm__("s_08360424");
-extern const char s_el_ud[] __asm__("s_08360450");
-extern const char s_el_bdm[] __asm__("s_08360478");
-extern const char s_el_write[] __asm__("s_083604a0");
-extern const char s_cl_inval_comp[] __asm__("s_083604c8");
-extern const char s_cl_inval_call[] __asm__("s_083604f8");
-extern const char s_cl_busy[] __asm__("s_0836052c");
-extern const char s_cl_reset[] __asm__("s_0836055c");
-extern const char s_cl_create[] __asm__("s_083605a4");
-extern const char s_cl_hci[] __asm__("s_083605d4");
-extern const char s_name[] __asm__("s_08360610");
-extern const char s_cl_getstr[] __asm__("s_08360618");
-extern const char s_cl_toolong[] __asm__("s_0836064c");
-extern const char s_cl_send[] __asm__("s_08360674");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("FUN_08048268");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("GCFStruct_GetString");
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 void BssGap_BdmCallback(void) __asm__("FUN_081b3cb4");
 int BSS_CreateResp(void *req, struct Gcf **resp, void (*cb)(void *ud), void *ctx, int sec, void **timer) __asm__("FUN_081a8fd4");
@@ -79,16 +63,16 @@ void BssGap_ExecLocalNameSet(struct BssMsg *m)
     struct BssGap *g;
     struct BdmNameMsg b;
     if (m == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_el_msg);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecLocalNameSet(): invalid message handle.");
         return;
     }
     g = m->arg;
     if (g != &bssgap) {
-        CDispatcher_SendError2Router(bssgap.owner, s_el_ud);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecLocalNameSet(): invalid userdata.");
         return;
     }
     if (g->bdm == 0)
-        CDispatcher_SendError2Router(g->owner, s_el_bdm);
+        CDispatcher_SendError2Router(g->owner, "ExecLocalNameSet(): invalid BDM handle.");
     else {
         b.type = 4;
         b.cb = BssGap_BdmCallback;
@@ -97,9 +81,9 @@ void BssGap_ExecLocalNameSet(struct BssMsg *m)
         b.len = StarRec_PAL_strlen(bssgap.localNameBuf);
         if (io_write(g->bdm, &b, 0) == 0)
             return;
-        CDispatcher_SendError2Router(g->owner, s_el_write);
+        CDispatcher_SendError2Router(g->owner, "ExecLocalNameSet(): _io_write() failed.");
     }
-    BssGap_RespLocalNameSet(s_GAP_ERROR_DEFAULT);
+    BssGap_RespLocalNameSet("BSS_GAP_ERROR_DEFAULT");
 }
 
 int BssGap_CallLocalNameSetCB(struct BssGap *g, void *req)
@@ -107,34 +91,34 @@ int BssGap_CallLocalNameSetCB(struct BssGap *g, void *req)
     const char *name = 0;
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_cl_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallLocalNameSetCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(g->owner, s_cl_inval_call);
+        CDispatcher_SendError2Router(g->owner, "CallLocalNameSetCB(): invalid system call handle.");
     else if (g->localName.call != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_cl_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallLocalNameSetCB(): system call already busy.");
         BssGap_BusyCommon(req);
     } else if (g->resetOngoing != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_cl_reset);
+        CDispatcher_SendInfo2Router(g->owner, "CallLocalNameSetCB(): stack reset ongoing caused by HCI fatal error .");
         BssGap_BusyCommon(req);
     } else if (!BSS_CreateResp(req, &g->localName.call, BssGap_TimeoutLocalNameSet, g, 10, &g->localName.timer))
-        CDispatcher_SendError2Router(g->owner, s_cl_create);
+        CDispatcher_SendError2Router(g->owner, "CallLocalNameSetCB(): BSS_CreateResp() failed.");
     else if (g->state == 1) {
-        CDispatcher_SendError2Router(g->owner, s_cl_hci);
-        BssGap_RespLocalNameSet(s_GAP_ERROR_STATE);
-    } else if (GCFStruct_GetString(req, s_name, &name) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_cl_getstr);
-        BssGap_RespLocalNameSet(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallLocalNameSetCB(): BSS openend to receive HCI commands.");
+        BssGap_RespLocalNameSet("BSS_GAP_ERROR_STATE");
+    } else if (GCFStruct_GetString(req, "name", &name) != 0) {
+        CDispatcher_SendError2Router(g->owner, "CallLocalNameSetCB(): GCFStruct_GetString() failed.");
+        BssGap_RespLocalNameSet("BSS_GAP_ERROR_DEFAULT");
     } else if (StarRec_PAL_strlen(name) > 248) {
-        CDispatcher_SendError2Router(g->owner, s_cl_toolong);
-        BssGap_RespLocalNameSet(s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallLocalNameSetCB(): name too long.");
+        BssGap_RespLocalNameSet("BSS_GAP_ERROR_DEFAULT");
     } else {
         g->f20 = 1;
         StarRec_PAL_strcpy(g->localNameBuf, name);
         g->localNameMsg.fn = BssGap_ExecLocalNameSet;
         g->localNameMsg.arg = g;
         if (!BSS_SendMsg(&g->localNameMsg)) {
-            CDispatcher_SendError2Router(g->owner, s_cl_send);
-            BssGap_RespLocalNameSet(s_GAP_ERROR_DEFAULT);
+            CDispatcher_SendError2Router(g->owner, "CallLocalNameSetCB(): BSS_SendMsg() failed.");
+            BssGap_RespLocalNameSet("BSS_GAP_ERROR_DEFAULT");
         }
     }
     BSS_Unlock();

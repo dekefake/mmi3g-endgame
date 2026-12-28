@@ -4,9 +4,6 @@ struct ChatScript {
     char *pos;
 };
 
-extern const char chat_blanks[] __asm__("s_083537a4");
-extern const char chat_quote[] __asm__("d_083537a9+3");
-
 char *sChat_NextChar(struct ChatScript *c) __asm__("FUN_08165788");
 int sChat_IsDelim(char ch, const char *set) __asm__("FUN_081657a4");
 char *sChat_GetToken(struct ChatScript *c) __asm__("FUN_081657c8");
@@ -32,7 +29,7 @@ int sChat_IsDelim(char ch, const char *set)
 
 char *sChat_GetToken(struct ChatScript *c)
 {
-    const char *delim = chat_blanks;
+    const char *delim = " \t\n\r";
     char *p;
     char *start;
     char ch;
@@ -44,7 +41,7 @@ char *sChat_GetToken(struct ChatScript *c)
     if (ch == 0)
         return 0;
     if (ch == '\'') {
-        delim = chat_quote;
+        delim = "'";
         p = sChat_NextChar(c);
     }
     start = p;

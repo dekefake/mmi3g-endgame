@@ -31,15 +31,11 @@ struct BssSppcrdMsg {
     int pad[5];
 };
 
-extern const char s_error[] __asm__("s_08375904");
-extern const char s_errorDefault[] __asm__("s_0837590c");
-extern const char msg_send[] __asm__("s_0837747c");
-
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 int BssSppcrd_SendGCFResp(struct BssSppcrd *self, void *gcf, const char *ident, const char *value) __asm__("FUN_081c0cdc");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 
 void BssSppcrd_WT_CB_Connect(struct BssSppcrdCtx *ctx) __asm__("FUN_081c2e38");
 
@@ -61,9 +57,10 @@ void BssSppcrd_WT_CB_Connect(struct BssSppcrdCtx *ctx)
         msg.type = 0;
         io = slots[id - 1].io;
         if (io_write(io, &msg, 0) != 1) {
-            if (BssSppcrd_SendGCFResp(self, inst->connResp, s_error, s_errorDefault) != 0) {
+            if (BssSppcrd_SendGCFResp(self, inst->connResp, "error", "BSS_SPPCRD_ERROR_DEFAULT") != 0) {
                 fail = 1;
-                CDispatcher_SendError2Router(self->owner, msg_send);
+                CDispatcher_SendError2Router(self->owner,
+                    "BssSppcrd__WT_CB_Connect(): BssSppcrd__SendGCFResp() failed.");
             }
             if (fail)
                 GCFStruct_FreeGCFStruct(inst->connResp);

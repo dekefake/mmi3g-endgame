@@ -31,29 +31,15 @@ struct BssIrmc {
     struct BssIrmcInst *insts;
 };
 
-extern const char msg_invalid[] __asm__("s_0836fc08");
-extern const char msg_type[] __asm__("s_0836fc34");
-extern const char s_handle[] __asm__("s_0836f644");
-extern const char msg_getHandle[] __asm__("s_0836fc64");
-extern const char s_name[] __asm__("s_0836fca4");
-extern const char msg_getName[] __asm__("s_0836fcac");
-extern const char msg_range[] __asm__("s_0836fcec");
-extern const char msg_multiple[] __asm__("s_0836fd1c");
-extern const char msg_notOpened[] __asm__("s_0836fd44");
-extern const char msg_notConnected[] __asm__("s_0836fd74");
-extern const char msg_respHeader[] __asm__("s_0836fda4");
-extern const char msg_calloc[] __asm__("s_0836fde4");
-extern const char msg_queue[] __asm__("s_0836fe28");
-
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
 void BssIrmc_WT_CB_Pull(void *arg) __asm__("FUN_081bab2c");
 
@@ -69,33 +55,33 @@ int BssIrmc_GCF_CB_Pull(struct BssIrmc *p, int *req)
     if (p == 0)
         ret = 1;
     else if ((self = p, req == 0)) {
-        CDispatcher_SendError2Router(p->owner, msg_invalid);
+        CDispatcher_SendError2Router(p->owner, "BssIrmc__GCF_CB_Pull(): invalid message.");
         ret = 1;
     } else if (*req != 1) {
-        CDispatcher_SendError2Router(p->owner, msg_type);
+        CDispatcher_SendError2Router(p->owner, "BssIrmc__GCF_CB_Pull(): invalid message type.");
         ret = 1;
-    } else if (GCFStruct_GetInteger(req, s_handle, &handle) != 0) {
-        CDispatcher_SendError2Router(self->owner, msg_getHandle);
+    } else if (GCFStruct_GetInteger(req, "handle", &handle) != 0) {
+        CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Pull(): GCFStruct_GetInteger(handle) failed.");
         ret = 1;
-    } else if (GCFStruct_GetString(req, s_name, &name) != 0) {
-        CDispatcher_SendError2Router(self->owner, msg_getName);
+    } else if (GCFStruct_GetString(req, "name", &name) != 0) {
+        CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Pull(): GCFStruct_GetString(address) failed.");
         ret = 1;
     } else if (*handle < 1 || *handle > self->count) {
-        CDispatcher_SendError2Router(self->owner, msg_range);
+        CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Pull(): handle out of range.");
         ret = 1;
     } else if (self->insts[*handle - 1].pull.resp != 0) {
-        CDispatcher_SendError2Router(self->owner, msg_multiple);
+        CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Pull(): multiple call.");
         ret = 1;
     } else if (self->insts[*handle - 1].io == 0) {
-        CDispatcher_SendError2Router(self->owner, msg_notOpened);
+        CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Pull(): instance not opened.");
         ret = 1;
     } else if (self->insts[*handle - 1].connected == 0) {
-        CDispatcher_SendError2Router(self->owner, msg_notConnected);
+        CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Pull(): instance not connected.");
         ret = 1;
     }
     if (ret == 0) {
         if (GCFStruct_CreateRespHeader(req, &self->insts[*handle - 1].pull.resp) != 0) {
-            CDispatcher_SendError2Router(self->owner, msg_respHeader);
+            CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Pull(): GCFStruct_CreateRespHeader() failed.");
             ret = 1;
         } else {
             struct BssMsg *msg = &self->insts[*handle - 1].msg;
@@ -104,7 +90,8 @@ int BssIrmc_GCF_CB_Pull(struct BssIrmc *p, int *req)
             c->len = StarRec_PAL_strlen(name);
             c->buf = internStarRec_PAL_calloc(c->len + 1, 1);
             if (c->buf == 0) {
-                CDispatcher_SendError2Router(self->owner, msg_calloc);
+                CDispatcher_SendError2Router(self->owner,
+                    "BssIrmc__GCF_CB_Pull(): StarRec_PAL_calloc(StarRec_Byte) failed.");
                 c->len = 0;
                 ret = 1;
             } else {
@@ -112,7 +99,7 @@ int BssIrmc_GCF_CB_Pull(struct BssIrmc *p, int *req)
                 msg->fn = BssIrmc_WT_CB_Pull;
                 msg->arg = &self->insts[*handle - 1];
                 if (BSS_SendMsg(msg) == 0) {
-                    CDispatcher_SendError2Router(self->owner, msg_queue);
+                    CDispatcher_SendError2Router(self->owner, "BssIrmc__GCF_CB_Pull(): BSS_SendMsg(): Queue Error.");
                     internStarRec_PAL_free(c->buf);
                     c->buf = 0;
                     c->len = 0;

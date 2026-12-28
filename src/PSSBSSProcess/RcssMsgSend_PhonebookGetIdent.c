@@ -1,29 +1,23 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
 void *GcfClient_GetGcfStruct(struct RcssSrv *s, const char *dst) __asm__("FUN_080fd22c");
 int RemoteCtrl_SendGcfStruct(struct RcssSrv *s, void *gcf) __asm__("FUN_080fd3e0");
 const char *RcssEnum_ToName(const struct RcssEnum *t, int value) __asm__("FUN_08107bb0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 struct GRemoteCtrl_Elem *GRemoteCtrl_Elem(struct GRemoteCtrl *grc, unsigned int i) __asm__("FUN_081075b0");
 int RcssMsgSend_PhonebookGetIdent(struct RcssSrv *s, struct GRemoteCtrl_Elem *e) __asm__("FUN_081111b0");
 
 extern const struct RcssEnum Rcss_pbTypeEnum[] __asm__("d_08304050");
-extern const char msg_noBthsServer[] __asm__("s_082fe390");
-extern const char cmd_phonebookIdent[] __asm__("s_082f46f8");
-extern const char id_phonebook[] __asm__("s_082fa83c");
-extern const char id_editable[] __asm__("s_082fa910");
-extern const char msg_pbGetIdentNoGcf[] __asm__("s_08300150");
-extern const char msg_pbGetIdentType[] __asm__("s_08300184");
-extern const char msg_pbGetIdentAppendType[] __asm__("s_083001b8");
-extern const char msg_pbGetIdentAppendEditable[] __asm__("s_083001f8");
-extern const char msg_pbGetIdentSend[] __asm__("s_0830023c");
 
 int RcssMsgSend_PhonebookGetIdent(struct RcssSrv *s, struct GRemoteCtrl_Elem *e)
 {
@@ -35,30 +29,31 @@ int RcssMsgSend_PhonebookGetIdent(struct RcssSrv *s, struct GRemoteCtrl_Elem *e)
     if (s == 0)
         return 0;
     if (s->server == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_noBthsServer);
+        CDispatcher_SendError2Router(s->owner, "No BTHS server started yet!");
         return 0;
     }
     StarRec_PAL_strcpy(dst, s->server);
-    StarRec_PAL_strcat(dst, cmd_phonebookIdent);
+    StarRec_PAL_strcat(dst, "_PhonebookIdent");
     gcf = GcfClient_GetGcfStruct(s, dst);
     if (gcf == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_pbGetIdentNoGcf);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhonebookGetIdent: Got no GCFStruct!");
         ok = 0;
     } else {
         if (e == 0)
             e = GRemoteCtrl_Elem(s->grc, s->grc->cfg.f5c);
         name = RcssEnum_ToName(Rcss_pbTypeEnum, e->id);
         if (name == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pbGetIdentType);
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhonebookGetIdent: not a valid PB_TYPE");
             ok = 0;
-        } else if (GCFStruct_AppendIdentFV(gcf, id_phonebook, name) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pbGetIdentAppendType);
+        } else if (GCFStruct_AppendIdentFV(gcf, "phonebook", name) != 0) {
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhonebookGetIdent: Error appending data PB_TYPE!");
             ok = 0;
-        } else if (GCFStruct_AppendIntFV(gcf, id_editable, e->editable) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pbGetIdentAppendEditable);
+        } else if (GCFStruct_AppendIntFV(gcf, "editable", e->editable) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgSend_PhonebookGetIdent(): Error appending data PB_EDITABLE!");
             ok = 0;
         } else if (RemoteCtrl_SendGcfStruct(s, gcf) == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pbGetIdentSend);
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhonebookGetIdent: Unable to send message!");
             ok = 0;
         }
         if (ok == 0)

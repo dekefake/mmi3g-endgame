@@ -1,9 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int HfpGwError_FromString(const char *s, int *value) __asm__("FUN_08102b5c");
 int sRcCtrl_BSSHFPDisconnectSCO_respDataDecompFunc(void *gcf, int *resp) __asm__("FUN_0811e99c");
-
-extern const char id_error[] __asm__("s_0830a86c");
 
 int sRcCtrl_BSSHFPDisconnectSCO_respDataDecompFunc(void *gcf, int *resp)
 {
@@ -14,7 +12,7 @@ int sRcCtrl_BSSHFPDisconnectSCO_respDataDecompFunc(void *gcf, int *resp)
         ret = 2;
     else if (resp == 0)
         ret = 2;
-    else if (GCFStruct_GetIdentifier(gcf, id_error, &ident) != 0 || HfpGwError_FromString(ident, resp) != 0)
+    else if (GCFStruct_GetIdentifier(gcf, "error", &ident) != 0 || HfpGwError_FromString(ident, resp) != 0)
         ret = 1;
     return ret;
 }

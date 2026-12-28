@@ -10,7 +10,7 @@ struct GPhoneInd {
     char tab[0x124 - 0x50];
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneIndTab_Init(void *t, void (*cb)(void *, int), void *ctx) __asm__("FUN_081a1a2c");
 void GPhoneInd_TabChanged(void *ctx, int n) __asm__("FUN_08167b80");
 int GPhoneAtReq_Init(void *at, void *timer, void (*cb)(void *), void *ctx) __asm__("FUN_08167ba4");

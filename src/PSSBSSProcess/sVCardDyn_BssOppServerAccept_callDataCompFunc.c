@@ -4,12 +4,8 @@ struct VCReq {
     char address[18];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-
-extern const char msg_invalid_param[] __asm__("s_082b9254");
-extern const char key_address[] __asm__("s_082b92ac");
-extern const char msg_append_failed[] __asm__("s_082b92b4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 
 int sVCardDyn_BssOppServerAccept_callDataCompFunc(void *pCallGCFStruct, void *pData) __asm__("FUN_0809edac");
 
@@ -22,10 +18,12 @@ int sVCardDyn_BssOppServerAccept_callDataCompFunc(void *pCallGCFStruct, void *pD
         ret = 2;
     else if (pCallGCFStruct == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(pReq->owner, msg_invalid_param);
-    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, key_address, pReq->address) != 0) {
+        CDispatcher_SendError2Router(pReq->owner,
+            "sVCardDyn_BssOppServerAccept_callDataCompFunc(), invalid parameter \"pCallGCFStruct\".");
+    } else if (GCFStruct_AppendStringFV(pCallGCFStruct, "address", pReq->address) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(pReq->owner, msg_append_failed);
+        CDispatcher_SendError2Router(pReq->owner,
+            "sVCardDyn_BssOppServerAccept_callDataCompFunc(), function call GCFStruct_AppendStringFV(address) failed.");
     }
     return ret;
 }

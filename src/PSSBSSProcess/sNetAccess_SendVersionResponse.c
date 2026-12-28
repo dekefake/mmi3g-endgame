@@ -8,45 +8,20 @@ struct NetAccess {
     const char *swRevision;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int GCFStruct_AppendStringListFV(void *list, const char *s) __asm__("FUN_08046a3c");
-int GCFStruct_AppendListFV(void *list, void *sub) __asm__("FUN_08048834");
-int GCFStruct_AppendFV(void *gcf, void *list) __asm__("FUN_080471ac");
-int GCFStruct_FreeFV(void *list) __asm__("FUN_080484b4");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int GCFStruct_AppendStringListFV(void *list, const char *s) __asm__("GCFStruct_AppendStringListFV");
+int GCFStruct_AppendListFV(void *list, void *sub) __asm__("GCFStruct_AppendListFV");
+int GCFStruct_AppendFV(void *gcf, void *list) __asm__("GCFStruct_AppendFV");
+int GCFStruct_FreeFV(void *list) __asm__("GCFStruct_FreeFV");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int ConfigMgr_GetValueStringDef(void *cfg, const char *section, const char *key, const char *def, char **value,
-                                unsigned int *len) __asm__("FUN_08048000");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
+                                unsigned int *len) __asm__("ConfigMgr_GetValueStringDef");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
 int sNetAccess_SendGCFResp(struct NetAccess *n, void *gcf, const char *name, const char *value) __asm__("FUN_0814bd50");
 int sNetAccess_SendVersionResponse(void *handle, void *gcf, const char *result) __asm__("FUN_0814ec28");
-
-extern const char str_resultOk[] __asm__("s_08347ad4");
-extern const char hw_001[] __asm__("d_08347ea5+3");
-extern const char hw_002[] __asm__("d_08347ea5+7");
-extern const char hw_x[] __asm__("d_08347ea5+15");
-extern const char msg_svInvalid[] __asm__("s_0834a4e4");
-extern const char id_defVersionList[] __asm__("s_0834a518");
-extern const char msg_svInitList[] __asm__("s_0834a52c");
-extern const char id_nas[] __asm__("s_0834a570");
-extern const char ver_nas[] __asm__("s_0834a578");
-extern const char msg_svAppend[] __asm__("s_0834a584");
-extern const char id_nad[] __asm__("s_0834a5d0");
-extern const char key_swRevision[] __asm__("s_0834a5d8");
-extern const char ver_default[] __asm__("s_0834a5e4");
-extern const char key_hwRevision[] __asm__("s_0834a5ec");
-extern const char msg_svConfig[] __asm__("s_0834a5f8");
-extern const char ver_02003[] __asm__("s_0834a648");
-extern const char msg_svDowngrade[] __asm__("s_0834a650");
-extern const char ver_02002[] __asm__("s_0834a690");
-extern const char msg_svAppendList[] __asm__("s_0834a698");
-extern const char id_naw[] __asm__("s_0834a6dc");
-extern const char id_needVersionList[] __asm__("s_0834a6e4");
-extern const char msg_svAppendFV[] __asm__("s_0834a6f8");
-extern const char id_getversionError[] __asm__("s_0834a738");
-extern const char msg_svResp[] __asm__("s_0834a74c");
 
 int sNetAccess_SendVersionResponse(void *handle, void *gcf, const char *result)
 {
@@ -66,110 +41,127 @@ int sNetAccess_SendVersionResponse(void *handle, void *gcf, const char *result)
     else {
         n = handle;
         if (gcf == 0) {
-            CDispatcher_SendError2Router(n->owner, msg_svInvalid);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_SendVersionResponse(): invalid message.");
             err = 1;
-        } else if (GCFStruct_InitListFV(&versions, id_defVersionList) != 0
+        } else if (GCFStruct_InitListFV(&versions, "def_version_list") != 0
                    || GCFStruct_InitListFV(&list, 0) != 0) {
-            CDispatcher_SendError2Router(n->owner, msg_svInitList);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_SendVersionResponse(): GCFStruct_InitListFV() failed.");
             err = 1;
-        } else if (GCFStruct_AppendStringListFV(list, id_nas) != 0
-                   || GCFStruct_AppendStringListFV(list, ver_nas) != 0) {
-            CDispatcher_SendError2Router(n->owner, msg_svAppend);
+        } else if (GCFStruct_AppendStringListFV(list, "ID_NAS") != 0
+                   || GCFStruct_AppendStringListFV(list, "1.8.41_001") != 0) {
+            CDispatcher_SendError2Router(n->owner,
+                "sNetAccess_SendVersionResponse(): GCFStruct_AppendStringListFV() failed.");
             err = 1;
         }
         if (GCFStruct_AppendListFV(versions, list) != 0) {
-            CDispatcher_SendError2Router(n->owner, msg_svAppendList);
+            CDispatcher_SendError2Router(n->owner,
+                "sNetAccess_SendVersionResponse(): GCFStruct_AppendListFV() failed.");
             err = 1;
         } else if (list = 0, GCFStruct_InitListFV(&list, 0) != 0) {
-            CDispatcher_SendError2Router(n->owner, msg_svInitList);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_SendVersionResponse(): GCFStruct_InitListFV() failed.");
             err = 1;
-        } else if (GCFStruct_AppendStringListFV(list, id_nad) != 0) {
-            CDispatcher_SendError2Router(n->owner, msg_svAppend);
+        } else if (GCFStruct_AppendStringListFV(list, "ID_NAD") != 0) {
+            CDispatcher_SendError2Router(n->owner,
+                "sNetAccess_SendVersionResponse(): GCFStruct_AppendStringListFV() failed.");
             err = 1;
         } else {
             if (n->cfg != 0
-                && (ConfigMgr_GetValueStringDef(n->cfg, 0, key_swRevision, ver_default, &sw, &swLen) != 0
-                    || ConfigMgr_GetValueStringDef(n->cfg, 0, key_hwRevision, hw_001, &hw, &hwLen) != 0)) {
+                && (ConfigMgr_GetValueStringDef(n->cfg, 0, "SWRevision", "00.001", &sw, &swLen) != 0
+                    || ConfigMgr_GetValueStringDef(n->cfg, 0, "HWRevision", "001", &hw, &hwLen) != 0)) {
                 err = 1;
-                CDispatcher_SendError2Router(n->owner, msg_svConfig);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_SendVersionResponse(): ConfigMgr_GetValueIntegerElemDef() failed.");
             }
-            if (StarRec_PAL_strcmp(str_resultOk, result) != 0)
-                r = GCFStruct_AppendStringListFV(list, ver_default);
+            if (StarRec_PAL_strcmp("NET_ACCESS_RESULT_OK", result) != 0)
+                r = GCFStruct_AppendStringListFV(list, "00.001");
             else if (sw != 0) {
                 const char *v = sw;
-                if (StarRec_PAL_strcmp(v, ver_02003) == 0 && hw != 0
-                    && (StarRec_PAL_strcmp(hw, hw_001) == 0 || StarRec_PAL_strcmp(hw, hw_002) == 0)
-                    && n->hwInfo != 0 && StarRec_PAL_strstr(n->hwInfo, hw_x) == 0) {
-                    CDispatcher_SendInfo2Router(n->owner, msg_svDowngrade);
-                    v = ver_02002;
+                if (StarRec_PAL_strcmp(v, "02.003") == 0 && hw != 0
+                    && (StarRec_PAL_strcmp(hw, "001") == 0 || StarRec_PAL_strcmp(hw, "002") == 0)
+                    && n->hwInfo != 0 && StarRec_PAL_strstr(n->hwInfo, ";x") == 0) {
+                    CDispatcher_SendInfo2Router(n->owner,
+                        "sNetAccess_SendVersionResponse(): Initial Block - old version.");
+                    v = "02.002";
                 }
                 r = GCFStruct_AppendStringListFV(list, v);
             } else if (n->swRevision != 0) {
                 const char *v = n->swRevision;
-                if (StarRec_PAL_strcmp(v, ver_02003) == 0 && n->hwRevision != 0
-                    && (StarRec_PAL_strcmp(n->hwRevision, hw_001) == 0
-                        || StarRec_PAL_strcmp(n->hwRevision, hw_002) == 0)
-                    && n->hwInfo != 0 && StarRec_PAL_strstr(n->hwInfo, hw_x) == 0) {
-                    CDispatcher_SendInfo2Router(n->owner, msg_svDowngrade);
+                if (StarRec_PAL_strcmp(v, "02.003") == 0 && n->hwRevision != 0
+                    && (StarRec_PAL_strcmp(n->hwRevision, "001") == 0
+                        || StarRec_PAL_strcmp(n->hwRevision, "002") == 0)
+                    && n->hwInfo != 0 && StarRec_PAL_strstr(n->hwInfo, ";x") == 0) {
+                    CDispatcher_SendInfo2Router(n->owner,
+                        "sNetAccess_SendVersionResponse(): Initial Block - old version.");
                     __asm__ volatile ("");
-                    v = ver_02002;
+                    v = "02.002";
                     __asm__ ("" : : "r" (err));
                     __asm__ ("" : : "r" (err));
                     __asm__ ("" : : "r" (err));
                 }
                 r = GCFStruct_AppendStringListFV(list, v);
             } else
-                r = GCFStruct_AppendStringListFV(list, ver_default);
+                r = GCFStruct_AppendStringListFV(list, "00.001");
             if (r != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(n->owner, msg_svAppend);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_SendVersionResponse(): GCFStruct_AppendStringListFV() failed.");
             }
             if (err == 0) {
                 if (GCFStruct_AppendListFV(versions, list) != 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_svAppendList);
+                    CDispatcher_SendError2Router(n->owner,
+                        "sNetAccess_SendVersionResponse(): GCFStruct_AppendListFV() failed.");
                     err = 1;
                 } else if (list = 0, GCFStruct_InitListFV(&list, 0) != 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_svInitList);
+                    CDispatcher_SendError2Router(n->owner,
+                        "sNetAccess_SendVersionResponse(): GCFStruct_InitListFV() failed.");
                     err = 1;
-                } else if (GCFStruct_AppendStringListFV(list, id_naw) != 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_svAppend);
+                } else if (GCFStruct_AppendStringListFV(list, "ID_NAW") != 0) {
+                    CDispatcher_SendError2Router(n->owner,
+                        "sNetAccess_SendVersionResponse(): GCFStruct_AppendStringListFV() failed.");
                     err = 1;
                 } else {
-                    if (StarRec_PAL_strcmp(str_resultOk, result) != 0)
-                        r = GCFStruct_AppendStringListFV(list, hw_001);
+                    if (StarRec_PAL_strcmp("NET_ACCESS_RESULT_OK", result) != 0)
+                        r = GCFStruct_AppendStringListFV(list, "001");
                     else if (hw != 0)
                         r = GCFStruct_AppendStringListFV(list, hw);
                     else if (n->hwRevision != 0)
                         r = GCFStruct_AppendStringListFV(list, n->hwRevision);
                     else
-                        r = GCFStruct_AppendStringListFV(list, hw_001);
+                        r = GCFStruct_AppendStringListFV(list, "001");
                     if (r != 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_svAppend);
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_SendVersionResponse(): GCFStruct_AppendStringListFV() failed.");
                         err = 1;
                     }
                 }
                 if (err == 0) {
                     if (GCFStruct_AppendListFV(versions, list) != 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_svAppendList);
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_SendVersionResponse(): GCFStruct_AppendListFV() failed.");
                         err = 1;
                     } else if (GCFStruct_AppendFV(gcf, versions) != 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_svAppendFV);
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_SendVersionResponse(): GCFStruct_AppendFV() failed.");
                         err = 1;
                     } else {
                         versions = 0;
                         list = 0;
-                        if (GCFStruct_InitListFV(&versions, id_needVersionList) != 0
+                        if (GCFStruct_InitListFV(&versions, "need_version_list") != 0
                             || GCFStruct_InitListFV(&list, 0) != 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_svInitList);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_SendVersionResponse(): GCFStruct_InitListFV() failed.");
                             err = 1;
                         } else if (GCFStruct_AppendListFV(versions, list) != 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_svAppendList);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_SendVersionResponse(): GCFStruct_AppendListFV() failed.");
                             err = 1;
                         } else if (GCFStruct_AppendFV(gcf, versions) != 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_svAppendFV);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_SendVersionResponse(): GCFStruct_AppendFV() failed.");
                             err = 1;
-                        } else if (sNetAccess_SendGCFResp(n, gcf, id_getversionError, result) != 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_svResp);
+                        } else if (sNetAccess_SendGCFResp(n, gcf, "getversion_error", result) != 0) {
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_SendVersionResponse(): sPhone_SendGCFResp() failed.");
                             err = 1;
                         }
                     }

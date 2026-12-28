@@ -26,18 +26,13 @@ struct sPhone {
     const char *codec;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int MsgQueue_ReceiveMsg(void *queue, struct sPhoneMsg **msg) __asm__("FUN_08047adc");
-int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out, int *outLen) __asm__("FUN_08049244");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int MsgQueue_ReceiveMsg(void *queue, struct sPhoneMsg **msg) __asm__("MsgQueue_ReceiveMsg");
+int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, int len, char *out, int *outLen) __asm__("StarRec_StrCodecMgrEncode");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 int sPhone_Write_Call(struct sPhone *p, int handle, const char *codec, const char *data) __asm__("FUN_081312e8");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sPhone_PeikerWriteThread(struct sPhone *p) __asm__("FUN_081335c4");
-
-extern const char msg_pwtReceive[] __asm__("s_0832a3d4");
-extern const char msg_pwtCalloc[] __asm__("s_0832a410");
-extern const char msg_pwtEncode[] __asm__("s_0832a44c");
-extern const char msg_pwtCall[] __asm__("s_0832a48c");
 
 int sPhone_PeikerWriteThread(struct sPhone *p)
 {
@@ -52,24 +47,27 @@ int sPhone_PeikerWriteThread(struct sPhone *p)
     else do {
         { register int k __asm__ ("r9"); __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (p) : "r" (k)); }
         if (MsgQueue_ReceiveMsg(p->queue, &msg) != 0) {
-            CDispatcher_SendError2Router(p->owner, msg_pwtReceive);
+            CDispatcher_SendError2Router(p->owner, "sPhone_PeikerWriteThread(): MsgQueue_ReceiveMsg() failed.");
             err = 1;
         } else if (msg == 0)
             quit = 1;
         else {
             if (p->closing == 0) {
                 if (StarRec_StrCodecMgrEncode(p->codecMgr, p->codec, msg->data, msg->len, 0, &outLen) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_pwtEncode);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_PeikerWriteThread(): StarRec_StrCodecMgrEncode() failed.");
                     err = 1;
                 } else if ((out = internStarRec_PAL_calloc(outLen, 1)) == 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_pwtCalloc);
+                    CDispatcher_SendError2Router(p->owner, "sPhone_PeikerWriteThread(): StarRec_PAL_calloc() failed.");
                     err = 1;
                 } else if (StarRec_StrCodecMgrEncode(p->codecMgr, p->codec, msg->data, msg->len, out, &outLen) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_pwtEncode);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_PeikerWriteThread(): StarRec_StrCodecMgrEncode() failed.");
                     err = 1;
                 } else {
                     if (sPhone_Write_Call(p, p->chan[0].handle, p->codec, out) != 0)
-                        CDispatcher_SendError2Router(p->owner, msg_pwtCall);
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_PeikerWriteThread(): sPhone_Write_Call() failed.");
                     internStarRec_PAL_free(out);
                     out = 0;
                 }

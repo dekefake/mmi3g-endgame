@@ -28,14 +28,10 @@ struct BssBthsMsg {
     int pad[2];
 };
 
-extern const char s_error[] __asm__("s_08375904");
-extern const char s_errorDefault[] __asm__("s_0837590c");
-extern const char msg_send[] __asm__("s_0837836c");
-
 int io_write(void *h, void *msg, int flags) __asm__("FUN_081d80c0");
 int BssBths_SendGCFResp(struct BssBths *self, void *gcf, const char *ident, const char *value) __asm__("FUN_081c0cdc");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 
 void BssBths_WT_CB_ConnectSCO(struct BssBthsCtx *ctx) __asm__("FUN_081c40e0");
 
@@ -56,9 +52,10 @@ void BssBths_WT_CB_ConnectSCO(struct BssBthsCtx *ctx)
         slots = self->slots;
         io = slots[id - 1].io;
         if (io_write(io, &msg, 0) != 1) {
-            if (BssBths_SendGCFResp(self, inst->scoResp, s_error, s_errorDefault) != 0) {
+            if (BssBths_SendGCFResp(self, inst->scoResp, "error", "BSS_SPPCRD_ERROR_DEFAULT") != 0) {
                 fail = 1;
-                CDispatcher_SendError2Router(self->owner, msg_send);
+                CDispatcher_SendError2Router(self->owner,
+                    "BssBths__WT_CB_ConnectSCO(): BssBths__SendGCFResp() failed.");
             }
             if (fail)
                 GCFStruct_FreeGCFStruct(inst->scoResp);

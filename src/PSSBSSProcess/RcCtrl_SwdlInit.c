@@ -10,12 +10,12 @@ struct RcCtrl {
     struct RcSwdl swdl;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int StarRec_PAL_MutexInit(void **mutex) __asm__("FUN_08048380");
-int StarRec_PAL_MutexDeInit(void **mutex) __asm__("FUN_08046924");
-int RcSwdl_TimerOpen(void) __asm__("FUN_080482a0");
-int RcSwdl_TimerClose(void) __asm__("FUN_08047024");
-int RcSwdl_TimerInit(void *timer, int ms) __asm__("FUN_08046c88");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_MutexInit(void **mutex) __asm__("StarRec_PAL_MutexInit");
+int StarRec_PAL_MutexDeInit(void **mutex) __asm__("StarRec_PAL_MutexDeInit");
+int RcSwdl_TimerOpen(void) __asm__("StarRec_PAL_TimerInitializeTiming");
+int RcSwdl_TimerClose(void) __asm__("StarRec_PAL_TimerUninitializeTiming");
+int RcSwdl_TimerInit(void *timer, int ms) __asm__("StarRec_PAL_TimerInit");
 int RcCtrl_SwdlInit(struct RcCtrl *rc) __asm__("FUN_081048d8");
 int RcCtrl_SwdlDeInit(struct RcCtrl *rc) __asm__("FUN_08104940");
 

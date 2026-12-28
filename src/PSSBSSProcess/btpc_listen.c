@@ -3,6 +3,8 @@
 
 int btpc_listen(struct btpc *p) __asm__("FUN_0820d8c4");
 
+int btpc_refs __asm__("d_083b70e8") = 0;
+
 int btpc_listen(struct btpc *p)
 {
     int ret = 0;

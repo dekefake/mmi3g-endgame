@@ -24,10 +24,6 @@ struct GPhoneCall {
     struct GPhoneCallReq req;
 };
 
-extern char s_ata[] __asm__("s_0835a4d4");
-extern char s_chld0[] __asm__("s_0835a4e4");
-extern char s_chup[] __asm__("s_0835a4f0");
-
 unsigned int GPhoneSrv_GetFeatures(struct GPhoneSrv *s) __asm__("FUN_0815b300");
 int GPhoneSrv_GetCalls(struct GPhoneSrv *d, struct GPhoneSrvLine **out) __asm__("FUN_0815b9e2");
 int GPhoneFlags_TestBit(const unsigned char *f, unsigned int n) __asm__("FUN_08167534");
@@ -50,15 +46,15 @@ void GPhoneCall_AnswerDone(struct GPhoneCall *p, unsigned int status)
         case 15:
             if (c->req.line != 0 && (int)(~f & 7) > 1 && lines[c->req.line - 1].state == 6
                 && GPhoneFlags_TestBit(c->flags, 17) != 0 && GPhoneFlags_TestBit(c->flags, 12) != 0)
-                cmd = s_chld0;
+                cmd = "AT+CHLD=0\r";
             else
-                cmd = s_chup;
+                cmd = "AT+CHUP\r";
             if (GPhoneJob_Start(c->job, cmd, c->delay, 0, c->timeout, GPhoneCall_Done, c) != 0)
                 c->cb(c->ctx, status);
             break;
         case 34:
             if ((int)(((f >> 7) & 1) + ((f >> 11) & 1)) > 0) {
-                if (GPhoneJob_Start(c->job, s_ata, c->delay, 0, c->timeout, GPhoneCall_Done, c) != 0)
+                if (GPhoneJob_Start(c->job, "ATA\r", c->delay, 0, c->timeout, GPhoneCall_Done, c) != 0)
                     c->cb(c->ctx, status);
             } else
                 c->cb(c->ctx, status);

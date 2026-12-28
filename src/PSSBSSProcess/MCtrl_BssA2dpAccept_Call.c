@@ -48,23 +48,15 @@ struct SysCallResp {
     char data[0x18];
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sMCtrl_BssA2dpAccept_callDataComposeFunc(void *gcf, struct A2dpAccept_req *req) __asm__("FUN_0822bc04");
 int sMCtrl_BssA2dpAccept_respDataDecompFunc(void *gcf, struct A2dpAccept_resp *resp) __asm__("FUN_0822bcd8");
 int MCtrl_BssA2dpAccept_Call(struct MCtrl *m, struct MCtrl_inst *inst, int *reason) __asm__("FUN_0822ba94");
-
-extern const char msg_badInst[] __asm__("s_08393668");
-extern const char str_name[] __asm__("s_083936a4");
-extern const char msg_initFailed[] __asm__("s_083936b4");
-extern const char msg_callFailed[] __asm__("s_08393708");
-extern const char msg_rejected[] __asm__("s_08393748");
-extern const char msg_timeout[] __asm__("s_08393798");
-extern const char msg_sendFailed[] __asm__("s_083937dc");
 
 int MCtrl_BssA2dpAccept_Call(struct MCtrl *m, struct MCtrl_inst *inst, int *reason)
 {
@@ -75,7 +67,7 @@ int MCtrl_BssA2dpAccept_Call(struct MCtrl *m, struct MCtrl_inst *inst, int *reas
 
     if (m != 0) {
         if (inst == 0)
-            CDispatcher_SendError2Router(m->owner, msg_badInst);
+            CDispatcher_SendError2Router(m->owner, "MCtrl_BssA2dpAccept_Call(), invalid parameter \"pInstData\".");
         else {
             StarRec_PAL_memset(&req, 0, sizeof(req));
             StarRec_PAL_memset(&resp, 0, sizeof(resp));
@@ -85,19 +77,22 @@ int MCtrl_BssA2dpAccept_Call(struct MCtrl *m, struct MCtrl_inst *inst, int *reas
             req.audioConf = inst->f90;
             resp.owner = m->owner;
             resp.result = ret;
-            if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, str_name, &req,
+            if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, "BSS_A2DP_Accept", &req,
                                                sMCtrl_BssA2dpAccept_callDataComposeFunc, &resp,
                                                sMCtrl_BssA2dpAccept_respDataDecompFunc) != 0)
-                CDispatcher_SendError2Router(m->owner, msg_initFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "MCtrl_BssA2dpAccept_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 switch (SysCallMgr_Send(m->sysCallMgr, &sc, 60)) {
                 case 0:
                     if (resp.result != 0) {
                         *reason = resp.reason;
                         if (resp.reason != 5)
-                            CDispatcher_SendError2Router(m->owner, msg_callFailed);
+                            CDispatcher_SendError2Router(m->owner,
+                                "MCtrl_BssA2dpAccept_Call(), system call BSS_A2DP_Accept failed.");
                         else
-                            CDispatcher_SendInfo2Router(m->owner, msg_rejected);
+                            CDispatcher_SendInfo2Router(m->owner,
+                                "MCtrl_BssA2dpAccept_Call(), system call BSS_A2DP_Accept no incoming connection");
                     } else {
                         struct MCtrl_codec *codec = &inst->codec;
 
@@ -109,10 +104,12 @@ int MCtrl_BssA2dpAccept_Call(struct MCtrl *m, struct MCtrl_inst *inst, int *reas
                     }
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(m->owner, msg_timeout);
+                    CDispatcher_SendError2Router(m->owner,
+                        "MCtrl_BssA2dpAccept_Call(), system call BSS_A2DP_Accept timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "MCtrl_BssA2dpAccept_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

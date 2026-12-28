@@ -86,9 +86,7 @@ struct GPhoneSms {
     void *ctx;
 };
 
-extern char s_at_cpms_q[] __asm__("s_0835ac9c");
-
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneJob_Trigger(void *j) __asm__("FUN_08167388");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(struct GPhoneSms *s, unsigned int status), struct GPhoneSms *s) __asm__("FUN_081672e4");
@@ -108,7 +106,7 @@ int GPhoneSms_QueryStorage(struct GPhoneSms *s, void (*cb)(struct GPhoneSms *s, 
         cmd = s->cmd;
     }
     if (GPhoneJob_GetState(job) == 0) {
-        StarRec_PAL_sprintf(cmd, s_at_cpms_q);
+        StarRec_PAL_sprintf(cmd, "AT+CPMS?\r");
         if (GPhoneJob_Start(job, cmd, 100, 0, 5000, cb, s) != 0)
             ret = -2;
         else {

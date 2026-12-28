@@ -41,53 +41,21 @@ struct NetAccess_Call {
     const char **sender;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("FUN_08048268");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-void *StarRec_PAL_memset(void *p, int c, int n) __asm__("FUN_08047174");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int EventMgr_Send(void *mgr, const char *name, const void *data, void *composeFunc) __asm__("FUN_080483b8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetString(void *req, const char *key, const char **value) __asm__("GCFStruct_GetString");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+void *StarRec_PAL_memset(void *p, int c, int n) __asm__("StarRec_PAL_memset");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int EventMgr_Send(void *mgr, const char *name, const void *data, void *composeFunc) __asm__("EventMgr_Send");
 void sNetAccess_PhonePower_eventDataComposeFunc(void) __asm__("FUN_08151b34");
 int sNetAccess_SendGCFResp(struct NetAccess *n, void *gcf, const char *name, const char *value) __asm__("FUN_0814bd50");
-
-extern const char str_resultOk[] __asm__("s_08347ad4");
-extern const char msg_invalidMsg[] __asm__("s_08347f38");
-extern const char msg_badType[] __asm__("s_08347f64");
-extern const char msg_respFailed[] __asm__("s_08347f98");
-extern const char msg_noNad[] __asm__("s_08347fd8");
-extern const char msg_illegalStatus[] __asm__("s_08348010");
-extern const char str_device[] __asm__("s_0834803c");
-extern const char msg_getString[] __asm__("s_08348044");
-extern const char str_resultParamError[] __asm__("s_08348084");
-extern const char str_resultSystemError[] __asm__("s_08347c30");
-extern const char str_dungwData[] __asm__("s_083480a8");
-extern const char str_modemPort[] __asm__("s_083480b4");
-extern const char str_handle[] __asm__("s_083480c0");
-extern const char str_dlci[] __asm__("s_083480c8");
-extern const char msg_appendFailed[] __asm__("s_083480d0");
-extern const char msg_portOpen[] __asm__("s_0834810c");
-extern const char str_resultNotAllowed[] __asm__("s_0834813c");
-extern const char msg_invalidDevice[] __asm__("s_0834815c");
-extern const char msg_noDevice[] __asm__("s_0834818c");
-extern const char str_phoneCtrl[] __asm__("s_083481c0");
-extern const char msg_callocFailed[] __asm__("s_083481cc");
-extern const char msg_strcpyFailed[] __asm__("s_08348204");
-extern const char msg_version[] __asm__("s_08348234");
-extern const char str_maxRead[] __asm__("s_08348260");
-extern const char str_maxWrite[] __asm__("s_0834826c");
-extern const char str_result[] __asm__("s_08347acc");
-extern const char msg_sendFailed[] __asm__("s_08348278");
-extern const char str_evPhonePower[] __asm__("s_083482b0");
-extern const char str_on[] __asm__("d_08347905+3");
-extern const char str_off[] __asm__("d_083478f2+2");
-extern const char msg_eventSend[] __asm__("s_083482cc");
 
 int sNetAccess_OpenCallback(void *h, struct NetAccess_Call *call) __asm__("FUN_0814c818");
 
@@ -96,7 +64,7 @@ int sNetAccess_OpenCallback(void *h, struct NetAccess_Call *call)
     struct NetAccess *n;
     int err = 0;
     int cmp = -1;
-    const char *result = str_resultOk;
+    const char *result = "NET_ACCESS_RESULT_OK";
     int first = 0;
     int port = 0;
     void *resp = 0;
@@ -112,24 +80,26 @@ int sNetAccess_OpenCallback(void *h, struct NetAccess_Call *call)
     else {
         n = h;
         if (call == 0) {
-            CDispatcher_SendError2Router(n->owner, msg_invalidMsg);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_OpenCallback(): invalid message.");
             err = 1;
         } else if (call->type != 1) {
-            CDispatcher_SendError2Router(n->owner, msg_badType);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_OpenCallback(): invalid message type.");
             err = 1;
         } else {
             if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_respFailed);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_OpenCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
             } else if (n->nad == 0) {
-                CDispatcher_SendError2Router(n->owner, msg_noNad);
-                result = str_resultNotAllowed;
+                CDispatcher_SendError2Router(n->owner, "sNetAccess_OpenCallback(): no NAD is being controlled.");
+                result = "NET_ACCESS_RESULT_NOT_ALLOWED";
             } else if (n->status != 0 && n->status != 2 && n->status != 3 && n->status != 6 && n->status != 7) {
-                CDispatcher_SendError2Router(n->owner, msg_illegalStatus);
-                result = str_resultNotAllowed;
-            } else if (GCFStruct_GetString(call, str_device, &device) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_getString);
-                result = str_resultParamError;
+                CDispatcher_SendError2Router(n->owner, "sNetAccess_OpenCallback(): illegal status.");
+                result = "NET_ACCESS_RESULT_NOT_ALLOWED";
+            } else if (GCFStruct_GetString(call, "device", &device) != 0) {
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_OpenCallback(): GCFStruct_GetString(device) failed.");
+                result = "NET_ACCESS_RESULT_PARAMETER_ERROR";
             } else {
                 if (n->status == 0) {
                     count = 100;
@@ -139,9 +109,9 @@ int sNetAccess_OpenCallback(void *h, struct NetAccess_Call *call)
                         st = n->status;
                     } while (st == 0 && count != 0);
                     if (st != 2 && st != 3 && st != 6 && st != 7)
-                        result = str_resultSystemError;
+                        result = "NET_ACCESS_RESULT_SYSTEM_ERROR";
                 }
-                if (StarRec_PAL_strcmp(result, str_resultOk) == 0) {
+                if (StarRec_PAL_strcmp(result, "NET_ACCESS_RESULT_OK") == 0) {
                     if (StarRec_PAL_strlen(device) != 0) {
                         i = 0;
                         cmp = -1;
@@ -155,67 +125,72 @@ int sNetAccess_OpenCallback(void *h, struct NetAccess_Call *call)
                             if (n->ports[port].open == 0 || n->openCount == 0) {
                                 if (n->openCount == 0)
                                     n->dunPort = 0;
-                                else if (StarRec_PAL_strcmp(n->devs[i].name, str_dungwData) == 0
-                                         || StarRec_PAL_strcmp(n->devs[i].name, str_modemPort) == 0) {
+                                else if (StarRec_PAL_strcmp(n->devs[i].name, "DUNGW_DATA") == 0
+                                         || StarRec_PAL_strcmp(n->devs[i].name, "MODEM_PORT") == 0) {
                                     n->dunPort = port + 1;
                                     StarRec_PAL_memset(n->dunData, 0, 20);
                                 }
-                                if (GCFStruct_AppendIntFV(resp, str_handle, port + 1) != 0
-                                    || GCFStruct_AppendIntFV(resp, str_dlci, n->devs[i].dlci) != 0) {
-                                    CDispatcher_SendError2Router(n->owner, msg_appendFailed);
+                                if (GCFStruct_AppendIntFV(resp, "handle", port + 1) != 0
+                                    || GCFStruct_AppendIntFV(resp, "dlci", n->devs[i].dlci) != 0) {
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_OpenCallback(): GCFStruct_AppendIntFV() failed.");
                                     err = 1;
                                 } else if (n->active == 0)
                                     n->active = 1;
                             } else {
-                                CDispatcher_SendError2Router(n->owner, msg_portOpen);
-                                result = str_resultNotAllowed;
+                                CDispatcher_SendError2Router(n->owner, "sNetAccess_OpenCallback(): port already open.");
+                                result = "NET_ACCESS_RESULT_NOT_ALLOWED";
                             }
                         } else {
-                            CDispatcher_SendError2Router(n->owner, msg_invalidDevice);
-                            result = str_resultNotAllowed;
+                            CDispatcher_SendError2Router(n->owner, "sNetAccess_OpenCallback(): invalid device name.");
+                            result = "NET_ACCESS_RESULT_NOT_ALLOWED";
                         }
                     } else {
-                        CDispatcher_SendError2Router(n->owner, msg_noDevice);
-                        result = str_resultNotAllowed;
+                        CDispatcher_SendError2Router(n->owner, "sNetAccess_OpenCallback(): no device name given.");
+                        result = "NET_ACCESS_RESULT_NOT_ALLOWED";
                     }
                 }
             }
             if (err == 0) {
                 sender = *call->sender;
-                if (n->ownerName == 0 && StarRec_PAL_strcmp(sender, str_phoneCtrl) == 0) {
+                if (n->ownerName == 0 && StarRec_PAL_strcmp(sender, "PhoneCtrl") == 0) {
                     first = 1;
                     name = internStarRec_PAL_calloc(StarRec_PAL_strlen(sender) + 1, 1);
                     n->ownerName = name;
                     if (name == 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_callocFailed);
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_OpenCallback(): StarRec_PAL_calloc() failed.");
                         err = 1;
                     } else if (StarRec_PAL_strcpy(name, sender) == 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_strcpyFailed);
+                        CDispatcher_SendError2Router(n->owner, "sNetAccess_OpenCallback(): gcf_strcpy() failed.");
                         err = 1;
                     }
                 }
             }
             if (err == 0) {
                 if (first == 1)
-                    CDispatcher_SendInfo2Router(n->owner, msg_version);
-                if (StarRec_PAL_strcmp(result, str_resultOk) == 0) {
-                    if (GCFStruct_AppendIntFV(resp, str_maxRead, 128) != 0
-                        || GCFStruct_AppendIntFV(resp, str_maxWrite, 256) != 0) {
+                    CDispatcher_SendInfo2Router(n->owner, "NetAccess service component, 1.8.041_001");
+                if (StarRec_PAL_strcmp(result, "NET_ACCESS_RESULT_OK") == 0) {
+                    if (GCFStruct_AppendIntFV(resp, "max_read", 128) != 0
+                        || GCFStruct_AppendIntFV(resp, "max_write", 256) != 0) {
                         err = 1;
-                        CDispatcher_SendError2Router(n->owner, msg_appendFailed);
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_OpenCallback(): GCFStruct_AppendIntFV() failed.");
                     }
                     n->ports[port].open = 1;
                     if (n->openCount == 0)
                         n->ports[port].owned = 1;
-                } else if (GCFStruct_AppendIntFV(resp, str_handle, -1) != 0
-                           || GCFStruct_AppendIntFV(resp, str_maxRead, -1) != 0
-                           || GCFStruct_AppendIntFV(resp, str_maxWrite, -1) != 0) {
+                } else if (GCFStruct_AppendIntFV(resp, "handle", -1) != 0
+                           || GCFStruct_AppendIntFV(resp, "max_read", -1) != 0
+                           || GCFStruct_AppendIntFV(resp, "max_write", -1) != 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(n->owner, msg_appendFailed);
+                    CDispatcher_SendError2Router(n->owner,
+                        "sNetAccess_OpenCallback(): GCFStruct_AppendIntFV() failed.");
                 }
                 if (err == 0) {
-                    if (sNetAccess_SendGCFResp(n, resp, str_result, result) != 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_sendFailed);
+                    if (sNetAccess_SendGCFResp(n, resp, "result", result) != 0) {
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_OpenCallback(): sPhone_SendGCFResp() failed.");
                         internStarRec_PAL_free(resp);
                         resp = 0;
                         err = 1;
@@ -227,19 +202,25 @@ int sNetAccess_OpenCallback(void *h, struct NetAccess_Call *call)
                         else if (st == 3) {
                             if (n->powerState == 4) {
                                 if (n->openCount < n->maxOpen) {
-                                    st = EventMgr_Send(n->eventMgr, str_evPhonePower, str_on, sNetAccess_PhonePower_eventDataComposeFunc);
+                                    st = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "ON",
+                                        sNetAccess_PhonePower_eventDataComposeFunc);
                                     if (st != 0 && st != 3)
-                                        CDispatcher_SendError2Router(n->owner, msg_eventSend);
+                                        CDispatcher_SendError2Router(n->owner,
+                                            "sNetAccess_OpenCallback(): EventMgr_Send() failed.");
                                 }
                             } else if (n->powerState == 2 || n->powerState == 3) {
-                                st = EventMgr_Send(n->eventMgr, str_evPhonePower, str_off, sNetAccess_PhonePower_eventDataComposeFunc);
+                                st = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "OFF",
+                                    sNetAccess_PhonePower_eventDataComposeFunc);
                                 if (st != 0 && st != 3)
-                                    CDispatcher_SendError2Router(n->owner, msg_eventSend);
+                                    CDispatcher_SendError2Router(n->owner,
+                                        "sNetAccess_OpenCallback(): EventMgr_Send() failed.");
                             }
                         } else {
-                            st = EventMgr_Send(n->eventMgr, str_evPhonePower, str_off, sNetAccess_PhonePower_eventDataComposeFunc);
+                            st = EventMgr_Send(n->eventMgr, "NET_ACCESS_EV_PHONE_POWER", "OFF",
+                                sNetAccess_PhonePower_eventDataComposeFunc);
                             if (st != 0 && st != 3)
-                                CDispatcher_SendError2Router(n->owner, msg_eventSend);
+                                CDispatcher_SendError2Router(n->owner,
+                                    "sNetAccess_OpenCallback(): EventMgr_Send() failed.");
                         }
                     }
                 }

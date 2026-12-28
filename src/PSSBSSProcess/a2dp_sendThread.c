@@ -19,7 +19,7 @@ void a2dp_q3Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_082080c8
 int a2dp_bufCopy(struct a2dp_buf *src, struct a2dp_buf *dst) __asm__("FUN_082036b0");
 unsigned short rtp_pack(struct a2dp_rtp *h, unsigned char *b) __asm__("FUN_0821cab8");
 int btp_send(struct a2dp_conn *c, struct a2dp_pkt *p) __asm__("FUN_0821444c");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 
 int a2dp_sendThread(struct a2dp_conn *c) __asm__("FUN_0820885c");
 

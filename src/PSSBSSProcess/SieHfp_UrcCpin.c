@@ -21,13 +21,12 @@ extern char *SieHfp_CnmiCmds[] __asm__("d_083b4710");
 extern char *s_cnmi0 __asm__("d_083b470c");
 extern char *s_cnmi2 __asm__("d_083b4708");
 extern char *s_cnmi3 __asm__("d_083b4704");
-extern const char s_cnmi[] __asm__("s_08357fec");
 
 int FUN_081a31b0(void *pin, char **line, int *status, int *out) __asm__("FUN_081a31b0");
 int GPhoneSrv_GetState(struct GPhoneSrv *d) __asm__("FUN_0815b32c");
 int FUN_081a3088(void *t) __asm__("FUN_081a3088");
 struct GPhoneSrvType *GPhoneSrv_GetType(struct GPhoneSrv *d) __asm__("FUN_0815b37a");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
 int FUN_081a588c(void *seq, char **cmds, void (*cb)(struct SieHfp *h), struct SieHfp *h, unsigned int delay, unsigned int timeout) __asm__("FUN_081a588c");
 void SieHfp_InfoSeqDone(struct SieHfp *h) __asm__("FUN_08188340");
 int GPhoneFlags_TestBit(const unsigned char *f, unsigned int n) __asm__("FUN_08167534");
@@ -50,7 +49,8 @@ void SieHfp_UrcCpin(struct SieHfp *h, char **line, int *status)
             FUN_081a3088(h->pin);
             if (pin != st) {
                 if (GPhoneSrv_GetType(h->srv)->sms != 1) {
-                    for (i = 0; SieHfp_CnmiCmds[i] != 0 && StarRec_PAL_strncmp(SieHfp_CnmiCmds[i], s_cnmi, 7) != 0; i++)
+                    for (i = 0; SieHfp_CnmiCmds[i] != 0 && StarRec_PAL_strncmp(SieHfp_CnmiCmds[i], "AT+CNMI",
+                        7) != 0; i++)
                         ;
                     if (SieHfp_CnmiCmds[i] != 0) {
                         switch (GPhoneSrv_GetType(h->srv)->sms) {

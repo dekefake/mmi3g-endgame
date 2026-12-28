@@ -9,9 +9,9 @@ struct RespEntry {
     int id;
 };
 
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_LL_search(void *list, void *item, void *key, int (*cmp)(struct RespEntry *, void *)) __asm__("FUN_08047fe4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_LL_search(void *list, void *item, void *key, int (*cmp)(struct RespEntry *, void *)) __asm__("StarRec_LL_search");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 int ResponseMgr_CompareResp(struct RespEntry *e, void *key) __asm__("FUN_0813f05c");
 int ResponseMgr_GetJobID(struct ResponseMgr *m, void *resp, int *id) __asm__("FUN_0813eeac");
 

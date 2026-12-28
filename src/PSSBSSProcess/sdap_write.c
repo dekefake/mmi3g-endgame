@@ -16,7 +16,7 @@ extern struct sdap_iter sdap_iter __asm__("d_083b9794");
 
 int sdap_cancel(int handle) __asm__("FUN_08210518");
 int sdap_poll(int handle, char *buf) __asm__("FUN_082107d4");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 
 int sdap_write(struct bt_ioh *h, void *arg) __asm__("FUN_081dedc0");
 

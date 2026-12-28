@@ -30,23 +30,10 @@ struct BdmMsg {
 };
 
 extern struct BssGap bssgap __asm__("d_083b7f54");
-extern const char s_GAP_ERROR_STATE[] __asm__("s_0835f5c8");
-extern const char s_GAP_ERROR_DEFAULT[] __asm__("s_0835ee40");
-extern const char s_address[] __asm__("s_0835eeb4");
-extern const char s_inval_comp[] __asm__("s_08364630");
-extern const char s_inval_call[] __asm__("s_08364664");
-extern const char s_busy[] __asm__("s_08364698");
-extern const char s_reset[] __asm__("s_083646cc");
-extern const char s_create[] __asm__("s_08364714");
-extern const char s_hci[] __asm__("s_08364744");
-extern const char s_getstring[] __asm__("s_08364780");
-extern const char s_bdm[] __asm__("s_083647d4");
-extern const char s_write[] __asm__("s_08364810");
-extern const char s_exec[] __asm__("s_0836483c");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
 void BSS_Lock(void) __asm__("FUN_081a8e2c");
 void BSS_Unlock(void) __asm__("FUN_081a8e4c");
 int BSS_CreateResp(void *req, void **call, void (*cb)(struct BssGapDev *ud), void *ctx, int sec, void **timer)
@@ -66,11 +53,11 @@ static int ExecDeviceConnect(struct BssGapDev *d, const char *addr)
     msg.type = 17;
     msg.addr = addr;
     if (bssgap.bdm == 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_bdm);
-        BssGap_DoneDeviceConnect(d, s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecDeviceConnect(): invalid BDM handle; must not be NULL.");
+        BssGap_DoneDeviceConnect(d, "BSS_GAP_ERROR_DEFAULT");
     } else if (io_write(bssgap.bdm, &msg, 0) != 0) {
-        CDispatcher_SendError2Router(bssgap.owner, s_write);
-        BssGap_DoneDeviceConnect(d, s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(bssgap.owner, "ExecDeviceConnect(): _io_write() failed.");
+        BssGap_DoneDeviceConnect(d, "BSS_GAP_ERROR_DEFAULT");
     } else
         ok = 1;
     return ok;
@@ -82,27 +69,28 @@ int BssGap_CallDeviceConnectCB(struct BssGap *g, void *req)
 
     BSS_Lock();
     if (g != &bssgap)
-        CDispatcher_SendError2Router(bssgap.owner, s_inval_comp);
+        CDispatcher_SendError2Router(bssgap.owner, "CallDeviceConnectCB(): invalid component handle.");
     else if (req == 0)
-        CDispatcher_SendError2Router(g->owner, s_inval_call);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceConnectCB(): invalid system call handle.");
     else if (g->dev.conn.call != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_busy);
+        CDispatcher_SendInfo2Router(g->owner, "CallDeviceConnectCB(): system call already busy.");
         BssGap_BusyCommon(req);
     } else if (g->resetOngoing != 0) {
-        CDispatcher_SendInfo2Router(g->owner, s_reset);
+        CDispatcher_SendInfo2Router(g->owner, "CallDeviceConnectCB(): stack reset ongoing caused by HCI fatal error .");
         BssGap_BusyCommon(req);
     } else if (BSS_CreateResp(req, &g->dev.conn.call, BssGap_TimeoutDeviceConnect, g, 90, &g->dev.conn.timer) == 0)
-        CDispatcher_SendError2Router(g->owner, s_create);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceConnectCB(): BSS_CreateResp() failed.");
     else if (g->state == 1) {
-        CDispatcher_SendError2Router(g->owner, s_hci);
-        BssGap_DoneDeviceConnect(&g->dev, s_GAP_ERROR_STATE);
-    } else if (GCFStruct_GetString(req, s_address, &addr) != 0) {
-        CDispatcher_SendError2Router(g->owner, s_getstring);
-        BssGap_DoneDeviceConnect(&g->dev, s_GAP_ERROR_DEFAULT);
+        CDispatcher_SendError2Router(g->owner, "CallDeviceConnectCB(): BSS openend to receive HCI commands.");
+        BssGap_DoneDeviceConnect(&g->dev, "BSS_GAP_ERROR_STATE");
+    } else if (GCFStruct_GetString(req, "address", &addr) != 0) {
+        CDispatcher_SendError2Router(g->owner,
+            "CallDeviceConnectCB(): GCFStruct_GetString() for GCF parameter 'address' failed.");
+        BssGap_DoneDeviceConnect(&g->dev, "BSS_GAP_ERROR_DEFAULT");
     } else {
         g->f20 = 1;
         if (!ExecDeviceConnect(&g->dev, addr))
-            CDispatcher_SendError2Router(bssgap.owner, s_exec);
+            CDispatcher_SendError2Router(bssgap.owner, "CallDeviceConnectCB(): ExecDeviceConnect() failed.");
     }
     BSS_Unlock();
     return 0;

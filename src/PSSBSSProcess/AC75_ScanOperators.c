@@ -25,11 +25,9 @@ struct AC75 {
     char job[4];
 };
 
-extern char s_08355850[] __asm__("s_08355850");
-
 int GPhoneSrv_GetState(struct GPhoneSrv *d) __asm__("FUN_0815b32c");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int FUN_081672e4(void *t, char *cmd, int a, int b, int c, void (*cb)(struct AC75 *, unsigned int), struct AC75 *d) __asm__("FUN_081672e4");
 void AC75_ReqDone(struct AC75 *d, unsigned int status) __asm__("FUN_08168b74");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
@@ -49,7 +47,7 @@ void AC75_ScanOperators(struct AC75 *d, struct GPhoneReq *r)
     else if ((st = GPhoneJob_GetState(d->job)) == 0) {
         StarRec_PAL_memset(r->list.buf, 0, l->count * 48);
         p->type = st;
-        if (FUN_081672e4(d->job, s_08355850, 10, 0, 180000, AC75_ReqDone, d) != 0)
+        if (FUN_081672e4(d->job, "AT+COPS=?\r", 10, 0, 180000, AC75_ReqDone, d) != 0)
             GPhoneSrv_Dispatch(d->srv, r, 5, 0);
     }
 }

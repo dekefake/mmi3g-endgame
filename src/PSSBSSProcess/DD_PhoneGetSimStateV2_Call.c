@@ -16,50 +16,43 @@ struct SysCallResp {
     char data[0x18];
 };
 
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sDeviceData_CreateSysCallName(struct DD *m, const char *pPrefix, const char *pSysCall, char *completeSysCall) __asm__("FUN_08083cb0");
 int sDD_PhoneGetSimStateV2_respDataDecompFunc(void *gcf, struct DD_simStateResp *resp) __asm__("FUN_0808490c");
 
 extern const char d_08290d14[] __asm__("d_08290d14");
-extern const char msg_badDevice[] __asm__("s_08291cf4");
-extern const char msg_badState[] __asm__("s_08291d38");
-extern const char str_sysCall[] __asm__("s_08291d78");
-extern const char msg_initFailed[] __asm__("s_08291d88");
-extern const char msg_timeout[] __asm__("s_08291de0");
-extern const char msg_sendFailed[] __asm__("s_08291e14");
 
 int DD_PhoneGetSimStateV2_Call(struct DD *m, const char *device, int *pSimState) __asm__("FUN_080847e4");
 
 int DD_PhoneGetSimStateV2_Call(struct DD *m, const char *device, int *pSimState)
 {
     struct SysCallResp sc = {0};
-    char name[64];
     struct DD_simStateResp resp;
     int ret = 0;
 
-    name[0] = d_08290d14[0];
-    memset(name + 1, 0, sizeof(name) - 1);
+    char name[64] = "";
     if (m == 0)
         ret = 1;
     else if (device == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badDevice);
+        CDispatcher_SendError2Router(m->owner, "DD_PhoneGetSimStateV2_Call(), invalid parameter \"passignedDevice\".");
     } else if (pSimState == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_badState);
+        CDispatcher_SendError2Router(m->owner, "DD_PhoneGetSimStateV2_Call(), invalid parameter \"pSimState\".");
     } else {
         resp.result = 0;
         resp.state = 0;
-        ret = sDeviceData_CreateSysCallName(m, device, str_sysCall, name);
+        ret = sDeviceData_CreateSysCallName(m, device, "_GetSIMState", name);
         if (ret == 0) {
             ret = SysCallMgr_InitSysCallRespData(&sc, m->router, name, 0, 0, &resp,
                                                  sDD_PhoneGetSimStateV2_respDataDecompFunc);
             if (ret != 0)
-                CDispatcher_SendError2Router(m->owner, msg_initFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "DD_PhoneGetSimStateV2_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 ret = SysCallMgr_Send(m->sysCallMgr, &sc, 120);
                 switch (ret) {
@@ -70,10 +63,11 @@ int DD_PhoneGetSimStateV2_Call(struct DD *m, const char *device, int *pSimState)
                         ret = 1;
                     break;
                 case 4:
-                    CDispatcher_SendError2Router(m->owner, msg_timeout);
+                    CDispatcher_SendError2Router(m->owner, "DD_PhoneGetSimStateV2_Call(), system call timeout.");
                     break;
                 default:
-                    CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "DD_PhoneGetSimStateV2_Call(), function call SysCallMgr_Send() failed.");
                 }
             }
         }

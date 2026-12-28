@@ -8,7 +8,7 @@ struct ATNode {
     const char **data;
 };
 
-char *StarRec_PAL_strrchr(const char *s, int c) __asm__("FUN_080491d4");
+char *StarRec_PAL_strrchr(const char *s, int c) __asm__("StarRec_PAL_strrchr");
 int AT_SelectParser(struct ATNode *node, int len, AT_ParseFn *out) __asm__("FUN_08157874");
 
 int AT_ParseSkip(struct ATNode *node, const char *buf, int len, void *arg, int depth) __asm__("FUN_08158134");

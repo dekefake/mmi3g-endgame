@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int BssPbap_fromStr(const char *s, int *out) __asm__("FUN_08089d84");
-
-extern const char key_error[] __asm__("s_08291108");
 
 int sDD_BssPbapConnect_respDataDecompFunc(void *pRespGCFStruct, int *pResult) __asm__("FUN_080873cc");
 
@@ -15,7 +13,7 @@ int sDD_BssPbapConnect_respDataDecompFunc(void *pRespGCFStruct, int *pResult)
         ret = 2;
     else if (pResult == 0)
         ret = 2;
-    else if (GCFStruct_GetIdentifier(pRespGCFStruct, key_error, &error) != 0
+    else if (GCFStruct_GetIdentifier(pRespGCFStruct, "result", &error) != 0
              || BssPbap_fromStr(error, pResult) != 0)
         ret = 1;
     return ret;

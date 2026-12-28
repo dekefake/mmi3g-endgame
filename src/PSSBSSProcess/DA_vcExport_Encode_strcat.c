@@ -1,10 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "da_vcexport.h"
 
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-
-extern const char msg_invalid_dst[] __asm__("s_082df118");
-extern const char msg_invalid_src[] __asm__("s_082df14c");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
 
 int DA_vcExport_Encode_strcat(struct DA_Instance *self, char *dst, int max, const char *src, int charset, int encoding)
 {
@@ -20,10 +17,10 @@ int DA_vcExport_Encode_strcat(struct DA_Instance *self, char *dst, int max, cons
         ret = 1;
     else if (dst == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_dst);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Encode_strcat(), invalid Ptr [pDst].");
     } else if (src == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_src);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Encode_strcat(), invalid Ptr [pSrc].");
     } else {
         __asm__ ("" : : "r" (dst));
         slen = StarRec_PAL_strlen(src);

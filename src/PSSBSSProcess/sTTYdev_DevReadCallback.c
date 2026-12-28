@@ -30,8 +30,8 @@ struct TTYdevDev {
     int mutex[2];
 };
 
-int pthread_mutex_lock(void *m) __asm__("FUN_08048bb4");
-int pthread_mutex_unlock(void *m) __asm__("FUN_08048540");
+int pthread_mutex_lock(void *m) __asm__("pthread_mutex_lock");
+int pthread_mutex_unlock(void *m) __asm__("pthread_mutex_unlock");
 int tti(struct TTYdevDev *dev, unsigned c);
 void iochar_send_event(struct TTYdevDev *dev);
 int TTYdev_Read(struct TTYdev *t, const char *callName, void *arg, void *cb, int handle, int *call)

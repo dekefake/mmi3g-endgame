@@ -12,25 +12,49 @@ struct sdap_record {
     short len;
 };
 
-extern struct sdap_iter sdap_iter __asm__("d_083b9794");
-extern struct sdap_record sdap_record __asm__("d_083b8cc8");
-extern const unsigned char sdap_recEnd[] __asm__("d_083864e8");
-extern const unsigned char sdap_rec_a2dpSrc[] __asm__("d_0838660c");
-extern const unsigned char sdap_rec_a2dpSink[] __asm__("d_083865f8");
-extern const unsigned char sdap_rec_avrcp[] __asm__("d_083864cc");
-extern const unsigned char sdap_rec_bths[] __asm__("d_083865d8");
-extern const unsigned char sdap_rec_fbusRfcomm[] __asm__("d_083865b8");
-extern const unsigned char sdap_rec_fbusL2cap[] __asm__("d_08386598");
-extern const unsigned char sdap_rec_hfpgw[] __asm__("d_08386588");
-extern const unsigned char sdap_rec_hsp[] __asm__("d_08386578");
-extern const unsigned char sdap_rec_irmc[] __asm__("d_08386568");
-extern const unsigned char sdap_rec_opp[] __asm__("d_08386550");
-extern const unsigned char sdap_rec_sdap[] __asm__("d_08386540");
-extern const unsigned char sdap_rec_simap[] __asm__("d_08386530");
-extern const unsigned char sdap_rec_sppcrd[] __asm__("d_08386520");
-extern const unsigned char sdap_rec_sppdun[] __asm__("d_08386510");
+struct sdap_iter sdap_iter __asm__("d_083b9794");
+struct sdap_record sdap_record __asm__("d_083b8cc8");
 
 struct sdap_record *sdap_nextRecord(void) __asm__("FUN_081df21c");
+
+const unsigned char sdap_rec_avrcp[20] __asm__("d_083864cc") = { 53, 6, 25, 17, 14, 25, 0, 23, 2, 160, 53, 6, 9, 0, 1, 9, 0, 9 };
+
+const unsigned char sdap_recEnd[40] __asm__("d_083864e8") = {
+    53, 26, 28, 0, 0, 0, 2, 0, 0, 16, 0, 128, 0, 0, 2, 238, 0, 0, 2, 25, 0, 8, 25, 1, 0, 25, 0, 3, 0, 100, 53, 6, 9, 0,
+        1, 9, 0, 9
+};
+
+const unsigned char sdap_rec_sppdun[16] __asm__("d_08386510") = { 53, 3, 25, 17, 3, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9 };
+
+const unsigned char sdap_rec_sppcrd[16] __asm__("d_08386520") = { 53, 3, 25, 17, 1, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9 };
+
+const unsigned char sdap_rec_simap[16] __asm__("d_08386530") = { 53, 3, 25, 17, 45, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9 };
+
+const unsigned char sdap_rec_sdap[16] __asm__("d_08386540") = { 53, 3, 25, 16, 0, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9 };
+
+const unsigned char sdap_rec_opp[24] __asm__("d_08386550") = { 53, 9, 25, 17, 5, 25, 1, 0, 25, 0, 3, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9 };
+
+const unsigned char sdap_rec_irmc[16] __asm__("d_08386568") = { 53, 3, 25, 17, 4, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9 };
+
+const unsigned char sdap_rec_hsp[16] __asm__("d_08386578") = { 53, 3, 25, 17, 8, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9 };
+
+const unsigned char sdap_rec_hfpgw[16] __asm__("d_08386588") = { 53, 3, 25, 17, 31, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9 };
+
+const unsigned char sdap_rec_fbusL2cap[32] __asm__("d_08386598") = {
+    53, 17, 28, 0, 0, 80, 1, 0, 0, 16, 0, 128, 0, 0, 2, 238, 0, 0, 1, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9
+};
+
+const unsigned char sdap_rec_fbusRfcomm[32] __asm__("d_083865b8") = {
+    53, 17, 28, 0, 0, 80, 2, 0, 0, 16, 0, 128, 0, 0, 2, 238, 0, 0, 1, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9
+};
+
+const unsigned char sdap_rec_bths[32] __asm__("d_083865d8") = {
+    53, 17, 28, 204, 199, 219, 128, 121, 226, 17, 217, 150, 105, 8, 0, 32, 12, 154, 102, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9
+};
+
+const unsigned char sdap_rec_a2dpSink[20] __asm__("d_083865f8") = { 53, 6, 25, 17, 11, 25, 0, 25, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9 };
+
+const unsigned char sdap_rec_a2dpSrc[20] __asm__("d_0838660c") = { 53, 6, 25, 17, 10, 25, 0, 25, 0, 100, 53, 6, 9, 0, 1, 9, 0, 9 };
 
 struct sdap_record *sdap_nextRecord(void)
 {

@@ -3,11 +3,9 @@ struct GCFStruct {
     int type;
 };
 
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int SppcrdError_FromString(const char *s, int *value) __asm__("FUN_08102b78");
 int sRcCtrl_BSSSPPDisconnect_respDataDecompFunc(struct GCFStruct *gcf, int *resp) __asm__("FUN_0811ef94");
-
-extern const char id_error[] __asm__("s_0830a86c");
 
 int sRcCtrl_BSSSPPDisconnect_respDataDecompFunc(struct GCFStruct *gcf, int *resp)
 {
@@ -18,7 +16,8 @@ int sRcCtrl_BSSSPPDisconnect_respDataDecompFunc(struct GCFStruct *gcf, int *resp
         ret = 2;
     else if (resp == 0)
         ret = 2;
-    else if (gcf->type != 2 || GCFStruct_GetIdentifier(gcf, id_error, &ident) != 0 || SppcrdError_FromString(ident, resp) != 0)
+    else if (gcf->type != 2 || GCFStruct_GetIdentifier(gcf, "error", &ident) != 0 || SppcrdError_FromString(ident,
+        resp) != 0)
         ret = 1;
     return ret;
 }

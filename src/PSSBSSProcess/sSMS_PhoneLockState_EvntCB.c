@@ -10,21 +10,14 @@ struct SMS_stateEvnt {
     int state;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("FUN_08047d7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertEvent");
 int SMS_PhoneLockStateID(const char *ident, int *state) __asm__("FUN_08097b44");
 void SMS_GcfMsgMgr_Event_PhoneLockStateCB(void) __asm__("FUN_08092b00");
-
-extern const char msg_noEvnt[] __asm__("s_082b1d54");
-extern const char id_state[] __asm__("s_082b1d98");
-extern const char msg_getIdentifierFailed[] __asm__("s_082b1da4");
-extern const char msg_stateIdFailed[] __asm__("s_082b1df4");
-extern const char msg_mallocFailed[] __asm__("s_082b1e40");
-extern const char msg_insertFailed[] __asm__("s_082b1e7c");
 
 int sSMS_PhoneLockState_EvntCB(struct SMS *c, void *ev) __asm__("FUN_08099c7c");
 
@@ -39,16 +32,18 @@ int sSMS_PhoneLockState_EvntCB(struct SMS *c, void *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(c->owner, msg_noEvnt);
-    } else if (GCFStruct_GetIdentifier(ev, id_state, &ident) != 0) {
+        CDispatcher_SendError2Router(c->owner, "sSMS_PhoneLockState_EvntCB(), invalid parameter \"pEvntGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(ev, "lock_state", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(c->owner, msg_getIdentifierFailed);
+        CDispatcher_SendError2Router(c->owner,
+            "sSMS_PhoneLockState_EvntCB(), function call GCFStruct_GetIdentifier() failed");
     } else if (SMS_PhoneLockStateID(ident, &state) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(c->owner, msg_stateIdFailed);
+        CDispatcher_SendError2Router(c->owner,
+            "sSMS_PhoneLockState_EvntCB(), function call SMS_PhoneLockStateID() failed");
     } else if ((e = internStarRec_PAL_malloc(sizeof(*e))) == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(c->owner, msg_mallocFailed);
+        CDispatcher_SendError2Router(c->owner, "sSMS_PhoneLockState_EvntCB(), StarRec_PAL_malloc() failed.");
     } else {
         StarRec_PAL_memset(e, 0, sizeof(*e));
         e->c = c;
@@ -56,7 +51,7 @@ int sSMS_PhoneLockState_EvntCB(struct SMS *c, void *ev)
         if (GCFMsgMgr_InsertEvent(c->gcfMsgMgr, e, SMS_GcfMsgMgr_Event_PhoneLockStateCB) != 0) {
             internStarRec_PAL_free(e);
             ret = 1;
-            CDispatcher_SendError2Router(c->owner, msg_insertFailed);
+            CDispatcher_SendError2Router(c->owner, "sSMS_PhoneLockState_EvntCB(), GCFMsgMgr_InsertEvent() failed.");
         }
     }
     return ret;

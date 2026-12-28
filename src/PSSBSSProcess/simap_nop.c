@@ -3,6 +3,10 @@
 
 void simap_nop(void) __asm__("FUN_08211248");
 
+void *simap_appCb __asm__("d_083d30b8");
+
+struct simap simap_tbl[1] __asm__("d_083d30bc");
+
 void simap_nop(void)
 {
 }

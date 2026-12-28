@@ -25,12 +25,10 @@ struct AC75 {
     char cmd[4];
 };
 
-extern char s_08355b58[] __asm__("s_08355b58");
-
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(struct AC75 *d, unsigned int status), struct AC75 *d) __asm__("FUN_081672e4");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 void AC75_CallReqDone(struct AC75 *d, unsigned int status) __asm__("FUN_08168cd0");
 
 void AC75_ResetAudioParam(struct AC75 *d, struct GPhoneReq *req) __asm__("FUN_0816ace4");
@@ -44,7 +42,7 @@ void AC75_ResetAudioParam(struct AC75 *d, struct GPhoneReq *req)
 
     if (GPhoneJob_GetState(job) == 0) {
         *p = 8;
-        sprintf(d->cmd, s_08355b58, a, b);
+        sprintf(d->cmd, "AT^SRSA=%d,0,,,,%d\r", a, b);
         if (GPhoneJob_Start(job, d->cmd, 500, 0, 20000, AC75_CallReqDone, d) != 0)
             GPhoneSrv_Dispatch(d->srv, req, 5, 0);
     }

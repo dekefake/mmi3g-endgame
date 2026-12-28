@@ -49,18 +49,11 @@ struct dss_cmd {
     const char *data;
 };
 
-extern char dss_io[] __asm__("d_083d4df8");
-extern const char msg_fbusData[] __asm__("s_082ddac0");
-extern const char msg_fbusSuppressed[] __asm__("s_082ddaf4");
-extern const char msg_fbusRead[] __asm__("s_082ddb30");
-extern const char msg_l2cData[] __asm__("s_082ddb78");
-extern const char msg_l2cWrite[] __asm__("s_082ddbac");
-extern const char msg_l2cSuppressed[] __asm__("s_082ddbf0");
-extern const char msg_l2cRead[] __asm__("s_082ddc30");
+char dss_io[12] __asm__("d_083d4df8");
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int DataAccess_BssServiceRead_SendCall(struct dss_srv *da, int codec, const char *pSysCallName) __asm__("FUN_080bad5c");
 int DataAccess_BssFBusServiceWrite_SendCall(struct dss_srv *da, int handle, int codec, const char *pData,
                                             int len, const char *pSysCallName) __asm__("FUN_080bafd0");
@@ -88,13 +81,14 @@ int _dss_io_write(struct dss_owner *o, void *io, void *buf, int flags)
             switch (fbusCmd->op) {
             case 0:
                 if (fbusCmd->data == 0)
-                    CDispatcher_SendError2Router(s->owner, msg_fbusData);
+                    CDispatcher_SendError2Router(s->owner, "_dss_io_write(): invalid DataPtr [fbusCmd->data].");
                 if (s->fbus->pending != 1 && s->state != 13) {
                     if (DataAccess_BssFBusServiceWrite_SendCall(s, s->handle, s->codec, fbusCmd->data, fbusCmd->len,
                                                                        s->fbusWrite) != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_l2cWrite);
+                        CDispatcher_SendError2Router(s->owner,
+                            "_dss_io_write(), DataAccess_BssFBusServiceWrite_SendCall() failed.");
                 } else {
-                    StarRec_PAL_sprintf(msg, msg_fbusSuppressed);
+                    StarRec_PAL_sprintf(msg, "_dss_io_write(), system call <fbusSysCall.Write> supressed.");
                     CDispatcher_SendInfo2Router(s->owner, msg);
                 }
                 break;
@@ -113,7 +107,8 @@ int _dss_io_write(struct dss_owner *o, void *io, void *buf, int flags)
             case 3:
                 if (s->fbus->open == 1 && s->fbus->busy == 0 && s->fbus->pending == 0) {
                     if (DataAccess_BssServiceRead_SendCall(s, s->codec, s->fbusRead) != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_fbusRead);
+                        CDispatcher_SendError2Router(s->owner,
+                            "_dss_io_write(), DataAccess_BssServiceRead_SendCall(fbusRead) failed.");
                     else
                         s->fbus->busy = 1;
                 }
@@ -123,13 +118,14 @@ int _dss_io_write(struct dss_owner *o, void *io, void *buf, int flags)
             switch (fbl2cCmd->op) {
             case 0:
                 if (fbl2cCmd->data == 0)
-                    CDispatcher_SendError2Router(s->owner, msg_l2cData);
+                    CDispatcher_SendError2Router(s->owner, "_dss_io_write(): invalid DataPtr [fbl2cCmd->data].");
                 if (s->l2c->pending != 1 && s->state != 13) {
                     if (DataAccess_BssFBusServiceWrite_SendCall(s, s->handle, s->codec, fbl2cCmd->data, fbl2cCmd->len,
                                                                        s->l2cWrite) != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_l2cWrite);
+                        CDispatcher_SendError2Router(s->owner,
+                            "_dss_io_write(), DataAccess_BssFBusServiceWrite_SendCall() failed.");
                 } else {
-                    StarRec_PAL_sprintf(msg, msg_l2cSuppressed);
+                    StarRec_PAL_sprintf(msg, "_dss_io_write(), system call <fbl2cSysCall.Write> supressed.");
                     CDispatcher_SendInfo2Router(s->owner, msg);
                 }
                 break;
@@ -148,7 +144,8 @@ int _dss_io_write(struct dss_owner *o, void *io, void *buf, int flags)
             case 3:
                 if (s->l2c->open == 1 && s->l2c->busy == 0 && s->l2c->pending == 0) {
                     if (DataAccess_BssServiceRead_SendCall(s, s->codec, s->l2cRead) != 0)
-                        CDispatcher_SendError2Router(s->owner, msg_l2cRead);
+                        CDispatcher_SendError2Router(s->owner,
+                            "_dss_io_write(), DataAccess_BssServiceRead_SendCall(fbusl2c.read) failed.");
                     else
                         s->l2c->busy = 1;
                 }

@@ -24,8 +24,6 @@ struct smlc_alertArena {
     struct smlc_str *tgt;
 };
 
-extern const char smlc_alertCode[] __asm__("s_082e5f30");
-
 void bt_memcpy(void *d, const void *s, unsigned short n) __asm__("FUN_081d5c38");
 
 static __inline__ unsigned short smlc_StrSize(struct wbxml_in *s)
@@ -46,7 +44,7 @@ int smlc_CmdAlert(struct smlc_alertArena *m, struct smlc_alertItem *it)
     m->src->data = wbxml_ArenaAlloc(&m->a, it->src.len);
     m->src->len = it->src.len;
     bt_memcpy(m->src->data, it->src.data, it->src.len);
-    m->code = smlc_alertCode;
+    m->code = "0";
     m->n = 2;
     return 1;
 }

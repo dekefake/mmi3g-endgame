@@ -8,9 +8,7 @@ struct PbStorageDataV2 {
     int index;
 };
 
-extern const char msg_invalid[] __asm__("s_0824c1f8");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 int sPhonebook_StorageDataV2Reset(struct Phonebook *pb, struct PbStorageDataV2 *sd) __asm__("FUN_080530f0");
 
@@ -20,7 +18,8 @@ int sPhonebook_StorageDataV2Reset(struct Phonebook *pb, struct PbStorageDataV2 *
 
     if (pb != 0) {
         if (sd == 0)
-            CDispatcher_SendError2Router(pb->owner, msg_invalid);
+            CDispatcher_SendError2Router(pb->owner,
+                "sPhonebook_StorageDataV2Reset(), invalid parameter \"pStorageData\".");
         else {
             sd->index = -1;
             ret = 1;

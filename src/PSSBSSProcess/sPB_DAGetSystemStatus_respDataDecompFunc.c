@@ -4,15 +4,10 @@ struct MediaClose_resp {
     int result;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int DaStatus_fromStr(const char *s, int *out) __asm__("FUN_0805c6dc");
 int sPB_DAGetSystemStatus_respDataDecompFunc(void *gcf, struct MediaClose_resp *resp) __asm__("FUN_0805babc");
-
-extern const char msg_decompBadGcf[] __asm__("s_08256e00");
-extern const char id_result[] __asm__("s_08256e50");
-extern const char msg_resultFailed[] __asm__("s_08256e58");
-extern const char msg_resultIdFailed[] __asm__("s_08256eac");
 
 int sPB_DAGetSystemStatus_respDataDecompFunc(void *gcf, struct MediaClose_resp *resp)
 {
@@ -25,13 +20,16 @@ int sPB_DAGetSystemStatus_respDataDecompFunc(void *gcf, struct MediaClose_resp *
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(resp->owner, msg_decompBadGcf);
-    } else if (GCFStruct_GetIdentifier(gcf, id_result, &ident) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sPB_DAGetSystemStatus_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(gcf, "status", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sPB_DAGetSystemStatus_respDataDecompFunc(), GCFStruct_GetInteger(status) failed.");
     } else if (DaStatus_fromStr(ident, &resp->result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultIdFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sPB_DAGetSystemStatus_respDataDecompFunc(), function call PCtrl_GetPhoneResultID() failed.");
     }
     asm volatile ("" : : "r" (busy));
     return ret;

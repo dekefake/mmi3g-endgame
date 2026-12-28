@@ -13,13 +13,8 @@ struct DD {
     int devAvail;
 };
 
-extern const char msg_opened[] __asm__("s_0828d0d0");
-extern const char s_default[] __asm__("s_0828d12c");
-extern const char msg_getCore[] __asm__("s_0828d134");
-extern const char msg_checkFailed[] __asm__("s_0828d1bc");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 int ObjectAccessMgr_GetObjectAccessCore(void *mgr, const char *group, void **core) __asm__("FUN_080743f8");
 int DeviceData_GetControlMode(struct DD *m) __asm__("FUN_0807ba30");
 int sDeviceData_CheckAvailability(struct DD *m, int btAvail, int devAvail, int simReady, int phoneAvail) __asm__("FUN_0807c114");
@@ -33,13 +28,16 @@ void DeviceData_EvtObjectAccessOpenedCB(void *pUserData)
 
     if (pUserData == 0)
         return;
-    CDispatcher_SendInfo2Router(dd->owner, msg_opened);
-    r = ObjectAccessMgr_GetObjectAccessCore(dd->oaMgr, s_default, &dd->oaCore);
+    CDispatcher_SendInfo2Router(dd->owner,
+        "DeviceData_EvtObjectAccessOpenedCB(), event ObjectAccess default-database opened received.");
+    r = ObjectAccessMgr_GetObjectAccessCore(dd->oaMgr, "default", &dd->oaCore);
     if (r != 1)
-        CDispatcher_SendError2Router(dd->owner, msg_getCore);
+        CDispatcher_SendError2Router(dd->owner,
+            "DeviceData_EvtObjectAccessOpenedCB(), function call ObjectAccessMgr_GetObjectAccessCore() failed: can't find 'default' device group.");
     else if (DeviceData_GetControlMode(dd) == 2) {
         if (sDeviceData_CheckAvailability(dd, r, dd->devAvail, dd->simReady, dd->phoneAvail) != 1)
-            CDispatcher_SendError2Router(dd->owner, msg_checkFailed);
+            CDispatcher_SendError2Router(dd->owner,
+                "DeviceData_EvtObjectAccessOpenedCB(), function call sDeviceData_CheckAvailability() failed.");
     } else
         dd->btAvail = r;
 }

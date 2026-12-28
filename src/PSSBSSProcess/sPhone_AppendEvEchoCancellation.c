@@ -4,12 +4,8 @@ struct PhoneEvent {
     int value;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int sPhone_AppendEvEchoCancellation(void *gcf, struct PhoneEvent *ev) __asm__("FUN_08137940");
-
-extern const char echo_on[] __asm__("s_083265f0");
-extern const char echo_off[] __asm__("s_08324abc");
-extern const char id_mode[] __asm__("s_0831c054");
 
 int sPhone_AppendEvEchoCancellation(void *gcf, struct PhoneEvent *ev)
 {
@@ -19,7 +15,8 @@ int sPhone_AppendEvEchoCancellation(void *gcf, struct PhoneEvent *ev)
         ret = 2;
     else if (ev == 0)
         ret = 2;
-    else if (GCFStruct_AppendIdentFV(gcf, id_mode, ev->value != 0 ? echo_on : echo_off) != 0)
+    else if (GCFStruct_AppendIdentFV(gcf, "mode",
+        ev->value != 0 ? "PHONE_ECHO_CANCELLATION_ON" : "PHONE_ECHO_CANCELLATION_OFF") != 0)
         ret = 1;
     return ret;
 }

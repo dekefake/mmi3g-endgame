@@ -1,40 +1,25 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-struct RcssEnum;
+struct RcssEnum {
+    int value;
+    const char *name;
+};
 
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
 void *GcfClient_GetGcfStruct(struct RcssSrv *s, const char *dst) __asm__("FUN_080fd22c");
 int RemoteCtrl_SendGcfStruct(struct RcssSrv *s, void *gcf) __asm__("FUN_080fd3e0");
 const char *RcssEnum_ToName(const struct RcssEnum *t, int value) __asm__("FUN_08107bb0");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 struct GRemoteCtrl_Elem *GRemoteCtrl_Elem(struct GRemoteCtrl *grc, unsigned int i) __asm__("FUN_081075b0");
 int RcssMsgSend_PhonebookCreateEntry(struct RcssSrv *s, struct GRemoteCtrl_Elem *e) __asm__("FUN_08111890");
 
 extern const struct RcssEnum Rcss_pbTypeEnum[] __asm__("d_08304050");
 extern const struct RcssEnum Rcss_pbCategoryEnum[] __asm__("d_08303fc8");
-extern const char msg_noBthsServer[] __asm__("s_082fe390");
-extern const char cmd_createPhonebookEntry[] __asm__("s_082f4788");
-extern const char id_phonebook[] __asm__("s_082fa83c");
-extern const char id_identifier[] __asm__("s_082fa8b4");
-extern const char id_numberType[] __asm__("s_082fadfc");
-extern const char id_number[] __asm__("s_082fae50");
-extern const char id_name[] __asm__("s_082f7434");
-extern const char id_category[] __asm__("s_082fae9c");
-extern const char msg_pbCreateNoGcf[] __asm__("s_08300988");
-extern const char msg_pbCreateType[] __asm__("s_083009bc");
-extern const char msg_pbCreateAppendType[] __asm__("s_083009f4");
-extern const char msg_pbCreateAppendIdent[] __asm__("s_08300a34");
-extern const char msg_pbCreateAppendNumType[] __asm__("s_08300a7c");
-extern const char msg_pbCreateAppendNumber[] __asm__("s_08300ac0");
-extern const char msg_pbCreateAppendName[] __asm__("s_08300b04");
-extern const char msg_pbCreateCategory[] __asm__("s_08300b44");
-extern const char msg_pbCreateAppendCategory[] __asm__("s_08300b80");
-extern const char msg_pbCreateSend[] __asm__("s_08300bc4");
 
 int RcssMsgSend_PhonebookCreateEntry(struct RcssSrv *s, struct GRemoteCtrl_Elem *e)
 {
@@ -48,14 +33,14 @@ int RcssMsgSend_PhonebookCreateEntry(struct RcssSrv *s, struct GRemoteCtrl_Elem 
     if (s == 0)
         return 0;
     if (s->server == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_noBthsServer);
+        CDispatcher_SendError2Router(s->owner, "No BTHS server started yet!");
         return 0;
     }
     StarRec_PAL_strcpy(dst, s->server);
-    StarRec_PAL_strcat(dst, cmd_createPhonebookEntry);
+    StarRec_PAL_strcat(dst, "_CreatePhonebookEntry");
     gcf = GcfClient_GetGcfStruct(s, dst);
     if (gcf == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_pbCreateNoGcf);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhonebookCreateEntry: Got no GCFStruct!");
         ok = 0;
     } else {
         p = e;
@@ -64,36 +49,39 @@ int RcssMsgSend_PhonebookCreateEntry(struct RcssSrv *s, struct GRemoteCtrl_Elem 
         pb = &p->pb;
         name = RcssEnum_ToName(Rcss_pbTypeEnum, p->id);
         if (name == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pbCreateType);
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhonebookCreateEntry: not a valid PB_TYPE!");
             ok = 0;
-        } else if (GCFStruct_AppendIdentFV(gcf, id_phonebook, name) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pbCreateAppendType);
+        } else if (GCFStruct_AppendIdentFV(gcf, "phonebook", name) != 0) {
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhonebookCreateEntry: Error appending data PB_TYPE!");
             ok = 0;
-        } else if (GCFStruct_AppendIntFV(gcf, id_identifier, p->ident) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pbCreateAppendIdent);
+        } else if (GCFStruct_AppendIntFV(gcf, "identifier", p->ident) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgSend_PhonebookCreateEntry(): Error appending data PB_IDENTIFIER!");
             ok = 0;
-        } else if (GCFStruct_AppendIntFV(gcf, id_numberType, pb->entry[0].numType) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pbCreateAppendNumType);
+        } else if (GCFStruct_AppendIntFV(gcf, "number_type", pb->entry[0].numType) != 0) {
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgSend_PhonebookCreateEntry: Error appending data PB_NUM_TYPE!");
             ok = 0;
-        } else if (GCFStruct_AppendStringFV(gcf, id_number, pb->entry[0].number) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pbCreateAppendNumber);
+        } else if (GCFStruct_AppendStringFV(gcf, "number", pb->entry[0].number) != 0) {
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhonebookCreateEntry: Error appending data PB_NUMBER!");
             ok = 0;
-        } else if (GCFStruct_AppendStringFV(gcf, id_name, pb->entry[0].name) != 0) {
-            CDispatcher_SendError2Router(s->owner, msg_pbCreateAppendName);
+        } else if (GCFStruct_AppendStringFV(gcf, "name", pb->entry[0].name) != 0) {
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhonebookCreateEntry: Error appending data PB_NAME!");
             ok = 0;
         } else if ((name = RcssEnum_ToName(Rcss_pbCategoryEnum, pb->entry[0].category)) == 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbCreateCategory);
+                CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhonebookCreateEntry: not a valid PB_CATEGORY");
             ok = 0;
-        } else if (GCFStruct_AppendIdentFV(gcf, id_category, name) != 0) {
+        } else if (GCFStruct_AppendIdentFV(gcf, "category", name) != 0) {
             if (s != 0)
-                CDispatcher_SendError2Router(s->owner, msg_pbCreateAppendCategory);
+                CDispatcher_SendError2Router(s->owner,
+                    "RcssMsgSend_PhonebookCreateEntry: Error appending data PB_CATEGORY!");
             ok = 0;
         }
         if (ok != 0) {
             if (RemoteCtrl_SendGcfStruct(s, gcf) == 0) {
                 if (s != 0)
-                    CDispatcher_SendError2Router(s->owner, msg_pbCreateSend);
+                    CDispatcher_SendError2Router(s->owner, "RcssMsgSend_PhonebookCreateEntry: Unable to send message!");
                 ok = 0;
             }
         }

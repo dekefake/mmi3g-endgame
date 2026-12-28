@@ -41,11 +41,9 @@ struct Psc {
     char job4cc[4];
 };
 
-extern const char s_atd[] __asm__("s_08357940");
-
 int GPhoneSrv_Complete(struct GPhoneSrv *d, struct GPhoneReq *req, void *p) __asm__("FUN_0815b8ec");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneTask_Add(void *l, void *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
 int GPhoneTask_Trigger(void *l, void *job) __asm__("FUN_08163862");
 
@@ -64,7 +62,7 @@ void Psc_DialMemStep(struct Psc *d, unsigned int status)
         switch (s->step) {
         case 0:
             s->step = 1;
-            StarRec_PAL_sprintf(d->cmd, s_atd, number);
+            StarRec_PAL_sprintf(d->cmd, "ATD%s;\r", number);
             s->job.cmd = d->cmd;
             s->job.cb = (void (*)(void *, unsigned int))Psc_DialMemStep;
             GPhoneTask_Add(d->tasks, &d->seq.job, 500, 0, 3000);

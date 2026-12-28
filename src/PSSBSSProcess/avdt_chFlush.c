@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "avdt_ch.h"
 
 void *dl_pop(struct dl *h) __asm__("FUN_081ea14a");

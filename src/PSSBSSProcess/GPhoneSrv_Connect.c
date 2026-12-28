@@ -42,7 +42,7 @@ struct GPhoneSrvConn {
     char addr[0x10];
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneSrv_ParseAddr(char *name, char *addr) __asm__("FUN_081632bc");
 void GPhoneSrv_Reset(struct GPhoneSrv *s) __asm__("FUN_0815c784");
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");

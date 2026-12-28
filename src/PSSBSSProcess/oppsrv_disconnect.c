@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "oppsrv.h"
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 char *obex_srvConn(struct oppsrv *p) __asm__("FUN_0822341c");
 int oppsrv_obexDisconnect(char *l, char *o, int a) __asm__("FUN_081e5c78");
 int obex_srvUnlisten(struct oppsrv *p) __asm__("FUN_08225950");

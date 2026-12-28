@@ -1,12 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "pss.h"
 
-#define EMPTY ((const char *)0x08382978)
-extern const char msg_resp_header_failed[] __asm__("s_083804f8");
-extern const char key_destination[] __asm__("s_08380598");
-extern const char msg_parse_failed[] __asm__("s_083805a4");
-extern const char msg_invalid_instance[] __asm__("s_083805ec");
-extern const char msg_register_failed[] __asm__("s_08380674");
+#define EMPTY ""
 
 struct msg {
     int type;
@@ -32,7 +27,7 @@ int callAvrcpSetEventDestinationCb(struct avrcp *self, void *req)
     if (avrcp_CheckInstance(self, req) != 0) {
         ret = 1;
     } else if (GCFStruct_CreateRespHeader(req, &resp) != 0) {
-        avrcp_SendError(self, msg_resp_header_failed);
+        avrcp_SendError(self, "callAvrcpSetEventDestinationCb(): GCFStruct_CreateRespHeader() failed.");
         ret = 1;
     } else if (bss_stack_state() != 2) {
         error = BSS_AVRCP_ERROR;
@@ -40,10 +35,10 @@ int callAvrcpSetEventDestinationCb(struct avrcp *self, void *req)
     } else if (avrcp_GcfHeaderCheckHandle(req, self, &handle) != 0) {
         error = BSS_AVRCP_ERROR;
         reason = BSS_AVRCP_REASON_INVALID_HANDLE;
-    } else if (GCFStruct_GetString(req, key_destination, &dest) != 0) {
-        avrcp_SendError(self, msg_parse_failed);
+    } else if (GCFStruct_GetString(req, "destination", &dest) != 0) {
+        avrcp_SendError(self, "callAvrcpSetEventDestinationCb(): error when parsing destination value.");
     } else if (!(s = &self->streams[*handle - 1])->active) {
-        avrcp_SendError(self, msg_invalid_instance);
+        avrcp_SendError(self, "callAvrcpSetEventDestinationCb(): invalid instance.");
         error = BSS_AVRCP_ERROR;
         reason = BSS_AVRCP_REASON_INSTANCE_NOT_USED;
     } else {
@@ -88,7 +83,8 @@ int callAvrcpSetEventDestinationCb(struct avrcp *self, void *req)
         msg.type = 15;
         msg.resp = 0;
         if (_io_write(s->io, &msg, 0) < 0)
-            CDispatcher_SendInfo2Router(*s->owner, msg_register_failed);
+            CDispatcher_SendInfo2Router(*s->owner,
+                "callAvrcpSetEventDestinationCb(): Could not register for mda notitications.");
         s->connected = 1;
     }
     bss_unlock();

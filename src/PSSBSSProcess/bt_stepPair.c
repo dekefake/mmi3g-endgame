@@ -7,11 +7,11 @@ struct bt_step_event {
     int f8;
     int pad[3];
 };
-
-extern int bt_pairState __asm__("d_083b69c4");
 int bt_stepPairStart(unsigned char *list, int len) __asm__("FUN_08202aa0");
 
 int bt_stepPair(int id) __asm__("FUN_081d6538");
+
+int bt_pairState __asm__("d_083b69c4") = 0;
 
 int bt_stepPair(int id)
 {

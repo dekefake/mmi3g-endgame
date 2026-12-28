@@ -9,12 +9,12 @@ struct dynbuf {
 
 extern const char *hist_file __asm__("d_083b6ea8");
 
-int StarRec_PAL_SemaWait(void *s) __asm__("FUN_08047dd0");
-void *StarRec_PAL_fopen(const char *path, const char *mode) __asm__("FUN_080491b8");
-int StarRec_PAL_fclose(void *f) __asm__("FUN_0804767c");
-int StarRec_PAL_remove(const char *path) __asm__("FUN_08048888");
-int StarRec_PAL_rename(const char *from, const char *to) __asm__("FUN_08048d74");
-int StarRec_PAL_fwrite(const void *p, int size, int n, void *f) __asm__("FUN_08047510");
+int StarRec_PAL_SemaWait(void *s) __asm__("StarRec_PAL_SemaWait");
+void *StarRec_PAL_fopen(const char *path, const char *mode) __asm__("StarRec_PAL_fopen");
+int StarRec_PAL_fclose(void *f) __asm__("StarRec_PAL_fclose");
+int StarRec_PAL_remove(const char *path) __asm__("StarRec_PAL_remove");
+int StarRec_PAL_rename(const char *from, const char *to) __asm__("StarRec_PAL_rename");
+int StarRec_PAL_fwrite(const void *p, int size, int n, void *f) __asm__("StarRec_PAL_fwrite");
 void backup_name(const char *src, char *dst, int max) __asm__("FUN_081e11e4");
 
 static inline void db_backup(const char *path)

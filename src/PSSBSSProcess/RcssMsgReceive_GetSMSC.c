@@ -6,15 +6,8 @@ struct RcssSmsc {
     char number[84];
 };
 
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 int RcssMsgReceive_GetSMSC(struct RcssSrv *s, void *msg) __asm__("FUN_0810cba0");
-
-extern const char id_smscNumber[] __asm__("s_082fae50");
-extern const char id_smscType[] __asm__("s_082fc294");
-extern const char msg_smscInvalid[] __asm__("s_082fc224");
-extern const char msg_smscNumber[] __asm__("s_082fc250");
-extern const char msg_smscType[] __asm__("s_082fc29c");
-extern const char msg_smscResp[] __asm__("s_082fc2e0");
 
 int RcssMsgReceive_GetSMSC(struct RcssSrv *s, void *msg)
 {
@@ -26,19 +19,20 @@ int RcssMsgReceive_GetSMSC(struct RcssSrv *s, void *msg)
     if (s == 0)
         ok = 0;
     else if (msg == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_smscInvalid);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_GetSMSC(): invalid message.");
         ok = 0;
-    } else if (GCFStruct_GetString(msg, id_smscNumber, &number) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_smscNumber);
+    } else if (GCFStruct_GetString(msg, "number", &number) != 0) {
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_GetSMSC(): GCFStruct_GetString(SMSC_NUMBER) failed.");
         ok = 0;
-    } else if (GCFStruct_GetInteger(msg, id_smscType, &type) != 0) {
-        CDispatcher_SendError2Router(s->owner, msg_smscType);
+    } else if (GCFStruct_GetInteger(msg, "type", &type) != 0) {
+        CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_GetSMSC(): GCFStruct_GetInteger(SMSC_TYPE) failed.");
         ok = 0;
     } else {
         StarRec_PAL_strcpy(smsc.number, number);
         smsc.type = *type;
         if (GRemote_onSendResp(s->grc, 161, &smsc, 0) == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_smscResp);
+            CDispatcher_SendError2Router(s->owner,
+                "RcssMsgReceive_GetSMSC(): GRemote_onSendResp (GREMOTE_CMD_SMSC) failed.");
             ok = 0;
         }
     }

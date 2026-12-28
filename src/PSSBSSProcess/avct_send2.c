@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "avct.h"
 
 int avct_txKick2(struct avct_chan *c) __asm__("FUN_0821b8c0");

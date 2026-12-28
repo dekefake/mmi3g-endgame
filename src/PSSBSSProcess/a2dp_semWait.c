@@ -1,6 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int StarRec_PAL_SemaTryWait(void *sema) __asm__("FUN_08048524");
-void StarRec_PAL_msleep(int ms) __asm__("FUN_08046b70");
+int StarRec_PAL_SemaTryWait(void *sema) __asm__("StarRec_PAL_SemaTryWait");
+void StarRec_PAL_msleep(int ms) __asm__("StarRec_PAL_msleep");
 
 int a2dp_semWait(void *sema, int *running) __asm__("FUN_08206d94");
 

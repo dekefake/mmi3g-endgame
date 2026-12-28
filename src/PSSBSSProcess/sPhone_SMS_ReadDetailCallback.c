@@ -25,14 +25,14 @@ struct sPhone {
     int paused;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("FUN_08048620");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetIdentifier");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int sPhone_SendSMSPeekDetailResp(void *p, void *gcf, const char *serviceCenter, int year, int month, int day,
                                  int hour, int minute, int second, int timezone, const char *name,
                                  const char *number, const char *status, const char *text,
@@ -42,39 +42,11 @@ int ResponseMgr_Remove(void *mgr, void *resp) __asm__("FUN_0813efc4");
 int GPhone_Execute(void *phone, struct sPhoneCmd *cmd, int id) __asm__("FUN_081591c8");
 int sPhone_SMS_ReadDetailCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_0812811c");
 
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char msg_rdInvalid[] __asm__("s_08320618");
-extern const char msg_rdType[] __asm__("s_08320648");
-extern const char msg_rdRespHeader[] __asm__("s_08320680");
-extern const char id_index[] __asm__("s_08319370");
-extern const char msg_rdIndex[] __asm__("s_083206c8");
-extern const char id_storage[] __asm__("s_0831f280");
-extern const char msg_rdStorage[] __asm__("s_08320710");
-extern const char msg_rdBadIndex[] __asm__("s_0832075c");
-extern const char res_paramError[] __asm__("s_08319054");
-extern const char msg_rdNotOpen[] __asm__("s_08320798");
-extern const char res_notOpen[] __asm__("s_083190a0");
-extern const char msg_rdPaused[] __asm__("s_083207cc");
-extern const char res_notAllowed[] __asm__("s_083190e0");
-extern const char msg_rdCalloc[] __asm__("s_083207fc");
-extern const char storage_sm[] __asm__("s_0831f364");
-extern const char storage_me[] __asm__("s_0831f37c");
-extern const char storage_mt[] __asm__("s_0831f394");
-extern const char storage_bm[] __asm__("s_0831f3ac");
-extern const char storage_ta[] __asm__("s_0831f3c4");
-extern const char storage_sr[] __asm__("s_0831f3dc");
-extern const char msg_rdBadStorage[] __asm__("s_0832083c");
-extern const char msg_rdRespAdd[] __asm__("s_08320874");
-extern const char msg_rdExecute[] __asm__("s_083208b0");
-extern const char d_0830d8e2[] __asm__("d_0830d8e2");
-extern const char status_unread[] __asm__("s_083208ec");
-extern const char msg_rdResp[] __asm__("s_0832090c");
-
 int sPhone_SMS_ReadDetailCallback(void *handle, struct GcfMsg *msg)
 {
     int err = 0;
     struct sPhoneCmd cmd;
-    const char *result = res_ok;
+    const char *result = "PHONE_RESULT_OK";
     void *resp = 0;
     int *index = 0;
     const char *storage;
@@ -87,10 +59,10 @@ int sPhone_SMS_ReadDetailCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_rdInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_PeekDetailCallback(): invalid message.");
             err = 1;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_rdType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_SMS_ReadDetailCallback(): invalid message type.");
             err = 1;
         } else {
             cmd.type = 56;
@@ -98,52 +70,59 @@ int sPhone_SMS_ReadDetailCallback(void *handle, struct GcfMsg *msg)
             cmd.buf = 0;
             cmd.flags = 0;
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_rdRespHeader);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_SMS_ReadDetailCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
-            } else if (GCFStruct_GetInteger(msg, id_index, &index) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_rdIndex);
-                result = res_paramError;
-            } else if (GCFStruct_GetIdentifier(msg, id_storage, &storage) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_rdStorage);
-                result = res_paramError;
+            } else if (GCFStruct_GetInteger(msg, "index", &index) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_SMS_ReadDetailCallback(): GCFStruct_GetString(number) failed.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
+            } else if (GCFStruct_GetIdentifier(msg, "storage", &storage) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_SMS_ReadDetailCallback(): GCFStruct_GetIdentifier(storage) failed.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             } else if (*index < 0) {
-                CDispatcher_SendError2Router(p->owner, msg_rdBadIndex);
-                result = res_paramError;
+                CDispatcher_SendError2Router(p->owner, "sPhone_SMS_ReadDetailCallback(): Invalid parameter (index).");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             } else if (p->notOpen != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_rdNotOpen);
-                result = res_notOpen;
+                CDispatcher_SendError2Router(p->owner, "sPhone_SMS_ReadDetailCallback(): phone not opened.");
+                result = "PHONE_RESULT_NOT_OPEN";
             } else if (p->paused != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_rdPaused);
-                result = res_notAllowed;
+                CDispatcher_SendError2Router(p->owner, "sPhone_SMS_ReadDetailCallback(): driver paused.");
+                result = "PHONE_RESULT_NOT_ALLOWED";
             } else {
                 cmd.buf = internStarRec_PAL_calloc(1, 0x128);
                 if (cmd.buf == 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_rdCalloc);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_SMS_ReadDetailCallback(): StarRec_PAL_calloc() failed.");
                     err = 1;
                 } else {
                     cmd.index = (char *)*index;
-                    if (StarRec_PAL_strcmp(storage, storage_sm) == 0)
+                    if (StarRec_PAL_strcmp(storage, "PHONE_SMS_STORAGE_SM") == 0)
                         cmd.storage = 0;
-                    else if (StarRec_PAL_strcmp(storage, storage_me) == 0)
+                    else if (StarRec_PAL_strcmp(storage, "PHONE_SMS_STORAGE_ME") == 0)
                         cmd.storage = 1;
-                    else if (StarRec_PAL_strcmp(storage, storage_mt) == 0)
+                    else if (StarRec_PAL_strcmp(storage, "PHONE_SMS_STORAGE_MT") == 0)
                         cmd.storage = 2;
-                    else if (StarRec_PAL_strcmp(storage, storage_bm) == 0)
+                    else if (StarRec_PAL_strcmp(storage, "PHONE_SMS_STORAGE_BM") == 0)
                         cmd.storage = 3;
-                    else if (StarRec_PAL_strcmp(storage, storage_ta) == 0)
+                    else if (StarRec_PAL_strcmp(storage, "PHONE_SMS_STORAGE_TA") == 0)
                         cmd.storage = 4;
-                    else if (StarRec_PAL_strcmp(storage, storage_sr) == 0)
+                    else if (StarRec_PAL_strcmp(storage, "PHONE_SMS_STORAGE_SR") == 0)
                         cmd.storage = 5;
                     else {
-                        CDispatcher_SendError2Router(p->owner, msg_rdBadStorage);
-                        result = res_paramError;
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_SMS_ReadDetailCallback(): Invalid storage type.");
+                        result = "PHONE_RESULT_PARAMETER_ERROR";
                     }
-                    if (StarRec_PAL_strcmp(result, res_ok) == 0) {
+                    if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") == 0) {
                         if (ResponseMgr_Add(p->respMgr, resp, &respId) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_rdRespAdd);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_SMS_ReadDetailCallback(): ResponseMgr_Add() failed.");
                             err = 1;
                         } else if (GPhone_Execute(p->phone, &cmd, respId) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_rdExecute);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_SMS_ReadDetailCallback(): GPhone_Execute() failed.");
                             ResponseMgr_Remove(p->respMgr, resp);
                             err = 1;
                         }
@@ -157,10 +136,12 @@ int sPhone_SMS_ReadDetailCallback(void *handle, struct GcfMsg *msg)
                 }
                 if (resp != 0)
                     GCFStruct_FreeGCFStruct(resp);
-            } else if (StarRec_PAL_strcmp(result, res_ok) != 0) {
-                if (sPhone_SendSMSPeekDetailResp(p, resp, d_0830d8e2 + 2, 0, 0, 0, 0, 0, 0, 0, d_0830d8e2 + 2,
-                                                 d_0830d8e2 + 2, status_unread, d_0830d8e2 + 2, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_rdResp);
+            } else if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") != 0) {
+                if (sPhone_SendSMSPeekDetailResp(p, resp, "", 0, 0, 0, 0, 0, 0, 0, "",
+                                                 "", "PHONE_SMSSTATUS_RECEIVED_UNREAD", "",
+                                                     result) != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_SMS_ReadDetailCallback(): sPhone_SendSMSPeekDetailResp() failed.");
                     GCFStruct_FreeGCFStruct(resp);
                     err = 1;
                 }

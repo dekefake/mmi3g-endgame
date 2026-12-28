@@ -92,7 +92,7 @@ struct GPhoneSms {
     void *ctx;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneSrv_Dispatch(struct GPhoneSrv *d, struct GPhoneReq *req, int status, int arg) __asm__("FUN_0815b850");
 void GPhoneSms_Done(struct GPhoneSms *s, unsigned int status) __asm__("FUN_081a74d0");
@@ -100,10 +100,9 @@ void GPhoneSms_Done(struct GPhoneSms *s, unsigned int status) __asm__("FUN_081a7
 int GPhoneSms_SetStorage(struct GPhoneSms *s, void (*cb)(struct GPhoneSms *s, unsigned int status), unsigned int mem, unsigned int which, int alt) __asm__("FUN_081a7748");
 int GPhoneSms_QueryStorage(struct GPhoneSms *s, void (*cb)(struct GPhoneSms *s, unsigned int status), int alt) __asm__("FUN_081a7874");
 void GPhoneSms_StepDone(struct GPhoneSms *s, unsigned int status) __asm__("FUN_081a7544");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
 int GPhoneJob_Start(void *j, char *cmd, unsigned int arg, unsigned int delay, unsigned int timeout, void (*cb)(struct GPhoneSms *s, unsigned int status), struct GPhoneSms *s) __asm__("FUN_081672e4");
 
-extern char s_at_cmgs[] __asm__("s_0835acf8");
 int GPhoneJob_Trigger(void *j) __asm__("FUN_08167388");
 int GPhoneSms_Cmgs(struct GPhoneSms *s, void (*done)(struct GPhoneSms *, unsigned int), struct GPhonePdu *msg) __asm__("FUN_081a8690");
 
@@ -114,7 +113,7 @@ int GPhoneSms_Cmgs(struct GPhoneSms *s, void (*done)(struct GPhoneSms *, unsigne
         ret = -1;
     else if (GPhoneJob_GetState(s->job) == 0) {
         int n = msg->len - msg->hdr;
-        StarRec_PAL_sprintf(s->cmd, s_at_cmgs, n);
+        StarRec_PAL_sprintf(s->cmd, "AT+CMGS=%d\r", n);
         if (GPhoneJob_Start(s->job, s->cmd, 100, 0, 30000, done, s) != 0)
             ret = -2;
     } else

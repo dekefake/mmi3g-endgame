@@ -7,10 +7,7 @@ struct BssHspgwIoMsg {
     int f08;
 };
 
-extern const char key_result[] __asm__("s_0836ee6c");
-extern const char ERROR_DEFAULT[] __asm__("s_0836ee74");
-
-int GCFStruct_CreateRespHeader(void *gcf, void **resp) __asm__("FUN_080489a0");
+int GCFStruct_CreateRespHeader(void *gcf, void **resp) __asm__("GCFStruct_CreateRespHeader");
 int BssHspgw_GetHandle(struct BssHspgwInst *inst, void *gcf, int *out) __asm__("FUN_081b7d48");
 int io_write(void *io, struct BssHspgwIoMsg *msg, int flags) __asm__("FUN_081d80c0");
 
@@ -47,7 +44,7 @@ int BssHspgw_GCF_CB_ConnectSCO(struct BssHspgwInst *inst, void *gcf)
         }
     }
     if (resp != 0 && !written) {
-        ret = BssHspgw_SendGCFResp(inst, resp, key_result, ERROR_DEFAULT);
+        ret = BssHspgw_SendGCFResp(inst, resp, "result", "BSS_HSPGW_ERROR_DEFAULT");
         resp = 0;
     }
     BSS_Unlock();

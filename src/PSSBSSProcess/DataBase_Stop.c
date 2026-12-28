@@ -1,8 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-extern int database_state __asm__("d_0839f498");
 
 int DataBase_StopPlugins(void) __asm__("FUN_080abc48");
 int DataBase_Stop(void) __asm__("FUN_080abd10");
+
+int database_state __asm__("d_0839f498") = 0;
 
 int DataBase_Stop(void)
 {

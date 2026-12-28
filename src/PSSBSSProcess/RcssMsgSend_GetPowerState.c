@@ -1,17 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "rcssmsg.h"
 
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("FUN_080468b4");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *dst, const char *src) __asm__("StarRec_PAL_strcat");
 void *GcfClient_GetGcfStruct(struct RcssSrv *s, const char *dst) __asm__("FUN_080fd22c");
 int RemoteCtrl_SendGcfMsg(struct RcssSrv *s, void *gcf) __asm__("FUN_080fd3e0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int RcssMsgSend_GetPowerState(struct RcssSrv *s, void *arg) __asm__("FUN_0810f568");
-
-extern const char msg_noBthsServer[] __asm__("s_082fe390");
-extern const char dst_getPowerState[] __asm__("s_082f4468");
-extern const char msg_psNoGcf[] __asm__("s_082fee38");
-extern const char msg_psSend[] __asm__("s_082fee68");
 
 int RcssMsgSend_GetPowerState(struct RcssSrv *s, void *arg)
 {
@@ -22,18 +17,18 @@ int RcssMsgSend_GetPowerState(struct RcssSrv *s, void *arg)
     if (s == 0)
         return 0;
     if (s->server == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_noBthsServer);
+        CDispatcher_SendError2Router(s->owner, "No BTHS server started yet!");
         return 0;
     }
     StarRec_PAL_strcpy(dst, s->server);
-    StarRec_PAL_strcat(dst, dst_getPowerState);
+    StarRec_PAL_strcat(dst, "_GetPowerState");
     gcf = GcfClient_GetGcfStruct(s, dst);
     if (gcf == 0) {
-        CDispatcher_SendError2Router(s->owner, msg_psNoGcf);
+        CDispatcher_SendError2Router(s->owner, "RcssMsgSend_GetPowerState: Got no GCFStruct!");
         ok = 0;
     } else {
         if (RemoteCtrl_SendGcfMsg(s, gcf) == 0) {
-            CDispatcher_SendError2Router(s->owner, msg_psSend);
+            CDispatcher_SendError2Router(s->owner, "RcssMsgSend_GetPowerState: Unable to send message!");
             ok = 0;
         }
         if (ok == 0)

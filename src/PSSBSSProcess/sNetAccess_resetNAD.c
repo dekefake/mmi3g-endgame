@@ -5,15 +5,11 @@ struct NetAccess {
     void *nad;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int StarRec_PAL_NADReset(void *nad) __asm__("FUN_08046d84");
-int StarRec_PAL_NADGetPowerState(void *nad) __asm__("FUN_08047468");
-int StarRec_PAL_NADEnableOutputs(void *nad, int enable) __asm__("FUN_0804775c");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-
-extern const char msg_enableOutputs[] __asm__("s_08347760");
-extern const char msg_stillOn[] __asm__("s_083477ac");
-extern const char msg_resetFailed[] __asm__("s_083477e8");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int StarRec_PAL_NADReset(void *nad) __asm__("StarRec_PAL_NADReset");
+int StarRec_PAL_NADGetPowerState(void *nad) __asm__("StarRec_PAL_NADGetStatus");
+int StarRec_PAL_NADEnableOutputs(void *nad, int enable) __asm__("StarRec_PAL_NADEnableOutputs");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
 
 int sNetAccess_resetNAD(struct NetAccess *n, unsigned int delay) __asm__("FUN_0814bb9c");
 
@@ -35,16 +31,17 @@ int sNetAccess_resetNAD(struct NetAccess *n, unsigned int delay)
         }
         if (state == 1) {
             if (StarRec_PAL_NADEnableOutputs(n->nad, 0) != 0) {
-                CDispatcher_SendInfo2Router(n->owner, msg_enableOutputs);
+                CDispatcher_SendInfo2Router(n->owner,
+                    "sNetAccess_resetNAD(): StarRec_PAL_NADEnableOutputs(FALSE) returned ERROR.");
                 ret = 1;
             } else if (delay != 0)
                 StarRec_PAL_msleep(delay);
         } else {
-            CDispatcher_SendInfo2Router(n->owner, msg_stillOn);
+            CDispatcher_SendInfo2Router(n->owner, "sNetAccess_resetNAD(): NAD still ON after reset timeout.");
             ret = 1;
         }
     } else {
-        CDispatcher_SendInfo2Router(n->owner, msg_resetFailed);
+        CDispatcher_SendInfo2Router(n->owner, "sNetAccess_resetNAD(): StarRec_PAL_NADReset() returned ERROR.");
         ret = 1;
     }
     return ret;

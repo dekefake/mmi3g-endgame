@@ -9,14 +9,12 @@ struct RemoteCtrl {
     unsigned int swdlState;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int RemoteCtrl_SendMsg(struct RemoteCtrl *rc, int id, void *data, int len) __asm__("FUN_08107198");
 int RcssSwDl_CbProgress(struct RemoteCtrl *rc, int progress) __asm__("FUN_08100640");
-
-extern const char msg_cbProgress[] __asm__("s_082ef3b8");
 
 int RcssSwDl_CbProgress(struct RemoteCtrl *rc, int progress)
 {
     if (rc != 0 && RemoteCtrl_SendMsg(rc, 88, &rc->swdlState, progress) == 0)
-        CDispatcher_SendError2Router(rc->ctx->owner, msg_cbProgress);
+        CDispatcher_SendError2Router(rc->ctx->owner, "RcssSwDl_CbProgress: GREMOTE_MSG_SwdlProgress failed.");
 }

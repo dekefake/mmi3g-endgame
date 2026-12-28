@@ -9,9 +9,7 @@ struct MotV3Hfp {
     char ind[4];
 };
 
-extern char s_empty[] __asm__("d_083589b8");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
 int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163b5c");
 int GPhoneParse_UInt(char **p, int *status, int *out, char c) __asm__("FUN_08163a84");
 int GPhoneSrv_SetLineState(struct GPhoneSrv *s, unsigned int line, unsigned int state) __asm__("FUN_0815af64");
@@ -23,11 +21,9 @@ void MotV3Hfp_UrcCcwa(struct MotV3Hfp *d, char **p, int *status) __asm__("FUN_08
 
 void MotV3Hfp_UrcCcwa(struct MotV3Hfp *d, char **p, int *status)
 {
-    char number[0xa1];
+    char number[0xa1] = "";
     int type;
 
-    number[0] = s_empty[0];
-    memset(number + 1, 0, sizeof number - 1);
     if (**p == '(') {
         *status = 2;
     } else if (**p == '"') {

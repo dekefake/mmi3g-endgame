@@ -19,14 +19,14 @@ struct DialUpTimeval {
     long usec;
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *memset(void *d, int c, unsigned n) __asm__("FUN_08048230");
-int select(int n, struct DialUpFdSet *r, struct DialUpFdSet *w, struct DialUpFdSet *e, struct DialUpTimeval *tv) __asm__("FUN_08047318");
-int read(int fd, void *buf, unsigned int n) __asm__("FUN_08047d28");
-void *internStarRec_PAL_realloc(void *p, unsigned n) __asm__("FUN_080488f8");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *memset(void *d, int c, unsigned n) __asm__("memset");
+int select(int n, struct DialUpFdSet *r, struct DialUpFdSet *w, struct DialUpFdSet *e, struct DialUpTimeval *tv) __asm__("select");
+int read(int fd, void *buf, unsigned int n) __asm__("read");
+void *internStarRec_PAL_realloc(void *p, unsigned n) __asm__("internStarRec_PAL_realloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int DialUp_Expect(int fd, int timeout, struct DialUpPattern *pat, unsigned int patSize, char **buf, unsigned int *len) __asm__("FUN_081618c4");
 
 int DialUp_Expect(int fd, int timeout, struct DialUpPattern *pat, unsigned int patSize, char **buf, unsigned int *len)

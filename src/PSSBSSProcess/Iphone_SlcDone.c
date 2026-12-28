@@ -11,8 +11,6 @@ struct Iphone {
     char f9bc[4];
 };
 
-extern char *Iphone_InitCmds[] __asm__("d_083b2c05+0x2777");
-
 int GPhoneSrv_SetSimState(struct GPhoneSrv *s, unsigned int state) __asm__("FUN_0815c694");
 int FUN_081a588c(void *seq, char **cmds, void (*cb)(struct Iphone *h), struct Iphone *h, unsigned int delay, unsigned int timeout) __asm__("FUN_081a588c");
 void Iphone_InitSeqDone(struct Iphone *h) __asm__("FUN_08199ce8");
@@ -21,6 +19,10 @@ int FUN_081a677c(void *t) __asm__("FUN_081a677c");
 int GPhoneSrv_SyncLines(struct GPhoneSrv *s) __asm__("FUN_0815bbd8");
 
 void Iphone_SlcDone(struct Iphone *h, int err) __asm__("FUN_08199dd4");
+
+char *Iphone_InitCmds[] __asm__("d_083b537c") = {
+    "AT+CSCS=?\r", "AT+CSCS?\r", "AT+CLIP=1\r", "AT+CCWA=1\r", "AT+NREC=0\r", 0
+};
 
 void Iphone_SlcDone(struct Iphone *h, int err)
 {

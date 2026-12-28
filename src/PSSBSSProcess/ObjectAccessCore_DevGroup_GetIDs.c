@@ -5,15 +5,13 @@ struct ObjectAccessCore {
     void *mutex;
 };
 
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
 int Unidb_GetTable(void *db, const char *sql, char ***res, int *rows, int *cols, char **err) __asm__("FUN_080b4738");
 void Unidb_FreeTable(char **res) __asm__("FUN_080b4ef8");
 void ObjectAccessCore_FreeResult(char **res) __asm__("FUN_08079334");
-
-extern const char oa_sqlDevGroupIDs[] __asm__("s_08281810");
 
 int ObjectAccessCore_DevGroup_GetIDs(struct ObjectAccessCore *core, int **ids, int *count) __asm__("FUN_08074134");
 
@@ -40,7 +38,7 @@ int ObjectAccessCore_DevGroup_GetIDs(struct ObjectAccessCore *core, int **ids, i
     else if (StarRec_PAL_MutexWait(core->mutex) != 0)
         ret = 7;
     else {
-        if (Unidb_GetTable(core->db, oa_sqlDevGroupIDs, &res, &rows, &cols, &err) != 0) {
+        if (Unidb_GetTable(core->db, "SELECT DEVGROUP_PID FROM DEVGROUP;", &res, &rows, &cols, &err) != 0) {
             ret = 8;
             ObjectAccessCore_FreeResult(&err);
         } else {

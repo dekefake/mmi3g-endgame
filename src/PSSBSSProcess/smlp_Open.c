@@ -15,12 +15,10 @@ struct dss_open {
     struct smlp *ctx;
 };
 
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
 void *_dss_io_open(const char *path, struct dss_open *o) __asm__("FUN_080bd0e0");
 int smlp_SetMode(struct smlp *p, int mode) __asm__("FUN_080b1bf8");
 void smlp_ReadCb(void) __asm__("FUN_080b2018");
-
-extern const char smlp_path[] __asm__("s_082d2ea8");
 
 int smlp_Open(struct smlp *p, const char *name, void *cb, void *ctx) __asm__("FUN_080b1d0c");
 
@@ -44,7 +42,7 @@ int smlp_Open(struct smlp *p, const char *name, void *cb, void *ctx)
         o.ctx = h;
         o.drv = smlp_ReadCb;
         {
-            void *fd = _dss_io_open(smlp_path, &o);
+            void *fd = _dss_io_open("/dev/bt/irmc", &o);
             register int off __asm__("r8") = 0x153c;
             __asm__ ("" : "+r" (off));
             off += (int)h;

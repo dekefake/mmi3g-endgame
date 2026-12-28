@@ -10,19 +10,37 @@ struct GcfNode {
     void *value;
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int GCFStruct_AppendIdentListFV(void *list, const char *ident) __asm__("FUN_08047388");
-int GCFStruct_FreeFV(void *list) __asm__("FUN_080484b4");
-int GCFStruct_CountListElements(struct GcfNode *node, int *count) __asm__("FUN_080492d0");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int GCFStruct_AppendIdentListFV(void *list, const char *ident) __asm__("GCFStruct_AppendIdentListFV");
+int GCFStruct_FreeFV(void *list) __asm__("GCFStruct_FreeFV");
+int GCFStruct_CountListElements(struct GcfNode *node, int *count) __asm__("GCFStruct_CountListElements");
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name) __asm__("FUN_08107b68");
 const char *RcssEnum_ToName(const struct RcssEnum *t, int value) __asm__("FUN_08107bb0");
 int RcssMsg_GetInteger(void *gcf, const char *key, int *out) __asm__("FUN_08107bd8");
 void *RcssMsg_BuildIdentList(const int *ids, unsigned int n) __asm__("FUN_08107c10");
 int RcssMsg_ParseIdentList(int *out, struct GcfNode *gcf, int max) __asm__("FUN_08107c90");
 
-extern const struct RcssEnum Rcss_identEnum[] __asm__("d_08303fc8");
+const struct RcssEnum Rcss_identEnum[] __asm__("d_08303fc8") = {
+    { 1, "OFFICE" },
+    { 2, "HOME" },
+    { 3, "MAIN" },
+    { 4, "MOBILE" },
+    { 5, "FAX" },
+    { 6, "PAGER" },
+    { 7, "CAR" },
+    { 8, "UNKNOWN" },
+    { 9, "SIM" },
+    { 10, "ISDN" },
+    { 11, "VOICE" },
+    { 12, "MSG" },
+    { 13, "BULLETIN_BOARD" },
+    { 14, "MODEM" },
+    { 15, "VIDEO" },
+    { 16, "PREFERRED" },
+    { 0 },
+};
 
 int RcssEnum_ToValue(const struct RcssEnum *t, const char *name)
 {

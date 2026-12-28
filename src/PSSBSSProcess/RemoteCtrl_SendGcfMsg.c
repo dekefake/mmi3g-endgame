@@ -21,22 +21,16 @@ struct GcfSrv {
     char queue[0xa4 - 0x50];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendGCFStruct2Router(void *owner, struct GCFStruct *gcf) __asm__("FUN_08048134");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("FUN_08046da0");
-int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendGCFStruct2Router(void *owner, struct GCFStruct *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n) __asm__("StarRec_PAL_strncmp");
+int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int MsgQ_Put(void *q, const void *msg) __asm__("FUN_08159514");
 int sRemoteCtrl_SendGcfSrvMsg(struct GcfSrv *c) __asm__("FUN_080fd2bc");
 int RemoteCtrl_SendGcfMsg(struct GcfSrv *c, struct GCFStruct *gcf) __asm__("FUN_080fd3e0");
-
-extern const char msg_sgmInvalid[] __asm__("s_082ebce8");
-extern const char msg_sgmMutexWait[] __asm__("s_082ebd14");
-extern const char msg_sgmMsgQ[] __asm__("s_082ebd50");
-extern const char msg_sgmMutexSignal[] __asm__("s_082ebd80");
-extern const char msg_sgmSend[] __asm__("s_082ebdbc");
 
 int RemoteCtrl_SendGcfMsg(struct GcfSrv *c, struct GCFStruct *gcf)
 {
@@ -45,19 +39,19 @@ int RemoteCtrl_SendGcfMsg(struct GcfSrv *c, struct GCFStruct *gcf)
     if (c == 0) {
         failed = 1;
     } else if (gcf == 0) {
-        CDispatcher_SendError2Router(c->owner, msg_sgmInvalid);
+        CDispatcher_SendError2Router(c->owner, "RemoteCtrl_SendGcfMsg(): invalid parameter.");
         failed = 1;
     } else if (c->srvName != 0 && StarRec_PAL_strncmp(gcf->dst->name, c->srvName, StarRec_PAL_strlen(c->srvName)) == 0) {
         if (StarRec_PAL_MutexWait(c->mutex) != 0) {
-            CDispatcher_SendError2Router(c->owner, msg_sgmMutexWait);
+            CDispatcher_SendError2Router(c->owner, "RemoteCtrl_SendGcfMsg(): StarRec_PAL_MutexWait() failed.");
             failed = 1;
         } else {
             if (MsgQ_Put(c->queue, &gcf) != 0) {
                 failed = 1;
-                CDispatcher_SendError2Router(c->owner, msg_sgmMsgQ);
+                CDispatcher_SendError2Router(c->owner, "RemoteCtrl_SendGcfMsg(): MsgQ_Write() failed.");
             }
             if (StarRec_PAL_MutexSignal(c->mutex) != 0) {
-                CDispatcher_SendError2Router(c->owner, msg_sgmMutexSignal);
+                CDispatcher_SendError2Router(c->owner, "RemoteCtrl_SendGcfMsg(): StarRec_PAL_MutexSignal() failed.");
                 failed = 1;
             }
         }
@@ -65,7 +59,7 @@ int RemoteCtrl_SendGcfMsg(struct GcfSrv *c, struct GCFStruct *gcf)
             sRemoteCtrl_SendGcfSrvMsg(c);
     } else if (CDispatcher_SendGCFStruct2Router(c->owner, gcf) != 0) {
         failed = 1;
-        CDispatcher_SendError2Router(c->owner, msg_sgmSend);
+        CDispatcher_SendError2Router(c->owner, "RemoteCtrl_SendGcfMsg(): CDispatcher_SendGCFStruct2Router() failed.");
         if (gcf != 0) {
             GCFStruct_FreeGCFStruct(gcf);
             gcf = 0;

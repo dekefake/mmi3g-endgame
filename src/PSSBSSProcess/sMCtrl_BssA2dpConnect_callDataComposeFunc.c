@@ -7,23 +7,12 @@ struct A2dpConnect_req {
     char *audioConf;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08046764");
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *fmt, ...) __asm__("FUN_08047b84");
-int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("FUN_080470b0");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *fmt, ...) __asm__("GCFStruct_AppendIdentFV");
+int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int MCtrl_GetStreamRoleString(int role, const char **out) __asm__("FUN_081fb940");
 int sMCtrl_BssA2dpConnect_callDataComposeFunc(void *gcf, struct A2dpConnect_req *req) __asm__("FUN_0822b528");
-
-extern const char msg_badGcf[] __asm__("s_08392a98");
-extern const char id_remoteAddr[] __asm__("s_08392aec");
-extern const char msg_remoteAddrFailed[] __asm__("s_08392af8");
-extern const char msg_roleFailed[] __asm__("s_08392b60");
-extern const char id_localStreamRole[] __asm__("s_08392bc0");
-extern const char msg_localStreamRoleFailed[] __asm__("s_08392bd0");
-extern const char id_codecType[] __asm__("s_08392c40");
-extern const char msg_codecTypeFailed[] __asm__("s_08392c4c");
-extern const char id_audioConf[] __asm__("s_08392cb0");
-extern const char msg_audioConfFailed[] __asm__("s_08392cbc");
 
 int sMCtrl_BssA2dpConnect_callDataComposeFunc(void *gcf, struct A2dpConnect_req *req)
 {
@@ -37,22 +26,28 @@ int sMCtrl_BssA2dpConnect_callDataComposeFunc(void *gcf, struct A2dpConnect_req 
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(req->owner, msg_badGcf);
-    } else if (GCFStruct_AppendStringFV(gcf, id_remoteAddr, req->remoteAddr) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sMCtrl_BssA2dpConnect_callDataComposeFunc().\n, invalid parameter \"ppCallGCFStruct\".");
+    } else if (GCFStruct_AppendStringFV(gcf, "remoteAddr", req->remoteAddr) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_remoteAddrFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMCtrl_BssA2dpConnect_callDataComposeFunc(), function call GCFStruct_AppendStringFV(remoteAddr) failed.");
     } else if (MCtrl_GetStreamRoleString(req->localStreamRole, &role) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_roleFailed);
-    } else if (GCFStruct_AppendIdentFV(gcf, id_localStreamRole, role) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sMCtrl_BssA2dpConnect_callDataComposeFunc(), function call MCtrl_GetStreamRoleString() failed.");
+    } else if (GCFStruct_AppendIdentFV(gcf, "localStreamRole", role) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_localStreamRoleFailed);
-    } else if (GCFStruct_AppendIntFV(gcf, id_codecType, req->codecType) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sMCtrl_BssA2dpConnect_callDataComposeFunc(), function call GCFStruct_AppendStringFV(localStreamRole) failed.");
+    } else if (GCFStruct_AppendIntFV(gcf, "codecType", req->codecType) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_codecTypeFailed);
-    } else if (GCFStruct_AppendStringFV(gcf, id_audioConf, req->audioConf) != 0) {
+        CDispatcher_SendError2Router(req->owner,
+            "sMCtrl_BssA2dpConnect_callDataComposeFunc(), function call GCFStruct_AppendIntFV(codecType) failed.");
+    } else if (GCFStruct_AppendStringFV(gcf, "audioConf", req->audioConf) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(req->owner, msg_audioConfFailed);
+        CDispatcher_SendError2Router(req->owner,
+            "sMCtrl_BssA2dpConnect_callDataComposeFunc(), function call GCFStruct_AppendIntFV(audioConf) failed.");
     }
     asm volatile ("" : : "r" (busy));
     return ret;

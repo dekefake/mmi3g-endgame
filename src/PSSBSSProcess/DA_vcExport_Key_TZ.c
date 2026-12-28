@@ -1,13 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "da_vcexport.h"
 
-extern const char msg_invalid_data[] __asm__("s_082de8d4");
-extern const char msg_invalid_parser[] __asm__("s_082de900");
-extern const char msg_num_failed[] __asm__("s_082de934");
-extern const char msg_invalid_num[] __asm__("s_082de97c");
-extern const char msg_get_failed[] __asm__("s_082de9ac");
-extern const char key[] __asm__("s_082de9ec");
-
 int DA_vcExport_Key_TZ(struct DA_Instance *self, struct DA_vcProp *pData, struct DA_vcParser *pParserObject)
     __asm__("FUN_080bddf0");
 
@@ -21,22 +14,23 @@ int DA_vcExport_Key_TZ(struct DA_Instance *self, struct DA_vcProp *pData, struct
         ret = 1;
     } else if (pData == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_data);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_TZ(), invalid Ptr [pData].");
     } else if (pParserObject == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_parser);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_TZ(), invalid Ptr [pParserObject].");
     } else if (GCFStrArray_GetNumOfItems(pData->values, &num) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_num_failed);
+        CDispatcher_SendError2Router(self->owner,
+            "DA_vcExport_Key_TZ(): function call GCFStrArray_GetNumOfItems() failed.");
     } else if (num != 1) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_invalid_num);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_TZ(): invalid number of values");
     } else if (GCFStrArray_Get(pData->values, 0, &value) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(self->owner, msg_get_failed);
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_TZ(): function call GCFStrArray_Get() failed.");
     } else {
         char *buf = pParserObject->buf;
-        StarRec_PAL_strcat(buf, key);
+        StarRec_PAL_strcat(buf, "TZ");
         StarRec_PAL_strcat(buf, da_vcColon);
         StarRec_PAL_strcat(buf, value);
         StarRec_PAL_strcat(buf, da_vcCrlf);

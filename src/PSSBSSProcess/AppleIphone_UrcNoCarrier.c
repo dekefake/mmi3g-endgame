@@ -18,10 +18,8 @@ struct AppleIphone {
     char ind[4];
 };
 
-extern char s_ata[] __asm__("s_08359ec8");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 void AppleIphone_UrcOk(struct AppleIphone *h, char **line, int *status) __asm__("FUN_0819e240");
 int GPhoneSrv_SelectLine(struct GPhoneSrv *d, unsigned int sel) __asm__("FUN_0815bae8");
 int GPhoneInd_AtStart(void *ind) __asm__("FUN_081a240c");
@@ -30,7 +28,7 @@ void AppleIphone_UrcNoCarrier(struct AppleIphone *h, char **line, int *status) _
 
 void AppleIphone_UrcNoCarrier(struct AppleIphone *h, char **line, int *status)
 {
-    if (GPhoneJob_GetState(&h->job) == 3 && (h->code == 10 || StarRec_PAL_strcmp(h->job.cmd, s_ata) == 0))
+    if (GPhoneJob_GetState(&h->job) == 3 && (h->code == 10 || StarRec_PAL_strcmp(h->job.cmd, "ATA\r") == 0))
         AppleIphone_UrcOk(h, line, status);
     GPhoneSrv_SelectLine(h->srv, 2);
     GPhoneInd_AtStart(h->ind);

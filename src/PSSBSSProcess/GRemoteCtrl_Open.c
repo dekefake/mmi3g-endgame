@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gremotectrl.h"
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int RcssSwDl_Init(struct GRemoteCtrl *grc, int mode) __asm__("FUN_08100178");
 int GRemoteCtrl_SendMsg(struct GRemoteCtrl *grc, int id, const void *data, int len) __asm__("FUN_08107198");
 int GRemoteCtrl_Open(struct GRemoteCtrl *grc, const struct GRemoteCtrl_Open *open) __asm__("FUN_0810722c");

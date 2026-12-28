@@ -3,16 +3,10 @@ struct sPhone {
     void *owner;
 };
 
-int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("FUN_08047b84");
-int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("FUN_08048134");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
+int CDispatcher_SendGCFStruct2Router(void *owner, void *gcf) __asm__("CDispatcher_SendGCFStruct2Router");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int sPhone_SendGetLockstateResp(struct sPhone *p, void *gcf, const char *lockState, const char *result) __asm__("FUN_08123d40");
-
-extern const char msg_lsRespParam[] __asm__("s_0831b5f0");
-extern const char id_lockState[] __asm__("s_0831b624");
-extern const char id_result[] __asm__("s_08318674");
-extern const char msg_lsRespAppend[] __asm__("s_0831b630");
-extern const char msg_lsRespSend[] __asm__("s_0831b674");
 
 int sPhone_SendGetLockstateResp(struct sPhone *p, void *gcf, const char *lockState, const char *result)
 {
@@ -21,14 +15,15 @@ int sPhone_SendGetLockstateResp(struct sPhone *p, void *gcf, const char *lockSta
     if (p == 0)
         err = 1;
     else if (gcf == 0 || result == 0) {
-        CDispatcher_SendError2Router(p->owner, msg_lsRespParam);
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetLockstateResp(): invalid parameter.");
         err = 1;
-    } else if (GCFStruct_AppendIdentFV(gcf, id_lockState, lockState) != 0
-               || GCFStruct_AppendIdentFV(gcf, id_result, result) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_lsRespAppend);
+    } else if (GCFStruct_AppendIdentFV(gcf, "lock_state", lockState) != 0
+               || GCFStruct_AppendIdentFV(gcf, "result", result) != 0) {
+        CDispatcher_SendError2Router(p->owner, "sPhone_SendGetLockstateResp(): GCFStruct_AppendIdentFV() failed.");
         err = 1;
     } else if (CDispatcher_SendGCFStruct2Router(p->owner, gcf) != 0) {
-        CDispatcher_SendError2Router(p->owner, msg_lsRespSend);
+        CDispatcher_SendError2Router(p->owner,
+            "sPhone_SendGetLockstateResp(): CDispatcher_SendGCFStruct2Router() failed.");
         err = 1;
     }
     return err;

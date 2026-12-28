@@ -15,27 +15,18 @@ struct SMS_callCtx {
     void *req;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-void StarRec_PAL_MemFree(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-void *StarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+void StarRec_PAL_MemFree(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+void *StarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
 int SMS_GetControlMode(struct SMS *m) __asm__("FUN_080918e8");
 int sSMS_GetDeviceID(struct SMS *sms, unsigned int storage, int create, int *id) __asm__("FUN_08091120");
 int SMS_GetAvailableStorages_SysCallResp(struct SMS *m, void *req, struct SMS_storageDevice *list, unsigned int count,
                                          const int result) __asm__("FUN_08098868");
-
-extern const char msg_notOpen[] __asm__("s_082a779c");
-extern const char msg_mutexWait[] __asm__("s_082a77d0");
-extern const char msg_callocFailed[] __asm__("s_082a781c");
-extern const char msg_mutexSignal[] __asm__("s_082a7864");
-extern const char msg_respFailed[] __asm__("s_082a78b4");
-extern const char msg_abortRespFailed[] __asm__("s_082a7928");
-extern const char msg_aborted[] __asm__("s_082a7994");
-extern const char msg_discarded[] __asm__("s_082a79f4");
 
 void SMS_GcfMsgMgr_Call_GetAvailableStoragesCB(void *arg, int status) __asm__("FUN_080920cc");
 
@@ -49,10 +40,11 @@ static int sSMS_GetAvailableStorages(struct SMS *m, struct SMS_storageDevice **l
 
     if (SMS_GetControlMode(m) != 2) {
         ret = 3;
-        CDispatcher_SendError2Router(m->owner, msg_notOpen);
+        CDispatcher_SendError2Router(m->owner, "sSMS_GetAvailableStorages(), SMS not in OPEN mode.");
     } else if (StarRec_PAL_MutexWait(m->mutex) != 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, msg_mutexWait);
+        CDispatcher_SendError2Router(m->owner,
+            "sSMS_GetAvailableStorages(), function call StarRec_PAL_MutexWait() failed.");
     } else {
         StarRec_PAL_memset(found, 0, sizeof(found));
         *count = 0;
@@ -72,7 +64,8 @@ static int sSMS_GetAvailableStorages(struct SMS *m, struct SMS_storageDevice **l
             *list = StarRec_PAL_calloc(n, sizeof(**list));
             if (*list == 0) {
                 ret = 5;
-                CDispatcher_SendError2Router(m->owner, msg_callocFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "sSMS_GetAvailableStorages(), function call StarRec_PAL_calloc() failed.");
             } else {
                 StarRec_PAL_memset(*list, 0, n * sizeof(**list));
                 for (i = 0; i < 4; i++) {
@@ -87,7 +80,8 @@ static int sSMS_GetAvailableStorages(struct SMS *m, struct SMS_storageDevice **l
         }
         if (StarRec_PAL_MutexSignal(m->mutex) != 0) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, msg_mutexSignal);
+            CDispatcher_SendError2Router(m->owner,
+                "sSMS_GetAvailableStorages(), function call StarRec_PAL_MutexSignal() failed.");
         }
     }
     return ret;
@@ -106,17 +100,21 @@ void SMS_GcfMsgMgr_Call_GetAvailableStoragesCB(void *arg, int status)
         if (status == 1) {
             ret = sSMS_GetAvailableStorages(ctx->m, &list, &count);
             if (SMS_GetAvailableStorages_SysCallResp(ctx->m, ctx->req, list, count, ret) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_respFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_GetAvailableStoragesCB(), function call DeviceData_GetAvailableStorages_SysCallResp() failed.");
             else
                 ctx->req = 0;
         } else if (status == 2) {
             if (SMS_GetAvailableStorages_SysCallResp(ctx->m, ctx->req, 0, 0, 1) != 0)
-                CDispatcher_SendError2Router(ctx->m->owner, msg_abortRespFailed);
+                CDispatcher_SendError2Router(ctx->m->owner,
+                    "SMS_GcfMsgMgr_Call_GetAvailableStoragesCB(), function call DeviceData_GetStorageTypes_SysCallResp() failed.");
             else
                 ctx->req = 0;
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_aborted);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "SMS_GcfMsgMgr_Call_GetAvailableStoragesCB(), system call <SMS>_GetSupportedStorages aborted.");
         } else
-            CDispatcher_SendInfo2Router(ctx->m->owner, msg_discarded);
+            CDispatcher_SendInfo2Router(ctx->m->owner,
+                "SMS_GcfMsgMgr_Call_GetAvailableStoragesCB(), system call <SMS>_GetSupportedStorages discarded.");
     }
     if (list != 0)
         StarRec_PAL_MemFree(list);

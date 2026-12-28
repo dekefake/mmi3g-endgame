@@ -25,20 +25,10 @@ struct BssPbap {
     struct BssPbapInst *insts;
 };
 
-extern const char msg_invalid[] __asm__("s_083715c0");
-extern const char msg_type[] __asm__("s_083715ec");
-extern const char s_handle[] __asm__("s_0837161c");
-extern const char msg_getHandle[] __asm__("s_08371624");
-extern const char msg_range[] __asm__("s_08371664");
-extern const char msg_multiple[] __asm__("s_08371694");
-extern const char msg_notOpened[] __asm__("s_083716bc");
-extern const char msg_respHeader[] __asm__("s_083716ec");
-extern const char msg_queue[] __asm__("s_0837172c");
-
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
 void BssPbap_WT_CB_Close(void *arg) __asm__("FUN_081bcdd8");
 
@@ -53,27 +43,27 @@ int BssPbap_GCF_CB_Close(struct BssPbap *p, int *req)
     if (p == 0)
         ret = 1;
     else if ((self = p, req == 0)) {
-        CDispatcher_SendError2Router(p->owner, msg_invalid);
+        CDispatcher_SendError2Router(p->owner, "BssPbap__GCF_CB_Close(): invalid message.");
         ret = 1;
     } else if (*req != 1) {
-        CDispatcher_SendError2Router(p->owner, msg_type);
+        CDispatcher_SendError2Router(p->owner, "BssPbap__GCF_CB_Close(): invalid message type.");
         ret = 1;
-    } else if (GCFStruct_GetInteger(req, s_handle, &handle) != 0) {
-        CDispatcher_SendError2Router(self->owner, msg_getHandle);
+    } else if (GCFStruct_GetInteger(req, "handle", &handle) != 0) {
+        CDispatcher_SendError2Router(self->owner, "BssPbap__GCF_CB_Close(): GCFStruct_GetInteger(handle) failed.");
         ret = 1;
     } else if (*handle < 1 || *handle > self->count) {
-        CDispatcher_SendError2Router(self->owner, msg_range);
+        CDispatcher_SendError2Router(self->owner, "BssPbap__GCF_CB_Close(): handle out of range.");
         ret = 1;
     } else if (self->insts[*handle - 1].resp != 0) {
-        CDispatcher_SendError2Router(self->owner, msg_multiple);
+        CDispatcher_SendError2Router(self->owner, "BssPbap__GCF_CB_Close(): multiple call.");
         ret = 1;
     } else if (self->insts[*handle - 1].io == 0) {
-        CDispatcher_SendError2Router(self->owner, msg_notOpened);
+        CDispatcher_SendError2Router(self->owner, "BssPbap__GCF_CB_Close(): instance not opened.");
         ret = 1;
     }
     if (ret == 0) {
         if (GCFStruct_CreateRespHeader(req, &self->insts[*handle - 1].resp) != 0) {
-            CDispatcher_SendError2Router(self->owner, msg_respHeader);
+            CDispatcher_SendError2Router(self->owner, "BssPbap__GCF_CB_Close(): GCFStruct_CreateRespHeader() failed.");
             ret = 1;
         } else {
             struct BssMsg *msg = &self->insts[*handle - 1].msg;
@@ -81,7 +71,7 @@ int BssPbap_GCF_CB_Close(struct BssPbap *p, int *req)
             msg->fn = BssPbap_WT_CB_Close;
             msg->arg = &self->insts[*handle - 1];
             if (BSS_SendMsg(msg) == 0) {
-                CDispatcher_SendError2Router(self->owner, msg_queue);
+                CDispatcher_SendError2Router(self->owner, "BssPbap__GCF_CB_Close(): BSS_SendMsg(): Queue Error.");
                 ret = 1;
             }
             if (ret != 0) {

@@ -9,7 +9,7 @@ struct xmodem {
     int size;
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int xmodem_waitStart(struct xmodem *x) __asm__("FUN_08101c42");
 int xmodem_sendBlock(struct xmodem *x, char *buf, int n) __asm__("FUN_08101cc4");
 

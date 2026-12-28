@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 char *sDA_StrToUpper(char *s, int n) __asm__("FUN_080bc64c");
 
 char *sDA_StrToUpper(char *s, int n)

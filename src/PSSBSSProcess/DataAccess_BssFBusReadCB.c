@@ -25,13 +25,8 @@ struct DataAccess {
     struct DA_readState *read;
 };
 
-extern const char msg_noCb[] __asm__("s_082db85c");
-extern const char msg_noUserdata[] __asm__("s_082db894");
-extern const char msg_noBuf[] __asm__("s_082db8d4");
-extern const char msg_sendFailed[] __asm__("s_082db910");
-
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int DataAccess_BssServiceRead_SendCall(struct DataAccess *da, int codec, const char *pSysCallName) __asm__("FUN_080bad5c");
 
 int DataAccess_BssFBusReadCB(struct DataAccess *m, const int status, void *buf, int len) __asm__("FUN_080bb7ec");
@@ -47,17 +42,17 @@ int DataAccess_BssFBusReadCB(struct DataAccess *m, const int status, void *buf, 
         ret = 1;
     else if (m->cb == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noCb);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_BssFBusReadCB(): Invalid Ptr (fbusParam.cb).");
     } else if (m->userdata == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noUserdata);
+        CDispatcher_SendError2Router(m->owner, "DataAccess_BssFBusReadCB(): Invalid Ptr (fbusParam.userdata).");
     } else if (m->read->open == 1) {
         m->read->busy = ret;
         StarRec_PAL_memset(&cmd, 0, sizeof(cmd));
         if (status == 0) {
             if (buf == 0) {
                 ret = 1;
-                CDispatcher_SendError2Router(m->owner, msg_noBuf);
+                CDispatcher_SendError2Router(m->owner, "DataAccess_BssFBusReadCB(): invalid Parameter [pParseBuf]");
             } else if (len != 0) {
                 cmd.buf = buf;
                 cmd.len = (void *)len;
@@ -67,7 +62,8 @@ int DataAccess_BssFBusReadCB(struct DataAccess *m, const int status, void *buf, 
                 done = m->read->done;
                 if (done == 1 && m->read->busy == 0 && m->read->pending == 0) {
                     if (DataAccess_BssServiceRead_SendCall(m, m->codec, m->readName) != 0)
-                        CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                        CDispatcher_SendError2Router(m->owner,
+                            "DataAccess_BssFBusReadCB(), DataAccess_BssServiceRead_SendCall(fbusRead) failed.");
                     else
                         m->read->busy = done;
                 }

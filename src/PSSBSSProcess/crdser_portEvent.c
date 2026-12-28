@@ -23,7 +23,7 @@ int obex_linkClose(struct obex_link *l) __asm__("FUN_081e7d80");
 int obex_linkStart(struct obex_link *l, int keep) __asm__("FUN_081e7fbc");
 int obex_linkSetTimeout(struct obex_link *l, const void *param, unsigned int ms) __asm__("FUN_081e8094");
 int obex_linkSetF5d(struct obex_link *l, unsigned char v) __asm__("FUN_081e8168");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 static void crdser_up(struct crdser *const s)
 {

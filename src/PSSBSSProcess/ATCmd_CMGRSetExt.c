@@ -12,7 +12,6 @@ int AT_Result(struct ATCtx *at, int rc) __asm__("FUN_08114cec");
 
 int ATCmd_CMGRSetExt(struct ATCtx *at, void *args) __asm__("FUN_081167c0");
 
-
 int ATCmd_CMGRSetExt(struct ATCtx *at, void *args)
 {
     unsigned int index;

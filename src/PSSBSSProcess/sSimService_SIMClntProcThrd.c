@@ -1,12 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int StarRec_PAL_SemaTryWait(void *sema) __asm__("FUN_08048524");
-int StarRec_PAL_SemaWait(void *sema) __asm__("FUN_08047dd0");
+int StarRec_PAL_SemaTryWait(void *sema) __asm__("StarRec_PAL_SemaTryWait");
+int StarRec_PAL_SemaWait(void *sema) __asm__("StarRec_PAL_SemaWait");
 int SIMClient_process(void *c) __asm__("FUN_0815ebac");
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-
-extern const char msg_processFailed[] __asm__("s_0834d83c");
-extern const char msg_waitFailed[] __asm__("s_0834d878");
-extern const char msg_tryWaitFailed[] __asm__("s_0834d8b8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 
 struct sSimService {
     void *owner;
@@ -35,15 +31,18 @@ int sSimService_SIMClntProcThrd(struct sSimService *s)
                 if (rc == 1) {
                     if (StarRec_PAL_SemaWait(s->sema10) == 0) {
                         if (s->state - 2 <= 2 && SIMClient_process(s->client) != 0) {
-                            CDispatcher_SendError2Router(s->owner, msg_processFailed);
+                            CDispatcher_SendError2Router(s->owner,
+                                "sSimService_SIMClntProcThrd(): SIMClient_process() failed.");
                             ok = 1;
                         }
                     } else {
-                        CDispatcher_SendError2Router(s->owner, msg_waitFailed);
+                        CDispatcher_SendError2Router(s->owner,
+                            "sSimService_SIMClntProcThrd(): StarRec_PAL_SemaWait() failed.");
                         ok = 1;
                     }
                 } else {
-                    CDispatcher_SendError2Router(s->owner, msg_tryWaitFailed);
+                    CDispatcher_SendError2Router(s->owner,
+                        "sSimService_SIMClntProcThrd(): StarRec_PAL_SemaTryWait() failed.");
                     ok = 1;
                 }
             }

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int SmsPdu_DcsAlphabet(int dcs, int *alphabet) __asm__("FUN_0815a16e");
 
 int SmsPdu_DcsAlphabet(int dcs, int *alphabet)

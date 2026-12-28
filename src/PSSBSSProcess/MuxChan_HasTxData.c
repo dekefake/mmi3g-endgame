@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "muxchan.h"
 
 int MuxChan_HasTxData(struct MuxChan *c) __asm__("FUN_0815d98c");

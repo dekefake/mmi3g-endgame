@@ -46,20 +46,20 @@ struct GcfSrv {
     char *testPasskey;
 };
 
-int StarRec_PAL_SemaSignal(void *sema) __asm__("FUN_08047e24");
-int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadDeInit(void **t) __asm__("FUN_08046a58");
+int StarRec_PAL_SemaSignal(void *sema) __asm__("StarRec_PAL_SemaSignal");
+int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadDeInit(void **t) __asm__("StarRec_PAL_ThreadDeInit");
 int GRemote_Close(void *grc) __asm__("FUN_081071b8");
 int GRemote_DeInit(void *grc) __asm__("FUN_081070f4");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
-int MsgQueue_ReceiveMsg(void *mq, struct RcItem **item) __asm__("FUN_08047adc");
-int MsgQueue_DeInit(void **queue) __asm__("FUN_08047900");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
+int MsgQueue_ReceiveMsg(void *mq, struct RcItem **item) __asm__("MsgQueue_ReceiveMsg");
+int MsgQueue_DeInit(void **queue) __asm__("MsgQueue_DeInit");
 int MsgQ_DeInit(void *q) __asm__("FUN_081594e0");
-int StarRec_PAL_MutexDeInit(void **m) __asm__("FUN_08046924");
-int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("FUN_08048e1c");
-int Timer_DeInit(void **timer) __asm__("FUN_080472c4");
-int StarRec_PAL_SemaDeInit(void **s) __asm__("FUN_080480a8");
+int StarRec_PAL_MutexDeInit(void **m) __asm__("StarRec_PAL_MutexDeInit");
+int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("StarRec_StrCodecMgrDeInit");
+int Timer_DeInit(void **timer) __asm__("StarRecUniConv_Deinit");
+int StarRec_PAL_SemaDeInit(void **s) __asm__("StarRec_PAL_SemaDeInit");
 int RemoteCtrl_DeInit(struct GcfSrv **pc) __asm__("FUN_080fcf18");
 
 int RemoteCtrl_DeInit(struct GcfSrv **pc)

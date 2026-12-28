@@ -25,32 +25,18 @@ struct SysCallResp {
     char data[0x18];
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
 int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const char *name, void *req,
-                                   void *composeFunc, void *resp, void *decompFunc) __asm__("FUN_08047fac");
-int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("FUN_0804894c");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("FUN_08048620");
-int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("FUN_08048268");
+                                   void *composeFunc, void *resp, void *decompFunc) __asm__("SysCallMgr_InitSysCallRespData");
+int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
 int MCtrl_GetBssAvrcpResultID(const char *s, int *out) __asm__("FUN_081fb8ac");
 int MCtrl_GetBssAvrcpReasonID(const char *s, int *out) __asm__("FUN_081fb8c8");
 int sMCtrl_BssAvrcpInitialize_callDataComposeFunc(void *gcf, struct AvrcpInitialize_req *req) __asm__("FUN_0822cd20");
 int sMCtrl_BssAvrcpInitialize_respDataDecompFunc(void *gcf, struct AvrcpInitialize_resp *resp) __asm__("FUN_0822cd5c");
 int MCtrl_BssAvrcpInitialize_Call(struct MCtrl *m) __asm__("FUN_0822cc34");
-
-extern const char str_name[] __asm__("s_08395e98");
-extern const char msg_initFailed[] __asm__("s_08395eb0");
-extern const char msg_callFailed[] __asm__("s_08395f08");
-extern const char msg_timeout[] __asm__("s_08395f54");
-extern const char msg_sendFailed[] __asm__("s_08395fa0");
-extern const char msg_composeBadGcf[] __asm__("s_08395fec");
-extern const char msg_decompBadGcf[] __asm__("s_08396044");
-extern const char id_result[] __asm__("s_08392d70");
-extern const char msg_resultFailed[] __asm__("s_08396098");
-extern const char msg_resultIdFailed[] __asm__("s_08396100");
-extern const char id_reason[] __asm__("s_08392e3c");
-extern const char msg_reasonFailed[] __asm__("s_08396164");
-extern const char msg_reasonIdFailed[] __asm__("s_083961c8");
 
 int MCtrl_BssAvrcpInitialize_Call(struct MCtrl *m)
 {
@@ -66,23 +52,27 @@ int MCtrl_BssAvrcpInitialize_Call(struct MCtrl *m)
         resp.owner = m->owner;
         resp.result = ret;
         resp.reason = 0;
-        if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, str_name, &req,
+        if (SysCallMgr_InitSysCallRespData(&sc, m->svc->router, "BSS_AVRCP_Initialize", &req,
                                            sMCtrl_BssAvrcpInitialize_callDataComposeFunc, &resp,
                                            sMCtrl_BssAvrcpInitialize_respDataDecompFunc) != 0)
-            CDispatcher_SendError2Router(m->owner, msg_initFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "MCtrl_BssAvrcpInitialize_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
         else {
             switch (SysCallMgr_Send(m->sysCallMgr, &sc, 60)) {
             case 0:
                 if (resp.result != 0)
-                    CDispatcher_SendError2Router(m->owner, msg_callFailed);
+                    CDispatcher_SendError2Router(m->owner,
+                        "MCtrl_BssAvrcpInitialize_Call(), system call BSS_AVRCP_Initialize failed.");
                 else
                     ret = 0;
                 break;
             case 4:
-                CDispatcher_SendError2Router(m->owner, msg_timeout);
+                CDispatcher_SendError2Router(m->owner,
+                    "MCtrl_BssAvrcpInitialize_Call(), system call BSS_AVRCP_Initialize timeout.");
                 break;
             default:
-                CDispatcher_SendError2Router(m->owner, msg_sendFailed);
+                CDispatcher_SendError2Router(m->owner,
+                    "MCtrl_BssAvrcpInitialize_Call(), function call SysCallMgr_Send() failed.");
             }
         }
     }
@@ -97,7 +87,8 @@ int sMCtrl_BssAvrcpInitialize_callDataComposeFunc(void *gcf, struct AvrcpInitial
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(req->owner, msg_composeBadGcf);
+        CDispatcher_SendError2Router(req->owner,
+            "sMCtrl_BssAvrcpInitialize_callDataComposeFunc().\n, invalid parameter \"ppCallGCFStruct\".");
     }
     return ret;
 }
@@ -112,19 +103,24 @@ int sMCtrl_BssAvrcpInitialize_respDataDecompFunc(void *gcf, struct AvrcpInitiali
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
-        CDispatcher_SendError2Router(resp->owner, msg_decompBadGcf);
-    } else if (GCFStruct_GetIdentifier(gcf, id_result, &ident) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssAvrcpInitialize_respDataDecompFunc(), invalid parameter \"pRespGCFStruct\".");
+    } else if (GCFStruct_GetIdentifier(gcf, "result", &ident) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssAvrcpInitialize_respDataDecompFunc(), function call GCFStruct_GetIdentifier(result) failed.");
     } else if (MCtrl_GetBssAvrcpResultID(ident, &resp->result) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_resultIdFailed);
-    } else if (GCFStruct_GetString(gcf, id_reason, &reason) != 0) {
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssAvrcpInitialize_respDataDecompFunc(), function call MCtrl_GetBssAvrcpResultID() failed.");
+    } else if (GCFStruct_GetString(gcf, "reason", &reason) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_reasonFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssAvrcpInitialize_respDataDecompFunc(), function call GCFStruct_GetString(reason) failed.");
     } else if (MCtrl_GetBssAvrcpReasonID(reason, &resp->reason) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(resp->owner, msg_reasonIdFailed);
+        CDispatcher_SendError2Router(resp->owner,
+            "sMCtrl_BssAvrcpInitialize_respDataDecompFunc(), function call MCtrl_GetBssAvrcpReasonID() failed.");
     }
     return ret;
 }

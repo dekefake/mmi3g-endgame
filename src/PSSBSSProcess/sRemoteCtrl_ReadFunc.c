@@ -20,21 +20,14 @@ struct GcfSrv {
     struct RcMsg *cur;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("FUN_08048e38");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("FUN_08048428");
-int MsgQueue_ReceiveMsg(void *mq, struct RcMsg **msg) __asm__("FUN_08047adc");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned int n) __asm__("StarRec_PAL_memcpy");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int MsgQueue_GetStatus(void *mq, struct MsgQueueStatus *st) __asm__("MsgQueue_GetStatus");
+int MsgQueue_ReceiveMsg(void *mq, struct RcMsg **msg) __asm__("MsgQueue_ReceiveMsg");
 int sRemoteCtrl_ReadFunc(void *handle, void *buf, int size) __asm__("FUN_080fdf20");
-
-extern const char msg_rdInvalid[] __asm__("s_082ec9b0");
-extern const char msg_rdMutexWait[] __asm__("s_082ec9dc");
-extern const char msg_rdGetStatus[] __asm__("s_082eca14");
-extern const char msg_rdReceive[] __asm__("s_082eca4c");
-extern const char msg_rdMemcpy[] __asm__("s_082eca84");
-extern const char msg_rdMutexSignal[] __asm__("s_082ecabc");
 
 int sRemoteCtrl_ReadFunc(void *handle, void *buf, int size)
 {
@@ -47,20 +40,20 @@ int sRemoteCtrl_ReadFunc(void *handle, void *buf, int size)
     } else {
         c = handle;
         if (buf == 0) {
-            CDispatcher_SendError2Router(c->owner, msg_rdInvalid);
+            CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_ReadFunc(): invalid parameter.");
             ret = -1;
         } else if (StarRec_PAL_MutexWait(c->mutex) != 0) {
-            CDispatcher_SendError2Router(c->owner, msg_rdMutexWait);
+            CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_ReadFunc(): StarRec_PAL_MutexWait() failed.");
             ret = -1;
         } else {
             if (c->cur == 0) {
                 if (MsgQueue_GetStatus(c->mq, &st) != 0) {
                     ret = -1;
-                    CDispatcher_SendError2Router(c->owner, msg_rdGetStatus);
+                    CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_ReadFunc(): MsgQueue_GetStatus() failed.");
                 } else if (st.count > 0) {
                     if (MsgQueue_ReceiveMsg(c->mq, &c->cur) != 0) {
                         ret = -1;
-                        CDispatcher_SendError2Router(c->owner, msg_rdReceive);
+                        CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_ReadFunc(): MsgQueue_ReceiveMsg() failed.");
                     }
                     c->pos = 0;
                 } else {
@@ -72,7 +65,7 @@ int sRemoteCtrl_ReadFunc(void *handle, void *buf, int size)
                     size = c->cur->len - c->pos;
                 if (StarRec_PAL_memcpy(buf, c->cur->data + c->pos, size) == 0) {
                     ret = -1;
-                    CDispatcher_SendError2Router(c->owner, msg_rdMemcpy);
+                    CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_ReadFunc(): StarRec_PAL_memcpy() failed.");
                 } else {
                     c->pos += size;
                     if (c->pos == c->cur->len) {
@@ -87,7 +80,7 @@ int sRemoteCtrl_ReadFunc(void *handle, void *buf, int size)
             if (ret == 0) {
                 ret = size;
                 if (StarRec_PAL_MutexSignal(c->mutex) != 0) {
-                    CDispatcher_SendError2Router(c->owner, msg_rdMutexSignal);
+                    CDispatcher_SendError2Router(c->owner, "sRemoteCtrl_ReadFunc(): StarRec_PAL_MutexSignal() failed.");
                     ret = -1;
                 }
             }

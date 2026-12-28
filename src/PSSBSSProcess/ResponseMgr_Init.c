@@ -4,9 +4,9 @@ struct ResponseMgr {
     void *mutex;
 };
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int StarRec_LL_init(void *list) __asm__("FUN_0804801c");
-int StarRec_PAL_MutexInit(void **mutex) __asm__("FUN_08048380");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int StarRec_LL_init(void *list) __asm__("StarRec_LL_init");
+int StarRec_PAL_MutexInit(void **mutex) __asm__("StarRec_PAL_MutexInit");
 int ResponseMgr_DeInit(struct ResponseMgr **pp) __asm__("FUN_0813ecf0");
 int ResponseMgr_Init(struct ResponseMgr **pp) __asm__("FUN_0813ed8c");
 

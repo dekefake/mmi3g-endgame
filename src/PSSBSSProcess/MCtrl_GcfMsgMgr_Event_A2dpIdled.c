@@ -13,9 +13,9 @@ struct MCtrl_evData {
     int handle;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int sMCtrl_GetInstBySvcHandle(struct MCtrl *m, int type, int handle, struct MCtrl_inst **out) __asm__("FUN_08229fdc");
 int MCtrl_BssA2dpReconfigureAccept_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822c360");
 int MCtrl_BssA2dpReopenAccept_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822c5a8");
@@ -26,18 +26,6 @@ void MCtrl_GcfMsgMgr_Event_A2dpSuspended(void *arg, int status) __asm__("FUN_082
 void MCtrl_GcfMsgMgr_Event_A2dpReconfigureRequest(void *arg, int status) __asm__("FUN_0822a774");
 void MCtrl_GcfMsgMgr_Event_A2dpReopenRequest(void *arg, int status) __asm__("FUN_0822a7ec");
 void MCtrl_GcfMsgMgr_Event_StartupCB(void *arg, int status) __asm__("FUN_0822a864");
-
-extern const char msg_idledNoInst[] __asm__("s_08391a6c");
-extern const char msg_idledAborted[] __asm__("s_08391ab4");
-extern const char msg_suspNoInst[] __asm__("s_08391afc");
-extern const char msg_suspAborted[] __asm__("s_08391b48");
-extern const char msg_reconfNoInst[] __asm__("s_08391b98");
-extern const char msg_reconfAborted[] __asm__("s_08391bec");
-extern const char msg_reopenNoInst[] __asm__("s_08391c48");
-extern const char msg_reopenAborted[] __asm__("s_08391c98");
-extern const char msg_revision[] __asm__("s_08391cec");
-extern const char msg_startupAborted[] __asm__("s_08391d30");
-extern const char msg_startupDiscarded[] __asm__("s_08391d6c");
 
 void MCtrl_GcfMsgMgr_Event_A2dpIdled(void *arg, int status)
 {
@@ -51,11 +39,13 @@ void MCtrl_GcfMsgMgr_Event_A2dpIdled(void *arg, int status)
         if (status == 1) {
             r = sMCtrl_GetInstBySvcHandle(d->m, 1, d->handle, &inst);
             if (r != 0)
-                CDispatcher_SendError2Router(d->m->owner, msg_idledNoInst);
+                CDispatcher_SendError2Router(d->m->owner,
+                    "MCtrl_GcfMsgMgr_Event_A2dpIdled(), sMCtrl_GetInstBySvcHandle() failed.");
             else
                 inst->streaming = r;
         } else
-            CDispatcher_SendWarning2Router(d->m->owner, msg_idledAborted);
+            CDispatcher_SendWarning2Router(d->m->owner,
+                "MCtrl_GcfMsgMgr_Event_A2dpIdled(), event BSS_A2DP_START_IDLED aborted.");
     }
     internStarRec_PAL_free(d);
 }
@@ -72,11 +62,13 @@ void MCtrl_GcfMsgMgr_Event_A2dpSuspended(void *arg, int status)
         if (status == 1) {
             r = sMCtrl_GetInstBySvcHandle(d->m, 1, d->handle, &inst);
             if (r != 0)
-                CDispatcher_SendError2Router(d->m->owner, msg_suspNoInst);
+                CDispatcher_SendError2Router(d->m->owner,
+                    "MCtrl_GcfMsgMgr_Event_A2dpSuspended(), sMCtrl_GetInstBySvcHandle() failed.");
             else
                 inst->streaming = r;
         } else
-            CDispatcher_SendWarning2Router(d->m->owner, msg_suspAborted);
+            CDispatcher_SendWarning2Router(d->m->owner,
+                "MCtrl_GcfMsgMgr_Event_A2dpSuspended(), event BSS_A2DP_START_SUSPENDED aborted.");
     }
     internStarRec_PAL_free(d);
 }
@@ -91,11 +83,13 @@ void MCtrl_GcfMsgMgr_Event_A2dpReconfigureRequest(void *arg, int status)
     if (d->m != 0) {
         if (status == 1) {
             if (sMCtrl_GetInstBySvcHandle(d->m, 1, d->handle, &inst) != 0)
-                CDispatcher_SendError2Router(d->m->owner, msg_reconfNoInst);
+                CDispatcher_SendError2Router(d->m->owner,
+                    "MCtrl_GcfMsgMgr_Event_A2dpReconfigureRequest(), sMCtrl_GetInstBySvcHandle() failed.");
             else
                 MCtrl_BssA2dpReconfigureAccept_Call(d->m, inst);
         } else
-            CDispatcher_SendWarning2Router(d->m->owner, msg_reconfAborted);
+            CDispatcher_SendWarning2Router(d->m->owner,
+                "MCtrl_GcfMsgMgr_Event_A2dpReconfigureRequest(), event BSS_A2DP_RECONFIGURE_REQUEST aborted.");
     }
     internStarRec_PAL_free(d);
 }
@@ -110,11 +104,13 @@ void MCtrl_GcfMsgMgr_Event_A2dpReopenRequest(void *arg, int status)
     if (d->m != 0) {
         if (status == 1) {
             if (sMCtrl_GetInstBySvcHandle(d->m, 1, d->handle, &inst) != 0)
-                CDispatcher_SendError2Router(d->m->owner, msg_reopenNoInst);
+                CDispatcher_SendError2Router(d->m->owner,
+                    "MCtrl_GcfMsgMgr_Event_A2dpReopenRequest(), sMCtrl_GetInstBySvcHandle() failed.");
             else
                 MCtrl_BssA2dpReopenAccept_Call(d->m, inst);
         } else
-            CDispatcher_SendWarning2Router(d->m->owner, msg_reopenAborted);
+            CDispatcher_SendWarning2Router(d->m->owner,
+                "MCtrl_GcfMsgMgr_Event_A2dpReopenRequest(), event BSS_A2DP_REOPEN_REQUEST aborted.");
     }
     internStarRec_PAL_free(d);
 }
@@ -127,13 +123,14 @@ void MCtrl_GcfMsgMgr_Event_StartupCB(void *arg, int status)
         return;
     if (d->m != 0) {
         if (status == 1) {
-            CDispatcher_SendWarning2Router(d->m->owner, msg_revision);
+            CDispatcher_SendWarning2Router(d->m->owner,
+                "Media controller service component, revision=42, date=2006-04-19");
             MCtrl_BssA2dpInitialize_Call(d->m);
             MCtrl_BssAvrcpInitialize_Call(d->m);
         } else if (status == 2)
-            CDispatcher_SendWarning2Router(d->m->owner, msg_startupAborted);
+            CDispatcher_SendWarning2Router(d->m->owner, "MCtrl_GcfMsgMgr_Event_StartupCB(), event STARTUP aborted.");
         else
-            CDispatcher_SendWarning2Router(d->m->owner, msg_startupDiscarded);
+            CDispatcher_SendWarning2Router(d->m->owner, "MCtrl_GcfMsgMgr_Event_StartupCB(), event STARTUP discarded.");
     }
     internStarRec_PAL_free(d);
 }

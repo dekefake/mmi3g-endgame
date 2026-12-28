@@ -1,10 +1,10 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct PCtrlEnum {
     int value;
     const char *name;
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int PCtrlEnum_FromString(const char *s, int *value, const struct PCtrlEnum *t) __asm__("FUN_081494ec");
 
 int PCtrlEnum_FromString(const char *s, int *value, const struct PCtrlEnum *t)

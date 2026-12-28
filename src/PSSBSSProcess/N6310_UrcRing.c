@@ -14,8 +14,6 @@ struct N6310 {
     char ind[4];
 };
 
-extern char s_empty[] __asm__("d_0835697b+1");
-
 int GPhoneSrv_GetCalls(struct GPhoneSrv *d, struct GPhoneSrvLine **out) __asm__("FUN_0815b9e2");
 int GPhoneSrv_SetLineState(struct GPhoneSrv *s, unsigned int line, unsigned int state) __asm__("FUN_0815af64");
 int GPhoneSrv_SetLine(struct GPhoneSrv *d, int idx, const char *number, unsigned int type, const char *name) __asm__("FUN_0815c270");
@@ -33,7 +31,7 @@ void N6310_UrcRing(struct N6310 *h, char **line, int *status)
     GPhoneSrv_SetLineState(h->srv, 1, 4);
     if (lines->active != 0) {
         GPhoneSrv_SetLineState(h->srv, 2, 0);
-        GPhoneSrv_SetLine(h->srv, 1, s_empty, 0, s_empty);
+        GPhoneSrv_SetLine(h->srv, 1, "", 0, "");
     }
     GPhoneInd_AtStart(h->ind);
     if (GPhoneInd_IsKnown(h->ind, 1) != 0)

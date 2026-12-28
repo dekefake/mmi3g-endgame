@@ -36,7 +36,7 @@ struct fbusTransport {
     char queueBuf[1];
 };
 
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int MsgQueue_Create(void *q, int n, int size, void *buf) __asm__("FUN_08159474");
 
 int fbusTransport_Init(void *h) __asm__("FUN_080c3238");

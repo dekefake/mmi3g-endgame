@@ -17,8 +17,8 @@ struct BssIrmc {
     struct BssIrmcInst *instances;
 };
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("FUN_08048e1c");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_StrCodecMgrDeInit(void **mgr) __asm__("StarRec_StrCodecMgrDeInit");
 int io_close(void *io) __asm__("FUN_081d8098");
 void BssIrmc_RespondAllCalls(struct BssIrmcInst *inst, int status) __asm__("FUN_081b987c");
 

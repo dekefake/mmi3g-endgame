@@ -4,7 +4,7 @@
 int bt_parseAddr(const char *s, void *addr) __asm__("FUN_082022e4");
 int btraw_lnkOpen(struct btraw *c, void *addr, unsigned char *req, int *link) __asm__("FUN_081f0514");
 int btraw_rfSend(struct btraw_frame *f, int a) __asm__("FUN_081f86f8");
-void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("FUN_08048e38");
+void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n) __asm__("StarRec_PAL_memcpy");
 int btraw_connect(struct btraw *c, const char *addr) __asm__("FUN_082107d4");
 static inline struct btraw_frame *btraw_getBuf(struct btraw *c)
 {
@@ -25,7 +25,7 @@ int btraw_wordsDup(const void *src, unsigned int size, struct btraw_words **out)
 int btraw_wordsFree(struct btraw_words **pp) __asm__("FUN_082109ac");
 int btraw_addrDup(const void *src, void **out) __asm__("FUN_082109ec");
 int btraw_peerDup(const struct btraw_peer *src, struct btraw_peer **out) __asm__("FUN_08210a44");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 
 int btraw_connect(struct btraw *c, const char *addr)
 {

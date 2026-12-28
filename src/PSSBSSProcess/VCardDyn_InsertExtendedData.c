@@ -53,15 +53,15 @@ struct VCardDyn {
     int dedup;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
 int sVCardDyn_Property(struct VCardDyn *m, struct Cmd *c) __asm__("FUN_080a3b14");
-int GCFStrArray_Add(void *a, const char *s) __asm__("FUN_08047c10");
-int GCFStrArray_AddByInteger(void *a, int v) __asm__("FUN_08048a48");
-int GCFStrArray_DeInit(void **a) __asm__("FUN_08047bd8");
-int GCFStrArray_GetAsInteger(void *a, int i, int *v) __asm__("FUN_08046df4");
-int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("FUN_08047580");
-int GCFStrArray_Init(void **a) __asm__("FUN_08048ea8");
+int GCFStrArray_Add(void *a, const char *s) __asm__("GCFStrArray_Add");
+int GCFStrArray_AddByInteger(void *a, int v) __asm__("GCFStrArray_AddByInteger");
+int GCFStrArray_DeInit(void **a) __asm__("GCFStrArray_DeInit");
+int GCFStrArray_GetAsInteger(void *a, int i, int *v) __asm__("GCFStrArray_GetAsInteger");
+int GCFStrArray_GetNumOfItems(void *a, unsigned int *n) __asm__("GCFStrArray_GetNumOfItems");
+int GCFStrArray_Init(void **a) __asm__("GCFStrArray_Init");
 int ObjectAccessCore_DevProp_GetDevices(void *db, int dev, void *a, void *b, void *c) __asm__("FUN_08075420");
 int ObjectAccessCore_Device_Add(void *db, int dev, struct DevData *out) __asm__("FUN_08074674");
 int ObjectAccessCore_FreeTable(void *db, char **t) __asm__("FUN_0807a40c");
@@ -70,85 +70,21 @@ int ObjectAccessCore_OICmplx_Add(void *db, int obj, int n, void *a, int *out) __
 int ObjectAccessCore_Object_Add(void *db, struct ObjData *obj) __asm__("FUN_08075924");
 int ObjectAccessCore_Object_Delete(void *db, int id) __asm__("FUN_080760c4");
 int ObjectAccessCore_Object_GetCount(void *db, int id, int type, int *cnt) __asm__("FUN_080757e4");
-int StarRec_Crc32Update(int crc, const void *p, int len) __asm__("FUN_08048bd0");
-int StarRec_PAL_atoi32(const char *s) __asm__("FUN_08048a64");
-void *StarRec_PAL_memset(void *p, int c, int n) __asm__("FUN_08047174");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strncat(char *d, const char *s, unsigned int n) __asm__("FUN_0804840c");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
+int StarRec_Crc32Update(int crc, const void *p, int len) __asm__("StarRec_Crc32Update");
+int StarRec_PAL_atoi32(const char *s) __asm__("StarRec_PAL_atoi32");
+void *StarRec_PAL_memset(void *p, int c, int n) __asm__("StarRec_PAL_memset");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strncat(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncat");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
 int VCardDyn_Received_Event(struct VCardDyn *m) __asm__("FUN_0809f20c");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *memset(void *p, int c, unsigned n) __asm__("FUN_08048230");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *memset(void *p, int c, unsigned n) __asm__("memset");
 int sVCardDyn_DevicePropertyAdd(struct VCardDyn *m, const char *k, const char *v) __asm__("FUN_080a2360");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int dynstring_init(dynstring_t **ds) __asm__("FUN_080fc438");
-int dynstring_deInit(dynstring_t **ds) __asm__("FUN_080fc518");
-int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...) __asm__("FUN_080fc56c");
-
-extern const char s_082c03f4[] __asm__("d_082c03f4");
-extern const char s_082c11f0[] __asm__("d_082c11ed+3");
-extern const char s_082c30e4[] __asm__("s_082c30e4");
-extern const char s_082c3124[] __asm__("s_082c3124");
-extern const char s_082c312c[] __asm__("s_082c312c");
-extern const char s_082c3134[] __asm__("s_082c3134");
-extern const char s_082c3184[] __asm__("s_082c3184");
-extern const char s_082c31d8[] __asm__("s_082c31d8");
-extern const char s_082c3228[] __asm__("s_082c3228");
-extern const char s_082c3230[] __asm__("s_082c3230");
-extern const char s_082c3278[] __asm__("s_082c3278");
-extern const char s_082c3290[] __asm__("s_082c3290");
-extern const char s_082c32a0[] __asm__("s_082c32a0");
-extern const char s_082c32f4[] __asm__("s_082c32f4");
-extern const char s_082c32fc[] __asm__("s_082c32fc");
-extern const char s_082c3344[] __asm__("s_082c3344");
-extern const char s_082c3394[] __asm__("s_082c3394");
-extern const char s_082c33ec[] __asm__("s_082c33ec");
-extern const char s_082c3438[] __asm__("s_082c3438");
-extern const char s_082c3484[] __asm__("s_082c3484");
-extern const char s_082c34d8[] __asm__("d_082c34d6+2");
-extern const char s_082c34dc[] __asm__("s_082c34dc");
-extern const char s_082c352c[] __asm__("s_082c352c");
-extern const char s_082c3594[] __asm__("s_082c3594");
-extern const char s_082c35a0[] __asm__("d_082c359d+3");
-extern const char s_082c35a4[] __asm__("s_082c35a4");
-extern const char s_082c3608[] __asm__("s_082c3608");
-extern const char s_082c3658[] __asm__("s_082c3658");
-extern const char s_082c368c[] __asm__("s_082c368c");
-extern const char s_082c36c4[] __asm__("s_082c36c4");
-extern const char s_082c3718[] __asm__("s_082c3718");
-extern const char s_082c376c[] __asm__("s_082c376c");
-extern const char s_082c37bc[] __asm__("s_082c37bc");
-extern const char s_082c3818[] __asm__("d_082c3818");
-extern const char s_082c381c[] __asm__("s_082c381c");
-extern const char s_082c3858[] __asm__("s_082c3858");
-extern const char s_082c38ac[] __asm__("s_082c38ac");
-extern const char s_082c38e0[] __asm__("s_082c38e0");
-extern const char s_082c3938[] __asm__("s_082c3938");
-extern const char s_082c3988[] __asm__("s_082c3988");
-extern const char s_082c39cc[] __asm__("s_082c39cc");
-extern const char s_082c3a34[] __asm__("s_082c3a34");
-extern const char s_082c3a84[] __asm__("s_082c3a84");
-extern const char s_082c3abc[] __asm__("s_082c3abc");
-extern const char s_082c3aec[] __asm__("s_082c3aec");
-extern const char s_082c3b3c[] __asm__("s_082c3b3c");
-extern const char s_082c3b8c[] __asm__("s_082c3b8c");
-extern const char s_082c3bdc[] __asm__("s_082c3bdc");
-extern const char s_082c3c44[] __asm__("s_082c3c44");
-extern const char s_082c3cb8[] __asm__("s_082c3cb8");
-extern const char s_082c3cf0[] __asm__("s_082c3cf0");
-extern const char s_082c3d40[] __asm__("s_082c3d40");
-extern const char s_082c3d94[] __asm__("s_082c3d94");
-extern const char s_082c3de0[] __asm__("s_082c3de0");
-extern const char s_082c3e50[] __asm__("s_082c3e50");
-extern const char s_082c3ec0[] __asm__("s_082c3ec0");
-extern const char s_082c3f10[] __asm__("s_082c3f10");
-extern const char s_082c3f3c[] __asm__("s_082c3f3c");
-extern const char s_082c3f8c[] __asm__("s_082c3f8c");
-extern const char s_082c3f94[] __asm__("s_082c3f94");
-extern const char s_082c3fd8[] __asm__("s_082c3fd8");
-extern const char s_082c3fe4[] __asm__("s_082c3fe4");
-extern const char s_082c3ff0[] __asm__("s_082c3ff0");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int dynstring_init(dynstring_t **ds) __asm__("dynstring_init");
+int dynstring_deInit(dynstring_t **ds) __asm__("dynstring_deInit");
+int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...) __asm__("dynstring_sprintf");
 
 int VCardDyn_InsertExtendedData(struct VCardDyn *const m, struct Cmd *const c) __asm__("FUN_080a4800");
 
@@ -165,7 +101,7 @@ static __inline__ int sVCardDyn_UpdateHashcodes(struct VCardDyn *const m, int id
         ret = 4;
     } else if (id == 0) {
         ret = 4;
-        CDispatcher_SendError2Router(m->owner, s_082c381c);
+        CDispatcher_SendError2Router(m->owner, "sVCardDyn_UpdateHashcodes(), invalid parameter \"objectID\".");
     } else {
         do {
             switch (state) {
@@ -176,15 +112,19 @@ static __inline__ int sVCardDyn_UpdateHashcodes(struct VCardDyn *const m, int id
             case 2:
                 if (dynstring_init(&ds) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3858);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_UpdateHashcodes(), function failed: dynstring_init( &pDynStrSqlCommand )");
                     state = 0;
-                } else if (dynstring_sprintf(ds, s_082c38ac, m->hash, id) != 0) {
+                } else if (dynstring_sprintf(ds, "update OBJECT set HASHCODE=%d where OBJECT_PID=%d;", m->hash,
+                    id) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c38e0);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_UpdateHashcodes(), function failed: dynstring_sprintf(pDynStrSqlCommand,...)");
                     state = 0;
                 } else if (ObjectAccessCore_GetTable(m->core, ds->buf, &tab, &nrow, &ncol) != 1) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3938);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_UpdateHashcodes(), function ObjectAccessCore_SQLExecute(1) failed:");
                     state = 0;
                 } else {
                     ObjectAccessCore_FreeTable(m->core, tab);
@@ -195,35 +135,40 @@ static __inline__ int sVCardDyn_UpdateHashcodes(struct VCardDyn *const m, int id
                 }
                 break;
             case 3:
-                if (dynstring_sprintf(ds, s_082c3988, m->devId, m->hash) != 0) {
+                if (dynstring_sprintf(ds, "SELECT COUNT(*) FROM OBJECT WHERE DEVICE_SID=%d AND HASHCODE=%d;", m->devId,
+                    m->hash) != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c39cc);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_UpdateHashcodes(), function failed: dynstring_sprintf(pDynStrSqlCommand, SELECT COUNT(*)...)");
                     state = 0;
                 } else if (ds == 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3cb8);
+                    CDispatcher_SendError2Router(m->owner, "sVCardDyn_UpdateHashcodes(), pDynStrSqlCommand is null");
                     state = 0;
                 } else if (ObjectAccessCore_GetTable(m->core, ds->buf, &tab, &nrow, &ncol) != 1) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3a34);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_UpdateHashcodes(), function ObjectAccessCore_SQLExecute(2) failed:");
                     state = 0;
                 } else if (ncol != 1 || nrow != 2) {
                     ret = 5;
                     ObjectAccessCore_FreeTable(m->core, tab);
-                    CDispatcher_SendError2Router(m->owner, s_082c3a84);
+                    CDispatcher_SendError2Router(m->owner, "sVCardDyn_UpdateHashcodes(), unexpected row/col number");
                     state = 0;
                 } else {
                     int n = StarRec_PAL_atoi32(tab[1]);
                     ObjectAccessCore_FreeTable(m->core, tab);
                     if (n <= 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c3abc);
+                        CDispatcher_SendError2Router(m->owner, "sVCardDyn_UpdateHashcodes(), unexpected count");
                         state = 0;
                     } else if (n == 1) {
-                        CDispatcher_SendInfo2Router(m->owner, s_082c3aec);
+                        CDispatcher_SendInfo2Router(m->owner,
+                            "sVCardDyn_UpdateHashcodes(): The imported vcard is unique (basing on hashcode)");
                         state = 5;
                     } else {
-                        CDispatcher_SendInfo2Router(m->owner, s_082c3b3c);
+                        CDispatcher_SendInfo2Router(m->owner,
+                            "sVCardDyn_UpdateHashcodes(): The imported vcard has duplicate(s) --> ignore it");
                         state = 4;
                     }
                 }
@@ -231,7 +176,8 @@ static __inline__ int sVCardDyn_UpdateHashcodes(struct VCardDyn *const m, int id
             case 4:
                 if (ObjectAccessCore_Object_Delete(m->core, id) != 1) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3b8c);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_UpdateHashcodes(), function ObjectAccessCore_Object_Delete() failed:");
                     state = 0;
                 } else {
                     *found = 1;
@@ -242,41 +188,51 @@ static __inline__ int sVCardDyn_UpdateHashcodes(struct VCardDyn *const m, int id
                 unsigned crc;
                 char buf[0x40];
 
-                if (dynstring_sprintf(ds, s_082c3bdc, m->devId, s_082c3594) != 0) {
+                if (dynstring_sprintf(ds,
+                    "select DEVICE_PROPERTY_VALUE from DEVICE_PROPERTY where DEVICE_SID=%d and DEVICE_PROPERTY_NAME='%s';",
+                    m->devId, "HASHCODE") != 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3c44);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_UpdateHashcodes(), function failed: dynstring_sprintf(pDynStrSqlCommand, select DEVICE_PROPERTY_VALUE...)");
                     state = 0;
                 } else if (ds == 0) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3cb8);
+                    CDispatcher_SendError2Router(m->owner, "sVCardDyn_UpdateHashcodes(), pDynStrSqlCommand is null");
                     state = 0;
                 } else if (ObjectAccessCore_GetTable(m->core, ds->buf, &tab, &nrow, &ncol) != 1) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3cf0);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_UpdateHashcodes(), function ObjectAccessCore_SQLExecute(3) failed:");
                     state = 0;
                 } else if (nrow == 0) {
-                    CDispatcher_SendInfo2Router(m->owner, s_082c3d40);
+                    CDispatcher_SendInfo2Router(m->owner,
+                        "sVCardDyn_UpdateHashcodes: the device has no associated HASHCODE property (old DB?)");
                     ObjectAccessCore_FreeTable(m->core, tab);
                     state = 0;
                 } else if (nrow >= 3) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3d94);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_UpdateHashcodes(), the device has more than 1 HASHCODE property");
                     ObjectAccessCore_FreeTable(m->core, tab);
                     state = 0;
                 } else {
                     unsigned crc2;
                     memset(buf, 0, 0x40);
                     crc = StarRec_PAL_atoi32(tab[ncol]);
-                    sprintf(buf, s_082c03f4, m->hash);
+                    sprintf(buf, "%d", m->hash);
                     ObjectAccessCore_FreeTable(m->core, tab);
                     crc2 = StarRec_Crc32Update(crc, buf, StarRec_PAL_strlen(buf));
-                    if (dynstring_sprintf(ds, s_082c3de0, crc2, m->devId) != 0) {
+                    if (dynstring_sprintf(ds,
+                        "update DEVICE_PROPERTY set DEVICE_PROPERTY_VALUE=%d where DEVICE_SID=%d and DEVICE_PROPERTY_NAME='HASHCODE';",
+                        crc2, m->devId) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c3e50);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_UpdateHashcodes(), function failed: dynstring_sprintf(pDynStrSqlCommand, update DEVICE_PROPERTY...)");
                         state = 0;
                     } else if (ObjectAccessCore_GetTable(m->core, ds->buf, &tab, &nrow, &ncol) != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c3ec0);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_UpdateHashcodes(), function ObjectAccessCore_SQLExecute(4) failed:");
                         state = 0;
                     } else {
                         ObjectAccessCore_FreeTable(m->core, tab);
@@ -286,7 +242,7 @@ static __inline__ int sVCardDyn_UpdateHashcodes(struct VCardDyn *const m, int id
                 break;
             }
             default:
-                CDispatcher_SendError2Router(m->owner, s_082c3f10);
+                CDispatcher_SendError2Router(m->owner, "sVCardDyn_UpdateHashcodes(), invalid state.");
                 state = 0;
                 break;
             }
@@ -302,7 +258,7 @@ static __inline__ int sVCardDyn_AnalyzeTypeVCard(struct VCardDyn *const m, struc
     int ret = 1;
     int found = 0;
 
-    if (StarRec_PAL_strcmp(s_082c312c, c->sub) == 0) {
+    if (StarRec_PAL_strcmp("BEGIN", c->sub) == 0) {
         int ok = 1;
         void *a0 = 0;
         void *a1 = 0;
@@ -315,70 +271,86 @@ static __inline__ int sVCardDyn_AnalyzeTypeVCard(struct VCardDyn *const m, struc
             int *dev;
             if (GCFStrArray_Init(&a0) != 0) {
                 ok = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c3134);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_GetDeviceID(), function call GCFStrArray_Init(pPropNameList) failed.");
             } else if (GCFStrArray_Init(&a1) != 0) {
                 ok = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c3184);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_GetDeviceID(), function call GCFStrArray_Init(pDevPropValueList) failed.");
             } else if (GCFStrArray_Init(&a2) != 0) {
                 ok = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c31d8);
-            } else if (GCFStrArray_Add(a0, s_082c3228) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_GetDeviceID(), function call GCFStrArray_Init(pDeviceIDList) failed.");
+            } else if (GCFStrArray_Add(a0, "STORAGE") != 0) {
                 ok = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c3230);
-            } else if (GCFStrArray_Add(a1, m->isBt != 0 ? s_082c3278 : s_082c3290) != 0) {
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_GetDeviceID(), function call GCFStrArray_Add(STORAGE) failed.");
+            } else if (GCFStrArray_Add(a1, m->isBt != 0 ? "VCARD_STORAGE_BT_DEV" : "VCARD_STORAGE") != 0) {
                 ok = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c32a0);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_GetDeviceID(), function call GCFStrArray_Add(VCARD_STORAGE value) failed.");
             } else if (m->isBt != 0) {
-                if (GCFStrArray_Add(a0, s_082c32f4) != 0) {
+                if (GCFStrArray_Add(a0, "BTADDR") != 0) {
                     ok = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c32fc);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_GetDeviceID(), function call GCFStrArray_Add(BTADDR) failed.");
                 } else if (GCFStrArray_Add(a1, m->btaddr) != 0) {
                     ok = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3344);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_GetDeviceID(), function call GCFStrArray_Add(BTADDR value) failed.");
                 }
             }
             dev = &m->pad40;
             if (ObjectAccessCore_DevProp_GetDevices(m->core, m->devType, a0, a1, a2) != 1) {
                 ok = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c3394);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_GetDeviceID(), function call ObjectAccessCore_DevProp_GetDevices() failed.");
             } else if (GCFStrArray_GetNumOfItems(a2, &a3) != 0) {
                 ok = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c33ec);
+                CDispatcher_SendError2Router(m->owner,
+                    "sVCardDyn_GetDeviceID(), function call GCFStrArray_GetNumOfItems() failed.");
             } else if (a3 == 1) {
                 if (GCFStrArray_GetAsInteger(a2, 0, &m->devId) != 0) {
                     ok = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3438);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_GetDeviceID(), function call GCFStrArray_GetAsInteger(0) failed.");
                 } else if (ObjectAccessCore_Object_GetCount(m->core, dev[5], 4, &m->count) != 1) {
                     ok = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c3484);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_GetDeviceID(), function call ObjectAccessCore_Object_GetCount() failed.");
                 }
             } else if (a3 == 0) {
                 struct DevData dd;
                 StarRec_PAL_memset(&dd, 0, sizeof(dd));
                 StarRec_PAL_strncpy(dd.name, (const char *)m->cfg[1], 0x3f);
                 if (m->isBt != 0) {
-                    StarRec_PAL_strncat(dd.name, s_082c34d8, 0x3f - StarRec_PAL_strlen(dd.name));
+                    StarRec_PAL_strncat(dd.name, "/", 0x3f - StarRec_PAL_strlen(dd.name));
                     StarRec_PAL_strncat(dd.name, m->btName, 0x3f - StarRec_PAL_strlen(dd.name));
                 }
                 if (ObjectAccessCore_Device_Add(m->core, dev[3], &dd) != 1) {
                     ok = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c34dc);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_GetDeviceID(), function call ObjectAccessCore_Device_AddV2() failed.");
                 } else {
                     dev[5] = dd.id;
-                    if (sVCardDyn_DevicePropertyAdd(m, s_082c3228, m->isBt != 0 ? s_082c3278 : s_082c3290) != 1) {
+                    if (sVCardDyn_DevicePropertyAdd(m, "STORAGE",
+                        m->isBt != 0 ? "VCARD_STORAGE_BT_DEV" : "VCARD_STORAGE") != 1) {
                         ok = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c352c);
-                    } else if (sVCardDyn_DevicePropertyAdd(m, s_082c3594, s_082c35a0) != 1) {
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_GetDeviceID(), function call sVCardDyn_DevicePropertyAdd(VCARD_DEV_PROP_STORAGE..) failed.");
+                    } else if (sVCardDyn_DevicePropertyAdd(m, "HASHCODE", "0") != 1) {
                         ok = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c35a4);
-                    } else if (m->isBt != 0 && sVCardDyn_DevicePropertyAdd(m, s_082c32f4, m->btaddr) != 1) {
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_GetDeviceID(), function call sVCardDyn_DevicePropertyAdd(OA_DEV_PROP_HASHCODE) failed.");
+                    } else if (m->isBt != 0 && sVCardDyn_DevicePropertyAdd(m, "BTADDR", m->btaddr) != 1) {
                         ok = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c3608);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_GetDeviceID(), function call sVCardDyn_DevicePropertyAdd() failed.");
                     }
                 }
             } else {
                 ok = 5;
-                CDispatcher_SendError2Router(m->owner, s_082c3658);
+                CDispatcher_SendError2Router(m->owner, "sVCardDyn_GetDeviceID(), multiple devices found.");
             }
             if (a0 != 0)
                 GCFStrArray_DeInit(&a0);
@@ -391,7 +363,7 @@ static __inline__ int sVCardDyn_AnalyzeTypeVCard(struct VCardDyn *const m, struc
         if (ret == 1) {
             if (m->count >= m->maxEntries) {
                 ret = 7;
-                CDispatcher_SendError2Router(m->owner, s_082c368c);
+                CDispatcher_SendError2Router(m->owner, "VCardDyn_InsertExtendedData(), max. entries reached.");
             } else {
                 struct ObjData obj;
 
@@ -402,37 +374,45 @@ static __inline__ int sVCardDyn_AnalyzeTypeVCard(struct VCardDyn *const m, struc
                 obj.hash = 0;
                 if (ObjectAccessCore_Object_Add(m->core, &obj) != 1) {
                     ret = 5;
-                    CDispatcher_SendError2Router(m->owner, s_082c36c4);
+                    CDispatcher_SendError2Router(m->owner,
+                        "sVCardDyn_AnalyzeTypeVCard(), function call ObjectAccessCore_Object_AddV2() failed.");
                 } else {
                     int out = 0;
                     void *arr = 0;
                     m->objId = obj.id;
                     if (GCFStrArray_Init(&arr) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c3718);
-                    } else if (GCFStrArray_Add(arr, s_082c11f0) != 0) {
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_AnalyzeTypeVCard(), function call GCFStrArray_Init(pValueList) failed.");
+                    } else if (GCFStrArray_Add(arr, "") != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c376c);
-                    } else if (GCFStrArray_Add(arr, s_082c11f0) != 0) {
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_AnalyzeTypeVCard(), function call GCFStrArray_Add(pValueList) failed.");
+                    } else if (GCFStrArray_Add(arr, "") != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c376c);
-                    } else if (GCFStrArray_Add(arr, s_082c11f0) != 0) {
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_AnalyzeTypeVCard(), function call GCFStrArray_Add(pValueList) failed.");
+                    } else if (GCFStrArray_Add(arr, "") != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c376c);
-                    } else if (GCFStrArray_Add(arr, s_082c11f0) != 0) {
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_AnalyzeTypeVCard(), function call GCFStrArray_Add(pValueList) failed.");
+                    } else if (GCFStrArray_Add(arr, "") != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c376c);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_AnalyzeTypeVCard(), function call GCFStrArray_Add(pValueList) failed.");
                     } else if (GCFStrArray_AddByInteger(arr, 0) != 0) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c376c);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_AnalyzeTypeVCard(), function call GCFStrArray_Add(pValueList) failed.");
                     } else if (ObjectAccessCore_OICmplx_Add(m->core, obj.id, 1, arr, &out) != 1) {
                         ret = 5;
-                        CDispatcher_SendError2Router(m->owner, s_082c37bc);
+                        CDispatcher_SendError2Router(m->owner,
+                            "sVCardDyn_AnalyzeTypeVCard(), function call ObjectAccessCore_OICmplx_Add(NAME_ITEM) failed.");
                     }
                 }
             }
         }
-    } else if (StarRec_PAL_strcmp(s_082c3818, c->sub) == 0) {
+    } else if (StarRec_PAL_strcmp("END", c->sub) == 0) {
         if (m->tmpPtr != 0) {
             if (*m->tmpPtr != 0) {
                 internStarRec_PAL_free(*m->tmpPtr);
@@ -443,7 +423,8 @@ static __inline__ int sVCardDyn_AnalyzeTypeVCard(struct VCardDyn *const m, struc
         }
         if (sVCardDyn_UpdateHashcodes(m, m->objId, &found) != 1) {
             ret = 5;
-            CDispatcher_SendError2Router(m->owner, s_082c3f3c);
+            CDispatcher_SendError2Router(m->owner,
+                "sVCardDyn_AnalyzeTypeVCard(), function call sVCardDyn_UpdateHashcodes() failed.");
         } else if (found == 0) {
             m->recvCount++;
             m->count++;
@@ -451,11 +432,11 @@ static __inline__ int sVCardDyn_AnalyzeTypeVCard(struct VCardDyn *const m, struc
                 VCardDyn_Received_Event(m);
         }
         m->objId = 0;
-    } else if (StarRec_PAL_strcmp(s_082c3f8c, c->sub) == 0) {
+    } else if (StarRec_PAL_strcmp("ERROR", c->sub) == 0) {
         ret = 5;
     } else {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_082c3f94);
+        CDispatcher_SendError2Router(m->owner, "sVCardDyn_AnalyzeTypeVCard(), invalid key in event type \"VCARD\".");
     }
     return ret;
 }
@@ -468,17 +449,17 @@ int VCardDyn_InsertExtendedData(struct VCardDyn *const m, struct Cmd *const c)
         ret = 5;
     } else if (c == 0) {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_082c30e4);
-    } else if (StarRec_PAL_strcmp(s_082c3124, c->name) == 0) {
+        CDispatcher_SendError2Router(m->owner, "VCardDyn_InsertExtendedData(), invalid parameter \"pRecData\".");
+    } else if (StarRec_PAL_strcmp("VCARD", c->name) == 0) {
         ret = sVCardDyn_AnalyzeTypeVCard(m, c);
-    } else if (StarRec_PAL_strcmp(s_082c3fd8, c->name) == 0) {
+    } else if (StarRec_PAL_strcmp("PROPERTY", c->name) == 0) {
         ret = sVCardDyn_Property(m, c);
-    } else if (StarRec_PAL_strcmp(s_082c3fe4, c->name) == 0) {
+    } else if (StarRec_PAL_strcmp("TERMINATE", c->name) == 0) {
         m->objId = 0;
         m->flags |= 4;
     } else {
         ret = 5;
-        CDispatcher_SendError2Router(m->owner, s_082c3ff0);
+        CDispatcher_SendError2Router(m->owner, "VCardDyn_InsertExtendedData(), unknown event parameter \"type\".");
     }
     return ret;
 }

@@ -13,7 +13,7 @@ struct SamService {
 
 struct SamConfig {
     int f0;
-    int f4;
+    void (*f4)();
     int f8;
     struct SamService *services;
 };
@@ -31,80 +31,51 @@ struct DdsCfg {
 };
 
 struct DdsTransport {
-    int f0;
+    const char *f0;
     struct DdsCfg *cfg;
 };
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-int StarRec_PAL_printf(const char *fmt, ...) __asm__("FUN_080471c8");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_printf(const char *fmt, ...) __asm__("StarRec_PAL_printf");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
 int strtoi(const char *s, int len, int *value) __asm__("strtoi");
-int dynstring_init(dynstring_t **ds) __asm__("FUN_080fc438");
-int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...) __asm__("FUN_080fc65c");
-int dynstring_free(dynstring_t **ds) __asm__("FUN_080fc518");
-int StarRec_PAL_SemaInit(void **s, int n) __asm__("FUN_08047120");
-int StarRec_PAL_SemaWait(void *sema) __asm__("FUN_08047dd0");
-int StarRec_PAL_SemaDeInit(void **s) __asm__("FUN_080480a8");
-int SAM_Init(void **sam, struct SamConfig *cfg) __asm__("FUN_0804672c");
-int SAM_Run(void *sam) __asm__("FUN_08047d44");
-int SAM_Stop(void *sam) __asm__("FUN_08047f04");
-int SAM_DeInit(void **sam) __asm__("FUN_08049148");
-int SSSConfigMgr_Request(const char *file, void **cfg) __asm__("FUN_08047d0c");
-int SSSConfigMgr_Free(void **cfg) __asm__("FUN_08047ac0");
+int dynstring_init(dynstring_t **ds) __asm__("dynstring_init");
+int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...) __asm__("dynstring_append");
+int dynstring_free(dynstring_t **ds) __asm__("dynstring_deInit");
+int StarRec_PAL_SemaInit(void **s, int n) __asm__("StarRec_PAL_SemaInit");
+int StarRec_PAL_SemaWait(void *sema) __asm__("StarRec_PAL_SemaWait");
+int StarRec_PAL_SemaDeInit(void **s) __asm__("StarRec_PAL_SemaDeInit");
+int SAM_Init(void **sam, struct SamConfig *cfg) __asm__("SAM_Init");
+int SAM_Run(void *sam) __asm__("SAM_Run");
+int SAM_Stop(void *sam) __asm__("SAM_Stop");
+int SAM_DeInit(void **sam) __asm__("SAM_DeInit");
+int SSSConfigMgr_Request(const char *file, void **cfg) __asm__("SSSConfigMgr_Request");
+int SSSConfigMgr_Free(void **cfg) __asm__("SSSConfigMgr_Free");
 int ConfigMgr_SetValueStringElem(void *cfg, const char *section, const char *key, const char *value)
-    __asm__("FUN_08048ad4");
+    __asm__("ConfigMgr_SetValueString");
 
 extern struct SamConfig sam_config __asm__("d_0839e030");
 extern struct DdsTransport dds_transport __asm__("d_0839ed04");
 extern struct DdsTransport nodds_transport __asm__("d_0839e464");
 extern char config_file[100] __asm__("d_0839e484");
-extern dynstring_t *channel_names __asm__("d_0839ed00");
-extern void *main_sema __asm__("d_0839ecfc");
-
-extern const char opt_debug[] __asm__("d_0823e524");
-extern const char str_dds[] __asm__("d_0823e528");
-extern const char str_nodds[] __asm__("s_0823e52c");
-extern const char msg_debugFailed[] __asm__("s_0823e534");
-extern const char opt_port[] __asm__("d_0823e554");
-extern const char msg_portFailed[] __asm__("s_0823e558");
-extern const char opt_file[] __asm__("d_0823e578");
-extern const char msg_fileFailed[] __asm__("s_0823e57c");
-extern const char opt_channels[] __asm__("d_0823e5a8");
-extern const char fmt_first[] __asm__("d_0823e5ac");
-extern const char fmt_next[] __asm__("d_0823e5b0");
-extern const char msg_channelsFailed[] __asm__("s_0823e5b4");
-extern const char msg_usage[] __asm__("s_0823e5dc");
-extern const char msg_start[] __asm__("s_0823ee20");
-extern const char msg_semInitFailed[] __asm__("s_0823ee4c");
-extern const char msg_samInitFailed[] __asm__("s_0823ee70");
-extern const char msg_cfgRequestFailed[] __asm__("s_0823ee90");
-extern const char str_sam[] __asm__("d_0823eec0");
-extern const char str_channelNames[] __asm__("s_0823eec4");
-extern const char msg_cfgSetFailed[] __asm__("s_0823eed4");
-extern const char msg_samRunFailed[] __asm__("s_0823eef8");
-extern const char msg_samRunning[] __asm__("s_0823ef10");
-extern const char msg_semWaitFailed[] __asm__("s_0823ef28");
-extern const char msg_samStopFailed[] __asm__("s_0823ef4c");
-extern const char msg_samStopped[] __asm__("s_0823ef68");
-extern const char msg_samDeInitFailed[] __asm__("s_0823ef80");
-extern const char msg_samDeInitialized[] __asm__("s_0823efa0");
-extern const char msg_semDeInitFailed[] __asm__("s_0823efbc");
-extern const char msg_cfgFreeFailed[] __asm__("s_0823efe4");
-extern const char msg_dynFreeFailed[] __asm__("s_0823f010");
 
 int main(int argc, char **argv) __asm__("main");
+
+void *main_sema __asm__("d_0839ecfc") = 0;
+
+dynstring_t *channel_names __asm__("d_0839ed00") = 0;
 
 static int Main_SetDebugMode(const char *mode)
 {
     struct SamService *s = sam_config.services;
     int ok;
 
-    if (StarRec_PAL_strcmp(mode, str_dds) == 0) {
+    if (StarRec_PAL_strcmp(mode, "DDS") == 0) {
         s->transport = &dds_transport;
         ok = 1;
-    } else if (StarRec_PAL_strcmp(mode, str_nodds) == 0) {
+    } else if (StarRec_PAL_strcmp(mode, "NODDS") == 0) {
         s->transport = &nodds_transport;
         ok = 1;
     } else
@@ -164,10 +135,10 @@ static int Main_SetChannels(char **argv, int i)
                     int r;
                     if (j == i) {
                         register dynstring_t **p __asm__("r2") = &channel_names;
-                        r = dynstring_sprintf(*p, fmt_first, argv[j]);
+                        r = dynstring_sprintf(*p, "%s", argv[j]);
                     }
                     else
-                        r = dynstring_sprintf(channel_names, fmt_next, argv[j]);
+                        r = dynstring_sprintf(channel_names, ",%s", argv[j]);
                     if (r != 0)
                         err = -1;
                     if (err == 0)
@@ -195,85 +166,85 @@ int main(int argc, char **argv)
     if (argc > 1) {
         i = 1;
         while ((argv[i] != 0) & (ret == 0)) {
-            if (StarRec_PAL_strcmp(argv[i], opt_debug) == 0 && argv[i + 1] != 0) {
+            if (StarRec_PAL_strcmp(argv[i], "-d") == 0 && argv[i + 1] != 0) {
                 if (!Main_SetDebugMode(argv[i + 1])) {
-                    StarRec_PAL_printf(msg_debugFailed);
+                    StarRec_PAL_printf("--> ERROR setting debug mode.\n");
                     ret = -1;
                 }
                 i++;
-            } else if (StarRec_PAL_strcmp(argv[i], opt_port) == 0 && argv[i + 1] != 0) {
+            } else if (StarRec_PAL_strcmp(argv[i], "-p") == 0 && argv[i + 1] != 0) {
                 if (!Main_SetPort(argv[i + 1])) {
-                    StarRec_PAL_printf(msg_portFailed);
+                    StarRec_PAL_printf("--> ERROR setting port number.\n");
                     ret = -1;
                 }
                 i++;
-            } else if (StarRec_PAL_strcmp(argv[i], opt_file) == 0 && argv[i + 1] != 0) {
+            } else if (StarRec_PAL_strcmp(argv[i], "-f") == 0 && argv[i + 1] != 0) {
                 if ((ret = Main_SetConfigFile(argv[i + 1])) != 0)
-                    StarRec_PAL_printf(msg_fileFailed);
+                    StarRec_PAL_printf("--> ERROR setting configuration file name.\n");
                 i++;
-            } else if (StarRec_PAL_strcmp(argv[i], opt_channels) == 0 && argv[i + 1] != 0) {
+            } else if (StarRec_PAL_strcmp(argv[i], "-c") == 0 && argv[i + 1] != 0) {
                 if (Main_SetChannels(argv, i + 1) != 0) {
-                    StarRec_PAL_printf(msg_channelsFailed);
+                    StarRec_PAL_printf("--> ERROR setting channel name list.\n");
                     ret = -1;
                 }
                 break;
             } else {
-                StarRec_PAL_printf(msg_usage);
+                StarRec_PAL_printf("\n-------------------------------------------------------------\n pss [[-d <debug>] [-p <port>]] [-f <file>] [-c <channels>]\n-------------------------------------------------------------\n DESCRIPTION:\n If you execute the 'pss' without parameters it is started\n with all its currently supported channels, without waiting\n for a DDS connection and with the default configuration file\n name \".\\default.cfg\".\n With using of one or more of the following optional\n parameters you can change the startup behaviour of the\n 'pss'.\n\n -d          Debug identifier.\n -p          Port identifier.\n -f          Configuration file identifier.\n -c          Channel identifier.\n\n <debug>     Debug configuration parameter:\n             'DDS'   -> waiting for a DDS connection.\n             'NODDS' -> starting without a DDS connection.\n <file>      Configuration file name.\n <channels>  Channel name list separated with blanks.\n             Currently supported channels:\n             'AliveService'\n             'MonitorService'\n             'SASService'\n             'BSSService'\n             'DataService'\n             'PhoneService'\n\n EXAMPLES:\n 1. Starting the 'pss' with all supported channels and a DDS\n    connection on default port:\n    >pss -d DDS\n 2. Starting the 'pss' with all supported channels and a DDS\n    connection on port 2011:\n    >pss -d DDS -p 2011\n 3. Starting the 'pss' with specified channels and a DDS\n    connection on default port:\n    >pss -d DDS -c MonitorService PhoneService\n 4. Starting the 'pss' with specified channels and no DDS\n    connection:\n    >pss -d NODDS -c MonitorService PhoneService or\n    >pss -c MonitorService PhoneService\n 5. Starting the 'pss' with configuration file name\n     \".\\cfg\\myconfig.cfg\":\n    >pss -f .\\cfg\\myconfig.cfg\n\n NOTE:\n The 'pss' configuration is always printed out at\n startup. If the 'pss' starts with the 'PttService'\n additionally a list of keyboard keys and its actions is\n printed out. The 'HOSTAGENT' channel is always\n automatically started so do not list in channel name\n list <channels>.\n-------------------------------------------------------------\n\n");
                 return 0;
             }
             i++;
         }
     }
     if (ret == 0) {
-        StarRec_PAL_printf(msg_start, config_file);
+        StarRec_PAL_printf("start PSSBSSProcess -> Config File:  \"%s\"\n", config_file);
         if (StarRec_PAL_SemaInit(&main_sema, 0) != 0) {
-            StarRec_PAL_printf(msg_semInitFailed);
+            StarRec_PAL_printf("--> ERROR initializing semaphore.\n");
             ret = -1;
         } else if (SAM_Init(&sam, &sam_config) != 0) {
-            StarRec_PAL_printf(msg_samInitFailed);
+            StarRec_PAL_printf("--> ERROR initializing SAM.\n");
             ret = -1;
         } else {
             if (channel_names != 0) {
                 if (SSSConfigMgr_Request(config_file, &cfg) != 0) {
-                    StarRec_PAL_printf(msg_cfgRequestFailed);
+                    StarRec_PAL_printf("--> ERROR requesting configuration manager.\n");
                     ret = -1;
-                } else if (ConfigMgr_SetValueStringElem(cfg, str_sam, str_channelNames, channel_names->str) != 0) {
-                    StarRec_PAL_printf(msg_cfgSetFailed);
+                } else if (ConfigMgr_SetValueStringElem(cfg, "SAM", "ChannelNames", channel_names->str) != 0) {
+                    StarRec_PAL_printf("--> ERROR setting configuration.\n");
                     ret = -1;
                 }
             }
             if (SAM_Run(sam) != 0) {
-                StarRec_PAL_printf(msg_samRunFailed);
+                StarRec_PAL_printf("--> ERROR running SAM.\n");
                 ret = -1;
             } else {
-                StarRec_PAL_printf(msg_samRunning);
+                StarRec_PAL_printf("--> SAM is running.\n");
                 if (StarRec_PAL_SemaWait(main_sema) != 0) {
-                    StarRec_PAL_printf(msg_semWaitFailed);
+                    StarRec_PAL_printf("--> ERROR waiting for semaphore.\n");
                     ret = -1;
                 } else if (SAM_Stop(sam) != 0) {
-                    StarRec_PAL_printf(msg_samStopFailed);
+                    StarRec_PAL_printf("--> ERROR stopping SAM.\n");
                     ret = -1;
                 } else {
-                    StarRec_PAL_printf(msg_samStopped);
+                    StarRec_PAL_printf("--> SAM is stopped.\n");
                     if (SAM_DeInit(&sam) != 0) {
-                        StarRec_PAL_printf(msg_samDeInitFailed);
+                        StarRec_PAL_printf("--> ERROR deinitializing SAM.\n");
                         ret = -1;
                     } else
-                        StarRec_PAL_printf(msg_samDeInitialized);
+                        StarRec_PAL_printf("--> SAM is deinitialized.\n");
                 }
             }
         }
     }
     if (main_sema != 0 && StarRec_PAL_SemaDeInit(&main_sema) != 0) {
-        StarRec_PAL_printf(msg_semDeInitFailed);
+        StarRec_PAL_printf("--> ERROR deinitializing semaphore.\n");
         ret = -1;
     }
     if (cfg != 0 && SSSConfigMgr_Free(&cfg) != 0) {
-        StarRec_PAL_printf(msg_cfgFreeFailed);
+        StarRec_PAL_printf("--> ERROR releasing configuration manager.\n");
         ret = -1;
     }
     if (channel_names != 0 && dynstring_free(&channel_names) != 0) {
-        StarRec_PAL_printf(msg_dynFreeFailed);
+        StarRec_PAL_printf("--> ERROR releasing dynstring.\n");
         ret = -1;
     }
     return ret;

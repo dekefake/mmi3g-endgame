@@ -70,7 +70,7 @@ struct fbusl2cTransport {
 };
 
 int MsgQ_Get(void *q, void *msg) __asm__("FUN_081595b4");
-void *memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
+void *memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
 int fbusl2cTransport_Close(void *h) __asm__("FUN_080c19c4");
 unsigned int GPhoneTimer_Deadline(unsigned int ms) __asm__("FUN_0815cde4");
 int GPhoneTimer_Pending(unsigned int deadline) __asm__("FUN_0815ce04");

@@ -12,18 +12,11 @@ struct NetAccess_Call {
     int type;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("FUN_080489a0");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, void **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
 const char *sNetAccess_NADStatusToString(const unsigned int *state) __asm__("FUN_0814bc68") __attribute__((pure));
 int sNetAccess_SendGCFResp(struct NetAccess *n, void *gcf, const char *name, const char *value) __asm__("FUN_0814bd50");
-
-extern const char msg_invalidMsg[] __asm__("s_0834a03c");
-extern const char msg_badType[] __asm__("s_0834a06c");
-extern const char msg_respFailed[] __asm__("s_0834a0a0");
-extern const char msg_sendFailed[] __asm__("s_0834a0e4");
-extern const char str_undefined[] __asm__("s_08347830");
-extern const char str_status[] __asm__("s_08349a2c");
 
 int sNetAccess_GetStatCallback(void *h, struct NetAccess_Call *call) __asm__("FUN_0814e734");
 
@@ -39,14 +32,15 @@ int sNetAccess_GetStatCallback(void *h, struct NetAccess_Call *call)
     else {
         n = h;
         if (call == 0) {
-            CDispatcher_SendError2Router(n->owner, msg_invalidMsg);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_GetStatCallback(): invalid message.");
             err = 1;
         } else if (call->type != 1) {
-            CDispatcher_SendError2Router(n->owner, msg_badType);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_GetStatCallback(): invalid message type.");
             err = 1;
         } else {
             if (GCFStruct_CreateRespHeader(call, &resp) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_respFailed);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_GetStatCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
             }
             if (err == 0) {
@@ -55,7 +49,7 @@ int sNetAccess_GetStatCallback(void *h, struct NetAccess_Call *call)
                 else {
                     switch (n->status) {
                     case 0:
-                        str = str_undefined;
+                        str = "NAD_STATUS_UNDEFINED";
                         break;
                     case 1:
                         str = sNetAccess_NADStatusToString(&n->status);
@@ -65,17 +59,18 @@ int sNetAccess_GetStatCallback(void *h, struct NetAccess_Call *call)
                     case 4:
                     case 5:
                     case 6:
-                        str = str_undefined;
+                        str = "NAD_STATUS_UNDEFINED";
                         break;
                     case 7:
                         str = sNetAccess_NADStatusToString(&n->status);
                         break;
                     default:
-                        str = str_undefined;
+                        str = "NAD_STATUS_UNDEFINED";
                     }
                 }
-                if (sNetAccess_SendGCFResp(n, resp, str_status, str) != 0) {
-                    CDispatcher_SendError2Router(n->owner, msg_sendFailed);
+                if (sNetAccess_SendGCFResp(n, resp, "status", str) != 0) {
+                    CDispatcher_SendError2Router(n->owner,
+                        "sNetAccess_GetStatCallback(): sPhone_SendGCFResp() failed.");
                     err = 1;
                 }
             }

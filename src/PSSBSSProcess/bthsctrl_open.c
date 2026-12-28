@@ -3,6 +3,8 @@
 
 struct bt_ioh *bthsctrl_open(const char *name, struct bt_handler *cb) __asm__("FUN_081dd550");
 
+struct bt_handler bthsctrl_handler __asm__("d_083b6d04") = { 0 };
+
 struct bt_ioh *bthsctrl_open(const char *name, struct bt_handler *cb)
 {
     struct bt_ioh *h = 0;

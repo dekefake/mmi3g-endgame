@@ -31,62 +31,22 @@ struct sPhone {
     int paused;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int GCFStruct_CreateRespHeader(void *req, struct GcfResp **resp) __asm__("FUN_080489a0");
-int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("FUN_08048620");
-int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("FUN_08048fc0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-int GCFStruct_FreeGCFStruct(void *gcf) __asm__("FUN_08047c2c");
-int GCFStruct_InitListFV(void **list, const char *name) __asm__("FUN_08048738");
-int GCFStruct_FreeFV(void *list) __asm__("FUN_080484b4");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int GCFStruct_CreateRespHeader(void *req, struct GcfResp **resp) __asm__("GCFStruct_CreateRespHeader");
+int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetIdentifier");
+int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+int GCFStruct_FreeGCFStruct(void *gcf) __asm__("GCFStruct_FreeGCFStruct");
+int GCFStruct_InitListFV(void **list, const char *name) __asm__("GCFStruct_InitListFV");
+int GCFStruct_FreeFV(void *list) __asm__("GCFStruct_FreeFV");
 int ResponseMgr_Add(void *mgr, void *resp, int *id) __asm__("FUN_0813ee0c");
 int ResponseMgr_Remove(void *mgr, void *resp) __asm__("FUN_0813efc4");
 int GPhone_Execute(void *phone, struct sPhonePbReadCmd *cmd, int id) __asm__("FUN_081591c8");
 int sPhone_SendReadPhonebookEntryResp(struct sPhone *p, void *gcf, void *fv1, void *fv2, void *fv3, void *fv4,
                                       void *fv5, const char *result) __asm__("FUN_0812a0c8");
 int sPhone_ReadPhonebookEntryCallback(void *handle, struct GcfMsg *msg) __asm__("FUN_081339e8");
-
-extern const char res_ok[] __asm__("s_08318f6c");
-extern const char msg_reInvalid[] __asm__("s_0832a7a0");
-extern const char msg_reType[] __asm__("s_0832a7d8");
-extern const char msg_reRespHeader[] __asm__("s_0832a814");
-extern const char id_phonebook[] __asm__("s_0832a860");
-extern const char msg_reGetBook[] __asm__("s_0832a86c");
-extern const char id_firstIndex[] __asm__("s_083226c8");
-extern const char msg_reGetFirst[] __asm__("s_0832a8bc");
-extern const char id_lastIndex[] __asm__("s_083226d4");
-extern const char msg_reGetLast[] __asm__("s_0832a90c");
-extern const char msg_reNotOpen[] __asm__("s_0832a95c");
-extern const char res_notOpen[] __asm__("s_083190a0");
-extern const char msg_rePaused[] __asm__("s_0832a994");
-extern const char res_notAllowed[] __asm__("s_083190e0");
-extern const char msg_reRange[] __asm__("s_0832a9c8");
-extern const char res_paramError[] __asm__("s_08319054");
-extern const char msg_reAlloc[] __asm__("s_0832aa08");
-extern const char pb_sm[] __asm__("s_08325154");
-extern const char pb_me[] __asm__("s_08325160");
-extern const char pb_ld[] __asm__("s_0832516c");
-extern const char pb_dc[] __asm__("s_08325178");
-extern const char pb_mc[] __asm__("s_08325184");
-extern const char pb_rc[] __asm__("s_08325190");
-extern const char pb_mt[] __asm__("s_0832519c");
-extern const char pb_on[] __asm__("s_083251a8");
-extern const char pb_fd[] __asm__("s_083251b4");
-extern const char pb_en[] __asm__("s_083251c0");
-extern const char pb_ta[] __asm__("s_083251cc");
-extern const char pb_ap[] __asm__("s_083251d8");
-extern const char msg_reBadBook[] __asm__("s_0832aa4c");
-extern const char msg_reRespAdd[] __asm__("s_0832aa8c");
-extern const char msg_reExecute[] __asm__("s_0832aacc");
-extern const char id_indexList[] __asm__("s_0832426c");
-extern const char id_numberList[] __asm__("s_08318768");
-extern const char id_numberTypeList[] __asm__("s_08318774");
-extern const char id_categoryList[] __asm__("s_08324278");
-extern const char id_nameList[] __asm__("s_0831e910");
-extern const char msg_reInitList[] __asm__("s_0832ab0c");
-extern const char msg_reResp[] __asm__("s_0832ab50");
 
 int sPhone_ReadPhonebookEntryCallback(void *handle, struct GcfMsg *msg)
 {
@@ -111,7 +71,7 @@ int sPhone_ReadPhonebookEntryCallback(void *handle, struct GcfMsg *msg)
     numberList = 0;
     numberTypeList = 0;
     categoryList = 0;
-    result = res_ok;
+    result = "PHONE_RESULT_OK";
     resp = 0;
     book = 0;
     first = 0;
@@ -122,10 +82,10 @@ int sPhone_ReadPhonebookEntryCallback(void *handle, struct GcfMsg *msg)
     else {
         p = handle;
         if (msg == 0) {
-            CDispatcher_SendError2Router(p->owner, msg_reInvalid);
+            CDispatcher_SendError2Router(p->owner, "sPhone_ReadPhonebookEntryCallback(): invalid message.");
             goto fail;
         } else if (msg->type != 1) {
-            CDispatcher_SendError2Router(p->owner, msg_reType);
+            CDispatcher_SendError2Router(p->owner, "sPhone_ReadPhonebookEntryCallback(): invalid message type.");
 fail:
             err = 1;
         } else {
@@ -134,69 +94,77 @@ fail:
             cmd.u.r.entries = 0;
             cmd.flags = 0;
             if (GCFStruct_CreateRespHeader(msg, &resp) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_reRespHeader);
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ReadPhonebookEntryCallback(): GCFStruct_CreateRespHeader() failed.");
                 err = 1;
-            } else if (GCFStruct_GetIdentifier(msg, id_phonebook, &book) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_reGetBook);
-                result = res_paramError;
-            } else if (GCFStruct_GetInteger(msg, id_firstIndex, &first) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_reGetFirst);
-                result = res_paramError;
-            } else if (GCFStruct_GetInteger(msg, id_lastIndex, &last) != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_reGetLast);
-                result = res_paramError;
+            } else if (GCFStruct_GetIdentifier(msg, "phonebook", &book) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ReadPhonebookEntryCallback(): GCFStruct_GetIdentifier(phonebook) failed.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
+            } else if (GCFStruct_GetInteger(msg, "first_index", &first) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ReadPhonebookEntryCallback(): GCFStruct_GetInteger(first_index) failed.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
+            } else if (GCFStruct_GetInteger(msg, "last_index", &last) != 0) {
+                CDispatcher_SendError2Router(p->owner,
+                    "sPhone_ReadPhonebookEntryCallback(): GCFStruct_GetInteger(last_index) failed.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             } else if (p->notOpen != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_reNotOpen);
-                result = res_notOpen;
+                CDispatcher_SendError2Router(p->owner, "sPhone_ReadPhonebookEntryCallback(): phone not opened.");
+                result = "PHONE_RESULT_NOT_OPEN";
             } else if (p->paused != 0) {
-                CDispatcher_SendError2Router(p->owner, msg_rePaused);
-                result = res_notAllowed;
+                CDispatcher_SendError2Router(p->owner, "sPhone_ReadPhonebookEntryCallback(): driver paused.");
+                result = "PHONE_RESULT_NOT_ALLOWED";
             } else if (*first < 0 || *last < 0 || (n = *last - *first) < 0) {
-                CDispatcher_SendError2Router(p->owner, msg_reRange);
-                result = res_paramError;
+                CDispatcher_SendError2Router(p->owner, "sPhone_ReadPhonebookEntryCallback(): invalid index parameter.");
+                result = "PHONE_RESULT_PARAMETER_ERROR";
             } else {
                 cmd.u.r.entries = internStarRec_PAL_calloc(n + 1, 0xdc);
                 if (cmd.u.r.entries == 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_reAlloc);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ReadPhonebookEntryCallback(): StarRec_PAL_calloc() failed.");
                     err = 1;
                 } else {
                     cmd.u.r.first = *first;
                     cmd.u.r.last = *last;
                     cmd.u.r.count = *last - *first + 1;
-                    if (StarRec_PAL_strcmp(book, pb_sm) == 0)
+                    if (StarRec_PAL_strcmp(book, "PB_TYPE_SM") == 0)
                         cmd.u.r.book = 0;
-                    else if (StarRec_PAL_strcmp(book, pb_me) == 0)
+                    else if (StarRec_PAL_strcmp(book, "PB_TYPE_ME") == 0)
                         cmd.u.r.book = 1;
-                    else if (StarRec_PAL_strcmp(book, pb_ld) == 0)
+                    else if (StarRec_PAL_strcmp(book, "PB_TYPE_LD") == 0)
                         cmd.u.r.book = 2;
-                    else if (StarRec_PAL_strcmp(book, pb_dc) == 0)
+                    else if (StarRec_PAL_strcmp(book, "PB_TYPE_DC") == 0)
                         cmd.u.r.book = 3;
-                    else if (StarRec_PAL_strcmp(book, pb_mc) == 0)
+                    else if (StarRec_PAL_strcmp(book, "PB_TYPE_MC") == 0)
                         cmd.u.r.book = 4;
-                    else if (StarRec_PAL_strcmp(book, pb_rc) == 0)
+                    else if (StarRec_PAL_strcmp(book, "PB_TYPE_RC") == 0)
                         cmd.u.r.book = 5;
-                    else if (StarRec_PAL_strcmp(book, pb_mt) == 0)
+                    else if (StarRec_PAL_strcmp(book, "PB_TYPE_MT") == 0)
                         cmd.u.r.book = 6;
-                    else if (StarRec_PAL_strcmp(book, pb_on) == 0)
+                    else if (StarRec_PAL_strcmp(book, "PB_TYPE_ON") == 0)
                         cmd.u.r.book = 7;
-                    else if (StarRec_PAL_strcmp(book, pb_fd) == 0)
+                    else if (StarRec_PAL_strcmp(book, "PB_TYPE_FD") == 0)
                         cmd.u.r.book = 8;
-                    else if (StarRec_PAL_strcmp(book, pb_en) == 0)
+                    else if (StarRec_PAL_strcmp(book, "PB_TYPE_EN") == 0)
                         cmd.u.r.book = 9;
-                    else if (StarRec_PAL_strcmp(book, pb_ta) == 0)
+                    else if (StarRec_PAL_strcmp(book, "PB_TYPE_TA") == 0)
                         cmd.u.r.book = 10;
-                    else if (StarRec_PAL_strcmp(book, pb_ap) == 0)
+                    else if (StarRec_PAL_strcmp(book, "PB_TYPE_AP") == 0)
                         cmd.u.r.book = 11;
                     else {
-                        CDispatcher_SendError2Router(p->owner, msg_reBadBook);
-                        result = res_paramError;
+                        CDispatcher_SendError2Router(p->owner,
+                            "sPhone_ReadPhonebookEntryCallback(): Invalid phonebook type.");
+                        result = "PHONE_RESULT_PARAMETER_ERROR";
                     }
-                    if (StarRec_PAL_strcmp(result, res_ok) == 0) {
+                    if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") == 0) {
                         if (ResponseMgr_Add(p->respMgr, resp, &respId) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_reRespAdd);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ReadPhonebookEntryCallback(): ResponseMgr_Add() failed.");
                             err = 1;
                         } else if (GPhone_Execute(p->phone, &cmd, respId) != 0) {
-                            CDispatcher_SendError2Router(p->owner, msg_reExecute);
+                            CDispatcher_SendError2Router(p->owner,
+                                "sPhone_ReadPhonebookEntryCallback(): GPhone_Execute() failed.");
                             ResponseMgr_Remove(p->respMgr, resp);
                             err = 1;
                         }
@@ -210,17 +178,19 @@ fail:
                 }
                 if (resp != 0)
                     GCFStruct_FreeGCFStruct(resp);
-            } else if (StarRec_PAL_strcmp(result, res_ok) != 0) {
-                if (GCFStruct_InitListFV(&indexList, id_indexList) != 0
-                    || GCFStruct_InitListFV(&numberList, id_numberList) != 0
-                    || GCFStruct_InitListFV(&numberTypeList, id_numberTypeList) != 0
-                    || GCFStruct_InitListFV(&categoryList, id_categoryList) != 0
-                    || GCFStruct_InitListFV(&nameList, id_nameList) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_reInitList);
+            } else if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") != 0) {
+                if (GCFStruct_InitListFV(&indexList, "index_list") != 0
+                    || GCFStruct_InitListFV(&numberList, "number_list") != 0
+                    || GCFStruct_InitListFV(&numberTypeList, "number_type_list") != 0
+                    || GCFStruct_InitListFV(&categoryList, "category_list") != 0
+                    || GCFStruct_InitListFV(&nameList, "name_list") != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ReadPhonebookEntryCallback(): GCFStruct_InitListFV() failed.");
                     goto fail;
                 } else if (sPhone_SendReadPhonebookEntryResp(p, resp, indexList, numberList, numberTypeList,
                                                              categoryList, nameList, result) != 0) {
-                    CDispatcher_SendError2Router(p->owner, msg_reResp);
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_GetPhonebooksCallback(): sPhone_SendReadPhonebookEntryResp() failed.");
                     __asm__ volatile ("");
                     GCFStruct_FreeGCFStruct(resp);
                     err = 1;

@@ -15,8 +15,8 @@ struct Sermux {
     char pad[0x238 - 0xf8];
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-void *StarRec_PAL_memset(void *p, int c, int n) __asm__("FUN_08047174");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+void *StarRec_PAL_memset(void *p, int c, int n) __asm__("StarRec_PAL_memset");
 void SermuxTimer_Init(void *t) __asm__("FUN_0815ce28");
 int SermuxLink_Init(struct SermuxLink *l, int size, struct Sermux *m) __asm__("FUN_0815d9e8");
 void Sermux_Destroy(struct Sermux **pm) __asm__("FUN_0815e494");

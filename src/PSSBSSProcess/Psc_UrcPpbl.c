@@ -31,18 +31,17 @@ struct PscPpbl {
     int f0d8;
 };
 
-extern const char empty[] __asm__("d_08357c2a+2");
-extern const char s_08357c68[] __asm__("s_08357c68");
+extern const char empty[] __asm__("d_08357c2c");
 
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int GPhoneParse_Char(char **p, int *status, char c) __asm__("FUN_081639ac");
 int PscJob_GetCb(struct PscJob *job, int *cb) __asm__("FUN_081a19a8");
 int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep) __asm__("FUN_08163b5c");
 int GPhoneParse_UInt(char **p, int *status, int *out, char c) __asm__("FUN_08163a84");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GPhoneTask_Trigger(void *l, struct PscJob *job) __asm__("FUN_08163862");
-int FUN_08046bc4(const char *src, int len, char *dst, int max) __asm__("FUN_08046bc4");
+int CSet_UCS2hex_To_UTF8(const char *src, int len, char *dst, int max);
 int GPhoneSrv_SendData(struct GPhoneSrv *d, int type, void *data, int len) __asm__("FUN_0815b2d0");
 int GPhoneTask_Remove(void *l, struct PscJob *job, unsigned int delay) __asm__("FUN_08163518");
 int GPhoneTask_Add(void *l, struct PscJob *job, unsigned int arg, unsigned int delay, unsigned int timeout) __asm__("FUN_08163438");
@@ -74,7 +73,7 @@ void Psc_UrcPpbl(struct Psc *d, char **p, int *status)
         PscJob_GetCb(&d->job, &cb);
         if (cb != 0) {
             GPhoneParse_QuotedString(p, status, pcs, sizeof cs, 0);
-            if (StarRec_PAL_strcmp(s_08357c68, pcs) == 0)
+            if (StarRec_PAL_strcmp("SUCCESS", pcs) == 0)
                 d->f488 = 1;
             GPhoneTask_Trigger(d->tasks, &d->job);
         }
@@ -82,7 +81,7 @@ void Psc_UrcPpbl(struct Psc *d, char **p, int *status)
         GPhoneParse_UInt(p, status, &e.index, ',');
         GPhoneParse_QuotedString(p, status, e.number, sizeof e.number, ',');
         GPhoneParse_QuotedString(p, status, praw, sizeof raw, ',');
-        if (FUN_08046bc4(praw, -1, e.name, sizeof e.name) != 0)
+        if (CSet_UCS2hex_To_UTF8(praw, -1, e.name, sizeof e.name) != 0)
             *status = 2;
         GPhoneParse_UInt(p, status, &e.type, 0);
         e.f0d0 = 0;

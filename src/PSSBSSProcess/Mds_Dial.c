@@ -45,25 +45,10 @@ struct MdsDbgMsg {
     int f2e0;
 };
 
-extern char s_dbg0[] __asm__("d_08357078");
-extern char s_dbg0Fmt[] __asm__("s_0835707c");
-extern char s_dbg01[] __asm__("d_0835709b+1");
-extern char s_dbg01Fmt[] __asm__("s_083570a0");
-extern char s_dbg1[] __asm__("d_083570be+2");
-extern char s_dbg1Fmt[] __asm__("s_083570c4");
-extern char s_dbg2[] __asm__("d_08357113+1");
-extern char s_dbg2Fmt[] __asm__("s_08357118");
-extern char s_dbg3[] __asm__("d_08357163+1");
-extern char s_dbg3Fmt[] __asm__("s_08357168");
-extern char s_dbg4[] __asm__("d_0835719c");
-extern char s_dbg4Fmt[] __asm__("s_083571a0");
-extern char s_bldn[] __asm__("s_083571dc");
-extern char s_atd[] __asm__("s_08357070");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("FUN_08048c40");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+char *StarRec_PAL_strncpy(char *d, const char *s, int n) __asm__("StarRec_PAL_strncpy");
+int sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int GPhoneSrv_DetectSimType(struct GPhoneSrv *s) __asm__("FUN_0815c904");
 struct GPhoneSrvType *GPhoneSrv_GetType(struct GPhoneSrv *d) __asm__("FUN_0815b37a");
 int GPhoneSrv_SendData(struct GPhoneSrv *d, int type, void **data, int len) __asm__("FUN_0815b2d0");
@@ -86,12 +71,15 @@ static __inline__ void Mds_DbgCmd(struct Mds *p, const char *code, char *text, u
         return;
     if (code == 0)
         return;
-    if (level != 0 && StarRec_PAL_strcmp(s_dbg0, code) == 0) {
-        sprintf(text, s_dbg0Fmt, p->srv->name, p->srv->drvMajor, p->srv->drvMinor, p->srv->drvPatch);
-    } else if (level > 2 && StarRec_PAL_strcmp(s_dbg01, code) == 0) {
-        sprintf(text, s_dbg01Fmt, p->srv->name, p->srv->net == 1 ? '+' : '-', p->srv->net == 2 ? '+' : '-');
-    } else if (level > 1 && StarRec_PAL_strcmp(s_dbg1, code) == 0) {
-        sprintf(text, s_dbg1Fmt, p->srv->name,
+    if (level != 0 && StarRec_PAL_strcmp("0#", code) == 0) {
+        sprintf(text, "%s\r\nDriver Version: (%d.%d.%d)", p->srv->name, p->srv->drvMajor, p->srv->drvMinor,
+            p->srv->drvPatch);
+    } else if (level > 2 && StarRec_PAL_strcmp("01#", code) == 0) {
+        sprintf(text, "%s\r\nNetwork: GSM(%c) CDMA(%c)", p->srv->name, p->srv->net == 1 ? '+' : '-',
+            p->srv->net == 2 ? '+' : '-');
+    } else if (level > 1 && StarRec_PAL_strcmp("1#", code) == 0) {
+        sprintf(text, "%s\r\nBRSF:(%c)\r\n3W(%c) EC(%c) VR(%c) IB(%c)\r\nVT(%c) RJ(%c) CS(%c) CC(%c) ER(%c)",
+            p->srv->name,
                 GPhoneFlags_TestBit(p->features, 9) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 0) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 1) ? '+' : '-',
@@ -102,8 +90,8 @@ static __inline__ void Mds_DbgCmd(struct Mds *p, const char *code, char *text, u
                 GPhoneFlags_TestBit(p->features, 6) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 7) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 8) ? '+' : '-');
-    } else if (level > 1 && StarRec_PAL_strcmp(s_dbg2, code) == 0) {
-        sprintf(text, s_dbg2Fmt, p->srv->name,
+    } else if (level > 1 && StarRec_PAL_strcmp("2#", code) == 0) {
+        sprintf(text, "%s\r\nCallControl: CLCC(%c) BTRH(%c) CIND(%c)\r\n(CHLD=%c,%c,%cX,%c,%cX,%c,%c)", p->srv->name,
                 GPhoneFlags_TestBit(p->features, 19) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 23) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 11) ? '+' : '-',
@@ -114,14 +102,14 @@ static __inline__ void Mds_DbgCmd(struct Mds *p, const char *code, char *text, u
                 GPhoneFlags_TestBit(p->features, 18) ? '2' : '-',
                 GPhoneFlags_TestBit(p->features, 15) ? '3' : '-',
                 GPhoneFlags_TestBit(p->features, 16) ? '4' : '-');
-    } else if (level > 1 && StarRec_PAL_strcmp(s_dbg3, code) == 0) {
-        sprintf(text, s_dbg3Fmt, p->srv->name,
+    } else if (level > 1 && StarRec_PAL_strcmp("3#", code) == 0) {
+        sprintf(text, "%s\r\nATIndicators: CBC(%c) COPS(%c) CREG(%c) CSQ(%c)", p->srv->name,
                 GPhoneFlags_TestBit(p->features, 10) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 20) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 21) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 22) ? '+' : '-');
-    } else if (level > 1 && StarRec_PAL_strcmp(s_dbg4, code) == 0) {
-        sprintf(text, s_dbg4Fmt, p->srv->name,
+    } else if (level > 1 && StarRec_PAL_strcmp("4#", code) == 0) {
+        sprintf(text, "%s\r\nCharSet: GSM(%c) UCS2(%c) UTF8(%c) UTF_8(%c) 885915(%c)", p->srv->name,
                 GPhoneFlags_TestBit(p->features, 24) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 25) ? '+' : '-',
                 GPhoneFlags_TestBit(p->features, 26) ? '+' : '-',
@@ -152,7 +140,7 @@ void Mds_Dial(struct Mds *d, struct GPhoneReq *req)
         if (t->f8 != 0 && level == 0)
             d->ss.code = 0;
         else {
-            sprintf(d->cmd, s_atd, number);
+            sprintf(d->cmd, "ATD%s;\r", number);
             GPhoneSs_Parse(number, &d->ss);
             if (d->ss.code == 28) {
                 d->ss.code = 1;
@@ -166,9 +154,9 @@ void Mds_Dial(struct Mds *d, struct GPhoneReq *req)
     } else {
         d->dialing = 0;
         if (number == 0)
-            StarRec_PAL_strncpy(d->cmd, s_bldn, 100);
+            StarRec_PAL_strncpy(d->cmd, "AT+BLDN\r", 100);
         else
-            sprintf(d->cmd, s_atd, number);
+            sprintf(d->cmd, "ATD%s;\r", number);
     }
     switch (st) {
     case 0:

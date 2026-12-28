@@ -11,7 +11,7 @@ struct smlt {
     struct smlt_msg *msg;
 };
 
-void StarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+void StarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
 int smlt_Deliver(struct smlt *t, void *buf, struct smlt_msg *msg) __asm__("FUN_080b3c04");
 
 int smlt_Recv(struct smlt *t, void *buf, struct smlt_msg *msg) __asm__("FUN_080b3cb8");

@@ -31,51 +31,31 @@ struct NetAccess {
     int updDone;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n) __asm__("FUN_08047040");
-int StarRec_PAL_memcmp(const void *a, const void *b, int n) __asm__("FUN_080492ec");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+void *StarRec_PAL_memcpy(void *d, const void *s, unsigned n) __asm__("memcpy");
+int StarRec_PAL_memcmp(const void *a, const void *b, int n) __asm__("StarRec_PAL_memcmp");
 int sNetAccess_ReadIO(void *io, void *buf, int len, int *nread, int timeout) __asm__("FUN_081545b4");
 int sNetAccess_WriteIO(void *io, const void *buf, int len, int *written) __asm__("FUN_08154600");
-int StarRec_PAL_SemaTryWait(void *sema) __asm__("FUN_08048524");
-int StarRec_PAL_SemaWait(void *s) __asm__("FUN_08047dd0");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
-char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("FUN_080490f4");
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
-void *StarRec_PAL_memmove(void *d, const void *s, int n) __asm__("FUN_08049340");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-int StarRec_PAL_NADWakeup(void *nad) __asm__("FUN_08047708");
-int StarRec_PAL_NADGetPowerState(void *nad) __asm__("FUN_08047468");
-int StarRec_PAL_NADEnableOutputs(void *nad, int enable) __asm__("FUN_0804775c");
+int StarRec_PAL_SemaTryWait(void *sema) __asm__("StarRec_PAL_SemaTryWait");
+int StarRec_PAL_SemaWait(void *s) __asm__("StarRec_PAL_SemaWait");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
+char *StarRec_PAL_strstr(const char *s, const char *t) __asm__("StarRec_PAL_strstr");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
+void *StarRec_PAL_memmove(void *d, const void *s, int n) __asm__("StarRec_PAL_memmove");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int StarRec_PAL_NADWakeup(void *nad) __asm__("StarRec_PAL_NADWakeup");
+int StarRec_PAL_NADGetPowerState(void *nad) __asm__("StarRec_PAL_NADGetStatus");
+int StarRec_PAL_NADEnableOutputs(void *nad, int enable) __asm__("StarRec_PAL_NADEnableOutputs");
 int sNetAccess_resetNAD(struct NetAccess *n, unsigned int delay) __asm__("FUN_0814bb9c");
 int sNetAccess_SendGCFResp(struct NetAccess *n, void *gcf, const char *name, const char *value) __asm__("FUN_0814bd50");
 
-extern const char str_sfdl[] __asm__("s_08347c50");
-extern const char msg_mutexWait[] __asm__("s_08347c5c");
-extern const char msg_enableOutputs[] __asm__("s_08347c98");
-extern const char msg_wakeup[] __asm__("s_08347ce8");
-extern const char msg_mutexSignal[] __asm__("s_08347d2c");
-extern const char msg_writeFailed[] __asm__("s_08347d6c");
-extern const char msg_writeShort[] __asm__("s_08347db0");
-extern const char msg_readFailed[] __asm__("s_08347dec");
-extern const char str_ok[] __asm__("d_08347e23+1");
-extern const char msg_respFailed[] __asm__("s_08347e28");
-extern const char msg_noStartResp[] __asm__("s_08347e60");
-extern const char str_shutdown[] __asm__("s_08347ba8");
-extern const char str_hw001[] __asm__("d_08347ea5+3");
-extern const char str_hw002[] __asm__("d_08347ea5+7");
-extern const char tag_fw[] __asm__("d_08347ea5+11");
-extern const char str_nadTag[] __asm__("d_08347ea5+15");
-extern const char msg_noAnswerResp[] __asm__("s_08347eb8");
-extern const char msg_tryWait[] __asm__("s_08347ef8");
-extern const char str_result[] __asm__("s_08347acc");
-extern const char str_resultOk[] __asm__("s_08347ad4");
-extern const char str_resultSystemError[] __asm__("s_08347c30");
-
 int sNetAccess_UpdateThread(void *arg) __asm__("FUN_0814c194");
+
+const char tag_fw[] __asm__("d_08347eb0") = { 52, -43, 46, -16 };
 
 int sNetAccess_UpdateThread(void *arg)
 {
@@ -108,27 +88,29 @@ int sNetAccess_UpdateThread(void *arg)
     err = 0;
     result = 0;
     n = 0;
-    StarRec_PAL_memcpy(cmd, str_sfdl, 9);
+    StarRec_PAL_memcpy(cmd, "AT^SFDL\r", 9);
     if (arg != 0) {
         n = arg;
         n->updAborted = 1;
         if (StarRec_PAL_MutexWait(n->readMutex) != 0) {
-            CDispatcher_SendError2Router(n->owner, msg_mutexWait);
+            CDispatcher_SendError2Router(n->owner, "sNetAccess_UpdateThread(): StarRec_PAL_MutexWait() failed.");
             err = 1;
         } else {
             if (sNetAccess_resetNAD(n, 10) == 0) {
                 if (StarRec_PAL_NADWakeup(n->nad) == 0) {
                     if (StarRec_PAL_NADGetPowerState(n->nad) == 1) {
                         if (StarRec_PAL_NADEnableOutputs(n->nad, 0) != 0)
-                            CDispatcher_SendInfo2Router(n->owner, msg_enableOutputs);
+                            CDispatcher_SendInfo2Router(n->owner,
+                                "sNetAccess_UpdateThread(): StarRec_PAL_NADEnableOutputs(FALSE) returned ERROR.");
                         err = 1;
                     }
                 } else
-                    CDispatcher_SendInfo2Router(n->owner, msg_wakeup);
+                    CDispatcher_SendInfo2Router(n->owner,
+                        "sNetAccess_UpdateThread(): StarRec_PAL_NADWakeup returned ERROR.");
             } else
                 err = 1;
             if (StarRec_PAL_MutexSignal(n->readMutex) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_mutexSignal);
+                CDispatcher_SendError2Router(n->owner, "sNetAccess_UpdateThread(): StarRec_PAL_MutexSignal() failed.");
                 err = 1;
             }
         }
@@ -138,10 +120,11 @@ int sNetAccess_UpdateThread(void *arg)
             remain = 32;
             cmdlen = StarRec_PAL_strlen(cmd);
             if (sNetAccess_WriteIO(n->io, cmd, cmdlen, &written) != 0) {
-                CDispatcher_SendError2Router(n->owner, msg_writeFailed);
+                CDispatcher_SendError2Router(n->owner,
+                    "sNetAccess_UpdateThread(): StarRec_PAL_SerialPortWrite() failed.");
                 err = 1;
             } else if (cmdlen - written > 0) {
-                CDispatcher_SendError2Router(n->owner, msg_writeShort);
+                CDispatcher_SendError2Router(n->owner, "sNetAccess_UpdateThread(): could not write entire message.");
                 err = 1;
             } else {
                 timeout = 10000;
@@ -149,7 +132,8 @@ int sNetAccess_UpdateThread(void *arg)
                 while ((ret != 0) & !err) {
                     if (ret == 1) {
                         if (sNetAccess_ReadIO(n->io, buf + len, remain, &nread, 10) != 0) {
-                            CDispatcher_SendError2Router(n->owner, msg_readFailed);
+                            CDispatcher_SendError2Router(n->owner,
+                                "sNetAccess_UpdateThread(): readTONetAccessIO() failed.");
                             err = 1;
                         } else {
                             ret = len + nread;
@@ -157,7 +141,7 @@ int sNetAccess_UpdateThread(void *arg)
                                 switch (state) {
                                 case 1:
                                     buf[ret] = 0;
-                                    p = StarRec_PAL_strstr(buf, str_ok);
+                                    p = StarRec_PAL_strstr(buf, "K\r");
                                     if (p != 0) {
                                         left = buf + ret - p - 3;
                                         len = 0;
@@ -170,20 +154,23 @@ int sNetAccess_UpdateThread(void *arg)
                                         if (left == 0) {
                                             n->updRead = 1 - n->updRead;
                                             if (n->upd[n->updRead].resp != 0) {
-                                                if (sNetAccess_SendGCFResp(n, n->upd[n->updRead].resp, str_result, str_resultOk) != 0) {
+                                                if (sNetAccess_SendGCFResp(n, n->upd[n->updRead].resp, "result",
+                                                    "NET_ACCESS_RESULT_OK") != 0) {
                                                     err = 1;
-                                                    CDispatcher_SendError2Router(n->owner, msg_respFailed);
+                                                    CDispatcher_SendError2Router(n->owner,
+                                                        "sNetAccess_UpdateThread(): sPhone_SendGCFResp() failed.");
                                                     internStarRec_PAL_free(n->upd[n->updRead].resp);
                                                 }
                                                 state = 2;
                                                 n->upd[n->updRead].resp = 0;
                                                 timeout = 10000;
                                             } else {
-                                                CDispatcher_SendError2Router(n->owner, msg_noStartResp);
+                                                CDispatcher_SendError2Router(n->owner,
+                                                    "sNetAccess_UpdateThread(): no response to send with OK on start cmd.");
                                                 err = 1;
                                             }
                                         }
-                                    } else if (StarRec_PAL_strstr(buf, str_shutdown) != 0)
+                                    } else if (StarRec_PAL_strstr(buf, "SHUTDOWN") != 0)
                                         err = 1;
                                     else {
                                         len = ret;
@@ -205,18 +192,20 @@ int sNetAccess_UpdateThread(void *arg)
                                                     n->updRead = 1 - n->updRead;
                                                     if (n->upd[n->updRead].len != 0) {
                                                         if (sNetAccess_WriteIO(n->io, n->upd[n->updRead].data, n->upd[n->updRead].len, &written) != 0)
-                                                            CDispatcher_SendError2Router(n->owner, msg_writeFailed);
+                                                            CDispatcher_SendError2Router(n->owner,
+                                                                "sNetAccess_UpdateThread(): StarRec_PAL_SerialPortWrite() failed.");
                                                         else if (cmdlen - written > 0)
-                                                            CDispatcher_SendError2Router(n->owner, msg_writeShort);
+                                                            CDispatcher_SendError2Router(n->owner,
+                                                                "sNetAccess_UpdateThread(): could not write entire message.");
                                                         else {
                                                             count++;
                                                             if (count == 5 && n->hwRevision != 0
-                                                                && (StarRec_PAL_strcmp(n->hwRevision, str_hw001) == 0
-                                                                    || StarRec_PAL_strcmp(n->hwRevision, str_hw002) == 0)) {
+                                                                && (StarRec_PAL_strcmp(n->hwRevision, "001") == 0
+                                                                    || StarRec_PAL_strcmp(n->hwRevision, "002") == 0)) {
                                                                 StarRec_PAL_memcpy(tag, tag_fw, 4);
                                                                 if (StarRec_PAL_memcmp(tag, n->upd[n->updRead].data + 9, 4) == 0
                                                                     && n->nadInfo != 0
-                                                                    && StarRec_PAL_strstr(n->nadInfo, str_nadTag) == 0)
+                                                                    && StarRec_PAL_strstr(n->nadInfo, ";x") == 0)
                                                                     result = 1;
                                                             }
                                                             n->updSize -= n->upd[n->updRead].len;
@@ -225,14 +214,17 @@ int sNetAccess_UpdateThread(void *arg)
                                                         }
                                                     }
                                                     if (n->upd[n->updRead].resp != 0) {
-                                                        if (sNetAccess_SendGCFResp(n, n->upd[n->updRead].resp, str_result, str_resultOk) != 0) {
+                                                        if (sNetAccess_SendGCFResp(n, n->upd[n->updRead].resp, "result",
+                                                            "NET_ACCESS_RESULT_OK") != 0) {
                                                             err = 1;
-                                                            CDispatcher_SendError2Router(n->owner, msg_respFailed);
+                                                            CDispatcher_SendError2Router(n->owner,
+                                                                "sNetAccess_UpdateThread(): sPhone_SendGCFResp() failed.");
                                                             internStarRec_PAL_free(n->upd[n->updRead].resp);
                                                         }
                                                         n->upd[n->updRead].resp = 0;
                                                     } else {
-                                                        CDispatcher_SendInfo2Router(n->owner, msg_noAnswerResp);
+                                                        CDispatcher_SendInfo2Router(n->owner,
+                                                            "sNetAccess_UpdateThread(): no response to send with ANSWER_OK.");
                                                         err = 1;
                                                     }
                                                     timeout = 10000;
@@ -241,9 +233,11 @@ int sNetAccess_UpdateThread(void *arg)
                                             break;
                                         case 2:
                                             if (sNetAccess_WriteIO(n->io, n->upd[n->updRead].data, n->upd[n->updRead].len, &written) != 0)
-                                                CDispatcher_SendError2Router(n->owner, msg_writeFailed);
+                                                CDispatcher_SendError2Router(n->owner,
+                                                    "sNetAccess_UpdateThread(): StarRec_PAL_SerialPortWrite() failed.");
                                             else if (cmdlen - written > 0)
-                                                CDispatcher_SendError2Router(n->owner, msg_writeShort);
+                                                CDispatcher_SendError2Router(n->owner,
+                                                    "sNetAccess_UpdateThread(): could not write entire message.");
                                             timeout = 10000;
                                             break;
                                         case 3:
@@ -272,7 +266,8 @@ int sNetAccess_UpdateThread(void *arg)
                         ret = StarRec_PAL_SemaTryWait(n->updThreadSema);
                     } else {
                         err = 1;
-                        CDispatcher_SendError2Router(n->owner, msg_tryWait);
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_UpdateThread(): StarRec_PAL_SemaTryWait() failed.");
                     }
                 }
             }
@@ -287,13 +282,14 @@ int sNetAccess_UpdateThread(void *arg)
                 if (StarRec_PAL_SemaTryWait(sema) != 0)
                     break;
                 if (n->updDone == 1)
-                    res = str_resultOk;
+                    res = "NET_ACCESS_RESULT_OK";
                 else
-                    res = str_resultSystemError;
+                    res = "NET_ACCESS_RESULT_SYSTEM_ERROR";
                 n->updRead = 1 - n->updRead;
                 if (n->upd[n->updRead].resp != 0) {
-                    if (sNetAccess_SendGCFResp(n, n->upd[n->updRead].resp, str_result, res) != 0) {
-                        CDispatcher_SendError2Router(n->owner, msg_respFailed);
+                    if (sNetAccess_SendGCFResp(n, n->upd[n->updRead].resp, "result", res) != 0) {
+                        CDispatcher_SendError2Router(n->owner,
+                            "sNetAccess_UpdateThread(): sPhone_SendGCFResp() failed.");
                         internStarRec_PAL_free(n->upd[n->updRead].resp);
                     }
                     n->upd[n->updRead].resp = 0;

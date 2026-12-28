@@ -17,9 +17,6 @@ struct MotHfp15 {
     char indJob[4];
 };
 
-extern char s_escCr[] __asm__("d_08359005+7");
-extern char s_cind[] __asm__("s_08359010");
-
 int GPhoneJob_GetState(void *j) __asm__("FUN_081673f6");
 int GPhoneJob_Finish(void *j, int result, unsigned int delay) __asm__("FUN_08167340");
 int GPhoneSrv_Write(struct GPhoneSrv *d, const char *buf, int ch) __asm__("FUN_0815c9bc");
@@ -32,9 +29,9 @@ void MotHfp15_AbortReq(struct MotHfp15 *d, struct GPhoneReq *r)
 {
     if (r->arg == d->cur) {
         if (GPhoneJob_GetState(d->job) == 3) {
-            GPhoneSrv_Write(d->srv, s_escCr, d->ch);
+            GPhoneSrv_Write(d->srv, "\033\r", d->ch);
             if (GPhoneJob_GetState(d->indJob) == 0
-                && FUN_081672e4(d->indJob, s_cind, 5000, 0, 2000, 0, 0) != 0)
+                && FUN_081672e4(d->indJob, "AT+CIND?\r", 5000, 0, 2000, 0, 0) != 0)
                 GPhoneSrv_Dispatch(d->srv, r, 5, 0);
         } else
             GPhoneJob_Finish(d->job, 1, 0);
