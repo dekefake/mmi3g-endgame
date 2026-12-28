@@ -35,7 +35,6 @@ extern void *const startTiming __asm__("d_09874e6c");
 
 int openEntry(void *queue, SMostOrder **entry, int size, int flags) __asm__("FUN_09389464");
 int closeEntry(void *queue) __asm__("FUN_093895cc");
-int discardEntry(void *queue) __asm__("FUN_093894c0");
 void dumpResult(const SMostOrder *result, CTmcTraceLevel *level) __asm__("FUN_08ef8f84");
 void dumpRequest(const SMostOrder *request, CTmcTraceLevel *level) __asm__("FUN_08ef9858");
 int getLimitState(void) __asm__("FUN_08ef9f84");

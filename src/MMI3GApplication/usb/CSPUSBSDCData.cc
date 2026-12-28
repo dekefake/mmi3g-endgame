@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1Ev=0x08078030 _ZN13CSPUSBSDCDataC1ERKS_=0x089bf3a0 _ZN17CUsbSdcDeviceListC1Ev=0x089bdef4 _ZN16CUsbSdcPowerListC1Ev=0x089be07c */
+/* asmtree-syms: _ZN13CSPUSBSDCDataC1ERKS_=0x089bf3a0 _ZN17CUsbSdcDeviceListC1Ev=0x089bdef4 _ZN16CUsbSdcPowerListC1Ev=0x089be07c */
 #include "CSPUSBSDCData.h"
 
 CSPUSBSDCData::CSPUSBSDCData(const CSPUSBSDCData &other)

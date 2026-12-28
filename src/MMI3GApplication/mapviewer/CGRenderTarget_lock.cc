@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: printf=0x08048fc4 eglGetError=0x0804b644 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 _ZN9CHBStringC1Ev=0x08077ef0 eglMakeCurrent=0x0804ca48 _ZN14CGRenderTarget4lockEv=0x08d0f5f0 */
+/* asmtree-syms: printf=0x08048fc4 eglGetError=0x0804b644 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 eglMakeCurrent=0x0804ca48 _ZN14CGRenderTarget4lockEv=0x08d0f5f0 */
 #include "CGAGLQnx.h"
 
 int hbMutexLock(CHBMutex *mutex, int timeout) __asm__("FUN_08095ef8");

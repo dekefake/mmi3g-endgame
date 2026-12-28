@@ -1537,7 +1537,7 @@ Parked:
 
 ## Round mmi-fam6 (0x87a0000-0x8a00000, `fam6/`, `tools/famtpl/fam6_*.in`)
 
-- Matched: families via the existing templates and new `fam6_*` templates (trace listeners, dtor-like release functions, lock-guarded singletons, stack objects with msyms ctors, vptr read before stores), plus hand batches `fam6_m295a..e.cc` in the 0x089f7000-0x08a00000 module.
+- Matched: families via the existing templates and new `fam6_*` templates (trace listeners, dtor-like release functions, lock-guarded singletons, stack objects with msyms ctors, vptr read before stores). The hand-written C for the 0x089f7000-0x08a00000 module is in `leaf/nd`, `f3s` and `netfront`.
 - That module is GCC 2.95: `-gcc=2.95 -O1 -fno-function-cse -fno-delayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb`. The tiny functions from about 0x089f8340 match GCC 3.4 with `-fno-omit-frame-pointer -fno-delayed-branch`.
 - Parked (families, templates kept in no tree): a copy of 11 members of one release shape differing in register order, 6 members with register-order differences after the vcall, 4 + 4 members of two further shapes.
 - Untried: about 120 functions of 46 or more instructions in 0x089f7000-0x08a00000 (GCC 2.95 hand batches), one-off shapes elsewhere in 0x087a-0x089f.

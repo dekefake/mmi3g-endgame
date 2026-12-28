@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN18CHBMOSTAddressListC1Ev=0x08063668 _ZN18CHBMOSTAddressListD1Ev=0x080636a8 */
+/* asmtree-syms: _ZN18CHBMOSTAddressListC1Ev=0x08063668 */
 
 struct CHBMOSTInstanceEntry {
     unsigned short m_address;
