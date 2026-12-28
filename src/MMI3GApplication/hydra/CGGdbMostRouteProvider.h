@@ -285,8 +285,8 @@ class CGGdbRoutePositionProvider {
 public:
     CGGdbRoutePositionProvider() {}
     virtual ~CGGdbRoutePositionProvider();
-    virtual void destroy();
-    virtual bool requestSetPositionUpdateFrequency(unsigned interval);
+    virtual bool getPosition() __asm__("FUN_08c983bc");
+    virtual bool requestSetPositionUpdateFrequency(unsigned interval) __asm__("FUN_08c983c0");
 };
 
 class CGGdbMostRouteProvider : public CMostEventReceiver, public CGGdbRoutePositionProvider, public CHBTimerListener {

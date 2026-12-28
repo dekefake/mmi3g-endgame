@@ -99,11 +99,24 @@ struct SGLayer {
     unsigned char m_level;
 };
 
+class CGClientTileLayer;
+class CGClientRouteTileLayer;
+class CGClientSceneryLayer;
+class CGClientImageLayer;
+class CGClientSurfaceLayer;
+class CGClientSoarTerrainLayer;
+
 class CGClientLayer {
 public:
     CGClientLayer();
     virtual ~CGClientLayer();
     virtual void destroy();
+    virtual CGClientTileLayer *asTileLayer() __asm__("FUN_08c8728c");
+    virtual CGClientRouteTileLayer *asRouteTileLayer() __asm__("FUN_08c87294");
+    virtual CGClientSceneryLayer *asSceneryLayer() __asm__("FUN_08c8729c");
+    virtual CGClientImageLayer *asImageLayer() __asm__("FUN_08c872ac");
+    virtual CGClientSurfaceLayer *asSurfaceLayer() __asm__("FUN_08c872a4");
+    virtual CGClientSoarTerrainLayer *asSoarTerrainLayer() __asm__("FUN_08c872b4");
 
     unsigned m_handle;
 };
@@ -112,6 +125,7 @@ class CGClientTileLayer : public CGClientLayer {
 public:
     CGClientTileLayer();
     virtual ~CGClientTileLayer();
+    virtual CGClientTileLayer *asTileLayer() __asm__("FUN_08c86780");
     static bool create(const SGLayer &info, CGClientTileLayer *&layer) __asm__("FUN_08c86aa4");
 
     int m_tileType;
@@ -128,6 +142,7 @@ public:
 class CGClientRouteTileLayer : public CGClientTileLayer {
 public:
     CGClientRouteTileLayer();
+    virtual CGClientRouteTileLayer *asRouteTileLayer() __asm__("FUN_08c870d0");
     static bool create(const SGLayer &info, CGClientRouteTileLayer *&layer) __asm__("FUN_08c870d8");
 
     int m_routeType;
@@ -139,8 +154,10 @@ public:
 class CGClientSurfaceLayer : public CGClientLayer {
 public:
     CGClientSurfaceLayer();
+    virtual CGClientSurfaceLayer *asSurfaceLayer() __asm__("FUN_08c86bdc");
     static bool create(const SGLayer &info, CGClientSurfaceLayer *&layer) __asm__("FUN_08c86c44");
-    CGClientBounds bounding() const __asm__("FUN_08c86bf0");
+    virtual unsigned char level() const __asm__("FUN_08c86be4");
+    virtual CGClientBounds bounding() const __asm__("FUN_08c86bf0");
 
     unsigned char m_level;
     CGClientBounds m_bounding;
@@ -150,6 +167,7 @@ class CGClientSoarTerrainLayer : public CGClientLayer {
 public:
     CGClientSoarTerrainLayer();
     virtual ~CGClientSoarTerrainLayer();
+    virtual CGClientSoarTerrainLayer *asSoarTerrainLayer() __asm__("FUN_08c86ea4");
     static bool create(const SGLayer &info, CGClientSoarTerrainLayer *&layer) __asm__("FUN_08c86da4");
 
     int m_valid;
@@ -164,6 +182,7 @@ public:
 class CGClientSceneryLayer : public CGClientLayer {
 public:
     CGClientSceneryLayer();
+    virtual CGClientSceneryLayer *asSceneryLayer() __asm__("FUN_08c86eac");
     static bool create(const SGLayer &info, CGClientSceneryLayer *&layer) __asm__("FUN_08c86f58");
 
     CGSceneryBounds m_bounding;
@@ -174,6 +193,7 @@ class CGClientImageLayer : public CGClientLayer {
 public:
     CGClientImageLayer();
     virtual ~CGClientImageLayer();
+    virtual CGClientImageLayer *asImageLayer() __asm__("FUN_08c873c4");
     static bool create(const SGLayer &info, CGClientImageLayer *&layer) __asm__("FUN_08c87324");
 };
 

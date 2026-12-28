@@ -5264,6 +5264,8 @@ split src/MMI3GApplication/hydra/CAtlasSoarTerrainAccessor.cc
 split src/MMI3GApplication/hydra/atlasFieldArrays_float.cc
 split src/MMI3GApplication/hydra/atlasFieldArrays_byte.cc
 split src/MMI3GApplication/hydra/CGController.cc
+split src/MMI3GApplication/hydra/CGGdbRoutePositionProvider.cc
+split src/MMI3GApplication/hydra/CGHydraEventTypes.cc
 split src/MMI3GApplication/hydra/CGTrailClient.cc
 split src/MMI3GApplication/hydra/CGTerrainClient.cc
 split src/MMI3GApplication/hydra/CGLitClient.cc

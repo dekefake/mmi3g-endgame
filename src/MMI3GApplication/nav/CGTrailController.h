@@ -424,6 +424,9 @@ public:
     virtual void printVersionInformation(int kind) __asm__("FUN_08ca1624");
     static int create(CGHydraServer *server, CGTrailController *&controller) __asm__("FUN_08ca4588");
     void destroy() __asm__("FUN_08ca4494");
+    int open(void *resource) __asm__("FUN_08ca16c4");
+    int close(void *resource) __asm__("FUN_08ca16cc");
+    void requestGetMultipleContainers(int session, int context, int layer) __asm__("FUN_08ca17d0");
     void resetLatest() __asm__("FUN_08ca15de");
     void requestGetContainersInArea(int session, int context, int layer, const CTrailCoordinateList &area) __asm__("FUN_08ca4688");
     void requestGetLayerInfo(int layer, CHBList<CGLayerInfo> &layers) __asm__("FUN_08ca4838");

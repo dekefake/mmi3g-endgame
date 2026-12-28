@@ -119,6 +119,8 @@ public:
         __asm__("FUN_08c93e5c");
     virtual void requestGetSingleContainer(int token, int client, unsigned layer, unsigned long long container)
         __asm__("FUN_08c9405c");
+    virtual void requestGetMultipleContainers(int token, int client, unsigned layer,
+                                              CHBList<unsigned long long> containers) __asm__("FUN_08c942a0");
     virtual void requestFreeContainer(const SGSingleContainer &container) __asm__("FUN_08c942a8");
     virtual void getLayers(unsigned type, CHBList<CGLayerInfo> &layers) __asm__("FUN_08c94cf0");
 
