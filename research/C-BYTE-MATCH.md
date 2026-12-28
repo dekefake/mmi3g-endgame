@@ -16657,3 +16657,22 @@ GCC 2.95 folds `while (n--)` on an unsigned `n` into a decrement followed by a c
 - **A list or loop pointer that loses its register to a colder variable** (GCC 2.95): a second variable for the start, `for (v = first; v < last; v++)`, shortens the live range of `v` and
   raises its priority (devg-fpga `alloc_linear`, 46 to 11).
 - **`align * (width / align) + align` against `width / align * align + align`**: the operand order decides whether the quotient shares the register of the result.
+
+### GCC 2.95 `-O1` graph modules (io-media-generic)
+
+- **Score with registers masked and literal pools dropped first.** One reload more or less rotates every later reload register: a variant with 426 differing halfwords was 4 instructions from the
+  original, one with 374 was 12. Fix the structure on the masked listing, then look at the registers.
+- **A rotation of the reload registers that starts at one statement, with the same instructions**: code ahead of it was written twice and cross-jumped into one copy. Two `if`s with the same error call
+  instead of one `a || b` (`cam_trackplayer.c` `disc_open`, 29 to 0), or a conversion written in both arms of an `if` instead of `f(cond ? a : b)`. Stack slots still addressed through a
+  base register, where ours uses `@(r0,r14)`, point to the second form.
+- **Two identical `case` blocks that stay separate**: one call has another type (call against call_value), so they do not cross-jump.
+- **A temporary in r4:r5 where the original has the first free pair**: `.greg` lists its preferences. A variable passed on to a libgcc divide hands its r4 preference to what is copied into it; compute the
+  dividend in its own variable (`rest = end - t; left = rest / n;`).
+- **Success code first in the text while the error string is first in `.rodata`**: jump.c swapped the arms of a plain `if (bad) log(...); else { ...; return 0; }`. `if (err) { ...; return -1; } return 0;`
+  is swapped as well; `if (err) { ...; err = -1; } else err = 0; return err;` is not.
+- **Rounding down**: `n -= n % N` and `n = n / N * N` give different registers for 64-bit values; try both.
+- **`x == A || x == B` with adjacent constants** folds to a range test; two compares in the listing mean a `switch` or `if / else if`. A long `||` chain with the same body in both arms also allocates
+  differently from `if (a) { ... } else if (b) { ... }` (`cdda_find_dts`, 350 to 5).
+- **A pointer used once after a loop but computed ahead of it**: write the expression at its use (`memcpy(edge, buf + n - 6, 6)`); loop.c hoists it, and a variable set in front of the loop is scheduled
+  differently.
+- **A struct copied from a `const` template with loads moved ahead of the stores**, where the original keeps load and store in pairs: copy through a non-const cast, `*(struct t *)&template`.
