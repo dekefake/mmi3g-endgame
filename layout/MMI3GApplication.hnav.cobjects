@@ -6554,6 +6554,7 @@ split src/MMI3GApplication/nav/CRGNewLanes.cc
 split src/MMI3GApplication/nav/CRGLaneStart.cc
 split src/MMI3GApplication/nav/CRGLaneRecommendation.cc
 split src/MMI3GApplication/nav/CRGLaneMarks.cc
+split src/MMI3GApplication/nav/CRGLaneMarks_joinMarks.cc
 split src/MMI3GApplication/nav/BritishArticleSpeech.cc
 split src/MMI3GApplication/nav/AmericanArticleSpeech.cc
 split src/MMI3GApplication/nav/BritishTokenSpeech.cc

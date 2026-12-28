@@ -2386,13 +2386,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
 - `082ca098` (entrance way of a cross): blocks and calls agree; reloads take `r0`/`r7` where the original takes `r1`-`r3`, and the
   members at 52 and 54 of the best way are addressed in other steps. The walk object needs 48 unused bytes for the frame size.
   Ruled out: `short` against `int` locals, a by-value struct argument, a pointer to the best way.
-- `082ef9e8` (joins the marks of two lane sets): the set is spilled where the original keeps it in `r12`, the index lands in `r12` instead
-  of `r13` and the frame is 48 instead of 44. Ruled out: `const` parameters, every order of the declarations, split tests, `i + 1`
-  instead of a named next index.
-  Later retry: 150 lines, rewritten from the listing in the types of `nav/CRGLaneMarks.cc`: calls, tests and blocks
-  agree, registers do not. The firmware keeps the set in `r12`, the index in `r13` and spills `i + 1`; ours spills the
-  set. `int j = 0; int k = 0;` before each loop gives the slot order. Folded null tests in the index compare and the
-  last direction compare take it from 250 to 150.
 
 ## Car CDEF handlers
 
