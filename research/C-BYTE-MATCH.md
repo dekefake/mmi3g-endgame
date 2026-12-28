@@ -16774,3 +16774,7 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **Alignment `nop`s behind a `bra` that ours lacks, all instructions equal**: the block after it is reached through an `else if`, not through a second `if`.
 - **Two callee-saved registers swapped, the losing variable short of a reference**: `do { if (x != last) goto skip; } while (0);` counts the compare one loop level deeper and leaves no code;
   the same wrapper around a whole block also weights everything else in it. An empty `do { } while (0);` only stops the scheduler from mixing the statements on its two sides (`auInvRlcCoefV3_Channel_Dec`).
+- **A value loaded ahead of a loop into a callee-saved register that an earlier, unrelated load of the same field also uses**: gcse gives an expression one register for the whole function. Both loops read
+  the field in place (`while (*next * ratio >> 12 >= edges[band + 1])`); a local in either of them splits the register and rotates all later ones (`auReconCoefficentsHighRate_Dec`, 88 to 35 differing lines).
+- **A loop that keeps `x` and a copy of it (`add #1,r3; mov r3,r6`), entered with `x = n - 1`**: the counter is `n` itself and the uses are `n - 1` (`while (n - 1 < count && v >= edges[n]) n++; f(n - 1);`).
+- **Stack slots of variables that got no register** follow the order of their declarations; read the original's slots and declare in that order before looking at anything else.

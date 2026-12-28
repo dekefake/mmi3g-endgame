@@ -643,3 +643,4 @@ v_08227bd8 src/mme-becker/mpega_tables.c .rodata=081f62b8 .data=08227bd8 -gcc=2.
 080897e0 src/wmadec/decoder_input.c
 08089c20 src/wmadec/decode_info.c
 0808c0a0 src/wmadec/run_level.c
+0808bce0 src/wmadec/coefficients.c
