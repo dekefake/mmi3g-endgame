@@ -3147,9 +3147,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 - Function starts: `0924ab36`, `0924ab84`, `0924ac86`, `0924acd4` (78 bytes each) begin 10 bytes before the
   `sts.l pr`. Without a body in the layout: `0924aa70`, `0924aa86` (first two entries of the packed reader table `09a5d8c8`) and
   `09246e7c`, `09246eca` (the first two `CPointArrayReceiver::addPoint` overloads, vtable `099f1644`).
-- `0924e6ec` `CGdbRouteTileAccessor::findPosition`: same 1085 instructions and frame (1884 bytes), only the scratch
-  registers of reloads rotate, as `r5` is never picked in ours. `const unsigned vectorIndex` makes the count exact. Ruled out: about 4000
-  combinations of const locals, expression forms and declaration order.
 - `CAtlasSceneryIterator::readPackedVertices` (`09247d74`, 62): same instructions. The vertices are read as separate members (one pointer that walks is
   worse, 190). The pointer to the packed fields outranks the one to the coordinate fields for `r8` (`r8`/`r9` swapped, `first` then lands in `r13`). Ruled out:
   every order of the locals, all 64 mixes of inline and macro reads, strict and non-strict aliasing.
