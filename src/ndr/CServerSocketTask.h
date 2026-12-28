@@ -1,24 +1,30 @@
 #ifndef NDR_CSERVERSOCKETTASK_H
 #define NDR_CSERVERSOCKETTASK_H
 
-#pragma interface
-
 #include <netinet/in.h>
 #include "CContainer.h"
 #include "CThread.h"
 #include "CSocketBase.h"
 #include "CIOSSocket.h"
 
+extern CClassInfo serverSocketTaskClass __asm__("d_0809b4dc");
+
 class CServerSocketTask : public CContainer, public CThreadOwner {
 public:
     CServerSocketTask(int id, const char *name, const char *b, int port, int prio, int policy);
     virtual ~CServerSocketTask();
     virtual CIOSObject *cast(const CClassInfo *info) __asm__("FUN_080570cc");
-    virtual const char *className() __asm__("FUN_08057068");
+    virtual const char *className()
+    {
+        const char *n = serverSocketTaskClass.mName;
+        if (n == 0)
+            n = "unknown";
+        return n;
+    }
     virtual int threadInit() __asm__("FUN_0805746c");
     virtual int threadRun() __asm__("FUN_08057914");
     virtual void threadExit(int timeout) __asm__("FUN_080575cc");
-    virtual CThread *thread() __asm__("FUN_080570a0");
+    virtual CThread *thread() { return &mThread; }
     virtual int setPort(const char *s) __asm__("FUN_080571a0");
     virtual int send(int id, const void *buf, int len) __asm__("FUN_080571f0");
     virtual int v43() __asm__("FUN_08057214");

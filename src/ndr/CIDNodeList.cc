@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -funswitch-loops -fweb */
-/* asmtree-syms: _ZTV11CIDNodeList=0x08096fc8 _ZN11CIDNodeListD1Ev=0x080859e0 _ZN11CIDNodeListD0Ev=0x080859fc _ZN7CIDNodeC1EiPS_RK8NodeInfoi=0x080864ec */
+/* asmtree-syms: __tcf_0=0x08085a20 _ZTV11CIDNodeList=0x08096fc8 _ZN11CIDNodeListD1Ev=0x080859e0 _ZN11CIDNodeListD0Ev=0x080859fc _ZN7CIDNodeC1EiPS_RK8NodeInfoi=0x080864ec */
 #include "hfsIo.h"
 
 CIDNodeList::~CIDNodeList()
@@ -8,18 +8,10 @@ CIDNodeList::~CIDNodeList()
     mHead = 0;
 }
 
-static void idNodeListDestroy()
-{
-    idNodeList.~CIDNodeList();
-}
-
 CIDNodeList *CIDNodeList::instance()
 {
-    if (!idNodeListGuard) {
-        new (&idNodeList) CIDNodeList;
-        idNodeListGuard = 1;
-        atexit(idNodeListDestroy);
-    }
+    static CIDNodeList idNodeList;
+
     return &idNodeList;
 }
 

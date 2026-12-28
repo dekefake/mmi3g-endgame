@@ -51,11 +51,6 @@ recorder, uni audio reader. It links from firmware asm with `tools/linkasm.py` (
 `layout/SSSProcess.cobjects` one function at a time. Looks like PSSBSSProcess's GCC 3.4.4 `-Os -fno-gcse` and shares
 its `main.c` skeleton (`research/SSSProcess.md`).
 
-## ndr
-
-Navigation dead reckoning (`usr/bin/ndr`, NavLibs Sensors 4.2.0), C++ against libecpp-ne. Every function is in source; open is the move
-from the asm-first link to a normal one, source by source (`split` to `unit` lines in `layout/ndr.cobjects`, `research/ndr.md`).
-
 ## pci-sh7785
 
 The SH7785 PCI server (`usr/bin/pci-sh7785`, `PL_qnx_pci-sh7785`), GCC 3.4.4 `-m4a -O2 -fomit-frame-pointer`, behind

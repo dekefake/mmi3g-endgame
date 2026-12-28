@@ -9,7 +9,7 @@
 #include <sys/neutrino.h>
 #include <sys/syspage.h>
 
-extern struct qtime_entry *valQtime __asm__("d_0809aca4");
+static struct qtime_entry *valQtime;
 unsigned valueTimeMs() __asm__("FUN_08047b80");
 
 CValue invalidValue __asm__("d_0809ac94");

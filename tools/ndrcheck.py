@@ -115,6 +115,7 @@ def functions(o, named):
         m = re.match(r"\.text\.(FUN_[0-9a-f]{8})$", s[0])
         if not m:
             continue
+        start = next((y[2] for y in syms if y[1] == m.group(1) and y[5] == i), 0)
         data = bytearray(o[s[5]:s[5] + s[6]])
         want = {}
         for r in secs:
@@ -138,7 +139,7 @@ def functions(o, named):
                         want[roff] = None
                         if name not in REAL and (shndx == 0 or secs[shndx][0].startswith(".text.")):
                             UNRESOLVED.add(name)
-        out[m.group(1)] = (bytes(data), want)
+        out[m.group(1)] = (bytes(data[start:]), {k - start: v for k, v in want.items() if k >= start})
     return out
 
 

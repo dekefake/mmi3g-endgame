@@ -107,7 +107,7 @@ public:
     virtual int threadInit() __asm__("FUN_08069968");
     virtual int threadRun() __asm__("FUN_08069864");
     virtual void threadExit(int timeout) __asm__("FUN_08069998");
-    virtual CThread *thread() __asm__("FUN_08069074");
+    virtual CThread *thread() { return &mThread; }
 
     static CConfig *create(int id, const char *file, const char *log, const char *bin, int prio, int policy)
         __asm__("FUN_080691b4");

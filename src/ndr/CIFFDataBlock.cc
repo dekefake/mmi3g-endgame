@@ -20,14 +20,6 @@ CIFFDataBlock::CIFFDataBlock()
     mCur = 0;
 }
 
-float CIFFDataBlock::GetFloat()
-{
-    float f;
-    unsigned long v = GetULong();
-    memcpy(&f, &v, 4);
-    return f;
-}
-
 int CIFFDataBlock::CreateForCoding(void *buf, unsigned long size)
 {
     if (size < 20)
@@ -115,6 +107,23 @@ unsigned long CIFFDataBlock::GetULong()
         return get32(p);
     }
     return 0;
+}
+
+class CIFFFileBlock : public CIFFDataBlock {
+public:
+    virtual ~CIFFFileBlock();
+};
+
+CIFFFileBlock::~CIFFFileBlock()
+{
+}
+
+float CIFFDataBlock::GetFloat()
+{
+    float f;
+    unsigned long v = GetULong();
+    memcpy(&f, &v, 4);
+    return f;
 }
 
 CIFFDataBlock::~CIFFDataBlock()

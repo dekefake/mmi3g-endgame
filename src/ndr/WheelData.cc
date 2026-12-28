@@ -4,9 +4,6 @@
 #include <stdlib.h>
 #include "WheelSensor.h"
 
-extern short gCfg87c __asm__("d_0809a87c");
-extern short gCfg886 __asm__("d_0809a886");
-extern short gCfg880 __asm__("d_0809a880");
 
 class CWheelPolarity {
 public:
@@ -79,8 +76,8 @@ void CStill::Update(WheelData *w)
 {
     if (w->mValid != 0 && w->mDist == 0.0f && w->mTurn == 0.0f) {
         CWheelPolarity *pol = (CWheelPolarity *)((char *)senPhalanx + 0x4cc);
-        if (pol->IsReversed() == 0 || gCfg886 == 0) {
-            mStill = (unsigned short)gCfg87c;
+        if (pol->IsReversed() == 0 || gSenCfg.mReverseTicks == 0) {
+            mStill = (unsigned short)gSenCfg.mMinTicks;
             return;
         }
     }
@@ -132,7 +129,7 @@ void WheelData::Set(float dt, int diff, float speed)
         return;
     }
     mValid = 1;
-    unsigned short lim = gCfg880;
+    unsigned short lim = gSenCfg.mWheelLimit;
     if (lim != 0 && dt > lim && speed == 1.0f && scale != 0.0f) {
         if (m0c > 3)
             speed = 0.0f;

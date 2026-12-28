@@ -1,8 +1,6 @@
 #ifndef NDR_CCONTAINER_H
 #define NDR_CCONTAINER_H
 
-#pragma interface
-
 #include "CIOSObject.h"
 #include "TList.h"
 

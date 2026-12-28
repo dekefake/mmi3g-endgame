@@ -1,5 +1,6 @@
 /* asmtree-syms: _ZTV11CSocketBase=0x080978cc _ZN11CSocketBaseC1Eiii=0x08087c64 _ZN11CSocketBaseC1Ei=0x08087d10 _ZN11CSocketBaseD0Ev=0x08087ec8 _ZN11CSocketBaseD1Ev=0x08087f20 _ZN6CMutexC1EPKc=0x08081f10 _ZN6CMutexD1Ev=0x08081ffc */
 #include <errno.h>
+#include <stdio.h>
 #include <string.h>
 #include <unistd.h>
 #include <sys/socket.h>
@@ -133,4 +134,10 @@ int CSocketBase::state()
 void CSocketBase::setState(int s)
 {
     mState = s;
+}
+
+char *CSocketBase::addressText(char *buf, unsigned addr)
+{
+    snprintf(buf, 16, "%d.%d.%d.%d", addr >> 24, (addr >> 16) & 0xff, (addr >> 8) & 0xff, addr & 0xff);
+    return buf;
 }

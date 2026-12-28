@@ -1,7 +1,11 @@
 /* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
 #include <unistd.h>
 #include <string.h>
-extern const unsigned short crcTable[256] __asm__("d_08097f64");
+
+static const unsigned short crcTable[256] = {
+#include "crcTable.inc"
+};
+
 unsigned short crc16(unsigned short crc, const unsigned char *p, int n) __asm__("FUN_08089fdc");
 
 extern int consoleFd __asm__("d_0809a918");
@@ -27,7 +31,7 @@ int consoleRead()
 
 const char *aclineCommand(char *cmd) __asm__("FUN_080898c8");
 extern int lineLen __asm__("d_0809a920");
-extern char lineBuf[] __asm__("d_080a4120");
+static char lineBuf[256];
 int consoleReadLine(int ch, char *buf, int n) __asm__("FUN_0806dc5c");
 void consoleClose(int ch) __asm__("FUN_0806dd18");
 void consoleInput(int fd) __asm__("FUN_08089da8");

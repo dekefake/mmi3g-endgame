@@ -110,21 +110,11 @@ public:
 
 inline void *operator new(unsigned, void *p) { return p; }
 
-extern char ndrSystemGuard __asm__("d_0809aef8");
-
-extern CNdrSystem ndrSystem __asm__("d_0809af00");
-
-extern char cmdLineGuard __asm__("d_0809af8c");
-
-extern CCmdLine cmdLine __asm__("d_0809af94");
-
 extern CClassInfo iosObjectClass __asm__("d_0809abf8");
 
 extern CClassInfo storageQueueClass __asm__("d_0809afa4");
 
 extern CIOSErrorObject errorObject __asm__("d_0809ac10");
-
-static void ndrSystemDestroy() __asm__("FUN_08049e8c");
 
 class CSisConfig {
 public:
@@ -174,8 +164,6 @@ static inline const char *optStr(const char *s)
 {
     return *s ? s : 0;
 }
-
-static void cmdLineDestroy() __asm__("FUN_0804afd8");
 
 CContainer *rootObject() __asm__("FUN_08048abc");
 

@@ -7,10 +7,10 @@
 
 CMutex globalMutex __asm__("d_0809abfc")("global");
 CClassInfo iosObjectClass __asm__("d_0809abf8")("CIOSObject");
+int typeCount __asm__("d_080994c8") = 1;
 int lockCount __asm__("d_080994c4") = 1;
 extern CIOSObject errorObject __asm__("d_0809ac10");
 extern CValue emptyValue __asm__("d_0809ac94");
-extern const char iosObjectType[] __asm__("d_0808b114");
 
 CValue &CIOSObject::value(int id)
 {
@@ -233,7 +233,7 @@ void CIOSObject::changed()
 
 int CIOSObject::isA(const void *type)
 {
-    return type == iosObjectType;
+    return type == TypeTag<CIOSObject>::tag;
 }
 
 void CIOSObject::invalidate()

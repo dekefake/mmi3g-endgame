@@ -149,7 +149,7 @@ void CWScaleCalib::Init()
 {
     mQuality = 0;
     mWScale = 0.0f;
-    mVar = gWheelDist > 0.0f ? 25.0f / gWheelDist * 0.16f * 0.017453292f : 0.0027f;
+    mVar = gSenCfg.mWheelDist > 0.0f ? 25.0f / gSenCfg.mWheelDist * 0.16f * 0.017453292f : 0.0027f;
     mVar2 = 0.005f;
     mSigma = fabsf(mVar);
     mSigma2 = fabsf(mVar2);
@@ -183,8 +183,8 @@ void GyroKalman::Setup()
     if (gSenCfg.mNoWheel != 0 || GpsOnly())
         gSenCfg.m1c = 0;
     if (GpsOnly())
-        gUseTempCalib = 0;
-    if (gResetOnStart != 0 && !((mReset >> 4) & 1))
+        gSenCfg.mUseTempCalib = 0;
+    if (gSenCfg.mResetOnStart != 0 && !((mReset >> 4) & 1))
         mReset |= 16;
 }
 
@@ -431,13 +431,13 @@ void GyroKalman::ResetState(int wscale)
     m298 = 0;
     mBiasUsed = 0;
     m29c = 0.0f;
-    m39c = gWheelDist > 0.0f ? 25.0f / gWheelDist * 0.16f * 0.0174532924f : 0.00270000007f;
+    m39c = gSenCfg.mWheelDist > 0.0f ? 25.0f / gSenCfg.mWheelDist * 0.16f * 0.0174532924f : 0.00270000007f;
     mBias = 0.0f;
     mWScale = 0.00499999989f;
-    if (gCfg898 != 0.0f) {
+    if (gSenCfg.mBias != 0.0f) {
         m484 ^= 1;
         if (m484 != 0)
-            mBias = gCfg898;
+            mBias = gSenCfg.mBias;
     }
     CWScaleCalib *c = &mWCalib;
     if (c->mQuality > 1) {
@@ -497,15 +497,15 @@ void GyroKalman::GyroMove(TickRec *t)
     if (m394 > 0 && mStandTime > 299)
         m394--;
     mHist[mHistIdx] = *t;
-    mHistIdx = (mHistIdx + 1) % gHistSize;
-    if (mHistCount < gHistSize)
+    mHistIdx = (mHistIdx + 1) % gSenCfg.mHistSize;
+    if (mHistCount < gSenCfg.mHistSize)
         mHistCount++;
     mWheelOk = !stillActive(&senPhalanx->mStill) || m44c != 0;
     stillTick(&senPhalanx->mStill);
     if (mWheelOk == 0 && senPhalanx->mGpsCheck.Has2D() && (short)(senPhalanx->mGpsCheck.FixTime() / 100) > 4)
         mWheelOk = 1;
-    if (mWheelOk != 0 && m46c < gStillTicks)
-        m46c = gStillTicks;
+    if (mWheelOk != 0 && m46c < gSenCfg.mStillTicks)
+        m46c = gSenCfg.mStillTicks;
     else if (mWheelOk == 0 && m46c > 0)
         m46c--;
     int w = m46c > 0;
@@ -830,7 +830,7 @@ go:
 void GyroKalman::Settle()
 {
     if (mWheelOk == 0) {
-        if (mHistCount < gHistSize)
+        if (mHistCount < gSenCfg.mHistSize)
             return;
         float b = StillBias();
         if (fabsf(b) < 0.055850532f) {
@@ -917,8 +917,8 @@ int GyroKalman::StillCheck(int moving)
 void GyroKalman::GyroStill(TickRec *t)
 {
     mHist[mHistIdx] = *t;
-    mHistIdx = (mHistIdx + 1) % gHistSize;
-    if (mHistCount < gHistSize - 1) {
+    mHistIdx = (mHistIdx + 1) % gSenCfg.mHistSize;
+    if (mHistCount < gSenCfg.mHistSize - 1) {
         mHistCount++;
         return;
     }
@@ -926,7 +926,7 @@ void GyroKalman::GyroStill(TickRec *t)
     mTick = mHist[mHist36a].tick;
     mLastA = mHist[mHist36a].a;
     mLastB = mHist[mHist36a].b;
-    mHist36a = (mHist36a + 1) % gHistSize;
+    mHist36a = (mHist36a + 1) % gSenCfg.mHistSize;
 }
 
 float GyroKalman::StillBias()
@@ -958,7 +958,7 @@ float GyroKalman::StillBias()
 void GyroKalman::Step()
 {
     TickRec *e = &mHist[mHist36a];
-    mHist36a = (mHist36a + 1) % gHistSize;
+    mHist36a = (mHist36a + 1) % gSenCfg.mHistSize;
     mHistCount--;
     float d = e->b - mLastB;
     if (d < -32000.0f)
@@ -1099,7 +1099,7 @@ void GyroKalman::ResetHistory()
     if (mHistCount != 0) {
         int i = mHistIdx - 1;
         if (i < 0)
-            i = gHistSize - 1;
+            i = gSenCfg.mHistSize - 1;
         mLastB = mHist[i].b;
         mLastTick = mHist[i].tick;
         mLastA = mHist[i].a;
@@ -1144,14 +1144,14 @@ void GyroKalman::Gyro(const GyroIn *g)
 
 int GyroKalman::StillGal()
 {
-    if (mHistCount < gHistSize)
+    if (mHistCount < gSenCfg.mHistSize)
         return 1;
     int i = mHist36a;
     int min = 999999;
     int max = -999999;
     float b = mHist[i].b;
     unsigned short a = mHist[i].a;
-    i = (i + 1) % gHistSize;
+    i = (i + 1) % gSenCfg.mHistSize;
     for (int k = 1; k < mHistCount; k++) {
         int dt = (mHist[i].a - a) & 0xffff;
         int d = (int)(mHist[i].b - b);
@@ -1167,7 +1167,7 @@ int GyroKalman::StillGal()
         b = mHist[i].b;
         a = mHist[i].a;
         i++;
-        i %= gHistSize;
+        i %= *&gSenCfg.mHistSize;
     }
     if (max - min >= gSenCfg.mGalRange) {
         senTrace(senTracer(), 6, "Move no GAL min:%d max:%d", min, max);
@@ -1449,7 +1449,7 @@ void GyroKalman::Correct(int i)
 
 void GyroKalman::Process()
 {
-    if (mWheelOk != 0 || mHistCount >= gHistSize) {
+    if (mWheelOk != 0 || mHistCount >= gSenCfg.mHistSize) {
         do
             Step();
         while (mWheelOk != 0 && mHistCount != 0);
@@ -1471,7 +1471,7 @@ void GyroKalman::ResetWScale()
 int GyroKalman::TempUpdate(float bias)
 {
         unsigned int lim = 1000;
-    if (gUseTempCalib != 0 && (unsigned short)(mTick - m6b8) > lim) {
+    if (gSenCfg.mUseTempCalib != 0 && (unsigned short)(mTick - m6b8) > lim) {
         mBiasKalman.Update(bias);
         m6b8 = mTick;
         return 1;
@@ -1526,10 +1526,13 @@ void GyroKalman::UpdateBias(short temp)
     CISGyroBiasKalman *k = &mBiasKalman;
     if (k->SetTemp(temp) && mWheelOk != 0 && ({ register int o __asm__ ("r5") = 0x1d8; *(int *)((char *)k + o); }) != 0) {
         if (mBiasReset != 0) {
-            if (gUseTempCalib != 0)
+            if (gSenCfg.mUseTempCalib != 0)
                 mBias = k->mBias;
-        } else if (gUseTempCalib != 0 && k->IsValid()) {
+        } else if (gSenCfg.mUseTempCalib != 0 && k->IsValid()) {
             if (mWheelOk != 0) {
+                int direct = 0;
+                if (direct)
+                    MeasureBias(k->mBias, k->mP[0][0], 1);
                 register void (*m)(GyroKalman *, float, float, int) __asm__ ("r6") = gkMeasureBias;
                 m(this, k->mBias, k->mP[0][0], 1);
             } else {
@@ -1549,7 +1552,7 @@ void GyroKalman::InitNoise()
 {
     if (senPhalanx == 0)
         return;
-    if (gGyroExternal != 0)
+    if (gSenCfg.mGyroExternal != 0)
         mQ[0] = 1e-08f;
     else
         mQ[0] = 5e-07f;

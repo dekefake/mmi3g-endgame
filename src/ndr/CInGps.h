@@ -1,8 +1,6 @@
 #ifndef NDR_CINGPS_H
 #define NDR_CINGPS_H
 
-#pragma interface
-
 #include "CComponent.h"
 #include "CThread.h"
 #include "CGpsState.h"
@@ -18,6 +16,8 @@ struct CInGpsCfg {
     int mTimerStarts;
 };
 
+extern CClassInfo inGpsClass __asm__("d_0809b524");
+
 class CInGps : public CSeAct, public CThreadOwner {
 public:
     CInGps(int id, const char *name, const char *b, int prio, int policy);
@@ -26,12 +26,18 @@ public:
     virtual void onTimer(int *t) __asm__("FUN_08061f40");
     virtual int isA(const void *type) __asm__("FUN_080616ac");
     virtual CIOSObject *cast(const CClassInfo *info) __asm__("FUN_08062170");
-    virtual const char *className() __asm__("FUN_08061394");
+    virtual const char *className()
+    {
+        const char *n = inGpsClass.mName;
+        if (n == 0)
+            n = "unknown";
+        return n;
+    }
     virtual void notify(CIOSObject *src, int arg) __asm__("FUN_080620b4");
     virtual int threadInit() __asm__("FUN_0806166c");
     virtual int threadRun() __asm__("FUN_08061b8c");
     virtual void threadExit(int timeout) __asm__("FUN_08061694");
-    virtual CThread *thread() __asm__("FUN_080613c8");
+    virtual CThread *thread() { return &mThread; }
 
     int convertBinaryGpsToUblox(int gpsDev, unsigned long length);
     int isRegularFile(int fd) __asm__("FUN_080616d4");

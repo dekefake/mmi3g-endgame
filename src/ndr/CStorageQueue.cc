@@ -1,20 +1,7 @@
-/* asmtree-syms: _ZTV13CStorageQueue=0x0808de28 _ZN13CStorageQueueC1EiPKcS1_ii=0x08056828 _ZN13CStorageQueueD1Ev=0x08056720 _ZN13CStorageQueueD0Ev=0x08056684 _Z41__static_initialization_and_destruction_0ii=0x080568d8 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN10CSemaphoreC1Ev=0x08081b94 _ZN10CSemaphoreD1Ev=0x08081bf0 _ZN6CMutexC1EPKc=0x08081f10 _ZN6CMutexD1Ev=0x08081ffc _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x0804643c _ZN5TListIP10CIOSObjectED1Ev=0x08046194 _ZN5TListIP10CIOSObjectE3addEiS1_=0x08046334 _ZN5TListIP10CIOSObjectE5countEv=0x08045b0c _ZN5TListIP10CIOSObjectE5objAtEi=0x08045b1c _ZN5TListIP10CIOSObjectE9removeObjES1_=0x080465fc _GLOBAL__D_d_0809afa4=0x0805695c _GLOBAL__I_d_0809afa4=0x08056940 */
+/* asmtree-syms: _ZN13CStorageQueue6threadEv=0x080564ac _ZN13CStorageQueue9classNameEv=0x08056474 _ZTV13CStorageQueue=0x0808de28 _ZN13CStorageQueueC1EiPKcS1_ii=0x08056828 _ZN13CStorageQueueD1Ev=0x08056720 _ZN13CStorageQueueD0Ev=0x08056684 _Z41__static_initialization_and_destruction_0ii=0x080568d8 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN10CSemaphoreC1Ev=0x08081b94 _ZN10CSemaphoreD1Ev=0x08081bf0 _ZN6CMutexC1EPKc=0x08081f10 _ZN6CMutexD1Ev=0x08081ffc _ZN5TListIP10CIOSObjectEC1ES1_RKiS4_=0x0804643c _ZN5TListIP10CIOSObjectED1Ev=0x08046194 _ZN5TListIP10CIOSObjectE3addEiS1_=0x08046334 _ZN5TListIP10CIOSObjectE5countEv=0x08045b0c _ZN5TListIP10CIOSObjectE5objAtEi=0x08045b1c _ZN5TListIP10CIOSObjectE9removeObjES1_=0x080465fc _GLOBAL__D_d_0809afa4=0x0805695c _GLOBAL__I_d_0809afa4=0x08056940 */
 #include "CStorage.h"
 
 CClassInfo storageQueueClass __asm__("d_0809afa4")("CStorageQueue");
-
-const char *CStorageQueue::className()
-{
-    const char *n = storageQueueClass.mName;
-    if (n == 0)
-        n = "unknown";
-    return n;
-}
-
-CThread *CStorageQueue::thread()
-{
-    return &mThread;
-}
 
 CIOSObject *CStorageQueue::cast(const CClassInfo *info)
 {

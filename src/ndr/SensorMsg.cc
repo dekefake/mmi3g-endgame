@@ -143,6 +143,19 @@ void sensorMsgSwap(SensorMsg *m)
 #undef S
 #undef L
 
+const char *commentStart(const char *line)
+{
+    if (strncmp(line, "STE ", 4) == 0)
+        {
+        while (*line != 0 && strchr(" \t\r\n", *line) == 0)
+            line++;
+        return line;
+    }
+    if (strncmp(line, "STE", 3) == 0 || strncmp(line, "SOH", 3) == 0)
+        return line + 3;
+    return 0;
+}
+
 int CNmeaOut::Read(CTokenizer *t, SensorMsg *m, int *len)
 {
     char buf[500];

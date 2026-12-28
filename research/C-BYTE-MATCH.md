@@ -15986,3 +15986,16 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **A constant first value doubles the live length of a register** in global allocation, also when it is set again later, and so halves its priority. A variable that loses its register
   to one with fewer references needs one more reference or a first value that is no constant.
 - **`const float colour[4] = { 0, 0, 0, 1.0f };`** gives `memset` and one store with the other locals' zeros behind it, which a class or separate assignments do not.
+- A single function out of place in an otherwise ordered GCC 3.4 file is often held there by a function that `--gc-sections` dropped. Add
+  one that calls it at every position in turn and read the order from the assembly: a class derived from it whose destructor is unused
+  moves D2 alone (ndr `CIFFDataBlock.cc`), an unused `MeasureAll` that calls `memcpy` and `Measure` moved three functions of
+  `GyroBiasKalman.cc` (the first call of an external function counts too).
+- A symbol whose address enters cse through `*&s.field` is not related to the struct's other fields, as if it were a variable of its
+  own (ndr `GyroKalman::StillGal`).
+- When one function of a file seems to need its own flags, look at which function differs under the flags of the rest before varying
+  shapes: the parked one often matches there and a "matched" neighbour is wrong. A source that matches only with `-fweb` shares a variable
+  the original declares per loop, one per loop matches without it (ndr `dumpIds`, `CResMgr::sendReadReply`).
+- A small local struct filled member by member is a pseudo until the addressof pass, so cse1 does not forward its fields; a constructor
+  and a copy constructor (`Entry e(data[i])`) make it memory from the start (ndr `sortList`).
+- An inline function's static gets a `.gnu.linkonce.b` section of its own, without the padding of the file's `.bss`. When all callers
+  are in other files, a dropped function that returns its address makes GCC write it out (ndr `CResMgr::instance`).

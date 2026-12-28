@@ -155,6 +155,13 @@ void CISGyroBiasKalman::Print()
              mC2, mC3);
 }
 
+void CISGyroBiasKalman::MeasureAll(const float *innov, float r)
+{
+    memcpy(mV, innov, sizeof(mV));
+    for (int i = 0; i < 5; i++)
+        Measure(i, mV[i], r);
+}
+
 int CISGyroBiasKalman::Check()
 {
     if ((*(unsigned long *)&mBias & 0x7f800000) == 0x7f800000) {
