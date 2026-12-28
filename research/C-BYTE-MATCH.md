@@ -16771,3 +16771,18 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **`out[2 * i]`, `out[2 * i + 1]` with a loop test `cmp/pz` on the counter**: `2 * i` is a local of its own; written twice, the counter is eliminated and compared against an address.
 - **A long run of field initialisations in the wrong order**: list the store offsets of the original (follow the base registers), sort the assignments by them and compile; that matched a 139-statement constructor in one step where moving single statements had stalled.
 - **A field store through `@(r0,rn)` where ours forms a base register shared with the next store**: a pointer to the field, `int *mode = &s->sub.mode; *mode = 0;`; the two offsets then no longer share a base.
+- **`mov.w =392,r1; mov r10,r0; mov.l r8,@(r0,r1)` where ours has the offset in `r0` (GCC 2.95)**: the base is not a pointer variable. Regclass gives the offset the `R0_REGS` preference only when the
+  other register carries the pointer flag, which a pointer declaration sets; an integer handle that is cast at every use (`((struct file *)handle)->x`) does not (`WMAFileDecodeClose`, 41 to 0).
+- **A call result stored from `r0` behind its test, where ours stores another register that holds the same value**: cse takes `if (got != wanted)` as an equality and replaces `got`. It keeps `got` when the variable
+  that holds the constant is set again before the store (`if (got != 54) return ERR; wanted = 0; total = got;`, `WMA_LoadAudioObject`).
+- **Incoming stack arguments loaded ahead of the prologue's argument spills, and all later pseudos allocated globally**: a dead check at the top of the function (`if (!data && size) result = 0;`). Its block ends
+  the first scheduling region and is gone after combine, which shifts the block numbers (`audecInput`, 146 to 2).
+- **A `32 - n` shift count kept in a register for the whole function while its width is spilled**: all bit-field extractions share one function-level count variable, set in the macro
+  (`(shift = 32 - (n), w << s >> shift)`). Combine leaves a `(use reg)` at the block start for it, which keeps it live from the entry (`prvDecodeInfo`).
+- **Alignment `nop`s behind a `bra` that ours lacks, all instructions equal**: the block after it is reached through an `else if`, not through a second `if`.
+- **Two callee-saved registers swapped, the losing variable short of a reference**: `do { if (x != last) goto skip; } while (0);` counts the compare one loop level deeper and leaves no code;
+  the same wrapper around a whole block also weights everything else in it. An empty `do { } while (0);` only stops the scheduler from mixing the statements on its two sides (`auInvRlcCoefV3_Channel_Dec`).
+- **A value loaded ahead of a loop into a callee-saved register that an earlier, unrelated load of the same field also uses**: gcse gives an expression one register for the whole function. Both loops read
+  the field in place (`while (*next * ratio >> 12 >= edges[band + 1])`); a local in either of them splits the register and rotates all later ones (`auReconCoefficentsHighRate_Dec`, 88 to 35 differing lines).
+- **A loop that keeps `x` and a copy of it (`add #1,r3; mov r3,r6`), entered with `x = n - 1`**: the counter is `n` itself and the uses are `n - 1` (`while (n - 1 < count && v >= edges[n]) n++; f(n - 1);`).
+- **Stack slots of variables that got no register** follow the order of their declarations; read the original's slots and declare in that order before looking at anything else.
