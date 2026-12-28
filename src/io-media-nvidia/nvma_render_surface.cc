@@ -131,6 +131,21 @@ again:
     nvma_ring_kick(r);
 }
 
+static inline void nvma_ring_flush_wrap(nvma_ring *r)
+{
+    if (r->put & 15) {
+        nvma_ring_reserve(r, 16 - (r->put & 15));
+        if (!(r->put & 15))
+            goto done;
+pad:
+        r->buf[r->put++] = 0x10000000;
+    }
+    if (r->put & 15)
+        goto pad;
+done:
+    nvma_ring_kick(r);
+}
+
 static inline unsigned int nv_pb_checker(nv_pb_layer *s)
 {
     return 0x10000 | (unsigned short)((unsigned short)~s->x >> 4 << 15);
@@ -191,63 +206,76 @@ void nvma_render_surface(nvma_context *ctx, nvma_surface *dst, nvma_surface *pas
             mask = 7;
         } else {
             s.interlaced = 1;
+            if (__builtin_expect(num-- == 0, 0))
+                goto out;
+            goto block;
         }
     }
-    for (;; mb++) {
+    goto check;
+    for (;;) {
+block:
+        {
+            format = mb->dct_format & 3;
+            const unsigned int *q;
+            s.fmt = mb->coded_block_pattern & 63;
+            s.flags = mb->type & mask;
+            s.x = mb->x << 4;
+            s.y = mb->y << 4;
+            s.ctl = nv_pb_checker(&s);
+            s.swap = s.bob && mb->dct_type == 1;
+            unsigned short bit = 32;
+            if (s.flags & 1) {
+                s.fmt = 63;
+                nv_pb_intra(pb, &s);
+                nvma_ring_reserve(r, 4);
+                unsigned int *d = r->buf + r->put;
+                d[0] = pb[0];
+                d[1] = pb[1];
+                d[2] = pb[2];
+                d[3] = pb[3];
+                r->put += 4;
+            } else {
+                if (!(s.flags & 6) && !s.interlaced)
+                    goto next;
+                s.field = mb->field_select;
+                s.motion = mb->motion_type & 3;
+                if (__builtin_expect(!(s.flags & 6), 1)) {
+                    s.off = nv_pb_zero_mv;
+                    s.field = s.parity;
+                    s.flags |= 2;
+                    s.motion = s.bob ? 2 : 1;
+                } else {
+                    s.off = mb->pmv;
+                }
+                nvma_ring_write(r, pb, nv_pb_overlay_tab[s.bob][s.motion](pb, &s));
+            }
+            q = blocks + mb->index;
+            for (; s.fmt; bit >>= 1) {
+                if ((unsigned short)(s.fmt & bit)) {
+                    q = nvma_ring_pack(r, q, format);
+                    s.fmt ^= bit;
+                }
+            }
+            bit = mb->skip;
+            while (bit-- != 0) {
+                s.x += 16;
+                if (s.x >= dst->w) {
+                    s.x = 0;
+                    s.y += 16;
+                }
+                s.ctl = nv_pb_checker(&s);
+                nvma_ring_write(r, pb, nv_pb_overlay_tab[s.bob][s.motion](pb, &s));
+            }
+            if (!(num & 15))
+                nvma_ring_kick(r);
+        }
+next:
+        mb++;
+check:
         if (num-- == 0)
             break;
-        format = mb->dct_format & 3;
-        const unsigned int *q;
-        s.fmt = mb->coded_block_pattern & 63;
-        s.flags = mb->type & mask;
-        s.x = mb->x << 4;
-        s.y = mb->y << 4;
-        s.ctl = nv_pb_checker(&s);
-        s.swap = s.bob && mb->dct_type == 1;
-        unsigned short bit = 32;
-        if (s.flags & 1) {
-            s.fmt = 63;
-            nv_pb_intra(pb, &s);
-            nvma_ring_reserve(r, 4);
-            unsigned int *d = r->buf + r->put;
-            d[0] = pb[0];
-            d[1] = pb[1];
-            d[2] = pb[2];
-            d[3] = pb[3];
-            r->put += 4;
-        } else {
-            if (!(s.flags & 6) && !s.interlaced)
-                continue;
-            s.field = mb->field_select;
-            s.motion = mb->motion_type & 3;
-            if (!(s.flags & 6)) {
-                s.off = nv_pb_zero_mv; s.field = s.parity; s.flags |= 2; s.motion = s.bob ? 2 : 1;
-            } else {
-                s.off = mb->pmv;
-            }
-            nvma_ring_write(r, pb, nv_pb_overlay_tab[s.bob][s.motion](pb, &s));
-        }
-        q = blocks + mb->index;
-        for (; s.fmt; bit >>= 1) {
-            if ((unsigned short)(s.fmt & bit)) {
-                q = nvma_ring_pack(r, q, format);
-                s.fmt ^= bit;
-__asm__("" : : "r"(dst),"r"(dst));
-            }
-        }
-        bit = mb->skip;
-        while (bit-- != 0) {
-            s.x += 16;
-            if (s.x >= dst->w) {
-                s.x = 0;
-                s.y += 16;
-            }
-            s.ctl = nv_pb_checker(&s);
-            nvma_ring_write(r, pb, nv_pb_overlay_tab[s.bob][s.motion](pb, &s));
-        }
-        if (!(num & 15))
-            nvma_ring_kick(r);
     }
+out:
     if ((++r->seq & 0xffffffffULL) == 0) {
         r->fence_base = r->seq;
         nvma_ring_reserve(r, 2);
@@ -255,15 +283,15 @@ __asm__("" : : "r"(dst),"r"(dst));
         NVMA_OUT(r, 0);
         nvma_ring_reserve(r, 1);
         NVMA_OUT(r, 0x70000000);
-        nvma_ring_flush(r);
+        nvma_ring_flush_wrap(r);
         while (r->dev->hw.get != r->dev->hw.put)
             nvma_ops_obj.wait(r->handle);
         goto test;
-body:
+wait:
         nvma_ops_obj.wait(r->handle);
 test:
         if (r->dev->busy)
-            goto body;
+            goto wait;
         r->fence = r->seq;
         r->seq++;
     }

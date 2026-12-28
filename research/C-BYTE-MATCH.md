@@ -16211,3 +16211,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **Two long-lived registers swapped and one of them has 15 or 17 references by count**: the priority uses `floor_log2(references)`, so 16 is a step (also 4 and 8). Add one reference to the
   value that should go first with an unrelated output, `__asm__("" : "+r"(res) : "r"(g));`; if everything falls into place the count was the cause (`nv_sprm_proxy_gprm_set.cc`, 119 to 0).
 - **The same constant loaded again ahead of the second of two failing tests**: hide it in the first one, `int error = K; __asm__("" : "+r"(error)); return error;`.
+- **Reading the renamer's choices as block order**: `-frename-registers` hands out the longest unused register and keeps its count across blocks, in RTL block
+  order. Two registers used in one block and reused right behind it mean that the block between them lies elsewhere before `bbro`. In `nvma_render_surface.cc` the
+  loop's exit test had to sit at the bottom: `goto check; for (;;) { ... next: mb++; check: if (num-- == 0) break; }`.
+- **A cold copy of the first two or three insns of a test that then branches into the middle of the hot copy** is a test written twice, merged from the end by
+  crossjumping up to the first insn whose register differs. Write it out: `s.x = 1; if (num-- == 0) goto out; goto block;`, or a second `if (r->put & 15)` behind a refill.
+- **All reload registers off from the prologue on, allocation of the call-saved registers right**: compare the `Using reg N for reload` sets and `Register dispositions`
+  of two variants. One pseudo placed differently far down (a near-tie in priority, here two pseudos with 3 references) changes the spill set for the whole
+  function. `__builtin_expect` on the `if` around one of the two settles it (520 to 0).
+- `buf[r->put++] = v` as `unsigned int *b = r->buf; b[r->put++] = v;` gives `r0` to the index. A loop that is entered by a `goto` into its middle has no invariants hoisted.
