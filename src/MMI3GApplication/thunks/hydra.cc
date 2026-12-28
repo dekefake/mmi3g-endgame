@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -thunks */
-/* asmtree-syms: _ZThn20_N10C_093db5805slot3Ev=0x080af0f0 _ZThn20_N10C_093db5805slot9Ev=0x080af11c _ZThn20_N10C_093db5806slot10Ev=0x080af1f8 _ZThn20_N10C_093db5806slot11Ev=0x080af304 _ZThn20_N10C_093db5806slot12Ev=0x080affbc _ZThn20_N10C_093db5806slot13Ev=0x080af47c _ZThn20_N10C_093db5806slot14Ev=0x080b1a80 _ZThn20_N10C_093db5806slot15Ev=0x080af4e0 _ZThn20_N10C_093db5806slot16Ev=0x080af52c _ZThn20_N10C_093db5806slot17Ev=0x080af5b0 _ZThn20_N10C_093db5806slot18Ev=0x080afa34 _ZThn20_N10C_093db5806slot19Ev=0x080af998 _ZThn20_N10C_093db5806slot20Ev=0x080af650 _ZThn20_N10C_093db5806slot21Ev=0x080af6b0 _ZThn20_N10C_093db5806slot22Ev=0x080af754 _ZThn632_N10C_093db58012base632Slot2Ev=0x080b0380 _ZThn4_N10C_0980c1945slot3Ev=0x08c8f094 _ZThn28_N10C_099f12b45slot0Ev=0x09246428 _ZThn28_N10C_099f12b45slot1Ev=0x09246560 _ZThn28_N10C_099f12b45slot2Ev=0x092465c8 _ZThn28_N10C_099f12b45slot3Ev=0x09246634 _ZThn28_N10C_099f12b45slot4Ev=0x0924666c */
+/* asmtree-syms: _ZThn20_N10C_093db5805slot3Ev=0x080af0f0 _ZThn20_N10C_093db5805slot9Ev=0x080af11c _ZThn20_N10C_093db5806slot10Ev=0x080af1f8 _ZThn20_N10C_093db5806slot11Ev=0x080af304 _ZThn20_N10C_093db5806slot12Ev=0x080affbc _ZThn20_N10C_093db5806slot13Ev=0x080af47c _ZThn20_N10C_093db5806slot14Ev=0x080b1a80 _ZThn20_N10C_093db5806slot15Ev=0x080af4e0 _ZThn20_N10C_093db5806slot16Ev=0x080af52c _ZThn20_N10C_093db5806slot17Ev=0x080af5b0 _ZThn20_N10C_093db5806slot18Ev=0x080afa34 _ZThn20_N10C_093db5806slot19Ev=0x080af998 _ZThn20_N10C_093db5806slot20Ev=0x080af650 _ZThn20_N10C_093db5806slot21Ev=0x080af6b0 _ZThn20_N10C_093db5806slot22Ev=0x080af754 _ZThn632_N10C_093db58012base632Slot2Ev=0x080b0380 _ZThn4_N10C_0980c1945slot3Ev=0x08c8f094 _ZThn4_N10C_0980c7a45slot3Ev=0x08c8f8b8 */
 #include "Primary.h"
 
 #pragma interface
@@ -126,38 +126,14 @@ void C_0980c194::slot3()
 {
 }
 
-struct C_099f12b4Base28 {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
+struct C_0980c7a4Base4 {
     virtual void slot3();
-    virtual void slot4();
 };
 
-struct C_099f12b4 : Primary<28>, C_099f12b4Base28 {
-    void slot0() __asm__("FUN_09246434");
-    void slot1() __asm__("FUN_0924656c");
-    void slot2() __asm__("FUN_092465d4");
-    void slot3() __asm__("FUN_09246640");
-    void slot4() __asm__("FUN_09246678");
+struct C_0980c7a4 : Primary<4>, C_0980c7a4Base4 {
+    void slot3() __asm__("FUN_08c8f8c4");
 };
 
-void C_099f12b4::slot0()
-{
-}
-
-void C_099f12b4::slot1()
-{
-}
-
-void C_099f12b4::slot2()
-{
-}
-
-void C_099f12b4::slot3()
-{
-}
-
-void C_099f12b4::slot4()
+void C_0980c7a4::slot3()
 {
 }
