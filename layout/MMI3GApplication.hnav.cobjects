@@ -1417,6 +1417,7 @@ split src/MMI3GApplication/tuner/CSPHDABTunerStub.cc
 split src/MMI3GApplication/tuner/CSPHSDARSTunerStub.cc
 split src/MMI3GApplication/tuner/CTIMTunerPresCtrl.cc
 split src/MMI3GApplication/tuner/CTVTunerPresCtrl.cc
+split src/MMI3GApplication/tuner/CAMFMTunerPresCtrl_ctor.cc
 split src/MMI3GApplication/tuner/CAMFMTunerPresCtrlObjSet.cc
 split src/MMI3GApplication/tuner/CAMFMTunerPresCtrlSet.cc
 split src/MMI3GApplication/tuner/CSPHDABTunerEngineeringStubSet.cc

@@ -15860,3 +15860,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   gcse does not share, `((GetId)((char *)idOf + 4 + ((((int)this & 2) >> 2) - 1 << 2)))(&displayable)` (`CDisplayManagementDevCtrl::requestFadeToOpacity`, 18 to 0).
 - **`r1` and `r2` swapped between the two bytes of a `low | high << 8`**: read one byte into `register unsigned char highByte __asm__("r1")` and widen it in a separate statement after the pointer step;
   a pinned `unsigned` is copied away and changes nothing (`CIRCPresCtrl::processResponse`, 14 to 0).
+- **`this + N` formed again in the middle of a long function (and spilled), ours shares the first one**: from there on go through a second pointer that cse takes for another value,
+  `T *self = (T *)((char *)this + (((int)this & 2) >> 2));`, one per group of members with a different mask (`& 4) >> 3`) for the next group, declared right before its first use
+  (`CAMFMTunerPresCtrl` constructor, 410 to 0).

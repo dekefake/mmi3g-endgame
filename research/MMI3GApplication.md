@@ -2648,16 +2648,6 @@ LogDev; the cluster side is DDP 1.0 (on the cluster CAN as VW TP2.0, which the M
     too: an inline returning the value as `int` or `unsigned char`, a `const int` narrowing helper, a value local read
     through `const int &` (keeps the `mov #0`, copies the byte from a register), a wrapper struct, a `volatile` byte,
     an inline `set` wrapper, and the arguments written in the call (8 bytes shorter).
-  - `087e0eb4` (constructor): written out completely with the header's names, all statements agree (570 of 578 words, 18 differ
-    without register names, `-fcheck-new`). Only cse's sharing of `this + N` differs: the firmware computes `0x47c` again at the
-    fourth assert and the client bases again after the asserts, but keeps `0x43c` and `0x4fc` from the initialiser list, the latter up
-    to the fourth `new` (ten branches after the first assert, the cse path limit). Plain asserts share everything. A doubled
-    test on the fifth or sixth assert (`if (!x) if (!x)`) gives all of it but the fresh `0x47c`; on the second or third it gives
-    `0x47c` and a fresh `0x4fc` too. Ruled out: six assert forms on every one and every pair of asserts, eleven forms of the
-    fourth, the flags, `-fno-gcse`, branches in the initialisers.
-    With the doubled test on the second assert 14 differ without registers (574 of 578): the structure is right, only `this + 0x47c` stays in `r12`
-    instead of being spilled and `0x4fc` is formed at the fifth assert instead of after the fourth `new`. Also ruled out: 540 pairs, 90 forms
-    of the fourth assert, a folded `m_engineering ? 0 : 310`. Drafts `out/w/tuner/pc.cc` and `d.cc` of the t3/mmi-opus13 worktree.
   - `087e31e4` (waveband info, 10 of 218): only `isEnabled` and the list append address swap `r12`/`r13`. Both have five
     uses; ours gives the append address the shorter life by one instruction (the `1000` load between the two sets).
     Ruled out: field orders, `stub` or the list bound earlier, per-band references.
