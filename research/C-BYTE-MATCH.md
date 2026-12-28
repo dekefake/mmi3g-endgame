@@ -16236,3 +16236,4 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   propagation, which then could not replace `left` with `x`.
 - `while (a > b && !isDone)` that ours turns into `movt`/`and` and the firmware into two branches: put the comparison in an inline helper.
 - A stack argument that the firmware copies to a frame slot first is a reference parameter, one read in place is a pointer.
+- **Defining a pure/const callee earlier in the same TU changes `sched2` `dep_list_size` tie-breaking**: when GCC 3.4 sees the body of an earlier function in the same TU (like `scale` before `updateCache`), `mark_constant_function()` marks it `const`/`pure`, dropping the memory anti-dependence from preceding loads to the `call_insn` and letting the next call-address load (`mov.l =fn, r2/r3`) win `rank_for_schedule`'s `dep_list_size` tie-breaker (`MMI3GApplication` `updateCache` `08ecee14`).
