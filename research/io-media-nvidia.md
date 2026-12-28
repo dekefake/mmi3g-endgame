@@ -18,7 +18,7 @@ that drops one added asm line or adds/drops one `__builtin_expect` (both alterna
 `nv_h264_cabac_cbf_luma.cc` 187, `nv_h264_mb_motion.cc` 167, `nv_ts_packet_parse.cc` 232, `nv_h264_nbr_c.cc` 348,
 `nv_netdir_enum.cc` 373, `nv_ps_src_put.cc` 385, `nv_h264dec_pool_alloc.cc` 413,
 `nv_dir_next_entry.cc` 422, `nv_sprm_proxy_gprm_set.cc` 518, `nv_gdc_frame_i16.cc` 572,
-`nv_h264_dblk_bs.cc` 1288, and 1-10 fewer in
+and 1-10 fewer in
 nineteen others; a swap sweep in between (no call statement moved) took `nv_gdc_frame_i16.cc` from 586. A
 `"+m"` laundering forces the variable into a frame slot: `nv_nav_spu.cc` 109 has an 8-byte frame where the original
 has 4 (`n` spilled, `e` in a register; with only `n` laundered it is 122). The store-across-call audit flags most of these drafts, but nearly all flagged tokens are stack-slot offsets shifted by a different frame
@@ -692,7 +692,7 @@ they wait for a separate agent with a fresh approach.
   Seek (`nv_es_seek.cc`) takes `NvEsDemux *const d`; MP4 track select (`mp4_select_tracks.cc`) has
   `__builtin_expect(mp4_track_count(f, &n) != 0, 0)`.
   **Hard-parked.** Rounds h2, h4, h8, hp12. `FUN_081212c0` (probe: open, per-track type/scale/duration/fps, `NvEsInfo` fill, SPS flags,
-  `park/nv_es_probe.cc`): block layout and the case order match, 342 of 880 halfwords (no asm, default flags; `d->ntracks = 0` before `trk = 0`, `d->info` store order `fps`, `bitrate`, `bits`, `atype`, `vtype`, `case 0x6d703476` `d->type[0] = 0` before `slot = 0`; entire second half from SPS scan/video/audio/epilogue is byte-identical).
+  `park/nv_es_probe.cc`): block layout and the case order match, 321 of 880 halfwords (no asm, default flags; `d->ntracks = 0` before `trk = 0`, `d->info` store order `fps`, `bitrate`, `bits`, `atype`, `vtype`, `case 0x6d703476` `d->type[0] = 0` before `slot = 0`; entire second half from SPS scan/video/audio/epilogue is byte-identical).
   The original keeps `&dts` in r8 across `__udivdi3_i4` and the second sample count and spills `&rate[slot]`
   (frame 124); ours leaves `&dts` (pseudo 605: 3 refs, `floor_log2(3)=1`, length 92) unallocated and gives r8 to `&rate[slot]` (pseudo 365: 4 refs because `21.regmove` merges `0xa0` into it, `floor_log2(4)=2`, length 92), frame 120. Also `r = mp4_media_sample_count(media, &count)` breaks CSE's `nsamp = r` reuse so `r` no longer conflicts with `&dts` (matching original's `mov #0` for `nsamp = 0`), but `365` still beats `605` (226 vs 84 priority). Ruled out: `(dts+dur)` order, `s64 dts`, `u32 dur`, `uchar n`, `uint i`, `for (int i)`, `NvEsDmx::probe()`, `const d`, `if/else` instead of `switch`, all 32 `type`/`slot` case-order combos, `-fno-regmove` (613/864), `u64` casts, `expect` on loop `r`, `float *rp = &d->rate[slot]` before `nsamp` (gives frame 124 & 339/880 but spills `rp` before `mp4_media_sample_count` instead of after). No `__asm__ volatile ("")` position changes the frame; a
   `u64[1]`/`u64[2]` for the timestamps, a `float *` for the rate slot and a temp for the sum don't help. Also
@@ -1146,11 +1146,11 @@ they wait for a separate agent with a fresh approach.
   inline nvrm_find(id, dev)` returning the node or 0. The RM control senders (`nvrm_query.cc`, `nvrm_program.cc`) keep the
   pointers as `unsigned long long` and take the data address once in the alloc case and again after the `switch`.
 - Parked: `FUN_0815a4a0` (`park/nvrm_alloc.cc`, the resource-manager alloc): right size, calls, branches and stack
-  slots; registers and the order of a few loads in cases 9 to 11 differ. Reload picks its registers in rotation from the
+  slots; 192 halfwords differ, registers only (cases 9 to 11 stand in the order 11, 10, 9 in the source). Reload picks its registers in rotation from the
   set the whole function needs; the firmware's `clrt; movt r0; mov.l r0,@r8` in case 2 fits the set r0-r2, the draft
   also needs r3 for `cached |= ((*attr >> 25) & 3) == 1` and for `pg = addr - base` in case 6/13. A separate local for
   the first clears that one; about 140 type, order and one/two-step forms of `off`, `base` and `pg` do not clear the
-  second without changing the size, and neither do the case 9 to 11 orders.
+  second without changing the size.
 - `nvrm_open.cc`: the version struct's `c` takes the first `devctl`'s zero argument through an r9-pinned `zero`
   (the second `devctl` gets a plain `0`), and the version test reads the high word as `((int *)&v.a)[1]`.
 
@@ -2326,15 +2326,17 @@ they wait for a separate agent with a fresh approach.
   sp76, bytes per row sp80/84, planes sp88-96, pair row sp100, MBAFF strength pointers sp104/108, row sp112,
   strength pointers sp116/120, row ends sp124/128); ours is 128 and keeps more in registers.
   hp27: strict aliasing is 664 (from 667); a virtual base on `df_dblk`, strict or not, changes nothing.
-- Parked **Hard-parked.** `park/nv_h264_dblk_bs.cc` (0x81e9ca0, boundary strengths and alpha/beta/tc0 of one macroblock): instruction
-  count (1541), size, frame and every stack slot are the original's; 1288 halfwords differ, mostly registers. Left: (1) global
-  allocation gives `d` r14, the original r13: its priority is a hair (361610 to 363934) under the hoisted `(e & 2) << 2` of the left
-  loop, and `continue` in the top loop lifts it over the constant 1 too (r12). (2) The original stores `slice = -1` before the
-  `mode == 2` compare and still computes `&info[mb]` again after it. `if/else`, `?:` and a `switch` with `default` store it after
-  the compare; `slice = -1; if (mode == 2)` stores it before (and gives `d` r13) but cse then drops the second computation
-  (1537 instructions). `slice = -1; while (mode == 2) { ..; break; }` gives both, with 2 instructions too many elsewhere. (3) One
-  more reload of `&d->sub` for `field`, from which the reload registers rotate. About 900 combinations of arm order, `?:`, test order and
-  store order were compared.
+- Parked `park/nv_h264_dblk_bs.cc` (0x81e9ca0, boundary strengths and alpha/beta/tc0 of one macroblock): 104 halfwords differ (from 1288),
+  no asm, only caller-saved registers and the head of the left `e` loop; exact outside 0x19c-0x224, 0xa60-0xb3a, 0xb66-0xb92 and 0xcf0-0xd98. One
+  `f` and one `j` serve every loop, the tail included. Left are the renamer and reload order of the two left loops, the rest follows from them
+  (RTL order is 0xce0, 0xb60, 0x16e, 0xa60, 0x940). In the left `e` loop the two coefficient tests as separate arms give an exact body
+  and a wrong head (19), as one `||` nearly the right head (6) and `q`/`sh` swapped between r3 and r7. Sharing `sh` between the two left loops only
+  gives `mbt` r2 as in the original (loop 1 at 9 instead of 25), but shifts later names (131). `bool x = !field` is a dead read that
+  stands for something: without it 131 more differ. Tried without gain: `GE_BLK` as an inline function, helpers for the bit tests, two names each for
+  `q` and `sh`, statement order inside the arms, `on` forms.
+- Parked `park/nv_h264_dblk_bs_mbaff.cc` (0x81eb1a0, its MBAFF twin, 7488 bytes): first draft, 7512 bytes, 3483 halfwords differ, about 670 of
+  3744 register-blind. The luma edges are 48 bytes (`e[5]`), the chroma ones 52 (`f[3]`, `tc[3][4]`). The original clears `l[0]` before
+  `l[1]`, reads `aoff` before `boff` and has a frame 4 bytes larger. Next: the shared `f`, `j`, `q`, `sh` as above.
 - Parked `park/nv_h264_dblk_filter_mbaff.cc` (0x81ed680, the MBAFF twin of `nv_h264_dblk_filter_mb.cc`): six
   sections like 0x81ecee0, each with a mixed-edge part first (left edge: `e[(k & mask) == 0]` per row with
   alpha/beta from two 4-entry `int` arrays at sp0/sp16, swapped for chroma; top edge: `n` over both fields with
@@ -2347,7 +2349,8 @@ they wait for a separate agent with a fresh approach.
   r11 i, r12 beta, r13 alpha, r14 the callee, and has d, y, u, v, n, j, stride, half in slots sp32-sp60 (frame 232). Ours
   ranks d (830239) and j (692600) above `stride * 2` (361904), so both get registers and the frame is 272. The
   hoisted pair must outrank beta (1493839). With `-fno-gcse` d is spilled but the hoisted `tc` pointers go.
-  No change from `stride << 1`, `stride + stride`, `*const` parameters, `int` stride, `unsigned char fl`.
+  No change from `stride << 1`, `stride + stride`, `*const` parameters, `int` stride, `unsigned char fl`. A generic search reached
+  1981 only with dead stores of `alpha`, `beta` and `off`.
 - 0x81eb1a0 (7488 bytes) is the MBAFF twin of the parked 0x81e9ca0: it clears the 96-byte luma and 104-byte chroma
   edge structs at d+316 and d+412 and calls the motion-vector edge tests (0x81eae40 and others). Left in asm.
 

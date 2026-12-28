@@ -343,15 +343,6 @@ int nvrm_alloc(unsigned int op, int *msg, unsigned int size)
         if (nv_map_reg(c, (unsigned long long *)&msg[8], *(unsigned long long *)&msg[8], 0x10000, msg[2]))
             err = 1;
         break;
-    case 12:
-        c = nv_clidev_find(msg[0], msg[1]);
-        if (!c) {
-            err = 2;
-            break;
-        }
-        if (nv_map_reg(c, (unsigned long long *)&msg[6], *(unsigned long long *)&msg[6], 0x1000, msg[2]))
-            err = 1;
-        break;
     case 6:
     case 13: {
         unsigned long long *dst;
@@ -366,21 +357,21 @@ int nvrm_alloc(unsigned int op, int *msg, unsigned int size)
         switch (msg[2]) {
         case 1:
             handle = msg[7];
-            addr = msg[17];
             dst = (unsigned long long *)&msg[18];
+            addr = msg[17];
             limit = msg[20];
             break;
         case 2:
             handle = msg[7];
-            addr = msg[14];
             dst = (unsigned long long *)&msg[16];
+            addr = msg[14];
             limit = msg[18];
             break;
         case 6:
         case 14:
             handle = msg[7];
-            addr = msg[16];
             dst = (unsigned long long *)&msg[18];
+            addr = msg[16];
             limit = msg[20];
             break;
         case 10:
@@ -408,6 +399,15 @@ int nvrm_alloc(unsigned int op, int *msg, unsigned int size)
         }
         break;
     }
+    case 12:
+        c = nv_clidev_find(msg[0], msg[1]);
+        if (!c) {
+            err = 2;
+            break;
+        }
+        if (nv_map_reg(c, (unsigned long long *)&msg[6], *(unsigned long long *)&msg[6], 0x1000, msg[2]))
+            err = 1;
+        break;
     case 9:
     case 10:
     case 11: {
@@ -423,32 +423,32 @@ int nvrm_alloc(unsigned int op, int *msg, unsigned int size)
         unsigned long long off;
         nv_map *p;
         switch (op) {
-        case 9:
-            handle = msg[3];
-            f = 0;
-            dst = (unsigned long long *)&msg[4];
-            client = msg[0];
-            dev = msg[1];
-            len = msg[7] + 1;
-            kind = msg[2];
-            break;
-        case 10:
-            handle = msg[2];
-            f = msg[3];
-            zero = 1;
-            dst = (unsigned long long *)&msg[4];
-            client = msg[0];
-            dev = msg[1];
-            len = msg[6] + 1;
-            break;
         case 11:
+            client = msg[0];
+            dev = msg[1];
+            len = msg[5];
             handle = msg[2];
             f = msg[3];
             zero = 1;
             dst = (unsigned long long *)&msg[6];
+            break;
+        case 10:
+            len = msg[6] + 1;
             client = msg[0];
             dev = msg[1];
-            len = msg[5];
+            handle = msg[2];
+            dst = (unsigned long long *)&msg[4];
+            f = msg[3];
+            zero = 1;
+            break;
+        case 9:
+            handle = msg[3];
+            len = msg[7] + 1;
+            client = msg[0];
+            f = 0;
+            dev = msg[1];
+            dst = (unsigned long long *)&msg[4];
+            kind = msg[2];
             break;
         default:
             err = 1;
