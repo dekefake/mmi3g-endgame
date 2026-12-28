@@ -3251,11 +3251,6 @@ Differences are the number of instructions of the best draft that differ. The fl
 ## MOST modules (0x9392000-0x93a4800, `nav/mmi_most_*`)
 
 - `09396264` (`mostSearchPosition`): reduced to 142 lines (`out/sp_q1_if_rc.c`, `out/sp7_cnt_a.c` + `out/mmi_most_hdr/mmiMostOrder.h`, where `m_9300[16]` is `STmcPosition m_searchPosition; int m_searchDistance;`): `if (*step == 0) { distance = 0; heading = 0; } else { ... }` with `heading` before `distance` matches `distance` in `r5`, `heading` in `r6`, and the 236-byte frame, and `int count = list->m_amount;` before the `i` loop stops hoisting `15`. Remaining: `r9`/`r13` (`&owner->m_context`/`step` vs `0x6a1bc`), `add #38,r0`, `mov #0,r8` ahead of `initJob`, and `r13`/`r4`/`r8` in the station loop. Also ruled out: `short count`, `limit`, `ctx` local, `job.m_84`/`m_88` swap, `in = &stations`, `-fno-gcse`, `-fno-loop-optimize`.
-- `0939d7d0` (`mostSendPosition`): score 29. `int rc = 0;` declared first, `rc` stored into the kind and the street text, `rc = readFullName(city, cityName); if
-  (rc)` and `location` assigned behind `m_id` and `m_type` settle the registers. Left: `segment = 0` is stored from a zero of its own (`mov #0,r2`, ours takes
-  `rc`), and the last `mostSetEntry` gets a freshly computed address of `speed` instead of `r8`; the empty string needs `.LC0=0x09a22d44`. Ruled out: about
-  8,100 mixes of types, declaration orders and places of the two zeros and of the forms of the speed test, extra zero variables, pointer, array and struct
-  segments, a C++ build, `-frerun-cse-after-loop`, `-fno-gcse`, `-fstrict-aliasing`, `-O2`. Draft `out/keep/0939d7d0.c`.
 - `093914b4` (`CLwtSpellSearch::open`): the zeros are settled, one register pair is left. `int isDone = 0;` declared first and `m_isFinished = isDone;` ahead of
   `m_amount = 0; m_text[0] = 0; m_characters[1] = 0; position = 0;` give the zero of the shorts and of `m_isFinished` in `r3` and that of the text in `r2`
   (draft `out/keep/093914b4.cc`, score 107 because the pair moves everything). Left: `position` belongs in `r13` and the separator on the stack. `position` has

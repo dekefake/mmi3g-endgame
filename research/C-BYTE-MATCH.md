@@ -16292,3 +16292,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **`mov rX,rY; add #n` in the firmware, `add #n` on the register of the pointer in ours**: regmove merges the sum with a pointer that dies there. Give the pointer a
   use further down (an `"r"` input of an empty asm late in the function): it stays alive and the sum gets a register of its own (`sendAttributes`, 14 to 0). For any near miss
   a scan that puts `__asm__("")` or `"r"(variable)` ahead of each statement takes seconds and shows which reference or length is missing.
+- **An address the firmware computes afresh although a register still holds it**: the block began with a label when cse ran, and the join is gone only since jump threading. Write the test
+  as a value of its own: `int hasSpeed = read(...) == 0 && speed[0]; if (hasSpeed)`. The two jumps of `&&` fold into the same code, but cse forgets the address (`mostSendPosition`).
+- **A constant loaded a second time although a variable holds it**: `__asm__("" : "+r"(rc));` behind `int rc = 0;` hides the value from cse, so `segment = 0` gets a zero of its own.
