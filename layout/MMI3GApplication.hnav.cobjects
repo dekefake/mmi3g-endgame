@@ -4905,6 +4905,7 @@ split src/MMI3GApplication/xaclib/xacNoTurns.c
 split src/MMI3GApplication/xaclib/xacLaneRecord.c
 split src/MMI3GApplication/xaclib/xacLaneLinks.c
 split src/MMI3GApplication/xaclib/xacCacheVector.cc
+split src/MMI3GApplication/navcore/scout/scoutAttachLabel.c
 split src/MMI3GApplication/navcore/scout/scoutExpandLabel.c
 split src/MMI3GApplication/navcore/scout/scoutJoinTraffic.c
 split src/MMI3GApplication/navcore/scout/scoutOpenLabel.cc

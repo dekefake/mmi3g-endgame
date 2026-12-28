@@ -15779,3 +15779,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   displaced as an input of the same asm (`"r"(&count)`, twice if needed) to restore the order (`CWayFlagReader::append`, 3 to 0).
 - **`mov rX,r4; jsr; add #4,r15` where ours pops first** (a call after one with a stack argument): the pop is emitted with the next call, before its arguments. An
   argument that is already in its register comes ahead of it: `register T *object __asm__("r4") = message; object->send();` (`getFirstLevelSections`).
+- **An `extu.w` after a join that ours drops** (every arm sets 0 or 1, so combine knows the upper bits are clear): use an `int` for the arms, hide it at the join
+  (`__asm__("" : "+r"(flag));`) and convert it there (`value = (unsigned short)flag;`). An `__asm__("");` ahead of the conversion keeps the load
+  before it in place (`scoutAttachLabel`, 11 to 0 after 1,800 plain forms).

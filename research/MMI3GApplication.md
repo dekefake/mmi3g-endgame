@@ -3501,9 +3501,6 @@ Parked functions, with the best attempt and what was ruled out:
   loop, as if they were an inner loop's exit block. `int n = first(); while ((result < 0) & (n > 0)) { while (a && b) { if (...) result = 1;
   break; } n = next(); }` gives the rest. An early return next to it gives 18, `do ... while` 22. Only the entry branch is left: the firmware
   reaches the comparisons with a long jump.
-- Parked: `082492dc` (attaches a label to its parent, 11 of 196 with `-fno-if-conversion` and no `-fno-gcse`): each test sets a short 0 or 1 of its own (`bt.s; mov #1,r2; mov #0,r2; extu.w`).
-  `unsigned short` variables, nested `if`s, ternaries, inline helpers, C++ and `-fno-gcse` ruled out, and 1,800 combinations of them.
-  An assignment used as a value (`l->m_isPenalised = (x = p->m_flags & 4 ? 1 : ...)`) gets 7 of 196, with an `extu.w` in each arm instead of one after the join.
 - Parked: `08242074` (`scoutPassCosts`, passes a label's better costs to its branches, C, 7 of 377 with one register, or 10): only the choice of
   the next branch at the end of the loop differs. The firmware loads `label->m_children` into `r0`, copies it to `r1` for the search loop, and
   moves `r0` or the next branch into `r8` afterwards; ours has the first child in `r4` or `r12`. Settled: `nested` preset to 0 per iteration, set to the
