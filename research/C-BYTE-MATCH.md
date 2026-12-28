@@ -16771,3 +16771,17 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **`out[2 * i]`, `out[2 * i + 1]` with a loop test `cmp/pz` on the counter**: `2 * i` is a local of its own; written twice, the counter is eliminated and compared against an address.
 - **A long run of field initialisations in the wrong order**: list the store offsets of the original (follow the base registers), sort the assignments by them and compile; that matched a 139-statement constructor in one step where moving single statements had stalled.
 - **A field store through `@(r0,rn)` where ours forms a base register shared with the next store**: a pointer to the field, `int *mode = &s->sub.mode; *mode = 0;`; the two offsets then no longer share a base.
+- GCC 2.95 gcse table size (see the stack slot entry above): the arguments of an inline whose result is unused count as well, `maskEnd(i, decoder->lastCoef, ...);`
+  as a statement (`prvInverseQuantizeMidRate`). `cc1 -dG` prints the size: "Expression hash table (N buckets".
+- 2.95 `loop.c` compares threshold * savings * life with the loop's insn count, dead insns included: an invariant hoisted only in ours can need
+  a few more zero initialisers in the loop, not another expression.
+- 2.95: `const` on a parameter (`int *const barks`) marks its spill slot as unchanging, so the scheduler moves loads of it across stores. Try it when only
+  the order of stack loads and stores differs.
+- 2.95: a register that is free but not chosen points at a variable reused elsewhere: the first allocated pseudo opens a call-saved register, and
+  later ones prefer the opened ones. Using the loop variable of the main loop for a later loop too fixed a whole function.
+- 2.95: which operand of `ptr[i]` goes to `r0` follows the pointer flag: read the member into a named pointer first (`float *weights = channel->bandWeight;`)
+  when the firmware keeps the pointer in the other register.
+- 2.95: `for (...; i++, index++)` and a separate `index++;` in the body initialise the induction variables in a different order. `result = value - previous;`
+  before the store of `value` gives `mov; sub` instead of a `sub` in place.
+- 2.95: an `if`/`else` that sets a pointer or `NULL` ends the cse path where a preset `NULL` does not, so addresses after it are computed again.
+- Check the branch targets by hand once the listing matches: a diff that normalises them hides code on the wrong side of a join.
