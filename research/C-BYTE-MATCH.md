@@ -16304,3 +16304,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
   swapped: the block-local allocator compares references with lifetimes, so move what lies between definition and use. Start the first
   result before the second input is read (`left = x * c; y = ...; left -= y * s;`), or finish it with its conversion to `int` before
   the second one starts. Two copies of the same formula in one function may need different orders.
+- **The counter of a second loop swapped with a strength-reduced pointer**: the original reuses one function-level counter for both loops, which doubles its
+  references (`nv_vp1_dec_b8.cc`, 10 to 0 with `int k` for both).
+- **Two shift counts swapped, everything else equal**: the renamer serves the last computed one first, so the shifts were computed in the other order. Move one into the
+  store that uses it (`hdr->a = ((3 - k) << 4) | 3;` behind the other shift) and let `sched2` move it back up.
+- **Calls and arms agree but the arguments of a long call are computed in another order, and gcse shares addresses the original computes again**: the offsets were locals ahead of
+  the call, `off = y * pitch + x; p = src + ...; copy(d, base + off, ..., p, ...);`. Compare variants by a register-blind distance (`difflib` on the halfwords with
+  register fields masked): the raw count rose or stayed while that one fell from 296 to 80 to 10 (`nvma_yuv_surf_upload.cc`).
+- **A `switch` with only register names left, wrong from the first line of one arm on**: permute the arms first. The renamer's count runs through them in source order while the
+  output keeps its order, so nothing else shows it (`nvma_subpic_upload.cc`, 53 to 0 by putting the third case first, after twelve rounds on expressions).

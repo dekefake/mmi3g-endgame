@@ -1280,6 +1280,7 @@
 08147b00 src/io-media-nvidia/dsp_ipc_send.cc
 08147bc0 src/io-media-nvidia/dsp_ipc_close.cc
 08147c20 src/io-media-nvidia/nvma_yuv_surf_create.cc
+08147dc0 src/io-media-nvidia/nvma_yuv_surf_upload.cc
 081482e0 src/io-media-nvidia/nvma_yuv_surf_fill.cc
 08148520 src/io-media-nvidia/nvma_yuv_surf_size.cc
 08148640 src/io-media-nvidia/nvma_mixer_create.cc
@@ -1290,6 +1291,7 @@
 08149ae0 src/io-media-nvidia/nvma_mixer_push.cc
 08149c60 src/io-media-nvidia/nvma_subpic_create.cc
 08149d40 src/io-media-nvidia/nvma_subpic_palette.cc
+08149f40 src/io-media-nvidia/nvma_subpic_upload.cc
 0814a200 src/io-media-nvidia/nvma_subpic_destroy.cc
 0814a2e0 src/io-media-nvidia/nvma_surface_blit.cc
 0814a980 src/io-media-nvidia/nvma_surface_clear.cc
@@ -2445,6 +2447,7 @@
 08250160 src/io-media-nvidia/nv_vp1_dtor.cc
 08250400 src/io-media-nvidia/nv_vp1_dec_i.cc
 08250b80 src/io-media-nvidia/nv_vp1_dec_b.cc
+08250fe0 src/io-media-nvidia/nv_vp1_dec_b8.cc
 082514a0 src/io-media-nvidia/nv_vp1_flush.cc
 082515e0 src/io-media-nvidia/nv_vp1_get.cc
 08252240 src/io-media-nvidia/nv_vp1_set.cc

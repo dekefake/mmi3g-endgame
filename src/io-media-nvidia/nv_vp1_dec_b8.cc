@@ -128,16 +128,15 @@ void CNvH264PredVP1::dec_b8()
             fl |= 0x80;
     }
     for (k = 0; k < 4; k++) {
-int x = k & 1;
-int z = (3 - k) << 4;
-((hd_hdr *)c)->fl = fl;
-((hd_hdr *)c)->a = z | 3;
-unsigned char q = (k >> 1) << 7;
-int bx = x * 8;
-c[2] = q | bx;
-c[3] = slc->bqp8[k] + 1;
-*(short *)(c + 4) = slc->w;
-*(short *)(c + 6) = slc->h;
+        hd_hdr *hdr = (hd_hdr *)c;
+        hdr->fl = fl;
+        int x = (k & 1) * 8;
+        hdr->a = ((3 - k) << 4) | 3;
+        int y = (k & 2) << 6;
+        hdr->b = y | x;
+        hdr->qp = slc->bqp8[k] + 1;
+        hdr->w = slc->w;
+        hdr->h = slc->h;
         if ((mb->cbp8 >> k) & 1) {
             xf->scan8(slc->coef8[k], b, slc->lossless != 0);
         } else {
@@ -145,7 +144,7 @@ c[3] = slc->bqp8[k] + 1;
         }
         xf->dequant8(b, pps->qp[0], slc->scale8);
         xf->idct8(b);
-        m270->put8(b, &((short *)n)[q + bx], 16);
+        m270->put8(b, &((short *)n)[y + x], 16);
         c += 8;
     }
     ring[2].cnt += 4;
@@ -175,16 +174,16 @@ c[3] = slc->bqp8[k] + 1;
             z[2].s = 0;
             z[3].s = 0;
         }
-        for (int i = 0; i < 4; i++) {
-            int x = (i & 1) * 4;
-            int y = (i >> 1) * 4;
-            if ((mb->ac[c] >> i) & 1) {
-                xf->scan4(slc->coef[c * 4 + i], b4, slc->lossless != 0);
+        for (k = 0; k < 4; k++) {
+            int x = (k & 1) * 4;
+            int y = (k >> 1) * 4;
+            if ((mb->ac[c] >> k) & 1) {
+                xf->scan4(slc->coef[c * 4 + k], b4, slc->lossless != 0);
                 xf->dequant4(b4, pps->qp[1 + c], slc->scale4[1 + c]);
             } else {
                 hx_memset(b4, 0, 32);
             }
-            b4[0] = slc->dc[c * 4 + i];
+            b4[0] = slc->dc[c * 4 + k];
             xf->idct4(b4);
             int o = (y * 8 + x) * 2 + c;
             m270->put(b4, (short *)n + o, 16);
