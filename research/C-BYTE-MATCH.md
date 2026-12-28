@@ -16295,3 +16295,6 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 - **An address the firmware computes afresh although a register still holds it**: the block began with a label when cse ran, and the join is gone only since jump threading. Write the test
   as a value of its own: `int hasSpeed = read(...) == 0 && speed[0]; if (hasSpeed)`. The two jumps of `&&` fold into the same code, but cse forgets the address (`mostSendPosition`).
 - **A constant loaded a second time although a variable holds it**: `__asm__("" : "+r"(rc));` behind `int rc = 0;` hides the value from cse, so `segment = 0` gets a zero of its own.
+- **Two bytes loaded first and zero-extended only afterwards** (`mov.b @a,r3; mov.b @b,r1; extu.b r3,r3; extu.b r1,r1`): the loads are the sign extensions of `char` parameters of an inline
+  helper that casts them inside, `makeWord(char low, char high) { return (unsigned char)high << 8 | (unsigned char)low; }`. `unsigned char` parameters or references extend each byte
+  right behind its load. A member compared with the result needs a local of its own to be read ahead of the arguments (`CHBIpcDecoder::send`, 22 to 0 after 8,000 other mixes).

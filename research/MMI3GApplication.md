@@ -3318,12 +3318,6 @@ rotations, scales and every trace argument, of inline helpers for the tests and 
 
 MOST IPC decoder (`src/MMI3GApplication/most/CHBIpcDecoder.cc`), two members left:
 
-- `093c7d7c` `send`: 44 lines. The firmware loads both address bytes ahead of forming the field pointers, and 5 field pointers
-  swap registers. The allocation is not a `malloc` the compiler knows (byte 1 is loaded again after the store of byte 0).
-  Ruled out: the address as a local of any type, both comparison orders, order of the locals.
-  864 mixes of the type and order of the `deviceId` helper, field accessors and setters are ruled out too.
-  Score 28. Also ruled out: about 7,500 mixes with a two-byte class for the fields, put helpers, 123 forms of the address compare. The low byte of the address
-  is in `r3` in the firmware, the register of the whole address; loading it ahead of `m_nodeAddress` puts it in `r1`. Draft `out/keep/093c7d7c.cc`.
 
 IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 

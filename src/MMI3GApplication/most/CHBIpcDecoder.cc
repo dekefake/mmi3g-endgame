@@ -20,6 +20,7 @@ int ipcWaitException(unsigned handle, unsigned milliseconds);
 }
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
+void *hbMalloc(unsigned size) __asm__("FUN_0805e5e0");
 void hbSleep(int milliseconds) __asm__("FUN_08080784");
 const char *ipcDevicePrefix() __asm__("FUN_092176c4");
 void handleMostPacket(int deviceId, int fblock, int functionId, int operation, int length, const unsigned char *payload) __asm__("FUN_093719e8");
@@ -34,6 +35,16 @@ enum {
     EINTR = 4,
     EBADF = 9,
     ENOMEM = 12
+};
+
+struct SIpcMessageHeader {
+    unsigned char m_deviceId[2];
+    unsigned char m_fblock;
+    unsigned char m_instance;
+    unsigned char m_functionId[2];
+    unsigned char m_operation;
+    unsigned char m_length[2];
+    unsigned char m_data[1];
 };
 
 struct CGNalHeaderStream : CGNalStream {
@@ -82,6 +93,11 @@ static inline unsigned readWord(const unsigned char *&cursor)
     unsigned high = *cursor++;
     unsigned low = *cursor++;
     return low | (high << 8);
+}
+
+static inline unsigned short makeWord(char low, char high)
+{
+    return (unsigned char)high << 8 | (unsigned char)low;
 }
 
 static inline int isPresent(const void *data)
@@ -425,6 +441,42 @@ void CHBIpcDecoder::handleTransmitStatus(CGNalMessage *const message)
         unsigned char op = message->m_operation;
         trace.info(textTxStatus, dev, fb, inst, fn, op);
     }
+}
+
+int CHBIpcDecoder::send(const CGNalMessage &message)
+{
+    const CGNalStream &data = message.m_data;
+    int result = 0;
+    int priority = 0;
+    SIpcMessageHeader *frame = (SIpcMessageHeader *)hbMalloc(message.length() + 9);
+    if (frame) {
+        int nodeAddress = m_nodeAddress;
+        if (nodeAddress == makeWord(message.m_deviceId[1], message.m_deviceId[0])) {
+            frame->m_deviceId[0] = 0;
+            frame->m_deviceId[1] = 0;
+        } else {
+            frame->m_deviceId[0] = makeWord(message.m_deviceId[1], message.m_deviceId[0]) >> 8;
+            frame->m_deviceId[1] = message.m_deviceId[1];
+        }
+        frame->m_fblock = message.m_fblock;
+        frame->m_instance = message.m_instance;
+        frame->m_functionId[0] = message.functionId() >> 8;
+        frame->m_functionId[1] = message.m_functionId[1];
+        frame->m_operation = message.m_operation;
+        frame->m_length[0] = message.m_length[0];
+        frame->m_length[1] = message.m_length[1];
+        int length = message.length();
+        memcpy(frame->m_data, data.data(), length);
+        if (message.m_fblock <= 2)
+            priority = 1;
+        if (m_protocol.send(message.length() + 9, (unsigned char *)frame, priority) == 2) {
+            free(frame);
+            result = 1;
+        }
+    } else {
+        result = 1;
+    }
+    return result;
 }
 
 int CHBIpcDecoder::onReceived(int type, unsigned char size, const unsigned char *data)
