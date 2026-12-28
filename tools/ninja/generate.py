@@ -10,8 +10,8 @@ from component import Component, declare, python_tool
 from writer import Writer, save
 
 TOOLCHAIN = ["flake.nix", "flake.lock"] + sorted(sum(map(glob, ("nix/*", "qnx/libgcc/*", "qnx/crt/*", "qnx/slog/*")), []))
-IMAGES = {"ifs-root_41/": ("ifs:", "ifs-root/41/default/ifs-root.ifs"),
-          "efs-system_41/": ("efs:", "efs-system/41/default/efs-system.efs")}
+IMAGES = {"ifs": "ifs-root/41/default/ifs-root.ifs", "efs": "efs-system/41/default/efs-system.efs"}
+FOLDERS = {"ifs-root_41/": "ifs:", "efs-system_41/": "efs:"}
 
 
 def files(path, out):
@@ -47,11 +47,14 @@ def script_edge(ninja, fw, component, out, outputs, firmware):
                 script=script, dir="%s/%s" % (out, name), fw=fw)
 
 
-def image(orig):
-    for folder, (kind, path) in IMAGES.items():
-        if orig.startswith(folder):
-            return kind + orig[len(folder):], path
-    return None, None
+def packed_files(component, fw, place):
+    files, orig = component.get("files", {}), component.get("orig", "")
+    files = files(fw) if callable(files) else files
+    packed = {kind + orig[len(folder):]: "%s/%s" % (place, component["out"]) for folder, kind in FOLDERS.items()
+              if orig.startswith(folder)}
+    for path, output in files.items():
+        packed[path] = output if output.startswith("src/") else "%s/%s" % (place, output)
+    return packed
 
 
 def main():
@@ -77,6 +80,8 @@ def main():
         names.append(name)
         place = "%s/%s" % (out, name)
         outputs = ["%s/%s" % (place, o) for o in [component["out"]] + component.get("outs", "").split()]
+        contents = packed_files(component, fw, place)
+        outputs += [o for o in dict.fromkeys(contents.values()) if o not in outputs and not o.startswith("src/")]
         if "build" in component:
             component["build"](Component(ninja, folder, place, fw, settings, places.get(orig.partition("/")[2])))
             missing = [o for o in outputs if o not in ninja.outputs]
@@ -90,12 +95,10 @@ def main():
             ninja.build("verify", [name + "-verify"], outputs[:1], reason=shlex.quote(component.get("differs", "")),
                         orig=orig if orig.startswith("sdcard/") else settings["FW_TREE"] + orig)
             verified.append(name)
-        target, holder = image(orig)
-        if target:
-            packed.append("%s=%s" % (target, outputs[0]))
-            if "differs" in component:
-                differs.append("%s/%s=%s" % (settings["FW_MU"], holder, name))
-        packed += ["%s=%s/%s" % (path, place, output) for path, output in component.get("files", {}).items()]
+        packed += ["%s=%s" % pair for pair in contents.items()]
+        if "differs" in component:
+            kinds = {path.partition(":")[0].rstrip("+") for path in contents}
+            differs += ["%s/%s=%s" % (settings["FW_MU"], IMAGES[kind], name) for kind in kinds]
     ninja.build("phony", ["all"], built)
     ninja.build("phony", ["verify"], [name + "-verify" for name in verified])
     save(out + "/build.ninja", ninja.lines)

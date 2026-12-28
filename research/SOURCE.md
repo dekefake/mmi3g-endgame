@@ -152,9 +152,9 @@ order, and the stamp mkifs and `usemsg` left on the file. The last step has to b
 | `out` | the built file, in `out/build-<fw>/<name>/` |
 | `orig` | the file it rebuilds, relative to the firmware's tree: `<name>-verify` checks it against the sums file, and `make fw` packs it when it is in ifs-root or efs-system |
 | `outs` | more files other components or the update use |
-| `files` | `{"ifs:<path>": "<output>"}`, outputs `make fw` packs besides `orig` |
+| `files` | `{"ifs:<path>": "<output>"}`, what `make fw` packs besides `orig`: an output, or a file under `src/`; `efs+:<path>` for one the stock image lacks. A function of the firmware when the firmwares differ. Its outputs need no `outs` |
 | `fw` | the firmwares it applies to, when not all |
-| `differs` | why the built file is not byte-identical, when it can't be |
+| `differs` | why the built files are not byte-identical, when they can't be |
 | `name` | the component's name, when it isn't the folder's |
 
 Paths are relative to the component's folder, or start with `src/`, `layout/`, `qnx/`, `out/` or `.cache/`. Steps return the
