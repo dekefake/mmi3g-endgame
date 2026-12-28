@@ -9888,15 +9888,3 @@ L2:
     return FUN_0807e414(a0);
 }
 
-int f_093b853c(int a0) __asm__("FUN_093b853c");
-int f_093b853c(int a0)
-{
-    int t1;
-    t1 = FUN_093b7818(39);
-    if ((t1 == 0))
-        goto L2;
-    return FUN_093b6eb8(a0);
-L2:
-    return FUN_093b6fb0();
-}
-

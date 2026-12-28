@@ -1,0 +1,166 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-omit-frame-pointer -fno-rerun-cse-after-loop */
+#include "mhp.h"
+
+extern int netReporting __asm__("d_09a6062c");
+extern int netFirstRound __asm__("d_09a60630");
+
+void netSetReady(byte kind, word parts)
+{
+    switch (kind) {
+    case 2: {
+        word before;
+        int initialised;
+
+        lockEnter(8);
+        initialised = netService.initialised;
+        before = netService.ready;
+        netService.ready |= parts;
+        parts = netService.ready;
+        lockLeave(8);
+        if (before != parts) {
+            if (initialised == 0 && (parts & 3) == 3) {
+                lockEnter(8);
+                netService.initialised = 1;
+                lockLeave(8);
+            }
+            if ((parts & 39) == 39)
+                netSetEvent(1);
+        }
+        break;
+    }
+    case 1:
+        lockEnter(8);
+        netService.done |= parts;
+        lockLeave(8);
+        break;
+    }
+}
+
+int netIsReady(word parts)
+{
+    int result = 0;
+
+    lockEnter(8);
+    if ((netService.ready & parts) == parts)
+        result = 1;
+    lockLeave(8);
+    return result;
+}
+
+void netReport(word code)
+{
+    if (code == 0xc301) {
+        netReporting = 1;
+        netSetEvent(64);
+    }
+    if (netReporting != 0 && (code == 0xc304 || code == 0x8300)) {
+        if (code == 0x8300)
+            netReporting = 0;
+    } else if (netService.config.report != 0) {
+        netService.config.report(code);
+    }
+}
+
+void netStartMhp(void)
+{
+    if (netService.mhpStarted == 0) {
+        netService.mhpStarted = 1;
+        mhpInit();
+    }
+}
+
+void netFill(byte *output, byte value, int count)
+{
+    while (count--)
+        *output++ = value;
+}
+
+int netReset(void)
+{
+    byte status;
+
+    lockEnter(7);
+    netService.m_8 = 0;
+    lockLeave(7);
+    lockEnter(9);
+    netService.timeLeft = 0;
+    lockLeave(9);
+    lockEnter(8);
+    netService.m_36 = 0xee;
+    netFill(netService.m_37, 0xee, 3);
+    netFill(netService.m_40, 0xee, 3);
+    netFill(netService.m_47, 0xee, 3);
+    netFill(netService.m_50, 0xee, 3);
+    netService.mask = 0x3fffff;
+    netService.m_60 = 0xeeee;
+    lockLeave(8);
+    lockEnter(8);
+    status = netService.status;
+    netService.status = 0;
+    netService.m_120 = 0;
+    lockLeave(8);
+    if (status != 255)
+        netReport(0x8300);
+    netSetReady(1, 4);
+    netSetReady(2, 4);
+    return 0;
+}
+
+void mhpServiceRequest(word events)
+{
+    lockEnter(7);
+    netService.changes |= 0x4000;
+    lockLeave(7);
+    netSetEvent(256);
+}
+
+void mhpTransmitTimeout(void)
+{
+    lockEnter(7);
+    netService.changes |= 2;
+    lockLeave(7);
+    netSetEvent(256);
+}
+
+void mhpReceiveTimeout(void)
+{
+    lockEnter(7);
+    netService.changes |= 8;
+    lockLeave(7);
+    netSetEvent(256);
+}
+
+byte netStatus(void)
+{
+    byte status;
+
+    lockEnter(8);
+    status = netService.status;
+    lockLeave(8);
+    return status;
+}
+
+NetConfig *netDefaults(void)
+{
+    NetConfig *config = &netService.config;
+
+    netFill((byte *)config, 0, 120);
+    config->interval = 500;
+    config->m_38 = 0xffff;
+    config->m_40 = 2;
+    config->rounds = 1;
+    config->m_68 = 0;
+    config->m_69 = 0;
+    config->m_70 = 0;
+    config->retries = 4;
+    config->receive.limit = 1;
+    return config;
+}
+
+void netStatusChanged(void)
+{
+    lockEnter(7);
+    netService.changes |= 1;
+    lockLeave(7);
+    netSetEvent(256);
+}

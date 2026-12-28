@@ -4,13 +4,6 @@
 #include "netservices.h"
 
 typedef struct {
-    byte *data;
-    word length;
-    byte target[2];
-    byte type;
-} Message;
-
-typedef struct {
     word address;
     byte fblock;
     byte instance;
@@ -74,9 +67,9 @@ typedef struct {
     byte flowControl;
     byte priority;
     byte m_17;
-    word rate;
+    word frameSize;
     void *(*allocate)(int event, void *receive);
-    word maximumRate;
+    word bufferSize;
     byte allocateMode;
     byte segment;
     word blocks;
@@ -121,17 +114,7 @@ typedef struct {
     byte control;
 } MhpReceiveFrame;
 
-typedef struct {
-    byte *data;
-    word length;
-    word m_6;
-    byte source[2];
-} ReceivedMessage;
-
 #define MHP_CONNECTIONS 4
-
-Message *messageAllocate(word size) __asm__("FUN_093b6c90");
-void messageSend(Message *message) __asm__("FUN_093b6cfc");
 
 extern word mhpTransmitBits[16] __asm__("d_09da9e84");
 extern byte *mhpRepeatInput __asm__("d_09da9ea4");
@@ -185,6 +168,7 @@ MhpTransmit *mhpTransmitOpen(const MhpHeader *header) __asm__("FUN_093b8904");
 void mhpTransmitStart(MhpTransmit *transmit) __asm__("FUN_093b89b4");
 void mhpTransmitRestart(MhpTransmit *transmit) __asm__("FUN_093b8a2c");
 void mhpTransmitNext(void) __asm__("FUN_093b8a40");
+void mhpTransmitUnblock(void) __asm__("FUN_093b8a70");
 word mhpTransmitPrepare(MhpTransmit *transmit) __asm__("FUN_093b8a90");
 void mhpTransmitSendFailed(MhpTransmit *transmit) __asm__("FUN_093b8b60");
 void mhpTransmitBlockEnd(void) __asm__("FUN_093b8bac");
@@ -242,12 +226,15 @@ void mhpReceiveNext(void) __asm__("FUN_093bb7ec");
 byte mhpReceiveMissing(byte *output, byte limit) __asm__("FUN_093bb81c");
 void mhpReceiveService(void) __asm__("FUN_093bb8c4");
 
+word mhpService(word changes) __asm__("FUN_093bc16c");
+void mhpReceiveSetBuffer(byte mode, void *(*allocate)(int event, void *receive), word size) __asm__("FUN_093bc220");
+
 int mhpTransmitStatus(int status, MhpTransmit *transmit) __asm__("FUN_093c8aec");
 int mhpTransmitTrace(int status, const MhpTransmit *transmit) __asm__("FUN_093c8e7c");
 void mhpReceiveStatus(int status, MhpReceive *receive) __asm__("FUN_093c91dc");
 int mhpReceiveTrace(int status, const MhpReceive *receive) __asm__("FUN_093c9454");
 int mhpReceiveAccept(MhpReceive *receive) __asm__("FUN_093c9784");
-int mhpTransmitRateReached(MhpTransmit *transmit) __asm__("FUN_093c97d0");
+int mhpTransmitDelay(word count, MhpTransmit *transmit) __asm__("FUN_093c97d0");
 word mhpTransmitRate(int blockSize, int rate, word blocks, MhpTransmit *transmit) __asm__("FUN_093c97f0");
 void mhpFrameSent(byte state, MhpTransmitFrame *frame) __asm__("FUN_093c983c");
 void mhpFrameReceived(MhpReceiveFrame *frame) __asm__("FUN_093c997c");

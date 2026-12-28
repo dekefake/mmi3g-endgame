@@ -1728,7 +1728,7 @@ Parked:
 
 ## Hand2
 
-- Matched (about 480, `leaf/hand2/h2_a`..`h2_x`): clusters of near-miss functions from the high range grouped by normalized lift text, one hand-written C template per cluster, bulk-checked.
+- Matched (about 480, `leaf/hand2/h2_c`..`h2_x`): clusters of near-miss functions from the high range grouped by normalized lift text, one hand-written C template per cluster, bulk-checked.
 - Parked: families whose only difference is `bt` against `bt.s` delay-slot filling (reorg liveness at the branch target); the 70-halfword `FUN_09213614`/`FUN_090001a0` family (two-arg `FUN_0809e120` and three-arg `FUN_0809b69c` calls through r8/r9 with frame pointer) was not written.
 - Overlap: functions may also be defined by the ns3 and hand branches; drop duplicates at merge.
 

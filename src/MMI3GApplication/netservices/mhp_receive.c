@@ -87,7 +87,7 @@ void mhpHandleStart(void)
         return;
     receive->type = mhpReceiveFrame.type;
     receive->header.address = (mhpReceiveFrame.source[0] << 8) + mhpReceiveFrame.source[1];
-    receive->rate = (mhpReceiveFrame.data[2] << 8) + mhpReceiveFrame.data[3];
+    receive->frameSize = (mhpReceiveFrame.data[2] << 8) + mhpReceiveFrame.data[3];
     if (mhpReceiveFrame.size <= 4)
         receive->acknowledgeMode = 0;
     else
