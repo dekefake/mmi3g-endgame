@@ -11586,6 +11586,7 @@ split src/MMI3GApplication/mapviewer/CGSceneryTile_move.cc
 split src/MMI3GApplication/nav/swapSensorTelegram.cc
 split src/MMI3GApplication/mapviewer/CGSceneryTile_scale.cc
 split src/MMI3GApplication/mapviewer/CGInterleavedSoarTerrain_fillArray.cc
+09354c80 src/MMI3GApplication/mapviewer/CGInterleavedSoarTerrain_getHeight.cc .rodata=09a14dbc
 split src/MMI3GApplication/mapviewer/CGInterleavedSoarTerrain_getError.cc
 split src/MMI3GApplication/navcore/acbs/sortEntries.c
 split src/MMI3GApplication/lwt/CLwtLanguageList_load.cc
