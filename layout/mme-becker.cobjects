@@ -505,6 +505,12 @@
 08133960 src/gracenote/init.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnsys_init_local_updates,gnsys_shutdown_local_updates
 081342c0 src/gracenote/gninit_check_index_crc.c -gcc=2.95 -qnx -O -fno-delayed-branch
 081342e0 src/gracenote/xmltag.c .rodata=081fb24c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=GetXMLTagAttrCount,GetXMLTagAttrName,GetXMLTagAttrValue,GetXMLSubTagCount,GetXMLSubTag,GetXMLSiblingTag,AddXMLSubTag,GetXMLTagData,GetXMLTagName,SetMapXMLTagName,SetMapXMLAttrName,SetMapXMLAttrValue,FUN_08135620,FUN_08135640,FUN_08135660,gn_bufcmp
+08135880 src/gracenote/gnolu_query_availability.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnolu_query_availability,gnolu_initialize
+08135bc0 src/gracenote/gnolu_shutdown.c .rodata=081fb274 -gcc=2.95 -qnx -O -fno-delayed-branch
+08136400 src/gracenote/olu_init_http_request.c .rodata=081fb288 -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=_search_open_olcs,gnolu_cancel_lookup
+08136de0 src/gracenote/olu.c .rodata=081fb31c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=gnolu_get_link_data,gnolu_get_album_data,gnolu_set_pop_params,gnolu_set_list_params,gnolu_get_last_lookup_type,gnolu_get_dvd_video_match_by_index,gnolu_select_dvd_video_match_by_index,FUN_08138480
+08138680 src/gracenote/olu_reset.c -gcc=2.95 -qnx -O -fno-delayed-branch
+08138980 src/gracenote/olu_free_validation.c -gcc=2.95 -qnx -O -fno-delayed-branch
 081389c0 src/gracenote/xmlparse.c -gcc=2.95 -qnx -O -fno-delayed-branch -leaf=FUN_08138b20
 08138c80 src/gracenote/is_name_char.c -gcc=2.95 -qnx -O -fno-delayed-branch
 08139340 src/gracenote/decode_entity.c -gcc=2.95 -qnx -O -fno-delayed-branch

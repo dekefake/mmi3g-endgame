@@ -1018,8 +1018,8 @@ gn_error gnsys_recover_db(gn_uint32 selector, gn_edb_cfg *cfg);
 gn_error gnsys_reset_db(gn_uint32 selector, gn_edb_cfg *cfg);
 gn_error gnsys_revert_db(gn_uint32 selector, gn_edb_cfg *cfg);
 struct gnolu_handle *gnolu_get_handle(gn_uint32 selector);
-gn_error gnolu_close_olc(struct gnolu_handle *olc);
-gn_error gnolu_shutdown(void);
+gn_error gnolu_close_olc(void *handle);
+void gnolu_shutdown(void);
 gn_error gncachex_query_availability(gn_uint32 *features);
 gn_error gncachex_initialize(void);
 gn_error gncachex_shutdown(void);
@@ -1546,9 +1546,9 @@ gn_error convert_toc_string_to_array(const gn_char *text, gn_toc *toc);
 gn_error edb_im_revert_db(gn_edbim_state *state);
 gn_error edb_im_backup_db(gn_edbim_state *state);
 gn_error gnllu_get_album_data(void *handle, xml_tag **xml);
-gn_error gnolu_get_album_data(struct gnolu_handle *handle, xml_tag **xml);
-gn_error gnolu_get_pop_data(struct gnolu_handle *handle, xml_tag **xml);
-gn_error gnolu_get_link_data(struct gnolu_handle *handle, xml_tag **xml);
+gn_error gnolu_get_album_data(void *handle, xml_tag **xml);
+gn_error gnolu_get_pop_data(void *handle, xml_tag **xml);
+gn_error gnolu_get_link_data(void *handle, xml_tag **xml);
 void edb_im_set_update_state(gn_edbim_state *state, gn_uint16 update_state);
 gn_error db_free_iterator(db_t db, db_iterator *iterator);
 gn_error db_iterate_next(db_t db, db_iterator *iterator, db_record **record);
@@ -1708,5 +1708,152 @@ extern gnconf_param gnconf_params[] __asm__("d_082296bc");
 
 gn_error gnconf_set_str(const gn_char *name, const gn_char *value);
 gn_char *gnfs_readln(gn_handle fd, gn_char *buf, int size);
+
+typedef struct gn_olu_cfg {
+    gn_char url[255];
+    gn_bool url_set;
+    gn_char user[32];
+    gn_bool user_set;
+    gn_char password[32];
+    gn_bool password_set;
+    void *callback;
+    gn_bool callback_set;
+    void *callback_data;
+    gn_bool callback_data_set;
+    int connect_timeout;
+    gn_bool connect_timeout_set;
+    int transfer_timeout;
+    gn_bool transfer_timeout_set;
+    gn_char registration_path[260];
+    gn_bool registration_path_set;
+    gn_char proxy[255];
+    gn_bool proxy_set;
+} gn_olu_cfg;
+
+typedef struct gn_gcsp_headers {
+    gn_char *protocol;
+    gn_char *version;
+    gn_char *compression;
+    gn_char *spare[2];
+    gn_char *encryption;
+    gn_char *spare2[3];
+    gn_char *response_encryption;
+    gn_char *spare3[4];
+} gn_gcsp_headers;
+
+typedef struct gn_http_request {
+    gn_char *method;
+    gn_char *spare[2];
+    gn_char *proxy;
+    gn_uint16 proxy_port;
+    gn_char *user_agent;
+    gn_char *content_type;
+    gn_char *spare2;
+    gn_char *url;
+} gn_http_request;
+
+typedef struct gnolu_handle {
+    struct gnolu_handle *next;
+    gn_uint32 selector;
+    gn_olu_cfg cfg;
+    gn_gcsp_headers *headers;
+    struct gn_validation *validation;
+    gn_char *registration_path;
+    int spare;
+    gn_bool lists_enabled;
+    xml_tag *responses;
+    xml_tag *requests;
+    gn_uint8 lookup_type;
+    int *dvd_matches;
+    xml_tag *response;
+    xml_tag *album;
+    void *spare2;
+    gn_bool link_enabled;
+    gn_char *link_source;
+    gn_char *link_data;
+    xml_tag *link;
+    gn_bool pop_enabled;
+    xml_tag *pop;
+    gn_char *filter_id;
+    gn_char *filter_tag;
+    gn_char *match_id;
+    gn_char *match_tag;
+    gn_char *match_title;
+    gn_char *spare3[2];
+    gn_http_request *http_request;
+    gn_gcsp_headers *response_headers;
+    struct gn_validation *response_validation;
+    xml_tag *error;
+} gnolu_handle;
+
+typedef struct gn_olu_error_info {
+    gn_char *code;
+    gn_char *message;
+    gn_char *retry;
+} gn_olu_error_info;
+
+#define GN_OLU_CD 1
+#define GN_OLU_DVD 2
+#define GN_SELECTOR_LINK 0x404001
+
+extern gn_bool gnolu_initialized __asm__("d_08228ea0");
+extern gnolu_handle *open_olcs __asm__("d_08228ea4");
+extern gn_bool override_set __asm__("d_08228ea8");
+extern gn_bool override_unstored __asm__("d_08228ea9");
+extern gn_char *override_client_id __asm__("d_08228eac");
+extern gn_char *override_client_tag __asm__("d_08228eb0");
+extern gn_char *override_user_id __asm__("d_08228eb4");
+extern gn_char *override_user_tag __asm__("d_08228eb8");
+extern gn_char *override_version __asm__("d_08228ebc");
+extern gn_uint32 last_olc_selector __asm__("d_08228ec0");
+
+int gn_strcmp(const gn_char *a, const gn_char *b);
+gnolu_handle *_search_open_olcs(gn_uint32 selector);
+gn_error _release_olc_handle(gnolu_handle *olc);
+gn_error olu_register(void *handle) __asm__("FUN_08135f20");
+gn_error olu_init_http_request(void *handle) __asm__("FUN_08136400");
+gn_error olu_init_headers(void *handle) __asm__("FUN_08136560");
+gn_error olu_set_cfg(void *handle, const gn_olu_cfg *cfg) __asm__("FUN_081368e0");
+gn_error olu_build_url(void *handle, const gn_char *service, const gn_char *command) __asm__("FUN_08136ce0");
+int olu_match_type(int status) __asm__("FUN_08138480");
+gn_error olu_reset(void *handle) __asm__("FUN_08138680");
+gn_error olu_finish(void *handle) __asm__("FUN_08138800");
+gn_error olu_free_validation(struct gn_validation **validation) __asm__("FUN_08138980");
+gn_error gnolu_open_olc(gn_uint32 selector, const gn_olu_cfg *cfg, gnolu_handle **handle);
+gn_error gnolu_get_last_lookup_type(void *handle, gn_uint8 *type);
+gn_error gnolu_fetch_lists(void *handle, const gn_uint32 *lists, gn_uint32 count, gn_bool force);
+void uXMLSmartDisposeElement(xml_element **element);
+gn_error gn_GCSP_destroy_headers(gn_gcsp_headers *headers);
+gn_error gn_GCSP_destroy_HTTP_req(gn_http_request *request);
+gn_error gn_GCSP_destroy_validation(struct gn_validation *validation);
+gn_error gn_GCSP_destroy_dvd_video_matches(int **matches);
+gn_error gn_GCSP_copy_GCSP_header(gn_gcsp_headers **copy, gn_gcsp_headers *headers);
+gn_error gn_GCSP_copy_validation(struct gn_validation **copy, struct gn_validation *validation);
+gn_error gn_GCSP_new_XML_requests(xml_tag **requests);
+gn_error gn_GCSP_HELLO_transact(gn_http_request *request, gn_gcsp_headers *headers, struct gn_validation *validation,
+                                xml_tag *requests, xml_tag **responses);
+gn_error gn_GCSP_new_ALBUM_LOOKUP_XML_TOC_request(int unused, xml_tag *requests, const gn_char *key, const gn_char *toc,
+                                                  const gn_char *detail);
+gn_error gn_GCSP_new_ALBUM_LOOKUP_XML_FINGERPRINT_request(int unused, xml_tag *requests, const gn_char *key, const gn_char *id,
+                                                          const gn_char *tag, const gn_char *detail);
+gn_error gn_GCSP_new_ALBUM_LOOKUP_XML_TUID_request(int unused, xml_tag *requests, const gn_char *key, const gn_char *id,
+                                                   const gn_char *tag, const gn_char *detail);
+gn_error gn_GCSP_new_DVD_LOOKUP_XML_TUID_request(int unused, xml_tag *requests, const gn_char *key, const gn_char *id,
+                                                 const gn_char *tag, const gn_char *detail);
+gn_error gn_GCSP_new_DVD_LOOKUP_XML_MEDIAID_request(int unused, xml_tag *requests, const gn_char *key, const gn_char *id,
+                                                    const gn_char *type, const gn_char *group, const gn_char *spare,
+                                                    const gn_char *detail);
+gn_error gn_GCSP_new_POPULARITY_XML_request(int unused, xml_tag *requests, const gn_char *key, const gn_char *id,
+                                            const gn_char *tag, const gn_char *spare, const gn_char *detail);
+gn_error gn_GCSP_new_LINK_XML_request(int unused, xml_tag *requests, const gn_char *key, const gn_char *id, const gn_char *tag,
+                                      const gn_char *content, const gn_char *source, const gn_char *data);
+gn_error gn_GCSP_get_album_match_count(xml_element *response, gn_int32 *count);
+gn_error gn_GCSP_get_album_match(xml_tag *response, int index, xml_tag **album, gn_char **id, gn_char **tag, gn_char **title,
+                                 gn_char **parent_id, gn_char **parent_tag);
+gn_error gn_GCSP_get_album_match_by_tui(xml_tag *response, const gn_char *id, const gn_char *tag, xml_tag **album);
+gn_error gn_GCSP_convert_all_dvd_video_sets(xml_tag *response, int **matches);
+gn_error gn_GCSP_DVD_LINK_LOOKUP(gn_http_request *request, gn_gcsp_headers *headers, struct gn_validation *validation,
+                                 const gn_char *id, const gn_char *tag, const gn_char *content, const gn_char *source,
+                                 xml_tag **result, int *status);
 
 #endif
