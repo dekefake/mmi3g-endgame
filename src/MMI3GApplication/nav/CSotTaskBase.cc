@@ -6,6 +6,7 @@
 struct CSotTaskBaseMember4 {
     CSotTaskBaseMember4();
     int m_0;
+    int m_4;
 };
 
 class CSotTaskBase {
@@ -18,5 +19,10 @@ private:
 };
 
 CSotTaskBase::CSotTaskBase()
+{
+}
+
+CSotTaskBaseMember4::CSotTaskBaseMember4()
+    : m_0(0), m_4(0)
 {
 }

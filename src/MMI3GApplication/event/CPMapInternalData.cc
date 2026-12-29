@@ -4,8 +4,20 @@
 class CPMapInternalData {
 public:
     ~CPMapInternalData();
+    void set(int b, int c) __asm__("FUN_0856d65e");
+
+private:
+    int m_0;
+    int m_pad4;
+    int m_8;
 };
 
 CPMapInternalData::~CPMapInternalData()
 {
+}
+
+void CPMapInternalData::set(int b, int c)
+{
+    m_0 = b;
+    m_8 = c;
 }

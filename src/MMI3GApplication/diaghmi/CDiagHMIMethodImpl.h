@@ -159,6 +159,7 @@ public:
     ~CRequestQueue();
     void append(CRequest *request) __asm__("FUN_088c84c8");
     CRequest *remove() __asm__("FUN_088c8374");
+    void noop() __asm__("FUN_088c7e46");
     int count() const { return m_count; }
 
     int m_count;
@@ -169,6 +170,7 @@ public:
 struct SMethodQueue {
     SMethodQueue(const int &method, const CRequestQueue &queue);
     SMethodQueue &operator=(const SMethodQueue &other) __asm__("FUN_088ca044");
+    void noop() __asm__("FUN_088c83dc");
 
     int m_method;
     CRequestQueue m_queue;

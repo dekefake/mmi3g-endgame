@@ -100,16 +100,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_0926387c");
 };
 
-class CMapviewerNosibBase_10 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_092a3c70");
-};
-
-class CMapviewerNosibForwarder_11 : public CMapviewerNosibBase_10 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_092a48a4");
-};
-
 class CMapviewerNosibBase_12 {
 public:
     void call(int b, int c, int d) __asm__("FUN_092afc70");
@@ -257,11 +247,6 @@ void CMapviewerNosibForwarder_9::forward(int b, int c, int d)
 void CMapviewerNosibForwarder_10::forward(int b, int c, int d)
 {
     CGCollector::destroy(b, c, d);
-}
-
-void CMapviewerNosibForwarder_11::forward(int b, int c, int d)
-{
-    CMapviewerNosibBase_10::call(b, c, d);
 }
 
 void CMapviewerNosibForwarder_13::forward(int b, int c, int d)

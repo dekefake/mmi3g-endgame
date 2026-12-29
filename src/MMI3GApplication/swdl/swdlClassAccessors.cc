@@ -34,15 +34,6 @@ private:
     int m_4;
 };
 
-class SSwdlData_6 {
-public:
-    void *addr4() __asm__("FUN_08624368");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
 class CASWDLFileCopyThread {
 public:
     int get4() const __asm__("FUN_0863cb40");
@@ -183,14 +174,6 @@ private:
     int m_4;
 };
 
-class SSwdlRecord_2 {
-public:
-    int get0() const __asm__("FUN_08695510");
-
-private:
-    int m_0;
-};
-
 class E086979e4 {
 public:
     void set0(int value) __asm__("FUN_08695620");
@@ -288,15 +271,6 @@ public:
     CCOMData *self() __asm__("FUN_086d87b4");
 };
 
-class SSwdlData_12 {
-public:
-    int get84() const __asm__("FUN_086d8f7c");
-
-private:
-    int m_pad0[21];
-    int m_84;
-};
-
 class E086e02f0 {
 public:
     int get4() const __asm__("FUN_086df6f4");
@@ -389,15 +363,6 @@ private:
     int m_0;
 };
 
-class SSwdlData_15 {
-public:
-    void *addr4416() __asm__("FUN_08766580");
-
-private:
-    int m_pad0[1104];
-    int m_4416;
-};
-
 class CSPHOnOffNotificationAttributes {
 public:
     void reset0() __asm__("FUN_08768f12");
@@ -481,11 +446,6 @@ void CSPSwdlConfigNotificationAttributes::reset0()
 }
 
 void *SSwdlData_3::addr4()
-{
-    return &m_4;
-}
-
-void *SSwdlData_6::addr4()
 {
     return &m_4;
 }
@@ -597,11 +557,6 @@ int E08694430::get4_2() const
     return m_4;
 }
 
-int SSwdlRecord_2::get0() const
-{
-    return m_0;
-}
-
 void E086979e4::set0(int value)
 {
     m_0 = value;
@@ -669,11 +624,6 @@ void SSwdlPairEntry::noop()
 CCOMData *CCOMData::self()
 {
     return this;
-}
-
-int SSwdlData_12::get84() const
-{
-    return m_84;
 }
 
 int E086e02f0::get4() const
@@ -744,11 +694,6 @@ void CSwdlConnectionInfo::noop()
 void CSPHSwdlProgressNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-void *SSwdlData_15::addr4416()
-{
-    return &m_4416;
 }
 
 void CSPHOnOffNotificationAttributes::reset0()

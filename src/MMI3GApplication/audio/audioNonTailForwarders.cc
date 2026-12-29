@@ -10,16 +10,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_0807cc38");
 };
 
-class CAudioNosibBase_2 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_0807cc38");
-};
-
-class CAudioNosibForwarder_2 : public CAudioNosibBase_2 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_0807cc50");
-};
-
 class CAudioNosibBase_4 {
 public:
     void call(int b, int c, int d) __asm__("FUN_085d58f8");
@@ -52,11 +42,6 @@ public:
 void CAudioNosibForwarder::forward(int b, int c, int d)
 {
     CAudioNosibBase::call(b, c, d);
-}
-
-void CAudioNosibForwarder_2::forward(int b, int c, int d)
-{
-    CAudioNosibBase_2::call(b, c, d);
 }
 
 void CAudioNosibForwarder_4::forward(int b, int c, int d)

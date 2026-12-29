@@ -22,9 +22,12 @@ public:
     unsigned char angleTo(short heading) const __asm__("FUN_0828b0c4");
     unsigned char angleTo(const SSegmentPart &other) const __asm__("FUN_0828b0f4");
     int id() const __asm__("FUN_082943ec");
+    signed char get54() const __asm__("FUN_082e86c8");
 
 private:
     int m_id;
+    char m_pad4[50];
+    signed char m_54;
 };
 
 class CLaneAngles {
@@ -369,4 +372,9 @@ SRouteLane &CRouteCorridor::lane(int index)
 int CCrossingEntry::id() const
 {
     return m_id;
+}
+
+signed char CCrossingEntry::get54() const
+{
+    return m_54;
 }

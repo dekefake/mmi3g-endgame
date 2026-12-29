@@ -361,11 +361,6 @@ private:
     int m_48;
 };
 
-class SDiagData_12 {
-public:
-    int value() const __asm__("FUN_093b3138");
-};
-
 class CRBDiagIOSub {
 public:
     int value() const __asm__("FUN_093b3f74");
@@ -645,11 +640,6 @@ void CDiagClient::set44()
 void CDiagClient::set48()
 {
     m_48 = 1;
-}
-
-int SDiagData_12::value() const
-{
-    return 1;
 }
 
 int CRBDiagIOSub::value() const

@@ -42,6 +42,7 @@ public:
     int &value(int i) __asm__("FUN_0806baf8");
     const int &state(int i) const __asm__("FUN_080a0610");
     void append(const int &value) __asm__("FUN_0806bec8");
+    void *addr4() __asm__("FUN_08624368");
 
 private:
     int m_count;

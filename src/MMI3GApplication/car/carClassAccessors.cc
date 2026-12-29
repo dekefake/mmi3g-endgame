@@ -47,24 +47,6 @@ private:
     int m_56;
 };
 
-class SCarData_4 {
-public:
-    int get28() const __asm__("FUN_0886c0f0");
-
-private:
-    int m_pad0[7];
-    int m_28;
-};
-
-class SCarData_7 {
-public:
-    int get36() const __asm__("FUN_08870198");
-
-private:
-    int m_pad0[9];
-    int m_36;
-};
-
 class SCarData_8 {
 public:
     void set632(int value) __asm__("FUN_088e2ce4");
@@ -501,16 +483,6 @@ void SCarData::set56()
 int SCarData_2::get56() const
 {
     return m_56;
-}
-
-int SCarData_4::get28() const
-{
-    return m_28;
-}
-
-int SCarData_7::get36() const
-{
-    return m_36;
 }
 
 void SCarData_8::set632(int value)

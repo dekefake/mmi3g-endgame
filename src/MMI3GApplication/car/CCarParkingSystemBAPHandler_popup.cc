@@ -40,6 +40,7 @@ public:
     void logPopup(int set, const char *where, int status) __asm__("FUN_08872378");
     void sendCancelPopup(int a, const int &v) __asm__("FUN_08870524");
     void sendShowPopup(const int &v) __asm__("FUN_088706b0");
+    int get36() const __asm__("FUN_08870198");
 
     inline int checkA(int v) { return checkA_(v); }
     inline int askChime(int v) { return askChime_(v); }
@@ -196,4 +197,9 @@ int CCarParkingSystemBAPHandler::checkE()
     if (propByte((char *)resolveRvc(handle) + 0x2b0) == 255 && propByte((char *)resolveRvc(handle) + 0x2c8) == 0)
         return 1;
     return 0;
+}
+
+int CCarParkingSystemBAPHandler::get36() const
+{
+    return ready;
 }

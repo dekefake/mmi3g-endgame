@@ -36,8 +36,17 @@ public:
     int isValid() const __asm__("FUN_0821e930");
     int isHidden() const __asm__("FUN_0828b52c");
     int isLast() const __asm__("FUN_0828b5bc");
+    void *addr48() __asm__("FUN_082a4208");
+    void *addr632() __asm__("FUN_082a421a");
+    void *addr20() __asm__("FUN_082ad9b8");
 
-    char m_0[660];
+    char m_0[20];
+    int m_addr20;
+    char m_pad24[24];
+    int m_addr48;
+    char m_pad52[580];
+    int m_addr632;
+    char m_pad636[24];
     short m_number;
     char m_662[806];
     SManeuverPoint m_point;

@@ -60,36 +60,6 @@ private:
     E0834af14 m_target;
 };
 
-class CDisplayableSettings {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_085f0324");
-    char m_0;
-};
-
-class CHbNosibForwarder_9 {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_085ee294");
-
-private:
-    int m_pad;
-    CDisplayableSettings m_target;
-};
-
-class CRequestQueue {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_088c7e46");
-    char m_0;
-};
-
-class CHbNosibForwarder_13 {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_088c83dc");
-
-private:
-    int m_pad;
-    CRequestQueue m_target;
-};
-
 class E08de364c {
 public:
     void destroy(int b, int c, int d) __asm__("FUN_08de2b70");
@@ -121,16 +91,6 @@ void CHbNosibForwarder_3::destroy(int b, int c, int d)
 }
 
 void CHbNosibForwarder_4::destroy(int b, int c, int d)
-{
-    m_target.destroy(b, c, d);
-}
-
-void CHbNosibForwarder_9::destroy(int b, int c, int d)
-{
-    m_target.destroy(b, c, d);
-}
-
-void CHbNosibForwarder_13::destroy(int b, int c, int d)
 {
     m_target.destroy(b, c, d);
 }

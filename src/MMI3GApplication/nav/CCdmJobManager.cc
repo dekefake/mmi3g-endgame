@@ -181,3 +181,8 @@ int CCdmJobManager::isWorkPossible(const SCdmFileHandle *root)
     }
     return 0;
 }
+
+int CCdmJobManager::get0() const
+{
+    return m_activeUser;
+}

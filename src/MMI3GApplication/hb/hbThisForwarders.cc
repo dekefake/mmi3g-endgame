@@ -90,16 +90,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08093200");
 };
 
-class CHbBase_12 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_0830b4b4");
-};
-
-class CHbForwarder_12 : public CHbBase_12 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08315a74");
-};
-
 class CHbBase_13 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0804d12c");
@@ -707,11 +697,6 @@ int CHbForwarder_9::forward(int b, int c, int d)
 int CHbForwarder_10::forward(int b, int c, int d)
 {
     return CHbBase_10::call(b, c, d);
-}
-
-int CHbForwarder_12::forward(int b, int c, int d)
-{
-    return CHbBase_12::call(b, c, d);
 }
 
 int CHbForwarder_13::forward(int b, int c, int d)

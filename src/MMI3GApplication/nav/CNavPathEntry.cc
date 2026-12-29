@@ -4,17 +4,37 @@
 class CXacAdvFlags {
 public:
     CXacAdvFlags();
+    void set(int flag) __asm__("FUN_08287118");
 };
 
 class CNavPathEntry {
 public:
     CNavPathEntry();
+    void set0(int value) __asm__("FUN_082e9d80");
+    void set4(signed char value) __asm__("FUN_082e9d90");
+    void set(int flag) __asm__("FUN_082e9da4");
 
 private:
-    char m_pad0[5];
+    int m_0;
+    signed char m_4;
     CXacAdvFlags m_xacAdvFlags;
 };
 
 CNavPathEntry::CNavPathEntry()
 {
+}
+
+void CNavPathEntry::set0(int value)
+{
+    m_0 = value;
+}
+
+void CNavPathEntry::set4(signed char value)
+{
+    m_4 = value;
+}
+
+void CNavPathEntry::set(int flag)
+{
+    m_xacAdvFlags.set(flag);
 }

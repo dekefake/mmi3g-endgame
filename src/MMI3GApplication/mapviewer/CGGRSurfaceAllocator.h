@@ -48,6 +48,7 @@ public:
     void allocate(CGSurfaceRegion *region, CGAGLQnx *graphics, const CScreenSize &size, int format, int flags);
     CGSharedSurface *findSurface(int format, int flags);
     void free(CGSurfaceRegion *region) __asm__("FUN_08d11a10");
+    void set20(int value) __asm__("FUN_08d113b8");
 
 private:
     int m_surfaceSize;

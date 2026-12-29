@@ -190,9 +190,15 @@ class CTmcCommand {
 public:
     CTmcCommand(int type, int interval, int timeout, int repeat);
     static void *operator new(unsigned size) throw() __asm__("FUN_0807e738");
+    int get4() const __asm__("FUN_080f4048");
+    int get8() const __asm__("FUN_080f4058");
+    int get12() const __asm__("FUN_080f4068");
 
 private:
-    int m_data[4];
+    int m_data;
+    int m_4;
+    int m_8;
+    int m_12;
 };
 
 class CTmcPendingList {

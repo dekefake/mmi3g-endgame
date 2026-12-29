@@ -281,25 +281,6 @@ public:
     void noop() __asm__("FUN_0830e5a4");
 };
 
-class SHbData_7 {
-public:
-    void *addr64() __asm__("FUN_08315ab0");
-    SHbData_7 *self() __asm__("FUN_08315ac2");
-    int get80() const __asm__("FUN_08315ad2");
-    int get84() const __asm__("FUN_08315ae4");
-    int get88() const __asm__("FUN_08315af6");
-    int get92() const __asm__("FUN_08315b08");
-
-private:
-    int m_pad0[16];
-    int m_64;
-    int m_pad1[3];
-    int m_80;
-    int m_84;
-    int m_88;
-    int m_92;
-};
-
 class R08327800 {
 public:
     void reset0() __asm__("FUN_08327590");
@@ -947,7 +928,6 @@ private:
 
 class SHbData_17 {
 public:
-    int value() const __asm__("FUN_08c7ae14");
     void noop() __asm__("FUN_08c7ae24");
 };
 
@@ -1239,11 +1219,6 @@ private:
 class I0936e078 {
 public:
     void noop() __asm__("FUN_0936b4c4");
-};
-
-class SHbData_21 {
-public:
-    int value() const __asm__("FUN_09370cc0");
 };
 
 class SHbData_22 {
@@ -1558,36 +1533,6 @@ void C0830e494::noop()
 
 void C0830e5b4::noop()
 {
-}
-
-void *SHbData_7::addr64()
-{
-    return &m_64;
-}
-
-SHbData_7 *SHbData_7::self()
-{
-    return this;
-}
-
-int SHbData_7::get80() const
-{
-    return m_80;
-}
-
-int SHbData_7::get84() const
-{
-    return m_84;
-}
-
-int SHbData_7::get88() const
-{
-    return m_88;
-}
-
-int SHbData_7::get92() const
-{
-    return m_92;
 }
 
 void R08327800::reset0()
@@ -2107,11 +2052,6 @@ void CHBCharacterByteCompare::set0(int value)
     m_0 = value;
 }
 
-int SHbData_17::value() const
-{
-    return 1;
-}
-
 void SHbData_17::noop()
 {
 }
@@ -2359,11 +2299,6 @@ int E0936c434::get604() const
 
 void I0936e078::noop()
 {
-}
-
-int SHbData_21::value() const
-{
-    return 0;
 }
 
 int SHbData_22::value() const

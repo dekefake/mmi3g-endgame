@@ -129,11 +129,6 @@ public:
     void noop() __asm__("FUN_0881fe4c");
 };
 
-class SBtData_8 {
-public:
-    SBtData_8 *self() __asm__("FUN_088251b8");
-};
-
 class E088a3780 {
 public:
     void noop() __asm__("FUN_088a20c6");
@@ -294,32 +289,6 @@ private:
     int m_0;
 };
 
-class SBtData_18 {
-public:
-    void *addr2200() __asm__("FUN_08ff92c6");
-    void *addr2700() __asm__("FUN_08ff92da");
-    void *addr7584() __asm__("FUN_08ff938e");
-    void *addr8132() __asm__("FUN_08ff93a2");
-    void *addr12524() __asm__("FUN_08ff9442");
-    void *addr14744() __asm__("FUN_08ff947e");
-
-private:
-    int m_pad0[23];
-    int m_92;
-    int m_pad1[526];
-    int m_2200;
-    int m_pad2[124];
-    int m_2700;
-    int m_pad3[1220];
-    int m_7584;
-    int m_pad4[136];
-    int m_8132;
-    int m_pad5[1097];
-    int m_12524;
-    int m_pad6[554];
-    int m_14744;
-};
-
 class CBluetoothArrayc11 {
 public:
     int value() const __asm__("FUN_08ff94e2");
@@ -436,11 +405,6 @@ void CBTPersistenceData::set28(int value)
 
 void SBtData_7::noop()
 {
-}
-
-SBtData_8 *SBtData_8::self()
-{
-    return this;
 }
 
 void E088a3780::noop()
@@ -613,36 +577,6 @@ void CSGBluetoothNotificationAttributes::reset0()
 void CSGMicrophoneNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-void *SBtData_18::addr2200()
-{
-    return &m_2200;
-}
-
-void *SBtData_18::addr2700()
-{
-    return &m_2700;
-}
-
-void *SBtData_18::addr7584()
-{
-    return &m_7584;
-}
-
-void *SBtData_18::addr8132()
-{
-    return &m_8132;
-}
-
-void *SBtData_18::addr12524()
-{
-    return &m_12524;
-}
-
-void *SBtData_18::addr14744()
-{
-    return &m_14744;
 }
 
 int CBluetoothArrayc11::value() const

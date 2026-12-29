@@ -12,11 +12,6 @@ public:
     int value() const __asm__("FUN_0804d83c");
 };
 
-class SWaveplayerData_2 {
-public:
-    void noop() __asm__("FUN_0807e7c4");
-};
-
 class CWaveplayerStub4 {
 public:
     CWaveplayerStub4 *self() __asm__("FUN_084273f0");
@@ -94,10 +89,6 @@ void CWaveplayerImplementation5::noop_3()
 int SWaveplayerData::value() const
 {
     return 0;
-}
-
-void SWaveplayerData_2::noop()
-{
 }
 
 CWaveplayerStub4 *CWaveplayerStub4::self()

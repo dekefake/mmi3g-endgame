@@ -685,6 +685,10 @@ struct SMapviewerItem140 {};
 
 struct SMapviewerItem141 {
     SMapviewerItem141();
+    int m_0;
+    int m_4;
+    int m_8;
+    int m_12;
 };
 
 struct SMapviewerItem142 {
@@ -1206,5 +1210,10 @@ SMapviewerItem142::SMapviewerItem142()
 
 SMapviewerItem110::SMapviewerItem110()
     : m_0(0), m_4(0)
+{
+}
+
+SMapviewerItem141::SMapviewerItem141()
+    : m_0(0), m_4(0), m_8(0), m_12(0)
 {
 }

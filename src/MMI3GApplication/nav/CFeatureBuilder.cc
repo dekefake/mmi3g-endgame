@@ -9,6 +9,12 @@ struct CFeatureBuilderBase {
 struct CFeatureBuilderMember76 {
     CFeatureBuilderMember76();
     int m_0;
+    int m_4;
+    int m_8;
+    int m_12;
+    int m_16;
+    int m_20;
+    int m_24;
 };
 
 struct CFeatureBuilder {
@@ -19,5 +25,10 @@ struct CFeatureBuilder {
 };
 
 CFeatureBuilder::CFeatureBuilder()
+{
+}
+
+CFeatureBuilderMember76::CFeatureBuilderMember76()
+    : m_0(0), m_4(0), m_8(0), m_12(0), m_16(0), m_20(0), m_24(0)
 {
 }

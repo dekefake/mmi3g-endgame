@@ -15,15 +15,6 @@ private:
     CProfilemanagerTarget m_target;
 };
 
-class CProfilemanagerForwarder_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08893da0");
-
-private:
-    int m_pad[306];
-    CProfilemanagerTarget m_target;
-};
-
 class CProfilemanagerTarget_2 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_080641d0");
@@ -48,11 +39,6 @@ private:
     CProfilemanagerTarget_2 m_target;
 };
 int CProfilemanagerForwarder::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CProfilemanagerForwarder_2::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }

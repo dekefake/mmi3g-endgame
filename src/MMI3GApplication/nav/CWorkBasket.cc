@@ -6,6 +6,7 @@ public:
     int state() __asm__("FUN_0829d50c");
     void setDynaps(int isDynaps) __asm__("FUN_082cc3bc");
     void setState(int state) __asm__("FUN_082cc3cc");
+    void reset() __asm__("FUN_082cbfc8");
 
 private:
     int m_dynaps;
@@ -30,4 +31,9 @@ void CWorkBasket::setDynaps(int isDynaps)
 void CWorkBasket::setState(int state)
 {
     m_state = state;
+}
+
+void CWorkBasket::reset()
+{
+    m_state = 0;
 }

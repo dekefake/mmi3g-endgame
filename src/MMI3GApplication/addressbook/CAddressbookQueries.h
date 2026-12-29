@@ -35,11 +35,19 @@ public:
     CAddressbookListEntry();
     ~CAddressbookListEntry() {}
     long long id() const __asm__("FUN_09073316");
+    int get8() const __asm__("FUN_0907333a");
+    void *addr16() __asm__("FUN_09073384");
+    int get28() const __asm__("FUN_090733dc");
+    int get32() const __asm__("FUN_090733fe");
 
 private:
-    int m_0[4];
+    int m_0[2];
+    int m_8;
+    int m_pad12;
     CHBString m_name;
-    int m_20[4];
+    int m_20[2];
+    int m_28;
+    int m_32;
 };
 
 class CAddressbookListEntries {

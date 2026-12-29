@@ -25,13 +25,6 @@ struct SLwtState_3 {
     int m_8;
 };
 
-struct SLwtState_4 {
-    void assign() __asm__("FUN_08f071bc");
-    int m_pad0;
-    int m_4;
-    int m_8;
-};
-
 struct SLwtState_5 {
     void assign(int b) __asm__("FUN_08f0ec1e");
     int m_0;
@@ -76,12 +69,6 @@ void SLwtState_3::assign(int b, int c)
 {
     m_8 = b;
     m_4 = c;
-}
-
-void SLwtState_4::assign()
-{
-    m_8 = 0;
-    m_4 = 0;
 }
 
 void SLwtState_5::assign(int b)

@@ -2,9 +2,11 @@
 class CGtmDirAccess {
 public:
     const char *getPath() __asm__("FUN_08232450");
+    void set4(int value) __asm__("FUN_0823246a");
 
 private:
-    int m_values[2];
+    int m_values;
+    int m_4;
     char m_path[1024];
 };
 
@@ -30,4 +32,9 @@ const char *CGtmDirAccess::getPath()
 CGtmTourFile *CGtmTourList::getCurrent()
 {
     return m_file.getIdentifier() ? &m_file : 0;
+}
+
+void CGtmDirAccess::set4(int value)
+{
+    m_4 = value;
 }

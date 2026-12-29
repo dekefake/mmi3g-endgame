@@ -14,8 +14,14 @@ public:
     void reset(SG3DTile &) __asm__("FUN_092f4dec");
     static int continueNaming() __asm__("FUN_092f4eb4");
     void resetTiles() __asm__("FUN_092f7798");
+    void set572(int value) __asm__("FUN_0931b504");
+    void set820(int value) __asm__("FUN_0931bb78");
 
-    int m_pad[853];
+    int m_pad[143];
+    int m_572;
+    int m_pad576[61];
+    int m_820;
+    int m_pad824[647];
     CG3DTileList m_cG3DTileList;
     int m_pad2[423];
     int m_value;
@@ -60,4 +66,14 @@ void sortFaces(CGTexturedFaceList &texturedFaceList, CGFaceOrder &faceOrder)
         CGFaceOrder faceOrder2(faceOrder);
         sortFaces2(texturedFaceList, 0, value - 1, &faceOrder2);
     }
+}
+
+void CG3DRenderer::set572(int value)
+{
+    m_572 = value;
+}
+
+void CG3DRenderer::set820(int value)
+{
+    m_820 = value;
 }

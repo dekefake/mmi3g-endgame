@@ -28,6 +28,7 @@ public:
     const void *data() const __asm__("FUN_09375c98");
     unsigned char doDoIdentifier() const __asm__("FUN_093812d2");
     float readFloat() const __asm__("FUN_0937a438");
+    int value() const __asm__("FUN_09375b4c");
 };
 
 int CSensorDataReader::doReadInteger() const
@@ -61,4 +62,9 @@ void CGyroKalman::predictStep(int time)
 float CSensorDataReader::readFloat() const
 {
     return getFloat();
+}
+
+int CSensorDataReader::value() const
+{
+    return 20;
 }

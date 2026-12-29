@@ -67,6 +67,7 @@ public:
     void print() __asm__("FUN_08436758");
     void releaseFocus(CVideoConnection *connection) __asm__("FUN_08436990");
     void requestFocus(CVideoConnection *connection) __asm__("FUN_08436bb4");
+    CVideoChannel *self() __asm__("FUN_08429828");
 
 private:
     int applyFeatures(int restore) __asm__("FUN_08435e8c");

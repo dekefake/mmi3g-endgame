@@ -10,6 +10,7 @@ class CHBString2;
 class CCOMConnection {
 public:
     int update() __asm__("FUN_08c77644");
+    int value() const __asm__("FUN_08c7ae14");
 
     char m_unused0[4];
     int m_4;
@@ -149,4 +150,9 @@ int CHBIcuCollator::compare(const CHBString &first, const CHBString2 &second)
 {
     int result = m_28.get();
     return vf34(&first, &second, result);
+}
+
+int CCOMConnection::value() const
+{
+    return 1;
 }

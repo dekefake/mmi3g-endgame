@@ -7,6 +7,9 @@ public:
     int timeAt(int index) __asm__("FUN_08ecf7c4");
     int travelTime(int kind) __asm__("FUN_08ecf7e0");
     bool seekDistance(int distance) __asm__("FUN_08ecfd30");
+    int value_2() const __asm__("FUN_08ed08cc");
+    int value_3() const __asm__("FUN_08ed08dc");
+    int value_4() const __asm__("FUN_08ed08ec");
 };
 
 void updateWay() __asm__("FUN_08eccdb4");
@@ -27,4 +30,19 @@ int CRouteHandle::travelTime(int kind)
 bool CRouteHandle::seekDistance(int distance)
 {
     return moveFromEnd(this, distance, updateWayPos);
+}
+
+int CRouteHandle::value_2() const
+{
+    return -123;
+}
+
+int CRouteHandle::value_3() const
+{
+    return -123;
+}
+
+int CRouteHandle::value_4() const
+{
+    return -123;
 }

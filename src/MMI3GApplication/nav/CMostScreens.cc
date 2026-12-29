@@ -58,6 +58,7 @@ public:
     int limit(int amount) __asm__("FUN_0938dd34");
     int goBack(unsigned page, const char *name) __asm__("FUN_0938df10");
     int goBackTo(unsigned page, const char *name) __asm__("FUN_0938df84");
+    void noop() __asm__("FUN_09392b10");
 
 private:
     enum { PageAmount = 5, TimerAmount = 9, EventAmount = 20 };
@@ -215,4 +216,8 @@ int CMostScreens::goBackTo(unsigned page, const char *name)
     strncpy(text, name, NameSize);
     text[NameSize - 1] = 0;
     return getPage(page)->m_history.showPrevious(this, text) != 0;
+}
+
+void CMostScreens::noop()
+{
 }

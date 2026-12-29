@@ -54,6 +54,7 @@ public:
     int convertA(const int &in, int &out) __asm__("FUN_08827e88");
     int convertB(const int &in, int &out) __asm__("FUN_08827fd4");
     int convertC(const int &in, int &out) __asm__("FUN_08828288");
+    CBthsHmiCtrl *self() __asm__("FUN_088251b8");
 
 private:
     int m_0[5];
@@ -842,4 +843,9 @@ int hmiNotifyB(char *self, int a)
     if (listener)
         ((HmiListenerFn4)(*(int **)listener)[116 / 4])(listener, *(int *)(self + 0x5fc + 20), 1, a);
     return 1;
+}
+
+CBthsHmiCtrl *CBthsHmiCtrl::self()
+{
+    return this;
 }

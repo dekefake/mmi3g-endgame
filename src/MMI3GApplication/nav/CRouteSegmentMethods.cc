@@ -490,8 +490,11 @@ public:
     int getEndWay() __asm__("FUN_08220810");
     int getRemainingLength() __asm__("FUN_08220830");
     unsigned short getAttributes() __asm__("FUN_08220852");
+    short get8() const __asm__("FUN_08220792");
 
-    int m_0[3];
+    char m_0[8];
+    short m_8;
+    char m_pad10[2];
     int m_startLength;
     int m_endLength;
     unsigned char m_type;
@@ -1234,4 +1237,9 @@ int CRouteSegment::getRemainingLength()
 unsigned short CRouteSegment::getAttributes()
 {
     return m_attributes;
+}
+
+short CRouteSegment::get8() const
+{
+    return m_8;
 }

@@ -1,7 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN15CHBMOSTMsgQueueD1Ev=0x08de2f28 _ZN23CHBMOSTMsgQueueMember12D1Ev=0x08de2f10 */
+/* asmtree-syms: _ZN15CHBMOSTMsgQueueD1Ev=0x08de2f28 _ZN23CHBMOSTMsgQueueMember12D1Ev=0x08de2f10 _ZN27CHBMOSTMsgQueueMember12BaseD2Ev=0x08de2ef8 */
 
-class CHBMOSTMsgQueueMember12 {
+class CHBMOSTMsgQueueMember12Base {
+public:
+    ~CHBMOSTMsgQueueMember12Base();
+};
+
+class CHBMOSTMsgQueueMember12 : public CHBMOSTMsgQueueMember12Base {
 public:
     ~CHBMOSTMsgQueueMember12();
 };
@@ -16,5 +21,9 @@ private:
 };
 
 CHBMOSTMsgQueue::~CHBMOSTMsgQueue()
+{
+}
+
+CHBMOSTMsgQueueMember12::~CHBMOSTMsgQueueMember12()
 {
 }

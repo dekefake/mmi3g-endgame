@@ -81,6 +81,7 @@ public:
                           const CCalculateOptions &options) __asm__("FUN_08200038");
     int getTripDestinationInfo(int orderNumber, const SGrmSender &sender, unsigned short trip,
                                const CDestinationTypes &types) __asm__("FUN_081fe43c");
+    void noop() __asm__("FUN_081fd4fa");
 
 private:
     int m_0[37799];
@@ -168,4 +169,8 @@ int CRouteManager::getRouteCalculate(int orderNumber, int, const SGrmSender &sen
 int CRouteManager::getTripDestinationInfo(int orderNumber, const SGrmSender &sender, unsigned short trip, const CDestinationTypes &types)
 {
     return 1;
+}
+
+void CRouteManager::noop()
+{
 }

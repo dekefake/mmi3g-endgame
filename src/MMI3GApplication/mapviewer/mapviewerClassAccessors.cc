@@ -253,15 +253,6 @@ private:
     int m_4;
 };
 
-class SMapviewerRecord_4 {
-public:
-    void set20(int value) __asm__("FUN_08d113b8");
-
-private:
-    int m_pad0[5];
-    int m_20;
-};
-
 class SMapviewerElement12 {
 public:
     void noop() __asm__("FUN_08d13188");
@@ -513,7 +504,6 @@ private:
 
 class SMapviewerData_30 {
 public:
-    void set572(int value) __asm__("FUN_0931b504");
     void set576(int value) __asm__("FUN_0931b518");
     void set588(int value) __asm__("FUN_0931b56c");
     void set592(int value) __asm__("FUN_0931b580");
@@ -525,15 +515,6 @@ private:
     int m_pad1[2];
     int m_588;
     int m_592;
-};
-
-class SMapviewerData_31 {
-public:
-    void set820(int value) __asm__("FUN_0931bb78");
-
-private:
-    int m_pad0[205];
-    int m_820;
 };
 
 class CG2DGroupMapObjectBaseData {
@@ -589,11 +570,6 @@ public:
 private:
     int m_pad0[4];
     int m_16;
-};
-
-class SMapviewerData_34 {
-public:
-    void noop() __asm__("FUN_09329f18");
 };
 
 class CGGRBackendFlags {
@@ -966,11 +942,6 @@ int SMapviewerData_14::get0() const
     return m_0;
 }
 
-void SMapviewerRecord_4::set20(int value)
-{
-    m_20 = value;
-}
-
 void SMapviewerElement12::noop()
 {
 }
@@ -1201,11 +1172,6 @@ int CG25DRenderer2::set4024()
     return 4024;
 }
 
-void SMapviewerData_30::set572(int value)
-{
-    m_572 = value;
-}
-
 void SMapviewerData_30::set576(int value)
 {
     m_576 = value;
@@ -1219,11 +1185,6 @@ void SMapviewerData_30::set588(int value)
 void SMapviewerData_30::set592(int value)
 {
     m_592 = value;
-}
-
-void SMapviewerData_31::set820(int value)
-{
-    m_820 = value;
 }
 
 int CG2DGroupMapObjectBaseData::get36() const
@@ -1268,10 +1229,6 @@ void CG2DBuffer::set0(int value)
 int CGTileAreas::get16() const
 {
     return m_16;
-}
-
-void SMapviewerData_34::noop()
-{
 }
 
 void CGGRBackendFlags::set0(int value)
