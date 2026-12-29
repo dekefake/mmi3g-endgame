@@ -16948,3 +16948,10 @@ split src/MMI3GApplication/most/function/CHBFunctionDynArrayInsResets.cc
 split src/MMI3GApplication/most/function/CHBFunctionDynArrayDelResets.cc
 split src/MMI3GApplication/most/function/CHBFunctionDestroyArrayWindowResets.cc
 split src/MMI3GApplication/most/function/CHBFunctionCreateArrayWindowResets.cc
+split src/MMI3GApplication/nav/CFDPhrase_texts.cc
+split src/MMI3GApplication/nav/CFDPreparationPhrases.cc
+split src/MMI3GApplication/nav/CFDApproachPhrases.cc
+split src/MMI3GApplication/nav/CFDNowPhrases.cc
+split src/MMI3GApplication/nav/CFDCombinationPhrases.cc
+split src/MMI3GApplication/nav/CFDStatusPhrases.cc
+split src/MMI3GApplication/nav/CFDAdditionalPhrases.cc
