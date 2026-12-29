@@ -2205,7 +2205,7 @@ split src/MMI3GApplication/hdd/CHddSmall2.cc
 split src/MMI3GApplication/hb/switchNameAll.cc
 split src/MMI3GApplication/hb/callNosibMore.cc
 split src/MMI3GApplication/hb/traceOnlyAll.cc
-split src/MMI3GApplication/hb/eqAll.cc
+split src/MMI3GApplication/hb/attributeValueEquality.cc
 split src/MMI3GApplication/hb/factoryInst2.cc
 split src/MMI3GApplication/hb/assignSwapAll.cc
 split src/MMI3GApplication/hb/getStringAll.cc
