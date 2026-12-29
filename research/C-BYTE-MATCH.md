@@ -16963,3 +16963,12 @@ What replaced about 100 pins and empty asm statements in the libraries and small
   sibling-call pass (`loadFinished`).
 - **The null-checked upcast of `this` repeated at each call, with the proxy member reloaded after it**: an inline member that takes the base pointer (`void add(int id, CListener *l) { set(m_proxy, id, l); }`).
 - **Two callee-saved registers swapped in a "find, else ask and cache" function**: put the result of `find()` in a local declared before the flag that is returned (`CHBGWavePlayer::isValidIndex`).
+- **A constructor passes `this` as its second or later base to a member constructor: ours keeps `this + 24` in a call-saved register, the firmware adds it again**: pass it through an inline accessor,
+  `T *self() { return this; }` and `m_valueSpellGet(self())` (`CGNavDevLICheckLastSM`). Read the order of the bases from the secondary vtables (offset to top and slot count).
+- **`and #4,r0; tst r0,r0` and `mov #3,r3; and r3,r1; tst r1,r1` that ours folds into `tst #imm`**: bit-fields read through a pointer to the entry, `!table->m_isSent && (table->m_isEmpty || table->m_isPartial)`
+  (`isStreetReady`).
+- **`memcpy` of 12 bytes called where ours uses `__movstrSI12`**: the source pointer has an incomplete type, so its alignment is unknown (`CLwtPositionDetail::print`).
+- **A list copy constructor stores the new array ahead of the loads for the default value**: the element is a struct with one `int`, not an `int`, and the array comes from an inline `allocate(n)` (`CGMapObjectList`).
+- **A `short` parameter stored to the frame and read back while the next one stays in its register**: `const short` parameters handed to inline setters that take `const short &` (`CGDTCPDebugRequest::send`).
+- **The address of a local kept in a call-saved register from its construction to its use**: its constructor is an inline one that calls an init function with `this` (`formatBlockValue`).
+- **A lifted function that matches as C but not when written out**: compile the lifted text as C++ first, then replace one access at a time; the step that breaks it names the shape.
