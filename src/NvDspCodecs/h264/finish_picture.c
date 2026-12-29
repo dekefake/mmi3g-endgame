@@ -1,6 +1,6 @@
 #include "h264_mb.h"
 
-int fn_8091f2e8(H264Decoder *decoder);
+int h264bp_mark_reference(H264Decoder *decoder);
 void fn_80924700(H264Decoder *decoder, int frame_num);
 void h264bp_release_current_buffer(H264Decoder *decoder);
 
@@ -17,25 +17,25 @@ void h264bp_finish_picture(H264Decoder *decoder, int idr, int frame_num)
             decoder->mb_count = 0;
             h264bp_release_current_buffer(decoder);
         }
-        fn_8091f2e8(decoder);
+        h264bp_mark_reference(decoder);
         decoder->mb_count = 0;
         order = &decoder->order;
         if (!idr && slice->nal_ref_idc)
-            decoder->previous_ref_frame_num = slice->ref_frame_num;
+            decoder->previous_ref_frame_num = slice->frame_num;
         if (idr || slice->has_mmco5)
             decoder->previous_ref_frame_num = 0;
         if (decoder->active_sps->gaps_in_frame_num_value_allowed_flag)
             fn_80924700(decoder, frame_num);
-        order[-1].unknown_14 = order->unknown_14;
+        order[-1].frame_num_offset = order->frame_num_offset;
         order[-1].unknown_1a = order->unknown_1a;
-        order[-1].unknown_18 = slice->has_mmco5;
+        order[-1].has_mmco5 = slice->has_mmco5;
         if (slice->nal_ref_idc) {
-            order[-1].poc[0] = order->poc[0];
-            order[-1].poc[1] = order->poc[1];
-            order[-1].poc[2] = order->poc[2];
-            order[-1].poc[3] = order->poc[3];
-            order[-1].poc[4] = order->poc[4];
-            order[-1].unknown_19 = order->unknown_19;
+            order[-1].pic_order_cnt_lsb = order->pic_order_cnt_lsb;
+            order[-1].pic_order_cnt_msb = order->pic_order_cnt_msb;
+            order[-1].delta_pic_order_cnt_bottom = order->delta_pic_order_cnt_bottom;
+            order[-1].delta_pic_order_cnt[0] = order->delta_pic_order_cnt[0];
+            order[-1].delta_pic_order_cnt[1] = order->delta_pic_order_cnt[1];
+            order[-1].bottom_field = order->bottom_field;
         }
     } else {
         decoder->picture->errors ^= 1;

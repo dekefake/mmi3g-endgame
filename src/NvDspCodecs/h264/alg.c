@@ -1,4 +1,4 @@
-#include "h264_dma.h"
+#include "h264_codec.h"
 
 #ifdef H264_MAIN
 #define DECODER_VERSION "IS_H264_MP_Dec_C64x_$Revision: 1.9.4.34 $"
@@ -25,8 +25,40 @@ void H264(version)(DecoderHandle *handle, char *text)
 }
 
 #ifdef H264_MAIN
-void h264mp_register_sections(void)
+int h264mp_register_sections(CodecHandle *handle, SectionRecord *records)
 {
+    SectionRecord sections[3];
+    int i;
+    int count = 0;
+    SectionRecord *out = records;
+
+    sections[0].run = h264mp_bits_run;
+    sections[0].load = h264mp_bits_load;
+    sections[0].size = h264mp_bits_size;
+    sections[1].run = h264mp_filter_run;
+    sections[1].load = h264mp_filter_load;
+    sections[1].size = h264mp_filter_size;
+    sections[2].run = h264mp_mb_run;
+    sections[2].load = h264mp_mb_load;
+    sections[2].size = h264mp_mb_size;
+    for (i = 0; i < 3; i++) {
+        if (sections[i].run != sections[i].load) {
+            count++;
+            if (NULL != out) {
+                *out = sections[i];
+                records->valid = 1;
+                out++;
+                records++;
+            }
+        }
+    }
+    return count;
+}
+
+int h264mp_split_nal_units(CodecHandle *handle, NalBuffer *in, DecodeResult *result)
+{
+    result->nal_units = fn_808f64e8(in->data, 0, in->length, result);
+    return 0;
 }
 
 int h264mp_num_alloc(void)

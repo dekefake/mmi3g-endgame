@@ -66,7 +66,8 @@ typedef struct BufferPool {
 } BufferPool;
 
 typedef struct PictureBuffer {
-    unsigned char unknown_0[32];
+    unsigned char *luma;
+    unsigned char unknown_4[28];
     unsigned char is_short_term;
 #ifdef H264_MAIN
     unsigned char unknown_21[23];
@@ -75,15 +76,19 @@ typedef struct PictureBuffer {
     unsigned char picture_type;
     unsigned char unknown_49;
 #else
-    unsigned char unknown_21;
-    unsigned char unknown_22;
-    unsigned char unknown_23[9];
+    unsigned char marking;
+    unsigned char buf_id;
+    unsigned char unknown_23;
+    struct BlockMotion *motion;
+    unsigned char unknown_28[4];
     int pic_num;
     int frame_num;
     unsigned char unknown_34[12];
     unsigned char picture_type;
 #endif
     unsigned char long_term_frame_idx;
+    unsigned char long_term_pic_num;
+    unsigned char unknown_43[9];
 } PictureBuffer;
 
 #endif

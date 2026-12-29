@@ -7,10 +7,10 @@
 #define READ_UE_AT() h264bp_read_exp_golomb(&decoder->bits->position, 0, &position, EXP_GOLOMB_UE, position, data)
 #define READ_SE_AT() h264bp_read_exp_golomb(&decoder->bits->position, 0, &position, EXP_GOLOMB_SE, position, data)
 
-unsigned char fn_8092b018(unsigned value);
-void fn_8092a520(H264Decoder *decoder, PictureParameterSet *pps, SliceHeader *slice);
-void fn_80929c40(H264Decoder *decoder);
-void fn_8092a060(H264Decoder *decoder);
+unsigned char h264bp_bit_length(unsigned value);
+void h264bp_update_slice_group_map(H264Decoder *decoder, PictureParameterSet *pps, SliceHeader *slice);
+void h264bp_init_default_list(H264Decoder *decoder);
+void h264bp_fill_default_list(H264Decoder *decoder);
 
 int h264bp_p_slice_data(H264Decoder *decoder, int first_mb)
 {
@@ -41,7 +41,7 @@ int h264bp_p_slice_data(H264Decoder *decoder, int first_mb)
     reordering = h264bp_read_bit(bits);
     if (decoder->slice_done || ((decoder->slice_type != decoder->slice->slice_type) & !decoder->slice_type_seen) ||
         slice->num_ref_idx_active[0] != decoder->num_ref_idx_active)
-        fn_8092a060(decoder);
+        h264bp_fill_default_list(decoder);
     if (decoder->slice_type_seen & decoder->slice_done)
         decoder->slice_done = 0;
     if (reordering) {
@@ -94,8 +94,8 @@ int h264bp_p_slice_data(H264Decoder *decoder, int first_mb)
         height = decoder->height_in_mbs;
         width = decoder->width_in_mbs;
         size = height * width / rate + (height * width % rate != 0) + 1;
-        slice->slice_group_change_cycle = h264bp_read_bits(decoder->bits, fn_8092b018(size));
-        fn_8092a520(decoder, pps, slice);
+        slice->slice_group_change_cycle = h264bp_read_bits(decoder->bits, h264bp_bit_length(size));
+        h264bp_update_slice_group_map(decoder, pps, slice);
     }
     h264bp_decode_p_mbs(decoder, slice, first_mb);
     return 0;
@@ -147,12 +147,12 @@ int h264bp_i_slice_data(H264Decoder *decoder, int first_mb)
         unsigned short width = decoder->width_in_mbs;
 
         size = height * width / rate + (height * width % rate != 0) + 1;
-        slice->slice_group_change_cycle = h264bp_read_bits(decoder->bits, fn_8092b018(size));
-        fn_8092a520(decoder, pps, slice);
+        slice->slice_group_change_cycle = h264bp_read_bits(decoder->bits, h264bp_bit_length(size));
+        h264bp_update_slice_group_map(decoder, pps, slice);
     }
     if (decoder->ref_lists[0] == NULL) {
-        fn_80929c40(decoder);
-        if (decoder->slice->ref_pic_list_reordering_flag)
+        h264bp_init_default_list(decoder);
+        if (decoder->slice->default_list_size)
             decoder->ref_lists[0] = decoder->dpb->default_list[0];
     }
     h264bp_decode_i_mbs(decoder, slice, first_mb);

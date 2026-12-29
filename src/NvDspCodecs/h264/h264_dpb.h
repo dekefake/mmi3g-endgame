@@ -57,6 +57,9 @@ typedef struct DpbManager {
 int H264(delete_gap_frm_sliding)(DpbManager *manager, int frame_num);
 void H264(sliding_window)(DpbManager *manager, BufferPool *pool, unsigned frame_num, unsigned char num_ref_frames);
 void H264(do_mmco_for_gaps)(DpbManager *manager, BufferPool *pool, unsigned char num_ref_frames);
+int H264(do_mmco_buffer)(struct RefPicMarking *marking, DpbManager *manager, BufferPool *pool, unsigned char num_ref_frames,
+                         int frame_num, unsigned short max_frame_num_mask, unsigned char nal_unit_type, PictureBuffer *picture,
+                         unsigned char buf_id, unsigned char field);
 int H264(delete_gap_frm_mmco)(DpbManager *manager, int frame_num);
 int H264(update_default_index_list)(DpbManager *manager);
 void H264(reset_ref_bufs)(DpbManager *manager, BufferPool *pool);

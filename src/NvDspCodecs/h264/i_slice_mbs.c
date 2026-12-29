@@ -5,7 +5,7 @@
 #define MB_TYPES_I 48
 
 void *memset(void *data, int value, unsigned size);
-void fn_8092b1e0(H264Decoder *decoder, MacroblockInfo *mb, int index);
+void h264bp_read_pcm_mb(H264Decoder *decoder, MacroblockInfo *mb, int index);
 void fn_8092dd00(H264Decoder *decoder, int count, int slice_type);
 
 int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
@@ -21,7 +21,6 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
     BlockMotion *motion;
     int next;
     int width = decoder->width_in_mbs;
-    short *vector;
     unsigned *data = bits->data;
     unsigned position;
 
@@ -50,7 +49,7 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
         mb->mb_type = mb_type;
         if (mb_type == MB_TYPE_I_PCM) {
             decoder->mb_types->mb_type = 6;
-            fn_8092b1e0(decoder, mb, index);
+            h264bp_read_pcm_mb(decoder, mb, index);
             deblock->flags |= 1;
             deblock->qp = 0;
         } else {
@@ -59,9 +58,8 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
             deblock->qp = decoder->qp;
         }
         motion = decoder->motion;
-        vector = &decoder->motion->x;
-        *vector = 0;
-        motion->y = 0;
+        motion->mv[0] = 0;
+        motion->mv[1] = 0;
         motion->ref_idx = -1;
         motion->unknown_6 = 0;
         motion->unknown_7 = 0;

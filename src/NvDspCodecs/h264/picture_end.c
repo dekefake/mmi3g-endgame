@@ -1,14 +1,9 @@
 #include "h264_buffer.h"
+#include "h264_codec.h"
 #include "h264_error.h"
 #include "h264_mb.h"
 
-#define NO_BUFFER 254
-
 void fn_80935820(H264Decoder *decoder);
-void fn_8091f9b0(H264Decoder *decoder);
-void fn_8091ea68(H264Decoder *decoder);
-void fn_8091f880(H264Decoder *decoder, unsigned char buf_id, int display_order, int unknown_30);
-void fn_8091e788(H264Decoder *decoder);
 void h264bp_end_of_picture(H264Decoder *decoder);
 
 void h264bp_release_current_buffer(H264Decoder *decoder)
@@ -42,11 +37,11 @@ void h264bp_end_of_picture(H264Decoder *decoder)
     int display_id;
     int previous_id;
 
-    fn_8091f9b0(decoder);
+    h264bp_release_gap_entries(decoder);
     pool = decoder->buffers;
     if (slice->has_mmco5) {
         decoder->frame->poc = 0;
-        fn_8091ea68(decoder);
+        h264bp_flush_output(decoder);
     }
     displayed = decoder->frame_type & decoder->frame->coding_types;
     keep = !displayed || slice->nal_unit_type == 5;
@@ -59,7 +54,7 @@ void h264bp_end_of_picture(H264Decoder *decoder)
     }
     pool->state->params->in->buf_id = buf_id;
     pool->state->params->in->references = references;
-    display_counts = *(const unsigned char **)decoder->sei;
+    display_counts = decoder->sei->u.display_counts;
     decoder->sei->pic_struct_received = 0;
     displays = 1;
     if (decoder->sei->pic_struct_received == 1)
@@ -76,15 +71,15 @@ void h264bp_end_of_picture(H264Decoder *decoder)
     }
     if (display_id == previous_id)
         pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
-    fn_8091f880(decoder, display_id, decoder->frame->poc + decoder->poc_offset, decoder->frame->unknown_30);
-    fn_8091e788(decoder);
+    h264bp_add_pending(decoder, display_id, decoder->frame->poc + decoder->poc_offset, decoder->frame->frame_num);
+    h264bp_output_next(decoder);
     frame = decoder->frame;
     frame->width = decoder->display_width;
     frame->height = decoder->display_height;
     frame->luma_offset = decoder->luma_crop_offset;
-    frame->unknown_21 = 0;
+    frame->marking = 0;
     frame->chroma_offset = decoder->chroma_crop_offset;
-    decoder->unknown_4a0 = 1;
+    decoder->status.picture_decoded = 1;
     if (slice->picture_released)
         h264bp_error(31, slice->decoder);
     else

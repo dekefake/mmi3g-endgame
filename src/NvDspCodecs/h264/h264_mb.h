@@ -3,58 +3,6 @@
 
 #include "h264_slice.h"
 
-typedef struct SliceHeader {
-    unsigned char unknown_0[24];
-    unsigned short frame_num;
-    unsigned short ref_frame_num;
-    unsigned char unknown_1c[3];
-    unsigned char slice_type;
-    unsigned char unknown_20[4];
-    unsigned char qp;
-    unsigned char disable_deblocking_filter_idc;
-    signed char alpha_offset;
-    signed char beta_offset;
-    unsigned char unknown_28;
-    unsigned char no_output_of_prior_pics_flag;
-    unsigned char long_term_reference_flag;
-    unsigned char num_ref_idx_active[2];
-    unsigned char unknown_2d;
-    unsigned char num_ref_idx_override_flag;
-    unsigned char unknown_2f[5];
-    unsigned char redundant_pic_cnt;
-    unsigned char unknown_35;
-    unsigned char nal_ref_idc;
-    unsigned char nal_unit_type;
-    unsigned char unknown_38;
-    unsigned char has_mmco5;
-    unsigned char unknown_3a[38];
-    unsigned short unknown_60;
-    unsigned char unknown_62[386];
-    H264Decoder *decoder;
-    unsigned char picture_released;
-    unsigned char unknown_1e9[3];
-    unsigned slice_group_change_cycle;
-    unsigned char ref_pic_list_reordering_flag;
-    unsigned char unknown_1f1[3];
-} SliceHeader;
-
-typedef struct {
-    int operation;
-    int difference_of_pic_nums;
-    int long_term_idx;
-    int max_long_term_idx;
-} MmcoCommand;
-
-typedef struct RefPicMarking {
-    unsigned char valid;
-    unsigned char adaptive;
-    unsigned char count;
-    unsigned char idr;
-    unsigned char no_output_of_prior_pics_flag;
-    unsigned char long_term_reference_flag;
-    MmcoCommand commands[8];
-} RefPicMarking;
-
 typedef struct CodecTables {
     unsigned char unknown_0[36];
     const unsigned char *chroma_qp;
@@ -64,8 +12,7 @@ typedef struct CodecTables {
 } CodecTables;
 
 typedef struct BlockMotion {
-    short x;
-    short y;
+    short mv[2];
     signed char ref_idx;
     unsigned char unknown_5;
     unsigned char unknown_6;
