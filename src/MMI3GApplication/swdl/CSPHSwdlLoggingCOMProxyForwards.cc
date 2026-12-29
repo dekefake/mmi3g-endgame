@@ -5,9 +5,9 @@ extern const char s_file[] __asm__("s_095c5af0");
 
 class ISPHSwdlLoggingCOMProxyClient {
 public:
-    int request1(const void *owner, int value) __asm__("FUN_08723cdc");
-    void send2() __asm__("FUN_08723d40");
-    int request3(const void *owner, int value) __asm__("FUN_08723e08");
+    int requestSetUpdate(const void *owner, int value) __asm__("FUN_08723cdc");
+    void requestSelectSubUpdate() __asm__("FUN_08723d40");
+    int requestGetUnusualEvent(const void *owner, int value) __asm__("FUN_08723e08");
 };
 
 class CSPHSwdlLoggingCOMProxy {
@@ -27,7 +27,7 @@ int CSPHSwdlLoggingCOMProxy::reply0(int value)
         hbAssertFailed(322, s_file);
         return 0;
     }
-    return m_client->request1(this, value);
+    return m_client->requestSetUpdate(this, value);
 }
 
 void CSPHSwdlLoggingCOMProxy::reply2()
@@ -35,7 +35,7 @@ void CSPHSwdlLoggingCOMProxy::reply2()
     if (m_client == 0)
         hbAssertFailed(338, s_file);
     else
-        m_client->send2();
+        m_client->requestSelectSubUpdate();
 }
 
 int CSPHSwdlLoggingCOMProxy::reply5(int value)
@@ -44,5 +44,5 @@ int CSPHSwdlLoggingCOMProxy::reply5(int value)
         hbAssertFailed(381, s_file);
         return 0;
     }
-    return m_client->request3(this, value);
+    return m_client->requestGetUnusualEvent(this, value);
 }

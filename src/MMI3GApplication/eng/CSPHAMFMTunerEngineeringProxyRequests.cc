@@ -31,7 +31,7 @@ public:
     void requestSetDiversity(const int &value) __asm__("FUN_0912f520");
     void requestSetFrequency(int value1, char value2) __asm__("FUN_0912f558");
     void requestScan(const int &value) __asm__("FUN_0912f59c");
-    void sendRequest0(const int &value) __asm__("FUN_0912f61c");
+    void abortAnnouncement(const int &value) __asm__("FUN_0912f61c");
     void setAnnouncementSwitch(char value) __asm__("FUN_0912f654");
 
 private:
@@ -67,7 +67,7 @@ void CSPHAMFMTunerEngineeringProxy::requestScan(const int &value)
     post(message);
 }
 
-void CSPHAMFMTunerEngineeringProxy::sendRequest0(const int &value)
+void CSPHAMFMTunerEngineeringProxy::abortAnnouncement(const int &value)
 {
     CSPHAMFMTunerEngineeringRequest *message = createMessage(0);
     message->data().m_36 = value;

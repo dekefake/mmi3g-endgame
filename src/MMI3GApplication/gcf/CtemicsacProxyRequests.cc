@@ -19,13 +19,13 @@ struct CtemicsacRequest : public CHBRequestMessage {
 
 class CtemicsacProxy : public CHBRequestProxy {
 public:
-    int request0(const void *owner, const CHBString &value) __asm__("FUN_089ee540");
+    int open(const void *owner, const CHBString &value) __asm__("FUN_089ee540");
 
 private:
     CtemicsacRequest *createMessage(int kind) __asm__("FUN_089ee4f0");
 };
 
-int CtemicsacProxy::request0(const void *owner, const CHBString &value)
+int CtemicsacProxy::open(const void *owner, const CHBString &value)
 {
     attach(0x80000000, ++m_sequence, owner);
     CtemicsacRequest *message = createMessage(0);

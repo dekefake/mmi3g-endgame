@@ -28,14 +28,14 @@ struct CSGPersistencyClientRequest : public CHBRequestMessage {
 
 class CSGPersistencyClientProxy : public CHBRequestProxy {
 public:
-    void sendRequest0(char value1, const PersistencyClientValueA &value2, const PersistencyClientValueB &value3) __asm__("FUN_085278b8");
-    void sendRequest1(char value1, const PersistencyClientValueA &value2, const PersistencyClientValueB &value3) __asm__("FUN_08527920");
+    void sendProfileData(char value1, const PersistencyClientValueA &value2, const PersistencyClientValueB &value3) __asm__("FUN_085278b8");
+    void sendGeneralData(char value1, const PersistencyClientValueA &value2, const PersistencyClientValueB &value3) __asm__("FUN_08527920");
 
 private:
     CSGPersistencyClientRequest *createMessage(int kind) __asm__("FUN_08527868");
 };
 
-void CSGPersistencyClientProxy::sendRequest0(char value1, const PersistencyClientValueA &value2, const PersistencyClientValueB &value3)
+void CSGPersistencyClientProxy::sendProfileData(char value1, const PersistencyClientValueA &value2, const PersistencyClientValueB &value3)
 {
     CSGPersistencyClientRequest *message = createMessage(0);
     message->data().set0(value1);
@@ -44,7 +44,7 @@ void CSGPersistencyClientProxy::sendRequest0(char value1, const PersistencyClien
     post(message);
 }
 
-void CSGPersistencyClientProxy::sendRequest1(char value1, const PersistencyClientValueA &value2, const PersistencyClientValueB &value3)
+void CSGPersistencyClientProxy::sendGeneralData(char value1, const PersistencyClientValueA &value2, const PersistencyClientValueB &value3)
 {
     CSGPersistencyClientRequest *message = createMessage(1);
     message->data().set0(value1);

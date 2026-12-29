@@ -8,7 +8,7 @@ public:
     void sendRequest0(char value) __asm__("FUN_08720dc8");
     void sendRequest3(char value) __asm__("FUN_08720ed8");
     int request3(const void *owner, int value) __asm__("FUN_08721078");
-    int request4(const void *owner, int value) __asm__("FUN_08721118");
+    int requestStation(const void *owner, int value) __asm__("FUN_08721118");
 };
 
 class CSPHSwdlDeviceInfoCOMProxy {
@@ -54,5 +54,5 @@ int CSPHSwdlDeviceInfoCOMProxy::reply13(int value)
         hbAssertFailed(784, s_file);
         return 0;
     }
-    return m_client->request4(this, value);
+    return m_client->requestStation(this, value);
 }

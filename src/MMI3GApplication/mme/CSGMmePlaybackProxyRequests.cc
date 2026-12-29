@@ -22,14 +22,14 @@ struct CSGMmePlaybackRequest : public CHBRequestMessage {
 
 class CSGMmePlaybackProxy : public CHBRequestProxy {
 public:
-    int request23(const void *owner, const CHBString &value) __asm__("FUN_084625ec");
+    int openPath(const void *owner, const CHBString &value) __asm__("FUN_084625ec");
     void setCount(const int &value) __asm__("FUN_08462504");
 
 private:
     CSGMmePlaybackRequest *createMessage(int kind) __asm__("FUN_08462024");
 };
 
-int CSGMmePlaybackProxy::request23(const void *owner, const CHBString &value)
+int CSGMmePlaybackProxy::openPath(const void *owner, const CHBString &value)
 {
     attach(0x80000003, ++m_sequence, owner);
     CSGMmePlaybackRequest *message = createMessage(23);

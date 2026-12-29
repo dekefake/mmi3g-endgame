@@ -27,7 +27,7 @@ class CSPHDABTunerEngineeringProxy : public CHBRequestProxy {
 public:
     void setFollowMode(const int &value) __asm__("FUN_0916ee30");
     void setMonitorMode(char value) __asm__("FUN_0916eee0");
-    void sendRequest0(short value) __asm__("FUN_0916ef18");
+    void abortAnnouncement(short value) __asm__("FUN_0916ef18");
     void setAnnouncementFilter(short value) __asm__("FUN_0916ef50");
     void setServiceMask(short value) __asm__("FUN_0916ef88");
 
@@ -49,7 +49,7 @@ void CSPHDABTunerEngineeringProxy::setMonitorMode(char value)
     post(message);
 }
 
-void CSPHDABTunerEngineeringProxy::sendRequest0(short value)
+void CSPHDABTunerEngineeringProxy::abortAnnouncement(short value)
 {
     CSPHDABTunerEngineeringRequest *message = createMessage(0);
     message->data().set38(value);

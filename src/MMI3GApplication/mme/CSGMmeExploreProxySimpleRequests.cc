@@ -15,13 +15,13 @@ struct CSGMmeExploreRequest : public CHBRequestMessage {
 
 class CSGMmeExploreProxy : public CHBRequestProxy {
 public:
-    int request1(const void *owner, const int &value) __asm__("FUN_084542ac");
+    int closeSession(const void *owner, const int &value) __asm__("FUN_084542ac");
 
 private:
     CSGMmeExploreRequest *createMessage(int kind) __asm__("FUN_084541dc");
 };
 
-int CSGMmeExploreProxy::request1(const void *owner, const int &value)
+int CSGMmeExploreProxy::closeSession(const void *owner, const int &value)
 {
     attach(0x80000003, ++m_sequence, owner);
     CSGMmeExploreRequest *message = createMessage(1);

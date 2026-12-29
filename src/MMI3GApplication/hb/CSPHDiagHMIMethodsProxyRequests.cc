@@ -23,9 +23,9 @@ struct CSPHDiagHMIMethodsRequest : public CHBRequestMessage {
 
 class CSPHDiagHMIMethodsProxy : public CHBRequestProxy {
 public:
-    int request10(const void *owner, const int &value) __asm__("FUN_09177b50");
-    int request12(const void *owner, const int &value) __asm__("FUN_09177c28");
-    int request16(const void *owner, const int &value) __asm__("FUN_09177dd4");
+    int storeTrafficProgram(const void *owner, const int &value) __asm__("FUN_09177b50");
+    int storeLanguagePopup(const void *owner, const int &value) __asm__("FUN_09177c28");
+    int storeEngineeringMenu(const void *owner, const int &value) __asm__("FUN_09177dd4");
     void setPopupLock(const int &value) __asm__("FUN_09177a70");
     void setSkin(const int &value) __asm__("FUN_09177aa8");
     void setKey(char value) __asm__("FUN_09177ae0");
@@ -37,7 +37,7 @@ private:
     CSPHDiagHMIMethodsRequest *createMessage(int kind) __asm__("FUN_091779b8");
 };
 
-int CSPHDiagHMIMethodsProxy::request10(const void *owner, const int &value)
+int CSPHDiagHMIMethodsProxy::storeTrafficProgram(const void *owner, const int &value)
 {
     attach(0x80000006, ++m_sequence, owner);
     CSPHDiagHMIMethodsRequest *message = createMessage(10);
@@ -47,7 +47,7 @@ int CSPHDiagHMIMethodsProxy::request10(const void *owner, const int &value)
     return m_sequence;
 }
 
-int CSPHDiagHMIMethodsProxy::request12(const void *owner, const int &value)
+int CSPHDiagHMIMethodsProxy::storeLanguagePopup(const void *owner, const int &value)
 {
     attach(0x80000005, ++m_sequence, owner);
     CSPHDiagHMIMethodsRequest *message = createMessage(12);
@@ -57,7 +57,7 @@ int CSPHDiagHMIMethodsProxy::request12(const void *owner, const int &value)
     return m_sequence;
 }
 
-int CSPHDiagHMIMethodsProxy::request16(const void *owner, const int &value)
+int CSPHDiagHMIMethodsProxy::storeEngineeringMenu(const void *owner, const int &value)
 {
     attach(0x80000008, ++m_sequence, owner);
     CSPHDiagHMIMethodsRequest *message = createMessage(16);

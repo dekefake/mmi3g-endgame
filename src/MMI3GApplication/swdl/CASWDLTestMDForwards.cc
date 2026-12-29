@@ -10,14 +10,14 @@ public:
 
 class CASWDLTestMD {
 public:
-    void reply17() __asm__("FUN_08634edc");
+    void requestRestart() __asm__("FUN_08634edc");
 
 private:
     char m_0[20];
     IASWDLTestMDClient *m_client;
 };
 
-void CASWDLTestMD::reply17()
+void CASWDLTestMD::requestRestart()
 {
     if (m_client == 0)
         hbAssertFailed(1056, s_file);

@@ -15,19 +15,19 @@ public:
 
 class CSWDLDevCtrlSelection {
 public:
-    void reply5() __asm__("FUN_08609f48");
-    void reply6() __asm__("FUN_08609f7c");
-    void reply7() __asm__("FUN_08609fb0");
-    void reply16() __asm__("FUN_0860a020");
+    void setPhase() __asm__("FUN_08609f48");
+    void setCancelable() __asm__("FUN_08609f7c");
+    void setActive() __asm__("FUN_08609fb0");
+    void showWaiting() __asm__("FUN_0860a020");
     void requestStart(const int &value1, const int &value2) __asm__("FUN_0860a0a8");
-    void reply10() __asm__("FUN_0860a0dc");
+    void setMode() __asm__("FUN_0860a0dc");
 
 private:
     char m_0[20];
     CSPHStartupProxy *m_client;
 };
 
-void CSWDLDevCtrlSelection::reply5()
+void CSWDLDevCtrlSelection::setPhase()
 {
     if (m_client == 0)
         hbAssertFailed(819, s_file);
@@ -35,7 +35,7 @@ void CSWDLDevCtrlSelection::reply5()
         m_client->send1();
 }
 
-void CSWDLDevCtrlSelection::reply6()
+void CSWDLDevCtrlSelection::setCancelable()
 {
     if (m_client == 0)
         hbAssertFailed(830, s_file);
@@ -43,7 +43,7 @@ void CSWDLDevCtrlSelection::reply6()
         m_client->send2();
 }
 
-void CSWDLDevCtrlSelection::reply7()
+void CSWDLDevCtrlSelection::setActive()
 {
     if (m_client == 0)
         hbAssertFailed(841, s_file);
@@ -51,7 +51,7 @@ void CSWDLDevCtrlSelection::reply7()
         m_client->send3();
 }
 
-void CSWDLDevCtrlSelection::reply16()
+void CSWDLDevCtrlSelection::showWaiting()
 {
     if (m_client == 0)
         hbAssertFailed(1045, s_file);
@@ -67,7 +67,7 @@ void CSWDLDevCtrlSelection::requestStart(const int &value1, const int &value2)
         m_client->sendStartDomain(value1, value2);
 }
 
-void CSWDLDevCtrlSelection::reply10()
+void CSWDLDevCtrlSelection::setMode()
 {
     if (m_client == 0)
         hbAssertFailed(580, s_file);

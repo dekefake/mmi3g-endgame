@@ -5,7 +5,7 @@ extern const char s_file[] __asm__("s_096b8e30");
 
 class IDTCPresCtrlClient {
 public:
-    int request1(const void *owner, int value) __asm__("FUN_0902cb04");
+    int requestStatus(const void *owner, int value) __asm__("FUN_0902cb04");
 };
 
 class CDTCPresCtrl {
@@ -23,5 +23,5 @@ int CDTCPresCtrl::requestDelete(int value)
         hbAssertFailed(425, s_file);
         return 0;
     }
-    return m_client->request1(this, value);
+    return m_client->requestStatus(this, value);
 }

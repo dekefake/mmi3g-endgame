@@ -15,8 +15,8 @@ class CASWDLAutoRun {
 public:
     void reply0() __asm__("FUN_08655168");
     int reply3(int value) __asm__("FUN_086551dc");
-    void reply17() __asm__("FUN_0865521c");
-    void reply8() __asm__("FUN_0865528c");
+    void setMediumAccepted() __asm__("FUN_0865521c");
+    void startCompatible() __asm__("FUN_0865528c");
 
 private:
     char m_0[20];
@@ -40,7 +40,7 @@ int CASWDLAutoRun::reply3(int value)
     return m_client->request2(this, value);
 }
 
-void CASWDLAutoRun::reply17()
+void CASWDLAutoRun::setMediumAccepted()
 {
     if (m_client == 0)
         hbAssertFailed(1201, s_file);
@@ -48,7 +48,7 @@ void CASWDLAutoRun::reply17()
         m_client->send3();
 }
 
-void CASWDLAutoRun::reply8()
+void CASWDLAutoRun::startCompatible()
 {
     if (m_client == 0)
         hbAssertFailed(1260, s_file);

@@ -11,7 +11,7 @@ public:
 
 class CAddressbookPresCtrl {
 public:
-    void sendRequest2() __asm__("FUN_08879c10");
+    void startLinkQueue() __asm__("FUN_08879c10");
     int request3(const int &value) __asm__("FUN_08879c80");
 
 private:
@@ -19,7 +19,7 @@ private:
     CTrackedProxy *m_client;
 };
 
-void CAddressbookPresCtrl::sendRequest2()
+void CAddressbookPresCtrl::startLinkQueue()
 {
     if (m_client == 0)
         hbAssertFailed(429, s_file);

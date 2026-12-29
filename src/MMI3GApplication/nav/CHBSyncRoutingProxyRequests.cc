@@ -19,13 +19,13 @@ struct CHBSyncRoutingRequest : public CHBRequestMessage {
 
 class CHBSyncRoutingProxy : public CHBRequestProxy {
 public:
-    int request1(const void *owner, const CHBString &value) __asm__("FUN_08de7d2c");
+    int disconnect(const void *owner, const CHBString &value) __asm__("FUN_08de7d2c");
 
 private:
     CHBSyncRoutingRequest *createMessage(int kind) __asm__("FUN_08de7c5c");
 };
 
-int CHBSyncRoutingProxy::request1(const void *owner, const CHBString &value)
+int CHBSyncRoutingProxy::disconnect(const void *owner, const CHBString &value)
 {
     attach(0x80000001, ++m_sequence, owner);
     CHBSyncRoutingRequest *message = createMessage(1);

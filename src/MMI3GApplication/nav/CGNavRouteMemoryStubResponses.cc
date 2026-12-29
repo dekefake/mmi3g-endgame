@@ -26,10 +26,10 @@ private:
 
 class CGNavRouteMemoryStub : public CHBStub {
 public:
-    void sendResponse6(const int &value) __asm__("FUN_0817ce4c");
+    void sendReplaceRoutesResult(const int &value) __asm__("FUN_0817ce4c");
 };
 
-void CGNavRouteMemoryStub::sendResponse6(const int &value)
+void CGNavRouteMemoryStub::sendReplaceRoutesResult(const int &value)
 {
     int client = findClient(0x80000006);
     if (client >= 0) {

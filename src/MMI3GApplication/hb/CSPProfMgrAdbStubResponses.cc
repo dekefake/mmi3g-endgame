@@ -19,14 +19,14 @@ private:
 
 class CSPProfMgrAdbStub : public CHBStub {
 public:
-    void sendResponse5(const int &value) __asm__("FUN_091cf1c8");
+    void deleteDatabaseResult(const int &value) __asm__("FUN_091cf1c8");
     void sendResponse4() __asm__("FUN_091cf25c");
     void sendResponse3() __asm__("FUN_091cf2e0");
     void sendResponse2(const int &value) __asm__("FUN_091cf364");
     void sendResponse0() __asm__("FUN_091cf4a4");
 };
 
-void CSPProfMgrAdbStub::sendResponse5(const int &value)
+void CSPProfMgrAdbStub::deleteDatabaseResult(const int &value)
 {
     int client = findClient(0x80000005);
     if (client >= 0) {
