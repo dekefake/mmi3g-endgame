@@ -25,7 +25,14 @@ struct SMoipElement7 {
     SMoipElement7();
     ~SMoipElement7();
 
-    int m_data[2];
+    short m_0;
+    char m_pad2[2];
+    int m_4;
 };
 
 template CHBList<SMoipElement7>::CHBList(int capacity);
+
+SMoipElement7::SMoipElement7()
+    : m_0(0), m_4(0)
+{
+}

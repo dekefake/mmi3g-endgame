@@ -89,3 +89,17 @@ SSwdlItem *CSwdlOwnedItem20::take()
     m_item = 0;
     return taken;
 }
+
+SSwdlItem *CSwdlOwnedItem18::take()
+{
+    SSwdlItem *taken = m_item;
+    m_item = 0;
+    return taken;
+}
+
+SSwdlItem *CSwdlOwnedItem14::take()
+{
+    SSwdlItem *taken = m_item;
+    m_item = 0;
+    return taken;
+}

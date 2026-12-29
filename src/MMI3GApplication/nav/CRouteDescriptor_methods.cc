@@ -2,6 +2,11 @@
 /* asmtree-syms: _ZN11CGSegmentIdC1ERKS_=0x081b034c _ZN13CNavSelectionC1Ev=0x08d66e20 _ZN14CGRouteSegmentC1Ev=0x0833b408 _ZN16CRouteDescriptorC1ERKiRK11CGSegmentIdS1_S1_S1_=0x08d66048 _ZTV16CRouteDescriptor=0x0983cdf4 */
 #pragma interface
 
+class CRouteSegmentCard {
+private:
+    int m_0;
+};
+
 class CGNavDevEventBroker;
 class CGNavDevRTSM;
 
@@ -17,6 +22,7 @@ class CRouteDescriptor {
 public:
     CRouteDescriptor(const int &value, const CGSegmentId &gSegmentId, const int &value2, const int &value3, const int &value4);
     virtual void vf00();
+    const CRouteSegmentCard &segmentCard() const __asm__("FUN_08d30722");
 
     int m_4;
     CGSegmentId m_8;
@@ -24,6 +30,8 @@ public:
     char m_unused32[4];
     int m_36;
     int m_40;
+    int m_pad44[3];
+    CRouteSegmentCard m_segmentCard;
 };
 
 class CGRouteSegment {
@@ -81,4 +89,9 @@ int CGNavDevContext::notify(int functionId, int isOn)
 int CGNavDevRTSM::unregisterFunction(int function)
 {
     return m_12->removeObservation(function, this);
+}
+
+const CRouteSegmentCard &CRouteDescriptor::segmentCard() const
+{
+    return m_segmentCard;
 }

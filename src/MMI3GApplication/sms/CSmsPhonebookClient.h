@@ -6,6 +6,10 @@
 class CPhonebookName {
 public:
     const CHBString &text() const __asm__("FUN_09073158");
+
+private:
+    int m_pad0[3];
+    CHBString m_text;
 };
 
 class CPhonebookNameList {

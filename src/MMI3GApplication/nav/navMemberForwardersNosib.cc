@@ -30,51 +30,12 @@ private:
     CNavSemaphore m_target;
 };
 
-class CNavNosibTarget {
-public:
-    void invoke(int b, int c, int d) __asm__("FUN_08de2f10");
-    char m_0;
-};
-
-class CNavNosibForwarder_4 {
-public:
-    void invoke(int b, int c, int d) __asm__("FUN_08de2f28");
-
-private:
-    int m_pad[3];
-    CNavNosibTarget m_target;
-};
-
-class CCdmJobQueue {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_08e9aa58");
-    char m_0;
-};
-
-class CNavNosibForwarder_5 {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_08e90a14");
-
-private:
-    int m_pad[6];
-    CCdmJobQueue m_target;
-};
 void CNavNosibForwarder::destroy(int b, int c, int d)
 {
     m_target.destroy(b, c, d);
 }
 
 void CNavNosibForwarder_2::destroy(int b, int c, int d)
-{
-    m_target.destroy(b, c, d);
-}
-
-void CNavNosibForwarder_4::invoke(int b, int c, int d)
-{
-    m_target.invoke(b, c, d);
-}
-
-void CNavNosibForwarder_5::destroy(int b, int c, int d)
 {
     m_target.destroy(b, c, d);
 }

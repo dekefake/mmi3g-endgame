@@ -95,6 +95,10 @@ class CNavRouteAreaList {
 public:
     unsigned count() const __asm__("FUN_08e3cf6c");
     const SNavRouteArea &at(int i) const __asm__("FUN_08e3cf8e");
+
+private:
+    int m_pad0;
+    unsigned m_count;
 };
 
 struct SNavTripDestination {

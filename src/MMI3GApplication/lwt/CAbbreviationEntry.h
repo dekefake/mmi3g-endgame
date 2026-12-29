@@ -13,6 +13,8 @@ public:
     int getRule(int rule) const __asm__("FUN_09385760");
     int getText(unsigned index) __asm__("FUN_093857ae");
     void removeText(unsigned index) __asm__("FUN_09385854");
+    int isPrefix() const __asm__("FUN_09386f08");
+    int isPostfix() const __asm__("FUN_09386f18");
 
 private:
     int m_0;

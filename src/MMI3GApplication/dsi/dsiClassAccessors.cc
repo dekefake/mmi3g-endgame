@@ -44,17 +44,6 @@ private:
     int m_4;
 };
 
-class SDsiData_2 {
-public:
-    int get40() const __asm__("FUN_086fcfd8");
-    int get36() const __asm__("FUN_086fd11c");
-
-private:
-    int m_pad0[9];
-    int m_36;
-    int m_40;
-};
-
 class SDsiData_4 {
 public:
     int get44() const __asm__("FUN_086fd628");
@@ -144,16 +133,6 @@ int CDSIStreamQueue::get4() const
 void CDSIStreamQueue::set4(int value)
 {
     m_4 = value;
-}
-
-int SDsiData_2::get40() const
-{
-    return m_40;
-}
-
-int SDsiData_2::get36() const
-{
-    return m_36;
 }
 
 int SDsiData_4::get44() const

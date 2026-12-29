@@ -26,18 +26,6 @@ public:
     void operator delete(void *p);
 };
 
-struct SNavProxyReq_2 {
-    int m_pad[193];
-    int m_772;
-};
-
-class CNavProxy_2 {
-public:
-    SNavProxyReq_2 *allocReq(int id) __asm__("FUN_08dca898");
-    int sendReq(void *req) __asm__("FUN_08093164");
-    int sendCmd15(const int &value) __asm__("FUN_08dcb174");
-};
-
 class CNavCustomBase_2 {
 public:
     virtual ~CNavCustomBase_2();
@@ -211,13 +199,6 @@ int CNavProxy::sendCmd25(const int &value)
 
 CFDNonDigitalizedAreaStatusBase::~CFDNonDigitalizedAreaStatusBase()
 {
-}
-
-int CNavProxy_2::sendCmd15(const int &value)
-{
-    SNavProxyReq_2 *req = allocReq(15);
-    req->m_772 = value;
-    return sendReq(req);
 }
 
 CISPosPath::~CISPosPath()

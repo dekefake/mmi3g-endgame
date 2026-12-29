@@ -25,9 +25,11 @@ public:
     int alternative() const __asm__("FUN_081fd04a");
     int isActive() const __asm__("FUN_081fd08a");
     int isChecked() const __asm__("FUN_081fd09a");
+    int target() const __asm__("FUN_081fd05a");
 
 private:
-    int m_pad0[9];
+    int m_target;
+    int m_pad4[8];
     int m_alternative;
     int m_active;
     int m_pad44[4];
@@ -61,4 +63,9 @@ int CRouteDescription::isActive() const
 int CRouteDescription::isChecked() const
 {
     return m_checked;
+}
+
+int CRouteDescription::target() const
+{
+    return m_target;
 }

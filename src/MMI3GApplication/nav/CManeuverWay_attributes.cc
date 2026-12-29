@@ -12,9 +12,12 @@ public:
     int isTypeUnknown() const __asm__("FUN_08229762");
     int isRestricted() const __asm__("FUN_08229794");
     int isCrossing() const __asm__("FUN_08229948");
+    int nameId() const __asm__("FUN_08227470");
 
 private:
     const SWayWords *m_way;
+    int m_pad4[8];
+    int m_nameId;
 };
 
 int CManeuverWay::isTypeUnknown() const
@@ -30,4 +33,9 @@ int CManeuverWay::isRestricted() const
 int CManeuverWay::isCrossing() const
 {
     return (m_way->m_properties & 0x1600000) != 0;
+}
+
+int CManeuverWay::nameId() const
+{
+    return m_nameId;
 }

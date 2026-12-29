@@ -340,8 +340,10 @@ public:
     int enterEquidistant(const SotWayPoint *point) __asm__("FUN_08f40a0c");
     int isRecording() const __asm__("FUN_08f411f4");
     void extendRemoved(int time) __asm__("FUN_08f45900");
+    int trackSize() const __asm__("FUN_08f35b8a");
 
-    int m_0[2];
+    int m_0;
+    int m_trackSize;
     SotWayPointList m_8;
     int m_20[2];
     SotWayPointList m_28;
@@ -670,4 +672,9 @@ void CNavModule::useMainThread()
 int CSisValue::getText(int size, char *text) const
 {
     return read(size, text);
+}
+
+int SotWayPointTracer::trackSize() const
+{
+    return m_trackSize;
 }

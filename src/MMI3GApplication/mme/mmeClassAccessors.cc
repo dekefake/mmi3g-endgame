@@ -159,7 +159,6 @@ private:
 class SMmeData_6 {
 public:
     int get20() const __asm__("FUN_08793872");
-    void *addr32() __asm__("FUN_08793a56");
     void *addr40_2() __asm__("FUN_08793afc");
 
 private:
@@ -182,15 +181,6 @@ public:
 private:
     int m_pad0[5];
     int m_20;
-};
-
-class SMmeData_7 {
-public:
-    void set24(int value) __asm__("FUN_0879d1b4");
-
-private:
-    int m_pad0[6];
-    int m_24;
 };
 
 class CPMMESyncMachine {
@@ -418,11 +408,6 @@ int SMmeData_6::get20() const
     return m_20;
 }
 
-void *SMmeData_6::addr32()
-{
-    return &m_32;
-}
-
 void *SMmeData_6::addr40_2()
 {
     return &m_40;
@@ -431,11 +416,6 @@ void *SMmeData_6::addr40_2()
 void *CPMediaTrackInfoCopy::addr20()
 {
     return &m_20;
-}
-
-void SMmeData_7::set24(int value)
-{
-    m_24 = value;
 }
 
 void *CPMMESyncMachine::addr28()

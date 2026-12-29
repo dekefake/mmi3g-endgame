@@ -25,6 +25,7 @@ public:
         __asm__("FUN_08e9c090");
     int openDatabase(const char *name) __asm__("FUN_08e9c3a4");
     void getState(SCdmDriver *driver, SCdmDriverState *state) __asm__("FUN_08e9c54c");
+    CCdmFileSystemAccess();
 };
 
 SCdmFileSystemState *getFileSystemState() __asm__("FUN_08e9bb50");

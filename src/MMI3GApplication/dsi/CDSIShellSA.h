@@ -57,7 +57,10 @@ public:
     bool sendStream(CDSIStream *stream) __asm__("FUN_086fe934");
 
 private:
-    char m_8[140];
+    char m_8[28];
+    int m_instance;
+    const char *m_name;
+    char m_pad44[104];
 };
 
 class CDSIShellNotificationHandler {

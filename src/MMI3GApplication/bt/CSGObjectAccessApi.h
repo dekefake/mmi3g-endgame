@@ -27,7 +27,8 @@ public:
     int value() const __asm__("FUN_08494150");
 
 private:
-    int m_4[2];
+    int m_4;
+    int m_8;
 };
 
 class CSGObjectAccessApi : public CGcfApiBase {

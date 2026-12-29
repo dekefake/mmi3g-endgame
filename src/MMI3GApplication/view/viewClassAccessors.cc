@@ -29,19 +29,6 @@ public:
     int value() const __asm__("FUN_0874ff2a");
 };
 
-class SViewData_2 {
-public:
-    void *addr8340() __asm__("FUN_08754f1c");
-    void *addr8788() __asm__("FUN_08754f30");
-
-private:
-    int m_pad0[1288];
-    int m_5152;
-    int m_pad1[796];
-    int m_8340;
-    int m_pad2[111];
-    int m_8788;
-};
 void *SViewData::addr92()
 {
     return &m_92;
@@ -75,14 +62,4 @@ void *SViewData::addr5624()
 int CExternalMediaPlayerProperty104LogFuncPropArray::value() const
 {
     return 49;
-}
-
-void *SViewData_2::addr8340()
-{
-    return &m_8340;
-}
-
-void *SViewData_2::addr8788()
-{
-    return &m_8788;
 }

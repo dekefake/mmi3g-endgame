@@ -585,7 +585,8 @@ template int CHBKeyedList<SHbKeyedItem18, CHBCompare<SHbKeyedItem18> >::indexOf(
 struct SHbMapEntry1 {
     SHbMapEntry1(const int &key, const int &value);
     ~SHbMapEntry1();
-    char m_data[8];
+    int m_0;
+    int m_4;
 };
 template <> int CHBKeyedList<SHbMapEntry1, CHBCompare<SHbMapEntry1> >::indexOf(const SHbMapEntry1 &value) const;
 template int CHBKeyedMap<SHbMapEntry1, CHBCompare<SHbMapEntry1>, int>::indexOfKey(const int &key) const;
@@ -648,7 +649,8 @@ template int CHBKeyedList<SHbKeyedItem22, CHBCompare<SHbKeyedItem22> >::indexOf(
 struct SHbMapEntry3 {
     SHbMapEntry3(const int &key, const int &value);
     ~SHbMapEntry3();
-    char m_data[8];
+    int m_0;
+    int m_4;
 };
 template <> int CHBKeyedList<SHbMapEntry3, CHBCompare<SHbMapEntry3> >::indexOf(const SHbMapEntry3 &value) const;
 template int CHBKeyedMap<SHbMapEntry3, CHBCompare<SHbMapEntry3>, int>::indexOfKey(const int &key) const;
@@ -849,3 +851,13 @@ struct SHbSearchItem19 {
     int m_value;
 };
 template int CHBListSearch<SHbSearchItem19>::removeMatch();
+
+SHbMapEntry1::SHbMapEntry1(const int &key, const int &value)
+    : m_0(key), m_4(value)
+{
+}
+
+SHbMapEntry3::SHbMapEntry3(const int &key, const int &value)
+    : m_0(key), m_4(value)
+{
+}

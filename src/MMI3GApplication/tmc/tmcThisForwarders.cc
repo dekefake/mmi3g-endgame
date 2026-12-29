@@ -10,16 +10,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_080f8538");
 };
 
-class CTmcBase_2 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_080f854c");
-};
-
-class CTmcForwarder_2 : public CTmcBase_2 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_080f8584");
-};
-
 class CTmcBase_3 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0824b030");
@@ -102,11 +92,6 @@ public:
 int CTmcForwarder::forward(int b, int c, int d)
 {
     return CTmcBase::call(b, c, d);
-}
-
-int CTmcForwarder_2::forward(int b, int c, int d)
-{
-    return CTmcBase_2::call(b, c, d);
 }
 
 int CTmcForwarder_3::forward(int b, int c, int d)

@@ -847,7 +847,9 @@ private:
     unsigned short m_queueId;
     char m_8[64 - 8];
     unsigned char m_instanceId;
-    char m_65[13032 - 65];
+    char m_65[27];
+    CDABSeekService m_seekService;
+    char m_pad516[12516];
     CDABSelectUserApp m_selectUserApp;
     char m_13456[14524 - 13032 - sizeof(CDABSelectUserApp)];
     CDABBackgroundScan m_backgroundScan;

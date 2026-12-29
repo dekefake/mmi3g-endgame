@@ -3,18 +3,34 @@
 
 #pragma interface
 
+struct CASWDLFileCopyInfo;
+
 class CASWDLFileCopyInfoVectorBase {
 public:
     CASWDLFileCopyInfoVectorBase();
     virtual ~CASWDLFileCopyInfoVectorBase();
 };
 
+class CASWDLFileCopyInfoVectorMember4 {
+public:
+    CASWDLFileCopyInfo &operator[](int i) __asm__("FUN_0863d72c");
+};
+
 class CASWDLFileCopyInfoVector : public CASWDLFileCopyInfoVectorBase {
 public:
     CASWDLFileCopyInfoVector(const CASWDLFileCopyInfoVector &other);
     virtual ~CASWDLFileCopyInfoVector();
+    CASWDLFileCopyInfo &operator[](int i) __asm__("FUN_0863d768");
+
+private:
+    CASWDLFileCopyInfoVectorMember4 m_4;
 };
 
 CASWDLFileCopyInfoVector::CASWDLFileCopyInfoVector(const CASWDLFileCopyInfoVector &other)
 {
+}
+
+CASWDLFileCopyInfo &CASWDLFileCopyInfoVector::operator[](int i)
+{
+    return m_4.operator[](i);
 }

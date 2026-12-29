@@ -47,11 +47,6 @@ private:
     int m_56;
 };
 
-class SCarData_3 {
-public:
-    SCarData_3 *self() __asm__("FUN_0886bde0");
-};
-
 class SCarData_4 {
 public:
     int get28() const __asm__("FUN_0886c0f0");
@@ -59,15 +54,6 @@ public:
 private:
     int m_pad0[7];
     int m_28;
-};
-
-class SCarData_6 {
-public:
-    SCarData_6 *self() __asm__("FUN_0886eab4");
-
-private:
-    int m_pad0[11];
-    int m_44;
 };
 
 class SCarData_7 {
@@ -517,19 +503,9 @@ int SCarData_2::get56() const
     return m_56;
 }
 
-SCarData_3 *SCarData_3::self()
-{
-    return this;
-}
-
 int SCarData_4::get28() const
 {
     return m_28;
-}
-
-SCarData_6 *SCarData_6::self()
-{
-    return this;
 }
 
 int SCarData_7::get36() const

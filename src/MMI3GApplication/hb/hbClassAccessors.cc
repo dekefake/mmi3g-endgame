@@ -115,15 +115,6 @@ public:
     void noop() __asm__("FUN_0807ce60");
 };
 
-class SHbData_3 {
-public:
-    int get4() const __asm__("FUN_0807d33c");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
 class CHBThreadLoadList {
 public:
     void noop() __asm__("FUN_08081150");
@@ -228,15 +219,6 @@ public:
 class C080ac740 {
 public:
     void noop() __asm__("FUN_080ac730");
-};
-
-class SHbData_6 {
-public:
-    void *addr88() __asm__("FUN_080f6b7a");
-
-private:
-    int m_pad0[22];
-    int m_88;
 };
 
 class E081858ec {
@@ -481,16 +463,6 @@ private:
     int m_0;
 };
 
-class SHbData_11 {
-public:
-    int get4() const __asm__("FUN_0860ead8");
-    int get4_2() const __asm__("FUN_0860eae8");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
 class C08612a98 {
 public:
     void noop() __asm__("FUN_086129fc");
@@ -654,15 +626,6 @@ public:
 class C08661a0c {
 public:
     void noop() __asm__("FUN_086619fc");
-};
-
-class SHbData_12 {
-public:
-    int get4() const __asm__("FUN_0866c7fc");
-
-private:
-    int m_pad0;
-    int m_4;
 };
 
 class SHbPairEntry_17 {
@@ -974,15 +937,6 @@ public:
     void noop() __asm__("FUN_08c6c9a0");
 };
 
-class SHbData_16 {
-public:
-    int get4() const __asm__("FUN_08c78c54");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
 class CHBCharacterByteCompare {
 public:
     void set0(int value) __asm__("FUN_08c79af0");
@@ -1190,11 +1144,6 @@ public:
     void noop() __asm__("FUN_0914483e");
 };
 
-class SHbRecord_6 {
-public:
-    void noop() __asm__("FUN_09154290");
-};
-
 class Attribute296 {
 public:
     void noop() __asm__("FUN_09154ed6");
@@ -1261,17 +1210,6 @@ private:
 class CGTmcPosition {
 public:
     void noop() __asm__("FUN_09349564");
-};
-
-class SHbData_20 {
-public:
-    int get268() const __asm__("FUN_093496e0");
-    int get272() const __asm__("FUN_093496f4");
-
-private:
-    int m_pad0[67];
-    int m_268;
-    int m_272;
 };
 
 class S09361638 {
@@ -1493,11 +1431,6 @@ void C0807ce70::noop()
 {
 }
 
-int SHbData_3::get4() const
-{
-    return m_4;
-}
-
 void CHBThreadLoadList::noop()
 {
 }
@@ -1577,11 +1510,6 @@ void E080ae638::noop()
 
 void C080ac740::noop()
 {
-}
-
-void *SHbData_6::addr88()
-{
-    return &m_88;
 }
 
 void E081858ec::noop()
@@ -1798,16 +1726,6 @@ void CSGDisplayManagementNotificationAttributes::reset0()
     m_0 = 0;
 }
 
-int SHbData_11::get4() const
-{
-    return m_4;
-}
-
-int SHbData_11::get4_2() const
-{
-    return m_4;
-}
-
 void C08612a98::noop()
 {
 }
@@ -1938,11 +1856,6 @@ void C086618a8::noop()
 
 void C08661a0c::noop()
 {
-}
-
-int SHbData_12::get4() const
-{
-    return m_4;
 }
 
 int SHbPairEntry_17::get4() const
@@ -2189,11 +2102,6 @@ void C08c6c9b0::noop()
 {
 }
 
-int SHbData_16::get4() const
-{
-    return m_4;
-}
-
 void CHBCharacterByteCompare::set0(int value)
 {
     m_0 = value;
@@ -2374,10 +2282,6 @@ void Attribute516::noop()
 {
 }
 
-void SHbRecord_6::noop()
-{
-}
-
 void Attribute296::noop()
 {
 }
@@ -2434,16 +2338,6 @@ void CSPShutdownCallbackNotificationAttributes::reset0()
 
 void CGTmcPosition::noop()
 {
-}
-
-int SHbData_20::get268() const
-{
-    return m_268;
-}
-
-int SHbData_20::get272() const
-{
-    return m_272;
 }
 
 void S09361638::noop()

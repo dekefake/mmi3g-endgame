@@ -10,16 +10,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0806b224");
 };
 
-class CTunerBase_2 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08084fe0");
-};
-
-class CTunerForwarder_2 : public CTunerBase_2 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0808500c");
-};
-
 class CTunerBase_3 {
 public:
     int call(int b, int c, int d) __asm__("FUN_08305d20");
@@ -57,11 +47,6 @@ public:
 int CTunerForwarder::forward(int b, int c, int d)
 {
     return CTunerBase::call(b, c, d);
-}
-
-int CTunerForwarder_2::forward(int b, int c, int d)
-{
-    return CTunerBase_2::call(b, c, d);
 }
 
 int CTunerForwarder_3::forward(int b, int c, int d)

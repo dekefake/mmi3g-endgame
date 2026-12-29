@@ -32,15 +32,6 @@ private:
     int m_8;
 };
 
-class CArg_08494108 {
-public:
-    int get8() const __asm__("FUN_08494150");
-
-private:
-    int m_pad0[2];
-    int m_8;
-};
-
 class CArg_084a6af8 {
 public:
     int get8() const __asm__("FUN_084a6b40");
@@ -1097,11 +1088,6 @@ int CArg08493fc4::get8() const
 }
 
 int CArg_084878b0::get8() const
-{
-    return m_8;
-}
-
-int CArg_08494108::get8() const
 {
     return m_8;
 }

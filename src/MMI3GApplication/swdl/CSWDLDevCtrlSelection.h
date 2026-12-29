@@ -138,7 +138,9 @@ public:
     void append(const unsigned short &flags) __asm__("FUN_08619764");
 
 private:
-    int m_0[5];
+    int m_0;
+    int m_count;
+    int m_pad8[3];
 };
 
 class CSWDLDevCtrlSelection;

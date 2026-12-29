@@ -124,6 +124,7 @@ public:
     CWayElement *getElement() __asm__("FUN_082289e4");
     const CSegmentId &getPreviousId() __asm__("FUN_0822096a");
     int isPending() __asm__("FUN_08228d78");
+    int getState() __asm__("FUN_08212c1c");
 
     int m_value;
     int m_pad48[6];
@@ -322,4 +323,9 @@ const CSegmentId &CWay::getPreviousId()
 int CWay::isPending()
 {
     return 0;
+}
+
+int CWay::getState()
+{
+    return m_value;
 }

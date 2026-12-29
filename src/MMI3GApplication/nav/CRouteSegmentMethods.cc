@@ -484,10 +484,25 @@ public:
     const CWayPosition *getStart() __asm__("FUN_082208ea");
     const CWayPosition *getEnd() __asm__("FUN_082208fe");
     int getTime() __asm__("FUN_08220912");
+    int getStartLength() __asm__("FUN_082207e0");
+    int getEndLength() __asm__("FUN_082207f0");
+    int getStartWay() __asm__("FUN_08220800");
+    int getEndWay() __asm__("FUN_08220810");
+    int getRemainingLength() __asm__("FUN_08220830");
+    unsigned short getAttributes() __asm__("FUN_08220852");
 
-    int m_0[5];
+    int m_0[3];
+    int m_startLength;
+    int m_endLength;
     unsigned char m_type;
-    char m_21[131];
+    char m_21[11];
+    int m_startWay;
+    int m_endWay;
+    char m_pad40[4];
+    int m_remainingLength;
+    char m_pad48[100];
+    unsigned short m_attributes;
+    char m_pad150[2];
     int m_speedClass;
     int m_roadClass;
     int m_isLast;
@@ -1189,4 +1204,34 @@ CWayIterator &CWayIterator::operator--()
 int CRouteSegment::getTime()
 {
     return m_time;
+}
+
+int CRouteSegment::getStartLength()
+{
+    return m_startLength;
+}
+
+int CRouteSegment::getEndLength()
+{
+    return m_endLength;
+}
+
+int CRouteSegment::getStartWay()
+{
+    return m_startWay;
+}
+
+int CRouteSegment::getEndWay()
+{
+    return m_endWay;
+}
+
+int CRouteSegment::getRemainingLength()
+{
+    return m_remainingLength;
+}
+
+unsigned short CRouteSegment::getAttributes()
+{
+    return m_attributes;
 }

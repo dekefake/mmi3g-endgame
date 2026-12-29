@@ -7,7 +7,13 @@ struct SFufElement2 {
     SFufElement2();
     ~SFufElement2();
 
-    int m_data[2];
+    int m_0;
+    int m_4;
 };
 
 template CHBList<SFufElement2>::CHBList(int capacity);
+
+SFufElement2::SFufElement2()
+    : m_0(0), m_4(0)
+{
+}

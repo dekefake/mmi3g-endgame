@@ -10,16 +10,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_0843f778");
 };
 
-class CDtcpNosibBase_2 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_0843f778");
-};
-
-class CDtcpNosibForwarder_2 : public CDtcpNosibBase_2 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_0843f790");
-};
-
 class CDtcpNosibBase_3 {
 public:
     void call(int b, int c, int d) __asm__("FUN_0843f6ec");
@@ -72,11 +62,6 @@ public:
 void CDtcpNosibForwarder::forward(int b, int c, int d)
 {
     CDtcpNosibBase::call(b, c, d);
-}
-
-void CDtcpNosibForwarder_2::forward(int b, int c, int d)
-{
-    CDtcpNosibBase_2::call(b, c, d);
 }
 
 void CDtcpNosibForwarder_3::forward(int b, int c, int d)

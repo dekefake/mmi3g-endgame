@@ -13,6 +13,8 @@ private:
     CNavParameterView *add(unsigned size) __asm__("FUN_08ea100c");
     int count() const __asm__("FUN_08206160");
     void reset() __asm__("FUN_08ea0c0c");
+    int m_pad0;
+    int m_count;
 };
 
 int CNavCriteriaList::addParameter(unsigned size, int type, const void *value)
@@ -26,4 +28,9 @@ int CNavCriteriaList::addParameter(unsigned size, int type, const void *value)
             reset();
     }
     return index;
+}
+
+int CNavCriteriaList::count() const
+{
+    return m_count;
 }

@@ -15,21 +15,6 @@ private:
     CNdrTarget m_target;
 };
 
-class CNdrTarget_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08f53490");
-    char m_0;
-};
-
-class CInfoXMessage_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08f51750");
-
-private:
-    int m_pad[4];
-    CNdrTarget_2 m_target;
-};
-
 class CNdrTarget_3 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08f51dd8");
@@ -60,11 +45,6 @@ private:
     CNdrTarget_4 m_target;
 };
 int CInfoXMessage::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CInfoXMessage_2::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }

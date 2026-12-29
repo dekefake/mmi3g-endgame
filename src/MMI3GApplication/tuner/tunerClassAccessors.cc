@@ -275,16 +275,6 @@ public:
     void noop() __asm__("FUN_09154320");
 };
 
-class STunerRecord_2 {
-public:
-    void noop() __asm__("FUN_091543b8");
-};
-
-class STunerRecord_3 {
-public:
-    void noop() __asm__("FUN_09154430");
-};
-
 class CSPHCarDriverAssistanceAttribute4 {
 public:
     void reset0() __asm__("FUN_09154464");
@@ -661,15 +651,6 @@ private:
     int m_0;
 };
 
-class STunerData_2 {
-public:
-    void *addr92() __asm__("FUN_091fceac");
-
-private:
-    int m_pad0[23];
-    int m_92;
-};
-
 class STunerData_3 {
 public:
     int value() const __asm__("FUN_09203f86");
@@ -856,14 +837,6 @@ void CSPHCarDriverAssistanceNotificationAttributes::reset0()
 }
 
 void CSPHCarDriverAssistanceAttribute1::noop()
-{
-}
-
-void STunerRecord_2::noop()
-{
-}
-
-void STunerRecord_3::noop()
 {
 }
 
@@ -1107,11 +1080,6 @@ void CSPProfileManagerNotificationAttributes::reset0()
 void CSPProfMgrAdbNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-void *STunerData_2::addr92()
-{
-    return &m_92;
 }
 
 int STunerData_3::value() const

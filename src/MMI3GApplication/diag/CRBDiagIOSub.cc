@@ -48,3 +48,108 @@ CHBString CRBDiagIOSub::logName() const
 {
     return CHBString(textPrefix) + fullName();
 }
+
+int CRBDiagIOSub::fileSize(CRBDiagExecInfo *execInfo, CDiagParameters *values, CDiagParameters **result)
+{
+    return m_impl->fileSize(execInfo, values, result);
+}
+
+int CRBDiagIOSub::append(CDiagParameters *values)
+{
+    return m_impl->append(values);
+}
+
+int CRBDiagIOSub::activateErrorCode(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->activateErrorCode(execInfo, values);
+}
+
+int CRBDiagIOSub::deactivateErrorCode(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->deactivateErrorCode(execInfo, values);
+}
+
+int CRBDiagIOSub::initArray(CDiagParameters *values)
+{
+    return m_impl->initArray(values);
+}
+
+int CRBDiagIOSub::store(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->store(execInfo, values);
+}
+
+int CRBDiagIOSub::load(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->load(execInfo, values);
+}
+
+int CRBDiagIOSub::remove(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->remove(execInfo, values);
+}
+
+int CRBDiagIOSub::set(CRBDiagExecInfo *execInfo, CDiagParameters *values, int isFirst)
+{
+    return m_impl->set(execInfo, values, isFirst);
+}
+
+int CRBDiagIOSub::notify(CRBDiagExecInfo *execInfo, CDiagParameters *values, int isGet, int isMultiple)
+{
+    return m_impl->notify(execInfo, values, isGet, isMultiple);
+}
+
+int CRBDiagIOSub::clear(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->clear(execInfo, values);
+}
+
+int CRBDiagIOSub::setMode(CDiagParameters *values)
+{
+    return m_impl->setMode(values);
+}
+
+int CRBDiagIOSub::sendTrigger(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->sendTrigger(execInfo, values);
+}
+
+int CRBDiagIOSub::openFile(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->openFile(execInfo, values);
+}
+
+int CRBDiagIOSub::closeFile(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->closeFile(execInfo, values);
+}
+
+int CRBDiagIOSub::writeFile(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->writeFile(execInfo, values);
+}
+
+int CRBDiagIOSub::readFile(CRBDiagExecInfo *execInfo, CDiagParameters *values, CDiagParameters **result)
+{
+    return m_impl->readFile(execInfo, values, result);
+}
+
+int CRBDiagIOSub::seek(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->seek(execInfo, values);
+}
+
+int CRBDiagIOSub::start(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->start(execInfo, values);
+}
+
+int CRBDiagIOSub::stop(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->stop(execInfo, values);
+}
+
+int CRBDiagIOSub::clearNotify(CRBDiagExecInfo *execInfo, CDiagParameters *values)
+{
+    return m_impl->clearNotify(execInfo, values);
+}

@@ -324,21 +324,6 @@ private:
     CNavTarget_21 m_target;
 };
 
-class CNavTarget_22 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082ede9e");
-    char m_0;
-};
-
-class CNavForwarder_23 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082edeb4");
-
-private:
-    int m_pad;
-    CNavTarget_22 m_target;
-};
-
 class CNavTarget_23 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_085975b4");
@@ -384,21 +369,6 @@ private:
     CNavTarget_25 m_target;
 };
 
-class CNavTarget_26 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e34cf8");
-    char m_0;
-};
-
-class CNavForwarder_24 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08d6b3fc");
-
-private:
-    int m_pad[6];
-    CNavTarget_26 m_target;
-};
-
 class CDSINotificationList {
 public:
     int init(int b, int c, int d) __asm__("FUN_08099b5c");
@@ -408,15 +378,6 @@ public:
 class CNavForwarder_25 {
 public:
     int init(int b, int c, int d) __asm__("FUN_08daf6c0");
-
-private:
-    int m_pad;
-    CDSINotificationList m_target;
-};
-
-class CNavForwarder_26 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_08daf6d8");
 
 private:
     int m_pad;
@@ -608,11 +569,6 @@ int CNavForwarder_22::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CNavForwarder_23::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
 int CSPHNavAudiNG3Impl::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -628,17 +584,7 @@ int CSPHNavAudiNG3Impl_3::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CNavForwarder_24::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
 int CNavForwarder_25::init(int b, int c, int d)
-{
-    return m_target.init(b, c, d);
-}
-
-int CNavForwarder_26::init(int b, int c, int d)
 {
     return m_target.init(b, c, d);
 }

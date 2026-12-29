@@ -65,7 +65,8 @@ public:
     int getState() const __asm__("FUN_08da8814");
 
 private:
-    int m_0[3];
+    int m_0[2];
+    int m_state;
 };
 
 class CGNavMapDeviceProxy {

@@ -110,3 +110,8 @@ void CDiagnosis::onMessage(const CDiagMessage *message)
     CDiagWrapper::instance()->receive(message->scope(), message->id(), message->index(), message->operation(),
         message->parameters(), 0, message->data());
 }
+
+int CDiagnosis::startupResult()
+{
+    return m_isStarted;
+}

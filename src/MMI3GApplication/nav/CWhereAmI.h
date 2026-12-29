@@ -48,7 +48,9 @@ public:
     int isResolved() const __asm__("FUN_08227698");
 
 private:
-    int m_data[12];
+    int m_data[2];
+    int m_road;
+    int m_pad12[9];
 };
 
 class CAddressList {

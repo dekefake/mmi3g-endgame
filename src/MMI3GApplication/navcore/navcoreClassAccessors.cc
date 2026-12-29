@@ -47,7 +47,6 @@ private:
 class SNavcoreData_4 {
 public:
     int get0() const __asm__("FUN_08ede52c");
-    int get5788() const __asm__("FUN_08ede550");
 
 private:
     int m_0;
@@ -59,8 +58,6 @@ private:
 class SNavcoreData_5 {
 public:
     void *addr5776() __asm__("FUN_08edf334");
-    int get6240() const __asm__("FUN_08edf348");
-    int get6244() const __asm__("FUN_08edf35c");
 
 private:
     int m_pad0[1444];
@@ -108,22 +105,7 @@ int SNavcoreData_4::get0() const
     return m_0;
 }
 
-int SNavcoreData_4::get5788() const
-{
-    return m_5788;
-}
-
 void *SNavcoreData_5::addr5776()
 {
     return &m_5776;
-}
-
-int SNavcoreData_5::get6240() const
-{
-    return m_6240;
-}
-
-int SNavcoreData_5::get6244() const
-{
-    return m_6244;
 }

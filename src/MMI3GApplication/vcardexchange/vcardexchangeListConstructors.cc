@@ -25,7 +25,13 @@ struct SVcardexchangeElement3 {
     SVcardexchangeElement3();
     ~SVcardexchangeElement3();
 
-    int m_data[2];
+    int m_0;
+    int m_4;
 };
 
 template CHBList<SVcardexchangeElement3>::CHBList(int capacity);
+
+SVcardexchangeElement3::SVcardexchangeElement3()
+    : m_0(0), m_4(0)
+{
+}

@@ -20,6 +20,7 @@ public:
 class CSPHBluetoothAttribute3 {
 public:
     ~CSPHBluetoothAttribute3();
+    void invoke(int) __asm__("FUN_087f8600");
 
     int m_0;
 };
@@ -27,6 +28,7 @@ public:
 class CReconnectListHandler {
 public:
     virtual ~CReconnectListHandler();
+    void invoke(int) __asm__("FUN_0880a2f8");
 
 private:
     CHistList0 m_connectionHistory;
@@ -44,4 +46,9 @@ private:
 
 CReconnectListHandler::~CReconnectListHandler()
 {
+}
+
+void CReconnectListHandler::invoke(int value)
+{
+    m_40.invoke(value);
 }

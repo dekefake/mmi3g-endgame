@@ -54,7 +54,8 @@ public:
     virtual void setTexturedOffset(unsigned offset);
 
 private:
-    int m_4[10];
+    CGGRTileJob *m_next;
+    int m_pad8[9];
 };
 
 class CGGRAreaStyle {

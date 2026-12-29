@@ -39,6 +39,10 @@ private:
 class CNavLanguageSettings {
 public:
     const CHBString &language() const __asm__("FUN_08585fd0");
+
+private:
+    int m_pad0[30];
+    CHBString m_language;
 };
 
 class CRoutePresenter {

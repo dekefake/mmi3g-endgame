@@ -11,6 +11,7 @@ int isPointEmpty(const SPoint *point) __asm__("FUN_082990e0");
 class CPointList {
 public:
     const SPoint *at(unsigned index) const __asm__("FUN_082edf5c");
+    unsigned pointCount() const __asm__("FUN_082ede9e");
 
 private:
     int m_0;
@@ -39,4 +40,9 @@ void CRGRoundabout::findCenter(SPoint *center, int *radius) const
         if (distance > *radius)
             *radius = distance;
     }
+}
+
+unsigned CRGRoundabout::pointCount() const
+{
+    return m_points.pointCount();
 }

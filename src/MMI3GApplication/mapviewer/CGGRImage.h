@@ -121,7 +121,9 @@ public:
     const CScreenPoint &position() const __asm__("FUN_08d112bc");
 
 private:
-    int m_0[5];
+    int m_0;
+    CScreenPoint m_position;
+    int m_pad12[2];
 };
 
 class CGGRImageQnx : public CGImage {

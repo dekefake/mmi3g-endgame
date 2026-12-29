@@ -299,7 +299,8 @@ public:
     void disable() __asm__("FUN_0879d20c");
 
 private:
-    int m_0[7];
+    int m_0[6];
+    CPMediaListActivation *m_listener;
 };
 
 class CPMediaListCtrl;

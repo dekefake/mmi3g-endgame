@@ -202,6 +202,10 @@ private:
 class CVoltageDevice {
 public:
     CVoltageAccess *access() __asm__("FUN_08754f1c");
+
+private:
+    int m_pad0[2085];
+    CVoltageAccess m_access;
 };
 
 class CIOCPresCtrlBatteryVoltage : public CIOCPresCtrlVersion, public CLogDevClient {
@@ -239,6 +243,10 @@ private:
 class CCableDevice {
 public:
     CCableAccess *access() __asm__("FUN_08754f30");
+
+private:
+    int m_pad0[2197];
+    CCableAccess m_access;
 };
 
 class CIOCPresCtrlAmiCable : public CIOCPresCtrlVersion, public CLogDevClient {

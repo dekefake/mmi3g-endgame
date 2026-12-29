@@ -120,7 +120,6 @@ private:
 
 class STmcData_7 {
 public:
-    int get4() const __asm__("FUN_080f58ec");
     void *addr88() __asm__("FUN_080f5990");
     void *addr8() __asm__("FUN_080f59a2");
     void *addr28() __asm__("FUN_080f59b4");
@@ -136,15 +135,6 @@ private:
     int m_48;
     int m_pad3[9];
     int m_88;
-};
-
-class STmcData_8 {
-public:
-    int get4() const __asm__("FUN_080f810a");
-
-private:
-    int m_0;
-    int m_4;
 };
 
 class S080f814c {
@@ -484,11 +474,6 @@ int STmcData_6::get136() const
     return m_136;
 }
 
-int STmcData_7::get4() const
-{
-    return m_4;
-}
-
 void *STmcData_7::addr88()
 {
     return &m_88;
@@ -507,11 +492,6 @@ void *STmcData_7::addr28()
 void *STmcData_7::addr48()
 {
     return &m_48;
-}
-
-int STmcData_8::get4() const
-{
-    return m_4;
 }
 
 int S080f814c::get12() const
