@@ -16872,3 +16872,20 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **A `goto` out of nested blocks**: a flag, set where the jump was, with `break` inside loops and switches, and `if (!isDone)` around what the jump skipped. The test disappears like the status test above.
   A flag also stands for `!a && b` chains over many members (`dvd/CGMappingTable.cc`).
 - **`__builtin_expect(a && b, x)`**: `(a && b) != 0`.
+- **A pinned status that is 0 before a trace object**: declare it after the trace object, `CHBTrace trace(...); int isFound = 0;` (`misc24/TraceAV24A.cc`).
+
+### Turning offset casts into members (MMI3GApplication, GCC 3.4 `-Os`)
+
+- **Who owns a function**: the assert file name and trace name it uses, the vtable slot that holds its address, and declarations with its address in other headers (`grep FUN_<address>`). `*SAEvent.cc` and `*Names.cc` give
+  the name of a request id.
+- **`add #124,r1; mov.l @(12,r1)` against `mov.w #136,r0; mov.l @(r0,r4)`**: the first reads the member by value, the second goes through a getter that returns a reference. An index into a member array adds the
+  offset another way than separate members do (`telephony/CPBTTelStartupHandler_resetStates.cc`).
+- **Attribute setters of a stub**: plain members, `if (m_states[n] != 2 || m_attributes.m_x != value) { ... }` (`hb/*StubSetters.cc`).
+- **`operator==` over many members**: `if (this == &other) return true; bool isEqual = m_a == other.m_a; if (isEqual) isEqual = m_b == other.m_b;` or one `&&` chain that sets a `bool`. A byte compare with
+  `signed char` temporaries is an `unsigned char` member; `& 0xffffff` on both sides is a 24 bit bit-field (`audio/tunerMediaValueEquality.cc`).
+- **Payload stores of request senders**: inline accessors `payload().values().data()`; `char` and `short` fields go through an inline setter that takes a `const char &`.
+- **Setters on a MOST function**: `m_x.set(value)` on a `CHBParaNumber` (24 bytes), `CHBParaBool` (20), `CHBParaStream` (68) or `CHBParaString` (48), then `m_mask.set(n)` on a `CHBParameterMask` (`*_setters.cc`). The
+  parameter has the type of the overload; where that differs, the value is converted in the call.
+- **A class with virtual functions that is defined in a `.cc`** needs `#pragma interface`, or its vtable is emitted and the split step fails.
+- **Prototype and definition must have the same signature**: the firmware name belongs to the prototype. A definition with other parameter types is an overload without a name, which the build and `clscheck.py` drop
+  without a message. Compare the set of defined functions before and after a rewrite.
