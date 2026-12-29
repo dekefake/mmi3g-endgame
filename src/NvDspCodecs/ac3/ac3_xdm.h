@@ -17,6 +17,15 @@ typedef struct {
 } Ac3Message;
 
 typedef struct {
+    int unknown_0;
+    unsigned char *data;
+    short unknown_8;
+    short unknown_a;
+    short unknown_c;
+    short length;
+} Ac3Frame;
+
+typedef struct {
     const void *quant_bits;
     const int *quant3_levels;
     const int *quant5_levels;

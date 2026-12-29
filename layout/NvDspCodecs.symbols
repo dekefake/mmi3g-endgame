@@ -1538,3 +1538,6 @@
 809d9f80 ac3_check_crc
 809da600 ac3_find_sync
 809da6e0 vector_headroom
+809da7c0 ac3_clear_channels
+809da940 ac3_rematrix
+809daa00 ac3_skip_bits
