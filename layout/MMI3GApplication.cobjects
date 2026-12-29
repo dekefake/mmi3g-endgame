@@ -20760,3 +20760,10 @@ split src/MMI3GApplication/car/carDomainAndForwardHelpers.cc
 split src/MMI3GApplication/most/mostPropertyAndNalHelpers.cc
 split src/MMI3GApplication/swdl/swdlDeviceAndPackageHelpers.cc
 split src/MMI3GApplication/hb/presCtrlDispatchHelpers.cc
+split src/MMI3GApplication/bt/btProfileAndHfpHelpers.cc
+split src/MMI3GApplication/mme/mmePlaybackAndQueueHelpers.cc
+split src/MMI3GApplication/sms/smsSessionAndMessageHelpers.cc
+split src/MMI3GApplication/tmc/tmcMessageAndFilterHelpers.cc
+split src/MMI3GApplication/persistence/persistenceCacheAndStoreHelpers.cc
+split src/MMI3GApplication/audio/audioRoutingAndVolumeHelpers.cc
+split src/MMI3GApplication/telephony/telephonyCallAndNetworkHelpers.cc
