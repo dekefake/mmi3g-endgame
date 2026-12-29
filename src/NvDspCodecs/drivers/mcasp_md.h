@@ -35,6 +35,8 @@ typedef struct {
     EDMA_Config *edma;
 } McaspChanParams;
 
+#define MCASP_PORT_COUNT 1
+
 typedef struct McaspPort McaspPort;
 
 typedef struct {
@@ -81,5 +83,6 @@ extern int mcasp_md_create_chan(McaspChannel **channel, McaspPort *device, char 
                                 McaspChanParams *params, IOM_TiomCallback callback, void *callback_arg);
 extern int mcasp_md_delete_chan(McaspChannel *channel);
 extern int mcasp_md_submit_chan(McaspChannel *channel, IOM_Packet *packet);
+extern void mcasp_md_init(void);
 
 #endif

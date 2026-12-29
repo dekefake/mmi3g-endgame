@@ -9,12 +9,12 @@ typedef struct {
     unsigned short unknown_4;
     int unknown_8;
     int edma_irq;
-    int unknown_10;
+    MCBSP_Config *config;
     unsigned edma_intr_mask;
 } McbspDevParams;
 
 typedef struct {
-    int unknown_0;
+    int frame_count;
     EDMA_Config *edma;
 } McbspChanParams;
 
@@ -58,5 +58,6 @@ extern int mcbsp_md_create_chan(McbspChannel **chan, McbspPort *device, char *na
                                 McbspChanParams *chan_params, IOM_TiomCallback callback, void *callback_arg);
 extern int mcbsp_md_delete_chan(McbspChannel *chan);
 extern int mcbsp_md_submit_chan(McbspChannel *chan, IOM_Packet *packet);
+extern void mcbsp_md_init(void);
 
 #endif

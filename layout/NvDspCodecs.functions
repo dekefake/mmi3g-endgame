@@ -13,6 +13,7 @@
 807c6254 f4 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_finish
 807c6348 50 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_hook_interrupts
 807c63a0 54c src/NvDspCodecs/drivers/mcasp_codec_md.c .text --mem_model:code=far
+807cab00 360 src/NvDspCodecs/drivers/mcbsp_codec_md.c .text
 807cf800 1bc src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .text
 807d0280 190 src/NvDspCodecs/transfer/NvTransferSchedulerSem.c .text
 807d2200 14c src/NvDspCodecs/transfer/NvTransferSchedulerNotify.c .text
@@ -20,8 +21,10 @@
 8081be40 100 src/NvDspCodecs/drivers/mcasp_md.c .far --mem_model:code=far
 8081c430 e0 src/NvDspCodecs/drivers/mcbsp_md.c .far
 8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far
+8081cc10 6c src/NvDspCodecs/drivers/mcbsp_codec_md.c .far
 8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
 8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
+8085cbf0 30 src/NvDspCodecs/drivers/mcbsp_codec_md.c .const
 8085cca8 18 src/NvDspCodecs/drivers/mcasp_md.c .const --mem_model:code=far
 8085ccc0 18 src/NvDspCodecs/drivers/mcbsp_md.c .const
 8085cd28 12b6 src/NvDspCodecs/transfer/NvTransferSchedulerChannel.c .const
@@ -30,5 +33,6 @@
 8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const
 8085f492 51 src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .const
 808929e8 38 src/NvDspCodecs/drivers/mcbsp_md.c .cinit
+80892a70 80 src/NvDspCodecs/drivers/mcbsp_codec_md.c .cinit
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far

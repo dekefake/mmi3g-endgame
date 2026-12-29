@@ -7,8 +7,6 @@ IOM_Fxns mcasp_codec_md_fxns = {
     mcasp_codec_md_bind_dev, 0, mcasp_codec_md_control_chan, mcasp_codec_md_create_chan, 0, 0,
 };
 
-extern void fn_807d44a0(void);
-
 int mcasp_codec_md_bind_dev(McaspPort **device, int id, McaspCodecDevParams *codec_params)
 {
     McaspCodecDevParams *params = codec_params;
@@ -90,5 +88,5 @@ void mcasp_codec_init(void)
     mcasp_codec_md_fxns.delete_chan = mcasp_md_fxns.delete_chan;
     mcasp_codec_md_fxns.submit_chan = mcasp_md_fxns.submit_chan;
     mcasp_codec_md_fxns.unbind_dev = mcasp_md_fxns.unbind_dev;
-    fn_807d44a0();
+    mcasp_md_init();
 }

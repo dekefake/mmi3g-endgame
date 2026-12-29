@@ -385,6 +385,7 @@
 807c9fc0 _fcpy
 807ca3a0 aac_alg_init
 807ca760 _pconv_e
+807cab00 mcbsp_codec_csl_init
 807cab38 mcbsp_codec_md_bind_dev
 807caca0 mcbsp_codec_md_create_chan
 807caddc mcbsp_codec_init
@@ -488,7 +489,7 @@
 807d41a0 memset
 807d42a0 TIMER_reset
 807d43a0 _search_fp
-807d44a0 fn_807d44a0
+807d44a0 mcasp_md_init
 807d45a0 HOSTunlink
 807d46a0 _fixflli
 807d47a0 _divi
@@ -518,6 +519,7 @@
 807d5d60 mpeg2_dma_change_channels
 807d5e20 _doflush
 807d5ee0 readmsg
+807d5fa0 mcbsp_md_init
 807d6060 _divu
 807d6120 aac_alg_free
 807d61e0 mpeg2_alg_free
@@ -657,6 +659,7 @@
 8081b4a4 var_8081b4a4
 8081bf20 mcasp_md_fxns
 8081c4f8 mcbsp_md_fxns
+8081cc2c mcbsp_codec_md_fxns
 8081cd84 var_8081cd84
 8081cf84 mcasp_codec_md_fxns
 8081d240 var_8081d240
