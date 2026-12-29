@@ -57,7 +57,7 @@
 #define SBC_ERROR_FORMAT	0x10003
 
 struct sbc_frame {
-	long sampling_frequency;
+	unsigned long sampling_frequency;
 	uint8_t blocks;
 	uint8_t channel_mode;
 	uint8_t allocation_method;
