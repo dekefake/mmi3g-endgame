@@ -21,7 +21,7 @@ extern far void PCI_xfrFlush(void);
 extern far void PCI_xfrByteCntSet(unsigned count);
 extern far unsigned PCI_curByteCntGet(void);
 
-extern void nv_cache_inv(void *address, unsigned size);
+extern void nv_cache_inv(unsigned address, unsigned size);
 extern void nv_cache_wbinv(void *address, unsigned size);
 extern void fn_807c3d6c(int event, void (*handler)(), void *arg);
 extern void fn_807c3dec(int event);
