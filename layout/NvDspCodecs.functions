@@ -1,4 +1,17 @@
 # address size source section flags
+8077f940 64 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_queue_get
+8077f9a4 7c src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_queue_put
+80781a40 120 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_configure_port
+80781b60 1060 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_configure_display
+80782bc0 3c src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_pause
+80782bfc 3c src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_resume
+80782c38 3c src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_flush
+80782c74 cc src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_drop_field
+80782d40 504 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_select_field
+80783244 2b4 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_stamp_frame
+807834f8 7e4 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_isr
+80783cdc 24c src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_start
+80783f28 50 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_stop
 80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
 807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
 807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text
@@ -12,14 +25,17 @@
 807c6348 50 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_hook_interrupts
 807c63a0 54c src/NvDspCodecs/drivers/mcasp_codec_md.c .text --mem_model:code=far
 807d2720 e8 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text
+80814de8 2998 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .far
 8081be40 100 src/NvDspCodecs/drivers/mcasp_md.c .far --mem_model:code=far
 8081c430 e0 src/NvDspCodecs/drivers/mcbsp_md.c .far
 8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far
 8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
+8085b3f0 2a1 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .const
 8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
 8085cca8 18 src/NvDspCodecs/drivers/mcasp_md.c .const --mem_model:code=far
 8085ccc0 18 src/NvDspCodecs/drivers/mcbsp_md.c .const
 8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const
+80892558 a8 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .cinit
 808929e8 38 src/NvDspCodecs/drivers/mcbsp_md.c .cinit
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far

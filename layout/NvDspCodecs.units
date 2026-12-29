@@ -265,9 +265,6 @@
 8085b168 140 src/NvDspCodecs/wrappers/ac3dec_setup_memtab.c
 8085b2a8 140 src/NvDspCodecs/wrappers/ac3dec_delete_memtab.c
 8085b3e8 7 src/NvDspCodecs/wrappers/ac3dec_name.c
-8085b3f0 8 src/NvDspCodecs/mixer/video_port_fill_luma.c
-8085b3f8 8 src/NvDspCodecs/mixer/video_port_fill_chroma.c
-8085b400 291 src/NvDspCodecs/mixer/video_port_driver_strings.c
 8085b691 7 src/NvDspCodecs/wrappers/pcmdec_name.c
 8085b698 140 src/NvDspCodecs/wrappers/aaclcdec_create_memtab.c
 8085b7d8 140 src/NvDspCodecs/wrappers/aaclcdec_delete_memtab.c
@@ -438,8 +435,6 @@
 808923c0 20 src/NvDspCodecs/h264mp/cinit_h264mp_idma2_fxns.c
 80892450 40 src/NvDspCodecs/cal/cinit_cal_fxns.c
 80892490 20 src/NvDspCodecs/cal/cinit_cal_idma2_fxns.c
-80892558 90 src/NvDspCodecs/drivers/cinit_video_ports.c
-808925e8 18 src/NvDspCodecs/drivers/cinit_hex_digits.c
 80892600 38 src/NvDspCodecs/wma/cinit_wma_fxns.c
 80892638 30 src/NvDspCodecs/wma/cinit_wma_ialg_fxns.c
 80892668 38 src/NvDspCodecs/wma/cinit_wma_default_params.c
