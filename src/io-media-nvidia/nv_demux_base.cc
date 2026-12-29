@@ -1,10 +1,16 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN15INvRefCountImplD1Ev=0837be74:4,_ZN15INvRefCountImplD0Ev=0837be7a,_ZN10CDemuxBaseC2Ev=0837be80,_ZN10CDemuxBaseC1Ev=0837be8c,_ZN10CDemuxBaseD2Ev=0837be98,_ZN10CDemuxBaseD1Ev=0837bea6,_ZN10CDemuxBaseD0Ev=0837beb4 */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern const char nv_rc_expr[] __asm__("nv_demux_base_nv_rc_expr") = "__INvRefCountIMPL_m_ulRefCount == 0";
 extern const char nv_rc_fmt[] __asm__("nv_demux_base_nv_rc_fmt") = "%s:%d: NV_ASSERT failed: %s\n";
 extern const char nv_rc_file[] __asm__("nv_demux_base_nv_rc_file") = "common/include/NvRefCountImpl.h";
 extern const char demux_base_name[] = "CDemuxBase";
+#define NV_EMIT_REFCOUNT_DTOR
 #include "nv_demux_base.h"
+
+inline void *operator new(unsigned, void *p) throw() { return p; }
+struct nv_demux_rc : INvRefCountImpl { int AddRef() { return 0; } int Release() { return 0; } };
+template <class T> void nv_demux_base_rc(void *p) { new (p) T; }
+template void nv_demux_base_rc<nv_demux_rc>(void *);
 
 __asm__(".set _ZTV10CDemuxBase, 0x082afe54 - 24");
 __asm__(".set _ZTT10CDemuxBase, 0x082afef0");

@@ -1,4 +1,6 @@
+#ifndef NV_EMIT_REFCOUNT_DTOR
 #pragma interface
+#endif
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 

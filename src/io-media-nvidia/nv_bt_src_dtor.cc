@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CDemuxBtsD1Ev,_ZTv0_n20_N9CDemuxBtsD1Ev,_ZThn128_N9CDemuxBtsD1Ev,_ZThn8_N9CDemuxBtsD1Ev,_ZN9CDemuxBtsD0Ev,_ZTv0_n20_N9CDemuxBtsD0Ev,_ZThn128_N9CDemuxBtsD0Ev,_ZThn8_N9CDemuxBtsD0Ev,_ZThn128_N9CDemuxBts6NotifyEv -lsda=_ZN9CDemuxBtsD1Ev=0837be18,_ZN9CDemuxBtsD0Ev=0837be28 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CDemuxBtsD1Ev,_ZTv0_n20_N9CDemuxBtsD1Ev,_ZThn128_N9CDemuxBtsD1Ev,_ZThn8_N9CDemuxBtsD1Ev,_ZN9CDemuxBtsD0Ev,_ZTv0_n20_N9CDemuxBtsD0Ev,_ZThn128_N9CDemuxBtsD0Ev,_ZThn8_N9CDemuxBtsD0Ev,_ZThn128_N9CDemuxBts6NotifyEv -lsda=_ZN15INvRefCountImplD1Ev=0837be0c:4,_ZN15INvRefCountImplD0Ev=0837be12,_ZN9CDemuxBtsD1Ev=0837be18,_ZN9CDemuxBtsD0Ev=0837be28 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 fclose=0x08045990 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include <pthread.h>
 #pragma weak pthread_create
@@ -10,6 +10,7 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 extern const char nv_rc_expr[] __asm__("nv_bt_src_parse_rc_expr");
 extern const char nv_rc_fmt[] __asm__("nv_bt_src_read_assert");
 extern const char nv_rc_file[] __asm__("nv_bt_src_parse_rc_file");
+#define NV_EMIT_REFCOUNT_DTOR
 #include "nv_demux_base.h"
 
 struct NvBuf : INvRefCount {
