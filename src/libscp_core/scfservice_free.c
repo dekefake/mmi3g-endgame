@@ -30,16 +30,15 @@ void sSCFService_Free(ScfData *s);
 
 void sSCFService_Free(ScfData *s)
 {
-    register int z __asm__("r0") = 0;
-    ScfPair *one = (void *)z;
-    ScfPair *pair = (void *)z;
-    unsigned rows = z;
-    unsigned cols = z;
-    char *item = (void *)z;
-    void *row = (void *)z;
+    int rc = 0;
+    ScfPair *one = NULL;
+    ScfPair *pair = NULL;
+    unsigned rows = 0;
+    unsigned cols = 0;
+    char *item = NULL;
+    void *row = NULL;
     unsigned i = 0;
     unsigned j;
-    int rc;
 
     if (s == NULL) {
         return;

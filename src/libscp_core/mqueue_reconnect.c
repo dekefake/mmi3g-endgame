@@ -51,9 +51,9 @@ int IPC_ComConnect_MQUEUE_QNX(PqOwner *owner, void *arg)
         if (sQueue_OpenPair(q, name) != 0) {
             ret = 7;
         } else {
-            register void *rq __asm__("r8") = q->rq;
+            void *rq = q->rq;
 
-            if (starRec_PAL_PosixQueuesSend(rq, 2, requestConnection, StarRec_PAL_strlen(requestConnection)) != 0) {
+            if ((rc = starRec_PAL_PosixQueuesSend(rq, 2, requestConnection, StarRec_PAL_strlen(requestConnection))) != 0) {
                 ret = 7;
             } else if (starRec_PAL_PosixQueuesReceive(q->wq, &len, q->rbuf, q->maxsize) != 0) {
                 ret = 7;
