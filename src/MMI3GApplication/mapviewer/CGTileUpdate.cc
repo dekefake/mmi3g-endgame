@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-implicit-templates -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN6CGTileC1EP11IGHydraTileRKyRK6SGAreaRK11TGReferenceI11IGTileLayerEP13IGHydraClientPv=0x09262fe8 _ZN12CGTileUpdate12processEventEPKi=0x092685a0 _ZN12CGTileUpdateC1EP13IGHydraClientRK11TGReferenceI11IGTileLayerEP11IGCollectorRKySA_RK6SGAreai=0x0926847c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV12CGTileUpdate=0x099faa00 _Znwj=0x0807e738 memcpy=0x08049910 */
 #include "CGLayer.h"
 
