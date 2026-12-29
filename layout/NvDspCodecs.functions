@@ -1,11 +1,6 @@
 # address size source section flags
 80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
-8079c260 11c src/NvDspCodecs/md5/md5.c .text:_md5_encode
-8079c37c cc src/NvDspCodecs/md5/md5.c .text:_md5_decode
-8079c448 2030 src/NvDspCodecs/md5/md5.c .text:_md5_transform
-8079e478 90 src/NvDspCodecs/md5/md5.c .text:_md5_init
-8079e6e4 f4 src/NvDspCodecs/md5/md5.c .text:_md5_final
-8079e7d8 60 src/NvDspCodecs/md5/md5.c .text:_md5_digest
+8079c260 25d8 src/NvDspCodecs/md5/md5.c .text
 807a5e40 34 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_host_interrupt
 807a5e74 5c src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_alloc
 807a5ed0 60 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_free

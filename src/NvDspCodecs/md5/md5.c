@@ -135,6 +135,30 @@ void md5_init(MD5Context *context)
     context->state[3] = 0x10325476;
 }
 
+void md5_update(MD5Context *context, const unsigned char *input, unsigned length)
+{
+    unsigned i, index, part;
+
+    index = (context->count[0] >> 3) & 0x3f;
+    if ((context->count[0] += length << 3) < (length << 3))
+        context->count[1]++;
+    context->count[1] += length >> 29;
+    part = 64 - index;
+
+    if (length >= part) {
+        memcpy(&context->buffer[index], input, part);
+        md5_transform(context->state, context->buffer);
+        for (i = part; i + 63 < length; i += 64)
+            md5_transform(context->state, &input[i]);
+        index = 0;
+    } else {
+        i = 0;
+    }
+
+    if (length - i)
+        memcpy(&context->buffer[index], &input[i], length - i);
+}
+
 void md5_final(MD5Context *context, unsigned char digest[16])
 {
     unsigned char bits[8], result[16];
