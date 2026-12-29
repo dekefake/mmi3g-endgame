@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-builtin -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-builtin -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CRGManElementC1Ev=0x0828c454 _ZN12CRGManVectorC1Ev=0x0828c470 _ZN14CRGManElementsC1Ev=0x0828c488 _ZN12CRGWayWindowC1Ev=0x0828c71c _ZN14CRGJunctionMapC1Ev=0x082c8c5c _ZN14CRGVectorCacheC1Ev=0x08296ac4 _ZN15CRGManeuverCalcC1EPv=0x0828c76c */
 
 void *memset(void *s, int c, unsigned int n) __asm__("FUN_0804b7cc");

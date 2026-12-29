@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-if-conversion -Isrc/MMI3GApplication/navcore/scout */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-if-conversion -Isrc/MMI3GApplication/navcore/scout -fno-rerun-cse-after-loop */
 #include "scoutLabel.h"
 
 enum {

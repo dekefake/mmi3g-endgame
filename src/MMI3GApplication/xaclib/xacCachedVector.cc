@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-strict-aliasing -fno-rtti */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-strict-aliasing -fno-rtti -fno-rerun-cse-after-loop */
 /* asmtree-syms: memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
 
 #include "xacTrace.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -Isrc/MMI3GApplication/hb -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN7CHBListI9CHBStringE6removeEii=0x080b4860 */
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #include "CHBString.h"

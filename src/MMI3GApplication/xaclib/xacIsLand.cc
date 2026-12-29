@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/xaclib */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/xaclib -fno-rerun-cse-after-loop */
 /* asmtree-syms: __sdivsi3_i4=0x08048e3c */
 
 int xacGetStreetChunkCount(void) __asm__("FUN_0827e7f8");

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-skip-blocks */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-skip-blocks -fno-rerun-cse-after-loop */
 /* asmtree-syms: memcpy=0x08049910 __movstrSI12_i4=0x0804d180 convertCoordinates=0x08e81000 _ZN12CAddressListD1Ev=0x0820e5a4 _ZN10CVidSearchC1ERK12SSearchPointiRKi=0x08210cc4 _ZN10CVidSearchD1Ev=0x0820e4e4 _ZN20CVicinityDescriptionC1Ev=0x0820e5f0 _ZN14CPositionStateC1Ei=0x082019a0 _ZN10CPlaceTextC1EPKc=0x08e7cbcc _ZN10CPlaceTextC1Ev=0x0821116c _ZN14CRoutePositionC1ERK12SSearchPoint=0x08208230 _ZN14CNavCoordinateC1Ev=0x0820827c _ZN13CHeadingValueC1Ev=0x0820ec4c _ZN13CPositionItemC1Ev=0x0820ec38 _ZN16CRequestIteratorD1Ev=0x0820ed16 _ZN14CCriteriaTraceC1EPc=0x08ea05ec */
 #include "CVidSearch.h"
 #include "navTrace.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN14CGWorkerThreadC2Ev=0x08c87458 _ZN14CGWorkerThreadD2Ev=0x08c874f8 _ZN14CGWorkerThreadD1Ev=0x08c87580 _ZN14CGWorkerThreadD0Ev=0x08c87608 _ZTV14CGWorkerThread=0x0980a83c _ZN13CHBWorkerBaseC2Ev=0x08c78120 _ZN13CHBWorkerBaseD2Ev=0x08c7817c _ZdlPv=0x0807e414 memcpy=0x08049910 */
 #include "CGTaskWorkerThread.h"
 #include "CGnTrace.h"

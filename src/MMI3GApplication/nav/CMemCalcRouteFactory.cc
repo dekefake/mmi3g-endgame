@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fcheck-new -fno-rerun-cse-after-loop */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN20CMemCalcRoutePointerC1EP23CGrmPrepareMemCalcRoute=0x081fd4a0 _ZN20CMemCalcRoutePointerC1E22SMemCalcRouteReference=0x0820b0d8 _ZN20CMemCalcRoutePointerD1Ev=0x081fd4b0 _ZN20CReorderMemCalcRouteC1EPv=0x0820b0e8 _ZN19CGuidedMemCalcRouteC1EPv=0x0820b158 _ZN21CCorridorMemCalcRouteC1EPv=0x0820b238 _ZN19CSingleMemCalcRouteC1EPv=0x0820b1c8 */
 #include "CMemCalcRoutePointer.h"
 

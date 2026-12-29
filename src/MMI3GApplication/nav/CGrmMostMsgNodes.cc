@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-guess-branch-probability */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-guess-branch-probability -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CNetworkShortC1ERKs=0x08204764 */
 #include "CGrmMostMsg.h"
 

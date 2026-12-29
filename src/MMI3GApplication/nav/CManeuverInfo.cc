@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CManeuverInfoC1Ev=0x0821ea40 _ZN12CTextAddressC1Ev=0x08208248 _ZN8CNavTextC1Ev=0x08e9e37c _ZN13CManeuverSignC1Ev=0x0828b198 _ZN9CSignPostC1Ev=0x0828a594 _ZN9CSignPostD1Ev=0x08289ae4 */
 #include "CManeuverInfo.h"
 

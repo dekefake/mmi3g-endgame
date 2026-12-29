@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CHRISegmentIdC1ERK16SPackedSegmentId=0x08213e40 _ZN15CSectionOptionsC1ERK13CSectionTypes=0x082023fc _ZN15CSectionOptionsD1Ev=0x081ff39c */
 #pragma interface
 #include "CGrmCommunication.h"
