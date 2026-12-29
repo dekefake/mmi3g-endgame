@@ -318,9 +318,6 @@
 8085ca48 8 src/NvDspCodecs/mixer/video_display_fill_luma.c
 8085ca50 8 src/NvDspCodecs/mixer/video_display_fill_chroma.c
 8085ca58 4d src/NvDspCodecs/mixer/video_display_strings.c
-8085caa8 18 src/NvDspCodecs/wrappers/mpeg2dec_dynamic_params.c
-8085cac0 3c src/NvDspCodecs/wrappers/mpeg2dec_dma_functions.c
-8085cafc 8 src/NvDspCodecs/wrappers/mpeg2dec_name.c
 8085cb04 18 src/NvDspCodecs/wrappers/mp4vdec_dynamic_params.c
 8085cb1c 3c src/NvDspCodecs/wrappers/mp4vdec_dma_functions.c
 8085cb58 8 src/NvDspCodecs/wrappers/mp4vdec_name.c

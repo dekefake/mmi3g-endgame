@@ -284,6 +284,8 @@
 807c4a84 dman_grant_channels
 807c4ce8 dman_grant_channels_wmv
 807c4f54 dman_release_channels
+807c50ac fn_807c50ac
+807c5294 fn_807c5294
 807c53c0 mpeg2_find_start_code
 807c5470 mpeg2_parse_sequence_header
 807c5638 mpeg2_parse_picture_header

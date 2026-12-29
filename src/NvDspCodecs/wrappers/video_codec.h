@@ -109,8 +109,8 @@ typedef struct {
     unsigned width;
     unsigned height;
     unsigned frame_rate;
-    unsigned unknown_12;
-    unsigned unknown_16;
+    unsigned skip_mode;
+    unsigned header_size;
 } VideoFormat;
 
 typedef struct {
