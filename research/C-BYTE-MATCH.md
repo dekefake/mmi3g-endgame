@@ -16001,6 +16001,12 @@ Frame layout and register choices in larger C++ functions (GCC 3.4, SH4):
 
 ## Copies, shared variables and bases that move registers (GCC 3.4 `-Os`, MMI3GApplication)
 
+- **A copy that forms each byte or halfword source address afresh from the source pointer** (`mov r5,r1; add #20,r1; mov.b @r1,r1`) while the destination steps with `add #2,r2`: `const T &` as the
+  parameter (`T &operator=(const T &other)`), not `T *` (`08de5d58`). Which side of the self-assignment compare comes first is the operand order of `&other != this`.
+- **An address like `add #16,r2; mov.l r1,@(4,r2)` where `@(20,r4)` would reach**: the store is in an inline constructor or method of a member object at 16. For one such load, bind the member to a reference
+  first (`const Value &value = m_144; if (value.m_0) return *value.get();`).
+- **A second vtable loaded from a literal where ours adds a small number to the first**: the primary base has more virtual functions. The distance between the two vtables is 8 plus 4 per slot of the first;
+  GCC adds it only below 128.
 - **Try every callee as pure, one at a time and in pairs**: `mark_constant_function()` marks a callee whose body is
   earlier in the original unit, and in a split file the mark is lost. Besides argument order it changes branch prediction: the call heuristic
   (`.bp` dump) skips pure calls, so the other side of the branch fills its delay slot. Put
