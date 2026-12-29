@@ -77,7 +77,6 @@ void f087d0b0c(char *self)
     f087d0abc(self);
     if (o) {
         char *s = self + 124;
-        __asm__("" : "+r"(s));
         char *b = self + 88;
         if (*(int *)(s + 4) > 0)
             o->v0(1, b);

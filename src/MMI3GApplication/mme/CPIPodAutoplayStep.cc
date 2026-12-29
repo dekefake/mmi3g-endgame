@@ -101,7 +101,6 @@ void CPIPodAutoplayStep::answer()
     if (autoplayIdle(this))
         return;
     register int k88 __asm__("r0") = 0x88;
-    __asm__("" : "+r"(k88));
     if (*(int *)((char *)m_mapper + k88) == 0) {
         char *list = m_list;
         register int size __asm__("r6") = *(int *)list;

@@ -220,9 +220,7 @@ void CHBDeviceAdmin::processMessage(const CHBMOSTMessage &message)
                     hbAssertFailed(206, deviceAdminFile);
                 } else {
                     int isDefault = 1;
-                    __asm__("" : "+r"(isDefault));
                     device->m_state.setDefault(isDefault);
-                    __asm__("");
                     device->processMessage(message);
                     found = 1;
                     handled = 1;
