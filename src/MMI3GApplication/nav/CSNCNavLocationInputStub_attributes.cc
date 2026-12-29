@@ -17,6 +17,7 @@ struct SNCNavLocationInputAttributeMessage {
 
 class CSNCNavLocationInputStub : public CSNCNavStubBase {
 public:
+    void set108(int value) __asm__("FUN_08e55c48");
     void notify(unsigned id) __asm__("FUN_08e55b4c");
 
 private:
@@ -53,4 +54,12 @@ void CSNCNavLocationInputStub::notify(unsigned id)
         }
         break;
     }
+}
+
+void CSNCNavLocationInputStub::set108(int value)
+{
+    if (m_states[0] == VALID && m_108 == value)
+        return;
+    m_108 = value;
+    notify(0xc0000000);
 }

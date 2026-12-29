@@ -43,6 +43,7 @@ struct CTelephonyAttribute27 {
 };
 
 struct CTelephonyAttribute28 {
+    bool operator==(const CTelephonyAttribute28 &other) const __asm__("FUN_08f7dc78");
     char m_0[16];
 };
 
@@ -137,6 +138,8 @@ private:
 class CSGTelephonyStub : public CHBStub {
 public:
     void sendError(unsigned id) __asm__("FUN_0846c660");
+    void setAttribute28(const CTelephonyAttribute28 &value) __asm__("FUN_0846e50c");
+    void setAttribute17(unsigned char value) __asm__("FUN_0846ed34");
     void notifyAttribute(unsigned id) __asm__("FUN_0846d8a0");
 
     const CTelephonyAttribute19 &attribute19() const { return m_attribute19; }
@@ -819,4 +822,20 @@ void CSGTelephonyStub::notifyAttribute(unsigned id)
         }
         break;
     }
+}
+
+void CSGTelephonyStub::setAttribute28(const CTelephonyAttribute28 &value)
+{
+    if (m_attributeState[29] != 2 || !(m_attribute28 == value)) {
+        m_attribute28 = value;
+        notifyAttribute(0xc000001c);
+    }
+}
+
+void CSGTelephonyStub::setAttribute17(unsigned char value)
+{
+    if (m_attributeState[1] == 2 && m_attribute17 == value)
+        return;
+    m_attribute17 = value;
+    notifyAttribute(0xc0000011);
 }

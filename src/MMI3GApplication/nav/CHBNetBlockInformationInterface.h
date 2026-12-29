@@ -60,6 +60,8 @@ struct CHBNetBlockInformationStubMessage : public CHBStubMessage {
 
 class CHBNetBlockInformationStub : public CHBStub {
 public:
+    void setNodeCount(unsigned char value) __asm__("FUN_08de9d58");
+    void setConfiguration(const int &value) __asm__("FUN_08de9c88");
     void sendAttribute(unsigned id) __asm__("FUN_08de9ae0");
 
 private:

@@ -26,6 +26,8 @@ struct SNCNavStatusControlAttributeMessage {
 
 class CSNCNavStatusControlStub : public CSNCNavStubBase {
 public:
+    void set289(unsigned char value) __asm__("FUN_08e4f44c");
+    void set288(unsigned char value) __asm__("FUN_08e4f488");
     void notify(unsigned id) __asm__("FUN_08e4f028");
 
 private:
@@ -154,4 +156,20 @@ void CSNCNavStatusControlStub::notify(unsigned id)
         }
         break;
     }
+}
+
+void CSNCNavStatusControlStub::set289(unsigned char value)
+{
+    if (m_states[8] == VALID && m_289 == value)
+        return;
+    m_289 = value;
+    notify(0xc0000008);
+}
+
+void CSNCNavStatusControlStub::set288(unsigned char value)
+{
+    if (m_states[7] == VALID && m_288 == value)
+        return;
+    m_288 = value;
+    notify(0xc0000007);
 }

@@ -71,3 +71,11 @@ void CSPHSMSStub::sendAttribute(unsigned id)
         break;
     }
 }
+
+void CSPHSMSStub::setSMCenterNumber(const CHBString &value)
+{
+    if (m_states[5] != 2 || !(m_attributes.m_sMCenterNumber == value)) {
+        m_attributes.m_sMCenterNumber = value;
+        sendAttribute(0xc0000005);
+    }
+}

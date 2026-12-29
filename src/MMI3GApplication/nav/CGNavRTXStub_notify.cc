@@ -107,3 +107,59 @@ void CGNavRTXStub::notify(unsigned id)
     }
     }
 }
+
+void CGNavRTXStub::setValue856(const int &value)
+{
+    if (m_states[9] == NAV_STATE_VALID && m_data.m_value856 == value)
+        return;
+    m_data.m_value856 = value;
+    notify(0xc0000002);
+}
+
+void CGNavRTXStub::setValue756(int value)
+{
+    if (m_states[6] == NAV_STATE_VALID && m_data.m_value756 == value)
+        return;
+    m_data.m_value756 = value;
+    notify(0xc0000009);
+}
+
+void CGNavRTXStub::setValue16(int value)
+{
+    if (m_states[4] == NAV_STATE_VALID && m_data.m_value16 == value)
+        return;
+    m_data.m_value16 = value;
+    notify(0xc0000003);
+}
+
+void CGNavRTXStub::setValue12(int value)
+{
+    if (m_states[3] == NAV_STATE_VALID && m_data.m_value12 == value)
+        return;
+    m_data.m_value12 = value;
+    notify(0xc0000008);
+}
+
+void CGNavRTXStub::setValue8(int value)
+{
+    if (m_states[2] == NAV_STATE_VALID && m_data.m_value8 == value)
+        return;
+    m_data.m_value8 = value;
+    notify(0xc0000004);
+}
+
+void CGNavRTXStub::setValue4(const int &value)
+{
+    if (m_states[1] == NAV_STATE_VALID && m_data.m_value4 == value)
+        return;
+    m_data.m_value4 = value;
+    notify(0xc0000007);
+}
+
+void CGNavRTXStub::setValue0(const int &value)
+{
+    if (m_states[0] == NAV_STATE_VALID && m_data.m_value0 == value)
+        return;
+    m_data.m_value0 = value;
+    notify(0xc0000006);
+}

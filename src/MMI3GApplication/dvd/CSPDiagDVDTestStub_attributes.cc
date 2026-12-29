@@ -28,6 +28,12 @@ struct CDVDTestClientList {
 
 class CSPDiagDVDTestStub {
 public:
+    void setProgress(unsigned short value) __asm__("FUN_085f1970");
+    void setCountBlocks(unsigned short value) __asm__("FUN_085f19e0");
+    void setAverageRate(int value) __asm__("FUN_085f1a54");
+    void setMaxRate(int value) __asm__("FUN_085f1a90");
+    void setMinRate(int value) __asm__("FUN_085f1acc");
+    void setStatus(unsigned short value) __asm__("FUN_085f1b08");
     void sendAttribute(unsigned id) __asm__("FUN_085f1708");
 
 private:
@@ -134,4 +140,52 @@ void CSPDiagDVDTestStub::sendAttribute(unsigned id)
         break;
     }
     }
+}
+
+void CSPDiagDVDTestStub::setProgress(unsigned short value)
+{
+    if (m_attributeStates[7] == 2 && m_attributes.m_progress == value)
+        return;
+    m_attributes.m_progress = value;
+    sendAttribute(0xc0000007);
+}
+
+void CSPDiagDVDTestStub::setCountBlocks(unsigned short value)
+{
+    if (m_attributeStates[5] == 2 && m_attributes.m_countBlocks == value)
+        return;
+    m_attributes.m_countBlocks = value;
+    sendAttribute(0xc0000005);
+}
+
+void CSPDiagDVDTestStub::setAverageRate(int value)
+{
+    if (m_attributeStates[3] == 2 && m_attributes.m_averageRate == value)
+        return;
+    m_attributes.m_averageRate = value;
+    sendAttribute(0xc0000003);
+}
+
+void CSPDiagDVDTestStub::setMaxRate(int value)
+{
+    if (m_attributeStates[2] == 2 && m_attributes.m_maxRate == value)
+        return;
+    m_attributes.m_maxRate = value;
+    sendAttribute(0xc0000002);
+}
+
+void CSPDiagDVDTestStub::setMinRate(int value)
+{
+    if (m_attributeStates[1] == 2 && m_attributes.m_minRate == value)
+        return;
+    m_attributes.m_minRate = value;
+    sendAttribute(0xc0000001);
+}
+
+void CSPDiagDVDTestStub::setStatus(unsigned short value)
+{
+    if (m_attributeStates[0] == 2 && m_attributes.m_status == value)
+        return;
+    m_attributes.m_status = value;
+    sendAttribute(0xc0000000);
 }

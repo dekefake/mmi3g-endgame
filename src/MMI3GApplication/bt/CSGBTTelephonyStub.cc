@@ -3,6 +3,7 @@
 #include "CHBStub.h"
 
 struct CBTTelephonyAttribute2 {
+    bool operator==(const CBTTelephonyAttribute2 &other) const __asm__("FUN_081d7d04");
     CBTTelephonyAttribute2 &operator=(const CBTTelephonyAttribute2 &v) __asm__("FUN_080b1208");
     char m_0[16];
 };
@@ -34,6 +35,8 @@ private:
 class CSGBTTelephonyStub : public CHBStub {
 public:
     void sendError(unsigned id) __asm__("FUN_0846abd4");
+    void setAttribute2(const CBTTelephonyAttribute2 &value) __asm__("FUN_0846adf8");
+    void setAttribute3(int value) __asm__("FUN_0846ae54");
     void notifyAttribute(unsigned id) __asm__("FUN_0846aca4");
 
     const int &attribute0() const { return m_attribute0; }
@@ -120,4 +123,20 @@ void CSGBTTelephonyStub::notifyAttribute(unsigned id)
         }
         break;
     }
+}
+
+void CSGBTTelephonyStub::setAttribute2(const CBTTelephonyAttribute2 &value)
+{
+    if (m_attributeState[3] != 2 || !(m_attribute2 == value)) {
+        m_attribute2 = value;
+        notifyAttribute(0xc0000002);
+    }
+}
+
+void CSGBTTelephonyStub::setAttribute3(int value)
+{
+    if (m_attributeState[2] == 2 && m_attribute3 == value)
+        return;
+    m_attribute3 = value;
+    notifyAttribute(0xc0000003);
 }

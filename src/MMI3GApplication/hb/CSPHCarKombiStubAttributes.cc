@@ -215,3 +215,11 @@ void CSPHCarKombiStub::sendAttribute(unsigned id)
         break;
     }
 }
+
+void CSPHCarKombiStub::setBCLangauge(const CHBString &value)
+{
+    if (m_states[21] != 2 || !(m_attributes.m_bCLangauge == value)) {
+        m_attributes.m_bCLangauge = value;
+        sendAttribute(0xc0000015);
+    }
+}

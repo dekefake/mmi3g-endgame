@@ -8,6 +8,7 @@
 #include "CHBString.h"
 
 struct CGNavAppAttributeA {
+    bool operator==(const CGNavAppAttributeA &other) const __asm__("FUN_0816fccc");
     CGNavAppAttributeA();
     ~CGNavAppAttributeA();
     CGNavAppAttributeA &operator=(const CGNavAppAttributeA &other) __asm__("FUN_08170154");
@@ -15,6 +16,7 @@ struct CGNavAppAttributeA {
 };
 
 struct CGNavAppAttributeB {
+    bool operator==(const CGNavAppAttributeB &other) const __asm__("FUN_0833e9b4");
     CGNavAppAttributeB();
     ~CGNavAppAttributeB();
     CGNavAppAttributeB &operator=(const CGNavAppAttributeB &other) __asm__("FUN_0833e998");
@@ -22,6 +24,7 @@ struct CGNavAppAttributeB {
 };
 
 struct CGNavAppAttributeC {
+    bool operator==(const CGNavAppAttributeC &other) const __asm__("FUN_081481a8");
     CGNavAppAttributeC();
     ~CGNavAppAttributeC();
     CGNavAppAttributeC &operator=(const CGNavAppAttributeC &other) __asm__("FUN_080d6bd4");
@@ -29,6 +32,7 @@ struct CGNavAppAttributeC {
 };
 
 struct CGNavAppAttributeD {
+    bool operator==(const CGNavAppAttributeD &other) const __asm__("FUN_0834483c");
     CGNavAppAttributeD();
     ~CGNavAppAttributeD();
     CGNavAppAttributeD &operator=(const CGNavAppAttributeD &other) __asm__("FUN_0834498c");
@@ -36,6 +40,7 @@ struct CGNavAppAttributeD {
 };
 
 struct CGNavAppAttributeF {
+    bool operator==(const CGNavAppAttributeF &other) const __asm__("FUN_08146f04");
     CGNavAppAttributeF();
     ~CGNavAppAttributeF();
     CGNavAppAttributeF &operator=(const CGNavAppAttributeF &other) __asm__("FUN_08147918");
@@ -43,6 +48,7 @@ struct CGNavAppAttributeF {
 };
 
 struct CGNavAppAttributeG {
+    bool operator==(const CGNavAppAttributeG &other) const __asm__("FUN_08141c04");
     CGNavAppAttributeG();
     ~CGNavAppAttributeG();
     CGNavAppAttributeG &operator=(const CGNavAppAttributeG &other) __asm__("FUN_08140ab4");
@@ -50,6 +56,7 @@ struct CGNavAppAttributeG {
 };
 
 struct CGNavAppAttributeH {
+    bool operator==(const CGNavAppAttributeH &other) const __asm__("FUN_0833f060");
     CGNavAppAttributeH();
     ~CGNavAppAttributeH();
     CGNavAppAttributeH &operator=(const CGNavAppAttributeH &other) __asm__("FUN_0833f170");
@@ -57,6 +64,7 @@ struct CGNavAppAttributeH {
 };
 
 struct CGNavAppAttributeI {
+    bool operator==(const CGNavAppAttributeI &other) const __asm__("FUN_08344e74");
     CGNavAppAttributeI();
     ~CGNavAppAttributeI();
     CGNavAppAttributeI &operator=(const CGNavAppAttributeI &other) __asm__("FUN_08344ee0");
@@ -64,6 +72,7 @@ struct CGNavAppAttributeI {
 };
 
 struct CGNavAppAttributeJ {
+    bool operator==(const CGNavAppAttributeJ &other) const __asm__("FUN_08341394");
     CGNavAppAttributeJ();
     ~CGNavAppAttributeJ();
     CGNavAppAttributeJ &operator=(const CGNavAppAttributeJ &other) __asm__("FUN_08341458");
@@ -71,6 +80,7 @@ struct CGNavAppAttributeJ {
 };
 
 struct CGNavAppAttributeK {
+    bool operator==(const CGNavAppAttributeK &other) const __asm__("FUN_080ff37c");
     CGNavAppAttributeK();
     ~CGNavAppAttributeK();
     CGNavAppAttributeK &operator=(const CGNavAppAttributeK &other) __asm__("FUN_08100aec");
@@ -78,12 +88,14 @@ struct CGNavAppAttributeK {
 };
 
 struct CGNavAppAttributeL {
+    bool operator==(const CGNavAppAttributeL &other) const __asm__("FUN_08335714");
     CGNavAppAttributeL();
     CGNavAppAttributeL &operator=(const CGNavAppAttributeL &other) __asm__("FUN_0833574c");
     int m_data[4];
 };
 
 struct CGNavAppAttributeM {
+    bool operator==(const CGNavAppAttributeM &other) const __asm__("FUN_081016f0");
     CGNavAppAttributeM();
     ~CGNavAppAttributeM();
     CGNavAppAttributeM &operator=(const CGNavAppAttributeM &other) __asm__("FUN_08101824");
@@ -91,6 +103,7 @@ struct CGNavAppAttributeM {
 };
 
 struct CGNavAppAttributeN {
+    bool operator==(const CGNavAppAttributeN &other) const __asm__("FUN_0816fd70");
     CGNavAppAttributeN();
     ~CGNavAppAttributeN();
     CGNavAppAttributeN &operator=(const CGNavAppAttributeN &other) __asm__("FUN_08170308");
@@ -98,6 +111,7 @@ struct CGNavAppAttributeN {
 };
 
 struct CGNavAppAttributeO {
+    bool operator==(const CGNavAppAttributeO &other) const __asm__("FUN_0834562c");
     CGNavAppAttributeO();
     ~CGNavAppAttributeO();
     CGNavAppAttributeO &operator=(const CGNavAppAttributeO &other) __asm__("FUN_08345608");
@@ -105,6 +119,7 @@ struct CGNavAppAttributeO {
 };
 
 struct CGNavAppAttributeP {
+    bool operator==(const CGNavAppAttributeP &other) const __asm__("FUN_0833fcec");
     CGNavAppAttributeP();
     ~CGNavAppAttributeP();
     CGNavAppAttributeP &operator=(const CGNavAppAttributeP &other) __asm__("FUN_08340234");
@@ -112,6 +127,7 @@ struct CGNavAppAttributeP {
 };
 
 struct CGNavAppAttributeQ {
+    bool operator==(const CGNavAppAttributeQ &other) const __asm__("FUN_08339200");
     CGNavAppAttributeQ();
     ~CGNavAppAttributeQ();
     CGNavAppAttributeQ &operator=(const CGNavAppAttributeQ &other) __asm__("FUN_083391e0");
@@ -119,6 +135,7 @@ struct CGNavAppAttributeQ {
 };
 
 struct CGNavAppAttributeR {
+    bool operator==(const CGNavAppAttributeR &other) const __asm__("FUN_083392f4");
     CGNavAppAttributeR();
     ~CGNavAppAttributeR();
     CGNavAppAttributeR &operator=(const CGNavAppAttributeR &other) __asm__("FUN_083392cc");
@@ -126,6 +143,7 @@ struct CGNavAppAttributeR {
 };
 
 struct CGNavAppAttributeS {
+    bool operator==(const CGNavAppAttributeS &other) const __asm__("FUN_0816fe10");
     CGNavAppAttributeS();
     ~CGNavAppAttributeS();
     CGNavAppAttributeS &operator=(const CGNavAppAttributeS &other) __asm__("FUN_08170348");
@@ -133,6 +151,7 @@ struct CGNavAppAttributeS {
 };
 
 struct CGNavAppAttributeT {
+    bool operator==(const CGNavAppAttributeT &other) const __asm__("FUN_0833c954");
     CGNavAppAttributeT();
     ~CGNavAppAttributeT();
     CGNavAppAttributeT &operator=(const CGNavAppAttributeT &other) __asm__("FUN_0833c9e0");
@@ -140,12 +159,14 @@ struct CGNavAppAttributeT {
 };
 
 struct CGNavAppAttributeU {
+    bool operator==(const CGNavAppAttributeU &other) const __asm__("FUN_0833c7b4");
     CGNavAppAttributeU();
     CGNavAppAttributeU &operator=(const CGNavAppAttributeU &other) __asm__("FUN_0833c806");
     int m_data[7];
 };
 
 struct CGNavAppAttributeV {
+    bool operator==(const CGNavAppAttributeV &other) const __asm__("FUN_08339d94");
     CGNavAppAttributeV();
     ~CGNavAppAttributeV();
     CGNavAppAttributeV &operator=(const CGNavAppAttributeV &other) __asm__("FUN_08339cbc");
@@ -625,6 +646,96 @@ class CGNavAppStub : public CGNavStubBase {
 public:
     CGNavAppStub();
     virtual ~CGNavAppStub();
+    void setAttribute4036(const CGNavAppAttributeV &value) __asm__("FUN_08173848");
+    void setAttribute4004(const CGNavAppAttributeD &value) __asm__("FUN_081738a8");
+    void setAttribute3976(const CGNavAppAttributeU &value) __asm__("FUN_08173908");
+    void setAttribute3956(const CGNavAppAttributeT &value) __asm__("FUN_08173968");
+    void setAttribute3384(const CGNavAppAttributeB &value) __asm__("FUN_08173a80");
+    void setAttribute3284(const CGNavAppAttributeI &value) __asm__("FUN_08173ae0");
+    void setAttribute3268(const CGNavAppAttributeR &value) __asm__("FUN_08173b7c");
+    void setAttribute3264(const CGNavAppAttributeQ &value) __asm__("FUN_08173bdc");
+    void setAttribute3248(const CHBString &value) __asm__("FUN_08173c6c");
+    void setAttribute3224(const CGNavAppAttributeJ &value) __asm__("FUN_08173ccc");
+    void setAttribute2844(const CGNavAppAttributeK &value) __asm__("FUN_08173d2c");
+    void setAttribute2708(const CGNavAppAttributeH &value) __asm__("FUN_08173d8c");
+    void setAttribute2328(const CGNavAppAttributeK &value) __asm__("FUN_08173dec");
+    void setAttribute2300(const CGNavAppAttributeP &value) __asm__("FUN_08173e88");
+    void setAttribute2276(const CGNavAppAttributeP &value) __asm__("FUN_08173ee8");
+    void setAttribute2260(const CGNavAppAttributeO &value) __asm__("FUN_08173f48");
+    void setAttribute1860(const CGNavAppAttributeK &value) __asm__("FUN_081740d4");
+    void setAttribute1776(const CGNavAppAttributeN &value) __asm__("FUN_08174134");
+    void setAttribute1396(const CGNavAppAttributeK &value) __asm__("FUN_08174194");
+    void setAttribute1332(const CGNavAppAttributeM &value) __asm__("FUN_081741f4");
+    void setAttribute1316(const CGNavAppAttributeL &value) __asm__("FUN_08174254");
+    void setAttribute928(const CGNavAppAttributeK &value) __asm__("FUN_0817432c");
+    void setAttribute904(const CGNavAppAttributeJ &value) __asm__("FUN_0817438c");
+    void setAttribute900(const CHBString &value) __asm__("FUN_081743ec");
+    void setAttribute764(const CGNavAppAttributeH &value) __asm__("FUN_0817444c");
+    void setAttribute672(const CGNavAppAttributeG &value) __asm__("FUN_081744e8");
+    void setAttribute668(const CHBString &value) __asm__("FUN_08174548");
+    void setAttribute560(const CGNavAppAttributeI &value) __asm__("FUN_08174624");
+    void setAttribute504(const CGNavAppAttributeD &value) __asm__("FUN_081747ec");
+    void setAttribute468(const CGNavAppAttributeD &value) __asm__("FUN_0817488c");
+    void setAttribute464(const CHBString &value) __asm__("FUN_081748ec");
+    void setAttribute328(const CGNavAppAttributeH &value) __asm__("FUN_0817494c");
+    void setAttribute224(const CGNavAppAttributeG &value) __asm__("FUN_08174a9c");
+    void setAttribute220(const CHBString &value) __asm__("FUN_08174afc");
+    void setAttribute184(const CGNavAppAttributeF &value) __asm__("FUN_08174d08");
+    void setAttribute176(const CHBString &value) __asm__("FUN_08174da8");
+    void setAttribute116(const CGNavAppAttributeD &value) __asm__("FUN_08174fac");
+    void setAttribute100(const CGNavAppAttributeC &value) __asm__("FUN_0817500c");
+    void setAttribute60(const CGNavAppAttributeB &value) __asm__("FUN_0817521c");
+    void setAttribute36(const CGNavAppAttributeA &value) __asm__("FUN_0817527c");
+    void setAttribute3408(const CGNavAppAttributeS &value) __asm__("FUN_081753f0");
+    void setValue3404(const int &value) __asm__("FUN_081739c8");
+    void setValue3400(int value) __asm__("FUN_08173a08");
+    void setValue3396(int value) __asm__("FUN_08173a44");
+    void setValue3280(int value) __asm__("FUN_08173b40");
+    void setValue2324(int value) __asm__("FUN_08173e4c");
+    void setValue2256(int value) __asm__("FUN_08173fa8");
+    void setValue2252(int value) __asm__("FUN_08173fe4");
+    void setValue2248(int value) __asm__("FUN_08174020");
+    void setValue2240(int value) __asm__("FUN_08174098");
+    void setValue1312(int value) __asm__("FUN_081742b4");
+    void setValue1308(int value) __asm__("FUN_081742f0");
+    void setValue760(int value) __asm__("FUN_081744ac");
+    void setValue664(int value) __asm__("FUN_081745a8");
+    void setValue660(const int &value) __asm__("FUN_081745e4");
+    void setValue556(int value) __asm__("FUN_08174684");
+    void setValue552(int value) __asm__("FUN_081746c0");
+    void setValue548(int value) __asm__("FUN_081746fc");
+    void setValue544(int value) __asm__("FUN_08174738");
+    void setValue540(int value) __asm__("FUN_08174774");
+    void setValue536(int value) __asm__("FUN_081747b0");
+    void setValue500(const int &value) __asm__("FUN_0817484c");
+    void setValue324(int value) __asm__("FUN_081749ac");
+    void setValue320(int value) __asm__("FUN_081749e8");
+    void setValue316(int value) __asm__("FUN_08174a24");
+    void setValue312(int value) __asm__("FUN_08174a60");
+    void setValue216(int value) __asm__("FUN_08174b5c");
+    void setValue212(int value) __asm__("FUN_08174b98");
+    void setValue208(const int &value) __asm__("FUN_08174bd4");
+    void setValue204(const int &value) __asm__("FUN_08174c14");
+    void setValue200(int value) __asm__("FUN_08174c54");
+    void setValue196(int value) __asm__("FUN_08174c90");
+    void setValue192(int value) __asm__("FUN_08174ccc");
+    void setValue180(const int &value) __asm__("FUN_08174d68");
+    void setValue172(int value) __asm__("FUN_08174e08");
+    void setValue168(int value) __asm__("FUN_08174e44");
+    void setValue164(int value) __asm__("FUN_08174e80");
+    void setValue160(int value) __asm__("FUN_08174ebc");
+    void setValue156(int value) __asm__("FUN_08174ef8");
+    void setValue152(int value) __asm__("FUN_08174f34");
+    void setValue148(int value) __asm__("FUN_08174f70");
+    void setValue92(const int &value) __asm__("FUN_081750a8");
+    void setValue88(const int &value) __asm__("FUN_081750e8");
+    void setValue84(int value) __asm__("FUN_08175128");
+    void setValue80(const int &value) __asm__("FUN_08175164");
+    void setValue76(int value) __asm__("FUN_081751a4");
+    void setValue72(int value) __asm__("FUN_081751e0");
+    void setValue8(int value) __asm__("FUN_08175338");
+    void setValue4(const int &value) __asm__("FUN_08175374");
+    void setValue0(int value) __asm__("FUN_081753b4");
     void notify(unsigned id) __asm__("FUN_08171a1c");
     void sendError(unsigned id);
 

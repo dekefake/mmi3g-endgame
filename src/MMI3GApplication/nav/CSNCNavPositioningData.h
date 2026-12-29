@@ -19,6 +19,7 @@ private:
 
 class CNavValue8defe44 {
 public:
+    bool operator==(const CNavValue8defe44 &other) const __asm__("FUN_08df09a4");
     CNavValue8defe44(int size = 256);
     CNavValue8defe44 &operator=(const CNavValue8defe44 &other) __asm__("FUN_08df096c");
 
@@ -28,6 +29,7 @@ private:
 
 class CNavValue81d59d4 {
 public:
+    bool operator==(const CNavValue81d59d4 &other) const __asm__("FUN_081d5a4e");
     CNavValue81d59d4();
     CNavValue81d59d4 &operator=(const CNavValue81d59d4 &other) __asm__("FUN_081d59f6");
 
@@ -37,6 +39,7 @@ private:
 
 class CNavValue81d5a9c {
 public:
+    bool operator==(const CNavValue81d5a9c &other) const __asm__("FUN_081d5b3e");
     CNavValue81d5a9c();
     CNavValue81d5a9c &operator=(const CNavValue81d5a9c &other) __asm__("FUN_081d5acc");
 

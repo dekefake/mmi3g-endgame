@@ -40,6 +40,7 @@ class CSPHSMSStub {
 public:
     void setSMIndication(const int &value) __asm__("FUN_091a7ba4");
     void setSMList(const SMSStubValueC &value) __asm__("FUN_091a7be4");
+    void setSMCenterNumber(const CHBString &value) __asm__("FUN_091a7a54");
     void sendAttribute(unsigned id) __asm__("FUN_091a77ac");
 
 private:

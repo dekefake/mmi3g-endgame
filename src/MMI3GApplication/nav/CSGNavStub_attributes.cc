@@ -637,3 +637,521 @@ void CSGNavStub::sendAttributes(unsigned id)
         break;
     }
 }
+
+void CSGNavStub::setConfiguration(const CNavConfiguration &value)
+{
+    if (m_configurationState != 2 || !(m_configuration == value)) {
+        m_configuration = value;
+        sendAttributes(0xc000003b);
+    }
+}
+
+void CSGNavStub::setLocationElements9(const CNavLocationElements &value)
+{
+    if (m_locationElements9State != 2 || !(m_locationElements9 == value)) {
+        m_locationElements9 = value;
+        sendAttributes(0xc000002d);
+    }
+}
+
+void CSGNavStub::setZoomInfo(const CNavZoomInfo &value)
+{
+    if (m_zoomInfoState != 2 || !(m_zoomInfo == value)) {
+        m_zoomInfo = value;
+        sendAttributes(0xc000002e);
+    }
+}
+
+void CSGNavStub::setTimeInfo(const CNavTimeInfo &value)
+{
+    if (m_timeInfoState != 2 || !(m_timeInfo == value)) {
+        m_timeInfo = value;
+        sendAttributes(0xc000003e);
+    }
+}
+
+void CSGNavStub::setTextInfo(const CNavTextInfo &value)
+{
+    if (m_textInfoState != 2 || !(m_textInfo == value)) {
+        m_textInfo = value;
+        sendAttributes(0xc0000032);
+    }
+}
+
+void CSGNavStub::setCountry(const CNavCountry &value)
+{
+    if (m_countryState != 2 || !(m_country == value)) {
+        m_country = value;
+        sendAttributes(0xc0000033);
+    }
+}
+
+void CSGNavStub::setMapState(const CNavMapState &value)
+{
+    if (m_mapStateState != 2 || !(m_mapState == value)) {
+        m_mapState = value;
+        sendAttributes(0xc000002b);
+    }
+}
+
+void CSGNavStub::setLocationElements8(const CNavLocationElements &value)
+{
+    if (m_locationElements8State != 2 || !(m_locationElements8 == value)) {
+        m_locationElements8 = value;
+        sendAttributes(0xc0000035);
+    }
+}
+
+void CSGNavStub::setLocationElements7(const CNavLocationElements &value)
+{
+    if (m_locationElements7State != 2 || !(m_locationElements7 == value)) {
+        m_locationElements7 = value;
+        sendAttributes(0xc0000034);
+    }
+}
+
+void CSGNavStub::setLocationElements6(const CNavLocationElements &value)
+{
+    if (m_locationElements6State != 2 || !(m_locationElements6 == value)) {
+        m_locationElements6 = value;
+        sendAttributes(0xc000003c);
+    }
+}
+
+void CSGNavStub::setLocationElements5(const CNavLocationElements &value)
+{
+    if (m_locationElements5State != 2 || !(m_locationElements5 == value)) {
+        m_locationElements5 = value;
+        sendAttributes(0xc0000042);
+    }
+}
+
+void CSGNavStub::setLocationElements4(const CNavLocationElements &value)
+{
+    if (m_locationElements4State != 2 || !(m_locationElements4 == value)) {
+        m_locationElements4 = value;
+        sendAttributes(0xc0000036);
+    }
+}
+
+void CSGNavStub::setRequestLocation(const CNavRequestLocation &value)
+{
+    if (m_requestLocationState != 2 || !(m_requestLocation == value)) {
+        m_requestLocation = value;
+        sendAttributes(0xc000002c);
+    }
+}
+
+void CSGNavStub::setLocationElements3(const CNavLocationElements &value)
+{
+    if (m_locationElements3State != 2 || !(m_locationElements3 == value)) {
+        m_locationElements3 = value;
+        sendAttributes(0xc0000017);
+    }
+}
+
+void CSGNavStub::setLocationElements2(const CNavLocationElements &value)
+{
+    if (m_locationElements2State != 2 || !(m_locationElements2 == value)) {
+        m_locationElements2 = value;
+        sendAttributes(0xc0000015);
+    }
+}
+
+void CSGNavStub::setPoiInfo(const CNavPoiInfo &value)
+{
+    if (m_poiInfoState != 2 || !(m_poiInfo == value)) {
+        m_poiInfo = value;
+        sendAttributes(0xc0000023);
+    }
+}
+
+void CSGNavStub::set636(const CHBString &value)
+{
+    if (m_636_state != 2 || !(m_636 == value)) {
+        m_636 = value;
+        sendAttributes(0xc0000002);
+    }
+}
+
+void CSGNavStub::setAdditionalData(const CNavAdditionalData &value)
+{
+    if (m_additionalDataState != 2 || !(m_additionalData == value)) {
+        m_additionalData = value;
+        sendAttributes(0xc0000026);
+    }
+}
+
+void CSGNavStub::setMessageInfo(const CNavMessageInfo &value)
+{
+    if (m_messageInfoState != 2 || !(m_messageInfo == value)) {
+        m_messageInfo = value;
+        sendAttributes(0xc0000030);
+    }
+}
+
+void CSGNavStub::setManeuverList2(const CNavManeuverList &value)
+{
+    if (m_maneuverList2State != 2 || !(m_maneuverList2 == value)) {
+        m_maneuverList2 = value;
+        sendAttributes(0xc0000039);
+    }
+}
+
+void CSGNavStub::setManeuverList(const CNavManeuverList &value)
+{
+    if (m_maneuverListState != 2 || !(m_maneuverList == value)) {
+        m_maneuverList = value;
+        sendAttributes(0xc0000004);
+    }
+}
+
+void CSGNavStub::setSpellerInfo(const CNavSpellerInfo &value)
+{
+    if (m_spellerInfoState != 2 || !(m_spellerInfo == value)) {
+        m_spellerInfo = value;
+        sendAttributes(0xc0000014);
+    }
+}
+
+void CSGNavStub::setArrivalInfo(const CNavArrivalInfo &value)
+{
+    if (m_arrivalInfoState != 2 || !(m_arrivalInfo == value)) {
+        m_arrivalInfo = value;
+        sendAttributes(0xc0000025);
+    }
+}
+
+void CSGNavStub::setDistanceInfo(const CNavDistanceInfo &value)
+{
+    if (m_distanceInfoState != 2 || !(m_distanceInfo == value)) {
+        m_distanceInfo = value;
+        sendAttributes(0xc000003f);
+    }
+}
+
+void CSGNavStub::setVoiceList(const CNavVoiceList &value)
+{
+    if (m_voiceListState != 2 || !(m_voiceList == value)) {
+        m_voiceList = value;
+        sendAttributes(0xc0000003);
+    }
+}
+
+void CSGNavStub::set316(const CHBString &value)
+{
+    if (m_316_state != 2 || !(m_316 == value)) {
+        m_316 = value;
+        sendAttributes(0xc0000001);
+    }
+}
+
+void CSGNavStub::setRouteInfo(const CNavRouteInfo &value)
+{
+    if (m_routeInfoState != 2 || !(m_routeInfo == value)) {
+        m_routeInfo = value;
+        sendAttributes(0xc0000040);
+    }
+}
+
+void CSGNavStub::setRoute(const CNavRoute &value)
+{
+    if (m_routeState != 2 || !(m_route == value)) {
+        m_route = value;
+        sendAttributes(0xc0000029);
+    }
+}
+
+void CSGNavStub::setLocationInput(const CNavLocationInput &value)
+{
+    if (m_locationInputState != 2 || !(m_locationInput == value)) {
+        m_locationInput = value;
+        sendAttributes(0xc000003a);
+    }
+}
+
+void CSGNavStub::setMediumStatus(const ENavMediumStatus &value)
+{
+    if (m_mediumStatusState == 2 && m_mediumStatus == value)
+        return;
+    m_mediumStatus = value;
+    sendAttributes(0xc000002f);
+}
+
+void CSGNavStub::set1092(long value)
+{
+    if (m_1092_state == 2 && m_1092 == value)
+        return;
+    m_1092 = value;
+    sendAttributes(0xc000001a);
+}
+
+void CSGNavStub::set708(long value)
+{
+    if (m_708_state == 2 && m_708 == value)
+        return;
+    m_708 = value;
+    sendAttributes(0xc0000019);
+}
+
+void CSGNavStub::set704(long value)
+{
+    if (m_704_state == 2 && m_704 == value)
+        return;
+    m_704 = value;
+    sendAttributes(0xc000001c);
+}
+
+void CSGNavStub::set700(long value)
+{
+    if (m_700_state == 2 && m_700 == value)
+        return;
+    m_700 = value;
+    sendAttributes(0xc000001b);
+}
+
+void CSGNavStub::set696(long value)
+{
+    if (m_696_state == 2 && m_696 == value)
+        return;
+    m_696 = value;
+    sendAttributes(0xc0000018);
+}
+
+void CSGNavStub::set692(long value)
+{
+    if (m_692_state == 2 && m_692 == value)
+        return;
+    m_692 = value;
+    sendAttributes(0xc0000021);
+}
+
+void CSGNavStub::set652(unsigned value)
+{
+    if (m_652_state == 2 && m_652 == value)
+        return;
+    m_652 = value;
+    sendAttributes(0xc0000022);
+}
+
+void CSGNavStub::set632(int value)
+{
+    if (m_632_state == 2 && m_632 == value)
+        return;
+    m_632 = value;
+    sendAttributes(0xc0000043);
+}
+
+void CSGNavStub::set628(int value)
+{
+    if (m_628_state == 2 && m_628 == value)
+        return;
+    m_628 = value;
+    sendAttributes(0xc000000c);
+}
+
+void CSGNavStub::set600(long value)
+{
+    if (m_600_state == 2 && m_600 == value)
+        return;
+    m_600 = value;
+    sendAttributes(0xc0000037);
+}
+
+void CSGNavStub::setTrailStatus(const ENavTrailStatus &value)
+{
+    if (m_trailStatusState == 2 && m_trailStatus == value)
+        return;
+    m_trailStatus = value;
+    sendAttributes(0xc0000000);
+}
+
+void CSGNavStub::setTrailMode(const ENavTrailMode &value)
+{
+    if (m_trailModeState == 2 && m_trailMode == value)
+        return;
+    m_trailMode = value;
+    sendAttributes(0xc0000038);
+}
+
+void CSGNavStub::set324(int value)
+{
+    if (m_324_state == 2 && m_324 == value)
+        return;
+    m_324 = value;
+    sendAttributes(0xc0000005);
+}
+
+void CSGNavStub::set320(bool value)
+{
+    if (m_320_state == 2 && m_320 == value)
+        return;
+    m_320 = value;
+    sendAttributes(0xc000000d);
+}
+
+void CSGNavStub::set312(unsigned value)
+{
+    if (m_312_state == 2 && m_312 == value)
+        return;
+    m_312 = value;
+    sendAttributes(0xc000000e);
+}
+
+void CSGNavStub::set308(int value)
+{
+    if (m_308_state == 2 && m_308 == value)
+        return;
+    m_308 = value;
+    sendAttributes(0xc0000020);
+}
+
+void CSGNavStub::set268(long value)
+{
+    if (m_268_state == 2 && m_268 == value)
+        return;
+    m_268 = value;
+    sendAttributes(0xc000001e);
+}
+
+void CSGNavStub::setSortOrder(const ENavSortOrder &value)
+{
+    if (m_sortOrderState == 2 && m_sortOrder == value)
+        return;
+    m_sortOrder = value;
+    sendAttributes(0xc000001f);
+}
+
+void CSGNavStub::set260(bool value)
+{
+    if (m_260_state == 2 && m_260 == value)
+        return;
+    m_260 = value;
+    sendAttributes(0xc000002a);
+}
+
+void CSGNavStub::setSpellerStatus(const ENavSpellerStatus &value)
+{
+    if (m_spellerStatusState == 2 && m_spellerStatus == value)
+        return;
+    m_spellerStatus = value;
+    sendAttributes(0xc000001d);
+}
+
+void CSGNavStub::setPositionStatus(const ENavPositionStatus &value)
+{
+    if (m_positionStatusState == 2 && m_positionStatus == value)
+        return;
+    m_positionStatus = value;
+    sendAttributes(0xc0000006);
+}
+
+void CSGNavStub::set28(unsigned value)
+{
+    if (m_28_state == 2 && m_28 == value)
+        return;
+    m_28 = value;
+    sendAttributes(0xc0000012);
+}
+
+void CSGNavStub::setStreamStatus(const ENavStreamStatus &value)
+{
+    if (m_streamStatusState == 2 && m_streamStatus == value)
+        return;
+    m_streamStatus = value;
+    sendAttributes(0xc0000044);
+}
+
+void CSGNavStub::setStatus(const ENavStatus &value)
+{
+    if (m_statusState == 2 && m_status == value)
+        return;
+    m_status = value;
+    sendAttributes(0xc000003d);
+}
+
+void CSGNavStub::set12(unsigned value)
+{
+    if (m_12_state == 2 && m_12 == value)
+        return;
+    m_12 = value;
+    sendAttributes(0xc000000f);
+}
+
+void CSGNavStub::set8(unsigned value)
+{
+    if (m_8_state == 2 && m_8 == value)
+        return;
+    m_8 = value;
+    sendAttributes(0xc0000008);
+}
+
+void CSGNavStub::set4(unsigned value)
+{
+    if (m_4_state == 2 && m_4 == value)
+        return;
+    m_4 = value;
+    sendAttributes(0xc0000009);
+}
+
+void CSGNavStub::set0(unsigned value)
+{
+    if (m_0_state == 2 && m_0 == value)
+        return;
+    m_0 = value;
+    sendAttributes(0xc0000007);
+}
+
+void CSGNavStub::set272(long value)
+{
+    m_272 = value;
+    sendAttributes(0xc0000041);
+}
+
+void CSGNavStub::setLocation2(const CNavLocation &value)
+{
+    if (m_location2State != 2 || !(m_location2 == value)) {
+        m_location2 = value;
+        sendAttributes(0xc000000b);
+    }
+}
+
+void CSGNavStub::setPosition(const CNavPosition &value)
+{
+    if (m_positionState != 2 || !(m_position == value)) {
+        m_position = value;
+        sendAttributes(0xc000000a);
+    }
+}
+
+void CSGNavStub::setByteStream3(const CHBByteStream &value)
+{
+    if (m_byteStream3State != 2 || !(m_byteStream3 == value)) {
+        m_byteStream3 = value;
+        sendAttributes(0xc0000031);
+    }
+}
+
+void CSGNavStub::setByteStream2(const CHBByteStream &value)
+{
+    if (m_byteStream2State != 2 || !(m_byteStream2 == value)) {
+        m_byteStream2 = value;
+        sendAttributes(0xc0000045);
+    }
+}
+
+void CSGNavStub::setByteStream(const CHBByteStream &value)
+{
+    if (m_byteStreamState != 2 || !(m_byteStream == value)) {
+        m_byteStream = value;
+        sendAttributes(0xc0000024);
+    }
+}
+
+void CSGNavStub::setLocation(const CNavLocation &value)
+{
+    if (m_locationState != 2 || !(m_location == value)) {
+        m_location = value;
+        sendAttributes(0xc0000028);
+    }
+}

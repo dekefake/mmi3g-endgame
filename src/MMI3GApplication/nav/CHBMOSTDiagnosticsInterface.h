@@ -7,6 +7,7 @@
 
 class CHBMOSTStatistics {
 public:
+    bool operator==(const CHBMOSTStatistics &other) const __asm__("FUN_08deb672");
     CHBMOSTStatistics &operator=(const CHBMOSTStatistics &other) __asm__("FUN_08deb624");
 
 private:
@@ -15,6 +16,7 @@ private:
 
 class CHBMOSTErrorEntry {
 public:
+    bool operator==(const CHBMOSTErrorEntry &other) const __asm__("FUN_08deb758");
     CHBMOSTErrorEntry &operator=(const CHBMOSTErrorEntry &other) __asm__("FUN_08deb700");
 
 private:
@@ -67,6 +69,16 @@ struct CHBMOSTDiagnosticsStubMessage : public CHBStubMessage {
 
 class CHBMOSTDiagnosticsStub : public CHBStub {
 public:
+    void setLockState(int value) __asm__("FUN_08dec3a4");
+    void setLastError(const CHBMOSTErrorEntry &value) __asm__("FUN_08dec140");
+    void setStatistics(const CHBMOSTStatistics &value) __asm__("FUN_08dec254");
+    void setWakeupReason(int value) __asm__("FUN_08dec1a0");
+    void setConfiguration(int value) __asm__("FUN_08dec1dc");
+    void setPosition(unsigned char value) __asm__("FUN_08dec218");
+    void setResetCount(int value) __asm__("FUN_08dec2b4");
+    void setRingBreak(int value) __asm__("FUN_08dec2f0");
+    void setErrorCount(int value) __asm__("FUN_08dec32c");
+    void setNetworkState(int value) __asm__("FUN_08dec368");
     void sendAttribute(unsigned id) __asm__("FUN_08debe18");
 
 private:

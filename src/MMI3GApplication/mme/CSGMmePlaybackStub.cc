@@ -33,6 +33,7 @@ struct CMmePlaybackAttribute11 {
 };
 
 struct CMmePlaybackAttribute12 {
+    bool operator==(const CMmePlaybackAttribute12 &other) const __asm__("FUN_08f7606c");
     char m_0[20];
 };
 
@@ -108,6 +109,9 @@ public:
     void response2(const long long &value) __asm__("FUN_08460cac");
     void response1(const int &value0, const long long &value1, const long long &value2) __asm__("FUN_08460d48");
     void response0(const int &value0, const int &value1, const long long &value2) __asm__("FUN_08460e00");
+    void setAttribute12(const CMmePlaybackAttribute12 &value) __asm__("FUN_08461360");
+    void setAttribute4(const int &value) __asm__("FUN_084615ec");
+    void setAttribute2(const int &value) __asm__("FUN_0846162c");
     void notifyAttribute(unsigned id) __asm__("FUN_08460ebc");
 
     const int &attribute7() const { return m_attribute7; }
@@ -336,4 +340,28 @@ void CSGMmePlaybackStub::notifyAttribute(unsigned id)
         }
         break;
     }
+}
+
+void CSGMmePlaybackStub::setAttribute12(const CMmePlaybackAttribute12 &value)
+{
+    if (m_attributeState[13] != 2 || !(m_attribute12 == value)) {
+        m_attribute12 = value;
+        notifyAttribute(0xc000000c);
+    }
+}
+
+void CSGMmePlaybackStub::setAttribute4(const int &value)
+{
+    if (m_attributeState[6] == 2 && m_attribute4 == value)
+        return;
+    m_attribute4 = value;
+    notifyAttribute(0xc0000004);
+}
+
+void CSGMmePlaybackStub::setAttribute2(const int &value)
+{
+    if (m_attributeState[5] == 2 && m_attribute2 == value)
+        return;
+    m_attribute2 = value;
+    notifyAttribute(0xc0000002);
 }

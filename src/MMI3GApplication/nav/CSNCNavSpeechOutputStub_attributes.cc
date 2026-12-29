@@ -18,6 +18,7 @@ struct SNCNavSpeechOutputAttributeMessage {
 
 class CSNCNavSpeechOutputStub : public CSNCNavStubBase {
 public:
+    void set156(unsigned char value) __asm__("FUN_08e50544");
     void notify(unsigned id) __asm__("FUN_08e503dc");
 
 private:
@@ -65,4 +66,10 @@ void CSNCNavSpeechOutputStub::notify(unsigned id)
         }
         break;
     }
+}
+
+void CSNCNavSpeechOutputStub::set156(unsigned char value)
+{
+    m_156 = value;
+    notify(0xc0000001);
 }

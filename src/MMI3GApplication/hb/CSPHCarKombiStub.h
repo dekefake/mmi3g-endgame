@@ -124,6 +124,7 @@ public:
     void setClockTime(const CarKombiStubValueD &value) __asm__("FUN_09156fa0");
     void setClockDate(const CarKombiStubValueC &value) __asm__("FUN_09157000");
     void setSIAOilInspection(const CarKombiStubValueB &value) __asm__("FUN_09157060");
+    void setBCLangauge(const CHBString &value) __asm__("FUN_09156a24");
     void sendAttribute(unsigned id) __asm__("FUN_0915625c");
 
 private:

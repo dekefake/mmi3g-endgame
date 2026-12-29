@@ -125,3 +125,35 @@ void CDiagnoseSpeechStub::sendAttribute(unsigned id)
         break;
     }
 }
+
+void CDiagnoseSpeechStub::set56(const CHBString &value)
+{
+    if (m_states[8] != 2 || !(m_attributes.m_56 == value)) {
+        m_attributes.m_56 = value;
+        sendAttribute(0xc0000007);
+    }
+}
+
+void CDiagnoseSpeechStub::set36(const CHBString &value)
+{
+    if (m_states[6] != 2 || !(m_attributes.m_36 == value)) {
+        m_attributes.m_36 = value;
+        sendAttribute(0xc0000005);
+    }
+}
+
+void CDiagnoseSpeechStub::set32(const CHBString &value)
+{
+    if (m_states[5] != 2 || !(m_attributes.m_32 == value)) {
+        m_attributes.m_32 = value;
+        sendAttribute(0xc0000004);
+    }
+}
+
+void CDiagnoseSpeechStub::set28(const CHBString &value)
+{
+    if (m_states[4] != 2 || !(m_attributes.m_28 == value)) {
+        m_attributes.m_28 = value;
+        sendAttribute(0xc000000c);
+    }
+}

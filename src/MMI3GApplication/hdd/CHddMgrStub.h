@@ -30,6 +30,11 @@ public:
 class CHddMgrStub : public CHBStub {
 public:
     void requestFailed(unsigned id) __asm__("FUN_0853a9c4");
+    void setModes(const CHddModes &value) __asm__("FUN_0853bc40");
+    void setSelfTest(int value) __asm__("FUN_0853bca0");
+    void setDriveStatus(int value) __asm__("FUN_0853bcdc");
+    void setPowerMode(const int &value) __asm__("FUN_0853be30");
+    void setDriveState(const int &value) __asm__("FUN_0853be70");
     void sendAttribute(unsigned id) __asm__("FUN_0853b98c");
 
 private:

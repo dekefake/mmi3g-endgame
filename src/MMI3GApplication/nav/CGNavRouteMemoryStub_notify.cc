@@ -57,3 +57,35 @@ void CGNavRouteMemoryStub::notify(unsigned id)
     }
     }
 }
+
+void CGNavRouteMemoryStub::setSize(int value)
+{
+    if (m_sizeState == NAV_STATE_VALID && m_size == value)
+        return;
+    m_size = value;
+    notify(0xc0000001);
+}
+
+void CGNavRouteMemoryStub::setIsPersistent(int value)
+{
+    if (m_isPersistentState == NAV_STATE_VALID && m_isPersistent == value)
+        return;
+    m_isPersistent = value;
+    notify(0xc0000003);
+}
+
+void CGNavRouteMemoryStub::setIsOperable(int value)
+{
+    if (m_isOperableState == NAV_STATE_VALID && m_isOperable == value)
+        return;
+    m_isOperable = value;
+    notify(0xc0000004);
+}
+
+void CGNavRouteMemoryStub::setCapacity(int value)
+{
+    if (m_capacityState == NAV_STATE_VALID && m_capacity == value)
+        return;
+    m_capacity = value;
+    notify(0xc0000002);
+}

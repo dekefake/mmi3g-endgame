@@ -39,6 +39,10 @@ public:
     void setAttribute8(const CHBBuffer &value) __asm__("FUN_09084628");
     void setAttribute6(const CHBBuffer &value) __asm__("FUN_090846e8");
     void setAttribute2(int value) __asm__("FUN_090848c4");
+    void set56(const CHBString &value) __asm__("FUN_09084688");
+    void set36(const CHBString &value) __asm__("FUN_09084748");
+    void set32(const CHBString &value) __asm__("FUN_090847a8");
+    void set28(const CHBString &value) __asm__("FUN_09084808");
     void sendAttribute(unsigned id) __asm__("FUN_09084130");
 
 private:

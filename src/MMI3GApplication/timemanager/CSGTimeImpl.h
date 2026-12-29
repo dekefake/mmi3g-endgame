@@ -114,6 +114,14 @@ protected:
     int findClient(unsigned id) __asm__("FUN_0806ee48");
     CSGTimeMessage *createMessage(const CHBStubClient &client) __asm__("FUN_085543dc");
     void sendAttribute(int client, CSGTimeMessage *message) __asm__("FUN_0806ed8c");
+    void setUserOffsetAttribute(short value) __asm__("FUN_0855487c");
+    void setQuality(const int &value) __asm__("FUN_085548b8");
+    void setUtc(const STime &value) __asm__("FUN_085548f8");
+    void setDaylightsavingAttribute(int value) __asm__("FUN_08554938");
+    void setTimezoneOffsetAttribute(int value) __asm__("FUN_08554974");
+    void setTimezoneAttribute(short value) __asm__("FUN_08554a0c");
+    void setLocaltimeAttribute(const STime &value) __asm__("FUN_08554a48");
+    void setHourBellAttribute(int value) __asm__("FUN_08554808");
     void notify(unsigned id) __asm__("FUN_0855441c");
     const STime &localtime() const { return m_localtime; }
     const short &timezone() const { return m_timezone; }

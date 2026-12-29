@@ -7,6 +7,18 @@ public:
     enum { NumberOfAttributes = 14 };
 
     void sendDragPosition(const CGMap2DPosition &position) __asm__("FUN_08d2969c");
+    void setRestrictions(const CGMap2DRestrictionList &value) __asm__("FUN_08d2a310");
+    void setHighlighted(const CGMap2DSelection &value) __asm__("FUN_08d2a370");
+    void setSelection(const CGMap2DSelection &value) __asm__("FUN_08d2a46c");
+    void setPois(const CGMap2DPoiList &value) __asm__("FUN_08d2a4cc");
+    void setStatus(const CGMap2DStatus &value) __asm__("FUN_08d2a71c");
+    void setSelectedId(int value) __asm__("FUN_08d2a430");
+    void setWindowZoomState(int value) __asm__("FUN_08d2a59c");
+    void setZoomState(const int &value) __asm__("FUN_08d2a5d8");
+    void setVisibility(int value) __asm__("FUN_08d2a618");
+    void setViewMode(int value) __asm__("FUN_08d2a654");
+    void setRotation(short value) __asm__("FUN_08d2a690");
+    void setScale(float value) __asm__("FUN_08d2a6cc");
     void sendAttribute(unsigned id) __asm__("FUN_08d29e64");
     void setRoutes(const CGMap2DRouteList &routes) __asm__("FUN_08d2a3d0");
     void setCenter(const CGMap2DPosition &center) __asm__("FUN_08d2a52c");
@@ -191,4 +203,100 @@ void CGMap2DStub::setCenter(const CGMap2DPosition &center)
         m_attributes.m_center = center;
         sendAttribute(0xc0000006);
     }
+}
+
+void CGMap2DStub::setRestrictions(const CGMap2DRestrictionList &value)
+{
+    if (m_states[13] != 2 || !(m_attributes.m_restrictions == value)) {
+        m_attributes.m_restrictions = value;
+        sendAttribute(0xc000000d);
+    }
+}
+
+void CGMap2DStub::setHighlighted(const CGMap2DSelection &value)
+{
+    if (m_states[12] != 2 || !(m_attributes.m_highlighted == value)) {
+        m_attributes.m_highlighted = value;
+        sendAttribute(0xc000000c);
+    }
+}
+
+void CGMap2DStub::setSelection(const CGMap2DSelection &value)
+{
+    if (m_states[8] != 2 || !(m_attributes.m_selection == value)) {
+        m_attributes.m_selection = value;
+        sendAttribute(0xc0000008);
+    }
+}
+
+void CGMap2DStub::setPois(const CGMap2DPoiList &value)
+{
+    if (m_states[7] != 2 || !(m_attributes.m_pois == value)) {
+        m_attributes.m_pois = value;
+        sendAttribute(0xc0000007);
+    }
+}
+
+void CGMap2DStub::setStatus(const CGMap2DStatus &value)
+{
+    if (m_states[11] != 2 || !(m_attributes.m_status == value)) {
+        m_attributes.m_status = value;
+        sendAttribute(0xc000000b);
+    }
+}
+
+void CGMap2DStub::setSelectedId(int value)
+{
+    if (m_states[9] == 2 && m_attributes.m_selectedId == value)
+        return;
+    m_attributes.m_selectedId = value;
+    sendAttribute(0xc0000009);
+}
+
+void CGMap2DStub::setWindowZoomState(int value)
+{
+    if (m_states[5] == 2 && m_attributes.m_windowZoomState == value)
+        return;
+    m_attributes.m_windowZoomState = value;
+    sendAttribute(0xc0000005);
+}
+
+void CGMap2DStub::setZoomState(const int &value)
+{
+    if (m_states[4] == 2 && m_attributes.m_zoomState == value)
+        return;
+    m_attributes.m_zoomState = value;
+    sendAttribute(0xc0000004);
+}
+
+void CGMap2DStub::setVisibility(int value)
+{
+    if (m_states[3] == 2 && m_attributes.m_visibility == value)
+        return;
+    m_attributes.m_visibility = value;
+    sendAttribute(0xc0000003);
+}
+
+void CGMap2DStub::setViewMode(int value)
+{
+    if (m_states[2] == 2 && m_attributes.m_viewMode == value)
+        return;
+    m_attributes.m_viewMode = value;
+    sendAttribute(0xc0000002);
+}
+
+void CGMap2DStub::setRotation(short value)
+{
+    if (m_states[1] == 2 && m_attributes.m_rotation == value)
+        return;
+    m_attributes.m_rotation = value;
+    sendAttribute(0xc0000001);
+}
+
+void CGMap2DStub::setScale(float value)
+{
+    if (m_states[0] == 2 && m_attributes.m_scale == value)
+        return;
+    m_attributes.m_scale = value;
+    sendAttribute(0xc0000000);
 }

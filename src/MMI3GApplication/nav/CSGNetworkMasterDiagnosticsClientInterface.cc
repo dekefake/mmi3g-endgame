@@ -116,3 +116,43 @@ void CSGNetworkMasterDiagnosticsClientProxy::handleMessage(const CSGNetworkMaste
     }
     dispatch(attribute, id, type, message.m_sequence);
 }
+
+void CSGNetworkMasterDiagnosticsClientStub::setNoAnswerCount(int value)
+{
+    if (m_noAnswerCountState == 2 && m_attributes.m_noAnswerCount == value)
+        return;
+    m_attributes.m_noAnswerCount = value;
+    sendAttribute(ATTRIBUTE_NO_ANSWER_COUNT);
+}
+
+void CSGNetworkMasterDiagnosticsClientStub::setConflictCount(int value)
+{
+    if (m_conflictCountState == 2 && m_attributes.m_conflictCount == value)
+        return;
+    m_attributes.m_conflictCount = value;
+    sendAttribute(ATTRIBUTE_CONFLICT_COUNT);
+}
+
+void CSGNetworkMasterDiagnosticsClientStub::setRescanCount(int value)
+{
+    if (m_rescanCountState == 2 && m_attributes.m_rescanCount == value)
+        return;
+    m_attributes.m_rescanCount = value;
+    sendAttribute(ATTRIBUTE_RESCAN_COUNT);
+}
+
+void CSGNetworkMasterDiagnosticsClientStub::setDeviceCount(int value)
+{
+    if (m_deviceCountState == 2 && m_attributes.m_deviceCount == value)
+        return;
+    m_attributes.m_deviceCount = value;
+    sendAttribute(ATTRIBUTE_DEVICE_COUNT);
+}
+
+void CSGNetworkMasterDiagnosticsClientStub::setConfigurationCount(int value)
+{
+    if (m_configurationCountState == 2 && m_attributes.m_configurationCount == value)
+        return;
+    m_attributes.m_configurationCount = value;
+    sendAttribute(ATTRIBUTE_CONFIGURATION_COUNT);
+}

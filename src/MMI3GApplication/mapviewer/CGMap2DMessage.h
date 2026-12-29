@@ -22,6 +22,7 @@ struct CGMap2DPosition {
 };
 
 struct CGMap2DPoiList {
+    bool operator==(const CGMap2DPoiList &other) const __asm__("FUN_08d29af4");
     CGMap2DPoiList();
     CGMap2DPoiList &operator=(const CGMap2DPoiList &other) __asm__("FUN_08d29cd4");
 
@@ -29,6 +30,7 @@ struct CGMap2DPoiList {
 };
 
 struct CGMap2DSelection {
+    bool operator==(const CGMap2DSelection &other) const __asm__("FUN_08d31f4c");
     CGMap2DSelection();
     CGMap2DSelection &operator=(const CGMap2DSelection &other) __asm__("FUN_08d32858");
 
@@ -44,6 +46,7 @@ struct CGMap2DRouteList {
 };
 
 struct CGMap2DStatus {
+    bool operator==(const CGMap2DStatus &other) const __asm__("FUN_08166b58");
     CGMap2DStatus();
     CGMap2DStatus &operator=(const CGMap2DStatus &other) __asm__("FUN_08123e94");
 
@@ -51,6 +54,7 @@ struct CGMap2DStatus {
 };
 
 struct CGMap2DRestrictionList {
+    bool operator==(const CGMap2DRestrictionList &other) const __asm__("FUN_08d29b98");
     CGMap2DRestrictionList();
     CGMap2DRestrictionList &operator=(const CGMap2DRestrictionList &other) __asm__("FUN_08d29a3c");
 

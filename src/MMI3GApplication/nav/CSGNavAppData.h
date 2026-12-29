@@ -24,6 +24,7 @@ enum ENavTraceStatus { TRACE_STATUS_UNKNOWN };
 
 class CNavRoute {
 public:
+    bool operator==(const CNavRoute &other) const __asm__("FUN_0833f060");
     CNavRoute();
     ~CNavRoute();
     CNavRoute &operator=(const CNavRoute &other) __asm__("FUN_0833f170");
@@ -34,6 +35,7 @@ private:
 
 class CNavLocation {
 public:
+    bool operator==(const CNavLocation &other) const __asm__("FUN_0834483c");
     CNavLocation();
     ~CNavLocation();
     CNavLocation &operator=(const CNavLocation &other) __asm__("FUN_0834498c");
@@ -44,6 +46,7 @@ private:
 
 class CNavLocationInput {
 public:
+    bool operator==(const CNavLocationInput &other) const __asm__("FUN_080ff2dc");
     CNavLocationInput();
     ~CNavLocationInput();
     CNavLocationInput &operator=(const CNavLocationInput &other) __asm__("FUN_08101e50");
@@ -68,6 +71,7 @@ private:
 
 class CNavRouteInfo {
 public:
+    bool operator==(const CNavRouteInfo &other) const __asm__("FUN_0833537c");
     CNavRouteInfo();
     ~CNavRouteInfo() {}
     CNavRouteInfo &operator=(const CNavRouteInfo &other) __asm__("FUN_083353c8");
@@ -79,6 +83,7 @@ private:
 
 class CNavVoiceList {
 public:
+    bool operator==(const CNavVoiceList &other) const __asm__("FUN_0834562c");
     CNavVoiceList();
     ~CNavVoiceList();
     CNavVoiceList &operator=(const CNavVoiceList &other) __asm__("FUN_08345608");
@@ -89,6 +94,7 @@ private:
 
 class CNavDistanceInfo {
 public:
+    bool operator==(const CNavDistanceInfo &other) const __asm__("FUN_08335714");
     CNavDistanceInfo();
     CNavDistanceInfo &operator=(const CNavDistanceInfo &other) __asm__("FUN_0833574c");
 
@@ -98,6 +104,7 @@ private:
 
 class CNavArrivalInfo {
 public:
+    bool operator==(const CNavArrivalInfo &other) const __asm__("FUN_0833a11c");
     CNavArrivalInfo();
     CNavArrivalInfo &operator=(const CNavArrivalInfo &other) __asm__("FUN_0833a168");
 
@@ -107,6 +114,7 @@ private:
 
 class CNavSpellerInfo {
 public:
+    bool operator==(const CNavSpellerInfo &other) const __asm__("FUN_081016f0");
     CNavSpellerInfo();
     ~CNavSpellerInfo();
     CNavSpellerInfo &operator=(const CNavSpellerInfo &other) __asm__("FUN_08101824");
@@ -119,6 +127,7 @@ private:
 
 class CHBByteStream {
 public:
+    bool operator==(const CHBByteStream &other) const __asm__("FUN_0807d8e4");
     CHBByteStream();
     ~CHBByteStream();
     CHBByteStream &operator=(const CHBByteStream &other) __asm__("FUN_0807d6b4");
@@ -129,6 +138,7 @@ private:
 
 class CNavManeuverList {
 public:
+    bool operator==(const CNavManeuverList &other) const __asm__("FUN_0833fcec");
     CNavManeuverList();
     ~CNavManeuverList();
     CNavManeuverList &operator=(const CNavManeuverList &other) __asm__("FUN_08340234");
@@ -139,6 +149,7 @@ private:
 
 class CNavMessageInfo {
 public:
+    bool operator==(const CNavMessageInfo &other) const __asm__("FUN_083390e4");
     CNavMessageInfo();
     CNavMessageInfo &operator=(const CNavMessageInfo &other) __asm__("FUN_08339140");
 
@@ -148,6 +159,7 @@ private:
 
 class CNavAdditionalData {
 public:
+    bool operator==(const CNavAdditionalData &other) const __asm__("FUN_08341394");
     CNavAdditionalData();
     ~CNavAdditionalData();
     CNavAdditionalData &operator=(const CNavAdditionalData &other) __asm__("FUN_08341458");
@@ -168,6 +180,7 @@ private:
 
 class CNavPoiInfo {
 public:
+    bool operator==(const CNavPoiInfo &other) const __asm__("FUN_08339f38");
     CNavPoiInfo();
     CNavPoiInfo &operator=(const CNavPoiInfo &other) __asm__("FUN_08339f92");
 
@@ -177,6 +190,7 @@ private:
 
 class CNavLocationElements {
 public:
+    bool operator==(const CNavLocationElements &other) const __asm__("FUN_080ff37c");
     CNavLocationElements();
     ~CNavLocationElements();
     CNavLocationElements &operator=(const CNavLocationElements &other) __asm__("FUN_08100aec");
@@ -189,6 +203,7 @@ private:
 
 class CNavRequestLocation {
 public:
+    bool operator==(const CNavRequestLocation &other) const __asm__("FUN_0833b7dc");
     CNavRequestLocation();
     ~CNavRequestLocation();
     CNavRequestLocation &operator=(const CNavRequestLocation &other) __asm__("FUN_0833be90");
@@ -199,6 +214,7 @@ private:
 
 class CNavPosition {
 public:
+    bool operator==(const CNavPosition &other) const __asm__("FUN_0833c954");
     CNavPosition();
     ~CNavPosition();
     CNavPosition &operator=(const CNavPosition &other) __asm__("FUN_0833c9e0");
@@ -209,6 +225,7 @@ private:
 
 class CNavMapState {
 public:
+    bool operator==(const CNavMapState &other) const __asm__("FUN_0833c7b4");
     CNavMapState();
     CNavMapState &operator=(const CNavMapState &other) __asm__("FUN_0833c806");
 
@@ -218,6 +235,7 @@ private:
 
 class CNavCountry {
 public:
+    bool operator==(const CNavCountry &other) const __asm__("FUN_08339200");
     CNavCountry();
     ~CNavCountry();
     CNavCountry &operator=(const CNavCountry &other) __asm__("FUN_083391e0");
@@ -228,6 +246,7 @@ private:
 
 class CNavTextInfo {
 public:
+    bool operator==(const CNavTextInfo &other) const __asm__("FUN_083392f4");
     CNavTextInfo();
     ~CNavTextInfo();
     CNavTextInfo &operator=(const CNavTextInfo &other) __asm__("FUN_083392cc");
@@ -238,6 +257,7 @@ private:
 
 class CNavTimeInfo {
 public:
+    bool operator==(const CNavTimeInfo &other) const __asm__("FUN_08335c04");
     CNavTimeInfo();
     CNavTimeInfo &operator=(const CNavTimeInfo &other) __asm__("FUN_08335c3c");
 
@@ -247,6 +267,7 @@ private:
 
 class CNavZoomInfo {
 public:
+    bool operator==(const CNavZoomInfo &other) const __asm__("FUN_083394e4");
     CNavZoomInfo();
     CNavZoomInfo &operator=(const CNavZoomInfo &other) __asm__("FUN_08339528");
 
@@ -256,6 +277,7 @@ private:
 
 class CNavConfiguration {
 public:
+    bool operator==(const CNavConfiguration &other) const __asm__("FUN_083366f8");
     CNavConfiguration();
     CNavConfiguration &operator=(const CNavConfiguration &other) __asm__("FUN_083368cc");
 

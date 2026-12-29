@@ -101,3 +101,19 @@ void CSGPersistencyStub::responseStoreGeneralData(const CHBString &roleName, con
         sendResponse(client, message);
     }
 }
+
+void CSGPersistencyAdminStub::setState(int value)
+{
+    if (m_stateState == 2 && m_state == value)
+        return;
+    m_state = value;
+    sendAttributeTo(0xc0000002);
+}
+
+void CSGPersistencyAdminStub::setProfile(unsigned char value)
+{
+    if (m_profileState == 2 && m_profile == value)
+        return;
+    m_profile = value;
+    sendAttributeTo(0xc0000000);
+}
