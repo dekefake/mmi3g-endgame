@@ -1,5 +1,4 @@
 #include "../bn/dtcp_core.c"
-#include "ec_jacobian.c"
 #include "m6.c"
 #include "session.c"
 #include "bn_mod.c"

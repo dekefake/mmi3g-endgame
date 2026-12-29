@@ -1,6 +1,6 @@
 #include "dtcp_auth.h"
 
-ASM_GAP(8073fc54, 8103)
+ASM_GAP(80740e60, 6972)
 
 int ec_affine_dbl(int handle, ECAffinePoint *r, const ECAffinePoint *point, BN_CTX *ctx)
 {
@@ -19,10 +19,10 @@ int ec_affine_dbl(int handle, ECAffinePoint *r, const ECAffinePoint *point, BN_C
         return 0;
     }
     BN_mod_sqr(handle, u, point->x, curves[handle].p, ctx);
-    fn_8073ebc4(u, 3);
-    fn_8073fc54(handle, t, u, curves[handle].a, curves[handle].p, ctx);
+    BN_mul_word(u, 3);
+    BN_mod_add(handle, t, u, curves[handle].a, curves[handle].p, ctx);
     BN_lshift1(u, point->y);
-    fn_807420f4(handle, u, u, curves[handle].p, ctx);
+    BN_mod_inverse(handle, u, u, curves[handle].p, ctx);
     BN_mod_mul_reciprocal(handle, slope, t, u, curves[handle].p_recp, ctx);
     BN_mod_sqr(handle, t, slope, curves[handle].p, ctx);
     BN_lshift1(u, point->x);
@@ -84,8 +84,8 @@ int ec_jacobian_dbl(int handle, ECJacobianPoint *r, const ECJacobianPoint *point
     BN_mod_sqr(handle, t6, t8, curves[handle].p, ctx);
     BN_mod_mul_reciprocal(handle, t4, t6, curve_half[handle], curves[handle].p_recp, ctx);
     BN_mod_sqr(handle, t8, point->x, curves[handle].p, ctx);
-    fn_8073ebc4(t8, 3);
-    fn_8073fc54(handle, t1, t8, point->az4, curves[handle].p, ctx);
+    BN_mul_word(t8, 3);
+    BN_mod_add(handle, t1, t8, point->az4, curves[handle].p, ctx);
     BN_mod_sqr(handle, t8, t1, curves[handle].p, ctx);
     BN_lshift1(t5, t2);
     BN_mod_sub(handle, t3, t8, t5, curves[handle].p, ctx);
@@ -121,7 +121,7 @@ int jacobian_to_affine(int handle, ECAffinePoint *r, const ECJacobianPoint *poin
         bn_ctx_end(ctx);
         return 0;
     }
-    if (!fn_807420f4(handle, inverse, point->z, curves[handle].p, ctx)) goto err;
+    if (!BN_mod_inverse(handle, inverse, point->z, curves[handle].p, ctx)) goto err;
     BN_mod_sqr(handle, square, inverse, curves[handle].p, ctx);
     BN_mod_mul_reciprocal(handle, r->x, point->x, square, curves[handle].p_recp, ctx);
     BN_mod_mul_reciprocal(handle, cube, inverse, square, curves[handle].p_recp, ctx);
@@ -143,7 +143,7 @@ int ec_affine_mul(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffineP
         ret = ec_affine_dbl(handle, r, r, ctx);
         if (!ret) break;
         if (BN_is_bit_set(k, i)) {
-            ret = fn_80743164(handle, r, r, point, ctx);
+            ret = ec_affine_add(handle, r, r, point, ctx);
             if (!ret) break;
         }
     }
