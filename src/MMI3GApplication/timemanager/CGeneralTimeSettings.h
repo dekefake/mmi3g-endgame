@@ -4,19 +4,7 @@
 #pragma interface
 
 #include "CHBString.h"
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(int major, int minor);
-    ~CInterfaceVersion();
-    int major() const { return m_major; }
-    int minor() const { return m_minor; }
-
-private:
-    short m_major;
-    short m_minor;
-    short m_patch;
-};
+#include "CInterfaceVersion.h"
 
 class CHBDataStream {
 public:

@@ -5,6 +5,7 @@
 #include "CHBString.h"
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
+#include "CInterfaceVersion.h"
 
 struct CGTraceInfo {
     const char *m_file;
@@ -94,17 +95,6 @@ enum {
     HYDRA_ERROR_CONTAINERS_IN_AREA = 0x80000003,
     HYDRA_ERROR_STATUS = 0x80000006,
     HYDRA_ERROR_POSITION = 0x80000007
-};
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(int major, int minor);
-    CInterfaceVersion(const CInterfaceVersion &other);
-    ~CInterfaceVersion();
-
-private:
-    short m_major;
-    short m_minor;
 };
 
 struct CHydraPosition {
@@ -256,7 +246,6 @@ public:
     static void release(int address) __asm__("FUN_080b6ffc");
     unsigned size() const { return m_size; }
     int base() const { return m_base; }
-
 
 private:
     int m_0[3];

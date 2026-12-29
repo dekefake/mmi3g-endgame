@@ -3,6 +3,8 @@
 
 #pragma interface
 
+#include "CInterfaceVersion.h"
+
 struct CProxyHandle {
     int m_0[3];
 };
@@ -185,11 +187,6 @@ struct CHDTunerTestMode {
 struct CIdList {
     CIdList &operator=(const CIdList &other) __asm__("FUN_084c602c");
     int m_0[7];
-};
-
-struct CInterfaceVersion {
-    CInterfaceVersion &operator=(const CInterfaceVersion &other) __asm__("FUN_0806d09c");
-    short m_0[3];
 };
 
 struct CMmeExploreResponse2Value1 {

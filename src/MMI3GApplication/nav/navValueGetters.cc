@@ -1,5 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CSyncSourceMapC1ERKS_=0x081c4e1c _ZN11CGSegmentIdC1ERKS_=0x081b034c _ZN12CNavLocationC1ERKS_=0x08343194 _ZN13CGNavPositionC1ERKS_=0x08d65b88 _ZN17CInterfaceVersionC1ERKS_=0x08084d7e */
+
+#include "CInterfaceVersion.h"
+
 class CSyncSourceMap {
 public:
     CSyncSourceMap(const CSyncSourceMap &other);
@@ -82,13 +85,6 @@ public:
 
     int m_0[19];
     CNavLocation m_navLocation;
-};
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(const CInterfaceVersion &other);
-
-    short m_0[8];
 };
 
 class CNavEntry6 {

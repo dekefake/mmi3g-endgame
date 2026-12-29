@@ -1,14 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CInterfaceVersionC1Ess=0x08084d62 */
+/* asmtree-syms: _ZN17CInterfaceVersionC1Ett=0x08084d62 */
 
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(short major, short minor);
-
-    short major;
-    short minor;
-    short patch;
-};
+#include "CInterfaceVersion.h"
 
 class C08531ed8 {
 public:

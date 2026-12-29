@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 #include "CHBStubBase.h"
+#include "CInterfaceVersion.h"
 
 #pragma interface
 
@@ -40,15 +41,6 @@ public:
 
 private:
     int m_0[49];
-};
-
-class CInterfaceVersion {
-public:
-    ~CInterfaceVersion();
-    CInterfaceVersion &operator=(const CInterfaceVersion &other) __asm__("FUN_0806d09c");
-
-private:
-    short m_0[3];
 };
 
 struct CHBProxyMessage {
@@ -92,6 +84,7 @@ protected:
 
 class CSGTmcWindowProxy : public CHBProxyBase {
 public:
+    CSGTmcWindowProxy();
     void handleMessage(const CSGTmcWindowResponse &message) __asm__("FUN_080ebd14");
     int requestSetWindowPane(int listener, const CTmcWindowEvents &events, int offset, int count, int size) __asm__("FUN_080ec284");
 
@@ -165,6 +158,7 @@ struct CSGTmcDataResponse : public CHBProxyMessage {
 
 class CSGTmcDataProxy : public CHBProxyBase {
 public:
+    CSGTmcDataProxy();
     void handleMessage(const CSGTmcDataResponse &message) __asm__("FUN_080f02f4");
 
 private:
@@ -244,6 +238,7 @@ struct CSGMapWindowResponse : public CHBProxyMessage {
 
 class CSGMapWindowProxy : public CHBProxyBase {
 public:
+    CSGMapWindowProxy();
     void handleMessage(const CSGMapWindowResponse &message) __asm__("FUN_080d1de8");
 
 private:
@@ -353,6 +348,7 @@ struct CSGTmcCmdCtrlMessage : public CHBProxyMessage {
 
 class CSGTmcCmdCtrlProxy : public CHBProxyBase {
 public:
+    CSGTmcCmdCtrlProxy();
     void handleMessage(const CSGTmcCmdCtrlMessage &message) __asm__("FUN_080f2f8c");
 
 private:

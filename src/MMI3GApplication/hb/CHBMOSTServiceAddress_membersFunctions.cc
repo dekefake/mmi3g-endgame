@@ -16,12 +16,12 @@ public:
 
 class CInterfaceVersion {
 public:
-    CInterfaceVersion &operator=(CInterfaceVersion &interfaceVersion) __asm__("FUN_0806d09c");
+    CInterfaceVersion &operator=(const CInterfaceVersion &interfaceVersion) __asm__("FUN_0806d09c");
 
     CInterfaceVersionData m_interfaceVersionData;
 };
 
-CInterfaceVersion &CInterfaceVersion::operator=(CInterfaceVersion &interfaceVersion)
+CInterfaceVersion &CInterfaceVersion::operator=(const CInterfaceVersion &interfaceVersion)
 {
     if (this != &interfaceVersion)
         m_interfaceVersionData = interfaceVersion.m_interfaceVersionData;

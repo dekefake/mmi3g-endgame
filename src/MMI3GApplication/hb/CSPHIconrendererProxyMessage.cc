@@ -1,14 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-class CInterfaceVersion {
-public:
-    ~CInterfaceVersion();
-    CInterfaceVersion &operator=(const CInterfaceVersion &version) __asm__("FUN_0806d09c");
 
-private:
-    short m_0;
-    short m_2;
-    short m_4;
-};
+#include "CInterfaceVersion.h"
 
 class IconRenderingInformation {
 public:

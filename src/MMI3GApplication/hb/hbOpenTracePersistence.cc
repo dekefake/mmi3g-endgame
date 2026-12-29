@@ -2,26 +2,9 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBFormatStringC1EPKcz=0x0806dd60 _ZN15CHBFormatStringD1Ev=0x0806da00 _ZN17CInterfaceVersionC1Ettt=0x08084d2c _ZN17CInterfaceVersionD1Ev=0x08084da2 stat=0x0804c55c fopen=0x0804b778 fclose=0x0804b98c fscanf=0x0804976c __get_errno_ptr=0x0804acc0 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CInterfaceVersion.h"
 
 struct FILE;
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion(unsigned short major, unsigned short minor, unsigned short patch);
-    ~CInterfaceVersion();
-    int isCompatible(const CInterfaceVersion &required) const __asm__("FUN_0807a182");
-
-    unsigned short major() const { return m_major; }
-
-    unsigned short minor() const { return m_minor; }
-
-    unsigned short patch() const { return m_patch; }
-
-private:
-    unsigned short m_major;
-    unsigned short m_minor;
-    unsigned short m_patch;
-};
 
 struct stat {
     int m_data[18];

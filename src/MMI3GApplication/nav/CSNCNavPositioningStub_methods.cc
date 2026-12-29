@@ -3,6 +3,7 @@
 #pragma interface
 
 #include "CHBStubBase.h"
+#include "CInterfaceVersion.h"
 
 class SData;
 
@@ -237,13 +238,6 @@ public:
     SFufRecord m_16;
     CNavInitObj_36 m_28;
     int m_36;
-};
-
-class CInterfaceVersion {
-public:
-    CInterfaceVersion &operator=(const CInterfaceVersion &other) __asm__("FUN_0806d09c");
-
-    char m_data0[6];
 };
 
 class CHBString {

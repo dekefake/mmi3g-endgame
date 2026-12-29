@@ -5,12 +5,7 @@
 
 #include "CHBString.h"
 #include "CHBTrace.h"
-
-struct CInterfaceVersion {
-    int m_major;
-    int m_minor;
-    int m_patch;
-};
+#include "CInterfaceVersion.h"
 
 class CAMFMTunerListener;
 class CAMFMTunerEngineeringListener;
