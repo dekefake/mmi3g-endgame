@@ -100,7 +100,7 @@
    {"arith_operand", {SUBREG, REG, CONST_INT}},				\
 --- a/gcc/config/sh/sh.md
 +++ b/gcc/config/sh/sh.md
-@@ -1522,6 +1522,22 @@
+@@ -1522,6 +1522,20 @@
     (set_attr "fp_mode" "double")
     (set_attr "needs_delay_slot" "yes")])
  
@@ -110,8 +110,6 @@
 +   (clobber (reg:SI PR_REG))
 +   (clobber (reg:DF DR0_REG))
 +   (clobber (reg:DF DR2_REG))
-+   (clobber (reg:SI R0_REG))
-+   (clobber (reg:SI R1_REG))
 +   (use (reg:PSI FPSCR_REG))
 +   (use (match_operand:SI 1 "arith_reg_operand" "r"))]
 +  "TARGET_SH4A_ARCH && ! TARGET_FPU_SINGLE"
@@ -123,7 +121,7 @@
  (define_insn "divsi3_i4_single"
    [(set (match_operand:SI 0 "register_operand" "=y")
  	(div:SI (reg:SI R4_REG) (reg:SI R5_REG)))
-@@ -1561,7 +1577,9 @@
+@@ -1561,7 +1575,9 @@
        if (TARGET_FPU_SINGLE)
  	last = gen_divsi3_i4_single (operands[0], operands[3]);
        else
@@ -134,7 +132,7 @@
      }
    else if (TARGET_SHMEDIA_FPU)
      {
-@@ -9264,6 +9282,52 @@
+@@ -9264,6 +9280,52 @@
    [(set_attr "type" "fp")
     (set_attr "fp_mode" "double")])
  
