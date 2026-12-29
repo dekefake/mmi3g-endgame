@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-cse-skip-blocks */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
 /* asmtree-syms: _ZN13CNavSemaphoreC1Ev=0x082014ac _ZN13CNavSemaphoreD1Ev=0x081fd0bc _ZN16CGuidanceDetailsC1Ev=0x082083f4 memcpy=0x08049910 atexit=0x0804bfac __tcf_0=0x08208778 __tcf_1=0x082088a8 __tcf_2=0x08209068 _ZGVZN17CGrmCommunication10sendBufferEiiPK10SGrmSenderPKciE9semaphore=0x09b0db08 _ZZN17CGrmCommunication10sendBufferEiiPK10SGrmSenderPKciE9semaphore=0x09b0db20 _ZGVZN17CGrmCommunication11sendToQueueEPK10SGrmResultE9semaphore=0x09b0db00 _ZZN17CGrmCommunication11sendToQueueEPK10SGrmResultE9semaphore=0x09b0db34 _ZGVZN17CGrmCommunication11sendToQueueEPK15SGrmQueueHeaderE9semaphore=0x09b0daf8 _ZZN17CGrmCommunication11sendToQueueEPK15SGrmQueueHeaderE9semaphore=0x09b0db48 */
 #include "CGrmCommunication.h"
 #include "CNavSemaphore.h"
