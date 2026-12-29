@@ -222,8 +222,8 @@ that is one run of bits, such as `0x1fffe`, is `mvk`/`mvkh` in WMV9 (22 of 22 ti
 where 4.32 makes one. Test for the right version: `void f(int *p) { p[1] = 0x1fffe; }` gives `mvk`/`mvkh` and `int f(void) { return 3; }` gives `mvk .D1`.
 
 **The MP3 encoder comes from LAME** (LGPL): its helper tables are byte for byte in the image, and 0x809a9000-0x809a9818 is `takehiro.c` with 16-bit lines and the
-tables as arguments (largest value 8191 instead of 8206). `mp3enc_choose_table.c` was written from the image but follows it closely, so settle the licence
-notice before this branch is published. The rate rounding in `mp3enc_sample_rate.c` resembles LAME's too.
+tables as arguments (largest value 8191 instead of 8206). Files that follow it
+carry LAME's notice, with the LGPL text in `src/NvDspCodecs/mp3enc/LICENSE`; add the notice to every new one.
 
 **CSL** should be 4.32 too: 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image, its release note gives CGT 4.32 or
 5.1.0 with `-mo -al -k -qq -o3 -ml3`, and 5.1.0 does not make them. Not tried with 4.32 yet.
