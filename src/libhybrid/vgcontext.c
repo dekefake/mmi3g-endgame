@@ -202,14 +202,14 @@ int vgiQueueAdd(VGIQueue *q, void *h, int kind)
 static __inline__ void *vgiQueueTable(VGIQueue *q, int i)
 {
     register int o __asm__("r1") = (int)&((VGIQueue *)0)->tables[i];
-    register VGIQueue *r __asm__("r0") = q;
+    VGIQueue *r = q;
 
     return *(void **)((char *)r + o);
 }
 
 int vgiQueueRemove(VGIQueue *q, void *h, int kind)
 {
-    register int k __asm__("r6") = kind;
+    int k = kind;
 
     switch (k) {
     case 0:

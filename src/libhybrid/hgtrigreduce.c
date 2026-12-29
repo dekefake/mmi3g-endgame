@@ -10,7 +10,7 @@ int hgTrigReduce(int x)
     register unsigned t __asm__("r1") = (unsigned)x + x;
     register int e __asm__("r3") = t;
     int m;
-    register int l __asm__("r5");
+    int l;
     register int r __asm__("r6");
     register long long q __asm__("r8");
     unsigned u;

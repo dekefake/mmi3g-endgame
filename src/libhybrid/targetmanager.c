@@ -498,7 +498,7 @@ int hgTargetManagerRelease(HGTargetManager *tm)
     tm->flags &= ~1;
     t = tm->current->target;
     {
-        register HGTarget *u __asm__("r2") = t;
+        HGTarget *u = t;
         unsigned f = u->flags;
         register unsigned m __asm__("r1") = ~0x80;
 

@@ -90,7 +90,7 @@ VGIVec vgiNormalize(int x, int y)
         {
             VGIVec t;
             register int a __asm__("r2") = r * x;
-            register int n __asm__("r3") = -s;
+            int n = -s;
             int b = r * y;
 
             t.x = a >> -n;

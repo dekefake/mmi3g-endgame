@@ -1,6 +1,6 @@
 int hgBitsToFixed(unsigned x, int shift)
 {
-    register int k __asm__("r2") = shift;
+    int k = shift;
     register unsigned t __asm__("r1") = x + x;
     register int e __asm__("r5") = t;
     int s;

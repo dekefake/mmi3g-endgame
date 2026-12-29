@@ -3,8 +3,8 @@
 unsigned hgFloatMul(unsigned a, unsigned b)
 {
     unsigned s = a ^ b;
-    register unsigned ma __asm__("r2") = a << 8;
-    register unsigned k __asm__("r3") = 0x80000000u;
+    unsigned ma = a << 8;
+    unsigned k = 0x80000000u;
     register unsigned mb __asm__("r1");
     unsigned hi;
     int eb;

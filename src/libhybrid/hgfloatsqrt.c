@@ -201,11 +201,11 @@ static const int hgRsqrtTable[][3] = {
 unsigned hgFloatRsqrt(int x)
 {
     register int r __asm__("r1") = 0;
-    register int e __asm__("r5");
-    register int k __asm__("r6");
-    register const int *t __asm__("r7");
+    int e;
+    int k;
+    const int *t;
     int odd, m;
-    register unsigned u __asm__("r2");
+    unsigned u;
 
     if (r >= x)
         return 0;
@@ -240,9 +240,9 @@ unsigned hgFloatRsqrt(int x)
 unsigned hgFloatSqrt(int x)
 {
     register int r __asm__("r1");
-    register int e __asm__("r5");
-    register int k __asm__("r6");
-    register const int *t __asm__("r7");
+    int e;
+    int k;
+    const int *t;
     register int q __asm__("r4");
     int odd, m, a;
 

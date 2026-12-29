@@ -22,7 +22,7 @@ unsigned hgFloatDiv(unsigned a, unsigned b)
     register unsigned u __asm__("r0");
     register unsigned t __asm__("r1");
     register unsigned x __asm__("r2");
-    register unsigned mb __asm__("r3");
+    unsigned mb;
     register unsigned ma __asm__("r4");
     register unsigned y __asm__("r5");
     int e, k;

@@ -30,7 +30,7 @@ unsigned hgFloatMulAdd(unsigned a, unsigned b, unsigned c)
     unsigned sp = (a ^ b) & 0x80000000u;
     unsigned sd = (sp ^ c) & 0x80000000u;
     unsigned m, mb, w, r;
-    register unsigned ma __asm__("r2");
+    unsigned ma;
     register unsigned t __asm__("r1");
     int e, d, n, k;
 

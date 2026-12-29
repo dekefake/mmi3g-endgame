@@ -149,7 +149,7 @@ void vgiPixelWrite(char *base, const VGIFormat *f, int x, int y, int stride, int
 
 void vgiPixelFill(char *base, int order, int x, int y, int n, int stride, int xoff, unsigned v)
 {
-    register unsigned *q32 __asm__("r1");
+    unsigned *q32;
     register unsigned short *q16 __asm__("r1");
     x = (x << order) + xoff;
     base += stride * y + (x >> 3);

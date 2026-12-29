@@ -24,10 +24,10 @@
 unsigned hgFrac(unsigned x)
 {
     register unsigned t __asm__("r1") = x + x;
-    register int e __asm__("r3") = t;
+    int e = t;
     register unsigned v __asm__("r2");
-    register unsigned m __asm__("r7");
-    register int n __asm__("r7");
+    unsigned m;
+    int n;
     unsigned q;
 
     e = (unsigned)e >> 24;
