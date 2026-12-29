@@ -6,6 +6,8 @@
 #include "CMemCalcRoutePointer.h"
 #include "navTrace.h"
 
+class CDestinationTypes;
+
 extern char grmTrace[] __asm__("d_09b0dac8");
 extern char grmErrorTrace[] __asm__("d_09b0dad8");
 extern char grmWarningTrace[] __asm__("d_09b0dae8");
@@ -77,6 +79,8 @@ class CRouteManager {
 public:
     int getRouteCalculate(int orderNumber, int orderType, const SGrmSender &sender, unsigned short route,
                           const CCalculateOptions &options) __asm__("FUN_08200038");
+    int getTripDestinationInfo(int orderNumber, const SGrmSender &sender, unsigned short trip,
+                               const CDestinationTypes &types) __asm__("FUN_081fe43c");
 
 private:
     int m_0[37799];
@@ -159,4 +163,9 @@ int CRouteManager::getRouteCalculate(int orderNumber, int, const SGrmSender &sen
     }
     traceTiming(engineTiming, s_end);
     return isStarted;
+}
+
+int CRouteManager::getTripDestinationInfo(int orderNumber, const SGrmSender &sender, unsigned short trip, const CDestinationTypes &types)
+{
+    return 1;
 }

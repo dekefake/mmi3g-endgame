@@ -113,3 +113,8 @@ const char *SotNavigation::handleCommand(const char *command)
         return commandOutput;
     return s_unknownCommand;
 }
+
+const SotInput *SotNavigation::input() const
+{
+    return &m_input;
+}

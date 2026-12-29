@@ -203,6 +203,7 @@ public:
 class CNavPosition : public CNavGeoPos {
 public:
     CNavPosition();
+    const CNavGeoPos &getCoordinates() const __asm__("FUN_080f905e");
 
     int m_4;
     int m_8;
@@ -357,4 +358,9 @@ CNavRouteOption::CNavRouteOption()
 {
     m_8 = 0;
     m_4 = 1;
+}
+
+const CNavGeoPos &CNavPosition::getCoordinates() const
+{
+    return *this;
 }

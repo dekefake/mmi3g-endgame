@@ -1,4 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN13CLwtLitAccessD1Ev=0x08f09610 */
 class CISLitCodeTable;
 class CISLitColumns;
 class CISLitSearchMatch;
@@ -8,6 +9,8 @@ class CLwtLitAccess {
 public:
     int getNextCharacters(CISLitColumns *isLitColumns, void *value, unsigned short &value2, int value3, int value4) __asm__("FUN_08f09798");
     int find(int value, int value2, int value3, const char *text, CISLitSearchMatch *isLitSearchMatch, int &value4, CISLitCodeTable *isLitCodeTable, void *value5) __asm__("FUN_08f09868");
+    ~CLwtLitAccess();
+    void close() __asm__("FUN_08f09580");
 
     int m_pad;
     CISLitSearchPool *m_isLitSearchPool;
@@ -61,4 +64,9 @@ int CLwtSDSDataCollectorStrList::addLanguage(const char *text)
         m_value++;
     }
     return 0;
+}
+
+CLwtLitAccess::~CLwtLitAccess()
+{
+    close();
 }

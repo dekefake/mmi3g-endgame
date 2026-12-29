@@ -25,6 +25,12 @@ class CCdmDatabaseFiles {
 public:
     int fileExists(int file) const __asm__("FUN_08e935cc");
     void updateSize(SCdmDatabaseFile *file) const __asm__("FUN_08e93628");
+    const char *getIniFile() __asm__("FUN_08e93f58");
+    int isDiskFailure() __asm__("FUN_08e94628");
+
+private:
+    int m_pad0[2599];
+    const char *m_iniFile;
 };
 
 int CCdmDatabaseFiles::fileExists(int file) const
@@ -55,4 +61,14 @@ int cdmTraceDuration(const SCdmTraceValues *values) __asm__("FUN_08e94b88");
 int cdmTraceDuration(const SCdmTraceValues *values)
 {
     return values->m_end - values->m_begin;
+}
+
+const char *CCdmDatabaseFiles::getIniFile()
+{
+    return m_iniFile;
+}
+
+int CCdmDatabaseFiles::isDiskFailure()
+{
+    return 1;
 }

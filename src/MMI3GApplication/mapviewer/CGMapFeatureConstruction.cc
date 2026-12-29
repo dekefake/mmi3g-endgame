@@ -44,6 +44,7 @@ class CGMapFeature {
 public:
     CGMapFeature();
     ~CGMapFeature();
+    const void *range() const __asm__("FUN_08d30710");
 
     int m_0;
     int m_4;
@@ -238,4 +239,9 @@ CGMapRectBase::CGMapRectBase()
 
 CGMapRectBase::~CGMapRectBase()
 {
+}
+
+const void *CGMapFeature::range() const
+{
+    return &m_8;
 }

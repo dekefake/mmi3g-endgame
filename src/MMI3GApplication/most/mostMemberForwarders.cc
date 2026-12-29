@@ -48,21 +48,6 @@ private:
     CMostTarget_2 m_target;
 };
 
-class CSNavOnOffShutDownServiceProxy {
-public:
-    int request0(int b, int c, int d) __asm__("FUN_08e45210");
-    char m_0;
-};
-
-class CMostForwarder_5 {
-public:
-    int request0(int b, int c, int d) __asm__("FUN_08df6598");
-
-private:
-    int m_pad[4];
-    CSNavOnOffShutDownServiceProxy *m_target;
-};
-
 class CMostTarget_3 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0809baa4");
@@ -428,11 +413,6 @@ int CMostForwarder_3::invoke(int b, int c, int d)
 int CMostForwarder_4::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
-}
-
-int CMostForwarder_5::request0(int b, int c, int d)
-{
-    return m_target->request0(b, c, d);
 }
 
 int CMostForwarder_6::invoke(int b, int c, int d)

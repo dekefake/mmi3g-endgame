@@ -65,3 +65,8 @@ int CHBSmartSharedMem::size()
 {
     return m_memory->mappedSize() - sizeof(unsigned);
 }
+
+char *CHBSmartSharedMem::data()
+{
+    return m_data;
+}

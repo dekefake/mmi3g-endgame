@@ -117,3 +117,8 @@ void CRouteLaneIndices::fill(const signed char &value)
     for (unsigned i = 0; i < laneCount(this); i++)
         *result++ = value;
 }
+
+unsigned TStaticBits8::size()
+{
+    return 8;
+}

@@ -6,6 +6,7 @@ class CAbbreviationEntry {
 public:
     unsigned getWordAmount() const __asm__("FUN_093840e4");
     void setStandalone(int isStandalone) __asm__("FUN_09384116");
+    int isStandalone() const __asm__("FUN_09386f28");
 
     int m_0[3];
     int m_standalone;
@@ -47,4 +48,9 @@ const SLwtReplyPart *CLwtDetailParts::getFirst() const
 void SNearestSearch::setTarget()
 {
     m_52 = 1;
+}
+
+int CAbbreviationEntry::isStandalone() const
+{
+    return m_standalone;
 }

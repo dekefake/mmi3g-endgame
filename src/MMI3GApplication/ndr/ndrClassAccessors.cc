@@ -37,26 +37,9 @@ private:
     int m_4;
 };
 
-class SNdrData_2 {
-public:
-    int get4() const __asm__("FUN_08f57f10");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
 class CNdrObject3 {
 public:
     void noop() __asm__("FUN_08f58878");
-};
-
-class SNdrData_3 {
-public:
-    void set0(int value) __asm__("FUN_08f588ec");
-
-private:
-    int m_0;
 };
 
 class CHBDmsAdministrationNotificationAttributes {
@@ -91,18 +74,8 @@ int CNdrInfoData::get4() const
     return m_4;
 }
 
-int SNdrData_2::get4() const
-{
-    return m_4;
-}
-
 void CNdrObject3::noop()
 {
-}
-
-void SNdrData_3::set0(int value)
-{
-    m_0 = value;
 }
 
 void CHBDmsAdministrationNotificationAttributes::reset0()

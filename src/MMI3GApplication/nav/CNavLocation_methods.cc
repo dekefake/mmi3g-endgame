@@ -15,6 +15,10 @@ public:
     int append(const CNavLocation &) __asm__("FUN_083440b0");
     void removeTownDetails(CNavLocation &) __asm__("FUN_08dc0160");
     int append2(CNavLocation *navLocation) __asm__("FUN_08dc317c");
+    int size() const __asm__("FUN_083417e8");
+
+private:
+    int m_size;
 };
 
 int CNavLocation::getPostalCode(CHBString &postalCode)
@@ -57,4 +61,9 @@ int CNavLocation::append2(CNavLocation *navLocation)
     int result = append(*navLocation);
     removeTownDetails(*this);
     return result;
+}
+
+int CNavLocation::size() const
+{
+    return m_size;
 }

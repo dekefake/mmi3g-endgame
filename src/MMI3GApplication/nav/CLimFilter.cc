@@ -419,3 +419,23 @@ int CLimFilter::readName(char *name, int size, unsigned index) const
     }
     return result;
 }
+
+unsigned CLimFilter::getNumber() const
+{
+    return m_number;
+}
+
+int CLimFilter::getType() const
+{
+    return m_type;
+}
+
+int CLimFilter::isForward() const
+{
+    return m_isForward;
+}
+
+int CLimFilter::isStart() const
+{
+    return m_isStart;
+}

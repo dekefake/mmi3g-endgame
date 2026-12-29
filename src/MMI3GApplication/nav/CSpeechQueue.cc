@@ -50,3 +50,8 @@ void CSpeechQueue::removeFirst()
     }
     memmove(m_announcements, m_announcements + 1, --m_count * sizeof(CSpeechAnnouncement));
 }
+
+int CSpeechQueue::count() const
+{
+    return m_count;
+}

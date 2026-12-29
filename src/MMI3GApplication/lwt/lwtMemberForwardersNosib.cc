@@ -15,26 +15,7 @@ private:
     CValueObject2 m_target;
 };
 
-class CLwtPoiResultList {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_08f2b7e0");
-    char m_0;
-};
-
-class CLwtNosibForwarder_2 {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_08f242dc");
-
-private:
-    int m_pad[1111];
-    CLwtPoiResultList m_target;
-};
 void CLwtNosibForwarder::destroy(int b, int c, int d)
-{
-    m_target.destroy(b, c, d);
-}
-
-void CLwtNosibForwarder_2::destroy(int b, int c, int d)
 {
     m_target.destroy(b, c, d);
 }

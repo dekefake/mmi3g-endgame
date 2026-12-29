@@ -15,12 +15,16 @@ public:
     int isPlace() const __asm__("FUN_08f09d04");
     int isDestination() const __asm__("FUN_08f09d36");
     int isPosition() const __asm__("FUN_08f09d4e");
+    int getPoiType() const __asm__("FUN_08f09c70");
+    unsigned getPointAmount() const __asm__("FUN_08f09cc8");
 
     int m_0[199];
     int m_796;
     SNavPoint m_800[1];
     int m_812[93];
     unsigned m_1184;
+    int m_pad1188[4];
+    int m_poiType;
 };
 
 void assertFailed(int, const char *, int) __asm__("FUN_08e8ba78");
@@ -50,4 +54,14 @@ int CLimLocation::isDestination() const
 int CLimLocation::isPosition() const
 {
     return m_796 == 1;
+}
+
+int CLimLocation::getPoiType() const
+{
+    return m_poiType;
+}
+
+unsigned CLimLocation::getPointAmount() const
+{
+    return m_1184;
 }

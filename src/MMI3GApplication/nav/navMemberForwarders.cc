@@ -45,21 +45,6 @@ private:
     CNavTarget_2 m_target;
 };
 
-class CNavTarget_3 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_081ffe70");
-    char m_0;
-};
-
-class CNavForwarder_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0820b074");
-
-private:
-    int m_pad[4];
-    CNavTarget_3 m_target;
-};
-
 class CNavTarget_4 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08229dac");
@@ -172,30 +157,6 @@ public:
 private:
     int m_pad[2];
     CNavTarget_10 *m_target;
-};
-
-class CNavTarget_11 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08287214");
-    char m_0;
-};
-
-class CNavForwarder_11 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08287254");
-
-private:
-    char m_pad[5];
-    CNavTarget_11 m_target;
-};
-
-class CNavForwarder_12 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0828726c");
-
-private:
-    char m_pad[5];
-    CNavTarget_11 m_target;
 };
 
 class CNavTarget_12 {
@@ -331,21 +292,6 @@ public:
 private:
     int m_pad[248];
     CNavTarget_19 m_target;
-};
-
-class CXacAdvFlags {
-public:
-    int init(int b, int c, int d) __asm__("FUN_08287284");
-    char m_0;
-};
-
-class CNavForwarder_20 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_082bd950");
-
-private:
-    char m_pad[5];
-    CXacAdvFlags m_target;
 };
 
 class CNavTarget_20 {
@@ -552,20 +498,6 @@ private:
     CNavTarget_31 m_target;
 };
 
-class CNavTarget_32 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e88e68");
-    char m_0;
-};
-
-class CNavForwarder_31 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_09398270");
-
-private:
-    int m_pad;
-    CNavTarget_32 m_target;
-};
 int CNavForwarder::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -577,11 +509,6 @@ int CNavForwarder_2::init(int b, int c, int d)
 }
 
 int CNavForwarder_3::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CNavForwarder_4::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }
@@ -624,16 +551,6 @@ int CNavBase2::invoke(int b, int c, int d)
 int CNavForwarder_10::invoke(int b, int c, int d)
 {
     return m_target->invoke(b, c, d);
-}
-
-int CNavForwarder_11::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CNavForwarder_12::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
 }
 
 int CNavForwarder_13::invoke(int b, int c, int d)
@@ -679,11 +596,6 @@ int CNavForwarder_18::invoke(int b, int c, int d)
 int CNavForwarder_19::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
-}
-
-int CNavForwarder_20::init(int b, int c, int d)
-{
-    return m_target.init(b, c, d);
 }
 
 int CNavForwarder_21::invoke(int b, int c, int d)
@@ -752,11 +664,6 @@ int CNavForwarder_29::invoke(int b, int c, int d)
 }
 
 int CNavForwarder_30::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CNavForwarder_31::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }

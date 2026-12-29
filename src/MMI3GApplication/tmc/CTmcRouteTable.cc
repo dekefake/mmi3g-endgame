@@ -160,3 +160,8 @@ int CTmcRouteTable::add(const CTmcSegment *segment)
     m_end = next;
     return index;
 }
+
+void CTmcRouteTable::setDone(int index)
+{
+    m_done = index;
+}

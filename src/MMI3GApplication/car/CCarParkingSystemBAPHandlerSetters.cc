@@ -2,6 +2,8 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
 
+class CCarParkingSystemCDEFHandler;
+
 int sendUpdate(char *func, int opType, int param) __asm__("FUN_08c5c738");
 char *getParkingFunc_091e44ca(int handle) __asm__("FUN_091e44ca");
 void setParkingByte_0886e744(char *func, unsigned char value) __asm__("FUN_0886e744");
@@ -23,6 +25,7 @@ public:
     void sendSetAPSFrequenceRear(const int &value) __asm__("FUN_0886ec28");
     void sendSetAPSVolumeFront(const int &value) __asm__("FUN_0886ecc8");
     void sendSetAPSVolumeRear(const int &value) __asm__("FUN_0886ed68");
+    void setCDEFHandler(CCarParkingSystemCDEFHandler *cdef) __asm__("FUN_0886eac4");
 
 private:
     void logState(int level, const char *name, int ready) __asm__("FUN_08872378");
@@ -32,6 +35,8 @@ private:
     int m_deviceHandle;
     char m_28[4];
     int m_ready_32;
+    int m_pad36[2];
+    CCarParkingSystemCDEFHandler *m_CDEFHandler;
 };
 
 void CCarParkingSystemBAPHandler::sendSetAPSFrequenceFront(const int &value)
@@ -81,4 +86,9 @@ void CCarParkingSystemBAPHandler::sendSetAPSVolumeRear(const int &value)
             setParkingByte_0886e84c(getParkingFunc_091e44ca(m_deviceHandle), value);
         sendUpdate(getParkingFunc_091e44ca(m_deviceHandle), 0, 4);
     }
+}
+
+void CCarParkingSystemBAPHandler::setCDEFHandler(CCarParkingSystemCDEFHandler *cdef)
+{
+    m_CDEFHandler = cdef;
 }

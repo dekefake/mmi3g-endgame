@@ -210,16 +210,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_092f4ac8");
 };
 
-class CMapviewerBase_14 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_09342fdc");
-};
-
-class CMapviewerForwarder_23 : public CMapviewerBase_14 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_09343854");
-};
-
 class CMapviewerBase_15 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0935b584");
@@ -357,11 +347,6 @@ int CGMapNameCityText::forward(int b, int c, int d)
 int CMapviewerForwarder_22::forward(int b, int c, int d)
 {
     return CMapviewerBase_13::call(b, c, d);
-}
-
-int CMapviewerForwarder_23::forward(int b, int c, int d)
-{
-    return CMapviewerBase_14::call(b, c, d);
 }
 
 int CMapviewerForwarder_24::forward(int b, int c, int d)

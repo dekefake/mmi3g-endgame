@@ -34,15 +34,6 @@ public:
     void noop_3() __asm__("FUN_080bee56");
 };
 
-class SMapviewerData_3 {
-public:
-    void set12(int value) __asm__("FUN_080d2c84");
-
-private:
-    int m_pad0[3];
-    int m_12;
-};
-
 class CGDrawPoiState {
 public:
     int get12() const __asm__("FUN_080d2c94");
@@ -147,7 +138,6 @@ class SMapviewerData_6 {
 public:
     void noop() __asm__("FUN_081270d0");
     void set0(int value) __asm__("FUN_081270de");
-    void *addr64() __asm__("FUN_081270ee");
     int get0() const __asm__("FUN_08127124");
 
 private:
@@ -169,15 +159,6 @@ private:
     int m_0;
 };
 
-class SMapviewerData_9 {
-public:
-    void set24(int value) __asm__("FUN_08cfb654");
-
-private:
-    int m_pad0[6];
-    int m_24;
-};
-
 class CGSurfaceQnx {
 public:
     void set12(int value) __asm__("FUN_08d0682e");
@@ -193,21 +174,6 @@ private:
     int m_12;
 };
 
-class SMapviewerData_10 {
-public:
-    void noop() __asm__("FUN_08d075c4");
-    void noop_2() __asm__("FUN_08d075d2");
-};
-
-class SMapviewerData_11 {
-public:
-    int get48() const __asm__("FUN_08d07e28");
-
-private:
-    int m_pad0[12];
-    int m_48;
-};
-
 class SMapviewerData_12 {
 public:
     void *addr80() __asm__("FUN_08d09430");
@@ -216,16 +182,6 @@ public:
 private:
     int m_pad0[20];
     int m_80;
-};
-
-class SMapviewerData_13 {
-public:
-    int get0() const __asm__("FUN_08d0b414");
-    void *addr4() __asm__("FUN_08d0b424");
-
-private:
-    int m_0;
-    int m_4;
 };
 
 class CGTextureRegion {
@@ -244,15 +200,6 @@ private:
 class SMapviewerRecord {
 public:
     int value() const __asm__("FUN_08d0b51c");
-};
-
-class SMapviewerRecord_2 {
-public:
-    int get4() const __asm__("FUN_08d0b55a");
-
-private:
-    int m_pad0;
-    int m_4;
 };
 
 class CGOpenGLValue {
@@ -309,20 +256,10 @@ private:
 class SMapviewerData_14 {
 public:
     void *addr4() __asm__("FUN_08d112bc");
-    void *addr4_2() __asm__("FUN_08d112ce");
     int get0() const __asm__("FUN_08d112e0");
 
 private:
     int m_0;
-    int m_4;
-};
-
-class SMapviewerRecord_3 {
-public:
-    int get4() const __asm__("FUN_08d11306");
-
-private:
-    int m_pad0;
     int m_4;
 };
 
@@ -335,27 +272,9 @@ private:
     int m_20;
 };
 
-class SMapviewerData_15 {
-public:
-    int get56() const __asm__("FUN_08d12a18");
-
-private:
-    int m_pad0[14];
-    int m_56;
-};
-
 class SMapviewerElement12 {
 public:
     void noop() __asm__("FUN_08d13188");
-};
-
-class SMapviewerData_16 {
-public:
-    int get8() const __asm__("FUN_08d1c30c");
-
-private:
-    int m_pad0[2];
-    int m_8;
 };
 
 class CGMapStyleFileMapper {
@@ -368,11 +287,6 @@ private:
     int m_8;
     int m_pad1;
     int m_16;
-};
-
-class SMapviewerData_17 {
-public:
-    SMapviewerData_17 *self() __asm__("FUN_08d20450");
 };
 
 class CGMapCompassNotificationAttributes {
@@ -417,7 +331,6 @@ private:
 
 class SMapviewerData_18 {
 public:
-    void *addr8() __asm__("FUN_08d30710");
     void *addr56() __asm__("FUN_08d30722");
 
 private:
@@ -430,24 +343,6 @@ private:
 class CGMapMeasurePoint {
 public:
     CGMapMeasurePoint *self() __asm__("FUN_08d30c80");
-};
-
-class SMapviewerData_19 {
-public:
-    int get40632() const __asm__("FUN_08d33d54");
-
-private:
-    int m_pad0[10158];
-    int m_40632;
-};
-
-class SMapviewerData_20 {
-public:
-    void set40188(int value) __asm__("FUN_08d34368");
-
-private:
-    int m_pad0[10047];
-    int m_40188;
 };
 
 class SMapviewerEntry6 {
@@ -549,11 +444,6 @@ public:
     void noop() __asm__("FUN_09274366");
 };
 
-class SMapviewerPairEntry_2 {
-public:
-    void noop() __asm__("FUN_092743a6");
-};
-
 class CGMapPrimitiveSize {
 public:
     void noop() __asm__("FUN_09278922");
@@ -584,20 +474,10 @@ class SMapviewerData_24 {
 public:
     int set188() __asm__("FUN_0929bf3c");
     int reset188() __asm__("FUN_0929bf52");
-    int get188() const __asm__("FUN_0929bf68");
 
 private:
     int m_pad0[47];
     int m_188;
-};
-
-class SMapviewerData_25 {
-public:
-    int get20() const __asm__("FUN_0929dbb0");
-
-private:
-    int m_pad0[5];
-    int m_20;
 };
 
 class SGGRColor {
@@ -619,11 +499,6 @@ private:
     int m_320;
 };
 
-class SMapviewerData_26 {
-public:
-    SMapviewerData_26 *self() __asm__("FUN_092d1cc0");
-};
-
 class CGGROpenGL {
 public:
     void set1364(int value) __asm__("FUN_092d2d12");
@@ -631,18 +506,6 @@ public:
 private:
     int m_pad0[341];
     int m_1364;
-};
-
-class SMapviewerData_27 {
-public:
-    void set1160(int value) __asm__("FUN_092d4692");
-    void set1352(int value) __asm__("FUN_092d4784");
-
-private:
-    int m_pad0[290];
-    int m_1160;
-    int m_pad1[47];
-    int m_1352;
 };
 
 class CGGRBuildJob {
@@ -818,24 +681,10 @@ private:
     int m_64;
 };
 
-class SMapviewerData_35 {
-public:
-    void set580(int value) __asm__("FUN_09336d96");
-
-private:
-    int m_pad0[145];
-    int m_580;
-};
-
 class CGGRRaster {
 public:
     void noop() __asm__("FUN_0933e380");
     void noop_2() __asm__("FUN_0933e38e");
-};
-
-class SMapviewerData_36 {
-public:
-    SMapviewerData_36 *self() __asm__("FUN_09346de8");
 };
 
 class CGSurfaceTexture {
@@ -868,23 +717,6 @@ public:
 
 private:
     int m_0;
-};
-
-class SMapviewerData_38 {
-public:
-    int get16() const __asm__("FUN_0935af24");
-    void set0(int value) __asm__("FUN_0935b0e8");
-    int get0() const __asm__("FUN_0935b0f8");
-
-private:
-    int m_0;
-    int m_pad0[3];
-    int m_16;
-};
-
-class SMapviewerData_39 {
-public:
-    void noop() __asm__("FUN_09363636");
 };
 
 class CGLineIterator {
@@ -996,11 +828,6 @@ void CG3dJVScene::noop_3()
 {
 }
 
-void SMapviewerData_3::set12(int value)
-{
-    m_12 = value;
-}
-
 int CGDrawPoiState::get12() const
 {
     return m_12;
@@ -1110,11 +937,6 @@ void SMapviewerData_6::set0(int value)
     m_0 = value;
 }
 
-void *SMapviewerData_6::addr64()
-{
-    return &m_64;
-}
-
 int SMapviewerData_6::get0() const
 {
     return m_0;
@@ -1128,11 +950,6 @@ SMapviewerData_8 *SMapviewerData_8::self()
 void CGNameColor::set0(int value)
 {
     m_0 = value;
-}
-
-void SMapviewerData_9::set24(int value)
-{
-    m_24 = value;
 }
 
 void CGSurfaceQnx::set12(int value)
@@ -1160,19 +977,6 @@ int CGSurfaceQnx::get12() const
     return m_12;
 }
 
-void SMapviewerData_10::noop()
-{
-}
-
-void SMapviewerData_10::noop_2()
-{
-}
-
-int SMapviewerData_11::get48() const
-{
-    return m_48;
-}
-
 void *SMapviewerData_12::addr80()
 {
     return &m_80;
@@ -1180,16 +984,6 @@ void *SMapviewerData_12::addr80()
 
 void SMapviewerData_12::noop()
 {
-}
-
-int SMapviewerData_13::get0() const
-{
-    return m_0;
-}
-
-void *SMapviewerData_13::addr4()
-{
-    return &m_4;
 }
 
 void *CGTextureRegion::addr4()
@@ -1210,11 +1004,6 @@ void CGTextureRegion::set20(int value)
 int SMapviewerRecord::value() const
 {
     return 1;
-}
-
-int SMapviewerRecord_2::get4() const
-{
-    return m_4;
 }
 
 void CGOpenGLValue::reset0()
@@ -1266,19 +1055,9 @@ void *SMapviewerData_14::addr4()
     return &m_4;
 }
 
-void *SMapviewerData_14::addr4_2()
-{
-    return &m_4;
-}
-
 int SMapviewerData_14::get0() const
 {
     return m_0;
-}
-
-int SMapviewerRecord_3::get4() const
-{
-    return m_4;
 }
 
 void SMapviewerRecord_4::set20(int value)
@@ -1286,18 +1065,8 @@ void SMapviewerRecord_4::set20(int value)
     m_20 = value;
 }
 
-int SMapviewerData_15::get56() const
-{
-    return m_56;
-}
-
 void SMapviewerElement12::noop()
 {
-}
-
-int SMapviewerData_16::get8() const
-{
-    return m_8;
 }
 
 int CGMapStyleFileMapper::get16() const
@@ -1308,11 +1077,6 @@ int CGMapStyleFileMapper::get16() const
 int CGMapStyleFileMapper::get8() const
 {
     return m_8;
-}
-
-SMapviewerData_17 *SMapviewerData_17::self()
-{
-    return this;
 }
 
 void CGMapCompassNotificationAttributes::reset0()
@@ -1340,11 +1104,6 @@ void CGMap2DNotificationAttributes::reset0()
     m_0 = 0;
 }
 
-void *SMapviewerData_18::addr8()
-{
-    return &m_8;
-}
-
 void *SMapviewerData_18::addr56()
 {
     return &m_56;
@@ -1353,16 +1112,6 @@ void *SMapviewerData_18::addr56()
 CGMapMeasurePoint *CGMapMeasurePoint::self()
 {
     return this;
-}
-
-int SMapviewerData_19::get40632() const
-{
-    return m_40632;
-}
-
-void SMapviewerData_20::set40188(int value)
-{
-    m_40188 = value;
 }
 
 void SMapviewerEntry6::noop()
@@ -1491,10 +1240,6 @@ void SMapviewerItem3::noop()
 {
 }
 
-void SMapviewerPairEntry_2::noop()
-{
-}
-
 void CGMapPrimitiveSize::noop()
 {
 }
@@ -1526,16 +1271,6 @@ int SMapviewerData_24::reset188()
     return 188;
 }
 
-int SMapviewerData_24::get188() const
-{
-    return m_188;
-}
-
-int SMapviewerData_25::get20() const
-{
-    return m_20;
-}
-
 void SGGRColor::reset0()
 {
     m_0 = 0;
@@ -1556,24 +1291,9 @@ int CGGRTile::get320() const
     return m_320;
 }
 
-SMapviewerData_26 *SMapviewerData_26::self()
-{
-    return this;
-}
-
 void CGGROpenGL::set1364(int value)
 {
     m_1364 = value;
-}
-
-void SMapviewerData_27::set1160(int value)
-{
-    m_1160 = value;
-}
-
-void SMapviewerData_27::set1352(int value)
-{
-    m_1352 = value;
 }
 
 void CGGRBuildJob::set0(int value)
@@ -1719,22 +1439,12 @@ void *CGGlobeCamera::addr64()
     return &m_64;
 }
 
-void SMapviewerData_35::set580(int value)
-{
-    m_580 = value;
-}
-
 void CGGRRaster::noop()
 {
 }
 
 void CGGRRaster::noop_2()
 {
-}
-
-SMapviewerData_36 *SMapviewerData_36::self()
-{
-    return this;
 }
 
 int CGSurfaceTexture::get52() const
@@ -1758,25 +1468,6 @@ int SMapviewerData_37::value() const
 int CGAccessorMapEvent::get0() const
 {
     return m_0;
-}
-
-int SMapviewerData_38::get16() const
-{
-    return m_16;
-}
-
-void SMapviewerData_38::set0(int value)
-{
-    m_0 = value;
-}
-
-int SMapviewerData_38::get0() const
-{
-    return m_0;
-}
-
-void SMapviewerData_39::noop()
-{
 }
 
 void CGLineIterator::noop()

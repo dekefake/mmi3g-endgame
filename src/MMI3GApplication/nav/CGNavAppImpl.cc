@@ -22,9 +22,12 @@ public:
     void setRG_DistanceToNextDestination(const int &distance) __asm__("FUN_0812e330");
     void setRG_TimeToNextDestination(const int &time) __asm__("FUN_0812e398");
     void setRIC_ActiveLeg(const int &activeLeg) __asm__("FUN_0812f00c");
+    int isRouteCalculationAvailable() const __asm__("FUN_08129334");
 
     int m_pad[5];
     SGNav m_nav;
+    char m_pad21[4715];
+    int m_routeCalculationAvailable;
 };
 
 extern const CHBTraceInfo traceOUTNextDestination __asm__("d_09a6ce2c");
@@ -92,4 +95,9 @@ void CGNavAppImpl::setRIC_ActiveLeg(const int &activeLeg)
     if (trace.isEnabled(64))
         trace.debug(sSetRICActiveLegTo, activeLeg);
     m_nav.set7(activeLeg);
+}
+
+int CGNavAppImpl::isRouteCalculationAvailable() const
+{
+    return m_routeCalculationAvailable;
 }

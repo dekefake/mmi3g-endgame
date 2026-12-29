@@ -45,6 +45,7 @@ extern const char n9940524[] __asm__("s_09940524");
 class CSGExternalMediaPlayerDevCtrl {
 public:
     const char *eventName(int id) __asm__("FUN_08f90010");
+    CSGExternalMediaPlayerDevCtrl *self() __asm__("FUN_08f90000");
 };
 
 const char *CSGExternalMediaPlayerDevCtrl::eventName(int id)
@@ -133,4 +134,9 @@ const char *CSGExternalMediaPlayerDevCtrl::eventName(int id)
     else
         name = n9940524;
     return name;
+}
+
+CSGExternalMediaPlayerDevCtrl *CSGExternalMediaPlayerDevCtrl::self()
+{
+    return this;
 }

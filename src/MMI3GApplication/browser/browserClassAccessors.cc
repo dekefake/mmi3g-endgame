@@ -23,24 +23,6 @@ private:
     int m_4;
 };
 
-class SBrowserData_4 {
-public:
-    int get4() const __asm__("FUN_0839d724");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
-class SBrowserData_5 {
-public:
-    int get4() const __asm__("FUN_0839db6c");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
 class CBrowserFocusData {
 public:
     void noop() __asm__("FUN_083a3922");
@@ -230,7 +212,6 @@ public:
     void noop() __asm__("FUN_083a868e");
     int get0() const __asm__("FUN_083a86dc");
     int get0_2() const __asm__("FUN_083a870c");
-    int get4() const __asm__("FUN_083a8804");
 
 private:
     int m_0;
@@ -264,24 +245,6 @@ public:
 class SBrowserStringOwn1 {
 public:
     SBrowserStringOwn1 *self() __asm__("FUN_083c724c");
-};
-
-class SBrowserData_9 {
-public:
-    int get16() const __asm__("FUN_083c7438");
-
-private:
-    int m_pad0[4];
-    int m_16;
-};
-
-class SBrowserData_10 {
-public:
-    int get8() const __asm__("FUN_0881f348");
-
-private:
-    int m_pad0[2];
-    int m_8;
 };
 
 class SBrowserData_11 {
@@ -329,10 +292,6 @@ public:
     void noop_4() __asm__("FUN_08f8dd82");
 };
 
-class SBrowserData_13 {
-public:
-    SBrowserData_13 *self() __asm__("FUN_08f90000");
-};
 SBrowserData *SBrowserData::self()
 {
     return this;
@@ -344,16 +303,6 @@ int SBrowserData_2::get4() const
 }
 
 int SBrowserData_3::get4() const
-{
-    return m_4;
-}
-
-int SBrowserData_4::get4() const
-{
-    return m_4;
-}
-
-int SBrowserData_5::get4() const
 {
     return m_4;
 }
@@ -542,11 +491,6 @@ int SBrowserData_6::get0_2() const
     return m_0;
 }
 
-int SBrowserData_6::get4() const
-{
-    return m_4;
-}
-
 SBrowserData_7 *SBrowserData_7::self()
 {
     return this;
@@ -585,16 +529,6 @@ void SBrowserData_8::noop_4()
 SBrowserStringOwn1 *SBrowserStringOwn1::self()
 {
     return this;
-}
-
-int SBrowserData_9::get16() const
-{
-    return m_16;
-}
-
-int SBrowserData_10::get8() const
-{
-    return m_8;
 }
 
 int SBrowserData_11::get120() const
@@ -644,9 +578,4 @@ void SBrowserData_12::noop_3()
 
 void SBrowserData_12::noop_4()
 {
-}
-
-SBrowserData_13 *SBrowserData_13::self()
-{
-    return this;
 }

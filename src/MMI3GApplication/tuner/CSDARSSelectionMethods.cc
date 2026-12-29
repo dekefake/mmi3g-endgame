@@ -3,6 +3,7 @@
 class CSDARSSelection {
 public:
     void clear() __asm__("FUN_08956a26");
+    void set(int mode, unsigned char station) __asm__("FUN_0895766c");
 
 private:
     int m_0;
@@ -13,4 +14,10 @@ void CSDARSSelection::clear()
 {
     m_0 = 0;
     m_4 = -1;
+}
+
+void CSDARSSelection::set(int mode, unsigned char station)
+{
+    m_0 = mode;
+    m_4 = station;
 }

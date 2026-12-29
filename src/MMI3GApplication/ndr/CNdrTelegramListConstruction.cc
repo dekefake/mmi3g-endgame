@@ -6,9 +6,19 @@ public:
     ~CNdrTelegramList();
     void clear() __asm__("FUN_08f582ec");
     void release() __asm__("FUN_08f5832c");
+    int count() __asm__("FUN_08f57f10");
+
+private:
+    int m_pad0;
+    int m_count;
 };
 
 void CNdrTelegramList::release()
 {
     clear();
+}
+
+int CNdrTelegramList::count()
+{
+    return m_count;
 }

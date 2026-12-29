@@ -3,6 +3,7 @@
 class CNavDeviation {
 public:
     void clear() __asm__("FUN_08e3e0bc");
+    int count() const __asm__("FUN_08e3e0ac");
 
     int m_0[3];
     int m_12;
@@ -26,4 +27,9 @@ void CNavDeviationLength::clear()
 void CNavDeviation::clear()
 {
     m_12 = 0;
+}
+
+int CNavDeviation::count() const
+{
+    return m_12;
 }

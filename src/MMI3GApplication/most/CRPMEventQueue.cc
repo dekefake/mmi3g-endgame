@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN14CRPMEventQueueD1Ev=0x0904cf98 */
 #include "CHBTrace.h"
 
 class CRPMEvent;
@@ -15,6 +15,7 @@ class CRPMEventQueue : public CItemList {
 public:
     void siftUp() __asm__("FUN_0904ab9c");
     void push(CRPMEvent *rpmEvent) __asm__("FUN_0904ac2c");
+    ~CRPMEventQueue();
 
     int m_value;
 };
@@ -76,4 +77,8 @@ int CCtemicbluetoothapi::update()
 {
     CHBTrace trace(&traceCtemicbluetoothapi);
     return 1;
+}
+
+CRPMEventQueue::~CRPMEventQueue()
+{
 }

@@ -190,3 +190,8 @@ void CGMap2DCtrl::configure(const CGMapViewport &viewport, const CGMapCameraSett
         applySettings(0);
     }
 }
+
+void CGMap2DCtrl::showPosition(const CGMapPosition &position, int isAnimated)
+{
+    m_proxy->showPosition(position, isAnimated);
+}

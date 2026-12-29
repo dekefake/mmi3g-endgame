@@ -31,14 +31,8 @@ private:
     int m_224;
 };
 
-class SWaveplayerData_3 {
-public:
-    int value() const __asm__("FUN_08551754");
-};
-
 class SWaveplayerData_4 {
 public:
-    int get4() const __asm__("FUN_089b763a");
     int get16() const __asm__("FUN_089b766e");
 
 private:
@@ -114,16 +108,6 @@ CWaveplayerStub4 *CWaveplayerStub4::self()
 void CMOSTEventQueue::set224(int value)
 {
     m_224 = value;
-}
-
-int SWaveplayerData_3::value() const
-{
-    return 0;
-}
-
-int SWaveplayerData_4::get4() const
-{
-    return m_4;
 }
 
 int SWaveplayerData_4::get16() const

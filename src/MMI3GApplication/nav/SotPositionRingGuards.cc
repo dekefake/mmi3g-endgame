@@ -19,6 +19,8 @@ public:
 class SotPositionRing {
 public:
     int attach(SotPositionBlock *block) __asm__("FUN_08f41fd4");
+    int count() const __asm__("FUN_08f3ab0c");
+    int capacity() const __asm__("FUN_08f3ab1c");
 
     int *m_0;
     int m_4;
@@ -39,4 +41,14 @@ int SotPositionRing::attach(SotPositionBlock *block)
     m_12 = block->m_4;
     m_0 = block->m_8;
     return 1;
+}
+
+int SotPositionRing::count() const
+{
+    return m_8;
+}
+
+int SotPositionRing::capacity() const
+{
+    return m_4;
 }

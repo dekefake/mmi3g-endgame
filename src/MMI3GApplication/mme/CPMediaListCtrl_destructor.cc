@@ -11,3 +11,8 @@ CPMediaListCtrl::~CPMediaListCtrl()
     m_internalMedia.disable();
     m_externalMedia.disable();
 }
+
+CPMediaListCtrl *CPMediaListCtrl::self()
+{
+    return this;
+}

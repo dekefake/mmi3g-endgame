@@ -21,12 +21,17 @@ public:
     int time(int option) const __asm__("FUN_0821c04a");
     int isValid() const __asm__("FUN_0821c06c");
     int offset() const __asm__("FUN_0821f548");
+    int index() const __asm__("FUN_0821bff4");
+    int link() const __asm__("FUN_0821c008");
 
 private:
     int m_0;
     int m_4;
     int m_8[223];
     CRouteCursor *m_cursor;
+    int m_link;
+    int m_pad904[1392];
+    int m_index;
 };
 
 int CRouteIterator::getExit() const
@@ -47,4 +52,14 @@ int CRouteIterator::isValid() const
 int CRouteIterator::offset() const
 {
     return m_cursor->vf2c(m_8);
+}
+
+int CRouteIterator::index() const
+{
+    return m_index;
+}
+
+int CRouteIterator::link() const
+{
+    return m_link;
 }

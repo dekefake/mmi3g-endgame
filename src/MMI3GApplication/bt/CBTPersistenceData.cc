@@ -343,3 +343,8 @@ void CBTPersistenceData::saveUserFriendlyName(const CHBString &name)
         mUserFriendlyName = name;
     }
 }
+
+void CBTPersistenceData::shutdown()
+{
+    m_shutdown = 1;
+}

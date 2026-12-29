@@ -380,16 +380,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0828c4d8");
 };
 
-class CNavBase_39 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08e88e68");
-};
-
-class CNavForwarder_38 : public CNavBase_39 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0829a244");
-};
-
 class CNavBase_40 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0829ac30");
@@ -448,16 +438,6 @@ public:
 class CNavForwarder_44 : public CNavBase_45 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_082bbc94");
-};
-
-class CManeuverRecordObject {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_082bed88");
-};
-
-class CNavForwarder_45 : public CManeuverRecordObject {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_082bedac");
 };
 
 class CNavBase_46 {
@@ -1300,16 +1280,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08f2da88");
 };
 
-class CNavTelegramDecoder {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_09387d70");
-};
-
-class CNavForwarder_110 : public CNavTelegramDecoder {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08f358d4");
-};
-
 class CNavTreeReader {
 public:
     int construct(int b, int c, int d) __asm__("FUN_08f3e984");
@@ -1348,16 +1318,6 @@ public:
 class CNavForwarder_114 : public CNavBase_120 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_09375cac");
-};
-
-class CNavBase_121 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_09381418");
-};
-
-class CNavForwarder_115 : public CNavBase_121 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0937a438");
 };
 
 class CNavBase_122 {
@@ -1559,11 +1519,6 @@ int CNavForwarder_37::forward(int b, int c, int d)
     return CNavBase_38::call(b, c, d);
 }
 
-int CNavForwarder_38::forward(int b, int c, int d)
-{
-    return CNavBase_39::call(b, c, d);
-}
-
 int CNavForwarder_39::forward(int b, int c, int d)
 {
     return CNavBase_40::call(b, c, d);
@@ -1592,11 +1547,6 @@ int CNavForwarder_43::forward(int b, int c, int d)
 int CNavForwarder_44::forward(int b, int c, int d)
 {
     return CNavBase_45::call(b, c, d);
-}
-
-int CNavForwarder_45::forward(int b, int c, int d)
-{
-    return CManeuverRecordObject::construct(b, c, d);
 }
 
 int CNavForwarder_46::forward(int b, int c, int d)
@@ -2064,11 +2014,6 @@ int CNavForwarder_109::forward(int b, int c, int d)
     return CNavBase_117::call(b, c, d);
 }
 
-int CNavForwarder_110::forward(int b, int c, int d)
-{
-    return CNavTelegramDecoder::construct(b, c, d);
-}
-
 int CNavForwarder_111::forward(int b, int c, int d)
 {
     return CNavTreeReader::construct(b, c, d);
@@ -2087,11 +2032,6 @@ int CNavForwarder_113::forward(int b, int c, int d)
 int CNavForwarder_114::forward(int b, int c, int d)
 {
     return CNavBase_120::call(b, c, d);
-}
-
-int CNavForwarder_115::forward(int b, int c, int d)
-{
-    return CNavBase_121::call(b, c, d);
 }
 
 int CNavForwarder_116::forward(int b, int c, int d)

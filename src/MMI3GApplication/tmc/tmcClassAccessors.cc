@@ -45,18 +45,6 @@ private:
     int m_8;
 };
 
-class STmcData_3 {
-public:
-    int get0() const __asm__("FUN_080dfffc");
-    int get4() const __asm__("FUN_080e000c");
-    void *addr8() __asm__("FUN_080e001c");
-
-private:
-    int m_0;
-    int m_4;
-    int m_8;
-};
-
 class CTmcClientEntry {
 public:
     int get4() const __asm__("FUN_080e2064");
@@ -69,11 +57,6 @@ private:
     int m_8;
     int m_pad1;
     int m_16;
-};
-
-class STmcData_4 {
-public:
-    STmcData_4 *self() __asm__("FUN_080e9980");
 };
 
 class CHBTMCMsgQueueRSPData {
@@ -157,7 +140,6 @@ private:
 
 class STmcData_8 {
 public:
-    int get0() const __asm__("FUN_080f80fa");
     int get4() const __asm__("FUN_080f810a");
 
 private:
@@ -197,11 +179,6 @@ private:
     int m_pad0;
     int m_4;
     int m_8;
-};
-
-class STmcData_9 {
-public:
-    STmcData_9 *self() __asm__("FUN_080f905e");
 };
 
 class STmcCtorMember {
@@ -278,17 +255,6 @@ public:
     void noop() __asm__("FUN_08264adc");
 };
 
-class STmcData_13 {
-public:
-    void reset4() __asm__("FUN_082667a6");
-    void set8(int value) __asm__("FUN_08266948");
-
-private:
-    int m_pad0;
-    int m_4;
-    int m_8;
-};
-
 class STmcData_14 {
 public:
     void set0() __asm__("FUN_08266ca2");
@@ -300,7 +266,6 @@ private:
 class STmcData_15 {
 public:
     void set8() __asm__("FUN_08267764");
-    void reset0() __asm__("FUN_0826785c");
 
 private:
     int m_0;
@@ -319,15 +284,6 @@ public:
 
 private:
     int m_0;
-};
-
-class STmcData_16 {
-public:
-    int get4() const __asm__("FUN_08d6174c");
-
-private:
-    int m_pad0;
-    int m_4;
 };
 
 class E08d6020c {
@@ -351,7 +307,6 @@ private:
 class STmcData_17 {
 public:
     void set0() __asm__("FUN_08d624fa");
-    int get12() const __asm__("FUN_08d62540");
 
 private:
     int m_0;
@@ -444,21 +399,6 @@ int CTmcWindows::get8() const
     return m_8;
 }
 
-int STmcData_3::get0() const
-{
-    return m_0;
-}
-
-int STmcData_3::get4() const
-{
-    return m_4;
-}
-
-void *STmcData_3::addr8()
-{
-    return &m_8;
-}
-
 int CTmcClientEntry::get4() const
 {
     return m_4;
@@ -472,11 +412,6 @@ int CTmcClientEntry::get16() const
 int CTmcClientEntry::get8() const
 {
     return m_8;
-}
-
-STmcData_4 *STmcData_4::self()
-{
-    return this;
 }
 
 void CHBTMCMsgQueueRSPData::reset0()
@@ -574,11 +509,6 @@ void *STmcData_7::addr48()
     return &m_48;
 }
 
-int STmcData_8::get0() const
-{
-    return m_0;
-}
-
 int STmcData_8::get4() const
 {
     return m_4;
@@ -622,11 +552,6 @@ int CTmcStorageId::get4() const
 int CTmcStorageId::get8() const
 {
     return m_8;
-}
-
-STmcData_9 *STmcData_9::self()
-{
-    return this;
 }
 
 int STmcCtorMember::get4() const
@@ -712,16 +637,6 @@ void STmcData_12::noop()
 {
 }
 
-void STmcData_13::reset4()
-{
-    m_4 = 0;
-}
-
-void STmcData_13::set8(int value)
-{
-    m_8 = value;
-}
-
 void STmcData_14::set0()
 {
     m_0 = -1;
@@ -732,11 +647,6 @@ void STmcData_15::set8()
     m_8 = 6;
 }
 
-void STmcData_15::reset0()
-{
-    m_0 = 0;
-}
-
 CTmcRejectedEventCodes *CTmcRejectedEventCodes::self()
 {
     return this;
@@ -745,11 +655,6 @@ CTmcRejectedEventCodes *CTmcRejectedEventCodes::self()
 void CSGTmcWndCmdNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-int STmcData_16::get4() const
-{
-    return m_4;
 }
 
 int E08d6020c::get8() const
@@ -770,11 +675,6 @@ int CGTmcCoord::get0() const
 void STmcData_17::set0()
 {
     m_0 = 1;
-}
-
-int STmcData_17::get12() const
-{
-    return m_12;
 }
 
 int CGTmcSdarsNoFreeFlowingFilter::get16() const

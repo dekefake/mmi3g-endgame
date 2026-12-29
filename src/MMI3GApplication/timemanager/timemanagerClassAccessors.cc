@@ -15,10 +15,6 @@ public:
     void noop_2() __asm__("FUN_089c5d36");
 };
 
-class STimemanagerData_2 {
-public:
-    int value() const __asm__("FUN_089c5dc4");
-};
 void STimemanagerData::set40(int value)
 {
     m_40 = value;
@@ -30,9 +26,4 @@ void A0804d990::noop()
 
 void A0804d990::noop_2()
 {
-}
-
-int STimemanagerData_2::value() const
-{
-    return 120;
 }

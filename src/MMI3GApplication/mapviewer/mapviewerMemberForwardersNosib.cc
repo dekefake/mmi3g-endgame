@@ -30,21 +30,6 @@ private:
     CGSceneryTileImages m_target;
 };
 
-class CGTextureAreaList {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_092afbd0");
-    char m_0;
-};
-
-class CMapviewerNosibForwarder_3 {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_092afbe8");
-
-private:
-    int m_pad[2];
-    CGTextureAreaList m_target;
-};
-
 class E0930bbdc {
 public:
     void destroy(int b, int c, int d) __asm__("FUN_0930731c");
@@ -65,11 +50,6 @@ void CMapviewerNosibForwarder::destroy(int b, int c, int d)
 }
 
 void CMapviewerNosibForwarder_2::destroy(int b, int c, int d)
-{
-    m_target.destroy(b, c, d);
-}
-
-void CMapviewerNosibForwarder_3::destroy(int b, int c, int d)
 {
     m_target.destroy(b, c, d);
 }

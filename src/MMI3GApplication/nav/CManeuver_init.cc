@@ -35,3 +35,8 @@ void CManeuver::reset(const CManeuverTurn &turn)
     m_text.clear();
     clearLinks();
 }
+
+int CManeuver::isValid()
+{
+    return m_time;
+}

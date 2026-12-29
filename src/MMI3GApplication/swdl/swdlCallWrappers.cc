@@ -12,23 +12,9 @@ private:
     CSwdlService *m_impl;
 };
 
-class CSwdlHandle_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086928e8");
-private:
-    CSwdlService *m_impl;
-};
-
 class CSwdlHandle_3 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0869566c");
-private:
-    CSwdlService *m_impl;
-};
-
-class CSwdlHandle_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_086956c0");
 private:
     CSwdlService *m_impl;
 };
@@ -55,17 +41,7 @@ int CSwdlHandle::invoke(int b, int c, int d)
     return m_impl->invoke(b, c, d);
 }
 
-int CSwdlHandle_2::invoke(int b, int c, int d)
-{
-    return m_impl->invoke(b, c, d);
-}
-
 int CSwdlHandle_3::invoke(int b, int c, int d)
-{
-    return m_impl->invoke(b, c, d);
-}
-
-int CSwdlHandle_4::invoke(int b, int c, int d)
 {
     return m_impl->invoke(b, c, d);
 }

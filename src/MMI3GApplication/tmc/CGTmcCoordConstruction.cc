@@ -5,6 +5,7 @@ class CGTmcCoord {
 public:
     CGTmcCoord();
     CGTmcCoord(int value1, int value2);
+    int x() const __asm__("FUN_08d6174c");
 
 private:
     int m_0;
@@ -24,4 +25,9 @@ CGTmcCoord::CGTmcCoord()
     m_4 = 0;
     m_8 = 0;
     m_0 = 1;
+}
+
+int CGTmcCoord::x() const
+{
+    return m_4;
 }

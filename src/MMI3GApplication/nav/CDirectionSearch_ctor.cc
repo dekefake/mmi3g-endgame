@@ -16,6 +16,8 @@ public:
 class CDirectionSearch {
 public:
     CDirectionSearch(int type, int direction, int limit, const CSearchFlags &flags);
+    int type() const __asm__("FUN_0820e27c");
+    int isDone() const __asm__("FUN_0820e290");
 
 private:
     int m_0[200];
@@ -40,4 +42,14 @@ CDirectionSearch::CDirectionSearch(int type, int direction, int limit, const CSe
     m_1148 = 0;
     memset(m_0, 0, sizeof(m_0));
     memset(m_1092, 0, sizeof(m_1092));
+}
+
+int CDirectionSearch::type() const
+{
+    return m_type;
+}
+
+int CDirectionSearch::isDone() const
+{
+    return m_1148;
 }

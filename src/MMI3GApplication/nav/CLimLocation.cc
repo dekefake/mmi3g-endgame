@@ -219,3 +219,8 @@ void CLimLocation::read(const CRequestItem *item)
     }
     }
 }
+
+int CLimLocation::getHouse() const
+{
+    return m_house;
+}

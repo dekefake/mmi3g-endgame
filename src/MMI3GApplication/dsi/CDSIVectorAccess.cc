@@ -18,6 +18,9 @@ public:
     void write(unsigned short value) __asm__("FUN_08700200");
     void append(const void *data, int size) __asm__("FUN_087003cc");
     short shortAt(int index) const __asm__("FUN_08700474");
+    int capacity() const __asm__("FUN_087003bc");
+    const unsigned char *data() const __asm__("FUN_08700418");
+    int pos() const __asm__("FUN_08700428");
 
 private:
     int m_0;
@@ -56,4 +59,19 @@ short CDSIVector::shortAt(int index) const
         hbAssertFailed(238, dsiVectorFile);
     const unsigned char *data = m_data;
     return (data[index] << 8) | data[index + 1];
+}
+
+int CDSIVector::capacity() const
+{
+    return m_capacity;
+}
+
+const unsigned char *CDSIVector::data() const
+{
+    return m_data;
+}
+
+int CDSIVector::pos() const
+{
+    return m_size;
 }

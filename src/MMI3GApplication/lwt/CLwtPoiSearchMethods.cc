@@ -248,11 +248,14 @@ public:
     unsigned char getFilterAmount(const SLwtPoiRequest &request) __asm__("FUN_08f1c614");
     CLwtPoiResultEntry *getEntries() __asm__("FUN_08f2c75c");
     int isFull() __asm__("FUN_08f2c774");
+    void setMode(int mode) __asm__("FUN_08f1c62c");
 
     int m_0;
     CLwtPoiResultList *m_4;
     int m_8[8];
     CLwtPoiSearchFilterManager m_40;
+    int m_pad2796[95];
+    int m_mode;
 };
 
 class CLwtPoiSearchArea : public CLimArea {
@@ -555,4 +558,9 @@ int CLwtPoiFilter::getChange() const
 void CLwtPoiSearchFilterManager::attach(CISLitDatabaseIterator *iterator)
 {
     iterator->setFeatures(&m_2752, 96);
+}
+
+void CLwtPoiSearch::setMode(int mode)
+{
+    m_mode = mode;
 }

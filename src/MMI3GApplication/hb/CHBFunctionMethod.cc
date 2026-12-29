@@ -910,3 +910,8 @@ int CHBFunctionMethod::vf0c(CHBLogFuncMessage *message, int receiver)
     }
     return result;
 }
+
+int CHBFunctionMethod::sendResult()
+{
+    return 0;
+}

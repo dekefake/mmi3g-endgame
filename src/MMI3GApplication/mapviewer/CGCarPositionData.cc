@@ -197,3 +197,8 @@ void CGCarPositionData::setSource(CGCarPositionSource *const source)
         m_source->setDistance(this, (unsigned)m_distance);
     }
 }
+
+CGCarPositionData *CGCarPositionData::self()
+{
+    return this;
+}

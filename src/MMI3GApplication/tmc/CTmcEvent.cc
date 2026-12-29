@@ -495,3 +495,8 @@ void CTmcEvent::dump(CTmcStringList &lines) const
     line.format(s_text, unmappedCodesToString().c_str());
     lines.append(line);
 }
+
+void CTmcEvent::setCountryCode(unsigned short country)
+{
+    m_countryCode = country;
+}

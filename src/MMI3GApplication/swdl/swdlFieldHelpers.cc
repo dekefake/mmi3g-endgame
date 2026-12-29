@@ -30,11 +30,6 @@ struct SSwdlState {
     short m_0;
 };
 
-struct SSwdlState_2 {
-    void assign(int b) __asm__("FUN_0869280a");
-    int m_0;
-};
-
 struct SSwdlSlot_6 {
     int take() __asm__("FUN_086929f4");
     int m_0;
@@ -55,23 +50,8 @@ struct SSwdlSlot_9 {
     int m_0;
 };
 
-struct SSwdlState_3 {
-    void assign() __asm__("FUN_08695536");
-    short m_0;
-};
-
-struct SSwdlState_4 {
-    void assign(int b) __asm__("FUN_086955e2");
-    int m_0;
-};
-
 struct SSwdlSlot_10 {
     int take() __asm__("FUN_086957cc");
-    int m_0;
-};
-
-struct SSwdlSlot_11 {
-    int take() __asm__("FUN_0869589c");
     int m_0;
 };
 
@@ -135,11 +115,6 @@ void SSwdlState::assign()
     m_0 = 0;
 }
 
-void SSwdlState_2::assign(int b)
-{
-    m_0 = b;
-}
-
 int SSwdlSlot_6::take()
 {
     int prev = m_0;
@@ -168,24 +143,7 @@ int SSwdlSlot_9::take()
     return prev;
 }
 
-void SSwdlState_3::assign()
-{
-    m_0 = 0;
-}
-
-void SSwdlState_4::assign(int b)
-{
-    m_0 = b;
-}
-
 int SSwdlSlot_10::take()
-{
-    int prev = m_0;
-    m_0 = 0;
-    return prev;
-}
-
-int SSwdlSlot_11::take()
 {
     int prev = m_0;
     m_0 = 0;

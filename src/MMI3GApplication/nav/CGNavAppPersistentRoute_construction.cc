@@ -15,6 +15,7 @@ class CGNavAppPersistentRoute {
 public:
     CGNavAppPersistentRoute(const CNavRoute &navRoute, const CHBString &text, SData *data, int value);
     virtual void vf00();
+    const CNavRoute &get() const __asm__("FUN_081370ae");
 
     CNavRoute m_4;
     CHBString m_140;
@@ -35,4 +36,9 @@ CGNavAppPersistentRoute::CGNavAppPersistentRoute(const CNavRoute &navRoute, cons
     : m_4(navRoute), m_140(text), m_144(data), m_148(value)
 {
     data->vf10(this);
+}
+
+const CNavRoute &CGNavAppPersistentRoute::get() const
+{
+    return m_4;
 }

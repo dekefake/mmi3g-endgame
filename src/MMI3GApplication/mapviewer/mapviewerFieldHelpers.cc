@@ -21,13 +21,6 @@ struct SMapviewerState_2 {
     int m_12;
 };
 
-struct SMapviewerState_3 {
-    void assign(int b, int c, int d) __asm__("FUN_093c5e68");
-    int m_0;
-    int m_4;
-    int m_8;
-};
-
 void SMapviewerState::assign(int b, int c)
 {
     m_12 = c;
@@ -45,11 +38,4 @@ void SMapviewerState_2::assign(int b, int c, int d)
     m_4 = c;
     m_8 = d;
     m_12 = 0;
-}
-
-void SMapviewerState_3::assign(int b, int c, int d)
-{
-    m_0 = b;
-    m_4 = c;
-    m_8 = d;
 }

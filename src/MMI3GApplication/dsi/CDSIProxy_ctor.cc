@@ -103,6 +103,7 @@ public:
     void componentChanged(const CDSIAccessEvent *event) __asm__("FUN_086fd2d8");
     void recordCall(int, short function, int duration, unsigned size) __asm__("FUN_086fe4dc");
     const char *name() __asm__("FUN_086fcfd8");
+    const char *version() __asm__("FUN_086fd3e8");
 
     CDSIComponent *m_component;
     short m_type;
@@ -181,4 +182,9 @@ void CDSIProxy::recordCall(int, short function, int duration, unsigned size)
         m_histogram.set(bucket, 1);
     else
         m_histogram.set(bucket, *m_histogram.at(index) + 1);
+}
+
+const char *CDSIProxy::version()
+{
+    return m_name;
 }

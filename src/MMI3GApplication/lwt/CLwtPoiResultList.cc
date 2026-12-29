@@ -385,3 +385,13 @@ int CLwtPoiResultList::isFull() const
 {
     return m_amount == m_capacity;
 }
+
+CLwtPoiResultEntry *CLwtPoiResultList::getEntries() const
+{
+    return m_entries;
+}
+
+CLwtPoiResultEntry **CLwtPoiResultList::getSortedEntries() const
+{
+    return m_sorted;
+}

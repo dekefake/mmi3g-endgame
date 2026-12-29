@@ -12,6 +12,7 @@ public:
     void nextMsg() __asm__("FUN_080e9a08");
     void requestContinue() __asm__("FUN_080e9bb4");
     void requestStop() __asm__("FUN_080e9c1c");
+    CGTmcMsgQueueManager *self() __asm__("FUN_080e9980");
 
     int m_pad[13];
     int m_value;
@@ -61,4 +62,9 @@ void onTmcMsgQueueEvent(CTmcMsgQueue *, int value, int value2)
         if (!value2)
             handle();
     }
+}
+
+CGTmcMsgQueueManager *CGTmcMsgQueueManager::self()
+{
+    return this;
 }

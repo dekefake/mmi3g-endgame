@@ -221,3 +221,8 @@ int CGMapNameIcon::isElement(unsigned long long tile, const unsigned short eleme
 {
     return tile == m_tile && element == m_element;
 }
+
+int CGMapNameIcon::shownPriority()
+{
+    return m_priority;
+}

@@ -31,6 +31,8 @@ public:
     virtual int work() = 0;
     virtual int wait(int timeout) __asm__("FUN_08e88610");
     static CNavCoreWorkerThread *getCurrent() __asm__("FUN_08e884b0");
+    void doGetCurrent() __asm__("FUN_08e87a2c");
+    void doGetCurrent2() __asm__("FUN_08e8848c");
 
 protected:
     int m_enterCount;
@@ -133,4 +135,9 @@ CNCMv2WrapThr::~CNCMv2WrapThr()
     m_function = 0;
     m_argument = 0;
     m_name = 0;
+}
+
+void CNavCoreWorkerThread::doGetCurrent()
+{
+    doGetCurrent2();
 }

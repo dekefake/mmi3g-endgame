@@ -15,8 +15,14 @@ class CGWavePlayerStateMachine : public CWavePlayerStateMachineBase {
 public:
     CGWavePlayerStateMachine(CGWavePlayerState *wavePlayerState);
     virtual ~CGWavePlayerStateMachine();
+    int savePlayState() __asm__("FUN_08551754");
 };
 
 CGWavePlayerStateMachine::CGWavePlayerStateMachine(CGWavePlayerState *wavePlayerState)
 {
+}
+
+int CGWavePlayerStateMachine::savePlayState()
+{
+    return 0;
 }

@@ -33,23 +33,6 @@ private:
     int m_32;
 };
 
-class SProfilemanagerData_3 {
-public:
-    void set8(int value) __asm__("FUN_088a06f0");
-
-private:
-    int m_pad0[2];
-    int m_8;
-};
-
-class SProfilemanagerData_4 {
-public:
-    int get0() const __asm__("FUN_08f5aef0");
-
-private:
-    int m_0;
-};
-
 class CSPProfMgrBTHSNotificationAttributes {
 public:
     void reset0() __asm__("FUN_091d1c5e");
@@ -88,16 +71,6 @@ void SProfilemanagerData::set16(int value)
 void SProfilemanagerData_2::set32(int value)
 {
     m_32 = value;
-}
-
-void SProfilemanagerData_3::set8(int value)
-{
-    m_8 = value;
-}
-
-int SProfilemanagerData_4::get0() const
-{
-    return m_0;
 }
 
 void CSPProfMgrBTHSNotificationAttributes::reset0()

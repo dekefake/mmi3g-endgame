@@ -159,3 +159,8 @@ CGGRLineStyle::CGGRLineStyle()
     for (int i = 0; i < 5; i++)
         m_ids[i] = -1;
 }
+
+const SGMapLineStyles &CGGRLineStyle::styles() const
+{
+    return *this;
+}

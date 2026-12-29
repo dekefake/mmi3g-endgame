@@ -9,6 +9,18 @@ class CBrowserMedium {
 public:
     CBrowserMedium(int value, int value2);
     virtual ~CBrowserMedium();
+    int isValid() const __asm__("FUN_0881f7a8");
+    int id() const __asm__("FUN_0881f7b8");
+    int type() const __asm__("FUN_0881f7c8");
+    int isUpdated() const __asm__("FUN_0881f820");
+    int state() const __asm__("FUN_0881f830");
+    void setUpdated(int updated) __asm__("FUN_0881f8e8");
+    void setState(int state) __asm__("FUN_0881f8f8");
+    void setDevicePath(CHBString path) __asm__("FUN_0881f950");
+    void setName(CHBString name) __asm__("FUN_0881f8d0");
+    void setInsertRule(CHBString rule) __asm__("FUN_0881f908");
+    void setMountPath(CHBString path) __asm__("FUN_0881f920");
+    void setMountPathFilter(CHBString filter) __asm__("FUN_0881f938");
 
     int m_value;
     int m_value2;
@@ -57,4 +69,64 @@ void reject(CSGBrowserStub *browserStub)
         unsigned result2 = g_value2[j];
         browserStub->reject(result2);
     }
+}
+
+int CBrowserMedium::isValid() const
+{
+    return m_value5;
+}
+
+int CBrowserMedium::id() const
+{
+    return m_value;
+}
+
+int CBrowserMedium::type() const
+{
+    return m_value2;
+}
+
+int CBrowserMedium::isUpdated() const
+{
+    return m_value3;
+}
+
+int CBrowserMedium::state() const
+{
+    return m_value4;
+}
+
+void CBrowserMedium::setUpdated(int updated)
+{
+    m_value3 = updated;
+}
+
+void CBrowserMedium::setState(int state)
+{
+    m_value4 = state;
+}
+
+void CBrowserMedium::setDevicePath(CHBString path)
+{
+    m_string5.operator=(path);
+}
+
+void CBrowserMedium::setName(CHBString name)
+{
+    m_string.operator=(name);
+}
+
+void CBrowserMedium::setInsertRule(CHBString rule)
+{
+    m_string2.operator=(rule);
+}
+
+void CBrowserMedium::setMountPath(CHBString path)
+{
+    m_string3.operator=(path);
+}
+
+void CBrowserMedium::setMountPathFilter(CHBString filter)
+{
+    m_string4.operator=(filter);
 }

@@ -15,6 +15,8 @@ public:
     int readDecimal() __asm__("FUN_08e7db30");
     void begin(const char *text, int isStrict) __asm__("FUN_08e7de9c");
     int readCoordinate() __asm__("FUN_08ee88c8");
+    float readVersion() __asm__("FUN_08e78890");
+    float readFloat() __asm__("FUN_08e7dad0");
 
     int m_0[4];
     int m_16;
@@ -176,4 +178,9 @@ void CSentenceReader::begin(const char *text, int isStrict)
 int CSentenceReader::readCoordinate()
 {
     return readDecimal();
+}
+
+float CSentenceReader::readVersion()
+{
+    return readFloat();
 }

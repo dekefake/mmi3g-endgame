@@ -97,15 +97,6 @@ private:
     int m_32;
 };
 
-class SMostData_2 {
-public:
-    int get4() const __asm__("FUN_0809e080");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
 class CHBFunctionProperty {
 public:
     int get208() const __asm__("FUN_080a044c");
@@ -119,11 +110,6 @@ class CSelectedParametersBaseBase {
 public:
     void noop() __asm__("FUN_080a24a2");
     void noop_2() __asm__("FUN_080a24ca");
-};
-
-class SMostData_3 {
-public:
-    int value() const __asm__("FUN_080acf00");
 };
 
 class CNavigationProperty44d {
@@ -430,16 +416,6 @@ public:
     void noop() __asm__("FUN_0873a0e0");
 };
 
-class SMostData_6 {
-public:
-    void noop() __asm__("FUN_0873b07c");
-};
-
-class SMostData_7 {
-public:
-    SMostData_7 *self() __asm__("FUN_0873cb48");
-};
-
 class CDSPSessionsBaseBase {
 public:
     void noop() __asm__("FUN_0873da16");
@@ -508,17 +484,6 @@ private:
     int m_0;
 };
 
-class SMostData_11 {
-public:
-    int get4() const __asm__("FUN_089ec94c");
-    int get8() const __asm__("FUN_089ec95c");
-
-private:
-    int m_pad0;
-    int m_4;
-    int m_8;
-};
-
 class CSACReadEvent {
 public:
     void set36(int value) __asm__("FUN_089ed088");
@@ -526,15 +491,6 @@ public:
 private:
     int m_pad0[9];
     int m_36;
-};
-
-class SMostData_12 {
-public:
-    void set20(int value) __asm__("FUN_089ed7c4");
-
-private:
-    int m_pad0[5];
-    int m_20;
 };
 
 class Ctemicdevicescpctrl {
@@ -559,25 +515,9 @@ public:
     void noop() __asm__("FUN_08c59d4e");
 };
 
-class SMostData_13 {
-public:
-    int value() const __asm__("FUN_08c5d46c");
-    int value_2() const __asm__("FUN_08c5d47c");
-};
-
 class CDataChannelsBaseBase {
 public:
     void noop() __asm__("FUN_08c63ebe");
-};
-
-class SMostData_14 {
-public:
-    int value() const __asm__("FUN_08c66b08");
-};
-
-class SMostData_15 {
-public:
-    int value() const __asm__("FUN_08c66d9c");
 };
 
 class CHBInsertRequest {
@@ -740,7 +680,6 @@ private:
 class SMostData_17 {
 public:
     void set16(int value) __asm__("FUN_09033a30");
-    int get16() const __asm__("FUN_09033a40");
 
 private:
     int m_pad0[4];
@@ -795,11 +734,6 @@ public:
     void noop() __asm__("FUN_09038b6a");
 };
 
-class SMostData_19 {
-public:
-    SMostData_19 *self() __asm__("FUN_0903bea8");
-};
-
 class CSyncLogicalDevice {
 public:
     void *addr3284() __asm__("FUN_09040eb0");
@@ -847,23 +781,6 @@ private:
     int m_4;
 };
 
-class SMostData_21 {
-public:
-    void noop() __asm__("FUN_09043b78");
-};
-
-class SMostData_22 {
-public:
-    int get28() const __asm__("FUN_09046604");
-    int get32() const __asm__("FUN_09046614");
-    int get28_2() const __asm__("FUN_09046624");
-
-private:
-    int m_pad0[7];
-    int m_28;
-    int m_32;
-};
-
 class CDescriptorList {
 public:
     void noop() __asm__("FUN_09046896");
@@ -876,23 +793,6 @@ public:
 private:
     int m_pad0[2];
     int m_8;
-};
-
-class SMostData_23 {
-public:
-    void set32(int value) __asm__("FUN_0904b9dc");
-    void set28(int value) __asm__("FUN_0904b9ec");
-
-private:
-    int m_pad0[7];
-    int m_28;
-    int m_32;
-};
-
-class SMostData_24 {
-public:
-    void noop() __asm__("FUN_0904cf8a");
-    void noop_2() __asm__("FUN_0904cf98");
 };
 
 class CSDARSTunerMethodfa3 {
@@ -1005,11 +905,6 @@ int CFunctionPropMotherArrayData2::get32() const
     return m_32;
 }
 
-int SMostData_2::get4() const
-{
-    return m_4;
-}
-
 int CHBFunctionProperty::get208() const
 {
     return m_208;
@@ -1021,11 +916,6 @@ void CSelectedParametersBaseBase::noop()
 
 void CSelectedParametersBaseBase::noop_2()
 {
-}
-
-int SMostData_3::value() const
-{
-    return 0;
 }
 
 int CNavigationProperty44d::set368()
@@ -1386,15 +1276,6 @@ void CNvidiaDSPMessage::noop()
 {
 }
 
-void SMostData_6::noop()
-{
-}
-
-SMostData_7 *SMostData_7::self()
-{
-    return this;
-}
-
 void CDSPSessionsBaseBase::noop()
 {
 }
@@ -1453,24 +1334,9 @@ int CSpeechSubSystemConfigPtr::get0() const
     return m_0;
 }
 
-int SMostData_11::get4() const
-{
-    return m_4;
-}
-
-int SMostData_11::get8() const
-{
-    return m_8;
-}
-
 void CSACReadEvent::set36(int value)
 {
     m_36 = value;
-}
-
-void SMostData_12::set20(int value)
-{
-    m_20 = value;
 }
 
 int Ctemicdevicescpctrl::get24() const
@@ -1487,28 +1353,8 @@ void CRemoveRequestsBaseBase::noop()
 {
 }
 
-int SMostData_13::value() const
-{
-    return 1;
-}
-
-int SMostData_13::value_2() const
-{
-    return 1;
-}
-
 void CDataChannelsBaseBase::noop()
 {
-}
-
-int SMostData_14::value() const
-{
-    return 0;
-}
-
-int SMostData_15::value() const
-{
-    return 1;
 }
 
 void CHBInsertRequest::noop()
@@ -1659,11 +1505,6 @@ void SMostData_17::set16(int value)
     m_16 = value;
 }
 
-int SMostData_17::get16() const
-{
-    return m_16;
-}
-
 int CSyncAllocatorClient::get36() const
 {
     return m_36;
@@ -1695,11 +1536,6 @@ void CSyncJobList::noop()
 
 void CLogDevStateClients::noop()
 {
-}
-
-SMostData_19 *SMostData_19::self()
-{
-    return this;
 }
 
 void *CSyncLogicalDevice::addr3284()
@@ -1747,25 +1583,6 @@ void CSyncResourceDescriptor::set4(int value)
     m_4 = value;
 }
 
-void SMostData_21::noop()
-{
-}
-
-int SMostData_22::get28() const
-{
-    return m_28;
-}
-
-int SMostData_22::get32() const
-{
-    return m_32;
-}
-
-int SMostData_22::get28_2() const
-{
-    return m_28;
-}
-
 void CDescriptorList::noop()
 {
 }
@@ -1773,24 +1590,6 @@ void CDescriptorList::noop()
 void *CMostSyncResourceInfo::addr8()
 {
     return &m_8;
-}
-
-void SMostData_23::set32(int value)
-{
-    m_32 = value;
-}
-
-void SMostData_23::set28(int value)
-{
-    m_28 = value;
-}
-
-void SMostData_24::noop()
-{
-}
-
-void SMostData_24::noop_2()
-{
 }
 
 void *CSDARSTunerMethodfa3::addr92()

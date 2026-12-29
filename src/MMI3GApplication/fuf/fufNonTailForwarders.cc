@@ -20,16 +20,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_08e663a8");
 };
 
-class CNameListBase {
-public:
-    void destroy(int b, int c, int d) __asm__("FUN_08e72750");
-};
-
-class CFufNosibForwarder_3 : public CNameListBase {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08e72790");
-};
-
 class CFufNosibAllocBase {
 public:
     void release(int b, int c, int d) __asm__("FUN_0807e414");
@@ -52,11 +42,6 @@ void CFufNosibForwarder::forward(int b, int c, int d)
 void CFufNosibForwarder_2::forward(int b, int c, int d)
 {
     CPathRef::destroy(b, c, d);
-}
-
-void CFufNosibForwarder_3::forward(int b, int c, int d)
-{
-    CNameListBase::destroy(b, c, d);
 }
 
 void CFufNosibForwarder_4::forward(int b, int c, int d)

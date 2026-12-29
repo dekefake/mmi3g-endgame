@@ -83,6 +83,8 @@ public:
     void responseUpdate(CGMapWindowId *window, CSGMapWindow *mapWindow) __asm__("FUN_08d33ff4");
     void setRegionListener(IMapViewRegionListener *iMapViewRegionListener) __asm__("FUN_08d38e88");
     void responseSetVisible() __asm__("FUN_08d3bb98");
+    int isWaitingForMapData() const __asm__("FUN_08d33d54");
+    void setCarFollowing(int isFollowing) __asm__("FUN_08d34368");
 
     int m_pad[9910];
     int m_value;
@@ -90,8 +92,12 @@ public:
     CGGRTileList m_grTileList;
     int m_pad3[29];
     int m_value2;
-    int m_pad4[108];
+    int m_pad4[104];
+    int m_carFollowing;
+    int m_pad40192[3];
     CSGMapWindow m_mapWindow;
+    int m_pad40236[99];
+    int m_waitingForMapData;
 };
 
 class CGMapWindowId {
@@ -243,4 +249,14 @@ CNavSelectionRange &CNavSelectionRange::operator=(CNavSelectionRange &navSelecti
         CNavSegmentCard::operator=(navSelectionRange);
     }
     return *this;
+}
+
+int CGMapView::isWaitingForMapData() const
+{
+    return m_waitingForMapData;
+}
+
+void CGMapView::setCarFollowing(int isFollowing)
+{
+    m_carFollowing = isFollowing;
 }

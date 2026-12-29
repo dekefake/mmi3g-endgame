@@ -72,18 +72,6 @@ private:
     int m_0;
 };
 
-class SDtcpData_3 {
-public:
-    void *addr8() __asm__("FUN_08fe5d28");
-    int get60() const __asm__("FUN_08fe5d5e");
-
-private:
-    int m_pad0[2];
-    int m_8;
-    int m_pad1[12];
-    int m_60;
-};
-
 class CGMmeDSPMessage {
 public:
     void noop() __asm__("FUN_08fe9714");
@@ -151,16 +139,6 @@ int CDSPChannel::value() const
 void CSGTelephonyDeviceSWUpdateNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-void *SDtcpData_3::addr8()
-{
-    return &m_8;
-}
-
-int SDtcpData_3::get60() const
-{
-    return m_60;
 }
 
 void CGMmeDSPMessage::noop()

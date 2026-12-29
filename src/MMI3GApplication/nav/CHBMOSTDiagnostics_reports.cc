@@ -35,6 +35,7 @@ public:
     virtual void noAcknowledge(const SMostNoAcknowledge &report);
     void reportMPRChangedEvent() __asm__("FUN_08dd6b4c");
     void reportMOSTMsgNotACK(const unsigned char *message) __asm__("FUN_08dd6e98");
+    CHBMOSTDiagnostics *instance() __asm__("FUN_08dd6948");
 
 private:
     void dumpAll() __asm__("FUN_08dd69cc");
@@ -73,4 +74,9 @@ void CHBMOSTDiagnostics::reportMOSTMsgNotACK(const unsigned char *message)
         noAcknowledge(m_noAcknowledge);
         dumpAll();
     }
+}
+
+CHBMOSTDiagnostics *CHBMOSTDiagnostics::instance()
+{
+    return this;
 }

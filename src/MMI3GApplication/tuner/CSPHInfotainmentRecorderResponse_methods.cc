@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN18CGTmcEventCodeListC1Ev=0x0806244c _ZN32CSPHInfotainmentRecorderResponseC1ER15CHBOutputStream=0x0917f2b4 _ZN9CDmsOrderC1Ev=0x0810f770 */
+/* asmtree-syms: _ZN18CGTmcEventCodeListC1Ev=0x0806244c _ZN32CSPHInfotainmentRecorderResponseC1ER15CHBOutputStream=0x0917f2b4 _ZN32CSPHInfotainmentRecorderResponseC1Ev=0x0917f0b8 _ZN9CDmsOrderC1Ev=0x0810f770 */
 class CHBOutputStream;
 
 class CGTmcEventCodeList {
@@ -22,6 +22,7 @@ class CSPHInfotainmentRecorderResponse {
 public:
     CSPHInfotainmentRecorderResponse(CHBOutputStream &stream);
     int update(CHBOutputStream &) const __asm__("FUN_081692d0");
+    CSPHInfotainmentRecorderResponse();
 
     CDmsOrder m_0;
     CGTmcEventCodeList m_16;
@@ -41,4 +42,8 @@ CHBOutputStream &operator<<(CHBOutputStream &stream, const CSPHInfotainmentRecor
 CSPHInfotainmentRecorderResponse::CSPHInfotainmentRecorderResponse(CHBOutputStream &stream)
 {
     stream << m_0;
+}
+
+CSPHInfotainmentRecorderResponse::CSPHInfotainmentRecorderResponse()
+{
 }

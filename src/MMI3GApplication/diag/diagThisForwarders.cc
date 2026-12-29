@@ -10,21 +10,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_085f97fc");
 };
 
-class CDiagBase_2 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08953fe0");
-};
-
-class CDiagForwarder_2 : public CDiagBase_2 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08954068");
-};
-
-class CDiagForwarder_3 : public CDiagBase_2 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0895407c");
-};
-
 class CDiagBase_3 {
 public:
     int call(int b, int c, int d) __asm__("FUN_08fd4250");
@@ -87,16 +72,6 @@ public:
 int CDiagForwarder::forward(int b, int c, int d)
 {
     return CDiagBase::call(b, c, d);
-}
-
-int CDiagForwarder_2::forward(int b, int c, int d)
-{
-    return CDiagBase_2::call(b, c, d);
-}
-
-int CDiagForwarder_3::forward(int b, int c, int d)
-{
-    return CDiagBase_2::call(b, c, d);
 }
 
 int CDiagForwarder_4::forward(int b, int c, int d)

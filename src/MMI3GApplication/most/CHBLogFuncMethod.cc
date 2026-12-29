@@ -651,3 +651,8 @@ int CHBLogFuncMethod::processEvent(CHBLogFuncMessage *message)
     }
     return result;
 }
+
+int CHBLogFuncMethod::sendUnconnected(unsigned short senderHandle)
+{
+    return 0;
+}

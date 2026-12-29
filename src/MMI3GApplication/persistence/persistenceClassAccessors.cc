@@ -36,7 +36,6 @@ private:
 class SPersistenceData_2 {
 public:
     SPersistenceData_2 *self() __asm__("FUN_08518e34");
-    void *addr20() __asm__("FUN_08518e44");
 
 private:
     int m_pad0[5];
@@ -58,23 +57,6 @@ public:
 private:
     int m_pad0[273];
     int m_1092;
-};
-
-class SPersistenceData_3 {
-public:
-    void *addr12() __asm__("FUN_0851fca4");
-    int get36() const __asm__("FUN_0851fcb6");
-    void reset36() __asm__("FUN_0851fcc6");
-    int get44() const __asm__("FUN_0851fcd8");
-    int get40() const __asm__("FUN_0851fce8");
-
-private:
-    int m_pad0[3];
-    int m_12;
-    int m_pad1[5];
-    int m_36;
-    int m_40;
-    int m_44;
 };
 
 class CSGDTCPParamLoaderNotificationAttributes {
@@ -132,11 +114,6 @@ SPersistenceData_2 *SPersistenceData_2::self()
     return this;
 }
 
-void *SPersistenceData_2::addr20()
-{
-    return &m_20;
-}
-
 void CPersistencyCacheIteratorBase::set0(int value)
 {
     m_0 = value;
@@ -145,31 +122,6 @@ void CPersistencyCacheIteratorBase::set0(int value)
 void CPersistencyFileIO::set1092(int value)
 {
     m_1092 = value;
-}
-
-void *SPersistenceData_3::addr12()
-{
-    return &m_12;
-}
-
-int SPersistenceData_3::get36() const
-{
-    return m_36;
-}
-
-void SPersistenceData_3::reset36()
-{
-    m_36 = 0;
-}
-
-int SPersistenceData_3::get44() const
-{
-    return m_44;
-}
-
-int SPersistenceData_3::get40() const
-{
-    return m_40;
 }
 
 void CSGDTCPParamLoaderNotificationAttributes::reset0()

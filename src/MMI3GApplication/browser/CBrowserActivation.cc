@@ -20,6 +20,7 @@ private:
     int m_0;
     CHBString m_name;
     static CHBString s_active __asm__("d_09cfc83c");
+    const char *m_8;
 };
 
 bool CBrowserActivation::activate(int active)
@@ -47,4 +48,9 @@ bool CBrowserActivation::activate(int active)
     }
     trace.error(msgNotActive, name(), s_active.c_str());
     return false;
+}
+
+const char *CBrowserActivation::name() const
+{
+    return m_8;
 }

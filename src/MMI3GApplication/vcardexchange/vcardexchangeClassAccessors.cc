@@ -34,15 +34,6 @@ private:
     int m_280;
 };
 
-class SVcardexchangeData_2 {
-public:
-    int get4() const __asm__("FUN_088a9308");
-
-private:
-    int m_pad0;
-    int m_4;
-};
-
 class CBase64Encoded {
 public:
     int get4() const __asm__("FUN_088a94c2");
@@ -84,11 +75,6 @@ int SVcardexchangeData::get280() const
 int SVcardexchangeData::get16() const
 {
     return m_16;
-}
-
-int SVcardexchangeData_2::get4() const
-{
-    return m_4;
 }
 
 int CBase64Encoded::get4() const

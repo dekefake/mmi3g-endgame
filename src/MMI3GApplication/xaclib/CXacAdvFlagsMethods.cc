@@ -3,6 +3,7 @@
 class CXacAdvFlags {
 public:
     int code() __asm__("FUN_0828712c");
+    void assign() __asm__("FUN_08287214");
 
 private:
     unsigned char m_code;
@@ -11,4 +12,9 @@ private:
 int CXacAdvFlags::code()
 {
     return m_code;
+}
+
+void CXacAdvFlags::assign()
+{
+    m_code = 0;
 }

@@ -499,3 +499,13 @@ int CISLitSearch::findCrossing(const CISLitLocation *location, int isDistrict, i
     } while (!result && m_targetIterator.next() && m_targetIterator.isCrossing() && m_targetIterator.m_textAmount == 0);
     return result;
 }
+
+void CISLitSearch::setStreet(int isStreet)
+{
+    m_isStreet = isStreet;
+}
+
+void CISLitSearch::setNextIndex(int index)
+{
+    m_nextIndex = index;
+}

@@ -54,3 +54,8 @@ int CLwtPoiPendingSet::add(const CLwtPoiPending &value)
     }
     return isKnown;
 }
+
+unsigned CLwtPoiPendingSet::getAmount() const
+{
+    return m_amount;
+}

@@ -171,3 +171,8 @@ int CPNavStreetIconTest::show()
     }
     return 1;
 }
+
+CHBTimerListener *CPNavStreetIconTest::listener()
+{
+    return this;
+}

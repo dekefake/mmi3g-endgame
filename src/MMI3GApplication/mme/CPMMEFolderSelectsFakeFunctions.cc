@@ -17,6 +17,7 @@ public:
     static int selectCountFolders() __asm__("FUN_087d8f6c");
     static int selectFoldersInFolder() __asm__("FUN_087d8fac");
     static int executeCreateTrackTemp() __asm__("FUN_087d8fdc");
+    CPMMEFolderSelectsFake *self() __asm__("FUN_087d8efc");
 };
 
 extern const char sMme[] __asm__("d_0962b280");
@@ -58,4 +59,9 @@ void prepare(CPMMEFolderSelectsFakeData *mmeFolderSelectsFakeData)
         CHBString string(sMme);
         mmeFolderSelectsFakeData->m_dmsSqlClient = dmsSqlClient(string);
     }
+}
+
+CPMMEFolderSelectsFake *CPMMEFolderSelectsFake::self()
+{
+    return this;
 }

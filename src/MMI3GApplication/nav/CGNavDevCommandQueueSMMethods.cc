@@ -10,6 +10,7 @@ public:
 class CGNavDevCommandQueueSM : public CGNavDevMachine {
 public:
     void reset() __asm__("FUN_08d9fc18");
+    CGNavDevCommandQueueSM *self() __asm__("FUN_08d9fc08");
 
 private:
     int m_52;
@@ -19,4 +20,9 @@ void CGNavDevCommandQueueSM::reset()
 {
     m_52 = 0;
     CGNavDevMachine::reset();
+}
+
+CGNavDevCommandQueueSM *CGNavDevCommandQueueSM::self()
+{
+    return this;
 }

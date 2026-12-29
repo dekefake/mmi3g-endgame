@@ -7,24 +7,6 @@ struct SDiagState {
     int m_8;
 };
 
-struct SDiagState_2 {
-    void assign(int b) __asm__("FUN_08954758");
-    int m_0;
-    int m_4;
-};
-
-struct SDiagState_3 {
-    void assign(int b) __asm__("FUN_089547b0");
-    int m_0;
-    int m_4;
-};
-
-struct SDiagState_4 {
-    void assign(int b) __asm__("FUN_0895523c");
-    int m_0;
-    int m_4;
-};
-
 struct SDiagState_5 {
     void assign(int b, int c) __asm__("FUN_093a6e20");
     int m_0;
@@ -48,24 +30,6 @@ void SDiagState::assign(int b, int c)
     m_0 = b;
     m_4 = c;
     m_8 = 0;
-}
-
-void SDiagState_2::assign(int b)
-{
-    m_0 = 1;
-    m_4 = b;
-}
-
-void SDiagState_3::assign(int b)
-{
-    m_0 = 1;
-    m_4 = b;
-}
-
-void SDiagState_4::assign(int b)
-{
-    m_0 = 1;
-    m_4 = b;
 }
 
 void SDiagState_5::assign(int b, int c)

@@ -660,20 +660,6 @@ private:
     CSwdlTarget_44 m_target;
 };
 
-class CSwdlTarget_45 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0808028c");
-    char m_0;
-};
-
-class CSwdlForwarder_45 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08fa12b4");
-
-private:
-    int m_pad;
-    CSwdlTarget_45 m_target;
-};
 int CSwdlForwarder::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -890,11 +876,6 @@ int CSwdlForwarder_43::invoke(int b, int c, int d)
 }
 
 int CSwdlForwarder_44::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CSwdlForwarder_45::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }

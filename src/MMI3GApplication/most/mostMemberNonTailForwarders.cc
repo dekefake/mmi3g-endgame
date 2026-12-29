@@ -66,24 +66,6 @@ private:
     CMostMember m_member;
 };
 
-class CMostMemberDelegate_7 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08df6888");
-
-private:
-    int m_pad[95];
-    CMostMember m_member;
-};
-
-class CMostMemberDelegate_8 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08df68a4");
-
-private:
-    int m_pad[89];
-    CMostMember m_member;
-};
-
 class CMostMemberDelegate_9 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08df6fdc");
@@ -513,15 +495,6 @@ private:
     CMostMember_3 m_member;
 };
 
-class CMostMemberDelegate_56 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e18a34");
-
-private:
-    int m_pad[83];
-    CMostMember m_member;
-};
-
 class CMostMemberDelegate_57 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08e18e28");
@@ -583,16 +556,6 @@ int CMostMemberDelegate_5::invoke(int b, int c, int d)
 }
 
 int CMostMemberDelegate_6::invoke(int b, int c, int d)
-{
-    return m_member.invoke(b, c, d);
-}
-
-int CMostMemberDelegate_7::invoke(int b, int c, int d)
-{
-    return m_member.invoke(b, c, d);
-}
-
-int CMostMemberDelegate_8::invoke(int b, int c, int d)
 {
     return m_member.invoke(b, c, d);
 }
@@ -828,11 +791,6 @@ int CMostMemberDelegate_54::invoke(int b, int c, int d)
 }
 
 int CMostMemberDelegate_55::invoke(int b, int c, int d)
-{
-    return m_member.invoke(b, c, d);
-}
-
-int CMostMemberDelegate_56::invoke(int b, int c, int d)
 {
     return m_member.invoke(b, c, d);
 }

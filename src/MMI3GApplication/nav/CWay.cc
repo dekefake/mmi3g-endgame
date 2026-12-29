@@ -2,6 +2,9 @@
 /* asmtree-syms: _ZN11CNavPayloadC1Ev=0x0820f0c0 _ZN13SRouteSectionC1Ev=0x08228450 */
 #pragma interface
 
+#include "CSPHNavTraceCtrl.h"
+
+
 class CHRINodeTrail;
 class CHRISegmentId;
 class CManeuver;
@@ -119,8 +122,12 @@ public:
 class CWay : public CHRIWay {
 public:
     CWayElement *getElement() __asm__("FUN_082289e4");
+    const CSegmentId &getPreviousId() __asm__("FUN_0822096a");
+    int isPending() __asm__("FUN_08228d78");
 
     int m_value;
+    int m_pad48[6];
+    CSegmentId m_previousId;
 };
 
 class CWayReader {
@@ -305,4 +312,14 @@ void stopLoader()
         g_routeTrace2.print(sTheNDLEncounteredAFatalErrorThereSNoReturn);
         navSleep(1000);
     } while (1);
+}
+
+const CSegmentId &CWay::getPreviousId()
+{
+    return m_previousId;
+}
+
+int CWay::isPending()
+{
+    return 0;
 }

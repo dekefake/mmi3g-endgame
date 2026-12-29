@@ -29,3 +29,18 @@ SLwtPoiRequest::SLwtPoiRequest()
     m_city[0] = 0;
     memset(m_names, 0, sizeof m_columns);
 }
+
+int SLwtPoiRequest::getX() const
+{
+    return m_x;
+}
+
+int SLwtPoiRequest::getY() const
+{
+    return m_y;
+}
+
+int SLwtPoiRequest::getFlags() const
+{
+    return m_flags;
+}

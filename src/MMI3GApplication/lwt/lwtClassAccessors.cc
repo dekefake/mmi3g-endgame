@@ -93,17 +93,6 @@ public:
     CRecoveryProxy *self() __asm__("FUN_08f07214");
 };
 
-class SLwtData_2 {
-public:
-    void set16(int value) __asm__("FUN_08f0dd24");
-    void set20(int value) __asm__("FUN_08f0dd34");
-
-private:
-    int m_pad0[4];
-    int m_16;
-    int m_20;
-};
-
 class SLwtData_3 {
 public:
     int get0() const __asm__("FUN_08f1081c");
@@ -126,17 +115,6 @@ public:
 
 private:
     int m_pad0;
-    int m_4;
-};
-
-class SLwtData_5 {
-public:
-    void set4(int value) __asm__("FUN_08f16fa8");
-    int get0() const __asm__("FUN_08f16fb8");
-    int get4() const __asm__("FUN_08f16fc8");
-
-private:
-    int m_0;
     int m_4;
 };
 
@@ -224,26 +202,6 @@ private:
     int m_32;
 };
 
-class SLwtData_7 {
-public:
-    void set3176(int value) __asm__("FUN_08f1c62c");
-    int get16() const __asm__("FUN_08f1c658");
-    int get20() const __asm__("FUN_08f1c668");
-    int get36() const __asm__("FUN_08f1c678");
-    void *addr88() __asm__("FUN_08f1c6d4");
-
-private:
-    int m_pad0[4];
-    int m_16;
-    int m_20;
-    int m_pad1[3];
-    int m_36;
-    int m_pad2[12];
-    int m_88;
-    int m_pad3[771];
-    int m_3176;
-};
-
 class CLwtPoiSearchManager {
 public:
     void set892(int value) __asm__("FUN_08f1c6f8");
@@ -265,8 +223,6 @@ private:
 class SLwtData_8 {
 public:
     int value() const __asm__("FUN_08f1e68c");
-    int get4480() const __asm__("FUN_08f1e6f8");
-    int get4484() const __asm__("FUN_08f1e70c");
 
 private:
     int m_pad0[1120];
@@ -297,29 +253,6 @@ private:
     int m_16;
     int m_pad1[252];
     int m_1028;
-};
-
-class SLwtData_9 {
-public:
-    int get4108() const __asm__("FUN_08f22f44");
-    void set4212(int value) __asm__("FUN_08f23100");
-    void set4216(int value) __asm__("FUN_08f23114");
-    void set4208(int value) __asm__("FUN_08f23174");
-    void set4198(signed char value) __asm__("FUN_08f231c0");
-    int get4216() const __asm__("FUN_08f23264");
-    int get4176() const __asm__("FUN_08f2329e");
-
-private:
-    int m_pad0[1027];
-    int m_4108;
-    int m_pad1[16];
-    int m_4176;
-    char m_pad2[18];
-    signed char m_4198;
-    char m_pad3[9];
-    int m_4208;
-    int m_4212;
-    int m_4216;
 };
 
 class SLwtPoiListStatus {
@@ -358,15 +291,6 @@ public:
     void noop_4() __asm__("FUN_08f26eae");
 };
 
-class SLwtData_10 {
-public:
-    int get16() const __asm__("FUN_08f27854");
-
-private:
-    int m_pad0[4];
-    int m_16;
-};
-
 class SLwtData_11 {
 public:
     int get0() const __asm__("FUN_08f27b98");
@@ -392,15 +316,6 @@ private:
     int m_32;
 };
 
-class SLwtData_12 {
-public:
-    int get16() const __asm__("FUN_08f2c734");
-
-private:
-    int m_pad0[4];
-    int m_16;
-};
-
 class CLwtPoiAttributes {
 public:
     int get0() const __asm__("FUN_08f2d050");
@@ -420,7 +335,6 @@ private:
 
 class SLwtData_13 {
 public:
-    int get16() const __asm__("FUN_09383674");
     void noop() __asm__("FUN_0938369c");
 
 private:
@@ -447,15 +361,6 @@ private:
     int m_8;
 };
 
-class SLwtData_15 {
-public:
-    int get1036() const __asm__("FUN_09385164");
-
-private:
-    int m_pad0[259];
-    int m_1036;
-};
-
 class CAbbreviationEntry {
 public:
     void reset0() __asm__("FUN_0938569a");
@@ -473,7 +378,6 @@ class SLwtData_16 {
 public:
     int get4() const __asm__("FUN_09386f08");
     int get8() const __asm__("FUN_09386f18");
-    int get12() const __asm__("FUN_09386f28");
 
 private:
     int m_pad0;
@@ -567,16 +471,6 @@ CRecoveryProxy *CRecoveryProxy::self()
     return this;
 }
 
-void SLwtData_2::set16(int value)
-{
-    m_16 = value;
-}
-
-void SLwtData_2::set20(int value)
-{
-    m_20 = value;
-}
-
 int SLwtData_3::get0() const
 {
     return m_0;
@@ -588,21 +482,6 @@ void SLwtData_4::reset0()
 }
 
 int CLwtPoiSearchResultBaseBase::get4() const
-{
-    return m_4;
-}
-
-void SLwtData_5::set4(int value)
-{
-    m_4 = value;
-}
-
-int SLwtData_5::get0() const
-{
-    return m_0;
-}
-
-int SLwtData_5::get4() const
 {
     return m_4;
 }
@@ -676,31 +555,6 @@ void CValueObject3::set32(int value)
     m_32 = value;
 }
 
-void SLwtData_7::set3176(int value)
-{
-    m_3176 = value;
-}
-
-int SLwtData_7::get16() const
-{
-    return m_16;
-}
-
-int SLwtData_7::get20() const
-{
-    return m_20;
-}
-
-int SLwtData_7::get36() const
-{
-    return m_36;
-}
-
-void *SLwtData_7::addr88()
-{
-    return &m_88;
-}
-
 void CLwtPoiSearchManager::set892(int value)
 {
     m_892 = value;
@@ -714,16 +568,6 @@ int CLwtEntryDetailBase::get4() const
 int SLwtData_8::value() const
 {
     return 0;
-}
-
-int SLwtData_8::get4480() const
-{
-    return m_4480;
-}
-
-int SLwtData_8::get4484() const
-{
-    return m_4484;
 }
 
 int CLwtNameListQuery::get8() const
@@ -749,41 +593,6 @@ int ILwtSDSDataCollector::get1028() const
 int ILwtSDSDataCollector::get16() const
 {
     return m_16;
-}
-
-int SLwtData_9::get4108() const
-{
-    return m_4108;
-}
-
-void SLwtData_9::set4212(int value)
-{
-    m_4212 = value;
-}
-
-void SLwtData_9::set4216(int value)
-{
-    m_4216 = value;
-}
-
-void SLwtData_9::set4208(int value)
-{
-    m_4208 = value;
-}
-
-void SLwtData_9::set4198(signed char value)
-{
-    m_4198 = value;
-}
-
-int SLwtData_9::get4216() const
-{
-    return m_4216;
-}
-
-int SLwtData_9::get4176() const
-{
-    return m_4176;
 }
 
 int SLwtPoiListStatus::get8() const
@@ -821,11 +630,6 @@ void CLwtWayObserver::noop_4()
 {
 }
 
-int SLwtData_10::get16() const
-{
-    return m_16;
-}
-
 int SLwtData_11::get0() const
 {
     return m_0;
@@ -841,11 +645,6 @@ void CLwtPoiPending::set32(int value)
     m_32 = value;
 }
 
-int SLwtData_12::get16() const
-{
-    return m_16;
-}
-
 int CLwtPoiAttributes::get0() const
 {
     return m_0;
@@ -854,11 +653,6 @@ int CLwtPoiAttributes::get0() const
 int CFilterBase::get4() const
 {
     return m_4;
-}
-
-int SLwtData_13::get16() const
-{
-    return m_16;
 }
 
 void SLwtData_13::noop()
@@ -880,11 +674,6 @@ void CAbbreviationList::set8(int value)
     m_8 = value;
 }
 
-int SLwtData_15::get1036() const
-{
-    return m_1036;
-}
-
 void CAbbreviationEntry::reset0()
 {
     m_0 = 0;
@@ -902,11 +691,6 @@ int SLwtData_16::get4() const
 int SLwtData_16::get8() const
 {
     return m_8;
-}
-
-int SLwtData_16::get12() const
-{
-    return m_12;
 }
 
 void CLwtSpellSearch::noop()

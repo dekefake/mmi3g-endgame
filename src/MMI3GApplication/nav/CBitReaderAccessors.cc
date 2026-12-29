@@ -4,6 +4,7 @@ class CBitReader {
 public:
     void begin(const char *buffer) __asm__("FUN_08e7deb4");
     void doBegin(const char *buffer) __asm__("FUN_08e7df1c");
+    int hasMore() __asm__("FUN_09383674");
 
 private:
     int m_0[4];
@@ -17,4 +18,9 @@ void CBitReader::begin(const char *buffer)
     hbMemset(this, 0, 16);
     m_16 = 1;
     doBegin(buffer);
+}
+
+int CBitReader::hasMore()
+{
+    return m_16;
 }

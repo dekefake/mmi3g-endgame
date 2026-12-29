@@ -15,21 +15,6 @@ private:
     CHbTarget m_target;
 };
 
-class CHbTarget_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0807e414");
-    char m_0;
-};
-
-class CHbForwarder_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0809aa38");
-
-private:
-    int m_pad[2];
-    CHbTarget_2 *m_target;
-};
-
 class CHbTarget_3 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_080b1208");
@@ -413,11 +398,6 @@ private:
 int CHbForwarder::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
-}
-
-int CHbForwarder_2::invoke(int b, int c, int d)
-{
-    return m_target->invoke(b, c, d);
 }
 
 int CHbForwarder_3::invoke(int b, int c, int d)

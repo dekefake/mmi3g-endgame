@@ -10,8 +10,11 @@ public:
     void productionModeOff() __asm__("FUN_088e06e0");
     void activateRearCam() __asm__("FUN_088e0e94");
     void cancelRearCam() __asm__("FUN_088e0ee8");
+    int isSoundActive() __asm__("FUN_088e2cd0");
 
-    int m_pad[96];
+    int m_pad[88];
+    int m_soundActive;
+    int m_pad356[7];
     COnOffDevCtrlProxy *m_onOffDevCtrlProxy;
     CPersistenceBroker *m_persistenceBroker;
     int m_value;
@@ -56,4 +59,9 @@ void COnOffFSM::cancelRearCam()
 {
     CHBTrace trace(&traceDeActivateRearCam);
     handle(m_value, 98, 0);
+}
+
+int COnOffFSM::isSoundActive()
+{
+    return m_soundActive;
 }

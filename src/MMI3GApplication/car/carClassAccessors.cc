@@ -61,19 +61,9 @@ private:
     int m_28;
 };
 
-class SCarData_5 {
-public:
-    int get60() const __asm__("FUN_0886cc10");
-
-private:
-    int m_pad0[15];
-    int m_60;
-};
-
 class SCarData_6 {
 public:
     SCarData_6 *self() __asm__("FUN_0886eab4");
-    void set44(int value) __asm__("FUN_0886eac4");
 
 private:
     int m_pad0[11];
@@ -91,7 +81,6 @@ private:
 
 class SCarData_8 {
 public:
-    int get352() const __asm__("FUN_088e2cd0");
     void set632(int value) __asm__("FUN_088e2ce4");
     void set652(int value) __asm__("FUN_088e2cf8");
 
@@ -107,10 +96,6 @@ private:
 class SCarData_9 {
 public:
     SCarData_9 *self() __asm__("FUN_088e69c8");
-    void *addr4() __asm__("FUN_088e69d8");
-    void *addr8() __asm__("FUN_088e69ea");
-    void *addr12() __asm__("FUN_088e69fc");
-    void *addr16() __asm__("FUN_088e6a0e");
 
 private:
     int m_pad0;
@@ -494,7 +479,6 @@ private:
 
 class SCarData_10 {
 public:
-    void *addr92() __asm__("FUN_091f79ec");
     void *addr5420() __asm__("FUN_091f7a8a");
     int value() const __asm__("FUN_091f7a9e");
 
@@ -543,29 +527,14 @@ int SCarData_4::get28() const
     return m_28;
 }
 
-int SCarData_5::get60() const
-{
-    return m_60;
-}
-
 SCarData_6 *SCarData_6::self()
 {
     return this;
 }
 
-void SCarData_6::set44(int value)
-{
-    m_44 = value;
-}
-
 int SCarData_7::get36() const
 {
     return m_36;
-}
-
-int SCarData_8::get352() const
-{
-    return m_352;
 }
 
 void SCarData_8::set632(int value)
@@ -581,26 +550,6 @@ void SCarData_8::set652(int value)
 SCarData_9 *SCarData_9::self()
 {
     return this;
-}
-
-void *SCarData_9::addr4()
-{
-    return &m_4;
-}
-
-void *SCarData_9::addr8()
-{
-    return &m_8;
-}
-
-void *SCarData_9::addr12()
-{
-    return &m_12;
-}
-
-void *SCarData_9::addr16()
-{
-    return &m_16;
 }
 
 void SStationHD::noop()
@@ -1032,11 +981,6 @@ void *CHBLogDevCarCDEF::addr24588()
 int CHBLogDevCarCDEF::value() const
 {
     return 217;
-}
-
-void *SCarData_10::addr92()
-{
-    return &m_92;
 }
 
 void *SCarData_10::addr5420()

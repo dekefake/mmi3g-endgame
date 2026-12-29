@@ -22,6 +22,7 @@ public:
     virtual void readSTATUSMessage(CHBMessageStream *stream);
 
     CHBStream *functionIds() __asm__("FUN_08c80ffc");
+    int doMark(int *) __asm__("FUN_08c5d47c");
 };
 
 void CHBLogFuncNotificationCheck::readERRORMessage(CHBMessageStream *)
@@ -68,4 +69,9 @@ void CHBLogFuncNotificationCheck::readSTATUSMessage(CHBMessageStream *stream)
     }
     if (device())
         setFunctionIds(device(), CHBFunctionIds(ids));
+}
+
+int CHBLogFuncNotificationCheck::doMark(int *value)
+{
+    return 1;
 }

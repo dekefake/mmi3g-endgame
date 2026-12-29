@@ -14,6 +14,7 @@ public:
     bool pop() __asm__("FUN_08236db4");
     void release() __asm__("FUN_08236df0");
     CNdlHandle &getItem(int index) __asm__("FUN_08236e4c");
+    int getCount() __asm__("FUN_08236e3c");
 
 private:
     unsigned m_size;
@@ -39,4 +40,9 @@ CNdlHandle &CNdlHandleList::getItem(int index)
     if (m_handles && index < m_count)
         return m_handles[index];
     return emptyHandle;
+}
+
+int CNdlHandleList::getCount()
+{
+    return m_count;
 }
