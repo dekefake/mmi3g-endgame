@@ -459,7 +459,7 @@ int aac_alg_moved(IALG_Handle handle, const IALG_MemRec *records, const AacFunct
         aac_core_set_tables(object->instance.state->core, &object->tables, (int)object->reserved_table);
     }
     if (object->instance.state->channels_started) {
-        object->instance.state->decoder_memory = object->instance.state->unknown_56;
+        object->instance.state->decoder_memory = &object->instance.state->buffer;
         for (i = 0; i < 2; i++) {
             object->instance.state->decoders[i] =
                 aac_core_start(object->instance.state->decoder_memory, (AacFrameState *)object->instance.state->channel_memory,

@@ -180,7 +180,7 @@ struct AacState {
     int decoding;
     int unknown_20;
     int unknown_24;
-    char unknown_28;
+    char raw_data_blocks;
     short is_adts;
     short is_adif;
     int object_type;
@@ -188,13 +188,13 @@ struct AacState {
     int extension_sampling_rate;
     int error;
     int channel_configuration;
-    int unknown_56[7];
-    int *decoder_memory;
+    AacBitBuffer buffer;
+    AacBitBuffer *decoder_memory;
     AacDecoder *decoders[2];
     char *channel_memory;
     int unknown_100;
     int unknown_104;
-    int *unknown_108;
+    AacBitBuffer *unknown_108;
     void *scratch;
     AacCore *core;
     int unknown_120;
@@ -206,8 +206,15 @@ struct AacState {
     int channels_started;
     int unknown_148;
     int unknown_152;
-    int unknown_156[2];
+    char protection_absent;
+    char unknown_157[7];
 };
+
+typedef struct {
+    unsigned char *unknown_0;
+    unsigned char *unknown_4;
+    unsigned char *unknown_8;
+} AacWorkBuffers;
 
 extern const AacParams var_8081c80c;
 extern const AacFunctions var_8081c850;
@@ -229,9 +236,19 @@ void aac_state_clear(void *memory);
 int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacStatus *status);
 int aac_check_buffers(IALG_Handle handle, const XDM_BufDesc *input, const XDM_BufDesc *output);
 int aac_state_open(AacState *state, AacConfig *config, const AacTables *tables, const AacReservedTable *option, int *unused);
+int aac_state_move(AacState *state, AacConfig *config, const AacTables *tables, const AacReservedTable *option, int *unused);
 int aac_state_start(AacState *state, AacConfig *config, unsigned char *input, unsigned char *output, const AacTables *tables,
                     const AacReservedTable *option, int *unused);
 int aac_state_decode(AacState *state, AacConfig *config, unsigned char *input, unsigned char *output, const AacTables *tables);
-int aac_state_move(AacState *state, AacConfig *config, const AacTables *tables, const AacReservedTable *option, int *unused);
+void aac_list_elements(AacState *state);
+int aac_find_header(AacState *state, unsigned char *input, int size, int unknown_40, int *consumed, const AacSectionTables *tables,
+                    int unknown_44);
+void aac_work_buffers(AacWorkBuffers *buffers, unsigned char *first, unsigned char *second, int single, int channels);
+int aac_decode_block(AacDecoder *decoder, short *unknown_84, int *sampling_rate, char *unknown_86, short *channels,
+                     unsigned char *output, int unknown_1, int *position, AacWorkBuffers *buffers, int decoding, int *element_types,
+                     int *type, int *element, AacBitBuffer *buffer, int unknown_20, int unknown_24, int *element_tags, int unknown_32,
+                     int unknown_36, int max_channels, int *program_present, AacProgramConfig *program);
+void aac_core_attach(AacState *state, int channels, int *offset, int *end, int unused, const AacTables *tables, int option, int unused2,
+                     int clear);
 
 #endif
