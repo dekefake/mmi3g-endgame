@@ -44,7 +44,24 @@ struct H264Decoder {
     SequenceParameterSet *active_sps;
     unsigned char unknown_c[12];
     SequenceParameterSet *sps;
-    unsigned char unknown_1c[836];
+    unsigned char unknown_1c[120];
+    short *coefficients;
+    unsigned char unknown_98[96];
+    void (*start_linked)(void *channel);
+    unsigned char unknown_fc[468];
+    unsigned char *dst_y;
+    unsigned char *dst_cb;
+    unsigned char *dst_cr;
+    unsigned char unknown_2dc[32];
+    unsigned *top_y[2];
+    unsigned *top_cb[2];
+    unsigned *top_cr[2];
+    unsigned char unknown_314[36];
+    void *row_motion[2];
+    void *row_ref[2];
+    unsigned char unknown_348[8];
+    void *row_mb[2];
+    void *row_nonzero[2];
     SeiState *sei;
     unsigned char pic_struct;
     unsigned char unknown_365[19];
@@ -53,6 +70,9 @@ struct H264Decoder {
     PocBufferId *poc_buf_id_map;
     unsigned char unknown_3fc[84];
     PictureState *picture;
+    unsigned char unknown_454[38];
+    unsigned short luma_stride;
+    unsigned short chroma_stride;
 };
 #endif
 

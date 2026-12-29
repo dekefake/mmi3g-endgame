@@ -1602,9 +1602,16 @@
 8092f100 h264bp_mc_luma_centre_v
 8092f580 h264bp_mc_luma_half_h
 8092f800 h264bp_mc_luma_half_v
+80930040 h264bp_add_residual
 80930ae0 h264bp_idct4x4_add
 80930e20 h264bp_intra_4x4
 80931360 h264bp_intra_16x16_chroma
+80931e20 h264bp_deblock_put_edge
+80931f94 h264bp_deblock_fetch_row
+80932324 h264bp_deblock_copy_edge
+80932460 h264bp_deblock_fetch_edge
+809325f8 h264bp_deblock_set_row
+809326c4 h264bp_deblock_fetch_reference
 80932f80 h264bp_deblock_luma_strong_h
 80933280 h264bp_deblock_chroma_strong_h
 809334c0 h264bp_deblock_chroma_h
