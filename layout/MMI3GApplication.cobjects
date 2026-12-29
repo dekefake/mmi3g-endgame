@@ -11006,6 +11006,11 @@ split src/MMI3GApplication/tmc/CTmcSourceSelection_assign.cc
 split src/MMI3GApplication/tmc/CTmcSharedMemory_at.cc
 split src/MMI3GApplication/tmc/CTmcSelectionList_first.cc
 split src/MMI3GApplication/tmc/CTmcRdsQueue_open.cc
+split src/MMI3GApplication/tmc/CGTmcFilter_lists.cc
+split src/MMI3GApplication/tmc/CTmcOrderedKey_ctor.cc
+split src/MMI3GApplication/tmc/CTmcSharedMemory_values.cc
+split src/MMI3GApplication/tmc/CTmcTask.cc
+split src/MMI3GApplication/tmc/tmcRouteFilter.cc
 split src/MMI3GApplication/hb/CSGTmcWndCmdProxyMessage.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_select.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_findNext.cc
