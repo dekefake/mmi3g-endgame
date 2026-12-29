@@ -297,9 +297,8 @@ int xacNextVectorInArea(SXacGlobals *state, SXacVectorIterator *iterator, SXacVe
             break;
         case XAC_SCAN_CHECK_BLOCK: {
             SXacVectorBlock *block = iterator->m_scan.m_area.m_ref.m_block;
-            char flags = block->m_reserved38[1];
-            __asm__ ("" : "=r" (flags) : "0" (flags));
-            int layer = (((unsigned)flags >> 1 & 3) - 1 & 3) + 1;
+            unsigned char flags = block->m_reserved38[1];
+            int layer = ((((flags >> 1) & 3) - 1) & 3) + 1;
             int next;
             if (lacksLayer(state, layer)) {
                 next = XAC_SCAN_NEXT_BLOCK;

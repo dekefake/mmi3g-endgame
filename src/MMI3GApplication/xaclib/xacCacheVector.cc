@@ -309,9 +309,8 @@ int xacCacheVector(SXacGlobals *state, const char *block, unsigned number, unsig
         if (!block)
             return -1;
     }
-    char layers = block[57];
-    __asm__ ("" : "=r" (layers) : "0" (layers));
-    int layer = ((((unsigned)layers >> 1 & 3) - 1) & 3) + 1;
+    unsigned char layers = block[57];
+    int layer = ((((layers >> 1) & 3) - 1) & 3) + 1;
     if (lacksLayer(state, layer))
         return 1;
     return cacheVector(state, block, number, offset, kinds);
