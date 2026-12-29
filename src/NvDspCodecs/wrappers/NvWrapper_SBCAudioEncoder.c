@@ -58,7 +58,7 @@ int sbcenc_setup(Codec *codec)
     int result;
     AudioEncoder *encoder = (AudioEncoder *)codec;
     CodecCommand *command;
-    SEM_Attrs attrs = var_8081d2d0;
+    SEM_Attrs attrs = SEM_ATTRS;
 
     task->name = "SBCENC";
     task->priority = AUDIO_TASK_PRIORITY;

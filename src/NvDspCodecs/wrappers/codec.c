@@ -5,9 +5,9 @@
 #define COMMAND_COUNT 10
 #define TASK_NAME_COUNT 22
 
-extern TSK_Attrs var_8081cd48;
+extern TSK_Attrs TSK_ATTRS;
 extern unsigned char var_8081cd84[];
-extern SEM_Attrs var_8081d2d0;
+extern SEM_Attrs SEM_ATTRS;
 extern unsigned char var_80817788[];
 extern char *var_8081c148[TASK_NAME_COUNT];
 extern char *var_8081c1a0[TASK_NAME_COUNT];
@@ -42,7 +42,7 @@ int codec_message_handler(CodecTask *task, HostMessage *message)
     Codec *codec = (Codec *)task;
     unsigned short type = message->type;
     unsigned size;
-    TSK_Attrs attrs = var_8081cd48;
+    TSK_Attrs attrs = TSK_ATTRS;
     unsigned short base = codec->type;
 
     task->cookie = message->cookie;
@@ -145,7 +145,7 @@ int codec_needs_data_default(Codec *codec)
 int codec_base_init(Codec *codec, int heap)
 {
     CodecTask *task = (CodecTask *)codec;
-    SEM_Attrs attrs = var_8081d2d0;
+    SEM_Attrs attrs = SEM_ATTRS;
 
     task->status.index = fn_807c0cfc(codec->type);
     attrs.name = var_8081c1a0[task->status.index];

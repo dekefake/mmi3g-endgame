@@ -42,6 +42,8 @@
 8078b9e0 3638 src/NvDspCodecs/transfer/NvTransferSchedulerChannel.c .text
 80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
 80794b20 2970 src/NvDspCodecs/transfer/NvTransferScheduler.c .text
+80798040 17c src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .text:_src_filter_1ch -o2 --symdebug:none
+80799bc0 2684 src/NvDspCodecs/mixer/NvMixer_Audio.c .text
 8079c260 25d8 src/NvDspCodecs/md5/md5.c .text
 8079e840 2388 src/NvDspCodecs/mixer/av_mixer.c .text
 807a0be0 1c3c src/NvDspCodecs/wrappers/mpeg2dec.c .text
@@ -116,6 +118,7 @@
 80814de8 2998 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .far
 8081a0a8 a8 src/NvDspCodecs/dtcp/dtcp_task.c .far
 8081a98c 4 src/NvDspCodecs/wrappers/mp4vdec_wrapper.c .far
+8081a990 3dc src/NvDspCodecs/mixer/NvMixer_Audio.c .far
 8081ad6c 4 src/NvDspCodecs/wrappers/divxvdec_wrapper.c .far
 8081b6f0 1a4 src/NvDspCodecs/mixer/NvMixer_Video.c .far
 8081b894 4 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .far
@@ -138,6 +141,8 @@
 8085b3f0 2a1 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .const
 8085b698 289 src/NvDspCodecs/wrappers/aaclcdec_wrapper.c .const
 8085bbb0 287 src/NvDspCodecs/wrappers/wmadec_wrapper.c .const
+8085c0c0 155 src/NvDspCodecs/mixer/NvMixer_Audio.c .const
+8085c578 c2 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .const -o2 --symdebug:none
 8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
 8085c984 5e src/NvDspCodecs/wrappers/h264bpdec.c .const
 8085c9e4 5d src/NvDspCodecs/wrappers/divxvdec_wrapper.c .const
@@ -165,6 +170,7 @@
 80892558 a8 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .cinit
 808929e8 38 src/NvDspCodecs/drivers/mcbsp_md.c .cinit
 80892a70 80 src/NvDspCodecs/drivers/mcbsp_codec_md.c .cinit
+80892b68 74 src/NvDspCodecs/mixer/NvMixer_Audio.c .cinit
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
 809d8e04 2 src/NvDspCodecs/drivers/mcbsp_md_init.c .bss

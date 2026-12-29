@@ -74,7 +74,7 @@ int dtsadec_create(Codec *codec)
         out_format.bits = MIXER_BITS;
         out_format.channels = decoder->channels;
         out_format.sample_rate = MIXER_RATE;
-        if (0 == fn_80799ac0(&in_format, &out_format, rate_converter))
+        if (0 == src_open(&in_format, &out_format, rate_converter))
             codec->convert_rate = 1;
     }
     decoder->first = 1;

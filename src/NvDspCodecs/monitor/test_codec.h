@@ -56,8 +56,8 @@ extern int heap_system;
 extern int heap_video;
 extern int heap_bitstream;
 
-extern TSK_Attrs var_8081cd48;
-extern SEM_Attrs var_8081d2d0;
+extern TSK_Attrs TSK_ATTRS;
+extern SEM_Attrs SEM_ATTRS;
 extern SEM_Obj var_8081cd84;
 extern U8 var_80817788[];
 

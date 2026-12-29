@@ -57,7 +57,7 @@ int mp3enc_setup(Codec *codec)
     IAUDENC_Fxns *fxns = &var_8081cba4;
     AudioEncoder *encoder = (AudioEncoder *)codec;
     CodecCommand *command;
-    SEM_Attrs attrs = var_8081d2d0;
+    SEM_Attrs attrs = SEM_ATTRS;
 
     task->name = "MP3ENC";
     task->priority = AUDIO_TASK_PRIORITY;

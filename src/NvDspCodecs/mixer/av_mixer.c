@@ -48,8 +48,8 @@ extern int heap_system;
 extern int heap_audio;
 extern int heap_shared;
 extern NVTIMon *pNVTIMon;
-extern SEM_Attrs var_8081d2d0;
-extern TSK_Attrs var_8081cd48;
+extern SEM_Attrs SEM_ATTRS;
+extern TSK_Attrs TSK_ATTRS;
 extern Semaphore var_8081cd84;
 
 extern int SEM_pend(Semaphore *semaphore, unsigned timeout);
@@ -97,8 +97,8 @@ int av_shared_clock_advance(void)
 
 int av_mixer_init(AvMixer **out)
 {
-    SEM_Attrs semaphoreAttrs = var_8081d2d0;
-    TSK_Attrs taskAttrs = var_8081cd48;
+    SEM_Attrs semaphoreAttrs = SEM_ATTRS;
+    TSK_Attrs taskAttrs = TSK_ATTRS;
     AvMixer *mixer = 0;
 
     *out = mixer = nv_mem_calloc(heap_shared, sizeof(AvMixer), CACHE_LINE);

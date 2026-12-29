@@ -39,8 +39,8 @@ int testenc_message_handler(CodecBase *base, HostMessage *message)
     U16 type = message->type;
     HostMessage reply;
     CodecCommand *command;
-    TSK_Attrs attrs = var_8081cd48;
-    SEM_Attrs sem_attrs = var_8081d2d0;
+    TSK_Attrs attrs = TSK_ATTRS;
+    SEM_Attrs sem_attrs = SEM_ATTRS;
     U32 *from;
     U32 *to;
 

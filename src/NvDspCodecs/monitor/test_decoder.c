@@ -42,10 +42,10 @@ int testdec_message_handler(CodecBase *base, HostMessage *message)
     U16 type = message->type;
     HostMessage reply;
     CodecCommand *command;
-    TSK_Attrs attrs = var_8081cd48;
+    TSK_Attrs attrs = TSK_ATTRS;
     U32 *from;
     U32 *to;
-    SEM_Attrs sem_attrs = var_8081d2d0;
+    SEM_Attrs sem_attrs = SEM_ATTRS;
 
     reply.handle = base->stream_id;
     reply.type = 0;

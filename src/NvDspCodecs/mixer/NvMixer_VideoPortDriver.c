@@ -36,7 +36,7 @@ typedef struct {
     unsigned rld;
 } EDMA_Config;
 
-extern SEM_Attrs var_8081d2d0;
+extern SEM_Attrs SEM_ATTRS;
 
 extern Ptr MEM_alloc(int segment, unsigned size, unsigned align);
 extern int MEM_free(int segment, Ptr address, unsigned size);
@@ -172,7 +172,7 @@ int video_port_channel_create(VideoPortChannel **channel, VideoPortChannel *devi
     VideoPortChannel *chan;
     int status = IOM_COMPLETED;
     int i;
-    SEM_Attrs attrs = var_8081d2d0;
+    SEM_Attrs attrs = SEM_ATTRS;
 
     if (mode != IOM_OUTPUT) {
         return IOM_EBADARGS;

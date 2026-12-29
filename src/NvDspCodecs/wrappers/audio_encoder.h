@@ -82,7 +82,7 @@ typedef struct {
     int max_speed_sbc;
 } AudioEncoder;
 
-extern SEM_Attrs var_8081d2d0;
+extern SEM_Attrs SEM_ATTRS;
 extern char *var_8081c1a0[];
 
 extern void *memcpy(void *to, const void *from, unsigned size);
