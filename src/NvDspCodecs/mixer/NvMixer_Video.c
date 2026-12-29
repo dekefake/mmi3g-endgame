@@ -19,7 +19,6 @@
 extern int heap_frames;
 extern int var_8081cd84;
 
-extern float frame_rate_code_to_float(int code);
 extern void av_video_set_frame_duration(VideoDisplay *display, unsigned ticks);
 extern void av_video_update_pts(VideoClock *clock, unsigned short *pts_valid, long long *pts);
 extern void heartbeat_beat(unsigned short id);
@@ -63,22 +62,50 @@ VideoDisplayParams params_625 = {
     16, 128, 128,
     0, 0, 90, 6, 128, 1, 0, 1, 8
 };
-int var_8081b840;
-int display_standard;
-int var_8081b848[7];
-VideoDisplayParams *display_params;
-VideoPortChannel *display_channel;
-int var_8081b86c;
-int var_8081b870[3];
-QUE_Elem *free_descriptors;
-float display_rate;
-unsigned repeat_count;
-int interlaced;
-unsigned picture_count;
-int var_8081b890;
+static struct {
+    int unknown_0;
+    int standard;
+    int unknown_8[7];
+    VideoDisplayParams *params;
+    VideoPortChannel *channel;
+    int unknown_44[4];
+    QUE_Elem *free_descriptors;
+    float rate;
+    unsigned repeat_count;
+    int interlaced;
+    unsigned picture_count;
+    int unknown_80;
+} state;
 
 static const long long luma_fill = 0;
 static const long long chroma_fill = 0x8080808080808080LL;
+
+float frame_rate_code_to_float(int code)
+{
+    float rate;
+
+    switch (code) {
+    case 1:
+        rate = 7.5f;
+        break;
+    case 2:
+        rate = 10.0f;
+        break;
+    case 3:
+        rate = 15.0f;
+        break;
+    case 4:
+        rate = 24.0f;
+        break;
+    case 5:
+        rate = 25.0f;
+        break;
+    default:
+        rate = 30.0f;
+        break;
+    }
+    return rate;
+}
 
 int video_display_open(VideoDisplay *display, int rate_code, unsigned short height, unsigned short unknown)
 {
@@ -87,50 +114,50 @@ int video_display_open(VideoDisplay *display, int rate_code, unsigned short heig
     unsigned ticks;
 
     rate = frame_rate_code_to_float(rate_code);
-    interlaced = 1;
-    display_rate = rate;
+    state.interlaced = 1;
+    state.rate = rate;
     if (display->unknown_88 == 1536) {
-        var_8081b890 = 1;
+        state.unknown_80 = 1;
     } else {
-        var_8081b890 = 0;
+        state.unknown_80 = 0;
     }
     if (rate == 30.0f) {
-        display_standard = DISPLAY_525_60;
+        state.standard = DISPLAY_525_60;
         ticks = 1501;
     } else if (rate == 25.0f) {
-        display_standard = DISPLAY_625_50;
+        state.standard = DISPLAY_625_50;
         ticks = 1800;
     } else if (rate == 24.0f) {
-        display_standard = DISPLAY_525_60;
+        state.standard = DISPLAY_525_60;
         ticks = TICKS_PER_SECOND / (rate * 2.0f);
     } else {
-        display_standard = DISPLAY_525_60;
-        interlaced = 0;
-        repeat_count = 30.0f / rate;
-        ticks = TICKS_PER_SECOND / (rate * 2.0f * repeat_count);
+        state.standard = DISPLAY_525_60;
+        state.interlaced = 0;
+        state.repeat_count = 30.0f / rate;
+        ticks = TICKS_PER_SECOND / (rate * 2.0f * state.repeat_count);
     }
     if (height > 480 && rate != 25.0f) {
-        display_standard = DISPLAY_625_50;
-        interlaced = 0;
-        repeat_count = 25.0f / rate;
+        state.standard = DISPLAY_625_50;
+        state.interlaced = 0;
+        state.repeat_count = 25.0f / rate;
     }
-    if (repeat_count == 0)
-        repeat_count = 1;
+    if (state.repeat_count == 0)
+        state.repeat_count = 1;
     av_video_set_frame_duration(display, ticks);
     video_port_open(&device, DISPLAY_PORT, &port_params);
-    if (display_standard == DISPLAY_525_60) {
-        display_params = &params_525;
+    if (state.standard == DISPLAY_525_60) {
+        state.params = &params_525;
     } else
-        display_params = &params_625;
-    display_params->segment = heap_frames;
-    if (display_channel)
+        state.params = &params_625;
+    state.params->segment = heap_frames;
+    if (state.channel)
         video_display_close(display);
-    video_port_channel_create(&display_channel, device, "/VP2DISPLAY", IOM_OUTPUT, display_params, 0, 0, display->clock);
-    if (display_channel == 0)
+    video_port_channel_create(&state.channel, device, "/VP2DISPLAY", IOM_OUTPUT, state.params, 0, 0, display->clock);
+    if (state.channel == 0)
         return 1;
-    free_descriptors = display_params->free_descriptors;
-    video_port_control(display_channel, VIDEO_PORT_CMD_START, 0);
-    picture_count = 0;
+    state.free_descriptors = state.params->free_descriptors;
+    video_port_control(state.channel, VIDEO_PORT_CMD_START, 0);
+    state.picture_count = 0;
     return 0;
 }
 
@@ -143,11 +170,11 @@ int video_display_fill_black(VideoDisplay *display)
     unsigned yPitch;
     unsigned cPitch;
 
-    if (display_channel == 0)
+    if (state.channel == 0)
         return 1;
     yPitch = DISPLAY_WIDTH;
     cPitch = DISPLAY_WIDTH / 2;
-    if (display_standard == DISPLAY_525_60)
+    if (state.standard == DISPLAY_525_60)
         height = 480;
     else
         height = 576;
@@ -161,8 +188,8 @@ int video_display_fill_black(VideoDisplay *display)
         frame->repeat_first_field = 0;
         for (line = 0; line < height; line++) {
             DAT_fill(frame->field_1[0] + line * yPitch, yPitch, &luma_fill);
-            DAT_fill(frame->field_1[1] + line * cPitch, cPitch, &chroma_fill);
-            DAT_fill(line * cPitch + frame->field_1[2], cPitch, &chroma_fill);
+            DAT_fill(frame->field_1[1] + line * cPitch, cPitch, (void *)(unsigned)&chroma_fill);
+            DAT_fill(line * cPitch + frame->field_1[2], cPitch, (void *)(unsigned)&chroma_fill);
         }
         video_display_queue_picture(display, frame);
     }
@@ -172,26 +199,26 @@ int video_display_fill_black(VideoDisplay *display)
 
 int video_display_close(VideoDisplay *display)
 {
-    video_port_channel_delete(display_channel);
-    display_channel = 0;
+    video_port_channel_delete(state.channel);
+    state.channel = 0;
     return 0;
 }
 
 int video_display_pause(void)
 {
-    video_port_control(display_channel, VIDEO_PORT_CMD_PAUSE, 0);
+    video_port_control(state.channel, VIDEO_PORT_CMD_PAUSE, 0);
     return 0;
 }
 
 int video_display_resume(void)
 {
-    video_port_control(display_channel, VIDEO_PORT_CMD_RESUME, 0);
+    video_port_control(state.channel, VIDEO_PORT_CMD_RESUME, 0);
     return 0;
 }
 
 int video_display_flush(void)
 {
-    video_port_control(display_channel, VIDEO_PORT_CMD_FLUSH, 0);
+    video_port_control(state.channel, VIDEO_PORT_CMD_FLUSH, 0);
     return 0;
 }
 
@@ -232,10 +259,10 @@ int video_display_queue_field(VideoDisplay *display, VideoFrame *frame, unsigned
     VideoPortPacket packet;
 
     if (last == 0) {
-        while (QUE_empty(free_descriptors)) {
+        while (QUE_empty(state.free_descriptors)) {
             SEM_pend(&var_8081cd84, 20);
         }
-        field = QUE_get(free_descriptors);
+        field = QUE_get(state.free_descriptors);
         field->progressive = frame->progressive;
         field->pts_valid = frame->pts_valid;
         field->pts = frame->pts;
@@ -245,8 +272,8 @@ int video_display_queue_field(VideoDisplay *display, VideoFrame *frame, unsigned
     } else
         field = frame;
     if (first == 1)
-        picture_count++;
-    field->order = picture_count;
+        state.picture_count++;
+    field->order = state.picture_count;
     field->stream_pts = frame->pts;
     field->unknown_48 = frame->unknown_48;
     field->scan = scan;
@@ -256,14 +283,14 @@ int video_display_queue_field(VideoDisplay *display, VideoFrame *frame, unsigned
     av_video_update_pts(display->clock, &field->pts_valid, &field->pts);
     packet.cmd = FRAME_FREE;
     packet.addr = &field;
-    return video_port_exchange_frame(display_channel, &packet);
+    return video_port_exchange_frame(state.channel, &packet);
 }
 
 int video_display_queue_by_scan_mode(VideoDisplay *display, VideoFrame *frame)
 {
     unsigned i;
 
-    if (interlaced == 1) {
+    if (state.interlaced == 1) {
         if (frame->progressive == 0) {
             if (frame->scan == SCAN_FRAME) {
                 if (frame->top_field_first == 1 && frame->repeat_first_field == 1) {
@@ -303,7 +330,7 @@ int video_display_queue_by_scan_mode(VideoDisplay *display, VideoFrame *frame)
             video_display_queue_field(display, frame, SCAN_BOTTOM_FIELD, 0, 1);
         }
     } else {
-        for (i = 0; i < repeat_count - 1; i++) {
+        for (i = 0; i < state.repeat_count - 1; i++) {
             video_display_queue_field(display, frame, SCAN_TOP_FIELD, 1, 0);
             video_display_queue_field(display, frame, SCAN_BOTTOM_FIELD, 0, 0);
         }
@@ -318,7 +345,7 @@ int video_display_try_get_frame(VideoFrame **frame)
 
     packet.cmd = FRAME_ALLOC;
     packet.addr = frame;
-    if (SUCCEEDED(video_port_exchange_frame(display_channel, &packet)) == 0)
+    if (SUCCEEDED(video_port_exchange_frame(state.channel, &packet)) == 0)
         return 1;
     (*frame)->pts = 0;
     (*frame)->unknown_48 = 0;
