@@ -20,10 +20,10 @@ void host_queue_init(HostQueue *queue, HostQueueMemory *memory)
     queue->lock = fn_8097a9a0(0);
     *queue->read_index = 0;
     *queue->write_index = 0;
-    nv_cache_wbinv(queue->write_index, sizeof(unsigned));
-    nv_cache_wbinv(queue->read_index, sizeof(unsigned));
+    nv_cache_wbinv((unsigned)queue->write_index, sizeof(unsigned));
+    nv_cache_wbinv((unsigned)queue->read_index, sizeof(unsigned));
     memset(queue->messages, 0, queue->length * sizeof(HostMessage));
-    nv_cache_wbinv(queue->messages, queue->length * sizeof(HostMessage));
+    nv_cache_wbinv((unsigned)queue->messages, queue->length * sizeof(HostMessage));
 }
 
 int host_queue_write(HostQueue *queue, HostMessage *message)
@@ -32,8 +32,8 @@ int host_queue_write(HostQueue *queue, HostMessage *message)
     unsigned state;
 
     state = HWI_disable();
-    nv_cache_inv(queue->write_index, sizeof(unsigned));
-    nv_cache_inv(queue->read_index, sizeof(unsigned));
+    nv_cache_inv((unsigned)queue->write_index, sizeof(unsigned));
+    nv_cache_inv((unsigned)queue->read_index, sizeof(unsigned));
     if ((*queue->write_index + 1) % HOST_QUEUE_LENGTH == *queue->read_index) {
         HWI_restore(state);
         return 1;
@@ -41,8 +41,8 @@ int host_queue_write(HostQueue *queue, HostMessage *message)
     index = *queue->write_index;
     queue->messages[index] = *message;
     *queue->write_index = (*queue->write_index + 1) % HOST_QUEUE_LENGTH;
-    nv_cache_wbinv(&queue->messages[index], sizeof(HostMessage));
-    nv_cache_wbinv(queue->write_index, sizeof(unsigned));
+    nv_cache_wbinv((unsigned)&queue->messages[index], sizeof(HostMessage));
+    nv_cache_wbinv((unsigned)queue->write_index, sizeof(unsigned));
     HWI_restore(state);
     host_interrupt_raise();
     return 0;
@@ -52,17 +52,17 @@ int host_queue_read(HostQueue *queue, HostMessage *message)
 {
     unsigned index;
 
-    nv_cache_inv(queue->write_index, sizeof(unsigned));
-    nv_cache_inv(queue->read_index, sizeof(unsigned));
+    nv_cache_inv((unsigned)queue->write_index, sizeof(unsigned));
+    nv_cache_inv((unsigned)queue->read_index, sizeof(unsigned));
     if (*queue->write_index == *queue->read_index) {
         return 1;
     }
     fn_8097a1cc(queue->lock, FOREVER);
     index = *queue->read_index;
-    nv_cache_inv(&queue->messages[index], sizeof(HostMessage));
+    nv_cache_inv((unsigned)&queue->messages[index], sizeof(HostMessage));
     *message = queue->messages[index];
     *queue->read_index = (*queue->read_index + 1) % HOST_QUEUE_LENGTH;
     fn_8097a1a0(queue->lock);
-    nv_cache_wbinv(queue->read_index, sizeof(unsigned));
+    nv_cache_wbinv((unsigned)queue->read_index, sizeof(unsigned));
     return 0;
 }

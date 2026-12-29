@@ -19,8 +19,8 @@ extern far void CACHE_invL2(void *address, unsigned size, int wait);
 extern far void CACHE_wbInvL2(void *address, unsigned size, int wait);
 
 extern void nv_cache_init(void);
-extern void nv_cache_inv(volatile void *address, unsigned size);
-extern void nv_cache_wbinv(volatile void *address, unsigned size);
+extern void nv_cache_inv(unsigned address, unsigned size);
+extern void nv_cache_wbinv(unsigned address, unsigned size);
 extern void nv_caches_enable(void);
 
 #endif

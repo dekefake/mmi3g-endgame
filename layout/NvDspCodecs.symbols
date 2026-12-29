@@ -291,10 +291,10 @@
 807c3ab0 nv_caches_enable
 807c3b58 fn_807c3b58
 807c3b5c host_interrupt_init
-807c3d6c pci_interrupt_hook
-807c3dec pci_interrupt_clear
-807c3e24 pci_interrupt_enable
-807c3e5c pci_interrupt_disable
+807c3d6c fn_807c3d6c
+807c3dec fn_807c3dec
+807c3e24 fn_807c3e24
+807c3e5c fn_807c3e5c
 807c3e98 host_interrupt_enable
 807c3ec8 host_interrupt_disable
 807c3ef4 host_interrupt_raise

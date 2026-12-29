@@ -44,16 +44,16 @@ void nv_cache_init(void)
     _CSL_init(-1);
 }
 
-void nv_cache_inv(volatile void *address, unsigned size)
+void nv_cache_inv(unsigned address, unsigned size)
 {
     unsigned state;
-    unsigned start = (unsigned)address;
+    unsigned start = address;
     unsigned blocks;
     unsigned i;
     unsigned rest;
 
-    start -= (unsigned)address % CACHE_LINE;
-    size += (unsigned)address % CACHE_LINE;
+    start -= address % CACHE_LINE;
+    size += address % CACHE_LINE;
     if (size % CACHE_LINE) {
         size &= ~(CACHE_LINE - 1);
         size += CACHE_LINE;
@@ -79,16 +79,16 @@ void nv_cache_inv(volatile void *address, unsigned size)
     HWI_restore(state);
 }
 
-void nv_cache_wbinv(volatile void *address, unsigned size)
+void nv_cache_wbinv(unsigned address, unsigned size)
 {
     unsigned state;
-    unsigned start = (unsigned)address;
+    unsigned start = address;
     unsigned blocks;
     unsigned i;
     unsigned rest;
 
-    start -= (unsigned)address % CACHE_LINE;
-    size += (unsigned)address % CACHE_LINE;
+    start -= address % CACHE_LINE;
+    size += address % CACHE_LINE;
     if (size % CACHE_LINE) {
         size &= ~(CACHE_LINE - 1);
         size += CACHE_LINE;
@@ -164,7 +164,7 @@ void host_interrupt_init(void (*handler)(), void *arg)
     PCI_intEnable(PCI_EVT_PCIHOSTSW);
 }
 
-void pci_interrupt_hook(unsigned event, void (*handler)(), void *arg)
+void fn_807c3d6c(unsigned event, void (*handler)(), void *arg)
 {
     unsigned state;
 
@@ -176,21 +176,21 @@ void pci_interrupt_hook(unsigned event, void (*handler)(), void *arg)
     }
 }
 
-void pci_interrupt_clear(unsigned event)
+void fn_807c3dec(unsigned event)
 {
     if (event <= PCI_EVT_LAST) {
         PCI_intClear(event);
     }
 }
 
-void pci_interrupt_enable(unsigned event)
+void fn_807c3e24(unsigned event)
 {
     if (event <= PCI_EVT_LAST) {
         PCI_intEnable(event);
     }
 }
 
-int pci_interrupt_disable(unsigned event)
+int fn_807c3e5c(unsigned event)
 {
     if (event <= PCI_EVT_LAST) {
         PCI_intDisable(event);

@@ -87,7 +87,7 @@ static unsigned *guard_zones[GUARD_ZONE_COUNT] = {
 
 void host_comm_init(void)
 {
-    nv_cache_inv(&host_comm, sizeof(HostCommArea));
+    nv_cache_inv((unsigned)&host_comm, sizeof(HostCommArea));
     host_comm.queue_count = HOST_QUEUE_COUNT;
     host_comm.queues[0].to_host = 0;
     host_comm.queues[1].to_host = 1;
@@ -115,7 +115,7 @@ void host_comm_init(void)
     host_comm.queues[3].messages = host_queues[3].messages;
     host_comm.magic = HOST_COMM_MAGIC;
     host_comm.codec_status = codec_status;
-    nv_cache_wbinv(&host_comm, sizeof(HostCommArea));
+    nv_cache_wbinv((unsigned)&host_comm, sizeof(HostCommArea));
 }
 
 void edma_interrupt(void)
@@ -189,7 +189,7 @@ void main(void)
         for (i = 0; i < HOST_POLL_LOOPS; i++) {
             j++;
         }
-        nv_cache_inv(HOST_READY, sizeof(*HOST_READY));
+        nv_cache_inv((unsigned)HOST_READY, sizeof(*HOST_READY));
         ready = *HOST_READY;
     } while (ready != HOST_COMM_READY);
 }

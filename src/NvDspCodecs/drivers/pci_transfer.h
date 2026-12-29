@@ -23,10 +23,10 @@ extern far unsigned PCI_curByteCntGet(void);
 
 extern void nv_cache_inv(void *address, unsigned size);
 extern void nv_cache_wbinv(void *address, unsigned size);
-extern void pci_interrupt_hook(int event, void (*handler)(), void *arg);
-extern void pci_interrupt_clear(int event);
-extern void pci_interrupt_enable(int event);
-extern void pci_interrupt_disable(int event);
+extern void fn_807c3d6c(int event, void (*handler)(), void *arg);
+extern void fn_807c3dec(int event);
+extern void fn_807c3e24(int event);
+extern void fn_807c3e5c(int event);
 extern void fn_807967b4();
 extern void fn_8079682c();
 
