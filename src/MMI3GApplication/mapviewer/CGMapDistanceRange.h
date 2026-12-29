@@ -8,13 +8,9 @@
 struct CGMapDistanceRange {
     enum { Unlimited = 0x7fffffff };
 
-    void set(int limit, int rounding, int divisor, int hasTenths, int unit)
+    CGMapDistanceRange(int limit, int rounding, int divisor, int hasTenths, int unit)
+        : m_limit(limit), m_rounding(rounding), m_divisor(divisor), m_hasTenths(hasTenths), m_unit(unit)
     {
-        m_limit = limit;
-        m_rounding = rounding;
-        m_divisor = divisor;
-        m_hasTenths = hasTenths;
-        m_unit = unit;
     }
 
     int m_limit;

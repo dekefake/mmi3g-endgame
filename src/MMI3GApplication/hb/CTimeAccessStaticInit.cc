@@ -1,31 +1,33 @@
-/* cflags: -gcc=3.4 -O3 -falign-functions=2 -falign-jumps=1 -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-regmove -fno-rerun-cse-after-loop -fno-gcse -fno-inline-functions -fno-builtin */
-#include "CIOSTraceName.h"
-
-class CTimeAccess {
+/* cflags: -gcc=sjlj -O3 -falign-functions=2 -falign-jumps=1 -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-regmove -fno-rerun-cse-after-loop -fno-gcse -fno-inline-functions -fno-builtin */
+/* asmtree-syms: _GLOBAL__D_timeAccess=0x08f57908 _GLOBAL__I_timeAccess=0x08f578ec _Z41__static_initialization_and_destruction_0ii=0x08f5783c _ZN11CTimeAccessC1ERKiS1_i=0x08f577d8 _ZN13CIOSTraceNameC1EPKc=0x08f588ec _ZN13CIOSTraceNameD1Ev=0x08f588fc _ZN14CIOSObjectLockD1Ev=0x08f56968 timeAccess=0x09d767e8 traceCTimeAccess=0x09d767e4 */
+class CIOSTraceName {
 public:
-    void construct(const int &interval, const int &tolerance, int limit) __asm__("FUN_08f577d8");
+    CIOSTraceName(const char *name);
+    ~CIOSTraceName();
+
+private:
+    const char *m_name;
 };
 
 class CIOSObjectLock {
 public:
-    void destroy() __asm__("FUN_08f56968");
+    ~CIOSObjectLock();
+
+private:
+    int m_data[6];
 };
 
-extern CIOSTraceName traceCTimeAccess __asm__("d_09d767e4");
-extern CTimeAccess timeAccess __asm__("d_09d767e8");
-extern CIOSObjectLock timeAccessLock __asm__("d_09d76804");
+class CTimeAccess {
+public:
+    CTimeAccess(const int &interval, const int &tolerance, int limit);
+    ~CTimeAccess() {}
+
+private:
+    int m_data[7];
+    CIOSObjectLock m_lock;
+};
+
 extern const char textCTimeAccess[] __asm__("s_0992f5bc");
 
-void staticInitCTimeAccess(int initialize, int priority) __asm__("FUN_08f5783c");
-
-void staticInitCTimeAccess(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        timeAccess.construct(50, 25, -1);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceCTimeAccess.set(textCTimeAccess);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceCTimeAccess.clear();
-    if (int now = priority == 0xffff && initialize == 0)
-        timeAccessLock.destroy();
-}
+CTimeAccess timeAccess(50, 25, -1);
+CIOSTraceName traceCTimeAccess(textCTimeAccess);

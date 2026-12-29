@@ -1,35 +1,23 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_streamInOperatorTrace=0x0832cb78 _GLOBAL__I_streamInOperatorTrace=0x0832cb5c _Z41__static_initialization_and_destruction_0ii=0x0832caa0 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN9CHBBinaryC1EP15CHBBinaryBuffer=0x08322db8 _ZN9CHBBinaryD1Ev=0x08322df4 emptyBinary=0x09cd8c98 streamInOperatorTrace=0x09cd8ca8 streamOutOperatorTrace=0x09cd8c9c */
+#include "CHBTraceInfo.h"
 
-class CHBBinary;
 class CHBBinaryBuffer;
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
 CHBBinaryBuffer *createBuffer(int size, int owned) __asm__("FUN_0832c1a4");
-void constructBinary(CHBBinary *binary, CHBBinaryBuffer *buffer) __asm__("FUN_08322db8");
-void destroyBinary(CHBBinary *binary) __asm__("FUN_08322df4");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
 
-extern const CHBTraceInfo traceStreamInOperator __asm__("d_09cd8ca8");
-extern const char textStreamInOperator[] __asm__("s_094897d4");
-extern const CHBTraceInfo traceStreamOutOperator __asm__("d_09cd8c9c");
-extern const char textStreamOutOperator[] __asm__("s_09489818");
-extern CHBBinary binary __asm__("d_09cd8c98");
+class CHBBinary {
+public:
+    CHBBinary(CHBBinaryBuffer *buffer);
+    ~CHBBinary();
 
-void staticInitHBBinaryData(int initialize, int priority) __asm__("FUN_0832caa0");
+private:
+    CHBBinaryBuffer *m_buffer;
+};
 
-void staticInitHBBinaryData(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceStreamInOperator, textStreamInOperator);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceStreamOutOperator, textStreamOutOperator);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructBinary(&binary, createBuffer(1, 1));
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyBinary(&binary);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceStreamOutOperator);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceStreamInOperator);
-}
+extern const char streamInOperatorTraceName[] __asm__("s_094897d4");
+extern const char streamOutOperatorTraceName[] __asm__("s_09489818");
+
+CHBTraceInfo streamInOperatorTrace(streamInOperatorTraceName);
+CHBTraceInfo streamOutOperatorTrace(streamOutOperatorTraceName);
+CHBBinary emptyBinary(createBuffer(1, 1));

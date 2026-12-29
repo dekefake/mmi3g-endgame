@@ -1,16 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CGRoadSignStringD1Ev=0x08077774 */
-#include "CHBTrace.h"
-
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_calculateSignTypeTrace=0x09358f48 _GLOBAL__I_calculateSignTypeTrace=0x09358f2c _Z41__static_initialization_and_destruction_0ii=0x0935763c _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN14CGRoadSignTextC1EPKc=0x08078040 _ZN16CGRoadSignStringD1Ev=0x08077774 _ZN18CGRoadSignTypeDataC2EsRK14CGRoadSignTextS2_=0x09357520 calculateSignTypeTrace=0x09d8b7d0 roadSignTypes=0x09d8ae58 */
+#include "CHBTraceInfo.h"
 
 class CGRoadSignText {
 public:
-    CGRoadSignText(const char *text) { assign(text); }
+    CGRoadSignText(const char *text);
     ~CGRoadSignText() {}
-    void assign(const char *text) __asm__("FUN_08078040");
 
+private:
     char *m_text;
 };
 
@@ -18,20 +15,25 @@ class CGRoadSignString {
 public:
     ~CGRoadSignString();
 
+private:
     char *m_text;
 };
 
-class CGRoadSignType {
+class CGRoadSignTypeData {
 public:
-    void set(short type, const CGRoadSignText &country, const CGRoadSignText &road) { construct(type, country, road); }
-    void construct(short type, const CGRoadSignText &country, const CGRoadSignText &road) __asm__("FUN_09357520");
+    CGRoadSignTypeData(short type, const CGRoadSignText &country, const CGRoadSignText &road);
 
+private:
     short m_type;
     CGRoadSignString m_country;
     CGRoadSignString m_road;
 };
 
-extern CGRoadSignType roadSignTypes[202] __asm__("d_09d8ae58");
+class CGRoadSignType : public CGRoadSignTypeData {
+public:
+    CGRoadSignType(short type, const CGRoadSignText &country, const CGRoadSignText &road) : CGRoadSignTypeData(type, country, road) {}
+};
+
 extern const char countryDE[] __asm__("s_09a15424");
 extern const char roadA[] __asm__("s_09a15428");
 extern const char roadB[] __asm__("s_09a1542c");
@@ -163,228 +165,211 @@ extern const char countryBH[] __asm__("s_09a15620");
 extern const char countryKW[] __asm__("s_09a15624");
 extern const char countryOM[] __asm__("s_09a15628");
 extern const char countryQA[] __asm__("s_09a1562c");
-extern const CHBTraceInfo traceGMapSignTypeCalculatorCalculateSignType __asm__("d_09d8b7d0");
-extern const char textGMapSignTypeCalculatorCalculateSignType[] __asm__("s_09a153e0");
 
-void staticInitCGRoadSignTypes(int initialize, int priority) __asm__("FUN_0935763c");
+extern const char calculateSignTypeTraceName[] __asm__("s_09a153e0");
 
-void staticInitCGRoadSignTypes(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceGMapSignTypeCalculatorCalculateSignType, textGMapSignTypeCalculatorCalculateSignType);
-    if (int now = priority == 0xffff && initialize == 1) {
-        roadSignTypes[0].set(65, countryDE, roadA);
-        roadSignTypes[1].set(66, countryDE, roadB);
-        roadSignTypes[2].set(67, countryDE, roadE);
-        roadSignTypes[3].set(68, countryBE, roadE);
-        roadSignTypes[4].set(69, countryBE, roadA);
-        roadSignTypes[5].set(70, countryBE, roadN);
-        roadSignTypes[6].set(77, countryGB, roadM);
-        roadSignTypes[7].set(78, countryGB, roadA);
-        roadSignTypes[8].set(32, countryGB, roadB);
-        roadSignTypes[9].set(82, countryIT, roadE);
-        roadSignTypes[10].set(83, countryIT, roadA);
-        roadSignTypes[11].set(84, countryIT, roadSS);
-        roadSignTypes[12].set(84, countryIT, roadSP);
-        roadSignTypes[13].set(79, countryFR, roadE);
-        roadSignTypes[14].set(80, countryFR, roadA);
-        roadSignTypes[15].set(81, countryFR, roadN);
-        roadSignTypes[16].set(66, countryFR, roadD);
-        roadSignTypes[17].set(85, countryLU, roadE);
-        roadSignTypes[18].set(86, countryLU, roadA);
-        roadSignTypes[19].set(87, countryLU, roadN);
-        roadSignTypes[20].set(88, countryNL, roadE);
-        roadSignTypes[21].set(89, countryNL, roadA);
-        roadSignTypes[22].set(90, countryNL, roadN);
-        roadSignTypes[23].set(97, countryAT, roadE);
-        roadSignTypes[24].set(98, countryAT, roadA);
-        roadSignTypes[25].set(99, countryAT, roadS);
-        roadSignTypes[26].set(100, countryAT, roadB);
-        roadSignTypes[27].set(101, countrySE, roadE);
-        roadSignTypes[28].set(102, countrySE, roadNone);
-        roadSignTypes[29].set(103, countryCH, roadE);
-        roadSignTypes[30].set(104, countryCH, roadA);
-        roadSignTypes[31].set(105, countryCH, roadN);
-        roadSignTypes[32].set(106, countryES, roadE);
-        roadSignTypes[33].set(107, countryES, roadA);
-        roadSignTypes[34].set(107, countryES, roadAP);
-        roadSignTypes[35].set(108, countryES, roadN);
-        roadSignTypes[36].set(109, countryPT, roadA);
-        roadSignTypes[37].set(110, countryPT, roadN);
-        roadSignTypes[38].set(111, countryPT, roadE);
-        roadSignTypes[39].set(32, countryPT, roadIC);
-        roadSignTypes[40].set(112, countryAD, roadCG);
-        roadSignTypes[41].set(113, countryAD, roadCS);
-        roadSignTypes[42].set(114, countryIE, roadM);
-        roadSignTypes[43].set(115, countryIE, roadN);
-        roadSignTypes[44].set(116, countryIE, roadR);
-        roadSignTypes[45].set(117, countryNO, roadE);
-        roadSignTypes[46].set(118, countryNO, roadNone);
-        roadSignTypes[47].set(119, countryNO, roadNone);
-        roadSignTypes[48].set(120, countryFI, roadE);
-        roadSignTypes[49].set(121, countryFI, roadNone);
-        roadSignTypes[50].set(122, countryFI, roadNone);
-        roadSignTypes[51].set(187, countryPL, roadE);
-        roadSignTypes[52].set(188, countryPL, roadA);
-        roadSignTypes[53].set(189, countryPL, roadS);
-        roadSignTypes[54].set(228, countryCZ, roadE);
-        roadSignTypes[55].set(246, countryCZ, roadD);
-        roadSignTypes[56].set(252, countryCZ, roadR);
-        roadSignTypes[57].set(166, countrySK, roadE);
-        roadSignTypes[58].set(168, countrySK, roadD);
-        roadSignTypes[59].set(169, countrySK, roadNone);
-        roadSignTypes[60].set(170, countrySI, roadE);
-        roadSignTypes[61].set(171, countrySI, roadA);
-        roadSignTypes[62].set(172, countrySI, roadH);
-        roadSignTypes[63].set(173, countryGR, roadE);
-        roadSignTypes[64].set(174, countryGR, roadNone);
-        roadSignTypes[65].set(175, countryHU, roadE);
-        roadSignTypes[66].set(176, countryHU, roadM);
-        roadSignTypes[67].set(177, countryHU, roadNone);
-        roadSignTypes[68].set(178, countryIS, roadNone);
-        roadSignTypes[69].set(179, countryIS, roadNone);
-        roadSignTypes[70].set(184, countryLT, roadE);
-        roadSignTypes[71].set(185, countryLT, roadA);
-        roadSignTypes[72].set(186, countryLT, roadNone);
-        roadSignTypes[73].set(180, countryEST, roadE);
-        roadSignTypes[74].set(181, countryEST, roadNone);
-        roadSignTypes[75].set(182, countryEST, roadNone);
-        roadSignTypes[76].set(183, countryEST, roadNone);
-        roadSignTypes[77].set(198, countryLV, roadE);
-        roadSignTypes[78].set(199, countryLV, roadA);
-        roadSignTypes[79].set(200, countryLV, roadP);
-        roadSignTypes[80].set(201, countryHR, roadE);
-        roadSignTypes[81].set(202, countryHR, roadA);
-        roadSignTypes[82].set(203, countryHR, roadNone);
-        roadSignTypes[83].set(257, countryRU, roadE);
-        roadSignTypes[84].set(258, countryRU, roadM);
-        roadSignTypes[85].set(259, countryRU, roadA);
-        roadSignTypes[86].set(260, countryRU, roadP);
-        roadSignTypes[87].set(261, countryRU, roadM);
-        roadSignTypes[88].set(262, countryRU, roadA);
-        roadSignTypes[89].set(263, countryRU, roadP);
-        roadSignTypes[90].set(1, countryBG, roadE);
-        roadSignTypes[91].set(2, countryBG, roadA);
-        roadSignTypes[92].set(3, countryBG, roadNone);
-        roadSignTypes[93].set(6, countryRO, roadE);
-        roadSignTypes[94].set(8, countryRO, roadA);
-        roadSignTypes[95].set(9, countryRO, roadDN);
-        roadSignTypes[96].set(14, countryBA, roadE);
-        roadSignTypes[97].set(15, countryBA, roadNone);
-        roadSignTypes[98].set(16, countryBA, roadM);
-        roadSignTypes[99].set(17, countryBA, roadR);
-        roadSignTypes[100].set(18, countryAL, roadE);
-        roadSignTypes[101].set(19, countryAL, roadA);
-        roadSignTypes[102].set(20, countryAL, roadSH);
-        roadSignTypes[103].set(23, countryMK, roadE);
-        roadSignTypes[104].set(24, countryMK, roadM);
-        roadSignTypes[105].set(26, countrySCG, roadE);
-        roadSignTypes[106].set(27, countrySCG, roadNone);
-        roadSignTypes[107].set(28, countrySCG, roadM);
-        roadSignTypes[108].set(29, countrySCG, roadR);
-        roadSignTypes[109].set(75, countryDK, roadE);
-        roadSignTypes[110].set(76, countryDK, roadNone);
-        roadSignTypes[111].set(48, countryUS, roadI);
-        roadSignTypes[112].set(49, countryUS, countryUS);
-        roadSignTypes[113].set(192, countryUS, roadRT);
-        roadSignTypes[114].set(193, countryUS, roadRT);
-        roadSignTypes[115].set(194, countryUS, roadRT);
-        roadSignTypes[116].set(195, countryUS, roadRT);
-        roadSignTypes[117].set(196, countryUS, roadSR);
-        roadSignTypes[118].set(197, countryUS, roadSR);
-        roadSignTypes[119].set(296, countryUS, countryAL);
-        roadSignTypes[120].set(279, countryUS, roadAK);
-        roadSignTypes[121].set(297, countryUS, roadAZ);
-        roadSignTypes[122].set(298, countryUS, roadAR);
-        roadSignTypes[123].set(312, countryUS, roadCA);
-        roadSignTypes[124].set(294, countryUS, roadCO);
-        roadSignTypes[125].set(283, countryUS, roadCT);
-        roadSignTypes[126].set(299, countryUS, roadDC);
-        roadSignTypes[127].set(300, countryUS, roadGA);
-        roadSignTypes[128].set(313, countryUS, roadHI);
-        roadSignTypes[129].set(301, countryUS, roadID);
-        roadSignTypes[130].set(284, countryUS, roadIL);
-        roadSignTypes[131].set(285, countryUS, roadIN);
-        roadSignTypes[132].set(272, countryUS, roadIA);
-        roadSignTypes[133].set(280, countryUS, roadKS);
-        roadSignTypes[134].set(273, countryUS, roadKY);
-        roadSignTypes[135].set(302, countryUS, roadLA);
-        roadSignTypes[136].set(50, countryUS, roadME);
-        roadSignTypes[137].set(286, countryUS, roadMD);
-        roadSignTypes[138].set(277, countryUS, roadM);
-        roadSignTypes[139].set(303, countryUS, roadMN);
-        roadSignTypes[140].set(274, countryUS, roadMS);
-        roadSignTypes[141].set(304, countryUS, roadMO);
-        roadSignTypes[142].set(288, countryUS, roadMT);
-        roadSignTypes[143].set(309, countryUS, roadNE);
-        roadSignTypes[144].set(305, countryUS, roadNV);
-        roadSignTypes[145].set(275, countryUS, roadNM);
-        roadSignTypes[146].set(278, countryUS, roadNC);
-        roadSignTypes[147].set(281, countryUS, roadND);
-        roadSignTypes[148].set(306, countryUS, roadOH);
-        roadSignTypes[149].set(276, countryUS, roadOK);
-        roadSignTypes[150].set(314, countryUS, roadOR);
-        roadSignTypes[151].set(310, countryUS, roadPA);
-        roadSignTypes[152].set(289, countryUS, roadRI);
-        roadSignTypes[153].set(290, countryUS, roadSC);
-        roadSignTypes[154].set(307, countryUS, roadSD);
-        roadSignTypes[155].set(308, countryUS, roadTN);
-        roadSignTypes[156].set(291, countryUS, roadTX);
-        roadSignTypes[157].set(315, countryUS, roadUT);
-        roadSignTypes[158].set(295, countryUS, roadVT);
-        roadSignTypes[159].set(316, countryUS, roadVA);
-        roadSignTypes[160].set(282, countryUS, roadWA);
-        roadSignTypes[161].set(292, countryUS, roadWV);
-        roadSignTypes[162].set(311, countryUS, roadWI);
-        roadSignTypes[163].set(293, countryUS, roadWY);
-        roadSignTypes[164].set(60, countryCDN, roadTCH);
-        roadSignTypes[165].set(72, countryCDN, roadHWY);
-        roadSignTypes[166].set(73, countryCDN, roadAUT);
-        roadSignTypes[167].set(55, countryZA, roadN);
-        roadSignTypes[168].set(56, countryZA, roadR);
-        roadSignTypes[169].set(57, countryZA, roadM);
-        roadSignTypes[170].set(48, countryLS, roadN);
-        roadSignTypes[171].set(48, countryNA, roadN);
-        roadSignTypes[172].set(48, countryBO, roadN);
-        roadSignTypes[173].set(55, countryRN, roadMR);
-        roadSignTypes[174].set(33, countryAU, roadNI);
-        roadSignTypes[175].set(35, countryAU, roadN);
-        roadSignTypes[176].set(36, countryAU, roadS);
-        roadSignTypes[177].set(37, countryAU, roadF);
-        roadSignTypes[178].set(38, countryAU, roadX);
-        roadSignTypes[179].set(40, countryAU, roadMI);
-        roadSignTypes[180].set(41, countryAU, roadM);
-        roadSignTypes[181].set(42, countryAU, roadAI);
-        roadSignTypes[182].set(43, countryAU, roadA);
-        roadSignTypes[183].set(45, countryAU, roadB);
-        roadSignTypes[184].set(46, countryAU, roadC);
-        roadSignTypes[185].set(47, countryAU, roadT);
-        roadSignTypes[186].set(322, countryNZ, roadS);
-        roadSignTypes[187].set(347, countrySG, roadS);
-        roadSignTypes[188].set(349, countryRN, roadS);
-        roadSignTypes[189].set(350, countryRN, roadS);
-        roadSignTypes[190].set(350, countryRN, roadE);
-        roadSignTypes[191].set(350, countryRN, roadAJ);
-        roadSignTypes[192].set(164, countryTW, roadA);
-        roadSignTypes[193].set(0, countryCQ, roadA);
-        roadSignTypes[194].set(160, countryHK, roadHWY);
-        roadSignTypes[195].set(48, countryMC, roadN);
-        roadSignTypes[196].set(336, countryAE, roadR);
-        roadSignTypes[197].set(338, countryBH, roadR);
-        roadSignTypes[198].set(339, countryKW, roadR);
-        roadSignTypes[199].set(340, countryOM, roadR);
-        roadSignTypes[200].set(341, countryQA, roadR);
-        roadSignTypes[201].set(343, roadSR, roadR);
-    }
-    if (int now = priority == 0xffff && initialize == 0) {
-        CGRoadSignType *type = roadSignTypes + 202;
-        for (;;) {
-            if (type == roadSignTypes)
-                break;
-            --type;
-            type->~CGRoadSignType();
-        }
-    }
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceGMapSignTypeCalculatorCalculateSignType);
-}
+CHBTraceInfo calculateSignTypeTrace(calculateSignTypeTraceName);
+CGRoadSignType roadSignTypes[] = {
+    CGRoadSignType(65, countryDE, roadA),
+    CGRoadSignType(66, countryDE, roadB),
+    CGRoadSignType(67, countryDE, roadE),
+    CGRoadSignType(68, countryBE, roadE),
+    CGRoadSignType(69, countryBE, roadA),
+    CGRoadSignType(70, countryBE, roadN),
+    CGRoadSignType(77, countryGB, roadM),
+    CGRoadSignType(78, countryGB, roadA),
+    CGRoadSignType(32, countryGB, roadB),
+    CGRoadSignType(82, countryIT, roadE),
+    CGRoadSignType(83, countryIT, roadA),
+    CGRoadSignType(84, countryIT, roadSS),
+    CGRoadSignType(84, countryIT, roadSP),
+    CGRoadSignType(79, countryFR, roadE),
+    CGRoadSignType(80, countryFR, roadA),
+    CGRoadSignType(81, countryFR, roadN),
+    CGRoadSignType(66, countryFR, roadD),
+    CGRoadSignType(85, countryLU, roadE),
+    CGRoadSignType(86, countryLU, roadA),
+    CGRoadSignType(87, countryLU, roadN),
+    CGRoadSignType(88, countryNL, roadE),
+    CGRoadSignType(89, countryNL, roadA),
+    CGRoadSignType(90, countryNL, roadN),
+    CGRoadSignType(97, countryAT, roadE),
+    CGRoadSignType(98, countryAT, roadA),
+    CGRoadSignType(99, countryAT, roadS),
+    CGRoadSignType(100, countryAT, roadB),
+    CGRoadSignType(101, countrySE, roadE),
+    CGRoadSignType(102, countrySE, roadNone),
+    CGRoadSignType(103, countryCH, roadE),
+    CGRoadSignType(104, countryCH, roadA),
+    CGRoadSignType(105, countryCH, roadN),
+    CGRoadSignType(106, countryES, roadE),
+    CGRoadSignType(107, countryES, roadA),
+    CGRoadSignType(107, countryES, roadAP),
+    CGRoadSignType(108, countryES, roadN),
+    CGRoadSignType(109, countryPT, roadA),
+    CGRoadSignType(110, countryPT, roadN),
+    CGRoadSignType(111, countryPT, roadE),
+    CGRoadSignType(32, countryPT, roadIC),
+    CGRoadSignType(112, countryAD, roadCG),
+    CGRoadSignType(113, countryAD, roadCS),
+    CGRoadSignType(114, countryIE, roadM),
+    CGRoadSignType(115, countryIE, roadN),
+    CGRoadSignType(116, countryIE, roadR),
+    CGRoadSignType(117, countryNO, roadE),
+    CGRoadSignType(118, countryNO, roadNone),
+    CGRoadSignType(119, countryNO, roadNone),
+    CGRoadSignType(120, countryFI, roadE),
+    CGRoadSignType(121, countryFI, roadNone),
+    CGRoadSignType(122, countryFI, roadNone),
+    CGRoadSignType(187, countryPL, roadE),
+    CGRoadSignType(188, countryPL, roadA),
+    CGRoadSignType(189, countryPL, roadS),
+    CGRoadSignType(228, countryCZ, roadE),
+    CGRoadSignType(246, countryCZ, roadD),
+    CGRoadSignType(252, countryCZ, roadR),
+    CGRoadSignType(166, countrySK, roadE),
+    CGRoadSignType(168, countrySK, roadD),
+    CGRoadSignType(169, countrySK, roadNone),
+    CGRoadSignType(170, countrySI, roadE),
+    CGRoadSignType(171, countrySI, roadA),
+    CGRoadSignType(172, countrySI, roadH),
+    CGRoadSignType(173, countryGR, roadE),
+    CGRoadSignType(174, countryGR, roadNone),
+    CGRoadSignType(175, countryHU, roadE),
+    CGRoadSignType(176, countryHU, roadM),
+    CGRoadSignType(177, countryHU, roadNone),
+    CGRoadSignType(178, countryIS, roadNone),
+    CGRoadSignType(179, countryIS, roadNone),
+    CGRoadSignType(184, countryLT, roadE),
+    CGRoadSignType(185, countryLT, roadA),
+    CGRoadSignType(186, countryLT, roadNone),
+    CGRoadSignType(180, countryEST, roadE),
+    CGRoadSignType(181, countryEST, roadNone),
+    CGRoadSignType(182, countryEST, roadNone),
+    CGRoadSignType(183, countryEST, roadNone),
+    CGRoadSignType(198, countryLV, roadE),
+    CGRoadSignType(199, countryLV, roadA),
+    CGRoadSignType(200, countryLV, roadP),
+    CGRoadSignType(201, countryHR, roadE),
+    CGRoadSignType(202, countryHR, roadA),
+    CGRoadSignType(203, countryHR, roadNone),
+    CGRoadSignType(257, countryRU, roadE),
+    CGRoadSignType(258, countryRU, roadM),
+    CGRoadSignType(259, countryRU, roadA),
+    CGRoadSignType(260, countryRU, roadP),
+    CGRoadSignType(261, countryRU, roadM),
+    CGRoadSignType(262, countryRU, roadA),
+    CGRoadSignType(263, countryRU, roadP),
+    CGRoadSignType(1, countryBG, roadE),
+    CGRoadSignType(2, countryBG, roadA),
+    CGRoadSignType(3, countryBG, roadNone),
+    CGRoadSignType(6, countryRO, roadE),
+    CGRoadSignType(8, countryRO, roadA),
+    CGRoadSignType(9, countryRO, roadDN),
+    CGRoadSignType(14, countryBA, roadE),
+    CGRoadSignType(15, countryBA, roadNone),
+    CGRoadSignType(16, countryBA, roadM),
+    CGRoadSignType(17, countryBA, roadR),
+    CGRoadSignType(18, countryAL, roadE),
+    CGRoadSignType(19, countryAL, roadA),
+    CGRoadSignType(20, countryAL, roadSH),
+    CGRoadSignType(23, countryMK, roadE),
+    CGRoadSignType(24, countryMK, roadM),
+    CGRoadSignType(26, countrySCG, roadE),
+    CGRoadSignType(27, countrySCG, roadNone),
+    CGRoadSignType(28, countrySCG, roadM),
+    CGRoadSignType(29, countrySCG, roadR),
+    CGRoadSignType(75, countryDK, roadE),
+    CGRoadSignType(76, countryDK, roadNone),
+    CGRoadSignType(48, countryUS, roadI),
+    CGRoadSignType(49, countryUS, countryUS),
+    CGRoadSignType(192, countryUS, roadRT),
+    CGRoadSignType(193, countryUS, roadRT),
+    CGRoadSignType(194, countryUS, roadRT),
+    CGRoadSignType(195, countryUS, roadRT),
+    CGRoadSignType(196, countryUS, roadSR),
+    CGRoadSignType(197, countryUS, roadSR),
+    CGRoadSignType(296, countryUS, countryAL),
+    CGRoadSignType(279, countryUS, roadAK),
+    CGRoadSignType(297, countryUS, roadAZ),
+    CGRoadSignType(298, countryUS, roadAR),
+    CGRoadSignType(312, countryUS, roadCA),
+    CGRoadSignType(294, countryUS, roadCO),
+    CGRoadSignType(283, countryUS, roadCT),
+    CGRoadSignType(299, countryUS, roadDC),
+    CGRoadSignType(300, countryUS, roadGA),
+    CGRoadSignType(313, countryUS, roadHI),
+    CGRoadSignType(301, countryUS, roadID),
+    CGRoadSignType(284, countryUS, roadIL),
+    CGRoadSignType(285, countryUS, roadIN),
+    CGRoadSignType(272, countryUS, roadIA),
+    CGRoadSignType(280, countryUS, roadKS),
+    CGRoadSignType(273, countryUS, roadKY),
+    CGRoadSignType(302, countryUS, roadLA),
+    CGRoadSignType(50, countryUS, roadME),
+    CGRoadSignType(286, countryUS, roadMD),
+    CGRoadSignType(277, countryUS, roadM),
+    CGRoadSignType(303, countryUS, roadMN),
+    CGRoadSignType(274, countryUS, roadMS),
+    CGRoadSignType(304, countryUS, roadMO),
+    CGRoadSignType(288, countryUS, roadMT),
+    CGRoadSignType(309, countryUS, roadNE),
+    CGRoadSignType(305, countryUS, roadNV),
+    CGRoadSignType(275, countryUS, roadNM),
+    CGRoadSignType(278, countryUS, roadNC),
+    CGRoadSignType(281, countryUS, roadND),
+    CGRoadSignType(306, countryUS, roadOH),
+    CGRoadSignType(276, countryUS, roadOK),
+    CGRoadSignType(314, countryUS, roadOR),
+    CGRoadSignType(310, countryUS, roadPA),
+    CGRoadSignType(289, countryUS, roadRI),
+    CGRoadSignType(290, countryUS, roadSC),
+    CGRoadSignType(307, countryUS, roadSD),
+    CGRoadSignType(308, countryUS, roadTN),
+    CGRoadSignType(291, countryUS, roadTX),
+    CGRoadSignType(315, countryUS, roadUT),
+    CGRoadSignType(295, countryUS, roadVT),
+    CGRoadSignType(316, countryUS, roadVA),
+    CGRoadSignType(282, countryUS, roadWA),
+    CGRoadSignType(292, countryUS, roadWV),
+    CGRoadSignType(311, countryUS, roadWI),
+    CGRoadSignType(293, countryUS, roadWY),
+    CGRoadSignType(60, countryCDN, roadTCH),
+    CGRoadSignType(72, countryCDN, roadHWY),
+    CGRoadSignType(73, countryCDN, roadAUT),
+    CGRoadSignType(55, countryZA, roadN),
+    CGRoadSignType(56, countryZA, roadR),
+    CGRoadSignType(57, countryZA, roadM),
+    CGRoadSignType(48, countryLS, roadN),
+    CGRoadSignType(48, countryNA, roadN),
+    CGRoadSignType(48, countryBO, roadN),
+    CGRoadSignType(55, countryRN, roadMR),
+    CGRoadSignType(33, countryAU, roadNI),
+    CGRoadSignType(35, countryAU, roadN),
+    CGRoadSignType(36, countryAU, roadS),
+    CGRoadSignType(37, countryAU, roadF),
+    CGRoadSignType(38, countryAU, roadX),
+    CGRoadSignType(40, countryAU, roadMI),
+    CGRoadSignType(41, countryAU, roadM),
+    CGRoadSignType(42, countryAU, roadAI),
+    CGRoadSignType(43, countryAU, roadA),
+    CGRoadSignType(45, countryAU, roadB),
+    CGRoadSignType(46, countryAU, roadC),
+    CGRoadSignType(47, countryAU, roadT),
+    CGRoadSignType(322, countryNZ, roadS),
+    CGRoadSignType(347, countrySG, roadS),
+    CGRoadSignType(349, countryRN, roadS),
+    CGRoadSignType(350, countryRN, roadS),
+    CGRoadSignType(350, countryRN, roadE),
+    CGRoadSignType(350, countryRN, roadAJ),
+    CGRoadSignType(164, countryTW, roadA),
+    CGRoadSignType(0, countryCQ, roadA),
+    CGRoadSignType(160, countryHK, roadHWY),
+    CGRoadSignType(48, countryMC, roadN),
+    CGRoadSignType(336, countryAE, roadR),
+    CGRoadSignType(338, countryBH, roadR),
+    CGRoadSignType(339, countryKW, roadR),
+    CGRoadSignType(340, countryOM, roadR),
+    CGRoadSignType(341, countryQA, roadR),
+    CGRoadSignType(343, roadSR, roadR),
+};

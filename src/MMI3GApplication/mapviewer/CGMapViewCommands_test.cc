@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN15CGMapViewValuesC1Ev=0x08d2e414 _ZN15CGMapViewValuesD1Ev=0x08d2c184 */
 #pragma interface
 #include "CGMapViewCommands.h"
+#include "CGRouteBrowserData.h"
 
 extern CMapViewerRequest triggerTestRequest __asm__("d_09d0dbc4");
 extern const CMapViewerParameter triggerTestRoleName __asm__("d_09d0dbb4");
@@ -36,7 +37,7 @@ extern const CMapViewerParameter routeBrowserRequestZoomToRoutesResetOtherAttrib
 extern const CMapViewerParameter routeBrowserRequestZoomToRoutesFromCar __asm__("d_09d0d8e4");
 extern const CMapViewerParameter routeBrowserRequestZoomToRoutesAutoUpdate __asm__("d_09d0d8d4");
 extern const CMapViewerResult routeBrowserRequestZoomToRoutesResult __asm__("d_09d0d8cc");
-extern const CGMapViewFeatures testFeatures __asm__("d_09d0ec08");
+extern CGRouteBrowserData routeBrowserData __asm__("d_09d0ebb0");
 
 int handleTriggerTest() __asm__("FUN_08d43268");
 
@@ -150,7 +151,7 @@ int handleRouteBrowserRequestSetRouteAttributes()
     routeBrowserRequestSetRouteAttributesRequest.argument(routeBrowserRequestSetRouteAttributesAutoUpdate, isUpdated);
     CGMapViewProxy *view = CGMapViewProxy::find(roleName.c_str());
     if (view) {
-        view->setRouteAttributes(testFeatures, isReset != 0, isFromCar != 0, isUpdated != 0);
+        view->setRouteAttributes((const CGMapViewFeatures &)routeBrowserData.m_testDescriptors, isReset != 0, isFromCar != 0, isUpdated != 0);
         routeBrowserRequestSetRouteAttributesRequest.setResult(routeBrowserRequestSetRouteAttributesResult, CHBString(textOk));
     } else {
         routeBrowserRequestSetRouteAttributesRequest.setResult(routeBrowserRequestSetRouteAttributesResult, CHBString(textWrongRoleName));
@@ -172,7 +173,7 @@ int handleRouteBrowserRequestZoomToRoutes()
     routeBrowserRequestZoomToRoutesRequest.argument(routeBrowserRequestZoomToRoutesAutoUpdate, isUpdated);
     CGMapViewProxy *view = CGMapViewProxy::find(roleName.c_str());
     if (view) {
-        view->zoomToRoutes(testFeatures, isReset != 0, isFromCar != 0, isUpdated != 0);
+        view->zoomToRoutes((const CGMapViewFeatures &)routeBrowserData.m_testDescriptors, isReset != 0, isFromCar != 0, isUpdated != 0);
         routeBrowserRequestZoomToRoutesRequest.setResult(routeBrowserRequestZoomToRoutesResult, CHBString(textOk));
     } else {
         routeBrowserRequestZoomToRoutesRequest.setResult(routeBrowserRequestZoomToRoutesResult, CHBString(textWrongRoleName));

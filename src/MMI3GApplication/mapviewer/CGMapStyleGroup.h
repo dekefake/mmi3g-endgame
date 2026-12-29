@@ -23,7 +23,7 @@ struct CGMapStyleEntry {
 
 class CGMapStyleGroup {
 public:
-    void construct() __asm__("FUN_09336a00");
+    CGMapStyleGroup();
 
     char m_head[96];
     CGMapStyleEntry m_entries[2];

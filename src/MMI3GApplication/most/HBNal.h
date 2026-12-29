@@ -78,15 +78,38 @@ struct CGNalMessage {
     int m_retries;
 };
 
+class CGNalNetStatus {
+public:
+    int state() const { return m_state; }
+
+private:
+    int m_0[6];
+    int m_state;
+};
+
 class CGNalNetServices {
 public:
+    CGNalNetServices();
+    ~CGNalNetServices();
     int send(const CGNalMessage &message) __asm__("FUN_093c7d7c");
     int setExclusiveMode(int isExclusive) __asm__("FUN_093c7d4c");
     int deleteAll() __asm__("FUN_093c7b10");
+    const CGNalNetStatus &status() const { return m_status; }
+    unsigned char nodePosition() const { return m_nodePosition; }
+
+private:
+    int m_0[1023];
+    CGNalNetStatus m_status;
+    int m_4120[21];
+    unsigned char m_4204;
+    unsigned char m_nodePosition;
+    int m_4208[64];
 };
 
 class CGNalMutex {
 public:
+    CGNalMutex(int count = 1, int flags = 0);
+    ~CGNalMutex();
     void lock() __asm__("FUN_0807c6b4");
     void unlock() __asm__("FUN_0807c6cc");
 

@@ -1,117 +1,53 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* asmtree-syms: _25DMapString=0x09d8a62c _GLOBAL__D__25DMapString=0x09326760 _GLOBAL__I__25DMapString=0x09326744 _Z41__static_initialization_and_destruction_0ii=0x09326478 _ZGVN11CScreenRectIiE4nullE=0x09d0f290 _ZN11CGTileCacheC1Ev=0x09323268 _ZN11CScreenRectIiE4nullE=0x09d0f298 _ZN11CScreenRectIiEC1Ev=0x080bbd60 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 copyTexImageTrace=0x09d8a654 createBufferTexturesTrace=0x09d8a6a8 doRenderTrace=0x09d8a66c getBorderSizeTrace=0x09d8a63c getFreeBufferTextureTrace=0x09d8a630 getTexTileTrace=0x09d8a648 initTrace=0x09d8a6b4 refreshTrace=0x09d8a678 renderTilesTrace=0x09d8a660 renderTrace=0x09d8a69c setRasterTrace=0x09d8a690 tileCache=0x09d8a60c tileTimeout=0x09d8a624 updateTrace=0x09d8a684 */
 #include "CHBString.h"
-#include "CHBTrace.h"
-#include "CGStaticPoints.h"
+#include "CHBTraceInfo.h"
+#include "CGSharedStatics.h"
 
-class CGTileCache;
+class CGTileTimeout {
+public:
+    CGTileTimeout(int seconds, int nanoseconds) : m_seconds(seconds), m_nanoseconds(nanoseconds) {}
 
-struct CGTileTimeout {
+private:
     int m_seconds;
     int m_nanoseconds;
 };
 
-void constructString(CHBString *string, const char *text) __asm__("FUN_08078040");
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructTileCache(CGTileCache *cache) __asm__("FUN_09323268");
-void constructNullRect(CGNullRect *rect) __asm__("FUN_080bbd60");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void destroyString(CHBString *string) __asm__("FUN_08077774");
+class CGTileCache {
+public:
+    CGTileCache();
 
-extern CHBString string25DMap __asm__("d_09d8a62c");
-extern const char text25DMap[] __asm__("s_09a0e7e8");
-extern const CHBTraceInfo traceInit __asm__("d_09d8a6b4");
-extern const char textInit[] __asm__("s_09a0e7f0");
-extern const CHBTraceInfo traceCreateBufferTextures __asm__("d_09d8a6a8");
-extern const char textCreateBufferTextures[] __asm__("s_09a0e820");
-extern const CHBTraceInfo traceRender __asm__("d_09d8a69c");
-extern const char textRender[] __asm__("s_09a0e860");
-extern const CHBTraceInfo traceSetRaster __asm__("d_09d8a690");
-extern const char textSetRaster[] __asm__("s_09a0e894");
-extern const CHBTraceInfo traceUpdate __asm__("d_09d8a684");
-extern const char textUpdate[] __asm__("s_09a0e8c8");
-extern const CHBTraceInfo traceRefresh __asm__("d_09d8a678");
-extern const char textRefresh[] __asm__("s_09a0e8fc");
-extern const CHBTraceInfo traceDoRender __asm__("d_09d8a66c");
-extern const char textDoRender[] __asm__("s_09a0e930");
-extern const CHBTraceInfo traceRenderTiles __asm__("d_09d8a660");
-extern const char textRenderTiles[] __asm__("s_09a0e964");
-extern const CHBTraceInfo traceCopyTexImage __asm__("d_09d8a654");
-extern const char textCopyTexImage[] __asm__("s_09a0e99c");
-extern const CHBTraceInfo traceGetTexTile __asm__("d_09d8a648");
-extern const char textGetTexTile[] __asm__("s_09a0e9d4");
-extern const CHBTraceInfo traceGetBorderSize __asm__("d_09d8a63c");
-extern const char textGetBorderSize[] __asm__("s_09a0ea0c");
-extern const CHBTraceInfo traceGetFreeBufferTexture __asm__("d_09d8a630");
-extern const char textGetFreeBufferTexture[] __asm__("s_09a0ea44");
-extern CGTileTimeout tileTimeout __asm__("d_09d8a624");
-extern CGTileCache tileCache __asm__("d_09d8a60c");
+private:
+    int m_data[6];
+};
 
-void staticInitGTexTileRenderer(int initialize, int priority) __asm__("FUN_09326478");
+extern const char _25DMapText[] __asm__("s_09a0e7e8");
+extern const char initTraceName[] __asm__("s_09a0e7f0");
+extern const char createBufferTexturesTraceName[] __asm__("s_09a0e820");
+extern const char renderTraceName[] __asm__("s_09a0e860");
+extern const char setRasterTraceName[] __asm__("s_09a0e894");
+extern const char updateTraceName[] __asm__("s_09a0e8c8");
+extern const char refreshTraceName[] __asm__("s_09a0e8fc");
+extern const char doRenderTraceName[] __asm__("s_09a0e930");
+extern const char renderTilesTraceName[] __asm__("s_09a0e964");
+extern const char copyTexImageTraceName[] __asm__("s_09a0e99c");
+extern const char getTexTileTraceName[] __asm__("s_09a0e9d4");
+extern const char getBorderSizeTraceName[] __asm__("s_09a0ea0c");
+extern const char getFreeBufferTextureTraceName[] __asm__("s_09a0ea44");
 
-void staticInitGTexTileRenderer(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        constructString(&string25DMap, text25DMap);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceInit, textInit);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCreateBufferTextures, textCreateBufferTextures);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRender, textRender);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceSetRaster, textSetRaster);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceUpdate, textUpdate);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRefresh, textRefresh);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceDoRender, textDoRender);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRenderTiles, textRenderTiles);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCopyTexImage, textCopyTexImage);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceGetTexTile, textGetTexTile);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceGetBorderSize, textGetBorderSize);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceGetFreeBufferTexture, textGetFreeBufferTexture);
-    if (int now = priority == 0xffff && initialize == 1) {
-        tileTimeout.m_seconds = 0;
-        tileTimeout.m_nanoseconds = 900000000;
-    }
-    if (int now = priority == 0xffff && initialize == 1)
-        constructTileCache(&tileCache);
-    if (int now = priority == 0xffff && initialize == 1)
-        if (++nullRectGuard == 1) {
-            constructNullRect(&nullRect);
-        }
-    if (int now = priority == 0xffff && initialize == 0)
-        --nullRectGuard;
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceGetFreeBufferTexture);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceGetBorderSize);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceGetTexTile);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCopyTexImage);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRenderTiles);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceDoRender);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRefresh);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceUpdate);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceSetRaster);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRender);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCreateBufferTextures);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceInit);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyString(&string25DMap);
-}
+CHBString _25DMapString(_25DMapText);
+CHBTraceInfo initTrace(initTraceName);
+CHBTraceInfo createBufferTexturesTrace(createBufferTexturesTraceName);
+CHBTraceInfo renderTrace(renderTraceName);
+CHBTraceInfo setRasterTrace(setRasterTraceName);
+CHBTraceInfo updateTrace(updateTraceName);
+CHBTraceInfo refreshTrace(refreshTraceName);
+CHBTraceInfo doRenderTrace(doRenderTraceName);
+CHBTraceInfo renderTilesTrace(renderTilesTraceName);
+CHBTraceInfo copyTexImageTrace(copyTexImageTraceName);
+CHBTraceInfo getTexTileTrace(getTexTileTraceName);
+CHBTraceInfo getBorderSizeTrace(getBorderSizeTraceName);
+CHBTraceInfo getFreeBufferTextureTrace(getFreeBufferTextureTraceName);
+CGTileTimeout tileTimeout(0, 900000000);
+CGTileCache tileCache;
+template const CScreenRect<int> CScreenRect<int>::null;
