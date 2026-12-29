@@ -2,7 +2,7 @@
 #include "storeaccess.h"
 #include "download.h"
 
-void DownloadNotify() __asm__("FUN_08a1e608");
+void DownloadNotify(DownloadManager *m) __asm__("FUN_08a1e608");
 void DownloadClear() __asm__("FUN_08a1e624");
 void DownloadSetState() __asm__("FUN_08a1e6d8");
 int DownloadOpenFile() __asm__("FUN_08a1e744");
@@ -195,4 +195,10 @@ int DownloadFlush(DownloadManager *m, int id, int max)
 	}
 	STORE_UNLOCK(m->store, id);
 	return done;
+}
+
+void DownloadNotify(DownloadManager *m)
+{
+	if (m->notify)
+		m->notify(m);
 }

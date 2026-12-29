@@ -1,7 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 */
 
-struct conv { unsigned fl:2; unsigned r:30; int src; int pos; int (*f3)(); int x4; int (*f5)(); int x6, x7; int arg; int cv; int x10; int out; int olen; int ipos; };
+struct conv { unsigned fl:2; unsigned r:30; int src; int pos; int (*f3)(); void (*f4)(); int (*f5)(); int (*f6)(); int (*f7)(); int arg; int cv; int x10; int out; int olen; int ipos; };
 
 extern int streamIsComplete() __asm__("FUN_08a70cd4");
 extern int handleNew() __asm__("FUN_08b04a9c");
@@ -12,6 +12,9 @@ extern int FUN_08b06acc();
 extern void handleUnlock() __asm__("FUN_08b03ea8");
 extern void FUN_08a72050();
 int readerStatus() __asm__("FUN_08a72340");
+void readerClose() __asm__("FUN_08a723b0");
+int readerStart() __asm__("FUN_08a723ca");
+int readerFinish() __asm__("FUN_08a723e6");
 int streamClone() __asm__("FUN_08a720bc");
 
 int readerStatus(struct conv *c)
@@ -49,4 +52,19 @@ int streamClone(int u, int **h, int *out)
 	handleUnlock(*out);
 	if (!ok) { FUN_08a72050(*out); *out = 0; return -6; }
 	return 0;
+}
+
+void readerClose(struct conv *c)
+{
+	if (c->f4) c->f4(c);
+}
+
+int readerStart(struct conv *c)
+{
+	return c->f6 ? c->f6(c) : 1;
+}
+
+int readerFinish(struct conv *c)
+{
+	return c->f7 ? c->f7(c) : 1;
 }
