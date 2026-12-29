@@ -1,20 +1,18 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV10CValueBase=0x09a31388 _ZN6SGTimeC1Ev=0x085541bc _ZN10SGTimeBaseC2EPKci=0x0806f134 _ZTV6SGTime=0x0955b1e0 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV10CValueBase=0x09a31388 _ZN6SGTimeC1Ev=0x085541bc _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZTV6SGTime=0x0955b1e0 */
 #pragma interface
+
+#include "CHBStubBase.h"
 
 struct CValueBase {
     CValueBase() {}
     virtual ~CValueBase();
 };
 extern const char s_SGTimeName[] __asm__("s_0955b254");
-struct SGTimeBase {
-    SGTimeBase(const char *n, int k);
-    virtual ~SGTimeBase();
-};
-struct SGTime : SGTimeBase {
+struct SGTime : CHBStubBase {
     SGTime();
     virtual ~SGTime();
-    char m_pad4[112];
+    char m_pad108[8];
     CValueBase m_116;
     char m_pad120[76];
     int m_196;
@@ -31,6 +29,6 @@ struct SGTime : SGTimeBase {
     int m_240;
 };
 
-SGTime::SGTime() : SGTimeBase(s_SGTimeName, 21), m_196(0), m_200(0), m_204(0), m_208(0), m_212(0), m_216(0), m_220(0), m_224(0), m_228(0), m_232(0), m_236(0), m_240(0)
+SGTime::SGTime() : CHBStubBase(s_SGTimeName, 21), m_196(0), m_200(0), m_204(0), m_208(0), m_212(0), m_216(0), m_220(0), m_224(0), m_228(0), m_232(0), m_236(0), m_240(0)
 {
 }

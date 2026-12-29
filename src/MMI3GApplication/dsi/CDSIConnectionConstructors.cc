@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZTV17CDSIChannelThread=0x095d5db0 _ZN17CDSIChannelThreadC1ERK15SDSIChannelInfo=0x087017f0 _ZN11CHBIOStreamC2Ev=0x08095a50 _ZTV25CDSISocketChannelIOStream=0x095d6890 _ZN25CDSISocketChannelIOStreamC1Ei=0x0870316c _ZN10CHBServiceC2EPKci=0x0806f134 _ZTV11CDSIService=0x095d69f8 _ZN11CDSIServiceC2Ev=0x08703450 */
+/* asmtree-syms: _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZTV17CDSIChannelThread=0x095d5db0 _ZN17CDSIChannelThreadC1ERK15SDSIChannelInfo=0x087017f0 _ZN11CHBIOStreamC2Ev=0x08095a50 _ZTV25CDSISocketChannelIOStream=0x095d6890 _ZN25CDSISocketChannelIOStreamC1Ei=0x0870316c _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZTV11CDSIService=0x095d69f8 _ZN11CDSIServiceC2Ev=0x08703450 */
 #pragma interface
+
+#include "CHBStubBase.h"
 
 extern const char dsiServiceName[] __asm__("s_095d6a20");
 
@@ -60,13 +62,7 @@ private:
     int m_socket;
 };
 
-class CHBService {
-public:
-    CHBService(const char *name, int version);
-    virtual ~CHBService();
-};
-
-class CDSIService : public CHBService {
+class CDSIService : public CHBStubBase {
 public:
     CDSIService();
     virtual ~CDSIService();
@@ -80,6 +76,6 @@ CDSISocketChannelIOStream::CDSISocketChannelIOStream(int socket) : m_socket(sock
 {
 }
 
-CDSIService::CDSIService() : CHBService(dsiServiceName, 2)
+CDSIService::CDSIService() : CHBStubBase(dsiServiceName, 2)
 {
 }

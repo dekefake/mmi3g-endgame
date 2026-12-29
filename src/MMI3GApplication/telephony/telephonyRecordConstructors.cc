@@ -1,16 +1,14 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV10CValueBase=0x09a31388 _ZN16CSGTelephonyStubC1Ev=0x0846c488 _ZN20CSGTelephonyStubBaseC2EPKci=0x0806f134 _ZTV16CSGTelephonyStub=0x0951d708 _ZN22CSGTelephonyStubField1C1Ev=0x08073e7c _ZN22CSGTelephonyStubField2C1Ev=0x08085636 _ZN22CSGTelephonyStubField3C1Ev=0x08414084 _ZN22CSGTelephonyStubField4C1Ev=0x08414b24 _ZN22CSGTelephonyStubField5C1Ev=0x0846b924 _ZN22CSGTelephonyStubField6C1Ev=0x0846b9c0 _ZN22CSGTelephonyStubField7C1Ev=0x08f7e2e8 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV10CValueBase=0x09a31388 _ZN16CSGTelephonyStubC1Ev=0x0846c488 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZTV16CSGTelephonyStub=0x0951d708 _ZN22CSGTelephonyStubField1C1Ev=0x08073e7c _ZN22CSGTelephonyStubField2C1Ev=0x08085636 _ZN22CSGTelephonyStubField3C1Ev=0x08414084 _ZN22CSGTelephonyStubField4C1Ev=0x08414b24 _ZN22CSGTelephonyStubField5C1Ev=0x0846b924 _ZN22CSGTelephonyStubField6C1Ev=0x0846b9c0 _ZN22CSGTelephonyStubField7C1Ev=0x08f7e2e8 */
 #pragma interface
+
+#include "CHBStubBase.h"
 
 struct CValueBase {
     CValueBase() {}
     virtual ~CValueBase();
 };
 extern const char s_CSGTelephonyStubName[] __asm__("s_0951d890");
-struct CSGTelephonyStubBase {
-    CSGTelephonyStubBase(const char *n, int k);
-    virtual ~CSGTelephonyStubBase();
-};
 struct CSGTelephonyStubField1 {
     CSGTelephonyStubField1();
     char m_[16];
@@ -39,10 +37,9 @@ struct CSGTelephonyStubField7 {
     CSGTelephonyStubField7();
     char m_[44];
 };
-struct CSGTelephonyStub : CSGTelephonyStubBase {
+struct CSGTelephonyStub : CHBStubBase {
     CSGTelephonyStub();
     virtual ~CSGTelephonyStub();
-    char m_pad4[104];
     CSGTelephonyStubField2 m_108;
     CValueBase m_156;
     char m_pad160[12];
@@ -98,6 +95,6 @@ struct CSGTelephonyStub : CSGTelephonyStubBase {
     int m_712;
 };
 
-CSGTelephonyStub::CSGTelephonyStub() : CSGTelephonyStubBase(s_CSGTelephonyStubName, 84), m_580(0), m_584(0), m_588(0), m_592(0), m_596(0), m_600(0), m_604(0), m_608(0), m_612(0), m_616(0), m_620(0), m_624(0), m_628(0), m_632(0), m_636(0), m_640(0), m_644(0), m_648(0), m_652(0), m_656(0), m_660(0), m_664(0), m_668(0), m_672(0), m_676(0), m_680(0), m_684(0), m_688(0), m_692(0), m_696(0), m_700(0), m_704(0), m_708(0), m_712(0)
+CSGTelephonyStub::CSGTelephonyStub() : CHBStubBase(s_CSGTelephonyStubName, 84), m_580(0), m_584(0), m_588(0), m_592(0), m_596(0), m_600(0), m_604(0), m_608(0), m_612(0), m_616(0), m_620(0), m_624(0), m_628(0), m_632(0), m_636(0), m_640(0), m_644(0), m_648(0), m_652(0), m_656(0), m_660(0), m_664(0), m_668(0), m_672(0), m_676(0), m_680(0), m_684(0), m_688(0), m_692(0), m_696(0), m_700(0), m_704(0), m_708(0), m_712(0)
 {
 }

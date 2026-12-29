@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBProxyC2EPKci=0x0806f134 _ZN16CSGBrowserWindowC1Ev=0x08f66b88 _ZN19CSGBrowserSelectionC1Ev=0x08f66bda _ZN14CSGBrowserPageC1ERKS_=0x08f6b26c _ZN10CSGBrowserC1Ev=0x08f688fc _ZTV10CSGBrowser=0x09930df8 */
+/* asmtree-syms: _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN16CSGBrowserWindowC1Ev=0x08f66b88 _ZN19CSGBrowserSelectionC1Ev=0x08f66bda _ZN14CSGBrowserPageC1ERKS_=0x08f6b26c _ZN10CSGBrowserC1Ev=0x08f688fc _ZTV10CSGBrowser=0x09930df8 */
 #pragma interface "CSGBrowser.cc"
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 struct CSGBrowserWindow {
     CSGBrowserWindow();
@@ -57,16 +58,7 @@ CSGBrowserPage::CSGBrowserPage(const CSGBrowserPage &other)
     m_68 = other.m_68;
 }
 
-class CHBProxy {
-public:
-    CHBProxy(const char *interfaceName, int messageCount);
-    virtual ~CHBProxy();
-
-private:
-    int m_4[26];
-};
-
-class CSGBrowser : public CHBProxy {
+class CSGBrowser : public CHBStubBase {
 public:
     CSGBrowser();
     virtual ~CSGBrowser();
@@ -80,6 +72,6 @@ private:
 
 extern const char browserInterface[] __asm__("s_09930f44");
 
-CSGBrowser::CSGBrowser() : CHBProxy(browserInterface, 58), m_windowState(0), m_selectionState(0)
+CSGBrowser::CSGBrowser() : CHBStubBase(browserInterface, 58), m_windowState(0), m_selectionState(0)
 {
 }

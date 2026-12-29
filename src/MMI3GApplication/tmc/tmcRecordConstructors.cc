@@ -1,16 +1,14 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV10CValueBase=0x09a31388 _ZN11SGTmcWndCmdC1Ev=0x080ed690 _ZN15SGTmcWndCmdBaseC2EPKci=0x0806f134 _ZTV11SGTmcWndCmd=0x093e66c4 _ZN17SGTmcWndCmdField1C1Ev=0x080d4244 _ZN17SGTmcWndCmdField2C1Ev=0x080e3b00 _ZN11CTmcRecord2C1Ev=0x080f814c _ZN17CTmcRecord2Field1C1Ev=0x080f7f98 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV10CValueBase=0x09a31388 _ZN11SGTmcWndCmdC1Ev=0x080ed690 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZTV11SGTmcWndCmd=0x093e66c4 _ZN17SGTmcWndCmdField1C1Ev=0x080d4244 _ZN17SGTmcWndCmdField2C1Ev=0x080e3b00 _ZN11CTmcRecord2C1Ev=0x080f814c _ZN17CTmcRecord2Field1C1Ev=0x080f7f98 */
 #pragma interface
+
+#include "CHBStubBase.h"
 
 struct CValueBase {
     CValueBase() {}
     virtual ~CValueBase();
 };
 extern const char s_SGTmcWndCmdName[] __asm__("s_093e673c");
-struct SGTmcWndCmdBase {
-    SGTmcWndCmdBase(const char *n, int k);
-    virtual ~SGTmcWndCmdBase();
-};
 struct SGTmcWndCmdField1 {
     SGTmcWndCmdField1();
     char m_[4];
@@ -19,10 +17,10 @@ struct SGTmcWndCmdField2 {
     SGTmcWndCmdField2();
     char m_[20];
 };
-struct SGTmcWndCmd : SGTmcWndCmdBase {
+struct SGTmcWndCmd : CHBStubBase {
     SGTmcWndCmd();
     virtual ~SGTmcWndCmd();
-    char m_pad4[112];
+    char m_pad108[8];
     CValueBase m_116;
     char m_pad120[4];
     SGTmcWndCmdField2 m_124;
@@ -39,7 +37,7 @@ struct SGTmcWndCmd : SGTmcWndCmdBase {
     int m_184;
 };
 
-SGTmcWndCmd::SGTmcWndCmd() : SGTmcWndCmdBase(s_SGTmcWndCmdName, 16), m_156(0), m_160(0), m_164(0), m_168(0), m_172(0), m_176(0), m_180(0), m_184(0)
+SGTmcWndCmd::SGTmcWndCmd() : CHBStubBase(s_SGTmcWndCmdName, 16), m_156(0), m_160(0), m_164(0), m_168(0), m_172(0), m_176(0), m_180(0), m_184(0)
 {
 }
 
