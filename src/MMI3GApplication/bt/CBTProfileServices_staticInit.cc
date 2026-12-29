@@ -1,25 +1,7 @@
-/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _GLOBAL__D_profileServices=0x084864a0 _GLOBAL__I_profileServices=0x08486484 _Z41__static_initialization_and_destruction_0ii=0x0848609c _ZN16CBTProfileStringC1EPKc=0x08078040 _ZN17CBTProfileServiceC1ERK16CBTProfileStringRKt=0x08485f5c profileServices=0x09cdcd04 */
 #pragma interface
-
-class CBTProfileString {
-public:
-    CBTProfileString(const char *text);
-    ~CBTProfileString() {}
-
-private:
-    const char *m_text;
-};
-
-class CBTProfileService {
-public:
-    CBTProfileService(const CBTProfileString &name, const unsigned short &serviceClass);
-    virtual ~CBTProfileService();
-
-private:
-    CBTProfileString m_name;
-    unsigned short m_serviceClass;
-};
+#include "CBTProfileService.h"
 
 extern const char s_09521a70[] __asm__("s_09521a70");
 extern const char s_09521a7c[] __asm__("s_09521a7c");

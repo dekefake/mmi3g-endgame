@@ -2,9 +2,9 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBString.h"
 
-extern const char litA089c0320[] __asm__("s_09d08b84");
-extern const char litB089c0320[] __asm__("s_09d08b74");
-extern const char litC089c0320[] __asm__("s_09d08b1c");
+extern const char litA089c0320[] __asm__("d_09d08b84");
+extern const char litB089c0320[] __asm__("d_09d08b74");
+extern const char litC089c0320[] __asm__("d_09d08b1c");
 extern char ctx089c0320[] __asm__("d_0971bfa0");
 void fmt089c0320(const char *a, const char *b, CHBString *s) __asm__("FUN_0807c09c");
 char *get089c0320(char *ctx) __asm__("FUN_089bdbdc");
@@ -22,8 +22,8 @@ int f089c0320()
     return 0;
 }
 
-extern const char litA089c0390[] __asm__("s_09d08b58");
-extern const char litB089c0390[] __asm__("s_09d08b48");
+extern const char litA089c0390[] __asm__("d_09d08b58");
+extern const char litB089c0390[] __asm__("d_09d08b48");
 void fmt089c0390(const char *a, const char *b, int *x) __asm__("FUN_0807c07c");
 int use089c0390(char *o, const char *a, int on) __asm__("FUN_089bdda4");
 int f089c0390() __asm__("FUN_089c0390");

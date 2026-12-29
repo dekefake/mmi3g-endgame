@@ -1,15 +1,7 @@
-/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _GLOBAL__D_initTrace=0x09373250 _GLOBAL__I_initTrace=0x09373234 _Z41__static_initialization_and_destruction_0ii=0x09372f44 _ZN10CGNalMutexC1Eii=0x080847d8 _ZN10CGNalMutexD1Ev=0x080847ec _ZN12CHBConditionC1Ev=0x0807ff34 _ZN12CHBConditionD1Ev=0x0807ff4c _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN9CGNalHeapC1Ev=0x093c7804 _ZN9CGNalHeapD1Ev=0x093c7884 _ZN9CGNalListC1Ei=0x08de13ac _ZN9CGNalListD1Ev=0x0805f374 deinitTrace=0x09d8d934 initTrace=0x09d8d940 lldHandleRxMessageTrace=0x09d8d904 lldResetTrace=0x09d8d910 lldSendMlbMessageTrace=0x09d8d8f8 lldStartTrace=0x09d8d91c nalCondition=0x09d8d7ec nalHeap=0x09d8c664 nalList=0x09d8d7d4 nalMutex=0x09d8d7e4 nalMutexes=0x09d8d7f8 nalSysAttachI2cInterruptTrace=0x09d8d8e0 nalSysLldBufferFreedTrace=0x09d8d8c8 nalSysLldI2cReceivedTrace=0x09d8d8d4 nalSysLldTransmitI2CTrace=0x09d8d8ec onInitializedTrace=0x09d8d928 */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* asmtree-syms: _GLOBAL__D_initTrace=0x09373250 _GLOBAL__I_initTrace=0x09373234 _Z41__static_initialization_and_destruction_0ii=0x09372f44 _ZN10CGNalMutexC1Eii=0x080847d8 _ZN10CGNalMutexD1Ev=0x080847ec _ZN12CHBConditionC1Ev=0x0807ff34 _ZN12CHBConditionD1Ev=0x0807ff4c _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN16CGNalNetServicesC1Ev=0x093c7804 _ZN16CGNalNetServicesD1Ev=0x093c7884 _ZN9CGNalListC1Ei=0x08de13ac _ZN9CGNalListD1Ev=0x0805f374 deinitTrace=0x09d8d934 initTrace=0x09d8d940 lldHandleRxMessageTrace=0x09d8d904 lldResetTrace=0x09d8d910 lldSendMlbMessageTrace=0x09d8d8f8 lldStartTrace=0x09d8d91c nalCondition=0x09d8d7ec nalList=0x09d8d7d4 nalMutex=0x09d8d7e4 nalMutexes=0x09d8d7f8 nalSysAttachI2cInterruptTrace=0x09d8d8e0 nalSysLldBufferFreedTrace=0x09d8d8c8 nalSysLldI2cReceivedTrace=0x09d8d8d4 nalSysLldTransmitI2CTrace=0x09d8d8ec netServices=0x09d8c664 onInitializedTrace=0x09d8d928 */
 #include "CHBTraceInfo.h"
-
-class CGNalMutex {
-public:
-    CGNalMutex(int count = 1, int flags = 0);
-    ~CGNalMutex();
-
-private:
-    int m_data[2];
-};
+#include "HBNal.h"
 
 class CHBCondition {
 public:
@@ -18,15 +10,6 @@ public:
 
 private:
     int m_data[3];
-};
-
-class CGNalHeap {
-public:
-    CGNalHeap();
-    ~CGNalHeap();
-
-private:
-    int m_data[1116];
 };
 
 class CGNalList {
@@ -63,6 +46,6 @@ CHBTraceInfo nalSysLldI2cReceivedTrace(nalSysLldI2cReceivedTraceName);
 CHBTraceInfo nalSysLldBufferFreedTrace(nalSysLldBufferFreedTraceName);
 CGNalMutex nalMutexes[26];
 CHBCondition nalCondition;
-CGNalHeap nalHeap;
+CGNalNetServices netServices;
 CGNalMutex nalMutex;
 CGNalList nalList(10);

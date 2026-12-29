@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9CRouteWayC1E10CSegmentIdiii=0x08d3c758 _ZN9CRouteWayD1Ev=0x0804d44c _ZN16CRouteDescriptorC1ERK17CRouteSegmentCardiiii=0x08d3063c _ZN16CRouteDescriptorC1ERK10CRouteCardiiii=0x08d305f0 _ZN16CRouteDescriptorD1Ev=0x08d30690 */
 #pragma interface
 #include "CGMapViewCommands.h"
+#include "CGRouteBrowserData.h"
 
 extern CMapViewerRequest addWayRequest __asm__("d_09d0d8b0");
 extern const CMapViewerParameter addWayNavId __asm__("d_09d0d8a0");
@@ -83,10 +84,7 @@ private:
     int m_count;
 };
 
-extern CRouteWays currentRouteWays __asm__("d_09d0ec9c");
-extern const CRouteCard testRouteCard __asm__("d_09d0ebb0");
-extern const CRouteSegmentCard testSegmentCard __asm__("d_09d0ebe0");
-extern CRouteDescriptors testRouteDescriptors __asm__("d_09d0ec08");
+extern CGRouteBrowserData routeBrowserData __asm__("d_09d0ebb0");
 
 int handleRouteBrowserAddWay() __asm__("FUN_08d482cc");
 
@@ -107,7 +105,7 @@ int handleRouteBrowserAddWay()
     CSegmentId segment;
     segment.setNavId(navId);
     segment.set(id0, id1, id2, id3);
-    currentRouteWays.append(CRouteWay(segment, updateCounter, 0, 0));
+    ((CRouteWays &)routeBrowserData.m_currentWays).append(CRouteWay(segment, updateCounter, 0, 0));
     addWayRequest.setResult(addWayResult, CHBString(textOk));
     return 0;
 }
@@ -128,9 +126,11 @@ int handleRouteBrowserAddRouteDescriptor()
     addRouteDescriptorRequest.argument(addRouteDescriptorZoomability, value);
     const int zoomability = value;
     if (isSegmentCard)
-        testRouteDescriptors.append(CRouteDescriptor(testSegmentCard, visibility, forwardStyle, backwardStyle, zoomability));
+        ((CRouteDescriptors &)routeBrowserData.m_testDescriptors).append(
+            CRouteDescriptor((const CRouteSegmentCard &)routeBrowserData.m_testSegmentCard, visibility, forwardStyle, backwardStyle, zoomability));
     else
-        testRouteDescriptors.append(CRouteDescriptor(testRouteCard, visibility, forwardStyle, backwardStyle, zoomability));
+        ((CRouteDescriptors &)routeBrowserData.m_testDescriptors).append(
+            CRouteDescriptor((const CRouteCard &)routeBrowserData.m_testCard, visibility, forwardStyle, backwardStyle, zoomability));
     addRouteDescriptorRequest.setResult(addRouteDescriptorResult, CHBString(textOk));
     return 0;
 }

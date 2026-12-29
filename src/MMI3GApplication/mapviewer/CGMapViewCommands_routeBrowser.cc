@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CGMapViewValuesC1Ev=0x08d2e414 _ZN15CGMapViewValuesD1Ev=0x08d2c184 _ZN17CRouteSegmentCardC1ERK10CSegmentIdiiii=0x08338994 _ZN17CRouteSegmentCardD1Ev=0x08338b08 _ZN16CRouteDescriptorC1ERKS_=0x08d306bc _ZN16CRouteDescriptorD1Ev=0x08d30690 */
 #pragma interface
 #include "CGMapViewCommands.h"
+#include "CGRouteBrowserData.h"
 #include "CHBTrace.h"
 
 extern CMapViewerRequest routeBrowserDumpInfosRequest __asm__("d_09d0d698");
@@ -151,14 +152,12 @@ struct CCurrentRoute {
     CRouteSegmentList m_ways;
 };
 
-extern CCurrentRoute currentRoute __asm__("d_09d0ec88");
-extern CRouteCard routeCard __asm__("d_09d0ebb0");
 struct CTestRoutes {
     CRouteSegmentCard m_segmentCard;
     CRouteDescriptorList m_descriptors;
 };
 
-extern CTestRoutes testRoutes __asm__("d_09d0ebe0");
+extern CGRouteBrowserData routeBrowserData __asm__("d_09d0ebb0");
 
 int handleRouteBrowserDumpInfos() __asm__("FUN_08d43b50");
 
@@ -204,7 +203,7 @@ int handleRouteBrowserSetRouteSegmentCard()
     CSegmentId segment;
     segment.m_navId = navId;
     segment.set(id0, id1, id2, id3);
-    testRoutes.m_segmentCard = CRouteSegmentCard(segment, updateCounter, startIndex, endIndex, detailLevel);
+    ((CTestRoutes &)routeBrowserData.m_testSegmentCard).m_segmentCard = CRouteSegmentCard(segment, updateCounter, startIndex, endIndex, detailLevel);
     routeBrowserSetRouteSegmentCardRequest.setResult(routeBrowserSetRouteSegmentCardResult, CHBString(textOk));
     return 0;
 }
@@ -215,21 +214,22 @@ int handleRouteBrowserDumpTestValues()
 {
     CHBTrace trace(&dumpTraceInfo);
     char text[36];
-    trace.info(textSegment, currentRoute.m_segment.format(text));
-    for (int i = 0; i < currentRoute.m_ways.count(); i++) {
-        const char *segment = currentRoute.m_ways.at(i).segment().format(text);
-        int updateCounter = currentRoute.m_ways.at(i).updateCounter();
+    trace.info(textSegment, ((CCurrentRoute &)routeBrowserData.m_currentSegment).m_segment.format(text));
+    for (int i = 0; i < ((CCurrentRoute &)routeBrowserData.m_currentSegment).m_ways.count(); i++) {
+        const char *segment = ((CCurrentRoute &)routeBrowserData.m_currentSegment).m_ways.at(i).segment().format(text);
+        int updateCounter = ((CCurrentRoute &)routeBrowserData.m_currentSegment).m_ways.at(i).updateCounter();
         trace.info(textWay, i, segment, updateCounter);
     }
     trace.info(textSeparator);
     trace.info(textRouteCard);
-    for (int i = 0; i < routeCard.count(); i++) {
-        const char *segment = routeCard.way(i).segment().format(text);
-        int updateCounter = routeCard.way(i).updateCounter();
+    for (int i = 0; i < ((CRouteCard &)routeBrowserData.m_testCard).count(); i++) {
+        const char *segment = ((CRouteCard &)routeBrowserData.m_testCard).way(i).segment().format(text);
+        int updateCounter = ((CRouteCard &)routeBrowserData.m_testCard).way(i).updateCounter();
         trace.info(textWay, i, segment, updateCounter);
     }
     trace.info(textSeparator);
     trace.info(textRouteSegmentCard);
+    CTestRoutes &testRoutes = (CTestRoutes &)routeBrowserData.m_testSegmentCard;
     trace.info(textSegment, testRoutes.m_segmentCard.m_segment.format(text));
     trace.info(textUpdateCounter, testRoutes.m_segmentCard.m_updateCounter);
     trace.info(textStartIndex, testRoutes.m_segmentCard.m_startIndex);

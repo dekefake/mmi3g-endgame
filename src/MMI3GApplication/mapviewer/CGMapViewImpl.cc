@@ -3,6 +3,7 @@
 #include "CHBPointer.h"
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CGRouteBrowserData.h"
 
 #pragma interface
 
@@ -232,9 +233,7 @@ extern CHBTraceArg g_traceArg4 __asm__("d_09d0d800");
 extern CHBTraceCommand g_traceCommand3 __asm__("d_09d0d808");
 extern CHBTraceArg g_traceArg3 __asm__("d_09d0d824");
 extern CHBTraceCommand g_traceCommand2 __asm__("d_09d0d82c");
-extern char g_data[] __asm__("d_09d0ebb4");
-extern char g_data2[] __asm__("d_09d0ec08");
-extern CGMapRoutePath g_mapRoutePath __asm__("d_09d0ec9c");
+extern CGRouteBrowserData routeBrowserData __asm__("d_09d0ebb0");
 extern const CHBTraceInfo traceResponseInfoForSelectedPOI __asm__("d_09d0ed10");
 extern const CHBTraceInfo traceSetDrawjobdone __asm__("d_09d0ed64");
 extern const CHBTraceInfo traceSetOrientation __asm__("d_09d0ed70");
@@ -458,7 +457,7 @@ int handleMapViewerRouteBrowserResetWayList()
 {
     {
         CNavRoadPosition navRoadPosition;
-        resize(&g_mapRoutePath, 0, &navRoadPosition);
+        resize(&routeBrowserData.m_currentWays, 0, &navRoadPosition);
     }
     CHBString string(sOK);
     g_traceCommand2.setResult(g_traceArg3, string);
@@ -468,9 +467,9 @@ int handleMapViewerRouteBrowserResetWayList()
 int handleMapViewerRouteBrowserSetRouteCard()
 {
     {
-        CGMapFeatureInfo mapFeatureInfo(g_mapRoutePath);
+        CGMapFeatureInfo mapFeatureInfo((CGMapRoutePath &)routeBrowserData.m_currentWays);
         CGMapViewImplData mapViewImplData;
-        assign(g_data, &mapViewImplData);
+        assign(routeBrowserData.m_testCard.m_ways, &mapViewImplData);
     }
     CHBString string(sOK);
     g_traceCommand3.setResult(g_traceArg4, string);
@@ -481,7 +480,7 @@ int handleMapViewerRouteBrowserResetRouteDescriptorList()
 {
     {
         CGMapFeature mapFeature;
-        resize2(g_data2, 0, &mapFeature);
+        resize2(&routeBrowserData.m_testDescriptors, 0, &mapFeature);
     }
     CHBString string(sOK);
     g_traceCommand4.setResult(g_traceArg5, string);
