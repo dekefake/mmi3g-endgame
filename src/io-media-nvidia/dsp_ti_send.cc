@@ -1,4 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-syms: puts=0x080452ac malloc=0x08045300 free=0x08045e64 memset=0x08045954 memcpy=0x0804524c */
 extern "C" int puts(const char *s);
 extern "C" void *malloc(unsigned int n);
 extern "C" void free(void *p);
