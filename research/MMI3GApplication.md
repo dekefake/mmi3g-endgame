@@ -602,7 +602,7 @@ history, last in 2721066e7e.
   functions with a second constructor, and the `insert`/`remove`/`squeeze` instances.
 - `hb/hbListInsertInst.cc` (`tools/genlistinsert.py`: plain element types only; the constructor/destructor ones differ in
   the pool order), `hb/dsiDispatchInst.cc` (`genlistdispatch.py`: all 369 two-cast message dispatchers, with the
-  handler-less first cast `if (a) return;`; a file literal without an `s_` symbol is `d_<addr>`) and `hb/dsiStubInst.cc`
+  handler-less first cast `if (a) return;`; a file literal without an `s_` symbol is `d_<addr>`) and `*StubResponses.cc`
   (`genliststub.py`: the stub senders with no payload, one word payload (`msg->word(off)` or `sub(B).m_w[k]`) or two
   `const int &` words). `hb/dsiStubPayloadInst*.cc` (`tools/genstubpayload.py`) interpret the code after the message
   constructor into stores (`int`/`unsigned char`/`unsigned short` payloads as `const T &` parameters, `sub(B)` base from
@@ -667,10 +667,10 @@ history, last in 2721066e7e.
   `hb/staticInitTraceAll.cc`, `staticInitEventAll.cc`), `genstaticevtime.py` (`CEvTime` static objects, 194 of 428;
   `hb/staticInitEvTimeAll.cc`), `genifver.py` (`CInterfaceVersion getInterfaceVersion()` returns, `hb/CInterfaceVersionAll.cc`),
   `genproxyget.py` (`get<Interface>Proxy(name)` into `hbGetProxy`, `hb/hbGetProxyAll.cc`), `genproxyreq.py` (CHBProxy request
-  methods: track call 0x8094130, message factory, payload, send 0x8093164, `hb/hbProxyReqInst.cc`), `genproxysend.py` (message
+  methods: track call 0x8094130, message factory, payload, send 0x8093164, `*Requests.cc`), `genproxysend.py` (message
   senders ending in a `jmp` to 0x8093164; byte/short stack parameters go through `const T &` inline setters, a `-fno-optimize-sibling-calls`
   variant for the rest; `hb/hbProxySendInst*.cc`), `genassertfwd.py` (`if (!(p = this[n])) hbAssertFailed(line, file); else g(p, ..)`,
-  `hb/hbAssertFwdInst.cc`), `genattrset.py` (attribute setters that set a flag on success; body variants A/D/C by return shape,
+  `*Forwards.cc`), `genattrset.py` (attribute setters that set a flag on success; body variants A/D/C by return shape,
   `hb/hbAttrSetInst*.cc`). `tools/asmindex.py out/asmindex.pkl` must exist for `genfactory.py`.
   Left in asm (whole binary): about 230 CEvTime initializers, 180 proxy request/payload senders (spilled stack payloads),
   100 hbListCopy (80 resizes with a second constructor, 107 reserves, 280 `cdo` inserts), hbAssertFwd with a second argument shape.
