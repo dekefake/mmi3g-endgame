@@ -942,8 +942,8 @@
 80812c58 err_reason
 80812cd8 err_top
 80812ce0 curves
-80814938 buffer_data
-80814c38 buffers
+80814938 slot_data
+80814c38 slot_numbers
 80814cd8 slots
 80814da8 curve_orders
 80814dc0 revocation_lists

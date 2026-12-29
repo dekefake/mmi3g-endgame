@@ -24,7 +24,7 @@
 8073b4a4 dc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_sub -o3 --symdebug:none
 8073b580 a8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_add -o3 --symdebug:none
 8073b628 28 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073b628 -o3 --symdebug:none
-8073b650 b8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_copy_words -o3 --symdebug:none
+8073b650 b4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_copy_words -o3 --symdebug:none
 8073b708 28 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073b708 -o3 --symdebug:none
 8073b730 134 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_release_slot -o3 --symdebug:none
 8073b864 11c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_reset_exchange -o3 --symdebug:none

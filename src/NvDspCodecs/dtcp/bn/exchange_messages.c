@@ -1,6 +1,6 @@
 #include "dtcp_core.h"
 
-void fn_8073dc70(int handle, Exchange *exchange)
+void fn_8073dc70(unsigned int handle, Session *session)
 {
     Message *message = &messages[handle];
 
@@ -8,18 +8,18 @@ void fn_8073dc70(int handle, Exchange *exchange)
     message->unknown_4 = var_807fd348[handle].unknown_0 | 0xfff000;
     message->unknown_88 = 7;
     message->unknown_8c = 1;
-    message->unknown_90 = exchange->unknown_110;
+    message->unknown_90 = session->id;
     send_functions[handle](handle, message);
-    exchange->message = *message;
+    session->message = *message;
 }
 
-int fn_8073dd38(int handle, Exchange *exchange)
+int fn_8073dd38(unsigned int handle, Session *session)
 {
-    fn_8073dc70(handle, exchange);
+    fn_8073dc70(handle, session);
     return 2;
 }
 
-void fn_8073dd54(int handle, Exchange *exchange, const Received *received)
+void fn_8073dd54(unsigned int handle, Session *session, const Received *received)
 {
     Message *message = &messages[handle];
 
@@ -28,46 +28,46 @@ void fn_8073dd54(int handle, Exchange *exchange, const Received *received)
     if (var_807fc418[handle] == 1) message->unknown_4 |= 0x10000;
     message->unknown_88 = 8;
     message->unknown_8c = 3;
-    message->unknown_90 = exchange->unknown_110;
+    message->unknown_90 = session->id;
     send_functions[handle](handle, message);
-    exchange->message = *message;
+    session->message = *message;
 }
 
-int fn_8073de40(int handle, Exchange *exchange, const Received *received)
+int fn_8073de40(unsigned int handle, Session *session, const Received *received)
 {
     int state = 1;
 
     if (var_807fe1b0[handle].unknown_0 == 62) {
-        fn_80745f34(handle, exchange, received);
-        reset_exchange(handle, exchange);
+        fn_80745f34(handle, session, received);
+        reset_exchange(handle, session);
         return state;
     }
     if (received->unknown_c != 4) {
-        error_functions[handle](handle, 49, exchange->unknown_110);
-        fn_80745f34(handle, exchange, received);
-        reset_exchange(handle, exchange);
+        error_functions[handle](handle, 49, session->id);
+        fn_80745f34(handle, session, received);
+        reset_exchange(handle, session);
         return state;
     }
     if ((var_807fd348[handle].unknown_0 & received->unknown_10) != received->unknown_10) {
-        error_functions[handle](handle, 110, exchange->unknown_110);
-        fn_80745f34(handle, exchange, received);
-        reset_exchange(handle, exchange);
+        error_functions[handle](handle, 110, session->id);
+        fn_80745f34(handle, session, received);
+        reset_exchange(handle, session);
         return state;
     }
-    copy_words(exchange->unknown_10, received->data, 4);
-    copy_words(exchange->unknown_20, received->data + 4, 22);
-    exchange->unknown_dc = exchange->unknown_20[0] & 0xff;
-    exchange->unknown_e0 = exchange->unknown_20[1];
-    exchange->unknown_a4 = *(Words10 *)&exchange->unknown_20[2];
-    exchange->unknown_13c = received->unknown_10;
-    exchange->unknown_140 = exchange->unknown_13c;
-    fn_8073dd54(handle, exchange, received);
-    fn_80745aa0(handle, exchange, received);
+    copy_words(session->unknown_10, received->data, 4);
+    copy_words(session->unknown_20, received->data + 4, 22);
+    session->unknown_dc = session->unknown_20[0] & 0xff;
+    session->unknown_e0 = session->unknown_20[1];
+    session->unknown_a4 = *(Words10 *)&session->unknown_20[2];
+    session->unknown_13c = received->unknown_10;
+    session->unknown_140 = session->unknown_13c;
+    fn_8073dd54(handle, session, received);
+    fn_80745aa0(handle, session, received);
     state = 4;
     return state;
 }
 
-void fn_8073e108(int handle, Exchange *exchange, const Received *received)
+void fn_8073e108(unsigned int handle, Session *session, const Received *received)
 {
     Message *message = &messages[handle];
 
@@ -76,7 +76,7 @@ void fn_8073e108(int handle, Exchange *exchange, const Received *received)
     if (var_807fc418[handle] == 2) message->unknown_4 |= 0x10000;
     message->unknown_88 = 8;
     message->unknown_8c = 2;
-    message->unknown_90 = exchange->unknown_110;
+    message->unknown_90 = session->id;
     send_functions[handle](handle, message);
-    exchange->message = *message;
+    session->message = *message;
 }

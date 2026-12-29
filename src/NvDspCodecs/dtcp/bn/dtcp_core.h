@@ -6,6 +6,7 @@
 
 #define SESSIONS 4
 #define SLOTS 4
+#define SLOT_WORDS 8
 #define SLOT_FREE 0x8000
 #define ERR_NUM_ERRORS 16
 
@@ -18,27 +19,18 @@ typedef struct {
 } Words5;
 
 typedef struct {
-    int unknown_0[6];
+    BIGNUM *p;
+    BIGNUM *a;
+    int unknown_8[3];
+    BIGNUM *order;
     int bits;
-    int unknown_1c[2];
+    BN_RECP_CTX *order_recp;
+    BN_RECP_CTX *p_recp;
 } Curve;
 
 typedef struct {
-    int unknown_0[68];
-    int id;
-    int unknown_114[52];
-} Session;
-
-typedef struct {
-    unsigned char *start;
-    int unknown_4;
-    unsigned char *cur;
-    int unknown_c;
-} Buffer;
-
-typedef struct {
-    Buffer *buffer;
-    int state;
+    BIGNUM *bn;
+    int flags;
 } BufferSlot;
 
 typedef struct {
@@ -74,7 +66,7 @@ typedef struct {
     int unknown_e0;
     int unknown_e4[10];
     int unknown_10c;
-    int unknown_110;
+    int id;
     int unknown_114;
     int timer_0;
     int timer_1;
@@ -87,7 +79,8 @@ typedef struct {
     int unknown_140;
     Message message;
     int unknown_1d8;
-} Exchange;
+    int unknown_1dc[2];
+} Session;
 
 typedef struct {
     int unknown_0;
@@ -103,13 +96,13 @@ extern int var_807fc418[2];
 extern Record72 var_807fd348[2];
 extern Message messages[2];
 extern Record500 var_807fe1b0[1];
-extern void (*send_functions[2])(int handle, Message *message);
-extern void (*error_functions[2])(int handle, int error, int unknown);
+extern void (*send_functions[2])(unsigned int handle, Message *message);
+extern void (*error_functions[2])(unsigned int handle, int error, int unknown);
 extern const unsigned int *revocation_lists[2];
 extern unsigned int var_80814dc8[2];
 extern unsigned int var_80814dd8[2];
-extern Buffer buffers[2][SLOTS];
-extern unsigned char buffer_data[2][SLOTS][32];
+extern BIGNUM slot_numbers[2][SLOTS];
+extern BN_ULONG slot_data[2][SLOTS][SLOT_WORDS];
 extern Session sessions[2][SESSIONS];
 extern const int comb_weights[5];
 extern const unsigned int dtcp_top_byte_masks[4];
@@ -120,21 +113,21 @@ extern int err_func[2][ERR_NUM_ERRORS];
 extern int err_reason[2][ERR_NUM_ERRORS];
 extern int err_top[2];
 
-extern int fn_80746d44(int handle, int timer, Exchange *exchange);
-extern int fn_80745f34(int handle, Exchange *exchange, const Received *received);
-extern int fn_80745aa0(int handle, Exchange *exchange, const Received *received);
-extern int fn_80741da4(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *m, BN_CTX *ctx);
+extern int fn_80746d44(unsigned int handle, int timer, Session *session);
+extern int fn_80745f34(unsigned int handle, Session *session, const Received *received);
+extern int fn_80745aa0(unsigned int handle, Session *session, const Received *received);
+extern int fn_80741da4(unsigned int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *m, BN_CTX *ctx);
 extern BN_ULONG *copy_words(BN_ULONG *to, const BN_ULONG *from, int n);
-extern void release_slot(int handle, BufferSlot *slot);
-extern void reset_exchange(int handle, Exchange *exchange);
+extern void release_slot(unsigned int handle, BufferSlot *slot);
+extern void reset_exchange(unsigned int handle, Session *session);
 extern int compare_ids(DeviceId a, DeviceId b);
 extern void bn_add_words_16(BN_ULONG *r, const BN_ULONG *a, const BN_ULONG *b, unsigned int n);
-extern void fn_80745934(int handle, Words5 *random);
-extern void fn_8073dc70(int handle, Exchange *exchange);
-extern int fn_8073dd38(int handle, Exchange *exchange);
-extern void fn_8073dd54(int handle, Exchange *exchange, const Received *received);
-extern int fn_8073de40(int handle, Exchange *exchange, const Received *received);
-extern void fn_8073e108(int handle, Exchange *exchange, const Received *received);
+extern void fn_80745934(unsigned int handle, Words5 *random);
+extern void fn_8073dc70(unsigned int handle, Session *session);
+extern int fn_8073dd38(unsigned int handle, Session *session);
+extern void fn_8073dd54(unsigned int handle, Session *session, const Received *received);
+extern int fn_8073de40(unsigned int handle, Session *session, const Received *received);
+extern void fn_8073e108(unsigned int handle, Session *session, const Received *received);
 extern void *memcpy(void *to, const void *from, unsigned int n);
 extern void *memset(void *s, int c, unsigned int n);
 
