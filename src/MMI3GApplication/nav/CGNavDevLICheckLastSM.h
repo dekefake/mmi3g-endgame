@@ -7,7 +7,7 @@
 #include "CGNavDevValueListGet.h"
 #include "CGNavDevValueSpellGet.h"
 
-class CGNavDevLICheckLastSM : public CGNavDevMachine, public CGNavDevValueSpellListener, public CGNavDevValueListListener {
+class CGNavDevLICheckLastSM : public CGNavDevMachine, public CGNavDevValueListListener, public CGNavDevValueSpellListener {
 public:
     enum State {
         STATE_DISCONNECTED,
@@ -41,6 +41,8 @@ public:
     virtual void writeResult() __asm__("FUN_08d9796c");
 
 private:
+    CGNavDevLICheckLastSM *self() { return this; }
+
     CGNavDevValueListGet m_valueListGet;
     CGNavDevValueSpellGet m_valueSpellGet;
     CNavLocation m_location;
