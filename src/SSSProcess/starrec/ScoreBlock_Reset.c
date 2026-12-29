@@ -1,59 +1,29 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-
-struct MatrixSet {
-    int nvectors;
-    int f4;
-    int size;
-    int f12[10];
-    int vectorShift;
-    int f56[3];
-    int matrixShift;
-    int f72;
-    int *order;
-    int f80[4];
-    const short *means;
-    int f100[4];
-    int meanShift;
-};
-
-struct ScoreBlock {
-    struct MatrixSet *set;
-    int *counts;
-    int *sums;
-};
-
-struct ScorePrior {
-    int *counts;
-    int f4;
-    int *sums;
-};
+#include "scoreblock.h"
 
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 void internStarRec_PAL_free(void *p);
 void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int size);
-int Matrix_Load(const struct MatrixSet *set, int no, int previous, int *same, int *vector, int *matrix)
-    __asm__("FUN_080cc4d8");
 int Matrix_Solve(const int *packed, int *out, const int *in, int factored, int n, int *matrix, int *diag)
     __asm__("FUN_080cc468");
-int ScoreBlock_Reset(struct ScoreBlock *block, const struct ScorePrior *prior) __asm__("FUN_0810b530");
 
 #define SHIFT_RIGHT(value, shift) ((shift) >= 0 ? (value) >> (shift) : (value) << -(shift))
 
-int ScoreBlock_Reset(struct ScoreBlock *block, const struct ScorePrior *prior)
+int ScoreBlock_Reset(struct ScoreBlock *block, const struct Voice *voice)
 {
     int same;
-    struct MatrixSet *set = block->set;
-    int nvectors = set->nvectors;
-    int size = set->size;
+    struct Voices *voices = block->voices;
+    int nvectors = voices->count;
+    int size = voices->width;
     int k;
-    int *order = set->order;
+    int *order = voices->order;
     int *counts = block->counts;
     int *mean = 0;
     int weight = 512;
     int *matrix;
     int *diag;
-    int matrixShift = set->matrixShift;
-    int vectorShift = set->vectorShift;
+    int matrixShift = voices->matrixShift;
+    int vectorShift = voices->vectorShift;
     int previous;
     int no;
     int *packed;
@@ -62,13 +32,13 @@ int ScoreBlock_Reset(struct ScoreBlock *block, const struct ScorePrior *prior)
     int err;
     int i;
 
-    if (set->means != 0 && prior == 0) {
+    if (voices->offsets != 0 && voice == 0) {
         for (i = 0; i < size * nvectors; i++)
         {
-            int value = set->means[i] * weight;
+            int value = voices->offsets[i] * weight;
             int *out = block->sums;
-            int half = (1 << set->meanShift) / 2;
-            int shift = set->meanShift;
+            int half = (1 << voices->offsetShift) / 2;
+            int shift = voices->offsetShift;
 
             out[i] = (value + half) >> shift;
         }
@@ -97,9 +67,9 @@ int ScoreBlock_Reset(struct ScoreBlock *block, const struct ScorePrior *prior)
         internStarRec_PAL_free(packed);
         return 0xaa10;
     }
-    if (prior != 0) {
-        mean = prior->sums;
-        StarRec_PAL_memcpy(counts, prior->counts, nvectors * 4);
+    if (voice != 0) {
+        mean = voice->vectors;
+        StarRec_PAL_memcpy(counts, voice->counts, nvectors * 4);
     }
     previous = -1;
     for (k = 0; k < nvectors; k++) {
@@ -107,7 +77,7 @@ int ScoreBlock_Reset(struct ScoreBlock *block, const struct ScorePrior *prior)
             no = k;
         else
             no = order[k];
-        Matrix_Load(set, no, previous, &same, vector, packed);
+        Matrix_Load(voices, no, previous, &same, vector, packed);
         for (i = 0; i < size; i++)
             vector[i] = SHIFT_RIGHT(vector[i], vectorShift - 19);
         if (same == 0) {
@@ -116,7 +86,7 @@ int ScoreBlock_Reset(struct ScoreBlock *block, const struct ScorePrior *prior)
         }
         if (mean != 0) {
             weight = counts[no];
-            mean = prior->sums + no * size;
+            mean = voice->vectors + no * size;
             for (i = 0; i < size; i++)
                 vector[i] += SHIFT_RIGHT(mean[i], vectorShift - 19);
         } else {

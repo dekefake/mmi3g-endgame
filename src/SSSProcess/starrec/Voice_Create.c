@@ -1,30 +1,23 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lists.h"
+#include "voices.h"
 
-struct VoiceInfo {
-    int count;
-    int f4;
-    int width;
-};
-
-struct Voice *Voice_Create(struct VoiceInfo *info, int id) __asm__("FUN_080cc048");
-
-struct Voice *Voice_Create(struct VoiceInfo *info, int id)
+struct Voice *Voice_Create(struct Voices *voices, int id)
 {
-    int count = info->count;
-    int width = info->width;
+    int count = voices->count;
+    int width = voices->width;
     struct Voice *voice = internStarRec_PAL_calloc(1, sizeof(struct Voice));
 
     if (voice == 0)
         return 0;
-    voice->f0 = internStarRec_PAL_calloc(count, 4);
-    if (voice->f0 == 0)
+    voice->counts = internStarRec_PAL_calloc(count, 4);
+    if (voice->counts == 0)
         goto fail;
-    voice->f4 = internStarRec_PAL_calloc(count, 4);
-    if (voice->f4 == 0)
+    voice->constants = internStarRec_PAL_calloc(count, 4);
+    if (voice->constants == 0)
         goto fail;
-    voice->f8 = internStarRec_PAL_calloc(count * width, 4);
-    if (voice->f8 == 0) {
+    voice->vectors = internStarRec_PAL_calloc(count * width, 4);
+    if (voice->vectors == 0) {
     fail:
         Voice_Free(&voice);
         return 0;

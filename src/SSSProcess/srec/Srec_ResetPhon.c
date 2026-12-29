@@ -5,7 +5,7 @@ void internStarRec_PAL_free(void *data);
 void bitarray_free(struct bitarray *bits);
 void *StarRec_PAL_memset(void *data, int value, unsigned int size);
 void Srec_136(struct SrecPhon *phon, unsigned char *flags, int f8, int f12, int f16) __asm__("FUN_080c3b7c");
-void Frames_Shift(struct SrecModels *models, int count) __asm__("FUN_0810d94c");
+void Decoder_Shift(struct SrecModels *models, int count) __asm__("FUN_0810d94c");
 int Srec_ResetPhon(struct SrecPhon *phon, int nframes) __asm__("FUN_080c645c");
 
 int Srec_ResetPhon(struct SrecPhon *phon, int nframes)
@@ -89,7 +89,7 @@ int Srec_ResetPhon(struct SrecPhon *phon, int nframes)
         internStarRec_PAL_free(phon->buffer->blocks);
         phon->buffer->blocks = 0;
     }
-    Frames_Shift(phon->models, nframes);
+    Decoder_Shift(phon->models, nframes);
     phon->history.f56 = 0;
     return 0;
 }

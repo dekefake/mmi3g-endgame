@@ -1,13 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lists.h"
+#include "voices.h"
 
-int TtsData_AddVoice(struct TtsData *data, struct Voice *voice)
+int Voices_Add(struct Voices *voices, struct Voice *voice)
 {
-    struct Voice *p = data->voices;
+    struct Voice *p = voices->voices;
     struct Voice *prev;
 
     if (p == 0) {
-        data->voices = voice;
+        voices->voices = voice;
     } else {
         while (p != voice) {
             prev = p;

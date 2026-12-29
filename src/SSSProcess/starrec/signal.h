@@ -1,8 +1,8 @@
+#include "analysis.h"
+#include "decoder.h"
 #include "models.h"
 
 struct UdpOwner;
-struct DecoderNet;
-struct DecoderHyps;
 
 struct NodeScores {
     int f0[11];
@@ -107,87 +107,11 @@ struct MelBank {
     int owned;
 };
 
-struct PreFilter {
-    int hop;
-    int size;
-    int first;
-    int count;
-    int fft;
-    const float *window;
-    float *state;
-    float *work;
-};
-
-struct Features {
-    float *data;
-    int shift;
-};
-
 struct FftWork {
     int f0[4];
     int fft[2];
     void *f24;
     void *f28;
-};
-
-struct Frames {
-    int f0;
-    int now[25];
-    int last[25];
-};
-
-struct Decoder {
-    int f0[47];
-    int f188[8];
-    void *f220;
-    int f224[2];
-    void *f232;
-    int f236[4];
-    int *states;
-    void *f256;
-    int f260[2];
-    int *arcs;
-    int f272;
-    int *words;
-    int f280[2];
-    void *f288;
-    void *f292;
-    void *f296;
-    int f300;
-    int f304[3];
-};
-
-struct DecoderState {
-    int first;
-    int f4;
-};
-
-struct DecoderInfo {
-    int id;
-    int f4[25];
-    int f104[3];
-    int count;
-    struct DecoderState *states;
-    int f124[8];
-    int f156[3];
-};
-
-struct Feat {
-    int f0[27];
-    void *f108;
-    void *f112;
-    int f116;
-    void *f120;
-    void *f124;
-    int f128;
-    void *f132;
-    int f136;
-    void *f140;
-    void *f144;
-    int f148;
-    void *f152;
-    int f156[2];
-    void *f164;
 };
 
 void *internStarRec_PAL_malloc(int size);
@@ -221,19 +145,12 @@ char *UdpList_GetNames(struct UdpList *list, int width) __asm__("FUN_0810a148");
 int Udp_TraceActivated(struct UdpOwner *owner, int count) __asm__("FUN_0810a1e4");
 void Udp_FreeNames(void *names) __asm__("FUN_0810a218");
 int PartModel_Create(struct PartModel **handle, int **map, struct FeatInfo *info) __asm__("FUN_0810b19c");
-int MemBlock_FreeAll(struct MemBlock **handle) __asm__("FUN_0810b4dc");
-int MemBlock_Free(void **handle) __asm__("FUN_0810c528");
 void NoiseModel_Free(struct NoiseModel **handle, void **extra) __asm__("FUN_0810c694");
 void MelBank_Free(struct MelBank **handle) __asm__("FUN_0810c910");
 struct MelBank *MelBank_Create(void *data, int size, int owned) __asm__("FUN_0810c950");
 void PreFilter_Reset(struct PreFilter *filter) __asm__("FUN_0810d060");
 void FftWork_Free(struct FftWork **handle, void ***buffer) __asm__("FUN_0810d094");
 void MemBlock_FreePair(struct MemBlock **handle, void **extra) __asm__("FUN_0810d688");
-void Frames_Shift(struct Frames *frames, int count) __asm__("FUN_0810d94c");
-void Decoder_Free(struct Decoder **handle) __asm__("FUN_0810d9a4");
-void Feat_Free(struct Feat **handle) __asm__("FUN_0810db54");
-int DecoderNet_HasArc(struct DecoderNet *net, int from, int to) __asm__("FUN_0810dbc8");
-void Decoder_ResetHyps(struct DecoderHyps *decoder) __asm__("FUN_0810df00");
 int LogAdd(int a, int b) __asm__("FUN_0810e2d8");
 int IntSqrt(int value) __asm__("FUN_0810e350");
 int IntLog2(int value) __asm__("FUN_0810e410");

@@ -1,6 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-
-int Srec_LimitScore(int score) __asm__("FUN_0810dc28");
+#include "decoder.h"
 
 int Srec_LimitScore(int score)
 {

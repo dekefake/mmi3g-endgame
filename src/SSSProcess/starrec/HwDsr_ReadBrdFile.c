@@ -71,8 +71,8 @@ static inline int readBrd(int fd, const char *path, struct StarRecFront **handle
     front->kmb = 0;
     front->lda = 0;
     front->ldaSorted = 0;
-    front->covar16 = 0;
-    front->covar8 = 0;
+    front->covar.shared = 0;
+    front->covar.matrices = 0;
     front->itemClass = 0;
     front->classItems = 0;
     front->banks[0] = 0;
@@ -96,10 +96,10 @@ static inline int readBrd(int fd, const char *path, struct StarRecFront **handle
             }
         } else if (StarRec_PAL_strcmp(header.name, "DSR_GAMMAB_I") == 0) {
             conv = 0;
-            err = StarRecFile_LoadInts(fd, &header, &front->gamma);
+            err = StarRecFile_LoadInts(fd, &header, (void **)&front->gamma);
             front->gammaScale = header.f16;
         } else if (StarRec_PAL_strcmp(header.name, "DSR_GAMMAB_CONV_I") == 0) {
-            err = StarRecFile_LoadInts(fd, &header, &front->gamma);
+            err = StarRecFile_LoadInts(fd, &header, (void **)&front->gamma);
             front->gammaScale = header.f16;
         } else if (StarRec_PAL_strcmp(header.name, "DSR_GAMMAB") == 0
             || StarRec_PAL_strcmp(header.name, "DSR_GAMMAB_CONV") == 0) {
@@ -109,7 +109,7 @@ static inline int readBrd(int fd, const char *path, struct StarRecFront **handle
             err = StarRecFile_LoadInts(fd, &header, &front->means);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_KMB_CONV_16") == 0) {
             conv = conv && StarRec_IsConv(header.name);
-            err = StarRecFile_LoadShorts(fd, &header, &front->kmb);
+            err = StarRecFile_LoadShorts(fd, &header, (void **)&front->kmb);
             front->kmbScale = header.f16;
         } else if (StarRec_PAL_strcmp(header.name, "DSR_LDAMAT_INT") == 0) {
             err = StarRecFile_LoadInts(fd, &header, (void **)&front->lda);
@@ -117,10 +117,10 @@ static inline int readBrd(int fd, const char *path, struct StarRecFront **handle
             err = StarRecFile_LoadInts(fd, &header, (void **)&front->ldaSorted);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_KOVINVB_CONV16") == 0) {
             conv = conv && StarRec_IsConv(header.name);
-            err = StarRecFile_LoadShorts(fd, &header, &front->covar16);
+            err = StarRecFile_LoadShorts(fd, &header, (void **)&front->covar.shared);
             front->covarScale = header.f16;
         } else if (StarRec_PAL_strcmp(header.name, "DSR_KOVINVB_CONV8") == 0) {
-            err = StarRecFile_LoadBytes(fd, &header, &front->covar8);
+            err = StarRecFile_LoadBytes(fd, &header, (void **)&front->covar.matrices);
             front->covarScale = header.f16;
         } else if (StarRec_PAL_strcmp(header.name, "DSR_KOVIND") == 0) {
             if (config->nclasses < config->nitems)
@@ -158,7 +158,7 @@ static inline int readBrd(int fd, const char *path, struct StarRecFront **handle
             if (front->means == 0 || front->dct == 0 || front->gamma == 0 || front->kmb == 0
                 || (front->lda == 0 && front->ldaSorted == 0))
                 ret = 6;
-            if (front->covar8 == 0 && front->covar16 == 0)
+            if (front->covar.matrices == 0 && front->covar.shared == 0)
                 ret = 6;
             if (!hasConfig)
                 ret = 6;

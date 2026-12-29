@@ -1,62 +1,32 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-
-struct MatrixSet {
-    int nvectors;
-    int f4;
-    int size;
-    int f12[5];
-    int *constants;
-    int f36[4];
-    int vectorShift;
-    int f56[3];
-    int matrixShift;
-    int f72;
-    int *order;
-};
-
-struct MatrixStats {
-    struct MatrixSet *set;
-    int *counts;
-    int *sums;
-};
-
-struct MatrixResult {
-    int *counts;
-    int *constants;
-    int *vectors;
-};
+#include "scoreblock.h"
 
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 void internStarRec_PAL_free(void *p);
 void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int size);
-int Matrix_Load(const struct MatrixSet *set, int no, int previous, int *same, int *vector, int *matrix)
-    __asm__("FUN_080cc4d8");
 int Matrix_Solve(const int *packed, int *out, const int *in, int factored, int n, int *matrix, int *diag)
     __asm__("FUN_080cc468");
-int Matrix_Distance(const struct MatrixSet *set, int *distance, int *vector, const int *matrix, const int *offset,
-                    const int *mean, int n) __asm__("FUN_080cc6a4");
-int Matrix_Adapt(struct MatrixStats *stats, struct MatrixResult *result) __asm__("FUN_0810ba90");
 
 #define SHIFT_RIGHT(value, shift) ((shift) >= 0 ? (value) >> (shift) : (value) << -(shift))
 
-int Matrix_Adapt(struct MatrixStats *stats, struct MatrixResult *result)
+int ScoreBlock_Train(struct ScoreBlock *block, struct Voice *voice)
 {
     int same;
-    struct MatrixSet *set = stats->set;
-    int nvectors = set->nvectors;
-    int size = set->size;
+    struct Voices *voices = block->voices;
+    int nvectors = voices->count;
+    int size = voices->width;
     int k;
     int no;
-    int *order = set->order;
-    int *counts = stats->counts;
+    int *order = voices->order;
+    int *counts = block->counts;
     int *mean;
     int *offset;
-    int *constants = set->constants;
-    int *resultConstants = result->constants;
-    int *vectors = result->vectors;
+    int *constants = voices->constants;
+    int *voiceConstants = voice->constants;
+    int *vectors = voice->vectors;
     int *diag;
-    int matrixShift = set->matrixShift;
-    int vectorShift = set->vectorShift;
+    int matrixShift = voices->matrixShift;
+    int vectorShift = voices->vectorShift;
     int previous;
     int *vector;
     int *matrix;
@@ -84,17 +54,17 @@ int Matrix_Adapt(struct MatrixStats *stats, struct MatrixResult *result)
         internStarRec_PAL_free(packed);
         return 0xaa10;
     }
-    StarRec_PAL_memcpy(result->counts, counts, nvectors * 4);
+    StarRec_PAL_memcpy(voice->counts, counts, nvectors * 4);
     previous = -1;
     for (k = 0; k < nvectors; k++) {
         if (order == 0)
             no = k;
         else
             no = order[k];
-        mean = stats->sums + no * size;
+        mean = block->sums + no * size;
         vector = vectors + no * size;
-        resultConstants[no] = constants[no];
-        Matrix_Load(set, no, previous, &same, vector, packed);
+        voiceConstants[no] = constants[no];
+        Matrix_Load(voices, no, previous, &same, vector, packed);
         for (i = 0; i < size; i++)
             mean[i] = (mean[i] << 7) / counts[no];
         for (i = 0; i < size; i++)
@@ -116,7 +86,7 @@ int Matrix_Adapt(struct MatrixStats *stats, struct MatrixResult *result)
             for (i = 0; i < size * (size + 1) / 2; i++)
                 packed[i] >>= 5;
         }
-        Matrix_Distance(set, resultConstants + no, vector, packed, offset, mean, size);
+        Matrix_Distance(voices, voiceConstants + no, vector, packed, offset, mean, size);
         previous = no;
     }
     internStarRec_PAL_free(offset);

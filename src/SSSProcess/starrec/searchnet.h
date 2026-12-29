@@ -2,16 +2,16 @@
 #define STARREC_SEARCHNET_H
 
 struct SearchNode {
-    int f0;
+    int arcs;
     int code;
-    int f8;
-    int begin;
-    int end;
+    int phone;
+    int loop;
+    int skip;
 };
 
 struct SearchArc {
-    int from;
     int to;
+    int score;
 };
 
 struct SearchNet {

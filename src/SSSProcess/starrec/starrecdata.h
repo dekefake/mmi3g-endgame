@@ -1,0 +1,51 @@
+#ifndef STARREC_STARRECDATA_H
+#define STARREC_STARRECDATA_H
+
+#include "decoder.h"
+#include "net.h"
+#include "voices.h"
+
+struct StarRecHmm {
+    int f0;
+    int f4;
+    int f8;
+    int f12;
+    void *f16;
+    void *f20;
+};
+
+struct StarRecLexicon {
+    int f0;
+    void *f4;
+    int f8;
+    int f12;
+    int f16;
+    int f20;
+    void *f24;
+    int f28;
+    void *f32;
+    int f36;
+    void *f40;
+    void *f44;
+    struct StarRecHmm hmm;
+};
+
+struct StarRec {
+    struct StarRecLexicon *lexicon;
+    void *f4;
+    struct StarRecDict *dict;
+    struct DecoderInfo *decoder;
+    int f16;
+    struct VoicesData *voices;
+    int f24;
+    void *f28;
+    int f32;
+    int f36;
+    void *f40;
+    void *f44;
+    void *f48;
+    int f52;
+    char outFont[256];
+};
+
+#endif

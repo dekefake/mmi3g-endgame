@@ -3,7 +3,7 @@
 
 int Srec_130(int link, struct SrecPhon *phon) __asm__("FUN_080c1610");
 int bitarray_tst(struct bitarray *bits, unsigned int index);
-int DecoderNet_HasArc(struct SrecModels *models, int from, int to) __asm__("FUN_0810dbc8");
+int Decoder_HasArc(struct SrecModels *models, int from, int to) __asm__("FUN_0810dbc8");
 int Srec_IsSilent(struct SrecPhon *phon) __asm__("FUN_080c73c8");
 
 int Srec_IsSilent(struct SrecPhon *phon)
@@ -70,14 +70,14 @@ int Srec_IsSilent(struct SrecPhon *phon)
                     next = nodes[next].next;
                     id = model[phone].id;
                     class = next >= 0 ? classes[id] : 4;
-                    if (DecoderNet_HasArc(models, phone, 0))
+                    if (Decoder_HasArc(models, phone, 0))
                         return 1;
                 }
             }
         } else {
             if (link > 1)
                 phone = nodes[link - 2].phone;
-            if (DecoderNet_HasArc(models, phone, 0))
+            if (Decoder_HasArc(models, phone, 0))
                 return 1;
         }
     }

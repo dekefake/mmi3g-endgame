@@ -21,10 +21,10 @@ struct SrecSample {
 
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void internStarRec_PAL_free(void *data);
-int StarRecTree_CountSubrule(struct SrecLexicon *lexicon, int rule) __asm__("FUN_081021c4");
+int StarRecNet_CountCands(struct SrecLexicon *lexicon, int rule) __asm__("FUN_081021c4");
 int StarRecTree_CountLinks(struct SrecNet *net, int rule) __asm__("FUN_0810218c");
 int StarRecNet_SetMaxCands(struct SrecLexicon *lexicon, int count) __asm__("FUN_0810230c");
-void StarRecTree_Expand(struct SrecLexicon *lexicon, int rule, int flat) __asm__("FUN_081023b4");
+void StarRecNet_Activate(struct SrecLexicon *lexicon, int rule, int flat) __asm__("FUN_081023b4");
 int StarRecTree_Build(struct SrecModels *models, struct SrecLexicon *lexicon,
                       struct SrecFeatures *features) __asm__("FUN_08102fdc");
 void Scores_Accumulate(int *to, int *from, struct SrecSample *sample) __asm__("FUN_0810d5ac");
@@ -65,12 +65,12 @@ int Srec_AlignWord(struct SrecPhon *phon, struct SrecSamples *samples, int rule,
     lengths = 0;
     class = lexicon->classes[rule];
     if (class == 7 || class == 8 || class == 11 || class == 12)
-        nlinks = StarRecTree_CountSubrule(lexicon, rule);
+        nlinks = StarRecNet_CountCands(lexicon, rule);
     else
         nlinks = StarRecTree_CountLinks(lexicon->net, rule);
     error = StarRecNet_SetMaxCands(lexicon, nlinks);
     if (!error) {
-        StarRecTree_Expand(lexicon, rule, 0);
+        StarRecNet_Activate(lexicon, rule, 0);
         error = StarRecTree_Build(phon->models, lexicon, phon->features);
     }
     if (error)

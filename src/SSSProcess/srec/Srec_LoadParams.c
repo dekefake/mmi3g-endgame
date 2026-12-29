@@ -65,7 +65,7 @@ int seg_Init(struct Segmenter **seg, int count, unsigned int blockSize, int bloc
 int PartModel_Create(struct SrecPhase **phase, int **map, struct PartInfo *info) __asm__("FUN_0810b19c");
 int NoiseModel_Create(struct SrecMean **mean, int **extra, int size, int input) __asm__("FUN_0810c6f0");
 int MeanBlock_Create(struct SrecTransform **transform, int **extra, struct MeanInfo *info) __asm__("FUN_0810d6dc");
-int TtsData_Create(struct SrecVoices **voices, struct VoicesInfo *info) __asm__("FUN_080cbd60");
+int Voices_Create(struct SrecVoices **voices, struct VoicesInfo *info) __asm__("FUN_080cbd60");
 int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode) __asm__("FUN_080b3abc");
 
 int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
@@ -290,7 +290,7 @@ int Srec_LoadParams(struct Srec *srec, const char *name, int mapped, int mode)
             voices.f28 = params->f44;
             voices.f36 = params->f52;
             voices.f48 = params->f72;
-            failed = TtsData_Create(&srec->voices, &voices);
+            failed = Voices_Create(&srec->voices, &voices);
         }
         if (failed) {
             StarRec_PAL_strcpy(srec->message, "cannot allocate memory");

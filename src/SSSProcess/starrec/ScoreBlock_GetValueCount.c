@@ -5,5 +5,5 @@ int ScoreBlock_GetValueCount(struct ScoreBlock *block)
 {
     if (block == 0)
         return 0;
-    return block->info->nvalues;
+    return block->voices->nvalues;
 }

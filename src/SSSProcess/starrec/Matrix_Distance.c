@@ -1,14 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-
-struct MatrixSet {
-    int f0[10];
-    int distanceShift;
-    int f44[2];
-    int shift;
-};
-
-int Matrix_Distance(const struct MatrixSet *set, int *distance, int *vector, const int *matrix, const int *offset, const int *mean, int n)
-    __asm__("FUN_080cc6a4");
+#include "voices.h"
 
 #define Fixed_Shift(value, shift) ((shift) >= 0 ? (value) << (shift) : (value) >= 0 ? ((value) + (1 << (-(shift) - 1))) >> -(shift) : -((-(value) + (1 << (-(shift) - 1))) >> -(shift)))
 
@@ -19,10 +10,10 @@ static inline int Fixed_Round(int value)
     return (value - 64) / 128;
 }
 
-int Matrix_Distance(const struct MatrixSet *set, int *distance, int *vector, const int *matrix, const int *offset, const int *mean, int n)
+int Matrix_Distance(const struct Voices *voices, int *distance, int *vector, const int *matrix, const int *offset, const int *mean, int n)
 {
-    int shift = set->shift;
-    int distanceShift = set->distanceShift;
+    int shift = voices->vectorShift;
+    int distanceShift = voices->constantShift;
     int linear = 0;
     int square;
     int i;

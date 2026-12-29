@@ -1,9 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lists.h"
+#include "voices.h"
 
-struct Voice *TtsData_FindVoice(struct TtsData *data, int id)
+struct Voice *Voices_Find(struct Voices *voices, int id)
 {
-    struct Voice *voice = data->voices;
+    struct Voice *voice = voices->voices;
 
     while (voice != 0) {
         if (voice->id == id)

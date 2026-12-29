@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-void Decoder_ResetHyps(struct SrecModels *models) __asm__("FUN_0810df00");
+void Decoder_ResetCache(struct SrecModels *models) __asm__("FUN_0810df00");
 struct SrecState *Srec_137(struct SrecPhon *phon, struct SrecState *next, int path, int score, unsigned char *f32,
                            int *f40) __asm__("FUN_080c3cb8");
 struct SrecState *Srec_138(struct SrecPhon *phon, struct SrecState *next, int frame) __asm__("FUN_080c3fa8");
@@ -39,7 +39,7 @@ void Srec_AdvanceFrame(struct SrecPhon *phon, int input)
         return;
     phon->history.f56 = 0;
     phon->history.beams[frames->frame] = beam;
-    Decoder_ResetHyps(models);
+    Decoder_ResetCache(models);
     count = 0;
     state = states;
     best = state->score;

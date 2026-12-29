@@ -3,17 +3,6 @@
 
 int StarRec_PAL_sprintf(char *dest, const char *format, ...);
 char *StarRec_PAL_strncpy(char *dest, const char *src, unsigned int size);
-struct SrecRule {
-    void *tree;
-    int used;
-    int size;
-    int *offsets;
-    char *names;
-    void *slots;
-    int nslots;
-};
-
-char *StarRecNet_GetWordName(struct StarRecNet *net, int word) __asm__("FUN_08103f58");
 
 char *StarRecNet_GetWordName(struct StarRecNet *net, int word)
 {
@@ -27,14 +16,14 @@ char *StarRecNet_GetWordName(struct StarRecNet *net, int word)
         if (word >= net->f24) {
             if (n > 0) {
                 struct StarRecRange *ranges;
-                struct SrecRule *rules;
+                struct StarRecRule *rules;
                 int found;
                 int i;
 
                 word -= net->f24 - net->nplain;
                 ranges = net->ranges;
                 if (word >= ranges[0].first && word < net->ntotal) {
-                    rules = (struct SrecRule *)net->rules;
+                    rules = net->rules;
                     found = 0;
                     i = 0;
                     while (i < n && !found) {

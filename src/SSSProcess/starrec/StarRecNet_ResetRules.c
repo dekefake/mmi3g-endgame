@@ -4,9 +4,9 @@
 static inline void ruleReset(struct StarRecNet *net, struct StarRecRule *rule, int i)
 {
     StarRecTree_Free(&rule->tree);
-    STARREC_FREE(rule->order);
-    if (rule->scores != 0)
-        StarRec_PAL_memset(rule->scores, 0, net->ranges[i].count * 4);
+    STARREC_FREE(rule->names);
+    if (rule->offsets != 0)
+        StarRec_PAL_memset(rule->offsets, 0, net->ranges[i].count * 4);
 }
 
 void StarRecNet_ResetRules(struct StarRecNet *net, int shared)

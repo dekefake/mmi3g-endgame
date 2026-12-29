@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 
-void *internStarRec_PAL_realloc(void *p, int size);
-int StarRecTree_Add(struct StarRecTree *tree, int count, int *codes, int rule) __asm__("FUN_08100f74");
-
 int StarRecTree_Add(struct StarRecTree *tree, int count, int *codes, int rule)
 {
     char name[] = "lex_AddWord";
@@ -30,7 +27,7 @@ int StarRecTree_Add(struct StarRecTree *tree, int count, int *codes, int rule)
         if (cands == 0)
             return -2;
         for (i = tree->maxCands; i < size; i++)
-            cands[i].end = -1;
+            cands[i].next = -1;
         tree->maxLinks = size;
         tree->maxCands = size;
         tree->cands = cands;
@@ -80,7 +77,7 @@ int StarRecTree_Add(struct StarRecTree *tree, int count, int *codes, int rule)
         syms[pos++] = ~codes[i];
         tree->nsyms = pos;
         words[head] = id = tree->ncands++;
-        cands[id].rule = rule;
+        cands[id].phone = rule;
         tree->f0 = codes[0];
         tree->f4 = head;
         return id;
@@ -137,17 +134,17 @@ int StarRecTree_Add(struct StarRecTree *tree, int count, int *codes, int rule)
                     if (k == -1) {
                         id = tree->ncands++;
                         words[node] = id;
-                        cands[id].rule = rule;
+                        cands[id].phone = rule;
                         return id;
                     } else {
-                        while (cands[k].rule != rule) {
-                            if (cands[k].end == -1) {
+                        while (cands[k].phone != rule) {
+                            if (cands[k].next == -1) {
                                 id = tree->ncands++;
-                                cands[k].end = id;
-                                cands[id].rule = rule;
+                                cands[k].next = id;
+                                cands[id].phone = rule;
                                 break;
                             }
-                            k = cands[k].end;
+                            k = cands[k].next;
                         }
                     }
                     return id;
@@ -180,7 +177,7 @@ int StarRecTree_Add(struct StarRecTree *tree, int count, int *codes, int rule)
                 tree->nsyms = pos;
                 id = tree->ncands++;
                 words[prev] = id;
-                cands[id].rule = rule;
+                cands[id].phone = rule;
                 break;
         } else {
             head = tree->f20;
@@ -195,7 +192,7 @@ int StarRecTree_Add(struct StarRecTree *tree, int count, int *codes, int rule)
             syms[pos] = ~syms[pos];
             id = tree->ncands++;
             words[parent] = id;
-            cands[id].rule = rule;
+            cands[id].phone = rule;
             break;
         }
         } else {
@@ -224,7 +221,7 @@ int StarRecTree_Add(struct StarRecTree *tree, int count, int *codes, int rule)
             tree->nsyms = pos;
             id = tree->ncands++;
             words[head] = id;
-            cands[id].rule = rule;
+            cands[id].phone = rule;
             return id;
         }
         codes += i;

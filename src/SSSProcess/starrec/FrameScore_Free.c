@@ -1,7 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "signal.h"
+#include "framescore.h"
 
-int MemBlock_Free(void **handle)
+int FrameScore_Free(struct FrameScore **handle)
 {
     if (*handle == 0)
         return 0;

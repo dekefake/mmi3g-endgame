@@ -1,20 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "voices.h"
 
-struct Candidates {
-    char r0[128];
-    int num;
-    short *ids;
-    int f136;
-    int *scores;
-};
-
-int Candidates_GetBest(struct Candidates *cands, int max, int *num, short *ids, int *scores) __asm__("FUN_080cc8ae");
-
-int Candidates_GetBest(struct Candidates *cands, int max, int *num, short *ids, int *scores)
+int Voices_GetCandidates(struct Voices *voices, int max, int *num, short *ids, int *scores)
 {
-    int count = cands->num;
-    short *id = cands->ids;
-    int *score = cands->scores;
+    int count = voices->ncandidates;
+    short *id = voices->ids;
+    int *score = voices->scores;
     int i;
     int j;
     int best;
