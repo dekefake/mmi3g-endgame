@@ -63,12 +63,11 @@ struct A08364cc4 {
     int m_c4;
     char m_pad2[0xf8 - 0xc8];
     int m_f8;
+    int m_fc;
 };
 struct O08364cc4 {
     char m_pad[68];
     A08364cc4 m_44;
-    char m_pad2[0x140 - 68 - sizeof(A08364cc4)];
-    int m_140;
 };
 
 static inline A08364cc4 *A(char *self) { return &(*(O08364cc4 **)(self + 0x27c))->m_44; }
@@ -93,7 +92,6 @@ void f08364cc4(char *self)
         f0835e710(*(char **)(self + 0x27c) + 0x6a8);
         f083604dc(*(char **)(self + 0x27c) + 0x6bc);
     }
-    register O08364cc4 *o __asm__("r2") = *(O08364cc4 **)(self + 0x27c);
-    if (o->m_140)
-        f083606c4((char *)o + 0x6bc);
+    if (A(self)->m_fc)
+        f083606c4(*(char **)(self + 0x27c) + 0x6bc);
 }
