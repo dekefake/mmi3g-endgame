@@ -51,12 +51,6 @@ between `libsocket.so.2` and `libc.so.2` (`@SOCKET`, `@LIBC`); the slog object b
 `$QNX_SLOG/slog.c` (2.95 `-O2 -msmallpools`, no `-fPIC`, no delay slots). Functions go to C one source per topic, as
 `split` lines (`research/multicored.md`).
 
-## devb-sdc-hbfpga
-
-Harman's SD card block driver on io-blk/CAM (`usr/bin/devb-sdc-hbfpga`), GCC 3.4.4 `-m4a`, 174 functions behind the
-asm-first link (ld 2.16.1, `hashorder split`, `linkasm.py --pic`). All of them are in C: what is left is a plain link
-without the stock file, like `src/dev-i2c-hbfpga/build.py` (`research/devb-sdc-hbfpga.md`).
-
 ## Out of scope
 
 NVIDIA's driver and GL builds (`devg-NVMiniRM`, `devg-NVMEM`, `devg-NVTS`, `NvElfLoader`, `GPIOSet`,

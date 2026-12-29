@@ -10,8 +10,6 @@
 #include "sdc_card.h"
 #include "sim.h"
 
-extern sdc_ext_t sdc_ext;
-
 int driver_priority = 0;
 static struct sigevent isr_event;
 

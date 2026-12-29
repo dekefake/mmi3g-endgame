@@ -9,7 +9,6 @@
 #include "sdc_card.h"
 #include "sim.h"
 
-extern sdc_ext_t sdc_ext;
 extern sim_entry_t sdc_sim_entry;
 static int sdc_last_error;
 static int sdc_error_reported;

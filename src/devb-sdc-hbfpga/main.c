@@ -37,7 +37,7 @@ typedef struct {
 
 extern char *__progname;
 extern int driver_priority;
-extern sdc_ext_t sdc_ext;
+sdc_ext_t sdc_ext;
 
 int sdc_attach(int arg);
 int sdc_sim_init(hba_t *hba);

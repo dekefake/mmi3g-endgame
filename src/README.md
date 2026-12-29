@@ -54,6 +54,7 @@
 - `mmelauncher`: MME launcher and supervisor
 - `dev-ipc`: Harman IPC resource manager
 - `dev-i2c-hbfpga`: FPGA I2C resource manager
+- `devb-sdc-hbfpga`: FPGA SD card block driver
 - `dev-mlb`: MOST MediaLB resource manager
 - `devn-mlb.so`: MOST MediaLB io-net driver
 - `iofs-pfs.so`: MTP Play for Sure filesystem driver
