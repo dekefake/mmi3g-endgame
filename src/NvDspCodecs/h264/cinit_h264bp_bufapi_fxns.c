@@ -1,4 +1,4 @@
-extern char L_8092d2b4[];
+extern char h264bp_bufapi_fxns[];
 extern void h264bp_bufapi_alloc(void);
 extern void h264bp_bufapi_control(void);
 extern void h264bp_bufapi_free(void);
@@ -23,7 +23,7 @@ const struct {
     } data;
 } cinit_h264bp_bufapi_fxns = {
     40U,
-    L_8092d2b4,
+    h264bp_bufapi_fxns,
     {
         .implementation_id = 0,
         .activate = 0,

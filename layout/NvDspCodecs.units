@@ -231,9 +231,8 @@
 8085a4e8 10 src/NvDspCodecs/h264mp/luma_4x4_block_scan_mp.c
 8085a528 10 src/NvDspCodecs/h264mp/luma_4x4_offset_stride_8.c
 8085a538 88 src/NvDspCodecs/h264mp/h264mp_recip_q16.c
-8085a5c0 64 src/NvDspCodecs/h264mp/h264mp_version_string.c
-8085a628 64 src/NvDspCodecs/h264mp/h264mp_bufapi_version_string.c
-8085a6d2 96 src/NvDspCodecs/h264mp/h264mp_strings.c
+8085a6d2 65 src/NvDspCodecs/h264mp/h264mp_strings.c
+8085a737 31 src/NvDspCodecs/h264mp/h264mp_buffer_count_error.c
 8085a768 180 src/NvDspCodecs/mp3/mp3dec_layer2_alloc_select.c
 8085a8e8 14 src/NvDspCodecs/mp3/mp3dec_layer2_sblimit.c
 8085a9a0 20 src/NvDspCodecs/mp3/mp3dec_scalefac_slen.c
@@ -460,6 +459,7 @@
 808c0b48 1748 src/NvDspCodecs/vc1/dc_high_motion_luma_vlc.c
 808c2290 1128 src/NvDspCodecs/vc1/dc_high_motion_chroma_vlc.c
 808c3500 28a00 src/NvDspCodecs/h264mp/cabac_ctx_init.c
+8092db9c 34 src/NvDspCodecs/h264/h264bp_buffer_count_error.c
 80989400 e44 src/NvDspCodecs/aac/aac_section_tables.c
 8098a248 f64 src/NvDspCodecs/aac/aac_decode_tables.c
 8098b1b0 25e8 src/NvDspCodecs/aac/aac_filterbank_tables.c
