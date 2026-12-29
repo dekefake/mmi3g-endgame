@@ -9,7 +9,7 @@ static __inline__ int hgMulsHi(int a, int b)
 {
     int hi;
 
-    __asm__("dmuls.l %1,%2\n\tsts mach,%0" : "=r" (hi) : "r" (a), "r" (b));
+    hgMulsHigh(hi, a, b);
     return hi;
 }
 
