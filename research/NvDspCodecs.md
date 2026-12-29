@@ -165,7 +165,7 @@ tried match, among them functions of WMA, WMA Pro, WMV9, MPEG-4, MPEG-2, H.264, 
 
 - `4.32` among the flags in `layout/NvDspCodecs.functions` or `dspmatch.py --flags` selects it, e.g. `4.32 -o3 -ml3`. nVidia's files get worse with it.
 - It is a Windows program and runs under `wibo`, which gives the same objects as Wine. It does not take a temporary folder with a hyphen in its path.
-- A `switch` with a table gives relocation types from 0x4000 on, which `tools/ticoff.py` does not read yet.
+- Without `-ml3` a `switch` with a table gives relocation types from 0x4000 on, which `tools/ticoff.py` does not read. With it they are the usual ones.
 
 **CSL** should be 4.32 too: 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image, its release note gives CGT 4.32 or
 5.1.0 with `-mo -al -k -qq -o3 -ml3`, and 5.1.0 does not make them. Not tried with 4.32 yet.
