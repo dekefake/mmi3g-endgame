@@ -55,6 +55,8 @@ split src/MMI3GApplication/leaf/ns2/g34n_goto.c
 split src/MMI3GApplication/leaf/ns2/s295_calls.c
 split src/MMI3GApplication/malloc/malloc_trace.c
 split src/MMI3GApplication/hb/notifySetterCalls.cc
+split src/MMI3GApplication/hb/assertOwnerSet.cc
+split src/MMI3GApplication/hb/listRefAdd.cc
 split src/MMI3GApplication/dms/sqlResultCtors.cc
 split src/MMI3GApplication/hb/stringRecordCopy.cc
 split src/MMI3GApplication/hb/callHelpers.cc
