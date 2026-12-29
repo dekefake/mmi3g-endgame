@@ -36,19 +36,19 @@ void f087805bc(char *self, int i)
     CHBTrace trace(&t087805bc);
     char *l = self + 0xd8;
     int n = *(int *)l;
+    bool isDone = false;
     if (n > i) {
-        if (i < 0)
-            goto bad;
-        T05bc t;
-        *(P05bc *)&t = *(P05bc *)e087805bc(l, i);
-        t.c = *(int *)((char *)e087805bc(l, i) + 8);
-        trace.info(s087805bca, i);
-        (*(void (**)(char *, T05bc *, int *))(*(char **)self + 156))(self, &t, &t.c);
-        goto end;
+        if (i >= 0) {
+            T05bc t;
+            *(P05bc *)&t = *(P05bc *)e087805bc(l, i);
+            t.c = *(int *)((char *)e087805bc(l, i) + 8);
+            trace.info(s087805bca, i);
+            (*(void (**)(char *, T05bc *, int *))(*(char **)self + 156))(self, &t, &t.c);
+            isDone = true;
+        }
     }
-bad:
-    trace.warning(s087805bcb, i, n);
-end:;
+    if (!isDone)
+        trace.warning(s087805bcb, i, n);
 }
 
 struct W08777974 { int a, b; };

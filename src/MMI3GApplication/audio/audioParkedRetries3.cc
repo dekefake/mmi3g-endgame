@@ -128,6 +128,7 @@ extern "C" void FUN_08435624(char *self, int *list, Item08435624 *item)
     bool found = false;
     int i = 0;
     CHBTrace t(&ti08435624);
+    bool isDone = false;
     if (i < *list) {
         do {
             Item08435624 *p = fn0843184c(list, i);
@@ -139,13 +140,16 @@ extern "C" void FUN_08435624(char *self, int *list, Item08435624 *item)
                 *fn0843184c(list, i) = *item;
             }
             i++;
-            if (found)
-                goto done;
+            if (found) {
+                isDone = true;
+                break;
+            }
         } while (i < *list);
     }
-    t.info(s08435624_b, (unsigned char)self[4], (unsigned char)self[5], fn08429718(item));
-    fn08435608(list, item);
-done:
+    if (!isDone) {
+        t.info(s08435624_b, (unsigned char)self[4], (unsigned char)self[5], fn08429718(item));
+        fn08435608(list, item);
+    }
     fn08433e18(self, list);
 }
 

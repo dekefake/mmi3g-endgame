@@ -16867,3 +16867,8 @@ Most near misses came from what one cse block can see. It ends at a label and at
   (`systemconfig/CTracePersistence.cc`).
 - **Nested tests whose failures all reach one shared tail**: `bool isDone = false;`, set at the end of the innermost block, and `if (!isDone) { ... }` after it (`media/CMedParkedC.cc`, `media/CMed9Trace2.cc`).
 - **`default` work shared by nested switches**: `break` everywhere and one `if (result) { ... }` on the status after the outer switch (`nav/convertPosition.cc`).
+- **`goto failed` behind every check of a lock/check/unlock function**: positive nesting. Plain checks are one `&&` chain, a check with a trace is `if (mark < 0) { trace } else if (...) { ... }`, the success path returns from the
+  innermost block and the failure code follows (`xaclib/xacNames.c`). A plain comparison next to a truth value in the chain gets folded (`movt`/`negc`); it has an `if` of its own (`xacGetPoiLinks`).
+- **A `goto` out of nested blocks**: a flag, set where the jump was, with `break` inside loops and switches, and `if (!isDone)` around what the jump skipped. The test disappears like the status test above.
+  A flag also stands for `!a && b` chains over many members (`dvd/CGMappingTable.cc`).
+- **`__builtin_expect(a && b, x)`**: `(a && b) != 0`.

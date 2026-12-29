@@ -96,49 +96,48 @@ int xacGetTmcContents(unsigned country, unsigned table, SXacTmcContents wanted, 
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_pointLocked, country, table);
-        goto failed;
-    }
-    if (wanted.m_locations) {
-        data = xacFindTmcDetails(country, table);
-        if (data)
-            if (XAC_BE32(*(const unsigned *)(data + 48))) {
-                wanted.m_locations = 0;
-                contents->m_locations = 1;
-            }
-    }
-    if (wanted.m_points) {
-        data = xacFindTmcPoints(country, table);
-        if (data)
-            if (!xacReadTmcPoints(data + 24, 16, 0, 0, 0)) {
-                wanted.m_points = 0;
-                contents->m_points = 1;
-            }
-    }
-    if (wanted.m_info || wanted.m_points || wanted.m_locations) {
-        data = xacFindTmcTable(country, table);
-        if (data) {
-            if (wanted.m_info)
-                if (!xacReadTmcInfo(data + 24, 0, 0)) {
-                    wanted.m_info = 0;
-                    contents->m_info = 1;
+    } else {
+        if (wanted.m_locations) {
+            data = xacFindTmcDetails(country, table);
+            if (data)
+                if (XAC_BE32(*(const unsigned *)(data + 48))) {
+                    wanted.m_locations = 0;
+                    contents->m_locations = 1;
                 }
-            if (wanted.m_points)
+        }
+        if (wanted.m_points) {
+            data = xacFindTmcPoints(country, table);
+            if (data)
                 if (!xacReadTmcPoints(data + 24, 16, 0, 0, 0)) {
                     wanted.m_points = 0;
                     contents->m_points = 1;
                 }
-            if (wanted.m_locations)
-                if (XAC_BE32(*(const unsigned *)(data + 48)))
-                    contents->m_locations = 1;
+        }
+        if (wanted.m_info || wanted.m_points || wanted.m_locations) {
+            data = xacFindTmcTable(country, table);
+            if (data) {
+                if (wanted.m_info)
+                    if (!xacReadTmcInfo(data + 24, 0, 0)) {
+                        wanted.m_info = 0;
+                        contents->m_info = 1;
+                    }
+                if (wanted.m_points)
+                    if (!xacReadTmcPoints(data + 24, 16, 0, 0, 0)) {
+                        wanted.m_points = 0;
+                        contents->m_points = 1;
+                    }
+                if (wanted.m_locations)
+                    if (XAC_BE32(*(const unsigned *)(data + 48)))
+                        contents->m_locations = 1;
+            }
+        }
+        if (mark != xacCheckMark()) {
+            xacTrace(s_pointChanged, country, table);
+        } else {
+            xacUnlock(g_contentLock, 3633);
+            return 0;
         }
     }
-    if (mark != xacCheckMark()) {
-        xacTrace(s_pointChanged, country, table);
-        goto failed;
-    }
-    xacUnlock(g_contentLock, 3633);
-    return 0;
-failed:
     xacUnlock(g_contentLock, 3638);
     *(unsigned *)contents = 0;
     return -1;

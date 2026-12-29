@@ -142,45 +142,42 @@ void CGAtlasController::requestGetContainersInArea(int token, int client, unsign
     bool status;
     if (!(index < MaximumDatabaseAmount)) {
         GN_ASSERT(&traceGetContainersInArea, GnError, 522, textIndexInRange, (textIndexOverflow));
-        goto failed;
-    }
-    database = &m_databases[index];
-    lockMutex(&m_mutex);
-    if (!(database->m_state == SGAtlasDatabase::Ready)) {
-        GN_ASSERT(&traceGetContainersInArea, GnError, 534, textDatabaseReady, (textNotReady));
-        goto notReady;
-    }
-    database->m_requestCount++;
-    unlockMutex(&m_mutex);
-    if (type == 8 || type == 9) {
-        status = CGAtlasGetContainersInAreaTask::create(this, database, token, client, layer, area, (CGAtlasGetContainersInAreaTask *&)task);
-        if (!(status)) {
-            GN_ASSERT(&traceGetContainersInArea, GnError, 551, textStatus, (textCanNotCreateAreaTask));
-            goto notStarted;
-        }
-    } else if (type == 10) {
-        status = CGAtlasGetSurfaceContainersInAreaTask::create(this, database, token, client, layer, area, (CGAtlasGetSurfaceContainersInAreaTask *&)task);
-        if (!(status)) {
-            GN_ASSERT(&traceGetContainersInArea, GnError, 562, textStatus, (textCanNotCreateSurfaceAreaTask));
-            goto notStarted;
-        }
     } else {
-        goto notStarted;
+        database = &m_databases[index];
+        lockMutex(&m_mutex);
+        if (!(database->m_state == SGAtlasDatabase::Ready)) {
+            GN_ASSERT(&traceGetContainersInArea, GnError, 534, textDatabaseReady, (textNotReady));
+        } else {
+            database->m_requestCount++;
+            unlockMutex(&m_mutex);
+            if (type == 8 || type == 9) {
+                status = CGAtlasGetContainersInAreaTask::create(this, database, token, client, layer, area, (CGAtlasGetContainersInAreaTask *&)task);
+                if (!(status)) {
+                    GN_ASSERT(&traceGetContainersInArea, GnError, 551, textStatus, (textCanNotCreateAreaTask));
+                    goto notStarted;
+                }
+            } else if (type == 10) {
+                status = CGAtlasGetSurfaceContainersInAreaTask::create(this, database, token, client, layer, area, (CGAtlasGetSurfaceContainersInAreaTask *&)task);
+                if (!(status)) {
+                    GN_ASSERT(&traceGetContainersInArea, GnError, 562, textStatus, (textCanNotCreateSurfaceAreaTask));
+                    goto notStarted;
+                }
+            } else {
+                goto notStarted;
+            }
+            status = m_taskQueue->addTask(task);
+            if (!(status)) {
+                GN_ASSERT(&traceGetContainersInArea, GnError, 577, textStatus, (textCanNotAddTask));
+            } else {
+                return;
+            }
+            task->destroy();
+        notStarted:
+            lockMutex(&m_mutex);
+            database->m_requestCount--;
+        }
+        unlockMutex(&m_mutex);
     }
-    status = m_taskQueue->addTask(task);
-    if (!(status)) {
-        GN_ASSERT(&traceGetContainersInArea, GnError, 577, textStatus, (textCanNotAddTask));
-        goto notAdded;
-    }
-    return;
-notAdded:
-    task->destroy();
-notStarted:
-    lockMutex(&m_mutex);
-    database->m_requestCount--;
-notReady:
-    unlockMutex(&m_mutex);
-failed:
     m_server->errorGetContainersInArea(token);
 }
 
@@ -222,46 +219,44 @@ void CGAtlasController::requestGetMultipleContainers(int token, int client, unsi
     int hasContainers;
     if (!(index < MaximumDatabaseAmount)) {
         GN_ASSERT(&traceGetMultipleContainers, GnError, 798, textIndexInRange, (textIndexOverflow));
-        goto failed;
-    }
-    database = &m_databases[index];
-    lockMutex(&m_mutex);
-    if (!(database->m_state == SGAtlasDatabase::Ready)) {
-        GN_ASSERT(&traceGetMultipleContainers, GnError, 810, textDatabaseReady, (textNotReady));
-        unlockMutex(&m_mutex);
-        goto failed;
-    }
-    database->m_requestCount++;
-    unlockMutex(&m_mutex);
-    hasContainers = type == 8 || type == 9 || type == 11;
-    if (hasContainers) {
-        status = CGAtlasGetContainerTask::create(this, database, false, token, client, layer, containers, (CGAtlasGetContainerTask *&)task);
-        if (!(status)) {
-            GN_ASSERT(&traceGetMultipleContainers, GnError, 829, textStatus, (textCanNotCreateTask));
-            goto notStarted;
-        }
-    } else if (type == 10) {
-        status = CGAtlasGetSurfaceContainerTask::create(this, database, false, token, client, layer, containers, (CGAtlasGetSurfaceContainerTask *&)task);
-        if (!(status)) {
-            GN_ASSERT(&traceGetMultipleContainers, GnError, 840, textStatus, (textCanNotCreateSurfaceTask));
-            goto notStarted;
-        }
     } else {
-        goto notStarted;
+        database = &m_databases[index];
+        lockMutex(&m_mutex);
+        if (!(database->m_state == SGAtlasDatabase::Ready)) {
+            GN_ASSERT(&traceGetMultipleContainers, GnError, 810, textDatabaseReady, (textNotReady));
+            unlockMutex(&m_mutex);
+        } else {
+            database->m_requestCount++;
+            unlockMutex(&m_mutex);
+            hasContainers = type == 8 || type == 9 || type == 11;
+            if (hasContainers) {
+                status = CGAtlasGetContainerTask::create(this, database, false, token, client, layer, containers, (CGAtlasGetContainerTask *&)task);
+                if (!(status)) {
+                    GN_ASSERT(&traceGetMultipleContainers, GnError, 829, textStatus, (textCanNotCreateTask));
+                    goto notStarted;
+                }
+            } else if (type == 10) {
+                status = CGAtlasGetSurfaceContainerTask::create(this, database, false, token, client, layer, containers, (CGAtlasGetSurfaceContainerTask *&)task);
+                if (!(status)) {
+                    GN_ASSERT(&traceGetMultipleContainers, GnError, 840, textStatus, (textCanNotCreateSurfaceTask));
+                    goto notStarted;
+                }
+            } else {
+                goto notStarted;
+            }
+            status = m_taskQueue->addTask(task);
+            if (!(status)) {
+                GN_ASSERT(&traceGetMultipleContainers, GnError, 855, textStatus, (textCanNotAddTask));
+            } else {
+                return;
+            }
+            task->destroy();
+        notStarted:
+            lockMutex(&m_mutex);
+            database->m_requestCount--;
+            unlockMutex(&m_mutex);
+        }
     }
-    status = m_taskQueue->addTask(task);
-    if (!(status)) {
-        GN_ASSERT(&traceGetMultipleContainers, GnError, 855, textStatus, (textCanNotAddTask));
-        goto notAdded;
-    }
-    return;
-notAdded:
-    task->destroy();
-notStarted:
-    lockMutex(&m_mutex);
-    database->m_requestCount--;
-    unlockMutex(&m_mutex);
-failed:
     m_server->errorGetMultipleContainers(token);
 }
 
@@ -427,45 +422,43 @@ void CGAtlasController::requestGetSingleContainer(int token, int client, unsigne
     int hasContainers;
     if (!(index < MaximumDatabaseAmount)) {
         GN_ASSERT(&traceGetSingleContainer, GnError, 688, textIndexInRange, (textIndexOverflow));
-        goto failed;
-    }
-    database = &m_databases[index];
-    lockMutex(&m_mutex);
-    if (!(database->m_state == SGAtlasDatabase::Ready)) {
-        GN_ASSERT(&traceGetSingleContainer, GnError, 700, textDatabaseReady, (textNotReady));
-        unlockMutex(&m_mutex);
-        goto failed;
-    }
-    database->m_requestCount++;
-    unlockMutex(&m_mutex);
-    hasContainers = type == 8 || type == 9 || type == 11;
-    if (hasContainers) {
-        status = CGAtlasGetContainerTask::create(this, database, true, token, client, layer, containers, (CGAtlasGetContainerTask *&)task);
-        if (!(status)) {
-            GN_ASSERT(&traceGetSingleContainer, GnError, 719, textStatus, (textCanNotCreateTask));
-            goto notStarted;
-        }
-    } else if (type == 10) {
-        status = CGAtlasGetSurfaceContainerTask::create(this, database, true, token, client, layer, containers, (CGAtlasGetSurfaceContainerTask *&)task);
-        if (!(status)) {
-            GN_ASSERT(&traceGetSingleContainer, GnError, 730, textStatus, (textCanNotCreateSurfaceTask));
-            goto notStarted;
-        }
     } else {
-        goto notStarted;
+        database = &m_databases[index];
+        lockMutex(&m_mutex);
+        if (!(database->m_state == SGAtlasDatabase::Ready)) {
+            GN_ASSERT(&traceGetSingleContainer, GnError, 700, textDatabaseReady, (textNotReady));
+            unlockMutex(&m_mutex);
+        } else {
+            database->m_requestCount++;
+            unlockMutex(&m_mutex);
+            hasContainers = type == 8 || type == 9 || type == 11;
+            if (hasContainers) {
+                status = CGAtlasGetContainerTask::create(this, database, true, token, client, layer, containers, (CGAtlasGetContainerTask *&)task);
+                if (!(status)) {
+                    GN_ASSERT(&traceGetSingleContainer, GnError, 719, textStatus, (textCanNotCreateTask));
+                    goto notStarted;
+                }
+            } else if (type == 10) {
+                status = CGAtlasGetSurfaceContainerTask::create(this, database, true, token, client, layer, containers, (CGAtlasGetSurfaceContainerTask *&)task);
+                if (!(status)) {
+                    GN_ASSERT(&traceGetSingleContainer, GnError, 730, textStatus, (textCanNotCreateSurfaceTask));
+                    goto notStarted;
+                }
+            } else {
+                goto notStarted;
+            }
+            status = m_taskQueue->addTask(task);
+            if (!(status)) {
+                GN_ASSERT(&traceGetSingleContainer, GnError, 745, textStatus, (textCanNotAddTask));
+            } else {
+                return;
+            }
+            task->destroy();
+        notStarted:
+            lockMutex(&m_mutex);
+            database->m_requestCount--;
+            unlockMutex(&m_mutex);
+        }
     }
-    status = m_taskQueue->addTask(task);
-    if (!(status)) {
-        GN_ASSERT(&traceGetSingleContainer, GnError, 745, textStatus, (textCanNotAddTask));
-        goto notAdded;
-    }
-    return;
-notAdded:
-    task->destroy();
-notStarted:
-    lockMutex(&m_mutex);
-    database->m_requestCount--;
-    unlockMutex(&m_mutex);
-failed:
     m_server->errorGetSingleContainer(token);
 }

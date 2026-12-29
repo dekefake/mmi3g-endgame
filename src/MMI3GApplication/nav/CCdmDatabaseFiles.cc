@@ -434,26 +434,29 @@ int CCdmDatabaseFiles::checkConsistency()
             return 0;
         }
         m_kind = KIND_IMAGE;
-        goto accepted;
-    }
-    if (CDM_UNLIKELY(isDatabase > 0)) {
-        if (m_count == 1) {
-            m_kind = hasDatabase;
-            goto accepted;
+    } else {
+        bool isDone = false;
+        if (CDM_UNLIKELY(isDatabase > 0)) {
+            if (m_count == 1) {
+                m_kind = hasDatabase;
+                isDone = true;
+            } else {
+                if (m_count > 0) {
+                    m_kind = KIND_MULTIPLE;
+                    isDone = true;
+                }
+            }
         }
-        if (m_count > 0) {
-            m_kind = KIND_MULTIPLE;
-            goto accepted;
+        if (!isDone) {
+            if (hasPath == 1 && m_count > 0) {
+                m_kind = KIND_MULTIPLE;
+            } else {
+                CDM_TRACE(cdmError, noFilesText);
+                m_kind = KIND_NONE;
+                return 0;
+            }
         }
     }
-    if (hasPath == 1 && m_count > 0) {
-        m_kind = KIND_MULTIPLE;
-        goto accepted;
-    }
-    CDM_TRACE(cdmError, noFilesText);
-    m_kind = KIND_NONE;
-    return 0;
-accepted:
     return 1;
 }
 

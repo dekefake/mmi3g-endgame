@@ -156,19 +156,21 @@ void C0898e36c::f0898e36c()
     CHBTrace trace(&trace_e36c);
     int kb4 = 0xb4;
     trace.info(msg_e36c_1, m_4c.c_str(), ((SubB4_e36c *)((char *)m_2c + kb4))->m_4.c_str());
+    bool isDone = false;
     if (F0813706c(&((SubB4_e36c *)((char *)m_2c + kb4))->m_4, &m_4c) != 0) {
         m_4c = ((SubB4_e36c *)((char *)m_2c + kb4))->m_4;
         State14_e36c *s14 = m_14;
         if (s14->m_188 == 2) {
             char *p = (char *)s14 + 120;
             if (*(int *)(p + 16) == 0)
-                goto done;
+                isDone = true;
         }
-        trace.info(msg_e36c_2);
-        m_40.m_8 = 1;
-        F0897bd24(this, 0, CHBString());
+        if (!isDone) {
+            trace.info(msg_e36c_2);
+            m_40.m_8 = 1;
+            F0897bd24(this, 0, CHBString());
+        }
     }
-done:
     ;
 }
 

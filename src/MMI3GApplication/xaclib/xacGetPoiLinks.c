@@ -243,25 +243,17 @@ int xacGetPoiLinks(unsigned poi, unsigned *links, int size)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_linksLocked);
-        goto failed;
+    } else if ((poi & 0xc0000000) == 0xc0000000) {
+        if (links && !xacReadPoiChunk(poi, 16, &tables) && xacIsPoiVersion(tables.m_version) &&
+            !readLinks((poi & 0x30000000) >> 28, xacNameIndex(poi), &tables, links, size)) {
+            if (mark != xacCheckMark()) {
+                xacTrace(s_linksChanged);
+            } else {
+                xacUnlock(g_linksLock, 1543);
+                return 0;
+            }
+        }
     }
-    if ((poi & 0xc0000000) != 0xc0000000)
-        goto failed;
-    if (!links)
-        goto failed;
-    if (xacReadPoiChunk(poi, 16, &tables))
-        goto failed;
-    if (!xacIsPoiVersion(tables.m_version))
-        goto failed;
-    if (readLinks((poi & 0x30000000) >> 28, xacNameIndex(poi), &tables, links, size))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_linksChanged);
-        goto failed;
-    }
-    xacUnlock(g_linksLock, 1543);
-    return 0;
-failed:
     xacUnlock(g_linksLock, 1548);
     return -1;
 }

@@ -51,47 +51,50 @@ int xacGetTimeZone(unsigned vector, unsigned *zone, unsigned *summer)
     if (mark < 0) {
         xacTrace(s_locked, vector);
         xacUnlock(g_zoneLock, 4841);
-        goto failed;
-    }
-    part = vector >> 16;
-    header = xacGetPartHeader(part);
-    if (!header) {
-        xacUnlock(g_zoneLock, 4850);
-        goto failed;
-    }
-    if (xacSwap16(*(const short *)(header + 20)) <= 2) {
-        xacUnlock(g_zoneLock, 4857);
-        goto failed;
-    }
-    xacGetPartPlace(part, &place, &layer);
-    value = xacReadLong(header + 68) & 0xffff;
-    *zone = (place & 0xfff) << 16 | value | (layer & 3) << 28 | 0x40000000;
-    value = xacReadLong(header + 72) & 0xffff;
-    *summer = (place & 0xfff) << 16 | value | (layer & 3) << 28 | 0x40000000;
-    flags = header[61];
-    if (mark != xacCheckMark()) {
-        xacTrace(s_changed, vector);
-        xacUnlock(g_zoneLock, 4872);
-        return -1;
-    }
-    xacUnlock(g_zoneLock, 4876);
-    if (!(flags >> 2 & 1)) {
-        if (xacGetVectorNames(vector, 2, 32, &count, names, types))
-            goto failed;
-        if (count > 0) {
-            for (i = 0; i < count; i++) {
-                if (types[i] == ZONE_NAME) {
-                    if (xacReadName(names[i], text))
-                        goto failed;
-                    if (!xacCompare(text, s_zone, 3))
-                        *zone = names[i];
-                    else if (!xacCompare(text, s_summer, 4))
-                        *summer = names[i];
+    } else {
+        part = vector >> 16;
+        header = xacGetPartHeader(part);
+        if (!header) {
+            xacUnlock(g_zoneLock, 4850);
+        } else if (xacSwap16(*(const short *)(header + 20)) <= 2) {
+            xacUnlock(g_zoneLock, 4857);
+        } else {
+            xacGetPartPlace(part, &place, &layer);
+            value = xacReadLong(header + 68) & 0xffff;
+            *zone = (place & 0xfff) << 16 | value | (layer & 3) << 28 | 0x40000000;
+            value = xacReadLong(header + 72) & 0xffff;
+            *summer = (place & 0xfff) << 16 | value | (layer & 3) << 28 | 0x40000000;
+            flags = header[61];
+            if (mark != xacCheckMark()) {
+                xacTrace(s_changed, vector);
+                xacUnlock(g_zoneLock, 4872);
+                return -1;
+            }
+            xacUnlock(g_zoneLock, 4876);
+            int isFailed = 0;
+            if (!(flags >> 2 & 1)) {
+                if (xacGetVectorNames(vector, 2, 32, &count, names, types)) {
+                    isFailed = 1;
+                } else {
+                    if (count > 0) {
+                        for (i = 0; i < count; i++) {
+                            if (types[i] == ZONE_NAME) {
+                                if (xacReadName(names[i], text)) {
+                                    isFailed = 1;
+                                    break;
+                                }
+                                if (!xacCompare(text, s_zone, 3))
+                                    *zone = names[i];
+                                else if (!xacCompare(text, s_summer, 4))
+                                    *summer = names[i];
+                            }
+                        }
+                    }
                 }
             }
+            if (!isFailed)
+                return 0;
         }
     }
-    return 0;
-failed:
     return -1;
 }

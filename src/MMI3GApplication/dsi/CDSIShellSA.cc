@@ -247,28 +247,34 @@ void CDSIShellSA::processServiceNotification(int id)
     stream = new CDSIStream(2000, client, 0, 0, time, size);
     if (!stream)
         hbAssertFailed(472, s_file);
+    bool hasFailed = false;
     if (id == RESPONSE_COMPONENT_STATE) {
         trace.info(s_response, name(), RPST_COMPONENT_STATE);
         stream->setType(4, RPST_COMPONENT_STATE);
         stream->putInt16(m_proxy->component());
-        if (g_dsiError.get() != -1)
-            goto exception;
-        stream->putInt32(m_proxy->state());
-        if (g_dsiError.get() != -1)
-            goto exception;
-        stream->putInt32(m_proxy->result());
-        if (g_dsiError.get() != -1)
-            goto exception;
+        if (g_dsiError.get() != -1) {
+            hasFailed = true;
+        } else {
+            stream->putInt32(m_proxy->state());
+            if (g_dsiError.get() != -1) {
+                hasFailed = true;
+            } else {
+                stream->putInt32(m_proxy->result());
+                if (g_dsiError.get() != -1)
+                    hasFailed = true;
+            }
+        }
     } else {
         trace.error(s_notificationIgnored, name(), id);
         goto cleanup;
     }
-    if (!stream)
-        hbAssertFailed(511, s_file);
-    if (!sendStream(stream))
-        hbAssertFailed(513, s_file);
-    return;
-exception:
+    if (!hasFailed) {
+        if (!stream)
+            hbAssertFailed(511, s_file);
+        if (!sendStream(stream))
+            hbAssertFailed(513, s_file);
+        return;
+    }
     if (g_dsiError.get() == -1)
         hbAssertFailed(520, s_file);
 cleanup:

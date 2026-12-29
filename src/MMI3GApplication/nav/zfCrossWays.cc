@@ -344,28 +344,30 @@ int readCrossWays(SCounterWayList *self, void *route, SCross *cross, SCounterEnt
                     continue;
                 SCounterEntry *entry = ways;
                 j = 0;
+                bool isFound = false;
                 if (self->m_count > 0) {
                     do {
-                        if (entry->m_way.m_id == next->m_id)
-                            goto found;
+                        if (entry->m_way.m_id == next->m_id) {
+                            isFound = true;
+                            break;
+                        }
                         j++;
                         entry++;
                     } while (j < self->m_count);
                 }
-                goto add;
-            found:
-                if (entry->m_distance > distance) {
-                    if (self->m_isRampUsed && (cross->m_isRamp || cross->m_be[1]))
-                        continue;
-                    if (step == 4)
-                        continue;
-                    entry->m_turn = turn;
-                    entry->m_angleSum = total;
-                    entry->m_isLeft = newSide < 0;
-                    entry->m_distance = distance;
+                if (isFound) {
+                    if (entry->m_distance > distance) {
+                        if (self->m_isRampUsed && (cross->m_isRamp || cross->m_be[1]))
+                            continue;
+                        if (step == 4)
+                            continue;
+                        entry->m_turn = turn;
+                        entry->m_angleSum = total;
+                        entry->m_isLeft = newSide < 0;
+                        entry->m_distance = distance;
+                    }
+                    continue;
                 }
-                continue;
-            add:
                 if (self->m_count > 19) {
                     rgTrace(s_errorTrace, uCrisMRisCnt);
                     continue;

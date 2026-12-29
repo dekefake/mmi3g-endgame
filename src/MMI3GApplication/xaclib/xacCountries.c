@@ -266,17 +266,14 @@ int xacSearchCenterName(int center, const char *name, int mode, SXacNameList *li
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_centerBeginCheck, center, mode, name);
-        goto failed;
+    } else if (!xacSearchName(state, xacNameId(0x80000000, center, 0x3ffff), name, mode, list)) {
+        if (mark != xacCheckMark()) {
+            xacTrace(s_centerEndCheck, center, mode, name);
+        } else {
+            xacUnlock(g_centerMutex, 412);
+            return 0;
+        }
     }
-    if (xacSearchName(state, xacNameId(0x80000000, center, 0x3ffff), name, mode, list))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_centerEndCheck, center, mode, name);
-        goto failed;
-    }
-    xacUnlock(g_centerMutex, 412);
-    return 0;
-failed:
     xacUnlock(g_centerMutex, 417);
     return -1;
 }
@@ -291,17 +288,14 @@ int xacSearchTownName(int town, const char *name, int mode, SXacNameList *list)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_townBeginCheck, town, mode, name);
-        goto failed;
+    } else if (!xacSearchName(state, xacNameId(0, town, 0x3ffff), name, mode, list)) {
+        if (mark != xacCheckMark()) {
+            xacTrace(s_townEndCheck, town, mode, name);
+        } else {
+            xacUnlock(g_townMutex, 474);
+            return 0;
+        }
     }
-    if (xacSearchName(state, xacNameId(0, town, 0x3ffff), name, mode, list))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_townEndCheck, town, mode, name);
-        goto failed;
-    }
-    xacUnlock(g_townMutex, 474);
-    return 0;
-failed:
     xacUnlock(g_townMutex, 479);
     return -1;
 }

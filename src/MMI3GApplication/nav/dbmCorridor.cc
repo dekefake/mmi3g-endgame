@@ -579,79 +579,78 @@ int loadCorridor()
     position = getWayPosition(&way);
     if (isLoadFailed())
         goto failed;
-    if (isCorridorStopped(STOP_START))
-        goto stopped;
-    error = waitForDisc(korridorLadenText);
-    if (isLoadFailed())
-        goto failed;
-    if (isCorridorStopped(STOP_START))
-        goto stopped;
-    if (error)
-        goto failed;
-    current = getWayWarnings(&way);
-    isValid = NAV_BIT(current, 0);
-    if (!isValid || (!NAV_BIT(current, 1) & NAV_BIT(firstVirtual, 31))) {
-        navTrace(xacTraceChannel, wayChangedText, -1, 2100);
-        goto failed;
+    if (!isCorridorStopped(STOP_START)) {
+        error = waitForDisc(korridorLadenText);
+        if (isLoadFailed())
+            goto failed;
+        if (!isCorridorStopped(STOP_START)) {
+            if (error)
+                goto failed;
+            current = getWayWarnings(&way);
+            isValid = NAV_BIT(current, 0);
+            if (!isValid || (!NAV_BIT(current, 1) & NAV_BIT(firstVirtual, 31))) {
+                navTrace(xacTraceChannel, wayChangedText, -1, 2100);
+                goto failed;
+            }
+            beginCorridor();
+            navTrace(navInfo, zielfeBisherText, getChunkListText(&navDatabase->m_kept, text, TEXT_SIZE));
+            if (navJob.m_scout.m_0[0]) {
+                SDestinationList destinations;
+                initDestinationList(&destinations, &navJob.m_scout);
+                SChunkList *kept = &navDatabase->m_kept;
+                initChunkList(kept);
+                copyChunkList(kept, &destinations.m_lists[0]);
+            } else {
+                updateStartChunk();
+            }
+            navTrace(navInfo, zielfeJetztText, getChunkListText(&navDatabase->m_kept, text, TEXT_SIZE));
+            navDatabase->m_flags = 0;
+            navDatabase->m_96 = MODE_CORRIDOR;
+            corridorLevel = 1;
+            result = storeRoute(&route, &way);
+            if (!isCorridorStopped(STOP_LONG_CORRIDOR)) {
+                if (result || getLoadError(0))
+                    goto failed;
+                if (!isCorridorStopped(STOP_START)) {
+                    corridorRoute = &route;
+                    preloadCorridor(&way);
+                    result = loadRouteTables(&route);
+                    if (!isCorridorStopped(STOP_LONG_CORRIDOR)) {
+                        if (result || getLoadError(0))
+                            goto failed;
+                        if (!isCorridorStopped(STOP_START)) {
+                            if (isPanicForced) {
+                                isPanicForced = 0;
+                                navTrace(xacTraceChannel, panicIsForcedText, -1, 2188);
+                                goto failed;
+                            }
+                            result = collectBlocks(&route);
+                            if (result || getLoadError(0))
+                                goto failed;
+                            if (!isCorridorStopped(STOP_START)) {
+                                printStatistics(&route);
+                                if (getLoadError(0))
+                                    goto failed;
+                                if (!isCorridorStopped(STOP_START)) {
+                                    prepareCorridorLoading();
+                                    if (getLoadError(0))
+                                        goto failed;
+                                    if (!isCorridorStopped(STOP_START)) {
+                                        corridorLevel = 2;
+                                        if (loadCorridorChunks(&route) || getLoadError(0))
+                                            goto failed;
+                                        if (!isCorridorStopped(0)) {
+                                            navTrace(navInfo, coexistenceText);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
-    beginCorridor();
-    navTrace(navInfo, zielfeBisherText, getChunkListText(&navDatabase->m_kept, text, TEXT_SIZE));
-    if (navJob.m_scout.m_0[0]) {
-        SDestinationList destinations;
-        initDestinationList(&destinations, &navJob.m_scout);
-        SChunkList *kept = &navDatabase->m_kept;
-        initChunkList(kept);
-        copyChunkList(kept, &destinations.m_lists[0]);
-    } else {
-        updateStartChunk();
-    }
-    navTrace(navInfo, zielfeJetztText, getChunkListText(&navDatabase->m_kept, text, TEXT_SIZE));
-    navDatabase->m_flags = 0;
-    navDatabase->m_96 = MODE_CORRIDOR;
-    corridorLevel = 1;
-    result = storeRoute(&route, &way);
-    if (isCorridorStopped(STOP_LONG_CORRIDOR))
-        goto stopped;
-    if (result || getLoadError(0))
-        goto failed;
-    if (isCorridorStopped(STOP_START))
-        goto stopped;
-    corridorRoute = &route;
-    preloadCorridor(&way);
-    result = loadRouteTables(&route);
-    if (isCorridorStopped(STOP_LONG_CORRIDOR))
-        goto stopped;
-    if (result || getLoadError(0))
-        goto failed;
-    if (isCorridorStopped(STOP_START))
-        goto stopped;
-    if (isPanicForced) {
-        isPanicForced = 0;
-        navTrace(xacTraceChannel, panicIsForcedText, -1, 2188);
-        goto failed;
-    }
-    result = collectBlocks(&route);
-    if (result || getLoadError(0))
-        goto failed;
-    if (isCorridorStopped(STOP_START))
-        goto stopped;
-    printStatistics(&route);
-    if (getLoadError(0))
-        goto failed;
-    if (isCorridorStopped(STOP_START))
-        goto stopped;
-    prepareCorridorLoading();
-    if (getLoadError(0))
-        goto failed;
-    if (isCorridorStopped(STOP_START))
-        goto stopped;
-    corridorLevel = 2;
-    if (loadCorridorChunks(&route) || getLoadError(0))
-        goto failed;
-    if (isCorridorStopped(0))
-        goto stopped;
-    navTrace(navInfo, coexistenceText);
-stopped:
     if (corridorLevel > 2) {
         isComplete = 1;
     } else {

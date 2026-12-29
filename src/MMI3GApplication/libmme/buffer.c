@@ -68,53 +68,52 @@ int mme_getphoto(mme_hdl_t *hdl, int a, int b, void **data, unsigned *len)
     mme_timeout_arm(hdl);
     if ((n = devctlv(hdl->fd, 0xc0180510, 1, 2, iov, iov + 1, 0)) != 0) {
         errno = n;
-        goto fail;
-    }
-    if (*p < msg.size) {
-        if (mine)
-            free(mine);
-        size = msg.size;
-        goto again;
-    }
-    if (msg.file == 0) {
-        if (mine && old)
-            free(old);
-        *data = p + 2;
-        *len = msg.size;
-        return 0;
-    }
-    if ((b = open((char *)(p + 2), 0)) == -1)
-        goto fail;
-    if (fstat(b, &st) == -1)
-        goto fail_close;
-    if (*p < st.st_size) {
-        if (mine) {
-            free(mine);
-            mine = 0;
+    } else {
+        if (*p < msg.size) {
+            if (mine)
+                free(mine);
+            size = msg.size;
+            goto again;
         }
-        if ((p = mme_buf_alloc(st.st_size)) == 0)
-            goto fail_close;
-        mine = p;
-    }
-    a = 0;
-    for (left = st.st_size; left > 0; left -= n, a += n) {
-        mme_timeout_arm(hdl);
-        if ((n = read(b, (char *)(p + 2) + a, left)) == -1) {
-            mme_timeout_check(hdl);
-            goto fail_close;
+        if (msg.file == 0) {
+            if (mine && old)
+                free(old);
+            *data = p + 2;
+            *len = msg.size;
+            return 0;
         }
-        if (n == 0)
-            break;
+        if ((b = open((char *)(p + 2), 0)) != -1) {
+            if (fstat(b, &st) == -1)
+                goto fail_close;
+            if (*p < st.st_size) {
+                if (mine) {
+                    free(mine);
+                    mine = 0;
+                }
+                if ((p = mme_buf_alloc(st.st_size)) == 0)
+                    goto fail_close;
+                mine = p;
+            }
+            a = 0;
+            for (left = st.st_size; left > 0; left -= n, a += n) {
+                mme_timeout_arm(hdl);
+                if ((n = read(b, (char *)(p + 2) + a, left)) == -1) {
+                    mme_timeout_check(hdl);
+                    goto fail_close;
+                }
+                if (n == 0)
+                    break;
+            }
+            if (mine && old)
+                free(old);
+            *data = p + 2;
+            *len = a;
+            close(b);
+            return 0;
+        fail_close:
+            close(b);
+        }
     }
-    if (mine && old)
-        free(old);
-    *data = p + 2;
-    *len = a;
-    close(b);
-    return 0;
-fail_close:
-    close(b);
-fail:
     if (mine)
         free(mine);
     return -1;

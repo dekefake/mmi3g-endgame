@@ -119,14 +119,17 @@ int findNamedWay(SNameSearch *search, const SCrossingWay *way)
         return SKIP_WAY;
     if (search->m_ownTwid == way->m_twid)
         return SKIP_WAY;
+    bool isDone = false;
     if (!search->m_isFound || search->m_mode <= 1) {
-        if (!hasName(search->m_name, way->m_twid))
-            goto skip;
-        search->m_isFound = 1;
-        if (!search->m_mode && !search->m_sort)
-            return STOP_FOUND;
+        if (!hasName(search->m_name, way->m_twid)) {
+            isDone = true;
+        } else {
+            search->m_isFound = 1;
+            if (!search->m_mode && !search->m_sort)
+                return STOP_FOUND;
+        }
     }
-    if (search->m_sort) {
+    if (!isDone && search->m_sort) {
         int rank = 3;
         int direction = way->m_flags >> 3 & 3;
         if (way->m_direction + direction != 2) {
@@ -137,7 +140,6 @@ int findNamedWay(SNameSearch *search, const SCrossingWay *way)
                 search->m_count += addTwid(search->m_sort, &info, 0, rank);
         }
     }
-skip:
     return SKIP_WAY;
 }
 

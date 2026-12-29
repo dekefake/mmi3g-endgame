@@ -144,22 +144,19 @@ int xacGetVectorName(unsigned vector, unsigned *name, int *type)
     mark = xacCheckMark();
     if (mark < 0) {
         xacTrace(s_locked, vector);
-        goto failed;
+    } else {
+        part = vector >> 16;
+        letters = vector & 0x7ffe;
+        area = xacPartArea(part);
+        if (area >= 0 && !xacFindName(area, part, letters, name, type)) {
+            if (mark != xacCheckMark()) {
+                xacTrace(s_changed, vector);
+            } else {
+                xacUnlock(g_nameLock, 4326);
+                return 0;
+            }
+        }
     }
-    part = vector >> 16;
-    letters = vector & 0x7ffe;
-    area = xacPartArea(part);
-    if (area < 0)
-        goto failed;
-    if (xacFindName(area, part, letters, name, type))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_changed, vector);
-        goto failed;
-    }
-    xacUnlock(g_nameLock, 4326);
-    return 0;
-failed:
     xacUnlock(g_nameLock, 4331);
     return -1;
 }

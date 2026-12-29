@@ -164,9 +164,9 @@ extern E81d4 *fn084381c0(void *, int) __asm__("FUN_084381c0");
 extern "C" int FUN_084381d4(char *self, unsigned short *arg)
 {
     int found = 0;
-    int i = 0;
     CHBTrace t(&ti084381d4);
-    register int *lp0 __asm__("r1") = (int *)(self + 0x188);
+    int *lp0 = (int *)(self + 0x188);
+    int i = 0;
     int *lp = lp0;
     if (found < *lp0) {
         do {

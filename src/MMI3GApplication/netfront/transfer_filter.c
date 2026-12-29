@@ -67,6 +67,7 @@ int parseFilter(void *filter, const char *text, int length)
     struct FilterState *state = filterStateLock();
     int ret;
 
+    int isDone = 0;
     if ((state->flags & 1) || state->length != 0) {
         ret = -1;
     } else {
@@ -75,22 +76,24 @@ int parseFilter(void *filter, const char *text, int length)
             tok.textLength = length;
             if (!filterTokenize(&tok, 3)) {
                 ret = -1;
-                goto done;
-            }
-            if (tok.tokenLength <= 1 || tok.token[0] != '-' || tok.token[1] != '-') {
-                ret = -8;
-                goto done;
+                isDone = 1;
+            } else {
+                if (tok.tokenLength <= 1 || tok.token[0] != '-' || tok.token[1] != '-') {
+                    ret = -8;
+                    isDone = 1;
+                }
             }
         }
-        if (!filterBufferEnsure(state->buffer, length)) {
-            ret = -6;
-        } else {
-            filterBufferCopy(state->buffer->data, text, length);
-            state->length = length;
-            ret = 0;
+        if (!isDone) {
+            if (!filterBufferEnsure(state->buffer, length)) {
+                ret = -6;
+            } else {
+                filterBufferCopy(state->buffer->data, text, length);
+                state->length = length;
+                ret = 0;
+            }
         }
     }
-done:
     filterStateUnlock(filter);
     return ret;
 }

@@ -156,27 +156,24 @@ int xacGetFirstHouseVector(SXacHouse *house, unsigned *vector)
     xacLock(g_firstVectorMutex);
     if (house->m_mark != xacCheckMark()) {
         xacTrace(s_firstStale, house->m_name);
-        goto failed;
+    } else if (!xacRefreshHouse(house)) {
+        house->m_next = house->m_base + house->m_nextOffset;
+        house->m_end = house->m_base + house->m_endOffset;
+        house->m_vectors = house->m_base + house->m_vectorsOffset;
+        house->m_vector = house->m_vectors;
+        house->m_vectorBlock = house->m_block;
+        house->m_vectorOffset = house->m_offset;
+        if (!xacReadHouseVector(house, vector)) {
+            house->m_vectorsOffset = house->m_vectors - house->m_base;
+            house->m_vectorPosition = house->m_vector - house->m_base;
+            if (house->m_mark != xacCheckMark()) {
+                xacTrace(s_firstChanged, house->m_name);
+            } else {
+                xacUnlock(g_firstVectorMutex, 1262);
+                return 0;
+            }
+        }
     }
-    if (xacRefreshHouse(house))
-        goto failed;
-    house->m_next = house->m_base + house->m_nextOffset;
-    house->m_end = house->m_base + house->m_endOffset;
-    house->m_vectors = house->m_base + house->m_vectorsOffset;
-    house->m_vector = house->m_vectors;
-    house->m_vectorBlock = house->m_block;
-    house->m_vectorOffset = house->m_offset;
-    if (xacReadHouseVector(house, vector))
-        goto failed;
-    house->m_vectorsOffset = house->m_vectors - house->m_base;
-    house->m_vectorPosition = house->m_vector - house->m_base;
-    if (house->m_mark != xacCheckMark()) {
-        xacTrace(s_firstChanged, house->m_name);
-        goto failed;
-    }
-    xacUnlock(g_firstVectorMutex, 1262);
-    return 0;
-failed:
     xacUnlock(g_firstVectorMutex, 1267);
     return -1;
 }

@@ -42,60 +42,63 @@ int appendSpanishNumber(CSpeechText *text, int isFinal, int value, int isCountin
     int tens = value / 10 % 10;
     int ones = value % 10;
     const char *words;
+    bool isDone = false;
     if (hundreds != 0) {
         if ((hundreds == 1 && tens == 0) != 0) {
             if (ones == 0) {
                 appendText(text, cien);
-                goto tens;
+                isDone = true;
             }
         }
-        switch (hundreds) {
-        case 1:
-            appendText(text, ciento);
-            words = 0;
-            break;
-        case 5:
-            if (isFeminine)
-                appendText(text, quinienTas);
-            else if (text->m_isFinal)
-                appendText(text, quinienTosp);
-            else
-                appendText(text, quinienTos);
-            words = 0;
-            break;
-        case 7:
-            words = sete;
-            break;
-        case 9:
-            words = nove;
-            break;
-        case 2:
-        case 3:
-        case 4:
-        case 6:
-        case 8:
-            words = s_spanishDigits[hundreds];
-            break;
-        default:
-            words = 0;
-            break;
-        }
-        if (words) {
-            appendText(text, words);
-            if (isFeminine) {
-                appendText(text, cienTas);
-            } else {
-                if ((isFinal && tens == 0) != 0) {
-                    if (ones == 0) {
-                        appendText(text, cienTosp);
-                        goto tens;
+        if (!isDone) {
+            switch (hundreds) {
+            case 1:
+                appendText(text, ciento);
+                words = 0;
+                break;
+            case 5:
+                if (isFeminine)
+                    appendText(text, quinienTas);
+                else if (text->m_isFinal)
+                    appendText(text, quinienTosp);
+                else
+                    appendText(text, quinienTos);
+                words = 0;
+                break;
+            case 7:
+                words = sete;
+                break;
+            case 9:
+                words = nove;
+                break;
+            case 2:
+            case 3:
+            case 4:
+            case 6:
+            case 8:
+                words = s_spanishDigits[hundreds];
+                break;
+            default:
+                words = 0;
+                break;
+            }
+            if (words) {
+                appendText(text, words);
+                if (isFeminine) {
+                    appendText(text, cienTas);
+                } else {
+                    if ((isFinal && tens == 0) != 0) {
+                        if (ones == 0) {
+                            appendText(text, cienTosp);
+                            isDone = true;
+                        }
                     }
+                    if (!isDone)
+                        appendText(text, cienTos);
                 }
-                appendText(text, cienTos);
             }
         }
     }
-tens:
     switch (tens) {
     case 0:
         break;
@@ -124,14 +127,15 @@ tens:
         break;
     }
     if ((ones == 0 && value != 0) == 0) {
+        bool isDone = false;
         if (!isCounting) {
             if (ones == 1) {
                 words = isFeminine ? una : un;
-                goto last;
+                isDone = true;
             }
         }
-        words = isFinal ? s_spanishFinalDigits[ones] : s_spanishDigits[ones];
-    last:
+        if (!isDone)
+            words = isFinal ? s_spanishFinalDigits[ones] : s_spanishDigits[ones];
         appendText(text, words);
     }
 end:

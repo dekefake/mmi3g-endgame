@@ -108,14 +108,13 @@ int xacGetLaneLinks(const SXacLaneRecord *record, unsigned lane, unsigned side, 
         return -1;
     xacLock(g_linkMutex);
     mark = xacCheckMark();
-    if (mark < 0)
-        goto failed;
-    result = xacReadLaneLinks(record, lane, side, links);
-    if (mark != xacCheckMark())
-        goto failed;
-    xacUnlock(g_linkMutex, 593);
-    return result;
-failed:
+    if (mark >= 0) {
+        result = xacReadLaneLinks(record, lane, side, links);
+        if (mark == xacCheckMark()) {
+            xacUnlock(g_linkMutex, 593);
+            return result;
+        }
+    }
     xacUnlock(g_linkMutex, 598);
     return -1;
 }

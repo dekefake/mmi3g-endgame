@@ -77,21 +77,24 @@ int Shell_finishCertificate(struct Shell *shell)
     struct DialogData *data = &shell->m_dialogData;
     int result = -1;
 
+    int isDone = 0;
     if (Engine_answerDialog(Shell_engine(shell), shell->m_dialog, &shell->m_reply)) {
         result = 0;
         if (shell->m_reply.m_isAccepted) {
             if (shell->m_ops->m_dialogDone) {
                 if (!data->m_second)
-                    goto end;
-                shell->m_ops->m_dialogDone(shell, data->m_second);
+                    isDone = 1;
+                else
+                    shell->m_ops->m_dialogDone(shell, data->m_second);
             }
-            if (data->m_second && data->m_value != -2 && data->m_first) {
-                Resource_setOption(*(void **)data->m_first, data->m_value, 1);
-                Resource_setOption(*(void **)data->m_first, data->m_value, 0);
+            if (!isDone) {
+                if (data->m_second && data->m_value != -2 && data->m_first) {
+                    Resource_setOption(*(void **)data->m_first, data->m_value, 1);
+                    Resource_setOption(*(void **)data->m_first, data->m_value, 0);
+                }
             }
         }
     }
-end:
     return result;
 }
 

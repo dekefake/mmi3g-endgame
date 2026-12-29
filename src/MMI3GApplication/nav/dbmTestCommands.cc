@@ -238,6 +238,7 @@ const char *runRouteCommand(int key)
     int distance;
     int i;
     int error;
+    bool isDone = false;
     switch (key) {
     case '1':
         i = 0;
@@ -249,13 +250,17 @@ const char *runRouteCommand(int key)
             if (i > MAX_UPDATES) {
                 navTrace(xacTraceChannel, endlosschleifeAbgebrochenText, -1, 368);
                 text = errorInRTLText;
-                goto end;
+                isDone = true;
+                break;
             }
         }
+        if (isDone)
+            break;
         if (error < 0) {
             navTrace(xacTraceChannel, fehlerInKdvRtlUpdateText, error, 374, i);
             text = errorInRTLText;
-            goto end;
+            isDone = true;
+            break;
         }
         navTrace(navInfo, kdvRtlUpdateWurdeMalText, i);
     case '4':
@@ -275,35 +280,39 @@ const char *runRouteCommand(int key)
             routeFormat = 0;
         printText(commandText, sizeof(commandText), formatText, routeFormat);
         text = commandText;
-        goto end;
+        isDone = true;
+        break;
     case 'm':
         routeFormat = 1;
         printText(commandText, sizeof(commandText), formatText, routeFormat);
         text = commandText;
-        goto end;
+        isDone = true;
+        break;
     default:
         text = 0;
-        goto end;
+        isDone = true;
+        break;
     }
-    if (getRouteLine(routeLine, &distance, &flags)) {
-        text = errorInRTLText;
-    } else if ((short)getRouteLineName(routeLine, routeText, sizeof(routeText), 224, 0, 0, 1, emptyText2, 0, 0, uNKNOWNText)) {
-        text = errorInRTLText;
-    } else {
-        switch (routeFormat) {
-        case 1:
-            printText(commandText, sizeof(commandText), mText, distance, routeText);
-            break;
-        case 2:
-            printText(commandText, sizeof(commandText), emptyText3, routeText);
-            break;
-        default:
-            printText(commandText, sizeof(commandText), routeMeterText, routeLine, distance, flags, routeText);
-            break;
+    if (!isDone) {
+        if (getRouteLine(routeLine, &distance, &flags)) {
+            text = errorInRTLText;
+        } else if ((short)getRouteLineName(routeLine, routeText, sizeof(routeText), 224, 0, 0, 1, emptyText2, 0, 0, uNKNOWNText)) {
+            text = errorInRTLText;
+        } else {
+            switch (routeFormat) {
+            case 1:
+                printText(commandText, sizeof(commandText), mText, distance, routeText);
+                break;
+            case 2:
+                printText(commandText, sizeof(commandText), emptyText3, routeText);
+                break;
+            default:
+                printText(commandText, sizeof(commandText), routeMeterText, routeLine, distance, flags, routeText);
+                break;
+            }
+            text = commandText;
         }
-        text = commandText;
     }
-end:
     return text;
 }
 
