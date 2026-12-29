@@ -12544,6 +12544,12 @@ split src/MMI3GApplication/netfront/listbox_text.c
 split src/MMI3GApplication/netfront/popup_state.c
 split src/MMI3GApplication/netfront/window_rects.c
 split src/MMI3GApplication/netfront/window_style.c
+split src/MMI3GApplication/netfront/browser_views.c
+split src/MMI3GApplication/netfront/certificate_store.c
+split src/MMI3GApplication/netfront/der_reader.c
+split src/MMI3GApplication/netfront/event_dispatch.c
+split src/MMI3GApplication/netfront/frame_measure.c
+split src/MMI3GApplication/netfront/url_caches.c
 split src/MMI3GApplication/escrypt/sha_1.c
 split src/MMI3GApplication/escrypt/rsa.c
 split src/MMI3GApplication/escrypt/aes.c
