@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSGTmcDataResponsePayload {
-    int m_0[10];
+    char m_pad0[40];
     int m_40;
 };
 

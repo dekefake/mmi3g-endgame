@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSPHCarComfortResponsePayload {
-    int m_0[105];
+    char m_pad0[420];
 };
 
 class CSPHCarComfortResponse : public CHBStubMessage {
@@ -18,26 +18,26 @@ private:
 
 class CSPHCarComfortStub : public CHBStub {
 public:
-    void sendAcknowledgeRDKSavePressuresResponse() __asm__("FUN_0914c89c");
-    void sendAcknowledgeRDKEducateSensorsResponse() __asm__("FUN_0914c924");
+    void responseAcknowledgeRDKEducateSensors() __asm__("FUN_0914c924");
+    void responseAcknowledgeRDKSavePressures() __asm__("FUN_0914c89c");
 };
 
-void CSPHCarComfortStub::sendAcknowledgeRDKSavePressuresResponse()
-{
-    int client = findClient(0x80000001);
-    if (client >= 0) {
-        const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSPHCarComfortResponse *message = new CSPHCarComfortResponse(receiver, CHBStubMessage::Response, 0x80000001);
-        sendResponse(client, message);
-    }
-}
-
-void CSPHCarComfortStub::sendAcknowledgeRDKEducateSensorsResponse()
+void CSPHCarComfortStub::responseAcknowledgeRDKEducateSensors()
 {
     int client = findClient(0x80000000);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
         CSPHCarComfortResponse *message = new CSPHCarComfortResponse(receiver, CHBStubMessage::Response, 0x80000000);
+        sendResponse(client, message);
+    }
+}
+
+void CSPHCarComfortStub::responseAcknowledgeRDKSavePressures()
+{
+    int client = findClient(0x80000001);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CSPHCarComfortResponse *message = new CSPHCarComfortResponse(receiver, CHBStubMessage::Response, 0x80000001);
         sendResponse(client, message);
     }
 }

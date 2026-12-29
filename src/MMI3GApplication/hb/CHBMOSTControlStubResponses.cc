@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CHBMOSTControlResponsePayload {
-    int m_0[2];
+    char m_pad0[8];
     int m_8;
 };
 
@@ -19,17 +19,17 @@ private:
 
 class CHBMOSTControlStub : public CHBStub {
 public:
-    void sendResponse2(const int &value) __asm__("FUN_08c56968");
-    void sendResponse1(const int &value) __asm__("FUN_08c569fc");
     void sendResponse0(const int &value) __asm__("FUN_08c56a90");
+    void sendResponse1(const int &value) __asm__("FUN_08c569fc");
+    void sendResponse2(const int &value) __asm__("FUN_08c56968");
 };
 
-void CHBMOSTControlStub::sendResponse2(const int &value)
+void CHBMOSTControlStub::sendResponse0(const int &value)
 {
-    int client = findClient(0x80000002);
+    int client = findClient(0x80000000);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
-        CHBMOSTControlResponse *message = new CHBMOSTControlResponse(receiver, CHBStubMessage::Response, 0x80000002);
+        CHBMOSTControlResponse *message = new CHBMOSTControlResponse(receiver, CHBStubMessage::Response, 0x80000000);
         message->payload().m_8 = value;
         sendResponse(client, message);
     }
@@ -46,12 +46,12 @@ void CHBMOSTControlStub::sendResponse1(const int &value)
     }
 }
 
-void CHBMOSTControlStub::sendResponse0(const int &value)
+void CHBMOSTControlStub::sendResponse2(const int &value)
 {
-    int client = findClient(0x80000000);
+    int client = findClient(0x80000002);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
-        CHBMOSTControlResponse *message = new CHBMOSTControlResponse(receiver, CHBStubMessage::Response, 0x80000000);
+        CHBMOSTControlResponse *message = new CHBMOSTControlResponse(receiver, CHBStubMessage::Response, 0x80000002);
         message->payload().m_8 = value;
         sendResponse(client, message);
     }

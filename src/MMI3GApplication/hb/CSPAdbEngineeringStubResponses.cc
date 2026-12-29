@@ -19,17 +19,17 @@ private:
 
 class CSPAdbEngineeringStub : public CHBStub {
 public:
-    void sendResponse0(const int &a, const int &b) __asm__("FUN_091219c8");
+    void sendResponse0(const int &value1, const int &value2) __asm__("FUN_091219c8");
 };
 
-void CSPAdbEngineeringStub::sendResponse0(const int &a, const int &b)
+void CSPAdbEngineeringStub::sendResponse0(const int &value1, const int &value2)
 {
     int client = findClient(0x80000000);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
         CSPAdbEngineeringResponse *message = new CSPAdbEngineeringResponse(receiver, CHBStubMessage::Response, 0x80000000);
-        message->payload().m_0 = a;
-        message->payload().m_4 = b;
+        message->payload().m_0 = value1;
+        message->payload().m_4 = value2;
         sendResponse(client, message);
     }
 }

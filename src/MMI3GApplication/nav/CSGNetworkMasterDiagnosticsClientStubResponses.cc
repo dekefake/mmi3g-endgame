@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSGNetworkMasterDiagnosticsClientResponsePayload {
-    int m_0[6];
+    char m_pad0[24];
     int m_24;
 };
 

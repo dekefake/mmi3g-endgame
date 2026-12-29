@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CHBServiceBrokerResponsePayload {
-    int m_0[110];
+    char m_pad0[440];
 };
 
 class CHBServiceBrokerResponse : public CHBStubMessage {
@@ -18,19 +18,9 @@ private:
 
 class CHBServiceBrokerStub : public CHBStub {
 public:
-    void sendResponse3() __asm__("FUN_08060e14");
     void sendResponse2() __asm__("FUN_08060e9c");
+    void sendResponse3() __asm__("FUN_08060e14");
 };
-
-void CHBServiceBrokerStub::sendResponse3()
-{
-    int client = findClient(0x80000003);
-    if (client >= 0) {
-        const CHBProcess &receiver = m_clients.at(client).m_process;
-        CHBServiceBrokerResponse *message = new CHBServiceBrokerResponse(receiver, CHBStubMessage::Response, 0x80000003);
-        sendResponse(client, message);
-    }
-}
 
 void CHBServiceBrokerStub::sendResponse2()
 {
@@ -38,6 +28,16 @@ void CHBServiceBrokerStub::sendResponse2()
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
         CHBServiceBrokerResponse *message = new CHBServiceBrokerResponse(receiver, CHBStubMessage::Response, 0x80000002);
+        sendResponse(client, message);
+    }
+}
+
+void CHBServiceBrokerStub::sendResponse3()
+{
+    int client = findClient(0x80000003);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CHBServiceBrokerResponse *message = new CHBServiceBrokerResponse(receiver, CHBStubMessage::Response, 0x80000003);
         sendResponse(client, message);
     }
 }

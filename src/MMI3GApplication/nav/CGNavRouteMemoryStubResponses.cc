@@ -1,16 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN24CGNavRouteMemoryResponsenwEj=0x0807e738 _ZN24CGNavRouteMemoryResponseC1ERK10CHBProcessij=0x0817e530 */
 #include "CHBStub.h"
-
-struct CGNavRouteMemoryResponseValues {
-    int m_0[11];
-    int m_44;
-    int m_48[125];
-};
+#include "CHBStubPayloadTypes.h"
 
 struct CGNavRouteMemoryResponsePayload {
-    int m_0[16];
-    CGNavRouteMemoryResponseValues m_values;
+    char m_pad0[108];
+    int m_108;
+    CGNavMetaDataVector m_112;
+    char m_pad156[456];
 };
 
 class CGNavRouteMemoryResponse : public CHBStubMessage {
@@ -18,7 +15,6 @@ public:
     CGNavRouteMemoryResponse(const CHBProcess &receiver, int type, unsigned id);
     void *operator new(unsigned size) throw();
     CGNavRouteMemoryResponsePayload &payload() { return m_payload; }
-    CGNavRouteMemoryResponseValues &values() { return m_payload.m_values; }
 
 private:
     CGNavRouteMemoryResponsePayload m_payload;
@@ -26,16 +22,29 @@ private:
 
 class CGNavRouteMemoryStub : public CHBStub {
 public:
-    void sendReplaceRoutesResult(const int &value) __asm__("FUN_0817ce4c");
+    void sendResponse4(const CGNavMetaDataVector &value1, const int &value2) __asm__("FUN_0817d758");
+    void responseRM_ReplaceRoutesResult(const int &value) __asm__("FUN_0817ce4c");
 };
 
-void CGNavRouteMemoryStub::sendReplaceRoutesResult(const int &value)
+void CGNavRouteMemoryStub::sendResponse4(const CGNavMetaDataVector &value1, const int &value2)
+{
+    int client = findClient(0x80000004);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CGNavRouteMemoryResponse *message = new CGNavRouteMemoryResponse(receiver, CHBStubMessage::Response, 0x80000004);
+        message->payload().m_112 = value1;
+        message->payload().m_108 = value2;
+        sendResponse(client, message);
+    }
+}
+
+void CGNavRouteMemoryStub::responseRM_ReplaceRoutesResult(const int &value)
 {
     int client = findClient(0x80000006);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
         CGNavRouteMemoryResponse *message = new CGNavRouteMemoryResponse(receiver, CHBStubMessage::Response, 0x80000006);
-        message->values().m_44 = value;
+        message->payload().m_108 = value;
         sendResponse(client, message);
     }
 }

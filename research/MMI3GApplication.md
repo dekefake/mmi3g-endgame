@@ -603,13 +603,14 @@ history, last in 2721066e7e. So are the lifters and their helpers (`liftsimple.p
   functions with a second constructor, and the `insert`/`remove`/`squeeze` instances.
 - `hb/hbListInsertInst.cc` (`tools/genlistinsert.py`: plain element types only; the constructor/destructor ones differ in
   the pool order), `hb/dsiDispatchInst.cc` (`genlistdispatch.py`: all 369 two-cast message dispatchers, with the
-  handler-less first cast `if (a) return;`; a file literal without an `s_` symbol is `d_<addr>`) and `*StubResponses.cc`
-  (`genliststub.py`: the stub senders with no payload, one word payload (`msg->word(off)` or `sub(B).m_w[k]`) or two
-  `const int &` words). `hb/dsiStubPayloadInst*.cc` (`tools/genstubpayload.py`) interpret the code after the message
-  constructor into stores (`int`/`unsigned char`/`unsigned short` payloads as `const T &` parameters, `sub(B)` base from
-  the first `add #B` or `mov.w` constant) and `operator=` assigns (`__movstrSI12_i4` for 12-byte structs) and try
-  absolute `msg->m_raw` offsets, then a sub-object base. About 100 senders are left (two objects behind a spilled
-  stack argument, `fmov`, `mov.b @rN+`, mixed `mov.w`/`mov.l` bases, byte stores before a call).
+  handler-less first cast `if (a) return;`; a file literal without an `s_` symbol is `d_<addr>`) and `*StubResponses.cc`,
+  one file per DSI interface with all its response senders. Every sender has the same form, whatever the payload:
+  `const CHBProcess &receiver = ...; XResponse *message = new XResponse(receiver, CHBStubMessage::Response, id);
+  message->payload().m_N = value; ...; sendResponse(client, message);`, the payload a member behind an inline accessor
+  (`hb/CHBStub.h`, field types in `hb/CHBStubPayloadTypes.h`). The interface follows from the message constructor
+  (`XResponseEvent` in `event/XEvents.cc`), the method name from the `SPHx::RPST_*` table behind `XIdConversion` and
+  `XNames`, or from an `UPD_ID_response*` trace in a `processEvent` of that interface; without either it is
+  `sendResponseN`.
 - `hb/factoryInst.cc` (`tools/genfactory.py`): the `T *create(args) { return new T(args); }` factories (class
   `operator new(unsigned) throw()` mapped to 0x807e738, an incoming-argument `int` constructor); about 340 candidates
   remain, mostly factories that return a base sub-object (`mov #N,r0` null path, `add #N,r0`).
@@ -846,7 +847,7 @@ Parked:
 ## Audio/tuner/speech generated families (mmi-av8)
 
 - `tools/gensatrace.py`, `genstubspill.py`, `genfsm834.py`, `genstaticmulti2.py`, `genlisteq.py`, `genlistcopyctor.py`,
-  `genstubnotify.py` emit `hb/saTraceSwitchInst.cc`, `dsiStubSpillInst.cc`, `fsmSingleArmInst.cc`, `staticInitMultiInst.cc`,
+  `genstubnotify.py` emit `hb/saTraceSwitchInst.cc`, `fsmSingleArmInst.cc`, `staticInitMultiInst.cc`,
   `listEqInst.cc`, `listCopyCtorInst.cc`, `dsiStubNotifyInst.cc` (functions that compile identical; the rest are skipped).
 - Parked: 0x917d230 family (a load is placed differently), the 45-instruction trace-plus-vcall family at 0x8426408 (delay slot),
   0x8436758 (state dump: the `bt.s` delay slot holds `mov r9,r4` from the fall-through, ours takes the counter copy from
@@ -1022,7 +1023,7 @@ Parked:
   (`0906538c 09065408 090652d8 09066070 09065bb8 09066120`: `m = create(kind);` then inline `const T &` setters of the
   data struct at +56, `send(m)`; a `short` parameter read from its frame slot after the call and one forwarded from a
   register are `const short a` both), `audio/proxyRequestAssign.cc` (`0906b8c0 0906b934 0906b9a8`, as `reqAV20A.cc` with
-  the stack argument `const void *const`), `audio/stubPostValues.cc` (`09062c5c 0906b1ac 0906b26c 0906b32c`),
+  the stack argument `const void *const`), `hb/CSPHMapViewerStubResponses.cc` and `hb/CSPHTmcStubResponses.cc` (`09062c5c 0906b1ac 0906b26c 0906b32c`),
   `audio/assignOps.cc` (`09061b94 09061c0c`: `if (&o != this)`; `09063320 0906b168`: copy and swap) and
   `audio/proxyCtorNosib.cc` (`09060984 09069560`: `CHBProxy(a, b, n, info(), &m_x, ...)`; the `add #12,r15` ahead of the
   vptr store needs a member with an inline empty constructor).
@@ -1703,7 +1704,6 @@ Parked:
     allocation time than any field, cast or setter shape gave.
   - `091cfcfc` is the message factory `new M(address(), kind)`; the sender behind it at 0x91cfd4c had no entry in
     the bodies file (its range was listed under 0x8879bdc).
-- `0913d568` (`sa/stubSendWord.cc`): the DSI stub sender template with `D &d = msg->d; d.f64 = p0;`.
 - `sa/assignMembers.cc`: member-wise `operator=` returning `*this`. `09186db4`: the 8-byte members are `long long`;
   as two-`int` structs `this` and `o` swap registers and the high-word stores move. `0907cba8`: `if (&o != this)`
   (operand order of the `cmp/eq`), a base `operator=` call, and two-`char` members whose inline `operator=` has

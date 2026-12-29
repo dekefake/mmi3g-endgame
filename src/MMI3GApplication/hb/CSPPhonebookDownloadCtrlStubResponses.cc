@@ -3,7 +3,7 @@
 #include "CHBStub.h"
 
 struct CSPPhonebookDownloadCtrlResponsePayload {
-    int m_0[2];
+    char m_pad0[8];
     int m_8;
     int m_12;
     int m_16;
@@ -22,44 +22,20 @@ private:
 
 class CSPPhonebookDownloadCtrlStub : public CHBStub {
 public:
-    void sendResponse4(const int &a, const int &b) __asm__("FUN_091cae84");
-    void sendResponse3(const int &a, const int &b) __asm__("FUN_091caf24");
-    void sendResponse2(const int &value) __asm__("FUN_091cafc4");
-    void sendResponse1(const int &value) __asm__("FUN_091cb058");
     void sendResponse0(const int &value) __asm__("FUN_091cb0ec");
+    void sendResponse1(const int &value) __asm__("FUN_091cb058");
+    void sendResponse2(const int &value) __asm__("FUN_091cafc4");
+    void sendResponse3(const int &value1, const int &value2) __asm__("FUN_091caf24");
+    void sendResponse4(const int &value1, const int &value2) __asm__("FUN_091cae84");
 };
 
-void CSPPhonebookDownloadCtrlStub::sendResponse4(const int &a, const int &b)
+void CSPPhonebookDownloadCtrlStub::sendResponse0(const int &value)
 {
-    int client = findClient(0x80000004);
+    int client = findClient(0x80000000);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSPPhonebookDownloadCtrlResponse *message = new CSPPhonebookDownloadCtrlResponse(receiver, CHBStubMessage::Response, 0x80000004);
-        message->payload().m_16 = a;
-        message->payload().m_8 = b;
-        sendResponse(client, message);
-    }
-}
-
-void CSPPhonebookDownloadCtrlStub::sendResponse3(const int &a, const int &b)
-{
-    int client = findClient(0x80000003);
-    if (client >= 0) {
-        const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSPPhonebookDownloadCtrlResponse *message = new CSPPhonebookDownloadCtrlResponse(receiver, CHBStubMessage::Response, 0x80000003);
-        message->payload().m_16 = a;
-        message->payload().m_20 = b;
-        sendResponse(client, message);
-    }
-}
-
-void CSPPhonebookDownloadCtrlStub::sendResponse2(const int &value)
-{
-    int client = findClient(0x80000002);
-    if (client >= 0) {
-        const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSPPhonebookDownloadCtrlResponse *message = new CSPPhonebookDownloadCtrlResponse(receiver, CHBStubMessage::Response, 0x80000002);
-        message->payload().m_12 = value;
+        CSPPhonebookDownloadCtrlResponse *message = new CSPPhonebookDownloadCtrlResponse(receiver, CHBStubMessage::Response, 0x80000000);
+        message->payload().m_8 = value;
         sendResponse(client, message);
     }
 }
@@ -75,13 +51,37 @@ void CSPPhonebookDownloadCtrlStub::sendResponse1(const int &value)
     }
 }
 
-void CSPPhonebookDownloadCtrlStub::sendResponse0(const int &value)
+void CSPPhonebookDownloadCtrlStub::sendResponse2(const int &value)
 {
-    int client = findClient(0x80000000);
+    int client = findClient(0x80000002);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSPPhonebookDownloadCtrlResponse *message = new CSPPhonebookDownloadCtrlResponse(receiver, CHBStubMessage::Response, 0x80000000);
-        message->payload().m_8 = value;
+        CSPPhonebookDownloadCtrlResponse *message = new CSPPhonebookDownloadCtrlResponse(receiver, CHBStubMessage::Response, 0x80000002);
+        message->payload().m_12 = value;
+        sendResponse(client, message);
+    }
+}
+
+void CSPPhonebookDownloadCtrlStub::sendResponse3(const int &value1, const int &value2)
+{
+    int client = findClient(0x80000003);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CSPPhonebookDownloadCtrlResponse *message = new CSPPhonebookDownloadCtrlResponse(receiver, CHBStubMessage::Response, 0x80000003);
+        message->payload().m_16 = value1;
+        message->payload().m_20 = value2;
+        sendResponse(client, message);
+    }
+}
+
+void CSPPhonebookDownloadCtrlStub::sendResponse4(const int &value1, const int &value2)
+{
+    int client = findClient(0x80000004);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CSPPhonebookDownloadCtrlResponse *message = new CSPPhonebookDownloadCtrlResponse(receiver, CHBStubMessage::Response, 0x80000004);
+        message->payload().m_16 = value1;
+        message->payload().m_8 = value2;
         sendResponse(client, message);
     }
 }

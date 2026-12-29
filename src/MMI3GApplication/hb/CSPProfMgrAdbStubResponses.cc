@@ -3,7 +3,10 @@
 #include "CHBStub.h"
 
 struct CSPProfMgrAdbResponsePayload {
-    int m_0[9];
+    char m_pad0[24];
+    int m_24;
+    int m_28;
+    int m_32;
     int m_36;
 };
 
@@ -19,40 +22,33 @@ private:
 
 class CSPProfMgrAdbStub : public CHBStub {
 public:
-    void deleteDatabaseResult(const int &value) __asm__("FUN_091cf1c8");
-    void sendResponse4() __asm__("FUN_091cf25c");
-    void sendResponse3() __asm__("FUN_091cf2e0");
-    void sendResponse2(const int &value) __asm__("FUN_091cf364");
     void sendResponse0() __asm__("FUN_091cf4a4");
+    void sendResponse1(const int &value1, const int &value2, const int &value3) __asm__("FUN_091cf3f8");
+    void sendResponse2(const int &value) __asm__("FUN_091cf364");
+    void sendResponse3() __asm__("FUN_091cf2e0");
+    void sendResponse4() __asm__("FUN_091cf25c");
+    void sendResponse5(const int &value) __asm__("FUN_091cf1c8");
 };
 
-void CSPProfMgrAdbStub::deleteDatabaseResult(const int &value)
+void CSPProfMgrAdbStub::sendResponse0()
 {
-    int client = findClient(0x80000005);
+    int client = findClient(0x80000000);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSPProfMgrAdbResponse *message = new CSPProfMgrAdbResponse(receiver, CHBStubMessage::Response, 0x80000005);
-        message->payload().m_36 = value;
+        CSPProfMgrAdbResponse *message = new CSPProfMgrAdbResponse(receiver, CHBStubMessage::Response, 0x80000000);
         sendResponse(client, message);
     }
 }
 
-void CSPProfMgrAdbStub::sendResponse4()
+void CSPProfMgrAdbStub::sendResponse1(const int &value1, const int &value2, const int &value3)
 {
-    int client = findClient(0x80000004);
+    int client = findClient(0x80000001);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSPProfMgrAdbResponse *message = new CSPProfMgrAdbResponse(receiver, CHBStubMessage::Response, 0x80000004);
-        sendResponse(client, message);
-    }
-}
-
-void CSPProfMgrAdbStub::sendResponse3()
-{
-    int client = findClient(0x80000003);
-    if (client >= 0) {
-        const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSPProfMgrAdbResponse *message = new CSPProfMgrAdbResponse(receiver, CHBStubMessage::Response, 0x80000003);
+        CSPProfMgrAdbResponse *message = new CSPProfMgrAdbResponse(receiver, CHBStubMessage::Response, 0x80000001);
+        message->payload().m_24 = value1;
+        message->payload().m_28 = value2;
+        message->payload().m_32 = value3;
         sendResponse(client, message);
     }
 }
@@ -68,12 +64,33 @@ void CSPProfMgrAdbStub::sendResponse2(const int &value)
     }
 }
 
-void CSPProfMgrAdbStub::sendResponse0()
+void CSPProfMgrAdbStub::sendResponse3()
 {
-    int client = findClient(0x80000000);
+    int client = findClient(0x80000003);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSPProfMgrAdbResponse *message = new CSPProfMgrAdbResponse(receiver, CHBStubMessage::Response, 0x80000000);
+        CSPProfMgrAdbResponse *message = new CSPProfMgrAdbResponse(receiver, CHBStubMessage::Response, 0x80000003);
+        sendResponse(client, message);
+    }
+}
+
+void CSPProfMgrAdbStub::sendResponse4()
+{
+    int client = findClient(0x80000004);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CSPProfMgrAdbResponse *message = new CSPProfMgrAdbResponse(receiver, CHBStubMessage::Response, 0x80000004);
+        sendResponse(client, message);
+    }
+}
+
+void CSPProfMgrAdbStub::sendResponse5(const int &value)
+{
+    int client = findClient(0x80000005);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CSPProfMgrAdbResponse *message = new CSPProfMgrAdbResponse(receiver, CHBStubMessage::Response, 0x80000005);
+        message->payload().m_36 = value;
         sendResponse(client, message);
     }
 }

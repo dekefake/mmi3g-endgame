@@ -6,7 +6,9 @@ struct CSGVCardResponsePayload {
     int m_0;
     int m_4;
     int m_8;
-    int m_12[3];
+    int m_12;
+    int m_16;
+    int m_20;
     int m_24;
     int m_28;
 };
@@ -23,31 +25,33 @@ private:
 
 class CSGVCardStub : public CHBStub {
 public:
-    void sendResponse5(const int &value) __asm__("FUN_084cc498");
-    void sendResponse4(const int &value) __asm__("FUN_084cc52c");
-    void sendResponse2(const int &value) __asm__("FUN_084cc66c");
-    void sendResponse1(const int &a, const int &b) __asm__("FUN_084cc700");
     void sendResponse0(const int &value) __asm__("FUN_084cc79c");
+    void sendResponse1(const int &value1, const int &value2) __asm__("FUN_084cc700");
+    void sendResponse2(const int &value) __asm__("FUN_084cc66c");
+    void sendResponse3(const int &value1, const int &value2, const int &value3) __asm__("FUN_084cc5c0");
+    void sendResponse4(const int &value) __asm__("FUN_084cc52c");
+    void sendResponse5(const int &value) __asm__("FUN_084cc498");
 };
 
-void CSGVCardStub::sendResponse5(const int &value)
+void CSGVCardStub::sendResponse0(const int &value)
 {
-    int client = findClient(0x80000005);
+    int client = findClient(0x80000000);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSGVCardResponse *message = new CSGVCardResponse(receiver, CHBStubMessage::Response, 0x80000005);
-        message->payload().m_28 = value;
+        CSGVCardResponse *message = new CSGVCardResponse(receiver, CHBStubMessage::Response, 0x80000000);
+        message->payload().m_0 = value;
         sendResponse(client, message);
     }
 }
 
-void CSGVCardStub::sendResponse4(const int &value)
+void CSGVCardStub::sendResponse1(const int &value1, const int &value2)
 {
-    int client = findClient(0x80000004);
+    int client = findClient(0x80000001);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSGVCardResponse *message = new CSGVCardResponse(receiver, CHBStubMessage::Response, 0x80000004);
-        message->payload().m_24 = value;
+        CSGVCardResponse *message = new CSGVCardResponse(receiver, CHBStubMessage::Response, 0x80000001);
+        message->payload().m_0 = value1;
+        message->payload().m_4 = value2;
         sendResponse(client, message);
     }
 }
@@ -63,25 +67,37 @@ void CSGVCardStub::sendResponse2(const int &value)
     }
 }
 
-void CSGVCardStub::sendResponse1(const int &a, const int &b)
+void CSGVCardStub::sendResponse3(const int &value1, const int &value2, const int &value3)
 {
-    int client = findClient(0x80000001);
+    int client = findClient(0x80000003);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSGVCardResponse *message = new CSGVCardResponse(receiver, CHBStubMessage::Response, 0x80000001);
-        message->payload().m_0 = a;
-        message->payload().m_4 = b;
+        CSGVCardResponse *message = new CSGVCardResponse(receiver, CHBStubMessage::Response, 0x80000003);
+        message->payload().m_12 = value1;
+        message->payload().m_16 = value2;
+        message->payload().m_20 = value3;
         sendResponse(client, message);
     }
 }
 
-void CSGVCardStub::sendResponse0(const int &value)
+void CSGVCardStub::sendResponse4(const int &value)
 {
-    int client = findClient(0x80000000);
+    int client = findClient(0x80000004);
     if (client >= 0) {
         const CHBProcess &receiver = m_clients.at(client).m_process;
-        CSGVCardResponse *message = new CSGVCardResponse(receiver, CHBStubMessage::Response, 0x80000000);
-        message->payload().m_0 = value;
+        CSGVCardResponse *message = new CSGVCardResponse(receiver, CHBStubMessage::Response, 0x80000004);
+        message->payload().m_24 = value;
+        sendResponse(client, message);
+    }
+}
+
+void CSGVCardStub::sendResponse5(const int &value)
+{
+    int client = findClient(0x80000005);
+    if (client >= 0) {
+        const CHBProcess &receiver = m_clients.at(client).m_process;
+        CSGVCardResponse *message = new CSGVCardResponse(receiver, CHBStubMessage::Response, 0x80000005);
+        message->payload().m_28 = value;
         sendResponse(client, message);
     }
 }
