@@ -338,7 +338,6 @@
 8085e4d5 42c src/NvDspCodecs/transfer/transfer_scheduler_strings.c
 8085e901 2d0 src/NvDspCodecs/monitor/codec_task_names.c
 8085ebd1 e src/NvDspCodecs/monitor/heartbeat_task_name.c
-8085ebdf 23a src/NvDspCodecs/monitor/monitor_strings.c
 8085ee19 1e8 src/NvDspCodecs/monitor/codec_tasks_strings.c
 8085f001 14e src/NvDspCodecs/monitor/scom_strings.c
 8085f14f 15 src/NvDspCodecs/main/build_date_time.c

@@ -116,6 +116,7 @@
 807a5e74 monitor_alloc
 807a5ed0 monitor_free
 807a5f30 monitor_task
+807a68d8 fn_807a68d8
 807a68dc nv_mem_alloc
 807a69b4 nv_mem_calloc
 807a6ad4 nv_mem_free
@@ -750,6 +751,8 @@
 80979d24 PRD_start
 80979d88 PRD_stop
 8097a620 KNL_start
+8097a6c0 fn_8097a6c0
+8097a740 fn_8097a740
 8097a7c0 LOG_event
 8097a8c8 FXN_F_run
 8097a918 FXN_F_zero
