@@ -6,6 +6,7 @@
 #include "h264_sps.h"
 
 #define DMA_CHANNELS 29
+#define MAX_PENDING 16
 
 typedef struct {
     unsigned char seq_parameter_set_id;
@@ -27,7 +28,7 @@ typedef struct {
     int frame_num;
 } PictureState;
 
-struct SliceState;
+struct SliceHeader;
 
 struct BufferPool;
 
@@ -40,13 +41,29 @@ typedef struct {
     int display_order;
     unsigned short luma_stride;
     unsigned short chroma_stride;
-    int unknown_18;
+    unsigned short luma_rows;
+    unsigned short chroma_rows;
     unsigned short luma_offset;
     unsigned short chroma_offset;
-    unsigned char unknown_20[36];
+    unsigned char unknown_20;
+    unsigned char marking;
+    unsigned char unknown_22[6];
+    int poc;
+    unsigned char unknown_2c[4];
+    int frame_num;
+    unsigned char unknown_34[16];
     int coding_types;
     unsigned char pic_struct;
 } FrameState;
+
+typedef struct {
+    signed char display_from_pool;
+    signed char frame_ready;
+    unsigned char unknown_56e[2];
+    FrameState *ready_frame;
+    FrameState output_frame;
+    unsigned char ready_buf_id;
+} DisplayState;
 
 typedef struct {
     unsigned unknown_0[3];
@@ -63,13 +80,14 @@ typedef struct {
 } Setup7;
 
 typedef struct {
-    int unknown_0[3];
+    int unknown_0[2];
+    unsigned short stride;
     unsigned char *planes[3];
 } OutputPlanes;
 
 typedef struct {
-    int poc;
     int buf_id;
+    int poc;
     int frame_num;
 #ifdef H264_MAIN
     int unknown_c;
@@ -81,6 +99,23 @@ typedef struct {
     int length;
 } NalBuffer;
 
+typedef struct {
+    int pic_order_cnt_lsb;
+    int pic_order_cnt_msb;
+    int delta_pic_order_cnt_bottom;
+    int delta_pic_order_cnt[2];
+    int frame_num_offset;
+    unsigned char has_mmco5;
+    unsigned char bottom_field;
+    unsigned char unknown_1a[2];
+    int top_field_order_cnt;
+    unsigned char unknown_20[4];
+} PicOrder;
+
+struct DpbManager;
+
+struct RefPicMarking;
+
 #ifdef H264_MAIN
 #include "../h264mp/h264mp_decoder.h"
 #else
@@ -89,7 +124,7 @@ struct H264Decoder {
     Bitstream *bits;
     SequenceParameterSet *active_sps;
     unsigned char unknown_c[4];
-    struct SliceState *slice;
+    struct SliceHeader *slice;
     PictureParameterSet *pps;
     SequenceParameterSet *sps;
     unsigned char unknown_1c[44];
@@ -106,10 +141,21 @@ struct H264Decoder {
     unsigned char nal_unit_type;
     unsigned char unknown_65[147];
     void *frame_memory;
-    unsigned char unknown_fc[292];
+    unsigned char unknown_fc[188];
+    PicOrder previous_order;
+    PicOrder order;
+    int display_order;
+    int poc_offset;
+    int max_poc;
+    unsigned char unknown_20c[20];
     struct BufferPool *buffers;
     FrameState *frame;
-    unsigned char unknown_228[312];
+    unsigned char unknown_228[79];
+    unsigned char buf_id;
+    unsigned char unknown_278[36];
+    struct DpbManager *dpb;
+    struct RefPicMarking *marking;
+    unsigned char unknown_2a4[188];
     SeiState *sei;
     unsigned char pic_struct;
     unsigned char unknown_365;
@@ -122,9 +168,12 @@ struct H264Decoder {
     unsigned char unknown_374[4];
     void *dma[DMA_CHANNELS];
     int *error_env;
-    unsigned char unknown_3f0[8];
+    unsigned char unknown_3f0[4];
+    signed char output_delay;
+    unsigned char unknown_3f5[3];
     PocBufferId *poc_buf_id_map;
-    unsigned char unknown_3fc[31];
+    signed char num_pending;
+    unsigned char unknown_3fd[30];
     unsigned char luma_pad;
     unsigned char chroma_pad;
     unsigned char unknown_41d[15];
@@ -136,7 +185,11 @@ struct H264Decoder {
     unsigned short max_width;
     unsigned short max_height;
     Setup7 version_info;
-    unsigned char unknown_4a4[40];
+    unsigned char unknown_4a4[16];
+    int max_output_delay;
+    int unknown_4b8;
+    int requested_format;
+    unsigned char unknown_4c0[12];
     MemoryParams memory;
     Setup5 setup5;
     Setup7 setup7;
@@ -147,13 +200,7 @@ struct H264Decoder {
     unsigned char unknown_547[21];
     int frame_type;
     unsigned char unknown_560[12];
-    unsigned char display_from_pool;
-    unsigned char frame_ready;
-    unsigned char unknown_56e[2];
-    FrameState *ready_frame;
-    unsigned char unknown_574[76];
-    unsigned char ready_buf_id;
-    unsigned char unknown_5c1[3];
+    DisplayState display;
     int output_format;
     int frame_rate;
     unsigned char unknown_5cc[8];

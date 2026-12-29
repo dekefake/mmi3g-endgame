@@ -9,6 +9,8 @@ enum { FORMAT_PLANAR = 19, FORMAT_COPY = 20, FORMAT_COPY_INTERLEAVED = 22 };
 
 enum { STATUS_NO_FRAME = 4096, STATUS_NO_DECODER = 12288, STATUS_UNSUPPORTED = 8192 };
 
+#define NO_BUFFER 254
+
 typedef struct {
     unsigned char valid;
     void *load;
@@ -65,11 +67,14 @@ int setjmp(int *env);
 void *memcpy(void *target, const void *source, unsigned size);
 int fn_808f64e8(unsigned *data, int start, int length, DecodeResult *result);
 int h264bp_nal_unit_length(unsigned *data, int start, int length, DecodeResult *result);
-int fn_80927014(SliceState *slice, DecodeResult *result);
+int fn_80927014(SliceHeader *slice, DecodeResult *result);
 int h264bp_decode_nal(H264Decoder *decoder);
-int fn_8091df40(H264Decoder *decoder);
-int fn_8091e04c(H264Decoder *decoder);
-int fn_8091ea68(H264Decoder *decoder);
+void H264(reset_output)(H264Decoder *decoder);
+void H264(prepare_output)(H264Decoder *decoder);
+int H264(count_ready)(H264Decoder *decoder);
+void H264(flush_output)(H264Decoder *decoder);
+void H264(add_pending)(H264Decoder *decoder, unsigned char buf_id, int poc, int frame_num);
+void H264(release_gap_entries)(H264Decoder *decoder);
 #ifdef H264_MAIN
 extern char h264mp_mb_load[], h264mp_mb_run[], h264mp_mb_size[];
 extern char h264mp_filter_load[], h264mp_filter_run[], h264mp_filter_size[];

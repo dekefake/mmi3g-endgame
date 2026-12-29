@@ -664,8 +664,20 @@
 8090e5c0 88 src/NvDspCodecs/wmv9/block_decode.c .text:_fn_8090e5c0 4.32 -o2 -ml3 -mt
 8091c9a0 d0 src/NvDspCodecs/h264/alg.c .text 4.32 -o2 -ml3 -mt -mi10
 8091ca80 290 src/NvDspCodecs/h264/dma.c .text 4.32 -o2 -ml3 -mt -mi10
-8091def0 48 src/NvDspCodecs/h264/frame_type.c .text 4.32 -o2 -ml3 -mt -mi10
-8091e464 a8 src/NvDspCodecs/h264/picture_boundary.c .text 4.32 -o2 -ml3 -mt -mi10
+8091def0 98 src/NvDspCodecs/h264/frame_type.c .text 4.32 -o2 -ml3 -mt -mi10
+8091dfa0 ac src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_prepare_output 4.32 -o2 -ml3 -mt -mi10
+8091e04c a0 src/NvDspCodecs/h264/picture_boundary.c .text=_h264bp_count_ready 4.32 -o2 -ml3 -mt -mi10
+8091e0ec 134 src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_fetch_ready_frame 4.32 -o2 -ml3 -mt -mi10
+8091e220 1cc src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_renumber_pending 4.32 -o2 -ml3 -mt -mi10
+8091e3ec 78 src/NvDspCodecs/h264/picture_boundary.c .text=_h264bp_frames_for_level 4.32 -o2 -ml3 -mt -mi10
+8091e464 a8 src/NvDspCodecs/h264/picture_boundary.c .text=_h264bp_sps_changed 4.32 -o2 -ml3 -mt -mi10
+8091e50c 164 src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_max_dpb_frames 4.32 -o2 -ml3 -mt -mi10
+8091e670 118 src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_wrap_frame_nums 4.32 -o2 -ml3 -mt -mi10
+8091e788 2e0 src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_output_next 4.32 -o2 -ml3 -mt -mi10
+8091ea68 280 src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_flush_output 4.32 -o2 -ml3 -mt -mi10
+8091ece8 1b8 src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_is_new_picture 4.32 -o2 -ml3 -mt -mi10
+8091f880 130 src/NvDspCodecs/h264/pic_order.c .gap=_h264bp_add_pending 4.32 -o2 -ml3 -mt -mi10
+8091f9b0 b0 src/NvDspCodecs/h264/pic_order.c .gap=_h264bp_release_gap_entries 4.32 -o2 -ml3 -mt -mi10
 8091fa60 3c4 src/NvDspCodecs/h264/dpb.c .gap=_h264bp_delete_gap_frm_sliding 4.32 -o2 -ml3 -mt -mi10
 8091fe24 3c0 src/NvDspCodecs/h264/dpb.c .gap=_h264bp_sliding_window 4.32 -o2 -ml3 -mt -mi10
 809201e4 388 src/NvDspCodecs/h264/dpb.c .text=_h264bp_do_mmco_for_gaps 4.32 -o2 -ml3 -mt -mi10

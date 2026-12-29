@@ -53,10 +53,10 @@ int h264bp_get_frame(CodecHandle *handle, DisplayFrame *out)
     out->frames_left = 0;
     if (NULL == handle || NULL == (decoder = handle->decoder) || NULL == (pool = decoder->buffers))
         return STATUS_NO_FRAME;
-    if (decoder->display_from_pool == 1 || decoder->frame_ready) {
+    if (decoder->display.display_from_pool == 1 || decoder->display.frame_ready) {
         FrameState *frame;
 
-        if (decoder->display_from_pool == 1) {
+        if (decoder->display.display_from_pool == 1) {
             pool->fxns->control(pool, BUFFER_COUNT_QUEUED, &status);
             out->frames_left = pool->state->params->out->queued;
             pool->fxns->control(pool, BUFFER_GET_DISPLAY, &status);
@@ -76,10 +76,10 @@ int h264bp_get_frame(CodecHandle *handle, DisplayFrame *out)
         } else {
             pool->fxns->control(pool, BUFFER_COUNT_QUEUED, &status);
             out->frames_left = pool->state->params->out->queued + 1;
-            frame = decoder->ready_frame;
-            buf_id = decoder->ready_buf_id;
-            decoder->frame_ready = 0;
-            decoder->display_from_pool = 0;
+            frame = decoder->display.ready_frame;
+            buf_id = decoder->display.ready_buf_id;
+            decoder->display.frame_ready = 0;
+            decoder->display.display_from_pool = 0;
             if (decoder->output_format == FORMAT_COPY || decoder->output_format == FORMAT_COPY_INTERLEAVED) {
                 out->format = decoder->output_format == FORMAT_COPY ? FORMAT_PLANAR : FORMAT_COPY_INTERLEAVED;
                 out->planes[0] = decoder->output.planes[0];
@@ -88,7 +88,7 @@ int h264bp_get_frame(CodecHandle *handle, DisplayFrame *out)
                 out->chroma_stride = frame->width >> 1;
                 out->luma_stride = frame->width;
             }
-            decoder->ready_frame = NULL;
+            decoder->display.ready_frame = NULL;
             out->external = 1;
         }
         out->unknown_8 = 0;
@@ -108,7 +108,7 @@ int h264bp_get_frame(CodecHandle *handle, DisplayFrame *out)
         pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
         return 0;
     }
-    decoder->ready_frame = NULL;
+    decoder->display.ready_frame = NULL;
     return STATUS_NO_FRAME;
 }
 
@@ -187,7 +187,7 @@ int h264bp_alg_control(CodecHandle *handle, unsigned command, Setup7 *out)
         return STATUS_NO_DECODER;
     switch (command) {
     case 3:
-        fn_8091df40(decoder);
+        h264bp_reset_output(decoder);
         result = 0;
         break;
     case 4:
@@ -228,7 +228,7 @@ int h264bp_alg_control(CodecHandle *handle, unsigned command, Setup7 *out)
     case 13: {
         int *target = (*args)->data;
 
-        *target = fn_8091e04c(decoder);
+        *target = h264bp_count_ready(decoder);
         result = 0;
         break;
     }
@@ -242,10 +242,10 @@ int h264bp_alg_control(CodecHandle *handle, unsigned command, Setup7 *out)
         result = 0;
         break;
     case 2:
-        decoder->display_from_pool = 0;
+        decoder->display.display_from_pool = 0;
         result = 0;
         if (NULL != decoder->buffers)
-            fn_8091ea68(decoder);
+            h264bp_flush_output(decoder);
         break;
     case 0:
         *out = decoder->version_info;

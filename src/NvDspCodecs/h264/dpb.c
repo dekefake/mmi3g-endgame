@@ -68,8 +68,8 @@ int H264(delete_gap_frm_sliding)(DpbManager *manager, int frame_num)
             }
         }
         if (min != MAX_BUFFER_IDS) {
-            decoder->poc_buf_id_map[min].poc = -1;
-            decoder->poc_buf_id_map[min].buf_id = 0x7fffffff;
+            decoder->poc_buf_id_map[min].buf_id = -1;
+            decoder->poc_buf_id_map[min].poc = 0x7fffffff;
             decoder->poc_buf_id_map[min].frame_num = GAP_FRAME_NUM;
             manager->gaps_deleted++;
             manager->gaps_per_seq[gap]--;
@@ -253,8 +253,8 @@ int H264(delete_gap_frm_mmco)(DpbManager *manager, int frame_num)
     } else {
         if (j == MAX_BUFFER_IDS)
             H264(error)(ERROR_DPB_MANAGER, decoder);
-        decoder->poc_buf_id_map[j].poc = -1;
-        decoder->poc_buf_id_map[j].buf_id = 0x7fffffff;
+        decoder->poc_buf_id_map[j].buf_id = -1;
+        decoder->poc_buf_id_map[j].poc = 0x7fffffff;
         decoder->poc_buf_id_map[j].frame_num = GAP_FRAME_NUM;
         manager->gaps_deleted++;
         manager->gaps_per_seq[i]--;
