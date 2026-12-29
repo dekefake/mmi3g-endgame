@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
 /* asmtree-syms: _Znaj=0x080550c8 _ZN18CHBTraceScopeIndexC1EPK17CHBTraceScopeList=0x0805fd0c */
 #include "CHBTraceScopeManager.h"
 

@@ -16,7 +16,7 @@ def build(b):
                    output="driver-" + name) for name in DRIVER]
 
     b.gcc = "2.95"
-    disputil = [b.cc("disputil/%s.c" % name, "-O -fPIC -fno-delayed-branch", "sh4") for name in DISPUTIL]
+    disputil = [b.cc("disputil/%s.c" % name, "-O -fPIC", "sh4") for name in DISPUTIL]
     leaf = b.compile("libcache/init.c", "cache-init.leaf.s", CACHE + " -fcall-used-pr")
     splice = "cp $in $out && $python -I tools/ccsplice.py $out %s cache_query" % leaf
     cache = [b.cc("libcache/%s.c" % name, CACHE, "sh4", output="cache-" + name, asflags="--no-pad-sections", **how)

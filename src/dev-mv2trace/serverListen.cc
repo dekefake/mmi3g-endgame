@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CHBTcpAddressC1EitPKc=0x0804c0b0 _ZN13CHBTcpAddressD1Ev=0x0804c104 _ZN12CHBTcpSocketC1Ev=0x0804c804 _Znwj=0x0804584c */
 #pragma interface
 

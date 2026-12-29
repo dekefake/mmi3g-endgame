@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "dbi.h"
 
 static void update_header(db_t *db, db_free_list_t *list) __asm__("FUN_08158140");

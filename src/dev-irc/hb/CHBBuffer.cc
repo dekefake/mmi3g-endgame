@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN14HBSharedBufferC1Ej=0x0806c768 _ZN14HBSharedBufferD1Ev=0x0806c7b8 */
 extern "C" void *memcpy(void *dst, const void *src, unsigned n);
 

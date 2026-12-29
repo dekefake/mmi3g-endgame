@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 unsigned int StarRec_PAL_strlen(const char *s);
 
 int GcfGdm_SplitPath(char *path, char **dir, char **file) __asm__("FUN_0804d8c0");

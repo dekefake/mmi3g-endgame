@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
 void * FUN_0806bc14_7806(void *) __asm__("FUN_0806bc14");
 void * FUN_0806bc24_7806(void *) __asm__("FUN_0806bc24");

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -Os -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fno-builtin -fcheck-new */
 /* asmtree-syms: _ZN9S0804c8d4D0Ev=0x0804c87c _ZN9S0804c8d4D1Ev=0x0804c8d4 _ZN9S0804c8d4C1Ev=0x0804c804 _ZTV9S0804c8d4=0x0804ed60 */
 
 extern "C" {

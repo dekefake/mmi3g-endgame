@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "recorder.h"
 
 int sRecorder_AmxMsgGetAudio(struct sRecorder *rec, unsigned int type, void *msg, unsigned int size, void **audio,

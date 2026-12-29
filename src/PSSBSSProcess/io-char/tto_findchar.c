@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O */
 #include "iochar.h"
 
 int tto_findchar(TTYBUF *bup, unsigned char c)

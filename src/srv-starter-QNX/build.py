@@ -1,11 +1,11 @@
 out = "srv-starter-QNX"
 orig = "ifs-root_41/mnt/ifs-root/usr/bin/srv-starter-QNX"
 
-FLAGS = ("-O2 -fno-omit-frame-pointer -falign-functions=1 -falign-jumps=1 -falign-labels=1 -falign-loops=1 -fno-regmove "
+FLAGS = ("-O2 -falign-functions=1 -falign-jumps=1 -fno-regmove "
          "-frename-registers -fno-gcse -fno-rerun-cse-after-loop -fweb -fno-unit-at-a-time -fno-strict-aliasing "
          "-funswitch-loops -ffunction-sections")
 UNITS = {"main": "", "utils": "", "status": "", "resmgr": "", "startmgr": "",
-         "sconfig": " -finline-limit=2000 -fno-zero-initialized-in-bss -fdata-sections"}
+         "sconfig": " -finline-limit=2000 -fdata-sections"}
 
 
 def build(b):

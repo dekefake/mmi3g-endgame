@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O2 -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O2 -fno-function-cse */
 #include "asf.h"
 
 u32 WMAFileCBGetData(struct wma_file *file, u32 offset, u32 size, u8 **data)

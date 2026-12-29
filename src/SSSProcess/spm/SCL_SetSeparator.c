@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "scl.h"
 
 int SCL_SetSeparator(struct SCL *scl, unsigned char separator) __asm__("FUN_080846ec");

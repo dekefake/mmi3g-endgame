@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O */
 #include "iochar.h"
 
 extern int pmd_confirm_x(pmd_attr_t *pmd, int status) __asm__("pmd_confirm");

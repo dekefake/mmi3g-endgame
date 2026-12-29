@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _Znwj=0x080550a0 _ZN10CHBAddressD1Ev=0x080467d0 _ZN23CSPLoaderControlMessageC1ERK10CHBAddressi=0x08063b80 _ZN12CHBProxyBaseC2EPvS0_iPK12CHBProxyInfoS0_i=0x080721f4 _ZTV21CSPLoaderControlProxy=0x0807df10 _ZN21CSPLoaderControlProxyC1EPvS0_=0x08073ce0 */
 
 struct CHBProxy {

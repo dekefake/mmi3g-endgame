@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O2 -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O2 -fno-function-cse */
 #include "asf.h"
 
 #define FETCH16(p) (source = (p), value = READ16(source))

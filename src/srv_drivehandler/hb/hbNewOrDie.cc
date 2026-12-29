@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9S0804b2d8C1EPKc=0x08050088 _ZN9S0804b2d8D1Ev=0x0804fd4c _ZN9S0804b2d86formatEPKcz=0x080502b8 _ZNK9S0804b2d86reportERKS_S1_=0x080553f4 */
 
 extern char empty080457a4[] __asm__("d_0807f608");

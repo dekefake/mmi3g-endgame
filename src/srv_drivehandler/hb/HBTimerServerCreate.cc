@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fstrict-aliasing -fno-rerun-cse-after-loop */
 void *hbMalloc(unsigned size) __asm__("FUN_08054d14");
 void hbFree(void *data) __asm__("FUN_08054d7c");
 int *errnoLocation() __asm__("__get_errno_ptr");

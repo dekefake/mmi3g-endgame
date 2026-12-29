@@ -8,7 +8,7 @@ def build(b):
     libc = b.stub("libc.so.2", "sdk1.sizes")
     slog = b.slog("sh3e", "$QNX_SLOG/slog.s", "--no-pad-sections")
     gotorder = b.run("gotorder.txt", "$python tools/gotorder.py $in > $out", b.source("iofs-hbextdrive.gotorder"))
-    units = [b.cc(name + ".c", "-O -fPIC -fno-delayed-branch -Isrc/iofs-hbextdrive", "sh3e", names=[gotorder],
+    units = [b.cc(name + ".c", "-O -fPIC -Isrc/iofs-hbextdrive", "sh3e", names=[gotorder],
                   objcopy="$$(cat %s)" % gotorder, program="$BINUTILS_2_16_1/binutils/objcopy")
              for name in ("driver", "hbextdrive", "device", "fsys")]
 

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmres.h"
 
 static inline struct GdmResHeapEntry *GdmResHeap_Find(struct GdmResHeap *heap, void *data,

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
 void Search_TakeError(int *error, int *code) __asm__("FUN_080b21d8");

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 
 int StarRec_BStrOpen(void **bs, void *io, int a, int b, int c);
 int StarRec_BStrGetVersion(void *bs, int *version);

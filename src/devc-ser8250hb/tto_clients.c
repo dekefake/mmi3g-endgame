@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O */
 #include <limits.h>
 #include "../PSSBSSProcess/io-char/iochar.h"
 

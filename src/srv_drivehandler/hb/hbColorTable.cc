@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9V08076fb8C1Ei=0x08054680 _ZN9V08076fb8D1Ev=0x08054264 _ZN12HBColorTable5writeEP6HBSinki=0x0805d930 _ZN12HBColorTable3setEjhhh=0x0805de5c */
 struct V08076fe4 {
     virtual ~V08076fe4();

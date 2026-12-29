@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "player.h"
 
 int Recorder_MemoAccessRequest(void *rec, const char *name, const char **dec, void **file) __asm__("FUN_0808c0b4");

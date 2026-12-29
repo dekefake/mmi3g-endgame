@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-mv2trace/hb */
+/* cflags: -Os -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fno-builtin -fcheck-new */
 /* asmtree-syms: _Znaj=0x08045874 _ZdaPv=0x080458b0 _ZN9I08044a20C1Ev=0x080444e0 _ZN9I08044a20D1Ev=0x0804434c _ZN9I08044a20aSERKS_=0x080449a8 _Z10hbListCopyI9I08044a20EvPT_PKS1_i=0x080449c4 _ZN7CHBListI9I08044a20E6insertEiiPKS0_=0x08044a20 _ZN9I08044d9cC1Ev=0x0804440c _ZN9I08044d9cD1Ev=0x080442f4 _ZN9I08044d9caSERKS_=0x08044d1c _Z10hbListCopyI9I08044d9cEvPT_PKS1_i=0x08044d40 _ZN7CHBListI9I08044d9cE6insertEiiPKS0_=0x08044d9c _ZN9I0804885cC1Ev=0x08047e48 _ZN9I0804885cD1Ev=0x08047a54 _ZN9I0804885caSERKS_=0x080487d4 _Z10hbListCopyI9I0804885cEvPT_PKS1_i=0x08048800 _ZN7CHBListI9I0804885cE6insertEiiPKS0_=0x0804885c _Z10hbListCopyIcEvPT_PKS0_i=0x08047994 _ZN7CHBListIcE6insertEiiPKc=0x08048558 _Z10hbListCopyIiEvPT_PKS0_i=0x08046a04 _ZN7CHBListIiE6insertEiiPKi=0x08048644 _Z10hbListCopyIjEvPT_PKS0_i=0x0804c07c _ZN7CHBListIjE6insertEiiPKj=0x0804c4ec */
 #include "CHBList.h"
 

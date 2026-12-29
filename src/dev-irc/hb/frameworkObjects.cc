@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fno-exceptions -fno-rtti */
 struct CHBMutex {
     int sync[2];
 };

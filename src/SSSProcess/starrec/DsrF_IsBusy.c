@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 
 extern int *DSR_handles[];
 int DsrF_IsBusy(int handle) __asm__("FUN_080a908c");

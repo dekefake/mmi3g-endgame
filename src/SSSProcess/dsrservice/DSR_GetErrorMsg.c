@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -fno-rerun-cse-after-loop */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-rerun-cse-after-loop */
 #include "dsrservice.h"
 
 int DSR_GetErrorMsg(struct SSDsr *self, struct DsrMessage *msg)

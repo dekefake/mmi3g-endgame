@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 
 int CDispatcher_SendError2Router(void *cdispatcher, const char *msg);
 int CDispatcher_SendInfo2Router(void *cdispatcher, const char *msg);

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN15CHBWorkerThreadC2Ev=0x08072f70 _ZN15CHBWorkerThreadD0Ev=0x080730c0 _ZN15CHBWorkerThreadD1Ev=0x08073064 _ZN15CHBWorkerThreadD2Ev=0x08073008 _ZN11CHBRunnableC2Ev=0x080596e0 _ZN13CHBWorkerBaseC2Ev=0x08072ea8 _ZN13CHBWorkerBaseD2Ev=0x08072f04 _ZTV15CHBWorkerThread=0x0807ddb0 _ZTV13CHBWorkerBase=0x0807dd94 _ZN14CHBThreadLocalI15CHBWorkerThreadE3setERKPS0_=0x0804adf8 */
 #include "CHBWorkerThread.h"
 

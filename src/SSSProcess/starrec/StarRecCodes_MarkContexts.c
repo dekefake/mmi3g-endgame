@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lexfind.h"
 
 void StarRecCodes_MarkContexts(unsigned char *marks, int count, const short *right, const short *mid, const short *left)

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-optimize-sibling-calls */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GPhoneCbc {
     unsigned int open : 1;
     unsigned int pending : 1;

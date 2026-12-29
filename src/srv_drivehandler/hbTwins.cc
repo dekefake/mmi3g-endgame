@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9M0806e79cC1EPcii=0x0806eab8 */
 
 int h08044640(char *) __asm__("FUN_08044108");

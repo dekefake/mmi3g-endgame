@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmres.h"
 
 int GdmRes_GetVar(struct GdmRes *res, unsigned int bank, int no, struct GdmResValue **value)

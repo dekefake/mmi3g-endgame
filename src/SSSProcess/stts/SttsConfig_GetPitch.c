@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
 int SttsConfig_GetPitch(struct SttsConfig *config, int *value, int min, int max, int def)

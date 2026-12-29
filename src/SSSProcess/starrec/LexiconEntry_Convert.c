@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lexentry.h"
 
 int LexiconEntry_Convert(struct LexiconEntry *entry, unsigned short *text, unsigned int count, unsigned char **out)

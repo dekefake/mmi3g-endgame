@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -fno-strict-aliasing */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-strict-aliasing */
 #include "gdm.h"
 
 typedef struct {

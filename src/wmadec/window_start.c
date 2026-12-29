@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O2 -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O2 -fno-function-cse */
 #include "decoder.h"
 
 void prvCalcQ1Q2(struct player *player, int first, s16 previous, s16 current, s16 *start, s16 *end)

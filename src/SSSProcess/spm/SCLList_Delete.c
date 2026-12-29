@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "scl.h"
 
 int SCLList_Delete(struct SCLList *list, const char *name) __asm__("FUN_080842a8");

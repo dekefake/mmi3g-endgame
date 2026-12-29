@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "gn_gcsp.h"
 
 gn_error_t gn_GCSP_copy_validation(gn_gcsp_header_t **out, const gn_gcsp_header_t *header)

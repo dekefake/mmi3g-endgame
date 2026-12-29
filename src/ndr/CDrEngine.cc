@@ -1,4 +1,3 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop -fweb -funswitch-loops */
 /* asmtree-syms: _ZGVZN9CDrEngine8instanceEvE1e=0x0809b538 _ZZN9CDrEngine8instanceEvE1e=0x0809b540 */
 #include "COutDeadReckoning.h"
 

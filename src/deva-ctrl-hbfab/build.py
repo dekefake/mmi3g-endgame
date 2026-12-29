@@ -3,7 +3,7 @@ orig = "ifs-root_41/mnt/ifs-root/usr/lib/deva-ctrl-hbfab.so"
 
 UNITS = [("fpga", "-O"), ("hbslog", "-O"), ("hbfab", "-O"), ("pcidma", "-O2"), ("pcidma_7751", "-O2"),
          ("pcidma_7780", "-O2"), ("pcidma_7785", "-O2"), ("pcidma_bitfield", "-O2")]
-FLAGS = "%s -fPIC -fno-delayed-branch -Isrc/deva-ctrl-hbfab"
+FLAGS = "%s -fPIC -Isrc/deva-ctrl-hbfab"
 
 
 def build(b):

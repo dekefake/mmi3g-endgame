@@ -2,7 +2,7 @@ out = "ndr"
 orig = "ifs-root_41/mnt/ifs-root/usr/bin/ndr"
 
 FLAGS = ("-O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing "
-         "-fno-zero-initialized-in-bss")
+         "-fno-zero-initialized-in-bss -fno-rerun-cse-after-loop -fweb")
 UNITS = """
     main CIOSObject_inline CTimeAccess CThread CTrace CIOSObject CIOSErrorObject CContainer
     CValueIter CValue CIOSRoot

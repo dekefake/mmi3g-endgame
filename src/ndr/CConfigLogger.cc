@@ -1,4 +1,3 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb */
 /* asmtree-syms: _ZTV13CConfigLogger=0x08092d28 _ZN13CConfigLoggerC1EPKc=0x0806ad6c _ZN13CConfigLoggerD1Ev=0x0806adac _ZN13CConfigLoggerD0Ev=0x0806ade0 _ZZN13CConfigLogger8instanceEPKcE6logger=0x0809be50 _ZGVZN13CConfigLogger8instanceEPKcE6logger=0x0809be48 __tcf_0=0x0806adc4 */
 #include "CConfigLogger.h"
 

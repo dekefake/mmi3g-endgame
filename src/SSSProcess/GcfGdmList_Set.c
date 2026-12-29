@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "GcfGdmList.h"
 
 void GcfGdmList_Set(struct GdmList *l, struct GdmListItem *head, int f12) __asm__("FUN_0804f2bc");

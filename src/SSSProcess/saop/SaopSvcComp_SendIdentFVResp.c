@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saop.h"
 
 int SaopSvcComp_SendIdentFVResp(struct SaopSvcComp *comp, struct GCFStruct *msg, const char *name, const char *value)

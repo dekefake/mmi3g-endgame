@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 typedef __builtin_va_list va_list;
 
 void hbLogV(int module, int level, const char *fmt, va_list ap) __asm__("FUN_0806d038");

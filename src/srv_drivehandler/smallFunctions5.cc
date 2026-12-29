@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9C0804375cC1Esiciss=0x0804375c */
 void append080476e8(void *list, const int &v) __asm__("FUN_080476e8");
 void addEntry0804cfc8(char *self, int v) __asm__("FUN_0804cfc8");

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
 extern "C" {
 extern char R094ec9fc[] __asm__("d_0806f558");
 void P0807e79c(int) __asm__("FUN_0806a4d4");

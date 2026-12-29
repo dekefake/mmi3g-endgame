@@ -1,4 +1,3 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb */
 /* asmtree-syms: _ZTV14CParserFactory=0x08092dd4 _ZN14CParserFactoryC1Ev=0x0806b124 _ZN14CParserFactoryD1Ev=0x0806b144 _ZN14CParserFactoryD0Ev=0x0806b17c _ZN13CBinaryParserC1Eii=0x0806b30c _ZN11CTextParserC1EiiPKcS1_=0x0806b814 */
 #include "CConfigLogger.h"
 

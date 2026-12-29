@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08050088 _ZN9CHBStringD1Ev=0x0804fd4c _Znaj=0x080550c8 _ZN16CHBBufferPointerC1ERKS_=0x080541b8 _ZN16CHBBufferPointerD1Ev=0x08054194 */
 #pragma interface
 #define CHBSTRING_IMPL

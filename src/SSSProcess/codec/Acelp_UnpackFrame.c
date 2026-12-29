@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 const unsigned char *Tts_ReadBigEndian(unsigned int *value, int size, const unsigned char *p) __asm__("FUN_080dad0c");
 void Acelp_UnpackFrame(const unsigned char *p, unsigned short *index) __asm__("FUN_080dad38");
 

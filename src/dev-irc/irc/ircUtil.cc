@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN11CGIrcConfigC1Ev=0x08067008 _Znwj=0x0806a470 _Znaj=0x0806a498 _ZdaPv=0x0806a4d4 */
 #include <pthread.h>
 #include <signal.h>

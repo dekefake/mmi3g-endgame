@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "audiomatrix.h"
 
 int StarRec_Pdb_GetPartOfPDBlock(char *block, int part, char **data, unsigned int *size) __asm__("FUN_080a4d40");

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "acelp.h"
 
 int Acelp_EncodeFrame(AcelpEncoder *state, unsigned short *index) __asm__("FUN_081144a0");

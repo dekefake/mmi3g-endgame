@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
 int Agenda_Pop(struct Chart *chart, int *a, void **b, unsigned int *c, unsigned int *d)

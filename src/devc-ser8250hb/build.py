@@ -27,7 +27,7 @@ def library(b, source):
     gcc = "nto2.95" if "-gcc=nto2.95" in flags else "2.95"
     asflags = "--no-pad-sections" if "-nopad" in flags else ""
     flags = [flag for flag in flags if flag != "-nopad" and not flag.startswith("-gcc=")]
-    return b.cc(source, " ".join(["-fdelayed-branch", *flags]), "sh4", gcc=gcc, asflags=asflags,
+    return b.cc(source, " ".join(flags), "sh4", gcc=gcc, asflags=asflags,
                 objcopy="--redefine-syms=" + REDEFINE, names=[REDEFINE])
 
 

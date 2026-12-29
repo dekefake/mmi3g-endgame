@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "gnencode.h"
 
 gn_uint16_t gnencode_endian16(gn_uint16_t value, gn_int32_t order)

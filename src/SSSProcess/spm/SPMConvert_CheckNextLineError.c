@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "convert.h"
 
 int SPMConvert_CheckNextLineError(struct SPMConverter *conv, int error, int *more) __asm__("FUN_080759f4");

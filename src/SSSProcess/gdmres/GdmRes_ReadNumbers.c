@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmres.h"
 
 struct GdmResNumber *GdmRes_ReadNumbers(struct GdmRes *res, struct GdmResCode *code, struct GdmResStream *stream,

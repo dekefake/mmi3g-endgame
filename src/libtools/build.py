@@ -7,9 +7,7 @@ ZLIB_FOLDER = ".cache/zlib-1.2.2"
 ZLIB = ("zlib-1.2.2.tar.gz", "ebb6f4ded5d95b9c4915c60b53926e4268c4ff06079a4ee15b1714df16d61881",
         "https://zlib.net/fossils/zlib-1.2.2.tar.gz",
         "https://downloads.sourceforge.net/project/libpng/zlib/1.2.2/zlib-1.2.2.tar.gz")
-FLAGS = ("-fno-omit-frame-pointer -falign-functions=1 -falign-jumps=1 -falign-labels=1 -falign-loops=1 -Os -fPIC "
-         "-ffunction-sections -fno-gcse %s -fno-zero-initialized-in-bss -Isrc/libtools")
-OWN = FLAGS % "-fno-unit-at-a-time -fdata-sections"
+ZLIB_FLAGS = "-Os -fPIC -ffunction-sections -fno-gcse -fno-zero-initialized-in-bss -Isrc/libtools -I" + ZLIB_FOLDER
 LOCAL = r"""sed 's/^\t\.section\t\.data\.rel.*/\t.section\t.data.rel.local,"aw",@progbits/' $in > $out"""
 
 
@@ -21,6 +19,7 @@ def build(b):
     zlib = [name for name in names if name not in sources]
     fetched = dict(zip(zlib, b.fetch(ZLIB_FOLDER, [name + ".c" for name in zlib], *ZLIB)))
 
-    units = [b.cc(sources[name], OWN, "sh4", edit=LOCAL) if name in sources else
-             b.cc(fetched[name], FLAGS % "-funit-at-a-time" + " -I" + ZLIB_FOLDER, "sh4", edit=LOCAL) for name in names]
+    own = b.SPEECH_FLAGS + " -fdata-sections -Isrc/libtools"
+    units = [b.cc(sources[name], own, "sh4", edit=LOCAL) if name in sources else
+             b.cc(fetched[name], ZLIB_FLAGS, "sh4", edit=LOCAL) for name in names]
     b.speech_library(units, "libpal_core.so", "libm.so.2", "libasound.so.2", exports=b.source("libtools.map"))

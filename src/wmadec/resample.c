@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O2 -fno-delayed-branch -fno-function-cse -fno-builtin */
+/* cflags: -gcc=2.95 -qnx -O2 -fno-function-cse -fno-builtin */
 #include "decoder.h"
 
 #define SAMPLE_KEY(bits, width) ((((bits) - 1) << 2) | ((width) - 1))

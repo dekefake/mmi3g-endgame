@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
 /* asmtree-syms: _ZN25CHBThreadConfiguratorBaseC2Ev=0x0805e60c _ZTV33CHBSystemConfigThreadConfigurator=0x08077ca8 _ZN33CHBSystemConfigThreadConfiguratorC1Ev=0x0805b5ac _Znwj=0x080550a0 */
 #pragma interface
 

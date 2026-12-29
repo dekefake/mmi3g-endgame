@@ -1,4 +1,4 @@
-/* asmtree-cflags: -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
+/* asmtree-cflags: -Os -fno-strict-aliasing -fno-gcse */
 
 const char *a2dp_coding_name(int decoded) __asm__("FUN_081cca90");
 

@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
 void f080444a0_w(const void *) __asm__("FUN_080444a0");
 void f08044544_w(const void *) __asm__("FUN_08044544");

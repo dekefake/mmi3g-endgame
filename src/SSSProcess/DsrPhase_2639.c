@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
 int DsrPhase_2639(int a0, int a1, int a2) __asm__("FUN_08111978");

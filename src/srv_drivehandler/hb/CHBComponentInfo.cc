@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -Os -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fcheck-new */
 /* asmtree-syms: _ZN10CHBProcessC1Ev=0x0804c32c _ZN10CHBChannelC1Ev=0x0804c964 _ZN16CHBThreadAddressC1Eti=0x0804c9a4 */
 #include "CHBTrace.h"
 

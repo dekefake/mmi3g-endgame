@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lists.h"
 
 const u8 *Tts_ReadBigEndian(unsigned int *value, int size, const u8 *p)

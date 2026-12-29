@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
+/* cflags: -Os -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-optimize-sibling-calls */
 /* asmtree-syms: _ZN13CHBDispatcherC2Ev=0x0804f2fc _ZN19CHBThreadDispatcherC1Ei=0x0804e088 _ZN12CHBStateLockC1EP13CHBDispatcheri=0x0805d0b0 */
 class CHBDispatcher {
 public:

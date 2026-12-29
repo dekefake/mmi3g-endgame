@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x080689dc _ZN8CHBTraceD1Ev=0x08068990 _ZN9V08076fb8C1Ei=0x08069dd8 _ZN9V08076fb8D1Ev=0x08069a30 _ZN12HBColorTable5writeEP6HBSinki=0x0806c900 _ZN12HBColorTable3setEjhhh=0x0806c9f0 */
 #include "CHBTrace.h"
 

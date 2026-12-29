@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
 extern "C" {
 extern char R_FUN_0806a4d4[] __asm__("FUN_0806a4d4"); extern char R_d_0806f558[] __asm__("d_0806f558"); int C4_FUN_0806a4d4(int, int, int, int) __asm__("FUN_0806a4d4"); int FUN_080465b4(int r4, int r5, int r6, int r7) { int r0, r1, t; r1 = (int)R_d_0806f558; *(int *)(r4) = r1; r4 = *(int *)(r4 + 4); t = (r4 & r4) == 0; { int c = t;  if (c) goto L83aceea; } r1 = (int)R_FUN_0806a4d4;  r0 = C4_FUN_0806a4d4(r4, r5, r6, r7); L83aceea:;  return r0; }
 extern char R_FUN_080698f0[] __asm__("FUN_080698f0"); int C4_FUN_080698f0(int, int, int, int) __asm__("FUN_080698f0"); int FUN_0806993c(int r4, int r5, int r6, int r7) { int r0, r1, t; t = (r5 & r5) == 0; *(int *)(r4) = r5; { int c = t;  if (c) goto L807d3b0; } r1 = (int)R_FUN_080698f0; r4 = r5;  return C4_FUN_080698f0(r4, r5, r6, r7); L807d3b0:;  return r0; }

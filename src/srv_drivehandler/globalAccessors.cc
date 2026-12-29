@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
 extern char obj0804383c[] __asm__("d_08080018");
 void *get0804383c() __asm__("FUN_0804383c");

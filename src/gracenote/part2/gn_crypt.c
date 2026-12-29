@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "gn_crypt.h"
 
 gn_error_t gn_encrypt(const gn_char_t *type, const gn_char_t *key, const void *data, gn_uint32_t size, gn_char_t **out,

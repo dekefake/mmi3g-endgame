@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "result.h"
 
 int SPMResult_Next(struct SPMResult *result, struct SPMResultItem **item) __asm__("FUN_08082220");

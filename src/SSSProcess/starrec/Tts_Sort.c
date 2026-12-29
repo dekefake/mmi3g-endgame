@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 void Tts_Sort(int *keys, int *order, int from, int to) __asm__("FUN_080d987c");
 
 void Tts_Sort(int *keys, int *order, int from, int to)

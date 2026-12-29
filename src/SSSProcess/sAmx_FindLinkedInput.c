@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "audiomatrix.h"
 
 int sAmx_FindLinkedInput(struct AmxMatrix *m, void *out, struct AmxInChan **in) __asm__("FUN_080f5420");

@@ -6,7 +6,7 @@ ZLIB_FOLDER = ".cache/zlib-1.2.2"
 ZLIB = ("zlib-1.2.2.tar.gz", "ebb6f4ded5d95b9c4915c60b53926e4268c4ff06079a4ee15b1714df16d61881",
         "https://zlib.net/fossils/zlib-1.2.2.tar.gz",
         "https://downloads.sourceforge.net/project/libpng/zlib/1.2.2/zlib-1.2.2.tar.gz")
-FLAGS = "-O -fno-delayed-branch -fno-merge-constants -fno-zero-initialized-in-bss -ffunction-sections"
+FLAGS = "-O -fno-merge-constants -fno-zero-initialized-in-bss -ffunction-sections"
 
 
 def build(b):

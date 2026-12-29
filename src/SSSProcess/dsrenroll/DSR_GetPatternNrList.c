@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
 int DSR_GetPatternNrList(struct SSDsrEnroll *handle, struct GCFStruct *msg) __asm__("FUN_0806604c");

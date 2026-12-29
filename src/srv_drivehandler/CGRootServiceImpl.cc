@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08050968 _ZN8CHBTraceD1Ev=0x0805091c _ZN11DrvSettingsC1Ev=0x08068320 _ZN11DrvSettingsD1Ev=0x080683b8 _ZN17CGRootServiceImplC1Ev=0x0805fe8c _ZThn20_N17CGRootServiceImpl11requestBootEv=0x080600ac _ZTV17CGRootServiceImpl=0x080785e0 _ZN19CHBService_0804d9b4C2Ev=0x0804d9b4 _ZN26CGRootServiceStub_0806e460C2Ev=0x0806e460 _ZN17CGRootServiceImpl11requestBootEv=0x080600b8 _ZN25CSGDriveHandlerClientBaseC2EPv=0x080684d8 _ZN5CPGuiC1EiPPc=0x08060330 */
 #include "CHBTrace.h"
 #include "CHBString.h"

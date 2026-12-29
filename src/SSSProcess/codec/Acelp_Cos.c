@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 const int acelpCosSeries[5] = {-2552168, -8144229, 2540482, -244040, 11678};
 
 int Acelp_Cos(int x) __asm__("FUN_08112108");

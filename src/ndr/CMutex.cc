@@ -1,4 +1,3 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin */
 /* asmtree-syms: _ZTV6CMutex=0x08096094 _ZN6CMutexC1EPKc=0x08081f10 _ZN6CMutexC1Ei=0x08081f74 _ZN6CMutexD1Ev=0x08081ffc _ZN6CMutexD0Ev=0x08082050 */
 #include <sys/neutrino.h>
 #include <errno.h>

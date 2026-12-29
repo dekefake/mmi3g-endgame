@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "audiomatrix.h"
 
 int sAmxInputChannel_SetModeNotification(struct AmxMatrix *m, struct AmxInChan *c, void *mode, int option) __asm__("FUN_080f3f7c");

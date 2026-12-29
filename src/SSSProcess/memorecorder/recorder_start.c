@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "recorder.h"
 
 static inline int sRecorder_GCFGetFileMode(struct sRecorder *rec, struct GCFStruct *call)

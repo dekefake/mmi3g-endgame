@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -fno-cse-follow-jumps */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-cse-follow-jumps */
 
 struct GdmName {
     const char *name;
