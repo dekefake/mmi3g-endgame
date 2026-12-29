@@ -19,7 +19,6 @@ int FUN_08c9c708(int a) { unsigned short t1 = *(unsigned short *)(a + 888); retu
 int FUN_08c9c712(int a) { return (a + 32); }
 int FUN_08c9c728(int a) { int t1 = *(int *)(a + 48); return t1; }
 int FUN_08c9c72c(int a) { int t1 = *(int *)(a + 36); return t1; }
-void FUN_08c9e3b0(int a, int b, int c) { *(int *)a = b; *(short *)(a + 4) = c; }
 extern char R_d_093df278[] __asm__("d_093df278"); void FUN_08ca7718(int a) { *(int *)a = (int)R_d_093df278; }
 int FUN_08cb3a38(int a) { int t1 = *(int *)(a + 888); return t1; }
 int FUN_08cb3a40(int a) { int t1 = *(int *)(a + 892); return t1; }
