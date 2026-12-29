@@ -15,15 +15,20 @@
 80481400 var_80481400
 804815cc trc_mask
 80732580 wmv_version
+80735440 fn_80735440
 807354c8 wmv_dma_init
 8073581c wmv_dma_get_channels
 807358d0 wmv_dma_get_channel_count
+807358d8 wmv_error
+80735c6c wmv_dma_wait
 80736260 wmv_control
 80736760 wmv_alg_free
+807367b0 wmv_alloc_records
 807368a4 wmv_alg_alloc
 80736c68 wmv_alg_init
 80736e00 wmv_alg_num_alloc
 80737320 wmv_process
+807375ec wmv_dma_start
 8074ddec fn_8074ddec
 80759ca0 wma_version
 80759e30 wma_control
@@ -708,6 +713,7 @@
 807d8a80 DAT_busy
 807d8ae0 PCI_xfrConfigArgs
 807d8b40 mp3_alg_alloc
+807d8ba0 fn_807d8ba0
 807d8be0 PCI_intTest
 807d8c20 setjmp
 807d8ca0 MCASP_enableFsync
@@ -788,6 +794,7 @@
 80819f08 var_80819f08
 8081a990 nvTIAMixer
 8081b4a4 var_8081b4a4
+8081bc64 var_8081bc64
 8081bcd8 var_8081bcd8
 8081bd08 var_8081bd08
 8081be40 mcasp_md_ports
@@ -1200,4 +1207,5 @@
 809d8cb4 heap_shared
 809d8cb8 heap_bitstream
 809d8e50 audio_port_is_video
+809d8e58 wmv_dma_channels
 809da6e0 vector_headroom
