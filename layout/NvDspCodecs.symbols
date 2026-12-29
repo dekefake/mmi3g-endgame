@@ -81,7 +81,6 @@
 80799ec4 audio_devices_open
 8079a0e0 audio_devices_close
 8079a150 audio_mixer_create
-8079b044 audio_capture_task_create
 8079b1e4 audio_playback_task
 8079b920 audio_capture_task
 8079c260 md5_encode
