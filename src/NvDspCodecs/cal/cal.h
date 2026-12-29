@@ -102,11 +102,16 @@ typedef struct {
     IVIDDEC_Fxns ividdec;
     void (*unknown_44)(IALG_Handle handle, const void *functions);
     void (*version)(IALG_Handle handle, char *version, int length);
+    const IVIDDEC_Params *(*default_params)(void);
+    void (*get_version)(IALG_Handle handle, char *version);
+    int (*register_sections)(IALG_Handle handle);
 } CAL_CodecFxns;
 
 enum {
     CAL_H264_BP = 1, CAL_H264_MP, CAL_MPEG2, CAL_MPEG4, CAL_WMV9, CAL_H263, CAL_MPEG4_H263 = 9, CAL_DIVX311, CAL_WMV9_AP
 };
+
+enum { CAL_INPUT_PORT = 5, CAL_OUTPUT_PORT };
 
 extern IDMA2_Fxns *cal_idma2_fxns_for_type(int type);
 extern CAL_CodecFxns *cal_ialg_fxns_for_type(int type);

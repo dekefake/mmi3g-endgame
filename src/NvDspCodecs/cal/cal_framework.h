@@ -8,8 +8,6 @@
 #define CAL_CACHE_LINE 128
 #define CAL_NO_BUFFER 0xdeadbeef
 
-enum { CAL_INPUT_PORT = 5, CAL_OUTPUT_PORT };
-
 #define CAL_IndexCodecMemtabs 0xff000001
 #define CAL_IndexParams 0xff000003
 #define CAL_IndexCodecNumAlloc 0xff000004
@@ -36,8 +34,8 @@ typedef struct {
     int header_length;
     unsigned char header[200];
     int codec_type;
-    char unknown_244;
-    char unknown_245;
+    unsigned char unknown_244;
+    unsigned char unknown_245;
 } CalParams;
 
 typedef struct {

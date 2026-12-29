@@ -13,11 +13,16 @@ typedef union {
 
 #define OMX_ErrorNone 0
 #define OMX_ErrorUndefined 0x80001001
+#define OMX_ErrorInvalidState 0x8000100a
+#define OMX_ErrorSameState 0x80001012
+#define OMX_ErrorIncorrectStateTransition 0x80001017
+#define OMX_ErrorUnsupportedSetting 0x80001019
 #define OMX_ErrorBadPortIndex 0x8000101b
 
 #define OMX_BUFFERFLAG_CODECCONFIG 0x80
 
-enum { OMX_CommandStateSet };
+enum { OMX_CommandStateSet, OMX_CommandFlush };
+enum { OMX_EventCmdComplete, OMX_EventError };
 enum { OMX_StateInvalid, OMX_StateLoaded, OMX_StateIdle, OMX_StateExecuting, OMX_StatePause, OMX_StateWaitForResources };
 enum { OMX_COLOR_FormatYUV420PackedPlanar = 20, OMX_COLOR_FormatYUV422Planar = 22 };
 
@@ -82,7 +87,7 @@ struct OMX_COMPONENTTYPE;
 typedef struct OMX_COMPONENTTYPE *OMX_HANDLETYPE;
 
 typedef struct {
-    int (*EventHandler)(OMX_HANDLETYPE component, void *pAppData);
+    int (*EventHandler)(OMX_HANDLETYPE component, void *pAppData, int event, OMX_U32 data1, OMX_U32 data2, void *event_data);
     int (*EmptyBufferDone)(OMX_HANDLETYPE component, void *pAppData, OMX_BUFFERHEADERTYPE *buffer);
     int (*FillBufferDone)(OMX_HANDLETYPE component, void *pAppData, OMX_BUFFERHEADERTYPE *buffer);
 } OMX_CALLBACKTYPE;

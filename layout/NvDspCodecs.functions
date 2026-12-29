@@ -506,6 +506,33 @@
 80938d60 44 src/NvDspCodecs/cal/cal.c .text=_cal_idma2_get_channel_count 4.32 -o2 -ml3
 80938da4 38 src/NvDspCodecs/cal/cal.c .text=_cal_idma2_get_channels 4.32 -o2 -ml3
 80938ddc 90 src/NvDspCodecs/cal/cal.c .gap=_cal_idma2_init 4.32 -o2 -ml3
+80938f98 15c src/NvDspCodecs/cal/cal_component.c .text:_cal_use_buffer 4.32 -o2 -ml3
+809390f4 8 src/NvDspCodecs/cal/cal_component.c .text:_cal_deinit 4.32 -o2 -ml3
+809390fc 20 src/NvDspCodecs/cal/cal_component.c .text:_cal_set_callbacks 4.32 -o2 -ml3
+8093911c 64 src/NvDspCodecs/cal/cal_component.c .text:_cal_free_buffer 4.32 -o2 -ml3
+80939180 18 src/NvDspCodecs/cal/cal_component.c .text:_cal_get_state 4.32 -o2 -ml3
+80939198 1c src/NvDspCodecs/cal/cal_component.c .text:_cal_stream_reset 4.32 -o2 -ml3
+80939564 14 src/NvDspCodecs/cal/cal_component.c .text:_cal_codec_type 4.32 -o2 -ml3
+80939578 44 src/NvDspCodecs/cal/cal_component.c .text:_cal_set_queue_counts 4.32 -o2 -ml3
+809396e0 e8 src/NvDspCodecs/cal/cal_component.c .text:_cal_component_version 4.32 -o2 -ml3
+8093a3f0 7c src/NvDspCodecs/cal/cal_component.c .text:_cal_queue_init 4.32 -o2 -ml3
+8093a754 60 src/NvDspCodecs/cal/cal_component.c .text:_cal_queue_create 4.32 -o2 -ml3
+8093a7b4 d4 src/NvDspCodecs/cal/cal_component.c .text:_cal_set_frame_size 4.32 -o2 -ml3
+8093b220 114 src/NvDspCodecs/cal/cal_queue.c .gap=_cal_next_command 4.32 -o2 -ml3
+8093b334 2d8 src/NvDspCodecs/cal/cal_queue.c .gap=_cal_run_commands 4.32 -o2 -ml3
+8093b60c 104 src/NvDspCodecs/cal/cal_queue.c .text=_cal_empty_this_buffer 4.32 -o2 -ml3
+8093b710 11c src/NvDspCodecs/cal/cal_queue.c .text=_cal_queue_put 4.32 -o2 -ml3
+8093b82c 104 src/NvDspCodecs/cal/cal_queue.c .text=_cal_fill_this_buffer 4.32 -o2 -ml3
+8093b930 194 src/NvDspCodecs/cal/cal_queue.c .gap=_cal_dequeue_buffers 4.32 -o2 -ml3
+8093bac4 d0 src/NvDspCodecs/cal/cal_queue.c .text=_cal_flush 4.32 -o2 -ml3
+8093bb94 a0 src/NvDspCodecs/cal/cal_queue.c .gap=_cal_find_scratch 4.32 -o2 -ml3
+8093bc34 a8 src/NvDspCodecs/cal/cal_queue.c .text=_cal_queue_get 4.32 -o2 -ml3
+8093bdc8 8c src/NvDspCodecs/cal/cal_component.c .text:_cal_idma2_fxns_for_type 4.32 -o2 -ml3
+8093be54 8c src/NvDspCodecs/cal/cal_component.c .text:_cal_ialg_fxns_for_type 4.32 -o2 -ml3
+8093d948 4 src/NvDspCodecs/cal/cal_component.c .text:_fn_8093d948 4.32 -o2 -ml3
+8093d94c 4 src/NvDspCodecs/cal/cal_component.c .text:_fn_8093d94c 4.32 -o2 -ml3
+8093eaf0 64 src/NvDspCodecs/cal/cal_component.c .const 4.32 -o2 -ml3
+8093ed88 58 src/NvDspCodecs/cal/cal_component.c .switch 4.32 -o2 -ml3
 809a2c80 10 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_sub -o2 --symdebug:none -mt -mh
 809a2c90 150 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_crc8 -o2 --symdebug:none -mt -mh
 809a2de0 ca0 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_calculate_bits -o2 --symdebug:none -mt -mh

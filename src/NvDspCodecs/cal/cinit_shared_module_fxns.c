@@ -1,4 +1,4 @@
-extern char L_809d2480[];
+extern char buf_fxns[];
 extern char L_809d24a8[];
 extern void buf_alloc(void);
 extern void buf_control(void);
@@ -24,7 +24,7 @@ const struct {
     } data;
 } cinit_shared_module_fxns = {
     40U,
-    L_809d2480,
+    buf_fxns,
     {
         .implementation_id = L_809d24a8,
         .activate = 0,
