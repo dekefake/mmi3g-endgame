@@ -82,25 +82,6 @@ int fn_8000e368(WmaProDecoder *decoder, int *layout, int unknown_3, int unknown_
     return fn_8000de8c(decoder, layout, 0, unknown_4);
 }
 
-WmaProFloat wmapro_step_size(int index, int exponent, WmaProDecoder *decoder)
-{
-    WmaProFloat step = {0, 1};
-
-    if (index > 370)
-        index = 370;
-    if (index <= -145)
-        index = -145;
-
-    step = decoder->step_sizes[index + 145];
-    step.mantissa += exponent;
-    if (step.mantissa < 0) {
-        step.mantissa = 0;
-        step.exponent = 0x7fffff00;
-    }
-
-    return step;
-}
-
 int fn_80012ce4(WmaProDecoder *decoder, int *history, int *values, int unknown_4, int count)
 {
     wmapro_multiply(values, count, decoder->unknown_162);
