@@ -907,25 +907,15 @@
 8099c370 60 src/NvDspCodecs/h264/bitstream.c .text=_h264bp_skip_bits 4.32 -o2 -ml3 -mt -mi10
 809a2c80 10 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_sub -o2 --symdebug:none -mt -mh
 809a2c90 150 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_crc8 -o2 --symdebug:none -mt -mh
-809a2de0 ca0 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_calculate_bits -o2 --symdebug:none -mt -mh
+809a2de0 ca0 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_calculate_bits -o2 --symdebug:none -mt -mh
 809a3a80 d40 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_pack_frame -o2 --symdebug:none -mt -mh
 809a47c0 680 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_matrix_8_subbands -o2 --symdebug:none -mt -mh
-809a4e40 19c src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_matrix_4_subbands -o2 --symdebug:none -mt -mh
+809a4e40 19c src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_matrix_4_subbands -o2 --symdebug:none -mt -mh
 809a4fdc 1a0 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_analyze_4_subbands -o2 --symdebug:none -mt -mh
 809a517c 1f4 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_analyze_8_subbands -o2 --symdebug:none -mt -mh
 809a5370 18c src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_analyze_frame -o2 --symdebug:none -mt -mh
 809a54fc 94 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_state_init -o2 --symdebug:none -mt -mh
-809a55a0 218 src/NvDspCodecs/sbcenc/sbcenc_alg.c .gap=_sbcenc_codec_process -o2 --symdebug:none
-809a57b8 70 src/NvDspCodecs/sbcenc/sbcenc_alg.c .gap=_sbcenc_default_params -o2 --symdebug:none
-809a5828 1a0 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_codec_control -o2 --symdebug:none
-809a59c8 8 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_alg_num_alloc -o2 --symdebug:none
-809a59d0 4 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_alg_moved -o2 --symdebug:none
-809a59d4 108 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_alg_init -o2 --symdebug:none
-809a5adc 54 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_alg_alloc -o2 --symdebug:none
-809a5b30 34 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_alg_free -o2 --symdebug:none
-809a5b64 4 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_alg_deactivate -o2 --symdebug:none
-809a5b68 4 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_alg_activate -o2 --symdebug:none
-809a5b6c 84 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_fill_fxns -o2 --symdebug:none
+809a55a0 650 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text -o2 --symdebug:none
 809a5c00 24c src/NvDspCodecs/sbcenc/sbcenc_codec.c .text -o2 --symdebug:none
 809a6300 58 src/NvDspCodecs/divx3/divx3_intra_mb.c .text:_divx3_decode_intra_mb 4.32 -o2 -ml3
 809a6960 34 src/NvDspCodecs/divx3/divx3_clear_motion_vectors.c .text:_divx3_clear_motion_vectors 4.32 -o2 -ml3

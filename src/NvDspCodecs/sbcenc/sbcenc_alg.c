@@ -13,6 +13,7 @@ int sbcenc_codec_process(IAUDENC_Obj *handle, XDM_BufDesc *in, XDM_BufDesc *out,
     int in_size = in->bufSizes[0];
     int out_size = out->bufSizes[0];
     int i, samples, frames, consumed, rest;
+    unsigned total;
     short frame_size;
 
     sbc->data = output;
@@ -30,7 +31,9 @@ int sbcenc_codec_process(IAUDENC_Obj *handle, XDM_BufDesc *in, XDM_BufDesc *out,
         if (base->error)
             return XDM_EFAIL;
         input += frame_size;
-        if ((out_args->bytesGenerated += sbc->len) >= out_size - sbc->reserve)
+        total = out_args->bytesGenerated + sbc->len;
+        out_args->bytesGenerated = total;
+        if ((int)total >= out_size - sbc->reserve)
             return XDM_EFAIL;
         sbc->data = output + sbc->len;
     }
@@ -48,19 +51,19 @@ int sbcenc_codec_process(IAUDENC_Obj *handle, XDM_BufDesc *in, XDM_BufDesc *out,
 
 void sbcenc_default_params(SBCENC_Params *params)
 {
-    params->size = sizeof(SBCENC_Params);
-    params->encodingPreset = 0;
-    params->maxSampleRate = 96000;
+    params->dataEndianness = 3;
     params->maxBitrate = 8192;
     params->maxNoOfCh = 2;
-    params->dataEndianness = 3;
-    params->subbands = 4;
-    params->blocks = 16;
+    params->encodingPreset = 0;
+    params->size = sizeof(SBCENC_Params);
     params->bitpool = 18;
     params->allocation = LOUDNESS;
     params->channelMode = STEREO;
-    params->sampleRate = 44100;
+    params->blocks = 16;
     params->inputBitsPerSample = 16;
+    params->maxSampleRate = 96000;
+    params->subbands = 4;
+    params->sampleRate = 44100;
     params->outputReserve = 64;
 }
 
