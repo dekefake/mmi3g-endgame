@@ -12061,6 +12061,8 @@ split src/MMI3GApplication/hb/attributeUpdates.c
 split src/MMI3GApplication/hb/blockRestart.c
 split src/MMI3GApplication/hb/ownerChecks.c
 split src/MMI3GApplication/hb/parameterTags.c
+split src/MMI3GApplication/hb/callForwards.c
+split src/MMI3GApplication/hb/serviceFactories.c
 split src/MMI3GApplication/xaclib/xacGetVectorName.c
 split src/MMI3GApplication/nav/skipCrossings.cc
 split src/MMI3GApplication/most/CHBFunctionPropMotherArray_createWindow.cc
@@ -12219,6 +12221,7 @@ split src/MMI3GApplication/mapviewer/CGMeshIndex_equals.cc
 split src/MMI3GApplication/mapviewer/rendererJobs.c
 split src/MMI3GApplication/mapviewer/rendererSteps.c
 split src/MMI3GApplication/mapviewer/sceneryConstruction.c
+split src/MMI3GApplication/mapviewer/mapViewRequests.c
 split src/MMI3GApplication/nav/CMostHandle_assign.cc
 split src/MMI3GApplication/nav/CGSNavFile_responseGetListInfo.cc
 split src/MMI3GApplication/nav/CNavRoadPosition_assign.cc
@@ -12329,6 +12332,8 @@ split src/MMI3GApplication/nav/guidanceSteps.c
 split src/MMI3GApplication/nav/routeMapRequests.c
 split src/MMI3GApplication/nav/sensorSteps.c
 split src/MMI3GApplication/nav/speechPhraseSteps.c
+split src/MMI3GApplication/nav/attributeSetters.c
+split src/MMI3GApplication/nav/navModuleCalls.c
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc
