@@ -84,6 +84,8 @@ def python_tool(path):
 class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned, SpeechLibrary):
     gcc, ld = "3.4", "2.16.1"
     ABS, CRT = ABS, CRT
+    DEFINES = DEFINES
+    LEB128 = " && $python tools/leb128_bytes.py $out"
     cflags = staticmethod(cflags)
 
     def __init__(self, ninja, folder, out, fw, settings, place):
@@ -159,6 +161,14 @@ class Component(Runtime, Harman, Placed, CObjects, CxxRuntime, OpenQNX, Pinned, 
         if extra:
             flags += " " + extra
         return self.edge("cc", output, [source], order_only=self.headers, xgcc=xgcc(gcc or self.gcc), flags=flags)
+
+    def compile_at(self, source, output, cwd, path, put, flags, options="", needs=(), edit=""):
+        source = self.source(source)
+        puts = " ".join("--put %s %s" % (file, shlex.quote(target)) for file, target in put)
+        command = "$python tools/compile_at.py --cwd %s --path %s %s %s $in $out %s -m4 -ml -fno-leading-underscore -nostdinc %s" % (
+            cwd, shlex.quote(path), puts, options, xgcc(self.gcc), flags)
+        files = [name for file, _ in put for name in (self.files(file) if os.path.isdir(file) else [file]) if not name.startswith("$")]
+        return self.run(output, command + edit, source, needs=[*files, *needs])
 
     def cc(self, source, flags, isa="", output=None, asflags="", objcopy="", edit="", needs=(), program="$objcopy", names=(), **how):
         name = output or os.path.splitext(os.path.basename(source))[0]

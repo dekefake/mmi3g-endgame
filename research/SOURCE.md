@@ -107,7 +107,7 @@ make fw hnav           # the firmware update, in out/build-hnav/fw/card/
 | `<name>-verify`, `verify` | one or every component, checked against `layout/hnav.firmware.sha256` |
 | `fw` | the firmware update (Firmware update below) |
 | `fw-verify` | `verify`, then every file of the update checked against `layout/hnav.fw.sha256` |
-| `qnx-<name>` | a helper program from `qnx/<name>/` |
+| `qnx-<name>` | a helper program from `qnx/<name>/`, built by `tools/ninja/helpers.py` |
 | `list`, `clean` | the targets; remove `out/build-hnav/` |
 
 Every target needs a firmware name, `hnav` or `bnav`: `make fw hnav`, `make verify bnav` (or `FW=bnav`; MMI 3G Basic
@@ -164,6 +164,7 @@ path of what they build, to pass on to the next one. `b.gcc` and `b.ld` set the 
 |---|---|
 | `b.sources(folder)`, `b.words(file)`, `b.cflags(source)` | list sources, read a layout file, read a source's flags line |
 | `b.cc`, `b.compile`, `b.assemble` | source to object, source to asm, asm to object |
+| `b.compile_at` | source to asm as if it lay at another path, for debug info that names the original folders |
 | `b.crt`, `b.lib1func`, `b.libgcc_member`, `b.archive`, `b.slog` | the runtime objects |
 | `b.stub`, `b.stubs`, `b.sizes` | stub libraries to link against |
 | `b.link`, `b.link_shared` | a program or a library |

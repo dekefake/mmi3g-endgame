@@ -1,7 +1,10 @@
 out = "ShowDisplayables"
 orig = "efs-system_41/tools/ShowDisplayables"
 
+LAYERMANAGER = "platform/qnxapp/collect/srv-layermanager/src"
 CLIENT = "GLayermanagerClientQNX", "GLayermanagerClientResourcemanagerClient"
+CLIENT_FOLDER, COMMON = LAYERMANAGER + "/client", LAYERMANAGER + "/common"
+INCLUDE = "D:/p4_qnx/qssl/nto/qnx630/Trunk/target/qnx6/usr/include"
 
 
 def build(b):
@@ -11,9 +14,12 @@ def build(b):
     libc = b.stub("libc.so.2", "sdk1.sizes")
     asms = [b.compile("ShowDisplayables.c", "ShowDisplayables.s", "-nostdinc -Isrc/ShowDisplayables/include "
                       "-Isrc/ShowDisplayables -O -fno-delayed-branch", headers="none")]
-    headers = [path for path in b.files(b.folder) if path.endswith(".h")]
-    asms += [b.run(name + ".s", "src/ShowDisplayables/client.sh $GCC_3_4_4/gcc %s $out" % name,
-                   needs=["src/ShowDisplayables/client.sh", b.source(name + ".c"), *headers]) for name in CLIENT]
+    put = [(b.source(name), "%s/%s" % (COMMON if name == "GLayermanagerResourcemanager.h" else CLIENT_FOLDER, name))
+           for name in ("GLayermanagerComponent.h", "GLayermanagerHMI.h", "GLayermanagerClientResourcemanagerClient.h",
+                        "GLayermanagerResourcemanager.h")] + [(b.source("include"), INCLUDE)]
+    asms += [b.compile_at(name + ".c", name + ".s", "/cygdrive/d/p4",
+                          CLIENT_FOLDER.replace("/", "\\") + "\\private\\%s.c" % name, put,
+                          "-I./%s -I./%s -I%s -O0 -g" % (CLIENT_FOLDER, COMMON, INCLUDE)) for name in CLIENT]
     units = [b.run(b.stem(asm, b.out) + ".o", "$BINUTILS_2_13_2_1/gas/as-new -little -o $out $in", asm) for asm in asms]
 
     b.link("ShowDisplayables", *start, *units, libgcc, libc, *end)
