@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN11CRGLaneSignC1Ev=0x082ed6e4 _ZN11CRGLaneSign7CArrowsD1Ev=0x082bf9d0 __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: _ZN11CRGLaneSignC1Ev=0x082ed6e4 _ZN11CRGLaneSign7CArrowsD1Ev=0x082bf9d0 */
 struct SRouteLane {
     unsigned int m_way : 12;
     unsigned int m_12 : 8;

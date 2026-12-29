@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: __fpscr_values=0x09a61230 */
 
 struct D0906538c {
     void setValue(const float &v) { m_52 = v; }

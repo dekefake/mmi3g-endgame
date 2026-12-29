@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN23CGMmeRipRequestReceiverC2Ev=0x083d8ec0 _ZN21CGMmeJobEventReceiverC2Ev=0x083d8ee4 _ZTV12CGMmeRipImpl=0x094f9d54 _ZN10CGMmeRipIfC1EP12CGMmeRipImpl=0x083df008 _ZN13CReMoveHelperC1Ev=0x083ec8ec _ZN15CRipRequestListC1Ev=0x083d80a4 _ZN15CRipSyncJobListC1Ev=0x083d80c8 _ZN15CRipDestinationC1Ev=0x083d80ec _ZN17CGMmeRipDmsAccessC1EP12CGMmeRipImpl=0x083eeb74 _ZN15CRipPendingSyncC1Ev=0x083d8104 _ZN12CGMmeRipImplC1EP12CGMmeDevCtrlP7CMmeApi=0x083d8f08 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 d_09a31390=0x09a31390 */
+/* asmtree-syms: _ZN23CGMmeRipRequestReceiverC2Ev=0x083d8ec0 _ZN21CGMmeJobEventReceiverC2Ev=0x083d8ee4 _ZTV12CGMmeRipImpl=0x094f9d54 _ZN10CGMmeRipIfC1EP12CGMmeRipImpl=0x083df008 _ZN13CReMoveHelperC1Ev=0x083ec8ec _ZN15CRipRequestListC1Ev=0x083d80a4 _ZN15CRipSyncJobListC1Ev=0x083d80c8 _ZN15CRipDestinationC1Ev=0x083d80ec _ZN17CGMmeRipDmsAccessC1EP12CGMmeRipImpl=0x083eeb74 _ZN15CRipPendingSyncC1Ev=0x083d8104 _ZN12CGMmeRipImplC1EP12CGMmeDevCtrlP7CMmeApi=0x083d8f08 d_09a31390=0x09a31390 */
 #include "CGMmeRipImpl.h"
 
 extern const CHBString emptyPath __asm__("d_09a6b4c0");

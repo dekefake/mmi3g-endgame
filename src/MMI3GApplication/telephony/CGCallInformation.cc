@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CGCallInformationC1Ev=0x08f7de78 _ZTV17CGCallInformation=0x099366d8 _ZN9CHBStringD1Ev=0x08077774 _ZNK7CHBListI17CGCallInformationEixEi=0x0841008c _ZN7CHBListI17CGCallInformationE6removeEii=0x08f7e680 */
+/* asmtree-syms: _ZN17CGCallInformationC1Ev=0x08f7de78 _ZTV17CGCallInformation=0x099366d8 _ZNK7CHBListI17CGCallInformationEixEi=0x0841008c _ZN7CHBListI17CGCallInformationE6removeEii=0x08f7e680 */
 #pragma interface "CGCallInformation.cc"
 #include "CHBString.h"
 

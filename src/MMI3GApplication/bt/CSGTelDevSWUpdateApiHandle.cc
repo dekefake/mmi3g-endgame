@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN13CArg_084bc3c8C1Ev=0x084bc3c8 _ZN13CArg_084bc3c8D1Ev=0x084bc3f0 _ZN13CArg_084bc578C1Ev=0x084bc578 _ZN13CArg_084bc578D1Ev=0x084bc5a0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CArg_084bc3c8C1Ev=0x084bc3c8 _ZN13CArg_084bc3c8D1Ev=0x084bc3f0 _ZN13CArg_084bc578C1Ev=0x084bc578 _ZN13CArg_084bc578D1Ev=0x084bc5a0 */
 #include "CHBTrace.h"
 #include "CHBString.h"
 #include "CTelDevApi.h"

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c memcpy=0x08049910 memset=0x0804b7cc _ZN7CHBListI9R087774f4EC1Ei=0x087774f4 _ZN7CHBListI9R087775b0EC1ERKS1_=0x087775b0 _Z10hbListCopyI9R087775b0EvPT_PKS1_i=0x08777534 */
+/* asmtree-syms: _Znaj=0x0807e760 memcpy=0x08049910 memset=0x0804b7cc _ZN7CHBListI9R087774f4EC1Ei=0x087774f4 _ZN7CHBListI9R087775b0EC1ERKS1_=0x087775b0 _Z10hbListCopyI9R087775b0EvPT_PKS1_i=0x08777534 */
 #include "CHBList.h"
 
 struct R087774f4 {

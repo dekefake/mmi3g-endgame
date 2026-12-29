@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9O08fbfa90C1Ei=0x08fd14c4 _Znwj=0x0807e738 _ZN9O08fbfb78C1Ei=0x08fd14c4 _Znwj=0x0807e738 _ZN9O08fbfc60C1Ei=0x08fd14c4 _Znwj=0x0807e738 _ZN9O08fbfe60C1Ei=0x08fd14c4 _Znwj=0x0807e738 _ZN9O08fc0024C1Ei=0x08fd14c4 _Znwj=0x0807e738 _ZN9O08fc01d8C1Ei=0x08fd14c4 _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9O08fbfa90C1Ei=0x08fd14c4 _Znwj=0x0807e738 _ZN9O08fbfb78C1Ei=0x08fd14c4 _ZN9O08fbfc60C1Ei=0x08fd14c4 _ZN9O08fbfe60C1Ei=0x08fd14c4 _ZN9O08fc0024C1Ei=0x08fd14c4 _ZN9O08fc01d8C1Ei=0x08fd14c4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
 void *operator new(unsigned int) throw();
 extern const CHBTraceInfo trace08fbfa90 __asm__("d_09d7881c");

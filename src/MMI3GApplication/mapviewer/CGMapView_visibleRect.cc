@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV21CGMapAxisParallelRect=0x09833974 _ZN13CGMapRectBaseD2Ev=0x08d36020 _ZN16CGMapRotatedRectC1ERK21CGMapAxisParallelRect=0x08d38188 _ZN16CGMapRotatedRectD1Ev=0x08d36058 _ZNK7CHBListI9CHBStringEixEi=0x0806c590 __fpscr_values=0x09a61230 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV21CGMapAxisParallelRect=0x09833974 _ZN13CGMapRectBaseD2Ev=0x08d36020 _ZN16CGMapRotatedRectC1ERK21CGMapAxisParallelRect=0x08d38188 _ZN16CGMapRotatedRectD1Ev=0x08d36058 _ZNK7CHBListI9CHBStringEixEi=0x0806c590 */
 #include "CGMapView.h"
 #include "CHBTrace.h"
 

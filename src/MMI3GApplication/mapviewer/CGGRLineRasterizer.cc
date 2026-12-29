@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 __sdivsi3_i4=0x08048e3c s_lineCoverage=0x09a0f19c */
+/* asmtree-syms: __sdivsi3_i4=0x08048e3c s_lineCoverage=0x09a0f19c */
 
 #include "CGGRLineRasterizer.h"
 

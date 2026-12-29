@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN7CHBListI13SGRouteChangeEC1Ei=0x08c99018 _ZN10SGMrdStateC1Ev=0x08c9908c */
+/* asmtree-syms: _Znaj=0x0807e760 _ZN7CHBListI13SGRouteChangeEC1Ei=0x08c99018 _ZN10SGMrdStateC1Ev=0x08c9908c */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CGGdbMostRouteProvider.h"
 

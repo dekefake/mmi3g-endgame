@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fomit-frame-pointer */
-/* asmtree-syms:               _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 
 extern char vt080b1bc8[] __asm__("d_093dc640");
 void base080b1bc8(char *) __asm__("FUN_080b0e7c");

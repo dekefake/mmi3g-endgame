@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 */
 
 struct sniffed { int f[7]; };
 struct func { int f; };

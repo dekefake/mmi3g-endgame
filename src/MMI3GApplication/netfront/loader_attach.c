@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 */
 
 struct origin { int a; int p[5]; int f18, f1c, f20, f24; };
 struct source { struct { struct origin *o; } *s; int p[2]; int fc; int f10; int name, len; };

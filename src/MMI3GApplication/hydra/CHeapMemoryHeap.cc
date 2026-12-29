@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _ZN15CHeapFreeObjectC1Ev=0x080b8990 _ZN15CHeapMemoryHeapC1EjPS_=0x080b9378 _ZN15CHeapMemoryHeapC1EPvjPS_i=0x080b9444 _ZN15CHeapMemoryHeapD1Ev=0x080b9528 memset=0x0804b7cc __udivdi3_i4=0x0804c428 _Znaj=0x0807e760 _ZdaPv=0x0807e79c */
+/* asmtree-syms: _ZN15CHeapFreeObjectC1Ev=0x080b8990 _ZN15CHeapMemoryHeapC1EjPS_=0x080b9378 _ZN15CHeapMemoryHeapC1EPvjPS_i=0x080b9444 _ZN15CHeapMemoryHeapD1Ev=0x080b9528 memset=0x0804b7cc __udivdi3_i4=0x0804c428 _Znaj=0x0807e760 _ZdaPv=0x0807e79c */
 #include "CHeapMemoryHeap.h"
 #include "CHeapObject.h"
 #include "CHeapManagement.h"

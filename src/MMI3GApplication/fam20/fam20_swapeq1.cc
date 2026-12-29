@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9S08123e94C1ERKS_=0x08123e00 _ZN9S08123e94D1Ev=0x08111dd8 _ZN9S08966d4cC1ERKS_=0x08966cb8 _ZN9S08966d4cD1Ev=0x08962d90 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9S08123e94C1ERKS_=0x08123e00 _ZN9S08123e94D1Ev=0x08111dd8 _ZN9S08966d4cC1ERKS_=0x08966cb8 _ZN9S08966d4cD1Ev=0x08962d90 */
 
 struct S08123e94 {
     S08123e94(const S08123e94 &o);

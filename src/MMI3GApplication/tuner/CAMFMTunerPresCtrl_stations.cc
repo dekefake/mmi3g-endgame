@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN8SStationC1Ev=0x0907344c _ZN12STuneStationC1Ev=0x08445f9c _ZN12STuneStationD1Ev=0x08445fcc sprintf=0x0804bf58 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN8SStationC1Ev=0x0907344c sprintf=0x0804bf58 */
 #include "CAMFMTunerPresCtrl.h"
 
 extern const CHBTraceInfo tracePrintFrequencyList __asm__("d_09cfa9d0");

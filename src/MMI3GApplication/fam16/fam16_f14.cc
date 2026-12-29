@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9M0845eb80C1ERK3Tmpi=0x0845f878 _ZN9M084cebc0C1ERK3Tmpi=0x084d09cc _ZN9M088d2b7cC1ERK3Tmpi=0x088d34b0 _ZN9M088d3d28C1ERK3Tmpi=0x088d46b8 _ZN9M0895d830C1ERK3Tmpi=0x0895ed60 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN3TmpD1Ev=0x0806b194 */
+/* asmtree-syms: _ZN9M0845eb80C1ERK3Tmpi=0x0845f878 _ZN9M084cebc0C1ERK3Tmpi=0x084d09cc _ZN9M088d2b7cC1ERK3Tmpi=0x088d34b0 _ZN9M088d3d28C1ERK3Tmpi=0x088d46b8 _ZN9M0895d830C1ERK3Tmpi=0x0895ed60 _ZN3TmpD1Ev=0x0806b194 */
 struct Tmp {
     int m[4];
     ~Tmp();

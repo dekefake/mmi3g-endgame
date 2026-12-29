@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 __fpscr_values=0x09a61230 _ZN11CG2DOverlayC1ERK15SGGlobePosition=0x09321914 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN16CG2DOverlayImageC1EP7CGImageRK11CScreenRectRK12SGGlobePointRK14CGSurfaceColor=0x09321814 _ZN11CG2DOverlayD1Ev=0x09321a44 SyncMutexLock_r=0x0804aeb8 SyncMutexUnlock_r=0x0804a8d0 __tls=0x0804a908 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN11CG2DOverlayC1ERK15SGGlobePosition=0x09321914 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN16CG2DOverlayImageC1EP7CGImageRK11CScreenRectRK12SGGlobePointRK14CGSurfaceColor=0x09321814 _ZN11CG2DOverlayD1Ev=0x09321a44 SyncMutexLock_r=0x0804aeb8 SyncMutexUnlock_r=0x0804a8d0 __tls=0x0804a908 */
 #include "CG2DRenderer.h"
 
 CG2DOverlay *CG2DRenderer::createOverlay(int x, int y)

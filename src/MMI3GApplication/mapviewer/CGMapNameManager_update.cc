@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memcpy=0x08049910 _Znwj=0x0807e738 _ZN21SGMapSelectionRequestC1ERKS_=0x092866b0 _ZN7CHBListI21SGMapSelectionRequestE6removeEii=0x0928c038 _ZN7CHBListI21SGMapSelectionRequestEixEi=0x092893d0 _ZN7CHBListIP9CGMapNameEixEi=0x0805f3e4 _ZN21CGMapNameTopTargetTMCC1Ev=0x09299018 pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 _ZN13CGMapNameRectC1Ev=0x080bbd60 _ZN20CGMapObjectSelectionC1Ev=0x08d32a78 _ZN16CGMapNameHitListD1Ev=0x081117ac */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memcpy=0x08049910 _Znwj=0x0807e738 _ZN21SGMapSelectionRequestC1ERKS_=0x092866b0 _ZN7CHBListI21SGMapSelectionRequestE6removeEii=0x0928c038 _ZN7CHBListI21SGMapSelectionRequestEixEi=0x092893d0 _ZN7CHBListIP9CGMapNameEixEi=0x0805f3e4 _ZN21CGMapNameTopTargetTMCC1Ev=0x09299018 pthread_mutex_lock=0x0804c770 pthread_mutex_unlock=0x0804bd28 _ZN13CGMapNameRectC1Ev=0x080bbd60 */
 #define MAPNAME_FILE "s_099fe8b0"
 #include "CGMapNameManager.h"
 #include "CGMapNameCollection.h"

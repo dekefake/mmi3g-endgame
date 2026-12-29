@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN21CGHydraRequestMessageC1ERK10CHBAddressj=0x08c8b680 _ZN21CGHydraRequestMessageC1ER16CHBMessageStream=0x08c8ba90 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN7CHBListI17SGContainerHandleEaSERKS1_=0x08c89d84 _ZN7CHBListI17SGContainerHandleEC1ERKS1_=0x08c89c74 _Z10hbListCopyI17SGContainerHandleEvPT_PKS1_i=0x08c89c24 _ZN7CHBListItEaSERKS0_=0x0808ab5c */
+/* asmtree-syms: _ZN21CGHydraRequestMessageC1ERK10CHBAddressj=0x08c8b680 _ZN21CGHydraRequestMessageC1ER16CHBMessageStream=0x08c8ba90 _Znaj=0x0807e760 _ZN7CHBListI17SGContainerHandleEaSERKS1_=0x08c89d84 _ZN7CHBListI17SGContainerHandleEC1ERKS1_=0x08c89c74 _Z10hbListCopyI17SGContainerHandleEvPT_PKS1_i=0x08c89c24 _ZN7CHBListItEaSERKS0_=0x0808ab5c */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CGHydraInterfaceProxy.h"
 

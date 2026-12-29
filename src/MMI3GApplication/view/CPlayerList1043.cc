@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fcheck-new -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN11CInputFieldC1ERK9CHBStringiiPFvvEii=0x08c57028 _ZN10CStateListC1EiPK10CStateInfo=0x0809ca50 _ZN9CFlagListC1EiPK10CStateInfo=0x0809cdf4 _ZN10CValueListC1EiPK10CStateInfo=0x0809cc98 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN11CInputFieldC1ERK9CHBStringiiPFvvEii=0x08c57028 _ZN9CFlagListC1EiPK10CStateInfo=0x0809cdf4 _ZN10CValueListC1EiPK10CStateInfo=0x0809cc98 */
 #include "CHBString.h"
 
 void *operator new(unsigned size) __asm__("FUN_0807e738");

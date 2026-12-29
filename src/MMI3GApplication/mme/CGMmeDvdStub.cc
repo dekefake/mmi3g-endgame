@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c d_09a31390=0x09a31390 _ZNK7CHBListI15CDvdAudioStreamEixEi=0x083f39c0 _ZNK7CHBListI12CDvdSubtitleEixEi=0x083f3858 _ZN11CDvdStubMsgnwEj=0x0807e738 _ZN11CDvdStubMsgC1ERKiij=0x08459ecc */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZNK7CHBListI15CDvdAudioStreamEixEi=0x083f39c0 _ZNK7CHBListI12CDvdSubtitleEixEi=0x083f3858 _ZN11CDvdStubMsgnwEj=0x0807e738 _ZN11CDvdStubMsgC1ERKiij=0x08459ecc */
 #include "CHBTrace.h"
 #include "CGMmeDvdImpl.h"
 

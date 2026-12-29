@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN14CHeapReferenceD1Ev=0x08cc48ec _ZN14CHeapReferenceD2Ev=0x08cc48ec _ZN14CBlockIteratorC1EPKvj=0x080b625e _ZN7CHBListI13SGRouteChangeE6insertEiiPKS0_=0x08c9b4e4 */
+/* asmtree-syms: _ZN14CHeapReferenceD2Ev=0x08cc48ec _ZN14CBlockIteratorC1EPKvj=0x080b625e _ZN7CHBListI13SGRouteChangeE6insertEiiPKS0_=0x08c9b4e4 */
 #include "CGGdbMostRouteProvider.h"
 
 template <> void CHBList<SGRouteChange>::insert(int index, int n, const SGRouteChange *values);

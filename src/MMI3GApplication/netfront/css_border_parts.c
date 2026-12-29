@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fno-delayed-branch -fno-regmove -fno-strict-aliasing */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 */
 
 struct at { int pos, left; };
 struct csrc { int p[2]; int range[2]; int q[2]; unsigned fl; };

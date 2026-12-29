@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/xac */
-/* asmtree-syms: _ZN20CXacDataBlockPointerC1Ev=0x082341d0 _ZN20CXacDataBlockPointerC1ERKS_=0x08cc4888 _ZN20CXacDataBlockPointerC1EP22CHeapObjectBasePointer=0x08cf0e38 _ZN20CXacDataBlockPointerC1EP22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuePv=0x08cf0e44 _ZN22CHeapObjectPointerBaseD2Ev=0x08cc48ec _ZN22CHeapObjectPointerBaseC2ERKS_=0x08cc4888 _ZN19CXacDataBlockLoaderC1EP6CXacDbPKciiit=0x08cf0e7c _ZN14CBlockIteratorC1EPKvj=0x080b625e sprintf=0x0804bf58 */
+/* asmtree-syms: _ZN20CXacDataBlockPointerC1Ev=0x082341d0 _ZN20CXacDataBlockPointerC1EP22CHeapObjectBasePointer=0x08cf0e38 _ZN20CXacDataBlockPointerC1EP22CHeapObjectBasePointerP17CHeapObjectLoaderP13CHeapJobQueuePv=0x08cf0e44 _ZN22CHeapObjectPointerBaseD2Ev=0x08cc48ec _ZN22CHeapObjectPointerBaseC2ERKS_=0x08cc4888 _ZN19CXacDataBlockLoaderC1EP6CXacDbPKciiit=0x08cf0e7c _ZN14CBlockIteratorC1EPKvj=0x080b625e sprintf=0x0804bf58 */
 #include "CXacFe.h"
 #include "CBlockIterator.h"
 

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9M0849a918C1EP9B0849a91813CBSSMessageId=0x08498dcc _ZN9M0849afc8C1EP9B0849afc813CBSSMessageId=0x08498dcc _ZN9M0849b0c8C1EP9B0849b0c813CBSSMessageId=0x08498dcc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9M0849a918C1EP9B0849a91813CBSSMessageId=0x08498dcc _ZN9M0849afc8C1EP9B0849afc813CBSSMessageId=0x08498dcc _ZN9M0849b0c8C1EP9B0849b0c813CBSSMessageId=0x08498dcc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
 struct CBSSMessageId {
     int id;

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: memcpy=0x08049910 _ZN14CHeapReferenceD1Ev=0x08cc48ec _ZN14CHeapReferenceD2Ev=0x08cc48ec _ZN14CHeapReferenceaSERKS_=0x08cc4914 _ZN22CGGdbRawRouteReferenceC1Ev=0x08c90248 _ZN7CHBListI15SGGdbRouteLayerEixEi=0x08c91274 _ZN7CHBListI20SGGdbRouteConversionEixEi=0x08c9216c */
+/* asmtree-syms: memcpy=0x08049910 _ZN14CHeapReferenceD2Ev=0x08cc48ec _ZN14CHeapReferenceaSERKS_=0x08cc4914 _ZN22CGGdbRawRouteReferenceC1Ev=0x08c90248 _ZN7CHBListI15SGGdbRouteLayerEixEi=0x08c91274 _ZN7CHBListI20SGGdbRouteConversionEixEi=0x08c9216c */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CGGdbRouteController.h"
 

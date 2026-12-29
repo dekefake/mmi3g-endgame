@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CInterfaceVersionC1Eii=0x08084d62 _ZN17CInterfaceVersionD1Ev=0x08084da2 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV24CGeneralTimeSettingsData=0x0955b304 _ZN15CPersistentDataC2EtRK17CInterfaceVersioniiPv=0x085236bc _ZN24CGeneralTimeSettingsDataC1EPv=0x08555c7c _ZN24CGeneralTimeSettingsDataD1Ev=0x08555d00 */
+/* asmtree-syms: _ZN17CInterfaceVersionC1Eii=0x08084d62 _ZN17CInterfaceVersionD1Ev=0x08084da2 _ZN9CHBStringC1EPKc=0x08078040 _ZTV24CGeneralTimeSettingsData=0x0955b304 _ZN15CPersistentDataC2EtRK17CInterfaceVersioniiPv=0x085236bc _ZN24CGeneralTimeSettingsDataC1EPv=0x08555c7c _ZN24CGeneralTimeSettingsDataD1Ev=0x08555d00 */
 #include "CGeneralTimeSettings.h"
 
 enum { DATA_GENERAL_TIME_SETTINGS = 1, DATA_ALL = 255 };

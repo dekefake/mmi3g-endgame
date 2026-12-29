@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: memcpy=0x08049910 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN17CInputManagerBaseC2Ev=0x08fe5f54 _ZN13CInputNameMapC1Ev=0x0873be58 _ZN18CPMmeMostDevConfigC1Ev=0x0873c2a8 _ZTV18CPMmeMostDevConfig=0x095db328 _ZN12CInputSourceC1ERK9CHBStringhS2_ihh=0x081c3bcc _ZN12CInputSourceD1Ev=0x081c3cc4 */
+/* asmtree-syms: memcpy=0x08049910 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN17CInputManagerBaseC2Ev=0x08fe5f54 _ZN13CInputNameMapC1Ev=0x0873be58 _ZN18CPMmeMostDevConfigC1Ev=0x0873c2a8 _ZTV18CPMmeMostDevConfig=0x095db328 _ZN12CInputSourceC1ERK9CHBStringhS2_ihh=0x081c3bcc _ZN12CInputSourceD1Ev=0x081c3cc4 */
 #include "CHBString.h"
 #include "CHBTrace.h"
 

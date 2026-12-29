@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 _ZN7CHBListIP14CGTexturedFaceEixEi=0x092e4228 _ZN11CGFaceOrderC1ERKS_=0x092ad08c _ZN11CGFaceOrderC1ERK13SGGlobeVector=0x092ad074 */
+/* asmtree-syms: __fpscr_values=0x09a61230 _ZN7CHBListIP14CGTexturedFaceEixEi=0x092e4228 _ZN11CGFaceOrderC1ERK13SGGlobeVector=0x092ad074 */
 #include "CG25DRenderer2.h"
 
 extern "C" double sqrt(double value) __asm__("FUN_08048dcc");

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fno-optimize-sibling-calls -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN24CSPHAddressbookSARequestC1ERKS_=0x0908ed80 _ZN10Arguments8C1ERKS_=0x0908ec88 _ZN12Arguments352C1ERKS_=0x0908ec9c _ZN12Arguments732C1ERKS_=0x0908eccc _ZN12Arguments740C1ERKS_=0x0908ece0 _ZN12Arguments760C1ERKS_=0x0908ecf4 _ZN12Arguments780C1ERKS_=0x0908ed08 _ZN12Arguments824C1ERKS_=0x0908ed1c _ZN12Arguments836C1ERKS_=0x0908ed30 _ZN12Arguments840C1ERKS_=0x0908ed44 _ZN12Arguments844C1ERKS_=0x0908ed58 _ZN12Arguments852C1ERKS_=0x0908ed6c __movstrSI12_i4=0x0804d180 memcpy=0x08049910 */
+/* asmtree-syms: _ZN24CSPHAddressbookSARequestC1ERKS_=0x0908ed80 _ZN10Arguments8C1ERKS_=0x0908ec88 _ZN12Arguments352C1ERKS_=0x0908ec9c _ZN12Arguments732C1ERKS_=0x0908eccc _ZN12Arguments740C1ERKS_=0x0908ece0 _ZN12Arguments760C1ERKS_=0x0908ecf4 _ZN12Arguments780C1ERKS_=0x0908ed08 _ZN12Arguments824C1ERKS_=0x0908ed1c _ZN12Arguments836C1ERKS_=0x0908ed30 _ZN12Arguments840C1ERKS_=0x0908ed44 _ZN12Arguments844C1ERKS_=0x0908ed58 _ZN12Arguments852C1ERKS_=0x0908ed6c __movstrSI12_i4=0x0804d180 */
 
 struct Arguments0 {
     int m_0[2];

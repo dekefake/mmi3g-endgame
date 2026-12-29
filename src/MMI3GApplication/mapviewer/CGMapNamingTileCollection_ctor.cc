@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN25CGMapNamingTileCollectionC1Ev=0x092a2820 _ZN15CGNamingTilePtrC1Ev=0x0925a5d0 _ZN15CGNamingTilePtrD1Ev=0x0925a654 _ZN13CGMapNameRectC1Ev=0x080bbd60 _ZdaPv=0x0807e79c __fpscr_values=0x09a61230 */
+/* asmtree-syms: _ZN25CGMapNamingTileCollectionC1Ev=0x092a2820 _ZN15CGNamingTilePtrC1Ev=0x0925a5d0 _ZN15CGNamingTilePtrD1Ev=0x0925a654 _ZN13CGMapNameRectC1Ev=0x080bbd60 _ZdaPv=0x0807e79c */
 class CGNamingTilePtr {
 public:
     CGNamingTilePtr();

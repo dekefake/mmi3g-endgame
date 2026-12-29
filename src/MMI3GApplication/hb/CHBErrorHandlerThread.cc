@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CHBRunnableC2Ev=0x08082edc _ZTV21CHBErrorHandlerThread=0x093d4474 _ZN21CHBErrorHandlerThreadC1EPK17CHBThreadRegistryRKP7CHBListIiEj=0x0806bee4 _ZN18CHBWatchdogOptionsC1EiPKPKc=0x0806bf50 _ZN7CHBListIiE7reserveEi=0x0806ba88 _ZN16CHBThreadAddressC1Eii=0x08072668 _ZN10CHBAddressC1ERK16CHBThreadAddressS2_=0x0806fe78 _ZN10CHBAddressD1Ev=0x0806b194 _ZN10CHBAddressC2ERK16CHBThreadAddressS2_=0x0806fe78 _ZN10CHBAddressD2Ev=0x0806b194 _ZN10CHBMessageC1ERK10CHBAddressiii=0x0806fb50 _ZN21CHBClassLoaderRequestC1EtPKci=0x0806c144 _Znwj=0x0807e738 strcmp=0x0804bcd4 strlen=0x0804cc08 getenv=0x08049494 */
+/* asmtree-syms: _ZN11CHBRunnableC2Ev=0x08082edc _ZTV21CHBErrorHandlerThread=0x093d4474 _ZN21CHBErrorHandlerThreadC1EPK17CHBThreadRegistryRKP7CHBListIiEj=0x0806bee4 _ZN18CHBWatchdogOptionsC1EiPKPKc=0x0806bf50 _ZN7CHBListIiE7reserveEi=0x0806ba88 _ZN16CHBThreadAddressC1Eii=0x08072668 _ZN10CHBAddressC1ERK16CHBThreadAddressS2_=0x0806fe78 _ZN10CHBAddressD1Ev=0x0806b194 _ZN10CHBMessageC1ERK10CHBAddressiii=0x0806fb50 _ZN21CHBClassLoaderRequestC1EtPKci=0x0806c144 _Znwj=0x0807e738 strcmp=0x0804bcd4 strlen=0x0804cc08 getenv=0x08049494 */
 #pragma interface
 #include "CHBList.h"
 

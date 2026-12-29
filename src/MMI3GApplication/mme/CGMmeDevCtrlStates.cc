@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 memcpy=0x08049910 _ZN9CMmeEventC1Eiy=0x083e31bc _ZN9CMmeEventD1Ev=0x083e33e8 _ZThn20_N12CGMmeDevCtrl18shutdownAndRestartERKi=0x083d3154 _ZThn20_N12CGMmeDevCtrl16enterOperationalEv=0x083d3234 _ZThn20_N12CGMmeDevCtrl7restartEv=0x083d4114 _ZThn20_N12CGMmeDevCtrl13enterShutdownEv=0x083d4458 _ZThn20_N12CGMmeDevCtrl15enterDisconnectEv=0x083d32a4 _ZThn20_N12CGMmeDevCtrl17enterNotConnectedEv=0x083d3ed4 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9CMmeEventC1Eiy=0x083e31bc _ZN9CMmeEventD1Ev=0x083e33e8 _ZThn20_N12CGMmeDevCtrl18shutdownAndRestartERKi=0x083d3154 _ZThn20_N12CGMmeDevCtrl16enterOperationalEv=0x083d3234 _ZThn20_N12CGMmeDevCtrl7restartEv=0x083d4114 _ZThn20_N12CGMmeDevCtrl13enterShutdownEv=0x083d4458 _ZThn20_N12CGMmeDevCtrl15enterDisconnectEv=0x083d32a4 _ZThn20_N12CGMmeDevCtrl17enterNotConnectedEv=0x083d3ed4 */
 #include "CHBTrace.h"
 #include "CGMmeDevCtrl.h"
 

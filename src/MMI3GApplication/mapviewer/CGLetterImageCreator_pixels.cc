@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _Znwj=0x0807e738 _Znaj=0x0807e760 _ZdaPv=0x0807e79c memset=0x0804b7cc _ZN11CScreenRectC1Ev=0x080bbd60 _ZN13CGLetterBlockC1Ev=0x08cfac48 _ZN16CGLetterPageListC1Ev=0x08cfa254 _ZN18CGLetterImageCacheC1Ev=0x08cfa26c __fpscr_values=0x09a61230 */
+/* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c memset=0x0804b7cc _ZN11CScreenRectC1Ev=0x080bbd60 _ZN13CGLetterBlockC1Ev=0x08cfac48 _ZN16CGLetterPageListC1Ev=0x08cfa254 _ZN18CGLetterImageCacheC1Ev=0x08cfa26c */
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #include "CGLetterImageCreator.h"
 

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: abs=0x0 __fpscr_values=0x09a61230 */
+/* asmtree-syms: __fpscr_values=0x09a61230 */
 #include "CGGRTile.h"
 
 void CGGRTile::updateLevel(SGGRDrawContext &context)

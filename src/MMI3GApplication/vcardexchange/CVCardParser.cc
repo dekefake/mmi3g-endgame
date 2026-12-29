@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memcpy=0x08049910 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN12CVCardParserC1EP7CHBListIP17CAddressbookEntryEPKS0_IyE=0x088a652c _ZN15CAddressbookUrlC1Ev=0x085c0080 _ZN16CAddressbookNameC1Ev=0x085bf8a4 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memcpy=0x08049910 _ZN9CHBStringC1EPKc=0x08078040 _ZN12CVCardParserC1EP7CHBListIP17CAddressbookEntryEPKS0_IyE=0x088a652c _ZN15CAddressbookUrlC1Ev=0x085c0080 _ZN16CAddressbookNameC1Ev=0x085bf8a4 */
 
 #include "CHBTrace.h"
 #include "CVCardParser.h"

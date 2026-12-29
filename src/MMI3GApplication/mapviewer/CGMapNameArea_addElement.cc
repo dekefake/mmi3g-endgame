@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fcheck-new -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN20SGMapNameAreaElementC1Ev=0x0929efe0 _ZN13CGMapNameRectC1ERK14SGMapNamePointRK13SGMapNameSize=0x080bc2a0 _ZdlPv=0x0807e414 _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN20SGMapNameAreaElementC1Ev=0x0929efe0 _ZN13CGMapNameRectC1ERK14SGMapNamePointRK13SGMapNameSize=0x080bc2a0 _Znwj=0x0807e738 */
 #define MAPNAME_FILE "s_09a00dc4"
 #include "CGMapNameArea.h"
 

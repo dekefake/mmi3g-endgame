@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN17CNavRoadSegmentIdC1Ev=0x081b030c _ZN17CNavRoadSegmentIdD1Ev=0x081b0388 _ZN15CNavSegmentCardC1Ev=0x0833891c _ZN15CNavSegmentCardD1Ev=0x08338b08 _ZN15CNavRoadSegmentD1Ev=0x08338b6c _ZN16CNavSegmentCardsD1Ev=0x0815d798 _ZN13CNavSelectionC1Ev=0x08d66e20 _ZN13CNavSelectionD1Ev=0x0815d2c8 _ZN19CNavSelectionRangesC1ERKS_=0x0811280c _ZN19CNavSelectionRangesD1Ev=0x08111a68 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN17CNavRoadSegmentIdC1Ev=0x081b030c _ZN17CNavRoadSegmentIdD1Ev=0x081b0388 _ZN15CNavSegmentCardD1Ev=0x08338b08 _ZN15CNavRoadSegmentD1Ev=0x08338b6c _ZN16CNavSegmentCardsD1Ev=0x0815d798 _ZN13CNavSelectionC1Ev=0x08d66e20 _ZN13CNavSelectionD1Ev=0x0815d2c8 _ZN19CNavSelectionRangesC1ERKS_=0x0811280c _ZN19CNavSelectionRangesD1Ev=0x08111a68 */
 #include "CGNavRTX.h"
 
 enum {

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN12CNavPositionC1ERKiS1_=0x080c0750 _ZN12CNavPositionD1Ev=0x0834043a _ZN16CHmiValueElementC1Ev=0x0833ca18 _ZN16CHmiValueElementD1Ev=0x0833caf4 */
+/* asmtree-syms: _ZN12CNavPositionC1ERKiS1_=0x080c0750 _ZN12CNavPositionD1Ev=0x0834043a _ZN16CHmiValueElementC1Ev=0x0833ca18 _ZN16CHmiValueElementD1Ev=0x0833caf4 */
 #include "CHBString.h"
 
 struct CNavPosition {

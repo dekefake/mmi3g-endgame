@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN14CHeapReferenceD1Ev=0x08cc48ec _ZN14CHeapReferenceD2Ev=0x08cc48ec _ZN20CISLitTilesReferenceC1ERKS_=0x08cdd418 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _Z10hbListCopyI15SGElementHandleEvPT_PKS1_i=0x08c87e2c _ZN7CHBListI15SGElementHandleE6insertEiiPKS0_=0x08c9e188 _ZNK7CHBListI15SGElementHandleEixEi=0x08c9da88 _ZN7CHBListIiE6insertEiiPKi=0x0806bdc8 memcpy=0x08049910 */
+/* asmtree-syms: _ZN14CHeapReferenceD2Ev=0x08cc48ec _ZN20CISLitTilesReferenceC1ERKS_=0x08cdd418 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN9CHeapLockC1ER6CMutex=0x080b8bb8 _ZN9CHeapLockD1Ev=0x080b8b88 _Z10hbListCopyI15SGElementHandleEvPT_PKS1_i=0x08c87e2c _ZN7CHBListI15SGElementHandleE6insertEiiPKS0_=0x08c9e188 _ZNK7CHBListI15SGElementHandleEixEi=0x08c9da88 _ZN7CHBListIiE6insertEiiPKi=0x0806bdc8 memcpy=0x08049910 */
 #include "CGLitController.h"
 
 template <> void hbListCopy(SGElementHandle *to, const SGElementHandle *from, int n);

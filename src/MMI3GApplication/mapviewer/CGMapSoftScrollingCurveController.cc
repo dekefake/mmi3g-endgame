@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __fpscr_values=0x09a61230 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _Znwj=0x0807e738 _ZN13CGMapScrollerC1EP9CGMapView=0x08d221a0 _ZN38CGMapSoftScrollingCurveProfileParabolaC1Ev=0x0935f790 _ZTV33CGMapSoftScrollingCurveController=0x09a16d30 _ZN33CGMapSoftScrollingCurveControllerC1EP9CGMapView=0x0935e8d0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _Znwj=0x0807e738 _ZN13CGMapScrollerC1EP9CGMapView=0x08d221a0 _ZN38CGMapSoftScrollingCurveProfileParabolaC1Ev=0x0935f790 _ZTV33CGMapSoftScrollingCurveController=0x09a16d30 _ZN33CGMapSoftScrollingCurveControllerC1EP9CGMapView=0x0935e8d0 */
 #include "CGMapSoftScrollingCurveProfile.h"
 #include "CGMapViewportCamera.h"
 #include "CHBTrace.h"

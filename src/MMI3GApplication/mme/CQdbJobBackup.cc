@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 _ZN7CQdbJobC2EP10CMmeConfigi=0x083eb0dc _ZN13CQdbJobBackupC1EP10CMmeConfigii=0x083ea7e0 _ZN13CQdbJobBackupC1EP10CMmeConfigib=0x083ea87c _ZTV13CQdbJobBackup=0x09500058 _ZN15CQdbBackupEventC1Eii=0x083ea698 _ZN15CQdbBackupEventD1Ev=0x083ea6c8 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN7CQdbJobC2EP10CMmeConfigi=0x083eb0dc _ZN13CQdbJobBackupC1EP10CMmeConfigii=0x083ea7e0 _ZN13CQdbJobBackupC1EP10CMmeConfigib=0x083ea87c _ZTV13CQdbJobBackup=0x09500058 _ZN15CQdbBackupEventC1Eii=0x083ea698 _ZN15CQdbBackupEventD1Ev=0x083ea6c8 */
 #include "CQdbJob.h"
 
 extern const CHBTraceInfo traceBackup __asm__("d_09cdab10");

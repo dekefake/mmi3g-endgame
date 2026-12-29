@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop -fno-builtin */
-/* asmtree-syms: _ZTV10CIOSObject=0x0992f938 _ZN10CIOSObjectC2EiPKcS1_S1_=0x08f5956c _ZN10CIOSObjectD0Ev=0x08f59228 _ZN10CIOSObjectD1Ev=0x08f59278 _ZN10CIOSObjectD2Ev=0x08f592c0 _ZTV6TList2=0x0992f9bc _ZN6TList2D1Ev=0x08f59208 _ZN6TList2D0Ev=0x08f59308 _ZN6TList2C1EP10CIOSObjectRKiS3_=0x08f59548 _ZN6CValueC1EPKc=0x08f533f0 _ZN6CValueC1El=0x08f535d0 _ZN6CValueC1Ev=0x08f53860 _ZN6CValueD1Ev=0x08f51b00 _ZdlPv=0x0807e414 memcpy=0x08049910 */
+/* asmtree-syms: _ZTV10CIOSObject=0x0992f938 _ZN10CIOSObjectC2EiPKcS1_S1_=0x08f5956c _ZN10CIOSObjectD0Ev=0x08f59228 _ZN10CIOSObjectD1Ev=0x08f59278 _ZN10CIOSObjectD2Ev=0x08f592c0 _ZTV6TList2=0x0992f9bc _ZN6TList2D1Ev=0x08f59208 _ZN6TList2D0Ev=0x08f59308 _ZN6TList2C1EP10CIOSObjectRKiS3_=0x08f59548 _ZN6CValueC1EPKc=0x08f533f0 _ZN6CValueC1Ev=0x08f53860 _ZN6CValueD1Ev=0x08f51b00 _ZdlPv=0x0807e414 memcpy=0x08049910 */
 #include "CIOSObject.h"
 #include "ndrTrace.h"
 

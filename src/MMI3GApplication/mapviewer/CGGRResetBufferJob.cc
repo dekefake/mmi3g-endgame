@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN18CGGRResetBufferJobC1EiRK14CGGRViewMatrixi=0x0932797c _ZTV18CGGRResetBufferJob=0x09a0eca0 _ZN7CGGRJobC2Ej=0x0931f7a4 _ZN7CGGRJobD2Ev=0x0931f7ec memset=0x0804b7cc */
+/* asmtree-syms: _ZN18CGGRResetBufferJobC1EiRK14CGGRViewMatrixi=0x0932797c _ZTV18CGGRResetBufferJob=0x09a0eca0 _ZN7CGGRJobC2Ej=0x0931f7a4 memset=0x0804b7cc */
 #include "CGGRLineStyleJob.h"
 
 extern "C" void *memset(void *to, int value, unsigned size);

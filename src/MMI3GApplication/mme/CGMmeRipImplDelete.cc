@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1EPKc=0x08078040 d_09a31390=0x09a31390 _ZN9CMmeEventC1Eiy=0x083e31bc _ZN9CMmeEventD1Ev=0x083e33e8 _ZN15CRipPendingSyncC1Ev=0x083d8104 _ZN25CGMmeRipJobDeleteMultipleC1EP10CMmeConfigP13CReMoveHelperP17CGMmeRipDmsAccessji=0x083e8cc4 _ZN23CGMmeRipJobFolderDeleteC1EP13CReMoveHelperRK9CHBStringi=0x083e94d4 memcpy=0x08049910 _ZThn16_N12CGMmeRipImpl10onJobEventERK20CGMmeJobEventMessage=0x083de048 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 d_09a31390=0x09a31390 _ZN9CMmeEventC1Eiy=0x083e31bc _ZN9CMmeEventD1Ev=0x083e33e8 _ZN15CRipPendingSyncC1Ev=0x083d8104 _ZN25CGMmeRipJobDeleteMultipleC1EP10CMmeConfigP13CReMoveHelperP17CGMmeRipDmsAccessji=0x083e8cc4 _ZN23CGMmeRipJobFolderDeleteC1EP13CReMoveHelperRK9CHBStringi=0x083e94d4 memcpy=0x08049910 _ZThn16_N12CGMmeRipImpl10onJobEventERK20CGMmeJobEventMessage=0x083de048 */
 #include "CGMmeDevCtrl.h"
 #include "CGMmeRipDeleteJob.h"
 

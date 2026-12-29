@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/xac */
-/* asmtree-syms: sprintf=0x0804bf58 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZTV13CXacDataBlock=0x0982cd7c _ZN13CXacDataBlockC1EP6CXacDbiP22CHeapObjectBasePointerit=0x08cf4568 _ZN14CBlockIteratorC1EPKvj=0x080b625e strcmp=0x0804bcd4 __sdivsi3_i4=0x08048e3c */
+/* asmtree-syms: sprintf=0x0804bf58 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZTV13CXacDataBlock=0x0982cd7c _ZN13CXacDataBlockC1EP6CXacDbiP22CHeapObjectBasePointerit=0x08cf4568 _ZN14CBlockIteratorC1EPKvj=0x080b625e strcmp=0x0804bcd4 __sdivsi3_i4=0x08048e3c */
 #include "CXacDb.h"
 #include "CBlockIterator.h"
 

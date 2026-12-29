@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9M080ef9a4C1EPcii=0x080f0be0 _ZN9M0832ec04C1EPcii=0x0832f7d8 _ZN9M08330534C1EPcii=0x08330dbc _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9M080ef9a4C1EPcii=0x080f0be0 _ZN9M0832ec04C1EPcii=0x0832f7d8 _ZN9M08330534C1EPcii=0x08330dbc */
 
 struct M080ef9a4 {
     char m[100];

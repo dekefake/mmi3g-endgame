@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9M08537710C1EPcii=0x08538aec _ZN9M0853f03cC1EPcii=0x0853f358 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9M08537710C1EPcii=0x08538aec _ZN9M0853f03cC1EPcii=0x0853f358 */
 
 struct M08537710 {
     char m[84];

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN9CHBStringaSERKS_=0x080641d0 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN12CNavLocationD1Ev=0x080ff20c _ZN10CNavGeoPosC1Ev=0x08340410 _ZN10CNavGeoPosD1Ev=0x0834043a _ZN10CNavGeoPosC1ERKS_=0x08340424 _ZN12CNavSignpostC1Ev=0x08340e70 _ZN12CNavSignpostD1Ev=0x08052a70 _ZN18CStreetDescriptionC1Ev=0x08da8980 _ZN18CStreetDescriptionD1Ev=0x08da89a0 _ZThn20_N13CGNavDCHelper12processEventERK12CHBEventBase=0x08da90bc */
+/* asmtree-syms: _ZN12CNavLocationC1Ev=0x08343ed8 _ZN12CNavLocationD1Ev=0x080ff20c _ZN10CNavGeoPosC1Ev=0x08340410 _ZN10CNavGeoPosD1Ev=0x0834043a _ZN10CNavGeoPosC1ERKS_=0x08340424 _ZN12CNavSignpostC1Ev=0x08340e70 _ZN12CNavSignpostD1Ev=0x08052a70 _ZN18CStreetDescriptionC1Ev=0x08da8980 _ZN18CStreetDescriptionD1Ev=0x08da89a0 _ZThn20_N13CGNavDCHelper12processEventERK12CHBEventBase=0x08da90bc */
 #define CNAVGEOPOS_COPY
 #define CSTREETDESCRIPTION_OUT_OF_LINE
 #include "CGNavDCHelperObject.h"

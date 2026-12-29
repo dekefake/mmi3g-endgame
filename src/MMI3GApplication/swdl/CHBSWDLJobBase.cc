@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __udivsi3_i4=0x0804a33c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN22CSWDLProgressEventDataC1Eiaii=0x086ddb28 _ZN22CSWDLProgressEventDataD1Ev=0x086ddb7c _ZN27CHBSWDLJobFinishedEventDataC1EP14CHBSWDLJobBasei=0x08f9dad0 _ZN27CHBSWDLJobFinishedEventDataD1Ev=0x08f9db34 */
+/* asmtree-syms: __udivsi3_i4=0x0804a33c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN22CSWDLProgressEventDataC1Eiaii=0x086ddb28 _ZN22CSWDLProgressEventDataD1Ev=0x086ddb7c _ZN27CHBSWDLJobFinishedEventDataC1EP14CHBSWDLJobBasei=0x08f9dad0 _ZN27CHBSWDLJobFinishedEventDataD1Ev=0x08f9db34 */
 #include "CHBSWDLDebugLog.h"
 #include "CHBSWDLJobBase.h"
 #include "CHBTrace.h"

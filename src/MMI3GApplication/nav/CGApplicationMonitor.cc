@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZTV20CGApplicationMonitor=0x098575f0 _ZN20CGApplicationMonitorC1EP15CGDeviceScannerP24CHBNetworkMasterDiagStubP25CHBMOSTServiceAddressListP20CHBNetServiceWrapper=0x08de1c44 _ZN17CGAppMonSlaveListC1Ei=0x08de1c1c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZTV20CGApplicationMonitor=0x098575f0 _ZN20CGApplicationMonitorC1EP15CGDeviceScannerP24CHBNetworkMasterDiagStubP25CHBMOSTServiceAddressListP20CHBNetServiceWrapper=0x08de1c44 _ZN17CGAppMonSlaveListC1Ei=0x08de1c1c */
 #include "CGApplicationMonitor.h"
 
 extern const CHBTraceInfo traceErrorStorage __asm__("d_09d0fef0");

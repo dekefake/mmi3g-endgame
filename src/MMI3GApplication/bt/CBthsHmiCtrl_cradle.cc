@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9SCallListC1Ev=0x08732240 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9SCallListC1ERKS_=0x08732e9c _ZN9SCallListD1Ev=0x08732260 _ZdaPv=0x0807e79c _Znaj=0x0807e760 _ZN15SEntryIndexListC1ERKS_=0x0806c508 _ZN15SEntryIndexListD1Ev=0x0804d4b0 _ZN15SPhoneBookEntryC1ERKS_=0x0882e050 _ZN15SPhoneBookEntryD1Ev=0x0882c538 */
+/* asmtree-syms: _ZN9SCallListC1Ev=0x08732240 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9SCallListD1Ev=0x08732260 */
 #include "CBthsHmiCtrlClass.h"
 extern const CHBTraceInfo traceOnSetCradleState __asm__("d_09cfce48");
 extern const char msgOnSetCradleState[] __asm__("s_0965c990");

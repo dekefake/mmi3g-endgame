@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-cse-skip-blocks -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 __fpscr_values=0x09a61230 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN21CGGRRectangleInstanceC1ERK11CScreenRectRK14CGSurfaceColorRK12CScreenPointS5_S5_=0x0931e2c8 _ZN18CGGRBitmapInstanceC1EP7CGImageRK11CScreenRectRK12SGGlobePointfRK14CGSurfaceColorRK12CScreenPointSA_SD_=0x0931e8a8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN21CGGRRectangleInstanceC1ERK11CScreenRectRK14CGSurfaceColorRK12CScreenPointS5_S5_=0x0931e2c8 _ZN18CGGRBitmapInstanceC1EP7CGImageRK11CScreenRectRK12SGGlobePointfRK14CGSurfaceColorRK12CScreenPointSA_SD_=0x0931e8a8 */
 #include "CG2DRenderer.h"
 
 void CG2DRenderer::addRectangle(const CGSurfaceColor &color, const CScreenRect &area, const CScreenPoint &shadowOffset, const CGSurfaceColor &shadowColor, const CGSurfaceColor &borderColor)

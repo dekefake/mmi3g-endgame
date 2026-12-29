@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: memset=0x0804b7cc _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c gf_dev_attach=0x08049cc8 gf_dev_detach=0x08049de0 gf_display_attach=0x0804ae80 gf_display_detach=0x0804adf4 gf_surface_sidlist=0x08049fa0 gf_surface_attach_by_sid=0x0804ae48 gf_surface_get_info=0x08049d38 gf_dev_get_meminfo=0x0804be5c __fpscr_values=0x09a61230 */
+/* asmtree-syms: memset=0x0804b7cc _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c gf_dev_attach=0x08049cc8 gf_dev_detach=0x08049de0 gf_display_attach=0x0804ae80 gf_display_detach=0x0804adf4 gf_surface_sidlist=0x08049fa0 gf_surface_attach_by_sid=0x0804ae48 gf_surface_get_info=0x08049d38 gf_dev_get_meminfo=0x0804be5c */
 #include "../browser/gf.h"
 #include "CHBTrace.h"
 

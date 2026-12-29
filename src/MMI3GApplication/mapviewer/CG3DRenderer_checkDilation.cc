@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZNK7CHBListI13SG3DMeshIndexEixEi=0x092fa7c4 _ZN7CHBListIP8SG3DTileE6insertEiiPKS1_=0x092ff920 __fpscr_values=0x09a61230 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZNK7CHBListI13SG3DMeshIndexEixEi=0x092fa7c4 _ZN7CHBListIP8SG3DTileE6insertEiiPKS1_=0x092ff920 */
 #include "CG3DRenderer.h"
 
 extern "C" double sqrt(double value) __asm__("FUN_08048dcc");

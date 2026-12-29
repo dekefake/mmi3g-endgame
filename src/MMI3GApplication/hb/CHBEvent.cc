@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBEventC1Eii=0x08084800 _ZN15CHBCleanupStackC1Ev=0x08084ad8 memcpy=0x08049910 */
+/* asmtree-syms: _ZN8CHBEventC1Eii=0x08084800 memcpy=0x08049910 */
 #include "CHBThread.h"
 
 extern const CHBSemaphoreData emptySemaphore __asm__("d_093d5ec0");

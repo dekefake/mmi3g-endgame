@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CZoomPositionC1Ev=0x081db950 _ZN10CZoomImageC1ERKS_=0x081dc6e0 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN11CMostHandleC1Ev=0x08defd08 _ZN12CMostPayloadaSERKS_=0x0807d6b4 __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: _ZN13CZoomPositionC1Ev=0x081db950 _ZN10CZoomImageC1ERKS_=0x081dc6e0 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN11CMostHandleC1Ev=0x08defd08 __movstrSI12_i4=0x0804d180 */
 #include "CNavDeviceIntersectionZoomCtrl.h"
 
 CZoomPosition::CZoomPosition() : m_session(0), m_distance(0), m_scale(0), m_heading(0), m_state(0), m_type(0)

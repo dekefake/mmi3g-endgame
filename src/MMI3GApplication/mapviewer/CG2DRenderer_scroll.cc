@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __fpscr_values=0x09a61230 printf=0x08048fc4 __get_errno_ptr=0x0804acc0 gf_draw_begin=0x08049dc4 gf_draw_finish=0x0804cf88 gf_draw_end=0x0804ca10 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN8CGAGLQnx4blitEP12CGSurfaceQnxRK11CScreenRectRK12CScreenPoint=0x08d07a38 _ZN7CHBListIP22CGGRImageInstanceGroupEixEi=0x093080cc */
+/* asmtree-syms: printf=0x08048fc4 __get_errno_ptr=0x0804acc0 gf_draw_begin=0x08049dc4 gf_draw_finish=0x0804cf88 gf_draw_end=0x0804ca10 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN8CGAGLQnx4blitEP12CGSurfaceQnxRK11CScreenRectRK12CScreenPoint=0x08d07a38 _ZN7CHBListIP22CGGRImageInstanceGroupEixEi=0x093080cc */
 #include "CG2DRenderer.h"
 #include "CGAGLQnx.h"
 #include "CHBTrace.h"

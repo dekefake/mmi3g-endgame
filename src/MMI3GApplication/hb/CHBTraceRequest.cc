@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CHBTraceRequestC1ER14CHBInputStream=0x0807b634 _ZN15CHBMemoryStreamC1Ej=0x0807dc60 _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN15CHBTraceRequestC1ER14CHBInputStream=0x0807b634 _ZN15CHBMemoryStreamC1Ej=0x0807dc60 */
 #pragma interface
 
 class CHBInputStream {

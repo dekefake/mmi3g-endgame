@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
-/* asmtree-syms: _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN7CGColorC1Ei=0x08cf939e _ZN7CGColorC1Ej=0x08cf939e _ZN11CGPRFEngineC1Ev=0x08cfc1a0 _ZN18CGLetterImageCacheC1Ev=0x08cfa26c */
+/* asmtree-syms: _ZN11CScreenRectC1ERK12CScreenPointRK11CScreenSize=0x080bc2a0 _ZN7CGColorC1Ei=0x08cf939e _ZN11CGPRFEngineC1Ev=0x08cfc1a0 _ZN18CGLetterImageCacheC1Ev=0x08cfa26c */
 #include "CGPRFEngine.h"
 #include "CGLetterImageCreator.h"
 

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CFeatureNodeRefC1EP12CFeatureNode=0x08e5ac24 _ZN15CFeatureNodeRefD1Ev=0x08e5a73c _Znwj=0x0807e738 __movstrSI12_i4=0x0804d180 _ZN15CFeatureVisitedC1Ev=0x0810f770 _ZN15CFeatureVisitedD1Ev=0x08111b6c _ZN14CFeatureIdListC1Ev=0x08099b5c _ZN14CFeatureIdListD1Ev=0x080728e0 _ZN16CFeatureIteratorC1EP8CFeature=0x08e5b420 _ZN16CFeatureIteratorD1Ev=0x08e6ee88 _ZN16CConstituentItemC1EP8CFeaturePvi=0x08e5ebe6 _ZN16CConstituentPathC1Ev=0x08e727a8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN16CConstituentItemC1EP8CFeaturePvi=0x08e5ebe6 _ZN16CConstituentPathC1Ev=0x08e727a8 */
 #include "grammarFeatures.h"
 
 extern const char traversorFile[] __asm__("s_0986d7e4");

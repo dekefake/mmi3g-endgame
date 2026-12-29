@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11SDeviceInfoC1Ev=0x09194564 _ZN11SDeviceInfoD1Ev=0x091945ac _ZN9CByteListC1Ev=0x08085636 _ZN9CByteListC1Ei=0x081b5dbc _ZN9CByteListD1Ev=0x0808588c _Znaj=0x0807e760 _ZdaPv=0x0807e79c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11SDeviceInfoC1Ev=0x09194564 _ZN11SDeviceInfoD1Ev=0x091945ac _ZN9CByteListC1Ev=0x08085636 _ZN9CByteListD1Ev=0x0808588c _Znaj=0x0807e760 _ZdaPv=0x0807e79c */
 #include "CMOSTInfoPresCtrl.h"
 
 extern const CHBTraceInfo traceNodeCount __asm__("d_09d01aa8");

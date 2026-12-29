@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9M08088658C1ERK3Tmpi=0x0808931c _ZN9M080d19f0C1ERK3Tmpi=0x080d295c _ZN9M080f2bc4C1ERK3Tmpi=0x080f3cec _ZN9M081cc294C1ERK3Tmpi=0x081ce278 _ZN9M081ce594C1ERK3Tmpi=0x081cf920 _ZN9M081d08d4C1ERK3Tmpi=0x081d27f0 _ZN9M081d635cC1ERK3Tmpi=0x081d79dc _ZN9M081dbc5cC1ERK3Tmpi=0x081dcd70 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN3TmpD1Ev=0x0806b194 */
+/* asmtree-syms: _ZN9M08088658C1ERK3Tmpi=0x0808931c _ZN9M080d19f0C1ERK3Tmpi=0x080d295c _ZN9M080f2bc4C1ERK3Tmpi=0x080f3cec _ZN9M081cc294C1ERK3Tmpi=0x081ce278 _ZN9M081ce594C1ERK3Tmpi=0x081cf920 _ZN9M081d08d4C1ERK3Tmpi=0x081d27f0 _ZN9M081d635cC1ERK3Tmpi=0x081d79dc _ZN9M081dbc5cC1ERK3Tmpi=0x081dcd70 _ZN3TmpD1Ev=0x0806b194 */
 struct Tmp {
     int m[4];
     ~Tmp();

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN9Entry0881C1ERK9CHBStringRKi=0x0881f968 _ZN9Entry0881D1Ev=0x0881f990 _ZN9Entry0898C1ERK9CHBStringRKi=0x08989090 _ZN9Entry0898D1Ev=0x08980ecc */
+/* asmtree-syms: _ZN9Entry0881C1ERK9CHBStringRKi=0x0881f968 _ZN9Entry0881D1Ev=0x0881f990 _ZN9Entry0898C1ERK9CHBStringRKi=0x08989090 _ZN9Entry0898D1Ev=0x08980ecc */
 #include "CHBString.h"
 
 class Entry0881 {

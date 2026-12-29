@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -DCHBSTRING_INLINE_COMPARE_ASSIGN */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __fpscr_values=0x09a61230 memcpy=0x08049910 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 __udivdi3=0x0804c428 __udivdi3_i4=0x0804c428 _ZN15CGMapZoomLevelsC1Ei=0x08d36164 _ZN19CHBThreadInfoVectorC1Ev=0x08082190 _ZN19CHBThreadInfoVectorC1ERKS_=0x08082240 _ZN19CHBThreadInfoVectorD1Ev=0x08082274 _ZN19CHBPerformanceCheckC1Ev=0x09244ae4 _ZN10CHBCpuLoadC1EPF19CHBThreadInfoVectorvEtt=0x08081314 _ZN15CGMapStatisticsC1Ev=0x0935c144 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memcpy=0x08049910 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 __udivdi3_i4=0x0804c428 _ZN15CGMapZoomLevelsC1Ei=0x08d36164 _ZN19CHBThreadInfoVectorC1Ev=0x08082190 _ZN19CHBThreadInfoVectorC1ERKS_=0x08082240 _ZN19CHBThreadInfoVectorD1Ev=0x08082274 _ZN19CHBPerformanceCheckC1Ev=0x09244ae4 _ZN10CHBCpuLoadC1EPF19CHBThreadInfoVectorvEtt=0x08081314 _ZN15CGMapStatisticsC1Ev=0x0935c144 */
 #include "CGMapStatistics.h"
 #include "CHBTrace.h"
 

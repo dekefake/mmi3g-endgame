@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN11CMostHandleC1Ev=0x08defd08 _ZN11CMostHandleC1Eiii=0x08defd28 _ZN11CMostHandleD1Ev=0x08defd54 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN26CNavDeviceSpeechOutputCtrl8onUpdateERK14SNCUpdateEvent=0x081bc6c0 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 _ZThn144_N26CNavDeviceSpeechOutputCtrl8onUpdateERK14SNCUpdateEvent=0x081bc6b0 */
+/* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN11CMostHandleD1Ev=0x08defd54 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN26CNavDeviceSpeechOutputCtrl8onUpdateERK14SNCUpdateEvent=0x081bc6c0 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 _ZThn144_N26CNavDeviceSpeechOutputCtrl8onUpdateERK14SNCUpdateEvent=0x081bc6b0 */
 #include "CNavDeviceSpeechOutputCtrl.h"
 
 extern const CHBTraceInfo processEventTrace __asm__("d_09a75ee8");

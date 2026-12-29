@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN22CMmePlaybackAttribute3C1Ev=0x0845fb6c _ZN22CMmePlaybackAttribute0C1Ev=0x0845fbe8 _ZN22CMmePlaybackAttribute6C1Ev=0x0845fcb0 _ZN10CVideoInfoC1Ev=0x083f6544 _ZN23CMmePlaybackAttribute13C1Ev=0x083f652c _ZN23CMmePlaybackAttribute11C1Ev=0x0845fd56 _ZN21CMmePlaybackResponse6C1Ev=0x083f97a4 _ZN27CMmePlaybackResponse5Value0C1Ev=0x083faaa8 _ZN21CSGMmePlaybackPayloadC1ERKS_=0x08463ec0 memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
+/* asmtree-syms: _ZN22CMmePlaybackAttribute3C1Ev=0x0845fb6c _ZN22CMmePlaybackAttribute0C1Ev=0x0845fbe8 _ZN22CMmePlaybackAttribute6C1Ev=0x0845fcb0 _ZN10CVideoInfoC1Ev=0x083f6544 _ZN23CMmePlaybackAttribute13C1Ev=0x083f652c _ZN23CMmePlaybackAttribute11C1Ev=0x0845fd56 _ZN21CMmePlaybackResponse6C1Ev=0x083f97a4 _ZN27CMmePlaybackResponse5Value0C1Ev=0x083faaa8 _ZN21CSGMmePlaybackPayloadC1ERKS_=0x08463ec0 memcpy=0x08049910 */
 struct CMmePlaybackAttribute3 {
     CMmePlaybackAttribute3();
     CMmePlaybackAttribute3 &operator=(const CMmePlaybackAttribute3 &v) __asm__("FUN_0845fb82");

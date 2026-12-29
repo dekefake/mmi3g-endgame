@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9C0822c12cD1Ev=0x0822c12c _ZTV9C0822c12c=0x09423e68 _ZN9C082a44f8D1Ev=0x082a44f8 _ZTV9C082a44f8=0x09461038 _ZN9C082bc844D1Ev=0x082bc844 _ZTV9C082bc844=0x09466ad0 _ZN9C082bee0cD1Ev=0x082bee0c _ZTV9C082bee0c=0x09466fb8 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9C0822c12cD1Ev=0x0822c12c _ZTV9C0822c12c=0x09423e68 _ZN9C082a44f8D1Ev=0x082a44f8 _ZTV9C082a44f8=0x09461038 _ZN9C082bc844D1Ev=0x082bc844 _ZTV9C082bc844=0x09466ad0 _ZN9C082bee0cD1Ev=0x082bee0c _ZTV9C082bee0c=0x09466fb8 */
 
 struct E0822c12c {
     virtual ~E0822c12c();

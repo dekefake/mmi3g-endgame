@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9S0845ad00C2Ev=0x0845ad00 _ZN9S0845c3b4C2Ev=0x0845c3b4 _ZN9S0845d0ecC2Ev=0x0845d0ec _ZN9S084a85acC2Ev=0x084a85ac _ZN9CHBStringC1EPKc=0x08078040 */
+/* asmtree-syms: _ZN9S0845ad00C2Ev=0x0845ad00 _ZN9S0845c3b4C2Ev=0x0845c3b4 _ZN9S0845d0ecC2Ev=0x0845d0ec _ZN9S084a85acC2Ev=0x084a85ac */
 #include "CHBString.h"
 
 struct S0845ad00 {

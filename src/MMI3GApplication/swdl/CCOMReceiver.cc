@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZdaPv=0x0807e79c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znaj=0x0807e760 _ZN25CASWDLCheckedSocketStreamC1EP14CCOMConnectioni=0x086be548 _ZN25CASWDLCheckedSocketStreamD1Ev=0x086be5a4 _ZN11CSWCheckSumC1Ei=0x086c4c4c _ZN11CSWCheckSumD1Ev=0x086c4c74 _ZN8CCOMDataC1EPKci=0x086d88fc _ZN8CCOMDataD1Ev=0x086d8734 _ZN8CCOMDataC1EPKhi=0x086d88fc */
+/* asmtree-syms: _ZdaPv=0x0807e79c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znaj=0x0807e760 _ZN25CASWDLCheckedSocketStreamC1EP14CCOMConnectioni=0x086be548 _ZN25CASWDLCheckedSocketStreamD1Ev=0x086be5a4 _ZN11CSWCheckSumC1Ei=0x086c4c4c _ZN11CSWCheckSumD1Ev=0x086c4c74 _ZN8CCOMDataD1Ev=0x086d8734 _ZN8CCOMDataC1EPKhi=0x086d88fc */
 #include "CCOMReceiver.h"
 #include "CASWDLCheckedSocketStream.h"
 #include "CHBTrace.h"

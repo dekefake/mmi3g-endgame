@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9T0821119cC1EPci=0x08211180 _ZN9T082111c4C1EPci=0x08211180 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
+/* asmtree-syms: _ZN9T0821119cC1EPci=0x08211180 _ZN9T082111c4C1EPci=0x08211180 */
 
 struct T0821119c {
     T0821119c(char *p, int k);

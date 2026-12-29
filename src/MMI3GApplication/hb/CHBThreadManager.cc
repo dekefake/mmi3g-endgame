@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBMutexD1Ev=0x08081b8c _ZN8CHBMutexC1Ev=0x08081b74 _ZN9CHBThreadD1Ev=0x08083328 _ZN16CHBThreadManagerD1Ev=0x0809613c _ZN7CHBWDogC1EP10CHBChanneliP23CHBThreadWatchdogClientij=0x08096354 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN8CHBMutexD1Ev=0x08081b8c _ZN9CHBThreadD1Ev=0x08083328 _ZN16CHBThreadManagerD1Ev=0x0809613c _ZdlPv=0x0807e414 */
 #include "CHBThread.h"
 #include "CHBThreadInfoVector.h"
 

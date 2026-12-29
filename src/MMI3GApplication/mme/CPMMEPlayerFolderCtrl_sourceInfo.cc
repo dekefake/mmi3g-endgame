@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CPlaylistEntryD1Ev=0x087743ec _ZN16CFolderMediumKeyC1Ev=0x091825b2 _ZN16CFolderMediumKeyD1Ev=0x091825ec _ZN9CHBStringaSERKS_=0x080641d0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CPlaylistEntryD1Ev=0x087743ec _ZN16CFolderMediumKeyC1Ev=0x091825b2 _ZN16CFolderMediumKeyD1Ev=0x091825ec */
 #include "CHBTrace.h"
 #include "CPMMEPlayerFolderCtrl.h"
 

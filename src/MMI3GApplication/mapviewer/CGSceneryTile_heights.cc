@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN19CGSceneryNamingHintC1Ev=0x093c5544 _ZNK7CHBListI17CGSceneryBuildingEixEi=0x093633b4 __fpscr_values=0x09a61230 */
+/* asmtree-syms: _ZN19CGSceneryNamingHintC1Ev=0x093c5544 _ZNK7CHBListI17CGSceneryBuildingEixEi=0x093633b4 */
 #include "CGSceneryTile.h"
 
 int roundToInteger(double value) __asm__("FUN_09259a98");

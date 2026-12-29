@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 strlen=0x0804cc08 sprintf=0x0804bf58 _ZN12CtemicscpapiC2EPKc=0x089eab48 _ZN12CtemicscpapiD2Ev=0x089ec67c _ZN7CHBListI12CGcfApiEntryEC1Ev=0x08f707e8 _ZN7CHBListI12CGcfApiEntryED1Ev=0x08f7080c _ZN7CHBListI12CGcfApiEntryEixEi=0x08f70c34 _ZTV8CGScpApi=0x09931e78 _ZN8CGScpApiC1ERK9CHBStringS2_S2_i=0x08f70834 _ZN8CGScpApiD1Ev=0x08f70a00 _ZN8CGScpApiD0Ev=0x08f70ac0 _ZN8CGScpApi4nameEv=0x08f70bc2 */
+/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 strlen=0x0804cc08 sprintf=0x0804bf58 _ZN12CtemicscpapiC2EPKc=0x089eab48 _ZN12CtemicscpapiD2Ev=0x089ec67c _ZN7CHBListI12CGcfApiEntryEC1Ev=0x08f707e8 _ZN7CHBListI12CGcfApiEntryED1Ev=0x08f7080c _ZTV8CGScpApi=0x09931e78 _ZN8CGScpApiC1ERK9CHBStringS2_S2_i=0x08f70834 _ZN8CGScpApiD1Ev=0x08f70a00 _ZN8CGScpApiD0Ev=0x08f70ac0 _ZN8CGScpApi4nameEv=0x08f70bc2 */
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CGScpApi.h"

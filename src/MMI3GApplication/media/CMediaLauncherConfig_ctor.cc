@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV20CMediaLauncherConfig=0x095924b8 _ZN20CMediaLauncherConfigC1Ev=0x085dcb84 _ZN20CMediaDetectorConfigC2Ev=0x083d2cd0 _ZN20CMediaDetectorConfigD2Ev=0x083d2c94 */
+/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV20CMediaLauncherConfig=0x095924b8 _ZN20CMediaLauncherConfigC1Ev=0x085dcb84 _ZN20CMediaDetectorConfigC2Ev=0x083d2cd0 */
 #include "CGMediaDetectorWorker.h"
 
 #pragma interface

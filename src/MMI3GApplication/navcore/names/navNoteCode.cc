@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: memset=0x0804b7cc __movstrSI12_i4=0x0804d180 __sdivsi3_i4=0x08048e3c */
+/* asmtree-syms: __sdivsi3_i4=0x08048e3c */
 #include "../mmi/mmiLibrary.h"
 
 enum { ERROR_NO_TEXT = -101, ERROR_EMPTY = -102, NOTE_POINT = 2, NOTE_SIZE = 64, MAX_TEXT = 32, SCALE = 254 };

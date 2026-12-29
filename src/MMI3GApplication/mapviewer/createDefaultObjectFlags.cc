@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN7CHBListI15CGMapObjectFlagEC1Ev=0x08111bec _ZN7CHBListI15CGMapObjectFlagED1Ev=0x08111b94 _ZN7CHBListI15CGMapObjectFlagE6appendERKS0_=0x08115cf8 _ZN15CGMapObjectFlagC1ERKiS1_=0x08110bcc _ZN15CGMapObjectFlagD1Ev=0x08110be2 */
+/* asmtree-syms: _ZN7CHBListI15CGMapObjectFlagEC1Ev=0x08111bec _ZN7CHBListI15CGMapObjectFlagE6appendERKS0_=0x08115cf8 _ZN15CGMapObjectFlagC1ERKiS1_=0x08110bcc _ZN15CGMapObjectFlagD1Ev=0x08110be2 */
 #include "CGMapRestriction.h"
 
 CHBList<CGMapObjectFlag> createDefaultObjectFlags() __asm__("FUN_08da6704");

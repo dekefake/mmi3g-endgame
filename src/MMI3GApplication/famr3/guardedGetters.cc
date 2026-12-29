@@ -29,4 +29,4 @@ R T::get2()
     return m64;
 }
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN1RC1ERKS_=0x08609b84 _ZN1RD1Ev=0x08609ae0 _ZN5GuardC1Ei=0x086eb0e4 _ZN5GuardD1Ev=0x086eb108 */
+/* asmtree-syms: _ZN1RC1ERKS_=0x08609b84 _ZN5GuardC1Ei=0x086eb0e4 _ZN5GuardD1Ev=0x086eb108 */

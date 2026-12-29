@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/most -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CNavRequestC1Eiij18SNavRequestHandlerRK12CMostPayload=0x0815d384 _ZN11CNavRequestD1Ev=0x0815d3ac _ZN12CMostPayloadC1ERKS_=0x0807d454 _ZN12CMostPayloadD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN11CNavRequestC1Eiij18SNavRequestHandlerRK12CMostPayload=0x0815d384 _ZN12CMostPayloadC1ERKS_=0x0807d454 */
 #include "CNavRequest.h"
 
 class CHBEvent {
