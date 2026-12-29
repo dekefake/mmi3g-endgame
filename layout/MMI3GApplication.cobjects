@@ -20350,6 +20350,7 @@ split src/MMI3GApplication/most/mostClassDestructors.cc
 split src/MMI3GApplication/nav/navClassDestructors.cc
 split src/MMI3GApplication/navcore/navcoreClassDestructors.cc
 split src/MMI3GApplication/obexauthentication/obexauthenticationClassDestructors.cc
+split src/MMI3GApplication/swdl/CSwdlFileOutput.cc
 split src/MMI3GApplication/swdl/swdlClassDestructors.cc
 split src/MMI3GApplication/waveplayer/waveplayerClassDestructors.cc
 split src/MMI3GApplication/hydra/hydraClassDestructorsNofp.cc

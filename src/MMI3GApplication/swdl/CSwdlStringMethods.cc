@@ -9,6 +9,8 @@ class SSwdlStringData;
 class CHBString {
 public:
     int at(int index) const __asm__("FUN_08077918");
+    int operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
+    int operator!=(const CHBString &other) const __asm__("FUN_0813706c");
 
     int m_0;
 };
@@ -76,6 +78,8 @@ public:
 class CSWString : public CHBString {
 public:
     int at(int index) const __asm__("FUN_08609e48");
+    int operator==(const CSWString &other) const __asm__("FUN_08609cf4");
+    int operator!=(const CSWString &other) const __asm__("FUN_08609d08");
 };
 
 class CSwdlErrorFlagList {
@@ -174,6 +178,16 @@ CSwdlString &CSwdlString::setDecimal(int decimal)
 int CSWString::at(int index) const
 {
     return CHBString::at(index);
+}
+
+int CSWString::operator==(const CSWString &other) const
+{
+    return CHBString::operator==(other);
+}
+
+int CSWString::operator!=(const CSWString &other) const
+{
+    return CHBString::operator!=(other);
 }
 
 int CSwdlStringVector::indexOf(const CSwdlString &value) const

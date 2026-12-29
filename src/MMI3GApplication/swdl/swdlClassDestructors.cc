@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV11CSwdlClient=0x095b25a0 _ZN11CSwdlClientD0Ev=0x08655124 _ZN15CSwdlDtorBaseA1D2Ev=0x086bf544 _ZTV12CSwdlDtorObj=0x095c9084 _ZN12CSwdlDtorObjD0Ev=0x086cd9d0 _ZN15CSwdlDtorBaseA2D2Ev=0x086c7734 _ZN15CSwdlDtorBaseB2D2Ev=0x086c7798 _ZTV13CSWDataBuffer=0x095ce6f0 _ZN13CSWDataBufferD0Ev=0x086e40e8 _ZN15CSwdlDtorBaseA3D2Ev=0x0807d4c8 _ZTV14CSwdlDtorObj_2=0x095ce740 _ZN14CSwdlDtorObj_2D2Ev=0x086e4470 _ZN14CSwdlDtorObj_2D1Ev=0x086e4458 _ZN14CSwdlDtorObj_2D0Ev=0x086e44a0 _ZTV14CSwdlDtorObj_3=0x095cfae8 _ZN14CSwdlDtorObj_3D2Ev=0x086ee3b8 _ZN14CSwdlDtorObj_3D1Ev=0x086ee3a0 _ZN14CSwdlDtorObj_3D0Ev=0x086ee3e8 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZTV11CSwdlClient=0x095b25a0 _ZN11CSwdlClientD0Ev=0x08655124 _ZN15CSwdlDtorBaseA1D2Ev=0x086bf544 _ZTV12CSwdlDtorObj=0x095c9084 _ZN12CSwdlDtorObjD0Ev=0x086cd9d0 _ZN15CSwdlDtorBaseA2D2Ev=0x086c7734 _ZN15CSwdlDtorBaseB2D2Ev=0x086c7798 _ZTV13CSWDataBuffer=0x095ce6f0 _ZN13CSWDataBufferD0Ev=0x086e40e8 _ZN15CSwdlDtorBaseA3D2Ev=0x0807d4c8 _ZdlPv=0x0807e414 */
 
 #pragma interface
 
@@ -84,15 +84,6 @@ public:
     virtual ~CSWDataBuffer();
 };
 
-class CSwdlDtorObj_2 {
-public:
-    virtual ~CSwdlDtorObj_2();
-};
-
-class CSwdlDtorObj_3 {
-public:
-    virtual ~CSwdlDtorObj_3();
-};
 CSwdlClient::~CSwdlClient()
 {
 }
@@ -102,13 +93,5 @@ CSwdlDtorObj::~CSwdlDtorObj()
 }
 
 CSWDataBuffer::~CSWDataBuffer()
-{
-}
-
-CSwdlDtorObj_2::~CSwdlDtorObj_2()
-{
-}
-
-CSwdlDtorObj_3::~CSwdlDtorObj_3()
 {
 }
