@@ -16886,6 +16886,13 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **Payload stores of request senders**: inline accessors `payload().values().data()`; `char` and `short` fields go through an inline setter that takes a `const char &`.
 - **Setters on a MOST function**: `m_x.set(value)` on a `CHBParaNumber` (24 bytes), `CHBParaBool` (20), `CHBParaStream` (68) or `CHBParaString` (48), then `m_mask.set(n)` on a `CHBParameterMask` (`*_setters.cc`). The
   parameter has the type of the overload; where that differs, the value is converted in the call.
+- **Trace texts name the method**: `CIOCPresCtrlFront::requestReadInt key(%llx)` gives class, method and parameters; the second text of a copied method can still name the class it was copied from
+  (`persistence/CIOCPresCtrl*_unsupported.cc`).
+- **`extu.b` too much after an `||` of two compares**: the test is an `int`, not a `bool`. Put it in an inline function that returns `int`, or in an `int` local (`persistence/CIOCPresCtrl_readBuffer.cc`).
+- **Range test on a `long long` with other registers**: `key >= a && key <= b` and `case a: case b:` (or `case a ... b:`) give the same `addc` test with other registers. Try the `switch` when the methods next to it use one
+  (`persistence/CIOCPresCtrlLin_request.cc`).
+- **Direct call of a virtual method on `this`**: the original called it with its class name, `CIOCPresCtrlFront::processNextQueueElem()`.
+- **`const T *const` globals** load at another place than `const T *` ones: GCC may move the load of a constant (`logPrefix` in `persistence/CIOCPresCtrlLin_*.cc`).
 - **A class with virtual functions that is defined in a `.cc`** needs `#pragma interface`, or its vtable is emitted and the split step fails.
 - **Prototype and definition must have the same signature**: the firmware name belongs to the prototype. A definition with other parameter types is an overload without a name, which the build and `clscheck.py` drop
   without a message. Compare the set of defined functions before and after a rewrite.

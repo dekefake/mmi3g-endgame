@@ -119,6 +119,7 @@ public:
     void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08905a80");
     void requestReadArray(const long long &key) __asm__("FUN_08905bdc");
     void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_089075e4");
+    void processTimer(const CHBTimerEvent *event) __asm__("FUN_089076dc");
     void processConnected() __asm__("FUN_0890756c");
     void processDisconnected() __asm__("FUN_08905af8");
     void processStatus(const CHBLogDevInfoEvent *event) __asm__("FUN_0890748c");
@@ -146,6 +147,7 @@ private:
     CIOCRequestQueue m_queue;
     int m_busy;
     int m_connected;
+    int m_timer;
 };
 
 class CIOCPresCtrlGW : public CIOCPresCtrlDevice, public CLogDevClient {
@@ -159,6 +161,7 @@ public:
     void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08908000");
     void requestReadArray(const long long &key) __asm__("FUN_0890813c");
     void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_0890935c");
+    void processTimer(const CHBTimerEvent *event) __asm__("FUN_08909454");
     void processConnected() __asm__("FUN_089092e4");
     void processDisconnected() __asm__("FUN_08908078");
     void processStatus(const CHBLogDevInfoEvent *event) __asm__("FUN_08909204");
@@ -185,6 +188,7 @@ private:
     CIOCRequestQueue m_queue;
     int m_busy;
     int m_connected;
+    int m_timer;
 };
 
 class CIOCPresCtrlOnOff : public CIOCPresCtrlDevice, public CLogDevClient {
@@ -198,6 +202,7 @@ public:
     void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08909c8c");
     void requestReadArray(const long long &key) __asm__("FUN_08909e5c");
     void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_0890ba18");
+    void processTimer(const CHBTimerEvent *event) __asm__("FUN_0890bae4");
     void processConnected() __asm__("FUN_0890b9a0");
     void processDisconnected() __asm__("FUN_08909d04");
     void processStatus(const CHBLogDevInfoEvent *event) __asm__("FUN_0890b8c0");
@@ -224,6 +229,7 @@ private:
     CIOCRequestQueue m_queue;
     int m_busy;
     int m_connected;
+    int m_timer;
 };
 
 class CIOCPresCtrlLinDevices : public CIOCPresCtrlLin {

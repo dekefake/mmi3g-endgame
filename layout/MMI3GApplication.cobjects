@@ -2350,9 +2350,11 @@ split src/MMI3GApplication/persistence/CEngineeringAccessUsb_writeInt.cc
 split src/MMI3GApplication/persistence/CIOCDiagBusCtrl.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrl_dtor.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrl_read.cc
+split src/MMI3GApplication/persistence/CIOCPresCtrl_readBuffer.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrl_write.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrl_unsupported.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlFront_queue.cc
+split src/MMI3GApplication/persistence/CIOCPresCtrlFront_timer.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlDevices_reset.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlLinDevices_ctor.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlFront_read.cc
@@ -2362,6 +2364,7 @@ split src/MMI3GApplication/persistence/CIOCPresCtrlFront_unsupported.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlFront_processEvent.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlFront_request.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlGW_queue.cc
+split src/MMI3GApplication/persistence/CIOCPresCtrlGW_timer.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlGW_read.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlGW_write.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlGW_response.cc
@@ -2369,6 +2372,7 @@ split src/MMI3GApplication/persistence/CIOCPresCtrlGW_unsupported.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlGW_processEvent.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlGW_request.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlOnOff_queue.cc
+split src/MMI3GApplication/persistence/CIOCPresCtrlOnOff_timer.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlOnOff_read.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlOnOff_write.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlOnOff_response.cc
@@ -3032,7 +3036,6 @@ split src/MMI3GApplication/eng/CEngBt27D.cc
 split src/MMI3GApplication/eng/CEngBt27E.cc
 split src/MMI3GApplication/eng/CEngBt27F.cc
 split src/MMI3GApplication/eng/CEngBt28B.cc
-split src/MMI3GApplication/eng/CEngBt28C.cc
 split src/MMI3GApplication/eng/CEngBt28H.cc
 split src/MMI3GApplication/eng/CEngBt28I.cc
 split src/MMI3GApplication/eng/CEngBt28J.cc
@@ -3587,7 +3590,6 @@ split src/MMI3GApplication/bt/CSmsBt42C.cc
 split src/MMI3GApplication/bt/CSmsBt42E.cc
 split src/MMI3GApplication/bt/CSmsBt42G.cc
 split src/MMI3GApplication/bt/CSmsBt42H.cc
-split src/MMI3GApplication/eng/CEngBt43C.cc
 split src/MMI3GApplication/usb/CUsb43A.cc
 split src/MMI3GApplication/bt/CSmsBt44A.cc
 split src/MMI3GApplication/bt/CSmsBt44B.cc
