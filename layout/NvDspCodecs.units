@@ -70,6 +70,12 @@
 809d5560 130 src/NvDspCodecs/h264mp/cavlc_coeff_token_mp.c
 809d5698 1c src/NvDspCodecs/h264mp/cavlc_coeff_token_chroma_dc_mp.c
 809d56b8 12 src/NvDspCodecs/h264mp/cavlc_coeff_token_offset_mp.c
+809d6f00 40 src/NvDspCodecs/sbc/sbc_offset4.c
+809d6f40 80 src/NvDspCodecs/sbc/sbc_offset8.c
+809d6fc0 a0 src/NvDspCodecs/sbc/sbc_proto_4.c
+809d7060 140 src/NvDspCodecs/sbc/sbc_proto_8.c
+809d71a0 80 src/NvDspCodecs/sbc/sbc_cos_matrix_4.c
+809d7220 200 src/NvDspCodecs/sbc/sbc_cos_matrix_8.c
 809d7980 40 src/NvDspCodecs/wmv9/wmv9_scan_8x8_inter.c
 809d79c8 40 src/NvDspCodecs/wmv9/wmv9_scan_8x8_intra.c
 809d7a10 40 src/NvDspCodecs/wmv9/wmv9_scan_8x8_horiz.c
