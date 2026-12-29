@@ -40,6 +40,9 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   a gap of that size, so everything after it keeps its place and pads and can be listed as `.text=`. The image takes the function itself
   from the firmware file. Its draft stays in the source, because the compiler uses what it knows of a callee's registers in the callers; without a
   draft an empty function will do. `dspmatch.py --whole` reads these lines, `--gap name=size` tries one.
+- A gap keeps the first packet of its draft, because the pads of the function before it depend on it. That packet needs the original's length.
+- A gap has the alignment of its draft: if the original starts on a 32-byte boundary after a padded function, the draft needs an
+  aligned loop too, or everything behind it moves. Until it has one, list the padded function before it as a gap as well.
 - `dspmatch.py` masks call targets and addresses: a wrong callee or variable shows only in the image build. A `.switch` table
   refers to offsets in its function, so it can be listed only with that function.
 - `tools/dspcoff.py` turns the listed sections of the object into `.word` lines and relocations against the names in
@@ -74,25 +77,33 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - `mvk .S`/`mvkh` loads a symbol's address, `mvk .L 0`/`mvkh` a plain constant.
 - Consecutive `.cinit` records in address order show which functions share a file.
 - `if (0)` and an empty extra `case` leave code. A `switch` of 5 or more cases is a binary search.
+- An `if` with an empty body emits nothing but changes registers, also far away; in the original these were probably debug checks compiled out.
+  When a few registers are left, search sets of them. The conditions in our sources are guesses.
+- A statement without effect after another one (`continue;`, `(void)0;`) gives a real `nop 1`.
 - Two small tables next to each other without 8-byte alignment were one struct.
 
 ### Optimized files
 
 - Not all code is unoptimized. The sample rate converter is `-o2` without `-g` (`-o2 --symdebug:none` in the list: it cancels the build's
   `-g`), as are the SBC encoder (0x809a2c80), DTS (0x807a2820-0x807a43a0, 0x807a9260-0x807aaa80), the outer layer of WMV9 (0x807354c8-0x807376f4,
-  with data=far) and the DTCP library (0x80737708-0x8074f680, probably one
-  `-o3` file): functions tried in each match. `ac3dec_wrapper.c` and `NvMixer_AudioUtils.c` are `-o3`, which emits
+  with data=far) and the DTCP library (0x80737708-0x8074f680, one
+  file with its functions in source order): functions tried in each match. `ac3dec_wrapper.c` and `NvMixer_AudioUtils.c` are `-o3`, which emits
   functions in descending name order with callees pulled in front, so the names have to sort that way; `most_frames.c` is `-o2`.
 - `#pragma UNROLL(n)` and `MUST_ITERATE` steer loops, intrinsics stay visible. A size put in a local before an unrelated store, or a value
   loaded early and used late, shows in the registers.
 - Fields of different types get separate zero constants. Levels copied into locals before a loop avoid extra loop versions.
 - A local pointer to a nested struct (`WmvCoreIn *in = &wmv->in;`) changes base registers: fields addressed from one base are usually a
   nested struct or an array. A pointer declared inside the outer loop fixes nested copy loops.
+- Use the types of TI's headers: a size as `unsigned` keeps the mask -8 in a register, with `int` it is folded. DMA channel handles are integers.
+- In runs of `p += a * b` the order of the statements and of the factors changes the schedule; a short search over both finds it.
+- `==` on `unsigned long` (40 bits) is `xor` and `cmpeq 0`, on `long` a plain `cmpeq`.
 - The compiler knows which registers a callee in the same file uses: compile a caller with its real callees above it.
 - `(int)p + 80` is `mvk`/`add`, `(char *)p + 80` is `addk`. The operand order of a product decides `mpylh` or `mpyhl`.
 - DTS needs `-mt -mh` as well: without them even functions of plain assignments differ. It uses one variable per bitstream word, `_extu(word, l, r)`
   for fixed fields and `_extur` with a stepped shift for variable ones, and multiplies as
   `_sadd(_sadd(_mpyhslu(a, b), _mpyhslu(b, a)) >> 16, _mpyh(a, b)) << 1`. `restrict` helps its filter and output loops only.
+- An `unsigned` count in the struct turns `cmpgtu limit, i` into `cmpltu i, limit`. A local `end` read before the loop makes it count down. The same
+  function can compile differently behind other functions: compare it in its real file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
 ### Parked
@@ -106,26 +117,24 @@ Words that differ of the function's length, best draft:
 
 | Functions | Differs |
 |---|---|
-| `video_port_channel_create`, `video_port_channel_delete` | 49 of 360, 56 of 186; `video_port_exchange_frame` and `video_port_first_line` match once the whole file does |
-| `codec_fetch_bitstream`, `video_decoder_task` | 29 of 519, 31 of 1013 |
-| `testenc_task`, `testenc_read_file` | 6 of 385, 3 of 30 |
-| `dtcp_task`, `most_unpack_frames` | about 76 of 1493; not close. `dtcp_handle_message`, `dtcp_send_event` wait for the whole file |
-| `wmadec_process`, `wmaprodec_process` | 29 of 436, about 28 |
-| `dtsadec_process`, `sbcenc_process`, `mp3enc_process` | not close; `dtsadec_setup` waits for the whole file |
-| `ac3dec_setup`, `ac3dec_process` | not tried; `ac3dec_create`, `_delete`, `_init` wait for the whole file |
-| `src_polyphase_open` | 3 of 194: the constants 39 and 1 load in swapped order. About 150 forms tried |
+| `dtcp_task`, `monitor_task`, `wmaprodec_process` | 2 of 1491 (`b4` for `b5` in case 4004), about 9 (registers in case 27 and in the second `transfer_scheduler_channel_create` call), about 6 (first product of `output_bytes`). 400, 4000 and 5000 sets of empty `if`s tried |
+| `most_unpack_frames` | compare with `-o3 --symdebug:none`: only that inlines `most_stereo_byte` and `most_surround_byte`; `a4` and `a5` swapped in the two 512-sample loops. The file stays `-o2`, which its other functions need: `-o3` orders and pads them differently |
+| `ac3dec_setup`, `ac3dec_process` | not close: the stack layout of `ac3dec_setup` agrees, 6000 statement orders tried; `ac3dec_process` is a first draft of 830 instructions for 818 |
+| `src_polyphase_open` | 3 of 194: the constants 39 and 1 load in swapped order. 690 statement orders tried |
 | `src_filter_3ch`, `src_filter_5ch`, `src_filter_6ch` | 7 of 260 (an extra copy of `sum[1]`), 14 of 274 (setup before the loop), 6 of 313 (two register pairs swapped) |
-| `src_linear_process`, `src_process` | 119 of 268 after about 120 forms; 137 of 261 in one draft |
+| `src_linear_process`, `src_process` | not close; the image loads `taps` in `src_process` only after the test for the linear path. 75 and 45 more forms tried |
 | `mixer_mix_to_stereo` | registers and order of the level loads and alias checks |
-| `wmv_dma_init`, `wmv_dma_start_2d`, `wmv_copy_frame` | 10 of 213, 18 of 147 (registers swapped), 102 of 328 (row pointer updates) |
-| `wmv_control`, `wmv_process` | most: the image tests pointers with `cmpeq 0,ptr`, our code moves them to a predicate register. 60 forms and 50 option sets tried; `BN_uadd` in the DTCP library has the instruction and matches |
-| `wmv_alg_alloc`, `fn_80736e60` | 142 of 240, first 0xcc bytes match; 290 of 304 after two rounds. `wmv_error`, `wmv_alg_init`, `wmv_alg_num_alloc` and `wmv_dma_start` wait for the whole file (0x80735440-0x80737708) |
-| `dts_read_header`, 0x807b9d4c (PCM output) | 70 of 658, 106 of 535 instructions: `mpysu` where the image has `mpyu`, register sides |
-| `dts_read_subframe`, `dts_read_samples`, 0x807b93c0 (synthesis), 0x807b98cc (tables) | structure close, registers and spills not |
-| `dts_dequantize` | one draft only. `dts_decode_frame` matches and waits for it and `dts_read_samples` |
+| `wmv_dma_init`, `wmv_dma_start_2d`, `wmv_copy_frame` | 10 of 207 (`a6` and `a7` swapped in the copy loop), 18 of 144 (`b7` and `b9`), 19 of 321 (pointer updates at the end of a row) |
+| `wmv_control`, `wmv_process` | 109 of 177, 126 of 171: the image tests pointers with `cmpeq 0,ptr`, our code moves them to a predicate register. 410 forms and 75 option sets tried; `BN_uadd` in the DTCP library has the instruction and matches |
+| `wmv_alg_alloc`, `fn_80736e60` | 30 of 232 (`a10` and `a11` swapped); 198 of 293: the image keeps the handle in two registers, a second pointer of another type does not give it |
+| `dts_read_header`, `dts_output` | 70 of 658 (`mpysu` where the image has `mpyu`; `_mpyu(x & 31, 32)` gives it but moves the constant), 107 of 535 (`out` moves from `b4` to `a9`) |
+| `dts_dequantize`, `dts_read_samples`, `dts_read_subframe` | 265 of 585, 142 of 352, 202 of 959: spills and registers. `-o3` scores the same |
+| `dts_synthesis`, `dts_synthesis_init` | structure close, channel bases and spills not |
 | `sbcenc_codec_process`, `sbcenc_default_params` | 5 of 134 (`a4` and `a5` swapped), order of 14 constant stores after 7000 orders |
-| SBC encoder core (0x809a2c80-0x809a5590, `-o2 -mt -mh`) | `sbcenc_calculate_bits` 24 of 789 (`b17` and `b18` swapped) after 700 forms; analysis, matrix and packing in drafts or not written |
-| `main` | 4: `b4` and `b5` swapped between index and base in the guard-zone loop. Loop forms, element types, volatile and prototypes did not help |
+| `sbcenc_calculate_bits` | 24 of 789 (`b17` and `b18` swapped) after 700 forms |
+| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | about 30 of 104 and 60 of 125: the image takes PCM element 2 as the base, the draft element 0. All 24 statement orders, index forms and parameter types tried for 4 bands |
+| `sbcenc_matrix_4_subbands`, `sbcenc_matrix_8_subbands` | schedule only; both give the image code's outputs in 100 random trials. All 720 product orders tried for 4 bands |
+| `sbcenc_pack_frame` | 802 of 838 instructions, not run against the image: the image reads `blocks` once in the scale factor loop. 240 forms of that loop tried |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 
 `fn_8077c3e8` and 0x8077c9d8 stay assembly from the firmware file for good: they hold DTCP keys.
@@ -137,6 +146,8 @@ the hash, and the setup is in `SOURCE.md`. 5.1.11 makes the same code for the fu
 of 5.1.0's `rts6400.lib` are in the image byte for byte, against 39 of 348 for 5.1.11 and 10 for 6.0.x.
 
 - 6.0.7, 6.0.16, 6.0.31, 6.1.10, 6.1.23 and 7.4.24 do not match, in 78 C forms and with every option tried.
+- 5.3.0 fits worse: 29 of the 352 functions of its `rts6400.lib` are in the image, and `heartbeat.c`, `codec.c` and
+  `mp3dec_wrapper.c` match in 5, 12 and 1 functions against 17, 16 and 4 with 5.1.0.
 - DSP/BIOS is 5.20: 43 of 136 functions of 5.20.05.34 are in the image, 14 of 5.31.09 and 12 of 5.33.05. Its stamp says CGT 5.3.0.
 
 **CSL needs another one, probably 4.32.** 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image. Its release
@@ -145,7 +156,7 @@ functions, and a search of the image finds none of those (it skips functions und
 unit where the library has `.D`.
 
 **The other codecs do too**, about 1.28 MB: the WMV9 core, WMA, WMA Pro, H.264, CAL, MPEG-4, MPEG-2, DivX, AC-3, MP3 and AAC. They load small constants
-in the `.D` unit (`mvk .D1 3,a4`), which none of 735 combinations of version (5.1.0 to 7.4.24) and options does. Test for a candidate:
+in the `.D` unit (`mvk .D1 3,a4`), which none of 735 combinations of version (5.1.0 to 7.4.24) and options does, nor does 5.3.0 with 24 option sets. Test for a candidate:
 `int f(void) { return 3; }`. Parts of them are hand-written assembly.
 
 TI's compiler, sources and libraries are under TI's licence and stay out of the repo.

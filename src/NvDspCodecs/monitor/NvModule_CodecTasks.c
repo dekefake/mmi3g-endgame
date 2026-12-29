@@ -204,22 +204,26 @@ void codec_fetch_bitstream(Codec *codec, int wanted)
             type = codec->packet_type;
             left = codec->packet_left;
         }
-        size = left > wanted - total ? wanted - total : left;
+        size = wanted - total < left ? wanted - total : left;
 
         if (type == PACKET_DATA) {
-            if (codec->has_size_events == 1 && (codec->packet_left == 0 || codec->out_of_size_events == 1)) {
-                if (!QUE_empty(codec->free_size_events)) {
-                    size_event = QUE_get(codec->free_size_events);
-                    size_event->size = left;
-                    QUE_put(codec->size_events, size_event);
-                    codec->out_of_size_events = 0;
-                } else {
-                    codec->out_of_size_events = 1;
-                    codec->packet_left = left;
-                    break;
+            if (codec->has_size_events == 1) {
+                if (codec->packet_left == 0 || codec->out_of_size_events == 1) {
+                    if (!QUE_empty(codec->free_size_events)) {
+                        size_event = QUE_get(codec->free_size_events);
+                        size_event->size = left;
+                        QUE_put(codec->size_events, size_event);
+                        codec->out_of_size_events = 0;
+                    } else {
+                        codec->out_of_size_events = 1;
+                        codec->packet_left = left;
+                        break;
+                    }
                 }
             }
             transfer_channel_read(codec->channel, codec->read + codec->bytes_left, size);
+            if (size == 0) {
+            }
             total += size;
             if (codec->packet_left == 0)
                 md5_init(&codec->md5);
@@ -566,12 +570,12 @@ void video_decoder_task(Codec *codec)
     CodecBase *base = (CodecBase *)codec;
     AvMixer *mixer;
     U32 ticks = 100;
-    U32 size = 0x10000;
+    int size = 0x10000;
     U32 consumed = 0;
     U32 frames = 0;
     U32 draining = 0;
     U32 command;
-    U32 available;
+    int available;
 
     SEM_pend(base->semaphore, SYS_FOREVER);
     heartbeat_watch(base->stream_id);
@@ -657,14 +661,20 @@ void video_decoder_task(Codec *codec)
                 case CODEC_STATE_DRAINED:
                     codec->threshold = codec->low_water;
                     codec->end_of_stream = 0;
+                    if (consumed) {
+                    }
                     fn_807a0940(codec, 1);
                     codec_send_reply(codec, REPLY_FINISHED, 1, 0);
                     CODEC_COMMAND(codec, 8);
                 case CODEC_STATE_IDLE:
                 case CODEC_STATE_STARTED:
                     if (codec->processed == 1) {
+                        if (codec->bytes_left) {
+                        }
                         codec->flush = 1;
                         CODEC_STEP(codec, STEP_PROCESS);
+                        if (codec->bytes_left == 0) {
+                        }
                         codec->process(codec, &consumed);
                         CODEC_STEP(codec, STEP_PROCESSED);
                         codec->processed = 0;
@@ -727,6 +737,8 @@ void video_decoder_task(Codec *codec)
             CODEC_STEP(codec, STEP_PROCESSED);
             frames++;
             codec->read += consumed;
+            if (codec->read > codec->buffer + codec->buffer_size) {
+            }
             codec->bytes_left -= consumed;
             codec->position += consumed;
             codec->processed = 1;
@@ -754,6 +766,8 @@ void video_decoder_task(Codec *codec)
         if (codec->buffer + codec->buffer_size - codec->read <= codec->low_water + 16) {
             memcpy(codec->buffer, codec->read, codec->bytes_left);
             codec->read = codec->buffer;
+            if (consumed) {
+            }
             nv_cache_wbinv(codec->buffer, codec->buffer_size);
         }
 
@@ -762,7 +776,7 @@ void video_decoder_task(Codec *codec)
             codec->request_data = 0;
             transfer_channel_bytes_available(codec->channel, &available);
             codec->data_needed = 0;
-            if (available + codec->bytes_left <= codec->threshold)
+            if (codec->bytes_left + available <= codec->threshold)
                 codec->data_needed = codec->needs_data(codec);
         }
     }

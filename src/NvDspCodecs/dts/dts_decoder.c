@@ -1,6 +1,11 @@
 #include <string.h>
 #include "dts.h"
 
+extern int dts_block_codes[8][3];
+extern DtsHuffman *dts_quant_tables[11][8];
+extern int dts_lossy_steps[][4];
+extern int dts_lossless_steps[][4];
+
 int dts_init(void **handle, IALG_MemRec *memtab)
 {
     DtsDecoderCore *core = memtab[0].base;
@@ -39,7 +44,7 @@ int dts_init(void **handle, IALG_MemRec *memtab)
     core->channel_overlap[3] = core->overlap + 192;
     core->channel_overlap[4] = core->overlap + 256;
     fn_807d3984(core->bits);
-    fn_807b98cc(core);
+    dts_synthesis_init(core);
     fn_807cb9d0(core);
     return 0;
 }
@@ -215,6 +220,189 @@ int dts_huffman(DtsBits *bits, DtsHuffman *table)
             i++;
         }
     }
+}
+
+int dts_read_samples(DtsDecoderCore *core)
+{
+    DtsFrame *frame = core->frame;
+    DtsBits *bits = core->bits;
+    DtsSubband (*samples)[DTS_SUBBANDS] = core->samples;
+    DtsSideInfo *side = core->side;
+    int block_code_bits[8] = {0, 7, 10, 12, 13, 15, 17, 19};
+    unsigned subsubframe;
+    unsigned channel;
+    unsigned band;
+    int i;
+
+    for (subsubframe = 0; subsubframe < frame->subsubframes; subsubframe++) {
+        for (channel = 0; channel < frame->channels; channel++)
+            for (band = 0; band < frame->vq_start[channel]; band++) {
+                int *out = samples[channel][band] + DTS_HISTORY + subsubframe * 8;
+                int allocation = side->bit_allocation[channel][band];
+                int select = side->quant_table[channel][allocation];
+                DtsHuffman *table = dts_quant_tables[allocation][select];
+
+                if (allocation == 0) {
+#pragma UNROLL(4)
+                    for (i = 0; i < 8; i++)
+                        *out++ = 0;
+                }
+                if (allocation >= 11 || !dts_quant_tables[allocation][select]) {
+                    if (allocation < 8) {
+                        int code = fn_807d38c4(bits, block_code_bits[allocation]);
+                        int offset = dts_block_codes[allocation][0];
+
+                        out[0] = code % dts_block_codes[allocation][2] - offset;
+                        out[1] = code / dts_block_codes[allocation][2] % dts_block_codes[allocation][2] - offset;
+                        out[2] = code / dts_block_codes[allocation][2] / dts_block_codes[allocation][2] % dts_block_codes[allocation][2] - offset;
+                        out[3] = code / dts_block_codes[allocation][2] / dts_block_codes[allocation][2] / dts_block_codes[allocation][2] % dts_block_codes[allocation][2] - offset;
+                        code = fn_807d38c4(bits, block_code_bits[allocation]);
+                        out[4] = code % dts_block_codes[allocation][2] - dts_block_codes[allocation][0];
+                        out[5] = code / dts_block_codes[allocation][2] % dts_block_codes[allocation][2] - dts_block_codes[allocation][0];
+                        out[6] = code / dts_block_codes[allocation][2] / dts_block_codes[allocation][2] % dts_block_codes[allocation][2] - dts_block_codes[allocation][0];
+                        out[7] = code / dts_block_codes[allocation][2] / dts_block_codes[allocation][2] / dts_block_codes[allocation][2] % dts_block_codes[allocation][2] - dts_block_codes[allocation][0];
+                    } else {
+                        for (i = 0; i < 8; i++)
+                            *out++ = _spack2(0, _extr(fn_807d38c4(bits, allocation - 3), ((3 - allocation) & 31) | ((96 - allocation * 32) & 992)));
+                    }
+                } else {
+                    for (i = 0; i < 8; i++)
+                        *out++ = dts_huffman(bits, table);
+                }
+            }
+        if (subsubframe == frame->subsubframes - 1 || frame->sync_in_subsubframe)
+            fn_807d38c4(bits, 16);
+    }
+    return 0;
+}
+
+int dts_dequantize(DtsDecoderCore *core)
+{
+    DtsFrame *frame = core->frame;
+    DtsSideInfo *side = core->side;
+    DtsSubband (*samples)[DTS_SUBBANDS] = core->samples;
+    int (*steps)[4];
+    unsigned channel;
+    unsigned band;
+    unsigned i;
+    int j;
+    unsigned end;
+
+    if (frame->bit_rate == 31)
+        steps = dts_lossless_steps;
+    else
+        steps = dts_lossy_steps;
+    for (channel = 0; channel < frame->channels; channel++) {
+        for (band = 0; band < frame->vq_start[channel]; band++) {
+            int *out = &samples[channel][band][DTS_HISTORY];
+            int allocation = side->bit_allocation[channel][band];
+            unsigned transition = side->transition[channel][band];
+            int select = side->quant_table[channel][allocation];
+            int step = steps[allocation][side->scale_adjust[channel][select]];
+            int count = frame->samples_per_subband;
+            int scale;
+            unsigned limit;
+
+            if (transition == 0)
+                transition = frame->subsubframes;
+            limit = transition * 8;
+            scale = FIXED_MULTIPLY(step, side->scale[channel][band][0]);
+            for (i = 0; i < limit; i++) {
+                *out = (short)*out * scale;
+                out++;
+            }
+            scale = FIXED_MULTIPLY(step, side->scale[channel][band][1]);
+            for (; i < count; i++) {
+                *out = (short)*out * scale;
+                out++;
+            }
+            if (side->prediction_mode[channel][band]) {
+                int *coefficients = side->prediction[channel][band];
+                int *in = &samples[channel][band][DTS_HISTORY];
+
+                for (j = 0; j < count; j++) {
+                    int sum = FIXED_MULTIPLY(coefficients[0], in[j - 1]);
+
+                    sum = _sadd(sum, FIXED_MULTIPLY(coefficients[1], in[j - 2]));
+                    sum = _sadd(sum, FIXED_MULTIPLY(coefficients[2], in[j - 3]));
+                    sum = _sadd(sum, FIXED_MULTIPLY(coefficients[3], in[j - 4]));
+                    in[j] = _sadd(sum << 2, in[j]);
+                }
+            }
+        }
+        end = frame->subbands[channel];
+        for (band = frame->vq_start[channel]; band < end; band++) {
+            unsigned total = frame->samples_per_subband;
+            int *in = &samples[channel][band][DTS_HISTORY];
+            int scale = side->scale[channel][band][0];
+
+            for (i = 0; i < total; i++) {
+                *in = FIXED_MULTIPLY(scale, *in);
+                in++;
+            }
+        }
+    }
+    for (channel = 0; channel < frame->channels; channel++)
+        for (band = 0; band < DTS_SUBBANDS; band++) {
+            unsigned count = frame->samples_per_subband;
+
+            samples[channel][band][0] = samples[channel][band][count];
+            samples[channel][band][1] = samples[channel][band][count + 1];
+            samples[channel][band][2] = samples[channel][band][count + 2];
+            samples[channel][band][3] = samples[channel][band][count + 3];
+        }
+    for (channel = 0; channel < frame->channels; channel++) {
+        if (frame->joint_source[channel] == 0) {
+            for (band = frame->subbands[channel]; band < DTS_SUBBANDS; band++)
+                for (i = 0; i < frame->samples_per_subband + DTS_HISTORY; i++)
+                    samples[channel][band][i] = 0;
+        } else {
+            unsigned source = frame->joint_source[channel] - 1;
+
+            for (band = frame->subbands[channel]; band < frame->subbands[source]; band++) {
+                short scale = frame->joint_scale[channel][band];
+
+                for (i = 0; i < frame->samples_per_subband + DTS_HISTORY; i++)
+                    samples[channel][band][i] = (long long)samples[source][band][i] * scale;
+            }
+            for (band = frame->subbands[source]; band < DTS_SUBBANDS; band++)
+                for (i = 0; i < frame->samples_per_subband + DTS_HISTORY; i++)
+                    samples[channel][band][i] = 0;
+        }
+    }
+    return 0;
+}
+
+int dts_decode_frame(DtsDecoderCore *core, unsigned char *input, int size, char *output, int unknown_a8, DtsInfo *info)
+{
+    DtsFrame *frame = core->frame;
+    DtsBits *bits = core->bits;
+    short error = 0;
+    unsigned i;
+
+    fn_807d38a0(bits);
+    bits->bytes_left = size;
+    bits->next = input;
+    if (dts_read_header(core, &error) == 1)
+        return 1;
+    for (i = 0; i < frame->subframes; i++) {
+        fn_807cb840(core);
+        if (dts_read_subframe(core, &error) == 1)
+            return 1;
+        if (dts_read_samples(core) == 1)
+            return 1;
+        dts_dequantize(core);
+        dts_synthesis(core);
+        fn_807cb8c0(core, frame->lfe);
+        info->output_offset = i * core->frame->samples_per_subband * 32;
+        dts_output(core, (short *)(output + info->output_offset * 12), unknown_a8, frame->output_bits);
+    }
+    info->output_offset = i * core->frame->samples_per_subband * 32;
+    if (dts_read_trailer(core) == 1)
+        return 1;
+    info->frame_bytes = info->next_frame_bytes;
+    info->output_mode = core->frame->output_mode;
+    return 0;
 }
 
 int dts_clear_history(DtsDecoderCore *core)

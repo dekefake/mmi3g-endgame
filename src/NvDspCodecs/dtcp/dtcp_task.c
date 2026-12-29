@@ -62,16 +62,16 @@ extern void PRD_stop(PRD_Handle prd);
 extern void nv_cache_inv(void *address, unsigned size);
 extern void nv_cache_wbinv(void *address, unsigned size);
 extern int dtcp_send_reply(Dtcp *dtcp, unsigned short type, int size, int argument);
-extern void fn_8077c3e8(Constants *constants, OtherConstants *other);
+void fn_8077c3e8(Constants *constants, OtherConstants *other);
 extern int fn_80743b48(int instance, DtcpParams88 *params, int size, unsigned char *second, unsigned char *first);
 extern int fn_8074d000(int instance, AkeMessage *ake);
 extern int fn_8074ddec(int instance, int event, int argument, int flag);
 extern int fn_8074e860(int instance, int *table);
 extern int fn_8074e8c0(int instance, AkeSettings *settings);
 extern int fn_8074ea68(int instance, AkeCallbacks *callbacks, int argument, int role);
-extern int fn_8074f180(int instance, Constants *constants, DtcpParams20 *params, KeyCallbacks *callbacks,
+extern int set_device_certificate(int instance, Constants *constants, DtcpParams20 *params, KeyCallbacks *callbacks,
                        OtherConstants *other, unsigned *words);
-extern int fn_8074f288(int instance, DtcpParams88 *params);
+extern int set_revocation_list(int instance, DtcpParams88 *params);
 extern int fn_8097a518(int *flag);
 extern int fn_8097a534(int *flag);
 extern int CLK_getltime(void);
@@ -417,6 +417,12 @@ int dtcp_handle_message(Dtcp *dtcp, DtcpMessage *message, int *instance)
     return 0;
 }
 
+void fn_8077c3e8(Constants *constants, OtherConstants *other)
+{
+    constants->words[0] = 0;
+    other->words[0] = 0;
+}
+
 void dtcp_bytes_to_words(unsigned *words, const unsigned char *bytes, int count)
 {
     int i;
@@ -451,6 +457,10 @@ int dtcp_save_store(int instance, StoreWords *store)
         return 0;
     *(StoreWords *)&dtcp_object.store = *store;
     return 1;
+}
+
+void fn_8077c9d8(void)
+{
 }
 
 int dtcp_send_ake(int instance, AkeMessage *ake)
@@ -901,7 +911,7 @@ void dtcp_task(Dtcp *dtcp)
                 dtcp_split_params(message.data, &dtcp->params_88, &dtcp->params_20, dtcp->params_40);
                 dtcp->params_88_first = &dtcp->params_88.bytes[8];
                 dtcp->params_88_second = &dtcp->params_88.bytes[48];
-                if (!(fn_8074f288(0, &dtcp->params_88) && fn_8074f288(1, &dtcp->params_88))) {
+                if (!(set_revocation_list(0, &dtcp->params_88) && set_revocation_list(1, &dtcp->params_88))) {
                     dtcp_reject_message(dtcp, &message);
                     break;
                 }
@@ -915,12 +925,15 @@ void dtcp_task(Dtcp *dtcp)
                     callbacks.random = dtcp_random_byte;
                     callbacks.load = dtcp_load_store;
                     callbacks.store = dtcp_save_store;
-                    if (!(fn_8074f180(0, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40) &&
-                          fn_8074f180(1, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40))) {
+                        if (instance) {
+                        }
+                    if (!(set_device_certificate(0, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40) &&
+                          set_device_certificate(1, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40))) {
                         dtcp_reject_message(dtcp, &message);
                         break;
                     }
                     *flags |= FLAG_KEYS;
+
                     if ((*flags & FLAG_ALL) == FLAG_ALL && (*flags & FLAG_STARTED) == 0) {
                         if (!(fn_8074ddec(0, 2, 0, 0) && fn_8074ddec(1, 2, 0, 0))) {
                             dtcp_reject_message(dtcp, &message);
@@ -941,6 +954,7 @@ void dtcp_task(Dtcp *dtcp)
                     }
                     dtcp->store = *(DtcpParams20 *)&message.data[2];
                     *flags |= FLAG_STORE;
+
                     if ((*flags & (FLAG_PARAMS | FLAG_STORE)) == (FLAG_PARAMS | FLAG_STORE)) {
                         Constants constants;
                         KeyCallbacks callbacks;
@@ -950,8 +964,8 @@ void dtcp_task(Dtcp *dtcp)
                         callbacks.random = dtcp_random_byte;
                         callbacks.load = dtcp_load_store;
                         callbacks.store = dtcp_save_store;
-                        if (!(fn_8074f180(0, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40) &&
-                              fn_8074f180(1, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40))) {
+                        if (!(set_device_certificate(0, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40) &&
+                              set_device_certificate(1, &constants, &dtcp->params_20, &callbacks, &other, dtcp->params_40))) {
                             dtcp_reject_message(dtcp, &message);
                             break;
                         }
@@ -973,6 +987,9 @@ void dtcp_task(Dtcp *dtcp)
                     missing &= ~(1 << message.data[1]);
                     if (missing == 0) {
                         missing = 255;
+
+                        if (*flags) {
+                        }
                         dtcp->table = *(DtcpTable *)table;
                         dtcp->table_size = sizeof(DtcpTable);
                         if (!(*flags & FLAG_TABLE)) {
@@ -995,6 +1012,8 @@ void dtcp_task(Dtcp *dtcp)
                                 break;
                             }
                             *flags |= FLAG_CALLBACKS | FLAG_TABLE;
+                        if (instance) {
+                        }
                         }
                         if ((*flags & FLAG_ALL) == FLAG_ALL && (*flags & FLAG_STARTED) == 0) {
                             if (!(fn_8074ddec(0, 2, 0, 0) && fn_8074ddec(1, 2, 0, 0))) {
@@ -1085,7 +1104,8 @@ void dtcp_task(Dtcp *dtcp)
             }
             case 4005: {
                 int i;
-
+                        if (instance) {
+                        }
                 for (i = 0; i < DTCP_MAPPINGS; i++) {
                     if (dtcp->mappings[i].used == 0 || dtcp->mappings[i].channel != message.data[1])
                         continue;

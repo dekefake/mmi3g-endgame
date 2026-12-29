@@ -59,7 +59,7 @@ typedef struct {
     int time_stamp;
     unsigned aux_bytes;
     int optional_crc;
-    int samples_per_subband;
+    unsigned samples_per_subband;
     int lfe_count;
     int output_mode;
     unsigned output_bits;
@@ -131,13 +131,23 @@ typedef struct {
     int next_frame_bytes;
 } DtsInfo;
 
+#define FIXED_MULTIPLY(a, b) (_sadd(_sadd(_mpyhslu(a, b), _mpyhslu(b, a)) >> 16, _mpyh(a, b)) << 1)
+
 extern unsigned fn_807d38c4(DtsBits *bits, unsigned count);
+extern int fn_807d38a0(DtsBits *bits);
 extern int fn_807d3984(DtsBits *bits);
-extern int fn_807b98cc(DtsDecoderCore *core);
+extern int fn_807cb840(DtsDecoderCore *core);
+extern int fn_807cb8c0(DtsDecoderCore *core, int lfe);
 extern int fn_807cb9d0(DtsDecoderCore *core);
 
+extern int dts_synthesis(DtsDecoderCore *core);
+extern int dts_synthesis_init(DtsDecoderCore *core);
+extern int dts_output(DtsDecoderCore *core, short *out, int unknown_a6, int unknown_b6);
+
 extern int dts_read_trailer(DtsDecoderCore *core);
+extern int dts_read_subframe(DtsDecoderCore *core, short *error);
 extern int dts_read_info(unsigned char *input, int size, DtsInfo *info);
+extern int dts_read_header(DtsDecoderCore *core, short *error);
 
 extern int dts_init(void **handle, IALG_MemRec *memtab);
 extern int dts_free(DtsDecoderCore *core, IALG_MemRec *memtab);
@@ -145,5 +155,6 @@ extern int dts_alloc(IALG_MemRec *memtab);
 extern int dts_reset(DtsDecoderCore *core);
 extern int dts_num_alloc(void);
 extern int dts_huffman(DtsBits *bits, DtsHuffman *table);
+extern int dts_clear_history(DtsDecoderCore *core);
 
 #endif
