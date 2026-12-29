@@ -124,7 +124,7 @@ extern Session sessions[2][SESSIONS];
 extern const int comb_weights[5];
 extern const unsigned int dtcp_top_byte_masks[4];
 extern Curve curves[2];
-extern BIGNUM *curve_orders[2];
+extern BIGNUM *scalar_lower_bound[2];
 extern BufferSlot slots[2][SLOTS];
 extern int err_func[2][ERR_NUM_ERRORS];
 extern int err_reason[2][ERR_NUM_ERRORS];

@@ -954,12 +954,14 @@
 807fc418 var_807fc418
 807fc420 sessions
 807fd340 var_807fd340
+807fd3e0 var_807fd3e0
 807fd3e8 var_807fd3e8
 807fdbf8 messages
 807fdd28 var_807fdd28
 807fdd30 var_807fdd30
 807fdd40 var_807fdd40
 807fdd48 var_807fdd48
+807fdd58 var_807fdd58
 807fe1b0 var_807fe1b0
 807fe3b0 send_functions
 807fe3c0 var_807fe3c0
@@ -971,10 +973,11 @@
 80812ce0 curves
 80812d28 curve_half
 80812d30 comb_points
+80814678 private_keys
 80814938 slot_data
 80814c38 slot_numbers
 80814cd8 slots
-80814da8 curve_orders
+80814da8 scalar_lower_bound
 80814dc0 revocation_lists
 80814dc8 var_80814dc8
 80814dd0 var_80814dd0

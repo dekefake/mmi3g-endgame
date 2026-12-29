@@ -48,14 +48,15 @@ void fn_807410d4(unsigned int handle, unsigned int *w)
 
 int ecdsa_do_sign(unsigned int handle, ECDSASig *sig, const BIGNUM *m)
 {
-    BN_CTX *ctx, *ctx2;
+    BN_CTX *ctx;
+    BN_CTX *ctx2;
     ECAffinePoint p;
     BIGNUM *k, *kinv, *t, *tmp;
     int ret = 0;
 
     ctx = BN_CTX_new(handle);
     ctx2 = BN_CTX_new(handle);
-    if (ctx == 0 || ctx2 == 0) {
+    if (ctx2 == 0 || ctx == 0) {
         err_put(handle, 5, 504, 566, 0, 0);
         goto end;
     }
@@ -70,8 +71,8 @@ int ecdsa_do_sign(unsigned int handle, ECDSASig *sig, const BIGNUM *m)
         err_put(handle, 5, 504, 567, 0, 0);
         goto err;
     }
-    bn_zero(sig->r);
-    bn_zero(sig->s);
+    bn_set_zero(sig->r);
+    bn_set_zero(sig->s);
     while (BN_is_zero(sig->s)) {
         random_bn(handle, k);
         if (!ec_mul_base(handle, &p, k, ctx)) {
@@ -101,29 +102,28 @@ end:
 int ecdsa_sign_words(unsigned int handle, BN_ULONG *out, const BN_ULONG *digest, int len)
 {
     BN_CTX *ctx;
+    int ret = 0;
     BIGNUM *m;
     ECDSASig sig;
-    int ret = 0;
 
     ctx = BN_CTX_new(handle);
     if (ctx == 0) {
         err_put(handle, 5, 504, 566, 0, 0);
-        return 0;
+    } else {
+        BN_CTX_start(ctx);
+        m = BN_CTX_get(handle, ctx);
+        sig.r = BN_CTX_get(handle, ctx);
+        sig.s = BN_CTX_get(handle, ctx);
+        if (sig.s == 0) {
+            err_put(handle, 5, 504, 567, 0, 0);
+        } else {
+            hash_to_bn(handle, m, digest, len);
+            ret = ecdsa_do_sign(handle, &sig, m);
+            bn_to_words_5(sig.r, out);
+            bn_to_words_5(sig.s, out + 5);
+        }
+        bn_ctx_end(ctx);
+        bn_ctx_free(ctx);
     }
-    BN_CTX_start(ctx);
-    m = BN_CTX_get(handle, ctx);
-    sig.r = BN_CTX_get(handle, ctx);
-    sig.s = BN_CTX_get(handle, ctx);
-    if (sig.s == 0) {
-        err_put(handle, 5, 504, 567, 0, 0);
-        goto err;
-    }
-    hash_to_bn(handle, m, digest, len);
-    ret = ecdsa_do_sign(handle, &sig, m);
-    bn_to_words_5(sig.r, out);
-    bn_to_words_5(sig.s, out + 5);
-err:
-    bn_ctx_end(ctx);
-    bn_ctx_free(ctx);
     return ret;
 }

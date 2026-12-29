@@ -59,7 +59,7 @@ int check_revoked_ids(DeviceId id, int count, const unsigned int **data, int *sh
     return valid;
 }
 
-int check_revocation_list(unsigned int handle, DeviceId id, int *valid)
+int check_revocation_list(int handle, DeviceId id, int *valid)
 {
     int shift = 8;
     int left;

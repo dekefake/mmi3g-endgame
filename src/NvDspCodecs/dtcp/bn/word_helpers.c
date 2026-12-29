@@ -29,7 +29,7 @@ int fn_8073bef8(void)
     return 1;
 }
 
-void fn_8073bf00(unsigned int handle, unsigned int index, unsigned int version, unsigned int *out)
+void fn_8073bf00(int handle, unsigned int index, unsigned int version, unsigned int *out)
 {
     unsigned int current_generation, current_number;
     unsigned int generation = version >> 16;

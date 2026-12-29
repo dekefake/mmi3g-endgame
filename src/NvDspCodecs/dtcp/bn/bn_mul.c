@@ -26,7 +26,7 @@ void random_bn(unsigned int handle, BIGNUM *k)
     while (more) {
         fn_80745934(handle, &random);
         bn_from_words_5(random.w, k);
-        if (BN_cmp(k, curve_orders[handle]) > 0) {
+        if (BN_cmp(k, scalar_lower_bound[handle]) > 0) {
             int bits = BN_num_bits(k);
             if (bits >= curves[handle].bits) BN_rshift_in_place(k, bits - curves[handle].bits + 1);
             more = 0;
