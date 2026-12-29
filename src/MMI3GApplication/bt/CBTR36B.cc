@@ -23,10 +23,9 @@ void f098f468(char *self, int *a, int b)
     if (*a != 0) {
         char *i = *(char **)(self + 44);
         int o = 0x4bc;
-        register int k __asm__("r0") = 0x224;
         char *sub = *(char **)(i + o + 56);
-        *(int *)(sub + k) = 63;
-        k -= 4;
+        *(int *)(sub + 0x224) = 63;
+        int k = 0x220;
         int st = *(int *)(*(char **)(*(char **)(self + 44) + o + 56) + k);
         if (st == 2) {
             t.info(mA);

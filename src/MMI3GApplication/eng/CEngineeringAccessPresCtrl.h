@@ -78,6 +78,7 @@ public:
     virtual void responseWriteString(const int &count, const EngKey &key, const int &status);
     virtual void responseReadString(const int &count, const EngKey &key, const CHBString &value, const int &status);
     virtual void responseAddNotification(const int &count, const EngKey &key, const int &status);
+    virtual void l29(const int &count, const EngKey &key, const CHBList<int> &value, const int &status);
 };
 
 class CEngineeringPendingRequests {

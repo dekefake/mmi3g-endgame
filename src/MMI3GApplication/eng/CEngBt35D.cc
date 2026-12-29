@@ -15,23 +15,22 @@ int g089204dc(int, int, int) __asm__("FUN_086c304c");
 int h089204dc(int, int) __asm__("FUN_086c30a4");
 
 void f089204dc(char *self0, long long *a) __asm__("FUN_089204dc");
-void f089204dc(char *self0, long long *a)
+void f089204dc(char *const self0, long long *a)
 {
-    register char *self __asm__("r10") = self0;
     CHBTrace t(&i089204dc);
     t.info(sA089204dc, *a);
     switch (*a) {
     case 0x1e0000: {
-        char *o = *(char **)(self + 64 + 52);
+        char *o = *(char **)(self0 + 64 + 52);
         int k0xc0 = 0xc0;
         int v0xc0 = *(int *)(o + k0xc0);
         if (v0xc0 == 2) {
-            *(int *)(self + 60) = v0xc0;
+            *(int *)(self0 + 60) = v0xc0;
             int k0x98 = 0x98;
             int l12 = -(*(int *)(o + k0x98) == 0);
             l12 += 1;
             t.info(sB089204dc, l12);
-            char *p = *(char **)(self + 4);
+            char *p = *(char **)(self0 + 4);
             int l8;
             int l4;
             char *vt = *(char **)p;
@@ -41,23 +40,23 @@ void f089204dc(char *self0, long long *a)
             int l16;
             int l20;
             int l24;
-            char *p = *(char **)(self + 4);
+            char *p = *(char **)(self0 + 4);
             char *vt = *(char **)p;
             (*(void (**)(char *, int *, long long *, int *, int *))(vt + 64 + 28))(p, (l20 = 1, &l20), a, (l24 = -1, &l24), (l16 = 6, &l16));
         }
         break;
     }
     case 0x1e0004: {
-        char *o = *(char **)(self + 64 + 52);
+        char *o = *(char **)(self0 + 64 + 52);
         int k0xc4 = 0xc4;
         int v0xc4 = *(int *)(o + k0xc4);
         if (v0xc4 == 2) {
-            *(int *)(self + 60) = v0xc4;
+            *(int *)(self0 + 60) = v0xc4;
             int k0x94 = 0x94;
             int l36 = -(*(int *)(o + k0x94) == 0);
             l36 += 1;
             t.info(sD089204dc, l36);
-            char *p = *(char **)(self + 4);
+            char *p = *(char **)(self0 + 4);
             int l32;
             int l28;
             char *vt = *(char **)p;
@@ -67,39 +66,39 @@ void f089204dc(char *self0, long long *a)
             int l40;
             int l44;
             int l48;
-            char *p = *(char **)(self + 4);
+            char *p = *(char **)(self0 + 4);
             char *vt = *(char **)p;
             (*(void (**)(char *, int *, long long *, int *, int *))(vt + 64 + 28))(p, (l44 = 1, &l44), a, (l48 = -1, &l48), (l40 = 6, &l40));
         }
         break;
     }
     case 0x1e0002: {
-        char *s = self + 64;
+        char *s = self0 + 64;
         int r = *(int *)(s + 56);
         if (r != -1) {
             t.info(sF089204dc, (unsigned short)r);
             *(int *)(s + 60) = 1;
-            g089204dc(*(int *)(s + 52), (int)(self + 100), (unsigned short)*(int *)(s + 56));
+            g089204dc(*(int *)(s + 52), (int)(self0 + 100), (unsigned short)*(int *)(s + 56));
             return;
         }
         t.info(sG089204dc);
         int l52;
         int l56;
         int l60;
-        char *p = *(char **)(self + 4);
+        char *p = *(char **)(self0 + 4);
         char *vt = *(char **)p;
         (*(void (**)(char *, int *, long long *, int *, int *))(vt + 64 + 28))(p, (l56 = 1, &l56), a, (l60 = r, &l60), (l52 = 5, &l52));
         break;
     }
     case 0x1e0003:
-        h089204dc(*(int *)(self + 64 + 52), (int)(self + 100));
+        h089204dc(*(int *)(self0 + 64 + 52), (int)(self0 + 100));
         return;
     default: {
         t.info(sH089204dc);
         int l64;
         int l68;
         int l72;
-        char *p = *(char **)(self + 4);
+        char *p = *(char **)(self0 + 4);
         char *vt = *(char **)p;
         (*(void (**)(char *, int *, long long *, int *, int *))(vt + 64 + 28))(p, (l68 = 1, &l68), a, (l72 = 0, &l72), (l64 = 2, &l64));
     }

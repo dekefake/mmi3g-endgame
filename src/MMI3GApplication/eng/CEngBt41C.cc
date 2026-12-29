@@ -18,11 +18,9 @@ void f0892074c(char *self, int *m)
         int v = *(int *)(s + 60);
         if (v == 1) {
             char *o = *(char **)(s + 52);
-            register int k __asm__("r0") = 0xf8;
-            int x = *(int *)(o + k);
+            int x = *(int *)(o + 0xf8);
             *(int *)(self + 60) = x;
-            k += 124;
-            int y = *(int *)(o + k);
+            int y = *(int *)(o + 0x174);
             if (x == 2) {
                 t.info(sA0892074c, y);
                 char *p = *(char **)(self + 4);
@@ -48,11 +46,9 @@ void f0892074c(char *self, int *m)
     }
     case (int)0x80000006: {
         char *o = *(char **)(self + 64 + 52);
-        register int k __asm__("r0") = 0xf0;
-        int x = *(int *)(o + k);
+        int x = *(int *)(o + 0xf0);
         *(int *)(self + 60) = x;
-        k = 0x178;
-        unsigned y = (unsigned short)*(short *)(o + k);
+        unsigned y = *(unsigned short *)(o + 0x178);
         if (x == 2) {
             t.info(sC0892074c, y);
             char *p = *(char **)(self + 4);

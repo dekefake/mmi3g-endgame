@@ -62,7 +62,7 @@ void CRouteManager::checkRouteAfterInterDestination()
             SRouteName to;
             int time;
             int distance;
-            register DescribeRoute describe __asm__("r8") = describeRoute;
+            const DescribeRoute &describe = describeRoute;
             int destinationTime = describe(next)->destinationTime();
             if (describe(route)->destination(&to, &from, &distance, &time) && destinationTime != time && time) {
                 int wanted = 1;

@@ -528,8 +528,8 @@ extern void err08431350(void *, int) __asm__("FUN_084353fc");
 int f08431350(char *self, void *a, int b) __asm__("FUN_08431350");
 int f08431350(char *self, void *a, int b)
 {
-    register int ok __asm__("r9") = 0;
     CHBTrace t(&ti08432cb4);
+    int ok = 0;
     int mask = 1 << b;
     char *o = self + 12;
     devctl0843(o, 0x80040502, &mask, 4, ok, tmoA4);

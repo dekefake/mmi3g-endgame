@@ -28,6 +28,8 @@ struct State2c98 {
 };
 
 struct Sub20_4764 {
+    State2c98 *state() const { return m_14; }
+
     char m_0[20];
     State2c98 *m_14;
 };
@@ -215,11 +217,9 @@ int CBthsSMSParkedB::onSMSBufferState()
     CHBTrace trace(&trace_4764);
     if (trace.isEnabled(64))
         trace.debug(msg_4764a, m_40.m_hmi->bthsId());
-    register Sub20_4764 *sub __asm__("r13") = &m_14;
-    __asm__("" : "+r"(sub));
     int status = 1;
     int state = 0;
-    State2c98 *s = sub->m_14;
+    State2c98 *s = m_14.state();
     int kcc = 0xcc;
     __asm__("" : "+r"(kcc) : "r"(s));
     if (*(int *)((char *)s + kcc) == 2) {
@@ -230,9 +230,9 @@ int CBthsSMSParkedB::onSMSBufferState()
         if (i < lst.m_count) {
             if (lst.at(i)->m_4 < lst.at(i)->m_6) {
                 state = 0;
-            } else if (sub->m_14->m_d4 == 2) {
+            } else if (m_14.state()->m_d4 == 2) {
                 int kb8 = 0xb8;
-                state = (*(int *)((char *)sub->m_14 + kb8) != 0) ? 2 : 1;
+                state = (*(int *)((char *)m_14.state() + kb8) != 0) ? 2 : 1;
             } else {
                 status = 4;
                 if (trace.isEnabled(64))
@@ -251,6 +251,5 @@ int CBthsSMSParkedB::onSMSBufferState()
     if (m_40.m_hmi->m_access.api())
         m_40.m_hmi->m_access.api()->v84(state, status, m_40.m_hmi->m_request.m_userData);
     m_40.m_hmi->endRequest();
-    __asm__("" : : "r"(sub));
     return 1;
 }
