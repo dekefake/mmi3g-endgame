@@ -80,7 +80,7 @@ split src/MMI3GApplication/hydra/CGHydraHelpers.cc
 split src/MMI3GApplication/nav/coordinateDistanceX.cc
 split src/MMI3GApplication/lwt/lwtLitHelpers.cc
 split src/MMI3GApplication/isdb/CISLitCheck.cc
-split src/MMI3GApplication/leaf/os/oslift_nosib_nofp.c
+split src/MMI3GApplication/isdb/CISGdbLitBlock_recover.cc
 split src/MMI3GApplication/hb/CHBMOSTServiceBrokerClientBase.cc
 split src/MMI3GApplication/hb/CHBMOSTServiceBrokerClientBase_message.cc
 split src/MMI3GApplication/hb/equalBytes.cc
