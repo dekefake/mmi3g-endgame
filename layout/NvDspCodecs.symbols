@@ -611,6 +611,7 @@
 807d9060 _negf
 807d90a0 _negd
 807d90e0 IRQ_disable
+807d9120 scom_init
 807d9160 _fltud
 807d91a0 decoder_dma_wait
 807d9220 _fltuf
