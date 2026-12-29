@@ -53,10 +53,9 @@ void DCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pEvt, int cmd)
                     "DCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(), vCard component already opened.");
             else if (DCtrl_VCardOpen_Call(e->d, comp, e->address, e->service) == 0) {
                 comp->state = 1;
-                status = 1;
                 comp->gapHandle = e->gapHandle;
                 StarRec_PAL_strcpy(comp->address, e->address);
-                __asm__ ("" : : "r" (cmd));
+                status = 1;
             }
             if (DCtrl_BssGapServiceConnected_Call(e->d, e->gapHandle, status) != 0)
                 CDispatcher_SendError2Router(e->d->owner,
