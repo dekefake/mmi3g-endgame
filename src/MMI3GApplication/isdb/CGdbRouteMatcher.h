@@ -22,6 +22,9 @@ public:
 };
 
 struct TGdbTileElement {
+    enum { FORM_LINE = 1, LAST_PASSABLE_CLASS = 7 };
+
+    unsigned getAttributes() const __asm__("FUN_0924f574");
     int isPassable() const __asm__("FUN_0924f5ac");
     int getLeft() const __asm__("FUN_08cb3d04");
     int getBottom() const __asm__("FUN_08cb3d08");

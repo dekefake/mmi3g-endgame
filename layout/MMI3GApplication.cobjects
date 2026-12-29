@@ -11841,6 +11841,9 @@ split src/MMI3GApplication/diag/CRBDiagIOSubImpl_notify.cc
 split src/MMI3GApplication/diag/CRBDiagIOSubNames.cc
 split src/MMI3GApplication/diag/CRBDiagPass_dispatch.cc
 split src/MMI3GApplication/diag/CRBDiagMessageInfo_setMessage.cc
+split src/MMI3GApplication/diag/diagLogLevels.cc
+split src/MMI3GApplication/diag/diagNumberedNames.cc
+split src/MMI3GApplication/diag/diagReadBuffer.c
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_finishRender.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_render.cc
 split src/MMI3GApplication/mapviewer/CGGRTile_ctor.cc
@@ -12536,6 +12539,12 @@ split src/MMI3GApplication/isdb/CISLitArea_accessors.cc
 split src/MMI3GApplication/isdb/CISLitIterator_getRangeText.cc
 split src/MMI3GApplication/isdb/CISLitSearchPool_fillColumns.cc
 split src/MMI3GApplication/isdb/gdbValues.cc
+split src/MMI3GApplication/isdb/CGdbMissingBlocks_add.cc
+split src/MMI3GApplication/isdb/CGdbTilePointIterator_size.cc
+split src/MMI3GApplication/isdb/CISLitBlockReader_textOffset.cc
+split src/MMI3GApplication/isdb/encodeUtf8.cc
+split src/MMI3GApplication/isdb/getLitDecompressor.cc
+split src/MMI3GApplication/isdb/TGdbTileElement_isPassable.cc
 split src/MMI3GApplication/navcore/acbs/initializeNobss.c
 split src/MMI3GApplication/navcore/acbs/acbsAccess.c
 split src/MMI3GApplication/thunks/audio.cc
