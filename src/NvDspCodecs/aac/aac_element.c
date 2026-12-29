@@ -106,7 +106,7 @@ void aac_decode_channel_pair(AacChannel **channels, const AacTables *tables)
                            aac_window_groups(&channels[0]->ics), channels[0]->ics.max_sfb);
     }
     aac_apply_intensity(channels, aac_sfb_offsets(&channels[1]->ics, tables), aac_group_lengths(&channels[1]->ics),
-                        aac_window_groups(&channels[1]->ics), channels[1]->ics.max_sfb, channels[0]->common_window);
+                        aac_window_groups(&channels[1]->ics), channels[1]->ics.max_sfb, channels[0]->common_window, tables);
     for (i = 0; i < AAC_CHANNELS; i++) {
         aac_shift_samples(channels[i]->spectrum, AAC_FRAME_LINES, 3);
         aac_noise_apply(channels, i, tables);

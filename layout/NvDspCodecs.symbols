@@ -1681,6 +1681,7 @@
 8093f3dc aac_scale_band
 8093f6c4 aac_scale_spectrum
 8093f740 aac_window
+8093fa54 aac_window_overlap
 80940068 aac_huffman_decode
 80940f58 aac_read_scale_factor
 809410a0 aac_tns_filter
@@ -1695,12 +1696,14 @@
 80942a7c aac_read_long_scale_factors
 80942bf0 aac_window_flat_stride
 80942f94 aac_window_flat
+80943158 aac_long_filterbank
 80943580 aac_interleave
 8094364c aac_interleave_overlap
 80943768 aac_read_short_spectrum
 80943b00 aac_read_short_sections
 80943cc0 aac_read_short_scale_factors
 80943ea8 aac_clear_side_info
+80943f80 aac_short_filterbank
 80944860 aac_noise_set_correlated
 809448b8 aac_noise_read
 809449c0 aac_noise_is_used
@@ -1717,6 +1720,7 @@
 80945518 aac_transform_long
 80945600 aac_read_stereo_mask
 809457c8 aac_apply_mid_side
+80945938 aac_scale_intensity
 80945a9c aac_apply_intensity
 80945c80 aac_fft
 80946000 aac_tns_filter_order12

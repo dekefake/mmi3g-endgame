@@ -4,7 +4,7 @@
 
 extern const AacDecodeTables aac_decode_tables;
 extern const AacSectionTables aac_section_tables;
-extern const char aac_filterbank_tables[];
+extern const AacFilterbankTables aac_filterbank_tables;
 
 void aac_core_set_tables(AacCore *core, const AacTables *tables, int option)
 {
@@ -109,7 +109,7 @@ void aac_tables_init(AacTables *tables)
 {
     tables->section = &aac_section_tables;
     tables->decode = &aac_decode_tables;
-    tables->filterbank = aac_filterbank_tables;
+    tables->filterbank = &aac_filterbank_tables;
     aac_tables_init_offsets(tables);
 }
 
@@ -132,8 +132,8 @@ AacDecoder *aac_core_start(void *memory, AacFrameState *frame, int sampling_rate
         core->decoder.history[i] = &core->history[i];
         core->decoder.unknown_36 = &core->unknown_88;
         if (clear) {
-            core->decoder.history[i]->window_shape = 0;
-            core->decoder.history[i]->window_sequence = 0;
+            core->decoder.history[i]->last.window_shape = 0;
+            core->decoder.history[i]->last.window_sequence = 0;
         }
         if (clear) {
             core->decoder.history[i]->overlap = core->overlap[i].samples;

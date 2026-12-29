@@ -35,6 +35,7 @@ typedef struct {
     short energy;
     unsigned char active;
     unsigned short *correlated;
+    short *random;
 } AacNoise;
 
 enum { AAC_ZERO_CODEBOOK = 0, AAC_RESERVED_CODEBOOK = 12, AAC_NOISE_CODEBOOK = 13, AAC_INTENSITY_OUT, AAC_INTENSITY_IN };
@@ -109,7 +110,8 @@ void aac_correlate_noise(AacChannel **channels);
 void aac_read_stereo_mask(AacBitBuffer *buffer, AacStereo *stereo, int groups, int bands);
 void aac_apply_mid_side(AacChannel **channels, const short *offsets, const short *lengths, int groups, short bands);
 void aac_apply_intensity(AacChannel **channels, const short *offsets, const short *lengths, int groups, short bands,
-                         short common_window);
+                         short common_window, const AacTables *tables);
+void aac_scale_intensity(const int *in, int *out, int count, int shift, short scale);
 void aac_decode_single_channel(AacChannel **channels, AacElement *element, const AacTables *tables);
 void aac_shift_samples(int *samples, int count, int shift);
 void aac_dequantize(int *out, const short *in, int count, const int *pow43);
@@ -120,6 +122,9 @@ int aac_huffman_decode(AacHuffmanReader *reader, const AacCodebookInfo *codebook
                        int last_band, int windows, const AacTables *tables);
 void aac_pulse_apply(const AacPulse *pulse, const short *band_offsets, short *coefficients);
 void aac_round_samples(short *out, const int *in, int shift, int count);
+void aac_window_overlap(const int *in, const short *overlap, short *out, const short *window, int shift, short count, short stride);
+void aac_interleave(short *out, const short *in, int count, short stride);
+void aac_interleave_overlap(short *out, short *overlap, const short *next, short stride);
 void aac_window_flat_stride(const int *in, short *out, short shift, short stride);
 void aac_window_flat(const int *in, short *out, int shift);
 void aac_noise_apply(AacChannel **channels, short channel, const AacTables *tables);

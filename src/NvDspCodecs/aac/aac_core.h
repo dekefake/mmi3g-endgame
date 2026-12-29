@@ -14,9 +14,14 @@ typedef struct {
 } AacChannelMemory;
 
 typedef struct {
-    int unknown_0[4];
     short window_shape;
     short window_sequence;
+} AacWindowState;
+
+typedef struct {
+    const short *long_windows[2];
+    const short *short_windows[2];
+    AacWindowState last;
     short *overlap;
 } AacChannelHistory;
 

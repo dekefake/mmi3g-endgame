@@ -1,4 +1,4 @@
-#include "aac_channel.h"
+#include "aac_filterbank.h"
 
 #define AAC_FLAT_LINES 448
 
@@ -169,4 +169,68 @@ void aac_window_flat(const int *in, short *out, int shift)
         value = _sadd(_sshvl(_ssub(0, in[AAC_FLAT_LINES - 1 - i]), shift), 0x8000);
         out[i] = value >> 16;
     }
+}
+
+void aac_long_filterbank(AacChannelHistory *history, int *spectrum, void *unused, const AacIcsInfo *ics, short *out, short stride,
+                         int *work, const AacTables *tables)
+{
+    short shift;
+    AacWindowState *last;
+    const short *long_window;
+    short scale;
+    short *overlap;
+    const short *short_window;
+
+    last = &history->last;
+    long_window = history->long_windows[last->window_shape];
+    short_window = history->short_windows[last->window_shape];
+    overlap = history->overlap;
+    aac_transform_long(spectrum, work, &scale, tables->filterbank->long_twiddle[0], tables->filterbank);
+    shift = scale + 5;
+    switch (ics->window_sequence) {
+    case AAC_ONLY_LONG:
+        switch (last->window_sequence) {
+        case AAC_ONLY_LONG:
+        case AAC_LONG_STOP:
+            aac_window_overlap(spectrum, overlap, out, long_window, shift, 512, stride);
+            break;
+        case AAC_LONG_START:
+        case AAC_EIGHT_SHORT:
+            aac_overlap_short_to_long(spectrum, overlap, out, long_window, short_window, shift, stride);
+            break;
+        }
+        aac_round_samples(overlap, spectrum, shift, 512);
+        break;
+    case AAC_LONG_START:
+        switch (last->window_sequence) {
+        case AAC_ONLY_LONG:
+        case AAC_LONG_STOP:
+            aac_window_overlap(spectrum, overlap, out, long_window, shift, 512, stride);
+            break;
+        case AAC_LONG_START:
+        case AAC_EIGHT_SHORT:
+            aac_overlap_short_to_long(spectrum, overlap, out, long_window, short_window, shift, stride);
+            break;
+        }
+        aac_window_flat(spectrum + 64, overlap, shift);
+        aac_round_samples(overlap + 448, spectrum, shift, 64);
+        break;
+    case AAC_LONG_STOP:
+        switch (last->window_sequence) {
+        case AAC_ONLY_LONG:
+        case AAC_LONG_STOP:
+            aac_overlap_long_to_stop(spectrum, overlap, out, long_window, short_window, shift, stride);
+            break;
+        case AAC_LONG_START:
+        case AAC_EIGHT_SHORT:
+            aac_interleave(out, overlap, 448, stride);
+            aac_window_overlap(spectrum + 896, overlap + 448, out + 448 * stride, short_window, shift, 64, stride);
+            aac_window_flat_stride(spectrum + 512, out + 576 * stride, shift, stride);
+            break;
+        }
+        aac_round_samples(overlap, spectrum, shift, 512);
+        break;
+    }
+    last->window_shape = ics->window_shape;
+    last->window_sequence = ics->window_sequence;
 }

@@ -220,7 +220,7 @@ extern const AacParams var_8081c80c;
 extern const AacFunctions var_8081c850;
 extern const AacDecodeTables aac_decode_tables;
 extern const AacSectionTables aac_section_tables;
-extern const char aac_filterbank_tables[9704];
+extern const AacFilterbankTables aac_filterbank_tables;
 extern const AacReservedTable var_8098d798;
 
 int aac_state_size(int channels);

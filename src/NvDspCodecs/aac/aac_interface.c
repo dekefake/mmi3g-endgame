@@ -44,8 +44,8 @@ void aac_copy_tables(IALG_MemRec *records)
     if (records[AAC_MEM_DECODE_TABLES].base != &aac_decode_tables) {
         memcpy(records[AAC_MEM_DECODE_TABLES].base, &aac_decode_tables, sizeof(AacDecodeTables));
     }
-    if (records[AAC_MEM_FILTERBANK_TABLES].base != aac_filterbank_tables) {
-        memcpy(records[AAC_MEM_FILTERBANK_TABLES].base, aac_filterbank_tables, sizeof aac_filterbank_tables);
+    if (records[AAC_MEM_FILTERBANK_TABLES].base != &aac_filterbank_tables) {
+        memcpy(records[AAC_MEM_FILTERBANK_TABLES].base, &aac_filterbank_tables, sizeof aac_filterbank_tables);
     }
     if (records[AAC_MEM_SECTION_TABLES].base != &aac_section_tables) {
         memcpy(records[AAC_MEM_SECTION_TABLES].base, &aac_section_tables, sizeof(AacSectionTables));
@@ -292,7 +292,7 @@ int aac_alg_alloc(const IALG_Params *params, const AacFunctions **parent, IALG_M
 
     records[AAC_MEM_FILTERBANK_TABLES].size = sizeof aac_filterbank_tables;
     records[AAC_MEM_FILTERBANK_TABLES].space = IALG_DARAM0;
-    records[AAC_MEM_FILTERBANK_TABLES].base = (void *)aac_filterbank_tables;
+    records[AAC_MEM_FILTERBANK_TABLES].base = (void *)&aac_filterbank_tables;
     records[AAC_MEM_FILTERBANK_TABLES].alignment = 8;
     records[AAC_MEM_FILTERBANK_TABLES].attrs = IALG_WRITEONCE;
 

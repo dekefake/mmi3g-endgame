@@ -115,7 +115,7 @@ void aac_scale_spectrum(int *spectrum, const short *scale_factors, int bands, co
     int band;
     const short *pow2_quarter;
 
-    pow2_quarter = (const short *)tables->decode->pow2_quarter_q14;
+    pow2_quarter = tables->decode->pow2_quarter_q14;
     for (band = 0; band < bands; band++) {
         aac_scale_band(scale_factors[band], spectrum + offsets[band], offsets[band + 1] - offsets[band], pow2_quarter);
     }
