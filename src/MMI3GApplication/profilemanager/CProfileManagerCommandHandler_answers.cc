@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN29CProfileManagerCommandHandler10ansSetViewEiii=0x0889a528 _ZN29CProfileManagerCommandHandler10cmdSetViewEji=0x08899f74 _ZN29CProfileManagerCommandHandler15ansRebuildOrderEi=0x0889a928 _ZN29CProfileManagerCommandHandler16ansCreateProfileEi=0x0889a45c _ZN29CProfileManagerCommandHandler16cmdDeleteProfileEPK15CProfileIntListi=0x08899ecc _ZN29CProfileManagerCommandHandler18ansCreateMEstorageEij=0x0889a37c _ZN29CProfileManagerCommandHandler18ansTidyOutStoragesEi=0x0889a860 _ZN29CProfileManagerCommandHandler19ansCreateLOCstorageEij=0x0889a30c _ZN29CProfileManagerCommandHandler19ansCreateSIMstorageEij=0x0889a3ec _ZN29CProfileManagerCommandHandler20ansCompleteDbStartupEi=0x0889a8c0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CProfileManagerPresCtrl.h"
 

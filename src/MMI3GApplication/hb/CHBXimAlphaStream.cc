@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fcheck-new -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9CHBXimRunIhE4takeEv=0x09243e38 _ZN9CHBXimRunIhE4nextEv=0x09242568 _ZN9CHBXimRunIhE4skipEj=0x092425b4 _ZN20CHBMaskedAlphaStreamC2EP14CHBAlphaStream=0x09243f88 _ZN20CHBNibbleAlphaStreamC2EP14CHBAlphaStream=0x09243ef4 _ZN17CHBXimAlphaStreamC1EPKhP14CHBAlphaStream=0x0924385c _ZN23CHBXimNibbleAlphaStreamC1EPKhP14CHBAlphaStream=0x09243be0 _ZTV17CHBXimAlphaStream=0x099f04d0 _ZTV23CHBXimNibbleAlphaStream=0x099f04e8 */
 #include "CHBXimStreams.h"
 

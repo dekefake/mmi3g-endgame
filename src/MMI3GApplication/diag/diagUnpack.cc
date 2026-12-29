@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZdaPv=0x0807e79c _ZN14CDiagByteOrderC1E14EDiagByteOrder=0x086f169c _ZN14CDiagParameterC1Ev=0x08fd5a08 _ZN14CDiagParameterC1ERKS_=0x08fd5c40 _ZN14CDiagParameterD1Ev=0x08fd5c18 _ZNK15CDiagParameters4sizeEv=0x08fd6558 */
 #include "CDiagnosis.h"
 #include "diagConvert.h"

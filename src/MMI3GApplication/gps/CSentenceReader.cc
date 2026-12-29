@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-builtin */
 /* asmtree-syms: strncat=0x0804b52c strlen=0x0804cc08 sscanf=0x0804b4d8 memset=0x0804b7cc */
 extern "C" char *strncat(char *dst, const char *src, unsigned n);
 extern "C" unsigned strlen(const char *text);

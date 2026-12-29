@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: __fpscr_values=0x09a61230 __assert=0x0804cd20 _ZN10CTextInputC1EPKcii=0x08e7d8d0 atoi=0x0804c9d8 */
 #include "CSensorPhalanx.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV20CGTmcCoordSortVector=0x0983c610 _ZN20CGTmcCoordSortVectorC1EP16CTmcSharedMemory=0x08d62f84 _ZN18CGTmcCoordSortListC1Ei=0x08d62990 _ZN18CGTmcStorageIdListC1Ei=0x08d629d4 _ZN14CGTmcIntVectorC1Ev=0x08099b5c _ZN13CTmcStorageIdC1Eii=0x080f8fb8 _ZN13CTmcStorageIdD1Ev=0x080f8ff4 _ZN14CGTmcCoordSortC1Eiii=0x08d63aac _ZN14CGTmcCoordSortC1EP16CTmcSharedMemoryji=0x08d63ad4 _ZN19CTmcStorageIdUpdateC1Eiii=0x080f8880 _ZN10CTmcIdListD1Ev=0x0804d504 */
 #include "CGTmcCoordSortVector.h"
 #include "CHBTrace.h"

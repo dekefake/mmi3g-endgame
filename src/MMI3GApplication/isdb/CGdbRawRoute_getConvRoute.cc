@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
 /* asmtree-syms: atexit=0x0804bfac __tcf_0=0x08cbca14 _ZN20CGdbConvRoutePointerC1Ev=0x08c901b4 _ZN18CHeapObjectPointerD2Ev=0x08cc48ec _ZGVZNK12CGdbRawRoute12getConvRouteEtE7s_empty=0x09d0aff8 _ZZNK12CGdbRawRoute12getConvRouteEtE7s_empty=0x09d0b000 */
 #include "CGdbRawRoute.h"
 #include "CGnTrace.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CUnifyStateGuardC1EP8CFeature=0x08e5dbf8 _ZN16CUnifyStateGuardD1Ev=0x08e5dc1c _ZN19CConstraintIteratorC1ERK14CConstraintSet=0x08e5dc9c _ZN12CUnifyResultC1EP8CFeatureP14CUnifyFeaturesPi=0x08e5dce0 _ZN12CUnifyResultD1Ev=0x08e5dcfc _ZN21CConstituentTraversorC1EP14CConstraintSetP14CUnifyFeatures=0x08e60620 _ZN21CConstituentTraversorD1Ev=0x08e5f544 _ZN12CUnifyEngineC1Ev=0x08e5dd2c */
 #pragma interface
 

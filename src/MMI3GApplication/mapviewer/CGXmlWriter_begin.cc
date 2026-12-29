@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-builtin -Isrc/MMI3GApplication/hb -DCHBSTRING_INLINE_COMPARE_ASSIGN */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb -DCHBSTRING_INLINE_COMPARE_ASSIGN */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __fpscr_values=0x09a61230 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 strlen=0x0804cc08 fprintf=0x0804a7f0 fopen=0x0804b778 sprintf=0x0804bf58 open=0x0804cc5c _ZN7CHBListIdEC2Ev=0x08124b04 _ZN7CHBListIdED2Ev=0x08124b30 _ZN7CHBListIdEixEi=0x08d36d88 */
 typedef struct File FILE;
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN15CGTrailAccessorC1EPKvS1_jj=0x09255bb8 _Znwj=0x0807e738 _ZTV22CGTrailAccessorFactory=0x099f117c _ZN22CGTrailAccessorFactory6createERK17SGSingleContainerPv=0x09246098 */
 #include "CGClientAccessorFactories.h"
 

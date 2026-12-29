@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: __assert=0x0804cd20 memmove=0x0804929c _ZN22StaticVarDequeIteratorC1EPc=0x09389730 _ZN22StaticVarDequeIteratorC1EPci=0x093c9c50 _ZN22StaticVarDequeIteratorC1ERKS_=0x09389740 _ZN14StaticVarDequeC1EPcji=0x093c9cb0 */
 #include "StaticVarDeque.h"
 

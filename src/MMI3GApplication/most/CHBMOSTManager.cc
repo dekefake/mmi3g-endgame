@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN14CHBThreadAgentC2Ev=0x08073b84 _ZN14CHBThreadAgentD2Ev=0x08073ba8 _ZN17CHBMOSTDispatcherC1ER14CHBLogDevAdminR17CHBMOSTDeviceMaps=0x0808c7ec _ZN17CHBMOSTDispatcherD1Ev=0x0808c794 _ZN14CHBLogDevAdminC1EPK14CHBMOSTDevices=0x08067070 _ZN14CHBLogDevAdminD1Ev=0x08066fdc _ZN17CHBMOSTDeviceMapsC1EPK14CHBMOSTDevices=0x080688d4 _ZN17CHBMOSTDeviceMapsD1Ev=0x08068b20 _ZTV14CHBMOSTManager=0x093d37fc _ZdlPv=0x0807e414 _ZN14CHBMOSTManagerC1Ev=0x08063b70 _ZN14CHBMOSTManagerD1Ev=0x08063c28 _ZN14CHBMOSTManagerD0Ev=0x08063cb8 _ZN16CHBMOSTAddressesC1Ev=0x08063668 _ZN16CHBMOSTAddressesD1Ev=0x080624a4 _ZThn20_N14CHBMOSTManagerD1Ev=0x08063c1c _ZThn20_N14CHBMOSTManagerD0Ev=0x08063cac */
 #include "CHBMOSTManager.h"
 

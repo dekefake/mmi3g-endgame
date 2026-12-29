@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/irc */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/irc */
 /* asmtree-syms: _ZN25CRemoteStringPairPropertyC1Ev=0x09213cec _ZN19CHBLogFuncPropArrayC2EP16CHBLogFuncConfig=0x08186f54 _ZN13CHBParaStringC1ERK9CHBStringiiiii=0x08c57028 _ZN9CHBStringD1Ev=0x08077774 _ZTV25CRemoteStringPairProperty=0x099e3270 */
 #include "CRemoteStringPairProperty.h"
 

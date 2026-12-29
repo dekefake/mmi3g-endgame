@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memset=0x0804b7cc strcat=0x0804a8ec sprintf=0x0804bf58 _ZN11CDTCPBufferC1Ev=0x0807dd08 _ZN11CDTCPBufferC1Ei=0x0807dc60 _ZN11CDTCPBufferD1Ev=0x0807d524 */
 #include "CGDSPSinkDTCPExchange.h"
 

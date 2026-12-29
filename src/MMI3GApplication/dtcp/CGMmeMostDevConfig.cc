@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV18CGMmeMostDevConfig=0x09971238 _ZN18CGMmeMostDevConfigC2Ev=0x08fe5f54 _ZN16CSpeechSourceMapC1Ev=0x081c419c */
 #include "CGMmeMostDevConfig.h"
 

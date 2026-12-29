@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/browser */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer -Isrc/MMI3GApplication/browser */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 gf_context_create=0x0804a6a0 gf_surface_attach_by_sid=0x0804ae48 gf_context_set_surface=0x0804c818 gf_context_set_fgcolor=0x08048f54 gf_draw_begin=0x08049dc4 gf_draw_rect=0x08049a98 gf_draw_end=0x0804ca10 gf_surface_free=0x0804a390 gf_context_free=0x0804c7fc __get_errno_ptr=0x0804acc0 printf=0x08048fc4 */
 #include "CGMapLayerManagerImpl.h"
 #include "CGMapLayerManagerReport.h"

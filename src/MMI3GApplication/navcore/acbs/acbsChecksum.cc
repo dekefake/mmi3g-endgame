@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 enum { ChecksumPolynomial = 0x4c11db7, ChecksumStep = 199 };
 
 const unsigned char *updateChecksum(int *checksum, const unsigned char *data, int size) __asm__("FUN_08e834cc");

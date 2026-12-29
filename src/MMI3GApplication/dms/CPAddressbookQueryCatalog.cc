@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mme */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mme */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CMMEQueryPartC1EPKcS1_iii=0x0832ccd4 _ZN7CHBListI13CMMEQueryPartEC1Ev=0x085c0ee0 _ZN7CHBListI13CMMEQueryPartED1Ev=0x085c0f00 _ZN7CHBListI13CMMEQueryPartE7reserveEi=0x085c0fa4 _ZN7CHBListI13CMMEQueryPartE6appendERKS0_=0x085c2934 _ZN12CMMEQueryMapC1Ei=0x085c27dc _ZN12CMMEQueryMapD1Ev=0x085c1104 _ZN16CMMEQueryCatalogC2Ev=0x0832cb94 _ZN16CMMEQueryCatalogD2Ev=0x0832cbac _ZN25CPAddressbookQueryCatalogC1Ev=0x085c2e24 _ZN25CPAddressbookQueryCatalogD1Ev=0x085c1bcc _ZN25CPAddressbookQueryCatalogD0Ev=0x085c111c _ZTV25CPAddressbookQueryCatalog=0x0957c84c _ZdlPv=0x0807e414 */
 #include "CPAddressbookQueryCatalog.h"
 

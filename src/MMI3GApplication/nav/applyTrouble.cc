@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav -fno-rerun-cse-after-loop */
 #include "scoutError.h"
 
 extern const char s_troubleError[] __asm__("s_09426e5c");

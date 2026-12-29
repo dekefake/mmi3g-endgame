@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN15CGResourceEventC1EP13CGHydraServer=0x080b3dde _ZN15CGResourceEventD1Ev=0x080b3de6 _ZN12CGLayerEventC1EP13CGHydraServer=0x080b5004 _ZN12CGLayerEventD1Ev=0x080b500c _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN7CHBListI11CGLayerInfoEixEi=0x080b034c _ZN7CHBListI11CGLayerInfoE6resizeEiRKS0_=0x080b151c */
 #include "CGHydraServer.h"
 #include "CGFileResource.h"

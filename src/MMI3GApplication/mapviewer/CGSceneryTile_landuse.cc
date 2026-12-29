@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: floorf=0x0804cde4 ceilf=0x0804c594 __fpscr_values=0x09a61230 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN17CGSceneryOutlinesC1Ev=0x0936bbcc _ZN17CGSceneryOutlinesD1Ev=0x0936baf4 _ZN12CGSceneryBoxC1Ev=0x093c6244  _ZN13CGSceneryAreaC1Ev=0x080bbd60 _ZN15CGSceneryLevelsC1Ev=0x0936b000 _ZN15CGSceneryLevelsD1Ev=0x0936b1ac _ZN7CHBListIiE6insertEiiPKi=0x0936cce4 _ZN7CHBListIiEixEi=0x0936be5c _ZN7CHBListI14CGSceneryImageE6insertEiiPKS0_=0x0936ce68 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CGSceneryTile.h"

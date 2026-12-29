@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
 /* asmtree-syms: memcpy=0x08049910 __movstrSI12_i4=0x0804d180 _ZN14CISLitLocationC1Ev=0x0822c3c6 _ZN14CISLitLocationC1Eit=0x08c9e3b0 _ZN15CISLitPathEntryC1Ev=0x08cc73a0 _ZN17CISLitReaderStateC1Ev=0x08cc73ac _ZN17CISLitBlockHeaderC1Ev=0x08ccf690 _ZN12CISLitReaderC2Ev=0x08cd0698 _ZN12CISLitCursorC1Ev=0x08cc71b4 _ZN17CISLitBlockReaderC2Ev=0x08ccf6a4 */
 #include "CISLitReader.h"
 

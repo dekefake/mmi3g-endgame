@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN17CGPointerListBaseD2Ev=0x0805f374 _ZN23CGResourceAdministratorC2EP13CGHydraServer=0x080b3f58 _ZN23CGResourceAdministratorD2Ev=0x080b3f68 _ZN23CGResourceAdministratorD1Ev=0x080b3f78 _ZN23CGResourceAdministratorD0Ev=0x080b3f88 _ZN27CGFileResourceAdministratorC1EP13CGHydraServer=0x080b1db4 _ZN27CGFileResourceAdministratorD1Ev=0x080b1d78 _ZN27CGFileResourceAdministratorD0Ev=0x080b1d34 _ZTV23CGResourceAdministrator=0x093ddcdc _ZTV27CGFileResourceAdministrator=0x093dc7c4 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZdlPv=0x0807e414 */
 #include "CGFileResourceAdministrator.h"
 #include "CGFileResource.h"

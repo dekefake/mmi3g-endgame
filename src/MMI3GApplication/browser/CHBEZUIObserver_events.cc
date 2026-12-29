@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN18CBrowserButtonDataC1EiiiRK9CHBStringii=0x083a3828 _ZN18CBrowserButtonDataD1Ev=0x083a3858 _ZN20CBrowserFocusElementC1ERKiS1_S1_S1_S1_S1_RK9CHBStringS1_=0x083a4b70 _ZN20CBrowserFocusElementD1Ev=0x083a4bb4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1EPKcj=0x08078018 _ZN9CHBStringD1Ev=0x08077774 memcpy=0x08049910 */
 #define CHBSTRING_SIZED_CTOR
 #include "CHBEZWorkerThread.h"

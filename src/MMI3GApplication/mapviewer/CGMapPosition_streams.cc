@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _ZN11CGMapCameraC1Ev=0x08d30aa4 _ZN17CGMapMeasurePointC1ERK13CGMapPosition=0x08d30bc0 _ZN17CGMapMeasurePointC1ERK10CGMapPoint=0x08d30c50 */
 #include "CGMapViewerApp.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _Z18pthread_mutex_lockPi=0x0804c770 _Z20pthread_mutex_unlockPi=0x0804bd28 _ZN20CGMapObjectSelectionC1Ev=0x08d32a78 _ZN20CGMapObjectSelectionC1ERKS_=0x08d328bc _ZN12CGMapObjectsD1Ev=0x081117ac _ZN17CGMapRenderTargetC1Ev=0x08d0678c _ZN16CGMapDrawContextC1Ei=0x092ad128 _ZN16CGMapDrawContextD1Ev=0x092ad444 */
 #include "CGMapView.h"
 

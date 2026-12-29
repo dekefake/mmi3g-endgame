@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12Ctemicscpapi4sendEP9GCFStructP17CtemicscpCallback=0x089eb9f4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 _ZN12CtemicscpapiC2EPKc=0x089eab48 _ZN12CtemicscpapiD2Ev=0x089ec67c _ZN14CtemicscpMutexC1Eii=0x08084800 _ZN14CtemicscpMutexD1Ev=0x08084844 _ZTV17CtemicBthsCtrlApi=0x0996ddcc _ZN17CtemicBthsCtrlApiC1EPKcS1_S1_=0x08fd04e4 _ZN17CtemicBthsCtrlApiD1Ev=0x08fd05f4 _ZN17CtemicBthsCtrlApiD0Ev=0x08fd06c4 */
 #include "CtemicBthsCtrlApi.h"
 

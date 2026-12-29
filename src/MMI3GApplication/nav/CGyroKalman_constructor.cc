@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: __fpscr_values=0x09a61230 memset=0x0804b7cc __assert=0x0804cd20 _ZN7CKalmanILi6EEC2Ev=0x0937b79c _ZN10CSensorSumC1Ef=0x0937b278 _ZN17CISGyroBiasKalmanC1Ev=0x0937a514 _ZN20CSensorInitialValuesC1Ev=0x0937b868 _ZTV11CGyroKalman=0x09a1b80c _ZN11CGyroKalmanC1Ev=0x0937b8ac */
 #include "CGyroKalman.h"
 

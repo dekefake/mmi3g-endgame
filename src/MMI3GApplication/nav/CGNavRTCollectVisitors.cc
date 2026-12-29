@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN18CGNavRTCollectWays5visitEP11CGNavRTNode=0x08d87354 _ZN20CGNavRTCollectBlocks5visitEP11CGNavRTNode=0x08d871a4 _ZN20CGNavRTCollectRoutes5visitEP11CGNavRTNode=0x08d873c8 _ZN20CGNavRTCollectTrails5visitEP11CGNavRTNode=0x08d87274 _ZN22CGNavRTCollectPrevious5visitEP11CGNavRTNode=0x08d87004 _ZN24CGNavRTCollectLevel3List11visitLevel3EP11CGNavRTNode=0x08d86e24 _ZN24CGNavRTCollectLevelXList11visitLevelXEP11CGNavRTNode=0x08d86d74 _ZN25CGNavRTCollectGuidedTours5visitEP11CGNavRTNode=0x08d86f24 _ZN26CGNavRTCollectAlternatives5visitEP11CGNavRTNode=0x08d870d4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 */
 #include "CGNavRTVisitors.h"
 

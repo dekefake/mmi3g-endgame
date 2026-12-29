@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN20CManoeuvreDescriptorC1ERKS_=0x0833ff3c _ZN20CManoeuvreDescriptorD1Ev=0x0833fb48 _ZN18CManoeuvreDistanceC1ERKS_=0x08345560 _ZN18CManoeuvreDistanceD1Ev=0x0834557e _ZN10SGPositionC1Ev=0x08340410 _ZN10SGPositionC1ERKS_=0x08340424 _ZN10SGPositionC1ERKiS1_=0x080c0750 _ZN10SGPositionD1Ev=0x0834043a _ZN18CAlternativeRoutesC1Ev=0x0856a2c4 _ZN18CAlternativeRoutesC1ERK13CNavRouteData=0x0856bbd0 */
 #include "MapPresCtrl.h"
 

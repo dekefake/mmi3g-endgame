@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN12CManeuverWayC1Ev=0x08227294 _ZN13CManeuverTextC1Ev=0x082202fc _ZN13CManeuverTurnC1Ev=0x08213d3c _ZN13CManeuverWaysC1Ev=0x0820e580 _ZN14CManeuverPointC1Ev=0x0820827c _ZN14CManeuverRoadsC1Ev=0x08209a08 _ZN14CManeuverSignsC1Ev=0x08229710 _ZN9CManeuverC1ERK13CManeuverTurn=0x082227f8 _ZN9CManeuverC2ERK13CManeuverTurn=0x082228d4 _ZTV9CManeuver=0x09422b08 memcpy=0x08049910 */
 #pragma interface
 #include "CManeuver.h"

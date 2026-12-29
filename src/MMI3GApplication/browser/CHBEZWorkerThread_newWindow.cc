@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CBrowserErrorDataC1ERKii=0x083a54fc _ZN17CBrowserErrorDataD1Ev=0x083a5510 _ZN26CBrowserHistoryClearedDataC1Ev=0x083a5b5c _ZN26CBrowserHistoryClearedDataD1Ev=0x083a5b6a _ZN24CBrowserCacheDeletedDataC1Ev=0x083a59e8 _ZN24CBrowserCacheDeletedDataD1Ev=0x083a59f6 _ZN16CBrowserLoadDataC1ERKiS1_=0x083a40d4 _ZN16CBrowserLoadDataD1Ev=0x083a40ea _ZN17CBrowserPanelDataC1ERKi=0x083a46ec _ZN17CBrowserPanelDataD1Ev=0x083a46fe _ZN22CBrowserWindowSettingsD1Ev=0x08f668f4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBEZWorkerThread.h"
 

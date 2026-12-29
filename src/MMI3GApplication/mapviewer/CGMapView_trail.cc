@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN16CGMapTrailMarkerC1Ev=0x08d31374 _ZN16CGMapTrailMarkerC1Eiii=0x08d3138c _ZN7CHBListI16CGMapTrailMarkerE6resizeEiRKS0_=0x08d383e4 _ZN7CHBListI16CGMapTrailMarkerE7reserveEi=0x08d38344 _ZN7CHBListI16CGMapTrailMarkerE6insertEiiPKS0_=0x08d38464 _ZN7CHBListI11CGMapObjectEC1Ev=0x08d36f84 _ZN7CHBListI11CGMapObjectED1Ev=0x08d36fa4 _ZN7CHBListI11CGMapObjectEixEi=0x08d36ff8 _ZNK7CHBListIdEixEi=0x08d35678 */
 #include "CGMapView.h"
 #include "CHBTrace.h"

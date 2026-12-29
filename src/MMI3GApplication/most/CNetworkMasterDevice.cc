@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN17CMostRegistryLockD1Ev=0x08075598 _Znwj=0x0807e738 _ZN20CNetworkMasterDeviceC1EhiiPvS0_=0x09210fbc _ZN14CMostSubsystemC2EhiiPvi=0x08de690c _ZTV20CNetworkMasterDevice=0x099e26a0 _ZN17CMMIStatePropertyC1Ev=0x0921078c _ZN20CSystemStatePropertyC1Ev=0x0921091c _ZN22CShutDownStatePropertyC1Ev=0x09210aac _ZN18CDiagnosisPropertyC1Ev=0x09210c3c */
 #include "CMostFblockRegistry.h"
 

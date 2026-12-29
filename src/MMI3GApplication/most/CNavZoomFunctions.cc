@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN16CMostPropertyCtlC2Ev=0x080ab738 _ZN10CHBParaTagC1EiRK10CMostRange=0x0809cc98 _ZN14CMostULongItemC1EiRK10CMostRange=0x0809cf20 _ZN13CMostLongItemC1EiRK10CMostRange=0x0809cdf4 _ZTV21CNavZoomStartFunction=0x0985f064 _ZN21CNavZoomStartFunctionC1Ev=0x08e095a4 _ZN18CMostValuePropertyC2Ev=0x08098884 _ZN11CMostSourceC1EiRK10CMostRange=0x0809ca50 _ZTV15CNavFunctione21=0x0985f174 _ZN15CNavFunctione21C1Ev=0x08e09bd0 _ZN15CMostStringItemC1Ei=0x0809b8c0 _ZTV20CNavZoomStopFunction=0x0985f1ec _ZN20CNavZoomStopFunctionC1Ev=0x08e0a084 _ZTV21CNavZoomImageFunction=0x0985f284 _ZN21CNavZoomImageFunctionC1Ev=0x08e0a768 */
 #include "CNavZoomFunctions.h"
 

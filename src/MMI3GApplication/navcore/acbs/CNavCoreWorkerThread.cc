@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CNavCoreWorkerThreadC2Ev=0x08e88824 _ZN20CNavCoreWorkerThreadD0Ev=0x08e888fc _ZN20CNavCoreWorkerThreadD1Ev=0x08e889a0 _ZN20CNavCoreWorkerThreadD2Ev=0x08e88a38 _ZTV20CNavCoreWorkerThread=0x09875f08 _ZN13CHBWorkerBaseC2Ev=0x08c78120 _ZN13CHBWorkerBaseD2Ev=0x08c7817c _ZN14CHBThreadLocalI20CNavCoreWorkerThreadE3setERKPS0_=0x08063b48 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBMutexC1Ev=0x08081b74 _ZN8CHBMutexD1Ev=0x08081b8c _ZdlPv=0x0807e414 memcpy=0x08049910 */
 #pragma interface
 #include "CHBWorkerThread.h"

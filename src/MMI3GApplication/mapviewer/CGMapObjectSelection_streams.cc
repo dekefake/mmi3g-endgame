@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _ZNK7CHBListI12CGMapPoiInfoEixEi=0x08114430 _ZN7CHBListI12CGMapPoiInfoE6insertEiiPKS0_=0x08120480 _ZN12CGMapPoiInfoC1Ev=0x08114978 _ZN12CGMapPoiInfoD1Ev=0x08110c84 _ZN7CHBListI12CGMapPoiInfoEaSERKS1_=0x08d32818 _ZN7CHBListI16CGMapObjectStateE6insertEiiPKS0_=0x08124450 */
 #include "CGMapPosInfoCollector.h"
 

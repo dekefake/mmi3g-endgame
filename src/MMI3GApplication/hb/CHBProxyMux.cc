@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CHBFormatStringC1EPKcz=0x0806dd60 _ZN15CHBFormatStringD1Ev=0x0806da00 _ZN12CHBProxyBaseD2Ev=0x080724fc _ZN20CHBComponentRegistryD1Ev=0x0806d81c _ZN12CHBProxyListD1Ev=0x0805f374 _ZN17CHBProxyIndexListD1Ev=0x080714fc _ZN13CHBProxyIndexC1ERK16CHBThreadAddressi=0x080710a8 _ZN16CHBThreadAddressC1Eii=0x08072668 _ZN16CHBThreadAddressC1ERKS_=0x08072692 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZTV11CHBProxyMux=0x093cb008 _ZN11CHBProxyMuxD1Ev=0x080715b8 _ZN11CHBProxyMuxD0Ev=0x08071538 */
 #pragma interface
 #include "CHBString.h"

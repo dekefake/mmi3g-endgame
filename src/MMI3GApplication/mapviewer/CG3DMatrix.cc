@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __fpscr_values=0x09a61230 memset=0x0804b7cc _FSin=0x0804a10c printf=0x08048fc4 _ZN9CHBStringD1Ev=0x08077774 _ZN10CG3DMatrixC1Ev=0x093c6644 _ZN10CG3DMatrixC1ERKS_=0x093c63b0 */
 #include "CG3DMatrix.h"
 #include "CHBString.h"

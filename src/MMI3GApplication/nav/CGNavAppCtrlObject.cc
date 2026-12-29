@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN13CNavAppObjectD2Ev=0x080753b4 _ZN11CNavAppStubD2Ev=0x0816ddfc _ZN21CNavAppDeviceListenerD2Ev=0x08108b10 _ZN23CNavAppStateMachineListD1Ev=0x0805f374 _ZTV18CGNavAppCtrlObject=0x093ec354 _ZN18CGNavAppCtrlObjectD1Ev=0x08130ff4 _ZN18CGNavAppCtrlObjectD0Ev=0x08130f64 _ZdlPv=0x0807e414 _ZN18CGNavAppCtrlObjectC1EP20CNavAppConfiguration=0x08133308 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN23CNavAppStateMachineListC1Ev=0x0813118c _ZN13CNavAppObjectC2Ev=0x08075388 _ZN11CNavAppStubC2Ev=0x0816f814 _ZN21CNavAppDeviceListenerC2Ev=0x08108aec */
 #include "CGNavAppCtrlObject.h"
 

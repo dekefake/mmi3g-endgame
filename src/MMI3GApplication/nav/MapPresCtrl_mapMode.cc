@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: atexit=0x0804bfac __sdivsi3_i4=0x08048e3c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CRouteStyleListC1Ev=0x08110bac _ZN15CRouteStyleListD1Ev=0x08111b44 _ZN11CRouteStyleC1Ev=0x08d669cc _ZN7SGPointC1Eii=0x08d66366 _ZN7SGPointC1ERKS_=0x0856026a _ZZN11MapPresCtrl14requestSetModeERKiE16savedCarPosition=0x09ce073c _ZGVZN11MapPresCtrl14requestSetModeERKiE16savedCarPosition=0x09ce0734 __tcf_0=0x0856108c */
 #include "MapPresCtrl.h"
 

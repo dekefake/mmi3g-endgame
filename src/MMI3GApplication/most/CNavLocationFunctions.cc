@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN16CMostPropertyCtlC2Ev=0x080ab738 _ZN14CMostULongItemC1EiRK10CMostRange=0x0809cf20 _ZN13CMostLongItemC1EiRK10CMostRange=0x0809cdf4 _ZN11CMostSourceC1EiRK10CMostRange=0x0809ca50 _ZN10CHBParaTagC1EiRK10CMostRange=0x0809cc98 _ZTV15CNavFunction722=0x09861284 _ZN15CNavFunction722C1Ev=0x08e17784 _ZN15CMostStringItemC1Ei=0x0809b8c0 _ZTV15CNavFunction723=0x0986131c _ZN15CNavFunction723C1Ev=0x08e17b3c _ZTV15CNavFunction741=0x098613b4 _ZN15CNavFunction741C1Ev=0x08e17db4 _ZN18CMostTriggerMethodC2Ev=0x0923fc00 _ZTV15CNavFunction742=0x0986144c _ZN15CNavFunction742C1Ev=0x08e17fd0 */
 #include "CNavLocationFunctions.h"
 

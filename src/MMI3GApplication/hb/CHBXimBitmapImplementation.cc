@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fcheck-new -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZNK14CHBCreatorListIPFP14CHBAlphaStreamP26CHBXimBitmapImplementationS1_EE2atEi=0x0806baf8 _ZN20CHBMaskedAlphaStreamC1EP14CHBAlphaStream=0x09242b94 memset=0x0804b7cc _ZNK14CHBCreatorListIPFP14CHBAlphaStreamP26CHBXimBitmapImplementationEE2atEi=0x0806baf8 _ZNK14CHBCreatorListIPFP14CHBColorStreamP26CHBXimBitmapImplementationEE2atEi=0x0806baf8 _ZN23CHBBitmapImplementationC2Ev=0x08c83810 _ZN23CHBBitmapImplementationC2ERKS_=0x08c83878 _ZTV26CHBXimBitmapImplementation=0x099f0258 _ZN26CHBXimBitmapImplementationC1ERKS_=0x09242c04 _ZN26CHBXimBitmapImplementationC1ERK12CHBXimHeader=0x09242f94 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZN17CHBMutexSemaphore4lockEv=0x0807c6b4 _ZN17CHBMutexSemaphore6unlockEv=0x0807c6cc */
 #include "CHBXimBitmapImplementation.h"
 #include "CHBTrace.h"

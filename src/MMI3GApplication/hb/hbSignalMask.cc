@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: sigemptyset=0x08049184 sigaddset=0x0804a208 SignalProcmask=0x08049ce4 sigismember=0x0804c230 SignalProcmask_r=0x0804c8f8 */
 struct sigset_t {
     int m_bits[2];

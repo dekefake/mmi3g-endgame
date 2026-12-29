@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
 /* asmtree-syms: _ZTV15CGMapRGSStyleDB=0x0983992c _ZN15CGMapRGSStyleDBC2EP18CGMapStyleProviderPKc=0x08d55838 _ZN11CIconFinderC1EP12CIconLibrary=0x08d1c404 _ZN8CIconKeyC1Ei=0x08d1c1c8 _ZN14CGMapSignFontsC1Ev=0x08d04404 _ZN9CGMapRectC1ERK14CGMapRectPointS2_=0x080bc2a0 */
 #pragma interface
 

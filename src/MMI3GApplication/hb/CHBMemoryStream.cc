@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV15CHBMemoryStream=0x093d58a0 _ZN11CHBIOStreamC2Ev=0x08095a50 _ZN11CHBIOStreamD2Ev=0x08095a84 _ZN15CHBMemoryStreamC1Ej=0x0807dc60 _ZN15CHBMemoryStreamC2Ej=0x0807dcb4 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamC2Ev=0x0807dd58 _ZN18CHBSharedBufferRefC1EP15CHBSharedBuffer=0x0807d398 */
 #pragma interface
 

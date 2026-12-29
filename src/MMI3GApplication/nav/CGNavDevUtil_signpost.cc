@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN12CNavTripItemC1Ev=0x08e394b8 _ZN12CNavTripItemD1Ev=0x08e393e8 _ZN13CNavSignpostsC1Ei=0x08e34118 _ZN13CNavSignpostsD1Ev=0x08e34290 _ZN14CGSignPostInfoC1Ev=0x08340e70 _ZN14CGSignPostInfoD1Ev=0x08052a70 _ZN15CGSignpostEntryC1EiRK9CHBString=0x08340b54 _ZN16CNavTripItemDataC1ERKS_=0x08e3ef74 _ZN16CNavTripItemDataD1Ev=0x08e3ed6c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 */
 #include "CNavSectionInfo.h"
 

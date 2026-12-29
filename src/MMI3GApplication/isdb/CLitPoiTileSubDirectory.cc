@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fomit-frame-pointer -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
 /* asmtree-syms: strcpy=0x08048cd0 _ZN11CHeapObjectC2EhP22CHeapObjectBasePointer=0x080b6a3c _ZN11CHeapObjectD2Ev=0x080b6b00 _ZN22CHeapObjectBasePointerC1Ev=0x080b8be0 _ZN22CHeapObjectBasePointerD1Ev=0x080b8bec _ZN18CLitPoiTilePointerC1Ev=0x08cdeea8 _ZN18CLitPoiTilePointerC1ER22CHeapObjectBasePointer=0x08cdeeb0 _ZN23CLitPoiTileSubDirectoryC1EP22CHeapObjectBasePointer=0x08cdf408 _ZN23CLitPoiTileSubDirectoryD1Ev=0x08cdf454 _ZN23CLitPoiTileSubDirectoryD0Ev=0x08cdf49c _ZTV23CLitPoiTileSubDirectory=0x09828608 */
 #include "CLitPoiTileSubDirectory.h"
 #include "CGnTrace.h"

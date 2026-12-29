@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memcpy=0x08049910 strcpy=0x08048cd0 strcmp=0x0804bcd4 strlen=0x0804cc08 strnicmp=0x0804c2bc */
 enum { LabelSize = 64, CurrentDisc = 0, StandardDisc = 1 };
 enum { MountFailed = -1, NoDisc = -20, InvalidArgument = -22, InvalidHandle = -101 };

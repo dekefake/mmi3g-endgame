@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memset=0x0804b7cc qsort=0x08049718 sprintf=0x0804bf58 _ZN13CHBThreadListC1ERK21CHBTimerServerEntries=0x080821b4 _ZN13CHBThreadListD1Ev=0x08082274 */
 extern "C" void *memset(void *to, int value, unsigned size);
 extern "C" void qsort(void *base, unsigned count, unsigned size, int (*compare)(const void *, const void *));

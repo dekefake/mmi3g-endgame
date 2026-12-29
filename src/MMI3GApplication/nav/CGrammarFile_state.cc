@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV12CGrammarFile=0x0986d5b8 _ZN12CGrammarFileD0Ev=0x08e5b768 _ZN12CGrammarFileD1Ev=0x08e5b730 _ZN16CGrammarFileBaseD2Ev=0x0809b45c _ZdlPv=0x0807e414 ferror=0x0804ae10 feof=0x08049be8 fclose=0x0804b98c _ZN12CGrammarNameC1ERKS_=0x08078b38 */
 #pragma interface
 

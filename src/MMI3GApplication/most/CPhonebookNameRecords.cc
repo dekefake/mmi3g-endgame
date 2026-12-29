@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 _ZN12CHBParaUByteC1EiPKv=0x0809ca50 _ZN13CHBParaUShortC1EiPKv=0x0809cc98 _ZN13CHBParaStringC1ERK9CHBStringiiiii=0x08c57028 _ZN21CPhonebookNameRecords16createParametersEP20CPhonebookNameRecord=0x090083d8 _ZN21CPhonebookNameRecords20initializeParametersEP20CPhonebookNameRecord=0x090084fc */
 #include "CPhonebookNameRecords.h"
 

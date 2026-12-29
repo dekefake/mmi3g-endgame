@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CFeatureNodeRefC1EP12CFeatureNode=0x08e5ac24 _ZN15CFeatureNodeRefD1Ev=0x08e5a73c _ZdlPv=0x0807e414 _ZN17CConstituentQueueD1Ev=0x08e5f200 _ZN17CConstituentNamesD1Ev=0x08e72778 _ZN21CConstituentTraversorD1Ev=0x08e5f544 _ZN17CConstituentStackD1Ev=0x08e5f464 _ZN18CConstituentStatesD1Ev=0x08e5f4fc */
 #include "grammarFeatures.h"
 

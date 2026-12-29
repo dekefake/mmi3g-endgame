@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN10CNodeQueueC1Ev=0x08e6ea90 _ZN10CIndexListC1Ev=0x0810f770 _ZN10CNodeStateC1EP7CFDNode=0x08e5b420 _ZN10CNodeStateD1Ev=0x08e6ee88 _ZN16CFDGraphIteratorC1EP7CFDNode=0x08e6ece8 */
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 void hbFail(int line, const char *file, const char *text) __asm__("FUN_0807eea8");

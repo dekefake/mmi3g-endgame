@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN11CGNavRTNode11removeChildEPS_=0x08d87ba0 _ZN11CGNavRTNode12removeChildsEv=0x08d87c70 _ZN11CGNavRTNode8addChildEPS_=0x08d87fe0 _ZN11CGNavRTNodeD0Ev=0x08d87d58 _ZN11CGNavRTNodeD1Ev=0x08d87e38 _ZN11CGNavRTNodeD2Ev=0x08d87f0c _ZN14CGRouteSegmentD1Ev=0x0833b30c _ZN15CGNavRTNodeListD1Ev=0x0805f374 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZNK11CGNavRTNode10childLevelEv=0x08d879b0 _ZNK11CGNavRTNode8toStringEv=0x08d879e8 _ZTV11CGNavRTNode=0x09845ca0 _ZdlPv=0x0807e414 */
 #include "CGNavRTVisitors.h"
 

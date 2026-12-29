@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c memcpy=0x08049910 memset=0x0804b7cc _ZN18CDiagDataBlockListC1Ei=0x08fd9b38 _ZN15CDiagBufferListC1Ei=0x08fd9b78 _ZN15CDiagDataBlocksC1Ei=0x08fd9ba8 _ZN15CDiagDataBlocksC1EiPKh=0x08fd9bec _ZN15CDiagDataBlocksC1EPK15CDiagParameters=0x08fda744 _ZN14CDiagByteOrderC1E14EDiagByteOrder=0x086f169c */
 #include "CDiagDataBlocks.h"
 #include "diagLog.h"

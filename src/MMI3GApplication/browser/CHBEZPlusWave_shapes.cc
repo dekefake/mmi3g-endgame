@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c gf_context_disable_clipping=0x0804afec gf_context_set_clipping=0x08049750 gf_context_set_fgcolor=0x08048f54 gf_context_set_penwidth=0x0804cfa4 gf_draw_begin=0x08049dc4 gf_draw_end=0x0804ca10 gf_draw_flush=0x08048f1c gf_draw_poly_fill=0x08049c58 gf_draw_polyline=0x0804b094 gf_draw_rect=0x08049a98 */
 #define CHBSTRING_SIZED_CTOR
 #include "CHBEZWorkerThread.h"

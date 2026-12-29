@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-implicit-templates -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-implicit-templates -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __fpscr_values=0x09a61230 _ZN7CHBListI12CScreenPointEC1Ev=0x08d12aa8 _ZN7CHBListI12CScreenPointED1Ev=0x08d12e04 _ZN7CHBListI12CScreenPointE6insertEiiPKS0_=0x08d16108 _ZN7CHBListI12CScreenPointEixEi=0x08d136b0 _ZN7CHBListI12CScreenPointE6removeEii=0x09256d38 _ZN11CGLevelAreaC1ERKjRK7CHBListI12CScreenPointE=0x08d149a0 _ZN11CGLevelAreaC1Ev=0x08d1512c _ZN11CGLevelAreaD1Ev=0x08d131f8 _ZN13CGScaledPointC1ERKS_=0x09255f98 _ZN13CGScaledPointD1Ev=0x08d35c90 _ZN7CHBListI11CGLevelAreaE6resizeEiRKS0_=0x09257338 _ZN7CHBListI11CGLevelAreaE7reserveEi=0x09257268 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CHBList.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: __fpscr_values=0x09a61230 memset=0x0804b7cc memcpy=0x08049910 absolute=0x08049f68 abs=0x0804cdac _FSin=0x0804a10c squareRoot=0x08049788 __sdivsi3_i4=0x08048e3c _ZThn652_N11CGyroKalman5clearEv=0x0937c854 _ZThn652_N11CGyroKalman4loadER17CSensorDataReader=0x0937c8a0 */
 #include "CSensorPhalanx.h"
 

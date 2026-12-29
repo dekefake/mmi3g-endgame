@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 /* asmtree-syms: _Znaj=0x0807e760 _ZN13CHBScalarListIcEC1ERKS0_=0x081d044c _Z10hbListCopyIcEvPT_PKS0_i=0x08065a68 _ZN13CHBScalarListIhEC1ERKS0_=0x08085a24 _Z10hbListCopyIhEvPT_PKS0_i=0x08065a68 _ZN13CHBScalarListIaEC1ERKS0_=0x084442e8 _Z10hbListCopyIaEvPT_PKS0_i=0x0832b538 _ZN13CHBScalarListIsEC1ERKS0_=0x0808aadc _Z10hbListCopyIsEvPT_PKS0_i=0x0806234c _ZN13CHBScalarListIfEC1ERKS0_=0x081129bc _Z10hbListCopyIfEvPT_PKS0_i=0x0811296c _ZN13CHBScalarListIdEC1ERKS0_=0x08d2c5d0 _Z10hbListCopyIdEvPT_PKS0_i=0x08124ec4 _ZN13CHBScalarListIdEC1Ev=0x08124b04 */
 struct CHBListSize {
     CHBListSize() : m_count(0), m_capacity(0) {}

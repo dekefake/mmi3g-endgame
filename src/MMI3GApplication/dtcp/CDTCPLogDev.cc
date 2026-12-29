@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV11CDTCPLogDev=0x099711f8 _ZN11CDTCPLogDevC1EtP15CHBEventHandler=0x08fe5b44 _ZN13CHBLogDevBaseC2EhhP15CHBEventHandler=0x08c6ed74 _ZN21CSyncDataInfoFunctionC1Ev=0x08fe418c _ZN16CDTCPFunction120C1Ev=0x08fe43a4 _ZN26CDTCPControlPacketFunctionC1Ev=0x08fe4670 _ZN19CDTCPStatusFunctionC1Ev=0x08fe4a50 _ZN25CDTCPCipherStatusFunctionC1Ev=0x08fe4e30 _ZN17CDTCPInfoFunctionC1Ev=0x08fe5134 _ZN16CDTCPFunction125C1Ev=0x08fe5404 */
 #include "CDTCPLogDev.h"
 

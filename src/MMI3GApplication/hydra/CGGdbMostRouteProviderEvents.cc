@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra -DCHBSTRING_INLINE_COMPARE_ASSIGN */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra -DCHBSTRING_INLINE_COMPARE_ASSIGN */
 /* asmtree-syms: _ZThn20_N22CGGdbMostRouteProvider12processEventEP13CHBTimerEvent=0x08c9b060 _ZN14CHeapReferenceD1Ev=0x08cc48ec _ZN14CHeapReferenceD2Ev=0x08cc48ec _ZN20CMostRouteDataStreamC1Ei=0x08defe44 _ZN20CMostRouteDataStreamD1Ev=0x08defea8 sprintf=0x0804bf58 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CMostTripTextC1Ev=0x08e394b8 _ZN13CMostTripTextD1Ev=0x08e393e8 _ZN17CMostTripCriteriaC1Ev=0x08e3a9fc _ZN17CMostTripCriteriaD1Ev=0x08e3aab0 _ZN16CMostTripRequestC1Ei=0x08e31f4c _ZN16CMostTripRequestD1Ev=0x08e322b0 */
 #include "CGGdbMostRouteProvider.h"
 

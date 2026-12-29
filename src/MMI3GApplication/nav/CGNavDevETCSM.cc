@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN10CNavGeoPosC1ERKiS1_=0x080c0750 _ZN13CGNavDevETCSMC1EP12CGNavDevCtrli=0x08d9d590 _ZN14CGNavDevValuesC1Ev=0x08106ef0 _ZN15CGNavDevIntListC1Ev=0x08073e7c _ZN15CGNavDevMachineC2ERK9CHBStringP12CGNavDevCtrl=0x08d847d8 _ZN17CGNavDevDetailGetC1EP23CGNavDevCommandListener=0x08d8e7ac _ZN20CGNavDevValueListGetC1EP25CGNavDevValueListListener=0x08da426c _ZN27CGNavDevAbbreviationRequestC1Ev=0x08d9c960 _ZN7CHBListI20CGNavDevAbbreviationEC1Ev=0x08d9cdac _ZN7CHBListI27CGNavDevAbbreviationRequestEC1Ev=0x08d9c9a0 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV13CGNavDevETCSM=0x0984b530 */
 #include "CGNavDevCtrl.h"
 #include "CGNavDevETCSM.h"

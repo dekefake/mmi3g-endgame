@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znaj=0x0807e760 _ZdaPv=0x0807e79c _ZN20CHBDmsPendingRequestC1Ev=0x08f5b638 _ZN7CHBListI20CHBDmsPendingRequestEC1Ei=0x08f5b8f0 _ZN7CHBListI20CHBDmsPendingRequestE6insertEiiPKS0_=0x08f5c538 _Z10hbListCopyI20CHBDmsPendingRequestEvPT_PKS1_i=0x08f5c4c8 __movstrSI12_i4=0x0804d180 */
 void *operator new[](__SIZE_TYPE__ size) throw();
 

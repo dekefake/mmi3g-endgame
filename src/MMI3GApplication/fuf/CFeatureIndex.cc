@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: _ZN12CFeaturePathC1ERK12CFeatureListt=0x08e780ac _ZN12CFeaturePathC1ERK12CFeatureList=0x08e7807c _ZN12CFeaturePathD1Ev=0x08e6e154 */
 extern const unsigned short invalidNodeMark __asm__("d_0986e7e0");
 

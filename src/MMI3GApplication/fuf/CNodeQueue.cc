@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/fuf */
 /* asmtree-syms: _ZN10CNodeQueueI12SBranchStateLi190EE6appendEPS0_=0x08e6eb58 _ZN10CNodeQueueI12SBranchStateLi190EE4takeEv=0x08e6eab4 _ZN10CNodeQueueI12SBranchPointLi190EE6appendEPS0_=0x08e6ef48 _ZN10CNodeQueueI12SBranchPointLi190EE4takeEv=0x08e6ee10 */
 int hbCheckFailed(int level, int line) __asm__("FUN_08c7b6ec");
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra */
 /* asmtree-syms: _ZN18CMostArrayPositionC1Ev=0x081b030c _ZN18CMostArrayPositionD1Ev=0x081b0388 _ZN15CMostColumnListC1Ei=0x081b5dbc _ZN15CMostColumnListD1Ev=0x0808588c _ZN7CHBListIhE6insertEiiPKh=0x080669f4 */
 #include "CGGdbMostRouteProvider.h"
 
