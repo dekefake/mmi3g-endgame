@@ -431,6 +431,7 @@
 80859160 100 src/NvDspCodecs/dtcp/bn/dtcp_library.c .const -o2 --symdebug:none
 808599e0 503 src/NvDspCodecs/sbc/sbc.c .const
 80859ef8 46f src/NvDspCodecs/dtcp/dtcp_task.c .const
+8085a628 64 src/NvDspCodecs/h264mp/bufapi_mp.c .const 4.32 -o2 -ml3 -mt
 8085aaf8 33d src/NvDspCodecs/wrappers/NvWrapper_MP3AudioEncoder.c .const
 8085ae38 2e3 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .const
 8085b168 287 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .const --symdebug:none -o2
@@ -499,6 +500,27 @@
 80901d80 71c src/NvDspCodecs/h264mp/sei_mp.c .text 4.32 -o2 -ml3 -mt
 809024a0 c0 src/NvDspCodecs/h264mp/ceil_log2_mp.c .text 4.32 -o2 -ml3 -mt
 80902560 788 src/NvDspCodecs/h264mp/vui_mp.c .text 4.32 -o2 -ml3 -mt
+80908d20 8 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_num_alloc 4.32 -o2 -ml3 -mt
+80908d28 e4 src/NvDspCodecs/h264mp/bufapi_mp.c .gap=_h264mp_bufapi_init 4.32 -o2 -ml3 -mt
+80908e0c 4 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_moved 4.32 -o2 -ml3 -mt
+80908e10 2c src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_free 4.32 -o2 -ml3 -mt
+80908e3c b8 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_version 4.32 -o2 -ml3 -mt
+80908ef4 4 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_deactivate 4.32 -o2 -ml3 -mt
+80908ef8 600 src/NvDspCodecs/h264mp/bufapi_mp.c .gap=_h264mp_bufapi_control 4.32 -o2 -ml3 -mt
+809094f8 3c src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_alloc 4.32 -o2 -ml3 -mt
+80909540 68 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_acquire 4.32 -o2 -ml3 -mt
+809095a8 c4 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_acquire_field 4.32 -o2 -ml3 -mt
+8090966c 98 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_release 4.32 -o2 -ml3 -mt
+80909704 c4 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_release_field 4.32 -o2 -ml3 -mt
+809097c8 184 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_init 4.32 -o2 -ml3 -mt
+8090994c 14 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_reset 4.32 -o2 -ml3 -mt
+80909960 c src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_count_acquired 4.32 -o2 -ml3 -mt
+8090996c 124 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_get_free 4.32 -o2 -ml3 -mt
+80909a90 114 src/NvDspCodecs/h264mp/buffer_manager_mp.c .gap=_h264mp_buffer_get_display 4.32 -o2 -ml3 -mt
+80909ba4 68 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_find_next 4.32 -o2 -ml3 -mt
+80909c0c 44 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_get 4.32 -o2 -ml3 -mt
+80909c50 58 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_state 4.32 -o2 -ml3 -mt
+80909ca8 d8 src/NvDspCodecs/h264mp/buffer_manager_mp.c .gap=_h264mp_buffer_get_display_field 4.32 -o2 -ml3 -mt
 8091fa60 3c4 src/NvDspCodecs/h264/dpb.c .gap=_h264bp_delete_gap_frm_sliding 4.32 -o2 -ml3 -mt -mi10
 8091fe24 3c0 src/NvDspCodecs/h264/dpb.c .gap=_h264bp_sliding_window 4.32 -o2 -ml3 -mt -mi10
 809201e4 388 src/NvDspCodecs/h264/dpb.c .text=_h264bp_do_mmco_for_gaps 4.32 -o2 -ml3 -mt -mi10
@@ -511,9 +533,31 @@
 80921020 214 src/NvDspCodecs/h264/dpb.c .gap=_h264bp_init_ref_bufs 4.32 -o2 -ml3 -mt -mi10
 80921234 2c4 src/NvDspCodecs/h264/dpb.c .text=_h264bp_delete_lt_node 4.32 -o2 -ml3 -mt -mi10
 809214f8 38c src/NvDspCodecs/h264/dpb.c .gap=_h264bp_delete_st_node_or_make_lt 4.32 -o2 -ml3 -mt -mi10
+80927480 8 src/NvDspCodecs/h264/bufapi.c .text=_h264bp_bufapi_num_alloc 4.32 -o2 -ml3 -mt -mi10
+80927488 118 src/NvDspCodecs/h264/bufapi.c .gap=_h264bp_bufapi_init 4.32 -o2 -ml3 -mt -mi10
+809275a0 4 src/NvDspCodecs/h264/bufapi.c .text=_h264bp_bufapi_moved 4.32 -o2 -ml3 -mt -mi10
+809275a4 2c src/NvDspCodecs/h264/bufapi.c .text=_h264bp_bufapi_free 4.32 -o2 -ml3 -mt -mi10
+809275d0 90 src/NvDspCodecs/h264/bufapi.c .text=_h264bp_bufapi_version 4.32 -o2 -ml3 -mt -mi10
+80927660 4 src/NvDspCodecs/h264/bufapi.c .text=_h264bp_bufapi_deactivate 4.32 -o2 -ml3 -mt -mi10
+80927664 574 src/NvDspCodecs/h264/bufapi.c .gap=_h264bp_bufapi_control 4.32 -o2 -ml3 -mt -mi10
+80927bd8 3c src/NvDspCodecs/h264/bufapi.c .text=_h264bp_bufapi_alloc 4.32 -o2 -ml3 -mt -mi10
+80927c20 68 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_acquire 4.32 -o2 -ml3 -mt -mi10
+80927c88 c4 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_acquire_field 4.32 -o2 -ml3 -mt -mi10
+80927d4c 7c src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_release 4.32 -o2 -ml3 -mt -mi10
+80927dc8 c4 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_release_field 4.32 -o2 -ml3 -mt -mi10
+80927e8c 214 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_init 4.32 -o2 -ml3 -mt -mi10
+809280a0 14 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_reset 4.32 -o2 -ml3 -mt -mi10
+809280b4 c src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_count_acquired 4.32 -o2 -ml3 -mt -mi10
+809280c0 120 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_get_free 4.32 -o2 -ml3 -mt -mi10
+809281e0 ec src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_get_display 4.32 -o2 -ml3 -mt -mi10
+809282cc 68 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_find_next 4.32 -o2 -ml3 -mt -mi10
+80928334 44 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_get 4.32 -o2 -ml3 -mt -mi10
+80928378 58 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_state 4.32 -o2 -ml3 -mt -mi10
+809283d0 f0 src/NvDspCodecs/h264/buffer_manager.c .gap=_h264bp_buffer_get_display_field 4.32 -o2 -ml3 -mt -mi10
 8092b580 71c src/NvDspCodecs/h264/sei.c .text 4.32 -o2 -ml3 -mt -mi10
 8092bca0 7c src/NvDspCodecs/h264/ceil_log2.c .text 4.32 -o2 -ml3 -mt -mi10
 8092bd20 790 src/NvDspCodecs/h264/vui.c .text 4.32 -o2 -ml3 -mt -mi10
+8092db38 64 src/NvDspCodecs/h264/bufapi.c .const 4.32 -o2 -ml3 -mt -mi10
 8099c120 b8 src/NvDspCodecs/h264/bitstream.c .gap=_h264bp_show_bits 4.32 -o2 -ml3 -mt -mi10
 8099c1d8 108 src/NvDspCodecs/h264/bitstream.c .gap=_h264bp_read_bits 4.32 -o2 -ml3 -mt -mi10
 8099c2e0 90 src/NvDspCodecs/h264/bitstream.c .text=_h264bp_read_bit 4.32 -o2 -ml3 -mt -mi10
