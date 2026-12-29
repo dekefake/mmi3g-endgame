@@ -76,11 +76,16 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 
 - Not all code is unoptimized. The sample rate converter is `-o2` without `-g` (`-o2 --symdebug:none` in the list: it cancels the build's
   `-g`), as are the SBC encoder (0x809a2c80), DTS (0x807a2820-0x807a43a0, 0x807a9260-0x807aaa80), the outer layer of WMV9 (0x807354c8-0x807376f4,
-  with data=far) and the DTCP library (0x807376f4-0x8074f680): functions tried in each match. `ac3dec_wrapper.c` and `NvMixer_AudioUtils.c` are `-o3`, which emits
+  with data=far) and the DTCP library (0x80737708-0x8074f680, probably one
+  `-o3` file): functions tried in each match. `ac3dec_wrapper.c` and `NvMixer_AudioUtils.c` are `-o3`, which emits
   functions in descending name order with callees pulled in front, so the names have to sort that way; `most_frames.c` is `-o2`.
 - `#pragma UNROLL(n)` and `MUST_ITERATE` steer loops, intrinsics stay visible. A size put in a local before an unrelated store, or a value
   loaded early and used late, shows in the registers.
 - Fields of different types get separate zero constants. Levels copied into locals before a loop avoid extra loop versions.
+- A local pointer to a nested struct (`WmvCoreIn *in = &wmv->in;`) changes base registers: fields addressed from one base are usually a
+  nested struct or an array. A pointer declared inside the outer loop fixes nested copy loops.
+- The compiler knows which registers a callee in the same file uses: compile a caller with its real callees above it.
+- `(int)p + 80` is `mvk`/`add`, `(char *)p + 80` is `addk`. The operand order of a product decides `mpylh` or `mpyhl`.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
 ### Parked
@@ -105,6 +110,9 @@ Words that differ of the function's length, best draft:
 | `src_filter_3ch`, `src_filter_5ch`, `src_filter_6ch` | 7 of 260 (an extra copy of `sum[1]`), 14 of 274 (setup before the loop), 6 of 313 (two register pairs swapped) |
 | 0x807974c0 (linear converter), `src_process` | 119 of 268 after about 120 forms; 137 of 261 in one draft. The converter's other functions wait for the whole file |
 | `mixer_mix_to_stereo` | registers and order of the level loads and alias checks. Its draft stays in `NvMixer_AudioUtils.c` at exactly the original length (one loop stores right before left): the file's other functions match only then |
+| `wmv_dma_init`, `wmv_dma_start_2d`, `wmv_copy_frame` | 10 of 213, 18 of 147 (registers swapped), 102 of 328 (row pointer updates) |
+| `wmv_control`, `wmv_process` | most: the image tests pointers with `cmpeq 0,ptr`, our code moves them to a predicate register. 60 forms and 50 option sets tried; `BN_uadd` in the DTCP library has the instruction and matches |
+| `wmv_alg_alloc`, `fn_80736e60` | 142 of 240, first 0xcc bytes match; 290 of 304 after two rounds. `wmv_error`, `wmv_alg_init`, `wmv_alg_num_alloc` and `wmv_dma_start` wait for the whole file (0x80735440-0x80737708) |
 | `main` | 4: `b4` and `b5` swapped between index and base in the guard-zone loop. Loop forms, element types, volatile and prototypes did not help |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 
