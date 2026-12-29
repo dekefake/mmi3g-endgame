@@ -131,6 +131,9 @@
 807a9774 50 src/NvDspCodecs/dts/dts_decoder.c .text=_dts_reset -o2 --symdebug:none -mt -mh
 807a97c4 8 src/NvDspCodecs/dts/dts_decoder.c .text=_dts_num_alloc -o2 --symdebug:none -mt -mh
 807a97cc 174 src/NvDspCodecs/dts/dts_decoder.c .text=_dts_huffman -o2 --symdebug:none -mt -mh
+807a9940 580 src/NvDspCodecs/dts/dts_decoder.c .gap=_dts_read_samples -o2 --symdebug:none -mt -mh
+807a9ec0 924 src/NvDspCodecs/dts/dts_decoder.c .gap=_dts_dequantize -o2 --symdebug:none -mt -mh
+807aa7e4 21c src/NvDspCodecs/dts/dts_decoder.c .text=_dts_decode_frame -o2 --symdebug:none -mt -mh
 807aaa00 80 src/NvDspCodecs/dts/dts_decoder.c .text=_dts_clear_history -o2 --symdebug:none -mt -mh
 807aaa80 1754 src/NvDspCodecs/monitor/test_decoder.c .text
 807ac1e0 1704 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .text
