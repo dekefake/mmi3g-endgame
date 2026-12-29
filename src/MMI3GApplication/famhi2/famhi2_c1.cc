@@ -1,4 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-delayed-branch */
+/* asmtree-syms:            _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 
 void d08c25610(void *) __asm__("FUN_08b03e10");
 void f08c25610(char *self) __asm__("FUN_08c25610");
