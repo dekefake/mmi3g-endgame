@@ -5,24 +5,26 @@
 #include <sys/socket.h>
 #include <unistd.h>
 #include "conn.h"
+
+int mc_nodelay;
 #include "mc_log.h"
 
-int conn_demux(conn_t *conn, char *data, int size) __asm__("FUN_08047ae0");
-int sender_start(conn_t *conn, int id, int flags) __asm__("FUN_08053600");
-int socket_enable_write(void *poll, int fd, int flags) __asm__("FUN_08056a00");
-void multicons_reset(multicons_t *mc, int level) __asm__("FUN_08047fc0");
-void multicons_set_level(conn_t *conn) __asm__("FUN_08047360");
-conn_socket_t *udp_socket_create(int port) __asm__("FUN_08059ae0");
-conn_socket_t *listener_create(int port, int (*accepted)(mc_config_t *, conn_socket_t *)) __asm__("FUN_08057d40");
-int socket_list_add(void *poll, conn_socket_t *sock) __asm__("FUN_08056300");
+int conn_demux(conn_t *conn, char *data, int size);
+int notify_channel(conn_t *conn, int id, int flags);
+int sloop_wr_check(void *poll, int fd, int flags);
+void multicons_set_state(multicons_t *mc, int level);
+void multicons_set_level(conn_t *conn);
+conn_socket_t *udp_socket_create(int port);
+conn_socket_t *listener_create(int port, int (*accepted)(mc_config_t *, conn_socket_t *));
+int sloop_add(void *poll, conn_socket_t *sock);
 
-int cb_receive(mc_config_t *config, conn_socket_t *sock) __asm__("FUN_0804abc0");
-unsigned int cb_timeout(mc_config_t *config, conn_socket_t *sock, unsigned int now) __asm__("FUN_0804ad40");
-int cb_closed(mc_config_t *config, conn_socket_t *sock) __asm__("FUN_0804ae60");
-int cb_activate(mc_config_t *config, conn_socket_t *sock) __asm__("FUN_0804af80");
-int cb_accepted(mc_config_t *config, conn_socket_t *sock) __asm__("FUN_0804b0e0");
-unsigned int cb_check_timeout(mc_config_t *config, unsigned int now) __asm__("FUN_0804b1e0");
-int conn_open_sockets(mc_config_t *config) __asm__("FUN_0804b360");
+int cb_receive(mc_config_t *config, conn_socket_t *sock);
+unsigned int cb_timeout(mc_config_t *config, conn_socket_t *sock, unsigned int now);
+int cb_closed(mc_config_t *config, conn_socket_t *sock);
+int cb_activate(mc_config_t *config, conn_socket_t *sock);
+int cb_accepted(mc_config_t *config, conn_socket_t *sock);
+unsigned int cb_check_timeout(mc_config_t *config, unsigned int now);
+int conn_open_sockets(mc_config_t *config);
 
 static inline int conn_open(conn_t *conn)
 {
@@ -83,7 +85,7 @@ unsigned int cb_timeout(mc_config_t *config, conn_socket_t *sock, unsigned int n
                 return 0;
             }
             if (elapsed > 3999) {
-                MC_DEBUG(0, 0x40000, "[%12d]\n[%12d]\n[%12d] %08x %02x %04x\n", now, last, elapsed, mc_signals, config->overrun,
+                MC_DEBUG(0, 0x40000, "[%12d]\n[%12d]\n[%12d] %08x %02x %04x\n", now, last, elapsed, event_flags, ((unsigned char *)config)[0x143],
                          conn->flags);
                 mc_print(0, "closing connection %s, receive timed out\n", conn->desc->name);
                 conn_close(conn, 0x800);
@@ -105,9 +107,9 @@ int cb_closed(mc_config_t *config, conn_socket_t *sock)
     ret = 0;
     if (conn == NULL)
         return ret;
-    while (conn_open(conn) && !mc_exiting)
+    while (conn_open(conn) && !g_terminating)
         delay(20);
-    pthread_mutex_lock(&mc_conn_mutex);
+    pthread_mutex_lock(&mc_state.mutex);
     if (conn->flags & 8)
         conn->flags = (conn->flags ^ 8) | 0x20;
     close(sock->fd);
@@ -119,7 +121,7 @@ int cb_closed(mc_config_t *config, conn_socket_t *sock)
     if (conn->flags & 0x400)
         conn->flags ^= 0x400;
     mc_print(0, "removed client, port %d\n", conn->port);
-    pthread_mutex_unlock(&mc_conn_mutex);
+    pthread_mutex_unlock(&mc_state.mutex);
     return 0;
 }
 
@@ -136,7 +138,7 @@ int cb_activate(mc_config_t *config, conn_socket_t *sock)
         sock->closed = cb_closed;
         conn->events = 0x6000;
         conn->flags |= 8;
-        sender_start(conn, conn->fc8, 0);
+        notify_channel(conn, conn->fc8, 0);
         sock->flags |= 2;
         conn->sock = sock;
         conn->events ^= 0x8000;
@@ -144,7 +146,7 @@ int cb_activate(mc_config_t *config, conn_socket_t *sock)
         mc_print(0, "connection established, port %d\n", conn->port);
     }
     if (conn->events & 0x1000)
-        socket_enable_write(conn->poll, sock->fd, 0);
+        sloop_wr_check(conn->poll, sock->fd, 0);
     MC_DEBUG(2, 0x80, "activ --- trigger, port %d ---  --  -   -\n", conn->port);
     conn_trigger(conn, conn->events & 0x1000);
     return 0;
@@ -204,7 +206,7 @@ unsigned int cb_check_timeout(mc_config_t *config, unsigned int now)
             if (now > config->conns[i]->close_time &&
                 config->conns[i]->startup_time <= now - config->conns[i]->close_time) {
                 config->conns[i]->flags ^= 0x20;
-                multicons_reset(config->conns[i]->multicons, config->conns[i]->desc->level);
+                multicons_set_state(config->conns[i]->multicons, config->conns[i]->desc->level);
                 multicons_set_level(config->conns[i]);
                 mc_print(0, "startup phase ending for %d\n", i);
             }
@@ -231,7 +233,7 @@ int conn_open_sockets(mc_config_t *config)
                 return -1;
             }
             conn->udp->conn = conn;
-            socket_list_add(config->poll, conn->udp);
+            sloop_add(config->poll, conn->udp);
         }
         if (conn->listener == NULL) {
             conn->listener = listener_create(conn->port, cb_accepted);
@@ -240,7 +242,7 @@ int conn_open_sockets(mc_config_t *config)
                 return -1;
             }
             conn->listener->conn = conn;
-            socket_list_add(config->poll, conn->listener);
+            sloop_add(config->poll, conn->listener);
         }
     }
     return i;

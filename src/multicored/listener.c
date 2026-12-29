@@ -29,18 +29,18 @@ typedef struct client_addr {
     int f18;
 } client_addr_t;
 
-struct sockaddr_in *sockaddr_inet(struct sockaddr *sa) __asm__("FUN_080555c0");
-int socket_list_add(void *poll, conn_socket_t *sock) __asm__("FUN_08056300");
-listener_t *listener_init(listener_t *l, int type, int port, int (*accepted)(mc_config_t *, conn_socket_t *)) __asm__("FUN_08057a00");
-conn_socket_t *listener_create(int port, int (*accepted)(mc_config_t *, conn_socket_t *)) __asm__("FUN_08057d40");
-int listener_receive(mc_config_t *config, conn_socket_t *sock) __asm__("FUN_08057600");
-int listener_activate(mc_config_t *config, conn_socket_t *sock) __asm__("FUN_08057a60");
-conn_socket_t *conn_socket_init(conn_socket_t *sock, unsigned char closing, int (*receive)(mc_config_t *, conn_socket_t *)) __asm__("FUN_08056060");
+struct sockaddr_in *sockaddr_inet(struct sockaddr *sa);
+int sloop_add(void *poll, conn_socket_t *sock);
+listener_t *listener_init(listener_t *l, int type, int port, int (*accepted)(mc_config_t *, conn_socket_t *));
+conn_socket_t *listener_create(int port, int (*accepted)(mc_config_t *, conn_socket_t *));
+int listener_receive(mc_config_t *config, conn_socket_t *sock);
+int listener_activate(mc_config_t *config, conn_socket_t *sock);
+conn_socket_t *conn_socket_init(conn_socket_t *sock, unsigned char closing, int (*receive)(mc_config_t *, conn_socket_t *));
 
 int listener_receive(mc_config_t *config, conn_socket_t *sock)
 {
     conn_t *conn = sock->conn;
-    addr_trace_t *trace = addr_traces;
+    addr_trace_t *trace = mc_net_traces;
     client_addr_t *client;
     conn_socket_t *new = NULL;
     conn_socket_t *dev;
@@ -64,7 +64,7 @@ int listener_receive(mc_config_t *config, conn_socket_t *sock)
     }
     new = NULL;
     if (conn->flags & 8) {
-        write(fd, buf, snprintf(buf, sizeof(buf), "%cImore than one client\n[%12d]\n[%12d]\n[%12d] %08x %02x %04x\n", 0xe5, now, conn->last_write, conn->last_receive, mc_signals, config->overrun, conn->flags));
+        write(fd, buf, snprintf(buf, sizeof(buf), "%cImore than one client\n[%12d]\n[%12d]\n[%12d] %08x %02x %04x\n", 0xe5, now, conn->last_write, conn->last_receive, event_flags, ((unsigned char *)config)[0x143], conn->flags));
         if ((conn->flags & 0xc00) == 0x800)
             delay(100);
         dev = conn->sock;
@@ -104,7 +104,7 @@ int listener_receive(mc_config_t *config, conn_socket_t *sock)
         new->conn = conn;
         ((listener_t *)sock->priv)->accepted(config, new);
         new->flags |= 1;
-        socket_list_add(config, new);
+        sloop_add(config, new);
         MC_DEBUG(2, 0x20, "0x%08x: client 0x%08x, fd=%d, type %02x added (cbs 0x%08x 0x%08x 0x%08x) conn 0x%08x multi 0x%08x\n",
                  sock, new, new->fd, (unsigned char)new->closing, new->receive, new->closed, new->activate, new->conn, new->conn->multicons);
     } else {
@@ -133,32 +133,13 @@ listener_t *listener_init(listener_t *l, int type, int port, int (*accepted)(mc_
     return p;
 }
 
-conn_socket_t *listener_create(int port, int (*accepted)(mc_config_t *, conn_socket_t *))
-{
-    listener_t *l;
-    conn_socket_t *sock;
-
-    l = listener_init(NULL, 1, port, accepted);
-    if (l == NULL)
-        return NULL;
-    sock = conn_socket_init(NULL, 1, listener_receive);
-    if (sock == NULL) {
-        free(l);
-        return NULL;
-    }
-    sock->closing = 0x10;
-    sock->priv = l;
-    sock->activate = listener_activate;
-    return sock;
-}
-
 int listener_activate(mc_config_t *config, conn_socket_t *sock)
 {
     struct sockaddr_in addr;
     int on = 1;
     struct protoent *proto;
 
-    if (mc_signals & 1) {
+    if (event_flags & 1) {
         proto = getprotobyname("tcp");
         if (proto == NULL) {
             MC_DEBUG(0, 4, "unable to get protocol entry\n");
@@ -190,4 +171,23 @@ int listener_activate(mc_config_t *config, conn_socket_t *sock)
         mc_print(0, "listener on port %d active, fd=%d\n", ((listener_t *)sock->priv)->port, sock->fd);
     }
     return 0;
+}
+
+conn_socket_t *listener_create(int port, int (*accepted)(mc_config_t *, conn_socket_t *))
+{
+    listener_t *l;
+    conn_socket_t *sock;
+
+    l = listener_init(NULL, 1, port, accepted);
+    if (l == NULL)
+        return NULL;
+    sock = conn_socket_init(NULL, 1, listener_receive);
+    if (sock == NULL) {
+        free(l);
+        return NULL;
+    }
+    sock->closing = 0x10;
+    sock->priv = l;
+    sock->activate = listener_activate;
+    return sock;
 }

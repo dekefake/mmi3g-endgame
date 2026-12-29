@@ -19,7 +19,7 @@ typedef struct inodes {
     int custom1;
 } inodes_t;
 
-file_attr_t *isodd_open(char *path, int sflag, file_attr_t *dir, int *err) __asm__("FUN_0804f600");
+file_attr_t *isodd_open(char *path, int sflag, file_attr_t *dir, int *err);
 
 file_attr_t *isodd_open(char *path, int sflag, file_attr_t *dir, int *err)
 {
@@ -73,7 +73,7 @@ file_attr_t *isodd_open(char *path, int sflag, file_attr_t *dir, int *err)
                     }
                     attr->conn = conn;
                     attr->attr.mount = dir->attr.mount;
-                    if (mc_scope & 0x200)
+                    if (mc_scope_bits & 0x200)
                         len += snprintf(buf + len, sizeof(buf) - len, "\tnew file \"%s\", ino %08x, mode %08o\n", name,
                                         (int)attr->attr.inode, attr->attr.mode);
                     if (depth == 1) {
@@ -102,19 +102,19 @@ file_attr_t *isodd_open(char *path, int sflag, file_attr_t *dir, int *err)
                         } else if (strcmp(name, "version") == 0) {
                             conn->fbc = attr->f60 = attr->attr.inode;
                             attr->attr.mode = S_IFREG | 0444;
-                            if (mc_scope & 0x200)
+                            if (mc_scope_bits & 0x200)
                                 snprintf(buf + len, sizeof(buf) - len, "\t(version file)");
                             break;
                         }
                     } else if (multi != 0) {
                         if (isalnum(*name) && name[1] == '\0') {
-                            if (mc_scope & 0x200)
+                            if (mc_scope_bits & 0x200)
                                 len += snprintf(buf + len, sizeof(buf) - len, "\t(Multiconsole file)");
                             if (*attr->name == 'D' || (*attr->name >= 'T' && *attr->name <= 'Z') ||
                                 *attr->name == 'L' || *attr->name == 'E' || *attr->name == 'R') {
                                 attr->f5c = 0x80;
                                 attr->attr.mode = S_IFREG;
-                                if (mc_scope & 0x200)
+                                if (mc_scope_bits & 0x200)
                                     len += snprintf(buf + len, sizeof(buf) - len, "\t(reserved file)");
                             } else {
                                 attr->attr.mode = S_IFREG | 0666;
@@ -133,7 +133,7 @@ file_attr_t *isodd_open(char *path, int sflag, file_attr_t *dir, int *err)
                                 inodes->st10 = attr->attr.inode;
                             else if (special == 0x59000000)
                                 inodes->custom = attr->attr.inode;
-                            if (mc_scope & 0x200)
+                            if (mc_scope_bits & 0x200)
                                 len += snprintf(buf + len, sizeof(buf) - len,
                                                 "\tis special dir file (0%08x), chid %08x, ino %08x\n", *attr->name,
                                                 attr->f60, (int)attr->attr.inode);
@@ -179,7 +179,7 @@ file_attr_t *isodd_open(char *path, int sflag, file_attr_t *dir, int *err)
                                 if (strcmp(name, "dbglvl") == 0) {
                                     inodes->dbglvl = attr->f60;
                                     attr->attr.mode = S_IFREG | 0444;
-                                    if (mc_scope & 0x200)
+                                    if (mc_scope_bits & 0x200)
                                         snprintf(buf + len, sizeof(buf) - len, "\t(dbglvl file)");
                                 } else if (strcmp(name, "multi") == 0) {
                                     if ((unsigned int)attr->attr.inode & 0x44000000) {
@@ -187,11 +187,11 @@ file_attr_t *isodd_open(char *path, int sflag, file_attr_t *dir, int *err)
                                         attr->f60 = attr->attr.inode;
                                     }
                                     inodes->multi = attr->f60;
-                                    if (mc_scope & 0x200)
+                                    if (mc_scope_bits & 0x200)
                                         snprintf(buf + len, sizeof(buf) - len, "\t(multi file)");
                                 } else if (strcmp(name, "intern_aclines") == 0) {
                                     inodes->aclines = attr->f60;
-                                    if (mc_scope & 0x200)
+                                    if (mc_scope_bits & 0x200)
                                         snprintf(buf + len, sizeof(buf) - len, "\t(acline file)");
                                 }
                             }

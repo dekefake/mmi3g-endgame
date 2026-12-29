@@ -2,24 +2,25 @@
 #include <pthread.h>
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
 #include "conn.h"
 #include "logfile.h"
 #include "mc_log.h"
 
-extern char *log_wanted __asm__("d_08060030");
-extern int log_size __asm__("d_08060034");
-extern int log_running __asm__("d_0806003c");
-extern unsigned short mc_config_flags __asm__("d_08060294");
+char *log_wanted;
+int log_bytes;
+int mc_log_split;
+int mc_log_enabled;
 
-int log_thread_start(void) __asm__("FUN_08042c80");
-buffer_t *log_first_buffer(conn_t *conn, int id) __asm__("FUN_08042d60");
-buffer_t *log_next_buffer(conn_t *conn, int id) __asm__("FUN_08042ee0");
-int log_move_old(logfile_t *log) __asm__("FUN_080430c0");
-int log_conn_end(logfile_t *log, int id, const char *reason) __asm__("FUN_080431e0");
-int log_check_conns(logfile_t *log, char *started) __asm__("FUN_08043320");
-int log_check_open(logfile_t *log) __asm__("FUN_08043460");
-void *log_loop(void *arg) __asm__("FUN_08043640");
-void clock_time_after(struct timespec *ts, unsigned int nsec) __asm__("FUN_080439a0");
+int log_thread_start(void);
+buffer_t *log_first_buffer(conn_t *conn, int id);
+buffer_t *log_next_buffer(conn_t *conn, int id);
+int log_move_old(logfile_t *log);
+int log_conn_end(logfile_t *log, int id, const char *reason);
+int log_check_conns(logfile_t *log, char *started);
+int log_check_open(logfile_t *log);
+void *log_loop(void *arg);
+void clock_time_after(struct timespec *ts, unsigned int nsec);
 
 int log_thread_start(void)
 {
@@ -29,10 +30,10 @@ int log_thread_start(void)
         mc_print(0, "can't initialize thread attr, exit ...\n");
         return -1;
     }
-    if (log_size == 0)
-        log_size = 0x7d000;
-    if (log_wanted != NULL && mc_config.log_thread == 0) {
-        if (pthread_create(&mc_config.log_thread, &attr, log_loop, &mc_config) != 0) {
+    if (log_bytes == 0)
+        log_bytes = 0x7d000;
+    if (log_wanted != NULL && mc_state.log_thread == 0) {
+        if (pthread_create(&mc_state.log_thread, &attr, log_loop, &mc_state) != 0) {
             mc_print(0, "can't start LogfileLoop, %s\n", strerror(errno));
             return -1;
         }
@@ -134,7 +135,7 @@ int log_move_old(logfile_t *log)
 
 int log_conn_end(logfile_t *log, int id, const char *reason)
 {
-    conn_t *conn = mc_config.conns[id];
+    conn_t *conn = mc_state.conns[id];
     int n = 0;
     unsigned int i;
 
@@ -145,13 +146,13 @@ int log_conn_end(logfile_t *log, int id, const char *reason)
         conn->flags |= 0x20;
         conn->close_time = mc_time_ms();
     }
-    for (i = 0; i < mc_config.nconns; i++) {
-        if (!(mc_config.conns[i]->flags & 2))
+    for (i = 0; i < mc_state.nconns; i++) {
+        if (!(mc_state.conns[i]->flags & 2))
             n++;
     }
-    if (n == mc_config.nconns)
-        log_running = 0;
-    conn_trigger(mc_config.conns[id], 1);
+    if (n == mc_state.nconns)
+        mc_log_enabled = 0;
+    conn_trigger(mc_state.conns[id], 1);
     mc_print(0, "Logging to file ended for connection %d at block %d: %s\n", id, log->block_no, reason);
     return 0;
 }
@@ -162,20 +163,20 @@ int log_check_conns(logfile_t *log, char *started)
     int n = 0;
 
     memset(started, 0, 4);
-    for (; i < mc_config.nconns; i++) {
-        if (mc_config.conns[i]->state != 1 && (mc_config.conns[i]->file_state & 2)) {
-            MC_DEBUG(2, 0x20000, "conn %d, flags %08x, curr %08x\n", i, mc_config.conns[i]->flags,
-                     mc_config.conns[i]->state);
-            if (!(mc_config.conns[i]->flags & 8)) {
-                mc_config.conns[i]->flags |= 2;
-                mc_config.conns[i]->state = 2;
+    for (; i < mc_state.nconns; i++) {
+        if (mc_state.conns[i]->state != 1 && (mc_state.conns[i]->file_state & 2)) {
+            MC_DEBUG(2, 0x20000, "conn %d, flags %08x, curr %08x\n", i, mc_state.conns[i]->flags,
+                     mc_state.conns[i]->state);
+            if (!(mc_state.conns[i]->flags & 8)) {
+                mc_state.conns[i]->flags |= 2;
+                mc_state.conns[i]->state = 2;
                 started[i] = 1;
-                if (log_running == 0) {
+                if (mc_log_enabled == 0) {
                     log_start(log);
-                    log_running = 1;
+                    mc_log_enabled = 1;
                 }
                 n++;
-            } else if (mc_config.conns[i]->state & 2) {
+            } else if (mc_state.conns[i]->state & 2) {
                 log_conn_end(log, i, "DIAG_CONN_SOCKET");
             }
         }
@@ -192,17 +193,17 @@ int log_check_open(logfile_t *log)
 
     if (log->flags & 0x1000000)
         return -1;
-    for (i = 0; i < mc_config.nconns; i++) {
-        if (mc_config.conns[i]->file_state & 2)
+    for (i = 0; i < mc_state.nconns; i++) {
+        if (mc_state.conns[i]->file_state & 2)
             active.n++;
     }
     if (log->fd < 0) {
         if (active.n != 0) {
-            if ((mc_config_flags & 0x4000) && ((log->flags >> 25) & 1) == 0)
+            if ((mc_state.flags & 0x4000) && ((log->flags >> 25) & 1) == 0)
                 return -1;
             if (log_wanted == NULL)
                 return -1;
-            if (log_open(log, log_wanted, log_size) < 0) {
+            if (log_open(log, log_wanted, log_bytes) < 0) {
                 if (log->flags & 0x2000000)
                     mc_print(0, "log_open FAILED\n");
                 return -1;
@@ -210,7 +211,7 @@ int log_check_open(logfile_t *log)
         }
     } else {
         if ((log->flags & 0x4000000) || active.n == 0) {
-            for (i = 0; i < mc_config.nconns; i++)
+            for (i = 0; i < mc_state.nconns; i++)
                 log_conn_end(log, i, "DIAG_CONN_FILE unset");
             log_write_block(log);
             log_index_write(log);
@@ -221,11 +222,102 @@ int log_check_open(logfile_t *log)
             return log->fd;
         }
     }
-    if (mc_config_flags & 0x4000) {
-        MC_DEBUG(2, 0x20000, "log is open, but waiting, flags %04x ...\n", mc_config_flags);
+    if (mc_state.flags & 0x4000) {
+        MC_DEBUG(2, 0x20000, "log is open, but waiting, flags %04x ...\n", mc_state.flags);
         return -1;
     }
     return log->fd;
+}
+
+void *log_loop(void *arg)
+{
+    logfile_t log;
+    char active[4];
+    unsigned int i = 0;
+    conn_t *conn;
+    int tries;
+    int n;
+    unsigned int now;
+    int ret;
+    buffer_t *buf;
+
+    mc_time_ms();
+    log_init(&log, 4);
+    mc_state.flags |= 2;
+    mc_log_enabled = 0;
+    while (!g_terminating) {
+        if (log_check_open(&log) < 0) {
+            delay(1000);
+            continue;
+        }
+        if (log_check_conns(&log, active) == 0) {
+            delay(1000);
+            continue;
+        }
+        for (i = 0; i < mc_state.nconns; i++) {
+            conn = mc_state.conns[i];
+            tries = 3;
+            now = mc_time_ms();
+            if ((g_feature_flags & 0x80) && now - log.stamp_time > 999) {
+                log.flags |= 0x100;
+                log.stamp_time = mc_time_ms();
+            }
+            do {
+                if (!active[i]) {
+                    log.sync[i] = 0;
+                    goto next;
+                }
+                goto fetch;
+lock:
+                ret = pthread_mutex_lock(&buf->mutex);
+                if (ret != 0) {
+                    mc_print(0, "pthread_mutex_lock() FAILED: %s\n", strerror(ret));
+                    log_write_block(&log);
+                    log_index_write(&log);
+                    log_close(&log);
+                    return NULL;
+                }
+                if (buf->used > 0)
+                    goto write;
+                goto idle;
+fetch:
+                if (!log.sync[i]) {
+                    buf = log_first_buffer(conn, i);
+                    log.sync[i] = 1;
+                } else {
+                    buf = log_next_buffer(conn, i);
+                }
+                if (buf == NULL)
+                    goto again;
+                goto lock;
+write:
+                n = log_write(&log, i, buf->data, buf->used);
+                if (n < 0) {
+                    i = 4;
+                    pthread_mutex_unlock(&buf->mutex);
+                    goto next;
+                }
+                buf->used = ret;
+                pthread_mutex_unlock(&buf->mutex);
+                MC_DEBUG(1, 0x20000, "LogfileLoop buff %03d, %04d bytes\n", buf->number, n);
+                goto next;
+idle:
+                pthread_mutex_unlock(&buf->mutex);
+                delay(200);
+again:
+                __asm__("" : : "X"(n), "X"(n), "X"(ret));
+                tries--;
+            } while (tries > 0);
+next:
+            ;
+        }
+    }
+    log_write_block(&log);
+    log_index_write(&log);
+    log_close(&log);
+    if (mc_state.flags & 2)
+        mc_state.flags ^= 2;
+    return NULL;
 }
 
 void clock_time_after(struct timespec *ts, unsigned int nsec)

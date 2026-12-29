@@ -14,14 +14,14 @@
 #include "line_buffer.h"
 #include "mc_log.h"
 
-int source_account(unsigned int id, unsigned int now, int size) __asm__("FUN_08045ca0");
-int multicons_switch(multicons_t *mc, char channel, buffer_t *buf) __asm__("FUN_08047700");
-multifile_t *multifile_init(multifile_t *mf) __asm__("FUN_080477c0");
-int multicons_fill(multicons_t *mc, const char *data, int size, buffer_t *buf) __asm__("FUN_08047820");
-int multifile_receive(conn_t *conn, const char *data, int size, buffer_t *buf) __asm__("FUN_08047980");
-int conn_demux(conn_t *conn, char *data, int size) __asm__("FUN_08047ae0");
-buffer_t *get_next_outbuff(conn_t *conn, buffer_t *buf) __asm__("FUN_08050360");
-int io_write(resmgr_context_t *ctp, io_write_t *msg, buffer_ocb_t *ocb) __asm__("FUN_08050720");
+int source_account(unsigned int id, unsigned int now, int size);
+int multicons_switch(multicons_t *mc, char channel, buffer_t *buf);
+multifile_t *multifile_init(multifile_t *mf);
+int multicons_fill(multicons_t *mc, const char *data, int size, buffer_t *buf);
+int multifile_receive(conn_t *conn, const char *data, int size, buffer_t *buf);
+int conn_demux(conn_t *conn, char *data, int size);
+buffer_t *get_next_outbuff(conn_t *conn, buffer_t *buf);
+int io_write(resmgr_context_t *ctp, io_write_t *msg, buffer_ocb_t *ocb);
 
 int io_write(resmgr_context_t *ctp, io_write_t *msg, buffer_ocb_t *ocb)
 {
@@ -242,4 +242,12 @@ int io_write(resmgr_context_t *ctp, io_write_t *msg, buffer_ocb_t *ocb)
     }
     _IO_SET_WRITE_NBYTES(ctp, written);
     return 0;
+}
+
+int io_lseek_unsupported(void);
+
+int io_lseek_unsupported(void)
+{
+    MC_DEBUG(3, 0x100, "\tio_lseek\n");
+    return ENOSYS;
 }

@@ -4,7 +4,7 @@
 #include "buffer_ocb.h"
 #include "mc_log.h"
 
-extern pthread_mutex_t buffer_ocb_mutex __asm__("d_08060680");
+extern pthread_mutex_t mc_ocb_lock;
 
 buffer_ocb_t *buffer_ocb_calloc(resmgr_context_t *ctp, file_attr_t *attr)
 {
@@ -55,19 +55,4 @@ void buffer_ocb_free(buffer_ocb_t *ocb)
     if (ocb->reply != NULL)
         free(ocb->reply);
     free(ocb);
-}
-
-int buffer_ocb_lock(void)
-{
-    return pthread_mutex_lock(&buffer_ocb_mutex);
-}
-
-int buffer_ocb_trylock(void)
-{
-    return pthread_mutex_trylock(&buffer_ocb_mutex);
-}
-
-int buffer_ocb_unlock(void)
-{
-    return pthread_mutex_unlock(&buffer_ocb_mutex);
 }

@@ -8,11 +8,11 @@
 #include "conn.h"
 #include "mc_log.h"
 
-extern sigset_t signal_block_mask __asm__("d_080603bc");
+extern sigset_t mc_blocked_sigs;
 
-int source_set_thread(pthread_t thread, int source, int limit) __asm__("FUN_080464c0");
-int fill_outbuff(conn_t *conn, const char *data, int size, int channel, int wait, int source) __asm__("FUN_08045f40");
-void *slog_thread(mc_config_t *config) __asm__("FUN_08055320");
+int source_set_thread(pthread_t thread, int source, int limit);
+int fill_outbuff(conn_t *conn, const char *data, int size, int channel, int wait, int source);
+void *slog_thread(mc_config_t *config);
 
 void *slog_thread(mc_config_t *config)
 {
@@ -25,7 +25,7 @@ void *slog_thread(mc_config_t *config)
     int *p;
     unsigned int n;
 
-    pthread_sigmask(SIG_SETMASK, &signal_block_mask, NULL);
+    pthread_sigmask(SIG_SETMASK, &mc_blocked_sigs, NULL);
     fd = open("/dev/slog", O_RDONLY);
     if (fd < 0) {
         mc_print(0, "FAILED to open syslog\n");

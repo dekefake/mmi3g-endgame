@@ -1,33 +1,151 @@
+#include <alloca.h>
+#include <devctl.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/neutrino.h>
+#include <sys/procfs.h>
+#include <sys/stat.h>
+#include <sys/syspage.h>
+#include <time.h>
 #include <unistd.h>
 #include "conn.h"
 #include "mc_log.h"
 #include "starter.h"
 
-extern unsigned long long sys_start_time __asm__("d_080603f8");
-extern pthread_cond_t log_cond __asm__("d_080604f0");
-extern pthread_mutex_t log_mutex __asm__("d_080604f8");
-extern unsigned long long sys_clock_now[3] __asm__("d_08060508");
-extern unsigned long long sys_pages __asm__("d_08060528");
-extern unsigned long long sys_clock_times[3] __asm__("d_08060530");
-extern unsigned long long sys_free_kb __asm__("d_08060548");
-extern int sys_clock_ids[3] __asm__("d_08060550");
-extern unsigned int sloop_signal_time __asm__("d_080606ac");
-extern int stdio_checked __asm__("d_0805fe18");
-extern const char *exit_names[] __asm__("d_0805fb0c");
+const char *exit_names[] = {
+    "no code",
+    "has exited",
+    "was killed",
+    "terminated abnormally",
+    "has trapped",
+    "has stopped",
+    "had continued",
+};
+
+static struct stat64 proc_stat;
+static int stdio_checked;
+
+unsigned long long mc_boot_time;
+starter_ctl_t mc_starter_state;
+unsigned long long mc_cur_clocks[3] __attribute__((aligned(8)));
+int mc_as_fd;
+unsigned long long g_sys_pages __attribute__((aligned(8)));
+unsigned long long g_prev_clocks[3];
+unsigned long long free_kb;
+int mc_clock_ids[3];
+unsigned long long sys_total_mem __attribute__((aligned(8)));
+extern unsigned int mc_sloop_signal_time;
 extern char *__progname;
 
-unsigned long long mc_time_ns(void) __asm__("FUN_080465c0");
-int source_set_thread(pthread_t thread, int source, int limit) __asm__("FUN_080464c0");
-int sources_stats(unsigned int now) __asm__("FUN_08046340");
-int fill_outbuff(conn_t *conn, const char *data, int size, int channel, int wait, int source) __asm__("FUN_08045f40");
-int sysinfo_update_free(void) __asm__("FUN_0804d220");
-void *process_loop(void *arg) __asm__("FUN_0804d2c0");
+unsigned long long mc_time_ns(void);
+int source_set_thread(pthread_t thread, int source, int limit);
+int sources_stats(unsigned int now);
+int fill_outbuff(conn_t *conn, const char *data, int size, int channel, int wait, int source);
+unsigned long long sysinfo_total_mem(void);
+int sysinfo_print_cpu(void);
+void sysinfo_init(void);
+int sysinfo_update_free(void);
+void *process_loop(void *arg);
+
+unsigned long long sysinfo_total_mem(void)
+{
+    char *strings = SYSPAGE_ENTRY(strings)->data;
+    struct asinfo_entry *as = SYSPAGE_ENTRY(asinfo);
+    unsigned long long total = 0;
+    unsigned int i;
+
+    for (i = _syspage_ptr->asinfo.entry_size / sizeof(*as); i != 0; i--) {
+        if (strcmp(strings + as->name, "ram") == 0)
+            total += as->end - as->start + 1;
+        as++;
+    }
+    return total;
+}
+
+int sysinfo_print_cpu(void)
+{
+    procfs_sysinfo info;
+    char text[0x100];
+    procfs_sysinfo *sys;
+    struct cpuinfo_entry *cpu;
+    int len = 0;
+    int i;
+
+    if (devctl(mc_as_fd, DCMD_PROC_SYSINFO, &info, 50, NULL) != 0) {
+        MC_DEBUG(0, 0x10, "DCMD_PROC_SYSINFO failed");
+        return -1;
+    }
+    i = info.total_size;
+    sys = alloca(i);
+    if (sys == NULL) {
+        MC_DEBUG(0, 0x10, "alloaca in get_cpu_info()");
+        return -1;
+    }
+    if (devctl(mc_as_fd, DCMD_PROC_SYSINFO, sys, i, NULL) != 0) {
+        MC_DEBUG(0, 0x10, "DCMD_PROC_SYSINFO (2) failed");
+        return -1;
+    }
+    len += snprintf(text, sizeof(text), "MACHINE:");
+    switch (sys->type) {
+    case SYSPAGE_X86:
+        len += snprintf(text + len, sizeof(text) - len, "X86");
+        break;
+    case SYSPAGE_PPC:
+        len += snprintf(text + len, sizeof(text) - len, "PPC");
+        break;
+    case SYSPAGE_MIPS:
+        len += snprintf(text + len, sizeof(text) - len, "MIPS");
+        break;
+    case SYSPAGE_ARM:
+        len += snprintf(text + len, sizeof(text) - len, "ARM");
+        break;
+    case SYSPAGE_SH:
+        len += snprintf(text + len, sizeof(text) - len, "SH");
+        break;
+    default:
+        len += snprintf(text + len, sizeof(text) - len, "???");
+        break;
+    }
+    len += snprintf(text + len, sizeof(text) - len, "(%d), total MEM %lld, ", sys->num_cpu, sys_total_mem);
+    cpu = (struct cpuinfo_entry *)((char *)sys + sys->cpuinfo.entry_off);
+    for (i = 0; i < sys->num_cpu; cpu++) {
+        i++;
+        len += snprintf(text + len, sizeof(text) - len, "%d: %u %s %dMHz", i, cpu->cpu,
+                        (char *)sys + sys->strings.entry_off + cpu->name, cpu->speed);
+        if (cpu->flags & CPU_FLAG_FPU)
+            len += snprintf(text + len, sizeof(text) - len, ", FPU");
+    }
+    snprintf(text + len, sizeof(text) - len, "\n");
+    mc_print(0, text);
+    return 0;
+}
+
+void sysinfo_init(void)
+{
+    mc_boot_time = mc_time_ns();
+    mc_clock_ids[0] = ClockId_r(1, 0);
+    mc_clock_ids[1] = ClockId_r(1, 1);
+    mc_clock_ids[2] = ClockId_r(getpid(), 0);
+    ClockTime_r(mc_clock_ids[0], NULL, &g_prev_clocks[0]);
+    ClockTime_r(mc_clock_ids[1], NULL, &g_prev_clocks[1]);
+    ClockTime_r(mc_clock_ids[2], NULL, &g_prev_clocks[2]);
+    mc_as_fd = open("/proc", O_RDONLY);
+    free_kb = 0;
+    sys_total_mem = sysinfo_total_mem();
+    sysinfo_print_cpu();
+    g_sys_pages = sys_total_mem / 0x19000;
+}
+
+int sysinfo_update_free(void)
+{
+    if (mc_as_fd >= 0 && fstat64(mc_as_fd, &proc_stat) < 0)
+        return -1;
+    free_kb = proc_stat.st_size / 1024;
+    return 0;
+}
 
 static inline int starter_respawns(starter_t *st)
 {
@@ -52,15 +170,15 @@ void *process_loop(void *arg)
     unsigned int next;
 
     n = count;
-    conn = mc_config.conns[0];
-    pthread_getschedparam(mc_config.f2c[0], &n, &param);
+    conn = mc_state.conns[0];
+    pthread_getschedparam(mc_state.process_thread, &n, &param);
     param.sched_priority += 2;
-    pthread_setschedparam(mc_config.f2c[0], 1, &param);
+    pthread_setschedparam(mc_state.process_thread, 1, &param);
     source_set_thread(pthread_self(), 2, 0x200);
-    pthread_mutex_lock(&log_mutex);
-    mc_signals |= 0x6000;
+    pthread_mutex_lock(&mc_starter_state.mutex);
+    event_flags |= 0x6000;
     for (;;) {
-        n = pthread_cond_wait(&log_cond, &log_mutex);
+        n = pthread_cond_wait(&mc_starter_state.cond, &mc_starter_state.mutex);
         if (n != 0) {
             mc_print(0, "process_list_check %s\n", strerror(n));
             delay(100);
@@ -75,36 +193,36 @@ void *process_loop(void *arg)
                 mc_print(0, "fcntl stderr:%s\n", strerror(errno));
             stdio_checked++;
         }
-        st = starters.first;
+        st = mc_starter_state.first;
         now = mc_time_ms();
         count = 0;
-        ClockTime_r(sys_clock_ids[0], NULL, &sys_clock_now[0]);
-        ClockTime_r(sys_clock_ids[1], NULL, &sys_clock_now[1]);
-        ClockTime_r(sys_clock_ids[2], NULL, &sys_clock_now[2]);
+        ClockTime_r(mc_clock_ids[0], NULL, &mc_cur_clocks[0]);
+        ClockTime_r(mc_clock_ids[1], NULL, &mc_cur_clocks[1]);
+        ClockTime_r(mc_clock_ids[2], NULL, &mc_cur_clocks[2]);
         time = mc_time_ns();
         mc_timestamp(buf, &n);
-        if ((mc_features & 1) && sysinfo_update_free() == 0)
-            n += snprintf(buf + n, sizeof(buf) - n, "\t%d%%\tmem used\n\t\t", 100 - (int)(sys_free_kb / sys_pages));
-        elapsed = time - sys_start_time;
-        self = 100.0 * (sys_clock_now[2] - sys_clock_times[2]) / elapsed;
-        idle = 100.0 * (sys_clock_now[1] - sys_clock_times[1]) / elapsed;
-        load = (sys_clock_now[0] - sys_clock_times[0]) * 100.0 / elapsed;
+        if ((g_feature_flags & 1) && sysinfo_update_free() == 0)
+            n += snprintf(buf + n, sizeof(buf) - n, "\t%d%%\tmem used\n\t\t", 100 - (int)(free_kb / g_sys_pages));
+        elapsed = time - mc_boot_time;
+        self = 100.0 * (mc_cur_clocks[2] - g_prev_clocks[2]) / elapsed;
+        idle = 100.0 * (mc_cur_clocks[1] - g_prev_clocks[1]) / elapsed;
+        load = (mc_cur_clocks[0] - g_prev_clocks[0]) * 100.0 / elapsed;
         n += snprintf(buf + n, sizeof(buf) - n, "\t% 6.2f%%\tCPU\n\t\t\t% 6.2f%%\tproc\n\t\t\t% 6.2f%%\t%s\n",
                       100.0 - idle, load - idle, self, __progname);
-        sys_clock_times[0] = sys_clock_now[0];
-        sys_clock_times[1] = sys_clock_now[1];
-        sys_clock_times[2] = sys_clock_now[2];
-        sys_start_time = time;
-        if (mc_signals & 0x8000) {
+        g_prev_clocks[0] = mc_cur_clocks[0];
+        g_prev_clocks[1] = mc_cur_clocks[1];
+        g_prev_clocks[2] = mc_cur_clocks[2];
+        mc_boot_time = time;
+        if (event_flags & 0x8000) {
             MC_DEBUG(2, 0x10, "someone died\n");
-            mc_signals ^= 0x8000;
+            event_flags ^= 0x8000;
         }
-        if (mc_signals & 0x1000) {
-            mc_signals ^= 0x1000;
+        if (event_flags & 0x1000) {
+            event_flags ^= 0x1000;
             MC_DEBUG(2, 0x10, "resmgr attach/detach event\n");
         }
-        if (mc_signals & 0x2000) {
-            mc_signals ^= 0x2000;
+        if (event_flags & 0x2000) {
+            event_flags ^= 0x2000;
             for (; st != NULL; st = st->next) {
                 if (st->exit_code != 0 || st->exit_status != 0) {
                     switch (st->exit_code) {
@@ -145,11 +263,11 @@ void *process_loop(void *arg)
                                 st->start_time = now;
                             }
                             count++;
-                            next = starters.next_start;
+                            next = mc_starter_state.next_start;
                             if (next < now)
-                                starters.next_start = when;
+                                mc_starter_state.next_start = when;
                             else if (when < next)
-                                starters.next_start = when;
+                                mc_starter_state.next_start = when;
                         }
                     }
                     st->exit_code = 0;
@@ -165,7 +283,7 @@ void *process_loop(void *arg)
                 }
             }
             if (count != 0) {
-                mc_signals |= 0x4000;
+                event_flags |= 0x4000;
                 continue;
             }
         }
@@ -173,11 +291,11 @@ void *process_loop(void *arg)
             MC_DEBUG(2, 0x4000, " - proc_list_check\n");
             fill_outbuff(conn, buf, n, conn->fcc[5], 1, 2);
         }
-        if ((mc_signals & 0x4000) && starters.next_start <= now) {
+        if ((event_flags & 0x4000) && mc_starter_state.next_start <= now) {
             if (starter_start_pending() == 0)
-                mc_signals ^= 0x4000;
+                event_flags ^= 0x4000;
         }
-        sloop_signal_time = time / 1000000;
-        sources_stats(sloop_signal_time);
+        mc_sloop_signal_time = time / 1000000;
+        sources_stats(mc_sloop_signal_time);
     }
 }

@@ -35,32 +35,18 @@ typedef struct resmgr_ctl {
     int nconns;
 } resmgr_ctl_t;
 
-extern sigset_t signal_block_mask __asm__("d_080603bc");
+extern sigset_t mc_blocked_sigs;
 
-void *resmgr_run(void) __asm__("FUN_0804f300");
-int resmgr_open(resmgr_context_t *ctp, io_open_t *msg, void *handle, void *extra) __asm__("FUN_08050120");
-int io_noent(resmgr_context_t *ctp, void *msg, void *handle, void *reserved) __asm__("FUN_080523e0");
-int io_lseek_unsupported(void) __asm__("FUN_08051220");
-mc_session_t *init_mc_session(const char *name, unsigned char f0, unsigned char f1) __asm__("FUN_08053b80");
-conn_t *resmgr_connection_init(int port, void *poll, int quiet) __asm__("FUN_08053c20");
-resmgr_ctl_t *resmgr_ctl_init(resmgr_ctl_t *ctl, void *poll) __asm__("FUN_08053d60");
-int resmgr_thread(void) __asm__("FUN_08053e20");
-int resmgr_start(pthread_t *thread, pthread_attr_t *attr) __asm__("FUN_08053e60");
-void resmgr_shutdown(void) __asm__("FUN_08053ee0");
-int multicons_init(conn_t *conn, multicons_t *mc) __asm__("FUN_08046ea0");
-multifile_t *multifile_init(multifile_t *mf) __asm__("FUN_080477c0");
-
-int io_lseek_unsupported(void)
-{
-    MC_DEBUG(3, 0x100, "\tio_lseek\n");
-    return ENOSYS;
-}
-
-int io_noent(resmgr_context_t *ctp, void *msg, void *handle, void *reserved)
-{
-    MC_DEBUG(2, 0x100, "\tio_noent\n");
-    return 0;
-}
+void *resmgr_run(void);
+int io_open(resmgr_context_t *ctp, io_open_t *msg, void *handle, void *extra);
+mc_session_t *init_mc_session(const char *name, unsigned char f0, unsigned char f1);
+conn_t *resmgr_connection_init(int port, void *poll, int quiet);
+resmgr_ctl_t *resmgr_ctl_init(resmgr_ctl_t *ctl, void *poll);
+int resmgr_thread(void);
+int mc_resmgr_start(pthread_t *thread, pthread_attr_t *attr);
+void resmgr_shutdown(void);
+int multicons_init(conn_t *conn, multicons_t *mc);
+multifile_t *multifile_init(multifile_t *mf);
 
 mc_session_t *init_mc_session(const char *name, unsigned char f0, unsigned char f1)
 {
@@ -135,12 +121,12 @@ resmgr_ctl_t *resmgr_ctl_init(resmgr_ctl_t *ctl, void *poll)
 
 int resmgr_thread(void)
 {
-    pthread_sigmask(SIG_SETMASK, &signal_block_mask, NULL);
+    pthread_sigmask(SIG_SETMASK, &mc_blocked_sigs, NULL);
     resmgr_run();
     return 0;
 }
 
-int resmgr_start(pthread_t *thread, pthread_attr_t *attr)
+int mc_resmgr_start(pthread_t *thread, pthread_attr_t *attr)
 {
     if (pthread_attr_init(attr) == 0 && pthread_attr_setdetachstate(attr, PTHREAD_CREATE_DETACHED) == 0) {
         if (pthread_create(thread, attr, (void *(*)(void *))resmgr_thread, NULL) == 0)
@@ -153,11 +139,11 @@ void resmgr_shutdown(void)
 {
     int i = 0;
 
-    for (; i < mc_config.nconns; i++) {
-        if (mc_config.conns[i]->desc->f4 >= 0) {
-            mc_print(0, "detaching from filesystem at %s\n", mc_config.conns[i]->desc->name);
-            resmgr_detach((dispatch_t *)mc_config.f0[0], mc_config.conns[i]->desc->f4, 0);
+    for (; i < mc_state.nconns; i++) {
+        if (mc_state.conns[i]->desc->f4 >= 0) {
+            mc_print(0, "detaching from filesystem at %s\n", mc_state.conns[i]->desc->name);
+            resmgr_detach((dispatch_t *)mc_state.f0[0], mc_state.conns[i]->desc->f4, 0);
         }
     }
-    dispatch_destroy((dispatch_t *)mc_config.f0[0]);
+    dispatch_destroy((dispatch_t *)mc_state.f0[0]);
 }

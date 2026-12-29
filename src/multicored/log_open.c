@@ -5,11 +5,13 @@
 #include <unistd.h>
 #include "logfile.h"
 #include "mc_log.h"
+#include "conn.h"
 
-extern unsigned int mc_log_size __asm__("d_080602c0");
+unsigned int mc_log_size;
 
-int log_check_wrap(logfile_t *log) __asm__("FUN_08049ce0");
-int log_find_end(logfile_t *log) __asm__("FUN_08049a60");
+
+int log_check_wrap(logfile_t *log);
+int log_find_end(logfile_t *log);
 
 int log_open(logfile_t *log, const char *path, unsigned int size)
 {
