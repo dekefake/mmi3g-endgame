@@ -8,20 +8,18 @@ struct G {
 int h086865d4(char *, int) __asm__("FUN_08609dd0");
 int h086d7f14(char *, int) __asm__("FUN_08609dd0");
 void f086d7f14(char *self, int a) __asm__("FUN_086d7f14");
-void f086d7f14(char *self, int a)
+void f086d7f14(char * const self, int a)
 {
     char *q = self + 64;
-    __asm__("" : "+r"(q));
     G g(*(const void **)(q + 12));
     h086d7f14(self + 56, a);
 }
 
 int h086d828c(char *, int) __asm__("FUN_08609dd0");
 void f086d828c(char *self, int a) __asm__("FUN_086d828c");
-void f086d828c(char *self, int a)
+void f086d828c(char * const self, int a)
 {
     char *q = self + 64;
-    __asm__("" : "+r"(q));
     G g(*(const void **)(q + 12));
     h086d828c(self + 32, a);
 }

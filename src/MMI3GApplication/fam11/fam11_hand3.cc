@@ -2,11 +2,10 @@
 void c0865e418(char *) __asm__("FUN_0865e3f8");
 void d0865e418(char *) __asm__("FUN_0865dc96");
 void f0865e418(char *self, int a) __asm__("FUN_0865e418");
-void f0865e418(char *self, int a)
+void f0865e418(char * const self, int a)
 {
     c0865e418(self);
     char *p = self + 64;
-    __asm__("" : "+r"(p));
     *(int *)(p + 8) = a;
     d0865e418(self + 76);
 }
