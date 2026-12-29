@@ -116,26 +116,20 @@ int pc_proxy::exec() throw(int)
         si = cur->bit();
         o = cur->read(4);
         ci = cur->bit();
-        {
-            register unsigned k __asm__ ("r1") = cur->read(3);
-            return set_cmp_jump(si, o, ci, k);
-        }
+        op = cur->read(3);
+        return set_cmp_jump(si, o, ci, op);
     case 5:
         si = cur->bit();
         o = cur->read(4);
         ci = cur->bit();
-        {
-            register unsigned k __asm__ ("r1") = cur->read(3);
-            return cmp_run(si, o, ci, k);
-        }
+        op = cur->read(3);
+        return cmp_run(si, o, ci, op);
     case 6:
         si = cur->bit();
         o = cur->read(4);
         ci = cur->bit();
-        {
-            register unsigned k __asm__ ("r1") = cur->read(3);
-            return cmp_run_jump(si, o, ci, k);
-        }
+        op = cur->read(3);
+        return cmp_run_jump(si, o, ci, op);
     default:
         return (int)0x80000044;
     }

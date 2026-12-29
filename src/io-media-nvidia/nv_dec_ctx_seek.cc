@@ -36,6 +36,7 @@ struct gi_ctx {
     int cell(int *a, int *out) __asm__("FUN_08203600");
 
     int set_attr2(int a);
+    gi_cells &get_cells() { return cells; }
     int seek_7c0(int a, int c) __asm__("FUN_082037c0");
 };
 
@@ -63,16 +64,12 @@ int gi_ctx::seek_7c0(int a, int c)
     if (r)
         return r;
     if (__builtin_expect(cell(&c, &n) != 0, 0)) {
-        register int k __asm__("r1") = 0x8760;
-        gi_cells *cp = (gi_cells *)((char *)this + k);
-        if (cp->has(n))
-            return a - cp->off(n);
+        if (get_cells().has(n))
+            return a - get_cells().off(n);
     }
-    register int k __asm__("r1") = 0x8760;
-    gi_cells *cp = (gi_cells *)((char *)this + k);
-    if (cp->empty())
+    if (get_cells().empty())
         return a;
-    int t = cp->at(41);
+    int t = get_cells().at(41);
     if (!t)
         return a;
     return a + t;
