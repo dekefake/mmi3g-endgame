@@ -1,24 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #pragma interface
-#include "CHBProxyBase.h"
-
-struct CHBNotificationPayload {
-    CHBProxyBase *m_proxy;
-    unsigned m_type;
-    unsigned m_id;
-    int m_sequence;
-};
-
-class CHBNotificationMessage {
-public:
-    virtual ~CHBNotificationMessage();
-    virtual void v2();
-    virtual void post();
-
-    CHBProxyListener *m_listener;
-    int m_pad[3];
-    CHBNotificationPayload m_payload;
-};
+#include "CHBNotificationMessage.h"
 
 class CSPHDataDisplayProxy : public CHBProxyBase {
 public:

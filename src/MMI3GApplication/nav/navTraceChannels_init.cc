@@ -1,15 +1,18 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-struct STraceChannel {
+class CNavTraceChannel {
+public:
     void setup(int module, const char *name, int output, int level, int isEnabled, int hasTime, int colour, int flags)
         __asm__("FUN_08e833b0");
+
+private:
     int m_data[4];
 };
 
 extern const char s_mmiModuleName[] __asm__("d_098a2ef4");
-extern STraceChannel s_mmiTraceChannels[7] __asm__("d_09d2aa28");
+extern CNavTraceChannel s_mmiTraceChannels[7] __asm__("d_09d2aa28");
 extern const char s_graModuleName[] __asm__("d_09923554");
-extern STraceChannel s_graTraceChannels[5] __asm__("d_09d669d8");
+extern CNavTraceChannel s_graTraceChannels[5] __asm__("d_09d669d8");
 
 void initMmiTraceChannels() __asm__("FUN_08edb4b0");
 void initGraTraceChannels() __asm__("FUN_08f2db20");
