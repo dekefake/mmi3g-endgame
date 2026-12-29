@@ -18325,3 +18325,4 @@ split src/MMI3GApplication/vcardexchange/vcardexchangeSortedListComparators.cc
 split src/MMI3GApplication/waveplayer/waveplayerSortedListConstructors.cc
 split src/MMI3GApplication/waveplayer/waveplayerSortedListComparators.cc
 split src/MMI3GApplication/hb/hbGetProxyMajor.cc
+split src/MMI3GApplication/event/eventSendHelpers.cc
