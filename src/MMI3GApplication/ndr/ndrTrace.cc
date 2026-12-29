@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-gcse -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -O3 -falign-functions=2 -falign-jumps=1 -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-regmove -fno-rerun-cse-after-loop -fno-gcse -fno-inline-functions -fno-builtin */
 /* asmtree-syms: _ZTV7CNdrLog=0x0992f3e0 memset=0x0804b7cc vsnprintf=0x08049d70 slogf=0x0804b660 atexit=0x0804bfac __progname=0x09a611e0 pthread_self=0x0804c3f0 */
 #include "ndrTrace.h"
 
