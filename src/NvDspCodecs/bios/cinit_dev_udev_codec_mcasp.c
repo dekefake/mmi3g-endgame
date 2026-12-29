@@ -1,5 +1,3 @@
-extern const char D_8085f428[];
-
 const struct {
     unsigned int size;
     unsigned int address;
@@ -22,7 +20,7 @@ const struct {
         0x804814e4U,
         0x8081ce28U,
         0xabc5U,
-        D_8085f428,
+        (const char *)0x8085f428U,
         0x8081cf84U,
         0,
         0U,
