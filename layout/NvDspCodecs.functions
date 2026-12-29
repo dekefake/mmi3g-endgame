@@ -223,6 +223,16 @@
 8074f3e4 5c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074f3e4 -o2 --symdebug:none
 8074f440 1a4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074f440 -o2 --symdebug:none
 8074f5e4 84 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_verify_certificate -o2 --symdebug:none
+80753be0 74 src/NvDspCodecs/wma/wma_core.c .text=_wma_check_nonzero 4.32 -o2 -ml3 -mt
+80753c54 7c src/NvDspCodecs/wma/wma_core.c .text=_wma_set_nonzero 4.32 -o2 -ml3 -mt
+80753cd0 b0 src/NvDspCodecs/wma/wma_core.c .text=_wma_band_gain 4.32 -o2 -ml3 -mt
+80753d80 128 src/NvDspCodecs/wma/wma_core.c .gap=_wma_shift_samples 4.32 -o2 -ml3 -mt
+80753ea8 7c src/NvDspCodecs/wma/wma_core.c .text=_wma_first_subframe 4.32 -o2 -ml3 -mt
+807541f8 58 src/NvDspCodecs/wma/wma_channels.c .text:_wma_select_dequantizer 4.32 -o2 -ml3 -mt
+807545f0 c0 src/NvDspCodecs/wma/wma_init.c .text=_wma_start 4.32 -o2 -ml3 -mt
+807546b0 34 src/NvDspCodecs/wma/wma_math.c .text:_wma_align 4.32 -o2 -ml3 -mt
+8075492c b4 src/NvDspCodecs/wma/wma_channels.c .gap=_wma_next_offset 4.32 -o2 -ml3 -mt
+807549e0 54 src/NvDspCodecs/wma/wma_channels.c .text:_wma_pack_samples 4.32 -o2 -ml3 -mt
 80755440 6c src/NvDspCodecs/wma/wma_decoder.c .text:_wma_select_bit_reader 4.32 -o2 -ml3 -mt
 807554ac 148 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_decoder_reset 4.32 -o2 -ml3 -mt
 807555f4 120 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_decoder_add_packet 4.32 -o2 -ml3 -mt
@@ -234,6 +244,11 @@
 80756960 238 src/NvDspCodecs/wma/wma_decoder.c .text:_wma_select_tables 4.32 -o2 -ml3 -mt
 80756b98 c0 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_read_frame_size 4.32 -o2 -ml3 -mt
 80757920 f8 src/NvDspCodecs/wma/wma_decoder.c .text:_wma_read_channels 4.32 -o2 -ml3 -mt
+80759194 3c src/NvDspCodecs/wma/wma_channels.c .text:_wma_left_overlap 4.32 -o2 -ml3 -mt
+80759434 48 src/NvDspCodecs/wma/wma_channels.c .text:_wma_right_overlap 4.32 -o2 -ml3 -mt
+8075947c b4 src/NvDspCodecs/wma/wma_channels.c .gap=_wma_set_window_step 4.32 -o2 -ml3 -mt
+80759530 7c src/NvDspCodecs/wma/wma_channels.c .text:_wma_set_escape_bits 4.32 -o2 -ml3 -mt
+807595ac 180 src/NvDspCodecs/wma/wma_channels.c .text:_wma_undo_mid_side 4.32 -o2 -ml3 -mt
 80759740 300 src/NvDspCodecs/wma/wma.c .text=_wma_set_tables 4.32 -o2 -ml3 -mt
 80759a40 34 src/NvDspCodecs/wma/wma.c .text=_wma_table_addresses 4.32 -o2 -ml3 -mt
 80759a74 64 src/NvDspCodecs/wma/wma.c .text=_wma_table_records 4.32 -o2 -ml3 -mt
@@ -256,6 +271,9 @@
 8075d274 b8 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_skip 4.32 -o2 -ml3 -mt
 8075d32c 244 src/NvDspCodecs/wma/wma_bits.c .gap=_wma_bits_add_packet 4.32 -o2 -ml3 -mt
 8075d570 48 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_init 4.32 -o2 -ml3 -mt
+8075f760 b0 src/NvDspCodecs/wma/wma_init.c .text=_wma_tables_init 4.32 -o2 -ml3 -mt
+80760110 c src/NvDspCodecs/wma/wma_math.c .text:_wma_shift_right 4.32 -o2 -ml3 -mt
+8076011c 30 src/NvDspCodecs/wma/wma_math.c .text:_wma_saturate 4.32 -o2 -ml3 -mt
 80774440 ac src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_pin --symdebug:none -o3
 807744f0 e8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_capture_id --symdebug:none -o3
 807745d8 214 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_switch_sources --symdebug:none -o3
