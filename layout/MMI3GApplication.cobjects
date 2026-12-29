@@ -20666,7 +20666,6 @@ split src/MMI3GApplication/vcardexchange/vcardexchangeFieldHelpers.cc
 split src/MMI3GApplication/waveplayer/waveplayerFieldHelpers.cc
 split src/MMI3GApplication/hydra/hydraFieldHelpersNofp.cc
 split src/MMI3GApplication/isdb/isdbFieldHelpersNofp.cc
-split src/MMI3GApplication/orion/orionFieldHelpersNofp.cc
 split src/MMI3GApplication/bt/btProxyAndCustomDtors.cc
 split src/MMI3GApplication/gps/gpsProxyAndCustomDtors.cc
 split src/MMI3GApplication/hb/hbProxyAndCustomDtors.cc
@@ -20976,7 +20975,6 @@ split src/MMI3GApplication/most/CMostMethodParamSetters.cc
 split src/MMI3GApplication/most/CMostLogFuncDestructors.cc
 split src/MMI3GApplication/nav/CNavEnumToStringTables.cc
 split src/MMI3GApplication/car/CCarEnumToStringTables.cc
-split src/MMI3GApplication/iconrenderer/CBitmapFormatSetters.cc
 split src/MMI3GApplication/hb/CHBQueryInterfaceMethods.cc
 split src/MMI3GApplication/hydra/CHydraSingletonGetters.cc
 split src/MMI3GApplication/hb/CHBStubKeyedUpdates.cc
@@ -26525,7 +26523,6 @@ split src/MMI3GApplication/nav/CWP_RecordingProperty.cc
 split src/MMI3GApplication/nav/CZoomStopProperty.cc
 split src/MMI3GApplication/nav/CZoomStopProperty_access.cc
 split src/MMI3GApplication/navcore/names/CSopModeControllerMember1448.cc
-split src/MMI3GApplication/orion/CArrayMemberMember4.cc
 split src/MMI3GApplication/sa/CSPHMediaRecorderSAMsgDataMember44.cc
 split src/MMI3GApplication/sa/CSPHMediaSARequestMember76.cc
 split src/MMI3GApplication/sa/CSPHProfileManagerSAMsgDataMember32.cc
@@ -27146,3 +27143,8 @@ split src/MMI3GApplication/nav/CMapScrollSpeed1.cc
 split src/MMI3GApplication/nav/CMapScrollSpeed2.cc
 split src/MMI3GApplication/nav/CMapScrollSpeed3.cc
 split src/MMI3GApplication/nav/CMapScrollTimeInterval.cc
+split src/MMI3GApplication/orion/COrionMemberDescription.cc
+split src/MMI3GApplication/bt/btPointerLists.cc
+split src/MMI3GApplication/fuf/fufPointerLists.cc
+split src/MMI3GApplication/hb/hbPointerLists.cc
+split src/MMI3GApplication/mapviewer/mapviewerPointerLists.cc
