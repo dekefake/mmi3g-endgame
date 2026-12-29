@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN24CSPHPowerManagementProxy12releaseProxyEPKci=0x0919d230 _ZN24CSPHPowerManagementProxy11s_interfaceE=0x099d8980 _ZN24CSPHPowerManagementProxy11isAvailableEPKc=0x0919d254 _ZN24CSPHPowerManagementProxy7releaseEv=0x0919d2e4 _ZN24CSPHPowerManagementProxy7releaseEP16CHBProxyListener=0x0919d2fc _ZN24CSPHPowerManagementProxy16requestAttributeEjP16CHBProxyListener=0x0919d344 _ZN24CSPHPowerManagementProxy11unsubscribeEjP16CHBProxyListener=0x0919d358 _ZN24CSPHPowerManagementProxy14unsubscribeAllEP16CHBProxyListener=0x0919d36c */
+/* asmtree-syms: _ZN24CSPHPowerManagementProxy6notifyEjjiP16CHBProxyListener=0x0919d5dc _ZN24CSPHPowerManagementProxy12releaseProxyEPKci=0x0919d230 _ZN24CSPHPowerManagementProxy11s_interfaceE=0x099d8980 _ZN24CSPHPowerManagementProxy11isAvailableEPKc=0x0919d254 _ZN24CSPHPowerManagementProxy7releaseEv=0x0919d2e4 _ZN24CSPHPowerManagementProxy7releaseEP16CHBProxyListener=0x0919d2fc _ZN24CSPHPowerManagementProxy16requestAttributeEjP16CHBProxyListener=0x0919d344 _ZN24CSPHPowerManagementProxy11unsubscribeEjP16CHBProxyListener=0x0919d358 _ZN24CSPHPowerManagementProxy14unsubscribeAllEP16CHBProxyListener=0x0919d36c */
 #include "CHBProxyBase.h"
 
 int hbIsProxyAvailable(const char *interface, const char *name) __asm__("FUN_08092fa0");
@@ -7,6 +7,8 @@ int hbIsProxyAvailable(const char *interface, const char *name) __asm__("FUN_080
 class CSPHPowerManagementProxy : public CHBProxyBase {
 public:
     CSPHPowerManagementProxy(const char *key, const CHBChannel &channel);
+    virtual ~CSPHPowerManagementProxy();
+    virtual void notify(unsigned id, unsigned type, int sequence, CHBProxyListener *listener);
     static void releaseProxy(const char *name, int force);
     static int isAvailable(const char *name);
     void release();
@@ -16,6 +18,7 @@ public:
     void unsubscribeAll(CHBProxyListener *listener);
 
 private:
+    void postNotification(unsigned id, unsigned type, int sequence, CHBProxyListener *listener) __asm__("FUN_0919d594");
     static const char s_interface[];
 };
 
@@ -52,4 +55,9 @@ void CSPHPowerManagementProxy::unsubscribe(unsigned id, CHBProxyListener *listen
 void CSPHPowerManagementProxy::unsubscribeAll(CHBProxyListener *listener)
 {
     CHBProxyBase::unsubscribeAll(listener, 1);
+}
+
+void CSPHPowerManagementProxy::notify(unsigned id, unsigned type, int sequence, CHBProxyListener *listener)
+{
+    postNotification(id, type, sequence, listener);
 }

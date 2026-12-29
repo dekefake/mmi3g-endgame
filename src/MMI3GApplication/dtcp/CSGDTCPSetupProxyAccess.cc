@@ -1,14 +1,19 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CSGDTCPSetupProxy7releaseEP16CHBProxyListener=0x0848c914 _ZN17CSGDTCPSetupProxy16requestAttributeEjP16CHBProxyListener=0x0848c95c _ZN17CSGDTCPSetupProxy11unsubscribeEjP16CHBProxyListener=0x0848c970 _ZN17CSGDTCPSetupProxy14unsubscribeAllEP16CHBProxyListener=0x0848c984 */
+/* asmtree-syms: _ZN17CSGDTCPSetupProxy6notifyEjjiP16CHBProxyListener=0x0848cd60 _ZN17CSGDTCPSetupProxy7releaseEP16CHBProxyListener=0x0848c914 _ZN17CSGDTCPSetupProxy16requestAttributeEjP16CHBProxyListener=0x0848c95c _ZN17CSGDTCPSetupProxy11unsubscribeEjP16CHBProxyListener=0x0848c970 _ZN17CSGDTCPSetupProxy14unsubscribeAllEP16CHBProxyListener=0x0848c984 */
 #include "CHBProxyBase.h"
 
 class CSGDTCPSetupProxy : public CHBProxyBase {
 public:
     CSGDTCPSetupProxy(const char *key, const CHBChannel &channel);
+    virtual ~CSGDTCPSetupProxy();
+    virtual void notify(unsigned id, unsigned type, int sequence, CHBProxyListener *listener);
     void release(CHBProxyListener *listener);
     void requestAttribute(unsigned id, CHBProxyListener *listener);
     void unsubscribe(unsigned id, CHBProxyListener *listener);
     void unsubscribeAll(CHBProxyListener *listener);
+
+private:
+    void postNotification(unsigned id, unsigned type, int sequence, CHBProxyListener *listener) __asm__("FUN_0848cd18");
 };
 
 void CSGDTCPSetupProxy::release(CHBProxyListener *listener)
@@ -29,4 +34,9 @@ void CSGDTCPSetupProxy::unsubscribe(unsigned id, CHBProxyListener *listener)
 void CSGDTCPSetupProxy::unsubscribeAll(CHBProxyListener *listener)
 {
     CHBProxyBase::unsubscribeAll(listener, 1);
+}
+
+void CSGDTCPSetupProxy::notify(unsigned id, unsigned type, int sequence, CHBProxyListener *listener)
+{
+    postNotification(id, type, sequence, listener);
 }

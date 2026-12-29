@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN19CSPHWavePlayerProxy12releaseProxyEPKci=0x091c67f0 _ZN19CSPHWavePlayerProxy11s_interfaceE=0x099daf54 _ZN19CSPHWavePlayerProxy11isAvailableEPKc=0x091c6814 _ZN19CSPHWavePlayerProxy8getProxyEPKc=0x091c6830 _ZN19CSPHWavePlayerProxy6createEPKcRK10CHBChannel=0x091c6a7c _ZN19CSPHWavePlayerProxy7releaseEv=0x091c6874 _ZN19CSPHWavePlayerProxy16requestAttributeEjP16CHBProxyListener=0x091c68bc _ZN19CSPHWavePlayerProxy11unsubscribeEjP16CHBProxyListener=0x091c68d0 */
+/* asmtree-syms: _ZN19CSPHWavePlayerProxy6notifyEjjiP16CHBProxyListener=0x091c6b6c _ZN19CSPHWavePlayerProxy12releaseProxyEPKci=0x091c67f0 _ZN19CSPHWavePlayerProxy11s_interfaceE=0x099daf54 _ZN19CSPHWavePlayerProxy11isAvailableEPKc=0x091c6814 _ZN19CSPHWavePlayerProxy8getProxyEPKc=0x091c6830 _ZN19CSPHWavePlayerProxy6createEPKcRK10CHBChannel=0x091c6a7c _ZN19CSPHWavePlayerProxy7releaseEv=0x091c6874 _ZN19CSPHWavePlayerProxy16requestAttributeEjP16CHBProxyListener=0x091c68bc _ZN19CSPHWavePlayerProxy11unsubscribeEjP16CHBProxyListener=0x091c68d0 */
 #include "CHBProxyBase.h"
 
 int hbIsProxyAvailable(const char *interface, const char *name) __asm__("FUN_08092fa0");
@@ -7,6 +7,8 @@ int hbIsProxyAvailable(const char *interface, const char *name) __asm__("FUN_080
 class CSPHWavePlayerProxy : public CHBProxyBase {
 public:
     CSPHWavePlayerProxy(const char *key, const CHBChannel &channel);
+    virtual ~CSPHWavePlayerProxy();
+    virtual void notify(unsigned id, unsigned type, int sequence, CHBProxyListener *listener);
     static void releaseProxy(const char *name, int force);
     static int isAvailable(const char *name);
     static CSPHWavePlayerProxy *getProxy(const char *name);
@@ -15,6 +17,7 @@ public:
     void unsubscribe(unsigned id, CHBProxyListener *listener);
 
 private:
+    void postNotification(unsigned id, unsigned type, int sequence, CHBProxyListener *listener) __asm__("FUN_091c6b24");
     static const char s_interface[];
     static CHBProxyBase *create(const char *key, const CHBChannel &channel);
 };
@@ -47,4 +50,9 @@ void CSPHWavePlayerProxy::requestAttribute(unsigned id, CHBProxyListener *listen
 void CSPHWavePlayerProxy::unsubscribe(unsigned id, CHBProxyListener *listener)
 {
     CHBProxyBase::unsubscribe(id, listener);
+}
+
+void CSPHWavePlayerProxy::notify(unsigned id, unsigned type, int sequence, CHBProxyListener *listener)
+{
+    postNotification(id, type, sequence, listener);
 }

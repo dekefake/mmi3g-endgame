@@ -1,12 +1,17 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN23CSGErrorMemoryCtrlProxy7releaseEP16CHBProxyListener=0x0902c598 _ZN23CSGErrorMemoryCtrlProxy14unsubscribeAllEP16CHBProxyListener=0x0902c5e0 */
+/* asmtree-syms: _ZN23CSGErrorMemoryCtrlProxy6notifyEjjiP16CHBProxyListener=0x0902c944 _ZN23CSGErrorMemoryCtrlProxy7releaseEP16CHBProxyListener=0x0902c598 _ZN23CSGErrorMemoryCtrlProxy14unsubscribeAllEP16CHBProxyListener=0x0902c5e0 */
 #include "CHBProxyBase.h"
 
 class CSGErrorMemoryCtrlProxy : public CHBProxyBase {
 public:
     CSGErrorMemoryCtrlProxy(const char *key, const CHBChannel &channel);
+    virtual ~CSGErrorMemoryCtrlProxy();
+    virtual void notify(unsigned id, unsigned type, int sequence, CHBProxyListener *listener);
     void release(CHBProxyListener *listener);
     void unsubscribeAll(CHBProxyListener *listener);
+
+private:
+    void postNotification(unsigned id, unsigned type, int sequence, CHBProxyListener *listener) __asm__("FUN_0902c8fc");
 };
 
 void CSGErrorMemoryCtrlProxy::release(CHBProxyListener *listener)
@@ -17,4 +22,9 @@ void CSGErrorMemoryCtrlProxy::release(CHBProxyListener *listener)
 void CSGErrorMemoryCtrlProxy::unsubscribeAll(CHBProxyListener *listener)
 {
     CHBProxyBase::unsubscribeAll(listener, 1);
+}
+
+void CSGErrorMemoryCtrlProxy::notify(unsigned id, unsigned type, int sequence, CHBProxyListener *listener)
+{
+    postNotification(id, type, sequence, listener);
 }
