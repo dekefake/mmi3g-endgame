@@ -279,9 +279,6 @@
 8085bbb0 140 src/NvDspCodecs/wrappers/wmadec_create_memtab.c
 8085bcf0 140 src/NvDspCodecs/wrappers/wmadec_delete_memtab.c
 8085be30 7 src/NvDspCodecs/wrappers/wmadec_name.c
-8085be38 140 src/NvDspCodecs/wrappers/mp3dec_setup_memtab.c
-8085bf78 140 src/NvDspCodecs/wrappers/mp3dec_delete_memtab.c
-8085c0b8 7 src/NvDspCodecs/wrappers/mp3dec_name.c
 8085c0c8 1c src/NvDspCodecs/mixer/audio_capture_channel_ids.c
 8085c0e4 131 src/NvDspCodecs/mixer/audio_mixer_strings.c
 8085c218 20 src/NvDspCodecs/mpeg4/mpeg4_deblock_strength.c

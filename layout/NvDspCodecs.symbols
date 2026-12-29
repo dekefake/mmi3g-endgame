@@ -38,6 +38,9 @@
 80774400 mpeg2_alg_moved
 80774404 mpeg2_alg_deactivate
 80774408 mpeg2_alg_activate
+807747ec fn_807747ec
+80779f48 fn_80779f48
+8077a600 fn_8077a600
 8077b178 dtcp_log
 8077b3d8 dtcp_send_message
 8077b844 dtcp_handle_message
@@ -51,6 +54,7 @@
 80784040 audio_decoder_task
 80784d68 codec_fetch_bitstream
 80785b4c audio_encoder_task
+807864dc fn_807864dc
 80786ec4 video_decoder_task
 8078d8d0 transfer_channel_write
 8078e364 transfer_channel_read
@@ -87,6 +91,7 @@
 80797258 transfer_scheduler_update_status
 80797c18 src_create
 80797f6c src_delete
+80799ac0 fn_80799ac0
 80799bc0 audio_mixer_init
 80799c0c audio_mixer_exit
 80799c24 audio_mixer_send_reply
@@ -114,6 +119,8 @@
 8079f758 av_clock_get
 8079f908 av_stream_get_pts
 8079fc24 fn_8079fc24
+8079fd80 fn_8079fd80
+807a00b4 fn_807a00b4
 807a0be0 mpeg2dec_init
 807a0d58 mpeg2dec_exit
 807a0db4 mpeg2dec_setup
@@ -307,6 +314,9 @@
 807c4a84 dman_grant_channels
 807c4ce8 dman_grant_channels_wmv
 807c4f54 dman_release_channels
+807c5080 mpeg2_scan_reset
+807c50ac mpeg2_scan_picture
+807c5294 mpeg2_needs_data
 807c53c0 mpeg2_find_start_code
 807c5470 mpeg2_parse_sequence_header
 807c5638 mpeg2_parse_picture_header
@@ -616,6 +626,9 @@
 807d9c60 clamped_norm
 8081bf20 mcasp_md_fxns
 8081c4f8 mcbsp_md_fxns
+8081cb34 var_8081cb34
+8081cb88 var_8081cb88
+8081cd84 var_8081cd84
 8081cf84 mcasp_codec_md_fxns
 8081d2a8 var_8081d2a8
 80894730 ac_low_motion_intra_vlc_stages
