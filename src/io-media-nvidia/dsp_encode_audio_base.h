@@ -1,4 +1,6 @@
+#ifndef NV_EMIT_BASE_DTORS
 #pragma interface
+#endif
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
 
@@ -37,8 +39,18 @@ struct CNvEvent {
 
 struct CEncodeAudioBase : INvRefCountImpl, CBuffersFixed::ICallback {
     CEncodeAudioBase();
+#ifdef NV_EMIT_BASE_DTORS
+    virtual void v0() {}
+    virtual void v1() {}
+    virtual void v2() {}
+    virtual void v3() {}
+    virtual void v4() {}
+    virtual void v5() {}
+    void b0() {}
+#else
     virtual void v0(), v1(), v2(), v3(), v4(), v5();
     void b0();
+#endif
     char m_priv[0x14];
     CBuffersFixed m_buffers;
     CNvEvent m_event;

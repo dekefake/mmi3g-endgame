@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -nopad */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN15INvRefCountImplD1Ev=0837b986,_ZN15INvRefCountImplD0Ev=0837b98c,_ZN15CMediaAudioBaseD1Ev=0837b992,_ZN15CMediaAudioBaseD0Ev=0837b9a0,_ZN15CMediaAudioBaseC2Ev=0837b9ae,_ZN15CMediaAudioBaseC1Ev=0837b9ba -nopad */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern const char media_audio_base_ctor_nv_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
 extern const char media_audio_base_ctor_nv_rc_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
@@ -107,8 +107,24 @@ int nv_adec_put_data_th(CMediaAudioBase *a, void *b) __asm__("FUN_080dfc00");
 struct CMediaAudioBase : INvRefCountImpl, CMedia, INvAudio::ICallback, CBuffersFixed::ICallback {
     CMediaAudioBase();
     ~CMediaAudioBase() {}
-    virtual void f0(), f1(), f2(), f3(), f4(), f5(), f6(), f7(), f8(), f9(), f10(), f11(), f12(), f13(), f14(),
-        f15(), f16(), f17();
+    virtual void f0() {}
+    virtual void f1() {}
+    virtual void f2() {}
+    virtual void f3() {}
+    virtual void f4() {}
+    virtual void f5() {}
+    virtual void f6() {}
+    virtual void f7() {}
+    virtual void f8() {}
+    virtual void f9() {}
+    virtual void f10() {}
+    virtual void f11() {}
+    virtual void f12() {}
+    virtual void f13() {}
+    virtual void f14() {}
+    virtual void f15() {}
+    virtual void f16() {}
+    virtual void f17() {}
     int m_d0[3];
     fk_static_obj *m_static;
     CMediaAudioConf m_conf;

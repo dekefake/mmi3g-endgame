@@ -10,4 +10,7 @@ static inline int fr_gthr_() { return &pthread_create != 0; }
 typedef std::string S;
 typedef std::vector<std::string>::iterator str_it;
 
-namespace std { template S *__uninitialized_copy_aux(str_it, str_it, S *, __false_type); }
+namespace std {
+template S *__uninitialized_copy_aux(str_it, str_it, S *, __false_type);
+template str_it __uninitialized_copy_aux(str_it, str_it, str_it, __false_type);
+}

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN15INvRefCountImplD1Ev=0837c984,_ZN15INvRefCountImplD0Ev=0837c98a,_Z18nvti_atapi_qnx_newPP8INvAtapi=0837c990,_ZN11CNvAtapiQnxD2Ev=0837c996,_ZN11CNvAtapiQnxD1Ev=0837c9a0,_ZN11CNvAtapiQnxD0Ev=0837c9aa */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 _ZnwjRKSt9nothrow_t=0x08045d08 _ZdlPvRKSt9nothrow_t=0x08045c9c _ZSt7nothrow=0x083806d0 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 extern "C" int fprintf(void *f, const char *fmt, ...);
 extern char _Stderr[];
@@ -26,6 +26,11 @@ struct INvRefCountImpl : virtual INvRefCount {
     int AddRef();
     int Release();
 };
+
+inline void *operator new(unsigned, void *p) throw() { return p; }
+struct nvti_atapi_rc : INvRefCountImpl { int AddRef() { return 0; } int Release() { return 0; } };
+template <class T> void nvti_atapi_rc_fn(void *p) { new (p) T; }
+template void nvti_atapi_rc_fn<nvti_atapi_rc>(void *);
 
 struct INvAtapi : INvRefCount {
     virtual int Open(const char *path) = 0;

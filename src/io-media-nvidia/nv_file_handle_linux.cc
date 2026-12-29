@@ -1,9 +1,16 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -linkonce= */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -linkonce= -lsda=_ZN18CNvFileHandleLinuxC2EPKcP4FILEi=0837c710,_ZN18CNvFileHandleLinuxC1EPKcP4FILEi=0837c716,_ZN18CNvFileHandleLinuxD2Ev=0837c71e,_ZN18CNvFileHandleLinuxD1Ev=0837c72a,_ZN18CNvFileHandleLinuxD0Ev=0837c736,_ZN8CNvTrace5TraceE12NvTraceLevelPKc17__builtin_va_list=0837c742,_ZN15INvRefCountImplD1Ev=0837c748,_ZN15INvRefCountImplD0Ev=0837c74e */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 fclose=0x08045990 sync=0x08045774 _ZN19CNvFileHandleCommonC2EPKc=0x08172b40 _ZN19CNvFileHandleCommonD2Ev=0x08172ea0 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
+#include "nv_trace_lsda.h"
 extern const char nv_rc_expr[] __asm__("nv_file_linux_rc_expr");
 extern const char nv_rc_fmt[] __asm__("nv_file_linux_assert_fmt");
 extern const char nv_rc_file[] __asm__("nv_file_linux_rc_file");
+#define NV_EMIT_REFCOUNT_DTOR
 #include "nv_file_handle.h"
+
+inline void *operator new(unsigned, void *p) throw() { return p; }
+struct nv_fhl_rc : INvRefCountImpl { int AddRef() { return 0; } int Release() { return 0; } };
+template <class T> void nv_fhl_rc_fn(void *p) { new (p) T; }
+template void nv_fhl_rc_fn<nv_fhl_rc>(void *);
 
 extern "C" int fclose(FILE *fp);
 extern "C" void sync(void);

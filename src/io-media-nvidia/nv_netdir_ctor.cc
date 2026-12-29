@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN15INvRefCountImplD1Ev=0837e880:4,_ZN15INvRefCountImplD0Ev=0837e886,_ZN15CNvNetDirectoryC2Ev=0837e88c,_ZN15CNvNetDirectoryC1Ev=0837e898 */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 _Znwj=0x08045c60 _Znaj=0x08044fdc atexit=0x08045b1c */
 extern const char nv_netdir_ctor_nv_rc_expr[] = "__INvRefCountIMPL_m_ulRefCount == 0";
 extern const char nv_netdir_ctor_nv_rc_fmt[] = "%s:%d: NV_ASSERT failed: %s\n";
@@ -157,3 +157,8 @@ CNvNetDirectory::CNvNetDirectory()
     if (__builtin_expect(nd_cache_get(0x9c42, 3000, &owner) < 0, 1))
         hv_trace_print(hv_trace_get(), 1, "ERROR: *** Failed to get connnection cache!\n");
 }
+
+inline void *operator new(unsigned, void *p) throw() { return p; }
+struct nv_netdir_rc : INvRefCountImpl { unsigned long AddRef() { return 0; } unsigned long Release() { return 0; } };
+template <class T> void nv_netdir_rc_fn(void *p) { new (p) T; }
+template void nv_netdir_rc_fn<nv_netdir_rc>(void *);

@@ -1,6 +1,6 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN17CMediaAudioDtsDspD1Ev,_ZTv0_n20_N17CMediaAudioDtsDspD1Ev,_ZThn204_N17CMediaAudioDtsDspD1Ev,_ZThn200_N17CMediaAudioDtsDspD1Ev,_ZThn76_N17CMediaAudioDtsDspD1Ev,_ZThn72_N17CMediaAudioDtsDspD1Ev,_ZThn8_N17CMediaAudioDtsDspD1Ev,_ZN17CMediaAudioDtsDspD0Ev,_ZTv0_n20_N17CMediaAudioDtsDspD0Ev,_ZThn204_N17CMediaAudioDtsDspD0Ev,_ZThn200_N17CMediaAudioDtsDspD0Ev,_ZThn76_N17CMediaAudioDtsDspD0Ev,_ZThn72_N17CMediaAudioDtsDspD0Ev,_ZThn8_N17CMediaAudioDtsDspD0Ev,_ZThn8_N17CMediaAudioDtsDsp3m14Ev,_ZThn8_N17CMediaAudioDtsDsp2m8Ev -lsda=_ZN17CMediaAudioDtsDspD1Ev=0837b76c,_ZN17CMediaAudioDtsDspD0Ev=0837b774 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN17CMediaAudioDtsDspD1Ev,_ZTv0_n20_N17CMediaAudioDtsDspD1Ev,_ZThn204_N17CMediaAudioDtsDspD1Ev,_ZThn200_N17CMediaAudioDtsDspD1Ev,_ZThn76_N17CMediaAudioDtsDspD1Ev,_ZThn72_N17CMediaAudioDtsDspD1Ev,_ZThn8_N17CMediaAudioDtsDspD1Ev,_ZN17CMediaAudioDtsDspD0Ev,_ZTv0_n20_N17CMediaAudioDtsDspD0Ev,_ZThn204_N17CMediaAudioDtsDspD0Ev,_ZThn200_N17CMediaAudioDtsDspD0Ev,_ZThn76_N17CMediaAudioDtsDspD0Ev,_ZThn72_N17CMediaAudioDtsDspD0Ev,_ZThn8_N17CMediaAudioDtsDspD0Ev,_ZThn8_N17CMediaAudioDtsDsp3m14Ev,_ZThn8_N17CMediaAudioDtsDsp2m8Ev -lsda=_ZN15INvRefCountImplD1Ev=0837b744,_ZN15INvRefCountImplD0Ev=0837b74a,_ZN15CMediaAudioBaseD1Ev=0837b750,_ZN15CMediaAudioBaseD0Ev=0837b75e,_ZN17CMediaAudioDtsDspD1Ev=0837b76c,_ZN17CMediaAudioDtsDspD0Ev=0837b774 */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-#include "media_audio_base.h"
+#include "media_audio_base_dtor.h"
 
 struct CNvPesParser {
     CNvPesParser();
@@ -12,7 +12,7 @@ struct CMediaAudioDtsDsp : CDspMediaAudioBase {
     CMediaAudioDtsDsp() : CDspMediaAudioBase(0, 0) {}
     void m14() {}
     void m8() {}
-    char pad[0x6e8];
+    char pad[0x1c];
     CNvPesParser m_pes;
 };
 
