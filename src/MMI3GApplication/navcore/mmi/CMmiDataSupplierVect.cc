@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-defer-pop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 memset=0x0804b7cc _ZN20CMmiDataSupplierVectC1Ev=0x08ed7794 _ZTV20CMmiDataSupplierVect=0x098a1a58 */
 #pragma interface
 #include "../kdv/kdvData.h"

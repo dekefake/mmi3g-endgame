@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-defer-pop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 #include "icbMessages.h"
 
 enum { TEXT_SIZE = 32, TIME_TEXT_SIZE = 32, FORMAT_VALID = 0x1000, TIME_VALID = 0xfff, MINUTES = 60 };

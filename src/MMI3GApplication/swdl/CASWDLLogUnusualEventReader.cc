@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-defer-pop -fcheck-new -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CSWStringD1Ev=0x08609ae0 _Znwj=0x0807e738 _ZN13CSWFileReaderC1Ev=0x086e6200 _ZN13CSWFileReaderD1Ev=0x086e6554 _ZN13CSWFileWriterC1Ev=0x086e4808 _ZN13CSWFileWriterD1Ev=0x086e5bfc _ZN18CSWUnusualEventPtrD1Ev=0x086881dc _ZN18CSWUnusualEventPtrC1EP15CSWUnusualEvent=0x086878f4 _ZN15CSWUnusualEventC1Ev=0x086a908c */
 #include "CASWDLLogUnusualEventReader.h"
 #include "CASWDownloadCtrlDataContainerCore.h"
