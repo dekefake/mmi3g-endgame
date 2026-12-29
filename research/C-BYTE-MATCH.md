@@ -16862,3 +16862,13 @@ Most near misses came from what one cse block can see. It ends at a label and at
   functions).
 - **An inline helper's arguments** are evaluated before its stores: a value loaded ahead of the stores was an
   argument (`btpc_listen`).
+
+## Member offsets and copies in GCC 3.4 `-Os` C++ (MMI3GApplication)
+
+- **An address built as base + offset** tells whether a member is nested: for an `int` at `n`, a base of `n & ~60` is
+  the compiler splitting a plain member's offset (`self + 64`, then `@(48)`); any other base is a nested struct at
+  that offset, reached through a reference to it when several fields use the same base register.
+- **A by-value `char` parameter stored to the stack and read back**: it is passed on to an inline setter taking
+  `const char &`.
+- **A `const T &` argument that points at a zero on the stack**: the caller passes a literal (`assign(0)`).
+- **Classes with virtual functions defined in a `.cc`** need `#pragma interface`, or the file emits their vtables.
