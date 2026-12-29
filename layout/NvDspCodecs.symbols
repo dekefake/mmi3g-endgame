@@ -190,8 +190,17 @@
 8074f288 set_revocation_list
 8074f300 next_content_block
 8074f5e4 verify_certificate
+80759740 wma_set_tables
+80759a40 wma_table_addresses
+80759a74 wma_table_records
+80759ad8 wma_copy_tables
+80759bd4 wma_get_tables
+80759c54 wma_state_records
 80759ca0 wma_version
+80759d64 wma_check_records
+80759e08 wma_check_handle
 80759e30 wma_control
+8075a0fc wma_check_buffers
 8075a320 wma_process
 8075ce40 wma_bits_reset
 8075ce54 wma_bits_start_packet
@@ -203,6 +212,9 @@
 8075d274 wma_bits_skip
 8075d32c wma_bits_add_packet
 8075d570 wma_bits_init
+8075f6c0 wma_state_init
+8075f760 wma_tables_init
+8075f810 wma_decode
 807692b4 mpeg4_process
 8076b6d8 mpeg4_control
 8076caa0 mpeg4_alg_moved
@@ -1095,6 +1107,7 @@
 8081c850 var_8081c850
 8081ca38 pNVTIMon
 8081ca3c var_8081ca3c
+8081ca6c wma_ialg_fxns
 8081ca90 var_8081ca90
 8081cb34 var_8081cb34
 8081cb88 var_8081cb88

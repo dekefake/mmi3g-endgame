@@ -19,11 +19,11 @@ typedef struct {
 } WmaChannel;
 
 typedef struct {
-    const void *fft_twiddles;
-    const void *vlc_tables;
-    const void *math_tables;
-    const void *mdct_tables;
-    const int *window_steps[16];
+    const char *fft_twiddles;
+    const char *vlc_tables;
+    const char *math_tables;
+    const char *mdct_tables;
+    const char *window_steps[17];
 } WmaTables;
 
 typedef struct {
@@ -49,7 +49,8 @@ typedef struct {
     char unknown_60[24];
     unsigned short channel_count;
     unsigned short unknown_7a;
-    int unknown_7c;
+    short unknown_7c;
+    unsigned short bits;
     int bit_reservoir;
     char unknown_84[42];
     short frame_size;
@@ -87,7 +88,49 @@ typedef struct {
     WmaCore *core;
     void *unknown_4;
     int packet_lost;
+    char unknown_c[52];
+    WmaCore core_memory;
+    WmaBitReader bits;
+    int unknown_19c;
+    int unknown_1a0;
+    int unknown_1a4;
+    char unknown_1a8[8];
+    int unknown_1b0;
+    unsigned char packet[128];
+    int unknown_234;
+    int unknown_238;
+    int unknown_23c;
+    int unknown_240;
+    int unknown_244;
+    short unknown_248;
+    short unknown_24a;
 } WmaDecoder;
+
+typedef struct {
+    int unknown_0;
+    long sample_rate;
+    long bytes_per_second;
+    long channel_mask;
+    unsigned short codec_tag;
+    unsigned short channels;
+    unsigned short block_align;
+    unsigned short bits;
+    unsigned short encode_options;
+    int unknown_2c;
+    char *packet_buffer;
+} WmaFormat;
+
+typedef struct {
+    WmaFormat *format;
+    WmaDecoder *decoder;
+    short consumed;
+    unsigned short unknown_a;
+    int samples;
+    unsigned short packet_size;
+    int result;
+    int unknown_18;
+    WmaDecoder memory;
+} WmaState;
 
 void wma_bits_reset(WmaBitReader *bits);
 void wma_bits_start_packet(WmaBitReader *bits);
