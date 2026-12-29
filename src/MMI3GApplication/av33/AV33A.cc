@@ -16,28 +16,21 @@ int f08432ac0(char *self, char *a, int *key, int x)
     CHBTrace t(&ti08432ac0);
     char b = 0;
     ok = f1_08432ac0(self, a, key, &b);
-    if (!ok) {
-        if (*key == 8)
-            f3_08432ac0(a);
-    } else {
+    if (ok)
         ok = f2_08432ac0(self, a, key, b, x);
-        if (ok)
-            goto next;
-    }
-    t.warning(fmt08432ac0, nm08432ac0(key));
-next:
+    else if (*key == 8)
+        f3_08432ac0(a);
+    if (!ok)
+        t.warning(fmt08432ac0, nm08432ac0(key));
     if (*key == 4) {
         int k1 = 6;
         ok = f1_08432ac0(self, a, &k1, &b);
         if (ok) {
             int k2 = 6;
             ok = f2_08432ac0(self, a, &k2, b, x);
-            if (!ok)
-                goto w;
-        } else {
-        w:
-            int k3;
-            k3 = 6;
+        }
+        if (!ok) {
+            int k3 = 6;
             t.warning(fmt08432ac0, nm08432ac0(&k3));
         }
     }

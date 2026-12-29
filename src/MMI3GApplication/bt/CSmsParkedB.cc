@@ -179,6 +179,8 @@ extern const char msg_8694_3[] __asm__("s_096fcc54");
 extern const char msg_8694_4[] __asm__("s_096fcc90");
 
 struct ModeSub8694 {
+    bool isMode(int mode) const { return m_4 == mode; }
+
     int m_0;
     int m_4;
 };
@@ -215,11 +217,7 @@ void C08988694::setState(int st)
         break;
     case 2: {
         ModeSub8694 *sub = &m_40.m_3c->m_6c;
-        int m = sub->m_4;
-        if (m == 2)
-            goto ign2;
-        if (m == 3) {
-        ign2:
+        if (sub->isMode(2) || sub->isMode(3)) {
             trace.info(msg_8694_2);
         } else {
             v4(st);

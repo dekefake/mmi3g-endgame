@@ -95,15 +95,10 @@ int xacFindBorderCode(int first, int second, int code, int *found)
     *found = 0;
     xacLock(g_borderMutex);
     mark = xacCheckMark();
-    if (mark < 0)
-        goto failed;
-    if (xacReadBorder(first, second, code, found))
-        goto failed;
-    if (mark != xacCheckMark())
-        goto failed;
-    xacUnlock(g_borderMutex, 210);
-    return 0;
-failed:
+    if (mark >= 0 && !xacReadBorder(first, second, code, found) && mark == xacCheckMark()) {
+        xacUnlock(g_borderMutex, 210);
+        return 0;
+    }
     xacUnlock(g_borderMutex, 215);
     return -1;
 }

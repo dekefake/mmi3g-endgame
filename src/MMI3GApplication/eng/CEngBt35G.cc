@@ -36,16 +36,13 @@ void f089249e0(char *self, long long *a)
             int r = g089249e0(self, &y, 1);
             switch (r) {
             case 0:
-                l28 = r;
-                goto doneA;
-            case 1:
-                l28 = r;
-            doneA:
-                ((int *)self)[16] = 0;
+                l28 = 0;
                 break;
-            default:
-                ((int *)self)[16] = 0;
+            case 1:
+                l28 = 1;
+                break;
             }
+            ((int *)self)[16] = 0;
         }
         break;
     }
@@ -61,16 +58,13 @@ void f089249e0(char *self, long long *a)
             int r = g089249e0(self, &y, 2);
             switch (r) {
             case 0:
-                l28 = r;
-                goto doneB;
-            case 1:
-                l28 = r;
-            doneB:
-                ((int *)self)[16] = 0;
+                l28 = 0;
                 break;
-            default:
-                ((int *)self)[16] = 0;
+            case 1:
+                l28 = 1;
+                break;
             }
+            ((int *)self)[16] = 0;
         }
         break;
     }

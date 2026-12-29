@@ -52,9 +52,9 @@ void C089897b0::updateCallLists(const void *a, const void *b)
         trace.info(msg_97b0_6);
         F091420a4(this, 0xc0000006U);
     }
-    int ldMe = 0;
-    int rcMe = 0;
-    int mcMe = 0;
+    bool ldMe = false;
+    bool rcMe = false;
+    bool mcMe = false;
     trace.info(msg_97b0_7);
     if (F0898957c(this, m_94, a, b) != 0) {
         trace.info(msg_97b0_8);
@@ -70,12 +70,7 @@ void C089897b0::updateCallLists(const void *a, const void *b)
         trace.info(msg_97b0_12);
         mcMe = 1;
     }
-    if (ldMe)
-        goto upd;
-    if (rcMe)
-        goto upd;
-    if (mcMe) {
-    upd:
+    if (ldMe || rcMe || mcMe) {
         v4(0);
         if (ldMe)
             F091420a4(this, 0xc0000002U);
@@ -135,10 +130,10 @@ void C08988a18::getSimStatus(int &a, int &b, int &mc, int &rc, int &ld)
         __asm__("" : "+r"(z));
         a = z;
         b = z;
-        if (F089889e8(p, 2) != -1)
-            goto okLd;
-        if (F089889e8(p, 15) != -1) {
-        okLd:
+        int i = F089889e8(p, 2);
+        if (i == -1)
+            i = F089889e8(p, 15);
+        if (i != -1) {
             a = 1;
             ld = 0;
         } else {

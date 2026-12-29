@@ -353,17 +353,9 @@ const char *hmiValueName(const CEnumName *table, int value)
 {
     int n = 0;
     const CEnumName *p = table;
-    const char *name;
-    goto test;
-loop:
-    n++;
-    if (value == p->value)
-        return name;
-    p++;
-test:
-    name = p->name;
-    if (name != 0)
-        goto loop;
+    for (n = 0; table[n].name; n++)
+        if (value == table[n].value)
+            return table[n].name;
     CHBString text;
     if (n == 0)
         text = msgTableEmpty;

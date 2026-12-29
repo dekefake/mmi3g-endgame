@@ -58,25 +58,24 @@ static inline int isRampKind(int kind)
 int findCounterWay(short *count, SCross *cross, const SCrossWay *way, int isPair, int attempt)
 {
     int result;
-    if (!isPair)
-        goto none;
-    int kind = way->m_flags & 7168;
-    if (isRampKind(kind) || kind == 0) {
-        if (!searchCounterWay(count, cross, 0, 1, way->m_id, way->m_isForward == 0, &result))
+    if (isPair) {
+        int kind = way->m_flags & 7168;
+        if (isRampKind(kind) || kind == 0) {
+            if (!searchCounterWay(count, cross, 0, 1, way->m_id, way->m_isForward == 0, &result))
+                return result;
+        } else if (kind == 5120 && (cross->m_next.m_flags & 7168) != kind) {
+            if (!searchCounterWay(count, cross, 1, 2, way->m_id, way->m_isForward == 0, &result))
+                return result;
+        }
+        if (!searchCounterWay(count, cross, 2, 2, way->m_id, way->m_isForward == 0, &result))
             return result;
-    } else if (kind == 5120 && (cross->m_next.m_flags & 7168) != kind) {
-        if (!searchCounterWay(count, cross, 1, 2, way->m_id, way->m_isForward == 0, &result))
-            return result;
+        if (attempt == 1) {
+            if (!searchCounterWay(count, cross, 2, 1, way->m_id, way->m_isForward == 0, &result))
+                return result;
+        } else if (attempt == 2) {
+            if (!searchCounterWay(count, cross, 3, 1, way->m_id, way->m_isForward == 0, &result))
+                return result;
+        }
     }
-    if (!searchCounterWay(count, cross, 2, 2, way->m_id, way->m_isForward == 0, &result))
-        return result;
-    if (attempt == 1) {
-        if (!searchCounterWay(count, cross, 2, 1, way->m_id, way->m_isForward == 0, &result))
-            return result;
-    } else if (attempt == 2) {
-        if (!searchCounterWay(count, cross, 3, 1, way->m_id, way->m_isForward == 0, &result))
-            return result;
-    }
-none:
     return 0;
 }

@@ -233,12 +233,11 @@ int BrowserUiAlert(Browser *b, int *frame, int s, int n, int view, int context)
 	r.data[0] = (int)frame;
 	r.data[1] = frame[10];
 	r.data[2] = StrHandleNew(s, n, 0);
-	if (r.data[2] == 0)
-		goto fail;
-	ViewportCopy(&r.data[3], view);
-	if (BrowserPostUiRequest(b, &r))
-		return 1;
-fail:
+	if (r.data[2] != 0) {
+		ViewportCopy(&r.data[3], view);
+		if (BrowserPostUiRequest(b, &r))
+			return 1;
+	}
 	UiRequestFree(&r);
 	return 0;
 }

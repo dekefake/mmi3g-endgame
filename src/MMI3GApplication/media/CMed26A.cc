@@ -114,12 +114,12 @@ void f08789f10(char *self, int *key)
         return;
     }
     char *l = self + 200;
+    bool same = false;
     if (*(int *)l > 0) {
         char *p = a08789f10(key);
-        if (*(long long *)p == *(long long *)b08789f10(l) && *key == *(int *)l)
-            goto end;
+        same = *(long long *)p == *(long long *)b08789f10(l) && *key == *(int *)l;
     }
-    {
+    if (!same) {
         CHBString s;
         e08789f10(key, &s);
         if (trace.isEnabled(64))
@@ -127,5 +127,4 @@ void f08789f10(char *self, int *key)
         c08789f10(self, self + 200, key, self + 96);
         d08789f10(self + 200, key);
     }
-end:;
 }

@@ -148,13 +148,12 @@ int CGraIZRouteExpander::expand(CGraIZRoute *route, const CGraIZArea *const area
             else
                 result = 1;
         }
-        goto done;
+        return result;
 failed:
         result = 7;
     } else {
         result = 1;
     }
-done:
     return result;
 }
 

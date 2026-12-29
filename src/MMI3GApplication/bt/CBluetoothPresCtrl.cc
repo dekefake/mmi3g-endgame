@@ -3256,14 +3256,18 @@ void CBluetoothPresCtrl::responseGetConnectionHistory(const int &error, CBTConne
             }
         }
         if (!found) {
-            for (i = 0; i < trusted.count(); i++)
-                if (address == trusted[i].address)
-                    goto next;
-            trace.info(msgRemovingFromHistory, address.c_str(), history[n].profile.uuid);
-            requestRemoveConnectionHistoryEntry(history[n].device, history[n].profile);
-            requestAgain = 1;
+            for (i = 0; i < trusted.count(); i++) {
+                if (address == trusted[i].address) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                trace.info(msgRemovingFromHistory, address.c_str(), history[n].profile.uuid);
+                requestRemoveConnectionHistoryEntry(history[n].device, history[n].profile);
+                requestAgain = 1;
+            }
         }
-    next:;
     }
     for (i = 0; i < mPairedDevices.count(); i++)
         trusted.append(mPairedDevices[i]);
