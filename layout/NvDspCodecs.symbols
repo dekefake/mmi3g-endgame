@@ -36,6 +36,17 @@
 80774400 mpeg2_alg_moved
 80774404 mpeg2_alg_deactivate
 80774408 mpeg2_alg_activate
+80774800 fn_80774800
+80774bdc fn_80774bdc
+80774d60 fn_80774d60
+80774f40 fn_80774f40
+80774f60 fn_80774f60
+80775094 fn_80775094
+80779f48 fn_80779f48
+8077a100 fn_8077a100
+8077a42c fn_8077a42c
+8077a800 fn_8077a800
+8077a890 fn_8077a890
 8077b178 dtcp_log
 8077b3d8 dtcp_send_message
 8077b844 dtcp_handle_message
@@ -51,6 +62,7 @@
 80785b4c audio_encoder_task
 80786ec4 video_decoder_task
 8078d8d0 transfer_channel_write
+8078dac0 fn_8078dac0
 8078e364 transfer_channel_read
 8078e520 transfer_channel_bytes_available
 8078e860 transfer_channel_request
@@ -75,6 +87,7 @@
 80797258 transfer_scheduler_update_status
 80797c18 src_create
 80797f6c src_delete
+807996ac fn_807996ac
 80799bc0 audio_mixer_init
 80799c0c audio_mixer_exit
 80799c24 audio_mixer_send_reply
@@ -101,6 +114,7 @@
 8079f714 av_clock_set
 8079f758 av_clock_get
 8079f908 av_stream_get_pts
+807a014c fn_807a014c
 807a0be0 mpeg2dec_init
 807a0d58 mpeg2dec_exit
 807a0db4 mpeg2dec_setup

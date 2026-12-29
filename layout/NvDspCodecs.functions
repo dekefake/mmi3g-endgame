@@ -1,7 +1,14 @@
 # address size source section flags
+80785584 6c src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text:_fn_80785584
+807855f0 114 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text:_codec_stream_reset
+80785704 120 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text:_audio_decoder_flush
+80785824 328 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text:_audio_encoder_collect_input
+807864dc 9e8 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text:_codec_output_audio
 807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text:_sbcenc_exit
 807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text:_mp3enc_exit
 807d2720 64 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_alloc
 807d2784 50 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_free
 807d27d4 34 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_memcpy
+8081cc7c 4 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .far
+8085ee19 1e8 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .const
 8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const
