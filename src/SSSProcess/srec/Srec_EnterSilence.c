@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct StarRecCand *nodes,
-                       int node) __asm__("FUN_080c3188");
-
 void Srec_EnterSilence(struct SrecPhon *phon, int score, int path, struct StarRecCand *nodes, int node)
 {
     int insert;

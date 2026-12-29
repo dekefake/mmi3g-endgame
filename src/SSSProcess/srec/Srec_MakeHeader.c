@@ -3,7 +3,6 @@
 
 char *StarRec_PAL_strcpy(char *to, const char *from);
 char *StarRec_PAL_strcat(char *to, const char *from);
-struct SrecHeader Srec_MakeHeader(const unsigned char *data, int size) __asm__("FUN_080b5564");
 
 struct SrecHeader Srec_MakeHeader(const unsigned char *data, int size)
 {

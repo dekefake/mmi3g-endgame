@@ -7,8 +7,6 @@ void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
 unsigned int StarRec_PAL_strlen(const char *text);
 void CRYPTO_InitData(void);
 void CRYPTO_DeCodeString(const char *text, char *to);
-int Srec_AddWords(struct Srec *srec, int rule, int word, unsigned int *length,
-                  unsigned char **data) __asm__("FUN_080bce0c");
 
 int crypto_ready = 0;
 
@@ -37,10 +35,10 @@ int Srec_AddWords(struct Srec *srec, int rule, int word, unsigned int *length, u
     internStarRec_PAL_free(srec->netData);
     srec->netData = 0;
     *length = 0;
-    slots = srec->lex->net->rules[rule].slots;
+    slots = srec->phon->net->rules[rule].slots;
     if (word == -1) {
         first = 0;
-        end = srec->lex->net->rules[rule].nslots;
+        end = srec->phon->net->rules[rule].nslots;
     } else if (slots[word].head) {
         first = word;
         end = word + 1;

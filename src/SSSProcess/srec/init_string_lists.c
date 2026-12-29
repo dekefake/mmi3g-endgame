@@ -2,7 +2,6 @@
 #include "srec.h"
 
 void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
-int init_string_lists(struct SrecStrings **lists) __asm__("FUN_080bf508");
 
 int init_string_lists(struct SrecStrings **lists)
 {

@@ -5,10 +5,6 @@ int StarRec_PAL_strcmp(const char *a, const char *b);
 char *StarRec_PAL_strcpy(char *to, const char *from);
 int ident_get(void *ident, const char *name, int *value, int *size);
 void EncoderWbe11_1588(struct Segmenter *search, int f4, int f8, int f12) __asm__("FUN_080b265c");
-int Srec_IsTrainingReady(struct Srec *srec) __asm__("FUN_080b8d28");
-int Srec_GetSaveSize(struct Srec *srec) __asm__("FUN_080b56a4");
-struct SrecHeader Srec_MakeHeader(const unsigned char *data, int size) __asm__("FUN_080b5564");
-int Srec_SetAdaptiveParams(struct Srec *srec, const unsigned char *data) __asm__("FUN_080b56fc");
 
 int Srec_SetAdaptiveParams(struct Srec *srec, const unsigned char *data)
 {

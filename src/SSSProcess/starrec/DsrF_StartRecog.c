@@ -111,12 +111,12 @@ int Srec_Start(void *srec, int mode, const char *grammar, int wordPause, int tra
                int timeout, int adapt, int f532, int f536, int f540, int skip, int f1196, int wildcard, int f1596) __asm__("FUN_080b5f54");
 void Srec_SetF1060(void *srec, int value) __asm__("FUN_080c01b8");
 void Srec_SetSearchRange(void *srec, int from, int to) __asm__("FUN_080c02a0");
-void Srec_106(void *srec, int value) __asm__("FUN_080c032c");
-void Srec_115(void *srec, int value) __asm__("FUN_080c10bc");
-void Srec_116(void *srec, int value) __asm__("FUN_080c10e0");
-void Srec_117(void *srec, int value) __asm__("FUN_080c1104");
-int Srec_118(void *srec) __asm__("FUN_080c1128");
-int Srec_127(void *srec, int value) __asm__("FUN_080c12f8");
+void Srec_SetF4908(void *srec, int value) __asm__("FUN_080c032c");
+void Srec_SetStateCount(void *srec, int value) __asm__("FUN_080c10bc");
+void Srec_SetMaxFrames(void *srec, int value) __asm__("FUN_080c10e0");
+void Srec_SetDataTypes(void *srec, int value) __asm__("FUN_080c1104");
+int Srec_GetDataTypes(void *srec) __asm__("FUN_080c1128");
+int Srec_SetListEnrollment(void *srec, int value) __asm__("FUN_080c12f8");
 int DsrF_StartRecog(int handle) __asm__("FUN_080ad090");
 
 static inline void Srec_SetEnrollment(struct DsrSrec *srec, struct DsrModels *models, int enroll)
@@ -208,7 +208,7 @@ int DsrF_StartRecog(int handle)
         return 21;
     }
     frames /= 10;
-    Srec_116(srec, frames);
+    Srec_SetMaxFrames(srec, frames);
     if (recogHandles[handle]->config->maxUtteranceLen < 0 || recogHandles[handle]->config->maxUtteranceLen > frames * 10) {
         StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_MaxUtteranceLen'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
@@ -235,7 +235,7 @@ int DsrF_StartRecog(int handle)
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 21;
     }
-    Srec_115(srec, recogHandles[handle]->config->nbest);
+    Srec_SetStateCount(srec, recogHandles[handle]->config->nbest);
     recogHandles[handle]->srec->phon->f4584 = recogHandles[handle]->config->f2208;
     recordVqv = recogHandles[handle]->config->recordVqv;
     if (enroll)
@@ -245,7 +245,7 @@ int DsrF_StartRecog(int handle)
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 5;
     }
-    flags = Srec_118(srec);
+    flags = Srec_GetDataTypes(srec);
     switch (recogHandles[handle]->config->processVqv) {
     case 0:
         flags &= ~0x140;
@@ -275,10 +275,10 @@ int DsrF_StartRecog(int handle)
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 5;
     }
-    Srec_117(srec, flags);
-    Srec_106(srec, recogHandles[handle]->config->f4908);
+    Srec_SetDataTypes(srec, flags);
+    Srec_SetF4908(srec, recogHandles[handle]->config->f4908);
     Srec_SetSearchRange(srec, recogHandles[handle]->config->phrasePause, recogHandles[handle]->config->phraseProlong);
-    if (Srec_127(srec, recogHandles[handle]->config->listEnrollment) == 0) {
+    if (Srec_SetListEnrollment(srec, recogHandles[handle]->config->listEnrollment) == 0) {
         StarRec_PAL_strcpy(recogHandles[handle]->message, "invalid parameter range 'DsrP_ListEnrollment'");
         DsrParam_MutexSignal(recogHandles[handle]->mutex);
         return 21;

@@ -14,7 +14,7 @@ int Rps_GetType(void *param, int no) __asm__("FUN_08105208");
 void *Rps_GetValue(void *param, int no) __asm__("FUN_081045e4");
 int Rps_SetText(void *param, int no, const char *text) __asm__("FUN_08104608");
 int DsrParam_IsIndex(int index) __asm__("FUN_080a9b38");
-int Srec_OpenFile(struct Srec *srec, const char *name, void **file) __asm__("FUN_080b33a8");
+int Srec_OpenPcmFile(struct Srec *srec, const char *name, void **file) __asm__("FUN_080b33a8");
 int Srec_GetSubsetMax(struct Srec *srec) __asm__("FUN_080bf6dc");
 int Srec_Restart(struct Srec *srec) __asm__("FUN_080c1284");
 void DsrF_ReportParam(int handle, int param, const char *text) __asm__("FUN_080a9100");
@@ -199,7 +199,7 @@ int DsrParam_ParseValuesV(int handle, unsigned int no, va_list args)
                     else if (no == 275)
                         file = &srec->files[2];
                     if (file != 0) {
-                        if (Srec_OpenFile(srec, dst, file) != 0)
+                        if (Srec_OpenPcmFile(srec, dst, file) != 0)
                             ret = 5;
                     }
                     break;

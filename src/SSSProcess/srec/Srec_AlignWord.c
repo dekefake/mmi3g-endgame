@@ -5,8 +5,6 @@ void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void internStarRec_PAL_free(void *data);
 int StarRecTree_Build(struct Decoder *decoder, struct StarRecNet *net,
                       struct SrecFeatures *features) __asm__("FUN_08102fdc");
-int Srec_AlignWord(struct SrecPhon *phon, struct Block *samples, int rule, int first, int last, int *count,
-                   int **durations) __asm__("FUN_080cb448");
 
 int Srec_AlignWord(struct SrecPhon *phon, struct Block *samples, int rule, int first, int last, int *count,
                    int **durations)

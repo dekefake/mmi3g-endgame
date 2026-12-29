@@ -4,8 +4,6 @@
 void internStarRec_PAL_free(void *data);
 void bitarray_free(struct bitarray *bits);
 void *StarRec_PAL_memset(void *data, int value, unsigned int size);
-void Srec_136(struct SrecPhon *phon, unsigned char *flags, int f8, int f12, int f16) __asm__("FUN_080c3b7c");
-int Srec_ResetPhon(struct SrecPhon *phon, int nframes) __asm__("FUN_080c645c");
 
 int Srec_ResetPhon(struct SrecPhon *phon, int nframes)
 {
@@ -59,7 +57,7 @@ int Srec_ResetPhon(struct SrecPhon *phon, int nframes)
     for (k = 0; k < 100; k++)
         paths->f844[k] = 0xffff;
     StarRec_PAL_memset(phon->history.f28, 0, phon->net->search->nodes[1].arcs + 1);
-    Srec_136(phon, phon->history.f28, 1, 0, -1);
+    Srec_MarkSymbol(phon, phon->history.f28, 1, 0, -1);
     for (j = 0; j < phon->net->search->nodes[1].arcs + 1; j++) {
         phon->history.f32[j] = phon->history.f28[j];
         phon->history.f40[j] = phon->history.f36[j];
@@ -69,12 +67,12 @@ int Srec_ResetPhon(struct SrecPhon *phon, int nframes)
         if (phon->net->search->nodes[i].phone > 0)
             phon->history.nphones++;
     }
-    if (phon->buffer->f8) {
+    if (phon->buffer->maxSets) {
         for (i = 0; i < phon->buffer->nsets; i++) {
             bitarray_free(phon->buffer->sets[i].bits);
             phon->buffer->sets[i].bits = 0;
         }
-        phon->buffer->f8 = 0;
+        phon->buffer->maxSets = 0;
         phon->buffer->nsets = 0;
         internStarRec_PAL_free(phon->buffer->sets);
         phon->buffer->sets = 0;
@@ -84,7 +82,7 @@ int Srec_ResetPhon(struct SrecPhon *phon, int nframes)
             bitarray_free(phon->buffer->blocks[i].bits);
         phon->buffer->last = -1;
         phon->buffer->count = 0;
-        phon->buffer->f24 = 0;
+        phon->buffer->maxBlocks = 0;
         internStarRec_PAL_free(phon->buffer->blocks);
         phon->buffer->blocks = 0;
     }

@@ -92,7 +92,7 @@ struct PNet {
     int quotes;
 };
 
-int PNet_Free(struct PNet **handle) __asm__("FUN_08107d98");
+unsigned short PNet_Free(struct PNet **handle) __asm__("FUN_08107d98");
 int PNet_AddNode(struct PNet *net) __asm__("FUN_081080e4");
 struct PNetNode *PNet_GetLastChild(struct PNet *net, int index) __asm__("FUN_08108144");
 int *PNet_GetAlt(struct PNet *net, int index) __asm__("FUN_0810816e");

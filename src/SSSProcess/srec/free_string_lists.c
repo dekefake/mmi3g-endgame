@@ -2,7 +2,6 @@
 #include "srec.h"
 
 void internStarRec_PAL_free(void *data);
-void free_string_lists(struct SrecStrings **lists) __asm__("FUN_080bf570");
 
 void free_string_lists(struct SrecStrings **lists)
 {

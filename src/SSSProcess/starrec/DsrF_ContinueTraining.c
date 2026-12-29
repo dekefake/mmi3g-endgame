@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-int Srec_IsTrainingActive(void *srec) __asm__("FUN_080b896c");
+int Srec_StopTraining(void *srec) __asm__("FUN_080b896c");
 int Srec_IsTrainingReady(void *srec) __asm__("FUN_080b8d28");
 int Srec_StartTraining(void *srec, int speaker) __asm__("FUN_080b8890");
 int DsrF_ContinueTraining(int handle) __asm__("FUN_080b1554");
@@ -12,7 +12,7 @@ int DsrF_ContinueTraining(int handle)
     int err;
 
     if (ret == 0) {
-        if (Srec_IsTrainingActive(DSR_handles[handle]->srec) == 1) {
+        if (Srec_StopTraining(DSR_handles[handle]->srec) == 1) {
             StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not in training mode");
             ret = 63;
         }

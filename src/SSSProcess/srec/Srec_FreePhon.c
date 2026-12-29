@@ -3,9 +3,7 @@
 
 void internStarRec_PAL_free(void *data);
 void bitarray_free(struct bitarray *bits);
-void Srec_142(struct SrecPhon *phon) __asm__("FUN_080c61a0");
 void SAIPDevCBData_2375(struct SrecFeatures **features) __asm__("FUN_08100c94");
-void Srec_FreePhon(struct SrecPhon **handle) __asm__("FUN_080c5c78");
 
 void Srec_FreePhon(struct SrecPhon **handle)
 {
@@ -16,7 +14,7 @@ void Srec_FreePhon(struct SrecPhon **handle)
         return;
     internStarRec_PAL_free(phon->history.levels);
     phon->history.levels = 0;
-    Srec_142(phon);
+    Srec_FreePhonStates(phon);
     internStarRec_PAL_free(phon->history.beams);
     phon->history.beams = 0;
     internStarRec_PAL_free(phon->history.bests);
@@ -79,7 +77,7 @@ void Srec_FreePhon(struct SrecPhon **handle)
     internStarRec_PAL_free(phon->f28);
     phon->f28 = 0;
     if (phon->buffer) {
-        if (phon->buffer->f8) {
+        if (phon->buffer->maxSets) {
             for (i = 0; i < phon->buffer->nsets; i++) {
                 bitarray_free(phon->buffer->sets[i].bits);
                 phon->buffer->sets[i].bits = 0;

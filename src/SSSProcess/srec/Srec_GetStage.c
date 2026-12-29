@@ -4,7 +4,6 @@
 void *internStarRec_PAL_realloc(void *data, unsigned int size);
 void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
 void Srec_ScaleToFloat(const int *in, char *out, int count, struct SrecScale scale) __asm__("FUN_080c1528");
-void Srec_GetStage(struct Srec *srec, int stage, unsigned short *size, void **data) __asm__("FUN_080c0364");
 
 void Srec_GetStage(struct Srec *srec, int stage, unsigned short *size, void **data)
 {

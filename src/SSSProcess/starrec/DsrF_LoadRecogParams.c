@@ -34,8 +34,8 @@ void StarRecSession_Close(void *session) __asm__("FUN_080a90d0");
 int Srec_FreeData(void *srec) __asm__("FUN_080b3950");
 void Srec_FreeParams(void *srec) __asm__("FUN_080b3718");
 int Srec_LoadParams(void *srec, const char *name, int mapped, int mode) __asm__("FUN_080b3abc");
-const char *Srec_GetError(void *srec) __asm__("FUN_080bffb8");
-int Srec_GetF1072(void *srec) __asm__("FUN_080bf778");
+const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
+int Srec_GetRate(void *srec) __asm__("FUN_080bf778");
 const char **Srec_GetLanguage(void *srec) __asm__("FUN_080bf79c");
 void SearchTask_Free(void *task) __asm__("FUN_080b2090");
 void Files_FreeName(char **name) __asm__("FUN_080aae2c");
@@ -148,14 +148,14 @@ int DsrF_LoadRecogParams(int handle)
                                   DsrParam_ParseSwitch(((struct DsrParams *)DSR_handles[handle]->config)->noise).value);
             if (ret != 0) {
                 StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: reading basic data: ");
-                StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
+                StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetErrorText(DSR_handles[handle]->srec));
             }
         }
         Files_FreeName(&name);
         if (ret == 0) {
             const char **language;
 
-            ((struct DsrParams *)DSR_handles[handle]->config)->f1072 = Srec_GetF1072(DSR_handles[handle]->srec);
+            ((struct DsrParams *)DSR_handles[handle]->config)->f1072 = Srec_GetRate(DSR_handles[handle]->srec);
             language = Srec_GetLanguage(DSR_handles[handle]->srec);
             StarRec_PAL_strcpy(((struct DsrParams *)DSR_handles[handle]->config)->language,
                                language != 0 && *language != 0 ? *language : "");

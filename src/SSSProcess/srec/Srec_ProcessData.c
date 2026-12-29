@@ -3,9 +3,6 @@
 
 void *internStarRec_PAL_realloc(void *data, unsigned int size);
 void *StarRec_PAL_memcpy(void *to, const void *from, unsigned int size);
-void Srec_004(struct SrecPcmFile *file, const short *samples, int count) __asm__("FUN_080b3560");
-int Srec_ProcessFeatures(struct Srec *srec, struct Features *features, int last) __asm__("FUN_080b76e4");
-int Srec_ProcessData(struct Srec *srec, int last) __asm__("FUN_080b7474");
 
 int Srec_ProcessData(struct Srec *srec, int last)
 {
@@ -27,7 +24,7 @@ int Srec_ProcessData(struct Srec *srec, int last)
                 DataBuf_Skip(session->pcm, count);
             written = DataBuf_Write(session->pcm, srec->frame, count);
         }
-        Srec_004(srec->clearedFile, srec->frame, count);
+        Srec_WritePcmFile(srec->clearedFile, srec->frame, count);
         if (srec->sink.write) {
             char *data;
             struct SrecRecord record;

@@ -2,7 +2,6 @@
 #include "srec.h"
 
 void EncoderWbe11_1591(struct Segmenter *search, int from, int to) __asm__("FUN_080b26a0");
-void Srec_SetSearchRange(struct Srec *srec, int from, int to) __asm__("FUN_080c02a0");
 
 void Srec_SetSearchRange(struct Srec *srec, int from, int to)
 {

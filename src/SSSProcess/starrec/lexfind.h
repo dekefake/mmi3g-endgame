@@ -1,4 +1,5 @@
 #include <stdarg.h>
+#include "lexcols.h"
 
 struct LexTab {
     int f0[9];
@@ -74,40 +75,6 @@ struct LexFind {
     int f360;
 };
 
-struct PhoneRule {
-    unsigned char len;
-    unsigned char context;
-    unsigned char code;
-    unsigned char mask;
-};
-
-struct PhoneGroup {
-    unsigned char code;
-    unsigned char mask;
-    unsigned char nrules;
-    unsigned char ncodes;
-};
-
-struct LexCols {
-    int nrules;
-    int firstRule;
-    struct PhoneGroup *altGroups;
-    int firstCode;
-    struct PhoneRule *rules;
-    int f20;
-    short *codes;
-    short *models;
-    int f32;
-    struct PhoneGroup *groups;
-    short boundary;
-    int size;
-    short *right;
-    short *mid;
-    short *left;
-    unsigned char *marks;
-    int nlanguages;
-};
-
 struct StarRecCodeBook;
 
 struct Rps {
@@ -148,13 +115,9 @@ int UTF8_Code(unsigned short code, char **out, int *left);
 int Rps_SetText(struct Rps *rps, const char *name, const char *text) __asm__("FUN_08104608");
 void Rps_Concat(struct Rps *rps, const char *text, ...) __asm__("FUN_081047b4");
 void *StarRecMutex_CreateIn(void *mem, int size) __asm__("FUN_081052bc");
-int LexCols_Grow(struct LexCols *cols, int index) __asm__("FUN_08105334");
-int StarRecPhone_ToModels(struct LexCols *cols, const short *from, short *to, int count, int *max, int mode)
-    __asm__("FUN_081056d4");
 void StarRecCodes_Delete(short *a, short *b, short *c, int len, int count, int pos) __asm__("FUN_081053f8");
 void StarRecCodes_MarkContexts(unsigned char *marks, int count, const short *right, const short *mid, const short *left)
     __asm__("FUN_08105444");
-void LexCols_Free(struct LexCols **handle) __asm__("FUN_08105518");
 void StarRecModel_Free(struct StarRecCodeBook **handle) __asm__("FUN_08105690");
 int LexTab_ReadOffset(const unsigned char *table, int index) __asm__("FUN_08105e44");
 void LexTab_Free(struct LexTab *tab) __asm__("FUN_08105e68");

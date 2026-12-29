@@ -1,18 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "starrec.h"
 #include "langset.h"
-
-struct StarRecRules {
-    int f0;
-    void *f4;
-    int f8;
-    void *f12;
-    void *f16;
-    int f20;
-    void *f24;
-    short f28;
-    int f32;
-};
+#include "lexcols.h"
 
 struct StarRecRef *StarRec_refs[64];
 int StarRec_refsReady = 0;
@@ -73,7 +62,7 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
     enum StarRecError err;
     struct StarRec *rec;
     struct StarRecLexicon *lexicon;
-    struct StarRecRules *rules;
+    struct LexColsInfo *rules;
     struct StarRecDict *dict;
     struct DecoderInfo *slms;
     struct StarRecHmm *hmm;
@@ -82,7 +71,7 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
 
     rec = *handle = internStarRec_PAL_calloc(1, sizeof(struct StarRec));
     lexicon = internStarRec_PAL_calloc(1, sizeof(struct StarRecLexicon));
-    rules = internStarRec_PAL_calloc(1, sizeof(struct StarRecRules));
+    rules = internStarRec_PAL_calloc(1, sizeof(struct LexColsInfo));
     dict = internStarRec_PAL_calloc(1, sizeof(struct StarRecDict));
     slms = internStarRec_PAL_calloc(1, sizeof(struct DecoderInfo));
     model = internStarRec_PAL_calloc(1, sizeof(struct VoicesData));
@@ -107,7 +96,7 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
     model->offsets = 0;
     model->linear = 0;
     rec->lexicon = lexicon;
-    rec->f4 = rules;
+    rec->phones = rules;
     rec->dict = dict;
     rec->decoder = slms;
     rec->langs = 0;
@@ -163,11 +152,11 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
                     if (size <= 4) {
                         err = STARREC_ERROR_END;
                     } else {
-                        rules->f0 = data[pos++];
+                        rules->nrules = data[pos++];
                         rules->f8 = data[pos++];
                         rules->f20 = data[pos++];
-                        rules->f28 = data[pos++];
-                        rules->f32 = data[pos++];
+                        rules->boundary = data[pos++];
+                        rules->nlanguages = data[pos++];
                     }
                     break;
                 case 'P' << 8:
@@ -269,13 +258,13 @@ static inline int readArd(int fd, const char *path, struct StarRec **handle)
         } else if (StarRec_PAL_strcmp(header.name, "DSR_INT_BMATSTAOFFSET") == 0) {
             err = StarRecFile_LoadInts(fd, &header, &hmm->f20);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_RUL_RULES") == 0) {
-            err = StarRecFile_LoadBytes(fd, &header, &rules->f4);
+            err = StarRecFile_LoadBytes(fd, &header, (void **)&rules->rules);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_RUL_STRINGS") == 0) {
-            err = StarRecFile_LoadShorts(fd, &header, &rules->f12);
+            err = StarRecFile_LoadShorts(fd, &header, (void **)&rules->codes);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_RUL_MONOPHONES") == 0) {
-            err = StarRecFile_LoadShorts(fd, &header, &rules->f16);
+            err = StarRecFile_LoadShorts(fd, &header, (void **)&rules->models);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_RUL_RANGES") == 0) {
-            err = StarRecFile_LoadBytes(fd, &header, &rules->f24);
+            err = StarRecFile_LoadBytes(fd, &header, (void **)&rules->groups);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_LEX_TREE") == 0) {
             err = StarRecFile_LoadInts(fd, &header, &dict->f4);
         } else if (StarRec_PAL_strcmp(header.name, "DSR_FLOAT_LEX_MODSTRINGS") == 0) {

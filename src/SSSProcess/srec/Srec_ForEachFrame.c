@@ -2,11 +2,6 @@
 #include "srec.h"
 
 void internStarRec_PAL_free(void *data);
-int Srec_AlignWord(struct SrecPhon *phon, struct Block *samples, int rule, int first, int last, int *count,
-                   int **durations) __asm__("FUN_080cb448");
-int Srec_ForEachFrame(struct FrameScore *score, struct SrecPhon *phon, struct Block *samples,
-                      struct Triples *words, void *arg, int (*call)(void *arg, struct FrameScore *score))
-    __asm__("FUN_0810c554");
 
 int Srec_ForEachFrame(struct FrameScore *score, struct SrecPhon *phon, struct Block *samples,
                       struct Triples *words, void *arg, int (*call)(void *arg, struct FrameScore *score))

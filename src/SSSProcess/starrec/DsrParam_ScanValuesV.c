@@ -38,7 +38,7 @@ int Srec_GetPatternCount(struct Srec *srec, const char *name) __asm__("FUN_080bf
 int Srec_GetEnrolledPatternCount(struct Srec *srec, const char *name) __asm__("FUN_080bfd5c");
 int Srec_GetAvailablePattern(struct Srec *srec, const char *name) __asm__("FUN_080bfd88");
 int Srec_GetEnrolledPatternList(struct Srec *srec, const char *name, void **list, int *count) __asm__("FUN_080bfe90");
-const char *Srec_GetError(struct Srec *srec) __asm__("FUN_080bffb8");
+const char *Srec_GetErrorText(struct Srec *srec) __asm__("FUN_080bffb8");
 int Srec_GetTiming(struct Srec *srec) __asm__("FUN_080c12b4");
 int DsrParam_ScanValuesV(int handle, int no, va_list args) __asm__("FUN_080aa4e4");
 
@@ -94,7 +94,7 @@ static inline int getPatterns(struct Srec *srec, const char *name, char *text, u
         Text_Join(text, size - 1, "could not find <", name, ">", 0);
         return 50;
     }
-    Text_Join(text, size - 1, Srec_GetError(srec), 0);
+    Text_Join(text, size - 1, Srec_GetErrorText(srec), 0);
     return 5;
 }
 

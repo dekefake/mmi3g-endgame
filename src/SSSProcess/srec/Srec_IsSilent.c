@@ -1,9 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-int Srec_130(int link, struct SrecPhon *phon) __asm__("FUN_080c1610");
 int bitarray_tst(struct bitarray *bits, unsigned int index);
-int Srec_IsSilent(struct SrecPhon *phon) __asm__("FUN_080c73c8");
 
 int Srec_IsSilent(struct SrecPhon *phon)
 {
@@ -34,7 +32,7 @@ int Srec_IsSilent(struct SrecPhon *phon)
         link = trace->links[pos];
         phone = link;
         if (phone < 0) {
-            node = Srec_130(link, phon);
+            node = Srec_GetSetNode(link, phon);
             phone = nodes[node].phone;
         } else if (phone > 1) {
             phone = nodes[phone - 2].phone;
@@ -48,7 +46,7 @@ int Srec_IsSilent(struct SrecPhon *phon)
             link = trace->links[pos];
             phone = link;
             if (phone < 0) {
-                node = Srec_130(link, phon);
+                node = Srec_GetSetNode(link, phon);
                 phone = nodes[node].phone;
             } else if (phone > 1) {
                 phone = nodes[phone - 2].phone;

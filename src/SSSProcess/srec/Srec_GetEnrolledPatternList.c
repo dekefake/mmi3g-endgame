@@ -1,41 +1,31 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
-struct o1180_l { char p[1180]; int f; };
-struct o16_l { char p[16]; int f; };
-int StarRec_PAL_strcat();
-int StarRec_PAL_strcpy();
-int internStarRec_PAL_realloc();
-int FUN_080bfc8c();
-int FUN_080bfd5c();
+#include "srec.h"
 
-int Srec_GetEnrolledPatternList(int v0, int v4, int v8, int v12) __asm__("FUN_080bfe90");
+char *StarRec_PAL_strcpy(char *to, const char *from);
+char *StarRec_PAL_strcat(char *to, const char *from);
+void *internStarRec_PAL_realloc(void *data, unsigned int size);
 
-int Srec_GetEnrolledPatternList(int v0, int v4, int v8, int v12)
+int Srec_GetEnrolledPatternList(struct Srec *srec, const char *name, int **list, int *count)
 {
-    char v16[28] = "Srec_GetEnrolledPatternList";
-    int v44;
-    int v48;
-    int v52;
-    int v56;
-    v44 = FUN_080bfd5c(v0, v4);
-    if (v44 >= 0)
-        v56 = 0;
-    else
-        v56 = -1;
-    v48 = v56;
-    StarRec_PAL_strcpy((v0 + 824), (int)"");
-    if (v44 > 0) {
-        v52 = internStarRec_PAL_realloc(((struct o16_l *)((struct o1180_l *)v0)->f)->f, (v44 << 2));
-        if (v52 == 0) {
-            StarRec_PAL_strcat(StarRec_PAL_strcpy((v0 + 824), (int)&v16), (int)": not enough memory");
-            v48 = -2;
+    char function[28] = "Srec_GetEnrolledPatternList";
+    int n = Srec_GetEnrolledPatternCount(srec, name);
+    int result = n >= 0 ? 0 : -1;
+    int *patterns;
+
+    StarRec_PAL_strcpy(srec->message, "");
+    if (n > 0) {
+        patterns = internStarRec_PAL_realloc(srec->strings->patterns, n * sizeof(int));
+        if (!patterns) {
+            StarRec_PAL_strcat(StarRec_PAL_strcpy(srec->message, function), ": not enough memory");
+            result = -2;
         } else {
-            FUN_080bfc8c(v0, v4, v52);
-            *(int *)v12 = v44;
-            *(int *)v8 = (((struct o16_l *)((struct o1180_l *)v0)->f)->f = v52);
+            Srec_GetEnrolledPatterns(srec, name, patterns);
+            *count = n;
+            *list = srec->strings->patterns = patterns;
         }
-    } else if (v44 == 0) {
-        *(int *)v12 = v44;
-        *(int *)v8 = 0;
+    } else if (n == 0) {
+        *count = n;
+        *list = 0;
     }
-    return v48;
+    return result;
 }

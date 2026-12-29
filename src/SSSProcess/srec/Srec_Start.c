@@ -5,17 +5,11 @@ int StarRec_PAL_strcmp(const char *a, const char *b);
 unsigned int StarRec_PAL_strlen(const char *text);
 char *StarRec_PAL_strncpy(char *to, const char *from, unsigned int size);
 void internStarRec_PAL_free(void *data);
-int Srec_143(const char *grammar, struct SrecPhon *phon) __asm__("FUN_080c6284");
-int Srec_156(struct SrecPhon *phon, int value) __asm__("FUN_080cbb2c");
 void TtsTab_1598(struct Segmenter *search, int value) __asm__("FUN_080b272a");
 void TtsTab_SetF52(struct Segmenter *search, int value) __asm__("FUN_080b26d8");
 void TtsTab_1595(struct Segmenter *search, int value) __asm__("FUN_080b26e8");
 void TtsTab_1596(struct Segmenter *search, int value) __asm__("FUN_080b26fc");
 void TtsTab_SetF48(struct Segmenter *search, int value) __asm__("FUN_080b26c8");
-int Srec_ResizePhon(struct SrecPhon *phon, int nstates, int nframes, int f4576) __asm__("FUN_080c535c");
-int Srec_ResetPhon(struct SrecPhon *phon, int nframes) __asm__("FUN_080c645c");
-int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, int trainingTime, int store,
-               int maxTime, int timeout, int adapt, int f532, int f536, int f540, int skip, int f1196, int wildcard, int f1596) __asm__("FUN_080b5f54");
 
 int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, int trainingTime, int store,
                int maxTime, int timeout, int adapt, int f532, int f536, int f540, int skip, int f1196, int wildcard, int f1596)
@@ -24,7 +18,7 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
     struct SrecSession *session = &srec->session;
     struct Segmenter *search = srec->search;
     int level;
-    struct SrecPhon *phon = srec->lex;
+    struct SrecPhon *phon = srec->phon;
     int training = mode == 3;
     int nframes = 0;
 
@@ -37,9 +31,9 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
     srec->f608 = 0;
     srec->event.count = 0;
     if (srec->flags && (srec->flags & 9) == 1)
-        StarRecNet_SetActive(srec->lex->net, 1);
-    if (!srec->lex->net->search || srec->flags) {
-        error = Srec_143(grammar, phon);
+        StarRecNet_SetActive(srec->phon->net, 1);
+    if (!srec->phon->net->search || srec->flags) {
+        error = Srec_BuildPhonNet(grammar, phon);
         if (error)
             return error;
         srec->flags = 0;
@@ -49,7 +43,7 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
     srec->f672 = training ? trainingTime / 10 : maxTime / 10;
     srec->f668 = timeout / 10;
     seg_ResetUtterance(search);
-    if (!session->f4)
+    if (!session->hasReference)
         TtsTab_1598(search, 1);
     else
         TtsTab_1598(search, 2);
@@ -58,9 +52,9 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
     TtsTab_1595(search, srec->f668);
     TtsTab_1596(search, f1596);
     srec->f628 = store;
-    srec->f636 = 0;
+    srec->stored = 0;
     srec->nsamples = 0;
-    srec->f648 = 0;
+    srec->samplesSize = 0;
     if (srec->samples) {
         internStarRec_PAL_free(srec->samples);
         srec->samples = 0;
@@ -134,7 +128,7 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
     if (srec->nstates != phon->nstates || srec->nframes != phon->nframes || srec->f1168 != phon->f4576) {
         error = Srec_ResizePhon(phon, srec->nstates, srec->nframes, srec->f1168);
         if (error) {
-            srec->lex = 0;
+            srec->phon = 0;
             return error;
         }
         TtsTab_SetF48(srec->search, nframes);
@@ -142,7 +136,7 @@ int Srec_Start(struct Srec *srec, int mode, const char *grammar, int wordPause, 
     error = Srec_ResetPhon(phon, mode);
     if (error)
         return error;
-    error = Srec_156(phon, wildcard);
+    error = Srec_SetPhonVersion(phon, wildcard);
     if (error)
         return error;
     if (mode == 1 || mode == 2) {

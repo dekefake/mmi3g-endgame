@@ -13,13 +13,6 @@ struct bitarray *bitarray_new(unsigned int size);
 void bitarray_free(struct bitarray *bits);
 int bitarray_tst(struct bitarray *bits, unsigned int index);
 void bitarray_set(struct bitarray *bits, unsigned int index);
-int Srec_130(int link, struct SrecPhon *phon) __asm__("FUN_080c1610");
-void Srec_151(struct SrecPhon *phon, int link, int *rule, int *id, int *code, int *f4) __asm__("FUN_080ca884");
-int Srec_GetBestScore(struct SrecPhon *phon, int index, int state) __asm__("FUN_080c7768");
-int Srec_HasTriple(struct SrecPhon *phon, int left, int right, int leftF4, int rightF4) __asm__("FUN_080ca98c");
-void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int start, struct bitarray **sets,
-                      int *counts) __asm__("FUN_080cab8c");
-int vit_GenerateResult(struct SrecPhon *phon) __asm__("FUN_080c78c8");
 
 int vit_GenerateResult(struct SrecPhon *phon)
 {
@@ -108,13 +101,13 @@ int vit_GenerateResult(struct SrecPhon *phon)
                 struct SrecNodeSet *members = &phon->buffer->sets[-link - 1];
 
                 total = total > members->bits->size ? total : members->bits->size;
-                found = Srec_130(link, phon);
+                found = Srec_GetSetNode(link, phon);
                 link = nodes[found].phone;
-                Srec_151(phon, found, &rule, &modelId, &code, &f4);
+                Srec_ResolveLink(phon, found, &rule, &modelId, &code, &f4);
                 name = StarRecNet_GetWordName(phon->net, code);
                 length = StarRec_PAL_strlen(name);
             } else {
-                Srec_151(phon, link, &rule, &modelId, &code, &f4);
+                Srec_ResolveLink(phon, link, &rule, &modelId, &code, &f4);
                 name = StarRecNet_GetWordName(phon->net, code);
                 length = StarRec_PAL_strlen(name);
                 if (link > 1)
@@ -163,7 +156,7 @@ int vit_GenerateResult(struct SrecPhon *phon)
                         k = 0;
                         node = members->first;
                         while (members->bits->size > k) {
-                            Srec_151(phon, node, &otherRule, &otherId, &otherCode, &otherF4);
+                            Srec_ResolveLink(phon, node, &otherRule, &otherId, &otherCode, &otherF4);
                             otherName = StarRecNet_GetWordName(phon->net, otherCode);
                             otherLength = StarRec_PAL_strlen(otherName);
                             if (otherLength == length && !StarRec_PAL_strncmp(otherName, name, otherLength)) {
@@ -177,7 +170,7 @@ int vit_GenerateResult(struct SrecPhon *phon)
                             node = list[node].next;
                         }
                     } else {
-                        Srec_151(phon, other, &otherRule, &otherId, &otherCode, &otherF4);
+                        Srec_ResolveLink(phon, other, &otherRule, &otherId, &otherCode, &otherF4);
                         otherName = StarRecNet_GetWordName(phon->net, otherCode);
                         otherLength = StarRec_PAL_strlen(otherName);
                         if (otherLength == length && !StarRec_PAL_strncmp(otherName, name, otherLength)) {
@@ -636,7 +629,7 @@ int vit_GenerateResult(struct SrecPhon *phon)
                     int pathF4;
                     int pathCode;
 
-                    Srec_151(phon, paths->f8[npaths][i], &pathRule, &pathId, &pathCode, &pathF4);
+                    Srec_ResolveLink(phon, paths->f8[npaths][i], &pathRule, &pathId, &pathCode, &pathF4);
                     paths->f12[npaths][i] = pathId;
                     paths->f16[npaths][i] = pathCode;
                     paths->f20[npaths][i] = pathF4;

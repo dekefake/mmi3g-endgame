@@ -1,16 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-int Srec_SetModel(struct Srec *srec, int rule, int word) __asm__("FUN_080bb054");
-
 int Srec_SetModel(struct Srec *srec, int rule, int word)
 {
     int ret = 0;
     int index;
     int offset;
-    int nrules = srec->lex->net->nlocal;
-    struct StarRecName *groups = srec->lex->net->names;
-    struct StarRecRange *sizes = srec->lex->net->ranges;
+    int nrules = srec->phon->net->nlocal;
+    struct StarRecName *groups = srec->phon->net->names;
+    struct StarRecRange *sizes = srec->phon->net->ranges;
     struct StarRecRule *entry;
     int err;
 
@@ -19,10 +17,10 @@ int Srec_SetModel(struct Srec *srec, int rule, int word)
     else if (groups[rule].first > word || sizes[rule].count < word)
         ret = -7;
     if (ret == 0) {
-        entry = &srec->lex->net->rules[rule];
+        entry = &srec->phon->net->rules[rule];
         index = word - groups[rule].first;
         offset = sizes[rule].first + index;
-        if (srec->lex->net->flags[offset] & 2) {
+        if (srec->phon->net->flags[offset] & 2) {
             GrammarNames_Free(&entry->slots[index]);
             err = StarRecTree_Remove(entry->tree, index);
             switch (err) {
@@ -35,7 +33,7 @@ int Srec_SetModel(struct Srec *srec, int rule, int word)
                 ret = -30000;
                 break;
             }
-            srec->lex->net->flags[offset] &= ~2;
+            srec->phon->net->flags[offset] &= ~2;
             srec->flags |= 2;
         } else {
             ret = -12;

@@ -40,7 +40,7 @@ struct DsrData {
 };
 
 void *internStarRec_PAL_malloc(unsigned int size);
-const char *Srec_GetError(void *srec) __asm__("FUN_080bffb8");
+const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
 int Srec_FindWord(void *srec, const char *word) __asm__("FUN_080bf4ac");
 int Srec_GetWordCount(void *srec) __asm__("FUN_080bf4e0");
 int Srec_GetWordType(void *srec, int word) __asm__("FUN_080c0034");
@@ -150,7 +150,7 @@ static inline int DsrF_SetData(int handle, unsigned int type, struct DsrData *da
             int code = Srec_SetStage(DSR_handles[handle]->srec, type, data->size, data->data);
 
             if (code != 0) {
-                StarRec_PAL_strcpy(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, Srec_GetErrorText(DSR_handles[handle]->srec));
                 if (code == -64)
                     return 45;
                 if (code == -65)

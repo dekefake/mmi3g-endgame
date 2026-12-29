@@ -2,9 +2,6 @@
 #include "srec.h"
 
 void Srec_MarkPhones(struct SrecPhon *phon, unsigned char *flags, const short *symbols, const short *ranges, int start,
-                     int end, int *scores, int score, int subrule) __asm__("FUN_080c383c");
-
-void Srec_MarkPhones(struct SrecPhon *phon, unsigned char *flags, const short *symbols, const short *ranges, int start,
                      int end, int *scores, int score, int subrule)
 {
     int i;

@@ -17,9 +17,9 @@ struct DsrConfig {
 };
 
 int DsrF_IsBusy(int handle) __asm__("FUN_080a908c");
-const char *Srec_GetError(void *srec) __asm__("FUN_080bffb8");
+const char *Srec_GetErrorText(void *srec) __asm__("FUN_080bffb8");
 int Srec_IsLoading(void *srec) __asm__("FUN_080b8daa");
-int Srec_LoadSpeaker(void *srec, int f1068, char *a, char *b, char *c, int d, int e, int f, int g) __asm__("FUN_080b5d18");
+int Srec_ResetSession(void *srec, int f1068, char *a, char *b, char *c, int d, int e, int f, int g) __asm__("FUN_080b5d18");
 int Srec_IsTrainingReady(void *srec) __asm__("FUN_080b8d28");
 int Srec_IsAdapting(void *srec) __asm__("FUN_080b8d6c");
 int Srec_StartTraining(void *srec, int speaker) __asm__("FUN_080b8890");
@@ -51,12 +51,12 @@ int DsrF_StartAdaptation(int handle, void *data, unsigned short *size)
     }
     if (DSR_handles[handle]->state == 4 || DSR_handles[handle]->state == 14 || DSR_handles[handle]->state == 11 || DSR_handles[handle]->state == 13)
         DSR_handles[handle]->state = 3;
-    ret = Srec_LoadSpeaker(DSR_handles[handle]->srec, DSR_handles[handle]->config->f1068, DSR_handles[handle]->config->f1080,
+    ret = Srec_ResetSession(DSR_handles[handle]->srec, DSR_handles[handle]->config->f1068, DSR_handles[handle]->config->f1080,
                            DSR_handles[handle]->config->f1337, DSR_handles[handle]->config->f1594, DSR_handles[handle]->config->f1876,
                            DSR_handles[handle]->config->f1880, DSR_handles[handle]->config->f3284, DSR_handles[handle]->config->f4912);
     if (ret != 0) {
         StarRec_PAL_strcpy(DSR_handles[handle]->message, "fatal error opening recognizer channel: ");
-        StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
+        StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetErrorText(DSR_handles[handle]->srec));
         DsrParam_MutexSignal(DSR_handles[handle]->mutex);
         return ret;
     }
@@ -94,14 +94,14 @@ int DsrF_StartAdaptation(int handle, void *data, unsigned short *size)
 
         if (code != 0) {
             StarRec_PAL_strcpy(DSR_handles[handle]->message, "fatal error setting adaptive parameters");
-            StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
+            StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetErrorText(DSR_handles[handle]->srec));
             DsrParam_MutexSignal(DSR_handles[handle]->mutex);
             return code;
         }
         if (Srec_IsTrainingReady(DSR_handles[handle]->srec) == 1) {
             if (Srec_Adapt(DSR_handles[handle]->srec) != 0) {
                 StarRec_PAL_strcpy(DSR_handles[handle]->message, "error: not in adaptation mode");
-                StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetError(DSR_handles[handle]->srec));
+                StarRec_PAL_strcat(DSR_handles[handle]->message, Srec_GetErrorText(DSR_handles[handle]->srec));
                 DsrParam_MutexSignal(DSR_handles[handle]->mutex);
                 return 69;
             }

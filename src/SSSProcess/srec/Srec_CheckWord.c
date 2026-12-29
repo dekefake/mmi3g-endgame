@@ -5,13 +5,6 @@ unsigned int StarRec_PAL_strlen(const char *text);
 char *StarRec_PAL_strcpy(char *to, const char *from);
 char *StarRec_PAL_strcat(char *to, const char *from);
 char *StarRec_PAL_strncpy(char *to, const char *from, int size);
-int StarRec_MapToolError(unsigned short code) __asm__("FUN_080bca54");
-void Srec_066(char *message, int size, const char *separator, const char *text) __asm__("FUN_080bc34c");
-int Srec_CleanPhones(struct Srec *srec, const char *text) __asm__("FUN_080bc83c");
-int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char *text, int converted, int compact,
-                 int mode, int *exists, int coding) __asm__("FUN_080bb6ac");
-int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, const char *text, char *phones, int mode,
-                   int type, int *exists, int coding) __asm__("FUN_080bc3bc");
 
 int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, const char *text, char *phones, int mode,
                    int type, int *exists, int coding)
@@ -24,7 +17,7 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
     int count = 0;
     int max = 0;
 
-    if (!srec->parser) {
+    if (!srec->columns) {
         result = -1;
         goto done;
     }
@@ -50,14 +43,14 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
     }
     result = StarRec_MapToolError(Phonetizer_Start(srec, text, max, mode == 1, &more));
     if (result) {
-        Srec_066(srec->message, 257, ": ", name);
+        Srec_AppendText(srec->message, 257, ": ", name);
         goto done;
     }
     while (more) {
         srec->f1116 = srec->f1116 + 1;
         result = StarRec_MapToolError(Phonetizer_Next(srec, &next, &more));
         if (result) {
-            Srec_066(srec->message, 257, ": ", name);
+            Srec_AppendText(srec->message, 257, ": ", name);
             goto done;
         }
         if ((mode == 2 && !srec->f1212) || !mode) {
@@ -71,7 +64,7 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
                     StarRec_PAL_strncpy(unknown, srec->message, 9);
                 } else {
                     StarRec_PAL_strncpy(srec->message, "problem in rule compiler", 257);
-                    Srec_066(srec->message, 257, ": ", name);
+                    Srec_AppendText(srec->message, 257, ": ", name);
                     goto done;
                 }
             }
@@ -95,7 +88,7 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
     } else {
         result = -14;
         StarRec_PAL_strcpy(srec->message, "no suitable transcription for \"");
-        Srec_066(srec->message, 257, name ? name : "", "\"");
+        Srec_AppendText(srec->message, 257, name ? name : "", "\"");
     }
 done:
     return result;
