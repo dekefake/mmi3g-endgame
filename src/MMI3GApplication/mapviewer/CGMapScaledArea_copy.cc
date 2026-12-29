@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fstrict-aliasing -fno-rerun-cse-after-loop -fcheck-new */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-rerun-cse-after-loop -fcheck-new */
 /* asmtree-syms: _ZN15CGMapScaledAreaC1ERKS_=0x08d22690 */
 
 struct CGMapAreaPoint {
