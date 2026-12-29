@@ -444,7 +444,7 @@ public:
     virtual void vf10();
     virtual void updateInstanceId(unsigned char id);
     virtual void updateStartupState(const int &state);
-    virtual void vf1c();
+    virtual void updatePhoneStatus(const int &status);
     virtual void vf20();
     virtual void updateLockState(const int &state);
     virtual void updateRegisterState(const int &state);
@@ -593,9 +593,15 @@ public:
     int m_onHoldDurationsStatus;
     int m_serialNumberStatus;
     int m_simCardReadersStatus;
-    int m_2a0[3];
+    int m_attribute17Status;
+    int m_attribute1dStatus;
+    int m_attribute18Status;
     int m_disconnectReasonStatus;
-    int m_2b0[7];
+    int m_attribute1aStatus;
+    int m_2b4[3];
+    int m_attribute1fStatus;
+    int m_attribute20Status;
+    int m_attribute21Status;
 };
 
 class CNameResolveEvent {

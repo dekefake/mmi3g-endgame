@@ -2490,7 +2490,6 @@ split src/MMI3GApplication/hb/hbProxySendAV9.cc
 split src/MMI3GApplication/hb/factoryBrokerAV9.cc
 split src/MMI3GApplication/hb/factoryInitAV9.cc
 split src/MMI3GApplication/hb/factoryCreateAV9.cc
-split src/MMI3GApplication/hb/ownerNotifyAV9.cc
 split src/MMI3GApplication/hb/ownerChainAV9.cc
 split src/MMI3GApplication/hb/enumNameAV9.cc
 split src/MMI3GApplication/hb/ownerSendAV9.cc
@@ -3150,7 +3149,7 @@ split src/MMI3GApplication/media/CExtMed16A.cc
 split src/MMI3GApplication/audio/traceAV20A.cc
 split src/MMI3GApplication/audio/smallAV20A.cc
 split src/MMI3GApplication/audio/reqAV20A.cc
-split src/MMI3GApplication/audio/eqAV20A.cc
+split src/MMI3GApplication/audio/tunerMediaValueEquality.cc
 split src/MMI3GApplication/audio/listAV20A.cc
 split src/MMI3GApplication/hb/CSPHCarKombiIdKinds.cc
 split src/MMI3GApplication/hb/CSPHDiagHMIAttribsIdConversion.cc
@@ -4193,7 +4192,6 @@ split src/MMI3GApplication/fam9/fam9_g_genproxyctor.cc
 split src/MMI3GApplication/fam9/fam9_g_gensphsetter2.cc
 split src/MMI3GApplication/fam9/fam9_g_gensphsetterobj.cc
 split src/MMI3GApplication/hb/guardSetterObj.cc
-split src/MMI3GApplication/hb/stateNotify.cc
 split src/MMI3GApplication/hb/stateGuardHandlers.cc
 split src/MMI3GApplication/eng/recordPair.cc
 split src/MMI3GApplication/eng/levelOffset.cc
@@ -9834,7 +9832,10 @@ split src/MMI3GApplication/telephony/CGTelNotificationsHandler_setLevel.cc
 split src/MMI3GApplication/telephony/CGTelStartupHandler_changeLockCode.cc
 split src/MMI3GApplication/telephony/CGTelStartupHandler_enablePhone.cc
 split src/MMI3GApplication/telephony/CGTelStartupHandler_lockState.cc
+split src/MMI3GApplication/telephony/CGTelStartupHandler_resetStates.cc
+split src/MMI3GApplication/telephony/CPBTTelStartupHandler_resetStates.cc
 split src/MMI3GApplication/telephony/CPNADTelStartupHandler.cc
+split src/MMI3GApplication/telephony/CPNADTelStartupHandler_resetStates.cc
 split src/MMI3GApplication/telephony/CGTelephonyDevCtrl_connect.cc
 split src/MMI3GApplication/telephony/CGTelephonyDevCtrl_dtor.cc
 split src/MMI3GApplication/telephony/CGTelephonyDevCtrl_dump.cc
