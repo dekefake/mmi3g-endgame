@@ -72,7 +72,7 @@ static int sFbusl2cTransport_SetMode(struct fbusl2cTransport *t, struct fbusl2cT
 
     t->x20 = 2;
     {
-        register struct fbusl2cTransport_cfg *c __asm__("r3") = &r->cfg;
+        struct fbusl2cTransport_cfg *c = &r->cfg;
         tmp = r->cfg.a;
         t->x3c = c->b;
         t->x40 = c->c;

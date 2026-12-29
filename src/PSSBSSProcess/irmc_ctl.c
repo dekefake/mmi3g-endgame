@@ -34,7 +34,7 @@ int irmc_ctl(struct bt_ioh *h, struct irmc_req *r)
         return -1;
     c = h->handler;
     {
-        register struct irmc_req *r2 __asm__("r2") = r;
+        struct irmc_req *r2 = r;
         switch (r->op) {
         case 0:
             if (bt_parseAddr((const char *)r->a, addr) != 0 || obsrv_connect(*c, addr) != 0)

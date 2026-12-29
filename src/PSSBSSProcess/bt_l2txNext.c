@@ -10,12 +10,8 @@ struct bt_l2pkt *bt_l2txNext(unsigned short h)
     struct bt_lnk *l;
     struct dl *q;
     register struct dl *n __asm__ ("r3");
-    unsigned char *b;
     unsigned int len;
     int off;
-    unsigned char e;
-    unsigned short cid;
-
     l = bt_lnkByHandle(h & 0xfff);
     if (l)
         q = &l->q8c;

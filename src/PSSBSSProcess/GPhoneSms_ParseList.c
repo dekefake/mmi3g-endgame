@@ -119,7 +119,7 @@ void GPhoneSms_ParseList(struct GPhoneSms *s, char **line, int *status)
     GPhoneParse_UInt(line, status, &index, ',');
     GPhoneParse_UInt(line, status, &stat, ',');
     {
-        register int k __asm__ ("r8");
+        int k;
         __asm__ ("" : "=r" (k));
         __asm__ ("" : : "r" (k));
     }

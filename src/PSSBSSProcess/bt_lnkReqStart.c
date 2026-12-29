@@ -33,7 +33,7 @@ int bt_lnkReqStart(struct bt_lnkReq *r) __asm__("FUN_081f0ae8");
 int bt_lnkReqStart(struct bt_lnkReq *r)
 {
     struct bt_secReg *e;
-    register struct bt_glob *g __asm__ ("r3");
+    struct bt_glob *g;
     int ret;
 
     if (r == 0 || r->lnk == 0) {
@@ -46,7 +46,7 @@ int bt_lnkReqStart(struct bt_lnkReq *r)
         goto out;
     }
     {
-        register struct bt_secReg *h __asm__ ("r3");
+        struct bt_secReg *h;
         struct dl *hd = &g->hq[2];
         h = (struct bt_secReg *)g->hq[2].next;
         if (h != (struct bt_secReg *)hd) {

@@ -21,7 +21,7 @@ int MtagPlugin_PbTypeCheck(int pbId0)
     if (GCFStrArray_Init(&names) == 0 && GCFStrArray_Init(&values) == 0 && GCFStrArray_Init(&types) == 0) {
         __asm__ ("" : : "r" (busy));
         {
-            register const char *idStr __asm__("r10") = "ID";
+            const char *idStr = "ID";
             if (GCFStrArray_Add(names, idStr) == 0 && GCFStrArray_AddByInteger(values, pbId) == 0
                 && GCFStrArray_Add(types, "NUMERIC") == 0)
             {

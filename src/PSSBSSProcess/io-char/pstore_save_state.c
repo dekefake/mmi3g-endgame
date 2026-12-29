@@ -10,7 +10,7 @@ int pstore_save_state(TTYDEV *dev)
 	int n;
 	TTYPSTORE *ps;
 	ps_handle_t *hdl;
-	register int r9 __asm__("r9");
+	int r9;
 
 	if ((ps = dev->power.pschar) != NULL && ps->hdl != NULL) {
 		pstore_get(dev, ps->data);

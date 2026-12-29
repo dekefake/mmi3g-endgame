@@ -57,7 +57,7 @@ void Psc_PbRead(struct Psc *d, struct GPhoneReq *req)
         GPhoneSrv_Dispatch(d->srv, req, 4, 0);
         return;
     }
-    { register int k __asm__ ("r8"); __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (d) : "r" (k)); }
+    { int k; __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (d) : "r" (k)); }
     s = &d->seq;
     if (s->job.list == 0) {
         StarRec_PAL_memset(pb->buf, 0, pb->count * 0xdc);

@@ -82,7 +82,7 @@ int sPhone_ReadOperatorListCallback(void *handle, struct GcfMsg *msg)
                 result = "PHONE_RESULT_PARAMETER_ERROR";
             } else if (p->notOpen != 0) {
                 CDispatcher_SendError2Router(p->owner, "sPhone_ReadOperatorListCallback(): phone not opened.");
-{ register int k __asm__ ("r10"); __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (err) : "r" (k)); }
+{ int k; __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (err) : "r" (k)); }
                 result = "PHONE_RESULT_NOT_OPEN";
             } else if (p->paused != 0) {
                 CDispatcher_SendError2Router(p->owner, "sPhone_ReadOperatorListCallback(): driver paused.");

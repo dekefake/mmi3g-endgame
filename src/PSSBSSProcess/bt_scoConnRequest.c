@@ -34,7 +34,7 @@ int bt_scoConnRequest(unsigned char ev, unsigned char *p)
 
             if (g->cur != 0 && ((struct bt_hciCmd *)g->cur)->op == 27) {
                 {
-                    register char *b __asm__("r1") = (char *)&bt_glob.tmrCb - 32;
+                    char *b = (char *)&bt_glob.tmrCb - 32;
                     *(void **)(b + 32) = 0;
                 }
                 g->cur = 0;

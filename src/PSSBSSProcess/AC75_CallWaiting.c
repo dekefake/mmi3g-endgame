@@ -36,7 +36,7 @@ void AC75_CallWaiting(struct AC75 *d, struct GPhoneReq *req)
     char buf[12];
 
     if (req->a.mode > 2 || a->cls > 0xff) {
-        { register int k __asm__ ("r9"); __asm__ ("" : "+r" (d) : "r" (k)); }
+        { int k; __asm__ ("" : "+r" (d) : "r" (k)); }
         GPhoneSrv_Dispatch(d->srv, req, 4, 0);
         return;
     }

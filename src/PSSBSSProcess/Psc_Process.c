@@ -379,7 +379,7 @@ static void Psc_HandleLine(struct Psc *d, char *line)
     PscUrcFn handler;
     int st = 1;
 
-    { char **pp = &p; register PscUrcFn *hp __asm__("r10") = &handler; Psc_FindUrc(pp, hp); }
+    { char **pp = &p; PscUrcFn *hp = &handler; Psc_FindUrc(pp, hp); }
     if (handler != 0) {
         GPhoneParse_Skip(&p, &st);
         handler(d, &p, &st);

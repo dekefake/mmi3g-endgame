@@ -681,8 +681,6 @@ static void avrcp_onResponse(struct avrcp_conn *c, struct avrcp_ev *e)
     case 0x31: {
         char buf[256];
         unsigned int ev;
-        unsigned int r;
-        const char *fmt;
         register unsigned int t __asm__("r0");
         t = c->event;
         ev = t;

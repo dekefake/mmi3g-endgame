@@ -144,7 +144,7 @@ void obsrv_event(struct obsrv_evt *ev)
     char name[20];
     struct obsrv_app s;
     unsigned int len;
-    register unsigned int alen __asm__("r1");
+    unsigned int alen;
     unsigned int alen2;
 
     switch (ev->type) {

@@ -23,7 +23,7 @@ int btp_open(struct btp_conn *c, const unsigned char *addr)
     int ret = 0;
     struct btp_dev *d = 0;
     int found = 0;
-    register struct btp_dev *cur asm ("r4");
+    struct btp_dev *cur;
 
     if (c == 0)
         return 18;

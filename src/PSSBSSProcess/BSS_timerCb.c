@@ -39,10 +39,10 @@ int BSS_timerCb(int id, struct BssTimer *t0)
     if (id == 0 || t0 == 0)
         CDispatcher_SendError2Router(bss.owner, "BSS_timerCb(): Unexpected NULL pointer.");
     else {
-        register struct BssTimer *t __asm__("r8") = t0;
-        register void *fn __asm__("r1") = (void *)BSS_workerCb;
+        struct BssTimer *t = t0;
+        void *fn = (void *)BSS_workerCb;
         __asm__ ("" : "+r"(t) : "r"(fn));
-        register char *p4 __asm__("r4") = (char *)t0;
+        char *p4 = (char *)t0;
         t->msg.arg = t0;
         __asm__ ("" : "+r"(p4) : "m"(t->msg.arg));
         p4 += 12;

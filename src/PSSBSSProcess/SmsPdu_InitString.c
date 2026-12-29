@@ -18,7 +18,7 @@ int SmsPdu_InitString(struct SmsPdu *pdu, const char *str, int mt)
     char dbg[101];
     const char *s;
     unsigned int j;
-    register int hi __asm__("r11");
+    int hi;
     register int lo __asm__("r3");
 
     if (pdu == 0)

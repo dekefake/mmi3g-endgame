@@ -16,9 +16,9 @@ int BssHspgw_TimeoutRead(struct BssHspgwInst *inst, void *gcf)
     else if (BssHspgw_FindConn(inst, gcf, 6, &c) == 0) {
         GCFStruct_AppendStringFV(c->entry[6], "data", "");
         {
-            register int rv __asm__("r0") = BssHspgw_RespondCall(c, 6, "error", "READ_ERROR_NONE");
+            int rv = BssHspgw_RespondCall(c, 6, "error", "READ_ERROR_NONE");
             register void *z __asm__("r2") = 0;
-            register int r __asm__("r8");
+            int r;
             r = rv;
             ret = r;
             c->entry[6] = z;
