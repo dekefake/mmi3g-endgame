@@ -1,4 +1,10 @@
+#ifndef NV_EMIT_BASE_DTORS
 #pragma interface
+#endif
+#ifdef NV_EMIT_BASE_DTORS
+extern "C" int fprintf(void *f, const char *fmt, ...);
+extern char _Stderr[];
+#endif
 struct INvRefCount {
     virtual int AddRef() = 0;
     virtual int Release() = 0;
@@ -7,8 +13,18 @@ struct INvRefCount {
 
 struct INvRefCountImpl : virtual INvRefCount {
     unsigned m_ulRefCount;
+#ifdef NV_EMIT_BASE_DTORS
+    ~INvRefCountImpl()
+    {
+        if (m_ulRefCount != 0)
+            fprintf(_Stderr, 0);
+    }
+    int AddRef() { return 0; }
+    int Release() { return 0; }
+#else
     int AddRef();
     int Release();
+#endif
 };
 
 struct CNvThread {

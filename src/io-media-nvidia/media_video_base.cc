@@ -1,5 +1,6 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZN8CNvTrace5TraceE12NvTraceLevelPKc17__builtin_va_list=0837b980 */
 /* asmtree-syms: _Znaj=0x08044fdc atexit=0x08045b1c _ZdlPv=0x08045420 */
+#include "nv_trace_lsda.h"
 __asm__(".set vt_INvVideoICallback, _ZTVN8INvVideo9ICallbackE + 8");
 extern "C" int atexit(void (*f)(void));
 extern "C" void *_Znaj(unsigned int n);
