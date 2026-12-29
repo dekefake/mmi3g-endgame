@@ -529,7 +529,7 @@ static void guess_fun(struct completion *c)
     int ch;
     register const short *lt asm("r6");
     char *s, *q, *match;
-    register char *p asm("r7");
+    char *p;
     const char *name;
     const struct cmd *cmd;
 
