@@ -26,7 +26,7 @@ int H264(nal_stub)(void)
 #ifndef H264_MAIN
 
 void fn_8091cd10(H264Decoder *decoder);
-void fn_8091f2e8(H264Decoder *decoder);
+int h264bp_mark_reference(H264Decoder *decoder);
 void h264bp_strip_trailing_bits(Bitstream *bits);
 int h264bp_parse_slice_groups(H264Decoder *decoder, PictureParameterSet *pps, Bitstream *bits);
 int h264bp_parse_sei(H264Decoder *decoder, Bitstream *bits);
@@ -259,7 +259,7 @@ int h264bp_parse_pps(H264Decoder *decoder, Bitstream *bits)
 void h264bp_finish_reference_marking(H264Decoder *decoder)
 {
     if (!decoder->reference_marking_done)
-        fn_8091f2e8(decoder);
+        h264bp_mark_reference(decoder);
 }
 
 int h264bp_decode_nal(H264Decoder *decoder)
@@ -306,12 +306,12 @@ int h264bp_decode_nal(H264Decoder *decoder)
         break;
     case 10:
         if (!decoder->reference_marking_done)
-            fn_8091f2e8(decoder);
-        decoder->access_unit_end = 1;
+            h264bp_mark_reference(decoder);
+        decoder->format.access_unit_end = 1;
         result = 0;
         break;
     case 11:
-        decoder->access_unit_end = 1;
+        decoder->format.access_unit_end = 1;
         result = 0;
         break;
     case 2:

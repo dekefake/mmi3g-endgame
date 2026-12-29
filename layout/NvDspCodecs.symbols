@@ -1550,7 +1550,9 @@
 8091e788 h264bp_output_next
 8091ea68 h264bp_flush_output
 8091ece8 h264bp_is_new_picture
-8091f2e8 fn_8091f2e8
+8091eea0 h264bp_start_picture
+8091f2e8 h264bp_mark_reference
+8091f500 h264bp_picture_order_count
 8091f880 h264bp_add_pending
 8091f9b0 h264bp_release_gap_entries
 8091fa60 h264bp_delete_gap_frm_sliding
@@ -1565,6 +1567,7 @@
 80921020 h264bp_init_ref_bufs
 80921234 h264bp_delete_lt_node
 809214f8 h264bp_delete_st_node_or_make_lt
+80921884 h264bp_do_mmco_buffer
 809234d4 h264bp_advance_mb
 8092350c h264bp_copy_rows
 80924090 h264bp_copy_plane

@@ -1,6 +1,6 @@
 #include "h264_mb.h"
 
-int fn_8091f2e8(H264Decoder *decoder);
+int h264bp_mark_reference(H264Decoder *decoder);
 void fn_80924700(H264Decoder *decoder, int frame_num);
 void h264bp_release_current_buffer(H264Decoder *decoder);
 
@@ -17,7 +17,7 @@ void h264bp_finish_picture(H264Decoder *decoder, int idr, int frame_num)
             decoder->mb_count = 0;
             h264bp_release_current_buffer(decoder);
         }
-        fn_8091f2e8(decoder);
+        h264bp_mark_reference(decoder);
         decoder->mb_count = 0;
         order = &decoder->order;
         if (!idr && slice->nal_ref_idc)

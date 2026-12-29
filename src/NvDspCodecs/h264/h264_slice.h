@@ -3,17 +3,9 @@
 
 #include "h264_decoder.h"
 
-typedef struct {
-    unsigned short width_in_mbs;
-    unsigned short height_in_mbs;
-    unsigned char frame_mbs_only_flag;
-    unsigned char profile_idc;
-    unsigned char level_idc;
-    unsigned char direct_8x8_inference_flag;
-} SequenceFormat;
-
 typedef struct SliceHeader {
-    unsigned char unknown_0[20];
+    unsigned char unknown_0[16];
+    int poc;
     int idr_pic_id;
     unsigned short unknown_18;
     unsigned short frame_num;

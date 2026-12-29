@@ -23,7 +23,8 @@ typedef struct {
     unsigned char unknown_17;
     unsigned char slice_group_map_type;
     unsigned char slice_group_change_direction_flag;
-    unsigned char unknown_1a[10];
+    unsigned char unknown_1a[6];
+    H264Decoder *decoder;
     int top_field_order_cnt;
     int bottom_field_order_cnt;
     int pic_order_cnt;

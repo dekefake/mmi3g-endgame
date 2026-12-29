@@ -109,6 +109,19 @@ typedef struct {
 } NalBuffer;
 
 typedef struct {
+    unsigned short width_in_mbs;
+    unsigned short height_in_mbs;
+    unsigned char frame_mbs_only_flag;
+    unsigned char profile_idc;
+    unsigned char level_idc;
+    unsigned char direct_8x8_inference_flag;
+    unsigned char access_unit_end;
+    unsigned char one_reference;
+    unsigned char unknown_a[2];
+    PictureParameterSet *pps;
+} SequenceFormat;
+
+typedef struct {
     int pic_order_cnt_lsb;
     int pic_order_cnt_msb;
     int delta_pic_order_cnt_bottom;
@@ -218,7 +231,9 @@ struct H264Decoder {
     unsigned short slice_number;
     unsigned char unknown_276;
     unsigned char buf_id;
-    unsigned char unknown_278[8];
+    unsigned char unknown_278[2];
+    unsigned char num_buffers;
+    unsigned char unknown_27b[5];
     struct PictureBuffer **ref_lists[2];
     int *reference_ids;
     unsigned char unknown_28c[16];
@@ -251,9 +266,9 @@ struct H264Decoder {
     unsigned char chroma_pad;
     unsigned char unknown_41d[3];
     unsigned char picture_started;
-    unsigned char unknown_421[11];
-    unsigned char access_unit_end;
-    unsigned char unknown_42d[19];
+    unsigned char unknown_421[3];
+    SequenceFormat format;
+    unsigned char unknown_434[12];
     unsigned char *decoded_mbs;
     unsigned short mb_count;
     unsigned char unknown_446[10];
