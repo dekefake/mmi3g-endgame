@@ -1729,7 +1729,17 @@
 809a7e64 fn_809a7e64
 809a7e78 fn_809a7e78
 809a7ef4 divx3_read_motion_vector
+809a9000 mp3enc_largest_value
+809a9054 mp3enc_count_bits_1
+809a9134 mp3enc_count_bits_2
+809a9254 mp3enc_count_bits_3
+809a9424 mp3enc_count_bits_escape
+809a95d4 mp3enc_choose_table
+809a9be0 mp3enc_request_work_memory
+809a9c78 mp3enc_request_table_memory
+809a9ce0 mp3enc_set_table_bases
 809a9d18 mp3enc_alg_alloc
+809aa3a4 mp3enc_check_sample_rate
 809aa3fc mp3enc_alg_num_alloc
 809aa404 mp3enc_alg_moved
 809aa4d8 mp3enc_alg_init
@@ -1737,6 +1747,8 @@
 809aa774 mp3enc_alg_deactivate
 809aa778 mp3enc_alg_control
 809aa780 mp3enc_alg_activate
+809abacc mp3enc_state_size
+809abc98 mp3enc_supported_sample_rate
 809b7300 divx3_start_macroblock_dma
 809b7800 divx3_decode_p_picture
 809b8300 divx3_mc_copy

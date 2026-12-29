@@ -764,6 +764,23 @@
 809a7e64 14 src/NvDspCodecs/divx3/divx3_vlc.c .text=_fn_809a7e64 4.32 -o2 -ml3
 809a7e78 7c src/NvDspCodecs/divx3/divx3_vlc.c .text=_fn_809a7e78 4.32 -o2 -ml3
 809a7ef4 18c src/NvDspCodecs/divx3/divx3_vlc.c .gap=_divx3_read_motion_vector 4.32 -o2 -ml3
+809a9000 54 src/NvDspCodecs/mp3enc/mp3enc_choose_table.c .text=_mp3enc_largest_value 4.32 -o2 -ml3 -mh64
+809a9054 e0 src/NvDspCodecs/mp3enc/mp3enc_choose_table.c .text=_mp3enc_count_bits_1 4.32 -o2 -ml3 -mh64
+809a9134 120 src/NvDspCodecs/mp3enc/mp3enc_choose_table.c .gap=_mp3enc_count_bits_2 4.32 -o2 -ml3 -mh64
+809a9254 1d0 src/NvDspCodecs/mp3enc/mp3enc_choose_table.c .text=_mp3enc_count_bits_3 4.32 -o2 -ml3 -mh64
+809a9424 1b0 src/NvDspCodecs/mp3enc/mp3enc_choose_table.c .gap=_mp3enc_count_bits_escape 4.32 -o2 -ml3 -mh64
+809a95d4 244 src/NvDspCodecs/mp3enc/mp3enc_choose_table.c .gap=_mp3enc_choose_table 4.32 -o2 -ml3 -mh64
+809a9be0 98 src/NvDspCodecs/mp3enc/mp3enc_memory.c .gap=_mp3enc_request_work_memory 4.32 -o2 -ml3 -ms2
+809a9c78 68 src/NvDspCodecs/mp3enc/mp3enc_memory.c .gap=_mp3enc_request_table_memory 4.32 -o2 -ml3 -ms2
+809a9ce0 38 src/NvDspCodecs/mp3enc/mp3enc_memory.c .text=_mp3enc_set_table_bases 4.32 -o2 -ml3 -ms2
+809a9d18 5c src/NvDspCodecs/mp3enc/mp3enc_memory.c .text=_mp3enc_alg_alloc 4.32 -o2 -ml3 -ms2
+809aa3a4 58 src/NvDspCodecs/mp3enc/mp3enc_alg.c .text:_mp3enc_check_sample_rate 4.32 -o2 -ml3 -ms2
+809aa3fc 8 src/NvDspCodecs/mp3enc/mp3enc_alg.c .text:_mp3enc_alg_num_alloc 4.32 -o2 -ml3 -ms2
+809aa774 4 src/NvDspCodecs/mp3enc/mp3enc_alg.c .text:_mp3enc_alg_deactivate 4.32 -o2 -ml3 -ms2
+809aa778 8 src/NvDspCodecs/mp3enc/mp3enc_alg.c .text:_mp3enc_alg_control 4.32 -o2 -ml3 -ms2
+809aa780 4 src/NvDspCodecs/mp3enc/mp3enc_alg.c .text:_mp3enc_alg_activate 4.32 -o2 -ml3 -ms2
+809abacc 8 src/NvDspCodecs/mp3enc/mp3enc_state_size.c .text:_mp3enc_state_size 4.32 -o2 -ml3 -ms2
+809abc98 98 src/NvDspCodecs/mp3enc/mp3enc_sample_rate.c .text:_mp3enc_supported_sample_rate 4.32 -o2 -ml3 -ms2
 809b7300 160 src/NvDspCodecs/divx3/divx3_macroblock_dma.c .text:_divx3_start_macroblock_dma 4.32 -o2 -ml3
 809b9980 3c src/NvDspCodecs/divx3/divx3_row_copy.c .text:_fn_809b9980 4.32 -o2 -ml3
 809bc420 8 src/NvDspCodecs/mpeg4/mpeg4_memory.c .text:_mpeg4_table_count 4.32 -o2 -ml3 -mi10
