@@ -17,6 +17,12 @@
 80864158 15e0 src/NvDspCodecs/dts/cinit_huff_quant_65level.c
 80865738 2ae0 src/NvDspCodecs/dts/cinit_huff_quant_129level.c
 80868218 168 src/NvDspCodecs/dts/cinit_huff_quant_tables.c
+80868380 10008 src/NvDspCodecs/dts/cinit_adpcm_vb.c
+80878388 8008 src/NvDspCodecs/dts/cinit_high_freq_vq.c
+80880390 1008 src/NvDspCodecs/dts/cinit_fir_32bands_perfect.c
+80881398 1008 src/NvDspCodecs/dts/cinit_fir_32bands_nonperfect.c
+808823a0 1008 src/NvDspCodecs/dts/cinit_lfe_fir_64.c
+808833a8 1008 src/NvDspCodecs/dts/cinit_lfe_fir_128.c
 809cbe98 40 src/NvDspCodecs/mpeg2/default_intra_matrix.c
 809cbf20 40 src/NvDspCodecs/mpeg2/zigzag_scan.c
 809d4af8 10 src/NvDspCodecs/h264/zigzag_scan_4x4.c
