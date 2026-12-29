@@ -1,5 +1,4 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN21x08df9734_Td_09a31390D1Ev=0x08077774 */
 static inline void initPtr(char *p, char *v) { *(char **)p = v; }
 static inline void initInt(char *p, int v) { *(int *)p = v; }
 
@@ -808,48 +807,4 @@ void f08df2c5c(char *self)
     x08df2c5c_FUN_08c6ed74();
     *(char **)(self + 0) = x08df2c5c_d_0985a884;
     *(int *)(self + 92) = 0;
-}
-
-extern char x08df9734_d_0985c878[] __asm__("d_0985c878");
-extern char x08df9734_d_09a31390[] __asm__("d_09a31390");
-extern char x08df9734_d_09a6b9f8[] __asm__("d_09a6b9f8");
-struct x08df9734_Td_09a31390 {
-    char *vptr;
-    x08df9734_Td_09a31390() : vptr(x08df9734_d_09a31390) {}
-    ~x08df9734_Td_09a31390();
-};
-void x08df9734_FUN_08098884() __asm__("FUN_08098884");
-void x08df9734_FUN_0809cc98(char *, int, char *) __asm__("FUN_0809cc98");
-void x08df9734_FUN_08c57028(char *, const x08df9734_Td_09a31390 &, int, int, int, int, int) __asm__("FUN_08c57028");
-void x08df9734_FUN_0809e120(char *, int) __asm__("FUN_0809e120");
-void x08df9734_FUN_0809e178(char *, char *) __asm__("FUN_0809e178");
-void x08df9734_FUN_0809b69c(char *, int, int) __asm__("FUN_0809b69c");
-void f08df9734(char *self) __asm__("FUN_08df9734");
-void f08df9734(char *self)
-{
-    x08df9734_FUN_08098884();
-    *(char **)(self + 0) = x08df9734_d_0985c878;
-    x08df9734_FUN_0809cc98(self + 332, 0, x08df9734_d_09a6b9f8);
-    x08df9734_FUN_0809cc98(self + 356, 0, x08df9734_d_09a6b9f8);
-    x08df9734_FUN_08c57028(self + 380, x08df9734_Td_09a31390(), 255, 0, 0, 0, 63);
-    x08df9734_FUN_08c57028(self + 428, x08df9734_Td_09a31390(), 255, 0, 0, 0, 63);
-    *(int *)(self + 4) = 1;
-    *(int *)(self + 192) = 1;
-    *(int *)(self + 8) = 0;
-    *(int *)(self + 200) = 1;
-    *(int *)(self + 12) = 1;
-    *(short *)(self + 16) = 3888;
-    *(int *)(self + 196) = 0;
-    *(int *)(self + 204) = 0;
-    *(int *)(self + 20) = 36867;
-    x08df9734_FUN_0809e120(self + 140, 4);
-    x08df9734_FUN_0809e178(self + 140, self + 332);
-    x08df9734_FUN_0809e178(self + 140, self + 356);
-    x08df9734_FUN_0809e178(self + 140, self + 380);
-    x08df9734_FUN_0809e178(self + 140, self + 428);
-    x08df9734_FUN_0809e120(self + 272, 1);
-    x08df9734_FUN_0809e178(self + 272, self + 380);
-    x08df9734_FUN_0809e120(self + 252, 0);
-    x08df9734_FUN_0809e120(self + 232, 1);
-    x08df9734_FUN_0809b69c(self + 180, 4, 0);
 }

@@ -8302,6 +8302,8 @@ split src/MMI3GApplication/ctorexpr/ctorExprE.cc
 split src/MMI3GApplication/ctorexpr/ctorExprF.cc
 split src/MMI3GApplication/ctorexpr/ctorExprG.cc
 split src/MMI3GApplication/ctorexpr/ctorExprH.cc
+split src/MMI3GApplication/nav/CNavigationPropertyConstructors.cc
+split src/MMI3GApplication/most/CHBFunctionPropertyConstructors.cc
 split src/MMI3GApplication/most/CMostBluetoothDestructors.cc
 split src/MMI3GApplication/most/CMostCommonDestructors.cc
 split src/MMI3GApplication/most/CMostMmeDestructors.cc
