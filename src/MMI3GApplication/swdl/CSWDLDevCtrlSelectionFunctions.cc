@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CHBSqlStringListD2Ev=0x0804d4b0 _ZN14CNavStringListC1Ev=0x080642b0 _ZN8CIntListD2Ev=0x080728e0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CHBByteListC1Ev=0x08085636 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN15CSwdlMessageKeyC1Eiii=0x086b3764 _ZN15CSwdlMessageKeyD1Ev=0x086b37a8 _ZN12CSwdlDevCtrlC1Ei=0x0872e410 */
+/* asmtree-syms: _ZN16CHBSqlStringListD2Ev=0x0804d4b0 _ZN14CNavStringListC1Ev=0x080642b0 _ZN8CIntListD2Ev=0x080728e0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CHBByteListC1Ev=0x08085636 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN12CASWDLStringD2Ev=0x08609ae0 _ZN11CSwdlStringC1ER9CHBString=0x08609b1c _ZN15CSwdlMessageKeyC1Eiii=0x086b3764 _ZN15CSwdlMessageKeyD1Ev=0x086b37a8 _ZN13CSWFileWriterC1Ev=0x086e4808 _ZN13CSWFileWriterD1Ev=0x086e5bfc _ZN12CSwdlDevCtrlC1Ei=0x0872e410 */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -7,9 +7,9 @@
 
 class CASWDLFileCopy;
 class CASWDLFileCopyInfoVector;
+class CASWDLString;
 class CIntList;
 class CSwdlErrorMemoryListenerListener;
-class CSwdlString;
 class CSwdlStringList;
 
 class CBrowserDrawEventFSM {
@@ -107,6 +107,32 @@ public:
     CSPSwdlDevCtrlDebug m_swdlDevCtrlDebug;
 };
 
+class CSwdlOutput {
+public:
+    int put(CASWDLString &) __asm__("FUN_086e44f8");
+};
+
+class CSWFileWriter : public CSwdlOutput {
+public:
+    CSWFileWriter();
+    ~CSWFileWriter();
+
+    int m_pad[40];
+};
+
+class CASWDLString {
+public:
+    ~CASWDLString();
+};
+
+class CSwdlString : public CASWDLString {
+public:
+    CSwdlString(CHBString &);
+    const char *c_str() __asm__("FUN_08609c86");
+
+    int m_pad[3];
+};
+
 class CSwdlStringList {
 public:
 };
@@ -179,11 +205,6 @@ public:
     virtual int v9(CSwdlString *);
 };
 
-class CSwdlString {
-public:
-    const char *c_str() __asm__("FUN_08609c86");
-};
-
 class CSwdlLimitedLifetime {
 public:
     int isRebootAllowed() __asm__("FUN_0863a9e0");
@@ -223,6 +244,7 @@ public:
 
 class CSWDLDevCtrl {
 public:
+    void saveUpdateFile() __asm__("FUN_086252b4");
     void finishDownload() __asm__("FUN_0862bfbc");
 };
 
@@ -237,6 +259,7 @@ void callback() __asm__("FUN_08644bd4");
 void callback2() __asm__("FUN_08644c10");
 extern const CHBTraceInfo traceTrigger __asm__("d_09cd9a2c");
 extern const CHBTraceInfo traceTrace __asm__("d_09ce3138");
+extern CHBString g_string __asm__("d_09ce31c4");
 extern const CHBTraceInfo traceStartMostUpdate __asm__("d_09ce3258");
 extern const CHBTraceInfo traceRequestSetNfsServer __asm__("d_09ce3414");
 extern const CHBTraceInfo traceRequestSetRelease __asm__("d_09ce3450");
@@ -335,6 +358,13 @@ void CSwdlDevCtrl::responseIsDataModule(int value, int value2)
     m_swdlDevCtrlDebug.requestIsDataModule(value, value2);
     int value3 = 0;
     m_swdlDevCtrlDebug.responseIsDataModule(value3, value, value2);
+}
+
+void CSWDLDevCtrl::saveUpdateFile()
+{
+    CSWFileWriter swFileWriter;
+    CSwdlString swdlString(g_string);
+    swFileWriter.put(swdlString);
 }
 
 void CSwdlDevCtrl::responseGetFileNames(const unsigned char &value, const unsigned char &value2)

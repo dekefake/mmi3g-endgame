@@ -1,12 +1,14 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
+/* asmtree-syms: _ZN16CNavRoadPositionD1Ev=0x0804d44c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN16CNavRoadPositionC1Ev=0x0810f460 _ZN16CGMapFeatureInfoD1Ev=0x08338b6c _ZN16CGMapFeatureInfoC1ER14CGMapRoutePath=0x08338c2c _ZN12CGMapFeatureC1Ev=0x08d30564 _ZN12CGMapFeatureD1Ev=0x08d30690 */
 #include "CHBPointer.h"
+#include "CHBString.h"
 #include "CHBTrace.h"
 
 #pragma interface
 
 class CGMapPerformanceDisplay;
 class CGMapPositionInfos;
+class CGMapRoutePath;
 class CGMapRouteScroller;
 class CGMapView;
 class CGTmcData;
@@ -187,12 +189,52 @@ public:
 class CHBTraceCommand {
 public:
     void getArg(CHBTraceArg &, const unsigned &) __asm__("FUN_0807c07c");
+    void setResult(CHBTraceArg &, CHBString &) __asm__("FUN_0807c2c4");
+};
+
+class CNavRoadPosition {
+public:
+    ~CNavRoadPosition();
+    CNavRoadPosition();
+
+    int m_pad[8];
+};
+
+class CGMapFeatureInfo {
+public:
+    ~CGMapFeatureInfo();
+    CGMapFeatureInfo(CGMapRoutePath &);
+
+    int m_pad;
+};
+
+class CGMapFeature {
+public:
+    CGMapFeature();
+    ~CGMapFeature();
+
+    int m_pad[28];
+};
+
+class CGMapViewImplData {
+public:
+    int m_pad[11];
 };
 
 extern const char sText[] __asm__("d_0983511c");
+extern const char sOK[] __asm__("d_098351c4");
 extern CHBTraceArg g_traceArg2 __asm__("d_09d0d464");
 extern CHBTraceArg g_traceArg __asm__("d_09d0d474");
 extern CHBTraceCommand g_traceCommand __asm__("d_09d0d484");
+extern CHBTraceArg g_traceArg5 __asm__("d_09d0d6b4");
+extern CHBTraceCommand g_traceCommand4 __asm__("d_09d0d6bc");
+extern CHBTraceArg g_traceArg4 __asm__("d_09d0d800");
+extern CHBTraceCommand g_traceCommand3 __asm__("d_09d0d808");
+extern CHBTraceArg g_traceArg3 __asm__("d_09d0d824");
+extern CHBTraceCommand g_traceCommand2 __asm__("d_09d0d82c");
+extern char g_data[] __asm__("d_09d0ebb4");
+extern char g_data2[] __asm__("d_09d0ec08");
+extern CGMapRoutePath g_mapRoutePath __asm__("d_09d0ec9c");
 extern const CHBTraceInfo traceResponseInfoForSelectedPOI __asm__("d_09d0ed10");
 extern const CHBTraceInfo traceSetDrawjobdone __asm__("d_09d0ed64");
 extern const CHBTraceInfo traceSetOrientation __asm__("d_09d0ed70");
@@ -228,6 +270,9 @@ extern const char sVisible3[] __asm__("s_09835108");
 extern const char sInvisible[] __asm__("s_09835110");
 
 void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
+int assign(void *, CGMapViewImplData *) __asm__("FUN_08115018");
+void resize2(void *, int, CGMapFeature *) __asm__("FUN_081157e4");
+void resize(void *, int, CNavRoadPosition *) __asm__("FUN_081650f8");
 void post(CGMapViewImpl *) __asm__("FUN_08d29294");
 void set3(CGMapViewImpl *, const int &) __asm__("FUN_08d2a5d8");
 void set2(CGMapViewImpl *, int) __asm__("FUN_08d2a654");
@@ -237,6 +282,9 @@ void handle(CGMapView *, int) __asm__("FUN_08d3ad4c");
 void traceInfos(void *, CGMapPositionInfos &) __asm__("FUN_08d452e4");
 void setDrawOption(unsigned, unsigned) __asm__("FUN_092d8fcc");
 int handleMapViewerVRAMUsageSetColor() __asm__("FUN_08d44298");
+int handleMapViewerRouteBrowserResetWayList() __asm__("FUN_08d470b4");
+int handleMapViewerRouteBrowserSetRouteCard() __asm__("FUN_08d47120");
+int handleMapViewerRouteBrowserResetRouteDescriptorList() __asm__("FUN_08d483e0");
 
 void CGMapViewImpl::requestStopScrollRoute()
 {
@@ -404,4 +452,38 @@ void CGMapViewImpl::responseInfoForSelectedPOI(int value, CGMapPositionInfos *ma
     traceInfos(this, *mapPositionInfos);
     resumeRequest(value);
     v97(mapPositionInfos);
+}
+
+int handleMapViewerRouteBrowserResetWayList()
+{
+    {
+        CNavRoadPosition navRoadPosition;
+        resize(&g_mapRoutePath, 0, &navRoadPosition);
+    }
+    CHBString string(sOK);
+    g_traceCommand2.setResult(g_traceArg3, string);
+    return 0;
+}
+
+int handleMapViewerRouteBrowserSetRouteCard()
+{
+    {
+        CGMapFeatureInfo mapFeatureInfo(g_mapRoutePath);
+        CGMapViewImplData mapViewImplData;
+        assign(g_data, &mapViewImplData);
+    }
+    CHBString string(sOK);
+    g_traceCommand3.setResult(g_traceArg4, string);
+    return 0;
+}
+
+int handleMapViewerRouteBrowserResetRouteDescriptorList()
+{
+    {
+        CGMapFeature mapFeature;
+        resize2(g_data2, 0, &mapFeature);
+    }
+    CHBString string(sOK);
+    g_traceCommand4.setResult(g_traceArg5, string);
+    return 0;
 }

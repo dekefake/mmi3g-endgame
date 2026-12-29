@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN26CASWDLLogModuleIntSWLogPtrC1EP18CIntASWDLLogModule=0x0868d958 _ZN26CASWDLLogModuleIntSWLogPtrD1Ev=0x0868db58 _ZN28CASWDLLogModuleShortSWLogPtrC1EP20CShortASWDLLogModule=0x0868f45c _ZN28CASWDLLogModuleShortSWLogPtrD1Ev=0x0868f65c _ZN26CASWDLLogDeviceIntSWLogPtrC1EP18CIntASWDLLogDevice=0x0869280a _ZN26CASWDLLogDeviceIntSWLogPtrD1Ev=0x08692dd8 _ZN28CASWDLLogDeviceShortSWLogPtrC1EP20CShortASWDLLogDevice=0x086955e2 _ZN28CASWDLLogDeviceShortSWLogPtrD1Ev=0x08695bb0 _ZN9CSwdlLockC1EP10CSwdlMutex=0x086eb0e4 _ZN9CSwdlLockD1Ev=0x086eb108 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN26CASWDLLogModuleIntSWLogPtrC1EP18CIntASWDLLogModule=0x0868d958 _ZN26CASWDLLogModuleIntSWLogPtrD1Ev=0x0868db58 _ZN28CASWDLLogModuleShortSWLogPtrC1EP20CShortASWDLLogModule=0x0868f45c _ZN28CASWDLLogModuleShortSWLogPtrD1Ev=0x0868f65c _ZN26CASWDLLogDeviceIntSWLogPtrC1EP18CIntASWDLLogDevice=0x0869280a _ZN26CASWDLLogDeviceIntSWLogPtrD1Ev=0x08692dd8 _ZN28CASWDLLogDeviceShortSWLogPtrC1EP20CShortASWDLLogDevice=0x086955e2 _ZN28CASWDLLogDeviceShortSWLogPtrD1Ev=0x08695bb0 _ZN25CASWDLDigitalRightsThreadD1Ev=0x0869e060 _ZN25CASWDLDigitalRightsThreadC1ERK9CHBStringRS0_i=0x0869e0e8 _ZN25CASWDLDigitalRightsThreadC1ERK9CHBStringi=0x0869e1c4 _ZN9CSwdlLockC1EP10CSwdlMutex=0x086eb0e4 _ZN9CSwdlLockD1Ev=0x086eb108 */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -103,6 +103,24 @@ public:
     int m_pad;
 };
 
+class CHBWorkerThread {
+public:
+};
+
+class CASWDLDigitalRightsThread : public CHBWorkerThread {
+public:
+    ~CASWDLDigitalRightsThread();
+    CASWDLDigitalRightsThread(const CHBString &, CHBString &, int);
+    CASWDLDigitalRightsThread(const CHBString &, int);
+
+    int m_pad[73];
+};
+
+class CHBThread {
+public:
+    void run(CHBWorkerThread *) __asm__("FUN_08083618");
+};
+
 class CSWIllegalFscList {
 public:
     void append(CSWIllegalFsc &) __asm__("FUN_0869ccb8");
@@ -121,6 +139,19 @@ public:
 };
 
 class CASWDLDigitalRightsManagerData2 {
+public:
+    const char *m_name;
+    CHBString *m_string;
+    const int *m_value;
+};
+
+class CASWDLDigitalRightsManagerData3 {
+public:
+    const char *m_name;
+    const int *m_value;
+};
+
+class CASWDLDigitalRightsManagerData4 {
 public:
     const char *m_name;
     CHBString *m_string;
@@ -153,6 +184,8 @@ void update4(int value) __asm__("FUN_08697358");
 short createFileThread(CSWFileRequest &swFileRequest, const char *text) __asm__("FUN_0869b220");
 short startRightsThread(const char *text, const int &value, const char *text2) __asm__("FUN_0869c3bc");
 short startRightsThread2(const char *text, CHBString &string, const int &value, const char *text2) __asm__("FUN_0869c3e4");
+void run(CASWDLDigitalRightsManagerData3 *swdlDigitalRightsManagerData3, CHBThread *thread) __asm__("FUN_0869c9dc");
+void run2(CASWDLDigitalRightsManagerData4 *swdlDigitalRightsManagerData4, CHBThread *thread) __asm__("FUN_0869ca48");
 void append(CASWDLIllegalFscEventData *swdlIllegalFscEventData, int value, int value2) __asm__("FUN_0869da38");
 
 bool CASWDLLoggingDataContainer::isEventStored(CSWUnusualEvent &swUnusualEvent)
@@ -231,6 +264,18 @@ short startRightsThread2(const char *text, CHBString &string, const int &value, 
     swdlDigitalRightsManagerData2.m_string = &string;
     swdlDigitalRightsManagerData2.m_value = &value;
     return createThread(callback3, &swdlDigitalRightsManagerData2, text2);
+}
+
+void run(CASWDLDigitalRightsManagerData3 *swdlDigitalRightsManagerData3, CHBThread *thread)
+{
+    CASWDLDigitalRightsThread swdlDigitalRightsThread(CHBString(swdlDigitalRightsManagerData3->m_name), *swdlDigitalRightsManagerData3->m_value);
+    thread->run(&swdlDigitalRightsThread);
+}
+
+void run2(CASWDLDigitalRightsManagerData4 *swdlDigitalRightsManagerData4, CHBThread *thread)
+{
+    CASWDLDigitalRightsThread swdlDigitalRightsThread(CHBString(swdlDigitalRightsManagerData4->m_name), *swdlDigitalRightsManagerData4->m_string, *swdlDigitalRightsManagerData4->m_value);
+    thread->run(&swdlDigitalRightsThread);
 }
 
 void append(CASWDLIllegalFscEventData *swdlIllegalFscEventData, int value, int value2)

@@ -9,6 +9,26 @@ class CHBTraceArg;
 class CPersistenceBroker;
 class CStreamMsgField;
 
+class COnOffPresCtrlListener2 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6(const int *);
+};
+
+class COnOffPresCtrlListener {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4(const int *);
+};
+
 class COnOffFSMHandler {
 public:
     void doPersistence() __asm__("FUN_088e2a9c");
@@ -26,11 +46,16 @@ public:
     virtual void v7(CStreamMsgField *);
     static int killThread(const char *) __asm__("FUN_088d8048");
     void traceVersion(int) __asm__("FUN_088da318");
+    void requestSetPowerState(const int &state) __asm__("FUN_088d9e8c");
     void update() __asm__("FUN_08c73e0c");
 
-    int m_pad[286];
+    int m_pad[51];
+    COnOffPresCtrlListener2 m_onOffPresCtrlListener2;
+    int m_pad2[52];
+    COnOffPresCtrlListener m_onOffPresCtrlListener;
+    int m_pad3[181];
     CPersistenceBroker *m_persistenceBroker;
-    int m_pad2[13];
+    int m_pad4[13];
     COnOffFSMHandler m_onOffFSMHandler;
 };
 
@@ -62,7 +87,9 @@ extern CHBTraceArg g_traceArg2 __asm__("d_09d01af8");
 extern CHBTraceCommand g_traceCommand2 __asm__("d_09d01b08");
 extern CHBTraceArg g_traceArg __asm__("d_09d01b24");
 extern CHBTraceCommand g_traceCommand __asm__("d_09d01b34");
+extern const CHBTraceInfo traceRequestSetPowerState __asm__("d_09d01ca4");
 extern const CHBTraceInfo traceHandleOnOffPersistenceData __asm__("d_09d01dc4");
+extern const char sCOnOffPresCtrlRequestSetPowerStateState[] __asm__("s_096a81e4");
 
 void handle(CStreamMsgField *) __asm__("FUN_0806c4c8");
 void handleOnOffPersistenceData(COnOffPresCtrl *onOffPresCtrl) __asm__("FUN_088d98f0");
@@ -78,6 +105,16 @@ void handleOnOffPersistenceData(COnOffPresCtrl *onOffPresCtrl)
     onOffPresCtrl->m_persistenceBroker->requestReadInt(4, 12289, 0);
     onOffPresCtrl->m_persistenceBroker->requestReadInt(4, 16385, 0);
     onOffPresCtrl->m_persistenceBroker->requestReadInt(4, 4103, 0);
+}
+
+void COnOffPresCtrl::requestSetPowerState(const int &state)
+{
+    CHBTrace trace(&traceRequestSetPowerState);
+    trace.info(sCOnOffPresCtrlRequestSetPowerStateState, state);
+    COnOffPresCtrlListener *onOffPresCtrlListener = &m_onOffPresCtrlListener;
+    onOffPresCtrlListener->v4(&state);
+    COnOffPresCtrlListener2 *onOffPresCtrlListener2 = &m_onOffPresCtrlListener2;
+    onOffPresCtrlListener2->v6(&state);
 }
 
 int killThread()

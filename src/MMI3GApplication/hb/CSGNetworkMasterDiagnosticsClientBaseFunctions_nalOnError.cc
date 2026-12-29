@@ -5,21 +5,41 @@ public:
     void unlock() __asm__("FUN_0807c6cc");
 };
 
+class CHBWindowIdList {
+public:
+    void remove(const unsigned short &) __asm__("FUN_08096d64");
+};
+
 class CItemList {
 public:
     void append(const unsigned &) __asm__("FUN_0805f580");
 };
 
+extern int g_value __asm__("d_09a27768");
+extern CHBWindowIdList g_windowIdList __asm__("d_09d8c478");
+extern CHBMutex g_mutex __asm__("d_09d8c488");
+extern char g_data[] __asm__("d_09d8c664");
 extern CItemList g_itemList __asm__("d_09d8d7d4");
-extern CHBMutex g_mutex __asm__("d_09d8d7e4");
+extern CHBMutex g_mutex2 __asm__("d_09d8d7e4");
 
 void nalLldStart() __asm__("FUN_09371818");
+int handle(void *, int, int) __asm__("FUN_093c7b48");
+int unlock(int value, int value2) __asm__("FUN_09371ba4");
 void nalOnError(int value) __asm__("FUN_09372ef0");
+
+int unlock(int value, int value2)
+{
+    unsigned short result = value << 8 | value2;
+    g_mutex.lock();
+    g_windowIdList.remove(result);
+    g_mutex.unlock();
+    return g_value == handle(g_data, value, value2) ? 2 : 0;
+}
 
 void nalOnError(int value)
 {
-    g_mutex.lock();
+    g_mutex2.lock();
     g_itemList.append(value);
-    g_mutex.unlock();
+    g_mutex2.unlock();
     nalLldStart();
 }

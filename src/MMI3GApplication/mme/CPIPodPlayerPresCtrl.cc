@@ -6,8 +6,8 @@
 #pragma interface
 
 class CHBDmsSqlClient;
+class CHddMgrIntRequestProxy;
 class CPIPodPlayerPresCtrlListener;
-class CPMMEMediaRecorderPresCtrl;
 
 class CHBWorkerThread {
 public:
@@ -23,6 +23,27 @@ public:
 class CHBThread {
 public:
     void run(CHBWorkerThread *) __asm__("FUN_08083618");
+};
+
+class CPMMEMediaRecorderPresCtrl {
+public:
+    void onPersistImportStatusUpdate() __asm__("FUN_0877427c");
+    static void requestStopRecording() __asm__("FUN_08774a34");
+    void releaseRWRightsOnProxy() __asm__("FUN_08776044");
+
+    int m_pad[156];
+    int m_value;
+    int m_pad2[48];
+    CHddMgrIntRequestProxy *m_hddMgrIntRequestProxy;
+    int m_pad3[1502];
+    int m_value2;
+    int m_value3;
+    int m_value4;
+};
+
+class CHddMgrIntRequestProxy {
+public:
+    int requestDebug(const void *, const int &, CHBString &, int) __asm__("FUN_0852c044");
 };
 
 class CMostPayload {
@@ -68,12 +89,6 @@ public:
 
     int m_pad[44];
     CPMMEMediaRecorderPresCtrl *m_mmeMediaRecorderPresCtrl;
-};
-
-class CPMMEMediaRecorderPresCtrl {
-public:
-    void onPersistImportStatusUpdate() __asm__("FUN_0877427c");
-    static void requestStopRecording() __asm__("FUN_08774a34");
 };
 
 class CFolderSelection {
@@ -134,13 +149,16 @@ public:
 
 void callback() __asm__("FUN_085de15c");
 extern const char sMme[] __asm__("d_09610c10");
+extern const CHBTraceInfo traceReleaseRWRightsOnProxy __asm__("d_09cf7d14");
 extern const CHBTraceInfo traceRequestStopRecording __asm__("d_09cf7f00");
+extern CHBString g_string __asm__("d_09cf7f90");
 extern const CHBTraceInfo traceRequestEnableContentFilter __asm__("d_09cf8800");
 extern const CHBTraceInfo traceRequestSetBrowseMode __asm__("d_09cf883c");
 extern char g_data[] __asm__("d_09cf8a64");
 extern const CHBTraceInfo trace10Changed __asm__("d_09cf94a0");
 extern const CHBTraceInfo traceProcessSlogWorkerEvent __asm__("d_09cf9bfc");
 extern const char sRequestStopRecordingNotImplemented[] __asm__("s_095e8be4");
+extern const char sBCReleaseRWRightsOnProxy[] __asm__("s_095e949c");
 extern const char sOnDataSetGeneralLastImportStatus10Changed[] __asm__("s_09601e28");
 extern const char sReceivedSlogEvent[] __asm__("s_0960bef8");
 
@@ -174,6 +192,21 @@ void CPMMEMediaRecorderPresCtrl::requestStopRecording()
 {
     CHBTrace trace(&traceRequestStopRecording);
     trace.info(sRequestStopRecordingNotImplemented);
+}
+
+void CPMMEMediaRecorderPresCtrl::releaseRWRightsOnProxy()
+{
+    CHBTrace trace(&traceReleaseRWRightsOnProxy);
+    if (!m_value3) {
+        int value = m_value2;
+        if (!value) {
+            trace.info(sBCReleaseRWRightsOnProxy);
+            m_value4 = value;
+            CHddMgrIntRequestProxy *hddMgrIntRequestProxy = m_hddMgrIntRequestProxy;
+            int result = value;
+            hddMgrIntRequestProxy->requestDebug(&m_value, result, g_string, value);
+        }
+    }
 }
 
 void update(SLastModeData *lastModeData)

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN25CGTmcCentralBuilder4SGTmcC1EP21CGTmcShm2SGTmcDevCtrl=0x080debf0 _ZN23CGTmcCentralBuilderBaseC2Ev=0x080dee40 _ZN23CGTmcCentralBuilderBaseD2Ev=0x080deedc _ZN11CTmcWindowsD1Ev=0x080df50c _ZN19CGTmcCentralBuilderD0Ev=0x080df564 _ZN19CGTmcCentralBuilderD1Ev=0x080df600 _ZN23CTmcWindowConfigurationD1Ev=0x080f3fde _ZN14CTmcSourceItemC1Ev=0x080f7fb2 _ZTV25CGTmcCentralBuilder4SGTmc=0x093e3ba8 _ZTV19CGTmcCentralBuilder=0x093e3cfc */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN25CGTmcCentralBuilder4SGTmcC1EP21CGTmcShm2SGTmcDevCtrl=0x080debf0 _ZN23CGTmcCentralBuilderBaseC2Ev=0x080dee40 _ZN23CGTmcCentralBuilderBaseD2Ev=0x080deedc _ZN15CTmcWindowEntryC1EP9CHBStringii=0x080df220 _ZN11CTmcWindowsD1Ev=0x080df50c _ZN19CGTmcCentralBuilderD0Ev=0x080df564 _ZN19CGTmcCentralBuilderD1Ev=0x080df600 _ZN23CTmcWindowConfigurationD1Ev=0x080f3fde _ZN14CTmcSourceItemC1Ev=0x080f7fb2 _ZTV25CGTmcCentralBuilder4SGTmc=0x093e3ba8 _ZTV19CGTmcCentralBuilder=0x093e3cfc */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -9,6 +9,7 @@ class CGTmcCentralBuilderListener;
 class CGTmcDataHandler;
 class CTmcDataListener;
 class CTmcMessageRequests;
+class CTmcWindow;
 
 class CSGTMC {
 public:
@@ -100,6 +101,7 @@ public:
 class CTmcWindows {
 public:
     ~CTmcWindows();
+    void append(CTmcWindow &) __asm__("FUN_080dfaf0");
 };
 
 class CTmcWindowConfiguration {
@@ -109,7 +111,8 @@ public:
 
 class CGTmcCentralBuilder : public CGTmcCentralBuilderBase {
 public:
-    virtual ~CGTmcCentralBuilder();
+    ~CGTmcCentralBuilder();
+    int createWindowHandler(CHBString &, int, int) __asm__("FUN_080df2a4");
 
     int m_pad[12];
     CTmcWindows m_tmcWindows;
@@ -122,6 +125,18 @@ class CGTmcCentralBuilderListener {
 public:
     virtual void v0();
     virtual void v1();
+};
+
+class CTmcWindow {
+public:
+};
+
+class CTmcWindowEntry : public CTmcWindow {
+public:
+    CTmcWindowEntry(CHBString *, int, int);
+
+    CHBString m_string;
+    int m_pad[2];
 };
 
 class CTmcMessageRequests {
@@ -176,6 +191,7 @@ void post(CSGTmcDataClient *, const int &) __asm__("FUN_080ef9e4");
 void handle2(CSGTmcDataClient *, int) __asm__("FUN_080efb98");
 void set(CSGTMC *, int) __asm__("FUN_0810dd84");
 void handle(CSGTMC *, CHBString *) __asm__("FUN_0810ddc0");
+void append(CGTmcCentralBuilder *tmcCentralBuilder, CHBString *string, int value, int value2) __asm__("FUN_080dfb0c");
 
 void CSGTMC::setIsLocationTableAvailable(int locationTableAvailable)
 {
@@ -247,6 +263,14 @@ CGTmcCentralBuilder::~CGTmcCentralBuilder()
     CGTmcCentralBuilderListener *tmcCentralBuilderListener = m_tmcCentralBuilderListener;
     if (tmcCentralBuilderListener)
         tmcCentralBuilderListener->v1();
+}
+
+void append(CGTmcCentralBuilder *tmcCentralBuilder, CHBString *string, int value, int value2)
+{
+    if (tmcCentralBuilder->createWindowHandler(*string, value, value2)) {
+        CTmcWindowEntry tmcWindowEntry(string, value, value2);
+        tmcCentralBuilder->m_tmcWindows.append(tmcWindowEntry);
+    }
 }
 
 void CTmcSharedMemoryFactory::reportError(CHBString &object)

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CHBRecordColumnD2Ev=0x0805f374 _ZN14CNavRingIdListC1Ei=0x08072908 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN13CHBByteReaderC1ER12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN21CNavRISegmentInfoListC1Ev=0x08e34f98 _ZN21CNavRISegmentInfoListD0Ev=0x08e35268 _ZN21CNavRISegmentInfoListD1Ev=0x08e352ec _ZN22CNavRISegmentInfoEntryC1Ev=0x08e360cc _ZTV21CNavRISegmentInfoList=0x0986906c */
+/* asmtree-syms: _ZN15CHBRecordColumnD2Ev=0x0805f374 _ZN14CNavRingIdListC1Ei=0x08072908 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN13CHBByteReaderC1ER12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN21CNavRISegmentInfoListC1Ev=0x08e34f98 _ZN21CNavRISegmentInfoListD0Ev=0x08e35268 _ZN21CNavRISegmentInfoListD1Ev=0x08e352ec _ZN22CNavRISegmentInfoEntryC1Ev=0x08e360cc _ZN17CNavRISegmentInfoD2Ev=0x08e36110 _ZTV21CNavRISegmentInfoList=0x0986906c */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -127,7 +127,7 @@ public:
 
 class CNavRISegmentInfo {
 public:
-    void handle() __asm__("FUN_08e36110");
+    ~CNavRISegmentInfo();
     int getWGS84(int &value, int &value2) __asm__("FUN_08e3623c");
 
     int m_pad;
@@ -333,12 +333,9 @@ CNavRISegmentInfoList::CNavRISegmentInfoList()
 
 CNavRISegmentInfoList::~CNavRISegmentInfoList()
 {
-    {
-        CHBTrace trace(&traceDestructor);
-        trace.info(sCNavRISegmentInfoListDestructor);
-        removeAll();
-    }
-    m_navRISegmentInfoEntry.handle();
+    CHBTrace trace(&traceDestructor);
+    trace.info(sCNavRISegmentInfoListDestructor);
+    removeAll();
 }
 
 int CNavRISegmentInfo::getWGS84(int &value, int &value2)

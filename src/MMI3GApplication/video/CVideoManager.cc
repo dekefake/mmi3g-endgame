@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN17CVideoManagerBaseD2Ev=0x08429904 _ZN18CVideoManagerEntryD1Ev=0x08429a34 _ZN13CVideoManagerD0Ev=0x08429a8c _ZN13CVideoManagerD1Ev=0x08429b38 _ZN19CVideoFocusNotifierC1ER16CVideoStubAccess=0x0842e138 _ZN34CVideoManagementDevCtrlPersistencyD1Ev=0x0842e170 _ZN34CVideoManagementDevCtrlPersistencyD0Ev=0x0842e1b0 _ZTV13CVideoManager=0x09511514 _ZTV19CVideoFocusNotifier=0x09512b6c _ZTV34CVideoManagementDevCtrlPersistency=0x09512b6c */
+/* asmtree-syms: _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN17CVideoManagerBaseD2Ev=0x08429904 _ZN18CVideoManagerEntryD1Ev=0x08429a34 _ZN13CVideoManagerD0Ev=0x08429a8c _ZN13CVideoManagerD1Ev=0x08429b38 _ZN19CVideoFocusNotifierC1ER16CVideoStubAccess=0x0842e138 _ZN34CVideoManagementDevCtrlPersistencyD1Ev=0x0842e170 _ZN34CVideoManagementDevCtrlPersistencyD0Ev=0x0842e1b0 _ZN22CVideoControlInterfaceD1Ev=0x08431730 _ZTV13CVideoManager=0x09511514 _ZTV19CVideoFocusNotifier=0x09512b6c _ZTV34CVideoManagementDevCtrlPersistency=0x09512b6c */
 #include "CHBTrace.h"
 
 #pragma interface
@@ -31,7 +31,7 @@ public:
 
 class CVideoControlInterface {
 public:
-    void handle() __asm__("FUN_08431730");
+    ~CVideoControlInterface();
 };
 
 class CVideoManager : public CVideoManagerBase {
@@ -84,19 +84,16 @@ short createThread(int value, int value2, int value3, const char *text) __asm__(
 
 CVideoManager::~CVideoManager()
 {
-    {
-        CHBTrace trace(&traceConstructor);
-        m_value = 0;
-        m_value2 = 0;
-        m_value3 = 0;
-        if (g_value) {
-            handle();
-            unsigned short value = m_value4;
-            if (value != 32767)
-                hbCancelThread(value);
-        }
+    CHBTrace trace(&traceConstructor);
+    m_value = 0;
+    m_value2 = 0;
+    m_value3 = 0;
+    if (g_value) {
+        handle();
+        unsigned short value = m_value4;
+        if (value != 32767)
+            hbCancelThread(value);
     }
-    m_videoControlInterface.handle();
 }
 
 short createThread(int value, int value2, int value3, const char *text)

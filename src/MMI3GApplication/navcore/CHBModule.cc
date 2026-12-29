@@ -1,8 +1,31 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+class CTmcScoutTreeData;
 class SMemoryBlock;
 class SMostEvent;
 class SMostPage;
 class SMostTimer;
+class TmcTreeNode;
+
+class CTmcScoutTree {
+public:
+    TmcTreeNode *root(unsigned) __asm__("FUN_08257c68");
+    unsigned size() const { return 128; }
+
+    int m_pad[2];
+    CTmcScoutTreeData *m_tmcScoutTreeData;
+};
+
+class CTmcScoutTreeData {
+public:
+    int m_pad[4];
+    int m_value;
+};
+
+class TmcDumpLine {
+public:
+    int m_value;
+    int m_pad[15];
+};
 
 class STmcMessageData {
 public:
@@ -68,8 +91,11 @@ public:
 
 extern char g_data2[] __asm__("d_09a5c0c4");
 extern unsigned g_value __asm__("d_09a6059c");
+extern CTmcScoutTree *g_tmcScoutTree __asm__("d_09c8c17c");
 extern CRouteTrace g_routeTrace __asm__("d_09d2aa48");
 extern char g_data[] __asm__("d_09d32c74");
+extern const char sTMCEKBEG[] __asm__("s_09427ec4");
+extern const char sTMCEKEND[] __asm__("s_09427ed4");
 extern const char sToHead[] __asm__("s_09899480");
 extern const char sRod[] __asm__("s_09919d8c");
 extern const char sRICalculation[] __asm__("s_09a21c64");
@@ -81,11 +107,16 @@ void *copyMemory(void *, const void *, unsigned) __asm__("FUN_08049910");
 void glMultMatrixf2(CHBModuleData2 &) __asm__("FUN_08049ea4");
 void glLoadMatrixf(CHBModuleData2 &) __asm__("FUN_0804ada0");
 void *hbStrncpy(void *, const char *, unsigned) __asm__("FUN_0804b1ac");
+int lockTraffic(int) __asm__("FUN_0824af9c");
+void unlockTraffic() __asm__("FUN_0824afd8");
+void flushDump(TmcDumpLine *) __asm__("FUN_0824d4e0");
+void tmcDumpTree(TmcDumpLine *, TmcTreeNode *, const int *) __asm__("FUN_0824d5cc");
 int tmcReadEntries(STmcMessageData *, STmcTextEntry *, int) __asm__("FUN_0824e504");
 unsigned tmcMaxMessages() __asm__("FUN_0824fcd0");
 int tmcNextDataMessage(int, int, TmcMessageData *, void *, unsigned) __asm__("FUN_0825421c");
 int tmcHasVisibleEvent(STmcMessageData *) __asm__("FUN_08264a80");
 int xacGetTmcLocations(unsigned, unsigned, int, STmcPosition *, STmcPosition *, int, int, bool, int, bool) __asm__("FUN_08275e78");
+void printAcbsLog(const char *, ...) __asm__("FUN_08e830f0");
 void readDataLanguage(void *) __asm__("FUN_08e84ec0");
 void readSpeechLanguage(void *) __asm__("FUN_08e84f00");
 int findStart(int &, SDatabasePosition *, const char *, int, int) __asm__("FUN_08eabb14");
@@ -101,6 +132,7 @@ int mostLoadFile(SMostOwner *, SMostEvent *, const char *, int, int) __asm__("FU
 int handle(void *) __asm__("FUN_08f48f88");
 void toMatrix(CGGRTextureMatrix &, CHBModuleData2 &) __asm__("FUN_09259994");
 int mostSendRouteInfo(SMostOwner *) __asm__("FUN_0939a940");
+void printTraffic() __asm__("FUN_0824d708");
 int tmcMessageValidity(TmcMessageData *tmcMessageData) __asm__("FUN_0824f11c");
 int tmcDataSize() __asm__("FUN_0825005c");
 int tmcNextSourceMessage(int value, int value2, TmcMessage *tmcMessage) __asm__("FUN_082545b8");
@@ -120,6 +152,24 @@ int mostLoadNames(SMostOwner *mostOwner, SMostEvent *mostEvent, const char *text
 void loadTextureMatrix(CGGRTextureMatrix &grTextureMatrix) __asm__("FUN_09259a34");
 void glMultMatrixf(CGGRTextureMatrix *grTextureMatrix) __asm__("FUN_09259a5c");
 int startTimer(SMostOwner *mostOwner, SMostPage *mostPage) __asm__("FUN_0939abf8");
+
+void printTraffic()
+{
+    int lockTraffic2 = lockTraffic(50);
+    if (lockTraffic2) {
+        printAcbsLog(sTMCEKBEG);
+        TmcDumpLine tmcDumpLine;
+        tmcDumpLine.m_value = 0;
+        for (unsigned i = 0; i < g_tmcScoutTree->size(); i++) {
+            TmcTreeNode *root2 = g_tmcScoutTree->root(i);
+            if (root2)
+                tmcDumpTree(&tmcDumpLine, root2, &g_tmcScoutTree->m_tmcScoutTreeData->m_value);
+        }
+        flushDump(&tmcDumpLine);
+        printAcbsLog(sTMCEKEND);
+        unlockTraffic();
+    }
+}
 
 int tmcMessageValidity(TmcMessageData *tmcMessageData)
 {

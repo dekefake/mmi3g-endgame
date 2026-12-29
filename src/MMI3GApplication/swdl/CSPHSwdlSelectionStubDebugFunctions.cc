@@ -14,10 +14,14 @@ public:
     void post3() __asm__("FUN_0872a124");
     void post(const int &) __asm__("FUN_0872a864");
     void post2(CHBString *) __asm__("FUN_0872aa80");
+    void handle(int) __asm__("FUN_0872b334");
+
+    int m_pad[41];
 };
 
 class CSPHSwdlSelectionStubDebug : public CSWDLDevCtrlSelection {
 public:
+    void setLimitedLifetime(int limitedLifetime) __asm__("FUN_0862f6a4");
     void responseGetUserDefinedAllowed(const int &userDefinedAllowed) __asm__("FUN_0862fa84");
     void responseStoreNfsIpAddress(CHBString *storeNfsIpAddress) __asm__("FUN_086300b0");
     void responseAbortSetMedium() __asm__("FUN_086301a8");
@@ -30,10 +34,20 @@ public:
     static void requestStoreCifsPath(int, CHBString *storeCifsPath) __asm__("FUN_0863074c");
     void sendError(unsigned error) __asm__("FUN_0863089c");
     static void requestCheckSingleFsc(int, const int &checkSingleFsc) __asm__("FUN_086309b8");
+
+    const int &value() const { return m_value; }
+    const int &state() const { return m_value2; }
+
+    int m_value;
+    int m_pad[28];
+    int m_value2;
 };
 
 extern const CHBTraceInfo traceRequest __asm__("d_09ce33d8");
 extern const CHBTraceInfo traceResponse __asm__("d_09ce33e4");
+extern const CHBTraceInfo traceSet __asm__("d_09ce33f0");
+extern const char sSetLimitedLifetimeTheAttributeDidNotChangeAndWil[] __asm__("s_095abacc");
+extern const char sSetLimitedLifetime[] __asm__("s_095abb20");
 extern const char sResponseGetUserDefinedAllowed[] __asm__("s_095abcc8");
 extern const char sResponseStoreNfsIpAddress[] __asm__("s_095abfc4");
 extern const char sResponseAbortSetMedium[] __asm__("s_095ac050");
@@ -46,6 +60,16 @@ extern const char sRequestStoreCifsServer[] __asm__("s_095ac2c0");
 extern const char sRequestStoreCifsPath[] __asm__("s_095ac2e0");
 extern const char sError[] __asm__("s_095ac398");
 extern const char sRequestCheckSingleFsc[] __asm__("s_095ac408");
+
+void CSPHSwdlSelectionStubDebug::setLimitedLifetime(int limitedLifetime)
+{
+    CHBTrace trace(&traceSet);
+    if (state() == 2 && value() == limitedLifetime)
+        trace.info(sSetLimitedLifetimeTheAttributeDidNotChangeAndWil);
+    else
+        trace.info(sSetLimitedLifetime, limitedLifetime);
+    handle(limitedLifetime);
+}
 
 void CSPHSwdlSelectionStubDebug::responseGetUserDefinedAllowed(const int &userDefinedAllowed)
 {

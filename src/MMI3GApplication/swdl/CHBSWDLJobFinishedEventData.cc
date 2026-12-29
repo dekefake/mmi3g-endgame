@@ -34,7 +34,7 @@ public:
     void resize(int, const int *) __asm__("FUN_080774b0");
 };
 
-class CDSIElementListList : public CGMapNameList {
+class CDSIElementList : public CGMapNameList {
 public:
     CDSIQueueElement *const &first() __asm__("FUN_0805f418");
 
@@ -46,7 +46,7 @@ public:
     void close() __asm__("FUN_08c772f4");
 
     int m_pad[2];
-    CDSIElementListList m_dsiElementListList;
+    CDSIElementList m_dsiElementList;
     int m_pad2[4];
     CTcpServerSocketListener *m_tcpServerSocketListener;
 };
@@ -169,13 +169,13 @@ int CRBLogResultRequest::prepare()
 
 void CTcpServerSocket::close()
 {
-    while (m_dsiElementListList.m_value > 0) {
-        CDSIQueueElement *dsiQueueElement = m_dsiElementListList.first();
+    while (m_dsiElementList.m_value > 0) {
+        CDSIQueueElement *dsiQueueElement = m_dsiElementList.first();
         if (dsiQueueElement)
             dsiQueueElement->v1();
     }
     int value = 0;
-    m_dsiElementListList.resize(0, &value);
+    m_dsiElementList.resize(0, &value);
     CTcpServerSocketListener *tcpServerSocketListener = m_tcpServerSocketListener;
     if (tcpServerSocketListener) {
         tcpServerSocketListener->v1();
