@@ -1,105 +1,37 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBStaticInit.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _Z41__static_initialization_and_destruction_0ii=0x086fec44 _GLOBAL__I_cDSIServiceAdapterConstructorTrace=0x086fef1c _GLOBAL__D_cDSIServiceAdapterConstructorTrace=0x086fef38 cDSIServiceAdapterConstructorTrace=0x09cf60a0 cDSIServiceAdapterDestructorTrace=0x09cf6094 cDSIServiceAdapterSetNotificationsTrace=0x09cf6088 cDSIServiceAdapterReceiveStreamFromChannelTrace=0x09cf607c cDSIServiceAdapterSendStreamOverChannelTrace=0x09cf6070 cDSIServiceAdapterProcessSetNotificationsRequestTrace=0x09cf6064 cDSIServiceAdapterConnectTrace=0x09cf6058 cDSIServiceAdapterDisconnectTrace=0x09cf604c cDSIServiceAdapterSetAutoNotificationsOnceTrace=0x09cf6040 cDSIServiceAdapterSendAsyncExceptionStreamExTrace=0x09cf6034 cDSIServiceAdapterHasSetNotificationToBeSkippedTrace=0x09cf6028 cDSIServiceAdapterInitAccessTrace=0x09cf601c cDSIServiceAdapterStartComponentTrace=0x09cf6010 cDSIServiceAdapterStopComponentTrace=0x09cf6004 cDSIServiceAdapterRequestComponentStateTrace=0x09cf5ff8 cDSIServiceAdapterProcessEventDSIAccessNotificatTrace=0x09cf5fec */
+#include "CHBTraceInfo.h"
 
-extern CHBTraceInfo cDSIServiceAdapterConstructorTrace __asm__("d_09cf60a0");
 extern const char cDSIServiceAdapterConstructorName[] __asm__("s_095d529c");
-extern CHBTraceInfo cDSIServiceAdapterDestructorTrace __asm__("d_09cf6094");
 extern const char cDSIServiceAdapterDestructorName[] __asm__("s_095d52c8");
-extern CHBTraceInfo cDSIServiceAdapterSetNotificationsTrace __asm__("d_09cf6088");
 extern const char cDSIServiceAdapterSetNotificationsName[] __asm__("s_095d52f4");
-extern CHBTraceInfo cDSIServiceAdapterReceiveStreamFromChannelTrace __asm__("d_09cf607c");
 extern const char cDSIServiceAdapterReceiveStreamFromChannelName[] __asm__("s_095d5324");
-extern CHBTraceInfo cDSIServiceAdapterSendStreamOverChannelTrace __asm__("d_09cf6070");
 extern const char cDSIServiceAdapterSendStreamOverChannelName[] __asm__("s_095d535c");
-extern CHBTraceInfo cDSIServiceAdapterProcessSetNotificationsRequestTrace __asm__("d_09cf6064");
 extern const char cDSIServiceAdapterProcessSetNotificationsRequestName[] __asm__("s_095d5394");
-extern CHBTraceInfo cDSIServiceAdapterConnectTrace __asm__("d_09cf6058");
 extern const char cDSIServiceAdapterConnectName[] __asm__("s_095d53dc");
-extern CHBTraceInfo cDSIServiceAdapterDisconnectTrace __asm__("d_09cf604c");
 extern const char cDSIServiceAdapterDisconnectName[] __asm__("s_095d5404");
-extern CHBTraceInfo cDSIServiceAdapterSetAutoNotificationsOnceTrace __asm__("d_09cf6040");
 extern const char cDSIServiceAdapterSetAutoNotificationsOnceName[] __asm__("s_095d5430");
-extern CHBTraceInfo cDSIServiceAdapterSendAsyncExceptionStreamExTrace __asm__("d_09cf6034");
 extern const char cDSIServiceAdapterSendAsyncExceptionStreamExName[] __asm__("s_095d5468");
-extern CHBTraceInfo cDSIServiceAdapterHasSetNotificationToBeSkippedTrace __asm__("d_09cf6028");
 extern const char cDSIServiceAdapterHasSetNotificationToBeSkippedName[] __asm__("s_095d54a4");
-extern CHBTraceInfo cDSIServiceAdapterInitAccessTrace __asm__("d_09cf601c");
 extern const char cDSIServiceAdapterInitAccessName[] __asm__("s_095d54e4");
-extern CHBTraceInfo cDSIServiceAdapterStartComponentTrace __asm__("d_09cf6010");
 extern const char cDSIServiceAdapterStartComponentName[] __asm__("s_095d5510");
-extern CHBTraceInfo cDSIServiceAdapterStopComponentTrace __asm__("d_09cf6004");
 extern const char cDSIServiceAdapterStopComponentName[] __asm__("s_095d5540");
-extern CHBTraceInfo cDSIServiceAdapterRequestComponentStateTrace __asm__("d_09cf5ff8");
 extern const char cDSIServiceAdapterRequestComponentStateName[] __asm__("s_095d5570");
-extern CHBTraceInfo cDSIServiceAdapterProcessEventDSIAccessNotificatTrace __asm__("d_09cf5fec");
 extern const char cDSIServiceAdapterProcessEventDSIAccessNotificatName[] __asm__("s_095d55a8");
 
-void initializeCDSIServiceAdapterConstructor(int initialize, int priority) __asm__("FUN_086fec44");
-
-void initializeCDSIServiceAdapterConstructor(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterConstructorTrace, cDSIServiceAdapterConstructorName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterDestructorTrace, cDSIServiceAdapterDestructorName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterSetNotificationsTrace, cDSIServiceAdapterSetNotificationsName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterReceiveStreamFromChannelTrace, cDSIServiceAdapterReceiveStreamFromChannelName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterSendStreamOverChannelTrace, cDSIServiceAdapterSendStreamOverChannelName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterProcessSetNotificationsRequestTrace, cDSIServiceAdapterProcessSetNotificationsRequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterConnectTrace, cDSIServiceAdapterConnectName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterDisconnectTrace, cDSIServiceAdapterDisconnectName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterSetAutoNotificationsOnceTrace, cDSIServiceAdapterSetAutoNotificationsOnceName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterSendAsyncExceptionStreamExTrace, cDSIServiceAdapterSendAsyncExceptionStreamExName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterHasSetNotificationToBeSkippedTrace, cDSIServiceAdapterHasSetNotificationToBeSkippedName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterInitAccessTrace, cDSIServiceAdapterInitAccessName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterStartComponentTrace, cDSIServiceAdapterStartComponentName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterStopComponentTrace, cDSIServiceAdapterStopComponentName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterRequestComponentStateTrace, cDSIServiceAdapterRequestComponentStateName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSIServiceAdapterProcessEventDSIAccessNotificatTrace, cDSIServiceAdapterProcessEventDSIAccessNotificatName);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterProcessEventDSIAccessNotificatTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterRequestComponentStateTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterStopComponentTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterStartComponentTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterInitAccessTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterHasSetNotificationToBeSkippedTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterSendAsyncExceptionStreamExTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterSetAutoNotificationsOnceTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterDisconnectTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterConnectTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterProcessSetNotificationsRequestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterSendStreamOverChannelTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterReceiveStreamFromChannelTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterSetNotificationsTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterDestructorTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSIServiceAdapterConstructorTrace);
-}
+CHBTraceInfo cDSIServiceAdapterConstructorTrace(cDSIServiceAdapterConstructorName);
+CHBTraceInfo cDSIServiceAdapterDestructorTrace(cDSIServiceAdapterDestructorName);
+CHBTraceInfo cDSIServiceAdapterSetNotificationsTrace(cDSIServiceAdapterSetNotificationsName);
+CHBTraceInfo cDSIServiceAdapterReceiveStreamFromChannelTrace(cDSIServiceAdapterReceiveStreamFromChannelName);
+CHBTraceInfo cDSIServiceAdapterSendStreamOverChannelTrace(cDSIServiceAdapterSendStreamOverChannelName);
+CHBTraceInfo cDSIServiceAdapterProcessSetNotificationsRequestTrace(cDSIServiceAdapterProcessSetNotificationsRequestName);
+CHBTraceInfo cDSIServiceAdapterConnectTrace(cDSIServiceAdapterConnectName);
+CHBTraceInfo cDSIServiceAdapterDisconnectTrace(cDSIServiceAdapterDisconnectName);
+CHBTraceInfo cDSIServiceAdapterSetAutoNotificationsOnceTrace(cDSIServiceAdapterSetAutoNotificationsOnceName);
+CHBTraceInfo cDSIServiceAdapterSendAsyncExceptionStreamExTrace(cDSIServiceAdapterSendAsyncExceptionStreamExName);
+CHBTraceInfo cDSIServiceAdapterHasSetNotificationToBeSkippedTrace(cDSIServiceAdapterHasSetNotificationToBeSkippedName);
+CHBTraceInfo cDSIServiceAdapterInitAccessTrace(cDSIServiceAdapterInitAccessName);
+CHBTraceInfo cDSIServiceAdapterStartComponentTrace(cDSIServiceAdapterStartComponentName);
+CHBTraceInfo cDSIServiceAdapterStopComponentTrace(cDSIServiceAdapterStopComponentName);
+CHBTraceInfo cDSIServiceAdapterRequestComponentStateTrace(cDSIServiceAdapterRequestComponentStateName);
+CHBTraceInfo cDSIServiceAdapterProcessEventDSIAccessNotificatTrace(cDSIServiceAdapterProcessEventDSIAccessNotificatName);

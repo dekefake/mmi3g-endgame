@@ -1,23 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CSGTimeClockD1Ev=0x089c5e68 */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZN12CSGTimeClockC1Ev=0x089c6244 _ZN12CSGTimeClockD1Ev=0x089c5e68 _Z41__static_initialization_and_destruction_0ii=0x089c5dd4 _GLOBAL__I_timeClock=0x089c5e30 _GLOBAL__D_timeClock=0x089c5e4c timeClock=0x09d08c44 */
 
 class CSGTimeClock {
 public:
+    CSGTimeClock();
     ~CSGTimeClock();
-    void construct() __asm__("FUN_089c6244");
 
 private:
     int m_result;
 };
 
-extern CSGTimeClock timeClock __asm__("d_09d08c44");
-
-void staticInitSGTimeClock(int initialize, int priority) __asm__("FUN_089c5dd4");
-
-void staticInitSGTimeClock(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        timeClock.construct();
-    if (int now = priority == 0xffff && initialize == 0)
-        timeClock.~CSGTimeClock();
-}
+CSGTimeClock timeClock;

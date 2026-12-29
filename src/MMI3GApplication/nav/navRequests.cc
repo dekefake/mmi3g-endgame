@@ -177,7 +177,6 @@ extern STraceChannel traceInfo __asm__("d_09cb7b44");
 
 int getRouteLength(int) __asm__("FUN_082976f8");
 int announcementsOf(int) __asm__("FUN_082ad9dc");
-int navObjectCall(int, int) __asm__("FUN_082bb81c");
 int fieldPlacement(NavObject4 *) __asm__("FUN_082c3534");
 int fieldOrder(NavObject4 *) __asm__("FUN_082c3578");
 void assign(int) __asm__("FUN_082d2a00");
@@ -185,7 +184,6 @@ int configureManeuver(void *, int, int, int) __asm__("FUN_082d2a28");
 int xacHasAreaCodes() __asm__("FUN_08f4a7ec");
 
 int isRouteReplaced() __asm__("FUN_0829e030");
-int navObjectGet() __asm__("FUN_082bb894");
 int navObjectGet2() __asm__("FUN_082c2954");
 void orderField(int self, NavObject2 *group, NavObject3 *target) __asm__("FUN_082c35b8");
 int isAfterDeviation(NavObject5 *task) __asm__("FUN_082d1bc4");
@@ -226,11 +224,6 @@ int isRouteReplaced()
     s_state2 = s_position;
     s_state3 = routeDistance;
     return result;
-}
-
-int navObjectGet()
-{
-    return navObjectCall(0, 65535);
 }
 
 int navObjectGet2()
