@@ -38,26 +38,3 @@ void f08749bd4(char *self, int a)
     *(int *)(self + 152) = a;
 }
 
-void g0872efc8(char *, int) __asm__("FUN_0872eca8");
-void f0872efc8(char *self, int a) __asm__("FUN_0872efc8");
-void f0872efc8(char *self, int a)
-{
-    *(int *)(self + 232) = a;
-    g0872efc8(self, 0xc0000002);
-}
-
-void g08710638(char *, int) __asm__("FUN_0870ea00");
-void f08710638(char *self, const int &a) __asm__("FUN_08710638");
-void f08710638(char *self, const int &a)
-{
-    *(int *)(self + 0x314) = a;
-    g08710638(self, 0xc0000019);
-}
-
-void g0872ef20(char *, int) __asm__("FUN_0872eca8");
-void f0872ef20(char *self, const int &a) __asm__("FUN_0872ef20");
-void f0872ef20(char *self, const int &a)
-{
-    *(int *)(self + 0x110) = a;
-    g0872ef20(self, 0xc0000006);
-}
