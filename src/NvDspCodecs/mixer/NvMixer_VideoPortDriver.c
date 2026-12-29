@@ -45,6 +45,7 @@ extern void QUE_put(QUE_Elem *queue, Ptr elem);
 extern Ptr fn_8097a260(int count, SEM_Attrs *attrs);
 extern void fn_8097aee0(Ptr sem);
 extern int SEM_pend(Ptr sem, unsigned timeout);
+extern void SEM_post(Ptr sem);
 extern void fn_8097a6c0(Ptr sem);
 extern void HWI_dispatchPlug(int irq, Ptr handler, int argument, Ptr attrs);
 extern int ATM_setu(int *value, int set);
@@ -322,7 +323,7 @@ int video_port_configure(VideoPortChannel *device, VideoDisplayParams *params)
         assert(params->numFrmBufs >= 2 && params->numFrmBufs <= 10);
         chan->numFrmBufs = params->numFrmBufs;
         chan->segment = params->segment;
-        chan->frame_size = chan->numLines * chan->yPitch + 2 * (chan->cPitch * chan->numLines);
+        chan->frame_size = chan->yPitch * chan->numLines + 2 * (chan->cPitch * chan->numLines);
         for (i = 0; i < VIDEO_PORT_DESCRIPTORS; i++) {
             QUE_put(&chan->qFree, &chan->descriptors[i]);
         }
@@ -345,8 +346,8 @@ int video_port_configure(VideoPortChannel *device, VideoDisplayParams *params)
             chan->frames[i].unknown_48 = 0;
             for (j = 0; j < chan->numLines; j++) {
                 DAT_fill(&chan->frames[i].field_1[0][j * chan->yPitch], chan->yPitch, &luma_fill);
-                DAT_fill(&chan->frames[i].field_1[1][j * chan->cPitch], chan->cPitch, &chroma_fill);
-                DAT_fill(&chan->frames[i].field_1[2][j * chan->cPitch], chan->cPitch, &chroma_fill);
+                DAT_fill(&chan->frames[i].field_1[1][j * chan->cPitch], chan->cPitch, (void *)(unsigned)&chroma_fill);
+                DAT_fill(&chan->frames[i].field_1[2][j * chan->cPitch], chan->cPitch, (void *)(unsigned)&chroma_fill);
             }
             if (params->field_mode == FIELD_2_ONLY) {
                 chan->frames[i].field_2[0] = chan->frames[i].field_1[0];
@@ -363,7 +364,7 @@ int video_port_configure(VideoPortChannel *device, VideoDisplayParams *params)
             }
             if (i > 1) {
                 QUE_put(&chan->qOut, &chan->frames[i]);
-                fn_8097a6c0(chan->sem);
+                SEM_post(chan->sem);
             }
         }
         chan->unknown_3432 = &chan->frames[0];
