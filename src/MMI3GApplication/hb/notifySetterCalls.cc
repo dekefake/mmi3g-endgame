@@ -47,15 +47,3 @@ void SSetterAdviceState::set(char v)
 	value = v;
 	notify(0xc0000001);
 }
-
-struct SSetterChar168 {
-	void notify(unsigned id) __asm__("FUN_09174a68");
-	char pad[168];
-	char value;
-	void set(char v) __asm__("FUN_09174edc");
-};
-void SSetterChar168::set(char v)
-{
-	value = v;
-	notify(0xc0000009);
-}

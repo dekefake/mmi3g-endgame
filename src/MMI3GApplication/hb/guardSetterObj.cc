@@ -2246,46 +2246,6 @@ void S084773d8::set(const T084773d8 &v)
     }
 }
 
-struct T0870fdd0 {
-    bool eq(const T0870fdd0 &v) __asm__("FUN_09077c9c");
-    char m_raw[16];
-};
-
-struct S0870fdd0 {
-    void set(const T0870fdd0 &v) __asm__("FUN_0870fdd0");
-    void notify(unsigned id) __asm__("FUN_0870ea00");
-    int &word(int off) { return *(int *)((char *)this + off); }
-    T0870fdd0 &obj(int off) { return *(T0870fdd0 *)((char *)this + off); }
-};
-
-void S0870fdd0::set(const T0870fdd0 &v)
-{
-    if (word(1868) != 2 || !obj(1596).eq(v)) {
-        cpy(&obj(1596), &v, 16);
-        notify(0xc0000038);
-    }
-}
-
-struct T087106bc {
-    bool eq(const T087106bc &v) __asm__("FUN_090784bc");
-    char m_raw[20];
-};
-
-struct S087106bc {
-    void set(const T087106bc &v) __asm__("FUN_087106bc");
-    void notify(unsigned id) __asm__("FUN_0870ea00");
-    int &word(int off) { return *(int *)((char *)this + off); }
-    T087106bc &obj(int off) { return *(T087106bc *)((char *)this + off); }
-};
-
-void S087106bc::set(const T087106bc &v)
-{
-    if (word(1752) != 2 || !obj(664).eq(v)) {
-        cpy(&obj(664), &v, 20);
-        notify(0xc0000017);
-    }
-}
-
 struct T087108dc {
     bool eq(const T087108dc &v) __asm__("FUN_085ceec8");
     long long v;
