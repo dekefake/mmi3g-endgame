@@ -1,36 +1,35 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmres/gdmres.h"
 
-int EncoderWbe11_1480(int a0, int a1, int a2) __asm__("FUN_080a7ca4");
-
-int EncoderWbe11_1480(int a0, int a1, int a2)
+static inline union GdmResSlot *GdmRes_Slot(struct GdmRes *res, int bank, int no)
 {
-    return F(((a2 << 2) + F(((a1 << 2) + a0), 84, int)), 0, int);
+    return &res->banks[bank][no];
 }
 
-int EncoderWbe11_1481(int a0, int a1, int a2, int a3) __asm__("FUN_080a7cc0");
+int GdmRes_GetInt(struct GdmRes *res, int bank, int no) __asm__("FUN_080a7ca4");
 
-int EncoderWbe11_1481(int a0, int a1, int a2, int a3)
+int GdmRes_GetInt(struct GdmRes *res, int bank, int no)
 {
-    int t1;
-    t1 = F(((a1 << 2) + a0), 84, int);
-    F(((a2 << 2) + F(((a1 << 2) + a0), 84, int)), 0, int) = a3;
-    return t1;
+    return GdmRes_Slot(res, bank, no)->value;
 }
 
-int EncoderWbe11_1482(int a0, int a1, int a2) __asm__("FUN_080a7cdc");
+void GdmRes_SetInt(struct GdmRes *res, int bank, int no, int value) __asm__("FUN_080a7cc0");
 
-int EncoderWbe11_1482(int a0, int a1, int a2)
+void GdmRes_SetInt(struct GdmRes *res, int bank, int no, int value)
 {
-    return F(((a2 << 2) + F(((a1 << 2) + a0), 84, int)), 0, int);
+    GdmRes_Slot(res, bank, no)->value = value;
 }
 
-int EncoderWbe11_1483(int a0, int a1, int a2, int a3) __asm__("FUN_080a7cf8");
+struct GdmResValue *GdmRes_GetRef(struct GdmRes *res, int bank, int no) __asm__("FUN_080a7cdc");
 
-int EncoderWbe11_1483(int a0, int a1, int a2, int a3)
+struct GdmResValue *GdmRes_GetRef(struct GdmRes *res, int bank, int no)
 {
-    int t1;
-    t1 = F(((a1 << 2) + a0), 84, int);
-    F(((a2 << 2) + F(((a1 << 2) + a0), 84, int)), 0, int) = a3;
-    return t1;
+    return GdmRes_Slot(res, bank, no)->ref;
+}
+
+void GdmRes_SetRef(struct GdmRes *res, int bank, int no, struct GdmResValue *value) __asm__("FUN_080a7cf8");
+
+void GdmRes_SetRef(struct GdmRes *res, int bank, int no, struct GdmResValue *value)
+{
+    GdmRes_Slot(res, bank, no)->ref = value;
 }

@@ -1,16 +1,14 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int internStarRec_PAL_free();
-void FUN_08049454_v() __asm__("internStarRec_PAL_free");
+void internStarRec_PAL_free(void *p);
 
-int EncoderWbe11_1410(int a0) __asm__("FUN_080a4a08");
+int StarRec_Pdb_DeInit(void **pdb) __asm__("FUN_080a4a08");
 
-int EncoderWbe11_1410(int a0)
+int StarRec_Pdb_DeInit(void **pdb)
 {
-    if (a0 != 0) {
-        FUN_08049454_v(F(a0, 0, int));
-        F(a0, 0, int) = 0;
+    if (pdb != 0) {
+        internStarRec_PAL_free(*pdb);
+        *pdb = 0;
     }
     return 0;
 }

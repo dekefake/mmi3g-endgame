@@ -1,55 +1,44 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/dsr.h"
 
-int internStarRec_PAL_calloc();
-int internStarRec_PAL_free();
-int FUN_080b2090();
-int FUN_0810f81c();
-int FUN_0810f8b8();
-void FUN_08049454_v() __asm__("internStarRec_PAL_free");
-void FUN_080b2090_v() __asm__("FUN_080b2090");
-void FUN_080b20f8_v() __asm__("FUN_080b20f8");
-void FUN_0810f81c_v() __asm__("FUN_0810f81c");
+void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
+void SearchTask_Free(struct SearchTask *task) __asm__("FUN_080b2090");
+void Search_Free(struct Search *search) __asm__("FUN_0810f81c");
+struct Search *Chart_Create(int count) __asm__("FUN_0810f8b8");
 
-void EncoderWbe11_1577(int a0) __asm__("FUN_080b20f8");
+void SearchTask_Destroy(struct SearchTask **task) __asm__("FUN_080b20f8");
 
-void EncoderWbe11_1577(int a0)
+void SearchTask_Destroy(struct SearchTask **task)
 {
-    int t1, t3;
-    t1 = F(a0, 0, int);
-    if (F(a0, 0, int) == 0)
+    struct SearchTask *t = *task;
+
+    if (t == 0)
         return;
-    FUN_080b2090_v(t1);
-    t3 = F(t1, 8, int);
-    if (F(t1, 8, int) != 0)
-        FUN_0810f81c_v(t3);
-    FUN_08049454_v(F(a0, 0, int));
-    F(a0, 0, int) = 0;
+    SearchTask_Free(t);
+    if (t->search != 0)
+        Search_Free(t->search);
+    internStarRec_PAL_free(*task);
+    *task = 0;
 }
 
-int EncoderWbe11_1578(int a0, int a1) __asm__("FUN_080b2140");
+int SearchTask_Create(struct SearchTask **out, int count) __asm__("FUN_080b2140");
 
-int EncoderWbe11_1578(int a0, int a1)
+int SearchTask_Create(struct SearchTask **out, int count)
 {
-    int t1, t2, t4;
-    t1 = internStarRec_PAL_calloc(2836, 1);
-    F(a0, 0, int) = t1;
-    if (t1 == 0) {
-        t4 = 50704;
-        return t4;
+    struct SearchTask *t = internStarRec_PAL_calloc(sizeof(*t), 1);
+
+    *out = t;
+    if (t == 0)
+        return 50704;
+    t->search = Chart_Create(count);
+    if (t->search == 0) {
+        SearchTask_Destroy(out);
+        return 50817;
     }
-    t2 = FUN_0810f8b8(a1);
-    F(t1, 8, int) = t2;
-    if (t2 == 0) {
-        FUN_080b20f8_v(a0);
-        t4 = 50817;
-        return t4;
-    }
-    F(t1, 12, int) = 0;
-    F(t1, 16, int) = 0;
-    F(t1, 20, int) = 0;
-    F(t1, 24, int) = 0;
-    F(t1, 2832, int) = 0;
-    t4 = 0;
-    return t4;
+    t->buffer = 0;
+    t->records = 0;
+    t->f20[0] = 0;
+    t->f20[1] = 0;
+    t->pending = 0;
+    return 0;
 }

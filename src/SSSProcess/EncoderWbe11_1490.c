@@ -1,47 +1,46 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmres/gdmres.h"
 
-int FUN_080a7c20();
-int FUN_080a7c74();
+union GdmResSlot *GdmRes_PopSlots(struct GdmRes *res, int count) __asm__("FUN_080a7c74");
 
-void EncoderWbe11_1490(int a0) __asm__("FUN_080a7e88");
+void GdmRes_SaveFrame(struct GdmRes *res) __asm__("FUN_080a7e88");
 
-void EncoderWbe11_1490(int a0)
+void GdmRes_SaveFrame(struct GdmRes *res)
 {
-    int t1;
-    t1 = FUN_080a7c20(a0, 10);
-    if (t1 != 0) {
-        F(t1, 36, int) = F(a0, 116, int);
-        F(t1, 32, int) = F(a0, 112, int);
-        F(t1, 16, int) = F(a0, 136, int);
-        F(t1, 20, int) = F(a0, 140, int);
-        F(t1, 4, int) = F(a0, 88, int);
-        F(t1, 8, int) = F(a0, 100, int);
-        F(t1, 12, int) = F(a0, 92, int);
-        F(t1, 0, int) = F(a0, 96, int);
-        F(t1, 24, int) = F(a0, 128, int);
-        F(t1, 28, int) = F(a0, 132, int);
+    union GdmResSlot *frame = GdmRes_Reserve(res, 10);
+
+    if (frame != 0) {
+        frame[9].value = (int)res->entry;
+        frame[8].value = (int)res->pc;
+        frame[4].value = res->f132[1];
+        frame[5].value = res->f132[2];
+        frame[1].value = (int)res->banks[1];
+        frame[2].value = (int)res->frame;
+        frame[3].value = (int)res->banks[2];
+        frame[0].value = (int)res->banks[3];
+        frame[6].value = res->state;
+        frame[7].value = res->f132[0];
     }
-    F(a0, 220, int) = (F(a0, 220, int) + 1);
+    res->numArgs++;
 }
 
-void EncoderWbe11_1491(int a0) __asm__("FUN_080a7ee4");
+void GdmRes_RestoreFrame(struct GdmRes *res) __asm__("FUN_080a7ee4");
 
-void EncoderWbe11_1491(int a0)
+void GdmRes_RestoreFrame(struct GdmRes *res)
 {
-    int t1;
-    t1 = FUN_080a7c74(a0, 10);
-    if (t1 != 0) {
-        F(a0, 116, int) = F(t1, 36, int);
-        F(a0, 112, int) = F(t1, 32, int);
-        F(a0, 136, int) = F(t1, 16, int);
-        F(a0, 140, int) = F(t1, 20, int);
-        F(a0, 88, int) = F(t1, 4, int);
-        F(a0, 100, int) = F(t1, 8, int);
-        F(a0, 92, int) = F(t1, 12, int);
-        F(a0, 96, int) = F(t1, 0, int);
-        F(a0, 128, int) = F(t1, 24, int);
-        F(a0, 132, int) = F(t1, 28, int);
+    union GdmResSlot *frame = GdmRes_PopSlots(res, 10);
+
+    if (frame != 0) {
+        res->entry = (const unsigned char *)frame[9].value;
+        res->pc = (const unsigned char *)frame[8].value;
+        res->f132[1] = frame[4].value;
+        res->f132[2] = frame[5].value;
+        res->banks[1] = (union GdmResSlot *)frame[1].value;
+        res->frame = (union GdmResSlot *)frame[2].value;
+        res->banks[2] = (union GdmResSlot *)frame[3].value;
+        res->banks[3] = (union GdmResSlot *)frame[0].value;
+        res->state = frame[6].value;
+        res->f132[0] = frame[7].value;
     }
-    F(a0, 220, int) = (F(a0, 220, int) - 1);
+    res->numArgs--;
 }

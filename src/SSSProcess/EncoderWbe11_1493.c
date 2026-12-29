@@ -1,26 +1,22 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmres/gdmres.h"
 
-int FUN_080a7278();
-int FUN_080a7a14();
+void *GdmResPool_AllocZero(struct GdmRes *res, struct GdmResPool *pool) __asm__("FUN_080a7a14");
 
-void EncoderWbe11_1493(int a0) __asm__("FUN_080a7f78");
+struct GdmResNode *GdmRes_AllocResult(struct GdmRes *res) __asm__("FUN_080a7f78");
 
-void EncoderWbe11_1493(int a0)
+struct GdmResNode *GdmRes_AllocResult(struct GdmRes *res)
 {
-    FUN_080a7a14(a0, F(a0, 168, int));
+    return GdmResPool_AllocZero(res, res->nodePool);
 }
 
-int EncoderWbe11_1494(int a0, int a1) __asm__("FUN_080a7f94");
+struct GdmResValue *GdmRes_AllocRanges(struct GdmRes *res, int n) __asm__("FUN_080a7f94");
 
-int EncoderWbe11_1494(int a0, int a1)
+struct GdmResValue *GdmRes_AllocRanges(struct GdmRes *res, int n)
 {
-    int t1, t2;
-    t1 = FUN_080a7278(a0, a1);
-    if (t1 == 0) {
-        t2 = 0;
-        return t2;
-    }
-    t2 = t1;
-    return t2;
+    struct GdmResValue *value = GdmRes_NewFields(res, n);
+
+    if (value == 0)
+        return 0;
+    return value;
 }

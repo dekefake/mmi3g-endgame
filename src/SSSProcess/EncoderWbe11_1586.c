@@ -1,25 +1,19 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/segment.h"
 
-int internStarRec_PAL_free();
+void internStarRec_PAL_free(void *p);
 
-int EncoderWbe11_1586(int a0) __asm__("FUN_080b24dc");
+int seg_DeInit(struct Segmenter **seg) __asm__("FUN_080b24dc");
 
-int EncoderWbe11_1586(int a0)
+int seg_DeInit(struct Segmenter **seg)
 {
-    int t1, t5, t7;
-    if (a0 != 0) {
-        t1 = F(a0, 0, int);
-        if (F(a0, 0, int) != 0) {
-            internStarRec_PAL_free(F(t1, 8, int));
-            t5 = F(F(a0, 0, int), 12, int);
-            F(F(a0, 0, int), 8, int) = 0;
-            internStarRec_PAL_free(t5);
-            t7 = F(a0, 0, int);
-            F(F(a0, 0, int), 12, int) = 0;
-            internStarRec_PAL_free(t7);
-            F(a0, 0, int) = 0;
-        }
+    if (seg != 0 && *seg != 0) {
+        internStarRec_PAL_free((void *)(*seg)->f4[1]);
+        (*seg)->f4[1] = 0;
+        internStarRec_PAL_free((*seg)->frames);
+        (*seg)->frames = 0;
+        internStarRec_PAL_free(*seg);
+        *seg = 0;
     }
     return 0;
 }

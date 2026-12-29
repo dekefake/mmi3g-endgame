@@ -1,9 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/dsr.h"
 
-void EncoderWbe11_1511(int a0) __asm__("FUN_080a90d0");
+void StarRecSession_Close(struct Dsr *dsr) __asm__("FUN_080a90d0");
 
-void EncoderWbe11_1511(int a0)
+void StarRecSession_Close(struct Dsr *dsr)
 {
-    F(a0, 1340, int) = 1;
+    dsr->lastState = 1;
 }

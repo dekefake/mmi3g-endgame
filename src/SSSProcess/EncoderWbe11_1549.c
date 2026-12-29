@@ -1,33 +1,23 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/dsr.h"
 
-extern struct Dsr *DSR_handles[64];
-int EncoderWbe11_1549(int a0, int a1) __asm__("FUN_080aee18");
+int DsrF_GetStarRecStatus(int handle, unsigned short *state) __asm__("FUN_080aee18");
 
-int EncoderWbe11_1549(int a0, int a1)
+int DsrF_GetStarRecStatus(int handle, unsigned short *state)
 {
-    int t1, t6;
-    if ((unsigned)a0 > (unsigned)63 || (t1 = F(((int)DSR_handles + (a0 << 2)), 0, int)) == 0) {
-        t6 = 1;
-        return t6;
-    }
-    F(a1, 0, short) = F(t1, 0, int);
-    t6 = 0;
-    return t6;
+    struct Dsr *dsr;
+
+    if ((unsigned int)handle > 63U || (dsr = DSR_handles[handle]) == 0)
+        return 1;
+    *state = dsr->state;
+    return 0;
 }
 
-int EncoderWbe11_1550(int a0) __asm__("FUN_080aee48");
+const char *DsrF_GetErrorText(int handle) __asm__("FUN_080aee48");
 
-int EncoderWbe11_1550(int a0)
+const char *DsrF_GetErrorText(int handle)
 {
-    int t2, t6;
-    if ((unsigned)a0 <= (unsigned)63) {
-        t2 = (F(((int)DSR_handles + (a0 << 2)), 0, int) + 4);
-        if (F(((int)DSR_handles + (a0 << 2)), 0, int) != 0) {
-            t6 = t2;
-            return t6;
-        }
-    }
-    t6 = (int)"<invalid handle>";
-    return t6;
+    if ((unsigned int)handle <= 63U && DSR_handles[handle] != 0)
+        return DSR_handles[handle]->message;
+    return "<invalid handle>";
 }

@@ -1,13 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
-int internStarRec_PAL_free();
-void FUN_08049454_v() __asm__("internStarRec_PAL_free");
+void internStarRec_PAL_free(void *p);
 
-void EncoderWbe11_1528(int a0) __asm__("FUN_080aae2c");
+void Files_FreeName(char **name) __asm__("FUN_080aae2c");
 
-void EncoderWbe11_1528(int a0)
+void Files_FreeName(char **name)
 {
-    FUN_08049454_v(F(a0, 0, int));
-    F(a0, 0, int) = 0;
+    internStarRec_PAL_free(*name);
+    *name = 0;
 }

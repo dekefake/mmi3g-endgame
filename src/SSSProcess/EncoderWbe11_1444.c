@@ -1,26 +1,25 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmres/gdmres.h"
 
-int FUN_080a7a14();
+void *GdmResPool_AllocZero(struct GdmRes *res, struct GdmResPool *pool) __asm__("FUN_080a7a14");
 
-int EncoderWbe11_1444(int a0) __asm__("FUN_080a5aa0");
+struct GdmResCall *GdmRes_NewCall(struct GdmRes *res) __asm__("FUN_080a5aa0");
 
-int EncoderWbe11_1444(int a0)
+struct GdmResCall *GdmRes_NewCall(struct GdmRes *res)
 {
-    int t1, t3, t4;
-    t1 = F(a0, 156, int);
-    F(a0, 148, int) = (F(a0, 148, int) + 1);
-    t3 = FUN_080a7a14(a0, t1);
-    if (t3 == 0) {
-        F(a0, 72, int) = 1;
-        return t3;
+    struct GdmResCall *call;
+
+    res->call++;
+    call = GdmResPool_AllocZero(res, res->callPool);
+    if (call == 0) {
+        res->error = 1;
+        return 0;
     }
-    F(t3, 0, int) = F(a0, 152, int);
-    t4 = F(a0, 148, int);
-    F(a0, 152, int) = t3;
-    F(t3, 4, int) = t4;
-    F(t3, 8, int) = F(a0, 176, int);
-    F(t3, 12, int) = 0;
-    F(t3, 16, int) = -1;
-    return t3;
+    call->next = res->calls;
+    res->calls = call;
+    call->id = res->call;
+    call->func = res->event;
+    call->f12 = 0;
+    call->sp = -1;
+    return call;
 }

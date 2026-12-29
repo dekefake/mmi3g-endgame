@@ -1,37 +1,28 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmres/gdmres.h"
 
-int FUN_080fc068();
-int FUN_080fc09c();
-void FUN_080fc068_v() __asm__("FUN_080fc068");
-void FUN_080fc09c_v() __asm__("FUN_080fc09c");
+void GdmRes_PushInt(struct GdmRes *res, int value) __asm__("FUN_080a7aec");
 
-void EncoderWbe11_1474(int a0, int a1) __asm__("FUN_080a7aec");
-
-void EncoderWbe11_1474(int a0, int a1)
+void GdmRes_PushInt(struct GdmRes *res, int value)
 {
-    int t1;
-    t1 = F(a0, 80, int);
-    if ((unsigned)F(a0, 80, int) >= (unsigned)F(a0, 32, int)) {
-        F(a0, 72, int) = 12;
+    if ((unsigned int)res->sp >= (unsigned int)res->stackSize) {
+        res->error = 12;
         return;
     }
-    F(((t1 << 2) + F(a0, 76, int)), 0, int) = a1;
-    FUN_080fc068_v(F(a0, 172, int), F(a0, 80, int));
-    F(a0, 80, int) = (F(a0, 80, int) + 1);
+    res->stack[res->sp].value = value;
+    GdmResBits_Clear(res->refs, res->sp);
+    res->sp++;
 }
 
-void EncoderWbe11_1475(int a0, int a1) __asm__("FUN_080a7b2c");
+void GdmRes_PushRef(struct GdmRes *res, struct GdmResValue *value) __asm__("FUN_080a7b2c");
 
-void EncoderWbe11_1475(int a0, int a1)
+void GdmRes_PushRef(struct GdmRes *res, struct GdmResValue *value)
 {
-    int t1;
-    t1 = F(a0, 80, int);
-    if ((unsigned)F(a0, 80, int) >= (unsigned)F(a0, 32, int)) {
-        F(a0, 72, int) = 12;
+    if ((unsigned int)res->sp >= (unsigned int)res->stackSize) {
+        res->error = 12;
         return;
     }
-    F(((t1 << 2) + F(a0, 76, int)), 0, int) = a1;
-    FUN_080fc09c_v(F(a0, 172, int), F(a0, 80, int));
-    F(a0, 80, int) = (F(a0, 80, int) + 1);
+    res->stack[res->sp].ref = value;
+    GdmResBits_Set(res->refs, res->sp);
+    res->sp++;
 }

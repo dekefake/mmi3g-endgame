@@ -1,17 +1,13 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmres/gdmres.h"
 
-int FUN_080a79d8();
-int FUN_080a7d3c();
-void FUN_080a7d3c_v() __asm__("FUN_080a7d3c");
+void *GdmResPool_AllocZero(struct GdmRes *res, struct GdmResPool *pool) __asm__("FUN_080a7a14");
 
-int EncoderWbe11_1468(int a0, int a1) __asm__("FUN_080a7a14");
-
-int EncoderWbe11_1468(int a0, int a1)
+void *GdmResPool_AllocZero(struct GdmRes *res, struct GdmResPool *pool)
 {
-    int t1;
-    t1 = FUN_080a79d8();
-    if (t1 != 0)
-        FUN_080a7d3c_v(t1, 0, F(a1, 4, int));
-    return t1;
+    void *item = GdmResPool_Get(res, pool);
+
+    if (item != 0)
+        GdmRes_memset(item, 0, pool->size);
+    return item;
 }
