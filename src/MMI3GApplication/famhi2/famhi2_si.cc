@@ -14,14 +14,11 @@ int f08cf7dc0(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at08cf7dc0(l, 0) : 0;
     int r = lb08cf7dc0(d, n, k, &idx);
-    if (!l[6] && r < *l) {
-        void *e = at208cf7dc0(l, r);
-        if (!lt08cf7dc0(e, k) && !lt08cf7dc0(k, e))
-            goto out;
+    void *e;
+    if (l[6] || r >= *l || (e = at208cf7dc0(l, r), lt08cf7dc0(e, k) || lt08cf7dc0(k, e))) {
+        ins08cf7dc0(l, r, 1, k);
+        ok = 1;
     }
-    ins08cf7dc0(l, r, 1, k);
-    ok = 1;
-out:
     return ok;
 }
 
@@ -38,14 +35,11 @@ int f08cf856c(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at08cf856c(l, 0) : 0;
     int r = lb08cf856c(d, n, k, &idx);
-    if (!l[7] && r < *l) {
-        void *e = at208cf856c(l, r);
-        if (!lt08cf856c(e, k) && !lt08cf856c(k, e))
-            goto out;
+    void *e;
+    if (l[7] || r >= *l || (e = at208cf856c(l, r), lt08cf856c(e, k) || lt08cf856c(k, e))) {
+        ins08cf856c(l, r, 1, k);
+        ok = 1;
     }
-    ins08cf856c(l, r, 1, k);
-    ok = 1;
-out:
     return ok;
 }
 
@@ -62,14 +56,11 @@ int f08cf8b4c(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at08cf8b4c(l, 0) : 0;
     int r = lb08cf8b4c(d, n, k, &idx);
-    if (!l[8] && r < *l) {
-        void *e = at208cf8b4c(l, r);
-        if (!lt08cf8b4c(e, k) && !lt08cf8b4c(k, e))
-            goto out;
+    void *e;
+    if (l[8] || r >= *l || (e = at208cf8b4c(l, r), lt08cf8b4c(e, k) || lt08cf8b4c(k, e))) {
+        ins08cf8b4c(l, r, 1, k);
+        ok = 1;
     }
-    ins08cf8b4c(l, r, 1, k);
-    ok = 1;
-out:
     return ok;
 }
 
@@ -86,14 +77,11 @@ int f08d12608(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at08d12608(l, 0) : 0;
     int r = lb08d12608(d, n, k, &idx);
-    if (!l[10] && r < *l) {
-        void *e = at208d12608(l, r);
-        if (!lt08d12608(e, k) && !lt08d12608(k, e))
-            goto out;
+    void *e;
+    if (l[10] || r >= *l || (e = at208d12608(l, r), lt08d12608(e, k) || lt08d12608(k, e))) {
+        ins08d12608(l, r, 1, k);
+        ok = 1;
     }
-    ins08d12608(l, r, 1, k);
-    ok = 1;
-out:
     return ok;
 }
 
@@ -110,14 +98,11 @@ int f09285fa0(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at09285fa0(l, 0) : 0;
     int r = lb09285fa0(d, n, k, &idx);
-    if (!l[7] && r < *l) {
-        void *e = at209285fa0(l, r);
-        if (!lt09285fa0(e, k) && !lt09285fa0(k, e))
-            goto out;
+    void *e;
+    if (l[7] || r >= *l || (e = at209285fa0(l, r), lt09285fa0(e, k) || lt09285fa0(k, e))) {
+        ins09285fa0(l, r, 1, k);
+        ok = 1;
     }
-    ins09285fa0(l, r, 1, k);
-    ok = 1;
-out:
     return ok;
 }
 
@@ -134,14 +119,11 @@ int f0934e6b0(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at0934e6b0(l, 0) : 0;
     int r = lb0934e6b0(d, n, k, &idx);
-    if (!l[10] && r < *l) {
-        void *e = at20934e6b0(l, r);
-        if (!lt0934e6b0(e, k) && !lt0934e6b0(k, e))
-            goto out;
+    void *e;
+    if (l[10] || r >= *l || (e = at20934e6b0(l, r), lt0934e6b0(e, k) || lt0934e6b0(k, e))) {
+        ins0934e6b0(l, r, 1, k);
+        ok = 1;
     }
-    ins0934e6b0(l, r, 1, k);
-    ok = 1;
-out:
     return ok;
 }
 
@@ -158,14 +140,11 @@ int f0934f6bc(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at0934f6bc(l, 0) : 0;
     int r = lb0934f6bc(d, n, k, &idx);
-    if (!l[6] && r < *l) {
-        void *e = at20934f6bc(l, r);
-        if (!lt0934f6bc(e, k) && !lt0934f6bc(k, e))
-            goto out;
+    void *e;
+    if (l[6] || r >= *l || (e = at20934f6bc(l, r), lt0934f6bc(e, k) || lt0934f6bc(k, e))) {
+        ins0934f6bc(l, r, 1, k);
+        ok = 1;
     }
-    ins0934f6bc(l, r, 1, k);
-    ok = 1;
-out:
     return ok;
 }
 
@@ -182,14 +161,11 @@ int f093512a0(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at093512a0(l, 0) : 0;
     int r = lb093512a0(d, n, k, &idx);
-    if (!l[13] && r < *l) {
-        void *e = at2093512a0(l, r);
-        if (!lt093512a0(e, k) && !lt093512a0(k, e))
-            goto out;
+    void *e;
+    if (l[13] || r >= *l || (e = at2093512a0(l, r), lt093512a0(e, k) || lt093512a0(k, e))) {
+        ins093512a0(l, r, 1, k);
+        ok = 1;
     }
-    ins093512a0(l, r, 1, k);
-    ok = 1;
-out:
     return ok;
 }
 
@@ -206,13 +182,10 @@ int f09364e74(int *l, void *k)
     int n = *l;
     void *d = n > 0 ? at09364e74(l, 0) : 0;
     int r = lb09364e74(d, n, k, &idx);
-    if (!l[6] && r < *l) {
-        void *e = at209364e74(l, r);
-        if (!lt09364e74(e, k) && !lt09364e74(k, e))
-            goto out;
+    void *e;
+    if (l[6] || r >= *l || (e = at209364e74(l, r), lt09364e74(e, k) || lt09364e74(k, e))) {
+        ins09364e74(l, r, 1, k);
+        ok = 1;
     }
-    ins09364e74(l, r, 1, k);
-    ok = 1;
-out:
     return ok;
 }
