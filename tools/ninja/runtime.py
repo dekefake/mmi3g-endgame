@@ -53,10 +53,10 @@ class Runtime:
     def sdk(self, name, flags="", abs=False):
         return self.assemble("qnx/libgcc/%s.s" % name, name + ".o", flags, ABS if abs else "")
 
-    def libgcc2(self, name, isa, asflags="", output=None, objcopy="", gcc="3.4"):
+    def libgcc2(self, name, isa, asflags="", output=None, gcc="3.4"):
         source = "$GCC_3_3_QNX_SRC/gcc/config/sh/divdi.c" if name == "divdi" else LIBGCC2_SOURCE[gcc]
         flags = LIBGCC2_FLAGS[gcc] + ("" if name == "divdi" else " -DL_" + name)
-        return self.cc(source, flags, isa, output=output or "_" + name, asflags=asflags, objcopy=objcopy, gcc=gcc,
+        return self.cc(source, flags, isa, output=output or "_" + name, asflags=asflags, gcc=gcc,
                        headers="none")
 
     def libgcc_member(self, name, output, isa, asflags=""):

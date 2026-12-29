@@ -12,7 +12,7 @@ def firmware(fw):
     return dict(word.split("=", 1) for word in shlex.split(open("%s/layout/%s.fw" % (ROOT, fw)).read()))
 
 
-def components(settings):
+def components():
     for kind in ("src", "sdcard"):
         for path in sorted(glob(kind + "/*/build.py", root_dir=ROOT)):
             folder, facts = os.path.dirname(path), runpy.run_path("%s/%s" % (ROOT, path))
@@ -21,7 +21,7 @@ def components(settings):
 
 def orig(name):
     settings = firmware("hnav")
-    for facts in components(settings):
+    for facts in components():
         if facts["name"] == name:
             return settings["FW_TREE"] + facts["orig"]
     raise SystemExit(name + ": no such component")

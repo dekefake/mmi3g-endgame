@@ -15,7 +15,7 @@ from sss import SpeechLibrary
 ENVIRONMENT = ["ANT_1_6_5_SRC", "BINUTILS_2_13_2_1", "BINUTILS_2_15", "BINUTILS_2_16_1", "BINUTILS_2_17",
                "COMMONS_CODEC_1_3_SRC", "GCC_2_95_3", "GCC_2_95_3_QNX_NTO", "GCC_2_95_QNX_SRC",
                "GCC_3_3_QNX", "GCC_3_3_QNX_SRC", "GCC_3_4_4", "GCC_3_4_4_SJLJ", "GCC_3_4_4_SRC", "OPENQNX",
-               "QNX_INCLUDE", "QNX_SLOG", "SUN_JDK_1_4_2", "SUN_JDK_1_5_0"]
+               "QNX_INCLUDE", "SUN_JDK_1_4_2", "SUN_JDK_1_5_0"]
 PROGRAMS = {"python": "python3", "objcopy": "sh4-unknown-linux-gnu-objcopy", "nm": "sh4-unknown-linux-gnu-nm",
             "java": "java"}
 VARIABLES = {
