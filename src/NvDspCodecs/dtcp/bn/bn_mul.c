@@ -149,15 +149,17 @@ void BN_clear(BIGNUM *a)
 
 void BN_set_bit(BIGNUM *a, int n)
 {
-    int i, j, k;
+    unsigned int i, j;
+    int end, k;
 
     i = n / BN_BITS2;
     j = n % BN_BITS2;
-    if (a->top <= i) {
-        for (k = a->top; k < i + 1; k++) a->d[k] = 0;
+    if (a->top <= (int)i) {
+        end = i + 1;
+        for (k = a->top; k < end; k++) a->d[k] = 0;
         a->top = i + 1;
     }
-    a->d[i] |= (((BN_ULONG)1) << j);
+    a->d[i] = (1 << j) | a->d[i];
 }
 
 int BN_reciprocal(unsigned int handle, BIGNUM *r, const BIGNUM *m, int len, BN_CTX *ctx)

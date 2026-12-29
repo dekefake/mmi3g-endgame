@@ -2,20 +2,25 @@
 
 void bn_add_words_16(BN_ULONG *r, const BN_ULONG *a, const BN_ULONG *b, unsigned int n)
 {
-    unsigned int carry = 0;
-    unsigned int low, high;
+    const BN_ULONG *ap, *bp;
+    BN_ULONG *rp;
     int i;
+    unsigned int carry = 0;
+    BN_ULONG x, y;
+    unsigned int low, high;
 
-    a += n;
-    b += n;
-    r += n;
+    rp = r + n - 1;
+    ap = a + n - 1;
+    bp = b + n - 1;
+#pragma MUST_ITERATE(3)
     for (i = n; i > 0; i--) {
-        BN_ULONG x = *--a;
-        BN_ULONG y = *--b;
+        x = *ap--;
+        y = *bp--;
         low = LBITS(x) + LBITS(y) + carry;
-        high = HBITS(x) + HBITS(y) + HBITS(low);
+        carry = low >> 16;
+        high = HBITS(x) + HBITS(y) + carry;
         carry = high >> 16;
-        *--r = L2HBITS(high) | LBITS(low);
+        *rp-- = _pack2(high & 0xffff, low);
     }
 }
 
@@ -26,15 +31,17 @@ int fn_8073bef8(void)
 
 void fn_8073bf00(unsigned int handle, unsigned int index, unsigned int version, unsigned int *out)
 {
+    unsigned int current_generation, current_number;
     unsigned int generation = version >> 16;
     unsigned int number = (version >> 8) & 0xf;
-    int newer;
+    unsigned int newer;
 
-    if (var_80814dc8[handle] > generation) newer = 1;
-    else if (var_80814dc8[handle] == generation && var_80814dd8[handle] > number && index > number) newer = 1;
+    current_generation = var_80814dc8[handle];
+    current_number = var_80814dd8[handle];
+    if (current_generation > generation || (current_generation == generation && current_number > number && index > number)) newer = 1;
     else newer = 0;
     if (newer == 1) {
-        if (index < var_80814dd8[handle]) {
+        if (index < current_number) {
             if (index == 0) *out = 128;
             else *out = 0;
         } else {

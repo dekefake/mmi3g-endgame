@@ -374,7 +374,8 @@ void BN_rshift(BIGNUM *r, const BIGNUM *a, unsigned int n)
 
 int BN_div(unsigned int handle, BIGNUM *dv, BIGNUM *rm, const BIGNUM *num, const BIGNUM *divisor, BN_CTX *ctx)
 {
-    int norm_shift, i, j, loop;
+    unsigned int norm_shift;
+    int i, j, loop;
     BIGNUM *tmp, wnum, *snum, *sdiv, *res;
     BN_ULONG *resp, *wnump;
     BN_ULONG d0, d1;
@@ -406,7 +407,7 @@ int BN_div(unsigned int handle, BIGNUM *dv, BIGNUM *rm, const BIGNUM *num, const
     div_n = sdiv->top;
     num_n = snum->top;
     loop = num_n - div_n;
-    BN_init(&wnum);
+    memset(&wnum, 0, sizeof(BIGNUM));
     wnum.d = &(snum->d[loop]);
     wnum.top = div_n;
     wnum.dmax = snum->dmax + 1;
@@ -425,7 +426,7 @@ int BN_div(unsigned int handle, BIGNUM *dv, BIGNUM *rm, const BIGNUM *num, const
     }
     if (res->top == 0) res->neg = 0;
     resp--;
-    for (i = 0; i < loop - 1; i++) {
+    for (i = loop - 1; i > 0; i--) {
         BN_ULONG q, l0;
         BN_ULONG n0, n1, rem = 0;
 
@@ -437,7 +438,7 @@ int BN_div(unsigned int handle, BIGNUM *dv, BIGNUM *rm, const BIGNUM *num, const
             BN_ULONG t2l, t2h, ql, qh;
 
             q = bn_div_words(n0, n1, d0);
-            rem = (n1 - d0 * q) & BN_MASK2;
+            rem = (n1 - q * d0) & BN_MASK2;
             t2l = LBITS(d1);
             t2h = HBITS(d1);
             ql = LBITS(q);
@@ -453,9 +454,9 @@ int BN_div(unsigned int handle, BIGNUM *dv, BIGNUM *rm, const BIGNUM *num, const
             }
         }
         l0 = bn_mul_words(tmp->d, sdiv->d, div_n, q);
-        tmp->d[div_n] = l0;
-        wnum.d--;
+        *(int *)&wnum.d -= sizeof(BN_ULONG);
         wnum.top++;
+        tmp->d[div_n] = l0;
         for (j = div_n + 1; j > 0; j--)
             if (tmp->d[j - 1]) break;
         tmp->top = j;
