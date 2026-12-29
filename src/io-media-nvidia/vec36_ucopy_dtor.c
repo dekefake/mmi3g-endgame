@@ -41,7 +41,6 @@ struct e36 *ucopy36_b(struct it36 first, struct it36 last, struct e36 *result)
 
     for (; it36_ne(&first, &last); it36_inc(&first), ++cur)
         construct36(cur, it36_deref(&first));
-    __asm__("" : : "m"(first));
     return cur;
 }
 

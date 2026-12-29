@@ -56,7 +56,6 @@ struct e32 *ucopy32(struct it32 first, struct it32 last, struct e32 *result)
 
     for (; it32_ne(&first, &last); it32_inc(&first), ++cur)
         construct32(cur, it32_deref(&first));
-    __asm__("" : : "m"(first));
     return cur;
 }
 

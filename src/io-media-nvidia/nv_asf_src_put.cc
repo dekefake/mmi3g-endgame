@@ -105,7 +105,6 @@ int nv_asf_src_put(NvAsfSrc *s, NvAsfPkt *p, int x, NvPtr<NvBuf> *cur, NvPtr<NvB
     register int z __asm__("r0");
     if (p->key)
         cur->release_first();
-    __asm__ volatile ("" : "=r" (z));
     if (__builtin_expect(!cur->m_pT, 1)) {
         if (__builtin_expect(!p->key, 1))
             return 0;

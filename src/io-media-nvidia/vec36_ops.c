@@ -66,7 +66,6 @@ struct e32 *ucopy32_a(struct it32 first, struct it32 last, struct e32 *result)
 
     for (; it32_ne(&first, &last); it32_inc(&first), ++cur)
         construct32(cur, it32_deref(&first));
-    __asm__("" : : "m"(first));
     return cur;
 }
 
@@ -76,6 +75,5 @@ struct e36 *ucopy36_a(struct it36 first, struct it36 last, struct e36 *result)
 
     for (; it36_ne(&first, &last); it36_inc(&first), ++cur)
         construct36(cur, it36_deref(&first));
-    __asm__("" : : "m"(first));
     return cur;
 }

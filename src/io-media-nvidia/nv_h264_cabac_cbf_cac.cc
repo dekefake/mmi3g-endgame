@@ -95,10 +95,6 @@ int ga_cbf_chroma_ac(ga_parser *p, int n0, int k)
         }
         ia = ia0 * 2 | (x ^ 1);
         __asm__ ("" : "+r" (A), "+r" (ia));
-        __asm__ ("" : "+r" (A), "+r" (ia));
-        __asm__ ("" : "+r" (A), "+r" (ia));
-        __asm__ ("" : "+r" (ia));
-        __asm__ ("" : "+r" (ia));
         __asm__ ("" : "+r" (ia));
         if (y == 0) {
             int cur = c->nb.top;
