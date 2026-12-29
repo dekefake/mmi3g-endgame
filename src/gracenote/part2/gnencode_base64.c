@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "gnencode.h"
 
 #define BASE64_ERROR(code) GN_ERROR(0x0c, code)

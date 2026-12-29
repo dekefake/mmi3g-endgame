@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "dbi.h"
 
 static gn_error_t insert_with_record(db_t *db, db_record_t *record, db_index_t *index, gn_uint32_t entry,

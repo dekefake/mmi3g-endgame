@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "gn_dvd_video.h"
 
 static const gn_char_t *dvd_video_signature = "GN_DVD_VIDEO_INFO_TAG";

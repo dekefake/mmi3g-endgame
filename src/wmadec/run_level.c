@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O2 -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O2 -fno-function-cse */
 #include "decoder.h"
 
 int auInvRlcCoefV3_Channel_Dec(struct player *player, struct audio_decoder *decoder, struct channel_info *info, int *done)

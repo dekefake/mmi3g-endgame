@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O2 -fno-delayed-branch -fno-function-cse -fno-gcse */
+/* cflags: -gcc=2.95 -qnx -O2 -fno-function-cse -fno-gcse */
 #include "drc.h"
 
 double drcApplyDrcCurve(struct drc *drc, double level)

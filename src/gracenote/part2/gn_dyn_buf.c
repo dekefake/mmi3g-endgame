@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "gn_dyn_buf.h"
 
 gn_dyn_buf_t *gn_dyn_buf_create(gn_uint32_t size, gn_uint32_t grow)

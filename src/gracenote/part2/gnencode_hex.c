@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "gnencode.h"
 
 gn_error_t gnencode_bin2asc(const gn_uchar_t *data, gn_uint32_t size, gn_char_t *text, gn_uint32_t text_size)

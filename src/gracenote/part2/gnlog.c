@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O0 -fno-delayed-branch */
+/* cflags: -gcc=2.95 -qnx -O0 */
 #include "gn_abs.h"
 
 #define GNLOG_NOT_SUPPORTED 0xf
