@@ -5,6 +5,29 @@
 #include "resmgr.h"
 #include "unaligned.h"
 
+#define un32v(p) (((const volatile un32_t *)(p))->v)
+
+static inline uint32_t r01(const void *p)
+{
+    uint32_t v = ((const un32_t *)p)->v;
+    __asm__ ("" : "+r" (v));
+    return v;
+}
+
+static inline uint32_t r01v(const void *p)
+{
+    uint32_t v = ((const volatile un32_t *)p)->v;
+    __asm__ ("" : "+r" (v));
+    return v;
+}
+
+static inline uint32_t w0(const void *p)
+{
+    uint32_t v = ((const un32_t *)p)->v, w;
+    __asm__ ("" : "=r" (w) : "0" (v));
+    return w;
+}
+
 int devctl_recv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb)
 {
     i2c_dev_t *dev;
@@ -30,8 +53,8 @@ int devctl_recv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb)
             }
             mhdr = data;
             hdrlen = 0;
-            len = unaligned_ret32(&mhdr->len);
-            stop = unaligned_ret32(&mhdr->stop);
+            len = r01(&mhdr->len);
+            stop = r01v(&mhdr->stop);
             slave = &ocb->slave;
         } else {
             if (msg->i.nbytes < (int)sizeof(*hdr)) {
@@ -40,8 +63,8 @@ int devctl_recv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb)
             }
             hdr = data;
             hdrlen = sizeof(*hdr);
-            len = unaligned_ret32(&hdr->len);
-            stop = unaligned_ret32(&hdr->stop);
+            len = un32v(&hdr->len);
+            stop = un32v(&hdr->stop);
             slave = &hdr->slave;
         }
         if (len == 0) {
@@ -79,10 +102,25 @@ int devctl_recv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb)
             }
             dev->bus_speed = ocb->bus_speed;
         }
-        if (dev->mfuncs.set_slave_addr(dev->hdl, unaligned_ret32(&slave->addr), unaligned_ret32(&slave->fmt)) == -1) {
-            i2c_error("Bad slave address: %x (%s): %s", unaligned_ret32(&slave->addr),
-                      unaligned_ret32(&slave->fmt) == I2C_ADDRFMT_7BIT ? "7-bit" : "10-bit", strerror(errno));
-            return EIO;
+        {
+            int sr;
+            int (*fn)(void *, unsigned int, unsigned int);
+            const void *q;
+            uint32_t addr;
+
+            __asm__ ("" : : "r" (slave), "r" (len), "r" (len), "r" (ocb), "r" (nbytes));
+            fn = dev->mfuncs.set_slave_addr;
+            q = &slave->fmt;
+            addr = w0(&slave->addr);
+            if (nbytes == 0)
+                sr = fn(((volatile i2c_dev_t *)dev)->hdl, addr, un32v(q));
+            else
+                sr = fn(((volatile i2c_dev_t *)dev)->hdl, addr, un32v(q));
+            if (sr == -1) {
+                i2c_error("Bad slave address: %x (%s): %s", unaligned_ret32(&slave->addr),
+                          unaligned_ret32(&slave->fmt) == I2C_ADDRFMT_7BIT ? "7-bit" : "10-bit", strerror(errno));
+                return EIO;
+            }
         }
         status = dev->mfuncs.recv(dev->hdl, buf, len, stop);
         if (status != I2C_STATUS_DONE) {

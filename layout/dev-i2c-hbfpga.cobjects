@@ -1,4 +1,4 @@
-080419e0 src/dev-i2c-hbfpga/devctl.c .rodata=080470b4 .data=08049b50 .bss=08049d00 -O2 -fomit-frame-pointer -fno-regmove -redefine-sym=devctl_recv=FUN_08045fc0 -redefine-sym=devctl_send=FUN_08046340 -redefine-sym=devctl_sendrecv=FUN_080466e0
+080419e0 src/dev-i2c-hbfpga/devctl.c .rodata=080470b4 .data=08049b50 .bss=08049d00 -O2 -fomit-frame-pointer -fno-regmove -redefine-sym=devctl_send=FUN_08046340 -redefine-sym=devctl_sendrecv=FUN_080466e0
 080424a0 src/dev-i2c-hbfpga/bus_speed.c .rodata=08047220 -O2 -fomit-frame-pointer -fno-regmove -fno-unit-at-a-time
 080425a0 src/dev-i2c-hbfpga/devctl_read_serial_cdrom.c .rodata=08047294 -O2 -fomit-frame-pointer -fno-regmove -fno-unit-at-a-time
 08042760 src/dev-i2c-hbfpga/ctl.c .rodata=0804731c -O2 -fomit-frame-pointer -fno-regmove -fno-unit-at-a-time
@@ -13,6 +13,7 @@
 08045c00 src/dev-i2c-hbfpga/main.c .rodata=08048718 -O2 -fomit-frame-pointer -fno-regmove
 08045d20 src/dev-i2c-hbfpga/ocb.c -O2 -fomit-frame-pointer -fno-regmove
 08045da0 src/dev-i2c-hbfpga/options.c .rodata=08048730 -O2 -fomit-frame-pointer -fno-regmove
+08045fc0 src/dev-i2c-hbfpga/devctl_recv.c .rodata=08048774 -O2 -fomit-frame-pointer -fno-regmove
 08046b80 src/dev-i2c-hbfpga/i2c_error.c -O2 -fomit-frame-pointer -fno-regmove
 08046c20 $QNX_SLOG/slog.c .rodata=08048a70 .data=08049b64 .bss=08049d18 -gcc=2.95 -O2 -msmallpools -nopad
 08046c00 libgcc34:set_fpscr .data=08049b5c
