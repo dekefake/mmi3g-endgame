@@ -336,9 +336,6 @@ public:
 
 class SMostData_5 {
 public:
-    void *addr22804() __asm__("FUN_08509f0c");
-    void *addr27988() __asm__("FUN_08509fc0");
-    void *addr40628() __asm__("FUN_0850a034");
     void *addr48704() __asm__("FUN_0850a0dc");
 
 private:
@@ -981,21 +978,6 @@ int CMostPropertyc52::value() const
 int CMostPropertyf00::value() const
 {
     return 1;
-}
-
-void *SMostData_5::addr22804()
-{
-    return &m_22804;
-}
-
-void *SMostData_5::addr27988()
-{
-    return &m_27988;
-}
-
-void *SMostData_5::addr40628()
-{
-    return &m_40628;
 }
 
 void *SMostData_5::addr48704()

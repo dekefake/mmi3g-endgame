@@ -16,21 +16,6 @@ private:
     CNavParam m_param;
 };
 
-class CTMCSourceSettings {
-public:
-    CTMCSourceSettings &operator=(const CTMCSourceSettings &other) __asm__("FUN_081b2aec");
-    int m_0;
-};
-
-class CNavProperty_6 {
-public:
-    int notify(int id) __asm__("FUN_081b2b2c");
-    int update(const CTMCSourceSettings &value) __asm__("FUN_081b2e00");
-private:
-    int m_pad[38];
-    CTMCSourceSettings m_param;
-};
-
 int stepANav(int a, int b, int c, int d) __asm__("FUN_08277ae4");
 int stepBNav(int v) __asm__("FUN_08e7e170");
 int chainNav(int a, int b, int c, int d) __asm__("FUN_08277b1c");
@@ -149,21 +134,6 @@ struct SNavStringPair {
     SNavStringPair &operator=(const SNavStringPair &other) __asm__("FUN_08db3a2c");
     CHBString m_text;
     int m_4;
-};
-
-class CSdtpData {
-public:
-    CSdtpData &operator=(const CSdtpData &other) __asm__("FUN_08e4afe8");
-    int m_0;
-};
-
-class CNavProperty_8 {
-public:
-    int notify(int id) __asm__("FUN_08e4b62c");
-    int update(const CSdtpData &value) __asm__("FUN_08e4b758");
-private:
-    int m_pad[30];
-    CSdtpData m_param;
 };
 
 class CNavParam_9 {
@@ -436,12 +406,6 @@ int CNavProperty::update(int b, int c, int d)
     return notify(-1073741815);
 }
 
-int CNavProperty_6::update(const CTMCSourceSettings &value)
-{
-    m_param = value;
-    return notify(-1073741822);
-}
-
 int chainNav(int a, int b, int c, int d)
 {
     return stepBNav(stepANav(a, b, c, d));
@@ -544,12 +508,6 @@ SNavStringPair &SNavStringPair::operator=(const SNavStringPair &other)
     m_text = other.m_text;
     m_4 = other.m_4;
     return *this;
-}
-
-int CNavProperty_8::update(const CSdtpData &value)
-{
-    m_param = value;
-    return notify(-1073741822);
 }
 
 int CNavProperty_9::update(int b, int c, int d)

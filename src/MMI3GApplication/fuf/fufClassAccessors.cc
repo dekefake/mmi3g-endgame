@@ -116,7 +116,6 @@ class SFufData_7 {
 public:
     int get0() const __asm__("FUN_08e6e420");
     int get0_3() const __asm__("FUN_08e6e5cc");
-    int get0_4() const __asm__("FUN_08e6e5dc");
 
 private:
     int m_0;
@@ -276,11 +275,6 @@ int SFufData_7::get0() const
 }
 
 int SFufData_7::get0_3() const
-{
-    return m_0;
-}
-
-int SFufData_7::get0_4() const
 {
     return m_0;
 }

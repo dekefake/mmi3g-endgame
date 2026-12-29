@@ -1813,18 +1813,6 @@ private:
     int m_28;
 };
 
-class CNavInterface_2 {
-public:
-    int value() const __asm__("FUN_08d7a234");
-    int get24() const __asm__("FUN_08d7a2a4");
-    int get28() const __asm__("FUN_08d7a2b4");
-
-private:
-    int m_pad0[6];
-    int m_24;
-    int m_28;
-};
-
 class CGNavDevEvent {
 public:
     int get0() const __asm__("FUN_08d7b992");
@@ -1843,11 +1831,6 @@ public:
 private:
     int m_pad0[105];
     int m_420;
-};
-
-class CNavInterface_3 {
-public:
-    int value() const __asm__("FUN_08d91b30");
 };
 
 class CNavInterface_4 {
@@ -1890,15 +1873,6 @@ public:
 private:
     int m_pad0[47];
     int m_188;
-};
-
-class SNavData_118 {
-public:
-    void *addr4800() __asm__("FUN_08dabe5c");
-
-private:
-    int m_pad0[1200];
-    int m_4800;
 };
 
 class CMapScrollFrameRateObjectData {
@@ -2237,20 +2211,10 @@ public:
     SNavData_135 *self() __asm__("FUN_08e7e660");
 };
 
-class CNavObject_11 {
-public:
-    int value() const __asm__("FUN_08e7e8b0");
-};
-
 class CNavInterface_5 {
 public:
     int value() const __asm__("FUN_08e7f074");
     int value_2() const __asm__("FUN_08e7fa24");
-};
-
-class CNavObject_12 {
-public:
-    int value() const __asm__("FUN_08e801c0");
 };
 
 class TCdmDirectoryIteratorBaseBase {
@@ -4476,21 +4440,6 @@ int CGMapRouteDescriptor::get28() const
     return m_28;
 }
 
-int CNavInterface_2::value() const
-{
-    return 100;
-}
-
-int CNavInterface_2::get24() const
-{
-    return m_24;
-}
-
-int CNavInterface_2::get28() const
-{
-    return m_28;
-}
-
 int CGNavDevEvent::get0() const
 {
     return m_0;
@@ -4509,11 +4458,6 @@ int CGNavDevEvent::get4() const
 void CGNavDevUpdateNodeCommand::set420(int value)
 {
     m_420 = value;
-}
-
-int CNavInterface_3::value() const
-{
-    return 100;
 }
 
 void CNavInterface_4::noop()
@@ -4551,11 +4495,6 @@ void CSGTMCNotificationAttributes::reset0()
 int CStreetDescription::get188() const
 {
     return m_188;
-}
-
-void *SNavData_118::addr4800()
-{
-    return &m_4800;
 }
 
 int CMapScrollFrameRateObjectData::get12() const
@@ -4794,22 +4733,12 @@ SNavData_135 *SNavData_135::self()
     return this;
 }
 
-int CNavObject_11::value() const
-{
-    return 4;
-}
-
 int CNavInterface_5::value() const
 {
     return 2;
 }
 
 int CNavInterface_5::value_2() const
-{
-    return 1;
-}
-
-int CNavObject_12::value() const
 {
     return 1;
 }

@@ -15,34 +15,7 @@ private:
     CViewMember m_member;
 };
 
-class CViewMemberDelegate_3 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0875f214");
-
-private:
-    int m_pad[89];
-    CViewMember m_member;
-};
-
-class CViewMemberDelegate_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0875f620");
-
-private:
-    int m_pad[89];
-    CViewMember m_member;
-};
 int CViewMemberDelegate::invoke(int b, int c, int d)
-{
-    return m_member.invoke(b, c, d);
-}
-
-int CViewMemberDelegate_3::invoke(int b, int c, int d)
-{
-    return m_member.invoke(b, c, d);
-}
-
-int CViewMemberDelegate_4::invoke(int b, int c, int d)
 {
     return m_member.invoke(b, c, d);
 }

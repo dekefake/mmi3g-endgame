@@ -15,42 +15,7 @@ private:
     CNdrTarget m_target;
 };
 
-class CValue {
-public:
-    double toDouble() const __asm__("FUN_08f51dd8");
-    unsigned setDouble(double value) __asm__("FUN_08f5344c");
-
-    char m_0;
-};
-
-class CInfoXMessage_3 {
-public:
-    double invoke() __asm__("FUN_08f51768");
-
-private:
-    int m_pad[4];
-    CValue m_target;
-};
-
-class CInfoXMessage_4 {
-public:
-    unsigned invoke(double value) __asm__("FUN_08f51780");
-
-private:
-    int m_pad[4];
-    CValue m_target;
-};
 int CInfoXMessage::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
-}
-
-double CInfoXMessage_3::invoke()
-{
-    return m_target.toDouble();
-}
-
-unsigned CInfoXMessage_4::invoke(double value)
-{
-    return m_target.setDouble(value);
 }

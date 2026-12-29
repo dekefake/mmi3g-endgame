@@ -886,14 +886,6 @@ public:
     void vf120() __asm__("FUN_0897bb3a");
 };
 
-class C_09507630 {
-public:
-    void vf10() __asm__("FUN_0840980c");
-    void vf14() __asm__("FUN_0840981a");
-    void vf28() __asm__("FUN_08409920");
-    void vf2c() __asm__("FUN_0840992e");
-};
-
 class CtemicBthsCtrlApi {
 public:
     int vf34() const __asm__("FUN_08fd0c88");
@@ -1942,22 +1934,6 @@ void CTelephonyPresCtrlStub::vf11c()
 }
 
 void CTelephonyPresCtrlStub::vf120()
-{
-}
-
-void C_09507630::vf10()
-{
-}
-
-void C_09507630::vf14()
-{
-}
-
-void C_09507630::vf28()
-{
-}
-
-void C_09507630::vf2c()
 {
 }
 

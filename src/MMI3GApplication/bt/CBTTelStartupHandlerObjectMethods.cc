@@ -6,6 +6,10 @@ class CBTTelStartupHandlerObject {
 public:
     void vf18() __asm__("FUN_08409828");
     void vf20() __asm__("FUN_08409870");
+    void vf10() __asm__("FUN_0840980c");
+    void vf14() __asm__("FUN_0840981a");
+    void vf28() __asm__("FUN_08409920");
+    void vf2c() __asm__("FUN_0840992e");
 
 private:
     int m_0[26];
@@ -37,4 +41,20 @@ void CBTTelStartupHandlerObject::vf20()
     m_104->callDuration()->enableNotification();
     m_104->getCallInfo()->enableNotification();
     m_104->suppService()->enableNotification();
+}
+
+void CBTTelStartupHandlerObject::vf10()
+{
+}
+
+void CBTTelStartupHandlerObject::vf14()
+{
+}
+
+void CBTTelStartupHandlerObject::vf28()
+{
+}
+
+void CBTTelStartupHandlerObject::vf2c()
+{
 }

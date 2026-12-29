@@ -1,33 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-int sortedLowerBound_2(void *data, int count, void *key, int *outIdx) __asm__("FUN_08cf7680");
-int sortedLessThan_2(void *a, void *b) __asm__("FUN_08cf63b8");
-class CHBSortedList_2 {
-public:
-    void *atBegin(int index) __asm__("FUN_08cf6d04");
-    void *atIndex(int index) __asm__("FUN_08cf6ccc");
-    void insertAt(int index, int count, void *key) __asm__("FUN_08cf89e0");
-    int insertUnique(void *key) __asm__("FUN_08cf8b4c");
-private:
-    int m_count;
-    int m_pad[7];
-    int m_allowDuplicates;
-};
-int CHBSortedList_2::insertUnique(void *key)
-{
-    int idx;
-    int inserted = 0;
-    int n = m_count;
-    void *data = n > 0 ? atBegin(0) : 0;
-    int pos = sortedLowerBound_2(data, n, key, &idx);
-    void *elem;
-    if (m_allowDuplicates || pos >= m_count || (elem = atIndex(pos), sortedLessThan_2(elem, key) || sortedLessThan_2(key, elem))) {
-        insertAt(pos, 1, key);
-        inserted = 1;
-    }
-    return inserted;
-}
-
 int sortedLowerBound_3(void *data, int count, void *key, int *outIdx) __asm__("FUN_08d1218c");
 int sortedLessThan_3(void *a, void *b) __asm__("FUN_08d12080");
 class CHBSortedList_3 {
@@ -162,34 +134,6 @@ int CHBSortedList_7::insertUnique(void *key)
     int pos = sortedLowerBound_7(data, n, key, &idx);
     void *elem;
     if (m_allowDuplicates || pos >= m_count || (elem = atIndex(pos), sortedLessThan_7(elem, key) || sortedLessThan_7(key, elem))) {
-        insertAt(pos, 1, key);
-        inserted = 1;
-    }
-    return inserted;
-}
-
-int sortedLowerBound_8(void *data, int count, void *key, int *outIdx) __asm__("FUN_09364258");
-int sortedLessThan_8(void *a, void *b) __asm__("FUN_09362760");
-class CHBSortedList_8 {
-public:
-    void *atBegin(int index) __asm__("FUN_09364314");
-    void *atIndex(int index) __asm__("FUN_093635ac");
-    void insertAt(int index, int count, void *key) __asm__("FUN_09364d38");
-    int insertUnique(void *key) __asm__("FUN_09364e74");
-private:
-    int m_count;
-    int m_pad[5];
-    int m_allowDuplicates;
-};
-int CHBSortedList_8::insertUnique(void *key)
-{
-    int idx;
-    int inserted = 0;
-    int n = m_count;
-    void *data = n > 0 ? atBegin(0) : 0;
-    int pos = sortedLowerBound_8(data, n, key, &idx);
-    void *elem;
-    if (m_allowDuplicates || pos >= m_count || (elem = atIndex(pos), sortedLessThan_8(elem, key) || sortedLessThan_8(key, elem))) {
         insertAt(pos, 1, key);
         inserted = 1;
     }

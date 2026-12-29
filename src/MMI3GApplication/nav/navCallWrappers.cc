@@ -296,19 +296,9 @@ public:
     int dispatch(int b, int c, int d) __asm__("FUN_08e7eb24");
 };
 
-class CNavDispatch_5 : public INavSelfInt {
-public:
-    int dispatch(int b, int c, int d) __asm__("FUN_08e7efcc");
-};
-
 class CNavDispatch_6 : public INavSelfInt {
 public:
     int dispatch(int b, int c, int d) __asm__("FUN_08e7efe2");
-};
-
-class CNavDispatch_7 : public INavSelfInt {
-public:
-    int dispatch(int b, int c, int d) __asm__("FUN_08e7fd80");
 };
 
 class CNavDispatch_8 : public INavSelfInt {
@@ -721,19 +711,9 @@ int CNavDispatch_4::dispatch(int b, int c, int d)
     return vf8(b, c, d);
 }
 
-int CNavDispatch_5::dispatch(int b, int c, int d)
-{
-    return vf54(b, c, d);
-}
-
 int CNavDispatch_6::dispatch(int b, int c, int d)
 {
     return vf54(b, c, d);
-}
-
-int CNavDispatch_7::dispatch(int b, int c, int d)
-{
-    return vf8(b, c, d);
 }
 
 int CNavDispatch_8::dispatch(int b, int c, int d)

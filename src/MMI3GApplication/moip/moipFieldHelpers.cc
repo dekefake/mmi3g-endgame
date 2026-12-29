@@ -6,18 +6,7 @@ struct SMoipTypedField {
     unsigned char m_24;
 };
 
-struct SMoipTypedField_3 {
-    unsigned short get4() const __asm__("FUN_08df5c54");
-    int m_pad0;
-    unsigned short m_4;
-};
-
 unsigned char SMoipTypedField::get24() const
 {
     return m_24;
-}
-
-unsigned short SMoipTypedField_3::get4() const
-{
-    return m_4;
 }

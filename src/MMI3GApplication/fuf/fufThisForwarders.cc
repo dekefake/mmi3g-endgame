@@ -10,16 +10,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08e5f814");
 };
 
-class CFufBase_2 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08e62f08");
-};
-
-class CFufForwarder_2 : public CFufBase_2 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08e630f4");
-};
-
 class CFufBase_4 {
 public:
     int call(int b, int c, int d) __asm__("FUN_08e75b14");
@@ -32,11 +22,6 @@ public:
 int CFufForwarder::forward(int b, int c, int d)
 {
     return CFufBase::call(b, c, d);
-}
-
-int CFufForwarder_2::forward(int b, int c, int d)
-{
-    return CFufBase_2::call(b, c, d);
 }
 
 int CFufForwarder_4::forward(int b, int c, int d)

@@ -12,16 +12,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_082740a4");
 };
 
-class CNavNonTailBase_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082744b4");
-};
-
-class CNavNonTailWrap_2 : public CNavNonTailBase_2 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08277a30");
-};
-
 class CNavNonTailBase_3 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08279de8");
@@ -94,11 +84,6 @@ public:
 int CNavNonTailWrap::forward(int b, int c, int d)
 {
     return CNavNonTailBase::invoke(b, c, d);
-}
-
-int CNavNonTailWrap_2::forward(int b, int c, int d)
-{
-    return CNavNonTailBase_2::invoke(b, c, d);
 }
 
 int CNavNonTailWrap_3::forward(int b, int c, int d)

@@ -32,16 +32,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08fd4334");
 };
 
-class CDiagBase_5 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08fd78e0");
-};
-
-class CDiagForwarder_6 : public CDiagBase_5 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08fd7920");
-};
-
 class CHBStringOrder {
 public:
     int compare(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) const __asm__("FUN_08305d20");
@@ -62,15 +52,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_093a47cc");
 };
 
-class CDiagBase_8 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_093a7db4");
-};
-
-class CDiagForwarder_9 : public CDiagBase_8 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_093a7df4");
-};
 int CDiagForwarder::forward(int b, int c, int d)
 {
     return CDiagBase::call(b, c, d);
@@ -86,11 +67,6 @@ int CDiagForwarder_5::forward(int b, int c, int d)
     return CDiagBase_4::call(b, c, d);
 }
 
-int CDiagForwarder_6::forward(int b, int c, int d)
-{
-    return CDiagBase_5::call(b, c, d);
-}
-
 int CDiagForwarder_7::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
     return compare(a, b);
@@ -99,9 +75,4 @@ int CDiagForwarder_7::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntr
 int CDiagForwarder_8::forward(int b, int c, int d)
 {
     return CDiagBase_7::call(b, c, d);
-}
-
-int CDiagForwarder_9::forward(int b, int c, int d)
-{
-    return CDiagBase_8::call(b, c, d);
 }

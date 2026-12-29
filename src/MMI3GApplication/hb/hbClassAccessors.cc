@@ -974,16 +974,6 @@ public:
     int value() const __asm__("FUN_08d8eae4");
 };
 
-class CHbDtorObj_4 {
-public:
-    int value() const __asm__("FUN_08d92e4c");
-};
-
-class CHbInterface_3 {
-public:
-    int value() const __asm__("FUN_08d93da4");
-};
-
 class CHbDtorObj_5 {
 public:
     int value() const __asm__("FUN_08d95518");
@@ -2073,16 +2063,6 @@ void C08d5c198::noop()
 }
 
 int CHbDtorObj_3::value() const
-{
-    return 100;
-}
-
-int CHbDtorObj_4::value() const
-{
-    return 100;
-}
-
-int CHbInterface_3::value() const
 {
     return 100;
 }

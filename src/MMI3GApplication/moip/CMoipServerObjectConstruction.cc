@@ -6,6 +6,10 @@
 class CMoipServerObject {
 public:
     virtual ~CMoipServerObject();
+    unsigned short get4() const __asm__("FUN_08df5c54");
+
+private:
+    unsigned short m_4;
 };
 
 class IMoipServerSocket {
@@ -19,4 +23,9 @@ CMoipServerObject::~CMoipServerObject()
 
 IMoipServerSocket::~IMoipServerSocket()
 {
+}
+
+unsigned short CMoipServerObject::get4() const
+{
+    return m_4;
 }

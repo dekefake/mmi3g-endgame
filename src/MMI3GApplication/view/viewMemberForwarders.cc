@@ -15,20 +15,7 @@ private:
     CViewTarget m_target;
 };
 
-class CViewForwarder_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0875f63c");
-
-private:
-    int m_pad[118];
-    CViewTarget m_target;
-};
 int CViewForwarder::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CViewForwarder_2::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }

@@ -11,6 +11,7 @@ public:
     int vf4c(const char *value) __asm__("FUN_08e7ee5c");
     int vf50(const char *value) __asm__("FUN_08e7ee8c");
     int setValue(unsigned value) __asm__("FUN_08e7f084");
+    int value() const __asm__("FUN_08e7e8b0");
 
     int m_0;
     int m_4;
@@ -82,4 +83,9 @@ int CTextNormalizer::setValue(unsigned value)
     if (value <= 3)
         m_4 = value;
     return m_4;
+}
+
+int CTextNormalizer::value() const
+{
+    return 4;
 }

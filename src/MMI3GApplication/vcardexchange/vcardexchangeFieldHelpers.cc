@@ -9,35 +9,9 @@ struct SVcardexchangeState {
     int m_32;
 };
 
-struct SVcardexchangeState_2 {
-    void assign(int b, int c) __asm__("FUN_088aa8ec");
-    int m_pad0[3];
-    int m_12;
-    int m_16;
-};
-
-struct SVcardexchangeState_3 {
-    void assign(int b, int c) __asm__("FUN_088aacdc");
-    int m_pad0[3];
-    int m_12;
-    int m_16;
-};
-
 void SVcardexchangeState::assign(int b, int c, int d)
 {
     m_20 = b;
     m_24 = c;
     m_32 = d;
-}
-
-void SVcardexchangeState_2::assign(int b, int c)
-{
-    m_12 = b;
-    m_16 = c;
-}
-
-void SVcardexchangeState_3::assign(int b, int c)
-{
-    m_12 = b;
-    m_16 = c;
 }
