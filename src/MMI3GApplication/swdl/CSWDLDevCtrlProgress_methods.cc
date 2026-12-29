@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN15CSWNamedVersionC1ERKS_=0x0860a510 _ZN5SDataC1EiP15CSWNamedVersion=0x0868a578 _ZN9CHBStringC1Ev=0x08078b38 */
+/* asmtree-syms: _ZN15CSWNamedVersionC1ERKS_=0x0860a510 _ZN5SDataC1EiP15CSWNamedVersion=0x0868a578 _ZN9CHBStringC1Ev=0x08078b38 _ZN10CSWLogListI15CASWDLLogDeviceIiEE9removeAllEv=0x086945b0 _ZN10CSWLogListI15CASWDLLogDeviceIiEE6shrinkEv=0x0869344c _ZN10CSWLogListI15CASWDLLogDeviceIsEE9removeAllEv=0x08697394 _ZN10CSWLogListI15CASWDLLogDeviceIsEE6shrinkEv=0x08696224 */
 
 class CHBString {
 public:
@@ -25,18 +25,20 @@ public:
     CSWNamedVersion m_4;
 };
 
-class CSwdlForwarder_23 {
+template <class Size> class CASWDLLogDevice;
+
+template <class T> class CSWLogList {
 public:
-    void invoke() __asm__("FUN_086945b0");
-    void invoke2() __asm__("FUN_0869344c");
+    void removeAll();
+    void shrink();
 
     char m_data0[20];
 };
 
-class CSwdlForwarder_24 {
+class CSWLogIntList {
 public:
-    void invoke3() __asm__("FUN_08694748");
-    int invoke4() __asm__("FUN_086935a8");
+    void removeAll() __asm__("FUN_08694748");
+    void shrink() __asm__("FUN_086935a8");
 
     char m_data[4];
 };
@@ -46,22 +48,14 @@ public:
     void release() __asm__("FUN_08694760");
 
     char m_unused0[12];
-    CSwdlForwarder_23 m_12;
-    CSwdlForwarder_24 m_32;
+    CSWLogList<CASWDLLogDevice<int> > m_12;
+    CSWLogIntList m_32;
 };
 
-class CSwdlForwarder_34 {
+class CSWLogShortList {
 public:
-    void invoke5() __asm__("FUN_08697394");
-    void invoke6() __asm__("FUN_08696224");
-
-    char m_data0[20];
-};
-
-class CSwdlForwarder_35 {
-public:
-    void invoke7() __asm__("FUN_0869752c");
-    int invoke8() __asm__("FUN_08696380");
+    void removeAll() __asm__("FUN_0869752c");
+    void shrink() __asm__("FUN_08696380");
 
     char m_data[4];
 };
@@ -71,8 +65,8 @@ public:
     void release2() __asm__("FUN_08697544");
 
     char m_unused0[12];
-    CSwdlForwarder_34 m_12;
-    CSwdlForwarder_35 m_32;
+    CSWLogList<CASWDLLogDevice<short> > m_12;
+    CSWLogShortList m_32;
 };
 
 SData::SData(int value, CSWNamedVersion *swNamedVersion)
@@ -82,16 +76,16 @@ SData::SData(int value, CSWNamedVersion *swNamedVersion)
 
 void CASWDLLogPostConditionReaderV1::release()
 {
-    m_12.invoke();
-    m_12.invoke2();
-    m_32.invoke3();
-    m_32.invoke4();
+    m_12.removeAll();
+    m_12.shrink();
+    m_32.removeAll();
+    m_32.shrink();
 }
 
 void CASWDLLogPostConditionReaderV0::release2()
 {
-    m_12.invoke5();
-    m_12.invoke6();
-    m_32.invoke7();
-    m_32.invoke8();
+    m_12.removeAll();
+    m_12.shrink();
+    m_32.removeAll();
+    m_32.shrink();
 }

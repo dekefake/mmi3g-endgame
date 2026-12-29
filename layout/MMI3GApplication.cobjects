@@ -20412,6 +20412,7 @@ split src/MMI3GApplication/nav/navMemberForwarders.cc
 split src/MMI3GApplication/ndr/ndrMemberForwarders.cc
 split src/MMI3GApplication/profilemanager/profilemanagerMemberForwarders.cc
 split src/MMI3GApplication/sa/saMemberForwarders.cc
+split src/MMI3GApplication/swdl/CASWDLLogList.cc
 split src/MMI3GApplication/swdl/swdlMemberForwarders.cc
 split src/MMI3GApplication/telephony/telephonyMemberForwarders.cc
 split src/MMI3GApplication/tmc/tmcMemberForwarders.cc
