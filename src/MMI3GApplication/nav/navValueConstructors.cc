@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13SNavPairEntryC1ERKiS1_=0x08052bf8 _ZN11SNavIntPairC1Eii=0x0810f7a8 _ZN13SNavIntPair_2C1Eii=0x0810f7ba _ZN13SNavIntPair_3C1Eii=0x0810f7cc _ZN10SNavRecordC1Ev=0x081cff18 _ZN13SNavIntPair_4C1Eii=0x08208742 _ZN12SNavRecord_3C1Ev=0x0820c2ec _ZN12SNavRecord_4C1Ev=0x0820e19c _ZN13SNavIntPair_5C1Eii=0x082126d8 _ZN12SNavRecord_5C1Ev=0x08227758 _ZN12SNavRecord_6C1Ev=0x08228294 _ZN13SNavIntPair_8C1Eii=0x08295a64 _ZN13SNavIntPair_9C1Eii=0x0829b4b4 _ZN14SNavIntPair_10C1Eii=0x0829b534 _ZN14SNavIntPair_11C1Eii=0x0829b5b4 _ZN14SNavIntPair_12C1Eii=0x0829b634 _ZN14SNavIntPair_13C1Eii=0x082c3a58 _ZN19CRoundaboutBaseDataC1Ev=0x082ee108 _ZTV15CRoundaboutBase=0x094685ac _ZN15CRoundaboutBaseC1Ev=0x082ee12c _ZN14SNavIntPair_15C1Eii=0x08302d08 _ZN14SNavIntPair_16C1Eii=0x08302d1a _ZN14SNavIntPair_17C1Eii=0x08304504 _ZN14SNavIntPair_18C1Eii=0x08304516 _ZN14SNavIntPair_19C1Eii=0x08304528 _ZN14SNavIntPair_20C1Eii=0x0830453a _ZN14SNavIntPair_21C1Eii=0x0830454c _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN13CNavInitObj_4C1Ev=0x08334808 _ZN13CNavInitObj_5C1Ev=0x08334828 _ZN14SNavIntPair_22C1Eii=0x0856d64c _ZN13SNavRecord_13C1Ev=0x08d672ac _ZN13CNavInitObj_6C1Ev=0x08d87a58 _ZN13CNavInitObj_7C1Ev=0x08da971c _ZN14CNavRingIdListC2Ev=0x08072908 _ZN13CNavInitObj_8C1Ev=0x08dae8f0 _ZN19CSNavHmiTriggerBaseC2Ev=0x08db702c _ZN13CNavInitObj_9C1Ev=0x08db8620 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_15C1Ev=0x08db8770 _ZN14CNavInitObj_18C1Ev=0x08db8818 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN14CNavInitObj_26C1Ev=0x08dbefa8 _ZN14CNavInitObj_27C1Ev=0x08dbefe0 _ZN14CNavInitObj_30C1Ev=0x08dc04ac _ZN14CNavInitObj_32C1Ev=0x08dc285c _ZN14CNavInitObj_35C1Ev=0x08de13ac _ZN13SNavRecord_14C1Ev=0x08e5a760 _ZN13SNavRecord_15C1Ev=0x08e5a774 _ZN13SNavRecord_16C1Ev=0x08e5a788 _ZN11CCurNodeRefC2Ev=0x08e711e2 _ZN14CNavInitObj_36C1Ev=0x08e5b400 _ZN13SNavRecord_18C1Ev=0x08e913c4 _ZN14SNavIntPair_23C1Eii=0x08ee61be _ZN13SNavRecord_26C1Ev=0x08ef0bc0 _ZN13SNavRecord_29C1Ev=0x08f38044 _ZN13SNavRecord_30C1Ev=0x08f38128 _ZN13SNavRecord_31C1Ev=0x08f3d128 */
+/* asmtree-syms: _ZN13SNavPairEntryC1ERKiS1_=0x08052bf8 _ZN11SNavIntPairC1Eii=0x0810f7a8 _ZN13SNavIntPair_2C1Eii=0x0810f7ba _ZN13SNavIntPair_3C1Eii=0x0810f7cc _ZN10SNavRecordC1Ev=0x081cff18 _ZN13SNavIntPair_4C1Eii=0x08208742 _ZN12SNavRecord_3C1Ev=0x0820c2ec _ZN12SNavRecord_4C1Ev=0x0820e19c _ZN13SNavIntPair_5C1Eii=0x082126d8 _ZN12SNavRecord_5C1Ev=0x08227758 _ZN12SNavRecord_6C1Ev=0x08228294 _ZN13SNavIntPair_8C1Eii=0x08295a64 _ZN13SNavIntPair_9C1Eii=0x0829b4b4 _ZN14SNavIntPair_10C1Eii=0x0829b534 _ZN14SNavIntPair_11C1Eii=0x0829b5b4 _ZN14SNavIntPair_12C1Eii=0x0829b634 _ZN14SNavIntPair_13C1Eii=0x082c3a58 _ZN19CRoundaboutBaseDataC1Ev=0x082ee108 _ZTV15CRoundaboutBase=0x094685ac _ZN15CRoundaboutBaseC1Ev=0x082ee12c _ZN14SNavIntPair_15C1Eii=0x08302d08 _ZN14SNavIntPair_16C1Eii=0x08302d1a _ZN14SNavIntPair_17C1Eii=0x08304504 _ZN14SNavIntPair_18C1Eii=0x08304516 _ZN14SNavIntPair_19C1Eii=0x08304528 _ZN14SNavIntPair_20C1Eii=0x0830453a _ZN14SNavIntPair_21C1Eii=0x0830454c _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN14SNavIntPair_22C1Eii=0x0856d64c _ZN13SNavRecord_13C1Ev=0x08d672ac _ZN13CNavInitObj_6C1Ev=0x08d87a58 _ZN14CNavRingIdListC2Ev=0x08072908 _ZN13CNavInitObj_8C1Ev=0x08dae8f0 _ZN19CSNavHmiTriggerBaseC2Ev=0x08db702c _ZN13CNavInitObj_9C1Ev=0x08db8620 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_15C1Ev=0x08db8770 _ZN14CNavInitObj_18C1Ev=0x08db8818 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN14CNavInitObj_26C1Ev=0x08dbefa8 _ZN14CNavInitObj_27C1Ev=0x08dbefe0 _ZN14CNavInitObj_30C1Ev=0x08dc04ac _ZN14CNavInitObj_32C1Ev=0x08dc285c _ZN13SNavRecord_14C1Ev=0x08e5a760 _ZN13SNavRecord_15C1Ev=0x08e5a774 _ZN13SNavRecord_16C1Ev=0x08e5a788 _ZN11CCurNodeRefC2Ev=0x08e711e2 _ZN14CNavInitObj_36C1Ev=0x08e5b400 _ZN13SNavRecord_18C1Ev=0x08e913c4 _ZN14SNavIntPair_23C1Eii=0x08ee61be _ZN13SNavRecord_26C1Ev=0x08ef0bc0 _ZN13SNavRecord_29C1Ev=0x08f38044 _ZN13SNavRecord_30C1Ev=0x08f38128 _ZN13SNavRecord_31C1Ev=0x08f3d128 */
 
 #pragma interface
 
@@ -176,18 +176,6 @@ public:
     int m_base[3];
 };
 
-class CNavInitObj_4 : public CGPointerListBase {
-public:
-    CNavInitObj_4();
-    int m_12;
-};
-
-class CNavInitObj_5 : public CGPointerListBase {
-public:
-    CNavInitObj_5();
-    int m_12;
-};
-
 struct SNavIntPair_22 {
     SNavIntPair_22(int first, int second);
     int m_first;
@@ -204,12 +192,6 @@ struct SNavRecord_13 {
 class CNavInitObj_6 : public CGPointerListBase {
 public:
     CNavInitObj_6();
-    int m_12;
-};
-
-class CNavInitObj_7 : public CGPointerListBase {
-public:
-    CNavInitObj_7();
     int m_12;
 };
 
@@ -295,12 +277,6 @@ class CNavInitObj_32 : public CSNavHmiTriggerBase {
 public:
     CNavInitObj_32();
     int m_4;
-};
-
-class CNavInitObj_35 : public CNavRingIdList {
-public:
-    CNavInitObj_35();
-    int m_12;
 };
 
 struct SNavRecord_14 {
@@ -481,14 +457,6 @@ SNavIntPair_21::SNavIntPair_21(int first, int second) : m_first(first), m_second
 {
 }
 
-CNavInitObj_4::CNavInitObj_4() : m_12(0)
-{
-}
-
-CNavInitObj_5::CNavInitObj_5() : m_12(0)
-{
-}
-
 SNavIntPair_22::SNavIntPair_22(int first, int second) : m_first(first), m_second(second)
 {
 }
@@ -498,10 +466,6 @@ SNavRecord_13::SNavRecord_13() : m_0(0), m_2(0)
 }
 
 CNavInitObj_6::CNavInitObj_6() : m_12(0)
-{
-}
-
-CNavInitObj_7::CNavInitObj_7() : m_12(0)
 {
 }
 
@@ -550,10 +514,6 @@ CNavInitObj_30::CNavInitObj_30() : m_4(0)
 }
 
 CNavInitObj_32::CNavInitObj_32() : m_4(0)
-{
-}
-
-CNavInitObj_35::CNavInitObj_35() : m_12(0)
 {
 }
 

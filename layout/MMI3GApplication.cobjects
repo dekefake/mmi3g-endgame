@@ -1332,6 +1332,7 @@ split src/MMI3GApplication/hb/CHBTracer.cc
 split src/MMI3GApplication/hb/CHBString.cc
 split src/MMI3GApplication/hb/CHBStringList.cc
 split src/MMI3GApplication/hb/CHBList.cc
+split src/MMI3GApplication/hb/CHBPointerListCtors.cc
 split src/MMI3GApplication/hb/hbListCopy.cc
 split src/MMI3GApplication/hb/CHBStringListCtor.cc
 split src/MMI3GApplication/hb/CHBFormatString.cc
@@ -20442,6 +20443,7 @@ split src/MMI3GApplication/gps/gpsThisForwarders.cc
 split src/MMI3GApplication/hb/hbThisForwarders.cc
 split src/MMI3GApplication/hdd/hddThisForwarders.cc
 split src/MMI3GApplication/lwt/lwtThisForwarders.cc
+split src/MMI3GApplication/mapviewer/CGDefaultSettings.cc
 split src/MMI3GApplication/mapviewer/mapviewerThisForwarders.cc
 split src/MMI3GApplication/mme/mmeThisForwarders.cc
 split src/MMI3GApplication/most/mostThisForwarders.cc
