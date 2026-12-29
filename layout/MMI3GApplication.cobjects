@@ -21494,3 +21494,17 @@ split src/MMI3GApplication/persistence/CPersistenceFieldAccessors.cc
 split src/MMI3GApplication/sms/CSmsFieldAccessors.cc
 split src/MMI3GApplication/swdl/CSwdlFieldAccessors.cc
 split src/MMI3GApplication/tuner/CTunerFieldAccessors.cc
+split src/MMI3GApplication/netfront/browser_objects.c
+split src/MMI3GApplication/netfront/browser_records.c
+split src/MMI3GApplication/netfront/cache_objects.c
+split src/MMI3GApplication/netfront/cipher_objects.c
+split src/MMI3GApplication/netfront/core_objects.c
+split src/MMI3GApplication/netfront/core_records.c
+split src/MMI3GApplication/netfront/core_state.c
+split src/MMI3GApplication/netfront/css_objects.c
+split src/MMI3GApplication/netfront/css_records.c
+split src/MMI3GApplication/netfront/css_state.c
+split src/MMI3GApplication/netfront/dom_objects.c
+split src/MMI3GApplication/netfront/dom_records.c
+split src/MMI3GApplication/netfront/engine_objects.c
+split src/MMI3GApplication/netfront/image_objects.c
