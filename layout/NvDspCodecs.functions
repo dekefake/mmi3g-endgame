@@ -39,6 +39,7 @@
 80785824 328 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_audio_encoder_collect_input
 80785b4c 990 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_audio_encoder_task
 807864dc 9e8 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_codec_output_audio
+80787ea0 3b34 src/NvDspCodecs/sbc/sbc.c .text
 8078b9e0 3638 src/NvDspCodecs/transfer/NvTransferSchedulerChannel.c .text
 80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
 80794b20 2970 src/NvDspCodecs/transfer/NvTransferScheduler.c .text
@@ -103,6 +104,7 @@
 807c5e20 578 src/NvDspCodecs/drivers/pci_transfer.c .text
 807c63a0 54c src/NvDspCodecs/drivers/mcasp_codec_md.c .text --mem_model:code=far
 807cab00 360 src/NvDspCodecs/drivers/mcbsp_codec_md.c .text
+807cc700 2cc src/NvDspCodecs/sbc/sbc_codec.c .text
 807cf800 1bc src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .text
 807d0280 190 src/NvDspCodecs/transfer/NvTransferSchedulerSem.c .text
 807d2200 14c src/NvDspCodecs/transfer/NvTransferSchedulerNotify.c .text
@@ -135,6 +137,7 @@
 8081cfa0 40 src/NvDspCodecs/md5/md5.c .far
 8081d288 8 src/NvDspCodecs/monitor/NvUtils_Scom.c .far
 8081d2b4 8 src/NvDspCodecs/wrappers/mpeg2dec.c .far
+808599e0 503 src/NvDspCodecs/sbc/sbc.c .const
 80859ef8 46f src/NvDspCodecs/dtcp/dtcp_task.c .const
 8085aaf8 33d src/NvDspCodecs/wrappers/NvWrapper_MP3AudioEncoder.c .const
 8085ae38 2e3 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .const
