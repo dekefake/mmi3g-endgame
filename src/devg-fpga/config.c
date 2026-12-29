@@ -118,32 +118,67 @@ int fpga_read_pnp_config(fpga_t *fpga, char *regs)
     int id;
     int major = 0;
     int minor = 0;
-    int ret;
     unsigned features;
 
-    if (!present)
-        goto defaults;
-    *pnp = PNP_ID;
-    id = *pnp;
-    if (id == PNP_MODULE_ID)
-        goto found;
-    fpga_printf(fpga, 0, "invalid PnP module ID (0x%x). PnP module not available", id);
-
-defaults:
-    if (fpga->irq == NOT_SET)
-        fpga->irq = DEFAULT_IRQ;
-    if (fpga->regmap.vramSize == NOT_SET)
-        fpga->regmap.vramSize = DEFAULT_VRAM_SIZE;
-    if (fpga->blitter == NOT_SET)
-        fpga->blitter = 0;
-    if (fpga->engine2d == NOT_SET)
-        fpga->engine2d = 0;
-    if (fpga->blitter888 == NOT_SET)
-        fpga->blitter888 = 0;
-    if (fpga->vcap == NOT_SET)
-        fpga->vcap = 1;
-
-done:
+    if (present) {
+        *pnp = PNP_ID;
+        id = *pnp;
+        if (id == PNP_MODULE_ID) {
+            *pnp = PNP_VERSION_MAJOR;
+            major = *pnp;
+            *pnp = PNP_VERSION_MINOR;
+            minor = *pnp;
+            fpga_printf(fpga, 2, "PnP version code=%d.%d", major, minor);
+            if (major != 1 && minor <= 0) {
+                fpga_printf(fpga, 0, "PnP module version not supported (version=%d.%d)", major, minor);
+                present = 0;
+            }
+        } else {
+            fpga_printf(fpga, 0, "invalid PnP module ID (0x%x). PnP module not available", id);
+            present = 0;
+        }
+    }
+    if (present) {
+        *pnp = PNP_FEATURES;
+        features = *pnp;
+        if (fpga->irq == NOT_SET) {
+            *pnp = PNP_IRQ;
+            fpga->irq = *pnp;
+        }
+        if (fpga->regmap.vramSize == NOT_SET) {
+            *pnp = PNP_VRAM_SIZE;
+            fpga->regmap.vramSize = 0x100000 << *pnp;
+        }
+        if (fpga->blitter == NOT_SET)
+            fpga->blitter = features >> 5 & 1;
+        if (fpga->engine2d == NOT_SET)
+            fpga->engine2d = features >> 4 & 1;
+        if (fpga->vcap == NOT_SET)
+            fpga->vcap = features & 1;
+        if (fpga->blitter888 == NOT_SET) {
+            *pnp = PNP_FORMAT;
+            fpga->blitter888 = (*pnp & 3) == 2;
+        }
+        if (major == 1 && minor > 1) {
+            *pnp = PNP_VCAP_START_X;
+            fpga->vcapStartX = *pnp;
+            *pnp = PNP_VCAP_START_Y;
+            fpga->vcapStartY = *pnp;
+        }
+    } else {
+        if (fpga->irq == NOT_SET)
+            fpga->irq = DEFAULT_IRQ;
+        if (fpga->regmap.vramSize == NOT_SET)
+            fpga->regmap.vramSize = DEFAULT_VRAM_SIZE;
+        if (fpga->blitter == NOT_SET)
+            fpga->blitter = 0;
+        if (fpga->engine2d == NOT_SET)
+            fpga->engine2d = 0;
+        if (fpga->blitter888 == NOT_SET)
+            fpga->blitter888 = 0;
+        if (fpga->vcap == NOT_SET)
+            fpga->vcap = 1;
+    }
     if (fpga->captureSize == NOT_SET) {
         if (fpga->vcap)
             fpga->captureSize = DEFAULT_CAPTURE_SIZE;
@@ -153,53 +188,5 @@ done:
     fpga_printf(fpga, 2, "config: irq=0x%x, vram=%d MB, blitter=%d, 2dengine=%d, vcap=%d, capbuf=%d MB", fpga->irq,
                 (unsigned)fpga->regmap.vramSize >> 20, fpga->blitter, fpga->engine2d, fpga->vcap,
                 fpga->captureSize >> 20);
-    if (fpga)
-        __asm__ ("");
-    else
-        __asm__ ("");
-    ret = 0;
-    __asm__ __volatile__ ("" : "+r" (ret));
-    return ret;
-
-found:
-    while (0)
-        ;
-    *pnp = PNP_VERSION_MAJOR;
-    major = *pnp;
-    *pnp = PNP_VERSION_MINOR;
-    minor = *pnp;
-    fpga_printf(fpga, 2, "PnP version code=%d.%d", major, minor);
-    if (major != 1 && minor <= 0) {
-        fpga_printf(fpga, 0, "PnP module version not supported (version=%d.%d)", major, minor);
-        __asm__ ("" : : "r" (pnp));
-        goto defaults;
-    }
-    *pnp = PNP_FEATURES;
-    features = *pnp;
-    if (fpga->irq == NOT_SET) {
-        *pnp = PNP_IRQ;
-        fpga->irq = *pnp;
-    }
-    if (fpga->regmap.vramSize != NOT_SET)
-        goto known;
-    *pnp = PNP_VRAM_SIZE;
-    fpga->regmap.vramSize = 0x100000 << *pnp;
-known:
-    if (fpga->blitter == NOT_SET)
-        fpga->blitter = features >> 5 & 1;
-    if (fpga->engine2d == NOT_SET)
-        fpga->engine2d = features >> 4 & 1;
-    if (fpga->vcap == NOT_SET)
-        fpga->vcap = features & 1;
-    if (fpga->blitter888 == NOT_SET) {
-        *pnp = PNP_FORMAT;
-        fpga->blitter888 = (*pnp & 3) == 2;
-    }
-    if (major == 1 && minor > 1) {
-        *pnp = PNP_VCAP_START_X;
-        fpga->vcapStartX = *pnp;
-        *pnp = PNP_VCAP_START_Y;
-        fpga->vcapStartY = *pnp;
-    }
-    goto done;
+    return 0;
 }
