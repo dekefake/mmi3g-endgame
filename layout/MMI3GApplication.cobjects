@@ -20670,3 +20670,7 @@ split src/MMI3GApplication/nav/dbmChunkDistributors.cc
 split src/MMI3GApplication/nav/CNavModuleVersionFillers.cc
 split src/MMI3GApplication/nav/CGSNavStateTransitions.cc
 split src/MMI3GApplication/hb/CHBProxyTrackedRequests.cc
+split src/MMI3GApplication/most/CMostMethodConstructors.cc
+split src/MMI3GApplication/nav/CNavigationMethodConstructors.cc
+split src/MMI3GApplication/telephony/CTelephoneFunctionConstructors.cc
+split src/MMI3GApplication/tuner/CTunerAndMediaMethodConstructors.cc
