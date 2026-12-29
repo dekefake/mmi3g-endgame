@@ -21,7 +21,6 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
     BlockMotion *motion;
     int next;
     int width = decoder->width_in_mbs;
-    short *vector;
     unsigned *data = bits->data;
     unsigned position;
 
@@ -59,9 +58,8 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb)
             deblock->qp = decoder->qp;
         }
         motion = decoder->motion;
-        vector = &decoder->motion->x;
-        *vector = 0;
-        motion->y = 0;
+        motion->mv[0] = 0;
+        motion->mv[1] = 0;
         motion->ref_idx = -1;
         motion->unknown_6 = 0;
         motion->unknown_7 = 0;

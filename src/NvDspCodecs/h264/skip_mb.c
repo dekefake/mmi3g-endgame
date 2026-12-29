@@ -28,10 +28,10 @@ void h264bp_skip_mb(H264Decoder *decoder, MacroblockInfo *mb, int *motion_out, i
     decoder->saved_left_luma_counts[0] = decoder->left_luma_counts;
     decoder->saved_left_chroma_counts[0] = decoder->left_chroma_counts;
     decoder->above_chroma_counts[mb->mb_x] = decoder->chroma_counts[0];
-    vector = &decoder->motion->x;
+    vector = decoder->motion->mv;
     motion = decoder->motion;
     *vector = 0;
-    motion->y = 0;
+    motion->mv[1] = 0;
     motion->ref_idx = -1;
     motion->unknown_7 = 0;
     motion->unknown_6 = 0;
@@ -44,7 +44,7 @@ void h264bp_skip_mb(H264Decoder *decoder, MacroblockInfo *mb, int *motion_out, i
     motion->unknown_7 = reference->marking;
 
     fn_8098ec60(decoder, mb, motion_out, unknown, motion, 0, 4, 0, 1, 255, mode);
-    fn_8098ef40(4, motion->x, 4, motion->y, 0, 0, reference, decoder);
+    fn_8098ef40(4, motion->mv[0], 4, motion->mv[1], 0, 0, reference, decoder);
     h264bp_fill_motion((const int *)motion, motion_out);
     decoder->start_dma(decoder->motion_dma);
 }

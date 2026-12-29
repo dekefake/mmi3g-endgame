@@ -12,8 +12,7 @@ typedef struct CodecTables {
 } CodecTables;
 
 typedef struct BlockMotion {
-    short x;
-    short y;
+    short mv[2];
     signed char ref_idx;
     unsigned char unknown_5;
     unsigned char unknown_6;
