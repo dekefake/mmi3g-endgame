@@ -526,6 +526,7 @@
 809d7e40 420 src/NvDspCodecs/ac3/ac3_parse_header.c .gap=_ac3_parse_header 4.32 -o2 -ml3 -ms2
 809d8260 3f0 src/NvDspCodecs/ac3/ac3_imdct_fft.c .text 4.32 -o2 -ml3
 809d8e04 2 src/NvDspCodecs/drivers/mcbsp_md_init.c .bss
+809d8e60 3e0 src/NvDspCodecs/ac3/ac3_interleave.c .gap=_ac3_interleave 4.32 -o2 -ml3
 809d9240 130 src/NvDspCodecs/ac3/ac3_unpack_mantissas.c .text=_ac3_unpack_mantissas 4.32 -o2 -ml3
 809d9370 134 src/NvDspCodecs/ac3/ac3_unpack_mantissas.c .text=_ac3_decode_channel 4.32 -o2 -ml3
 809d94a4 11c src/NvDspCodecs/ac3/ac3_delta_bit_alloc.c .gap=_ac3_delta_bit_alloc 4.32 -o2 -ml3

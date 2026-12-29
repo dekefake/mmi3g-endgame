@@ -1547,6 +1547,7 @@
 809d8d80 var_809d8d80
 809d8e50 audio_port_is_video
 809d8e58 wmv_dma_channels
+809d8e60 ac3_interleave
 809d9240 ac3_unpack_mantissas
 809d9370 ac3_decode_channel
 809d94a4 ac3_delta_bit_alloc
