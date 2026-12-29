@@ -285,6 +285,7 @@
 807a95ec dts_alloc
 807a9774 dts_reset
 807a97c4 dts_num_alloc
+807a97cc dts_huffman
 807aaa00 dts_clear_history
 807aaa80 testdec_init
 807aab08 testdec_exit

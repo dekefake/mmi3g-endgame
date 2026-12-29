@@ -194,6 +194,29 @@ int dts_num_alloc(void)
     return 16;
 }
 
+int dts_huffman(DtsBits *bits, DtsHuffman *table)
+{
+    int code = 0;
+    int length = 0;
+    int i;
+
+    while (1) {
+        length++;
+        code <<= 1;
+        code |= fn_807d38c4(bits, 1);
+        i = 0;
+        while (table[i].length && table[i].length < length)
+            i++;
+        if (!table[i].length)
+            return 0;
+        while (table[i].length == length) {
+            if (table[i].code == code)
+                return table[i].value;
+            i++;
+        }
+    }
+}
+
 int dts_clear_history(DtsDecoderCore *core)
 {
     DtsFrame *frame = core->frame;

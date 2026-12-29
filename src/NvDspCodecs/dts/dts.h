@@ -114,6 +114,12 @@ typedef struct {
     int history_offset[DTS_CHANNELS];
 } DtsDecoderCore;
 
+typedef struct {
+    int length;
+    int code;
+    int value;
+} DtsHuffman;
+
 extern unsigned fn_807d38c4(DtsBits *bits, unsigned count);
 extern int fn_807d3984(DtsBits *bits);
 extern int fn_807b98cc(DtsDecoderCore *core);
@@ -124,5 +130,6 @@ extern int dts_free(DtsDecoderCore *core, IALG_MemRec *memtab);
 extern int dts_alloc(IALG_MemRec *memtab);
 extern int dts_reset(DtsDecoderCore *core);
 extern int dts_num_alloc(void);
+extern int dts_huffman(DtsBits *bits, DtsHuffman *table);
 
 #endif
