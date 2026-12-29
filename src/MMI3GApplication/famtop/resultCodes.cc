@@ -6,8 +6,7 @@ extern const char sef08[] __asm__("s_099eef08");
 int mapResult(void *self, int v) __asm__("FUN_0923ab3c");
 int mapResult(void *self, int v)
 {
-    int rc = 11;
-    __asm__("" : "+r"(rc));
+    int rc;
     CHBTrace t(&traceB4);
     switch (v) {
     case 0: rc = 0; break;
@@ -22,6 +21,7 @@ int mapResult(void *self, int v)
     case 9: rc = 9; break;
     case 10: rc = 10; break;
     case 11: rc = 11; break;
+    default: rc = 11; break;
     }
     return rc;
 }
