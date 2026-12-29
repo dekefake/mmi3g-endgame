@@ -114,6 +114,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   does not prove hand-written assembly: try the function without `-mi` first. A conditional restore inside the loop is a better sign.
 - CAL and DivX need `4.32 -o2 -ml3`, `frame_pool.c` and `buf_alg.c` also `-mt`, two DivX DMA functions `-o1`. Pointers are read after the `if`/`else`
   that picks a channel, not in the declarations. The blocks of a `switch` come out in reverse source order. A `void *` local stops repeated loads.
+- Registers follow the declaration order of the locals: with 4.32 try reordering them first when only registers differ.
+- `unsigned magnitude = _abs(x)`, tested against zero, gives the extra copy into a predicate register. `next = a; next -= b; next += c;` keeps the order of a sum.
+- Casting a handle to another struct type loses what `-mt` knows about aliases and causes reloads. Kernels need `_nassert`, `MUST_ITERATE` and `UNROLL(4)`.
+- The compiler pads so that function entries and return points do not cross 32 bytes: the place in the file and the image's offset mod 32 matter. WMA: `4.32 -o2 -ml3 -mt`.
 - A function next to one with a 32-byte aligned loop gets `|| nop 1` pads: it matches only with that neighbour in the file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
@@ -160,6 +164,9 @@ Words that differ of the function's length, best draft:
 | `cal_extended_error`, `cal_free`, `cal_alloc`, `cal_set_ports`, `frame_pool_find_free` | 24 of 34, 69 of 144 (alignment loop and a register swap, `cal_alloc` the same), about 65, 16 of 43 |
 | `cal_find_scratch`, `cal_next_command`, `cal_run_commands`, `cal_dequeue_buffers`, `cal_init` | not close; 50 and 60 forms tried for the first two. `cal_process` and `cal_control` are empty |
 | DivX 0x8078f020, 0x809a7ef4, 0x809a8080, 0x809a8174, 0x8078f46c, 0x809c7868, 0x809c8260, 0x807911e0 | table base registers in the VLC loops, schedule, store order; the loop of the last one is not pipelined in the image |
+| `wma_next_offset`, `wma_read_frame_size`, `wma_alg_init`, WMA 0x80752220 | `a10` and `a11` swapped; 5 words of load order; 23 of 176 at the end; 6 words in a struct copy |
+| `wma_set_window_step`, `wma_place_samples`, `wma_control`, `wma_process`, `wma_decoder_reset`, `wma_get_samples`, `wma_decoder_add_packet`, `wma_add_subframe`, `wma_bits_start_packet`, `wma_bits_add_packet` | load order, registers, reloads after stores |
+| WMA 0x8075fb80, 0x8075c660, 0x8075ffc0, 0x80752280, 0x80752de8, 0x80758920, 0x8075f6c0, 0x80752cd4, 0x80754c84, 0x807538a4, 0x8076163c, 0x80760f60, 0x80760dc0, 0x807567f4 | register numbers, block order, loop depth or unrolling |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
 | WMV9 0x80708e44, 0x80724e80, 0x80725744, 0x8070d194, 0x8070d434, 0x809132a0, 0x809147e0, 0x80701c0c, 0x80719c70, 0x807197d8, 0x8072db68, 0x80719e08, 0x8072f4cc, 0x8072dd68, 0x8071a050, 0x8070b708, 0x8070c18c, 0x8070c384, 0x8070c3f0, 0x80719af4 | registers, order or size; retry with the right compiler |
