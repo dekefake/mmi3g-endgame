@@ -37,13 +37,12 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, co
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sDCtrl_PhonebookOpen_callDataComposeFunc(void *gcf, void *req) __asm__("FUN_080b5f8c");
 int sDCtrl_PhonebookOpen_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_080b5ff8");
-int DCtrl_PhonebookOpen_Call(struct DCtrl *d, struct DCtrl_comp *pComp, const char *pAddress,
+int DCtrl_PhonebookOpen_Call(struct DCtrl *const d, struct DCtrl_comp *const comp, const char *pAddress,
                              const char *pService) __asm__("FUN_080b5e40");
 
-int DCtrl_PhonebookOpen_Call(struct DCtrl *d, struct DCtrl_comp *pComp, const char *pAddress,
+int DCtrl_PhonebookOpen_Call(struct DCtrl *const d, struct DCtrl_comp *const comp, const char *pAddress,
                              const char *pService)
 {
-    register struct DCtrl_comp *comp asm("r11") = pComp;
     int ret = 0;
     struct PhonebookOpen_req req;
     struct SysCallResp sc;
@@ -87,7 +86,6 @@ int DCtrl_PhonebookOpen_Call(struct DCtrl *d, struct DCtrl_comp *pComp, const ch
                 ret = SysCallMgr_Send(d->sysCallMgr, &sc, 10);
         }
     }
-    asm ("" : "+r" (ret) : "r" (d));
     return ret;
 }
 
