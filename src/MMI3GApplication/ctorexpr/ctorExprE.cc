@@ -1,5 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 /* asmtree-syms: _ZN21x08e0582c_Td_09a31390D1Ev=0x08077774 _ZN21x08e059e0_Td_09a31390D1Ev=0x08077774 _ZN21x08e05b94_Td_09a31390D1Ev=0x08077774 _ZN21x08e05d48_Td_09a31390D1Ev=0x08077774 _ZN21x08e0b560_Td_09a31390D1Ev=0x08077774 _ZN21x08e0ef58_Td_09a31390D1Ev=0x08077774 _ZN21x08e0f1ec_Td_09a31390D1Ev=0x08077774 _ZN21x08e121f8_Td_09a31390D1Ev=0x08077774 _ZN21x08e19288_Td_09a31390D1Ev=0x08077774 _ZN21x08e4025c_Td_09a31390D1Ev=0x08077774 _ZN21x08e42d04_Td_09a31390D1Ev=0x08077774 _ZN21x08feb76c_Td_09a31390D1Ev=0x08077774 */
+static inline void initPtr(char *p, char *v) { *(char **)p = v; }
+static inline void initInt(char *p, int v) { *(int *)p = v; }
+
 struct Skin {
     virtual int v0();
     virtual int v1();
@@ -77,9 +80,8 @@ void x08dfe434_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08dfe434(char *self) __asm__("FUN_08dfe434");
 void f08dfe434(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08dfe434_d_0985d170;
-    *(char * *)(self + k140) = x08dfe434_d_0985d1f4;
+    initPtr(self + 140, x08dfe434_d_0985d1f4);
     x08dfe434_FUN_0809e644(self + 544);
     x08dfe434_FUN_08c57098(self + 496);
     x08dfe434_FUN_08c57098(self + 448);
@@ -96,9 +98,8 @@ void x08dfebdc_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08dfebdc(char *self) __asm__("FUN_08dfebdc");
 void f08dfebdc(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08dfebdc_d_0985d208;
-    *(char * *)(self + k140) = x08dfebdc_d_0985d28c;
+    initPtr(self + 140, x08dfebdc_d_0985d28c);
     x08dfebdc_FUN_0809b908(self + 448);
     x08dfebdc_FUN_0809b908(self + 380);
     x08dfebdc_FUN_0809cfb4(self + 356);
@@ -113,9 +114,8 @@ void x08dff874_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08dff874(char *self) __asm__("FUN_08dff874");
 void f08dff874(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08dff874_d_0985d428;
-    *(char * *)(self + k140) = x08dff874_d_0985d4ac;
+    initPtr(self + 140, x08dff874_d_0985d4ac);
     x08dff874_FUN_0809cfb4(self + 448);
     x08dff874_FUN_0809b908(self + 380);
     x08dff874_FUN_0809cfb4(self + 356);
@@ -131,9 +131,8 @@ void x08dffdb0_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08dffdb0(char *self) __asm__("FUN_08dffdb0");
 void f08dffdb0(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08dffdb0_d_0985d4c0;
-    *(char * *)(self + k140) = x08dffdb0_d_0985d544;
+    initPtr(self + 140, x08dffdb0_d_0985d544);
     x08dffdb0_FUN_0809cfb4(self + 544);
     x08dffdb0_FUN_0809b908(self + 476);
     x08dffdb0_FUN_08c57098(self + 428);
@@ -151,9 +150,8 @@ void x08e031a4_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e031a4(char *self) __asm__("FUN_08e031a4");
 void f08e031a4(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e031a4_d_0985dd88;
-    *(char * *)(self + k140) = x08e031a4_d_0985de0c;
+    initPtr(self + 140, x08e031a4_d_0985de0c);
     x08e031a4_FUN_08c57098(self + 404);
     x08e031a4_FUN_0809cfb4(self + 380);
     x08e031a4_FUN_0809cfb4(self + 356);
@@ -168,9 +166,8 @@ void x08e03928_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e03928(char *self) __asm__("FUN_08e03928");
 void f08e03928(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e03928_d_0985df50;
-    *(char * *)(self + k140) = x08e03928_d_0985dfd4;
+    initPtr(self + 140, x08e03928_d_0985dfd4);
     x08e03928_FUN_0809b908(self + 448);
     x08e03928_FUN_0809b908(self + 380);
     x08e03928_FUN_0809cfb4(self + 356);
@@ -185,9 +182,8 @@ void x08e03f60_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e03f60(char *self) __asm__("FUN_08e03f60");
 void f08e03f60(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e03f60_d_0985e080;
-    *(char * *)(self + k140) = x08e03f60_d_0985e104;
+    initPtr(self + 140, x08e03f60_d_0985e104);
     x08e03f60_FUN_08c57098(self + 404);
     x08e03f60_FUN_0809cfb4(self + 380);
     x08e03f60_FUN_0809cfb4(self + 356);
@@ -322,9 +318,8 @@ void x08e08084_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e08084(char *self) __asm__("FUN_08e08084");
 void f08e08084(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e08084_d_0985ef3c;
-    *(char * *)(self + k140) = x08e08084_d_0985efc0;
+    initPtr(self + 140, x08e08084_d_0985efc0);
     x08e08084_FUN_0809cfb4(self + 540);
     x08e08084_FUN_0809b908(self + 472);
     x08e08084_FUN_0809b908(self + 404);
@@ -341,9 +336,8 @@ void x08e08818_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e08818(char *self) __asm__("FUN_08e08818");
 void f08e08818(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e08818_d_0985efd4;
-    *(char * *)(self + k140) = x08e08818_d_0985f058;
+    initPtr(self + 140, x08e08818_d_0985f058);
     x08e08818_FUN_0809b908(self + 664);
     x08e08818_FUN_0809cfb4(self + 640);
     x08e08818_FUN_0809cfb4(self + 616);
@@ -366,9 +360,8 @@ void x08e096f8_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e096f8(char *self) __asm__("FUN_08e096f8");
 void f08e096f8(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e096f8_d_0985f06c;
-    *(char * *)(self + k140) = x08e096f8_d_0985f0f0;
+    initPtr(self + 140, x08e096f8_d_0985f0f0);
     x08e096f8_FUN_0809cfb4(self + 428);
     x08e096f8_FUN_0809cfb4(self + 404);
     x08e096f8_FUN_0809cfb4(self + 380);
@@ -384,9 +377,8 @@ void x08e0a2b0_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e0a2b0(char *self) __asm__("FUN_08e0a2b0");
 void f08e0a2b0(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e0a2b0_d_0985f1f4;
-    *(char * *)(self + k140) = x08e0a2b0_d_0985f278;
+    initPtr(self + 140, x08e0a2b0_d_0985f278);
     x08e0a2b0_FUN_0809b908(self + 644);
     x08e0a2b0_FUN_0809cfb4(self + 620);
     x08e0a2b0_FUN_0809cfb4(self + 596);
@@ -411,9 +403,8 @@ void x08e0a994_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e0a994(char *self) __asm__("FUN_08e0a994");
 void f08e0a994(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e0a994_d_0985f28c;
-    *(char * *)(self + k140) = x08e0a994_d_0985f310;
+    initPtr(self + 140, x08e0a994_d_0985f310);
     x08e0a994_FUN_0809b908(self + 644);
     x08e0a994_FUN_0809cfb4(self + 620);
     x08e0a994_FUN_0809cfb4(self + 596);
@@ -438,9 +429,8 @@ void x08e0b3bc_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e0b3bc(char *self) __asm__("FUN_08e0b3bc");
 void f08e0b3bc(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e0b3bc_d_0985f414;
-    *(char * *)(self + k140) = x08e0b3bc_d_0985f498;
+    initPtr(self + 140, x08e0b3bc_d_0985f498);
     x08e0b3bc_FUN_0809b908(self + 428);
     x08e0b3bc_FUN_0809cfb4(self + 404);
     x08e0b3bc_FUN_0809cfb4(self + 380);
@@ -491,9 +481,8 @@ void x08e0ba38_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e0ba38(char *self) __asm__("FUN_08e0ba38");
 void f08e0ba38(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e0ba38_d_0985f59c;
-    *(char * *)(self + k140) = x08e0ba38_d_0985f620;
+    initPtr(self + 140, x08e0ba38_d_0985f620);
     x08e0ba38_FUN_0809b908(self + 520);
     x08e0ba38_FUN_0809cfb4(self + 496);
     x08e0ba38_FUN_0809b908(self + 428);
@@ -511,9 +500,8 @@ void x08e0c10c_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e0c10c(char *self) __asm__("FUN_08e0c10c");
 void f08e0c10c(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e0c10c_d_0985f6cc;
-    *(char * *)(self + k140) = x08e0c10c_d_0985f750;
+    initPtr(self + 140, x08e0c10c_d_0985f750);
     x08e0c10c_FUN_0809cfb4(self + 496);
     x08e0c10c_FUN_0809b908(self + 428);
     x08e0c10c_FUN_0809cfb4(self + 404);
@@ -529,9 +517,8 @@ void x08e0c4e0_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e0c4e0(char *self) __asm__("FUN_08e0c4e0");
 void f08e0c4e0(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e0c4e0_d_0985f764;
-    *(char * *)(self + k140) = x08e0c4e0_d_0985f7e8;
+    initPtr(self + 140, x08e0c4e0_d_0985f7e8);
     x08e0c4e0_FUN_0809cfb4(self + 428);
     x08e0c4e0_FUN_0809cfb4(self + 404);
     x08e0c4e0_FUN_0809cfb4(self + 380);
@@ -546,9 +533,8 @@ void x08e0c8b8_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e0c8b8(char *self) __asm__("FUN_08e0c8b8");
 void f08e0c8b8(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e0c8b8_d_0985f7fc;
-    *(char * *)(self + k140) = x08e0c8b8_d_0985f880;
+    initPtr(self + 140, x08e0c8b8_d_0985f880);
     x08e0c8b8_FUN_0809cfb4(self + 500);
     x08e0c8b8_FUN_0809cfb4(self + 476);
     x08e0c8b8_FUN_0809cfb4(self + 452);
@@ -566,9 +552,8 @@ void x08e0ce00_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e0ce00(char *self) __asm__("FUN_08e0ce00");
 void f08e0ce00(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e0ce00_d_0985f894;
-    *(char * *)(self + k140) = x08e0ce00_d_0985f918;
+    initPtr(self + 140, x08e0ce00_d_0985f918);
     x08e0ce00_FUN_0809cfb4(self + 404);
     x08e0ce00_FUN_0809cfb4(self + 380);
     x08e0ce00_FUN_0809cfb4(self + 356);
@@ -583,9 +568,8 @@ void x08e0d164_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e0d164(char *self) __asm__("FUN_08e0d164");
 void f08e0d164(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e0d164_d_0985f92c;
-    *(char * *)(self + k140) = x08e0d164_d_0985f9b0;
+    initPtr(self + 140, x08e0d164_d_0985f9b0);
     x08e0d164_FUN_0809b908(self + 544);
     x08e0d164_FUN_0809cfb4(self + 520);
     x08e0d164_FUN_0809b908(self + 452);
@@ -604,9 +588,8 @@ void x08e0d614_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e0d614(char *self) __asm__("FUN_08e0d614");
 void f08e0d614(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e0d614_d_0985f9c4;
-    *(char * *)(self + k140) = x08e0d614_d_0985fa48;
+    initPtr(self + 140, x08e0d614_d_0985fa48);
     x08e0d614_FUN_0809b908(self + 452);
     x08e0d614_FUN_0809cfb4(self + 428);
     x08e0d614_FUN_0809cfb4(self + 404);
@@ -699,9 +682,8 @@ void x08e0feb4_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e0feb4(char *self) __asm__("FUN_08e0feb4");
 void f08e0feb4(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e0feb4_d_0985fffc;
-    *(char * *)(self + k140) = x08e0feb4_d_09860080;
+    initPtr(self + 140, x08e0feb4_d_09860080);
     x08e0feb4_FUN_0809b908(self + 500);
     x08e0feb4_FUN_0809cfb4(self + 476);
     x08e0feb4_FUN_0809cfb4(self + 452);
@@ -719,9 +701,8 @@ void x08e10458_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e10458(char *self) __asm__("FUN_08e10458");
 void f08e10458(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e10458_d_09860094;
-    *(char * *)(self + k140) = x08e10458_d_09860118;
+    initPtr(self + 140, x08e10458_d_09860118);
     x08e10458_FUN_0809cfb4(self + 452);
     x08e10458_FUN_0809cfb4(self + 428);
     x08e10458_FUN_0809cfb4(self + 404);
@@ -738,9 +719,8 @@ void x08e108c8_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e108c8(char *self) __asm__("FUN_08e108c8");
 void f08e108c8(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e108c8_d_0986012c;
-    *(char * *)(self + k140) = x08e108c8_d_098601b0;
+    initPtr(self + 140, x08e108c8_d_098601b0);
     x08e108c8_FUN_0809cfb4(self + 472);
     x08e108c8_FUN_0809b908(self + 404);
     x08e108c8_FUN_0809cfb4(self + 380);
@@ -756,9 +736,8 @@ void x08e10bec_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e10bec(char *self) __asm__("FUN_08e10bec");
 void f08e10bec(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e10bec_d_098601c4;
-    *(char * *)(self + k140) = x08e10bec_d_09860248;
+    initPtr(self + 140, x08e10bec_d_09860248);
     x08e10bec_FUN_0809cfb4(self + 448);
     x08e10bec_FUN_0809b908(self + 380);
     x08e10bec_FUN_0809cfb4(self + 356);
@@ -773,9 +752,8 @@ void x08e114dc_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e114dc(char *self) __asm__("FUN_08e114dc");
 void f08e114dc(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e114dc_d_0986038c;
-    *(char * *)(self + k140) = x08e114dc_d_09860410;
+    initPtr(self + 140, x08e114dc_d_09860410);
     x08e114dc_FUN_0809b908(self + 496);
     x08e114dc_FUN_0809b908(self + 428);
     x08e114dc_FUN_0809cfb4(self + 404);
@@ -846,9 +824,8 @@ void x08e1297c_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e1297c(char *self) __asm__("FUN_08e1297c");
 void f08e1297c(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e1297c_d_098606dc;
-    *(char * *)(self + k140) = x08e1297c_d_09860760;
+    initPtr(self + 140, x08e1297c_d_09860760);
     x08e1297c_FUN_0809cfb4(self + 476);
     x08e1297c_FUN_08c57098(self + 428);
     x08e1297c_FUN_08c57098(self + 380);
@@ -864,9 +841,8 @@ void x08e137b8_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e137b8(char *self) __asm__("FUN_08e137b8");
 void f08e137b8(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e137b8_d_098609ec;
-    *(char * *)(self + k140) = x08e137b8_d_09860a70;
+    initPtr(self + 140, x08e137b8_d_09860a70);
     x08e137b8_FUN_0809b908(self + 544);
     x08e137b8_FUN_0809cfb4(self + 520);
     x08e137b8_FUN_0809b908(self + 452);
@@ -885,9 +861,8 @@ void x08e15260_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e15260(char *self) __asm__("FUN_08e15260");
 void f08e15260(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e15260_d_09860dd4;
-    *(char * *)(self + k140) = x08e15260_d_09860e58;
+    initPtr(self + 140, x08e15260_d_09860e58);
     x08e15260_FUN_0809b908(self + 612);
     x08e15260_FUN_0809cfb4(self + 588);
     x08e15260_FUN_0809b908(self + 520);
@@ -907,9 +882,8 @@ void x08e15c54_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e15c54(char *self) __asm__("FUN_08e15c54");
 void f08e15c54(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e15c54_d_09860ee4;
-    *(char * *)(self + k140) = x08e15c54_d_09860f68;
+    initPtr(self + 140, x08e15c54_d_09860f68);
     x08e15c54_FUN_0809b908(self + 524);
     x08e15c54_FUN_0809cfb4(self + 500);
     x08e15c54_FUN_0809cfb4(self + 476);
@@ -928,9 +902,8 @@ void x08e17948_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e17948(char *self) __asm__("FUN_08e17948");
 void f08e17948(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e17948_d_0986128c;
-    *(char * *)(self + k140) = x08e17948_d_09861310;
+    initPtr(self + 140, x08e17948_d_09861310);
     x08e17948_FUN_0809cfb4(self + 500);
     x08e17948_FUN_0809cfb4(self + 476);
     x08e17948_FUN_0809cfb4(self + 452);
@@ -949,9 +922,8 @@ void x08e18c7c_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e18c7c(char *self) __asm__("FUN_08e18c7c");
 void f08e18c7c(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e18c7c_d_098616ec;
-    *(char * *)(self + k140) = x08e18c7c_d_09861770;
+    initPtr(self + 140, x08e18c7c_d_09861770);
     x08e18c7c_FUN_0809cfb4(self + 452);
     x08e18c7c_FUN_08c57098(self + 404);
     x08e18c7c_FUN_0809cfb4(self + 380);
@@ -967,9 +939,8 @@ void x08e19030_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e19030(char *self) __asm__("FUN_08e19030");
 void f08e19030(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e19030_d_09861784;
-    *(char * *)(self + k140) = x08e19030_d_09861808;
+    initPtr(self + 140, x08e19030_d_09861808);
     x08e19030_FUN_0809cfb4(self + 452);
     x08e19030_FUN_08c57098(self + 404);
     x08e19030_FUN_0809cfb4(self + 380);
@@ -1028,9 +999,8 @@ void x08e1a1f8_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e1a1f8(char *self) __asm__("FUN_08e1a1f8");
 void f08e1a1f8(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e1a1f8_d_09861ad4;
-    *(char * *)(self + k140) = x08e1a1f8_d_09861b58;
+    initPtr(self + 140, x08e1a1f8_d_09861b58);
     x08e1a1f8_FUN_0809b908(self + 472);
     x08e1a1f8_FUN_0809b908(self + 404);
     x08e1a1f8_FUN_0809cfb4(self + 380);
@@ -1046,9 +1016,8 @@ void x08e1a6e4_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e1a6e4(char *self) __asm__("FUN_08e1a6e4");
 void f08e1a6e4(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e1a6e4_d_09861be4;
-    *(char * *)(self + k140) = x08e1a6e4_d_09861c68;
+    initPtr(self + 140, x08e1a6e4_d_09861c68);
     x08e1a6e4_FUN_0809cfb4(self + 516);
     x08e1a6e4_FUN_0809cfb4(self + 492);
     x08e1a6e4_FUN_0809b908(self + 424);
@@ -1064,9 +1033,8 @@ void x08e1ab48_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e1ab48(char *self) __asm__("FUN_08e1ab48");
 void f08e1ab48(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e1ab48_d_09861cf4;
-    *(char * *)(self + k140) = x08e1ab48_d_09861d78;
+    initPtr(self + 140, x08e1ab48_d_09861d78);
     x08e1ab48_FUN_0809cfb4(self + 540);
     x08e1ab48_FUN_0809cfb4(self + 516);
     x08e1ab48_FUN_0809cfb4(self + 492);
@@ -1083,9 +1051,8 @@ void x08e3fd18_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e3fd18(char *self) __asm__("FUN_08e3fd18");
 void f08e3fd18(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e3fd18_d_0986afe0;
-    *(char * *)(self + k140) = x08e3fd18_d_0986b064;
+    initPtr(self + 140, x08e3fd18_d_0986b064);
     x08e3fd18_FUN_0809b908(self + 404);
     x08e3fd18_FUN_0809cfb4(self + 380);
     x08e3fd18_FUN_0809cfb4(self + 356);
@@ -1140,9 +1107,8 @@ void x08e4063c_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e4063c(char *self) __asm__("FUN_08e4063c");
 void f08e4063c(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e4063c_d_0986b188;
-    *(char * *)(self + k140) = x08e4063c_d_0986b20c;
+    initPtr(self + 140, x08e4063c_d_0986b20c);
     x08e4063c_FUN_0809b908(self + 404);
     x08e4063c_FUN_0809cfb4(self + 380);
     x08e4063c_FUN_0809cfb4(self + 356);
@@ -1157,9 +1123,8 @@ void x08e40ca8_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e40ca8(char *self) __asm__("FUN_08e40ca8");
 void f08e40ca8(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e40ca8_d_0986b2b8;
-    *(char * *)(self + k140) = x08e40ca8_d_0986b33c;
+    initPtr(self + 140, x08e40ca8_d_0986b33c);
     x08e40ca8_FUN_0809b908(self + 452);
     x08e40ca8_FUN_0809cfb4(self + 428);
     x08e40ca8_FUN_0809cfb4(self + 404);
@@ -1175,9 +1140,8 @@ void x08e411b4_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e411b4(char *self) __asm__("FUN_08e411b4");
 void f08e411b4(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e411b4_d_0986b350;
-    *(char * *)(self + k140) = x08e411b4_d_0986b3d4;
+    initPtr(self + 140, x08e411b4_d_0986b3d4);
     x08e411b4_FUN_0809cfb4(self + 404);
     x08e411b4_FUN_0809cfb4(self + 380);
     x08e411b4_FUN_0809cfb4(self + 356);
@@ -1192,9 +1156,8 @@ void x08e415f4_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e415f4(char *self) __asm__("FUN_08e415f4");
 void f08e415f4(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e415f4_d_0986b3e8;
-    *(char * *)(self + k140) = x08e415f4_d_0986b46c;
+    initPtr(self + 140, x08e415f4_d_0986b46c);
     x08e415f4_FUN_0809cfb4(self + 496);
     x08e415f4_FUN_0809cfb4(self + 472);
     x08e415f4_FUN_0809b908(self + 404);
@@ -1210,9 +1173,8 @@ void x08e41ac4_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08e41ac4(char *self) __asm__("FUN_08e41ac4");
 void f08e41ac4(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08e41ac4_d_0986b480;
-    *(char * *)(self + k140) = x08e41ac4_d_0986b504;
+    initPtr(self + 140, x08e41ac4_d_0986b504);
     x08e41ac4_FUN_0809cfb4(self + 404);
     x08e41ac4_FUN_0809cfb4(self + 380);
     x08e41ac4_FUN_0809cfb4(self + 356);
@@ -1842,16 +1804,16 @@ void f08f6ba00(char *self)
     x08f6ba00_FUN_08f663c4(self + 80);
     x08f6ba00_FUN_08f6f5c0(self + 548);
     x08f6ba00_FUN_08f66aa0(self + 596);
-    { register int k __asm__("r0") = 888; *(char * *)(self + k) = x08f6ba00_d_09a31390; }
-    { register int k __asm__("r0") = 892; *(char * *)(self + k) = x08f6ba00_d_09a31390; }
-    { register int k __asm__("r0") = 896; *(char * *)(self + k) = x08f6ba00_d_09a31390; }
-    { register int k __asm__("r0") = 900; *(char * *)(self + k) = x08f6ba00_d_09a31390; }
-    { register int k __asm__("r0") = 904; *(char * *)(self + k) = x08f6ba00_d_09a31390; }
-    { register int k __asm__("r0") = 908; *(char * *)(self + k) = x08f6ba00_d_09a31390; }
-    { register int k __asm__("r0") = 912; *(char * *)(self + k) = x08f6ba00_d_09a31390; }
-    { register int k __asm__("r0") = 916; *(char * *)(self + k) = x08f6ba00_d_09a31390; }
+    initPtr(self + 888, x08f6ba00_d_09a31390);
+    initPtr(self + 892, x08f6ba00_d_09a31390);
+    initPtr(self + 896, x08f6ba00_d_09a31390);
+    initPtr(self + 900, x08f6ba00_d_09a31390);
+    initPtr(self + 904, x08f6ba00_d_09a31390);
+    initPtr(self + 908, x08f6ba00_d_09a31390);
+    initPtr(self + 912, x08f6ba00_d_09a31390);
+    initPtr(self + 916, x08f6ba00_d_09a31390);
     x08f6ba00_FUN_08f66838(self + 928);
-    { register int k __asm__("r0") = 1020; *(char * *)(self + k) = x08f6ba00_d_09a31390; }
+    initPtr(self + 1020, x08f6ba00_d_09a31390);
 }
 
 void x08f7faa0_FUN_0898cdd0(char *) __asm__("FUN_0898cdd0");
@@ -1882,7 +1844,7 @@ void f08fb08d0(char *self)
     x08fb08d0_FUN_0806f134(self, x08fb08d0_s_09951df8, 57);
     *(char **)(self + 0) = x08fb08d0_d_09951cfc;
     x08fb08d0_FUN_08f6e750(self + 112);
-    { register int k __asm__("r0") = 136; *(char * *)(self + k) = x08fb08d0_d_09a31390; }
+    initPtr(self + 136, x08fb08d0_d_09a31390);
     x08fb08d0_FUN_08f6ed60(self + 140);
     x08fb08d0_FUN_08fafdc4(self + 152);
     x08fb08d0_FUN_08fafdc4(self + 168);
@@ -1901,7 +1863,7 @@ void f08fb08d0(char *self)
     *(int *)(self + 304) = 0;
     *(int *)(self + 308) = 0;
     *(int *)(self + 312) = 0;
-    { register int k __asm__("r0") = 316; *(int *)(self + k) = 0; }
+    initInt(self + 316, 0);
 }
 
 extern char x08fe418c_d_09970e60[] __asm__("d_09970e60");
@@ -2207,9 +2169,8 @@ void x08fea838_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08fea838(char *self) __asm__("FUN_08fea838");
 void f08fea838(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08fea838_d_09972e50;
-    *(char * *)(self + k140) = x08fea838_d_09972ed4;
+    initPtr(self + 140, x08fea838_d_09972ed4);
     x08fea838_FUN_0809cfb4(self + 452);
     x08fea838_FUN_0809cfb4(self + 428);
     x08fea838_FUN_0809cfb4(self + 404);
@@ -2226,9 +2187,8 @@ void x08fead98_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08fead98(char *self) __asm__("FUN_08fead98");
 void f08fead98(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08fead98_d_09973000;
-    *(char * *)(self + k140) = x08fead98_d_09973084;
+    initPtr(self + 140, x08fead98_d_09973084);
     x08fead98_FUN_0809b908(self + 404);
     x08fead98_FUN_0809cfb4(self + 380);
     x08fead98_FUN_0809cfb4(self + 356);
@@ -2245,9 +2205,8 @@ void x08feb0bc_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08feb0bc(char *self) __asm__("FUN_08feb0bc");
 void f08feb0bc(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08feb0bc_d_09973098;
-    *(char * *)(self + k140) = x08feb0bc_d_0997311c;
+    initPtr(self + 140, x08feb0bc_d_0997311c);
     x08feb0bc_FUN_0809e644(self + 540);
     x08feb0bc_FUN_0809e644(self + 520);
     x08feb0bc_FUN_0809b908(self + 452);
@@ -2310,9 +2269,8 @@ void x08febe04_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08febe04(char *self) __asm__("FUN_08febe04");
 void f08febe04(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08febe04_d_09973310;
-    *(char * *)(self + k140) = x08febe04_d_09973394;
+    initPtr(self + 140, x08febe04_d_09973394);
     x08febe04_FUN_0809cfb4(self + 516);
     x08febe04_FUN_0809cfb4(self + 492);
     x08febe04_FUN_0809b908(self + 424);
@@ -2328,9 +2286,8 @@ void x08fec3bc_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08fec3bc(char *self) __asm__("FUN_08fec3bc");
 void f08fec3bc(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08fec3bc_d_099734c0;
-    *(char * *)(self + k140) = x08fec3bc_d_09973544;
+    initPtr(self + 140, x08fec3bc_d_09973544);
     x08fec3bc_FUN_0809b908(self + 404);
     x08fec3bc_FUN_0809cfb4(self + 380);
     x08fec3bc_FUN_0809cfb4(self + 356);
@@ -2345,9 +2302,8 @@ void x08fec66c_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08fec66c(char *self) __asm__("FUN_08fec66c");
 void f08fec66c(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08fec66c_d_09973558;
-    *(char * *)(self + k140) = x08fec66c_d_099735dc;
+    initPtr(self + 140, x08fec66c_d_099735dc);
     x08fec66c_FUN_0809b908(self + 404);
     x08fec66c_FUN_0809cfb4(self + 380);
     x08fec66c_FUN_0809cfb4(self + 356);
@@ -2363,9 +2319,8 @@ void x08feccc8_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08feccc8(char *self) __asm__("FUN_08feccc8");
 void f08feccc8(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08feccc8_d_09973668;
-    *(char * *)(self + k140) = x08feccc8_d_099736ec;
+    initPtr(self + 140, x08feccc8_d_099736ec);
     x08feccc8_FUN_08c586c4(self + 496);
     x08feccc8_FUN_0809b908(self + 428);
     x08feccc8_FUN_0809cfb4(self + 404);
@@ -2382,9 +2337,8 @@ void x08fed0b4_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08fed0b4(char *self) __asm__("FUN_08fed0b4");
 void f08fed0b4(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08fed0b4_d_09973700;
-    *(char * *)(self + k140) = x08fed0b4_d_09973784;
+    initPtr(self + 140, x08fed0b4_d_09973784);
     x08fed0b4_FUN_0809cfb4(self + 420);
     x08fed0b4_FUN_0809cfb4(self + 396);
     x08fed0b4_FUN_0809e644(self + 376);
@@ -2401,9 +2355,8 @@ void x08fedff4_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08fedff4(char *self) __asm__("FUN_08fedff4");
 void f08fedff4(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08fedff4_d_09973998;
-    *(char * *)(self + k140) = x08fedff4_d_09973a1c;
+    initPtr(self + 140, x08fedff4_d_09973a1c);
     x08fedff4_FUN_08c57098(self + 472);
     x08fedff4_FUN_0809b908(self + 404);
     x08fedff4_FUN_0809cfb4(self + 380);
@@ -2419,9 +2372,8 @@ void x08fee2e8_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f08fee2e8(char *self) __asm__("FUN_08fee2e8");
 void f08fee2e8(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x08fee2e8_d_09973a30;
-    *(char * *)(self + k140) = x08fee2e8_d_09973ab4;
+    initPtr(self + 140, x08fee2e8_d_09973ab4);
     x08fee2e8_FUN_0809cfb4(self + 448);
     x08fee2e8_FUN_0809cfb4(self + 424);
     x08fee2e8_FUN_0809b908(self + 356);

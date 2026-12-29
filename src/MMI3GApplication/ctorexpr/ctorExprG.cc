@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 /* asmtree-syms: _ZN21x0903fbec_Td_09a31390D1Ev=0x08077774 */
+static inline void initPtr(char *p, char *v) { *(char **)p = v; }
+
 struct Skin {
     virtual int v0();
     virtual int v1();
@@ -76,9 +78,8 @@ void x090155ec_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f090155ec(char *self) __asm__("FUN_090155ec");
 void f090155ec(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x090155ec_d_0997aa54;
-    *(char * *)(self + k140) = x090155ec_d_0997aad8;
+    initPtr(self + 140, x090155ec_d_0997aad8);
     x090155ec_FUN_0809cfb4(self + 536);
     x090155ec_FUN_0809e644(self + 516);
     x090155ec_FUN_0809e644(self + 496);
@@ -1159,9 +1160,8 @@ void x0904d28c_FUN_080ab768(char *) __asm__("FUN_080ab768");
 void f0904d28c(char *self) __asm__("FUN_0904d28c");
 void f0904d28c(char *self)
 {
-    register int k140 __asm__("r0") = 140;
     *(char **)(self + 0) = x0904d28c_d_09985418;
-    *(char * *)(self + k140) = x0904d28c_d_0998549c;
+    initPtr(self + 140, x0904d28c_d_0998549c);
     x0904d28c_FUN_0809cfb4(self + 492);
     x0904d28c_FUN_0809cfb4(self + 468);
     x0904d28c_FUN_0809b908(self + 400);
