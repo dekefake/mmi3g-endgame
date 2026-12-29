@@ -165,12 +165,18 @@ int CInGps::openDevice(int fd0, int flags)
     return fd;
 }
 
+static inline int isClosed(int fd)
+{
+    if (fd == -1)
+        return 1;
+    return 0;
+}
+
 int CInGps::reopen(int fd, int flags)
 {
-    register int f __asm__ ("r5") = fd;
-    if (f == -1) {
+    if (isClosed(fd)) {
         CInGpsCfg *c = (CInGpsCfg *)&m0;
-        fd = openDevice(f, flags);
+        fd = openDevice(fd, flags);
         if (fd == -1 && ++c->mReopens == 10) {
             CTrace::instance();
             CTrace::point(0x578, 14);

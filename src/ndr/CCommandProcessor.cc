@@ -365,9 +365,8 @@ int CCommandProcessor::processGroup(int *t)
         CConfigLogger::print("ERROR ! processGroup: id: 0x%lx not found\n", t[1]);
         debugErr("CCommandProcessor: processGroup failed with unknown id (%08x)\n", t[1]);
     } else {
-        int i = 0;
         count = 0;
-        for (; i < t[2]; i++) {
+        for (int i = 0; i < t[2]; i++) {
             CIOSObject *m = root->member(t[4 + i]);
             if (m->cast(&errorObjectClass) != 0) {
                 strcat(missing, " 0x");
@@ -383,7 +382,6 @@ int CCommandProcessor::processGroup(int *t)
         CConfigLogger::print("processGroup, id: 0x%lx, %d elements\n", t[1], count);
         if (t[2] != count)
             CConfigLogger::print("ERROR: processGroup, id: 0x%lx, unknown ids: %s\n", t[1], missing);
-        __asm__("" : : "r"(i));
     }
     return count;
 }
