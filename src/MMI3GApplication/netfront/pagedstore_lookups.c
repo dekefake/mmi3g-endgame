@@ -156,8 +156,24 @@ int corePoolField(DirectPool *pool, int ref)
     return rec->field[2];
 }
 
+typedef struct DomEntryTable {
+    char pad_0[136];
+    int entries[1];
+} DomEntryTable;
+
+typedef struct DomEntryHolder {
+    DomEntryTable *table;
+} DomEntryHolder;
+
+int domGetIndexedEntry(DomEntryHolder *holder, int index) __asm__("FUN_08a36f94");
+
 int corePoolFieldB(DirectPool *pool, int ref)
 {
     PoolRecord *rec = (PoolRecord *)(pageAt(pool, ref) + pool->bias);
     return rec->field[1];
+}
+
+int domGetIndexedEntry(DomEntryHolder *holder, int index)
+{
+    return holder->table->entries[index];
 }

@@ -229,7 +229,36 @@ int coreTestFlagB(FlagRecord *rec)
     return rec->word[2] & 2;
 }
 
+typedef struct DomTargetInfo {
+    int pad_0[2];
+    int value;
+} DomTargetInfo;
+
+typedef struct DomFrameInfo {
+    char pad_0[1260];
+    DomTargetInfo *target;
+} DomFrameInfo;
+
+typedef struct DomWindowNode {
+    char pad_0[44];
+    DomFrameInfo *frame;
+} DomWindowNode;
+
+int domGetFrameTargetValue(DomWindowNode *node) __asm__("FUN_08b2ae5c");
+
 int coreTestFlagC(FlagRecord *rec)
 {
     return rec->word[2] & 4;
+}
+
+int domGetFrameTargetValue(DomWindowNode *node)
+{
+    int value = 0;
+    DomFrameInfo *frame = node->frame;
+    if (frame != 0) {
+        DomTargetInfo *target = frame->target;
+        if (target != 0)
+            value = target->value;
+    }
+    return value;
 }
