@@ -17,6 +17,7 @@
 8077d874 968 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_process
 80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
 807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
+807aefc0 96c src/NvDspCodecs/dtcp/most_frames.c .text -o2 --symdebug:none
 807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text
 807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text
 807c57c0 660 src/NvDspCodecs/drivers/board.c .text

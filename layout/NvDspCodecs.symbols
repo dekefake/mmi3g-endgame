@@ -184,6 +184,14 @@
 807aedcc mcbsp_md_delete_chan
 807aee9c mcbsp_md_submit_chan
 807aef5c mcbsp_md_unbind_dev
+807aefc0 most_split_stereo
+807af040 most_split_surround
+807af27c most_copy_stereo
+807af3d0 most_stereo_byte
+807af418 most_copy_surround
+807af560 most_surround_byte
+807af5a4 most_pack_frames
+807af92c most_unpack_frames
 807b0620 h264bpdec_init
 807b0798 h264bpdec_exit
 807b0800 h264bpdec_setup

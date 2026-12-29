@@ -139,6 +139,19 @@ typedef struct {
     unsigned short type;
 } DtcpCommand;
 
+typedef struct {
+    unsigned char *surround_high;
+    unsigned char *surround_low;
+    short *surround;
+    unsigned char *stereo_1_high;
+    unsigned char *stereo_1_low;
+    short *stereo_1;
+    unsigned char *stereo_2_high;
+    unsigned char *stereo_2_low;
+    short *stereo_2;
+    short *frames;
+} MostOutput;
+
 extern Dtcp dtcp_object;
 
 #endif
