@@ -7,10 +7,6 @@
 #define READ_UE_AT() h264bp_read_exp_golomb(&decoder->bits->position, 0, &position, EXP_GOLOMB_UE, position, data)
 #define READ_SE_AT() h264bp_read_exp_golomb(&decoder->bits->position, 0, &position, EXP_GOLOMB_SE, position, data)
 
-int h264bp_dec_ref_pic_marking(H264Decoder *decoder);
-int h264bp_ref_list_reordering(H264Decoder *decoder, int list);
-void h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb);
-void h264bp_decode_p_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb);
 unsigned char fn_8092b018(unsigned value);
 void fn_8092a520(H264Decoder *decoder, PictureParameterSet *pps, SliceHeader *slice);
 void fn_80929c40(H264Decoder *decoder);

@@ -75,7 +75,10 @@ typedef struct PictureBuffer {
     unsigned char picture_type;
     unsigned char unknown_49;
 #else
-    unsigned char unknown_21[15];
+    unsigned char unknown_21;
+    unsigned char unknown_22;
+    unsigned char unknown_23[9];
+    int pic_num;
     int frame_num;
     unsigned char unknown_34[12];
     unsigned char picture_type;

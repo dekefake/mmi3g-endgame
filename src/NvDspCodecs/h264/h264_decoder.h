@@ -131,12 +131,10 @@ struct H264Decoder {
     int unknown_9c;
     unsigned char unknown_a0[24];
     const struct CodecTables *tables;
-    int chroma_counts;
-    unsigned char unknown_c0[4];
-    int saved_left_luma_counts;
-    unsigned char unknown_c8[4];
-    int saved_left_chroma_counts;
-    unsigned char unknown_d0[20];
+    int chroma_counts[2];
+    int saved_left_luma_counts[2];
+    int saved_left_chroma_counts[2];
+    unsigned char unknown_d4[16];
     int batch_index;
     unsigned char unknown_e8[16];
     void (*start_dma)(void *handle);
@@ -169,8 +167,7 @@ struct H264Decoder {
     struct MacroblockInfo *mb_infos;
     unsigned char unknown_2a8[72];
     struct BlockMotion *batch_motion;
-    void *intra_modes;
-    void *coded_flags;
+    void *intra_modes[2];
     unsigned char unknown_2fc[100];
     SeiState *sei;
     unsigned char pic_struct;
