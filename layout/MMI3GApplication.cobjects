@@ -12459,6 +12459,7 @@ split src/MMI3GApplication/addressbook/CAddressbookCommandHandlerFunctions.cc
 split src/MMI3GApplication/addressbook/CAddressbookEntryFunctions.cc
 split src/MMI3GApplication/addressbook/CAddressbookPresCtrl.cc
 split src/MMI3GApplication/audio/CAmpLCFunctions.cc
+split src/MMI3GApplication/audio/CAmpLC_statusMute.cc
 split src/MMI3GApplication/audio/CAudioMixerFunctions.cc
 split src/MMI3GApplication/audio/CAudioMngPersistenceFunctions.cc
 split src/MMI3GApplication/audio/CAudioSettings.cc
