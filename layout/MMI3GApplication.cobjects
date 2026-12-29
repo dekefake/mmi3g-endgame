@@ -104,7 +104,15 @@ split src/MMI3GApplication/netfront/page_events.c
 split src/MMI3GApplication/netfront/dom_pool.c
 split src/MMI3GApplication/netfront/css_consume.c
 split src/MMI3GApplication/leaf/os/oslift_nd.c
-split src/MMI3GApplication/leaf/os/oslift_nd_nosib.c
+split src/MMI3GApplication/netfront/page_nav_actions.c
+split src/MMI3GApplication/netfront/control_events.c
+split src/MMI3GApplication/netfront/dom_match_filter.c
+split src/MMI3GApplication/netfront/buffer_alloc_mode.c
+split src/MMI3GApplication/hydra/CGnSystemClock.cc
+split src/MMI3GApplication/hydra/CGHydraHelpers.cc
+split src/MMI3GApplication/nav/coordinateDistanceX.cc
+split src/MMI3GApplication/lwt/lwtLitHelpers.cc
+split src/MMI3GApplication/isdb/CISLitCheck.cc
 split src/MMI3GApplication/leaf/os/oslift_nofp.c
 split src/MMI3GApplication/leaf/os/oslift_nosib.c
 split src/MMI3GApplication/leaf/os/oslift_nosib_cse.c
