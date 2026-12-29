@@ -4,7 +4,27 @@
 80785704 120 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text:_audio_decoder_flush
 80785824 328 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text:_audio_encoder_collect_input
 807864dc 9e8 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text:_codec_output_audio
+8078b9e0 3638 src/NvDspCodecs/transfer/NvTransferSchedulerChannel.c .text
 80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
+80794b20 2970 src/NvDspCodecs/transfer/NvTransferScheduler.c .text
+8079c260 25d8 src/NvDspCodecs/md5/md5.c .text
+8079e840 2388 src/NvDspCodecs/mixer/av_mixer.c .text
+807a5e40 34 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_host_interrupt
+807a5e74 5c src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_alloc
+807a5ed0 60 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_free
+807a68d8 4 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_fn_807a68d8
+807a68dc d8 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_nv_mem_alloc
+807a69b4 120 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_nv_mem_calloc
+807a6ad4 bc src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_nv_mem_free
+807a6b90 2c src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_nv_memset
+807a6bbc 328 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_memtab_alloc
+807a6ee4 178 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_memtab_free
+807a705c d4 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_codec_slot_find_free
+807a7130 68 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_codec_slot_register
+807a7198 a4 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_codec_slot_unregister
+807a723c 68 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_codec_slot_lookup
+807a72a4 2dc src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_codec_init_by_type
+807a7580 2dc src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_codec_exit_by_type
 807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
 807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text
 807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text
@@ -16,17 +36,28 @@
 807c6254 f4 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_finish
 807c6348 50 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_hook_interrupts
 807c63a0 54c src/NvDspCodecs/drivers/mcasp_codec_md.c .text --mem_model:code=far
+807cf800 1bc src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .text
+807d0280 190 src/NvDspCodecs/transfer/NvTransferSchedulerSem.c .text
 807d2720 e8 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text
 8081be40 100 src/NvDspCodecs/drivers/mcasp_md.c .far --mem_model:code=far
+8081bf44 4 src/NvDspCodecs/mixer/av_mixer.c .far
 8081c430 e0 src/NvDspCodecs/drivers/mcbsp_md.c .far
 8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far
 8081cc7c 4 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .far
 8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
+8081cfa0 40 src/NvDspCodecs/md5/md5.c .far
 8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
+8085cbb0 40 src/NvDspCodecs/md5/md5.c .const
 8085cca8 18 src/NvDspCodecs/drivers/mcasp_md.c .const --mem_model:code=far
 8085ccc0 18 src/NvDspCodecs/drivers/mcbsp_md.c .const
+8085cd28 12b6 src/NvDspCodecs/transfer/NvTransferSchedulerChannel.c .const
+8085e4d5 42c src/NvDspCodecs/transfer/NvTransferScheduler.c .const
+8085ebdf 23a src/NvDspCodecs/monitor/NvModule_Monitor.c .const
 8085ee19 1e8 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .const
+8085f231 d5 src/NvDspCodecs/transfer/NvTransferSchedulerSem.c .const
 8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const
+8085f492 51 src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .const
+8085f56b 3f src/NvDspCodecs/mixer/av_mixer.c .const
 808929e8 38 src/NvDspCodecs/drivers/mcbsp_md.c .cinit
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far

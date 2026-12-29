@@ -93,7 +93,7 @@ int pci_transfer_finish(void)
 
 int pci_transfer_hook_interrupts(void *arg)
 {
-    fn_807c3d6c(EVENT_MASTER_OK, fn_807967b4, arg);
-    fn_807c3d6c(EVENT_MASTER_ABORT, fn_8079682c, arg);
+    fn_807c3d6c(EVENT_MASTER_OK, transfer_scheduler_transfer_done, arg);
+    fn_807c3d6c(EVENT_MASTER_ABORT, transfer_scheduler_transfer_error, arg);
     return 1;
 }

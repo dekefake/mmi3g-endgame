@@ -27,8 +27,8 @@ extern void fn_807c3d6c(int event, void (*handler)(), void *arg);
 extern void fn_807c3dec(int event);
 extern void fn_807c3e24(int event);
 extern void fn_807c3e5c(int event);
-extern void fn_807967b4();
-extern void fn_8079682c();
+extern void transfer_scheduler_transfer_done();
+extern void transfer_scheduler_transfer_error();
 
 extern int pci_read_word_start(unsigned pci_address);
 extern int pci_write_word_start(unsigned pci_address, unsigned value);

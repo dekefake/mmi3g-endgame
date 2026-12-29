@@ -231,8 +231,8 @@ extern int transfer_channel_read(TransferChannel *channel, void *data, U32 size)
 extern int transfer_channel_bytes_available(TransferChannel *channel, U32 *bytes);
 extern int transfer_channel_request(TransferChannel *channel, U32 size, U32 ticks);
 extern int transfer_channel_flush(TransferChannel *channel);
-extern int fn_8078dac0(TransferChannel *channel, U32 *bytes);
-extern int fn_8078dcdc(TransferChannel *channel, U32 size);
+extern int transfer_channel_space_available(TransferChannel *channel, U32 *bytes);
+extern int transfer_channel_request_space(TransferChannel *channel, U32 size);
 
 extern int fn_80774800(AudioChannel *channel, int enable);
 extern void fn_80774bdc(void *to, const void *from, U32 samples, float step);
@@ -248,8 +248,8 @@ extern void fn_8077a890(AudioChannel **channels, U32 count);
 extern int fn_8077acec(AudioChannel *channel);
 extern void fn_807996ac(void *input, U32 size, void *output, U32 *produced, SampleRateConverter *converter);
 
-extern int fn_807a014c(Codec *codec);
-extern int fn_807a073c(Codec *codec);
+extern int av_audio_flush(Codec *codec);
+extern int av_video_flush(Codec *codec);
 extern void fn_807a08c8(Codec *codec, int value);
 extern void fn_807a0940(Codec *codec, int value);
 extern int fn_807b3a68(void);

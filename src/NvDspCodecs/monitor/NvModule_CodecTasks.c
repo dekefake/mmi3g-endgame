@@ -160,7 +160,7 @@ void audio_decoder_task(Codec *codec)
                 fn_80774f40(codec->outputs[i], buffer);
             }
             codec_stream_reset(codec);
-            fn_807a014c(codec);
+            av_audio_flush(codec);
             codec_send_reply(codec, REPLY_FINISHED, 0, 0);
             CODEC_COMMAND(codec, 8);
             codec->state = CODEC_STATE_IDLE;
@@ -324,7 +324,7 @@ void audio_decoder_flush(Codec *codec)
         fn_8077a890(codec->outputs, codec->output_count);
     transfer_channel_flush(codec->channel);
     codec_stream_reset(codec);
-    fn_807a014c(codec);
+    av_audio_flush(codec);
 }
 
 int audio_encoder_collect_input(Codec *codec)
@@ -428,7 +428,7 @@ void audio_encoder_task(Codec *codec)
             }
         }
 
-        fn_8078dac0(codec->channel, &available);
+        transfer_channel_space_available(codec->channel, &available);
         size = available < codec->output_bytes + 16 ? available : codec->output_bytes + 16;
         if (size > codec->threshold || (codec->end_of_stream == 1 && size > 16)) {
             size -= 16;
@@ -462,7 +462,7 @@ void audio_encoder_task(Codec *codec)
 
         if (codec->end_of_stream == 1 && codec->bytes_left == 0 && codec->output_bytes == 0) {
             if (!finished) {
-                fn_8078dac0(codec->channel, &available);
+                transfer_channel_space_available(codec->channel, &available);
                 if (available >= 8) {
                     header[0] = PACKET_END;
                     header[1] = 0;
@@ -481,9 +481,9 @@ void audio_encoder_task(Codec *codec)
             }
         }
 
-        fn_8078dac0(codec->channel, &available);
+        transfer_channel_space_available(codec->channel, &available);
         if (available <= codec->threshold)
-            fn_8078dcdc(codec->channel, codec->threshold);
+            transfer_channel_request_space(codec->channel, codec->threshold);
     }
 }
 
@@ -649,7 +649,7 @@ void video_decoder_task(Codec *codec)
                     codec->end_of_stream = 0;
                     fn_807a0940(codec, 1);
                     codec_stream_reset(codec);
-                    fn_807a073c(codec);
+                    av_video_flush(codec);
                     codec_send_reply(codec, REPLY_FINISHED, 0, 0);
                     codec->state = CODEC_STATE_IDLE;
                     CODEC_COMMAND(codec, 8);
@@ -679,7 +679,7 @@ void video_decoder_task(Codec *codec)
                     codec->unknown_354 = 1;
                     transfer_channel_flush(codec->channel);
                     codec_stream_reset(codec);
-                    fn_807a073c(codec);
+                    av_video_flush(codec);
                     mixer->video_flushed = 1;
                     SEM_post(mixer->semaphore);
                     codec->state = CODEC_STATE_FLUSHED;
@@ -695,7 +695,7 @@ void video_decoder_task(Codec *codec)
                 case CODEC_STATE_FLUSHED:
                     transfer_channel_flush(codec->channel);
                     codec_stream_reset(codec);
-                    fn_807a073c(codec);
+                    av_video_flush(codec);
                     codec_send_reply(codec, REPLY_STOPPED, 0, 0);
                     codec->state = CODEC_STATE_IDLE;
                     break;

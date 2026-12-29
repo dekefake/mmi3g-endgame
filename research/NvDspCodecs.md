@@ -52,6 +52,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - A braced `if`/`else` body ends with a debug boundary (`nop 2` before the branch); an unbraced one has the branch in the delay slots.
   Statements from one macro have no boundary between them. `x = x ^ 1` matches where `x ^= 1` does not. Register fields are written
   `(x & ~mask) | ((value << shift) & mask)`.
+- Signedness steers registers through the whole function, its callers included: when only a few registers are swapped, try `int` against
+  `unsigned` on locals and parameters first.
+- Nested `if` differs from `a && b`. `a = b = x` loads the value once, two statements load it twice. A stray `nop 1` after a store at the end of a
+  block marks a loop boundary, for example `do { ... } while (0)` over several lines.
 
 ### Parked
 
