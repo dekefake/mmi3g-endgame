@@ -33,10 +33,7 @@ public:
 extern const CHBTraceInfo cDSIServiceAdapterConnectTrace __asm__("d_09cf6058");
 
 void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
-int initializeCDSIServiceAdapterConstructor(int, int) __asm__("FUN_086fec44");
 void append(CDsiInitObj *, CDSIServiceAdapter *) __asm__("FUN_086ff2d4");
-
-int dsiObjectGet() __asm__("FUN_086fef38");
 
 void CDSIServiceAdapter::connect()
 {
@@ -49,9 +46,4 @@ void CDSIServiceAdapter::connect()
         m_44->vf08();
     if (m_44->get36() != 1)
         hbAssertFailed(713, "CDSIServiceAdapter.cpp");
-}
-
-int dsiObjectGet()
-{
-    return initializeCDSIServiceAdapterConstructor(0, 65535);
 }
