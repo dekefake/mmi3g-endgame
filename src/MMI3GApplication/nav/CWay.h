@@ -101,6 +101,7 @@ public:
     void setInfo(const CWayData *way) __asm__("FUN_08228540");
     void setLength(int length, int direction) __asm__("FUN_0822868c");
     void setId(int id) __asm__("FUN_0822871c");
+    void setKind(int kind) __asm__("FUN_082286e8");
 
 private:
     int m_trip;

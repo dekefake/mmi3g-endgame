@@ -11,7 +11,10 @@ struct SGrmNewWay {
 };
 
 struct SGrmDestinationInfo {
-    int m_info[4];
+    int m_time;
+    short m_timeZone;
+    int m_length;
+    int m_lengthFormat;
 };
 
 class CHRITemporaryNode;
@@ -26,6 +29,7 @@ public:
     int fetchUpdate() __asm__("FUN_08203ecc");
     void setNewNode(const SGrmNewWay *way, const CHRITemporaryNode &node) __asm__("FUN_08204068");
     void setLeftSegment(int isGuided, int isLeft) __asm__("FUN_082040a4");
+    int fetchLeftSegment(int *isGuided, int *isLeft) __asm__("FUN_082040bc");
     void setSegments(int first, int last) __asm__("FUN_08203f08");
     int fetchTourChanges(int *hriChange, int *mrdChange) __asm__("FUN_08203f54");
 
@@ -42,6 +46,8 @@ private:
     int m_68[75];
     int m_lastSegment;
     int m_firstSegment;
+    int m_isLeft;
+    int m_isGuided;
 };
 
 #endif
