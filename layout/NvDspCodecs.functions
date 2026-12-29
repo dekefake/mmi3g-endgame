@@ -137,7 +137,7 @@
 80745750 ec src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745750 -o2 --symdebug:none
 8074583c f8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074583c -o2 --symdebug:none
 80745934 124 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80745934 -o2 --symdebug:none
-80745a58 48 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80745a58 -o2 --symdebug:none
+80745a58 48 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745a58 -o2 --symdebug:none
 80745aa0 2d4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80745aa0 -o2 --symdebug:none
 80745d74 dc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745d74 -o2 --symdebug:none
 80745e50 c8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745e50 -o2 --symdebug:none

@@ -67,14 +67,15 @@ void fn_807444a4(unsigned int handle, Session *session, const Received *command,
 
 int fn_807445e0(unsigned int handle, Session *session, const Received *command)
 {
-    int header = session->unknown_20[0];
+    unsigned int header = session->unknown_20[0];
     int size = session->unknown_20[2];
     int found = -1;
     int i;
+    int state;
     int valid;
     Words3 words;
-    Packed8 a;
-    Packed8 b;
+    DeviceId a;
+    DeviceId b;
 
     fn_80746d44(handle, session->timer_0, session);
     if (session->unknown_140) {
@@ -90,32 +91,35 @@ int fn_807445e0(unsigned int handle, Session *session, const Received *command)
             event_functions[handle](handle, 101, session->id, 0);
         }
         if (!session->unknown_140) event_functions[handle](handle, 102, session->id, 0);
-        return 9;
-    }
-    fn_80746d44(handle, session->timer_3, session);
-    fn_8073bf00(handle, (header >> 8) & 0xffff, size, &valid);
-    event_functions[handle](handle, 98, session->id, 0);
-    b = *(Packed8 *)&session->device;
-    for (i = 0; i < var_807fdfc0[handle].count; i++) {
-        a = *(Packed8 *)&var_807fdfc0[handle].blocks[i];
-        if (compare_ids(*(DeviceId *)&b, *(DeviceId *)&a) == 0) {
-            found = i;
-            break;
+        state = 9;
+    } else {
+        fn_80746d44(handle, session->timer_3, session);
+        fn_8073bf00(handle, (header >> 20) & 0xf, size, &valid);
+        event_functions[handle](handle, 98, session->id, 0);
+        b = session->device;
+        for (i = 0; i < var_807fdfc0[handle].count; i++) {
+            _mem8(&a) = _mem8(&var_807fdfc0[handle].blocks[i]);
+            if (compare_ids(b, a) == 0) {
+                found = i;
+                break;
+            }
+        }
+        if (found == -1) {
+            *(Packed8 *)&var_807fdfc0[handle].blocks[var_807fdfc0[handle].count] = *(Packed8 *)&b;
+            var_807fdfc0[handle].count++;
+        }
+        if (valid) {
+            event_functions[handle](handle, 103, session->id, 0);
+            session->unknown_130[0] = 0;
+            session->unknown_130[2] = valid;
+            fn_80745080(handle, session, command);
+            state = 11;
+        } else {
+            event_functions[handle](handle, 57, session->id, 0);
+            state = 13;
         }
     }
-    if (found == -1) {
-        *(Packed8 *)&var_807fdfc0[handle].blocks[var_807fdfc0[handle].count] = b;
-        var_807fdfc0[handle].count++;
-    }
-    if (valid) {
-        event_functions[handle](handle, 103, session->id, 0);
-        session->unknown_130[0] = 0;
-        session->unknown_130[2] = valid;
-        fn_80745080(handle, session, command);
-        return 11;
-    }
-    event_functions[handle](handle, 57, session->id, 0);
-    return 13;
+    return state;
 }
 
 void fn_80744a50(unsigned int handle, Session *session, const Received *command)
@@ -323,9 +327,9 @@ void fn_80745934(unsigned int handle, Words5 *random)
 void fn_80745a58(unsigned int handle, Nonce *nonce)
 {
     Words5 hash;
-
     fn_80745934(handle, &hash);
-    *nonce = *(Nonce *)&hash.w[1];
+    _mem8(&nonce->w[0]) = _mem8(&hash.w[1]);
+    _mem8(&nonce->w[2]) = _mem8(&hash.w[3]);
 }
 
 int fn_80745aa0(unsigned int handle, Session *session, const Received *command)
@@ -523,6 +527,7 @@ int fn_807468e0(unsigned int handle, Session *session, const Received *command)
 {
     int header = session->unknown_20[0];
     int size = session->unknown_20[2];
+    int state;
     int i;
     int valid;
     unsigned int flags;
@@ -559,21 +564,24 @@ int fn_807468e0(unsigned int handle, Session *session, const Received *command)
     }
     if (session->unknown_140) {
         fn_80747060(handle, var_807fd340[handle].unknown_24, TIMER_1, session);
-        return 8;
+        state = 8;
+    } else {
+        fn_80746d44(handle, session->timer_3, session);
+        event_functions[handle](handle, 102, session->id, 0);
+        fn_8073bf00(handle, (header >> 20) & 0xf, size, &valid);
+        event_functions[handle](handle, 98, session->id, 0);
+        if (valid) {
+            event_functions[handle](handle, 103, session->id, 0);
+            session->unknown_130[0] = 0;
+            session->unknown_130[2] = valid;
+            fn_80745080(handle, session, command);
+            state = 11;
+        } else {
+            event_functions[handle](handle, 57, session->id, session->unknown_1d8);
+            state = 13;
+        }
     }
-    fn_80746d44(handle, session->timer_3, session);
-    event_functions[handle](handle, 102, session->id, 0);
-    fn_8073bf00(handle, (header >> 8) & 0xffff, size, &valid);
-    event_functions[handle](handle, 98, session->id, 0);
-    if (valid) {
-        event_functions[handle](handle, 103, session->id, 0);
-        session->unknown_130[0] = 0;
-        session->unknown_130[2] = valid;
-        fn_80745080(handle, session, command);
-        return 11;
-    }
-    event_functions[handle](handle, 57, session->id, session->unknown_1d8);
-    return 13;
+    return state;
 }
 
 int fn_80746d44(unsigned int handle, int timer, Session *session)
@@ -722,19 +730,20 @@ void fn_8074757c(unsigned int handle, QueueCallback callback)
 Session *fn_8074758c(unsigned int handle, int id)
 {
     int i;
-    Session *session = 0;
+    Session *session = sessions[handle];
+    Session *result = 0;
 
     for (i = 0; i < SESSIONS; i++) {
-        if (sessions[handle][i].unknown_10c == 1) {
-            session = sessions[handle] + i;
-            session->unknown_114 = i;
-            session->id = id;
-            session->unknown_10c = 2;
-            session->unknown_130[1] = 0;
+        if (session[i].unknown_10c == 1) {
+            session[i].unknown_10c = 2;
+            session[i].unknown_114 = i;
+            session[i].id = id;
+            session[i].unknown_130[1] = 0;
+            result = &session[i];
             break;
         }
     }
-    return session;
+    return result;
 }
 
 int fn_80747640(unsigned int handle, int id)
