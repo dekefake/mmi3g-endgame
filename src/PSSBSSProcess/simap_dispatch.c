@@ -40,7 +40,9 @@ void simap_event(void *p) __asm__("FUN_0821127c");
 int simap_disconnect(struct simap *p) __asm__("FUN_0821129c");
 void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 int bt_chCredit(void *c, unsigned char n) __asm__("FUN_081f4234");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("__movstrSI12_i4");
+struct simap_save {
+    int w[3];
+};
 void simap_dispatch(struct simap_q *q, struct simap_qEv *m) __asm__("FUN_08211884");
 
 void simap_dispatch(struct simap_q *q, struct simap_qEv *m)
@@ -149,19 +151,16 @@ void simap_dispatch(struct simap_q *q, struct simap_qEv *m)
         }
         break;
     case 6: {
-        register char *(*cpy)(char *d, const char *s) __asm__("r3") = StarRec_PAL_strcpy;
-
         q->f3b4 = 20;
         q->f298 = m->value;
         q->f12e = 0;
-        cpy(save, (char *)&p->f474);
+        *(struct simap_save *)save = *(struct simap_save *)&p->f474;
         if (m->status == 0)
             p->f474 = 4;
         else
             p->f474 = 5;
         simap_notify(p);
-        cpy = StarRec_PAL_strcpy;
-        cpy((char *)&p->f474, save);
+        *(struct simap_save *)&p->f474 = *(struct simap_save *)save;
     }
         break;
     }

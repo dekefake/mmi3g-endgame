@@ -21,7 +21,9 @@ struct AC75 {
 };
 
 void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("__movstrSI12_i4");
+struct AC75Name {
+    int w[3];
+};
 void AC75_GetParam(struct AC75 *d, unsigned int type, struct GPhoneParam *p) __asm__("FUN_0816813c");
 
 void AC75_GetParam(struct AC75 *d, unsigned int type, struct GPhoneParam *p)
@@ -30,11 +32,7 @@ void AC75_GetParam(struct AC75 *d, unsigned int type, struct GPhoneParam *p)
     p->type = type;
     switch (type) {
     case 4:
-        {
-            register char *(*f)(char *, const char *) __asm__("r3") = StarRec_PAL_strcpy;
-            f((char *)&p->val, d->name);
-        }
-        __asm__ volatile ("");
+        *(struct AC75Name *)&p->val = *(struct AC75Name *)d->name;
         break;
     case 16:
         p->val = d->f254;

@@ -34,7 +34,10 @@ void obex_chPump(struct obex *o)
 
     if (c->flags & 8) {
         c->flags &= ~8;
-        { register unsigned char op __asm__("r5") = (c->flags & 1) ? c->f22 : c->f21; r = obex_xfer(o, op); }
+        if (c->flags & 1)
+            r = obex_xfer(o, c->f22);
+        else
+            r = obex_xfer(o, c->f21);
         if (r != 2 && r != 0)
             obex_chClose(c);
         return;

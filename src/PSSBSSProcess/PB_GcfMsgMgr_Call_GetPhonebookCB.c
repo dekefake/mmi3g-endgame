@@ -93,13 +93,12 @@ static int sPhonebook_GetPhonebook(struct Phonebook *pb, int storage, int start,
     } else {
         ret = sPhonebook_GetSortId(pb, pb->profile, &sortId);
         if (ret == 1) {
-            if (start > end) {
-                __asm__ volatile ("");
-                from = end - 1;
-                to = start - 1;
-            } else {
+            if (start <= end) {
                 from = start - 1;
                 to = end - 1;
+            } else {
+                from = end - 1;
+                to = start - 1;
             }
             h = &pb->storages[storage].handle;
             if (*h == -1)
