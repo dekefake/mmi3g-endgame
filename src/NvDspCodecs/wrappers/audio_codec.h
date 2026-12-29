@@ -19,7 +19,7 @@
 
 typedef struct {
     int unknown_0;
-    int bit_rate;
+    unsigned bitrate;
     int sample_rate;
     unsigned short channels;
     unsigned short bits;

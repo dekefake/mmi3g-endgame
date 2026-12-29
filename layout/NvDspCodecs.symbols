@@ -37,8 +37,12 @@
 80774404 mpeg2_alg_deactivate
 80774408 mpeg2_alg_activate
 807747ec fn_807747ec
+80774800 fn_80774800
+807749a8 fn_807749a8
 80779f48 fn_80779f48
 8077a600 fn_8077a600
+8077acec fn_8077acec
+8077ae50 fn_8077ae50
 8077b178 dtcp_log
 8077b3d8 dtcp_send_message
 8077b844 dtcp_handle_message
@@ -269,6 +273,7 @@
 807c09fc heartbeat_message_handler
 807c0c3c debug_status_init
 807c0cd4 debug_status_flush
+807c0cfc fn_807c0cfc
 807c0f5c debug_status_update
 807c1240 debug_event_send
 807c12c0 heartbeat_reset
@@ -621,11 +626,13 @@
 807d9c40 _trunc
 807d9c60 clamped_norm
 8081bf20 mcasp_md_fxns
+8081c1a0 var_8081c1a0
 8081c4f8 mcbsp_md_fxns
 8081c80c var_8081c80c
 8081c850 var_8081c850
 8081cd84 var_8081cd84
 8081cf84 mcasp_codec_md_fxns
+8081d2d0 var_8081d2d0
 80894730 ac_low_motion_intra_vlc_stages
 80895560 ac_low_motion_inter_vlc_stages
 8089a4f0 ac_high_motion_intra_vlc_stages
@@ -815,6 +822,7 @@
 80979cf8 PRD_tick
 80979d24 PRD_start
 80979d88 PRD_stop
+8097a260 fn_8097a260
 8097a56c ATM_setu
 8097a620 KNL_start
 8097a7c0 LOG_event
@@ -827,6 +835,7 @@
 8097aca0 HWI_disable
 8097acb8 HWI_enable
 8097accc HWI_restore
+8097ad80 fn_8097ad80
 8097ae80 IOM_mdNotImpl
 8097c440 h264mp_cabac_bypass
 8097c540 h264mp_cabac_decode_bins
@@ -951,6 +960,7 @@
 809d2c60 h264mp_update_qp
 809d6120 c_int00
 809d6920 ac3dec_decode_frame
+809d7420 var_809d7420
 809d8c98 heap_system
 809d8c9c heap_internal
 809d8ca0 heap_mixer

@@ -4,7 +4,11 @@
 807b4700 1450 src/NvDspCodecs/wrappers/mp4vdec_wrapper.c .text
 807b6ec0 12ec src/NvDspCodecs/wrappers/divxvdec_wrapper.c .text
 807ba5c0 11bc src/NvDspCodecs/wrappers/aaclcdec_wrapper.c .text
-807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text
+807bb780 194 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .text:_sbcenc_init
+807bb914 6c src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .text:_sbcenc_exit
+807bb980 888 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .text:_sbcenc_setup
+807bc208 2d8 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .text:_sbcenc_create
+807bc4e0 200 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .text:_sbcenc_delete
 807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text
 807bd9e0 1078 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .text
 807c57c0 660 src/NvDspCodecs/drivers/board.c .text
@@ -23,6 +27,7 @@
 8081c430 e0 src/NvDspCodecs/drivers/mcbsp_md.c .far
 8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far
 8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
+8085ae38 2e3 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .const
 8085b698 289 src/NvDspCodecs/wrappers/aaclcdec_wrapper.c .const
 8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
 8085c9e4 5d src/NvDspCodecs/wrappers/divxvdec_wrapper.c .const

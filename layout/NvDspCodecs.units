@@ -258,9 +258,6 @@
 8085ac38 140 src/NvDspCodecs/wrappers/mp3enc_delete_memtab.c
 8085ad78 bd src/NvDspCodecs/wrappers/mp3enc_wrapper_strings.c
 8085ae35 3 src/NvDspCodecs/bios/abort_msg_format.c
-8085ae38 140 src/NvDspCodecs/wrappers/sbcenc_setup_memtab.c
-8085af78 140 src/NvDspCodecs/wrappers/sbcenc_delete_memtab.c
-8085b0b8 63 src/NvDspCodecs/wrappers/sbcenc_wrapper_strings.c
 8085b120 c src/NvDspCodecs/ac3/ac3dec_sample_rates.c
 8085b168 140 src/NvDspCodecs/wrappers/ac3dec_setup_memtab.c
 8085b2a8 140 src/NvDspCodecs/wrappers/ac3dec_delete_memtab.c

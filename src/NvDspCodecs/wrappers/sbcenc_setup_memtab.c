@@ -1,7 +1,0 @@
-const struct {
-    unsigned int size;
-    unsigned int alignment;
-    unsigned int space;
-    unsigned int attrs;
-    void *base;
-} sbcenc_setup_memtab[16] = { { 0 } };
