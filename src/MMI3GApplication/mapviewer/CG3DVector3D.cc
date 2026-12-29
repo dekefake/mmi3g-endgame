@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-builtin-fabsf -fno-builtin-sqrtf -fno-implicit-templates -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-builtin -fno-implicit-templates -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __fpscr_values=0x09a61230 fabsf=0x08049f68 sqrtf=0x08049788 __movstrSI12_i4=0x0804d180 */
 #include "CG3DVector3D.h"
 

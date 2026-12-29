@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin-strlen -fno-unit-at-a-time -Isrc/MMI3GApplication/navcore/tmc */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-unit-at-a-time -Isrc/MMI3GApplication/navcore/tmc */
 /* asmtree-syms: strlen=0x0804cc08 .rodata=0x09427f28 */
 #include "tmcLocations.h"
 #include "tmcData.h"

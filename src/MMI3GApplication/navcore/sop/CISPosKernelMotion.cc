@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-defer-pop -fno-builtin-fabsf */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-defer-pop -fno-builtin */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 __sdivsi3_i4=0x08048e3c fabsf=0x08049f68 __fpscr_values=0x09a61230 */
 #include "CSopTask.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-builtin-memset -fno-rerun-cse-after-loop -fno-defer-pop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-builtin -fno-rerun-cse-after-loop -fno-defer-pop */
 /* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc __divdi3_i4=0x0804ab70 __sdivsi3_i4=0x08048e3c */
 #include "kdvWay.h"
 
