@@ -1,4 +1,3 @@
-
 extern unsigned int crcTable[256] __asm__("d_08074ed8");
 unsigned int crc32(const char *p, unsigned int n) __asm__("FUN_0806a670");
 
