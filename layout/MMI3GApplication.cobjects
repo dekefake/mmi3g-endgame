@@ -9405,10 +9405,10 @@ split src/MMI3GApplication/mapviewer/CGMapViewCommands_region.cc
 split src/MMI3GApplication/mapviewer/CGMapViewCommands_viewport.cc
 split src/MMI3GApplication/mapviewer/CGMapViewCommands_routeBrowser.cc
 split src/MMI3GApplication/mapviewer/CGMapViewCommands_configuration.cc
-split src/MMI3GApplication/mapviewer/CGPRFEngineStaticInit.cc
+split src/MMI3GApplication/mapviewer/CGPRFEngineStaticInit.cc .bss=09d0b728 .ctors=09a2c78c .dtors=09a2f590
 split src/MMI3GApplication/mapviewer/CGGlobeRendererStaticInit.cc
 split src/MMI3GApplication/mapviewer/CGTileStaticInit.cc
-split src/MMI3GApplication/mapviewer/CG25DRenderer2StaticInit.cc
+split src/MMI3GApplication/mapviewer/CG25DRenderer2StaticInit.cc .bss=09d8a160 .ctors=09a2da04 .dtors=09a3071c
 split src/MMI3GApplication/mapviewer/CGMapTransitionProfileLinear_dtor.cc
 split src/MMI3GApplication/mapviewer/CGMapRouteScroller.cc
 split src/MMI3GApplication/mapviewer/CGMapNameIcon.cc
