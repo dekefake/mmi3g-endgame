@@ -90,5 +90,5 @@ int sPCtrl_SimServiceOpen_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_SimServiceOpen_respDataDecompFunc(), function call PCtrl_GetSimServiceResultID() failed.");
     }
-return ret;
+    return ret;
 }

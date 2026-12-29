@@ -135,7 +135,7 @@ int sPCtrl_PhoneSelectModel_callDataComposeFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(req->owner,
             "sPCtrl_PhoneSelectModel_callDataComposeFunc(), function call GCFStruct_AppendIntFV(version) failed.");
     }
-return ret;
+    return ret;
 }
 
 int sPCtrl_PhoneSelectModel_respDataDecompFunc(void *gcf, void *pData)
@@ -162,5 +162,5 @@ int sPCtrl_PhoneSelectModel_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_PhoneSelectModel_respDataDecompFunc(), function call PCtrl_GetPhoneResultID() failed.");
     }
-return ret;
+    return ret;
 }

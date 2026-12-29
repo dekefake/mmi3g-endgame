@@ -31,5 +31,5 @@ int sPB_DAClose_respDataDecompFunc(void *pRespGCFStruct, void *pData)
         CDispatcher_SendError2Router(pResp->owner,
             "sPB_DAClose_respDataDecompFunc(), function call PB_DataAccessResultID() failed.");
     }
-return ret;
+    return ret;
 }

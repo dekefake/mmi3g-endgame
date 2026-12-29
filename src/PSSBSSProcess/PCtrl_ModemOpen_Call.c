@@ -192,7 +192,7 @@ int sPCtrl_ModemOpen_callDataComposeFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(req->owner,
             "sPCtrl_ModemOpen_callDataComposeFunc(), function call GCFStruct_AppendStringFV(read_call_name) failed.");
     }
-return ret;
+    return ret;
 }
 
 int sPCtrl_ModemOpen_respDataDecompFunc(void *gcf, void *pData)
@@ -219,5 +219,5 @@ int sPCtrl_ModemOpen_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_ModemOpen_respDataDecompFunc(), function call PCtrl_GetModemResultID() failed.");
     }
-return ret;
+    return ret;
 }

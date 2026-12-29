@@ -113,5 +113,5 @@ int sPCtrl_PhoneClose_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_PhoneClose_respDataDecompFunc(), function call PCtrl_GetPhoneResultID() failed.");
     }
-return ret;
+    return ret;
 }

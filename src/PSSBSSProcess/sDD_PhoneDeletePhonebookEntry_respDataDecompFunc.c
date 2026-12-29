@@ -37,5 +37,5 @@ int sDD_PhoneDeletePhonebookEntry_respDataDecompFunc(void *pRespGCFStruct, void 
         CDispatcher_SendError2Router(pResp->inst->owner,
             "sDD_PhoneDeletePhonebookEntry_respDataDecompFunc(), DD_PhoneResultID() failed.");
     }
-return ret;
+    return ret;
 }

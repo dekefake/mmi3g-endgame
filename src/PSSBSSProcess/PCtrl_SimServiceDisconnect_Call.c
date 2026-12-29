@@ -96,5 +96,5 @@ int sPCtrl_SIMServiceDisconnect_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_SIMServiceDisconnect_respDataDecompFunc(), function call PCtrl_GetSIMServiceResultID() failed.");
     }
-return ret;
+    return ret;
 }

@@ -50,7 +50,7 @@ int sMCtrl_BssAvrcpConnect_callDataComposeFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(req->owner,
             "sMCtrl_BssAvrcpConnect_callDataComposeFunc(), function call GCFStruct_AppendStringFV(localChannelRole) failed.");
     }
-return ret;
+    return ret;
 }
 
 int sMCtrl_BssAvrcpConnect_respDataDecompFunc(void *gcf, void *pData)

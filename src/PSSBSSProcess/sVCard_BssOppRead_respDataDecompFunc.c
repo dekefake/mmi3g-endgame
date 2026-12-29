@@ -66,5 +66,5 @@ int sVCard_BssOppRead_respDataDecompFunc(void *pRespGCFStruct, void *pData)
             }
         }
     }
-return ret;
+    return ret;
 }

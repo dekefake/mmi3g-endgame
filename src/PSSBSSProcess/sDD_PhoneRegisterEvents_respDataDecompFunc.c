@@ -37,5 +37,5 @@ int sDD_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, void *pData
         CDispatcher_SendError2Router(pResp->inst->owner,
             "sDD_PhoneRegisterEvents_respDataDecompFunc(), DD_PhoneResultID() failed.");
     }
-return ret;
+    return ret;
 }

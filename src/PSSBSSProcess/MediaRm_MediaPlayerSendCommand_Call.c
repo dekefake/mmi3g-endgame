@@ -112,7 +112,7 @@ int sMediaRm_MediaPlayerSendCommand_callDataCompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(req->owner,
             "sMediaRm_MediaPlayerSendCommand_callDataCompFunc(), GCFStruct_AppendStringFV(media_command) failed.");
     }
-return ret;
+    return ret;
 }
 
 int sMediaRm_MediaPlayerSendCommand_respDataDecompFunc(void *gcf, void *pData)
@@ -135,7 +135,7 @@ int sMediaRm_MediaPlayerSendCommand_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sMediaRm_MediaPlayerSendCommand_respDataDecompFunc(), function call MediaRm_MediaPlayerResultID() failed.");
     }
-return ret;
+    return ret;
 }
 
 int MediaRm_MediaPlayerSetEventDestination_Call(struct MediaRm *m)
@@ -223,5 +223,5 @@ int sMediaRm_MediaPlayerSetEventDestination_respDataDecompFunc(void *gcf, void *
         CDispatcher_SendError2Router(resp->owner,
             "sMediaRm_MediaPlayerSetEventDestination_respDataDecompFunc(), function call MediaRm_MediaPlayerResultID() failed.");
     }
-return ret;
+    return ret;
 }

@@ -52,5 +52,5 @@ int sPB_DataBasePluginExec_respDataDecompFunc(struct PB_gcf *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sPB_DataBasePluginExec_respDataDecompFunc(), function call GCFStrArray_AddGcfFvStringList() failed.");
     }
-return ret;
+    return ret;
 }

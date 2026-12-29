@@ -117,7 +117,7 @@ int sMediaPlayer_BssAvrcpSendKeyCmd_callDataCompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(req->owner,
             "sMediaPlayer_BssAvrcpSendactionCmd_callDataCompFunc(), GCFStruct_AppendStringFV(action) failed.");
     }
-return ret;
+    return ret;
 }
 
 int sMediaPlayer_BssAvrcpSendKeyCmd_respDataDecompFunc(void *gcf, void *pData)
@@ -149,5 +149,5 @@ int sMediaPlayer_BssAvrcpSendKeyCmd_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sMediaPlayer_BssAvrcpSendKeyCmd_respDataDecompFunc(), function call MediaPlayer_GetBssAvrcpReasonString() failed.");
     }
-return ret;
+    return ret;
 }

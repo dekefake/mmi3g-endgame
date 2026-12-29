@@ -23,5 +23,5 @@ int sDCtrl_SMSOpen_callDataComposeFunc(void *gcf, void *arg)
         ret = 1;
     else if (GCFStruct_AppendStringFV(gcf, "service", req->pSysCall) != 0)
         ret = 1;
-return ret;
+    return ret;
 }

@@ -118,7 +118,7 @@ int sMCtrl_BssA2dpConfigure_callDataComposeFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(req->owner,
             "sMCtrl_BssA2dpConfigure_callDataComposeFunc(), function call GCFStruct_AppendStringFV(feature) failed.");
     }
-return ret;
+    return ret;
 }
 
 int sMCtrl_BssA2dpConfigure_respDataDecompFunc(void *gcf, void *pData)
@@ -153,5 +153,5 @@ int sMCtrl_BssA2dpConfigure_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sMCtrl_BssA2dpConfigure_respDataDecompFunc(), function call MCtrl_GetBssA2dpReasonID() failed.");
     }
-return ret;
+    return ret;
 }

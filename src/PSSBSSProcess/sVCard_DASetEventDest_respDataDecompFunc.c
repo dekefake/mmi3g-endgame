@@ -31,5 +31,5 @@ int sVCard_DASetEventDest_respDataDecompFunc(void *pRespGCFStruct, void *pData)
         CDispatcher_SendError2Router(pResp->owner,
             "sVCard_DASetEventDest_respDataDecompFunc(), function call VCard_DataAccessResultID() failed.");
     }
-return ret;
+    return ret;
 }

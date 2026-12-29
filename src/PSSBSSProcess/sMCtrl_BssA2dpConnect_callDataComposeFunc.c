@@ -48,5 +48,5 @@ int sMCtrl_BssA2dpConnect_callDataComposeFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(req->owner,
             "sMCtrl_BssA2dpConnect_callDataComposeFunc(), function call GCFStruct_AppendIntFV(audioConf) failed.");
     }
-return ret;
+    return ret;
 }

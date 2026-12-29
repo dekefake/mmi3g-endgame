@@ -31,5 +31,5 @@ int sVCardDyn_BssOppClientDisconnect_respDataDecompFunc(void *pRespGCFStruct, vo
         CDispatcher_SendError2Router(pResp->owner,
             "sVCardDyn_BssOppClientDisconnect_respDataDecompFunc(), function call VCard_BssOppResultID() failed.");
     }
-return ret;
+    return ret;
 }

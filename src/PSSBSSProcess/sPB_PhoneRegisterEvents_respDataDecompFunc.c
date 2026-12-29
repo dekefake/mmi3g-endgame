@@ -37,5 +37,5 @@ int sPB_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, void *pData
         CDispatcher_SendError2Router(pResp->inst->owner,
             "sPB_PhoneRegisterEvents_respDataDecompFunc(), PB_PhoneResultID() failed.");
     }
-return ret;
+    return ret;
 }

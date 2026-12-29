@@ -69,5 +69,5 @@ int sMCtrl_BssA2dpReconfigureAccept_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sMCtrl_BssA2dpReconfigureAccept_respDataDecompFunc(), function call MCtrl_GetBssA2dpReasonID() failed.");
     }
-return ret;
+    return ret;
 }

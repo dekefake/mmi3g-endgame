@@ -42,7 +42,7 @@ int sMCtrl_BssA2dpStartAccept_callDataComposeFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(req->owner,
             "sMCtrl_BssA2dpAccept_callDataComposeFunc(), function call GCFStruct_AppendIntFV(audioConf) failed.");
     }
-return ret;
+    return ret;
 }
 
 int sMCtrl_BssA2dpStartAccept_respDataDecompFunc(void *gcf, void *pData)
@@ -77,5 +77,5 @@ int sMCtrl_BssA2dpStartAccept_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sMCtrl_BssA2dpStartAccept_respDataDecompFunc(), function call MCtrl_GetBssA2dpReasonID() failed.");
     }
-return ret;
+    return ret;
 }

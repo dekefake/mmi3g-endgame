@@ -172,7 +172,7 @@ int sPCtrl_DunGWOpen_callDataComposeFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(req->owner,
             "sPCtrl_DunGWOpen_callDataComposeFunc(), function call GCFStruct_AppendStringFV(gw_write_call_name) failed.");
     }
-return ret;
+    return ret;
 }
 
 int sPCtrl_DunGWOpen_respDataDecompFunc(void *gcf, void *pData)
@@ -199,5 +199,5 @@ int sPCtrl_DunGWOpen_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_DunGWOpen_respDataDecompFunc(), function call PCtrl_GetDunGWResultID() failed.");
     }
-return ret;
+    return ret;
 }

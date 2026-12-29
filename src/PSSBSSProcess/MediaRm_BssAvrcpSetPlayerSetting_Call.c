@@ -150,5 +150,5 @@ int sMediaRm_BssAvrcpSetPlayerSetting_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sMediaRm_BssAvrcpSetPlayerSetting_respDataDecompFunc(), function call MediaRm_GetBssAvrcpResultID() failed.");
     }
-return ret;
+    return ret;
 }

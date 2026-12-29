@@ -26,7 +26,7 @@ int sPCtrl_DmlMgrRegisterDmlService_callDataComposeFunc(void *gcf, void *arg)
         ret = 1;
     else if (GCFStruct_AppendStringFV(gcf, "syscall", req->pSysCall) != 0)
         ret = 1;
-return ret;
+    return ret;
 }
 
 int sPCtrl_DmlMgrRegisterDmlService_respDataDecompFunc(void *gcf, int *resp)

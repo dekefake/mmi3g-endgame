@@ -87,5 +87,5 @@ int sMCtrl_MediaOpen_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sMCtrl_MediaOpen_respDataDecompFunc(), function call MCtrl_GetMediaResultID() failed.");
     }
-return ret;
+    return ret;
 }

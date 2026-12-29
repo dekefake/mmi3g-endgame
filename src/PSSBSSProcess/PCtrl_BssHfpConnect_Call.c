@@ -112,7 +112,7 @@ int sPCtrl_BssHfpConnect_callDataComposeFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(req->owner,
             "sPCtrl_BssHfpConnect_callDataComposeFunc(), function call GCFStruct_AppendIntFV(handle) failed.");
     }
-return ret;
+    return ret;
 }
 
 int sPCtrl_BssHfpConnect_respDataDecompFunc(void *gcf, void *pData)
@@ -139,5 +139,5 @@ int sPCtrl_BssHfpConnect_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_BssHfpConnect_respDataDecompFunc(), function call PCtrl_GetBssHfpResultID() failed.");
     }
-return ret;
+    return ret;
 }

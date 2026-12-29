@@ -132,5 +132,5 @@ int sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(void *gcf, void 
         CDispatcher_SendError2Router(resp->owner,
             "sMediaPlayer_BssAvrcpSetEventDestination_respDataDecompFunc(), function call MediaPlayer_GetBssAvrcpReasonString() failed.");
     }
-return ret;
+    return ret;
 }

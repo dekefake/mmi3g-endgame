@@ -31,5 +31,5 @@ int sDD_BssFbusClose_respDataDecompFunc(void *pRespGCFStruct, void *pData)
         CDispatcher_SendError2Router(pResp->owner,
             "sDD_BssFbusClose_respDataDecompFunc(), DD_BssFbusResultID() failed.");
     }
-return ret;
+    return ret;
 }

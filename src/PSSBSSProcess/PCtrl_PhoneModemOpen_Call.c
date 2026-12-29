@@ -114,5 +114,5 @@ int sPCtrl_PhoneModemOpen_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_PhoneModemOpen_respDataDecompFunc(), function call PCtrl_GetPhoneResultID() failed.");
     }
-return ret;
+    return ret;
 }

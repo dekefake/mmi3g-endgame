@@ -50,5 +50,5 @@ int sPB_DAGetPhonebookInfo_respDataDecompFunc(struct PB_gcf *gcf, void *pData)
                 "sPB_DAGetPhonebookInfo_respDataDecompFunc(), function call GCFStrArray_AddGcfFvStringList() failed.");
         }
     }
-return ret;
+    return ret;
 }

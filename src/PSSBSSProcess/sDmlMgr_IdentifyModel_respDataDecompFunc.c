@@ -35,5 +35,5 @@ int sDmlMgr_IdentifyModel_respDataDecompFunc(void *gcf, void *arg)
         ret = 1;
     else if ((resp->result == 0 && DmlMgr_SetModelInfo(resp->deviceData, vendor, model, version) == 0))
         ret = 1;
-return ret;
+    return ret;
 }

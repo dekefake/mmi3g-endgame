@@ -122,5 +122,5 @@ int sPCtrl_BssHfpClose_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_BssHfpOpen_respDataDecompFunc(), function call PCtrl_GetBssHfpResultID() failed.");
     }
-return ret;
+    return ret;
 }

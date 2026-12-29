@@ -37,5 +37,5 @@ int sSMS_PhoneRegisterEvents_respDataDecompFunc(void *pRespGCFStruct, void *pDat
         CDispatcher_SendError2Router(pResp->inst->owner,
             "sSMS_PhoneRegisterEvents_respDataDecompFunc(), SMS_PhoneResultID() failed.");
     }
-return ret;
+    return ret;
 }

@@ -114,5 +114,5 @@ int sPCtrl_ModemClose_respDataDecompFunc(void *gcf, void *pData)
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_ModemClose_respDataDecompFunc(), function call PCtrl_GetModemResultID() failed.");
     }
-return ret;
+    return ret;
 }

@@ -31,5 +31,5 @@ int sDD_DASelectModel_respDataDecompFunc(void *pRespGCFStruct, void *pData)
         CDispatcher_SendError2Router(pResp->owner,
             "sDD_DASelectModel_respDataDecompFunc(), function call PCtrl_GetPhoneResultID() failed.");
     }
-return ret;
+    return ret;
 }

@@ -31,5 +31,5 @@ int sDD_DASetEventDest_respDataDecompFunc(void *pRespGCFStruct, void *pData)
         CDispatcher_SendError2Router(pResp->owner,
             "sDD_DASetEventDest_respDataDecompFunc(), DD_DataAccessResultID() failed.");
     }
-return ret;
+    return ret;
 }

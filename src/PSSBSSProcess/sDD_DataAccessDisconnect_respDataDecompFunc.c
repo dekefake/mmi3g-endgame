@@ -31,5 +31,5 @@ int sDD_DataAccessDisconnect_respDataDecompFunc(void *pRespGCFStruct, void *pDat
         CDispatcher_SendError2Router(pResp->owner,
             "sDD_DataAccessDisconnect_respDataDecompFunc(), function call DD_DataAccessResultID() failed.");
     }
-return ret;
+    return ret;
 }
