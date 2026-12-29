@@ -70,7 +70,7 @@ void CGGRImageOGL::render(CGAGLQnx *graphics, CGSurfaceQnx *surface, const CScre
     unsigned value = 0xffffffff;
     if (m_isMask)
         value = ((color.value() & 0xff0000) >> 16) | (color.value() & 0xff00) | (color.value() & 255) << 16 | 0xff000000;
-    batchRenderer.add(corners, coordinates, value, rotation != 0);
+    textureAllocator.batchRenderer().add(corners, coordinates, value, rotation != 0);
     }
 }
 

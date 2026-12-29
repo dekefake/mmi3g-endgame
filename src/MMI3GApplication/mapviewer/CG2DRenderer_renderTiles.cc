@@ -5,7 +5,7 @@
 #include "CGGRTileRenderer.h"
 #include "CG3DRectangleSet.h"
 #include "CGAGLQnx.h"
-#include "CGBatchRenderer.h"
+#include "CGGRTextureAllocator.h"
 #include "CHBTrace.h"
 
 extern const CHBTraceInfo traceDoRender __asm__("d_09d8a3f0");
@@ -54,7 +54,7 @@ __attribute__((always_inline)) inline void CG2DRenderer::renderGroupsWithoutRedr
             setArea(area, rectangles[i]);
             m_context.graphics()->setClipping(&m_surface, area);
             if (m_context.graphics()->pixelFormat())
-                batchRenderer.start();
+                textureAllocator.batchRenderer().start();
             for (int j = 0; j < groupCount; j++)
             {
                 CGGRImageInstanceGroup *group = groups[j];
@@ -66,7 +66,7 @@ __attribute__((always_inline)) inline void CG2DRenderer::renderGroupsWithoutRedr
                 renderGroup(group, area);
             }
             if (m_context.graphics()->pixelFormat())
-                batchRenderer.stop();
+                textureAllocator.batchRenderer().stop();
         }
         m_context.graphics()->disableClipping(&m_surface);
         if (m_context.m_surface->kind() == 3 || m_context.m_surface->kind() == 0)

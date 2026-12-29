@@ -88,13 +88,9 @@ public:
     virtual void scrollStateChanged(const int &state, const int &x, const int &y);
 };
 
-struct CGMapScrollRegistry {
-    char m_reserved[28];
-    int m_isActive;
-    CGMapScrollObserver *m_observer;
-};
+#include "CGMapStatistics.h"
 
-extern CGMapScrollRegistry scrollRegistry __asm__("d_09d8bcfc");
+extern CGMapStatistics mapStatistics __asm__("d_09d8bb40");
 
 class CGMapScroller : public CHBTimerListener {
 public:
@@ -187,8 +183,8 @@ void CGMapScroller::doStep()
             m_view->dragCenter(m_step);
             m_remaining = 0;
             stop();
-            if (scrollRegistry.m_observer && scrollRegistry.m_isActive)
-                scrollRegistry.m_observer->scrollStateChanged(6, 0, 0);
+            if (mapStatistics.view() && mapStatistics.isActive())
+                ((CGMapScrollObserver *)mapStatistics.view())->scrollStateChanged(6, 0, 0);
             return;
         }
         m_remaining -= m_stepLength;

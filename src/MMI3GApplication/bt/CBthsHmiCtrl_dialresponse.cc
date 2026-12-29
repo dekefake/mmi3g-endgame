@@ -2,10 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZdaPv=0x0807e79c _Znaj=0x0807e760 _ZN15SApiCallForwardC1Ev=0x088261f8 */
 #include "CBthsHmiCtrlClass.h"
 
-extern const CHBString serviceCLIR __asm__("d_09cfca28");
-extern const CHBString serviceCallWaiting __asm__("d_09cfca2c");
-extern const CHBString serviceCallForward __asm__("d_09cfca30");
-extern const CHBString serviceFacilityLock __asm__("d_09cfca34");
+extern const CHBString supplementaryServiceNames[4] __asm__("d_09cfca28");
 
 extern const CHBTraceInfo traceResponseDialNumber __asm__("d_09cfccec");
 extern const char msgResponseDialNumber[] __asm__("s_0965c7c4");
@@ -65,7 +62,7 @@ void CBthsHmiCtrl::responseDialNumber(const int &res, const SServiceData &data)
             if (m_request.m_state == 15 && service.m_kind == 2) {
                 if (trace.isEnabled(64))
                     trace.debug(msgStructuredService, service.m_service.c_str(), service.m_operation);
-                if (service.m_service == serviceCLIR) {
+                if (service.m_service == supplementaryServiceNames[0]) {
                     int state = 0;
                     int networkState = 0;
                     switch (data.m_clirState) {
@@ -107,7 +104,7 @@ void CBthsHmiCtrl::responseDialNumber(const int &res, const SServiceData &data)
                     }
                     if (m_access.api())
                         m_access.api()->eventCLIR(state, networkState);
-                } else if (service.m_service == serviceCallForward) {
+                } else if (service.m_service == supplementaryServiceNames[2]) {
                     const SCallForwardList &forwards = data.m_callForward;
                     unsigned count = forwards.count();
                     SApiCallForward *list = 0;
@@ -155,7 +152,7 @@ void CBthsHmiCtrl::responseDialNumber(const int &res, const SServiceData &data)
                     if (m_access.api())
                         m_access.api()->eventCallForward(list, count);
                     delete[] list;
-                } else if (service.m_service == serviceCallWaiting) {
+                } else if (service.m_service == supplementaryServiceNames[1]) {
                     const SServiceStateList &states = data.m_callWaiting;
                     unsigned count = states.count();
                     SApiServiceState *list = 0;
@@ -173,7 +170,7 @@ void CBthsHmiCtrl::responseDialNumber(const int &res, const SServiceData &data)
                     if (m_access.api())
                         m_access.api()->eventCallWaiting(list, count);
                     delete[] list;
-                } else if (service.m_service == serviceFacilityLock) {
+                } else if (service.m_service == supplementaryServiceNames[3]) {
                     const SFacilityLockList &locks = data.m_facilityLock;
                     unsigned count = locks.count();
                     SApiFacilityLock *list = 0;

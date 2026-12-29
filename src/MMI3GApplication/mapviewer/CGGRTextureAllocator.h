@@ -48,11 +48,13 @@ class CGTextureAllocator {
 public:
     void allocate(CGTextureRegion *region, CGAGLQnx *graphics, const CScreenSize &size);
     CGTexture *findTexture();
+    CGBatchRenderer &batchRenderer() { return m_batchRenderer; }
 
 private:
     int m_textureSize;
     CGTextureList m_textures;
     int m_configuration;
+    CGBatchRenderer m_batchRenderer;
 };
 
 extern CGTextureAllocator textureAllocator __asm__("d_09d0cacc");

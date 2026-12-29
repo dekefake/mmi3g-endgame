@@ -36,6 +36,4 @@ private:
     int m_isSmooth;
 };
 
-extern CGBatchRenderer batchRenderer __asm__("d_09d0cae4");
-
 #endif
