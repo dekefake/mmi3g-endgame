@@ -21928,3 +21928,6 @@ split src/MMI3GApplication/swdl/isRemovableMedium.cc
 split src/MMI3GApplication/browser/AllWindows_find.cc
 split src/MMI3GApplication/mapviewer/CGMapManeuverList_ctor.cc
 split src/MMI3GApplication/nav/setSearchStep.cc
+split src/MMI3GApplication/netfront/style_records_emit.c
+split src/MMI3GApplication/netfront/header_match_token.c
+split src/MMI3GApplication/sms/traceSerialCodes.cc
