@@ -1,15 +1,15 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "signal.h"
 
-int RpsTable_Create(struct RpsTable **handle, struct RpsInfo *info)
+int RpsTable_Create(struct RpsTable **handle, struct RpsState *state)
 {
     struct RpsTable *table;
     int count;
     int ret = 0xa410;
 
-    if (info != 0 && handle != 0) {
+    if (state != 0 && handle != 0) {
         table = internStarRec_PAL_calloc(1, sizeof(*table));
-        count = info->count;
+        count = state->order;
         if (table != 0) {
             table->values = internStarRec_PAL_calloc(count + 1, sizeof(int));
             if (table->values != 0)

@@ -6,7 +6,6 @@ char *StarRec_PAL_strcpy(char *to, const char *from);
 char *StarRec_PAL_strcat(char *to, const char *from);
 char *StarRec_PAL_strncpy(char *to, const char *from, int size);
 int DsrPhase_GetF0(int f260) __asm__("FUN_0810a1d4");
-void Lexicon_SetF780(int f264, int value) __asm__("FUN_0810b13c");
 unsigned short Phonetizer_Start(struct Srec *srec, const char *text, int max, int single,
                                 int *more) __asm__("FUN_0810a508");
 unsigned short Phonetizer_Next(struct Srec *srec, char **phones, int *more) __asm__("FUN_0810a3f4");
@@ -47,10 +46,10 @@ int Srec_CheckWord(struct Srec *srec, int rule, int index, const char *name, con
     }
     switch (type) {
     case 0:
-        Lexicon_SetF780(srec->f264, 0);
+        Lexicon_SetF780(srec->lexicon, 0);
         break;
     case 1:
-        Lexicon_SetF780(srec->f264, 1);
+        Lexicon_SetF780(srec->lexicon, 1);
         break;
     }
     result = StarRec_MapToolError(Phonetizer_Start(srec, text, max, mode == 1, &more));

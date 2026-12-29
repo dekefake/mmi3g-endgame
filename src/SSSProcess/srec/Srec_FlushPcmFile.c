@@ -6,10 +6,6 @@ char *StarRec_PAL_strcat(char *to, const char *from);
 int StarRec_PAL_fclose(void *file);
 unsigned int StarRec_PAL_fwrite(const void *data, int size, int count, void *file);
 void internStarRec_PAL_free(void *data);
-void DataBuf_Free(void **buffer) __asm__("FUN_0810cfac");
-int DataBuf_GetCount(void *buffer) __asm__("FUN_0810cf84");
-int DataBuf_Read(void *buffer, short *data, int count) __asm__("FUN_0810ced0");
-int DataBuf_Skip(void *buffer, int count) __asm__("FUN_0810cf58");
 int Srec_FlushPcmFile(char *srec, struct SrecPcmFile *pcm) __asm__("FUN_080b35a4");
 
 int Srec_FlushPcmFile(char *srec, struct SrecPcmFile *pcm)

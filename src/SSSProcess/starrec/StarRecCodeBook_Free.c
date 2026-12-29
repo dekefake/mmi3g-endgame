@@ -11,7 +11,7 @@ struct StarRecCodeBook {
     void *f24;
 };
 
-void StarRecCodeBook_Free(struct StarRecCodeBook **handle)
+void StarRecModel_Free(struct StarRecCodeBook **handle)
 {
     struct StarRecCodeBook *book = *handle;
 

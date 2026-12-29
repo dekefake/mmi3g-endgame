@@ -24,7 +24,7 @@ void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int star
     int id;
     int class;
     struct SrecNodeSet *members;
-    struct SrecNode *nodes = phon->lexicon->net->nodes;
+    struct StarRecCand *nodes = phon->net->tree->cands;
     int last = 0;
     int set = start;
     int found = 0;
@@ -89,9 +89,9 @@ void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int star
                         }
                         if (last > 1) {
                             phone = nodes[last - 2].phone;
-                            f4 = nodes[last - 2].f4;
+                            f4 = nodes[last - 2].index;
                         }
-                        if (Srec_HasTriple(phon, nodes[value].phone, phone, nodes[value].f4, f4)) {
+                        if (Srec_HasTriple(phon, nodes[value].phone, phone, nodes[value].index, f4)) {
                             paths->f8[to][i] = value + 2;
                             last = value + 2;
                             pos += 2;
@@ -111,9 +111,9 @@ void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int star
                 int phone = value;
 
                 if (value > 1)
-                    phone = phon->lexicon->net->nodes[value - 2].phone;
-                id = phon->models->models[phone].id;
-                class = id >= 0 ? phon->lexicon->classes[id] : 4;
+                    phone = phon->net->tree->cands[value - 2].phone;
+                id = phon->decoder->words[phone].id;
+                class = id >= 0 ? phon->net->states[id] : 4;
                 if (class > 1)
                     last = value;
                 paths->f8[to][i] = value;

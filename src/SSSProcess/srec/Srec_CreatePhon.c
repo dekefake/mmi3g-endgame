@@ -5,17 +5,14 @@ void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int size);
 unsigned int StarRec_PAL_strlen(const char *text);
-struct SrecLexicon *StarRecNet_Create(void *data) __asm__("FUN_08103894");
 struct SrecFeatures *SAIPDevCBData_2376(struct SrecSizes *sizes) __asm__("FUN_08100cbc");
-struct SrecModels *Decoder_Create(void *data) __asm__("FUN_0810da0c");
-const char *StarRecNet_GetRuleName(struct SrecLexicon *net, int rule) __asm__("FUN_0810430a");
 void Srec_FreePhon(struct SrecPhon **phon) __asm__("FUN_080c5c78");
 int srec_beams[13] = { 1, 1, 10, 10, 10, 10, 10, 10, 10, 5, 3, 10, 10 };
-struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, void *lexicon, void *models, int f52, int f56,
-                                 int f60, int nstates, int f4576, int nframes, int *missing) __asm__("FUN_080c454c");
+struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, struct StarRecDict *dict, struct DecoderInfo *info,
+                                 struct ConfNet *confidence, struct ConfNet *confidenceAlt, struct ConfNet *confidenceInvoc, int nstates, int f4576, int nframes, int *missing) __asm__("FUN_080c454c");
 
-struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, void *lexicon, void *models, int f52, int f56,
-                                 int f60, int nstates, int f4576, int nframes, int *missing)
+struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, struct StarRecDict *dict, struct DecoderInfo *info,
+                                 struct ConfNet *confidence, struct ConfNet *confidenceAlt, struct ConfNet *confidenceInvoc, int nstates, int f4576, int nframes, int *missing)
 {
     struct SrecPhon *phon;
     int i;
@@ -44,42 +41,42 @@ struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, void *le
     phon->f4576 = f4576;
     phon->nframes = nframes;
     phon->beams = srec_beams;
-    phon->lexicon = StarRecNet_Create(lexicon);
-    if (!phon->lexicon) {
+    phon->net = StarRecNet_Create(dict);
+    if (!phon->net) {
         Srec_FreePhon(&phon);
         return 0;
     }
     sizes->total = 0;
-    for (i = 0; i < phon->lexicon->nrules; i++) {
-        if (phon->lexicon->sizes[i].count > 0)
-            sizes->total += phon->lexicon->sizes[i].count;
+    for (i = 0; i < phon->net->nlocal; i++) {
+        if (phon->net->ranges[i].count > 0)
+            sizes->total += phon->net->ranges[i].count;
     }
     features = phon->features = SAIPDevCBData_2376(sizes);
     if (!phon->features) {
         Srec_FreePhon(&phon);
         return 0;
     }
-    n48 = features->f48;
-    n44 = features->f44;
-    phon->models = Decoder_Create(models);
-    if (!phon->models) {
+    n48 = features->table.count;
+    n44 = features->table.f0;
+    phon->decoder = Decoder_Create(info);
+    if (!phon->decoder) {
         Srec_FreePhon(&phon);
         return 0;
     }
-    phon->models->rules = internStarRec_PAL_calloc(phon->lexicon->nrules + 1, sizeof(int));
-    if (!phon->models->rules) {
+    phon->decoder->rules = internStarRec_PAL_calloc(phon->net->nlocal + 1, sizeof(int));
+    if (!phon->decoder->rules) {
         Srec_FreePhon(&phon);
         return 0;
     }
-    phon->models->nrules = phon->lexicon->nrules + 1;
+    phon->decoder->nrules = phon->net->nlocal + 1;
     silent = 1;
     found = 0;
-    nvoices = phon->models->nvoices;
-    if (phon->lexicon->nrules == 0) {
+    nvoices = phon->decoder->ntopics;
+    if (phon->net->nlocal == 0) {
         silent = 0;
     } else {
         for (k = nvoices - 1; !found && k >= 0; k--) {
-            const char *text = phon->models->strings + phon->models->voices[k].name;
+            const char *text = phon->decoder->names + phon->decoder->topics[k].name;
 
             if (*text == '+' && StarRec_PAL_strcmp(text, "+vt+") == 0) {
                 silent = 0;
@@ -92,26 +89,26 @@ struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, void *le
         Srec_FreePhon(&phon);
         return 0;
     }
-    for (k = 0; k < phon->lexicon->nrules; k++) {
-        const char *text = StarRecNet_GetRuleName(phon->lexicon, k);
+    for (k = 0; k < phon->net->nlocal; k++) {
+        const char *text = StarRecNet_GetRuleName(phon->net, k);
 
         if (StarRec_PAL_strcmp(text, "@voice:+vt+") == 0) {
             found = 0;
             for (j = 0; j < nvoices && !found; j++) {
-                if (StarRec_PAL_strcmp(phon->models->strings + phon->models->voices[j].name, "+vt+") == 0) {
-                    phon->models->rules[k] = ~j;
-                    phon->models->voice = k;
+                if (StarRec_PAL_strcmp(phon->decoder->names + phon->decoder->topics[j].name, "+vt+") == 0) {
+                    phon->decoder->rules[k] = ~j;
+                    phon->decoder->voice = k;
                     found = 1;
                 }
             }
         } else if (StarRec_PAL_strncmp(text, "@voice:", 7) == 0) {
             found = 0;
             for (j = 0; j < nvoices && !found; j++) {
-                name = phon->models->voices[j].name;
-                size = StarRec_PAL_strlen(phon->models->strings + name);
-                if (StarRec_PAL_strncmp(phon->models->strings + name, "+vt_",
-                                        4) == 0 && phon->models->strings[name + size - 1] == '+' && StarRec_PAL_strncmp(text + 7, phon->models->strings + name + 4, size - 5) == 0) {
-                    phon->models->rules[k] = ~j;
+                name = phon->decoder->topics[j].name;
+                size = StarRec_PAL_strlen(phon->decoder->names + name);
+                if (StarRec_PAL_strncmp(phon->decoder->names + name, "+vt_",
+                                        4) == 0 && phon->decoder->names[name + size - 1] == '+' && StarRec_PAL_strncmp(text + 7, phon->decoder->names + name + 4, size - 5) == 0) {
+                    phon->decoder->rules[k] = ~j;
                     found = 1;
                 }
             }
@@ -119,16 +116,16 @@ struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, void *le
     }
     found = 0;
     for (j = 0; j < nvoices && !found; j++) {
-        name = phon->models->voices[j].name;
-        if (StarRec_PAL_strcmp(phon->models->strings + name, "+plr+") == 0) {
-            phon->models->rules[k] = ~j;
-            phon->models->silence = k;
+        name = phon->decoder->topics[j].name;
+        if (StarRec_PAL_strcmp(phon->decoder->names + name, "+plr+") == 0) {
+            phon->decoder->rules[k] = ~j;
+            phon->decoder->silence = k;
             found = 1;
         }
     }
-    phon->f52 = f52;
-    phon->f56 = f56;
-    phon->f60 = f60;
+    phon->confidence = confidence;
+    phon->confidenceAlt = confidenceAlt;
+    phon->confidenceInvoc = confidenceInvoc;
     lists = &phon->trace;
     lists->f0 = internStarRec_PAL_calloc(nstates * nframes, sizeof(int));
     if (!lists->f0) {

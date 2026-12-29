@@ -35,7 +35,6 @@ const float analysis_window[264] = {
 };
 
 int StarRec_PAL_FFTInit_Float(int *fft, int inverse, int size);
-int Analysis_Create(int hop, struct PreFilter **analysis, struct Features **features) __asm__("FUN_0810d0fc");
 
 int Analysis_Create(int hop, struct PreFilter **analysis, struct Features **features)
 {
@@ -82,7 +81,7 @@ int Analysis_Create(int hop, struct PreFilter **analysis, struct Features **feat
     if (ret == 0)
         PreFilter_Reset(a);
     else
-        FftWork_Free((struct FftWork **)&a, (void ***)&buffer);
+        Analysis_Free(&a, &buffer);
     *analysis = a;
     *features = buffer;
 

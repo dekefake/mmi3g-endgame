@@ -13,27 +13,23 @@ struct bitarray *bitarray_new(unsigned int size);
 void bitarray_free(struct bitarray *bits);
 int bitarray_tst(struct bitarray *bits, unsigned int index);
 void bitarray_set(struct bitarray *bits, unsigned int index);
-const char *StarRecNet_GetWordName(struct SrecLexicon *lexicon, int code) __asm__("FUN_08103f58");
 int Srec_130(int link, struct SrecPhon *phon) __asm__("FUN_080c1610");
 void Srec_151(struct SrecPhon *phon, int link, int *rule, int *id, int *code, int *f4) __asm__("FUN_080ca884");
 int Srec_GetBestScore(struct SrecPhon *phon, int index, int state) __asm__("FUN_080c7768");
-int Srec_GetTripleScore(struct SrecModels *models, int phone, int next, int class, int nextClass, int f4,
-                        int nextF4) __asm__("FUN_0810dc48");
 int Srec_HasTriple(struct SrecPhon *phon, int left, int right, int leftF4, int rightF4) __asm__("FUN_080ca98c");
 void Srec_ExpandPaths(struct SrecPhon *phon, int from, int to, int max, int start, struct bitarray **sets,
                       int *counts) __asm__("FUN_080cab8c");
-int Confidence_Compute(int model, struct SrecSegmentStats *stats, int nstates) __asm__("FUN_0810caa0");
 int vit_GenerateResult(struct SrecPhon *phon) __asm__("FUN_080c78c8");
 
 int vit_GenerateResult(struct SrecPhon *phon)
 {
     const char *function = "vit_GenerateResult";
     int error = 0;
-    struct SrecLexicon *lexicon = phon->lexicon;
-    struct SrecModels *models = phon->models;
-    unsigned char *classes = lexicon->classes;
-    struct SrecModel *table = models->models;
-    struct SrecNode *nodes = lexicon->net->nodes;
+    struct StarRecNet *net = phon->net;
+    struct Decoder *decoder = phon->decoder;
+    unsigned char *classes = net->states;
+    struct DecoderWord *table = decoder->words;
+    struct StarRecCand *nodes = net->tree->cands;
     int nstates = phon->nstates;
     int state;
     int begin;
@@ -56,13 +52,13 @@ int vit_GenerateResult(struct SrecPhon *phon)
     unsigned int otherLength;
     unsigned int length;
     const char *otherName;
-    const char *name;
+    const const char *name;
     struct SrecTrace *trace = &phon->trace;
     struct SrecPaths *paths = &phon->paths;
     struct SrecFrames *frames = &phon->frames;
     int score;
     int low;
-    struct SrecSegmentStats *stats = paths->f1244;
+    struct ConfValues *stats = paths->f1244;
     int bestScore;
     int lastScore;
     int offset;
@@ -115,11 +111,11 @@ int vit_GenerateResult(struct SrecPhon *phon)
                 found = Srec_130(link, phon);
                 link = nodes[found].phone;
                 Srec_151(phon, found, &rule, &modelId, &code, &f4);
-                name = StarRecNet_GetWordName(phon->lexicon, code);
+                name = StarRecNet_GetWordName(phon->net, code);
                 length = StarRec_PAL_strlen(name);
             } else {
                 Srec_151(phon, link, &rule, &modelId, &code, &f4);
-                name = StarRecNet_GetWordName(phon->lexicon, code);
+                name = StarRecNet_GetWordName(phon->net, code);
                 length = StarRec_PAL_strlen(name);
                 if (link > 1)
                     link = nodes[link - 2].phone;
@@ -143,7 +139,7 @@ int vit_GenerateResult(struct SrecPhon *phon)
                 if (trace->links[state] < 0)
                     paths->f36[result] = paths->f36[result] + Srec_GetBestScore(phon, trace->links[state], 0);
                 else
-                    paths->f36[result] = paths->f36[result] + Srec_GetTripleScore(models, link, 0, class, 4, -1, -1);
+                    paths->f36[result] = paths->f36[result] + Srec_GetTripleScore(decoder, link, 0, class, 4, -1, -1);
                 first = 0;
             }
             matched = 0;
@@ -162,13 +158,13 @@ int vit_GenerateResult(struct SrecPhon *phon)
                         int k;
                         struct SrecNodeSet *members = &phon->buffer->sets[-other - 2];
                         int node;
-                        struct SrecNode *list = phon->lexicon->net->nodes;
+                        struct StarRecCand *list = phon->net->tree->cands;
 
                         k = 0;
                         node = members->first;
                         while (members->bits->size > k) {
                             Srec_151(phon, node, &otherRule, &otherId, &otherCode, &otherF4);
-                            otherName = StarRecNet_GetWordName(phon->lexicon, otherCode);
+                            otherName = StarRecNet_GetWordName(phon->net, otherCode);
                             otherLength = StarRec_PAL_strlen(otherName);
                             if (otherLength == length && !StarRec_PAL_strncmp(otherName, name, otherLength)) {
                                 stats[segment].hits = stats[segment].hits + 1;
@@ -182,7 +178,7 @@ int vit_GenerateResult(struct SrecPhon *phon)
                         }
                     } else {
                         Srec_151(phon, other, &otherRule, &otherId, &otherCode, &otherF4);
-                        otherName = StarRecNet_GetWordName(phon->lexicon, otherCode);
+                        otherName = StarRecNet_GetWordName(phon->net, otherCode);
                         otherLength = StarRec_PAL_strlen(otherName);
                         if (otherLength == length && !StarRec_PAL_strncmp(otherName, name, otherLength)) {
                             stats[segment].hits = stats[segment].hits + 1;
@@ -296,14 +292,14 @@ int vit_GenerateResult(struct SrecPhon *phon)
         for (i = 0; paths->lengths[0] > i; i++) {
             if (!done[i])
                 stats[i].offset = lastScore - bestScore;
-            if (phon->f52)
-                paths->f44[i] = Confidence_Compute(phon->f52, &stats[i], nstates);
-            if (phon->f60)
-                paths->f844[i] = Confidence_Compute(phon->f60, &stats[i], nstates);
+            if (phon->confidence)
+                paths->f44[i] = ConfNet_Compute(phon->confidence, &stats[i], nstates);
+            if (phon->confidenceInvoc)
+                paths->f844[i] = ConfNet_Compute(phon->confidenceInvoc, &stats[i], nstates);
         }
-        if (phon->f56) {
+        if (phon->confidenceAlt) {
             for (i = paths->lengths[0]; paths->f4448 > i; i++)
-                paths->f44[i] = Confidence_Compute(phon->f56, &stats[i], nstates);
+                paths->f44[i] = ConfNet_Compute(phon->confidenceAlt, &stats[i], nstates);
         }
     }
     if (!error) {
@@ -312,7 +308,7 @@ int vit_GenerateResult(struct SrecPhon *phon)
         int limit = phon->f4584;
         int lastRow = 0;
         int *counts = internStarRec_PAL_calloc(nstates, sizeof(int));
-        struct SrecNode *list = phon->lexicon->net->nodes;
+        struct StarRecCand *list = phon->net->tree->cands;
         struct bitarray **sets = 0;
         int *sizes = 0;
         struct bitarray *members = 0;
@@ -399,9 +395,9 @@ int vit_GenerateResult(struct SrecPhon *phon)
                                 }
                                 if (previousLink > 1) {
                                     phone = list[previousLink - 2].phone;
-                                    phoneF4 = list[previousLink - 2].f4;
+                                    phoneF4 = list[previousLink - 2].index;
                                 }
-                                if (Srec_HasTriple(phon, list[member].phone, phone, list[member].f4, phoneF4)) {
+                                if (Srec_HasTriple(phon, list[member].phone, phone, list[member].index, phoneF4)) {
                                     bitarray_set(bits, bit);
                                     current[bit] = *previous;
                                 }
@@ -415,8 +411,8 @@ int vit_GenerateResult(struct SrecPhon *phon)
                                 other = otherSet->first;
                                 while (members->size > otherBit) {
                                     if (bitarray_tst(members, otherBit) &&
-                                        Srec_HasTriple(phon, list[member].phone, list[other].phone, list[member].f4,
-                                                       list[other].f4)) {
+                                        Srec_HasTriple(phon, list[member].phone, list[other].phone, list[member].index,
+                                                       list[other].index)) {
                                         if (!bitarray_tst(bits, bit))
                                             bitarray_set(bits, bit);
                                         current[bit] = current[bit] + previous[otherBit];
@@ -439,9 +435,9 @@ int vit_GenerateResult(struct SrecPhon *phon)
                     int j;
 
                     if (value > 1)
-                        phone = phon->lexicon->net->nodes[value - 2].phone;
-                    phoneId = phon->models->models[phone].id;
-                    phoneClass = phoneId >= 0 ? phon->lexicon->classes[phoneId] : 4;
+                        phone = phon->net->tree->cands[value - 2].phone;
+                    phoneId = phon->decoder->words[phone].id;
+                    phoneClass = phoneId >= 0 ? phon->net->states[phoneId] : 4;
                     if (phoneClass > 1)
                         previousLink = value;
                     for (j = 0; j < total; j++)

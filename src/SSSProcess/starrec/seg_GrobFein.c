@@ -2,7 +2,6 @@
 #include "segment.h"
 
 void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned int n);
-int seg_ClassifyFrame(struct Segmenter *seg, int *energy, int *values) __asm__("FUN_080b2e38");
 
 static inline void seg_MarkBackward(struct Segmenter *seg, short index)
 {
@@ -132,7 +131,7 @@ out:
     return;
 }
 
-int seg_ClassifyFrame(struct Segmenter *seg, int *energy, int *values)
+int seg_GrobFein(struct Segmenter *seg, int *energy, int *values)
 {
     struct SegFrame *frame = &seg->frames[seg->f44];
     int oldest = -1;
@@ -140,7 +139,7 @@ int seg_ClassifyFrame(struct Segmenter *seg, int *energy, int *values)
     int limit;
 
     frame->energy = *energy;
-    StarRec_PAL_memcpy(frame->values, values, seg->f4[0]);
+    StarRec_PAL_memcpy(frame->values, values, seg->size);
     seg->f24++;
     if (seg->f224 == 1) {
         frame->active = frame->voice = 0;

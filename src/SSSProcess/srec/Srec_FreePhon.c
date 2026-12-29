@@ -5,8 +5,6 @@ void internStarRec_PAL_free(void *data);
 void bitarray_free(struct bitarray *bits);
 void Srec_142(struct SrecPhon *phon) __asm__("FUN_080c61a0");
 void SAIPDevCBData_2375(struct SrecFeatures **features) __asm__("FUN_08100c94");
-void StarRecNet_Free(struct SrecLexicon **lexicon) __asm__("FUN_08103778");
-void Decoder_Free(struct SrecModels **models) __asm__("FUN_0810d9a4");
 void Srec_FreePhon(struct SrecPhon **handle) __asm__("FUN_080c5c78");
 
 void Srec_FreePhon(struct SrecPhon **handle)
@@ -74,8 +72,8 @@ void Srec_FreePhon(struct SrecPhon **handle)
     internStarRec_PAL_free(phon->trace.f0);
     phon->trace.f0 = 0;
     SAIPDevCBData_2375(&phon->features);
-    StarRecNet_Free(&phon->lexicon);
-    Decoder_Free(&phon->models);
+    StarRecNet_Free(&phon->net);
+    Decoder_Free(&phon->decoder);
     internStarRec_PAL_free(phon->f32);
     phon->f32 = 0;
     internStarRec_PAL_free(phon->f28);

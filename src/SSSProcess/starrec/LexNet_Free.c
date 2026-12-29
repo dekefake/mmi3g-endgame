@@ -24,9 +24,9 @@ struct LexNet {
     int wordCount;
 };
 
-int LexNet_Free(struct LexNet **handle) __asm__("FUN_08107c88");
+int StarRecSearch_Free(struct LexNet **handle) __asm__("FUN_08107c88");
 
-int LexNet_Free(struct LexNet **handle)
+int StarRecSearch_Free(struct LexNet **handle)
 {
     struct LexNet *net = *handle;
     int i;

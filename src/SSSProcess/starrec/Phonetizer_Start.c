@@ -107,7 +107,7 @@ int LexFind_GetText(void *find, const char *text, int *found, unsigned short *le
 int PNet_AddNode(struct PNetText *net) __asm__("FUN_081080e4");
 unsigned short PNet_GetBit(int bit) __asm__("FUN_0810835c");
 int PNet_NextPath(struct PNetText *net, int first, int *more) __asm__("FUN_081086b0");
-void PNetPhase_Init(struct PNetPhase *phase) __asm__("FUN_08108a1c");
+void PNetPath_Init(struct PNetPhase *phase) __asm__("FUN_08108a1c");
 int PNet_ToUtf8(const unsigned short *text, int begin, int end) __asm__("FUN_0810947c");
 int PNet_ScoreLanguages(struct PNetText *net, int first, int end) __asm__("FUN_081094d0");
 int PNet_AddPhases(struct PhonetizerEx *self, struct PNetText *net, int index, int end, int node, int next,
@@ -222,7 +222,7 @@ static inline unsigned short buildPhases(struct PhonetizerEx *self, struct PNetT
             if (err != 0)
                 goto done;
             phase = &(*phases)[count - 1];
-            PNetPhase_Init(phase);
+            PNetPath_Init(phase);
             phase->kind = kind;
             phase->name = name;
             phase->nameEnd = net->wordLen;
@@ -452,7 +452,7 @@ static inline unsigned short spellPhases(struct PhonetizerEx *self, struct PNetT
                 char *out;
 
                 item = &(*phases)[first + i];
-                PNetPhase_Init(item);
+                PNetPath_Init(item);
                 code[0] = '$';
                 code[1] = src[i];
                 code[2] = 0;

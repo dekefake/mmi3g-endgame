@@ -27,12 +27,12 @@ int Feat_Init(struct RpsState *state, float warp)
         float *low = work->f36;
         float *high = work->f40;
         int half = work->half;
-        int *first = state->f12;
-        int *num = state->f16;
+        int *first = state->first;
+        int *num = state->count;
         float *left = work->f4;
         float *right = work->f8;
         float *window = work->window;
-        float *out = state->buffer;
+        float *out = state->weights;
         int from;
         int to;
         int i;
@@ -130,7 +130,7 @@ int Feat_Init(struct RpsState *state, float warp)
             for (; from <= to; from++)
                 window[from] = 1.0f / window[from];
         }
-        out = state->buffer;
+        out = state->weights;
         for (i = 0; i < order; i++) {
             for (j = first[i]; j < first[i] + num[i]; j++) {
                 if (state->work->f20)

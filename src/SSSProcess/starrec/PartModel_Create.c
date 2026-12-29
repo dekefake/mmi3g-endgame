@@ -1,10 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "signal.h"
 
-int PartModel_Create(struct PartModel **handle, int **map, struct FeatInfo *info)
+int PartModel_Create(struct PartModel **handle, int **map, struct PartInfo *info)
 {
     int f0 = info->f0;
-    int f4 = info->f4;
+    int f4 = info->size;
     struct PartModel *model;
 
     model = *handle = internStarRec_PAL_calloc(1, sizeof(struct PartModel));

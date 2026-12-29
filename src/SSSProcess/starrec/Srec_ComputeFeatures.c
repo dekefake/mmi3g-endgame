@@ -1,25 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "signal.h"
 
-struct Analysis {
-    int hop;
-    int size;
-    int first;
-    int pos;
-    int fft;
-    const float *window;
-    float *state;
-    float *work;
-};
-
-struct Feature {
-    float *data;
-    int shift;
-};
-
-void StarRec_PAL_FFT_Float(int fft, float *in, float *out, int size) __asm__("StarRec_PAL_FFTReal_Float");
-void Srec_ComputeFeatures(struct Analysis *analysis, const short *samples, struct Feature *feature)
-    __asm__("FUN_0810d29c");
+void StarRec_PAL_FFT_Float(int fft, float *in, struct Complex *out, int size) __asm__("StarRec_PAL_FFTReal_Float");
 
 static inline void Ring_Process(const short *samples, int size, const float *window, int first,
     int count, float *state, int pos, float *out)
@@ -84,18 +66,18 @@ static inline void Ring_Process(const short *samples, int size, const float *win
     out[0] = out[size];
 }
 
-void Srec_ComputeFeatures(struct Analysis *analysis, const short *samples, struct Feature *feature)
+void Srec_ComputeFeatures(struct PreFilter *filter, const short *samples, struct Features *features)
 {
-    float *work = analysis->work;
+    float *work = filter->work;
 
-    Ring_Process(samples, analysis->size, analysis->window, analysis->first,
-        analysis->hop, analysis->state, analysis->pos, work);
-    feature->shift = -IntLog2(analysis->size);
-    StarRec_PAL_FFT_Float(analysis->fft, work, feature->data, analysis->size);
-    feature->data[0] = 0.0f;
-    feature->data[1] = 0.0f;
-    analysis->pos += analysis->hop;
-    if (analysis->pos >= analysis->size)
-        analysis->pos -= analysis->size;
-    analysis->first = 0;
+    Ring_Process(samples, filter->size, filter->window, filter->first,
+        filter->hop, filter->state, filter->pos, work);
+    features->shift = -IntLog2(filter->size);
+    StarRec_PAL_FFT_Float(filter->fft, work, features->data, filter->size);
+    features->data->re = 0.0f;
+    features->data->im = 0.0f;
+    filter->pos += filter->hop;
+    if (filter->pos >= filter->size)
+        filter->pos -= filter->size;
+    filter->first = 0;
 }

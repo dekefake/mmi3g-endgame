@@ -9,24 +9,23 @@ int ident_get(void *ident, const char *name, void *value, int *size);
 void Srec_007(void *ident) __asm__("FUN_080b38d4");
 int Srec_009(void **file, const char *name, int *size, void **data) __asm__("FUN_080b3a30");
 int ModelParams_Load(void *data, const char *name, void *ident,
-                     struct SrecModelParams **params) __asm__("FUN_080ff0cc");
-void StarRec_Free(struct SrecModelParams **params) __asm__("FUN_080fefe8");
-struct SrecPhon *Srec_CreatePhon(int *version, void *sizes, void *lexicon, void *models, int f52, int f56, int f60,
-                                 int nstates, int f4576, int nframes, int *missing) __asm__("FUN_080c454c");
+                     struct StarRec **params) __asm__("FUN_080ff0cc");
+void StarRec_Free(struct StarRec **params) __asm__("FUN_080fefe8");
+struct SrecPhon *Srec_CreatePhon(int *version, void *sizes, struct StarRecDict *dict, struct DecoderInfo *info,
+                                 struct ConfNet *confidence, struct ConfNet *confidenceAlt,
+                                 struct ConfNet *confidenceInvoc, int nstates, int f4576, int nframes,
+                                 int *missing) __asm__("FUN_080c454c");
 void Srec_FreePhon(struct SrecPhon **phon) __asm__("FUN_080c5c78");
-void StarRecNet_SetF84(struct SrecLexicon *lexicon, int value) __asm__("FUN_08104204");
 void *LexCols_Load(void *data) __asm__("FUN_08105564");
 void LexCols_Free(struct SrecText **columns) __asm__("FUN_08105518");
 unsigned short G2p_Create(struct Srec *srec, int *handle, int size) __asm__("FUN_08107ec0");
-unsigned short G2p_Free(int *handle) __asm__("FUN_08107d98");
-int Voices_Load(void *data, struct SrecVoices *voices) __asm__("FUN_080cbf34");
 int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped) __asm__("FUN_080b458c");
 
 int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
 {
     int error = 1;
     int size;
-    struct SrecModelParams *params;
+    struct StarRec *params;
 
     if (!name || !StarRec_PAL_strlen(name)) {
         name = "";
@@ -114,15 +113,15 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
             srec->f556[1] = !missing;
         }
         params = srec->modelParams;
-        if (params->dtmf->f8 >= 0) {
+        if (params->lexicon->f8 >= 0) {
             StarRec_PAL_strcpy(srec->message, "cannot initialize DTMF module");
             StarRec_Free(&srec->modelParams);
             Srec_007(srec->ident);
             return 21;
         }
         missing = 0;
-        srec->lex = Srec_CreatePhon(0, params->dtmf, params->lexicon, params->models, srec->params->nstates,
-                                    srec->params->f88, srec->params->f92, srec->nstates, srec->f1168, srec->nframes,
+        srec->lex = Srec_CreatePhon(0, params->lexicon, params->dict, params->decoder, srec->params->confidence[0],
+                                    srec->params->confidence[1], srec->params->confidence[2], srec->nstates, srec->f1168, srec->nframes,
                                     &missing);
         if (!srec->lex) {
             if (missing == 1) {
@@ -137,10 +136,10 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
             Srec_007(srec->ident);
             return 9;
         }
-        srec->f1188[1] = 1;
-        StarRecNet_SetF84(srec->lex->lexicon, srec->f1188[1]);
-        if (params->parser) {
-            srec->parser = LexCols_Load(params->parser);
+        srec->netFlags = 1;
+        StarRecNet_SetF84(srec->lex->net, srec->netFlags);
+        if (params->f4) {
+            srec->parser = LexCols_Load(params->f4);
             if (!srec->parser) {
                 StarRec_PAL_strcpy(srec->message, "cannot allocate memory");
                 Srec_FreePhon(&srec->lex);
@@ -151,7 +150,7 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
         }
         if (params->f28) {
             srec->f260 = params->f28;
-            code = G2p_Create(srec, &srec->f264, 1024);
+            code = G2p_Create(srec, &srec->lexicon, 1024);
             if (code) {
                 StarRec_PAL_strcpy(srec->message, "cannot initialize G2P");
                 LexCols_Free(&srec->parser);
@@ -161,10 +160,10 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
                 return 9;
             }
         }
-        if (params->prototypes) {
-            if (Voices_Load(params->prototypes, srec->voices)) {
+        if (params->voices) {
+            if (Voices_Load(params->voices, srec->voices)) {
                 StarRec_PAL_strcpy(srec->message, "error initializing prototypes");
-                G2p_Free(&srec->f264);
+                Lexicon_Free(&srec->lexicon);
                 LexCols_Free(&srec->parser);
                 Srec_FreePhon(&srec->lex);
                 StarRec_Free(&srec->modelParams);

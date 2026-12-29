@@ -1,14 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "signal.h"
 
-int NoiseModel_Create(struct NoiseModel **handle, void **extra, int size, int *input) __asm__("FUN_0810c6f0");
-
-int NoiseModel_Create(struct NoiseModel **handle, void **extra, int size, int *input)
+int NoiseModel_Create(struct NoiseModel **handle, int **extra, int size, int *input)
 {
     struct NoiseModel *model = 0;
 
     if (size > 12) {
-        void *none = 0;
+        int *none = 0;
 
         NoiseModel_Free(&model, &none);
         return 9857;

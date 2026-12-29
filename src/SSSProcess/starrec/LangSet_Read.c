@@ -50,7 +50,7 @@ int NetFile_ReadItems(int fd, int swap, int size, void *data, int count) __asm__
 int NetFile_LoadItems(int fd, int swap, int size, void *data, const char *caller) __asm__("FUN_08108ac4");
 int NetFile_ReadText(int fd, int swap, char *text, int size) __asm__("FUN_08108b34");
 int NetFile_SameTag(const char *a, const char *b) __asm__("FUN_08108b58");
-int LangSet_Free(struct LangSet **set) __asm__("FUN_08107c88");
+int StarRecSearch_Free(struct LangSet **set) __asm__("FUN_08107c88");
 int LangSet_Read(int fd, int size, struct LangSet **out) __asm__("FUN_08108b70");
 
 static inline unsigned short LangSet_Create(struct LangSet **out)
@@ -393,6 +393,6 @@ int LangSet_Read(int fd, int size, struct LangSet **out)
         err = 0xd38d;
 done:
     if (err != 0)
-        LangSet_Free(out);
+        StarRecSearch_Free(out);
     return err;
 }

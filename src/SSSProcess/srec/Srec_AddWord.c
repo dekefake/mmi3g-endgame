@@ -14,16 +14,12 @@ unsigned int Srec_063(unsigned int code) __asm__("FUN_080bb648");
 int UTF8_To_UCS2(const char *from, unsigned short *to, int size);
 int StarRecPhone_ParseAll(const char *text, short *codes, int max) __asm__("FUN_08100c18");
 int StarRecPhone_Print(short code, char *text) __asm__("FUN_08100b60");
-struct SrecRuleTree *StarRecTree_Create(int size) __asm__("FUN_08100e88");
 void Srec_062(struct Srec *srec, const char *text, int *phones, int count) __asm__("FUN_080bb49c");
 void Srec_PrintGraPho(struct Srec *srec, const char *graphemes, const char *phonemes,
                       int level) __asm__("FUN_080bc1f4");
-int StarRecNet_GrowRule(struct SrecLexicon *net, int rule, int size) __asm__("FUN_081034c0");
 int StarRecPhone_Convert(char *to, const char *text, unsigned char charset) __asm__("FUN_0810063c");
 int StarRecPhone_ToModels(struct SrecText *parser, short *from, short *to, int count, int *max,
                           int mode) __asm__("FUN_081056d4");
-void StarRecTree_Add(struct SrecRuleTree *tree, int count, int *phones, int index) __asm__("FUN_08100f74");
-int StarRecTree_Find(struct SrecRuleTree *tree, int count, int *phones) __asm__("FUN_08104216");
 int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char *text, int converted, int compact,
                  int mode, int *exists, int coding) __asm__("FUN_080bb6ac");
 
@@ -77,11 +73,11 @@ int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char 
 {
     int result;
     int total;
-    struct SrecLexicon *net;
-    struct SrecGroup *groups;
-    struct SrecRule *rules;
-    struct SrecRuleSize *sizes;
-    struct SrecRuleTree *tree;
+    struct StarRecNet *net;
+    struct StarRecName *groups;
+    struct StarRecRule *rules;
+    struct StarRecRange *sizes;
+    struct StarRecTree *tree;
     int max;
     int n;
     int pos;
@@ -89,11 +85,11 @@ int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char 
     int error;
     int grown = 0;
 
-    net = srec->lex->lexicon;
-    groups = net->groups;
+    net = srec->lex->net;
+    groups = net->names;
     rules = net->rules;
-    sizes = net->sizes;
-    total = net->nrules + net->f56 + net->f60;
+    sizes = net->ranges;
+    total = net->nlocal + net->nglobal + net->nshared;
     if (rule >= total)
         return -1;
     if (groups[rule].first > index)
@@ -101,7 +97,7 @@ int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char 
     if (sizes[rule].count <= index) {
         if (!sizes[rule].growing)
             return -1;
-        grown = StarRecNet_GrowRule(srec->lex->lexicon, rule, index + 1);
+        grown = StarRecNet_GrowRule(srec->lex->net, rule, index + 1);
         if (!grown)
             srec->pending = index + 1;
     }
@@ -233,7 +229,7 @@ int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char 
         tree = rules[rule].tree;
         pos = index - groups[rule].first;
         mask = 2;
-        if (!(net->flags[sizes[rule].flags + pos] & mask)) {
+        if (!(net->flags[sizes[rule].first + pos] & mask)) {
             unsigned int room;
             int length;
             int offset;
@@ -260,18 +256,18 @@ int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char 
             StarRec_PAL_strcpy(rules[rule].names + offset, name);
         }
         StarRecTree_Add(tree, n, srec->phones, pos);
-        net->flags[sizes[rule].flags + pos] |= mask;
+        net->flags[sizes[rule].first + pos] |= mask;
         srec->flags |= 4;
     } else if (!mode) {
-        struct SrecRule *entry = &rules[rule];
-        struct SrecRuleTree *words = entry->tree;
+        struct StarRecRule *entry = &rules[rule];
+        struct StarRecTree *words = entry->tree;
 
         if (words) {
             int node;
             int i;
             const char *other;
             int k;
-            int count = words->count;
+            int count = words->nlinks;
 
             *exists = 0;
             node = StarRecTree_Find(words, n, srec->phones);
@@ -279,14 +275,14 @@ int Srec_AddWord(struct Srec *srec, int rule, int index, const char *name, char 
                 for (i = 0; !*exists && i < count; i++) {
                     k = i;
                     while (k >= 0) {
-                        if (words->nodes[k].phone == node) {
+                        if (words->links[k].word == node) {
                             other = entry->names + entry->offsets[i];
                             if (StarRec_PAL_strcmp(other, name) == 0) {
                                 *exists = 1;
                                 break;
                             }
                         }
-                        k = words->nodes[k].next;
+                        k = words->links[k].next;
                         if (k > i && k < count)
                             count = k;
                     }

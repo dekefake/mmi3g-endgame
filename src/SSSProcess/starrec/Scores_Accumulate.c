@@ -1,22 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-struct ScoreTable {
-    int f0;
-    int count;
-    int f8;
-    int maxScore;
-    unsigned char *runs;
-    int *offsets;
-};
-
-struct ScoreInput {
-    int f0[4];
-    int count;
-    short *indices;
-    int *scores;
-};
+#include "scoretable.h"
+#include "voices.h"
 
 int LogAdd(int a, int b) __asm__("FUN_0810e2d8");
-void Scores_Accumulate(int *scores, struct ScoreTable *table, struct ScoreInput *input) __asm__("FUN_0810d5ac");
 
 static inline void Scores_Clear(int *scores, int count, int max)
 {
@@ -27,7 +13,7 @@ static inline void Scores_Clear(int *scores, int count, int max)
         *p = max;
 }
 
-static inline void Scores_AddRuns(int *scores, struct ScoreTable *table, struct ScoreInput *input)
+static inline void Scores_AddRuns(int *scores, struct ScoreTable *table, struct VoiceBest *best)
 {
     unsigned char *runs;
     short *indices;
@@ -35,9 +21,9 @@ static inline void Scores_AddRuns(int *scores, struct ScoreTable *table, struct 
     int *offsets;
     int count;
 
-    count = input->count;
-    indices = input->indices;
-    base = input->scores;
+    count = best->voiceNum;
+    indices = best->voiceIds;
+    base = best->voiceScores;
     offsets = table->offsets;
     runs = table->runs;
     if (runs == 0)
@@ -76,8 +62,8 @@ static inline void Scores_AddRuns(int *scores, struct ScoreTable *table, struct 
     }
 }
 
-void Scores_Accumulate(int *scores, struct ScoreTable *table, struct ScoreInput *input)
+void Scores_Accumulate(int *scores, struct ScoreTable *table, struct VoiceBest *best)
 {
     Scores_Clear(scores, table->count, table->maxScore);
-    Scores_AddRuns(scores, table, input);
+    Scores_AddRuns(scores, table, best);
 }

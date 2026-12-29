@@ -155,7 +155,7 @@ void StarRecCodes_Delete(short *a, short *b, short *c, int len, int count, int p
 void StarRecCodes_MarkContexts(unsigned char *marks, int count, const short *right, const short *mid, const short *left)
     __asm__("FUN_08105444");
 void LexCols_Free(struct LexCols **handle) __asm__("FUN_08105518");
-void StarRecCodeBook_Free(struct StarRecCodeBook **handle) __asm__("FUN_08105690");
+void StarRecModel_Free(struct StarRecCodeBook **handle) __asm__("FUN_08105690");
 int LexTab_ReadOffset(const unsigned char *table, int index) __asm__("FUN_08105e44");
 void LexTab_Free(struct LexTab *tab) __asm__("FUN_08105e68");
 void Lex_ReadBits(const unsigned char **pos, unsigned short *bits, const unsigned short *table)

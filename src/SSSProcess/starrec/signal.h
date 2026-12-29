@@ -1,6 +1,8 @@
 #include "analysis.h"
+#include "confnet.h"
 #include "decoder.h"
 #include "models.h"
+#include "rpsstate.h"
 
 struct UdpOwner;
 
@@ -83,37 +85,6 @@ struct UdpList {
     struct UdpItem *items;
 };
 
-struct FeatInfo {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-};
-
-struct MemBlock {
-    int f0;
-    void *f4;
-    void *f8;
-    void *f12;
-    void *f16;
-    int f20;
-    void *f24;
-    void *f28;
-};
-
-struct MelBank {
-    int bands;
-    void *data;
-    int owned;
-};
-
-struct FftWork {
-    int f0[4];
-    int fft[2];
-    void *f24;
-    void *f28;
-};
-
 void *internStarRec_PAL_malloc(int size);
 void *internStarRec_PAL_calloc(int count, int size);
 void internStarRec_PAL_free(void *p);
@@ -144,21 +115,8 @@ int Scores_Mask(struct Scores *scores, struct ScorePair *pairs, unsigned short m
 char *UdpList_GetNames(struct UdpList *list, int width) __asm__("FUN_0810a148");
 int Udp_TraceActivated(struct UdpOwner *owner, int count) __asm__("FUN_0810a1e4");
 void Udp_FreeNames(void *names) __asm__("FUN_0810a218");
-int PartModel_Create(struct PartModel **handle, int **map, struct FeatInfo *info) __asm__("FUN_0810b19c");
-void NoiseModel_Free(struct NoiseModel **handle, void **extra) __asm__("FUN_0810c694");
-void MelBank_Free(struct MelBank **handle) __asm__("FUN_0810c910");
-struct MelBank *MelBank_Create(void *data, int size, int owned) __asm__("FUN_0810c950");
-void PreFilter_Reset(struct PreFilter *filter) __asm__("FUN_0810d060");
-void FftWork_Free(struct FftWork **handle, void ***buffer) __asm__("FUN_0810d094");
-void MemBlock_FreePair(struct MemBlock **handle, void **extra) __asm__("FUN_0810d688");
 int LogAdd(int a, int b) __asm__("FUN_0810e2d8");
 int IntSqrt(int value) __asm__("FUN_0810e350");
 int IntLog2(int value) __asm__("FUN_0810e410");
-struct RpsInfo {
-    int f0[2];
-    int count;
-};
-
-int RpsTable_Create(struct RpsTable **handle, struct RpsInfo *info) __asm__("FUN_0810e6e0");
 
 #define SIG_FREE(p) (internStarRec_PAL_free(p), (p) = 0)
