@@ -88,6 +88,11 @@ typedef struct {
 } CodecEvent;
 
 typedef struct {
+    QUE_Elem link;
+    unsigned size;
+} CodecFrameSize;
+
+typedef struct {
     unsigned unknown_0[3];
 } DmaChannels;
 
@@ -120,7 +125,7 @@ typedef struct Codec {
     unsigned char *read_pointer;
     unsigned unknown_124;
     long long unknown_128;
-    unsigned bytes_left;
+    unsigned inBufRemaining;
     unsigned unknown_140;
     unsigned low_water_mark;
     unsigned high_water_mark;
@@ -136,7 +141,7 @@ typedef struct Codec {
     QUE_Handle pending_events;
     unsigned events_created;
     unsigned unknown_196;
-    void *frame_sizes;
+    CodecFrameSize *frame_sizes;
     QUE_Handle free_frame_sizes;
     QUE_Handle pending_frame_sizes;
     unsigned frame_sizes_created;
@@ -193,7 +198,7 @@ extern void debug_status_update(CodecStatus *status);
 
 #define codec_status_set(codec, value) \
     { \
-        (codec)->task.status.bytes_left = (codec)->bytes_left; \
+        (codec)->task.status.bytes_left = (codec)->inBufRemaining; \
         (codec)->task.status.step = value; \
         debug_status_update(&(codec)->task.status); \
     }

@@ -238,7 +238,7 @@ int h264bpdec_process(Codec *codec, unsigned *consumed)
         input = &decoder->input;
         input->bufs[0] = codec->read_pointer;
         input->numBufs = 1;
-        input->bufSizes[0] = codec->bytes_left;
+        input->bufSizes[0] = codec->inBufRemaining;
         output = &decoder->output;
         output->numBufs = 3;
         output->bufSizes[0] = decoder->height * decoder->width;
@@ -254,13 +254,13 @@ int h264bpdec_process(Codec *codec, unsigned *consumed)
             *in_args.flags |= 1;
         }
         in_args.inputID = pts;
-        in_args.numBytes = codec->bytes_left;
+        in_args.numBytes = codec->inBufRemaining;
         out_args.size = sizeof(VideoOutArgs);
         result = handle->functions->process(handle, input, output, &in_args, &out_args);
         if (out_args.bytesConsumed) {
             *consumed = out_args.bytesConsumed;
         } else {
-            *consumed = codec->bytes_left;
+            *consumed = codec->inBufRemaining;
         }
         if (result) {
             return 1;

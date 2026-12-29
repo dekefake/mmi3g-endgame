@@ -155,7 +155,7 @@ int codec_base_init(Codec *codec, int heap)
     }
     codec->read_pointer = codec->buffer = nv_mem_calloc(heap_bitstream, codec->buffer_size, 4);
     nv_cache_wbinv(codec->buffer, codec->buffer_size);
-    codec->bytes_left = 0;
+    codec->inBufRemaining = 0;
     codec->unknown_128 = 0;
     codec->unknown_140 = 0;
     codec->flush = 0;
@@ -345,31 +345,4 @@ int codec_command_get_args(CodecTask *task, unsigned *type, unsigned *arg0, unsi
     *arg1 = command->message.args[1];
     QUE_put(task->free_commands, command);
     return 0;
-}
-
-float frame_rate_code_to_float(unsigned code)
-{
-    float rate;
-
-    switch (code) {
-    case 1:
-        rate = 7.5f;
-        break;
-    case 2:
-        rate = 10.0f;
-        break;
-    case 3:
-        rate = 15.0f;
-        break;
-    case 4:
-        rate = 24.0f;
-        break;
-    case 5:
-        rate = 25.0f;
-        break;
-    default:
-        rate = 30.0f;
-        break;
-    }
-    return rate;
 }

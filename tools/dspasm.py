@@ -147,6 +147,8 @@ def head(name, address, kind):
 
 def include(image, start, size, stem):
     lines = ["\t.global " + stem, '\t.include "%s.s"' % stem]
+    if start in image.first:
+        lines += ["\t.global " + image.first[start], "\t.set %s, %s" % (image.first[start], stem)]
     for at in sorted(a for a in image.labels if start < a < start + size):
         lines += ["\t.global " + image.symbol(at), "\t.set %s, %s + %d" % (image.symbol(at), image.symbol(start), at - start)]
     return lines
@@ -275,6 +277,7 @@ def script(image):
     lines = ["SECTIONS", "{"]
     for name, address, blob, kind in sorted(image.sections, key=lambda s: s[1]):
         lines.append('  "%s" 0x%08x : SUBALIGN(1) { KEEP(*("%s")) }' % (name, address, name))
+    lines.append("  __c6xabi_DSBT_BASE = 0x%08x;" % ticoff.STATIC_BASE)
     lines += ["  %s = 0x%08x;" % (n, a) for a, n in sorted(image.names.items()) if image.kind(a) is None]
     return "\n".join(lines + ["  /DISCARD/ : { *(*) }", "}"]) + "\n"
 
@@ -290,11 +293,13 @@ def main():
     p.add_argument("--only")
     args = p.parse_args()
     taken = [*units(args.units), *functions(args.functions)]
-    names = {**dict(symbols(args.symbols)), **{start: stem for start, _, stem, *_ in taken}}
+    named = dict(symbols(args.symbols))
+    names = {**named, **{start: stem for start, _, stem, *_ in taken}}
     if len(set(names.values())) != len(names):
         raise SystemExit("a name is used twice: %s" % ", ".join(sorted({n for n in names.values() if list(names.values()).count(n) > 1})))
     image = Image(records(open(args.elf, "rb").read()), sections(args.layout), names)
     image.labels |= set(names)
+    image.first = {start: named[start] for start, _, stem, *_ in taken if named.get(start, stem) != stem}
     taken = [unit for unit in taken if image.kind(unit[0])]
     for start, size, stem, *_ in taken:
         if not any(a <= start and start + size <= a + len(b) for _, a, b, _ in image.sections):

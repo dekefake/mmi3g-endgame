@@ -254,21 +254,21 @@ int mpeg2dec_process(Codec *codec, unsigned *consumed)
         input = &decoder->input;
         input->bufs[0] = codec->read_pointer;
         input->numBufs = 1;
-        input->bufSizes[0] = codec->bytes_left;
+        input->bufSizes[0] = codec->inBufRemaining;
         if (codec->end_of_stream == 1) {
-            end = codec->read_pointer + codec->bytes_left - 4;
+            end = codec->read_pointer + codec->inBufRemaining - 4;
             if (!(end[0] == 0 && end[1] == 0 && end[2] == 1 && end[3] == MPEG2_SEQUENCE_END)) {
                 end += 4;
                 *end++ = 0;
                 *end++ = 0;
                 *end++ = 1;
                 *end = MPEG2_SEQUENCE_END;
-                codec->bytes_left += 4;
+                codec->inBufRemaining += 4;
             }
         }
         in_args.flags = &flags;
         *in_args.flags = 128;
-        in_args.numBytes = codec->bytes_left;
+        in_args.numBytes = codec->inBufRemaining;
         out_args.flags = 0;
         out_args.size = sizeof(VideoOutArgs);
         out_args.unknown_24 = 0;
@@ -283,7 +283,7 @@ int mpeg2dec_process(Codec *codec, unsigned *consumed)
         header_size = out_args.outputID;
         remaining = out_args.bytesConsumed - header_size;
         if (!remaining) {
-            *consumed = codec->bytes_left;
+            *consumed = codec->inBufRemaining;
             return 1;
         }
         if (result == -1 && (out_args.extendedError & 0xff7f) == 1) {
@@ -376,7 +376,7 @@ int mpeg2dec_process(Codec *codec, unsigned *consumed)
         *consumed = out_args.bytesConsumed + header_size;
         if (0 != result || 0 == *consumed) {
             if (!*consumed) {
-                *consumed = codec->bytes_left;
+                *consumed = codec->inBufRemaining;
             } else {
                 mpeg2dec_errors++;
             }

@@ -1,42 +1,36 @@
 # address size source section flags
-807a0be0 178 src/NvDspCodecs/wrappers/mpeg2dec.c .text:_mpeg2dec_init
-807a0d58 5c src/NvDspCodecs/wrappers/mpeg2dec.c .text:_mpeg2dec_exit
-807a0db4 680 src/NvDspCodecs/wrappers/mpeg2dec.c .text:_mpeg2dec_setup
-807a1434 1e4 src/NvDspCodecs/wrappers/mpeg2dec.c .text:_mpeg2dec_create
-807a1618 1e8 src/NvDspCodecs/wrappers/mpeg2dec.c .text:_mpeg2dec_delete
-807a1800 101c src/NvDspCodecs/wrappers/mpeg2dec.c .text:_mpeg2dec_process
-807b0620 178 src/NvDspCodecs/wrappers/h264bpdec.c .text:_h264bpdec_init
-807b0798 68 src/NvDspCodecs/wrappers/h264bpdec.c .text:_h264bpdec_exit
-807b0800 1b4 src/NvDspCodecs/wrappers/h264bpdec.c .text:_h264bpdec_setup
-807b09b4 5ec src/NvDspCodecs/wrappers/h264bpdec.c .text:_h264bpdec_create
-807b0fa0 1c4 src/NvDspCodecs/wrappers/h264bpdec.c .text:_h264bpdec_delete
-807b1164 128 src/NvDspCodecs/wrappers/h264bpdec.c .text:_h264bpdec_find_start_code
-807b128c 9cc src/NvDspCodecs/wrappers/h264bpdec.c .text:_h264bpdec_process
-807b1c60 74c src/NvDspCodecs/wrappers/codec.c .text:_codec_message_handler
-807b23ac 18 src/NvDspCodecs/wrappers/codec.c .text:_codec_needs_data_default
-807b23c4 404 src/NvDspCodecs/wrappers/codec.c .text:_codec_base_init
-807b27c8 180 src/NvDspCodecs/wrappers/codec.c .text:_codec_audio_buffers_init
-807b2948 e8 src/NvDspCodecs/wrappers/codec.c .text:_codec_event_pool_init
-807b2a30 48 src/NvDspCodecs/wrappers/codec.c .text:_codec_event_pool_free
-807b2a78 f8 src/NvDspCodecs/wrappers/codec.c .text:_codec_audio_buffers_free
-807b2b70 13c src/NvDspCodecs/wrappers/codec.c .text:_codec_base_free
-807b2cac 34 src/NvDspCodecs/wrappers/codec.c .text:_codec_post_command
-807b2ce0 4c src/NvDspCodecs/wrappers/codec.c .text:_codec_send_reply
-807b2d2c 104 src/NvDspCodecs/wrappers/codec.c .text:_codec_command_queue_create
-807b2e30 80 src/NvDspCodecs/wrappers/codec.c .text:_codec_command_queue_free
-807b2eb0 48 src/NvDspCodecs/wrappers/codec.c .text:_codec_command_post
-807b2ef8 ec src/NvDspCodecs/wrappers/codec.c .text:_codec_send_to_host
-807b2fe4 e0 src/NvDspCodecs/wrappers/codec.c .text:_codec_command_put
-807b30c4 74 src/NvDspCodecs/wrappers/codec.c .text:_codec_command_get
-807b3138 b0 src/NvDspCodecs/wrappers/codec.c .text:_codec_command_get_args
-807b3200 d0 src/NvDspCodecs/wrappers/codec.c .text:_frame_rate_code_to_float
-807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text:_sbcenc_exit
-807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text:_mp3enc_exit
-807d2720 64 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_alloc
-807d2784 50 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_free
-807d27d4 34 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_memcpy
+80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
+807a0be0 1c3c src/NvDspCodecs/wrappers/mpeg2dec.c .text
+807ac1e0 1704 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .text
+807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
+807b0620 1638 src/NvDspCodecs/wrappers/h264bpdec.c .text
+807b1c60 1588 src/NvDspCodecs/wrappers/codec.c .text
+807b3200 d0 src/NvDspCodecs/wrappers/frame_rate.c .text
+807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text
+807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text
+807c57c0 660 src/NvDspCodecs/drivers/board.c .text
+807c5e20 60 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_idle
+807c5f4c e8 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_write_word_start
+807c6034 34 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_read_word_finish
+807c6068 1ec src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_start
+807c6254 f4 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_finish
+807c6348 50 src/NvDspCodecs/drivers/pci_transfer.c .text:_pci_transfer_hook_interrupts
+807c63a0 54c src/NvDspCodecs/drivers/mcasp_codec_md.c .text --mem_model:code=far
+807d2720 e8 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text
 8081bd1c 4 src/NvDspCodecs/wrappers/h264bpdec.c .far
+8081be3c 4 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .far
+8081be40 100 src/NvDspCodecs/drivers/mcasp_md.c .far --mem_model:code=far
+8081c430 e0 src/NvDspCodecs/drivers/mcbsp_md.c .far
+8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far
+8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
 8081d2b4 8 src/NvDspCodecs/wrappers/mpeg2dec.c .far
+8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
 8085c984 5e src/NvDspCodecs/wrappers/h264bpdec.c .const
 8085caa8 5c src/NvDspCodecs/wrappers/mpeg2dec.c .const
+8085cca8 18 src/NvDspCodecs/drivers/mcasp_md.c .const --mem_model:code=far
+8085ccc0 18 src/NvDspCodecs/drivers/mcbsp_md.c .const
 8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const
+8085f3b2 76 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .const
+808929e8 38 src/NvDspCodecs/drivers/mcbsp_md.c .cinit
+80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
+80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
