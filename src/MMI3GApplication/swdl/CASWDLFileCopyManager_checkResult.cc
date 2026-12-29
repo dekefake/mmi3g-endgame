@@ -27,6 +27,11 @@ extern const char sFormatIgnored[] __asm__("s_095b14d0");
 extern const char sFormatUnknown[] __asm__("s_095b14f0");
 extern const char sFormatNotFound[] __asm__("s_095b1514");
 
+static inline CHBString separator()
+{
+    return CHBString(sColon);
+}
+
 void CASWDLFileCopyManager::setCheckResult(const CHBString &device, const CHBList<CHBString> &versions,
                                            const CHBList<CASWDLCheckResult> &results, int isNew)
 {
@@ -48,9 +53,7 @@ void CASWDLFileCopyManager::setCheckResult(const CHBString &device, const CHBLis
                     trace.debug(sFormatCheckResult, isNew ? sEmpty : sCached, versions[i].c_str(), info.m_device.c_str(),
                                 info.m_module.c_str(), device.c_str());
                 const CHBString &version = versions[i];
-                CSwdlString name(device + CHBString(sColon) + version);
-                __asm__ volatile ("");
-                __asm__ volatile ("");
+                CSwdlString name(device + separator() + version);
                 CASWDLDeviceVersions *deviceVersions = findDeviceVersions(name.toHBString());
                 if (deviceVersions && dependsOn(info, device, versions[i])) {
                     if (deviceVersions->m_modules.isEmpty()
