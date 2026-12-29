@@ -1,7 +1,23 @@
 # address size source section flags
+80791f00 64 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_queue_get --mem_model:code=far
+80791f64 7c src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_queue_put --mem_model:code=far
+80791fe0 f8 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_free_channel --mem_model:code=far
+807920d8 300 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_complete_packet --mem_model:code=far
+807923d8 178 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_receive_done --mem_model:code=far
+80792550 240 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_transmit_done --mem_model:code=far
+80792790 480 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_error_isr --mem_model:code=far
+80792c10 22c src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_load_packet --mem_model:code=far
+80792e3c 49c src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_md_bind_dev --mem_model:code=far
+80793484 11b0 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_md_create_chan --mem_model:code=far
+80794634 a4 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_md_delete_chan --mem_model:code=far
+807946d8 3f0 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_md_submit_chan --mem_model:code=far
+80794ac8 58 src/NvDspCodecs/drivers/mcasp_md.c .text:_mcasp_md_unbind_dev --mem_model:code=far
 807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text:_sbcenc_exit
 807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text:_mp3enc_exit
 807d2720 64 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_alloc
 807d2784 50 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_free
 807d27d4 34 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_memcpy
+8081be40 100 src/NvDspCodecs/drivers/mcasp_md.c .far --mem_model:code=far
+8085cca8 18 src/NvDspCodecs/drivers/mcasp_md.c .const --mem_model:code=far
 8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const
+80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
