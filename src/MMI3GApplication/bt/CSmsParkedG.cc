@@ -69,7 +69,6 @@ void C0897c920::requestDialNumber(const CHBString &number, const int &callType)
         break;
     case 3: {
         Sub6c_c920 *sub = &m_6c;
-        __asm__("" : "+r"(sub));
         int s = sub->m_0;
         if (s == 2) {
             F092234c4(m_4f4, number);

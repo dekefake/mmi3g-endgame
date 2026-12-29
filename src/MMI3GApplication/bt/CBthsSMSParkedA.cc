@@ -93,7 +93,6 @@ int CBthsSMSParkedA::onSMSDeleteIdx(int idx)
         trace.error(msg_2500b, m_40.m_hmi->bthsId());
         char *h = (char *)m_40.m_hmi;
         register int k __asm__("r1") = 0x134;
-        __asm__("" : "+r"(k));
         char *p = *(char **)(h + k);
         if (p != 0) {
             register char *vt __asm__("r0") = *(char **)p;
@@ -156,7 +155,6 @@ void CBthsSMSParkedA::responseStorePDU(const int *a)
             trace.debug(msg_3a34b, m_40.m_hmi->bthsId(), *a);
         char *h = (char *)m_40.m_hmi;
         register int k __asm__("r1") = 0x134;
-        __asm__("" : "+r"(k));
         char *p = *(char **)(h + k);
         if (p != 0) {
             register char *vt __asm__("r0") = *(char **)p;
@@ -175,7 +173,6 @@ void CBthsSMSParkedA::responseStorePDU(const int *a)
         if (v != 0) {
             char *h = (char *)m_40.m_hmi;
             register int k __asm__("r1") = 0x134;
-            __asm__("" : "+r"(k));
             char *p = *(char **)(h + k);
             if (p != 0) {
                 register char *vt __asm__("r0") = *(char **)p;
@@ -206,7 +203,6 @@ void CBthsSMSParkedA::onSMIndicationUpdate(const int *a)
             trace.debug(msg_3b48b, m_40.m_hmi->bthsId());
         register char *h __asm__("r0") = (char *)m_40.m_hmi;
         register int k __asm__("r1") = 0x134;
-        __asm__("" : "+r"(k));
         char *p = *(char **)(h + k);
         if (p != 0) {
             register char *vt __asm__("r0") = *(char **)p;
@@ -225,7 +221,6 @@ void CBthsSMSParkedA::onSMOverflowIndicationUpdate(const int *a)
     if (*a != 0) {
         register char *h __asm__("r0") = (char *)m_40.m_hmi;
         register int k __asm__("r1") = 0x134;
-        __asm__("" : "+r"(k));
         char *p = *(char **)(h + k);
         if (p != 0) {
             register char *vt __asm__("r0") = *(char **)p;
@@ -243,11 +238,9 @@ void CBthsSMSParkedA::onSMOverflowIndicationUpdate(const int *a)
             short &a4 = lst.at(i)->m_4;
             short &a6 = lst.at(i)->m_6;
             register int v4 __asm__("r2") = a4;
-            __asm__("" : "+r"(v4));
             if (a6 == v4) {
                 register char *h __asm__("r0") = (char *)m_40.m_hmi;
                 register int k __asm__("r1") = 0x134;
-                __asm__("" : "+r"(k));
                 char *p = *(char **)(h + k);
                 if (p != 0) {
                     register char *vt __asm__("r0") = *(char **)p;

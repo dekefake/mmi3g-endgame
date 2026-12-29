@@ -459,7 +459,6 @@ void CPMMEPlayerPresCtrl::setDeviceIsReadyForPlayback(const unsigned long long &
     if (m_2e38) {
         register int e __asm__("r2") = 0;
         CPMMEPosKey *k = &m_7c;
-        __asm__("" : "+r"(k));
         postRequest(m_29c, *(unsigned long long *)k, 1, k->m_8, e, 0, 0);
     }
 }

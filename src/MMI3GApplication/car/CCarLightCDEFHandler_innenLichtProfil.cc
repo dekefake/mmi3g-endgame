@@ -72,7 +72,6 @@ void CCarLightCDEFHandler::processStatusInnenLichtProfil(int error)
             }
             m_service->updateIntLightActiveProfile(profile);
             int k = 0x8c;
-            __asm__("" : "+r"(k));
             int state = lightProfileState(*(int *)((char *)m_service + k));
             trace.info(s_096761c4, state);
         }

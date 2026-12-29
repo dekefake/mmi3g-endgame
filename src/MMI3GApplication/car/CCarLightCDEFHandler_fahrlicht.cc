@@ -54,7 +54,6 @@ public:
     void setAttributeValid(int attribute) __asm__("FUN_0915a310");
     int field(int off)
     {
-        __asm__("" : "+r"(off));
         return *(int *)((char *)this + off);
     }
 

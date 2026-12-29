@@ -58,7 +58,6 @@ void C0897cab8::requestSetHandsFreeMode(const int &mode)
     CHBTrace trace(&trace_cab8);
     trace.info(msg_cab8_1, mode);
     Sub6c_cab8 *sub = &m_6c;
-    __asm__("" : "+r"(sub));
     if (sub->m_4 == 3) {
         int hf = 0;
         switch (mode) {
@@ -79,7 +78,6 @@ void C0897cab8::requestSetHandsFreeMode(const int &mode)
         State14_cab8 *st = m_3fc.m_24->m_14;
         int s25c = st->m_25c;
         register int k98 __asm__("r0") = 0x98;
-        __asm__("" : "+r"(k98));
         int s98 = *(int *)((char *)st + k98);
         if ((s25c == 2) & (s98 != hf)) {
             trace.info(msg_cab8_3, hf);
@@ -245,7 +243,6 @@ void C0897da64::processBTPrioManagerEvent(const EventDa64 *ev)
         switch (id) {
         case (int)0xc0000000: {
             register char *q __asm__("r1") = (char *)m_5d4 + 124;
-            __asm__("" : "+r"(q));
             int v = *(int *)(q + 8);
             q -= 24;
             if (v == 2)
@@ -254,7 +251,6 @@ void C0897da64::processBTPrioManagerEvent(const EventDa64 *ev)
         }
         case (int)0xc0000001: {
             char *q = (char *)m_5d4 + 124;
-            __asm__("" : "+r"(q));
             int v = *(int *)(q + 12);
             CHBString *s = (CHBString *)(q - 20);
             if (v == 2) {

@@ -27,7 +27,6 @@ void f08900cdc(char *self)
 {
     CHBTrace t(&i08900cdc);
     char *s1 = *(char **)(self + 20) + 108;
-    __asm__("" : "+r"(s1));
     if (*(int *)s1) {
         char buf[100];
         int x = 0;
@@ -36,7 +35,6 @@ void f08900cdc(char *self)
             t.error(m1_08900cdc);
         } else {
             char *s2 = *(char **)(self + 20) + 108;
-            __asm__("" : "+r"(s2));
             if (*(int *)s2)
                 fail08900cdc(951, f_08900cdc, a_08900cdc);
             else

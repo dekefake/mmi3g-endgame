@@ -10,7 +10,6 @@ void f0874e050(char *self) __asm__("FUN_0874e050");
 void f0874e050(char *self)
 {
     register void (*sp)(char *) __asm__("r8") = s0874e050;
-    __asm__("" : "+r"(sp));
     *(char **)self = v0874e050;
     void *r = b0874e050(self);
     u0874e050(r, *(int *)(self + 136));
@@ -29,7 +28,6 @@ void f0874e4dc(char *self) __asm__("FUN_0874e4dc");
 void f0874e4dc(char *self)
 {
     register void (*sp)(char *) __asm__("r8") = s0874e4dc;
-    __asm__("" : "+r"(sp));
     *(char **)self = v0874e4dc;
     void *r = b0874e4dc(self);
     u0874e4dc(r, *(int *)(self + 136));
@@ -48,7 +46,6 @@ void f0874e6ec(char *self) __asm__("FUN_0874e6ec");
 void f0874e6ec(char *self)
 {
     register void (*sp)(char *) __asm__("r8") = s0874e6ec;
-    __asm__("" : "+r"(sp));
     *(char **)self = v0874e6ec;
     void *r = b0874e6ec(self);
     u0874e6ec(r, *(int *)(self + 136));
@@ -67,7 +64,6 @@ void f0874e908(char *self) __asm__("FUN_0874e908");
 void f0874e908(char *self)
 {
     register void (*sp)(char *) __asm__("r8") = s0874e908;
-    __asm__("" : "+r"(sp));
     *(char **)self = v0874e908;
     void *r = b0874e908(self);
     u0874e908(r, *(int *)(self + 136));
@@ -86,7 +82,6 @@ void f0874eb30(char *self) __asm__("FUN_0874eb30");
 void f0874eb30(char *self)
 {
     register void (*sp)(char *) __asm__("r8") = s0874eb30;
-    __asm__("" : "+r"(sp));
     *(char **)self = v0874eb30;
     void *r = b0874eb30(self);
     u0874eb30(r, *(int *)(self + 136));
@@ -105,7 +100,6 @@ void f0874ed4c(char *self) __asm__("FUN_0874ed4c");
 void f0874ed4c(char *self)
 {
     register void (*sp)(char *) __asm__("r8") = s0874ed4c;
-    __asm__("" : "+r"(sp));
     *(char **)self = v0874ed4c;
     void *r = b0874ed4c(self);
     u0874ed4c(r, *(int *)(self + 136));
@@ -124,7 +118,6 @@ void f0874ef74(char *self) __asm__("FUN_0874ef74");
 void f0874ef74(char *self)
 {
     register void (*sp)(char *) __asm__("r8") = s0874ef74;
-    __asm__("" : "+r"(sp));
     *(char **)self = v0874ef74;
     void *r = b0874ef74(self);
     u0874ef74(r, *(int *)(self + 136));
@@ -143,7 +136,6 @@ void f0874f464(char *self) __asm__("FUN_0874f464");
 void f0874f464(char *self)
 {
     register void (*sp)(char *) __asm__("r8") = s0874f464;
-    __asm__("" : "+r"(sp));
     *(char **)self = v0874f464;
     void *r = b0874f464(self);
     u0874f464(r, *(int *)(self + 136));
@@ -162,7 +154,6 @@ void f08752284(char *self) __asm__("FUN_08752284");
 void f08752284(char *self)
 {
     register void (*sp)(char *) __asm__("r8") = s08752284;
-    __asm__("" : "+r"(sp));
     *(char **)self = v08752284;
     void *r = b08752284(self);
     u08752284(r, *(int *)(self + 136));
@@ -181,7 +172,6 @@ void f08763ae0(char *self) __asm__("FUN_08763ae0");
 void f08763ae0(char *self)
 {
     register void (*sp)(char *) __asm__("r8") = s08763ae0;
-    __asm__("" : "+r"(sp));
     *(char **)self = v08763ae0;
     void *r = b08763ae0(self);
     u08763ae0(r, *(int *)(self + 136));
@@ -200,7 +190,6 @@ void f08765b08(char *self) __asm__("FUN_08765b08");
 void f08765b08(char *self)
 {
     register void (*sp)(char *) __asm__("r8") = s08765b08;
-    __asm__("" : "+r"(sp));
     *(char **)self = v08765b08;
     void *r = b08765b08(self);
     u08765b08(r, *(int *)(self + 136));

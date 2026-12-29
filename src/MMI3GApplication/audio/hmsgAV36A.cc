@@ -100,7 +100,6 @@ void S36A::f2(unsigned p)
 {
     CHBTrace trace(&trace090e9ac4);
     register Sub *sbp __asm__("r12") = &sub();
-    __asm__("" : "+r"(sbp));
     Sub &sb = *sbp;
     if (!sb.m_y)
         hbAssertFailed(429, file090e9ac4);
@@ -137,7 +136,6 @@ ok:
         hbAssertFailed(482, file090e9ac4);
     if (!send(m))
         hbAssertFailed(484, file090e9ac4);
-    __asm__ volatile("" : : "r"(n0));
     return;
 fail:
     if (lockStatus(&lock36A) == -1)
@@ -158,7 +156,6 @@ void S36A::f3(unsigned p)
 {
     CHBTrace trace(&trace090e859c);
     register Sub *sbp __asm__("r12") = &sub();
-    __asm__("" : "+r"(sbp));
     Sub &sb = *sbp;
     if (!sb.m_y)
         hbAssertFailed(445, file090e859c);
@@ -204,7 +201,6 @@ ok:
         hbAssertFailed(505, file090e859c);
     if (!send(m))
         hbAssertFailed(507, file090e859c);
-    __asm__ volatile("" : : "r"(n0));
     return;
 fail:
     if (lockStatus(&lock36A) == -1)
@@ -212,7 +208,6 @@ fail:
 done:
     if (m)
         m->v1();
-    __asm__ volatile("" : : "r"(n0));
 }
 
 extern const CHBTraceInfo trace090ca150 __asm__("d_09d7f120");
@@ -224,11 +219,9 @@ extern const char msgC090ca150[] __asm__("s_099acf30");
 void S36A::f5(unsigned p0)
 {
     register unsigned p __asm__("r10") = p0;
-    __asm__("" : "+r"(p));
     S36A *self = this;
     CHBTrace trace(&trace090ca150);
     register Sub *sbp __asm__("r12") = &self->sub();
-    __asm__("" : "+r"(sbp));
     Sub &sb = *sbp;
     if (!sb.m_y)
         hbAssertFailed(951, file090ca150);
@@ -310,7 +303,6 @@ void S36A::f6(unsigned p)
 {
     CHBTrace trace(&trace090fe7a0);
     register Sub *sbp __asm__("r12") = &sub();
-    __asm__("" : "+r"(sbp));
     Sub &sb = *sbp;
     if (!sb.m_y)
         hbAssertFailed(492, file090fe7a0);
@@ -362,7 +354,6 @@ void S36A::f6(unsigned p)
         int t = *(int *)(y + 60);
         char *list = y + 40;
         register int n __asm__("r10") = *(int *)list;
-        __asm__("" : "+r"(n));
         m->put(n);
         if (lockStatus(&lock36A) != -1)
             goto fail;
@@ -410,7 +401,6 @@ void S36A::f7(unsigned p)
 {
     CHBTrace trace(&trace090940a0);
     register Sub *sbp __asm__("r12") = &sub();
-    __asm__("" : "+r"(sbp));
     Sub &sb = *sbp;
     if (!sb.m_y)
         hbAssertFailed(628, file090940a0);

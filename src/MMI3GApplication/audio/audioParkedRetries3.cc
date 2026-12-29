@@ -133,11 +133,10 @@ extern void fn08433e18(void *, void *) __asm__("FUN_08433e18");
 
 extern "C" void FUN_08435624(char *self, int *list, Item08435624 *item)
 {
-    register int found __asm__("r8") = 0;
+    bool found = false;
     int i = 0;
     CHBTrace t(&ti08435624);
-    __asm__("" : "+r"(found));
-    if (found < *list) {
+    if (i < *list) {
         do {
             Item08435624 *p = fn0843184c(list, i);
             unsigned int b = p->id;
@@ -181,10 +180,6 @@ extern "C" int FUN_08431994(char *self, int a1, int a2, int *outIdx)
     fn084317c8(self);
     __asm__("" : "+r"(ret));
     if (ret < *(int *)(self + 24)) {
-        {
-            register int d __asm__("macl");
-            __asm__ volatile("" : "=r"(d));
-        }
         do {
             typedef unsigned char *(*AtFn)(void *, int);
             register AtFn f_at __asm__("r12") = fn08085ef4;
@@ -207,10 +202,6 @@ extern "C" int FUN_08431994(char *self, int a1, int a2, int *outIdx)
     } else {
         *outIdx = -1;
         t.info(s08431994_c);
-    }
-    {
-        register int z __asm__("r1");
-        __asm__ volatile("" : "=z"(z));
     }
     return ret;
 }
@@ -449,7 +440,6 @@ int C086028bc::f(void *a, char *b)
     S028bc s;
     register int z __asm__("r0") = 0;
     char *val = (char *)z;
-    __asm__("" : "+r"(z));
     m_b4 = z;
     m_b8 = z;
     m_bc = z;

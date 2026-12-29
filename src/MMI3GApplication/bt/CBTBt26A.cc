@@ -33,7 +33,6 @@ void CBthsPhonebook26A::f08833c04(const CHBString &s)
         mode = 0x81;
     char *h = (char *)m_hmi40;
     register int k __asm__("r1") = 0x134;
-    __asm__("" : "+r"(k));
     char *proxy = *(char **)(h + k);
     if (proxy) {
         char *vt = *(char **)proxy;

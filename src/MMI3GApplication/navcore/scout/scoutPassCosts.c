@@ -153,7 +153,6 @@ void scoutPassCosts(ScoutLabel *label)
             register ScoutLabel *const first __asm__("r0") = label->m_children;
             int isAttached = hasBranch(first, next);
 
-            __asm__("" : "+r"(isAttached));
             branch = first;
             if (isAttached)
                 branch = next;

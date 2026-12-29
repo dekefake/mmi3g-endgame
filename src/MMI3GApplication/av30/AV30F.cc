@@ -24,10 +24,8 @@ void j0860bcb8(char *p, int a, int b, int c, int e) __asm__("FUN_0860a070");
 void k0860bcb8(char *p, unsigned a, int b) __asm__("FUN_08718b30");
 
 void f0860bcb8(char *self, int x) __asm__("FUN_0860bcb8");
-void f0860bcb8(char *self0, int x)
+void f0860bcb8(char * const self, int x)
 {
-    register char *self __asm__("r13") = self0;
-    __asm__("" : "+r"(self));
     CHBTrace trace(&ti0860bcb8);
     trace.info(si0860bcb8, x);
     unsigned char *cnt = (unsigned char *)(self + 0x728);

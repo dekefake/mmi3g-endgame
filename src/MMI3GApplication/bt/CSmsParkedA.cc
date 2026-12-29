@@ -53,7 +53,6 @@ int f0897e8a8(ObjDa68 *self)
 {
     StateDa68 *st = self->m_4e4->m_14;
     register unsigned long ip __asm__("r9") = 0x9c;
-    __asm__("" : "+r"(ip));
     ip += (unsigned long)st;
     InnerDa68 *in = (InnerDa68 *)ip;
     if (st->m_194 != 2)

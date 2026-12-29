@@ -86,7 +86,6 @@ SManeuverData *fillManeuver(SManeuverCopy *self)
     data->m_angle = self->m_source->m_angle;
     memcpy(&self->m_data.m_turn, &self->m_source->m_turn, 14);
     int offset = 1788;
-    __asm__("" : "+r"(offset));
     SManeuverState *state = (SManeuverState *)((char *)data + offset);
     state->m_state = self->m_source->m_state;
     state->m_isCalculating = self->m_source->m_isCalculating == 1;

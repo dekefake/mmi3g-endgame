@@ -40,7 +40,7 @@ void h085db234_085dad1c(char *self) __asm__("FUN_085dad1c");
 
 void f085db234(char *self, const char *ev) __asm__("FUN_085db234");
 
-void f085db234(char *self, const char *ev)
+void f085db234(char * const self, const char * const ev)
 {
     CHBTrace trace(&t085db234);
     switch (*(unsigned short *)(ev + 26)) {
@@ -52,7 +52,6 @@ void f085db234(char *self, const char *ev)
         trace.error(m085db234_412);
         h085db234_085d39d8(self);
         trace.info(x085db234, (unsigned char)self[88] - 1);
-        __asm__ volatile("" : : "r"(self));
         break;
     case 0x413:
         trace.error(m085db234_413);

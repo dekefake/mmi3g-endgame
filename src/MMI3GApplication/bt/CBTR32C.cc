@@ -12,7 +12,7 @@ void sleep08080784(int ms) __asm__("FUN_08080784");
 int post088322ec(char *o, int *v) __asm__("FUN_088322ec");
 
 void reply08833478(char *self, int a) __asm__("FUN_08833478");
-void reply08833478(char *self, int a)
+void reply08833478(char * const self, int a)
 {
     CHBTrace t(&trace8833478);
     int l4, l8;
@@ -22,7 +22,6 @@ void reply08833478(char *self, int a)
     if (a != 0x205) {
         char *h = *(char **)(sub + 12);
         register int k __asm__("r1") = 0x134;
-        __asm__("" : "+r"(k));
         char *pr = *(char **)(h + k);
         if (pr) {
             register char *vt __asm__("r0") = *(char **)pr;
@@ -39,7 +38,6 @@ void reply08833478(char *self, int a)
         sleep08080784(1000);
         t.info(m8833478b, name08825314(*(int *)(sub + 12)));
         char *q = self + 124;
-        __asm__("" : "+r"(q));
         int z = *(int *)(q + 8);
         if (z) {
             l4 = 1;

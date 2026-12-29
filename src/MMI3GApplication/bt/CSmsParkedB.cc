@@ -155,14 +155,12 @@ void C0898e36c::f0898e36c()
 {
     CHBTrace trace(&trace_e36c);
     int kb4 = 0xb4;
-    __asm__("" : "+r"(kb4));
     trace.info(msg_e36c_1, m_4c.c_str(), ((SubB4_e36c *)((char *)m_2c + kb4))->m_4.c_str());
     if (F0813706c(&((SubB4_e36c *)((char *)m_2c + kb4))->m_4, &m_4c) != 0) {
         m_4c = ((SubB4_e36c *)((char *)m_2c + kb4))->m_4;
         State14_e36c *s14 = m_14;
         if (s14->m_188 == 2) {
             char *p = (char *)s14 + 120;
-            __asm__("" : "+r"(p));
             if (*(int *)(p + 16) == 0)
                 goto done;
         }
@@ -217,7 +215,6 @@ void C08988694::setState(int st)
         break;
     case 2: {
         ModeSub8694 *sub = &m_40.m_3c->m_6c;
-        __asm__("" : "+r"(sub));
         int m = sub->m_4;
         if (m == 2)
             goto ign2;
@@ -231,7 +228,6 @@ void C08988694::setState(int st)
     }
     case 3: {
         ModeSub8694 *sub = &m_40.m_3c->m_6c;
-        __asm__("" : "+r"(sub));
         if (sub->m_4 == 3)
             trace.info(msg_8694_3);
         else

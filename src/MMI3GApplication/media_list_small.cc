@@ -124,7 +124,6 @@ void FUN_0876e708(MediaList *self, const long long &fid)
 {
     Log log(d_09cf7798);
     ItemList *l = &self->m_items;
-    __asm__("" : "+r"(l));
     for (int i = 0; i < l->count; i++) {
         MediaItem &e = l->at(i);
         register long long id __asm__("r6") = e.fid;

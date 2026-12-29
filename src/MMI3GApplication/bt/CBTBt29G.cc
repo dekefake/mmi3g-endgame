@@ -60,7 +60,6 @@ int CBthsPhonebook29G::f08833650(int a)
     char *b = c - 60;
     CBthsHmiCtrl29G *hmi = *(CBthsHmiCtrl29G **)(b + 12);
     register int k __asm__("r1") = 0x134;
-    __asm__("" : "+r"(k));
     char *proxy = *(char **)((char *)hmi + k);
     if (proxy) {
         register char *vt __asm__("r0") = *(char **)proxy;

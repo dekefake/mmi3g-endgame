@@ -32,7 +32,7 @@ extern const char s19[] __asm__("s_0971bf84");
 extern const char s20[] __asm__("s_0971bf88");
 
 void f089c0054(char *self, char *p) __asm__("FUN_089c0054");
-void f089c0054(char *self, char *p)
+void f089c0054(char * const self, char * const p)
 {
     CHBTrace t(&i089c0054);
     if (t.isEnabled(64))
@@ -65,5 +65,4 @@ void f089c0054(char *self, char *p)
     t.info(s16, *(unsigned char *)(p + 61));
     t.info(s17, *(unsigned char *)(p + 62));
     t.info(s20, *(int *)(p + 64) ? s18 : s19);
-    __asm__ volatile("" : : "r"(p));
 }

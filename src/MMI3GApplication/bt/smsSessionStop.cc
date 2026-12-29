@@ -45,7 +45,6 @@ void S08981878::stop()
     trace.info(m2_08981878);
     setB(1);
     St08981878 *st = (St08981878 *)(self + 108);
-    __asm__("" : "+r"(st));
     if (st->m_4 != 4) {
         trace.info(m3_08981878);
         send08981878(self + 0xd04, 1);

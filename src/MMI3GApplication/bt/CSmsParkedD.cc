@@ -32,7 +32,6 @@ int C0898fa7c::convertResult(const int &result, const int &reason)
     trace.info(msg_fa7c_1, result, reason);
     if (result == 3) {
         Sub6c_fa7c *sub = &m_2c->m_6c;
-        __asm__("" : "+r"(sub));
         if (sub->m_4 == 3) {
             trace.info(msg_fa7c_2, result, reason);
             return 2;
@@ -137,7 +136,6 @@ void C0898c5dc::valuesChanged(CViewC5dc *view)
             m_17c.m_30->v4();
             m_17c.m_30 = 0;
             List1fc_c5dc *lp = &m_1fc;
-            __asm__("" : "+r"(lp));
             if (lp->m_count > 0)
                 F0898b7a8(this, lp);
         }
