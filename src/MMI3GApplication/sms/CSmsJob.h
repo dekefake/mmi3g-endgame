@@ -8,7 +8,9 @@
 enum {
     SMS_JOB_DOWNLOAD = 1,
     SMS_JOB_INCOMING = 4,
+    SMS_JOB_STORE = 5,
     SMS_JOB_SEND = 6,
+    SMS_JOB_DELETE = 7,
     SMS_JOB_BATCH = 10
 };
 
@@ -71,7 +73,7 @@ public:
 
 class CSmsSendJob : public CSmsJob {
 public:
-    CSmsSendJob(int request, CSmsDeviceListener *listener, const CSmsObject &object, const int &mode, int store);
+    CSmsSendJob(int request, CSmsDeviceListener *listener, const CSmsObject &object, const int &store, int result);
     int store() const { return m_store; }
     int mode() const { return m_mode; }
     const CSmsObject &object() const { return m_object; }
@@ -131,11 +133,23 @@ private:
 
 class CSmsDeleteJob : public CSmsJob {
 public:
-    CSmsDeleteJob();
+    CSmsDeleteJob(int request, CSmsDeviceListener *listener, const CIdList &objects, const int &storage);
     virtual void objectMoved(int newStorage, int oldId, int storage, int newId) __asm__("FUN_0896d5ec");
 
 private:
     CIdList m_objects;
+    CIdList m_deleted;
+    int m_storage;
+};
+
+class CSmsStoreJob : public CSmsJob {
+public:
+    CSmsStoreJob(int request, CSmsDeviceListener *listener, const CSmsObject &object, const int &store);
+
+private:
+    int m_store;
+    CSmsObject m_object;
+    int m_mode;
 };
 
 class CStorageList {

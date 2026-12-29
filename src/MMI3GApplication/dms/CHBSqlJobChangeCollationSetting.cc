@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/dms */
-/* asmtree-syms: _ZN12CHBSqlResultC1Ei=0x08323508 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN14CHBSqlJobEventC2EiiRK12CHBSqlResultRK9CHBString=0x08320ed4 _ZN9CHBSqlJobC2EiiP14CHBSqlDatabase=0x08321cc0 _ZN36CHBSqlJobChangeCollationSettingEventC1Eii=0x08317cfc _ZN36CHBSqlJobChangeCollationSettingEventC1EiiRK12CHBSqlResultRK9CHBString=0x08317d54 _ZTV36CHBSqlJobChangeCollationSettingEvent=0x09487a68 _ZN31CHBSqlJobChangeCollationSettingC1ERKiP14CHBSqlDatabaseP15CHBSqlCollationRK9CHBStringS7_=0x08317e74 _ZTV31CHBSqlJobChangeCollationSetting=0x09487aa0 _ZN31CHBSqlJobChangeCollationSettingC1ERKiP14CHBSqlDatabaseP15CHBSqlCollationRK9CHBStringS8_=0x08317e74 */
+/* asmtree-syms: _ZN12CHBSqlResultC1Ei=0x08323508 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN14CHBSqlJobEventC2EiiRK12CHBSqlResultRK9CHBString=0x08320ed4 _ZN9CHBSqlJobC2EiiP14CHBSqlDatabase=0x08321cc0 _ZN36CHBSqlJobChangeCollationSettingEventC1Eii=0x08317cfc _ZN36CHBSqlJobChangeCollationSettingEventC1EiiRK12CHBSqlResultRK9CHBString=0x08317d54 _ZTV36CHBSqlJobChangeCollationSettingEvent=0x09487a68 _ZN31CHBSqlJobChangeCollationSettingC1ERKiP14CHBSqlDatabaseP15CHBSqlCollationRK9CHBStringS7_=0x08317e74 _ZN31CHBSqlJobChangeCollationSettingC1ERKiP14CHBSqlDatabaseP15CHBSqlCollationS1_=0x08317ec8 _ZTV31CHBSqlJobChangeCollationSetting=0x09487aa0 _ZN31CHBSqlJobChangeCollationSettingC1ERKiP14CHBSqlDatabaseP15CHBSqlCollationRK9CHBStringS8_=0x08317e74 */
 #pragma interface
 
 #include "CHBSqlJob.h"
@@ -33,6 +33,8 @@ class CHBSqlJobChangeCollationSetting : public CHBSqlJob {
 public:
     CHBSqlJobChangeCollationSetting(const int &client, CHBSqlDatabase *database, CHBSqlCollation *collation,
                                     const CHBString &locale, const CHBString &variant);
+    CHBSqlJobChangeCollationSetting(const int &client, CHBSqlDatabase *database, CHBSqlCollation *collation,
+                                    const int &keyLevel);
     virtual ~CHBSqlJobChangeCollationSetting();
     virtual int execute() __asm__("FUN_08317f28");
     virtual void vf4_WorkerJob();
@@ -64,6 +66,12 @@ CHBSqlJobChangeCollationSetting::CHBSqlJobChangeCollationSetting(const int &clie
                                                                  const CHBString &variant)
     : CHBSqlJob(client, 0, database), m_collation(collation), m_locale(locale), m_variant(variant), m_keyLevel(-1),
       m_setting(1)
+{
+}
+
+CHBSqlJobChangeCollationSetting::CHBSqlJobChangeCollationSetting(const int &client, CHBSqlDatabase *database,
+                                                                 CHBSqlCollation *collation, const int &keyLevel)
+    : CHBSqlJob(client, 0, database), m_collation(collation), m_keyLevel(keyLevel), m_setting(0)
 {
 }
 
