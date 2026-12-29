@@ -103,24 +103,24 @@ int readWayNames(const SSegmentQuery *query, SSegmentInfo *info, void *other) __
 struct SSegmentCache {
     int m_id;
     int m_result;
+    SSegmentInfo m_info;
 };
 
 extern SSegmentCache segmentCache __asm__("d_09c9b768");
-extern SSegmentInfo cachedInfo __asm__("d_09c9b770");
 
 int readSegment(const SSegmentQuery *query, SSegmentInfo *info) __asm__("FUN_0829620c");
 
 int readSegment(const SSegmentQuery *query, SSegmentInfo *info)
 {
     if (query->m_id == segmentCache.m_id) {
-        memcpy(info, &cachedInfo, 244);
+        memcpy(info, &segmentCache.m_info, 244);
         return segmentCache.m_result;
     }
     int result = readWayNames(query, info, 0);
     if (result >= 0) {
         segmentCache.m_result = result;
         segmentCache.m_id = query->m_id;
-        memcpy(&cachedInfo, info, 244);
+        memcpy(&segmentCache.m_info, info, 244);
     }
     return result;
 }

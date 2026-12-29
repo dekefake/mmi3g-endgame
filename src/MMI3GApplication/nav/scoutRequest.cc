@@ -32,7 +32,6 @@ extern int lastBlockTime __asm__("d_09a32e3c");
 extern int guidancePhase __asm__("d_09cb8888");
 extern int targetTwid __asm__("d_09cb0594");
 extern CNavPoint target __asm__("d_09cb057c");
-extern unsigned short targetHeading __asm__("d_09cb0586");
 extern SNavPoint currentPoint __asm__("d_09cafd28");
 extern unsigned short currentHeading __asm__("d_09cafd32");
 
@@ -133,7 +132,7 @@ void readTargetDirection(const SNavPoint *point, short *heading, int *distance)
     }
     measure(&target, point, distance, heading);
     rgTrace(&traceDebug, s_direction, currentPoint.m_x, currentPoint.m_y, currentHeading, target.m_x, target.m_y,
-            targetHeading);
+            (unsigned short)target.m_heading);
 }
 
 void stopScout(int mode)

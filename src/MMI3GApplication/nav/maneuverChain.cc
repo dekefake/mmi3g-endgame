@@ -1,14 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: memset=0x0804b7cc */
 #include "maneuverRecord.h"
+#include "guidanceDetails.h"
 
 class CSpeechJob;
 struct SGuidanceList;
 struct SVoiceState;
-
-struct SPlannedManeuver {
-    int m_0[9];
-};
 
 struct SSpeechState {
     char m_0[26];
@@ -21,7 +18,7 @@ struct SSpeechState {
 };
 
 extern SSpeechState speechState __asm__("d_09cb8d9c");
-extern SPlannedManeuver plannedManeuvers[] __asm__("d_09cb8e20");
+extern CGuidanceDetails guidanceDetails __asm__("d_09cb8de4");
 extern int currentDistance __asm__("d_09cafe54");
 
 int streetOf(CSpeechJob *job, int kind) __asm__("FUN_0828bed4");
@@ -52,7 +49,7 @@ void planManeuvers(CSpeechJob *job, SManeuverRecord *maneuver, int isNew)
         speechState.m_64 = 0;
     }
     int distance = currentDistance;
-    memset(plannedManeuvers, 0, 180);
+    memset(guidanceDetails.m_planned, 0, 180);
     unsigned int count = 0;
     SManeuverRecord *current = firstManeuver(guidanceList(), 1);
     if (current) {
@@ -66,7 +63,7 @@ void planManeuvers(CSpeechJob *job, SManeuverRecord *maneuver, int isNew)
                 else
                     current->m_announced = announceLast(job, current);
             }
-            planManeuver(current, &distance, &plannedManeuvers[count]);
+            planManeuver(current, &distance, &guidanceDetails.m_planned[count]);
             count++;
             if (count > 4)
                 break;

@@ -1,10 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN10CRGSegInfoC1ERK5CTwidh=0x082962b0 */
+#include "guidanceDetails.h"
 #include "CRGSegInfo.h"
 
 class CRGRouteList;
 struct SGuidanceList;
-struct SPlannedManeuver;
 struct SRoutePlan;
 struct SRouteTarget;
 
@@ -152,7 +152,7 @@ enum { STATE_ACTIVE = 2, STATE_REPEATED = 3, OPTIMIZER_DRIVING = 11, OPTIMIZER_A
 enum { LANE_REVERSED = 8, LANE_VECTOR = 16, LANE_LAST = 64, KIND_EXIT = 7, KIND_ROUNDABOUT = 9, KIND_HIDDEN = 30 };
 
 extern SSpeechState speechState __asm__("d_09cb8d9c");
-extern SPlannedManeuver plannedManeuvers __asm__("d_09cb8e20");
+extern CGuidanceDetails guidanceDetails __asm__("d_09cb8de4");
 extern SGuidanceData guidanceData __asm__("d_09cc74e0");
 extern SCountrySettings countrySettings __asm__("d_09a5b274");
 extern int systemSettings[] __asm__("d_098749e8");
@@ -249,7 +249,7 @@ void updateGuidanceOutput(int state, short kind, short part)
                 if (isSpoken || speechState.m_phase == 46) {
                     int distance = currentDistance;
                     guidanceData.m_maneuver->m_arrow = maneuverArrow(guidanceData.m_maneuver, 0, 1);
-                    planManeuver(guidanceData.m_maneuver, &distance, &plannedManeuvers);
+                    planManeuver(guidanceData.m_maneuver, &distance, guidanceDetails.m_planned);
                 }
             }
             if (isRoundaboutHidden && guidanceData.m_maneuver->m_kind == KIND_ROUNDABOUT)

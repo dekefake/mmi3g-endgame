@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc */
 #pragma interface
+#include "guidanceDetails.h"
 #include "ISpeechOutput.h"
 #include "maneuverRecord.h"
 #include "rgTrace.h"
@@ -73,7 +74,7 @@ extern char isTestMode __asm__("d_09a5b27f");
 extern short currentHeading __asm__("d_09cafd24");
 extern int currentDistance __asm__("d_09cafe54");
 extern int announcedPhase __asm__("d_09cb8dc4");
-extern short targetAngle __asm__("d_09cb8df0");
+extern CGuidanceDetails guidanceDetails __asm__("d_09cb8de4");
 struct SNavPoint;
 extern SNavPoint currentPoint __asm__("d_09cafd28");
 
@@ -570,7 +571,7 @@ int announceMain(unsigned int flags, int isForced, SManeuverRecord *maneuver, SM
                 heading = difference;
                 if (difference > 20) {
                     status = 0;
-                    rgTrace(&traceInfo, s_targetChanged, guidanceState.m_status, status, targetAngle);
+                    rgTrace(&traceInfo, s_targetChanged, guidanceState.m_status, status, guidanceDetails.m_angle);
                 }
             }
         }
