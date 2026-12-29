@@ -168,7 +168,6 @@ found:
             else
                 names->m_names[i] = xacReadNameId(entry);
         } else {
-            __asm__("" : : "r"(entry));
             names->m_names[i] = 0x3ffff;
         }
         second += size;

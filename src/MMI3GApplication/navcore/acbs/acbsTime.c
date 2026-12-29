@@ -84,7 +84,6 @@ void splitSeconds(SAcbsTime *time, int seconds)
     day -= starts[month];
     month++;
     int days = total / 86400 + 3;
-    asm("" : "+r"(days) : : "r4");
     int weekday = days % 7;
     int hour = seconds / 3600;
     seconds -= hour * 3600;

@@ -60,12 +60,10 @@ void announceNextStreet(CSpeechJob *job, SManeuverRecord *maneuver, SManeuverRec
         return;
     if (isSame) {
         SSegmentPosition *at = &first;
-        __asm__("" : "+r"(at));
         readPosition(segmentOf(previous)->m_id, 0, at);
         const short *firstAt = &at->m_part.m_heading;
         int nextId = segmentOf(next)->m_id;
         SSegmentPosition *nextAt = &second;
-        __asm__("" : "+r"(nextAt));
         readPosition(nextId, 0, nextAt);
         const short *secondAt = &nextAt->m_part.m_heading;
         int unused = nextId & 2;

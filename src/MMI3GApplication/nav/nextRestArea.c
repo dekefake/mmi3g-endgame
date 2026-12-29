@@ -79,7 +79,6 @@ int nextRestArea(int twid, int *next, int *length)
         int error = querySegment(id, direction, &segment);
         crossing.m_start = segment.m_start;
         int offset = 756;
-        __asm__("" : "+r"(offset));
         crossing.m_part = *(const SSegmentPart *)((char *)&crossing + offset);
         crossing.m_count = 1;
         if (error)

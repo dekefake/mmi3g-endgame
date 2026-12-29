@@ -225,6 +225,5 @@ int copyScoutPath(CScoutLink *link, int mode)
     done:
         return 0;
     }
-    __asm__("" : "=m"(scoutCopyError));
     return scoutCopyError;
 }
