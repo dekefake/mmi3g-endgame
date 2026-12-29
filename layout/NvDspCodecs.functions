@@ -225,7 +225,7 @@
 8074f5e4 84 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_verify_certificate -o2 --symdebug:none
 8076cac0 228 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_update_quantiser_matrices 4.32 -o3 -ml3
 8076cce8 84 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_show_frame 4.32 -o3 -ml3
-8076cd6c 11c src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_show_field 4.32 -o3 -ml3
+8076cd6c 11c src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_show_field 4.32 -o3 -ml3
 8076ce88 f8 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_video_slices 4.32 -o3 -ml3
 8076cf80 288 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_video_picture_end 4.32 -o3 -ml3
 8076d208 450 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_sequence_header 4.32 -o3 -ml3
@@ -257,6 +257,11 @@
 807704c4 144 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_decode_header 4.32 -o3 -ml3
 80770608 260 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_decode_frame 4.32 -o3 -ml3
 80770868 128 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_buffer_records 4.32 -o3 -ml3
+807712a0 20c src/NvDspCodecs/mpeg2/mpeg2_error.c .text=_mpeg2_report_error 4.32 -o3 -ml3
+807714ac ac src/NvDspCodecs/mpeg2/mpeg2_error.c .text=_mpeg2_output_last_frame 4.32 -o3 -ml3
+80771558 160 src/NvDspCodecs/mpeg2/mpeg2_error.c .text=_mpeg2_measure 4.32 -o3 -ml3
+807716b8 16c src/NvDspCodecs/mpeg2/mpeg2_error.c .gap=_mpeg2_init_state 4.32 -o3 -ml3
+80771824 2c0 src/NvDspCodecs/mpeg2/mpeg2_error.c .text=_mpeg2_decode_first_header 4.32 -o3 -ml3
 80772ee0 444 src/NvDspCodecs/mpeg2/mpeg2_records.c .text 4.32 -o3 -ml3
 807739a0 10 src/NvDspCodecs/mpeg2/mpeg2_more_bits.c .text 4.32 -o3 -ml3
 807739c0 20 src/NvDspCodecs/mpeg2/mpeg2_table_record.c .text 4.32 -o3 -ml3
@@ -434,6 +439,8 @@
 807cc700 2cc src/NvDspCodecs/sbc/sbc_codec.c .text
 807cf800 1bc src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .text
 807d0280 190 src/NvDspCodecs/transfer/NvTransferSchedulerSem.c .text
+807d0420 18c src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_control 4.32 -o3 -ml3
+807d1120 170 src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_init 4.32 -o3 -ml3
 807d2200 14c src/NvDspCodecs/transfer/NvTransferSchedulerNotify.c .text
 807d2720 138 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text
 807d3580 10c src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_create
@@ -443,11 +450,13 @@
 807d5a60 b0 src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_init 4.32 -o3 -ml3
 807d5d60 ac src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_change_channels 4.32 -o3 -ml3
 807d5fa0 a8 src/NvDspCodecs/drivers/mcbsp_md_init.c .text
+807d61e0 b0 src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_free 4.32 -o3 -ml3
 807d6ca0 94 src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_delete
 807d7b00 80 src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_get
 807d8000 6c src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_put
 807d9120 28 src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_init
 807d9bc0 8 src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_get_channel_count 4.32 -o3 -ml3
+807d9c20 8 src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_num_alloc 4.32 -o3 -ml3
 80814de8 2998 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .far
 80817780 2180 src/NvDspCodecs/main/NvMain.c .far
 8081a0a8 a8 src/NvDspCodecs/dtcp/dtcp_task.c .far

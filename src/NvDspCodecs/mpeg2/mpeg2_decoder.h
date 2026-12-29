@@ -18,14 +18,16 @@ typedef struct {
     const unsigned *data;
 } Mpeg2Bits;
 
+typedef struct IDMA2_Obj *IDMA2_Handle;
+
 typedef struct {
-    int channel;
+    IDMA2_Handle channel;
     int queue;
 } IDMA2_ChannelRec;
 
 typedef struct {
-    int bitstream;
-    int channel[12];
+    IDMA2_Handle bitstream;
+    IDMA2_Handle channel[12];
 } Mpeg2Dma;
 
 typedef struct {
@@ -319,7 +321,7 @@ struct Mpeg2Decoder {
     unsigned char last_macroblock_intra;
     unsigned char interlaced_frame;
     Mpeg2Dma dma;
-    unsigned char unknown_5a8[4];
+    int unknown_5a8;
     unsigned char previous_coding_type;
     Mpeg2Tables table_storage;
     Mpeg2BufferManager *buffers;
@@ -333,7 +335,7 @@ struct Mpeg2Decoder {
     unsigned char sequence_info[20];
     unsigned char dma_failed;
     unsigned char unknown_94d[4];
-    unsigned char error;
+    signed char error;
     int output_limit;
     int unknown_958;
     Mpeg2UserData user_data;
@@ -342,10 +344,32 @@ struct Mpeg2Decoder {
 };
 
 typedef struct {
+    int display_height;
+    int display_width;
+    int frame_rate;
+    int bit_rate;
+    int interlaced;
+} Mpeg2StreamInfo;
+
+typedef struct {
+    int unknown_0;
+    void *data;
+    int skip_mode;
+} Mpeg2Command;
+
+typedef struct {
     const void *functions;
-    int unknown_4;
+    Mpeg2Command *command;
     Mpeg2Decoder *decoder;
 } Mpeg2Handle;
+
+typedef struct {
+    unsigned size;
+    unsigned width;
+    unsigned height;
+} Mpeg2Params;
+
+enum { MPEG2_FLUSH = 2, MPEG2_LAST_FRAME = 3, MPEG2_SET_UNKNOWN = 6, MPEG2_GET_INFO = 11, MPEG2_SET_SKIP_MODE = 12 };
 
 enum { I_PICTURE, P_PICTURE, B_PICTURE, D_PICTURE };
 enum { TOP_FIELD = 1, BOTTOM_FIELD, FRAME_PICTURE };
@@ -368,7 +392,7 @@ extern int mpeg2_get_bit(Mpeg2Bits *bits, Mpeg2Decoder *decoder);
 extern int mpeg2_get_bits(Mpeg2Bits *bits, int count, Mpeg2Decoder *decoder);
 extern int mpeg2_show_bits(Mpeg2Bits *bits, int count);
 extern int mpeg2_skip_bits(Mpeg2Bits *bits, int count, Mpeg2Decoder *decoder);
-extern void mpeg2_next_start_code(Mpeg2Bits *bits, Mpeg2Decoder *decoder, unsigned char *error);
+extern void mpeg2_next_start_code(Mpeg2Bits *bits, Mpeg2Decoder *decoder, signed char *error);
 
 extern void mpeg2_decode_i_picture(Mpeg2Decoder *decoder);
 extern void mpeg2_decode_p_picture(Mpeg2Decoder *decoder);
@@ -388,7 +412,7 @@ extern void mpeg2_display_frame(unsigned char *luma, unsigned char *cb, unsigned
 extern unsigned char mpeg2_init_memory(Mpeg2Decoder **decoder, const IALG_MemRec *memory);
 extern unsigned char mpeg2_init_tables(Mpeg2Tables *tables, const IALG_MemRec *memory);
 extern void mpeg2_init_state(Mpeg2Decoder *decoder);
-extern unsigned char mpeg2_init_buffers(Mpeg2Decoder *decoder, const IALG_MemRec *memory);
+extern unsigned char mpeg2_init_buffers(Mpeg2Decoder *decoder, const IALG_MemRec *memory, const Mpeg2Params *params);
 extern unsigned char mpeg2_decoder_records(IALG_MemRec *memory);
 extern unsigned char mpeg2_table_records(IALG_MemRec *memory);
 extern unsigned char mpeg2_buffer_records(unsigned width, unsigned height, IALG_MemRec *memory);
@@ -398,6 +422,7 @@ extern void mpeg2_sequence_extension(Mpeg2Decoder *decoder);
 extern void mpeg2_skip_extension_and_user_data(Mpeg2Decoder *decoder);
 extern int mpeg2_picture_rate(Mpeg2Decoder *decoder);
 extern int mpeg2_max_bit_rate(Mpeg2Decoder *decoder);
+extern int mpeg2_measure(Mpeg2Bits *bits, int *height, int *width);
 extern void mpeg2_wait_macroblock(int unknown_0, int unknown_4, int unknown_8, Mpeg2Decoder *decoder);
 extern unsigned char mpeg2_frame_records(unsigned width, unsigned height, IALG_MemRec *memory);
 extern void mpeg2_predict_frame(void);
@@ -410,8 +435,8 @@ extern void mpeg2_decode_slices(Mpeg2Decoder *decoder);
 extern void mpeg2_output_frame(Mpeg2BufferManager *buffers, Mpeg2Frame *current, Mpeg2Frame *reference, unsigned char picture_coding_type,
                                unsigned char *display_state, unsigned short width, unsigned short height);
 
-extern void decoder_dma_configure(int channel, DecoderDmaParams *params);
-extern void decoder_dma_wait(int channel);
+extern void decoder_dma_configure(IDMA2_Handle channel, DecoderDmaParams *params);
+extern void decoder_dma_wait(IDMA2_Handle channel);
 extern void *memcpy(void *destination, const void *source, unsigned size);
 extern void *memset(void *destination, int value, unsigned size);
 

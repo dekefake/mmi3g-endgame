@@ -235,6 +235,9 @@
 80770be0 mpeg2_start_picture
 807710e8 mpeg2_output_frame
 807712a0 mpeg2_report_error
+807714ac mpeg2_output_last_frame
+80771558 mpeg2_measure
+807716b8 mpeg2_init_state
 80771824 mpeg2_decode_first_header
 80772664 mpeg2_read_sequence_size
 80772ee0 mpeg2_set_record

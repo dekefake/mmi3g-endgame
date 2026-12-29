@@ -1,5 +1,12 @@
 #include "mpeg2_decoder.h"
 
+static __inline void output_frame(Mpeg2Decoder *decoder)
+{
+    mpeg2_output_frame(decoder->buffers, decoder->current, decoder->forward, decoder->picture_coding_type,
+                       &decoder->display_state, decoder->horizontal_size, decoder->vertical_size);
+}
+
+
 void mpeg2_update_quantiser_matrices(Mpeg2Decoder *decoder)
 {
     short *intra = decoder->intra_scale;
@@ -35,11 +42,12 @@ void mpeg2_show_frame(Mpeg2Decoder *decoder)
 
 void mpeg2_show_field(Mpeg2Decoder *decoder)
 {
-    decoder->second_field = ((decoder->picture_structure != FRAME_PICTURE) ^ decoder->second_field) & 1;
+    decoder->second_field = (decoder->second_field ^ (decoder->picture_structure != FRAME_PICTURE)) & 1;
     if (decoder->picture_structure == FRAME_PICTURE)
-        mpeg2_show_frame(decoder);
+        output_frame(decoder);
     else if (!decoder->second_field)
-        mpeg2_show_frame(decoder);
+        output_frame(decoder);
+    decoder->frame_shown = 1;
 }
 
 void mpeg2_video_slices(Mpeg2Decoder *decoder)
@@ -66,12 +74,12 @@ int mpeg2_video_picture_end(Mpeg2Decoder *decoder, Mpeg2Output *output)
     if (decoder->picture_structure != FRAME_PICTURE && decoder->second_field)
         status->fields = 1;
     if (decoder->dma_failed == 1) {
-        decoder->current->picture.status.corrupt = 1;
+        status->corrupt = 1;
         mpeg2_longjmp(decoder, 2);
     } else if (bits->position < bits->size && mpeg2_show_bits(bits, 32) == SEQUENCE_END_CODE) {
         mpeg2_skip_bits(bits, 32, decoder);
-        mpeg2_output_last_frame(decoder);
         output->consumed = (bits->position + 7) >> 3;
+        mpeg2_output_last_frame(decoder);
         memset(decoder->sequence_info, 0, 20);
         memset(decoder->user_data_info, 0, 20);
         decoder->sequence_valid = 0;
@@ -725,7 +733,7 @@ void mpeg2_library_version(Mpeg2Handle *handle, char *output)
     *output = character;
 }
 
-unsigned char mpeg2_init_buffers(Mpeg2Decoder *decoder, const IALG_MemRec *memory)
+unsigned char mpeg2_init_buffers(Mpeg2Decoder *decoder, const IALG_MemRec *memory, const Mpeg2Params *params)
 {
     Mpeg2BufferObject *object = memory[0].base;
     Mpeg2FrameMemory *frames;
@@ -943,8 +951,8 @@ static __inline void set_record(unsigned size, int alignment, int attrs, int spa
 {
     int remainder;
 
-    memory->size = size;
     memory->alignment = alignment;
+    memory->size = size;
     if (memory->alignment > 128)
         memory->alignment = 128;
     remainder = memory->size & (memory->alignment - 1);
