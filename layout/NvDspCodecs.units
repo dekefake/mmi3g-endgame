@@ -282,8 +282,6 @@
 8085be38 140 src/NvDspCodecs/wrappers/mp3dec_setup_memtab.c
 8085bf78 140 src/NvDspCodecs/wrappers/mp3dec_delete_memtab.c
 8085c0b8 7 src/NvDspCodecs/wrappers/mp3dec_name.c
-8085c0c8 1c src/NvDspCodecs/mixer/audio_capture_channel_ids.c
-8085c0e4 131 src/NvDspCodecs/mixer/audio_mixer_strings.c
 8085c218 20 src/NvDspCodecs/mpeg4/mpeg4_deblock_strength.c
 8085c238 20 src/NvDspCodecs/mpeg4/mpeg4_deblock_strength_x4.c
 8085c258 20 src/NvDspCodecs/mpeg4/mpeg4_luma_dc_scaler_x1_5.c
@@ -455,8 +453,6 @@
 80892a70 20 src/NvDspCodecs/drivers/cinit_mcbsp_codec_md_params.c
 80892a90 20 src/NvDspCodecs/drivers/cinit_mcbsp_codec_md_fxns.c
 80892ab0 40 src/NvDspCodecs/drivers/cinit_mcbsp_config.c
-80892b68 30 src/NvDspCodecs/main/cinit_audio_mixer_channels.c
-80892b98 48 src/NvDspCodecs/main/cinit_audio_playback_inputs.c
 80892c70 28 src/NvDspCodecs/bios/cinit_tsk_attrs.c
 80892cc0 30 src/NvDspCodecs/cal/cinit_shared_module_fxns.c
 80892cf0 30 src/NvDspCodecs/cal/cinit_shared_module_ialg_fxns.c
