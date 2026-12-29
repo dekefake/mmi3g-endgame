@@ -828,6 +828,7 @@ int updateRoute()
     }
     state = 0;
     isNewWay = 1;
+    int isReady = 0;
     if (optimizerState() == 0) {
         updateOptions();
         if (isPrecalculated()) {
@@ -843,297 +844,305 @@ int updateRoute()
             usePrecalculated();
             isWayChanged = 1;
             requestFullGuidance(2);
-            goto newRoute;
-        }
-        isTunnel = 1;
-        if (!isIdleJob() || fullScoutState()) {
-            breakCorridor(s_function, 4);
-            return 0;
-        }
-        scoutFailures = state;
-        if (positionMode == 3) {
-            error = chooseTouchPoint(&currentPoint, &startTwid, &startDirection);
-            if (error < 0)
-                rgTrace(&traceError, s_noOffroadStart);
+            isReady = 1;
         } else {
-            error = selectStartVector();
-            if (error)
-                rgTrace(&traceError, s_noStreetStart);
-        }
-        int isPredicted = 0;
-        bool isDone = false;
-        if (!isScenicRoute(currentOptions()) && isRouteTwid(&targetVectors, startTwid, startDirection)) {
-            if (positionMode == 4) {
-                rgTrace(&traceInfo, s_noWayAtTarget);
-                setOffroadSymbol(s_noWayAtTarget, 0);
-                if (guidanceState.m_status == 6)
-                    return 0;
-                if (hasNoPoint(&targetVectors.m_point)) {
-                    rgTrace(&traceInfo, s_announceTarget);
-                    announceTarget();
-                    set_new_zf_phase(6);
-                    return 0;
-                }
-                SSegmentPosition position;
-                if (targetDistance(laneSender()) > 135 && targetDistance(laneSender()) <= 224 &&
-                    !querySegment(startTwid, startDirection, &position)) {
-                    if (!(position.m_part.m_attributes & 24) &&
-                        isRouteTwid(&targetVectors, startTwid, 1 - startDirection)) {
-                        clearBlockedWays();
-                        blockWay(startTwid | (startDirection == 1));
-                        blockWay(startTwid | (startDirection == 0));
-                        setOptimizerState(s_turnRoute, 2);
-                        isDone = true;
-                    }
-                    if (!isDone) {
-                        if (position.m_part.m_direction + ((position.m_part.m_attributes >> 3) & 3) == 2) {
-                            isPredicted = 1;
-                            rgTrace(&traceInfo, s_forcePrediction, isPredicted);
-                            isDone = true;
-                        }
-                    }
-                }
-                if (!isDone) {
-                    clearBlockedWays();
-                    blockWay(startTwid | (startDirection == 1));
-                    setOptimizerState(s_bypassScout, 2);
-                }
-            } else if (positionMode == 3) {
-                if (startOffroad()) {
-                    rgTrace(&traceInfo, s_arrows2);
-                    if (!mustBeQuiet)
-                        zfsage_strassennetzverlassen(1);
-                }
-                return 0;
-            } else {
-                rgTrace(&traceInfo, s_waitForStreet);
-            }
-        }
-        if (optimizerState() == 0 && setTargetVector(-2)) {
-            rgTrace(&traceSpeech, s_noTargetVector);
-            setOffroadSymbol(s_noTargetVector, 1);
-            return 0;
-        }
-        if (optimizerState() == 0 && setStartVector(startTwid | (startDirection == 1), 0, isPredicted)) {
-            if (!updateOptions()->m_isActive && startLoops > 1) {
-                rgTrace(&traceWarning, s_alreadySlow);
-                return 0;
-            }
-            rgTrace(&traceError, s_startVectorFailed, startTwid, startDirection);
-            if (!updateOptions()->m_isActive) {
-                if (!startLoops) {
-                    startLoops = 6;
-                    rgTrace(&traceDebug, s_goSlow);
-                } else if (readNavCdState()) {
-                    return -12;
-                }
-                setOffroadSymbol(s_noStartVector, 1);
-                return 0;
-            }
-        }
-        startLoops = 0;
-        if (optimizerState() == 0) {
-            prepareScout(-2);
-            if (zfsc_start_scout(s_function, 22, isFerry, 1)) {
-                rgTrace(&traceWarning, s_noScout);
-                setOffroadSymbol(s_noScout, 1);
-                return 0;
-            }
-            scoutFailures = 0;
-            setOptimizerState(s_scoutStarted, 1);
-            if (scoutErrors <= 4)
-                setOffroadSymbol(s_scoutStarted, 0);
-        }
-    }
-    if (optimizerState() == 1) {
-        if (!isMultipleScout(activeScout()))
             isTunnel = 1;
-        error = lookForScout(s_function);
-        if (error >= 0) {
-            switch (activeScout()) {
-            case 5:
-            case 23:
+            if (!isIdleJob() || fullScoutState()) {
+                breakCorridor(s_function, 4);
                 return 0;
-            case 6:
-            case 24:
-                setOptimizerState(s_scoutDone, 3);
-                break;
-            default:
-                error = -2;
-                break;
             }
-        }
-        if (activeScout() == 24 && netLoaderState() != 52) {
-            CRouteHandle way;
-            way.open(routeWay(0));
-            if ((way.flags() & 192) == 192) {
-                error = -3;
-                rgTrace(&traceInfo, s_illegalManeuver);
-                setScoutMode(4);
+            scoutFailures = state;
+            if (positionMode == 3) {
+                error = chooseTouchPoint(&currentPoint, &startTwid, &startDirection);
+                if (error < 0)
+                    rgTrace(&traceError, s_noOffroadStart);
+            } else {
+                error = selectStartVector();
+                if (error)
+                    rgTrace(&traceError, s_noStreetStart);
             }
-        }
-        if (error < 0) {
-            if (error == -1 && ++scoutFailures <= 9)
-                return 0;
-            rgTrace(&traceWarning, s_scoutError, error, scoutErrors);
-            if (scoutErrors > 4)
-                setOffroadEntry(s_fiveErrors, 1);
-            if (isScenicRoute(currentOptions()) && isRouteTwid(&targetVectors, startTwid, startDirection)) {
+            int isPredicted = 0;
+            bool isDone = false;
+            if (!isScenicRoute(currentOptions()) && isRouteTwid(&targetVectors, startTwid, startDirection)) {
                 if (positionMode == 4) {
                     rgTrace(&traceInfo, s_noWayAtTarget);
                     setOffroadSymbol(s_noWayAtTarget, 0);
-                    if (guidanceState.m_status != 6) {
+                    if (guidanceState.m_status == 6)
+                        return 0;
+                    if (hasNoPoint(&targetVectors.m_point)) {
                         rgTrace(&traceInfo, s_announceTarget);
                         announceTarget();
                         set_new_zf_phase(6);
+                        return 0;
+                    }
+                    SSegmentPosition position;
+                    if (targetDistance(laneSender()) > 135 && targetDistance(laneSender()) <= 224 &&
+                        !querySegment(startTwid, startDirection, &position)) {
+                        if (!(position.m_part.m_attributes & 24) &&
+                            isRouteTwid(&targetVectors, startTwid, 1 - startDirection)) {
+                            clearBlockedWays();
+                            blockWay(startTwid | (startDirection == 1));
+                            blockWay(startTwid | (startDirection == 0));
+                            setOptimizerState(s_turnRoute, 2);
+                            isDone = true;
+                        }
+                        if (!isDone) {
+                            if (position.m_part.m_direction + ((position.m_part.m_attributes >> 3) & 3) == 2) {
+                                isPredicted = 1;
+                                rgTrace(&traceInfo, s_forcePrediction, isPredicted);
+                                isDone = true;
+                            }
+                        }
+                    }
+                    if (!isDone) {
+                        clearBlockedWays();
+                        blockWay(startTwid | (startDirection == 1));
+                        setOptimizerState(s_bypassScout, 2);
+                    }
+                } else if (positionMode == 3) {
+                    if (startOffroad()) {
+                        rgTrace(&traceInfo, s_arrows2);
+                        if (!mustBeQuiet)
+                            zfsage_strassennetzverlassen(1);
                     }
                     return 0;
+                } else {
+                    rgTrace(&traceInfo, s_waitForStreet);
                 }
-                if (positionMode == 3 && startOffroad()) {
-                    rgTrace(&traceInfo, s_arrows1);
-                    if (!mustBeQuiet)
-                        zfsage_strassennetzverlassen(1);
+            }
+            if (optimizerState() == 0 && setTargetVector(-2)) {
+                rgTrace(&traceSpeech, s_noTargetVector);
+                setOffroadSymbol(s_noTargetVector, 1);
+                return 0;
+            }
+            if (optimizerState() == 0 && setStartVector(startTwid | (startDirection == 1), 0, isPredicted)) {
+                if (!updateOptions()->m_isActive && startLoops > 1) {
+                    rgTrace(&traceWarning, s_alreadySlow);
                     return 0;
                 }
-                rgTrace(&traceInfo, s_waitForStreet);
+                rgTrace(&traceError, s_startVectorFailed, startTwid, startDirection);
+                if (!updateOptions()->m_isActive) {
+                    if (!startLoops) {
+                        startLoops = 6;
+                        rgTrace(&traceDebug, s_goSlow);
+                    } else if (readNavCdState()) {
+                        return -12;
+                    }
+                    setOffroadSymbol(s_noStartVector, 1);
+                    return 0;
+                }
             }
-            clearCounter(0);
-            clearCounter(1);
-            rgTrace(&traceInfo, s_tryAgain);
-            setOptimizerState(s_scoutFailed, 0);
-            resetScout(s_scoutFailed);
-            return 0;
+            startLoops = 0;
+            if (optimizerState() == 0) {
+                prepareScout(-2);
+                if (zfsc_start_scout(s_function, 22, isFerry, 1)) {
+                    rgTrace(&traceWarning, s_noScout);
+                    setOffroadSymbol(s_noScout, 1);
+                    return 0;
+                }
+                scoutFailures = 0;
+                setOptimizerState(s_scoutStarted, 1);
+            if (scoutErrors <= 4)
+                setOffroadSymbol(s_scoutStarted, 0);
         }
-    }
-    activeScout();
-    setOffroadSymbol(s_scoutOk, 0);
-    setOffroadEntry(s_scoutOk, 0);
-    int optimizer = optimizerState();
-    if (optimizer == 2) {
-        adoptScoutWay(-1, 3, 1, 0);
-        setWayType(routeWay(3), 1);
-        isWayChanged = 1;
-        requestFullGuidance(2);
-        isRouteLost = 0;
-        state = 2;
-        goto newRoute;
-    }
-    if (optimizer == 3) {
-        if (!isMultipleScout(activeScout())) {
-            if (!isFerry && !isOffroad)
-                compareWays(&hasTrace, &isNewWay);
-            if (isNewWay)
-                adoptScoutWay(0, 3, 1, 1);
+            }
+        }
+        if (!isReady) {
+        if (optimizerState() == 1) {
+            if (!isMultipleScout(activeScout()))
+                isTunnel = 1;
+            error = lookForScout(s_function);
+            if (error >= 0) {
+                switch (activeScout()) {
+                case 5:
+                case 23:
+                    return 0;
+                case 6:
+                case 24:
+                    setOptimizerState(s_scoutDone, 3);
+                    break;
+                default:
+                    error = -2;
+                    break;
+                }
+            }
+            if (activeScout() == 24 && netLoaderState() != 52) {
+                CRouteHandle way;
+                way.open(routeWay(0));
+                if ((way.flags() & 192) == 192) {
+                    error = -3;
+                    rgTrace(&traceInfo, s_illegalManeuver);
+                    setScoutMode(4);
+                }
+            }
+            if (error < 0) {
+                if (error == -1 && ++scoutFailures <= 9)
+                    return 0;
+                rgTrace(&traceWarning, s_scoutError, error, scoutErrors);
+                if (scoutErrors > 4)
+                    setOffroadEntry(s_fiveErrors, 1);
+                if (isScenicRoute(currentOptions()) && isRouteTwid(&targetVectors, startTwid, startDirection)) {
+                    if (positionMode == 4) {
+                        rgTrace(&traceInfo, s_noWayAtTarget);
+                        setOffroadSymbol(s_noWayAtTarget, 0);
+                        if (guidanceState.m_status != 6) {
+                            rgTrace(&traceInfo, s_announceTarget);
+                            announceTarget();
+                            set_new_zf_phase(6);
+                        }
+                        return 0;
+                    }
+                    if (positionMode == 3 && startOffroad()) {
+                        rgTrace(&traceInfo, s_arrows1);
+                        if (!mustBeQuiet)
+                            zfsage_strassennetzverlassen(1);
+                        return 0;
+                    }
+                    rgTrace(&traceInfo, s_waitForStreet);
+                }
+                clearCounter(0);
+                clearCounter(1);
+                rgTrace(&traceInfo, s_tryAgain);
+                setOptimizerState(s_scoutFailed, 0);
+                resetScout(s_scoutFailed);
+                return 0;
+            }
+        }
+        activeScout();
+        setOffroadSymbol(s_scoutOk, 0);
+        setOffroadEntry(s_scoutOk, 0);
+        int optimizer = optimizerState();
+        if (optimizer == 2) {
+            adoptScoutWay(-1, 3, 1, 0);
+            setWayType(routeWay(3), 1);
             isWayChanged = 1;
             requestFullGuidance(2);
             isRouteLost = 0;
             state = 2;
-            goto newRoute;
+            isReady = 1;
+        } else {
+            if (optimizer == 3) {
+                if (!isMultipleScout(activeScout())) {
+                    if (!isFerry && !isOffroad)
+                        compareWays(&hasTrace, &isNewWay);
+                    if (isNewWay)
+                        adoptScoutWay(0, 3, 1, 1);
+                    isWayChanged = 1;
+                    requestFullGuidance(2);
+                    isRouteLost = 0;
+                    state = 2;
+                    isReady = 1;
+                } else {
+                    resetScout(s_multipleTargets);
+                }
+            }
+            if (!isReady) {
+                optimizer = optimizerState();
+                if (optimizer == 4) {
+                    adoptScoutWay(2, 3, 0, 3);
+                    requestFullGuidance(1);
+                    isReady = 1;
+                } else if (optimizer == 5) {
+                    adoptScoutWay(2, 3, 0, 3);
+                    isReady = 1;
+                }
+            }
         }
-        resetScout(s_multipleTargets);
-    }
-    optimizer = optimizerState();
-    if (optimizer == 4) {
-        adoptScoutWay(2, 3, 0, 3);
-        requestFullGuidance(1);
-    } else if (optimizer == 5) {
-        adoptScoutWay(2, 3, 0, 3);
-    } else {
-        goto checkTmc;
-    }
+        }
+    if (isReady) {
 newRoute:
-    if (hasTrace)
-        traceNewWay();
-    if (isNewWay)
-        startRoute(guidanceTask());
-    rgTrace(&traceDebug, s_initWay);
-    currentWay.open(routeWay(3));
-    if (isEveryViaActive) {
-        rgTrace(&traceInfo, s_activateVias);
-        int vias = 0;
-        int via = 1;
-        for (int i = 0; i < countVias(currentTable()); i++) {
-            vias |= via;
-            via <<= 1;
-        }
-        setPassedVias(vias);
-    } else {
-        setPassedVias(currentWay.kind());
-    }
-    {
-        error = checkScoutWay(&currentWay);
-        if (error) {
-            rgTrace(&traceProblem, s_checkFailed);
-            rgTrace(&traceWarning, s_restartError, error);
-            return -17;
-        }
-        locateRouteStart();
-        error = (short)initWay();
-        if (error) {
-            rgTrace(&traceInfo, s_restartInit, error);
-            return -17;
-        }
-        setRouteValid(routeList(), 1);
-        routeWork.setState(3);
-        if (hasTrace) {
-            routeCut.m_isActive = 0;
-            if (guidanceState.m_status == 15)
-                cutByName();
-            else if (guidanceState.m_status == 16)
-                cutByDistance();
-            if (routeCut.m_isActive) {
-                int last = routeCut.m_index;
-                int from = routeWay(3);
-                copyWayPart(routeWay(3), from, 0, last);
-                traceNewWay();
-                currentWay.open(routeWay(3));
-                locateRouteStart();
-                error = (short)initWay();
-                if (error)
-                    return error;
-                routeWork.setState(3);
-            }
-        }
-        currentElement = 0;
-        isNewRoute = 1;
-        zfso_reset();
-        applyOptions(updateOptions());
-        updatePosition(0);
-        int flags = currentWay.flags();
-        if (hasFlag(flags, 1)) {
-            if (!hasFlag(flags, 32) && routeWork.hasDynaps()) {
-                rgTrace(&traceDebug, s_tmcNotUsed);
-                routeWork.setDynaps(0);
-                routeWork.restart(3);
-            } else if (hasFlag(flags, 32) && !routeWork.hasDynaps()) {
-                rgTrace(&traceWarning, s_tmcNotWanted);
-            }
-        }
-        startTimer(routeWork.hasDynaps());
-        routeReason = 1;
-        if (state && isMediumKnown())
-            routeReason = 4;
-        else if (state == 1)
-            routeReason = 0;
-        if (state) {
-            if (zfsc_scout_istmc(activeScout()) && !tmcCompareState)
-                setDynapsActive(2);
-            setDynapsTimer(0);
-            resetScout(s_newWayDone);
-        }
-        setOptimizerState(s_wayOk, 6);
-        if (isNewWay) {
-            restartGuidance(guidanceList());
-            applyNavigation(navigationOptions());
-        }
-        if (isJamKnown())
-            lastJam = -1;
+        if (hasTrace)
+            traceNewWay();
         if (isNewWay)
-            openTarget();
-        tracedTwid = 0;
-        tracedDistance = -1;
+            startRoute(guidanceTask());
+        rgTrace(&traceDebug, s_initWay);
+        currentWay.open(routeWay(3));
+        if (isEveryViaActive) {
+            rgTrace(&traceInfo, s_activateVias);
+            int vias = 0;
+            int via = 1;
+            for (int i = 0; i < countVias(currentTable()); i++) {
+                vias |= via;
+                via <<= 1;
+            }
+            setPassedVias(vias);
+        } else {
+            setPassedVias(currentWay.kind());
+        }
+        {
+            error = checkScoutWay(&currentWay);
+            if (error) {
+                rgTrace(&traceProblem, s_checkFailed);
+                rgTrace(&traceWarning, s_restartError, error);
+                return -17;
+            }
+            locateRouteStart();
+            error = (short)initWay();
+            if (error) {
+                rgTrace(&traceInfo, s_restartInit, error);
+                return -17;
+            }
+            setRouteValid(routeList(), 1);
+            routeWork.setState(3);
+            if (hasTrace) {
+                routeCut.m_isActive = 0;
+                if (guidanceState.m_status == 15)
+                    cutByName();
+                else if (guidanceState.m_status == 16)
+                    cutByDistance();
+                if (routeCut.m_isActive) {
+                    int last = routeCut.m_index;
+                    int from = routeWay(3);
+                    copyWayPart(routeWay(3), from, 0, last);
+                    traceNewWay();
+                    currentWay.open(routeWay(3));
+                    locateRouteStart();
+                    error = (short)initWay();
+                    if (error)
+                        return error;
+                    routeWork.setState(3);
+                }
+            }
+            currentElement = 0;
+            isNewRoute = 1;
+            zfso_reset();
+            applyOptions(updateOptions());
+            updatePosition(0);
+            int flags = currentWay.flags();
+            if (hasFlag(flags, 1)) {
+                if (!hasFlag(flags, 32) && routeWork.hasDynaps()) {
+                    rgTrace(&traceDebug, s_tmcNotUsed);
+                    routeWork.setDynaps(0);
+                    routeWork.restart(3);
+                } else if (hasFlag(flags, 32) && !routeWork.hasDynaps()) {
+                    rgTrace(&traceWarning, s_tmcNotWanted);
+                }
+            }
+            startTimer(routeWork.hasDynaps());
+            routeReason = 1;
+            if (state && isMediumKnown())
+                routeReason = 4;
+            else if (state == 1)
+                routeReason = 0;
+            if (state) {
+                if (zfsc_scout_istmc(activeScout()) && !tmcCompareState)
+                    setDynapsActive(2);
+                setDynapsTimer(0);
+                resetScout(s_newWayDone);
+            }
+            setOptimizerState(s_wayOk, 6);
+            if (isNewWay) {
+                restartGuidance(guidanceList());
+                applyNavigation(navigationOptions());
+            }
+            if (isJamKnown())
+                lastJam = -1;
+            if (isNewWay)
+                openTarget();
+            tracedTwid = 0;
+            tracedDistance = -1;
+        }
     }
-checkTmc:
     if (tmcCompareState == 1)
         compareTmcTime();
     if (isNetworkLeavingAllowed(currentOptions()) && optimizerState() == 12)

@@ -529,7 +529,8 @@ again:
             else
                 maneuver.m_steps[count].m_length = maneuver.m_steps[count].m_distance - maneuver.m_steps[count - 1].m_distance;
             maneuver.m_stepCount++;
-            goto finished;
+            isDone = 1;
+            break;
         }
         isCancelled = 0;
         cancelAngle = guidanceSwitches.m_cancelAngle;
@@ -559,11 +560,12 @@ again:
             else
                 maneuver.m_steps[count].m_length = maneuver.m_steps[count].m_distance - maneuver.m_steps[count - 1].m_distance;
             maneuver.m_stepCount++;
-            if (index > 0 && self->m_isSpeedChecked && hasLeftTurn(self, index - 1)) {
-                isRepeated = 1;
-                goto again;
+            if (index <= 0 || !self->m_isSpeedChecked || !hasLeftTurn(self, index - 1)) {
+                isDone = 1;
+                break;
             }
-            goto finished;
+            isRepeated = 1;
+            goto again;
         }
         checkAhead(self, &maneuver, index);
         isForced = isTunnelAt(self->m_route, index);
@@ -741,17 +743,18 @@ again:
         maneuver.m_steps[count].m_gap += rest;
     }
 limited:
-    maneuver.m_steps[count].m_rest = 30;
-    maneuver.m_steps[count].m_turns = turns;
-    maneuver.m_steps[count].m_distance = maneuver.m_startLength + self->m_limit;
-    if (isEnd)
-        maneuver.m_steps[count].m_distance = maneuver.m_distance + self->m_limit;
-    if (count == 0)
-        maneuver.m_steps[count].m_length = self->m_limit;
-    else
-        maneuver.m_steps[count].m_length = maneuver.m_steps[count].m_distance - maneuver.m_steps[count - 1].m_distance;
-    maneuver.m_stepCount++;
-finished:
+    if (!isDone) {
+        maneuver.m_steps[count].m_rest = 30;
+        maneuver.m_steps[count].m_turns = turns;
+        maneuver.m_steps[count].m_distance = maneuver.m_startLength + self->m_limit;
+        if (isEnd)
+            maneuver.m_steps[count].m_distance = maneuver.m_distance + self->m_limit;
+        if (count == 0)
+            maneuver.m_steps[count].m_length = self->m_limit;
+        else
+            maneuver.m_steps[count].m_length = maneuver.m_steps[count].m_distance - maneuver.m_steps[count - 1].m_distance;
+        maneuver.m_stepCount++;
+    }
     maneuver.m_stepDistance = maneuver.m_distance + self->m_step;
     maneuver.m_firstDistance = maneuver.m_distance + self->m_first;
     maneuver.m_lastDistance = maneuver.m_distance + self->m_last;
