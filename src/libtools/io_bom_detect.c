@@ -44,18 +44,15 @@ unsigned int io_bom_detect(IoD *h0, int flag)
     int got;
     int extra = 0;
     int k;
-    register int e __asm__("r2");
-    int z;
     int save;
     IoBuf *b;
 
     if (h != 0) {
         StarRec_PAL_memset(buf, 0x55, 4);
         rc = io_read(h, buf, 4, &got);
-        z = rc == 0;
-        e = rc == 5;
-        if (z | e) {
-            rc = rc & (e - 1);
+        if (rc == 0 || rc == 5) {
+            if (rc == 5)
+                rc = 0;
             h->w48 = 1;
             k = 1;
             do {
@@ -84,10 +81,10 @@ unsigned int io_bom_detect(IoD *h0, int flag)
                     h->b->w20 = save;
                 else
                     h->b->w20 = save + extra;
-                z = rc == 0;
-                e = rc == 5;
-                if (z | e)
-                    rc = rc & (e - 1);
+                if (rc == 0 || rc == 5) {
+                    if (rc == 5)
+                        rc = 0;
+                }
             }
         }
     }

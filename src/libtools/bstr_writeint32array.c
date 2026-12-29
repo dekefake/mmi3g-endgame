@@ -19,51 +19,52 @@ extern int bstr_swap(BStrI *h, void *p, int n, int size);
 
 int StarRec_BStrWriteInt32Array(BStrI *h, void *buf, int n, int endian)
 {
-    register int rc __asm__("r9");
+    int rc;
     int got;
     void *p;
     int bytes;
-    register void *t __asm__("r5") = buf;
 
     if (h == 0)
         rc = 1;
-    else if (t == 0)
+    else if (buf == 0)
         rc = 2;
     else if (h->mode != 1)
         rc = 7;
-    else {
+    else if (n * 4 < 0)
         rc = 12;
-        if (n * 4 >= 0 && (h->base == 0 || h->pos <= 0 || h->pos >= n * 4 + 6)) {
-            rc = StarRec_BStrWriteInt32(h, n);
-            if (rc == 0)
-                rc = StarRec_BStrWriteChar(h, 4);
-            if (rc == 0)
-                rc = StarRec_BStrWriteChar(h, (char)endian);
-            if (rc == 0) {
-                p = buf;
-                if (endian != h->endian) {
-                    bytes = n << 2;
+    else if (h->base != 0 && h->pos > 0 && h->pos < n * 4 + 6)
+        rc = 12;
+    else {
+        rc = StarRec_BStrWriteInt32(h, n);
+        if (rc == 0)
+            rc = StarRec_BStrWriteChar(h, 4);
+        if (rc == 0)
+            rc = StarRec_BStrWriteChar(h, (char)endian);
+        if (rc == 0) {
+            p = buf;
+            if (endian != h->endian) {
+                bytes = n * 4;
+                p = internStarRec_PAL_malloc(bytes);
+                if (p == 0)
                     rc = 12;
-                    p = internStarRec_PAL_malloc(bytes);
-                    if (p != 0) {
-                        if (StarRec_PAL_memcpy(p, buf, bytes) != 0)
-                            rc = bstr_swap(h, p, bytes, 4);
-                    }
+                else if (StarRec_PAL_memcpy(p, buf, bytes) == 0)
+                    rc = 12;
+                else
+                    rc = bstr_swap(h, p, bytes, 4);
+            }
+            if (rc == 0) {
+                if (StarRec_IoWrite(h->io, p, n * 4, &got) != 0 || got != n * 4)
+                    rc = 12;
+                else if (h->base != 0) {
+                    if (h->pos > 0)
+                        h->pos -= got;
+                    else if (h->pos == 0)
+                        h->end += got;
                 }
-                if (rc == 0) {
-                    if (StarRec_IoWrite(h->io, p, n << 2, &got) != 0 || got != n << 2)
-                        rc = 12;
-                    else if (h->base != 0) {
-                        if (h->pos > 0)
-                            h->pos -= got;
-                        else if (h->pos == 0)
-                            h->end += got;
-                    }
-                }
-                if (endian != h->endian) {
-                    if (p != 0)
-                        internStarRec_PAL_free(p);
-                }
+            }
+            if (endian != h->endian) {
+                if (p != 0)
+                    internStarRec_PAL_free(p);
             }
         }
     }
