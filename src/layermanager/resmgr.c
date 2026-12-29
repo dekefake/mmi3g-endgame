@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/neutrino.h>
-#include <sys/trace.h>
 #include <unistd.h>
 
 #include "hblog.h"

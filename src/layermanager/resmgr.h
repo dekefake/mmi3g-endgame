@@ -2,7 +2,6 @@
 #define RESMGR_H
 
 #include <sys/iofunc.h>
-#include <sys/dispatch.h>
 
 #include "../ShowDisplayables/GLayermanagerResourcemanager.h"
 #include "intmap.h"
