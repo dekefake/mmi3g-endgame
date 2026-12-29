@@ -22,6 +22,7 @@
 807358d8 wmv_error
 80735c6c wmv_dma_wait
 80736260 wmv_control
+80736538 wmv_state_init
 80736760 wmv_alg_free
 807367b0 wmv_alloc_records
 807368a4 wmv_alg_alloc

@@ -1,7 +1,9 @@
 # address size source section flags
 80735440 88 src/NvDspCodecs/wmv9/wmv_decoder.c .text:_fn_80735440 -o2 --symdebug:none
 8073581c b4 src/NvDspCodecs/wmv9/wmv_decoder.c .text:_wmv_dma_get_channels -o2 --symdebug:none
+807358d0 8 src/NvDspCodecs/wmv9/wmv_decoder.c .text:_wmv_dma_get_channel_count -o2 --symdebug:none
 80735c6c c0 src/NvDspCodecs/wmv9/wmv_decoder.c .text:_wmv_dma_wait -o2 --symdebug:none
+80736538 228 src/NvDspCodecs/wmv9/wmv_decoder.c .text:_wmv_state_init -o2 --symdebug:none
 80736760 50 src/NvDspCodecs/wmv9/wmv_decoder.c .text:_wmv_alg_free -o2 --symdebug:none
 807367b0 f4 src/NvDspCodecs/wmv9/wmv_decoder.c .text:_wmv_alloc_records -o2 --symdebug:none
 8077b178 260 src/NvDspCodecs/dtcp/dtcp_task.c .text:_dtcp_log
