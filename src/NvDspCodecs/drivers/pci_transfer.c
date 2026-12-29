@@ -67,18 +67,18 @@ int pci_transfer_start(unsigned dsp_address, unsigned pci_address, unsigned size
         pci_transfer.mode = PCI_READ_PREFETCH;
     }
     PCI_xfrConfig(&pci_config);
-    fn_807c3e24(EVENT_MASTER_OK);
-    fn_807c3e24(EVENT_MASTER_ABORT);
+    pci_interrupt_enable(EVENT_MASTER_OK);
+    pci_interrupt_enable(EVENT_MASTER_ABORT);
     PCI_xfrStart(pci_mode);
     return 1;
 }
 
 int pci_transfer_finish(void)
 {
-    fn_807c3e5c(EVENT_MASTER_OK);
-    fn_807c3e5c(EVENT_MASTER_ABORT);
-    fn_807c3dec(EVENT_MASTER_OK);
-    fn_807c3dec(EVENT_MASTER_ABORT);
+    pci_interrupt_disable(EVENT_MASTER_OK);
+    pci_interrupt_disable(EVENT_MASTER_ABORT);
+    pci_interrupt_clear(EVENT_MASTER_OK);
+    pci_interrupt_clear(EVENT_MASTER_ABORT);
     if (pci_transfer.mode == PCI_READ_PREFETCH || pci_transfer.mode == PCI_READ_NOPREFETCH) {
         nv_cache_inv((void *)pci_transfer.dsp_address, pci_transfer.size);
     }
@@ -93,7 +93,7 @@ int pci_transfer_finish(void)
 
 int pci_transfer_hook_interrupts(void *arg)
 {
-    fn_807c3d6c(EVENT_MASTER_OK, fn_807967b4, arg);
-    fn_807c3d6c(EVENT_MASTER_ABORT, fn_8079682c, arg);
+    pci_interrupt_hook(EVENT_MASTER_OK, fn_807967b4, arg);
+    pci_interrupt_hook(EVENT_MASTER_ABORT, fn_8079682c, arg);
     return 1;
 }

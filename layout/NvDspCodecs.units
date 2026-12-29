@@ -335,7 +335,6 @@
 8085ee19 1e8 src/NvDspCodecs/monitor/codec_tasks_strings.c
 8085f001 14e src/NvDspCodecs/monitor/scom_strings.c
 8085f14f 15 src/NvDspCodecs/main/build_date_time.c
-8085f164 cd src/NvDspCodecs/main/main_strings.c
 8085f231 d5 src/NvDspCodecs/transfer/transfer_scheduler_sem_strings.c
 8085f3b2 76 src/NvDspCodecs/wrappers/wmvdec_wrapper_strings.c
 8085f428 6a src/NvDspCodecs/main/codec_device_names.c
@@ -462,7 +461,6 @@
 80892cf0 30 src/NvDspCodecs/cal/cinit_shared_module_ialg_fxns.c
 80892d30 38 src/NvDspCodecs/wmapro/cinit_wmapro_fxns.c
 80892d68 30 src/NvDspCodecs/wmapro/cinit_wmapro_ialg_fxns.c
-80892dd8 20 src/NvDspCodecs/main/cinit_guard_zones.c
 80892df8 50 src/NvDspCodecs/csl/cinit_timer_handles.c
 80892e58 30 src/NvDspCodecs/rts/cinit_host_device.c
 80892e88 20 src/NvDspCodecs/rts/cinit_streams.c
