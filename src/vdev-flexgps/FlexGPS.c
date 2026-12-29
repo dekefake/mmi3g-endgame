@@ -321,10 +321,10 @@ int FlexGPS_NMEA_HandleTelegramm(unsigned int ts, const char *msg, int len)
         return -1;
     }
     do {
-        register int (*mc)(const void *, const void *, size_t) __asm__("r3");
+        int (*mc)(const void *, const void *, size_t);
         p = FlexGPS_NMEA_TxtPrefix(i);
-        n = strlen(p);
         mc = memcmp;
+        n = strlen(p);
         if (mc(p, msg, n) == 0) {
             if (i == 0) {
                 DbgLvlOut(FlexGPS_DbgFd, DbgLvlInfo + 1, "%s() Calling HandleTXT: %s\n", __FUNCTION__, msg);
