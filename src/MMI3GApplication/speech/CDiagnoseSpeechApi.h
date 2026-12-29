@@ -47,7 +47,7 @@ public:
     virtual ~CDiagnoseSpeechListener();
     virtual void v2();
     virtual int storeClippingCounter(CSpeechStringList counters);
-    virtual void v4();
+    virtual int storeDsrRule(const CHBString &rule);
     virtual int storeUtterance(const CHBString &text);
     virtual int storeUtteranceScore(int score);
     virtual int storeIntegrityVersion(const CHBString &version);
@@ -93,6 +93,8 @@ public:
     void attach(int session, void *listener) __asm__("FUN_086030f8");
     void startAudioRecord(const CSpeechIntList &modes, const CHBString &path) __asm__("FUN_08604ba8");
     int onSaipEvent(CDiagnoseSpeechListener *listener, CSssField *event) __asm__("FUN_086050c8");
+    int parseDsrStartRecog(CSssField *event, CDiagnoseSpeechListener *listener) __asm__("FUN_086027f4");
+    int addVoiceEnrollments(CSssField *event, CDiagnoseSpeechListener *listener) __asm__("FUN_086028bc");
     int deleteVoiceEnrollments(CSssField *event, CDiagnoseSpeechListener *listener) __asm__("FUN_08602b88");
     int syncVoiceEnrollments(CSssField *event, CDiagnoseSpeechListener *listener) __asm__("FUN_08602da4");
     int onReadIntegrityVersion(CDiagnoseSpeechListener *listener, CSssField *event) __asm__("FUN_086031a8");

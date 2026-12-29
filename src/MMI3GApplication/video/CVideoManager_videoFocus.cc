@@ -81,7 +81,7 @@ void CVideoManager::requestVideoFocus(const unsigned char &source, const unsigne
             }
         }
         printState();
-        notifyFocus();
+        updateConnectionTable();
     } else {
         trace.error(msgVideoFocusInvalid);
         m_stub->responseVideoFocus(source, sink, VIDEO_FOCUS_UNKNOWN, VIDEO_FOCUS_INVALID);

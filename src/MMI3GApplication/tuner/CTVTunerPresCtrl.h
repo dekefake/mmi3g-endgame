@@ -288,7 +288,7 @@ public:
     virtual ~CTVTunerProxy();
     virtual void v2();
     virtual void v3();
-    virtual void v4();
+    virtual void updateDeviceState(const int &state);
     virtual void v5();
     virtual void updateTunedProgram(const CTVTunedProgram &program);
     virtual void v7();

@@ -1,35 +1,24 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN5K2f44C1Ev=0x089c2f44 _ZN5K2f44nwEj=0x0807e738 _ZN5K3f2cC1ERK6KStr98=0x089c3f2c _ZN5K3f2cnwEj=0x0807e738 _ZN6S0a3acC1Ei=0x08078040 _ZN6S0a3acD1Ev=0x08077774 _ZN6S028bcD1Ev=0x08077774 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/lmgr -Isrc/MMI3GApplication/most -Isrc/MMI3GApplication/tuner -Isrc/MMI3GApplication/speech */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN5K2f44C1Ev=0x089c2f44 _ZN5K2f44nwEj=0x0807e738 _ZN5K3f2cC1ERK6KStr98=0x089c3f2c _ZN5K3f2cnwEj=0x0807e738 _ZN6S0a3acC1Ei=0x08078040 _ZN6S0a3acD1Ev=0x08077774 _ZN9CHBStringD1Ev=0x08077774 */
 #pragma interface
 #include "CHBTrace.h"
+#include "CDiagnoseSpeechApi.h"
+#include "CTVTunerDevCtrl.h"
 
 extern const CHBTraceInfo ti089b318c __asm__("d_09d086c4");
 extern const char s089b318c[] __asm__("s_09716720");
-struct C089b318c {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4(const int &);
-    void f() __asm__("FUN_089b318c");
-};
-void C089b318c::f()
+void CTVTunerPresCtrl::processDeviceActivated()
 {
-    CHBTrace t(&ti089b318c);
-    char *dev = *(char **)((char *)this + 0x36c);
-    int state = *(int *)(dev + 0x204);
-    int k = 0xb4;
-    int flag = *(int *)(dev + k);
-    register int saved __asm__("r10") = state;
+    CHBTrace trace(&ti089b318c);
+    int state;
+    int activated = m_tvTuner->getActivated(state);
     if (state == 2) {
-        t.info(s089b318c, flag);
-        if (flag) {
-            int three = 3;
-            v4(three);
-        } else {
-            int s = saved;
-            v4(s);
-        }
+        int result = state;
+        trace.info(s089b318c, activated);
+        if (activated)
+            updateDeviceState(3);
+        else
+            updateDeviceState(+result);
     }
 }
 
@@ -387,7 +376,6 @@ extern "C" void FUN_0860a3ac(char *self)
 }
 
 extern const CHBTraceInfo ti086028bc __asm__("d_09ce2ecc");
-extern const int g086028bc __asm__("d_09a31390");
 extern const char s086028bc_1[] __asm__("s_095a0210");
 extern const char s086028bc_2[] __asm__("s_095a0248");
 extern const char s086028bc_3[] __asm__("s_095a0254");
@@ -399,66 +387,45 @@ extern const char s086028bc_8[] __asm__("s_095a0344");
 extern const char s086028bc_9[] __asm__("s_095a0380");
 extern const char s086028bc_10[] __asm__("s_095a0390");
 extern const char s086028bc_11[] __asm__("s_095a03cc");
-extern int fn0804b874(void *, const char *, void *) __asm__("FUN_0804b874");
-extern int fn0804b60c(const char *, char *) __asm__("FUN_0804b60c");
+int findText(CSssField *event, const char *name, const char **value) __asm__("FUN_0804b874");
+int compareName(const char *a, const char *b) __asm__("FUN_0804b60c");
 
-struct S028bc {
-    const void *p;
-    S028bc() : p(&g086028bc) {}
-    ~S028bc();
-};
-
-struct C086028bc {
-    char pad0[0xac];
-    unsigned short m_ac;
-    unsigned short m_ae;
-    unsigned short m_b0;
-    unsigned short m_pad;
-    int m_b4;
-    int m_b8;
-    int m_bc;
-    int f(void *a, char *b) __asm__("FUN_086028bc");
-};
-
-int C086028bc::f(void *a, char *b)
+int CDiagnoseSpeechApi::addVoiceEnrollments(CSssField *event, CDiagnoseSpeechListener *listener)
 {
-    CHBTrace t(&ti086028bc);
-    S028bc s;
-    register int z __asm__("r0") = 0;
-    char *val = (char *)z;
-    m_b4 = z;
-    m_b8 = z;
-    m_bc = z;
-    int ret = 0;
-    int bad = (a == 0) || (b == 0);
-    if (bad) {
-        t.error(s086028bc_1);
+    CHBTrace trace(&ti086028bc);
+    CHBString text;
+    int error = 0;
+    const char *rule = 0;
+    m_b4 = 0;
+    m_b8 = 0;
+    m_bc = 0;
+    int result = 0;
+    if ((!event || !listener) != 0) {
+        trace.error(s086028bc_1);
         return 0;
     }
-    if (fn0804b874(a, s086028bc_2, &val)) {
-        t.error(s086028bc_3);
-    } else if (!val) {
-        t.error(s086028bc_4);
-    } else if (!fn0804b60c(s086028bc_5, val)) {
+    error = findText(event, s086028bc_2, &rule);
+    if (error) {
+        trace.error(s086028bc_3);
+    } else if (!rule) {
+        trace.error(s086028bc_4);
+    } else if (compareName(s086028bc_5, rule) == 0) {
         m_b8 = 1;
-        m_ae++;
-        t.info(s086028bc_6, m_ae);
-        typedef int (*Vf)(char *, unsigned short);
-        ret = (*(Vf *)(*(char **)b + 40))(b, m_ae);
-    } else if (!fn0804b60c(s086028bc_7, val)) {
+        m_commandCount++;
+        trace.info(s086028bc_6, m_commandCount);
+        result = listener->storeCommandCount(m_commandCount);
+    } else if (compareName(s086028bc_7, rule) == 0) {
         m_b4 = 1;
-        m_ac++;
-        t.info(s086028bc_8, m_ac);
-        typedef int (*Vf)(char *, unsigned short);
-        ret = (*(Vf *)(*(char **)b + 44))(b, m_ac);
-    } else if (!fn0804b60c(s086028bc_9, val)) {
+        m_tunerCount++;
+        trace.info(s086028bc_8, m_tunerCount);
+        result = listener->storeTunerCount(m_tunerCount);
+    } else if (compareName(s086028bc_9, rule) == 0) {
         m_bc = 1;
-        m_b0++;
-        t.info(s086028bc_10, m_b0);
-        typedef int (*Vf)(char *, unsigned short);
-        ret = (*(Vf *)(*(char **)b + 48))(b, m_b0);
+        m_addressCount++;
+        trace.info(s086028bc_10, m_addressCount);
+        result = listener->storeAddressCount(m_addressCount);
     } else {
-        t.info(s086028bc_11);
+        trace.info(s086028bc_11);
     }
-    return ret;
+    return result;
 }

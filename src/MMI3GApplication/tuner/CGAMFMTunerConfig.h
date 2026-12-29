@@ -42,6 +42,7 @@ public:
     int getAbortWaveband(int request) const { return m_abortWaveband[request]; }
     int getAbortExclusive(int request) const { return m_abortExclusive[request]; }
     int getAbortAnnouncement(int request) const { return m_abortAnnouncement[request]; }
+    const int &getAbortSwitchTA() const { return m_abortAnnouncement[7]; }
     int isPTY31Enabled() const { return m_pty31Enabled; }
     int isPTY31SwitchEnabled() const { return m_pty31SwitchEnabled; }
     int isStereoStatusEnabled() const { return m_stereoStatusEnabled; }

@@ -15,7 +15,7 @@ public:
     virtual void vf8();
     virtual void vfc();
     virtual void vf10();
-    virtual void vf14();
+    virtual void notifyConnections(const class CVideoFocusList &list);
     virtual void vf18();
     virtual void vf1c();
     virtual void vf20();
@@ -64,7 +64,7 @@ private:
     int hasActiveChannel() __asm__("FUN_0842987a");
     int isDecoderAvailable(int quiet) __asm__("FUN_08429c48");
     void printState() __asm__("FUN_0842a274");
-    void notifyFocus() __asm__("FUN_0842a64c");
+    void updateConnectionTable() __asm__("FUN_0842a64c");
     CVideoConnection *findConnection(const unsigned char &source, const unsigned char &sink) __asm__("FUN_08429dcc");
     CVideoChannel *findChannel(const unsigned char &sink) __asm__("FUN_08429ee4");
 
