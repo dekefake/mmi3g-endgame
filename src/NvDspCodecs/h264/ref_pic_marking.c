@@ -8,53 +8,62 @@ int h264bp_dec_ref_pic_marking(H264Decoder *decoder)
     Bitstream *bits = decoder->bits;
     RefPicMarking *marking = decoder->marking;
     SliceHeader *slice = decoder->slice;
+    int j;
+    unsigned char flag;
+    MmcoCommand *command;
     unsigned *data = bits->data;
     unsigned position = bits->position;
-    int *operand;
-    MmcoCommand *command;
-    int count;
     unsigned start = position;
-    int flag;
-    int operation;
 
     slice->has_mmco5 = 0;
     if (decoder->nal_unit_type != 5) {
         flag = h264bp_read_bit(bits);
         marking->adaptive = flag;
+        j = 0;
+        position = decoder->bits->position;
         if (flag == 1) {
-            position = decoder->bits->position;
-            command = marking->commands;
-            count = 0;
+            unsigned operation;
+            unsigned difference;
+            unsigned index;
+            unsigned max_index;
+
             operation = READ_UE_LOCAL();
-            while (operation) {
+            while (operation != 0) {
+                command = &marking->commands[j];
                 command->operation = operation;
-                operand = (int *)command + 1;
                 switch (operation) {
                 case 1:
-                    operand[0] = READ_UE_LOCAL();
+                    difference = READ_UE_LOCAL();
+                    command->difference_of_pic_nums = difference;
                     break;
                 case 2:
-                    operand[1] = READ_UE_LOCAL();
+                    index = READ_UE_LOCAL();
+                    command->long_term_idx = index;
                     break;
                 case 3:
-                    operand[0] = READ_UE_LOCAL();
-                    operand[1] = READ_UE_LOCAL();
+                    difference = READ_UE_LOCAL();
+                    command->difference_of_pic_nums = difference;
+                    index = READ_UE_LOCAL();
+                    command->long_term_idx = index;
                     break;
                 case 4:
-                    operand[2] = READ_UE_LOCAL();
+                    max_index = READ_UE_LOCAL();
+                    command->max_long_term_idx = max_index;
                     break;
                 case 5:
                     slice->has_mmco5 = 1;
                     break;
                 case 6:
-                    command->long_term_idx = READ_UE_LOCAL();
+                    index = READ_UE_LOCAL();
+                    command->long_term_idx = index;
+                    break;
+                default:
                     break;
                 }
-                command++;
-                count++;
                 operation = READ_UE_LOCAL();
+                j++;
             }
-            marking->count = count;
+            marking->count = j;
         }
     } else {
         slice->no_output_of_prior_pics_flag = h264bp_read_bit(bits);
@@ -63,6 +72,7 @@ int h264bp_dec_ref_pic_marking(H264Decoder *decoder)
         marking->no_output_of_prior_pics_flag = slice->no_output_of_prior_pics_flag;
         marking->long_term_reference_flag = slice->long_term_reference_flag;
     }
+    position = decoder->bits->position - start;
     marking->valid = 1;
-    return decoder->bits->position - start;
+    return position;
 }
