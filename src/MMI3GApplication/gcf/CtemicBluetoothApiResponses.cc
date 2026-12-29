@@ -63,24 +63,24 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual int onOpen(int rc, int cookie);
+    virtual int onClose(int rc, int cookie);
     virtual int onLocalAddr(int rc, CHBString &addr, int cookie);
     virtual int onShortValue(int rc, short val, int cookie);
     virtual int onTableListA(int rc, int rows, int count, int cookie);
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
+    virtual int onDeviceRemove(int rc, int cookie);
+    virtual int onServiceReject(int rc, int cookie);
+    virtual int onServiceConnect(int rc, int cookie);
+    virtual int onServiceDisconnect(int rc, int cookie);
+    virtual int onPasskeySet(int rc, int cookie);
+    virtual int onLocalNameSet(int rc, int cookie);
+    virtual int onClassOfDeviceSet(int rc, int cookie);
+    virtual int onAccessibilitySet(int rc, int cookie);
+    virtual int onSecurityModeSet(int rc, int cookie);
+    virtual int onLinkPolicySet(int rc, int cookie);
+    virtual int onConnectionRoleSet(int rc, int cookie);
+    virtual int onDeviceTrustSet(int rc, int cookie);
+    virtual int onRemoteNameSet(int rc, int cookie);
     virtual int onDualTable(int rc, int rowsA, int countA, int rowsB, int countB, int cookie);
     virtual int onThreeStrings(int rc, CHBString &a, CHBString &b, CHBString &c, int cookie);
     virtual int onTableListB(int rc, int rows, int count, int cookie);
@@ -91,8 +91,8 @@ public:
     virtual int onOneString(int rc, CHBString &s, int cookie);
     virtual int onStringEnum(int rc, CHBString &s, int val, int cookie);
     virtual int onTableListC(int rc, int rows, int count, int cookie);
-    virtual void v31();
-    virtual void v32();
+    virtual int onDeviceConnect(int rc, int cookie);
+    virtual int onDeviceDisconnect(int rc, int cookie);
     virtual int onAddrDualTable(int rc, CHBString &addr, int rowsA, int countA, int rowsB, int countB, int cookie);
 };
 
@@ -705,4 +705,89 @@ int btFillRow20BField(void *pool, SBtRow20BFields *row, int col, char **src)
 void CGcfTableParser8::finalizeRows()
 {
     clear();
+}
+int btRespOpen(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_09229d94");
+int btRespOpen(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onOpen(rc, cookie);
+}
+int btRespClose(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_09229da8");
+int btRespClose(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onClose(rc, cookie);
+}
+int btRespLocalNameSet(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_09229f18");
+int btRespLocalNameSet(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onLocalNameSet(rc, cookie);
+}
+int btRespClassOfDeviceSet(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_09229fac");
+int btRespClassOfDeviceSet(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onClassOfDeviceSet(rc, cookie);
+}
+int btRespAccessibilitySet(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922a054");
+int btRespAccessibilitySet(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onAccessibilitySet(rc, cookie);
+}
+int btRespSecurityModeSet(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922a0fc");
+int btRespSecurityModeSet(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onSecurityModeSet(rc, cookie);
+}
+int btRespConnectionRoleSet(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922a1a8");
+int btRespConnectionRoleSet(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onConnectionRoleSet(rc, cookie);
+}
+int btRespLinkPolicySet(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922a378");
+int btRespLinkPolicySet(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onLinkPolicySet(rc, cookie);
+}
+int btRespPasskeySet(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922a490");
+int btRespPasskeySet(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onPasskeySet(rc, cookie);
+}
+int btRespDeviceConnect(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922a528");
+int btRespDeviceConnect(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onDeviceConnect(rc, cookie);
+}
+int btRespDeviceDisconnect(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922a5c4");
+int btRespDeviceDisconnect(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onDeviceDisconnect(rc, cookie);
+}
+int btRespDeviceTrustSet(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922a6e8");
+int btRespDeviceTrustSet(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onDeviceTrustSet(rc, cookie);
+}
+int btRespDeviceRemove(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922a7b4");
+int btRespDeviceRemove(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onDeviceRemove(rc, cookie);
+}
+int btRespRemoteNameSet(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922aa6c");
+int btRespRemoteNameSet(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onRemoteNameSet(rc, cookie);
+}
+int btRespServiceReject(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922abb0");
+int btRespServiceReject(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onServiceReject(rc, cookie);
+}
+int btRespServiceConnect(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922ad0c");
+int btRespServiceConnect(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onServiceConnect(rc, cookie);
+}
+int btRespServiceDisconnect(IBtGapListener *self, int rc, int cookie, void *msg) __asm__("FUN_0922ae68");
+int btRespServiceDisconnect(IBtGapListener *self, int rc, int cookie, void *msg)
+{
+    return self->onServiceDisconnect(rc, cookie);
 }
