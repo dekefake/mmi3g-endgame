@@ -300,12 +300,6 @@
 8085c5d0 6a src/NvDspCodecs/mixer/src_functions_strings.c
 8085c640 40 src/NvDspCodecs/dts/dts_sample_rates.c
 8085c680 80 src/NvDspCodecs/dts/dts_bit_rates.c
-8085c700 34 src/NvDspCodecs/mixer/mcasp_codec_dev_params.c
-8085c734 14 src/NvDspCodecs/mixer/mcasp_codec_global_config.c
-8085c748 20 src/NvDspCodecs/mixer/mcasp_codec_config_1.c
-8085c768 20 src/NvDspCodecs/mixer/mcasp_codec_config_2.c
-8085c788 20 src/NvDspCodecs/mixer/mcasp_codec_config_3.c
-8085c7a8 18 src/NvDspCodecs/mixer/mcasp_codec_edma_config.c
 8085c7c0 60 src/NvDspCodecs/dts/dts_block_code_quant.c
 8085c820 20 src/NvDspCodecs/dts/dts_block_code_bits.c
 8085c840 64 src/NvDspCodecs/aac/aac_version_string.c
@@ -326,8 +320,6 @@
 8085cbb0 40 src/NvDspCodecs/md5/md5_shifts.c
 8085cbf0 18 src/NvDspCodecs/mixer/mcbsp_codec_dev_params.c
 8085cc08 18 src/NvDspCodecs/mixer/mcbsp_codec_edma_config.c
-8085cca8 18 src/NvDspCodecs/mixer/mcasp_edma_config.c
-8085ccc0 18 src/NvDspCodecs/mixer/mcbsp_edma_config.c
 8085cd28 12b6 src/NvDspCodecs/transfer/transfer_channel_strings.c
 8085dfde 4f7 src/NvDspCodecs/mixer/audio_utils_strings.c
 8085e4d5 42c src/NvDspCodecs/transfer/transfer_scheduler_strings.c
@@ -453,8 +445,6 @@
 808928d8 38 src/NvDspCodecs/mp3/cinit_mp3enc_fxns.c
 80892910 30 src/NvDspCodecs/mp3/cinit_mp3enc_ialg_fxns.c
 80892940 20 src/NvDspCodecs/mp3/cinit_mp3enc_default_params.c
-808929e8 18 src/NvDspCodecs/drivers/cinit_mcbsp_md_edma_events.c
-80892a00 20 src/NvDspCodecs/drivers/cinit_mcbsp_md_fxns.c
 80892a70 20 src/NvDspCodecs/drivers/cinit_mcbsp_codec_md_params.c
 80892a90 20 src/NvDspCodecs/drivers/cinit_mcbsp_codec_md_fxns.c
 80892ab0 40 src/NvDspCodecs/drivers/cinit_mcbsp_config.c
@@ -469,16 +459,12 @@
 80892df8 50 src/NvDspCodecs/csl/cinit_timer_handles.c
 80892e58 30 src/NvDspCodecs/rts/cinit_host_device.c
 80892e88 20 src/NvDspCodecs/rts/cinit_streams.c
-80892eb8 38 src/NvDspCodecs/drivers/cinit_mcasp_codec_md_params.c
-80892ef0 20 src/NvDspCodecs/drivers/cinit_mcasp_codec_md_fxns.c
 80892f10 58 src/NvDspCodecs/csl/cinit_mcbsp_handles.c
 80892f68 48 src/NvDspCodecs/main/cinit_md5_padding.c
 80892fb0 48 src/NvDspCodecs/rts/cinit_cos_coeffs.c
 80892ff8 48 src/NvDspCodecs/rts/cinit_sin_coeffs.c
 808930c0 40 src/NvDspCodecs/csl/cinit_pci_int_mask.c
 80893100 30 src/NvDspCodecs/csl/cinit_date_stamp_13_48_37.c
-80893140 10 src/NvDspCodecs/drivers/cinit_mcasp_md_edma_events.c
-80893150 20 src/NvDspCodecs/drivers/cinit_mcasp_md_fxns.c
 80893248 28 src/NvDspCodecs/bios/cinit_dio_fxns.c
 80893270 28 src/NvDspCodecs/bios/cinit_sio_attrs.c
 808932c0 20 src/NvDspCodecs/rts/cinit_lock_fxns.c
