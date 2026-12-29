@@ -27,21 +27,18 @@ int obex_serverStart(struct obex *o, void *cb, unsigned char mode)
                 o->f238 = ret;
                 {
                     register unsigned char z __asm__("r2") = 0;
-                    __asm__ ("" : "+r"(z));
-                    o->f22c = z;
                     o->f230 = cb;
+                    o->f22c = z;
                     o->f242 = z;
                 }
                 for (i = 0; i < 1; i++)
                     (&o->f298)[i] = 0;
                 o->f294 = -1;
                 o->ch.flags |= 2;
-                {
-                    register void (*cb)(struct obex *, int) __asm__("r1") = obex_serverEvent;
-                    o->ch.cb = cb;
-                }
-                obex_chReset(&o->ch);
+                void (*cb)(struct obex *, int) = obex_serverEvent;
+                o->ch.cb = cb;
                 ret = 0;
+                obex_chReset(&o->ch);
             }
         }
     }

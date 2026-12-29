@@ -30,16 +30,15 @@ void MCtrl_GcfMsgMgr_Event_AvrcpDisconnectedCB(void *arg, int status) __asm__("F
 static int sMCtrl_GetInstByAvrcpHandle(struct MCtrl *m, int handle, struct MCtrl_inst **out)
 {
     int ret = 1;
-    unsigned int i;
+    unsigned int i = 0;
 
     if (m != 0) {
         if (out == 0)
             CDispatcher_SendError2Router(m->owner, "sMCtrl_GetInstBySvcHandle(), invalid parameter \"ppInstData\".");
         else {
-            register int a __asm__("r1"), b __asm__("r2");
-            __asm__ ("" : "=r" (a), "=r" (b));
+            int a, b __asm__("r2");
             *out = 0;
-            __asm__ ("" : "=r" (i) : "0" (0), "r" (a), "r" (b), "r" (m->count));
+            i = 0;
             for (; i < m->count; i++) {
                 if (m->inst[i].avrcpHandle == handle) {
                     *out = &m->inst[i];

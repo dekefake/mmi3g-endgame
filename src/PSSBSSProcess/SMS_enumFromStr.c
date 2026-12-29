@@ -16,17 +16,15 @@ int SMS_enumFromStr(const char *s, int *out, const struct enumtab *t)
     else if (t == 0)
         ret = 1;
     else {
-        const struct enumtab *p = t;
+        int i = 0;
 
-        goto test;
-        do {
-            if (StarRec_PAL_strcmp(s, p->name) == 0) {
+        while (t[i].name != 0 && ret == 1) {
+            if (StarRec_PAL_strcmp(s, t[i].name) == 0) {
                 ret = 0;
-                *out = p->val;
+                *out = t[i].val;
             } else
-                p++;
-test:;
-        } while (p->name != 0 && ret == 1);
+                i++;
+        }
     }
     return ret;
 }

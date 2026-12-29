@@ -107,7 +107,7 @@ int NetAccess_DeInit(struct NetAccess **pp)
     struct NetAccessItem *item = 0;
     int i;
     int cnt;
-    register int num asm ("r1");
+    int num;
     int j;
     struct SermuxPort *port;
 
@@ -180,8 +180,10 @@ int NetAccess_DeInit(struct NetAccess **pp)
         if (n->gcf540 != 0) {
             GCFStruct_FreeGCFStruct(n->gcf540);
             n->gcf540 = 0;
+            num = n->nmux;
+        } else {
+            num = n->nmux;
         }
-        num = n->nmux;
         cnt = num;
         if (num == 0)
             cnt = 1;

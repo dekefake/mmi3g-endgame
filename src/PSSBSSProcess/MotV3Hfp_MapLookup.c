@@ -9,19 +9,14 @@ int MotV3Hfp_MapLookup(int key, const struct MotV3HfpMap *m) __asm__("FUN_0818e0
 int MotV3Hfp_MapLookup(int key, const struct MotV3HfpMap *m)
 {
     int ret = 0;
-    int k;
-    int v;
+    int i = 0;
 
-    goto test;
-loop:
-    if (k == key) {
-        ret = v;
-        goto out;
+    while (m[i].key != 0 && m[i].val != 0) {
+        if (m[i].key == key) {
+            ret = m[i].val;
+            break;
+        }
+        i++;
     }
-    m++;
-test:
-    if ((k = m->key) != 0 && (v = m->val) != 0)
-        goto loop;
-out:
     return ret;
 }

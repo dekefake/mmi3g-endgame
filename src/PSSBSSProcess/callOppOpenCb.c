@@ -35,8 +35,8 @@ int callOppOpenCb(struct bssopp *self, void *req)
             CDispatcher_SendInfo2Router(self->owner, "WARNING callOpenCb() no free instance available.");
         } else {
             struct bssopp_inst *p = &self->instances[id - 1];
-            p->state = 1;
             inst = p;
+            p->state = 1;
             __asm__ ("" : "+r"(inst), "+r"(p));
             config.ctx = p;
             inst->id = id;
@@ -54,7 +54,6 @@ int callOppOpenCb(struct bssopp *self, void *req)
                     CDispatcher_SendError2Router(self->owner, "callOpenCb(): StarRec_PAL_calloc(GCFString) failed.");
                 } else {
                     StarRec_PAL_strncpy(inst->dest, addr, len);
-                    __asm__ ("" : : "r"(inst)); __asm__ ("" : : "r"(inst)); 
                     result = "BSS_OPP_OK";
                 }
             }

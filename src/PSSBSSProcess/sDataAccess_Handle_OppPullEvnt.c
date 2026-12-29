@@ -82,7 +82,6 @@ int sDataAccess_Handle_OppPullEvnt(struct DataAccess *m, struct DA_evnt *ev)
         CDispatcher_SendError2Router(m->owner, "sDataAccess_Handle_OppPullEvnt(), StarRec_PAL_malloc() failed.");
     } else {
         StarRec_PAL_memset(e, 0, sizeof(*e));
-        __asm__ ("" : "+r" (e));
         evName = ev->name;
         if (StarRec_PAL_strcmp("VCARD_EV_OPP_PULLSTART", evName) == 0) {
             handle = 0;
@@ -146,12 +145,15 @@ int sDataAccess_Handle_OppPullEvnt(struct DataAccess *m, struct DA_evnt *ev)
                 ret = 1;
                 CDispatcher_SendError2Router(m->owner,
                     "ERROR sDataAccess_Handle_OppPullEvnt(): GCFStruct_GetIdentifier(error) failed.");
+                e->m = m;
             } else if (BssOppPullcompleteStatus_fromStr(statusStr, &status) == 1) {
                 ret = 1;
                 CDispatcher_SendError2Router(m->owner,
                     "sDataAccess_Handle_OppPullEvnt(), function call DataAccess_BssOppPullStatusID() failed.");
+                e->m = m;
+            } else {
+                e->m = m;
             }
-            e->m = m;
             obj = m->oppObject;
             obj->status = status;
             e->obj = obj;

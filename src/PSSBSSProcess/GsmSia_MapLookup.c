@@ -9,19 +9,14 @@ int GsmSia_MapLookup(int key, const struct GsmSiaMap *m) __asm__("FUN_0817d2f8")
 int GsmSia_MapLookup(int key, const struct GsmSiaMap *m)
 {
     int ret = 0;
-    int k;
-    int v;
+    int i = 0;
 
-    goto test;
-loop:
-    if (k == key) {
-        ret = v;
-        goto out;
+    while (m[i].key != 0 && m[i].val != 0) {
+        if (m[i].key == key) {
+            ret = m[i].val;
+            break;
+        }
+        i++;
     }
-    m++;
-test:
-    if ((k = m->key) != 0 && (v = m->val) != 0)
-        goto loop;
-out:
     return ret;
 }
