@@ -26114,3 +26114,7 @@ split src/MMI3GApplication/nav/CMapScrollSpeed2.cc
 split src/MMI3GApplication/nav/CMapScrollSpeed3.cc
 split src/MMI3GApplication/nav/CMapScrollTimeInterval.cc
 split src/MMI3GApplication/orion/COrionMemberDescription.cc
+split src/MMI3GApplication/bt/btPointerLists.cc
+split src/MMI3GApplication/fuf/fufPointerLists.cc
+split src/MMI3GApplication/hb/hbPointerLists.cc
+split src/MMI3GApplication/mapviewer/mapviewerPointerLists.cc

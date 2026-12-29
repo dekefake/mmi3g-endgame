@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN17CMapviewerInitObjC1Ev=0x0805f39c _ZN16SMapviewerRecordC1Ev=0x08d0b504 _ZN18SMapviewerRecord_2C1Ev=0x08d0b56a _ZN24SMapviewerShortPairEntryC1ERKsRKi=0x08d0e2bc _ZN18SMapviewerRecord_3C1Ev=0x08d1133c _ZN18SMapviewerRecord_4C1Ev=0x08d113a0 _ZN18SMapviewerRecord_5C1Ev=0x08d12db0 _ZN18SMapviewerRecord_6C1Ev=0x08d12fc8 _ZN18SMapviewerRecord_7C1Ev=0x08d12fe0 _ZN17SMapviewerIntPairC1Eii=0x08d30f92 _ZN19SMapviewerPairEntryC1ERKiS1_=0x08d33668 _ZN19CMapviewerInitObj_3C1Ev=0x08d5e1d8 _ZN19SMapviewerRecord_10C1Ev=0x09244090 _ZN19SMapviewerRecord_11C1Ev=0x0925a714 _ZN19SMapviewerRecord_12C1Ev=0x0925d70c _ZN21SMapviewerPairEntry_2C1ERKiS1_=0x09274390 _ZN19SMapviewerRecord_13C1Ev=0x092d4934 _ZN19SMapviewerRecord_14C1Ev=0x092d49b0 _ZN19SMapviewerRecord_15C1Ev=0x092d4a68 _ZN19SMapviewerRecord_16C1Ev=0x092e2248 _ZN19SMapviewerIntPair_2C1Eii=0x092f19e4 _ZN19SMapviewerRecord_17C1Ev=0x092f68a0 _ZN19SMapviewerRecord_18C1Ev=0x09307af4 _ZN21SMapviewerPairEntry_3C1ERKiS1_=0x09349f86 _ZN19SMapviewerRecord_21C1Ev=0x0935b460 _ZN17CGSceneryMaterialC2Ev=0x0936b0c0 _ZN19CMapviewerInitObj_5C1Ev=0x0936cbe4 */
+/* asmtree-syms: _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN17CMapviewerInitObjC1Ev=0x0805f39c _ZN16SMapviewerRecordC1Ev=0x08d0b504 _ZN18SMapviewerRecord_2C1Ev=0x08d0b56a _ZN24SMapviewerShortPairEntryC1ERKsRKi=0x08d0e2bc _ZN18SMapviewerRecord_4C1Ev=0x08d113a0 _ZN17SMapviewerIntPairC1Eii=0x08d30f92 _ZN19SMapviewerPairEntryC1ERKiS1_=0x08d33668 _ZN19CMapviewerInitObj_3C1Ev=0x08d5e1d8 _ZN19SMapviewerRecord_10C1Ev=0x09244090 _ZN21SMapviewerPairEntry_2C1ERKiS1_=0x09274390 _ZN19SMapviewerIntPair_2C1Eii=0x092f19e4 _ZN21SMapviewerPairEntry_3C1ERKiS1_=0x09349f86 _ZN19SMapviewerRecord_21C1Ev=0x0935b460 _ZN17CGSceneryMaterialC2Ev=0x0936b0c0 _ZN19CMapviewerInitObj_5C1Ev=0x0936cbe4 */
 
 class CGPointerListBase {
 public:
@@ -37,44 +37,8 @@ struct SMapviewerShortPairEntry {
     int m_value;
 };
 
-struct SMapviewerRecord_3 {
-    SMapviewerRecord_3();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
 struct SMapviewerRecord_4 {
     SMapviewerRecord_4();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
-struct SMapviewerRecord_5 {
-    SMapviewerRecord_5();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
-struct SMapviewerRecord_6 {
-    SMapviewerRecord_6();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
-struct SMapviewerRecord_7 {
-    SMapviewerRecord_7();
 
     int m_0;
     int m_4;
@@ -109,88 +73,16 @@ struct SMapviewerRecord_10 {
     int m_12;
 };
 
-struct SMapviewerRecord_11 {
-    SMapviewerRecord_11();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
-struct SMapviewerRecord_12 {
-    SMapviewerRecord_12();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
 struct SMapviewerPairEntry_2 {
     SMapviewerPairEntry_2(const int &key, const int &value);
     int m_key;
     int m_value;
 };
 
-struct SMapviewerRecord_13 {
-    SMapviewerRecord_13();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
-struct SMapviewerRecord_14 {
-    SMapviewerRecord_14();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
-struct SMapviewerRecord_15 {
-    SMapviewerRecord_15();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
-struct SMapviewerRecord_16 {
-    SMapviewerRecord_16();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
 struct SMapviewerIntPair_2 {
     SMapviewerIntPair_2(int first, int second);
     int m_first;
     int m_second;
-};
-
-struct SMapviewerRecord_17 {
-    SMapviewerRecord_17();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
-struct SMapviewerRecord_18 {
-    SMapviewerRecord_18();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
 };
 
 struct SMapviewerPairEntry_3 {
@@ -235,23 +127,7 @@ SMapviewerShortPairEntry::SMapviewerShortPairEntry(const short &key, const int &
 {
 }
 
-SMapviewerRecord_3::SMapviewerRecord_3() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
 SMapviewerRecord_4::SMapviewerRecord_4() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
-SMapviewerRecord_5::SMapviewerRecord_5() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
-SMapviewerRecord_6::SMapviewerRecord_6() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
-SMapviewerRecord_7::SMapviewerRecord_7() : m_0(0), m_4(0), m_8(0), m_12(0)
 {
 }
 
@@ -271,43 +147,11 @@ SMapviewerRecord_10::SMapviewerRecord_10() : m_0(0), m_4(0), m_8(0), m_12(0)
 {
 }
 
-SMapviewerRecord_11::SMapviewerRecord_11() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
-SMapviewerRecord_12::SMapviewerRecord_12() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
 SMapviewerPairEntry_2::SMapviewerPairEntry_2(const int &key, const int &value) : m_key(key), m_value(value)
 {
 }
 
-SMapviewerRecord_13::SMapviewerRecord_13() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
-SMapviewerRecord_14::SMapviewerRecord_14() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
-SMapviewerRecord_15::SMapviewerRecord_15() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
-SMapviewerRecord_16::SMapviewerRecord_16() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
 SMapviewerIntPair_2::SMapviewerIntPair_2(int first, int second) : m_first(first), m_second(second)
-{
-}
-
-SMapviewerRecord_17::SMapviewerRecord_17() : m_0(0), m_4(0), m_8(0), m_12(0)
-{
-}
-
-SMapviewerRecord_18::SMapviewerRecord_18() : m_0(0), m_4(0), m_8(0), m_12(0)
 {
 }
 
