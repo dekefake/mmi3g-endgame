@@ -2,10 +2,26 @@
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
 #include "CHBTrace.h"
 
+class CGAMFMTunerDevCtrlData {
+public:
+    int value() const { return m_value; }
+
+    int m_value;
+};
+
 class CGAMFMTunerDevCtrl {
 public:
     int isFrequencyValid(const int &, const int &) __asm__("FUN_083466fc");
     int isStationListAM(const int &value) __asm__("FUN_08346cd0");
+    int isAudioFocusLost() __asm__("FUN_08348d60");
+
+    int m_pad[651];
+    CGAMFMTunerDevCtrlData m_amfmTunerDevCtrlData;
+};
+
+class CTunerFocusStates {
+public:
+    const int &at(int) __asm__("FUN_08348564");
 };
 
 class CGRequestFSM {
@@ -100,6 +116,7 @@ extern const char sCGMasterFSMCpp[] __asm__("s_09492648");
 extern const char sInitializingGMasterFSM[] __asm__("s_09492668");
 
 void hbAssertFailed(int, const char *) __asm__("FUN_08084cfc");
+CTunerFocusStates *handle(CGAMFMTunerDevCtrlData *, int) __asm__("FUN_08348d48");
 
 int CGAMFMTunerDevCtrl::isStationListAM(const int &value)
 {
@@ -125,6 +142,19 @@ int CGAMFMTunerDevCtrl::isStationListAM(const int &value)
                         result = 4;
                 }
             }
+        }
+    }
+    return result;
+}
+
+int CGAMFMTunerDevCtrl::isAudioFocusLost()
+{
+    int result = 1;
+    for (int i = 0; i < m_amfmTunerDevCtrlData.value(); i++) {
+        CTunerFocusStates *tunerFocusStates = handle(&m_amfmTunerDevCtrlData, i);
+        if (tunerFocusStates->at(0) || tunerFocusStates->at(1) || tunerFocusStates->at(2) || tunerFocusStates->at(3) || tunerFocusStates->at(4)) {
+            result = 0;
+            break;
         }
     }
     return result;

@@ -37,7 +37,6 @@ public:
     void resetRouteCosts(CRouteCosts &routeCosts) __asm__("FUN_08576ba0");
 };
 
-
 void CSPHNavAudiNG3Impl::resetRouteCosts(CRouteCosts &routeCosts)
 {
     routeCosts.m_value = 0;

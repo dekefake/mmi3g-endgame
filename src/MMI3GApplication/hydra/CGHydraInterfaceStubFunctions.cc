@@ -2,6 +2,14 @@
 /* asmtree-syms: _ZN14CHeapReferenceD1Ev=0x08cc48ec */
 class CNdlDatabase;
 
+class CHeapManagement {
+public:
+    void requestMemory() __asm__("FUN_080b7814");
+
+    int m_pad[78];
+    int m_value;
+};
+
 class CGLayerInfoList {
 public:
     int operator=(CGLayerInfoList &) __asm__("FUN_08c88e6c");
@@ -47,9 +55,15 @@ public:
 };
 
 void *copyMemory(void *, const void *, unsigned) __asm__("FUN_08049910");
+int gdbHeapTime() __asm__("FUN_080b6a08");
 int handle(CGLayerInfoList *, CGLayerInfoList *) __asm__("FUN_08c87d54");
 unsigned alignHeapSize(unsigned value) __asm__("FUN_080b7aa4");
 int hasReferences(CGLitControllerData *litControllerData) __asm__("FUN_08c9c718");
+
+void CHeapManagement::requestMemory()
+{
+    m_value = gdbHeapTime() + 1;
+}
 
 unsigned alignHeapSize(unsigned value)
 {

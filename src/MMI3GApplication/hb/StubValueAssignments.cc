@@ -43,17 +43,6 @@ public:
     signed char m_flag2;
 };
 
-void createProxy() __asm__("FUN_0902dfc4");
-extern const char sSGErrorMemoryAppClient[] __asm__("s_0997cc18");
-
-void *hbGetProxyMajor2(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
-void *hbGetProxyMajor(const char *text, int value) __asm__("FUN_0902de64");
-
-void *hbGetProxyMajor(const char *text, int value)
-{
-    return hbGetProxyMajor2(sSGErrorMemoryAppClient, text, createProxy, value, 0);
-}
-
 AMFMTunerEngineeringStubValueA &AMFMTunerEngineeringStubValueA::operator=(AMFMTunerEngineeringStubValueA &mfmTunerEngineeringStubValueA)
 {
     if (&mfmTunerEngineeringStubValueA != this) {

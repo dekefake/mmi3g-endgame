@@ -21,7 +21,6 @@ public:
     void add(CXacAdvice *, int) __asm__("FUN_08287140");
 };
 
-
 void add(CXacAdviceList *xacAdviceList) __asm__("FUN_08287624");
 
 void add(CXacAdviceList *xacAdviceList)

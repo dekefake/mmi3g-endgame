@@ -22,15 +22,12 @@ public:
     void addStraight(int value) __asm__("FUN_082875c4");
 };
 
-
-
 class CXacRouteState {
 public:
     int segment() __asm__("FUN_082870fc");
 };
 
 extern CXacRouteState g_xacRouteState __asm__("d_09c9aec4");
-
 
 void CXacAdviceList::addStraight(int value)
 {

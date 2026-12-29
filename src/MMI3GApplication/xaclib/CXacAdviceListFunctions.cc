@@ -23,15 +23,12 @@ public:
     void addRoundabout(int value) __asm__("FUN_08287558");
 };
 
-
-
 class CXacRouteState {
 public:
     int segment() __asm__("FUN_082870fc");
 };
 
 extern CXacRouteState g_xacRouteState __asm__("d_09c9aec4");
-
 
 void CXacAdviceList::addRoundabout(int value)
 {

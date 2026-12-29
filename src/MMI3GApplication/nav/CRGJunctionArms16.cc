@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8SHeadingC1Ev=0x0828af44 */
+/* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8SHeadingC1Ev=0x0828af44 _ZN18CHBLanguageSettingC1Ev=0x08e84c7c */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -7,6 +7,13 @@
 
 class CPNavPersistenceCtrlListener;
 class SVoiceStatus;
+
+class CHBLanguageSetting {
+public:
+    CHBLanguageSetting();
+
+    int m_pad[6];
+};
 
 class CRGWgtSymbols {
 public:
@@ -119,6 +126,11 @@ public:
     CNavSegmentId &operator=(CNavSegmentId &navSegmentId) __asm__("FUN_08339850");
 };
 
+class CSpeechJobData {
+public:
+    int m_pad[11];
+};
+
 class CFDKeepMotorwayPreparationData {
 public:
     int m_pad[4];
@@ -126,6 +138,7 @@ public:
 };
 
 extern const char sSEC[] __asm__("d_0947cdec");
+extern char g_data[] __asm__("d_09cd15fc");
 extern CSensorChannel g_sensorChannel3 __asm__("d_09cd841c");
 extern CSensorChannel g_sensorChannel2 __asm__("d_09cd842c");
 extern CSensorChannel g_sensorChannel __asm__("d_09cd843c");
@@ -133,6 +146,7 @@ extern const CHBTraceInfo traceCPNavPersistenceCtrl __asm__("d_09cd8d44");
 extern const char sRegistrationCompleted[] __asm__("s_0948a0e8");
 extern const char sRegisterClientClient[] __asm__("s_0948a540");
 
+void *hbStrcpy(void *, CSpeechJobData *) __asm__("FUN_08048cd0");
 void *copyMemory(void *, const void *, unsigned) __asm__("FUN_08049910");
 void *hbMemset(void *, int, unsigned) __asm__("FUN_0804b7cc");
 int readCrossingRoads(int, int, CCrossingEntry *, CCrossingParts *, Filter *) __asm__("FUN_0829bb60");
@@ -147,6 +161,7 @@ void handle2(const int *, const signed char &) __asm__("FUN_082ecbe4");
 void handle3(const int *, const signed char &) __asm__("FUN_082ecd60");
 int assign(const int *, CRouteLaneIndices *) __asm__("FUN_082ef804");
 int navSleep(int) __asm__("FUN_08e880d8");
+const char *speechLanguage() __asm__("FUN_082d2d64");
 void finishSpeech() __asm__("FUN_082d31e0");
 void showArm(CRGWgtSymbols *rgWgtSymbols, unsigned char value) __asm__("FUN_082ea014");
 void showCrossingBase(CRGWgtSymbols *rgWgtSymbols, unsigned char value) __asm__("FUN_082ea0c0");
@@ -154,6 +169,14 @@ int readWays(int value, SWayList *wayList, Filter filter) __asm__("FUN_082eee10"
 int getActiveVoice(SVoiceStatus *voiceStatus) __asm__("FUN_082f1cf4");
 void configureTraces() __asm__("FUN_082f2d24");
 int get(CFDKeepMotorwayPreparationData *fdKeepMotorwayPreparationData) __asm__("FUN_082f98f4");
+
+const char *speechLanguage()
+{
+    CHBLanguageSetting languageSetting;
+    CSpeechJobData speechJobData;
+    hbStrcpy(g_data, &speechJobData);
+    return g_data;
+}
 
 void finishSpeech()
 {

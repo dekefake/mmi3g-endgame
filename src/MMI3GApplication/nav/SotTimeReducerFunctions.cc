@@ -68,6 +68,26 @@ public:
     int m_pad[3];
 };
 
+class SNavTelegramAddress {
+public:
+};
+
+class CBitWriter {
+public:
+    void begin(void *, int) __asm__("FUN_08e7d544");
+    void put(unsigned, int) __asm__("FUN_08e7d578");
+};
+
+class CNavTelegram {
+public:
+    void begin(void *value, int value2) __asm__("FUN_093875f4");
+
+    int m_pad;
+    SNavTelegramAddress m_navTelegramAddress;
+    char m_fill2[3];
+    CBitWriter m_bitWriter;
+};
+
 class SotTimeReducerData {
 public:
     int m_value;
@@ -110,6 +130,7 @@ int handle3(SotWayPoint *, SotWayPoint *) __asm__("FUN_08f359bc");
 const int *handle4(SotTimeSpan *, const int &) __asm__("FUN_08f38184");
 const int *handle5(void *, const int &) __asm__("FUN_08f3819e");
 int handle6() __asm__("FUN_08f3e500");
+int encodeAddress(SNavTelegramAddress *, const unsigned &) __asm__("FUN_09387850");
 void traceDbInfo(CNavTraceChannel &navTraceChannel, const void *value, int value2) __asm__("FUN_08e94dbc");
 int write(CTmcTraceStream *tmcTraceStream) __asm__("FUN_08f339a8");
 int update(int value) __asm__("FUN_08f3e600");
@@ -201,4 +222,12 @@ int xacGetCountry(const char *text)
     xacFindCountry(value2, text);
     xacGetCountry2(value2, value);
     return value;
+}
+
+void CNavTelegram::begin(void *value, int value2)
+{
+    m_bitWriter.begin(value, value2);
+    unsigned value3;
+    unsigned size = encodeAddress(&m_navTelegramAddress, value3);
+    m_bitWriter.put(value3, size);
 }

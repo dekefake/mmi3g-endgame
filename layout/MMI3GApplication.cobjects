@@ -12345,6 +12345,7 @@ split src/MMI3GApplication/car/COnOffFSMHandlerFunctions.cc
 split src/MMI3GApplication/car/COnOffPresCtrlFunctions.cc
 split src/MMI3GApplication/car/CStarterHandlerFunctions.cc
 split src/MMI3GApplication/car/CSuppServicesFSM.cc
+split src/MMI3GApplication/car/SClockDate.cc
 split src/MMI3GApplication/config/CPConfigFunctions.cc
 split src/MMI3GApplication/datadisplay/CDDQueue.cc
 split src/MMI3GApplication/datadisplay/CDataDisplayPresCtrl.cc
@@ -12394,6 +12395,7 @@ split src/MMI3GApplication/fileio/CMUSparePartNumberEvent.cc
 split src/MMI3GApplication/fuf/CBareGrammarFunctions.cc
 split src/MMI3GApplication/fuf/CBranchNodeFunctions.cc
 split src/MMI3GApplication/fuf/CConstituentStack.cc
+split src/MMI3GApplication/fuf/CCurNode.cc
 split src/MMI3GApplication/fuf/CFeaturePath.cc
 split src/MMI3GApplication/fuf/CFeaturePath_members.cc
 split src/MMI3GApplication/fuf/CPatternTable.cc
@@ -12416,6 +12418,9 @@ split src/MMI3GApplication/hb/CHBComponentLink.cc
 split src/MMI3GApplication/hb/CHBDmsClientRegistryFunctions.cc
 split src/MMI3GApplication/hb/CHBDmsMultiStatementInfoFunctions.cc
 split src/MMI3GApplication/hb/CHBEventFunctions.cc
+split src/MMI3GApplication/hb/CHBMOSTServiceAddress.cc
+split src/MMI3GApplication/hb/CHBMOSTServiceAddress_members.cc
+split src/MMI3GApplication/hb/CHBMOSTServiceAddress_membersFunctions.cc
 split src/MMI3GApplication/hb/CHBMostOutMessage.cc
 split src/MMI3GApplication/hb/CHBParaNumberInfoFunctions.cc
 split src/MMI3GApplication/hb/CHBParaNumberInfoFunctions_constructByteRange.cc
@@ -12436,6 +12441,7 @@ split src/MMI3GApplication/hb/CNavResult2IntList.cc
 split src/MMI3GApplication/hb/CNavResult2IntList_attach.cc
 split src/MMI3GApplication/hb/CSGDTCPParamsProviderClientBaseBroker.cc
 split src/MMI3GApplication/hb/CSGNetworkMasterDiagnosticsClientBaseFunctions.cc
+split src/MMI3GApplication/hb/CSGNetworkMasterDiagnosticsClientBaseFunctions_members.cc
 split src/MMI3GApplication/hb/CSGNetworkMasterDiagnosticsClientBaseFunctions_nalOnError.cc
 split src/MMI3GApplication/hb/CSPHCarClimateProxy.cc
 split src/MMI3GApplication/hb/CSPHConManClientBaseBroker.cc
@@ -12444,7 +12450,7 @@ split src/MMI3GApplication/hb/CSPHTmcOnRouteSA.cc
 split src/MMI3GApplication/hb/CTmcDataAnswer.cc
 split src/MMI3GApplication/hb/CUnsignedIntList.cc
 split src/MMI3GApplication/hb/CUnsignedIntList_insert.cc
-split src/MMI3GApplication/hb/K0bcaO.cc
+split src/MMI3GApplication/hb/StubValueAssignments.cc
 split src/MMI3GApplication/hdd/CHddMgrDebugIntRequestEvent.cc
 split src/MMI3GApplication/hdd/CHddMgrIntProxyAccessFunctions.cc
 split src/MMI3GApplication/hdd/CHddMgrIntStub.cc
@@ -12460,6 +12466,7 @@ split src/MMI3GApplication/irc/CGIrcFileContentsFunctions.cc
 split src/MMI3GApplication/irc/CNavMapStatus.cc
 split src/MMI3GApplication/irc/CSGNameResolveClientProxyFunctions.cc
 split src/MMI3GApplication/isdb/CArrayMember.cc
+split src/MMI3GApplication/isdb/CGdbLineRefFunctions.cc
 split src/MMI3GApplication/isdb/CGdbRouteKnotKillerFunctions.cc
 split src/MMI3GApplication/isdb/CISLitSearchFunctions.cc
 split src/MMI3GApplication/keypanel/CKeyPanelDevCtrlFunctions.cc
@@ -12477,6 +12484,7 @@ split src/MMI3GApplication/mapviewer/CGGMemTrackerFunctions.cc
 split src/MMI3GApplication/mapviewer/CGGRChangeLineStyleJobFunctions.cc
 split src/MMI3GApplication/mapviewer/CGGRJob.cc
 split src/MMI3GApplication/mapviewer/CGGROpenGLFunctions.cc
+split src/MMI3GApplication/mapviewer/CGGRVBOBackendFunctions.cc
 split src/MMI3GApplication/mapviewer/CGGlobalGFInitialization.cc
 split src/MMI3GApplication/mapviewer/CGGlobeRenderer.cc
 split src/MMI3GApplication/mapviewer/CGLContext.cc
@@ -12502,6 +12510,7 @@ split src/MMI3GApplication/mapviewer/CGXvpVertexListFunctions.cc
 split src/MMI3GApplication/mapviewer/SGGlobeStyle.cc
 split src/MMI3GApplication/mme/CAMM4cc.cc
 split src/MMI3GApplication/mme/CAMM4cc_members.cc
+split src/MMI3GApplication/mme/CBtAddress.cc
 split src/MMI3GApplication/mme/CDmsClientViews.cc
 split src/MMI3GApplication/mme/CExploreSessionList.cc
 split src/MMI3GApplication/mme/CGMmeBrowseIfFunctions.cc
@@ -12545,6 +12554,7 @@ split src/MMI3GApplication/most/CRPMEventQueue.cc
 split src/MMI3GApplication/most/CSDARSTunerFblock.cc
 split src/MMI3GApplication/most/CSSDevImpl.cc
 split src/MMI3GApplication/most/CSSDevImpl_sendErr.cc
+split src/MMI3GApplication/most/CSinkConnection.cc
 split src/MMI3GApplication/most/CSourceManager.cc
 split src/MMI3GApplication/most/CTemicBTConnectionListFunctions.cc
 split src/MMI3GApplication/most/CTrackTime.cc
@@ -12601,8 +12611,10 @@ split src/MMI3GApplication/nav/CPNavUpdateCtrlFunctions.cc
 split src/MMI3GApplication/nav/CPRouteTreeClient.cc
 split src/MMI3GApplication/nav/CRGIPDLock.cc
 split src/MMI3GApplication/nav/CRGJunctionArms16.cc
+split src/MMI3GApplication/nav/CRGJunctionArms16_tokenText.cc
 split src/MMI3GApplication/nav/CRGJunctionCalcTurnFunctions.cc
 split src/MMI3GApplication/nav/CRGJunctionCalcTurnFunctions_members.cc
+split src/MMI3GApplication/nav/CRouteIdentifier.cc
 split src/MMI3GApplication/nav/CRouteMemoryAh.cc
 split src/MMI3GApplication/nav/CRouteOption.cc
 split src/MMI3GApplication/nav/CRouteSegmentKey.cc
@@ -12632,8 +12644,10 @@ split src/MMI3GApplication/nav/DirectoryStubFieldK.cc
 split src/MMI3GApplication/nav/LiPoiAh.cc
 split src/MMI3GApplication/nav/SGNav.cc
 split src/MMI3GApplication/nav/SMapIntersectionMessage.cc
+split src/MMI3GApplication/nav/SRouteSummaryTime.cc
 split src/MMI3GApplication/nav/SotTimeReducerFunctions.cc
 split src/MMI3GApplication/navcore/CHBModule.cc
+split src/MMI3GApplication/navcore/CHBModule_readInt.cc
 split src/MMI3GApplication/navcore/CHBModule_tmcFirstMessage.cc
 split src/MMI3GApplication/navcore/CKdvSubArrayPool.cc
 split src/MMI3GApplication/navcore/CKdvSubArrayPool_addVectorOfSide.cc
@@ -12762,6 +12776,7 @@ split src/MMI3GApplication/tvhi01/CTVHI01ManagerFunctions.cc
 split src/MMI3GApplication/usb/CSPUSBSDCProxy.cc
 split src/MMI3GApplication/vcardexchange/CVCardCommandHandlerFunctions.cc
 split src/MMI3GApplication/vcardexchange/CVCardExchangeParseJob.cc
+split src/MMI3GApplication/vcardexchange/CVCardExchangePresCtrl.cc
 split src/MMI3GApplication/vcardexchange/CVCardParserFunctions.cc
 split src/MMI3GApplication/video/CVideoManager.cc
 split src/MMI3GApplication/view/CRBLogDataRequest.cc
