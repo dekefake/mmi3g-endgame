@@ -282,23 +282,24 @@ int MsgQueue_GetStatus(MsgQueue *q, MsgQueueStatus *status)
 
 int MsgQueue_DeInit(MsgQueue **queue)
 {
-    register MsgQueue *q __asm__ ("r8");
-    int ret = 1;
+    MsgQueue *q = NULL;
+    int ret;
 
-    if (queue != NULL) {
-        q = *queue;
+    if (queue == NULL) {
+        ret = 1;
+    } else if (*queue == NULL) {
         ret = 2;
-        if (q != NULL) {
-            StarRec_PAL_MutexWait(q->mutex);
-            *queue = NULL;
-            internStarRec_PAL_free(q->entries);
-            q->entries = NULL;
-            StarRec_PAL_SemaDeInit((StarRec_PAL_Sema *)&q->slots);
-            StarRec_PAL_SemaDeInit(&q->msgs);
-            StarRec_PAL_MutexDeInit(&q->mutex);
-            internStarRec_PAL_free(q);
-            ret = 0;
-        }
+    } else {
+        q = *queue;
+        StarRec_PAL_MutexWait(q->mutex);
+        *queue = NULL;
+        internStarRec_PAL_free(q->entries);
+        q->entries = NULL;
+        StarRec_PAL_SemaDeInit((StarRec_PAL_Sema *)&q->slots);
+        StarRec_PAL_SemaDeInit(&q->msgs);
+        StarRec_PAL_MutexDeInit(&q->mutex);
+        internStarRec_PAL_free(q);
+        ret = 0;
     }
     return ret;
 }

@@ -3,7 +3,7 @@
 int CDChannel_DeInit(CDChannel **pp)
 {
     int ret = 0;
-    register CDRouter *d __asm__ ("r4");
+    CDRouter *d;
     CDRouter *e;
 
     if (pp == NULL) {

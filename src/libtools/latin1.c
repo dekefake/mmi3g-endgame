@@ -51,13 +51,17 @@ int Latin1_To_UTF8(const char *src, char *out, int n)
 int UTF8_To_Latin1_Malloc(const char *src, char **out)
 {
     int rc = convert_malloc(src, out, UTF8_To_Latin1_Size, UTF8_To_Latin1);
-    __asm__ volatile ("" : : "r"(rc));
-    return rc;
+
+    if (rc != 0)
+        return rc;
+    return 0;
 }
 
 int Latin1_To_UTF8_Malloc(const char *src, char **out)
 {
     int rc = convert_malloc(src, out, Latin1_To_UTF8_Size, Latin1_To_UTF8);
-    __asm__ volatile ("" : : "r"(rc));
-    return rc;
+
+    if (rc != 0)
+        return rc;
+    return 0;
 }

@@ -107,7 +107,7 @@ CInLVM::CInLVM(int id, const char *name, const char *b, int prio, int policy)
     if (r != 0)
         debugErr("CInLVM::sem_init() error (%s)\n", strerror(r));
     else
-        __asm__ volatile ("");
+    ;
     for (int i = 0; i < 20; i++)
         memset(m55c[i], 0, sizeof(m55c[i]));
 }

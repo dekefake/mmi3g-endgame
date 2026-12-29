@@ -52,7 +52,7 @@ int ISCore_CheckDefVerStr(CvCore *c, const char *name, const char *ver, int *out
 
 int ISCore_CheckNeedVerStr(CvCore *c, const char *name, const char *ver, int *out)
 {
-    register CvCore *cc __asm__("r8") = c;
+    CvCore *cc;
     int ret = 0;
     CvNode *str = NULL;
     CvNode *num = NULL;
@@ -62,6 +62,7 @@ int ISCore_CheckNeedVerStr(CvCore *c, const char *name, const char *ver, int *ou
     unsigned char patch = 0;
     unsigned char *ppatch = &patch;
 
+    cc = c;
     if (cc == NULL) {
         ret = 1;
     } else if (name == NULL) {
@@ -132,7 +133,7 @@ int ISCore_CheckNeedVerStr(CvCore *c, const char *name, const char *ver, int *ou
 
 int ISCore_CheckDefVerStr(CvCore *c, const char *name, const char *ver, int *out)
 {
-    register CvCore *cc __asm__("r9") = c;
+    CvCore *cc = c;
     int ret = 0;
     VNameStr *str = NULL;
     VNameNum *num = NULL;

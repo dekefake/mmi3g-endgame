@@ -1,5 +1,8 @@
 int vgiUnk371e8(int n)
 {
-    register int k __asm__("r0") = 20;
-    return n * k + 0x2000;
+    int size = 20;
+
+    size *= n;
+    size += 0x2000;
+    return size;
 }

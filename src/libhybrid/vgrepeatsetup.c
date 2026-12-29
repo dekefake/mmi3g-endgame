@@ -129,18 +129,17 @@ static __inline__ int vgiWideShift(int k, unsigned low, int high)
 
 static __inline__ int vgiWideShiftFirst(int k, unsigned low, int high)
 {
-    register unsigned r __asm__("r2");
     int m;
 
     m = (k > 31) - 1;
-    r = (low & ~m) | (high & m);
+    high = (low & ~m) | (high & m);
     low >>= 1;
     low &= m;
-    r <<= k;
+    high <<= k;
     k ^= 31;
     low >>= k;
-    r |= low;
-    return r;
+    high |= low;
+    return high;
 }
 
 void vgiRepeatSpanSetup(VGIRepeatMatrix *st, void *user, VGITexelPaint *paint, VGITexelSpan *s, int y, int x, int count, int row, VGIImage *image, const int *m)
@@ -177,7 +176,6 @@ void vgiRepeatSpanSetup(VGIRepeatMatrix *st, void *user, VGITexelPaint *paint, V
         long long pxEnd = px.q + vgiWideMul(a, span);
         VGIWide pyEnd = {py.q + vgiWideMul(d, span)};
         int nx = vgiWideClz(vgiWideAbs(px.q) | vgiWideAbs(pxEnd));
-        __asm__("" : : "r"(nx), "r"(nx));
         int ny = vgiWideClz(vgiWideAbs(py.q) | vgiWideAbs(pyEnd.q));
         VGIWide wa = {a};
         VGIWide wd = {d};
@@ -198,10 +196,6 @@ void vgiRepeatSpanSetup(VGIRepeatMatrix *st, void *user, VGITexelPaint *paint, V
         y0 = vgiWideShift(ny - 1, py.w.lo, py.w.hi);
         dx = vgiWideShift(nx, wa.w.lo, wa.w.hi);
         dy = vgiWideShift(ny, wd.w.lo, wd.w.hi);
-    }
-    {
-        register int z __asm__("r4");
-        __asm__ volatile ("" : "=r"(z));
     }
     s->x = x0;
     s->py = y0;

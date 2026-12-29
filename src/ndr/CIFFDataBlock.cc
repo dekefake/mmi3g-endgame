@@ -76,7 +76,7 @@ int CIFFDataBlock::IsValid()
 
 static inline void *getData(CIFFDataBlock *b)
 {
-    register void *r __asm__("r1");
+    void *r;
     if (b->mDecValid != 0) {
         r = 0;
         if (b->mCur != 0)

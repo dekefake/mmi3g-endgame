@@ -1240,9 +1240,8 @@ int StarRec_PAL_SocketConnect(Socket *s, const char *host, unsigned short port)
     struct sockaddr_in addr;
     struct hostent he;
     char buf[256];
-    register int zero __asm__("r0") = 0;
-    int herr = zero;
-    struct hostent *hp;
+    struct hostent *hp = NULL;
+    int herr = 0;
     int ret = 0;
 
     if (s == NULL) {

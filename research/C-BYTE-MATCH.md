@@ -16922,3 +16922,30 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **`add #N,r15` of a varargs call with stack arguments placed after the trace destructor's call**: the trace object sits in its own `{ CHBTrace trace(...); ... }` scope inside the function body.
 - **A constant argument passed by reference stored ahead of the other arguments**: it is a named local set before the call, not a literal in the argument list.
 - **`r0 = 0` in the delay slot of the first branch**: `return a && b;`, separate early returns and one result variable set first (`int x = 0; if (...) {...} return x;`) give three different function ends; try all three before anything else.
+
+### Taking register pins and empty asm out again
+
+What replaced about 100 pins and empty asm statements in the libraries and small programs. Older entries that recommend a pin for one of these shapes are superseded.
+
+- **Source with one statement per instruction needs pins; whole expressions in small inline helpers do not.** The float code of libhybrid (`hgFloatAdd`, `hgFloatDiv`, `hgTrigReduce`, `hgFrac`)
+  matches with `hgExponent`, `hgMantissa`, `hgLeadingZeros`, `hgPack`, `hgPositive` (`x & ~(x >> 31)`) and `hgWideShift`. An inline function's return value and its modified parameters are pseudos of
+  their own, which is where the extra copies come from. Look for a helper in a matched sibling first.
+- **`~(x >> 31) & x` through `not`/`neg` against a compare**: `hgMax(x, 0)` written as `if (b > a) a = b; return a;` gives the mask form with a `0` in a register, `v < 0 ? 0 : v` gives `cmp/pz`. Try
+  each spelling of min and max (`if`, `?:`, both operand orders), they all compile differently.
+- **A value sits in an argument register long after the argument is dead**: the parameter is reused (`a = hgMantissa(a)`, `b` as the reciprocal in `hgFloatDiv`). A value in `r0` without a call: the
+  variable was also an array index.
+- **`mov rA,rB; add #n,rB; mov rB,rA` where the original changes `rA` in place and then copies it, or a compare that uses the wrong one of two equal registers**: cse takes the copy that lives longest as the
+  main one. Give the second use of the longer-lived variable its own variable, or reuse a short-lived one further down (`hgFloatAdd`: the swapped operand and the later sum are two variables).
+- **A tested parameter in its incoming register beside a call-saved copy**: `T *p = NULL; if (param == NULL) ... else { p = param; ... }` (the `IS*_DeInit` functions, `TcpCom_Init`).
+- **One status variable for everything**: initialise it once, assign call results to it, and try `||` against separate `else if` arms; both change its reference count (`sSCFService_Free`).
+- **A real call where ours jumps to the callee**: `int rc = f(); if (rc != 0) return rc; return 0;`.
+- **Loop bound in a register**: a plain `for (i = 0; i < 10; i++)` hoists it by itself; no variable for the bound.
+- **`0 >= x` in registers instead of `cmp/pl`**: `if (hgLessEqual(x, 0))` with an inline compare.
+- **Pins depend on each other**: a set that fails one at a time may go together, and one real change (`s->dy = dy;` in `vgiRepeatSpanSetup`) can make the remaining empty asm statements pointless.
+- **The status variable sits in the wrong one of two call-saved registers**: write every failing check as its own arm with its own assignment (`if (p == 0) rc = 12; else if (memcpy(...) == 0) rc = 12; else rc = swap(...);`) instead of
+  `rc = 12; if (p != 0 && ...) rc = ...`. The merged arms compile to the same instructions but raise its reference count (`StarRec_BStrWriteInt32Array`, `sQueue_OpenPair`, `read_elems`, `DbgLvlOutput`; `utf8_put` with
+  `lead` and `shift` set in every arm).
+- **`goto` between two blocks after the return, or empty asm that keeps a jump apart**: a flag cleared in the failing branches and tested again; GCC threads the jumps (`fpga_read_pnp_config`).
+- **A loop counter kept apart from a value that is also 0**: `short i = 0;` at the top and `for (i = 0; ...)` again (`CProcessCh5::reconstruct`).
+- **`x & (e - 1)` with `e` from a compare**: `if (rc == 0 || rc == 5) { if (rc == 5) rc = 0; ... }` (`io_bom_detect`).
+- **A local copy of a parameter**: use the parameters directly, all of them at once; a single one may not match (`vgiRadialSpan`).

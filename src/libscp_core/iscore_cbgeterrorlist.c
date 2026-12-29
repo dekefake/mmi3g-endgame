@@ -27,7 +27,7 @@ int sISCore_CBGetErrorList(ISCoreEl *c, ISCall *call)
     int code = 0;
     void *hdr = NULL;
     void *list = NULL;
-    register ISCoreEl *q __asm__("r4") = c;
+    ISCoreEl *q = c;
     ISCoreEl *p;
 
     p = q;

@@ -23,35 +23,33 @@ extern int reader_check(Rd *c, void *p);
 
 int read_elems(SseMem *pool, Rd *c, void **pp, int size, int a, int b, ReadFn cb)
 {
-    int ret, n;
+    int ret = 0, n;
 
-    ret = 0;
     if (pp == 0)
         ret = 0x101;
     else {
         *pp = 0;
         ret = check_fields(c, a, b);
-        if (ret == 0) {
+        if (ret == 0)
             ret = check_size(c, 0);
+        if (ret == 0) {
+            if (c->cnt > 39)
+                ret = 0x100;
             if (ret == 0) {
-                if (c->cnt > 39)
-                    ret = 0x100;
-                if (ret == 0) {
-                    n = c->f28;
-                    if (mem_get_elems(pool, n, size, pp) == 0) {
-                        __asm__ volatile ("" : : "r"(size));
+                n = c->f28;
+                if (mem_get_elems(pool, n, size, pp) == 0) {
+                    if (cb(&c->s, *pp, n) != n)
                         ret = 0x309;
-                        if (cb(&c->s, *pp, n) == n) {
-                            ret = reader_check(c, *pp);
-                            c->ff4 = 1;
-                        }
-                        if (ret != 0) {
-                            memory_free_area(pool, *pp);
-                            *pp = 0;
-                        } else
-                            c->f80[c->cnt++] = *pp;
-                        c->ff0 = ret;
+                    else {
+                        ret = reader_check(c, *pp);
+                        c->ff4 = 1;
                     }
+                    if (ret != 0) {
+                        memory_free_area(pool, *pp);
+                        *pp = 0;
+                    } else
+                        c->f80[c->cnt++] = *pp;
+                    c->ff0 = ret;
                 }
             }
         }

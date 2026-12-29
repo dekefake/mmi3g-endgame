@@ -15,14 +15,13 @@ int sISSpm_Reset(ISSpm *s);
 int ISSpm_DeInit(ISSpm **pp)
 {
     int ret = 0;
-    ISSpm *s;
-    register ISSpm *t __asm__ ("r4");
+    ISSpm *s = NULL;
 
     if (pp == NULL) {
         ret = 1;
-    } else if ((t = *pp) == NULL) {
+    } else if (*pp == NULL) {
         ret = 1;
-    } else if (s = t, StarRec_PAL_MutexWait(t->mutex) != 0) {
+    } else if (s = *pp, StarRec_PAL_MutexWait(s->mutex) != 0) {
         CDispatcher_SendError2Router(s->disp, "ISSpm_DeInit(): StarRec_PAL_MutexWait() failed.");
         ret = 1;
     } else if (sISSpm_Reset(s) != 0) {

@@ -2,7 +2,7 @@ unsigned hgFloor(unsigned x)
 {
     unsigned r = x;
     register unsigned t __asm__("r1") = x + x;
-    register int e __asm__("r3") = t;
+    int e = t;
     register int s __asm__("r2");
     register int m __asm__("r4");
 

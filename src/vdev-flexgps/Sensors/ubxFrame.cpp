@@ -64,7 +64,7 @@ static inline short ubxPackPollImpl(char *buf, int size, unsigned char cls, unsi
         return 0;
     buf[0] = 0xb5;
     buf[1] = 0x62;
-    register char *p2 __asm__("r5") = buf + 2;
+    char *p2 = buf + 2;
     *p2 = cls;
     buf[3] = id;
     buf[4] = len;

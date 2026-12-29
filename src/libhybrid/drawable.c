@@ -172,16 +172,15 @@ void HWGDrawable_setScale(HWGDrawable *d, float sx, float sy)
 void HWGDrawable_getScale(HWGDrawable *d, HGJArray *a)
 {
     void *ctx = d->ctx;
-    register float *p __asm__("r10");
+    float *p;
 
     if (a == 0) {
         hgError(ctx, 1, 0);
         return;
     }
     p = hgjArrayFloatsRW(a, 0, 2);
-    *p = hwgClean(d->scaleX);
-    p++;
-    *p = hwgClean(d->scaleY);
+    p[0] = hwgClean(d->scaleX);
+    p[1] = hwgClean(d->scaleY);
     hgjArrayRelease(a);
 }
 
@@ -225,14 +224,12 @@ static __inline__ float hwgClamp(float a, float lo, float hi)
 static __inline__ void hwgSetOpacity(HWGDrawable *d, float a)
 {
     d->opacity = hwgClamp(a, 0.0f, 1.0f);
-    d->flags |= 0x100;
+    hwgSetFlag(d, 0x100, 1);
 }
 
 void HWGDrawable_setOpacity(HWGDrawable *d, float a)
 {
-    register HWGDrawable *e __asm__("r3") = d;
-
-    hwgSetOpacity(e, a);
+    hwgSetOpacity(d, a);
 }
 
 float HWGDrawable_getOpacity(HWGDrawable *d)
@@ -265,49 +262,31 @@ void HWGDrawable_getSize(HWGDrawable *d, float *w, float *h)
         *w = *h = 0.0f;
 }
 
-static __inline__ int hwgIsNegative(int x)
+static __inline__ int hwgMin(int a, int b)
 {
-    int z = 0;
-
-    return z > x;
+    if (b < a)
+        a = b;
+    return a;
 }
 
-static __inline__ int hwgPositiveMask(int x)
+static __inline__ int hwgMax(int a, int b)
 {
-    int n = !hwgIsNegative(x);
-
-    return -n;
+    if (b > a)
+        a = b;
+    return a;
 }
 
 void HWGDrawable_intersect(int *a, const int *b)
 {
-    int e = a[2];
-    int bw;
-    int s;
-    int x;
+    int right, bottom;
 
-    if (e >= 0 && (bw = b[2]) >= 0 && a[3] >= 0 && b[3] >= 0) {
-        e += a[0];
-        if (b[0] + bw < e)
-            e = b[0] + bw;
-        x = a[0];
-        if (b[0] > x)
-            x = b[0];
-        a[0] = x;
-        e -= x;
-        e &= hwgPositiveMask(e);
-        a[2] = e;
-        s = a[1] + a[3];
-        if (b[1] + b[3] < s)
-            s = b[1] + b[3];
-        e = a[1];
-        if (b[1] > e)
-            e = b[1];
-        a[1] = e;
-        s -= e;
-        e = s;
-        e &= hwgPositiveMask(e);
-        a[3] = e;
+    if (a[2] >= 0 && b[2] >= 0 && a[3] >= 0 && b[3] >= 0) {
+        right = hwgMin(a[0] + a[2], b[0] + b[2]);
+        a[0] = hwgMax(a[0], b[0]);
+        a[2] = hwgMax(right - a[0], 0);
+        bottom = hwgMin(a[1] + a[3], b[1] + b[3]);
+        a[1] = hwgMax(a[1], b[1]);
+        a[3] = hwgMax(bottom - a[1], 0);
     } else {
         a[0] = 0;
         a[1] = 0;
@@ -375,13 +354,6 @@ void HWGDrawable_drawSelf(HWGDrawable *d, float opacity, float x, float y)
     __asm__ ("" : : "f" (z));
 }
 
-static __inline__ int hwgMin(int a, int b)
-{
-    if (b < a)
-        a = b;
-    return a;
-}
-
 static __inline__ int hwgLess(int a, int b)
 {
     return a < b;
@@ -419,25 +391,17 @@ void HWGDrawable_fadeStops(HWGDrawable *d, float *s, int *n)
 
 float HWGDrawable_fadeAlpha(HWGDrawable *d, int x)
 {
-    int start = d->fadeStart;
-    int end = start + d->fadeLength;
+    int end = d->fadeStart + d->fadeLength;
     float r;
 
-    __asm__ ("" : : "r" (x));
-    if (start > x)
+    if (d->fadeStart > x)
         r = 1.0f;
     else if (end <= x)
         r = 0.0f;
     else {
-        register int len __asm__("r3");
-
         r = 1.0f;
-        if ((len = d->fadeLength) != 0) {
-            int s = start;
-
-            __asm__ ("" : "+r" (s));
-            r = 1.0f - (float)(x - s) / (float)len;
-        }
+        if (d->fadeLength != 0)
+            r = 1.0f - (float)(x - d->fadeStart) / (float)d->fadeLength;
     }
     return r;
 }
@@ -720,6 +684,19 @@ static __inline__ void hwgUpdateFade(HWGDrawable *d, unsigned col, int stencil)
     HWGDrawable_updateShadow(d, d->fadeMesh, (unsigned *)&d->unk70, col, stencil);
 }
 
+static __inline__ unsigned hwgApplyOpacity(unsigned col, float o)
+{
+    if (o < 1.0f) {
+        float f = hgByteToFloat(col >> 24);
+        unsigned t;
+
+        col &= 0xffffff;
+        t = hwgUnitToByte(f * o);
+        return (t << 24) | col;
+    }
+    return col;
+}
+
 void HWGDrawable_render(HWGDrawable *d, HWGRenderState *s)
 {
     static const float k[18] = {-2.25f, -2.25f, 0.0f, -2.25f, 2.25f, -2.25f, -2.25f, 0.0f, 0.0f, 0.0f, 2.25f, 0.0f, -2.25f, 2.25f, 0.0f, 2.25f, 2.25f, 2.25f};
@@ -731,8 +708,7 @@ void HWGDrawable_render(HWGDrawable *d, HWGRenderState *s)
     HWGDrawable *m;
     HWGRenderState *p;
     unsigned col;
-    register unsigned t __asm__("r7");
-    float o, f, sx, sy, cx, cy;
+    float sx, sy, cx, cy;
     int i, n;
 
     st = *s;
@@ -761,17 +737,8 @@ void HWGDrawable_render(HWGDrawable *d, HWGRenderState *s)
         c->funcs->setStencilTest(r, 1);
     }
     if (d->shadowMesh != 0) {
-        col = d->shadowColor;
-        o = p->opacity;
-        if (!(o < 1.0f))
-            t = col;
-        else {
-            f = hgByteToFloat(col >> 24);
-            col &= 0xffffff;
-            t = hwgUnitToByte(f * o);
-            t = t << 24 | col;
-        }
-        col = t;
+        n = 9;
+        col = hwgApplyOpacity(d->shadowColor, p->opacity);
         sx = p->tx + ox + d->shadowDx;
         sy = p->ty + oy + d->shadowDy;
         if (d->flags & 4)
@@ -781,10 +748,7 @@ void HWGDrawable_render(HWGDrawable *d, HWGRenderState *s)
             p->flags |= 1;
         }
         HWGDrawable_updateShadow(d, d->shadowMesh, (unsigned *)&d->unk64, col, 0);
-        n = 9;
-        i = 0;
-        __asm__ ("" : "+r" (i));
-        for (; i < n; i++) {
+        for (i = 0; i < n; i++) {
             float cx = d->rotX, cy = d->rotY;
 
             c->funcs->setTransform(r, sx + k[i * 2], sy + k[i * 2 + 1], d->scaleX, d->scaleY, d->rotation, cx, cy);
@@ -801,17 +765,7 @@ void HWGDrawable_render(HWGDrawable *d, HWGRenderState *s)
         stencil = 0;
         if (d->fadeMesh != 0 && HWGDrawable_isVisible(d) == 1)
             stencil = 1;
-        col = d->color;
-        o = p->opacity;
-        if (!(o < 1.0f))
-            t = col;
-        else {
-            f = hgByteToFloat(col >> 24);
-            col &= 0xffffff;
-            t = hwgUnitToByte(f * o);
-            t = t << 24 | col;
-        }
-        col = t;
+        col = hwgApplyOpacity(d->color, p->opacity);
         if ((d->flags & 4) && d->fadeMesh != 0)
             oy -= ((HWGTextElementBase *)d)->font->ascent;
         if (!(p->flags & 1)) {
@@ -894,19 +848,12 @@ void HWGDrawable_enableShadow(HWGDrawable *d, int on)
 
 void HWGDrawable_setFadeOutRamp(HWGDrawable *d, int start, int len)
 {
-    if (d->fadeStart != start || d->fadeLength != (len & hwgPositiveMask(len))) {
-        int l;
-
+    if (d->fadeStart != start || d->fadeLength != hwgMax(len, 0)) {
         d->fadeStart = start;
-        l = len;
-        __asm__ ("" : "+r" (l));
-        l &= hwgPositiveMask(len);
-        d->fadeLength = l;
+        d->fadeLength = hwgMax(len, 0);
         if (hwgHasFlag(d->flags, 0x1000)) {
-            int f = d->flags | 0x200;
-
-            *(volatile int *)&d->flags = f;
-            d->flags = f | 0x100;
+            hwgSetFlag(d, 0x200, 1);
+            hwgSetFlag(d, 0x100, 1);
         }
     }
 }

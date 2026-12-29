@@ -39,14 +39,14 @@ static float *gradientGetStops(A2DGGradientPaint *p, int n, void *ctx)
 void A2DGGradientPaint_setStopList(A2DGGradientPaint *p, HGJArray *offsets, HGJArray *colors)
 {
     void *ctx = p->ctx;
-    register int k __asm__("r9");
+    int k;
     int ok;
-    register int max __asm__("r8");
-    register int n __asm__("r11");
+    int max;
+    int n;
     int m, i;
     float *off;
     int *col;
-    register float *buf __asm__("r10");
+    float *buf;
 
     off = 0;
     col = 0;

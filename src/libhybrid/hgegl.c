@@ -2173,12 +2173,12 @@ void hgeglContextInit(HGEGLContext *c, void *native, int api, int kind)
 int hgeglConfigMaxSize(EGLConfig config, HGEGLState *s)
 {
     int max = 0;
-    int w = 2048;
     int h = 2048;
+    EGLConfig handle = config;
+    int w = 2048;
     int attrs[29];
 
-    __asm__ ("" : : "r" (w));
-    hgeglConfigGet(attrs, config, s);
+    hgeglConfigGet(attrs, handle, s);
     switch (attrs[26]) {
     case 1:
     case 2:

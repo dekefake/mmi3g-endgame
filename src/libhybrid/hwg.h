@@ -186,12 +186,4 @@ static __inline__ int hwgHasFlag(unsigned f, unsigned m)
     return (f & m) != 0;
 }
 
-static __inline__ void hwgSetFlag(HWGDrawable *d, int f, int on)
-{
-    if (on)
-        d->flags |= f;
-    else
-        d->flags &= ~f;
-}
-
 #endif

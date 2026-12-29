@@ -6,18 +6,17 @@ int sCDChannel_Stop(CDChannel *chan);
 
 int sCDChannel_Stop(CDChannel *chan)
 {
-    CDRouter *e;
+    CDRouter *e = NULL;
     int ret = 0;
     int tmp = ret;
-    register CDRouter *d __asm__ ("r4");
 
     if (chan == NULL) {
         ret = 2;
-    } else if ((d = chan->d) == NULL) {
+    } else if (chan->d == NULL) {
         ret = 2;
-    } else if (e = d, e->state != 2) {
+    } else if (e = chan->d, e->state != 2) {
         ret = 4;
-    } else if (MsgQueue_SendMsg(d->queue, NULL, 0) != 0) {
+    } else if (MsgQueue_SendMsg(e->queue, NULL, 0) != 0) {
         CDChannel_SendError2Router(chan, "CDChannel_Stop(): MsgQueue_SendMsg() failed.");
         ret = 4;
     } else if (StarRec_PAL_ThreadWait(e->thread, (int)&tmp) != 0) {

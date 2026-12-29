@@ -3,7 +3,7 @@ unsigned hgFloatSquare(unsigned x)
     register unsigned m __asm__("r2") = x << 8;
     register unsigned k __asm__("r3") = 0x80000000u;
     union { unsigned long long q; unsigned w[2]; } p;
-    register unsigned hi __asm__("r0");
+    unsigned hi;
     int e;
     unsigned s;
 

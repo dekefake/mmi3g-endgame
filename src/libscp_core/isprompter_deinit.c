@@ -15,14 +15,13 @@ int sISPrompter_Reset(ISPrompter *s);
 int ISPrompter_DeInit(ISPrompter **pp)
 {
     int ret = 0;
-    ISPrompter *s;
-    register ISPrompter *t __asm__ ("r4");
+    ISPrompter *s = NULL;
 
     if (pp == NULL) {
         ret = 1;
-    } else if ((t = *pp) == NULL) {
+    } else if (*pp == NULL) {
         ret = 1;
-    } else if (s = t, StarRec_PAL_MutexWait(t->mutex) != 0) {
+    } else if (s = *pp, StarRec_PAL_MutexWait(s->mutex) != 0) {
         CDispatcher_SendError2Router(s->disp, "ISPrompter_DeInit(): StarRec_PAL_MutexWait() failed.");
         ret = 1;
     } else if (sISPrompter_Reset(s) != 0) {

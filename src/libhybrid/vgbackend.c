@@ -109,6 +109,11 @@ void vgiConfigToFormat(VGIFormat *f, const VGIConfig *c)
     f->unk0_24 = vgiConfigFormat(c);
 }
 
+static __inline__ char *vgiLastRow(char *data, int h, int stride)
+{
+    return data - stride * (h - 1);
+}
+
 int vgiImageConfigDiffers(VGIImage *img, VGIConfig *c)
 {
     char *data;
@@ -119,11 +124,9 @@ int vgiImageConfigDiffers(VGIImage *img, VGIConfig *c)
     w = img->width;
     h = img->height;
     stride = -img->stride;
-    data = img->data;
-    data -= stride * (h - 1);
+    data = vgiLastRow(img->data, h, stride);
     f = &img->format;
     if (c->width == w && c->height == h && c->stride == stride && c->data == data) {
-        __asm__ volatile ("" : : "r" (w), "r" (img));
         if (c->aBits == img->format.aBits && c->rBits == img->format.rBits && c->gBits == img->format.gBits
             && c->bBits == img->format.bBits && c->lBits == img->format.lBits
             && (c->rBits == 0 || c->rShift == f->rShift) && (c->gBits == 0 || c->gShift == f->gShift)

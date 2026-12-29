@@ -97,10 +97,7 @@ void THogs::readTimes()
 
 static inline float limitLoad(float load)
 {
-    if (load > 100)
-        load = 0;
-    __asm__("" : : : "fr0");
-    return load;
+    return load <= 100 ? load : 0;
 }
 
 void THogs::printLoad()

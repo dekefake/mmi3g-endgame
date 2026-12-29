@@ -149,25 +149,27 @@ void vgiPixelWrite(char *base, const VGIFormat *f, int x, int y, int stride, int
 
 void vgiPixelFill(char *base, int order, int x, int y, int n, int stride, int xoff, unsigned v)
 {
-    register unsigned *q32 __asm__("r1");
-    register unsigned short *q16 __asm__("r1");
+    unsigned *q32;
+    unsigned short *q16;
+    char *p;
+
     x = (x << order) + xoff;
-    base += stride * y + (x >> 3);
+    p = base + (stride * y + (x >> 3));
     x &= 7;
     switch (order) {
     case 5:
-        q32 = (unsigned *)base;
+        q32 = (unsigned *)p;
         for (; n > 0; n--)
             *q32++ = v;
         break;
     case 4:
-        q16 = (unsigned short *)base;
+        q16 = (unsigned short *)p;
         for (; n > 0; n--)
             *q16++ = v;
         break;
     case 3:
         for (; n > 0; n--)
-            *base++ = v;
+            *p++ = v;
         break;
     case 0:
     case 1:
@@ -175,9 +177,9 @@ void vgiPixelFill(char *base, int order, int x, int y, int n, int stride, int xo
         int bpp = 1 << order;
         int mask = (1 << bpp) - 1;
         for (; n > 0; n--) {
-            *base = (*base & ~(mask << x)) | (v << x);
+            *p = (*p & ~(mask << x)) | (v << x);
             x += bpp;
-            base += x >> 3;
+            p += x >> 3;
             x &= 7;
         }
         break;

@@ -488,23 +488,27 @@ static int hgTargetManagerMakeCurrent(HGTargetManager *tm, HGSurface *s)
     return 0;
 }
 
+static __inline__ void hgTargetSetFlag(HGTarget *t, unsigned f, int on)
+{
+    if (on)
+        t->flags |= f;
+    else
+        t->flags &= ~f;
+}
+
+static __inline__ void hgTargetUnlock(HGTarget *t)
+{
+    hgTargetSetFlag(t, 0x80, 0);
+    hgTargetSetFlag(t, 8, 1);
+}
+
 int hgTargetManagerRelease(HGTargetManager *tm)
 {
-    HGTarget *t;
-
     if (!(tm->flags & 1))
         return 0;
     hgEglSwapBuffers(tm->display, tm->current->surface);
     tm->flags &= ~1;
-    t = tm->current->target;
-    {
-        register HGTarget *u __asm__("r2") = t;
-        unsigned f = u->flags;
-        register unsigned m __asm__("r1") = ~0x80;
-
-        *(volatile unsigned *)&u->flags = m & f;
-        u->flags |= 8;
-    }
+    hgTargetUnlock(tm->current->target);
     if (vgGetError() == VG_OUT_OF_MEMORY_ERROR)
         return -3;
     return 0;
@@ -543,8 +547,7 @@ static __inline__ __attribute__((always_inline)) int hgTargetManagerSlot(HGTarge
     int width;
     int height;
     int best;
-    register unsigned oldest __asm__("r7");
-    register int nine __asm__("r6");
+    unsigned oldest;
     HGSurface **sl;
     unsigned *stamps;
     unsigned clock;
@@ -558,13 +561,9 @@ static __inline__ __attribute__((always_inline)) int hgTargetManagerSlot(HGTarge
     sl = m->surfaces;
     stamps = m->stamps;
     clock = m->clock;
-    i = 0;
-    nine = 9;
-    do {
-        HGSurface *s = sl[i];
-
-        if (s != 0) {
-            if (s->target == u && s->buffer == buffer && s->width == width && s->height == height) {
+    for (i = 0; i < 10; i++) {
+        if (sl[i] != 0) {
+            if (sl[i]->target == u && sl[i]->buffer == buffer && sl[i]->width == width && sl[i]->height == height) {
                 best = i;
                 oldest = 0;
                 break;
@@ -577,8 +576,7 @@ static __inline__ __attribute__((always_inline)) int hgTargetManagerSlot(HGTarge
             best = i;
             oldest = -1;
         }
-        i++;
-    } while (i <= nine);
+    }
     if (oldest != 0) {
         if (sl[best] == m->current)
             hgTargetManagerMakeCurrent(m, m->pbuffer);
@@ -609,14 +607,8 @@ int hgTargetManagerBind(HGTargetManager *tm, HGTarget *t)
         if (err == 0)
             tm->flags |= 1;
     }
-    if (!(tm->flags & 1)) {
-        register unsigned f __asm__("r3") = t->flags;
-        register unsigned m __asm__("r1") = ~0x80;
-
-        m &= f;
-        *(volatile unsigned *)&t->flags = m;
-        t->flags = m | 8;
-    }
+    if (!(tm->flags & 1))
+        hgTargetUnlock(t);
     return err;
 }
 

@@ -1,5 +1,28 @@
 #define hgMulsHigh(hi, a, b) __asm__("dmuls.l %1,%2\n\tsts mach,%0" : "=r" (hi) : "r" (a), "r" (b))
 
+static __inline__ int hgExponent(unsigned x)
+{
+    return (x + x) >> 24;
+}
+
+static __inline__ int hgMulsHi(int a, int b)
+{
+    int hi;
+
+    hgMulsHigh(hi, a, b);
+    return hi;
+}
+
+static __inline__ unsigned hgPack(int e, unsigned m)
+{
+    return (e << 23) | (m & 0x7fffff);
+}
+
+static __inline__ int hgLessEqual(int a, int b)
+{
+    return a <= b;
+}
+
 static const int hgSqrtTable[][3] = {
     { -130914776, 199664384, 25374948 },
     { -125155480, 196691984, 25758472 },
@@ -200,77 +223,39 @@ static const int hgRsqrtTable[][3] = {
 
 unsigned hgFloatRsqrt(int x)
 {
-    register int r __asm__("r1") = 0;
-    register int e __asm__("r5");
-    register int k __asm__("r6");
-    register const int *t __asm__("r7");
-    int odd, m;
-    register unsigned u __asm__("r2");
+    int e, m, odd, r;
+    const int *t;
 
-    if (r >= x)
+    if (hgLessEqual(x, 0))
         return 0;
-    r = x;
-    r += r;
-    r = (unsigned)r >> 24;
-    e = r;
-    e -= 126;
+    e = hgExponent(x) - 126;
     odd = (e & 1) ^ 1;
-    r = e;
-    r >>= 1;
-    e = odd;
-    e -= r;
-    e += 126;
-    k = 0x7fffff;
-    m = x & k;
+    e = odd - (e >> 1) + 126;
+    m = x & 0x7fffff;
     t = hgRsqrtTable[((unsigned)m >> 17) + (odd << 6)];
     m = (m << 7) | 0x40000000;
-    r = t[0];
-    hgMulsHigh(r, r, m);
-    r += t[1];
-    hgMulsHigh(m, r, m);
-    r = t[2];
-    r += m;
+    r = hgMulsHi(t[0], m) + t[1];
+    r = hgMulsHi(r, m) + t[2];
     r >>= 2 - (odd + odd);
-    u = e;
-    u <<= 23;
-    r &= k;
-    return u | r;
+    return hgPack(e, r);
 }
 
 unsigned hgFloatSqrt(int x)
 {
-    register int r __asm__("r1");
-    register int e __asm__("r5");
-    register int k __asm__("r6");
-    register const int *t __asm__("r7");
-    register int q __asm__("r4");
-    int odd, m, a;
+    int e, m, odd, q;
+    const int *t;
 
-    if (!(x > 0))
+    if (x <= 0)
         return 0;
     e = (unsigned)x >> 23;
-    k = 0x7fffff;
-    m = x & k;
+    m = x & 0x7fffff;
     odd = (e & 1) ^ 1;
-    e -= 125;
-    r = e;
-    r >>= 1;
-    e = r;
-    e += 126;
+    e = ((e - 125) >> 1) + 126;
     t = hgSqrtTable[((unsigned)m >> 18) + (odd << 5)];
     m = (m << 7) | 0x40000000;
-    r = t[0];
-    hgMulsHigh(r, r, m);
-    a = t[1];
-    q = r;
-    q += a;
-    hgMulsHigh(m, q, m);
-    r = t[2];
-    q = m;
-    q += r;
+    q = hgMulsHi(t[0], m) + t[1];
+    q = hgMulsHi(q, m) + t[2];
     q >>= 3 - (odd + odd);
-    q &= k;
-    r = e;
-    r <<= 23;
-    return q | r;
+    q &= 0x7fffff;
+    return q | (e << 23);
 }

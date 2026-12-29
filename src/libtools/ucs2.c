@@ -52,13 +52,17 @@ int UCS2_To_UTF8(const unsigned short *src, char *out, int n)
 int UTF8_To_UCS2_Malloc(const char *src, unsigned short **out)
 {
     int rc = convert_malloc(src, out, UTF8_To_UCS2_Size, UTF8_To_UCS2);
-    __asm__ volatile ("" : : "r"(rc));
-    return rc;
+
+    if (rc != 0)
+        return rc;
+    return 0;
 }
 
 int UCS2_To_UTF8_Malloc(const unsigned short *src, char **out)
 {
     int rc = convert_malloc(src, out, UCS2_To_UTF8_Size, UCS2_To_UTF8);
-    __asm__ volatile ("" : : "r"(rc));
-    return rc;
+
+    if (rc != 0)
+        return rc;
+    return 0;
 }

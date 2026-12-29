@@ -64,6 +64,14 @@ extern int hwgFontStyleGlobal;
 void hgjLock(void *ctx);
 void hgjUnlock(void *ctx);
 
+static __inline__ void hwgSetFlag(HWGDrawable *d, int f, int on)
+{
+    if (on)
+        d->flags |= f;
+    else
+        d->flags &= ~f;
+}
+
 static __inline__ void hwgDrawableInvalidate(HWGDrawable *d)
 {
     d->flags |= 0x100;

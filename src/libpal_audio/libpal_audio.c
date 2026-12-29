@@ -1117,7 +1117,7 @@ int StarRec_PAL_AudioOut_Close(void **handle)
 {
     AudioOut *out;
     int ret = AUDIO_OK;
-    register int count asm("r8");
+    int count;
     register int err asm("r13");
     snd_pcm_channel_status_t *status;
 
@@ -1158,11 +1158,11 @@ int StarRec_PAL_AudioOut_Close(void **handle)
             } else {
                 count = status->count;
                 internStarRec_PAL_free(status);
-                if (count > 0 || (count = snd_pcm_close(out->handle)) != 0) {
+                if (count > 0 || snd_pcm_close(out->handle) != 0) {
                     ret = AUDIO_ERR_INTERNAL;
                 } else {
                     internStarRec_PAL_free(out);
-                    *handle = (void *)count;
+                    *handle = NULL;
                 }
             }
         }

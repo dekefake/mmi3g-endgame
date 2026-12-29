@@ -56,6 +56,7 @@ static void sTcp_SetError(Tcp *t, int err)
 int TcpCom_Init(TcpIf **out, TcpCfg *cfg)
 {
     int ret;
+    TcpCfg *c = NULL;
     Tcp *t;
     TcpIf *h;
     int err;
@@ -65,8 +66,7 @@ int TcpCom_Init(TcpIf **out, TcpCfg *cfg)
     } else if (cfg == NULL) {
         ret = 4;
     } else {
-        TcpCfg *c = cfg;
-
+        c = cfg;
         if (c->port <= 0) {
             ret = 4;
         } else {
@@ -95,7 +95,6 @@ int TcpCom_Init(TcpIf **out, TcpCfg *cfg)
                     h->write = sTcp_Write;
                     h->accept = sTcp_Accept;
                     h->getError = sTcp_GetError;
-                    __asm__ ("" : : "r" (c));
                     err = StarRec_PAL_SocketInitImplementation();
                     if (err != 0) {
                         sTcp_SetError(t, err);

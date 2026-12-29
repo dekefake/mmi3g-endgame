@@ -18,7 +18,7 @@ typedef struct Pool {
     PoolIf *rif;
 } Pool;
 
-int sPool_Push(Pool *pool, PoolItem *item);
+void sPool_Push(Pool *pool, PoolItem *item);
 void sSasMsg_Event(Pool *pool, const char *name, const char *desc, const char *reason);
 
 void sSasMsg_Event(Pool *pool, const char *name, const char *desc, const char *reason)
@@ -56,7 +56,6 @@ void sSasMsg_Event(Pool *pool, const char *name, const char *desc, const char *r
         item->next = NULL;
         item->data = buf;
         sPool_Push(pool, item);
-        __asm__ ("");
         StarRec_PAL_SemaSignal(pool->sema);
     } else {
         pool->rif->sendInfo(pool->rif, buf, len, &sent);

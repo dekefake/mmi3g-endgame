@@ -10,14 +10,13 @@
 int DbgLvlOutput(int fd, int lvl, const char *fmt, va_list ap)
 {
     char buf[300];
-    register int n __asm__("r9");
+    int n;
 
     if (fmt == NULL)
         return -1;
-    n = 0;
-    if ((DbgLvl > lvl) & (lvl != 3))
-        ;
-    else {
+    if (DbgLvl > lvl && lvl != 3) {
+        n = 0;
+    } else {
         if (lvl <= 10) {
             if (fd != 0) {
                 n = vsnprintf(buf, sizeof(buf), fmt, ap);
