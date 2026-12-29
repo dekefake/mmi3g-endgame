@@ -1159,10 +1159,14 @@
 808f623c h264mp_alloc
 808f62d0 h264mp_activate
 808f62e0 h264mp_strip_trailing_bits
+808f6590 h264mp_find_start_code
 808f6b60 h264mp_parse_aud
 808f6c00 h264mp_parse_sps
 808f75e8 h264mp_parse_pps
 808f7a54 h264mp_decode_nal
+808f7ce0 h264mp_map_frame_type
+808f87d0 fn_808f87d0
+808fa068 h264mp_is_new_picture
 808fbd00 h264mp_delete_gap_frm_sliding
 808fc12c h264mp_sliding_window
 808fc4ec h264mp_do_mmco_for_gaps
@@ -1175,6 +1179,8 @@
 808fd378 h264mp_init_ref_bufs
 808fd4f0 h264mp_delete_lt_node
 808fd7c0 h264mp_delete_st_node_or_make_lt
+808ff438 h264mp_advance_mb
+809001d0 h264mp_abort_decode
 80901d80 h264mp_sei_buffering_period
 80901f8c h264mp_sei_recovery_point
 80902058 h264mp_sei_pic_timing
@@ -1222,6 +1228,8 @@
 8091cbb4 h264bp_idma2_get_channel_count
 8091cbbc h264bp_idma2_change_channels
 8091d980 h264bp_init
+8091def0 h264bp_map_frame_type
+8091e464 h264bp_is_new_picture
 8091fa60 h264bp_delete_gap_frm_sliding
 8091fe24 h264bp_sliding_window
 809201e4 h264bp_do_mmco_for_gaps
@@ -1234,12 +1242,15 @@
 80921020 h264bp_init_ref_bufs
 80921234 h264bp_delete_lt_node
 809214f8 h264bp_delete_st_node_or_make_lt
+809234d4 h264bp_advance_mb
+80924140 h264bp_abort_decode
 80924a60 h264bp_register_sections
 80924b98 h264bp_free
 809250e0 h264bp_process
 809251d0 h264bp_control
 80925390 h264bp_alg_control
 80925644 h264bp_alloc
+80926f84 h264bp_find_start_code
 80927480 h264bp_bufapi_num_alloc
 80927488 h264bp_bufapi_init
 809275a0 h264bp_bufapi_moved
@@ -1275,6 +1286,7 @@
 8092bca0 h264bp_ceil_log2
 8092bd20 h264bp_parse_hrd
 8092bf28 h264bp_parse_vui
+8092d2b4 h264bp_bufapi_fxns
 8092d304 h264bp_bufapi_params
 8092db9c h264bp_buffer_count_error
 8092e000 h264bp_inter_predict

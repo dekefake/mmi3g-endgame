@@ -4,6 +4,8 @@
 #include "h264_bitstream.h"
 #include "h264_sps.h"
 
+#define DMA_CHANNELS 29
+
 typedef struct {
     unsigned char seq_parameter_set_id;
     unsigned char unknown_1[15];
@@ -37,14 +39,17 @@ typedef struct {
 #include "../h264mp/h264mp_decoder.h"
 #else
 struct H264Decoder {
-    unsigned char unknown_0[8];
+    unsigned char unknown_0[4];
+    Bitstream *bits;
     SequenceParameterSet *active_sps;
     unsigned char unknown_c[12];
     SequenceParameterSet *sps;
     unsigned char unknown_1c[836];
     SeiState *sei;
     unsigned char pic_struct;
-    unsigned char unknown_365[147];
+    unsigned char unknown_365[19];
+    void *dma[DMA_CHANNELS];
+    unsigned char unknown_3ec[12];
     PocBufferId *poc_buf_id_map;
     unsigned char unknown_3fc[84];
     PictureState *picture;

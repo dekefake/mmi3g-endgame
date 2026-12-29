@@ -233,7 +233,6 @@
 8085a4e8 10 src/NvDspCodecs/h264mp/luma_4x4_block_scan_mp.c
 8085a528 10 src/NvDspCodecs/h264mp/luma_4x4_offset_stride_8.c
 8085a538 88 src/NvDspCodecs/h264mp/h264mp_recip_q16.c
-8085a5c0 64 src/NvDspCodecs/h264mp/h264mp_version_string.c
 8085a6d2 65 src/NvDspCodecs/h264mp/h264mp_strings.c
 8085a737 31 src/NvDspCodecs/h264mp/h264mp_buffer_count_error.c
 8085a768 180 src/NvDspCodecs/mp3/mp3dec_layer2_alloc_select.c
