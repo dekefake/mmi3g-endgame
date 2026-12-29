@@ -84,6 +84,7 @@
 80890248 10 src/NvDspCodecs/bios/cinit_dio_params_mcbsp.c
 80890258 30 src/NvDspCodecs/bios/cinit_dev_dio_codec_mcbsp.c
 80890288 168 src/NvDspCodecs/bios/cinit_heap_segments.c
+808907b8 40 src/NvDspCodecs/bios/cinit_log_objects.c
 80890980 20 src/NvDspCodecs/ac3/cinit_ac3_cos_quarter_pi.c
 808909a0 108 src/NvDspCodecs/ac3/cinit_ac3_imdct256_twiddle.c
 80890aa8 208 src/NvDspCodecs/ac3/cinit_ac3_imdct512_twiddle.c
@@ -175,6 +176,7 @@
 80893140 10 src/NvDspCodecs/drivers/cinit_mcasp_md_edma_events.c
 80893150 20 src/NvDspCodecs/drivers/cinit_mcasp_md_fxns.c
 80893248 28 src/NvDspCodecs/bios/cinit_dio_fxns.c
+80893270 28 src/NvDspCodecs/bios/cinit_sio_attrs.c
 808932c0 20 src/NvDspCodecs/rts/cinit_lock_fxns.c
 808932e0 20 src/NvDspCodecs/wmapro/cinit_wmapro_default_params.c
 808933a8 10 src/NvDspCodecs/bios/cinit_sem_attrs.c
