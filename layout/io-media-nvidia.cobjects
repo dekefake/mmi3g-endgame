@@ -345,7 +345,7 @@
 080b0260 src/io-media-nvidia/nv_caps.cc .gcc_except_table=0837ac9c
 080b0620 src/io-media-nvidia/lk_get.c
 080b0660 src/io-media-nvidia/dsp_usage_add.cc .gcc_except_table=0837acba .rodata=082a6914
-080b07a0 src/io-media-nvidia/dsp_usage_sub.cc .gcc_except_table=0837acc0 .rodata=082a6948
+080b07a0 src/io-media-nvidia/dsp_usage_sub.cc .rodata=082a6948
 080b0900 src/io-media-nvidia/dsp_usage_get.c .bss=08380f9c
 080b0ac0 src/io-media-nvidia/au_clock_ctor.cc .gcc_except_table=0837acd8 .rodata=082a6a20
 080b1840 src/io-media-nvidia/au_clock_dtor.cc
@@ -502,7 +502,7 @@
 080ce980 src/io-media-nvidia/nv_enc_sink.cc
 080cecc0 src/io-media-nvidia/nv_enc_sink_stop.cc
 080ced00 src/io-media-nvidia/nv_enc_sink_ops.cc
-080ced40 src/io-media-nvidia/nv_file_audio_create.cc .gcc_except_table=0837b463
+080ced40 src/io-media-nvidia/nv_file_audio_create.cc
 080cee80 src/io-media-nvidia/nv_enc_sink_thunks.cc
 080cf2a0 src/io-media-nvidia/nv_ctl_ctor.cc .gcc_except_table=0837b490 .rodata=082a9c94
 080cf5c0 src/io-media-nvidia/nv_ctl.cc
@@ -839,7 +839,7 @@
 08107640 src/io-media-nvidia/cbuffers_ref_dtor.cc
 08107940 src/io-media-nvidia/cbuffers_queue.cc
 08107bc0 src/io-media-nvidia/nv_cdda_ctor.cc .gcc_except_table=0837c1c6
-08108cc0 src/io-media-nvidia/nv_cdda_dtor.cc .gcc_except_table=0837c1f2
+08108cc0 src/io-media-nvidia/nv_cdda_dtor.cc
 0810a1c0 src/io-media-nvidia/nv_cdda_open.cc .gcc_except_table=0837c258 .rodata=082b0ea0
 0810a820 src/io-media-nvidia/nv_cdda_uninit.cc .gcc_except_table=0837c260
 0810aa00 src/io-media-nvidia/nv_cdda_set_conf.cc .gcc_except_table=0837c266
@@ -1666,7 +1666,7 @@
 081a3e80 src/io-media-nvidia/nv_cdda_demux_fmt.cc
 081a3f80 src/io-media-nvidia/nv_cdda_demux_read.cc .rodata=082b9c20
 081a4640 src/io-media-nvidia/nv_fsr_ops.cc
-081a4740 src/io-media-nvidia/nv_fsr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CFsReaderD1Ev,_ZTv0_n20_N9CFsReaderD1Ev,_ZThn128_N9CFsReaderD1Ev,_ZThn8_N9CFsReaderD1Ev -lsda=_ZN9CFsReaderD1Ev=0837d3cc -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
+081a4740 src/io-media-nvidia/nv_fsr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CFsReaderD1Ev,_ZTv0_n20_N9CFsReaderD1Ev,_ZThn128_N9CFsReaderD1Ev,_ZThn8_N9CFsReaderD1Ev -lsda=_ZN15INvRefCountImplD1Ev=0837d3c0:4,_ZN15INvRefCountImplD0Ev=0837d3c6,_ZN9CFsReaderD1Ev=0837d3cc -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
 081a4dc0 src/io-media-nvidia/nv_fsr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce=_ZN9CFsReaderD0Ev,_ZTv0_n20_N9CFsReaderD0Ev,_ZThn128_N9CFsReaderD0Ev,_ZThn8_N9CFsReaderD0Ev -lsda=_ZN9CFsReaderD0Ev=0837d3e8 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
 081a5460 src/io-media-nvidia/nv_fsr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-exceptions -linkonce=_ZN9CFsReader2x0Ev,_ZN9CFsReader2x1Ev,_ZN9CFsReader2x2Ev,_ZN9CFsReader2x3Ev -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
 081a54e0 src/io-media-nvidia/nv_fsr_dtor.cc -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -fno-exceptions -linkonce=_ZThn128_N9CFsReader6NotifyEv -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include
@@ -2282,7 +2282,7 @@
 08227b20 src/io-media-nvidia/nv_rm_reg_read.cc
 08227b80 src/io-media-nvidia/nv_rm_reg_write.cc
 08227be0 src/io-media-nvidia/nv_minirm_create.cc .gcc_except_table=0837e574
-08227cc0 src/io-media-nvidia/nv_gpio_ctor.cc .gcc_except_table=0837e57a
+08227cc0 src/io-media-nvidia/nv_gpio_ctor.cc
 082282e0 src/io-media-nvidia/nv_gpio_dtor.cc .gcc_except_table=0837e58a
 08228840 src/io-media-nvidia/nv_minirm_value.cc
 082288a0 src/io-media-nvidia/nv_minirm_gpio_set.cc .rodata=082bc834
