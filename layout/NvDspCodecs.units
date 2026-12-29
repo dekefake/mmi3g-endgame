@@ -25,9 +25,12 @@
 80820ef0 21c src/NvDspCodecs/wmapro/wmapro_coef1_level.c
 80821110 fc src/NvDspCodecs/wmapro/wmapro_vec4_syms.c
 80821210 110 src/NvDspCodecs/wmapro/wmapro_vec2_syms.c
+80821320 1d4 src/NvDspCodecs/wmapro/wmapro_mdct_twiddle_steps.c
+808214f8 200 src/NvDspCodecs/wmapro/wmapro_pow10_20.c
 808216f8 1008 src/NvDspCodecs/wmapro/wmapro_fft_twiddle_1.c
 80822700 1008 src/NvDspCodecs/wmapro/wmapro_fft_twiddle_3.c
 80823708 4000 src/NvDspCodecs/wmapro/wmapro_mdct_twiddle.c
+80827708 ff8 src/NvDspCodecs/wmapro/wmapro_stage_twiddles.c
 80828700 40 src/NvDspCodecs/wmapro/wmapro_sin_window_16.c
 80828740 80 src/NvDspCodecs/wmapro/wmapro_sin_window_32.c
 808287c0 100 src/NvDspCodecs/wmapro/wmapro_sin_window_64.c
