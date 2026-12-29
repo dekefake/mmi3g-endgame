@@ -80,6 +80,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - An `if` with an empty body emits nothing but changes registers, also far away; in the original these were probably debug checks compiled out.
   When a few registers are left, search sets of them. The conditions in our sources are guesses.
 - A statement without effect after another one (`continue;`, `(void)0;`) gives a real `nop 1`.
+- One variable used for two values keeps the compiler from moving an expression into later branches.
+- `{0}` on a local array leaves its data in `.const`; plain assignments or a `memcpy` from an extern table do not.
 - Two small tables next to each other without 8-byte alignment were one struct.
 
 ### Optimized files
@@ -136,8 +138,14 @@ Words that differ of the function's length, best draft:
 | `sbcenc_matrix_4_subbands`, `sbcenc_matrix_8_subbands` | schedule only; both give the image code's outputs in 100 random trials. All 720 product orders tried for 4 bands |
 | `sbcenc_pack_frame` | 802 of 838 instructions, not run against the image: the image reads `blocks` once in the scale factor loop. 240 forms of that loop tried |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
+| `check_revocation_list`, `check_revoked_ids`, `check_revoked_ranges` | 79 of 97, 25 of 89, 16 of 145 the same. They share a byte reader: the image loads `*left` before it stores `*shift` and does not reload the shift. Inline helpers, `restrict` on each pointer, cached counters, signedness and update orders tried |
+| `m6_round`, `ecdsa_sign_with_nonce`, `ecdsa_sign_with_key` | 22 of 23 (operand order of one add), 130 of 134 and 162 of 166 the same (two registers swapped) |
+| `ec_key_from_words`, `fn_8074bb88`, `fn_8074cc4c` | 128 of 160, 69 of 77, 43 of 49 the same: registers |
+| `fn_8074c080`, `fn_8074d000` | saved registers: retry once `fn_8074758c`, `fn_80745aa0` and `fn_8074cd10` match |
+| `next_content_block`, `init_slots`, `init_ctx_pool`, `fn_8074c9ac`, `fn_8074e8c0`, `fn_8074cd10`, `fn_8074ea68`, `BN_div_word` | not close |
+| `fn_8074b4ac`, `fn_8074c940`, `fn_8074d2e0`, `fn_8074ddec` | empty; the last two not started |
 
-`fn_8077c3e8` and 0x8077c9d8 stay assembly from the firmware file for good: they hold DTCP keys.
+`fn_8077c3e8`, 0x8077c9d8 and 0x80747680 stay assembly from the firmware file for good: they hold DTCP keys or copy them from tables.
 
 ## Which TI compiler
 
