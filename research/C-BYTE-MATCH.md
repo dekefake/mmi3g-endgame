@@ -16877,6 +16877,12 @@ Most near misses came from what one cse block can see. It ends at a label and at
   functions).
 - **An inline helper's arguments** are evaluated before its stores: a value loaded ahead of the stores was an
   argument (`btpc_listen`).
+- **A zero kept in a call-saved register for early stores and a later call**: the status variable. `int st = 0; ...
+  st = GPhoneJob_Start(...); if (st != 0)`; because it is set again, cse keeps it as the register for 0, and the
+  stores before it are written as plain `0` (the dial, SMS and call functions).
+- **A constant loaded again behind a loop although its value is known there**: cse follows a jump to a label right
+  behind a barrier, but not when a real loop ends there. `while (1) { ...; if (more != 1) return; }` instead of
+  `do { } while (more == 1); return;` (the `_UrcCscs` parsers).
 
 ## Member offsets and copies in GCC 3.4 `-Os` C++ (MMI3GApplication)
 
@@ -16962,6 +16968,11 @@ What replaced about 100 pins and empty asm statements in the libraries and small
   `rc = 12; if (p != 0 && ...) rc = ...`. The merged arms compile to the same instructions but raise its reference count (`StarRec_BStrWriteInt32Array`, `sQueue_OpenPair`, `read_elems`, `DbgLvlOutput`; `utf8_put` with
   `lead` and `shift` set in every arm).
 - **`goto` between two blocks after the return, or empty asm that keeps a jump apart**: a flag cleared in the failing branches and tested again; GCC threads the jumps (`fpga_read_pnp_config`).
+- **A hand-written container needs an empty asm on its iterators**: use the real one. `std::list` with `begin()`,
+  `end()` and `++it` gives the iterators their stack slots (`nv_fk_src_set_rate.cc`, `au_rate_get.cc`).
+- **A member at a large offset whose address is built in a register of its own**: an inline accessor that returns a
+  reference to the member; the member itself or a returned pointer compiles differently (`nv_dec_ctx_seek.cc`).
+- **One pinned local in some arms of a switch**: the variable the other arms use for the same field (`nv_sprm_proxy_cmd.cc`).
 - **A loop counter kept apart from a value that is also 0**: `short i = 0;` at the top and `for (i = 0; ...)` again (`CProcessCh5::reconstruct`).
 - **`x & (e - 1)` with `e` from a compare**: `if (rc == 0 || rc == 5) { if (rc == 5) rc = 0; ... }` (`io_bom_detect`).
 - **A local copy of a parameter**: use the parameters directly, all of them at once; a single one may not match (`vgiRadialSpan`).
