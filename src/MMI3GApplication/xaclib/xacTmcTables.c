@@ -377,32 +377,29 @@ int xacGetTmcLocationName(unsigned country, unsigned table, int location, char *
     int mark;
 
     xacLock(g_locationNameLock);
-    if (!name)
-        goto failed;
-    *name = 0;
-    if (!size)
-        goto failed;
-    if (country > 15)
-        goto failed;
-    if (table > 63)
-        goto failed;
-    mark = xacCheckMark();
-    if (mark < 0) {
-        xacTrace(s_locationLocked, country, table);
-        goto failed;
+    if (name) {
+        *name = 0;
+        if (size) {
+            if (country <= 15) {
+                if (table <= 63) {
+                    mark = xacCheckMark();
+                    if (mark < 0) {
+                        xacTrace(s_locationLocked, country, table);
+                    } else {
+                        data = xacFindTmcTable(country, table);
+                        if (data && !xacReadTmcLocationName(data + 24, location, name, size)) {
+                            if (mark != xacCheckMark()) {
+                                xacTrace(s_locationChanged, country, table);
+                            } else {
+                                xacUnlock(g_locationNameLock, 3451);
+                                return 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
-    data = xacFindTmcTable(country, table);
-    if (!data)
-        goto failed;
-    if (xacReadTmcLocationName(data + 24, location, name, size))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_locationChanged, country, table);
-        goto failed;
-    }
-    xacUnlock(g_locationNameLock, 3451);
-    return 0;
-failed:
     xacUnlock(g_locationNameLock, 3456);
     return -1;
 }
@@ -413,31 +410,28 @@ int xacGetTmcService(unsigned country, unsigned table, int index, void *service,
     int mark;
 
     xacLock(g_serviceLock);
-    if (!service)
-        goto failed;
-    if (!identifier)
-        goto failed;
-    if (country > 15)
-        goto failed;
-    if (table > 63)
-        goto failed;
-    mark = xacCheckMark();
-    if (mark < 0) {
-        xacTrace(s_serviceLocked, country, table);
-        goto failed;
+    if (service) {
+        if (identifier) {
+            if (country <= 15) {
+                if (table <= 63) {
+                    mark = xacCheckMark();
+                    if (mark < 0) {
+                        xacTrace(s_serviceLocked, country, table);
+                    } else {
+                        data = xacFindTmcTable(country, table);
+                        if (data && !xacReadTmcService(data + 24, index, service, identifier)) {
+                            if (mark != xacCheckMark()) {
+                                xacTrace(s_serviceChanged, country, table);
+                            } else {
+                                xacUnlock(g_serviceLock, 3721);
+                                return 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
-    data = xacFindTmcTable(country, table);
-    if (!data)
-        goto failed;
-    if (xacReadTmcService(data + 24, index, service, identifier))
-        goto failed;
-    if (mark != xacCheckMark()) {
-        xacTrace(s_serviceChanged, country, table);
-        goto failed;
-    }
-    xacUnlock(g_serviceLock, 3721);
-    return 0;
-failed:
     xacUnlock(g_serviceLock, 3726);
     return -1;
 }

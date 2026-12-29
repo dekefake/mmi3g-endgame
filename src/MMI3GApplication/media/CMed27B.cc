@@ -24,9 +24,9 @@ void Cls087aa92c::f(void *a, int *p)
     char *s = self + 0x1fc;
     if (a != *(void **)(s + 44) && a != *(void **)(s + 36) && a != *(void **)(s + 40))
         return;
-    __asm__ volatile("");
     s = self + 0x1fc;
-    if (a == *(void **)(s + 44)) {
+    bool isOk = a == *(void **)(s + 44);
+    if (isOk) {
         trace.info(s087aa92cC, *(int *)(self + 0xf8) ? s087aa92cA : s087aa92cB);
         if (*(int *)(self + 0xf8)) {
             char *o = *(char **)(self + 52);

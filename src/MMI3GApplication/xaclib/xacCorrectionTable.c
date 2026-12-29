@@ -104,6 +104,7 @@ int xacGetCorrections(unsigned vector, char *buffer, int size, int *used)
     key[2] = id >> 8;
     key[3] = id;
     data = tables.m_names;
+    int isDone = 0;
     for (index = tables.m_nameCount; index > 0; index--) {
         int order = xacCompareKeys((const unsigned char *)data, key);
         if (order == 0)
@@ -112,17 +113,19 @@ int xacGetCorrections(unsigned vector, char *buffer, int size, int *used)
             if (data != tables.m_names) {
                 data -= XAC_CORRECTION_SIZE;
                 kind = 2;
-                goto previous;
+                isDone = 1;
+                break;
             }
             break;
         }
         data += XAC_CORRECTION_SIZE;
     }
-    if (data == tables.m_names)
-        goto failed;
-    data -= XAC_CORRECTION_SIZE;
-    kind = 2;
-previous:
+    if (!isDone) {
+        if (data == tables.m_names)
+            goto failed;
+        data -= XAC_CORRECTION_SIZE;
+        kind = 2;
+    }
     first = *data++ << 8;
     first |= (unsigned char)*data++;
     if (first == chunk)

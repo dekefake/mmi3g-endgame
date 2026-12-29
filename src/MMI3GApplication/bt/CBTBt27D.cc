@@ -41,7 +41,7 @@ void f08831190(char *self, unsigned n)
     CHBTrace t(&i08831190);
     t.info(m_08831190, n);
     unsigned *p = (unsigned *)(self + 0x1bc);
-    register unsigned left __asm__("r2") = p[3];
+    unsigned left = p[3];
     p[5] = n;
     if (left < n) {
         unsigned v = p[2];
@@ -52,8 +52,8 @@ void f08831190(char *self, unsigned n)
         else
             b08831190(self, v);
     } else {
-        p[3] = left - n;
         p[4] = p[4] - n;
+        p[3] = left - n;
         c08831190(*(int *)(self + 0x150), p[7], n);
         p[7] = p[7] + p[5];
         p[11]++;

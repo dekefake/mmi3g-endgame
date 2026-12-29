@@ -206,9 +206,8 @@ static inline short scanBlock(SXacGlobals *state, SXacVectorIterator *iterator, 
     }
     unsigned short *position = &iterator->m_scan.m_area.m_offset;
     const char *data = block + *position;
-    short *step = &iterator->m_scan.m_area.m_ref.m_state;
     unsigned end = xacBlockEnd(block);
-    switch (*step) {
+    switch (iterator->m_scan.m_area.m_ref.m_state) {
     case 1: {
         SXacVectorElement element;
         if (data - block + 22 >= end)
@@ -226,7 +225,7 @@ static inline short scanBlock(SXacGlobals *state, SXacVectorIterator *iterator, 
             return 5;
         }
         data += size;
-        *step = 2;
+        iterator->m_scan.m_area.m_ref.m_state = 2;
     }
     case 2:
         if (iterator->m_scan.m_area.m_element >= iterator->m_scan.m_area.m_elements)
@@ -234,7 +233,7 @@ static inline short scanBlock(SXacGlobals *state, SXacVectorIterator *iterator, 
         if (data - block + 4 >= end)
             return 2;
         data += xacGetElementSize(data);
-        *step = 3;
+        iterator->m_scan.m_area.m_ref.m_state = 3;
     case 3:
         for (;;) {
             unsigned offset = data - block;
@@ -246,7 +245,6 @@ static inline short scanBlock(SXacGlobals *state, SXacVectorIterator *iterator, 
                 data += 2;
                 if (value) {
                     short *count = (short *)&iterator->m_scan.m_area.m_element;
-                    __asm__ ("" : "=r" (count) : "0" (count));
                     ++*count;
                     count += 12;
                     int left = --*count;
