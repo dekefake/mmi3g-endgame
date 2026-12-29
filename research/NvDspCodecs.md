@@ -80,8 +80,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 
 - Not all code is unoptimized. The sample rate converter is `-o2` without `-g` (`-o2 --symdebug:none` in the list: it cancels the build's
   `-g`), as are the SBC encoder (0x809a2c80), DTS (0x807a2820-0x807a43a0, 0x807a9260-0x807aaa80), the outer layer of WMV9 (0x807354c8-0x807376f4,
-  with data=far) and the DTCP library (0x80737708-0x8074f680, probably one
-  `-o3` file): functions tried in each match. `ac3dec_wrapper.c` and `NvMixer_AudioUtils.c` are `-o3`, which emits
+  with data=far) and the DTCP library (0x80737708-0x8074f680, one
+  file with its functions in source order): functions tried in each match. `ac3dec_wrapper.c` and `NvMixer_AudioUtils.c` are `-o3`, which emits
   functions in descending name order with callees pulled in front, so the names have to sort that way; `most_frames.c` is `-o2`.
 - `#pragma UNROLL(n)` and `MUST_ITERATE` steer loops, intrinsics stay visible. A size put in a local before an unrelated store, or a value
   loaded early and used late, shows in the registers.
@@ -139,6 +139,8 @@ the hash, and the setup is in `SOURCE.md`. 5.1.11 makes the same code for the fu
 of 5.1.0's `rts6400.lib` are in the image byte for byte, against 39 of 348 for 5.1.11 and 10 for 6.0.x.
 
 - 6.0.7, 6.0.16, 6.0.31, 6.1.10, 6.1.23 and 7.4.24 do not match, in 78 C forms and with every option tried.
+- 5.3.0 fits worse: 29 of the 352 functions of its `rts6400.lib` are in the image, and `heartbeat.c`, `codec.c` and
+  `mp3dec_wrapper.c` match in 5, 12 and 1 functions against 17, 16 and 4 with 5.1.0.
 - DSP/BIOS is 5.20: 43 of 136 functions of 5.20.05.34 are in the image, 14 of 5.31.09 and 12 of 5.33.05. Its stamp says CGT 5.3.0.
 
 **CSL needs another one, probably 4.32.** 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image. Its release
@@ -147,7 +149,7 @@ functions, and a search of the image finds none of those (it skips functions und
 unit where the library has `.D`.
 
 **The other codecs do too**, about 1.28 MB: the WMV9 core, WMA, WMA Pro, H.264, CAL, MPEG-4, MPEG-2, DivX, AC-3, MP3 and AAC. They load small constants
-in the `.D` unit (`mvk .D1 3,a4`), which none of 735 combinations of version (5.1.0 to 7.4.24) and options does. Test for a candidate:
+in the `.D` unit (`mvk .D1 3,a4`), which none of 735 combinations of version (5.1.0 to 7.4.24) and options does, nor does 5.3.0 with 24 option sets. Test for a candidate:
 `int f(void) { return 3; }`. Parts of them are hand-written assembly.
 
 TI's compiler, sources and libraries are under TI's licence and stay out of the repo.
