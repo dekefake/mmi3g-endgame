@@ -1778,13 +1778,11 @@ class SNavData_60 {
 public:
     int value() const __asm__("FUN_0829acf0");
     int value_2() const __asm__("FUN_0829ad00");
-    void noop() __asm__("FUN_0829ad10");
 };
 
 class CRouteOption {
 public:
     void noop() __asm__("FUN_0829b0ec");
-    void noop_2() __asm__("FUN_0829b0fa");
 };
 
 class SNavData_61 {
@@ -2243,24 +2241,9 @@ private:
     int m_796;
 };
 
-class SNavRecord_10 {
-public:
-    void noop() __asm__("FUN_082d19a8");
-};
-
 class CRoundaboutObject12 {
 public:
     void noop() __asm__("FUN_082d1d4c");
-};
-
-class SNavData_90 {
-public:
-    void noop() __asm__("FUN_082d1f76");
-};
-
-class CRGOptionReader {
-public:
-    void noop() __asm__("FUN_082d20b0");
 };
 
 class SNavData_91 {
@@ -3433,7 +3416,6 @@ public:
 class SNavData_137 {
 public:
     void reset0() __asm__("FUN_08e9026c");
-    void noop() __asm__("FUN_08e9027e");
 
 private:
     int m_0;
@@ -3948,11 +3930,6 @@ private:
 class SNavData_172 {
 public:
     int value() const __asm__("FUN_08efc7cc");
-};
-
-class CLimMultiCriterionParser {
-public:
-    void noop() __asm__("FUN_08efcf10");
 };
 
 class SNavData_173 {
@@ -6317,15 +6294,7 @@ int SNavData_60::value_2() const
     return 0;
 }
 
-void SNavData_60::noop()
-{
-}
-
 void CRouteOption::noop()
-{
-}
-
-void CRouteOption::noop_2()
 {
 }
 
@@ -6734,19 +6703,7 @@ int SNavData_89::get12() const
     return m_12;
 }
 
-void SNavRecord_10::noop()
-{
-}
-
 void CRoundaboutObject12::noop()
-{
-}
-
-void SNavData_90::noop()
-{
-}
-
-void CRGOptionReader::noop()
 {
 }
 
@@ -7755,10 +7712,6 @@ void SNavData_137::reset0()
     m_0 = 0;
 }
 
-void SNavData_137::noop()
-{
-}
-
 void CCdmMultiDatabaseAccess::set32()
 {
     m_32 = 1;
@@ -8483,10 +8436,6 @@ int CLwtSender::get5260() const
 int SNavData_172::value() const
 {
     return 0;
-}
-
-void CLimMultiCriterionParser::noop()
-{
 }
 
 int SNavData_173::get8() const

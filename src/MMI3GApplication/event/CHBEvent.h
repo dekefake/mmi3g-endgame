@@ -122,7 +122,27 @@ public:
     virtual CHBOutputStream &write(CHBOutputStream &stream) const;
 };
 
-class CHBServiceRequestEvent : public CHBIPCEvent {
+class CHBComponentEvent : public CHBIPCEvent {
+public:
+    static const CHBEventType s_type __asm__("d_09a6b3ac");
+
+    CHBComponentEvent();
+    CHBComponentEvent(CHBInputStream &stream);
+    virtual ~CHBComponentEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_08073a1c");
+};
+
+class CHBProxyEvent : public CHBIPCEvent {
+public:
+    static const CHBEventType s_type __asm__("d_09a6b378");
+
+    CHBProxyEvent();
+    CHBProxyEvent(CHBInputStream &stream);
+    virtual ~CHBProxyEvent();
+    virtual void *cast(const CHBEventType &type) __asm__("FUN_0807244c");
+};
+
+class CHBServiceRequestEvent : public CHBComponentEvent {
 public:
     static const CHBEventType s_type __asm__("d_09a6b1d8");
 
@@ -137,7 +157,7 @@ private:
     int m_request[9];
 };
 
-class CHBServiceResponseEvent : public CHBIPCEvent {
+class CHBServiceResponseEvent : public CHBProxyEvent {
 public:
     static const CHBEventType s_type __asm__("d_09a6b1c8");
 

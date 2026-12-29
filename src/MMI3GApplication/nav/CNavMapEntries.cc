@@ -1,0 +1,70 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN11CHBMapEntryIiP10CTestProxyEaSERKS2_=0x08f8a210 _ZN11CHBMapEntryIiP11CTimerEventEaSERKS2_=0x0843fe64 _ZN11CHBMapEntryIiP12CDeviceProxyEaSERKS2_=0x08484c4c _ZN11CHBMapEntryIiP12CHBComponentEaSERKS2_=0x0805317c _ZN11CHBMapEntryIiP12CJobIteratorEaSERKS2_=0x08227dac _ZN11CHBMapEntryIiP17CGMapLandUseColorEaSERKS2_=0x092743b4 _ZN11CHBMapEntryIiP17CGMapLayerManagerEaSERKS2_=0x08d5c970 _ZN11CHBMapEntryIiP17CGWavePlayerStateEaSERKS2_=0x08549204 _ZN11CHBMapEntryIiP17CMapDrawSelectorsEaSERKS2_=0x08d33774 _ZN11CHBMapEntryIiP4CCKEEaSERKS2_=0x0843ab88 _ZN11CHBMapEntryIiP5CNodeEaSERKS2_=0x0820e1ca _ZN11CHBMapEntryIiP7CDomainEaSERKS2_=0x088def14 _ZN11CHBMapEntryIiP8CSWTimerEaSERKS2_=0x086a13e4 _ZN11CHBMapEntryIiP9CRPMTimerEaSERKS2_=0x08440114 _ZN11CHBMapEntryIiP9CSyncSinkEaSERKS2_=0x0903790c _ZN11CHBMapEntryIsP11CMostRecordEaSERKS2_=0x0900c478 _ZN11CHBMapEntryIsP13CMostFunctionEaSERKS2_=0x0808ea4e _ZN11CHBMapEntryIsP13CMostPropertyEaSERKS2_=0x081abecc _ZN11CHBMapEntryIsP14CMostMsgStreamEaSERKS2_=0x08e9e9a8 _ZN11CHBMapEntryIsP7CLogDevEaSERKS2_=0x084395a8 _ZNK11CHBMapOrderIiP11CGcfHandlerEclERKiS4_=0x08f72a90 _ZNK11CHBMapOrderIiP12CLocalDeviceEclERKiS4_=0x080827bc _ZNK11CHBMapOrderIiP15CDisplayContextEclERKiS4_=0x085e81e4 _ZNK11CHBMapOrderIiP16CDisplayContext2EclERKiS4_=0x085e8278 _ZNK11CHBMapOrderIiP16CDisplayContext3EclERKiS4_=0x085e830c _ZNK11CHBMapOrderIiP17CGWavePlayerStateEclERKiS4_=0x08548c38 _ZNK11CHBMapOrderIjP10CGsmSymbolEclERKjS4_=0x08f7ae04 _ZNK11CHBMapOrderIjP11CHBDispatchEclERKjS4_=0x08de346c _ZNK11CHBMapOrderIjP12CHBComponentEclERKjS4_=0x08052cf8 _ZNK11CHBMapOrderIjP14SMapviewerItemEclERKjS4_=0x080741cc _ZNK11CHBMapOrderIjP16CGMapLayerWindowEclERKjS4_=0x08d5bd3c _ZNK11CHBMapOrderIjP16CGNavRouteMemoryEclERKjS4_=0x0815518c _ZNK11CHBMapOrderIjP7CLogDevEclERKjS4_=0x0873dfb4 _ZNK11CHBMapOrderIjP9CRPMTimerEclERKjS4_=0x0843fbd4 */
+#include "CHBSortedList.h"
+#include "CHBMapOrder.h"
+
+class CCKE;
+class CDeviceProxy;
+class CDisplayContext;
+class CDisplayContext2;
+class CDisplayContext3;
+class CDomain;
+class CGMapLandUseColor;
+class CGMapLayerManager;
+class CGMapLayerWindow;
+class CGNavRouteMemory;
+class CGWavePlayerState;
+class CGcfHandler;
+class CGsmSymbol;
+class CHBComponent;
+class CHBDispatch;
+class CJobIterator;
+class CLocalDevice;
+class CLogDev;
+class CMapDrawSelectors;
+class CMostFunction;
+class CMostMsgStream;
+class CMostProperty;
+class CMostRecord;
+class CNode;
+class CRPMTimer;
+class CSWTimer;
+class CSyncSink;
+class CTestProxy;
+class CTimerEvent;
+class SMapviewerItem;
+
+template int CHBMapOrder<unsigned, CHBComponent *>::operator()(const unsigned &, const unsigned &) const;
+template CHBMapEntry<int, CHBComponent *> &CHBMapEntry<int, CHBComponent *>::operator=(const CHBMapEntry<int, CHBComponent *> &);
+template int CHBMapOrder<unsigned, SMapviewerItem *>::operator()(const unsigned &, const unsigned &) const;
+template int CHBMapOrder<int, CLocalDevice *>::operator()(const int &, const int &) const;
+template CHBMapEntry<short, CMostFunction *> &CHBMapEntry<short, CMostFunction *>::operator=(const CHBMapEntry<short, CMostFunction *> &);
+template int CHBMapOrder<unsigned, CGNavRouteMemory *>::operator()(const unsigned &, const unsigned &) const;
+template CHBMapEntry<short, CMostProperty *> &CHBMapEntry<short, CMostProperty *>::operator=(const CHBMapEntry<short, CMostProperty *> &);
+template CHBMapEntry<int, CNode *> &CHBMapEntry<int, CNode *>::operator=(const CHBMapEntry<int, CNode *> &);
+template CHBMapEntry<int, CJobIterator *> &CHBMapEntry<int, CJobIterator *>::operator=(const CHBMapEntry<int, CJobIterator *> &);
+template CHBMapEntry<short, CLogDev *> &CHBMapEntry<short, CLogDev *>::operator=(const CHBMapEntry<short, CLogDev *> &);
+template CHBMapEntry<int, CCKE *> &CHBMapEntry<int, CCKE *>::operator=(const CHBMapEntry<int, CCKE *> &);
+template int CHBMapOrder<unsigned, CRPMTimer *>::operator()(const unsigned &, const unsigned &) const;
+template CHBMapEntry<int, CTimerEvent *> &CHBMapEntry<int, CTimerEvent *>::operator=(const CHBMapEntry<int, CTimerEvent *> &);
+template CHBMapEntry<int, CRPMTimer *> &CHBMapEntry<int, CRPMTimer *>::operator=(const CHBMapEntry<int, CRPMTimer *> &);
+template CHBMapEntry<int, CDeviceProxy *> &CHBMapEntry<int, CDeviceProxy *>::operator=(const CHBMapEntry<int, CDeviceProxy *> &);
+template int CHBMapOrder<int, CGWavePlayerState *>::operator()(const int &, const int &) const;
+template CHBMapEntry<int, CGWavePlayerState *> &CHBMapEntry<int, CGWavePlayerState *>::operator=(const CHBMapEntry<int, CGWavePlayerState *> &);
+template int CHBMapOrder<int, CDisplayContext *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CDisplayContext2 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CDisplayContext3 *>::operator()(const int &, const int &) const;
+template CHBMapEntry<int, CSWTimer *> &CHBMapEntry<int, CSWTimer *>::operator=(const CHBMapEntry<int, CSWTimer *> &);
+template int CHBMapOrder<unsigned, CLogDev *>::operator()(const unsigned &, const unsigned &) const;
+template CHBMapEntry<int, CDomain *> &CHBMapEntry<int, CDomain *>::operator=(const CHBMapEntry<int, CDomain *> &);
+template CHBMapEntry<int, CMapDrawSelectors *> &CHBMapEntry<int, CMapDrawSelectors *>::operator=(const CHBMapEntry<int, CMapDrawSelectors *> &);
+template int CHBMapOrder<unsigned, CGMapLayerWindow *>::operator()(const unsigned &, const unsigned &) const;
+template CHBMapEntry<int, CGMapLayerManager *> &CHBMapEntry<int, CGMapLayerManager *>::operator=(const CHBMapEntry<int, CGMapLayerManager *> &);
+template int CHBMapOrder<unsigned, CHBDispatch *>::operator()(const unsigned &, const unsigned &) const;
+template CHBMapEntry<short, CMostMsgStream *> &CHBMapEntry<short, CMostMsgStream *>::operator=(const CHBMapEntry<short, CMostMsgStream *> &);
+template int CHBMapOrder<int, CGcfHandler *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<unsigned, CGsmSymbol *>::operator()(const unsigned &, const unsigned &) const;
+template CHBMapEntry<int, CTestProxy *> &CHBMapEntry<int, CTestProxy *>::operator=(const CHBMapEntry<int, CTestProxy *> &);
+template CHBMapEntry<short, CMostRecord *> &CHBMapEntry<short, CMostRecord *>::operator=(const CHBMapEntry<short, CMostRecord *> &);
+template CHBMapEntry<int, CSyncSink *> &CHBMapEntry<int, CSyncSink *>::operator=(const CHBMapEntry<int, CSyncSink *> &);
+template CHBMapEntry<int, CGMapLandUseColor *> &CHBMapEntry<int, CGMapLandUseColor *>::operator=(const CHBMapEntry<int, CGMapLandUseColor *> &);

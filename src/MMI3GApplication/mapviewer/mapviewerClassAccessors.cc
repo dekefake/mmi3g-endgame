@@ -156,11 +156,6 @@ private:
     int m_64;
 };
 
-class SMapviewerData_7 {
-public:
-    void noop() __asm__("FUN_08556f64");
-};
-
 class SMapviewerData_8 {
 public:
     SMapviewerData_8 *self() __asm__("FUN_085d2264");
@@ -1123,10 +1118,6 @@ void *SMapviewerData_6::addr64()
 int SMapviewerData_6::get0() const
 {
     return m_0;
-}
-
-void SMapviewerData_7::noop()
-{
 }
 
 SMapviewerData_8 *SMapviewerData_8::self()

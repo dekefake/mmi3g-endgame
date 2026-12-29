@@ -119,83 +119,6 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_081fd6f4");
 };
 
-class CNavService_6 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_081ffb54");
-};
-
-extern CNavService_6 g_CNavService_6 __asm__("d_09ace2ec");
-int forwardCNavService_6(void *unused, int b, int c, int d) __asm__("FUN_081ffbf8");
-class CNavService_7 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08202c30");
-};
-
-extern CNavService_7 g_CNavService_7 __asm__("d_09afc494");
-int forwardCNavService_7(void *unused, int b, int c, int d) __asm__("FUN_08202c48");
-class CNavService_8 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08202c84");
-};
-
-extern CNavService_8 g_CNavService_8 __asm__("d_09afd524");
-int forwardCNavService_8(void *unused, int b, int c, int d) __asm__("FUN_08202cc4");
-class CNavService_9 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08202db0");
-};
-
-extern CNavService_9 g_CNavService_9 __asm__("d_09af3f20");
-int forwardCNavService_9(void *unused, int b, int c, int d) __asm__("FUN_08202df8");
-class CNavService_10 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08202e14");
-};
-
-extern CNavService_10 g_CNavService_10 __asm__("d_09afd638");
-int forwardCNavService_10(void *unused, int b, int c, int d) __asm__("FUN_08202e58");
-class CNavService_11 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08202e74");
-};
-
-extern CNavService_11 g_CNavService_11 __asm__("d_09b0376c");
-int forwardCNavService_11(void *unused, int b, int c, int d) __asm__("FUN_08202eb8");
-class CNavService_12 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08202ef4");
-};
-
-extern CNavService_12 g_CNavService_12 __asm__("d_09b098b8");
-int forwardCNavService_12(void *unused, int b, int c, int d) __asm__("FUN_08202f38");
-class CNavService_13 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08202ff8");
-};
-
-extern CNavService_13 g_CNavService_13 __asm__("d_09b0a8d4");
-int forwardCNavService_13(void *unused, int b, int c, int d) __asm__("FUN_0820303c");
-class CNavService_14 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08203460");
-};
-
-extern CNavService_14 g_CNavService_14 __asm__("d_09afc4c8");
-int forwardCNavService_14(void *unused, int b, int c, int d) __asm__("FUN_082034a4");
-class CNavService_15 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08203830");
-};
-
-extern CNavService_15 g_CNavService_15 __asm__("d_09b0c910");
-int forwardCNavService_15(void *unused, int b, int c, int d) __asm__("FUN_08203874");
-class CNavService_16 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08203acc");
-};
-
-extern CNavService_16 g_CNavService_16 __asm__("d_09b0d940");
-int forwardCNavService_16(void *unused, int b, int c, int d) __asm__("FUN_08203af4");
 class CNavService_17 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08e85ad8");
@@ -203,13 +126,6 @@ public:
 
 extern CNavService_17 g_CNavService_17 __asm__("d_09b0dac0");
 int forwardCNavService_17(void *unused, int b, int c, int d) __asm__("FUN_08208018");
-class CNavService_18 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0820cac4");
-};
-
-extern CNavService_18 g_CNavService_18 __asm__("d_09b0db64");
-int forwardCNavService_18(void *unused, int b, int c, int d) __asm__("FUN_0820cb10");
 class CNavService_19 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0820dc64");
@@ -259,13 +175,6 @@ public:
 
 extern CNavService_25 g_CNavService_25 __asm__("d_09b91148");
 int forwardCNavService_25(void *unused, int b, int c, int d) __asm__("FUN_082231c8");
-class CNavService_26 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08230d24");
-};
-
-extern CNavService_26 g_CNavService_26 __asm__("d_09b9e83c");
-int forwardCNavService_26(void *unused, int b, int c, int d) __asm__("FUN_08230dac");
 class CNavService_27 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08e832b0");
@@ -303,20 +212,6 @@ public:
 
 extern CNavService_31 g_CNavService_31 __asm__("d_09c9b86c");
 int forwardCNavService_31(void *unused, int b, int c, int d) __asm__("FUN_082972c0");
-class CNavService_32 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0829a258");
-};
-
-extern CNavService_32 g_CNavService_32 __asm__("d_09caf914");
-int forwardCNavService_32(void *unused, int b, int c, int d) __asm__("FUN_0829a288");
-class CNavService_33 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0829abc8");
-};
-
-extern CNavService_33 g_CNavService_33 __asm__("d_09cafc30");
-int forwardCNavService_33(void *unused, int b, int c, int d) __asm__("FUN_0829abe8");
 class CNavService_34 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_082cc1a4");
@@ -346,15 +241,11 @@ public:
     int invoke(int b, int c, int d) __asm__("FUN_082bf6a4");
 };
 
-extern CNavService_37 g_CNavService_37 __asm__("d_09cb3f74");
-int forwardCNavService_37(void *unused, int b, int c, int d) __asm__("FUN_082a4648");
 class CNavService_38 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_082a45f8");
 };
 
-extern CNavService_38 g_CNavService_38 __asm__("d_09cb402c");
-int forwardCNavService_38(void *unused, int b, int c, int d) __asm__("FUN_082a46a8");
 class CNavService_39 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_082bf794");
@@ -389,88 +280,12 @@ public:
 
 extern CNavService_42 g_CNavService_42 __asm__("d_09cb8f38");
 int forwardCNavService_42(void *unused, int b, int c, int d) __asm__("FUN_082bb65c");
-class CNavService_43 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bbd88");
-};
-
-extern CNavService_43 g_CNavService_43 __asm__("d_09cb8f80");
-int forwardCNavService_43(void *unused, int b, int c, int d) __asm__("FUN_082bbdb0");
-class CNavService_44 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bc618");
-};
-
-extern CNavService_44 g_CNavService_44 __asm__("d_09cb93bc");
-int forwardCNavService_44(void *unused, int b, int c, int d) __asm__("FUN_082bc62c");
-extern CNavService_37 g_CNavService_37_2 __asm__("d_09cb98d0");
-int forwardCNavService_37_2(void *unused, int b, int c, int d) __asm__("FUN_082bf6c0");
-class CNavService_45 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082eaf30");
-};
-
-extern CNavService_45 g_CNavService_45 __asm__("d_09cb9e98");
-int forwardCNavService_45(void *unused, int b, int c, int d) __asm__("FUN_082bfa60");
-class CNavService_46 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bee54");
-};
-
-extern CNavService_46 g_CNavService_46 __asm__("d_09cb9ee0");
-int forwardCNavService_46(void *unused, int b, int c, int d) __asm__("FUN_082bfac0");
-class CNavService_47 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bc8b8");
-};
-
-extern CNavService_47 g_CNavService_47 __asm__("d_09cbb58c");
-int forwardCNavService_47(void *unused, int b, int c, int d) __asm__("FUN_082bfb20");
-class CNavService_48 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bfbb0");
-};
-
-extern CNavService_48 g_CNavService_48 __asm__("d_09cbee44");
-int forwardCNavService_48(void *unused, int b, int c, int d) __asm__("FUN_082bfbe0");
-extern CNavService_38 g_CNavService_38_2 __asm__("d_09cbf55c");
-int forwardCNavService_38_2(void *unused, int b, int c, int d) __asm__("FUN_082bfc40");
-extern CNavService_38 g_CNavService_38_3 __asm__("d_09cc2d88");
-int forwardCNavService_38_3(void *unused, int b, int c, int d) __asm__("FUN_082bfca0");
-class CNavService_49 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bfddc");
-};
-
-extern CNavService_49 g_CNavService_49 __asm__("d_09cb99c0");
-int forwardCNavService_49(void *unused, int b, int c, int d) __asm__("FUN_082bfe2c");
-class CNavService_50 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082c16f4");
-};
-
-extern CNavService_50 g_CNavService_50 __asm__("d_09cc6d64");
-int forwardCNavService_50(void *unused, int b, int c, int d) __asm__("FUN_082c1728");
-class CNavService_51 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082c2854");
-};
-
-extern CNavService_51 g_CNavService_51 __asm__("d_09cc74c4");
-int forwardCNavService_51(void *unused, int b, int c, int d) __asm__("FUN_082c2874");
 class CNavService_52 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0827c708");
 };
 
 int applyCNavService_52(int stream, CNavService_52 *obj, int c, int d) __asm__("FUN_082c31dc");
-class CNavService_53 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082c487c");
-};
-
-extern CNavService_53 g_CNavService_53 __asm__("d_09ccdf48");
-int forwardCNavService_53(void *unused, int b, int c, int d) __asm__("FUN_082c48bc");
 class CNavService_54 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_082c498c");
@@ -481,13 +296,6 @@ public:
     int call(int b, int unused, int d) __asm__("FUN_082c4a0c");
 };
 
-class CNavService_55 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082cc8e4");
-};
-
-extern CNavService_55 g_CNavService_55 __asm__("d_09cd0984");
-int forwardCNavService_55(void *unused, int b, int c, int d) __asm__("FUN_082cc900");
 class CNavDispatch : public INavSelfVoid {
 public:
     void dispatch(int b, int c, int d) __asm__("FUN_082ce1ec");
@@ -500,111 +308,6 @@ public:
 
 extern CNavService_56 g_CNavService_56 __asm__("d_09cd11f0");
 int forwardCNavService_56(void *unused, int b, int c, int d) __asm__("FUN_082d2828");
-class CNavService_57 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082e73d8");
-};
-
-extern CNavService_57 g_CNavService_57 __asm__("d_09cd16d8");
-int forwardCNavService_57(void *unused, int b, int c, int d) __asm__("FUN_082e6e90");
-class CNavService_58 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082e81a0");
-};
-
-extern CNavService_58 g_CNavService_58 __asm__("d_09cd18ac");
-int forwardCNavService_58(void *unused, int b, int c, int d) __asm__("FUN_082e6ef0");
-class CNavService_59 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082e6f70");
-};
-
-extern CNavService_59 g_CNavService_59 __asm__("d_09cd18b0");
-int forwardCNavService_59(void *unused, int b, int c, int d) __asm__("FUN_082e6f90");
-class CNavService_60 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082e6ff0");
-};
-
-extern CNavService_60 g_CNavService_60 __asm__("d_09cd18b4");
-int forwardCNavService_60(void *unused, int b, int c, int d) __asm__("FUN_082e7010");
-class CNavService_61 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082e7090");
-};
-
-extern CNavService_61 g_CNavService_61 __asm__("d_09cd18b8");
-int forwardCNavService_61(void *unused, int b, int c, int d) __asm__("FUN_082e70b0");
-class CNavService_62 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082e7110");
-};
-
-extern CNavService_62 g_CNavService_62 __asm__("d_09cd18bc");
-int forwardCNavService_62(void *unused, int b, int c, int d) __asm__("FUN_082e7130");
-class CNavService_63 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082e9694");
-};
-
-extern CNavService_63 g_CNavService_63 __asm__("d_09cd18c8");
-int forwardCNavService_63(void *unused, int b, int c, int d) __asm__("FUN_082e96b4");
-class CNavService_64 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082e9868");
-};
-
-extern CNavService_64 g_CNavService_64 __asm__("d_09cd18d8");
-int forwardCNavService_64(void *unused, int b, int c, int d) __asm__("FUN_082e9888");
-class CNavService_65 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082f0b74");
-};
-
-extern CNavService_65 g_CNavService_65 __asm__("d_09cd1ae8");
-int forwardCNavService_65(void *unused, int b, int c, int d) __asm__("FUN_082f0b94");
-class CNavService_66 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082f0ce8");
-};
-
-extern CNavService_66 g_CNavService_66 __asm__("d_09cd1af8");
-int forwardCNavService_66(void *unused, int b, int c, int d) __asm__("FUN_082f0d08");
-class CNavService_67 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082f0eb8");
-};
-
-extern CNavService_67 g_CNavService_67 __asm__("d_09cd1b0c");
-int forwardCNavService_67(void *unused, int b, int c, int d) __asm__("FUN_082f0ed8");
-class CNavService_68 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082f1040");
-};
-
-extern CNavService_68 g_CNavService_68 __asm__("d_09cd1b1c");
-int forwardCNavService_68(void *unused, int b, int c, int d) __asm__("FUN_082f1060");
-class CNavService_69 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082f1198");
-};
-
-extern CNavService_69 g_CNavService_69 __asm__("d_09cd1b2c");
-int forwardCNavService_69(void *unused, int b, int c, int d) __asm__("FUN_082f11b8");
-class CNavService_70 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082f133c");
-};
-
-extern CNavService_70 g_CNavService_70 __asm__("d_09cd1b40");
-int forwardCNavService_70(void *unused, int b, int c, int d) __asm__("FUN_082f135c");
-class CNavService_71 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082f14e0");
-};
-
-extern CNavService_71 g_CNavService_71 __asm__("d_09cd1b54");
-int forwardCNavService_71(void *unused, int b, int c, int d) __asm__("FUN_082f1500");
 int calleeNav_5(int a, int b, int c, int d) __asm__("FUN_082f1e4c");
 int wrapNav_5(int unused, int b, int c, int d) __asm__("FUN_082f1e80");
 class CNavService_72 {
@@ -614,27 +317,6 @@ public:
 
 extern CNavService_72 g_CNavService_72 __asm__("d_09cd83f4");
 int forwardCNavService_72(void *unused, int b, int c, int d) __asm__("FUN_082f2fd0");
-class CNavService_73 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082f68a8");
-};
-
-extern CNavService_73 g_CNavService_73 __asm__("d_09cd8714");
-int forwardCNavService_73(void *unused, int b, int c, int d) __asm__("FUN_082f691c");
-class CNavService_74 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08303d44");
-};
-
-extern CNavService_74 g_CNavService_74 __asm__("d_09cd8a10");
-int forwardCNavService_74(void *unused, int b, int c, int d) __asm__("FUN_0830117c");
-class CNavService_75 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_083043fc");
-};
-
-extern CNavService_75 g_CNavService_75 __asm__("d_09cd8b08");
-int forwardCNavService_75(void *unused, int b, int c, int d) __asm__("FUN_08304448");
 class CNavService_76 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0856d7f4");
@@ -833,20 +515,6 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_08e820bc");
 };
 
-class CNavService_99 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e8eae0");
-};
-
-extern CNavService_99 g_CNavService_99 __asm__("d_09d1724c");
-int forwardCNavService_99(void *unused, int b, int c, int d) __asm__("FUN_08e8eb2c");
-class CNavService_100 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e90a14");
-};
-
-extern CNavService_100 g_CNavService_100 __asm__("d_09d1765c");
-int forwardCNavService_100(void *unused, int b, int c, int d) __asm__("FUN_08e90a2c");
 class CNavService_101 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08e9515c");
@@ -870,13 +538,6 @@ int calleeNav_8(int a, int b, int c, int d) __asm__("FUN_08ea460c");
 int wrapNav_8(int unused, int b, int c, int d) __asm__("FUN_08ea4784");
 int calleeNav_9(int a, int b, int c, int d) __asm__("FUN_08ea460c");
 int wrapNav_9(int unused, int b, int c, int d) __asm__("FUN_08ea479c");
-class CNavService_102 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_09388424");
-};
-
-extern CNavService_102 g_CNavService_102 __asm__("d_09d229b0");
-int forwardCNavService_102(void *unused, int b, int c, int d) __asm__("FUN_08ea9a28");
 class CNavService_103 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08ec2fc0");
@@ -965,13 +626,6 @@ public:
     int call(int b, int unused, int d) __asm__("FUN_08ed4a8c");
 };
 
-class CNavService_110 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08ed66d8");
-};
-
-extern CNavService_110 g_CNavService_110 __asm__("d_09d2aa1c");
-int forwardCNavService_110(void *unused, int b, int c, int d) __asm__("FUN_08ed66ec");
 class CNavService_111 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08edbf30");
@@ -1012,13 +666,6 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_08edbfe4");
 };
 
-class CNavService_112 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bae10");
-};
-
-extern CNavService_112 g_CNavService_112 __asm__("d_09d2abac");
-int forwardCNavService_112(void *unused, int b, int c, int d) __asm__("FUN_08ee86b0");
 class CNavDispatch_11 : public INavSelfVoid {
 public:
     void dispatch(int b, int c, int d) __asm__("FUN_08ee9cb0");
@@ -1029,13 +676,6 @@ public:
     void dispatch(int b, int c, int d) __asm__("FUN_08ee9cc4");
 };
 
-class CNavService_113 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08eeaccc");
-};
-
-extern CNavService_113 g_CNavService_113 __asm__("d_09d2e5f0");
-int forwardCNavService_113(void *unused, int b, int c, int d) __asm__("FUN_08eead18");
 class CNavService_114 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_09377cb0");
@@ -1082,20 +722,6 @@ public:
 
 extern CNavService_118 g_CNavService_118 __asm__("d_09d32ea4");
 int forwardCNavService_118(void *unused, int b, int c, int d) __asm__("FUN_08ef9f84");
-class CNavService_119 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bb0e4");
-};
-
-extern CNavService_119 g_CNavService_119 __asm__("d_09d6fdc0");
-int forwardCNavService_119(void *unused, int b, int c, int d) __asm__("FUN_08f3e4e4");
-class CNavService_120 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08f4ab18");
-};
-
-extern CNavService_120 g_CNavService_120 __asm__("d_09d76494");
-int forwardCNavService_120(void *unused, int b, int c, int d) __asm__("FUN_08f4ab64");
 class CNavService_121 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08f4adc8");
@@ -1219,69 +845,9 @@ int CNavWrap::call(int unused, int c, int d)
     return CNavService_5::invoke(8, c, d);
 }
 
-int forwardCNavService_6(void *unused, int b, int c, int d)
-{
-    return g_CNavService_6.invoke(b, c, d);
-}
-
-int forwardCNavService_7(void *unused, int b, int c, int d)
-{
-    return g_CNavService_7.invoke(b, c, d);
-}
-
-int forwardCNavService_8(void *unused, int b, int c, int d)
-{
-    return g_CNavService_8.invoke(b, c, d);
-}
-
-int forwardCNavService_9(void *unused, int b, int c, int d)
-{
-    return g_CNavService_9.invoke(b, c, d);
-}
-
-int forwardCNavService_10(void *unused, int b, int c, int d)
-{
-    return g_CNavService_10.invoke(b, c, d);
-}
-
-int forwardCNavService_11(void *unused, int b, int c, int d)
-{
-    return g_CNavService_11.invoke(b, c, d);
-}
-
-int forwardCNavService_12(void *unused, int b, int c, int d)
-{
-    return g_CNavService_12.invoke(b, c, d);
-}
-
-int forwardCNavService_13(void *unused, int b, int c, int d)
-{
-    return g_CNavService_13.invoke(b, c, d);
-}
-
-int forwardCNavService_14(void *unused, int b, int c, int d)
-{
-    return g_CNavService_14.invoke(b, c, d);
-}
-
-int forwardCNavService_15(void *unused, int b, int c, int d)
-{
-    return g_CNavService_15.invoke(b, c, d);
-}
-
-int forwardCNavService_16(void *unused, int b, int c, int d)
-{
-    return g_CNavService_16.invoke(b, c, d);
-}
-
 int forwardCNavService_17(void *unused, int b, int c, int d)
 {
     return g_CNavService_17.invoke(b, c, d);
-}
-
-int forwardCNavService_18(void *unused, int b, int c, int d)
-{
-    return g_CNavService_18.invoke(b, c, d);
 }
 
 int forwardCNavService_19(void *unused, int b, int c, int d)
@@ -1319,11 +885,6 @@ int forwardCNavService_25(void *unused, int b, int c, int d)
     return g_CNavService_25.invoke(b, c, d);
 }
 
-int forwardCNavService_26(void *unused, int b, int c, int d)
-{
-    return g_CNavService_26.invoke(b, c, d);
-}
-
 int forwardCNavService_27(void *unused, int b, int c, int d)
 {
     return g_CNavService_27.invoke(b, c, d);
@@ -1354,16 +915,6 @@ int forwardCNavService_31(void *unused, int b, int c, int d)
     return g_CNavService_31.invoke(b, c, d);
 }
 
-int forwardCNavService_32(void *unused, int b, int c, int d)
-{
-    return g_CNavService_32.invoke(b, c, d);
-}
-
-int forwardCNavService_33(void *unused, int b, int c, int d)
-{
-    return g_CNavService_33.invoke(b, c, d);
-}
-
 int forwardCNavService_34(void *unused, int b, int c, int d)
 {
     return g_CNavService_34.invoke(b, c, d);
@@ -1377,16 +928,6 @@ int CNavWrap_2::call(int unused, int c, int d)
 int forwardCNavService_36(void *unused, int b, int c, int d)
 {
     return g_CNavService_36.invoke(b, c, d);
-}
-
-int forwardCNavService_37(void *unused, int b, int c, int d)
-{
-    return g_CNavService_37.invoke(b, c, d);
-}
-
-int forwardCNavService_38(void *unused, int b, int c, int d)
-{
-    return g_CNavService_38.invoke(b, c, d);
 }
 
 int forwardCNavService_39(void *unused, int b, int c, int d)
@@ -1424,84 +965,14 @@ int forwardCNavService_42(void *unused, int b, int c, int d)
     return g_CNavService_42.invoke(b, c, d);
 }
 
-int forwardCNavService_43(void *unused, int b, int c, int d)
-{
-    return g_CNavService_43.invoke(b, c, d);
-}
-
-int forwardCNavService_44(void *unused, int b, int c, int d)
-{
-    return g_CNavService_44.invoke(b, c, d);
-}
-
-int forwardCNavService_37_2(void *unused, int b, int c, int d)
-{
-    return g_CNavService_37_2.invoke(b, c, d);
-}
-
-int forwardCNavService_45(void *unused, int b, int c, int d)
-{
-    return g_CNavService_45.invoke(b, c, d);
-}
-
-int forwardCNavService_46(void *unused, int b, int c, int d)
-{
-    return g_CNavService_46.invoke(b, c, d);
-}
-
-int forwardCNavService_47(void *unused, int b, int c, int d)
-{
-    return g_CNavService_47.invoke(b, c, d);
-}
-
-int forwardCNavService_48(void *unused, int b, int c, int d)
-{
-    return g_CNavService_48.invoke(b, c, d);
-}
-
-int forwardCNavService_38_2(void *unused, int b, int c, int d)
-{
-    return g_CNavService_38_2.invoke(b, c, d);
-}
-
-int forwardCNavService_38_3(void *unused, int b, int c, int d)
-{
-    return g_CNavService_38_3.invoke(b, c, d);
-}
-
-int forwardCNavService_49(void *unused, int b, int c, int d)
-{
-    return g_CNavService_49.invoke(b, c, d);
-}
-
-int forwardCNavService_50(void *unused, int b, int c, int d)
-{
-    return g_CNavService_50.invoke(b, c, d);
-}
-
-int forwardCNavService_51(void *unused, int b, int c, int d)
-{
-    return g_CNavService_51.invoke(b, c, d);
-}
-
 int applyCNavService_52(int stream, CNavService_52 *obj, int c, int d)
 {
     return obj->invoke(stream, c, d);
 }
 
-int forwardCNavService_53(void *unused, int b, int c, int d)
-{
-    return g_CNavService_53.invoke(b, c, d);
-}
-
 int CNavWrap2::call(int b, int unused, int d)
 {
     return CNavService_54::invoke(b, 0, d);
-}
-
-int forwardCNavService_55(void *unused, int b, int c, int d)
-{
-    return g_CNavService_55.invoke(b, c, d);
 }
 
 void CNavDispatch::dispatch(int b, int c, int d)
@@ -1514,81 +985,6 @@ int forwardCNavService_56(void *unused, int b, int c, int d)
     return g_CNavService_56.invoke(b, c, d);
 }
 
-int forwardCNavService_57(void *unused, int b, int c, int d)
-{
-    return g_CNavService_57.invoke(b, c, d);
-}
-
-int forwardCNavService_58(void *unused, int b, int c, int d)
-{
-    return g_CNavService_58.invoke(b, c, d);
-}
-
-int forwardCNavService_59(void *unused, int b, int c, int d)
-{
-    return g_CNavService_59.invoke(b, c, d);
-}
-
-int forwardCNavService_60(void *unused, int b, int c, int d)
-{
-    return g_CNavService_60.invoke(b, c, d);
-}
-
-int forwardCNavService_61(void *unused, int b, int c, int d)
-{
-    return g_CNavService_61.invoke(b, c, d);
-}
-
-int forwardCNavService_62(void *unused, int b, int c, int d)
-{
-    return g_CNavService_62.invoke(b, c, d);
-}
-
-int forwardCNavService_63(void *unused, int b, int c, int d)
-{
-    return g_CNavService_63.invoke(b, c, d);
-}
-
-int forwardCNavService_64(void *unused, int b, int c, int d)
-{
-    return g_CNavService_64.invoke(b, c, d);
-}
-
-int forwardCNavService_65(void *unused, int b, int c, int d)
-{
-    return g_CNavService_65.invoke(b, c, d);
-}
-
-int forwardCNavService_66(void *unused, int b, int c, int d)
-{
-    return g_CNavService_66.invoke(b, c, d);
-}
-
-int forwardCNavService_67(void *unused, int b, int c, int d)
-{
-    return g_CNavService_67.invoke(b, c, d);
-}
-
-int forwardCNavService_68(void *unused, int b, int c, int d)
-{
-    return g_CNavService_68.invoke(b, c, d);
-}
-
-int forwardCNavService_69(void *unused, int b, int c, int d)
-{
-    return g_CNavService_69.invoke(b, c, d);
-}
-
-int forwardCNavService_70(void *unused, int b, int c, int d)
-{
-    return g_CNavService_70.invoke(b, c, d);
-}
-
-int forwardCNavService_71(void *unused, int b, int c, int d)
-{
-    return g_CNavService_71.invoke(b, c, d);
-}
-
 int wrapNav_5(int unused, int b, int c, int d)
 {
     return calleeNav_5(13, b, c, d);
@@ -1597,21 +993,6 @@ int wrapNav_5(int unused, int b, int c, int d)
 int forwardCNavService_72(void *unused, int b, int c, int d)
 {
     return g_CNavService_72.invoke(b, c, d);
-}
-
-int forwardCNavService_73(void *unused, int b, int c, int d)
-{
-    return g_CNavService_73.invoke(b, c, d);
-}
-
-int forwardCNavService_74(void *unused, int b, int c, int d)
-{
-    return g_CNavService_74.invoke(b, c, d);
-}
-
-int forwardCNavService_75(void *unused, int b, int c, int d)
-{
-    return g_CNavService_75.invoke(b, c, d);
 }
 
 int applyCNavService_76(int stream, CNavService_76 *obj, int c, int d)
@@ -1774,16 +1155,6 @@ int CNavWrap_5::call(int unused, int c, int d)
     return CNavService_98::invoke(0, c, d);
 }
 
-int forwardCNavService_99(void *unused, int b, int c, int d)
-{
-    return g_CNavService_99.invoke(b, c, d);
-}
-
-int forwardCNavService_100(void *unused, int b, int c, int d)
-{
-    return g_CNavService_100.invoke(b, c, d);
-}
-
 int CNavWrap_6::call(int unused, int c, int d)
 {
     return CNavService_101::invoke(0, c, d);
@@ -1812,11 +1183,6 @@ int wrapNav_8(int unused, int b, int c, int d)
 int wrapNav_9(int unused, int b, int c, int d)
 {
     return calleeNav_9(0, b, c, d);
-}
-
-int forwardCNavService_102(void *unused, int b, int c, int d)
-{
-    return g_CNavService_102.invoke(b, c, d);
 }
 
 int forwardCNavService_103(void *unused, int b, int c, int d)
@@ -1899,11 +1265,6 @@ int CNavWrap2_2::call(int b, int unused, int d)
     return CNavService_109::invoke(b, 0, d);
 }
 
-int forwardCNavService_110(void *unused, int b, int c, int d)
-{
-    return g_CNavService_110.invoke(b, c, d);
-}
-
 int CNavWrap_13::call(int unused, int c, int d)
 {
     return CNavService_111::invoke(128, c, d);
@@ -1939,11 +1300,6 @@ int CNavWrap_19::call(int unused, int c, int d)
     return CNavService_111::invoke(1, c, d);
 }
 
-int forwardCNavService_112(void *unused, int b, int c, int d)
-{
-    return g_CNavService_112.invoke(b, c, d);
-}
-
 void CNavDispatch_11::dispatch(int b, int c, int d)
 {
     vf2c(b, c, d);
@@ -1952,11 +1308,6 @@ void CNavDispatch_11::dispatch(int b, int c, int d)
 void CNavDispatch_12::dispatch(int b, int c, int d)
 {
     vf2c(b, c, d);
-}
-
-int forwardCNavService_113(void *unused, int b, int c, int d)
-{
-    return g_CNavService_113.invoke(b, c, d);
 }
 
 int CNavWrap2_3::call(int b, int unused, int d)
@@ -1987,16 +1338,6 @@ int forwardCNavService_117(void *unused, int b, int c, int d)
 int forwardCNavService_118(void *unused, int b, int c, int d)
 {
     return g_CNavService_118.invoke(b, c, d);
-}
-
-int forwardCNavService_119(void *unused, int b, int c, int d)
-{
-    return g_CNavService_119.invoke(b, c, d);
-}
-
-int forwardCNavService_120(void *unused, int b, int c, int d)
-{
-    return g_CNavService_120.invoke(b, c, d);
 }
 
 int forwardCNavService_121(void *unused, int b, int c, int d)

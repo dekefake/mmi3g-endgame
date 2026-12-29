@@ -113,7 +113,7 @@ void CGWavePlayerDevImpl::sendMOSTPlayState(int state)
     }
 }
 
-void CGWavePlayerDevImpl::processWavePlayStarted()
+void CGWavePlayerDevImpl::processWavePlayStarted(SMOSTMessage *msg)
 {
     CHBTrace trace(&traceWavePlayer);
     if (!transitTo(15))
