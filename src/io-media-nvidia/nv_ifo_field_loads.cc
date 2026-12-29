@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -lsda=FUN_08260020=0837f0e0,FUN_08260120=0837f0f4,FUN_08260220=0837f108,FUN_08260320=0837f11c,FUN_08260440=0837f130 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_call_unexpected=0x08045228 */
 __asm__(".set _ZTIi, _ZTI8NvResult");
 struct sr_stream {

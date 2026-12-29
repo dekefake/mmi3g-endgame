@@ -1529,7 +1529,7 @@
 08182bc0 src/io-media-nvidia/nv_bitpos.cc
 08182c00 src/io-media-nvidia/nv_fs_file_seek.cc
 08182e60 src/io-media-nvidia/nv_fs_file_word.cc
-08182ea0 src/io-media-nvidia/nv_fs_file_advance.cc
+08182ea0 src/io-media-nvidia/nv_fs_file_advance.cc .gcc_except_table=0837ccb8
 08183000 src/io-media-nvidia/nv_parse_dtor.cc
 08183080 src/io-media-nvidia/nv_netfile_parse_path.cc .gcc_except_table=0837cccc .rodata=082b840c
 08183820 src/io-media-nvidia/nv_path_str_wrap.cc .gcc_except_table=0837cce8
@@ -2468,7 +2468,7 @@
 0825c020 src/io-media-nvidia/nv_vplay_scope.cc .gcc_except_table=0837f00e
 0825f340 src/io-media-nvidia/nv_uop_thunks.cc
 0825fc80 src/io-media-nvidia/nv_vtsi_attr_load.cc .gcc_except_table=0837f0a4
-08260020 src/io-media-nvidia/nv_ifo_field_loads.cc
+08260020 src/io-media-nvidia/nv_ifo_field_loads.cc .gcc_except_table=0837f0e0
 08260520 src/io-media-nvidia/nv_sprm_regs.cc
 08261840 src/io-media-nvidia/nv_sprm_proxy.cc
 082623e0 src/io-media-nvidia/nv_sprm_proxy_exec.cc .gcc_except_table=0837f1b8
