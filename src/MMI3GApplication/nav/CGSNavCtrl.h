@@ -80,6 +80,14 @@ private:
     unsigned *m_value;
 };
 
+class CGSNavRouteOptionsAttribute : public CGSNavTrigger {
+public:
+    void set(int options) __asm__("FUN_08db9ce4");
+
+private:
+    int *m_value;
+};
+
 class CGSNavPoiAttribute : public CGSNavTrigger {
 public:
     void set(short value, int handle, CHBString text) __asm__("FUN_08dba090");
@@ -317,12 +325,15 @@ public:
     CGSNavLastDestinationsTrigger m_preparedFileStatus;
     CGSNavLastDestinationsTrigger m_fileStatus;
     CGSNavMuteAttribute m_mute;
-    int m_328[4];
-    CGSNavTrigger m_applicationName;
-    int m_348;
+    CGSNavDestinationIdAttribute m_detour;
+    CGSNavRouteOptionsAttribute m_routeOptions;
+    union {
+        CGSNavTrigger m_applicationName;
+        CGSNavMuteAttribute m_routeGuidance;
+    };
     CGSNavPoiStrategyAttribute m_poiStrategy;
     CGSNavStrategyAttribute m_strategy;
-    int m_368[2];
+    CGSNavDestinationIdAttribute m_pendingRoute;
     CGSNavLocationReference m_location;
     CNavStringList m_fileIds;
     CNavStringList m_fileFormats;
@@ -361,6 +372,13 @@ public:
 class CGSNavCtrl : public CGSNavStubBase, public CGSNavData {
 public:
     void requestPOI_ModeInfo() __asm__("FUN_08dba03c");
+    void requestSP_DestinationNaviable() __asm__("FUN_08db8d98");
+    void requestSP_startPendingRoute(const unsigned &id) __asm__("FUN_08db8e68");
+    void requestSP_stopRouteGuidance() __asm__("FUN_08db8ed8");
+    void requestSP_getDestinationArea() __asm__("FUN_08db9a14");
+    void requestSP_setDetour(const int &length) __asm__("FUN_08db9c88");
+    void requestSP_setRouteOptions(const int &options) __asm__("FUN_08db9d04");
+    void requestSP_clearLocation() __asm__("FUN_08db9d60");
     void requestSP_mute(const int &isUnmuted, const int &channel) __asm__("FUN_08db8f2c");
     void requestSP_setStrategy(const int &strategy) __asm__("FUN_08db8fd4");
     void requestSP_getLastDestinationsFile(const CHBString &name, const CHBString &options, const CHBString &format) __asm__("FUN_08db93b0");
@@ -418,7 +436,13 @@ private:
     CGSNavState m_checkLocationState;
     int m_848[5];
     CGSNavState m_destinationIdState;
-    int m_884[32];
+    int m_884[5];
+    CGSNavState m_getFileState;
+    int m_920[5];
+    CGSNavState m_modeState;
+    int m_956[5];
+    CGSNavState m_infoState;
+    int m_992[5];
     CGSNavState m_1012;
     int m_1028[5];
     CGSNavState m_poiInfoState;

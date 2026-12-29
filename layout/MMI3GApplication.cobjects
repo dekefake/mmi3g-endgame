@@ -12066,6 +12066,8 @@ split src/MMI3GApplication/hb/hbListDtorEmptyInst.cc
 split src/MMI3GApplication/hb/hbNodeIdOfDevice.cc
 split src/MMI3GApplication/hb/CHBProxyBase_stopNotification.cc
 split src/MMI3GApplication/hb/CHBDmsTableState_assign.cc
+split src/MMI3GApplication/hb/CGStateCell.cc
+split src/MMI3GApplication/hb/networkMasterActions.cc
 split src/MMI3GApplication/xaclib/xacGetVectorName.c
 split src/MMI3GApplication/nav/skipCrossings.cc
 split src/MMI3GApplication/most/CHBFunctionPropMotherArray_createWindow.cc
@@ -12225,6 +12227,8 @@ split src/MMI3GApplication/mapviewer/CGSharedSurface_accepts.cc
 split src/MMI3GApplication/mapviewer/CGMapStyleSky_sky.cc
 split src/MMI3GApplication/mapviewer/CGMeshIndex_equals.cc
 split src/MMI3GApplication/mapviewer/CGTexTileRenderer_findTile.cc
+split src/MMI3GApplication/mapviewer/CGMapStyleProperties_values.cc
+split src/MMI3GApplication/mapviewer/CGMapStylePropertyDB_values.cc
 split src/MMI3GApplication/nav/CMostHandle_assign.cc
 split src/MMI3GApplication/nav/CGSNavFile_responseGetListInfo.cc
 split src/MMI3GApplication/nav/CNavRoadPosition_assign.cc
@@ -12373,6 +12377,10 @@ split src/MMI3GApplication/nav/CGrammarConverter_access.cc
 split src/MMI3GApplication/nav/CNavExLogdevPositioning_vicinity.cc
 split src/MMI3GApplication/nav/CNavExLogdevRoute_deviations.cc
 split src/MMI3GApplication/nav/CNavExLogdevStatusControl_diskInfo.cc
+split src/MMI3GApplication/nav/CGSNavCtrl_routeRequests.cc
+split src/MMI3GApplication/nav/CGSNavHMI_sds.cc
+split src/MMI3GApplication/nav/CGSNavLocation_criteria.cc
+split src/MMI3GApplication/nav/navTopicStates.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc
@@ -12386,6 +12394,7 @@ split src/MMI3GApplication/isdb/CGdbConvRoute_isForRawRoute.cc
 split src/MMI3GApplication/isdb/CISLitArea_accessors.cc
 split src/MMI3GApplication/isdb/CISLitIterator_getRangeText.cc
 split src/MMI3GApplication/isdb/CISLitSearchPool_fillColumns.cc
+split src/MMI3GApplication/isdb/gdbValues.cc
 split src/MMI3GApplication/navcore/acbs/initializeNobss.c
 split src/MMI3GApplication/navcore/acbs/acbsAccess.c
 split src/MMI3GApplication/thunks/audio.cc

@@ -6,7 +6,6 @@ extern char d_0982bd38[];
 extern char d_09a318d0[];
 extern char d_09a318d4[];
 extern char d_09a318e0[];
-extern char d_09a5a6e4[];
 extern char d_09d0b040[];
 extern char FUN_08caa088[];
 int FUN_08048cd0();
@@ -235,38 +234,6 @@ L3:
     return t3;
 }
 
-void f_08ca7e94(int a0) __asm__("FUN_08ca7e94");
-void f_08ca7e94(int a0)
-{
-    if ((a0 == 0))
-        goto L2;
-    F(a0, 0, int) = 0;
-    F(a0, 4, int) = 0;
-    F(a0, 8, char) = 0;
-    F(a0, 9, char) = 0;
-    F(a0, 10, short) = 0;
-L2:
-    ;
-}
-
-int f_08ca7eae(int a0, int a1) __asm__("FUN_08ca7eae");
-int f_08ca7eae(int a0, int a1)
-{
-    int t1, t3;
-    if ((a0 == 0)) {
-        t3 = 0;
-        goto L3;
-    }
-    if ((a1 == 0)) {
-        t3 = 0;
-        goto L3;
-    }
-    t1 = (F(a0, 4, int) - F(a1, 4, int));
-    t3 = t1;
-L3:
-    return t3;
-}
-
 int f_08caa838(int a0) __asm__("FUN_08caa838");
 int f_08caa838(int a0)
 {
@@ -287,12 +254,6 @@ L3:
     return t4;
 }
 
-int f_08cab054(int a0) __asm__("FUN_08cab054");
-int f_08cab054(int a0)
-{
-    return ((F((int)d_09a5a6e4, 0, int) - 1) * a0);
-}
-
 int f_08cae3f4(int a0, int a1, int a2, int a3) __asm__("FUN_08cae3f4");
 int f_08cae3f4(int a0, int a1, int a2, int a3)
 {
@@ -301,23 +262,6 @@ int f_08cae3f4(int a0, int a1, int a2, int a3)
     t2 = ((F(a1, 0, int) * 20) + a0);
     F((1012 + ((F(a1, 0, int) * 20) + a0)), 0, int) = a3;
     return t2;
-}
-
-int f_08cb3368(int a0, int a1, int a2) __asm__("FUN_08cb3368");
-int f_08cb3368(int a0, int a1, int a2)
-{
-    int t1;
-    if (!(a0 >= a1)) {
-        t1 = a1;
-        goto L3;
-    }
-    if ((a0 > a2)) {
-        t1 = a2;
-        goto L3;
-    }
-    t1 = a0;
-L3:
-    return t1;
 }
 
 void f_08cb6528(int a0, int a1) __asm__("FUN_08cb6528");
@@ -399,19 +343,6 @@ int f_08cce034(int a0, int a1, int a2, int a3)
     t1 = (int)d_09827aa4;
 L2:
     t2 = FUN_08048cd0(a0, t1);
-    return t2;
-}
-
-int f_08cd0580(int a0) __asm__("FUN_08cd0580");
-int f_08cd0580(int a0)
-{
-    int t2;
-    if (!((((unsigned)25 >= (unsigned)(unsigned short)(a0 - 97)) | ((unsigned)31 >= (unsigned)(unsigned short)(a0 - 224))) == 0)) {
-        t2 = (unsigned short)(a0 - 32);
-        goto L2;
-    }
-    t2 = a0;
-L2:
     return t2;
 }
 
