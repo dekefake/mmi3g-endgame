@@ -150,7 +150,6 @@ struct hp_dxva2 {
 };
 
 typedef int (*hp_fn1)(hp_src *, int);
-#define HP_VCALL(reg, o, slot, a) ({ register void **vt_ __asm__(reg) = *(void ***)(o); ((hp_fn1)vt_[slot])((o), (a)); })
 
 static inline bool hp_st(hp_src *s, int i)
 {

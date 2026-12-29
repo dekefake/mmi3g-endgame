@@ -20,7 +20,7 @@ struct CNvmEncodeAudio {
     virtual int f0();
     virtual int f1();
     virtual int f2();
-    virtual int Release();
+    virtual void Release();
     int ref[2];
     fo_dev m_dev;
     union {
@@ -50,11 +50,8 @@ int nvm_encode_audio_create(void *a, CNvmEncodeAudio **out)
         r = e;
     }
     if (__builtin_expect(r < 0, 1)) {
-        if (p) {
-            void **vt = *(void ***)p;
-            register int (*rel)(CNvmEncodeAudio *) __asm__("r2") = (int (*)(CNvmEncodeAudio *))vt[3];
-            rel(p);
-        }
+        if (p)
+            p->Release();
         return r;
     }
     p->m_sink.p = (CNvmEncodeAudio *)sink;
