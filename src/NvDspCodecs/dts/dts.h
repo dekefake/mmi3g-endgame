@@ -120,10 +120,24 @@ typedef struct {
     int value;
 } DtsHuffman;
 
+typedef struct {
+    int sample_rate;
+    int bit_rate;
+    int bits;
+    int output_mode;
+    int output_offset;
+    int channel_mode;
+    int frame_bytes;
+    int next_frame_bytes;
+} DtsInfo;
+
 extern unsigned fn_807d38c4(DtsBits *bits, unsigned count);
 extern int fn_807d3984(DtsBits *bits);
 extern int fn_807b98cc(DtsDecoderCore *core);
 extern int fn_807cb9d0(DtsDecoderCore *core);
+
+extern int dts_read_trailer(DtsDecoderCore *core);
+extern int dts_read_info(unsigned char *input, int size, DtsInfo *info);
 
 extern int dts_init(void **handle, IALG_MemRec *memtab);
 extern int dts_free(DtsDecoderCore *core, IALG_MemRec *memtab);

@@ -248,6 +248,7 @@
 807a1618 mpeg2dec_delete
 807a1800 mpeg2dec_process
 807a2820 dts_read_trailer
+807a3874 dts_read_info
 807a43a0 wmadec_init
 807a44f0 wmadec_exit
 807a455c wmadec_setup

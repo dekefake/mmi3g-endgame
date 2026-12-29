@@ -48,6 +48,7 @@
 8079e840 2388 src/NvDspCodecs/mixer/av_mixer.c .text
 807a0be0 1c3c src/NvDspCodecs/wrappers/mpeg2dec.c .text
 807a2820 158 src/NvDspCodecs/dts/dts_bitstream.c .text:_dts_read_trailer -o2 --symdebug:none -mt -mh
+807a3874 cc src/NvDspCodecs/dts/dts_bitstream.c .text:_dts_read_info -o2 --symdebug:none -mt -mh
 807a43a0 c60 src/NvDspCodecs/wrappers/wmadec_wrapper.c .text
 807a5e40 34 src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_host_interrupt
 807a5e74 5c src/NvDspCodecs/monitor/NvModule_Monitor.c .text:_monitor_alloc
