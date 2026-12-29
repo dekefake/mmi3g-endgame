@@ -9,6 +9,23 @@ extern const char unexpectedReasonFunction[] __asm__("s_0940cd68");
 extern const char unexpectedReason[] __asm__("s_0940cdb4");
 extern const char unexpectedUpdateId[] __asm__("s_0940cdf4");
 
+struct CZoomStopProperty {
+    int setSession(unsigned short s) __asm__("FUN_08e0a6b8");
+    int setStatus(const int &st) __asm__("FUN_08e0a710");
+    void setTarget(int target) __asm__("FUN_08099c64");
+    int send() __asm__("FUN_08099b1a");
+};
+
+void CNavDeviceIntersectionZoomCtrl::handleZoomStop()
+{
+    CZoomStopProperty &property = *(CZoomStopProperty *)((char *)m_fblock + 0xb4b8);
+    if (property.setSession(m_proxy->m_session) && property.setStatus(m_proxy->m_image) && m_proxy->m_handle.target()) {
+        property.setTarget(m_proxy->m_handle.target());
+        if (!property.send()) {
+        }
+    }
+}
+
 void CNavDeviceIntersectionZoomCtrl::handleZoomImage()
 {
     CZoomImageProperty &property = m_fblock->zoomImage();
