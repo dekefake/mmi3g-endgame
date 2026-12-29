@@ -167,6 +167,7 @@ Words that differ of the function's length, best draft:
 | `wma_next_offset`, `wma_read_frame_size`, `wma_alg_init`, WMA 0x80752220 | `a10` and `a11` swapped; 5 words of load order; 23 of 176 at the end; 6 words in a struct copy |
 | `wma_set_window_step`, `wma_place_samples`, `wma_control`, `wma_process`, `wma_decoder_reset`, `wma_get_samples`, `wma_decoder_add_packet`, `wma_add_subframe`, `wma_bits_start_packet`, `wma_bits_add_packet` | load order, registers, reloads after stores |
 | WMA 0x8075fb80, 0x8075c660, 0x8075ffc0, 0x80752280, 0x80752de8, 0x80758920, 0x8075f6c0, 0x80752cd4, 0x80754c84, 0x807538a4, 0x8076163c, 0x80760f60, 0x80760dc0, 0x807567f4 | register numbers, block order, loop depth or unrolling |
+| MP3 decoder 0x809c18fc, 0x809c1958, 0x80975220, 0x8097301c | one draft each. The image stores a field and loads it straight back (also 0x80971020, 0x809717e8): `volatile` or `-o1` not tried out. `-mt` breaks `mp3dec_copy_header` |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
 | WMV9 0x80708e44, 0x80724e80, 0x80725744, 0x8070d194, 0x8070d434, 0x809132a0, 0x809147e0, 0x80701c0c, 0x80719c70, 0x807197d8, 0x8072db68, 0x80719e08, 0x8072f4cc, 0x8072dd68, 0x8071a050, 0x8070b708, 0x8070c18c, 0x8070c384, 0x8070c3f0, 0x80719af4 | registers, order or size; retry with the right compiler |
@@ -190,7 +191,7 @@ of 5.1.0's `rts6400.lib` are in the image byte for byte, against 39 of 348 for 5
 - DSP/BIOS is 5.20: 43 of 136 functions of 5.20.05.34 are in the image, 14 of 5.31.09 and 12 of 5.33.05. Its stamp says CGT 5.3.0.
 
 **The other codecs: CGT 4.32**, about 1.28 MB: the WMV9 core, WMA, WMA Pro, H.264, CAL, MPEG-4, MPEG-2, DivX, AC-3, MP3 and AAC. 23 of 33 functions
-tried match, among them functions of WMA, WMA Pro, WMV9, MPEG-4, MPEG-2, H.264, CAL and AC-3, and later DivX; none for MP3 yet. Callers need `-ml3` (far calls);
+tried match, among them functions of WMA, WMA Pro, WMV9, MPEG-4, MPEG-2, H.264, CAL and AC-3, and later DivX; in the MP3 decoder only four small ones. Callers need `-ml3` (far calls);
 `-o2` and `-o3` give the same code for these, and `split` in WMA needs `-mt`. Parts of the codecs are hand-written assembly. Test for a compiler:
 `int f(void) { return 3; }` loads the constant in the `.D` unit (`mvk .D1 3,a4`), which 5.1.0 to 7.4.24 do not do.
 
