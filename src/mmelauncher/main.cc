@@ -792,7 +792,7 @@ int supervise(void)
                     {
                         cfg_entry **pc;
                         register int x_ __asm__ ("r10");
-                        __asm__ ("" : "=r" (pc) : "0" (&cfg));
+                        pc = &cfg;
                         if ((*pc)[K_CHECK_CUSTOM_VERSION].value.i && hdd_mode) {
                             __asm__ ("" : "=r" (x_));
                             __asm__ ("" : : "r" (x_));
