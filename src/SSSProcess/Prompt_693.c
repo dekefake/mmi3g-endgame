@@ -10,12 +10,11 @@ int Prompt_693(int a0)
 {
     int t1, t4;
     t4 = 0;
-    if ((a0 == 0))
-        goto L2;
-    t1 = F(a0, 0, int);
-    if (!(F(a0, 0, int) == 0))
-        goto L3;
-L2:
+    if (a0 != 0) {
+        t1 = F(a0, 0, int);
+        if (F(a0, 0, int) != 0)
+            goto L3;
+    }
     t4 = 1;
     goto L4;
 L3:

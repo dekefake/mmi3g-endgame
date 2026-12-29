@@ -9,13 +9,12 @@ int SSDsr_2142(int a0)
 {
     int t1, t2;
     t2 = 1;
-    if ((a0 == 0))
-        goto L2;
-    t1 = internStarRec_PAL_malloc(32);
-    F(a0, 0, int) = t1;
-    if (!(t1 == 0))
-        goto L3;
-L2:
+    if (a0 != 0) {
+        t1 = internStarRec_PAL_malloc(32);
+        F(a0, 0, int) = t1;
+        if (t1 != 0)
+            goto L3;
+    }
     t2 = 0;
     goto L4;
 L3:

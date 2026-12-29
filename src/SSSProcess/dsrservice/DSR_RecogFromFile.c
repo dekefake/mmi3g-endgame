@@ -130,42 +130,41 @@ int DSR_RecogFromFile(struct SSDsr *handle, struct DsrMessage *msg)
             CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Can't send response message");
             return 1;
         }
-        goto done;
-    }
-    if (dsr->response != 0) {
-        GCFStruct_FreeGCFStruct(dsr->response);
-        dsr->response = 0;
-        CDispatcher_SendError2Router(dsr->router,
-            "DSR_GetRecogResult: Internal error, recog_service->respGCFStruct not NULL");
+    } else {
+        if (dsr->response != 0) {
+            GCFStruct_FreeGCFStruct(dsr->response);
+            dsr->response = 0;
+            CDispatcher_SendError2Router(dsr->router,
+                "DSR_GetRecogResult: Internal error, recog_service->respGCFStruct not NULL");
+            if (StarRec_PAL_MutexSignal(dsr->respLock) != 0) {
+                if (SSDsr_SetErrorMsg(dsr, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed",
+                0) != 1)
+                    CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_RecogFromFile: StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed");
+            }
+            return 1;
+        }
+        if (GCFStruct_AppendIdentFV(response, "recfile_error", "DSR_ERROR") != 0) {
+            GCFStruct_FreeGCFStruct(response);
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Can't create response message error parameter");
+            if (StarRec_PAL_MutexSignal(dsr->respLock) != 0) {
+                if (SSDsr_SetErrorMsg(dsr, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed",
+                0) != 1)
+                    CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
+                CDispatcher_SendError2Router(dsr->router,
+                    "DSR_RecogFromFile: StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed");
+            }
+            return 1;
+        }
+        dsr->response = response;
+        response = 0;
         if (StarRec_PAL_MutexSignal(dsr->respLock) != 0) {
             if (SSDsr_SetErrorMsg(dsr, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed",
-                0) != 1)
-                CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
-            CDispatcher_SendError2Router(dsr->router,
-                "DSR_RecogFromFile: StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed");
-        }
-        return 1;
-    }
-    if (GCFStruct_AppendIdentFV(response, "recfile_error", "DSR_ERROR") != 0) {
-        GCFStruct_FreeGCFStruct(response);
-        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: Can't create response message error parameter");
-        if (StarRec_PAL_MutexSignal(dsr->respLock) != 0) {
-            if (SSDsr_SetErrorMsg(dsr, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed",
-                0) != 1)
-                CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
-            CDispatcher_SendError2Router(dsr->router,
-                "DSR_RecogFromFile: StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed");
-        }
-        return 1;
-    }
-    dsr->response = response;
-    response = 0;
-    if (StarRec_PAL_MutexSignal(dsr->respLock) != 0) {
-        if (SSDsr_SetErrorMsg(dsr, "ERROR: DSR_RecogFromFile(), StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed",
             0) != 1)
-            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
-        CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed");
+                CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: SSDsr_SetErrorMsg() failed");
+            CDispatcher_SendError2Router(dsr->router, "DSR_RecogFromFile: StarRec_PAL_MutexSignal() GCF_Resp_Mutex failed");
+        }
     }
-done:
     return 0;
 }

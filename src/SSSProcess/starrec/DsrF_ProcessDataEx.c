@@ -97,30 +97,28 @@ int DsrF_ProcessDataEx(int handle, void *data, unsigned int size, void *referenc
 {
     int ret = DsrF_CheckState(handle, 1, 2, 3, DSR_ANY_STATE);
 
-    if (ret != 0)
-        goto done;
-    if (Srec_IsOffline(DSR_handles[handle]->srec)) {
-        if (data != 0 || reference != 0 || size != 0 || referenceSize != 0) {
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, "invalid parameter");
-            ret = 5;
-        } else {
-            int state = Srec_SetBusy(DSR_handles[handle]->srec, 14);
+    if (ret == 0) {
+        if (Srec_IsOffline(DSR_handles[handle]->srec)) {
+            if (data != 0 || reference != 0 || size != 0 || referenceSize != 0) {
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "invalid parameter");
+                ret = 5;
+            } else {
+                int state = Srec_SetBusy(DSR_handles[handle]->srec, 14);
 
-            ret = DsrF_RunRecorded(handle, DSR_handles[handle]->config);
-            Srec_RestoreState(DSR_handles[handle]->srec, state);
-        }
-    } else {
-        if (referenceSize == 0 && reference == 0 && Srec_HasReference(DSR_handles[handle]->srec) == 0) {
-            ret = DsrF_ProcessPcm(handle, data, size, reference, referenceSize);
+                ret = DsrF_RunRecorded(handle, DSR_handles[handle]->config);
+                Srec_RestoreState(DSR_handles[handle]->srec, state);
+            }
         } else {
-            ret = 21;
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, "echo compensation currently not supported");
+            if (referenceSize == 0 && reference == 0 && Srec_HasReference(DSR_handles[handle]->srec) == 0)
+                ret = DsrF_ProcessPcm(handle, data, size, reference, referenceSize);
+            else {
+                ret = 21;
+                StarRec_PAL_strcpy(DSR_handles[handle]->message, "echo compensation currently not supported");
+            }
+            if (ret == 0)
+                ret = DsrF_UpdateState(handle);
         }
-        if (ret == 0)
-            ret = DsrF_UpdateState(handle);
+        DsrParam_MutexSignal(DSR_handles[handle]->mutex);
     }
-    DsrParam_MutexSignal(DSR_handles[handle]->mutex);
-
-done:
     return ret;
 }

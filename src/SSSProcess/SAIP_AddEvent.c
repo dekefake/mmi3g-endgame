@@ -11,18 +11,17 @@ int SAIP_AddEvent(int a0, int a1)
 {
     int t2, t4;
     t4 = 5;
-    if ((a0 == 0))
-        goto L4;
-    t4 = 4;
-    if ((a1 == 0))
-        goto L4;
-    t2 = FUN_0809b258(F(a0, 180, int), a1);
-    t4 = t2;
-    if ((t2 == 1))
-        goto L4;
-    FUN_0809466c(a0, (int)"SAIP_AddEvent: SAIPEvent_AddElem() failed.");
-    t4 = t2;
-L4:
+    if (a0 != 0) {
+        t4 = 4;
+        if (a1 != 0) {
+            t2 = FUN_0809b258(F(a0, 180, int), a1);
+            t4 = t2;
+            if (t2 != 1) {
+                FUN_0809466c(a0, (int)"SAIP_AddEvent: SAIPEvent_AddElem() failed.");
+                t4 = t2;
+            }
+        }
+    }
     return t4;
 }
 
@@ -32,17 +31,16 @@ int SAIP_RemoveEvent(int a0, int a1)
 {
     int t2, t4;
     t4 = 5;
-    if ((a0 == 0))
-        goto L4;
-    t4 = 4;
-    if ((a1 == 0))
-        goto L4;
-    t2 = FUN_0809b368(F(a0, 180, int), a1);
-    t4 = t2;
-    if ((t2 == 1))
-        goto L4;
-    FUN_0809466c(a0, (int)"SAIP_RemoveEvent: SAIPEvent_RemoveElem() failed.");
-    t4 = t2;
-L4:
+    if (a0 != 0) {
+        t4 = 4;
+        if (a1 != 0) {
+            t2 = FUN_0809b368(F(a0, 180, int), a1);
+            t4 = t2;
+            if (t2 != 1) {
+                FUN_0809466c(a0, (int)"SAIP_RemoveEvent: SAIPEvent_RemoveElem() failed.");
+                t4 = t2;
+            }
+        }
+    }
     return t4;
 }

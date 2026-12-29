@@ -16,10 +16,8 @@ void DsrPhase_2606(int a0)
     FUN_08113748_v(a0);
     FUN_08113498_v(a0);
     t3 = F(a0, 80, int);
-    if ((F(a0, 80, int) == 0))
-        goto L2;
+    if (F(a0, 80, int) == 0)
+        return;
     FUN_08049454_v(t3);
     F(a0, 80, int) = 0;
-L2:
-    ;
 }

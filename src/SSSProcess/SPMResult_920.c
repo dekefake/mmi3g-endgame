@@ -9,16 +9,15 @@ int SPMResult_920(void)
 {
     int t1;
     t1 = internStarRec_PAL_malloc(28);
-    if ((t1 == 0))
-        goto L2;
-    F(t1, 4, int) = -1;
-    F(t1, 24, int) = 0;
-    F(t1, 0, int) = 0;
-    F(t1, 16, int) = 0;
-    F(t1, 20, int) = 0;
-    F(t1, 8, int) = 0;
-    F(t1, 12, int) = 0;
-L2:
+    if (t1 != 0) {
+        F(t1, 4, int) = -1;
+        F(t1, 24, int) = 0;
+        F(t1, 0, int) = 0;
+        F(t1, 16, int) = 0;
+        F(t1, 20, int) = 0;
+        F(t1, 8, int) = 0;
+        F(t1, 12, int) = 0;
+    }
     return t1;
 }
 
@@ -28,11 +27,10 @@ int SPMResult_921(int a0)
 {
     int t1;
     t1 = internStarRec_PAL_malloc(12);
-    if ((t1 == 0))
-        goto L2;
-    F(t1, 0, int) = a0;
-    F(t1, 4, int) = 0;
-    F(t1, 8, int) = 0;
-L2:
+    if (t1 != 0) {
+        F(t1, 0, int) = a0;
+        F(t1, 4, int) = 0;
+        F(t1, 8, int) = 0;
+    }
     return t1;
 }

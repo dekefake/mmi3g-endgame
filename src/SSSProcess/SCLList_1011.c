@@ -12,16 +12,15 @@ int SCLList_1011(int a0, int a1)
     int t1, t3, t4, t8;
     t8 = 1;
     t1 = ((a0 == 0) | (a1 == 0));
-    if (!(((a0 == 0) | (a1 == 0)) == 0))
-        goto L3;
-    t3 = StarRec_PAL_strlen(a1);
-    if ((t3 == 0))
-        goto L3;
-    t4 = internStarRec_PAL_calloc((t3 + 1), 1);
-    F(a0, 36, int) = t4;
-    if (!(t4 == 0))
-        goto L4;
-L3:
+    if (((a0 == 0) | (a1 == 0)) == 0) {
+        t3 = StarRec_PAL_strlen(a1);
+        if (t3 != 0) {
+            t4 = internStarRec_PAL_calloc((t3 + 1), 1);
+            F(a0, 36, int) = t4;
+            if (t4 != 0)
+                goto L4;
+        }
+    }
     t8 = 0;
     goto L5;
 L4:
@@ -39,16 +38,15 @@ int SCLList_1012(int a0, int a1)
     int t1, t3, t4, t8;
     t8 = 1;
     t1 = ((a0 == 0) | (a1 == 0));
-    if (!(((a0 == 0) | (a1 == 0)) == 0))
-        goto L3;
-    t3 = StarRec_PAL_strlen(a1);
-    if ((t3 == 0))
-        goto L3;
-    t4 = internStarRec_PAL_calloc((t3 + 1), 1);
-    F(a0, 44, int) = t4;
-    if (!(t4 == 0))
-        goto L4;
-L3:
+    if (((a0 == 0) | (a1 == 0)) == 0) {
+        t3 = StarRec_PAL_strlen(a1);
+        if (t3 != 0) {
+            t4 = internStarRec_PAL_calloc((t3 + 1), 1);
+            F(a0, 44, int) = t4;
+            if (t4 != 0)
+                goto L4;
+        }
+    }
     t8 = 0;
     goto L5;
 L4:
@@ -66,16 +64,15 @@ int SCLList_1013(int a0, int a1)
     int t1, t3, t4, t8;
     t8 = 1;
     t1 = ((a0 == 0) | (a1 == 0));
-    if (!(((a0 == 0) | (a1 == 0)) == 0))
-        goto L3;
-    t3 = StarRec_PAL_strlen(a1);
-    if ((t3 == 0))
-        goto L3;
-    t4 = internStarRec_PAL_calloc((t3 + 1), 1);
-    F(a0, 40, int) = t4;
-    if (!(t4 == 0))
-        goto L4;
-L3:
+    if (((a0 == 0) | (a1 == 0)) == 0) {
+        t3 = StarRec_PAL_strlen(a1);
+        if (t3 != 0) {
+            t4 = internStarRec_PAL_calloc((t3 + 1), 1);
+            F(a0, 40, int) = t4;
+            if (t4 != 0)
+                goto L4;
+        }
+    }
     t8 = 0;
     goto L5;
 L4:
@@ -93,18 +90,17 @@ int SCLList_1014(int a0, int a1)
     int t1, t2, t6;
     t6 = 1;
     t6 = 1;
-    if ((a0 == 0))
-        goto L4;
-    if ((a1 == 0))
-        goto L6;
-    t1 = StarRec_PAL_strlen(a1);
-    if ((t1 == 0))
-        goto L4;
-    t2 = internStarRec_PAL_calloc((t1 + 1), 1);
-    F(a0, 52, int) = t2;
-    if (!(t2 == 0))
-        goto L5;
-L4:
+    if (a0 != 0) {
+        if (a1 == 0)
+            goto L6;
+        t1 = StarRec_PAL_strlen(a1);
+        if (t1 != 0) {
+            t2 = internStarRec_PAL_calloc((t1 + 1), 1);
+            F(a0, 52, int) = t2;
+            if (t2 != 0)
+                goto L5;
+        }
+    }
     t6 = 0;
     goto L7;
 L5:

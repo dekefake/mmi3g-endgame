@@ -9,14 +9,14 @@ int SCLList_961(int a0) __asm__("FUN_08082358");
 int SCLList_961(int a0)
 {
     int t2, t4, t5, t6, t7;
-    if ((a0 == 0)) {
+    if (a0 == 0) {
         t7 = 0;
-        goto L3;
+        return t7;
     }
     t2 = StarRec_PAL_MutexWait(F(a0, 0, int));
-    if (!(t2 == 0)) {
+    if (t2 != 0) {
         t7 = 0;
-        goto L3;
+        return t7;
     }
     F(a0, 24, int) = t2;
     t4 = F(a0, 0, int);
@@ -24,7 +24,6 @@ int SCLList_961(int a0)
     t5 = StarRec_PAL_MutexSignal(t4);
     t6 = (t5 == 0);
     t7 = t6;
-L3:
     return t7;
 }
 
@@ -33,20 +32,19 @@ int SCLList_962(int a0) __asm__("FUN_08082398");
 int SCLList_962(int a0)
 {
     int t2, t4, t5, t6;
-    if ((a0 == 0)) {
+    if (a0 == 0) {
         t6 = 0;
-        goto L3;
+        return t6;
     }
     t2 = StarRec_PAL_MutexWait(F(a0, 0, int));
-    if (!(t2 == 0)) {
+    if (t2 != 0) {
         t6 = 0;
-        goto L3;
+        return t6;
     }
     F(a0, 20, int) = t2;
     F(a0, 24, int) = t2;
     t4 = StarRec_PAL_MutexSignal(F(a0, 0, int));
     t5 = (t4 == 0);
     t6 = t5;
-L3:
     return t6;
 }

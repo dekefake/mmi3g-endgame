@@ -12,16 +12,15 @@ int SCLList_1016(int a0, int a1)
     int t1, t3, t4, t8;
     t8 = 1;
     t1 = ((a0 == 0) | (a1 == 0));
-    if (!(((a0 == 0) | (a1 == 0)) == 0))
-        goto L3;
-    t3 = StarRec_PAL_strlen(a1);
-    if ((t3 == 0))
-        goto L3;
-    t4 = internStarRec_PAL_calloc((t3 + 1), 1);
-    F(a0, 56, int) = t4;
-    if (!(t4 == 0))
-        goto L4;
-L3:
+    if (((a0 == 0) | (a1 == 0)) == 0) {
+        t3 = StarRec_PAL_strlen(a1);
+        if (t3 != 0) {
+            t4 = internStarRec_PAL_calloc((t3 + 1), 1);
+            F(a0, 56, int) = t4;
+            if (t4 != 0)
+                goto L4;
+        }
+    }
     t8 = 0;
     goto L5;
 L4:

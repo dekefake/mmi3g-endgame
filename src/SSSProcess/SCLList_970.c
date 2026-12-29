@@ -7,11 +7,10 @@ int SCLList_970(int a0, int a1)
 {
     int t4;
     t4 = 1;
-    if (!(((a0 == 0) | (a1 == 0)) == 0))
-        goto L2;
-    if ((a1 >= 0))
-        goto L3;
-L2:
+    if (((a0 == 0) | (a1 == 0)) == 0) {
+        if (a1 >= 0)
+            goto L3;
+    }
     t4 = 0;
     goto L4;
 L3:

@@ -67,54 +67,52 @@ int DsrF_FinishModel(int handle, int *similar)
     int err;
     int ret = DsrF_CheckState(handle, DSR_ANY_STATE);
 
-    if (ret != 0)
-        goto done;
-    if (similar == 0) {
+    if (ret == 0) {
+        if (similar == 0) {
+            dsr = &DSR_handles[handle];
+            StarRec_PAL_strcpy((*dsr)->message, "error: invalid pointer");
+            DsrParam_MutexSignal((*dsr)->mutex);
+            return 21;
+        }
+        *similar = -1;
         dsr = &DSR_handles[handle];
-        StarRec_PAL_strcpy((*dsr)->message, "error: invalid pointer");
-        DsrParam_MutexSignal((*dsr)->mutex);
-        return 21;
-    }
-    *similar = -1;
-    dsr = &DSR_handles[handle];
-    index = (*dsr)->config->model;
-    type = (*dsr)->config->modelType;
-    if (index < 0 || type < 0) {
-        DsrF_ReportState(handle);
-        DsrParam_MutexSignal((*dsr)->mutex);
-        return 2;
-    }
-    srec = (*dsr)->srec;
-    if (type == 5) {
-        if ((*dsr)->state != 13) {
+        index = (*dsr)->config->model;
+        type = (*dsr)->config->modelType;
+        if (index < 0 || type < 0) {
             DsrF_ReportState(handle);
             DsrParam_MutexSignal((*dsr)->mutex);
             return 2;
         }
-        ret = DsrF_FinishWords(srec, index, (*dsr)->config->modelValue, similar, (*dsr)->message, 513);
-        ((struct DsrSrec *)srec)->f608 = 0;
-    } else if (type == 7 || type == 11) {
-        if ((*dsr)->state != 15) {
-            DsrF_ReportState(handle);
-            ret = 2;
-        } else {
-            err = Srec_FinishNet(srec, 0, index);
-            if (err != 0) {
-                ret = 21;
-                if (err == -5) {
-                    ret = 9;
-                    StarRec_PAL_strcpy((*dsr)->message, "error: not enough memory");
+        srec = (*dsr)->srec;
+        if (type == 5) {
+            if ((*dsr)->state != 13) {
+                DsrF_ReportState(handle);
+                DsrParam_MutexSignal((*dsr)->mutex);
+                return 2;
+            }
+            ret = DsrF_FinishWords(srec, index, (*dsr)->config->modelValue, similar, (*dsr)->message, 513);
+            ((struct DsrSrec *)srec)->f608 = 0;
+        } else if (type == 7 || type == 11) {
+            if ((*dsr)->state != 15) {
+                DsrF_ReportState(handle);
+                ret = 2;
+            } else {
+                err = Srec_FinishNet(srec, 0, index);
+                if (err != 0) {
+                    ret = 21;
+                    if (err == -5) {
+                        ret = 9;
+                        StarRec_PAL_strcpy((*dsr)->message, "error: not enough memory");
+                    }
                 }
             }
         }
+        config = DSR_handles[handle]->config;
+        config->model = -1;
+        config->modelType = -1;
+        config->modelValue = -1;
+        DSR_handles[handle]->state = 4;
+        DsrParam_MutexSignal(DSR_handles[handle]->mutex);
     }
-    config = DSR_handles[handle]->config;
-    config->model = -1;
-    config->modelType = -1;
-    config->modelValue = -1;
-    DSR_handles[handle]->state = 4;
-    DsrParam_MutexSignal(DSR_handles[handle]->mutex);
-
-done:
     return ret;
 }

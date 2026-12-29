@@ -8,21 +8,19 @@ int SSDsr_2147(int a0, int a1, int a2) __asm__("FUN_080f2750");
 int SSDsr_2147(int a0, int a1, int a2)
 {
     int t4, t5, t6;
-    if (!(((a0 == 0) | (a2 == 0)) == 0))
-        goto L2;
-    if (!(a1 == 0))
-        goto L3;
-L2:
+    if (((a0 == 0) | (a2 == 0)) == 0) {
+        if (a1 != 0)
+            goto L3;
+    }
     t6 = 0;
-    goto L5;
+    return t6;
 L3:
-    if (!(F(a0, 12, int) == 1)) {
+    if (F(a0, 12, int) != 1) {
         t6 = 0;
-        goto L5;
+        return t6;
     }
     t4 = StarRec_BStrWriteInt8Array(F(a0, 4, int), a2, a1);
     t5 = (t4 == 0);
     t6 = t5;
-L5:
     return t6;
 }

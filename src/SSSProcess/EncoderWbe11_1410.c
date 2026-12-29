@@ -8,10 +8,9 @@ int EncoderWbe11_1410(int a0) __asm__("FUN_080a4a08");
 
 int EncoderWbe11_1410(int a0)
 {
-    if ((a0 == 0))
-        goto L2;
-    FUN_08049454_v(F(a0, 0, int));
-    F(a0, 0, int) = 0;
-L2:
+    if (a0 != 0) {
+        FUN_08049454_v(F(a0, 0, int));
+        F(a0, 0, int) = 0;
+    }
     return 0;
 }

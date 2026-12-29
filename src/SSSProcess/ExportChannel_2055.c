@@ -9,11 +9,10 @@ int ExportChannel_2055(int a0, int a1)
 {
     int t1, t2;
     t1 = FUN_080e5abc(a0, a1);
-    if ((t1 == 15)) {
+    if (t1 == 15) {
         t2 = 13;
-        goto L2;
+        return t2;
     }
     t2 = t1;
-L2:
     return t2;
 }

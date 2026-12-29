@@ -45,24 +45,19 @@ int Srec_137(int v0, int v4, int v8, int v12, int v72, int v76)
             ((struct o4660_l *)v0)->f = 1;
             return v4;
         }
-        if (((struct o4632_l *)v0)->f == v72) {
+        if (((struct o4632_l *)v0)->f == v72)
             v48 = 1;
-        }
-    } else {
-        if (((struct o8_l *)v56)->f > v52) {
-            ((struct o8_l *)v56)->f = v52;
-            ((struct o4_l *)v56)->f = v8;
-            v48 = 1;
-        }
+    } else if (((struct o8_l *)v56)->f > v52) {
+        ((struct o8_l *)v56)->f = v52;
+        ((struct o4_l *)v56)->f = v8;
+        v48 = 1;
     }
     if (v48 != 0) {
         v32 = 0;
-L80c3d8c:
-        if ((*(int *)(v24 + 20) + 1) > v32) {
+        while ((*(int *)(v24 + 20) + 1) > v32) {
             *(char *)(((struct o4636_l *)v0)->f + v32) = *(char *)(v72 + v32);
             *(int *)(int)((int *)((struct o4644_l *)v0)->f + v32) = *(int *)(int)((int *)v76 + v32);
             v32 = (v32 + 1);
-            goto L80c3d8c;
         }
     }
     v44 = 1;
@@ -78,21 +73,16 @@ L80c3d8c:
             ((struct o4_l *)v4)->f = v8;
             v4 = (v4 + 12);
         }
-    } else {
-        if (((struct o8_l *)v56)->f > v52) {
-            if (*(unsigned char *)v72 != 0) {
-                ((struct o8_l *)v56)->f = v52;
-                ((struct o4_l *)v56)->f = v8;
-                goto L80c3eae;
-            }
+    } else if (((struct o8_l *)v56)->f > v52) {
+        if (*(unsigned char *)v72 != 0) {
+            ((struct o8_l *)v56)->f = v52;
+            ((struct o4_l *)v56)->f = v8;
+        } else
             ((struct o8_l *)v56)->f = 65536;
-        }
     }
-L80c3eae:
     v36 = (*(int *)(v24 + 20) + 1);
     v32 = 1;
-L80c3ebc:
-    if (v32 < v36) {
+    while (v32 < v36) {
         v44 = *(int *)v28;
         v8 = *(int *)(int)((int *)v76 + v32);
         v52 = ((*(int *)(int)((int *)((struct o4592_l *)v0)->f + v8) + v12) + ((struct o4_l *)v28)->f);
@@ -105,20 +95,15 @@ L80c3ebc:
                 ((struct o4_l *)v4)->f = v8;
                 v4 = (v4 + 12);
             }
-        } else {
-            if (((struct o8_l *)v56)->f > v52) {
-                if (*(unsigned char *)(v72 + v32) != 0) {
-                    ((struct o8_l *)v56)->f = v52;
-                    ((struct o4_l *)v56)->f = v8;
-                    goto L80c3f80;
-                }
+        } else if (((struct o8_l *)v56)->f > v52) {
+            if (*(unsigned char *)(v72 + v32) != 0) {
+                ((struct o8_l *)v56)->f = v52;
+                ((struct o4_l *)v56)->f = v8;
+            } else
                 ((struct o8_l *)v56)->f = 65536;
-            }
         }
-L80c3f80:
         v32 = (v32 + 1);
         v28 = (v28 + 8);
-        goto L80c3ebc;
     }
     return v4;
 }

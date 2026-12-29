@@ -10,10 +10,8 @@ void SAIPDevCBData_2375(int a0)
 {
     int t1;
     t1 = F(a0, 0, int);
-    if ((F(a0, 0, int) == 0))
-        goto L2;
+    if (F(a0, 0, int) == 0)
+        return;
     FUN_08049454_v(t1);
     F(a0, 0, int) = 0;
-L2:
-    ;
 }

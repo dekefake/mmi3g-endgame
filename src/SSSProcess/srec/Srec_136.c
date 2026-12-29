@@ -36,11 +36,9 @@ void Srec_136(int v0, int v4, int v8, int v12, int v56)
     }
     if (v8 == 1) {
         v16 = 0;
-L80c3c28:
-        if (((struct o28_l *)(v28 + 188))->f > v16) {
+        while (((struct o28_l *)(v28 + 188))->f > v16) {
             FUN_080c383c(v0, v4, v44, v24, ((struct o16_l *)(int)((struct s20 *)v32 + *(int *)(int)((int *)v36 + v16)))->f, ((struct o16_l *)((int)((struct s20 *)v32 + *(int *)(int)((int *)v36 + v16)) + 20))->f, ((struct o36_l *)(v0 + 4604))->f, v12, v56);
             v16 = (v16 + 1);
-            goto L80c3c28;
         }
     }
 }

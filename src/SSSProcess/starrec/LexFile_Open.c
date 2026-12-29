@@ -123,28 +123,22 @@ static __inline__ unsigned short readData(int slot, struct LexTab *tab)
     tab->f36 = 0;
     tab->f36 = internStarRec_PAL_malloc(indexSize);
     tab->f40 = internStarRec_PAL_malloc(dataSize);
-    if (tab->f36 == 0 || tab->f40 == 0) {
+    if (tab->f36 == 0 || tab->f40 == 0)
         err = 20752;
-        goto fail;
-    }
-    if (indexSize != read_ni1(slot, tab->f36, indexSize)) {
+    else if (indexSize != read_ni1(slot, tab->f36, indexSize))
         err = 20741;
-        goto fail;
-    }
-    if (dataSize != read_ni1(slot, tab->f40, dataSize)) {
+    else if (dataSize != read_ni1(slot, tab->f40, dataSize))
         err = 20741;
-        goto fail;
+    else {
+        for (i = 0; i < indexSize; i++)
+            sum = (sum + ((unsigned char *)tab->f36)[i]) & 0xffff;
+        for (i = 0; i < dataSize; i++)
+            sum = (sum + ((unsigned char *)tab->f40)[i]) & 0xffff;
+        if (sum != tab->f0[7])
+            err = 20868;
+        else
+            return 0;
     }
-    for (i = 0; i < indexSize; i++)
-        sum = (sum + ((unsigned char *)tab->f36)[i]) & 0xffff;
-    for (i = 0; i < dataSize; i++)
-        sum = (sum + ((unsigned char *)tab->f40)[i]) & 0xffff;
-    if (sum != tab->f0[7]) {
-        err = 20868;
-        goto fail;
-    }
-    return 0;
-fail:
     LexTab_Free(tab);
     return err;
 }

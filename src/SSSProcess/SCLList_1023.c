@@ -8,18 +8,14 @@ int SCLList_1023(int a0, int a1)
     int t3, t5;
     t5 = 1;
     t5 = 1;
-    if ((((a0 == 0) | (a1 == 0)) == 0))
-        goto L2;
-    t5 = 0;
-    goto L5;
-L2:
-    t3 = F(a0, 20, int);
-    if (!(F(a0, 20, int) == 0))
-        goto L4;
-    F(a1, 0, int) = t3;
-    goto L5;
-L4:
-    F(a1, 0, int) = 1;
-L5:
+    if (a0 == 0 || a1 == 0)
+        t5 = 0;
+    else {
+        t3 = F(a0, 20, int);
+        if (F(a0, 20, int) == 0)
+            F(a1, 0, int) = t3;
+        else
+            F(a1, 0, int) = 1;
+    }
     return t5;
 }

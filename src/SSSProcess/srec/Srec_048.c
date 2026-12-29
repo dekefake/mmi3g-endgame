@@ -43,27 +43,20 @@ int Srec_048(int v0, int v4, int v8, int v12)
     v16 = 66051;
     v20 = 50462976;
     v40 = 0;
-    if (StarRec_PAL_memcmp(v0, v4, 4) != 0) {
+    if (StarRec_PAL_memcmp(v0, v4, 4) != 0)
         v40 = -1;
-    }
-    if ((v40 == 0) && (StarRec_PAL_memcmp((v0 + 4), (v4 + 4), 4) > 0)) {
+    if ((v40 == 0) && (StarRec_PAL_memcmp((v0 + 4), (v4 + 4), 4) > 0))
         v40 = -2;
-    }
-    if ((v40 == 0) && (StarRec_PAL_memcmp((v0 + 8), (int)"\r\n\r\n", 4) != 0)) {
+    if ((v40 == 0) && (StarRec_PAL_memcmp((v0 + 8), (int)"\r\n\r\n", 4) != 0))
         v40 = -3;
-    }
     if (v40 == 0) {
-        if (StarRec_PAL_memcmp((v0 + 12), (int)&v16, 4) == 0) {
+        if (StarRec_PAL_memcmp((v0 + 12), (int)&v16, 4) == 0)
             *(int *)v12 = 1;
-            goto L80b9464;
-        }
-        if (StarRec_PAL_memcmp((v0 + 12), (int)&v20, 4) == 0) {
+        else if (StarRec_PAL_memcmp((v0 + 12), (int)&v20, 4) == 0)
             *(int *)v12 = 0;
-            goto L80b9464;
-        }
-        v40 = -3;
+        else
+            v40 = -3;
     }
-L80b9464:
     if (v40 == 0) {
         v36 = FUN_080b3308((v0 + 16));
         *(int *)v8 = v36;
@@ -72,15 +65,12 @@ L80b9464:
             v28 = 0;
             v0 = (v0 + 24);
             v32 = 0;
-L80b94a0:
-            if (v32 < v36) {
+            while (v32 < v36) {
                 v28 = ((int)(unsigned char)*(char *)(v0 + v32) + v28);
                 v32 = (v32 + 1);
-                goto L80b94a0;
             }
-            if (v24 != v28) {
+            if (v24 != v28)
                 v40 = -3;
-            }
         }
     }
     return v40;
@@ -170,19 +160,15 @@ int Srec_050(int v0, int v4, int v8)
     int v24;
     v12 = ((struct o64_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f;
     v16 = ((struct o80_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f;
-    if (((struct o8_l *)((v4 * 16) + v12))->f <= v8) {
-        if (*(int *)((v4 * 16) + v16) > v8) goto L80b97aa;
+    if (((struct o8_l *)((v4 * 16) + v12))->f > v8 || *(int *)((v4 * 16) + v16) <= v8)
+        v24 = -7;
+    else {
+        v20 = ((v8 - ((struct o8_l *)((v4 * 16) + v12))->f) + ((struct o12_l *)((v4 * 16) + v16))->f);
+        if (FUN_080c118c(*(unsigned char *)(((struct o44_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f + v20)) != 0)
+            v24 = -10;
+        else
+            v24 = -12;
     }
-    v24 = -7;
-    goto L80b97fc;
-L80b97aa:
-    v20 = ((v8 - ((struct o8_l *)((v4 * 16) + v12))->f) + ((struct o12_l *)((v4 * 16) + v16))->f);
-    if (FUN_080c118c(*(unsigned char *)(((struct o44_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f + v20)) != 0) {
-        v24 = -10;
-    } else {
-        v24 = -12;
-    }
-L80b97fc:
     return v24;
 }
 
@@ -194,16 +180,13 @@ int Srec_051(int v0, int v4, int v8, int v12)
     v16 = 0;
     v16 = FUN_080baf20(v0, v4, v8, v12);
     if (v16 != 0) {
-        if (v16 == -3) {
+        if (v16 == -3)
             v16 = -5;
-            goto L80b9856;
-        }
-        v16 = -30000;
+        else
+            v16 = -30000;
     }
-L80b9856:
-    if ((v16 == 0) && (*(int *)(int)((struct s28 *)((struct o72_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f + v4) != 0)) {
+    if ((v16 == 0) && (*(int *)(int)((struct s28 *)((struct o72_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f + v4) != 0))
         v16 = FUN_081014a0(*(int *)(int)((struct s28 *)((struct o72_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f + v4));
-    }
     if (v16 == 0) {
         FUN_08102262(((struct o40_l *)((struct o248_l *)v0)->f)->f, 1);
         v16 = FUN_080c6284((v0 + 272), ((struct o248_l *)v0)->f);

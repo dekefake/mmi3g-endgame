@@ -9,12 +9,11 @@ int STTS_2014(int a0)
 {
     int t3, t4;
     t4 = 0;
-    if ((a0 == 0))
-        goto L2;
-    t3 = SVOX_ResetAbort(F(a0, 0, int), F(a0, 4, int));
-    if ((t3 == 0))
-        goto L3;
-L2:
+    if (a0 != 0) {
+        t3 = SVOX_ResetAbort(F(a0, 0, int), F(a0, 4, int));
+        if (t3 == 0)
+            goto L3;
+    }
     t4 = 1;
 L3:
     return t4;

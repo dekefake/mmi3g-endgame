@@ -62,46 +62,44 @@ int Srec_138(int v0, int v4, int v8)
     v56 = (((struct o4572_l *)v0)->f * v8);
     v40 = 0;
 L80c4040:
-    if (((struct o4572_l *)v0)->f <= v40) goto L80c4420;
+    if (((struct o4572_l *)v0)->f <= v40)
+        goto L80c4420;
     v76 = *(int *)(int)((int *)((struct o4_l *)v16)->f + v40);
-    if (v76 == 0) goto L80c440a;
+    if (v76 == 0)
+        goto L80c440a;
     v80 = v76;
     if (v76 < 0) {
         v68 = FUN_080c1610(v76, v0);
         v80 = *(int *)(int)((struct s12 *)v84 + v68);
-    } else {
-        if (v80 > 1) {
-            v80 = *(int *)((char *)(int)((struct s12 *)v84 + v80) - 24);
-        }
-    }
+    } else if (v80 > 1)
+        v80 = *(int *)((char *)(int)((struct s12 *)v84 + v80) - 24);
     v60 = *(int *)((v80 * 8) + v36);
     v64 = *(unsigned char *)(v24 + v60);
     v52 = *(int *)(int)((int *)((struct o8_l *)v16)->f + v40);
-L80c412e:
-    if (v64 != 1) goto L80c4228;
-    v76 = *(int *)(int)((int *)((struct o4_l *)v12)->f + v52);
-    v80 = v76;
-    if (v76 < 0) {
-        v68 = FUN_080c1610(v76, v0);
-        v80 = *(int *)(int)((struct s12 *)v84 + v68);
-    } else {
-        if (v80 > 1) {
+    for (;;) {
+        if (v64 != 1)
+            break;
+        v76 = *(int *)(int)((int *)((struct o4_l *)v12)->f + v52);
+        v80 = v76;
+        if (v76 < 0) {
+            v68 = FUN_080c1610(v76, v0);
+            v80 = *(int *)(int)((struct s12 *)v84 + v68);
+        } else if (v80 > 1)
             v80 = *(int *)((char *)(int)((struct s12 *)v84 + v80) - 24);
-        }
+        v60 = *(int *)((v80 * 8) + v36);
+        *(int *)((int)&v64) = v60 >= 0 ? (int)(unsigned char)*(char *)(v24 + v60) : 4;
+        v52 = *(int *)(int)((int *)((struct o8_l *)v12)->f + v52);
     }
-    v60 = *(int *)((v80 * 8) + v36);
-    *(int *)((int)&v64) = v60 >= 0 ? (int)(unsigned char)*(char *)(v24 + v60) : 4;
-    v52 = *(int *)(int)((int *)((struct o8_l *)v12)->f + v52);
-    goto L80c412e;
-L80c4228:
-    if (v76 >= 0) goto L80c4366;
+    if (v76 >= 0)
+        goto L80c4366;
     v100 = ((*(int *)((struct o48_l *)v0)->f + (v76 * -8)) + -8);
     v104 = ((struct o4_l *)v100)->f;
     v108 = *(int *)v100;
     v112 = 0;
 L80c4276:
     if ((unsigned)((struct o4_l *)v104)->f > (unsigned)v112) {
-        if (v108 == -1) goto L80c440a;
+        if (v108 == -1)
+            goto L80c440a;
         if (bitarray_tst(v104, v112) != 0) {
             v88 = ((struct o4_l *)((*(int *)(int)((struct s12 *)v84 + v108) * 8) + v36))->f;
             v96 = ((struct o4_l *)(int)((struct s12 *)v84 + v108))->f;
@@ -132,8 +130,7 @@ L80c4420:
     v52 = (((struct o4572_l *)v0)->f * v8);
     if (v8 > 0) {
         v40 = 0;
-L80c444c:
-        if (((struct o4572_l *)v0)->f > v40) {
+        while (((struct o4572_l *)v0)->f > v40) {
             *(int *)(int)((int *)(*(int *)v12) + v52) = *(int *)(int)((int *)(*(int *)v16) + v40);
             *(int *)(int)((int *)((struct o8_l *)v12)->f + v52) = *(int *)(int)((int *)((struct o8_l *)v16)->f + v40);
             *(int *)(int)((int *)((struct o4_l *)v12)->f + v52) = *(int *)(int)((int *)((struct o4_l *)v16)->f + v40);
@@ -142,7 +139,6 @@ L80c444c:
             *(int *)(int)((int *)((struct o4_l *)v16)->f + v40) = 0;
             v40 = (v40 + 1);
             v52 = (v52 + 1);
-            goto L80c444c;
         }
     }
     v52 = (((struct o4572_l *)v0)->f * v8);

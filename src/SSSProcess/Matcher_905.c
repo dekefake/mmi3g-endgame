@@ -8,13 +8,12 @@ int Matcher_905(int a0, int a1) __asm__("FUN_0807f968");
 int Matcher_905(int a0, int a1)
 {
     int t3, t4, t5;
-    if (!(((a0 == 0) | (a1 == 0)) == 0)) {
+    if (a0 == 0 || a1 == 0) {
         t5 = 0;
-        goto L2;
+        return t5;
     }
     t3 = GCFCreator_Create();
     t4 = (t3 == 0);
     t5 = t4;
-L2:
     return t5;
 }

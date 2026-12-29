@@ -9,12 +9,11 @@ int STTS_2010(int a0, int a1)
 {
     int t5, t6;
     t6 = 0;
-    if (!(((a0 == 0) | (a1 == 0)) == 0))
-        goto L2;
-    t5 = SVOX_GetSynthModifInt(F(a0, 0, int), F(a0, 4, int), 0, a1);
-    if ((t5 == 0))
-        goto L3;
-L2:
+    if (((a0 == 0) | (a1 == 0)) == 0) {
+        t5 = SVOX_GetSynthModifInt(F(a0, 0, int), F(a0, 4, int), 0, a1);
+        if (t5 == 0)
+            goto L3;
+    }
     t6 = 1;
 L3:
     return t6;
@@ -26,12 +25,11 @@ int STTS_2011(int a0, int a1)
 {
     int t5, t6;
     t6 = 0;
-    if (!(((a0 == 0) | (a1 == 0)) == 0))
-        goto L2;
-    t5 = SVOX_GetSynthModifInt(F(a0, 0, int), F(a0, 4, int), 2, a1);
-    if ((t5 == 0))
-        goto L3;
-L2:
+    if (((a0 == 0) | (a1 == 0)) == 0) {
+        t5 = SVOX_GetSynthModifInt(F(a0, 0, int), F(a0, 4, int), 2, a1);
+        if (t5 == 0)
+            goto L3;
+    }
     t6 = 1;
 L3:
     return t6;
@@ -43,12 +41,11 @@ int STTS_2012(int a0, int a1)
 {
     int t5, t6;
     t6 = 0;
-    if (!(((a0 == 0) | (a1 == 0)) == 0))
-        goto L2;
-    t5 = SVOX_GetSynthModifInt(F(a0, 0, int), F(a0, 4, int), 1, a1);
-    if ((t5 == 0))
-        goto L3;
-L2:
+    if (((a0 == 0) | (a1 == 0)) == 0) {
+        t5 = SVOX_GetSynthModifInt(F(a0, 0, int), F(a0, 4, int), 1, a1);
+        if (t5 == 0)
+            goto L3;
+    }
     t6 = 1;
 L3:
     return t6;

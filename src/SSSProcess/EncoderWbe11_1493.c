@@ -17,11 +17,10 @@ int EncoderWbe11_1494(int a0, int a1)
 {
     int t1, t2;
     t1 = FUN_080a7278(a0, a1);
-    if ((t1 == 0)) {
+    if (t1 == 0) {
         t2 = 0;
-        goto L2;
+        return t2;
     }
     t2 = t1;
-L2:
     return t2;
 }

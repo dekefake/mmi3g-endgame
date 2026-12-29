@@ -9,19 +9,17 @@ int SCLList_1136(int a0)
 {
     int t1, t2, t3;
     t3 = 0;
-    if (!(a0 == 0))
-        goto L2;
-    t3 = 3;
-    goto L5;
-L2:
-    t1 = F(a0, 12, int);
-    if ((F(a0, 12, int) == 0))
-        goto L4;
-    F(a0, 64, int) = 0;
-    t2 = StarRec_PAL_AudioOut_EndOfStream(t1);
-    if ((t2 == 0))
+    if (a0 == 0) {
+        t3 = 3;
         goto L5;
-L4:
+    }
+    t1 = F(a0, 12, int);
+    if (F(a0, 12, int) != 0) {
+        F(a0, 64, int) = 0;
+        t2 = StarRec_PAL_AudioOut_EndOfStream(t1);
+        if (t2 == 0)
+            goto L5;
+    }
     t3 = 7;
 L5:
     return t3;

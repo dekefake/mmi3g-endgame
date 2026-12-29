@@ -9,18 +9,14 @@ void DsrPhase_2604(int a0) __asm__("FUN_0810f5fc");
 void DsrPhase_2604(int a0)
 {
     int t1, t3;
-    if ((a0 == 0))
-        goto L5;
+    if (a0 == 0)
+        return;
     t1 = F(a0, 104, int);
-    if ((F(a0, 104, int) == 0))
-        goto L3;
-    FUN_0804a200_v(t1);
-L3:
+    if (F(a0, 104, int) != 0)
+        FUN_0804a200_v(t1);
     t3 = F(a0, 100, int);
-    if ((F(a0, 100, int) == 0))
-        goto L5;
+    if (F(a0, 100, int) == 0)
+        return;
     FUN_0804a200_v(t3);
     return;
-L5:
-    ;
 }
