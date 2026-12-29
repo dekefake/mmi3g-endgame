@@ -8,7 +8,7 @@ the stock file; both firmwares have the same file but for the load address.
 | Part | Source | Compiler |
 |---|---|---|
 | Harman/Temic code | `src/PSSBSSProcess/*.c`, grouped into the original's objects by `objects.txt` (`tools/regroup.py --function-sections`) | GCC 3.4.4 `-Os -fno-gcse -ffunction-sections`, a few files 3.3.5 (no `-gcc=`) |
-| SQLite 3.3.7, two runs of objects between the Harman ones (`legacy`..`where`, `analyze`..`date`) | GitHub tag `version-3.3.7`; `opcodes.[ch]` from the 3.3.7 source zip (no awk reproduces their numbering) | GCC 3.4.4 `-Os -fno-gcse -ffunction-sections -fdata-sections`, gas `--no-pad-data-sections` |
+| SQLite 3.3.7, two runs of objects between the Harman ones (`legacy`..`where`, `analyze`..`date`) | GitHub tag `version-3.3.7`; `opcodes.[ch]` from the 3.3.7 source zip (no awk reproduces their numbering) | GCC 3.4.4 `-Os -fno-gcse -ffunction-sections -fdata-sections` |
 | io-char | `io-char/` | QNX GCC 2.95.3 `-O -fno-delayed-branch` |
 | libpm, libps | `libpm/`, `libps/` | qnx-nto GCC 2.95.3 `-O -fno-function-cse` |
 | libc's `_salloc.c`, `slog.c`, behind `libc.so.2` | `libc/` (openQNX 6.4.0) | GCC 2.95.3 `-O2 -fno-delayed-branch -msmallpools` |

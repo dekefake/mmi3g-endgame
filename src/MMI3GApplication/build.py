@@ -132,7 +132,7 @@ def libraries(b, at):
     names = " ".join("-D%s=FUN_%s" % tuple(at.text("%s FUN_%s" % tuple(w)).replace("FUN_", "").split())
                      for w in b.words(LAYOUT + ".jpegsyms"))
     zlib = patched(b, at, "zlib-1.2.3", [f + ".c" for f in ZLIB_FILES] + [f + ".h" for f in ZLIB_HEADERS],
-                   fetch("zlib-1.2.3", "zlib-1.2.3.tar.gz", ZLIB_SHA, *ZLIB), patch("zlib-1.2.3"))
+                   fetch("zlib-1.2.3", "zlib-1.2.3.tar.gz", ZLIB_SHA, *ZLIB))
     jpeg = patched(b, at, "jpeg-6b", [f + ".c" for g in JPEG_GROUPS for f in g] + [f + ".h" for f in JPEG_HEADERS] +
                    ["jconfig.doc"], fetch("jpeg-6b", "jpegsrc.v6b.tar.gz", JPEG_SHA, JPEG), patch("jpeg-6b"))
     png = patched(b, at, "libpng-1.2.5", [f + ".c" for g in PNG_GROUPS for f in g] + ["png.h", "pngconf.h"],

@@ -278,7 +278,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   -fno-delayed-branch -fno-unit-at-a-time` with `HAVE_GTHR_DEFAULT` and without weak gthreads.
   `eh_exception.o`'s `std::exception` members are linked but unnamed, and every reference to them goes to the
   Dinkumware `gccex` copies.
-- `$BINUTILS_2_17` links PSP3 executables (srv-drvflsh): no empty `.sbss` output section and no `_btext` export,
+- `$BINUTILS_2_17` (only its ld is built) links PSP3 executables (srv-drvflsh, vdev-flexgps) and srv-starter-ClientQNX's libsocket stub: no empty `.sbss` output section, hidden `_DYNAMIC`, and strong symbol sizes kept over later weak definitions,
   unlike 2.16.1, with otherwise the same layout.
 - gas 2.16.1 infers each object's ISA and can flag one `sh2a-nofpu-or-sh3-nommu` (code using `shld`/`shad`, output of
   `$GCC_2_95_3`), which ld 2.15 rejects as "File format not recognized": assemble with `--isa=sh3` (the merged
@@ -479,10 +479,8 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   (`gcc-3.4.4-sh-divsi3-i4-clobber-r0-r3.patch`); in `-m4a` code the call clobbers r0 and r1 only (`divsi3_i4_sh4a` in
   `gcc-3.4.4-sh4a-movua.patch`), so a value stays in r2/r3 across a signed division. 64-bit division calls
   `__udivdi3_i4`/`__divdi3_i4` as const library calls (`gcc-3.4.4-sh-divdi3-i4.patch`: a real call keeps the frame,
-  `LCT_CONST` lets values loaded from memory live across it). Arrays of bytes or unsigned values are emitted word
-  aligned without the code knowing (`gcc-3.4.4-varasm-array-align.patch`); the tables MMI3GApplication's zlib 1.2.3
-  and jpeg-6b keep at their own alignment are wrapped in a struct there (`src/MMI3GApplication/*.patch`). The other GCC 3.4.4 binaries are unchanged
-  by all three.
+  `LCT_CONST` lets values loaded from memory live across it). The other GCC 3.4.4 binaries are unchanged
+  by both.
 - `--gc-sections` with copy relocations needs `.dynbss` to be `SEC_LINKER_CREATED`
   (`binutils-2.16.1-sh-dynbss-linker-created.patch`); ld 2.17 would work but drops `_DYNAMIC` and gc'd-only imports
   from `.dynsym`. Code sections of `-ffunction-sections -fdata-sections` objects are nop-padded at their end, data
