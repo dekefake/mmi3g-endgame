@@ -479,39 +479,57 @@ static inline int32_t sbcenc_mul(int32_t a, int32_t b)
 	return t << 1;
 }
 
+static inline int32_t sbcenc_mul4(int32_t a, int32_t b, int32_t c, int32_t d, const int32_t *cosine)
+{
+	int32_t t = sbcenc_mul(a, cosine[1]);
+
+	t = _sadd(t, sbcenc_mul(b, cosine[3]));
+	t = _sadd(t, sbcenc_mul(c, cosine[9]));
+	return _sadd(t, sbcenc_mul(d, cosine[11]));
+}
+
 void sbcenc_matrix_8_subbands(struct sbc_encoder_state *state)
 {
 	int32_t *Y = state->Y;
-	int32_t a, b, c, d, even[4], odd[4];
+	int32_t *S = state->S;
+	int32_t a, b, c, d;
+	int32_t t0, t1, t2, t3, t4, t5;
+	int32_t even0, even1, even2, even3;
+	int32_t odd0, odd1, odd2, odd3;
 	int i;
-
-	a = _sadd(Y[0], Y[8]);
-	b = _sadd(Y[2], Y[6]);
-	c = sbcenc_mul(Y[4], sbc_cos_matrix_8[0][4]);
-	d = SUB(Y[10], Y[14]);
-
-	even[0] = _sadd(_sadd(c, sbcenc_mul(a, sbc_cos_matrix_8[0][0])),
-			_sadd(sbcenc_mul(b, sbc_cos_matrix_8[0][2]), sbcenc_mul(d, sbc_cos_matrix_8[0][10])));
-	even[1] = _sadd(SUB(c, sbcenc_mul(a, sbc_cos_matrix_8[0][0])),
-			SUB(sbcenc_mul(b, sbc_cos_matrix_8[0][10]), sbcenc_mul(d, sbc_cos_matrix_8[0][2])));
-	even[2] = SUB(SUB(c, sbcenc_mul(a, sbc_cos_matrix_8[0][0])),
-			SUB(sbcenc_mul(b, sbc_cos_matrix_8[0][10]), sbcenc_mul(d, sbc_cos_matrix_8[0][2])));
-	even[3] = SUB(_sadd(c, sbcenc_mul(a, sbc_cos_matrix_8[0][0])),
-			_sadd(sbcenc_mul(b, sbc_cos_matrix_8[0][2]), sbcenc_mul(d, sbc_cos_matrix_8[0][10])));
 
 	a = _sadd(Y[1], Y[7]);
 	b = _sadd(Y[3], Y[5]);
 	c = SUB(Y[9], Y[15]);
 	d = SUB(Y[11], Y[13]);
+	odd0 = sbcenc_mul4(a, b, c, d, sbc_cos_matrix_8[0]);
+	odd1 = sbcenc_mul4(a, b, c, d, sbc_cos_matrix_8[1]);
+	odd2 = sbcenc_mul4(a, b, c, d, sbc_cos_matrix_8[2]);
+	odd3 = sbcenc_mul4(a, b, c, d, sbc_cos_matrix_8[3]);
 
-	for (i = 0; i < 4; i++)
-		odd[i] = _sadd(_sadd(sbcenc_mul(a, sbc_cos_matrix_8[i][1]), sbcenc_mul(b, sbc_cos_matrix_8[i][3])),
-			       _sadd(sbcenc_mul(c, sbc_cos_matrix_8[i][9]), sbcenc_mul(d, sbc_cos_matrix_8[i][11])));
+	a = _sadd(Y[0], Y[8]);
+	b = _sadd(Y[2], Y[6]);
+	c = Y[4];
+	d = SUB(Y[10], Y[14]);
+	t0 = sbcenc_mul(c, sbc_cos_matrix_8[0][4]);
+	t1 = sbcenc_mul(a, sbc_cos_matrix_8[0][0]);
+	t2 = sbcenc_mul(b, sbc_cos_matrix_8[0][2]);
+	t3 = sbcenc_mul(d, sbc_cos_matrix_8[0][10]);
+	t4 = sbcenc_mul(b, sbc_cos_matrix_8[0][10]);
+	t5 = sbcenc_mul(d, sbc_cos_matrix_8[0][2]);
+	even0 = _sadd(_sadd(t0, t1), _sadd(t2, t3));
+	even1 = _sadd(SUB(t0, t1), SUB(t4, t5));
+	even2 = SUB(SUB(t0, t1), SUB(t4, t5));
+	even3 = SUB(_sadd(t0, t1), _sadd(t2, t3));
 
-	for (i = 0; i < 4; i++) {
-		state->S[i] = _sadd(even[i], odd[i]);
-		state->S[7 - i] = SUB(even[i], odd[i]);
-	}
+	S[0] = _sadd(even0, odd0);
+	S[7] = SUB(even0, odd0);
+	S[1] = _sadd(even1, odd1);
+	S[6] = SUB(even1, odd1);
+	S[2] = _sadd(even2, odd2);
+	S[5] = SUB(even2, odd2);
+	S[3] = _sadd(even3, odd3);
+	S[4] = SUB(even3, odd3);
 
 	for (i = 0; i < 16; i++)
 		Y[i] = 0;
@@ -519,29 +537,44 @@ void sbcenc_matrix_8_subbands(struct sbc_encoder_state *state)
 
 void sbcenc_matrix_4_subbands(struct sbc_encoder_state *state)
 {
-	int32_t t0, t1, t2, t3, t4, t5;
 	int32_t *Y = state->Y;
+	int32_t *S = state->S;
+	int32_t a, b, c, d;
+	int32_t t0, t1, t2, t3, t4, t5;
+	int32_t even0, even1, odd0, odd1;
+	int i;
 
-	t0 = sbcenc_mul(_sadd(Y[0], Y[4]), sbc_cos_matrix_4[0][0]);
-	t1 = sbcenc_mul(Y[2], sbc_cos_matrix_4[0][2]);
-	t2 = sbcenc_mul(_sadd(Y[1], Y[3]), sbc_cos_matrix_4[0][1]);
-	t3 = sbcenc_mul(SUB(Y[5], Y[7]), sbc_cos_matrix_4[0][5]);
-	t4 = sbcenc_mul(SUB(Y[5], Y[7]), sbc_cos_matrix_4[0][1]);
-	t5 = sbcenc_mul(_sadd(Y[1], Y[3]), sbc_cos_matrix_4[0][5]);
+	a = _sadd(Y[0], Y[4]);
+	b = _sadd(Y[1], Y[3]);
+	c = Y[2];
+	d = SUB(Y[5], Y[7]);
 
-	state->S[0] = _sadd(_sadd(t2, t3), _sadd(t1, t0));
-	state->S[1] = _sadd(SUB(t1, t0), SUB(t5, t4));
-	state->S[2] = SUB(SUB(t1, t0), SUB(t5, t4));
-	state->S[3] = SUB(_sadd(t0, t1), _sadd(t2, t3));
+	t1 = sbcenc_mul(c, sbc_cos_matrix_4[0][2]);
+	t2 = sbcenc_mul(b, sbc_cos_matrix_4[0][1]);
+	t0 = sbcenc_mul(a, sbc_cos_matrix_4[0][0]);
+	t3 = sbcenc_mul(d, sbc_cos_matrix_4[0][5]);
+	t4 = sbcenc_mul(d, sbc_cos_matrix_4[0][1]);
+	t5 = sbcenc_mul(b, sbc_cos_matrix_4[0][5]);
 
-	Y[0] = Y[1] = Y[2] = Y[3] = Y[4] = Y[5] = Y[6] = Y[7] = 0;
+	even0 = _sadd(t1, t0);
+	even1 = SUB(t1, t0);
+	odd0 = _sadd(t2, t3);
+	odd1 = SUB(t5, t4);
+
+	for (i = 0; i < 8; i++)
+		Y[i] = 0;
+
+	S[0] = _sadd(even0, odd0);
+	S[1] = _sadd(even1, odd1);
+	S[2] = SUB(even1, odd1);
+	S[3] = SUB(even0, odd0);
 }
 
 void sbcenc_analyze_4_subbands(struct sbc_encoder_state *state, struct sbc_frame *frame, int ch, int blk)
 {
 	int i;
 	int position;
-	int32_t *x = state->X[ch];
+	int32_t *x;
 	int32_t *y = state->Y;
 	const int32_t * restrict proto = sbc_proto_4;
 
@@ -549,14 +582,13 @@ void sbcenc_analyze_4_subbands(struct sbc_encoder_state *state, struct sbc_frame
 		state->position[ch] = 128;
 	position = state->position[ch];
 
-	x[position - 1] = frame->pcm_sample[ch][blk * 4 + 0];
-	x[position - 2] = frame->pcm_sample[ch][blk * 4 + 1];
-	x[position - 3] = frame->pcm_sample[ch][blk * 4 + 2];
-	x[position - 4] = frame->pcm_sample[ch][blk * 4 + 3];
+	for (i = 0; i < 4; i++)
+		state->X[ch][position - 1 - i] = frame->pcm_sample[ch][blk * 4 + i];
 
 	position -= 4;
 	state->position[ch] = position;
 
+	x = state->X[ch];
 	for (i = 0; i < 40; i++)
 		y[_extu(i, 29, 29)] = _sadd(y[_extu(i, 29, 29)], _mpylir(x[_extu(position + i, 25, 25)], proto[i]) >> 1);
 
@@ -570,7 +602,7 @@ void sbcenc_analyze_8_subbands(struct sbc_encoder_state *state, struct sbc_frame
 {
 	int i;
 	int position;
-	int32_t *x = state->X[ch];
+	int32_t *x;
 	int32_t *y = state->Y;
 	const int32_t * restrict proto = sbc_proto_8;
 
@@ -578,18 +610,13 @@ void sbcenc_analyze_8_subbands(struct sbc_encoder_state *state, struct sbc_frame
 		state->position[ch] = 128;
 	position = state->position[ch];
 
-	x[position - 1] = frame->pcm_sample[ch][blk * 8 + 0];
-	x[position - 2] = frame->pcm_sample[ch][blk * 8 + 1];
-	x[position - 3] = frame->pcm_sample[ch][blk * 8 + 2];
-	x[position - 4] = frame->pcm_sample[ch][blk * 8 + 3];
-	x[position - 5] = frame->pcm_sample[ch][blk * 8 + 4];
-	x[position - 6] = frame->pcm_sample[ch][blk * 8 + 5];
-	x[position - 7] = frame->pcm_sample[ch][blk * 8 + 6];
-	x[position - 8] = frame->pcm_sample[ch][blk * 8 + 7];
+	for (i = 0; i < 8; i++)
+		state->X[ch][position - 1 - i] = frame->pcm_sample[ch][blk * 8 + i];
 
 	position -= 8;
 	state->position[ch] = position;
 
+	x = state->X[ch];
 	for (i = 0; i < 80; i++)
 		y[_extu(i, 28, 28)] = _sadd(y[_extu(i, 28, 28)], _mpylir(x[_extu(position + i, 25, 25)], proto[i]) >> 1);
 
