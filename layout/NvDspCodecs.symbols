@@ -438,6 +438,7 @@
 807d41a0 memset
 807d42a0 TIMER_reset
 807d43a0 _search_fp
+807d44a0 fn_807d44a0
 807d45a0 HOSTunlink
 807d46a0 _fixflli
 807d47a0 _divi
@@ -605,6 +606,7 @@
 807d9c60 clamped_norm
 8081bf20 mcasp_md_fxns
 8081c4f8 mcbsp_md_fxns
+8081cf84 mcasp_codec_md_fxns
 80894730 ac_low_motion_intra_vlc_stages
 80895560 ac_low_motion_inter_vlc_stages
 8089a4f0 ac_high_motion_intra_vlc_stages

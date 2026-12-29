@@ -1,4 +1,0 @@
-const unsigned int mcasp_codec_config_1[8] = {
-    0xffffffff, 0x000080f0, 0x00000410, 0x00000000,
-    0x00000000, 0x0000003f, 0x00000000, 0x00000000,
-};
