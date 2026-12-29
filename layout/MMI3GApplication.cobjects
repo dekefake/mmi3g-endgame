@@ -2201,6 +2201,7 @@ split src/MMI3GApplication/most/CGGenLogDevCtrl_setters.cc
 split src/MMI3GApplication/most/CGRPMCtrl_setters.cc
 split src/MMI3GApplication/most/CGSConnLogDevCtrl_setters.cc
 split src/MMI3GApplication/most/CGSpeechIOImpl_setters.cc
+split src/MMI3GApplication/most/CInfotainmentRecorderDevImpl_reset.cc
 split src/MMI3GApplication/most/CInfotainmentRecorderDevImpl_setters.cc
 split src/MMI3GApplication/most/CMmeDevImplSinkInfo_setters.cc
 split src/MMI3GApplication/most/CMmeDevImplSinkName_setters.cc
