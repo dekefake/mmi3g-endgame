@@ -1,6 +1,0 @@
-//@family 086998f8
-//@head -fno-omit-frame-pointer
-void f@@A@@() __asm__("FUN_@@A@@");
-void f@@A@@()
-{
-}

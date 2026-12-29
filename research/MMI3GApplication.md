@@ -1,7 +1,9 @@
 # MMI3GApplication
 
 Working notes for the MMI3GApplication whole link (`PLAN.md`): build facts and the functions tried and left in asm.
-The procedure and the general source shapes are in `WHOLE-BINARY.md`.
+The procedure and the general source shapes are in `WHOLE-BINARY.md`. The one-off source generators named below
+(`tools/gen*.py`, `tools/fam*static*.py`, `tools/famtpl/`, `tools/twin*.py`, `tools/asmindex.py`) are only in the git
+history, last in 2721066e7e.
 
 ## Link
 
