@@ -14,13 +14,9 @@ extern const char s_description[] __asm__("s_0982c7fc");
 
 unsigned greatestCommonDivisor(unsigned first, unsigned second)
 {
-next:
     if (!second)
         return first;
-    unsigned remainder = first % second;
-    first = second;
-    second = remainder;
-    goto next;
+    return greatestCommonDivisor(second, first % second);
 }
 
 Bool CXacDb::recoverPointers(int offset)

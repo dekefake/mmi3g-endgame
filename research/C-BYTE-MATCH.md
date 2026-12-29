@@ -16978,3 +16978,13 @@ What replaced about 100 pins and empty asm statements in the libraries and small
   follows it tests the result again (`hb/CSPH*SAEvent.cc`).
 - **`mov #0,rN ... mov #1,rN; extu.b; tst` left behind by such a chain**: an argument is converted to the `const T &` parameter, and its temporary keeps the condition from being split. Make the method a template on the
   argument type. With only one known id the address of the status is hoisted into the failure block, which a result variable prevents (`hb/CSPHPhonoConvSAEvent.cc`).
+- **`code = -5; goto done;` in many places, and `done: result = code; release(p);`**: a `static` function with a `return` per check, called between the allocation and the release. GCC inlines it whatever its size, because it has
+  one caller (`navcore/tmc/tmcDataCheck.c`). It doesn't fit where the failure code sits behind the success path's own `return` (`loadHeader`, `checkMemory`).
+- **Which form of a guard**: `if (!data) goto failed;` in front of a shared failure block becomes nesting. Each guard has its own form: merged with `&&`, nested, `a || b` split into two `if`s, or `if (a || b) isFailed = 1;` where the
+  firmware computes the `||` as a value (`movt`, `or`). A range test (`x < 0 || x >= n`) that is negated gets folded; split it. Try the flag in both polarities: its start value shares a register with a loop counter that starts at 0
+  (`xaclib/xacPois.c`, `xacGroups.c`).
+- **`p = end; top: if (p == items) goto done; --p; p->~T(); goto top;` in three equal functions**: one virtual destructor with an empty body, emitted as the base, complete and deleting one; the loop destroys the member array
+  (`nav/CNavStaticArrayOps.cc`).
+- **`volatile` parameters of an init function that calls another one first**: a constructor with a base class and an initialiser list (`dms/CHBSqlJobExecute*.cc`).
+- **`int *volatile` that stays**: empty delay slots next to each access and a stack slot although registers are free are a real `volatile` in the original (`zfsInvokeCallback8`).
+- **A tail that several `case`s jump into (`nav/*TokenSpeech.cc`)**: the component is compiled with `-fno-crossjumping`, so repeated tails would stay repeated. The code was shared in the source; these gotos stay.

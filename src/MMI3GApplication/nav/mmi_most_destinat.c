@@ -260,13 +260,11 @@ int mostLoadWays(SMostOwner *owner, SMostAreas *areas)
             navTrace(&mostNotice, s_viaError);
             return -1;
         }
-        if (!areas->m_amount)
-            goto fallback;
+        if (!areas->m_amount) {
+            if (useInternalVias(way, areas))
+                navTrace(&mostNotice, s_noInternal);
+            return result;
+        }
     }
     return 0;
-
-fallback:
-    if (useInternalVias(way, areas))
-        navTrace(&mostNotice, s_noInternal);
-    return result;
 }
