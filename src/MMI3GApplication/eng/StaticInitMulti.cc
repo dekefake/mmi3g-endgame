@@ -1,284 +1,50 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_constructorTrace=0x089c18b4 _GLOBAL__I_constructorTrace=0x089c1898 _Z41__static_initialization_and_destruction_0ii=0x089c15d0 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN24CHBTraceCommandParameterC1ER15CHBTraceCommandPKci=0x0807b720 _ZN24CHBTraceCommandParameterD1Ev=0x0807b794 _ZN46CUsbDeviceListenerSPUSBSDCNotificationListenerC1Ev=0x089c0280 _ZN46CUsbDeviceListenerSPUSBSDCNotificationListenerD1Ev=0x089c02a4 constructorCommand=0x09d08ba0 constructorTrace=0x09d08c04 devIdentParameter=0x09d08b74 dumpUSBEventTrace=0x09d08be0 ejectCommand=0x09d08b84 ejectDeviceTrace=0x09d08bd4 getPowerStateCommand=0x09d08b2c getUSBPowerStateTrace=0x09d08bbc processPowerEventTrace=0x09d08bec processUSBEventTrace=0x09d08bf8 switchOnOffParameter=0x09d08b48 switchPowerCommand=0x09d08b58 switchUSBPowerTrace=0x09d08bc8 usbDeviceListenerSPUSBSDCNotificationListener=0x09d08b1c */
+#include "CHBTraceInfo.h"
+#include "CHBTraceCommand.h"
 
-void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
-void cb0807c900(const void *, const void *, const void *) __asm__("FUN_0807c900");
-void cb0807c94c(const void *) __asm__("FUN_0807c94c");
-void cb08084e30(const void *) __asm__("FUN_08084e30");
+class CUsbDeviceListenerSPUSBSDCNotificationListener {
+public:
+    CUsbDeviceListenerSPUSBSDCNotificationListener();
+    ~CUsbDeviceListenerSPUSBSDCNotificationListener();
 
-void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
-void cb0807c900(const void *, const void *, const void *) __asm__("FUN_0807c900");
-void cb0807c94c(const void *) __asm__("FUN_0807c94c");
-void cb08084e30(const void *) __asm__("FUN_08084e30");
+private:
+    int m_data[4];
+};
 
-void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
-void cb0807c900(const void *, const void *, const void *) __asm__("FUN_0807c900");
-void cb0807c94c(const void *) __asm__("FUN_0807c94c");
-void cb08084e30(const void *) __asm__("FUN_08084e30");
+extern const char constructorTraceName[] __asm__("s_0971c534");
+extern const char processUSBEventTraceName[] __asm__("s_0971c570");
+extern const char processPowerEventTraceName[] __asm__("s_0971c5b0");
+extern const char dumpUSBEventTraceName[] __asm__("s_0971c5f4");
+extern const char ejectDeviceTraceName[] __asm__("s_0971c630");
+extern const char switchUSBPowerTraceName[] __asm__("s_0971c66c");
+extern const char getUSBPowerStateTraceName[] __asm__("s_0971c6ac");
+CHBTraceCommandHandler constructorHandler __asm__("FUN_089c0300");
+extern const char constructorCommandName[] __asm__("s_0971c6ec");
+extern const char constructorCommandHelp[] __asm__("s_0971c6fc");
+CHBTraceCommandHandler ejectHandler __asm__("FUN_089c0320");
+extern const char ejectCommandName[] __asm__("s_0971c718");
+extern const char ejectCommandHelp[] __asm__("s_0971c724");
+extern const char devIdentName[] __asm__("s_0971c764");
+CHBTraceCommandHandler switchPowerHandler __asm__("FUN_089c0390");
+extern const char switchPowerCommandName[] __asm__("s_0971c770");
+extern const char switchPowerCommandHelp[] __asm__("s_0971c780");
+extern const char switchOnOffName[] __asm__("s_0971c7a8");
+CHBTraceCommandHandler getPowerStateHandler __asm__("FUN_089c03f8");
+extern const char getPowerStateCommandName[] __asm__("s_0971c7b4");
+extern const char getPowerStateCommandHelp[] __asm__("s_0971c7c8");
 
-void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
-void cb0807c900(const void *, const void *, const void *) __asm__("FUN_0807c900");
-void cb0807c94c(const void *) __asm__("FUN_0807c94c");
-void cb08084e30(const void *) __asm__("FUN_08084e30");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-
-void cb0807c028(const void *, const void *, const void *, const void *) __asm__("FUN_0807c028");
-void cb0807b720(const void *, const void *, const void *, int) __asm__("FUN_0807b720");
-
-void cb0807b794(const void *) __asm__("FUN_0807b794");
-void cb0807c174(const void *) __asm__("FUN_0807c174");
-
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-void cb08084e30(const void *) __asm__("FUN_08084e30");
-
-void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-void cb08084e30(const void *) __asm__("FUN_08084e30");
-
-void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
-void cb0807c900(const void *, const void *, const void *) __asm__("FUN_0807c900");
-void cb0807c94c(const void *) __asm__("FUN_0807c94c");
-void cb08084e30(const void *) __asm__("FUN_08084e30");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
-void cb0807c900(const void *, const void *, const void *) __asm__("FUN_0807c900");
-void cb0807c94c(const void *) __asm__("FUN_0807c94c");
-void cb08084e30(const void *) __asm__("FUN_08084e30");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb08079644(const void *) __asm__("FUN_08079644");
-
-void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
-void cb0807c900(const void *, const void *, const void *) __asm__("FUN_0807c900");
-void cb0807c94c(const void *) __asm__("FUN_0807c94c");
-void cb08084e30(const void *) __asm__("FUN_08084e30");
-
-void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
-void cb0807c900(const void *, const void *, const void *) __asm__("FUN_0807c900");
-void cb0807c94c(const void *) __asm__("FUN_0807c94c");
-void cb08084e30(const void *) __asm__("FUN_08084e30");
-
-extern char x089c15d0_0[] __asm__("d_09d08c04");
-extern char x089c15d0_1[] __asm__("s_0971c534");
-extern char x089c15d0_2[] __asm__("d_09d08bf8");
-extern char x089c15d0_3[] __asm__("s_0971c570");
-extern char x089c15d0_4[] __asm__("d_09d08bec");
-extern char x089c15d0_5[] __asm__("s_0971c5b0");
-extern char x089c15d0_6[] __asm__("d_09d08be0");
-extern char x089c15d0_7[] __asm__("s_0971c5f4");
-extern char x089c15d0_8[] __asm__("d_09d08bd4");
-extern char x089c15d0_9[] __asm__("s_0971c630");
-extern char x089c15d0_10[] __asm__("d_09d08bc8");
-extern char x089c15d0_11[] __asm__("s_0971c66c");
-extern char x089c15d0_12[] __asm__("d_09d08bbc");
-extern char x089c15d0_13[] __asm__("s_0971c6ac");
-extern char x089c15d0_14[] __asm__("d_09d08ba0");
-extern char x089c15d0_15[] __asm__("FUN_089c0300");
-extern char x089c15d0_16[] __asm__("s_0971c6ec");
-extern char x089c15d0_17[] __asm__("s_0971c6fc");
-extern char x089c15d0_18[] __asm__("d_09d08b84");
-extern char x089c15d0_19[] __asm__("FUN_089c0320");
-extern char x089c15d0_20[] __asm__("s_0971c718");
-extern char x089c15d0_21[] __asm__("s_0971c724");
-extern char x089c15d0_22[] __asm__("d_09d08b74");
-extern char x089c15d0_23[] __asm__("s_0971c764");
-extern char x089c15d0_24[] __asm__("d_09d08b58");
-extern char x089c15d0_25[] __asm__("FUN_089c0390");
-extern char x089c15d0_26[] __asm__("s_0971c770");
-extern char x089c15d0_27[] __asm__("s_0971c780");
-extern char x089c15d0_28[] __asm__("d_09d08b48");
-extern char x089c15d0_29[] __asm__("s_0971c7a8");
-extern char x089c15d0_30[] __asm__("d_09d08b2c");
-extern char x089c15d0_31[] __asm__("FUN_089c03f8");
-extern char x089c15d0_32[] __asm__("s_0971c7b4");
-extern char x089c15d0_33[] __asm__("s_0971c7c8");
-extern char x089c15d0_34[] __asm__("d_09d08b1c");
-void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
-void cb0807c028(const void *, const void *, const void *, const void *) __asm__("FUN_0807c028");
-void cb0807b720(const void *, const void *, const void *, int) __asm__("FUN_0807b720");
-void cb089c0280(const void *) __asm__("FUN_089c0280");
-void cb089c02a4(const void *) __asm__("FUN_089c02a4");
-void cb0807c174(const void *) __asm__("FUN_0807c174");
-void cb0807b794(const void *) __asm__("FUN_0807b794");
-void cb08079644(const void *) __asm__("FUN_08079644");
-void staticInit089c15d0(int initialize, int priority) __asm__("FUN_089c15d0");
-
-void staticInit089c15d0(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        cb080795a8(x089c15d0_0, x089c15d0_1);
-    if (int c = g)
-        cb080795a8(x089c15d0_2, x089c15d0_3);
-    if (int c = g)
-        cb080795a8(x089c15d0_4, x089c15d0_5);
-    if (int c = g)
-        cb080795a8(x089c15d0_6, x089c15d0_7);
-    if (int c = g)
-        cb080795a8(x089c15d0_8, x089c15d0_9);
-    if (int c = g)
-        cb080795a8(x089c15d0_10, x089c15d0_11);
-    if (int c = g)
-        cb080795a8(x089c15d0_12, x089c15d0_13);
-    if (int c = g)
-        cb0807c028(x089c15d0_14, x089c15d0_15, x089c15d0_16, x089c15d0_17);
-    if (int c = g)
-        cb0807c028(x089c15d0_18, x089c15d0_19, x089c15d0_20, x089c15d0_21);
-    if (int c = g)
-        cb0807b720(x089c15d0_22, x089c15d0_18, x089c15d0_23, 2);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        cb0807c028(x089c15d0_24, x089c15d0_25, x089c15d0_26, x089c15d0_27);
-    if (int c = g)
-        cb0807b720(x089c15d0_28, x089c15d0_24, x089c15d0_29, 1);
-    if (int c = g)
-        cb0807c028(x089c15d0_30, x089c15d0_31, x089c15d0_32, x089c15d0_33);
-    if (int c = g)
-        cb089c0280(x089c15d0_34);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        cb089c02a4(x089c15d0_34);
-    if (int c = g)
-        cb0807c174(x089c15d0_30);
-    if (int c = g)
-        cb0807b794(x089c15d0_28);
-    if (int c = g)
-        cb0807c174(x089c15d0_24);
-    if (int c = g)
-        cb0807b794(x089c15d0_22);
-    if (int c = g)
-        cb0807c174(x089c15d0_18);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        cb0807c174(x089c15d0_14);
-    if (int c = g)
-        cb08079644(x089c15d0_12);
-    if (int c = g)
-        cb08079644(x089c15d0_10);
-    if (int c = g)
-        cb08079644(x089c15d0_8);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        cb08079644(x089c15d0_6);
-    if (int c = g)
-        cb08079644(x089c15d0_4);
-    if (int c = g)
-        cb08079644(x089c15d0_2);
-    if (int c = g)
-        cb08079644(x089c15d0_0);
-}
+CHBTraceInfo constructorTrace(constructorTraceName);
+CHBTraceInfo processUSBEventTrace(processUSBEventTraceName);
+CHBTraceInfo processPowerEventTrace(processPowerEventTraceName);
+CHBTraceInfo dumpUSBEventTrace(dumpUSBEventTraceName);
+CHBTraceInfo ejectDeviceTrace(ejectDeviceTraceName);
+CHBTraceInfo switchUSBPowerTrace(switchUSBPowerTraceName);
+CHBTraceInfo getUSBPowerStateTrace(getUSBPowerStateTraceName);
+CHBTraceCommand constructorCommand(constructorHandler, constructorCommandName, constructorCommandHelp);
+CHBTraceCommand ejectCommand(ejectHandler, ejectCommandName, ejectCommandHelp);
+CHBTraceCommandParameter devIdentParameter(ejectCommand, devIdentName, 2);
+CHBTraceCommand switchPowerCommand(switchPowerHandler, switchPowerCommandName, switchPowerCommandHelp);
+CHBTraceCommandParameter switchOnOffParameter(switchPowerCommand, switchOnOffName, 1);
+CHBTraceCommand getPowerStateCommand(getPowerStateHandler, getPowerStateCommandName, getPowerStateCommandHelp);
+CUsbDeviceListenerSPUSBSDCNotificationListener usbDeviceListenerSPUSBSDCNotificationListener;

@@ -1,23 +1,17 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-
-class CRGOptionAccess;
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _GLOBAL__D_defaultOptions=0x0829c464 _GLOBAL__I_defaultOptions=0x0829c448 _Z41__static_initialization_and_destruction_0ii=0x0829c3d0 _ZN15CRGOptionAccessC1Ev=0x082d2048 _ZN15CRGOptionAccessD1Ev=0x082d2060 defaultOptions=0x09cafd0c rGOptionAccess=0x09cafd08 */
 class CRGOptionList;
 
+class CRGOptionAccess {
+public:
+    CRGOptionAccess();
+    ~CRGOptionAccess();
+
+private:
+    int m_data;
+};
+
 CRGOptionList *optionList() __asm__("FUN_082c2810");
-void constructOptionAccess(CRGOptionAccess *access) __asm__("FUN_082d2048");
-void destroyOptionAccess(CRGOptionAccess *access) __asm__("FUN_082d2060");
 
-extern CRGOptionList *defaultOptions __asm__("d_09cafd0c");
-extern CRGOptionAccess rGOptionAccess __asm__("d_09cafd08");
-
-void staticInitRGNavOptions(int initialize, int priority) __asm__("FUN_0829c3d0");
-
-void staticInitRGNavOptions(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        defaultOptions = optionList();
-    if (int now = priority == 0xffff && initialize == 1)
-        constructOptionAccess(&rGOptionAccess);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyOptionAccess(&rGOptionAccess);
-}
+CRGOptionList *defaultOptions = optionList();
+CRGOptionAccess rGOptionAccess;

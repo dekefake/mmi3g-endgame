@@ -1,34 +1,21 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_moduleVersion=0x081b5250 _GLOBAL__I_moduleVersion=0x081b5234 _Z41__static_initialization_and_destruction_0ii=0x081b50bc _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN20CNavCoreRingSpeicherC1EPFivES1_=0x08e45f30 _ZN20CNavCoreRingSpeicherD1Ev=0x081b3e64 moduleVersion=0x09a75e04 navCoreRingSpeicher=0x09a75de8 processEventTrace=0x09a75df8 */
+#include "CHBTraceInfo.h"
 
-class CNavCoreRingSpeicher;
-typedef int (*ReadRing)();
+class CNavCoreRingSpeicher {
+public:
+    CNavCoreRingSpeicher(int ( *)(), int ( *)());
+    ~CNavCoreRingSpeicher();
 
+private:
+    int m_data[4];
+};
+
+extern const char processEventTraceName[] __asm__("s_09409b40");
 const char *implVersion() __asm__("FUN_081b526c");
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructRing(CNavCoreRingSpeicher *ring, ReadRing read, ReadRing readNext) __asm__("FUN_08e45f30");
-void destroyRing(CNavCoreRingSpeicher *ring) __asm__("FUN_081b3e64");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-
-extern const char *moduleVersion __asm__("d_09a75e04");
-extern const CHBTraceInfo traceProcessEvent __asm__("d_09a75df8");
-extern const char textProcessEvent[] __asm__("s_09409b40");
-extern CNavCoreRingSpeicher navCoreRingSpeicher __asm__("d_09a75de8");
 int readRing() __asm__("FUN_081fc9d0");
 int readRing2() __asm__("FUN_081fc9b4");
 
-void staticInitSNCTMCTuner(int initialize, int priority) __asm__("FUN_081b50bc");
-
-void staticInitSNCTMCTuner(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        moduleVersion = implVersion();
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceProcessEvent, textProcessEvent);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructRing(&navCoreRingSpeicher, readRing, readRing2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyRing(&navCoreRingSpeicher);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceProcessEvent);
-}
+const char *moduleVersion = implVersion();
+CHBTraceInfo processEventTrace(processEventTraceName);
+CNavCoreRingSpeicher navCoreRingSpeicher(readRing, readRing2);

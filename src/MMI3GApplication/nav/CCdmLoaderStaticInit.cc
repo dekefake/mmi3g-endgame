@@ -1,31 +1,31 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _GLOBAL__D_pageAllocator=0x08237e78 _GLOBAL__I_pageAllocator=0x08237e5c _Z41__static_initialization_and_destruction_0ii=0x08237d24 _ZN14CNodeAllocatorC1Ev=0x082372dc _ZN14CNodeAllocatorD1Ev=0x08237c8c _ZN14CPageAllocatorC1Ev=0x08237338 _ZN15CBlockAllocatorC1Ev=0x082372b8 _ZN15CBlockAllocatorD1Ev=0x08237cd8 blockAllocator=0x09bdeb60 nodeAllocator=0x09bdeb44 pageAllocator=0x09bdeb7c */
+class CPageAllocator {
+public:
+    CPageAllocator();
 
-class CBlockAllocator;
-class CNodeAllocator;
-class CPageAllocator;
+private:
+    int m_data[17554];
+};
 
-void constructPageAllocator(CPageAllocator *allocator) __asm__("FUN_08237338");
-void constructBlockAllocator(CBlockAllocator *allocator) __asm__("FUN_082372b8");
-void constructNodeAllocator(CNodeAllocator *allocator) __asm__("FUN_082372dc");
-void destroyNodeAllocator(CNodeAllocator *allocator) __asm__("FUN_08237c8c");
-void destroyBlockAllocator(CBlockAllocator *allocator) __asm__("FUN_08237cd8");
+class CBlockAllocator {
+public:
+    CBlockAllocator();
+    ~CBlockAllocator();
 
-extern CPageAllocator pageAllocator __asm__("d_09bdeb7c");
-extern CBlockAllocator blockAllocator __asm__("d_09bdeb60");
-extern CNodeAllocator nodeAllocator __asm__("d_09bdeb44");
+private:
+    int m_data[7];
+};
 
-void staticInitCdmLoader(int initialize, int priority) __asm__("FUN_08237d24");
+class CNodeAllocator {
+public:
+    CNodeAllocator();
+    ~CNodeAllocator();
 
-void staticInitCdmLoader(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        constructPageAllocator(&pageAllocator);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructBlockAllocator(&blockAllocator);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructNodeAllocator(&nodeAllocator);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyNodeAllocator(&nodeAllocator);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyBlockAllocator(&blockAllocator);
-}
+private:
+    int m_data[7];
+};
+
+CPageAllocator pageAllocator;
+CBlockAllocator blockAllocator;
+CNodeAllocator nodeAllocator;
