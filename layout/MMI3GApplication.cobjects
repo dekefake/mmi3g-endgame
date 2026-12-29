@@ -20666,3 +20666,7 @@ split src/MMI3GApplication/mapviewer/CMapFloatZeroGetters.cc
 split src/MMI3GApplication/dms/CDmsEventDispatchers.cc
 split src/MMI3GApplication/telephony/CTelephonyStringAccessors.cc
 split src/MMI3GApplication/hb/CHBValueWrapperGetters.cc
+split src/MMI3GApplication/nav/dbmChunkDistributors.cc
+split src/MMI3GApplication/nav/CNavModuleVersionFillers.cc
+split src/MMI3GApplication/nav/CGSNavStateTransitions.cc
+split src/MMI3GApplication/hb/CHBProxyTrackedRequests.cc
