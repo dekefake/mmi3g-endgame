@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CHBParaTagC1EhRK17CHBParaNumberInfo=0x0809ca50 _ZN26CHBLogFuncPropUnclassifiedC2EP16CHBLogFuncConfig=0x08186ecc _ZTV22CCarServicePropertyc0a=0x099df33c _ZN22CCarServicePropertyc0aC1Ev=0x091f5c94 _ZTV22CCarServicePropertyc1d=0x099df3ac _ZN13CHBParaStreamC1Ej=0x0809b8c0 _ZN22CCarServicePropertyc1dC1Ev=0x091f603c _ZTV22CCarServicePropertyc0d=0x099df48c _ZN22CCarServicePropertyc0dC1Ev=0x091f6460 _ZTV22CCarServicePropertyc0e=0x099df4fc _ZN10CHBParaTagC1EtRK17CHBParaNumberInfo=0x0809cc98 _ZN22CCarServicePropertyc0eC1Ev=0x091f6678 _ZTV22CCarServicePropertyc10=0x099df56c _ZN22CCarServicePropertyc10C1Ev=0x091f690c _ZTV22CCarServicePropertyc11=0x099df5dc _ZN22CCarServicePropertyc11C1Ev=0x091f6bd8 _ZN11CHBParaBoolC1Ei=0x0809e614 _ZTV22CCarServicePropertyc12=0x099df64c _ZN22CCarServicePropertyc12C1Ev=0x091f6dac _ZTV22CCarServicePropertyc33=0x099df6bc _ZN22CCarServicePropertyc33C1Ev=0x091f726c _ZTV22CCarServicePropertyc34=0x099df72c _ZN22CCarServicePropertyc34C1Ev=0x091f7438 _ZTV22CCarServicePropertyc37=0x099df79c _ZN22CCarServicePropertyc37C1Ev=0x091f7604 */
+/* asmtree-syms: _ZN10CHBParaTagC1EhRK17CHBParaNumberInfo=0x0809ca50 _ZN26CHBLogFuncPropUnclassifiedC2EP16CHBLogFuncConfig=0x08186ecc _ZTV22CCarServicePropertyc0a=0x099df33c _ZN22CCarServicePropertyc0aC1Ev=0x091f5c94 _ZTV22CCarServicePropertyc1d=0x099df3ac _ZN13CHBParaStreamC1Ej=0x0809b8c0 _ZN22CCarServicePropertyc1dC1Ev=0x091f603c _ZTV22CCarServicePropertyc0c=0x099df41c _ZN22CCarServicePropertyc0cC1Ev=0x091f6208 _ZTV22CCarServicePropertyc0d=0x099df48c _ZN22CCarServicePropertyc0dC1Ev=0x091f6460 _ZTV22CCarServicePropertyc0e=0x099df4fc _ZN10CHBParaTagC1EtRK17CHBParaNumberInfo=0x0809cc98 _ZN22CCarServicePropertyc0eC1Ev=0x091f6678 _ZTV22CCarServicePropertyc10=0x099df56c _ZN22CCarServicePropertyc10C1Ev=0x091f690c _ZTV22CCarServicePropertyc11=0x099df5dc _ZN22CCarServicePropertyc11C1Ev=0x091f6bd8 _ZN11CHBParaBoolC1Ei=0x0809e614 _ZTV22CCarServicePropertyc12=0x099df64c _ZN22CCarServicePropertyc12C1Ev=0x091f6dac _ZTV22CCarServicePropertyc33=0x099df6bc _ZN22CCarServicePropertyc33C1Ev=0x091f726c _ZTV22CCarServicePropertyc34=0x099df72c _ZN22CCarServicePropertyc34C1Ev=0x091f7438 _ZTV22CCarServicePropertyc37=0x099df79c _ZN22CCarServicePropertyc37C1Ev=0x091f7604 */
+#include "CCarServiceConstructors.h"
 #include "CCarServiceFunctions.h"
 #include "CHBParaNumberInfos.h"
 
@@ -11,6 +12,9 @@ extern const CHBParaNumberInfo propertyc0aParameter5Range __asm__("d_09d82dc8");
 extern const CHBParaNumberInfo propertyc0aParameter6Range __asm__("d_09d82db8");
 extern const CHBParaNumberInfo propertyc0aParameter7Range __asm__("d_09d82da8");
 extern const CHBParaNumberInfo propertyc0aParameter9Range __asm__("d_09d82d98");
+extern const CHBParaNumberInfo propertyc0cParameter1Range __asm__("d_09d82d88");
+extern const CHBParaNumberInfo propertyc0cParameter2Range __asm__("d_09d82d78");
+extern const CHBParaNumberInfo propertyc0cParameter3Range __asm__("d_09d82d68");
 extern const CHBParaNumberInfo propertyc0dParameter1Range __asm__("d_09d82d58");
 extern const CHBParaNumberInfo propertyc0eParameter3Range __asm__("d_09d82d48");
 extern const CHBParaNumberInfo propertyc0eParameter4Range __asm__("d_09d82d38");
@@ -71,6 +75,30 @@ CCarServicePropertyc1d::CCarServicePropertyc1d()
     m_setGetParams.reserve(0);
     m_getParams.reserve(1);
     m_getMask.resize(1, 0);
+    m_setMask.resize(1, 0);
+    m_incMask.resize(0, 0);
+    m_decMask.resize(0, 0);
+}
+
+CCarServicePropertyc0c::CCarServicePropertyc0c()
+    : CHBLogFuncPropUnclassified(CHBMOSTConfigManager::instance()->defaultConfig())
+    , m_parameter1((unsigned char)0, propertyc0cParameter1Range)
+    , m_parameter2((unsigned char)0, propertyc0cParameter2Range)
+    , m_parameter3((unsigned char)0, propertyc0cParameter3Range)
+{
+    m_16 = 1;
+    m_20 = 0;
+    m_notifiable = 1;
+    m_functionId = 0xc0c;
+    m_flags = SUPPORTS_GET | SUPPORTS_STATUS | SUPPORTS_ERROR;
+    m_statusParams.reserve(3);
+    m_statusParams.append(&m_parameter1);
+    m_statusParams.append(&m_parameter2);
+    m_statusParams.append(&m_parameter3);
+    m_setParams.reserve(0);
+    m_setGetParams.reserve(0);
+    m_getParams.reserve(1);
+    m_getMask.resize(3, 0);
     m_setMask.resize(1, 0);
     m_incMask.resize(0, 0);
     m_decMask.resize(0, 0);

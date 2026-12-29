@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN20CHBLogFuncPropSingleC2EP16CHBLogFuncConfig=0x08186f10 _ZTV17CTVSourceFunction=0x0997b690 _ZN10CHBParaTagC1EhRK17CHBParaNumberInfo=0x0809ca50 _ZN17CTVSourceFunctionC1Ev=0x09020a60 _ZN26CHBLogFuncPropUnclassifiedC2EP16CHBLogFuncConfig=0x08186ecc _ZTV22CTVAudioFormatFunction=0x0997b794 _ZN22CTVAudioFormatFunctionC1Ev=0x09020eb8 _ZTV18CTVFixModeFunction=0x0997b804 _ZN11CHBParaBoolC1Ei=0x0809e614 _ZN18CTVFixModeFunctionC1Ev=0x090210cc _ZTV17CTVAvNormFunction=0x0997b874 _ZN17CTVAvNormFunctionC1Ev=0x090212dc _ZTV26CTVNormAreaSubListFunction=0x0997b8e4 _ZN13CHBParaStreamC1Ev=0x0809b87c _ZN26CTVNormAreaSubListFunctionC1Ev=0x090214f0 _ZN28CHBLogFuncMethodUnclassifiedC2EP16CHBLogFuncConfig=0x08c64c20 _ZTV17CTVTuneToFunction=0x0997b9c8 _ZN10CHBParaTagC1EjRK17CHBParaNumberInfo=0x0809cf20 _ZN17CTVTuneToFunctionC1Ev=0x090216fc _ZTV23CTVTerminalModeFunction=0x0997bacc _ZN23CTVTerminalModeFunctionC1Ev=0x090221c8 _ZTV25CTVKeyPanelStatusFunction=0x0997bb3c _ZN25CTVKeyPanelStatusFunctionC1Ev=0x090223f0 _ZTV19CTVNormAreaFunction=0x0997bbac _ZN19CTVNormAreaFunctionC1Ev=0x090225cc _ZTV19CTVNormListFunction=0x0997bc1c _ZN19CTVNormListFunctionC1Ev=0x090227e0 _ZTV18CTVEpgModeFunction=0x0997bd20 _ZN18CTVEpgModeFunctionC1Ev=0x09022ce0 _ZTV22CTVEpgProgressFunction=0x0997bd90 _ZN22CTVEpgProgressFunctionC1Ev=0x09022ef4 _ZTV25CTVPresetKeyPanelFunction=0x0997bf54 _ZN25CTVPresetKeyPanelFunctionC1Ev=0x09023dbc _ZTV18CTVEwsListFunction=0x0997c034 _ZN18CTVEwsListFunctionC1Ev=0x09024218 */
+/* asmtree-syms: _ZN20CHBLogFuncPropSingleC2EP16CHBLogFuncConfig=0x08186f10 _ZTV17CTVSourceFunction=0x0997b690 _ZN10CHBParaTagC1EhRK17CHBParaNumberInfo=0x0809ca50 _ZN17CTVSourceFunctionC1Ev=0x09020a60 _ZN26CHBLogFuncPropUnclassifiedC2EP16CHBLogFuncConfig=0x08186ecc _ZTV22CTVAudioFormatFunction=0x0997b794 _ZN22CTVAudioFormatFunctionC1Ev=0x09020eb8 _ZTV18CTVFixModeFunction=0x0997b804 _ZN11CHBParaBoolC1Ei=0x0809e614 _ZN18CTVFixModeFunctionC1Ev=0x090210cc _ZTV17CTVAvNormFunction=0x0997b874 _ZN17CTVAvNormFunctionC1Ev=0x090212dc _ZTV26CTVNormAreaSubListFunction=0x0997b8e4 _ZN13CHBParaStreamC1Ev=0x0809b87c _ZN26CTVNormAreaSubListFunctionC1Ev=0x090214f0 _ZN28CHBLogFuncMethodUnclassifiedC2EP16CHBLogFuncConfig=0x08c64c20 _ZTV17CTVTuneToFunction=0x0997b9c8 _ZN10CHBParaTagC1EjRK17CHBParaNumberInfo=0x0809cf20 _ZN17CTVTuneToFunctionC1Ev=0x090216fc _ZTV23CTVTerminalModeFunction=0x0997bacc _ZN23CTVTerminalModeFunctionC1Ev=0x090221c8 _ZTV25CTVKeyPanelStatusFunction=0x0997bb3c _ZN25CTVKeyPanelStatusFunctionC1Ev=0x090223f0 _ZTV19CTVNormAreaFunction=0x0997bbac _ZN19CTVNormAreaFunctionC1Ev=0x090225cc _ZTV19CTVNormListFunction=0x0997bc1c _ZN19CTVNormListFunctionC1Ev=0x090227e0 _ZTV18CTVEpgModeFunction=0x0997bd20 _ZN18CTVEpgModeFunctionC1Ev=0x09022ce0 _ZTV22CTVEpgProgressFunction=0x0997bd90 _ZN22CTVEpgProgressFunctionC1Ev=0x09022ef4 _ZTV14CTVFunctiond30=0x0997bee4 _ZN14CTVFunctiond30C1Ev=0x09023b44 _ZTV25CTVPresetKeyPanelFunction=0x0997bf54 _ZN25CTVPresetKeyPanelFunctionC1Ev=0x09023dbc _ZTV14CTVFunctiond32=0x0997bfc4 _ZN10CHBParaTagC1EaRK17CHBParaNumberInfo=0x0809c8cc _ZN14CTVFunctiond32C1Ev=0x09023f98 _ZTV18CTVEwsListFunction=0x0997c034 _ZN18CTVEwsListFunctionC1Ev=0x09024218 */
+#include "CTVConstructors.h"
 #include "CTVFunctions.h"
 #include "CHBParaNumberInfos.h"
 
@@ -265,6 +266,36 @@ CTVEpgProgressFunction::CTVEpgProgressFunction()
     m_decMask.resize(0, 0);
 }
 
+CTVFunctiond30::CTVFunctiond30()
+    : CHBLogFuncPropUnclassified(CHBMOSTConfigManager::instance()->defaultConfig())
+    , m_parameter1((unsigned char)0, uint8Info)
+    , m_parameter2((unsigned char)0, uint8Info)
+    , m_parameter3((unsigned char)0, uint8Info)
+{
+    m_16 = 1;
+    m_20 = 0;
+    m_notifiable = 1;
+    m_functionId = 0xd30;
+    m_flags = SUPPORTS_SET | SUPPORTS_SETGET | SUPPORTS_STATUS | SUPPORTS_ERROR;
+    m_statusParams.reserve(3);
+    m_statusParams.append(&m_parameter1);
+    m_statusParams.append(&m_parameter2);
+    m_statusParams.append(&m_parameter3);
+    m_setParams.reserve(3);
+    m_setParams.append(&m_parameter1);
+    m_setParams.append(&m_parameter2);
+    m_setParams.append(&m_parameter3);
+    m_setGetParams.reserve(3);
+    m_setGetParams.append(&m_parameter1);
+    m_setGetParams.append(&m_parameter2);
+    m_setGetParams.append(&m_parameter3);
+    m_getParams.reserve(0);
+    m_getMask.resize(3, 0);
+    m_setMask.resize(6, 0);
+    m_incMask.resize(0, 0);
+    m_decMask.resize(0, 0);
+}
+
 CTVPresetKeyPanelFunction::CTVPresetKeyPanelFunction()
     : CHBLogFuncPropUnclassified(CHBMOSTConfigManager::instance()->defaultConfig())
     , m_parameter((unsigned char)0, CTVPresetKeyPanelFunctionParameterRange)
@@ -282,6 +313,36 @@ CTVPresetKeyPanelFunction::CTVPresetKeyPanelFunction()
     m_getParams.reserve(0);
     m_getMask.resize(1, 0);
     m_setMask.resize(1, 0);
+    m_incMask.resize(0, 0);
+    m_decMask.resize(0, 0);
+}
+
+CTVFunctiond32::CTVFunctiond32()
+    : CHBLogFuncPropUnclassified(CHBMOSTConfigManager::instance()->defaultConfig())
+    , m_parameter1((unsigned char)0, uint8Info)
+    , m_parameter2((unsigned char)0, uint8Info)
+    , m_parameter3((signed char)-128, int8Info)
+{
+    m_16 = 1;
+    m_20 = 0;
+    m_notifiable = 1;
+    m_functionId = 0xd32;
+    m_flags = SUPPORTS_SET | SUPPORTS_SETGET | SUPPORTS_STATUS | SUPPORTS_ERROR;
+    m_statusParams.reserve(3);
+    m_statusParams.append(&m_parameter1);
+    m_statusParams.append(&m_parameter2);
+    m_statusParams.append(&m_parameter3);
+    m_setParams.reserve(3);
+    m_setParams.append(&m_parameter1);
+    m_setParams.append(&m_parameter2);
+    m_setParams.append(&m_parameter3);
+    m_setGetParams.reserve(3);
+    m_setGetParams.append(&m_parameter1);
+    m_setGetParams.append(&m_parameter2);
+    m_setGetParams.append(&m_parameter3);
+    m_getParams.reserve(0);
+    m_getMask.resize(3, 0);
+    m_setMask.resize(6, 0);
     m_incMask.resize(0, 0);
     m_decMask.resize(0, 0);
 }

@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CHBParaTagC1EhRK17CHBParaNumberInfo=0x0809ca50 _ZN26CHBLogFuncPropUnclassifiedC2EP16CHBLogFuncConfig=0x08186ecc _ZTV22CNavigationProperty116=0x09403824 _ZN22CNavigationProperty116C1Ev=0x08187270 _ZTV22CNavigationProperty430=0x09403894 _ZN13CHBParaStreamC1Ej=0x0809b8c0 _ZN22CNavigationProperty430C1Ev=0x08187488 _ZTV22CNavigationProperty231=0x09403904 _ZN10CHBParaTagC1EtRK17CHBParaNumberInfo=0x0809cc98 _ZN22CNavigationProperty231C1Ev=0x08187658 _ZTV22CNavigationProperty432=0x09403974 _ZN22CNavigationProperty432C1Ev=0x081878f8 _ZTV22CNavigationProperty433=0x094039e4 _ZN22CNavigationProperty433C1Ev=0x08187b00 _ZTV22CNavigationProperty434=0x09403a54 _ZN22CNavigationProperty434C1Ev=0x08187da0 _ZTV22CNavigationProperty235=0x09403ac4 _ZN22CNavigationProperty235C1Ev=0x08187f70 _ZTV22CNavigationProperty436=0x09403b34 _ZN22CNavigationProperty436C1Ev=0x08188154 _ZTV22CNavigationProperty237=0x09403ba4 _ZN22CNavigationProperty237C1Ev=0x08188324 _ZTV22CNavigationProperty238=0x09403c14 _ZN22CNavigationProperty238C1Ev=0x08188540 _ZTV22CNavigationProperty439=0x09403c84 _ZN22CNavigationProperty439C1Ev=0x081887c4 _ZTV22CNavigationProperty43a=0x09403cf4 _ZN22CNavigationProperty43aC1Ev=0x08188998 _ZTV22CNavigationProperty43b=0x09403d64 _ZN22CNavigationProperty43bC1Ev=0x08188c18 _ZN20CHBLogFuncPropSingleC2EP16CHBLogFuncConfig=0x08186f10 _ZTV22CNavigationProperty23c=0x09403dd4 _ZN22CNavigationProperty23cC1Ev=0x08188dfc _ZN13CHBParaStringC1ERK9CHBStringjiPFS0_PKciEPFiS2_PcicEc=0x08c57028 _ZTV22CNavigationPropertyf30=0x09403f48 _ZN9CHBStringD1Ev=0x08077774 _ZN22CNavigationPropertyf30C1Ev=0x0818988c _ZTV22CNavigationPropertyd18=0x094040bc _ZN10CHBParaTagC1EsRK17CHBParaNumberInfo=0x0809cb14 _ZN22CNavigationPropertyd18C1Ev=0x0818a2bc _ZTV22CNavigationProperty242=0x0940412c _ZN22CNavigationProperty242C1Ev=0x0818a54c _ZTV22CNavigationPropertyc43=0x0940420c _ZN10CHBParaTagC1EiRK17CHBParaNumberInfo=0x0809cdf4 _ZN22CNavigationPropertyc43C1Ev=0x0818ab34 _ZTV22CNavigationProperty243=0x0940427c _ZN22CNavigationProperty243C1Ev=0x0818ad0c _ZTV22CNavigationPropertyf47=0x09404484 _ZN22CNavigationPropertyf47C1Ev=0x0818ba30 _ZN28CHBLogFuncMethodUnclassifiedC2EP16CHBLogFuncConfig=0x08c64c20 _ZTV22CNavigationProperty450=0x094044f4 _ZN22CNavigationProperty450C1Ev=0x0818bc48 _ZTV22CNavigationProperty251=0x09404588 _ZN22CNavigationProperty251C1Ev=0x0818c1dc _ZTV22CNavigationProperty452=0x0940461c _ZN22CNavigationProperty452C1Ev=0x0818c720 _ZTV22CNavigationProperty253=0x094046b0 _ZN10CHBParaTagC1EjRK17CHBParaNumberInfo=0x0809cf20 _ZN11CHBParaBoolC1Ei=0x0809e614 _ZN22CNavigationProperty253C1Ev=0x0818cbfc _ZTV22CNavigationProperty456=0x0940486c _ZN22CNavigationProperty456C1Ev=0x0818e020 _ZTV22CNavigationPropertyf55=0x09404994 _ZN22CNavigationPropertyf55C1Ev=0x0818e86c _ZTV22CNavigationPropertyf56=0x09404a04 _ZN13CHBParaStreamC1Ev=0x0809b87c _ZN22CNavigationPropertyf56C1Ev=0x0818ea0c _ZTV22CNavigationProperty260=0x09404a74 _ZN22CNavigationProperty260C1Ev=0x0818ece0 _ZTV22CNavigationPropertyf60=0x09404b08 _ZN22CNavigationPropertyf60C1Ev=0x0818f1a4 _ZTV22CNavigationProperty467=0x0940501c _ZN22CNavigationProperty467C1Ev=0x08190cdc _ZTV22CNavigationPropertyf67=0x0940508c _ZN22CNavigationPropertyf67C1Ev=0x08190fb4 _ZTV22CNavigationPropertyd67=0x094050fc _ZN22CNavigationPropertyd67C1Ev=0x08191290 _ZTV22CNavigationProperty468=0x0940516c _ZN22CNavigationProperty468C1Ev=0x0819159c _ZTV22CNavigationProperty469=0x094051dc _ZN22CNavigationProperty469C1Ev=0x08191874 _ZTV22CNavigationProperty46c=0x09405374 _ZN22CNavigationProperty46cC1Ev=0x081920bc _ZTV22CNavigationProperty470=0x09405530 _ZN22CNavigationProperty470C1Ev=0x08192984 _ZTV22CNavigationProperty472=0x09405658 _ZN22CNavigationProperty472C1Ev=0x08192f74 _ZTV22CNavigationProperty274=0x094057d0 _ZN22CNavigationProperty274C1Ev=0x0819356c _ZTV22CNavigationProperty276=0x0940598c _ZN22CNavigationProperty276C1Ev=0x08193d48 _ZTV22CNavigationProperty477=0x094059fc _ZN22CNavigationProperty477C1Ev=0x08193f14 _ZTV22CNavigationProperty478=0x09405a6c _ZN22CNavigationProperty478C1Ev=0x08194128 _ZTV22CNavigationProperty479=0x09405adc _ZN22CNavigationProperty479C1Ev=0x081942fc _ZTV22CNavigationProperty27a=0x09405b4c _ZN22CNavigationProperty27aC1Ev=0x081944d0 _ZTV22CNavigationProperty47a=0x09405bbc _ZN22CNavigationProperty47aC1Ev=0x08194784 _ZTV22CNavigationProperty27b=0x09405c2c _ZN22CNavigationProperty27bC1Ev=0x081949f8 _ZTV22CNavigationProperty47b=0x09405c9c _ZN22CNavigationProperty47bC1Ev=0x08194bb8 _ZTV22CNavigationProperty27c=0x09405d0c _ZN22CNavigationProperty27cC1Ev=0x08194d78 _ZTV22CNavigationProperty47d=0x09405d7c _ZN22CNavigationProperty47dC1Ev=0x08194f38 _ZTV22CNavigationProperty47f=0x09405dec _ZN22CNavigationProperty47fC1Ev=0x081950f8 _ZTV22CNavigationPropertyd7e=0x09405e5c _ZN22CNavigationPropertyd7eC1Ev=0x081952c8 _ZTV22CNavigationPropertye7e=0x09405ecc _ZN22CNavigationPropertye7eC1Ev=0x08195498 _ZTV22CNavigationProperty47e=0x09405f3c _ZN22CNavigationProperty47eC1Ev=0x081956c4 _ZTV22CNavigationPropertyf7f=0x09405fac _ZN22CNavigationPropertyf7fC1Ev=0x081958dc _ZTV22CNavigationProperty448=0x0940601c _ZN22CNavigationProperty448C1Ev=0x08195b70 _ZTV22CNavigationProperty449=0x0940608c _ZN22CNavigationProperty449C1Ev=0x08195d78 _ZTV22CNavigationProperty44a=0x094060fc _ZN22CNavigationProperty44aC1Ev=0x08196088 _ZTV22CNavigationProperty44b=0x0940616c _ZN22CNavigationProperty44bC1Ev=0x081963b0 _ZTV22CNavigationProperty44d=0x09406270 _ZN22CNavigationProperty44dC1Ev=0x081968c0 _ZTV22CNavigationPropertyd11=0x094062e0 _ZN22CNavigationPropertyd11C1Ev=0x08196a5c _ZTV22CNavigationPropertyd12=0x09406350 _ZN22CNavigationPropertyd12C1Ev=0x08196c34 _ZTV22CNavigationPropertyd13=0x094063c0 _ZN22CNavigationPropertyd13C1Ev=0x08196e00 _ZTV22CNavigationPropertye13=0x09406558 _ZN22CNavigationPropertye13C1Ev=0x081983d4 _ZTV22CNavigationPropertye20=0x094065ec _ZN22CNavigationPropertye20C1Ev=0x08198720 _ZTV22CNavigationPropertye21=0x0940665c _ZN22CNavigationPropertye21C1Ev=0x081988f0 _ZTV22CNavigationPropertye24=0x094066cc _ZN22CNavigationPropertye24C1Ev=0x08198bf8 _ZTV22CNavigationPropertye25=0x09406760 _ZN22CNavigationPropertye25C1Ev=0x08199140 _ZTV22CNavigationPropertyd7b=0x094067f4 _ZN22CNavigationPropertyd7bC1Ev=0x081996d4 _ZTV22CNavigationPropertyf8b=0x09406864 _ZN22CNavigationPropertyf8bC1Ev=0x081998a4 _ZTV22CNavigationPropertyf8c=0x094068d4 _ZN22CNavigationPropertyf8cC1Ev=0x08199ad0 _ZTV22CNavigationPropertyf8d=0x09406968 _ZN22CNavigationPropertyf8dC1Ev=0x08199e14 _ZTV22CNavigationPropertyfcf=0x094069d8 _ZN22CNavigationPropertyfcfC1Ev=0x0819a008 _ZTV22CNavigationPropertyf90=0x09406a48 _ZN22CNavigationPropertyf90C1Ev=0x0819a1e0 _ZTV22CNavigationPropertyf92=0x09406b70 _ZN22CNavigationPropertyf92C1Ev=0x0819a8a4 _ZTV22CNavigationPropertyfa4=0x09406c04 _ZN22CNavigationPropertyfa4C1Ev=0x0819ac64 _ZTV22CNavigationPropertyfa5=0x09406c98 _ZN22CNavigationPropertyfa5C1Ev=0x0819afd8 _ZTV22CNavigationPropertyf93=0x09406dc0 _ZN22CNavigationPropertyf93C1Ev=0x0819b758 _ZTV22CNavigationPropertyfa6=0x09406e54 _ZN22CNavigationPropertyfa6C1Ev=0x0819bba0 _ZTV22CNavigationPropertyf94=0x09406f58 _ZN22CNavigationPropertyf94C1Ev=0x0819c184 _ZTV22CNavigationPropertyf95=0x09406fc8 _ZN22CNavigationPropertyf95C1Ev=0x0819c39c _ZTV22CNavigationPropertyf96=0x09407038 _ZN22CNavigationPropertyf96C1Ev=0x0819c56c _ZTV22CNavigationPropertyf9f=0x094070a8 _ZN22CNavigationPropertyf9fC1Ev=0x0819c7fc _ZTV22CNavigationPropertyf97=0x09407118 _ZN22CNavigationPropertyf97C1Ev=0x0819ca8c _ZTV22CNavigationPropertyf98=0x09407188 _ZN22CNavigationPropertyf98C1Ev=0x0819cd00 _ZTV22CNavigationPropertyf99=0x094071f8 _ZN22CNavigationPropertyf99C1Ev=0x0819cf74 _ZTV22CNavigationPropertyf9a=0x09407268 _ZN22CNavigationPropertyf9aC1Ev=0x0819d18c _ZTV22CNavigationPropertyf9b=0x094072d8 _ZN22CNavigationPropertyf9bC1Ev=0x0819d3dc _ZTV22CNavigationPropertyf9c=0x09407348 _ZN22CNavigationPropertyf9cC1Ev=0x0819d62c _ZTV22CNavigationPropertyf9d=0x094073b8 _ZN22CNavigationPropertyf9dC1Ev=0x0819d904 _ZTV22CNavigationPropertyf9e=0x09407428 _ZN22CNavigationPropertyf9eC1Ev=0x0819dbdc _ZTV22CNavigationPropertyfa0=0x094074bc _ZN22CNavigationPropertyfa0C1Ev=0x0819dfe8 _ZTV22CNavigationPropertyfa1=0x09407550 _ZN22CNavigationPropertyfa1C1Ev=0x0819e35c _ZTV22CNavigationPropertyfa2=0x094075e4 _ZN22CNavigationPropertyfa2C1Ev=0x0819e6d8 _ZTV22CNavigationPropertyfab=0x094077a0 _ZN22CNavigationPropertyfabC1Ev=0x0819efe4 _ZTV22CNavigationPropertyd3e=0x094079f0 _ZN22CNavigationPropertyd3eC1Ev=0x0819fc50 _ZTV22CNavigationPropertyd3d=0x09407a60 _ZN22CNavigationPropertyd3dC1Ev=0x0819fea0 _ZTV22CNavigationPropertyd3f=0x09407ad0 _ZN22CNavigationPropertyd3fC1Ev=0x081a025c _ZTV22CNavigationPropertyd39=0x09407b64 _ZN22CNavigationPropertyd39C1Ev=0x081a05dc _ZTV22CNavigationPropertyc3c=0x09407bd4 _ZN22CNavigationPropertyc3cC1Ev=0x081a07b0 _ZTV22CNavigationPropertyf01=0x09407c44 _ZN22CNavigationPropertyf01C1Ev=0x081a0990 _ZTV22CNavigationPropertyfcd=0x09407cb4 _ZN22CNavigationPropertyfcdC1Ev=0x081a0bd0 _ZTV22CNavigationPropertyfce=0x09407d48 _ZN22CNavigationPropertyfceC1Ev=0x081a0ff4 _ZTV22CNavigationPropertyf70=0x09407db8 _ZN22CNavigationPropertyf70C1Ev=0x081a1254 _ZTV22CNavigationPropertyf72=0x09407ebc _ZN22CNavigationPropertyf72C1Ev=0x081a1ce0 _ZTV22CNavigationPropertyf20=0x09407f2c _ZN22CNavigationPropertyf20C1Ev=0x081a1f54 _ZTV22CNavigationPropertyf21=0x09407fc0 _ZN22CNavigationPropertyf21C1Ev=0x081a235c _ZTV22CNavigationPropertyf22=0x09408054 _ZN22CNavigationPropertyf22C1Ev=0x081a2608 _ZTV22CNavigationPropertyf7a=0x0940817c _ZN22CNavigationPropertyf7aC1Ev=0x081a2cc8 _ZTV22CNavigationPropertyf7c=0x09408210 _ZN22CNavigationPropertyf7cC1Ev=0x081a3570 _ZTV22CNavigationPropertyd65=0x09408280 _ZN22CNavigationPropertyd65C1Ev=0x081a3740 _ZTV22CNavigationPropertyd64=0x09408314 _ZN22CNavigationPropertyd64C1Ev=0x081a3bd4 _ZTV22CNavigationPropertyf43=0x09408384 _ZN22CNavigationPropertyf43C1Ev=0x081a3f7c _ZTV22CNavigationPropertyf64=0x094083f4 _ZN22CNavigationPropertyf64C1Ev=0x081a42c8 _ZTV22CNavigationPropertyfb2=0x09408464 _ZN22CNavigationPropertyfb2C1Ev=0x081a4534 _ZTV22CNavigationProperty722=0x094085fc _ZN22CNavigationProperty722C1Ev=0x081a4dec _ZTV22CNavigationProperty745=0x0940884c _ZN22CNavigationProperty745C1Ev=0x081a58e4 _ZTV22CNavigationPropertyf80=0x094088bc _ZN22CNavigationPropertyf80C1Ev=0x081a5ab8 _ZTV22CNavigationPropertyf81=0x0940892c _ZN22CNavigationPropertyf81C1Ev=0x081a5d28 _ZTV22CNavigationPropertyfca=0x094089c0 _ZN22CNavigationPropertyfcaC1Ev=0x081a6058 _ZTV22CNavigationPropertyfcc=0x09408a30 _ZN22CNavigationPropertyfccC1Ev=0x081a6290 _ZTV22CNavigationPropertyf4c=0x09408ac4 _ZN22CNavigationPropertyf4cC1Ev=0x081a662c _ZTV22CNavigationPropertyf4d=0x09408b58 _ZN22CNavigationPropertyf4dC1Ev=0x081a69c8 _ZTV22CNavigationPropertyfb8=0x09408bc8 _ZN22CNavigationPropertyfb8C1Ev=0x081a6c84 _ZTV22CNavigationPropertyfb1=0x09408d84 _ZN22CNavigationPropertyfb1C1Ev=0x081a75c8 _ZTV22CNavigationPropertyfb0=0x09408df4 _ZN22CNavigationPropertyfb0C1Ev=0x081a7794 _ZTV22CNavigationPropertyfb3=0x09408e88 _ZN22CNavigationPropertyfb3C1Ev=0x081a7adc _ZTV22CNavigationPropertyfb4=0x09408ef8 _ZN22CNavigationPropertyfb4C1Ev=0x081a7d4c _ZTV22CNavigationPropertyfb5=0x09408f8c _ZN22CNavigationPropertyfb5C1Ev=0x081a8094 _ZTV22CNavigationPropertyfb6=0x09408ffc _ZN22CNavigationPropertyfb6C1Ev=0x081a8260 _ZTV22CNavigationPropertyf7e=0x09409124 _ZN22CNavigationPropertyf7eC1Ev=0x081a8894 */
+/* asmtree-syms: _ZN10CHBParaTagC1EhRK17CHBParaNumberInfo=0x0809ca50 _ZN26CHBLogFuncPropUnclassifiedC2EP16CHBLogFuncConfig=0x08186ecc _ZTV22CNavigationProperty116=0x09403824 _ZN22CNavigationProperty116C1Ev=0x08187270 _ZTV22CNavigationProperty430=0x09403894 _ZN13CHBParaStreamC1Ej=0x0809b8c0 _ZN22CNavigationProperty430C1Ev=0x08187488 _ZTV22CNavigationProperty231=0x09403904 _ZN10CHBParaTagC1EtRK17CHBParaNumberInfo=0x0809cc98 _ZN22CNavigationProperty231C1Ev=0x08187658 _ZTV22CNavigationProperty432=0x09403974 _ZN22CNavigationProperty432C1Ev=0x081878f8 _ZTV22CNavigationProperty433=0x094039e4 _ZN22CNavigationProperty433C1Ev=0x08187b00 _ZTV22CNavigationProperty434=0x09403a54 _ZN22CNavigationProperty434C1Ev=0x08187da0 _ZTV22CNavigationProperty235=0x09403ac4 _ZN22CNavigationProperty235C1Ev=0x08187f70 _ZTV22CNavigationProperty436=0x09403b34 _ZN22CNavigationProperty436C1Ev=0x08188154 _ZTV22CNavigationProperty237=0x09403ba4 _ZN22CNavigationProperty237C1Ev=0x08188324 _ZTV22CNavigationProperty238=0x09403c14 _ZN22CNavigationProperty238C1Ev=0x08188540 _ZTV22CNavigationProperty439=0x09403c84 _ZN22CNavigationProperty439C1Ev=0x081887c4 _ZTV22CNavigationProperty43a=0x09403cf4 _ZN22CNavigationProperty43aC1Ev=0x08188998 _ZTV22CNavigationProperty43b=0x09403d64 _ZN22CNavigationProperty43bC1Ev=0x08188c18 _ZN20CHBLogFuncPropSingleC2EP16CHBLogFuncConfig=0x08186f10 _ZTV22CNavigationProperty23c=0x09403dd4 _ZN22CNavigationProperty23cC1Ev=0x08188dfc _ZN13CHBParaStringC1ERK9CHBStringjiPFS0_PKciEPFiS2_PcicEc=0x08c57028 _ZTV22CNavigationPropertyf30=0x09403f48 _ZN9CHBStringD1Ev=0x08077774 _ZN22CNavigationPropertyf30C1Ev=0x0818988c _ZTV22CNavigationPropertyd18=0x094040bc _ZN10CHBParaTagC1EsRK17CHBParaNumberInfo=0x0809cb14 _ZN22CNavigationPropertyd18C1Ev=0x0818a2bc _ZTV22CNavigationProperty242=0x0940412c _ZN22CNavigationProperty242C1Ev=0x0818a54c _ZN10CHBParaTagC1EiRK17CHBParaNumberInfo=0x0809cdf4 _ZTV22CNavigationPropertyc42=0x0940419c _ZN22CNavigationPropertyc42C1Ev=0x0818a720 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN26CHBLogFuncPropUnclassifiedD2Ev=0x08186ef0 _ZN22CNavigationPropertyc42D1Ev=0x0818a928 _ZTV22CNavigationPropertyc43=0x0940420c _ZN22CNavigationPropertyc43C1Ev=0x0818ab34 _ZTV22CNavigationProperty243=0x0940427c _ZN22CNavigationProperty243C1Ev=0x0818ad0c _ZTV22CNavigationPropertyf46=0x09404414 _ZN10CHBParaTagC1EjRK17CHBParaNumberInfo=0x0809cf20 _ZN11CHBParaBoolC1Ei=0x0809e614 _ZN22CNavigationPropertyf46C1Ev=0x0818b630 _ZTV22CNavigationPropertyf47=0x09404484 _ZN22CNavigationPropertyf47C1Ev=0x0818ba30 _ZN28CHBLogFuncMethodUnclassifiedC2EP16CHBLogFuncConfig=0x08c64c20 _ZTV22CNavigationProperty450=0x094044f4 _ZN22CNavigationProperty450C1Ev=0x0818bc48 _ZTV22CNavigationProperty251=0x09404588 _ZN22CNavigationProperty251C1Ev=0x0818c1dc _ZTV22CNavigationProperty452=0x0940461c _ZN22CNavigationProperty452C1Ev=0x0818c720 _ZTV22CNavigationProperty253=0x094046b0 _ZN22CNavigationProperty253C1Ev=0x0818cbfc _ZTV22CNavigationProperty456=0x0940486c _ZN22CNavigationProperty456C1Ev=0x0818e020 _ZTV22CNavigationPropertyf55=0x09404994 _ZN22CNavigationPropertyf55C1Ev=0x0818e86c _ZTV22CNavigationPropertyf56=0x09404a04 _ZN13CHBParaStreamC1Ev=0x0809b87c _ZN22CNavigationPropertyf56C1Ev=0x0818ea0c _ZTV22CNavigationProperty260=0x09404a74 _ZN22CNavigationProperty260C1Ev=0x0818ece0 _ZTV22CNavigationPropertyf60=0x09404b08 _ZN22CNavigationPropertyf60C1Ev=0x0818f1a4 _ZTV22CNavigationProperty467=0x0940501c _ZN22CNavigationProperty467C1Ev=0x08190cdc _ZTV22CNavigationPropertyf67=0x0940508c _ZN22CNavigationPropertyf67C1Ev=0x08190fb4 _ZTV22CNavigationPropertyd67=0x094050fc _ZN22CNavigationPropertyd67C1Ev=0x08191290 _ZTV22CNavigationProperty468=0x0940516c _ZN22CNavigationProperty468C1Ev=0x0819159c _ZTV22CNavigationProperty469=0x094051dc _ZN22CNavigationProperty469C1Ev=0x08191874 _ZTV22CNavigationProperty46c=0x09405374 _ZN22CNavigationProperty46cC1Ev=0x081920bc _ZTV22CNavigationProperty470=0x09405530 _ZN22CNavigationProperty470C1Ev=0x08192984 _ZTV22CNavigationProperty472=0x09405658 _ZN22CNavigationProperty472C1Ev=0x08192f74 _ZTV22CNavigationProperty274=0x094057d0 _ZN22CNavigationProperty274C1Ev=0x0819356c _ZTV22CNavigationProperty276=0x0940598c _ZN22CNavigationProperty276C1Ev=0x08193d48 _ZTV22CNavigationProperty477=0x094059fc _ZN22CNavigationProperty477C1Ev=0x08193f14 _ZTV22CNavigationProperty478=0x09405a6c _ZN22CNavigationProperty478C1Ev=0x08194128 _ZTV22CNavigationProperty479=0x09405adc _ZN22CNavigationProperty479C1Ev=0x081942fc _ZTV22CNavigationProperty27a=0x09405b4c _ZN22CNavigationProperty27aC1Ev=0x081944d0 _ZTV22CNavigationProperty47a=0x09405bbc _ZN22CNavigationProperty47aC1Ev=0x08194784 _ZTV22CNavigationProperty27b=0x09405c2c _ZN22CNavigationProperty27bC1Ev=0x081949f8 _ZTV22CNavigationProperty47b=0x09405c9c _ZN22CNavigationProperty47bC1Ev=0x08194bb8 _ZTV22CNavigationProperty27c=0x09405d0c _ZN22CNavigationProperty27cC1Ev=0x08194d78 _ZTV22CNavigationProperty47d=0x09405d7c _ZN22CNavigationProperty47dC1Ev=0x08194f38 _ZTV22CNavigationProperty47f=0x09405dec _ZN22CNavigationProperty47fC1Ev=0x081950f8 _ZTV22CNavigationPropertyd7e=0x09405e5c _ZN22CNavigationPropertyd7eC1Ev=0x081952c8 _ZTV22CNavigationPropertye7e=0x09405ecc _ZN22CNavigationPropertye7eC1Ev=0x08195498 _ZTV22CNavigationProperty47e=0x09405f3c _ZN22CNavigationProperty47eC1Ev=0x081956c4 _ZTV22CNavigationPropertyf7f=0x09405fac _ZN22CNavigationPropertyf7fC1Ev=0x081958dc _ZTV22CNavigationProperty448=0x0940601c _ZN22CNavigationProperty448C1Ev=0x08195b70 _ZTV22CNavigationProperty449=0x0940608c _ZN22CNavigationProperty449C1Ev=0x08195d78 _ZTV22CNavigationProperty44a=0x094060fc _ZN22CNavigationProperty44aC1Ev=0x08196088 _ZTV22CNavigationProperty44b=0x0940616c _ZN22CNavigationProperty44bC1Ev=0x081963b0 _ZTV22CNavigationProperty44d=0x09406270 _ZN22CNavigationProperty44dC1Ev=0x081968c0 _ZTV22CNavigationPropertyd11=0x094062e0 _ZN22CNavigationPropertyd11C1Ev=0x08196a5c _ZTV22CNavigationPropertyd12=0x09406350 _ZN22CNavigationPropertyd12C1Ev=0x08196c34 _ZTV22CNavigationPropertyd13=0x094063c0 _ZN22CNavigationPropertyd13C1Ev=0x08196e00 _ZTV22CNavigationPropertye13=0x09406558 _ZN22CNavigationPropertye13C1Ev=0x081983d4 _ZTV22CNavigationPropertye20=0x094065ec _ZN22CNavigationPropertye20C1Ev=0x08198720 _ZTV22CNavigationPropertye21=0x0940665c _ZN22CNavigationPropertye21C1Ev=0x081988f0 _ZTV22CNavigationPropertye24=0x094066cc _ZN22CNavigationPropertye24C1Ev=0x08198bf8 _ZTV22CNavigationPropertye25=0x09406760 _ZN22CNavigationPropertye25C1Ev=0x08199140 _ZTV22CNavigationPropertyd7b=0x094067f4 _ZN22CNavigationPropertyd7bC1Ev=0x081996d4 _ZTV22CNavigationPropertyf8b=0x09406864 _ZN22CNavigationPropertyf8bC1Ev=0x081998a4 _ZTV22CNavigationPropertyf8c=0x094068d4 _ZN22CNavigationPropertyf8cC1Ev=0x08199ad0 _ZTV22CNavigationPropertyf8d=0x09406968 _ZN22CNavigationPropertyf8dC1Ev=0x08199e14 _ZTV22CNavigationPropertyfcf=0x094069d8 _ZN22CNavigationPropertyfcfC1Ev=0x0819a008 _ZTV22CNavigationPropertyf90=0x09406a48 _ZN22CNavigationPropertyf90C1Ev=0x0819a1e0 _ZTV22CNavigationPropertyf92=0x09406b70 _ZN22CNavigationPropertyf92C1Ev=0x0819a8a4 _ZTV22CNavigationPropertyfa4=0x09406c04 _ZN22CNavigationPropertyfa4C1Ev=0x0819ac64 _ZTV22CNavigationPropertyfa5=0x09406c98 _ZN22CNavigationPropertyfa5C1Ev=0x0819afd8 _ZTV20CNavigationMethodfa8=0x09406d2c _ZN20CNavigationMethodfa8C1Ev=0x0819b450 _ZTV22CNavigationPropertyf93=0x09406dc0 _ZN22CNavigationPropertyf93C1Ev=0x0819b758 _ZTV22CNavigationPropertyfa6=0x09406e54 _ZN22CNavigationPropertyfa6C1Ev=0x0819bba0 _ZTV22CNavigationPropertyfa7=0x09406ee8 _ZN22CNavigationPropertyfa7C1Ev=0x0819bf30 _ZTV22CNavigationPropertyf94=0x09406f58 _ZN22CNavigationPropertyf94C1Ev=0x0819c184 _ZTV22CNavigationPropertyf95=0x09406fc8 _ZN22CNavigationPropertyf95C1Ev=0x0819c39c _ZTV22CNavigationPropertyf96=0x09407038 _ZN22CNavigationPropertyf96C1Ev=0x0819c56c _ZTV22CNavigationPropertyf9f=0x094070a8 _ZN22CNavigationPropertyf9fC1Ev=0x0819c7fc _ZTV22CNavigationPropertyf97=0x09407118 _ZN22CNavigationPropertyf97C1Ev=0x0819ca8c _ZTV22CNavigationPropertyf98=0x09407188 _ZN22CNavigationPropertyf98C1Ev=0x0819cd00 _ZTV22CNavigationPropertyf99=0x094071f8 _ZN22CNavigationPropertyf99C1Ev=0x0819cf74 _ZTV22CNavigationPropertyf9a=0x09407268 _ZN22CNavigationPropertyf9aC1Ev=0x0819d18c _ZTV22CNavigationPropertyf9b=0x094072d8 _ZN22CNavigationPropertyf9bC1Ev=0x0819d3dc _ZTV22CNavigationPropertyf9c=0x09407348 _ZN22CNavigationPropertyf9cC1Ev=0x0819d62c _ZTV22CNavigationPropertyf9d=0x094073b8 _ZN22CNavigationPropertyf9dC1Ev=0x0819d904 _ZTV22CNavigationPropertyf9e=0x09407428 _ZN22CNavigationPropertyf9eC1Ev=0x0819dbdc _ZTV22CNavigationPropertyfa0=0x094074bc _ZN22CNavigationPropertyfa0C1Ev=0x0819dfe8 _ZTV22CNavigationPropertyfa1=0x09407550 _ZN22CNavigationPropertyfa1C1Ev=0x0819e35c _ZTV22CNavigationPropertyfa2=0x094075e4 _ZN22CNavigationPropertyfa2C1Ev=0x0819e6d8 _ZTV22CNavigationPropertyfab=0x094077a0 _ZN22CNavigationPropertyfabC1Ev=0x0819efe4 _ZTV22CNavigationPropertyd3e=0x094079f0 _ZN22CNavigationPropertyd3eC1Ev=0x0819fc50 _ZTV22CNavigationPropertyd3d=0x09407a60 _ZN22CNavigationPropertyd3dC1Ev=0x0819fea0 _ZTV22CNavigationPropertyd3f=0x09407ad0 _ZN22CNavigationPropertyd3fC1Ev=0x081a025c _ZTV22CNavigationPropertyd39=0x09407b64 _ZN22CNavigationPropertyd39C1Ev=0x081a05dc _ZTV22CNavigationPropertyc3c=0x09407bd4 _ZN22CNavigationPropertyc3cC1Ev=0x081a07b0 _ZTV22CNavigationPropertyf01=0x09407c44 _ZN22CNavigationPropertyf01C1Ev=0x081a0990 _ZTV22CNavigationPropertyfcd=0x09407cb4 _ZN22CNavigationPropertyfcdC1Ev=0x081a0bd0 _ZTV22CNavigationPropertyfce=0x09407d48 _ZN22CNavigationPropertyfceC1Ev=0x081a0ff4 _ZTV22CNavigationPropertyf70=0x09407db8 _ZN22CNavigationPropertyf70C1Ev=0x081a1254 _ZTV22CNavigationPropertyf71=0x09407e4c _ZN22CNavigationPropertyf71C1Ev=0x081a1a78 _ZTV22CNavigationPropertyf72=0x09407ebc _ZN22CNavigationPropertyf72C1Ev=0x081a1ce0 _ZTV22CNavigationPropertyf20=0x09407f2c _ZN22CNavigationPropertyf20C1Ev=0x081a1f54 _ZTV22CNavigationPropertyf21=0x09407fc0 _ZN22CNavigationPropertyf21C1Ev=0x081a235c _ZTV22CNavigationPropertyf22=0x09408054 _ZN22CNavigationPropertyf22C1Ev=0x081a2608 _ZTV22CNavigationPropertyf7a=0x0940817c _ZN22CNavigationPropertyf7aC1Ev=0x081a2cc8 _ZTV22CNavigationPropertyf7c=0x09408210 _ZN22CNavigationPropertyf7cC1Ev=0x081a3570 _ZTV22CNavigationPropertyd65=0x09408280 _ZN22CNavigationPropertyd65C1Ev=0x081a3740 _ZTV22CNavigationPropertyd64=0x09408314 _ZN22CNavigationPropertyd64C1Ev=0x081a3bd4 _ZTV22CNavigationPropertyf43=0x09408384 _ZN22CNavigationPropertyf43C1Ev=0x081a3f7c _ZTV22CNavigationPropertyf64=0x094083f4 _ZN22CNavigationPropertyf64C1Ev=0x081a42c8 _ZTV22CNavigationPropertyfb2=0x09408464 _ZN22CNavigationPropertyfb2C1Ev=0x081a4534 _ZTV22CNavigationProperty722=0x094085fc _ZN22CNavigationProperty722C1Ev=0x081a4dec _ZTV22CNavigationProperty745=0x0940884c _ZN22CNavigationProperty745C1Ev=0x081a58e4 _ZTV22CNavigationPropertyf80=0x094088bc _ZN22CNavigationPropertyf80C1Ev=0x081a5ab8 _ZTV22CNavigationPropertyf81=0x0940892c _ZN22CNavigationPropertyf81C1Ev=0x081a5d28 _ZTV22CNavigationPropertyfca=0x094089c0 _ZN22CNavigationPropertyfcaC1Ev=0x081a6058 _ZTV22CNavigationPropertyfcc=0x09408a30 _ZN22CNavigationPropertyfccC1Ev=0x081a6290 _ZTV22CNavigationPropertyf4c=0x09408ac4 _ZN22CNavigationPropertyf4cC1Ev=0x081a662c _ZTV22CNavigationPropertyf4d=0x09408b58 _ZN22CNavigationPropertyf4dC1Ev=0x081a69c8 _ZTV22CNavigationPropertyfb8=0x09408bc8 _ZN22CNavigationPropertyfb8C1Ev=0x081a6c84 _ZTV22CNavigationPropertyfb1=0x09408d84 _ZN22CNavigationPropertyfb1C1Ev=0x081a75c8 _ZTV22CNavigationPropertyfb0=0x09408df4 _ZN22CNavigationPropertyfb0C1Ev=0x081a7794 _ZTV22CNavigationPropertyfb3=0x09408e88 _ZN22CNavigationPropertyfb3C1Ev=0x081a7adc _ZTV22CNavigationPropertyfb4=0x09408ef8 _ZN22CNavigationPropertyfb4C1Ev=0x081a7d4c _ZTV22CNavigationPropertyfb5=0x09408f8c _ZN22CNavigationPropertyfb5C1Ev=0x081a8094 _ZTV22CNavigationPropertyfb6=0x09408ffc _ZN22CNavigationPropertyfb6C1Ev=0x081a8260 _ZTV22CNavigationPropertyf7e=0x09409124 _ZN22CNavigationPropertyf7eC1Ev=0x081a8894 */
+#include "CNavigationConstructors.h"
 #include "CNavigationFunctions.h"
 #include "CHBParaNumberInfos.h"
 
@@ -419,6 +420,51 @@ CNavigationProperty242::CNavigationProperty242()
     m_decMask.resize(0, 0);
 }
 
+CNavigationPropertyc42::CNavigationPropertyc42()
+    : CHBLogFuncPropUnclassified(CHBMOSTConfigManager::instance()->defaultConfig())
+    , m_parameter1((unsigned char)0, uint8Info)
+    , m_parameter2((int)0x80000000, int32Info)
+    , m_parameter3((int)0x80000000, int32Info)
+    , m_parameter4((short)-32768, int16Info)
+    , m_parameter5((unsigned char)0, uint8Info)
+    , m_parameter6((int)0x80000000, int32Info)
+    , m_parameter7((int)0x80000000, int32Info)
+    , m_parameter8((int)0x80000000, int32Info)
+    , m_parameter9((int)0x80000000, int32Info)
+    , m_parameter10((int)0x80000000, int32Info)
+    , m_parameter11((int)0x80000000, int32Info)
+{
+    m_16 = 1;
+    m_20 = 0;
+    m_notifiable = 1;
+    m_functionId = 0xc42;
+    m_flags = SUPPORTS_GET | SUPPORTS_STATUS | SUPPORTS_ERROR;
+    m_statusParams.reserve(11);
+    m_statusParams.append(&m_parameter1);
+    m_statusParams.append(&m_parameter2);
+    m_statusParams.append(&m_parameter3);
+    m_statusParams.append(&m_parameter4);
+    m_statusParams.append(&m_parameter5);
+    m_statusParams.append(&m_parameter6);
+    m_statusParams.append(&m_parameter7);
+    m_statusParams.append(&m_parameter8);
+    m_statusParams.append(&m_parameter9);
+    m_statusParams.append(&m_parameter10);
+    m_statusParams.append(&m_parameter11);
+    m_setParams.reserve(0);
+    m_setGetParams.reserve(0);
+    m_getParams.reserve(1);
+    m_getMask.resize(11, 0);
+    m_setMask.resize(1, 0);
+    m_incMask.resize(0, 0);
+    m_decMask.resize(0, 0);
+}
+
+CNavigationPropertyc42::~CNavigationPropertyc42()
+{
+    CHBMOSTConfigManager::instance()->release(m_config);
+}
+
 CNavigationPropertyc43::CNavigationPropertyc43()
     : CHBLogFuncPropUnclassified(CHBMOSTConfigManager::instance()->defaultConfig())
     , m_parameter((int)0x80000000, int32Info)
@@ -468,6 +514,44 @@ CNavigationProperty243::CNavigationProperty243()
     m_getParams.reserve(1);
     m_getMask.resize(5, 0);
     m_setMask.resize(6, 0);
+    m_incMask.resize(0, 0);
+    m_decMask.resize(0, 0);
+}
+
+CNavigationPropertyf46::CNavigationPropertyf46()
+    : CHBLogFuncPropUnclassified(CHBMOSTConfigManager::instance()->defaultConfig())
+    , m_parameter1((int)0x80000000, int32Info)
+    , m_parameter2((int)0x80000000, int32Info)
+    , m_parameter3((unsigned short)0, uint16Info)
+    , m_parameter4(0u, uint32Info)
+    , m_parameter5(0)
+    , m_parameter6((int)0x80000000, int32Info)
+    , m_parameter7((int)0x80000000, int32Info)
+    , m_parameter8((int)0x80000000, int32Info)
+    , m_parameter9((int)0x80000000, int32Info)
+    , m_parameter10(16)
+{
+    m_16 = 1;
+    m_20 = 0;
+    m_notifiable = 1;
+    m_functionId = 0xf46;
+    m_flags = SUPPORTS_GET | SUPPORTS_STATUS | SUPPORTS_ERROR;
+    m_statusParams.reserve(10);
+    m_statusParams.append(&m_parameter1);
+    m_statusParams.append(&m_parameter2);
+    m_statusParams.append(&m_parameter3);
+    m_statusParams.append(&m_parameter4);
+    m_statusParams.append(&m_parameter5);
+    m_statusParams.append(&m_parameter6);
+    m_statusParams.append(&m_parameter7);
+    m_statusParams.append(&m_parameter8);
+    m_statusParams.append(&m_parameter9);
+    m_statusParams.append(&m_parameter10);
+    m_setParams.reserve(0);
+    m_setGetParams.reserve(0);
+    m_getParams.reserve(1);
+    m_getMask.resize(10, 0);
+    m_setMask.resize(1, 0);
     m_incMask.resize(0, 0);
     m_decMask.resize(0, 0);
 }
@@ -1880,6 +1964,31 @@ CNavigationPropertyfa5::CNavigationPropertyfa5()
     m_abortMask.resize(0, 0);
 }
 
+CNavigationMethodfa8::CNavigationMethodfa8()
+    : CHBLogFuncMethodUnclassified(CHBMOSTConfigManager::instance()->defaultConfig(0))
+    , m_parameter1(0u, uint32Info)
+    , m_parameter2(0u, uint32Info)
+    , m_parameter3((unsigned short)0, uint16Info)
+{
+    m_16 = 1;
+    m_20 = 0;
+    m_acceptSessions = 0;
+    m_functionId = 0xfa8;
+    m_checkProcessing = 0;
+    m_flags = SUPPORTS_STARTRESULT | SUPPORTS_RESULT | SUPPORTS_ERROR;
+    m_resultParams.reserve(1);
+    m_startParams.reserve(0);
+    m_startResultParams.reserve(3);
+    m_startResultParams.append(&m_parameter1);
+    m_startResultParams.append(&m_parameter2);
+    m_startResultParams.append(&m_parameter3);
+    m_abortParams.reserve(0);
+    m_resultMask.resize(1, 0);
+    m_startMask.resize(0, 0);
+    m_startMask.resize(3, 0);
+    m_abortMask.resize(0, 0);
+}
+
 CNavigationPropertyf93::CNavigationPropertyf93()
     : CHBLogFuncMethodUnclassified(CHBMOSTConfigManager::instance()->defaultConfig(0))
     , m_parameter1(0u, uint32Info)
@@ -1940,6 +2049,30 @@ CNavigationPropertyfa6::CNavigationPropertyfa6()
     m_startMask.resize(0, 0);
     m_startMask.resize(3, 0);
     m_abortMask.resize(0, 0);
+}
+
+CNavigationPropertyfa7::CNavigationPropertyfa7()
+    : CHBLogFuncPropUnclassified(CHBMOSTConfigManager::instance()->defaultConfig())
+    , m_parameter1(0u, uint32Info)
+    , m_parameter2(0u, uint32Info)
+    , m_parameter3(0u, uint32Info)
+{
+    m_16 = 1;
+    m_20 = 0;
+    m_notifiable = 1;
+    m_functionId = 0xfa7;
+    m_flags = SUPPORTS_GET | SUPPORTS_STATUS | SUPPORTS_ERROR;
+    m_statusParams.reserve(3);
+    m_statusParams.append(&m_parameter1);
+    m_statusParams.append(&m_parameter2);
+    m_statusParams.append(&m_parameter3);
+    m_setParams.reserve(0);
+    m_setGetParams.reserve(0);
+    m_getParams.reserve(1);
+    m_getMask.resize(3, 0);
+    m_setMask.resize(1, 0);
+    m_incMask.resize(0, 0);
+    m_decMask.resize(0, 0);
 }
 
 CNavigationPropertyf94::CNavigationPropertyf94()
@@ -2578,6 +2711,31 @@ CNavigationPropertyf70::CNavigationPropertyf70()
     m_startMask.resize(0, 0);
     m_startMask.resize(4, 0);
     m_abortMask.resize(0, 0);
+}
+
+CNavigationPropertyf71::CNavigationPropertyf71()
+    : CHBLogFuncPropUnclassified(CHBMOSTConfigManager::instance()->defaultConfig())
+    , m_parameter1((unsigned short)0, uint16Info)
+    , m_parameter2((int)0x80000000, int32Info)
+    , m_parameter3((int)0x80000000, int32Info)
+{
+    m_16 = 1;
+    m_20 = 0;
+    m_notifiable = 1;
+    m_functionId = 0xf71;
+    m_flags = SUPPORTS_GET | SUPPORTS_STATUS | SUPPORTS_ERROR;
+    m_statusParams.reserve(3);
+    m_statusParams.append(&m_parameter1);
+    m_statusParams.append(&m_parameter2);
+    m_statusParams.append(&m_parameter3);
+    m_setParams.reserve(0);
+    m_setGetParams.reserve(0);
+    m_getParams.reserve(1);
+    m_getParams.append(&m_parameter1);
+    m_getMask.resize(3, 0);
+    m_setMask.resize(1, 0);
+    m_incMask.resize(0, 0);
+    m_decMask.resize(0, 0);
 }
 
 CNavigationPropertyf72::CNavigationPropertyf72()

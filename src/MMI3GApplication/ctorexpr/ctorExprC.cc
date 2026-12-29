@@ -68,45 +68,6 @@ struct Skin {
     virtual int v63();
 };
 
-extern char x084fe46c_d_09545a60[] __asm__("d_09545a60");
-extern char x084fe46c_d_09a6ba18[] __asm__("d_09a6ba18");
-int x084fe46c_FUN_08c59114() __asm__("FUN_08c59114");
-int x084fe46c_FUN_08c59634(int, int) __asm__("FUN_08c59634");
-void x084fe46c_FUN_08c64c20(char *, int) __asm__("FUN_08c64c20");
-void x084fe46c_FUN_0809ca50(char *, int, char *) __asm__("FUN_0809ca50");
-void x084fe46c_FUN_0809e120(char *, int) __asm__("FUN_0809e120");
-void x084fe46c_FUN_0809e178(char *, char *) __asm__("FUN_0809e178");
-void x084fe46c_FUN_0809b69c(char *, int, int) __asm__("FUN_0809b69c");
-void f084fe46c(char *self) __asm__("FUN_084fe46c");
-void f084fe46c(char *self)
-{
-    x084fe46c_FUN_08c64c20(self, x084fe46c_FUN_08c59634(x084fe46c_FUN_08c59114(), 0));
-    *(char **)(self + 0) = x084fe46c_d_09545a60;
-    x084fe46c_FUN_0809ca50(self + 432, 0, x084fe46c_d_09a6ba18);
-    x084fe46c_FUN_0809ca50(self + 456, 0, x084fe46c_d_09a6ba18);
-    x084fe46c_FUN_0809ca50(self + 480, 0, x084fe46c_d_09a6ba18);
-    *(int *)(self + 16) = 1;
-    *(int *)(self + 20) = 0;
-    *(int *)(self + 400) = 0;
-    *(short *)(self + 24) = 277;
-    *(int *)(self + 372) = 0;
-    *(int *)(self + 28) = 38916;
-    x084fe46c_FUN_0809e120(self + 272, 3);
-    x084fe46c_FUN_0809e178(self + 272, self + 480);
-    x084fe46c_FUN_0809e178(self + 272, self + 456);
-    x084fe46c_FUN_0809e178(self + 272, self + 432);
-    x084fe46c_FUN_0809e120(self + 232, 0);
-    x084fe46c_FUN_0809e120(self + 252, 3);
-    x084fe46c_FUN_0809e178(self + 252, self + 480);
-    x084fe46c_FUN_0809e178(self + 252, self + 456);
-    x084fe46c_FUN_0809e178(self + 252, self + 432);
-    x084fe46c_FUN_0809e120(self + 312, 0);
-    x084fe46c_FUN_0809b69c(self + 344, 3, 0);
-    x084fe46c_FUN_0809b69c(self + 332, 0, 0);
-    x084fe46c_FUN_0809b69c(self + 332, 3, 0);
-    x084fe46c_FUN_0809b69c(self + 356, 0, 0);
-}
-
 extern char x0850a2a4_d_09547ff4[] __asm__("d_09547ff4");
 int x0850a2a4_FUN_08c59114() __asm__("FUN_08c59114");
 void x0850a2a4_FUN_08c59a58(int, int) __asm__("FUN_08c59a58");
@@ -130,45 +91,6 @@ void f0850a2a4(char *self)
     x0850a2a4_FUN_0809cfb4(self + 464);
     x0850a2a4_FUN_0809cfb4(self + 440);
     x0850a2a4_FUN_08c628dc(self);
-}
-
-extern char x0853e2c8_d_0955410c[] __asm__("d_0955410c");
-extern char x0853e2c8_d_09a6b9d8[] __asm__("d_09a6b9d8");
-extern char x0853e2c8_d_09cdfc88[] __asm__("d_09cdfc88");
-extern char x0853e2c8_d_09cdfc98[] __asm__("d_09cdfc98");
-int x0853e2c8_FUN_08c59114() __asm__("FUN_08c59114");
-int x0853e2c8_FUN_08c594e0(int) __asm__("FUN_08c594e0");
-void x0853e2c8_FUN_08186ecc(char *, int) __asm__("FUN_08186ecc");
-void x0853e2c8_FUN_0809ca50(char *, int, char *) __asm__("FUN_0809ca50");
-void x0853e2c8_FUN_0809cc98(char *, int, char *) __asm__("FUN_0809cc98");
-void x0853e2c8_FUN_0809cf20(char *, int, char *) __asm__("FUN_0809cf20");
-void x0853e2c8_FUN_0809e120(char *, int) __asm__("FUN_0809e120");
-void x0853e2c8_FUN_0809e178(char *, char *) __asm__("FUN_0809e178");
-void x0853e2c8_FUN_0809b69c(char *, int, int) __asm__("FUN_0809b69c");
-void f0853e2c8(char *self) __asm__("FUN_0853e2c8");
-void f0853e2c8(char *self)
-{
-    x0853e2c8_FUN_08186ecc(self, x0853e2c8_FUN_08c594e0(x0853e2c8_FUN_08c59114()));
-    *(char **)(self + 0) = x0853e2c8_d_0955410c;
-    x0853e2c8_FUN_0809ca50(self + 424, 0, x0853e2c8_d_09cdfc98);
-    x0853e2c8_FUN_0809cc98(self + 448, 1, x0853e2c8_d_09cdfc88);
-    x0853e2c8_FUN_0809cf20(self + 472, 0, x0853e2c8_d_09a6b9d8);
-    *(int *)(self + 16) = 1;
-    *(int *)(self + 20) = 0;
-    *(int *)(self + 232) = 1;
-    *(short *)(self + 24) = 3458;
-    *(int *)(self + 28) = 36864;
-    x0853e2c8_FUN_0809e120(self + 336, 3);
-    x0853e2c8_FUN_0809e178(self + 336, self + 472);
-    x0853e2c8_FUN_0809e178(self + 336, self + 448);
-    x0853e2c8_FUN_0809e178(self + 336, self + 424);
-    x0853e2c8_FUN_0809e120(self + 236, 0);
-    x0853e2c8_FUN_0809e120(self + 296, 0);
-    x0853e2c8_FUN_0809e120(self + 316, 0);
-    x0853e2c8_FUN_0809b69c(self + 388, 3, 0);
-    x0853e2c8_FUN_0809b69c(self + 376, 0, 0);
-    x0853e2c8_FUN_0809b69c(self + 400, 0, 0);
-    x0853e2c8_FUN_0809b69c(self + 412, 0, 0);
 }
 
 extern char x0854b9f0_d_095571d0[] __asm__("d_095571d0");

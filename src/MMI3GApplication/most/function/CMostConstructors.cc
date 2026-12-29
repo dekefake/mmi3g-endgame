@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CHBParaTagC1EhRK17CHBParaNumberInfo=0x0809ca50 _ZN26CHBLogFuncPropUnclassifiedC2EP16CHBLogFuncConfig=0x08186ecc _ZTV16CMostProperty110=0x095457e0 _ZN13CHBParaStreamC1Ej=0x0809b8c0 _ZN16CMostProperty110C1Ev=0x084fd780 _ZN28CHBLogFuncMethodUnclassifiedC2EP16CHBLogFuncConfig=0x08c64c20 _ZTV16CMostProperty111=0x09545850 _ZN16CMostProperty111C1Ev=0x084fd9f0 _ZTV16CMostProperty113=0x09545978 _ZN11CHBParaBoolC1Ei=0x0809e614 _ZN16CMostProperty113C1Ev=0x084fdf8c _ZTV16CMostProperty114=0x095459e8 _ZN13CHBParaStringC1ERK9CHBStringjiPFS0_PKciEPFiS2_PcicEc=0x08c57028 _ZN9CHBStringD1Ev=0x08077774 _ZN16CMostProperty114C1Ev=0x084fe214 _ZTV16CMostProperty116=0x09545aec _ZN16CMostProperty116C1Ev=0x084fe77c _ZTV16CMostProperty200=0x09545bcc _ZN16CMostProperty200C1Ev=0x084fe994 _ZTV16CMostProperty201=0x09545c60 _ZN16CMostProperty201C1Ev=0x084fed84 _ZN20CHBLogFuncPropSingleC2EP16CHBLogFuncConfig=0x08186f10 _ZTV16CMostProperty202=0x09545cf4 _ZN16CMostProperty202C1Ev=0x084ff0ec _ZTV16CMostProperty250=0x09545d64 _ZN16CMostProperty250C1Ev=0x084ff288 _ZTV16CMostProperty252=0x09545e8c _ZN16CMostProperty252C1Ev=0x084ff944 _ZTV16CMostProperty262=0x09546210 _ZN16CMostProperty262C1Ev=0x085000a8 _ZTV16CMostProperty263=0x095462a4 _ZN16CMostProperty263C1Ev=0x08500530 _ZTV16CMostProperty264=0x09546338 _ZN16CMostProperty264C1Ev=0x085007e4 _ZTV16CMostProperty400=0x095463cc _ZN10CHBParaTagC1EtRK17CHBParaNumberInfo=0x0809cc98 _ZN16CMostProperty400C1Ev=0x08500c04 _ZTV16CMostProperty420=0x0954668c _ZN16CMostProperty420C1Ev=0x085017f4 _ZTV16CMostProperty422=0x09546770 _ZN16CMostProperty422C1Ev=0x08501998 _ZTV16CMostProperty423=0x095467e0 _ZN16CMostProperty423C1Ev=0x08501b58 _ZTV16CMostProperty426=0x09546934 _ZN16CMostProperty426C1Ev=0x08501f64 _ZTV16CMostProperty427=0x095469a4 _ZN16CMostProperty427C1Ev=0x08502100 _ZTV16CMostProperty428=0x09546a14 _ZN16CMostProperty428C1Ev=0x0850229c _ZTV16CMostProperty441=0x09546aa8 _ZN16CMostProperty441C1Ev=0x08502538 _ZTV16CMostProperty442=0x09546b18 _ZN16CMostProperty442C1Ev=0x08502750 _ZTV16CMostProperty443=0x09546bac _ZN16CMostProperty443C1Ev=0x08502ae4 _ZTV16CMostProperty446=0x09546c40 _ZN16CMostProperty446C1Ev=0x08502d98 _ZTV16CMostProperty502=0x09546f78 _ZN16CMostProperty502C1Ev=0x08503c98 _ZTV16CMostProperty503=0x0954700c _ZN16CMostProperty503C1Ev=0x08504150 _ZTV16CMostProperty504=0x095470a0 _ZN16CMostProperty504C1Ev=0x085045c0 _ZTV16CMostProperty521=0x0954757c _ZN16CMostProperty521C1Ev=0x0850561c _ZTV16CMostProperty522=0x09547610 _ZN16CMostProperty522C1Ev=0x08505a00 _ZTV16CMostProperty600=0x09547d50 _ZN10CHBParaTagC1EjRK17CHBParaNumberInfo=0x0809cf20 _ZN16CMostProperty600C1Ev=0x08506de0 _ZTV16CMostProperty603=0x09547f0c _ZN16CMostProperty603C1Ev=0x0850776c _ZTV16CMostProperty604=0x09547f7c _ZN16CMostProperty604C1Ev=0x08507a78 _ZTV16CMostPropertyc00=0x0954805c _ZN16CMostPropertyc00C1Ev=0x08507dc0 _ZTV16CMostPropertyc01=0x095480cc _ZN16CMostPropertyc01C1Ev=0x08507f94 _ZTV16CMostPropertyc02=0x0954813c _ZN16CMostPropertyc02C1Ev=0x08508168 _ZTV16CMostPropertyc11=0x09548264 _ZN16CMostPropertyc11C1Ev=0x085087d0 _ZTV16CMostPropertyc20=0x095482d4 _ZN15CHBParaBitFieldC1Ehi=0x08c58670 _ZN16CMostPropertyc20C1Ev=0x085089f0 _ZTV16CMostPropertyf00=0x095486a0 _ZN16CMostPropertyf00C1Ev=0x08509b90 */
+/* asmtree-syms: _ZN10CHBParaTagC1EhRK17CHBParaNumberInfo=0x0809ca50 _ZN26CHBLogFuncPropUnclassifiedC2EP16CHBLogFuncConfig=0x08186ecc _ZTV16CMostProperty110=0x095457e0 _ZN13CHBParaStreamC1Ej=0x0809b8c0 _ZN16CMostProperty110C1Ev=0x084fd780 _ZN28CHBLogFuncMethodUnclassifiedC2EP16CHBLogFuncConfig=0x08c64c20 _ZTV16CMostProperty111=0x09545850 _ZN16CMostProperty111C1Ev=0x084fd9f0 _ZTV16CMostProperty113=0x09545978 _ZN11CHBParaBoolC1Ei=0x0809e614 _ZN16CMostProperty113C1Ev=0x084fdf8c _ZTV16CMostProperty114=0x095459e8 _ZN13CHBParaStringC1ERK9CHBStringjiPFS0_PKciEPFiS2_PcicEc=0x08c57028 _ZN9CHBStringD1Ev=0x08077774 _ZN16CMostProperty114C1Ev=0x084fe214 _ZTV14CMostMethod115=0x09545a58 _ZN14CMostMethod115C1Ev=0x084fe46c _ZTV16CMostProperty116=0x09545aec _ZN16CMostProperty116C1Ev=0x084fe77c _ZTV16CMostProperty200=0x09545bcc _ZN16CMostProperty200C1Ev=0x084fe994 _ZTV16CMostProperty201=0x09545c60 _ZN16CMostProperty201C1Ev=0x084fed84 _ZN20CHBLogFuncPropSingleC2EP16CHBLogFuncConfig=0x08186f10 _ZTV16CMostProperty202=0x09545cf4 _ZN16CMostProperty202C1Ev=0x084ff0ec _ZTV16CMostProperty250=0x09545d64 _ZN16CMostProperty250C1Ev=0x084ff288 _ZTV16CMostProperty252=0x09545e8c _ZN16CMostProperty252C1Ev=0x084ff944 _ZTV16CMostProperty262=0x09546210 _ZN16CMostProperty262C1Ev=0x085000a8 _ZTV16CMostProperty263=0x095462a4 _ZN16CMostProperty263C1Ev=0x08500530 _ZTV16CMostProperty264=0x09546338 _ZN16CMostProperty264C1Ev=0x085007e4 _ZTV16CMostProperty400=0x095463cc _ZN10CHBParaTagC1EtRK17CHBParaNumberInfo=0x0809cc98 _ZN16CMostProperty400C1Ev=0x08500c04 _ZTV16CMostProperty420=0x0954668c _ZN16CMostProperty420C1Ev=0x085017f4 _ZTV16CMostProperty422=0x09546770 _ZN16CMostProperty422C1Ev=0x08501998 _ZTV16CMostProperty423=0x095467e0 _ZN16CMostProperty423C1Ev=0x08501b58 _ZTV16CMostProperty426=0x09546934 _ZN16CMostProperty426C1Ev=0x08501f64 _ZTV16CMostProperty427=0x095469a4 _ZN16CMostProperty427C1Ev=0x08502100 _ZTV16CMostProperty428=0x09546a14 _ZN16CMostProperty428C1Ev=0x0850229c _ZTV16CMostProperty441=0x09546aa8 _ZN16CMostProperty441C1Ev=0x08502538 _ZTV16CMostProperty442=0x09546b18 _ZN16CMostProperty442C1Ev=0x08502750 _ZTV16CMostProperty443=0x09546bac _ZN16CMostProperty443C1Ev=0x08502ae4 _ZTV16CMostProperty446=0x09546c40 _ZN16CMostProperty446C1Ev=0x08502d98 _ZTV16CMostProperty502=0x09546f78 _ZN16CMostProperty502C1Ev=0x08503c98 _ZTV16CMostProperty503=0x0954700c _ZN16CMostProperty503C1Ev=0x08504150 _ZTV16CMostProperty504=0x095470a0 _ZN16CMostProperty504C1Ev=0x085045c0 _ZTV16CMostProperty521=0x0954757c _ZN16CMostProperty521C1Ev=0x0850561c _ZTV16CMostProperty522=0x09547610 _ZN16CMostProperty522C1Ev=0x08505a00 _ZTV16CMostProperty600=0x09547d50 _ZN10CHBParaTagC1EjRK17CHBParaNumberInfo=0x0809cf20 _ZN16CMostProperty600C1Ev=0x08506de0 _ZTV16CMostProperty603=0x09547f0c _ZN16CMostProperty603C1Ev=0x0850776c _ZTV16CMostProperty604=0x09547f7c _ZN16CMostProperty604C1Ev=0x08507a78 _ZTV16CMostPropertyc00=0x0954805c _ZN16CMostPropertyc00C1Ev=0x08507dc0 _ZTV16CMostPropertyc01=0x095480cc _ZN16CMostPropertyc01C1Ev=0x08507f94 _ZTV16CMostPropertyc02=0x0954813c _ZN16CMostPropertyc02C1Ev=0x08508168 _ZTV16CMostPropertyc11=0x09548264 _ZN16CMostPropertyc11C1Ev=0x085087d0 _ZTV16CMostPropertyc20=0x095482d4 _ZN15CHBParaBitFieldC1Ehi=0x08c58670 _ZN16CMostPropertyc20C1Ev=0x085089f0 _ZTV16CMostPropertyf00=0x095486a0 _ZN16CMostPropertyf00C1Ev=0x08509b90 */
+#include "CMostConstructors.h"
 #include "CMostFunctions.h"
 #include "CHBParaNumberInfos.h"
 
@@ -127,6 +128,34 @@ CMostProperty114::CMostProperty114()
     m_setMask.resize(1, 0);
     m_incMask.resize(0, 0);
     m_decMask.resize(0, 0);
+}
+
+CMostMethod115::CMostMethod115()
+    : CHBLogFuncMethodUnclassified(CHBMOSTConfigManager::instance()->defaultConfig(0))
+    , m_parameter1((unsigned char)0, uint8Info)
+    , m_parameter2((unsigned char)0, uint8Info)
+    , m_parameter3((unsigned char)0, uint8Info)
+{
+    m_16 = 1;
+    m_20 = 0;
+    m_acceptSessions = 0;
+    m_functionId = 0x115;
+    m_checkProcessing = 0;
+    m_flags = SUPPORTS_STARTRESULT | SUPPORTS_PROCESSING | SUPPORTS_RESULT | SUPPORTS_ERROR;
+    m_resultParams.reserve(3);
+    m_resultParams.append(&m_parameter3);
+    m_resultParams.append(&m_parameter2);
+    m_resultParams.append(&m_parameter1);
+    m_startParams.reserve(0);
+    m_startResultParams.reserve(3);
+    m_startResultParams.append(&m_parameter3);
+    m_startResultParams.append(&m_parameter2);
+    m_startResultParams.append(&m_parameter1);
+    m_abortParams.reserve(0);
+    m_resultMask.resize(3, 0);
+    m_startMask.resize(0, 0);
+    m_startMask.resize(3, 0);
+    m_abortMask.resize(0, 0);
 }
 
 CMostProperty116::CMostProperty116()
