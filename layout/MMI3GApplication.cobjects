@@ -8183,7 +8183,6 @@ split src/MMI3GApplication/leaf/padded/calls_nosib_cse.cc
 split src/MMI3GApplication/leaf/padded/calls_nosib_fp_cse.cc
 split src/MMI3GApplication/leaf/padded/calls_nosib_nofp.cc
 split src/MMI3GApplication/leaf/padded/fields_fp_cse.cc
-split src/MMI3GApplication/leaf/padded/fields_nd_fp_cse.cc
 split src/MMI3GApplication/leaf/padded/fields_nofp.cc
 split src/MMI3GApplication/leaf/padded/goto.cc
 split src/MMI3GApplication/leaf/padded/goto_fp_cse.cc
@@ -18264,3 +18263,17 @@ split src/MMI3GApplication/hb/serviceObjectDestructors.cc
 split src/MMI3GApplication/xac/xacServiceDestructors.cc
 split src/MMI3GApplication/nav/CMostStreamFieldAdapters.cc
 split src/MMI3GApplication/event/CHBStreamPayloadConstructors.cc
+split src/MMI3GApplication/netfront/browser_accessors.c
+split src/MMI3GApplication/netfront/cache_accessors.c
+split src/MMI3GApplication/netfront/composition_accessors.c
+split src/MMI3GApplication/netfront/core_accessors.c
+split src/MMI3GApplication/netfront/css_accessors.c
+split src/MMI3GApplication/netfront/dom_accessors.c
+split src/MMI3GApplication/netfront/engine_accessors.c
+split src/MMI3GApplication/netfront/image_accessors.c
+split src/MMI3GApplication/netfront/js_accessors.c
+split src/MMI3GApplication/netfront/style_accessors.c
+split src/MMI3GApplication/netfront/transfer_accessors.c
+split src/MMI3GApplication/netfront/view_accessors.c
+split src/MMI3GApplication/netfront/widget_accessors.c
+split src/MMI3GApplication/netfront/xml_accessors.c
