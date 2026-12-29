@@ -9191,14 +9191,6 @@ split src/MMI3GApplication/famr3/famr3_tn.cc
 split src/MMI3GApplication/famr3/traceApplyAll.cc
 split src/MMI3GApplication/famr3/emptyStringRecordCtor.cc
 split src/MMI3GApplication/famr3/famr3_rm.cc
-split src/MMI3GApplication/famr4/famr4_bitset.cc
-split src/MMI3GApplication/famr4/famr4_clamp.cc
-split src/MMI3GApplication/famr4/famr4_dtor2.cc
-split src/MMI3GApplication/famr4/famr4_mode3.cc
-split src/MMI3GApplication/famr4/famr4_newadd.cc
-split src/MMI3GApplication/famr4/famr4_onoff.cc
-split src/MMI3GApplication/famr4/famr4_retry.cc
-split src/MMI3GApplication/famr4/famr4_strcall.cc
 split src/MMI3GApplication/famr4/oslift_nosib.c
 split src/MMI3GApplication/famr7/famr7_fam20_ins2.cc
 split src/MMI3GApplication/famr7/famr7_fam20_msgset.cc
@@ -18012,3 +18004,9 @@ split src/MMI3GApplication/tvhi01/CNADTelStartupHandlerObjectDataMethods.cc
 split src/MMI3GApplication/most/CNavStreamFunctions.cc
 split src/MMI3GApplication/nav/CNavResultCommandMethods.cc
 split src/MMI3GApplication/fuf/CPatternItemRef.cc
+split src/MMI3GApplication/swdl/swdlFileIoRetries.cc
+split src/MMI3GApplication/car/CCarComfortBAPHandlerBitSetters.cc
+split src/MMI3GApplication/car/CCarParkingSystemBAPHandlerSetters.cc
+split src/MMI3GApplication/car/CCarDriverAssistanceBAPHandlerSetters.cc
+split src/MMI3GApplication/car/CCarPresCtrlDestructors.cc
+split src/MMI3GApplication/addressbook/CAddressbookPresCtrlSpellerActions.cc
