@@ -1,3 +1,4 @@
+# address name
 0001ec00 interrupt_vectors
 0001ee00 int4_isr
 0001f080 int5_isr
@@ -415,6 +416,7 @@
 807d8080 EDMA_intFree
 807d8200 PCI_xfrConfig
 807d8280 sprintf
+807d8400 memcpy
 807d8480 _cvtfd
 807d84e0 wma_alg_alloc
 807d8540 EDMA_qdmaConfig
@@ -652,6 +654,8 @@
 809720e0 mp3dec_version
 80972598 mp3dec_codec_control
 809729e4 mp3dec_codec_process
+80978020 MEM_alloc
+809786c0 MEM_free
 8097c440 h264mp_cabac_bypass
 8097c540 h264mp_cabac_decode_bins
 8097c6e0 h264mp_cabac_residual
@@ -775,5 +779,13 @@
 809d2c60 h264mp_update_qp
 809d6120 c_int00
 809d6920 ac3dec_decode_frame
+809d8c98 heap_system
+809d8c9c heap_internal
+809d8ca0 heap_mixer
+809d8ca4 heap_streams
+809d8ca8 heap_frames
+809d8cac heap_audio
+809d8cb0 heap_video
+809d8cb4 heap_shared
+809d8cb8 heap_bitstream
 809da6e0 vector_headroom
-# address name

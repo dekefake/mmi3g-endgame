@@ -1,3 +1,4 @@
+# address size source flags
 0001e980 200 src/NvDspCodecs/bios/sys_trace_buf.c
 0001f484 80 src/NvDspCodecs/bios/sts_objects.c
 0001f614 30 src/NvDspCodecs/bios/log_objects.c
@@ -344,7 +345,6 @@
 8085f14f 15 src/NvDspCodecs/main/build_date_time.c
 8085f164 cd src/NvDspCodecs/main/main_strings.c
 8085f231 d5 src/NvDspCodecs/transfer/transfer_scheduler_sem_strings.c
-8085f306 ac src/NvDspCodecs/transfer/transfer_scheduler_mem_strings.c
 8085f3b2 76 src/NvDspCodecs/wrappers/wmvdec_wrapper_strings.c
 8085f428 6a src/NvDspCodecs/main/codec_device_names.c
 8085f492 51 src/NvDspCodecs/transfer/transfer_scheduler_timer_strings.c
@@ -779,4 +779,3 @@
 809d7e00 21 src/NvDspCodecs/wmv9/wmv9_mr_inter_delta_run_notlast.c
 809d7e28 5 src/NvDspCodecs/wmv9/wmv9_mr_inter_delta_run_last.c
 809da840 e2 src/NvDspCodecs/bios/sts_format_strings.c
-# address size source flags

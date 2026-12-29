@@ -22,23 +22,40 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - `layout/NvDspCodecs.units`: `address size source [flags]`, one object per file, sorted by address. The object must be
   global and named like the file. `tools/dspunit.py` strips the directives from GCC's assembly and the section's assembly file
   includes it in place of the original bytes. Alignment is dropped too: the size in the list has to be the exact size.
-- Only data. The code is TI's compiler at `-O2`/`-O3` and hand-written assembly. GCC 16.2 (`$GCC_TIC6X`) does not come
-  close: `return 0;` is `bnop .S2 b3,4; mvk .L1 0,a4` in the firmware and `b .S2 b3 || mvk .D1 0,a4; nop 5` from GCC, at
-  every option tried, and TI's packets padded with `|| nop 1` have no counterpart. Identical C needs TI's own compiler.
+- GCC is for data only. GCC 16.2 (`$GCC_TIC6X`) does not make TI's code at any option tried: `return 0;` is `bnop .S2 b3,4; mvk .L1 0,a4` in
+  the firmware and `b .S2 b3 || mvk .D1 0,a4; nop 5` from GCC, and TI's packets padded with `|| nop 1` have no counterpart.
+
+## C functions
+
+- `layout/NvDspCodecs.functions`: `address size source section [flags]`, sorted by address, compiled by TI's CGT 5.1.0 with
+  `-mv6400 -g --mem_model:data=far -mo` (no `-o`: nVidia's code is not optimized, every variable lives on the stack).
+  `-mo` gives each function its own section, `.text:_name`. `.const` and `.switch` sections are listed the same way, and a `.far` one whose
+  address is uninitialized memory only defines its symbol.
+- `tools/dspcoff.py` turns the listed sections of the object into `.word` lines and relocations against the names in
+  `layout/NvDspCodecs.symbols` or of other units. nVidia's functions are only 4-byte aligned, and a branch offset counts from its 32-byte
+  fetch packet, so it moves the offsets to the function's real address, as a linker does.
+- `python3 tools/dspmatch.py <source.c>` compiles a file, finds each function in the image, prints its layout line and the address of
+  everything it uses, or the differences (`--at name=address` for a function that does not match yet or is there twice). It needs
+  one build first, for the compiler and the firmware.
+- `assert` is the one of TI's `assert.h`. Its texts hold the original file name and line, so name the source like the original,
+  begin it with `#line 1 "<name>"` and put the asserts on their lines. The strings of a file are one `.const` section in source order: with every
+  assert of the file in place it can be listed and replaces the `*_strings.c` file, also while some functions do not match yet.
+- The linker sorted the files by size, and a file's functions are together in source order.
+- Source shapes: `if (c < n) n = c;` matches where `if (n > c) n = c;` and `?:` do not, the operand order of a comparison shows. A
+  parameter reloaded from the stack right before a call is converted there, `unsigned` to `int` for example.
 
 ## Which TI compiler
 
-**nVidia's code: CGT 5.1.11 matches** (`cl6x -mv6400 -g --mem_model:data=far -mo`, no `-o`, at least for the functions tried). TI gives it out
-after a login and an export form, as `ti_cgt_c6000_5.1.11_setup_linux_x86.bin` (sha256
-`bbfc2ffe05c4f3da2ae5472678b8d87f190a278c91025a6840c88eabcb119fb6`).
+**nVidia's code: CGT 5.1.0.** TI gives it out after a login and an export form; `nix/toolchains.nix` (`ti-cgt-c6000`) has the address and
+the hash, and the setup is in `SOURCE.md`. 5.1.11 makes the same code for the functions tried, but 118 of the 349 functions
+of 5.1.0's `rts6400.lib` are in the image byte for byte, against 39 of 348 for 5.1.11 and 10 for 6.0.x.
 
-- The functions at 0x807bca54 (27 words) and 0x8078cd20 (28 words) come out identical apart from the addresses the linker fills in. `if (c < n) n = c;`
-  matches where `if (n > c) n = c;` and `?:` do not: the operand order of a comparison shows in the code.
 - 6.0.7, 6.0.16, 6.0.31, 6.1.10, 6.1.23 and 7.4.24 do not match, in 78 C forms and with every option tried.
-- 39 functions of its `rts6400.lib` are in the image byte for byte, against 10 for 6.0.x. DSP/BIOS 5.33.05 has 12.
+- 12 functions of DSP/BIOS 5.33.05 are in the image.
 
-**CSL needs an older one.** 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image. Its release note gives CGT
-4.32 or 5.1.0 with `-mo -al -k -qq -o3 -ml3`. 5.1.11 with those flags makes 70 of the library's 246 functions, and a search of the image
-finds none of those (it skips functions under 8 words). In `IRQ_disable` it takes the `.L` unit where the library has `.D`. The codec libraries prefer `.D` as well.
+**CSL needs another one, probably 4.32.** 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image. Its release
+note gives CGT 4.32 or 5.1.0 with `-mo -al -k -qq -o3 -ml3`. 5.1.0 and 5.1.11 with those flags make 70 of the library's 246
+functions, and a search of the image finds none of those (it skips functions under 8 words). In `IRQ_disable` they take the `.L`
+unit where the library has `.D`. The codec libraries prefer `.D` as well.
 
 TI's compiler, sources and libraries are under TI's licence and stay out of the repo.

@@ -1,0 +1,7 @@
+# address size source section flags
+807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text:_sbcenc_exit
+807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text:_mp3enc_exit
+807d2720 64 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_alloc
+807d2784 50 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_free
+807d27d4 34 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_memcpy
+8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const

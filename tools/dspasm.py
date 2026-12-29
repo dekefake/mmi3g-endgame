@@ -8,6 +8,8 @@ import subprocess
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
+import ticoff
+
 CROSS = os.path.join(os.environ["BINUTILS_TIC6X"], "bin/tic6x-elf-")
 AS = [CROSS + "as", "-march=c64x", "-mlittle-endian", "-mno-dsbt"]
 LINE = re.compile(r"\s*([0-9a-f]+):\s+([0-9a-f]{8})\s+(.*)")
@@ -264,10 +266,16 @@ def settle(image, name, address, blob, path, taken):
     raise SystemExit(name + ": does not settle")
 
 
+def functions(path):
+    for address, size, source, section, flags in ticoff.functions(path):
+        yield address, size, ticoff.unit_name(source, section), source, flags
+
+
 def script(image):
     lines = ["SECTIONS", "{"]
     for name, address, blob, kind in sorted(image.sections, key=lambda s: s[1]):
         lines.append('  "%s" 0x%08x : SUBALIGN(1) { KEEP(*("%s")) }' % (name, address, name))
+    lines += ["  %s = 0x%08x;" % (n, a) for a, n in sorted(image.names.items()) if image.kind(a) is None]
     return "\n".join(lines + ["  /DISCARD/ : { *(*) }", "}"]) + "\n"
 
 
@@ -276,16 +284,18 @@ def main():
     p.add_argument("elf")
     p.add_argument("layout")
     p.add_argument("units")
+    p.add_argument("functions")
     p.add_argument("symbols")
     p.add_argument("out")
     p.add_argument("--only")
     args = p.parse_args()
-    taken = list(units(args.units))
+    taken = [*units(args.units), *functions(args.functions)]
     names = {**dict(symbols(args.symbols)), **{start: stem for start, _, stem, *_ in taken}}
     if len(set(names.values())) != len(names):
         raise SystemExit("a name is used twice: %s" % ", ".join(sorted({n for n in names.values() if list(names.values()).count(n) > 1})))
     image = Image(records(open(args.elf, "rb").read()), sections(args.layout), names)
     image.labels |= set(names)
+    taken = [unit for unit in taken if image.kind(unit[0])]
     for start, size, stem, *_ in taken:
         if not any(a <= start and start + size <= a + len(b) for _, a, b, _ in image.sections):
             raise SystemExit("%s: %08x+%x is not inside one section" % (stem, start, size))

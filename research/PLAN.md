@@ -38,9 +38,9 @@ Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-po
 
 ## NvDspCodecs
 
-The media DSP's program. All of it builds from generated assembly; data tables move to C one by one
-(`layout/NvDspCodecs.units`) and functions get names (`layout/NvDspCodecs.symbols`). Code stays assembly: GCC cannot match
-TI's compiler (`research/NvDspCodecs.md`).
+The media DSP's program. nVidia's functions move to C built with TI's compiler, one original file at a time
+(`layout/NvDspCodecs.functions`, method in `research/NvDspCodecs.md`); data tables are C built with GCC (`layout/NvDspCodecs.units`). The rest builds from
+generated assembly. TI's and Ittiam's codecs, CSL and the hand-written code stay assembly until a compiler for them turns up.
 
 ## Out of scope
 

@@ -405,4 +405,35 @@ rec {
     bsdtar -xf "BNav_EU_K0260_1_D1_(A4-A5-Q5-Q7).rar" -C $out/sss/general --strip-components 5 2/sssGen/data/0/default
     (cd $out && sha256sum -c --quiet ${../layout/bnav.fw.sha256})
   '';
+  ti-cgt-c6000 = pkgs.pkgsi686Linux.runCommandCC "ti-cgt-c6000-5.1.0" {
+    src = (pkgs.requireFile {
+      name = "ti_cgt_c6000_5.1.0_setup_linux_x86.bin";
+      sha256 = "e08b20e1aab53e95579bfa80aa3f310dcaf0299edca86d702c640f35173921ad";
+      message = ''
+        TI's C6000 compiler 5.1.0 is not in the store. Log in to TI, fill in the export form at
+        https://software-dl.ti.com/dsps/forms/self_cert_export.html?prod_no=ti_cgt_c6000_5.1.0_setup_linux_x86.bin&ref_url=https://software-dl.ti.com/dsps/dsps_registered_sw/sdo_ccstudio/codegen/C6000/5.1.0
+        and add the file:
+          nix store add --mode flat --name ti_cgt_c6000_5.1.0_setup_linux_x86.bin ti_cgt_c6000_5.1.0_setup_linux_x86.bin
+        The build installs it without asking, so add it only if you accept TI's licence: run the file yourself to read it.
+      '';
+    }).overrideAttrs (o: { meta = removeAttrs o.meta [ "license" ]; });
+    nativeBuildInputs = [ pkgs.bubblewrap ];
+    preferLocalBuild = true;
+    allowSubstitutes = false;
+    dontFixup = true;
+  } ''
+    install -m755 $src setup
+    mkdir cgt $out
+    $CC -shared -fPIC -o chmod.so ${pkgs.writeText "chmod.c" ''
+      #include <sys/stat.h>
+      #include <fcntl.h>
+      int chmod(const char *path, mode_t mode) { return fchmodat(AT_FDCWD, path, mode & 0777, 0); }
+    ''}
+    bwrap --unshare-user --unshare-net --die-with-parent --ro-bind /nix /nix --dev-bind /dev /dev --bind /proc /proc --tmpfs /tmp \
+      --bind cgt /opt/cgt --symlink ${pkgs.pkgsi686Linux.glibc}/lib /lib --symlink ${pkgs.coreutils}/bin /usr/bin \
+      --symlink ${pkgs.bash}/bin /bin --setenv LD_LIBRARY_PATH ${pkgs.pkgsi686Linux.stdenv.cc.cc.lib}/lib --setenv HOME /tmp \
+      --ro-bind /etc /etc --ro-bind setup /setup --ro-bind chmod.so /chmod.so --setenv LD_PRELOAD /chmod.so --chdir /tmp /setup --mode silent --prefix /opt/cgt
+    chmod -R u=rwX,go=rX cgt
+    cp -r cgt/{bin,include,lib,man,LICENSE.txt,README.txt} $out
+  '';
 }
