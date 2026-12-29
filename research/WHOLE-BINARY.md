@@ -483,8 +483,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   by both.
 - `--gc-sections` with copy relocations needs `.dynbss` to be `SEC_LINKER_CREATED`
   (`binutils-2.16.1-sh-dynbss-linker-created.patch`); ld 2.17 would work but drops `_DYNAMIC` and gc'd-only imports
-  from `.dynsym`. Code sections of `-ffunction-sections -fdata-sections` objects are nop-padded at their end, data
-  sections are not: `--no-pad-data-sections`.
+  from `.dynsym`. Code sections of `-ffunction-sections -fdata-sections` objects are nop-padded at their end.
 - Two binutils 2.16.1 patches are for speed and memory only; every output is unchanged. MMI3GApplication links
   about 178k objects (asm units plus split C functions), which took 6 minutes and 7.4 GB on devbox; with both it
   takes about 35 s and 1.7 GB. `binutils-2.16.1-ld-input-bfds-tail.patch`: ld appended each input to
