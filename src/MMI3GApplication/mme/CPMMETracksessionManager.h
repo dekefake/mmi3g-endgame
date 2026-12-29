@@ -234,6 +234,8 @@ public:
 };
 
 struct CPlayerTrackPosition {
+    int time() const { return m_time; }
+
     long long m_fid;
     int m_time;
     int m_12;
