@@ -285,6 +285,16 @@
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893040 40 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .cinit --symdebug:none -o3
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
+809a2c80 10 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_sub -o2 --symdebug:none -mt -mh
+809a2c90 150 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_crc8 -o2 --symdebug:none -mt -mh
+809a2de0 ca0 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_calculate_bits -o2 --symdebug:none -mt -mh
+809a3a80 d40 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_pack_frame -o2 --symdebug:none -mt -mh
+809a47c0 680 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_matrix_8_subbands -o2 --symdebug:none -mt -mh
+809a4e40 19c src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_matrix_4_subbands -o2 --symdebug:none -mt -mh
+809a4fdc 1a0 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_analyze_4_subbands -o2 --symdebug:none -mt -mh
+809a517c 1f4 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_analyze_8_subbands -o2 --symdebug:none -mt -mh
+809a5370 18c src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_analyze_frame -o2 --symdebug:none -mt -mh
+809a54fc 94 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_state_init -o2 --symdebug:none -mt -mh
 809a55a0 218 src/NvDspCodecs/sbcenc/sbcenc_alg.c .gap=_sbcenc_codec_process -o2 --symdebug:none
 809a57b8 70 src/NvDspCodecs/sbcenc/sbcenc_alg.c .gap=_sbcenc_default_params -o2 --symdebug:none
 809a5828 1a0 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text=_sbcenc_codec_control -o2 --symdebug:none
