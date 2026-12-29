@@ -251,14 +251,7 @@
 8085b168 140 src/NvDspCodecs/wrappers/ac3dec_setup_memtab.c
 8085b2a8 140 src/NvDspCodecs/wrappers/ac3dec_delete_memtab.c
 8085b3e8 7 src/NvDspCodecs/wrappers/ac3dec_name.c
-8085b691 7 src/NvDspCodecs/wrappers/pcmdec_name.c
 8085b921 4 src/NvDspCodecs/bios/mem_module_name.c
-8085b928 140 src/NvDspCodecs/wrappers/sbcdec_setup_memtab.c
-8085ba68 140 src/NvDspCodecs/wrappers/sbcdec_delete_memtab.c
-8085bba8 7 src/NvDspCodecs/wrappers/sbcdec_name.c
-8085be38 140 src/NvDspCodecs/wrappers/mp3dec_setup_memtab.c
-8085bf78 140 src/NvDspCodecs/wrappers/mp3dec_delete_memtab.c
-8085c0b8 7 src/NvDspCodecs/wrappers/mp3dec_name.c
 8085c218 20 src/NvDspCodecs/mpeg4/mpeg4_deblock_strength.c
 8085c238 20 src/NvDspCodecs/mpeg4/mpeg4_deblock_strength_x4.c
 8085c258 20 src/NvDspCodecs/mpeg4/mpeg4_luma_dc_scaler_x1_5.c
@@ -284,11 +277,8 @@
 8085cb88 28 src/NvDspCodecs/dtcp/m6_round_rotation_index.c
 8085dfde 4f7 src/NvDspCodecs/mixer/audio_utils_strings.c
 8085e901 2d0 src/NvDspCodecs/monitor/codec_task_names.c
-8085ebd1 e src/NvDspCodecs/monitor/heartbeat_task_name.c
 8085f14f 15 src/NvDspCodecs/main/build_date_time.c
-8085f164 cd src/NvDspCodecs/main/main_strings.c
 8085f428 6a src/NvDspCodecs/main/codec_device_names.c
-8085f52a 41 src/NvDspCodecs/dtcp/dtcp_task_names.c
 8085f5cc 14 src/NvDspCodecs/monitor/test_encoder_strings.c
 8085f5e0 7 src/NvDspCodecs/bios/printf_null_string.c
 8085f5e9 21 src/NvDspCodecs/bios/printf_digits.c
@@ -397,7 +387,6 @@
 80892cf0 30 src/NvDspCodecs/cal/cinit_shared_module_ialg_fxns.c
 80892d30 38 src/NvDspCodecs/wmapro/cinit_wmapro_fxns.c
 80892d68 30 src/NvDspCodecs/wmapro/cinit_wmapro_ialg_fxns.c
-80892dd8 20 src/NvDspCodecs/main/cinit_guard_zones.c
 80892df8 50 src/NvDspCodecs/csl/cinit_timer_handles.c
 80892e58 30 src/NvDspCodecs/rts/cinit_host_device.c
 80892e88 20 src/NvDspCodecs/rts/cinit_streams.c

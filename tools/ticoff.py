@@ -50,12 +50,12 @@ def read(path):
             word = struct.unpack_from("<I", blob, offset)[0]
             kind = KINDS[code] if code != 0x50 else NEAR[word >> 4 & 7]
             addend = field(kind, word, offset)
+            if kind == "high16":
+                addend = addend << 16 | extra
             if index >= symbols:
                 fixes.append(Reloc(offset, kind, "_", title, addend))
                 continue
             symbol, value, number = struct.unpack_from("<8sIh", data, symtab + 18 * index)
-            if kind == "high16":
-                addend = addend << 16 | extra
             local = names[number - 1] if number > 0 else None
             fixes.append(Reloc(offset, kind, name(symbol), local, addend))
         found.append(Section(title, size, blob, fixes))

@@ -3,6 +3,8 @@
 0001ee00 int4_isr
 0001f080 int5_isr
 0001f62c var_0001f62c
+80000000 host_comm
+80008a28 codec_status
 80014fa0 wmapro_control
 800153a0 wmapro_process
 80015f00 wmapro_alg_init
@@ -13,6 +15,11 @@
 8001b5ec wmapro_alg_alloc
 8001b6a8 wmapro_version
 80481400 var_80481400
+80481420 var_80481420
+80481440 var_80481440
+80481460 var_80481460
+80481480 var_80481480
+804814a0 var_804814a0
 804815cc trc_mask
 80732580 wmv_version
 807354c8 wmv_dma_init
@@ -459,11 +466,16 @@
 807c36d8 nv_cache_inv
 807c38c8 nv_cache_wbinv
 807c3ab0 nv_caches_enable
+807c3b58 fn_807c3b58
 807c3b5c host_interrupt_init
 807c3d6c fn_807c3d6c
 807c3dec fn_807c3dec
 807c3e24 fn_807c3e24
 807c3e5c fn_807c3e5c
+807c3e98 host_interrupt_enable
+807c3ec8 host_interrupt_disable
+807c3ef4 host_interrupt_raise
+807c3f2c host_interrupt_clear
 807c3f54 pci_interrupt_dispatcher
 807c4060 host_comm_init
 807c4344 edma_interrupt
@@ -472,8 +484,9 @@
 807c4a84 dman_grant_channels
 807c4ce8 dman_grant_channels_wmv
 807c4f54 dman_release_channels
-807c50ac fn_807c50ac
-807c5294 fn_807c5294
+807c5080 mpeg2_scan_reset
+807c50ac mpeg2_scan_picture
+807c5294 mpeg2_needs_data
 807c53c0 mpeg2_find_start_code
 807c5470 mpeg2_parse_sequence_header
 807c5638 mpeg2_parse_picture_header
@@ -504,6 +517,11 @@
 807c6e20 _setfield
 807c7340 decoder_dma_start
 807c7860 cos
+807c7d60 fn_807c7d60
+807c7d68 fn_807c7d68
+807c7e6c fn_807c7e6c
+807c7f88 fn_807c7f88
+807c8064 fn_807c8064
 807c8260 sin
 807c8700 host_queue_init
 807c8844 host_queue_write
@@ -572,6 +590,7 @@
 807d05c0 MCBSP_reset
 807d0760 aac_alg_alloc
 807d0aa0 _pproc_fge
+807d0c40 fn_807d0c40
 807d0de0 DAT_copy2d
 807d0f80 _CSL_init
 807d1120 mpeg2_alg_init
@@ -784,6 +803,7 @@
 807d99e0 MCBSP_getRcvAddr
 807d9a00 fn_807d9a00
 807d9a20 fn_807d9a20
+807d9a40 fn_807d9a40
 807d9a60 fn_807d9a60
 807d9aa0 IRQ_enable
 807d9ac0 PCI_xfrTest
@@ -798,6 +818,8 @@
 807d9b58 fn_807d9b58
 807d9ba0 divx_dma_get_channel_count
 807d9bc0 mpeg2_dma_get_channel_count
+807d9be0 fn_807d9be0
+807d9c00 fn_807d9c00
 807d9c20 mpeg2_alg_num_alloc
 807d9c40 _trunc
 807d9c60 clamped_norm
@@ -820,6 +842,8 @@
 8081ca38 pNVTIMon
 8081ca3c var_8081ca3c
 8081ca90 var_8081ca90
+8081cb34 var_8081cb34
+8081cb88 var_8081cb88
 8081cba4 var_8081cba4
 8081cbf8 var_8081cbf8
 8081cc2c mcbsp_codec_md_fxns
@@ -830,6 +854,7 @@
 8081d0cc var_8081d0cc
 8081d1f0 SIO_ATTRS
 8081d240 var_8081d240
+8081d2a8 var_8081d2a8
 8081d2d0 SEM_ATTRS
 80894730 ac_low_motion_intra_vlc_stages
 80895560 ac_low_motion_inter_vlc_stages
@@ -1217,5 +1242,6 @@
 809d8cb0 heap_video
 809d8cb4 heap_shared
 809d8cb8 heap_bitstream
+809d8d80 var_809d8d80
 809d8e50 audio_port_is_video
 809da6e0 vector_headroom

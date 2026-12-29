@@ -64,6 +64,11 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - These pairs differ too, try both: `0 == f()` and `f() == 0`; `x ? 1 : 0`, `x == 0 ? 0 : 1` and an `if`; `i++, n++` and `n++, i++`;
   a call with and without a prototype. A `const void *` parameter copied to a local pointer differs from a typed parameter.
 - A loop test that is duplicated in our code and not in the image goes away when the counter or limit is a struct member.
+- `x == 0 ? a : b` and `x ? b : a` branch differently, `offset + i * 16` and `i * 16 + offset` give different registers further down.
+- `register` locals stay in registers even without `-o`. `memcpy` of 16 or 32 constant bytes becomes `ldndw`/`stndw` pairs. `_extu(x, a, b)`
+  with variable counts packs them itself, a hand-written `_extur` does not match.
+- `mvk .S`/`mvkh` loads a symbol's address, `mvk .L 0`/`mvkh` a plain constant.
+- Consecutive `.cinit` records in address order show which functions share a file.
 - `if (0)` and an empty extra `case` leave code. A `switch` of 5 or more cases is a binary search.
 - Two small tables next to each other without 8-byte alignment were one struct.
 
@@ -98,6 +103,8 @@ Words that differ of the function's length, best draft:
 | `src_polyphase_open` | 3 of 194: the constants 39 and 1 load in swapped order. About 150 forms tried |
 | `src_filter_3ch`, `src_filter_5ch`, `src_filter_6ch` | 7 of 260 (an extra copy of `sum[1]`), 14 of 274 (setup before the loop), 6 of 313 (two register pairs swapped) |
 | 0x807974c0 (linear converter), `src_process` | 119 of 268 after about 120 forms; 137 of 261 in one draft. The converter's other functions wait for the whole file |
+| `main` | 4: `b4` and `b5` swapped between index and base in the guard-zone loop. Loop forms, element types, volatile and prototypes did not help |
+| M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 
 `fn_8077c3e8` and 0x8077c9d8 stay assembly from the firmware file for good: they hold DTCP keys.
 
