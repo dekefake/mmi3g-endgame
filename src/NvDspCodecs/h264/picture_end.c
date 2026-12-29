@@ -49,13 +49,14 @@ void h264bp_end_of_picture(H264Decoder *decoder)
         fn_8091ea68(decoder);
     }
     displayed = decoder->frame_type & decoder->frame->coding_types;
-    keep = !displayed || slice->nal_unit_type == 5;
     references = slice->nal_ref_idc != 0;
-    if (keep) {
+    if (!displayed || slice->nal_unit_type == 5) {
         buf_id = decoder->buf_id;
         references++;
+        keep = 1;
     } else {
         buf_id = decoder->buf_id;
+        keep = 0;
     }
     pool->state->params->in->buf_id = buf_id;
     pool->state->params->in->references = references;
