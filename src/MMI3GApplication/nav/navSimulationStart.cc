@@ -89,3 +89,8 @@ void limitStart(CSimulation *self, void *route, int index, int first)
         self->m_state->m_isStarted = 2;
     }
 }
+
+int hasFlags(const int *flags)
+{
+    return *flags;
+}

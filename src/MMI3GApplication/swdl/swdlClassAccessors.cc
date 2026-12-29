@@ -234,15 +234,6 @@ private:
     int m_4;
 };
 
-class SSwdlData_11 {
-public:
-    int get48() const __asm__("FUN_086c73a0");
-
-private:
-    int m_pad0[12];
-    int m_48;
-};
-
 class CSwdlDownloadMonitorObjectData {
 public:
     int get4() const __asm__("FUN_086c8884");
@@ -591,11 +582,6 @@ void CSPSwdlDevCtrlNotificationAttributes::reset0()
 void *SSwdlData_10::addr4()
 {
     return &m_4;
-}
-
-int SSwdlData_11::get48() const
-{
-    return m_48;
 }
 
 int CSwdlDownloadMonitorObjectData::get4() const

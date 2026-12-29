@@ -131,3 +131,11 @@ const char *icbCommand(const char *line, int key)
         option++;
     return setIcbLevel(strtol(option, 0, 0));
 }
+
+void sendTime() __asm__("FUN_08ec9ebc");
+void clockValid() __asm__("FUN_08ecabc0");
+
+void clockValid()
+{
+    sendTime();
+}

@@ -14,13 +14,6 @@ struct SMostTypedField {
 
 extern unsigned char g_mostScalar __asm__("d_09a5b150");
 unsigned char getMostScalar() __asm__("FUN_08df2c44");
-struct SMostState_3 {
-    void assign(int b, int c) __asm__("FUN_090339f6");
-    int m_pad0[2];
-    int m_8;
-    int m_12;
-};
-
 void SMostState::assign(int b, int c)
 {
     m_0 = b;
@@ -35,10 +28,4 @@ unsigned short SMostTypedField::get16() const
 unsigned char getMostScalar()
 {
     return g_mostScalar;
-}
-
-void SMostState_3::assign(int b, int c)
-{
-    m_8 = b;
-    m_12 = c;
 }

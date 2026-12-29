@@ -102,16 +102,6 @@ public:
     CGCameraParameters &forward(const CGCameraParameters &other) __asm__("FUN_08d31594");
 };
 
-class CScreenRect {
-public:
-    CScreenRect &operator=(const CScreenRect &other) __asm__("FUN_080bbd40");
-};
-
-class CMapviewerForwarder_17 : public CScreenRect {
-public:
-    CScreenRect &forward(const CScreenRect &other) __asm__("FUN_08d5d1c0");
-};
-
 class CGMapWindowInfo {
 public:
     int construct(int b, int c, int d) __asm__("FUN_08d6777c");
@@ -230,11 +220,6 @@ int CMapviewerForwarder_15::forward(int b, int c, int d)
 CGCameraParameters &CMapviewerForwarder_16::forward(const CGCameraParameters &other)
 {
     return CGCameraParameters::operator=(other);
-}
-
-CScreenRect &CMapviewerForwarder_17::forward(const CScreenRect &other)
-{
-    return CScreenRect::operator=(other);
 }
 
 int CMapviewerForwarder_18::forward(int b, int c, int d)

@@ -11,14 +11,6 @@ public:
     int value_2() const __asm__("FUN_08e8bb40");
 };
 
-class SNavcoreData_2 {
-public:
-    int get0() const __asm__("FUN_08e8cc9c");
-
-private:
-    int m_0;
-};
-
 class CTwidFlags {
 public:
     void reset0() __asm__("FUN_08ed3792");
@@ -48,11 +40,6 @@ int SNavcoreData::value() const
 int SNavcoreData::value_2() const
 {
     return 0;
-}
-
-int SNavcoreData_2::get0() const
-{
-    return m_0;
 }
 
 void CTwidFlags::reset0()

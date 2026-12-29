@@ -532,18 +532,6 @@ private:
     int m_4;
 };
 
-class SNavData_17 {
-public:
-    void *addr44() __asm__("FUN_0820a0d2");
-
-private:
-    int m_pad0[4];
-    int m_16;
-    int m_20;
-    int m_pad1[5];
-    int m_44;
-};
-
 class CNavBase1 {
 public:
     CNavBase1 *self() __asm__("FUN_0820a0e4");
@@ -810,24 +798,6 @@ private:
     int m_pad0;
     int m_4;
     int m_8;
-};
-
-class SNavData_41 {
-public:
-    void *addr12() __asm__("FUN_082273b8");
-    void *addr24() __asm__("FUN_082273ca");
-
-private:
-    int m_0;
-    int m_pad0;
-    int m_8;
-    int m_12;
-    int m_pad1[2];
-    int m_24;
-    int m_pad2[2];
-    int m_36;
-    int m_40;
-    int m_44;
 };
 
 class CJobQueue {
@@ -1162,17 +1132,6 @@ private:
     int m_676;
 };
 
-class SNavData_58 {
-public:
-    int reset81928() __asm__("FUN_08297328");
-
-private:
-    int m_pad0[20482];
-    int m_81928;
-    int m_pad1[36];
-    int m_82076;
-};
-
 class SNavData_59 {
 public:
     void reset16() __asm__("FUN_082990fe");
@@ -1190,19 +1149,6 @@ public:
 class SNavData_61 {
 public:
     SNavData_61 *self() __asm__("FUN_0829b24c");
-};
-
-class SNavData_63 {
-public:
-    int get36() const __asm__("FUN_0829d558");
-
-private:
-    int m_0;
-    int m_4;
-    int m_pad0[7];
-    int m_36;
-    int m_pad1[5];
-    int m_60;
 };
 
 class SNavData_65 {
@@ -1247,15 +1193,6 @@ private:
     int m_16;
     char m_pad1[1];
     signed char m_21;
-};
-
-class SNavData_72 {
-public:
-    void *addr40() __asm__("FUN_082b521c");
-
-private:
-    int m_pad0[10];
-    int m_40;
 };
 
 class CSpeechRequestObject {
@@ -1356,28 +1293,10 @@ private:
     int m_0;
 };
 
-class SNavData_81 {
-public:
-    void reset0() __asm__("FUN_082c20f0");
-    int get0() const __asm__("FUN_082c2116");
-
-private:
-    int m_0;
-};
-
 class CNavPointObject2 {
 public:
     int get260() const __asm__("FUN_082c250c");
     int reset260() __asm__("FUN_082c2520");
-
-private:
-    int m_pad0[65];
-    int m_260;
-};
-
-class SNavData_82 {
-public:
-    int reset260() __asm__("FUN_082c2b8c");
 
 private:
     int m_pad0[65];
@@ -1714,15 +1633,6 @@ public:
 private:
     int m_pad0[1161];
     int m_4644;
-};
-
-class SNavData_114 {
-public:
-    void *addr4() __asm__("FUN_08d31848");
-
-private:
-    int m_pad0;
-    int m_4;
 };
 
 class CGMapRouteCard {
@@ -2068,15 +1978,6 @@ private:
     int m_40;
 };
 
-class SNavData_132 {
-public:
-    void *addr76() __asm__("FUN_08e5db54");
-
-private:
-    int m_pad0[19];
-    int m_76;
-};
-
 class CUnifyStateGuard {
 public:
     int get28() const __asm__("FUN_08e5dbe6");
@@ -2333,15 +2234,6 @@ private:
     int m_768;
 };
 
-class SNavData_171 {
-public:
-    void set0(int value) __asm__("FUN_08efa0c6");
-
-private:
-    int m_0;
-    int m_4;
-};
-
 class CLim {
 public:
     void set4(int value) __asm__("FUN_08efa0d6");
@@ -2539,15 +2431,6 @@ public:
 private:
     int m_pad0[603];
     int m_2412;
-};
-
-class SNavData_196 {
-public:
-    void set0(int value) __asm__("FUN_08f44060");
-
-private:
-    int m_0;
-    int m_4;
 };
 
 class SotTimeReducer {
@@ -3140,11 +3023,6 @@ int CCalculateOptions::get4() const
     return m_4;
 }
 
-void *SNavData_17::addr44()
-{
-    return &m_44;
-}
-
 CNavBase1 *CNavBase1::self()
 {
     return this;
@@ -3370,16 +3248,6 @@ void *CWayFlagList::addr4()
 int CWayFlagList::value() const
 {
     return 48;
-}
-
-void *SNavData_41::addr12()
-{
-    return &m_12;
-}
-
-void *SNavData_41::addr24()
-{
-    return &m_24;
 }
 
 int CJobQueue::get0() const
@@ -3658,12 +3526,6 @@ int CWayListBaseBase::value() const
     return 10;
 }
 
-int SNavData_58::reset81928()
-{
-    m_81928 = 0;
-    return 81928;
-}
-
 void SNavData_59::reset16()
 {
     m_16 = 0;
@@ -3676,11 +3538,6 @@ void CRouteOption::noop()
 SNavData_61 *SNavData_61::self()
 {
     return this;
-}
-
-int SNavData_63::get36() const
-{
-    return m_36;
 }
 
 SNavData_65 *SNavData_65::self_2()
@@ -3706,11 +3563,6 @@ int SNavData_68::get108() const
 void *SNavData_71::addr21_2()
 {
     return &m_21;
-}
-
-void *SNavData_72::addr40()
-{
-    return &m_40;
 }
 
 int CSpeechRequestObject::get68() const
@@ -3790,28 +3642,12 @@ void CGuidanceLock::noop()
 {
 }
 
-void SNavData_81::reset0()
-{
-    m_0 = 0;
-}
-
-int SNavData_81::get0() const
-{
-    return m_0;
-}
-
 int CNavPointObject2::get260() const
 {
     return m_260;
 }
 
 int CNavPointObject2::reset260()
-{
-    m_260 = 0;
-    return 260;
-}
-
-int SNavData_82::reset260()
 {
     m_260 = 0;
     return 260;
@@ -4094,11 +3930,6 @@ void *CNavPoiFilterOption::addr4644()
     return &m_4644;
 }
 
-void *SNavData_114::addr4()
-{
-    return &m_4;
-}
-
 int CGMapRouteCard::get48() const
 {
     return m_48;
@@ -4338,11 +4169,6 @@ int CGrammarFeatures::get0() const
 int CNavBase20::get40() const
 {
     return m_40;
-}
-
-void *SNavData_132::addr76()
-{
-    return &m_76;
 }
 
 int CUnifyStateGuard::get28() const
@@ -4661,11 +4487,6 @@ int CLimStatus::reset768()
     return 768;
 }
 
-void SNavData_171::set0(int value)
-{
-    m_0 = value;
-}
-
 void CLim::set4(int value)
 {
     m_4 = value;
@@ -4827,11 +4648,6 @@ void SotAcdChunkHeader::set0(int value)
 void *SNavData_195::addr2412()
 {
     return &m_2412;
-}
-
-void SNavData_196::set0(int value)
-{
-    m_0 = value;
 }
 
 int SotTimeReducer::get192() const

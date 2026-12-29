@@ -188,3 +188,10 @@ struct D0931b9e0 { ~D0931b9e0() {} int m_d[4]; };
 template CHBList<D0931b9e0>::~CHBList();
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
+
+int hashKey1(const int *key) __asm__("FUN_08e67f04");
+
+int hashKey1(const int *key)
+{
+    return *key;
+}

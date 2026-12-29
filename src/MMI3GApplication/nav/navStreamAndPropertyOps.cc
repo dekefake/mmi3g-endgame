@@ -136,21 +136,6 @@ struct SNavStringPair {
     int m_4;
 };
 
-class CNavParam_9 {
-public:
-    CNavParam_9 &set(int b, int c, int d) __asm__("FUN_081cbea4");
-    int m_0;
-};
-
-class CNavProperty_9 {
-public:
-    int notify(int id) __asm__("FUN_08e4f028");
-    int update(int b, int c, int d) __asm__("FUN_08e4f4c4");
-private:
-    int m_pad[71];
-    CNavParam_9 m_param;
-};
-
 class CNavParam_10 {
 public:
     CNavParam_10 &set(int b, int c, int d) __asm__("FUN_081ccc8c");
@@ -209,21 +194,6 @@ public:
 private:
     int m_pad[35];
     CNavParam_13 m_param;
-};
-
-class CSNCNavRouteGuidanceDataValue {
-public:
-    CSNCNavRouteGuidanceDataValue &operator=(const CSNCNavRouteGuidanceDataValue &other) __asm__("FUN_081cff30");
-    int m_0;
-};
-
-class CNavProperty_16 {
-public:
-    int notify(int id) __asm__("FUN_08e512dc");
-    int update(const CSNCNavRouteGuidanceDataValue &value) __asm__("FUN_08e51a04");
-private:
-    int m_pad[104];
-    CSNCNavRouteGuidanceDataValue m_param;
 };
 
 class CTurnList {
@@ -299,21 +269,6 @@ public:
 private:
     int m_pad[27];
     CNavParam_22 m_param;
-};
-
-class CNavPositionValue {
-public:
-    CNavPositionValue &operator=(const CNavPositionValue &other) __asm__("FUN_081d5d24");
-    int m_0;
-};
-
-class CNavProperty_23 {
-public:
-    int notify(int id) __asm__("FUN_08e543cc");
-    int update(const CNavPositionValue &value) __asm__("FUN_08e546f0");
-private:
-    int m_pad[73];
-    CNavPositionValue m_param;
 };
 
 class CNavParam_24 {
@@ -510,12 +465,6 @@ SNavStringPair &SNavStringPair::operator=(const SNavStringPair &other)
     return *this;
 }
 
-int CNavProperty_9::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741818);
-}
-
 int CNavProperty_10::update(int b, int c, int d)
 {
     m_param.set(b, c, d);
@@ -538,12 +487,6 @@ int CNavProperty_13::update(int b, int c, int d)
 {
     m_param.set(b, c, d);
     return notify(-1073741822);
-}
-
-int CNavProperty_16::update(const CSNCNavRouteGuidanceDataValue &value)
-{
-    m_param = value;
-    return notify(-1073741805);
 }
 
 int CNavProperty_17::update(const CTurnList &value)
@@ -574,12 +517,6 @@ int CNavProperty_22::update(int b, int c, int d)
 {
     m_param.set(b, c, d);
     return notify(-1073741824);
-}
-
-int CNavProperty_23::update(const CNavPositionValue &value)
-{
-    m_param = value;
-    return notify(-1073741816);
 }
 
 int CNavProperty_24::update(int b, int c, int d)

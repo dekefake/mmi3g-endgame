@@ -160,15 +160,6 @@ private:
     int m_12;
 };
 
-class SMapviewerData_12 {
-public:
-    void *addr80() __asm__("FUN_08d09430");
-
-private:
-    int m_pad0[20];
-    int m_80;
-};
-
 class CGTextureRegion {
 public:
     void *addr4() __asm__("FUN_08d0b436");
@@ -813,11 +804,6 @@ int CGSurfaceQnx::get8() const
 int CGSurfaceQnx::get12() const
 {
     return m_12;
-}
-
-void *SMapviewerData_12::addr80()
-{
-    return &m_80;
 }
 
 void *CGTextureRegion::addr4()

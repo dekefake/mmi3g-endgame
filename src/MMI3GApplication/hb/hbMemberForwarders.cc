@@ -17,76 +17,6 @@ private:
     CHbTarget m_target;
 };
 
-class SData3 {
-public:
-    SData3 &operator=(const SData3 &other) __asm__("FUN_0842d1cc");
-
-    char m_0;
-};
-
-class CHbForwarder_4 {
-public:
-    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d378");
-
-private:
-    int m_pad[6];
-    SData3 m_target;
-};
-
-class CHbForwarder_5 {
-public:
-    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d390");
-
-private:
-    int m_pad[6];
-    SData3 m_target;
-};
-
-class CHbForwarder_6 {
-public:
-    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d3a8");
-
-private:
-    int m_pad[6];
-    SData3 m_target;
-};
-
-class CHbForwarder_7 {
-public:
-    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d3c0");
-
-private:
-    int m_pad[6];
-    SData3 m_target;
-};
-
-class CHbForwarder_8 {
-public:
-    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d3d8");
-
-private:
-    int m_pad[6];
-    SData3 m_target;
-};
-
-class CHbForwarder_9 {
-public:
-    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d3f0");
-
-private:
-    int m_pad[6];
-    SData3 m_target;
-};
-
-class CHbForwarder_10 {
-public:
-    SData3 &invoke(const SData3 &other) __asm__("FUN_0842d408");
-
-private:
-    int m_pad[6];
-    SData3 m_target;
-};
-
 class CDisplayConfiguration {
 public:
     int init(int b, int c, int d) __asm__("FUN_085e71cc");
@@ -121,41 +51,6 @@ private:
 int CHbForwarder::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
-}
-
-SData3 &CHbForwarder_4::invoke(const SData3 &other)
-{
-    return m_target.operator=(other);
-}
-
-SData3 &CHbForwarder_5::invoke(const SData3 &other)
-{
-    return m_target.operator=(other);
-}
-
-SData3 &CHbForwarder_6::invoke(const SData3 &other)
-{
-    return m_target.operator=(other);
-}
-
-SData3 &CHbForwarder_7::invoke(const SData3 &other)
-{
-    return m_target.operator=(other);
-}
-
-SData3 &CHbForwarder_8::invoke(const SData3 &other)
-{
-    return m_target.operator=(other);
-}
-
-SData3 &CHbForwarder_9::invoke(const SData3 &other)
-{
-    return m_target.operator=(other);
-}
-
-SData3 &CHbForwarder_10::invoke(const SData3 &other)
-{
-    return m_target.operator=(other);
 }
 
 int CHbForwarder_11::init(int b, int c, int d)

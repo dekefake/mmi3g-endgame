@@ -72,15 +72,6 @@ private:
     int m_8;
 };
 
-class SDiagData_4 {
-public:
-    int set8() __asm__("FUN_086f91e4");
-
-private:
-    int m_pad0[2];
-    int m_8;
-};
-
 class CPersistenceRequest {
 public:
     int get8() const __asm__("FUN_089541b2");
@@ -424,12 +415,6 @@ int CDiagStateFunction::set8()
 {
     m_8 = -1;
     return 0;
-}
-
-int SDiagData_4::set8()
-{
-    m_8 = 1;
-    return 1;
 }
 
 int CPersistenceRequest::get8() const

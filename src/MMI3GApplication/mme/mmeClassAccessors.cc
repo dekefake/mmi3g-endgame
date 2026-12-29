@@ -145,15 +145,6 @@ private:
     int m_12;
 };
 
-class SMmeData_5 {
-public:
-    void *addr4() __asm__("FUN_08793638");
-
-private:
-    int m_0;
-    int m_4;
-};
-
 class CPMediaTrackInfoCopy {
 public:
     void *addr20() __asm__("FUN_0879392e");
@@ -350,11 +341,6 @@ void Z::noop()
 void *CDSyncPendingMedium::addr12()
 {
     return &m_12;
-}
-
-void *SMmeData_5::addr4()
-{
-    return &m_4;
 }
 
 void *CPMediaTrackInfoCopy::addr20()

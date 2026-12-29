@@ -75,11 +75,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_08722c10");
 };
 
-class CSPHSwdlLoggingClientBase_2 : public CHbNosibBase_4 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08722c64");
-};
-
 class L088c8680 {
 public:
     void destroy(int b, int c, int d) __asm__("FUN_088c8680");
@@ -160,11 +155,6 @@ void CHbNosibForwarder_9::forward(int b, int c, int d)
 }
 
 void CSPHSwdlLoggingClientBase::forward(int b, int c, int d)
-{
-    CHbNosibBase_4::call(b, c, d);
-}
-
-void CSPHSwdlLoggingClientBase_2::forward(int b, int c, int d)
 {
     CHbNosibBase_4::call(b, c, d);
 }

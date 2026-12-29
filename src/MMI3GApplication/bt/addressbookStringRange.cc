@@ -28,3 +28,11 @@ int SStringRange::foundIn(const CHBString &s) const
     SPos at = findText(s, text());
     return at != textEnd(s);
 }
+
+void *hbAlloc(unsigned) __asm__("FUN_0805e5e0");
+void *allocateText(unsigned size) __asm__("FUN_0887d24c");
+
+void *allocateText(unsigned size)
+{
+    return hbAlloc(size);
+}

@@ -209,7 +209,6 @@ private:
 
 class SBrowserData_6 {
 public:
-    void noop() __asm__("FUN_083a868e");
     int get0_2() const __asm__("FUN_083a870c");
 
 private:
@@ -464,10 +463,6 @@ void CBrowserAddCookieData::set0(int value)
 void CBrowserAddCertificateData::set0(int value)
 {
     m_0 = value;
-}
-
-void SBrowserData_6::noop()
-{
 }
 
 int SBrowserData_6::get0_2() const

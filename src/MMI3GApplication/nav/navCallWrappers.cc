@@ -2,32 +2,6 @@
 
 #pragma interface
 
-class INavSelfInt {
-public:
-    virtual int vf0(int b, int c, int d);
-    virtual int vf4(int b, int c, int d);
-    virtual int vf8(int b, int c, int d);
-    virtual int vfc(int b, int c, int d);
-    virtual int vf10(int b, int c, int d);
-    virtual int vf14(int b, int c, int d);
-    virtual int vf18(int b, int c, int d);
-    virtual int vf1c(int b, int c, int d);
-    virtual int vf20(int b, int c, int d);
-    virtual int vf24(int b, int c, int d);
-    virtual int vf28(int b, int c, int d);
-    virtual int vf2c(int b, int c, int d);
-    virtual int vf30(int b, int c, int d);
-    virtual int vf34(int b, int c, int d);
-    virtual int vf38(int b, int c, int d);
-    virtual int vf3c(int b, int c, int d);
-    virtual int vf40(int b, int c, int d);
-    virtual int vf44(int b, int c, int d);
-    virtual int vf48(int b, int c, int d);
-    virtual int vf4c(int b, int c, int d);
-    virtual int vf50(int b, int c, int d);
-    virtual int vf54(int b, int c, int d);
-};
-
 class INavSelfVoid {
 public:
     virtual void vf0(int b, int c, int d);
@@ -202,16 +176,6 @@ public:
 };
 
 int applyCNavService_87(int stream, CNavService_87 *obj, int c, int d) __asm__("FUN_0856e574");
-class CNavDispatch_2 : public INavSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_08d84a5c");
-};
-
-class CNavDispatch_3 : public INavSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_08db707c");
-};
-
 class CNavService_89 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08e45974");
@@ -271,21 +235,6 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_08e820bc");
 };
 
-class CNavService_101 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e9515c");
-};
-
-class CNavWrap_6 : public CNavService_101 {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_08e980d8");
-};
-
-class CNavDispatch_10 : public INavSelfInt {
-public:
-    int dispatch(int b, int c, int d) __asm__("FUN_08e9d294");
-};
-
 int calleeNav_6(int a, int b, int c, int d) __asm__("FUN_08ea460c");
 int wrapNav_6(int unused, int b, int c, int d) __asm__("FUN_08ea4754");
 int calleeNav_7(int a, int b, int c, int d) __asm__("FUN_08ea460c");
@@ -318,16 +267,6 @@ int calleeNav_15(int a, int b, int c, int d) __asm__("FUN_08ead2d4");
 int wrapNav_15(int unused, int b, int c, int d) __asm__("FUN_08eac454");
 int calleeNav_16(int a, int b, int c, int d) __asm__("FUN_08ead2d4");
 int wrapNav_16(int unused, int b, int c, int d) __asm__("FUN_08eac46c");
-class CNavService_105 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e8becc");
-};
-
-class CNavWrap_9 : public CNavService_105 {
-public:
-    int call(int unused, int c, int d) __asm__("FUN_08eb1788");
-};
-
 class CNavService_106 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08eb17e0");
@@ -340,16 +279,6 @@ public:
 
 int calleeNav_17(int a, int b, int c, int d) __asm__("FUN_08eb280c");
 int wrapNav_17(int unused, int b, int c, int d) __asm__("FUN_08eb3074");
-class CNavDispatch_11 : public INavSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_08ee9cb0");
-};
-
-class CNavDispatch_12 : public INavSelfVoid {
-public:
-    void dispatch(int b, int c, int d) __asm__("FUN_08ee9cc4");
-};
-
 class CSensorPhalanx {
 public:
     int encodeCalibration(int b, int c) __asm__("FUN_09377cb0");
@@ -358,21 +287,6 @@ public:
 class CNavWrap2_3 : public CSensorPhalanx {
 public:
     int call(int b, int unused, int d) __asm__("FUN_08eef3b0");
-};
-
-class CNavService_115 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08ef1828");
-};
-
-class CNavWrap2_4 : public CNavService_115 {
-public:
-    int call(int b, int unused, int d) __asm__("FUN_08ef191c");
-};
-
-class CNavWrap2_5 : public CNavService_115 {
-public:
-    int call(int b, int unused, int d) __asm__("FUN_08ef1934");
 };
 
 int calleeNav_18(int a, int b, int c, int d) __asm__("FUN_08e88220");
@@ -516,16 +430,6 @@ int applyCNavService_87(int stream, CNavService_87 *obj, int c, int d)
     return obj->invoke(stream, c, d);
 }
 
-void CNavDispatch_2::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CNavDispatch_3::dispatch(int b, int c, int d)
-{
-    vf24(b, c, d);
-}
-
 int applyCNavService_89(int stream, CNavService_89 *obj, int c, int d)
 {
     return obj->invoke(stream, c, d);
@@ -569,16 +473,6 @@ int forwardCNavService_96(void *unused, int b, int c, int d)
 int CNavWrap_5::call(int unused, int c, int d)
 {
     return CNavService_98::invoke(0, c, d);
-}
-
-int CNavWrap_6::call(int unused, int c, int d)
-{
-    return CNavService_101::invoke(0, c, d);
-}
-
-int CNavDispatch_10::dispatch(int b, int c, int d)
-{
-    return vf0(b, c, d);
 }
 
 int wrapNav_6(int unused, int b, int c, int d)
@@ -641,11 +535,6 @@ int wrapNav_16(int unused, int b, int c, int d)
     return calleeNav_16(16, b, c, d);
 }
 
-int CNavWrap_9::call(int unused, int c, int d)
-{
-    return CNavService_105::invoke(0, c, d);
-}
-
 int CNavWrap_10::call(int unused, int c, int d)
 {
     return CNavService_106::invoke(0, c, d);
@@ -656,29 +545,9 @@ int wrapNav_17(int unused, int b, int c, int d)
     return calleeNav_17(0, b, c, d);
 }
 
-void CNavDispatch_11::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
-void CNavDispatch_12::dispatch(int b, int c, int d)
-{
-    vf2c(b, c, d);
-}
-
 int CNavWrap2_3::call(int b, int unused, int d)
 {
     return CSensorPhalanx::encodeCalibration(b, 0);
-}
-
-int CNavWrap2_4::call(int b, int unused, int d)
-{
-    return CNavService_115::invoke(b, 124, d);
-}
-
-int CNavWrap2_5::call(int b, int unused, int d)
-{
-    return CNavService_115::invoke(b, 383, d);
 }
 
 int wrapNav_18(int unused, int b, int c, int d)

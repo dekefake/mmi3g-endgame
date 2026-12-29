@@ -191,3 +191,18 @@ int hasSpecialCriterion()
 {
     return 0;
 }
+
+struct SMostLocationEntry;
+
+struct SMostDestination {
+    char m_unused0[128];
+    char m_128;
+};
+
+const char *mostFindEntry(char *, int, const SMostLocationEntry **, const SMostLocationEntry **) __asm__("FUN_08ef2b00");
+const char *mostFindDestinationEntry(SMostDestination *destination, int kind, const SMostLocationEntry **entry, const SMostLocationEntry **addition) __asm__("FUN_08ef2b90");
+
+const char *mostFindDestinationEntry(SMostDestination *destination, int kind, const SMostLocationEntry **entry, const SMostLocationEntry **addition)
+{
+    return mostFindEntry(&destination->m_128, kind, entry, addition);
+}

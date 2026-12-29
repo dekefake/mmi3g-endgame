@@ -34,3 +34,10 @@ void countWays(SWayStatistics **statistics, const int *ways, int size)
     short count = distinctWays(ways, size);
     (*statistics)->m_wayCount = count;
 }
+
+void clearFlags(int *flags) __asm__("FUN_082c20f0");
+
+void clearFlags(int *flags)
+{
+    *flags = 0;
+}

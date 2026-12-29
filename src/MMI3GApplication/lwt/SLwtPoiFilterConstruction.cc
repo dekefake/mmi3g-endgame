@@ -17,3 +17,12 @@ SLwtPoiFilter::SLwtPoiFilter()
     m_4 = 0;
     m_8 = 0;
 }
+
+void limInitEntry(int *item, int b, int c, int idx) __asm__("FUN_08efcebe");
+
+void limInitEntry(int *item, int b, int c, int idx)
+{
+    *item = b;
+    item[1] = c;
+    item[2] = idx;
+}

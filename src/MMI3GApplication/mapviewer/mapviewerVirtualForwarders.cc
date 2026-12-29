@@ -20,20 +20,7 @@ private:
     IMapviewerVirtualVoidTarget *m_target;
 };
 
-class CMapviewerVirtualDelegate_2 {
-public:
-    void callVf10(int b, int c, int d) __asm__("FUN_0934205c");
-
-private:
-    int m_pad[3];
-    IMapviewerVirtualVoidTarget *m_target;
-};
 void CMapviewerVirtualDelegate::callVfc(int b, int c, int d)
 {
     m_target->vfc(b, c, d);
-}
-
-void CMapviewerVirtualDelegate_2::callVf10(int b, int c, int d)
-{
-    m_target->vf10(b, c, d);
 }

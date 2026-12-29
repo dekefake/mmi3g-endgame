@@ -30,35 +30,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08f12ce8");
 };
 
-class CDetailHeadBase {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08f1e5ec");
-};
-
-class CLwtForwarder_9 : public CDetailHeadBase {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0938a99c");
-};
-
-class CLwtForwarder_10 : public CDetailHeadBase {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0938a9ec");
-};
-
-class CLwtForwarder_11 : public CDetailHeadBase {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0938aa3c");
-};
-
-class CLwtForwarder_12 : public CDetailHeadBase {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0938ac98");
-};
-
-class CLwtForwarder_13 : public CDetailHeadBase {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0938ad08");
-};
 int CLwtForwarder::forward(int b, int c, int d)
 {
     return CLwtBase::call(b, c, d);
@@ -72,29 +43,4 @@ int CLwtForwarder_2::forward(int b, int c, int d)
 int CLwtForwarder_6::forward(int b, int c, int d)
 {
     return CLwtBase_6::call(b, c, d);
-}
-
-int CLwtForwarder_9::forward(int b, int c, int d)
-{
-    return CDetailHeadBase::construct(b, c, d);
-}
-
-int CLwtForwarder_10::forward(int b, int c, int d)
-{
-    return CDetailHeadBase::construct(b, c, d);
-}
-
-int CLwtForwarder_11::forward(int b, int c, int d)
-{
-    return CDetailHeadBase::construct(b, c, d);
-}
-
-int CLwtForwarder_12::forward(int b, int c, int d)
-{
-    return CDetailHeadBase::construct(b, c, d);
-}
-
-int CLwtForwarder_13::forward(int b, int c, int d)
-{
-    return CDetailHeadBase::construct(b, c, d);
 }

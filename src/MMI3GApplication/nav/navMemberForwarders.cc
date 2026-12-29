@@ -1,7 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-class STwid;
-
 class CHRISegmentId;
 class CDestinationListMsg;
 
@@ -53,21 +51,6 @@ private:
     CHRITrailSet m_target;
 };
 
-class CNavTarget_6 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08214f58");
-    char m_0;
-};
-
-class CNavForwarder_6 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082184c0");
-
-private:
-    int m_pad[36697];
-    CNavTarget_6 m_target;
-};
-
 class CHRIGuidedTourSet {
 public:
     void destinations(const CHRISegmentId &id, int selection, CDestinationListMsg *message) __asm__("FUN_08215154");
@@ -115,31 +98,6 @@ private:
     CNavTarget_10 *m_target;
 };
 
-class CNavForwarder_10 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082372a0");
-
-private:
-    int m_pad[2];
-    CNavTarget_10 *m_target;
-};
-
-class CStreetInfo {
-public:
-    const STwid *twid() __asm__("FUN_0821e91c");
-
-    char m_0;
-};
-
-class CNavForwarder_13 {
-public:
-    const STwid *invoke() __asm__("FUN_0828b458");
-
-private:
-    int m_pad[454];
-    CStreetInfo m_target;
-};
-
 class CLaneRoute {
 public:
     int init(int b, int c, int d) __asm__("FUN_08286868");
@@ -168,21 +126,6 @@ public:
 private:
     int m_pad[205];
     CNavTarget_15 m_target;
-};
-
-class CNavTarget_20 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082e8b58");
-    char m_0;
-};
-
-class CNavForwarder_21 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082e8b74");
-
-private:
-    int m_pad[2];
-    CNavTarget_20 m_target;
 };
 
 class CNavTarget_23 {
@@ -230,51 +173,6 @@ private:
     CNavTarget_28 m_target;
 };
 
-class CNavTarget_29 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08ecc264");
-    char m_0;
-};
-
-class CNavForwarder_28 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08ecd44c");
-
-private:
-    int m_pad[170];
-    CNavTarget_29 m_target;
-};
-
-class CNavTarget_30 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08ef2b00");
-    char m_0;
-};
-
-class CNavForwarder_29 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08ef2b90");
-
-private:
-    int m_pad[32];
-    CNavTarget_30 m_target;
-};
-
-class CNavTarget_31 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08ef2d04");
-    char m_0;
-};
-
-class CNavForwarder_30 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08ef2e78");
-
-private:
-    int m_pad[32];
-    CNavTarget_31 m_target;
-};
-
 int CNavForwarder::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -288,11 +186,6 @@ int CGrmMostMsgVicinityDescription::invoke(int b, int c, int d)
 void CNavForwarder_5::invoke(int selection, CNodeListMsg *message)
 {
     m_target.collect(selection, message);
-}
-
-int CNavForwarder_6::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
 }
 
 void CNavForwarder_7::invoke(const CHRISegmentId &id, int selection, CDestinationListMsg *message)
@@ -310,27 +203,12 @@ int CNavBase2::invoke(int b, int c, int d)
     return m_target->invoke(b, c, d);
 }
 
-int CNavForwarder_10::invoke(int b, int c, int d)
-{
-    return m_target->invoke(b, c, d);
-}
-
-const STwid *CNavForwarder_13::invoke()
-{
-    return m_target.twid();
-}
-
 int CNavForwarder_14::init(int b, int c, int d)
 {
     return m_target.init(b, c, d);
 }
 
 int SotNavigation::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CNavForwarder_21::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }
@@ -346,21 +224,6 @@ int CSPHNavAudiNG3Impl_3::invoke(int b, int c, int d)
 }
 
 int CGrammarConverter::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CNavForwarder_28::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CNavForwarder_29::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CNavForwarder_30::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }

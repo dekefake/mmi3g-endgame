@@ -20,16 +20,6 @@ public:
     CEncoderEvent &forward(const CEncoderEvent &other) __asm__("FUN_08707990");
 };
 
-class CCarBase_3 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_0805e5e0");
-};
-
-class CCarForwarder_3 : public CCarBase_3 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0887d24c");
-};
-
 class CarClimateStubValueE {
 public:
     CarClimateStubValueE &operator=(const CarClimateStubValueE &other) __asm__("FUN_0914458e");
@@ -127,11 +117,6 @@ int CCarForwarder::forward(int b, int c, int d)
 CEncoderEvent &CCarForwarder_2::forward(const CEncoderEvent &other)
 {
     return CEncoderEvent::operator=(other);
-}
-
-int CCarForwarder_3::forward(int b, int c, int d)
-{
-    return CCarBase_3::call(b, c, d);
 }
 
 CarClimateStubValueE &CCarForwarder_4::forward(const CarClimateStubValueE &other)

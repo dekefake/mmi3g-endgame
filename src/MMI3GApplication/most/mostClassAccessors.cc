@@ -383,7 +383,6 @@ public:
 class SMostData_8 {
 public:
     SMostData_8 *self() __asm__("FUN_087437fc");
-    void *addr12() __asm__("FUN_0874380c");
 
 private:
     int m_pad0[3];
@@ -999,11 +998,6 @@ void CDSPSessionsBaseBase::noop()
 SMostData_8 *SMostData_8::self()
 {
     return this;
-}
-
-void *SMostData_8::addr12()
-{
-    return &m_12;
 }
 
 SMostData_9 *SMostData_9::self()

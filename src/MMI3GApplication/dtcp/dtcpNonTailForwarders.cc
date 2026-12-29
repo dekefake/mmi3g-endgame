@@ -40,25 +40,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_0844fb38");
 };
 
-class CDtcpDtorObj_2 : public CDtcpNosibBase_5 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_0844fb64");
-};
-
-class CDtcpDtorObj_3 : public CDtcpNosibBase_5 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_0844fb7c");
-};
-
-class CDtcpDtorObj_4 : public CDtcpNosibBase_5 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_0844fb94");
-};
-
-class CDtcpDtorObj_5 : public CDtcpNosibBase_5 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_0844fbac");
-};
 void CDtcpNosibForwarder::forward(int b, int c, int d)
 {
     CDtcpNosibBase::call(b, c, d);
@@ -75,26 +56,6 @@ void CDtcpNosibForwarder_4::forward(int b, int c, int d)
 }
 
 void CDtcpDtorObj::forward(int b, int c, int d)
-{
-    CDtcpNosibBase_5::call(b, c, d);
-}
-
-void CDtcpDtorObj_2::forward(int b, int c, int d)
-{
-    CDtcpNosibBase_5::call(b, c, d);
-}
-
-void CDtcpDtorObj_3::forward(int b, int c, int d)
-{
-    CDtcpNosibBase_5::call(b, c, d);
-}
-
-void CDtcpDtorObj_4::forward(int b, int c, int d)
-{
-    CDtcpNosibBase_5::call(b, c, d);
-}
-
-void CDtcpDtorObj_5::forward(int b, int c, int d)
 {
     CDtcpNosibBase_5::call(b, c, d);
 }

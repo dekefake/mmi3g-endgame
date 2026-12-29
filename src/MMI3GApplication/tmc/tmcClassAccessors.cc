@@ -84,27 +84,6 @@ private:
     int m_0;
 };
 
-class STmcData_6 {
-public:
-    int get128() const __asm__("FUN_080f4464");
-    int get148() const __asm__("FUN_080f4476");
-    int get140() const __asm__("FUN_080f4488");
-    int get132() const __asm__("FUN_080f449a");
-    int get144() const __asm__("FUN_080f44ac");
-    int get152() const __asm__("FUN_080f44e2");
-    int get136() const __asm__("FUN_080f44f4");
-
-private:
-    int m_pad0[32];
-    int m_128;
-    int m_132;
-    int m_136;
-    int m_140;
-    int m_144;
-    int m_148;
-    int m_152;
-};
-
 class STmcData_7 {
 public:
     void *addr88() __asm__("FUN_080f5990");
@@ -375,41 +354,6 @@ void CSGTmcDataClientNotificationAttributes::reset0()
 void CSGTmcCmdCtrlNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-int STmcData_6::get128() const
-{
-    return m_128;
-}
-
-int STmcData_6::get148() const
-{
-    return m_148;
-}
-
-int STmcData_6::get140() const
-{
-    return m_140;
-}
-
-int STmcData_6::get132() const
-{
-    return m_132;
-}
-
-int STmcData_6::get144() const
-{
-    return m_144;
-}
-
-int STmcData_6::get152() const
-{
-    return m_152;
-}
-
-int STmcData_6::get136() const
-{
-    return m_136;
 }
 
 void *STmcData_7::addr88()

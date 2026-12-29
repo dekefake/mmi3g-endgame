@@ -79,22 +79,6 @@ public:
     int forward(const CSwdlString &a, const CSwdlString &b) __asm__("FUN_086ec6d4");
 };
 
-class CHBDate {
-public:
-    int isValid() __asm__("FUN_08c7cb88");
-    int isState() __asm__("FUN_08c7cbf4");
-};
-
-class CSwdlForwarder_9 : public CHBDate {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08c7cc54");
-};
-
-class CSwdlForwarder_10 : public CHBDate {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08c7cc68");
-};
-
 int CSwdlMessage::forward(int b, int c, int d)
 {
     return CSwdlBase::call(b, c, d);
@@ -138,14 +122,4 @@ int CSwdlForwarder_7::forward(int index)
 int CSwdlForwarder_8::forward(const CSwdlString &a, const CSwdlString &b)
 {
     return compareReverse(a, b);
-}
-
-int CSwdlForwarder_9::forward(int b, int c, int d)
-{
-    return CHBDate::isValid();
-}
-
-int CSwdlForwarder_10::forward(int b, int c, int d)
-{
-    return CHBDate::isState();
 }
