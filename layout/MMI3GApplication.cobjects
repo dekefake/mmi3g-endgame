@@ -25389,7 +25389,7 @@ split src/MMI3GApplication/persistence/CPersistencyFileIOStaticInit.cc .bss=09cd
 split src/MMI3GApplication/hdd/CHddMgrIntAccessStaticInit.cc .bss=09cdfa3c .ctors=09a2b9d4 .dtors=09a2e7e4
 split src/MMI3GApplication/hdd/CHddMgrIntDataReaderStaticInit.cc .bss=09cdfaf4 .ctors=09a2b9d8 .dtors=09a2e7e8
 split src/MMI3GApplication/ndr/CNdrNotifyThreadStaticInit.cc .bss=09cdfe2c .ctors=09a2ba3c .dtors=09a2e84c
-split src/MMI3GApplication/waveplayer/waveplayerStaticInit.cc
+085515f0 src/MMI3GApplication/waveplayer/StateEngine_BaseStaticInit.cc .bss=09cdffb8 .ctors=09a2ba84 .dtors=09a2e894
 split src/MMI3GApplication/waveplayer/CGWavePlayerSyncSourceDevImplStaticInit.cc .bss=09cdfea4 .ctors=09a2ba4c .dtors=09a2e85c
 split src/MMI3GApplication/waveplayer/CHBGWavePlayerStaticInit.cc .bss=09cdfedc .ctors=09a2ba5c .dtors=09a2e86c
 split src/MMI3GApplication/nav/CPNavClientStaticInit.cc .bss=09ce0774 .ctors=09a2bad4 .dtors=09a2e8e0

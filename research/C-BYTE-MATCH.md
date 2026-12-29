@@ -17012,3 +17012,4 @@ What replaced about 100 pins and empty asm statements in the libraries and small
 - **Another register holds the base of a table of member pointers**: the pointers to members are taken after the trace object is constructed, not before.
 - **A call by address becomes `jsr` where ours branches directly (or the other way round)**: a `bool` or `unsigned char` return value has to be converted, so the call is not a tail call. A constructor with members or bases that have destructors ends in `jsr` as well.
 - **Two addresses of one callee in the same function**: the source calls it through two classes; one class shares the address.
+- **A static initialiser's variables end on a half word and the next object starts right there** (a `CHBTraceInfo` and a `CInterfaceVersion`, 18 bytes): the assembler pads `.bss` to 4 bytes. Put `-nopad` on the source's cflags line (`waveplayer/StateEngine_BaseStaticInit.cc`).
