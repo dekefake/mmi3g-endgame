@@ -3211,11 +3211,6 @@ split src/MMI3GApplication/fam2/tiny_m.cc
 split src/MMI3GApplication/fam2/tiny_n.cc
 split src/MMI3GApplication/fam2/tiny_o.cc
 split src/MMI3GApplication/fam2/tiny_p.cc
-split src/MMI3GApplication/fam2/fsm_q.cc
-split src/MMI3GApplication/fam2/fsm_r.cc
-split src/MMI3GApplication/fam2/fsm_s.cc
-split src/MMI3GApplication/fam2/fsm_trans.cc
-split src/MMI3GApplication/fam2/tiny_t.cc
 split src/MMI3GApplication/fam2/tiny_u.cc
 split src/MMI3GApplication/fam2/listReserveVd.cc
 split src/MMI3GApplication/fam2/tiny_v.cc
@@ -18029,3 +18024,9 @@ split src/MMI3GApplication/dtcp/CGDTCPDSPCommunicationForward.cc
 split src/MMI3GApplication/tts/CSGTextToSpeechDeviceRequestCtor.cc
 split src/MMI3GApplication/video/CSGVideoManagementAdminResponseCopy.cc
 split src/MMI3GApplication/most/CMostAudioSourceFblockInfo.cc
+split src/MMI3GApplication/nav/CImportExportFSMTransition.cc
+split src/MMI3GApplication/nav/CPersistentRouteFSMTriggers.cc
+split src/MMI3GApplication/nav/CRouteMemoryFSMTriggers.cc
+split src/MMI3GApplication/nav/CSDSFSMTriggers.cc
+split src/MMI3GApplication/nav/CTraceFSMTriggers.cc
+split src/MMI3GApplication/nav/CLiPoiFSMTriggers.cc
