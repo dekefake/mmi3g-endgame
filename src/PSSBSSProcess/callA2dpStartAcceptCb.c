@@ -1,10 +1,10 @@
-/* asmtree-cflags: -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "pss.h"
 
 struct msg {
     int type;
-    void *resp;
-    const char *audio_conf;
+    struct gcf *resp;
+    const void *audio_conf;
     int pad[3];
 };
 
@@ -12,14 +12,14 @@ int callA2dpStartAcceptCb(struct a2dp *self, void *req) __asm__("FUN_081cbca8");
 
 int callA2dpStartAcceptCb(struct a2dp *self, void *req)
 {
-    _Bool fail = 0;
+    int fail = 0;
     struct msg msg;
     const char *reason = 0;
     const char *error = 0;
     int ret = 0;
+    void *resp = 0;
     int *handle = 0;
     const char *audio_conf = 0;
-    void *resp = 0;
     struct a2dp_stream *s;
 
     bss_lock();
