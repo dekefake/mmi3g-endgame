@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV8CHeapJob=0x093df270 _ZN8CHeapJobD2Ev=0x08ca7718 _ZN8CHeapJobC2Ev=0x08ca7748 _ZN6CMutexD1Ev=0x080b6618 _ZN11CHeapObjectD2Ev=0x080b6b00 _ZTV6CXacDb=0x0982c020 _ZN6CXacDbD0Ev=0x08cf2e24 _ZTV13CXacDataBlock=0x0982cd7c _ZN13CXacDataBlockD1Ev=0x08cf45c4 _ZN13CXacDataBlockD0Ev=0x08cf45ec _ZTV20CTileElementAccessor=0x099f1984 _ZN20CTileElementAccessorC2Ev=0x09246f78 _ZN10CXacBufferC1Ej=0x0924b5dc */
+/* asmtree-syms: _ZTV8CHeapJob=0x093df270 _ZN8CHeapJobD2Ev=0x08ca7718 _ZN8CHeapJobC2Ev=0x08ca7748 _ZN6CMutexD1Ev=0x080b6618 _ZN11CHeapObjectD2Ev=0x080b6b00 _ZTV6CXacDb=0x0982c020 _ZN6CXacDbD0Ev=0x08cf2e24 _ZN6CXacDbD1Ev=0x08cf2e74 _ZTV13CXacDataBlock=0x0982cd7c _ZN13CXacDataBlockD1Ev=0x08cf45c4 _ZN13CXacDataBlockD0Ev=0x08cf45ec _ZTV20CTileElementAccessor=0x099f1984 _ZN20CTileElementAccessorC2Ev=0x09246f78 _ZN10CXacBufferC1Ej=0x0924b5dc */
 #pragma interface
 
 class CHeapJob {

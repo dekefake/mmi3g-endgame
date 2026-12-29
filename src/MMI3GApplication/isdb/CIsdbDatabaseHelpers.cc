@@ -171,6 +171,29 @@ public:
     CGdbClusterEntry m_entries[1];
 };
 
+class CGGdbController {
+public:
+    int getBottom() const __asm__("FUN_08cb3a50");
+
+    char m_pad0[900];
+    int m_bottom;
+};
+
+class CISLitBlockReader {
+public:
+    bool hasMore() const __asm__("FUN_08cc73e4");
+
+    const char *m_current;
+    char m_pad4[200];
+    const char *m_records;
+    unsigned short m_size;
+};
+
+class CIsdbTileRange {
+public:
+    void clearBounds(int *minVal, int *maxVal) __asm__("FUN_09251744");
+};
+
 struct CGdbFlagsBitfield {
     unsigned int f0 : 10;
     unsigned int f1 : 1;
@@ -253,6 +276,23 @@ short CISLitListTable::getListIndex(int idx) const
 CGdbClusterEntry *CGdbClusterTable::getClusterEnd(int index)
 {
     return &m_entries[index];
+}
+
+int CGGdbController::getBottom() const
+{
+    return m_bottom;
+}
+
+bool CISLitBlockReader::hasMore() const
+{
+    const char *current = m_current;
+    return current < m_records + m_size;
+}
+
+void CIsdbTileRange::clearBounds(int *minVal, int *maxVal)
+{
+    *minVal = 0;
+    *maxVal = 0;
 }
 
 int cacheGdbMainVersion(void *db)

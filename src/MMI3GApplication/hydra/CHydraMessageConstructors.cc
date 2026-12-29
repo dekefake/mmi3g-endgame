@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fomit-frame-pointer -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN11CStringListC1Ev=0x080642b0 _ZN15CGLayerInfoListC1Ev=0x08c87b04 _ZN18CHydraAccessorListC1Ev=0x08c898f0 _ZN18CSGElementTextListC1Ev=0x08c89ae4 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN18CGHydraMessageDataC1Ev=0x08c8a6c8 _ZN18CGHydraMessageDataC1ER16CHBMessageStream=0x08c8b08c _ZN18CGHydraMessageDataC1ERKS_=0x08c8b1b8 _ZTV14CGHydraMessage=0x0980ac44 _ZN14CGHydraMessageC1Eiii=0x08c8a780 _ZN14CGHydraMessageC1ER16CHBMessageStream=0x08c8b154 _ZN14CGHydraMessageC1EiRKS_=0x08c8b44c _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN18CGHydraRequestDataC1Ev=0x08c8b638 _ZN18CGHydraRequestDataC1ER16CHBMessageStream=0x08c8ba38 _ZTV21CGHydraRequestMessage=0x0980acb4 _ZN21CGHydraRequestMessageC1Eii=0x08c8b680 _ZN21CGHydraRequestMessageC1ER16CHBMessageStream=0x08c8ba90 _ZN20SGGdbRouteConversionC1Ev=0x08c907cc _ZN23CGdbRouteConversionListC2Ev=0x08c90828 _ZTV16CSceneryIterator=0x09a26ca0 _ZN16CSceneryIteratorC2Ev=0x093c2dd0 */
+/* asmtree-syms: _ZN11CStringListC1Ev=0x080642b0 _ZN18CHydraListenerListC1Ev=0x080af630 _ZN15CGLayerInfoListC1Ev=0x08c87b04 _ZN18CHydraAccessorListC1Ev=0x08c898f0 _ZN18CSGElementTextListC1Ev=0x08c89ae4 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN18CGHydraMessageDataC1Ev=0x08c8a6c8 _ZN18CGHydraMessageDataC1ER16CHBMessageStream=0x08c8b08c _ZN18CGHydraMessageDataC1ERKS_=0x08c8b1b8 _ZTV14CGHydraMessage=0x0980ac44 _ZN14CGHydraMessageC1Eiii=0x08c8a780 _ZN14CGHydraMessageC1ER16CHBMessageStream=0x08c8b154 _ZN14CGHydraMessageC1EiRKS_=0x08c8b44c _ZN22CHBServiceRequestEventC2Eii=0x0806fb94 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZN18CGHydraRequestDataC1Ev=0x08c8b638 _ZN18CGHydraRequestDataC1ER16CHBMessageStream=0x08c8ba38 _ZTV21CGHydraRequestMessage=0x0980acb4 _ZN21CGHydraRequestMessageC1Eii=0x08c8b680 _ZN21CGHydraRequestMessageC1ER16CHBMessageStream=0x08c8ba90 _ZN20SGGdbRouteConversionC1Ev=0x08c907cc _ZN23CGdbRouteConversionListC2Ev=0x08c90828 _ZTV16CSceneryIterator=0x09a26ca0 _ZN16CSceneryIteratorC2Ev=0x093c2dd0 */
 #pragma interface
 
 extern char g_emptyStringData[] __asm__("d_09a31390");
@@ -39,6 +39,16 @@ public:
     CStringList m_listC;
     CStringList m_listD;
     SGLayerSecondaryLists m_secondary;
+};
+
+class CHydraListenerList {
+public:
+    CHydraListenerList();
+
+    int m_0;
+    int m_4;
+    int m_8;
+    char m_entries[8];
 };
 
 class CHydraAccessorList {
@@ -150,6 +160,14 @@ CGLayerInfoList::CGLayerInfoList()
     , m_4(0)
     , m_8(0)
 {
+}
+
+CHydraListenerList::CHydraListenerList()
+    : m_0(0)
+    , m_4(0)
+    , m_8(0)
+{
+    hbMemset(m_entries, 0, sizeof(m_entries));
 }
 
 CHydraAccessorList::CHydraAccessorList()
