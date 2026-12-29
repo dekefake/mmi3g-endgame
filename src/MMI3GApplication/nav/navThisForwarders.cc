@@ -333,31 +333,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08d9fd28");
 };
 
-class E08335a6c {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08343ed8");
-};
-
-class CNavForwarder_63 : public E08335a6c {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08db1558");
-};
-
-class CNavForwarder_64 : public E08335a6c {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08db156c");
-};
-
-class CNavForwarder_65 : public E08335a6c {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08dbbea0");
-};
-
-class CNavForwarder_66 : public E08335a6c {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08dbbeb4");
-};
-
 class CNavWayPointFilter {
 public:
     int readFromStream(int b) __asm__("FUN_08e30dcc");
@@ -853,26 +828,6 @@ int CGNavDevLISM::forward(int b, int c, int d)
 int CGNavDevCommandQueueSM::forward(int b, int c, int d)
 {
     return CGNavDevMachine::processEvent(b);
-}
-
-int CNavForwarder_63::forward(int b, int c, int d)
-{
-    return E08335a6c::construct(b, c, d);
-}
-
-int CNavForwarder_64::forward(int b, int c, int d)
-{
-    return E08335a6c::construct(b, c, d);
-}
-
-int CNavForwarder_65::forward(int b, int c, int d)
-{
-    return E08335a6c::construct(b, c, d);
-}
-
-int CNavForwarder_66::forward(int b, int c, int d)
-{
-    return E08335a6c::construct(b, c, d);
 }
 
 int CWaypointFilter::forward(int b, int c, int d)

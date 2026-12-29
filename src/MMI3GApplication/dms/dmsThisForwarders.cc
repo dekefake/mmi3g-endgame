@@ -10,11 +10,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0830d544");
 };
 
-class CDmsForwarder_2 : public CDmsBase {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0830d930");
-};
-
 class CDmsBase_2 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0830b07c");
@@ -100,11 +95,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_085ca170");
 };
 int CDmsForwarder::forward(int b, int c, int d)
-{
-    return CDmsBase::call(b, c, d);
-}
-
-int CDmsForwarder_2::forward(int b, int c, int d)
 {
     return CDmsBase::call(b, c, d);
 }

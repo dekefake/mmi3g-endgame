@@ -36,7 +36,12 @@ struct CHBSqlFunctionEntry {
     int m_data[2];
 };
 
-template <> int CHBCompare<CHBSqlFunctionEntry>::compare(const CHBSqlFunctionEntry &a, const CHBSqlFunctionEntry &b) const;
+int hbCompareStringEntry(const CHBCompare<CHBSqlFunctionEntry> *self, const CHBSqlFunctionEntry &a, const CHBSqlFunctionEntry &b) __asm__("FUN_08305d20");
+
+template <> int CHBCompare<CHBSqlFunctionEntry>::compare(const CHBSqlFunctionEntry &a, const CHBSqlFunctionEntry &b) const
+{
+    return hbCompareStringEntry(this, a, b);
+}
 template <> const CHBSqlFunctionEntry &CHBList<CHBSqlFunctionEntry>::operator[](int i) const;
 template <> CHBSqlFunctionEntry &CHBList<CHBSqlFunctionEntry>::operator[](int i);
 template <> void CHBList<CHBSqlFunctionEntry>::insert(int index, int n, const CHBSqlFunctionEntry *values);

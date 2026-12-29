@@ -20520,7 +20520,6 @@ split src/MMI3GApplication/persistence/persistenceValueConstructors.cc
 split src/MMI3GApplication/sa/saValueConstructors.cc
 split src/MMI3GApplication/sms/smsValueConstructors.cc
 split src/MMI3GApplication/swdl/swdlValueConstructors.cc
-split src/MMI3GApplication/telephony/telephonyValueConstructors.cc
 split src/MMI3GApplication/tmc/tmcValueConstructors.cc
 split src/MMI3GApplication/tuner/tunerValueConstructors.cc
 split src/MMI3GApplication/vcardexchange/vcardexchangeValueConstructors.cc
