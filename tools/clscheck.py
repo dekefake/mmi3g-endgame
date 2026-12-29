@@ -31,7 +31,7 @@ def check(src, keep=None, verbose=True):
     text = open(src).read()
     m = re.search(r"^/\* (?:asmtree-)?cflags: (.*) \*/$", text, re.M)
     flags = m.group(1).split() if m else []
-    cc = {"-gcc=2.95": "GCC_2_95_3", "-gcc=3.3": "GCC_3_3_5"}.get(next((f for f in flags if f.startswith("-gcc=")), ""),
+    cc = {"-gcc=2.95": "GCC_2_95_3", "-gcc=3.3": "GCC_3_3_5", "-gcc=sjlj": "GCC_3_4_4_SJLJ"}.get(next((f for f in flags if f.startswith("-gcc=")), ""),
                                                                    "GCC_3_4_4")
     only = "-thunks" in flags
     flags = [f for f in flags if not f.startswith("-gcc=") and f != "-thunks"]

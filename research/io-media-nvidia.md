@@ -252,7 +252,7 @@ section); nothing else of the file is read and there are no asm units. A gap tha
 ## C objects
 
 - `layout/io-media-nvidia.cobjects`, one object per source at its `.text` address; flags from the `asmtree-cflags:`
-  comment on top of `-m4 -ml -O2 -fno-delayed-branch`, compiler `$GCC_3_3_5` unless `-gcc=2.95`/`-gcc=3.4`. Flags
+  comment on top of `-m4 -ml -O2 -fno-delayed-branch`, compiler `$GCC_3_3_QNX` unless `-gcc=2.95`/`-gcc=3.4`. Flags
   in the cobjects line replace the comment's (`.section=` words don't), so a lone `-linkonce=` goes in the comment. Data in a
   span of `layout/io-media-nvidia.stock` is reached through `__asm__("d_<address>")`.
 - Data at an export's address (`layout/io-media-nvidia.link`) goes by the export name, also in `asmtree-syms:`

@@ -13,7 +13,7 @@ NAME = "MMI3GApplication"
 LAYOUT = "layout/" + NAME
 POOL = "mmi3gapplication"
 SOURCE = ("GCC_2_95_3=$GCC_2_95_3 GCC_2_95_3_QNX_NTO=$GCC_2_95_3_QNX_NTO GCC_3_3_5=$GCC_3_3_5 GCC_3_4_4=$GCC_3_4_4 "
-          "GCC_3_4_4_SRC=$GCC_3_4_4_SRC QNX_INCLUDE=$QNX_INCLUDE BINUTILS_2_16_1=$BINUTILS_2_16_1 OBJCOPY=$objcopy "
+          "GCC_3_4_4_SJLJ=$GCC_3_4_4_SJLJ GCC_3_4_4_SRC=$GCC_3_4_4_SRC QNX_INCLUDE=$QNX_INCLUDE BINUTILS_2_16_1=$BINUTILS_2_16_1 OBJCOPY=$objcopy "
           "$python -I tools/appsource.py %s --output $folder --objects $objects --depfile $folder/$objects.d $how -- $in $flags")
 
 ZLIB = ("https://zlib.net/fossils/zlib-1.2.3.tar.gz", "https://downloads.sourceforge.net/project/libpng/zlib/1.2.3/zlib-1.2.3.tar.gz")
