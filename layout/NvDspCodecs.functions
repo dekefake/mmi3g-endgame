@@ -17,6 +17,7 @@
 80011890 394 src/NvDspCodecs/wmapro/wmapro_scaling.c .gap=_fn_80011890 4.32 -o2 -ml3 -mt
 80011c24 94 src/NvDspCodecs/wmapro/wmapro_scaling.c .text=_wmapro_bit_length 4.32 -o2 -ml3 -mt
 80011cb8 c8 src/NvDspCodecs/wmapro/wmapro_scaling.c .text=_wmapro_highest_bit 4.32 -o2 -ml3 -mt
+80011e34 50 src/NvDspCodecs/wmapro/wmapro_header.c .text:_fn_80011e34 4.32 -o2 -ml3 -mt
 80012ce4 c0 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_80012ce4 4.32 -o2 -ml3 -mt
 800140f4 a4 src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_start 4.32 -o2 -ml3 -mt
 80014198 4c src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_reset 4.32 -o2 -ml3 -mt

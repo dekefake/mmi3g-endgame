@@ -30,6 +30,7 @@
 80011890 fn_80011890
 80011c24 wmapro_bit_length
 80011cb8 wmapro_highest_bit
+80011e34 fn_80011e34
 80012ce4 fn_80012ce4
 80014000 wmapro_bits_truncate
 800140f4 wmapro_bits_start
