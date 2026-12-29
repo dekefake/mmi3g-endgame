@@ -1,4 +1,4 @@
-extern char D_809ce360[];
+extern char mpeg4_mvd_vlc[];
 extern char D_809ce368[];
 extern char D_809ce370[];
 extern char D_809ce378[];
@@ -77,7 +77,7 @@ const struct {
 } cinit_mpeg4_mvd_vlc = {
     {
         8U,
-        D_809ce360,
+        mpeg4_mvd_vlc,
         {
             {   1,  3 }, {  -1,  3 },
         },
@@ -162,7 +162,7 @@ const struct {
         80U,
         D_809ce4b8,
         {
-            {  2 << 5 | 31, D_809ce360 },
+            {  2 << 5 | 31, mpeg4_mvd_vlc },
             {  3 << 5 | 31, D_809ce368 },
             {  4 << 5 | 31, D_809ce370 },
             {  5 << 5 | 29, D_809ce378 },

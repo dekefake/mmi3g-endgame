@@ -1,4 +1,4 @@
-extern char D_809cf508[];
+extern char divx_mvd_vlc[];
 extern char D_809cf510[];
 extern char D_809cf518[];
 extern char D_809cf520[];
@@ -78,7 +78,7 @@ const struct {
 } cinit_divx_mvd_vlc = {
     {
         8U,
-        D_809cf508,
+        divx_mvd_vlc,
         {
             {   1,  3 }, {  -1,  3 },
         },
@@ -163,7 +163,7 @@ const struct {
         80U,
         D_809cf660,
         {
-            { 13,  1, D_809cf508 },
+            { 13,  1, divx_mvd_vlc },
             { 12,  1, D_809cf510 },
             { 11,  1, D_809cf518 },
             {  8,  7, D_809cf520 },
