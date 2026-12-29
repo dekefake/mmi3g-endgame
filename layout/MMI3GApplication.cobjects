@@ -21020,10 +21020,6 @@ split src/MMI3GApplication/most/function/CObjectPushSessionInit.cc
 split src/MMI3GApplication/most/function/CRPMSessionInit.cc
 split src/MMI3GApplication/most/function/CTelephoneSessionInit.cc
 split src/MMI3GApplication/most/function/CDABTunerParameterGetters.cc
-split src/MMI3GApplication/mapviewer/mapviewerStaticInitializers.cc
-split src/MMI3GApplication/most/mostFunctionStaticInitializers.cc
-split src/MMI3GApplication/most/rpmStaticInitializers.cc
-split src/MMI3GApplication/telephony/telephonyFsmStaticInitializers.cc
 split src/MMI3GApplication/addressbook/addressbookProxyNotifications.cc
 split src/MMI3GApplication/audio/audioProxyNotifications.cc
 split src/MMI3GApplication/browser/browserProxyNotifications.cc
@@ -26563,3 +26559,50 @@ split src/MMI3GApplication/nav/CZoomImageProperty.cc
 split src/MMI3GApplication/nav/CZoomStopProperty_members.cc
 split src/MMI3GApplication/nav/CWaypointGuidanceProperty.cc
 split src/MMI3GApplication/nav/CZoomImageProperty_access.cc
+09033ad0 src/MMI3GApplication/most/CSyncSourceResourceDescriptorStaticInit.cc .bss=09d7d8ac .ctors=09a2d044 .dtors=09a2fd64
+0903692c src/MMI3GApplication/most/CGSyncSourceSRMStaticInit.cc .bss=09d7d8c0 .ctors=09a2d048 .dtors=09a2fd68
+09036b3c src/MMI3GApplication/most/CSyncChannelResourceInfoStaticInit.cc .bss=09d7d8d4 .ctors=09a2d04c .dtors=09a2fd6c
+09036d9c src/MMI3GApplication/most/CSyncChannelResourceDescriptorStaticInit.cc .bss=09d7d8e8 .ctors=09a2d050 .dtors=09a2fd70
+09036e68 src/MMI3GApplication/most/CSyncChannelSRMStaticInit.cc .bss=09d7d8fc .ctors=09a2d054 .dtors=09a2fd74
+090388e4 src/MMI3GApplication/most/CGSyncSinkSRMStaticInit.cc .bss=09d7d914 .ctors=09a2d05c .dtors=09a2fd7c
+090395c0 src/MMI3GApplication/most/CHBGeneralLogDevRegistryStaticInit.cc .bss=09d7d928 .ctors=09a2d060 .dtors=09a2fd80
+0904180c src/MMI3GApplication/most/CHBRPMDiagnosticsStaticInit.cc .bss=09d7da04 .ctors=09a2d074 .dtors=09a2fd94
+09042644 src/MMI3GApplication/most/CHBRPMControllerStaticInit.cc .bss=09d7da18 .ctors=09a2d078 .dtors=09a2fd98
+09043610 src/MMI3GApplication/most/CResDescBaseStaticInit.cc .bss=09d7da44 .ctors=09a2d084 .dtors=09a2fda4
+09043a80 src/MMI3GApplication/most/CHBPrioManagerBaseStaticInit.cc .bss=09d7da58 .ctors=09a2d088 .dtors=09a2fda8
+0904531c src/MMI3GApplication/most/CJobTableStaticInit.cc .bss=09d7da6c .ctors=09a2d08c .dtors=09a2fdac
+09046508 src/MMI3GApplication/most/CGRPMJobStaticInit.cc .bss=09d7da88 .ctors=09a2d094 .dtors=09a2fdb4
+0904a218 src/MMI3GApplication/most/CCentralResourceManagerStaticInit.cc .bss=09d7da9c .ctors=09a2d098 .dtors=09a2fdb8
+0904a3fc src/MMI3GApplication/most/CSyncSourceResourceInfoStaticInit.cc .bss=09d7dab0 .ctors=09a2d09c .dtors=09a2fdbc
+0904a8d4 src/MMI3GApplication/most/CGSyncSinkResourceDescriptorStaticInit.cc .bss=09d7dac8 .ctors=09a2d0a4 .dtors=09a2fdc4
+0904ac60 src/MMI3GApplication/most/CHBRPMHeapStaticInit.cc .bss=09d7dadc .ctors=09a2d0a8 .dtors=09a2fdc8
+0904b910 src/MMI3GApplication/most/CHBRPMTimerManagerStaticInit.cc .bss=09d7daf4 .ctors=09a2d0b0 .dtors=09a2fdd0
+0904d064 src/MMI3GApplication/most/CRPMEventStaticInit.cc .bss=09d7dbb8 .ctors=09a2d0e0 .dtors=09a2fe00
+0923fb3c src/MMI3GApplication/most/CHBFunctionMoveArrayWindowStaticInit.cc .bss=09d8362c .ctors=09a2d8e8 .dtors=09a30608
+092415fc src/MMI3GApplication/most/CHBFunctionDynArrayDelStaticInit.cc .bss=09d83680 .ctors=09a2d8f4 .dtors=09a30614
+0925a11c src/MMI3GApplication/mapviewer/GMapTriangleToolsStaticInit.cc .bss=09d83734 .ctors=09a2d90c .dtors=09a30628
+09263a18 src/MMI3GApplication/mapviewer/CGNavRangeUpdateStaticInit.cc .bss=09d83aa4 .ctors=09a2d924 .dtors=09a3063c
+09268730 src/MMI3GApplication/mapviewer/CGTileUpdateStaticInit.cc .bss=09d83c04 .ctors=09a2d93c .dtors=09a30654
+09271ed4 src/MMI3GApplication/mapviewer/CGMapStyleStreetSignHandlerStaticInit.cc .bss=09d85664 .ctors=09a2d95c .dtors=09a30674
+092725dc src/MMI3GApplication/mapviewer/CGMapStyleAreaHandlerStaticInit.cc .bss=09d8567c .ctors=09a2d960 .dtors=09a30678
+092ee57c src/MMI3GApplication/mapviewer/CGSkyRendererStaticInit.cc .bss=09d89d10 .ctors=09a2d9f4 .dtors=09a3070c
+093365bc src/MMI3GApplication/mapviewer/CGRCameraStaticInit.cc .bss=09d8a838 .ctors=09a2da74 .dtors=09a3078c
+093494a0 src/MMI3GApplication/mapviewer/CGMapHydraClientStaticInit.cc .bss=09d8ac38 .ctors=09a2da9c .dtors=09a307b4
+09353f00 src/MMI3GApplication/mapviewer/CGSoarTerrainProxyStaticInit.cc .bss=09d8add0 .ctors=09a2daa8 .dtors=09a307c0
+09355c8c src/MMI3GApplication/mapviewer/CGInterleavedSoarTerrainStaticInit.cc .bss=09d8ade8 .ctors=09a2daac .dtors=09a307c4
+0935f650 src/MMI3GApplication/mapviewer/CGMapTransitionProfileLinearStaticInit.cc .bss=09d8be10 .ctors=09a2dae4 .dtors=09a307fc
+093720a8 src/MMI3GApplication/most/HBNalResourceStaticInit.cc .bss=09d8c64c .ctors=09a2db08 .dtors=09a30820
+093c5434 src/MMI3GApplication/mapviewer/CGIstanbulInterfaceStaticInit.cc .bss=09da9ce8 .ctors=09a2db38 .dtors=09a30848
+split src/MMI3GApplication/most/CHBSpecificResourceManagerStaticInit.cc .bss=09d7da2c .ctors=09a2d07c .dtors=09a2fd9c
+split src/MMI3GApplication/most/CRPMResourceDeAllocFailedStaticInit.cc .bss=09d7db14 .ctors=09a2d0bc .dtors=09a2fddc
+split src/MMI3GApplication/most/CRPMResourceDeAllocatedStaticInit.cc .bss=09d7db28 .ctors=09a2d0c0 .dtors=09a2fde0
+split src/MMI3GApplication/most/CRPMResourceAllocFailedStaticInit.cc .bss=09d7db3c .ctors=09a2d0c4 .dtors=09a2fde4
+split src/MMI3GApplication/most/CGRPMResourceFaultyAllocatedStaticInit.cc .bss=09d7db50 .ctors=09a2d0c8 .dtors=09a2fde8
+split src/MMI3GApplication/most/CRPMResourceAllocatedStaticInit.cc .bss=09d7db64 .ctors=09a2d0cc .dtors=09a2fdec
+split src/MMI3GApplication/most/CRPMRequestResourceStaticInit.cc .bss=09d7db78 .ctors=09a2d0d0 .dtors=09a2fdf0
+split src/MMI3GApplication/most/CRPMReleaseResourceStaticInit.cc .bss=09d7db8c .ctors=09a2d0d4 .dtors=09a2fdf4
+split src/MMI3GApplication/most/CRPMJobErrorStaticInit.cc .bss=09d7dba4 .ctors=09a2d0dc .dtors=09a2fdfc
+split src/MMI3GApplication/telephony/CSuppServicesFSMStaticInit.cc .bss=09d834ac .ctors=09a2d890 .dtors=09a305b0
+split src/MMI3GApplication/telephony/CCallListFSMStaticInit.cc .bss=09d834c8 .ctors=09a2d898 .dtors=09a305b8
+split src/MMI3GApplication/telephony/CPhonebookDownloadCtrlFSMStaticInit.cc .bss=09d834e4 .ctors=09a2d8a0 .dtors=09a305c0
+split src/MMI3GApplication/telephony/CTelephonyFSMStaticInit.cc .bss=09d83500 .ctors=09a2d8a8 .dtors=09a305c8
