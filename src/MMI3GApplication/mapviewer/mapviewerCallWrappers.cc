@@ -80,15 +80,6 @@ public:
     int call(int unused, int c, int d) __asm__("FUN_093605b0");
 };
 
-class CMapviewerService_9 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0936d28c");
-};
-
-extern CMapviewerService_9 g_CMapviewerService_9 __asm__("d_09d8c108");
-int forwardCMapviewerService_9(void *unused, int b, int c, int d) __asm__("FUN_093616d4");
-extern CMapviewerService_9 g_CMapviewerService_9_2 __asm__("d_09d8bec4");
-int forwardCMapviewerService_9_2(void *unused, int b, int c, int d) __asm__("FUN_093616f0");
 int applyCMapviewerService_2(int stream, CHBPOSIXDevice *obj, int c, int d)
 {
     return obj->onEvent(stream);
@@ -124,12 +115,3 @@ int CMapviewerWrap_6::call(int unused, int c, int d)
     return CMapviewerService_8::invoke(0, c, d);
 }
 
-int forwardCMapviewerService_9(void *unused, int b, int c, int d)
-{
-    return g_CMapviewerService_9.invoke(b, c, d);
-}
-
-int forwardCMapviewerService_9_2(void *unused, int b, int c, int d)
-{
-    return g_CMapviewerService_9_2.invoke(b, c, d);
-}

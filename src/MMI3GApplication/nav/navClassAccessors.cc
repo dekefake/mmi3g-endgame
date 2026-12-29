@@ -1327,11 +1327,6 @@ private:
     int m_512;
 };
 
-class SNavData_73 {
-public:
-    void noop() __asm__("FUN_082bb1c4");
-};
-
 class CSpeechState {
 public:
     void noop() __asm__("FUN_082bb924");
@@ -4027,10 +4022,6 @@ int CSpeechRequestObject::get68() const
 void CSymbolMessage::set512(int value)
 {
     m_512 = value;
-}
-
-void SNavData_73::noop()
-{
 }
 
 void CSpeechState::noop()
