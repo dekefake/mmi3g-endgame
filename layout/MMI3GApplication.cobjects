@@ -20806,3 +20806,5 @@ split src/MMI3GApplication/timemanager/timeImplLocalTimeHelper.cc
 split src/MMI3GApplication/tts/ttsInternalRequestHelper.cc
 split src/MMI3GApplication/telephony/telCallHandlerUnregister.cc
 split src/MMI3GApplication/sms/smsJobExecuteHelper.cc
+split src/MMI3GApplication/mapviewer/mapViewControlAndStreamHelpers.cc
+split src/MMI3GApplication/mapviewer/mapStyleAndIconHelpers.cc

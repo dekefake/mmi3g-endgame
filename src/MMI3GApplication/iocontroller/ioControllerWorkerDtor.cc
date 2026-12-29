@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
-/* asmtree-syms: _ZN25CIOControllerWorkerThreadD1Ev=0x088d5678 _ZTV25CIOControllerWorkerThread=0x096a5ecc _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9CIODeviceD1Ev=0x0807ff4c _ZN15CHBWorkerThreadD2Ev=0x08c78280 */
+/* asmtree-syms: _ZN25CIOControllerWorkerThreadD1Ev=0x088d5678 _ZN25CIOControllerWorkerThreadD0Ev=0x088d56fc _ZTV25CIOControllerWorkerThread=0x096a5ecc _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9CIODeviceD1Ev=0x0807ff4c _ZN15CHBWorkerThreadD2Ev=0x08c78280 */
 #pragma interface
+
+void operator delete(void *ptr) throw() __asm__("FUN_0807e414");
 
 struct CHBTraceInfo;
 
