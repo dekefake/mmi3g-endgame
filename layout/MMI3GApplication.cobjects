@@ -1061,6 +1061,7 @@ split src/MMI3GApplication/vcardexchange/CVCardSetUSBFileNames.cc
 split src/MMI3GApplication/vcardexchange/base64.cc
 split src/MMI3GApplication/vcardexchange/naviLocation.cc
 split src/MMI3GApplication/vcardexchange/vCardText.cc
+split src/MMI3GApplication/vcardexchange/CVCardExchangePresCtrl_viewSize.cc
 split src/MMI3GApplication/bt/CBthsHmiCtrl_callconvert.cc
 split src/MMI3GApplication/bt/CBthsHmiCtrl_power.cc
 split src/MMI3GApplication/bt/CBthsHmiCtrl_calls.cc
@@ -5479,6 +5480,7 @@ split src/MMI3GApplication/dvd/driveRequests.c
 split src/MMI3GApplication/dvd/CGDriveImpl_reopen.cc
 split src/MMI3GApplication/dvd/CGInternalDriveCtrl_destroy.cc
 split src/MMI3GApplication/dvd/CGInternalDriveEvent_copy.cc
+split src/MMI3GApplication/dvd/CImageFile_write.cc
 split src/MMI3GApplication/keypanel/keyPanelConsoleCommands.cc
 split src/MMI3GApplication/keypanel/CKeyPanelWorker.cc
 split src/MMI3GApplication/keypanel/CKeyPanelDevCtrl.cc
@@ -9109,7 +9111,6 @@ split src/MMI3GApplication/famr3/famr3_z7.cc
 split src/MMI3GApplication/famr3/famr3_z8.cc
 split src/MMI3GApplication/famr3/famr3_z9.cc
 split src/MMI3GApplication/famr3/famr3_za.cc
-split src/MMI3GApplication/famr3/oslift_nosib.c
 split src/MMI3GApplication/famr3/famr3_y1.cc
 split src/MMI3GApplication/famr3/famr3_y2.cc
 split src/MMI3GApplication/famr3/famr3_y3.cc
@@ -9160,7 +9161,6 @@ split src/MMI3GApplication/famr4/famr4_newadd.cc
 split src/MMI3GApplication/famr4/famr4_onoff.cc
 split src/MMI3GApplication/famr4/famr4_retry.cc
 split src/MMI3GApplication/famr4/famr4_strcall.cc
-split src/MMI3GApplication/famr4/oslift_nosib.c
 split src/MMI3GApplication/famr6/r6_ctorclr_08daf2c8.cc
 split src/MMI3GApplication/famr6/r6_ctorclr_08db0240.cc
 split src/MMI3GApplication/famr6/r6_ctorll2.cc
@@ -11027,6 +11027,7 @@ split src/MMI3GApplication/tmc/ITmcDataActionHandler_post.cc
 split src/MMI3GApplication/tmc/CGTmcCombinedFilter_destroy.cc
 split src/MMI3GApplication/tmc/CGTmcShmDevCtrlCmdCtrlClient_destroy.cc
 split src/MMI3GApplication/tmc/CTmcTask_destroy.cc
+split src/MMI3GApplication/tmc/CGTmcDataHandler_attach.cc
 split src/MMI3GApplication/hb/CSGTmcWndCmdProxyMessage.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_select.cc
 split src/MMI3GApplication/mapviewer/CGIZManeuverArray_findNext.cc
@@ -11851,6 +11852,7 @@ split src/MMI3GApplication/diag/CRBDiagSelect_destroy.cc
 split src/MMI3GApplication/diag/CRBDiagTable_destroy.cc
 split src/MMI3GApplication/diag/CRBDiagConnection_ctor.cc
 split src/MMI3GApplication/diag/CRBDiagInput_ctor.cc
+split src/MMI3GApplication/diag/CRBDiagIOSub_cutKey.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_finishRender.cc
 split src/MMI3GApplication/mapviewer/CG25DRenderer2_render.cc
 split src/MMI3GApplication/mapviewer/CGGRTile_ctor.cc
@@ -12123,6 +12125,9 @@ split src/MMI3GApplication/hb/CHBProxyConnection_destroy.cc
 split src/MMI3GApplication/hb/CHBTraceQueue_destroy.cc
 split src/MMI3GApplication/hb/CHBTraceScopeEntry_destroy.cc
 split src/MMI3GApplication/hb/CTraceStream_destroy.cc
+split src/MMI3GApplication/hb/CHBString_buffer.cc
+split src/MMI3GApplication/hb/sortedListInsertUnique.cc
+split src/MMI3GApplication/hb/CHBComponentNames_find.cc
 split src/MMI3GApplication/xaclib/xacGetVectorName.c
 split src/MMI3GApplication/nav/skipCrossings.cc
 split src/MMI3GApplication/most/CHBFunctionPropMotherArray_createWindow.cc
@@ -12175,6 +12180,7 @@ split src/MMI3GApplication/most/CMostTelephoneStatusFunctions.cc
 split src/MMI3GApplication/most/CRBLogFblock.cc
 split src/MMI3GApplication/most/CResourceManagerMostDevice.cc
 split src/MMI3GApplication/most/CSpeechIOFblock.cc
+split src/MMI3GApplication/most/CMostRecord_text.cc
 split src/MMI3GApplication/addressbook/CADBStub_viewResult.cc
 split src/MMI3GApplication/addressbook/addressbookSteps.c
 split src/MMI3GApplication/addressbook/CADBNumberMatching_destroy.cc
@@ -12184,6 +12190,7 @@ split src/MMI3GApplication/addressbook/CContactMergeJob_destroy.cc
 split src/MMI3GApplication/addressbook/CProfileManagerSetName_destroy.cc
 split src/MMI3GApplication/addressbook/CProfileManagerSetView_destroy.cc
 split src/MMI3GApplication/addressbook/CProfileManagerTidyOutStorages_destroy.cc
+split src/MMI3GApplication/addressbook/CADBView_requestWindow.cc
 split src/MMI3GApplication/nav/MapPresCtrl_landmark.cc
 split src/MMI3GApplication/persistence/CPersistencyFileIO_deleteFiles.cc
 split src/MMI3GApplication/persistence/CPersistencyRegistration_setFullyOperable.cc
@@ -12216,6 +12223,7 @@ split src/MMI3GApplication/swdl/CSwdlIniFile_findModule.cc
 split src/MMI3GApplication/nav/CRGJunctionSymbols_crossing.cc
 split src/MMI3GApplication/media/CMediaKeyEventDispatcher.cc
 split src/MMI3GApplication/media/CMediaDetectorWorker_onRulesChanged.cc
+split src/MMI3GApplication/media/CMed6TitleChapter_request.cc
 split src/MMI3GApplication/dms/CHBDmsSqlServiceAppendQuery.cc
 split src/MMI3GApplication/dms/CHBSqlStatement_assign.cc
 split src/MMI3GApplication/dms/CHBVariant_setChar.cc
@@ -12243,6 +12251,8 @@ split src/MMI3GApplication/tuner/CDABAudioServiceList_getProgramTypes.cc
 split src/MMI3GApplication/tuner/CDABCurrentAudioService_getProgramTypes.cc
 split src/MMI3GApplication/tuner/CSDARSTunerPresCtrl_setSelectionState.cc
 split src/MMI3GApplication/tuner/CPendingAttributeRequest_destroy.cc
+split src/MMI3GApplication/tuner/CGAMFMTunerDevCtrl_audio.cc
+split src/MMI3GApplication/tuner/CTIMTunerPresCtrlImpl_audioEvent.cc
 split src/MMI3GApplication/nav/CPNavDBChecker_initLvm.cc
 split src/MMI3GApplication/nav/CPNavDBChecker_finishFinalize.cc
 split src/MMI3GApplication/nav/CPNavUpdateCtrl_ctor.cc
@@ -12253,6 +12263,7 @@ split src/MMI3GApplication/xaclib/xacGetMixName.cc
 split src/MMI3GApplication/xaclib/xacChecks.c
 split src/MMI3GApplication/xaclib/xacCheckMark.cc
 split src/MMI3GApplication/xaclib/xacAddMixNumber.cc
+split src/MMI3GApplication/xaclib/xacOpenVectorTree.cc
 split src/MMI3GApplication/nav/navVectorIds.cc
 split src/MMI3GApplication/navcore/tmc/CTmcLocationDecoder_location.cc
 split src/MMI3GApplication/navcore/tmc/tmcChangeMapping.cc
@@ -12284,6 +12295,7 @@ split src/MMI3GApplication/mme/CConfigFile_destroy.cc
 split src/MMI3GApplication/mme/CGMmePlaybackMainFSM_destroy.cc
 split src/MMI3GApplication/mme/CMmeHddClient_destroy.cc
 split src/MMI3GApplication/mme/CDvdZoneListener_ctor.cc
+split src/MMI3GApplication/mme/CGMmeExploreSessions_continueLater.cc
 split src/MMI3GApplication/waveplayer/CHBGWavePlayer_playLoop.cc
 split src/MMI3GApplication/nav/appendPortugueseNumber.cc
 split src/MMI3GApplication/swdl/CASWDLMountWorker_run.cc
@@ -12334,10 +12346,14 @@ split src/MMI3GApplication/swdl/CGSwdlIpcWorker_destroy.cc
 split src/MMI3GApplication/swdl/CSWFileWriter_destroy.cc
 split src/MMI3GApplication/swdl/CSWTimer_destroy.cc
 split src/MMI3GApplication/swdl/CSwdlDeviceJob_destroy.cc
+split src/MMI3GApplication/swdl/CSWNfsMount_ctor.cc
+split src/MMI3GApplication/swdl/CSWDLITClient_onBlockExReceived.cc
+split src/MMI3GApplication/swdl/CSwdlClientHandles_set.cc
 split src/MMI3GApplication/nav/CISPosResult_collect.cc
 split src/MMI3GApplication/nav/readCrossing.cc
 split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_stopMessage.cc
 split src/MMI3GApplication/waveplayer/CHBWaveStream_rewind.cc
+split src/MMI3GApplication/waveplayer/CGWavePlayerDevImpl_createMOSTStop.cc
 split src/MMI3GApplication/mapviewer/CGMapSymbolicJVStyleDB_updateCache.cc
 split src/MMI3GApplication/mapviewer/CGManeuverTile_plot.cc
 split src/MMI3GApplication/lwt/CLwtTBMRankingList_goToItem.cc
@@ -12427,6 +12443,13 @@ split src/MMI3GApplication/mapviewer/CMapRendererQueue_destroy.cc
 split src/MMI3GApplication/mapviewer/CGGRJob.cc
 split src/MMI3GApplication/mapviewer/CGGlobeSurfaces_dtor.cc
 split src/MMI3GApplication/mapviewer/CGManoeuverZoomCtrl_ctor.cc
+split src/MMI3GApplication/mapviewer/SGGlobeHeightArea_ctor.cc
+split src/MMI3GApplication/mapviewer/CG3DGeometryStrip_add.cc
+split src/MMI3GApplication/mapviewer/CGGRTile_addLine.cc
+split src/MMI3GApplication/mapviewer/CGMapJVRenderer_textures.cc
+split src/MMI3GApplication/mapviewer/CGMapJVView_setDistance.cc
+split src/MMI3GApplication/mapviewer/CGMapNameStyles_isVisible.cc
+split src/MMI3GApplication/mapviewer/CGMapView_command.cc
 split src/MMI3GApplication/nav/CMostHandle_assign.cc
 split src/MMI3GApplication/nav/CGSNavFile_responseGetListInfo.cc
 split src/MMI3GApplication/nav/CNavRoadPosition_assign.cc
@@ -12626,6 +12649,15 @@ split src/MMI3GApplication/nav/CWayStreamIterator_destroy.cc
 split src/MMI3GApplication/nav/CXacDb_destroy.cc
 split src/MMI3GApplication/nav/CHRITrails_lifecycle.cc
 split src/MMI3GApplication/nav/CNavDatabaseLoad_ctor.cc
+split src/MMI3GApplication/nav/CGtmHardDestination_readFirst.cc
+split src/MMI3GApplication/nav/CWayRoadData_addWay.cc
+split src/MMI3GApplication/nav/scoutTravelTime.cc
+split src/MMI3GApplication/nav/xacCachedGroupRange.cc
+split src/MMI3GApplication/nav/CGNavRouteMemoryImpl_start.cc
+split src/MMI3GApplication/nav/CNavDataBuffer_writeText.cc
+split src/MMI3GApplication/nav/CNavTripItems_at.cc
+split src/MMI3GApplication/nav/CRGRouteList_isBranch.cc
+split src/MMI3GApplication/nav/CTextCommandReader_readPair.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc

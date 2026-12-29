@@ -1,73 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
-extern char s_0948f2e8[];
 extern char s_0951aa94[];
 int FUN_0805e7a0();
 int FUN_0805e840();
-int FUN_0807e738();
-int FUN_08094afc();
-int FUN_083907e4();
 void FUN_08084cfc_v() __asm__("FUN_08084cfc");
-void FUN_08094968_v() __asm__("FUN_08094968");
-void FUN_0839085c_v() __asm__("FUN_0839085c");
-void FUN_08390870_v() __asm__("FUN_08390870");
-
-void f_08345f64(void *a0) __asm__("FUN_08345f64");
-void f_08345f64(void *a0)
-{
-    int t1;
-    t1 = (a0 + 68);
-    FUN_0839085c_v(F(a0, 1620, int), -1073741819, (a0 + 36));
-    if ((F(t1, 40, int) == 0))
-        goto L2;
-    FUN_0839085c_v(F(a0, 1620, int), -2147483648, (a0 + 36));
-    FUN_0839085c_v(F(a0, 1620, int), -2147483646, (a0 + 36));
-    FUN_0839085c_v(F(a0, 1620, int), -2147483645, (a0 + 36));
-    FUN_0839085c_v(F(a0, 1620, int), -2147483647, (a0 + 36));
-    FUN_0839085c_v(F(a0, 1620, int), -2147483644, (a0 + 36));
-    return;
-L2:
-    ;
-}
-
-int f_083463e0(void *a0) __asm__("FUN_083463e0");
-int f_083463e0(void *a0)
-{
-    int t1;
-    t1 = (a0 + 68);
-    FUN_08390870_v(F(a0, 1620, int), -1073741819, (a0 + 36));
-    if ((F(t1, 40, int) == 0))
-        goto L2;
-    FUN_08390870_v(F(a0, 1620, int), -2147483648, (a0 + 36));
-    FUN_08390870_v(F(a0, 1620, int), -2147483646, (a0 + 36));
-    FUN_08390870_v(F(a0, 1620, int), -2147483645, (a0 + 36));
-    FUN_08390870_v(F(a0, 1620, int), -2147483647, (a0 + 36));
-L2:
-    return FUN_083907e4((int)s_0948f2e8);
-}
-
-int f_083f070c(void *a0, void *a1) __asm__("FUN_083f070c");
-int f_083f070c(void *a0, void *a1)
-{
-    int t1, t3, t4;
-    t1 = (a1 + 64);
-    if (!(F(t1, 24, int) == 0))
-        goto L6;
-    if (!(a0 == 0)) {
-        t3 = (a0 + 12);
-        goto L3;
-    }
-    t3 = 0;
-L3:
-    t4 = FUN_0807e738(16);
-    if ((t4 == 0))
-        goto L5;
-    FUN_08094968_v(t4, t3);
-L5:
-    F(t1, 24, int) = t4;
-L6:
-    return FUN_08094afc(F(t1, 24, int), 1, 1);
-}
 
 void f_08441060(void *a0, void *a1, void *a2) __asm__("FUN_08441060");
 void f_08441060(void *a0, void *a1, void *a2)
