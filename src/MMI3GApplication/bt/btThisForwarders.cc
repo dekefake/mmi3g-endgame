@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+class CMMEQueryMapEntry;
+
 class CBtBase {
 public:
     int call(int b, int c, int d) __asm__("FUN_0848921e");
@@ -20,19 +22,19 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_087367ac");
 };
 
-class CBtBase_3 {
+class CHBStringOrder {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08305d20");
+    int compare(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) const __asm__("FUN_08305d20");
 };
 
-class CBtForwarder_3 : public CBtBase_3 {
+class CBtForwarder_3 : public CHBStringOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0881fe5c");
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_0881fe5c");
 };
 
-class CBtForwarder_4 : public CBtBase_3 {
+class CBtForwarder_4 : public CHBStringOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08f606d8");
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_08f606d8");
 };
 
 class CBtBase_4 {
@@ -45,24 +47,24 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08f6de38");
 };
 
-class CBtBase_6 {
+class CHBOutputStream {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0805e9f6");
+    void writeULong(const unsigned &v) __asm__("FUN_0805e9f6");
 };
 
-class CBtForwarder_7 : public CBtBase_6 {
+class CBtForwarder_7 : public CHBOutputStream {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08f6ed38");
+    void forward(const unsigned &v) __asm__("FUN_08f6ed38");
 };
 
-class CBtBase_7 {
+class CHBInputStream {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0805e9d8");
+    void readULong(unsigned &v) __asm__("FUN_0805e9d8");
 };
 
-class CBtForwarder_8 : public CBtBase_7 {
+class CBtForwarder_8 : public CHBInputStream {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08f6ed4c");
+    void forward(unsigned &v) __asm__("FUN_08f6ed4c");
 };
 
 class CBtBase_8 {
@@ -84,14 +86,14 @@ int CBtForwarder_2::forward(int b, int c, int d)
     return CBtBase_2::call(b, c, d);
 }
 
-int CBtForwarder_3::forward(int b, int c, int d)
+int CBtForwarder_3::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
-    return CBtBase_3::call(b, c, d);
+    return compare(a, b);
 }
 
-int CBtForwarder_4::forward(int b, int c, int d)
+int CBtForwarder_4::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
-    return CBtBase_3::call(b, c, d);
+    return compare(a, b);
 }
 
 int CBtForwarder_5::forward(int b, int c, int d)
@@ -99,14 +101,14 @@ int CBtForwarder_5::forward(int b, int c, int d)
     return CBtBase_4::call(b, c, d);
 }
 
-int CBtForwarder_7::forward(int b, int c, int d)
+void CBtForwarder_7::forward(const unsigned &v)
 {
-    return CBtBase_6::call(b, c, d);
+    writeULong(v);
 }
 
-int CBtForwarder_8::forward(int b, int c, int d)
+void CBtForwarder_8::forward(unsigned &v)
 {
-    return CBtBase_7::call(b, c, d);
+    readULong(v);
 }
 
 int CBtForwarder_9::forward(int b, int c, int d)

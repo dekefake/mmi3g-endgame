@@ -16,6 +16,7 @@ public:
     int unpack(CDiagParameters *values, CDiagParameters **result) __asm__("FUN_093b3148");
     int setIndex(CDiagParameters *values) __asm__("FUN_093b3138");
     int lock() __asm__("FUN_093b3928");
+    void addOutput(int output) __asm__("FUN_093b393e");
 };
 
 class CRBDiagIOSub {
@@ -25,6 +26,7 @@ public:
     int getIndex(CDiagParameters *values, CDiagParameters **result) __asm__("FUN_093b3fe4");
     int setIndex(CDiagParameters *values) __asm__("FUN_093b3fcc");
     int lock() __asm__("FUN_093b408c");
+    void addOutput(int output) __asm__("FUN_093b4104");
 
 private:
     int m_pad0[10];
@@ -58,4 +60,9 @@ int CRBDiagIOSub::setIndex(CDiagParameters *values)
 int CRBDiagIOSub::lock()
 {
     return m_rBDiagUnpacker->lock();
+}
+
+void CRBDiagIOSub::addOutput(int output)
+{
+    m_rBDiagUnpacker->addOutput(output);
 }

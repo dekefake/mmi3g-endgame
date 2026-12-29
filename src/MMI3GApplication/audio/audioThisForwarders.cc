@@ -10,14 +10,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_0807cb98");
 };
 
-class CAudioBase_2 {
+class CAudioMixer {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0837a6a4");
+    void settingChanged(const int &conn, const int &feature) __asm__("FUN_0837a6a4");
 };
 
-class CAudioForwarder_3 : public CAudioBase_2 {
+class CAudioForwarder_3 : public CAudioMixer {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0837af08");
+    void forward(const int &conn, const int &feature) __asm__("FUN_0837af08");
 };
 
 class CAudioBase_3 {
@@ -30,26 +30,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_084396a0");
 };
 
-class Attribute440 {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_0914b738");
-};
-
-class CAudioForwarder_5 : public Attribute440 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090a5230");
-};
-
-class Attribute464 {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_0914b7d0");
-};
-
-class CAudioForwarder_6 : public Attribute464 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090a5244");
-};
-
 class CAudioBase_4 {
 public:
     int call(int b, int c, int d) __asm__("FUN_0915496c");
@@ -60,74 +40,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_090ad5dc");
 };
 
-class Attribute140 {
+class CAudioRecordD {
 public:
-    int construct(int b, int c, int d) __asm__("FUN_091549ca");
+    void opD() __asm__("FUN_09154d70");
 };
 
-class CAudioForwarder_8 : public Attribute140 {
+class CAudioForwarder_11 : public CAudioRecordD {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_090ad5f0");
-};
-
-class Attribute144 {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_09154a74");
-};
-
-class CAudioForwarder_9 : public Attribute144 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090ad604");
-};
-
-class Attribute180 {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_09154c16");
-};
-
-class CAudioForwarder_10 : public Attribute180 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090ad618");
-};
-
-class CAudioBase_5 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_09154d70");
-};
-
-class CAudioForwarder_11 : public CAudioBase_5 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090ad62c");
-};
-
-class Attribute244 {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_09154dfe");
-};
-
-class CAudioForwarder_12 : public Attribute244 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090ad640");
-};
-
-class CByteList {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08085636");
-};
-
-class CAudioForwarder_13 : public CByteList {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090c2f0c");
-};
-
-class E08086194 {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08085a24");
-};
-
-class CAudioForwarder_14 : public E08086194 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090c3028");
+    void forward() __asm__("FUN_090ad62c");
 };
 
 class Attribute128 {
@@ -138,16 +58,6 @@ public:
 class CAudioForwarder_15 : public Attribute128 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_090d4218");
-};
-
-class CBthsIntList {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08073e7c");
-};
-
-class CAudioForwarder_16 : public CBthsIntList {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090f0ad0");
 };
 
 class CAudioBase_6 {
@@ -184,9 +94,9 @@ int CAudioForwarder::forward(int b, int c, int d)
     return CAudioBase::call(b, c, d);
 }
 
-int CAudioForwarder_3::forward(int b, int c, int d)
+void CAudioForwarder_3::forward(const int &conn, const int &feature)
 {
-    return CAudioBase_2::call(b, c, d);
+    settingChanged(conn, feature);
 }
 
 int CAudioForwarder_4::forward(int b, int c, int d)
@@ -194,64 +104,19 @@ int CAudioForwarder_4::forward(int b, int c, int d)
     return CAudioBase_3::call(b, c, d);
 }
 
-int CAudioForwarder_5::forward(int b, int c, int d)
-{
-    return Attribute440::construct(b, c, d);
-}
-
-int CAudioForwarder_6::forward(int b, int c, int d)
-{
-    return Attribute464::construct(b, c, d);
-}
-
 int CAudioForwarder_7::forward(int b, int c, int d)
 {
     return CAudioBase_4::call(b, c, d);
 }
 
-int CAudioForwarder_8::forward(int b, int c, int d)
+void CAudioForwarder_11::forward()
 {
-    return Attribute140::construct(b, c, d);
-}
-
-int CAudioForwarder_9::forward(int b, int c, int d)
-{
-    return Attribute144::construct(b, c, d);
-}
-
-int CAudioForwarder_10::forward(int b, int c, int d)
-{
-    return Attribute180::construct(b, c, d);
-}
-
-int CAudioForwarder_11::forward(int b, int c, int d)
-{
-    return CAudioBase_5::call(b, c, d);
-}
-
-int CAudioForwarder_12::forward(int b, int c, int d)
-{
-    return Attribute244::construct(b, c, d);
-}
-
-int CAudioForwarder_13::forward(int b, int c, int d)
-{
-    return CByteList::construct(b, c, d);
-}
-
-int CAudioForwarder_14::forward(int b, int c, int d)
-{
-    return E08086194::construct(b, c, d);
+    opD();
 }
 
 int CAudioForwarder_15::forward(int b, int c, int d)
 {
     return Attribute128::construct(b, c, d);
-}
-
-int CAudioForwarder_16::forward(int b, int c, int d)
-{
-    return CBthsIntList::construct(b, c, d);
 }
 
 int CAudioForwarder_17::forward(int b, int c, int d)

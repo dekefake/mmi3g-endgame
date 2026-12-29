@@ -16,21 +16,6 @@ private:
     CNavParam m_param;
 };
 
-class CNavParam_2 {
-public:
-    CNavParam_2 &set(int b, int c, int d) __asm__("FUN_08d667cc");
-    int m_0;
-};
-
-class CNavProperty_2 {
-public:
-    int notify(int id) __asm__("FUN_08166e70");
-    int update(int b, int c, int d) __asm__("FUN_08167ff0");
-private:
-    int m_pad[54];
-    CNavParam_2 m_param;
-};
-
 class CNavParam_3 {
 public:
     CNavParam_3 &set(int b, int c, int d) __asm__("FUN_081153c4");
@@ -211,21 +196,6 @@ struct SNavStringPair {
     int m_4;
 };
 
-class CNavParam_7 {
-public:
-    CNavParam_7 &set(int b, int c, int d) __asm__("FUN_08de90d8");
-    int m_0;
-};
-
-class CNavProperty_7 {
-public:
-    int notify(int id) __asm__("FUN_08de9ae0");
-    int update(int b, int c, int d) __asm__("FUN_08de9cec");
-private:
-    int m_pad[29];
-    CNavParam_7 m_param;
-};
-
 class CNavParam_8 {
 public:
     CNavParam_8 &set(int b, int c, int d) __asm__("FUN_08e4afe8");
@@ -314,36 +284,6 @@ public:
 private:
     int m_pad[35];
     CNavParam_13 m_param;
-};
-
-class CNavParam_14 {
-public:
-    CNavParam_14 &set(int b, int c, int d) __asm__("FUN_081da580");
-    int m_0;
-};
-
-class CNavProperty_14 {
-public:
-    int notify(int id) __asm__("FUN_08e503dc");
-    int update(int b, int c, int d) __asm__("FUN_08e50514");
-private:
-    int m_pad[40];
-    CNavParam_14 m_param;
-};
-
-class CNavParam_15 {
-public:
-    CNavParam_15 &set(int b, int c, int d) __asm__("FUN_081ccc2c");
-    int m_0;
-};
-
-class CNavProperty_15 {
-public:
-    int notify(int id) __asm__("FUN_08e503dc");
-    int update(int b, int c, int d) __asm__("FUN_08e50564");
-private:
-    int m_pad[27];
-    CNavParam_15 m_param;
 };
 
 class CNavParam_16 {
@@ -496,51 +436,6 @@ private:
     CNavParam_25 m_param;
 };
 
-class CNavParam_26 {
-public:
-    CNavParam_26 &set(int b, int c, int d) __asm__("FUN_081de844");
-    int m_0;
-};
-
-class CNavProperty_26 {
-public:
-    int notify(int id) __asm__("FUN_08e588d8");
-    int update(int b, int c, int d) __asm__("FUN_08e58d54");
-private:
-    int m_pad[79];
-    CNavParam_26 m_param;
-};
-
-class CNavParam_27 {
-public:
-    CNavParam_27 &set(int b, int c, int d) __asm__("FUN_081de642");
-    int m_0;
-};
-
-class CNavProperty_27 {
-public:
-    int notify(int id) __asm__("FUN_08e588d8");
-    int update(int b, int c, int d) __asm__("FUN_08e58e74");
-private:
-    int m_pad[50];
-    CNavParam_27 m_param;
-};
-
-class CNavParam_28 {
-public:
-    CNavParam_28 &set(int b, int c, int d) __asm__("FUN_08e3abb0");
-    int m_0;
-};
-
-class CNavProperty_28 {
-public:
-    int notify(int id) __asm__("FUN_08e588d8");
-    int update(int b, int c, int d) __asm__("FUN_08e58ed4");
-private:
-    int m_pad[32];
-    CNavParam_28 m_param;
-};
-
 struct SNavStringPair_2 {
     SNavStringPair_2 &operator=(const SNavStringPair_2 &other) __asm__("FUN_08e59734");
     CHBString m_text;
@@ -599,12 +494,6 @@ int CNavProperty::update(int b, int c, int d)
 {
     m_param.set(b, c, d);
     return notify(-1073741815);
-}
-
-int CNavProperty_2::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741817);
 }
 
 int CNavProperty_3::update(int b, int c, int d)
@@ -735,12 +624,6 @@ SNavStringPair &SNavStringPair::operator=(const SNavStringPair &other)
     return *this;
 }
 
-int CNavProperty_7::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741822);
-}
-
 int CNavProperty_8::update(int b, int c, int d)
 {
     m_param.set(b, c, d);
@@ -775,18 +658,6 @@ int CNavProperty_13::update(int b, int c, int d)
 {
     m_param.set(b, c, d);
     return notify(-1073741822);
-}
-
-int CNavProperty_14::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741822);
-}
-
-int CNavProperty_15::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741824);
 }
 
 int CNavProperty_16::update(int b, int c, int d)
@@ -847,24 +718,6 @@ int CNavProperty_25::update(int b, int c, int d)
 {
     m_param.set(b, c, d);
     return notify(-1073741823);
-}
-
-int CNavProperty_26::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741814);
-}
-
-int CNavProperty_27::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741820);
-}
-
-int CNavProperty_28::update(int b, int c, int d)
-{
-    m_param.set(b, c, d);
-    return notify(-1073741822);
 }
 
 SNavStringPair_2 &SNavStringPair_2::operator=(const SNavStringPair_2 &other)

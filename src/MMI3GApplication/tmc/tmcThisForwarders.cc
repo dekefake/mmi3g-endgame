@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+class TmcMessageStorage;
+
 class CTmcBase {
 public:
     int call(int b, int c, int d) __asm__("FUN_080f8500");
@@ -40,14 +42,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08254580");
 };
 
-class CTmcBase_6 {
+class CTmcTableQueue {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08258c3c");
+    TmcMessageStorage *doTmcSendSourceEvent() __asm__("FUN_08258c3c");
 };
 
-class CTmcForwarder_6 : public CTmcBase_6 {
+class CTmcForwarder_6 : public CTmcTableQueue {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08258c64");
+    TmcMessageStorage *forward() __asm__("FUN_08258c64");
 };
 
 class CTmcBase_7 {
@@ -70,14 +72,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_082621b0");
 };
 
-class CTmcBase_9 {
+class CTmcRouteReadLock {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08262120");
+    int giveWriteAccess() __asm__("FUN_08262120");
 };
 
-class CTmcForwarder_9 : public CTmcBase_9 {
+class CTmcForwarder_9 : public CTmcRouteReadLock {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08263f9c");
+    int forward() __asm__("FUN_08263f9c");
 };
 
 class CTmcBase_10 {
@@ -109,9 +111,9 @@ int CTmcForwarder_5::forward(int b, int c, int d)
     return CTmcBase_5::call(b, c, d);
 }
 
-int CTmcForwarder_6::forward(int b, int c, int d)
+TmcMessageStorage *CTmcForwarder_6::forward()
 {
-    return CTmcBase_6::call(b, c, d);
+    return doTmcSendSourceEvent();
 }
 
 int CTmcForwarder_7::forward(int b, int c, int d)
@@ -124,9 +126,9 @@ int CTmcForwarder_8::forward(int b, int c, int d)
     return CTmcBase_8::call(b, c, d);
 }
 
-int CTmcForwarder_9::forward(int b, int c, int d)
+int CTmcForwarder_9::forward()
 {
-    return CTmcBase_9::call(b, c, d);
+    return giveWriteAccess();
 }
 
 int CTmcForwarder_10::forward(int b, int c, int d)

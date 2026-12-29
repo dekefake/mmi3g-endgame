@@ -20,31 +20,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_090a9228");
 };
 
-class E08780c34 {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08780498");
-};
-
-class CSaForwarder_3 : public E08780c34 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090d0f0c");
-};
-
-class CSaForwarder_4 : public E08780c34 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090d4f24");
-};
-
-class Y0906abd4 {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_080bbb08");
-};
-
-class CSaForwarder_5 : public Y0906abd4 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090f17f8");
-};
-
 class E08732c08 {
 public:
     int construct(int b, int c, int d) __asm__("FUN_08732b74");
@@ -92,21 +67,6 @@ int CSaForwarder::forward(int b, int c, int d)
 int CSaForwarder_2::forward(int b, int c, int d)
 {
     return CSaBase_2::call(b, c, d);
-}
-
-int CSaForwarder_3::forward(int b, int c, int d)
-{
-    return E08780c34::construct(b, c, d);
-}
-
-int CSaForwarder_4::forward(int b, int c, int d)
-{
-    return E08780c34::construct(b, c, d);
-}
-
-int CSaForwarder_5::forward(int b, int c, int d)
-{
-    return Y0906abd4::construct(b, c, d);
 }
 
 int CSaForwarder_6::forward(int b, int c, int d)

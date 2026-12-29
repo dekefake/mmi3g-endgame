@@ -1,5 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+struct CHBDeviceRequestId;
+
+class CMMEQueryMapEntry;
+
 class CHbBase {
 public:
     int call(int b, int c, int d) __asm__("FUN_0804d83c");
@@ -90,14 +94,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08093200");
 };
 
-class CHbBase_13 {
+class CDSIConnectorItemBase {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0804d12c");
+    void doProcess() __asm__("FUN_0804d12c");
 };
 
-class CHbForwarder_13 : public CHbBase_13 {
+class CHbForwarder_13 : public CDSIConnectorItemBase {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0833192c");
+    void forward() __asm__("FUN_0833192c");
 };
 
 class CHbBase_14 {
@@ -140,64 +144,64 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_085cccac");
 };
 
-class CHbBase_19 {
+class CHBStringOrder {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08305d20");
+    int compare(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) const __asm__("FUN_08305d20");
 };
 
-class CHbForwarder_19 : public CHbBase_19 {
+class CHbForwarder_19 : public CHBStringOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08612b84");
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_08612b84");
 };
 
-class CHbForwarder_20 : public CHbBase_19 {
+class CHbForwarder_20 : public CHBStringOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0861f6f4");
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_0861f6f4");
 };
 
-class CHbForwarder_21 : public CHbBase_19 {
+class CHbForwarder_21 : public CHBStringOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0868ae8c");
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_0868ae8c");
 };
 
-class CHbForwarder_22 : public CHbBase_19 {
+class CHbForwarder_22 : public CHBStringOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0868af7c");
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_0868af7c");
 };
 
-class CHbForwarder_23 : public CHbBase_19 {
+class CHbForwarder_23 : public CHBStringOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_086bd14c");
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_086bd14c");
 };
 
-class CHbBase_21 {
+class CHBNameOrder {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08073e10");
+    int compare(const char *const &a, const char *const &b) const __asm__("FUN_08073e10");
 };
 
-class CHbForwarder_25 : public CHbBase_21 {
+class CHbForwarder_25 : public CHBNameOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08744ea0");
+    int forward(const char *const &a, const char *const &b) __asm__("FUN_08744ea0");
 };
 
-class CHbBase_22 {
+class CMediaResetSelection {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08774d3c");
+    void f08774d3c() __asm__("FUN_08774d3c");
 };
 
-class CHbForwarder_26 : public CHbBase_22 {
+class CHbForwarder_26 : public CMediaResetSelection {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08775ad8");
+    void forward() __asm__("FUN_08775ad8");
 };
 
-class CHbBase_23 {
+class CHBPOSIXDevice {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08c75870");
+    int replyError(const CHBDeviceRequestId &id, int error) __asm__("FUN_08c75870");
 };
 
-class CHbForwarder_27 : public CHbBase_23 {
+class CHbForwarder_27 : public CHBPOSIXDevice {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08c7592c");
+    int forward(const CHBDeviceRequestId &id, int error) __asm__("FUN_08c7592c");
 };
 
 class CHbBase_24 {
@@ -223,6 +227,7 @@ public:
 class CGNavDevMachine {
 public:
     int onConnected(int b, int c, int d) __asm__("FUN_08d84a5c");
+    void vf38() __asm__("FUN_08d84a70");
 };
 
 class CHbDtorObj_3 : public CGNavDevMachine {
@@ -230,14 +235,9 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08d8eb94");
 };
 
-class CHbBase_26 {
+class CHbDtorObj_3_2 : public CGNavDevMachine {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08d84a70");
-};
-
-class CHbDtorObj_3_2 : public CHbBase_26 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08d8eba8");
+    void forward() __asm__("FUN_08d8eba8");
 };
 
 class CHbDtorObj_4 : public CGNavDevMachine {
@@ -288,41 +288,6 @@ public:
 class CHbForwarder_36 : public CHbBase_32 {
 public:
     int forward(int b, int c, int d) __asm__("FUN_0907c1bc");
-};
-
-class CBthsIntList {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08073e7c");
-};
-
-class CHbForwarder_37 : public CBthsIntList {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0908e3e4");
-};
-
-class CFontStringList {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_080642b0");
-};
-
-class CHbForwarder_38 : public CFontStringList {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0908e3f8");
-};
-
-class CHBIdList {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08787ffc");
-};
-
-class CHbForwarder_39 : public CHBIdList {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0908e40c");
-};
-
-class CHbForwarder_40 : public CHBIdList {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0908e420");
 };
 
 class Y0906abd4 {
@@ -510,21 +475,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_090e3d60");
 };
 
-class CatalogFieldR {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08574c50");
-};
-
-class CHbForwarder_63 : public CatalogFieldR {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090e3dd0");
-};
-
-class CHbForwarder_64 : public CFontStringList {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_090e3e58");
-};
-
 class CHbBase_37 {
 public:
     int call(int b, int c, int d) __asm__("FUN_08709268");
@@ -593,26 +543,6 @@ public:
 class CHbForwarder_74 : public CHBStringList {
 public:
     int forward(int b, int c, int d) __asm__("FUN_090e4f80");
-};
-
-class SCallForwardList {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08735a4c");
-};
-
-class CHbForwarder_75 : public SCallForwardList {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0910fc90");
-};
-
-class SCallBarringList {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08735b30");
-};
-
-class CHbForwarder_76 : public SCallBarringList {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_0910fca4");
 };
 
 class CHbBase_39 {
@@ -699,9 +629,9 @@ int CHbForwarder_10::forward(int b, int c, int d)
     return CHbBase_10::call(b, c, d);
 }
 
-int CHbForwarder_13::forward(int b, int c, int d)
+void CHbForwarder_13::forward()
 {
-    return CHbBase_13::call(b, c, d);
+    doProcess();
 }
 
 int CHbForwarder_14::forward(int b, int c, int d)
@@ -724,44 +654,44 @@ int CHbForwarder_18::forward(int b, int c, int d)
     return CHbBase_18::call(b, c, d);
 }
 
-int CHbForwarder_19::forward(int b, int c, int d)
+int CHbForwarder_19::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
-    return CHbBase_19::call(b, c, d);
+    return compare(a, b);
 }
 
-int CHbForwarder_20::forward(int b, int c, int d)
+int CHbForwarder_20::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
-    return CHbBase_19::call(b, c, d);
+    return compare(a, b);
 }
 
-int CHbForwarder_21::forward(int b, int c, int d)
+int CHbForwarder_21::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
-    return CHbBase_19::call(b, c, d);
+    return compare(a, b);
 }
 
-int CHbForwarder_22::forward(int b, int c, int d)
+int CHbForwarder_22::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
-    return CHbBase_19::call(b, c, d);
+    return compare(a, b);
 }
 
-int CHbForwarder_23::forward(int b, int c, int d)
+int CHbForwarder_23::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
-    return CHbBase_19::call(b, c, d);
+    return compare(a, b);
 }
 
-int CHbForwarder_25::forward(int b, int c, int d)
+int CHbForwarder_25::forward(const char *const &a, const char *const &b)
 {
-    return CHbBase_21::call(b, c, d);
+    return compare(a, b);
 }
 
-int CHbForwarder_26::forward(int b, int c, int d)
+void CHbForwarder_26::forward()
 {
-    return CHbBase_22::call(b, c, d);
+    f08774d3c();
 }
 
-int CHbForwarder_27::forward(int b, int c, int d)
+int CHbForwarder_27::forward(const CHBDeviceRequestId &id, int error)
 {
-    return CHbBase_23::call(b, c, d);
+    return replyError(id, error);
 }
 
 int CHbForwarder_28::forward(int b, int c, int d)
@@ -779,9 +709,9 @@ int CHbDtorObj_3::forward(int b, int c, int d)
     return CGNavDevMachine::onConnected(b, c, d);
 }
 
-int CHbDtorObj_3_2::forward(int b, int c, int d)
+void CHbDtorObj_3_2::forward()
 {
-    return CHbBase_26::call(b, c, d);
+    vf38();
 }
 
 int CHbDtorObj_4::forward(int b, int c, int d)
@@ -812,26 +742,6 @@ int CHbForwarder_35::forward(int b, int c, int d)
 int CHbForwarder_36::forward(int b, int c, int d)
 {
     return CHbBase_32::call(b, c, d);
-}
-
-int CHbForwarder_37::forward(int b, int c, int d)
-{
-    return CBthsIntList::construct(b, c, d);
-}
-
-int CHbForwarder_38::forward(int b, int c, int d)
-{
-    return CFontStringList::construct(b, c, d);
-}
-
-int CHbForwarder_39::forward(int b, int c, int d)
-{
-    return CHBIdList::construct(b, c, d);
-}
-
-int CHbForwarder_40::forward(int b, int c, int d)
-{
-    return CHBIdList::construct(b, c, d);
 }
 
 int CHbForwarder_41::forward(int b, int c, int d)
@@ -944,16 +854,6 @@ int CHbForwarder_62::forward(int b, int c, int d)
     return CNavRouteDescription::construct(b, c, d);
 }
 
-int CHbForwarder_63::forward(int b, int c, int d)
-{
-    return CatalogFieldR::construct(b, c, d);
-}
-
-int CHbForwarder_64::forward(int b, int c, int d)
-{
-    return CFontStringList::construct(b, c, d);
-}
-
 int CHbForwarder_65::forward(int b, int c, int d)
 {
     return CHbBase_37::call(b, c, d);
@@ -1002,16 +902,6 @@ int CHbForwarder_73::forward(int b, int c, int d)
 int CHbForwarder_74::forward(int b, int c, int d)
 {
     return CHBStringList::construct(b, c, d);
-}
-
-int CHbForwarder_75::forward(int b, int c, int d)
-{
-    return SCallForwardList::construct(b, c, d);
-}
-
-int CHbForwarder_76::forward(int b, int c, int d)
-{
-    return SCallBarringList::construct(b, c, d);
 }
 
 int CHbForwarder_77::forward(int b, int c, int d)

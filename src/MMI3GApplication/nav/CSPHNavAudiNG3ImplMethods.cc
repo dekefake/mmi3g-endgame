@@ -15,6 +15,8 @@ public:
     void requestSdsFileInfo(const int &destinationType, const int &inputMode) __asm__("FUN_0859887c");
     void requestSdsPoiShortcutSet(const int &poiMode, const int &poiCategory) __asm__("FUN_08599334");
     void requestSdsSetPoiMode(const int &poiMode) __asm__("FUN_0859af2c");
+    void requestSdsFileGet(const int &fileType, const int &destinationType, const int &inputType, const CHBString &language,
+                           const CHBString &fileName) __asm__("FUN_08597a54");
 
     int m_0;
 };
@@ -59,6 +61,8 @@ public:
     void requestSdsCountryContent(const int &destinationType) __asm__("FUN_085720fc");
     void vf244() __asm__("FUN_08572118");
     void vf248() __asm__("FUN_08572134");
+    void requestSdsFileGet(const int &fileType, const int &destinationType, const int &inputType, const CHBString &language,
+                           const CHBString &fileName) __asm__("FUN_08570d38");
 
 private:
     int m_0[678];
@@ -143,4 +147,9 @@ void CSPHNavAudiNG3Impl::vf244()
 void CSPHNavAudiNG3Impl::vf248()
 {
     m_3556.vf248();
+}
+
+void CSPHNavAudiNG3Impl::requestSdsFileGet(const int &fileType, const int &destinationType, const int &inputType, const CHBString &language, const CHBString &fileName)
+{
+    m_2712.requestSdsFileGet(fileType, destinationType, inputType, language, fileName);
 }

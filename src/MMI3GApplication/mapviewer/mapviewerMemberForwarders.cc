@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+struct SGMapScrollPoint;
+
 class CMapviewerTarget {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_080773ac");
@@ -48,6 +50,9 @@ private:
 class CGMap2DProxy {
 public:
     int request17(int b, int c, int d) __asm__("FUN_08d2b29c");
+    void request43() __asm__("FUN_08d2b9f8");
+    void setRegion(const int &value) __asm__("FUN_08d2b898");
+    void request9() __asm__("FUN_08d2b0f8");
     char m_0;
 };
 
@@ -60,34 +65,22 @@ private:
     CGMap2DProxy *m_target;
 };
 
-class CGMap2DProxy_2 {
-public:
-    int request43(int b, int c, int d) __asm__("FUN_08d2b9f8");
-    char m_0;
-};
-
 class CMapviewerForwarder_3 {
 public:
-    int request43(int b, int c, int d) __asm__("FUN_08122dd8");
+    void request43() __asm__("FUN_08122dd8");
 
 private:
     int m_pad[189];
-    CGMap2DProxy_2 *m_target;
-};
-
-class CMapviewerTarget_3 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08d2b898");
-    char m_0;
+    CGMap2DProxy *m_target;
 };
 
 class CMapviewerForwarder_5 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08122e70");
+    void invoke(const int &value) __asm__("FUN_08122e70");
 
 private:
     int m_pad[189];
-    CMapviewerTarget_3 *m_target;
+    CGMap2DProxy *m_target;
 };
 
 class CGMap2DProxy_4 {
@@ -105,34 +98,29 @@ private:
     CGMap2DProxy_4 *m_target;
 };
 
-class CGMap2DProxy_5 {
-public:
-    int request9(int b, int c, int d) __asm__("FUN_08d2b0f8");
-    char m_0;
-};
-
 class CGMap2DCtrl_2 {
 public:
-    int request9(int b, int c, int d) __asm__("FUN_08124cc4");
+    void request9() __asm__("FUN_08124cc4");
 
 private:
     int m_pad[155];
-    CGMap2DProxy_5 *m_target;
+    CGMap2DProxy *m_target;
 };
 
-class CMapviewerTarget_4 {
+class CGMapScrollClient {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08d2bce8");
+    void scroll(const SGMapScrollPoint &point) __asm__("FUN_08d2bce8");
+
     char m_0;
 };
 
 class CGMap2DCtrl_3 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08124cfc");
+    void invoke(const SGMapScrollPoint &point) __asm__("FUN_08124cfc");
 
 private:
     int m_pad[155];
-    CMapviewerTarget_4 *m_target;
+    CGMapScrollClient *m_target;
 };
 
 class CGMapJVProxy {
@@ -214,14 +202,14 @@ int CMapviewerForwarder_2::request17(int b, int c, int d)
     return m_target->request17(b, c, d);
 }
 
-int CMapviewerForwarder_3::request43(int b, int c, int d)
+void CMapviewerForwarder_3::request43()
 {
-    return m_target->request43(b, c, d);
+    m_target->request43();
 }
 
-int CMapviewerForwarder_5::invoke(int b, int c, int d)
+void CMapviewerForwarder_5::invoke(const int &value)
 {
-    return m_target->invoke(b, c, d);
+    m_target->setRegion(value);
 }
 
 int CGMap2DCtrl::request8(int b, int c, int d)
@@ -229,14 +217,14 @@ int CGMap2DCtrl::request8(int b, int c, int d)
     return m_target->request8(b, c, d);
 }
 
-int CGMap2DCtrl_2::request9(int b, int c, int d)
+void CGMap2DCtrl_2::request9()
 {
-    return m_target->request9(b, c, d);
+    m_target->request9();
 }
 
-int CGMap2DCtrl_3::invoke(int b, int c, int d)
+void CGMap2DCtrl_3::invoke(const SGMapScrollPoint &point)
 {
-    return m_target->invoke(b, c, d);
+    m_target->scroll(point);
 }
 
 int CGMapJctCtrl::request2(int b, int c, int d)

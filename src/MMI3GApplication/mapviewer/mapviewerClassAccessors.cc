@@ -415,17 +415,6 @@ private:
     int m_12;
 };
 
-class SMapviewerData_23 {
-public:
-    void set1292(int value) __asm__("FUN_09286770");
-
-private:
-    int m_pad0[323];
-    int m_1292;
-    int m_pad1[58];
-    int m_1528;
-};
-
 class SGGRColor {
 public:
     void reset0() __asm__("FUN_092cf2e8");
@@ -1104,11 +1093,6 @@ void CGMapPrimitiveSize::noop()
 int CGMapStyleRouteTraces::get12() const
 {
     return m_12;
-}
-
-void SMapviewerData_23::set1292(int value)
-{
-    m_1292 = value;
 }
 
 void SGGRColor::reset0()

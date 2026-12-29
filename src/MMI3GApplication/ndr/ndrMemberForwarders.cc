@@ -15,46 +15,42 @@ private:
     CNdrTarget m_target;
 };
 
-class CNdrTarget_3 {
+class CValue {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08f51dd8");
+    double toDouble() const __asm__("FUN_08f51dd8");
+    unsigned setDouble(double value) __asm__("FUN_08f5344c");
+
     char m_0;
 };
 
 class CInfoXMessage_3 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08f51768");
+    double invoke() __asm__("FUN_08f51768");
 
 private:
     int m_pad[4];
-    CNdrTarget_3 m_target;
-};
-
-class CNdrTarget_4 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08f5344c");
-    char m_0;
+    CValue m_target;
 };
 
 class CInfoXMessage_4 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08f51780");
+    unsigned invoke(double value) __asm__("FUN_08f51780");
 
 private:
     int m_pad[4];
-    CNdrTarget_4 m_target;
+    CValue m_target;
 };
 int CInfoXMessage::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }
 
-int CInfoXMessage_3::invoke(int b, int c, int d)
+double CInfoXMessage_3::invoke()
 {
-    return m_target.invoke(b, c, d);
+    return m_target.toDouble();
 }
 
-int CInfoXMessage_4::invoke(int b, int c, int d)
+unsigned CInfoXMessage_4::invoke(double value)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.setDouble(value);
 }

@@ -38,10 +38,18 @@ struct CWaveFileConfigList {
 class CGWavePlayerConfig {
 public:
     CWaveFileConfigList getConfigList() __asm__("FUN_085465a0");
+    short get146() const __asm__("FUN_085442e6");
+    unsigned char get4() const __asm__("FUN_085442fa");
+    unsigned char get5() const __asm__("FUN_0854430e");
 
 private:
-    char m_0[84];
+    char m_0[4];
+    unsigned char m_4;
+    unsigned char m_5;
+    char m_pad6[78];
     CWaveFileConfigList m_configList;
+    char m_pad96[50];
+    short m_146;
 };
 
 class CWaveFileConfigMap {
@@ -112,4 +120,19 @@ CWaveFileConfigMap &CWaveFileConfigMap::assign(const CWaveFileConfigMap &other)
         m_flags = other.m_flags;
     }
     return *this;
+}
+
+short CGWavePlayerConfig::get146() const
+{
+    return m_146;
+}
+
+unsigned char CGWavePlayerConfig::get4() const
+{
+    return m_4;
+}
+
+unsigned char CGWavePlayerConfig::get5() const
+{
+    return m_5;
 }

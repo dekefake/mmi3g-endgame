@@ -1,5 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+class CSwdlString;
+
+class CMMEQueryMapEntry;
+
 class CSwdlBase {
 public:
     int call(int b, int c, int d) __asm__("FUN_080765ac");
@@ -30,49 +34,49 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08609d08");
 };
 
-class CSwdlBase_4 {
+class CHBStringOrder {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08305d20");
+    int compare(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) const __asm__("FUN_08305d20");
 };
 
-class CSwdlForwarder_3 : public CSwdlBase_4 {
+class CSwdlForwarder_3 : public CHBStringOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08612a0c");
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_08612a0c");
 };
 
-class CSwdlForwarder_4 : public CSwdlBase_4 {
+class CSwdlForwarder_4 : public CHBStringOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08613d64");
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_08613d64");
 };
 
-class CSwdlForwarder_5 : public CSwdlBase_4 {
+class CSwdlForwarder_5 : public CHBStringOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0861e984");
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_0861e984");
 };
 
-class CSwdlBase_5 {
+class CSwdlFileCopyComparator {
 public:
-    int call(int b, int c, int d) __asm__("FUN_0864c454");
+    int compareReverse(const CSwdlString &a, const CSwdlString &b) __asm__("FUN_0864c454");
 };
 
-class CSwdlForwarder_6 : public CSwdlBase_5 {
+class CSwdlForwarder_6 : public CSwdlFileCopyComparator {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_0864ecfc");
+    int forward(const CSwdlString &a, const CSwdlString &b) __asm__("FUN_0864ecfc");
 };
 
-class CSwdlBase_6 {
+class CHBString {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08077918");
+    int at(int index) const __asm__("FUN_08077918");
 };
 
-class CSwdlForwarder_7 : public CSwdlBase_6 {
+class CSwdlForwarder_7 : public CHBString {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_086e47d8");
+    int forward(int index) __asm__("FUN_086e47d8");
 };
 
-class CSwdlForwarder_8 : public CSwdlBase_5 {
+class CSwdlForwarder_8 : public CSwdlFileCopyComparator {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_086ec6d4");
+    int forward(const CSwdlString &a, const CSwdlString &b) __asm__("FUN_086ec6d4");
 };
 
 class CSwdlBase_7 {
@@ -110,34 +114,34 @@ int CSwdlForwarder_2::forward(int b, int c, int d)
     return CSwdlBase_3::call(b, c, d);
 }
 
-int CSwdlForwarder_3::forward(int b, int c, int d)
+int CSwdlForwarder_3::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
-    return CSwdlBase_4::call(b, c, d);
+    return compare(a, b);
 }
 
-int CSwdlForwarder_4::forward(int b, int c, int d)
+int CSwdlForwarder_4::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
-    return CSwdlBase_4::call(b, c, d);
+    return compare(a, b);
 }
 
-int CSwdlForwarder_5::forward(int b, int c, int d)
+int CSwdlForwarder_5::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
-    return CSwdlBase_4::call(b, c, d);
+    return compare(a, b);
 }
 
-int CSwdlForwarder_6::forward(int b, int c, int d)
+int CSwdlForwarder_6::forward(const CSwdlString &a, const CSwdlString &b)
 {
-    return CSwdlBase_5::call(b, c, d);
+    return compareReverse(a, b);
 }
 
-int CSwdlForwarder_7::forward(int b, int c, int d)
+int CSwdlForwarder_7::forward(int index)
 {
-    return CSwdlBase_6::call(b, c, d);
+    return at(index);
 }
 
-int CSwdlForwarder_8::forward(int b, int c, int d)
+int CSwdlForwarder_8::forward(const CSwdlString &a, const CSwdlString &b)
 {
-    return CSwdlBase_5::call(b, c, d);
+    return compareReverse(a, b);
 }
 
 int CSwdlForwarder_9::forward(int b, int c, int d)

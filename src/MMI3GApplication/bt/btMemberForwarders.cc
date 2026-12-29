@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+class SBtItem6;
+
 class CBtTarget {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_084095dc");
@@ -30,19 +32,20 @@ private:
     CBtTarget_2 m_target;
 };
 
-class CBtTarget_3 {
+class SBtItem6Member {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_084a4720");
+    void append(SBtItem6 &value) __asm__("FUN_084a4720");
+
     char m_0;
 };
 
 class CBtForwarder_2 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_084a473c");
+    void invoke(SBtItem6 &value) __asm__("FUN_084a473c");
 
 private:
     int m_pad;
-    CBtTarget_3 m_target;
+    SBtItem6Member m_target;
 };
 
 class CBtTarget_4 {
@@ -255,13 +258,20 @@ private:
     CBtTarget_18 m_target;
 };
 
+class CHBString {
+public:
+    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
+
+    char m_0;
+};
+
 class CBtForwarder_17 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08990080");
+    CHBString &invoke(const CHBString &other) __asm__("FUN_08990080");
 
 private:
     int m_pad[19];
-    CBtTarget_2 m_target;
+    CHBString m_target;
 };
 int CBtForwarder::invoke(int b, int c, int d)
 {
@@ -273,9 +283,9 @@ int C_095074cc::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CBtForwarder_2::invoke(int b, int c, int d)
+void CBtForwarder_2::invoke(SBtItem6 &value)
 {
-    return m_target.invoke(b, c, d);
+    m_target.append(value);
 }
 
 int CObj_084a3038::invoke(int b, int c, int d)
@@ -348,7 +358,7 @@ int CBtForwarder_16::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CBtForwarder_17::invoke(int b, int c, int d)
+CHBString &CBtForwarder_17::invoke(const CHBString &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }

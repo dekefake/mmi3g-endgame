@@ -42,13 +42,6 @@ struct SOrionNofpState_6 {
     int m_8;
 };
 
-struct SOrionNofpState_7 {
-    void assign(int b) __asm__("FUN_08ce4b74");
-    int m_0;
-    int m_4;
-    int m_8;
-};
-
 struct SOrionNofpState_8 {
     void assign(int b) __asm__("FUN_08ce4d14");
     int m_0;
@@ -393,13 +386,6 @@ void SOrionNofpState_5::assign(int b)
 }
 
 void SOrionNofpState_6::assign(int b)
-{
-    m_8 = b;
-    m_0 = 1;
-    m_4 = 0;
-}
-
-void SOrionNofpState_7::assign(int b)
 {
     m_8 = b;
     m_0 = 1;

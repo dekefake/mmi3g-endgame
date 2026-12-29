@@ -1,5 +1,14 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+class SData11;
+
+class STwid;
+
+class CHRISegmentId;
+class CDestinationListMsg;
+
+class CNodeListMsg;
+
 class CNavTarget {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_0820286c");
@@ -15,34 +24,20 @@ private:
     CNavTarget m_target;
 };
 
-class CHRITemporaryNode {
+class CScoutParameter {
 public:
-    int init(int b, int c, int d) __asm__("FUN_08214594");
-    char m_0;
-};
+    int segment() const __asm__("FUN_0821d6e8");
 
-class CNavForwarder_2 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_08203b10");
-
-private:
-    int m_pad[5];
-    CHRITemporaryNode m_target;
-};
-
-class CNavTarget_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0821d6e8");
     char m_0;
 };
 
 class CNavForwarder_3 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0820aadc");
+    int invoke() __asm__("FUN_0820aadc");
 
 private:
     int m_pad[2];
-    CNavTarget_2 m_target;
+    CScoutParameter m_target;
 };
 
 class CNavTarget_4 {
@@ -60,19 +55,20 @@ private:
     CNavTarget_4 m_target;
 };
 
-class CNavTarget_5 {
+class CHRITrailSet {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0821603c");
+    void collect(int selection, CNodeListMsg *message) __asm__("FUN_0821603c");
+
     char m_0;
 };
 
 class CNavForwarder_5 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_082184a4");
+    void invoke(int selection, CNodeListMsg *message) __asm__("FUN_082184a4");
 
 private:
     int m_pad[36377];
-    CNavTarget_5 m_target;
+    CHRITrailSet m_target;
 };
 
 class CNavTarget_6 {
@@ -90,19 +86,20 @@ private:
     CNavTarget_6 m_target;
 };
 
-class CNavTarget_7 {
+class CHRIGuidedTourSet {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08215154");
+    void destinations(const CHRISegmentId &id, int selection, CDestinationListMsg *message) __asm__("FUN_08215154");
+
     char m_0;
 };
 
 class CNavForwarder_7 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_082184dc");
+    void invoke(const CHRISegmentId &id, int selection, CDestinationListMsg *message) __asm__("FUN_082184dc");
 
 private:
     int m_pad[36697];
-    CNavTarget_7 m_target;
+    CHRIGuidedTourSet m_target;
 };
 
 class CNavTarget_8 {
@@ -120,19 +117,20 @@ private:
     CNavTarget_8 m_target;
 };
 
-class CNavTarget_9 {
+class CWaySigns {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0822973a");
+    void set(int x, int y, int z) __asm__("FUN_0822973a");
+
     char m_0;
 };
 
 class CNavForwarder_9 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0822e100");
+    void invoke(int x, int y, int z) __asm__("FUN_0822e100");
 
 private:
     int m_pad[49];
-    CNavTarget_9 m_target;
+    CWaySigns m_target;
 };
 
 class CNavTarget_10 {
@@ -159,19 +157,20 @@ private:
     CNavTarget_10 *m_target;
 };
 
-class CNavTarget_12 {
+class CStreetInfo {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0821e91c");
+    const STwid *twid() __asm__("FUN_0821e91c");
+
     char m_0;
 };
 
 class CNavForwarder_13 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0828b458");
+    const STwid *invoke() __asm__("FUN_0828b458");
 
 private:
     int m_pad[454];
-    CNavTarget_12 m_target;
+    CStreetInfo m_target;
 };
 
 class CLaneRoute {
@@ -189,19 +188,20 @@ private:
     CLaneRoute m_target;
 };
 
-class CNavTarget_13 {
+class CManeuverRoute {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0829dac0");
+    CManeuverRoute &operator=(const CManeuverRoute &other) __asm__("FUN_0829dac0");
+
     char m_0;
 };
 
 class CNavForwarder_15 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_082a43dc");
+    CManeuverRoute &invoke(const CManeuverRoute &other) __asm__("FUN_082a43dc");
 
 private:
     int m_pad[386];
-    CNavTarget_13 m_target;
+    CManeuverRoute m_target;
 };
 
 class CNavTarget_15 {
@@ -219,19 +219,20 @@ private:
     CNavTarget_15 m_target;
 };
 
-class CNavTarget_16 {
+class SotInitBuffer {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08f3bf78");
+    void initFrom(const void *source) __asm__("FUN_08f3bf78");
+
     char m_0;
 };
 
 class SotNavigation_2 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_082baf88");
+    void invoke(const void *source) __asm__("FUN_082baf88");
 
 private:
     int m_pad[205];
-    CNavTarget_16 m_target;
+    SotInitBuffer m_target;
 };
 
 class CNavTarget_17 {
@@ -249,34 +250,36 @@ private:
     CNavTarget_17 m_target;
 };
 
-class CNavTarget_18 {
+class CRouteWay {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08ecd500");
+    int getNumber() __asm__("FUN_08ecd500");
+
     char m_0;
 };
 
 class CNavForwarder_18 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bbe84");
+    int invoke() __asm__("FUN_082bbe84");
 
 private:
     int m_pad[26];
-    CNavTarget_18 m_target;
+    CRouteWay m_target;
 };
 
-class CNavTarget_19 {
+class CRGRPE {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bbca8");
+    int tmcReadDelays(SData11 *value) __asm__("FUN_082bbca8");
+
     char m_0;
 };
 
 class CNavForwarder_19 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_082bbecc");
+    int invoke(SData11 *value) __asm__("FUN_082bbecc");
 
 private:
     int m_pad[248];
-    CNavTarget_19 m_target;
+    CRGRPE m_target;
 };
 
 class CNavTarget_20 {
@@ -309,21 +312,6 @@ private:
     CNavTarget_23 m_target;
 };
 
-class CNavTarget_24 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08597a54");
-    char m_0;
-};
-
-class CSPHNavAudiNG3Impl_2 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08570d38");
-
-private:
-    int m_pad[678];
-    CNavTarget_24 m_target;
-};
-
 class CNavTarget_25 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_085933b4");
@@ -339,34 +327,20 @@ private:
     CNavTarget_25 m_target;
 };
 
-class CDSINotificationList {
+class CNavRISegmentInfoList {
 public:
-    int init(int b, int c, int d) __asm__("FUN_08099b5c");
-    char m_0;
-};
+    void removeAll() __asm__("FUN_08e351a0");
 
-class CNavForwarder_25 {
-public:
-    int init(int b, int c, int d) __asm__("FUN_08daf6c0");
-
-private:
-    int m_pad;
-    CDSINotificationList m_target;
-};
-
-class CNavTarget_27 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e351a0");
     char m_0;
 };
 
 class CNavForwarder_27 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08e39308");
+    void invoke() __asm__("FUN_08e39308");
 
 private:
     int m_pad;
-    CNavTarget_27 m_target;
+    CNavRISegmentInfoList m_target;
 };
 
 class CNavTarget_28 {
@@ -434,14 +408,9 @@ int CNavForwarder::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CNavForwarder_2::init(int b, int c, int d)
+int CNavForwarder_3::invoke()
 {
-    return m_target.init(b, c, d);
-}
-
-int CNavForwarder_3::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
+    return m_target.segment();
 }
 
 int CGrmMostMsgVicinityDescription::invoke(int b, int c, int d)
@@ -449,9 +418,9 @@ int CGrmMostMsgVicinityDescription::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CNavForwarder_5::invoke(int b, int c, int d)
+void CNavForwarder_5::invoke(int selection, CNodeListMsg *message)
 {
-    return m_target.invoke(b, c, d);
+    m_target.collect(selection, message);
 }
 
 int CNavForwarder_6::invoke(int b, int c, int d)
@@ -459,9 +428,9 @@ int CNavForwarder_6::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CNavForwarder_7::invoke(int b, int c, int d)
+void CNavForwarder_7::invoke(const CHRISegmentId &id, int selection, CDestinationListMsg *message)
 {
-    return m_target.invoke(b, c, d);
+    m_target.destinations(id, selection, message);
 }
 
 int CNavForwarder_8::invoke(int b, int c, int d)
@@ -469,9 +438,9 @@ int CNavForwarder_8::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CNavForwarder_9::invoke(int b, int c, int d)
+void CNavForwarder_9::invoke(int x, int y, int z)
 {
-    return m_target.invoke(b, c, d);
+    m_target.set(x, y, z);
 }
 
 int CNavBase2::invoke(int b, int c, int d)
@@ -484,9 +453,9 @@ int CNavForwarder_10::invoke(int b, int c, int d)
     return m_target->invoke(b, c, d);
 }
 
-int CNavForwarder_13::invoke(int b, int c, int d)
+const STwid *CNavForwarder_13::invoke()
 {
-    return m_target.invoke(b, c, d);
+    return m_target.twid();
 }
 
 int CNavForwarder_14::init(int b, int c, int d)
@@ -494,9 +463,9 @@ int CNavForwarder_14::init(int b, int c, int d)
     return m_target.init(b, c, d);
 }
 
-int CNavForwarder_15::invoke(int b, int c, int d)
+CManeuverRoute &CNavForwarder_15::invoke(const CManeuverRoute &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
 
 int SotNavigation::invoke(int b, int c, int d)
@@ -504,9 +473,9 @@ int SotNavigation::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int SotNavigation_2::invoke(int b, int c, int d)
+void SotNavigation_2::invoke(const void *source)
 {
-    return m_target.invoke(b, c, d);
+    m_target.initFrom(source);
 }
 
 int CNavForwarder_17::invoke(int b, int c, int d)
@@ -514,14 +483,14 @@ int CNavForwarder_17::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CNavForwarder_18::invoke(int b, int c, int d)
+int CNavForwarder_18::invoke()
 {
-    return m_target.invoke(b, c, d);
+    return m_target.getNumber();
 }
 
-int CNavForwarder_19::invoke(int b, int c, int d)
+int CNavForwarder_19::invoke(SData11 *value)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.tmcReadDelays(value);
 }
 
 int CNavForwarder_21::invoke(int b, int c, int d)
@@ -534,24 +503,14 @@ int CSPHNavAudiNG3Impl::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CSPHNavAudiNG3Impl_2::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
 int CSPHNavAudiNG3Impl_3::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }
 
-int CNavForwarder_25::init(int b, int c, int d)
+void CNavForwarder_27::invoke()
 {
-    return m_target.init(b, c, d);
-}
-
-int CNavForwarder_27::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
+    m_target.removeAll();
 }
 
 int CGrammarConverter::invoke(int b, int c, int d)

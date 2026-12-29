@@ -15,19 +15,20 @@ private:
     CAudioTarget *m_target;
 };
 
-class CAudioTarget_2 {
+class CPAudioManagementDevCtrl {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08367f98");
+    void info(int value) __asm__("FUN_08367f98");
+
     char m_0;
 };
 
 class CAudioForwarder_2 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_08365988");
+    void invoke(int value) __asm__("FUN_08365988");
 
 private:
     int m_pad[8];
-    CAudioTarget_2 *m_target;
+    CPAudioManagementDevCtrl *m_target;
 };
 
 class CAudioTarget_4 {
@@ -65,9 +66,9 @@ int CAudioForwarder::invoke(int b, int c, int d)
     return m_target->invoke(b, c, d);
 }
 
-int CAudioForwarder_2::invoke(int b, int c, int d)
+void CAudioForwarder_2::invoke(int value)
 {
-    return m_target->invoke(b, c, d);
+    m_target->info(value);
 }
 
 int CAudioForwarder_4::invoke(int b, int c, int d)

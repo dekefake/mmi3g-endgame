@@ -201,22 +201,6 @@ private:
     short m_24;
 };
 
-class SMmeData_8 {
-public:
-    void reset32() __asm__("FUN_087a4cae");
-    void set36() __asm__("FUN_087a4cc0");
-
-private:
-    int m_pad0[3];
-    int m_12;
-    int m_16;
-    int m_pad1;
-    int m_24;
-    int m_28;
-    int m_32;
-    int m_36;
-};
-
 class SMmeSortedMap6 {
 public:
     void noop() __asm__("FUN_087cb4a0");
@@ -426,16 +410,6 @@ void *CPMMESyncMachine::addr28()
 void CMMESyncMachineDataData::set24(short value)
 {
     m_24 = value;
-}
-
-void SMmeData_8::reset32()
-{
-    m_32 = 0;
-}
-
-void SMmeData_8::set36()
-{
-    m_36 = 1;
 }
 
 void SMmeSortedMap6::noop()

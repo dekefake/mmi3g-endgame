@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
+class CMMEQueryMapEntry;
+
 class CDiagBase {
 public:
     int call(int b, int c, int d) __asm__("FUN_085f97d0");
@@ -40,14 +42,14 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08fd7920");
 };
 
-class CDiagBase_6 {
+class CHBStringOrder {
 public:
-    int call(int b, int c, int d) __asm__("FUN_08305d20");
+    int compare(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) const __asm__("FUN_08305d20");
 };
 
-class CDiagForwarder_7 : public CDiagBase_6 {
+class CDiagForwarder_7 : public CHBStringOrder {
 public:
-    int forward(int b, int c, int d) __asm__("FUN_08fda80c");
+    int forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b) __asm__("FUN_08fda80c");
 };
 
 class CDiagBase_7 {
@@ -89,9 +91,9 @@ int CDiagForwarder_6::forward(int b, int c, int d)
     return CDiagBase_5::call(b, c, d);
 }
 
-int CDiagForwarder_7::forward(int b, int c, int d)
+int CDiagForwarder_7::forward(const CMMEQueryMapEntry &a, const CMMEQueryMapEntry &b)
 {
-    return CDiagBase_6::call(b, c, d);
+    return compare(a, b);
 }
 
 int CDiagForwarder_8::forward(int b, int c, int d)

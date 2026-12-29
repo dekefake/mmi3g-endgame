@@ -15,40 +15,41 @@ private:
     CProfilemanagerTarget m_target;
 };
 
-class CProfilemanagerTarget_2 {
+class CHBString {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_080641d0");
+    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
+
     char m_0;
 };
 
 class CProfilemanagerForwarder_3 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0889fa90");
+    CHBString &invoke(const CHBString &other) __asm__("FUN_0889fa90");
 
 private:
     int m_pad[4];
-    CProfilemanagerTarget_2 m_target;
+    CHBString m_target;
 };
 
 class CProfilemanagerForwarder_4 {
 public:
-    int invoke(int b, int c, int d) __asm__("FUN_0889fe80");
+    CHBString &invoke(const CHBString &other) __asm__("FUN_0889fe80");
 
 private:
     int m_pad[4];
-    CProfilemanagerTarget_2 m_target;
+    CHBString m_target;
 };
 int CProfilemanagerForwarder::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }
 
-int CProfilemanagerForwarder_3::invoke(int b, int c, int d)
+CHBString &CProfilemanagerForwarder_3::invoke(const CHBString &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
 
-int CProfilemanagerForwarder_4::invoke(int b, int c, int d)
+CHBString &CProfilemanagerForwarder_4::invoke(const CHBString &other)
 {
-    return m_target.invoke(b, c, d);
+    return m_target.operator=(other);
 }
