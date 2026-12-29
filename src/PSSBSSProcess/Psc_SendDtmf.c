@@ -36,18 +36,19 @@ void Psc_SendDtmf(struct Psc *d, struct GPhoneReq *req)
     char *dtmf = req->arg;
     unsigned int len;
 
-    if (dtmf == 0)
-        goto err;
-    if (d->job.list != 0)
-        return;
-    len = StarRec_PAL_strlen(dtmf);
-    if (len > 29) {
-err:
+    if (dtmf == 0) {
         GPhoneSrv_Dispatch(d->srv, req, 4, 0);
     } else {
-        StarRec_PAL_sprintf(d->cmd, "AT+VTS=%s\r", dtmf);
-        d->job.cmd = d->cmd;
-        d->job.cb = Psc_ReqDone;
-        GPhoneTask_Add(d->tasks, &d->job, 500, 0, len * 1100);
+        if (d->job.list != 0)
+            return;
+        len = StarRec_PAL_strlen(dtmf);
+        if (len > 29) {
+            GPhoneSrv_Dispatch(d->srv, req, 4, 0);
+        } else {
+            StarRec_PAL_sprintf(d->cmd, "AT+VTS=%s\r", dtmf);
+            d->job.cmd = d->cmd;
+            d->job.cb = Psc_ReqDone;
+            GPhoneTask_Add(d->tasks, &d->job, 500, 0, len * 1100);
+        }
     }
 }

@@ -150,8 +150,10 @@ int AT_Process(struct ATCtx *at, const char *const line, unsigned int len)
     int cmd;
     int ret;
 
-    if (AT_ArgsInit(&args, buf, sizeof(buf)) != 0)
-        goto fail;
+    if (AT_ArgsInit(&args, buf, sizeof(buf)) != 0) {
+        AT_Error(at, 100);
+        return 1;
+    }
     if (len <= 2) {
         if (line[0] == 0 || line[1] == 0) {
             AT_Error(at, 500);
@@ -167,14 +169,17 @@ int AT_Process(struct ATCtx *at, const char *const line, unsigned int len)
         if (r == 0)
             goto out;
         __asm__ volatile ("");
-        goto fail;
+        AT_Error(at, 100);
+        return 1;
     }
     switch (AT_Parse(at, line + 2, len - 2, &cmd, &args)) {
     case 0:
         if (at->grc->cfg.f7c != 0) {
             AT_Ok(at);
-        } else if (AT_cmdTable[cmd](at, &args) != 0)
-            goto fail;
+        } else if (AT_cmdTable[cmd](at, &args) != 0) {
+            AT_Error(at, 100);
+            return 1;
+        }
         ret = 0;
     out:
         return ret;
@@ -187,7 +192,6 @@ int AT_Process(struct ATCtx *at, const char *const line, unsigned int len)
         if (RcssSwDl_CheckActivate(at->grc, line) != 0)
             return 1;
     }
-fail:
     AT_Error(at, 100);
     return 1;
 }

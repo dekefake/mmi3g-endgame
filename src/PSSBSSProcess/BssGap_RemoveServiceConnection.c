@@ -81,7 +81,9 @@ int BssGap_DeInit(struct BssGap **h)
     if (h == 0) {
         ret = 1;
     } else {
-        if (*h != &bssgap || bssgap_running != 1) {
+        if (*h != &bssgap) {
+            ret = 1;
+        } else if (bssgap_running != 1) {
             ret = 1;
         } else {
             bssgap_running = 0;
@@ -101,7 +103,6 @@ int BssGap_DeInit(struct BssGap **h)
         }
         if (ret == 0)
             *h = (struct BssGap *)ret;
-        __asm__ volatile ("" : : "r" (ret));
     }
     return ret;
 }

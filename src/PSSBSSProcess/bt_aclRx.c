@@ -87,15 +87,16 @@ void bt_aclRx(struct bt_pbuf *buf, unsigned short handle)
     cid = le16_get((unsigned char *)l->tbl + 2);
     if ((unsigned short)(cid - 0x40) <= 0x2a) {
         c = bt_l2chValid(cid);
-        if (c == 0 || (unsigned char)(c->st - 4) > 1)
-            goto bad;
+        if (c == 0 || (unsigned char)(c->st - 4) > 1) {
+            l->f95 = 3;
+            return;
+        }
     }
     if (l->f96 + b.len > 0x2a6) {
         bt_lnkRxReset(l);
         return;
     }
     if (cid == 2 && (bt_glob.sigFlags & 1) == 0) {
-bad:
         l->f95 = 3;
         return;
     }

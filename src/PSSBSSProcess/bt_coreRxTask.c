@@ -73,31 +73,31 @@ void bt_coreRxTask(void)
             if (i == 0xffff)
                 return;
             l = &bt_glob.conn[i].q;
-            if (l->next == l)
-                goto next;
-            p = (struct bt_coreTxPkt *)l->next;
-            if (--p->cnt != 0)
-                goto next;
-            if ((int)p == g->conn[i].fc && g->conn[i].f10 != 0)
-                goto next;
-            p = (struct bt_coreTxPkt *)dl_removeHead(l);
-            h = bt_glob.conn[i].handle;
-            if (bt_glob.cfgA == (unsigned short)h) {
-                h = 0x8f00;
-                ev.h = h;
-            } else {
-                unsigned short b = bt_glob.cfgB;
+            if (l->next != l) {
+                p = (struct bt_coreTxPkt *)l->next;
+                if (--p->cnt == 0) {
+                    if ((int)p != g->conn[i].fc || g->conn[i].f10 == 0) {
+                        p = (struct bt_coreTxPkt *)dl_removeHead(l);
+                        h = bt_glob.conn[i].handle;
+                        if (bt_glob.cfgA == (unsigned short)h) {
+                            h = 0x8f00;
+                            ev.h = h;
+                        } else {
+                            unsigned short b = bt_glob.cfgB;
 
-                if ((unsigned short)h == b)
-                    h = 0x4f01;
-                ev.h = h;
+                            if ((unsigned short)h == b)
+                                h = 0x4f01;
+                            ev.h = h;
+                        }
+                        ev.status = 0;
+                        ev.p = p;
+                        if (bt_coreTimer.f2c != 0)
+                            bt_coreTimer.f2c(3, &ev);
+                        else
+                            bt_coreNotify(3, (struct bt_coreEv *)&ev);
+                    }
+                }
             }
-            ev.status = 0;
-            ev.p = p;
-            if (bt_coreTimer.f2c != 0)
-                bt_coreTimer.f2c(3, &ev);
-            else
-                bt_coreNotify(3, (struct bt_coreEv *)&ev);
         } else if (bt_coreListE.next != &bt_coreListE) {
             q = dl_removeHead(&bt_coreListE);
             if (ret == 0 && q != &bt_coreCmd.dl) {
@@ -109,7 +109,6 @@ void bt_coreRxTask(void)
                     bt_coreNotify(4, (struct bt_coreEv *)&ev);
             }
         }
-next:
         bt_os_stopHw();
     }
     bt_os_resumeHw();
