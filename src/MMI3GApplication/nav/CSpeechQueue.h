@@ -43,6 +43,7 @@ public:
     int add(const CSecJob &job) __asm__("FUN_082f20c8");
     int remove(int index) __asm__("FUN_082f210c");
     void removeFirst() __asm__("FUN_082f2170");
+    void clear() __asm__("FUN_082f2fbc");
 
 private:
     int m_0;

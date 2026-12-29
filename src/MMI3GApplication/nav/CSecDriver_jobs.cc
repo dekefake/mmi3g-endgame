@@ -35,6 +35,8 @@ extern int expectedAudioState __asm__("d_09a32fc8");
 extern CSecTimer jobTimer __asm__("d_09cd8408");
 extern const char *const jobTexts[] __asm__("d_09a32f8c");
 
+extern CSecJobQueue secJobs __asm__("d_09cd83f4");
+
 void CSecDriver::cancelSpeech(int level)
 {
     int removed = 0;
@@ -307,4 +309,9 @@ const char *CSecDriver::status()
         }
     }
     return secTextContent(&text);
+}
+
+void CSecDriver::clearJobs()
+{
+    secJobs.clear();
 }

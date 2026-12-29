@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10STmcRecordC1Ev=0x080f7f98 _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN11CTmcInitObjC1Ev=0x080f98a8 _ZN14STmcCtorMemberC1Ev=0x080f98a8 _ZTV20CTmcStorageIdObject2=0x093e7848 _ZN20CTmcStorageIdObject2C1Ev=0x080f98c8 _ZN12STmcRecord_2C1Ev=0x0825ec9c */
+/* asmtree-syms: _ZN10STmcRecordC1Ev=0x080f7f98 _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN11CTmcInitObjC1Ev=0x080f98a8 _ZN14STmcCtorMemberC1Ev=0x080f98a8 _ZTV20CTmcStorageIdObject2=0x093e7848 _ZN20CTmcStorageIdObject2C1Ev=0x080f98c8 _ZN11TmcJobQueueC1Ev=0x0825ec9c */
 
 #pragma interface
 
@@ -39,8 +39,8 @@ private:
     STmcCtorMember m_4;
 };
 
-struct STmcRecord_2 {
-    STmcRecord_2();
+struct TmcJobQueue {
+    TmcJobQueue();
 
     int m_0;
     int m_4;
@@ -58,6 +58,6 @@ CTmcStorageIdObject2::CTmcStorageIdObject2()
 {
 }
 
-STmcRecord_2::STmcRecord_2() : m_0(0), m_4(0), m_8(8)
+TmcJobQueue::TmcJobQueue() : m_0(0), m_4(0), m_8(8)
 {
 }

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN15CNavGeoPositionC1ERKiS1_=0x080c0750 _ZN12CNavLocationD1Ev=0x080ff20c _ZN15CGMapObjectInfoD1Ev=0x0811233c _ZN16CGISZoomViewportC2EP13CGISZoomProxy=0x08125fb4 _ZN16CGMapUpdateEventC1Eihii=0x08126c52 _ZN16CGMapUpdateEventD1Ev=0x08126c6c _ZN15CNavGeoPositionC1ERS_=0x08340424 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN16CGMapTrafficAreaC1Ei12CTmcPositioni=0x08d65bc8 _ZN15CGMapObjectInfoC1Ev=0x08d67868 _ZTV16CGISZoomViewport=0x093ebf3c */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CScreenRectC1Ev=0x080bbd60 _ZN15CNavGeoPositionC1ERKiS1_=0x080c0750 _ZN12CNavLocationD1Ev=0x080ff20c _ZN15CGMapObjectInfoD1Ev=0x0811233c _ZN16CGISZoomViewportC2EP13CGISZoomProxy=0x08125fb4 _ZN16CGMapUpdateEventC1Eihii=0x08126c52 _ZN16CGMapUpdateEventD1Ev=0x08126c6c _ZN15CNavGeoPositionC1ERS_=0x08340424 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN16CGMapTrafficAreaC1Ei12CTmcPositioni=0x08d65bc8 _ZN15CGMapObjectInfoC1Ev=0x08d67868 _ZTV16CGISZoomViewport=0x093ebf3c _ZGVZ28getNavSubSystemConfigurationvE6config=0x09a758e4 __tcf_0=0x08181df0 _ZZ28getNavSubSystemConfigurationvE6config=0x09a758ec _ZN23CNavSubSystemBaseConfigD1Ev=0x08181d70 _ZN23CNavSubSystemBaseConfigC1ERK9CHBString=0x08181c90 atexit=0x0804bfac */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
@@ -14,6 +14,12 @@ class CGMapUpdateEvent;
 class CHBInputStream;
 class CHBTraceArg;
 class CNavSubSystemConfiguration;
+
+class CNavSubSystemBaseConfig {
+public:
+    CNavSubSystemBaseConfig(const CHBString &name);
+    ~CNavSubSystemBaseConfig();
+};
 class CTmcPosition;
 
 class CHBTraceCommand {
@@ -180,7 +186,6 @@ public:
 };
 
 void createProxy() __asm__("FUN_080d1ce4");
-void callback() __asm__("FUN_08181df0");
 extern CGMapJVView *g_mapJVView __asm__("d_09a31900");
 extern CNavSubSystemConfiguration *g_navSubSystemConfiguration __asm__("d_09a328dc");
 extern CHBTraceArg g_traceArg __asm__("d_09a6c620");
@@ -189,17 +194,13 @@ extern const CHBTraceInfo traceSetRouteInfoData __asm__("d_09a6c64c");
 extern const CHBTraceInfo traceSetVisible __asm__("d_09a6c67c");
 extern const CHBTraceInfo traceRequestEB __asm__("d_09a6dc5c");
 extern CHBMutex g_mutex __asm__("d_09a758d8");
-extern signed char g_value __asm__("d_09a758e4");
-extern char g_data[] __asm__("d_09a758ec");
 extern const char sVisible[] __asm__("s_093e14a4");
 extern const char sGMapWindowManager[] __asm__("s_093e21e0");
 extern const char sRTXRequestEBSetByIndexSelectByIndexCurrentlyNotS[] __asm__("s_0940002c");
 extern const char sNavSubSystemBaseConfiguration[] __asm__("s_094027c8");
 
-int atexit(void (*)()) __asm__("FUN_0804bfac");
 void *hbGetProxyMajor(const char *, const char *, void (*)(), int, int) __asm__("FUN_08094160");
 void handle(CGMapTransformedObjectList *, int, CGMapObjectInfo *) __asm__("FUN_0811f020");
-void handle2(void *, CHBString *) __asm__("FUN_08181c90");
 CHBInputStream &operator>>(CHBInputStream &, CNavLocation &) __asm__("FUN_08344a24");
 int handleMapViewerJVDistanceToNextManeuver() __asm__("FUN_080c0878");
 int read(CGMapTrafficAreaData *mapTrafficAreaData, CSWDataBuffer *swDataBuffer) __asm__("FUN_0811171c");
@@ -303,14 +304,8 @@ CNavSubSystemConfiguration *getNavSubSystemConfiguration()
 {
     if (!g_navSubSystemConfiguration) {
         g_mutex.lock();
-        if (!g_navSubSystemConfiguration && !g_value) {
-            {
-                CHBString string(sNavSubSystemBaseConfiguration);
-                handle2(g_data, &string);
-                g_value = 1;
-            }
-            atexit(callback);
-        }
+        if (!g_navSubSystemConfiguration)
+            static CNavSubSystemBaseConfig config(sNavSubSystemBaseConfiguration);
         g_mutex.unlock();
     }
     return g_navSubSystemConfiguration;

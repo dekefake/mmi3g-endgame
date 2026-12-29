@@ -2,13 +2,6 @@
 
 int calleeTuner(int a, int b, int c, int d) __asm__("FUN_0806a050");
 int wrapTuner(int unused, int b, int c, int d) __asm__("FUN_0806b238");
-class CTunerService {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0834b9d4");
-};
-
-extern CTunerService g_CTunerService __asm__("d_09cd8e50");
-int forwardCTunerService(void *unused, int b, int c, int d) __asm__("FUN_0834c900");
 class CSGTVHI01Proxy {
 public:
     int releaseProxy(int b, int c, int d) __asm__("FUN_08477f3c");
@@ -104,11 +97,6 @@ int applyCTunerService_3(int stream, CTunerService_3 *obj, int c, int d) __asm__
 int wrapTuner(int unused, int b, int c, int d)
 {
     return calleeTuner(0, b, c, d);
-}
-
-int forwardCTunerService(void *unused, int b, int c, int d)
-{
-    return g_CTunerService.invoke(b, c, d);
 }
 
 int CTunerWrap::call(int unused, int c, int d)

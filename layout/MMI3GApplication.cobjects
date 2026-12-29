@@ -20568,7 +20568,6 @@ split src/MMI3GApplication/infotainmentrecorder/infotainmentrecorderCallWrappers
 split src/MMI3GApplication/lwt/lwtCallWrappers.cc
 split src/MMI3GApplication/mapviewer/mapviewerCallWrappers.cc
 split src/MMI3GApplication/mme/mmeCallWrappers.cc
-split src/MMI3GApplication/moip/moipCallWrappers.cc
 split src/MMI3GApplication/most/mostCallWrappers.cc
 split src/MMI3GApplication/nav/navCallWrappers.cc
 split src/MMI3GApplication/navcore/navcoreCallWrappers.cc
@@ -24795,7 +24794,6 @@ split src/MMI3GApplication/most/CHBFunctionCreateArrayWindow_functions2.cc
 split src/MMI3GApplication/most/CHBMOSTFilterList_streaming.cc
 split src/MMI3GApplication/most/CHBTextData_methods.cc
 split src/MMI3GApplication/most/CTrackTime_streaming.cc
-split src/MMI3GApplication/nav/CCarTrainRule_methods.cc
 split src/MMI3GApplication/nav/CGNavDevValueCountGet_assignment.cc
 split src/MMI3GApplication/nav/CGraIZAndTrace_functions.cc
 split src/MMI3GApplication/nav/CHBMOSTDiagnosticsRequest_streaming.cc
@@ -26178,3 +26176,14 @@ split src/MMI3GApplication/nav/CWaySections.cc
 split src/MMI3GApplication/nav/CWaySegmentsBase.cc
 split src/MMI3GApplication/nav/CWayStreamIterator_construct.cc
 split src/MMI3GApplication/nav/CXacDbEntry.cc
+split src/MMI3GApplication/nav/CNavEngineSingletons.cc
+split src/MMI3GApplication/nav/isDatabaseAvailable.cc
+split src/MMI3GApplication/nav/navQueueAccessors.cc
+split src/MMI3GApplication/nav/SSegmentCache.cc
+082ba968 src/MMI3GApplication/nav/guidanceDetails.cc .bss=09cb8de4 .ctors=09a2b1ac
+082a17b4 src/MMI3GApplication/nav/routeWork.cc .bss=09cb0424 .ctors=09a2b1a0
+082a4160 src/MMI3GApplication/nav/scoutRequestTarget.cc .bss=09cb057c .ctors=09a2b1a4
+0823d53c src/MMI3GApplication/nav/scoutWays.cc .bss=09c4251c .ctors=09a2b18c
+08296aa8 src/MMI3GApplication/nav/segmentCacheObject.cc .bss=09c9b768 .ctors=09a2b198
+0825f344 src/MMI3GApplication/tmc/tmcMainQueue.cc .bss=09c906c0 .ctors=09a2b190
+0834c900 src/MMI3GApplication/tuner/aMFMTunerConfigValue.cc .bss=09cd8e50 .ctors=09a2b2b4

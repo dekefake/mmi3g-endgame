@@ -183,6 +183,8 @@ void resetScout() __asm__("FUN_082a3b38");
 void resetPhase() __asm__("FUN_0829d578");
 SRouteTarget *currentTarget() __asm__("FUN_082cbf8c");
 void clearTarget(SRouteTarget *target) __asm__("FUN_082cbfc8");
+extern CWidgetScreen maneuverScreen __asm__("d_09cb3e08");
+
 void resetArrow() __asm__("FUN_082a51e0");
 void resetScreen() __asm__("FUN_082a50e0");
 int initSpeech(int mode) __asm__("FUN_082a8908");
@@ -499,4 +501,9 @@ int mainloop_init(void *unused, int isAnnounced)
     rgTrace(&traceDebug, s_reset);
     logEvent(eventLog, s_end);
     return 0;
+}
+
+void resetArrow()
+{
+    maneuverScreen.requestUpdate();
 }

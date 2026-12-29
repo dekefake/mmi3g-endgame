@@ -1,17 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: atexit=0x0804bfac */
+/* asmtree-syms: _ZGVZ15startNavModulesvE8launcher=0x09d764a8 _ZN18CNavModuleLauncherC1Ev=0x08f4b760 _ZN18CNavModuleLauncherD1Ev=0x08f4adc8 _ZZ15startNavModulesvE8launcher=0x09d764b0 __tcf_0=0x08f4b744 atexit=0x0804bfac */
 #include "CNavModuleLauncher.h"
 
 extern const char s_startNav[] __asm__("s_0992a3b0");
 extern const char s_startupTimeout[] __asm__("s_0992a7b0");
 extern STraceChannel controllerTrace __asm__("d_09a5b6a4");
-extern char isLauncherCreated __asm__("d_09d764a8");
-extern CNavModuleLauncher navLauncher __asm__("d_09d764b0");
 extern CNavModuleLauncher *currentLauncher __asm__("d_09d764a4");
 
-extern "C" int atexit(void (*function)());
-void createLauncher(CNavModuleLauncher *launcher) __asm__("FUN_08f4b760");
-void destroyLauncher() __asm__("FUN_08f4b744");
 void runNavMain() __asm__("FUN_08f4bd94");
 int clearSystemMessage(int message) __asm__("FUN_08f4bc44");
 int setSystemMessage(int message) __asm__("FUN_08e88038");
@@ -25,13 +20,9 @@ int releaseSystemStartup(int reason) __asm__("FUN_08f4bcf0");
 void startNavModules()
 {
     launcherLog(&launcherTrace, s_startNav);
-    if (!isLauncherCreated) {
-        createLauncher(&navLauncher);
-        isLauncherCreated = 1;
-        atexit(destroyLauncher);
-    }
-    currentLauncher = &navLauncher;
-    navLauncher.start();
+    static CNavModuleLauncher launcher;
+    currentLauncher = &launcher;
+    launcher.start();
     runNavMain();
     currentLauncher = 0;
 }

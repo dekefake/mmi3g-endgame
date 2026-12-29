@@ -19,13 +19,6 @@ public:
     virtual void vf30(int b, int c, int d);
 };
 
-class CMapviewerService {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08075f04");
-};
-
-extern CMapviewerService g_CMapviewerService __asm__("d_09a6b4b0");
-int forwardCMapviewerService(void *unused, int b, int c, int d) __asm__("FUN_08076a5c");
 class CMapviewerService_2 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08c75968");
@@ -106,11 +99,6 @@ extern CMapviewerService_9 g_CMapviewerService_9 __asm__("d_09d8c108");
 int forwardCMapviewerService_9(void *unused, int b, int c, int d) __asm__("FUN_093616d4");
 extern CMapviewerService_9 g_CMapviewerService_9_2 __asm__("d_09d8bec4");
 int forwardCMapviewerService_9_2(void *unused, int b, int c, int d) __asm__("FUN_093616f0");
-int forwardCMapviewerService(void *unused, int b, int c, int d)
-{
-    return g_CMapviewerService.invoke(b, c, d);
-}
-
 int applyCMapviewerService_2(int stream, CMapviewerService_2 *obj, int c, int d)
 {
     return obj->invoke(stream, c, d);
