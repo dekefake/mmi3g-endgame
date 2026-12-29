@@ -92,7 +92,7 @@ typedef struct HGEGLFuncs {
     void *unk10;
     void (*finish)(void);
     void *unk18[3];
-    void (*release)(int what, void *image);
+    int (*release)(int what, void *image);
     void *unk28;
     void (*unbind)(void *handle, void *a, void *b);
     void *unk30;
