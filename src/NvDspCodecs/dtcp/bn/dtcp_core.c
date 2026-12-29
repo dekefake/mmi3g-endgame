@@ -541,13 +541,15 @@ int fn_8073b708(unsigned int handle, Session *session)
 void release_slot(unsigned int handle, BufferSlot *slot)
 {
     int i;
+    BIGNUM *bn;
 
     for (i = 0; i < SLOTS; i++) {
         if (slot == slots[handle] + i) {
             slots[handle][i].bn = &slot_numbers[handle][i];
             slots[handle][i].flags = SLOT_FREE;
-            slots[handle][i].bn->d = slot_data[handle][i];
-            slots[handle][i].bn->dmax = SLOT_WORDS;
+            bn = slots[handle][i].bn;
+            bn->d = slot_data[handle][i];
+            bn->dmax = SLOT_WORDS;
             return;
         }
     }
@@ -628,16 +630,18 @@ void xor_words_3(BN_ULONG *r, const BN_ULONG *a, const BN_ULONG *b)
 
 void insert_bytes(BN_ULONG *to, const BN_ULONG *from, int n, int bytes)
 {
-    BN_ULONG masks[4];
-    int right = bytes * 8;
-    int left = 32 - right;
     BN_ULONG rest;
-    int i;
+    int i, left, right;
+    BN_ULONG masks[4];
 
     memcpy(masks, dtcp_top_byte_masks, sizeof(masks));
+    right = bytes << 3;
+    left = 32 - right;
     rest = *to & masks[bytes];
+#pragma MUST_ITERATE(3)
     for (i = 0; i < n; i++) {
-        *to++ = rest | (*from >> right);
+        rest |= *from >> right;
+        *to++ = rest;
         rest = *from++ << left;
     }
     *to = rest;

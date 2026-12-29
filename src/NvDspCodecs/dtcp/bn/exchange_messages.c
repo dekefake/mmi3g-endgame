@@ -2,15 +2,13 @@
 
 void fn_8073dc70(unsigned int handle, Session *session)
 {
-    Message *message = &messages[handle];
-
-    message->unknown_0 = 0x0c00ff04;
-    message->unknown_4 = var_807fd348[handle].unknown_0 | 0xfff000;
-    message->unknown_88 = 7;
-    message->unknown_8c = 1;
-    message->unknown_90 = session->id;
-    send_functions[handle](handle, message);
-    session->message = *message;
+    messages[handle].header[0] = 0x0c00ff04;
+    messages[handle].header[1] = 0xfff000 | var_807fd340[handle].unknown_8;
+    messages[handle].length = 7;
+    messages[handle].id = session->id;
+    messages[handle].type = 1;
+    send_functions[handle](handle, &messages[handle]);
+    session->message = messages[handle];
 }
 
 int fn_8073dd38(unsigned int handle, Session *session)
@@ -21,16 +19,14 @@ int fn_8073dd38(unsigned int handle, Session *session)
 
 void fn_8073dd54(unsigned int handle, Session *session, const Received *received)
 {
-    Message *message = &messages[handle];
-
-    message->unknown_0 = received->unknown_c | 0x09000100;
-    message->unknown_4 = received->unknown_10;
-    if (var_807fc418[handle] == 1) message->unknown_4 |= 0x10000;
-    message->unknown_88 = 8;
-    message->unknown_8c = 3;
-    message->unknown_90 = session->id;
-    send_functions[handle](handle, message);
-    session->message = *message;
+    messages[handle].header[0] = 0x09000100 | received->unknown_c;
+    messages[handle].header[1] = received->unknown_10;
+    if (var_807fc418[handle] == 1) messages[handle].header[1] |= 0x10000;
+    messages[handle].length = 8;
+    messages[handle].id = session->id;
+    messages[handle].type = 3;
+    send_functions[handle](handle, &messages[handle]);
+    session->message = messages[handle];
 }
 
 int fn_8073de40(unsigned int handle, Session *session, const Received *received)
@@ -43,21 +39,21 @@ int fn_8073de40(unsigned int handle, Session *session, const Received *received)
         return state;
     }
     if (received->unknown_c != 4) {
-        error_functions[handle](handle, 49, session->id);
+        event_functions[handle](handle, 49, session->id, 0);
         fn_80745f34(handle, session, received);
         reset_exchange(handle, session);
         return state;
     }
-    if ((var_807fd348[handle].unknown_0 & received->unknown_10) != received->unknown_10) {
-        error_functions[handle](handle, 110, session->id);
+    if ((var_807fd340[handle].unknown_8 & received->unknown_10) != received->unknown_10) {
+        event_functions[handle](handle, 110, session->id, 0);
         fn_80745f34(handle, session, received);
         reset_exchange(handle, session);
         return state;
     }
     copy_words(session->unknown_10, received->data, 4);
     copy_words(session->unknown_20, received->data + 4, 22);
-    session->unknown_dc = session->unknown_20[0] & 0xff;
-    session->unknown_e0 = session->unknown_20[1];
+    session->device.w[0] = session->unknown_20[0] & 0xff;
+    session->device.w[1] = session->unknown_20[1];
     session->unknown_a4 = *(Words10 *)&session->unknown_20[2];
     session->unknown_13c = received->unknown_10;
     session->unknown_140 = session->unknown_13c;
@@ -69,14 +65,12 @@ int fn_8073de40(unsigned int handle, Session *session, const Received *received)
 
 void fn_8073e108(unsigned int handle, Session *session, const Received *received)
 {
-    Message *message = &messages[handle];
-
-    message->unknown_0 = received->unknown_c | 0xc000;
-    message->unknown_4 = received->unknown_10 | 0xf00;
-    if (var_807fc418[handle] == 2) message->unknown_4 |= 0x10000;
-    message->unknown_88 = 8;
-    message->unknown_8c = 2;
-    message->unknown_90 = session->id;
-    send_functions[handle](handle, message);
-    session->message = *message;
+    messages[handle].header[0] = 0xc000 | received->unknown_c;
+    messages[handle].header[1] = 0xf00 | received->unknown_10;
+    if (var_807fc418[handle] == 2) messages[handle].header[1] |= 0x10000;
+    messages[handle].length = 8;
+    messages[handle].id = session->id;
+    messages[handle].type = 2;
+    send_functions[handle](handle, &messages[handle]);
+    session->message = messages[handle];
 }

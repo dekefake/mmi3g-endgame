@@ -38,12 +38,11 @@ typedef struct {
 } Words10;
 
 typedef struct {
-    int unknown_0;
-    int unknown_4;
-    int unknown_8[32];
-    int unknown_88;
-    int unknown_8c;
-    int unknown_90;
+    unsigned int header[2];
+    unsigned int data[32];
+    int length;
+    int type;
+    int id;
 } Message;
 
 typedef struct {
@@ -62,8 +61,7 @@ typedef struct {
     Words10 unknown_a4;
     int unknown_cc[3];
     BufferSlot *slot;
-    int unknown_dc;
-    int unknown_e0;
+    DeviceId device;
     int unknown_e4[10];
     int unknown_10c;
     int id;
@@ -83,9 +81,10 @@ typedef struct {
 } Session;
 
 typedef struct {
-    int unknown_0;
-    int unknown_4[17];
-} Record72;
+    int unknown_0[2];
+    int unknown_8;
+    int unknown_c[15];
+} Config;
 
 typedef struct {
     int unknown_0;
@@ -93,11 +92,11 @@ typedef struct {
 } Record500;
 
 extern int var_807fc418[2];
-extern Record72 var_807fd348[2];
+extern Config var_807fd340[2];
 extern Message messages[2];
 extern Record500 var_807fe1b0[1];
 extern void (*send_functions[2])(unsigned int handle, Message *message);
-extern void (*error_functions[2])(unsigned int handle, int error, int unknown);
+extern void (*event_functions[2])(unsigned int handle, int event, int id, int value);
 extern const unsigned int *revocation_lists[2];
 extern unsigned int var_80814dc8[2];
 extern unsigned int var_80814dd8[2];

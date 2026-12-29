@@ -932,11 +932,11 @@
 807d9c60 clamped_norm
 807fc418 var_807fc418
 807fc420 sessions
-807fd348 var_807fd348
+807fd340 var_807fd340
 807fdbf8 messages
 807fe1b0 var_807fe1b0
 807fe3b0 send_functions
-807fe3c8 error_functions
+807fe3c8 event_functions
 8080e3d8 ctx_pool
 80812bd8 err_func
 80812c58 err_reason
