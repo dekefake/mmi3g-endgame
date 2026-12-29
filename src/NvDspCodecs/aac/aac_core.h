@@ -3,7 +3,6 @@
 
 #include "aac_ics.h"
 
-#define AAC_CHANNELS 2
 #define AAC_FRAME_LENGTH 1024
 
 typedef struct {

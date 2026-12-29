@@ -1,8 +1,6 @@
 #include "aac_basic_ops.h"
 #include "aac_channel.h"
 
-int aac_read_scale_factor(AacBitBuffer *buffer, const void *codebook, const void *tables);
-
 #define NOISE_OFFSET 90
 #define NOISE_FIRST_BITS 9
 #define NOISE_FIRST_OFFSET 256
@@ -15,8 +13,8 @@ void aac_noise_set_correlated(AacChannel *channel, short group, short band)
     noise->correlated[shr16(index, 3)] |= shl16(1, index & 7);
 }
 
-void aac_noise_read(AacChannel *channel, AacBitBuffer *buffer, const void *codebook, short global_gain, short band,
-                    short group, const void *tables)
+void aac_noise_read(AacChannel *channel, AacBitBuffer *buffer, const AacCodebookInfo *codebook, int global_gain, int band,
+                    int group, const AacTables *tables)
 {
     AacNoise *noise = &channel->noise;
     int index = group * 16 + band;

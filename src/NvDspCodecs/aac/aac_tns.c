@@ -50,7 +50,7 @@ int aac_tns_present(const AacTns *tns)
     return tns->present;
 }
 
-int aac_tns_read(AacBitBuffer *buffer, AacChannel *channel)
+int aac_tns_read(AacBitBuffer *buffer, AacChannel *channel, const AacTables *tables)
 {
     AacTns *tns = &channel->tns;
     AacTnsFilter *filter;

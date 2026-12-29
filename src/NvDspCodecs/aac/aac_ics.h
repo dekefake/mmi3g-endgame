@@ -6,6 +6,7 @@
 enum { AAC_ONLY_LONG, AAC_LONG_START, AAC_EIGHT_SHORT, AAC_LONG_STOP };
 
 #define AAC_WINDOWS 8
+#define AAC_CHANNELS 2
 #define AAC_SAMPLING_RATES 16
 
 typedef struct {
