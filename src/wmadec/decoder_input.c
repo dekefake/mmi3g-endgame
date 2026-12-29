@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O2 -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O2 -fno-function-cse */
 #include "decoder.h"
 
 int audecInput(struct audio_decoder *decoder, u8 *data, int size, int new_packet, int no_more_input, int have_time,

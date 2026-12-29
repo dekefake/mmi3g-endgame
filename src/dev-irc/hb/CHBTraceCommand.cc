@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN15CHBTraceArgListD1Ev=0x08061d04 _ZdlPv=0x0806a364 _ZN15CHBTraceCommandC1EPFivEPKcS3_=0x080696c8 _ZN15CHBTraceCommandD1Ev=0x08069708 _ZN23CHBTraceCommandRegistryC1Ev=0x08069534 _Znwj=0x0806a470 _ZN14CHBTraceStreamC1Ev=0x0806ccf8 _ZN14CHBTraceStreamD1Ev=0x0806cd2c _ZN15CHBTraceMessageC1Eiij=0x0806cd6c _ZN15CHBTraceMessageD1Ev=0x0806cd50 */
 #include "CHBString.h"
 #include "CHBTraceStream.h"

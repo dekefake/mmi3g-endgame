@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct PdbText {
     int f0[2];
     const void **data;

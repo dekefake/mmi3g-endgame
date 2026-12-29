@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "codecs.h"
 
 int EncoderWbe11_Start(struct EncoderWbe11 *codec, void *output, void *callback, void *callbackArg)

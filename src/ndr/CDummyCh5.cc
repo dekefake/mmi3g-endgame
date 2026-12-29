@@ -1,4 +1,3 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9CDummyCh56threadEv=0x080606c4 _ZN9CDummyCh59classNameEv=0x0806068c _ZTV9CDummyCh5=0x0808fe94 _ZN9CDummyCh5C1EiPKcS1_ii=0x080606dc _ZN9CDummyCh5D1Ev=0x08060754 _ZN9CDummyCh5D0Ev=0x080607c8 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _Z41__static_initialization_and_destruction_0ii=0x08060a84 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_080997b0=0x08060b08 _GLOBAL__I_d_080997b0=0x08060aec */
 #include "CContainer.h"
 #include "CThread.h"

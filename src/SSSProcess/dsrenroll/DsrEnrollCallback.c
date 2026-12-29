@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
 int SSDsr_SetTimer(void *dsr, void *call, void *arg) __asm__("FUN_080e6698");

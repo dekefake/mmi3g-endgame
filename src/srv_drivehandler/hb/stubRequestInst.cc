@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CHBStubClientC1EjiRK10CHBProcess=0x0806291c _ZN10CHBProcessC1ERKS_=0x0804c38e */
 
 struct CHBProcess {

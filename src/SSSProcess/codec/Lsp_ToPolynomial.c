@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 void Lsp_ToPolynomial(const int *lsp, int odd, long long *poly) __asm__("FUN_08112348");
 
 void Lsp_ToPolynomial(const int *lsp, int odd, long long *poly)

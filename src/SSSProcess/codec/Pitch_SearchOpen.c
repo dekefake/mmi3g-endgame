@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int Pitch_SearchOpen(const short *speech, int *score, int *work) __asm__("FUN_08116964");
 
 int Pitch_SearchOpen(const short *speech, int *score, int *work)

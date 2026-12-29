@@ -278,7 +278,7 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   -fno-delayed-branch -fno-unit-at-a-time` with `HAVE_GTHR_DEFAULT` and without weak gthreads.
   `eh_exception.o`'s `std::exception` members are linked but unnamed, and every reference to them goes to the
   Dinkumware `gccex` copies.
-- `$BINUTILS_2_17` links PSP3 executables (srv-drvflsh): no empty `.sbss` output section and no `_btext` export,
+- `$BINUTILS_2_17` (only its ld is built) links PSP3 executables (srv-drvflsh, vdev-flexgps) and srv-starter-ClientQNX's libsocket stub: no empty `.sbss` output section, hidden `_DYNAMIC`, and strong symbol sizes kept over later weak definitions,
   unlike 2.16.1, with otherwise the same layout.
 - gas 2.16.1 infers each object's ISA and can flag one `sh2a-nofpu-or-sh3-nommu` (code using `shld`/`shad`, output of
   `$GCC_2_95_3`), which ld 2.15 rejects as "File format not recognized": assemble with `--isa=sh3` (the merged
@@ -463,13 +463,10 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
     config headers of `src/ndr/libgcc`.
   - QNX's 2.95.3 and 3.3.5 save `pr` in every function that sets up a frame pointer, leaf or not
     (`patches/gcc/gcc-*-sh-save-pr-with-frame-pointer.patch`).
-- `$GCC_3_3_5` is FSF GCC 3.3.5 with four QNX changes; it compiles the asmtree overrides (`SOURCE.md`, `tools/match.py`).
-  The changes: `gcc-3.3.5-sh-qnx-bool-size.patch` (4-byte `bool`/`_Bool`, QNX's `config/sh/nto.h`),
-  `gcc-3.3.5-sh4-store-data-bypass.patch` (latency 1 for a load feeding a store's data, except the last store before a
-  call whose register is dead up to the call), `gcc-3.3.5-haifa-no-last-insn-class.patch` (no sched2 tie-break on the
-  dependence to the last scheduled insn) and `gcc-3.3.5-haifa-sorted-new-ready.patch` (insns an issue makes ready are
-  sorted by rank and merged under the ready ones, ties to the older). QNX's own 3.3.5 `cc1`
-  is not this compiler: it lacks the store-data bypass.
+- `$GCC_3_3_5` is FSF GCC 3.3.5 with QNX changes; it compiles the asmtree overrides (`SOURCE.md`, `tools/match.py`).
+  The changes: `gcc-3.3.5-haifa-no-last-insn-class.patch` (no sched2 tie-break on the
+  dependence to the last scheduled insn), `gcc-3.3.5-haifa-sorted-new-ready.patch` (insns an issue makes ready are
+  sorted by rank and merged under the ready ones, ties to the older) and `gcc-3.3.5-sh-save-pr-with-frame-pointer.patch`.
 - Telling 3.4.4 from 3.3.5: 3.4.4 turns `if (a == b) r = 0; else r = 1;` into `subc`/`add #1` (3.3.5 never emits
   that), and with an `int` flag `resp != 0 && fail == 1` becomes `mov #-1`/`negc`/`and` (3.3.5 needed `_Bool`).
 - GCC 3.4.4 changes found through SQLite 3.3.7 (statically linked into PSSBSSProcess). A 64-bit `HOST_WIDE_INT`
@@ -479,14 +476,11 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   (`gcc-3.4.4-sh-divsi3-i4-clobber-r0-r3.patch`); in `-m4a` code the call clobbers r0 and r1 only (`divsi3_i4_sh4a` in
   `gcc-3.4.4-sh4a-movua.patch`), so a value stays in r2/r3 across a signed division. 64-bit division calls
   `__udivdi3_i4`/`__divdi3_i4` as const library calls (`gcc-3.4.4-sh-divdi3-i4.patch`: a real call keeps the frame,
-  `LCT_CONST` lets values loaded from memory live across it). Arrays of bytes or unsigned values are emitted word
-  aligned without the code knowing (`gcc-3.4.4-varasm-array-align.patch`); the tables MMI3GApplication's zlib 1.2.3
-  and jpeg-6b keep at their own alignment are wrapped in a struct there (`src/MMI3GApplication/*.patch`). The other GCC 3.4.4 binaries are unchanged
-  by all three.
+  `LCT_CONST` lets values loaded from memory live across it). The other GCC 3.4.4 binaries are unchanged
+  by both.
 - `--gc-sections` with copy relocations needs `.dynbss` to be `SEC_LINKER_CREATED`
   (`binutils-2.16.1-sh-dynbss-linker-created.patch`); ld 2.17 would work but drops `_DYNAMIC` and gc'd-only imports
-  from `.dynsym`. Code sections of `-ffunction-sections -fdata-sections` objects are nop-padded at their end, data
-  sections are not: `--no-pad-data-sections`.
+  from `.dynsym`. Code sections of `-ffunction-sections -fdata-sections` objects are nop-padded at their end.
 - Two binutils 2.16.1 patches are for speed and memory only; every output is unchanged. MMI3GApplication links
   about 178k objects (asm units plus split C functions), which took 6 minutes and 7.4 GB on devbox; with both it
   takes about 35 s and 1.7 GB. `binutils-2.16.1-ld-input-bfds-tail.patch`: ld appended each input to

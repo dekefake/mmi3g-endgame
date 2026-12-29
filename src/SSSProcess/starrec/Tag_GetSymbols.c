@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
 int *Tag_GetSymbols(struct Chart *chart, struct Tag *tag, int *symbols)

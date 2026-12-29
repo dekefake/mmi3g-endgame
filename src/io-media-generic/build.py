@@ -25,8 +25,8 @@ def compiled(b, unit):
 def build(b):
     b.ld = "2.15"
     start, end = b.crt("crti", "crt1", "crtbegin", shared=False)
-    units = list(listed.units(b, b.pinned_list() or "layout/io-media-generic.cobjects", "-fno-delayed-branch ",
-                              "-qnx -O1 -fno-function-cse -fno-delayed-branch"))
+    units = list(listed.units(b, b.pinned_list() or "layout/io-media-generic.cobjects", "",
+                              "-qnx -O1 -fno-function-cse"))
     gsm = [unit.source[len(GSM_FOLDER) + 1:] for unit in units if unit.source.startswith(GSM_FOLDER)]
     b.headers += b.fetch(GSM_FOLDER, gsm, *GSM)[:1]
     objects = listed.listed(b, "cobjects", [compiled(b, unit) for unit in units])

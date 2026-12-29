@@ -1,5 +1,4 @@
 /* asmtree-syms: _ZTV13CBinaryParser=0x08092e34 _ZN13CBinaryParserC1Eii=0x0806b30c _ZN13CBinaryParserD1Ev=0x0806b348 _ZN13CBinaryParserD0Ev=0x0806b390 _ZN7CParserC2Ev=0x0806ced8 _ZN7CParserD2Ev=0x0806cef0 */
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>

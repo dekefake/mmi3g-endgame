@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saop.h"
 
 int SaopDbgInfo_Trace(struct SaopDbgInfo *dbg, int module, const char *name, unsigned int channel, int size, const void *data)

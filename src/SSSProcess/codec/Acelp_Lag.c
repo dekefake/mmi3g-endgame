@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 void Acelp_DecodeRelativeLag(int prev, unsigned int index, int *lag, int *frac) __asm__("FUN_081119aa");
 
 void Acelp_DecodeRelativeLag(int prev, unsigned int index, int *lag, int *frac)

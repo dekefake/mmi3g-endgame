@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fno-exceptions -fno-rtti */
 unsigned char hbUtf8Length[256] __asm__("d_0807f508") = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,

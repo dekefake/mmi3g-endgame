@@ -1,4 +1,4 @@
-/* asmtree-cflags: -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
+/* asmtree-cflags: -Os -fno-strict-aliasing -fno-gcse */
 #include "pss.h"
 
 int a2dp_GcfHeaderCheckHandle(int *req, struct a2dp *self, int **handle)

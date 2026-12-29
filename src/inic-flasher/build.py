@@ -8,7 +8,7 @@ def build(b):
     libgcc = b.archive("libgcc.a", b.sdk("_sdivsi3_i4", "--isa=sh4", abs=True),
                        b.sdk("libgcc1", "--isa=sh3e", abs=True))
     libc = b.stub("libc.so.2", "sdk1.sizes")
-    units = [b.cc(source, "-Isrc/libi2c-hbfpga -O2 -fno-delayed-branch -fomit-frame-pointer", "sh4")
+    units = [b.cc(source, "-Isrc/libi2c-hbfpga -O2 -fomit-frame-pointer", "sh4")
              for source in ("inic-flasher.c", "src/libi2c-hbfpga/trace.c")]
 
     program = b.link("inic-flasher.ld", *start, *units, libgcc, libc, *end)

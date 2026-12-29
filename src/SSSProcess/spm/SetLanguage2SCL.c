@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "convert.h"
 
 int Spellm_GetParam(void *spellm, int param, int *value) __asm__("FUN_080d4cfc");

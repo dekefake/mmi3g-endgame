@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-function-cse -fno-delayed-branch */
+/* cflags: -O2 -fno-function-cse */
 #include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>

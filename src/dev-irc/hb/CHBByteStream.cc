@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN16CHBByteStreamRefC1ERKS_=0x08069984 _ZN16CHBByteStreamRefD1Ev=0x08069960 */
 extern "C" void *memcpy(void *dst, const void *src, unsigned n);
 extern "C" void *memset(void *dst, int c, unsigned n);

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
 unsigned int Srec_GetWordCount(void *srec) __asm__("FUN_080bf4e0");

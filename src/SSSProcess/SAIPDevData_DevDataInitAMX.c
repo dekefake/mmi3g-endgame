@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saip.h"
 
 int SAIPDevData_DevDataInitAMX(struct SAIPDevData **out, struct SAIPDevCBData *cb, void *fn, void *amx, void *x) __asm__("FUN_080f7e5c");

@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "dbi_index_private.h"
 
 gn_error_t _dbi_new_index(db_t *db, gn_uint32_t key, gn_int32_t offset)

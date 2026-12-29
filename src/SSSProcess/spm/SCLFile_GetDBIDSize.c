@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "scl.h"
 
 int SCLFile_GetDBIDSize(struct SCLFile *file, int *value, int section) __asm__("FUN_0808373c");

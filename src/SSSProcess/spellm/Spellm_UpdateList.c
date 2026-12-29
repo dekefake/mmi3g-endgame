@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spellm.h"
 
 int Tts_Compare(const void *a, const void *b, int size) __asm__("FUN_080d1a54");

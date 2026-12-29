@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _Znwj=0x080550a0 _ZN10CHBAddressD1Ev=0x080467d0 _ZN22CSGDriveHandlerMessageC1ERK10CHBAddressi=0x080695d8 _ZN12CHBProxyBaseC2EPvS0_iPK12CHBProxyInfoS0_i=0x080721f4 _ZTV19CSGDriveHandlerStub=0x0807b22c _ZN19CSGDriveHandlerStubC1EPvS0_=0x08068d04 */
 void hbAssertFailed(int line, const char *file) __asm__("FUN_0805b30c");
 extern const char stubFile[] __asm__("s_0807b214") = "CSGDriveHandlerStub.cpp";

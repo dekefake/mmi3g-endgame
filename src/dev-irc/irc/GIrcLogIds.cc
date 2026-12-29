@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fno-exceptions -fno-rtti -Isrc/dev-irc/hb */
 extern const char ircSourceFile[] __asm__("s_08070534");
 
 #include "GIrcLogEntries.h"

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 void Pulse_Search(const int *target, const int *impulse, int *code, short *index, unsigned short *pulses,
                   signed char *signs, int *match, short *matrix) __asm__("FUN_08117218");
 

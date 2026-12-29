@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "prompter.h"
 
 int CDispatcher_AddCallMsgListener(void *d, const char *svc, const char *name, const char *params, const char *resp, void *fn, void *arg);

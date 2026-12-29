@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08050968 _ZN8CHBTraceD1Ev=0x0805091c _ZN12ErrorCodeMsgC1Ei=0x08064fe4 _ZN12ErrorCodeMsgD1Ev=0x080653ba _ZN14TemperatureMsgC1ERK15MldrTemperature=0x08064f28 _ZN14TemperatureMsgD1Ev=0x080653ac _ZN12DriveInfoMsgC1ERK13MldrDriveInfo=0x08064d68 _ZN12DriveInfoMsgD1Ev=0x08065390 _ZN11DiscInfoMsgC1ERK12MldrDiscInfo=0x08064e6c _ZN11DiscInfoMsgD1Ev=0x0806539e _ZN11SlotInfoMsgC1ERK12MldrSlotInfo=0x08065090 _ZN11SlotInfoMsgD1Ev=0x08065366 _ZN13DiscStatusMsgC1Ei=0x08065154 _ZN13DiscStatusMsgD1Ev=0x08065382 _ZN13DoorStatusMsgC1Ei=0x080652ac _ZN13DoorStatusMsgD1Ev=0x08065358 _ZN19MechanicalStatusMsgC1Ei=0x08065200 _ZN19MechanicalStatusMsgD1Ev=0x08065374 */
 #include "CHBTrace.h"
 

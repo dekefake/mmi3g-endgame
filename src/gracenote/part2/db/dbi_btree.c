@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "dbi_index_private.h"
 
 #define MAX_HASH 0xfffffffe

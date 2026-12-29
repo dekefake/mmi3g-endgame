@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb -Isrc/srv_drivehandler */
 /* asmtree-syms: _ZN14CDriveSettingsaSERKS_=0x0806834c */
 #include "CSGDriveHandlerImpl.h"
 

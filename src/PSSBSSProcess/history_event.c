@@ -1,4 +1,4 @@
-/* asmtree-cflags: -O2 -fdelayed-branch -fno-reorder-blocks -falign-jumps=1 -falign-labels=1 -falign-loops=1 -falign-functions=1 */
+/* asmtree-cflags: -O2 -fno-reorder-blocks -falign-jumps=1 -falign-functions=1 */
 
 int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 int device_connected(unsigned device) __asm__("FUN_081e0af4");

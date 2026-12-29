@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
 unsigned long long now0804ce04(unsigned long long *t) __asm__("FUN_08046b08");
 unsigned long long elapsed0804ce04(unsigned long long t) __asm__("FUN_0804ce04");

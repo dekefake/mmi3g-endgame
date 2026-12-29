@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int SSDsr_MapLevel(int level, int *out) __asm__("FUN_080e6418");
 
 int SSDsr_MapLevel(int level, int *out)

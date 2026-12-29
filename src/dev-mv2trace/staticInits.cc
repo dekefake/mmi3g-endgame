@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9V0804bd04C1Eiii=0x0804bd04 _ZN9V0804bd04D1Ev=0x0804bd1e _ZN9V0804bd04aSERKS_=0x08043d1c _ZN9C0804637cC1Esiciss=0x0804637c */
 
 extern char obj08046d9c[] __asm__("d_08051920");

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "recorder.h"
 
 static inline int sRecorder_MemoDelete(struct sRecorder *rec, const char *name, const char *group)

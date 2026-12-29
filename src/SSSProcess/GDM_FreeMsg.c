@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 int GCFCreator_FreeGCFMsg(char *msg);
 
 int GDM_FreeMsg(char **msg) __asm__("FUN_080513e8");

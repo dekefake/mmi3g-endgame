@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmres.h"
 
 struct GdmResValue *GdmRes_RemoveList(struct GdmRes *res, struct GdmResValue *value, int pos, int count)

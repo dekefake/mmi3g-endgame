@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dun.h"
 
 int dun_AppendData(struct dun *self, int slot, const char *ident, const char *data) __asm__("FUN_081d0b2c");

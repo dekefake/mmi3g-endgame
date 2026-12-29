@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spm.h"
 
 int SPMCheck_FreePath(void *cdispatcher, char **path) __asm__("FUN_08078e28");

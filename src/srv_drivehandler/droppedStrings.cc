@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fno-exceptions -fno-rtti */
 extern const char text08075f9c[] __asm__("s_08075f9c") = "";
 extern const char text08076378[] __asm__("s_08076378") = ".";
 extern const char text08076440[] __asm__("s_08076440") = "%s -> %s: notify %s";

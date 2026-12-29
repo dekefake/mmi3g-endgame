@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer -nopad */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lexentry.h"
 
 void LexiconEntry_Free(struct LexiconEntry *entry)

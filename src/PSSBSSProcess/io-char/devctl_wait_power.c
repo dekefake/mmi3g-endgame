@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O */
 #include "iochar.h"
 
 int FUN_082358a0(resmgr_context_t *ctp, TTYWAIT **queue, int offset, int nonblock, TTYWAIT **wpp);

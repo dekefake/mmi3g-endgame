@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-strict-aliasing -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-strict-aliasing */
 #include "oppclient.h"
 
 static inline int oppclient_io_push(struct oppclient *self, int length, const char *type, const char *name)

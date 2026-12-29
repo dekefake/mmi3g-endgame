@@ -718,21 +718,27 @@ L2:
     return FUN_08252518(a0);
 }
 
-void f_08f6ca60(int a0, int a1) __asm__("FUN_08f6ca60");
-void f_08f6ca60(int a0, int a1)
+struct os33_copy12 {
+    int f0, f1, f2, f3, f4, s;
+    char c;
+    int f7, f8, f9, f10, f11;
+};
+
+void f_08f6ca60(struct os33_copy12 *a0, const struct os33_copy12 *a1) __asm__("FUN_08f6ca60");
+void f_08f6ca60(struct os33_copy12 *a0, const struct os33_copy12 *a1)
 {
-    F(a0, 0, int) = F(a1, 0, int);
-    F(a0, 4, int) = F(a1, 4, int);
-    F(a0, 8, int) = F(a1, 8, int);
-    F(a0, 12, int) = F(a1, 12, int);
-    F(a0, 16, int) = F(a1, 16, int);
-    FUN_08078b38_v((a0 + 20), (a1 + 20));
-    F(a0, 24, char) = F(a1, 24, char);
-    F(a0, 28, int) = F(a1, 28, int);
-    F(a0, 32, int) = F(a1, 32, int);
-    F(a0, 36, int) = F(a1, 36, int);
-    F(a0, 40, int) = F(a1, 40, int);
-    F(a0, 44, int) = F(a1, 44, int);
+    a0->f0 = a1->f0;
+    a0->f1 = a1->f1;
+    a0->f2 = a1->f2;
+    a0->f3 = a1->f3;
+    a0->f4 = a1->f4;
+    FUN_08078b38_v(&a0->s, &a1->s);
+    a0->c = a1->c;
+    a0->f7 = a1->f7;
+    a0->f8 = a1->f8;
+    a0->f9 = a1->f9;
+    a0->f10 = a1->f10;
+    a0->f11 = a1->f11;
 }
 
 void f_08fd45e0(int a0, int a1) __asm__("FUN_08fd45e0");
@@ -979,15 +985,19 @@ L4:
     return t1;
 }
 
-int f_09274374(void *a0, void *a1) __asm__("FUN_09274374");
-int f_09274374(void *a0, void *a1)
+struct os33_pair {
+    float f;
+    int i;
+};
+
+struct os33_pair *f_09274374(struct os33_pair *a0, const struct os33_pair *a1) __asm__("FUN_09274374");
+struct os33_pair *f_09274374(struct os33_pair *a0, const struct os33_pair *a1)
 {
-    int t2;
-    if ((a0 == a1))
-        goto L2;
-    t2 = F(a1, 4, int);
-    F(a0, 0, float) = F(a1, 0, float);
-    F(a0, 4, int) = t2;
-L2:
+    if (a0 != a1) {
+        float f = a1->f;
+        int i = a1->i;
+        a0->f = f;
+        a0->i = i;
+    }
     return a0;
 }

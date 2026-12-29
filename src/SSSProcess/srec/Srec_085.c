@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -O0 -nopad */
+/* asmtree-cflags: -gcc=3.4 -O0 */
 struct o204_l { char p[204]; int f; };
 struct o248_l { char p[248]; int f; };
 struct o44_l { char p[44]; int f; };

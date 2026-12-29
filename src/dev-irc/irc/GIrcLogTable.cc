@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08067e04 _ZN17CGIrcFileIOStreamC1Ev=0x080466b0 _ZN17CGIrcFileIOStreamD1Ev=0x080466d8 _ZN17CGIrcFileIOStream4readEPvi=0x08046cbc _ZN17CGIrcFileIOStream5writeEPKvi=0x08046d60 _ZN9E08047e74C1Ev=0x08047e74 _ZN9E08047e74D1Ev=0x08047ec4 _ZN9E08047e74aSERKS_=0x080623f8 _ZN15CGIrcRingBufferI9E08047e74E8previousEPS0_=0x08049cb8 _ZN8CGIrcLogI9E08047e74E3addERKS0_=0x0804915c */
 #include <errno.h>
 

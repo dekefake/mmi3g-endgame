@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lists.h"
 
 int TtsData_ReadPhone(struct TtsData *data, u8 **text, short *first, short *second, int *code)

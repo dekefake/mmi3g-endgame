@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "result.h"
 
 int SPMResult_FindEntry(struct SPMResult *result, const char *name, int *index, int *value) __asm__("FUN_08081fc4");

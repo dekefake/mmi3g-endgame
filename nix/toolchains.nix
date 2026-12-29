@@ -141,7 +141,11 @@ rec {
     products = [ "all-ld" ];
   };
   binutils-2_16_1 = binutils { ver = "2.16.1"; sha256 = "d78a6ff982ab2f73721706e7bfd3285ac647804664e7ea4786e66d01f91c56c5"; };
-  binutils-2_17 = binutils { ver = "2.17"; sha256 = "b8b6363121a99aaf0309d0a6f63a18c203ddbb34f53683c9a56d568be2b6a549"; };
+  binutils-2_17 = binutils {
+    ver = "2.17";
+    sha256 = "b8b6363121a99aaf0309d0a6f63a18c203ddbb34f53683c9a56d568be2b6a549";
+    products = [ "all-ld" ];
+  };
 
   gcc-2_95_3 = (gcc {
     ver = "2.95.3";

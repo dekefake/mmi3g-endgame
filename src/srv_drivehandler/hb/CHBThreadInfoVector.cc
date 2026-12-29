@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
 /* asmtree-syms: _ZN13CHBThreadInfoC2Ev=0x08058b64 _ZN13CHBThreadInfoC1ERKS_=0x08058bac _ZN19CHBThreadInfoVectorC1EPK18CHBThreadInfoTable=0x080589ec _ZN19CHBThreadInfoVectorD1Ev=0x08058a78 _Znwj=0x080550a0 */
 #include "CHBThreadInfoVector.h"
 

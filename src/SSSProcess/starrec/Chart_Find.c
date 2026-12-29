@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
 struct ChartEntry *Chart_Find(struct Chart *chart, int from, int to, int f4, int *rule, int f24, int f28)

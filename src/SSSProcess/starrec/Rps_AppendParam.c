@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 const char rps_off[] = "off";
 const char rps_on[] = "on";
 char *int2dezstr(int value, char *dest);

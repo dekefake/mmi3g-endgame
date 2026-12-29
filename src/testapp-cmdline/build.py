@@ -13,7 +13,7 @@ def build(b):
         ("_sdivsi3_i4", "--isa=sh4"), ("libgcc1", "--isa=sh3e"), ("_udivsi3_i4", "--isa=sh4"),
         ("divdi", "--isa=sh3 --no-pad-sections"), ("_udivmoddi4", "--isa=sh4 --no-pad-sections"))))
     libc = b.stub("libc.so.2", "sdk1.sizes")
-    units = [b.cc(source, "-O -fno-delayed-branch -fno-function-cse -Isrc/iomedia-client", "sh4", headers="none",
+    units = [b.cc(source, "-O -fno-function-cse -Isrc/iomedia-client", "sh4", headers="none",
                   objcopy=b.ABS) for source in UNITS]
 
     program = b.link("testapp-cmdline.ld", *start, *units, libgcc, libc, *end)

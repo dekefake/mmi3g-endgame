@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZdlPv=0x08054dcc _ZnwjRK9nothrow_t=0x080550b4 _ZN13CHBTimerQueueC1Ej=0x0805f280 _Znwj=0x080550a0 */
 struct CHBTimerData {
     int m_0;

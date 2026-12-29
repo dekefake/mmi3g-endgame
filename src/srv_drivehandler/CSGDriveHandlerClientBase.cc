@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN25CSGDriveHandlerClientBaseC2EPv=0x080684d8 _ZN25CSGDriveHandlerClientBaseD2Ev=0x08068544 _ZN25CSGDriveHandlerClientBaseD1Ev=0x080685c4 _ZN25CSGDriveHandlerClientBaseD0Ev=0x08068644 _ZTV25CSGDriveHandlerClientBase=0x0807b17c _ZN18CHBClient_08069088C2Ev=0x08069088 _ZN18CHBClient_08069088D2Ev=0x080690ac _ZN20CHBListener_080719f0C2Ev=0x080719f0 _ZN20CHBListener_080719f0D2Ev=0x08071a08 _ZdlPv=0x08054dcc _Znwj=0x080550a0 _ZN19CSGDriveHandlerInfoC1EPKvii=0x080692c0 */
 class CHBMessage;
 class CHBClient_08069088;

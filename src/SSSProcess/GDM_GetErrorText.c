@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdm.h"
 
 const char *GDM_GetErrorText(struct Gdm *g) __asm__("FUN_0805144a");

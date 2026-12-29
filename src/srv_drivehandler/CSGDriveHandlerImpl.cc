@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN10CHBProcessC1ERKS_=0x0804c38e _ZN10CHBProcessC1Ev=0x0804c32c _ZN11CHBDriveKeyC1EiiRK10CHBProcess=0x0806291c _ZN13CHBDriveStateD1Ev=0x0805b37e _ZN19CSGDriveHandlerImpl8onNotifyEP21CSGDriveHandlerNotify=0x080688b8 */
 struct CHBProcess {
     CHBProcess();

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.3 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-regmove -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/lwt */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-regmove -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/lwt */
 /* asmtree-syms: _ZN14SLwtPoiRequestC1Ev=0x08f1e0b4 */
 #pragma interface
 

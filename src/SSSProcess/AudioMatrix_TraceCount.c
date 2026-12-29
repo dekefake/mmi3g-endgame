@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "audiomatrix.h"
 
 void AudioMatrix_TraceCount(struct AmxMatrix *m, const char *name, AmxTraceFn cb, unsigned int *cnt) __asm__("FUN_080f34ac");

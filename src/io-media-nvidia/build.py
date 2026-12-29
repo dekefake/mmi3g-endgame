@@ -15,7 +15,7 @@ ALIGN_TEXT = r"printf '\t.text\n\t.p2align 5\n' >> $out"
 
 
 def compiled(b, unit, exports):
-    name, gcc = "c/" + unit.name, listed.option(unit, "gcc", "3.3")
+    name, gcc = "c/" + unit.name, listed.option(unit, "gcc", "q3.3")
     lsda_align = "-lsda-align" in unit.flags
     flags = ["-O2 -fno-delayed-branch", *(["-fno-merge-constants"] if gcc == "q3.3" and not b.pinned_list() else []),
              *(flag for flag in unit.flags if flag != "-lsda-align")]
@@ -29,7 +29,7 @@ def compiled(b, unit, exports):
         edits.append("$python -I tools/bind_lsda.py --orig $in $out '%s' %s/c > /dev/null" % (bind, b.out))
         tables = [to.split(":", 1)[0] for _, to in (pair.split("=") for pair in bind.split(","))
                   if listed.address(to.split(":", 1)[0])]
-    if "nopad" in unit.options and gcc == "q3.3":
+    if "nopad" in unit.options and gcc == "q3.3" and "-O0" not in unit.flags:
         edits += [ALIGN] if b.pinned_list() else [ALIGN, ALIGN_TEXT]
     edits.append("$python -I tools/hide.py %s $out $as %s" % (exports, listed.isa(unit)))
     command = " && ".join(edits).replace("$out", "%s/%s.s" % (b.out, name))

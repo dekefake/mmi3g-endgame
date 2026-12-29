@@ -7,10 +7,10 @@ NO_NOTE = r"/^\t\.section \.note,/{N;d}"
 CRT = "crt1", "crti", "crtn", "crtbegin", "crtend"
 LIB1FUNCS = "movstr_i4", "sdivsi3_i4", "udivsi3_i4", "set_fpscr"
 DEFINES = "-D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__"
-LIBGCC2 = "-DIN_GCC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -Dinhibit_libc -O2 -fno-delayed-branch"
+LIBGCC2 = "-DIN_GCC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -Dinhibit_libc -O2"
 LIBGCC2_FLAGS = {
     "3.4": "-nostdinc -Isrc/ndr/libgcc -I$GCC_3_4_4_SRC/gcc -I$GCC_3_4_4_SRC/gcc/config -I$GCC_3_4_4_SRC/include "
-           "-isystem $GCC_3_4_4/gcc/ginclude -I$QNX_INCLUDE %s %s -fno-regmove -w" % (DEFINES, LIBGCC2),
+           "-isystem $GCC_3_4_4/gcc/ginclude -I$QNX_INCLUDE %s %s -fno-delayed-branch -fno-regmove -w" % (DEFINES, LIBGCC2),
     "2.95": "-nostdinc -I$QNX_INCLUDE %s -D__LANGUAGE_C -D_LANGUAGE_C -Isrc/mme-becker/libgcc "
             "-I$GCC_2_95_QNX_SRC/gcc -I$GCC_2_95_QNX_SRC/gcc/config -I$GCC_2_95_QNX_SRC/include -D_PTHREADS %s" % (
                 DEFINES, LIBGCC2),

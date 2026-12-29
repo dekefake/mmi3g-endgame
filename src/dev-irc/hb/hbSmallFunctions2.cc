@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9M08050d1cD1Ev=0x0806cd2c _ZN9X08050d1cD1Ev=0x0806cd50 */
 
 struct M08050d1c {

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -Os -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fcheck-new */
 /* asmtree-syms: _ZN12CHBSemaphoreC1ERVijii=0x08056560 _ZN12CHBSemaphoreD1Ev=0x080565cc */
 extern "C" void *memset(void *to, int value, unsigned size);
 int pthread_mutex_init(int *mutex, const void *attributes) __asm__("pthread_mutex_init");

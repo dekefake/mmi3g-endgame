@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZN10CHBAddressC1ERK10CHBProcessRK10CHBChannel=0x08049d20 _ZN10CHBProcessC1ERKS_=0x0804c38e _ZN10CHBChannelC1ERKS_=0x0804c9ca */
 
 struct CHBProcess {

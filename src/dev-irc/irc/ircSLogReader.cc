@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08068150 _ZN9CHBStringC1ERKS_=0x08068430 _ZN9CHBStringD1Ev=0x08067e04 _ZN17CGIrcFileIOStream4readEPvi=0x08046cbc */
 #include <sched.h>
 

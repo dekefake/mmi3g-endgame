@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN9V0805b324C1Eiii=0x0806bc90 _ZN9V0805b324C1ERKS_=0x0806bcaa */
 
 struct V0805dda8 { unsigned count; };

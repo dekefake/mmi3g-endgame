@@ -1,4 +1,3 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fweb */
 /* asmtree-syms: _ZTV11CProcessGPS=0x0808e980 _ZN11CProcessGPSC1EiPKcS1_=0x0805a06c _ZN11CProcessGPSD1Ev=0x0805a0dc _ZN11CProcessGPSD0Ev=0x0805a120 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN6CValueC1Ev=0x08048910 _ZN6CValueD1Ev=0x08046a20 _ZGVZN11CProcessGPS11reconstructERK6CValueE7lastSec=0x0809b4ec _ZZN11CProcessGPS11reconstructERK6CValueE7lastSec=0x0809b4f4 _Z41__static_initialization_and_destruction_0ii=0x0805abf4 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_0809b4e8=0x0805ac78 _GLOBAL__I_d_0809b4e8=0x0805ac5c */
 #include <stdlib.h>
 #include <string.h>

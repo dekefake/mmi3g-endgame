@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saop.h"
 
 int SaopFormat_Get(struct SaopFormat *f, int *encoding, unsigned int *channels, int *layout, unsigned int *sampleRate,

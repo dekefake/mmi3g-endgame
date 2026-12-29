@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9T0804c9505resetEi=0x0804c950 _ZN9T0804c9507timevalEv=0x0804c998 _Z11waitRead_ccii=0x0804cc08 _Z13waitRead_cc80ii=0x0804cc80 _Z14waitWrite_ccf8ii=0x0804ccf8 */
 
 extern "C" int select(int n, void *readfds, void *writefds, void *exceptfds, void *timeout);

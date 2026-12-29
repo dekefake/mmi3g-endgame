@@ -1,7 +1,7 @@
 out = "ircCtrl"
 orig = "efs-system_41/usr/bin/ircCtrl"
 
-FLAGS = ("-Os -finline-limit=47 -ffunction-sections -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti "
+FLAGS = ("-Os -finline-limit=47 -ffunction-sections -fno-crossjumping -fno-exceptions -fno-rtti "
          "-fno-builtin -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-zero-initialized-in-bss")
 
 

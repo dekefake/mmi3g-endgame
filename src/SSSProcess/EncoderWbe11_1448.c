@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 
 int EncoderWbe11_1448(int a0) __asm__("FUN_080a6f50");

@@ -1,4 +1,3 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN11CTimeAccess6threadEv=0x080435ec _ZN11CTimeAccess9classNameEv=0x080435b4 _ZTV11CTimeAccess=0x0808ae70 _ZN11CTimeAccessC1EiPKcS1_ii=0x08043894 _ZN11CTimeAccessD1Ev=0x08043614 _ZN11CTimeAccessD0Ev=0x08043678 _ZN10CContainerC2EiPKcS1_=0x080464bc _ZN10CContainerD2Ev=0x0804621c _ZN12CThreadOwnerC2Ev=0x080441c0 _ZN12CThreadOwnerD2Ev=0x080441d8 _ZN7CThreadC1Eii=0x08043f58 _ZN7CThreadD1Ev=0x0804419c _Z41__static_initialization_and_destruction_0ii=0x08043e70 _ZN10CClassInfoC1EPKc=0x080467e8 _ZN10CClassInfoD1Ev=0x080467f8 _GLOBAL__D_d_080994ac=0x08043f3c _GLOBAL__I_d_080994ac=0x08043f20 */
 /* asmtree-syms: _ZN10CTimerListC1ERKiS1_i=0x08043a08 _ZN6CMutexC1Ei=0x08081f74 _ZN6CMutexD1Ev=0x08081ffc */
 #include <pthread.h>

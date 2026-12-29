@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "prompter.h"
 
 int GCFStruct_CreateRespHeader(struct GCFStruct *gcf, struct GCFStruct **resp);

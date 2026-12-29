@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 
 int Matrix_Substitute(int *matrix, int *diag, int *out, const int *in, int n) __asm__("FUN_080cc328");
 

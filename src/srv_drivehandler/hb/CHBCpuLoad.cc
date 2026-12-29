@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer */
 /* asmtree-syms: _ZN17CHBThreadLoadListC1Ev=0x08057998 _ZN19CHBThreadInfoVectorC1Ev=0x080589c8 _ZN19CHBThreadInfoVectorD1Ev=0x08058a78 _ZN19CHBThreadLoadResultC1Ev=0x0805a794 _ZN19CHBThreadLoadResultD1Ev=0x0805a7c4 _ZN10CHBCpuLoadC1EPF19CHBThreadInfoVectorvEtt=0x08057b4c _ZN9CIODeviceC1Ev=0x080568bc _ZN9CIODeviceD1Ev=0x080568d4 */
 #include "CHBCpuLoad.h"
 #include "CIODevice.h"

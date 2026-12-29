@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-builtin -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/dev-irc/hb */
 /* asmtree-syms: _ZN19CGIrcSLogFilterBaseC2Eiiii=0x0806196c _ZN19CGIrcSLogFilterBase7acceptsEiii=0x08061a70 _ZTV19CGIrcSLogFilterBase=0x08071914 */
 extern const char ircSourceFile[] __asm__("s_08071968") = "CGIrcSLogFilterBase.cpp";
 

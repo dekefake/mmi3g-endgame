@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -Os -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-exceptions -fno-rtti -fno-builtin -fcheck-new */
 /* asmtree-syms: _Znwj=0x0804584c _ZN9W08049a84C1ERKS_=0x080499f0 _ZN9W08049a84aSERKS_=0x08049860 */
 void *operator new(unsigned int n) throw();
 

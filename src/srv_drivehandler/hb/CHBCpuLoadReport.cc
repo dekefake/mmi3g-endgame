@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08050474 _ZN9CHBStringD1Ev=0x0804fd4c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08050968 _ZN8CHBTraceD1Ev=0x0805091c _ZN14CHBThreadLoadsC1Ev=0x08045f78 _ZN14CHBThreadLoadsD1Ev=0x08045f98 _ZGVZ15hbReportCpuLoadiE7monitor=0x08080240 _ZZ15hbReportCpuLoadiE7monitor=0x08080248 _ZN13CHBCpuMonitorC1EPF13CHBThreadListvEii=0x08057b4c _ZN13CHBCpuMonitorD1Ev=0x0805a910 __tcf_0=0x08045f5c */
 #pragma interface
 #include "CHBString.h"

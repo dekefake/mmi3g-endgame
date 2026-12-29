@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fno-exceptions -fno-rtti */
 template <int N> struct Vtable {
     int offset;
     const void *type;

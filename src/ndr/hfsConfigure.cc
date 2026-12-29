@@ -1,4 +1,3 @@
-/* cflags: -O2 -fno-gcse -frename-registers -fno-regmove -fno-align-jumps -fno-align-functions -fno-strict-aliasing -fno-zero-initialized-in-bss -fno-exceptions -fno-rtti -fno-builtin -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN8CHfsTreeC1Ev=0x08084964 _ZN8CHfsTreeD1Ev=0x08084984 _Z41__static_initialization_and_destruction_0ii=0x0808453c _GLOBAL__D_d_080a3f70=0x080845b8 _GLOBAL__I_d_080a3f70=0x0808459c */
 #include <stdio.h>
 #include <stdlib.h>

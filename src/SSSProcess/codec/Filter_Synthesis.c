@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 void Filter_Synthesis(const int *lpc, const int *in, int *out, int count, int *memory, int update) __asm__("FUN_081176c4");
 
 void Filter_Synthesis(const int *lpc, const int *in, int *out, int count, int *memory, int update)

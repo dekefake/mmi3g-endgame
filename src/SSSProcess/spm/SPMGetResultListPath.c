@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "response.h"
 
 int SPMGetResultListPath(void *cdispatcher, const char *key, const char *name, const char *file,

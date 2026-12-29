@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZN8CHBEventC1Eii=0x0805ae2c _ZN8CHBEventD1Ev=0x0805ae70 _ZN9CHBThreadD1Ev=0x08059b2c _ZdlPv=0x08054dcc _Znwj=0x080550a0 */
 void hbFatal(int code, const char *fmt, ...) __asm__("FUN_08058c74");
 extern const char msgSetPriorityFailed[] __asm__("s_08077a74") = "cannot change thread priority";

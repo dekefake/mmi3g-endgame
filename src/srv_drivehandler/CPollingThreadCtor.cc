@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08050968 _ZN8CHBTraceD1Ev=0x0805091c _ZN12MldrSettingsC1Ev=0x08063dfc _ZN9CHBStringD1Ev=0x0804fd4c _ZN15CHBWorkerThreadC2Ev=0x08072f70 _ZTV14CPollingThread=0x0807a024 _ZN14CPollingThreadC1ERK13PollingConfig=0x08065554 */
 #include "CHBTrace.h"
 #include "CHBString.h"

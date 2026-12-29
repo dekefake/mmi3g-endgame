@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "prompter.h"
 
 enum PlayerEvent { PLAYER_DONE = 1, PLAYER_STOP = 7, PLAYER_RESET, PLAYER_EXIT };

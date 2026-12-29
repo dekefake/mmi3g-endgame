@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/srv_drivehandler/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08050968 _ZN8CHBTraceD1Ev=0x0805091c _ZN12CHBTraceInfoC1EPKc=0x080507d4 _ZN12CHBTraceTextC1EiPKc17__builtin_va_list=0x080509b8 _ZN12CHBTraceTextD1Ev=0x080508a0 _ZN20CHBTraceInfoRegistryC1Ev=0x0805d8c8 _Znwj=0x080550a0 */
 typedef __builtin_va_list va_list;
 #include "CHBTrace.h"

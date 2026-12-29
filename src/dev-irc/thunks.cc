@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti */
 /* asmtree-syms: _ZThn4_N13Class08046cbc4callEv=0x08046cb0 _ZThn4_N13Class08069d484callEv=0x08069d3c */
 
 template <int N> struct Interface {

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-omit-frame-pointer */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 void Lsf_Stabilize(int *lsf, int order) __asm__("FUN_08112074");
 
 void Lsf_Stabilize(int *lsf, int order)

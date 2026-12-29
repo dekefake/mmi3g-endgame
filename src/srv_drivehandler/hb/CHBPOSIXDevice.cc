@@ -1,4 +1,3 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Iqnx/include -fno-omit-frame-pointer */
 /* asmtree-syms: _ZnwjRKSt9nothrow_t=0x080550b4 _ZTV14CHBPOSIXDevice=0x0807dae0 _ZN14CHBPOSIXDeviceC1EPKcjP17CHBDeviceListenerS1_=0x080708f0 _ZN14CHBPOSIXDeviceD1Ev=0x0806f324 _ZN14CHBPOSIXDeviceD0Ev=0x0806f3d0 _ZN16CHBEventReceiverC2Ev=0x0804dd9c _ZN16CHBEventReceiverD2Ev=0x0804ddcc _ZN8CHBMutexC1Ev=0x080583ac _ZN8CHBMutexD1Ev=0x080583c4 _ZN17CHBPOSIXInterfaceC1EPKcjPK17CHBPOSIXFunctionsP14CHBPOSIXDevice=0x08070c84 _ZN17CHBPOSIXInterfaceD1Ev=0x08070c54 _ZN14CHBDeviceEventC1EiiRK18CHBDeviceEventData=0x080732e0 */
 #include "CHBPOSIXDevice.h"
 #include <errno.h>

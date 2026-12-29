@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -qnx -O -fno-delayed-branch -fno-function-cse */
+/* cflags: -gcc=2.95 -qnx -O -fno-function-cse */
 #include "gn_gcsp.h"
 
 gn_error_t gn_gcsp_parse_failure(const gn_char_t *data, gn_gcsp_failure_t *failure)
