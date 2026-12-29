@@ -12629,6 +12629,9 @@ split src/MMI3GApplication/netfront/unicode_pairs.c
 split src/MMI3GApplication/netfront/view_frames.c
 split src/MMI3GApplication/netfront/view_tree.c
 split src/MMI3GApplication/netfront/window_extra.c
+split src/MMI3GApplication/netfront/codec_open.c
+split src/MMI3GApplication/netfront/dispatch_steps.c
+split src/MMI3GApplication/netfront/scroll_state.c
 split src/MMI3GApplication/escrypt/sha_1.c
 split src/MMI3GApplication/escrypt/rsa.c
 split src/MMI3GApplication/escrypt/aes.c
