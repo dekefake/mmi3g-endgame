@@ -12,7 +12,7 @@ struct SpellmNode {
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-int TtsUtil_1827(struct Spellm *spellm, int a1) __asm__("FUN_080d2e18");
+int Spellm_SetBytesPerUnit(struct Spellm *spellm, int a1) __asm__("FUN_080d2e18");
 void TtsData_FindPhone(struct Spellm *spellm, int key, unsigned short *first, unsigned short *second)
     __asm__("FUN_080cd632");
 int Spellm_AddMatch(struct Spellm *spellm, int *word, short score, short total, int symbol,
@@ -66,7 +66,7 @@ int Spellm_MatchWord(struct Spellm *spellm, int id, int symbol, int size)
     int p;
     int ret;
 
-    ret = TtsUtil_1827(spellm, -1);
+    ret = Spellm_SetBytesPerUnit(spellm, -1);
     if (ret != 0)
         return ret;
     if (spellm->f108 > 5000000)

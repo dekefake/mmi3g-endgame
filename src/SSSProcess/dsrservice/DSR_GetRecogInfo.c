@@ -120,14 +120,14 @@ static inline int SSDSR_GetRecogInfo(struct SSDsr *dsr, const char *id, void *re
             } else {
                 if (StarRec_PAL_strcmp("SNR", id) == 0) {
                     found = 1;
-                    if (dynstring_append(text, "%d", dsr->f16[0]) != 0) {
+                    if (dynstring_append(text, "%d", dsr->snr) != 0) {
                         CDispatcher_SendError2Router(dsr->router,
                             "DSR_GetRecogInfo: SSDSR_GetRecogInfo(), dynstring_append() SNR failed");
                         err = 3;
                     }
                 } else if (StarRec_PAL_strcmp("ENERGY", id) == 0) {
                     found = 1;
-                    if (dynstring_append(text, "%d", dsr->f16[1]) != 0) {
+                    if (dynstring_append(text, "%d", dsr->energy) != 0) {
                         CDispatcher_SendError2Router(dsr->router,
                             "DSR_GetRecogInfo: SSDSR_GetRecogInfo(), dynstring_append() energy failed");
                         err = 3;

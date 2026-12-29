@@ -5,7 +5,7 @@ void GdmRes_CopyBytes(void *dst, const void *src, unsigned int n) __asm__("FUN_0
 struct GdmResValue *GdmRes_CreateEmpty(struct GdmRes *res) __asm__("FUN_080a7240");
 struct GdmResValue *GdmRes_CreateTemp(struct GdmRes *res, int len) __asm__("FUN_080a70d8");
 int GdmRes_CreateStatic(struct GdmRes **out, const void *data) __asm__("FUN_080a83e4");
-int GdmRes_Free(struct GdmRes *res) __asm__("FUN_080a8278");
+int GdmRes_Destroy(struct GdmRes *res) __asm__("FUN_080a8278");
 
 int GdmRes_CreateStatic(struct GdmRes **out, const void *data)
 {
@@ -39,32 +39,32 @@ int GdmRes_CreateStatic(struct GdmRes **out, const void *data)
     status = res->error;
     if (status != 0) {
         error = status;
-        GdmRes_Free(res);
+        GdmRes_Destroy(res);
         return error;
     }
     res->stack = GdmResHeap_Alloc(res->heap, res->stackSize * 4, 0);
     if (res->stack == 0) {
         error = 1;
-        GdmRes_Free(res);
+        GdmRes_Destroy(res);
         return error;
     }
     res->refs = GdmResBits_Create(res, res->stackSize);
     if (res->refs == 0) {
         error = 1;
-        GdmRes_Free(res);
+        GdmRes_Destroy(res);
         return error;
     }
     res->sp = 0;
     res->valuePool = GdmResPool_Create(res, 16, 20, 1);
     if (res->valuePool == 0) {
         error = 1;
-        GdmRes_Free(res);
+        GdmRes_Destroy(res);
         return error;
     }
     res->nodePool = GdmResPool_Create(res, 24, 20, 1);
     if (res->nodePool == 0) {
         error = 1;
-        GdmRes_Free(res);
+        GdmRes_Destroy(res);
         return error;
     }
     res->state = 0;
@@ -74,7 +74,7 @@ int GdmRes_CreateStatic(struct GdmRes **out, const void *data)
     res->callPool = GdmResPool_Create(res, 20, 4, 1);
     if (res->callPool == 0) {
         error = 1;
-        GdmRes_Free(res);
+        GdmRes_Destroy(res);
         return error;
     }
     res->unwindTo = 0;
@@ -84,25 +84,25 @@ int GdmRes_CreateStatic(struct GdmRes **out, const void *data)
     res->empty = GdmRes_CreateEmpty(res);
     if (res->empty == 0) {
         error = 1;
-        GdmRes_Free(res);
+        GdmRes_Destroy(res);
         return error;
     }
     res->temp = GdmRes_CreateTemp(res, 0);
     if (res->temp == 0) {
         error = 1;
-        GdmRes_Free(res);
+        GdmRes_Destroy(res);
         return error;
     }
     res->args = GdmRes_NewList(res, 1, 0);
     if (res->args == 0) {
         error = 1;
-        GdmRes_Free(res);
+        GdmRes_Destroy(res);
         return error;
     }
     res->breakPool = GdmResPool_Create(res, 12, 10, 0);
     if (res->breakPool == 0) {
         error = 1;
-        GdmRes_Free(res);
+        GdmRes_Destroy(res);
         return error;
     }
     res->breaks = 0;

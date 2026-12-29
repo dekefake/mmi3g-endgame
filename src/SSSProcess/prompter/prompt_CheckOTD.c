@@ -9,7 +9,7 @@ int GCFStruct_FreeFV(void *fv);
 int GCFStruct_GetString(struct GCFStruct *gcf, const char *key, const char **value);
 int prompterGetPrompterInstance(struct PromptComp *comp, const char *domain, struct PromptInst **inst,
                                 const char **name) __asm__("FUN_080545d0");
-int prompterCheckOTD(struct PromptInst *inst, const char *file, char **project, char **cpd, char **language,
+int prompterCheckOTDFileData(struct PromptInst *inst, const char *file, char **project, char **cpd, char **language,
                      char **country, const char *checkPrompts) __asm__("FUN_0805a1a0");
 
 static inline int prompterSendCheckOTDResp(void *cdispatcher, struct GCFStruct *gcf, const char *status,
@@ -288,7 +288,7 @@ int prompt_CheckOTD(void *arg, struct GCFStruct *gcf)
                             "prompt_CheckOTD: Can not get parameter check_prompts");
                     } else {
                         if (file != 0 && checkPrompts != 0) {
-                            if (prompterCheckOTD(inst, file, &project, &cpd, &language, &country, checkPrompts) != 1) {
+                            if (prompterCheckOTDFileData(inst, file, &project, &cpd, &language, &country, checkPrompts) != 1) {
                                 CDispatcher_SendError2Router(comp->cdispatcher,
                                     "prompt_CheckOTD: Can not load and check the OTD-file data");
                             } else {

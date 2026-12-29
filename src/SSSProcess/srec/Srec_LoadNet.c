@@ -154,7 +154,7 @@ int Srec_LoadNet(struct Srec *srec, int rule, const unsigned char *data)
                     }
                     if (value > n)
                         pos += (value - n) * 2;
-                    StarRecTree_Add(tree, n, phones, word);
+                    lex_AddWord(tree, n, phones, word);
                     flags[sizes[rule].first + word] |= 2;
                 }
             }

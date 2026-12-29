@@ -278,9 +278,9 @@ int SSDsr_GetParsingResultThread(struct SSDsr *dsr)
         }
         if (dsr->resultState != 2 && dsr->resultState != 3 && dsr->resultState != 4)
             dsr->resultState = 2;
-        if (dsr->f16[3] != 0) {
-            if ((unsigned int)dsr->f16[3] < (unsigned int)dsr->eventValue)
-                dsr->eventValue = dsr->f16[3];
+        if (dsr->maxResults != 0) {
+            if ((unsigned int)dsr->maxResults < (unsigned int)dsr->eventValue)
+                dsr->eventValue = dsr->maxResults;
         }
         if (dsr->handle >= 0) {
             if (SSDsr_SendRecognitionResultUtterance(dsr) != 0)

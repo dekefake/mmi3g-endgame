@@ -29,7 +29,7 @@ int STTS_Reset(struct SttsEngine *engine, struct Stts *stts)
         StarRec_PAL_memset(stts->voice, 0, 512);
         StarRec_PAL_memset(stts->lang, 0, 7);
         StarRec_PAL_memset(stts->f572, 0, 512);
-        SttsText_Free(stts->f556);
+        SttsText_Free(&stts->phonemeMap);
         stts->blockSize = 0;
         stts->type = -1;
         stts->sampleRate = 0;

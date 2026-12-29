@@ -192,7 +192,8 @@ void Tag_RemoveEmpty(struct Chart *chart, struct Tag **link) __asm__("FUN_08110d
 void Agenda_Init(struct Chart *chart) __asm__("FUN_08113174");
 void Agenda_Push(struct Chart *chart, int score, struct ChartEntry *entry, int from, int to) __asm__("FUN_081131f8");
 void Agenda_Reset(struct Chart *chart) __asm__("FUN_081131e0");
-int Agenda_Pop(struct Chart *chart, int *score, struct ChartEntry **entry, unsigned int *from, unsigned int *to) __asm__("FUN_08113438");
+int Agenda_Pop(struct Chart *chart, int *score, struct ChartEntry **entry, unsigned int *from,
+    unsigned int *to) __asm__("FUN_08113438");
 int Chart_GetRest(struct Chart *chart, int from, int to, int score) __asm__("FUN_08113690");
 void Chart_Init(struct Chart *chart, int size) __asm__("FUN_081136cc");
 struct ChartEntry *Chart_AddEntry(struct Chart *chart, int from, int to) __asm__("FUN_0811378c");

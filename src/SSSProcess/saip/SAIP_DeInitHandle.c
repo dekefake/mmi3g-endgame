@@ -107,7 +107,7 @@ int SAIP_DeInitHandle(struct Saip **saip)
         }
     }
     if ((*saip)->events != 0) {
-        if (SaipEventLists_DeInit(&(*saip)->events) != 1) {
+        if (SAIPEvent_DeInit(&(*saip)->events) != 1) {
             SAIP_SendError(*saip, "SAIP_DeInitHandle(): SAIPEvent_DeInit() failed.");
             ret = 3;
         }

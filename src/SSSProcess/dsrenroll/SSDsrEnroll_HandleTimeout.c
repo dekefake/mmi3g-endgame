@@ -2,7 +2,7 @@
 #include "enroll.h"
 
 int SSDsr_StopAudio(void *dsr) __asm__("FUN_080e699c");
-int SSDsr_SendClosed(void *dsr) __asm__("FUN_080e8a28");
+int SSDsr_SendRecogClosedEvent2Router(void *dsr) __asm__("FUN_080e8a28");
 int SSDsrEnroll_HandleTimeout(struct SSDsrEnroll *enroll) __asm__("FUN_08069598");
 
 int SSDsrEnroll_HandleTimeout(struct SSDsrEnroll *enroll)
@@ -72,7 +72,7 @@ int SSDsrEnroll_HandleTimeout(struct SSDsrEnroll *enroll)
             return 0;
         }
     }
-    if (SSDsr_SendClosed(enroll->dsr) != 1)
+    if (SSDsr_SendRecogClosedEvent2Router(enroll->dsr) != 1)
         CDispatcher_SendError2Router(enroll->cdispatcher,
             "DSR_VoiceEnroll(), AbortVoiceEnroll()  SSDsr_SendRecogClosedEvent2Router() failed");
     enroll->f120 = 2;

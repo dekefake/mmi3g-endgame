@@ -23,10 +23,10 @@ int StarRecTEF_GetTEFExtraData(void *tef, const char *key, const char **value, i
 int StarRecTEF_GetState(void *tef, int *line, int *column);
 int SSDsrEnroll_EvaluateTEError(struct SSDsrEnroll *enroll, int status, const char *text, int *ok)
     __asm__("FUN_080659d4");
-const char *SSDsrEnroll_GetRuleDir(const char *rule) __asm__("FUN_08065504");
+const char *playerIsVepFile(const char *rule) __asm__("FUN_08065504");
 int SS_GetCatFilePath(void *cdispatcher, const char *key, const char *catKey, const char *dir, const char *number,
                       char **path) __asm__("FUN_0806d3c0");
-int SS_GetMemoPath(void *cdispatcher, const char *key, const char *number, char **path) __asm__("FUN_0806d624");
+int SS_GetFilePath(void *cdispatcher, const char *key, const char *number, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 int DSR_TextEnroll(void *data, struct GCFStruct *msg) __asm__("FUN_08067f50");
 
@@ -135,10 +135,10 @@ static inline const char *te_Enroll(struct SSDsrEnroll *enroll, const char *file
             "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
         return "DSR_ERROR";
     }
-    dir = SSDsrEnroll_GetRuleDir(enroll->enrollRule);
+    dir = playerIsVepFile(enroll->enrollRule);
     if (dir != 0) {
         if (SS_GetCatFilePath(enroll->cdispatcher, "te_dirname", "te_cat_dirnames", dir, file, &path) == 0) {
-            if (SS_GetMemoPath(enroll->cdispatcher, "te_dirname", file, &path) == 0) {
+            if (SS_GetFilePath(enroll->cdispatcher, "te_dirname", file, &path) == 0) {
                 SET_ERROR(enroll, "Error: Can't open file ", file, "DSR_TextEnroll: SSDsr_SetErrorMsg() failed");
                 SS_FreePath(path);
                 return "DSR_ERROR";

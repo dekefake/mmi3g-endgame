@@ -5,7 +5,7 @@ void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 int StarRec_PAL_strcmp(const char *a, const char *b);
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int size);
 unsigned int StarRec_PAL_strlen(const char *text);
-struct SrecFeatures *SAIPDevCBData_2376(struct SrecSizes *sizes) __asm__("FUN_08100cbc");
+struct SrecFeatures *SrecFeatures_Create(struct SrecSizes *sizes) __asm__("FUN_08100cbc");
 int srec_beams[13] = { 1, 1, 10, 10, 10, 10, 10, 10, 10, 5, 3, 10, 10 };
 
 struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, struct StarRecDict *dict, struct DecoderInfo *info,
@@ -48,7 +48,7 @@ struct SrecPhon *Srec_CreatePhon(int *version, struct SrecSizes *sizes, struct S
         if (phon->net->ranges[i].count > 0)
             sizes->total += phon->net->ranges[i].count;
     }
-    features = phon->features = SAIPDevCBData_2376(sizes);
+    features = phon->features = SrecFeatures_Create(sizes);
     if (!phon->features) {
         Srec_FreePhon(&phon);
         return 0;

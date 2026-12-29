@@ -140,7 +140,7 @@ struct StarRecDict {
 void StarRecTree_Free(struct StarRecTree **handle) __asm__("FUN_08100da0");
 void StarRecRules_ReleaseSlots(struct StarRecRule *rules, int rule) __asm__("FUN_08100e08");
 struct StarRecTree *StarRecTree_Create(int size) __asm__("FUN_08100e88");
-int StarRecTree_Add(struct StarRecTree *tree, int count, int *phones, int index) __asm__("FUN_08100f74");
+int lex_AddWord(struct StarRecTree *tree, int count, int *phones, int index) __asm__("FUN_08100f74");
 int StarRecTree_Finish(struct StarRecTree *tree) __asm__("FUN_081014a0");
 int StarRecTree_Reopen(struct StarRecTree *tree) __asm__("FUN_08101650");
 int StarRecTree_Remove(struct StarRecTree *tree, int index) __asm__("FUN_08101af4");

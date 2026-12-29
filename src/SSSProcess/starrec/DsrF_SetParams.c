@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsr.h"
 
-const char *DsrParam_GetF12(void *param) __asm__("FUN_0810466c");
+const char *DsrParam_GetError(void *param) __asm__("FUN_0810466c");
 
 int DsrF_SetParams(int handle, const char *params)
 {
@@ -17,7 +17,7 @@ int DsrF_SetParams(int handle, const char *params)
         if (ret == 0)
             err = Rps_SetParams(DSR_handles[handle]->param, params);
         if (err != 0) {
-            StarRec_PAL_strcpy(DSR_handles[handle]->message, DsrParam_GetF12(DSR_handles[handle]->param));
+            StarRec_PAL_strcpy(DSR_handles[handle]->message, DsrParam_GetError(DSR_handles[handle]->param));
             if (err == -6)
                 ret = 5;
             else if (err == -2)

@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gdmres.h"
 
-void GdmRes_Continue(struct GdmRes *res) __asm__("FUN_080a5aa0");
+void GdmRes_NewCall(struct GdmRes *res) __asm__("FUN_080a5aa0");
 
 int GdmRes_StartDebug(struct GdmRes *res)
 {
@@ -12,7 +12,7 @@ int GdmRes_StartDebug(struct GdmRes *res)
     res->event = res->startEvent;
     GdmRes_AddRef(res->args);
     GdmRes_PushRef(res, res->args);
-    GdmRes_Continue(res);
+    GdmRes_NewCall(res);
     if (res->error == 0) {
         res->unwindTo = &res->stack[res->sp] - 1;
         res->runState = 2;

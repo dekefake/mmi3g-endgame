@@ -14,7 +14,7 @@ int STTS_SynthesizeFile(const char *path, void *config, void *handle, struct Stt
         internStarRec_PAL_free(text);
         return STTS_Trace("STTS_SynthesizeFile: unsupported tts_type");
     }
-    ret = STTS_SynthesizeText(text, handle, stts, callback, arg);
+    ret = STTS_Synthesize(text, handle, stts, callback, arg);
     internStarRec_PAL_free(text);
     return ret;
 }

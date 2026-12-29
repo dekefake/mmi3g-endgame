@@ -2,7 +2,7 @@
 #include "stts.h"
 
 int MsgQueue_Init(void **queue, int size);
-int ExportChannel_Free(struct ExportOps *ops) __asm__("FUN_080e37e4");
+int ExportChannel_SetOps(struct ExportOps *ops) __asm__("FUN_080e37e4");
 int ExportChannel_Open(struct ExportOps *ops) __asm__("FUN_080e442c");
 int ExportChannel_Shut(struct ExportOps *ops) __asm__("FUN_080e39b8");
 int ExportConfig_Load(struct Chan *chan, void *config, struct ConfigSet *set) __asm__("FUN_080e3d3c");
@@ -51,7 +51,7 @@ int ExportChannel_Create(void **out, struct ChanPort *port)
             } else {
                 ops->chan = chan;
                 chan = 0;
-                ops->close = ExportChannel_Free;
+                ops->close = ExportChannel_SetOps;
                 ops->connect = ExportChannel_Open;
                 ops->send = ExportChannel_SendMsg;
                 ops->disconnect = ExportChannel_Shut;

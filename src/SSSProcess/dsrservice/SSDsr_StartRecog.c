@@ -87,7 +87,7 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
             vqv = 1;
         }
     }
-    dsr->f16[3] = max_results;
+    dsr->maxResults = max_results;
     if (rules != 0) {
         if (DsrF_SetStarRecParam(dsr->handle, 0x105, rules) != 0) {
             if (SSDsr_SetErrorMsg(dsr, "DSR ", DsrF_GetErrorText(dsr->handle)) != 1)
@@ -218,8 +218,8 @@ int SSDsr_StartRecog(struct SSDsr *dsr, const char *rules, int max_results, int 
         return 3;
     }
     dsr->event = 0;
-    dsr->f16[1] = 0;
-    dsr->f16[0] = 0;
+    dsr->energy = 0;
+    dsr->snr = 0;
     if (training == 0) {
         dsr->eventValue = 0;
         if (SSDsr_RegisterDSRCallbackEventChange(dsr, SSDsr_EventCallback, dsr) != 0) {

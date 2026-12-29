@@ -202,7 +202,7 @@ int SSDsr_RecogFromFile(const char *rules, int max_results, int init_timeout, in
     if (dsr == 0)
         return 3;
     StarRec_PAL_MutexWait(dsr->audioLock);
-    dsr->f16[3] = max_results;
+    dsr->maxResults = max_results;
     if (rules != 0) {
         if (DsrF_SetStarRecParam(dsr->handle, 0x105, rules) != 0) {
             StarRec_PAL_MutexSignal(dsr->audioLock);

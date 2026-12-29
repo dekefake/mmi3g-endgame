@@ -4,9 +4,9 @@
 int prompterSendPrompterMessage(struct PromptInst *inst, int id) __asm__("FUN_08053e3c");
 int playerPauseAudioOut(struct PromptInst *inst, int pause) __asm__("FUN_08061e94");
 int AmxSvcComp_RemoveInputChannel(void *amx, struct PromptChannel *channel) __asm__("FUN_0806fa08");
-void prompterFreeStringTable(const char ***table) __asm__("FUN_080e611c");
-void prompterFreeTextTable(struct PromptText **table) __asm__("FUN_080e6164");
-void prompterFreeData(void **data) __asm__("FUN_080e61b0");
+void OTD_FreeConceptStringArray(const char ***table) __asm__("FUN_080e611c");
+void OTD_FreeConceptNames(struct PromptText **table) __asm__("FUN_080e6164");
+void OTD_FreeConceptArray(void **data) __asm__("FUN_080e61b0");
 
 static inline int prompterShutdown(struct PromptInst *inst)
 {
@@ -108,23 +108,23 @@ int prompterDeInitPromptInst(struct PromptInst **pinst)
         }
         if (inst->otdLoaded == 1) {
             if (inst->f168 != 0)
-                prompterFreeData(&inst->f168);
+                OTD_FreeConceptArray(&inst->f168);
             if (inst->f172 != 0)
-                prompterFreeData(&inst->f172);
+                OTD_FreeConceptArray(&inst->f172);
             if (inst->prompts != 0)
-                prompterFreeStringTable(&inst->prompts);
+                OTD_FreeConceptStringArray(&inst->prompts);
             if (inst->prompts144 != 0)
-                prompterFreeStringTable(&inst->prompts144);
+                OTD_FreeConceptStringArray(&inst->prompts144);
             if (inst->prompts148 != 0)
-                prompterFreeStringTable(&inst->prompts148);
+                OTD_FreeConceptStringArray(&inst->prompts148);
             if (inst->prompts152 != 0)
-                prompterFreeStringTable(&inst->prompts152);
+                OTD_FreeConceptStringArray(&inst->prompts152);
             if (inst->texts128 != 0)
-                prompterFreeTextTable(&inst->texts128);
+                OTD_FreeConceptNames(&inst->texts128);
             if (inst->texts132 != 0)
-                prompterFreeTextTable(&inst->texts132);
+                OTD_FreeConceptNames(&inst->texts132);
             if (inst->texts != 0)
-                prompterFreeTextTable(&inst->texts);
+                OTD_FreeConceptNames(&inst->texts);
         }
         inst->otdLoaded = 0;
         if (inst->f156 != 0)

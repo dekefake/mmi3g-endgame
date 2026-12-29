@@ -54,7 +54,7 @@ int MsgQueue_Init(void *queue, int size);
 int MsgQueue_DeInit(void *queue);
 int STTS_CreateEngine(const char *name, int type, void **engine) __asm__("FUN_080dd6ac");
 int STTS_FreeEngine(void *engine) __asm__("FUN_080dd5cc");
-int STTS_Open(const char *voice, void *engine, void **stts) __asm__("FUN_080deb74");
+int STTS_OpenChannel(const char *voice, void *engine, void **stts) __asm__("FUN_080deb74");
 int STTS_Release(void *engine, void *stts) __asm__("FUN_080dd3bc");
 int STTS_SetCallback(void *engine, void *stts, void (*call)(char *text, void *arg), void *arg) __asm__("FUN_080df3e8");
 int STTS_GetOptions(void *engine, void *stts, char *data, int size) __asm__("FUN_080ddf2c");
@@ -114,7 +114,7 @@ int DecoderTts_Create(struct DecoderTts **out, struct TtsCodecConfig *config)
                     }
                     if (ret == 0) {
                         if (codec->config->voice != 0 && codec->config->voice[0] != 0) {
-                            switch (STTS_Open(codec->config->voice, stts_engine, &codec->stts)) {
+                            switch (STTS_OpenChannel(codec->config->voice, stts_engine, &codec->stts)) {
                             case 0:
                                 stts_users++;
                                 if (STTS_SetCallback(stts_engine, codec->stts, STTS_FireText, codec) != 0) {

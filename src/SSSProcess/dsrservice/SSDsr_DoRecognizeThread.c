@@ -255,7 +255,7 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
                 }
                 if (dsr->event != 2 && dsr->event != 7 && dsr->event != 8 && dsr->event != 9) {
                     aborted = 1;
-                    dsr->f192 = 1;
+                    dsr->recogFinished = 1;
                 }
             } else if (more != 0 && dsr->pdb != 0) {
                 if (StarRec_Pdb_Process(dsr->pdb, msg, more) == 0) {
@@ -286,7 +286,7 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
                         CDispatcher_SendError2Router(dsr->router, "ERROR: DsrF_AbortRecognition()");
                 }
                 aborted = 1;
-                dsr->f192 = 1;
+                dsr->recogFinished = 1;
             }
         } else if (dsr->recording != 0) {
             if (RecogFile_Read(dsr->recording, &dataType, &data) != 1) {
@@ -295,7 +295,7 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
                     if (ret != 0)
                         CDispatcher_SendError2Router(dsr->router, "ERROR: DsrF_AbortRecognition()");
                     aborted = 1;
-                    dsr->f192 = 1;
+                    dsr->recogFinished = 1;
                 }
             } else {
                 frame.type = dataType;
@@ -319,7 +319,7 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
             msg = 0;
         }
         StarRec_PAL_MutexWait(dsr->lock);
-        if (dsr->f192 == 1) {
+        if (dsr->recogFinished == 1) {
             if (dsr->started == 1) {
                 if (dsr->event == 7 || dsr->event == 2 || dsr->event == 8 || (dsr->event == 9 || aborted)) {
                     ret = DsrF_GetStarRecStatus(dsr->handle, &state.state);
@@ -360,18 +360,18 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
                     }
                     StarRec_PAL_MutexSignal(dsr->fileLock);
                     if (dsr->event != 8 && !aborted) {
-                        if (SSDsr_SendDetected(dsr) != 1)
+                        if (SSDsr_SendSpeechDetectedEvent2Router(dsr) != 1)
                             CDispatcher_SendError2Router(dsr->router,
                                 "ERROR: SSDsr_DoRecognizeThread(), SSDsr_SendSpeechDetectedEvent2Router() failed");
                     }
-                    if (SSDsr_SendClosed(dsr) != 1)
+                    if (SSDsr_SendRecogClosedEvent2Router(dsr) != 1)
                         CDispatcher_SendError2Router(dsr->router,
                             "ERROR: SSDsr_DoRecognizeThread(), SSDsr_SendRecogClosedEvent2Router() failed");
                     aborted = 0;
                     if (dsr->event == 8)
                         dsr->eventValue = 0;
-                    if (dsr->f16[3] != 0 && (unsigned int)dsr->f16[3] < (unsigned int)dsr->eventValue)
-                        dsr->eventValue = dsr->f16[3];
+                    if (dsr->maxResults != 0 && (unsigned int)dsr->maxResults < (unsigned int)dsr->eventValue)
+                        dsr->eventValue = dsr->maxResults;
                     if (dsr->started != 3) {
                         if (dsr->started == 1)
                             dsr->started = 2;
@@ -426,16 +426,16 @@ int SSDsr_DoRecognizeThread(struct SSDsr *dsr)
             if (dsr->event == 8 || dsr->event == 2 || dsr->event == 7 || dsr->event == 9) {
                 StarRec_PAL_MutexWait((void *)dsr->f96);
                 if (dsr->event != 7 && dsr->event != 8)
-                    dsr->f16[2] = 1;
+                    dsr->f24 = 1;
                 if (dsr->grammars != 0) {
                     if (sendDebugInfo(dsr) != 0)
                         CDispatcher_SendError2Router(dsr->router,
                             "ERROR: SSDsr_DoRecognizeThread(), SSDSR_SendDSRDebugInfoMessages() failed");
                 }
-                dsr->f16[2] = 0;
+                dsr->f24 = 0;
                 StarRec_PAL_MutexSignal((void *)dsr->f96);
             }
-            if (FrameBuffer_SetParams((struct FrameBuffer *)dsr, 0, 0) != 0)
+            if (SSDSR_SetRecogFinished(dsr, 0, 0) != 0)
                 CDispatcher_SendError2Router(dsr->router,
                     "ERROR: SSDsr_DoRecognizeThread(), SSDSR_SetRecogFinished() failed");
             dsr->f40 = dsr->event;

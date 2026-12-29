@@ -20,7 +20,7 @@ int STTS_Release(struct SttsEngine *engine, struct Stts *stts)
             (count == 0 && Svox_Free(engine->config, &engine->svox) != 0))
             ret = 1;
     }
-    SttsText_Free(stts->f556);
+    SttsText_Free(&stts->phonemeMap);
     if (stts->decoderMgr != 0 && StarRec_DecoderMgr_DeInit(&stts->decoderMgr) != 0)
         ret = 1;
     if (stts->config != 0 && SttsConfig_Free(&stts->config) != 0)

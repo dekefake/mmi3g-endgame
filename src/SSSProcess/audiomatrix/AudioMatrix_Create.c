@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "../audiomatrix.h"
+#include "audiomatrix.h"
 
 void internStarRec_PAL_free(void *p);
 int StarRec_PAL_MutexInit(void **m);

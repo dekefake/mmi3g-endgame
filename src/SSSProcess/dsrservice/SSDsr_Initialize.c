@@ -6,7 +6,7 @@ int StarRec_PAL_strlen(const char *s);
 int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename, char **path) __asm__("FUN_0806d624");
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 int SSDsr_Finish(struct SSDsr *dsr) __asm__("FUN_080e9970");
-int SSDSR_GetGrammarMMAPPath(struct SSDsr *dsr, void *mgr, const char *name, char **path)
+int SSDSR_GetMMAPPath(struct SSDsr *dsr, void *mgr, const char *name, char **path)
     __asm__("FUN_080e6b40");
 int SSDsr_Initialize(const char *brd, const char *ard, struct SSDsr *dsr) __asm__("FUN_080e9d74");
 
@@ -91,7 +91,7 @@ int SSDsr_Initialize(const char *brd, const char *ard, struct SSDsr *dsr)
         return 3;
     }
     if (dsr->f128[4] != 0) {
-        if (SSDSR_GetGrammarMMAPPath(dsr, (void *)dsr->f128[4], brd, &brdPath) != 0)
+        if (SSDSR_GetMMAPPath(dsr, (void *)dsr->f128[4], brd, &brdPath) != 0)
             CDispatcher_SendError2Router(dsr->router, "DSR_Initialize: Can not get BRD MMAP path.");
     }
     if (brdPath == 0) {
@@ -105,7 +105,7 @@ int SSDsr_Initialize(const char *brd, const char *ard, struct SSDsr *dsr)
         brdMapped = 1;
     }
     if (dsr->f128[3] != 0) {
-        if (SSDSR_GetGrammarMMAPPath(dsr, (void *)dsr->f128[3], ard, &ardPath) != 0)
+        if (SSDSR_GetMMAPPath(dsr, (void *)dsr->f128[3], ard, &ardPath) != 0)
             CDispatcher_SendError2Router(dsr->router, "DSR_Initialize: Can not get grammar MMAP path.");
     }
     if (ardPath == 0) {

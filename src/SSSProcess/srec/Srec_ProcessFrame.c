@@ -1,10 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -O0 */
 #include "srec.h"
 
-void Phase_Compute(struct PartModel *model, const int *values, int *out) __asm__("FUN_0810b230");
+void CepstralTransform_Run(struct PartModel *model, const int *values, int *out) __asm__("FUN_0810b230");
 void NoiseModel_Update(struct NoiseModel *model, const int *in) __asm__("FUN_0810c79c");
 void Decoder_Transform(struct MeanBlock *block, const int *in, int *out, int *ready) __asm__("FUN_0810d7b0");
-void EncoderWbe11_1592(struct Segmenter *search, int a1, int a2) __asm__("FUN_080b26b4");
+void seg_SetSearchRange2(struct Segmenter *search, int a1, int a2) __asm__("FUN_080b26b4");
 
 int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
 {
@@ -63,7 +63,7 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
         if (!srec->level)
             break;
         Srec_Profile(srec->profile, 0, 0);
-        Phase_Compute(srec->parts, frame->values, srec->partValues);
+        CepstralTransform_Run(srec->parts, frame->values, srec->partValues);
         Srec_Profile(srec->profile, 0, 0);
     case 1:
         if (session->f80.print) {
@@ -205,7 +205,7 @@ int Srec_ProcessFrame(struct Srec *srec, int type, int mode, int word)
         phon->f16[2] = word >= 0 ? phon->version : phon->features->table.maxScore;
         Srec_Profile(srec->profile, 11, 0);
         Srec_AdvanceFrame(phon, candidates);
-        EncoderWbe11_1592(srec->search, Srec_IsSilent(phon) == 0, Srec_HasPath(phon));
+        seg_SetSearchRange2(srec->search, Srec_IsSilent(phon) == 0, Srec_HasPath(phon));
         Srec_Profile(srec->profile, 11, 0);
     }
     if (mode & 8) {

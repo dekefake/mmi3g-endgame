@@ -252,7 +252,8 @@ struct GdmResValue *GdmRes_RemoveList(struct GdmRes *res, struct GdmResValue *va
 struct GdmResValue *GdmRes_ResizeList(struct GdmRes *res, struct GdmResValue *value, int len) __asm__("FUN_080a7658");
 struct GdmResValue *GdmRes_ResizeString(struct GdmRes *res, struct GdmResValue *value, int len)
     __asm__("FUN_080a7694");
-void GdmRes_SetElement(struct GdmRes *res, struct GdmResValue **value, int n, const int *index, struct GdmResValue *elem,
+void GdmRes_SetElement(struct GdmRes *res, struct GdmResValue **value, int n, const int *index,
+    struct GdmResValue *elem,
                        int refs) __asm__("FUN_080a7774");
 int GdmResPool_Grow(struct GdmRes *res, struct GdmResPool *pool) __asm__("FUN_080a78b0");
 struct GdmResPool *GdmResPool_Create(struct GdmRes *res, int size, int count, int blocks) __asm__("FUN_080a7910");
@@ -267,7 +268,7 @@ void GdmRes_OpSetRefElement(struct GdmRes *res, unsigned int op) __asm__("FUN_08
 void GdmRes_OpSetIntElement(struct GdmRes *res, unsigned int op) __asm__("FUN_080a5564");
 struct GdmResValue *GdmRes_IntToString(struct GdmRes *res, int value) __asm__("FUN_080a5af0");
 void *GdmResPool_Get(struct GdmRes *res, struct GdmResPool *pool) __asm__("FUN_080a79d8");
-int GdmRes_GetInfo(const void *data, struct GdmResInfo *info) __asm__("FUN_080a7fb4");
+int GdmRes_GetVersion(const void *data, struct GdmResInfo *info) __asm__("FUN_080a7fb4");
 void GdmRes_OpFieldNumbers(struct GdmRes *res) __asm__("FUN_080fc5b0");
 void GdmRes_FreeNumbers(struct GdmRes *res, struct GdmResNumber *numbers) __asm__("FUN_080fd6d4");
 void GdmRes_FreeCode(struct GdmRes *res, struct GdmResCode *code) __asm__("FUN_080fd6fc");

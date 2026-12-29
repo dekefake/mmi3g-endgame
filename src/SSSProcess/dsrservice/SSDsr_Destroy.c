@@ -126,7 +126,7 @@ int SSDsr_Destroy(struct SSDsr **handle)
     dsr->audio = 0;
     dsr->event = 0;
     dsr->router = 0;
-    dsr->f16[2] = 0;
+    dsr->f24 = 0;
     dsr->response = 0;
     dsr->errorMsg = 0;
     dsr->id = 0;
@@ -140,7 +140,7 @@ int SSDsr_Destroy(struct SSDsr **handle)
     dsr->closed = 0;
     dsr->busy = 0;
     dsr->training = 0;
-    dsr->f192 = 0;
+    dsr->recogFinished = 0;
     dsr->audioState = 0;
     dsr->f200[0] = 0;
     dsr->f200[1] = 0;

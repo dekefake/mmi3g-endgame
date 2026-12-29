@@ -117,7 +117,7 @@ static inline int sRecorder_RecordingFinish(struct sRecorder *rec)
             }
         }
         if (ret == 0 && rec->inputChName != 0 && rec->matrixNodeSet == 1) {
-            if (AmxSvcComp_SetMatrixNodeByName(rec->matrix, rec->inputChName, "Recorder", 1) != 0) {
+            if (AmxSvcComp_SetMatrixNode(rec->matrix, rec->inputChName, "Recorder", 1) != 0) {
                 CDC_ThrowMsg(rec->cdispatcher,
                     "sRecorder_RecordingFinish(): AmxSvcComp_SetMatrixNodeByName() failed.",
                     "sss/SW/memorecorder/recorder.c", 9890, 1, 1);
@@ -491,7 +491,7 @@ static inline int sRecorder_CheckConsistency(struct sRecorder *rec)
         ret = 1;
     } else {
         if (rec->memoFilePath == 0) {
-            if (SS_GetMemoPath(rec->cdispatcher, "memo_dirname", "", &rec->memoFilePath) != 1) {
+            if (SS_GetFilePath(rec->cdispatcher, "memo_dirname", "", &rec->memoFilePath) != 1) {
                 CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CheckConsistency(): SS_GetMemoPath() failed.",
                     "sss/SW/memorecorder/recorder.c", 3925, 1, 1);
                 ret = 7;

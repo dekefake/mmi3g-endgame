@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "match.h"
 
-int Spellm_Abort(void *handle) __asm__("FUN_080d35fc");
+int Spellm_MatchReset(void *handle) __asm__("FUN_080d35fc");
 
 int MatcherAbort(struct SPMMatcher *matcher)
 {
@@ -12,7 +12,7 @@ int MatcherAbort(struct SPMMatcher *matcher)
     } else if (matcher->abort == 1) {
         matcher->state = 3;
         matcher->error = 1;
-        if (Spellm_Abort(matcher->handle) != 0) {
+        if (Spellm_MatchReset(matcher->handle) != 0) {
             matcher->state = 4;
             matcher->error = 6;
             ret = 0;

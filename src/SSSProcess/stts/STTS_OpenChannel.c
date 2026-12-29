@@ -42,7 +42,7 @@ static inline int STTS_CreateChannel(struct Stts **out, struct SttsEngine *engin
             stts->f28 = 0;
             stts->f32 = 0;
             stts->mutex = 0;
-            SttsText_Load("", stts->f556);
+            SttsText_Load("", &stts->phonemeMap);
             stts->engine = engine;
             if (SttsConfig_Create(&stts->config, engine->configMgr, engine->decoders) != 0
                 || dynstring_init(&stts->str) != 0)
@@ -111,7 +111,7 @@ int STTS_OpenChannel(const char *name, struct SttsEngine *engine, struct Stts **
             if (SttsConfig_GetPitch((*out)->config, &pitch, 50, 200, 100) == 0)
                 STTS_SetPitchInRange(*out, pitch, 50, 200, "svox4");
             if (SttsConfig_GetPhonemeMapFile((*out)->config, (*out)->str) == 0) {
-                if (SttsText_Load((*out)->str->text, (*out)->f556) != 0) {
+                if (SttsText_Load((*out)->str->text, &(*out)->phonemeMap) != 0) {
                     StarRec_PAL_printf("STTS Warning: ");
                     StarRec_PAL_printf("Could not load Pho_Map!");
                     StarRec_PAL_printf("\n");

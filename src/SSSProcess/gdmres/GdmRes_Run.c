@@ -4,7 +4,7 @@
 int GdmRes_Run(struct GdmRes *res) __asm__("FUN_080a5c1c");
 int GdmRes_FetchOp(struct GdmRes *res, unsigned long *op) __asm__("FUN_080a4e98");
 void GdmRes_NewCall(struct GdmRes *res) __asm__("FUN_080a5aa0");
-struct GdmResValue *GdmRes_NewInts(struct GdmRes *res, int len) __asm__("FUN_080a70d8");
+struct GdmResValue *GdmRes_CreateTemp(struct GdmRes *res, int len) __asm__("FUN_080a70d8");
 struct GdmResValue *GdmRes_TopRef(struct GdmRes *res, int no) __asm__("FUN_080a7ace");
 
 static inline int isActive(struct GdmRes *res, int id)
@@ -707,7 +707,7 @@ int GdmRes_Run(struct GdmRes *res)
             n = GdmRes_PopInt(res);
             if (res->error != 0)
                 return 0;
-            b.ref = GdmRes_NewInts(res, n);
+            b.ref = GdmRes_CreateTemp(res, n);
             if (res->error != 0)
                 return 0;
             GdmRes_PushRef(res, b.ref);

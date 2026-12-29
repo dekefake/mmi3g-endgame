@@ -5,7 +5,6 @@ void *memset(void *p, int c, unsigned int size);
 int SttsOption_Match(const char *name, const char **pos) __asm__("FUN_080ddaa4");
 int STTS_GetSampleRate(struct Stts *stts, int *value) __asm__("FUN_080dde58");
 int STTS_GetSampleSize(struct Stts *stts, int *value) __asm__("FUN_080dde72");
-int STTS_ListLanguages(struct SttsEngine *engine, char *langs, int size) __asm__("FUN_080ddf08");
 
 int STTS_GetOptions(struct SttsEngine *engine, struct Stts *stts, char *text, int size)
 {

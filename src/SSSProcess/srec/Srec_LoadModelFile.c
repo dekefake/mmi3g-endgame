@@ -6,7 +6,7 @@ char *StarRec_PAL_strcpy(char *to, const char *from);
 char *StarRec_PAL_strcat(char *to, const char *from);
 void StarRec_PAL_UnmapFile(void **file, int *size);
 int ident_get(void *ident, const char *name, void *value, int *size);
-int ModelParams_Load(void *data, const char *name, void *ident,
+int HwDsr_ReadArdFile(void *data, const char *name, void *ident,
                      struct StarRec **params) __asm__("FUN_080ff0cc");
 unsigned short PNet_Create(struct Srec *srec, struct PNet **handle, int size) __asm__("FUN_08107ec0");
 
@@ -19,14 +19,14 @@ int Srec_LoadModelFile(struct Srec *srec, const char *name, int mapped)
     if (!name || !StarRec_PAL_strlen(name)) {
         name = "";
     } else if (!mapped) {
-        error = ModelParams_Load(0, name, srec->ident, &srec->modelParams);
+        error = HwDsr_ReadArdFile(0, name, srec->ident, &srec->modelParams);
     } else {
         void *file = 0;
         int length = 0;
         void *data = 0;
 
         if (!Srec_MapFile(&file, name, &length, &data)) {
-            error = ModelParams_Load(data, (const char *)length, srec->ident, &srec->modelParams);
+            error = HwDsr_ReadArdFile(data, (const char *)length, srec->ident, &srec->modelParams);
             StarRec_PAL_UnmapFile(&file, &length);
         }
     }

@@ -55,7 +55,7 @@ int STTS_OpenVoice(const char *name, struct SttsEngine *engine, struct Stts *stt
                 if (SttsConfig_GetPitch(stts->config, &pitch, 50, 200, 100) == 0)
                     STTS_SetPitchInRange(stts, pitch, 50, 200, "svox4");
                 if (SttsConfig_GetPhonemeMapFile(stts->config, stts->str) == 0) {
-                    if (SttsText_Load(stts->str->text, stts->f556) != 0) {
+                    if (SttsText_Load(stts->str->text, &stts->phonemeMap) != 0) {
                         StarRec_PAL_printf("STTS Warning: ");
                         StarRec_PAL_printf("Could not load Pho_Map!");
                         StarRec_PAL_printf("\n");

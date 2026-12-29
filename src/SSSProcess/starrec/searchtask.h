@@ -19,7 +19,8 @@ int SearchTask_Create(struct SearchTask **out, int count) __asm__("FUN_080b2140"
 int SearchTask_Clear(struct SearchTask *task) __asm__("FUN_080b21b0");
 void Chart_TakeError(int *error, int *code) __asm__("FUN_080b21d8");
 int SearchTask_LoadGrammar(int *data, int size, struct SearchTask *task, void *f136, int f140,
-                           const char *(*text)(struct Srec *srec, int index), struct Srec *srec) __asm__("FUN_080b2224");
+                           const char *(*text)(struct Srec *srec, int index),
+    struct Srec *srec) __asm__("FUN_080b2224");
 int SearchTask_MarkRecords(struct SearchTask *task, int count, const int *records) __asm__("FUN_080b2328");
 int SearchTask_Run(struct SearchTask *task, int count, int *symbols, int *f12, int *f16, int *scores,
                    struct ChartResult **result, unsigned short index) __asm__("FUN_080b239c");

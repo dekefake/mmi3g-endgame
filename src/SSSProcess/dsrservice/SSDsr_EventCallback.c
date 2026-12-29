@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "dsrservice.h"
 
-int SSDSR_SetRecogFinished(struct SSDsr *dsr, int finished) __asm__("FUN_080e6580");
 void SSDsr_EventCallback(int handle, int type, struct DsrFrame *frame, struct SSDsr *dsr) __asm__("FUN_080e946c");
 
 void SSDsr_EventCallback(int handle, int type, struct DsrFrame *frame, struct SSDsr *arg)
@@ -22,31 +21,31 @@ void SSDsr_EventCallback(int handle, int type, struct DsrFrame *frame, struct SS
     } else {
         switch (frame->type) {
         case 1:
-            if (SSDsr_SendDetected(dsr) != 1)
+            if (SSDsr_SendSpeechDetectedEvent2Router(dsr) != 1)
                 CDispatcher_SendError2Router(dsr->router,
                     "ERROR: DsrRecogCallback(), SSDsr_SendSpeechDetectedEvent2Router() failed");
             dsr->event = frame->type;
             break;
         case 11:
-            if (SSDsr_SendConfirmed(dsr) != 1)
+            if (SSDsr_SendSpeechConfirmedEvent2Router(dsr) != 1)
                 CDispatcher_SendError2Router(dsr->router,
                     "ERROR: DsrRecogCallback(), SSDsr_SendSpeechConfirmedEvent2Router() failed");
             dsr->event = frame->type;
             break;
         case 2:
-            if (SSDSR_SetRecogFinished(dsr, 1) != 0)
+            if (SSDSR_SetRecogFinished(dsr, 1, frame) != 0)
                 CDispatcher_SendError2Router(dsr->router, "ERROR: DsrRecogCallback(), SSDSR_SetRecogFinished() failed");
             dsr->eventValue = frame->f2;
             break;
         case 8:
-            if (SSDSR_SetRecogFinished(dsr, 1) != 0)
+            if (SSDSR_SetRecogFinished(dsr, 1, frame) != 0)
                 CDispatcher_SendError2Router(dsr->router, "ERROR: DsrRecogCallback(), SSDSR_SetRecogFinished() failed");
             dsr->eventValue = frame->f2;
             if (SSDsr_SetErrorMsg(dsr, "DSR Error: DSR initial timeout", 0) != 1)
                 CDispatcher_SendError2Router(dsr->router, "ERROR: DsrRecogCallback(), SSDsr_SetErrorMsg() failed");
             break;
         case 9:
-            if (SSDSR_SetRecogFinished(dsr, 1) != 0)
+            if (SSDSR_SetRecogFinished(dsr, 1, frame) != 0)
                 CDispatcher_SendError2Router(dsr->router, "ERROR: DsrRecogCallback(), SSDSR_SetRecogFinished() failed");
             dsr->eventValue = frame->f2;
             if (SSDsr_SetErrorMsg(dsr, "DSR Error: DSR max timeout", 0) != 1)

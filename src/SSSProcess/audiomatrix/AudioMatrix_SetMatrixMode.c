@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "../audiomatrix.h"
+#include "audiomatrix.h"
 
 int StarRec_PAL_SemaWait(void *s);
 int StarRec_PAL_SemaSignal(void *s);

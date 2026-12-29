@@ -29,7 +29,7 @@ int DSR_GetRecogResult(struct SSDsr *dsr)
                     return DSR_ERROR;
                 }
             } else {
-                if (dsr->f200[1] == 0 && SSDsr_SetTimer(dsr, SSDsr_ResultTimeout, dsr) != 0) {
+                if (dsr->f200[1] == 0 && SSDsr_SetTimer(dsr, SSDSR_GetRecogResultTimeout_cb, dsr) != 0) {
                     if (SSDsr_SetErrorMsg(dsr, "Error: Can not set audio input timeout callback.", 0) != 1)
                         CDispatcher_SendError2Router(dsr->router, "DSR_GetRecogResult: SSDsr_SetErrorMsg() failed");
                     StarRec_PAL_MutexSignal(dsr->lock);

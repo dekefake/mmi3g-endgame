@@ -90,7 +90,8 @@ int sAmxSvcComp_CbGetVersion(void *data, void *message) __asm__("FUN_0806e65c");
 int AudioMatrix_GetMatrixModeState(void *matrix, const char *name, unsigned int *option) __asm__("FUN_080f6d4c");
 int AudioMatrix_CheckMatrixModeOverlap(void *matrix, const char *name) __asm__("FUN_080f6eac");
 int AudioMatrix_SetMatrixMode(void *matrix, const char *name, unsigned int option) __asm__("FUN_080f6fbc");
-int AudioMatrix_SetTrace(void *matrix, struct GCFListFV *channels, int period, AmxTraceFn trace) __asm__("FUN_080f77ac");
+int AudioMatrix_SetTrace(void *matrix, struct GCFListFV *channels, int period,
+    AmxTraceFn trace) __asm__("FUN_080f77ac");
 int AudioMatrix_AddInputChannel(void *matrix, const char *name, void **channel) __asm__("FUN_080f63f8");
 int AudioMatrix_RemoveInputChannel(void *matrix, void *channel) __asm__("FUN_080f656c");
 int AudioMatrix_AddOutputChannel(void *matrix, const char *name, int depth, void **channel) __asm__("FUN_080f66d8");

@@ -96,7 +96,7 @@ int SAIP_Init(struct Saip **out, void *cdispatcher, void *configMgr, struct Saip
                                                   SAIP_GetSSEParamCB, saip) != 0) {
             SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_GetSSEParam) failed.");
             ret = 1;
-        } else if (CDispatcher_AddCtrlMsgListener(cdispatcher, module->name, 12, SAIP_PreSetModeCB, saip) != 0) {
+        } else if (CDispatcher_AddCtrlMsgListener(cdispatcher, module->name, 12, PreSetModeCB, saip) != 0) {
             SAIP_SendError(saip, "SAIP_Init(): CDispatcher_AddSvcCall(SAIP_StopDebug) failed.");
             ret = 1;
         }

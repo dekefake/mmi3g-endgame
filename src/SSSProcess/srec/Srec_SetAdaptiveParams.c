@@ -4,7 +4,7 @@
 int StarRec_PAL_strcmp(const char *a, const char *b);
 char *StarRec_PAL_strcpy(char *to, const char *from);
 int ident_get(void *ident, const char *name, int *value, int *size);
-void EncoderWbe11_1588(struct Segmenter *search, int f4, int f8, int f12) __asm__("FUN_080b265c");
+void seg_SetAdaptiveParams(struct Segmenter *search, int f4, int f8, int f12) __asm__("FUN_080b265c");
 
 int Srec_SetAdaptiveParams(struct Srec *srec, const unsigned char *data)
 {
@@ -24,7 +24,7 @@ int Srec_SetAdaptiveParams(struct Srec *srec, const unsigned char *data)
     result = 11;
     if (StarRec_PAL_strcmp(saved->magic,
                            header.magic) == 0 && saved->magic[32] == header.magic[32] && saved->version == header.version && saved->format == header.format && saved->checksum == header.checksum && saved->size == header.size) {
-        EncoderWbe11_1588(srec->search, in->f60, in->f56, in->f64);
+        seg_SetAdaptiveParams(srec->search, in->f60, in->f56, in->f64);
         srec->event.count = in->f68;
         srec->noise->count = in->f72;
         NoiseModel_SetMean(srec->noise, (const int *)(in + 1));

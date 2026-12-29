@@ -3,7 +3,7 @@
 
 int GCFStruct_AppendIdentFV(void *msg, const char *name, const char *value);
 int SSDsr_GetStarRecParam(struct SSDsr *dsr, const char *name, char **value) __asm__("FUN_080eb3fc");
-int SSDsr_SetVersionListsInRespGCFStruct(struct SSDsr *dsr, void *response, const char *version, const char *info)
+int SSDsr_SetVersionStrListsInRespGCFStruct(struct SSDsr *dsr, void *response, const char *version, const char *info)
     __asm__("FUN_080edc90");
 int DSR_GetVersion(struct SSDsr *handle, struct DsrMessage *msg) __asm__("FUN_080ee0cc");
 
@@ -105,7 +105,7 @@ int DSR_GetVersion(struct SSDsr *handle, struct DsrMessage *msg)
             CDispatcher_SendError2Router(dsr->router, "DSR_GetVersion: Can not create response header");
             ret = 1;
         } else if (SSDsr_GetVersion(dsr, &version, &info) != 0) {
-            if (SSDsr_SetVersionListsInRespGCFStruct(dsr, response, version, info) != 0) {
+            if (SSDsr_SetVersionStrListsInRespGCFStruct(dsr, response, version, info) != 0) {
                 CDispatcher_SendError2Router(dsr->router,
                     "DSR_GetVersion: Can not create response message parameter def_version_list");
                 ret = 1;
@@ -115,7 +115,7 @@ int DSR_GetVersion(struct SSDsr *handle, struct DsrMessage *msg)
                 ret = 1;
             }
         } else {
-            if (SSDsr_SetVersionListsInRespGCFStruct(dsr, response, version, info) != 0) {
+            if (SSDsr_SetVersionStrListsInRespGCFStruct(dsr, response, version, info) != 0) {
                 CDispatcher_SendError2Router(dsr->router,
                     "DSR_GetVersion: Can not create response message parameter def_version_list");
                 ret = 1;

@@ -28,7 +28,7 @@ void *SaopWorkerThread(void *arg)
                     if (chain == 0)
                         CDispatcher_SendError2Router(comp->cdispatcher,
                                                      "SaopWorkerThread(): invalid saop_core_handle found.");
-                    else if (SaopChain_ProcessPackage(chain, 4, 0, 0) != 0)
+                    else if (saopCoreProcessAMXStreamPackage(chain, 4, 0, 0) != 0)
                         CDispatcher_SendError2Router(comp->cdispatcher,
                                                      "SaopWorkerThread(): "
                                                          "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_ABORT) "
@@ -63,7 +63,7 @@ void *SaopWorkerThread(void *arg)
                                 "SaopWorkerThread(): AMX_ReleaseMsgBuffer for AMX_CTRL_MSG_STD/AMX_CTRL_MSG_HANDSFREE "
                                 "failed.");
                     } else {
-                        r = SaopChain_ProcessPackage(chain, type, msg, size);
+                        r = saopCoreProcessAMXStreamPackage(chain, type, msg, size);
                         if (r == 0)
                             warned = 0;
                         else if (r == 4) {
@@ -111,7 +111,7 @@ void *SaopWorkerThread(void *arg)
                                                          "SaopWorkerThread(): AMX_ReleaseMsgBuffer for "
                                                              "AMX_CTRL_MSG_START failed");
                     } else {
-                        r = SaopChain_ProcessPackage(chain, type, msg, size);
+                        r = saopCoreProcessAMXStreamPackage(chain, type, msg, size);
                         if (r != 0) {
                             if (r == 4)
                                 CDispatcher_SendInfo2Router(comp->cdispatcher,
@@ -142,7 +142,7 @@ void *SaopWorkerThread(void *arg)
                                                      "SaopWorkerThread(): AMX_ReleaseMsgBuffer for AMX_CTRL_MSG_ABORT "
                                                          "failed");
                 } else {
-                    r = SaopChain_ProcessPackage(chain, type, msg, size);
+                    r = saopCoreProcessAMXStreamPackage(chain, type, msg, size);
                     if (r != 0) {
                         if (r == 4)
                             CDispatcher_SendInfo2Router(comp->cdispatcher,
@@ -178,7 +178,7 @@ void *SaopWorkerThread(void *arg)
                                                          "SaopWorkerThread(): AMX_ReleaseMsgBuffer for "
                                                              "AMX_CTRL_MSG_END failed");
                     } else {
-                        r = SaopChain_ProcessPackage(chain, type, msg, size);
+                        r = saopCoreProcessAMXStreamPackage(chain, type, msg, size);
                         if (r != 0) {
                             if (r == 4)
                                 CDispatcher_SendInfo2Router(comp->cdispatcher,
@@ -220,7 +220,7 @@ void *SaopWorkerThread(void *arg)
                 else if (chain == 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
                                                  "SaopWorkerThread(): invalid saop_core_handle found.");
-                else if (SaopChain_ProcessPackage(chain, type, msg, size) != 0)
+                else if (saopCoreProcessAMXStreamPackage(chain, type, msg, size) != 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
                                                  "SaopWorkerThread(): "
                                                      "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_PAUSE_START) "
@@ -236,7 +236,7 @@ void *SaopWorkerThread(void *arg)
                 else if (chain == 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
                                                  "SaopWorkerThread(): invalid saop_core_handle found.");
-                else if (SaopChain_ProcessPackage(chain, type, msg, size) != 0)
+                else if (saopCoreProcessAMXStreamPackage(chain, type, msg, size) != 0)
                     CDispatcher_SendError2Router(comp->cdispatcher,
                                                  "SaopWorkerThread(): "
                                                      "saopCoreProcessAMXStreamPackage(AMX_CTRL_MSG_PAUSE_END) failed.");

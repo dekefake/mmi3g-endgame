@@ -207,8 +207,8 @@ int Recorder_Init(struct sRecorder **handle, void *cdispatcher, void *configMgr,
     __asm__("FUN_0808cdb0");
 int Recorder_DeInit(struct sRecorder **handle) __asm__("FUN_0808c988");
 
-int SS_GetMemoPath(void *cdispatcher, const char *key, const char *def, char **path) __asm__("FUN_0806d624");
-int AmxSvcComp_SetMatrixNodeByName(void *matrix, const char *input, const char *output,
+int SS_GetFilePath(void *cdispatcher, const char *key, const char *def, char **path) __asm__("FUN_0806d624");
+int AmxSvcComp_SetMatrixNode(void *matrix, const char *input, const char *output,
                                    int off) __asm__("FUN_0806fbf4");
 int AmxSvcComp_AddOutputChannel(void *matrix, const char *name, int depth, struct sRecorderAmx **amx)
     __asm__("FUN_0806fa5c");

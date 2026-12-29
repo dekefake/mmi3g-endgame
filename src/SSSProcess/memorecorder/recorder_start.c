@@ -113,7 +113,7 @@ static inline int sRecorder_FileNamesCreate(struct sRecorder *rec)
         ret = 7;
     } else {
         if (rec->memoFilePath == 0) {
-            if (SS_GetMemoPath(rec->cdispatcher, "memo_dirname", "", &rec->memoFilePath) != 1) {
+            if (SS_GetFilePath(rec->cdispatcher, "memo_dirname", "", &rec->memoFilePath) != 1) {
                 CDC_ThrowMsg(rec->cdispatcher, "sRecorder_FileNamesCreate(): SS_GetMemoPath() failed.",
                     "sss/SW/memorecorder/recorder.c", 6347, 1, 1);
                 ret = 7;

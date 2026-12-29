@@ -23,7 +23,7 @@ int ConfigMgr_GetValueIntegerElemDef(void *mgr, const char *prefix, const char *
 int CDispatcher_AddCallMsgListener(void *cdispatcher, const char *svc, const char *name, const char *in,
                                    const char *out, int (*fn)(void *data, void *message), void *data);
 int CDispatcher_AddCtrlMsgListener(void *cdispatcher, const char *svc, int type, int (*fn)(int a0, int a1), void *data);
-int Prompt_778(int a0, int a1) __asm__("FUN_0806e8b0");
+int sAmxSvcComp_CbCtrlReset(int a0, int a1) __asm__("FUN_0806e8b0");
 int AudioMatrix_Create(struct AmxSvcComp *comp, struct AmxModeData *modes, int poolSize, int incSize,
                        int depth) __asm__("FUN_080f627c");
 int AudioMatrix_StartMatrix(void *matrix) __asm__("FUN_080f6c60");
@@ -589,7 +589,7 @@ static inline int sAmxSvcComp_RegisterSvcCtrlCbs(struct AmxSvcComp *comp)
 {
     int ret = 0;
 
-    if (CDispatcher_AddCtrlMsgListener(comp->cdispatcher, comp->module->name, 12, Prompt_778, comp) != 0) {
+    if (CDispatcher_AddCtrlMsgListener(comp->cdispatcher, comp->module->name, 12, sAmxSvcComp_CbCtrlReset, comp) != 0) {
         CDispatcher_SendError2Router(comp->cdispatcher,
             "sAmxSvcComp_RegisterSvcCtrlCbs(): CDispatcher_AddSvcCtrlCb() failed.");
         ret = 1;
