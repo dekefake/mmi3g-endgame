@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSPHInfotainmentRecorderRequestEvent=0x0917f934 _GLOBAL__I_typeOfCSPHInfotainmentRecorderRequestEvent=0x0917f918 _Z41__static_initialization_and_destruction_0ii=0x0917f880 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSPHInfotainmentRecorderRequestEvent=0x09d80b54 typeOfCSPHInfotainmentRecorderRequestEvent=0x09d80b60 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSPHInfotainmentRecorderRequestEvent[] __asm__("s_099d6990");
+CHBEventCreator createCSPHInfotainmentRecorderRequestEvent __asm__("FUN_0917f848");
+
+CHBEventType typeOfCSPHInfotainmentRecorderRequestEvent(nameOfCSPHInfotainmentRecorderRequestEvent);
+CHBSerializationID idOfCSPHInfotainmentRecorderRequestEvent(nameOfCSPHInfotainmentRecorderRequestEvent, createCSPHInfotainmentRecorderRequestEvent);

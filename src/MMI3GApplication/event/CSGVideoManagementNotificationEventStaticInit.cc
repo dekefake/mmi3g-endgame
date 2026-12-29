@@ -1,0 +1,7 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSGVideoManagementNotificationEvent=0x0847eb64 _GLOBAL__I_typeOfCSGVideoManagementNotificationEvent=0x0847eb48 _Z41__static_initialization_and_destruction_0ii=0x0847eae4 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 typeOfCSGVideoManagementNotificationEvent=0x09cdc974 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSGVideoManagementNotificationEvent[] __asm__("s_0951e564");
+
+CHBEventType typeOfCSGVideoManagementNotificationEvent(nameOfCSGVideoManagementNotificationEvent);

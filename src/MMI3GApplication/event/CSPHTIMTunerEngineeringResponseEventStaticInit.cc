@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSPHTIMTunerEngineeringResponseEvent=0x091bb96c _GLOBAL__I_typeOfCSPHTIMTunerEngineeringResponseEvent=0x091bb950 _Z41__static_initialization_and_destruction_0ii=0x091bb8b8 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSPHTIMTunerEngineeringResponseEvent=0x09d81308 typeOfCSPHTIMTunerEngineeringResponseEvent=0x09d81314 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSPHTIMTunerEngineeringResponseEvent[] __asm__("s_099da5ec");
+CHBEventCreator createCSPHTIMTunerEngineeringResponseEvent __asm__("FUN_091bb880");
+
+CHBEventType typeOfCSPHTIMTunerEngineeringResponseEvent(nameOfCSPHTIMTunerEngineeringResponseEvent);
+CHBSerializationID idOfCSPHTIMTunerEngineeringResponseEvent(nameOfCSPHTIMTunerEngineeringResponseEvent, createCSPHTIMTunerEngineeringResponseEvent);

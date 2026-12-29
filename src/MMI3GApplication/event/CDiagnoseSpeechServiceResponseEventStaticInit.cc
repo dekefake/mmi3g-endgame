@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCDiagnoseSpeechServiceResponseEvent=0x0908878c _GLOBAL__I_typeOfCDiagnoseSpeechServiceResponseEvent=0x09088770 _Z41__static_initialization_and_destruction_0ii=0x090886d8 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCDiagnoseSpeechServiceResponseEvent=0x09d7e544 typeOfCDiagnoseSpeechServiceResponseEvent=0x09d7e550 */
+#include "CHBEventType.h"
+
+extern const char nameOfCDiagnoseSpeechServiceResponseEvent[] __asm__("s_0998f10c");
+CHBEventCreator createCDiagnoseSpeechServiceResponseEvent __asm__("FUN_090886a0");
+
+CHBEventType typeOfCDiagnoseSpeechServiceResponseEvent(nameOfCDiagnoseSpeechServiceResponseEvent);
+CHBSerializationID idOfCDiagnoseSpeechServiceResponseEvent(nameOfCDiagnoseSpeechServiceResponseEvent, createCDiagnoseSpeechServiceResponseEvent);

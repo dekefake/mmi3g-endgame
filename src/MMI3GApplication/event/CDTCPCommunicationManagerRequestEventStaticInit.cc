@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCDTCPCommunicationManagerRequestEvent=0x0908021c _GLOBAL__I_typeOfCDTCPCommunicationManagerRequestEvent=0x09080200 _Z41__static_initialization_and_destruction_0ii=0x09080168 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCDTCPCommunicationManagerRequestEvent=0x09d7e404 typeOfCDTCPCommunicationManagerRequestEvent=0x09d7e410 */
+#include "CHBEventType.h"
+
+extern const char nameOfCDTCPCommunicationManagerRequestEvent[] __asm__("s_0998e674");
+CHBEventCreator createCDTCPCommunicationManagerRequestEvent __asm__("FUN_09080130");
+
+CHBEventType typeOfCDTCPCommunicationManagerRequestEvent(nameOfCDTCPCommunicationManagerRequestEvent);
+CHBSerializationID idOfCDTCPCommunicationManagerRequestEvent(nameOfCDTCPCommunicationManagerRequestEvent, createCDTCPCommunicationManagerRequestEvent);

@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSGObjectAccessDeviceResponseEvent=0x084ca7a0 _GLOBAL__I_typeOfCSGObjectAccessDeviceResponseEvent=0x084ca784 _Z41__static_initialization_and_destruction_0ii=0x084ca6ec _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSGObjectAccessDeviceResponseEvent=0x09cde9ac typeOfCSGObjectAccessDeviceResponseEvent=0x09cde9b8 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSGObjectAccessDeviceResponseEvent[] __asm__("s_0953c498");
+CHBEventCreator createCSGObjectAccessDeviceResponseEvent __asm__("FUN_084ca6b4");
+
+CHBEventType typeOfCSGObjectAccessDeviceResponseEvent(nameOfCSGObjectAccessDeviceResponseEvent);
+CHBSerializationID idOfCSGObjectAccessDeviceResponseEvent(nameOfCSGObjectAccessDeviceResponseEvent, createCSGObjectAccessDeviceResponseEvent);

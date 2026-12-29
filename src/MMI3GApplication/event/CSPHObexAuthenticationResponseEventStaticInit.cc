@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSPHObexAuthenticationResponseEvent=0x09197e34 _GLOBAL__I_typeOfCSPHObexAuthenticationResponseEvent=0x09197e18 _Z41__static_initialization_and_destruction_0ii=0x09197d80 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSPHObexAuthenticationResponseEvent=0x09d80edc typeOfCSPHObexAuthenticationResponseEvent=0x09d80ee8 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSPHObexAuthenticationResponseEvent[] __asm__("s_099d8300");
+CHBEventCreator createCSPHObexAuthenticationResponseEvent __asm__("FUN_09197d08");
+
+CHBEventType typeOfCSPHObexAuthenticationResponseEvent(nameOfCSPHObexAuthenticationResponseEvent);
+CHBSerializationID idOfCSPHObexAuthenticationResponseEvent(nameOfCSPHObexAuthenticationResponseEvent, createCSPHObexAuthenticationResponseEvent);

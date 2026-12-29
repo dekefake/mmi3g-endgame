@@ -3,13 +3,10 @@
 
 void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
 void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void eventInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_08084e20");
-void eventInfoFini(const CHBTraceInfo *info) __asm__("FUN_08084e30");
 
 extern const CHBTraceInfo traceVideoManagementDevCtrlTable0 __asm__("d_09cdbf14");
 extern const char nameVideoManagementDevCtrlTable0[] __asm__("s_095137f8");
-extern const CHBTraceInfo traceVideoManagementDevCtrlEvent0 __asm__("d_09cdbf68");
-extern const char nameVideoManagementDevCtrlEvent0[] __asm__("s_09514124");
+
 extern const CHBTraceInfo traceVideoWorker0 __asm__("d_09cdbf84");
 extern const char nameVideoWorker0[] __asm__("s_0951444c");
 extern const CHBTraceInfo traceVideoWorker1 __asm__("d_09cdbf78");
@@ -42,19 +39,6 @@ void staticInitVideoManagementDevCtrlTable(int initialize, int priority)
     g = priority == k && initialize == 0;
     if (int c = g)
         traceInfoFini(&traceVideoManagementDevCtrlTable0);
-}
-
-void staticInitVideoManagementDevCtrlEvent(int initialize, int priority) __asm__("FUN_0843058c");
-
-void staticInitVideoManagementDevCtrlEvent(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        eventInfoInit(&traceVideoManagementDevCtrlEvent0, nameVideoManagementDevCtrlEvent0);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        eventInfoFini(&traceVideoManagementDevCtrlEvent0);
 }
 
 void staticInitVideoWorker(int initialize, int priority) __asm__("FUN_08430a4c");

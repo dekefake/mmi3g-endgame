@@ -256,14 +256,7 @@ extern CHBTraceInfo driveCPDriveImplResponseDiagnosticInfoTrace __asm__("d_09ce2
 extern const char driveCPDriveImplResponseDiagnosticInfoName[] __asm__("s_09599f44");
 extern CHBTraceInfo driveCPDriveImplResponseDiscInfoTrace __asm__("d_09ce2778");
 extern const char driveCPDriveImplResponseDiscInfoName[] __asm__("s_09599f88");
-extern CHBEventType cDiagDVDCurrentRateEventEventType __asm__("d_09ce1dd0");
-extern const char cDiagDVDCurrentRateEventName[] __asm__("s_095937cc");
-extern CHBEventType cDiagDVDProgressEventEventType __asm__("d_09ce1dcc");
-extern const char cDiagDVDProgressEventName[] __asm__("s_095937e8");
-extern CHBEventType cDiagDVDFinalResultEventEventType __asm__("d_09ce1dc8");
-extern const char cDiagDVDFinalResultEventName[] __asm__("s_09593800");
-extern CHBEventType cDiagDVDWatchdogEventEventType __asm__("d_09ce1dc4");
-extern const char cDiagDVDWatchdogEventName[] __asm__("s_0959381c");
+
 extern CHBTraceInfo cPDiagnosisProcessDevEventTrace __asm__("d_09cf5bbc");
 extern const char cPDiagnosisProcessDevEventName[] __asm__("s_095d1c90");
 extern CHBTraceInfo cPDiagnosisProcessEventPPCTrace __asm__("d_09cf5bb0");
@@ -284,7 +277,7 @@ void initializeDiagdvdtestCDiagDVDTestExecuteJobConstructor(int initialize, int 
 void initializeDiagserImplCPDiagSerRequestStartTest(int initialize, int priority) __asm__("FUN_085e5ce8");
 void initializeDiagserWorkerReadCReadThread(int initialize, int priority) __asm__("FUN_085e6488");
 void initializeDriveCPDriveImplRequestInsert(int initialize, int priority) __asm__("FUN_085f0ec4");
-void initializeCDiagDVDCurrentRateEvent(int initialize, int priority) __asm__("FUN_085e17a8");
+
 void initializeCPDiagnosisProcessDevEvent(int initialize, int priority) __asm__("FUN_086f4228");
 
 void initializeNavigationCSPHNavAudiNG3ImplProcessEvent(int initialize, int priority)
@@ -785,26 +778,6 @@ void initializeDriveCPDriveImplRequestInsert(int initialize, int priority)
         destroy(driveCPDriveImplRequestEjectTrace);
     if (int now = priority == 0xffff && initialize == 0)
         destroy(driveCPDriveImplRequestInsertTrace);
-}
-
-void initializeCDiagDVDCurrentRateEvent(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDiagDVDCurrentRateEventEventType, cDiagDVDCurrentRateEventName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDiagDVDProgressEventEventType, cDiagDVDProgressEventName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDiagDVDFinalResultEventEventType, cDiagDVDFinalResultEventName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDiagDVDWatchdogEventEventType, cDiagDVDWatchdogEventName);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDiagDVDWatchdogEventEventType);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDiagDVDFinalResultEventEventType);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDiagDVDProgressEventEventType);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDiagDVDCurrentRateEventEventType);
 }
 
 void initializeCPDiagnosisProcessDevEvent(int initialize, int priority)
