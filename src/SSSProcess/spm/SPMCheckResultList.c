@@ -1,10 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spm.h"
 
-int SPMGetResultListPath(void *cdispatcher, const char *key, const char *name, void *session,
-                         char **path) __asm__("FUN_08078c64");
-int SPMCheckResultList(void *cdispatcher, const char *name, void *session, char **path) __asm__("FUN_08078d80");
-
 int SPMCheckResultList(void *cdispatcher, const char *name, void *session, char **path)
 {
     void *file = 0;

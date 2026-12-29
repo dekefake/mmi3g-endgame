@@ -1,0 +1,65 @@
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "scl.h"
+
+int SCLGetSMLPath(void *cdispatcher, struct SCL *file, char **path, char **encoding)
+{
+    int ret = 1;
+    char *name = 0;
+    char *file2 = 0;
+    int err = 0;
+    int crc = 0;
+    int len = 0;
+    int res = 0;
+
+    if (cdispatcher == 0 || file == 0 || path == 0 || encoding == 0) {
+        ret = 0;
+    } else if (file->mode == 1) {
+        err = SPMSCLBuffElemGetSMLFileEncoding(file->scl, encoding);
+        if (err != 1)
+            ret = 0;
+        else if (SPMSCLBuffElemGetSMLFileName(file->scl, &name) != 1)
+            ret = 0;
+    } else if ((res = StarRec_BStrFindBlock(file->bstr, 0x534d4c20, &len)) != 0) {
+        ret = 0;
+    } else {
+        if (file->version > 2 && StarRec_BStrReadInt32(file->bstr, &crc) != 0)
+            ret = 0;
+        if (ret == 1) {
+            if (StarRec_BStrStrLen(file->bstr, &len) != 0)
+                ret = 0;
+            else if ((name = internStarRec_PAL_calloc(len + 1, 1)) == 0 || (err = StarRec_BStrReadString8(file->bstr,
+                                                                                                          name)) != 0)
+                ret = 0;
+            else if (file->version > 2)
+                ret = StarRec_Crc32Calc(name, len) == crc;
+        }
+        if (ret == 1) {
+            if (file->version > 2 && StarRec_BStrReadInt32(file->bstr, &crc) != 0)
+                ret = 0;
+            if (ret == 1) {
+                if (StarRec_BStrStrLen(file->bstr, &len) != 0) {
+                    ret = 0;
+                } else if ((*encoding = internStarRec_PAL_calloc(len + 1, 1)) == 0) {
+                    ret = 0;
+                } else if (StarRec_BStrReadString8(file->bstr, *encoding) != 0) {
+                    internStarRec_PAL_free(*path);
+                    *path = 0;
+                    ret = 0;
+                } else if (file->version > 2) {
+                    ret = StarRec_Crc32Calc(*encoding, len) == crc;
+                }
+            }
+        }
+    }
+    if (path != 0 && ret == 1 && cdispatcher != 0) {
+        if ((err = SPMGetPath(cdispatcher, "matchlist_dirname", name, &file2)) != 1)
+            ret = 0;
+        else
+            *path = file2;
+    }
+    if (name != 0 && file != 0 && file->mode == 0) {
+        internStarRec_PAL_free(name);
+        name = 0;
+    }
+    return ret;
+}

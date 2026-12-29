@@ -3,8 +3,6 @@
 
 typedef _Bool bool;
 
-struct Tracer;
-
 int ConfigMgr_GetValueIntegerElemDef(void *config, const char *section, const char *key, int index, int min, int max,
                                      int def, int *value);
 int ConfigMgr_GetValueStringDef(void *config, const char *section, const char *key, const char *def,
@@ -25,12 +23,6 @@ void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned size);
 void *internStarRec_PAL_malloc(unsigned size);
 int dynstring_init(char ***str);
 int dynstring_deInit(char ***str);
-int SCLList_Create(void **lists, int size) __asm__("FUN_08083d8c");
-void *SPMConvert_Create(int queueSize, void *lists, void *cdispatcher, struct Tracer *tracer, void *traceMutex,
-                        int conversionSwitch, int maxSuffix, int errorTolerance, int errorStrictness)
-    __asm__("FUN_08077d68");
-void *SPMMatch_Create(int queueSize, void *lists, void *cdispatcher, struct Tracer *tracer, void *traceMutex,
-                      int maxListAlloc) __asm__("FUN_08080de8");
 int SPM_DeInit(struct SPM **instance) __asm__("FUN_08074b6c");
 int SPM_ConfigCB(void *data, struct GCFStruct *msg) __asm__("FUN_08071a44");
 int SPM_ConvertListCB(void *data, struct GCFStruct *msg) __asm__("FUN_08071dd4");
@@ -221,7 +213,7 @@ bool SPM_Init(struct SPM **instance, void *cdispatcher, void *config, struct SPM
             err = 1;
     }
     if (!err && spm != 0) {
-        if (SCLList_Create(&spm->lists, maxNoSCL) != 1) {
+        if (SPMSCLBuffInit(&spm->lists, maxNoSCL) != 1) {
             CDispatcher_SendError2Router(cdispatcher, "ERROR SPM_Init(): SPMSCLBuffInit() failed.");
             err = 1;
         } else if (dynstring_init(&spm->text) != 0) {
@@ -241,12 +233,12 @@ bool SPM_Init(struct SPM **instance, void *cdispatcher, void *config, struct SPM
             }
         }
         if (!err) {
-            if ((spm->converter = SPMConvert_Create(queueDepth, spm->lists, cdispatcher, spm->tracer, spm->traceMutex,
+            if ((spm->converter = SPMConvertInit(queueDepth, spm->lists, cdispatcher, spm->tracer, spm->traceMutex,
                 conversionSwitch, maxSuffix, errorTolerance, errorStrictness)) == 0) {
                 CDispatcher_SendError2Router(cdispatcher, "ERROR SPM_Init(): SPMConvertInit() failed.");
                 err = 1;
             } else {
-                if ((spm->matcher = SPMMatch_Create(queueDepth, spm->lists, cdispatcher, spm->tracer, spm->traceMutex,
+                if ((spm->matcher = SPMMatchInit(queueDepth, spm->lists, cdispatcher, spm->tracer, spm->traceMutex,
                     maxListAlloc)) == 0) {
                     CDispatcher_SendError2Router(cdispatcher, "ERROR SPM_Init(): SPMMatchInit() failed.");
                     err = 1;

@@ -2,7 +2,6 @@
 #include "msg.h"
 
 int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
-int SPMMsg_Free(struct SPMMsg **msg) __asm__("FUN_080811d4");
 
 int SPMMsg_Free(struct SPMMsg **msg)
 {

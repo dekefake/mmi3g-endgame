@@ -136,22 +136,22 @@ int SPM_GetVersionCB(void *data, struct GCFStruct *msg)
 
     if (spm == 0 || msg == 0) {
         ret = 1;
-    } else if (SPMCheck_GetState(spm->matcher) == 2) {
+    } else if (SPMMatchGetState(spm->matcher) == 2) {
         status = 2;
     } else if ((threadMsg = SPMMsg_Create(9)) == 0) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionCB(): ***ERROR*** create msg for thread failed");
         status = 6;
-    } else if (SPMInitResponse(&resp, msg) != 1) {
+    } else if (SPMMatchInitRespGCFStruct(&resp, msg) != 1) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionCB: SPMMatchInitRespGCFStruct() failed");
         status = 6;
-    } else if (SPMMsgAddGCFParam(threadMsg, "result_GCFStruct", resp) != 1) {
-        SPMFreeResponse(&resp);
+    } else if (SPMMsgAddGCFStructParam(threadMsg, "result_GCFStruct", resp) != 1) {
+        SPMMatchFreeRespGCFStruct(&resp);
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionCB: SPMMsgAddGCFStructParam() failed");
         status = 6;
-    } else if (MsgQueue_SendMsg(SPMMatch_GetQueue(spm->matcher), threadMsg, 0) != 0) {
+    } else if (MsgQueue_SendMsg(SPMMatchGetQueue(spm->matcher), threadMsg, 0) != 0) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionCB: could not send msg to the match thread");
         status = 6;
-    } else if (StarRec_PAL_SemaWait(SPMMatch_GetDoneSema(spm->matcher)) != 0) {
+    } else if (StarRec_PAL_SemaWait(SPMMatchGetDoneSema(spm->matcher)) != 0) {
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_GetVersionCB: StarRec_PAL_SemaWait() failed");
         status = 6;
         ret = 1;

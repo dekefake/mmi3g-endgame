@@ -21,7 +21,7 @@ int SPM_ConvertListAbortCB(void *data, struct GCFStruct *msg)
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListAbortCB: Invalid GCF message type");
         return 0;
     }
-    switch (SPMConvert_GetState(converter)) {
+    switch (SPMConvertGetState(converter)) {
     case 4:
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
             return 1;
@@ -33,13 +33,13 @@ int SPM_ConvertListAbortCB(void *data, struct GCFStruct *msg)
             return 1;
         break;
     case 2:
-        if (SPMConvert_SetAbortFlag(spm->converter, 1) != 1) {
+        if (SPMConvertSetAbortFlag(spm->converter, 1) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListAbortCB: SPMConvertSetAbortFlag() failed");
             if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
                 return 1;
             break;
         }
-        if (SPMConvert_SetAbort(spm->converter) != 1) {
+        if (SPMConvertSetAbort(spm->converter) != 1) {
             CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListAbortCB: SPMConvertSetAbort() failed");
             if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
                 return 1;
@@ -53,7 +53,7 @@ int SPM_ConvertListAbortCB(void *data, struct GCFStruct *msg)
                 return 0;
             return 1;
         }
-        if (SPMConvert_InitResponse(&resp, msg) != 1) {
+        if (SPMConvertInitRespGCFStruct(&resp, msg) != 1) {
             SPMMsg_Free(&threadMsg);
             CDispatcher_SendError2Router(spm->cdispatcher,
                 "SPM_ConvertListAbortCB: SPMConvertInitRespGCFStruct() failed");
@@ -61,15 +61,15 @@ int SPM_ConvertListAbortCB(void *data, struct GCFStruct *msg)
                 return 0;
             return 1;
         }
-        if (SPMMsgAddGCFParam(threadMsg, "result_GCFStruct", resp) != 1) {
+        if (SPMMsgAddGCFStructParam(threadMsg, "result_GCFStruct", resp) != 1) {
             SPMMsg_Free(&threadMsg);
             CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListAbortCB: SPMMsgAddGCFStructParam() failed");
-            SPMConvert_FreeResponse(&resp);
+            SPMConvertFreeRespGCFStruct(&resp);
             if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) == 1)
                 return 0;
             return 1;
         }
-        if (MsgQueue_SendMsg(SPMConvert_GetQueue(converter), threadMsg, 0) != 0) {
+        if (MsgQueue_SendMsg(SPMConvertGetQueue(converter), threadMsg, 0) != 0) {
             SPMMsg_Free(&threadMsg);
             CDispatcher_SendError2Router(spm->cdispatcher,
                 "SPM_ConvertListAbortCB(): ***ERROR*** could not send msg to the convert thread");
@@ -77,7 +77,7 @@ int SPM_ConvertListAbortCB(void *data, struct GCFStruct *msg)
                 return 0;
             return 1;
         }
-        if (StarRec_PAL_SemaWait(SPMConvert_GetDoneSema(spm->converter)) != 0) {
+        if (StarRec_PAL_SemaWait(SPMConvertGetDoneSema(spm->converter)) != 0) {
             CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConvertListAbortCB: StarRec_PAL_SemaWait() failed");
             return 1;
         }

@@ -1,12 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "convert.h"
 
-struct SCL;
-int StarRecSML_GetHeaderInformation(void *sml, int *version, int *entries, char **language,
-                                    char **encoding, char **region);
+struct SPMSCLBuffElem;
+int StarRecSML_GetHeaderInformation(void *sml, int *version, int *entries, char **encoding,
+                                    char **language, char **region);
 int StarRecSML_GetSeparator(void *sml, char *separator);
 int StarRec_IoFileInit(void **file, const char *name, int mode, int flags);
-int StarRec_IoFileClose(void **file);
 int StarRec_IoSeek(void *io, int off, int whence);
 int StarRec_IoTell(void *io, int *pos);
 int StarRec_BStrOpenEx(void **bstr, void *io, int mode, int tag, int version, int flags);
@@ -17,9 +16,6 @@ int StarRec_BStrWriteInt32(void *bstr, int value);
 int StarRec_BStrWriteInt8Array(void *bstr, const void *data, int size);
 int StarRec_BStrWriteString8(void *bstr, const char *str);
 int StarRec_BStrWriteChar(void *bstr, char c);
-int StarRec_Crc32Calc(const void *data, int size);
-int StarRec_PAL_strlen(const char *s);
-int SCLList_Append(void *list, struct SCL *scl) __asm__("FUN_0808401c");
 
 struct SPMMsg;
 int StarRec_IoFileCRCInit(void **file, const char *name, int mode, int flags);
@@ -44,41 +40,11 @@ int Spellm_BiCompressEntry(void *spellm, const char *entry, int flags, const voi
 int Spellm_SetParam(void *spellm, int param, int index, int value) __asm__("FUN_080d45d0");
 int Spellm_GetParam(void *spellm, int param, int *value) __asm__("FUN_080d4cfc");
 int Spellm_FreeOutput(char *data) __asm__("FUN_080d9790");
-int SPMConvert_BiCompressEntryError(struct SPMConverter *conv, int error, const char *entry) __asm__("FUN_080758d8");
-int SPMConvert_CheckNextLineError(struct SPMConverter *conv, int error, int *more) __asm__("FUN_080759f4");
-int SPMConvert_SetAbortFlag(struct SPMConverter *conv, int flag) __asm__("FUN_080758a8");
-int SetLanguage2SCL(struct SPMConverter *conv) __asm__("FUN_08075ac8");
-int SPMConvert_ResetAbort(struct SPMConverter *conv) __asm__("FUN_08075bd0");
-int SPMTrace_DeleteElem(struct SPMConverter *conv, const char *group, const char *name) __asm__("FUN_08075c2c");
-int SPMMsgGetStringParam(const char *name, struct SPMMsg *msg, char **str) __asm__("FUN_08081384");
-int SPMMsgGetIntParam(const char *name, struct SPMMsg *msg, int *value) __asm__("FUN_08081724");
-int SCLList_Delete(void *lists, const char *name) __asm__("FUN_080842a8");
-int ConverterConvert(struct SPMConverter *conv, struct SPMMsg *msg) __asm__("FUN_08076b94");
 
-int Spellm_GetDataInfo(const char *data, int *count, unsigned int *length) __asm__("FUN_080d27b8");
-int SPMTrace_AddElem(struct SPMConverter *conv, const char *group, const char *name, int size) __asm__("FUN_08075cb8");
-int SCL_Free(struct SCL **scl) __asm__("FUN_08083e00");
-int SCL_Create(struct SCL **out, const char *name) __asm__("FUN_080843ac");
-int SCL_SetData(struct SCL *scl, const char *data, int size) __asm__("FUN_08084480");
-int SCL_SetTitle(struct SCL *scl, const char *title) __asm__("FUN_08084500");
-int SCL_SetConvertColumn(struct SCL *scl, const char *column) __asm__("FUN_0808457c");
-int SCL_SetLanguage(struct SCL *scl, const char *language) __asm__("FUN_080845f8");
-int SCL_SetCountry(struct SCL *scl, const char *region) __asm__("FUN_08084674");
-int SCL_SetSeparator(struct SCL *scl, unsigned char separator) __asm__("FUN_080846ec");
-int SCL_SetEncoding(struct SCL *scl, const char *encoding) __asm__("FUN_0808470c");
-int SCL_SetF32(struct SCL *scl, int value) __asm__("FUN_08084788");
-int SCL_SetF20(struct SCL *scl, int value) __asm__("FUN_080847ac");
-int SCL_SetF24(struct SCL *scl, int value) __asm__("FUN_080847d0");
-int SCL_SetF28(struct SCL *scl, int value) __asm__("FUN_080844dc");
-int SCL_GetSize(struct SCL *scl, int *size) __asm__("FUN_08084a64");
-
-int StoreDBIDSCL(struct SPMConverter *conv, const char *name, const char *file, const char *title,
-                 const char *language, const char *data, int size) __asm__("FUN_08075d4c");
-int StoreSCL(struct SPMConverter *conv, const char *name, const char *file, const char *title,
-             const char *language, const char *data, int size) __asm__("FUN_080764e0");
+int Spellm_GetDataInfo(char *data, int *count, unsigned int *length) __asm__("FUN_080d27b8");
 
 static inline int StoreDBIDSCLBinStream(struct SPMConverter *conv, const char *name, const char *file,
-                                        const char *title, const char *language, const char *data, int size,
+                                        const char *title, const char *encoding, char *data, int size,
                                         unsigned int lines, int words)
 {
     int err = 0;
@@ -88,21 +54,21 @@ static inline int StoreDBIDSCLBinStream(struct SPMConverter *conv, const char *n
     void *bstr = 0;
     int entries = 0;
     int version = 0;
-    char *smlLanguage = 0;
+    char *smlEncoding = 0;
     char *region = 0;
-    char *encoding = 0;
+    char *language = 0;
     char separator = ';';
     int ret = 1;
     int n;
 
-    if (conv == 0 || name == 0 || language == 0 || data == 0 || file == 0 || size == 0 || title == 0 || words <= 0) {
+    if (conv == 0 || name == 0 || encoding == 0 || data == 0 || file == 0 || size == 0 || title == 0 || words <= 0) {
         ret = 6;
     } else if ((err = StarRec_IoFileInit(&io, file, 5, 0)) != 0) {
         if (dynstring_reset(conv->text) == 0
             && dynstring_append(conv->text, "StoreDBIDSCLBinStream(): StarRec_IoFileInit(%s) failed.\n", file) == 0)
-            CDispatcher_SendError2Router(conv->cdispatcher, conv->text->str);
+            CDispatcher_SendError2Router(conv->cdispatcher, *conv->text);
         ret = 6;
-    } else if (StarRecSML_GetHeaderInformation(conv->sml, &version, &entries, &smlLanguage, &encoding, &region) != 0) {
+    } else if (StarRecSML_GetHeaderInformation(conv->sml, &version, &entries, &smlEncoding, &language, &region) != 0) {
         CDispatcher_SendError2Router(conv->cdispatcher, "StoreDBIDSCLBinStream(): StarRecSML_GetHeaderInformation() failed");
         ret = 6;
     } else if (StarRecSML_GetSeparator(conv->sml, &separator) != 0) {
@@ -141,18 +107,6 @@ static inline int StoreDBIDSCLBinStream(struct SPMConverter *conv, const char *n
             }
         }
         if (ret == 1) {
-            if ((n = StarRec_PAL_strlen(language)) == 0) {
-                ret = 6;
-            } else {
-                n = StarRec_Crc32Calc(language, n);
-                if (StarRec_BStrWriteInt32(bstr, n) != 0) {
-                    ret = 6;
-                } else if (StarRec_BStrWriteString8(bstr, language) != 0) {
-                    ret = 6;
-                }
-            }
-        }
-        if (ret == 1) {
             if ((n = StarRec_PAL_strlen(encoding)) == 0) {
                 ret = 6;
             } else {
@@ -160,6 +114,18 @@ static inline int StoreDBIDSCLBinStream(struct SPMConverter *conv, const char *n
                 if (StarRec_BStrWriteInt32(bstr, n) != 0) {
                     ret = 6;
                 } else if (StarRec_BStrWriteString8(bstr, encoding) != 0) {
+                    ret = 6;
+                }
+            }
+        }
+        if (ret == 1) {
+            if ((n = StarRec_PAL_strlen(language)) == 0) {
+                ret = 6;
+            } else {
+                n = StarRec_Crc32Calc(language, n);
+                if (StarRec_BStrWriteInt32(bstr, n) != 0) {
+                    ret = 6;
+                } else if (StarRec_BStrWriteString8(bstr, language) != 0) {
                     ret = 6;
                 }
             }
@@ -244,7 +210,7 @@ static inline int StoreDBIDSCLBinStream(struct SPMConverter *conv, const char *n
             if (StarRec_IoSeek(io, 0, 2) != 0 || StarRec_IoTell(io, &pos) != 0) {
                 ret = 6;
             } else {
-                n = SPMTrace_AddElem(conv, "SCL_Persistent", name, pos);
+                n = SPMConvertTracerAddElem(conv, "SCL_Persistent", name, pos);
                 if (n == 4 || n == 5) {
                     ret = 5;
                     CDispatcher_SendError2Router(conv->cdispatcher, "StoreDBIDSCLBinStream(): tracer limits exceeded.");
@@ -262,74 +228,74 @@ static inline int StoreDBIDSCLBinStream(struct SPMConverter *conv, const char *n
 }
 
 int StoreDBIDSCL(struct SPMConverter *conv, const char *name, const char *file, const char *title,
-                 const char *language, const char *data, int size)
+                 const char *encoding, char *data, int size)
 {
     int err = 0;
     int ret = 1;
     int words = 0;
     unsigned int lines = 0;
     int bytes = 0;
-    struct SCL *scl = 0;
+    struct SPMSCLBuffElem *scl = 0;
     char separator = ';';
     int entries = 0;
     int version = 0;
-    char *smlLanguage = 0;
+    char *smlEncoding = 0;
     char *region = 0;
-    char *encoding = 0;
+    char *language = 0;
 
-    if (conv == 0 || name == 0 || language == 0 || data == 0 || size == 0 || title == 0 || file == 0
+    if (conv == 0 || name == 0 || encoding == 0 || data == 0 || size == 0 || title == 0 || file == 0
         || Spellm_GetDataInfo(data, &words, &lines) != 0) {
         ret = 6;
-    } else if (StarRecSML_GetHeaderInformation(conv->sml, &version, &entries, &smlLanguage, &encoding, &region) != 0) {
+    } else if (StarRecSML_GetHeaderInformation(conv->sml, &version, &entries, &smlEncoding, &language, &region) != 0) {
         CDispatcher_SendError2Router(conv->cdispatcher, "StoreSCLBinStream(): StarRecSML_GetHeaderInformation() failed");
         ret = 6;
     } else if (StarRecSML_GetSeparator(conv->sml, &separator) != 0) {
         CDispatcher_SendError2Router(conv->cdispatcher, "StoreSCLBinStream(): StarRecSML_GetSeparator() failed");
         ret = 6;
     } else if (conv->store != 2) {
-        ret = StoreDBIDSCLBinStream(conv, name, file, title, language, data, size, lines, words);
+        ret = StoreDBIDSCLBinStream(conv, name, file, title, encoding, data, size, lines, words);
     } else {
-        if (SCL_Create(&scl, name) != 1) {
+        if (SPMSCLBuffElemCreate(&scl, name) != 1) {
             ret = 6;
-        } else if (SCL_SetData(scl, data, size) != 1) {
+        } else if (SPMSCLBuffElemAddSCL(scl, data, size) != 1) {
             ret = 6;
-        } else if (SCL_SetF20(scl, conv->dbid) != 1) {
+        } else if (SPMSCLBuffElemAddDBIDSize(scl, conv->dbid) != 1) {
             ret = 6;
-        } else if (SCL_SetConvertColumn(scl, conv->convertColumn) != 1) {
+        } else if (SPMSCLBuffElemAddConvertColumn(scl, conv->convertColumn) != 1) {
             ret = 6;
-        } else if (SCL_SetF24(scl, words) != 1) {
+        } else if (SPMSCLBuffElemAddEntryCnt(scl, words) != 1) {
             ret = 6;
-        } else if (SCL_SetF32(scl, lines) != 1) {
+        } else if (SPMSCLBuffElemAddMaxStrLen(scl, lines) != 1) {
             ret = 6;
-        } else if (SCL_SetTitle(scl, title) != 1) {
+        } else if (SPMSCLBuffElemAddSMLFileName(scl, title) != 1) {
             ret = 6;
-        } else if (SCL_SetLanguage(scl, language) != 1) {
+        } else if (SPMSCLBuffElemAddSMLFileEncoding(scl, encoding) != 1) {
             ret = 6;
-        } else if (SCL_SetCountry(scl, region) != 1) {
+        } else if (SPMSCLBuffElemAddSMLCountry(scl, region) != 1) {
             ret = 6;
-        } else if (SCL_SetEncoding(scl, encoding) != 1) {
+        } else if (SPMSCLBuffElemAddSMLLanguage(scl, language) != 1) {
             ret = 6;
-        } else if (SCL_SetSeparator(scl, separator) != 1) {
+        } else if (SPMSCLBuffElemAddSMLSeparator(scl, separator) != 1) {
             ret = 6;
-        } else if (SCL_GetSize(scl, &bytes) != 1) {
+        } else if (SPMSCLBuffElemGetSize(scl, &bytes) != 1) {
             ret = 6;
         } else {
-            err = SPMTrace_AddElem(conv, "SCL_Temp", name, bytes);
+            err = SPMConvertTracerAddElem(conv, "SCL_Temp", name, bytes);
             if (err == 4 || err == 5) {
                 CDispatcher_SendError2Router(conv->cdispatcher, "StoreDBIDSCL(): tracer limits exceeded.");
                 ret = 5;
-            } else if (err != 0 || SCLList_Append(conv->lists, scl) != 1) {
+            } else if (err != 0 || SPMSCLBuffAppend(conv->lists, scl) != 1) {
                 ret = 6;
             }
         }
     }
     if (ret != 1 && scl != 0)
-        SCL_Free(&scl);
+        SPMSCLBuffElemFree(&scl);
     return ret;
 }
 
 static inline int StoreSCLBinStream(struct SPMConverter *conv, const char *name, const char *file,
-                                    const char *title, const char *language, const char *data, int size,
+                                    const char *title, const char *encoding, char *data, int size,
                                     unsigned int lines, int words)
 {
     int err = 0;
@@ -339,21 +305,21 @@ static inline int StoreSCLBinStream(struct SPMConverter *conv, const char *name,
     void *bstr = 0;
     int entries = 0;
     int version = 0;
-    char *smlLanguage = 0;
+    char *smlEncoding = 0;
     char *region = 0;
-    char *encoding = 0;
+    char *language = 0;
     char separator = ';';
     int ret = 1;
     int n;
 
-    if (conv == 0 || name == 0 || language == 0 || data == 0 || file == 0 || size == 0 || title == 0 || words == 0) {
+    if (conv == 0 || name == 0 || encoding == 0 || data == 0 || file == 0 || size == 0 || title == 0 || words == 0) {
         ret = 6;
     } else if ((err = StarRec_IoFileInit(&io, file, 5, 0)) != 0) {
         if (dynstring_reset(conv->text) == 0
             && dynstring_append(conv->text, "StoreSCLBinStream(): StarRec_IoFileInit(%s) failed.\n", file) == 0)
-            CDispatcher_SendError2Router(conv->cdispatcher, conv->text->str);
+            CDispatcher_SendError2Router(conv->cdispatcher, *conv->text);
         ret = 6;
-    } else if (StarRecSML_GetHeaderInformation(conv->sml, &version, &entries, &smlLanguage, &encoding, &region) != 0) {
+    } else if (StarRecSML_GetHeaderInformation(conv->sml, &version, &entries, &smlEncoding, &language, &region) != 0) {
         CDispatcher_SendError2Router(conv->cdispatcher, "StoreSCLBinStream(): StarRecSML_GetHeaderInformation() failed");
         ret = 6;
     } else if (StarRecSML_GetSeparator(conv->sml, &separator) != 0) {
@@ -392,18 +358,6 @@ static inline int StoreSCLBinStream(struct SPMConverter *conv, const char *name,
             }
         }
         if (ret == 1) {
-            if ((n = StarRec_PAL_strlen(language)) == 0) {
-                ret = 6;
-            } else {
-                n = StarRec_Crc32Calc(language, n);
-                if (StarRec_BStrWriteInt32(bstr, n) != 0) {
-                    ret = 6;
-                } else if (StarRec_BStrWriteString8(bstr, language) != 0) {
-                    ret = 6;
-                }
-            }
-        }
-        if (ret == 1) {
             if ((n = StarRec_PAL_strlen(encoding)) == 0) {
                 ret = 6;
             } else {
@@ -411,6 +365,18 @@ static inline int StoreSCLBinStream(struct SPMConverter *conv, const char *name,
                 if (StarRec_BStrWriteInt32(bstr, n) != 0) {
                     ret = 6;
                 } else if (StarRec_BStrWriteString8(bstr, encoding) != 0) {
+                    ret = 6;
+                }
+            }
+        }
+        if (ret == 1) {
+            if ((n = StarRec_PAL_strlen(language)) == 0) {
+                ret = 6;
+            } else {
+                n = StarRec_Crc32Calc(language, n);
+                if (StarRec_BStrWriteInt32(bstr, n) != 0) {
+                    ret = 6;
+                } else if (StarRec_BStrWriteString8(bstr, language) != 0) {
                     ret = 6;
                 }
             }
@@ -495,7 +461,7 @@ static inline int StoreSCLBinStream(struct SPMConverter *conv, const char *name,
             if (StarRec_IoSeek(io, 0, 2) != 0 || StarRec_IoTell(io, &pos) != 0) {
                 ret = 6;
             } else {
-                n = SPMTrace_AddElem(conv, "SCL_Persistent", name, pos);
+                n = SPMConvertTracerAddElem(conv, "SCL_Persistent", name, pos);
                 if (n == 4 || n == 5) {
                     ret = 5;
                     CDispatcher_SendError2Router(conv->cdispatcher, "StoreSCL(): tracer limits exceeded.");
@@ -513,52 +479,52 @@ static inline int StoreSCLBinStream(struct SPMConverter *conv, const char *name,
 }
 
 int StoreSCL(struct SPMConverter *conv, const char *name, const char *file, const char *title,
-             const char *language, const char *data, int size)
+             const char *encoding, char *data, int size)
 {
     int err = 0;
     int ret = 1;
-    struct SCL *scl = 0;
+    struct SPMSCLBuffElem *scl = 0;
     int words = 0;
     unsigned int lines = 0;
     int bytes = 0;
 
-    if (conv == 0 || name == 0 || language == 0 || data == 0 || size == 0 || title == 0 || file == 0) {
+    if (conv == 0 || name == 0 || encoding == 0 || data == 0 || size == 0 || title == 0 || file == 0) {
         ret = 6;
     } else if (Spellm_GetDataInfo(data, &words, &lines) != 0) {
         ret = 6;
     } else if (conv->store != 2) {
-        ret = StoreSCLBinStream(conv, name, file, title, language, data, size, lines, words);
+        ret = StoreSCLBinStream(conv, name, file, title, encoding, data, size, lines, words);
     } else {
-        if (SCL_Create(&scl, name) != 1) {
+        if (SPMSCLBuffElemCreate(&scl, name) != 1) {
             ret = 6;
-        } else if (SCL_SetData(scl, data, size) != 1) {
+        } else if (SPMSCLBuffElemAddSCL(scl, data, size) != 1) {
             ret = 6;
-        } else if (SCL_SetF28(scl, words) != 1) {
+        } else if (SPMSCLBuffElemAddSCLEntryCnt(scl, words) != 1) {
             ret = 6;
-        } else if (SCL_SetConvertColumn(scl, conv->convertColumn) != 1) {
+        } else if (SPMSCLBuffElemAddConvertColumn(scl, conv->convertColumn) != 1) {
             ret = 6;
-        } else if (SCL_SetF24(scl, conv->smlSize) != 1) {
+        } else if (SPMSCLBuffElemAddEntryCnt(scl, conv->smlSize) != 1) {
             ret = 6;
-        } else if (SCL_SetF32(scl, lines) != 1) {
+        } else if (SPMSCLBuffElemAddMaxStrLen(scl, lines) != 1) {
             ret = 6;
-        } else if (SCL_SetTitle(scl, title) != 1) {
+        } else if (SPMSCLBuffElemAddSMLFileName(scl, title) != 1) {
             ret = 6;
-        } else if (SCL_SetLanguage(scl, language) != 1) {
+        } else if (SPMSCLBuffElemAddSMLFileEncoding(scl, encoding) != 1) {
             ret = 6;
-        } else if (SCL_GetSize(scl, &bytes) != 1) {
+        } else if (SPMSCLBuffElemGetSize(scl, &bytes) != 1) {
             ret = 6;
         } else {
-            err = SPMTrace_AddElem(conv, "SCL_Temp", name, bytes);
+            err = SPMConvertTracerAddElem(conv, "SCL_Temp", name, bytes);
             if (err == 4 || err == 5) {
                 CDispatcher_SendError2Router(conv->cdispatcher, "StoreSCL(): tracer limits exceeded.");
                 ret = 5;
-            } else if (err != 0 || SCLList_Append(conv->lists, scl) != 1) {
+            } else if (err != 0 || SPMSCLBuffAppend(conv->lists, scl) != 1) {
                 ret = 6;
             }
         }
     }
     if (ret != 1 && scl != 0)
-        SCL_Free(&scl);
+        SPMSCLBuffElemFree(&scl);
     return ret;
 }
 
@@ -567,23 +533,23 @@ static inline int isOpen(const struct SPMConverter *conv)
     return conv != 0;
 }
 
-static inline int OpenSMLFile(struct SPMConverter *conv, const char *path, char **language)
+static inline int OpenSMLFile(struct SPMConverter *conv, const char *path, char **encoding)
 {
     int err = 0;
     int ret = 1;
     int version = 0;
     int entries = 0;
-    char *smlLanguage = 0;
-    char *encoding = 0;
+    char *smlEncoding = 0;
+    char *language = 0;
     char *region = 0;
     int column = 0;
     int multiple = 0;
     char *text = 0;
 
-    if (path != 0 && language != 0 && conv != 0) {
+    if (path != 0 && encoding != 0 && conv != 0) {
         if ((err = StarRec_IoFileCRCInit(&conv->io, path, 1, 2)) != 0) {
             if (dynstring_reset(conv->text) == 0 && dynstring_append(conv->text, "OpenSMLFile(): StarRec_IoFileCRCInit(%s) failed.\n", path) == 0)
-                CDispatcher_SendError2Router(conv->cdispatcher, conv->text->str);
+                CDispatcher_SendError2Router(conv->cdispatcher, *conv->text);
             ret = 0;
         } else if ((err = StarRec_IoSeek(conv->io, 0, 2)) != 0) {
             ret = 0;
@@ -598,8 +564,8 @@ static inline int OpenSMLFile(struct SPMConverter *conv, const char *path, char 
             conv->sml = 0;
             ret = 0;
         } else {
-            if (StarRecSML_GetHeaderInformation(conv->sml, &version, &entries, &smlLanguage, &encoding, &region) == 0) {
-                *language = smlLanguage;
+            if (StarRecSML_GetHeaderInformation(conv->sml, &version, &entries, &smlEncoding, &language, &region) == 0) {
+                *encoding = smlEncoding;
                 err = StarRecSML_CheckNextLine(conv->sml);
                 if (err != 0) {
                     if (err == 1)
@@ -657,7 +623,7 @@ static inline int SetP2P(struct SPMConverter *conv, int *p2p)
             if (err == 10) {
                 if (StarRecSML_GetColumnDefByName(conv->sml, "Pho", &column, &multiple) != 0) {
                     ret = 0;
-                } else if (conv->scl == 0) {
+                } else if (conv->confMatrix == 0) {
                     CDispatcher_SendError2Router(conv->cdispatcher, "SetP2P(): P2P required but no matrix is set.");
                     ret = 0;
                 } else if (Spellm_SetParam(conv->spellm, 21, 0, 1) != 0) {
@@ -674,7 +640,7 @@ static inline int SetP2P(struct SPMConverter *conv, int *p2p)
                    StarRec_PAL_strncmp(conv->convertColumn, "Pho_", StarRec_PAL_strlen("Pho_")) == 0) {
             if (StarRecSML_GetColumnDefByName(conv->sml, conv->convertColumn, &column, &multiple) != 0) {
                 ret = 0;
-            } else if (conv->scl == 0) {
+            } else if (conv->confMatrix == 0) {
                 CDispatcher_SendError2Router(conv->cdispatcher, "SetP2P(): P2P required but no matrix is set.");
                 ret = 0;
             } else if (Spellm_SetParam(conv->spellm, 21, 0, 1) != 0) {
@@ -725,7 +691,7 @@ static inline int CreateDBIDSCL(struct SPMConverter *conv, int *size, char **dat
         ret = 0;
     }
     if (ret == 1 && conv != 0 && scriptCount != 0) {
-        if (conv->scl != 0) {
+        if (conv->confMatrix != 0) {
             if (Spellm_GetParam(conv->spellm, 30, &isDigits) != 0) {
                 CDispatcher_SendError2Router(conv->cdispatcher, "CreateDBIDSCL(): Spellm_GetParam(SPMPI_MATRIX_NR_IS_DIGITS) failed.");
                 ret = 0;
@@ -782,7 +748,7 @@ static inline int CreateDBIDSCL(struct SPMConverter *conv, int *size, char **dat
             for (i = 0; i < count && ret == 1 && valid == 1; i++) {
                 err = Spellm_BiCompressEntry(conv->spellm, names[i], 0, buf, conv->dbid);
                 if (err != 0)
-                    ret = SPMConvert_BiCompressEntryError(conv, err, names[i]);
+                    ret = SPMConvertBiCompressEntryError(conv, err, names[i]);
                 else
                     entries++;
             }
@@ -801,7 +767,7 @@ static inline int CreateDBIDSCL(struct SPMConverter *conv, int *size, char **dat
                     if (line <= 1)
                         more = 0;
                     else
-                        ret = SPMConvert_CheckNextLineError(conv, line, &more);
+                        ret = SPMConvertCheckNextLineError(conv, line, &more);
                 } while (more == 1 && ret == 1);
             }
         }
@@ -824,7 +790,7 @@ static inline int CreateDBIDSCL(struct SPMConverter *conv, int *size, char **dat
                 stored = 0;
             else
                 stored = 1;
-            err = Spellm_BiCompressFinish(conv->spellm, data, size, mode, conv->f100, stored);
+            err = Spellm_BiCompressFinish(conv->spellm, data, size, mode, conv->maxSuffix, stored);
             if (err != 0) {
                 if (err == 10) {
                     conv->state = 3;
@@ -880,7 +846,7 @@ static inline int CreateSCL(struct SPMConverter *conv, int *size, char **data)
         ret = 0;
     }
     if (ret == 1 && conv != 0 && scriptCount != 0) {
-        if (conv->scl != 0) {
+        if (conv->confMatrix != 0) {
             if (Spellm_GetParam(conv->spellm, 30, &isDigits) != 0) {
                 CDispatcher_SendError2Router(conv->cdispatcher, "CreateDBIDSCL(): Spellm_GetParam(SPMPI_MATRIX_NR_IS_DIGITS) failed.");
                 ret = 0;
@@ -919,7 +885,7 @@ static inline int CreateSCL(struct SPMConverter *conv, int *size, char **data)
                 bytes[3] = pos;
                 err = Spellm_BiCompressEntry(conv->spellm, names[i], 0, bytes, 4);
                 if (err != 0)
-                    ret = SPMConvert_BiCompressEntryError(conv, err, names[i]);
+                    ret = SPMConvertBiCompressEntryError(conv, err, names[i]);
                 else
                     entries++;
             }
@@ -936,7 +902,7 @@ static inline int CreateSCL(struct SPMConverter *conv, int *size, char **data)
                     if (line <= 1)
                         more = 0;
                     else
-                        ret = SPMConvert_CheckNextLineError(conv, line, &more);
+                        ret = SPMConvertCheckNextLineError(conv, line, &more);
                     if (((ret == 1) & (more == 1)) == 0)
                         break;
                 }
@@ -957,7 +923,7 @@ static inline int CreateSCL(struct SPMConverter *conv, int *size, char **data)
                 else
                     mode = 1;
             }
-            err = Spellm_BiCompressFinish(conv->spellm, data, size, mode, conv->f100, 0);
+            err = Spellm_BiCompressFinish(conv->spellm, data, size, mode, conv->maxSuffix, 0);
             if (err != 0) {
                 if (err == 10) {
                     conv->state = 3;
@@ -992,7 +958,7 @@ int ConverterConvert(struct SPMConverter *conv, struct SPMMsg *msg)
     char *smlPath = 0;
     int size = 0;
     char *data = 0;
-    char *language = 0;
+    char *encoding = 0;
     int p2p = 0;
     int err = 0;
     int deleted;
@@ -1039,7 +1005,7 @@ int ConverterConvert(struct SPMConverter *conv, struct SPMMsg *msg)
         }
     }
     if (isOpen(conv) & ret) {
-        if (OpenSMLFile(conv, smlPath, &language) == 0) {
+        if (OpenSMLFile(conv, smlPath, &encoding) == 0) {
             CDispatcher_SendError2Router(conv->cdispatcher, "ConverterConvert(): OpenSMLFile() failed");
             conv->state = 4;
             conv->error = 4;
@@ -1071,7 +1037,7 @@ int ConverterConvert(struct SPMConverter *conv, struct SPMMsg *msg)
                 if (StarRec_PAL_strncmp(conv->convertColumn, "Ortho_", StarRec_PAL_strlen("Ortho_")) == 0)
                     conv->convertColumn = "Ortho";
                 if (conv->hasDbid == 1) {
-                    err = StoreDBIDSCL(conv, name, path, title, language, data, size);
+                    err = StoreDBIDSCL(conv, name, path, title, encoding, data, size);
                     if (err != 1) {
                         CDispatcher_SendError2Router(conv->cdispatcher, "ConverterConvert(): StoreSCL() failed");
                         conv->state = 4;
@@ -1079,7 +1045,7 @@ int ConverterConvert(struct SPMConverter *conv, struct SPMMsg *msg)
                         ret = 0;
                     }
                 } else {
-                    err = StoreSCL(conv, name, path, title, language, data, size);
+                    err = StoreSCL(conv, name, path, title, encoding, data, size);
                     if (err != 1) {
                         CDispatcher_SendError2Router(conv->cdispatcher, "ConverterConvert(): StoreSCL() failed");
                         conv->state = 4;
@@ -1118,7 +1084,7 @@ int ConverterConvert(struct SPMConverter *conv, struct SPMMsg *msg)
                             conv->error = 6;
                             ret = 0;
                         } else {
-                            deleted = SPMTrace_DeleteElem(conv, "SCL_Persistent", name);
+                            deleted = SPMConvertTracerDeleteElem(conv, "SCL_Persistent", name);
                             if (deleted != 0 && deleted != 2) {
                                 CDispatcher_SendError2Router(conv->cdispatcher, "ConverterConvert(): TracerDeleteElem() failed");
                                 conv->state = 4;
@@ -1127,13 +1093,13 @@ int ConverterConvert(struct SPMConverter *conv, struct SPMMsg *msg)
                             }
                         }
                     } else if (isOpen(conv) & ret) {
-                        if (SCLList_Delete(conv->lists, name) != 1) {
+                        if (SPMSCLBuffDeleteElem(conv->lists, name) != 1) {
                             CDispatcher_SendError2Router(conv->cdispatcher, "ConverterConvert(): SPMSCLBuffDeleteElem() failed");
                             conv->state = 4;
                             conv->error = 6;
                             ret = 0;
                         } else {
-                            deleted = SPMTrace_DeleteElem(conv, "SCL_Temp", name);
+                            deleted = SPMConvertTracerDeleteElem(conv, "SCL_Temp", name);
                             if (deleted != 0 && deleted != 2) {
                                 CDispatcher_SendError2Router(conv->cdispatcher, "ConverterConvert(): TracerDeleteElem() failed");
                                 conv->state = 4;
@@ -1148,8 +1114,8 @@ int ConverterConvert(struct SPMConverter *conv, struct SPMMsg *msg)
                 conv->error = 1;
             }
         }
-        SPMConvert_SetAbortFlag(conv, 0);
-        SPMConvert_ResetAbort(conv);
+        SPMConvertSetAbortFlag(conv, 0);
+        SPMConvertResetAbort(conv);
         if (p2p == 1) {
             if (Spellm_SetParam(conv->spellm, 21, 0, 0) != 0) {
                 CDispatcher_SendError2Router(conv->cdispatcher, "ConverterConvert(): Spellm_SetParam(P2P) failed");

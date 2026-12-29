@@ -1,11 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-delete-null-pointer-checks */
 #include "callback.h"
 
+void SPMCheck_FreePath(void *cdispatcher, char **path) __asm__("FUN_08078e28");
 int dynstring_init(char ***str);
 int dynstring_deInit(char ***str);
-int SPMGetResultListPath(void *cdispatcher, const char *key, const char *name, const char *file,
-                         char **path) __asm__("FUN_08078c64");
-void SPMCheck_FreePath(void *cdispatcher, char **path) __asm__("FUN_08078e28");
 int SPM_ResultListDeleteCB(void *data, struct GCFStruct *msg) __asm__("FUN_08074894");
 
 static inline int TracerDeleteElem(struct SPM *spm, const char *name)

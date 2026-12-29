@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "spm.h"
+#include "callback.h"
 
 int SPM_MatchGetStatusCB(void *data, struct GCFStruct *msg) __asm__("FUN_08072fb4");
 
@@ -19,7 +19,7 @@ int SPM_MatchGetStatusCB(void *data, struct GCFStruct *msg)
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchGetStatusCB: Invalid GCF message type");
         return 0;
     }
-    switch (SPMCheck_GetState(matcher)) {
+    switch (SPMMatchGetState(matcher)) {
     case 0:
         CDispatcher_SendError2Router(spm->cdispatcher, "SPM_MatchGetStatusCB: matcher not configured");
         if (BuildAndSendSimpleResp(spm->cdispatcher, 6, msg) != 1)
@@ -34,7 +34,7 @@ int SPM_MatchGetStatusCB(void *data, struct GCFStruct *msg)
             return 1;
         break;
     case 4:
-        if (BuildAndSendSimpleResp(spm->cdispatcher, SPMCheck_GetError(matcher), msg) != 1)
+        if (BuildAndSendSimpleResp(spm->cdispatcher, SPMMatchGetError(matcher), msg) != 1)
             return 1;
         break;
     case 3:

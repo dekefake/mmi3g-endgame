@@ -3,11 +3,10 @@
 
 int CDispatcher_SendMsg2Router(void *cdispatcher, void *msg);
 void internStarRec_PAL_free(void *p);
-int BuildAndSendGetRecResultResp(void *cdispatcher, unsigned int status, struct GCFStruct *msg) __asm__("FUN_08070f58");
 
 int BuildAndSendGetRecResultResp(void *cdispatcher, unsigned int status, struct GCFStruct *msg)
 {
-    struct GCFMessage *gcf = 0;
+    struct GCFStruct *gcf = 0;
     void *to = 0;
     void *from = 0;
     void *out = 0;
@@ -27,10 +26,10 @@ int BuildAndSendGetRecResultResp(void *cdispatcher, unsigned int status, struct 
     } else if (GCFStruct_AddGCFAddr(&from, *(void **)msg->to) != 0) {
         ret = 0;
     } else if (gcf != 0) {
-        gcf->gcf.id = msg->id;
-        gcf->gcf.type = 2;
-        gcf->gcf.to = to;
-        gcf->gcf.from = from;
+        gcf->id = msg->id;
+        gcf->type = 2;
+        gcf->to = to;
+        gcf->from = from;
     } else {
         ret = 0;
     }
@@ -49,7 +48,7 @@ int BuildAndSendGetRecResultResp(void *cdispatcher, unsigned int status, struct 
     if (ret == 1) {
         if (GCFStruct_InitFV(&fv, "match_confidence") != 0) {
             ret = 0;
-        } else if (GCFStruct_SetFV_Value(fv, 3, 0) != 0 || GCFStruct_AppendFV(&gcf->gcf, fv) != 0) {
+        } else if (GCFStruct_SetFV_Value(fv, 3, 0) != 0 || GCFStruct_AppendFV(gcf, fv) != 0) {
             GCFStruct_FreeFV(fv);
             ret = 0;
         }
@@ -102,12 +101,12 @@ int BuildAndSendGetRecResultResp(void *cdispatcher, unsigned int status, struct 
                 GCFStruct_FreeFV(fv);
                 ret = 0;
             }
-            if (GCFStruct_AppendFV(&gcf->gcf, fv) != 0) {
+            if (GCFStruct_AppendFV(gcf, fv) != 0) {
                 GCFStruct_FreeFV(fv);
                 ret = 0;
             }
             if (ret == 1) {
-                if (GCFCreator_Create(&gcf->gcf, &out) != 0)
+                if (GCFCreator_Create(gcf, &out) != 0)
                     ret = 0;
                 else
                     ret = CDispatcher_SendMsg2Router(cdispatcher, out) == 0;
@@ -115,7 +114,7 @@ int BuildAndSendGetRecResultResp(void *cdispatcher, unsigned int status, struct 
         }
     }
     if (gcf != 0) {
-        if (GCFStruct_FreeGCFStruct(&gcf->gcf) != 0)
+        if (GCFStruct_FreeGCFStruct(gcf) != 0)
             ret = 0;
     }
     if (out != 0)
