@@ -1,0 +1,17 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_cBrowserMedium_constructorTrace=0x08820f50 _GLOBAL__I_cBrowserMedium_constructorTrace=0x08820f34 _Z41__static_initialization_and_destruction_0ii=0x08820df8 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cBrowserMediumLanguage_constructorTrace=0x09cfc87c cBrowserMediumLanguage_destructorTrace=0x09cfc870 cBrowserMedium_constructorTrace=0x09cfc8ac cBrowserMedium_destructorTrace=0x09cfc8a0 cBrowserMedium_getBrowserMediumLanguageTrace=0x09cfc888 cBrowserMedium_setMetaFileDataTrace=0x09cfc894 */
+#include "CHBTraceInfo.h"
+
+extern const char cBrowserMedium_constructorTraceName[] __asm__("s_09657944");
+extern const char cBrowserMedium_destructorTraceName[] __asm__("s_09657980");
+extern const char cBrowserMedium_setMetaFileDataTraceName[] __asm__("s_096579bc");
+extern const char cBrowserMedium_getBrowserMediumLanguageTraceName[] __asm__("s_096579fc");
+extern const char cBrowserMediumLanguage_constructorTraceName[] __asm__("s_09657a48");
+extern const char cBrowserMediumLanguage_destructorTraceName[] __asm__("s_09657a8c");
+
+CHBTraceInfo cBrowserMedium_constructorTrace(cBrowserMedium_constructorTraceName);
+CHBTraceInfo cBrowserMedium_destructorTrace(cBrowserMedium_destructorTraceName);
+CHBTraceInfo cBrowserMedium_setMetaFileDataTrace(cBrowserMedium_setMetaFileDataTraceName);
+CHBTraceInfo cBrowserMedium_getBrowserMediumLanguageTrace(cBrowserMedium_getBrowserMediumLanguageTraceName);
+CHBTraceInfo cBrowserMediumLanguage_constructorTrace(cBrowserMediumLanguage_constructorTraceName);
+CHBTraceInfo cBrowserMediumLanguage_destructorTrace(cBrowserMediumLanguage_destructorTraceName);

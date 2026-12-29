@@ -1,0 +1,35 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_constructorTrace=0x08866dbc _GLOBAL__I_constructorTrace=0x08866da0 _Z41__static_initialization_and_destruction_0ii=0x08866afc _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 constructorTrace=0x09cfe970 requestSetExtLightComingHomeTrace=0x09cfe964 requestSetExtLightSwitchOnSensitivityTrace=0x09cfe94c requestSetIntLightActiveProfileTrace=0x09cfe91c requestSetIntLightAddon1Trace=0x09cfe8d4 requestSetIntLightAddon2Trace=0x09cfe8c8 requestSetIntLightCityTrace=0x09cfe8f8 requestSetIntLightCockpitTrace=0x09cfe8ec requestSetIntLightFondTrace=0x09cfe8e0 requestSetIntLightHighwayTrace=0x09cfe904 requestSetIntLightStandardTrace=0x09cfe910 requestSwitchExtLightDayLightTrace=0x09cfe934 requestSwitchExtLightFullBeamTrace=0x09cfe940 requestSwitchExtLightLeavingHomeTrace=0x09cfe958 requestSwitchExtLightTouristLightTrace=0x09cfe928 */
+#include "CHBTraceInfo.h"
+
+extern const char constructorTraceName[] __asm__("s_09675aac");
+extern const char requestSetExtLightComingHomeTraceName[] __asm__("s_09675af4");
+extern const char requestSwitchExtLightLeavingHomeTraceName[] __asm__("s_09675b50");
+extern const char requestSetExtLightSwitchOnSensitivityTraceName[] __asm__("s_09675bb0");
+extern const char requestSwitchExtLightFullBeamTraceName[] __asm__("s_09675c14");
+extern const char requestSwitchExtLightDayLightTraceName[] __asm__("s_09675c70");
+extern const char requestSwitchExtLightTouristLightTraceName[] __asm__("s_09675ccc");
+extern const char requestSetIntLightActiveProfileTraceName[] __asm__("s_09675d2c");
+extern const char requestSetIntLightStandardTraceName[] __asm__("s_09675d88");
+extern const char requestSetIntLightHighwayTraceName[] __asm__("s_09675de0");
+extern const char requestSetIntLightCityTraceName[] __asm__("s_09675e38");
+extern const char requestSetIntLightCockpitTraceName[] __asm__("s_09675e8c");
+extern const char requestSetIntLightFondTraceName[] __asm__("s_09675ee4");
+extern const char requestSetIntLightAddon1TraceName[] __asm__("s_09675f38");
+extern const char requestSetIntLightAddon2TraceName[] __asm__("s_09675f90");
+
+CHBTraceInfo constructorTrace(constructorTraceName);
+CHBTraceInfo requestSetExtLightComingHomeTrace(requestSetExtLightComingHomeTraceName);
+CHBTraceInfo requestSwitchExtLightLeavingHomeTrace(requestSwitchExtLightLeavingHomeTraceName);
+CHBTraceInfo requestSetExtLightSwitchOnSensitivityTrace(requestSetExtLightSwitchOnSensitivityTraceName);
+CHBTraceInfo requestSwitchExtLightFullBeamTrace(requestSwitchExtLightFullBeamTraceName);
+CHBTraceInfo requestSwitchExtLightDayLightTrace(requestSwitchExtLightDayLightTraceName);
+CHBTraceInfo requestSwitchExtLightTouristLightTrace(requestSwitchExtLightTouristLightTraceName);
+CHBTraceInfo requestSetIntLightActiveProfileTrace(requestSetIntLightActiveProfileTraceName);
+CHBTraceInfo requestSetIntLightStandardTrace(requestSetIntLightStandardTraceName);
+CHBTraceInfo requestSetIntLightHighwayTrace(requestSetIntLightHighwayTraceName);
+CHBTraceInfo requestSetIntLightCityTrace(requestSetIntLightCityTraceName);
+CHBTraceInfo requestSetIntLightCockpitTrace(requestSetIntLightCockpitTraceName);
+CHBTraceInfo requestSetIntLightFondTrace(requestSetIntLightFondTraceName);
+CHBTraceInfo requestSetIntLightAddon1Trace(requestSetIntLightAddon1TraceName);
+CHBTraceInfo requestSetIntLightAddon2Trace(requestSetIntLightAddon2TraceName);

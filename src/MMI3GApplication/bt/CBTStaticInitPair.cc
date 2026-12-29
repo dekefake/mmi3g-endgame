@@ -3,8 +3,6 @@
 
 void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
 void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void eventInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_08084e20");
-void eventInfoFini(const CHBTraceInfo *info) __asm__("FUN_08084e30");
 
 extern const CHBTraceInfo traceA0881e564 __asm__("d_09cfc728");
 extern const char nameA0881e564[] __asm__("s_09657054");
@@ -88,46 +86,4 @@ void staticInit0897a2e8(int initialize, int priority)
         traceInfoFini(&traceB0897a2e8);
     if (int c = g)
         traceInfoFini(&traceA0897a2e8);
-}
-
-extern const CHBTraceInfo traceA08988770 __asm__("d_09d06a68");
-extern const char nameA08988770[] __asm__("s_096fccb8");
-extern const CHBTraceInfo traceB08988770 __asm__("d_09d06a5c");
-extern const char nameB08988770[] __asm__("s_096fcd00");
-void staticInit08988770(int initialize, int priority) __asm__("FUN_08988770");
-
-void staticInit08988770(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceA08988770, nameA08988770);
-    if (int c = g)
-        traceInfoInit(&traceB08988770, nameB08988770);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceB08988770);
-    if (int c = g)
-        traceInfoFini(&traceA08988770);
-}
-
-extern const CHBTraceInfo traceA0881eb28 __asm__("d_09cfc73c");
-extern const char nameA0881eb28[] __asm__("s_096572ec");
-extern const CHBTraceInfo traceB0881eb28 __asm__("d_09cfc738");
-extern const char nameB0881eb28[] __asm__("s_0965732c");
-void staticInit0881eb28(int initialize, int priority) __asm__("FUN_0881eb28");
-
-void staticInit0881eb28(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceA0881eb28, nameA0881eb28);
-    if (int c = g)
-        eventInfoInit(&traceB0881eb28, nameB0881eb28);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        eventInfoFini(&traceB0881eb28);
-    if (int c = g)
-        traceInfoFini(&traceA0881eb28);
 }

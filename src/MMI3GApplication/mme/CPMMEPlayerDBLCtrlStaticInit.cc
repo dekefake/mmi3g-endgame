@@ -1,0 +1,35 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_tMMEQueryExecutor_selectTrace=0x087ad50c _GLOBAL__I_tMMEQueryExecutor_selectTrace=0x087ad4f0 _Z41__static_initialization_and_destruction_0ii=0x087ad24c _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cPMMEPlayerDBLCtrl_check4UpdatesTrace=0x09cf98f4 cPMMEPlayerDBLCtrl_executeResultTrace=0x09cf9918 cPMMEPlayerDBLCtrl_getSQLTrackSessionTrace=0x09cf98e8 cPMMEPlayerDBLCtrl_initDBLCtrlHandlerTrace=0x09cf993c cPMMEPlayerDBLCtrl_processEventTrace=0x09cf9930 cPMMEPlayerDBLCtrl_updateSqlTablesTrace=0x09cf9924 cPMMEPlayerDBLCtrl_valuesChangedTrace=0x09cf9900 cPMMEPlayerDBLCtrl_vcCheck4UpdateTrace=0x09cf990c tMMEQueryExecutor_releaseAllTrace=0x09cf996c tMMEQueryExecutor_releaseTrace=0x09cf9978 tMMEQueryExecutor_selectTrace=0x09cf9990 tMMEQueryExecutor_valuesChangedTrace=0x09cf9984 tPMMEDMSListener_selectTrace=0x09cf9954 tPMMEDMSListener_stateChangedTrace=0x09cf9960 tPMMEDMSListener_valuesChangedTrace=0x09cf9948 */
+#include "CHBTraceInfo.h"
+
+extern const char tMMEQueryExecutor_selectTraceName[] __asm__("s_0960808c");
+extern const char tMMEQueryExecutor_valuesChangedTraceName[] __asm__("s_096080c4");
+extern const char tMMEQueryExecutor_releaseTraceName[] __asm__("s_09608104");
+extern const char tMMEQueryExecutor_releaseAllTraceName[] __asm__("s_0960813c");
+extern const char tPMMEDMSListener_stateChangedTraceName[] __asm__("s_09608178");
+extern const char tPMMEDMSListener_selectTraceName[] __asm__("s_096081c4");
+extern const char tPMMEDMSListener_valuesChangedTraceName[] __asm__("s_09608208");
+extern const char cPMMEPlayerDBLCtrl_initDBLCtrlHandlerTraceName[] __asm__("s_09608254");
+extern const char cPMMEPlayerDBLCtrl_processEventTraceName[] __asm__("s_09608298");
+extern const char cPMMEPlayerDBLCtrl_updateSqlTablesTraceName[] __asm__("s_096082d8");
+extern const char cPMMEPlayerDBLCtrl_executeResultTraceName[] __asm__("s_09608318");
+extern const char cPMMEPlayerDBLCtrl_vcCheck4UpdateTraceName[] __asm__("s_09608358");
+extern const char cPMMEPlayerDBLCtrl_valuesChangedTraceName[] __asm__("s_09608398");
+extern const char cPMMEPlayerDBLCtrl_check4UpdatesTraceName[] __asm__("s_096083d8");
+extern const char cPMMEPlayerDBLCtrl_getSQLTrackSessionTraceName[] __asm__("s_09608418");
+
+CHBTraceInfo tMMEQueryExecutor_selectTrace(tMMEQueryExecutor_selectTraceName);
+CHBTraceInfo tMMEQueryExecutor_valuesChangedTrace(tMMEQueryExecutor_valuesChangedTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseTrace(tMMEQueryExecutor_releaseTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseAllTrace(tMMEQueryExecutor_releaseAllTraceName);
+CHBTraceInfo tPMMEDMSListener_stateChangedTrace(tPMMEDMSListener_stateChangedTraceName);
+CHBTraceInfo tPMMEDMSListener_selectTrace(tPMMEDMSListener_selectTraceName);
+CHBTraceInfo tPMMEDMSListener_valuesChangedTrace(tPMMEDMSListener_valuesChangedTraceName);
+CHBTraceInfo cPMMEPlayerDBLCtrl_initDBLCtrlHandlerTrace(cPMMEPlayerDBLCtrl_initDBLCtrlHandlerTraceName);
+CHBTraceInfo cPMMEPlayerDBLCtrl_processEventTrace(cPMMEPlayerDBLCtrl_processEventTraceName);
+CHBTraceInfo cPMMEPlayerDBLCtrl_updateSqlTablesTrace(cPMMEPlayerDBLCtrl_updateSqlTablesTraceName);
+CHBTraceInfo cPMMEPlayerDBLCtrl_executeResultTrace(cPMMEPlayerDBLCtrl_executeResultTraceName);
+CHBTraceInfo cPMMEPlayerDBLCtrl_vcCheck4UpdateTrace(cPMMEPlayerDBLCtrl_vcCheck4UpdateTraceName);
+CHBTraceInfo cPMMEPlayerDBLCtrl_valuesChangedTrace(cPMMEPlayerDBLCtrl_valuesChangedTraceName);
+CHBTraceInfo cPMMEPlayerDBLCtrl_check4UpdatesTrace(cPMMEPlayerDBLCtrl_check4UpdatesTraceName);
+CHBTraceInfo cPMMEPlayerDBLCtrl_getSQLTrackSessionTrace(cPMMEPlayerDBLCtrl_getSQLTrackSessionTraceName);

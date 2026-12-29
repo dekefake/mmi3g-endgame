@@ -1,0 +1,23 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_cHBNetServiceWrapper_processEventTrace=0x08de02b0 _GLOBAL__I_cHBNetServiceWrapper_processEventTrace=0x08de0294 _Z41__static_initialization_and_destruction_0ii=0x08de00f4 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cHBNetServiceWrapper_fblockActivitiesTrace=0x09d0fe60 cHBNetServiceWrapper_getActivitiesTrace=0x09d0fe6c cHBNetServiceWrapper_onEventActivitiesTrace=0x09d0fe78 cHBNetServiceWrapper_processEventTrace=0x09d0fe84 cHBNetServiceWrapper_sendShutdownResultTrace=0x09d0fe3c cHBNetServiceWrapper_setExclusiveMessageTransmissionModeTrace=0x09d0fe30 cHBNetServiceWrapper_setTxGainTrace=0x09d0fe48 cHBNetServiceWrapper_syncResourceActivitiesTrace=0x09d0fe54 outgoingTrace=0x09d0fe24 */
+#include "CHBTraceInfo.h"
+
+extern const char cHBNetServiceWrapper_processEventTraceName[] __asm__("s_098566dc");
+extern const char cHBNetServiceWrapper_onEventActivitiesTraceName[] __asm__("s_09856718");
+extern const char cHBNetServiceWrapper_getActivitiesTraceName[] __asm__("s_09856758");
+extern const char cHBNetServiceWrapper_fblockActivitiesTraceName[] __asm__("s_09856794");
+extern const char cHBNetServiceWrapper_syncResourceActivitiesTraceName[] __asm__("s_098567d4");
+extern const char cHBNetServiceWrapper_setTxGainTraceName[] __asm__("s_09856818");
+extern const char cHBNetServiceWrapper_sendShutdownResultTraceName[] __asm__("s_09856850");
+extern const char cHBNetServiceWrapper_setExclusiveMessageTransmissionModeTraceName[] __asm__("s_09856890");
+extern const char outgoingTraceName[] __asm__("s_098568e0");
+
+CHBTraceInfo cHBNetServiceWrapper_processEventTrace(cHBNetServiceWrapper_processEventTraceName);
+CHBTraceInfo cHBNetServiceWrapper_onEventActivitiesTrace(cHBNetServiceWrapper_onEventActivitiesTraceName);
+CHBTraceInfo cHBNetServiceWrapper_getActivitiesTrace(cHBNetServiceWrapper_getActivitiesTraceName);
+CHBTraceInfo cHBNetServiceWrapper_fblockActivitiesTrace(cHBNetServiceWrapper_fblockActivitiesTraceName);
+CHBTraceInfo cHBNetServiceWrapper_syncResourceActivitiesTrace(cHBNetServiceWrapper_syncResourceActivitiesTraceName);
+CHBTraceInfo cHBNetServiceWrapper_setTxGainTrace(cHBNetServiceWrapper_setTxGainTraceName);
+CHBTraceInfo cHBNetServiceWrapper_sendShutdownResultTrace(cHBNetServiceWrapper_sendShutdownResultTraceName);
+CHBTraceInfo cHBNetServiceWrapper_setExclusiveMessageTransmissionModeTrace(cHBNetServiceWrapper_setExclusiveMessageTransmissionModeTraceName);
+CHBTraceInfo outgoingTrace(outgoingTraceName);

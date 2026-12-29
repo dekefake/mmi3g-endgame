@@ -1,0 +1,65 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_requestSetTMDisplayStateTrace=0x08875288 _GLOBAL__I_requestSetTMDisplayStateTrace=0x0887526c _Z41__static_initialization_and_destruction_0ii=0x08874d70 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cSPHKeyPanelNotificationEventTrace=0x09cff00c cSPHTelephonyStatesNotificationEventTrace=0x09cff000 constructorTrace=0x09cff054 handleHUMProcessingTrace=0x09cff120 handleHUMResultTrace=0x09cff12c handleHUMStatusTrace=0x09cff108 onDomainStatus_PhoneUpdateTrace=0x09cfeff4 processConnectedTrace=0x09cff0e4 processDisconnectedTrace=0x09cff0c0 processErrorTrace=0x09cff0cc processEventTimerTrace=0x09cff048 processEventTrace=0x09cff0f0 processHUMProcessingTrace=0x09cff114 processHUMResultTrace=0x09cff0fc processStatusClampEnergyStateTrace=0x09cff0b4 processStatusDrivingInfoTrace=0x09cff09c processStatusDrivingStateTrace=0x09cff0a8 processStatusExteriorLightTrace=0x09cff084 processStatusInteriorLightTrace=0x09cff078 processStatusOilLevelCdefTrace=0x09cff060 processStatusOilLevelCyclicTrace=0x09cff06c processStatusSoundInfo_1Trace=0x09cff090 processStatusTrace=0x09cff0d8 processStatusVINTrace=0x09cff138 requestSetTMDisplayStateTrace=0x09cff144 setPhoneDomainActiveTrace=0x09cfefe8 startDMSTimerTrace=0x09cff024 startTimerTrace=0x09cff030 stopDMSTimerTrace=0x09cff018 stopTimerTrace=0x09cff03c */
+#include "CHBTraceInfo.h"
+
+extern const char requestSetTMDisplayStateTraceName[] __asm__("s_0967d18c");
+extern const char processStatusVINTraceName[] __asm__("s_0967d1e8");
+extern const char handleHUMResultTraceName[] __asm__("s_0967d23c");
+extern const char handleHUMProcessingTraceName[] __asm__("s_0967d28c");
+extern const char processHUMProcessingTraceName[] __asm__("s_0967d2e0");
+extern const char handleHUMStatusTraceName[] __asm__("s_0967d338");
+extern const char processHUMResultTraceName[] __asm__("s_0967d388");
+extern const char processEventTraceName[] __asm__("s_0967d3dc");
+extern const char processConnectedTraceName[] __asm__("s_0967d42c");
+extern const char processStatusTraceName[] __asm__("s_0967d480");
+extern const char processErrorTraceName[] __asm__("s_0967d4d0");
+extern const char processDisconnectedTraceName[] __asm__("s_0967d520");
+extern const char processStatusClampEnergyStateTraceName[] __asm__("s_0967d574");
+extern const char processStatusDrivingStateTraceName[] __asm__("s_0967d5d4");
+extern const char processStatusDrivingInfoTraceName[] __asm__("s_0967d630");
+extern const char processStatusSoundInfo_1TraceName[] __asm__("s_0967d68c");
+extern const char processStatusExteriorLightTraceName[] __asm__("s_0967d6e8");
+extern const char processStatusInteriorLightTraceName[] __asm__("s_0967d744");
+extern const char processStatusOilLevelCyclicTraceName[] __asm__("s_0967d7a0");
+extern const char processStatusOilLevelCdefTraceName[] __asm__("s_0967d7fc");
+extern const char constructorTraceName[] __asm__("s_0967d858");
+extern const char processEventTimerTraceName[] __asm__("s_0967d8ac");
+extern const char stopTimerTraceName[] __asm__("s_0967d900");
+extern const char startTimerTraceName[] __asm__("s_0967d94c");
+extern const char startDMSTimerTraceName[] __asm__("s_0967d998");
+extern const char stopDMSTimerTraceName[] __asm__("s_0967d9e8");
+extern const char cSPHKeyPanelNotificationEventTraceName[] __asm__("s_0967da38");
+extern const char cSPHTelephonyStatesNotificationEventTraceName[] __asm__("s_0967da98");
+extern const char onDomainStatus_PhoneUpdateTraceName[] __asm__("s_0967db00");
+extern const char setPhoneDomainActiveTraceName[] __asm__("s_0967db5c");
+
+CHBTraceInfo requestSetTMDisplayStateTrace(requestSetTMDisplayStateTraceName);
+CHBTraceInfo processStatusVINTrace(processStatusVINTraceName);
+CHBTraceInfo handleHUMResultTrace(handleHUMResultTraceName);
+CHBTraceInfo handleHUMProcessingTrace(handleHUMProcessingTraceName);
+CHBTraceInfo processHUMProcessingTrace(processHUMProcessingTraceName);
+CHBTraceInfo handleHUMStatusTrace(handleHUMStatusTraceName);
+CHBTraceInfo processHUMResultTrace(processHUMResultTraceName);
+CHBTraceInfo processEventTrace(processEventTraceName);
+CHBTraceInfo processConnectedTrace(processConnectedTraceName);
+CHBTraceInfo processStatusTrace(processStatusTraceName);
+CHBTraceInfo processErrorTrace(processErrorTraceName);
+CHBTraceInfo processDisconnectedTrace(processDisconnectedTraceName);
+CHBTraceInfo processStatusClampEnergyStateTrace(processStatusClampEnergyStateTraceName);
+CHBTraceInfo processStatusDrivingStateTrace(processStatusDrivingStateTraceName);
+CHBTraceInfo processStatusDrivingInfoTrace(processStatusDrivingInfoTraceName);
+CHBTraceInfo processStatusSoundInfo_1Trace(processStatusSoundInfo_1TraceName);
+CHBTraceInfo processStatusExteriorLightTrace(processStatusExteriorLightTraceName);
+CHBTraceInfo processStatusInteriorLightTrace(processStatusInteriorLightTraceName);
+CHBTraceInfo processStatusOilLevelCyclicTrace(processStatusOilLevelCyclicTraceName);
+CHBTraceInfo processStatusOilLevelCdefTrace(processStatusOilLevelCdefTraceName);
+CHBTraceInfo constructorTrace(constructorTraceName);
+CHBTraceInfo processEventTimerTrace(processEventTimerTraceName);
+CHBTraceInfo stopTimerTrace(stopTimerTraceName);
+CHBTraceInfo startTimerTrace(startTimerTraceName);
+CHBTraceInfo startDMSTimerTrace(startDMSTimerTraceName);
+CHBTraceInfo stopDMSTimerTrace(stopDMSTimerTraceName);
+CHBTraceInfo cSPHKeyPanelNotificationEventTrace(cSPHKeyPanelNotificationEventTraceName);
+CHBTraceInfo cSPHTelephonyStatesNotificationEventTrace(cSPHTelephonyStatesNotificationEventTraceName);
+CHBTraceInfo onDomainStatus_PhoneUpdateTrace(onDomainStatus_PhoneUpdateTraceName);
+CHBTraceInfo setPhoneDomainActiveTrace(setPhoneDomainActiveTraceName);

@@ -19,21 +19,6 @@ void staticInit089c3268(int initialize, int priority)
         traceInfoFini(&trace089c3268);
 }
 
-extern const CHBTraceInfo trace089c3910 __asm__("d_09d08c28");
-extern const char name089c3910[] __asm__("s_0971cbc4");
-void staticInit089c3910(int initialize, int priority) __asm__("FUN_089c390c");
-
-void staticInit089c3910(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&trace089c3910, name089c3910);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&trace089c3910);
-}
-
 extern const CHBTraceInfo trace089c42dc __asm__("d_09d08c34");
 extern const char name089c42dc[] __asm__("s_0971ccf0");
 void staticInit089c42dc(int initialize, int priority) __asm__("FUN_089c42d8");

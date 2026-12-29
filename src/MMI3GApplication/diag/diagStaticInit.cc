@@ -1,78 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBStaticInit.h"
 
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplProcessEventTrace __asm__("d_09ce0a80");
-extern const char navigationCSPHNavAudiNG3ImplProcessEventName[] __asm__("s_09568720");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplAFARequestTrace __asm__("d_09ce0a74");
-extern const char navigationCSPHNavAudiNG3ImplAFARequestName[] __asm__("s_09568764");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplAFAResponseTrace __asm__("d_09ce0a68");
-extern const char navigationCSPHNavAudiNG3ImplAFAResponseName[] __asm__("s_095687a8");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplETCRequestTrace __asm__("d_09ce0a5c");
-extern const char navigationCSPHNavAudiNG3ImplETCRequestName[] __asm__("s_095687ec");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplETCResponseTrace __asm__("d_09ce0a50");
-extern const char navigationCSPHNavAudiNG3ImplETCResponseName[] __asm__("s_09568830");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplDCResponseTrace __asm__("d_09ce0a44");
-extern const char navigationCSPHNavAudiNG3ImplDCResponseName[] __asm__("s_09568874");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplDISKResponseTrace __asm__("d_09ce0a38");
-extern const char navigationCSPHNavAudiNG3ImplDISKResponseName[] __asm__("s_095688b8");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplDMRequestTrace __asm__("d_09ce0a2c");
-extern const char navigationCSPHNavAudiNG3ImplDMRequestName[] __asm__("s_09568900");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplDMResponseTrace __asm__("d_09ce0a20");
-extern const char navigationCSPHNavAudiNG3ImplDMResponseName[] __asm__("s_09568944");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplLIRequestTrace __asm__("d_09ce0a14");
-extern const char navigationCSPHNavAudiNG3ImplLIRequestName[] __asm__("s_09568988");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplLIResponseTrace __asm__("d_09ce0a08");
-extern const char navigationCSPHNavAudiNG3ImplLIResponseName[] __asm__("s_095689cc");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplLISPRequestTrace __asm__("d_09ce09fc");
-extern const char navigationCSPHNavAudiNG3ImplLISPRequestName[] __asm__("s_09568a10");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplLISPResponseTrace __asm__("d_09ce09f0");
-extern const char navigationCSPHNavAudiNG3ImplLISPResponseName[] __asm__("s_09568a54");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplPOIRequestTrace __asm__("d_09ce09e4");
-extern const char navigationCSPHNavAudiNG3ImplPOIRequestName[] __asm__("s_09568a9c");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplPOIResponseTrace __asm__("d_09ce09d8");
-extern const char navigationCSPHNavAudiNG3ImplPOIResponseName[] __asm__("s_09568ae0");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRCRequestTrace __asm__("d_09ce09cc");
-extern const char navigationCSPHNavAudiNG3ImplRCRequestName[] __asm__("s_09568b24");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRGManeuverKombiTrace __asm__("d_09ce09c0");
-extern const char navigationCSPHNavAudiNG3ImplRGManeuverKombiName[] __asm__("s_09568b68");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRGNaviRequestAudioTrace __asm__("d_09ce09b4");
-extern const char navigationCSPHNavAudiNG3ImplRGNaviRequestAudioName[] __asm__("s_09568bb0");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRGRequestTrace __asm__("d_09ce09a8");
-extern const char navigationCSPHNavAudiNG3ImplRGRequestName[] __asm__("s_09568bfc");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRGResponseTrace __asm__("d_09ce099c");
-extern const char navigationCSPHNavAudiNG3ImplRGResponseName[] __asm__("s_09568c40");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRMRequestTrace __asm__("d_09ce0990");
-extern const char navigationCSPHNavAudiNG3ImplRMRequestName[] __asm__("s_09568c84");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRMResponseTrace __asm__("d_09ce0984");
-extern const char navigationCSPHNavAudiNG3ImplRMResponseName[] __asm__("s_09568cc8");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRRDRequestTrace __asm__("d_09ce0978");
-extern const char navigationCSPHNavAudiNG3ImplRRDRequestName[] __asm__("s_09568d0c");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRRDResponseTrace __asm__("d_09ce096c");
-extern const char navigationCSPHNavAudiNG3ImplRRDResponseName[] __asm__("s_09568d50");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplTestRouteUpdateTrace __asm__("d_09ce0960");
-extern const char navigationCSPHNavAudiNG3ImplTestRouteUpdateName[] __asm__("s_09568d94");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplTestCommandTrace __asm__("d_09ce0954");
-extern const char navigationCSPHNavAudiNG3ImplTestCommandName[] __asm__("s_09568ddc");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRGRT2BlocksTrace __asm__("d_09ce0948");
-extern const char navigationCSPHNavAudiNG3ImplRGRT2BlocksName[] __asm__("s_09568e20");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRGRT2SegmentsTrace __asm__("d_09ce093c");
-extern const char navigationCSPHNavAudiNG3ImplRGRT2SegmentsName[] __asm__("s_09568e64");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRGAlternativeRoutesTrace __asm__("d_09ce0930");
-extern const char navigationCSPHNavAudiNG3ImplRGAlternativeRoutesName[] __asm__("s_09568eac");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplRGRCCITrace __asm__("d_09ce0924");
-extern const char navigationCSPHNavAudiNG3ImplRGRCCIName[] __asm__("s_09568ef8");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplTRRequestTrace __asm__("d_09ce0918");
-extern const char navigationCSPHNavAudiNG3ImplTRRequestName[] __asm__("s_09568f38");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplTurnlistTrace __asm__("d_09ce090c");
-extern const char navigationCSPHNavAudiNG3ImplTurnlistName[] __asm__("s_09568f7c");
-extern CHBTraceInfo navigationCSPHNavAudiNG3ImplDiagnosisTrace __asm__("d_09ce0900");
-extern const char navigationCSPHNavAudiNG3ImplDiagnosisName[] __asm__("s_09568fbc");
-extern CHBTraceCommand navigationTmcReroutingCommand __asm__("d_09ce08e4");
-CHBTraceCommandHandler navigationTmcReroutingHandler __asm__("FUN_08576fe8");
-extern const char navigationTmcReroutingName[] __asm__("s_09569000");
-extern const char navigationTmcReroutingName2[] __asm__("s_09569034");
-extern CHBTraceCommandParameter timeParam __asm__("d_09ce08d4");
-extern const char timeName[] __asm__("s_095690ac");
 extern CHBTraceInfo navigationNavUpdateCtrlInOutTrace __asm__("d_09ce0e14");
 extern const char navigationNavUpdateCtrlInOutName[] __asm__("s_09572718");
 extern CHBTraceInfo navigationNavUpdateCtrlDebugTrace __asm__("d_09ce0e08");
@@ -184,20 +112,7 @@ extern CHBString nAVIUPDATEText __asm__("d_09ce0bf0");
 extern const char nAVIUPDATEName[] __asm__("s_09572ccc");
 extern CHBString tmpClearNobssText __asm__("d_09ce0bec");
 extern const char tmpClearNobssName[] __asm__("s_09572cd8");
-extern CHBTraceInfo diagdvdtestCSPDiagDVDTestConstructorTrace __asm__("d_09ce1db8");
-extern const char diagdvdtestCSPDiagDVDTestConstructorName[] __asm__("s_095935f8");
-extern CHBTraceInfo diagdvdtestCSPDiagDVDTestDestructorTrace __asm__("d_09ce1dac");
-extern const char diagdvdtestCSPDiagDVDTestDestructorName[] __asm__("s_09593638");
-extern CHBTraceInfo diagdvdtestCSPDiagDVDTestGetImplVersionTrace __asm__("d_09ce1da0");
-extern const char diagdvdtestCSPDiagDVDTestGetImplVersionName[] __asm__("s_09593678");
-extern CHBTraceInfo diagdvdtestCSPDiagDVDTestRequestStartDVDTestTrace __asm__("d_09ce1d94");
-extern const char diagdvdtestCSPDiagDVDTestRequestStartDVDTestName[] __asm__("s_095936bc");
-extern CHBTraceInfo diagdvdtestCSPDiagDVDTestRequestStopDVDTestTrace __asm__("d_09ce1d88");
-extern const char diagdvdtestCSPDiagDVDTestRequestStopDVDTestName[] __asm__("s_09593704");
-extern CHBTraceInfo diagdvdtestCSPDiagDVDTestStopDVDTestTrace __asm__("d_09ce1d7c");
-extern const char diagdvdtestCSPDiagDVDTestStopDVDTestName[] __asm__("s_0959374c");
-extern CHBTraceInfo diagdvdtestCSPDiagDVDTestProcessEventTrace __asm__("d_09ce1d70");
-extern const char diagdvdtestCSPDiagDVDTestProcessEventName[] __asm__("s_0959378c");
+
 extern CHBTraceInfo diagdvdtestCDiagDVDTestExecuteJobConstructorTrace __asm__("d_09ce1e58");
 extern const char diagdvdtestCDiagDVDTestExecuteJobConstructorName[] __asm__("s_09593c30");
 extern CHBTraceInfo diagdvdtestCDiagDVDTestExecuteJobDestructorTrace __asm__("d_09ce1e4c");
@@ -222,40 +137,11 @@ extern CHBTraceInfo diagdvdtestFileIOOpenTrace __asm__("d_09ce1de0");
 extern const char diagdvdtestFileIOOpenName[] __asm__("s_09593eec");
 extern CHBTraceInfo diagdvdtestFileIOOperatordeleteTrace __asm__("d_09ce1dd4");
 extern const char diagdvdtestFileIOOperatordeleteName[] __asm__("s_09593f1c");
-extern CHBTraceInfo diagserImplCPDiagSerRequestStartTestTrace __asm__("d_09ce1f60");
-extern const char diagserImplCPDiagSerRequestStartTestName[] __asm__("s_09594de8");
-extern CHBTraceInfo diagserImplCPDiagSerRequestStopTestTrace __asm__("d_09ce1f54");
-extern const char diagserImplCPDiagSerRequestStopTestName[] __asm__("s_09594e28");
-extern CHBTraceInfo diagserImplCPDiagSerProcessEventTrace __asm__("d_09ce1f48");
-extern const char diagserImplCPDiagSerProcessEventName[] __asm__("s_09594e68");
-extern CHBTraceInfo diagserImplCPDiagSerRequestKillIpodProcessTrace __asm__("d_09ce1f3c");
-extern const char diagserImplCPDiagSerRequestKillIpodProcessName[] __asm__("s_09594ea4");
-extern CHBTraceInfo diagserImplCPDiagSerGetIpodPidTrace __asm__("d_09ce1f30");
-extern const char diagserImplCPDiagSerGetIpodPidName[] __asm__("s_09594eec");
-extern CHBTraceInfo diagserImplCPDiagSerConstructorTrace __asm__("d_09ce1f24");
-extern const char diagserImplCPDiagSerConstructorName[] __asm__("s_09594f28");
-extern CHBTraceInfo diagserImplCPDiagSerRequestStartIpodTestTrace __asm__("d_09ce1f18");
-extern const char diagserImplCPDiagSerRequestStartIpodTestName[] __asm__("s_09594f64");
-extern CHBTraceInfo diagserImplCPDiagSerRequestResetStatisticTrace __asm__("d_09ce1f0c");
-extern const char diagserImplCPDiagSerRequestResetStatisticName[] __asm__("s_09594fa8");
+
 extern CHBTraceInfo diagserWorkerReadCReadThreadTrace __asm__("d_09ce1f88");
 extern const char diagserWorkerReadCReadThreadName[] __asm__("s_09595170");
 extern CHBTraceInfo diagserWorkerReadCReadThreadTrace2 __asm__("d_09ce1f7c");
 extern const char diagserWorkerReadCReadThreadName2[] __asm__("s_095951b4");
-extern CHBTraceInfo driveCPDriveImplRequestInsertTrace __asm__("d_09ce27c0");
-extern const char driveCPDriveImplRequestInsertName[] __asm__("s_09599e24");
-extern CHBTraceInfo driveCPDriveImplRequestEjectTrace __asm__("d_09ce27b4");
-extern const char driveCPDriveImplRequestEjectName[] __asm__("s_09599e5c");
-extern CHBTraceInfo driveCPDriveImplRequestSelectTrace __asm__("d_09ce27a8");
-extern const char driveCPDriveImplRequestSelectName[] __asm__("s_09599e94");
-extern CHBTraceInfo driveCPDriveImplRequestAbortTrace __asm__("d_09ce279c");
-extern const char driveCPDriveImplRequestAbortName[] __asm__("s_09599ecc");
-extern CHBTraceInfo driveCPDriveImplResponseLoaderInfoTrace __asm__("d_09ce2790");
-extern const char driveCPDriveImplResponseLoaderInfoName[] __asm__("s_09599f04");
-extern CHBTraceInfo driveCPDriveImplResponseDiagnosticInfoTrace __asm__("d_09ce2784");
-extern const char driveCPDriveImplResponseDiagnosticInfoName[] __asm__("s_09599f44");
-extern CHBTraceInfo driveCPDriveImplResponseDiscInfoTrace __asm__("d_09ce2778");
-extern const char driveCPDriveImplResponseDiscInfoName[] __asm__("s_09599f88");
 
 extern CHBTraceInfo cPDiagnosisProcessDevEventTrace __asm__("d_09cf5bbc");
 extern const char cPDiagnosisProcessDevEventName[] __asm__("s_095d1c90");
@@ -270,159 +156,13 @@ extern const char cPDiagnosisSendMessageToSystemName[] __asm__("s_095d1d5c");
 extern CHBTraceInfo cPDiagnosisProcessDiagCommandEventTrace __asm__("d_09cf5b80");
 extern const char cPDiagnosisProcessDiagCommandEventName[] __asm__("s_095d1d90");
 
-void initializeNavigationCSPHNavAudiNG3ImplProcessEvent(int initialize, int priority) __asm__("FUN_0857e070");
 void initializeNavigationNavUpdateCtrlInOut(int initialize, int priority) __asm__("FUN_0858f42c");
-void initializeDiagdvdtestCSPDiagDVDTestConstructor(int initialize, int priority) __asm__("FUN_085e1614");
+
 void initializeDiagdvdtestCDiagDVDTestExecuteJobConstructor(int initialize, int priority) __asm__("FUN_085e30b4");
-void initializeDiagserImplCPDiagSerRequestStartTest(int initialize, int priority) __asm__("FUN_085e5ce8");
+
 void initializeDiagserWorkerReadCReadThread(int initialize, int priority) __asm__("FUN_085e6488");
-void initializeDriveCPDriveImplRequestInsert(int initialize, int priority) __asm__("FUN_085f0ec4");
 
 void initializeCPDiagnosisProcessDevEvent(int initialize, int priority) __asm__("FUN_086f4228");
-
-void initializeNavigationCSPHNavAudiNG3ImplProcessEvent(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplProcessEventTrace, navigationCSPHNavAudiNG3ImplProcessEventName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplAFARequestTrace, navigationCSPHNavAudiNG3ImplAFARequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplAFAResponseTrace, navigationCSPHNavAudiNG3ImplAFAResponseName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplETCRequestTrace, navigationCSPHNavAudiNG3ImplETCRequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplETCResponseTrace, navigationCSPHNavAudiNG3ImplETCResponseName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplDCResponseTrace, navigationCSPHNavAudiNG3ImplDCResponseName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplDISKResponseTrace, navigationCSPHNavAudiNG3ImplDISKResponseName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplDMRequestTrace, navigationCSPHNavAudiNG3ImplDMRequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplDMResponseTrace, navigationCSPHNavAudiNG3ImplDMResponseName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplLIRequestTrace, navigationCSPHNavAudiNG3ImplLIRequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplLIResponseTrace, navigationCSPHNavAudiNG3ImplLIResponseName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplLISPRequestTrace, navigationCSPHNavAudiNG3ImplLISPRequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplLISPResponseTrace, navigationCSPHNavAudiNG3ImplLISPResponseName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplPOIRequestTrace, navigationCSPHNavAudiNG3ImplPOIRequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplPOIResponseTrace, navigationCSPHNavAudiNG3ImplPOIResponseName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRCRequestTrace, navigationCSPHNavAudiNG3ImplRCRequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRGManeuverKombiTrace, navigationCSPHNavAudiNG3ImplRGManeuverKombiName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRGNaviRequestAudioTrace, navigationCSPHNavAudiNG3ImplRGNaviRequestAudioName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRGRequestTrace, navigationCSPHNavAudiNG3ImplRGRequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRGResponseTrace, navigationCSPHNavAudiNG3ImplRGResponseName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRMRequestTrace, navigationCSPHNavAudiNG3ImplRMRequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRMResponseTrace, navigationCSPHNavAudiNG3ImplRMResponseName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRRDRequestTrace, navigationCSPHNavAudiNG3ImplRRDRequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRRDResponseTrace, navigationCSPHNavAudiNG3ImplRRDResponseName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplTestRouteUpdateTrace, navigationCSPHNavAudiNG3ImplTestRouteUpdateName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplTestCommandTrace, navigationCSPHNavAudiNG3ImplTestCommandName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRGRT2BlocksTrace, navigationCSPHNavAudiNG3ImplRGRT2BlocksName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRGRT2SegmentsTrace, navigationCSPHNavAudiNG3ImplRGRT2SegmentsName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRGAlternativeRoutesTrace, navigationCSPHNavAudiNG3ImplRGAlternativeRoutesName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplRGRCCITrace, navigationCSPHNavAudiNG3ImplRGRCCIName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplTRRequestTrace, navigationCSPHNavAudiNG3ImplTRRequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplTurnlistTrace, navigationCSPHNavAudiNG3ImplTurnlistName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationCSPHNavAudiNG3ImplDiagnosisTrace, navigationCSPHNavAudiNG3ImplDiagnosisName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(navigationTmcReroutingCommand, navigationTmcReroutingHandler, navigationTmcReroutingName, navigationTmcReroutingName2);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(timeParam, navigationTmcReroutingCommand, timeName, 1);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(timeParam);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationTmcReroutingCommand);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplDiagnosisTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplTurnlistTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplTRRequestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRGRCCITrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRGAlternativeRoutesTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRGRT2SegmentsTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRGRT2BlocksTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplTestCommandTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplTestRouteUpdateTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRRDResponseTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRRDRequestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRMResponseTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRMRequestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRGResponseTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRGRequestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRGNaviRequestAudioTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRGManeuverKombiTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplRCRequestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplPOIResponseTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplPOIRequestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplLISPResponseTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplLISPRequestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplLIResponseTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplLIRequestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplDMResponseTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplDMRequestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplDISKResponseTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplDCResponseTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplETCResponseTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplETCRequestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplAFAResponseTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplAFARequestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(navigationCSPHNavAudiNG3ImplProcessEventTrace);
-}
 
 void initializeNavigationNavUpdateCtrlInOut(int initialize, int priority)
 {
@@ -616,38 +356,6 @@ void initializeNavigationNavUpdateCtrlInOut(int initialize, int priority)
         destroy(navigationNavUpdateCtrlInOutTrace);
 }
 
-void initializeDiagdvdtestCSPDiagDVDTestConstructor(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagdvdtestCSPDiagDVDTestConstructorTrace, diagdvdtestCSPDiagDVDTestConstructorName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagdvdtestCSPDiagDVDTestDestructorTrace, diagdvdtestCSPDiagDVDTestDestructorName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagdvdtestCSPDiagDVDTestGetImplVersionTrace, diagdvdtestCSPDiagDVDTestGetImplVersionName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagdvdtestCSPDiagDVDTestRequestStartDVDTestTrace, diagdvdtestCSPDiagDVDTestRequestStartDVDTestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagdvdtestCSPDiagDVDTestRequestStopDVDTestTrace, diagdvdtestCSPDiagDVDTestRequestStopDVDTestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagdvdtestCSPDiagDVDTestStopDVDTestTrace, diagdvdtestCSPDiagDVDTestStopDVDTestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagdvdtestCSPDiagDVDTestProcessEventTrace, diagdvdtestCSPDiagDVDTestProcessEventName);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagdvdtestCSPDiagDVDTestProcessEventTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagdvdtestCSPDiagDVDTestStopDVDTestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagdvdtestCSPDiagDVDTestRequestStopDVDTestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagdvdtestCSPDiagDVDTestRequestStartDVDTestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagdvdtestCSPDiagDVDTestGetImplVersionTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagdvdtestCSPDiagDVDTestDestructorTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagdvdtestCSPDiagDVDTestConstructorTrace);
-}
-
 void initializeDiagdvdtestCDiagDVDTestExecuteJobConstructor(int initialize, int priority)
 {
     if (int now = priority == 0xffff && initialize == 1)
@@ -700,42 +408,6 @@ void initializeDiagdvdtestCDiagDVDTestExecuteJobConstructor(int initialize, int 
         destroy(diagdvdtestCDiagDVDTestExecuteJobConstructorTrace);
 }
 
-void initializeDiagserImplCPDiagSerRequestStartTest(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagserImplCPDiagSerRequestStartTestTrace, diagserImplCPDiagSerRequestStartTestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagserImplCPDiagSerRequestStopTestTrace, diagserImplCPDiagSerRequestStopTestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagserImplCPDiagSerProcessEventTrace, diagserImplCPDiagSerProcessEventName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagserImplCPDiagSerRequestKillIpodProcessTrace, diagserImplCPDiagSerRequestKillIpodProcessName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagserImplCPDiagSerGetIpodPidTrace, diagserImplCPDiagSerGetIpodPidName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagserImplCPDiagSerConstructorTrace, diagserImplCPDiagSerConstructorName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagserImplCPDiagSerRequestStartIpodTestTrace, diagserImplCPDiagSerRequestStartIpodTestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(diagserImplCPDiagSerRequestResetStatisticTrace, diagserImplCPDiagSerRequestResetStatisticName);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagserImplCPDiagSerRequestResetStatisticTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagserImplCPDiagSerRequestStartIpodTestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagserImplCPDiagSerConstructorTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagserImplCPDiagSerGetIpodPidTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagserImplCPDiagSerRequestKillIpodProcessTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagserImplCPDiagSerProcessEventTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagserImplCPDiagSerRequestStopTestTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(diagserImplCPDiagSerRequestStartTestTrace);
-}
-
 void initializeDiagserWorkerReadCReadThread(int initialize, int priority)
 {
     if (int now = priority == 0xffff && initialize == 1)
@@ -746,38 +418,6 @@ void initializeDiagserWorkerReadCReadThread(int initialize, int priority)
         destroy(diagserWorkerReadCReadThreadTrace2);
     if (int now = priority == 0xffff && initialize == 0)
         destroy(diagserWorkerReadCReadThreadTrace);
-}
-
-void initializeDriveCPDriveImplRequestInsert(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(driveCPDriveImplRequestInsertTrace, driveCPDriveImplRequestInsertName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(driveCPDriveImplRequestEjectTrace, driveCPDriveImplRequestEjectName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(driveCPDriveImplRequestSelectTrace, driveCPDriveImplRequestSelectName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(driveCPDriveImplRequestAbortTrace, driveCPDriveImplRequestAbortName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(driveCPDriveImplResponseLoaderInfoTrace, driveCPDriveImplResponseLoaderInfoName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(driveCPDriveImplResponseDiagnosticInfoTrace, driveCPDriveImplResponseDiagnosticInfoName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(driveCPDriveImplResponseDiscInfoTrace, driveCPDriveImplResponseDiscInfoName);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(driveCPDriveImplResponseDiscInfoTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(driveCPDriveImplResponseDiagnosticInfoTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(driveCPDriveImplResponseLoaderInfoTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(driveCPDriveImplRequestAbortTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(driveCPDriveImplRequestSelectTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(driveCPDriveImplRequestEjectTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(driveCPDriveImplRequestInsertTrace);
 }
 
 void initializeCPDiagnosisProcessDevEvent(int initialize, int priority)

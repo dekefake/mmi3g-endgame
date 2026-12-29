@@ -1,0 +1,19 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_cHBDmsSqlServiceImpl_makeDirectoryTrace=0x08315184 _GLOBAL__I_cHBDmsSqlServiceImpl_makeDirectoryTrace=0x08315168 _Z41__static_initialization_and_destruction_0ii=0x0831500c _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cHBDmsSqlServiceImpl_checkExistensOfFileTrace=0x09cd8b44 cHBDmsSqlServiceImpl_executeJobTrace=0x09cd8b5c cHBDmsSqlServiceImpl_handleErrorOutputTrace=0x09cd8b2c cHBDmsSqlServiceImpl_handleReplaceTrace=0x09cd8b38 cHBDmsSqlServiceImpl_makeDirectoryTrace=0x09cd8b68 cHBDmsSqlServiceImpl_startQueueTrace=0x09cd8b50 cHBDmsSqlTrace_traceTrace=0x09cd8b20 */
+#include "CHBTraceInfo.h"
+
+extern const char cHBDmsSqlServiceImpl_makeDirectoryTraceName[] __asm__("s_094873c8");
+extern const char cHBDmsSqlServiceImpl_executeJobTraceName[] __asm__("s_09487414");
+extern const char cHBDmsSqlServiceImpl_startQueueTraceName[] __asm__("s_09487460");
+extern const char cHBDmsSqlServiceImpl_checkExistensOfFileTraceName[] __asm__("s_094874ac");
+extern const char cHBDmsSqlServiceImpl_handleReplaceTraceName[] __asm__("s_09487500");
+extern const char cHBDmsSqlServiceImpl_handleErrorOutputTraceName[] __asm__("s_0948754c");
+extern const char cHBDmsSqlTrace_traceTraceName[] __asm__("s_0948759c");
+
+CHBTraceInfo cHBDmsSqlServiceImpl_makeDirectoryTrace(cHBDmsSqlServiceImpl_makeDirectoryTraceName);
+CHBTraceInfo cHBDmsSqlServiceImpl_executeJobTrace(cHBDmsSqlServiceImpl_executeJobTraceName);
+CHBTraceInfo cHBDmsSqlServiceImpl_startQueueTrace(cHBDmsSqlServiceImpl_startQueueTraceName);
+CHBTraceInfo cHBDmsSqlServiceImpl_checkExistensOfFileTrace(cHBDmsSqlServiceImpl_checkExistensOfFileTraceName);
+CHBTraceInfo cHBDmsSqlServiceImpl_handleReplaceTrace(cHBDmsSqlServiceImpl_handleReplaceTraceName);
+CHBTraceInfo cHBDmsSqlServiceImpl_handleErrorOutputTrace(cHBDmsSqlServiceImpl_handleErrorOutputTraceName);
+CHBTraceInfo cHBDmsSqlTrace_traceTrace(cHBDmsSqlTrace_traceTraceName);

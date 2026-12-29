@@ -1,0 +1,63 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_ctorTrace=0x08995650 _GLOBAL__I_ctorTrace=0x08995634 _Z41__static_initialization_and_destruction_0ii=0x08995150 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 convertResult_errorResultTrace=0x09d070d4 convertResult_successResultTrace=0x09d070e0 ctorTrace=0x09d07200 dtorTrace=0x09d071f4 dumpCallInformationTrace=0x09d070c8 dumpSingleCGCallInformationTrace=0x09d070b0 dumpSingleCallInformationTrace=0x09d070bc onActivationStatusUpdateTrace=0x09d071b8 onHandsFreeStatusUpdateTrace=0x09d071a0 onIMSIUpdateTrace=0x09d07188 onLockStatusUpdateTrace=0x09d071ac onMuteStatusUpdateTrace=0x09d07194 onPowerStatusUpdateTrace=0x09d071c4 onSIMIDUpdateTrace=0x09d0717c onSendDTMFInProgressUpdateTrace=0x09d07164 onSignalQualityUpdateTrace=0x09d07170 requestChangeCodeFailedTrace=0x09d07104 requestDialAbortFailedTrace=0x09d070ec requestPhoneEnableFailedTrace=0x09d07110 requestSendDTMFFailedTrace=0x09d070f8 requestSwitchPhonePowerFailedTrace=0x09d0711c responseChangeCodeTrace=0x09d07140 responseDialAbortTrace=0x09d07128 responseInvalidTrace=0x09d071e8 responsePhoneEnableTrace=0x09d0714c responseSendDTMFTrace=0x09d07134 responseSwitchPhonePowerTrace=0x09d07158 setHWNotificationsTrace=0x09d071d0 setNotificationsTrace=0x09d071dc */
+#include "CHBTraceInfo.h"
+
+extern const char ctorTraceName[] __asm__("s_09705680");
+extern const char dtorTraceName[] __asm__("s_097056c4");
+extern const char responseInvalidTraceName[] __asm__("s_09705708");
+extern const char setNotificationsTraceName[] __asm__("s_09705758");
+extern const char setHWNotificationsTraceName[] __asm__("s_097057a8");
+extern const char onPowerStatusUpdateTraceName[] __asm__("s_097057fc");
+extern const char onActivationStatusUpdateTraceName[] __asm__("s_09705850");
+extern const char onLockStatusUpdateTraceName[] __asm__("s_097058a8");
+extern const char onHandsFreeStatusUpdateTraceName[] __asm__("s_097058fc");
+extern const char onMuteStatusUpdateTraceName[] __asm__("s_09705954");
+extern const char onIMSIUpdateTraceName[] __asm__("s_097059a8");
+extern const char onSIMIDUpdateTraceName[] __asm__("s_097059f4");
+extern const char onSignalQualityUpdateTraceName[] __asm__("s_09705a40");
+extern const char onSendDTMFInProgressUpdateTraceName[] __asm__("s_09705a94");
+extern const char responseSwitchPhonePowerTraceName[] __asm__("s_09705af0");
+extern const char responsePhoneEnableTraceName[] __asm__("s_09705b48");
+extern const char responseChangeCodeTraceName[] __asm__("s_09705b9c");
+extern const char responseSendDTMFTraceName[] __asm__("s_09705bf0");
+extern const char responseDialAbortTraceName[] __asm__("s_09705c40");
+extern const char requestSwitchPhonePowerFailedTraceName[] __asm__("s_09705c90");
+extern const char requestPhoneEnableFailedTraceName[] __asm__("s_09705cec");
+extern const char requestChangeCodeFailedTraceName[] __asm__("s_09705d44");
+extern const char requestSendDTMFFailedTraceName[] __asm__("s_09705d9c");
+extern const char requestDialAbortFailedTraceName[] __asm__("s_09705df0");
+extern const char convertResult_successResultTraceName[] __asm__("s_09705e48");
+extern const char convertResult_errorResultTraceName[] __asm__("s_09705ea4");
+extern const char dumpCallInformationTraceName[] __asm__("s_09705efc");
+extern const char dumpSingleCallInformationTraceName[] __asm__("s_09705f50");
+extern const char dumpSingleCGCallInformationTraceName[] __asm__("s_09705fa8");
+
+CHBTraceInfo ctorTrace(ctorTraceName);
+CHBTraceInfo dtorTrace(dtorTraceName);
+CHBTraceInfo responseInvalidTrace(responseInvalidTraceName);
+CHBTraceInfo setNotificationsTrace(setNotificationsTraceName);
+CHBTraceInfo setHWNotificationsTrace(setHWNotificationsTraceName);
+CHBTraceInfo onPowerStatusUpdateTrace(onPowerStatusUpdateTraceName);
+CHBTraceInfo onActivationStatusUpdateTrace(onActivationStatusUpdateTraceName);
+CHBTraceInfo onLockStatusUpdateTrace(onLockStatusUpdateTraceName);
+CHBTraceInfo onHandsFreeStatusUpdateTrace(onHandsFreeStatusUpdateTraceName);
+CHBTraceInfo onMuteStatusUpdateTrace(onMuteStatusUpdateTraceName);
+CHBTraceInfo onIMSIUpdateTrace(onIMSIUpdateTraceName);
+CHBTraceInfo onSIMIDUpdateTrace(onSIMIDUpdateTraceName);
+CHBTraceInfo onSignalQualityUpdateTrace(onSignalQualityUpdateTraceName);
+CHBTraceInfo onSendDTMFInProgressUpdateTrace(onSendDTMFInProgressUpdateTraceName);
+CHBTraceInfo responseSwitchPhonePowerTrace(responseSwitchPhonePowerTraceName);
+CHBTraceInfo responsePhoneEnableTrace(responsePhoneEnableTraceName);
+CHBTraceInfo responseChangeCodeTrace(responseChangeCodeTraceName);
+CHBTraceInfo responseSendDTMFTrace(responseSendDTMFTraceName);
+CHBTraceInfo responseDialAbortTrace(responseDialAbortTraceName);
+CHBTraceInfo requestSwitchPhonePowerFailedTrace(requestSwitchPhonePowerFailedTraceName);
+CHBTraceInfo requestPhoneEnableFailedTrace(requestPhoneEnableFailedTraceName);
+CHBTraceInfo requestChangeCodeFailedTrace(requestChangeCodeFailedTraceName);
+CHBTraceInfo requestSendDTMFFailedTrace(requestSendDTMFFailedTraceName);
+CHBTraceInfo requestDialAbortFailedTrace(requestDialAbortFailedTraceName);
+CHBTraceInfo convertResult_successResultTrace(convertResult_successResultTraceName);
+CHBTraceInfo convertResult_errorResultTrace(convertResult_errorResultTraceName);
+CHBTraceInfo dumpCallInformationTrace(dumpCallInformationTraceName);
+CHBTraceInfo dumpSingleCallInformationTrace(dumpSingleCallInformationTraceName);
+CHBTraceInfo dumpSingleCGCallInformationTrace(dumpSingleCGCallInformationTraceName);

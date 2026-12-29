@@ -57,16 +57,7 @@ extern const char dsiKeyIndexName[] __asm__("s_0959b4d0");
 extern CHBTraceCommandParameter dsiKeyboardIDParam2 __asm__("d_09ce2928");
 extern CHBTraceCommandParameter incCounterParam __asm__("d_09ce2918");
 extern const char incCounterName[] __asm__("s_0959b4e0");
-extern CHBTraceInfo cDSISocketChannelStartTrace __asm__("d_09cf5f74");
-extern const char cDSISocketChannelStartName[] __asm__("s_095d4800");
-extern CHBTraceInfo cDSISocketChannelSendStreamTrace __asm__("d_09cf5f68");
-extern const char cDSISocketChannelSendStreamName[] __asm__("s_095d4824");
-extern CHBTraceInfo cDSISocketChannelCreateServerConnectionTrace __asm__("d_09cf5f5c");
-extern const char cDSISocketChannelCreateServerConnectionName[] __asm__("s_095d4850");
-extern CHBTraceInfo cDSISocketChannelCreateIOConnectionTrace __asm__("d_09cf5f50");
-extern const char cDSISocketChannelCreateIOConnectionName[] __asm__("s_095d4888");
-extern CHBTraceInfo cDSISocketChannelCloseIOConnectionTrace __asm__("d_09cf5f44");
-extern const char cDSISocketChannelCloseIOConnectionName[] __asm__("s_095d48bc");
+
 extern CHBTraceInfo cDSIServiceAdapterConstructorTrace __asm__("d_09cf60a0");
 extern const char cDSIServiceAdapterConstructorName[] __asm__("s_095d529c");
 extern CHBTraceInfo cDSIServiceAdapterDestructorTrace __asm__("d_09cf6094");
@@ -101,7 +92,7 @@ extern CHBTraceInfo cDSIServiceAdapterProcessEventDSIAccessNotificatTrace __asm_
 extern const char cDSIServiceAdapterProcessEventDSIAccessNotificatName[] __asm__("s_095d55a8");
 
 void initializeKeypanelCKeyPanelDevCtrlTor(int initialize, int priority) __asm__("FUN_085fbaac");
-void initializeCDSISocketChannelStart(int initialize, int priority) __asm__("FUN_086fc270");
+
 void initializeCDSIServiceAdapterConstructor(int initialize, int priority) __asm__("FUN_086fec44");
 
 void initializeKeypanelCKeyPanelDevCtrlTor(int initialize, int priority)
@@ -206,30 +197,6 @@ void initializeKeypanelCKeyPanelDevCtrlTor(int initialize, int priority)
         destroy(keypanelCKeyPanelDevCtrlProcessIPCEventTrace);
     if (int now = priority == 0xffff && initialize == 0)
         destroy(keypanelCKeyPanelDevCtrlTorTrace);
-}
-
-void initializeCDSISocketChannelStart(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSISocketChannelStartTrace, cDSISocketChannelStartName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSISocketChannelSendStreamTrace, cDSISocketChannelSendStreamName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSISocketChannelCreateServerConnectionTrace, cDSISocketChannelCreateServerConnectionName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSISocketChannelCreateIOConnectionTrace, cDSISocketChannelCreateIOConnectionName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cDSISocketChannelCloseIOConnectionTrace, cDSISocketChannelCloseIOConnectionName);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSISocketChannelCloseIOConnectionTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSISocketChannelCreateIOConnectionTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSISocketChannelCreateServerConnectionTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSISocketChannelSendStreamTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cDSISocketChannelStartTrace);
 }
 
 void initializeCDSIServiceAdapterConstructor(int initialize, int priority)

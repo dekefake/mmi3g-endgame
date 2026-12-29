@@ -1007,10 +1007,8 @@ split src/MMI3GApplication/audio/CSGTextToSpeechApiHandle.cc
 split src/MMI3GApplication/audio/CAudioEventCtor.cc
 split src/MMI3GApplication/audio/staticInit2.cc
 split src/MMI3GApplication/video/CVideoManagerEvent.cc
-split src/MMI3GApplication/audio/staticInitReg.cc
 split src/MMI3GApplication/audio/staticInitMute.cc
 split src/MMI3GApplication/video/staticInit2.cc
-split src/MMI3GApplication/tuner/staticInit2.cc
 split src/MMI3GApplication/tuner/staticInitFsm.cc
 split src/MMI3GApplication/audio/CGAudioManagerBase.cc
 split src/MMI3GApplication/audio/CSGAudioManagement.cc
@@ -1020,7 +1018,6 @@ split src/MMI3GApplication/video/CVideoConnectionFocus.cc
 split src/MMI3GApplication/video/CVideoConnectionGet.cc
 split src/MMI3GApplication/video/CVideoConnectionPrint.cc
 split src/MMI3GApplication/audio/CAudioManagerRange.cc
-split src/MMI3GApplication/audio/staticInit.cc
 split src/MMI3GApplication/audio/CSPHSoundSA.cc
 split src/MMI3GApplication/audio/CSPHTTSSA.cc
 split src/MMI3GApplication/video/staticInit.cc
@@ -1029,7 +1026,6 @@ split src/MMI3GApplication/tuner/CTVTunerPresCtrlMode.cc
 split src/MMI3GApplication/tuner/CSPHSDARSTunerSA.cc
 split src/MMI3GApplication/tuner/CSPHTIMTunerSA.cc
 split src/MMI3GApplication/tuner/CSPHTVTunerSA.cc
-split src/MMI3GApplication/mme/CGMmeTableNames.cc
 split src/MMI3GApplication/mme/CPAudiMMEQueryCatalog.cc
 split src/MMI3GApplication/bt/CBTPersistenceData.cc
 split src/MMI3GApplication/bt/CBTCarInfoNotificationHandler.cc
@@ -1249,7 +1245,6 @@ split src/MMI3GApplication/bt/CSGTelDevPhoneApi_staticInit.cc
 split src/MMI3GApplication/bt/CSGBluetoothCallbacks_staticInit.cc
 split src/MMI3GApplication/bt/CSGObjectAccessCallbacks_staticInit.cc
 split src/MMI3GApplication/bt/CGTelDevPhoneCallBacks_staticInit.cc
-split src/MMI3GApplication/bt/CGTelDevDeviceDataCallBacks_staticInit.cc
 split src/MMI3GApplication/bt/CBTProfileServices_staticInit.cc
 split src/MMI3GApplication/bt/CBTAssertFwd2.cc
 split src/MMI3GApplication/bt/CBTBufRelease.cc
@@ -1301,7 +1296,6 @@ split src/MMI3GApplication/bt/CSGObjectAccessDeviceCtor.cc
 split src/MMI3GApplication/bt/CSGObjectAccessDeviceProxyCtor.cc
 split src/MMI3GApplication/bt/CSGBluetoothApiBase.cc
 split src/MMI3GApplication/bt/CGBluetoothDevCtrlTestSinks.cc
-split src/MMI3GApplication/media/externalMediaPlayerTraceInit.cc
 08f8f124 src/MMI3GApplication/bt/CGBluetoothDevCtrlTestSinkTexts.cc .rodata=0993e8f0
 split src/MMI3GApplication/bt/CSGTelDevApiLift.cc
 split src/MMI3GApplication/bt/CTelDevListCopy.cc
@@ -1335,7 +1329,6 @@ split src/MMI3GApplication/irc/CGIrcDevice.cc
 split src/MMI3GApplication/irc/ircWriteEntry.cc
 split src/MMI3GApplication/irc/CGIrcFileIOStream.cc
 split src/MMI3GApplication/irc/CGIrcFileContents.cc
-split src/MMI3GApplication/irc/CGIrcMutexStaticInit.cc
 split src/MMI3GApplication/hb/CHBTrace.cc
 split src/MMI3GApplication/hb/CHBTraceCommand.cc
 split src/MMI3GApplication/hb/CHBTraceStream.cc
@@ -3338,7 +3331,6 @@ split src/MMI3GApplication/misc26/TraceAV26L.cc
 split src/MMI3GApplication/misc26/TraceAV26M.cc
 split src/MMI3GApplication/misc26/TraceAV26N.cc
 split src/MMI3GApplication/misc26/TraceAV26O.cc
-split src/MMI3GApplication/hb/staticMultiBt29A.cc
 split src/MMI3GApplication/usb/CUsbBt29B.cc
 split src/MMI3GApplication/bt/CBTBt29A.cc
 split src/MMI3GApplication/browser/CBrowserBt29A.cc
@@ -3371,7 +3363,6 @@ split src/MMI3GApplication/eng/EngR30B.cc
 split src/MMI3GApplication/bt/CBTR30H.cc
 split src/MMI3GApplication/hb/staticMultiBt30A.cc
 split src/MMI3GApplication/bt/CBTR30I.cc
-split src/MMI3GApplication/hb/staticMultiBt30B.cc
 split src/MMI3GApplication/bt/CBTR32A.cc
 split src/MMI3GApplication/bt/CBTR32B.cc
 split src/MMI3GApplication/bt/CBTR32C.cc
@@ -3660,7 +3651,6 @@ split src/MMI3GApplication/swdl/iniParser.cc
 split src/MMI3GApplication/swdl/diagDispatch.cc
 split src/MMI3GApplication/swdl/dtcpNames.cc
 split src/MMI3GApplication/swdl/swdlImages.cc
-split src/MMI3GApplication/swdl/initSwdlMutexes.cc
 split src/MMI3GApplication/swdl/CSwdlFileOut_writeBytes.cc
 split src/MMI3GApplication/swdl/positionIn.cc
 split src/MMI3GApplication/dsi/CDSIProxy_createAccessProxy.cc
@@ -3910,7 +3900,6 @@ split src/MMI3GApplication/hb/stateGuardHandlers.cc
 split src/MMI3GApplication/eng/recordPair.cc
 split src/MMI3GApplication/bt/smsLevelSend.cc
 split src/MMI3GApplication/hb/devCtrlForwards.cc
-split src/MMI3GApplication/hb/staticTraceDevCtrl.cc
 split src/MMI3GApplication/hb/hbListReserveCtorInst.cc
 split src/MMI3GApplication/bt/bthsConverter.cc
 split src/MMI3GApplication/hb/devCtrlFileLoad.cc
@@ -7122,7 +7111,6 @@ split src/MMI3GApplication/infotainmentrecorder/CInfotainmentRecorderPresCtrl_ev
 split src/MMI3GApplication/infotainmentrecorder/CInfotainmentRecorderPresCtrl_persistenceEvent.cc
 split src/MMI3GApplication/infotainmentrecorder/CInfotainmentRecorderPresCtrl_requests.cc
 split src/MMI3GApplication/infotainmentrecorder/CInfotainmentRecorderPresCtrl_carKombiEvent.cc
-split src/MMI3GApplication/infotainmentrecorder/infotainmentRecorderTraceInit.cc
 split src/MMI3GApplication/infotainmentrecorder/CInfotainmentRecorderLogDevRangesStaticInit.cc
 split src/MMI3GApplication/iocontroller/CIOControllerEvent.cc
 split src/MMI3GApplication/iocontroller/CIOControllerNotificationConsumer.cc
@@ -7474,7 +7462,6 @@ split src/MMI3GApplication/car/CDomainPhone.cc
 split src/MMI3GApplication/car/CDomainAddressbook.cc
 split src/MMI3GApplication/car/CDomainMedia.cc
 split src/MMI3GApplication/car/CDomainTuner.cc
-split src/MMI3GApplication/car/CDomain_staticInit.cc
 split src/MMI3GApplication/car/CSystemInfo.cc
 split src/MMI3GApplication/car/CPOnOffFSM.cc
 split src/MMI3GApplication/car/CPOnOffFSM_processEvent.cc
@@ -7507,7 +7494,6 @@ split src/MMI3GApplication/car/COnOffFSMHandler_phoneActivity.cc
 split src/MMI3GApplication/car/COnOffFSMHandler_enterPhoneActivity.cc
 split src/MMI3GApplication/car/COnOffFSMHandler_traceAttributes.cc
 split src/MMI3GApplication/car/CCarKombiCDEFHandler_ctor.cc
-split src/MMI3GApplication/car/CCarKombiCDEFHandlerTraceInit.cc
 split src/MMI3GApplication/car/CCarKombiBaseHandlerStaticInit.cc
 split src/MMI3GApplication/car/CCarKombiBaseHandler_processLogDevInfoEvent.cc
 split src/MMI3GApplication/car/CCarDriverAssistanceBaseHandler_processLogDevInfoEvent.cc
@@ -7518,7 +7504,6 @@ split src/MMI3GApplication/car/identEvent.cc
 split src/MMI3GApplication/car/CCarKombiBAPHandler_ctor.cc
 split src/MMI3GApplication/car/CCarLightPresCtrl_ctor.cc
 split src/MMI3GApplication/car/CCarLightCDEFHandler_ctor.cc
-split src/MMI3GApplication/car/CCarLightCDEFHandlerTraceInit.cc
 split src/MMI3GApplication/car/CCarParkingSystemPresCtrl_ctor.cc
 split src/MMI3GApplication/car/CCarParkingSystemPresCtrl_dtor.cc
 split src/MMI3GApplication/car/CCarSideViewBAPHandler_ctor.cc
@@ -7849,7 +7834,6 @@ split src/MMI3GApplication/gcf/Ctemicphonectrlapi.cc
 split src/MMI3GApplication/bt/CBTListOpsGen.cc
 split src/MMI3GApplication/bt/CBTMsgFactoryGen.cc
 split src/MMI3GApplication/mme/CAudioManagementPresCtrlCtor.cc
-split src/MMI3GApplication/mme/CAudioManagementPresCtrlStaticInit.cc
 split src/MMI3GApplication/mme/CMediaListFlags.cc
 split src/MMI3GApplication/mme/CMediaKeyStream.cc
 split src/MMI3GApplication/mme/CMediaClock.cc
@@ -8188,7 +8172,6 @@ split src/MMI3GApplication/hb/CStatusValuesCopy.cc
 split src/MMI3GApplication/hb/CHBMemoryStaticInit.cc
 split src/MMI3GApplication/hb/CHBInvalidChannelStaticInit.cc
 split src/MMI3GApplication/hb/CHBStringStaticInit.cc
-split src/MMI3GApplication/hb/CHBTraceHelperStaticInit.cc
 split src/MMI3GApplication/hb/CHBTraceScopeManagerStaticInit.cc
 split src/MMI3GApplication/hb/CBareFDStaticInit.cc
 split src/MMI3GApplication/hb/CHBThreadStaticInit.cc
@@ -8605,7 +8588,6 @@ split src/MMI3GApplication/hb/CHBDirectoryEntryStream.cc
 split src/MMI3GApplication/hb/CHBEventCreatorStaticInit.cc
 split src/MMI3GApplication/hb/CHBInvalidProcessStaticInit.cc
 split src/MMI3GApplication/hb/CHBMostMessageStream.cc
-split src/MMI3GApplication/hb/CHBNullCommandStaticInit.cc
 split src/MMI3GApplication/hb/CHBNullVersionStaticInit.cc
 split src/MMI3GApplication/hb/CHBProcessHook.cc
 split src/MMI3GApplication/hb/CHBStringDataStaticInit.cc
@@ -8667,7 +8649,6 @@ split src/MMI3GApplication/mapviewer/rendererHelpers.cc
 split src/MMI3GApplication/nav/mostTrailCheck.cc
 split src/MMI3GApplication/bt/CSmsParkedI.cc
 split src/MMI3GApplication/bt/CBthsPhoneBookCtor.cc
-split src/MMI3GApplication/bt/CBthsPhoneBookTraceInit.cc
 split src/MMI3GApplication/bt/CBthsHmiCtrlStaticInit.cc
 split src/MMI3GApplication/bt/CBthsPhoneBookCRC.cc
 split src/MMI3GApplication/bt/CSGBluetoothDeviceParked.cc
@@ -9219,7 +9200,6 @@ split src/MMI3GApplication/swdl/CASWDLDeviceInfoPostCondition_fileDetails.cc
 split src/MMI3GApplication/swdl/CASWDLProgressComponentEvent.cc
 split src/MMI3GApplication/swdl/CASWDLDownloadObjects.cc
 split src/MMI3GApplication/swdl/CACtrlSoftwareDownload_dtor.cc
-split src/MMI3GApplication/swdl/CASWDownloadCtrlDataContainerStaticInit.cc
 split src/MMI3GApplication/swdl/CHBJobDUStaticInit.cc
 split src/MMI3GApplication/swdl/CHBJobIOCBaseStaticInit.cc
 split src/MMI3GApplication/swdl/CSwdlGpsClientStaticInit.cc
@@ -13682,10 +13662,7 @@ split src/MMI3GApplication/tvhi01/tvhi01ListConstructors.cc
 split src/MMI3GApplication/vcardexchange/vcardexchangeListConstructors.cc
 split src/MMI3GApplication/mme/mmeStaticObjects.cc
 split src/MMI3GApplication/bt/btStaticObjects.cc
-split src/MMI3GApplication/telephony/telephonyStaticObjects.cc
 split src/MMI3GApplication/tvhi01/tvhi01StaticObjects.cc
-split src/MMI3GApplication/dtcp/dtcpStaticObjects.cc
-split src/MMI3GApplication/media/mediaStaticObjects.cc
 split src/MMI3GApplication/most/mostStaticObjects.cc
 split src/MMI3GApplication/most/function/CHBArrayWindowDeletingDestructors.cc
 split src/MMI3GApplication/most/function/CHBArrayWindowDestructors.cc
@@ -20317,18 +20294,13 @@ split src/MMI3GApplication/nav/CSDSFSMTriggers.cc
 split src/MMI3GApplication/nav/CTraceFSMTriggers.cc
 split src/MMI3GApplication/nav/CLiPoiFSMTriggers.cc
 split src/MMI3GApplication/diag/diagStaticInit.cc
-split src/MMI3GApplication/displaymanagement/displaymanagementStaticInit.cc
-split src/MMI3GApplication/dms/dmsStaticInit.cc
 split src/MMI3GApplication/dsi/dsiStaticInit.cc
-split src/MMI3GApplication/dtcp/dtcpStaticInit.cc
-split src/MMI3GApplication/hb/hbStaticInit.cc
 split src/MMI3GApplication/keypanel/keypanelStaticInit.cc
 split src/MMI3GApplication/mapviewer/mapviewerStaticInit.cc
 split src/MMI3GApplication/nav/navStaticInit.cc
 split src/MMI3GApplication/ndr/ndrStaticInit.cc
 split src/MMI3GApplication/persistence/persistenceStaticInit.cc
 split src/MMI3GApplication/swdl/swdlStaticInit.cc
-split src/MMI3GApplication/timemanager/timemanagerStaticInit.cc
 split src/MMI3GApplication/waveplayer/waveplayerStaticInit.cc
 split src/MMI3GApplication/swdl/CSPHSwdlDeviceInfoCOMProxyMessages.cc
 split src/MMI3GApplication/swdl/CSPHSwdlLoggingCOMProxyMessages.cc
@@ -20390,10 +20362,7 @@ split src/MMI3GApplication/waveplayer/waveplayerListStorage.cc
 split src/MMI3GApplication/waveplayer/waveplayerListStorage2.cc
 split src/MMI3GApplication/waveplayer/waveplayerSortedListOps.cc
 split src/MMI3GApplication/waveplayer/waveplayerComparisons.cc
-split src/MMI3GApplication/audio/audioStaticInitializers.cc
-split src/MMI3GApplication/dsi/dsiStaticInitializers.cc
 split src/MMI3GApplication/event/eventStaticInitializers.cc
-split src/MMI3GApplication/hb/hbStaticInitializers.cc
 split src/MMI3GApplication/most/mostStaticInitializers.cc
 split src/MMI3GApplication/hb/hbServiceDescriptors.cc
 split src/MMI3GApplication/bt/btServiceEventFactories.cc
@@ -22719,3 +22688,923 @@ split src/MMI3GApplication/tuner/CTunerFieldAccessors.cc
 093744d8 src/MMI3GApplication/event/CSGNetworkMasterDiagnosticsNotificationEventStaticInit.cc .bss=09d8ea68 .ctors=09a2db18 .dtors=09a30830
 093745d8 src/MMI3GApplication/event/IHBMostReadWriteStaticInit.cc .bss=09d8ea6c .ctors=09a2db1c .dtors=09a30834
 093bcf24 src/MMI3GApplication/event/CSPHNetworkMasterDtcCollectorNotificationEventStaticInit.cc .bss=09da9c4c .ctors=09a2db30 .dtors=09a30840
+08060144 src/MMI3GApplication/most/CHBMOSTServiceBrokerImplStaticInit.cc .bss=09a6ae90 .ctors=09a2ace4 .dtors=09a2db58
+08069f20 src/MMI3GApplication/most/HBApplication_execSingleProcessStaticInit.cc .bss=09a6af80 .ctors=09a2acfc .dtors=09a2db70
+0806acd4 src/MMI3GApplication/nav/HBDebug_callbacksStaticInit.cc .bss=09a6af8c .ctors=09a2ad00 .dtors=09a2db74
+0806b4f0 src/MMI3GApplication/tuner/HBApplication_startupErrorStaticInit.cc .bss=09a6b16c .ctors=09a2ad04 .dtors=09a2db78
+0806cddc src/MMI3GApplication/bt/CHBAppExceptionHandlerStaticInit.cc .bss=09a6b188 .ctors=09a2ad0c .dtors=09a2db80
+0806e594 src/MMI3GApplication/bt/CHBComponentRegistryStaticInit.cc .bss=09a6b1b0 .ctors=09a2ad14 .dtors=09a2db84
+0807b500 src/MMI3GApplication/hb/CHBTraceHelperStaticInit.cc .bss=09a6b4dc .ctors=09a2ad58 .dtors=09a2dbc8
+0807bf88 src/MMI3GApplication/hb/CHBNullCommandStaticInit.cc .bss=09a6b538 .ctors=09a2ad5c .dtors=09a2dbcc
+08080bf0 src/MMI3GApplication/car/HBOperatingSystemStaticInit.cc .bss=09a6b570 .ctors=09a2ad70 .dtors=09a2dbe0
+080820cc src/MMI3GApplication/hb/CHBAsserterStaticInit.cc .bss=09a6b584 .ctors=09a2ad78 .dtors=09a2dbe8
+080882e4 src/MMI3GApplication/most/CHBRegistryProviderStaticInit.cc .bss=09a6b618 .ctors=09a2ad9c .dtors=09a2dc0c
+08094308 src/MMI3GApplication/bt/CHBProxyBaseStaticInit.cc .bss=09a6b874 .ctors=09a2add8 .dtors=09a2dc48
+08094b54 src/MMI3GApplication/bt/CHBTimerStaticInit.cc .bss=09a6b89c .ctors=09a2ade0 .dtors=09a2dc50
+08098384 src/MMI3GApplication/most/CHBFunctionPropMotherArrayStaticInit.cc .bss=09a6b90c .ctors=09a2adec .dtors=09a2dc58
+0809a7a0 src/MMI3GApplication/most/CHBFunctionBaseStaticInit.cc .bss=09a6b930 .ctors=09a2adf0 .dtors=09a2dc5c
+0809dfc4 src/MMI3GApplication/most/CHBParaNumberStaticInit.cc .bss=09a6ba34 .ctors=09a2ae04 .dtors=09a2dc70
+0809e980 src/MMI3GApplication/most/CHBParaBoolStaticInit.cc .bss=09a6ba40 .ctors=09a2ae08 .dtors=09a2dc74
+080a00e0 src/MMI3GApplication/most/CHBFunctionPropUnclassifiedStaticInit.cc .bss=09a6ba64 .ctors=09a2ae0c .dtors=09a2dc78
+080a15cc src/MMI3GApplication/most/CHBFunctionPropertyStaticInit.cc .bss=09a6bac4 .ctors=09a2ae10 .dtors=09a2dc7c
+080a71f4 src/MMI3GApplication/most/CHBFunctionPropDynamicArrayOfRecordMapStaticInit.cc .bss=09a6baf4 .ctors=09a2ae14 .dtors=09a2dc80
+080a7fa4 src/MMI3GApplication/most/CHBFunctionPropDynamicArrayOfRecordStaticInit.cc .bss=09a6bb78 .ctors=09a2ae18 .dtors=09a2dc84
+080ab560 src/MMI3GApplication/most/CHBFunctionPropArrayOfRecordStaticInit.cc .bss=09a6bb84 .ctors=09a2ae1c .dtors=09a2dc88
+080acb60 src/MMI3GApplication/most/CHBFunctionMethodUnclassifiedStaticInit.cc .bss=09a6bbf0 .ctors=09a2ae20 .dtors=09a2dc8c
+080c0018 src/MMI3GApplication/mapviewer/CGMapSymbolicJVStyleDBStaticInit.cc .bss=09a6c5a0 .ctors=09a2ae4c .dtors=09a2dcb4
+080c068c src/MMI3GApplication/mapviewer/CGViewConfigInterpolatorStaticInit.cc .bss=09a6c5b8 .ctors=09a2ae50 .dtors=09a2dcb8
+080cba68 src/MMI3GApplication/mapviewer/CG3dJVSymbolicDoubleExitStaticInit.cc .bss=09a6c6fc .ctors=09a2ae58 .dtors=09a2dcc0
+080ccf34 src/MMI3GApplication/mapviewer/CG3dJVSymbolicServiceRoadOrExitStaticInit.cc .bss=09a6c708 .ctors=09a2ae5c .dtors=09a2dcc4
+080d134c src/MMI3GApplication/mapviewer/CGRGSParserStaticInit.cc .bss=09a6c714 .ctors=09a2ae60 .dtors=09a2dcc8
+080d40d8 src/MMI3GApplication/tmc/CGTmcShmDevCtrlStaticInit.cc .bss=09a6c788 .ctors=09a2ae78 .dtors=09a2dcdc
+080dea24 src/MMI3GApplication/tmc/CGTmcDataHandlerStaticInit.cc .bss=09a6c820 .ctors=09a2ae80 .dtors=09a2dce4
+080ded94 src/MMI3GApplication/tmc/CGTmcCentralBuilder4SGTmcStaticInit.cc .bss=09a6c868 .ctors=09a2ae84 .dtors=09a2dce8
+080df164 src/MMI3GApplication/tmc/CGTmcCentralBuilderBaseStaticInit.cc .bss=09a6c874 .ctors=09a2ae88 .dtors=09a2dcec
+080dfb6c src/MMI3GApplication/tmc/CGTmcCentralBuilderStaticInit.cc .bss=09a6c880 .ctors=09a2ae8c .dtors=09a2dcf0
+080dfe24 src/MMI3GApplication/tmc/CGTmcShmMemoryMapperStaticInit.cc .bss=09a6c88c .ctors=09a2ae90 .dtors=09a2dcf4
+080e1b10 src/MMI3GApplication/tmc/CGTmcWindowHandlerStaticInit.cc .bss=09a6c898 .ctors=09a2ae94 .dtors=09a2dcf8
+080e2bc8 src/MMI3GApplication/tmc/CGTmcCmdCtrlImplStaticInit.cc .bss=09a6c8a4 .ctors=09a2ae98 .dtors=09a2dcfc
+080e5400 src/MMI3GApplication/tmc/CGTmcCmdCtrlStaticInit.cc .bss=09a6c8bc .ctors=09a2ae9c .dtors=09a2dd00
+080e98e4 src/MMI3GApplication/tmc/CGTmcMsgDetailRequestHandlerStaticInit.cc .bss=09a6c978 .ctors=09a2aea8 .dtors=09a2dd0c
+080eb3bc src/MMI3GApplication/tmc/CGTmcDataClientStaticInit.cc .bss=09a6c9ec .ctors=09a2aeb4 .dtors=09a2dd18
+080f8d64 src/MMI3GApplication/tmc/CGTmcMsgDataReaderStaticInit.cc .bss=09a6cb48 .ctors=09a2aefc .dtors=09a2dd60
+080fa4c0 src/MMI3GApplication/tmc/CGTmcFilterStaticInit.cc .bss=09a6cb54 .ctors=09a2af00 .dtors=09a2dd64
+080fa738 src/MMI3GApplication/tmc/TGTmcSortStaticInit.cc .bss=09a6cb6c .ctors=09a2af04 .dtors=09a2dd68
+08120768 src/MMI3GApplication/mapviewer/CGMapPosInfoCollectorStaticInit.cc .bss=09a6cd98 .ctors=09a2af30 .dtors=09a2dd94
+081211a8 src/MMI3GApplication/mapviewer/CGManoeuverZoomCtrlStaticInit.cc .bss=09a6cdbc .ctors=09a2af34 .dtors=09a2dd98
+081219c4 src/MMI3GApplication/mapviewer/CGAutoZoomCtrlStaticInit.cc .bss=09a6cdc8 .ctors=09a2af38 .dtors=09a2dd9c
+08126970 src/MMI3GApplication/mapviewer/CGMapViewConfigurationStaticInit.cc .bss=09a6cde0 .ctors=09a2af40 .dtors=09a2dda4
+08136fd0 src/MMI3GApplication/nav/Statemachine_RR_DummyStaticInit.cc .bss=09a6dae0 .ctors=09a2af54 .dtors=09a2ddb8
+0813ec00 src/MMI3GApplication/nav/CGNavAppRISMStaticInit.cc .bss=09a6daf8 .ctors=09a2af5c .dtors=09a2ddc0
+08146dbc src/MMI3GApplication/nav/Statemachine_OnOffStaticInit.cc .bss=09a6db1c .ctors=09a2af64 .dtors=09a2ddc8
+0814d43c src/MMI3GApplication/nav/CGNavAppLISMStaticInit.cc .bss=09a6db28 .ctors=09a2af68 .dtors=09a2ddcc
+0815170c src/MMI3GApplication/nav/Statemachine_ADRStaticInit.cc .bss=09a6db4c .ctors=09a2af74 .dtors=09a2ddd8
+081583fc src/MMI3GApplication/nav/CGNavRouteMemoryImplStaticInit.cc .bss=09a6db58 .ctors=09a2af78 .dtors=09a2dddc
+0815b4a4 src/MMI3GApplication/nav/impl_LLStaticInit.cc .bss=09a6dc2c .ctors=09a2af80 .dtors=09a2dde4
+0815d0cc src/MMI3GApplication/nav/CGNavMorphableVectorStaticInit.cc .bss=09a6dc38 .ctors=09a2af84 .dtors=09a2dde8
+08164d8c src/MMI3GApplication/nav/CGNavRouteSegmentCardAccessorStaticInit.cc .bss=09a6dc98 .ctors=09a2af8c .dtors=09a2ddf0
+08165680 src/MMI3GApplication/nav/Accessors_RouteCard_buildStaticInit.cc .bss=09a6dcbc .ctors=09a2af90 .dtors=09a2ddf4
+081b06ec src/MMI3GApplication/nav/CNavRISegmentIDStaticInit.cc .bss=09a75d9c .ctors=09a2afe0 .dtors=09a2de44
+081b121c src/MMI3GApplication/nav/CTMCTunerDevLogDevCtrlStaticInit.cc .bss=09a75da8 .ctors=09a2afe4 .dtors=09a2de48
+081b25c8 src/MMI3GApplication/nav/CTMCTunerEventBrokerStaticInit.cc .bss=09a75db4 .ctors=09a2afe8 .dtors=09a2de4c
+081b8584 src/MMI3GApplication/nav/CSDARSTmcEventBrokerStaticInit.cc .bss=09a75e50 .ctors=09a2b010 .dtors=09a2de70
+081bbca8 src/MMI3GApplication/nav/CNavDeviceStatusControlCtrlStaticInit.cc .bss=09a75eac .ctors=09a2b018 .dtors=09a2de78
+081bcb94 src/MMI3GApplication/nav/CNavDeviceSpeechOutputCtrlStaticInit.cc .bss=09a75edc .ctors=09a2b01c .dtors=09a2de7c
+081be224 src/MMI3GApplication/nav/CNavDeviceRouteGuidanceCtrlStaticInit.cc .bss=09a75ef4 .ctors=09a2b020 .dtors=09a2de80
+081c0590 src/MMI3GApplication/nav/CNavDeviceRouteCtrlStaticInit.cc .bss=09a75f18 .ctors=09a2b024 .dtors=09a2de84
+081c14ec src/MMI3GApplication/nav/CNavDevicePositioningCtrlStaticInit.cc .bss=09a75f78 .ctors=09a2b028 .dtors=09a2de88
+081c2f34 src/MMI3GApplication/nav/CNavDeviceLocationInputCtrlStaticInit.cc .bss=09a75f9c .ctors=09a2b02c .dtors=09a2de8c
+081c4b24 src/MMI3GApplication/nav/CNavDeviceSourceSinkCtrlStaticInit.cc .bss=09a75fe8 .ctors=09a2b034 .dtors=09a2de94
+081c82f4 src/MMI3GApplication/nav/CNavDeviceMapRouteDisplayCtrlStaticInit.cc .bss=09a76074 .ctors=09a2b040 .dtors=09a2dea0
+081e89c8 src/MMI3GApplication/nav/CNavPositioningFromGRMStaticInit.cc .bss=09a765fc .ctors=09a2b108 .dtors=09a2df68
+081ebb20 src/MMI3GApplication/nav/CNavRouteGRMQueueStaticInit.cc .bss=09a7674c .ctors=09a2b11c .dtors=09a2df7c
+081ec024 src/MMI3GApplication/nav/CNavRouteFromICBStaticInit.cc .bss=09a767b8 .ctors=09a2b120 .dtors=09a2df80
+081edd58 src/MMI3GApplication/nav/CSNCNavRPStaticInit.cc .bss=09a76840 .ctors=09a2b12c .dtors=09a2df8c
+081f1850 src/MMI3GApplication/nav/CNavSpeechOutputFromMMIStaticInit.cc .bss=09a76958 .ctors=09a2b144 .dtors=09a2dfa4
+081f1b8c src/MMI3GApplication/nav/CNavSpeakerListRingSpStaticInit.cc .bss=09a769a0 .ctors=09a2b148 .dtors=09a2dfa8
+081f37f4 src/MMI3GApplication/nav/CNavStatusControlFromICBStaticInit.cc .bss=09a76a54 .ctors=09a2b150 .dtors=09a2dfb0
+08305be8 src/MMI3GApplication/nav/CHBNavigationSubSystemImplStaticInit.cc .bss=09cd8b14 .ctors=09a2b1f4 .dtors=09a2e008
+0831500c src/MMI3GApplication/dms/CHBDmsSqlServiceImplStaticInit.cc .bss=09cd8b20 .ctors=09a2b1f8 .dtors=09a2e00c
+08317870 src/MMI3GApplication/dms/HBGDmsSqlFSMStaticInit.cc .bss=09cd8b74 .ctors=09a2b1fc .dtors=09a2e010
+0832346c src/MMI3GApplication/dms/CHBSqlSerializedRecordsetStaticInit.cc .bss=09cd8bf8 .ctors=09a2b250 .dtors=09a2e064
+083240b4 src/MMI3GApplication/dms/CHBSqlProfileStaticInit.cc .bss=09cd8c04 .ctors=09a2b254 .dtors=09a2e068
+08327084 src/MMI3GApplication/dms/CHBSqlDatabaseStaticInit.cc .bss=09cd8c1c .ctors=09a2b258 .dtors=09a2e06c
+0832a738 src/MMI3GApplication/dms/CHBVariantStaticInit.cc .bss=09cd8c64 .ctors=09a2b268 .dtors=09a2e07c
+0832b1b8 src/MMI3GApplication/dms/CHBResultStaticInit.cc .bss=09cd8c7c .ctors=09a2b26c .dtors=09a2e080
+0833346c src/MMI3GApplication/dms/CHBSqlUserDefinedFunctionsStaticInit.cc .bss=09cd8d30 .ctors=09a2b2a0 .dtors=09a2e0b4
+083350b4 src/MMI3GApplication/mapviewer/CPNavPersistenceCtrlStaticInit.cc .bss=09cd8d44 .ctors=09a2b2a8 .dtors=09a2e0bc
+08338800 src/MMI3GApplication/nav/CGSignPostParserStaticInit.cc .bss=09cd8d50 .ctors=09a2b2ac .dtors=09a2e0c0
+0834b678 src/MMI3GApplication/tuner/CGAMFMTunerDevCtrlStaticInit.cc .bss=09cd8d80 .ctors=09a2b2b0 .dtors=09a2e0c4
+0834d91c src/MMI3GApplication/tuner/CGRequestFSMStaticInit.cc .bss=09cd8e58 .ctors=09a2b2b8 .dtors=09a2e0c8
+08356150 src/MMI3GApplication/audio/CGSwitchFSMStaticInit.cc .bss=09cd8ea8 .ctors=09a2b2cc .dtors=09a2e0dc
+08356e6c src/MMI3GApplication/audio/CGAnnouncementFSMStaticInit.cc .bss=09cd8ec0 .ctors=09a2b2d0 .dtors=09a2e0e0
+08357de4 src/MMI3GApplication/audio/CGInformationFSMStaticInit.cc .bss=09cd8ed8 .ctors=09a2b2d4 .dtors=09a2e0e4
+08359230 src/MMI3GApplication/audio/CGMasterFSMStaticInit.cc .bss=09cd8ef0 .ctors=09a2b2d8 .dtors=09a2e0e8
+0835cf38 src/MMI3GApplication/tuner/CGEngineeringActionHandlerStaticInit.cc .bss=09cd8f30 .ctors=09a2b2e0 .dtors=09a2e0f0
+0835d730 src/MMI3GApplication/tuner/CGPTY31ActionHandlerStaticInit.cc .bss=09cd8fc4 .ctors=09a2b2e4 .dtors=09a2e0f4
+0835ddb0 src/MMI3GApplication/tuner/CGTAActionHandlerStaticInit.cc .bss=09cd8ff8 .ctors=09a2b2e8 .dtors=09a2e0f8
+0835e820 src/MMI3GApplication/audio/CGSwitchActionHandlerStaticInit.cc .bss=09cd902c .ctors=09a2b2ec .dtors=09a2e0fc
+0835ffd8 src/MMI3GApplication/tuner/CGMasterActionHandlerStaticInit.cc .bss=09cd9030 .ctors=09a2b2f0 .dtors=09a2e100
+08360f6c src/MMI3GApplication/tuner/CGInformationActionHandlerStaticInit.cc .bss=09cd9064 .ctors=09a2b2f4 .dtors=09a2e104
+08363234 src/MMI3GApplication/tuner/CGExclusiveActionHandlerStaticInit.cc .bss=09cd9080 .ctors=09a2b2f8 .dtors=09a2e108
+08363610 src/MMI3GApplication/tuner/CGHDTunerEngineeringStubStaticInit.cc .bss=09cd90ac .ctors=09a2b300 .dtors=09a2e110
+083638cc src/MMI3GApplication/tuner/CGHDTunerStubStaticInit.cc .bss=09cd90bc .ctors=09a2b304 .dtors=09a2e114
+08364fcc src/MMI3GApplication/tuner/CGAMFMTunerStubStaticInit.cc .bss=09cd90d0 .ctors=09a2b30c .dtors=09a2e11c
+08366094 src/MMI3GApplication/audio/CAudioMngWrapperStaticInit.cc .bss=09cd9104 .ctors=09a2b310 .dtors=09a2e120
+08368930 src/MMI3GApplication/audio/CPAudioManagementDevCtrlStaticInit.cc .bss=09cd912c .ctors=09a2b314 .dtors=09a2e124
+0836db58 src/MMI3GApplication/audio/CAmpResolverStaticInit.cc .bss=09cd9198 .ctors=09a2b31c .dtors=09a2e12c
+083702cc src/MMI3GApplication/audio/CAmpLC_globalStaticInit.cc .bss=09cd91b0 .ctors=09a2b324 .dtors=09a2e134
+08377708 src/MMI3GApplication/audio/CProjectSoundSettingTableStaticInit.cc .bss=09cd9220 .ctors=09a2b330 .dtors=09a2e140
+0837cdf4 src/MMI3GApplication/audio/CAudioMixerStaticInit.cc .bss=09cd94d8 .ctors=09a2b338 .dtors=09a2e148
+0837dacc src/MMI3GApplication/audio/CAudioTableStaticInit.cc .bss=09cd9514 .ctors=09a2b33c .dtors=09a2e14c
+0838010c src/MMI3GApplication/audio/CAudioVectorStaticInit.cc .bss=09cd9538 .ctors=09a2b340 .dtors=09a2e150
+08381438 src/MMI3GApplication/audio/CAudioManagerStaticInit.cc .bss=09cd9550 .ctors=09a2b344 .dtors=09a2e154
+08381f14 src/MMI3GApplication/audio/SI_GAudioSourceSinkMapping_allStaticInit.cc .bss=09cd9568 .ctors=09a2b348 .dtors=09a2e158
+083822e8 src/MMI3GApplication/audio/CAmpLC_toSCStaticInit.cc .bss=09cd9574 .ctors=09a2b34c .dtors=09a2e15c
+083838b0 src/MMI3GApplication/audio/CAmpLC_toAmpStaticInit.cc .bss=09cd9580 .ctors=09a2b350 .dtors=09a2e160
+083875ec src/MMI3GApplication/audio/CAudioTransitionHandlerStaticInit.cc .bss=09cd95e4 .ctors=09a2b358 .dtors=09a2e168
+08388b98 src/MMI3GApplication/audio/CGResourcePrioManagerLC_fromRPMStaticInit.cc .bss=09cd95fc .ctors=09a2b360 .dtors=09a2e170
+083894ac src/MMI3GApplication/audio/CGResourcePrioManagerLC_toRPMStaticInit.cc .bss=09cd9608 .ctors=09a2b364 .dtors=09a2e174
+0838c74c src/MMI3GApplication/audio/CGAudioManagementDevCtrlStaticInit.cc .bss=09cd9614 .ctors=09a2b368 .dtors=09a2e178
+083a218c src/MMI3GApplication/browser/CSGBrowserImplStaticInit.cc .bss=09cd9784 .ctors=09a2b3a8 .dtors=09a2e1b8
+083a3118 src/MMI3GApplication/browser/CHBEZPlusNetReadJobStaticInit.cc .bss=09cd97f0 .ctors=09a2b3b0 .dtors=09a2e1c0
+083a6f34 src/MMI3GApplication/browser/Performance_EZMSG_constructorStaticInit.cc .bss=09cd98e8 .ctors=09a2b480 .dtors=09a2e290
+083aa6bc src/MMI3GApplication/browser/CHBBrowserQueueStaticInit.cc .bss=09cd9900 .ctors=09a2b488 .dtors=09a2e298
+083acb30 src/MMI3GApplication/browser/ezplusfrontStaticInit.cc .bss=09cd9948 .ctors=09a2b490 .dtors=09a2e2a0
+083ad0e0 src/MMI3GApplication/browser/Default_RingBufferStaticInit.cc .bss=09cd9954 .ctors=09a2b494 .dtors=09a2e2a4
+083bbd18 src/MMI3GApplication/browser/CHBBrowserDrawEventHandlerStaticInit.cc .bss=09cd9a14 .ctors=09a2b4a0 .dtors=09a2e2b0
+083bd660 src/MMI3GApplication/browser/CHBEZWTPreferencesStaticInit.cc .bss=09cd9a20 .ctors=09a2b4a4 .dtors=09a2e2b4
+083be16c src/MMI3GApplication/browser/CBrowserDrawEventFSMStaticInit.cc .bss=09cd9a2c .ctors=09a2b4a8 .dtors=09a2e2b8
+083bf6e4 src/MMI3GApplication/browser/CHBFontManagerStaticInit.cc .bss=09cd9a44 .ctors=09a2b4ac .dtors=09a2e2bc
+083c0fd4 src/MMI3GApplication/browser/CHBFontFusionProviderStaticInit.cc .bss=09cd9abc .ctors=09a2b4b0 .dtors=09a2e2c0
+083c3c30 src/MMI3GApplication/browser/CHBEZPlusWaveStaticInit.cc .bss=09cd9b10 .ctors=09a2b4b4 .dtors=09a2e2c4
+083c66ec src/MMI3GApplication/browser/Performance_Peer_FileHandlingStaticInit.cc .bss=09cd9bf8 .ctors=09a2b4c0 .dtors=09a2e2d0
+083c7118 src/MMI3GApplication/browser/CHBSharedFileManagerStaticInit.cc .bss=09cd9c1c .ctors=09a2b4c4 .dtors=09a2e2d4
+083c739c src/MMI3GApplication/browser/CHBGFErrorStaticInit.cc .bss=09cd9c40 .ctors=09a2b4c8 .dtors=09a2e2d8
+083c76fc src/MMI3GApplication/browser/CHBSmartSharedMemStaticInit.cc .bss=09cd9c4c .ctors=09a2b4cc .dtors=09a2e2dc
+083c78f8 src/MMI3GApplication/browser/CHBBrowserScrollbarFactoryStaticInit.cc .bss=09cd9c58 .ctors=09a2b4d0 .dtors=09a2e2e0
+083c8330 src/MMI3GApplication/browser/CHBBrowserVScrollbarAudiStaticInit.cc .bss=09cd9c70 .ctors=09a2b4d4 .dtors=09a2e2e4
+083c8d40 src/MMI3GApplication/browser/CHBBrowserHScrollbarAudiStaticInit.cc .bss=09cd9c88 .ctors=09a2b4d8 .dtors=09a2e2e8
+083ca7dc src/MMI3GApplication/dvd/CGDriveImplStaticInit.cc .bss=09cd9e30 .ctors=09a2b4e0 .dtors=09a2e2f0
+083cb370 src/MMI3GApplication/dvd/CGDriveIfStaticInit.cc .bss=09cd9e60 .ctors=09a2b4e4 .dtors=09a2e2f4
+083cc1ec src/MMI3GApplication/dvd/CGDriveDevFSMStaticInit.cc .bss=09cd9e84 .ctors=09a2b4e8 .dtors=09a2e2f8
+083ccea4 src/MMI3GApplication/dvd/CGDriveFsmHandlerStaticInit.cc .bss=09cd9e9c .ctors=09a2b4ec .dtors=09a2e2fc
+083cdd70 src/MMI3GApplication/dvd/CGDriveControlProxyStaticInit.cc .bss=09cd9ed8 .ctors=09a2b4f4 .dtors=09a2e304
+083cf7d0 src/MMI3GApplication/dvd/CGInternalDriveControlStaticInit.cc .bss=09cd9f20 .ctors=09a2b4f8 .dtors=09a2e308
+083d7434 src/MMI3GApplication/mme/CGMmeDBImplStaticInit.cc .bss=09cda130 .ctors=09a2b51c .dtors=09a2e32c
+083e1c8c src/MMI3GApplication/mme/CGMmeHddMgrAccessStaticInit.cc .bss=09cda760 .ctors=09a2b52c .dtors=09a2e33c
+083e22e8 src/MMI3GApplication/mme/CGMmeAudioRegistrationStaticInit.cc .bss=09cda76c .ctors=09a2b530 .dtors=09a2e340
+083e300c src/MMI3GApplication/mme/CGMmeDmsBridgeStaticInit.cc .bss=09cda778 .ctors=09a2b534 .dtors=09a2e344
+083e3c88 src/MMI3GApplication/mme/CGMmeGlobalEventWorkerStaticInit.cc .bss=09cda78c .ctors=09a2b540 .dtors=09a2e350
+083e58d4 src/MMI3GApplication/mme/CGMmeImplStaticInit.cc .bss=09cda7a4 .ctors=09a2b548 .dtors=09a2e358
+083e9758 src/MMI3GApplication/mme/CGMmeRipJobFolderDeleteStaticInit.cc .bss=09cdaaec .ctors=09a2b564 .dtors=09a2e374
+083eb36c src/MMI3GApplication/mme/CGQdbJobStaticInit.cc .bss=09cdab1c .ctors=09a2b57c .dtors=09a2e38c
+083ec438 src/MMI3GApplication/mme/CGIniParserStaticInit.cc .bss=09cdab28 .ctors=09a2b580 .dtors=09a2e390
+083ece94 src/MMI3GApplication/mme/CGMmeReMoveHelperStaticInit.cc .bss=09cdab34 .ctors=09a2b584 .dtors=09a2e394
+083eed60 src/MMI3GApplication/mme/CGMmeRipDmsAccessStaticInit.cc .bss=09cdab64 .ctors=09a2b588 .dtors=09a2e398
+083ef928 src/MMI3GApplication/mme/CGMmeFolderStaticInit.cc .bss=09cdab94 .ctors=09a2b58c .dtors=09a2e39c
+083f6348 src/MMI3GApplication/mme/CGMmeBrowseIfStaticInit.cc .bss=09cdade8 .ctors=09a2b59c .dtors=09a2e3ac
+08400e78 src/MMI3GApplication/mme/CGMmeZoneEventWorkerStaticInit.cc .bss=09cdb3d8 .ctors=09a2b5ac .dtors=09a2e3bc
+084082e8 src/MMI3GApplication/mme/CGMmePlaybackDmsStaticInit.cc .bss=09cdb41c .ctors=09a2b5c0 .dtors=09a2e3d0
+084092ac src/MMI3GApplication/bt/CPBTTelephonyFactoryStaticInit.cc .bss=09cdb464 .ctors=09a2b5c4 .dtors=09a2e3d4
+08409700 src/MMI3GApplication/bt/CPBTCallHandlerStaticInit.cc .bss=09cdb470 .ctors=09a2b5c8 .dtors=09a2e3d8
+08409ed0 src/MMI3GApplication/bt/CPBTTelStartupHandlerStaticInit.cc .bss=09cdb47c .ctors=09a2b5cc .dtors=09a2e3dc
+0840d004 src/MMI3GApplication/bt/CGTelLogDevListenerStaticInit.cc .bss=09cdb49c .ctors=09a2b5d4 .dtors=09a2e3e4
+08413660 src/MMI3GApplication/bt/CGTelCallHandlerStaticInit.cc .bss=09cdb4a8 .ctors=09a2b5d8 .dtors=09a2e3e8
+08415514 src/MMI3GApplication/bt/CGTelGeneralHandlerStaticInit.cc .bss=09cdb4d0 .ctors=09a2b5dc .dtors=09a2e3ec
+0841591c src/MMI3GApplication/bt/CGTelNotificationsHandlerStaticInit.cc .bss=09cdb4dc .ctors=09a2b5e0 .dtors=09a2e3f0
+084169f0 src/MMI3GApplication/bt/CGTelStartupHandlerStaticInit.cc .bss=09cdb4e8 .ctors=09a2b5e4 .dtors=09a2e3f4
+08419e94 src/MMI3GApplication/bt/CGTelephonyDevCtrlStaticInit.cc .bss=09cdb4f4 .ctors=09a2b5e8 .dtors=09a2e3f8
+08421e58 src/MMI3GApplication/bt/CFSMMainPhoneFSMStaticInit.cc .bss=09cdb51c .ctors=09a2b5ec .dtors=09a2e3fc
+0842353c src/MMI3GApplication/bt/CPNADTelFactoryStaticInit.cc .bss=09cdb670 .ctors=09a2b5f4 .dtors=09a2e404
+08423a48 src/MMI3GApplication/bt/CPNADGeneralHandlerStaticInit.cc .bss=09cdb67c .ctors=09a2b5f8 .dtors=09a2e408
+08425668 src/MMI3GApplication/audio/CTVHI01DevCtrl_globalStaticInit.cc .bss=09cdb6a8 .ctors=09a2b604 .dtors=09a2e414
+0842671c src/MMI3GApplication/audio/CSGTVHI01_requestsStaticInit.cc .bss=09cdb930 .ctors=09a2b608 .dtors=09a2e418
+08426a64 src/MMI3GApplication/audio/CTVHI01DevCtrl_audiomgmtStaticInit.cc .bss=09cdb93c .ctors=09a2b60c .dtors=09a2e41c
+08427264 src/MMI3GApplication/audio/CVideoManagementDevCtrlConfigStaticInit.cc .bss=09cdb948 .ctors=09a2b610 .dtors=09a2e420
+084287a4 src/MMI3GApplication/video/CVideoManagementDevCtrl_globalStaticInit.cc .bss=09cdb954 .ctors=09a2b614 .dtors=09a2e424
+0842c610 src/MMI3GApplication/audio/CVideoManagerStaticInit.cc .bss=09cdbecc .ctors=09a2b618 .dtors=09a2e428
+0842f014 src/MMI3GApplication/video/CVideoManagementDevCtrl_PersistencySysCtrlStaticInit.cc .bss=09cdbf14 .ctors=09a2b620 .dtors=09a2e430
+084303dc src/MMI3GApplication/video/CSGVideoManagementStaticInit.cc .bss=09cdbf20 .ctors=09a2b624 .dtors=09a2e434
+084330e8 src/MMI3GApplication/audio/CVideoControlInterfaceStaticInit.cc .bss=09cdbf90 .ctors=09a2b630 .dtors=09a2e440
+08435aa8 src/MMI3GApplication/video/CVideoConnectionStaticInit.cc .bss=09cdbf9c .ctors=09a2b634 .dtors=09a2e444
+08436cbc src/MMI3GApplication/video/CVideoChannelStaticInit.cc .bss=09cdbfa8 .ctors=09a2b638 .dtors=09a2e448
+0843c878 src/MMI3GApplication/dtcp/CGDTCPDevCtrlStaticInit.cc .bss=09cdbfc0 .ctors=09a2b63c .dtors=09a2e44c
+0843e7fc src/MMI3GApplication/dtcp/CGGeneralLogDevCtrlStaticInit.cc .bss=09cdc24c .ctors=09a2b640 .dtors=09a2e450
+08440700 src/MMI3GApplication/dtcp/CGDTCPTimerManagerStaticInit.cc .bss=09cdc288 .ctors=09a2b648 .dtors=09a2e458
+08441918 src/MMI3GApplication/dtcp/CGDTCPDSPCommunicationStaticInit.cc .bss=09cdc294 .ctors=09a2b64c .dtors=09a2e45c
+08467c48 src/MMI3GApplication/media/CGMcdRuleStaticInit.cc .bss=09cdc738 .ctors=09a2b770 .dtors=09a2e580
+0848142c src/MMI3GApplication/bt/CSGBluetoothDeviceStaticInit.cc .bss=09cdc998 .ctors=09a2b808 .dtors=09a2e618
+08487774 src/MMI3GApplication/bt/CSGTextToSpeechDeviceStaticInit.cc .bss=09cdcea8 .ctors=09a2b818 .dtors=09a2e628
+0849e248 src/MMI3GApplication/bt/CSGTelephonyDeviceStaticInit.cc .bss=09cdda00 .ctors=09a2b858 .dtors=09a2e668
+0849fcbc src/MMI3GApplication/bt/CSGTelDevVCardStaticInit.cc .bss=09cdda94 .ctors=09a2b860 .dtors=09a2e670
+084a18dc src/MMI3GApplication/bt/CSGTelDevSMSStaticInit.cc .bss=09cddb0c .ctors=09a2b868 .dtors=09a2e678
+084bc28c src/MMI3GApplication/bt/CSGTelDevSWUpdateStaticInit.cc .bss=09cde244 .ctors=09a2b880 .dtors=09a2e690
+084bdb64 src/MMI3GApplication/bt/CSGTelDevDeviceDataStaticInit.cc .bss=09cde298 .ctors=09a2b888 .dtors=09a2e698
+084c503c src/MMI3GApplication/bt/CGTelDevDeviceDataCallBacksStaticInit.cc .bss=09cde7dc .ctors=09a2b898 .dtors=09a2e6a8
+084e0124 src/MMI3GApplication/most/CInfotainmentRecorderDevImplStaticInit.cc .bss=09cdeb10 .ctors=09a2b908 .dtors=09a2e718
+08513d28 src/MMI3GApplication/lmgr/CPersistencySysCtrlConfigStaticInit.cc .bss=09cdf474 .ctors=09a2b920 .dtors=09a2e730
+08516360 src/MMI3GApplication/persistence/CPersistencySysCtrlStaticInit.cc .bss=09cdf480 .ctors=09a2b924 .dtors=09a2e734
+08518644 src/MMI3GApplication/persistence/CPOSIXDeviceStaticInit.cc .bss=09cdf4f4 .ctors=09a2b934 .dtors=09a2e744
+08518bdc src/MMI3GApplication/persistence/CImportExportHandlerStaticInit.cc .bss=09cdf4fc .ctors=09a2b938 .dtors=09a2e748
+08521c10 src/MMI3GApplication/persistence/CPersistencyClientEntryStaticInit.cc .bss=09cdf584 .ctors=09a2b940 .dtors=09a2e750
+08523620 src/MMI3GApplication/persistence/CPersistencyDataSetStaticInit.cc .bss=09cdf5d8 .ctors=09a2b950 .dtors=09a2e760
+08523e18 src/MMI3GApplication/persistence/CPersistencySysCtrlClientDataMapperStaticInit.cc .bss=09cdf5e4 .ctors=09a2b954 .dtors=09a2e764
+08524294 src/MMI3GApplication/persistence/CPersistencySysCtrlClientStaticInit.cc .bss=09cdf5f0 .ctors=09a2b958 .dtors=09a2e768
+08532ad8 src/MMI3GApplication/hdd/CSGHddMgrIntImplStaticInit.cc .bss=09cdf978 .ctors=09a2b9c8 .dtors=09a2e7d8
+08533484 src/MMI3GApplication/hdd/CSGHddMgrDebugIntImplStaticInit.cc .bss=09cdf9f0 .ctors=09a2b9cc .dtors=09a2e7dc
+0853d028 src/MMI3GApplication/hdd/CTimeoutHandlerStaticInit.cc .bss=09cdfbf0 .ctors=09a2b9f8 .dtors=09a2e808
+08540e88 src/MMI3GApplication/ndr/CNdrImplStaticInit.cc .bss=09cdfd2c .ctors=09a2ba20 .dtors=09a2e830
+08541328 src/MMI3GApplication/ndr/CNdrNotifyControllerStaticInit.cc .bss=09cdfd40 .ctors=09a2ba24 .dtors=09a2e834
+08541e68 src/MMI3GApplication/ndr/CNdrServiceImplStaticInit.cc .bss=09cdfd54 .ctors=09a2ba28 .dtors=09a2e838
+08544108 src/MMI3GApplication/waveplayer/CGWavePlayerWrapperStaticInit.cc .bss=09cdfe44 .ctors=09a2ba40 .dtors=09a2e850
+08546928 src/MMI3GApplication/waveplayer/CGWavePlayerConfigStaticInit.cc .bss=09cdfe58 .ctors=09a2ba44 .dtors=09a2e854
+0854b054 src/MMI3GApplication/waveplayer/CGWavePlayerDevImplStaticInit.cc .bss=09cdfe78 .ctors=09a2ba48 .dtors=09a2e858
+0854b5b8 src/MMI3GApplication/event/CHBWavePlayerStateEventStaticInit.cc .bss=09cdfebc .ctors=09a2ba54 .dtors=09a2e864
+0854b7d0 src/MMI3GApplication/waveplayer/CHBPlayCtrlStaticInit.cc .bss=09cdfec8 .ctors=09a2ba58 .dtors=09a2e868
+0854f05c src/MMI3GApplication/waveplayer/StateEngine_AbortStaticInit.cc .bss=09cdff18 .ctors=09a2ba64 .dtors=09a2e874
+0854f320 src/MMI3GApplication/waveplayer/StateEngine_PausedStaticInit.cc .bss=09cdff2c .ctors=09a2ba68 .dtors=09a2e878
+0854f600 src/MMI3GApplication/waveplayer/StateEngine_ReqPauseStaticInit.cc .bss=09cdff40 .ctors=09a2ba6c .dtors=09a2e87c
+0854f8e0 src/MMI3GApplication/waveplayer/StateEngine_RequestAbortStaticInit.cc .bss=09cdff54 .ctors=09a2ba70 .dtors=09a2e880
+0854ff40 src/MMI3GApplication/waveplayer/StateEngine_RequestStopStaticInit.cc .bss=09cdff68 .ctors=09a2ba74 .dtors=09a2e884
+085504d4 src/MMI3GApplication/waveplayer/StateEngine_PlayStaticInit.cc .bss=09cdff7c .ctors=09a2ba78 .dtors=09a2e888
+08550b80 src/MMI3GApplication/waveplayer/StateEngine_ReqPlayStaticInit.cc .bss=09cdff90 .ctors=09a2ba7c .dtors=09a2e88c
+08551098 src/MMI3GApplication/waveplayer/StateEngine_StopStaticInit.cc .bss=09cdffa4 .ctors=09a2ba80 .dtors=09a2e890
+085515f0 src/MMI3GApplication/waveplayer/StateEngine_BaseStaticInit.cc .bss=09cdffb8 .ctors=09a2ba84 .dtors=09a2e894
+08553ed0 src/MMI3GApplication/timemanager/timemanagerStaticInit.cc .bss=09ce0080 .ctors=09a2ba90 .dtors=09a2e8a0
+08557078 src/MMI3GApplication/mapviewer/CPMapBasicHighSelectorStaticInit.cc .bss=09ce0158 .ctors=09a2baa8 .dtors=09a2e8b8
+08558964 src/MMI3GApplication/mapviewer/CGNaviSubSystemStaticInit.cc .bss=09ce022c .ctors=09a2bab8 .dtors=09a2e8c4
+0855c3a8 src/MMI3GApplication/tmc/CIconrendererImplStaticInit.cc .bss=09ce025c .ctors=09a2babc .dtors=09a2e8c8
+0855ca78 src/MMI3GApplication/iconrenderer/posixdevicehandler_devctlStaticInit.cc .bss=09ce02f0 .ctors=09a2bac0 .dtors=09a2e8cc
+0855df34 src/MMI3GApplication/nav/CMapPresCtrlHelperStaticInit.cc .bss=09ce030c .ctors=09a2bac4 .dtors=09a2e8d0
+0855eeac src/MMI3GApplication/nav/CSPHMapViewerAudiNG3Impl_convertStaticInit.cc .bss=09ce0348 .ctors=09a2bac8 .dtors=09a2e8d4
+08568294 src/MMI3GApplication/nav/CSPHMapViewerAudiNG3Impl_processEvent_MapAppStaticInit.cc .bss=09ce0354 .ctors=09a2bacc .dtors=09a2e8d8
+085699f4 src/MMI3GApplication/nav/CPPersistencyClientStaticInit.cc .bss=09ce0744 .ctors=09a2bad0 .dtors=09a2e8dc
+0857e070 src/MMI3GApplication/nav/CSPHNavAudiNG3ImplStaticInit.cc .bss=09ce08d4 .ctors=09a2baf8 .dtors=09a2e904
+08587e08 src/MMI3GApplication/nav/CSPHNavPersistentRouteCtrlStaticInit.cc .bss=09ce0ba0 .ctors=09a2bb04 .dtors=09a2e910
+085887a8 src/MMI3GApplication/nav/CSPHNavImportExportCtrlStaticInit.cc .bss=09ce0bb8 .ctors=09a2bb08 .dtors=09a2e914
+0859145c src/MMI3GApplication/nav/CSPHNavRouteMemoryCtrlStaticInit.cc .bss=09ce1220 .ctors=09a2bb14 .dtors=09a2e920
+085927c0 src/MMI3GApplication/nav/CSPHNavTraceCtrlStaticInit.cc .bss=09ce1238 .ctors=09a2bb18 .dtors=09a2e924
+085935b0 src/MMI3GApplication/nav/CSPHNavRRDCtrlStaticInit.cc .bss=09ce1250 .ctors=09a2bb1c .dtors=09a2e928
+085942f4 src/MMI3GApplication/nav/CSPHNavSOCtrlStaticInit.cc .bss=09ce1268 .ctors=09a2bb20 .dtors=09a2e92c
+08597380 src/MMI3GApplication/nav/CSPHNavSisCtrlStaticInit.cc .bss=09ce1384 .ctors=09a2bb28 .dtors=09a2e934
+0859bcec src/MMI3GApplication/nav/CSPHNavSDSCtrlStaticInit.cc .bss=09ce1390 .ctors=09a2bb2c .dtors=09a2e938
+0859c2dc src/MMI3GApplication/nav/PersistentRouteAh_PersistentRouteAhReqStaticInit.cc .bss=09ce13c0 .ctors=09a2bb30 .dtors=09a2e93c
+0859cdc8 src/MMI3GApplication/nav/ImportExportAh_ImportExportAhReqStaticInit.cc .bss=09ce13d8 .ctors=09a2bb34 .dtors=09a2e940
+0859d458 src/MMI3GApplication/nav/RouteMemoryAh_RouteMemoryAhReqStaticInit.cc .bss=09ce13fc .ctors=09a2bb38 .dtors=09a2e944
+0859dddc src/MMI3GApplication/nav/TraceAh_TraceAhReqStaticInit.cc .bss=09ce1414 .ctors=09a2bb3c .dtors=09a2e948
+0859e460 src/MMI3GApplication/nav/SdsAh_SdsAhReqStaticInit.cc .bss=09ce142c .ctors=09a2bb40 .dtors=09a2e94c
+085a102c src/MMI3GApplication/nav/LiPoiAh_LiPoiReqStaticInit.cc .bss=09ce1444 .ctors=09a2bb44 .dtors=09a2e950
+085a3f50 src/MMI3GApplication/nav/CPersistentRouteFSMStaticInit.cc .bss=09ce1478 .ctors=09a2bb50 .dtors=09a2e95c
+085a8698 src/MMI3GApplication/nav/CLIPOIFSMStaticInit.cc .bss=09ce1490 .ctors=09a2bb54 .dtors=09a2e960
+085a9510 src/MMI3GApplication/nav/CRouteMemoryFSMStaticInit.cc .bss=09ce14a8 .ctors=09a2bb58 .dtors=09a2e964
+085aa198 src/MMI3GApplication/nav/CSDSFSMStaticInit.cc .bss=09ce14c0 .ctors=09a2bb5c .dtors=09a2e968
+085ab644 src/MMI3GApplication/nav/CTraceFSMStaticInit.cc .bss=09ce14d8 .ctors=09a2bb60 .dtors=09a2e96c
+085abbf4 src/MMI3GApplication/nav/CWndClientStaticInit.cc .bss=09ce14f0 .ctors=09a2bb64 .dtors=09a2e970
+085afc04 src/MMI3GApplication/nav/CSPHTmcShmPresCtlStaticInit.cc .bss=09ce14fc .ctors=09a2bb68 .dtors=09a2e974
+085bd10c src/MMI3GApplication/nav/CPMsgShmElementStaticInit.cc .bss=09ce169c .ctors=09a2bb6c .dtors=09a2e978
+085c0e14 src/MMI3GApplication/dms/dmsStaticInit.cc .bss=09ce16a8 .ctors=09a2bb70 .dtors=09a2e97c
+085cc0d0 src/MMI3GApplication/dms/CHBDmsExportSdsDataStaticInit.cc .bss=09ce1708 .ctors=09a2bb78 .dtors=09a2e984
+085ce42c src/MMI3GApplication/nav/CPNavUtilsStaticInit.cc .bss=09ce1714 .ctors=09a2bb7c .dtors=09a2e988
+085cea90 src/MMI3GApplication/nav/CPNavStreamConverterStaticInit.cc .bss=09ce1720 .ctors=09a2bb80 .dtors=09a2e98c
+085d0368 src/MMI3GApplication/nav/CPNavLocationStaticInit.cc .bss=09ce1738 .ctors=09a2bb84 .dtors=09a2e990
+085d0838 src/MMI3GApplication/nav/CPNavLocationDescriptorStaticInit.cc .bss=09ce1744 .ctors=09a2bb88 .dtors=09a2e994
+085d0da0 src/MMI3GApplication/media/HBOSCallsStaticInit.cc .bss=09ce1750 .ctors=09a2bb8c .dtors=09a2e998
+085d14b8 src/MMI3GApplication/bt/CPBluetoothFactoryStaticInit.cc .bss=09ce178c .ctors=09a2bb90 .dtors=09a2e99c
+085d1640 src/MMI3GApplication/bt/CPBTLogDevListenerStaticInit.cc .bss=09ce1798 .ctors=09a2bb94 .dtors=09a2e9a0
+085d183c src/MMI3GApplication/bt/CGBTStartupHandler_setBluetoothStatusStaticInit.cc .bss=09ce17b0 .ctors=09a2bb98 .dtors=09a2e9a4
+085d1b74 src/MMI3GApplication/bt/CSPExternalMediaPlayerDevCtrlStaticInit.cc .bss=09ce17bc .ctors=09a2bb9c .dtors=09a2e9a8
+085d1d74 src/MMI3GApplication/bt/CPExternalMediaPlayerConfigurationStaticInit.cc .bss=09ce17c8 .ctors=09a2bba0 .dtors=09a2e9ac
+085dba7c src/MMI3GApplication/bt/CPExternalMediaPlayerStaticInit.cc .bss=09ce17ec .ctors=09a2bba4 .dtors=09a2e9b0
+085ded54 src/MMI3GApplication/media/CMlDeviceInfoStaticInit.cc .bss=09ce1ce4 .ctors=09a2bba8 .dtors=09a2e9b4
+085e0634 src/MMI3GApplication/hb/hbStaticInit.cc .bss=09ce1d58 .ctors=09a2bbb8 .dtors=09a2e9c4
+085e1614 src/MMI3GApplication/dvd/CSPDiagDVDTestStaticInit.cc .bss=09ce1d70 .ctors=09a2bbbc .dtors=09a2e9c8
+085e48ac src/MMI3GApplication/hdd/CPDiagHddStaticInit.cc .bss=09ce1e64 .ctors=09a2bbc8 .dtors=09a2e9d4
+085e4cfc src/MMI3GApplication/hdd/CPingHddStaticInit.cc .bss=09ce1ee8 .ctors=09a2bbcc .dtors=09a2e9d8
+085e5ce8 src/MMI3GApplication/diag/CPDiagSerStaticInit.cc .bss=09ce1f0c .ctors=09a2bbd4 .dtors=09a2e9e0
+085ec9c4 src/MMI3GApplication/display/CDisplayManagementDevCtrlStaticInit.cc .bss=09ce1f94 .ctors=09a2bbe4 .dtors=09a2e9f0
+085ee058 src/MMI3GApplication/display/CDisplayContextStaticInit.cc .bss=09ce24f0 .ctors=09a2bbe8 .dtors=09a2e9f4
+085ef468 src/MMI3GApplication/display/CDisplayableStaticInit.cc .bss=09ce2550 .ctors=09a2bbec .dtors=09a2e9f8
+085efc68 src/MMI3GApplication/display/CDisplayStaticInit.cc .bss=09ce2670 .ctors=09a2bbf0 .dtors=09a2e9fc
+085f007c src/MMI3GApplication/display/CDisplayManagementDevCtrlWorkerStaticInit.cc .bss=09ce2700 .ctors=09a2bbf4 .dtors=09a2ea00
+085f0424 src/MMI3GApplication/display/CDisplayableSettingsStaticInit.cc .bss=09ce2730 .ctors=09a2bbf8 .dtors=09a2ea04
+085f0ec4 src/MMI3GApplication/dvd/CPDriveImplStaticInit.cc .bss=09ce2778 .ctors=09a2bbfc .dtors=09a2ea08
+085f12e8 src/MMI3GApplication/dvd/CPDTCPConfigurationStaticInit.cc .bss=09ce27cc .ctors=09a2bc00 .dtors=09a2ea0c
+085fce6c src/MMI3GApplication/keypanel/CBitInterpreterStaticInit.cc .bss=09ce2abc .ctors=09a2bc64 .dtors=09a2ea70
+085fff60 src/MMI3GApplication/car/COnOffDevCtrlStaticInit.cc .bss=09ce2ba8 .ctors=09a2bc74 .dtors=09a2ea80
+08602440 src/MMI3GApplication/audio/CDiagnoseSpeechImplStaticInit.cc .bss=09ce2d8c .ctors=09a2bc80 .dtors=09a2ea8c
+08605548 src/MMI3GApplication/audio/CDiagnoseSpeechApiStaticInit.cc .bss=09ce2ec0 .ctors=09a2bc84 .dtors=09a2ea90
+0860794c src/MMI3GApplication/audio/CDiagnoseSpeechServiceImplStaticInit.cc .bss=09ce2fc8 .ctors=09a2bc88 .dtors=09a2ea94
+08622de8 src/MMI3GApplication/swdl/CSWDLDevCtrlLoggingStaticInit.cc .bss=09ce31b0 .ctors=09a2bca4 .dtors=09a2eab0
+0862e58c src/MMI3GApplication/swdl/CSPSwdlDevCtrlDebugStaticInit.cc .bss=09ce3390 .ctors=09a2bcac .dtors=09a2eab8
+0862f3dc src/MMI3GApplication/swdl/CSPHSwdlProgressStubDebugStaticInit.cc .bss=09ce33b4 .ctors=09a2bcb0 .dtors=09a2eabc
+0863177c src/MMI3GApplication/swdl/CSPHSwdlSelectionStubDebugStaticInit.cc .bss=09ce33d8 .ctors=09a2bcb4 .dtors=09a2eac0
+0863251c src/MMI3GApplication/swdl/CSPHSwdlLoggingStubDebugStaticInit.cc .bss=09ce33fc .ctors=09a2bcb8 .dtors=09a2eac4
+08633ac8 src/MMI3GApplication/swdl/CSPHSwdlDeviceInfoStubDebugStaticInit.cc .bss=09ce3408 .ctors=09a2bcbc .dtors=09a2eac8
+0863490c src/MMI3GApplication/swdl/CSPHSWDownloadStubDebugStaticInit.cc .bss=09ce3414 .ctors=09a2bcc0 .dtors=09a2eacc
+08638c94 src/MMI3GApplication/swdl/CASWDLTestMDStaticInit.cc .bss=09ce34d4 .ctors=09a2bcc4 .dtors=09a2ead0
+0863a244 src/MMI3GApplication/swdl/CASWDLScriptManagerStaticInit.cc .bss=09ce34f8 .ctors=09a2bcc8 .dtors=09a2ead4
+0863b52c src/MMI3GApplication/swdl/CASWDLLimitedLifetimeStaticInit.cc .bss=09ce3508 .ctors=09a2bcd0 .dtors=09a2eadc
+08640920 src/MMI3GApplication/swdl/CASWDLFileCopyThreadStaticInit.cc .bss=09ce3604 .ctors=09a2bcd4 .dtors=09a2eae0
+0864aacc src/MMI3GApplication/swdl/CASWDLFileCopyManagerStaticInit.cc .bss=09ce3620 .ctors=09a2bcdc .dtors=09a2eae8
+0864c230 src/MMI3GApplication/swdl/CASWDLFileCopyInfoStaticInit.cc .bss=09ce3644 .ctors=09a2bce0 .dtors=09a2eaec
+0864f8f8 src/MMI3GApplication/swdl/CASWDLFileCopyStaticInit.cc .bss=09ce3660 .ctors=09a2bce8 .dtors=09a2eaf4
+0865135c src/MMI3GApplication/swdl/CASWDLDeviceInfoSelectionStaticInit.cc .bss=09ce366c .ctors=09a2bcec .dtors=09a2eaf8
+08653ef8 src/MMI3GApplication/swdl/CASWDLDeviceInfoSummaryStaticInit.cc .bss=09ce3684 .ctors=09a2bcf0 .dtors=09a2eafc
+08655ab0 src/MMI3GApplication/swdl/CASWDLAutoRunStaticInit.cc .bss=09ce36a8 .ctors=09a2bcf4 .dtors=09a2eb00
+08655ee0 src/MMI3GApplication/swdl/ISWDLSummaryStaticInit.cc .bss=09ce36c0 .ctors=09a2bcf8 .dtors=09a2eb04
+08657cc0 src/MMI3GApplication/swdl/CASWDLSummaryContainerStaticInit.cc .bss=09ce36fc .ctors=09a2bcfc .dtors=09a2eb08
+0865ba54 src/MMI3GApplication/swdl/CASWDLDeviceDescriptionStaticInit.cc .bss=09ce372c .ctors=09a2bd00 .dtors=09a2eb0c
+08673508 src/MMI3GApplication/swdl/CACtrlSoftwareDownloadStaticInit.cc .bss=09ce37ec .ctors=09a2bd08 .dtors=09a2eb14
+08683834 src/MMI3GApplication/swdl/CASWDownloadCtrlDataContainerStaticInit.cc .bss=09ce3c30 .ctors=09a2bd0c .dtors=09a2eb18
+0868c954 src/MMI3GApplication/swdl/CASWDLCompatibilityManagerStaticInit.cc .bss=09ce4820 .ctors=09a2bd10 .dtors=09a2eb1c
+0869acf4 src/MMI3GApplication/swdl/CRBLogDevCtrlSoftwareDownloadStaticInit.cc .bss=09ce483c .ctors=09a2bd18 .dtors=09a2eb24
+0869d6d8 src/MMI3GApplication/swdl/CASWDLDigitalRightsManagerStaticInit.cc .bss=09ce4860 .ctors=09a2bd20 .dtors=09a2eb2c
+086a8f7c src/MMI3GApplication/swdl/CASWDLSourceStaticInit.cc .bss=09ce4bbc .ctors=09a2bd3c .dtors=09a2eb48
+086a9d4c src/MMI3GApplication/swdl/CASWDLProcessFileAccessEventStaticInit.cc .bss=09ce4bd8 .ctors=09a2bd44 .dtors=09a2eb50
+086acec8 src/MMI3GApplication/swdl/CASWDLImageManagerStaticInit.cc .bss=09ce4c60 .ctors=09a2bd50 .dtors=09a2eb5c
+086b2ff4 src/MMI3GApplication/swdl/CSWDLClientStaticInit.cc .bss=09ce4ea4 .ctors=09a2bd64 .dtors=09a2eb70
+086b5ff4 src/MMI3GApplication/swdl/CSPSwdlDevCtrlCOMProxyStaticInit.cc .bss=09ce5080 .ctors=09a2bd70 .dtors=09a2eb7c
+086b6d70 src/MMI3GApplication/swdl/CSPHSwdlLoggingCOMProxyStaticInit.cc .bss=09ce50a4 .ctors=09a2bd74 .dtors=09a2eb80
+086ba1cc src/MMI3GApplication/swdl/CSPHSwdlSelectionCOMProxyStaticInit.cc .bss=09ce50c8 .ctors=09a2bd78 .dtors=09a2eb84
+086bb068 src/MMI3GApplication/swdl/CSPHSwdlProgressCOMProxyStaticInit.cc .bss=09ce50ec .ctors=09a2bd7c .dtors=09a2eb88
+086bcb04 src/MMI3GApplication/swdl/CSPHSwdlDeviceInfoCOMProxyStaticInit.cc .bss=09ce5110 .ctors=09a2bd80 .dtors=09a2eb8c
+086bd90c src/MMI3GApplication/swdl/CCOMProxyStaticInit.cc .bss=09ce5134 .ctors=09a2bd84 .dtors=09a2eb90
+086bea28 src/MMI3GApplication/swdl/CASWDLCheckedSocketStreamStaticInit.cc .bss=09ce5150 .ctors=09a2bd8c .dtors=09a2eb98
+086c5178 src/MMI3GApplication/swdl/IASWDLDeviceInfoStaticInit.cc .bss=09ce5204 .ctors=09a2bdbc .dtors=09a2ebc8
+086c536c src/MMI3GApplication/swdl/CASWDLFileCopyThreadWriteStaticInit.cc .bss=09ce5210 .ctors=09a2bdc0 .dtors=09a2ebcc
+086c5560 src/MMI3GApplication/swdl/CASWDLFileCopyThreadCheckStaticInit.cc .bss=09ce521c .ctors=09a2bdc4 .dtors=09a2ebd0
+086c720c src/MMI3GApplication/swdl/CASWDLSvmManagerStaticInit.cc .bss=09ce5228 .ctors=09a2bdc8 .dtors=09a2ebd4
+086c8530 src/MMI3GApplication/swdl/CASWDLSendDlModeListStaticInit.cc .bss=09ce5234 .ctors=09a2bdcc .dtors=09a2ebd8
+086c98ec src/MMI3GApplication/swdl/CASWDLStartAppListUnfinishedDLStaticInit.cc .bss=09ce52a0 .ctors=09a2bdd0 .dtors=09a2ebdc
+086cae68 src/MMI3GApplication/swdl/CASWDLStartAppListStaticInit.cc .bss=09ce5360 .ctors=09a2bdd4 .dtors=09a2ebe0
+086cd300 src/MMI3GApplication/swdl/CASWDLManagerStatesStaticInit.cc .bss=09ce53fc .ctors=09a2bdd8 .dtors=09a2ebe4
+086d1850 src/MMI3GApplication/swdl/CSWDLMuINICClientStaticInit.cc .bss=09ce5478 .ctors=09a2bde0 .dtors=09a2ebec
+086d5fd4 src/MMI3GApplication/swdl/CSWDLIocClientStaticInit.cc .bss=09ce5604 .ctors=09a2bdec .dtors=09a2ebf8
+086d7564 src/MMI3GApplication/swdl/CSWDLDisplayClientStaticInit.cc .bss=09ce5634 .ctors=09a2bdf0 .dtors=09a2ebfc
+086d7aa8 src/MMI3GApplication/swdl/CASWDLMostSystemAdapterTargetStaticInit.cc .bss=09ce56d0 .ctors=09a2bdf4 .dtors=09a2ec00
+086d8a2c src/MMI3GApplication/swdl/CCOMReceivedEventDataStaticInit.cc .bss=09ce56f4 .ctors=09a2bdfc .dtors=09a2ec08
+086daa14 src/MMI3GApplication/swdl/CASWDLSvmPersistentDeviceInfoStaticInit.cc .bss=09ce5704 .ctors=09a2be00 .dtors=09a2ec0c
+086dd894 src/MMI3GApplication/swdl/CASWDLUpdateImagesStaticInit.cc .bss=09ce5710 .ctors=09a2be04 .dtors=09a2ec10
+086ddf4c src/MMI3GApplication/swdl/GProgressCtrl_ctorStaticInit.cc .bss=09ce57b0 .ctors=09a2be0c .dtors=09a2ec18
+086dee38 src/MMI3GApplication/swdl/CGSwdlFlashBaseStaticInit.cc .bss=09ce57c8 .ctors=09a2be10 .dtors=09a2ec1c
+086e3188 src/MMI3GApplication/swdl/CASWDLFlashAccessStaticInit.cc .bss=09cf587c .ctors=09a2be18 .dtors=09a2ec24
+086e6164 src/MMI3GApplication/swdl/CSwdlFileOutStaticInit.cc .bss=09cf5894 .ctors=09a2be1c .dtors=09a2ec28
+086ea390 src/MMI3GApplication/swdl/CASWDLEintrRetriesStaticInit.cc .bss=09cf58a0 .ctors=09a2be20 .dtors=09a2ec2c
+086ecf70 src/MMI3GApplication/swdl/CASWDLFlashFileSystemAdapterTargetStaticInit.cc .bss=09cf5908 .ctors=09a2be30 .dtors=09a2ec3c
+086edd44 src/MMI3GApplication/swdl/GSwdlProgressBase_constructorStaticInit.cc .bss=09cf5920 .ctors=09a2be38 .dtors=09a2ec44
+086ee7bc src/MMI3GApplication/swdl/CAProcessTableHelperStaticInit.cc .bss=09cf5950 .ctors=09a2be3c .dtors=09a2ec48
+086eec1c src/MMI3GApplication/swdl/SWDLMountHelper_mountStaticInit.cc .bss=09cf5968 .ctors=09a2be40 .dtors=09a2ec4c
+086ef138 src/MMI3GApplication/swdl/CASWDLFlashInicStaticInit.cc .bss=09cf598c .ctors=09a2be44 .dtors=09a2ec50
+086f05c4 src/MMI3GApplication/config/CWavePlayerConfigStaticInit.cc .bss=09cf5b24 .ctors=09a2be50 .dtors=09a2ec5c
+086f1058 src/MMI3GApplication/dtcp/dtcpStaticInit.cc .bss=09cf5b38 .ctors=09a2be54 .dtors=09a2ec60
+086f5cb4 src/MMI3GApplication/diag/CHBDiagFileIOStaticInit.cc .bss=09cf5bcc .ctors=09a2be60 .dtors=09a2ec6c
+086fc270 src/MMI3GApplication/audio/CDSISocketChannelStaticInit.cc .bss=09cf5f44 .ctors=09a2be78 .dtors=09a2ec84
+086fcd0c src/MMI3GApplication/audio/CDSIMsgChannelStaticInit.cc .bss=09cf5f80 .ctors=09a2be7c .dtors=09a2ec88
+087008c8 src/MMI3GApplication/audio/CDSIVectorStaticInit.cc .bss=09cf60ec .ctors=09a2be88 .dtors=09a2ec94
+0870172c src/MMI3GApplication/audio/CDSIStreamStaticInit.cc .bss=09cf614c .ctors=09a2be8c .dtors=09a2ec98
+08701a20 src/MMI3GApplication/audio/CDSISocketChannelThreadStaticInit.cc .bss=09cf6164 .ctors=09a2be90 .dtors=09a2ec9c
+08701d60 src/MMI3GApplication/audio/CDSISocketChannelConnectionStaticInit.cc .bss=09cf6170 .ctors=09a2be94 .dtors=09a2eca0
+08702f7c src/MMI3GApplication/audio/CDSIMsgChannelThreadStaticInit.cc .bss=09cf617c .ctors=09a2be98 .dtors=09a2eca4
+0870338c src/MMI3GApplication/audio/CDSISocketChannelIOStreamStaticInit.cc .bss=09cf61f4 .ctors=09a2be9c .dtors=09a2eca8
+08739d08 src/MMI3GApplication/most/CPEnhancedTestabilityDevImplStaticInit.cc .bss=09cf66f4 .ctors=09a2bfa8 .dtors=09a2edb4
+08739f00 src/MMI3GApplication/most/CPDTCPNvidiaDSPCommunicationChannelStaticInit.cc .bss=09cf6724 .ctors=09a2bfac .dtors=09a2edb8
+0873b878 src/MMI3GApplication/most/CMmeDevImplStaticInit.cc .bss=09cf6754 .ctors=09a2bfb0 .dtors=09a2edbc
+08741104 src/MMI3GApplication/most/CPDTCPCommunicationNvidiaDSPStaticInit.cc .bss=09cf6a54 .ctors=09a2bfb8 .dtors=09a2edc4
+087432a8 src/MMI3GApplication/most/CRemoteAccessDevImplStaticInit.cc .bss=09cf6b70 .ctors=09a2bfc0 .dtors=09a2edcc
+087438b0 src/MMI3GApplication/most/CPDebugShellStaticInit.cc .bss=09cf6c6c .ctors=09a2bfc4 .dtors=09a2edd0
+087442f8 src/MMI3GApplication/most/CPResourcePrioManagerDevImplStaticInit.cc .bss=09cf6c78 .ctors=09a2bfc8 .dtors=09a2edd4
+08744638 src/MMI3GApplication/most/CPAudi3GRPMControllerStaticInit.cc .bss=09cf6c8c .ctors=09a2bfcc .dtors=09a2edd8
+087447cc src/MMI3GApplication/most/CPAudi3GGeneralLogDevFactoryStaticInit.cc .bss=09cf6ca0 .ctors=09a2bfd0 .dtors=09a2eddc
+0874861c src/MMI3GApplication/most/CPAudi3GStaticFBlockListStaticInit.cc .bss=09cf6cb4 .ctors=09a2bfd4 .dtors=09a2ede0
+08748f90 src/MMI3GApplication/most/CHBStaticFBlockListStaticInit.cc .bss=09cf6cc8 .ctors=09a2bfd8 .dtors=09a2ede4
+0874a658 src/MMI3GApplication/most/CPAudi3GDiagnosticsStaticInit.cc .bss=09cf6cdc .ctors=09a2bfdc .dtors=09a2ede8
+0874ac38 src/MMI3GApplication/most/CPAudi3GPrioManagerStaticInit.cc .bss=09cf6cf0 .ctors=09a2bfe0 .dtors=09a2edec
+0874b22c src/MMI3GApplication/most/CPSyncChannelSRMStaticInit.cc .bss=09cf6d04 .ctors=09a2bfe4 .dtors=09a2edf0
+0874c518 src/MMI3GApplication/most/CPAudi3GAllocateLogDevCtrlStaticInit.cc .bss=09cf6d2c .ctors=09a2bfec .dtors=09a2edf8
+08767e84 src/MMI3GApplication/swdl/CHBDeviceSWDownloadExStaticInit.cc .bss=09cf7688 .ctors=09a2c010 .dtors=09a2ee1c
+0877a434 src/MMI3GApplication/mme/CPMMEMediaRecorderPresCtrlStaticInit.cc .bss=09cf796c .ctors=09a2c03c .dtors=09a2ee48
+08781ee8 src/MMI3GApplication/mme/CPMMEPlayerPresCtrlStaticInit.cc .bss=09cf7ff8 .ctors=09a2c040 .dtors=09a2ee4c
+08786f7c src/MMI3GApplication/mme/CPIPodPlayerPresCtrlStaticInit.cc .bss=09cf8738 .ctors=09a2c044 .dtors=09a2ee50
+08787d1c src/MMI3GApplication/mme/CPDetailInfoOperationStaticInit.cc .bss=09cf88e4 .ctors=09a2c048 .dtors=09a2ee54
+0878a180 src/MMI3GApplication/mme/CPIPodListHandlingStaticInit.cc .bss=09cf8908 .ctors=09a2c04c .dtors=09a2ee58
+0878b92c src/MMI3GApplication/mme/CPIPodCtrlStaticInit.cc .bss=09cf8998 .ctors=09a2c050 .dtors=09a2ee5c
+0878f520 src/MMI3GApplication/mme/CPIPodDataStaticInit.cc .bss=09cf8ba4 .ctors=09a2c05c .dtors=09a2ee68
+08793508 src/MMI3GApplication/mme/CPMMEDMSConfigStaticInit.cc .bss=09cf8e44 .ctors=09a2c064 .dtors=09a2ee70
+08796a70 src/MMI3GApplication/mme/CPMMEDirectedSyncCtrlStaticInit.cc .bss=09cf8e54 .ctors=09a2c068 .dtors=09a2ee74
+0879740c src/MMI3GApplication/mme/CPMMEDirectedSyncDataStaticInit.cc .bss=09cf8fa4 .ctors=09a2c06c .dtors=09a2ee78
+08799eec src/MMI3GApplication/mme/CPMediaPlayerPresCtrlDefaultImplStaticInit.cc .bss=09cf8fb0 .ctors=09a2c070 .dtors=09a2ee7c
+0879c4c4 src/MMI3GApplication/mme/CPCDCPlayerPresCtrlStaticInit.cc .bss=09cf91b4 .ctors=09a2c078 .dtors=09a2ee84
+0879d2a8 src/MMI3GApplication/mme/CDriveControlListenerStaticInit.cc .bss=09cf934c .ctors=09a2c07c .dtors=09a2ee88
+0879e1d0 src/MMI3GApplication/mme/CPMMEMediaBaseStaticInit.cc .bss=09cf9358 .ctors=09a2c080 .dtors=09a2ee8c
+087a0930 src/MMI3GApplication/mme/CPSyncMachineStaticInit.cc .bss=09cf9410 .ctors=09a2c084 .dtors=09a2ee90
+087a954c src/MMI3GApplication/mme/CPMMEMediaRecorderDMSStaticInit.cc .bss=09cf9644 .ctors=09a2c094 .dtors=09a2eea0
+087aa1c4 src/MMI3GApplication/mme/CPMMEMediaRecorderCINHStaticInit.cc .bss=09cf9870 .ctors=09a2c098 .dtors=09a2eea4
+087ad24c src/MMI3GApplication/mme/CPMMEPlayerDBLCtrlStaticInit.cc .bss=09cf98e8 .ctors=09a2c09c .dtors=09a2eea8
+087adb9c src/MMI3GApplication/mme/CPMediaPlayerPresCtrImplStaticInit.cc .bss=09cf999c .ctors=09a2c0a0 .dtors=09a2eeac
+087b23b0 src/MMI3GApplication/mme/CPMMEDiagnoseHandlerStaticInit.cc .bss=09cf9bcc .ctors=09a2c0ac .dtors=09a2eeb8
+087ccc30 src/MMI3GApplication/mme/CPMMEDSyncListHandlingStaticInit.cc .bss=09cfa2c4 .ctors=09a2c0c4 .dtors=09a2eed0
+087cfe30 src/MMI3GApplication/mme/CPMMEDSyncTrackSessionManagerStaticInit.cc .bss=09cfa420 .ctors=09a2c0cc .dtors=09a2eed8
+087d56e8 src/MMI3GApplication/mme/CPMMEBaseDBLCtrlStaticInit.cc .bss=09cfa4f8 .ctors=09a2c0d8 .dtors=09a2eee4
+087d609c src/MMI3GApplication/mme/CPMMEFolderSelectsCDDAStaticInit.cc .bss=09cfa684 .ctors=09a2c0dc .dtors=09a2eee8
+087d6ec0 src/MMI3GApplication/mme/CPMMEFolderSelectsPlaylistDataStaticInit.cc .bss=09cfa6b8 .ctors=09a2c0e4 .dtors=09a2eef0
+087d7760 src/MMI3GApplication/mme/CPMMEFolderSelectsPlaylistListStaticInit.cc .bss=09cfa70c .ctors=09a2c0e8 .dtors=09a2eef4
+087db138 src/MMI3GApplication/mme/CPMMEFolderSelectsContentStaticInit.cc .bss=09cfa8c8 .ctors=09a2c0f4 .dtors=09a2ef00
+087dbba4 src/MMI3GApplication/mme/CPMMEFolderSelectsNormalStaticInit.cc .bss=09cfa8f8 .ctors=09a2c0f8 .dtors=09a2ef04
+087e34e0 src/MMI3GApplication/tuner/CAMFMTunerPresCtrlStaticInit.cc .bss=09cfa94c .ctors=09a2c0fc .dtors=09a2ef08
+087eaa4c src/MMI3GApplication/mme/CAudioManagementPresCtrlStaticInit.cc .bss=09cfad04 .ctors=09a2c100 .dtors=09a2ef0c
+087ed1f4 src/MMI3GApplication/mme/CAMUserDataExportStaticInit.cc .bss=09cfb1c8 .ctors=09a2c104 .dtors=09a2ef10
+087eddb0 src/MMI3GApplication/mme/CMixerControlStaticInit.cc .bss=09cfb1e4 .ctors=09a2c10c .dtors=09a2ef18
+087eedc4 src/MMI3GApplication/mme/CPClusterConnectionStaticInit.cc .bss=09cfb2e8 .ctors=09a2c110 .dtors=09a2ef1c
+087ef29c src/MMI3GApplication/mme/CPAMEngineeringStaticInit.cc .bss=09cfb2f4 .ctors=09a2c114 .dtors=09a2ef20
+087f14d8 src/MMI3GApplication/mme/CPSoundSettingsHandlerStaticInit.cc .bss=09cfb300 .ctors=09a2c118 .dtors=09a2ef24
+087f23e0 src/MMI3GApplication/mme/CPAudioHelperStaticInit.cc .bss=09cfb318 .ctors=09a2c11c .dtors=09a2ef28
+087f3d70 src/MMI3GApplication/mme/CMMEMixerGraphStaticInit.cc .bss=09cfb348 .ctors=09a2c124 .dtors=09a2ef30
+08800d64 src/MMI3GApplication/bt/CBluetoothPresCtrlStaticInit.cc .bss=09cfb3c0 .ctors=09a2c128 .dtors=09a2ef34
+08808b18 src/MMI3GApplication/bt/CBthsCradleStaticInit.cc .bss=09cfbcb0 .ctors=09a2c134 .dtors=09a2ef40
+0880956c src/MMI3GApplication/bt/CBTCarInfoNotificationHandlerStaticInit.cc .bss=09cfbd70 .ctors=09a2c138 .dtors=09a2ef44
+0880a338 src/MMI3GApplication/bt/CBTReconnectStaticInit.cc .bss=09cfbdb8 .ctors=09a2c13c .dtors=09a2ef48
+0880b2bc src/MMI3GApplication/bt/CBTPersistenceDataStaticInit.cc .bss=09cfbe7c .ctors=09a2c140 .dtors=09a2ef4c
+0880d994 src/MMI3GApplication/bt/CBluetoothPrioListHandlerStaticInit.cc .bss=09cfbf84 .ctors=09a2c144 .dtors=09a2ef50
+0880f334 src/MMI3GApplication/bt/CBluetoothPrioManagementImplStaticInit.cc .bss=09cfc0c0 .ctors=09a2c148 .dtors=09a2ef54
+08819184 src/MMI3GApplication/browser/CBrowserPresCtrlStaticInit.cc .bss=09cfc264 .ctors=09a2c150 .dtors=09a2ef5c
+0881eb28 src/MMI3GApplication/browser/CBrowserMountJobExeStaticInit.cc .bss=09cfc738 .ctors=09a2c15c .dtors=09a2ef68
+0881ef68 src/MMI3GApplication/bt/Default_CallbacksStaticInit.cc .bss=09cfc748 .ctors=09a2c160 .dtors=09a2ef6c
+0881f4c8 src/MMI3GApplication/browser/CBrowserInstanceMgrStaticInit.cc .bss=09cfc834 .ctors=09a2c164 .dtors=09a2ef70
+08820df8 src/MMI3GApplication/browser/CBrowserMediumStaticInit.cc .bss=09cfc870 .ctors=09a2c168 .dtors=09a2ef74
+088231a4 src/MMI3GApplication/browser/CBrowserMediaMgrStaticInit.cc .bss=09cfc8b8 .ctors=09a2c16c .dtors=09a2ef78
+0882444c src/MMI3GApplication/browser/CBrowserConfigStaticInit.cc .bss=09cfc9c8 .ctors=09a2c170 .dtors=09a2ef7c
+088308ac src/MMI3GApplication/swdl/CASWDLBthsUpdateStaticInit.cc .bss=09cfcfa4 .ctors=09a2c180 .dtors=09a2ef8c
+08831d90 src/MMI3GApplication/swdl/CSWDLBthsClientStaticInit.cc .bss=09cfd028 .ctors=09a2c184 .dtors=09a2ef90
+088356d4 src/MMI3GApplication/bt/CBthsSMSStaticInit.cc .bss=09cfd124 .ctors=09a2c188 .dtors=09a2ef94
+088361cc src/MMI3GApplication/bt/CBthsConverterStaticInit.cc .bss=09cfd31c .ctors=09a2c18c .dtors=09a2ef98
+0883f550 src/MMI3GApplication/bt/CBthsPhoneBookStaticInit.cc .bss=09cfd34c .ctors=09a2c190 .dtors=09a2ef9c
+088416d0 src/MMI3GApplication/car/CCarClimatePresCtrlStaticInit.cc .bss=09cfd730 .ctors=09a2c194 .dtors=09a2efa0
+0884ef64 src/MMI3GApplication/car/CCarComfortPresCtrlStaticInit.cc .bss=09cfdc00 .ctors=09a2c1a4 .dtors=09a2efb0
+08852be0 src/MMI3GApplication/car/CCarComfortCDEFHandlerStaticInit.cc .bss=09cfdd44 .ctors=09a2c1a8 .dtors=09a2efb4
+08856cb0 src/MMI3GApplication/car/CCarComfortBAPHandlerStaticInit.cc .bss=09cfdf00 .ctors=09a2c1ac .dtors=09a2efb8
+08857950 src/MMI3GApplication/car/CCarComfortBaseHandlerStaticInit.cc .bss=09cfe0bc .ctors=09a2c1b0 .dtors=09a2efbc
+08858344 src/MMI3GApplication/car/CCarDriverAssistancePresCtrlStaticInit.cc .bss=09cfe110 .ctors=09a2c1b4 .dtors=09a2efc0
+0885af40 src/MMI3GApplication/car/CCarDriverAssistanceBAPHandlerStaticInit.cc .bss=09cfe1ac .ctors=09a2c1b8 .dtors=09a2efc4
+0885bfe4 src/MMI3GApplication/car/CCarDriverAssistanceCDEFHandlerStaticInit.cc .bss=09cfe2cc .ctors=09a2c1bc .dtors=09a2efc8
+0885c6e0 src/MMI3GApplication/car/CCarDriverAssistanceBaseHandlerStaticInit.cc .bss=09cfe338 .ctors=09a2c1c0 .dtors=09a2efcc
+0885d478 src/MMI3GApplication/car/CCarKombiPresCtrlStaticInit.cc .bss=09cfe35c .ctors=09a2c1c4 .dtors=09a2efd0
+0886059c src/MMI3GApplication/car/CCarKombiCDEFHandlerStaticInit.cc .bss=09cfe44c .ctors=09a2c1c8 .dtors=09a2efd4
+08864864 src/MMI3GApplication/car/CCarKombiBAPHandlerStaticInit.cc .bss=09cfe5ac .ctors=09a2c1cc .dtors=09a2efd8
+08866afc src/MMI3GApplication/car/CCarLightPresCtrlStaticInit.cc .bss=09cfe8c8 .ctors=09a2c1d4 .dtors=09a2efe0
+0886853c src/MMI3GApplication/car/CCarLightCDEFHandlerStaticInit.cc .bss=09cfe97c .ctors=09a2c1d8 .dtors=09a2efe4
+0886a6e8 src/MMI3GApplication/car/CCarLightBAPHandlerStaticInit.cc .bss=09cfea84 .ctors=09a2c1dc .dtors=09a2efe8
+0886afb8 src/MMI3GApplication/car/CCarLightBaseHandlerStaticInit.cc .bss=09cfeb5c .ctors=09a2c1e0 .dtors=09a2efec
+0886ba04 src/MMI3GApplication/car/CCarParkingSystemPresCtrlStaticInit.cc .bss=09cfeba4 .ctors=09a2c1e4 .dtors=09a2eff0
+0886c7d8 src/MMI3GApplication/car/CCarSideViewBAPHandlerStaticInit.cc .bss=09cfec94 .ctors=09a2c1e8 .dtors=09a2eff4
+0886e3d4 src/MMI3GApplication/car/CCarParkingSystemCDEFHandlerStaticInit.cc .bss=09cfed0c .ctors=09a2c1ec .dtors=09a2eff8
+08871a78 src/MMI3GApplication/car/CCarParkingSystemBAPHandlerStaticInit.cc .bss=09cfedf0 .ctors=09a2c1f0 .dtors=09a2effc
+088724b4 src/MMI3GApplication/car/CCarParkingSystemBaseHandlerStaticInit.cc .bss=09cfefb8 .ctors=09a2c1f4 .dtors=09a2f000
+08874d70 src/MMI3GApplication/car/CCarServicePresCtrlStaticInit.cc .bss=09cfefe8 .ctors=09a2c1f8 .dtors=09a2f004
+08875b40 src/MMI3GApplication/car/CCarSuspensionControlPresCtrlStaticInit.cc .bss=09cff150 .ctors=09a2c1fc .dtors=09a2f008
+08876ab0 src/MMI3GApplication/car/CCarSuspensionControlCDEFHandlerStaticInit.cc .bss=09cff210 .ctors=09a2c200 .dtors=09a2f00c
+088794e8 src/MMI3GApplication/car/CCarSuspensionControlBAPHandlerStaticInit.cc .bss=09cff27c .ctors=09a2c204 .dtors=09a2f010
+08879ad0 src/MMI3GApplication/car/CCarSuspensionControlBaseHandlerStaticInit.cc .bss=09cff2e8 .ctors=09a2c208 .dtors=09a2f014
+088832e0 src/MMI3GApplication/addressbook/CAdbActionQueueStaticInit.cc .bss=09cff654 .ctors=09a2c210 .dtors=09a2f01c
+08884b7c src/MMI3GApplication/addressbook/CAddressbookCommandHandlerStaticInit.cc .bss=09cff660 .ctors=09a2c214 .dtors=09a2f020
+08886108 src/MMI3GApplication/addressbook/CADBSpellerStaticInit.cc .bss=09cff6d0 .ctors=09a2c21c .dtors=09a2f028
+08887178 src/MMI3GApplication/addressbook/CADBViewStaticInit.cc .bss=09cff73c .ctors=09a2c220 .dtors=09a2f02c
+08887540 src/MMI3GApplication/addressbook/CAddressbookTEFWriterStaticInit.cc .bss=09cff778 .ctors=09a2c224 .dtors=09a2f030
+08888278 src/MMI3GApplication/addressbook/CADBNumberMatchingStaticInit.cc .bss=09cff7a8 .ctors=09a2c228 .dtors=09a2f034
+088885e4 src/MMI3GApplication/addressbook/CAddressbookDeleteAllVoiceTagsStaticInit.cc .bss=09cff814 .ctors=09a2c22c .dtors=09a2f038
+08888964 src/MMI3GApplication/addressbook/CAddressbookDeleteAllProfileVoiceTagsStaticInit.cc .bss=09cff82c .ctors=09a2c230 .dtors=09a2f03c
+08888d38 src/MMI3GApplication/addressbook/CAddressbookDeleteVoiceTagsStaticInit.cc .bss=09cff844 .ctors=09a2c234 .dtors=09a2f040
+0888a188 src/MMI3GApplication/addressbook/CADBSpellerResultStaticInit.cc .bss=09cff868 .ctors=09a2c238 .dtors=09a2f044
+0888a4a8 src/MMI3GApplication/addressbook/CAddressbookDeleteAllStaticInit.cc .bss=09cff874 .ctors=09a2c23c .dtors=09a2f048
+0888a8cc src/MMI3GApplication/addressbook/CAddressbookDeleteEntryStaticInit.cc .bss=09cff88c .ctors=09a2c240 .dtors=09a2f04c
+0888ada8 src/MMI3GApplication/addressbook/CAddressbookUpdateEntryStaticInit.cc .bss=09cff8a4 .ctors=09a2c244 .dtors=09a2f050
+0888c388 src/MMI3GApplication/addressbook/CAddressbookGetEntryStaticInit.cc .bss=09cff8bc .ctors=09a2c248 .dtors=09a2f054
+0888c87c src/MMI3GApplication/addressbook/CAddressbookInsertEntryStaticInit.cc .bss=09cff8f8 .ctors=09a2c24c .dtors=09a2f058
+0888e404 src/MMI3GApplication/dtccollector/CSPHDtcCollectorStaticInit.cc .bss=09cff910 .ctors=09a2c250 .dtors=09a2f05c
+0888efcc src/MMI3GApplication/dtccollector/CSPHNetworkMasterDtcCollectorStaticInit.cc .bss=09cff994 .ctors=09a2c254 .dtors=09a2f060
+08890088 src/MMI3GApplication/obexauthentication/CObexAuthenticationPresCtrlStaticInit.cc .bss=09cff9b8 .ctors=09a2c258 .dtors=09a2f064
+0889062c src/MMI3GApplication/phonoconv/CPhonoConvPresCtrlStaticInit.cc .bss=09cffa0c .ctors=09a2c25c .dtors=09a2f068
+08897ed4 src/MMI3GApplication/profilemanager/CProfileManagerPresCtrlStaticInit.cc .bss=09cffa18 .ctors=09a2c260 .dtors=09a2f06c
+0889a9a0 src/MMI3GApplication/profilemanager/CProfileManagerCommandHandlerStaticInit.cc .bss=09cffe38 .ctors=09a2c264 .dtors=09a2f070
+0889af34 src/MMI3GApplication/profilemanager/CProfileManagerRebuildOrderStaticInit.cc .bss=09cfff28 .ctors=09a2c268 .dtors=09a2f074
+0889b8a8 src/MMI3GApplication/profilemanager/CProfileManagerCompleteDbStartupStaticInit.cc .bss=09cfff40 .ctors=09a2c26c .dtors=09a2f078
+0889bbc8 src/MMI3GApplication/profilemanager/CProfileManagerTidyOutStoragesStaticInit.cc .bss=09cfff58 .ctors=09a2c270 .dtors=09a2f07c
+0889c654 src/MMI3GApplication/profilemanager/CProfileManagerMoveHomeProfileStaticInit.cc .bss=09cfff7c .ctors=09a2c274 .dtors=09a2f080
+0889d144 src/MMI3GApplication/profilemanager/CProfileManagerInsertPhoneDataStaticInit.cc .bss=09cfff94 .ctors=09a2c278 .dtors=09a2f084
+0889d534 src/MMI3GApplication/profilemanager/CProfileManagerSavePinStaticInit.cc .bss=09cfffc4 .ctors=09a2c27c .dtors=09a2f088
+0889d9a0 src/MMI3GApplication/profilemanager/CProfileManagerSetPinStaticInit.cc .bss=09cfffe8 .ctors=09a2c280 .dtors=09a2f08c
+0889dd7c src/MMI3GApplication/profilemanager/CProfileManagerSetNameStaticInit.cc .bss=09d00018 .ctors=09a2c284 .dtors=09a2f090
+0889e290 src/MMI3GApplication/profilemanager/CProfileManagerSetViewStaticInit.cc .bss=09d0003c .ctors=09a2c288 .dtors=09a2f094
+0889eb28 src/MMI3GApplication/profilemanager/CProfileManagerDeleteAllProfilesStaticInit.cc .bss=09d0006c .ctors=09a2c28c .dtors=09a2f098
+0889efc8 src/MMI3GApplication/profilemanager/CProfileManagerDeleteProfileStaticInit.cc .bss=09d00090 .ctors=09a2c290 .dtors=09a2f09c
+0889f4d8 src/MMI3GApplication/profilemanager/CProfileManagerUpdateProfileStaticInit.cc .bss=09d000a8 .ctors=09a2c294 .dtors=09a2f0a0
+0889f90c src/MMI3GApplication/profilemanager/CProfileManagerCreateProfileStaticInit.cc .bss=09d000c0 .ctors=09a2c298 .dtors=09a2f0a4
+0889fcfc src/MMI3GApplication/profilemanager/CProfileManagerCreateSIMstorageStaticInit.cc .bss=09d000d8 .ctors=09a2c29c .dtors=09a2f0a8
+088a00ec src/MMI3GApplication/profilemanager/CProfileManagerCreateMEstorageStaticInit.cc .bss=09d000fc .ctors=09a2c2a0 .dtors=09a2f0ac
+088a04bc src/MMI3GApplication/profilemanager/CProfileManagerCreateLOCstorageStaticInit.cc .bss=09d00120 .ctors=09a2c2a4 .dtors=09a2f0b0
+088a5b18 src/MMI3GApplication/vcardexchange/CVCardExchangePresCtrlStaticInit.cc .bss=09d00144 .ctors=09a2c2a8 .dtors=09a2f0b4
+088a8c3c src/MMI3GApplication/vcardexchange/CVCardParserStaticInit.cc .bss=09d0024c .ctors=09a2c2ac .dtors=09a2f0b8
+088a9f68 src/MMI3GApplication/vcardexchange/CVCardCommandHandlerStaticInit.cc .bss=09d002e0 .ctors=09a2c2b8 .dtors=09a2f0c4
+088aa740 src/MMI3GApplication/vcardexchange/CVcardImportEntriesFromVectorStaticInit.cc .bss=09d00310 .ctors=09a2c2bc .dtors=09a2f0c8
+088aab4c src/MMI3GApplication/vcardexchange/CVCardMoveFromBtInboxStaticInit.cc .bss=09d00340 .ctors=09a2c2c0 .dtors=09a2f0cc
+088ab214 src/MMI3GApplication/vcardexchange/CVCardImportEntriesFromOadbStaticInit.cc .bss=09d00358 .ctors=09a2c2c4 .dtors=09a2f0d0
+088ab880 src/MMI3GApplication/vcardexchange/CVCardSetUSBFileNamesStaticInit.cc .bss=09d0037c .ctors=09a2c2c8 .dtors=09a2f0d4
+088abb78 src/MMI3GApplication/vcardexchange/CVCardDeleteUSBFileNamesStaticInit.cc .bss=09d00394 .ctors=09a2c2cc .dtors=09a2f0d8
+088acd1c src/MMI3GApplication/bt/CConManStaticInit.cc .bss=09d003b8 .ctors=09a2c2d0 .dtors=09a2f0dc
+088ba974 src/MMI3GApplication/tuner/CDABTunerPresCtrlStaticInit.cc .bss=09d00460 .ctors=09a2c2d4 .dtors=09a2f0e0
+088cc580 src/MMI3GApplication/dialup/CDialupPresCtrlStaticInit.cc .bss=09d014b0 .ctors=09a2c2ec .dtors=09a2f0f8
+088cf8a8 src/MMI3GApplication/displaymanagement/CDisplayManagementPresCtrlStaticInit.cc .bss=09d0159c .ctors=09a2c2f0 .dtors=09a2f0fc
+088d0d68 src/MMI3GApplication/audio/CDSICtrl_initServiceAdaptersStaticInit.cc .bss=09d017dc .ctors=09a2c2f4 .dtors=09a2f100
+088d251c src/MMI3GApplication/infotainmentrecorder/CInfotainmentRecorderPresCtrlStaticInit.cc .bss=09d017e8 .ctors=09a2c2f8 .dtors=09a2f104
+088d7258 src/MMI3GApplication/mostinfo/CMOSTInfoPresCtrlStaticInit.cc .bss=09d01990 .ctors=09a2c330 .dtors=09a2f13c
+088de930 src/MMI3GApplication/car/CDomainStaticInit.cc .bss=09d01e74 .ctors=09a2c33c .dtors=09a2f148
+088e59d8 src/MMI3GApplication/car/COnOffFSMHandlerStaticInit.cc .bss=09d01f30 .ctors=09a2c344 .dtors=09a2f150
+088e6d9c src/MMI3GApplication/car/COnOffPresCtrl_setTrainLogStaticInit.cc .bss=09d02314 .ctors=09a2c348 .dtors=09a2f154
+088e7360 src/MMI3GApplication/car/CDomainPostStartupStaticInit.cc .bss=09d02344 .ctors=09a2c34c .dtors=09a2f158
+088e79f4 src/MMI3GApplication/car/CDomainSupportPackageStaticInit.cc .bss=09d02394 .ctors=09a2c350 .dtors=09a2f15c
+088e8070 src/MMI3GApplication/car/CDomainSwdlStaticInit.cc .bss=09d023e4 .ctors=09a2c354 .dtors=09a2f160
+088e8788 src/MMI3GApplication/car/CDomainSDSStaticInit.cc .bss=09d02434 .ctors=09a2c358 .dtors=09a2f164
+088e8ce4 src/MMI3GApplication/car/CDomainCarStaticInit.cc .bss=09d02484 .ctors=09a2c35c .dtors=09a2f168
+088e924c src/MMI3GApplication/car/CDomainInfoStaticInit.cc .bss=09d024c8 .ctors=09a2c360 .dtors=09a2f16c
+088e9a18 src/MMI3GApplication/car/CDomainNavStaticInit.cc .bss=09d0250c .ctors=09a2c364 .dtors=09a2f170
+088ea0e8 src/MMI3GApplication/car/CDomainPhoneStaticInit.cc .bss=09d0255c .ctors=09a2c368 .dtors=09a2f174
+088ea650 src/MMI3GApplication/car/CDomainAddressbookStaticInit.cc .bss=09d025a0 .ctors=09a2c36c .dtors=09a2f178
+088eae48 src/MMI3GApplication/car/CDomainMediaStaticInit.cc .bss=09d025e4 .ctors=09a2c370 .dtors=09a2f17c
+088eb610 src/MMI3GApplication/car/CDomainTunerStaticInit.cc .bss=09d02640 .ctors=09a2c374 .dtors=09a2f180
+088f74f4 src/MMI3GApplication/persistence/CRACPresCtrlStaticInit.cc .bss=09d02f60 .ctors=09a2c388 .dtors=09a2f194
+088fa8f4 src/MMI3GApplication/persistence/CIRCPresCtrlStaticInit.cc .bss=09d02ff0 .ctors=09a2c38c .dtors=09a2f198
+088fb124 src/MMI3GApplication/persistence/CIOCDiagBusCtrlStaticInit.cc .bss=09d03098 .ctors=09a2c390 .dtors=09a2f19c
+088fc60c src/MMI3GApplication/persistence/CDTCPresCtrlStaticInit.cc .bss=09d030e0 .ctors=09a2c394 .dtors=09a2f1a0
+088fcff0 src/MMI3GApplication/persistence/CSISAccessPresCtrlStaticInit.cc .bss=09d03134 .ctors=09a2c398 .dtors=09a2f1a4
+088fe414 src/MMI3GApplication/persistence/CIOCPresCtrlStaticInit.cc .bss=09d03158 .ctors=09a2c39c .dtors=09a2f1a8
+088ff3e4 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlStaticInit.cc .bss=09d031b8 .ctors=09a2c3a0 .dtors=09a2f1ac
+08901a88 src/MMI3GApplication/persistence/CDatabaseAccessPresCtrlStaticInit.cc .bss=09d03248 .ctors=09a2c3a4 .dtors=09a2f1b0
+089028c0 src/MMI3GApplication/persistence/CDBXmlImportStaticInit.cc .bss=09d033e0 .ctors=09a2c3a8 .dtors=09a2f1b4
+089034ac src/MMI3GApplication/persistence/CDatabaseAccessRequestWriteIntSetJobStaticInit.cc .bss=09d03454 .ctors=09a2c3ac .dtors=09a2f1b8
+08903f44 src/MMI3GApplication/persistence/CIOCPresCtrlBatteryVoltageStaticInit.cc .bss=09d034e4 .ctors=09a2c3b0 .dtors=09a2f1bc
+08904a04 src/MMI3GApplication/persistence/CIOCPresCtrlAmiCableStaticInit.cc .bss=09d03574 .ctors=09a2c3b4 .dtors=09a2f1c0
+08905644 src/MMI3GApplication/persistence/CIOCPresCtrlSWVersionInfoIOCStaticInit.cc .bss=09d03604 .ctors=09a2c3b8 .dtors=09a2f1c4
+089079e4 src/MMI3GApplication/persistence/CIOCPresCtrlFrontStaticInit.cc .bss=09d036b8 .ctors=09a2c3bc .dtors=09a2f1c8
+08909744 src/MMI3GApplication/persistence/CIOCPresCtrlGWStaticInit.cc .bss=09d037cc .ctors=09a2c3c0 .dtors=09a2f1cc
+0890be44 src/MMI3GApplication/persistence/CIOCPresCtrlOnOffStaticInit.cc .bss=09d038d4 .ctors=09a2c3c4 .dtors=09a2f1d0
+08917624 src/MMI3GApplication/persistence/CIOCPresCtrlPersistenceStaticInit.cc .bss=09d039dc .ctors=09a2c3c8 .dtors=09a2f1d4
+08919890 src/MMI3GApplication/persistence/CIOCPresCtrlLinStaticInit.cc .bss=09d03d84 .ctors=09a2c3cc .dtors=09a2f1d8
+0891acd0 src/MMI3GApplication/persistence/CIOCPresCtrlSWApplicationStaticInit.cc .bss=09d03e8c .ctors=09a2c3d0 .dtors=09a2f1dc
+0891c078 src/MMI3GApplication/persistence/CIOCPresCtrlBootloaderIOCStaticInit.cc .bss=09d03f40 .ctors=09a2c3d4 .dtors=09a2f1e0
+0891ccc4 src/MMI3GApplication/persistence/CIOCPresCtrlFotTemperatureStaticInit.cc .bss=09d03ff4 .ctors=09a2c3d8 .dtors=09a2f1e4
+0891dca0 src/MMI3GApplication/persistence/CIOCPresCtrlHWVersionMUStaticInit.cc .bss=09d04084 .ctors=09a2c3dc .dtors=09a2f1e8
+0891f0e0 src/MMI3GApplication/persistence/CIOCPresCtrlVersionMostDataStaticInit.cc .bss=09d04138 .ctors=09a2c3e0 .dtors=09a2f1ec
+0892005c src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlTunerAnnouncementStaticInit.cc .bss=09d041d4 .ctors=09a2c3e4 .dtors=09a2f1f0
+08920904 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlSWDLStaticInit.cc .bss=09d04258 .ctors=09a2c3e8 .dtors=09a2f1f4
+08922388 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlHmiStaticInit.cc .bss=09d0427c .ctors=09a2c3ec .dtors=09a2f1f8
+08922dc4 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlFscsStaticInit.cc .bss=09d042b8 .ctors=09a2c3f0 .dtors=09a2f1fc
+08923a54 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlSerialIfTestStaticInit.cc .bss=09d04300 .ctors=09a2c3f4 .dtors=09a2f200
+08924bc0 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlSdStaticInit.cc .bss=09d0433c .ctors=09a2c3f8 .dtors=09a2f204
+0892618c src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlUsbStaticInit.cc .bss=09d04390 .ctors=09a2c3fc .dtors=09a2f208
+08926c74 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlVideoStaticInit.cc .bss=09d043f0 .ctors=09a2c400 .dtors=09a2f20c
+08929864 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlDvdStaticInit.cc .bss=09d04420 .ctors=09a2c404 .dtors=09a2f210
+08929ec0 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlCradleStaticInit.cc .bss=09d04480 .ctors=09a2c408 .dtors=09a2f214
+0892a9f8 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlMostStaticInit.cc .bss=09d04498 .ctors=09a2c40c .dtors=09a2f218
+0892b9f8 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlSdarsStaticInit.cc .bss=09d044e0 .ctors=09a2c410 .dtors=09a2f21c
+0892e090 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlDabStaticInit.cc .bss=09d04534 .ctors=09a2c414 .dtors=09a2f220
+0892f3b4 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlMmeStaticInit.cc .bss=09d045ac .ctors=09a2c418 .dtors=09a2f224
+08931bd0 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlBluetoothStaticInit.cc .bss=09d0460c .ctors=09a2c41c .dtors=09a2f228
+089353f0 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlHddStaticInit.cc .bss=09d0466c .ctors=09a2c420 .dtors=09a2f22c
+08938104 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlSdsStaticInit.cc .bss=09d04700 .ctors=09a2c424 .dtors=09a2f230
+08938744 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlAddressbookStaticInit.cc .bss=09d048a0 .ctors=09a2c428 .dtors=09a2f234
+0893ac60 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlAudioManagementStaticInit.cc .bss=09d048d0 .ctors=09a2c42c .dtors=09a2f238
+0893bd9c src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlTraceScopeStaticInit.cc .bss=09d0490c .ctors=09a2c430 .dtors=09a2f23c
+0893c6c8 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlConfigStaticInit.cc .bss=09d0493c .ctors=09a2c434 .dtors=09a2f240
+0893d2b4 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlTmcStaticInit.cc .bss=09d04978 .ctors=09a2c438 .dtors=09a2f244
+0893e0a8 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlTimStaticInit.cc .bss=09d049e4 .ctors=09a2c43c .dtors=09a2f248
+08942600 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlTelephonyStaticInit.cc .bss=09d04a50 .ctors=09a2c440 .dtors=09a2f24c
+08944ed8 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlSystemStaticInit.cc .bss=09d04ab4 .ctors=09a2c444 .dtors=09a2f250
+08945ec8 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlTvStaticInit.cc .bss=09d04b44 .ctors=09a2c448 .dtors=09a2f254
+08949838 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlNaviStaticInit.cc .bss=09d04b80 .ctors=09a2c44c .dtors=09a2f258
+0894c7e8 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlRadioUnitStaticInit.cc .bss=09d04c24 .ctors=09a2c450 .dtors=09a2f25c
+0894f800 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlAmFmRadioStaticInit.cc .bss=09d04cd8 .ctors=09a2c454 .dtors=09a2f260
+08952fa8 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlVersionInfosStaticInit.cc .bss=09d04d5c .ctors=09a2c458 .dtors=09a2f264
+08954090 src/MMI3GApplication/persistence/CEngineeringAccessPresCtrlBaseStaticInit.cc .bss=09d04df0 .ctors=09a2c45c .dtors=09a2f268
+08954e74 src/MMI3GApplication/persistence/CMUSparePartNumberHandlerStaticInit.cc .bss=09d04e20 .ctors=09a2c460 .dtors=09a2f26c
+0895b944 src/MMI3GApplication/tuner/CSDARSTunerPresCtrlStaticInit.cc .bss=09d04ec4 .ctors=09a2c46c .dtors=09a2f278
+0895d070 src/MMI3GApplication/diag/CSelfDiagnosisTriggerStaticInit.cc .bss=09d051fc .ctors=09a2c470 .dtors=09a2f27c
+08961220 src/MMI3GApplication/sms/CSmsTraceCBServerStaticInit.cc .bss=09d05290 .ctors=09a2c484 .dtors=09a2f290
+089688d0 src/MMI3GApplication/sms/CSmsPcGenControllerStaticInit.cc .bss=09d057d0 .ctors=09a2c48c .dtors=09a2f298
+0896c96c src/MMI3GApplication/sms/CSmsMultipleSendJobStaticInit.cc .bss=09d05ab4 .ctors=09a2c4a0 .dtors=09a2f2ac
+0896cdf4 src/MMI3GApplication/sms/CSmsMultipleJobStaticInit.cc .bss=09d05ad8 .ctors=09a2c4a4 .dtors=09a2f2b0
+0896d064 src/MMI3GApplication/sms/CSmsJobSetSCAStaticInit.cc .bss=09d05b08 .ctors=09a2c4a8 .dtors=09a2f2b4
+0896d364 src/MMI3GApplication/sms/CSmsJobStatusChangeStaticInit.cc .bss=09d05b2c .ctors=09a2c4ac .dtors=09a2f2b8
+0896d678 src/MMI3GApplication/sms/CSmsJobDeleteSMSStaticInit.cc .bss=09d05b50 .ctors=09a2c4b0 .dtors=09a2f2bc
+0896d99c src/MMI3GApplication/sms/CSmsJobSendSMSStaticInit.cc .bss=09d05b80 .ctors=09a2c4b4 .dtors=09a2f2c0
+0896dbfc src/MMI3GApplication/sms/CSmsJobWriteSMSStaticInit.cc .bss=09d05ba4 .ctors=09a2c4b8 .dtors=09a2f2c4
+0896e3ec src/MMI3GApplication/sms/CSmsJobDownloadStaticInit.cc .bss=09d05bc8 .ctors=09a2c4bc .dtors=09a2f2c8
+0896e854 src/MMI3GApplication/sms/CSmsGenJobQueueStaticInit.cc .bss=09d05c10 .ctors=09a2c4c0 .dtors=09a2f2cc
+0896eadc src/MMI3GApplication/sms/CSmsGenJobStaticInit.cc .bss=09d05c40 .ctors=09a2c4c4 .dtors=09a2f2d0
+0896ec64 src/MMI3GApplication/sms/ISmsGenObjectAccessClientStaticInit.cc .bss=09d05c64 .ctors=09a2c4c8 .dtors=09a2f2d4
+089726bc src/MMI3GApplication/sms/CSmsJobIncomingSMSStaticInit.cc .bss=09d05f64 .ctors=09a2c4d4 .dtors=09a2f2e0
+0897b908 src/MMI3GApplication/bt/CSSSPresCtrlStaticInit.cc .bss=09d05fdc .ctors=09a2c4f0 .dtors=09a2f2fc
+08983c8c src/MMI3GApplication/bt/CSuppServicesCtrlBaseStaticInit.cc .bss=09d06380 .ctors=09a2c4f8 .dtors=09a2f304
+08983f1c src/MMI3GApplication/bt/CShutdownManagerStaticInit.cc .bss=09d063b0 .ctors=09a2c4fc .dtors=09a2f308
+089860a0 src/MMI3GApplication/bt/CTelephonyPresCtrlTracerStaticInit.cc .bss=09d063d4 .ctors=09a2c500 .dtors=09a2f30c
+089883e4 src/MMI3GApplication/bt/CTelephonyAddressbookNotificationHandlerStaticInit.cc .bss=09d069fc .ctors=09a2c508 .dtors=09a2f314
+08988770 src/MMI3GApplication/bt/CTelephonyStatesStaticInit.cc .bss=09d06a5c .ctors=09a2c50c .dtors=09a2f318
+0898d438 src/MMI3GApplication/bt/CGTelAudioHandlerImplStaticInit.cc .bss=09d06bac .ctors=09a2c514 .dtors=09a2f320
+0898de10 src/MMI3GApplication/bt/CTelephonyDevicePhoneNADImplStaticInit.cc .bss=09d06bc4 .ctors=09a2c518 .dtors=09a2f324
+0899251c src/MMI3GApplication/bt/CTelephonyDevicePhoneClientBaseImplStaticInit.cc .bss=09d06c0c .ctors=09a2c51c .dtors=09a2f328
+08993918 src/MMI3GApplication/bt/CSGTelephonyClientBaseNADImplStaticInit.cc .bss=09d07008 .ctors=09a2c520 .dtors=09a2f32c
+08993f68 src/MMI3GApplication/bt/CSGTelephonyClientBaseBTImplStaticInit.cc .bss=09d0705c .ctors=09a2c524 .dtors=09a2f330
+08995150 src/MMI3GApplication/bt/CSGTelephonyClientBaseImplStaticInit.cc .bss=09d070b0 .ctors=09a2c528 .dtors=09a2f334
+089a04d0 src/MMI3GApplication/telephony/CPhonebookDownloadCtrlActionHandlerImplStaticInit.cc .bss=09d076c8 .ctors=09a2c548 .dtors=09a2f354
+089a3248 src/MMI3GApplication/telephony/CPBVCTraceCBServerStaticInit.cc .bss=09d0798c .ctors=09a2c554 .dtors=09a2f360
+089a6ec0 src/MMI3GApplication/tuner/CTIMTunerPresCtrlStaticInit.cc .bss=09d07b00 .ctors=09a2c558 .dtors=09a2f364
+089ab0ac src/MMI3GApplication/tts/CTTSPresCtrlStaticInit.cc .bss=09d07c78 .ctors=09a2c55c .dtors=09a2f368
+089abafc src/MMI3GApplication/tts/CTTSPersistenceDataStaticInit.cc .bss=09d07e9c .ctors=09a2c560 .dtors=09a2f36c
+089abde4 src/MMI3GApplication/tts/CTTSAudioHandlerStaticInit.cc .bss=09d07eb4 .ctors=09a2c564 .dtors=09a2f370
+089aca4c src/MMI3GApplication/tts/CSGTextToSpeechNotificationConsumerImplStaticInit.cc .bss=09d07ec0 .ctors=09a2c568 .dtors=09a2f374
+089aeba8 src/MMI3GApplication/tuner/CTunerAnnouncementPresCtrlStaticInit.cc .bss=09d07f38 .ctors=09a2c56c .dtors=09a2f378
+089b201c src/MMI3GApplication/tuner/CTVTunerPresCtrl_processPersistenceEventStaticInit.cc .bss=09d084fc .ctors=09a2c574 .dtors=09a2f380
+089b2d5c src/MMI3GApplication/tuner/CTVTunerPresCtrl_processVideoEventStaticInit.cc .bss=09d08538 .ctors=09a2c578 .dtors=09a2f384
+089b573c src/MMI3GApplication/tuner/CTVTunerPresCtrl_processEventStaticInit.cc .bss=09d0858c .ctors=09a2c57c .dtors=09a2f388
+089b62ec src/MMI3GApplication/tuner/CTVTunerPresCtrl_convertTVTypeStaticInit.cc .bss=09d086e8 .ctors=09a2c580 .dtors=09a2f38c
+089b7260 src/MMI3GApplication/tuner/CTVTunerPresCtrl_requestSelectServiceStaticInit.cc .bss=09d08784 .ctors=09a2c584 .dtors=09a2f390
+089ba2b8 src/MMI3GApplication/diag/CPDTCPParamsProviderStaticInit.cc .bss=09d08978 .ctors=09a2c58c .dtors=09a2f398
+089bd1f8 src/MMI3GApplication/diag/CErrorMemoryStaticInit.cc .bss=09d08a04 .ctors=09a2c590 .dtors=09a2f39c
+089c390c src/MMI3GApplication/usb/CPSwitchUSBPowerJobStaticInit.cc .bss=09d08c28 .ctors=09a2c5b4 .dtors=09a2f3c0
+089c6268 src/MMI3GApplication/timemanager/CSGTimeClock_ShmStaticInit.cc .bss=09d08c4c .ctors=09a2c5c4 .dtors=09a2f3d0
+089c63a0 src/MMI3GApplication/timemanager/CSGTimeClock_HBTimeStaticInit.cc .bss=09d08c58 .ctors=09a2c5c8 .dtors=09a2f3d4
+089c75dc src/MMI3GApplication/usb/CSGMicrophoneStaticInit.cc .bss=09d08c64 .ctors=09a2c5cc .dtors=09a2f3d8
+089c7e2c src/MMI3GApplication/most/CSGSpeechIOStaticInit.cc .bss=09d08c70 .ctors=09a2c5d0 .dtors=09a2f3dc
+089c90e0 src/MMI3GApplication/most/CSGSpeechHMIDeviceStaticInit.cc .bss=09d08ccc .ctors=09a2c5e8 .dtors=09a2f3f4
+089cadc0 src/MMI3GApplication/most/CtemicbluetoothdiagnoseserviceImplStaticInit.cc .bss=09d08d28 .ctors=09a2c600 .dtors=09a2f40c
+089d5b40 src/MMI3GApplication/most/CtemicbluetoothmostdeviceCtrlStaticInit.cc .bss=09d08d5c .ctors=09a2c610 .dtors=09a2f41c
+089d6af8 src/MMI3GApplication/most/CTemicBTConnectionListStaticInit.cc .bss=09d08d68 .ctors=09a2c614 .dtors=09a2f420
+089d835c src/MMI3GApplication/most/CtemicmicrophonemostdeviceCtrlStaticInit.cc .bss=09d08d9c .ctors=09a2c624 .dtors=09a2f430
+089d8ec8 src/MMI3GApplication/most/CscpObjectPushServiceImpl_CscpObjectPushServiceImplStaticInit.cc .bss=09d08da8 .ctors=09a2c628 .dtors=09a2f434
+089da0b4 src/MMI3GApplication/most/CscpObjectPushMostDeviceCtrlStaticInit.cc .bss=09d08db4 .ctors=09a2c62c .dtors=09a2f438
+089db298 src/MMI3GApplication/most/CtemicphonebookserviceimplStaticInit.cc .bss=09d08de8 .ctors=09a2c63c .dtors=09a2f448
+089dd1c4 src/MMI3GApplication/most/CtemicphonebookmostdeviceCtrlStaticInit.cc .bss=09d08df4 .ctors=09a2c640 .dtors=09a2f44c
+089de3d0 src/MMI3GApplication/most/CGSpeechIOImplStaticInit.cc .bss=09d08e28 .ctors=09a2c650 .dtors=09a2f45c
+089df21c src/MMI3GApplication/most/CtemicphoneserviceimplStaticInit.cc .bss=09d08e34 .ctors=09a2c654 .dtors=09a2f460
+089ea258 src/MMI3GApplication/most/CtemicphonemostdeviceCtrlStaticInit.cc .bss=09d08e40 .ctors=09a2c658 .dtors=09a2f464
+089ec7dc src/MMI3GApplication/gcf/CtemicscpapiStaticInit.cc .bss=09d08e74 .ctors=09a2c668 .dtors=09a2f474
+089ecf34 src/MMI3GApplication/most/CtemicscpsacimplStaticInit.cc .bss=09d08e80 .ctors=09a2c66c .dtors=09a2f478
+089ed9e4 src/MMI3GApplication/most/CtemicdevicescpctrlStaticInit.cc .bss=09d08e98 .ctors=09a2c674 .dtors=09a2f480
+08c55900 src/MMI3GApplication/nav/CHBDaemonInterfaceProxyAccessStaticInit.cc .bss=09d0a74e .ctors=09a2c694 .dtors=09a2f4a0
+08c58564 src/MMI3GApplication/most/CHBParaBoolFieldStaticInit.cc .bss=09d0a7b8 .ctors=09a2c6b0 .dtors=09a2f4bc
+08c58eb4 src/MMI3GApplication/most/CHBParaBitFieldStaticInit.cc .bss=09d0a7e8 .ctors=09a2c6b4 .dtors=09a2f4c0
+08c5b3c0 src/MMI3GApplication/most/CHBLogFuncPropUnclassifiedStaticInit.cc .bss=09d0a828 .ctors=09a2c6bc .dtors=09a2f4c8
+08c5bbdc src/MMI3GApplication/most/CHBLogFuncPropSingleStaticInit.cc .bss=09d0a84c .ctors=09a2c6c0 .dtors=09a2f4cc
+08c5cb00 src/MMI3GApplication/most/CHBLogFuncPropRecordStaticInit.cc .bss=09d0a870 .ctors=09a2c6c4 .dtors=09a2f4d0
+08c5d7f4 src/MMI3GApplication/most/CHBLogFuncPropertyStaticInit.cc .bss=09d0a8b8 .ctors=09a2c6c8 .dtors=09a2f4d4
+08c601d0 src/MMI3GApplication/most/CHBLogFuncPropDynamicArrayOfRecordStaticInit.cc .bss=09d0a8c4 .ctors=09a2c6cc .dtors=09a2f4d8
+08c6272c src/MMI3GApplication/most/CHBLogFuncPropArrayOfRecordStaticInit.cc .bss=09d0a924 .ctors=09a2c6d0 .dtors=09a2f4dc
+08c63a7c src/MMI3GApplication/most/CHBLogFuncPropArrayStaticInit.cc .bss=09d0a96c .ctors=09a2c6d4 .dtors=09a2f4e0
+08c65fa0 src/MMI3GApplication/most/CHBLogFuncMethodUnclassifiedStaticInit.cc .bss=09d0a9b4 .ctors=09a2c6d8 .dtors=09a2f4e4
+08c66768 src/MMI3GApplication/most/CHBLogFuncMethodTriggerStaticInit.cc .bss=09d0aa14 .ctors=09a2c6dc .dtors=09a2f4e8
+08c68f74 src/MMI3GApplication/most/CHBLogFuncMethodStaticInit.cc .bss=09d0aa50 .ctors=09a2c6e0 .dtors=09a2f4ec
+08c6a6a4 src/MMI3GApplication/most/CHBLogFuncDynArrayInsStaticInit.cc .bss=09d0ab34 .ctors=09a2c6e4 .dtors=09a2f4f0
+08c6b9dc src/MMI3GApplication/most/CHBLogFuncDynArrayDelStaticInit.cc .bss=09d0ab4c .ctors=09a2c6e8 .dtors=09a2f4f4
+08c6e370 src/MMI3GApplication/most/CHBLogFuncBaseStaticInit.cc .bss=09d0ab64 .ctors=09a2c6ec .dtors=09a2f4f8
+08c6f9c4 src/MMI3GApplication/most/CHBLogDevBaseStaticInit.cc .bss=09d0ab7c .ctors=09a2c6f0 .dtors=09a2f4fc
+08c70b60 src/MMI3GApplication/most/CHBFunctionPropSingleStaticInit.cc .bss=09d0ab88 .ctors=09a2c6f4 .dtors=09a2f500
+08c72144 src/MMI3GApplication/most/CHBFunctionPropRecordStaticInit.cc .bss=09d0abe8 .ctors=09a2c6f8 .dtors=09a2f504
+08c73c1c src/MMI3GApplication/most/CHBFunctionPropArrayStaticInit.cc .bss=09d0ac54 .ctors=09a2c6fc .dtors=09a2f508
+08c769a4 src/MMI3GApplication/mapviewer/CHBPOSIXDeviceStaticInit.cc .bss=09d0ad4c .ctors=09a2c714 .dtors=09a2f520
+08c79754 src/MMI3GApplication/addressbook/CHBIcuCollationKeyStaticInit.cc .bss=09d0ad78 .ctors=09a2c720 .dtors=09a2f52c
+08c7b3bc src/MMI3GApplication/mapviewer/CHBSharedMemoryStaticInit.cc .bss=09d0adb8 .ctors=09a2c724 .dtors=09a2f530
+08c7ccbc src/MMI3GApplication/fuf/CHBDateAndTimeStaticInit.cc .bss=09d0add0 .ctors=09a2c728 .dtors=09a2f534
+08c7e714 src/MMI3GApplication/most/CHBLogFuncSearchArrayWindowStaticInit.cc .bss=09d0ae58 .ctors=09a2c734 .dtors=09a2f540
+08c7f22c src/MMI3GApplication/most/CHBLogFuncPropMotherArrayStaticInit.cc .bss=09d0ae70 .ctors=09a2c738 .dtors=09a2f544
+08c806e0 src/MMI3GApplication/most/CHBLogFuncMoveArrayWindowStaticInit.cc .bss=09d0aea0 .ctors=09a2c73c .dtors=09a2f548
+08c821b4 src/MMI3GApplication/most/CHBLogFuncDestroyArrayWindowStaticInit.cc .bss=09d0aeb8 .ctors=09a2c740 .dtors=09a2f54c
+08c8374c src/MMI3GApplication/most/CHBLogFuncCreateArrayWindowStaticInit.cc .bss=09d0aed0 .ctors=09a2c744 .dtors=09a2f550
+08d04f28 src/MMI3GApplication/mapviewer/CGHighwaySignStyleDBStaticInit.cc .bss=09d0c858 .ctors=09a2c794 .dtors=09a2f594
+08d06640 src/MMI3GApplication/mapviewer/CGMapLaneRecommendationStaticInit.cc .bss=09d0c870 .ctors=09a2c798 .dtors=09a2f598
+08d0b378 src/MMI3GApplication/mapviewer/CGGRImageOGLStaticInit.cc .bss=09d0ca6c .ctors=09a2c7a0 .dtors=09a2f5a0
+08d0d41c src/MMI3GApplication/mapviewer/CGGRTextureAllocatorStaticInit.cc .bss=09d0ca78 .ctors=09a2c7a4 .dtors=09a2f5a4
+08d111b0 src/MMI3GApplication/mapviewer/CGBatchRendererStaticInit.cc .bss=09d0cb84 .ctors=09a2c7c0 .dtors=09a2f5c0
+08d11fe4 src/MMI3GApplication/mapviewer/CGGRSurfaceAllocatorStaticInit.cc .bss=09d0cbb4 .ctors=09a2c7c4 .dtors=09a2f5c4
+08d1c31c src/MMI3GApplication/mapviewer/CGMapStyleHashArrayStaticInit.cc .bss=09d0cd5c .ctors=09a2c7cc .dtors=09a2f5cc
+08d1d588 src/MMI3GApplication/mapviewer/CGMapStyleResourceDBStaticInit.cc .bss=09d0cd80 .ctors=09a2c7d0 .dtors=09a2f5d0
+08d1f834 src/MMI3GApplication/mapviewer/CGMapStyleArchiveStaticInit.cc .bss=09d0cd8c .ctors=09a2c7d4 .dtors=09a2f5d4
+08d1fdbc src/MMI3GApplication/mapviewer/CGMapStyleFileMapperStaticInit.cc .bss=09d0ce1c .ctors=09a2c7d8 .dtors=09a2f5d8
+08d2034c src/MMI3GApplication/mapviewer/CGNameImageStaticInit.cc .bss=09d0ce28 .ctors=09a2c7dc .dtors=09a2f5dc
+08d22500 src/MMI3GApplication/mapviewer/CGMapPosInfoProxyStaticInit.cc .bss=09d0d020 .ctors=09a2c7f4 .dtors=09a2f5ec
+08d30220 src/MMI3GApplication/mapviewer/CGManeuverDescriptionListStaticInit.cc .bss=09d0d1d0 .ctors=09a2c85c .dtors=09a2f654
+08d55ebc src/MMI3GApplication/mapviewer/CGMapBasicInfoDrawer_getSignNowStaticInit.cc .bss=09d0f2fc .ctors=09a2c878 .dtors=09a2f668
+08d56360 src/MMI3GApplication/mapviewer/CGIntersectionManagerStaticInit.cc .bss=09d0f308 .ctors=09a2c87c .dtors=09a2f66c
+08d571dc src/MMI3GApplication/mapviewer/CGIZManeuverArrayStaticInit.cc .bss=09d0f340 .ctors=09a2c884 .dtors=09a2f674
+08d61688 src/MMI3GApplication/tmc/CGTmcSortVectorStaticInit.cc .bss=09d0f4b0 .ctors=09a2c8ac .dtors=09a2f698
+08d63a10 src/MMI3GApplication/tmc/CGTmcCoordSortVectorStaticInit.cc .bss=09d0f4c8 .ctors=09a2c8b0 .dtors=09a2f69c
+08d6b360 src/MMI3GApplication/mapviewer/CGNavDevRTv2SMStaticInit.cc .bss=09d0f4d4 .ctors=09a2c8b4 .dtors=09a2f6a0
+08d70c08 src/MMI3GApplication/nav/Topic_RT_mainStaticInit.cc .bss=09d0f4e0 .ctors=09a2c8b8 .dtors=09a2f6a4
+08d72680 src/MMI3GApplication/nav/Topic_RG_AlternativeStaticInit.cc .bss=09d0f4f8 .ctors=09a2c8bc .dtors=09a2f6a8
+08d7714c src/MMI3GApplication/nav/CGNavDevRGSMStaticInit.cc .bss=09d0f504 .ctors=09a2c8c0 .dtors=09a2f6ac
+08d78684 src/MMI3GApplication/nav/Topic_LANG_DBStaticInit.cc .bss=09d0f51c .ctors=09a2c8c4 .dtors=09a2f6b0
+08d7addc src/MMI3GApplication/nav/Topic_AFAStaticInit.cc .bss=09d0f584 .ctors=09a2c8cc .dtors=09a2f6b8
+08d7b8e0 src/MMI3GApplication/nav/CGNavDevEventBrokerStaticInit.cc .bss=09d0f590 .ctors=09a2c8d0 .dtors=09a2f6bc
+08d842f8 src/MMI3GApplication/nav/CGNavDevCtrlStaticInit.cc .bss=09d0f59c .ctors=09a2c8d4 .dtors=09a2f6c0
+08d84a84 src/MMI3GApplication/nav/CGNavDevBaseSMStaticInit.cc .bss=09d0f6e0 .ctors=09a2c8d8 .dtors=09a2f6c4
+08d85090 src/MMI3GApplication/nav/CGNavDevAMClientStaticInit.cc .bss=09d0f6ec .ctors=09a2c8dc .dtors=09a2f6c8
+08d85388 src/MMI3GApplication/nav/Topic_RT_L3List_deleteStaticInit.cc .bss=09d0f704 .ctors=09a2c8e0 .dtors=09a2f6cc
+08d8563c src/MMI3GApplication/nav/Topic_RT_LXList_deleteStaticInit.cc .bss=09d0f710 .ctors=09a2c8e4 .dtors=09a2f6d0
+08d880ac src/MMI3GApplication/nav/Topic_RT_ContainerBase_normStaticInit.cc .bss=09d0f740 .ctors=09a2c8ec .dtors=09a2f6d8
+08d8d22c src/MMI3GApplication/nav/CGNavDevUtilStaticInit.cc .bss=09d0f74c .ctors=09a2c8f0 .dtors=09a2f6dc
+08d8dcbc src/MMI3GApplication/nav/CGNavDevRTGetChildsCommandStaticInit.cc .bss=09d0f794 .ctors=09a2c8f4 .dtors=09a2f6e0
+08d8e290 src/MMI3GApplication/nav/CGNavDevRTUpdateNodeCommandStaticInit.cc .bss=09d0f7a0 .ctors=09a2c8f8 .dtors=09a2f6e4
+08d8e7ec src/MMI3GApplication/nav/CGNavDevDetailGetCommandStaticInit.cc .bss=09d0f7ac .ctors=09a2c8fc .dtors=09a2f6e8
+08d919d0 src/MMI3GApplication/nav/Topic_ZipCodeExpanderStaticInit.cc .bss=09d0f7c4 .ctors=09a2c904 .dtors=09a2f6f0
+08d92d14 src/MMI3GApplication/nav/CGNavDevSOSMStaticInit.cc .bss=09d0f7dc .ctors=09a2c908 .dtors=09a2f6f4
+08d939b0 src/MMI3GApplication/nav/Topic_SDSStaticInit.cc .bss=09d0f7e8 .ctors=09a2c90c .dtors=09a2f6f8
+08d94fa4 src/MMI3GApplication/nav/Topic_RRDStaticInit.cc .bss=09d0f7f4 .ctors=09a2c910 .dtors=09a2f6fc
+08d95c40 src/MMI3GApplication/nav/Topic_RG_InterSectionStaticInit.cc .bss=09d0f800 .ctors=09a2c914 .dtors=09a2f700
+08d962d8 src/MMI3GApplication/nav/Topic_OnOffStaticInit.cc .bss=09d0f80c .ctors=09a2c918 .dtors=09a2f704
+08d98150 src/MMI3GApplication/nav/Topic_LI_CheckLastLocationDescriptorStaticInit.cc .bss=09d0f824 .ctors=09a2c920 .dtors=09a2f70c
+08d9c76c src/MMI3GApplication/nav/CGNavDevLISMStaticInit.cc .bss=09d0f830 .ctors=09a2c924 .dtors=09a2f710
+08d9f388 src/MMI3GApplication/nav/CGNavDevETCSMStaticInit.cc .bss=09d0f83c .ctors=09a2c928 .dtors=09a2f714
+08d9faec src/MMI3GApplication/nav/Topic_DISKStaticInit.cc .bss=09d0f848 .ctors=09a2c92c .dtors=09a2f718
+08da04a4 src/MMI3GApplication/nav/Topic_CommandQueueStaticInit.cc .bss=09d0f854 .ctors=09a2c930 .dtors=09a2f71c
+08da1128 src/MMI3GApplication/nav/Interface_LogDeviceNavigation_Out_MOSTNotificationsStaticInit.cc .bss=09d0f860 .ctors=09a2c934 .dtors=09a2f720
+08da1508 src/MMI3GApplication/nav/CGNavDevLogDevCreatorStaticInit.cc .bss=09d0f89c .ctors=09a2c938 .dtors=09a2f724
+08da1860 src/MMI3GApplication/nav/Interface_LogDeviceNavigation_InStaticInit.cc .bss=09d0f8a8 .ctors=09a2c93c .dtors=09a2f728
+08da2404 src/MMI3GApplication/nav/CGNavDevFuncIDRoutingTableStaticInit.cc .bss=09d0f8b4 .ctors=09a2c940 .dtors=09a2f72c
+08da2b94 src/MMI3GApplication/nav/CGNavDevVicinityDescriptionCommandStaticInit.cc .bss=09d0f8c0 .ctors=09a2c944 .dtors=09a2f730
+08da31e8 src/MMI3GApplication/nav/CGNavDevSelectionCriteriaGetCommandStaticInit.cc .bss=09d0f8cc .ctors=09a2c948 .dtors=09a2f734
+08da3714 src/MMI3GApplication/nav/CGNavDevValueCountGetCommandStaticInit.cc .bss=09d0f8d8 .ctors=09a2c94c .dtors=09a2f738
+08da3ca0 src/MMI3GApplication/nav/CGNavDevValueSpellGetCommandStaticInit.cc .bss=09d0f8e4 .ctors=09a2c950 .dtors=09a2f73c
+08da42c0 src/MMI3GApplication/nav/CGNavDevValueListGetCommandStaticInit.cc .bss=09d0f8f0 .ctors=09a2c954 .dtors=09a2f740
+08da484c src/MMI3GApplication/nav/CGNavDevTransformGetCommandStaticInit.cc .bss=09d0f8fc .ctors=09a2c958 .dtors=09a2f744
+08da5c80 src/MMI3GApplication/mapviewer/CGTmcDCHelperStaticInit.cc .bss=09d0f934 .ctors=09a2c964 .dtors=09a2f750
+08da8750 src/MMI3GApplication/mapviewer/CGNavDCHelperRT2StaticInit.cc .bss=09d0f940 .ctors=09a2c968 .dtors=09a2f754
+08dab898 src/MMI3GApplication/nav/Statemachine_POIOnRouteListStaticInit.cc .bss=09d0f970 .ctors=09a2c974 .dtors=09a2f760
+08dabb2c src/MMI3GApplication/nav/Statemachine_MotorwayExitListStaticInit.cc .bss=09d0f97c .ctors=09a2c978 .dtors=09a2f764
+08dabdc0 src/MMI3GApplication/nav/Statemachine_MajorRoadListStaticInit.cc .bss=09d0f988 .ctors=09a2c97c .dtors=09a2f768
+08dad204 src/MMI3GApplication/nav/Statemachine_ListBaseStaticInit.cc .bss=09d0f994 .ctors=09a2c980 .dtors=09a2f76c
+08dc009c src/MMI3GApplication/nav/CGSNavAppAccessStaticInit.cc .bss=09d0f9d0 .ctors=09a2c98c .dtors=09a2f778
+08dc2740 src/MMI3GApplication/nav/CGSNavPOIStaticInit.cc .bss=09d0fa00 .ctors=09a2c994 .dtors=09a2f780
+08dc5be0 src/MMI3GApplication/nav/CGSNavLIFilterStaticInit.cc .bss=09d0fa48 .ctors=09a2c9a0 .dtors=09a2f78c
+08dd60c8 src/MMI3GApplication/nav/CGMOSTSubSystemImplStaticInit.cc .bss=09d0fbc4 .ctors=09a2c9f4 .dtors=09a2f7e0
+08dd6820 src/MMI3GApplication/nav/CGNetworkMasterDiagnosticsStaticInit.cc .bss=09d0fc6c .ctors=09a2c9f8 .dtors=09a2f7e4
+08dd77c4 src/MMI3GApplication/nav/CHBMOSTDiagnosticsStaticInit.cc .bss=09d0fc9c .ctors=09a2c9fc .dtors=09a2f7e8
+08dd8830 src/MMI3GApplication/nav/CHBNetBlockInformationHandlerStaticInit.cc .bss=09d0fcb4 .ctors=09a2ca00 .dtors=09a2f7ec
+08dd9844 src/MMI3GApplication/nav/CHBNetworkMasterShadowStaticInit.cc .bss=09d0fd08 .ctors=09a2ca04 .dtors=09a2f7f0
+08ddb9f4 src/MMI3GApplication/nav/CHBMOSTMsgDispatcherStaticInit.cc .bss=09d0fd7c .ctors=09a2ca1c .dtors=09a2f808
+08dde220 src/MMI3GApplication/nav/CHBDeviceScannerStaticInit.cc .bss=09d0fda0 .ctors=09a2ca20 .dtors=09a2f80c
+08de00f4 src/MMI3GApplication/nav/CHBNetServiceWrapperStaticInit.cc .bss=09d0fe24 .ctors=09a2ca24 .dtors=09a2f810
+08de1238 src/MMI3GApplication/nav/CGPacketizerHandlerStaticInit.cc .bss=09d0fe90 .ctors=09a2ca28 .dtors=09a2f814
+08de1938 src/MMI3GApplication/nav/CGPacketizerConnectionStaticInit.cc .bss=09d0fec0 .ctors=09a2ca2c .dtors=09a2f818
+08de28c0 src/MMI3GApplication/nav/CGApplicationMonitorStaticInit.cc .bss=09d0fef0 .ctors=09a2ca30 .dtors=09a2f81c
+08de4838 src/MMI3GApplication/nav/CHBMOSTDispatchDataBaseStaticInit.cc .bss=09d0ff38 .ctors=09a2ca34 .dtors=09a2f820
+08de5ff4 src/MMI3GApplication/nav/CGAppMonSlaveStaticInit.cc .bss=09d0fff8 .ctors=09a2ca3c .dtors=09a2f828
+08defc20 src/MMI3GApplication/nav/CStdCLibWrapperStaticInit.cc .bss=09d10194 .ctors=09a2ca9c .dtors=09a2f888
+08df2e44 src/MMI3GApplication/moip/CHBMOSTOverIPProxyLogDevStaticInit.cc .bss=09d10318 .ctors=09a2cabc .dtors=09a2f8a0
+08df335c src/MMI3GApplication/moip/CHBMOSTOverIPProxyDeviceStaticInit.cc .bss=09d10324 .ctors=09a2cac0 .dtors=09a2f8a4
+08df3dcc src/MMI3GApplication/moip/CHBMostOverIPEventSerializerStaticInit.cc .bss=09d1033c .ctors=09a2cac4 .dtors=09a2f8a8
+08df5694 src/MMI3GApplication/moip/CHBMostOverIPEventDeserializerBaseStaticInit.cc .bss=09d10354 .ctors=09a2cac8 .dtors=09a2f8ac
+08df635c src/MMI3GApplication/moip/CISMOIPSpyStaticInit.cc .bss=09d10370 .ctors=09a2cad0 .dtors=09a2f8b4
+08e206fc src/MMI3GApplication/nav/CNavExDeviceWPNavigationStaticInit.cc .bss=09d106e8 .ctors=09a2cadc .dtors=09a2f8bc
+08e211c8 src/MMI3GApplication/nav/CNavExDeviceTrailManagementStaticInit.cc .bss=09d10778 .ctors=09a2cae0 .dtors=09a2f8c0
+08e22128 src/MMI3GApplication/nav/CNavExDeviceStatusControlStaticInit.cc .bss=09d107d8 .ctors=09a2cae4 .dtors=09a2f8c4
+08e22a08 src/MMI3GApplication/nav/CNavExDeviceSpeechOutputStaticInit.cc .bss=09d10880 .ctors=09a2cae8 .dtors=09a2f8c8
+08e22eac src/MMI3GApplication/nav/CNavExDeviceRouteGuidanceStaticInit.cc .bss=09d108bc .ctors=09a2caec .dtors=09a2f8cc
+08e23f40 src/MMI3GApplication/nav/CNavExDeviceRouteStaticInit.cc .bss=09d108d4 .ctors=09a2caf0 .dtors=09a2f8d0
+08e24634 src/MMI3GApplication/nav/CNavExDevicePositioningStaticInit.cc .bss=09d10958 .ctors=09a2caf4 .dtors=09a2f8d4
+08e24cf0 src/MMI3GApplication/nav/CNavExDeviceMapRouteDisplayStaticInit.cc .bss=09d10970 .ctors=09a2caf8 .dtors=09a2f8d8
+08e280ac src/MMI3GApplication/nav/CNavExLogdevWPNavigationStaticInit.cc .bss=09d10aac .ctors=09a2cb00 .dtors=09a2f8e0
+08e28e24 src/MMI3GApplication/nav/CNavExLogdevTrailManagementStaticInit.cc .bss=09d10b30 .ctors=09a2cb04 .dtors=09a2f8e4
+08e2a5b8 src/MMI3GApplication/nav/CNavExLogdevStatusControlStaticInit.cc .bss=09d10b90 .ctors=09a2cb08 .dtors=09a2f8e8
+08e2afdc src/MMI3GApplication/nav/CNavExLogdevSpeechOutputStaticInit.cc .bss=09d10c8c .ctors=09a2cb0c .dtors=09a2f8ec
+08e2b940 src/MMI3GApplication/nav/CNavExLogdevRouteGuidanceStaticInit.cc .bss=09d10cc8 .ctors=09a2cb10 .dtors=09a2f8f0
+08e2cd34 src/MMI3GApplication/nav/CNavExLogdevRouteStaticInit.cc .bss=09d10cec .ctors=09a2cb14 .dtors=09a2f8f4
+08e2e080 src/MMI3GApplication/nav/CNavExLogdevMapRouteDisplayStaticInit.cc .bss=09d10e34 .ctors=09a2cb1c .dtors=09a2f8fc
+08e31578 src/MMI3GApplication/nav/CNavWayPointStaticInit.cc .bss=09d10f64 .ctors=09a2cb24 .dtors=09a2f904
+08e31758 src/MMI3GApplication/nav/CNavVersionInfoStaticInit.cc .bss=09d10f70 .ctors=09a2cb28 .dtors=09a2f908
+08e31db0 src/MMI3GApplication/nav/CNavTripSegmentStaticInit.cc .bss=09d10f7c .ctors=09a2cb2c .dtors=09a2f90c
+08e33108 src/MMI3GApplication/nav/CNavSpeakerListStaticInit.cc .bss=09d10f88 .ctors=09a2cb30 .dtors=09a2f910
+08e334c8 src/MMI3GApplication/nav/CNavSpeakerStaticInit.cc .bss=09d10fa0 .ctors=09a2cb34 .dtors=09a2f914
+08e33ca8 src/MMI3GApplication/nav/CNavSignPostListStaticInit.cc .bss=09d10fac .ctors=09a2cb38 .dtors=09a2f918
+08e34550 src/MMI3GApplication/nav/CNavSignPostDescriptorListStaticInit.cc .bss=09d10fc4 .ctors=09a2cb3c .dtors=09a2f91c
+08e35e84 src/MMI3GApplication/nav/CNavRISegmentInfoListStaticInit.cc .bss=09d10fdc .ctors=09a2cb40 .dtors=09a2f920
+08e370a0 src/MMI3GApplication/nav/CNavRISegmentInfoStaticInit.cc .bss=09d11048 .ctors=09a2cb44 .dtors=09a2f924
+08e37974 src/MMI3GApplication/nav/CNavRISegmentDescriptionListStaticInit.cc .bss=09d11070 .ctors=09a2cb48 .dtors=09a2f928
+08e38504 src/MMI3GApplication/nav/CNavRGManeuverElementListStaticInit.cc .bss=09d1107c .ctors=09a2cb4c .dtors=09a2f92c
+08e391fc src/MMI3GApplication/nav/CNavMapRouteDisplayInfoListStaticInit.cc .bss=09d11088 .ctors=09a2cb50 .dtors=09a2f930
+08e3b10c src/MMI3GApplication/nav/CNavLocationDescriptionStaticInit.cc .bss=09d110b0 .ctors=09a2cb58 .dtors=09a2f938
+08e3b5c4 src/MMI3GApplication/nav/CNavLISelectionOptionVectorStaticInit.cc .bss=09d110c8 .ctors=09a2cb5c .dtors=09a2f93c
+08e3bf18 src/MMI3GApplication/nav/CNavLanguageListStaticInit.cc .bss=09d110d4 .ctors=09a2cb60 .dtors=09a2f940
+08e3dad4 src/MMI3GApplication/nav/CNavDeviationSegmentListStaticInit.cc .bss=09d110e8 .ctors=09a2cb6c .dtors=09a2f94c
+08e4656c src/MMI3GApplication/nav/CNavCoreRingSpeicherStaticInit.cc .bss=09d1121c .ctors=09a2cb98 .dtors=09a2f974
+08e47c4c src/MMI3GApplication/nav/CHBNavRSPDispatcherStaticInit.cc .bss=09d11270 .ctors=09a2cba0 .dtors=09a2f97c
+08e59ad0 src/MMI3GApplication/nav/CNavLocationDescriptionRingSpStaticInit.cc .bss=09d11388 .ctors=09a2cc00 .dtors=09a2f9d8
+08e59c44 src/MMI3GApplication/nav/CNavLocationDescriptionListRingSpStaticInit.cc .bss=09d11394 .ctors=09a2cc04 .dtors=09a2f9dc
+08e59ff8 src/MMI3GApplication/nav/CNavLanguageListRingSpStaticInit.cc .bss=09d113a0 .ctors=09a2cc08 .dtors=09a2f9e0
+08e6a9e4 src/MMI3GApplication/fuf/CFsetTypeStaticInit.cc .bss=09d114d8 .ctors=09a2cc58 .dtors=09a2fa30
+08e6dbdc src/MMI3GApplication/fuf/CGroupDataStaticInit.cc .bss=09d11530 .ctors=09a2cc6c .dtors=09a2fa44
+08f71054 src/MMI3GApplication/bt/CGScpApiStaticInit.cc .bss=09d76a10 .ctors=09a2ce08 .dtors=09a2fb28
+08f74e84 src/MMI3GApplication/mme/CNavEnumToStringTablesStaticInit.cc .bss=09d76a5c .ctors=09a2ce14 .dtors=09a2fb34
+08f76b7c src/MMI3GApplication/mapviewer/CPNavPersistenceStoragePersistencyStaticInit.cc .bss=09d76ad0 .ctors=09a2ce18 .dtors=09a2fb38
+08f76fd0 src/MMI3GApplication/browser/CGFIFOQueue_QNXStaticInit.cc .bss=09d76adc .ctors=09a2ce1c .dtors=09a2fb3c
+08f77420 src/MMI3GApplication/browser/CGFIFOQueueStaticInit.cc .bss=09d76af4 .ctors=09a2ce20 .dtors=09a2fb40
+08f80650 src/MMI3GApplication/telephony/CGTelAudioHandlerStaticInit.cc .bss=09d76b30 .ctors=09a2ce28 .dtors=09a2fb48
+08f82524 src/MMI3GApplication/bt/CGBTDeviceListHandlerStaticInit.cc .bss=09d76b60 .ctors=09a2ce30 .dtors=09a2fb50
+08f830e0 src/MMI3GApplication/bt/CGBTStartupHandler_CGBTStartupHandlerStaticInit.cc .bss=09d76b6c .ctors=09a2ce34 .dtors=09a2fb54
+08f84c4c src/MMI3GApplication/bt/CGBTLogDevListenerStaticInit.cc .bss=09d76b78 .ctors=09a2ce38 .dtors=09a2fb58
+08f88848 src/MMI3GApplication/bt/CGBluetoothDevCtrlStaticInit.cc .bss=09d76b84 .ctors=09a2ce3c .dtors=09a2fb5c
+08f8d31c src/MMI3GApplication/browser/CHBBrowserPictureStaticInit.cc .bss=09d7718c .ctors=09a2ce44 .dtors=09a2fb64
+08f8e3c4 src/MMI3GApplication/browser/CGExternalMediaPlayerConfigurationStaticInit.cc .bss=09d771d4 .ctors=09a2ce48 .dtors=09a2fb68
+08f8f634 src/MMI3GApplication/browser/IGExternalMediaPlayerStaticInit.cc .bss=09d771f8 .ctors=09a2ce4c .dtors=09a2fb6c
+08f93ba8 src/MMI3GApplication/browser/CSGExternalMediaPlayerDevCtrlStaticInit.cc .bss=09d77474 .ctors=09a2ce50 .dtors=09a2fb70
+08f94ef4 src/MMI3GApplication/mme/CGQdbAPIStaticInit.cc .bss=09d775ac .ctors=09a2ce54 .dtors=09a2fb74
+08f95688 src/MMI3GApplication/mme/CGMmeWorkerBaseStaticInit.cc .bss=09d775dc .ctors=09a2ce58 .dtors=09a2fb78
+08f95964 src/MMI3GApplication/mme/CGMmeDmsBaseStaticInit.cc .bss=09d775e8 .ctors=09a2ce5c .dtors=09a2fb7c
+08f9c9d8 src/MMI3GApplication/mme/CGMmeAPIStaticInit.cc .bss=09d775f4 .ctors=09a2ce60 .dtors=09a2fb80
+08f9d7f4 src/MMI3GApplication/swdl/CHBSWDLMMI3GFileDataStaticInit.cc .bss=09d776c0 .ctors=09a2ce64 .dtors=09a2fb84
+08f9db60 src/MMI3GApplication/swdl/CHBSWDLJobFinishedEventDataStaticInit.cc .bss=09d77774 .ctors=09a2ce68 .dtors=09a2fb88
+08f9dd14 src/MMI3GApplication/swdl/CHBSWDLModuleStaticInit.cc .bss=09d77790 .ctors=09a2ce6c .dtors=09a2fb8c
+08f9e8f4 src/MMI3GApplication/swdl/CHBSWDLDebugStaticInit.cc .bss=09d77898 .ctors=09a2ce78 .dtors=09a2fb98
+08fa0d2c src/MMI3GApplication/swdl/CHBJobDriveUpdateStaticInit.cc .bss=09d77a4c .ctors=09a2ce80 .dtors=09a2fba0
+08fa1348 src/MMI3GApplication/swdl/CGSwdlIODeviceQNXStaticInit.cc .bss=09d77ab0 .ctors=09a2ce84 .dtors=09a2fba4
+08fa19f8 src/MMI3GApplication/swdl/CHBJobGPSUpdateStaticInit.cc .bss=09d77b38 .ctors=09a2ce88 .dtors=09a2fba8
+08fa2f44 src/MMI3GApplication/swdl/CHBJobGPSBaseStaticInit.cc .bss=09d77ba4 .ctors=09a2ce8c .dtors=09a2fbac
+08fa349c src/MMI3GApplication/swdl/CHBJobIOCVerifyStaticInit.cc .bss=09d77c70 .ctors=09a2ce90 .dtors=09a2fbb0
+08fa3780 src/MMI3GApplication/swdl/CHBJobIOCProgramStaticInit.cc .bss=09d77c94 .ctors=09a2ce94 .dtors=09a2fbb4
+08fa3a78 src/MMI3GApplication/swdl/CHBJobIOCEraseStaticInit.cc .bss=09d77cb8 .ctors=09a2ce98 .dtors=09a2fbb8
+08fa5860 src/MMI3GApplication/swdl/CHBIpcBaseStaticInit.cc .bss=09d77e60 .ctors=09a2cea0 .dtors=09a2fbc0
+08fa6fa0 src/MMI3GApplication/tvhi01/CTVHI01Manager_initStaticInit.cc .bss=09d78008 .ctors=09a2ceac .dtors=09a2fbcc
+08fa7150 src/MMI3GApplication/tvhi01/CTunerInfoAdapterStaticInit.cc .bss=09d78014 .ctors=09a2ceb0 .dtors=09a2fbd0
+08fa7490 src/MMI3GApplication/tvhi01/CMemorylistAdapterStaticInit.cc .bss=09d78020 .ctors=09a2ceb4 .dtors=09a2fbd4
+08fa82d0 src/MMI3GApplication/tvhi01/CEpgAdapterStaticInit.cc .bss=09d78038 .ctors=09a2ceb8 .dtors=09a2fbd8
+08fa8f34 src/MMI3GApplication/tvhi01/CTerminalAdapterStaticInit.cc .bss=09d78050 .ctors=09a2cebc .dtors=09a2fbdc
+08fa967c src/MMI3GApplication/tvhi01/CSourceAdapterStaticInit.cc .bss=09d78068 .ctors=09a2cec0 .dtors=09a2fbe0
+08fa9bd8 src/MMI3GApplication/tvhi01/CTVNormAreaAdapterStaticInit.cc .bss=09d78080 .ctors=09a2cec4 .dtors=09a2fbe4
+08faa1c4 src/MMI3GApplication/tvhi01/CChannelAdapterStaticInit.cc .bss=09d78098 .ctors=09a2cec8 .dtors=09a2fbe8
+08faa4b8 src/MMI3GApplication/tvhi01/CFixModeAdapterStaticInit.cc .bss=09d780b0 .ctors=09a2cecc .dtors=09a2fbec
+08faaf84 src/MMI3GApplication/tvhi01/CProgramListAdapterStaticInit.cc .bss=09d780c8 .ctors=09a2ced0 .dtors=09a2fbf0
+08fab938 src/MMI3GApplication/tvhi01/CTuneAdapterStaticInit.cc .bss=09d780e0 .ctors=09a2ced4 .dtors=09a2fbf4
+08fac244 src/MMI3GApplication/tvhi01/CTVHI01Manager_FromDevStaticInit.cc .bss=09d7811c .ctors=09a2cedc .dtors=09a2fbfc
+08facf58 src/MMI3GApplication/tvhi01/NTVHI01ConversionStaticInit.cc .bss=09d78128 .ctors=09a2cee0 .dtors=09a2fc00
+08fbd264 src/MMI3GApplication/bt/CBthsBaseStaticInit.cc .bss=09d78308 .ctors=09a2cf4c .dtors=09a2fc6c
+08fcde64 src/MMI3GApplication/gcf/CtemicBthsApiStaticInit.cc .bss=09d7839c .ctors=09a2cf50 .dtors=09a2fc70
+08fd12b8 src/MMI3GApplication/gcf/CtemicBthsCtrlApiStaticInit.cc .bss=09d78de0 .ctors=09a2cf54 .dtors=09a2fc74
+08fd56e8 src/MMI3GApplication/diag/DiagHelperStaticInit.cc .bss=09d78ed8 .ctors=09a2cf64 .dtors=09a2fc84
+08fdaf78 src/MMI3GApplication/diag/CRBLayerMappingStaticInit.cc .bss=09d7cbf0 .ctors=09a2cf68 .dtors=09a2fc88
+08fe40f0 src/MMI3GApplication/gcf/CtemicmicrophoneapiStaticInit.cc .bss=09d7cca8 .ctors=09a2cf90 .dtors=09a2fcb0
+08fe65b0 src/MMI3GApplication/dtcp/CGMmeDevImplStaticInit.cc .bss=09d7ccf4 .ctors=09a2cf98 .dtors=09a2fcb8
+08fe8ddc src/MMI3GApplication/dtcp/CGDSPSinkDTCPExchangeStaticInit.cc .bss=09d7cd00 .ctors=09a2cf9c .dtors=09a2fcbc
+08fe9534 src/MMI3GApplication/dtcp/CGMmeDSPCommunicationIPCStaticInit.cc .bss=09d7cd78 .ctors=09a2cfa0 .dtors=09a2fcc0
+09029ac8 src/MMI3GApplication/irc/CGIrcMutexStaticInit.cc .bss=09d7d6d8 .ctors=09a2cfd0 .dtors=09a2fcf0
+0903705c src/MMI3GApplication/most/CSyncSinkRequestStaticInit.cc .bss=09d7d90e .ctors=09a2d058 .dtors=09a2fd78
+09039ad8 src/MMI3GApplication/most/CHBSourceConnectLogDevCtrlStaticInit.cc .bss=09d7d93c .ctors=09a2d064 .dtors=09a2fd84
+0903bc04 src/MMI3GApplication/most/CHBAllocateLogDevCtrlStaticInit.cc .bss=09d7d954 .ctors=09a2d068 .dtors=09a2fd88
+0903d7f0 src/MMI3GApplication/most/CHBGeneralLogDevCtrlStaticInit.cc .bss=09d7d96c .ctors=09a2d06c .dtors=09a2fd8c
+0904a644 src/MMI3GApplication/most/CGSyncResourceDescriptorsStaticInit.cc .bss=09d7dac2 .ctors=09a2d0a0 .dtors=09a2fdc0
+0907509c src/MMI3GApplication/audio/SPHAMFMTunerEngineeringTypes_printTestModeAStaticInit.cc .bss=09d7e28c .ctors=09a2d1e4 .dtors=09a2ff04
+090772b0 src/MMI3GApplication/audio/SPHDABTunerEngineeringTypes_printQualityInfoStaticInit.cc .bss=09d7e2e0 .ctors=09a2d1e8 .dtors=09a2ff08
+0907924c src/MMI3GApplication/persistence/CEngineeringGlobalFunctionsStaticInit.cc .bss=09d7e340 .ctors=09a2d1ec .dtors=09a2ff0c
+09211af8 src/MMI3GApplication/most/CPDeviceAudiNetworkMasterImplStaticInit.cc .bss=09d833c8 .ctors=09a2d884 .dtors=09a305a4
+09229450 src/MMI3GApplication/most/CGSpeechHMIDeviceApiStaticInit.cc .bss=09d8351c .ctors=09a2d8b0 .dtors=09a305d0
+0922c7e0 src/MMI3GApplication/gcf/CtemicbluetoothapiStaticInit.cc .bss=09d83528 .ctors=09a2d8b4 .dtors=09a305d4
+0922d5f4 src/MMI3GApplication/gcf/CtemicbluetoothdiagnoseapiStaticInit.cc .bss=09d83534 .ctors=09a2d8b8 .dtors=09a305d8
+0922e88c src/MMI3GApplication/gcf/CscpObjectPushCtrlApi_CscpObjectPushCtrlApiStaticInit.cc .bss=09d8356c .ctors=09a2d8c4 .dtors=09a305e4
+0922f948 src/MMI3GApplication/gcf/ObjectPush_src_ObjectPushApi_CscpObjectPushApi_CscpObjectPushApiStaticInit.cc .bss=09d83578 .ctors=09a2d8c8 .dtors=09a305e8
+09230538 src/MMI3GApplication/gcf/CtemicphonebookctrlapiStaticInit.cc .bss=09d83584 .ctors=09a2d8cc .dtors=09a305ec
+09232bd4 src/MMI3GApplication/gcf/CtemicphonebookapiStaticInit.cc .bss=09d83590 .ctors=09a2d8d0 .dtors=09a305f0
+092336f0 src/MMI3GApplication/gcf/CtemicphonectrlapiStaticInit.cc .bss=09d8359c .ctors=09a2d8d4 .dtors=09a305f4
+0923a800 src/MMI3GApplication/gcf/CtemicphoneapiStaticInit.cc .bss=09d835a8 .ctors=09a2d8d8 .dtors=09a305f8
+0923ad64 src/MMI3GApplication/most/CtemicsacStaticInit.cc .bss=09d835b4 .ctors=09a2d8dc .dtors=09a305fc
+0923b418 src/MMI3GApplication/most/CHBFunctionSearchArrayWindowStaticInit.cc .bss=09d835c0 .ctors=09a2d8e0 .dtors=09a30600
+0923f080 src/MMI3GApplication/most/CHBFunctionPropMotherArrayMapStaticInit.cc .bss=09d835cc .ctors=09a2d8e4 .dtors=09a30604
+09240518 src/MMI3GApplication/most/CHBFunctionMethodTriggerStaticInit.cc .bss=09d83644 .ctors=09a2d8ec .dtors=09a3060c
+09240d0c src/MMI3GApplication/most/CHBFunctionDynArrayInsStaticInit.cc .bss=09d83674 .ctors=09a2d8f0 .dtors=09a30610
+09241af8 src/MMI3GApplication/most/CHBFunctionDestroyArrayWindowStaticInit.cc .bss=09d83698 .ctors=09a2d8f8 .dtors=09a30618
+09242324 src/MMI3GApplication/most/CHBFunctionCreateArrayWindowStaticInit.cc .bss=09d836a4 .ctors=09a2d8fc .dtors=09a3061c
+092618dc src/MMI3GApplication/mapviewer/CGCollectorStaticInit.cc .bss=09d8374c .ctors=09a2d910 .dtors=09a3062c
+092624a0 src/MMI3GApplication/mapviewer/CGAreaStaticInit.cc .bss=09d83884 .ctors=09a2d914 .dtors=09a30630
+092642e4 src/MMI3GApplication/mapviewer/CGMonitorStaticInit.cc .bss=09d83abc .ctors=09a2d928 .dtors=09a30640
+092676cc src/MMI3GApplication/mapviewer/CGHydraWrapperStaticInit.cc .bss=09d83b5c .ctors=09a2d930 .dtors=09a30648
+09267a80 src/MMI3GApplication/mapviewer/CGErrorHandlingStaticInit.cc .bss=09d83bc8 .ctors=09a2d934 .dtors=09a3064c
+09268adc src/MMI3GApplication/mapviewer/CGMapStyleScrollParameterStaticInit.cc .bss=09d83c20 .ctors=09a2d944 .dtors=09a3065c
+09269320 src/MMI3GApplication/mapviewer/CGMapStyleStreetHandlerStaticInit.cc .bss=09d83c44 .ctors=09a2d948 .dtors=09a30660
+09270618 src/MMI3GApplication/mapviewer/CGMapStyleHandlerStaticInit.cc .bss=09d85488 .ctors=09a2d954 .dtors=09a3066c
+09273310 src/MMI3GApplication/mapviewer/CGMapStylePOIHandlerStaticInit.cc .bss=09d85694 .ctors=09a2d964 .dtors=09a3067c
+09273678 src/MMI3GApplication/mapviewer/CGMapStyleSkyStaticInit.cc .bss=09d856c4 .ctors=09a2d968 .dtors=09a30680
+09275588 src/MMI3GApplication/mapviewer/CGMapStyleCityModelStaticInit.cc .bss=09d85784 .ctors=09a2d970 .dtors=09a30688
+09275c84 src/MMI3GApplication/mapviewer/CGMapStyleTopTargetStaticInit.cc .bss=09d85790 .ctors=09a2d974 .dtors=09a3068c
+09278854 src/MMI3GApplication/mapviewer/CGMapStyleCityStaticInit.cc .bss=09d8579c .ctors=09a2d978 .dtors=09a30690
+09279ac0 src/MMI3GApplication/mapviewer/CGMapStyleTMCMarkerStaticInit.cc .bss=09d857a8 .ctors=09a2d97c .dtors=09a30694
+0927a29c src/MMI3GApplication/mapviewer/CGMapStyleTMCStaticInit.cc .bss=09d857b4 .ctors=09a2d980 .dtors=09a30698
+0927b008 src/MMI3GApplication/mapviewer/CGMapStylePOIStaticInit.cc .bss=09d857c0 .ctors=09a2d984 .dtors=09a3069c
+09286230 src/MMI3GApplication/mapviewer/CGMapNameCollectionStaticInit.cc .bss=09d858f0 .ctors=09a2d990 .dtors=09a306a8
+09293e6c src/MMI3GApplication/mapviewer/CGMapNameStreetSignStaticInit.cc .bss=09d85b9c .ctors=09a2d998 .dtors=09a306b0
+09298dd4 src/MMI3GApplication/mapviewer/CGMapNameLineStaticInit.cc .bss=09d85bf0 .ctors=09a2d99c .dtors=09a306b4
+0929a234 src/MMI3GApplication/mapviewer/CGMapNameTopTargetTMCStaticInit.cc .bss=09d85d3c .ctors=09a2d9a0 .dtors=09a306b8
+0929bdfc src/MMI3GApplication/mapviewer/CGMapNameIconWithTextStaticInit.cc .bss=09d85d6c .ctors=09a2d9a4 .dtors=09a306bc
+0929d2e4 src/MMI3GApplication/mapviewer/CGMapNameIconContainerStaticInit.cc .bss=09d85e64 .ctors=09a2d9a8 .dtors=09a306c0
+0929e8a4 src/MMI3GApplication/mapviewer/CGMapNameIconStaticInit.cc .bss=09d85e70 .ctors=09a2d9ac .dtors=09a306c4
+0929fa14 src/MMI3GApplication/mapviewer/CGMapNameAreaStaticInit.cc .bss=09d85ea0 .ctors=09a2d9b0 .dtors=09a306c8
+092a1748 src/MMI3GApplication/mapviewer/CGNamingDistancesStaticInit.cc .bss=09d88ec8 .ctors=09a2d9bc .dtors=09a306d4
+092a2688 src/MMI3GApplication/mapviewer/CGMapNameArrayStaticInit.cc .bss=09d88f08 .ctors=09a2d9c0 .dtors=09a306d8
+092a92f8 src/MMI3GApplication/mapviewer/CG3DBrunnelMgrStaticInit.cc .bss=09d88f58 .ctors=09a2d9c8 .dtors=09a306e0
+092abf84 src/MMI3GApplication/mapviewer/CG3DGLModelStaticInit.cc .bss=09d89004 .ctors=09a2d9cc .dtors=09a306e4
+092af92c src/MMI3GApplication/mapviewer/CGTexturedFaceStaticInit.cc .bss=09d89034 .ctors=09a2d9d0 .dtors=09a306e8
+092b3670 src/MMI3GApplication/mapviewer/CGGRTileRendererStaticInit.cc .bss=09d89094 .ctors=09a2d9d4 .dtors=09a306ec
+092d1b4c src/MMI3GApplication/mapviewer/CGGRTileStaticInit.cc .bss=09d896d0 .ctors=09a2d9dc .dtors=09a306f4
+092dc384 src/MMI3GApplication/mapviewer/CG3DBrunnelSegmentStaticInit.cc .bss=09d89988 .ctors=09a2d9e8 .dtors=09a30700
+092e0154 src/MMI3GApplication/mapviewer/CG3DBrunnelStaticInit.cc .bss=09d89a00 .ctors=09a2d9ec .dtors=09a30704
+092f0cd0 src/MMI3GApplication/mapviewer/CG3DCrosshairStaticInit.cc .bss=09d89d34 .ctors=09a2d9fc .dtors=09a30714
+0931f454 src/MMI3GApplication/mapviewer/CGGRImageInstanceGroupStaticInit.cc .bss=09d8a5b8 .ctors=09a2da18 .dtors=09a30730
+0931f9f8 src/MMI3GApplication/mapviewer/CGGRJobStaticInit.cc .bss=09d8a5d0 .ctors=09a2da20 .dtors=09a30738
+093231cc src/MMI3GApplication/mapviewer/CGPrimitiveLineRendererStaticInit.cc .bss=09d8a600 .ctors=09a2da28 .dtors=09a30740
+093288f4 src/MMI3GApplication/mapviewer/CGGRRenderJobStaticInit.cc .bss=09d8a790 .ctors=09a2da5c .dtors=09a30774
+09348508 src/MMI3GApplication/mapviewer/CGSurfaceDataResponseHandlerStaticInit.cc .bss=09d8abe4 .ctors=09a2da90 .dtors=09a307a8
+09348e18 src/MMI3GApplication/mapviewer/CGSurfaceTextureContainerStaticInit.cc .bss=09d8abf0 .ctors=09a2da94 .dtors=09a307ac
+093490d0 src/MMI3GApplication/mapviewer/CGSurfaceTextureStaticInit.cc .bss=09d8ac2c .ctors=09a2da98 .dtors=09a307b0
+0935f970 src/MMI3GApplication/mapviewer/CGMapSoftScrollingCurveProfileParabolaStaticInit.cc .bss=09d8be28 .ctors=09a2dae8 .dtors=09a30800
+0936263c src/MMI3GApplication/mapviewer/CGCityModelRendererVboStaticInit.cc .bss=09d8be90 .ctors=09a2daf0 .dtors=09a30808
+0936a230 src/MMI3GApplication/mapviewer/CGSceneryImageManagerStaticInit.cc .bss=09d8c3ec .ctors=09a2daf8 .dtors=09a30810
+0936ae64 src/MMI3GApplication/mapviewer/CGSceneryTileVboStaticInit.cc .bss=09d8c42c .ctors=09a2dafc .dtors=09a30814
+0936f630 src/MMI3GApplication/mapviewer/CGSceneryTileStaticInit.cc .bss=09d8c438 .ctors=09a2db00 .dtors=09a30818
+09373750 src/MMI3GApplication/most/CBLayerIStaticInit.cc .bss=09d8ea04 .ctors=09a2db10 .dtors=09a30828
+093a5498 src/MMI3GApplication/nav/ITVHI01ManagerStaticInit.cc .bss=09da5250 .ctors=09a2db28 .dtors=09a30838
+093c8958 src/MMI3GApplication/most/CHBIpcDecoderStaticInit.cc .bss=09da9d00 .ctors=09a2db3c .dtors=09a3084c
+093c9abc src/MMI3GApplication/most/CBLayerMHStaticInit.cc .bss=09da9d74 .ctors=09a2db40 .dtors=09a30850

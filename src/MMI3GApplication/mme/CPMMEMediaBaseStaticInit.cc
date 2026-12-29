@@ -1,0 +1,25 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_tMMEQueryExecutor_selectTrace=0x0879e3a4 _GLOBAL__I_tMMEQueryExecutor_selectTrace=0x0879e388 _Z41__static_initialization_and_destruction_0ii=0x0879e1d0 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cPMMEMediaBase_processMMEEventTrace=0x09cf9388 cPMMEMediaBase_processTimerEventTrace=0x09cf9394 cPMMEMediaBase_setEnableIfAllowedTrace=0x09cf937c cPMMEMediaBase_syncMediumTrace=0x09cf9370 cPMMEMediaBase_updateDevicelistTrace=0x09cf9358 cPMMEMediaBase_updateMedialistTrace=0x09cf9364 tMMEQueryExecutor_releaseAllTrace=0x09cf93a0 tMMEQueryExecutor_releaseTrace=0x09cf93ac tMMEQueryExecutor_selectTrace=0x09cf93c4 tMMEQueryExecutor_valuesChangedTrace=0x09cf93b8 */
+#include "CHBTraceInfo.h"
+
+extern const char tMMEQueryExecutor_selectTraceName[] __asm__("s_0960003c");
+extern const char tMMEQueryExecutor_valuesChangedTraceName[] __asm__("s_09600074");
+extern const char tMMEQueryExecutor_releaseTraceName[] __asm__("s_096000b4");
+extern const char tMMEQueryExecutor_releaseAllTraceName[] __asm__("s_096000ec");
+extern const char cPMMEMediaBase_processTimerEventTraceName[] __asm__("s_09600128");
+extern const char cPMMEMediaBase_processMMEEventTraceName[] __asm__("s_09600168");
+extern const char cPMMEMediaBase_setEnableIfAllowedTraceName[] __asm__("s_096001a4");
+extern const char cPMMEMediaBase_syncMediumTraceName[] __asm__("s_096001e4");
+extern const char cPMMEMediaBase_updateMedialistTraceName[] __asm__("s_0960021c");
+extern const char cPMMEMediaBase_updateDevicelistTraceName[] __asm__("s_09600258");
+
+CHBTraceInfo tMMEQueryExecutor_selectTrace(tMMEQueryExecutor_selectTraceName);
+CHBTraceInfo tMMEQueryExecutor_valuesChangedTrace(tMMEQueryExecutor_valuesChangedTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseTrace(tMMEQueryExecutor_releaseTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseAllTrace(tMMEQueryExecutor_releaseAllTraceName);
+CHBTraceInfo cPMMEMediaBase_processTimerEventTrace(cPMMEMediaBase_processTimerEventTraceName);
+CHBTraceInfo cPMMEMediaBase_processMMEEventTrace(cPMMEMediaBase_processMMEEventTraceName);
+CHBTraceInfo cPMMEMediaBase_setEnableIfAllowedTrace(cPMMEMediaBase_setEnableIfAllowedTraceName);
+CHBTraceInfo cPMMEMediaBase_syncMediumTrace(cPMMEMediaBase_syncMediumTraceName);
+CHBTraceInfo cPMMEMediaBase_updateMedialistTrace(cPMMEMediaBase_updateMedialistTraceName);
+CHBTraceInfo cPMMEMediaBase_updateDevicelistTrace(cPMMEMediaBase_updateDevicelistTraceName);

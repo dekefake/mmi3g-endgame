@@ -1,16 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBStaticInit.h"
 
-extern CHBTraceInfo projectMapviewerCMapPresCtrlHelperRequestTrace __asm__("d_09ce033c");
-extern const char projectMapviewerCMapPresCtrlHelperRequestName[] __asm__("s_0955d0dc");
-extern CHBTraceInfo projectMapviewerCMapPresCtrlHelperRequestTrace2 __asm__("d_09ce0330");
-extern const char projectMapviewerCMapPresCtrlHelperRequestName2[] __asm__("s_0955d11c");
-extern CHBTraceInfo projectMapviewerCMapPresCtrlHelperResponseTrace __asm__("d_09ce0324");
-extern const char projectMapviewerCMapPresCtrlHelperResponseName[] __asm__("s_0955d168");
-extern CHBTraceInfo projectMapviewerCMapPresCtrlHelperResponseTrace2 __asm__("d_09ce0318");
-extern const char projectMapviewerCMapPresCtrlHelperResponseName2[] __asm__("s_0955d1ac");
-extern CHBTraceInfo projectMapviewerCMapPresCtrlHelperStartRequestCoTrace __asm__("d_09ce030c");
-extern const char projectMapviewerCMapPresCtrlHelperStartRequestCoName[] __asm__("s_0955d1f8");
 extern CHBTraceInfo projectMapviewerCPRouteTreeClientNotifyTrace __asm__("d_09ce087c");
 extern const char projectMapviewerCPRouteTreeClientNotifyName[] __asm__("s_095628c0");
 extern CHBTraceInfo projectMapviewerCPRouteTreeClientNotifyTrace2 __asm__("d_09ce0870");
@@ -38,32 +28,7 @@ extern const char projectMapviewerCPRouteTreeClientInternalName4[] __asm__("s_09
 extern CHBTraceInfo projectMapviewerCPRouteTreeClientInternalTrace5 __asm__("d_09ce07ec");
 extern const char projectMapviewerCPRouteTreeClientInternalName5[] __asm__("s_09562bb4");
 
-void initializeProjectMapviewerCMapPresCtrlHelperRequest(int initialize, int priority) __asm__("FUN_0855df34");
 void initializeProjectMapviewerCPRouteTreeClientNotify(int initialize, int priority) __asm__("FUN_0856c918");
-
-void initializeProjectMapviewerCMapPresCtrlHelperRequest(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(projectMapviewerCMapPresCtrlHelperRequestTrace, projectMapviewerCMapPresCtrlHelperRequestName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(projectMapviewerCMapPresCtrlHelperRequestTrace2, projectMapviewerCMapPresCtrlHelperRequestName2);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(projectMapviewerCMapPresCtrlHelperResponseTrace, projectMapviewerCMapPresCtrlHelperResponseName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(projectMapviewerCMapPresCtrlHelperResponseTrace2, projectMapviewerCMapPresCtrlHelperResponseName2);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(projectMapviewerCMapPresCtrlHelperStartRequestCoTrace, projectMapviewerCMapPresCtrlHelperStartRequestCoName);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(projectMapviewerCMapPresCtrlHelperStartRequestCoTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(projectMapviewerCMapPresCtrlHelperResponseTrace2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(projectMapviewerCMapPresCtrlHelperResponseTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(projectMapviewerCMapPresCtrlHelperRequestTrace2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(projectMapviewerCMapPresCtrlHelperRequestTrace);
-}
 
 void initializeProjectMapviewerCPRouteTreeClientNotify(int initialize, int priority)
 {

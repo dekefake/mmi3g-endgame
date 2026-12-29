@@ -1,0 +1,63 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_textString=0x08f75384 _GLOBAL__I_textString=0x08f75368 _Z41__static_initialization_and_destruction_0ii=0x08f74e84 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 bookmarksString=0x09d76aa0 controlcontextsString=0x09d76ac0 copyqueueString=0x09d76abc encodeformatsString=0x09d76ab8 languagesString=0x09d76aa4 library_extraString=0x09d76a98 mediastoresString=0x09d76ac8 mmelib_foldersString=0x09d76a8c mmelib_libraryString=0x09d76a90 mmelib_library_albumsString=0x09d76a80 mmelib_library_artistsString=0x09d76a84 mmelib_library_categoriesString=0x09d76a70 mmelib_library_composersString=0x09d76a74 mmelib_library_conductorsString=0x09d76a7c mmelib_library_ensemblesString=0x09d76a68 mmelib_library_genresString=0x09d76a88 mmelib_library_languagesString=0x09d76a6c mmelib_library_opusString=0x09d76a64 mmelib_library_soloistsString=0x09d76a78 mmelib_playlistdataString=0x09d76a94 mmetemp_browseString=0x09d76a60 mmetemp_nowplayingString=0x09d76a5c outputdevicesString=0x09d76aa8 playlistsString=0x09d76aac slotsString=0x09d76ac4 textString=0x09d76acc trksessionsString=0x09d76ab4 trksessionviewString=0x09d76a9c zonesString=0x09d76ab0 */
+#include "CHBString.h"
+
+extern const char textText[] __asm__("s_09933728");
+extern const char mediastoresText[] __asm__("s_0993372c");
+extern const char slotsText[] __asm__("s_09933738");
+extern const char controlcontextsText[] __asm__("s_09933740");
+extern const char copyqueueText[] __asm__("s_09933750");
+extern const char encodeformatsText[] __asm__("s_0993375c");
+extern const char trksessionsText[] __asm__("s_0993376c");
+extern const char zonesText[] __asm__("s_09933778");
+extern const char playlistsText[] __asm__("s_09933780");
+extern const char outputdevicesText[] __asm__("s_0993378c");
+extern const char languagesText[] __asm__("s_0993379c");
+extern const char bookmarksText[] __asm__("s_099337a8");
+extern const char trksessionviewText[] __asm__("s_099337b4");
+extern const char library_extraText[] __asm__("s_099337c4");
+extern const char mmelib_playlistdataText[] __asm__("s_099337d4");
+extern const char mmelib_libraryText[] __asm__("s_099337e8");
+extern const char mmelib_foldersText[] __asm__("s_099337f8");
+extern const char mmelib_library_genresText[] __asm__("s_09933808");
+extern const char mmelib_library_artistsText[] __asm__("s_09933820");
+extern const char mmelib_library_albumsText[] __asm__("s_09933838");
+extern const char mmelib_library_conductorsText[] __asm__("s_09933850");
+extern const char mmelib_library_soloistsText[] __asm__("s_0993386c");
+extern const char mmelib_library_composersText[] __asm__("s_09933884");
+extern const char mmelib_library_categoriesText[] __asm__("s_099338a0");
+extern const char mmelib_library_languagesText[] __asm__("s_099338bc");
+extern const char mmelib_library_ensemblesText[] __asm__("s_099338d8");
+extern const char mmelib_library_opusText[] __asm__("s_099338f4");
+extern const char mmetemp_browseText[] __asm__("s_09933908");
+extern const char mmetemp_nowplayingText[] __asm__("s_09933918");
+
+CHBString textString(textText);
+CHBString mediastoresString(mediastoresText);
+CHBString slotsString(slotsText);
+CHBString controlcontextsString(controlcontextsText);
+CHBString copyqueueString(copyqueueText);
+CHBString encodeformatsString(encodeformatsText);
+CHBString trksessionsString(trksessionsText);
+CHBString zonesString(zonesText);
+CHBString playlistsString(playlistsText);
+CHBString outputdevicesString(outputdevicesText);
+CHBString languagesString(languagesText);
+CHBString bookmarksString(bookmarksText);
+CHBString trksessionviewString(trksessionviewText);
+CHBString library_extraString(library_extraText);
+CHBString mmelib_playlistdataString(mmelib_playlistdataText);
+CHBString mmelib_libraryString(mmelib_libraryText);
+CHBString mmelib_foldersString(mmelib_foldersText);
+CHBString mmelib_library_genresString(mmelib_library_genresText);
+CHBString mmelib_library_artistsString(mmelib_library_artistsText);
+CHBString mmelib_library_albumsString(mmelib_library_albumsText);
+CHBString mmelib_library_conductorsString(mmelib_library_conductorsText);
+CHBString mmelib_library_soloistsString(mmelib_library_soloistsText);
+CHBString mmelib_library_composersString(mmelib_library_composersText);
+CHBString mmelib_library_categoriesString(mmelib_library_categoriesText);
+CHBString mmelib_library_languagesString(mmelib_library_languagesText);
+CHBString mmelib_library_ensemblesString(mmelib_library_ensemblesText);
+CHBString mmelib_library_opusString(mmelib_library_opusText);
+CHBString mmetemp_browseString(mmetemp_browseText);
+CHBString mmetemp_nowplayingString(mmetemp_nowplayingText);

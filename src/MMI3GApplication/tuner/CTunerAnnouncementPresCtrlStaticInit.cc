@@ -1,0 +1,59 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_constructorTrace=0x089af05c _GLOBAL__I_constructorTrace=0x089af040 _Z41__static_initialization_and_destruction_0ii=0x089aeba8 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 constructorTrace=0x09d08070 processDABEngineeringNotificationEventTrace=0x09d08040 processDABEngineeringStatusAnnouncementFilterTrace=0x09d07f8c processDABEngineeringStatusAnnouncementStatusTrace=0x09d07f98 processDABEngineeringStatusAnnouncementSupportTrace=0x09d07f80 processDABEngineeringStatusOccupiedTrace=0x09d07fa4 processDABNotificationEventTrace=0x09d0804c processDABStatusDetectedDeviceTrace=0x09d07fc8 processDABStatusSelectedServiceTrace=0x09d07fbc processDABStatusSyncTrace=0x09d07fb0 processFMEngineeringNotificationEventTrace=0x09d08058 processFMEngineeringStatusAnnouncementStationNameTrace=0x09d07fec processFMEngineeringStatusAnnouncementStatusTrace=0x09d07ff8 processFMEngineeringStatusAnnouncementSwitchStatusTrace=0x09d07fe0 processFMEngineeringStatusOccupiedTrace=0x09d08004 processFMEngineeringStatusTPTrace=0x09d07fd4 processFMNotificationEventTrace=0x09d08064 processFMStatusDetectedDeviceTrace=0x09d08010 processTimerEventTrace=0x09d08034 requestAbortTrace=0x09d0801c requestSetFilterTrace=0x09d08028 sendFilterTrace=0x09d07f74 setDABMaskTrace=0x09d07f38 updateAvailabilityTrace=0x09d07f44 updateSourceTrace=0x09d07f68 updateStationNameTrace=0x09d07f50 updateStatusTrace=0x09d07f5c */
+#include "CHBTraceInfo.h"
+
+extern const char constructorTraceName[] __asm__("s_097134e4");
+extern const char processFMNotificationEventTraceName[] __asm__("s_09713538");
+extern const char processFMEngineeringNotificationEventTraceName[] __asm__("s_0971359c");
+extern const char processDABNotificationEventTraceName[] __asm__("s_09713608");
+extern const char processDABEngineeringNotificationEventTraceName[] __asm__("s_0971366c");
+extern const char processTimerEventTraceName[] __asm__("s_097136dc");
+extern const char requestSetFilterTraceName[] __asm__("s_09713734");
+extern const char requestAbortTraceName[] __asm__("s_0971378c");
+extern const char processFMStatusDetectedDeviceTraceName[] __asm__("s_097137e0");
+extern const char processFMEngineeringStatusOccupiedTraceName[] __asm__("s_09713844");
+extern const char processFMEngineeringStatusAnnouncementStatusTraceName[] __asm__("s_097138b0");
+extern const char processFMEngineeringStatusAnnouncementStationNameTraceName[] __asm__("s_09713924");
+extern const char processFMEngineeringStatusAnnouncementSwitchStatusTraceName[] __asm__("s_0971399c");
+extern const char processFMEngineeringStatusTPTraceName[] __asm__("s_09713a18");
+extern const char processDABStatusDetectedDeviceTraceName[] __asm__("s_09713a7c");
+extern const char processDABStatusSelectedServiceTraceName[] __asm__("s_09713ae4");
+extern const char processDABStatusSyncTraceName[] __asm__("s_09713b4c");
+extern const char processDABEngineeringStatusOccupiedTraceName[] __asm__("s_09713ba8");
+extern const char processDABEngineeringStatusAnnouncementStatusTraceName[] __asm__("s_09713c14");
+extern const char processDABEngineeringStatusAnnouncementFilterTraceName[] __asm__("s_09713c88");
+extern const char processDABEngineeringStatusAnnouncementSupportTraceName[] __asm__("s_09713cfc");
+extern const char sendFilterTraceName[] __asm__("s_09713d74");
+extern const char updateSourceTraceName[] __asm__("s_09713dc8");
+extern const char updateStatusTraceName[] __asm__("s_09713e1c");
+extern const char updateStationNameTraceName[] __asm__("s_09713e70");
+extern const char updateAvailabilityTraceName[] __asm__("s_09713ec8");
+extern const char setDABMaskTraceName[] __asm__("s_09713f24");
+
+CHBTraceInfo constructorTrace(constructorTraceName);
+CHBTraceInfo processFMNotificationEventTrace(processFMNotificationEventTraceName);
+CHBTraceInfo processFMEngineeringNotificationEventTrace(processFMEngineeringNotificationEventTraceName);
+CHBTraceInfo processDABNotificationEventTrace(processDABNotificationEventTraceName);
+CHBTraceInfo processDABEngineeringNotificationEventTrace(processDABEngineeringNotificationEventTraceName);
+CHBTraceInfo processTimerEventTrace(processTimerEventTraceName);
+CHBTraceInfo requestSetFilterTrace(requestSetFilterTraceName);
+CHBTraceInfo requestAbortTrace(requestAbortTraceName);
+CHBTraceInfo processFMStatusDetectedDeviceTrace(processFMStatusDetectedDeviceTraceName);
+CHBTraceInfo processFMEngineeringStatusOccupiedTrace(processFMEngineeringStatusOccupiedTraceName);
+CHBTraceInfo processFMEngineeringStatusAnnouncementStatusTrace(processFMEngineeringStatusAnnouncementStatusTraceName);
+CHBTraceInfo processFMEngineeringStatusAnnouncementStationNameTrace(processFMEngineeringStatusAnnouncementStationNameTraceName);
+CHBTraceInfo processFMEngineeringStatusAnnouncementSwitchStatusTrace(processFMEngineeringStatusAnnouncementSwitchStatusTraceName);
+CHBTraceInfo processFMEngineeringStatusTPTrace(processFMEngineeringStatusTPTraceName);
+CHBTraceInfo processDABStatusDetectedDeviceTrace(processDABStatusDetectedDeviceTraceName);
+CHBTraceInfo processDABStatusSelectedServiceTrace(processDABStatusSelectedServiceTraceName);
+CHBTraceInfo processDABStatusSyncTrace(processDABStatusSyncTraceName);
+CHBTraceInfo processDABEngineeringStatusOccupiedTrace(processDABEngineeringStatusOccupiedTraceName);
+CHBTraceInfo processDABEngineeringStatusAnnouncementStatusTrace(processDABEngineeringStatusAnnouncementStatusTraceName);
+CHBTraceInfo processDABEngineeringStatusAnnouncementFilterTrace(processDABEngineeringStatusAnnouncementFilterTraceName);
+CHBTraceInfo processDABEngineeringStatusAnnouncementSupportTrace(processDABEngineeringStatusAnnouncementSupportTraceName);
+CHBTraceInfo sendFilterTrace(sendFilterTraceName);
+CHBTraceInfo updateSourceTrace(updateSourceTraceName);
+CHBTraceInfo updateStatusTrace(updateStatusTraceName);
+CHBTraceInfo updateStationNameTrace(updateStationNameTraceName);
+CHBTraceInfo updateAvailabilityTrace(updateAvailabilityTraceName);
+CHBTraceInfo setDABMaskTrace(setDABMaskTraceName);

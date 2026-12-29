@@ -7,20 +7,6 @@ extern CHBTraceInfo gMmePlaybackMainFSMTriggerTrace __asm__("d_09cdb400");
 extern const char gMmePlaybackMainFSMTriggerTraceName[] __asm__("s_095064b0");
 void initializeGMmePlaybackMainFSMStatics(int initialize, int priority) __asm__("FUN_08407130");
 
-extern CHBTraceInfo gMmePlaybackDmsRequestTrace __asm__("d_09cdb458");
-extern const char gMmePlaybackDmsRequestTraceName[] __asm__("s_09506acc");
-extern CHBTraceInfo gMmePlaybackDmsValuesChangedTrace __asm__("d_09cdb44c");
-extern const char gMmePlaybackDmsValuesChangedTraceName[] __asm__("s_09506b00");
-extern CHBTraceInfo gMmePlaybackDmsStoreSkipViewTrace __asm__("d_09cdb440");
-extern const char gMmePlaybackDmsStoreSkipViewTraceName[] __asm__("s_09506b3c");
-extern CHBTraceInfo gMmePlaybackDmsGetAbsoluteTracksessionFileIdTrace __asm__("d_09cdb434");
-extern const char gMmePlaybackDmsGetAbsoluteTracksessionFileIdTraceName[] __asm__("s_09506b78");
-extern CHBTraceInfo gMmePlaybackDmsGetAbsoluteStoredTracksessionFileIdTrace __asm__("d_09cdb428");
-extern const char gMmePlaybackDmsGetAbsoluteStoredTracksessionFileIdTraceName[] __asm__("s_09506bc4");
-extern CHBTraceInfo gMmePlaybackDmsGetAbsoluteTracksessionPosTrace __asm__("d_09cdb41c");
-extern const char gMmePlaybackDmsGetAbsoluteTracksessionPosTraceName[] __asm__("s_09506c14");
-void initializeGMmePlaybackDmsStatics(int initialize, int priority) __asm__("FUN_084082e8");
-
 extern CHBTraceInfo telephonyCPBTTelLogDevListenerTrace __asm__("d_09cdb490");
 extern const char telephonyCPBTTelLogDevListenerTraceName[] __asm__("s_095078c0");
 extern CHBString bluephoneText __asm__("d_09cdb48c");
@@ -590,34 +576,6 @@ void initializeGMmePlaybackMainFSMStatics(int initialize, int priority)
         destroy(gMmePlaybackMainFSMTriggerTrace);
     if (int now = priority == 0xffff && initialize == 0)
         destroy(gMmePlaybackMainFSMEntryExitTrace);
-}
-
-void initializeGMmePlaybackDmsStatics(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(gMmePlaybackDmsRequestTrace, gMmePlaybackDmsRequestTraceName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(gMmePlaybackDmsValuesChangedTrace, gMmePlaybackDmsValuesChangedTraceName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(gMmePlaybackDmsStoreSkipViewTrace, gMmePlaybackDmsStoreSkipViewTraceName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(gMmePlaybackDmsGetAbsoluteTracksessionFileIdTrace, gMmePlaybackDmsGetAbsoluteTracksessionFileIdTraceName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(gMmePlaybackDmsGetAbsoluteStoredTracksessionFileIdTrace, gMmePlaybackDmsGetAbsoluteStoredTracksessionFileIdTraceName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(gMmePlaybackDmsGetAbsoluteTracksessionPosTrace, gMmePlaybackDmsGetAbsoluteTracksessionPosTraceName);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(gMmePlaybackDmsGetAbsoluteTracksessionPosTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(gMmePlaybackDmsGetAbsoluteStoredTracksessionFileIdTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(gMmePlaybackDmsGetAbsoluteTracksessionFileIdTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(gMmePlaybackDmsStoreSkipViewTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(gMmePlaybackDmsValuesChangedTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(gMmePlaybackDmsRequestTrace);
 }
 
 void initializeTelephonyStatics(int initialize, int priority)
