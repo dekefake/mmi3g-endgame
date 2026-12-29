@@ -2,8 +2,12 @@
 0001ec00 interrupt_vectors
 0001ee00 int4_isr
 0001f080 int5_isr
+0001f5c8 var_0001f5c8
+0001f5f4 var_0001f5f4
 0001f62c var_0001f62c
 80000000 host_comm
+80002000 host_queue_memory
+80008400 transfer_scheduler_status
 80008a28 codec_status
 80014fa0 wmapro_control
 800153a0 wmapro_process
@@ -808,6 +812,7 @@
 807d9440 IRQ_globalDisable
 807d9460 aac_alg_num_alloc
 807d9480 PCI_xfrByteCntSet
+807d94c0 fn_807d94c0
 807d9520 IRQ_globalRestore
 807d95a0 _nop
 807d95c0 abort

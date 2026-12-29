@@ -185,9 +185,7 @@
 807c2100 afc src/NvDspCodecs/wrappers/dtcp_codec.c .text
 807c2c00 a88 src/NvDspCodecs/wrappers/sbcdec_wrapper.c .text
 807c36a0 9bc src/NvDspCodecs/main/cache_interrupt.c .text
-807c4060 2e4 src/NvDspCodecs/main/NvMain.c .text=_host_comm_init
-807c4344 28 src/NvDspCodecs/main/NvMain.c .text=_edma_interrupt
-807c436c 574 src/NvDspCodecs/main/NvMain.c .gap=_main
+807c4060 878 src/NvDspCodecs/main/NvMain.c .text
 807c48e0 798 src/NvDspCodecs/main/codec_dma.c .text
 807c5080 740 src/NvDspCodecs/wrappers/mpeg2_parser.c .text -o2 --symdebug:none
 807c57c0 660 src/NvDspCodecs/drivers/board.c .text
