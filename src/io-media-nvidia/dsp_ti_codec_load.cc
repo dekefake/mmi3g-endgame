@@ -161,8 +161,9 @@ int dsp_codec_load(DspWatch *w, const char *name, DspCodec **pc, int (*cb)(void 
     (*pc)->ci = ci;
     (*pc)->mem = dsp_mem_alloc(w->client, w->dev);
     dsp_ctx_alloc(w, (*pc)->mem, &(*pc)->id);
-    register int z __asm__("r9") = 0;
-    if (dsp_codec_cmd(w, *pc, 0x4000, 0, z, z) < 0) {
+    DspMemMap *map = 0;
+    r = dsp_codec_cmd(w, *pc, 0x4000, 0, 0, 0);
+    if (r < 0) {
         dsp_mem_free(w->client, w->dev, (*pc)->mem);
         dsp_ctx_free(w, (*pc)->id);
         free(*pc);
@@ -174,7 +175,7 @@ int dsp_codec_load(DspWatch *w, const char *name, DspCodec **pc, int (*cb)(void 
     c->ch = m->ctx;
     c->x16 = m->a;
     c->x20 = m->b;
-    c->map = (DspMemMap *)z;
+    c->map = map;
     if (c->id > 16 || c->ch > 16) {
         puts("*** ERROR: nvTiCodecLoad(): Wrong context/codec Id ");
         return -1;

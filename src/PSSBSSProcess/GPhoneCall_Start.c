@@ -46,9 +46,9 @@ void GPhoneCall_Start(struct GPhoneCall *c, struct GPhoneCallReq *req, unsigned 
     struct GPhoneSrvLine *lines;
     void (*done)(struct GPhoneCall *c, unsigned int status) = GPhoneCall_AnswerDone;
     char *cmd = 0;
+    unsigned int line;
     unsigned int count = 0;
     unsigned int f;
-    unsigned int line;
     unsigned int i;
 
     if (cb == 0) {
@@ -59,7 +59,6 @@ void GPhoneCall_Start(struct GPhoneCall *c, struct GPhoneCallReq *req, unsigned 
         return;
     memcpy(&c->req, req, sizeof c->req);
     f = GPhoneSrv_GetFeatures(c->srv);
-    __asm__ ("" : "+r" (cmd));
     switch (req->code) {
     case 11:
         if (((f >> 11) & 1) && GPhoneFlags_TestBit(c->flags, 13) != 0)
@@ -100,8 +99,8 @@ void GPhoneCall_Start(struct GPhoneCall *c, struct GPhoneCallReq *req, unsigned 
     case 16:
         if ((f >> 11) & 1) {
             if (GPhoneFlags_TestBit(c->flags, 12) != 0) {
-                cmd = "AT+CHLD=0\r";
                 done = GPhoneCall_Hangup;
+                cmd = "AT+CHLD=0\r";
                 c->state = 0;
             }
         } else if ((f >> 8) & 7) {
@@ -111,8 +110,8 @@ void GPhoneCall_Start(struct GPhoneCall *c, struct GPhoneCallReq *req, unsigned 
                 c->state = 1;
             }
         } else if (GPhoneFlags_TestBit(c->flags, 12) != 0 && GPhoneFlags_TestBit(c->flags, 19) == 0) {
-            cmd = "AT+CHLD=0\r";
             done = GPhoneCall_Hangup;
+            cmd = "AT+CHLD=0\r";
             c->state = 1;
         } else {
             cmd = "AT+CHUP\r";

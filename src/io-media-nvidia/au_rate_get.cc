@@ -1,5 +1,7 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: __fpscr_values=0x0837a6b4 */
+#include <list>
+
 typedef int __attribute__((may_alias)) au_aint;
 struct au_obj;
 struct au_vt {
@@ -15,20 +17,10 @@ struct au_sub {
     long long base;
     long long t;
 };
-struct au_lst_vt {
-    void *f[2];
-    void (*set_rate)(void *, float);
-};
 struct au_lst_obj {
-    struct au_lst_vt *vt;
-};
-struct au_link {
-    struct au_link *next;
-    struct au_link *prev;
-};
-struct au_node {
-    struct au_link link;
-    struct au_lst_obj *obj;
+    virtual void f0();
+    virtual void f1();
+    virtual void set_rate(float r);
 };
 struct au_obj {
     struct au_vt *vt;
@@ -38,16 +30,13 @@ struct au_obj {
     char pad1[24];
     struct au_sub sub;
     char pad2[48];
-    struct au_node *list;
+    std::list<au_lst_obj *> list;
     float rate;
     float dir;
 };
 struct au_guard {
     char c[8];
 } __attribute__((aligned(4)));
-struct au_it {
-    struct au_link *n;
-};
 
 void f_08165640(struct au_guard *g, void *lock) __asm__("FUN_08165640");
 void f_08165740(struct au_guard *g) __asm__("FUN_08165740");
@@ -55,31 +44,6 @@ void f_08165740(struct au_guard *g) __asm__("FUN_08165740");
 int f_080b3680(struct au_obj *self, int a, int b, long long d) __asm__("FUN_080b3680");
 int f_080b36c0(struct au_obj *self, float r) __asm__("FUN_080b36c0");
 int f_080b3840(struct au_obj *self, float *out) __asm__("FUN_080b3840");
-
-static inline void au_begin(struct au_it *it, struct au_node **l)
-{
-    it->n = (*l)->link.next;
-}
-
-static inline void au_end(struct au_it *it, struct au_node **l)
-{
-    it->n = (struct au_link *)*l;
-}
-
-static inline int au_ne(const struct au_it *a, const struct au_it *b)
-{
-    return a->n != b->n;
-}
-
-static inline struct au_lst_obj *au_deref(const struct au_it *it)
-{
-    return ((struct au_node *)*(struct au_link *volatile *)&it->n)->obj;
-}
-
-static inline void au_next(struct au_it *it)
-{
-    it->n = it->n->next;
-}
 
 int f_080b3680(struct au_obj *self, int a, int b, long long d)
 {
@@ -111,16 +75,8 @@ int f_080b36c0(struct au_obj *self, float r)
     self->rate = r;
     if (r != 0.0)
         self->dir = r;
-    {
-        struct au_it it;
-        struct au_it end;
-        for (au_begin(&it, &self->list), au_end(&end, &self->list); au_ne(&it, &end);
-             au_next(&it), au_end(&end, &self->list)) {
-            struct au_lst_obj *o = au_deref(&it);
-            o->vt->set_rate(o, r);
-        }
-        __asm__("" : : "m"(it), "m"(end));
-    }
+    for (std::list<au_lst_obj *>::iterator it = self->list.begin(); it != self->list.end(); ++it)
+        (*it)->set_rate(r);
     return 0;
 }
 
