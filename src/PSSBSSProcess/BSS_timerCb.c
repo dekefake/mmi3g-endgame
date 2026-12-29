@@ -33,27 +33,24 @@ int BSS_timerCb(int id, struct BssTimer *t) __asm__("FUN_081a90cc");
 void BSS_workerCb(struct BssMsg *m) __asm__("FUN_081a907c");
 int BSS_SendMsg(struct BssMsg *msg) __asm__("FUN_081a8dfc");
 
-int BSS_timerCb(int id, struct BssTimer *t00)
+int BSS_timerCb(int id, struct BssTimer *t0)
 {
-    struct BssTimer *t0 = 0;
-    int rc;
+    struct BssTimer *t = 0;
+    int rc = 0;
 
-    if (id == 0 || t00 == 0)
+    if (id == 0 || t0 == 0)
         CDispatcher_SendError2Router(bss.owner, "BSS_timerCb(): Unexpected NULL pointer.");
     else {
-        t0 = t00;
-        void *fn = (void *)BSS_workerCb;
-        char *p4 = (char *)t0;
-        t0->msg.arg = t0;
-        p4 += 12;
-        t0->msg.fn = fn;
-        rc = BSS_SendMsg((struct BssMsg *)p4);
+        t = t0;
+        t->msg.arg = t0;
+        t->msg.fn = BSS_workerCb;
+        rc = BSS_SendMsg(&t->msg);
         if (rc == 0) {
             CDispatcher_SendError2Router(bss.owner, "BSS_timerCb(): MsgQueue_SendMsg() failed.");
-            t0->cb = 0;
-            t0->ctx = 0;
-            t0->msg.fn = 0;
-            t0->msg.arg = 0;
+            t->cb = 0;
+            t->ctx = 0;
+            t->msg.fn = 0;
+            t->msg.arg = 0;
         }
     }
     return -1;
