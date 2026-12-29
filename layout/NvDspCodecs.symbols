@@ -1,3 +1,20 @@
 # address name
 0001ec00 interrupt_vectors
+804815cc trc_mask
 807d9c60 clamped_norm
+80894730 ac_low_motion_intra_vlc_stages
+80895560 ac_low_motion_inter_vlc_stages
+8089a4f0 ac_high_motion_intra_vlc_stages
+8089e598 ac_high_motion_inter_vlc_stages
+808a1790 ac_high_rate_intra_vlc_stages
+808a6640 ac_high_rate_inter_vlc_stages
+808a7fb0 ac_mid_rate_intra_vlc_stages
+808abc40 ac_mid_rate_inter_vlc_stages
+808abf60 mvdiff_vlc_tab0_stages
+808ac1d0 mvdiff_vlc_tab1_stages
+808ac360 mvdiff_vlc_tab2_stages
+808ac698 mvdiff_vlc_tab3_stages
+808c0070 dc_low_motion_chroma_vlc_stages
+808c0b10 dc_low_motion_luma_vlc_stages
+808c2258 dc_high_motion_luma_vlc_stages
+808c3390 dc_high_motion_chroma_vlc_stages
