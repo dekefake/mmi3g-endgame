@@ -49,8 +49,6 @@ int FUN_0808290c();
 int FUN_080836a4();
 int FUN_0809d03c();
 int FUN_082731a4();
-int FUN_08282844();
-int FUN_0828288c();
 int FUN_082870e8();
 int FUN_0829ad48();
 int FUN_084407dc();
@@ -104,54 +102,6 @@ L5:
     t5 = 0;
 L6:
     return t5;
-}
-
-int f_0827b78c(int a0, int a1) __asm__("FUN_0827b78c");
-int f_0827b78c(int a0, int a1)
-{
-    int t1, t3, t4, t7;
-    if ((a0 == 0)) {
-        t7 = 262143;
-        goto L5;
-    }
-    t1 = FUN_08282844(a1);
-    if ((t1 == 262143))
-        goto L3;
-    if (!((unsigned)a1 >= (unsigned)F(a0, 4, int)))
-        goto L4;
-L3:
-    t7 = 262143;
-    goto L5;
-L4:
-    t3 = FUN_0828288c(a1);
-    t4 = FUN_08282844((t1 + 1));
-    t7 = (t4 | t3);
-L5:
-    return t7;
-}
-
-int f_0827b7ec(int a0, int a1) __asm__("FUN_0827b7ec");
-int f_0827b7ec(int a0, int a1)
-{
-    int t1, t3, t4, t7;
-    if ((a0 == 0)) {
-        t7 = 262143;
-        goto L5;
-    }
-    t1 = FUN_08282844(a1);
-    if ((t1 == 262143))
-        goto L3;
-    if (((unsigned)a1 > (unsigned)F(a0, 0, int)))
-        goto L4;
-L3:
-    t7 = 262143;
-    goto L5;
-L4:
-    t3 = FUN_0828288c(a1);
-    t4 = FUN_08282844((t1 - 1));
-    t7 = (t4 | t3);
-L5:
-    return t7;
 }
 
 int f_082885e4(int a0, int a1, int a2) __asm__("FUN_082885e4");
