@@ -390,11 +390,9 @@ int CCommandProcessor::processGroup(int *t)
 
 int CCommandProcessor::processMonitor(int *t)
 {
-    CIOSObject *obj = rootObject()->member(t[1]);
-    CDiagState *mon;
-    CIOSObject *o4 = obj;
-    mon = (CDiagState *)obj;
-    if (o4->cast(&errorObjectClass) != 0) {
+    CIOSObject *obj;
+    CDiagState *mon = (CDiagState *)(obj = rootObject()->member(t[1]));
+    if (obj->cast(&errorObjectClass) != 0) {
         CConfigLogger::print("ERROR ! processMonitorConfig: id: 0x%lx not found\n", t[1]);
         debugErr("CCommandProcessor: processMonitorConfig failed with unknown id (%08x)\n", t[1]);
         return -1;
