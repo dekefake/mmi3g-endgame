@@ -2,6 +2,13 @@
 #include "btstack.h"
 #include "byteorder.h"
 
+struct bt_hciTmr {
+    char pad0[0x20];
+    void (*cb)(unsigned char ev, int len, unsigned char *p);
+};
+
+extern struct bt_hciTmr bt_hciTmrA __asm__("d_083d6ea8");
+
 int bt_os_memeq(const void *a, unsigned short alen, const void *b, unsigned short blen) __asm__("FUN_081d5c4c");
 int bt_featTest(unsigned char bit) __asm__("FUN_081f1080");
 struct bt_sco *bt_scoAlloc(void) __asm__("FUN_081f1768");
@@ -15,7 +22,6 @@ int bt_scoConnRequest(unsigned char ev, unsigned char *p)
     struct bt_sco *s;
     int fail;
     struct bt_lnk *k;
-    char *b;
 
     for (i = 0; i < 7; i++) {
         l = &bt_glob.lnk[i];
@@ -34,8 +40,7 @@ int bt_scoConnRequest(unsigned char ev, unsigned char *p)
             struct bt_glob *g = &bt_glob;
 
             if (g->cur != 0 && ((struct bt_hciCmd *)g->cur)->op == 27) {
-                b = (char *)&bt_glob.tmrCb - 32;
-                *(void **)(b + 32) = 0;
+                bt_hciTmrA.cb = 0;
                 g->cur = 0;
                 g->scoLnk = l;
                 g->scoHandle = s->handle;

@@ -376,19 +376,9 @@ int BssBths_Callback(struct BssBthsEvent *ev, void *p)
                     } else
                         CDispatcher_SendError2Router(self->owner, "BssSppcrd__WT_CB_Read(): data in queue invalid.");
                 }
-                {
-                    unsigned long pbc = 0xbc;
-                    void (*fn)(void *);
-                    fn = internStarRec_PAL_free;
-                    pbc += (unsigned long)inst;
-                    fn(*(char **)(pbc + 40));
-                    {
-                        int z;
-                        z = 0;
-                        *(char **)(pbc + 40) = (char *)z;
-                        *(int *)((char *)inst + 0x120) = z;
-                    }
-                }
+                internStarRec_PAL_free(inst->readCodec);
+                inst->readCodec = 0;
+                inst->readPending = 0;
                 break;
             case 14:
                 if (inst->modeResp != 0 && inst != inst->modeResp) {
