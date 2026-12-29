@@ -31,7 +31,7 @@ extern int host_queue_write(void *queue, HostMessage *message);
 extern unsigned fn_807c0cfc(unsigned type);
 extern void *src_create(void *converter);
 extern void src_delete(void *converter);
-extern void fn_80774d60(AudioInput **inputs, unsigned request, unsigned short *count);
+extern void mixer_release_streams(AudioInput **inputs, unsigned request, unsigned short *count);
 
 extern void video_decoder_task();
 extern void audio_decoder_task();
@@ -226,7 +226,7 @@ int codec_event_pool_free(Codec *codec, unsigned count, int heap)
 
 int codec_audio_buffers_free(Codec *codec, int heap)
 {
-    fn_80774d60(codec->inputs, codec->unknown_388, &codec->input_count);
+    mixer_release_streams(codec->inputs, codec->unknown_388, &codec->input_count);
     src_delete(codec->rate_converter);
     if (codec->output_buffer_size) {
         nv_mem_free(heap, codec->output_buffer, codec->output_buffer_size);
