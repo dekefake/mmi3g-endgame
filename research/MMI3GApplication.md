@@ -3145,6 +3145,13 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 - `navcore/dbm/dbmRelocatedCheck.cc`: `else if` drops two delay slots, direct returns drop `r9` across `navTrace`.
 - `navcore/tmc/tmcScoutJobs.c`, `tmcPosition.c`, `xaclib/xacGetPoiLinks.c`: direct returns and flags both differ.
 
+## Gotos that stay in `nav/`, `swdl/`, `fuf/`, `hydra/`, `hb/`, `browser/` and `bt/`
+
+- Most likely in the original: shared `switch` tails (`nav/*Speech.cc`, `*NumberJoined.cc`, `announce*.cc`), shared teardown exits (`dbmCorridor.cc`, `hydra/CGAtlasController*.cc`), the generated `swdl/iniParser.cc` (Bison) and `swdlIniScanner.cc` (Flex), and the resumable search in `fuf/CPatTypeUnification.cc`.
+- A real loop makes `loop.c` move exit blocks or hoist strings: `nav/blockJam.c`, `startNetMatch.cc`, `updateRoute.cc`, `gra_iz.cc`, `scoutPathCopy.cc`; it flips block order in `navNodeList.cc` and a branch in `CGSNavDBID.cc`.
+- A flag drops a cached address or shifts registers: `nav/dbmNobss.cc`, `CGNavAppLDSM.cc`, `CGyroKalman_samples.cc`, `CGSNavLocationFilters.cc`, `dbmJobExecution.cc`.
+- Other single ones: `nav/announceManeuvers.cc` (`finish:`), `handleDbmJobs.cc` (`do_opt:`), `scoutCalculate.cc` (`finished:`), `swdl/CASWDLScriptManager_startNext.cc` (return becomes branchless), `bt/CBluetoothPresCtrl.cc`, `bt/CBthsCradle.cc` (`matched:`).
+
 ## Static initialisers that stay written out, with `constructStatics` and `destroyStatics`
 
 - `08059f9c` (`hb/CHBSystemConfigStaticInit.cc`, wrapper `0805dc24`): its `.bss` span `09a6178c..09a6401c` straddles the shared weak static `CGNullPoint<int>::null` at `09a64004` (`proxyConfigs` below, `version3`/`version`/`stringSlotTA` above); `splitfuncs.py` drops `.gnu.linkonce.b.*`, so one object's `.bss` span would overlap `09a64004`.
