@@ -51,8 +51,8 @@ typedef struct {
 static int mpeg2dec_errors;
 static VideoFrame *mpeg2dec_frame;
 
-extern int fn_807c50ac(Codec *codec, unsigned *consumed);
-extern int fn_807c5294(Codec *codec);
+extern int mpeg2_scan_picture(Codec *codec, unsigned *consumed);
+extern int mpeg2_needs_data(Codec *codec);
 extern int mpeg2_parse_sequence_header(Codec *codec);
 extern int mpeg2_parse_picture_header(Codec *codec, Mpeg2PictureHeader *header);
 extern int mpeg2_parse_gop_header(Codec *codec, Mpeg2GopHeader *header);
@@ -123,7 +123,7 @@ int mpeg2dec_setup(Codec *codec)
     decoder->frame_needed = 1;
     codec->buffer_size += 4;
     codec_base_init(codec, heap_video);
-    codec->needs_data = fn_807c5294;
+    codec->needs_data = mpeg2_needs_data;
     codec->buffer_size -= 4;
     codec_event_pool_init(codec, VIDEO_EVENT_COUNT, heap_video);
     input = &decoder->input;
@@ -274,7 +274,7 @@ int mpeg2dec_process(Codec *codec, unsigned *consumed)
         out_args.unknown_24 = 0;
         if (playback->speed == 1.0f) {
             if (0 == codec->current_low_water_mark || 0 != codec->unknown_468) {
-                if (fn_807c50ac(codec, consumed) == 1) {
+                if (mpeg2_scan_picture(codec, consumed) == 1) {
                     return 1;
                 }
             }

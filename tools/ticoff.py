@@ -50,12 +50,12 @@ def read(path):
             word = struct.unpack_from("<I", blob, offset)[0]
             kind = KINDS[code] if code != 0x50 else NEAR[word >> 4 & 7]
             addend = field(kind, word, offset)
+            if kind == "high16":
+                addend = addend << 16 | extra
             if index >= symbols:
                 fixes.append(Reloc(offset, kind, "_", title, addend))
                 continue
             symbol, value, number = struct.unpack_from("<8sIh", data, symtab + 18 * index)
-            if kind == "high16":
-                addend = addend << 16 | extra
             local = names[number - 1] if number > 0 else None
             fixes.append(Reloc(offset, kind, name(symbol), local, addend))
         found.append(Section(title, size, blob, fixes))
@@ -94,8 +94,16 @@ def moved(section, size, address):
     return found
 
 
-def functions(path):
+def lines(path):
     for line in open(path):
         if line.strip() and not line.startswith("#"):
             address, size, source, section, *flags = line.split()
             yield int(address, 16), int(size, 16), source, section, flags
+
+
+def functions(path):
+    return [line for line in lines(path) if not line[3].startswith(".gap=")]
+
+
+def gaps(path, source):
+    return {section[len(".gap="):]: size for _, size, name, section, _ in lines(path) if name == source and section.startswith(".gap=")}

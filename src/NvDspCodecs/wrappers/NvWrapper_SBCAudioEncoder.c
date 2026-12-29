@@ -118,8 +118,8 @@ int sbcenc_setup(Codec *codec)
         encoder->channels = dynamic_params.numChannels;
         encoder->bits = dynamic_params.inputBitsPerSample;
         codec->unknown_384 = SYSTEM_CLOCK_RATE / (encoder->sample_rate * encoder->channels * (encoder->bits >> 3));
-        if (0 == fn_8077ae50(codec->unknown_392, codec->task.semaphore, task->free_commands, task->pending_commands)) {
-            fn_80774800(codec->unknown_392, 0);
+        if (0 == encoder_connect(codec->unknown_392, codec->task.semaphore, task->free_commands, task->pending_commands)) {
+            mixer_set_running(codec->unknown_392, 0);
             return 0;
         }
     } else {
@@ -145,7 +145,7 @@ int sbcenc_create(Codec *codec)
 #line 250
         assert(pSBCParams->max_speed != 0);
         encoder->max_speed_sbc = pSBCParams->max_speed;
-        fn_807749a8(codec->unknown_392, encoder->max_speed_sbc);
+        mixer_set_encoder_max_speed(codec->unknown_392, encoder->max_speed_sbc);
     }
     dynamic_params.size = sizeof(dynamic_params);
     status.size = sizeof(status);
@@ -172,7 +172,7 @@ int sbcenc_delete(Codec *codec)
     AudioEncoder *encoder = (AudioEncoder *)codec;
     IAUDENC_Obj *handle = encoder->handle;
 
-    fn_8077acec(codec->unknown_392);
+    encoder_disconnect(codec->unknown_392);
     nv_mem_free(heap_audio, task->commands, COMMANDS * sizeof(CodecCommand));
     MEM_free(0, task->pending_commands, sizeof(QUE_Elem));
     MEM_free(0, task->free_commands, sizeof(QUE_Elem));

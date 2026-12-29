@@ -191,7 +191,7 @@ extern unsigned heap_bitstream;
 
 extern void *nv_mem_calloc(int heap, unsigned size, unsigned align);
 extern int nv_mem_free(int heap, void *address, unsigned size);
-extern int MEM_free(int segment, void *address, unsigned size);
+extern int MEM_free(unsigned segment, void *address, unsigned size);
 extern void nv_cache_inv(void *address, unsigned size);
 extern void nv_cache_wbinv(void *address, unsigned size);
 extern void debug_status_update(CodecStatus *status);

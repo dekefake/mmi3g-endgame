@@ -50,20 +50,6 @@ typedef struct {
             if (*(ftl--)) break; \
     }
 
-#define bn_zero(a) \
-    { \
-        (a)->neg = 0; \
-        (a)->top = 0; \
-        (a)->d[0] = 0; \
-    }
-
-#define bn_ctx_end(ctx) \
-    { \
-        (ctx)->too_many = 0; \
-        (ctx)->depth--; \
-        (ctx)->tos = (ctx)->pos[(ctx)->depth]; \
-    }
-
 #define BN_is_zero(a) (((a)->top == 0) || (((a)->top == 1) && ((a)->d[0] == (BN_ULONG)0)))
 
 extern BN_CTX ctx_pool[2][BN_CTX_POOL];
@@ -109,6 +95,7 @@ extern int BN_mod_sqr(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *m, B
 extern int BN_mul(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *b, BN_CTX *ctx);
 extern void BN_clear(BIGNUM *a);
 extern int BN_reciprocal(int handle, BIGNUM *r, const BIGNUM *m, int len, BN_CTX *ctx);
+extern void BN_set_bit(BIGNUM *a, int n);
 extern int BN_sub_word(BIGNUM *a, BN_ULONG w);
 extern int BN_add_word(BIGNUM *a, BN_ULONG w);
 extern int BN_div_recp(int handle, BIGNUM *dv, BIGNUM *rem, const BIGNUM *m, BN_RECP_CTX *recp, BN_CTX *ctx);

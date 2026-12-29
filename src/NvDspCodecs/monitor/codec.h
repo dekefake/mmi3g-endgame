@@ -249,19 +249,19 @@ extern int transfer_channel_space_available(TransferChannel *channel, U32 *bytes
 extern int transfer_channel_request_untimed(TransferChannel *channel, U32 size);
 extern int transfer_channel_request_space(TransferChannel *channel, U32 size);
 
-extern int fn_80774800(AudioChannel *channel, int enable);
-extern void fn_80774bdc(void *to, const void *from, U32 samples, float step);
-extern int fn_80774d60(AudioChannel **channels, U32 id, U16 *count);
-extern int fn_80774f40(AudioChannel *channel, AudioBuffer *buffer);
-extern int fn_80774f60(AudioChannel *channel, AudioBuffer *buffer);
-extern int fn_80775094(AudioChannel **channels, U32 id, U16 *count);
-extern int fn_80779f48(AudioChannel **channels, U32 id, U16 *count);
-extern int fn_8077a100(AudioChannel *channel, AudioBuffer **buffer);
-extern int fn_8077a42c(AudioChannel *channel, AudioBuffer **buffer);
-extern void fn_8077a800(AudioChannel **channels, U32 count);
-extern void fn_8077a890(AudioChannel **channels, U32 count);
-extern int fn_8077acec(AudioChannel *channel);
-extern void fn_807996ac(void *input, U32 size, void *output, U32 *produced, SampleRateConverter *converter);
+extern int mixer_set_running(AudioChannel *channel, int enable);
+extern void mixer_scale_samples(void *to, const void *from, U32 samples, float step);
+extern int mixer_release_streams(AudioChannel **channels, U32 id, U16 *count);
+extern int mixer_queue_buffer(AudioChannel *channel, AudioBuffer *buffer);
+extern int mixer_put_buffer(AudioChannel *channel, AudioBuffer *buffer);
+extern int mixer_pause_streams(AudioChannel **channels, U32 id, U16 *count);
+extern int mixer_hold_streams(AudioChannel **channels, U32 id, U16 *count);
+extern int mixer_get_writable_buffer(AudioChannel *channel, AudioBuffer **buffer);
+extern int mixer_get_buffer(AudioChannel *channel, AudioBuffer **buffer);
+extern void mixer_clear_buffers(AudioChannel **channels, U32 count);
+extern void mixer_clear_all_but_first(AudioChannel **channels, U32 count);
+extern int encoder_disconnect(AudioChannel *channel);
+extern void src_process(void *input, U32 size, void *output, U32 *produced, SampleRateConverter *converter);
 
 extern int av_audio_flush(Codec *codec);
 extern int av_video_flush(Codec *codec);

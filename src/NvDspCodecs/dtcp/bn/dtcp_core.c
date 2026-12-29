@@ -522,7 +522,13 @@ int fn_8073b628(int handle, Exchange *exchange)
     return 8;
 }
 
-ASM_GAP(8073b650, 45)
+BN_ULONG *copy_words(BN_ULONG *to, const BN_ULONG *from, int n)
+{
+    _nassert(n >= 4);
+#pragma UNROLL(2)
+    while (n--) *to++ = *from++;
+    return to;
+}
 
 int fn_8073b708(int handle, Exchange *exchange)
 {
@@ -530,7 +536,20 @@ int fn_8073b708(int handle, Exchange *exchange)
     return 5;
 }
 
-ASM_GAP(8073b730, 76)
+void release_slot(int handle, BufferSlot *slot)
+{
+    int i;
+
+    for (i = 0; i < SLOTS; i++) {
+        if (slot == slots[handle] + i) {
+            slots[handle][i].buffer = &buffers[handle][i];
+            slots[handle][i].state = SLOT_FREE;
+            slots[handle][i].buffer->start = buffer_data[handle][i];
+            slots[handle][i].buffer->cur = buffer_data[handle][i];
+            return;
+        }
+    }
+}
 
 void reset_exchange(int handle, Exchange *exchange)
 {
@@ -553,35 +572,48 @@ void reset_exchange(int handle, Exchange *exchange)
     exchange->slot = 0;
 }
 
-#include "sha1.c"
+void bn_add_words_16(BN_ULONG *r, const BN_ULONG *a, const BN_ULONG *b, unsigned int n)
+{
+    unsigned int carry = 0;
+    unsigned int low, high;
+    int i;
 
-ASM_GAP(8073be38, 47)
+    a += n;
+    b += n;
+    r += n;
+    for (i = n; i > 0; i--) {
+        BN_ULONG x = *--a;
+        BN_ULONG y = *--b;
+        low = LBITS(x) + LBITS(y) + carry;
+        high = HBITS(x) + HBITS(y) + HBITS(low);
+        carry = high >> 16;
+        *--r = L2HBITS(high) | LBITS(low);
+    }
+}
 
 int fn_8073bef8(void)
 {
     return 1;
 }
 
-ASM_GAP(8073bf00, 44)
-
-static inline int compare(int a, int b)
+void fn_8073bf00(int handle, unsigned int index, unsigned int version, unsigned int *out)
 {
-    if (a > b) return 1;
-    if (b > a) return -1;
-    return 0;
-}
+    unsigned int generation = version >> 16;
+    unsigned int number = (version >> 8) & 0xf;
+    int newer;
 
-int compare_ids(DeviceId a, DeviceId b)
-{
-    switch (compare(a.w[0], b.w[0])) {
-    case -1: return -1;
-    case 0:
-        switch (compare(a.w[1], b.w[1])) {
-        case 0: return 0;
-        case 1: return 1;
-        default: return -1;
+    if (var_80814dc8[handle] > generation) newer = 1;
+    else if (var_80814dc8[handle] == generation && var_80814dd8[handle] > number && index > number) newer = 1;
+    else newer = 0;
+    if (newer == 1) {
+        if (index < var_80814dd8[handle]) {
+            if (index == 0) *out = 128;
+            else *out = 0;
+        } else {
+            *out = *revocation_lists[handle];
         }
-    default: return 1;
+    } else {
+        *out = 0;
     }
 }
 
@@ -592,7 +624,22 @@ void xor_words_3(BN_ULONG *r, const BN_ULONG *a, const BN_ULONG *b)
     r[2] = a[2] ^ b[2];
 }
 
-ASM_GAP(8073c0ac, 92)
+void insert_bytes(BN_ULONG *to, const BN_ULONG *from, int n, int bytes)
+{
+    BN_ULONG masks[4];
+    int right = bytes * 8;
+    int left = 32 - right;
+    BN_ULONG rest;
+    int i;
+
+    memcpy(masks, dtcp_top_byte_masks, sizeof(masks));
+    rest = *to & masks[bytes];
+    for (i = 0; i < n; i++) {
+        *to++ = rest | (*from >> right);
+        rest = *from++ << left;
+    }
+    *to = rest;
+}
 
 int fn_8073c220(int handle, Exchange *exchange)
 {
@@ -984,7 +1031,117 @@ void BN_rshift(BIGNUM *r, const BIGNUM *a, unsigned int n)
     bn_fix_top(r);
 }
 
-ASM_GAP(8073d400, 1240)
+int BN_div(int handle, BIGNUM *dv, BIGNUM *rm, const BIGNUM *num, const BIGNUM *divisor, BN_CTX *ctx)
+{
+    int norm_shift, i, j, loop;
+    BIGNUM *tmp, wnum, *snum, *sdiv, *res;
+    BN_ULONG *resp, *wnump;
+    BN_ULONG d0, d1;
+    int num_n, div_n;
+
+    if (BN_is_zero(divisor)) {
+        err_put(handle, 3, 303, 363, 0, 0);
+        return 0;
+    }
+    if (BN_ucmp(num, divisor) < 0) {
+        if (rm != 0) BN_copy(rm, num);
+        if (dv != 0) BN_zero(dv);
+        return 1;
+    }
+    BN_CTX_start(ctx);
+    tmp = BN_CTX_get(handle, ctx);
+    snum = BN_CTX_get(handle, ctx);
+    sdiv = BN_CTX_get(handle, ctx);
+    if (dv == 0) res = BN_CTX_get(handle, ctx);
+    else res = dv;
+    if (sdiv == 0 || res == 0) goto err;
+    tmp->neg = 0;
+    norm_shift = BN_BITS2 - ((BN_num_bits(divisor)) % BN_BITS2);
+    BN_lshift(sdiv, divisor, norm_shift);
+    sdiv->neg = 0;
+    norm_shift += BN_BITS2;
+    BN_lshift(snum, num, norm_shift);
+    snum->neg = 0;
+    div_n = sdiv->top;
+    num_n = snum->top;
+    loop = num_n - div_n;
+    BN_init(&wnum);
+    wnum.d = &(snum->d[loop]);
+    wnum.top = div_n;
+    wnum.dmax = snum->dmax + 1;
+    d0 = sdiv->d[div_n - 1];
+    d1 = (div_n == 1) ? 0 : sdiv->d[div_n - 2];
+    wnump = &(snum->d[num_n - 1]);
+    res->neg = (num->neg ^ divisor->neg);
+    res->top = loop;
+    resp = &(res->d[loop - 1]);
+    if (BN_ucmp(&wnum, sdiv) >= 0) {
+        BN_usub_in_place(&wnum, sdiv);
+        *resp = 1;
+        res->d[res->top - 1] = 1;
+    } else {
+        res->top--;
+    }
+    if (res->top == 0) res->neg = 0;
+    resp--;
+    for (i = 0; i < loop - 1; i++) {
+        BN_ULONG q, l0;
+        BN_ULONG n0, n1, rem = 0;
+
+        n0 = wnump[0];
+        n1 = wnump[-1];
+        if (n0 == d0) {
+            q = BN_MASK2;
+        } else {
+            BN_ULONG t2l, t2h, ql, qh;
+
+            q = bn_div_words(n0, n1, d0);
+            rem = (n1 - d0 * q) & BN_MASK2;
+            t2l = LBITS(d1);
+            t2h = HBITS(d1);
+            ql = LBITS(q);
+            qh = HBITS(q);
+            mul64(t2l, t2h, ql, qh);
+            for (;;) {
+                if ((t2h < rem) || ((t2h == rem) && (t2l <= wnump[-2]))) break;
+                q--;
+                rem += d0;
+                if (rem < d0) break;
+                if (t2l < d1) t2h--;
+                t2l -= d1;
+            }
+        }
+        l0 = bn_mul_words(tmp->d, sdiv->d, div_n, q);
+        tmp->d[div_n] = l0;
+        wnum.d--;
+        wnum.top++;
+        for (j = div_n + 1; j > 0; j--)
+            if (tmp->d[j - 1]) break;
+        tmp->top = j;
+        j = wnum.top;
+        BN_sub(&wnum, &wnum, tmp);
+        snum->top = snum->top + wnum.top - j;
+        if (wnum.neg != 0) {
+            q--;
+            j = wnum.top;
+            BN_add(&wnum, &wnum, sdiv);
+            snum->top += wnum.top - j;
+        }
+        *(resp--) = q;
+        wnump--;
+    }
+    if (rm != 0) {
+        int neg = rm->neg;
+        BN_rshift(rm, snum, norm_shift);
+        if (!BN_is_zero(rm)) rm->neg = neg;
+    }
+    if (rm != 0 && rm->top > 0) rm->neg = num->neg;
+    BN_CTX_end(ctx);
+    return 1;
+err:
+    BN_CTX_end(ctx);
+    return 0;
+}
 
 BufferSlot *allocate_slot(int handle)
 {
@@ -1065,7 +1222,7 @@ int BN_sqr(int handle, BIGNUM *r, const BIGNUM *a, BN_CTX *ctx)
     if (rr != r) BN_copy(r, rr);
     ret = 1;
 err:
-    bn_ctx_end(ctx);
+    BN_CTX_end(ctx);
     return ret;
 }
 
@@ -1075,7 +1232,18 @@ int BN_mod_sqr(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *m, BN_CTX *
     return BN_div(handle, 0, r, r, m, ctx);
 }
 
-ASM_GAP(8073ebc4, 206)
+void BN_mul_word(BIGNUM *a, BN_ULONG w)
+{
+    BN_ULONG ll;
+
+    if (a->top) {
+        if (w == 0) BN_zero(a);
+        else {
+            ll = bn_mul_words(a->d, a->d, a->top, w);
+            if (ll) a->d[a->top++] = ll;
+        }
+    }
+}
 
 int BN_mul(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *b, BN_CTX *ctx)
 {
@@ -1086,7 +1254,7 @@ int BN_mul(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *b, BN_CTX *ctx)
     al = a->top;
     bl = b->top;
     if ((al == 0) || (bl == 0)) {
-        bn_zero(r);
+        BN_zero(r);
         return 1;
     }
     top = al + bl;
@@ -1110,7 +1278,7 @@ end:
     if (r != rr) BN_copy(r, rr);
     ret = 1;
 err:
-    bn_ctx_end(ctx);
+    BN_CTX_end(ctx);
     return ret;
 }
 
@@ -1121,7 +1289,35 @@ void BN_clear(BIGNUM *a)
     a->neg = 0;
 }
 
-ASM_GAP(8073f1b8, 121)
+void BN_set_bit(BIGNUM *a, int n)
+{
+    int i, j, k;
+
+    i = n / BN_BITS2;
+    j = n % BN_BITS2;
+    if (a->top <= i) {
+        for (k = a->top; k < i + 1; k++) a->d[k] = 0;
+        a->top = i + 1;
+    }
+    a->d[i] |= (((BN_ULONG)1) << j);
+}
+
+int BN_reciprocal(int handle, BIGNUM *r, const BIGNUM *m, int len, BN_CTX *ctx)
+{
+    int ret = -1;
+    BIGNUM *t;
+
+    BN_CTX_start(ctx);
+    if ((t = BN_CTX_get(handle, ctx)) == 0) goto err;
+    BN_clear(t);
+    BN_zero(t);
+    BN_set_bit(t, len);
+    if (!BN_div(handle, r, 0, t, m, ctx)) goto err;
+    ret = len;
+err:
+    BN_CTX_end(ctx);
+    return ret;
+}
 
 int BN_sub_word(BIGNUM *a, BN_ULONG w)
 {
@@ -1200,9 +1396,9 @@ int BN_div_recp(int handle, BIGNUM *dv, BIGNUM *rem, const BIGNUM *m, BN_RECP_CT
     if (b == 0 || d == 0 || r == 0) goto err;
 
     if (BN_ucmp(m, &(recp->N)) < 0) {
-        bn_zero(d);
+        BN_zero(d);
         BN_copy(r, m);
-        bn_ctx_end(ctx);
+        BN_CTX_end(ctx);
         return 1;
     }
 
@@ -1234,7 +1430,7 @@ int BN_div_recp(int handle, BIGNUM *dv, BIGNUM *rem, const BIGNUM *m, BN_RECP_CT
     d->neg = m->neg ^ recp->N.neg;
     ret = 1;
 err:
-    bn_ctx_end(ctx);
+    BN_CTX_end(ctx);
     return ret;
 }
 
@@ -1258,6 +1454,12 @@ int BN_mod_mul_reciprocal(int handle, BIGNUM *r, const BIGNUM *x, const BIGNUM *
     }
     ret = BN_div_recp(handle, 0, r, ca, recp, ctx);
 err:
-    bn_ctx_end(ctx);
+    BN_CTX_end(ctx);
     return ret;
+}
+
+int BN_mod_add(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *b, const BIGNUM *m, BN_CTX *ctx)
+{
+    BN_add(r, a, b);
+    return fn_80741da4(handle, r, r, m, ctx);
 }
