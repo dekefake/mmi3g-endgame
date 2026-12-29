@@ -35,6 +35,11 @@
 808ac700 40 src/NvDspCodecs/vc1/subblkpat_high_rate_vlc.c
 808ac740 20 src/NvDspCodecs/vc1/subblkpat_med_rate_vlc.c
 808ac760 20 src/NvDspCodecs/vc1/subblkpat_low_rate_vlc.c
+808bf238 120 src/NvDspCodecs/vc1/dc_vlc_descs.c
+808bf358 d48 src/NvDspCodecs/vc1/dc_low_motion_chroma_vlc.c
+808c00a0 aa8 src/NvDspCodecs/vc1/dc_low_motion_luma_vlc.c
+808c0b48 1748 src/NvDspCodecs/vc1/dc_high_motion_luma_vlc.c
+808c2290 1128 src/NvDspCodecs/vc1/dc_high_motion_chroma_vlc.c
 809cbe98 40 src/NvDspCodecs/mpeg2/default_intra_matrix.c
 809cbf20 40 src/NvDspCodecs/mpeg2/zigzag_scan.c
 809d4af8 10 src/NvDspCodecs/h264/zigzag_scan_4x4.c

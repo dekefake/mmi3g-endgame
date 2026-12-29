@@ -6,3 +6,7 @@
 808ac1d0 mvdiff_vlc_tab1_stages
 808ac360 mvdiff_vlc_tab2_stages
 808ac698 mvdiff_vlc_tab3_stages
+808c0070 dc_low_motion_chroma_vlc_stages
+808c0b10 dc_low_motion_luma_vlc_stages
+808c2258 dc_high_motion_luma_vlc_stages
+808c3390 dc_high_motion_chroma_vlc_stages
