@@ -4,7 +4,7 @@ void ec_point_set_affine(ECPoint *r, const ECAffinePoint *a)
 {
     BN_copy(r->x, a->x);
     BN_copy(r->y, a->y);
-    BN_set_word(r->z, 1);
+    bn_set_word(r->z, 1);
 }
 
 BN_ULONG BN_mod_word(const BIGNUM *a, BN_ULONG w)
@@ -19,15 +19,16 @@ BN_ULONG BN_mod_word(const BIGNUM *a, BN_ULONG w)
     return ret;
 }
 
-int ec_mul(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *a, BN_CTX *point_ctx)
+int ec_mul(unsigned int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *a, BN_CTX *point_ctx)
 {
-    signed char naf[161] = {0};
+    signed char naf[161];
     BN_CTX *ctx;
     BIGNUM *n;
     ECPoint neg, sum, pos;
     int i = 0;
     int ret = 1;
 
+    memcpy(naf, var_80859810, sizeof(naf));
     ctx = BN_CTX_new(handle);
     if (ctx == 0) {
         err_put(handle, 6, 611, 661, 0, 0);
@@ -47,8 +48,8 @@ int ec_mul(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *a
     pos.z = BN_CTX_get(handle, ctx);
     if (pos.z == 0) {
         err_put(handle, 6, 611, 662, 0, 0);
-        BN_CTX_end(ctx);
-        BN_CTX_free(ctx);
+        bn_ctx_end(ctx);
+        bn_ctx_free(ctx);
         return 0;
     }
     ec_point_set_affine(&neg, a);
@@ -78,8 +79,8 @@ int ec_mul(int handle, ECAffinePoint *r, const BIGNUM *k, const ECAffinePoint *a
         }
     }
     if (ret) ret = ec_point_to_affine(handle, r, &sum, ctx);
-    BN_CTX_end(ctx);
-    BN_CTX_free(ctx);
+    bn_ctx_end(ctx);
+    bn_ctx_free(ctx);
     return ret;
 }
 
@@ -89,7 +90,7 @@ int ec_affine_is_infinity(const ECAffinePoint *a)
     return 0;
 }
 
-int ec_affine_add(int handle, ECAffinePoint *r, const ECAffinePoint *a, const ECAffinePoint *b, BN_CTX *ctx)
+int ec_affine_add(unsigned int handle, ECAffinePoint *r, const ECAffinePoint *a, const ECAffinePoint *b, BN_CTX *ctx)
 {
     BIGNUM *t1, *t2, *t3, *t4, *t5;
     int ret = 0;
@@ -112,7 +113,7 @@ int ec_affine_add(int handle, ECAffinePoint *r, const ECAffinePoint *a, const EC
     t4 = BN_CTX_get(handle, ctx);
     t5 = BN_CTX_get(handle, ctx);
     if (t5 == 0) {
-        BN_CTX_end(ctx);
+        bn_ctx_end(ctx);
         return 0;
     }
     BN_mod_sub(handle, t4, b->y, a->y, curves[handle].p, ctx);
@@ -128,7 +129,7 @@ int ec_affine_add(int handle, ECAffinePoint *r, const ECAffinePoint *a, const EC
     BN_copy(r->x, t2);
     BN_copy(r->y, t3);
 err:
-    BN_CTX_end(ctx);
+    bn_ctx_end(ctx);
     return ret;
 }
 

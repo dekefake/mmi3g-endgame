@@ -12,6 +12,8 @@ typedef struct {
 
 #define BN_CTX_NUM 32
 #define BN_CTX_NUM_POS 12
+#define BN_CTX_POOL 16
+#define BN_CTX_FREE 0x8000
 
 typedef struct {
     int tos;
@@ -48,6 +50,8 @@ typedef struct {
             if (*(ftl--)) break; \
     }
 
+#define BN_is_zero(a) (((a)->top == 0) || (((a)->top == 1) && ((a)->d[0] == (BN_ULONG)0)))
+
 #define bn_zero(a) \
     { \
         (a)->neg = 0; \
@@ -62,7 +66,7 @@ typedef struct {
         (ctx)->tos = (ctx)->pos[(ctx)->depth]; \
     }
 
-#define BN_is_zero(a) (((a)->top == 0) || (((a)->top == 1) && ((a)->d[0] == (BN_ULONG)0)))
+extern BN_CTX ctx_pool[2][BN_CTX_POOL];
 
 extern BN_ULONG bn_sub_words(BN_ULONG *r, const BN_ULONG *a, const BN_ULONG *b, unsigned int n);
 extern void bn_sqr_words(BN_ULONG *r, const BN_ULONG *a, int n);
@@ -80,12 +84,13 @@ extern void BN_usub(BIGNUM *r, const BIGNUM *a, const BIGNUM *b);
 extern void BN_uadd(BIGNUM *r, const BIGNUM *a, const BIGNUM *b);
 extern void BN_sub(BIGNUM *r, const BIGNUM *a, const BIGNUM *b);
 extern void BN_add(BIGNUM *r, const BIGNUM *a, const BIGNUM *b);
+extern BN_CTX *BN_CTX_new(unsigned int handle);
 extern void BN_CTX_start(BN_CTX *ctx);
-extern BIGNUM *BN_CTX_get(int handle, BN_CTX *ctx);
-extern int BN_CTX_get_pair(int handle, BIGNUM **pair, BN_CTX *ctx);
+extern BIGNUM *BN_CTX_get(unsigned int handle, BN_CTX *ctx);
+extern int BN_CTX_get_pair(unsigned int handle, BIGNUM **pair, BN_CTX *ctx);
 extern void BN_CTX_end(BN_CTX *ctx);
 extern BIGNUM *BN_bin2bn(const unsigned char *s, int len, BIGNUM *ret);
-extern void bn_from_words_5(const BN_ULONG *w, BIGNUM *r);
+extern BIGNUM *bn_from_words_5(const BN_ULONG *w, BIGNUM *r);
 extern void BN_zero(BIGNUM *a);
 extern void BN_set_word(BIGNUM *a, BN_ULONG w);
 extern void BN_copy(BIGNUM *a, const BIGNUM *b);
@@ -93,19 +98,21 @@ extern int BN_cmp(const BIGNUM *a, const BIGNUM *b);
 extern int BN_num_bits(const BIGNUM *a);
 extern void BN_init(BIGNUM *a);
 extern void BN_usub_in_place(BIGNUM *r, const BIGNUM *b);
+extern void BN_lshift(BIGNUM *r, const BIGNUM *a, unsigned int n);
 extern void BN_rshift(BIGNUM *r, const BIGNUM *a, unsigned int n);
 extern void BN_rshift_in_place(BIGNUM *r, unsigned int n);
-extern int BN_div(int handle, BIGNUM *dv, BIGNUM *rm, const BIGNUM *num, const BIGNUM *divisor, BN_CTX *ctx);
+extern int BN_div(unsigned int handle, BIGNUM *dv, BIGNUM *rm, const BIGNUM *num, const BIGNUM *divisor, BN_CTX *ctx);
 extern int BN_is_bit_set(const BIGNUM *a, unsigned int n);
 extern int bn_comb_index(int n, const BIGNUM *a);
-extern int BN_sqr(int handle, BIGNUM *r, const BIGNUM *a, BN_CTX *ctx);
-extern int BN_mod_sqr(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *m, BN_CTX *ctx);
-extern int BN_mul(int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *b, BN_CTX *ctx);
+extern int BN_sqr(unsigned int handle, BIGNUM *r, const BIGNUM *a, BN_CTX *ctx);
+extern int BN_mod_sqr(unsigned int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *m, BN_CTX *ctx);
+extern int BN_mul(unsigned int handle, BIGNUM *r, const BIGNUM *a, const BIGNUM *b, BN_CTX *ctx);
 extern void BN_clear(BIGNUM *a);
-extern int BN_reciprocal(int handle, BIGNUM *r, const BIGNUM *m, int len, BN_CTX *ctx);
+extern int BN_reciprocal(unsigned int handle, BIGNUM *r, const BIGNUM *m, int len, BN_CTX *ctx);
+extern void BN_set_bit(BIGNUM *a, int n);
 extern int BN_sub_word(BIGNUM *a, BN_ULONG w);
 extern int BN_add_word(BIGNUM *a, BN_ULONG w);
-extern int BN_div_recp(int handle, BIGNUM *dv, BIGNUM *rem, const BIGNUM *m, BN_RECP_CTX *recp, BN_CTX *ctx);
-extern int BN_mod_mul_reciprocal(int handle, BIGNUM *r, const BIGNUM *x, const BIGNUM *y, BN_RECP_CTX *recp, BN_CTX *ctx);
+extern int BN_div_recp(unsigned int handle, BIGNUM *dv, BIGNUM *rem, const BIGNUM *m, BN_RECP_CTX *recp, BN_CTX *ctx);
+extern int BN_mod_mul_reciprocal(unsigned int handle, BIGNUM *r, const BIGNUM *x, const BIGNUM *y, BN_RECP_CTX *recp, BN_CTX *ctx);
 
 #endif
