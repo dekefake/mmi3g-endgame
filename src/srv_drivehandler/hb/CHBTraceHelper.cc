@@ -385,3 +385,8 @@ void CHBTracer::setArguments(int count, const char *const *arguments, int keep)
         m_arguments.squeeze();
     }
 }
+
+int CHBTraceVersion::isSet() const
+{
+    return m_major || m_minor;
+}

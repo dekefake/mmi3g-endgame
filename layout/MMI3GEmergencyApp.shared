@@ -5308,6 +5308,8 @@ source src/srv_drivehandler/globalAccessors.cc
 defines 0804383c 08047b8c 0805f040 0805bddc 08049bec 0805b9e4 08060b5c 080693a0 0807130c 08063884
 source src/srv_drivehandler/hb/CHBAbort.cc
 defines 080552b0
+source src/srv_drivehandler/hb/CHBAppExceptionHandler.cc
+defines 080486bc 08048740 08048790 080487e0
 source src/srv_drivehandler/hb/CHBApplication.cc
 defines 0805b420
 source src/srv_drivehandler/hb/CHBApplicationControllerSP.cc
@@ -5333,7 +5335,7 @@ defines 08056e10
 source src/srv_drivehandler/hb/CHBConnectionSend.cc
 defines 0805755c
 source src/srv_drivehandler/hb/CHBCpuLoad.cc
-defines 080579fc 08057b4c 08057ca8 08057e7c 080581f4 0805a7f4 0805a84c 0805a938 0805ad2c
+defines 080579fc 08057b4c 08057ca8 08057e7c 080581f4 0805a7f4 0805a84c 0805a938 0805ad2c 080579bc 08058084
 source src/srv_drivehandler/hb/CHBCpuLoadReport.cc
 defines 08045f5c 08046028
 source src/srv_drivehandler/hb/CHBDispatcher.cc
@@ -5359,7 +5361,7 @@ defines 080568f8
 source src/srv_drivehandler/hb/CHBIODeviceStream.cc
 defines 080537f0 08053898
 source src/srv_drivehandler/hb/CHBInterfaceWatchList.cc
-defines 0804a3c8 0804a470 0804a50c 0804a708 0804a81c 0804a8c4
+defines 0804a3c8 0804a470 0804a50c 0804a708 0804a81c 0804a8c4 0804a6d8
 source src/srv_drivehandler/hb/CHBInterfaceWatchOrder.cc
 defines 08049e18 08049e48 08049e78 08049e98
 source src/srv_drivehandler/hb/CHBListMembers.cc
@@ -5381,7 +5383,8 @@ defines 080721f4
 source src/srv_drivehandler/hb/CHBProxyBaseState.cc
 defines 08071bd8
 source src/srv_drivehandler/hb/CHBProxyMux.cc
-defines 0804aeb0 0804af60 0804b22c 0804b2ac 0804b3c8 0804b544 0804b698 0804b824 0804b8ec 0804bc50 0804bdd8
+defines 0804aeb0 0804af60 0804b22c 0804b2ac 0804b3c8 0804b544 0804b698 0804b824 0804b8ec 0804bc50 0804bdd8 0804adf8
+defines 0804b4a0 0804b764
 source src/srv_drivehandler/hb/CHBProxyRequest.cc
 defines 08071e90
 source src/srv_drivehandler/hb/CHBProxyStatus.cc
@@ -5439,7 +5442,7 @@ defines 0804e144 0804e530 0804e898 0804e970 _ZN14CHBEventThreadD0Ev
 source src/srv_drivehandler/hb/CHBThreadDispatcher_ctor.cc
 defines 0804e088
 source src/srv_drivehandler/hb/CHBThreadInfoVector.cc
-defines 080589ec 08058a78 08058ab4
+defines 080589ec 08058a78 08058ab4 08058bac
 source src/srv_drivehandler/hb/CHBThreadManager.cc
 defines 0805e8d8 0805e93c
 source src/srv_drivehandler/hb/CHBThreadOptions.cc
@@ -5451,7 +5454,7 @@ defines 0805cfec 0805d16c 0805d1b0 0805f244 0805f280 0805f2c0 0805f32c 08056080 
 source src/srv_drivehandler/hb/CHBTimerRearm.cc
 defines 0805d270 0805f4ac
 source src/srv_drivehandler/hb/CHBTimerServer.cc
-defines 08048278 08048438
+defines 08048278 08048438 08048380 08048320
 source src/srv_drivehandler/hb/CHBTimerServerStatus.cc
 defines 080484c4
 source src/srv_drivehandler/hb/CHBTimerUsage.cc
@@ -5459,15 +5462,15 @@ defines 0805f768
 source src/srv_drivehandler/hb/CHBTrace.cc
 defines 08050acc
 source src/srv_drivehandler/hb/CHBTraceChannel.cc
-defines 08048cbc 08048df8 08048eb0 08048f58
+defines 08048cbc 08048df8 08048eb0 08048f58 08048af0
 source src/srv_drivehandler/hb/CHBTraceCommand.cc
-defines 08052520 08052fb0 0805309c 080533e4
+defines 08052520 08052fb0 0805309c 080533e4 08053108
 source src/srv_drivehandler/hb/CHBTraceCommandParameters.cc
 defines 08052e64 08052e78 08052e98 08053128 080531f4 08053324 080534e8 08052648 080526dc 08052a98
 source src/srv_drivehandler/hb/CHBTraceDump.cc
 defines 08050c70
 source src/srv_drivehandler/hb/CHBTraceHelper.cc
-defines 08050f36 08051230 080512ac 08051774 08051b90 08051d14 08051f20 08052204
+defines 08050f36 08051230 080512ac 08051774 08051b90 08051d14 08051f20 08052204 08050f14
 source src/srv_drivehandler/hb/CHBTraceRequest.cc
 defines 08052468
 source src/srv_drivehandler/hb/CHBTraceRequestHandler.cc
@@ -5499,7 +5502,7 @@ defines 080591cc 08059248 080592b8 08059328 08059380 080593d8 080594bc
 source src/srv_drivehandler/hb/HBKernelTrace.cc
 defines 080561bc 08056248 08056328
 source src/srv_drivehandler/hb/HBSingleProcess.cc
-defines 08044ad8
+defines 08044ad8 080449a0 080449f0 08044a40
 source src/srv_drivehandler/hb/HBTermination.cc
 defines 080587d4 _Z17hbTerminateByExitv
 source src/srv_drivehandler/hb/HBTimerClient.cc
@@ -5552,6 +5555,8 @@ source src/srv_drivehandler/hb/hbListReserveInst.cc
 defines 08046d5c 08057c34 0805aa18 08052824 0806b844
 source src/srv_drivehandler/hb/hbListReserveInst3.cc
 defines 080472a8 08049574 0804fa2c
+source src/srv_drivehandler/hb/hbLogError.cc
+defines 080564c0
 source src/srv_drivehandler/hb/hbMessageHook.cc
 defines 0805bf90
 source src/srv_drivehandler/hb/hbOpenTracePersistence.cc
@@ -5618,16 +5623,16 @@ defines 080717ec 08071830 08071884 08071d40 0805b188 08050cf8
 source src/srv_drivehandler/liftedGoto.cc
 defines 0805139c 080516ec 08071f08
 source src/srv_drivehandler/liftedTwins.cc
-defines 080449a0 080449f0 08044a40 08047254 08048380 080486bc 08048740 08048790 080487e0 0805b578 0804992c 080499f8
-defines 0804adf8 0804b4a0 0804b764 0804c3c0 0804c9fc 0804cb4c 0804d598 0804d8bc 0805bff8 0805ccc8 0805cce8 0804ea34
+defines 08047254 0805b578 0804992c 080499f8
+defines 0804c3c0 0804c9fc 0804cb4c 0804d598 0804d8bc 0805bff8 0805ccc8 0805cce8 0804ea34
 defines 0804eaf4 0804eb1a 0804edec 0804f1da 0805cfa4 0805cfc8 0805d044 0805d06c 0805d13c 08055210 080563ac 080563dc
-defines 0805640c 080564c0 080575bc 080576f0 080579bc 08058084 08058bac 08058c34 08059614 0805979c 08059848 0805a010
-defines 080568d4 0805e76c 0805e8b0 08053a58 08048aa0 08048af0 08050f14 08052c78 08053108 0805d58c 08052554 0805fce0
-defines 08062524 080708c8 08062f90 0806ded4 0806df3c 0806df8c 0806dfd0 0804a6d8 08071cc8 08072404 08072644 08073124
+defines 0805640c 080575bc 080576f0 08058c34 08059614 0805979c 08059848 0805a010
+defines 080568d4 0805e76c 0805e8b0 08053a58 08048aa0 08052c78 0805d58c 08052554 0805fce0
+defines 08062524 080708c8 08062f90 0806ded4 0806df3c 0806df8c 0806dfd0 08071cc8 08072404 08072644 08073124
 source src/srv_drivehandler/liftedTwinsC.c
 defines 08047160
 source src/srv_drivehandler/liftedTwinsNosib.cc
-defines 08046ea0 08048320 0805eebc
+defines 08046ea0 0805eebc
 source src/srv_drivehandler/memberDtors.cc
 defines 080479ec 08047a1c 0805ef5c 0805ef8c 0805f420 0805f580 0805f5b0 080740dc 08074130 08074160 080659b8 08066864
 defines 08066894 08068fcc 08066344 08066624 08063be8 08063c18
