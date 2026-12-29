@@ -596,11 +596,7 @@
 80946b20 c8 src/NvDspCodecs/aac/aac_get_bits.c .text 4.32 -o2 -ml3 -mt
 809859f4 18 src/NvDspCodecs/aac/aac_state.c .text 4.32 -o2 -ml3 -mt -ms2
 80986688 20 src/NvDspCodecs/aac/aac_state_size.c .text 4.32 -o2 -ml3 -mt -ms2
-809866c0 1a4 src/NvDspCodecs/aac/aac_overlap.c .gap=_aac_overlap_short_to_long 4.32 -o2 -ml3 -mt -ms2
-80986864 a4 src/NvDspCodecs/aac/aac_overlap.c .text=_aac_overlap_short_first_half 4.32 -o2 -ml3 -mt -ms2
-80986908 a4 src/NvDspCodecs/aac/aac_overlap.c .text=_aac_overlap_short_second_half 4.32 -o2 -ml3 -mt -ms2
-809869ac 3b8 src/NvDspCodecs/aac/aac_overlap.c .gap=_aac_overlap_long_to_eight_short 4.32 -o2 -ml3 -mt -ms2
-80986d64 18c src/NvDspCodecs/aac/aac_overlap.c .gap=_aac_overlap_long_to_stop 4.32 -o2 -ml3 -mt -ms2
+809866c0 830 src/NvDspCodecs/aac/aac_overlap.c .text 4.32 -o2 -ml3 -mt -ms2
 80986ef0 29c src/NvDspCodecs/aac/aac_channel_stream.c .text 4.32 -o2 -ml3 -mt -ms2
 80987b80 70 src/NvDspCodecs/aac/aac_interface.c .text=_aac_version 4.32 -o2 -ml3 -mt -ms2
 80987bf0 40 src/NvDspCodecs/aac/aac_interface.c .text=_aac_attach_tables 4.32 -o2 -ml3 -mt -ms2

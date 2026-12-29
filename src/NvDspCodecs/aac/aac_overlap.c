@@ -16,18 +16,18 @@ void aac_overlap_short_to_long(const int *spectrum, const short *overlap, short 
 
     for (i = 0; i < 448; i++) {
         a = multiply(spectrum[512 + i], window[i]);
-        b = multiply(_ssub(0, spectrum[959 - i]), window[576 + i]);
         a = _sadd(_sshvl(a, shift), overlap[i] << 16);
-        b = _sshvl(b, shift);
         out[i * stride] = _sadd(_sshl(a, 1), 0x8000) >> 16;
+        b = multiply(_ssub(0, spectrum[959 - i]), window[576 + i]);
+        b = _sshvl(b, shift);
         out[(576 + i) * stride] = _sadd(_sshl(b, 1), 0x8000) >> 16;
     }
     for (i = 0; i < 64; i++) {
         a = multiply(spectrum[960 + i], window[448 + i]);
-        b = multiply(_ssub(0, spectrum[1023 - i]), window[512 + i]);
-        a = _ssub(_sshvl(a, shift), _smpy(previous[127 - i], overlap[511 - i]));
-        b = _ssub(_sshvl(b, shift), _smpy(previous[63 - i], overlap[448 + i]));
+        a = _ssub(_sshvl(a, shift), _smpy(overlap[511 - i], previous[127 - i]));
         out[(448 + i) * stride] = _sadd(_sshl(a, 1), 0x8000) >> 16;
+        b = multiply(_ssub(0, spectrum[1023 - i]), window[512 + i]);
+        b = _ssub(_sshvl(b, shift), _smpy(overlap[448 + i], previous[63 - i]));
         out[(512 + i) * stride] = _sadd(_sshl(b, 1), 0x8000) >> 16;
     }
 }
@@ -116,10 +116,10 @@ void aac_overlap_long_to_stop(const int *spectrum, const short *overlap, short *
     }
     for (i = 0; i < 64; i++) {
         a = multiply(spectrum[960 + i], window[i]);
-        b = multiply(_ssub(0, spectrum[1023 - i]), window[64 + i]);
-        a = _ssub(_sshvl(a, shift), _smpy(previous[575 - i], overlap[63 - i]));
-        b = _ssub(_sshvl(b, shift), _smpy(previous[511 - i], overlap[i]));
+        a = _ssub(_sshvl(a, shift), _smpy(overlap[63 - i], previous[575 - i]));
         out[(448 + i) * stride] = _sadd(_sshl(a, 1), 0x8000) >> 16;
+        b = multiply(_ssub(0, spectrum[1023 - i]), window[64 + i]);
+        b = _ssub(_sshvl(b, shift), _smpy(overlap[i], previous[511 - i]));
         out[(512 + i) * stride] = _sadd(_sshl(b, 1), 0x8000) >> 16;
     }
 }
