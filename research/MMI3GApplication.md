@@ -3132,7 +3132,6 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 
 - Same code, other registers, or an address kept instead of recomputed: `0836dc48`, `0922d144`.
 - Instruction order only: `08b1c34c`, `08c034a4`, `08a7bb58`.
-- The firmware walks a pointer where ours recomputes it or uses an offset: `089f758c`, `0936623c`, `0936b02e`, `08ddacd0`.
 - Unused second object slot: `081553e0`, `08de27d8`.
 - `08bbae64`: the end of the loop is merged differently. `082cc424` (static array initialiser): not tried.
 
