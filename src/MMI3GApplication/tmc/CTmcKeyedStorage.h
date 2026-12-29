@@ -79,11 +79,24 @@ public:
     int operator<(const CTmcAreaKey &other) const __asm__("FUN_080fae0c");
 };
 
-template <class Key> class CTmcOrderedKeyList {
+#ifndef CHBLIST_H
+template <class T> class CHBList {
+public:
+    ~CHBList();
+
+protected:
+    int m_count;
+    int m_capacity;
+    T *m_data;
+    int m_growth;
+};
+#endif
+
+template <class Key> class CTmcOrderedKeyList : public CHBList<Key *> {
 public:
     CTmcOrderedKeyList(int ordered);
     ~CTmcOrderedKeyList();
-    int count() const { return m_count; }
+    int count() const { return this->m_count; }
     Key *&slot(int i);
     Key *const &at(int i) const;
     int find(const Key &key) const;
@@ -92,10 +105,6 @@ public:
     void resize(int count, Key *const &value = 0);
 
 private:
-    int m_count;
-    int m_capacity;
-    Key **m_data;
-    int m_growth;
     int m_ordered;
     int m_reserved;
 };

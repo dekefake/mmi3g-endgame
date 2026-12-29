@@ -20473,7 +20473,6 @@ split src/MMI3GApplication/nav/navNonTailForwarders.cc
 split src/MMI3GApplication/persistence/persistenceNonTailForwarders.cc
 split src/MMI3GApplication/sms/smsNonTailForwarders.cc
 split src/MMI3GApplication/swdl/swdlNonTailForwarders.cc
-split src/MMI3GApplication/tmc/tmcNonTailForwarders.cc
 split src/MMI3GApplication/mapviewer/mapviewerMemberNonTailForwarders.cc
 split src/MMI3GApplication/most/mostMemberNonTailForwarders.cc
 split src/MMI3GApplication/nav/navMemberNonTailForwarders.cc
