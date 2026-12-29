@@ -20724,3 +20724,14 @@ split src/MMI3GApplication/bt/CBSSValueEnumConstructors.cc
 split src/MMI3GApplication/browser/CBrowserFrontWrappers.cc
 split src/MMI3GApplication/mapviewer/CGGRBackendAdapters.cc
 split src/MMI3GApplication/hb/CHBKeyValuePairConstructors.cc
+split src/MMI3GApplication/nav/zfsAnnouncementWrappers.cc
+split src/MMI3GApplication/nav/CHBNavRspHandlerCallbacks.cc
+split src/MMI3GApplication/car/CCarClimateCDEFHandler_luftVerteilung.cc
+split src/MMI3GApplication/fuf/CGrammarConverterHelpers.cc
+split src/MMI3GApplication/nav/CGNavDevStateMachineMethods.cc
+split src/MMI3GApplication/audio/CAudioProfileItemAssign.cc
+split src/MMI3GApplication/swdl/CASWDLProcessTimerChecks.cc
+split src/MMI3GApplication/nav/kdvWayWalkWrappers.cc
+split src/MMI3GApplication/hb/CHBThreadLaunchers.cc
+split src/MMI3GApplication/hb/CHBDmsSqlClientListenerDestructors.cc
+split src/MMI3GApplication/hb/CHBDebugClientConstructors.cc
