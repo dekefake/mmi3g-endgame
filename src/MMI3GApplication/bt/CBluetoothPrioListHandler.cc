@@ -3,6 +3,7 @@
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CHBTrace.h"
 #include "CBluetoothPresCtrl.h"
+#include "CHBTraceMacros.h"
 
 enum {
     TELD_NO_PHONE = 0,
@@ -664,9 +665,7 @@ int CBluetoothPrioListHandler::getCollisiongroup_1(const int &service, const CHB
     } else {
         group = getCollisiongroup_2(nameInternalSim);
     }
-    do {
-        trace.info(msgCollisiongroup1, enumName(serviceTypeNames, service), address.c_str(), group);
-    } while (0);
+    TRACE_INFO(trace, msgCollisiongroup1, enumName(serviceTypeNames, service), address.c_str(), group);
     return group;
 }
 

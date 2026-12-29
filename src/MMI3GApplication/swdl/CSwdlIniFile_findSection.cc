@@ -51,10 +51,8 @@ int CSwdlIniFile::findSection(const CASWDLString &module, const CASWDLString &de
         CSwdlIniSection &section = m_sections.at(i);
         int number = 0;
         int sections;
-        do {
-            sections = sscanf(section.name().c_str(), s_sectionFormat, moduleName, deviceName, &number, imageName,
-                              variantName, rest);
-        } while (0);
+        sections = sscanf(section.name().c_str(), s_sectionFormat, moduleName, deviceName, &number, imageName,
+                          variantName, rest);
         if (sections == 6 && strlen(rest) == 1 && *rest == ']') {
             int isMatch;
             if ((isMatch = (module.isEmpty() || !compare(module, CASWDLString(moduleName), 1))

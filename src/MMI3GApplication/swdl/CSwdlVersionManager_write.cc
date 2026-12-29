@@ -89,9 +89,7 @@ int CSwdlVersionManager::isListed(const CSwdlDevice *device, CSwdlHistory *histo
             return 1;
     }
     if (history) {
-        do {
-            history->add(device->name(), CASWDLString(s_noText), 0, 0, 0, m_start, m_end, 1);
-        } while (0);
+        history->add(device->name(), CASWDLString(s_noText), 0, 0, 0, m_start, m_end, 1);
     }
     return 0;
 }

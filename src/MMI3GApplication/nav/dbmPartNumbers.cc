@@ -112,9 +112,7 @@ int isChunkComplete(int chunk)
         return -1;
     }
     if (!getPartNumbers(chunk, numbers, MAX_PART_NUMBERS, &count)) {
-        do {
-            navTrace(*(const CNavTraceChannel *)0, cdsOfSetCountFeText, discs, chunk, count);
-        } while (0);
+        navTrace(*(const CNavTraceChannel *)0, cdsOfSetCountFeText, discs, chunk, count);
         if (count == discs) {
             result = 0;
             navTrace(navInfo, eachCdOfSetIsText, getChunkName(chunk), chunk);

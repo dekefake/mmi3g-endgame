@@ -135,9 +135,7 @@ int getMissingLayers(short chunk, short layer, int parts, const CNavTraceChannel
             missing = ~getLoadedLayers(-1, chunk, layer) & parts;
     }
     if ((missing && channel) != 0) {
-        do {
-            navTrace(*channel, dbmIsLoadedFeNumText, missing, chunk, layer);
-        } while (0);
+        navTrace(*channel, dbmIsLoadedFeNumText, missing, chunk, layer);
     }
     return missing;
 }

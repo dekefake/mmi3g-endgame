@@ -3,6 +3,7 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "libcImports.h"
+#include "CHBTraceMacros.h"
 
 typedef __SIZE_TYPE__ size_t;
 void *operator new(size_t size);
@@ -79,8 +80,6 @@ int CDSISocketChannel::createServer(const char *name, int port)
     CDSISocketConnection *connection = new CDSISocketConnection(socket, this, 1, name, port);
     trace.info(s_connection, connection);
     m_connections.add(connection);
-    do {
-        trace.info(s_created, name, port, socket);
-    } while (0);
+    TRACE_INFO(trace, s_created, name, port, socket);
     return 1;
 }

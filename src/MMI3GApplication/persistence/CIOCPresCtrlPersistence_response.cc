@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11SIOCRequestC1Ev=0x09078d98 _ZN11SIOCRequestD1Ev=0x09078d6c _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN16CPersistenceDataC1Ei=0x08386b84 _ZN16CPersistenceDataD1Ev=0x0835cd58 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN12CDiagBusDataC1ERKS_=0x0807d454 _ZN12CDiagBusDataD1Ev=0x0807d524 _ZN15CDataSetEntriesC1ERKS_=0x0890e70c _ZN15CDataSetEntriesD1Ev=0x0890e270 memcpy=0x08049910 */
 #include "CIOCPresCtrlDevices.h"
 #include "CIOCPresCtrlVersions.h"
+#include "CHBTraceMacros.h"
 
 extern "C" void *memcpy(void *, const void *, unsigned);
 
@@ -121,9 +122,7 @@ void CIOCPresCtrlPersistence::processResponse(const CHBLogDevInfoEvent *, int er
     unsigned short id = static_cast<CPersistenceResponse *>(m_device->access())->id().value();
     trace.info(textPending, id, (unsigned short)m_id, m_key, m_operation == 0 ? textTrue : textFalse);
     if ((m_operation == 0 || (unsigned short)m_id != id) && error == 0) {
-        do {
-            trace.warning(textUnexpected, id, m_operation == 0 ? textYes : textNo, (unsigned short)m_id);
-        } while (0);
+        TRACE_WARNING(trace, textUnexpected, id, m_operation == 0 ? textYes : textNo, (unsigned short)m_id);
         return;
     }
     trace.info(textExpected);

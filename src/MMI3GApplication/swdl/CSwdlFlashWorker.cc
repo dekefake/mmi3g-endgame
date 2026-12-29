@@ -206,9 +206,7 @@ void CSwdlFlashWorker::checkFlash()
         event.target()->send();
     }
     if (trace.isEnabled(64)) {
-        do {
-            trace.debug(s_verifyFlash, address, size, m_signature, m_checksums.count());
-        } while (0);
+        trace.debug(s_verifyFlash, address, size, m_signature, m_checksums.count());
     }
     if (!m_buffer)
         m_buffer = new unsigned char[0x80000];
@@ -229,9 +227,7 @@ void CSwdlFlashWorker::checkFlash()
     if (trace.isEnabled(64)) {
         unsigned sum = crc.m_crc;
         const unsigned &expected = m_checksums.at(block);
-        do {
-            trace.debug(s_verified, sum, expected, block, size);
-        } while (0);
+        trace.debug(s_verified, sum, expected, block, size);
     }
     if (block + 1 > m_checksums.count() || m_checksums.at(block) != crc.m_crc) {
         trace.error(s_verifyFailed);

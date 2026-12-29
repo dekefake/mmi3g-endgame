@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c __movstrSI12_i4=0x0804d180 __fpscr_values=0x09a61230 */
 #include "CHBTrace.h"
 #include "CG3DBrunnelMgr.h"
+#include "CHBTraceMacros.h"
 
 template <> SGBrunnelCorner &CHBList<SGBrunnelCorner>::operator[](int index) __asm__("FUN_092daa10");
 
@@ -13,9 +14,8 @@ enum { StepCount = 3 };
 void CGBrunnelRouteSegment::copyCorners(int step, int index)
 {
     CHBTrace trace(&traceCopyCorners);
-    do {
-        trace.info(textOffset, index, m_layers[0].count(), m_layers[1].count(), m_layers[2].count(), m_layers[3].count(), m_layers[4].count(), m_layers[5].count(), m_corners.count(), step);
-    } while (0);
+    TRACE_INFO(trace, textOffset, index, m_layers[0].count(), m_layers[1].count(), m_layers[2].count(),
+        m_layers[3].count(), m_layers[4].count(), m_layers[5].count(), m_corners.count(), step);
     for (int i = step; i < step + StepCount; i++) {
         m_corners[index++] = m_layers[i][0];
         int j;

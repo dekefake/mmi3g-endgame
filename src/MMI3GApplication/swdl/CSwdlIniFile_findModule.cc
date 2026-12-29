@@ -52,9 +52,7 @@ int CSwdlIniFile::findModule(CASWDLString module)
         m_next++;
         CSwdlIniSection &section = m_sections.at(i);
         int sections;
-        do {
-            sections = sscanf(section.name().c_str(), s_sectionFormat, moduleName, layoutName, imageName, rest);
-        } while (0);
+        sections = sscanf(section.name().c_str(), s_sectionFormat, moduleName, layoutName, imageName, rest);
         if (sections == 4 && strlen(rest) == 1 && *rest == ']') {
             int isMatch; if ((isMatch = (module.isEmpty() || !compare(module, CASWDLString(moduleName), 1))
                     && (layout.isEmpty() || !compare(layout, CASWDLString(layoutName), 1)))) {

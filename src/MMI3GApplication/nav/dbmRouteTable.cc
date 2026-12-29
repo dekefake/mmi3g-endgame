@@ -239,9 +239,7 @@ void finishRouteTables(SRouteTable *table)
         navTrace(xacTraceChannel, shrinkFailedText, -1, 633);
         return;
     }
-    do {
-        navTrace(*(const CNavTraceChannel *)0, dBMLTLtAllTablesText, table->m_tables->m_size);
-    } while (0);
+    navTrace(*(const CNavTraceChannel *)0, dBMLTLtAllTablesText, table->m_tables->m_size);
 }
 
 inline int isVector(const SRouteTable *table, int index)

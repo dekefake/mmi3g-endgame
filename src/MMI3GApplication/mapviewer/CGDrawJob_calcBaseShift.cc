@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c memset=0x0804b7cc memcpy=0x08049910 _ZN10CGDrawAreaC1ERKS_=0x08121ba0 _ZN10CGDrawBaseC1ERK12CGDrawOriginj=0x09336a88 */
 #include "CGDrawJob.h"
 #include "CHBTrace.h"
+#include "CHBTraceMacros.h"
 
 extern const CHBTraceInfo traceCalcBaseShift __asm__("d_09d8a91c");
 extern const char s_boundingBox[] __asm__("s_09a0ffe8");
@@ -52,8 +53,6 @@ int CGDrawJob::calcBaseShift(const CGDrawTilePointer &tile, const CGDrawPoint &p
     shift = bits > shift ? bits - shift : 0;
     CGDrawOrigin origin(left, top);
     *base = CGDrawBase(origin, shift);
-    do {
-        trace.info(s_baseShift, origin.m_x, origin.m_y, shift);
-    } while (0);
+    TRACE_INFO(trace, s_baseShift, origin.m_x, origin.m_y, shift);
     return 1;
 }

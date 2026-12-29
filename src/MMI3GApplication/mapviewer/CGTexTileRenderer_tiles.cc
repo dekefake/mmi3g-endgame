@@ -3,6 +3,7 @@
 #include "CGTexTileRenderer.h"
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBTraceMacros.h"
 
 extern "C" {
 float roundDown(float value) __asm__("FUN_0804cde4");
@@ -145,9 +146,7 @@ const CGTextureTile &CGTexTileRenderer::getTexTile(const CGTilePoint &tile) cons
             return m_tiles[m_grid[index]];
         }
     }
-    do {
-        trace.info(textNotTile, tile.x(), tile.y(), index);
-    } while (0);
+    TRACE_INFO(trace, textNotTile, tile.x(), tile.y(), index);
     return noTile;
 }
 

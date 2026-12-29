@@ -185,9 +185,7 @@ int getFreeMemory(int *total)
         }
         block = next;
     }
-    do {
-        navTrace(*(const CNavTraceChannel *)0, coresizeText, largest, sum, count);
-    } while (0);
+    navTrace(*(const CNavTraceChannel *)0, coresizeText, largest, sum, count);
     if (total)
         *total = sum;
     return largest;

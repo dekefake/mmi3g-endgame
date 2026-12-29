@@ -3,6 +3,7 @@
 #include "CHBTrace.h"
 #include "CSWDLDevCtrlSelection.h"
 #include "CSwdlFile.h"
+#include "CHBTraceMacros.h"
 
 extern const CHBTraceInfo traceUpdatePhase __asm__("d_09ce3138");
 extern const char textImportFailed[] __asm__("s_095a5a54");
@@ -61,8 +62,6 @@ int CSWDLDevCtrlSelection::updatePhase(int checkLanguage)
             return 1;
         }
     }
-    do {
-        trace.info(msgNoUpdate, checkLanguage, hasUpdate, hasLanguage);
-    } while (0);
+    TRACE_INFO(trace, msgNoUpdate, checkLanguage, hasUpdate, hasLanguage);
     return 1;
 }
