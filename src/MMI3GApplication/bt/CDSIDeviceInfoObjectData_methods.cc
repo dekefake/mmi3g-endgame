@@ -1,5 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13CHBTimerQueueC1Ei=0x0809aa10 _ZN24CDSIDeviceInfoObjectDataD1Ev=0x08094ad8 _ZN6SData2C1Eii=0x080944d8 atomic_sub=0x0804bb68 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN13CHBTimerQueueC1Ei=0x0809aa10 _ZN8CHBTimerD1Ev=0x08094ad8 _ZN6SData2C1Eii=0x080944d8 atomic_sub=0x0804bb68 */
+
+#include "CHBTimer.h"
+
 class SData;
 
 class CHBTimerQueue {
@@ -21,12 +24,6 @@ public:
     int m_28;
 };
 
-class CDSIDeviceInfoObjectData {
-public:
-    ~CDSIDeviceInfoObjectData();
-    void stop() __asm__("FUN_08094a38");
-};
-
 extern SData g_data __asm__("d_09a31898");
 
 extern "C" {
@@ -38,7 +35,7 @@ SData2::SData2(int value, int value2)
 {
 }
 
-CDSIDeviceInfoObjectData::~CDSIDeviceInfoObjectData()
+CHBTimer::~CHBTimer()
 {
     stop();
     atomic_sub(&g_data, 1);

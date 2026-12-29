@@ -1,21 +1,15 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV22CTunerRequestQueueBase=0x0951b210 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN27CAMFMTunerEngineeringStatusC1Ev=0x08f6c864 _ZN22CTunerRequestQueueBaseC2Ev=0x08443da4 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CAMFMTunerEngineeringStatus {
 public:
     CAMFMTunerEngineeringStatus();
 
     int m_0;
-};
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
 };
 
 class CTunerRequestQueueBase : public CHBStubBase {

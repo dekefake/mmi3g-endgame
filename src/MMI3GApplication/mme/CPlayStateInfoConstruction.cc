@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CPlayStateInfoC1Ev=0x0845fb6c _ZTV21CPlaybackNotifierBase=0x0951cc64 _ZN12CSkipPreviewD1Ev=0x0845fd96 _ZN9CHBStringD1Ev=0x08077774 _ZN13CAutoPlayInfoD1Ev=0x0845fcfc _ZN13CPlayPositionD1Ev=0x0845fc40 _ZN13CPlayerStatusD1Ev=0x0845fbb4 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN21CPlaybackNotifierBaseD2Ev=0x084600cc */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 #pragma interface
 
@@ -9,13 +10,6 @@ public:
     ~CAutoPlayInfo();
 
     int m_0;
-};
-
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[27];
 };
 
 class CPlayPosition {
@@ -49,8 +43,10 @@ public:
 
 class CPlaybackNotifierBase : public CHBStubBase {
 public:
+    CPlaybackNotifierBase();
     virtual ~CPlaybackNotifierBase();
 
+    int m_108;
     CPlayerStatus m_112;
     int m_116[2];
     CPlayPosition m_124;

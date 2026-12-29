@@ -1,26 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CGMapTransitionD0Ev=0x0935d590 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerD1Ev=0x08094ab4 _ZTV15CGMapTransition=0x09a168cc _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 class CObject {
 public:
     virtual ~CObject();
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-
-private:
-    int m_0;
-};
-
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-
-private:
-    int m_4[4];
 };
 
 class CGMapTransition : public CHBTimerListener {
@@ -28,6 +15,7 @@ public:
     virtual ~CGMapTransition();
 
 private:
+    int m_16;
     CObject *m_20;
     CObject *m_24;
     CObject *m_28;

@@ -2,7 +2,7 @@
 #define VIDEOSTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 #include "../object/CSGVideoManagementAttribute1.h"
 
 class CSGVideoManagementAdminAttribute1 {

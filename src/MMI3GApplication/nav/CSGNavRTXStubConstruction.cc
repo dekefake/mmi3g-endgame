@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV13CSGNavRTXStub=0x094019ec _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN13CNavSelectionC1Ev=0x08d66e20 _ZN16CNavSegmentCardsC1Ev=0x0815d990 _ZN13CSGNavRTXStubC2Ev=0x0817f51c */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[31];
-};
+#include "CHBStubBase.h"
 
 class CNavSegmentCards {
 public:
@@ -31,6 +25,7 @@ public:
     virtual ~CSGNavRTXStub();
 
 private:
+    int m_108[5];
     CNavSelection m_128;
     int m_132[184];
     CNavSegmentCards m_868;

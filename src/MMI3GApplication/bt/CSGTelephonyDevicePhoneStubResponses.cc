@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN31CSGTelephonyDevicePhoneResponsenwEj=0x0807e738 _ZN31CSGTelephonyDevicePhoneResponseC1ERK10CHBProcessij=0x084d9bfc */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGTelephonyDevicePhoneResponsePayload {
@@ -49,8 +49,9 @@ private:
     CSGTelephonyDevicePhoneResponsePayload m_payload;
 };
 
-class CSGTelephonyDevicePhoneStub : public CHBStub {
+class CSGTelephonyDevicePhoneStub : public CHBStubBase {
 public:
+    CSGTelephonyDevicePhoneStub();
     void responseGetPINCount(const int &result, const int &pinCount) __asm__("FUN_084d68f0");
     void sendResponse1(const int &result, const int &value2) __asm__("FUN_084d684c");
     void responseSelectNetworkOperator(const int &result, const int &reason) __asm__("FUN_084d67a8");

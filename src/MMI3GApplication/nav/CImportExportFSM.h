@@ -3,21 +3,12 @@
 
 #pragma interface
 #include "ImportExportAh.h"
+#include "CHBTimerListener.h"
 
 class CHBTimerEvent {
 public:
     int m_data[5];
     int m_timerId;
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void processEvent(const CHBTimerEvent &event) = 0;
-
-private:
-    int m_data[3];
 };
 
 class CHBTimer {

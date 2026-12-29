@@ -2,7 +2,7 @@
 #define DIAGSTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CSPDiagHddStub : public CHBStubBase {
 public:

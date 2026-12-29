@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV22CSGAudioManagementBase=0x094e7438 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN15CForegroundDataC1Ev=0x0838ea70 _ZN11CVolumeDataC1Ev=0x0838e898 _ZN11CTrebleDataC1Ev=0x0838e8e8 _ZN9CBassDataC1Ev=0x0838e938 _ZN12CBalanceDataC1Ev=0x0838e988 _ZN10CFaderDataC1Ev=0x0838e9d8 _ZN13CSurroundDataC1Ev=0x0838ea28 _ZN26CAudioManagementAttribute8C1Ev=0x0838ee38 _ZN22CSGAudioManagementBaseC2Ev=0x0838f578 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CAudioManagementAttribute8 {
 public:
@@ -38,14 +40,6 @@ public:
     int m_0;
 };
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[27];
-};
-
 class CVolumeData {
 public:
     CVolumeData();
@@ -73,6 +67,7 @@ public:
     virtual ~CSGAudioManagementBase();
 
 private:
+    int m_108;
     CForegroundData m_112;
     int m_116[2];
     CVolumeData m_124;

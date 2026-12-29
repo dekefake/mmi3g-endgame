@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN18CSmsFolderResponsenwEj=0x0807e738 _ZN18CSmsFolderResponseC1ERK10CHBProcessij=0x0895e67c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSmsFolderResponsePayload {
@@ -26,8 +26,9 @@ private:
     CSmsFolderResponsePayload m_payload;
 };
 
-class CSmsFolderStub : public CHBStub {
+class CSmsFolderStub : public CHBStubBase {
 public:
+    CSmsFolderStub();
     void sendResponse0(const int &value1, const CHBString &value2) __asm__("FUN_08969194");
     void sendResponse1(const int &value) __asm__("FUN_08969104");
     void sendResponse2(const int &value) __asm__("FUN_08969074");

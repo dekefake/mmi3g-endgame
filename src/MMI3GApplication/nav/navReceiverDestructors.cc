@@ -3,10 +3,7 @@
 
 #pragma interface
 
-class CHBEventReceiver {
-public:
-    virtual ~CHBEventReceiver();
-};
+#include "CHBEventReceiver.h"
 
 class CTMCRingListener : public CHBEventReceiver {
 public:

@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV22CHBMOSTDiagnosticsStub=0x09859280 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN24CHBUnacknowledgedMessageC1Ev=0x08deb600 _ZN20CHBUnansweredMessageC1Ev=0x08deb6d6 _ZN22CHBMOSTDiagnosticsStubC2Ev=0x08deba48 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[31];
-};
+#include "CHBStubBase.h"
 
 class CHBUnacknowledgedMessage {
 public:
@@ -31,6 +25,7 @@ public:
     virtual ~CHBMOSTDiagnosticsStub();
 
 private:
+    int m_108[5];
     CHBUnacknowledgedMessage m_128;
     int m_132[7];
     CHBUnansweredMessage m_160;

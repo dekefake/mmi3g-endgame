@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CSGDTCPSetupResponsenwEj=0x0807e738 _ZN20CSGDTCPSetupResponseC1ERK10CHBProcessij=0x0848d428 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGDTCPSetupResponsePayload {
@@ -18,8 +18,9 @@ private:
     CSGDTCPSetupResponsePayload m_payload;
 };
 
-class CSGDTCPSetupStub : public CHBStub {
+class CSGDTCPSetupStub : public CHBStubBase {
 public:
+    CSGDTCPSetupStub();
     void sendResponse0(const CHBByteBuffer &value) __asm__("FUN_08fd22cc");
     void sendResponse1(const CHBByteBuffer &value) __asm__("FUN_08fd21ac");
     void sendResponse2() __asm__("FUN_08fd2368");

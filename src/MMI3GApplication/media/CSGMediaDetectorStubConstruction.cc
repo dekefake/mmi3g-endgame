@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV20CSGMediaDetectorStub=0x0951d310 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN15CMountpointListC1Ev=0x083d07e8 _ZN10CMediaListC1Ev=0x083d0758 _ZN20CSGMediaDetectorStubC2Ev=0x08467e40 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
+#include "CHBStubBase.h"
 
 class CMediaList {
 public:

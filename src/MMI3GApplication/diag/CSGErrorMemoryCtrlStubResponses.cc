@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN26CSGErrorMemoryCtrlResponsenwEj=0x0807e738 _ZN26CSGErrorMemoryCtrlResponseC1ERK10CHBProcessij=0x0902d18c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGErrorMemoryCtrlResponsePayload {
@@ -18,8 +18,9 @@ private:
     CSGErrorMemoryCtrlResponsePayload m_payload;
 };
 
-class CSGErrorMemoryCtrlStub : public CHBStub {
+class CSGErrorMemoryCtrlStub : public CHBStubBase {
 public:
+    CSGErrorMemoryCtrlStub();
     void sendResponse0(const int &value) __asm__("FUN_0902be80");
     void sendResponse1(const int &value) __asm__("FUN_0902bdf0");
     void sendResponse2(const int &value1, const CErrorMemoryFilter &value2) __asm__("FUN_0902c1e0");

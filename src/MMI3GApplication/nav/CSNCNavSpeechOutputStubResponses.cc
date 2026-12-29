@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN27CSNCNavSpeechOutputResponsenwEj=0x0807e738 _ZN27CSNCNavSpeechOutputResponseC1ERK10CHBProcessij=0x081cf3b0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CSNCNavSpeechOutputData.h"
 
 class CSNCNavSpeechOutputResponse : public CHBStubMessage {
@@ -13,8 +13,9 @@ private:
     CSNCNavSpeechOutputData m_payload;
 };
 
-class CSNCNavSpeechOutputStub : public CHBStub {
+class CSNCNavSpeechOutputStub : public CHBStubBase {
 public:
+    CSNCNavSpeechOutputStub();
     void sendResponse2(const unsigned char &value1, const unsigned char &value2) __asm__("FUN_08e501a8");
     void sendResponse3(const CProxyHandle &value) __asm__("FUN_08e50108");
     void sendResponse4(const CProxyHandle &value) __asm__("FUN_08e50068");

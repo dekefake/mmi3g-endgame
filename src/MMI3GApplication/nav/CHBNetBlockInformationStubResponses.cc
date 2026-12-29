@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN30CHBNetBlockInformationResponsenwEj=0x0807e738 _ZN30CHBNetBlockInformationResponseC1ERK10CHBProcessij=0x08deaf08 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CHBNetBlockInformationResponsePayload {
@@ -22,8 +22,9 @@ private:
     CHBNetBlockInformationResponsePayload m_payload;
 };
 
-class CHBNetBlockInformationStub : public CHBStub {
+class CHBNetBlockInformationStub : public CHBStubBase {
 public:
+    CHBNetBlockInformationStub();
     void sendResponse0(const int &value1, const unsigned short &value2, const unsigned char &value3, const int &value4, const CHBByteBuffer &value5) __asm__("FUN_08de9a10");
 };
 

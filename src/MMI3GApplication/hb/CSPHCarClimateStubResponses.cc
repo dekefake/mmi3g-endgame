@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CSPHCarClimateResponsenwEj=0x0807e738 _ZN22CSPHCarClimateResponseC1ERK10CHBProcessij=0x0914a770 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHCarClimateResponsePayload {
@@ -23,8 +23,9 @@ private:
     CSPHCarClimateResponsePayload m_payload;
 };
 
-class CSPHCarClimateStub : public CHBStub {
+class CSPHCarClimateStub : public CHBStubBase {
 public:
+    CSPHCarClimateStub();
     CSPHCarClimateResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091457b8");
     void responseAUXTimer(const int &value1, const CarClimateStubValueH &value2) __asm__("FUN_09145970");
     void responseRequestPopup(const int &value1, const int &value2, const int &value3, const int &value4) __asm__("FUN_091458b4");

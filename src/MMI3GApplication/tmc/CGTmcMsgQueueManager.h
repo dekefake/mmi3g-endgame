@@ -5,15 +5,7 @@
 
 #include "CGTmcShmDevCtrl.h"
 #include "CTmcDataFSM.h"
-
-class CHBEventReceiver {
-public:
-    CHBEventReceiver();
-    virtual ~CHBEventReceiver();
-
-private:
-    int m_4[3];
-};
+#include "CHBEventReceiver.h"
 
 class CTmcMsgReceiver : public CHBEventReceiver {
 public:

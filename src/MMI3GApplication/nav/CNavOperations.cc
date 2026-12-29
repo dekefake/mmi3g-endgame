@@ -106,7 +106,7 @@ class CNavObjectItem;
 class CNavRequestLocation;
 class CNavRouteStopFunction;
 class CNavRouteStopFunctionData;
-class CNavTimerEvent;
+class CHBTimerEvent;
 class CNavTraceChannel;
 class CNavigationFunction452;
 class CNavigationFunction452Data;
@@ -249,7 +249,7 @@ public:
     void sendResponse(CNavFblockProperty &property, const CMostHandle &handle) __asm__("FUN_081c663c");
 };
 
-class CNavTimerEvent {
+class CHBTimerEvent {
 public:
     int m_0[5];
     CHBTimer *m_20;
@@ -262,7 +262,7 @@ public:
 
 class CSNCNavPositioningImpl {
 public:
-    void onTimer(const CNavTimerEvent &event) __asm__("FUN_081e7830");
+    void processEvent(const CHBTimerEvent &event) __asm__("FUN_081e7830");
     void checkRingSpeicher() __asm__("FUN_081e74fc");
     static void registerNotification() __asm__("FUN_081e7800");
 
@@ -1293,7 +1293,7 @@ void CNavDeviceWPNavigationCtrl::sendResponse(CNavFblockProperty &property, cons
     }
 }
 
-void CSNCNavPositioningImpl::onTimer(const CNavTimerEvent &event)
+void CSNCNavPositioningImpl::processEvent(const CHBTimerEvent &event)
 {
     if (event.m_20->operator==(m_456)) {
         registerNotification();

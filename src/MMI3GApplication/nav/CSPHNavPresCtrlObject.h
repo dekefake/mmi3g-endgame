@@ -4,6 +4,7 @@
 #pragma interface
 #include "CHBString.h"
 #include "CNavStringList.h"
+#include "CHBTimerListener.h"
 
 class CNavPresenterService {
 public:
@@ -130,16 +131,6 @@ public:
 
 protected:
     int m_4[28];
-};
-
-class CNavPresenterTimerListener {
-public:
-    CNavPresenterTimerListener();
-    ~CNavPresenterTimerListener();
-    virtual void slot0(); virtual void slot1(); virtual void slot2();
-
-protected:
-    int m_4[3];
 };
 
 class CNavPresenterRecorderListener {
@@ -359,7 +350,7 @@ class CSPHNavPresCtrlObject : public CNavPresenterStub,
         public CNavPresenterDeviceListener,
         public CNavPresenterPersistence,
         public CNavPresenterMapInfo,
-        public CNavPresenterTimerListener,
+        public CHBTimerListener,
         public CNavPresenterRecorderListener,
         public CNavPresenterErrorMemory,
         public CNavPresenterDiagnosis {

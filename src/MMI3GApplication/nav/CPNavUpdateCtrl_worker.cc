@@ -158,7 +158,7 @@ void CPNavUpdateCtrl::updateNavState(const int &state, const int &status)
     }
 }
 
-void CPNavUpdateCtrl::processEvent(const CNavTimerEvent &event)
+void CPNavUpdateCtrl::processEvent(const CHBTimerEvent &event)
 {
     CHBTrace trace(&traceUpdate);
     if (*event.m_timer == m_delayTimer) {

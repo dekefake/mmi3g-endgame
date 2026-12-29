@@ -2,7 +2,7 @@
 #define PERSISTENCESTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CSGDTCPParamLoaderStub : public CHBStubBase {
 public:

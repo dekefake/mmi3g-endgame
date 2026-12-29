@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CPOnOffFSMD1Ev=0x088ebed0 _ZN11CSystemInfoD1Ev=0x088e6adc _ZN12CSwdlFlagMapD1Ev=0x0865d8d0 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN23CPOnOffFSMEventListenerD2Ev=0x088ebe2c _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9CHBStringD1Ev=0x08077774 _ZTV10CPOnOffFSM=0x096b07b8 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CHBString {
 public:
@@ -29,35 +32,21 @@ public:
     CSwdlFlagMap m_20;
 };
 
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-    virtual void vf00();
-    virtual void vf04();
-
-    char m_unused4[12];
-};
-
 class CPOnOffFSMEventListener {
 public:
     ~CPOnOffFSMEventListener();
-    virtual void vf00();
+    virtual void processEvent(const CHBTimerEvent &event);
 
     char m_unused4[160];
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-
-    char m_data0[20];
 };
 
 class CPOnOffFSM : public CHBTimerListener, public CPOnOffFSMEventListener {
 public:
     virtual ~CPOnOffFSM();
+    virtual void vf04();
 
     CHBTimer m_180;
+    int m_196;
     CHBTimer m_200;
 };
 

@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN40CNavDestinationImportSGNavMessageHandlerC1Eiiij=0x08dc35ec _ZN40CNavDestinationImportSGNavMessageHandlerD1Ev=0x08dc362c */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
@@ -123,11 +124,6 @@ public:
     static CSGRouteTreeExtensionProxy *attach(const char *text, int value) __asm__("FUN_08dd27bc");
 };
 
-class CHBTimer {
-public:
-    void start(int, int) __asm__("FUN_08094afc");
-};
-
 class CHBMOSTDiagnostics {
 public:
     virtual void v0();
@@ -146,7 +142,6 @@ public:
 
     int m_pad[78];
     CHBTimer m_timer;
-    int m_pad2[3];
     int m_value;
 };
 

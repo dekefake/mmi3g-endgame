@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV28CSPHInfotainmentRecorderStub=0x099d6710 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN9CDmsOrderC1Ev=0x0810f770 _ZN18CGTmcEventCodeListC1Ev=0x0806244c _ZN28CSPHInfotainmentRecorderStubC2Ev=0x0917dda4 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CDmsOrder {
 public:
@@ -15,14 +17,6 @@ public:
     CGTmcEventCodeList();
 
     int m_0;
-};
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
 };
 
 class CSPHInfotainmentRecorderStub : public CHBStubBase {

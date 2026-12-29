@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN11CSwdlObjectD0Ev=0x0863b328 _ZN12CSwdlObject2D0Ev=0x0868dc3c _ZN12CSwdlObject3D0Ev=0x0868f740 _ZN16CSwdlObjectBase0D2Ev=0x087189b4 _ZN16CSwdlObjectBase2D2Ev=0x080857fc _ZN17CSwdlObject2Base0D2Ev=0x086cd950 _ZN17CSwdlObject3Base0D2Ev=0x086cd950 _ZN18CSwdlObjectMember0D1Ev=0x086ed054 _ZN18CSwdlObjectMember1D1Ev=0x08077774 _ZN19CSwdlObject2Member0D1Ev=0x0868dc10 _ZN19CSwdlObject2Member1D1Ev=0x086e32a4 _ZN19CSwdlObject3Member0D1Ev=0x0868f714 _ZN19CSwdlObject3Member1D1Ev=0x086e32a4 _ZTV11CSwdlObject=0x095af2bc _ZTV12CSwdlObject2=0x095be000 _ZTV12CSwdlObject3=0x095be0f4 _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN11CSwdlObjectD0Ev=0x0863b328 _ZN12CSwdlObject2D0Ev=0x0868dc3c _ZN12CSwdlObject3D0Ev=0x0868f740 _ZN16CSwdlObjectBase0D2Ev=0x087189b4 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN17CSwdlObject2Base0D2Ev=0x086cd950 _ZN17CSwdlObject3Base0D2Ev=0x086cd950 _ZN18CSwdlObjectMember0D1Ev=0x086ed054 _ZN18CSwdlObjectMember1D1Ev=0x08077774 _ZN19CSwdlObject2Member0D1Ev=0x0868dc10 _ZN19CSwdlObject2Member1D1Ev=0x086e32a4 _ZN19CSwdlObject3Member0D1Ev=0x0868f714 _ZN19CSwdlObject3Member1D1Ev=0x086e32a4 _ZTV11CSwdlObject=0x095af2bc _ZTV12CSwdlObject2=0x095be000 _ZTV12CSwdlObject3=0x095be0f4 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBTimerListener.h"
 
 class CSwdlObjectBase0 {
 public:
@@ -54,11 +56,6 @@ public:
     int m_pad[2];
 };
 
-class CSwdlObjectBase2 {
-public:
-    virtual ~CSwdlObjectBase2();
-};
-
 class CSwdlObjectMember0 {
 public:
     ~CSwdlObjectMember0();
@@ -71,11 +68,10 @@ public:
     int m_0;
 };
 
-class CSwdlObject : public CSwdlObjectBase0, public CSwdlObjectBase1, public CSwdlObjectBase2 {
+class CSwdlObject : public CSwdlObjectBase0, public CSwdlObjectBase1, public CHBTimerListener {
 public:
     virtual ~CSwdlObject();
 private:
-    int m_pad0[3];
     CSwdlObjectMember0 m_off44;
     int m_pad1[3];
     CSwdlObjectMember0 m_off60;

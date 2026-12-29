@@ -4,9 +4,9 @@
 #pragma interface
 
 #include "CNavDeviceStatusControlCtrl.h"
+#include "CHBTimerListener.h"
 
 class CHBTimer;
-class CHBTimerListener;
 
 int hbTimerEquals(int id, const CHBTimer *timer) __asm__("FUN_080949b0");
 int hbLoadDaemonInterface(const char *name) __asm__("FUN_08c558e4");
@@ -77,16 +77,6 @@ struct CHBTimerEvent {
     int m_timer;
 };
 
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void onTimer(const CHBTimerEvent &event) = 0;
-
-private:
-    int m_4[3];
-};
-
 class CSNCPowerOnOffClient {
 public:
     CSNCPowerOnOffClient();
@@ -129,7 +119,7 @@ public:
     virtual void requestStartNavigation() __asm__("FUN_08305534");
     virtual void vf8() __asm__("FUN_08304b14");
     virtual void vf9() __asm__("FUN_08304b22");
-    virtual void onTimer(const CHBTimerEvent &event) __asm__("FUN_08305080");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_08305080");
     virtual void processEvent(const SNCUpdateEvent &event) __asm__("FUN_08304d9c");
     virtual void onUpdate(const SNCUpdateEvent &event) __asm__("FUN_08305010");
     virtual void startNavDevice() __asm__("FUN_0830537c");

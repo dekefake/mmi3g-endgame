@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN24CSPHSwdlProgressResponsenwEj=0x0807e738 _ZN24CSPHSwdlProgressResponseC1ERK10CHBProcessij=0x08727680 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHSwdlProgressResponsePayload {
@@ -30,8 +30,9 @@ private:
     CSPHSwdlProgressResponsePayload m_payload;
 };
 
-class CSPHSwdlProgressStub : public CHBStub {
+class CSPHSwdlProgressStub : public CHBStubBase {
 public:
+    CSPHSwdlProgressStub();
     void responseGetStaticProgressDetails(const int &value1, const int &value2, const char &value3, const CHBString &value4) __asm__("FUN_087260e8");
     void responseGetDynamicProgressDetails(const int &value1, const char &value2, const CHBString &value3) __asm__("FUN_0872602c");
     void responseIndicatePopUp(const int &value1, const CHBString &value2, const char &value3, const int &value4, const int &value5, const CHBString &value6) __asm__("FUN_08725f4c");

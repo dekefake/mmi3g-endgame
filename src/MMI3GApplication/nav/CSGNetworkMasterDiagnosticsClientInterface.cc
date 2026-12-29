@@ -26,7 +26,7 @@ void CSGNetworkMasterDiagnosticsClientStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CSGNetworkMasterDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_configurationCount = configurationCount();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_DEVICE_COUNT:
@@ -35,7 +35,7 @@ void CSGNetworkMasterDiagnosticsClientStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CSGNetworkMasterDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_deviceCount = deviceCount();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_RESCAN_COUNT:
@@ -44,7 +44,7 @@ void CSGNetworkMasterDiagnosticsClientStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CSGNetworkMasterDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_rescanCount = rescanCount();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_CONFLICT_COUNT:
@@ -53,7 +53,7 @@ void CSGNetworkMasterDiagnosticsClientStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CSGNetworkMasterDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_conflictCount = conflictCount();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_NO_ANSWER_COUNT:
@@ -62,7 +62,7 @@ void CSGNetworkMasterDiagnosticsClientStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CSGNetworkMasterDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_noAnswerCount = noAnswerCount();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_CONFIGURATION:
@@ -71,7 +71,7 @@ void CSGNetworkMasterDiagnosticsClientStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CSGNetworkMasterDiagnosticsStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_configuration = configuration();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     }

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CSGMmeMessagenwEj=0x0807e738 _ZN13CSGMmeMessageC1ERK10CHBProcessij=0x08466bf0 memcpy=0x08049910 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CMmeAttribute0 {
     bool operator==(const CMmeAttribute0 &other) const __asm__("FUN_08464dc4");
@@ -74,8 +74,9 @@ private:
     CSGMmePayload m_payload;
 };
 
-class CSGMmeStub : public CHBStub {
+class CSGMmeStub : public CHBStubBase {
 public:
+    CSGMmeStub();
     void sendError(unsigned id) __asm__("FUN_08464df0");
     void response5(const int &value) __asm__("FUN_08464f5c");
     void response4(const int &value0, const long long &value1, const long long &value2, const int &value3, const int &value4, const int &value5)

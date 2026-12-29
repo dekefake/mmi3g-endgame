@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV17CGMapViewerJVStub=0x09832c0c _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN20CMapViewerJVStubDataC1Ev=0x080c09d4 _ZN17CGMapViewerJVStubC2Ev=0x08d23efc */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[28];
-};
+#include "CHBStubBase.h"
 
 class CMapViewerJVStubData {
 public:
@@ -24,6 +18,7 @@ public:
     virtual ~CGMapViewerJVStub();
 
 private:
+    int m_108[2];
     CMapViewerJVStubData m_116;
     int m_120[14];
     int m_176;

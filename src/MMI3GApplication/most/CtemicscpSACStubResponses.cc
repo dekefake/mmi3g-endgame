@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CtemicscpSACResponsenwEj=0x0807e738 _ZN20CtemicscpSACResponseC1ERK10CHBProcessij=0x089ef034 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CtemicscpSACResponsePayload {
@@ -21,8 +21,9 @@ private:
     CtemicscpSACResponsePayload m_payload;
 };
 
-class CtemicscpSACStub : public CHBStub {
+class CtemicscpSACStub : public CHBStubBase {
 public:
+    CtemicscpSACStub();
     void sendResponse0(const int &value) __asm__("FUN_089ee004");
     void sendResponse1(const int &value1, const CHBString &value2, const int &value3) __asm__("FUN_089edf4c");
     void sendResponse2(const int &value) __asm__("FUN_089edebc");

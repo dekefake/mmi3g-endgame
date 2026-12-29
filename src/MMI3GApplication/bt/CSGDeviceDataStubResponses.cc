@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN21CSGDeviceDataResponsenwEj=0x0807e738 _ZN21CSGDeviceDataResponseC1ERK10CHBProcessij=0x084cfd28 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGDeviceDataResponsePayload {
@@ -31,8 +31,9 @@ private:
     CSGDeviceDataResponsePayload m_payload;
 };
 
-class CSGDeviceDataStub : public CHBStub {
+class CSGDeviceDataStub : public CHBStubBase {
 public:
+    CSGDeviceDataStub();
     void sendResponse0(const int &value) __asm__("FUN_084ce50c");
     void sendResponse1(const int &value1, const CStorageIds &value2, const CStringList &value3) __asm__("FUN_084ce448");
     void sendResponse2(const int &value1, const CStorageIds &value2) __asm__("FUN_084ce39c");

@@ -1,11 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CGTelStartupHandler.h"
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 #pragma interface
 
-class CSGBTTelephonyStub : public CHBStub {
+class CSGBTTelephonyStub : public CHBStubBase {
 public:
+    CSGBTTelephonyStub();
     void sendError(unsigned id) __asm__("FUN_0846abd4");
     int attribute0Status() const { return m_attribute0Status; }
     int attribute1Status() const { return m_attribute1Status; }

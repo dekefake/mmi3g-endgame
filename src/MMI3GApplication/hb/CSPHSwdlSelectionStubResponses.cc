@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN25CSPHSwdlSelectionResponsenwEj=0x0807e738 _ZN25CSPHSwdlSelectionResponseC1ERK10CHBProcessij=0x0872d504 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHSwdlSelectionResponsePayload {
@@ -45,8 +45,9 @@ private:
     CSPHSwdlSelectionResponsePayload m_payload;
 };
 
-class CSPHSwdlSelectionStub : public CHBStub {
+class CSPHSwdlSelectionStub : public CHBStubBase {
 public:
+    CSPHSwdlSelectionStub();
     void responseGetMedia(const CStringList &value) __asm__("FUN_0872ab20");
     void responseSetMedium(const int &value1, const CHBString &value2, const CHBPairList &value3) __asm__("FUN_0872a9b0");
     void responseSetRelease(const int &value1, const CHBString &value2) __asm__("FUN_0872a8fc");

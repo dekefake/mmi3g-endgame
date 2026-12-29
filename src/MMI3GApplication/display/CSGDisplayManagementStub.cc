@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN31CSGDisplayManagementStubMessagenwEj=0x0807e738 _ZN31CSGDisplayManagementStubMessageC1ERK10CHBProcessij=0x085f6634 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSGDisplayManagementStubMessage : public CHBStubMessage {
     CSGDisplayManagementStubMessage(const CHBProcess &receiver, int type, unsigned id);
@@ -9,8 +9,9 @@ struct CSGDisplayManagementStubMessage : public CHBStubMessage {
     int m_56[10];
 };
 
-class CSGDisplayManagementStub : public CHBStub {
+class CSGDisplayManagementStub : public CHBStubBase {
 public:
+    CSGDisplayManagementStub();
     void sendError(unsigned id) __asm__("FUN_085f4968");
 };
 

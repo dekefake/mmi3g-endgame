@@ -1,10 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CGNavDevOnOffSMD1Ev=0x08d96208 _ZN15CNavDevRTSMBaseD2Ev=0x08d84820 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN8CHBTimerD1Ev=0x08094ab4 _ZTV15CGNavDevOnOffSM=0x0984a128 _ZdlPv=0x0807e414 */
 #pragma interface
 
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
+
 class CGNavDevOnOffSM;
-class CHBTimer;
-class CHBTimerListener;
 class CNavDevRTSMBase;
 
 class CNavDevRTSMBase {
@@ -32,21 +33,10 @@ public:
     int m_4[4];
 };
 
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-};
-
 class CGNavDevOnOffSM : public CNavDevRTSMBase, public CHBTimerListener {
 public:
     virtual ~CGNavDevOnOffSM();
 
-    int m_24[3];
     CHBTimer m_36;
 };
 

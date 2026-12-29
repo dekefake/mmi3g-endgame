@@ -1,19 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN14CGMap2DPoiListC1Ev=0x08d28dac _ZN16CGMap2DSelectionC1Ev=0x08d32a78 _ZN16CGMap2DRouteListC1Ev=0x08d28e28 _ZN13CGMap2DStatusC1Ev=0x081138a8 _ZN22CGMap2DRestrictionListC1Ev=0x08122f14 _ZN14CGMap2DServiceC2EPKci=0x0806f134 _ZTV11CGMap2DStub=0x09833118 _ZN11CGMap2DStubC1Ev=0x08d28fe8 */
+/* asmtree-syms: _ZN14CGMap2DPoiListC1Ev=0x08d28dac _ZN16CGMap2DSelectionC1Ev=0x08d32a78 _ZN16CGMap2DRouteListC1Ev=0x08d28e28 _ZN13CGMap2DStatusC1Ev=0x081138a8 _ZN22CGMap2DRestrictionListC1Ev=0x08122f14 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZTV11CGMap2DStub=0x09833118 _ZN11CGMap2DStubC1Ev=0x08d28fe8 */
 #include "CGMap2DMessage.h"
+#include "CHBStubBase.h"
 
 extern const char map2DServiceName[] __asm__("s_098332cc");
 
-class CGMap2DService {
-public:
-    CGMap2DService(const char *name, int service);
-    virtual ~CGMap2DService();
-
-private:
-    char m_reserved[104];
-};
-
-class CGMap2DStub : public CGMap2DService {
+class CGMap2DStub : public CHBStubBase {
 public:
     CGMap2DStub();
     virtual ~CGMap2DStub();
@@ -36,7 +28,7 @@ private:
     int m_states[14];
 };
 
-CGMap2DStub::CGMap2DStub() : CGMap2DService(map2DServiceName, 101)
+CGMap2DStub::CGMap2DStub() : CHBStubBase(map2DServiceName, 101)
 {
     m_states[0] = 0;
     m_states[1] = 0;

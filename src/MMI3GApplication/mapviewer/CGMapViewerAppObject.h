@@ -3,6 +3,7 @@
 
 #pragma interface
 #include "CHBList.h"
+#include "CHBTimerListener.h"
 
 class CMapViewerView {
 public:
@@ -112,16 +113,6 @@ public:
     CMapViewerFeatureListener();
     ~CMapViewerFeatureListener();
     virtual void slot0(); virtual void slot1(); virtual void slot2();
-
-protected:
-    int m_4[3];
-};
-
-class CMapViewerTimerListener {
-public:
-    CMapViewerTimerListener();
-    ~CMapViewerTimerListener();
-    virtual void slot0();
 
 protected:
     int m_4[3];
@@ -285,7 +276,7 @@ private:
 class CGMapViewerAppObject : public CMapViewerAppStub,
         public CMapViewerNavObserver,
         public CMapViewerFeatureListener,
-        public CMapViewerTimerListener {
+        public CHBTimerListener {
 public:
     virtual ~CGMapViewerAppObject();
 

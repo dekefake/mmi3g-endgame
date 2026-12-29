@@ -5,6 +5,7 @@
 
 #include "../hb/CGHydraContainerServer.h"
 #include "CGHeapObject.h"
+#include "CHBTimerListener.h"
 
 class CMostTrackpoint {
 public:
@@ -171,35 +172,12 @@ public:
 
 CMostTrailFactory *trailFactory() __asm__("FUN_0818228c");
 
-class CTrailTimerListener;
-
-class CTrailTimer {
-public:
-    CTrailTimer(CTrailTimerListener *listener);
-    ~CTrailTimer();
-    void start(int interval, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_0[4];
-};
-
 class CTrailDeviceListener {
 public:
     CTrailDeviceListener();
     virtual ~CTrailDeviceListener();
     virtual void device2();
     virtual void device3();
-    virtual void device4();
-
-private:
-    int m_4[3];
-};
-
-class CTrailTimerListener {
-public:
-    CTrailTimerListener();
-    virtual ~CTrailTimerListener();
 
 private:
     int m_4[3];
@@ -218,7 +196,7 @@ struct CMostTrailEvent {
     CMostTrailMessage m_message;
 };
 
-class CGMostTrailSotCom : public CTrailDeviceListener, public CTrailTimerListener {
+class CGMostTrailSotCom : public CTrailDeviceListener, public CHBTimerListener {
 public:
     CGMostTrailSotCom(CGTrailController &controller);
     virtual ~CGMostTrailSotCom();
@@ -226,7 +204,7 @@ public:
     static void destroy(CGMostTrailSotCom *trail) __asm__("FUN_08ca49ec");
     void attach() __asm__("FUN_08ca4b24");
     void detach() __asm__("FUN_08ca4be0");
-    void processEvent(const void *event) __asm__("FUN_08ca4a54");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_08ca4a54");
     void processMessage(CMostTrailEvent *event) __asm__("FUN_08ca5088");
     void processOperable(int isOperable) __asm__("FUN_08ca4a9c");
     void processTrackpointMode() __asm__("FUN_08ca4cfc");
@@ -242,7 +220,7 @@ private:
     CGTrailController *m_controller;
     CMostTrailClient *m_client;
     CMostTrailDevice m_device;
-    CTrailTimer m_timer;
+    CHBTimer m_timer;
     int m_isConnected;
     int m_isOperable;
 };

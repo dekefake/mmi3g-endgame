@@ -6,7 +6,7 @@
 #include "CHBProxy.h"
 #include "CHBRequestProxy.h"
 #include "CHBString.h"
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 void *operator new(unsigned size) throw();
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
@@ -188,8 +188,9 @@ public:
     char m_80[36];
 };
 
-class CSGPersistencyAdminStub : public CHBStub {
+class CSGPersistencyAdminStub : public CHBStubBase {
 public:
+    CSGPersistencyAdminStub();
     void responseSetGeneralDataOfRole(const CHBString &roleName, const unsigned char &setId, const int &success)
         __asm__("FUN_08525d78");
     void responseSetProfileDataOfProfile(const CHBString &roleName, const unsigned char &profile,
@@ -227,8 +228,9 @@ public:
     CSGPersistencyResponseBody m_body;
 };
 
-class CSGPersistencyStub : public CHBStub {
+class CSGPersistencyStub : public CHBStubBase {
 public:
+    CSGPersistencyStub();
     void responseStoreProfileData(const CHBString &roleName, const unsigned char &setId, const int &success)
         __asm__("FUN_08529004");
     void responseStoreGeneralData(const CHBString &roleName, const unsigned char &setId, const int &success)

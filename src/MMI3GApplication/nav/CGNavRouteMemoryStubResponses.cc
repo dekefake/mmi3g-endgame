@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN24CGNavRouteMemoryResponsenwEj=0x0807e738 _ZN24CGNavRouteMemoryResponseC1ERK10CHBProcessij=0x0817e530 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CGNavRouteMemoryResponsePayload {
@@ -20,8 +20,9 @@ private:
     CGNavRouteMemoryResponsePayload m_payload;
 };
 
-class CGNavRouteMemoryStub : public CHBStub {
+class CGNavRouteMemoryStub : public CHBStubBase {
 public:
+    CGNavRouteMemoryStub();
     void sendResponse4(const CGNavMetaDataVector &value1, const int &value2) __asm__("FUN_0817d758");
     void responseRM_ReplaceRoutesResult(const int &value) __asm__("FUN_0817ce4c");
 };

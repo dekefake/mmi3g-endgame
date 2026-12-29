@@ -5,6 +5,7 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CNavStringList.h"
+#include "CHBTimerListener.h"
 
 class CNavCheckerParent;
 
@@ -72,16 +73,6 @@ public:
     ~CNavCheckerSelectionClient();
 };
 
-class CNavCheckerTimerListener {
-public:
-    CNavCheckerTimerListener();
-    ~CNavCheckerTimerListener();
-    virtual void slot0(); virtual void slot1(); virtual void slot2();
-
-protected:
-    int m_4[3];
-};
-
 class CNavCheckerPackets {
 public:
     CNavCheckerPackets();
@@ -111,7 +102,7 @@ private:
 
 class CHBPeriodicTimer {
 public:
-    CHBPeriodicTimer(CNavCheckerTimerListener *listener);
+    CHBPeriodicTimer(CHBTimerListener *listener);
     ~CHBPeriodicTimer();
 
 private:
@@ -138,7 +129,7 @@ private:
 
 class CPNavDBCheckerObject : public CNavCheckerNdrClient,
         public CNavCheckerSelectionClient,
-        public CNavCheckerTimerListener {
+        public CHBTimerListener {
 public:
     CPNavDBCheckerObject(CNavCheckerParent *parent, const char *name);
     virtual ~CPNavDBCheckerObject();

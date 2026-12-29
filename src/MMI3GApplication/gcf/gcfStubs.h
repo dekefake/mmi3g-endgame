@@ -2,7 +2,7 @@
 #define GCFSTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CDTCPSetupStub : public CHBStubBase {
 public:

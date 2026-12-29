@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV24CSNCNavStatusControlStub=0x0986cbf8 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN15CNavVersionInfoC1Ev=0x081cbdac _ZN19CNavSpeechLanguagesC1Ei=0x08e3b8ac _ZN17CNavCharacterSetsC1Ev=0x08e3f498 _ZN17CNavMetricSystemsC1Ev=0x08e38b28 _ZN11SNavVersionC1Ev=0x081cbe84 _ZN12CNavDateTimeC1Ev=0x08e3e8a4 _ZN17SNavMdbUpdateInfoC1Ev=0x081cbefe _ZN24CSNCNavStatusControlStubC2Ev=0x08e4e488 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[27];
-};
+#include "CHBStubBase.h"
 
 class CNavCharacterSets {
 public:
@@ -66,6 +60,7 @@ public:
     virtual ~CSNCNavStatusControlStub();
 
 private:
+    int m_108;
     CNavVersionInfo m_112;
     int m_116[6];
     CNavSpeechLanguages m_140;

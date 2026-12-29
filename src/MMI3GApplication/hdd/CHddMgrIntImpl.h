@@ -3,6 +3,8 @@
 
 #pragma interface
 
+#include "CHBTimerListener.h"
+
 struct CHBTraceInfo;
 
 void *operator new(unsigned size) throw();
@@ -27,16 +29,6 @@ private:
 };
 
 class CHBTimerEvent;
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void processEvent(const CHBTimerEvent &event) = 0;
-
-private:
-    int m_4[3];
-};
 
 class CHBTimer {
 public:

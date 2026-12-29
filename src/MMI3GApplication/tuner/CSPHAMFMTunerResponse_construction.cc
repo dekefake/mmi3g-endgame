@@ -1,17 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN16SHbStringHolder3C1Ev=0x090737d8 _ZN17CSPHAMFMTunerStubC1Ev=0x0912a910 _ZN18CGTmcEventCodeListC1Ev=0x0806244c _ZN21CSPHAMFMTunerResponseC1ER15CHBOutputStream=0x0912d1a0 _ZN21CSPHAMFMTunerResponseC1Ev=0x0912cd48 _ZN24SAdditionalStationInfoHDC1Ev=0x09073ab0 _ZN5SDataC1Ev=0x0912a4e0 _ZN6SData2C1Ev=0x0912a8f0 _ZN6SData3C1Ev=0x09073dc0 _ZN8SStationC1Ev=0x0907344c _ZTV17CSPHAMFMTunerStub=0x099d20c4 */
 #pragma interface
 
+#include "CHBStubBase.h"
+
 class CHBOutputStream;
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *, int);
-    ~CHBStubBase();
-    virtual void vf00();
-
-    char m_unused4[104];
-};
 
 class SStation {
 public:

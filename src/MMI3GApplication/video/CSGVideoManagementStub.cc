@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN25CSGVideoManagementMessagenwEj=0x0807e738 _ZN25CSGVideoManagementMessageC1ERK10CHBProcessij=0x0847edbc */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CVideoManagementAttribute1 {
     bool operator==(const CVideoManagementAttribute1 &other) const __asm__("FUN_0847d354");
@@ -47,8 +47,9 @@ private:
     CSGVideoManagementPayload m_payload;
 };
 
-class CSGVideoManagementStub : public CHBStub {
+class CSGVideoManagementStub : public CHBStubBase {
 public:
+    CSGVideoManagementStub();
     void response1(const unsigned char &value0, const unsigned char &value1, const int &value2)
         __asm__("FUN_0847d380");
     void response3(const unsigned char &value0, const unsigned char &value1, const int &value2, const int &value3, const int &value4, const int &value5)

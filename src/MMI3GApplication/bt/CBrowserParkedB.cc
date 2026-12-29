@@ -1,13 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV7CBrwAA1=0x09656538 _ZN7CBrwAA1C1EPv=0x0881aa1c _ZN10CBase0AA1cC2Ev=0x0808581c _ZN10CBase1AA1cC2Ev=0x0881a9f8 _ZN9CHBTimerXC1EP10CBase0AA1c=0x08094968 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV7CBrwAA1=0x09656538 _ZN7CBrwAA1C1EPv=0x0881aa1c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN10CBase1AA1cC2Ev=0x0881a9f8 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 
-struct CBase0AA1c {
-    virtual ~CBase0AA1c();
-    virtual void b0_0();
-    virtual void b0_1();
-    char pad[16 - 4];
-    CBase0AA1c();
-};
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 struct CBase1AA1c {
     virtual ~CBase1AA1c();
@@ -16,26 +11,22 @@ struct CBase1AA1c {
     void fin() __asm__("FUN_0881a4a0");
 };
 
-struct CHBTimerX {
-    char pad[16];
-    CHBTimerX(CBase0AA1c *);
-};
-
-struct CBrwAA1 : CBase0AA1c, CBase1AA1c {
+struct CBrwAA1 : CHBTimerListener, CBase1AA1c {
     void *m_20;
     int m_24[32];
     int m_a4;
     int m_a8;
-    CHBTimerX m_ac;
+    CHBTimer m_ac;
     int m_bc;
-    CHBTimerX m_c0;
+    CHBTimer m_c0;
     int m_d0;
-    virtual void b0_0();
+    virtual void processEvent(const CHBTimerEvent &event);
     CBrwAA1(void *p);
+    virtual void b0_1();
 };
 
 CBrwAA1::CBrwAA1(void *p)
-    : CBase0AA1c(), CBase1AA1c(), m_20(p), m_a4(31), m_a8(0), m_ac(this), m_bc(1000), m_c0(this), m_d0(1000)
+    : CHBTimerListener(), CBase1AA1c(), m_20(p), m_a4(31), m_a8(0), m_ac(this), m_bc(1000), m_c0(this), m_d0(1000)
 {
     m_24[0] = 1;
     m_24[1] = 21;

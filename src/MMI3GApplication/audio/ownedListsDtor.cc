@@ -1,16 +1,15 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN9A0843fa34D1Ev=0x08094ab4 _ZdlPv=0x0807e414 _ZN9L0843fa34D1Ev=0x0843f790 _ZN9M0843fa34D1Ev=0x0843f7c0 _ZTV9C0843fa34=0x0951a884 _ZN9C0843fa34D2Ev=0x0843fa34 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN8CHBTimerD1Ev=0x08094ab4 _ZdlPv=0x0807e414 _ZN9L0843fa34D1Ev=0x0843f790 _ZN9M0843fa34D1Ev=0x0843f7c0 _ZTV9C0843fa34=0x0951a884 _ZN9C0843fa34D2Ev=0x0843fa34 */
 
-struct A0843fa34 {
-    ~A0843fa34();
-};
+#include "CHBTimer.h"
+
 struct B0843fa34 {
     virtual ~B0843fa34();
 };
 struct L0843fa34 {
     struct E {
         int m_0;
-        A0843fa34 *m_4;
+        CHBTimer *m_4;
     };
     int m_count;
     char m_pad[24];

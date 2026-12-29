@@ -1,21 +1,15 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV15CAudioRangeStub=0x094e77e0 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN16CSoundAttribute0C1Ev=0x08392b60 _ZN16CSoundAttribute1C1Ev=0x08392b28 _ZN16CSoundAttribute3C1Ev=0x08392c8c _ZN11CAudioRangeC1Ev=0x08392cc4 _ZN17CSoundAttribute12C1Ev=0x08392d08 _ZN11CSoundRangeC1Ev=0x08392bb6 _ZN11CSoundTableC1Ev=0x08392c04 _ZN17CSoundAttribute15C1Ev=0x08392c48 _ZN15CAudioRangeStubC1Ev=0x0839317c */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CAudioRange {
 public:
     CAudioRange();
 
     int m_0;
-};
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
 };
 
 class CSoundAttribute0 {

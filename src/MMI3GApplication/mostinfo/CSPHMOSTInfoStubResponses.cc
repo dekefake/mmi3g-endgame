@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CSPHMOSTInfoResponsenwEj=0x0807e738 _ZN20CSPHMOSTInfoResponseC1ERK10CHBProcessij=0x09195c30 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHMOSTInfoResponsePayload {
@@ -24,8 +24,9 @@ private:
     CSPHMOSTInfoResponsePayload m_payload;
 };
 
-class CSPHMOSTInfoStub : public CHBStub {
+class CSPHMOSTInfoStub : public CHBStubBase {
 public:
+    CSPHMOSTInfoStub();
     CSPHMOSTInfoResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09194818");
     void responseDeviceInfo(const int &value1, const unsigned short &value2, const unsigned char &value3, const int &value4, const CHBByteList &value5) __asm__("FUN_091949d0");
     void responseFBlockList(const int &value1, const unsigned short &value2, const CFunctionList &value3) __asm__("FUN_09194918");

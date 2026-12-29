@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CHddMgrDebugResponsenwEj=0x0807e738 _ZN20CHddMgrDebugResponseC1ERK10CHBProcessij=0x08538aec */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CHddMgrDebugResponsePayload {
     char m_pad0[4];
@@ -22,8 +22,9 @@ private:
     CHddMgrDebugResponsePayload m_payload;
 };
 
-class CHddMgrDebugStub : public CHBStub {
+class CHddMgrDebugStub : public CHBStubBase {
 public:
+    CHddMgrDebugStub();
     void sendResponse0(const int &value1, const int &value2) __asm__("FUN_08537ac8");
     void sendResponse1(const int &value1, const int &value2) __asm__("FUN_08537b68");
     void sendResponse2(const int &value1, const int &value2) __asm__("FUN_08537a28");

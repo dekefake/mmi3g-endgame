@@ -1,16 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN11CMediumBaseD2Ev=0x0918c424 _ZTV16CPMediaListModel=0x099d773c _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN11CMediumListC1Ev=0x0876da4c _ZN19CMediaListModelDataC1Ev=0x0918c9fc _ZN19CPlaybackDeviceListC1Ev=0x0876e58c _ZN16CPMediaListModelC2Ev=0x0918cb20 */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 #pragma interface
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
 
 class CMediaListModelData {
 public:

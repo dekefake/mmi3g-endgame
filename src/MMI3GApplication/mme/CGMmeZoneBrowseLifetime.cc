@@ -1,9 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CGMmeZoneBrowseC1Eiii=0x083f0a20 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN19CGMmeZoneControllerC2Ev=0x083ff854 _ZTV15CGMmeZoneBrowse=0x09501ed0 */
 #pragma interface
 
+#include "CHBTimerListener.h"
+
 class CGMmeZoneController;
-class CHBTimerListener;
 class CGMmeZoneBrowse;
 
 class CGMmeZoneController {
@@ -18,18 +19,11 @@ public:
     int m_pad4[2];
 };
 
-class CHBTimerListener {
-public:
-    virtual void vf00();
-    CHBTimerListener();
-};
-
 class CGMmeZoneBrowse : public CGMmeZoneController, public CHBTimerListener {
 public:
     CGMmeZoneBrowse(int, int, int);
     virtual ~CGMmeZoneBrowse();
 
-    int m_pad16[3];
     char m_28[116];
     char m_144[104];
     int m_248;

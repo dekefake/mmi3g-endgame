@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN29CSPHDisplayManagementResponsenwEj=0x0807e738 _ZN29CSPHDisplayManagementResponseC1ERK10CHBProcessij=0x0917c3c8 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPHDisplayManagementResponsePayload {
     int m_0;
@@ -25,8 +25,9 @@ private:
     CSPHDisplayManagementResponsePayload m_payload;
 };
 
-class CSPHDisplayManagementStub : public CHBStub {
+class CSPHDisplayManagementStub : public CHBStubBase {
 public:
+    CSPHDisplayManagementStub();
     CSPHDisplayManagementResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0917a918");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_0917a5b8");
     void responseFadeStarted(const int &value1, const int &value2) __asm__("FUN_0917ae94");

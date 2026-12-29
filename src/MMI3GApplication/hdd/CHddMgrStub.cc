@@ -188,7 +188,7 @@ void CHddMgrStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHddMgrAttributeMessage *message = createMessage(m_clients.at(client));
             message->m_driveState = driveState();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case 0xc0000000:
@@ -197,7 +197,7 @@ void CHddMgrStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHddMgrAttributeMessage *message = createMessage(m_clients.at(client));
             message->m_powerMode = powerMode();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case 0xc0000003:
@@ -206,7 +206,7 @@ void CHddMgrStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHddMgrAttributeMessage *message = createMessage(m_clients.at(client));
             message->m_operation = m_operation;
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case 0xc0000001:
@@ -215,7 +215,7 @@ void CHddMgrStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHddMgrAttributeMessage *message = createMessage(m_clients.at(client));
             message->m_temperature = m_temperature;
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case 0xc0000004:
@@ -224,7 +224,7 @@ void CHddMgrStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHddMgrAttributeMessage *message = createMessage(m_clients.at(client));
             message->m_smartValues = m_smartValues;
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case 0xc0000005:
@@ -233,7 +233,7 @@ void CHddMgrStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHddMgrAttributeMessage *message = createMessage(m_clients.at(client));
             message->m_driveStatus = m_driveStatus;
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case 0xc0000006:
@@ -242,7 +242,7 @@ void CHddMgrStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHddMgrAttributeMessage *message = createMessage(m_clients.at(client));
             message->m_selfTest = m_selfTest;
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case 0xc0000007:
@@ -251,7 +251,7 @@ void CHddMgrStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHddMgrAttributeMessage *message = createMessage(m_clients.at(client));
             message->m_modes = m_modes;
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     }

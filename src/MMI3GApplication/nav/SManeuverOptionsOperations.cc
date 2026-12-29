@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBTimer.h"
+
 class CGrmDbmJob;
-class CHBTimer;
 class CMostHandle;
 class CNavDevicePositioningCtrl;
 class CNavDevicePositioningCtrlItem;
@@ -25,13 +27,6 @@ class CSNCNavRouteGuidanceImplData {
 public:
     int m_0[5];
     CHBTimer *m_20;
-};
-
-class CHBTimer {
-public:
-    bool operator==(const CHBTimer &other) const __asm__("FUN_080949b0");
-
-    int m_0;
 };
 
 class CSNCNavRouteGuidanceImpl {

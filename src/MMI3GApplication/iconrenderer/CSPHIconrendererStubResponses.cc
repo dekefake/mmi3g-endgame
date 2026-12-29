@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN24CSPHIconrendererResponsenwEj=0x0807e738 _ZN24CSPHIconrendererResponseC1ERK10CHBProcessij=0x0905f7c8 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHIconrendererResponsePayload {
@@ -18,8 +18,9 @@ private:
     CSPHIconrendererResponsePayload m_payload;
 };
 
-class CSPHIconrendererStub : public CHBStub {
+class CSPHIconrendererStub : public CHBStubBase {
 public:
+    CSPHIconrendererStub();
     void responseResourceIdForTMCEventIcon(const int &value) __asm__("FUN_0905e974");
     void responseResourceIdForPOIIcon(const int &value) __asm__("FUN_0905e8e4");
     void responseRenderingInformationForRoadIcon(const int &value1, const IconRenderingInformation &value2) __asm__("FUN_0905e83c");

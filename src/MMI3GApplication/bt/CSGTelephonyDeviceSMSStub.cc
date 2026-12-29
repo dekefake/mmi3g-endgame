@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CSGTelephonyDeviceSMSPayload {
 public:
@@ -25,8 +25,9 @@ private:
     CSGTelephonyDeviceSMSPayload m_payload;
 };
 
-class CSGTelephonyDeviceSMSStub : public CHBStub {
+class CSGTelephonyDeviceSMSStub : public CHBStubBase {
 public:
+    CSGTelephonyDeviceSMSStub();
     void notifyAttribute(unsigned id) __asm__("FUN_084d1c94");
 
     const int &attribute0() const { return m_attribute0; }

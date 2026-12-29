@@ -4,7 +4,7 @@
 #pragma interface
 
 #include "CHBString.h"
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CGeneralTimeSettings.h"
 
 typedef unsigned STime;

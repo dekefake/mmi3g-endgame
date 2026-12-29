@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN26CSGTmcWindowClientResponsenwEj=0x0807e738 _ZN26CSGTmcWindowClientResponseC1ERK10CHBProcessij=0x080ec7c4 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGTmcWindowClientResponsePayload {
@@ -19,8 +19,9 @@ private:
     CSGTmcWindowClientResponsePayload m_payload;
 };
 
-class CSGTmcWindowClientStub : public CHBStub {
+class CSGTmcWindowClientStub : public CHBStubBase {
 public:
+    CSGTmcWindowClientStub();
     void sendResponse0(const int &value1, const int &value2, const CUnsignedIntList &value3) __asm__("FUN_08d5e6bc");
     void sendResponse1() __asm__("FUN_08d5e770");
     void sendResponse2() __asm__("FUN_08d5e638");

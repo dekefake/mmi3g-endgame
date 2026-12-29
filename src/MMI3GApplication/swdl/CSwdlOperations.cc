@@ -1,5 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: .LC0=0x095c1444 .LC1=0x095cb47c .LC2=0x095cd1f4 */
+
+#include "CHBTimer.h"
+
 class CASWDLIllegalFscEvent;
 class CASWDLLogPreConditionReaderV0;
 class CASWDLLogPreConditionReaderV1;
@@ -9,7 +12,6 @@ class CASWDLSvmHistory;
 class CGSwdlFlashBase;
 class CHBJobDU;
 class CHBJobDUData;
-class CHBTimer;
 class CSWDLDevCtrlSelection;
 class CSWTimer;
 class CSwdlFlashAccess;
@@ -162,12 +164,6 @@ public:
 class CSwdlFlashAccess {
 public:
     bool lockMutex(int value) __asm__("FUN_086e2cc0");
-};
-
-class CHBTimer {
-public:
-    bool operator==(const CHBTimer &other) const __asm__("FUN_080949b0");
-    void stop() __asm__("FUN_08094a38");
 };
 
 class CHBJobDU {

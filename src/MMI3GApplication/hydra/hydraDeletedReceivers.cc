@@ -3,6 +3,8 @@
 
 #pragma interface
 
+#include "CHBEventReceiver.h"
+
 class CHeapObjectInternalEvent {
 public:
     virtual ~CHeapObjectInternalEvent();
@@ -31,11 +33,6 @@ public:
 class CHeapObjectInternalEvent3 : public CHBInternalEvent {
 public:
     virtual ~CHeapObjectInternalEvent3();
-};
-
-class CHBEventReceiver {
-public:
-    virtual ~CHBEventReceiver();
 };
 
 class CGResourceEventReceiverBase : public CHBEventReceiver {

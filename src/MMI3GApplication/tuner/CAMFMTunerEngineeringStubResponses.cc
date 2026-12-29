@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN29CAMFMTunerEngineeringResponsenwEj=0x0807e738 _ZN29CAMFMTunerEngineeringResponseC1ERK10CHBProcessij=0x084451b0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CAMFMTunerEngineeringResponsePayload {
@@ -30,8 +30,9 @@ private:
     CAMFMTunerEngineeringResponsePayload m_payload;
 };
 
-class CAMFMTunerEngineeringStub : public CHBStub {
+class CAMFMTunerEngineeringStub : public CHBStubBase {
 public:
+    CAMFMTunerEngineeringStub();
     void sendResponse0(const unsigned char &value) __asm__("FUN_08444a7c");
     void sendResponse1(const int &value) __asm__("FUN_084449e4");
     void sendResponse2(const unsigned char &value1, const unsigned char &value2) __asm__("FUN_08444940");

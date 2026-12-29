@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CSPHTmcOnRouteResponsenwEj=0x0807e738 _ZN22CSPHTmcOnRouteResponseC1ERK10CHBProcessij=0x0906f884 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHTmcOnRouteResponsePayload {
@@ -18,8 +18,9 @@ private:
     CSPHTmcOnRouteResponsePayload m_payload;
 };
 
-class CSPHTmcOnRouteStub : public CHBStub {
+class CSPHTmcOnRouteStub : public CHBStubBase {
 public:
+    CSPHTmcOnRouteStub();
     void responseTmcMessage(const CTmcEventDetails &value) __asm__("FUN_0906e86c");
 };
 

@@ -4,7 +4,7 @@
 #pragma interface
 #include "../object/ACCapabilities.h"
 #include "../object/CHBString.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 #include "../object/CSPHCarKombiAttribute1.h"
 #include "../object/CSPHCarKombiAttribute11.h"
 #include "../object/CSPHCarKombiAttribute2.h"

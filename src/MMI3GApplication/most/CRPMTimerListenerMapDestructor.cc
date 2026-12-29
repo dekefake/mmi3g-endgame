@@ -1,16 +1,15 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN14CRPMTimerEntryD1Ev=0x08094ab4 */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN8CHBTimerD1Ev=0x08094ab4 */
+
+#include "CHBTimer.h"
 
 void operator delete(void *);
-struct CRPMTimerEntry {
-    ~CRPMTimerEntry();
-};
 struct CRPMListenerObject {
     virtual ~CRPMListenerObject();
 };
 struct CRPMTimerPair {
     int m_key;
-    CRPMTimerEntry *m_timer;
+    CHBTimer *m_timer;
 };
 struct CRPMListenerPair {
     int m_key;
@@ -42,7 +41,7 @@ void CRPMTimerListenerMap::destroyDeleting()
     m_vtable = g_rpmTimerMapVtable;
     int i;
     for (i = 0; i < m_timers.m_count; i++) {
-        CRPMTimerEntry *timer = m_timers.at(i)->m_timer;
+        CHBTimer *timer = m_timers.at(i)->m_timer;
         if (timer)
             delete timer;
     }

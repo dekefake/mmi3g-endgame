@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV16CBTTelephonyStub=0x0951d600 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN14CNavStringListC1Ev=0x080642b0 _ZN16CBTTelephonyStubC2Ev=0x0846ab90 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[29];
-};
+#include "CHBStubBase.h"
 
 class CNavStringList {
 public:
@@ -24,6 +18,7 @@ public:
     virtual ~CBTTelephonyStub();
 
 private:
+    int m_108[3];
     CNavStringList m_120;
     int m_124[3];
     int m_136;

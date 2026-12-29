@@ -3,6 +3,8 @@
 
 #pragma interface
 #include "CHBString.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 extern const char emptyText[] __asm__("d_09574164");
 
@@ -20,8 +22,7 @@ public:
 class CNavAppListener {
 public:
     CNavAppListener();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CNavAppListener();
     virtual void vf08();
     virtual void vf0c();
     virtual void vf10();
@@ -39,24 +40,10 @@ public:
     int m_4[3];
 };
 
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual void tvf00();
-
-    int m_4[3];
-};
-
 class CNaviContainer {
 public:
     CNaviContainer();
     int m_0[26];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    int m_0[4];
 };
 
 class CSPHNavPoiCtrl : public CNavAppListener, public CSGNavAppEventListener, public CHBTimerListener {

@@ -3,6 +3,8 @@
 #pragma interface "CGTelAudioHandler.cc"
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 struct CHBMessage {
     int m_0[6];
@@ -40,28 +42,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void onTimeout() = 0;
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int interval, int count) __asm__("FUN_08094afc");
-    int isRunning() const { return m_handle != 0; }
-
-private:
-    int m_0[3];
-    int m_handle;
 };
 
 enum DataState {

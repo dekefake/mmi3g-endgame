@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CMostSubSystem.h"
+#include "CHBTimerListener.h"
 
 class Ctemicphoneapi {
 public:
@@ -478,16 +479,6 @@ struct CTelephoneFblock {
     CMostProperty mpyReject;
     char m_a8bc[660];
     CPhoneVersionProperty version;
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void onTimeout() = 0;
-
-private:
-    int m_4[3];
 };
 
 class CHBTimer {

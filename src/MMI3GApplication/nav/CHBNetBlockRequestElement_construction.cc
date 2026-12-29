@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CMostPayloadC1Ei=0x0807dc60 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN18CHBNetBlockRequestC1EiiP16CHBMessageStreamii=0x08dd78c4 _ZN20CHBMostEventListenerC2Ev=0x08dd5990 _ZN25CHBNetBlockRequestElementC1Ev=0x08dd7888 _ZN29CHBNetBlockInformationHandlerC1Eii=0x08dd7b6c _ZN5SDataC1Ev=0x08dd78fc _ZTV29CHBNetBlockInformationHandler=0x09853660 */
 #pragma interface
+
+#include "CHBTimerListener.h"
 
 class CMostPayload {
 public:
@@ -49,20 +51,9 @@ public:
 class CHBMostEventListener {
 public:
     CHBMostEventListener();
-    ~CHBMostEventListener();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~CHBMostEventListener();
     virtual void vf08();
     virtual void vf0c();
-
-    char m_unused4[12];
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    ~CHBTimerListener();
-    virtual void vf00();
 
     char m_unused4[12];
 };

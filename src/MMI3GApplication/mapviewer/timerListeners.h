@@ -4,8 +4,8 @@
 #pragma interface
 #include "../object/CHBLogFuncBase.h"
 #include "../object/CHBString.h"
-#include "../object/CHBTimer.h"
-#include "../object/CHBTimerListener.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CHBMOSTServiceEntryList {
 public:

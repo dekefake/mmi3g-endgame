@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c .LC0=0x0965a1c0 .LC1=0x0965a164 .LC2=0x0965a1e0 .LC3=0x0965a950 .LC4=0x0965a654 .LC5=0x0965a980 */
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
@@ -21,7 +22,6 @@ struct BtObject8;
 struct BtObject9;
 class CTelStub;
 class CBthsHmiCtrl;
-class CHBTimer;
 
 class BtObject10 {
 public:
@@ -214,11 +214,6 @@ public:
     int m_pad168[27];
     char m_276[1128];
     char m_1404[4];
-};
-
-class CHBTimer {
-public:
-    void start(int, int) __asm__("FUN_08094afc");
 };
 
 extern const CHBTraceInfo traceOnSwitchOFF __asm__("d_09cfcc2c");

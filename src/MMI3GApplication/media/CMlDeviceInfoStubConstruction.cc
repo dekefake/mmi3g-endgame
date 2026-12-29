@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV17CMlDeviceInfoStub=0x0959a7e8 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN21CMlDeviceInfoStubDataC1Ev=0x085f7d50 _ZN22CMlDeviceInfoStubData2C1Ev=0x085f7ee8 _ZN17CMlDeviceInfoStubC2Ev=0x085f7f08 */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
+#include "CHBStubBase.h"
 
 class CMlDeviceInfoStubData {
 public:

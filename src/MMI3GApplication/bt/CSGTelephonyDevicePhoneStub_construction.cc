@@ -1,14 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CBaseB6fe4C1Ev=0x084d3cd0 _ZN10CCallLsObjC1Ev=0x08f7c480 _ZN10CTripleSubC1Ev=0x08f7bf24 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN15CTelNameVersionC1Ev=0x08f7c064 _ZN17CTelDeviceAddressC1Ev=0x084a7360 _ZN17CTelPhoneFeaturesC1Ev=0x08f7c134 _ZTV10CBaseB6fe4=0x0953cc60 */
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *, int);
-    virtual void vf00();
-
-    char m_unused4[108];
-};
+#include "CHBStubBase.h"
 
 class CTelDeviceAddress {
 public:
@@ -49,6 +43,7 @@ class CBaseB6fe4 : public CHBStubBase {
 public:
     CBaseB6fe4();
 
+    int m_108;
     CTelDeviceAddress m_112;
     CTripleSub m_128;
     CTelNameVersion m_152;

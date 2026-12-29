@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CAttribute12DataC1Ev=0x09144164 _ZTV21CCarClimatePresCtrl20=0x099d3944 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN10Attribute0C1Ev=0x091443b8 _ZN11Attribute12C1Ev=0x0914421c _ZN11SClimaStateC1Ev=0x0914442c _ZN10SAirVolumeC1Ev=0x091444fc _ZN17SSeatHeatingZonesC1Ev=0x0914477c _ZN16SAuxCapabilitiesC1Ev=0x09144570 _ZN9SAuxStateC1Ev=0x091446e2 _ZN13SAuxTimerDataC1Ev=0x0914463a _ZN14SSeatHeatPopupC1Ev=0x09144802 _ZN21CCarClimatePresCtrl20C2Ev=0x09144ec8 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class Attribute0 {
 public:
@@ -29,14 +31,6 @@ public:
     int m_20;
     int m_24;
     int m_28;
-};
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
 };
 
 class SClimaState {

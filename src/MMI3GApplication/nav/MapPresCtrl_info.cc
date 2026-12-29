@@ -83,7 +83,7 @@ void MapPresCtrl::requestGetInfoForPosition()
     requestInfo(self, point, radius, 1);
 }
 
-void MapPresCtrl::onTimer(const CHBTimerEvent &event)
+void MapPresCtrl::processEvent(const CHBTimerEvent &event)
 {
     CHBTrace trace(&traceTimer);
     if (*event.m_timer == m_scrollTimer) {

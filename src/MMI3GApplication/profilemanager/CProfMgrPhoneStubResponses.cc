@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN21CProfMgrPhoneResponsenwEj=0x0807e738 _ZN21CProfMgrPhoneResponseC1ERK10CHBProcessij=0x091ce14c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CProfMgrPhoneResponsePayload {
@@ -24,8 +24,9 @@ private:
     CProfMgrPhoneResponsePayload m_payload;
 };
 
-class CProfMgrPhoneStub : public CHBStub {
+class CProfMgrPhoneStub : public CHBStubBase {
 public:
+    CProfMgrPhoneStub();
     void notify(unsigned id) __asm__("FUN_091cd168");
     const int &attribute() const { return m_108; }
     CProfMgrPhoneResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091cceb4");

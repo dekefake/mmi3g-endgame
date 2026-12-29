@@ -1,14 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CDial9fcacC1Ev=0x087370b8 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN11SActivationC1Ev=0x08736698 _ZN12DeviceFieldDC1Ev=0x08736b54 _ZN12DeviceFieldFC1Ev=0x08736958 _ZN12DeviceFieldHC1Ev=0x08732330 _ZN14CNavStringListC1Ev=0x080642b0 _ZN22CTelephonyPresCtrlStubC1Ev=0x091b2894 _ZN7CFieldBC1Ev=0x08736778 _ZN7CFieldCC1Ev=0x087367f4 _ZN7CFieldEC1Ev=0x08736870 _ZN7CFieldGC1Ev=0x08732240 _ZN7CFieldJC1Ev=0x08736aec _ZTV22CTelephonyPresCtrlStub=0x099d9cb4 */
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *, int);
-    virtual void vf00();
-
-    char m_unused4[104];
-};
+#include "CHBStubBase.h"
 
 class SActivation {
 public:

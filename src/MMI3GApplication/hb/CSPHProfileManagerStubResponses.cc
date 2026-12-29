@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN26CSPHProfileManagerResponsenwEj=0x0807e738 _ZN26CSPHProfileManagerResponseC1ERK10CHBProcessij=0x091a10e4 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHProfileManagerResponsePayload {
@@ -27,8 +27,9 @@ private:
     CSPHProfileManagerResponsePayload m_payload;
 };
 
-class CSPHProfileManagerStub : public CHBStub {
+class CSPHProfileManagerStub : public CHBStubBase {
 public:
+    CSPHProfileManagerStub();
     CSPHProfileManagerResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0919edb4");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_0919eaf0");
     void responseNewDeviceConnected(const CHBString &value) __asm__("FUN_0919f630");

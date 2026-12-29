@@ -6,6 +6,7 @@
 #include "CGNavDevCommand.h"
 #include "CGNavDevStateMachines.h"
 #include "CGNavDevTimerListener.h"
+#include "CHBTimerListener.h"
 
 class CGNavDevCommandList {
 public:
@@ -32,7 +33,7 @@ public:
     virtual ~CGNavDevCommandQueueSM();
     virtual void addCommand(CGNavDevCommand &command);
     virtual void abortAll();
-    virtual void processTimer(const CNavTimerEvent &event) __asm__("FUN_08d9fc60");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_08d9fc60");
     virtual const char *stateName() const __asm__("FUN_08d9fdb0");
 
 private:

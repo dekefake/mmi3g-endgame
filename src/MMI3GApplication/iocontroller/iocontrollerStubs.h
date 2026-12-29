@@ -2,7 +2,7 @@
 #define IOCONTROLLERSTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CSPHSplashscreenCtrlStub : public CHBStubBase {
 public:

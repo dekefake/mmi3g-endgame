@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CSGNavSdsResponsenwEj=0x0807e738 _ZN17CSGNavSdsResponseC1ERK10CHBProcessij=0x08dd0ef0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGNavSdsResponsePayload {
@@ -28,8 +28,9 @@ private:
     CSGNavSdsResponsePayload m_payload;
 };
 
-class CSGNavSdsStub : public CHBStub {
+class CSGNavSdsStub : public CHBStubBase {
 public:
+    CSGNavSdsStub();
     void responseSP_getFileFromDBIDResult(const CHBString &value1, const int &value2) __asm__("FUN_08dcee30");
     void responseSP_setDestinationResult(const CHBString &value1, const int &value2, const int &value3) __asm__("FUN_08dcf06c");
     void sendResponse4(const CHBString &value) __asm__("FUN_08dced90");

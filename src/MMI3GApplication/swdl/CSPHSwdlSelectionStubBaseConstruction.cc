@@ -1,15 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV25CSPHSwdlSelectionStubBase=0x095d9424 _ZN18CPBrowseAttribute4D1Ev=0x08728124 _ZN9CHBStringD1Ev=0x08077774 _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN20CSwdlVersionInfoListD1Ev=0x0860cb28 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN25CSPHSwdlSelectionStubBaseD1Ev=0x087298b8 _ZN25CSPHSwdlSelectionStubBaseD0Ev=0x08729834 _ZdlPv=0x0807e414 */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 #pragma interface
-
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
 
 class CPBrowseAttribute4 {
 public:
@@ -34,6 +28,7 @@ public:
 
 class CSPHSwdlSelectionStubBase : public CHBStubBase {
 public:
+    CSPHSwdlSelectionStubBase();
     virtual ~CSPHSwdlSelectionStubBase();
 
 private:

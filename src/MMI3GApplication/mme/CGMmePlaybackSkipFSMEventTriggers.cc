@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBFormatStringC1EPKcz=0x0806dd60 _ZN15CHBFormatStringD1Ev=0x0806da00 */
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
@@ -24,15 +25,6 @@ extern const char stateWaitRequested_9[] __asm__("s_095057e0");
 extern const char stateQueue_10[] __asm__("s_095057f0");
 extern const char textNotProcessed[] __asm__("s_0950590c");
 extern const char textSkip[] __asm__("s_09505af8");
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-    void start(int milliseconds, int count) __asm__("FUN_08094afc");
-
-private:
-    int m_0;
-};
 
 class CGMmePlaybackSkipFSMActionHandler {
 public:
@@ -58,7 +50,6 @@ private:
     int m_state;
     int m_isProcessing;
     CHBTimer m_84;
-    int m_pad88[3];
     int m_100;
     int m_pad104[15];
     int m_164;

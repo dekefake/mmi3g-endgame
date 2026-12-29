@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: _ZN25CNavLanguageTimerListenerC2Ev=0x0808581c _ZTV21CSPHNavLanguageObject=0x0956c0c4 _ZN21CSPHNavLanguageObjectC1EP21CNavLanguagePresenter=0x08584d58 _ZN24CNavLanguageSpeechClientC2EPKc=0x0873726c _ZN24CNavLanguageDeviceClientC2EPKc=0x080fb98c _ZN23CNavLanguageSpeakerListC1Ev=0x0810134c _ZN14CNavStringListC1Ev=0x080642b0 _ZN16CHBPeriodicTimerC1EP25CNavLanguageTimerListener=0x08094968 */
+/* asmtree-syms: _ZN16CHBTimerListenerC2Ev=0x0808581c _ZTV21CSPHNavLanguageObject=0x0956c0c4 _ZN21CSPHNavLanguageObjectC1EP21CNavLanguagePresenter=0x08584d58 _ZN24CNavLanguageSpeechClientC2EPKc=0x0873726c _ZN24CNavLanguageDeviceClientC2EPKc=0x080fb98c _ZN23CNavLanguageSpeakerListC1Ev=0x0810134c _ZN14CNavStringListC1Ev=0x080642b0 _ZN16CHBPeriodicTimerC1EP16CHBTimerListener=0x08094968 */
 #include "CSPHNavLanguageObject.h"
 
 extern const char s_ttsPresCtrl[] __asm__("s_0956c6c0");

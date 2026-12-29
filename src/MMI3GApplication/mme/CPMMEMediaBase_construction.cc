@@ -1,15 +1,33 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN14CPMMEMediaBaseC1Ei=0x0879d7b0 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN19CMediastoreListenerC2Ev=0x084666e0 _ZN33CSPHMedialistNotificationListenerC2Ev=0x0918de14 _ZN8CHBTimerC1EP14CPMMEMediaBase=0x08094968 _ZTV14CPMMEMediaBase=0x095ffd30 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN14CPMMEMediaBaseC1Ei=0x0879d7b0 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN19CMediastoreListenerC2Ev=0x084666e0 _ZN33CSPHMedialistNotificationListenerC2Ev=0x0918de14 _ZTV14CPMMEMediaBase=0x095ffd30 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #pragma interface
+
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CPMMEMediaBase;
 
-class CHBTimerListener {
+class CMediastoreListener {
 public:
-    CHBTimerListener();
+    CMediastoreListener();
     virtual void vf00();
     virtual void vf04();
-    virtual void vf08();
+    virtual void processEvent(const CHBTimerEvent &event);
+
+    char m_unused4[12];
+};
+
+class CSPHMedialistNotificationListener {
+public:
+    CSPHMedialistNotificationListener();
+    virtual void vf00();
+
+    char m_unused4[12];
+};
+
+class CPMMEMediaBase : public CHBTimerListener, public CMediastoreListener, public CSPHMedialistNotificationListener {
+public:
+    CPMMEMediaBase(int value);
     virtual void vf0c();
     virtual void vf10();
     virtual void vf14();
@@ -48,38 +66,6 @@ public:
     virtual void vf98();
     virtual void vf9c();
     virtual void vfa0();
-
-    char m_unused4[12];
-};
-
-class CMediastoreListener {
-public:
-    CMediastoreListener();
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-
-    char m_unused4[12];
-};
-
-class CSPHMedialistNotificationListener {
-public:
-    CSPHMedialistNotificationListener();
-    virtual void vf00();
-
-    char m_unused4[12];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CPMMEMediaBase *);
-
-    char m_data0[16];
-};
-
-class CPMMEMediaBase : public CHBTimerListener, public CMediastoreListener, public CSPHMedialistNotificationListener {
-public:
-    CPMMEMediaBase(int value);
 
     int m_48;
     int m_52;

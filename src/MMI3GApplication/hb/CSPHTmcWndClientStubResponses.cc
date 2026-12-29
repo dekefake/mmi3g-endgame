@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN24CSPHTmcWndClientResponsenwEj=0x0807e738 _ZN24CSPHTmcWndClientResponseC1ERK10CHBProcessij=0x090728ac */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHTmcWndClientResponsePayload {
@@ -21,8 +21,9 @@ private:
     CSPHTmcWndClientResponsePayload m_payload;
 };
 
-class CSPHTmcWndClientStub : public CHBStub {
+class CSPHTmcWndClientStub : public CHBStubBase {
 public:
+    CSPHTmcWndClientStub();
     CSPHTmcWndClientResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_090719ec");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_090718a4");
     void sendResponse0(const CTmcMessageDetails &value1, const int &value2, const int &value3, const int &value4, const int &value5) __asm__("FUN_09071b5c");

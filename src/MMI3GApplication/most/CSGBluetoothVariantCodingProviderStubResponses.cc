@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN41CSGBluetoothVariantCodingProviderResponsenwEj=0x0807e738 _ZN41CSGBluetoothVariantCodingProviderResponseC1ERK10CHBProcessij=0x09031f48 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGBluetoothVariantCodingProviderResponsePayload {
@@ -17,8 +17,9 @@ private:
     CSGBluetoothVariantCodingProviderResponsePayload m_payload;
 };
 
-class CSGBluetoothVariantCodingProviderStub : public CHBStub {
+class CSGBluetoothVariantCodingProviderStub : public CHBStubBase {
 public:
+    CSGBluetoothVariantCodingProviderStub();
     void sendResponse0(const CHBString &value) __asm__("FUN_090312b0");
 };
 

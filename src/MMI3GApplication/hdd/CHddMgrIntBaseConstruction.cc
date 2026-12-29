@@ -1,21 +1,15 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN21CHddPartitionInfoDataD1Ev=0x08539b44 _ZN9CHBStringD2Ev=0x08077774 _ZN17CHddPartitionInfoD1Ev=0x08539c0c _ZTV14CHddMgrIntBase=0x095534c4 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN13CHddOperationC1Ev=0x08539424 _ZN15CHddTemperatureC1Ev=0x085393ac _ZN18CHddMgrIntBaseDataC1Ev=0x08539510 _ZN19CHddMgrIntBaseData2C1Ev=0x08539a20 _ZN14CHddMgrIntBaseC2Ev=0x0853a3c4 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CHBString {
 public:
     ~CHBString();
 
     int m_0[5];
-};
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[28];
 };
 
 class CHddOperation {
@@ -51,6 +45,7 @@ public:
     CHddMgrIntBase();
     virtual ~CHddMgrIntBase();
 
+    int m_108[2];
     CHddOperation m_116;
     int m_120;
     CHddTemperature m_124;

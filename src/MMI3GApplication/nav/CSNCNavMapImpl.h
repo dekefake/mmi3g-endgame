@@ -6,6 +6,7 @@
 #include "CHBTrace.h"
 #include "CNavCoreRingSpeicher.h"
 #include "CNavDataBuffer.h"
+#include "CHBTimerListener.h"
 
 #pragma interface
 
@@ -140,27 +141,11 @@ private:
     int m_4[3];
 };
 
-class CNavMapTimerListener {
-public:
-    CNavMapTimerListener();
-    virtual ~CNavMapTimerListener();
-    virtual void onTimer(const CNavTimerEvent &event);
-
-private:
-    int m_4[3];
-};
-
-class CNavMapTimer : public CHBTimer {
-public:
-    CNavMapTimer(CNavMapTimerListener *listener);
-    ~CNavMapTimer();
-};
-
 class CSNCNavMapImpl : public CNavMapObject,
                        public CSNCNavMapStub,
                        public CNavMapRingReceiver,
                        public CNavMapEventReceiver,
-                       public CNavMapTimerListener {
+                       public CHBTimerListener {
 public:
     CSNCNavMapImpl();
     virtual ~CSNCNavMapImpl();
@@ -171,7 +156,7 @@ public:
                                          const unsigned char &height, const int &scale, const SNavMapCorners &corners) __asm__("FUN_081e51e0");
     virtual void readRingSpeicher() __asm__("FUN_081e4a68");
     virtual void processEvent(const CNavMapEvent &event) __asm__("FUN_081e4a8c");
-    virtual void onTimer(const CNavTimerEvent &event) __asm__("FUN_081e4b50");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_081e4b50");
 
 private:
     void sendIsMapCallBackFunctions() __asm__("FUN_081e45cc");
@@ -185,7 +170,7 @@ private:
     void readPositionToManeuver(const SNavCoreMessage *message) __asm__("FUN_081e47d0");
     void readIntersectionZoomDescription(const CHBMessageAddress &client, const SMapIntersectionMessage &message) __asm__("FUN_081e4990");
 
-    CNavMapTimer m_timer;
+    CHBTimer m_timer;
     int m_isRegistered;
     int m_maneuverId;
     CNavOrderVector m_auftragVector;

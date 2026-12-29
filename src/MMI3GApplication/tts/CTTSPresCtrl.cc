@@ -2,14 +2,10 @@
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 class CPersistenceBroker;
 class CTTSPresCtrlData;
-
-class CHBTimer {
-public:
-    int operator==(CHBTimer &) __asm__("FUN_080949b0");
-};
 
 class CTTSPresCtrl {
 public:

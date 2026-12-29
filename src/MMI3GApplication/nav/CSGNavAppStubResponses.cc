@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CSGNavAppResponsenwEj=0x0807e738 _ZN17CSGNavAppResponseC1ERK10CHBProcessij=0x08179704 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGNavAppResponsePayload {
@@ -31,8 +31,9 @@ private:
     CSGNavAppResponsePayload m_payload;
 };
 
-class CSGNavAppStub : public CHBStub {
+class CSGNavAppStub : public CHBStubBase {
 public:
+    CSGNavAppStub();
     void sendResponse0(const int &value1, const CNavRoute &value2) __asm__("FUN_0816f680");
     void sendResponse1(const int &value1, const int &value2) __asm__("FUN_0816f328");
     void sendResponse2(const CHBByteBuffer &value) __asm__("FUN_0816f3d4");

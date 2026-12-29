@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c .LC0=0x096812b4 */
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
@@ -9,7 +10,6 @@ class CADBNumberMatching;
 class CAdbAction;
 class CAdbActionList;
 class CAdbActionQueue;
-class CHBTimer;
 
 struct AddressbookObject2 {
     int m_pad0[335];
@@ -47,12 +47,6 @@ public:
     int m_16;
     int m_pad20[3];
     CHBTimer *m_32;
-};
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-    void start(int, int) __asm__("FUN_08094afc");
 };
 
 extern const CHBTraceInfo traceInfo __asm__("d_09cff4f8");

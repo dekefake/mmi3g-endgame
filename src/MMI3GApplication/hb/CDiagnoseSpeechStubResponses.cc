@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CDiagnoseSpeechResponsenwEj=0x0807e738 _ZN23CDiagnoseSpeechResponseC1ERK10CHBProcessij=0x09085da8 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CDiagnoseSpeechResponsePayload {
@@ -21,8 +21,9 @@ private:
     CDiagnoseSpeechResponsePayload m_payload;
 };
 
-class CDiagnoseSpeechStub : public CHBStub {
+class CDiagnoseSpeechStub : public CHBStubBase {
 public:
+    CDiagnoseSpeechStub();
     CDiagnoseSpeechResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09083a78");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_09083828");
     void sendResponse0() __asm__("FUN_090840a8");

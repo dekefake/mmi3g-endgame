@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN30CSNCNavMapRouteDisplayResponsenwEj=0x0807e738 _ZN30CSNCNavMapRouteDisplayResponseC1ERK10CHBProcessij=0x081db214 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSNCNavMapRouteDisplayResponsePayload {
@@ -20,8 +20,9 @@ private:
     CSNCNavMapRouteDisplayResponsePayload m_payload;
 };
 
-class CSNCNavMapRouteDisplayStub : public CHBStub {
+class CSNCNavMapRouteDisplayStub : public CHBStubBase {
 public:
+    CSNCNavMapRouteDisplayStub();
     void sendResponse0(const CProxyHandle &value1, const CNavDataBuffer &value2) __asm__("FUN_08e56318");
 };
 

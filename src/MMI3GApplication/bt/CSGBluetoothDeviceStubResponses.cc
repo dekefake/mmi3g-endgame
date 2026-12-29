@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN26CSGBluetoothDeviceResponsenwEj=0x0807e738 _ZN26CSGBluetoothDeviceResponseC1ERK10CHBProcessij=0x0848b598 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGBluetoothDeviceResponsePayload {
@@ -26,8 +26,9 @@ private:
     CSGBluetoothDeviceResponsePayload m_payload;
 };
 
-class CSGBluetoothDeviceStub : public CHBStub {
+class CSGBluetoothDeviceStub : public CHBStubBase {
 public:
+    CSGBluetoothDeviceStub();
     void responseGetConnectionHistory(const int &state, const CBTConnectionHistory &connectionHistory) __asm__("FUN_0848a1a8");
     void responseStoreDatabase(const int &state) __asm__("FUN_08489cd8");
     void responseDeleteDatabase(const int &state) __asm__("FUN_08489c44");

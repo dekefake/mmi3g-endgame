@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN13SWavebandInfoC1Ev=0x09073888 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 class CTVStationData;
 
@@ -29,11 +30,6 @@ public:
 class CSWDataBuffer : public CHBInputStream {
 public:
     CSWDataBuffer &read(CTVStationData &) __asm__("FUN_0805e9d8");
-};
-
-class CHBTimer {
-public:
-    void start(int, int) __asm__("FUN_08094afc");
 };
 
 class SWavebandInfoList {

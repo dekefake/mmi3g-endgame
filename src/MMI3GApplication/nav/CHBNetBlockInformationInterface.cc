@@ -26,7 +26,7 @@ void CHBNetBlockInformationStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBNetBlockInformationStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_nodeCount = nodeCount();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_NETWORK_STATE:
@@ -35,7 +35,7 @@ void CHBNetBlockInformationStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBNetBlockInformationStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_networkState = networkState();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_OWN_ADDRESS:
@@ -44,7 +44,7 @@ void CHBNetBlockInformationStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBNetBlockInformationStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_ownAddress = ownAddress();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_VERSION:
@@ -53,7 +53,7 @@ void CHBNetBlockInformationStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBNetBlockInformationStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_version = version();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     case ATTRIBUTE_CONFIGURATION:
@@ -62,7 +62,7 @@ void CHBNetBlockInformationStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CHBNetBlockInformationStubMessage *message = createMessage(m_clients.at(client));
             message->data().m_configuration = configuration();
-            CHBStub::sendAttribute(client, message);
+            CHBStubBase::sendAttribute(client, message);
         }
         break;
     }

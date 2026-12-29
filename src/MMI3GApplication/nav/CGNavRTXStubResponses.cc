@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CGNavRTXResponsenwEj=0x0807e738 _ZN16CGNavRTXResponseC1ERK10CHBProcessij=0x0818042c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CGNavRTXResponsePayload {
     char m_pad0[860];
@@ -24,8 +24,9 @@ private:
     CGNavRTXResponsePayload m_payload;
 };
 
-class CGNavRTXStub : public CHBStub {
+class CGNavRTXStub : public CHBStubBase {
 public:
+    CGNavRTXStub();
     void sendResponse0(const int &value1, const int &value2, const int &value3, const int &value4) __asm__("FUN_0817f6d0");
     void sendResponse1(const int &value1, const int &value2, const int &value3) __asm__("FUN_0817f620");
     void sendResponse2(const int &value) __asm__("FUN_0817f588");

@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBTrace.h"
+#include "CHBTimerListener.h"
 
 void *operator new(unsigned size) throw();
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
@@ -195,13 +196,6 @@ public:
     int isEmpty() const __asm__("FUN_088c7df2");
 
     int m_bits;
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    int m_4[3];
 };
 
 class CHBTimer {

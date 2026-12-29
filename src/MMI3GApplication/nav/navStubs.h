@@ -15,7 +15,7 @@
 #include "../object/CHBNetBlockDeviceInfoRequest.h"
 #include "../object/CHBSqlStringList.h"
 #include "../object/CHBString.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 #include "../object/CHBUnacknowledgedMessage.h"
 #include "../object/CHBUnansweredMessage.h"
 #include "../object/CMapTypeZoomList.h"

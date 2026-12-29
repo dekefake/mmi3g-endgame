@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CDSIShellResponsenwEj=0x0807e738 _ZN17CDSIShellResponseC1ERK10CHBProcessij=0x087062b0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CDSIShellResponsePayload {
     unsigned short m_0;
@@ -18,8 +18,9 @@ private:
     CDSIShellResponsePayload m_payload;
 };
 
-class CDSIShellStub : public CHBStub {
+class CDSIShellStub : public CHBStubBase {
 public:
+    CDSIShellStub();
     void sendResponse0(const unsigned short &value1, const int &value2, const int &value3) __asm__("FUN_087055bc");
 };
 

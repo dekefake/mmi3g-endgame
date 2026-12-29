@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV11CDSyncBase0=0x09930108 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZTV18CDSyncListHandling=0x09624880 _ZN18CPlaylistEntryListC1Ev=0x08774414 _ZN12CDSyncTrListC1EP24CDSyncTransactionHandler=0x087cbd6c _ZN14CDSyncTrSearchC1EP21CPMMEDirectedSyncDataP24CDSyncTransactionHandler=0x087cbdac _ZN13CDSyncTrStateC1EP24CDSyncTransactionHandler=0x087cbc14 _ZN15CDSyncListPairsC1Ev=0x087cbe00 _ZN18CDSyncListHandlingC1EP21CPMMEDirectedSyncData=0x087cbe28 */
 #pragma interface
+
+#include "CHBTimerListener.h"
 
 class CPMMEDirectedSyncData;
 
@@ -10,15 +12,6 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void onTimer();
-private:
-    int m_4[3];
 };
 
 class CDSyncTransactionObserver {

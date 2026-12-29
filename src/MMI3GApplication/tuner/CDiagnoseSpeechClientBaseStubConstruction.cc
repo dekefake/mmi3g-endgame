@@ -1,15 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV29CDiagnoseSpeechClientBaseStub=0x0998eb9c _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN9CHBStringD1Ev=0x08077774 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN29CDiagnoseSpeechClientBaseStubD1Ev=0x09083b48 _ZN29CDiagnoseSpeechClientBaseStubD0Ev=0x09083ab8 _ZdlPv=0x0807e414 _ZN29CDiagnoseSpeechClientBaseStubD2Ev=0x09083bd0 */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 #pragma interface
-
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
 
 class CHBSqlStringList {
 public:
@@ -20,6 +14,7 @@ public:
 
 class CDiagnoseSpeechClientBaseStub : public CHBStubBase {
 public:
+    CDiagnoseSpeechClientBaseStub();
     virtual ~CDiagnoseSpeechClientBaseStub();
 
 private:

@@ -4,6 +4,7 @@
 #pragma interface
 #include "CHBString.h"
 #include "CNavStringList.h"
+#include "CHBTimerListener.h"
 
 class CNavLanguagePresenter;
 
@@ -103,16 +104,6 @@ public:
     ~CNavLanguageDeviceClient();
 };
 
-class CNavLanguageTimerListener {
-public:
-    CNavLanguageTimerListener();
-    ~CNavLanguageTimerListener();
-    virtual void slot0();
-
-protected:
-    int m_4[3];
-};
-
 class CNavLanguageSpeakerList {
 public:
     CNavLanguageSpeakerList();
@@ -124,7 +115,7 @@ private:
 
 class CHBPeriodicTimer {
 public:
-    CHBPeriodicTimer(CNavLanguageTimerListener *listener);
+    CHBPeriodicTimer(CHBTimerListener *listener);
     ~CHBPeriodicTimer();
 
 private:
@@ -133,7 +124,7 @@ private:
 
 class CSPHNavLanguageObject : public CNavLanguageSpeechClient,
         public CNavLanguageDeviceClient,
-        public CNavLanguageTimerListener {
+        public CHBTimerListener {
 public:
     CSPHNavLanguageObject(CNavLanguagePresenter *presenter);
     int setState(const int &state) __asm__("FUN_0858486c");

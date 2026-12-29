@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CSPUSBSDCData.h"
 
 struct CSPUSBSDCAttributes {
@@ -15,8 +15,9 @@ struct CSPUSBSDCStubMessage : public CHBStubMessage {
     CSPUSBSDCAttributes m_attributes;
 };
 
-class CSPUSBSDCStub : public CHBStub {
+class CSPUSBSDCStub : public CHBStubBase {
 public:
+    CSPUSBSDCStub();
     void sendAttribute(unsigned id) __asm__("FUN_089c28f4");
 
 private:
@@ -43,7 +44,7 @@ void CSPUSBSDCStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CSPUSBSDCStubMessage *msg = createMessage(m_clients.at(client));
             msg->attributes().m_devices = devices();
-            CHBStub::sendAttribute(client, msg);
+            CHBStubBase::sendAttribute(client, msg);
         }
         break;
     }
@@ -53,7 +54,7 @@ void CSPUSBSDCStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CSPUSBSDCStubMessage *msg = createMessage(m_clients.at(client));
             msg->attributes().m_state = state();
-            CHBStub::sendAttribute(client, msg);
+            CHBStubBase::sendAttribute(client, msg);
         }
         break;
     }
@@ -63,7 +64,7 @@ void CSPUSBSDCStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CSPUSBSDCStubMessage *msg = createMessage(m_clients.at(client));
             msg->attributes().m_powerStates = powerStates();
-            CHBStub::sendAttribute(client, msg);
+            CHBStubBase::sendAttribute(client, msg);
         }
         break;
     }
@@ -73,7 +74,7 @@ void CSPUSBSDCStub::sendAttribute(unsigned id)
         if (client >= 0) {
             CSPUSBSDCStubMessage *msg = createMessage(m_clients.at(client));
             msg->attributes().m_mode = mode();
-            CHBStub::sendAttribute(client, msg);
+            CHBStubBase::sendAttribute(client, msg);
         }
         break;
     }

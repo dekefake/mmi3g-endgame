@@ -65,8 +65,9 @@ struct CHBSyncRoutingStubMessage : public CHBStubMessage {
     CHBSyncRoutingData m_data;
 };
 
-class CHBSyncRoutingStub : public CHBStub {
+class CHBSyncRoutingStub : public CHBStubBase {
 public:
+    CHBSyncRoutingStub();
     void responseInitResource(const CHBString &handle, const CHBString &source, const int &result,
                               const CHBStream &delay, const CHBStream &channels) __asm__("FUN_08de75e8");
     void responseDeinitResource(const CHBString &handle, const int &result, const CHBStream &channels)

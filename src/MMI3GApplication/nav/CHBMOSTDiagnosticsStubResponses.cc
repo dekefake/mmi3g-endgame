@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN26CHBMOSTDiagnosticsResponsenwEj=0x0807e738 _ZN26CHBMOSTDiagnosticsResponseC1ERK10CHBProcessij=0x08ded4b8 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CHBMOSTDiagnosticsResponsePayload {
@@ -18,8 +18,9 @@ private:
     CHBMOSTDiagnosticsResponsePayload m_payload;
 };
 
-class CHBMOSTDiagnosticsStub : public CHBStub {
+class CHBMOSTDiagnosticsStub : public CHBStubBase {
 public:
+    CHBMOSTDiagnosticsStub();
     void sendResponse0(const CHBMOSTErrorList &value) __asm__("FUN_08debd7c");
 };
 

@@ -1,16 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CTVEpgListC1Ev=0x089b3e0c _ZN10CTVEwsListC1Ev=0x089b42f0 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN12CTVEpgDetailC1Ev=0x0907d398 _ZN13CTVTunerProxyC1Ev=0x091bef64 _ZN14CTVServiceListC1Ev=0x089af1fc _ZN15CTVTunedProgramC1Ev=0x0907caf0 _ZN7CIdListC1Ev=0x08099b5c _ZTV13CTVTunerProxy=0x099da908 */
 #include "CHBString.h"
+#include "CHBStubBase.h"
 
 #pragma interface
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *name, int count);
-    virtual void vf00();
-
-    int m_4[27];
-};
 
 class CTVServiceList {
 public:
@@ -61,6 +54,7 @@ public:
     CTVTunerProxy();
 
 private:
+    int m_108;
     CTVServiceList m_services;
     CTVTunedProgram m_tunedProgram;
     CIdList m_256;

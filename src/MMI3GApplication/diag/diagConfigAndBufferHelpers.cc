@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-optimize-sibling-calls */
-/* asmtree-syms: strcmp=0x0804bcd4 _Znwj=0x0807e738 _Znaj=0x0807e760 _ZdlPv=0x0807e414 _ZN13CReaderHolderC1EPv=0x08954758 _ZN19CDiagResponseHolderC1EPv=0x089547b0 _ZN18CMUSparePartHolderC1EPv=0x0895523c _ZN11CDiagFblockC2Ev=0x08fd3908 _ZN15CDiagFblockBaseC2Ev=0x08fd38ec _ZN15CDiagFblockImplC1Ev=0x08fd33f0 _ZN8CDiagKeyC1Eiiic=0x08fd7190 _ZN12CDiagWrapperC1Ev=0x08fd77d8 _ZN17CRBDiagServiceKeyC1Ev=0x08fd9130 _ZN17CRBDiagServiceKeyD1Ev=0x08fd92f4 _ZN13CRBDiagActionC1EPvi=0x093a945c _ZN13CRBDiagActionD1Ev=0x093a94a0 _ZN31CSGTelephonyDevicePhoneListenerC2Ev=0x084d9348 _ZN22CHBErrorMemoryListenerC2Ev=0x08071044 _ZTV33CSGTelephonyDevicePhoneClientBase=0x0997050c _ZN33CSGTelephonyDevicePhoneClientBaseC2EPv=0x08fe0c70 _ZN12CDiagRequestC1EPvti=0x093a6d98 _ZN12CDiagRequestD1Ev=0x093a6dd4 _ZTV12CDiagRequest=0x09a249f4 _ZTV18CRBDiagQueuedInput=0x09a24930 _ZN18CRBDiagQueuedInputC1ERKS_=0x093a5de0 _ZN16CRBDiagArgumentsD1Ev=0x093a7ba8 _ZN9CHBStringD1Ev=0x08077774 _ZN11CRBDiagTaskD2Ev=0x093a578c _ZTV24CDiagParameterObjectBase=0x09a24a04 _ZN24CDiagParameterObjectBaseD1Ev=0x093a7c38 _ZN24CDiagParameterObjectBaseD2Ev=0x093a7c88 _ZN17CDiagServiceEntryC1EPvRK12CDiagRequest=0x093a7a10 _ZN17CDiagServiceEntryD1Ev=0x093a7a48 _ZN15CDiagServiceKeyC1Eii=0x093a6e20 _ZN21CRBDiagExecInfoObjectC1Eii=0x093a93c8 _ZN19CRBDiagAsyncSectionC2EPv=0x093ac838 _ZN19CASWDLTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP19CASWDLTimerListener=0x08094968 _ZTV16CRBDiagTimerImpl=0x09a252f0 _ZN16CRBDiagTimerImplC1EPvS0_=0x093ad1c0 _ZN15CDiagParametersC1ERKS_=0x08fd62fc _ZN15CDiagParametersD1Ev=0x086f1f08 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: strcmp=0x0804bcd4 _Znwj=0x0807e738 _Znaj=0x0807e760 _ZdlPv=0x0807e414 _ZN13CReaderHolderC1EPv=0x08954758 _ZN19CDiagResponseHolderC1EPv=0x089547b0 _ZN18CMUSparePartHolderC1EPv=0x0895523c _ZN11CDiagFblockC2Ev=0x08fd3908 _ZN15CDiagFblockBaseC2Ev=0x08fd38ec _ZN15CDiagFblockImplC1Ev=0x08fd33f0 _ZN8CDiagKeyC1Eiiic=0x08fd7190 _ZN12CDiagWrapperC1Ev=0x08fd77d8 _ZN17CRBDiagServiceKeyC1Ev=0x08fd9130 _ZN17CRBDiagServiceKeyD1Ev=0x08fd92f4 _ZN13CRBDiagActionC1EPvi=0x093a945c _ZN13CRBDiagActionD1Ev=0x093a94a0 _ZN31CSGTelephonyDevicePhoneListenerC2Ev=0x084d9348 _ZN22CHBErrorMemoryListenerC2Ev=0x08071044 _ZTV33CSGTelephonyDevicePhoneClientBase=0x0997050c _ZN33CSGTelephonyDevicePhoneClientBaseC2EPv=0x08fe0c70 _ZN12CDiagRequestC1EPvti=0x093a6d98 _ZN12CDiagRequestD1Ev=0x093a6dd4 _ZTV12CDiagRequest=0x09a249f4 _ZTV18CRBDiagQueuedInput=0x09a24930 _ZN18CRBDiagQueuedInputC1ERKS_=0x093a5de0 _ZN16CRBDiagArgumentsD1Ev=0x093a7ba8 _ZN9CHBStringD1Ev=0x08077774 _ZN11CRBDiagTaskD2Ev=0x093a578c _ZTV24CDiagParameterObjectBase=0x09a24a04 _ZN24CDiagParameterObjectBaseD1Ev=0x093a7c38 _ZN24CDiagParameterObjectBaseD2Ev=0x093a7c88 _ZN17CDiagServiceEntryC1EPvRK12CDiagRequest=0x093a7a10 _ZN17CDiagServiceEntryD1Ev=0x093a7a48 _ZN15CDiagServiceKeyC1Eii=0x093a6e20 _ZN21CRBDiagExecInfoObjectC1Eii=0x093a93c8 _ZN19CRBDiagAsyncSectionC2EPv=0x093ac838 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZTV16CRBDiagTimerImpl=0x09a252f0 _ZN16CRBDiagTimerImplC1EPvS0_=0x093ad1c0 _ZN15CDiagParametersC1ERKS_=0x08fd62fc _ZN15CDiagParametersD1Ev=0x086f1f08 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #pragma interface
+
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 typedef __SIZE_TYPE__ size_t;
 void *operator new(size_t size) throw();
@@ -123,8 +126,7 @@ struct CDiagFblockImpl {
 class CDiagFblock : public CDiagFblockBase, public CDiagFblockListener {
 public:
     CDiagFblock();
-    virtual void v0();
-    virtual void v1();
+    virtual ~CDiagFblock();
     virtual void v2();
     virtual void v3();
     virtual void v4();
@@ -329,8 +331,7 @@ void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 class CSGTelephonyDevicePhoneListener {
 public:
     CSGTelephonyDevicePhoneListener();
-    virtual void v0();
-    virtual void v1();
+    virtual ~CSGTelephonyDevicePhoneListener();
     virtual void v2();
     virtual void v3();
     virtual void v4();
@@ -472,8 +473,7 @@ CSGTelephonyDevicePhoneClientBase::CSGTelephonyDevicePhoneClientBase(void *conte
 
 class IGraDbmAccess {
 public:
-    virtual void v0();
-    virtual void v1();
+    virtual ~IGraDbmAccess();
     virtual int isAvailable();
 };
 
@@ -491,8 +491,7 @@ int graDbmIsAvailable()
 
 class ICloneableDiagObj {
 public:
-    virtual void v0();
-    virtual void v1();
+    virtual ~ICloneableDiagObj();
     virtual ICloneableDiagObj *clone();
 };
 
@@ -681,25 +680,12 @@ int CRBDiagTimerImplAccess::expire(void *execInfo)
 class CRBDiagAsyncSection {
 public:
     CRBDiagAsyncSection(void *factory);
-    virtual void v0();
-    virtual void v1();
+    virtual ~CRBDiagAsyncSection();
     virtual void v2();
     int m_4[8];
 };
 
-class CASWDLTimerListener {
-public:
-    CASWDLTimerListener();
-    virtual void onTimer();
-    int m_4[3];
-};
-
-struct CHBTimer {
-    CHBTimer(CASWDLTimerListener *listener);
-    int m_0[4];
-};
-
-class CRBDiagTimerImpl : public CRBDiagAsyncSection, public CASWDLTimerListener {
+class CRBDiagTimerImpl : public CRBDiagAsyncSection, public CHBTimerListener {
 public:
     CRBDiagTimerImpl(void *factory, void *owner);
 
@@ -711,7 +697,7 @@ public:
 };
 
 CRBDiagTimerImpl::CRBDiagTimerImpl(void *factory, void *owner)
-    : CRBDiagAsyncSection(factory), CASWDLTimerListener(), m_owner(owner), m_56(0), m_60(0), m_64(0)
+    : CRBDiagAsyncSection(factory), CHBTimerListener(), m_owner(owner), m_56(0), m_60(0), m_64(0)
 {
     m_timer = new CHBTimer(this);
 }

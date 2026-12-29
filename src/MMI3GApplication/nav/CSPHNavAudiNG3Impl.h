@@ -1945,7 +1945,7 @@ public:
     void responsePoiValueList() __asm__("FUN_085753ac");
     void resetRouteCosts(CRouteCosts &costs) __asm__("FUN_08576ba0");
     void sendCurrentRoute(int reachedDestinations) __asm__("FUN_08575028");
-    void processEvent(const CNavTimerEvent &event) __asm__("FUN_08575284");
+    void processEvent(const CHBTimerEvent &event) __asm__("FUN_08575284");
     void requestRgSetPosition(const CLocationDescriptions &descriptions) __asm__("FUN_08577220");
     void checkRouteData(const CRouteDescription &description, CRoute &route) __asm__("FUN_08577e4c");
     void requestRgCalculateRoute(const CRouteDescription &description, const int &routeCount)

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CGMap2DResponsenwEj=0x0807e738 _ZN15CGMap2DResponseC1ERK10CHBProcessij=0x08d2d5c0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CGMap2DResponsePayload {
@@ -25,8 +25,9 @@ private:
     CGMap2DResponsePayload m_payload;
 };
 
-class CGMap2DStub : public CHBStub {
+class CGMap2DStub : public CHBStubBase {
 public:
+    CGMap2DStub();
     void sendResponse0(const CGMapCamera &value) __asm__("FUN_08d29888");
     void sendResponse1(const CGMapObjectSelection &value) __asm__("FUN_08d297e8");
     void sendResponse3(const CGMapCamera &value) __asm__("FUN_08d295fc");

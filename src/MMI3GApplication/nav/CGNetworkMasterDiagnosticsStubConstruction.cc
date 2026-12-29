@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV30CGNetworkMasterDiagnosticsStub=0x098594b4 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN30CGNetworkMasterDiagnosticsStubC2Ev=0x08dedb3c */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[32];
-};
+#include "CHBStubBase.h"
 
 class CGNetworkMasterDiagnosticsStub : public CHBStubBase {
 public:
@@ -17,6 +11,7 @@ public:
     virtual ~CGNetworkMasterDiagnosticsStub();
 
 private:
+    int m_108[6];
     int m_132;
     int m_136;
     int m_140;

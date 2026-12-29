@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CSPVCardResponsenwEj=0x0807e738 _ZN16CSPVCardResponseC1ERK10CHBProcessij=0x091c8bd4 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPVCardResponsePayload {
     int m_0;
@@ -17,8 +17,9 @@ private:
     CSPVCardResponsePayload m_payload;
 };
 
-class CSPVCardStub : public CHBStub {
+class CSPVCardStub : public CHBStubBase {
 public:
+    CSPVCardStub();
     CSPVCardResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091c7e24");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_091c7cec");
     void sendResponse0(const int &value1, const int &value2) __asm__("FUN_091c7ef4");

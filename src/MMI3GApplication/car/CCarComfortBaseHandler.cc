@@ -1,11 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
 class CCarComfortBaseHandlerData;
-class CHBTimer;
 
 class CCarComfortBaseHandler {
 public:
@@ -51,11 +51,6 @@ public:
     int m_pad[8];
     int m_value;
     CHBTimer *m_timer;
-};
-
-class CHBTimer {
-public:
-    int operator==(CHBTimer &) __asm__("FUN_080949b0");
 };
 
 class CCarComfortBaseHandlerData {

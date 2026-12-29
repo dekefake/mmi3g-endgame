@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CSPHAddressbookResponsenwEj=0x0807e738 _ZN23CSPHAddressbookResponseC1ERK10CHBProcessij=0x09127238 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHAddressbookResponsePayload {
@@ -32,8 +32,9 @@ private:
     CSPHAddressbookResponsePayload m_payload;
 };
 
-class CSPHAddressbookStub : public CHBStub {
+class CSPHAddressbookStub : public CHBStubBase {
 public:
+    CSPHAddressbookStub();
     CSPHAddressbookResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09123e88");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_091238ac");
     void responseDeleteAllResult(const int &value) __asm__("FUN_091247f0");

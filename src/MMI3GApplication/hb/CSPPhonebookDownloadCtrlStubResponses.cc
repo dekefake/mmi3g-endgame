@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN32CSPPhonebookDownloadCtrlResponsenwEj=0x0807e738 _ZN32CSPPhonebookDownloadCtrlResponseC1ERK10CHBProcessij=0x091cc0b0 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPPhonebookDownloadCtrlResponsePayload {
     char m_pad0[8];
@@ -20,8 +20,9 @@ private:
     CSPPhonebookDownloadCtrlResponsePayload m_payload;
 };
 
-class CSPPhonebookDownloadCtrlStub : public CHBStub {
+class CSPPhonebookDownloadCtrlStub : public CHBStubBase {
 public:
+    CSPPhonebookDownloadCtrlStub();
     CSPPhonebookDownloadCtrlResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091cae44");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_091cacac");
     void sendResponse0(const int &value) __asm__("FUN_091cb0ec");

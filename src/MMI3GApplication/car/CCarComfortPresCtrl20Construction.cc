@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CRDKCapabilitiesDataC1Ev=0x0914b1b4 _ZTV21CCarComfortPresCtrl20=0x099d3d30 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN22SeatmemoryCapabilitiesC1Ev=0x0914b02c _ZN10SeatMemoryC1Ev=0x0914b0f0 _ZN15RDKCapabilitiesC1Ev=0x0914b23c _ZN19RDKCurrentPressuresC1Ev=0x0914b300 _ZN18RDKTargetPressuresC1Ev=0x0914b3a4 _ZN22RDKCurrentTemperaturesC1Ev=0x0914b448 _ZN13RDKTireStatusC1Ev=0x0914b580 _ZN15RDKSensorStatusC1Ev=0x0914b4ec _ZN23DoorLockingCapabilitiesC1Ev=0x0914b614 _ZN24DoorLockingFunctionalityC1Ev=0x0914b738 _ZN18DoorLockingComfortC1Ev=0x0914b7d0 _ZN17WiperCapabilitiesC1Ev=0x0914b848 _ZN21CCarComfortPresCtrl20C2Ev=0x0914c18c */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[26];
-};
+#include "CHBStubBase.h"
 
 class SeatmemoryCapabilities {
 public:

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 extern const char textTimerName[] __asm__("s_095c0120");
 extern const CHBTraceInfo traceStartDeviceAborted __asm__("d_09ce4acc");
@@ -20,10 +21,6 @@ extern const char textStartWaitForReboot[] __asm__("s_095c0508");
 extern const CHBTraceInfo traceStartWaitDownloadDevice __asm__("d_09ce4b44");
 extern const char textStartWaitDownloadDevice[] __asm__("s_095c0530");
 
-struct CHBTimer {
-    int m_0[7];
-};
-
 class CSWDLProcessTimer {
 public:
     void startTimerDeviceAborted(unsigned device) __asm__("FUN_086a27cc");
@@ -40,17 +37,25 @@ private:
 
     int m_0[6];
     CHBTimer m_timerWaitDownloadDevice;
+    int m_pad1[3];
     int m_52[7];
     CHBTimer m_timerProcessingOpenFile;
+    int m_pad3[3];
     CHBTimer m_timerProcessingReadBlock;
+    int m_pad4[3];
     int m_136[2];
     CHBTimer m_timerWaitForReboot;
+    int m_pad6[3];
     CHBTimer m_timerDelaySendDownloadAvailable;
+    int m_pad7[3];
     int m_200[1];
     CHBTimer m_timerKeepAlive;
+    int m_pad9[3];
     CHBTimer m_timerDeviceAborted;
+    int m_pad10[3];
     int m_260[1];
     CHBTimer m_timerDelayContinueAfterCDError;
+    int m_pad[3];
     int m_292[7];
     int m_idWaitDownloadDevice;
     int m_324[1];

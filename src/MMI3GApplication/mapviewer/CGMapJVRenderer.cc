@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV15CGMapJVRenderer=0x093e0c8c _ZN15CGMapJVRendererD1Ev=0x080bc0a8 _ZN15CGMapJVRendererD0Ev=0x080bbf0c _ZN20CGLConfigurationListD1Ev=0x0804d504 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN20CGManeuverAppearanceD1Ev=0x08052a70 _ZN9CHBStringD1Ev=0x08077774 _ZN10CGLContextD1Ev=0x08d0844c _ZN15CIconImageCacheD1Ev=0x080bbea8 _ZN8CIconKeyD1Ev=0x08d1c1fc _ZN11CIconFinderD1Ev=0x08d1c43c _ZN22CGMapSymbolicJVStyleDBD1Ev=0x080bef94 _ZN14CGMapIconTableD1Ev=0x080bbe80 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN24CGMapWindowManagerClientD2Ev=0x08d2157c _ZN20CGMapBasicInfoDrawerD2Ev=0x08d4fc48 _ZdlPv=0x0807e414 _ZThn232_N15CGMapJVRenderer11setWindowIdERK13CGMapWindowId=0x080be24c _ZThn232_N15CGMapJVRenderer14responseUpdateEiRK12CGMapSurface=0x080be188 _ZThn8_N15CGMapJVRendererD1Ev=0x080bc09c _ZThn8_N15CGMapJVRendererD0Ev=0x080bbf00 _ZThn232_N15CGMapJVRendererD1Ev=0x080bc08c _ZThn232_N15CGMapJVRendererD0Ev=0x080bbef0 _ZThn248_N15CGMapJVRendererD1Ev=0x080bc07c _ZThn248_N15CGMapJVRendererD0Ev=0x080bbee0 _ZThn272_N15CGMapJVRendererD1Ev=0x080bc06c _ZThn272_N15CGMapJVRendererD0Ev=0x080bbed0 _ZThn272_N15CGMapJVRenderer12processEventEP13CHBTimerEvent=0x080bddd8 */
+/* asmtree-syms: _ZThn272_N15CGMapJVRenderer12processEventERK13CHBTimerEvent=0x080bddd8 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZTV15CGMapJVRenderer=0x093e0c8c _ZN15CGMapJVRendererD1Ev=0x080bc0a8 _ZN15CGMapJVRendererD0Ev=0x080bbf0c _ZN20CGLConfigurationListD1Ev=0x0804d504 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN20CGManeuverAppearanceD1Ev=0x08052a70 _ZN9CHBStringD1Ev=0x08077774 _ZN10CGLContextD1Ev=0x08d0844c _ZN15CIconImageCacheD1Ev=0x080bbea8 _ZN8CIconKeyD1Ev=0x08d1c1fc _ZN11CIconFinderD1Ev=0x08d1c43c _ZN22CGMapSymbolicJVStyleDBD1Ev=0x080bef94 _ZN14CGMapIconTableD1Ev=0x080bbe80 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN24CGMapWindowManagerClientD2Ev=0x08d2157c _ZN20CGMapBasicInfoDrawerD2Ev=0x08d4fc48 _ZdlPv=0x0807e414 _ZThn232_N15CGMapJVRenderer11setWindowIdERK13CGMapWindowId=0x080be24c _ZThn232_N15CGMapJVRenderer14responseUpdateEiRK12CGMapSurface=0x080be188 _ZThn8_N15CGMapJVRendererD1Ev=0x080bc09c _ZThn8_N15CGMapJVRendererD0Ev=0x080bbf00 _ZThn232_N15CGMapJVRendererD1Ev=0x080bc08c _ZThn232_N15CGMapJVRendererD0Ev=0x080bbef0 _ZThn248_N15CGMapJVRendererD1Ev=0x080bc07c _ZThn248_N15CGMapJVRendererD0Ev=0x080bbee0 _ZThn272_N15CGMapJVRendererD1Ev=0x080bc06c _ZThn272_N15CGMapJVRendererD0Ev=0x080bbed0 */
 #define CHBSTRING_INLINE_COMPARE_ASSIGN
 #include "CGMapJVRenderer.h"
 #include "CHBTrace.h"
@@ -80,10 +80,10 @@ void CGMapJVRenderer::setRotation(int axis, float angle)
     redrawIfVisible();
 }
 
-void CGMapJVRenderer::processEvent(CHBTimerEvent *event)
+void CGMapJVRenderer::processEvent(const CHBTimerEvent &event)
 {
     CHBTrace trace(&traceProcessEvent);
-    if (m_timer == *event->m_timer && m_isAnimated == 1 && m_isVisible && m_window.isValid()) {
+    if (m_timer == *event.m_timer && m_isAnimated == 1 && m_isVisible && m_window.isValid()) {
         if (m_animation.animate(&m_transformation))
             m_timer.start(m_styles.animationInterval(), 1);
         redraw(0);

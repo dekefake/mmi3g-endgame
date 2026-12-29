@@ -4,7 +4,7 @@
 #pragma interface
 #include "../object/CBrowserHttpStatus.h"
 #include "../object/CBrowserSerializable.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CSGBrowserListenerStub : public CHBStubBase {
 public:

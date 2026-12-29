@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CHBDmsSourceResponsenwEj=0x0807e738 _ZN20CHBDmsSourceResponseC1ERK10CHBProcessij=0x08330dbc */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CHBDmsSourceResponsePayload {
@@ -18,8 +18,9 @@ private:
     CHBDmsSourceResponsePayload m_payload;
 };
 
-class CHBDmsSourceStub : public CHBStub {
+class CHBDmsSourceStub : public CHBStubBase {
 public:
+    CHBDmsSourceStub();
     void sendResponse1(const CHBDmsResult &result) __asm__("FUN_083307c4");
     void sendResponse2(const CHBDmsResult &result) __asm__("FUN_08330730");
     void sendResponse3(const CHBDmsResult &result) __asm__("FUN_0833069c");

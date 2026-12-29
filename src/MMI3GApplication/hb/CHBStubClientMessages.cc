@@ -19,7 +19,7 @@ struct CHBStubMessage {
     int m_44[3];
 };
 
-class CHBStub {
+class CHBStubBase {
 public:
     int isKnown(unsigned id) __asm__("FUN_0806ee98");
     void addClient(CHBStubClient &client, int state, unsigned id) __asm__("FUN_0806f254");
@@ -34,7 +34,7 @@ private:
     char m_56[32];
 };
 
-class CSGHDTunerStub : public CHBStub {
+class CSGHDTunerStub : public CHBStubBase {
 public:
     CSGHDTunerMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_08443100");
 };
@@ -52,7 +52,7 @@ private:
     char m_56[120];
 };
 
-class CSGAMFMTunerEngineeringStub : public CHBStub {
+class CSGAMFMTunerEngineeringStub : public CHBStubBase {
 public:
     CSGAMFMTunerEngineeringMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_084442a8");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_08443ea0");
@@ -92,7 +92,7 @@ private:
     char m_56[444];
 };
 
-class CSGAMFMTunerStub : public CHBStub {
+class CSGAMFMTunerStub : public CHBStubBase {
 public:
     CSGAMFMTunerMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_08446578");
 };
@@ -110,7 +110,7 @@ private:
     char m_56[112];
 };
 
-class CSGExternalMediaPlayerDevCtrlStub : public CHBStub {
+class CSGExternalMediaPlayerDevCtrlStub : public CHBStubBase {
 public:
     CSGExternalMediaPlayerDevCtrlMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_08449990");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_084497a0");
@@ -150,7 +150,7 @@ private:
     char m_56[128];
 };
 
-class CSGDriveStub : public CHBStub {
+class CSGDriveStub : public CHBStubBase {
 public:
     CSGDriveMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0844b724");
 };
@@ -168,7 +168,7 @@ private:
     char m_56[52];
 };
 
-class CGDTCPStub : public CHBStub {
+class CGDTCPStub : public CHBStubBase {
 public:
     CGDTCPMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0845055c");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_084503e0");
@@ -208,7 +208,7 @@ private:
     char m_56[80];
 };
 
-class CSGMmeExploreStub : public CHBStub {
+class CSGMmeExploreStub : public CHBStubBase {
 public:
     CSGMmeExploreMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_08453aa8");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_084538b8");
@@ -248,7 +248,7 @@ private:
     char m_56[20];
 };
 
-class CSGMmeDBStub : public CHBStub {
+class CSGMmeDBStub : public CHBStubBase {
 public:
     CSGMmeDBMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_08455908");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_08455730");
@@ -288,7 +288,7 @@ private:
     char m_56[192];
 };
 
-class CSGMmeDVDStub : public CHBStub {
+class CSGMmeDVDStub : public CHBStubBase {
 public:
     CSGMmeDVDMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0845764c");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_0845747c");
@@ -328,7 +328,7 @@ private:
     char m_56[172];
 };
 
-class CSGMmeRipStub : public CHBStub {
+class CSGMmeRipStub : public CHBStubBase {
 public:
     CSGMmeRipMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0845b1b4");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_0845aea8");
@@ -368,7 +368,7 @@ private:
     char m_56[48];
 };
 
-class CSGMmeBrowseStub : public CHBStub {
+class CSGMmeBrowseStub : public CHBStubBase {
 public:
     CSGMmeBrowseMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0845e2bc");
 };
@@ -386,7 +386,7 @@ private:
     char m_56[316];
 };
 
-class CSGMmePlaybackStub : public CHBStub {
+class CSGMmePlaybackStub : public CHBStubBase {
 public:
     CSGMmePlaybackMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_08460730");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_0846026c");
@@ -426,7 +426,7 @@ private:
     char m_56[152];
 };
 
-class CSGMmeStub : public CHBStub {
+class CSGMmeStub : public CHBStubBase {
 public:
     CSGMmeMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_08464b24");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_08464890");
@@ -466,7 +466,7 @@ private:
     char m_56[68];
 };
 
-class CSGMediaDetectorStub : public CHBStub {
+class CSGMediaDetectorStub : public CHBStubBase {
 public:
     CSGMediaDetectorMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_08467d38");
 };
@@ -484,7 +484,7 @@ private:
     char m_56[24];
 };
 
-class CSGNADTelephonyStub : public CHBStub {
+class CSGNADTelephonyStub : public CHBStubBase {
 public:
     CSGNADTelephonyMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_08469c10");
 };
@@ -502,7 +502,7 @@ private:
     char m_56[28];
 };
 
-class CSGBTTelephonyStub : public CHBStub {
+class CSGBTTelephonyStub : public CHBStubBase {
 public:
     CSGBTTelephonyMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0846aab8");
 };
@@ -520,7 +520,7 @@ private:
     char m_56[548];
 };
 
-class CSGTelephonyStub : public CHBStub {
+class CSGTelephonyStub : public CHBStubBase {
 public:
     CSGTelephonyMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0846c11c");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_0846bb74");
@@ -560,7 +560,7 @@ private:
     char m_56[416];
 };
 
-class CSGTVHI01Stub : public CHBStub {
+class CSGTVHI01Stub : public CHBStubBase {
 public:
     CSGTVHI01Message *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_08474ff8");
 };
@@ -578,7 +578,7 @@ private:
     char m_56[52];
 };
 
-class CSGVideoManagementStub : public CHBStub {
+class CSGVideoManagementStub : public CHBStubBase {
 public:
     CSGVideoManagementMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0847d100");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_0847cd38");
@@ -618,7 +618,7 @@ private:
     char m_56[276];
 };
 
-class CSGObjectAccessDeviceStub : public CHBStub {
+class CSGObjectAccessDeviceStub : public CHBStubBase {
 public:
     CSGObjectAccessDeviceMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_084c5eb0");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_084c5548");
@@ -658,7 +658,7 @@ private:
     char m_56[48];
 };
 
-class CSGTelephonyDeviceDialUpStub : public CHBStub {
+class CSGTelephonyDeviceDialUpStub : public CHBStubBase {
 public:
     CSGTelephonyDeviceDialUpMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_084caf84");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_084cadd4");
@@ -698,7 +698,7 @@ private:
     char m_56[32];
 };
 
-class CSGVCardStub : public CHBStub {
+class CSGVCardStub : public CHBStubBase {
 public:
     CSGVCardMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_084cc458");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_084cc2d4");
@@ -738,7 +738,7 @@ private:
     char m_56[164];
 };
 
-class CSGDeviceDataStub : public CHBStub {
+class CSGDeviceDataStub : public CHBStubBase {
 public:
     CSGDeviceDataMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_084cd648");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_084cd38c");
@@ -778,7 +778,7 @@ private:
     char m_56[176];
 };
 
-class CSGTelephonyDeviceSMSStub : public CHBStub {
+class CSGTelephonyDeviceSMSStub : public CHBStubBase {
 public:
     CSGTelephonyDeviceSMSMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_084d10cc");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_084d0dc4");
@@ -818,7 +818,7 @@ private:
     char m_56[452];
 };
 
-class CSGTelephonyDevicePhoneStub : public CHBStub {
+class CSGTelephonyDevicePhoneStub : public CHBStubBase {
 public:
     CSGTelephonyDevicePhoneMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_084d3b20");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_084d3388");
@@ -858,7 +858,7 @@ private:
     char m_56[60];
 };
 
-class CSGPersistencyAdminStub : public CHBStub {
+class CSGPersistencyAdminStub : public CHBStubBase {
 public:
     CSGPersistencyAdminMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_08525ae8");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_0852582c");
@@ -898,7 +898,7 @@ private:
     char m_56[16];
 };
 
-class CSGPersistencyStub : public CHBStub {
+class CSGPersistencyStub : public CHBStubBase {
 public:
     CSGPersistencyMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_08528fc4");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_08528ddc");
@@ -938,7 +938,7 @@ private:
     char m_56[32];
 };
 
-class CNdrStub : public CHBStub {
+class CNdrStub : public CHBStubBase {
 public:
     CNdrMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_085428d8");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_08542778");
@@ -978,7 +978,7 @@ private:
     char m_56[88];
 };
 
-class CSGTimeStub : public CHBStub {
+class CSGTimeStub : public CHBStubBase {
 public:
     CSGTimeMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_085543dc");
 };
@@ -996,7 +996,7 @@ private:
     char m_56[32];
 };
 
-class CSPDiagDVDTestStub : public CHBStub {
+class CSPDiagDVDTestStub : public CHBStubBase {
 public:
     CSPDiagDVDTestMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_085f15b0");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_085f1454");
@@ -1036,7 +1036,7 @@ private:
     char m_56[12];
 };
 
-class CSPDiagSerStub : public CHBStub {
+class CSPDiagSerStub : public CHBStubBase {
 public:
     CSPDiagSerMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_085f30d4");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_085f2f5c");
@@ -1076,7 +1076,7 @@ private:
     char m_56[40];
 };
 
-class CSGDisplayManagementStub : public CHBStub {
+class CSGDisplayManagementStub : public CHBStubBase {
 public:
     CSGDisplayManagementMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_085f4928");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_085f457c");
@@ -1116,7 +1116,7 @@ private:
     char m_56[204];
 };
 
-class CSPHMlDeviceInfoStub : public CHBStub {
+class CSPHMlDeviceInfoStub : public CHBStubBase {
 public:
     CSPHMlDeviceInfoMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_085f7d10");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_085f7b6c");
@@ -1156,7 +1156,7 @@ private:
     char m_56[60];
 };
 
-class CSPHUsbDeviceInfoStub : public CHBStub {
+class CSPHUsbDeviceInfoStub : public CHBStubBase {
 public:
     CSPHUsbDeviceInfoMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_085f9ccc");
 };
@@ -1174,7 +1174,7 @@ private:
     char m_56[140];
 };
 
-class CSPSwdlConfigStub : public CHBStub {
+class CSPSwdlConfigStub : public CHBStubBase {
 public:
     CSPSwdlConfigMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_086bede4");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_086bec44");
@@ -1214,7 +1214,7 @@ private:
     char m_56[220];
 };
 
-class CSPSwdlDevCtrlStub : public CHBStub {
+class CSPSwdlDevCtrlStub : public CHBStubBase {
 public:
     CSPSwdlDevCtrlMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_086c175c");
     void sendRequestState(const CHBStubClient &client) __asm__("FUN_086c13a4");

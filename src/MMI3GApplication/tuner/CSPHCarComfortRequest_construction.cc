@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10SeatMemoryC1Ev=0x0914b0f0 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN11SHbRecord_6C1Ev=0x09154254 _ZN12STunerRecordC1Ev=0x091542d8 _ZN13RDKTireStatusC1Ev=0x0914b580 _ZN14CCarPresCtrl20C1Ev=0x09150eec _ZN15RDKCapabilitiesC1Ev=0x0914b23c _ZN15RDKSensorStatusC1Ev=0x0914b4ec _ZN17WiperCapabilitiesC1Ev=0x0914b848 _ZN18DoorLockingComfortC1Ev=0x0914b7d0 _ZN18RDKTargetPressuresC1Ev=0x0914b3a4 _ZN19RDKCurrentPressuresC1Ev=0x0914b300 _ZN22CSPHCarComfortRequest2C1ER15CHBOutputStream=0x09150b88 _ZN22CSPHCarComfortResponseC1ER15CHBOutputStream=0x091504a4 _ZN22RDKCurrentTemperaturesC1Ev=0x0914b448 _ZN22SeatmemoryCapabilitiesC1Ev=0x0914b02c _ZN23DoorLockingCapabilitiesC1Ev=0x0914b614 _ZN24DoorLockingFunctionalityC1Ev=0x0914b738 _ZN31CSPHCarDriverAssistanceResponseC1ER15CHBOutputStream=0x0915395c _ZN5SDataC1Ev=0x0915437c _ZN6SData2C1Ev=0x09154400 _ZN6SData3C1Ev=0x09154464 _ZTV14CCarPresCtrl20=0x099d4038 */
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CHBOutputStream;
 
@@ -131,15 +133,6 @@ public:
     CSPHCarComfortRequest m_0;
     DoorLockingFunctionality m_20;
     DoorLockingComfort m_36;
-};
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *, int);
-    ~CHBStubBase();
-    virtual void vf00();
-
-    char m_unused4[104];
 };
 
 class STunerRecord {

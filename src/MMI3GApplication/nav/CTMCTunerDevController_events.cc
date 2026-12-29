@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZThn128_N22CTMCTunerDevController8onUpdateERK14SNCUpdateEvent=0x081b4960 _ZThn160_N22CTMCTunerDevController7onTimerERK13CHBTimerEvent=0x081b4fb0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZThn128_N22CTMCTunerDevController8onUpdateERK14SNCUpdateEvent=0x081b4960 _ZThn160_N22CTMCTunerDevController12processEventERK13CHBTimerEvent=0x081b4fb0 */
 #include "CTMCTunerDevController.h"
 
 void enableRing() __asm__("FUN_081b4d40");
@@ -90,7 +90,7 @@ void CTMCTunerDevController::onUpdate(const SNCUpdateEvent &event)
     }
 }
 
-void CTMCTunerDevController::onTimer(const CHBTimerEvent &event)
+void CTMCTunerDevController::processEvent(const CHBTimerEvent &event)
 {
     if (*event.m_timer == m_timer && tmcTunerRing.isInit()) {
         m_timer.stop();

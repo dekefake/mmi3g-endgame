@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CNavInitObj_8C1Ei=0x08dae8f0 _ZN13CNavInitObj_9C1Ev=0x08db8620 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN27CGSNavCurrentLDDataMember44C1Ev=0x08dc5e14 _ZN16CGSNavHmiTriggerC1Ev=0x08db7068 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN18CGSNavCommandGroupC1Ev=0x08dc6e6c _ZN19CGSNavCurrentLDDataC1Ev=0x08dc5e4c _ZN25CSNavDialoguePositionBaseC1Ev=0x08dc4ed0 _ZN6SData3C2Ev=0x08dc6d08 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZTV18CGSNavCommandGroup=0x0985125c */
 #pragma interface
+
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class SData2;
 class CLocation;
@@ -134,9 +137,7 @@ public:
 class SData3 {
 public:
     SData3();
-    ~SData3();
-    virtual void vf00();
-    virtual void vf04();
+    virtual ~SData3();
     virtual void vf08();
     virtual void vf0c();
     virtual void vf10();
@@ -144,17 +145,6 @@ public:
     virtual void vf18();
     virtual void vf1c();
     virtual void vf20();
-
-    char m_unused4[12];
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    ~CHBTimerListener();
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
 
     char m_unused4[12];
 };
@@ -168,14 +158,6 @@ class CNavInitObj_8 {
 public:
     CNavInitObj_8(int);
     ~CNavInitObj_8();
-
-    char m_data0[16];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *);
-    ~CHBTimer();
 
     char m_data0[16];
 };

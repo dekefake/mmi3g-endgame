@@ -1,6 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
-/* asmtree-syms: _ZN15CAdbActionQueueC1Ev=0x08882efc _ZN12CVCardParserD1Ev=0x088a6618 _ZN12CVCardParser5parseEPKcj=0x088a669c _ZN12CBase64Input3getEv=0x088a949c _ZTV15CAdbActionQueue=0x09683460 _ZN19CASWDLTimerListenerC2Ev=0x0808581c _ZN15CAdbWordListBoxC1Ei=0x08882de0 _ZN8CHBTimerC1EP19CASWDLTimerListener=0x08094968 _ZN16CAddressbookNameD1Ev=0x085bf930 _ZN15CAddressbookUrlD1Ev=0x085c00f4 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN15CAdbActionQueueC1Ev=0x08882efc _ZN12CVCardParserD1Ev=0x088a6618 _ZN12CVCardParser5parseEPKcj=0x088a669c _ZN12CBase64Input3getEv=0x088a949c _ZTV15CAdbActionQueue=0x09683460 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN15CAdbWordListBoxC1Ei=0x08882de0 _ZN16CAddressbookNameD1Ev=0x085bf930 _ZN15CAddressbookUrlD1Ev=0x085c00f4 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #pragma interface
+
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 typedef unsigned int size_t;
 
@@ -16,26 +19,13 @@ public:
     void error(const char *fmt, ...) __asm__("FUN_08079c54");
 };
 
-class CASWDLTimerListener {
-    int m_base[3];
-public:
-    CASWDLTimerListener();
-    virtual void v0();
-};
-
 class CAdbWordListBox {
     int m_data[4];
 public:
     CAdbWordListBox(int cap);
 };
 
-class CHBTimer {
-    int m_data[4];
-public:
-    CHBTimer(CASWDLTimerListener *listener);
-};
-
-class CAdbActionQueue : public CASWDLTimerListener {
+class CAdbActionQueue : public CHBTimerListener {
     CAdbWordListBox m_list;
     CHBTimer *m_timer;
 public:
@@ -43,7 +33,7 @@ public:
 };
 
 CAdbActionQueue::CAdbActionQueue()
-    : CASWDLTimerListener(),
+    : CHBTimerListener(),
       m_list(3) {
     m_timer = new CHBTimer(this);
 }

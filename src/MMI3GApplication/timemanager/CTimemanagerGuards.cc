@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-class CHBTimer;
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBTimer.h"
+
 class CSGTimeImpl;
 
 class CSGTimeImpl {
@@ -9,12 +11,6 @@ public:
 
     int m_0[133];
     CHBTimer *m_532;
-};
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-    void start(int milliseconds, int isSingleShot) __asm__("FUN_08094afc");
 };
 
 void CSGTimeImpl::startTimer(int milliseconds)

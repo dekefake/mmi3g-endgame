@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN29CSGDTCPParamsProviderResponsenwEj=0x0807e738 _ZN29CSGDTCPParamsProviderResponseC1ERK10CHBProcessij=0x0852b6bc */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGDTCPParamsProviderResponsePayload {
@@ -20,8 +20,9 @@ private:
     CSGDTCPParamsProviderResponsePayload m_payload;
 };
 
-class CSGDTCPParamsProviderStub : public CHBStub {
+class CSGDTCPParamsProviderStub : public CHBStubBase {
 public:
+    CSGDTCPParamsProviderStub();
     void sendResponse0(const int &value) __asm__("FUN_0903277c");
     void sendResponse1(const CHBByteBuffer &value1, const CHBByteBuffer &value2, const CHBByteBuffer &value3) __asm__("FUN_090326c0");
 };

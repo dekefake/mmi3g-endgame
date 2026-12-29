@@ -1,5 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CIOCLinDeviceBaseC2Ev=0x080b44a4 _ZN16CIOCLinTimerBaseC2Ev=0x0808581c _ZN16CIOCLinQueueInitC1Ev=0x08905b54 _ZN12CIOCLinTimerC1EP16CIOCLinTimerBase=0x08094968 _ZN20CIOCLinDevicesLayoutC1EPv=0x0891849c _ZTV20CIOCLinDevicesLayout=0x096c9730 _Znwj=0x0807e738 memset=0x0804b7cc */
+/* asmtree-syms: _ZN17CIOCLinDeviceBaseC2Ev=0x080b44a4 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN16CIOCLinQueueInitC1Ev=0x08905b54 _ZN20CIOCLinDevicesLayoutC1EPv=0x0891849c _ZTV20CIOCLinDevicesLayout=0x096c9730 _Znwj=0x0807e738 memset=0x0804b7cc _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
+
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
+
 typedef unsigned size_t;
 void *operator new(size_t size);
 extern "C" void *memset(void *target, int value, size_t size);
@@ -22,21 +26,6 @@ public:
     int m_4[3];
 };
 
-class CIOCLinTimerBase {
-public:
-    CIOCLinTimerBase();
-    virtual ~CIOCLinTimerBase();
-
-    int m_4[3];
-};
-
-class CIOCLinTimer {
-public:
-    CIOCLinTimer(CIOCLinTimerBase *listener);
-
-    int m_0[4];
-};
-
 struct CIOCLinRequestState {
     CIOCLinRequestState() { memset(this, 0, sizeof(*this)); }
 
@@ -55,7 +44,7 @@ public:
 
 void *createLinDevice(int instance, void *client, int options) __asm__("FUN_084dff14");
 
-class CIOCLinDevicesLayout : public CIOCLinDeviceBase, public CIOCLinTimerBase {
+class CIOCLinDevicesLayout : public CIOCLinDeviceBase, public CHBTimerListener {
 public:
     CIOCLinDevicesLayout(void *stub);
     virtual ~CIOCLinDevicesLayout();
@@ -67,7 +56,7 @@ public:
     CIOCLinQueueInit m_queue;
     int m_busy;
     int m_connected;
-    CIOCLinTimer *m_timers[2];
+    CHBTimer *m_timers[2];
 };
 
 CIOCLinDevicesLayout::CIOCLinDevicesLayout(void *stub)
@@ -75,5 +64,5 @@ CIOCLinDevicesLayout::CIOCLinDevicesLayout(void *stub)
 {
     resetRequest();
     for (unsigned char i = 0; i <= 1; i++)
-        m_timers[i] = new CIOCLinTimer(this);
+        m_timers[i] = new CHBTimer(this);
 }

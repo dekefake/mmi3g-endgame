@@ -11,7 +11,7 @@
 #include "../object/CFaderData.h"
 #include "../object/CForegroundData.h"
 #include "../object/CHBString.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 #include "../object/CSGDriveControlStub1.h"
 #include "../object/CSoundPosition.h"
 #include "../object/CSurroundData.h"

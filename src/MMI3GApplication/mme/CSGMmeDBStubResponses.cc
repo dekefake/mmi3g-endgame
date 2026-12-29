@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CSGMmeDBResponsenwEj=0x0807e738 _ZN16CSGMmeDBResponseC1ERK10CHBProcessij=0x08456b9c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSGMmeDBResponsePayload {
@@ -21,8 +21,9 @@ private:
     CSGMmeDBResponsePayload m_payload;
 };
 
-class CSGMmeDBStub : public CHBStub {
+class CSGMmeDBStub : public CHBStubBase {
 public:
+    CSGMmeDBStub();
     void sendResponse0(const int &value) __asm__("FUN_08455a78");
     void sendResponse1(const int &value) __asm__("FUN_08455b0c");
     void sendResponse2(const int &value) __asm__("FUN_084559e4");

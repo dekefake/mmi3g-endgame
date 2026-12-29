@@ -10,9 +10,9 @@
 #include "CSPHBluetoothClientBase.h"
 #include "CSPHBtPresCtrlClientBase.h"
 #include "CSPHBluetoothPrioManagementClientBase.h"
+#include "CHBTimerListener.h"
 
 class CInterfaceVersion;
-class CHBTimerListener;
 
 class CHBTimer {
 public:
@@ -54,16 +54,6 @@ public:
 
 private:
     int m_4[4];
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void processEvent(const CHBTimerEvent &event) = 0;
-
-private:
-    int m_4[3];
 };
 
 struct CTelCallListInfo {

@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CSGMmeBrowseMessagenwEj=0x0807e738 _ZN19CSGMmeBrowseMessageC1ERK10CHBProcessij=0x0845f4d4 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CSGMmeBrowsePayload {
 public:
@@ -34,8 +34,9 @@ private:
     CSGMmeBrowsePayload m_payload;
 };
 
-class CSGMmeBrowseStub : public CHBStub {
+class CSGMmeBrowseStub : public CHBStubBase {
 public:
+    CSGMmeBrowseStub();
     void response1(const int &value0, const long long &value1) __asm__("FUN_0845e448");
     void response0(const int &value0, const int &value1, const long long &value2) __asm__("FUN_0845e4ec");
     void setAttribute1(const long long &value) __asm__("FUN_0845e700");

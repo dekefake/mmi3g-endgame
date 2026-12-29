@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN38CtemicbluetoothdiagnoseserviceResponsenwEj=0x0807e738 _ZN38CtemicbluetoothdiagnoseserviceResponseC1ERK10CHBProcessij=0x089cb88c */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CtemicbluetoothdiagnoseserviceResponsePayload {
@@ -21,8 +21,9 @@ private:
     CtemicbluetoothdiagnoseserviceResponsePayload m_payload;
 };
 
-class CtemicbluetoothdiagnoseserviceStub : public CHBStub {
+class CtemicbluetoothdiagnoseserviceStub : public CHBStubBase {
 public:
+    CtemicbluetoothdiagnoseserviceStub();
     void sendResponse0(const int &value1, const int &value2) __asm__("FUN_089cb280");
     void sendResponse1(const int &value1, const int &value2, const CHBPairList &value3, const CHBPairList &value4) __asm__("FUN_089cb1bc");
     void sendResponse2(const int &value1, const int &value2) __asm__("FUN_089cb11c");

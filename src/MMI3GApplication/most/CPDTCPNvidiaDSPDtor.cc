@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV28CPDTCPCommunicationNvidiaDSP=0x095db45c _ZN28CPDTCPCommunicationNvidiaDSPD0Ev=0x0873f05c _ZN28CPDTCPCommunicationNvidiaDSPD1Ev=0x0873f1ec _ZN18CDTCPCommunicationD2Ev=0x0873d824 _ZN17CDSPMessageSourceD2Ev=0x0873d844 _ZN17CMostInfoListenerD2Ev=0x08182f1c _ZN16CMostEventClientD2Ev=0x080b43a4 _ZN14CTimerListenerD2Ev=0x080857fc _ZN14CNvidiaChannelD1Ev=0x08739e2a _ZN12CDSPSessionsD1Ev=0x0873dc6c _ZN11CDSPDevicesD1Ev=0x0873dd28 _ZThn64_N28CPDTCPCommunicationNvidiaDSPD1Ev=0x0873f1bc _ZThn48_N28CPDTCPCommunicationNvidiaDSPD1Ev=0x0873f1c8 _ZThn32_N28CPDTCPCommunicationNvidiaDSPD1Ev=0x0873f1d4 _ZThn16_N28CPDTCPCommunicationNvidiaDSPD1Ev=0x0873f1e0 _ZThn64_N28CPDTCPCommunicationNvidiaDSPD0Ev=0x0873f02c _ZThn48_N28CPDTCPCommunicationNvidiaDSPD0Ev=0x0873f038 _ZThn32_N28CPDTCPCommunicationNvidiaDSPD0Ev=0x0873f044 _ZThn16_N28CPDTCPCommunicationNvidiaDSPD0Ev=0x0873f050 */
+/* asmtree-syms: _ZTV28CPDTCPCommunicationNvidiaDSP=0x095db45c _ZN28CPDTCPCommunicationNvidiaDSPD0Ev=0x0873f05c _ZN28CPDTCPCommunicationNvidiaDSPD1Ev=0x0873f1ec _ZN18CDTCPCommunicationD2Ev=0x0873d824 _ZN17CDSPMessageSourceD2Ev=0x0873d844 _ZN17CMostInfoListenerD2Ev=0x08182f1c _ZN16CMostEventClientD2Ev=0x080b43a4 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN14CNvidiaChannelD1Ev=0x08739e2a _ZN12CDSPSessionsD1Ev=0x0873dc6c _ZN11CDSPDevicesD1Ev=0x0873dd28 _ZThn64_N28CPDTCPCommunicationNvidiaDSPD1Ev=0x0873f1bc _ZThn48_N28CPDTCPCommunicationNvidiaDSPD1Ev=0x0873f1c8 _ZThn32_N28CPDTCPCommunicationNvidiaDSPD1Ev=0x0873f1d4 _ZThn16_N28CPDTCPCommunicationNvidiaDSPD1Ev=0x0873f1e0 _ZThn64_N28CPDTCPCommunicationNvidiaDSPD0Ev=0x0873f02c _ZThn48_N28CPDTCPCommunicationNvidiaDSPD0Ev=0x0873f038 _ZThn32_N28CPDTCPCommunicationNvidiaDSPD0Ev=0x0873f044 _ZThn16_N28CPDTCPCommunicationNvidiaDSPD0Ev=0x0873f050 */
+
+#include "CHBTimerListener.h"
 
 class CDTCPCommunication {
 public:
@@ -35,14 +37,6 @@ class CMostEventClient {
 public:
     virtual ~CMostEventClient();
     virtual void v2();
-
-private:
-    int m_4[3];
-};
-
-class CTimerListener {
-public:
-    virtual ~CTimerListener();
 
 private:
     int m_4[3];
@@ -93,7 +87,7 @@ public:
 void resetCommunication(CDTCPCommunication *communication) __asm__("FUN_0873cb90");
 void resetMessageSource(CDSPMessageSource *source) __asm__("FUN_0873cbac");
 
-class CPDTCPCommunicationNvidiaDSP : public CDTCPCommunication, public CDSPMessageSource, public CMostInfoListener, public CMostEventClient, public CTimerListener {
+class CPDTCPCommunicationNvidiaDSP : public CDTCPCommunication, public CDSPMessageSource, public CMostInfoListener, public CMostEventClient, public CHBTimerListener {
 public:
     virtual void onParamsLoaded();
     virtual ~CPDTCPCommunicationNvidiaDSP();

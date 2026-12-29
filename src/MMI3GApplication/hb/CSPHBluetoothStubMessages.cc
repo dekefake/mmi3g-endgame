@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN21CSPHBluetoothResponsenwEj=0x0807e738 _ZN21CSPHBluetoothResponseC1ERK10CHBProcessij=0x09137364 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CSPHBluetoothResponse : public CHBStubMessage {
 public:
@@ -11,8 +11,9 @@ private:
     int m_payload[52];
 };
 
-class CSPHBluetoothStub : public CHBStub {
+class CSPHBluetoothStub : public CHBStubBase {
 public:
+    CSPHBluetoothStub();
     CSPHBluetoothResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_09134344");
     void sendBusy(const CHBStubClient &client) __asm__("FUN_09133fb0");
 };

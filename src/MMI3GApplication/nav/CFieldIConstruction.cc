@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringD2Ev=0x08077774 _ZN13CatalogFieldID1Ev=0x0870917c _ZN12CChannelListD2Ev=0x0808588c _ZN13CatalogFieldQD1Ev=0x087091f4 _ZN11CHBByteListC2Ev=0x08085636 _ZN7CFieldQC1Ev=0x0870920c _ZTV17CNavPresenterStub=0x095d78a4 _ZN13CatalogFieldPD1Ev=0x08563ce8 _ZN9CHBStringD1Ev=0x08077774 _ZN9CTurnListD1Ev=0x08574144 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN13CatalogFieldND1Ev=0x08590738 _ZN13CatalogFieldMD1Ev=0x08591f68 _ZN13CatalogFieldKD1Ev=0x0857401c _ZN13CatalogFieldJD1Ev=0x08563d10 _ZN15CNavRouteRecordD1Ev=0x08569dd8 _ZN13CatalogFieldED1Ev=0x08574044 _ZN12CChannelListD1Ev=0x0808588c _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN14CNaviContainerD1Ev=0x0855e270 _ZN13CatalogFieldGD1Ev=0x085740a0 _ZN13CatalogFieldFD1Ev=0x08574650 _ZN13CatalogFieldDD1Ev=0x0857419c _ZN18CGNavAppAttributeAD1Ev=0x0814d5a4 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN17CNavPresenterStubD2Ev=0x0870c714 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CChannelList {
 public:
@@ -41,13 +43,6 @@ public:
     ~CHBString();
 
     int m_0;
-};
-
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[33];
 };
 
 class CatalogFieldP {
@@ -148,8 +143,10 @@ public:
 
 class CNavPresenterStub : public CHBStubBase {
 public:
+    CNavPresenterStub();
     virtual ~CNavPresenterStub();
 
+    int m_108[7];
     CGNavAppAttributeA m_136;
     int m_140[5];
     CGNavAppAttributeA m_160;

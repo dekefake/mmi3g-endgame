@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN27CSPHAudioManagementResponsenwEj=0x0807e738 _ZN27CSPHAudioManagementResponseC1ERK10CHBProcessij=0x09132898 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 struct CSPHAudioManagementResponsePayload {
     int m_0;
@@ -18,8 +18,9 @@ private:
     CSPHAudioManagementResponsePayload m_payload;
 };
 
-class CSPHAudioManagementStub : public CHBStub {
+class CSPHAudioManagementStub : public CHBStubBase {
 public:
+    CSPHAudioManagementStub();
     void notify(unsigned id) __asm__("FUN_0913195c");
     const int &attribute() const { return m_108; }
     CSPHAudioManagementResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091314fc");

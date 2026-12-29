@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN22CSPSwdlDevCtrlResponsenwEj=0x0807e738 _ZN22CSPSwdlDevCtrlResponseC1ERK10CHBProcessij=0x086c4148 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPSwdlDevCtrlResponsePayload {
@@ -34,8 +34,9 @@ private:
     CSPSwdlDevCtrlResponsePayload m_payload;
 };
 
-class CSPSwdlDevCtrlStub : public CHBStub {
+class CSPSwdlDevCtrlStub : public CHBStubBase {
 public:
+    CSPSwdlDevCtrlStub();
     void sendResponse0(const CHBPairList &value) __asm__("FUN_086c2050");
     void sendResponse1(const CHBPairList &value1, const CHBByteList &value2, const unsigned char &value3) __asm__("FUN_086c1f8c");
     void sendResponse3(const CUnsignedIntList &value1, const unsigned char &value2, const unsigned char &value3) __asm__("FUN_086c1e14");

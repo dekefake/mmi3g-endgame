@@ -3,7 +3,7 @@
 
 #pragma interface
 
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CNavLocation.h"
 
 struct CGNavRTXAttributeA {
@@ -45,8 +45,9 @@ public:
     CGNavRTXAttributes m_data;
 };
 
-class CGNavRTXStub : public CHBStub {
+class CGNavRTXStub : public CHBStubBase {
 public:
+    CGNavRTXStub();
     void setValue856(const int &value) __asm__("FUN_0817fac8");
     void setValue756(int value) __asm__("FUN_0817fb3c");
     void setValue16(int value) __asm__("FUN_0817fba8");

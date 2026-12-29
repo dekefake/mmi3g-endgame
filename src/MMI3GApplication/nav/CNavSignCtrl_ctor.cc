@@ -1,23 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN12CNavSignCtrlC1EPvRK9CHBString=0x085972dc _ZN15CHBTimerHandlerC2Ev=0x0808581c _ZN8CHBTimerC1EP15CHBTimerHandler=0x08094968 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV12CNavSignCtrl=0x09574c14 */
+/* asmtree-syms: _ZN12CNavSignCtrlC1EPvRK9CHBString=0x085972dc _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV12CNavSignCtrl=0x09574c14 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #include "CHBString.h"
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 #pragma interface
-
-class CHBTimerHandler {
-public:
-    CHBTimerHandler();
-    virtual void vf00();
-
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerHandler *handler);
-
-    int m_0[4];
-};
 
 class CNdrProxy {
 public:
@@ -27,7 +14,7 @@ public:
 CNdrProxy *getNdrProxy(const char *name) __asm__("FUN_0853fc4c");
 extern const char proxyName[] __asm__("d_09574db0");
 
-class CNavSignCtrl : public CHBTimerHandler {
+class CNavSignCtrl : public CHBTimerListener {
 public:
     CNavSignCtrl(void *owner, const CHBString &name);
 

@@ -1,11 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CGTelStartupHandler.h"
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 #pragma interface
 
-class CSGNADTelephonyStub : public CHBStub {
+class CSGNADTelephonyStub : public CHBStubBase {
 public:
+    CSGNADTelephonyStub();
     void sendError(unsigned id) __asm__("FUN_08469ebc");
     int state() const { return m_state; }
 

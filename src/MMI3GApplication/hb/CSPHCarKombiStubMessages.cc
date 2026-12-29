@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN20CSPHCarKombiResponsenwEj=0x0807e738 _ZN20CSPHCarKombiResponseC1ERK10CHBProcessij=0x09159394 */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 
 class CSPHCarKombiResponse : public CHBStubMessage {
 public:
@@ -11,8 +11,9 @@ private:
     int m_payload[89];
 };
 
-class CSPHCarKombiStub : public CHBStub {
+class CSPHCarKombiStub : public CHBStubBase {
 public:
+    CSPHCarKombiStub();
     CSPHCarKombiResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0915621c");
 };
 

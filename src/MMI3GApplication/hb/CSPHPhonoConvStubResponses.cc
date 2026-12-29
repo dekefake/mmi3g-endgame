@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN21CSPHPhonoConvResponsenwEj=0x0807e738 _ZN21CSPHPhonoConvResponseC1ERK10CHBProcessij=0x091990ac */
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CHBStubPayloadTypes.h"
 
 struct CSPHPhonoConvResponsePayload {
@@ -20,8 +20,9 @@ private:
     CSPHPhonoConvResponsePayload m_payload;
 };
 
-class CSPHPhonoConvStub : public CHBStub {
+class CSPHPhonoConvStub : public CHBStubBase {
 public:
+    CSPHPhonoConvStub();
     CSPHPhonoConvResponse *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_091982d0");
     void responseKanjiToPinYinResult(const CHBString &value1, const CHBString &value2, const CHBString &value3, const CHBString &value4) __asm__("FUN_09198310");
 };

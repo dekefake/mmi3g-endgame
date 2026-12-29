@@ -1,20 +1,15 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV27CSPHSWDownloadStubDebugBase=0x095d9878 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN19CSwdlDeviceTypeListD1Ev=0x08626574 _ZN31CSPHSWDownloadStubDebugBaseDataD1Ev=0x0872e700 _ZN19CSwdlDeviceNameListD1Ev=0x08626fa0 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN27CSPHSWDownloadStubDebugBaseD1Ev=0x0872e7a0 _ZN27CSPHSWDownloadStubDebugBaseD0Ev=0x0872e734 _ZdlPv=0x0807e414 */
 
 #pragma interface
+
+#include "CHBStubBase.h"
 
 class CHBSqlStringList {
 public:
     ~CHBSqlStringList();
 
     int m_0;
-};
-
-class CHBStubBase {
-public:
-    virtual ~CHBStubBase();
-
-    int m_4[26];
 };
 
 class CSwdlDeviceTypeList {
@@ -40,6 +35,7 @@ public:
 
 class CSPHSWDownloadStubDebugBase : public CHBStubBase {
 public:
+    CSPHSWDownloadStubDebugBase();
     virtual ~CSPHSWDownloadStubDebugBase();
 
 private:

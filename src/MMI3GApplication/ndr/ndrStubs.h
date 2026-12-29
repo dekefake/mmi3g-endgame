@@ -2,7 +2,7 @@
 #define NDRSTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CNdrServiceStub : public CHBStubBase {
 public:

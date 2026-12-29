@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV21CMethodSessionsObject=0x093db250 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN16CHBParameterMaskD1Ev=0x0809b4c4 _ZN16CHBParameterListD1Ev=0x0809e0c0 _ZN21CMethodSessionsObjectD1Ev=0x080acde0 _ZN21CMethodSessionsObjectD0Ev=0x080ace6c _ZdlPv=0x0807e414 */
 
 #pragma interface
+
+#include "CHBTimer.h"
 
 class CHBParameterList {
 public:
@@ -13,13 +15,6 @@ public:
 class CHBParameterMask {
 public:
     ~CHBParameterMask();
-
-    int m_0;
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
 
     int m_0;
 };

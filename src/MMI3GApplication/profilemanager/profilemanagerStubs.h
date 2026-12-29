@@ -2,7 +2,7 @@
 #define PROFILEMANAGERSTUBS_H
 
 #pragma interface
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 
 class CSPProfMgrBTHSStub : public CHBStubBase {
 public:

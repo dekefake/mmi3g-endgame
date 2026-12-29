@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV17CIOCPresCtrlFront=0x096bed88 _ZTV14CIOCPresCtrlGW=0x096bfff8 _ZTV17CIOCPresCtrlOnOff=0x096c0f8c _ZN16CMostEventClientD2Ev=0x080b43a4 _ZN9CHBObjectD2Ev=0x080753b4 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN9CIOCStateD1Ev=0x08905c74 _ZN17CIOCPresCtrlFrontD1Ev=0x08905d80 _ZN14CIOCPresCtrlGWD1Ev=0x08908288 _ZN17CIOCPresCtrlOnOffD1Ev=0x08909fa8 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBTimerListener.h"
 
 class CMostEventClient
 {
@@ -32,13 +34,6 @@ public:
     int m_4[4];
 };
 
-class CHBTimerListener
-{
-public:
-    virtual ~CHBTimerListener();
-    int m_4[4];
-};
-
 class CIOCState
 {
 public:
@@ -60,6 +55,7 @@ public:
     virtual void vf24();
     virtual void vf28();
     virtual void vf2c();
+    int m_pad;
     CCarComfortModel *m_model;
     int m_60[3];
     CIOCState m_state;
@@ -79,6 +75,7 @@ public:
     virtual void vf24();
     virtual void vf28();
     virtual void vf2c();
+    int m_pad;
     CCarComfortModel *m_model;
     int m_60[3];
     CIOCState m_state;
@@ -98,6 +95,7 @@ public:
     virtual void vf24();
     virtual void vf28();
     virtual void vf2c();
+    int m_pad;
     CCarComfortModel *m_model;
     int m_60[3];
     CIOCState m_state;

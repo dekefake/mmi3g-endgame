@@ -3,22 +3,8 @@
 
 #pragma interface
 
-#include "CHBStub.h"
+#include "CHBStubBase.h"
 #include "CSGNavAppData.h"
-
-class CHBStubBase {
-public:
-    CHBStubBase(const char *interface, int major);
-    virtual ~CHBStubBase();
-
-protected:
-    int findClient(unsigned id) __asm__("FUN_0806ee48");
-    void sendAttribute(int client, CHBStubMessage *msg) __asm__("FUN_0806ed8c");
-
-    char m_4[12];
-    CHBStubClientList m_clients;
-    char m_52[56];
-};
 
 class CSGNavMessage : public CHBStubMessage {
 public:

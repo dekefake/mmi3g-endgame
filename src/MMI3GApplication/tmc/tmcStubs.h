@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CHBString.h"
-#include "../object/CHBStubBase.h"
+#include "CHBStubBase.h"
 #include "../object/CTmcCountryName.h"
 #include "../object/CTmcLocationTableList.h"
 

@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV12CMmeDBIfBase=0x0951c398 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN12CMmeDBIfBaseC2Ev=0x0845566c */
 
 #pragma interface
 
-class CHBStubBase {
-public:
-    CHBStubBase(const char *text, int value);
-    virtual ~CHBStubBase();
-
-    int m_4[27];
-};
+#include "CHBStubBase.h"
 
 class CMmeDBIfBase : public CHBStubBase {
 public:
@@ -17,6 +11,7 @@ public:
     virtual ~CMmeDBIfBase();
 
 private:
+    int m_108;
     int m_112;
 };
 

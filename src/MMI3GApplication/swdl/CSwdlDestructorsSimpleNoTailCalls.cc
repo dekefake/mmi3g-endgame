@@ -1,12 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN21CASWDLLimitedLifetimeD1Ev=0x0863b3c4 _ZN25CSPHPersistenceClientBaseD2Ev=0x087189b4 _ZN8CSWTimerD1Ev=0x086ed054 _ZN9CHBStringD1Ev=0x08077774 _ZTV21CASWDLLimitedLifetime=0x095af2bc _ZdlPv=0x0807e414 */
 #include "CHBString.h"
+#include "CHBTimerListener.h"
 
 #pragma interface
 
 class CASWDLLimitedLifetime;
 class CASWDLLimitedLifetimeInterface;
-class CHBTimerListener;
 class CSPHPersistenceClientBase;
 class CSWTimer;
 
@@ -64,11 +64,6 @@ public:
     int m_4[2];
 };
 
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-};
-
 class CSWTimer {
 public:
     ~CSWTimer();
@@ -80,7 +75,6 @@ class CASWDLLimitedLifetime : public CSPHPersistenceClientBase, public CASWDLLim
 public:
     virtual ~CASWDLLimitedLifetime();
 
-    int m_32[3];
     CSWTimer m_44;
     int m_48[3];
     CSWTimer m_60;
