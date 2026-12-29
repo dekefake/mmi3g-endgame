@@ -1555,9 +1555,13 @@
 8096dfa0 mpeg4_read_vlc
 8096e0c0 mpeg4_clear_frame_info
 8096e8c0 mpeg4_reset_vectors
+8097155c mp3dec_set_input
 809720e0 mp3dec_version
+809724ac mp3dec_put_sample24
 80972598 mp3dec_codec_control
 809729e4 mp3dec_codec_process
+80972dc0 mp3dec_state_size
+80972f80 mp3dec_copy_header
 80975700 _GBL_setL2CacheMode
 80976240 GBL_cslCacheInit64
 80976ae0 SIO_create
