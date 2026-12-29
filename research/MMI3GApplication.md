@@ -3127,3 +3127,14 @@ IPC protocol (`src/MMI3GApplication/most/CHBIpcProtocol.cc`), one member left:
 - The pool is 4000 units of 4 bytes with 42 block entries; entry 0 heads the chain of free areas, ordered by address, and `blockFree`, right behind the array, heads the list of unused entries.
 - `netRun`: the cases 512 and 2048 do nothing. The firmware only shows that two more cases, one of 257-1023 and one above 1024, existed when the switch tree was laid out; the values are guesses.
 - `MhpRequest` has the fields of `MhpHeader` but must stay a type of its own (see the scheduling entry in `C-BYTE-MATCH.md`).
+
+## Leaf functions left in `leaf/goto_4.cc`, `leaf/nd/` and `leaf/padded/`
+
+- Base and index swapped in a load at a large offset (the firmware has the base in `r0`): `08a36148`, `08b0e614`, `08be19cc`.
+- Same code, other registers, or an address kept instead of recomputed: `08aa5b34`, `08fa3288`, `08fa3868`, `0888c940`, `0836dc48`, `08363ac4`, `08557130`, `081e9458`, `0922d144`.
+- Instruction order only: `08b1c34c`, `08c034a4`, `08a7bb58`, `0809a8d4`, `08093188`.
+- The firmware walks a pointer where ours recomputes it or uses an offset: `089f758c`, `0936623c`, `0936b02e`, `08ddacd0`.
+- Order of two address-taken temporaries: `087f36fc`, `08e6e9a4`, `08e717f4`.
+- Unused second object slot or saved register: `081553e0`, `08de27d8`, `082c2f7c`.
+- Function-local statics whose exit handlers are defined as wrappers in other sources: `08e5b154`, `08e70028`. Move the wrappers first.
+- `08bbae64`: the end of the loop is merged differently. `08b756ac`: the switch tests a third case that is not identified. `082cc424` (static array initialiser): not tried.

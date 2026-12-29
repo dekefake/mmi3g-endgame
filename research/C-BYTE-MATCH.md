@@ -16993,3 +16993,12 @@ What replaced about 100 pins and empty asm statements in the libraries and small
 - **`volatile` parameters of an init function that calls another one first**: a constructor with a base class and an initialiser list (`dms/CHBSqlJobExecute*.cc`).
 - **`int *volatile` that stays**: empty delay slots next to each access and a stack slot although registers are free are a real `volatile` in the original (`zfsInvokeCallback8`).
 - **A tail that several `case`s jump into (`nav/*TokenSpeech.cc`)**: the component is compiled with `-fno-crossjumping`, so repeated tails would stay repeated. The code was shared in the source; these gotos stay.
+
+## Slots, copies and call results (GCC 3.4 `-Os`, MMI3GApplication leaf functions)
+
+- **An unused 4-byte stack slot next to a pair of calls**: an empty scope object whose constructor and destructor do the work.
+- **Field addresses recomputed for every member of a copy**: the copy constructors and `operator=` of the members take `const T &`.
+- **A separate `mov #0,r0` in a loop test**: one variable is set to 0 before the loop and reused for each call result.
+- **Another register holds the base of a table of member pointers**: the pointers to members are taken after the trace object is constructed, not before.
+- **A call by address becomes `jsr` where ours branches directly (or the other way round)**: a `bool` or `unsigned char` return value has to be converted, so the call is not a tail call. A constructor with members or bases that have destructors ends in `jsr` as well.
+- **Two addresses of one callee in the same function**: the source calls it through two classes; one class shares the address.
