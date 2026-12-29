@@ -87,12 +87,13 @@ def names(obj, wanted):
 
 def split(args, flags, syms, tmp, stem):
     asm = "%s/%s.s" % (tmp, stem)
-    compile(args, flags, asm, "-ffunction-sections")
+    data = any(s.startswith(".bss=") for s in args.section)
+    compile(args, flags, asm, "-ffunction-sections", *["-fdata-sections"] * data)
     os.mkdir(tmp + "/o")
     with open(tmp + "/syms", "w") as f:
         f.writelines("%s %08x\n" % pair for pair in syms)
-    sys.argv = ["splitfuncs.py", "--weak=%s/weak" % tmp, *["--thunks"] * flags.thunks, asm, tmp + "/o", args.exports,
-                args.names, tmp + "/syms"]
+    sys.argv = ["splitfuncs.py", "--weak=%s/weak" % tmp, "--sections=" + " ".join(args.section), *["--thunks"] * flags.thunks,
+                asm, tmp + "/o", args.exports, args.names, tmp + "/syms"]
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         splitfuncs.main()

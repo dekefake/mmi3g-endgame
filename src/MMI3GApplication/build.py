@@ -102,7 +102,8 @@ def sources(b, at, cobjects):
         source = b.source(path)
         objects = "cs/" + (os.path.relpath(source, b.folder) if source.startswith(b.folder) else
                            "%s.%s" % (os.path.basename(source), address))
-        how = "--address %s %s" % (address, " ".join("--section=" + s for s in sections)) if address != "split" else ""
+        given = " ".join("--section=" + s for s in sections)
+        how = "--address %s %s" % (address, given) if address != "split" else given
         found = b.edge("mmi3g_source", [objects + ".list", objects + ".sums"], [at.source(source)], needs, [checked],
                        folder=b.out, objects=objects, how=how,
                        flags=" ".join(word for word in rest if word not in sections))
