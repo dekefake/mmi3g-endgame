@@ -1,6 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CSyncChannelBaseC2Eiiiii=0x090428d0 _ZN16CSyncChannelBaseD2Ev=0x09042d60 _ZN20CSyncConnectorClientC2Ev=0x09037140 _ZN12CSyncSinkMapC1Ev=0x09037610 _ZN12CSyncSinkMapD1Ev=0x090375b8 _ZdlPv=0x0807e414 _ZTV13CGSyncSinkSRM=0x0997f1e8 _ZN13CGSyncSinkSRMC2EiP16CSyncDeviceTableiii=0x09037628 _ZN13CGSyncSinkSRMD0Ev=0x090379b8 _ZN13CGSyncSinkSRMD1Ev=0x09037a5c */
+/* asmtree-syms: _ZN16CSyncChannelBaseC2Eiiiii=0x090428d0 _ZN16CSyncChannelBaseD2Ev=0x09042d60 _ZTV20CSyncConnectorClient=0x0997f25c _ZN20CSyncConnectorClientC2Ev=0x09037140 _ZN12CSyncSinkMapC1Ev=0x09037610 _ZN12CSyncSinkMapD1Ev=0x090375b8 _ZdlPv=0x0807e414 _ZTV13CGSyncSinkSRM=0x0997f1e8 _ZN13CGSyncSinkSRMC2EiP16CSyncDeviceTableiii=0x09037628 _ZN13CGSyncSinkSRMD0Ev=0x090379b8 _ZN13CGSyncSinkSRMD1Ev=0x09037a5c */
 #include "CGSyncSinkSRM.h"
+
+CSyncConnectorClient::CSyncConnectorClient()
+{
+}
 
 CGSyncSinkSRM::CGSyncSinkSRM(int device, CSyncDeviceTable *devices, int source, int sink, int width)
     : CSyncChannelBase(device, 16, source, sink, width), m_92(devices)

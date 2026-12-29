@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN16CtemicMostHandleC1ERK12CMostMessage=0x089ed5cc _ZN16CtemicMostHandleD1Ev=0x089ed728 _ZN14CMostSubSystemC2EPKc=0x089ed9b4 _ZN29CtemicmicrophoneserviceClientC2Ev=0x089d7594 _ZTV30CtemicmicrophonemostdeviceCtrl=0x09723130 _ZN30CtemicmicrophonemostdeviceCtrlC1EPKc=0x089d825c _ZThn32_N30CtemicmicrophonemostdeviceCtrl18RespSetAudioMatrixEiRK16CtemicMostHandle=0x089d7e28 _ZThn32_N30CtemicmicrophonemostdeviceCtrl12RespGetLevelEiiii=0x089d7f70 _ZThn32_N30CtemicmicrophonemostdeviceCtrl23RespSetEchoCancellationEi=0x089d808c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN16CtemicMostHandleC1ERK12CMostMessage=0x089ed5cc _ZN16CtemicMostHandleD1Ev=0x089ed728 _ZN14CMostSubSystemC2EPKc=0x089ed9b4 _ZTV29CtemicmicrophoneserviceClient=0x097231ac _ZN29CtemicmicrophoneserviceClientC2Ev=0x089d7594 _ZTV30CtemicmicrophonemostdeviceCtrl=0x09723130 _ZN30CtemicmicrophonemostdeviceCtrlC1EPKc=0x089d825c _ZThn32_N30CtemicmicrophonemostdeviceCtrl18RespSetAudioMatrixEiRK16CtemicMostHandle=0x089d7e28 _ZThn32_N30CtemicmicrophonemostdeviceCtrl12RespGetLevelEiiii=0x089d7f70 _ZThn32_N30CtemicmicrophonemostdeviceCtrl23RespSetEchoCancellationEi=0x089d808c */
 #include "CtemicmicrophonemostdeviceCtrl.h"
 
 extern const char commandCalled[] __asm__("s_097231cc");
@@ -30,6 +30,10 @@ extern const char modeUser13[] __asm__("s_09723318");
 extern const char modeUser14[] __asm__("s_09723324");
 extern const char modeUser15[] __asm__("s_09723330");
 extern const char modeUser16[] __asm__("s_0972333c");
+
+CtemicmicrophoneserviceClient::CtemicmicrophoneserviceClient()
+{
+}
 
 int CtemicmicrophonemostdeviceCtrl::onCommand(CtemicmicrophoneserviceProxy *api, const CMostMessage &msg)
 {

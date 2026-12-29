@@ -16,6 +16,10 @@ public:
 class CPDeviceAudiNetworkMasterImpl {
 public:
     int call(SData *data, CMostProperty *mostProperty, int value) __asm__("FUN_09211b94");
+    int updateDiagnosisStatus(SData *data, CMostProperty *mostProperty, int value) __asm__("FUN_09211bd0");
+    int updateShutDownStatus(SData *data, CMostProperty *mostProperty, int value) __asm__("FUN_09211c10");
+    int updateSystemStatus(SData *data, CMostProperty *mostProperty, int value) __asm__("FUN_09211c50");
+    int updateMmiStatus(SData *data, CMostProperty *mostProperty, int value) __asm__("FUN_09211c90");
 };
 
 int CPDeviceAudiNetworkMasterImpl::call(SData *data, CMostProperty *mostProperty, int value)
@@ -23,4 +27,24 @@ int CPDeviceAudiNetworkMasterImpl::call(SData *data, CMostProperty *mostProperty
     mostProperty->setErrorCode(65);
     mostProperty->setTarget(data->m_36);
     return mostProperty->update();
+}
+
+int CPDeviceAudiNetworkMasterImpl::updateDiagnosisStatus(SData *data, CMostProperty *mostProperty, int value)
+{
+    return call(data, mostProperty, value);
+}
+
+int CPDeviceAudiNetworkMasterImpl::updateShutDownStatus(SData *data, CMostProperty *mostProperty, int value)
+{
+    return call(data, mostProperty, value);
+}
+
+int CPDeviceAudiNetworkMasterImpl::updateSystemStatus(SData *data, CMostProperty *mostProperty, int value)
+{
+    return call(data, mostProperty, value);
+}
+
+int CPDeviceAudiNetworkMasterImpl::updateMmiStatus(SData *data, CMostProperty *mostProperty, int value)
+{
+    return call(data, mostProperty, value);
 }

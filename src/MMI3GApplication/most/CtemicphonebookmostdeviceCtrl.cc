@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN16CtemicMostHandleC1ERK12CMostMessage=0x089ed5cc _ZN16CtemicMostHandleD1Ev=0x089ed728 _ZN14CMostSubSystemC2EPKc=0x089ed9b4 _ZN23CtemicphonebookListenerC2Ev=0x089db47c _ZN12CHBSemaphoreC1Eii=0x08084800 _ZTV29CtemicphonebookmostdeviceCtrl=0x09724114 _ZN29CtemicphonebookmostdeviceCtrlC1EPKciPv=0x089dcf14 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN16CtemicMostHandleC1ERK12CMostMessage=0x089ed5cc _ZN16CtemicMostHandleD1Ev=0x089ed728 _ZN14CMostSubSystemC2EPKc=0x089ed9b4 _ZTV23CtemicphonebookListener=0x09724198 _ZN23CtemicphonebookListenerC2Ev=0x089db47c _ZN12CHBSemaphoreC1Eii=0x08084800 _ZTV29CtemicphonebookmostdeviceCtrl=0x09724114 _ZN29CtemicphonebookmostdeviceCtrlC1EPKciPv=0x089dcf14 */
 #include "CtemicphonebookmostdeviceCtrl.h"
 
 extern const char onCommandCalled[] __asm__("s_097241c0");
@@ -13,6 +13,10 @@ extern const char getPropertiesFailed[] __asm__("s_09724720");
 extern const char availabilityNoApi[] __asm__("s_09724778");
 extern const char availabilityUnknown[] __asm__("s_097247b8");
 extern const char constructorCalled[] __asm__("s_09724ae4");
+
+CtemicphonebookListener::CtemicphonebookListener()
+{
+}
 
 CtemicphonebookmostdeviceCtrl::CtemicphonebookmostdeviceCtrl(const char *name, int instance, void *context)
     : CMostSubSystem(name), m_fblock(fblock(instance, this, 0)), m_context(context), m_downloading(0), m_type(0), m_last(0), m_receiver(0), m_downloaded(0), m_available(0), m_semaphore(1, 0), m_position(0), m_typeCount(0)

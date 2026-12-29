@@ -24560,7 +24560,6 @@ split src/MMI3GApplication/most/CHBMethodSession_methods.cc
 split src/MMI3GApplication/most/CHBNal_functions.cc
 split src/MMI3GApplication/most/CHBOwnerList_functions.cc
 split src/MMI3GApplication/most/CHBOwnerList_methods.cc
-split src/MMI3GApplication/most/CKeyedRecordAssignments_methods.cc
 split src/MMI3GApplication/most/CMicrophoneDeviceBlock_methods.cc
 split src/MMI3GApplication/most/CMmePlayerArray_destruction.cc
 split src/MMI3GApplication/most/CMostAudioSourceFblock_construction.cc
@@ -26256,6 +26255,7 @@ split src/MMI3GApplication/mme/CUdFileMap.cc
 split src/MMI3GApplication/most/CGGenLogDevCtrlMemberA.cc
 split src/MMI3GApplication/most/CHBCentralResourceManagerMemberA.cc
 split src/MMI3GApplication/most/CMostParamRefView.cc
+split src/MMI3GApplication/most/CMostParamRefViewBase.cc
 split src/MMI3GApplication/most/CRPMListenerMapList.cc
 split src/MMI3GApplication/most/CRPMTimerMapList.cc
 split src/MMI3GApplication/nav/CGMapScreenClient.cc
