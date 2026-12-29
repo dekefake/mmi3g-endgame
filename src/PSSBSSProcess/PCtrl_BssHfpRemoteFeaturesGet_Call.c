@@ -40,7 +40,7 @@ int sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(void *gcf, struct HfpRemot
 int PCtrl_BssHfpRemoteFeaturesGet_Call(struct PCtrl *p, int handle, int *pVersion, int *pData, void *pHfpResult)
     __asm__("FUN_0814910c");
 
-int PCtrl_BssHfpRemoteFeaturesGet_Call(struct PCtrl *p, int handle, int *pVersion, int *pData, void *pHfpResult)
+int PCtrl_BssHfpRemoteFeaturesGet_Call(struct PCtrl *p, int handle, int *pVersion, int *pData, void *const pHfpResult)
 {
     struct HfpRemoteFeaturesGet_resp resp;
     struct SysCallResp sc;
@@ -63,7 +63,6 @@ int PCtrl_BssHfpRemoteFeaturesGet_Call(struct PCtrl *p, int handle, int *pVersio
                 "PCtrl_BssHfpRemoteFeaturesGet_Call(), invalid parameter \"pHfpResult\".");
         else {
             StarRec_PAL_memset(&req, 0, sizeof(req));
-            __asm__ ("" : "+m" (result));
             StarRec_PAL_memset(&resp, 0, sizeof(resp));
             req.handle = handle;
             req.owner = p->owner;
@@ -78,11 +77,8 @@ int PCtrl_BssHfpRemoteFeaturesGet_Call(struct PCtrl *p, int handle, int *pVersio
                     "PCtrl_BssHfpRemoteFeaturesGet_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
             else {
                 switch (SysCallMgr_Send(p->sysCallMgr, &sc, 60)) {
-                case 0: {
-                    register int z __asm__("r1") = 0;
-                    __asm__ ("" : "+r" (z));
-                    ret = z;
-                }
+                case 0:
+                    ret = 0;
                     break;
                 case 4:
                     CDispatcher_SendError2Router(p->owner,

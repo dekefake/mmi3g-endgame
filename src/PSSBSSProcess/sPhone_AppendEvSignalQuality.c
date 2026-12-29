@@ -8,7 +8,7 @@ struct PhoneEvent {
 int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int sPhone_AppendEvSignalQuality(void *gcf, struct PhoneEvent *ev) __asm__("FUN_08137278");
 
-int sPhone_AppendEvSignalQuality(void *gcf, struct PhoneEvent *ev)
+int sPhone_AppendEvSignalQuality(void *gcf, struct PhoneEvent *const ev)
 {
     int ret = 0;
     signed char rssi;
@@ -20,7 +20,7 @@ int sPhone_AppendEvSignalQuality(void *gcf, struct PhoneEvent *ev)
         ret = 2;
     else {
         rssi = ev->rssi;
-        { register signed char *pb __asm__ ("r2") = &ev->ber; ber = *pb; }
+        ber = ev->ber;
         if (GCFStruct_AppendIntFV(gcf, "rssi", rssi) != 0)
             ret = 1;
         else if (GCFStruct_AppendIntFV(gcf, "ber", ber) != 0)
