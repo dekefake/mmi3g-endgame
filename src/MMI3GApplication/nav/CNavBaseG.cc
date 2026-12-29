@@ -6,6 +6,7 @@
 struct CNavBaseGMember4 {
     CNavBaseGMember4();
     int m_0;
+    int m_4;
 };
 
 class CNavBaseG {
@@ -18,5 +19,10 @@ private:
 };
 
 CNavBaseG::CNavBaseG()
+{
+}
+
+CNavBaseGMember4::CNavBaseGMember4()
+    : m_0(0), m_4(0)
 {
 }

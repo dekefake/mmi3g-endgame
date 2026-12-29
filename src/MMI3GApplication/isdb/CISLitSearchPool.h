@@ -102,6 +102,7 @@ public:
     int getCategories(int type, int maximum, int *categories, CISLitDatabaseIterator *iterator) __asm__("FUN_08cccea0");
     int getCategoryTypes(int maximum, int *types, CISLitDatabaseIterator *iterator) __asm__("FUN_08cccd70");
     const char *openAlias(int alias, int value, CISLitDatabaseIterator *iterator) __asm__("FUN_08ccd098");
+    int callGetResultAmount() const __asm__("FUN_08f0dd74");
 
     CISLitDatabase *m_database;
     char m_separator[12];

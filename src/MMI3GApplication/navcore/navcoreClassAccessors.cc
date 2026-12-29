@@ -55,17 +55,6 @@ private:
     int m_5788;
 };
 
-class SNavcoreData_5 {
-public:
-    void *addr5776() __asm__("FUN_08edf334");
-
-private:
-    int m_pad0[1444];
-    int m_5776;
-    int m_pad1[115];
-    int m_6240;
-    int m_6244;
-};
 void CNavcoreDtorBase1::noop()
 {
 }
@@ -103,9 +92,4 @@ void CKdvMetaArrayPos::reset12()
 int SNavcoreData_4::get0() const
 {
     return m_0;
-}
-
-void *SNavcoreData_5::addr5776()
-{
-    return &m_5776;
 }

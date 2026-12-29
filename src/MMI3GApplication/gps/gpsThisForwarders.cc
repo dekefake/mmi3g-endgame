@@ -10,21 +10,7 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08e7887c");
 };
 
-class CGpsBase_2 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_08e7da74");
-};
-
-class CGpsForwarder_3 : public CGpsBase_2 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08e7be08");
-};
 int CGpsForwarder::forward(int b, int c, int d)
 {
     return CGpsBase::call(b, c, d);
-}
-
-int CGpsForwarder_3::forward(int b, int c, int d)
-{
-    return CGpsBase_2::call(b, c, d);
 }

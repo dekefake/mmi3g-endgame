@@ -5,6 +5,7 @@ typedef void (*Callback)();
 class CWayWalk {
 public:
     bool length() __asm__("FUN_08ecf5e4");
+    int value() const __asm__("FUN_082a214c");
 };
 
 void updateWayPos() __asm__("FUN_08eccf58");
@@ -20,4 +21,9 @@ bool wayFlags(int way)
 bool CWayWalk::length()
 {
     return remainingFlags(this, updateWayPos);
+}
+
+int CWayWalk::value() const
+{
+    return 0;
 }

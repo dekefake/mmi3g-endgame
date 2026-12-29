@@ -71,6 +71,7 @@ class CRGManFlags {
 public:
     void set(unsigned char flags) __asm__("FUN_0828b5d4");
     void clear(unsigned char flags) __asm__("FUN_0828b84c");
+    void reset() __asm__("FUN_082d2a00");
 
     unsigned char m_flags;
 };

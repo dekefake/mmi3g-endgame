@@ -10,22 +10,7 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_086f2810");
 };
 
-class CDiagNosibBase_2 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_093a7a60");
-};
-
-class CDiagNosibForwarder_2 : public CDiagNosibBase_2 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_093a7b78");
-};
-
 void CDiagNosibForwarder::forward(int b, int c, int d)
 {
     CDiagNosibBase::call(b, c, d);
-}
-
-void CDiagNosibForwarder_2::forward(int b, int c, int d)
-{
-    CDiagNosibBase_2::call(b, c, d);
 }

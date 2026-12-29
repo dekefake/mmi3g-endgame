@@ -21,6 +21,11 @@ class CISPosCar : public CSensorAdapter {
 public:
     void setFound(int value) __asm__("FUN_08edf3b4");
     void setOffRoad(int value) __asm__("FUN_08edf444");
+    void *addr5776() __asm__("FUN_08edf334");
+
+private:
+    int m_pad5700[19];
+    int m_5776;
 };
 
 void sendPacket(CSensorAdapter *sensorAdapter) __asm__("FUN_08edf370");
@@ -44,4 +49,9 @@ void CISPosCar::setOffRoad(int value)
     SSensorPacket sensorPacket(5, m_value);
     sensorPacket.m_value = value;
     sendPacket(&sensorPacket);
+}
+
+void *CISPosCar::addr5776()
+{
+    return &m_5776;
 }

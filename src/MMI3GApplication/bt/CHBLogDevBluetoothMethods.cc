@@ -126,6 +126,12 @@ public:
     CHwswInfoFunction *hwswInfo() __asm__("FUN_08ff94a6");
     CConnectionsStatusListFunction *connectionsStatusList() __asm__("FUN_08ff94ba");
     CDeviceProfilesFunction *deviceProfiles() __asm__("FUN_08ff94ce");
+    void *addr2200() __asm__("FUN_08ff92c6");
+    void *addr2700() __asm__("FUN_08ff92da");
+    void *addr7584() __asm__("FUN_08ff938e");
+    void *addr8132() __asm__("FUN_08ff93a2");
+    void *addr12524() __asm__("FUN_08ff9442");
+    void *addr14744() __asm__("FUN_08ff947e");
 
 private:
     int m_0[147];
@@ -134,7 +140,11 @@ private:
     CInquiryFunction m_inquiry;
     int m_1132[137];
     CPairedDevicesFunction m_pairedDevices;
-    int m_1684[391];
+    int m_1684[129];
+    int m_2200;
+    int m_pad2204[124];
+    int m_2700;
+    int m_pad2704[136];
     CMostErrorReply m_setPasskey;
     int m_3252[158];
     CClassOfDeviceFunction m_classOfDevice;
@@ -150,7 +160,11 @@ private:
     CDisconnectServiceFunction m_disconnectService;
     int m_6572[119];
     CDeviceServicesFunction m_deviceServices;
-    int m_7052[407];
+    int m_7052[133];
+    int m_7584;
+    int m_pad7588[136];
+    int m_8132;
+    int m_pad8136[136];
     CMostFunction m_serviceRequest;
     int m_8684[165];
     CServiceResponseFunction m_serviceResponse;
@@ -164,11 +178,15 @@ private:
     CLinkPolicyFunction m_linkPolicy;
     int m_11448[145];
     CConnectionRoleFunction m_connectionRole;
-    int m_12032[409];
+    int m_12032[123];
+    int m_12524;
+    int m_pad12528[285];
     CConnectDeviceFunction m_connectDevice;
     int m_13672[142];
     CDisconnectDeviceFunction m_disconnectDevice;
-    int m_14244[267];
+    int m_14244[125];
+    int m_14744;
+    int m_pad14748[141];
     CInquiryModeFunction m_inquiryMode;
     int m_15316[253];
     CHwswInfoFunction m_hwswInfo;
@@ -296,4 +314,34 @@ CConnectionsStatusListFunction *CHBLogDevBluetooth::connectionsStatusList()
 CDeviceProfilesFunction *CHBLogDevBluetooth::deviceProfiles()
 {
     return &m_deviceProfiles;
+}
+
+void *CHBLogDevBluetooth::addr2200()
+{
+    return &m_2200;
+}
+
+void *CHBLogDevBluetooth::addr2700()
+{
+    return &m_2700;
+}
+
+void *CHBLogDevBluetooth::addr7584()
+{
+    return &m_7584;
+}
+
+void *CHBLogDevBluetooth::addr8132()
+{
+    return &m_8132;
+}
+
+void *CHBLogDevBluetooth::addr12524()
+{
+    return &m_12524;
+}
+
+void *CHBLogDevBluetooth::addr14744()
+{
+    return &m_14744;
 }

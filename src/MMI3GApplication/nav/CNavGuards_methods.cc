@@ -162,12 +162,6 @@ public:
     int m_4096;
 };
 
-class CNavBase_23 {
-public:
-    void begin() __asm__("FUN_082041f4");
-    int call2(int value, int value2, int value3) __asm__("FUN_08204268");
-};
-
 class SData {
 public:
     virtual void vf00();
@@ -304,10 +298,4 @@ CVicinityDescriptionBuffer::CVicinityDescriptionBuffer()
 CGrmMostMsgRouteInfo::CGrmMostMsgRouteInfo()
     : CGrmMostMsg(s_nRI), m_4088(0), m_4090(12), m_4092(0), m_4096(0)
 {
-}
-
-int CNavBase_23::call2(int value, int value2, int value3)
-{
-    begin();
-    return 0;
 }

@@ -6,6 +6,7 @@
 struct CNavMessageHandlersBaseBaseMember4 {
     CNavMessageHandlersBaseBaseMember4();
     int m_0;
+    int m_4;
 };
 
 class CNavMessageHandlersBaseBase {
@@ -18,5 +19,10 @@ private:
 };
 
 CNavMessageHandlersBaseBase::CNavMessageHandlersBaseBase()
+{
+}
+
+CNavMessageHandlersBaseBaseMember4::CNavMessageHandlersBaseBaseMember4()
+    : m_0(0), m_4(0)
 {
 }

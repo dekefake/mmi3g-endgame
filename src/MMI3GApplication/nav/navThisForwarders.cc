@@ -40,16 +40,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_081cbedc");
 };
 
-class CNavBase_5 {
-public:
-    int call(int b, int c, int d) __asm__("FUN_081cfbb4");
-};
-
-class CNavForwarder_5 : public CNavBase_5 {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_081cfbdc");
-};
-
 class CNavBase_6 {
 public:
     int call(int b, int c, int d) __asm__("FUN_081cfc14");
@@ -1297,11 +1287,6 @@ int CNavForwarder_3::forward(int b, int c, int d)
 int CNavForwarder_4::forward(int b, int c, int d)
 {
     return CNavBase_4::call(b, c, d);
-}
-
-int CNavForwarder_5::forward(int b, int c, int d)
-{
-    return CNavBase_5::call(b, c, d);
 }
 
 int CNavForwarder_6::forward(int b, int c, int d)

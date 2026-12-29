@@ -43,6 +43,7 @@ public:
     float period() const __asm__("FUN_09374d14");
     float metresPerCount() const __asm__("FUN_09374d78");
     unsigned short count(unsigned index) const __asm__("FUN_09375a58");
+    unsigned short get20() const __asm__("FUN_09375f34");
 
 private:
     unsigned short m_count1;

@@ -67,3 +67,7 @@ int SotWayPointExtractor::moveOrigin(int index, SotWayPoint *point)
     m_endY = distanceY(&end, &m_origin);
     return 1;
 }
+
+void SotWayPointExtractor::noop()
+{
+}

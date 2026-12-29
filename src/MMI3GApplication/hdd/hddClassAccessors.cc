@@ -59,14 +59,6 @@ public:
     void noop() __asm__("FUN_0853ceb6");
 };
 
-class SHddData_2 {
-public:
-    void set0(int value) __asm__("FUN_0853d274");
-
-private:
-    int m_0;
-};
-
 class CSmartTest {
 public:
     void noop() __asm__("FUN_085e4b06");
@@ -123,11 +115,6 @@ void CHddModes::noop()
 
 void CTimeoutHandler::noop()
 {
-}
-
-void SHddData_2::set0(int value)
-{
-    m_0 = value;
 }
 
 void CSmartTest::noop()

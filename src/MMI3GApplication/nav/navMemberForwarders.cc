@@ -204,21 +204,6 @@ private:
     CNavTarget_13 m_target;
 };
 
-class CNavTarget_14 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_0821eb28");
-    char m_0;
-};
-
-class CNavForwarder_16 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082a43f8");
-
-private:
-    int m_pad[10];
-    CNavTarget_14 m_target;
-};
-
 class CNavTarget_15 {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08f3c2bc");
@@ -307,21 +292,6 @@ public:
 private:
     int m_pad[2];
     CNavTarget_20 m_target;
-};
-
-class CNavTarget_21 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_08287118");
-    char m_0;
-};
-
-class CNavForwarder_22 {
-public:
-    int invoke(int b, int c, int d) __asm__("FUN_082e9da4");
-
-private:
-    char m_pad[5];
-    CNavTarget_21 m_target;
 };
 
 class CNavTarget_23 {
@@ -529,11 +499,6 @@ int CNavForwarder_15::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-int CNavForwarder_16::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
 int SotNavigation::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
@@ -560,11 +525,6 @@ int CNavForwarder_19::invoke(int b, int c, int d)
 }
 
 int CNavForwarder_21::invoke(int b, int c, int d)
-{
-    return m_target.invoke(b, c, d);
-}
-
-int CNavForwarder_22::invoke(int b, int c, int d)
 {
     return m_target.invoke(b, c, d);
 }

@@ -33,6 +33,7 @@ public:
     int chunkArea(int index, SotAcdPosition *low, SotAcdPosition *high) const __asm__("FUN_08f465e4");
     int chunkPosition(int index) const __asm__("FUN_08f46648");
     int chunkSize(int index) const __asm__("FUN_08f4669c");
+    void reset() __asm__("FUN_08f4644c");
 
 private:
     const SotLwdbHeader *m_header;

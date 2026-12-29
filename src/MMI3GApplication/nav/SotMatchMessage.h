@@ -38,6 +38,7 @@ public:
     int read() __asm__("FUN_08f41e6c");
     const SotPositionMessage *position() const __asm__("FUN_08f3ac12");
     int isRead() const __asm__("FUN_08f41f58");
+    void *addr12() __asm__("FUN_08f3ac00");
 
 private:
     short m_matchCount;

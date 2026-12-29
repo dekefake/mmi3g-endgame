@@ -103,15 +103,6 @@ public:
     void noop_5() __asm__("FUN_08386182");
 };
 
-class SAudioData_9 {
-public:
-    void set60(int value) __asm__("FUN_083876d8");
-
-private:
-    int m_pad0[15];
-    int m_60;
-};
-
 class CListenerRegistry {
 public:
     int get284() const __asm__("FUN_08389564");
@@ -229,7 +220,6 @@ private:
 
 class SAudioData_11 {
 public:
-    SAudioData_11 *self() __asm__("FUN_08429828");
     int get52() const __asm__("FUN_08429848");
     int get44() const __asm__("FUN_08429858");
     void *addr12() __asm__("FUN_08429868");
@@ -350,12 +340,8 @@ private:
 
 class SAudioData_14 {
 public:
-    int get8() const __asm__("FUN_0907333a");
     int get12() const __asm__("FUN_0907335c");
-    void *addr16() __asm__("FUN_09073384");
     int get24() const __asm__("FUN_090733ba");
-    int get28() const __asm__("FUN_090733dc");
-    int get32() const __asm__("FUN_090733fe");
 
 private:
     int m_pad0[2];
@@ -509,11 +495,6 @@ void ACConn::noop_5()
 {
 }
 
-void SAudioData_9::set60(int value)
-{
-    m_60 = value;
-}
-
 int CListenerRegistry::get284() const
 {
     return m_284;
@@ -599,11 +580,6 @@ void CSPAudioManagementNotificationAttributes::reset0()
 int CTVHI01DevCtrlBTPhoneEvent::get8() const
 {
     return m_8;
-}
-
-SAudioData_11 *SAudioData_11::self()
-{
-    return this;
 }
 
 int SAudioData_11::get52() const
@@ -700,34 +676,14 @@ void CSPHTmcNotificationAttributes::reset0()
     m_0 = 0;
 }
 
-int SAudioData_14::get8() const
-{
-    return m_8;
-}
-
 int SAudioData_14::get12() const
 {
     return m_12;
 }
 
-void *SAudioData_14::addr16()
-{
-    return &m_16;
-}
-
 int SAudioData_14::get24() const
 {
     return m_24;
-}
-
-int SAudioData_14::get28() const
-{
-    return m_28;
-}
-
-int SAudioData_14::get32() const
-{
-    return m_32;
 }
 
 void CSPHCarKombiSAMsgDataData2::noop()

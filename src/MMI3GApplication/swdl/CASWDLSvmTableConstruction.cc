@@ -25,6 +25,7 @@ public:
 class CASWDLSvmTable {
 public:
     ~CASWDLSvmTable();
+    int get84() const __asm__("FUN_086d8f7c");
 
 private:
     CASWDLString m_0;
@@ -38,9 +39,15 @@ private:
     CHBSqlStringList m_64;
     int m_68[3];
     int m_80;
+    int m_84;
 };
 
 CASWDLSvmTable::~CASWDLSvmTable()
 {
     m_80 = 0;
+}
+
+int CASWDLSvmTable::get84() const
+{
+    return m_84;
 }

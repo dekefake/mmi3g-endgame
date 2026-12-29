@@ -60,11 +60,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_08db70d0");
 };
 
-class CNavNosibForwarder_9 : public CSNavDialogueCurrentLDData3 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08db8640");
-};
-
 class CNavNosibForwarder_11 : public CSNavDialogueCurrentLDData3 {
 public:
     void forward(int b, int c, int d) __asm__("FUN_08db86b0");
@@ -108,11 +103,6 @@ public:
 class CNavNosibForwarder_19 : public CSNavDialogueCurrentLDData3 {
 public:
     void forward(int b, int c, int d) __asm__("FUN_08db8870");
-};
-
-class CNavNosibForwarder_21 : public CSNavDialogueCurrentLDData3 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08db88e0");
 };
 
 class CNavNosibForwarder_22 : public CSNavDialogueCurrentLDData3 {
@@ -195,15 +185,6 @@ public:
     void forward(int b, int c, int d) __asm__("FUN_08de2ef8");
 };
 
-class CNavNosibBase_6 {
-public:
-    void call(int b, int c, int d) __asm__("FUN_08de2ef8");
-};
-
-class CNavNosibForwarder_39 : public CNavNosibBase_6 {
-public:
-    void forward(int b, int c, int d) __asm__("FUN_08de2f10");
-};
 void CNavNosibForwarder::forward(int b, int c, int d)
 {
     S08159a18::destroy(b, c, d);
@@ -230,11 +211,6 @@ void CNavNosibForwarder_7::forward(int b, int c, int d)
 }
 
 void CNavNosibForwarder_8::forward(int b, int c, int d)
-{
-    CSNavDialogueCurrentLDData3::destroy(b, c, d);
-}
-
-void CNavNosibForwarder_9::forward(int b, int c, int d)
 {
     CSNavDialogueCurrentLDData3::destroy(b, c, d);
 }
@@ -280,11 +256,6 @@ void CNavNosibForwarder_18::forward(int b, int c, int d)
 }
 
 void CNavNosibForwarder_19::forward(int b, int c, int d)
-{
-    CSNavDialogueCurrentLDData3::destroy(b, c, d);
-}
-
-void CNavNosibForwarder_21::forward(int b, int c, int d)
 {
     CSNavDialogueCurrentLDData3::destroy(b, c, d);
 }
@@ -357,9 +328,4 @@ void CNavNosibForwarder_37::forward(int b, int c, int d)
 void CNavNosibForwarder_38::forward(int b, int c, int d)
 {
     CNavNosibBase_5::call(b, c, d);
-}
-
-void CNavNosibForwarder_39::forward(int b, int c, int d)
-{
-    CNavNosibBase_6::call(b, c, d);
 }

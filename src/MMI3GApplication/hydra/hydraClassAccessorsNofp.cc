@@ -5,15 +5,6 @@ public:
     void noop() __asm__("FUN_080af970");
 };
 
-class SHydraNofpData_2 {
-public:
-    int get884() const __asm__("FUN_08c93ae4");
-
-private:
-    int m_pad0[221];
-    int m_884;
-};
-
 class CGLitController {
 public:
     void *addr32() __asm__("FUN_08c9c712");
@@ -29,11 +20,6 @@ private:
 };
 void SHydraNofpData::noop()
 {
-}
-
-int SHydraNofpData_2::get884() const
-{
-    return m_884;
 }
 
 void *CGLitController::addr32()

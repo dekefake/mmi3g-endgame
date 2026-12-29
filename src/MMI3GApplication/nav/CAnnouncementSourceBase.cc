@@ -6,6 +6,7 @@
 struct CAnnouncementSourceBaseMember4 {
     CAnnouncementSourceBaseMember4();
     int m_0;
+    int m_4;
 };
 
 class CAnnouncementSourceBase {
@@ -18,5 +19,10 @@ private:
 };
 
 CAnnouncementSourceBase::CAnnouncementSourceBase()
+{
+}
+
+CAnnouncementSourceBaseMember4::CAnnouncementSourceBaseMember4()
+    : m_0(0), m_4(0)
 {
 }

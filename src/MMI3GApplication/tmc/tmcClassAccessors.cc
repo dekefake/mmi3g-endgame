@@ -84,19 +84,6 @@ private:
     int m_0;
 };
 
-class STmcData_5 {
-public:
-    int get4() const __asm__("FUN_080f4048");
-    int get8() const __asm__("FUN_080f4058");
-    int get12() const __asm__("FUN_080f4068");
-
-private:
-    int m_pad0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
-
 class STmcData_6 {
 public:
     int get128() const __asm__("FUN_080f4464");
@@ -333,7 +320,6 @@ public:
     int value() const __asm__("FUN_08ed086c");
     int value_2() const __asm__("FUN_08ed087c");
     int value_3() const __asm__("FUN_08ed088c");
-    int value_4() const __asm__("FUN_08ed089c");
     int value_5() const __asm__("FUN_08ed08ac");
 };
 
@@ -422,21 +408,6 @@ void CSGTmcDataClientNotificationAttributes::reset0()
 void CSGTmcCmdCtrlNotificationAttributes::reset0()
 {
     m_0 = 0;
-}
-
-int STmcData_5::get4() const
-{
-    return m_4;
-}
-
-int STmcData_5::get8() const
-{
-    return m_8;
-}
-
-int STmcData_5::get12() const
-{
-    return m_12;
 }
 
 int STmcData_6::get128() const
@@ -687,11 +658,6 @@ int STmcData_19::value_2() const
 }
 
 int STmcData_19::value_3() const
-{
-    return -123;
-}
-
-int STmcData_19::value_4() const
 {
     return -123;
 }

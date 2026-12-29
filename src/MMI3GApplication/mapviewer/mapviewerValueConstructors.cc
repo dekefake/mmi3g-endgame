@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN17CMapviewerInitObjC1Ev=0x0805f39c _ZN16SMapviewerRecordC1Ev=0x08d0b504 _ZN18SMapviewerRecord_2C1Ev=0x08d0b56a _ZN24SMapviewerShortPairEntryC1ERKsRKi=0x08d0e2bc _ZN18SMapviewerRecord_3C1Ev=0x08d1133c _ZN18SMapviewerRecord_4C1Ev=0x08d113a0 _ZN18SMapviewerRecord_5C1Ev=0x08d12db0 _ZN18SMapviewerRecord_6C1Ev=0x08d12fc8 _ZN18SMapviewerRecord_7C1Ev=0x08d12fe0 _ZN17SMapviewerIntPairC1Eii=0x08d30f92 _ZN18SMapviewerRecord_8C1Ev=0x08d316b0 _ZN19SMapviewerPairEntryC1ERKiS1_=0x08d33668 _ZN19CMapviewerInitObj_3C1Ev=0x08d5e1d8 _ZN19CMapviewerInitObj_4C1Ev=0x08d5e218 _ZN19SMapviewerRecord_10C1Ev=0x09244090 _ZN19SMapviewerRecord_11C1Ev=0x0925a714 _ZN19SMapviewerRecord_12C1Ev=0x0925d70c _ZN21SMapviewerPairEntry_2C1ERKiS1_=0x09274390 _ZN19SMapviewerRecord_13C1Ev=0x092d4934 _ZN19SMapviewerRecord_14C1Ev=0x092d49b0 _ZN19SMapviewerRecord_15C1Ev=0x092d4a68 _ZN19SMapviewerRecord_16C1Ev=0x092e2248 _ZN19SMapviewerIntPair_2C1Eii=0x092f19e4 _ZN19SMapviewerRecord_17C1Ev=0x092f68a0 _ZN19SMapviewerRecord_18C1Ev=0x09307af4 _ZN21SMapviewerPairEntry_3C1ERKiS1_=0x09349f86 _ZN19SMapviewerRecord_21C1Ev=0x0935b460 _ZN17CGSceneryMaterialC2Ev=0x0936b0c0 _ZN19CMapviewerInitObj_5C1Ev=0x0936cbe4 _ZN19SMapviewerRecord_22C1Ev=0x093c3408 */
+/* asmtree-syms: _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN17CMapviewerInitObjC1Ev=0x0805f39c _ZN16SMapviewerRecordC1Ev=0x08d0b504 _ZN18SMapviewerRecord_2C1Ev=0x08d0b56a _ZN24SMapviewerShortPairEntryC1ERKsRKi=0x08d0e2bc _ZN18SMapviewerRecord_3C1Ev=0x08d1133c _ZN18SMapviewerRecord_4C1Ev=0x08d113a0 _ZN18SMapviewerRecord_5C1Ev=0x08d12db0 _ZN18SMapviewerRecord_6C1Ev=0x08d12fc8 _ZN18SMapviewerRecord_7C1Ev=0x08d12fe0 _ZN17SMapviewerIntPairC1Eii=0x08d30f92 _ZN18SMapviewerRecord_8C1Ev=0x08d316b0 _ZN19SMapviewerPairEntryC1ERKiS1_=0x08d33668 _ZN19CMapviewerInitObj_3C1Ev=0x08d5e1d8 _ZN19CMapviewerInitObj_4C1Ev=0x08d5e218 _ZN19SMapviewerRecord_10C1Ev=0x09244090 _ZN19SMapviewerRecord_11C1Ev=0x0925a714 _ZN19SMapviewerRecord_12C1Ev=0x0925d70c _ZN21SMapviewerPairEntry_2C1ERKiS1_=0x09274390 _ZN19SMapviewerRecord_13C1Ev=0x092d4934 _ZN19SMapviewerRecord_14C1Ev=0x092d49b0 _ZN19SMapviewerRecord_15C1Ev=0x092d4a68 _ZN19SMapviewerRecord_16C1Ev=0x092e2248 _ZN19SMapviewerIntPair_2C1Eii=0x092f19e4 _ZN19SMapviewerRecord_17C1Ev=0x092f68a0 _ZN19SMapviewerRecord_18C1Ev=0x09307af4 _ZN21SMapviewerPairEntry_3C1ERKiS1_=0x09349f86 _ZN19SMapviewerRecord_21C1Ev=0x0935b460 _ZN17CGSceneryMaterialC2Ev=0x0936b0c0 _ZN19CMapviewerInitObj_5C1Ev=0x0936cbe4 */
 
 class CGPointerListBase {
 public:
@@ -233,14 +233,6 @@ public:
     int m_52;
 };
 
-struct SMapviewerRecord_22 {
-    SMapviewerRecord_22();
-
-    int m_0;
-    int m_4;
-    int m_8;
-    int m_12;
-};
 CMapviewerInitObj::CMapviewerInitObj() : m_12(0)
 {
 }
@@ -350,9 +342,5 @@ SMapviewerRecord_21::SMapviewerRecord_21() : m_0(0), m_4(0), m_8(0)
 }
 
 CMapviewerInitObj_5::CMapviewerInitObj_5() : m_52(0)
-{
-}
-
-SMapviewerRecord_22::SMapviewerRecord_22() : m_0(0), m_4(0), m_8(0), m_12(0)
 {
 }

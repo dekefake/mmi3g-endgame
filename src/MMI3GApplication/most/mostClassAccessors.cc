@@ -714,11 +714,6 @@ private:
     int m_7372;
 };
 
-class SMostData_20 {
-public:
-    SMostData_20 *self() __asm__("FUN_09041958");
-};
-
 class CSyncResourceInfo {
 public:
     void set4(int value) __asm__("FUN_0904341c");
@@ -1342,11 +1337,6 @@ void *CSyncLogicalDevice::addr6776()
 void *CSyncLogicalDevice::addr7372()
 {
     return &m_7372;
-}
-
-SMostData_20 *SMostData_20::self()
-{
-    return this;
 }
 
 void CSyncResourceInfo::set4(int value)
