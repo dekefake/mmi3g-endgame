@@ -20715,3 +20715,12 @@ split src/MMI3GApplication/swdl/swdlDerivedConstructors.cc
 split src/MMI3GApplication/tmc/tmcDerivedConstructors.cc
 split src/MMI3GApplication/tuner/tunerDerivedConstructors.cc
 split src/MMI3GApplication/waveplayer/waveplayerDerivedConstructors.cc
+split src/MMI3GApplication/nav/cdmNobssStoreApi.cc
+split src/MMI3GApplication/nav/cdmDriverAccessWrappers.cc
+split src/MMI3GApplication/tmc/tmcSourceListApi.cc
+split src/MMI3GApplication/nav/CGSNavStateFinishTransitions.cc
+split src/MMI3GApplication/nav/CWayWalkAdapter.cc
+split src/MMI3GApplication/bt/CBSSValueEnumConstructors.cc
+split src/MMI3GApplication/browser/CBrowserFrontWrappers.cc
+split src/MMI3GApplication/mapviewer/CGGRBackendAdapters.cc
+split src/MMI3GApplication/hb/CHBKeyValuePairConstructors.cc
