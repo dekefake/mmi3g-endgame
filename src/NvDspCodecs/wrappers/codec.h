@@ -56,7 +56,7 @@ typedef struct {
 } CodecStatus;
 
 typedef struct {
-    int unknown_0;
+    int (*handler)();
     TSK_Handle handle;
     void *host_queue;
     SEM_Handle semaphore;
@@ -178,11 +178,11 @@ typedef struct Codec {
     unsigned unknown_496;
 } Codec;
 
-extern int heap_system;
-extern int heap_audio;
-extern int heap_video;
-extern int heap_shared;
-extern int heap_bitstream;
+extern unsigned heap_system;
+extern unsigned heap_audio;
+extern unsigned heap_video;
+extern unsigned heap_shared;
+extern unsigned heap_bitstream;
 
 extern void *nv_mem_calloc(int heap, unsigned size, unsigned align);
 extern int nv_mem_free(int heap, void *address, unsigned size);

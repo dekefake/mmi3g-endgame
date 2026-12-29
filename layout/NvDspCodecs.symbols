@@ -250,6 +250,7 @@
 807c09fc heartbeat_message_handler
 807c0c3c debug_status_init
 807c0cd4 debug_status_flush
+807c0cfc fn_807c0cfc
 807c0f5c debug_status_update
 807c1240 debug_event_send
 807c12c0 heartbeat_reset
@@ -567,8 +568,10 @@
 807d9c60 clamped_norm
 80817788 var_80817788
 8081c148 var_8081c148
+8081c1a0 var_8081c1a0
 8081cd48 var_8081cd48
 8081cd84 var_8081cd84
+8081d2d0 var_8081d2d0
 80894730 ac_low_motion_intra_vlc_stages
 80895560 ac_low_motion_inter_vlc_stages
 8089a4f0 ac_high_motion_intra_vlc_stages
@@ -717,6 +720,8 @@
 809396e0 cal_codec_version
 8093bdc8 cal_idma2_fxns_for_type
 8093be54 cal_ialg_fxns_for_type
+8093e6c0 var_8093e6c0
+8093e6f4 var_8093e6f4
 80946b20 aac_get_bits
 80953740 mp3enc_codec_control
 80953df8 mp3enc_version
@@ -759,6 +764,7 @@
 80979cf8 PRD_tick
 80979d24 PRD_start
 80979d88 PRD_stop
+8097a260 fn_8097a260
 8097a620 KNL_start
 8097a7c0 LOG_event
 8097a8c8 FXN_F_run

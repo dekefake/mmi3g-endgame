@@ -312,9 +312,6 @@
 8085c8a8 10 src/NvDspCodecs/aac/aac_pow2_quarter_q27.c
 8085c8b8 64 src/NvDspCodecs/mpeg2/mpeg2_version_string.c
 8085c920 64 src/NvDspCodecs/wmapro/wmapro_version_string.c
-8085c984 18 src/NvDspCodecs/wrappers/h264bpdec_dynamic_params.c
-8085c99c 3c src/NvDspCodecs/wrappers/h264bpdec_dma_functions.c
-8085c9d8 a src/NvDspCodecs/wrappers/h264bpdec_name.c
 8085c9e4 18 src/NvDspCodecs/wrappers/divxvdec_dynamic_params.c
 8085c9fc 3c src/NvDspCodecs/wrappers/divxvdec_dma_functions.c
 8085ca38 9 src/NvDspCodecs/wrappers/divxvdec_name.c
