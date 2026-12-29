@@ -1,5 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CNavNumberedDestinationD1Ev=0x0812fe48 _ZN19CNavLocationDetailsD1Ev=0x08112304 _ZN24CGNavAppPersistentHandleD1Ev=0x0813718c _ZTV24CGNavAppPersistentHandle=0x093f3ad8 _ZN9CHBStringD1Ev=0x08077774 _ZN20CGNavAppPoiValueListD1Ev=0x0813fdd4 _ZTV20CGNavAppPoiValueList=0x093f7c8c _ZN13CNavValueListD1Ev=0x08100ca8 _ZN12CNavLocationD1Ev=0x080ff20c _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN18CGNavAppMapHandlerD1Ev=0x0814f120 _ZTV18CGNavAppMapHandler=0x093fc1c8 _ZN16CNavRouteOptionsD1Ev=0x0833d48c _ZN15CNavRouteRecordD1Ev=0x08153fb0 _ZN17CNavRouteSectionsD1Ev=0x08153f70 _ZN16CNavAddressEntryD1Ev=0x088adbfc */
+#pragma interface
 #include "CHBString.h"
 
 struct CNavLocationDetails {
