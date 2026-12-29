@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -Isrc/MMI3GApplication/nav -fno-strict-aliasing */
 #include "segmentPosition.h"
 #include "rgTrace.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -Isrc/MMI3GApplication/tmc -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -Isrc/MMI3GApplication/tmc -fno-rerun-cse-after-loop -fno-strict-aliasing */
 /* asmtree-syms: _ZN12CTmcCodeListC1Ev=0x08264d9c _ZN23CTmcTrackLocationTablesC1EP15CTmcTableFilter=0x08264c20 _ZN15CTmcTableLoaderC1Ev=0x08267534 _ZN14CTmcTableQueueC1Ev=0x0825631c labs=0x08049574 __movstrSI12_i4=0x0804d180 _ZN17CTmcTableIteratorC1Ev=0x082585d4 */
 #pragma interface
 #include "CTmcTrackLocationTables.h"

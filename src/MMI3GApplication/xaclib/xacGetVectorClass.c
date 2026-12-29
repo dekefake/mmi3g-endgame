@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-guess-branch-probability -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-guess-branch-probability -fno-rerun-cse-after-loop -fno-strict-aliasing */
 
 #include "xacEndian.h"
 #include "xacTrace.h"
