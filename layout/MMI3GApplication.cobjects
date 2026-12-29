@@ -12453,6 +12453,7 @@ split src/MMI3GApplication/addressbook/CAddressbookCommandHandlerFunctions.cc
 split src/MMI3GApplication/addressbook/CAddressbookEntryFunctions.cc
 split src/MMI3GApplication/addressbook/CAddressbookPresCtrl.cc
 split src/MMI3GApplication/audio/CAmpLCFunctions.cc
+split src/MMI3GApplication/audio/CAmpLC_statusMute.cc
 split src/MMI3GApplication/audio/CAudioMixerFunctions.cc
 split src/MMI3GApplication/audio/CAudioMngPersistenceFunctions.cc
 split src/MMI3GApplication/audio/CAudioSettings.cc
@@ -19979,6 +19980,7 @@ split src/MMI3GApplication/netfront/dom_accessors.c
 split src/MMI3GApplication/netfront/engine_accessors.c
 split src/MMI3GApplication/netfront/image_accessors.c
 split src/MMI3GApplication/netfront/js_accessors.c
+split src/MMI3GApplication/netfront/js_node_equals.c
 split src/MMI3GApplication/netfront/style_accessors.c
 split src/MMI3GApplication/netfront/transfer_accessors.c
 split src/MMI3GApplication/netfront/view_accessors.c
