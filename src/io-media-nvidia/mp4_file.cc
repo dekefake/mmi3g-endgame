@@ -70,29 +70,28 @@ int mp4_file_close(Mp4File *f) __asm__("FUN_0812f480");
 int mp4_file_close(Mp4File *f)
 {
     int e = 0;
-    if (!f) {
+    if (!f)
         e = -2;
-        goto out;
+    else {
+        if (f->io)
+            f->io->close(f->io);
+        if (f->src) {
+            f->src->stop(f->src);
+            f->src->release(f->src);
+        }
+        if (f->ext)
+            f->ext->release(f->ext);
+        if (f->moov)
+            f->moov->release(f->moov);
+        if (f->x10)
+            f->x10->release(f->x10);
+        mp4_free(f);
+        if (mp4_movie_count == 1) {
+            mp4_lib_fini_a();
+            mp4_lib_fini_b();
+        }
+        mp4_movie_count--;
     }
-    if (f->io)
-        f->io->close(f->io);
-    if (f->src) {
-        f->src->stop(f->src);
-        f->src->release(f->src);
-    }
-    if (f->ext)
-        f->ext->release(f->ext);
-    if (f->moov)
-        f->moov->release(f->moov);
-    if (f->x10)
-        f->x10->release(f->x10);
-    mp4_free(f);
-    if (mp4_movie_count == 1) {
-        mp4_lib_fini_a();
-        mp4_lib_fini_b();
-    }
-    mp4_movie_count--;
-out:
     return e;
 }
 
@@ -170,19 +169,17 @@ int mp4_file_duration(Mp4File *f, Mp4Dur *d)
     Mp4Moov *m;
     Mp4Mvhd *h;
     if (!f)
-        goto out;
+        return e;
     m = f->moov;
     h = m->mvhd;
     if (!d)
-        goto out;
+        return e;
     e = -8;
     if (!h)
-        goto out;
+        return e;
     e = m->parse_mvhd(m);
-    if (e)
-        goto out;
-    *d = h->duration;
-out:
+    if (!e)
+        *d = h->duration;
     return e;
 }
 
@@ -191,20 +188,16 @@ int mp4_file_timescale(Mp4File *f, u32 *s)
 {
     int e = 0;
     Mp4Mvhd *h;
-    if (!f) {
+    if (!f)
         e = -2;
-        goto out;
+    else {
+        h = f->moov->mvhd;
+        if (!s)
+            e = -2;
+        else if (!h)
+            e = -8;
+        else
+            *s = h->timescale;
     }
-    h = f->moov->mvhd;
-    if (!s) {
-        e = -2;
-        goto out;
-    }
-    if (!h) {
-        e = -8;
-        goto out;
-    }
-    *s = h->timescale;
-out:
     return e;
 }

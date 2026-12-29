@@ -81,8 +81,9 @@ int bpcc_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is)
         err = -3;
         goto bail;
     }
-again:
-    if (bytes_to_read > 0) {
+    for (;;) {
+        if (bytes_to_read <= 0)
+            break;
         err = read8(is, &self->bits[items]);
         if (err)
             goto bail;
@@ -90,7 +91,6 @@ again:
         items++;
         bytes_to_read = self->size - self->bytes_read;
         __asm__ volatile ("" : : "r" (bytes_to_read));
-        goto again;
     }
     self->count = items;
 bail:

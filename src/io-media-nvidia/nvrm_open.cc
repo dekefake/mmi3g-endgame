@@ -32,20 +32,18 @@ int nvrm_open(void) __asm__("FUN_0815bda0");
 int nvrm_open(void)
 {
     nvrm_fin_fd = open("/dev/shmem/nvminirm.finished", 2);
-    if (nvrm_fin_fd < 0) {
-        if (*__get_errno_ptr() == 2) {
-            fprintf(_Stderr, "NV: Waiting for the minirm init done indication file %s'\n", "/dev/shmem/nvminirm.finished");
-            int i = 0;
-            while (nvrm_fin_fd < 0) {
-                delay(100);
-                i++;
-                nvrm_fin_fd = open("/dev/shmem/nvminirm.finished", 2);
-                if (i > 49)
-                    break;
-            }
-            if (nvrm_fin_fd < 0)
-                return 0;
+    if (nvrm_fin_fd < 0 && *__get_errno_ptr() == 2) {
+        fprintf(_Stderr, "NV: Waiting for the minirm init done indication file %s'\n", "/dev/shmem/nvminirm.finished");
+        int i = 0;
+        while (nvrm_fin_fd < 0) {
+            delay(100);
+            i++;
+            nvrm_fin_fd = open("/dev/shmem/nvminirm.finished", 2);
+            if (i > 49)
+                break;
         }
+        if (nvrm_fin_fd < 0)
+            return 0;
     }
     nvrm_ctl_fd = open("/dev/nvminirm0", 2);
     if (nvrm_ctl_fd < 0) {
@@ -61,18 +59,17 @@ int nvrm_open(void)
     if (devctl(nvrm_ctl_fd, 0xc0380500, nvrm_cards, 56, (int *)zero) < 0) {
         if (nvrm_cards[0].flags != (int)0xbead2929)
             return 0;
-        goto mismatch;
-    }
-    {
-        nvrm_version v = { 0, 0, zero };
-        if (devctl(nvrm_ctl_fd, 0xc0140503, &v, 20, 0) < 0) {
-            fwrite("Error: This version of the NVIDIA kernel module is too old to support\nversion checking.", 1, 87, _Stderr);
-            return 0;
+    } else {
+        {
+            nvrm_version v = { 0, 0, zero };
+            if (devctl(nvrm_ctl_fd, 0xc0140503, &v, 20, 0) < 0) {
+                fwrite("Error: This version of the NVIDIA kernel module is too old to support\nversion checking.", 1, 87, _Stderr);
+                return 0;
+            }
+            if (((int *)&v.a)[1] == 2)
+                return 1;
         }
-        if (((int *)&v.a)[1] == 2)
-            return 1;
     }
-mismatch:
     fwrite("Error: API mismatch: the NVIDIA kernel module and API version do not match", 1, 74, _Stderr);
     return 0;
 }

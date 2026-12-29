@@ -117,47 +117,46 @@ int h264dec_configure(NvMedia *m, NvFmtReq *r)
     int err = media_base_configure(m, r);
     if (NV_FAILED(err))
         return err;
-    if (p->sink == 0)
-        goto done;
-    {
-        unsigned char profile = r->profile;
-        if (profile == 66 || r->cs0) {
-            if (r->cs3 ? r->size.level != 11 : (unsigned)r->size.level > 39) {
-                nv_trace_print(nv_trace_get(), 1, "Baseline profile H.264 bitstreams exceeding level 3 are not supported\n");
+    if (p->sink != 0) {
+        {
+            unsigned char profile = r->profile;
+            if (profile == 66 || r->cs0) {
+                if (r->cs3 ? r->size.level != 11 : (unsigned)r->size.level > 39) {
+                    nv_trace_print(nv_trace_get(), 1, "Baseline profile H.264 bitstreams exceeding level 3 are not supported\n");
+                    return 0x80000018;
+                }
+                if (*(std::string *)((char *)m + 0x980) != s_codec) {
+                    err = media_set_codec(m, s_codec);
+                    if (NV_FAILED(err))
+                        return err;
+                }
+            } else if (profile == 77 || r->cs1) {
+                nv_trace_print(nv_trace_get(), 1, "Main profile H.264 bitstreams are not supported\n");
+                return 0x80000018;
+            } else {
+                if (profile == 88)
+                    nv_trace_print(nv_trace_get(), 1, "Extended profile H.264 bitstreams are not supported\n");
+                else if (profile == 100)
+                    nv_trace_print(nv_trace_get(), 1, "High profile H.264 bitstreams are not supported\n");
+                else if (profile == 110)
+                    nv_trace_print(nv_trace_get(), 1, "High 10 profile H.264 bitstreams are not supported\n");
+                else if (profile == 122)
+                    nv_trace_print(nv_trace_get(), 1, "High 4:2:2 profile H.264 bitstreams are not supported\n");
+                else if (profile == 144)
+                    nv_trace_print(nv_trace_get(), 1, "High 4:4:4 profile H.264 bitstreams are not supported\n");
+                else
+                    nv_trace_print(nv_trace_get(), 1, "Unknown profile H.264 bitstreams are not supported\n");
                 return 0x80000018;
             }
-            if (*(std::string *)((char *)m + 0x980) != s_codec) {
-                err = media_set_codec(m, s_codec);
-                if (NV_FAILED(err))
-                    return err;
-            }
-        } else if (profile == 77 || r->cs1) {
-            nv_trace_print(nv_trace_get(), 1, "Main profile H.264 bitstreams are not supported\n");
-            return 0x80000018;
-        } else {
-            if (profile == 88)
-                nv_trace_print(nv_trace_get(), 1, "Extended profile H.264 bitstreams are not supported\n");
-            else if (profile == 100)
-                nv_trace_print(nv_trace_get(), 1, "High profile H.264 bitstreams are not supported\n");
-            else if (profile == 110)
-                nv_trace_print(nv_trace_get(), 1, "High 10 profile H.264 bitstreams are not supported\n");
-            else if (profile == 122)
-                nv_trace_print(nv_trace_get(), 1, "High 4:2:2 profile H.264 bitstreams are not supported\n");
-            else if (profile == 144)
-                nv_trace_print(nv_trace_get(), 1, "High 4:4:4 profile H.264 bitstreams are not supported\n");
-            else
-                nv_trace_print(nv_trace_get(), 1, "Unknown profile H.264 bitstreams are not supported\n");
-            return 0x80000018;
+            NvMediaInfo info;
+            NvMediaInfo *pi = &info;
+            NvFmtSize *s = &r->size;
+            pi->width = s->u.video.width;
+            pi->height = s->u.video.height;
+            pi->format = media_format(m, r->fmt);
+            media_trace_nop(nv_trace_get(), 3, "Configuring %s, Width = %d, Height = %d\n", m->priv.name.c_str(), pi->width, pi->height);
+            err = m->priv.sink->Info(pi, sizeof(info));
         }
-        NvMediaInfo info;
-        NvMediaInfo *pi = &info;
-        NvFmtSize *s = &r->size;
-        pi->width = s->u.video.width;
-        pi->height = s->u.video.height;
-        pi->format = media_format(m, r->fmt);
-        media_trace_nop(nv_trace_get(), 3, "Configuring %s, Width = %d, Height = %d\n", m->priv.name.c_str(), pi->width, pi->height);
-        err = m->priv.sink->Info(pi, sizeof(info));
     }
-done:
     return err;
 }

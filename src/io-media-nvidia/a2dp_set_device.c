@@ -84,38 +84,35 @@ int a2dp_set_device(struct a2dp *c, const char *device)
         if ((c->run.b && __builtin_strcmp(c->run.b, name) == 0) || (c->run.a && __builtin_strcmp(c->run.a, name) == 0))
             return 0;
         graph_set_error(c, 0x10, "A2DP graph already running");
-        goto fail;
-    }
-    if (!(c->graph = MmCreateGraph(str_a2dp_player))) {
+    } else if (!(c->graph = MmCreateGraph(str_a2dp_player)))
         graph_set_error(c, *__get_errno_ptr(), "A2DP MMF control graph create failed.");
-        goto fail;
-    }
-    if (!(c->filter = MmFindFilter(c->graph, "wms_control"))) {
-        err[0] = *__get_errno_ptr();
-        iom_set_error(c->owner, err, "Couldn't load the wms_control filter");
+    else {
+        if (!(c->filter = MmFindFilter(c->graph, "wms_control"))) {
+            err[0] = *__get_errno_ptr();
+            iom_set_error(c->owner, err, "Couldn't load the wms_control filter");
+            goto destroy;
+        }
+        MmFinalizeGraph(c->graph);
+        TRACE(fmt_trace, "Finalized!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+        free(url);
+        TRACE("%.8s  (( %d )) WMSPath set to %s!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\n", url);
+        if (pthread_create(&c->thread, 0, a2dp_status_thread, c) != 0)
+            goto thread;
+        TRACE(fmt_trace, "Attaching input!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+        if (attach_input(c, name, 1, 0) == 0) {
+            TRACE(fmt_trace, "Input Attached!!!!!!!!!!!!!!!!!!!!!");
+            nvaudio_emit_status(c);
+            return 0;
+        }
+        TRACE(fmt_trace, "Input attach failed!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
         goto destroy;
-    }
-    MmFinalizeGraph(c->graph);
-    TRACE(fmt_trace, "Finalized!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-    free(url);
-    TRACE("%.8s  (( %d )) WMSPath set to %s!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\n", url);
-    if (pthread_create(&c->thread, 0, a2dp_status_thread, c) != 0)
-        goto thread;
-    TRACE(fmt_trace, "Attaching input!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-    if (attach_input(c, name, 1, 0) == 0) {
-        TRACE(fmt_trace, "Input Attached!!!!!!!!!!!!!!!!!!!!!");
-        nvaudio_emit_status(c);
-        return 0;
-    }
-    TRACE(fmt_trace, "Input attach failed!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-    goto destroy;
 thread:
-    err[0] = *__get_errno_ptr();
-    iom_set_error(c->owner, err, "Couldn't create bluetooth status thread");
+        err[0] = *__get_errno_ptr();
+        iom_set_error(c->owner, err, "Couldn't create bluetooth status thread");
 destroy:
-    MmDestroyGraph(c->graph);
-    c->graph = 0;
-    c->filter = 0;
-fail:
+        MmDestroyGraph(c->graph);
+        c->graph = 0;
+        c->filter = 0;
+    }
     return -1;
 }

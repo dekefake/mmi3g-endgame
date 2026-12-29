@@ -31,12 +31,11 @@ template <class T> static inline void NvRead(unsigned n, unsigned char *&p, T &v
         v |= (T)*p++ << s;
 }
 
-template <> inline void NvRead<unsigned long long>(unsigned n, unsigned char *&p, unsigned long long &v)
+template <> inline void NvRead<unsigned long long>(const unsigned n, unsigned char *&p, unsigned long long &v)
 {
     v = 0;
     for (unsigned i = 0, s = 0; i < n; i++, s += 8)
         v |= (unsigned long long)*p++ << s;
-    __asm__ ("" : : "r" (&v));
 }
 
 struct CNvAsfParser {
