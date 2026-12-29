@@ -18239,3 +18239,7 @@ split src/MMI3GApplication/nav/CWayDataMethods.cc
 split src/MMI3GApplication/tuner/CGExclusiveActionHandlerMembers.cc
 split src/MMI3GApplication/tuner/CTunerRequestQueueMembers.cc
 split src/MMI3GApplication/tvhi01/CNADTelStartupHandlerObjectDataMethods.cc
+split src/MMI3GApplication/nav/CGNavAppCtrl_tracedValues.cc
+split src/MMI3GApplication/nav/CGNavDevCtrl_tracedValues.cc
+split src/MMI3GApplication/nav/CGNavRouteMemory_tracedValues.cc
+split src/MMI3GApplication/tmc/CGTmcCmdCtrl_tracedMethods.cc
