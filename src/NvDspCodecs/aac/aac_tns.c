@@ -1,6 +1,12 @@
+#include "aac_basic_ops.h"
 #include "aac_channel.h"
 
-enum { AAC_TNS_KERNEL_ORDER = 12 };
+enum {
+    AAC_TNS_KERNEL_ORDER = 12,
+    AAC_TNS_COEFFICIENTS = AAC_TNS_MAX_ORDER + 2,
+    AAC_TNS_WORK_SIZE = 2 * (AAC_TNS_COEFFICIENTS + 1),
+    AAC_TNS_MAX_SHIFT = 31
+};
 
 enum { AAC_ERROR_TNS_ORDER = -26618, AAC_ERROR_TNS_LENGTH = -26619 };
 
@@ -187,4 +193,97 @@ void aac_tns_parcor_to_lpc(const int *parcor, int *lpc, short *scale, int order)
         }
         *scale += overflow == 1;
     } while (overflow);
+}
+
+void aac_tns_apply(AacChannel *channel, short bands, const AacTables *tables)
+{
+    const AacTns *tns = &channel->tns;
+    const AacIcsInfo *ics = &channel->ics;
+    int *spectrum = channel->spectrum;
+    const short *offsets;
+    const AacTnsFilter *filter;
+    struct {
+        short value;
+    } shift;
+    int work[AAC_TNS_WORK_SIZE];
+    int first;
+    int last;
+    int start;
+    int stop;
+    int length;
+    int window;
+    int windows;
+    int filters;
+    int max_bands;
+    int scale;
+    short headroom;
+    int bits;
+    int i;
+    int k;
+    int *region;
+    int position;
+
+    if (tns->present == 0) {
+        return;
+    }
+    windows = aac_windows_per_frame(ics);
+    max_bands = aac_tns_max_bands(ics, tables);
+    offsets = aac_sfb_offsets(ics, tables);
+    for (window = 0; window < windows; window++) {
+        filters = tns->filters[window];
+        for (i = 0; i < filters; i++) {
+            filter = &tns->filter[window][i];
+            if (filter->order > 0) {
+                aac_tns_dequantize(filter, work, tables);
+                first = filter->start_band < max_bands ? filter->start_band : max_bands;
+                last = filter->stop_band < max_bands ? filter->stop_band : max_bands;
+                first = first < bands ? first : bands;
+                last = last < bands ? last : bands;
+                start = offsets[first];
+                stop = offsets[last];
+                length = stop - start;
+                if (length > 0) {
+                    aac_tns_parcor_to_lpc(work, work + AAC_TNS_COEFFICIENTS, &shift.value, filter->order);
+                    region = spectrum + window * AAC_SHORT_LINES + start;
+                    bits = 0;
+                    for (k = 0; k < length; k++) {
+                        bits |= _abs(region[k]);
+                    }
+                    headroom = (short)_norm(bits);
+                    scale = headroom;
+                    if (headroom > 17) {
+                        scale = headroom - shift.value - 6;
+                    } else if (headroom > 11) {
+                        scale -= shift.value + 5;
+                    } else {
+                        scale = headroom - shift.value - 4;
+                    }
+                    if (scale > 0) {
+                        scale = scale < AAC_TNS_MAX_SHIFT ? scale : AAC_TNS_MAX_SHIFT;
+                        for (k = 0; k < length; k++) {
+                            region[k] = region[k] << scale;
+                        }
+                        position = add16(filter->direction, 1) == 0 ? stop - 1 : start;
+                        aac_tns_filter(&spectrum[window * AAC_SHORT_LINES + position], length, filter->direction,
+                                       work + AAC_TNS_COEFFICIENTS, filter->order, shift.value);
+                        for (k = 0; k < length; k++) {
+                            region[k] = region[k] >> scale;
+                        }
+                    } else {
+                        scale = -scale;
+                        scale = scale < AAC_TNS_MAX_SHIFT ? scale : AAC_TNS_MAX_SHIFT;
+                        for (k = 0; k < length; k++) {
+                            region[k] = region[k] >> scale;
+                        }
+                        position = add16(filter->direction, 1) == 0 ? stop - 1 : start;
+                        aac_tns_filter(&spectrum[window * AAC_SHORT_LINES + position], length, filter->direction,
+                                       work + AAC_TNS_COEFFICIENTS, filter->order, shift.value);
+                        for (k = 0; k < length; k++) {
+                            region[k] = region[k] << scale;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

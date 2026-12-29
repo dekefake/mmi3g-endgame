@@ -904,6 +904,7 @@
 80941448 330 src/NvDspCodecs/aac/aac_tns.c .text=_aac_tns_read 4.32 -o2 -ml3 -mt
 80941778 168 src/NvDspCodecs/aac/aac_tns.c .text=_aac_tns_dequantize 4.32 -o2 -ml3 -mt
 809418e0 51c src/NvDspCodecs/aac/aac_tns.c .text=_aac_tns_parcor_to_lpc 4.32 -o2 -ml3 -mt
+80941dfc 744 src/NvDspCodecs/aac/aac_tns.c .text=_aac_tns_apply 4.32 -o2 -ml3 -mt
 80942540 e8 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_round_samples 4.32 -o2 -ml3 -mt
 80942628 2b0 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_read_long_spectrum 4.32 -o2 -ml3 -mt
 809428d8 1a4 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_read_long_sections 4.32 -o2 -ml3 -mt
