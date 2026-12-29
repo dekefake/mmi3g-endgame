@@ -9,7 +9,7 @@ int SAIPDevData_TracePALError(struct SAIPDevData *e, int err, const char *fn, co
 {
     int ret;
     const char *id;
-    dynstring_t *ds;
+    struct DynString *ds;
     const char *text;
 
     ds = 0;
@@ -29,7 +29,7 @@ int SAIPDevData_TracePALError(struct SAIPDevData *e, int err, const char *fn, co
         else if (dynstring_append(ds, "%s:%s(devId %s): %s returned: %s.", name, fn, id, call, text) != 0)
             ret = 3;
         if (ret == 1 && ds != 0)
-            SAIPDevCBData_Trace(e->cb, ds->str);
+            SAIPDevCBData_Trace(e->cb, ds->text);
         if (ds != 0)
             dynstring_deInit(&ds);
     }

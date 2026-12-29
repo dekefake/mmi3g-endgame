@@ -5,7 +5,7 @@ int playerSendErrorMsg2Router(struct PromptInst *inst, const char *first, const 
 
 int playerSendErrorMsg2Router(struct PromptInst *inst, const char *first, const char *second)
 {
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     int ret = 0;
 
     if (inst == 0 || inst->cdispatcher == 0) {
@@ -31,7 +31,7 @@ int playerSendErrorMsg2Router(struct PromptInst *inst, const char *first, const 
                 "prompt: playerSendErrorMsg2Router(), dynstring_append() failed");
             ret = 4;
         } else {
-            CDispatcher_SendError2Router(inst->cdispatcher, ds->str);
+            CDispatcher_SendError2Router(inst->cdispatcher, ds->text);
         }
         dynstring_deInit(&ds);
     }

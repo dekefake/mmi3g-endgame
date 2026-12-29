@@ -17,8 +17,6 @@ int Spellm_TwoListMatch_Step2(struct SpellmTLM **tlm, void *spellm, void *data, 
 int Spellm_TwoListMatch_Step4(struct SpellmTLM *tlm, void *spellm, int **pairs) __asm__("FUN_080da518");
 void *StarRec_PAL_memcpy(void *dst, const void *src, unsigned size);
 void StarRec_PAL_qsort(void *base, int count, int size, int (*compare)(const void *, const void *));
-int dynstring_reset(char **str);
-int dynstring_append(char **str, const char *format, ...);
 
 static inline int ResBufferUpdateSML_Version2(struct SPMMatcher *matcher, struct SPMMatchEntry *entries, int count,
                                               struct SCL *file)
@@ -981,7 +979,7 @@ int MatcherMatchOneSCL(struct SPMMatcher *matcher, const char *name, int mode)
                         else if (dynstring_append(matcher->text,
                                                   "MatcherMatchOneSCL(): Spellm_MatchList() failed with error %d.\n",
                                                   err) == 0)
-                            CDispatcher_SendError2Router(matcher->cdispatcher, *matcher->text);
+                            CDispatcher_SendError2Router(matcher->cdispatcher, matcher->text->text);
                     }
                 } else {
                     if (mode == 1) {

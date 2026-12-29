@@ -41,7 +41,7 @@ static inline int CreateMatchMessage(struct SPM *spm, struct GCFStruct *gcf, str
                 CDispatcher_SendError2Router(spm->cdispatcher, "CreateMatchMessage: could not open SCL.");
             else if (dynstring_append(spm->text,
                 "CreateMatchMessage():  could not open persistent SCL %s or temporary SCL %s .", path, name) == 0)
-                CDispatcher_SendError2Router(spm->cdispatcher, *spm->text);
+                CDispatcher_SendError2Router(spm->cdispatcher, spm->text->text);
             ret = 4;
         }
     }

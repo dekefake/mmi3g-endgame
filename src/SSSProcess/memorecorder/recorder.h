@@ -1,6 +1,8 @@
 #include "../starrec/pdb.h"
 #include "../codecmgr/encodermgr.h"
 #include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 struct sRecorder;
 
@@ -268,10 +270,5 @@ char *StarRec_PAL_strcpy(char *d, const char *s);
 char *StarRec_PAL_strcat(char *d, const char *s);
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
 int StarRec_PAL_strcmp(const char *a, const char *b);
-int dynstring_init(void *str);
-int dynstring_deInit(void *str);
-int dynstring_reset(void *str);
-int dynstring_append(void *str, const char *fmt, ...);
-int dynstring_nappend(void *str, const char *s, unsigned int n);
 int itostr(int value, char **str);
 void *memset(void *s, int c, unsigned int n);

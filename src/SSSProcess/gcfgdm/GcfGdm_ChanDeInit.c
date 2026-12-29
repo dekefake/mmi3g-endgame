@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "gcfgdm.h"
 
-int MsgQueue_SendMsg(void *queue, void *msg, int prio);
 int StarRec_PAL_ThreadWait(void *thread, int *status);
 void internStarRec_PAL_free(void *p);
 

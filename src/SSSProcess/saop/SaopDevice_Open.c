@@ -45,7 +45,7 @@ int SaopDevice_Open(struct SaopDevice *dev)
                 config.frames = frames;
                 config.encoding = sampleRate;
                 config.bufferSize = 0x10000;
-                config.name = *dev->name;
+                config.name = dev->name->text;
                 config.blocking = interleaved;
                 if (StarRec_PAL_AudioOut_Open_Device(&dev->audioOut, &config) != 0)
                     ret = 7;

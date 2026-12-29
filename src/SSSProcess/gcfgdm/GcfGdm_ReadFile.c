@@ -15,7 +15,7 @@ int GcfGdm_ReadFile(const char *dir, const char *name, char **buf, unsigned int 
     void *file = 0;
     int size = 0;
     unsigned int got = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     unsigned int n;
     unsigned int cap;
     char *p;
@@ -29,7 +29,7 @@ int GcfGdm_ReadFile(const char *dir, const char *name, char **buf, unsigned int 
     } else if (dynstring_init(&ds) != 0) {
         ret = 4;
     } else {
-        if (dynstring_append(ds, "%s/%s", dir, name) != 0 || StarRec_IoFileInit(&file, ds->str, 0, 0) != 0) {
+        if (dynstring_append(ds, "%s/%s", dir, name) != 0 || StarRec_IoFileInit(&file, ds->text, 0, 0) != 0) {
             ret = 4;
         } else {
             if (StarRec_IoSeek(file, 0, 2) != 0 || (StarRec_IoTell(file, &size) != 0 && size >= 0)) {

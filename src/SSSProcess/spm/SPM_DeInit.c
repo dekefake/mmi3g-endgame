@@ -4,7 +4,6 @@
 int StarRec_PAL_MutexDeInit(void **mutex);
 int Tracer_Save(struct Tracer *tracer);
 int Tracer_DeInit(struct Tracer **tracer);
-int dynstring_deInit(char ***str);
 int SPM_DeInit(struct SPM **instance) __asm__("FUN_08074b6c");
 
 int SPM_DeInit(struct SPM **instance)

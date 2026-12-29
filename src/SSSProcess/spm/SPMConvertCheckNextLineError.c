@@ -18,11 +18,11 @@ int SPMConvertCheckNextLineError(struct SPMConverter *conv, int error, int *more
             failed = 1;
         if (failed == 0) {
             if (conv->stopOnError == 0) {
-                CDispatcher_SendError2Router(conv->cdispatcher, *conv->text);
+                CDispatcher_SendError2Router(conv->cdispatcher, conv->text->text);
                 ret = 0;
                 *more = 0;
             } else {
-                CDispatcher_SendInfo2Router(conv->cdispatcher, *conv->text);
+                CDispatcher_SendInfo2Router(conv->cdispatcher, conv->text->text);
             }
         } else {
             if (conv->stopOnError == 0) {

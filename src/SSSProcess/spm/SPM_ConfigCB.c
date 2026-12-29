@@ -44,7 +44,7 @@ int SPM_ConfigCB(void *data, struct GCFStruct *msg)
                     CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: could not open confusion matrix.");
                 else if (dynstring_append(spm->text, "SPM_ConfigCB():  could not open confusion matrix %s .",
                     path) == 0)
-                    CDispatcher_SendError2Router(spm->cdispatcher, *spm->text);
+                    CDispatcher_SendError2Router(spm->cdispatcher, spm->text->text);
                 status = 6;
             } else if (ReadConfMatrix(path, &spm->confMatrix) == 0) {
                 CDispatcher_SendError2Router(spm->cdispatcher, "SPM_ConfigCB: ReadConfMatrix failed");

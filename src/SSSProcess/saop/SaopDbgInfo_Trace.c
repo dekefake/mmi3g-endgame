@@ -4,7 +4,7 @@
 int SaopDbgInfo_Trace(struct SaopDbgInfo *dbg, int module, const char *name, unsigned int channel, int size, const void *data)
 {
     int ret = 0;
-    dynstring_t *str = 0;
+    struct DynString *str = 0;
     const char *key = 0;
     int no = 0;
 
@@ -27,7 +27,7 @@ int SaopDbgInfo_Trace(struct SaopDbgInfo *dbg, int module, const char *name, uns
                     size = 0;
                     data = 0;
                 }
-                if (dbg->trace("SAOP", size, key, no, "TY", str->str, data) != 0)
+                if (dbg->trace("SAOP", size, key, no, "TY", str->text, data) != 0)
                     ret = 7;
             }
             if (dynstring_deInit(&str) != 0)

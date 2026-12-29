@@ -1,3 +1,6 @@
+#include "../dynstring.h"
+#include "../msgqueue.h"
+
 struct SAIPDevCBData {
     int type;
     const char *id;
@@ -45,13 +48,6 @@ struct SAIPDevDataList {
     const char *name;
 };
 
-typedef struct {
-    char *str;
-} dynstring_t;
-
-int dynstring_init(dynstring_t **ds);
-int dynstring_append(dynstring_t *ds, const char *fmt, ...);
-int dynstring_deInit(dynstring_t **ds);
 void *internStarRec_PAL_malloc(unsigned int size);
 void *StarRec_PAL_memset(void *d, int c, unsigned int n);
 int StarRec_PAL_strcmp(const char *a, const char *b);

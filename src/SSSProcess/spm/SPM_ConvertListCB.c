@@ -30,7 +30,7 @@ static inline int CreateConvertMessage(struct SPM *spm, struct GCFStruct *gcf, s
             CDispatcher_SendError2Router(spm->cdispatcher, "CreateConvertMessage: could not open match_list.");
         else if (dynstring_append(spm->text, "CreateConvertMessage():  could not open match_list %s .",
             matchListPath) == 0)
-            CDispatcher_SendError2Router(spm->cdispatcher, *spm->text);
+            CDispatcher_SendError2Router(spm->cdispatcher, spm->text->text);
         ret = 4;
     } else if (GCFStruct_GetString(gcf, "convert_list", &convertList) != 0) {
         CDispatcher_SendError2Router(spm->cdispatcher,

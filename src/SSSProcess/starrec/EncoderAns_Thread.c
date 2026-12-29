@@ -3,7 +3,6 @@
 
 int StarRec_PAL_SemaWait(void *sema);
 void *StarRec_PAL_memset(void *p, int c, unsigned int size);
-int MsgQueue_ReceiveMsg(void *queue, void **msg);
 int StarRec_IoRead(void *io, void *data, unsigned int size, unsigned int *got);
 int StarRec_IoSeek(void *io, int offset, int whence);
 int StarRec_SRC_getInfo(void *src, int what, unsigned int *out);

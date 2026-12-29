@@ -4,7 +4,7 @@
 int GDM_AppendVersionList(struct GCFStruct *resp, const char *name, struct GdmVersionEntry **list, unsigned int n)
 {
     int ret = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     struct GCFFV *lst = 0;
     struct GCFFV *ent = 0;
     unsigned int i;
@@ -24,7 +24,7 @@ int GDM_AppendVersionList(struct GCFStruct *resp, const char *name, struct GdmVe
                         || (list[i]->version != 0 ? GCFStruct_AppendStringListFV(ent, list[i]->version) != 0
                             : (dynstring_reset(ds) != 0
                                || dynstring_append(ds, "%d.%d.%d", list[i]->v[0], list[i]->v[1], list[i]->v[2]) != 0
-                               || GCFStruct_AppendStringListFV(ent, ds->str) != 0))) {
+                               || GCFStruct_AppendStringListFV(ent, ds->text) != 0))) {
                         ret = 4;
                         GCFStruct_FreeFV(ent);
                     }

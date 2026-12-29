@@ -33,7 +33,7 @@ static inline int CreateMatchPrepMsg(struct SPM *spm, struct GCFStruct *gcf, str
             CDispatcher_SendError2Router(spm->cdispatcher, "CreateMatchPrepMsg: could not open persistent SCL list.");
         else if (dynstring_append(spm->text, "CreateMatchPrepMsg():  could not open persistent SCL list %s .",
             persistentPath) == 0)
-            CDispatcher_SendError2Router(spm->cdispatcher, *spm->text);
+            CDispatcher_SendError2Router(spm->cdispatcher, spm->text->text);
         ret = 4;
     } else if (SPMConvertInitRespGCFStruct(&resp, gcf) != 1) {
         CDispatcher_SendError2Router(spm->cdispatcher, "CreateMatchPrepMsg: SPMConvertInitRespGCFStruct() failed");

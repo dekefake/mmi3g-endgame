@@ -23,10 +23,10 @@ int SAIPDbgData_DumpSrcChannels(struct SAIPDbgData *dbg, short **data, unsigned 
             case 1:
                 buf = data[i];
                 size = frames * 2;
-                dbg->trace("SAIP", size, "CH", i + 1, "TY", dbg->name->str, buf);
+                dbg->trace("SAIP", size, "CH", i + 1, "TY", dbg->name->text, buf);
                 break;
             case 2:
-                dbg->trace("SAIP", size, "CH", i + 1, "TY", dbg->name->str, buf);
+                dbg->trace("SAIP", size, "CH", i + 1, "TY", dbg->name->text, buf);
                 break;
             }
         }

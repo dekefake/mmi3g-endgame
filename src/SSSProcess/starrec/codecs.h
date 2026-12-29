@@ -1,6 +1,8 @@
 #ifndef STARREC_CODECS_H
 #define STARREC_CODECS_H
 
+#include "../msgqueue.h"
+
 enum CodecState {
     CODEC_IDLE,
     CODEC_STARTED,
@@ -44,7 +46,7 @@ struct EncoderWavConfig {
 };
 
 struct DecoderWav {
-    void *queue;
+    struct MsgQueue *queue;
     void *output;
     int f8[3];
     void (*callback)(void *arg, void *data, unsigned int event);
@@ -65,7 +67,7 @@ struct DecoderWav {
 };
 
 struct EncoderWav {
-    void *queue;
+    struct MsgQueue *queue;
     void *output;
     int f8;
     void (*callback)(void *arg, void *data, unsigned int event);
@@ -86,7 +88,7 @@ struct EncoderWav {
 };
 
 struct DecoderAns {
-    void *queue;
+    struct MsgQueue *queue;
     void *output;
     void (*callback)(void *arg, void *data, unsigned int event);
     void *callbackArg;
@@ -105,7 +107,7 @@ struct DecoderAns {
 };
 
 struct EncoderAns {
-    void *queue;
+    struct MsgQueue *queue;
     void *output;
     void (*callback)(void *arg, void *data, unsigned int event);
     void *callbackArg;
@@ -124,7 +126,7 @@ struct EncoderAns {
 };
 
 struct DecoderWbd11 {
-    void *queue;
+    struct MsgQueue *queue;
     void *output;
     void (*callback)(void *arg, void *data, unsigned int event);
     void *callbackArg;
@@ -141,7 +143,7 @@ struct DecoderWbd11 {
 };
 
 struct EncoderWbe11 {
-    void *queue;
+    struct MsgQueue *queue;
     void *output;
     void (*callback)(void *arg, void *data, unsigned int event);
     void *callbackArg;
@@ -157,8 +159,6 @@ struct EncoderWbe11 {
     short *buffer;
 };
 
-int MsgQueue_SendMsg(void *queue, void *msg, int type);
-int MsgQueue_TrySendMsg(void *queue, void *msg, int type);
 int StarRec_PAL_MutexWait(void *mutex);
 int StarRec_PAL_MutexSignal(void *mutex);
 int StarRec_PAL_SemaSignal(void *sema);

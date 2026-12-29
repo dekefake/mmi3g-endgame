@@ -3,12 +3,11 @@
 
 unsigned int StarRec_PAL_strlen(const char *s);
 int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
-int MsgQueue_SendMsg(void *queue, const char *msg, int prio);
 
 int GcfGdm_ChanDispatch(struct GdmChan *c, const char *msg)
 {
     int ret = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     struct GdmDisp *disp = 0;
     void *parser = 0;
     void *queue = 0;
@@ -57,7 +56,7 @@ int GcfGdm_ChanDispatch(struct GdmChan *c, const char *msg)
                     ret = 4;
                 } else {
                     if (dynstring_append(ds, "Buffering capacity exhausted. Dropping message:\"%s\"",
-                        msg) != 0 || GcfGdm_Error(c, ds->str) != 0
+                        msg) != 0 || GcfGdm_Error(c, ds->text) != 0
                         || disp->free(disp, msg) != 0)
                         ret = 4;
                     if (dynstring_deInit(&ds) != 0)

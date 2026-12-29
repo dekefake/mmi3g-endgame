@@ -14,6 +14,6 @@ int SaopDevice_GetName(struct SaopDevice *dev, int arg, const char **name)
     else if (SaopFormat_Get(dev->format, (int *)arg, 0, 0, 0, 0, 0) != 0)
         ret = 7;
     else
-        *name = *dev->name;
+        *name = dev->name->text;
     return ret;
 }

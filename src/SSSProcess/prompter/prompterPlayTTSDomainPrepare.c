@@ -50,7 +50,7 @@ int prompterPlayTTSDomainPrepare(void *arg, struct GCFStruct *gcf)
     const char *name = 0;
     const char *domain = 0;
     const char *text = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     int handle = -1;
     int found = 0;
     int ret = 0;
@@ -133,7 +133,7 @@ int prompterPlayTTSDomainPrepare(void *arg, struct GCFStruct *gcf)
                                 inst->f292 = 0;
                                 inst->runningDomain = 0;
                                 handle = -1;
-                            } else if (prompterPlay_StartPrompterThread(inst, 5, ds->str, ds->len + 1,
+                            } else if (prompterPlay_StartPrompterThread(inst, 5, ds->text, ds->len + 1,
                                                                         &elem->handles[handle]) != 1) {
                                 CDispatcher_SendError2Router(inst->cdispatcher,
                                     "prompterPlayTTSDomainPrepare: prompterPlay_StartPrompterThread() failed.");

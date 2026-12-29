@@ -12,6 +12,6 @@ int SAIP_SendSSEError(struct Saip *saip)
              || dynstring_append(saip->sseError, "SSE reports: %s.", msg) != 0)
         ret = 3;
     else
-        SAIP_SendError(saip, saip->sseError->str);
+        SAIP_SendError(saip, saip->sseError->text);
     return ret;
 }

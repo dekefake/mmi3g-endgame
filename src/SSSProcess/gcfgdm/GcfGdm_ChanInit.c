@@ -6,8 +6,6 @@ void *internStarRec_PAL_malloc(unsigned int n);
 void internStarRec_PAL_free(void *p);
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
 int StarRec_PAL_strcmp(const char *a, const char *b);
-int MsgQueue_SendMsg(void *queue, void *msg, int prio);
-int MsgQueue_ReceiveMsg(void *queue, char **msg);
 
 int GcfGdm_ChanInit(struct GdmChan *c, int state)
 {

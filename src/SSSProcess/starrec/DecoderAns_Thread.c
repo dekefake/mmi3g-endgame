@@ -3,7 +3,6 @@
 
 int StarRec_PAL_SemaWait(void *sema);
 void *memset(void *p, int c, unsigned int size);
-int MsgQueue_ReceiveMsg(void *queue, void **msg);
 int StarRec_IoRead(void *io, void *data, unsigned int size, unsigned int *got);
 int StarRec_SRC_Write_open(void **src, struct CodecRates *rates);
 int StarRec_SRC_Write_close(void **src);

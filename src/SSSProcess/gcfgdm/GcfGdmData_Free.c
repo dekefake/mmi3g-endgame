@@ -7,7 +7,6 @@ int StarRec_PAL_TimerStop(void *timer, int id);
 int StarRec_PAL_TimerDeInit(void **timer);
 int StarRec_PAL_TimerUninitializeTiming(void);
 int StarRec_PAL_ThreadDeInit(void **thread);
-int MsgQueue_DeInit(void **queue);
 
 int GcfGdmData_Free(struct GdmData **pd)
 {

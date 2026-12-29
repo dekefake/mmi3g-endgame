@@ -22,14 +22,14 @@ int prompterAddSubdir2Filename(struct PromptInst *inst, const char *name, char *
             len = StarRec_PAL_strlen(name);
             if (len != 0) {
                 if (inst->subdir != 0)
-                    len += StarRec_PAL_strlen(inst->subdir->str);
+                    len += StarRec_PAL_strlen(inst->subdir->text);
                 *path = internStarRec_PAL_calloc(len + 1, 1);
                 if (*path == 0) {
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "prompterAddSubdir2Filename: Can not allocate memory");
                 } else {
                     if (inst->subdir != 0) {
-                        if (StarRec_PAL_strcpy(*path, inst->subdir->str) == 0) {
+                        if (StarRec_PAL_strcpy(*path, inst->subdir->text) == 0) {
                             CDispatcher_SendError2Router(inst->cdispatcher,
                                 "prompterAddSubdir2Filename: StarRec_PAL_strcpy() failed");
                         } else if (StarRec_PAL_strcat(*path, name) == 0) {

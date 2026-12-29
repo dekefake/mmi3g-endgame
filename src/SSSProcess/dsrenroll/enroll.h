@@ -1,5 +1,7 @@
 #include "../starrec/dsrf.h"
 #include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 struct EncoderDef;
 

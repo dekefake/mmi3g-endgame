@@ -7,9 +7,6 @@ int StarRec_PAL_strncmp(const char *a, const char *b, unsigned int n);
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
 void *internStarRec_PAL_malloc(unsigned int n);
 void internStarRec_PAL_free(void *p);
-int MsgQueue_SendMsg(void *queue, const char *msg, int prio);
-int MsgQueue_ReceiveMsg(void *queue, char **msg);
-int MsgQueue_ReceiveMsg_by_Prio(void *queue, char **msg, int prio);
 
 struct GdmHandler gdm_handlers[9] = {
     { 0, "REGS", 0 },
@@ -27,7 +24,7 @@ static int GcfGdm_Timeouts(struct GdmChan *c)
 {
     int done = 0;
     struct GdmPending *p = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     struct Gdm *gdm = 0;
     char **name = 0;
     struct GdmData *d;
@@ -56,9 +53,9 @@ static int GcfGdm_Timeouts(struct GdmChan *c)
                 if (dynstring_append(ds,
                     " \"CALL  %s:%d  %s\" Timeout detected, using default values to answer the call.", *name, p->id,
                     p->name) == 0)
-                    GcfGdm_Error(c, ds->str);
+                    GcfGdm_Error(c, ds->text);
                 if (dynstring_reset(ds) == 0 && dynstring_append(ds, "ABRT %s:%d %s;", *name, p->id, p->name) == 0)
-                    GcfGdm_Send(c, ds->str);
+                    GcfGdm_Send(c, ds->text);
                 dynstring_deInit(&ds);
             }
             if (gdm != 0)
@@ -79,7 +76,7 @@ static int GcfGdm_Internal(struct GdmChan *c, char *msg)
     unsigned int mode = 0;
     int ret = 1;
     char *m = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     char **name = 0;
     struct GdmData *d;
     unsigned int n;
@@ -105,7 +102,7 @@ static int GcfGdm_Internal(struct GdmChan *c, char *msg)
         } else if (StarRec_PAL_strcmp("INTERNAL_SEND_RACK;", msg) == 0) {
             if (dynstring_init(&ds) == 0) {
                 if (dynstring_append(ds, "CTRL RACK %s;", *name) == 0)
-                    GcfGdm_Send(c, ds->str);
+                    GcfGdm_Send(c, ds->text);
                 dynstring_deInit(&ds);
             }
         } else if (StarRec_PAL_strcmp("INTERNAL_TIMER;", msg) == 0) {
@@ -120,7 +117,7 @@ static int GcfGdm_MatchResponse(struct GdmChan *c, char *msg, int *id)
     struct GCFStruct *hdr = 0;
     int matched = 0;
     int found = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     struct GdmPending *p = 0;
     void *parser = 0;
     struct GdmData *d = c->ctx;
@@ -145,7 +142,7 @@ static int GcfGdm_MatchResponse(struct GdmChan *c, char *msg, int *id)
                         if (dynstring_append(ds,
                             "Invalid response for call with ID %d, expected response to %s, got response %s", p->id,
                             p->name, *hdr->from) == 0)
-                            GcfGdm_Error(c, ds->str);
+                            GcfGdm_Error(c, ds->text);
                         dynstring_deInit(&ds);
                     }
                 }
@@ -156,7 +153,7 @@ static int GcfGdm_MatchResponse(struct GdmChan *c, char *msg, int *id)
             if (dynstring_append(ds,
                 " \"RESP  %s:%d  %s\" No unanswered call with ID %d found: Message will be ignored.", *hdr->to, hdr->id,
                 *hdr->from, hdr->id) == 0)
-                GcfGdm_Error(c, ds->str);
+                GcfGdm_Error(c, ds->text);
             dynstring_deInit(&ds);
         }
         GCFParse_FreeGCFStruct(parser, hdr);

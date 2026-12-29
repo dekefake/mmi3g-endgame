@@ -7,7 +7,7 @@ static inline int sRecorder_MemoDelete(struct sRecorder *rec, const char *name, 
     int result = 0;
     const char *key = 0;
     const char *prefix = 0;
-    char **str = 0;
+    struct DynString *str = 0;
     unsigned int len = 0;
     int end;
     int i, k;
@@ -57,7 +57,7 @@ static inline int sRecorder_MemoDelete(struct sRecorder *rec, const char *name, 
                                     CDC_ThrowMsg(rec->cdispatcher,
                                         "sRecorder_MemoDelete(): sRecorder_PersDataMemoGetFileName() failed.",
                                         "sss/SW/memorecorder/recorder.c", 5931, 1, 1);
-                                } else if (StarRec_PAL_remove(*str) != 0) {
+                                } else if (StarRec_PAL_remove(str->text) != 0) {
                                     CDC_ThrowMsg(rec->cdispatcher,
                                         "sRecorder_MemoDelete(): StarRec_PAL_remove() failed.",
                                         "sss/SW/memorecorder/recorder.c", 5936, 1, 1);
@@ -106,7 +106,7 @@ static inline int sRecorder_MemoDelete(struct sRecorder *rec, const char *name, 
                             CDC_ThrowMsg(rec->cdispatcher,
                                 "sRecorder_MemoDelete(): sRecorder_PersDataMemoGetFileName() failed.",
                                 "sss/SW/memorecorder/recorder.c", 6003, 1, 1);
-                        } else if (StarRec_PAL_remove(*str) != 0) {
+                        } else if (StarRec_PAL_remove(str->text) != 0) {
                             CDC_ThrowMsg(rec->cdispatcher, "sRecorder_MemoDelete(): StarRec_PAL_remove() failed.",
                                 "sss/SW/memorecorder/recorder.c", 6008, 1, 1);
                             ret = 7;
@@ -133,7 +133,7 @@ static inline int sRecorder_MemoDelete(struct sRecorder *rec, const char *name, 
                     CDC_ThrowMsg(rec->cdispatcher,
                         "sRecorder_MemoDelete(): sRecorder_PersDataMemoGetFileName() failed.",
                         "sss/SW/memorecorder/recorder.c", 6044, 1, 1);
-                } else if (StarRec_PAL_remove(*str) != 0) {
+                } else if (StarRec_PAL_remove(str->text) != 0) {
                     CDC_ThrowMsg(rec->cdispatcher, "sRecorder_MemoDelete(): StarRec_PAL_remove() failed.",
                         "sss/SW/memorecorder/recorder.c", 6051, 1, 1);
                     ret = 7;

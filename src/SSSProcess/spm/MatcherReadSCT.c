@@ -3,8 +3,6 @@
 
 char *StarRec_PAL_strcpy(char *dst, const char *src);
 void *internStarRec_PAL_malloc(unsigned size);
-int dynstring_reset(char **str);
-int dynstring_append(char **str, const char *fmt, ...);
 int StarRec_IoFileCRCInit(void **file, const char *path, int mode, int flags);
 int StarRecSCF_OpenEx(void **scf, void *file, int mode, int flags);
 int StarRecSCF_CheckNextLine(void *scf);
@@ -62,7 +60,7 @@ int MatcherReadSCT(struct SPMMatcher *matcher, const char *sct, const char *name
             if ((err = StarRec_IoFileCRCInit(&file, path, 1, 2)) != 0) {
                 if (dynstring_reset(matcher->text) == 0) {
                     if (dynstring_append(matcher->text, "OpenSCTFile(): StarRec_IoFileCRCInit(%s) failed.\n", path) == 0)
-                        CDispatcher_SendError2Router(matcher->cdispatcher, *matcher->text);
+                        CDispatcher_SendError2Router(matcher->cdispatcher, matcher->text->text);
                 }
                 matcher->state = 4;
                 matcher->error = 6;

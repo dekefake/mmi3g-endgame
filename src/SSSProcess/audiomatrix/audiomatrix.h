@@ -1,3 +1,5 @@
+#include "../msgqueue.h"
+
 struct AmxStatHdr;
 struct AmxMode;
 struct AmxInChan;
@@ -136,15 +138,5 @@ void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 int StarRec_PAL_MutexWait(void *m);
 int StarRec_PAL_MutexSignal(void *m);
 int StarRec_PAL_strcmp(const char *a, const char *b);
-int MsgQueue_SendMsg(void *q, void *msg, int type);
-int MsgQueue_TrySendMsg(void *q, void *msg, int type);
-int MsgQueue_ReceiveMsg(void *q, char **msg);
 
-struct MsgQueueStatus {
-    int count;
-    int f4;
-    int f8;
-};
-
-int MsgQueue_GetStatus(void *q, struct MsgQueueStatus *st);
 void *memset(void *p, int c, unsigned int n);

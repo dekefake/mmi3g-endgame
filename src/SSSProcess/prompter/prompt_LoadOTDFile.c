@@ -27,7 +27,7 @@ static inline const char *prompterLoadOTDFile(struct PromptInst *inst, const uns
     } else {
         len = StarRec_PAL_strlen((const char *)file);
         if (len > 4) {
-            if (prompterLoadOTD(inst, file, inst->f160->str) != 1) {
+            if (prompterLoadOTD(inst, file, inst->f160->text) != 1) {
                 CDispatcher_SendError2Router(inst->cdispatcher, "prompterLoadOTDFile: prompterLoadOTD() failed");
                 status = "PROMPTER_ERROR_LOAD_OTD";
             } else {

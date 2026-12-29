@@ -49,8 +49,8 @@ struct GdmErrorText gdm_errors[34] = {
 int GcfGdm_SendError(struct GdmChan *c, int src, int code, int *result)
 {
     int ret = 0;
-    dynstring_t *cmd = 0;
-    dynstring_t *text = 0;
+    struct DynString *cmd = 0;
+    struct DynString *text = 0;
     struct GdmErrorText *e = gdm_errors;
     int found = 0;
     struct GdmData *d;
@@ -86,8 +86,8 @@ int GcfGdm_SendError(struct GdmChan *c, int src, int code, int *result)
                     if (result != 0)
                         *result = res;
                     ret = 1;
-                    if (dynstring_append(cmd, "CTRL ERRO %s MSG='%s';", *d->name, text->str) == 0)
-                        ret = GcfGdm_Dispatch(d->disp, cmd->str, c, 1);
+                    if (dynstring_append(cmd, "CTRL ERRO %s MSG='%s';", *d->name, text->text) == 0)
+                        ret = GcfGdm_Dispatch(d->disp, cmd->text, c, 1);
                     if (dynstring_deInit(&cmd) != 0)
                         ret = 1;
                 }

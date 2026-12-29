@@ -10,7 +10,7 @@ int GcfGdm_Connect(struct GdmChan *c, const char *text, int debug)
     int timerId = 0;
     void *parser = 0;
     void *timer = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     struct GCFStruct *gcf = 0;
     struct GdmData *d;
 
@@ -35,7 +35,7 @@ int GcfGdm_Connect(struct GdmChan *c, const char *text, int debug)
         } else if (GcfGdmData_Open(d, debug, &err, ds) != 0) {
             ret = 2;
             GcfGdm_SendError(c, 0, err, 0);
-            GcfGdm_Error(c, ds->str);
+            GcfGdm_Error(c, ds->text);
         } else {
             ret = 1;
         }

@@ -3,6 +3,8 @@
 
 #include "../saip/saip.h"
 #include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 struct SaopDevice;
 
@@ -58,7 +60,7 @@ struct SaopChunkQueue {
     unsigned int count;
     struct SaopChunk **chunks;
     struct SaopChunkMsg *msgs;
-    void *queue;
+    struct MsgQueue *queue;
     void *thread;
 };
 
@@ -73,7 +75,7 @@ struct SaopDevice {
     void *sema;
     struct SaopDbgInfo *dbg;
     void *audioOut;
-    const char **name;
+    struct DynString *name;
     struct SaopFormat *format;
     enum SaopDeviceType type;
     int latency;
@@ -115,7 +117,7 @@ struct SaopChain {
     void *mutex;
     void *cdispatcher;
     struct SaopDbgInfo *dbg;
-    dynstring_t *name;
+    struct DynString *name;
     int f16;
     int f20;
     struct SaopFormat *format;
@@ -144,7 +146,7 @@ struct SaopConfigData {
 
 struct SaopConfig {
     int instId;
-    dynstring_t *section;
+    struct DynString *section;
     void *mgr;
     struct SaopConfigData *data;
     struct SaopConfigData *next;
@@ -177,8 +179,8 @@ struct SaopSvcComp {
     struct SaopModule *module;
     struct SaopDbgInfo *dbg;
     int instId;
-    dynstring_t *name;
-    dynstring_t *id;
+    struct DynString *name;
+    struct DynString *id;
     void *thread;
     struct SaopCore *core;
     void *matrix;
@@ -217,9 +219,6 @@ char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
 int StarRec_PAL_AudioOut_Open_Device(void **out, struct SaopAudioOutConfig *config);
 int StarRec_PAL_AudioOut_Abort(void *out);
 int StarRec_PAL_AudioOut_Close(void **out);
-int MsgQueue_SendMsg(void *queue, void *msg, int prio);
-int MsgQueue_ReceiveMsg(void *queue, void *msg);
-int MsgQueue_GetStatus(void *queue, int *status);
 int PaCo_Reset(void *paco, int arg);
 int PaCo_ReleaseSamplesForChannel(void *paco, int channel, int count, int flags);
 int StarRec_CC_FinalErrorString(void *cc, const char **msg);

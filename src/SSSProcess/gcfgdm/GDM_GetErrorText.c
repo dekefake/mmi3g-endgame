@@ -6,6 +6,6 @@ const char *GDM_GetErrorText(struct Gdm *g)
     const char *s = 0;
 
     if (g != 0)
-        s = g->err->str;
+        s = g->err->text;
     return s;
 }

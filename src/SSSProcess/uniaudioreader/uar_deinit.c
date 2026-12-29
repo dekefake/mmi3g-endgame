@@ -1,7 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "uar.h"
 
-int MsgQueue_DeInit(void **queue);
 int StarRec_LL_deInit(void **list);
 int StarRec_PAL_ThreadWait(void *thread, int *result);
 int StarRec_PAL_ThreadDeInit(void **thread);

@@ -9,7 +9,6 @@ int StarRec_PAL_SemaInit(void **sema, int count);
 int StarRec_PAL_SemaWait(void *sema);
 int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio);
 int StarRec_PAL_ThreadCreate(void *thread, void *(*fn)(void *arg), void *arg);
-int MsgQueue_Init(void *queue, int size);
 int STTS_OpenChannel(const char *name, struct SttsEngine *engine, struct Stts **out) __asm__("FUN_080deb74");
 int STTS_Release(struct SttsEngine *engine, struct Stts *stts) __asm__("FUN_080dd3bc");
 void *DecoderTts_Thread(void *arg) __asm__("FUN_080db738");

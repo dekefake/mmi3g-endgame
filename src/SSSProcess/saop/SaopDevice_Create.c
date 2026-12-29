@@ -4,7 +4,6 @@
 int StarRec_PAL_SemaInit(void **sema, int count);
 int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio);
 int StarRec_PAL_ThreadCreate(void *thread, void *(*fn)(void *arg), void *arg);
-int MsgQueue_Init(void **queue, unsigned int size);
 int SaopFormat_Create(struct SaopFormat **out) __asm__("FUN_08091e38");
 int SaopEndCb_Create(struct SaopCb **out, void *owner) __asm__("FUN_080f7af8");
 

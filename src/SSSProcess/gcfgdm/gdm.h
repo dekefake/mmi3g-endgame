@@ -4,10 +4,8 @@
 #include "../gcf.h"
 #include "../gdmdb/gdmdb.h"
 #include "../gdmres/gdmres.h"
-
-typedef struct {
-    char *str;
-} dynstring_t;
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 struct GdmParams {
     char *gddDir;
@@ -29,7 +27,7 @@ struct Gdm {
     int errorSrc;
     int pendingError;
     int errorCode;
-    dynstring_t *err;
+    struct DynString *err;
 };
 
 enum GdmError {
@@ -50,10 +48,6 @@ struct GdmTarget {
     int cmd;
 };
 
-int dynstring_init(dynstring_t **ds);
-int dynstring_deInit(dynstring_t **ds);
-int dynstring_reset(dynstring_t *ds);
-int dynstring_append(dynstring_t *ds, const char *fmt, ...);
 int GcfGdmList_Count(struct GCFFV *l, int key, int *others);
 void GDM_SetLastError(struct Gdm *g, int code, int src) __asm__("FUN_0804f2bc");
 int ParseBool(const char *s) __asm__("FUN_0804f314");

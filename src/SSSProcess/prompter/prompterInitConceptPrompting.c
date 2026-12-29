@@ -7,7 +7,7 @@ int StarRec_LL_init(void **list);
 void StarRec_PAL_srand(unsigned int seed);
 int CDispatcher_GetSvcCompHandle(void *cdispatcher, const char *name, void **handle);
 int CDispatcher_GetSvcConfig(void *d, const char *svc, const char *key, struct GCFFV **fv);
-int prompterExtractOTDFileNamePath(struct PromptInst *inst, const char *config, dynstring_t **name, dynstring_t **path)
+int prompterExtractOTDFileNamePath(struct PromptInst *inst, const char *config, struct DynString **name, struct DynString **path)
     __asm__("FUN_0805433c");
 int prompterLoadOTD(struct PromptInst *inst, const char *fileName, const char *filePath) __asm__("FUN_08057904");
 
@@ -107,7 +107,7 @@ int prompterInitConceptPrompting(struct PromptComp *comp, struct PromptInst *ins
                             "prompterInitConceptPrompting: prompterExtractOTDFileNamePath() failed !");
                         ret = 9;
                     } else if (inst->f156 != 0 && inst->f160 != 0) {
-                        ret = prompterLoadOTD(inst, inst->f156->str, inst->f160->str);
+                        ret = prompterLoadOTD(inst, inst->f156->text, inst->f160->text);
                         if (ret == 12)
                             ret = 1;
                         else if (ret != 1)

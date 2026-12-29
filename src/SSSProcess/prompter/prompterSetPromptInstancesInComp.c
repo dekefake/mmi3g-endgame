@@ -26,7 +26,7 @@ int prompterRegisterPrompterInstance(struct PromptComp *comp, struct PromptInst 
         const char *name) __asm__("FUN_08055ef8");
 int prompterSetPromptInstancesInComp(struct PromptComp *comp, void *configMgr) __asm__("FUN_080587d8");
 
-static inline int prompterGetConfigPrompterInstanceName(struct PromptComp *comp, dynstring_t *name, int index)
+static inline int prompterGetConfigPrompterInstanceName(struct PromptComp *comp, struct DynString *name, int index)
 {
     int ret = 1;
 
@@ -48,7 +48,7 @@ static inline int prompterGetConfigPrompterInstanceName(struct PromptComp *comp,
     return ret;
 }
 
-static inline int prompterGetConfigAMXInpChannelName(struct PromptComp *comp, dynstring_t *name, int index)
+static inline int prompterGetConfigAMXInpChannelName(struct PromptComp *comp, struct DynString *name, int index)
 {
     int ret = 1;
 
@@ -176,7 +176,7 @@ static inline int prompterCreatePromptInstanceFromSubConfig(struct PromptComp *c
         const char *instName, const char *channelName, int index, int *created)
 {
     struct PromptInst *inst = 0;
-    dynstring_t *subName = 0;
+    struct DynString *subName = 0;
     struct PromptDomain *elem = 0;
     const char *value = 0;
     char *domain = 0;
@@ -240,7 +240,7 @@ static inline int prompterCreatePromptInstanceFromSubConfig(struct PromptComp *c
                     getErr = 0;
                     while (getErr == 0 && done != 1) {
                         valueLen = 0;
-                        getErr = ConfigMgr_GetValueStringElem(configMgr, comp->params->svcName, subName->str,
+                        getErr = ConfigMgr_GetValueStringElem(configMgr, comp->params->svcName, subName->text,
                                 elemIndex, &value, &valueLen);
                         switch (getErr) {
                         case 0:
@@ -500,8 +500,8 @@ static inline int prompterCreatePromptInstanceFromSubConfig(struct PromptComp *c
 int prompterSetPromptInstancesInComp(struct PromptComp *comp, void *configMgr)
 {
     struct PromptInst *inst = 0;
-    dynstring_t *name = 0;
-    dynstring_t *channelName = 0;
+    struct DynString *name = 0;
+    struct DynString *channelName = 0;
     struct PromptDomain *elem = 0;
     const char *value = 0;
     char *domain = 0;
@@ -576,7 +576,7 @@ int prompterSetPromptInstancesInComp(struct PromptComp *comp, void *configMgr)
                     getErr = 0;
                     while (getErr == 0 && done != 1) {
                         valueLen = 0;
-                        getErr = ConfigMgr_GetValueStringElem(configMgr, comp->params->svcName, name->str, elemIndex,
+                        getErr = ConfigMgr_GetValueStringElem(configMgr, comp->params->svcName, name->text, elemIndex,
                                 &value, &valueLen);
                         switch (getErr) {
                         case 0:
@@ -699,7 +699,7 @@ int prompterSetPromptInstancesInComp(struct PromptComp *comp, void *configMgr)
                                 mode = 0;
                             }
                             if (inst != 0) {
-                                if (prompterCreatePromptInstance(comp, inst, name->str, channelName->str) != 1) {
+                                if (prompterCreatePromptInstance(comp, inst, name->text, channelName->text) != 1) {
                                     CDispatcher_SendError2Router(comp->cdispatcher,
                                         "prompterSetPromptInstancesInComp: prompterCreatePromptInstance() failed !");
                                     ret = 9;
@@ -709,8 +709,8 @@ int prompterSetPromptInstancesInComp(struct PromptComp *comp, void *configMgr)
                                 }
                             } else {
                                 created = 0;
-                                if (prompterCreatePromptInstanceFromSubConfig(comp, configMgr, name->str,
-                                        channelName->str, instIndex, &created) != 1) {
+                                if (prompterCreatePromptInstanceFromSubConfig(comp, configMgr, name->text,
+                                        channelName->text, instIndex, &created) != 1) {
                                     CDispatcher_SendError2Router(comp->cdispatcher,
                                         "prompterSetPromptInstancesInComp: prompterCreatePromptInstanceFromSubConfig() "
                                         "failed !");

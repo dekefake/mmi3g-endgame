@@ -34,7 +34,7 @@ static inline int loadFiles(struct GdmData *data)
     return err;
 }
 
-int GcfGdmData_Open(struct GdmData *data, int debug, int *outErr, dynstring_t *errStr)
+int GcfGdmData_Open(struct GdmData *data, int debug, int *outErr, struct DynString *errStr)
 {
     int ret = 0;
     struct Gdm *gdm = 0;

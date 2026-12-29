@@ -19,12 +19,12 @@ int SAIPConfData_GetSSEPostCfgFile(struct SAIPConfData *conf, int no, char **pat
         ret = 4;
     else {
         *path = 0;
-        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->str, "SSE_PostCfgDir", &dir, &dirLen);
+        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->text, "SSE_PostCfgDir", &dir, &dirLen);
         if (err != 0) {
             if (err != 9)
                 ret = 3;
         }
-        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->str, "SSE_PostCfgFile", &file, &fileLen);
+        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->text, "SSE_PostCfgFile", &file, &fileLen);
         if (err != 0) {
             if (err != 9)
                 ret = 3;

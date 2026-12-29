@@ -12,7 +12,7 @@ int SaopChain_GetName(struct SaopChain *chain, const char **name)
     else if (chain->name == 0 || chain->mutex == 0 || StarRec_PAL_MutexWait(chain->mutex) != 0)
         ret = 7;
     else {
-        *name = chain->name->str;
+        *name = chain->name->text;
         if (StarRec_PAL_MutexSignal(chain->mutex) != 0)
             ret = 7;
     }

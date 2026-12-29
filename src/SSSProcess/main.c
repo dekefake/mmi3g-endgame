@@ -1,19 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "sam.h"
 
-typedef struct {
-    char *str;
-} dynstring_t;
-
 int StarRec_PAL_strcmp(const char *a, const char *b);
 unsigned int StarRec_PAL_strlen(const char *s);
 int StarRec_PAL_printf(const char *fmt, ...);
 void *StarRec_PAL_memset(void *d, int c, unsigned int n);
 char *StarRec_PAL_strcpy(char *d, const char *s);
 int strtoi(const char *s, int len, int *value);
-int dynstring_init(dynstring_t **ds);
-int dynstring_append(dynstring_t *ds, const char *fmt, ...);
-int dynstring_deInit(dynstring_t **ds);
 int StarRec_PAL_SemaInit(void **s, int n);
 int StarRec_PAL_SemaWait(void *sema);
 int StarRec_PAL_SemaDeInit(void **s);
@@ -31,7 +24,7 @@ extern struct DdsTransport nodds_transport;
 extern char config_file[104];
 
 void *main_sema = 0;
-dynstring_t *channel_names = 0;
+struct DynString *channel_names = 0;
 
 int main(int argc, char **argv) __asm__("main");
 
@@ -77,7 +70,7 @@ static int Main_SetConfigFile(const char *file)
     return ret;
 }
 
-static int Main_SetChannels(char **argv, int i, dynstring_t **names)
+static int Main_SetChannels(char **argv, int i, struct DynString **names)
 {
     int err = 0;
     int found;
@@ -199,7 +192,7 @@ int main(int argc, char **argv)
                 if (SSSConfigMgr_Request(config_file, &cfg) != 0) {
                     StarRec_PAL_printf("--> ERROR requesting configuration manager.\n");
                     ret = -1;
-                } else if (ConfigMgr_SetValueString(cfg, "SAM", "ChannelNames", channel_names->str) != 0) {
+                } else if (ConfigMgr_SetValueString(cfg, "SAM", "ChannelNames", channel_names->text) != 0) {
                     StarRec_PAL_printf("--> ERROR setting configuration.\n");
                     ret = -1;
                 }

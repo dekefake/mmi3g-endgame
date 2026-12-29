@@ -3,13 +3,11 @@
 
 #include "../starrec/pdb.h"
 #include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 struct SaipEventLists;
 struct SAIPConfData;
-
-typedef struct {
-    char *str;
-} dynstring_t;
 
 struct SaipAmxCtrl {
     int (*setModeSwitchCb)(struct SaipAmxCtrl *ctrl, void *fn, void *arg, int post, int remove);
@@ -34,8 +32,8 @@ struct SAIPConfData {
     void *configMgr;
     const char *instName;
     struct SaipModule *modeList;
-    dynstring_t *section;
-    dynstring_t *key;
+    struct DynString *section;
+    struct DynString *key;
     int devNo;
     int f24;
     unsigned int devType;
@@ -56,7 +54,7 @@ struct Saip {
     int stop;
     int f56;
     int firstPcktFlag;
-    dynstring_t *sseError;
+    struct DynString *sseError;
     void *amxData;
     struct SaipAmxCtrl *amxCtrl;
     struct SaipAmxCtrl *amxRefCtrl;
@@ -105,7 +103,7 @@ struct SAIPDbgData {
     int **channelModes;
     struct SaipSseCb *callbacks;
     void *parser;
-    dynstring_t *name;
+    struct DynString *name;
 };
 
 struct SAIPSrcData {
@@ -134,10 +132,6 @@ struct SaipEventLists {
 
 int CDispatcher_SendInfo2Router(void *cdispatcher, const char *msg);
 int CDispatcher_SendError2Router(void *cdispatcher, const char *msg);
-int dynstring_init(dynstring_t **ds);
-int dynstring_append(dynstring_t *ds, const char *fmt, ...);
-int dynstring_deInit(dynstring_t **ds);
-int dynstring_reset(dynstring_t *ds);
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 void *internStarRec_PAL_malloc(unsigned int size);
 void internStarRec_PAL_free(void *p);

@@ -2,10 +2,6 @@
 #include "enroll.h"
 #include "../codecmgr/encodermgr.h"
 
-struct DynString {
-    char *text;
-};
-
 struct Text2 {
     char text[2] __attribute__((aligned(2)));
 };
@@ -36,10 +32,6 @@ char *StarRec_PAL_strcpy(char *dst, const char *src);
 char *StarRec_PAL_strncpy(char *dst, const char *src, unsigned int len);
 char *StarRec_PAL_strncat(char *dst, const char *src, unsigned int len);
 int itostr(int value, char **str);
-int dynstring_init(struct DynString **s);
-int dynstring_deInit(struct DynString **s);
-int dynstring_append(struct DynString *s, const char *fmt, ...);
-int dynstring_reset(struct DynString *s);
 int SSDsr_Init(void **dsr, void *cdispatcher, void *configMgr, void *params) __asm__("FUN_080e70a0");
 int SSDsrEnroll_Destroy(struct SSDsrEnroll **handle) __asm__("FUN_0806582c");
 int SSDsrEnroll_CtrlRsetCb(void *data) __asm__("FUN_0806b4e8");

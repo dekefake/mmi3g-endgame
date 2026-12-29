@@ -21,7 +21,7 @@ int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName, cons
 {
     void *file = 0;
     void *bstr = 0;
-    dynstring_t *path = 0;
+    struct DynString *path = 0;
     int abort = 0;
     int skip = 0;
     int ret = 1;
@@ -75,8 +75,8 @@ int prompterLoadOTD(struct PromptInst *inst, const unsigned char *fileName, cons
                     CDispatcher_SendError2Router(inst->cdispatcher,
                         "prompterLoadOTD: dynstring_append() filename failed");
                     ret = 9;
-                } else if (StarRec_IoFileCRCInit(&file, path->str, 0, 2) != 0) {
-                    if (prompterSendInfo(inst, "prompterLoadOTD: Can not open OTD-file ", path->str) != 1) {
+                } else if (StarRec_IoFileCRCInit(&file, path->text, 0, 2) != 0) {
+                    if (prompterSendInfo(inst, "prompterLoadOTD: Can not open OTD-file ", path->text) != 1) {
                         CDispatcher_SendError2Router(inst->cdispatcher,
                             "prompterLoadOTD: prompterSendInfoMsg2Router() failed");
                     }

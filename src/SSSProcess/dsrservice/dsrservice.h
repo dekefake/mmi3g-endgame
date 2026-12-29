@@ -1,13 +1,9 @@
 #include "../starrec/dsrf.h"
 #include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 typedef unsigned short u16;
-
-struct DynString {
-    char *text;
-    int f4;
-    int size;
-};
 
 struct AudioStream {
     int f0[3];
@@ -109,10 +105,6 @@ int ConfigMgr_GetValueString(void *mgr, const char *section, const char *key, co
     unsigned int *size);
 int StarRec_PAL_MutexWait(void *mutex);
 int StarRec_PAL_MutexSignal(void *mutex);
-int dynstring_init(struct DynString **s);
-int dynstring_deInit(struct DynString **s);
-int dynstring_reset(struct DynString *s);
-int dynstring_append(struct DynString *s, const char *fmt, ...);
 int CDispatcher_SendInfo2Router(void *router, const char *text);
 int CDispatcher_SendError2Router(void *router, const char *text);
 int CDispatcher_SendMsg2Router(void *router, const char *text);

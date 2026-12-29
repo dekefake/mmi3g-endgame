@@ -1,14 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "enroll.h"
 
-struct DynString {
-    char *text;
-};
-
-int dynstring_init(struct DynString **s);
-int dynstring_deInit(struct DynString **s);
-int dynstring_append(struct DynString *s, const char *fmt, ...);
-int dynstring_reset(struct DynString *s);
 int StarRec_PAL_strlen(const char *s);
 char *StarRec_PAL_strchr(const char *s, int c);
 char *StarRec_PAL_strcpy(char *dst, const char *src);

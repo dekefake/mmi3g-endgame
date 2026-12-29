@@ -1,6 +1,8 @@
 #ifndef SPM_H
 #define SPM_H
 #include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 struct SPMMatcher;
 struct SPMConverter;
@@ -26,7 +28,7 @@ struct SPM {
     void *traceMutex;
     struct Tracer *tracer;
     int maxRecogResults;
-    char **text;
+    struct DynString *text;
 };
 
 int CDispatcher_SendError2Router(void *cdispatcher, const char *msg);

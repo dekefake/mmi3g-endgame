@@ -10,7 +10,7 @@ int SAIPDbgData_SSECallback(int id, unsigned int size, const void *data, struct 
     int res = 0;
     int err = 0;
     unsigned int outSize = 0;
-    dynstring_t *str = 0;
+    struct DynString *str = 0;
     struct SaipSseCb *cb;
     int find;
     int done;
@@ -48,7 +48,7 @@ int SAIPDbgData_SSECallback(int id, unsigned int size, const void *data, struct 
                 outSize = size;
                 outData = data;
             }
-            if (dbg->trace("SSE ", outSize, 0, id, "TY", str->str, outData) != 0)
+            if (dbg->trace("SSE ", outSize, 0, id, "TY", str->text, outData) != 0)
                 ret = 4352;
         }
     }

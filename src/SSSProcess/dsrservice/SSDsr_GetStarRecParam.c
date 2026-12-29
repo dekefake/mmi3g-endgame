@@ -2,7 +2,6 @@
 #include "dsrservice.h"
 
 int StarRec_PAL_strlen(const char *s);
-int dynstring_allocAppendBuffer(struct DynString *s, int size);
 int SSDsr_GetStarRecParam(struct SSDsr *dsr, const char *name, char **value) __asm__("FUN_080eb3fc");
 
 #define FREE_TEXT(dsr, text) \

@@ -41,7 +41,7 @@ int prompterPlayTTSDomain(void *arg, struct GCFStruct *gcf)
     const char *name = 0;
     const char *domain = 0;
     const char *text = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     int ret = 0;
 
     if (arg == 0) {
@@ -97,7 +97,7 @@ int prompterPlayTTSDomain(void *arg, struct GCFStruct *gcf)
                         CDispatcher_SendError2Router(comp->cdispatcher,
                             "prompterPlayTTSDomain: StarRec_PAL_MutexSignal() failed");
                     }
-                    if (prompterPlay_StartPrompterThread(inst, 3, ds->str, ds->len + 1, 0) != 1) {
+                    if (prompterPlay_StartPrompterThread(inst, 3, ds->text, ds->len + 1, 0) != 1) {
                         CDispatcher_SendError2Router(comp->cdispatcher,
                             "prompterPlayTTSDomain: prompterPlay_StartPrompterThread() failed");
                         if (StarRec_PAL_MutexWait(inst->runningMutex) != 0) {

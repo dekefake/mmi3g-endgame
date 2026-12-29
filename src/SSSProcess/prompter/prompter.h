@@ -1,10 +1,7 @@
 #include "../codecmgr/decodermgr.h"
 #include "../gcf.h"
-
-typedef struct {
-    char *str;
-    unsigned int len;
-} dynstring_t;
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 struct PrompterParams {
     const char *svcName;
@@ -57,7 +54,7 @@ struct PromptDomain {
 struct PromptInst {
     void *cdispatcher;
     void *thread;
-    void *queue;
+    struct MsgQueue *queue;
     struct PrompterParams *params;
     void *decoders;
     void *markers;
@@ -94,9 +91,9 @@ struct PromptInst {
     const char **prompts144;
     const char **prompts148;
     const char **prompts152;
-    dynstring_t *f156;
-    dynstring_t *f160;
-    dynstring_t *subdir;
+    struct DynString *f156;
+    struct DynString *f160;
+    struct DynString *subdir;
     void *f168;
     void *f172;
     int f176;
@@ -148,10 +145,6 @@ struct PromptComp {
 int CDispatcher_SendError2Router(void *d, const char *text);
 int CDispatcher_SendInfo2Router(void *d, const char *text);
 int CDispatcher_SendGCFStruct2Router(void *d, struct GCFStruct *gcf);
-int MsgQueue_Init(void **q, int size);
-int MsgQueue_DeInit(void **q);
-int MsgQueue_SendMsg(void *q, void *msg, int timeout);
-int MsgQueue_ReceiveMsg(void *q, void *msg);
 int StarRec_PAL_MutexInit(void **m);
 int StarRec_PAL_MutexDeInit(void **m);
 int StarRec_PAL_MutexWait(void *m);
@@ -178,11 +171,6 @@ int StarRec_LL_isEmpty(void *l, int *empty);
 int StarRec_LL_getFirst(void *l, void *item);
 int StarRec_LL_getNext(void *l, void *item);
 int StarRec_LL_deInit(void **l);
-int dynstring_init(dynstring_t **ds);
-int dynstring_deInit(dynstring_t **ds);
-int dynstring_reset(dynstring_t *ds);
-int dynstring_append(dynstring_t *ds, const char *fmt, ...);
-int dynstring_sprintf(dynstring_t *ds, const char *fmt, ...);
 
 struct PromptTexts {
     unsigned short none[1];

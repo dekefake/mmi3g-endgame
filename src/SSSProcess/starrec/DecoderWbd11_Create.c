@@ -10,8 +10,6 @@ int StarRec_PAL_SemaWait(void *sema);
 int StarRec_PAL_ThreadInit(void **thread, const char *name, int prio);
 int StarRec_PAL_ThreadDeInit(void **thread);
 int StarRec_PAL_ThreadCreate(void *thread, void *(*fn)(void *arg), void *arg);
-int MsgQueue_Init(void *queue, int size);
-int MsgQueue_DeInit(void *queue);
 void *DecoderWbd11_Thread(void *arg) __asm__("FUN_080a3030");
 int DecoderWbd11_Create(struct DecoderWbd11 **out, struct CodecConfig *config) __asm__("FUN_080a356c");
 
@@ -55,7 +53,7 @@ int DecoderWbd11_Create(struct DecoderWbd11 **out, struct CodecConfig *config)
                     ret = 10;
                 else if (StarRec_PAL_SemaInit(&codec->started, 0) != 0)
                     ret = 10;
-                else if (MsgQueue_Init(codec, codec->config->queueSize) != 0)
+                else if (MsgQueue_Init(&codec->queue, codec->config->queueSize) != 0)
                     ret = 10;
                 else if (StarRec_PAL_ThreadInit(&codec->thread, "DecoderWbd11_DecoderThread", 3) != 0)
                     ret = 10;
@@ -77,7 +75,7 @@ int DecoderWbd11_Create(struct DecoderWbd11 **out, struct CodecConfig *config)
             if (codec->sema != 0)
                 StarRec_PAL_SemaDeInit(&codec->sema);
             if (codec->queue != 0)
-                MsgQueue_DeInit(codec);
+                MsgQueue_DeInit(&codec->queue);
             if (codec->thread != 0)
                 StarRec_PAL_ThreadDeInit(&codec->thread);
             internStarRec_PAL_free(codec);

@@ -1,3 +1,5 @@
+#include "dynstring.h"
+
 struct SamService {
     const char *name;
     void *transport;

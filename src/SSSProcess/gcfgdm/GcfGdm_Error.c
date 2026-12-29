@@ -4,7 +4,7 @@
 int GcfGdm_Error(struct GdmChan *c, const char *msg)
 {
     int ret = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     struct GdmData *d;
 
     if (c == 0 || c->ctx == 0 || msg == 0) {
@@ -18,7 +18,7 @@ int GcfGdm_Error(struct GdmChan *c, const char *msg)
             ret = 1;
             if (dynstring_init(&ds) == 0) {
                 if (dynstring_append(ds, "CTRL ERRO %s MSG='%s';", *d->name, msg) == 0)
-                    ret = GcfGdm_Dispatch(d->disp, ds->str, c, 1);
+                    ret = GcfGdm_Dispatch(d->disp, ds->text, c, 1);
                 if (dynstring_deInit(&ds) != 0)
                     ret = 1;
             }

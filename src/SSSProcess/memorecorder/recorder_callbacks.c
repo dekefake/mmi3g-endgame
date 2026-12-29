@@ -4,7 +4,7 @@
 static inline int sRecorder_PersDataMemoCreate(struct sRecorder *rec)
 {
     int ret = 0;
-    char **str = 0;
+    struct DynString *str = 0;
 
     if (rec == 0) {
         CDC_ThrowMsg(0, "sRecorder_PersDataMemoCreate(): invalid parameter \"pRecorder\".",
@@ -64,7 +64,7 @@ static inline int sRecorder_PersDataMemoCreate(struct sRecorder *rec)
                 CDC_ThrowMsg(rec->cdispatcher, "sRecorder_PersDataMemoCreate(): dynstring_append() failed.",
                     "sss/SW/memorecorder/recorder.c", 2808, 1, 1);
                 ret = 7;
-            } else if (ConfigMgr_SetValueString(rec->persDataConfigMgr, rec->memoGroup, rec->memoName, *str) != 0) {
+            } else if (ConfigMgr_SetValueString(rec->persDataConfigMgr, rec->memoGroup, rec->memoName, str->text) != 0) {
                 CDC_ThrowMsg(rec->cdispatcher, "sRecorder_PersDataMemoCreate(): ConfigMgr_SetValueString() failed.",
                     "sss/SW/memorecorder/recorder.c", 2817, 1, 1);
                 ret = 7;
@@ -279,7 +279,7 @@ void sRecorder_CBAmxPreModeSwitch(void *param, const char *mode)
 static inline int sRecorder_CheckTmpMemo(struct sRecorder *rec)
 {
     int ret = 0;
-    char **str = 0;
+    struct DynString *str = 0;
 
     if (rec == 0) {
         CDC_ThrowMsg(0, "sRecorder_CheckTmpMemo(): invalid parameter \"pRecorder\".",
@@ -308,10 +308,10 @@ static inline int sRecorder_CheckTmpMemo(struct sRecorder *rec)
                 CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CheckTmpMemo(): sRecorder_FileNameCreate() failed.",
                     "sss/SW/memorecorder/recorder.c", 3804, 1, 1);
             }
-            ret = sRecorder_FileCheck(rec, 0, *str);
+            ret = sRecorder_FileCheck(rec, 0, str->text);
             switch (ret) {
             case 0:
-                if (StarRec_PAL_remove(*str) != 0) {
+                if (StarRec_PAL_remove(str->text) != 0) {
                     CDC_ThrowMsg(rec->cdispatcher, "sRecorder_CheckTmpMemo(): StarRec_PAL_remove() failed.",
                         "sss/SW/memorecorder/recorder.c", 3819, 1, 1);
                     ret = 7;
@@ -344,7 +344,7 @@ static inline int sRecorder_PersDataCheck(struct sRecorder *rec)
     int end;
     int ret = 0;
     int deleted = 0;
-    char **str = 0;
+    struct DynString *str = 0;
     const char *prefix = 0;
     const char *key = 0;
     unsigned int len = 0;
@@ -399,7 +399,7 @@ static inline int sRecorder_PersDataCheck(struct sRecorder *rec)
                                         "sRecorder_PersDataCheck(): sRecorder_PersDataMemoGetFileName() failed.",
                                         "sss/SW/memorecorder/recorder.c", 2582, 1, 1);
                                 } else {
-                                    ret = sRecorder_FileCheck(rec, 0, *str);
+                                    ret = sRecorder_FileCheck(rec, 0, str->text);
                                     switch (ret) {
                                     case 0:
                                         break;

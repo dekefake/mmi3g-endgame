@@ -28,7 +28,7 @@ static inline int GDM_Atoi(const char *s)
     return neg > 0 ? -v : v;
 }
 
-static inline int GDM_ResolveName(dynstring_t *ds, struct GdmResNode *n, struct GdmDb *db)
+static inline int GDM_ResolveName(struct DynString *ds, struct GdmResNode *n, struct GdmDb *db)
 {
     int ret = 0;
     char *str = 0;
@@ -67,7 +67,7 @@ int GDM_AppendFvList(struct GCFFV *list, struct GdmDb *db, struct GdmResNode *n)
     int ret = 0;
     char *str = 0;
     struct GCFFV *fv = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     int i;
     int num;
 
@@ -79,7 +79,7 @@ int GDM_AppendFvList(struct GCFFV *list, struct GdmDb *db, struct GdmResNode *n)
         while (n != 0 && ret == 0) {
             ret = GDM_ResolveName(ds, n, db);
             if (ret == 0) {
-                if (GCFStruct_InitListFV(&fv, ds->str) != 0) {
+                if (GCFStruct_InitListFV(&fv, ds->text) != 0) {
                     ret = 4;
                 } else {
                     if (GCFStruct_setFVAttribInteger(fv, n->confidence) != 0) {
@@ -106,7 +106,7 @@ int GDM_AppendFvList(struct GCFFV *list, struct GdmDb *db, struct GdmResNode *n)
                                             }
                                             if (ret == 0
                                                 && (dynstring_append(ds, str) != 0
-                                                    || GCFStruct_AppendIdentListFV(fv, ds->str) != 0)) {
+                                                    || GCFStruct_AppendIdentListFV(fv, ds->text) != 0)) {
                                                 GCFStruct_FreeFV(fv);
                                                 ret = 4;
                                             }

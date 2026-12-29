@@ -1,6 +1,8 @@
 #include "decodertts.h"
 #include "../codecmgr/decodermgr.h"
 #include "../gcf.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 typedef unsigned char u8;
 
@@ -85,10 +87,6 @@ struct SttsEngine {
     struct DecoderDef *decoders;
     struct SvoxEngine *svox;
     int f1072;
-};
-
-struct DynString {
-    char *text;
 };
 
 struct SttsConfig {
@@ -183,7 +181,7 @@ struct Chan {
     void *connection;
     int f88;
     void *parser;
-    void *queue;
+    struct MsgQueue *queue;
     int f100;
 };
 
@@ -241,9 +239,6 @@ int ConfigMgr_DeInit(void **mgr);
 int ConfigMgr_GetValueArray(void *mgr, const char *section, const char *key, char ***list);
 int ConfigMgr_FreeStringArray(void *mgr, char ***list);
 int Svox_Free(struct SttsConfig *config, struct SvoxEngine **engine) __asm__("FUN_080e27e8");
-int MsgQueue_GetStatus(void *queue, int *status);
-int MsgQueue_ReceiveMsg(void *queue, void **msg);
-int MsgQueue_DeInit(void **queue);
 extern struct SttsEngine *stts_engine;
 int STTS_SetOptions(struct SttsEngine *engine, struct Stts *stts, const char *text) __asm__("FUN_080de6c4");
 int STTS_GetOptions(struct SttsEngine *engine, struct Stts *stts, char *text, int size) __asm__("FUN_080ddf2c");
@@ -259,10 +254,6 @@ int StarRec_IoMemClose(void **io);
 int StarRec_IoSeek(void *io, int off, int whence);
 int StarRec_IoPtrGet(void *io, void **buf);
 int StarRec_LL_remove(void *list, void *elem);
-int dynstring_init(struct DynString **s);
-int dynstring_deInit(struct DynString **s);
-int dynstring_reset(struct DynString *s);
-int dynstring_nappend(struct DynString *s, const char *text, unsigned int size);
 int ConfigMgr_GetValueString(void *mgr, const char *section, const char *key, const char **value,
     unsigned int *size);
 int ConfigMgr_GetValueStringElem(void *mgr, const char *section, const char *key, int elem, const char **value,
@@ -298,14 +289,11 @@ int ConfigMgr_GetValueIntegerElemDef(void *mgr, const char *section, const char 
 int ConfigMgr_GetNumValueElems(void *mgr, const char *section, const char *key, int *count);
 int ConfigMgr_Init(void *mgr);
 int ConfigMgr_LoadFile(void *mgr, const char *path, const char *mode);
-int dynstring_append(struct DynString *s, const char *text, ...);
 int SVOX_PutSynthModifInt(void *engine, void *channel, int id, int value);
 int SVOX_SynthFinish(void *engine, void *channel);
 int SVOX_SynthString(void *engine, void *channel, const char *text, int size);
 int SVOX_CloseChannel(void *engine, void **channel);
-int MsgQueue_TrySendMsg(void *queue, void *msg, int size);
 int StarRec_PAL_SemaSignal(void *sema);
-int MsgQueue_SendMsg(void *queue, void *msg, int size);
 int STTS_Trace(const char *fmt, ...) __asm__("FUN_080dced0");
 void STTS_Clamp(int *value, int min, int max) __asm__("FUN_080dd134");
 int STTS_CheckHandle(void *handle, struct Stts *stts) __asm__("FUN_080dd196");

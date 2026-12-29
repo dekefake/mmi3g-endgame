@@ -192,7 +192,7 @@ static int GDM_BuildRecog(struct GCFStruct *gs, struct GdmDb *db, struct GdmReco
 {
     int ret = 0;
     struct GCFFV *words = 0;
-    dynstring_t *ds = 0;
+    struct DynString *ds = 0;
     int i = 0;
     const char *s;
 
@@ -220,7 +220,7 @@ static int GDM_BuildRecog(struct GCFStruct *gs, struct GdmDb *db, struct GdmReco
                     i++;
                 }
             }
-            if (ret == 0 && GCFStruct_AppendStringFV(gs, "rules", ds->str) != 0)
+            if (ret == 0 && GCFStruct_AppendStringFV(gs, "rules", ds->text) != 0)
                 ret = 4;
             if (dynstring_deInit(&ds) != 0)
                 ret = 4;

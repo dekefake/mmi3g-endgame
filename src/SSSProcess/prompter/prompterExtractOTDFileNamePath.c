@@ -1,11 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "prompter.h"
 
-int prompterExtractOTDFileNamePath(struct PromptInst *inst, const unsigned char *config, dynstring_t **name,
-                                   dynstring_t **path) __asm__("FUN_0805433c");
+int prompterExtractOTDFileNamePath(struct PromptInst *inst, const unsigned char *config, struct DynString **name,
+                                   struct DynString **path) __asm__("FUN_0805433c");
 
-int prompterExtractOTDFileNamePath(struct PromptInst *inst, const unsigned char *config, dynstring_t **name,
-                                   dynstring_t **path)
+int prompterExtractOTDFileNamePath(struct PromptInst *inst, const unsigned char *config, struct DynString **name,
+                                   struct DynString **path)
 {
     int ret = 1;
     int done = 0;

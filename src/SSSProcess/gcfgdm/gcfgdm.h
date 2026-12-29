@@ -2,6 +2,8 @@
 #define GCFGDM_H
 
 #include "gdm.h"
+#include "../dynstring.h"
+#include "../msgqueue.h"
 
 struct GdmChan;
 
@@ -47,8 +49,8 @@ struct GdmData {
     struct GdmState *states;
     int mode;
     int state;
-    void *queue;
-    void *replyQueue;
+    struct MsgQueue *queue;
+    struct MsgQueue *replyQueue;
     void *thread;
     struct GdmDisp *disp;
     void *parser;
@@ -69,15 +71,8 @@ struct GdmChan {
     struct GdmData *ctx;
 };
 
-struct MsgQueueStatus {
-    int count;
-    int f4;
-    int size;
-};
-
 int StarRec_PAL_MutexWait(void *mutex);
 int StarRec_PAL_MutexSignal(void *mutex);
-int MsgQueue_GetStatus(void *queue, struct MsgQueueStatus *st);
 int GcfGdm_ChanDeInit(struct GdmChan **pp) __asm__("FUN_0804b700");
 int GcfGdm_ChanNotSupported(struct GdmChan **pc) __asm__("FUN_0804b7a0");
 int GcfGdm_ChanCall(struct GdmChan *c, struct GdmDisp *disp) __asm__("FUN_0804b7b0");
@@ -149,7 +144,7 @@ int GcfGdmData_SetParser(struct GdmData *d, void *v) __asm__("FUN_0804e8f4");
 int GcfGdmData_GetParser(struct GdmData *d, void **out) __asm__("FUN_0804e94c");
 int GcfGdmData_SetThreadParser(struct GdmData *d, void *v) __asm__("FUN_0804e9a4");
 int GcfGdmData_GetThreadParser(struct GdmData *d, void **out) __asm__("FUN_0804e9fc");
-int GcfGdmData_Open(struct GdmData *data, int debug, int *outErr, dynstring_t *errStr) __asm__("FUN_0804ea54");
+int GcfGdmData_Open(struct GdmData *data, int debug, int *outErr, struct DynString *errStr) __asm__("FUN_0804ea54");
 int GcfGdmData_GetGdm(struct GdmData *d, struct Gdm **out) __asm__("FUN_0804ebf8");
 int GcfGdmData_FreeGdm(struct GdmData *d) __asm__("FUN_0804ec44");
 int GcfGdmData_SetGddName(struct GdmData *d, struct GCFStruct *gcf) __asm__("FUN_0804eca0");

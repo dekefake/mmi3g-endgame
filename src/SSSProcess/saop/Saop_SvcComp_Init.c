@@ -10,7 +10,7 @@ static inline int SaopSvcComp_CheckDefValues(struct SaopSvcComp *comp, void *con
     else if (configMgr == 0) {
         CDispatcher_SendError2Router(comp->cdispatcher, "SaopSvcComp_CheckDefValues(): invalid Parameter.\n");
         ret = 1;
-    } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->name->str, "SaopAMXQueueLength", 0, 10, 256, 100,
+    } else if (ConfigMgr_GetValueIntegerElemDef(configMgr, comp->name->text, "SaopAMXQueueLength", 0, 10, 256, 100,
                                                 &comp->queueLength) != 0)
         CDispatcher_SendError2Router(comp->cdispatcher,
             "SaopSvcComp_CheckDefValues(): unable to read the value for SaopAMXQueueLength from the config file.\n");
@@ -96,7 +96,7 @@ int Saop_SvcComp_Init(struct SaopSvcComp **out, void *cdispatcher, void *configM
                     CDispatcher_SendError2Router(comp->cdispatcher,
                         "SSDsr_Init(): StarRec_PAL_ThreadInit() init of SaopCoreThread failed.");
                     ret = 1;
-                } else if (AmxSvcComp_AddOutputChannel(comp->matrix, comp->id->str, comp->queueLength,
+                } else if (AmxSvcComp_AddOutputChannel(comp->matrix, comp->id->text, comp->queueLength,
                                                        &comp->channel) != 0) {
                     CDispatcher_SendError2Router(comp->cdispatcher,
                         "Saop_SvcComp_Init(): init of amx_output_channel failed.\n");

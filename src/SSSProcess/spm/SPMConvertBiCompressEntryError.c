@@ -19,9 +19,9 @@ int SPMConvertBiCompressEntryError(struct SPMConverter *conv, int error, const c
             failed = 1;
         if (failed == 0) {
             if (conv->stopOnEntryError == 0 && (error == 7 || error == 9 || error == 11 || error == 12)) {
-                CDispatcher_SendInfo2Router(conv->cdispatcher, *conv->text);
+                CDispatcher_SendInfo2Router(conv->cdispatcher, conv->text->text);
             } else {
-                CDispatcher_SendError2Router(conv->cdispatcher, *conv->text);
+                CDispatcher_SendError2Router(conv->cdispatcher, conv->text->text);
                 ret = 0;
             }
         } else {

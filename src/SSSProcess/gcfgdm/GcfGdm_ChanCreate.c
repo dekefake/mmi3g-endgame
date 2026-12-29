@@ -2,7 +2,6 @@
 #include "gcfgdm.h"
 
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
-int MsgQueue_Init(void **queue, int size);
 int StarRec_PAL_ThreadCreate(void *thread, void *(*fn)(void *), void *arg);
 
 struct GdmEntry gdm_registrations[10] = {

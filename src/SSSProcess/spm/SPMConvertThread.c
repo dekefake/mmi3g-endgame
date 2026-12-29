@@ -4,7 +4,6 @@
 struct SPMMsg;
 struct SPMMsgString;
 
-int MsgQueue_ReceiveMsg(void *queue, struct SPMMsg **msg);
 int StarRec_PAL_SemaSignal(void *sema);
 void *internStarRec_PAL_calloc(unsigned count, unsigned size);
 int Spellm_SetParam(void *spellm, int param, int index, int value) __asm__("FUN_080d45d0");

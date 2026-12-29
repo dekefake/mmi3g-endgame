@@ -34,8 +34,6 @@ struct SaopCcChannel {
     int f40;
 };
 
-int dynstring_init(dynstring_t **ds);
-int dynstring_append(dynstring_t *ds, const char *fmt, ...);
 void *internStarRec_PAL_calloc(unsigned int n, unsigned int size);
 void internStarRec_PAL_free(void *p);
 int StarRec_PAL_strcmp(const char *a, const char *b);

@@ -10,7 +10,7 @@ int SAIPConfData_GetSSEAdaptSwitch(struct SAIPConfData *conf, int *value)
     else if (value == 0)
         ret = 4;
     else {
-        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->str, "SSE_AdaptSwitch", 0, 0, 1, 1,
+        if (ConfigMgr_GetValueIntegerElemDef(conf->configMgr, conf->section->text, "SSE_AdaptSwitch", 0, 0, 1, 1,
             value) != 0)
             ret = 6;
     }

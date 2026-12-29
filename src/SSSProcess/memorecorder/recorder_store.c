@@ -113,7 +113,7 @@ int sRecorder_MemoAccessCheck(struct sRecorder *rec, const char *name, int *inUs
 int sRecorder_FileCheck(struct sRecorder *rec, const char *dir, const char *name)
 {
     int ret = 0;
-    char **file = 0;
+    struct DynString *file = 0;
 
     if (rec == 0) {
         CDC_ThrowMsg(0, "sRecorder_FileCheck(): invalid parameter \"pRecorder\".", "sss/SW/memorecorder/recorder.c",
@@ -138,7 +138,7 @@ int sRecorder_FileCheck(struct sRecorder *rec, const char *dir, const char *name
                 CDC_ThrowMsg(rec->cdispatcher, "sRecorder_FileCheck(): sRecorder_FileNameCreate() failed.",
                     "sss/SW/memorecorder/recorder.c", 6679, 1, 1);
             } else {
-                switch (Files_CheckFile(*file)) {
+                switch (Files_CheckFile(file->text)) {
                 case 0:
                     ret = 3;
                     break;

@@ -16,7 +16,7 @@ int SAIPConfData_GetSSEPostCfgFileCount(struct SAIPConfData *conf, int *count)
         ret = 4;
     else {
         *count = 0;
-        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->str, "SSE_PostCfgFile", &str, &len);
+        err = ConfigMgr_GetValueString(conf->configMgr, conf->section->text, "SSE_PostCfgFile", &str, &len);
         if (err != 0) {
             if (err != 9)
                 ret = 3;

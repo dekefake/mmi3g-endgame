@@ -14,7 +14,7 @@ int SAIPConfData_GetChannelCtrlParam0(struct SAIPConfData *conf, int *value)
         ret = 4;
     else {
         *value = 0;
-        if (ConfigMgr_GetValueString(conf->configMgr, conf->section->str, "ChannelCtrlParams", &str, &len) != 0)
+        if (ConfigMgr_GetValueString(conf->configMgr, conf->section->text, "ChannelCtrlParams", &str, &len) != 0)
             ret = 6;
         if (ret == 1 && str != 0) {
             ret = SAIPConfData_GetListElem(0, &str, &len);

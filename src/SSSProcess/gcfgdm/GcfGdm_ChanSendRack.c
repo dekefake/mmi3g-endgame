@@ -4,7 +4,6 @@
 unsigned int StarRec_PAL_strlen(const char *s);
 void *internStarRec_PAL_malloc(unsigned int n);
 char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n);
-int MsgQueue_SendMsg(void *queue, void *msg, int prio);
 
 int GcfGdm_ChanSendRack(struct GdmChan *c)
 {
