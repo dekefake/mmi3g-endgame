@@ -500,10 +500,9 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   (`mov.l r8,@(8,r14)` next to `mov r14,r8; add #4,r8` for the neighbouring field and the call): every access to a
   `BLKmode` local at a non-zero frame offset computes `&m` into a fresh pseudo. cse1 merges them, and gcse merges
   them across blocks; combine folds only the first use after the definition (the only one with a log link), and cse
-  never folds `(fp + 4) + 4`, a `PLUS` of two equal powers of two (kept for auto-increment). So the direct store means
-  the unit has no gcse (`-fno-gcse`) and the store is the address's first use. Try the flag on a parked family
-  before reshaping the source (MMI3GApplication `audio/saRequestFlag.cc`, 18 functions parked through several
-  rounds).
+  never folds `(fp + 4) + 4`, a `PLUS` of two equal powers of two (kept for auto-increment). The direct store
+  means the first fields belong to a base class: `struct Request : RequestHeader`, the header holding the client, type
+  and pointer (`hb/CSPH*SANotification.cc`, 44 functions). `-fno-gcse` gives the same bytes but was not the flag.
 - **Three words copied load, load, store, load, store, store** (`mov.l @r5,r1; mov.l @(8,r5),r2; mov.l r1,@r4;
   mov.l @(4,r5),r1; mov.l r2,@(8,r4); mov.l r1,@(4,r4)`): an `int` followed by a `long long` member, each assigned
   on its own; three `int` members or a 12-byte struct copy give other orders or a `__movstrSI12_i4` call
@@ -16851,3 +16850,15 @@ Most near misses came from what one cse block can see. It ends at a label and at
 - **Resetting `last_spill_reg` on volatile `movua.l` without asm**: when the repo compiler's `sign_extract:SI` `movua.l` prevents `combine` from folding a volatile packed read into `r4`, `local-alloc` assigns its temp directly to `r0` and skips `RELOAD_FOR_OUTPUT (R0_REGS)`, so subsequent calls cycle `r2`/`r3` instead of `r1`. Assigning the volatile packed read into an existing global variable (e.g. a loop counter) that already conflicts with `r0` sends it to `global-alloc` in a non-`r0` register, forcing `reload` to emit `RELOAD_FOR_OUTPUT (R0_REGS)` (resetting `last_spill_reg` to 0 so every call gets `r1`), and `postreload` (`cprop_hardreg`) folds the copy straight into `r4` with zero extra instructions (`udp_receive`, `listener_receive`). If `sched2` still hoists `movua.l` (`type="move"`) ahead of a pool load after a stack store, adding `may_alias` to the packed struct gives the load alias set 0 and restores the true memory dependence (`listener_receive`).
 - **Ordering `COMMON` globals in `.bss` under GNU ld 2.16.1**: `ld` allocates `COMMON` symbols grouped by their owning object in link order, and within each object in ascending `bfd_hash(name) % 4051` order (`h = (h + c + (c << 17)); h ^= h >> 2`, finalized with `len`). Choosing clean names whose BFD hash sorts in the firmware's `.bss` order places every `COMMON` global at its exact address with no linker script or asm.
 - **Breaking CSE1's extended basic block across a zero check**: `if (v == 0) { ... } else { ... }` instead of `if (v != 0) { ... }` keeps a following call out of CSE1's extended basic block so its address allocates as a local pseudo in `r0` instead of reloading a GCSE register (`pci-sh7785` `scan_device`).
+
+### Getting rid of gotos, pins and empty asms (MMI3GApplication, GCC 3.4 `-Os`)
+
+- **`goto warn; ... goto done;` after a search loop**: initialise a status, set it to 0 and `break` in the match, then `if (status != 0) trace.warning(...)`. gcse bypasses the test for every path on which the
+  status is a known constant, so no test is left in the code (`media/CExtMed7F.cc`).
+- **An assert followed by `goto fail`, sharing the failure path with other checks**: an assert that is an expression, `#define VERIFY(c, line) ((c) || (hbAssertFailed(line, file), 0))`, in one condition:
+  `if (VERIFY(m_a, 696) && VERIFY(m_b, 696) && isActive()) { ... } else { ... }`. Several asserts with the same line number are the sign of it (`bt/CGBluetoothDevCtrl.cc`).
+- **A ladder of `if (type == n) { ...; goto ok; }`**: an `if`/`else if` chain with empty arms; each value is a local of the arm that reads it (`hb/CSPH*SARequest.cc`).
+- **A shared `return -1` behind `{ r = n; goto out; }` arms**: two plain switches with a `return` per case (`hb/CSPH*IdConversion.cc`).
+- **A pinned pointer and a `do`/`while` over a list**: `for (int i = 0; i < m_list.count() && !found; i++)` with a list class and an inline `count()`. Reading `m_list.m_count` directly gives another base register.
+- **A pinned base register with an offset**: a getter that returns a reference, or a temporary bound to `const int &` when the types differ. An index pinned to be computed first is a table counted from 1 (`names[value - 1]`).
+- **A pin on r4 to r7 that nothing seems to use**: an argument of a call or trace is missing.
