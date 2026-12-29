@@ -4,7 +4,10 @@ from collections import namedtuple
 Section = namedtuple("Section", "name size data relocs")
 Reloc = namedtuple("Reloc", "offset kind symbol section addend")
 BRANCHES = [(0x7c, 0x10, 7, 21), (0x1ffc, 0x120, 16, 12), (0xffc, 0x20, 13, 10), (0x1ffc, 0x160, 16, 7)]
-KINDS = {0x11: "abs32", 0x52: "pcr21", 0x54: "low16", 0x55: "high16"}
+NEAR = {2: "near8", 1: "near8", 3: "near8", 4: "near16", 0: "near16", 5: "near16", 6: "near32", 7: "near32"}
+SCALES = {"near8": 1, "near16": 2, "near32": 4}
+STATIC_BASE = 0x809d8a60
+KINDS = {0x11: "abs32", 0x50: "near", 0x52: "pcr21", 0x54: "low16", 0x55: "high16"}
 
 
 def signed(value, bits):
@@ -16,6 +19,8 @@ def field(kind, word, offset):
         return word
     if kind == "pcr21":
         return (offset & ~31) + 4 * signed(word >> 7 & 0x1fffff, 21)
+    if kind in SCALES:
+        return SCALES[kind] * (word >> 8 & 0x7fff)
     return word >> 7 & 0xffff
 
 
@@ -42,9 +47,13 @@ def read(path):
             offset, index, extra, code = struct.unpack_from("<IIHH", data, table + 12 * i)
             if code not in KINDS:
                 raise SystemExit("%s: %s+%x has relocation type %#x" % (path, title, offset, code))
+            word = struct.unpack_from("<I", blob, offset)[0]
+            kind = KINDS[code] if code != 0x50 else NEAR[word >> 4 & 7]
+            addend = field(kind, word, offset)
+            if index >= symbols:
+                fixes.append(Reloc(offset, kind, "_", title, addend))
+                continue
             symbol, value, number = struct.unpack_from("<8sIh", data, symtab + 18 * index)
-            kind = KINDS[code]
-            addend = field(kind, struct.unpack_from("<I", blob, offset)[0], offset)
             if kind == "high16":
                 addend = addend << 16 | extra
             local = names[number - 1] if number > 0 else None

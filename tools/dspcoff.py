@@ -3,7 +3,8 @@ import sys
 
 import ticoff
 
-RELOCS = {"abs32": "R_C6000_ABS32", "pcr21": "R_C6000_PCR_S21", "low16": "R_C6000_ABS_L16", "high16": "R_C6000_ABS_H16"}
+RELOCS = {"abs32": "R_C6000_ABS32", "pcr21": "R_C6000_PCR_S21", "low16": "R_C6000_ABS_L16", "high16": "R_C6000_ABS_H16",
+          "near8": "R_C6000_SBR_U15_B", "near16": "R_C6000_SBR_U15_H", "near32": "R_C6000_SBR_U15_W"}
 
 
 def main():
