@@ -24,6 +24,12 @@ private:
 };
 
 template <class T>
+CCdmNullRange<T>::CCdmNullRange() : m_first(0), m_last(0)
+{
+}
+
+template <class T>
 const CCdmNullRange<T> CCdmNullRange<T>::null;
 
+template CCdmNullRange<int>::CCdmNullRange();
 template const CCdmNullRange<int> CCdmNullRange<int>::null;

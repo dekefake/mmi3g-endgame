@@ -30,6 +30,7 @@ public:
     void set288(int value) __asm__("FUN_08e54720");
     void set240(int value) __asm__("FUN_08e5478c");
     void set198(unsigned char value) __asm__("FUN_08e54828");
+    void setGpsPosition(const CNavValue8e3ca5c &value) __asm__("FUN_08e54924");
     void notify(unsigned id) __asm__("FUN_08e543cc");
 
 private:
@@ -185,4 +186,10 @@ void CSNCNavPositioningStub::set198(unsigned char value)
         return;
     m_198 = value;
     notify(0xc0000003);
+}
+
+void CSNCNavPositioningStub::setGpsPosition(const CNavValue8e3ca5c &value)
+{
+    m_108 = value;
+    notify(0xc0000000);
 }

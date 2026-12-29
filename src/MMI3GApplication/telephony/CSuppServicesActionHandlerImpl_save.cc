@@ -97,3 +97,11 @@ void CSuppServicesActionHandlerImpl::saveCallForwarding(const TelSuppServiceStat
         m_services->getFSM().setNumberTypes(numberTypeList);
     }
 }
+
+template <> CTelList<TelSuppServiceStatus>::CTelList() : m_count(0), m_capacity(0), m_data(0), m_default(TelSuppServiceStatus(0))
+{
+}
+
+template <> CTelList<TelCallForwardReason>::CTelList() : m_count(0), m_capacity(0), m_data(0), m_default(TelCallForwardReason(0))
+{
+}

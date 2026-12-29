@@ -21,6 +21,41 @@ void CHBSqlSettings::setPageSize(int pageSize)
     m_pageSize = pageSize;
 }
 
+void CHBSqlSettings::setAutoVacuum(int autoVacuum)
+{
+    m_autoVacuum = autoVacuum;
+}
+
+int CHBSqlSettings::autoVacuum() const
+{
+    return m_autoVacuum;
+}
+
+void CHBSqlSettings::setSynchronous(int synchronous)
+{
+    m_synchronous = synchronous;
+}
+
+int CHBSqlSettings::pageSize() const
+{
+    return m_pageSize;
+}
+
+int CHBSqlSettings::cacheSize() const
+{
+    return m_cacheSize;
+}
+
+void CHBSqlSettings::setIgnoreCase(int ignoreCase)
+{
+    m_ignoreCase = ignoreCase;
+}
+
+int CHBSqlSettings::ignoreCase() const
+{
+    return m_ignoreCase;
+}
+
 void CHBSqlSettings::setCacheSize(int cacheSize)
 {
     if (isInvalidCacheSize(cacheSize)) {

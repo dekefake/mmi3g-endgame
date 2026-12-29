@@ -10,6 +10,14 @@ public:
     void destroy() __asm__("FUN_08327350");
 };
 
+class CHBVariantTablePtr {
+public:
+    CHBVariantTable *operator->() const __asm__("FUN_08332658");
+
+private:
+    CHBVariantTable *m_table;
+};
+
 void CHBVariantTable::construct(CHBVariantAllocator *allocator)
 {
     doConstruct(allocator);
@@ -18,4 +26,9 @@ void CHBVariantTable::construct(CHBVariantAllocator *allocator)
 void CHBVariantTable::destroy()
 {
     doDestroy();
+}
+
+CHBVariantTable *CHBVariantTablePtr::operator->() const
+{
+    return m_table;
 }

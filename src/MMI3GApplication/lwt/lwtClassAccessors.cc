@@ -78,14 +78,6 @@ public:
     CRecoveryProxy *self() __asm__("FUN_08f07214");
 };
 
-class SLwtData_3 {
-public:
-    int get0() const __asm__("FUN_08f1081c");
-
-private:
-    int m_0;
-};
-
 class CLwtPoiSearchResultBaseBase {
 public:
     int get4() const __asm__("FUN_08f16f24");
@@ -381,11 +373,6 @@ int SLwtPoiResultMessage::get9344() const
 CRecoveryProxy *CRecoveryProxy::self()
 {
     return this;
-}
-
-int SLwtData_3::get0() const
-{
-    return m_0;
 }
 
 int CLwtPoiSearchResultBaseBase::get4() const

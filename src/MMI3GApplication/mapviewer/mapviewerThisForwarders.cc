@@ -80,16 +80,6 @@ public:
     int forward(int b, int c, int d) __asm__("FUN_08d0a9fc");
 };
 
-class CGMapWindowInfo {
-public:
-    int construct(int b, int c, int d) __asm__("FUN_08d6777c");
-};
-
-class CMapviewerForwarder_18 : public CGMapWindowInfo {
-public:
-    int forward(int b, int c, int d) __asm__("FUN_08d677d8");
-};
-
 class CNavcoreService {
 public:
     int invoke(int b, int c, int d) __asm__("FUN_08095e44");
@@ -188,11 +178,6 @@ int CMapviewerForwarder_14::forward(int b, int c, int d)
 int CMapviewerForwarder_15::forward(int b, int c, int d)
 {
     return CMapviewerBase_8::call(b, c, d);
-}
-
-int CMapviewerForwarder_18::forward(int b, int c, int d)
-{
-    return CGMapWindowInfo::construct(b, c, d);
 }
 
 int CMapviewerForwarder_19::forward(int b, int c, int d)
