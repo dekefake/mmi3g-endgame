@@ -172,16 +172,15 @@ void HWGDrawable_setScale(HWGDrawable *d, float sx, float sy)
 void HWGDrawable_getScale(HWGDrawable *d, HGJArray *a)
 {
     void *ctx = d->ctx;
-    register float *p __asm__("r10");
+    float *p;
 
     if (a == 0) {
         hgError(ctx, 1, 0);
         return;
     }
     p = hgjArrayFloatsRW(a, 0, 2);
-    *p = hwgClean(d->scaleX);
-    p++;
-    *p = hwgClean(d->scaleY);
+    p[0] = hwgClean(d->scaleX);
+    p[1] = hwgClean(d->scaleY);
     hgjArrayRelease(a);
 }
 
@@ -720,6 +719,19 @@ static __inline__ void hwgUpdateFade(HWGDrawable *d, unsigned col, int stencil)
     HWGDrawable_updateShadow(d, d->fadeMesh, (unsigned *)&d->unk70, col, stencil);
 }
 
+static __inline__ unsigned hwgApplyOpacity(unsigned col, float o)
+{
+    if (o < 1.0f) {
+        float f = hgByteToFloat(col >> 24);
+        unsigned t;
+
+        col &= 0xffffff;
+        t = hwgUnitToByte(f * o);
+        return (t << 24) | col;
+    }
+    return col;
+}
+
 void HWGDrawable_render(HWGDrawable *d, HWGRenderState *s)
 {
     static const float k[18] = {-2.25f, -2.25f, 0.0f, -2.25f, 2.25f, -2.25f, -2.25f, 0.0f, 0.0f, 0.0f, 2.25f, 0.0f, -2.25f, 2.25f, 0.0f, 2.25f, 2.25f, 2.25f};
@@ -731,8 +743,7 @@ void HWGDrawable_render(HWGDrawable *d, HWGRenderState *s)
     HWGDrawable *m;
     HWGRenderState *p;
     unsigned col;
-    register unsigned t __asm__("r7");
-    float o, f, sx, sy, cx, cy;
+    float sx, sy, cx, cy;
     int i, n;
 
     st = *s;
@@ -761,17 +772,7 @@ void HWGDrawable_render(HWGDrawable *d, HWGRenderState *s)
         c->funcs->setStencilTest(r, 1);
     }
     if (d->shadowMesh != 0) {
-        col = d->shadowColor;
-        o = p->opacity;
-        if (!(o < 1.0f))
-            t = col;
-        else {
-            f = hgByteToFloat(col >> 24);
-            col &= 0xffffff;
-            t = hwgUnitToByte(f * o);
-            t = t << 24 | col;
-        }
-        col = t;
+        col = hwgApplyOpacity(d->shadowColor, p->opacity);
         sx = p->tx + ox + d->shadowDx;
         sy = p->ty + oy + d->shadowDy;
         if (d->flags & 4)
@@ -801,17 +802,7 @@ void HWGDrawable_render(HWGDrawable *d, HWGRenderState *s)
         stencil = 0;
         if (d->fadeMesh != 0 && HWGDrawable_isVisible(d) == 1)
             stencil = 1;
-        col = d->color;
-        o = p->opacity;
-        if (!(o < 1.0f))
-            t = col;
-        else {
-            f = hgByteToFloat(col >> 24);
-            col &= 0xffffff;
-            t = hwgUnitToByte(f * o);
-            t = t << 24 | col;
-        }
-        col = t;
+        col = hwgApplyOpacity(d->color, p->opacity);
         if ((d->flags & 4) && d->fadeMesh != 0)
             oy -= ((HWGTextElementBase *)d)->font->ascent;
         if (!(p->flags & 1)) {

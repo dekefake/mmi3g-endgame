@@ -31,10 +31,13 @@ extern VGIColor16 vgiPixelColor(char *base, const VGIFormat *f, int x, int y, in
     else \
         (s) &= -((x) >= 0)
 
-#define vgiFixedScale(x, n) ({ \
-    unsigned hi; \
-    __asm__("dmulu.l %1,%2\n\tsts mach,%0" : "=r"(hi) : "r"(x), "r"(n) : "mach", "macl"); \
-    hi; })
+static __inline__ unsigned vgiFixedScale(unsigned x, unsigned n)
+{
+    unsigned hi;
+
+    __asm__("dmulu.l %1,%2\n\tsts mach,%0" : "=r"(hi) : "r"(x), "r"(n) : "mach", "macl");
+    return hi;
+}
 
 VGIColor16 vgiTexelPoint(const VGITexelFill *p, const VGITexelSource *t, int x, int y)
 {
