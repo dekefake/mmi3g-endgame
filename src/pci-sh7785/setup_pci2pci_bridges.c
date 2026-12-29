@@ -1,12 +1,12 @@
 #include "server.h"
 
-extern int pci_nbridges __asm__("d_08052454");
-extern int pci_cur_bus __asm__("d_08052474");
-extern int pci_nbuses __asm__("d_08052470");
-extern uint8_t pci_cardbus_bus __asm__("d_0805246a");
-extern const char s_bus_devfn_dword[] __asm__("s_0804f9e8");
-extern int configure_bridge(uint8_t bus, uint8_t devfn, uint8_t secbus) __asm__("FUN_080443e0");
-extern int scan_device(uint8_t bus, uint8_t secbus, uint8_t devfn) __asm__("FUN_080459a0");
+extern int pci_nbridges;
+extern int pci_bridge_bus;
+extern int pci_nbuses;
+extern uint8_t pci_cardbus_bus;
+extern const char s_bus_devfn_dword[];
+extern int configure_bridge(uint8_t bus, uint8_t devfn, uint8_t secbus);
+extern int scan_device(uint8_t bus, uint8_t secbus, uint8_t devfn);
 
 static int traverse_back(void)
 {
@@ -18,7 +18,7 @@ static int traverse_back(void)
 	int i;
 
 	max = pci_max_bus;
-	cur = pci_cur_bus;
+	cur = pci_bridge_bus;
 	if ((b = find_bus(cur)) == NULL) {
 		pci_slogf(SLOGC_PCI, _SLOG_ERROR, "%s: Bus %d not found!", __FUNCTION__, cur);
 		return 0;
@@ -55,7 +55,7 @@ static int traverse_back(void)
 				break;
 		}
 	}
-	pci_cur_bus = b->pri;
+	pci_bridge_bus = b->pri;
 	if (b->pri == 0)
 		pci_max_bus = 0;
 	for (c = b->parent; c; c = c->parent) {
@@ -86,7 +86,7 @@ int setup_pci2pci_bridges(uint8_t bus)
 		nfunc = 1;
 		for (func = 0; func < nfunc; func++) {
 			devfn = (dev << 3) | func;
-			pci_cur_bus = bus;
+			pci_bridge_bus = bus;
 			if (PCI_read_config32(bus, devfn, 8, 1, &cls))
 				break;
 			if (cls == 0 || cls == 0xffffffff)
@@ -128,8 +128,8 @@ int setup_pci2pci_bridges(uint8_t bus)
 				if (PCI_read_config8(bus, devfn, 0x19, 1, &secbus))
 					break;
 				if (secbus == 0) {
-					if (pci_cur_bus)
-						secbus = func > 1 ? pci_cardbus_bus : pci_cur_bus;
+					if (pci_bridge_bus)
+						secbus = func > 1 ? pci_cardbus_bus : pci_bridge_bus;
 					else
 						secbus = pci_last_bus;
 				}

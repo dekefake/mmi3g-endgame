@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <hw/pci.h>
 
-extern int pci_no_enable __asm__("d_08052440");
+extern int pci_no_enable;
 
 int PCI_read_config8(uint8_t bus, uint8_t devfn, unsigned offset, unsigned count, void *buf)
 {

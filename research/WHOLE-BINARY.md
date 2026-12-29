@@ -474,7 +474,8 @@ each has a file of its own for build facts and parked functions (`SSSProcess.md`
   an unsigned 64-bit `x > 0` into `x != 0` (`or`/`tst`) where the firmware compares the words with `cmp/hi` against
   two `mov #0` registers, so 3.4 is built on an i686 host (`.#gcc-3_4_4`). QNX's `__sdivsi3_i4` clobbers r0-r3
   (`gcc-3.4.4-sh-divsi3-i4-clobber-r0-r3.patch`); in `-m4a` code the call clobbers r0 and r1 only (`divsi3_i4_sh4a` in
-  `gcc-3.4.4-sh4a-movua.patch`), so a value stays in r2/r3 across a signed division. 64-bit division calls
+  `gcc-3.4.4-sh4a-movua.patch`), so a value stays in r2/r3 across a signed division. The compiler of label
+  `RL_qnx_os_632a_PSP3_07283A` (pci-sh7785) keeps r0 and r1 as well: `-mdiv-keeps-r0-r1`. 64-bit division calls
   `__udivdi3_i4`/`__divdi3_i4` as const library calls (`gcc-3.4.4-sh-divdi3-i4.patch`: a real call keeps the frame,
   `LCT_CONST` lets values loaded from memory live across it). The other GCC 3.4.4 binaries are unchanged
   by both.
@@ -2417,7 +2418,7 @@ as a `const char x[]` before the table, in `.rodata` order (the reverse of the e
 names wherever the first half reused the literal (conf's `"enabled"`).
 
 Start every new binary this way: no firmware-derived asm is checked in; `tools/fwasm.sh <firmware file> <name>
-<link.txt> <outdir>` generates it at build time (`b.firmware_asm`; copy `src/multicored/build.py`).
+<link.txt> <outdir>` generates it at build time (`b.firmware_asm`; see `src/mme-becker/build.py`).
 It runs `asmtree.py gen --incbin` on the firmware file with `layout/<name>.bodies`, then `tools/asmsrc.py split
 <gendir> <bodies> layout/<name>.link <outdir>/asm`, which writes one `.S` per function, named like the function (instruction
 words with the disassembly as comment, literal pool words naming the `FUN_`/`d_`/`s_` they point at), plus

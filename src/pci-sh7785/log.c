@@ -2,7 +2,7 @@
 #include <stdarg.h>
 #include <sys/slog.h>
 
-extern int pci_verbose __asm__("d_0805243c");
+extern int pci_verbose;
 
 int pci_slogf(int opcode, int severity, const char *fmt, ...)
 {

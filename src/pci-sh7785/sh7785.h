@@ -37,7 +37,7 @@ struct sh7785 {
 	struct errmon *errmon;
 };
 
-extern const struct sh_cpu *sh_cpu __asm__("d_080529fc");
+extern const struct sh_cpu *sh_cpu;
 
 const struct sh_cpu *sh_cpu_identify(uint32_t *pvr, uint32_t *prr);
 

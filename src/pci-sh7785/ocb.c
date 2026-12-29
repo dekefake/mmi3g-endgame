@@ -1,6 +1,6 @@
 #include "server.h"
 
-extern int detach_device(struct pci_devinfo *dev, struct pci_ocb *ocb, int force) __asm__("FUN_080474c0");
+extern int detach_device(struct pci_devinfo *dev, struct pci_ocb *ocb, int force);
 
 void *PCI_OcbCalloc(int *ctp)
 {

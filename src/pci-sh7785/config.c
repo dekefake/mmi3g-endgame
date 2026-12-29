@@ -16,16 +16,16 @@ struct cfg_cmd {
     int (*func)(int argc, char **argv);
 };
 
-extern int pci_slogf(int code, int severity, const char *fmt, ...) __asm__("FUN_08042980");
-extern int pcicr_valid(int value) __asm__("FUN_0804e3a0");
+extern int pci_slogf(int code, int severity, const char *fmt, ...);
+extern int check_pcicr(int value);
 
-extern int pci_irq[PCI_SLOTS][PCI_PINS] __asm__("d_080525fc");
-extern int pci_irq_level[PCI_SLOTS][PCI_PINS] __asm__("d_080527fc");
-extern int pci_pcicr __asm__("d_0805229c");
-extern int pci_pciltm __asm__("d_08052298");
-extern int cfg_argc __asm__("d_080522f0");
-extern char *cfg_argv[] __asm__("d_080522f4");
-extern char cfg_line[80] __asm__("d_080522a0");
+extern int pci_irq[PCI_SLOTS][PCI_PINS];
+extern int pci_irq_level[PCI_SLOTS][PCI_PINS];
+int pci_pcicr = 0;
+int pci_pciltm = 0;
+static char cfg_line[80];
+static int cfg_argc;
+static char *cfg_argv[81];
 
 int pci_default_board = 1;
 
@@ -91,7 +91,7 @@ static int cmd_pcicr(int argc, char **argv)
 {
     int value;
 
-    if (argc == 2 && (value = strtol(argv[1], NULL, 0)) >= 0 && pcicr_valid(value)) {
+    if (argc == 2 && (value = strtol(argv[1], NULL, 0)) >= 0 && check_pcicr(value)) {
         pci_slogf(SLOGC_PCI, 3, "PCI: PCICR override=0x%x", value);
         pci_pcicr = value | 1;
         return 0;
