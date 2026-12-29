@@ -1,49 +1,6 @@
 #include "dtcp_auth.h"
 
-BN_ULONG rotate_left(BN_ULONG x, int n)
-{
-    return _rotl(x, n);
-}
-
-void random_state_save(int handle, Hash *r)
-{
-    *r = random_state[handle];
-}
-
-void random_64(int handle, Block *r)
-{
-    Hash hash;
-
-    fn_80745934(handle, &hash);
-    r->w[0] = hash.w[3];
-    r->w[1] = hash.w[4];
-}
-
-void random_96(int handle, Words3 *r)
-{
-    Hash hash;
-
-    fn_80745934(handle, &hash);
-    r->w[0] = hash.w[2];
-    r->w[1] = hash.w[3];
-    r->w[2] = hash.w[4];
-}
-
-void reset_all(int handle)
-{
-    int i;
-
-    for (i = 0; i < CONTENT_KEYS; i++)
-        fn_8074bcc0(handle, i);
-    for (i = 0; i < SESSIONS; i++)
-        reset_exchange(handle, (Exchange *)&sessions[handle][i]);
-}
-
-void xor_words_2(BN_ULONG *r, const BN_ULONG *a, const BN_ULONG *b)
-{
-    r[0] = a[0] ^ b[0];
-    r[1] = a[1] ^ b[1];
-}
+ASM_GAP(8074c724, 66)
 
 void point_init(Point *point)
 {
@@ -69,6 +26,8 @@ int verify_revocation_list(unsigned int handle, const unsigned char *list, int *
     return ok;
 }
 
+ASM_GAP_PACKET(8074c940, 4, 2649)
+
 int fn_8074f2bc(unsigned int handle, int *value)
 {
     if (handle >= HANDLES) return 0;
@@ -82,6 +41,8 @@ int fn_8074f2d4(unsigned int handle, int *value)
     *value = 4;
     return 1;
 }
+
+ASM_GAP_PACKET(8074f300, 5, 50)
 
 int fn_8074f3e4(unsigned int handle, int id, int *value)
 {
@@ -99,6 +60,8 @@ int fn_8074f3e4(unsigned int handle, int id, int *value)
     }
     return 0;
 }
+
+ASM_GAP_PACKET(8074f440, 4, 99)
 
 int verify_certificate(unsigned int handle, const unsigned char *certificate, int *status)
 {
