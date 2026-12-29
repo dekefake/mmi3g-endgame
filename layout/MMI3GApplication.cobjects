@@ -26883,3 +26883,4 @@ split src/MMI3GApplication/fuf/CArcTable_equals.cc
 split src/MMI3GApplication/fuf/CGrammarSymbolTable_equals.cc
 split src/MMI3GApplication/mme/CUdFileMap_equals.cc
 split src/MMI3GApplication/nav/CSegmentKind_name.cc
+split src/MMI3GApplication/addressbook/CAddressbookCommand_ctor.cc
