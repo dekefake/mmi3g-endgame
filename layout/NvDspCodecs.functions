@@ -15,6 +15,7 @@
 807834f8 7e4 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_isr
 80783cdc 24c src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_start
 80783f28 50 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text:_video_port_stop
+80787ea0 3b34 src/NvDspCodecs/sbc/sbc.c .text
 8078b9e0 3638 src/NvDspCodecs/transfer/NvTransferSchedulerChannel.c .text
 80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
 80794b20 2970 src/NvDspCodecs/transfer/NvTransferScheduler.c .text
@@ -52,6 +53,7 @@
 807c5e20 578 src/NvDspCodecs/drivers/pci_transfer.c .text
 807c63a0 54c src/NvDspCodecs/drivers/mcasp_codec_md.c .text --mem_model:code=far
 807cab00 360 src/NvDspCodecs/drivers/mcbsp_codec_md.c .text
+807cc700 2cc src/NvDspCodecs/sbc/sbc_codec.c .text
 807cf800 1bc src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .text
 807d0280 190 src/NvDspCodecs/transfer/NvTransferSchedulerSem.c .text
 807d2200 14c src/NvDspCodecs/transfer/NvTransferSchedulerNotify.c .text
@@ -75,6 +77,7 @@
 8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
 8081cfa0 40 src/NvDspCodecs/md5/md5.c .far
 8081d288 8 src/NvDspCodecs/monitor/NvUtils_Scom.c .far
+808599e0 503 src/NvDspCodecs/sbc/sbc.c .const
 8085b3f0 2a1 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .const
 8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
 8085ca48 5d src/NvDspCodecs/mixer/NvMixer_Video.c .const

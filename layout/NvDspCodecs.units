@@ -228,13 +228,6 @@
 808590e8 64 src/NvDspCodecs/ac3/ac3dec_version_string.c
 80859150 10 src/NvDspCodecs/dtcp/dtcp_top_byte_masks.c
 80859160 100 src/NvDspCodecs/dtcp/dtcp_bit_length.c
-808599e0 40 src/NvDspCodecs/sbc/sbc_loudness_offset_4.c
-80859a20 80 src/NvDspCodecs/sbc/sbc_loudness_offset_8.c
-80859aa0 a0 src/NvDspCodecs/sbc/sbc_proto_filter_4.c
-80859b40 140 src/NvDspCodecs/sbc/sbc_proto_filter_8.c
-80859c80 40 src/NvDspCodecs/sbc/sbc_level_recip.c
-80859cc0 14 src/NvDspCodecs/sbc/sbc_synth_cos_4.c
-80859cd8 200 src/NvDspCodecs/sbc/sbc_synth_matrix_8.c
 80859ef8 46f src/NvDspCodecs/dtcp/dtcp_strings.c
 8085a368 100 src/NvDspCodecs/h264mp/cabac_range_lps.c
 8085a468 40 src/NvDspCodecs/h264mp/cabac_trans_idx_lps.c
