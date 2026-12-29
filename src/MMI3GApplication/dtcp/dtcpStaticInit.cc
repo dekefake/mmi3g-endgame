@@ -1,45 +1,17 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBStaticInit.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_constructorTrace=0x086f11b0 _GLOBAL__I_constructorTrace=0x086f1194 _Z41__static_initialization_and_destruction_0ii=0x086f1058 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 constructorTrace=0x09cf5b74 requestLoadCertificationAndKeysTrace=0x09cf5b50 requestLoadMOSTParamsTrace=0x09cf5b44 requestLoadSRMListTrace=0x09cf5b5c requestLoadSeedTrace=0x09cf5b68 sendMessageToDSPTrace=0x09cf5b38 */
+#include "CHBTraceInfo.h"
 
-extern CHBTraceInfo dtcpsetupCDTCPSetupDeviceConstructorTrace __asm__("d_09cf5b74");
-extern const char dtcpsetupCDTCPSetupDeviceConstructorName[] __asm__("s_095d0b40");
-extern CHBTraceInfo dtcpsetupCDTCPSetupDeviceRequestLoadSeedTrace __asm__("d_09cf5b68");
-extern const char dtcpsetupCDTCPSetupDeviceRequestLoadSeedName[] __asm__("s_095d0b80");
-extern CHBTraceInfo dtcpsetupCDTCPSetupDeviceRequestLoadSRMListTrace __asm__("d_09cf5b5c");
-extern const char dtcpsetupCDTCPSetupDeviceRequestLoadSRMListName[] __asm__("s_095d0bc4");
-extern CHBTraceInfo dtcpsetupCDTCPSetupDeviceRequestLoadCertificatioTrace __asm__("d_09cf5b50");
-extern const char dtcpsetupCDTCPSetupDeviceRequestLoadCertificatioName[] __asm__("s_095d0c0c");
-extern CHBTraceInfo dtcpsetupCDTCPSetupDeviceRequestLoadMOSTParamsTrace __asm__("d_09cf5b44");
-extern const char dtcpsetupCDTCPSetupDeviceRequestLoadMOSTParamsName[] __asm__("s_095d0c60");
-extern CHBTraceInfo dtcpsetupCDTCPSetupDeviceSendMessageToDSPTrace __asm__("d_09cf5b38");
-extern const char dtcpsetupCDTCPSetupDeviceSendMessageToDSPName[] __asm__("s_095d0ca8");
+extern const char constructorTraceName[] __asm__("s_095d0b40");
+extern const char requestLoadSeedTraceName[] __asm__("s_095d0b80");
+extern const char requestLoadSRMListTraceName[] __asm__("s_095d0bc4");
+extern const char requestLoadCertificationAndKeysTraceName[] __asm__("s_095d0c0c");
+extern const char requestLoadMOSTParamsTraceName[] __asm__("s_095d0c60");
+extern const char sendMessageToDSPTraceName[] __asm__("s_095d0ca8");
 
-void initializeDtcpsetupCDTCPSetupDeviceConstructor(int initialize, int priority) __asm__("FUN_086f1058");
-
-void initializeDtcpsetupCDTCPSetupDeviceConstructor(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(dtcpsetupCDTCPSetupDeviceConstructorTrace, dtcpsetupCDTCPSetupDeviceConstructorName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(dtcpsetupCDTCPSetupDeviceRequestLoadSeedTrace, dtcpsetupCDTCPSetupDeviceRequestLoadSeedName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(dtcpsetupCDTCPSetupDeviceRequestLoadSRMListTrace, dtcpsetupCDTCPSetupDeviceRequestLoadSRMListName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(dtcpsetupCDTCPSetupDeviceRequestLoadCertificatioTrace, dtcpsetupCDTCPSetupDeviceRequestLoadCertificatioName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(dtcpsetupCDTCPSetupDeviceRequestLoadMOSTParamsTrace, dtcpsetupCDTCPSetupDeviceRequestLoadMOSTParamsName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(dtcpsetupCDTCPSetupDeviceSendMessageToDSPTrace, dtcpsetupCDTCPSetupDeviceSendMessageToDSPName);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(dtcpsetupCDTCPSetupDeviceSendMessageToDSPTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(dtcpsetupCDTCPSetupDeviceRequestLoadMOSTParamsTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(dtcpsetupCDTCPSetupDeviceRequestLoadCertificatioTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(dtcpsetupCDTCPSetupDeviceRequestLoadSRMListTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(dtcpsetupCDTCPSetupDeviceRequestLoadSeedTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(dtcpsetupCDTCPSetupDeviceConstructorTrace);
-}
+CHBTraceInfo constructorTrace(constructorTraceName);
+CHBTraceInfo requestLoadSeedTrace(requestLoadSeedTraceName);
+CHBTraceInfo requestLoadSRMListTrace(requestLoadSRMListTraceName);
+CHBTraceInfo requestLoadCertificationAndKeysTrace(requestLoadCertificationAndKeysTraceName);
+CHBTraceInfo requestLoadMOSTParamsTrace(requestLoadMOSTParamsTraceName);
+CHBTraceInfo sendMessageToDSPTrace(sendMessageToDSPTraceName);

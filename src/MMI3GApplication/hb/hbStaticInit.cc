@@ -1,21 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBStaticInit.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_requestAttachedUsbDevicesTrace=0x085e06dc _GLOBAL__I_requestAttachedUsbDevicesTrace=0x085e06c0 _Z41__static_initialization_and_destruction_0ii=0x085e0634 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 requestAttachedUsbDevicesTrace=0x09ce1d64 requestUsbDeviceInfoTrace=0x09ce1d58 */
+#include "CHBTraceInfo.h"
 
-extern CHBTraceInfo usbDeviceInfoCUsbDeviceInfoRequestAttachedUsbDevTrace __asm__("d_09ce1d64");
-extern const char usbDeviceInfoCUsbDeviceInfoRequestAttachedUsbDevName[] __asm__("s_09593228");
-extern CHBTraceInfo usbDeviceInfoCUsbDeviceInfoRequestUsbDeviceInfoTrace __asm__("d_09ce1d58");
-extern const char usbDeviceInfoCUsbDeviceInfoRequestUsbDeviceInfoName[] __asm__("s_09593278");
+extern const char requestAttachedUsbDevicesTraceName[] __asm__("s_09593228");
+extern const char requestUsbDeviceInfoTraceName[] __asm__("s_09593278");
 
-void initializeUsbDeviceInfoCUsbDeviceInfoRequestAttachedUsbDev(int initialize, int priority) __asm__("FUN_085e0634");
-
-void initializeUsbDeviceInfoCUsbDeviceInfoRequestAttachedUsbDev(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(usbDeviceInfoCUsbDeviceInfoRequestAttachedUsbDevTrace, usbDeviceInfoCUsbDeviceInfoRequestAttachedUsbDevName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(usbDeviceInfoCUsbDeviceInfoRequestUsbDeviceInfoTrace, usbDeviceInfoCUsbDeviceInfoRequestUsbDeviceInfoName);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(usbDeviceInfoCUsbDeviceInfoRequestUsbDeviceInfoTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(usbDeviceInfoCUsbDeviceInfoRequestAttachedUsbDevTrace);
-}
+CHBTraceInfo requestAttachedUsbDevicesTrace(requestAttachedUsbDevicesTraceName);
+CHBTraceInfo requestUsbDeviceInfoTrace(requestUsbDeviceInfoTraceName);

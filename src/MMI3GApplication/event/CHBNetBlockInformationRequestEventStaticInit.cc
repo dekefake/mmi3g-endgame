@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCHBNetBlockInformationRequestEvent=0x08deb5e4 _GLOBAL__I_typeOfCHBNetBlockInformationRequestEvent=0x08deb5c8 _Z41__static_initialization_and_destruction_0ii=0x08deb530 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCHBNetBlockInformationRequestEvent=0x09d100c0 typeOfCHBNetBlockInformationRequestEvent=0x09d100cc */
+#include "CHBEventType.h"
+
+extern const char nameOfCHBNetBlockInformationRequestEvent[] __asm__("s_0985925c");
+CHBEventCreator createCHBNetBlockInformationRequestEvent __asm__("FUN_08deb4f8");
+
+CHBEventType typeOfCHBNetBlockInformationRequestEvent(nameOfCHBNetBlockInformationRequestEvent);
+CHBSerializationID idOfCHBNetBlockInformationRequestEvent(nameOfCHBNetBlockInformationRequestEvent, createCHBNetBlockInformationRequestEvent);

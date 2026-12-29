@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSGTelephonyDeviceDialUpResponseEvent=0x084cbdfc _GLOBAL__I_typeOfCSGTelephonyDeviceDialUpResponseEvent=0x084cbde0 _Z41__static_initialization_and_destruction_0ii=0x084cbd48 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSGTelephonyDeviceDialUpResponseEvent=0x09cde9d4 typeOfCSGTelephonyDeviceDialUpResponseEvent=0x09cde9e0 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSGTelephonyDeviceDialUpResponseEvent[] __asm__("s_0953c60c");
+CHBEventCreator createCSGTelephonyDeviceDialUpResponseEvent __asm__("FUN_084cbc40");
+
+CHBEventType typeOfCSGTelephonyDeviceDialUpResponseEvent(nameOfCSGTelephonyDeviceDialUpResponseEvent);
+CHBSerializationID idOfCSGTelephonyDeviceDialUpResponseEvent(nameOfCSGTelephonyDeviceDialUpResponseEvent, createCSGTelephonyDeviceDialUpResponseEvent);

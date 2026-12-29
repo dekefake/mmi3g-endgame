@@ -1,0 +1,15 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_request_GetInfoForPositionTrace=0x0855e048 _GLOBAL__I_request_GetInfoForPositionTrace=0x0855e02c _Z41__static_initialization_and_destruction_0ii=0x0855df34 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 request_ConfigurePersonalDestinationsTrace=0x09ce0330 request_GetInfoForPositionTrace=0x09ce033c response_ConfigurePersonalDestinationsTrace=0x09ce0318 response_GetInfoForPositionTrace=0x09ce0324 startRequestConfigurePersonalDestinationsTrace=0x09ce030c */
+#include "CHBTraceInfo.h"
+
+extern const char request_GetInfoForPositionTraceName[] __asm__("s_0955d0dc");
+extern const char request_ConfigurePersonalDestinationsTraceName[] __asm__("s_0955d11c");
+extern const char response_GetInfoForPositionTraceName[] __asm__("s_0955d168");
+extern const char response_ConfigurePersonalDestinationsTraceName[] __asm__("s_0955d1ac");
+extern const char startRequestConfigurePersonalDestinationsTraceName[] __asm__("s_0955d1f8");
+
+CHBTraceInfo request_GetInfoForPositionTrace(request_GetInfoForPositionTraceName);
+CHBTraceInfo request_ConfigurePersonalDestinationsTrace(request_ConfigurePersonalDestinationsTraceName);
+CHBTraceInfo response_GetInfoForPositionTrace(response_GetInfoForPositionTraceName);
+CHBTraceInfo response_ConfigurePersonalDestinationsTrace(response_ConfigurePersonalDestinationsTraceName);
+CHBTraceInfo startRequestConfigurePersonalDestinationsTrace(startRequestConfigurePersonalDestinationsTraceName);

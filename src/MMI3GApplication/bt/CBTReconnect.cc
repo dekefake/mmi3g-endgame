@@ -15,8 +15,6 @@ enum {
 enum { CONNECT_MODE_RECONNECT = 2 };
 enum { SC_ERROR_RFCOMM = 3 };
 
-class CHBTraceCommand;
-
 extern const CHBTraceInfo traceHandleBtConnectionLost __asm__("d_09cfbe70");
 extern const CHBTraceInfo traceStartNextValidReconnectTask __asm__("d_09cfbe64");
 extern const CHBTraceInfo traceUpdateReconnectLists __asm__("d_09cfbe58");
@@ -31,7 +29,7 @@ extern const CHBTraceInfo traceProcessEventTimer __asm__("d_09cfbdf8");
 extern const CHBTraceInfo traceStopReconnectTimer __asm__("d_09cfbdec");
 extern const CHBTraceInfo traceAbortPasskeyRequired __asm__("d_09cfbde0");
 extern const CHBTraceInfo traceLogAll __asm__("d_09cfbdd4");
-extern CHBTraceCommand cmdLogReconnect __asm__("d_09cfbdb8");
+
 extern CBTReconnect *s_reconnect __asm__("d_09a3ba40");
 
 extern const char *const reconnectStateNames[] __asm__("d_0964cbcc");
@@ -284,102 +282,6 @@ CBTReconnect::CBTReconnect(CBluetoothPresCtrl *presCtrl)
       mReconnectTimer(this), m_presCtrl(presCtrl)
 {
     s_reconnect = this;
-}
-
-typedef int (*CommandHandler)();
-
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void commandInit(CHBTraceCommand *cmd, CommandHandler handler, const char *name, const char *help) __asm__("FUN_0807c028");
-void commandFini(CHBTraceCommand *cmd) __asm__("FUN_0807c174");
-int cmdLogReconnectHandler() __asm__("FUN_0880a18c");
-
-extern const char nameHandleBtConnectionLost[] __asm__("s_0964c798");
-extern const char nameStartNextValidReconnectTask[] __asm__("s_0964c7e0");
-extern const char nameUpdateReconnectLists[] __asm__("s_0964c82c");
-extern const char nameStopReconnect[] __asm__("s_0964c874");
-extern const char nameReconnectListsRemove[] __asm__("s_0964c8b4");
-extern const char nameReconnectListsRestore[] __asm__("s_0964c8fc");
-extern const char nameRestartReconnect[] __asm__("s_0964c944");
-extern const char nameRestartReconnectTimer[] __asm__("s_0964c988");
-extern const char namePostponeReconnect[] __asm__("s_0964c9d0");
-extern const char nameStartReconnectTimer[] __asm__("s_0964ca14");
-extern const char nameProcessEventTimer[] __asm__("s_0964ca58");
-extern const char nameStopReconnectTimer[] __asm__("s_0964ca9c");
-extern const char nameAbortPasskeyRequired[] __asm__("s_0964cae0");
-extern const char nameLogAll[] __asm__("s_0964cb28");
-extern const char cmdNameLogReconnect[] __asm__("s_0964cb60");
-extern const char cmdHelpLogReconnect[] __asm__("s_0964cb90");
-void staticInit(int initialize, int priority) __asm__("FUN_0880a338");
-
-void staticInit(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceHandleBtConnectionLost, nameHandleBtConnectionLost);
-    if (int c = g)
-        traceInfoInit(&traceStartNextValidReconnectTask, nameStartNextValidReconnectTask);
-    if (int c = g)
-        traceInfoInit(&traceUpdateReconnectLists, nameUpdateReconnectLists);
-    if (int c = g)
-        traceInfoInit(&traceStopReconnect, nameStopReconnect);
-    if (int c = g)
-        traceInfoInit(&traceReconnectListsRemove, nameReconnectListsRemove);
-    if (int c = g)
-        traceInfoInit(&traceReconnectListsRestore, nameReconnectListsRestore);
-    if (int c = g)
-        traceInfoInit(&traceRestartReconnect, nameRestartReconnect);
-    if (int c = g)
-        traceInfoInit(&traceRestartReconnectTimer, nameRestartReconnectTimer);
-    if (int c = g)
-        traceInfoInit(&tracePostponeReconnect, namePostponeReconnect);
-    if (int c = g)
-        traceInfoInit(&traceStartReconnectTimer, nameStartReconnectTimer);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceProcessEventTimer, nameProcessEventTimer);
-    if (int c = g)
-        traceInfoInit(&traceStopReconnectTimer, nameStopReconnectTimer);
-    if (int c = g)
-        traceInfoInit(&traceAbortPasskeyRequired, nameAbortPasskeyRequired);
-    if (int c = g)
-        traceInfoInit(&traceLogAll, nameLogAll);
-    if (int c = g)
-        commandInit(&cmdLogReconnect, (CommandHandler)cmdLogReconnectHandler, cmdNameLogReconnect, cmdHelpLogReconnect);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        commandFini(&cmdLogReconnect);
-    if (int c = g)
-        traceInfoFini(&traceLogAll);
-    if (int c = g)
-        traceInfoFini(&traceAbortPasskeyRequired);
-    if (int c = g)
-        traceInfoFini(&traceStopReconnectTimer);
-    if (int c = g)
-        traceInfoFini(&traceProcessEventTimer);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceStartReconnectTimer);
-    if (int c = g)
-        traceInfoFini(&tracePostponeReconnect);
-    if (int c = g)
-        traceInfoFini(&traceRestartReconnectTimer);
-    if (int c = g)
-        traceInfoFini(&traceRestartReconnect);
-    if (int c = g)
-        traceInfoFini(&traceReconnectListsRestore);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceReconnectListsRemove);
-    if (int c = g)
-        traceInfoFini(&traceStopReconnect);
-    if (int c = g)
-        traceInfoFini(&traceUpdateReconnectLists);
-    if (int c = g)
-        traceInfoFini(&traceStartNextValidReconnectTask);
-    if (int c = g)
-        traceInfoFini(&traceHandleBtConnectionLost);
 }
 
 extern const CEnumName serviceErrorNames[] __asm__("d_0964ccac");

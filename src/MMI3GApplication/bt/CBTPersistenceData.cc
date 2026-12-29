@@ -37,7 +37,7 @@ extern const CHBTraceInfo traceGetBTState __asm__("d_09cfbf48");
 extern const CHBTraceInfo traceLoadBTAllowed __asm__("d_09cfbf3c");
 extern const CHBTraceInfo traceGetBTAllowed __asm__("d_09cfbf30");
 extern const CHBTraceInfo traceLoadHFPAllowed __asm__("d_09cfbf24");
-extern const CHBTraceInfo traceGetHFPAllowed __asm__("d_09cfbf18");
+
 extern const CHBTraceInfo traceSaveUserFriendlyName __asm__("d_09cfbf0c");
 extern const CHBTraceInfo traceLoadUserFriendlyName __asm__("d_09cfbf00");
 extern const CHBTraceInfo traceGetUserFriendlyName __asm__("d_09cfbef4");
@@ -48,7 +48,7 @@ extern CHBTraceCommand cmdGetPreferredBTHS __asm__("d_09cfbeb4");
 extern const CHBTraceArg resultGetPreferredBTHSAddress __asm__("d_09cfbeac");
 extern CHBTraceCommand cmdChangePreferredBTHS __asm__("d_09cfbe90");
 extern const CHBTraceArg argChangePreferredBTHSAddress __asm__("d_09cfbe80");
-extern CHBString factoryNamePrefix __asm__("d_09cfbe7c");
+
 extern CBTPersistenceData *s_persistenceData __asm__("d_09a3ba44");
 
 extern const char strOn[] __asm__("s_0964cd6c");
@@ -342,129 +342,4 @@ void CBTPersistenceData::saveUserFriendlyName(const CHBString &name)
         m_persistence->requestWriteData(0, KEY_USER_FRIENDLY_NAME, data);
         mUserFriendlyName = name;
     }
-}
-
-typedef int (*CommandHandler)();
-
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void commandInit(CHBTraceCommand *cmd, CommandHandler handler, const char *name, const char *help) __asm__("FUN_0807c028");
-void commandFini(CHBTraceCommand *cmd) __asm__("FUN_0807c174");
-void argInit(const CHBTraceArg *arg, CHBTraceCommand *cmd, const char *name, int type) __asm__("FUN_0807b720");
-void argFini(const CHBTraceArg *arg) __asm__("FUN_0807b794");
-void resultInit(const CHBTraceArg *arg, CHBTraceCommand *cmd, const char *name, int type) __asm__("FUN_0807b6ec");
-void resultFini(const CHBTraceArg *arg) __asm__("FUN_0807b710");
-void stringInit(CHBString *s, const char *text) __asm__("FUN_08078040");
-void stringFini(CHBString *s) __asm__("FUN_08077774");
-
-extern const char namePersistentData[] __asm__("s_0964d318");
-extern const char nameEventHandler[] __asm__("s_0964d360");
-extern const char nameSaveBTState[] __asm__("s_0964d3a4");
-extern const char nameLoadBTState[] __asm__("s_0964d3e8");
-extern const char nameGetBTState[] __asm__("s_0964d42c");
-extern const char nameLoadBTAllowed[] __asm__("s_0964d470");
-extern const char nameGetBTAllowed[] __asm__("s_0964d4b4");
-extern const char nameLoadHFPAllowed[] __asm__("s_0964d4f8");
-extern const char nameGetHFPAllowed[] __asm__("s_0964d540");
-extern const char nameSaveUserFriendlyName[] __asm__("s_0964d584");
-extern const char nameLoadUserFriendlyName[] __asm__("s_0964d5d0");
-extern const char nameGetUserFriendlyName[] __asm__("s_0964d61c");
-extern const char nameSavePreferredBTHS[] __asm__("s_0964d668");
-extern const char nameLoadPreferredBTHS[] __asm__("s_0964d6b0");
-extern const char nameGetPreferredBTHS[] __asm__("s_0964d6f8");
-extern const char cmdNameGetPreferredBTHS[] __asm__("s_0964d740");
-extern const char cmdHelpGetPreferredBTHS[] __asm__("s_0964d774");
-extern const char argNameAddress[] __asm__("s_0964d7bc");
-extern const char cmdNameChangePreferredBTHS[] __asm__("s_0964d7c4");
-extern const char cmdHelpChangePreferredBTHS[] __asm__("s_0964d7fc");
-extern const char strAudiMmi[] __asm__("s_0964d868");
-void staticInit(int initialize, int priority) __asm__("FUN_0880b2bc");
-
-void staticInit(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&tracePersistentData, namePersistentData);
-    if (int c = g)
-        traceInfoInit(&traceEventHandler, nameEventHandler);
-    if (int c = g)
-        traceInfoInit(&traceSaveBTState, nameSaveBTState);
-    if (int c = g)
-        traceInfoInit(&traceLoadBTState, nameLoadBTState);
-    if (int c = g)
-        traceInfoInit(&traceGetBTState, nameGetBTState);
-    if (int c = g)
-        traceInfoInit(&traceLoadBTAllowed, nameLoadBTAllowed);
-    if (int c = g)
-        traceInfoInit(&traceGetBTAllowed, nameGetBTAllowed);
-    if (int c = g)
-        traceInfoInit(&traceLoadHFPAllowed, nameLoadHFPAllowed);
-    if (int c = g)
-        traceInfoInit(&traceGetHFPAllowed, nameGetHFPAllowed);
-    if (int c = g)
-        traceInfoInit(&traceSaveUserFriendlyName, nameSaveUserFriendlyName);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceLoadUserFriendlyName, nameLoadUserFriendlyName);
-    if (int c = g)
-        traceInfoInit(&traceGetUserFriendlyName, nameGetUserFriendlyName);
-    if (int c = g)
-        traceInfoInit(&traceSavePreferredBTHS, nameSavePreferredBTHS);
-    if (int c = g)
-        traceInfoInit(&traceLoadPreferredBTHS, nameLoadPreferredBTHS);
-    if (int c = g)
-        traceInfoInit(&traceGetPreferredBTHS, nameGetPreferredBTHS);
-    if (int c = g)
-        commandInit(&cmdGetPreferredBTHS, (CommandHandler)cmdGetPreferredBTHSHandler, cmdNameGetPreferredBTHS, cmdHelpGetPreferredBTHS);
-    if (int c = g)
-        resultInit(&resultGetPreferredBTHSAddress, &cmdGetPreferredBTHS, argNameAddress, 2);
-    if (int c = g)
-        commandInit(&cmdChangePreferredBTHS, (CommandHandler)cmdChangePreferredBTHSHandler, cmdNameChangePreferredBTHS, cmdHelpChangePreferredBTHS);
-    if (int c = g)
-        argInit(&argChangePreferredBTHSAddress, &cmdChangePreferredBTHS, argNameAddress, 2);
-    if (int c = g)
-        stringInit(&factoryNamePrefix, strAudiMmi);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        stringFini(&factoryNamePrefix);
-    if (int c = g)
-        argFini(&argChangePreferredBTHSAddress);
-    if (int c = g)
-        commandFini(&cmdChangePreferredBTHS);
-    if (int c = g)
-        resultFini(&resultGetPreferredBTHSAddress);
-    if (int c = g)
-        commandFini(&cmdGetPreferredBTHS);
-    if (int c = g)
-        traceInfoFini(&traceGetPreferredBTHS);
-    if (int c = g)
-        traceInfoFini(&traceLoadPreferredBTHS);
-    if (int c = g)
-        traceInfoFini(&traceSavePreferredBTHS);
-    if (int c = g)
-        traceInfoFini(&traceGetUserFriendlyName);
-    if (int c = g)
-        traceInfoFini(&traceLoadUserFriendlyName);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceSaveUserFriendlyName);
-    if (int c = g)
-        traceInfoFini(&traceGetHFPAllowed);
-    if (int c = g)
-        traceInfoFini(&traceLoadHFPAllowed);
-    if (int c = g)
-        traceInfoFini(&traceGetBTAllowed);
-    if (int c = g)
-        traceInfoFini(&traceLoadBTAllowed);
-    if (int c = g)
-        traceInfoFini(&traceGetBTState);
-    if (int c = g)
-        traceInfoFini(&traceLoadBTState);
-    if (int c = g)
-        traceInfoFini(&traceSaveBTState);
-    if (int c = g)
-        traceInfoFini(&traceEventHandler);
-    if (int c = g)
-        traceInfoFini(&tracePersistentData);
 }

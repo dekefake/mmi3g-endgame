@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSGTextToSpeechDeviceRequestEvent=0x0848f2c4 _GLOBAL__I_typeOfCSGTextToSpeechDeviceRequestEvent=0x0848f2a8 _Z41__static_initialization_and_destruction_0ii=0x0848f210 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSGTextToSpeechDeviceRequestEvent=0x09cdd058 typeOfCSGTextToSpeechDeviceRequestEvent=0x09cdd064 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSGTextToSpeechDeviceRequestEvent[] __asm__("s_09523d28");
+CHBEventCreator createCSGTextToSpeechDeviceRequestEvent __asm__("FUN_0848f1d8");
+
+CHBEventType typeOfCSGTextToSpeechDeviceRequestEvent(nameOfCSGTextToSpeechDeviceRequestEvent);
+CHBSerializationID idOfCSGTextToSpeechDeviceRequestEvent(nameOfCSGTextToSpeechDeviceRequestEvent, createCSGTextToSpeechDeviceRequestEvent);

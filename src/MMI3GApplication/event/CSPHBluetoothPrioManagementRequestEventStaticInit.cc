@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSPHBluetoothPrioManagementRequestEvent=0x0913ce7c _GLOBAL__I_typeOfCSPHBluetoothPrioManagementRequestEvent=0x0913ce60 _Z41__static_initialization_and_destruction_0ii=0x0913cdc8 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSPHBluetoothPrioManagementRequestEvent=0x09d8049c typeOfCSPHBluetoothPrioManagementRequestEvent=0x09d804a8 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSPHBluetoothPrioManagementRequestEvent[] __asm__("s_099d3234");
+CHBEventCreator createCSPHBluetoothPrioManagementRequestEvent __asm__("FUN_0913cd90");
+
+CHBEventType typeOfCSPHBluetoothPrioManagementRequestEvent(nameOfCSPHBluetoothPrioManagementRequestEvent);
+CHBSerializationID idOfCSPHBluetoothPrioManagementRequestEvent(nameOfCSPHBluetoothPrioManagementRequestEvent, createCSPHBluetoothPrioManagementRequestEvent);

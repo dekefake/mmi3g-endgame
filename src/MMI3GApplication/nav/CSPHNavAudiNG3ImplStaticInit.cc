@@ -1,0 +1,78 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_processEventTrace=0x0857e6c8 _GLOBAL__I_processEventTrace=0x0857e6ac _Z41__static_initialization_and_destruction_0ii=0x0857e070 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN24CHBTraceCommandParameterC1ER15CHBTraceCommandPKci=0x0807b720 _ZN24CHBTraceCommandParameterD1Ev=0x0807b794 aFA_RequestTrace=0x09ce0a74 aFA_ResponseTrace=0x09ce0a68 dC_ResponseTrace=0x09ce0a44 dISK_ResponseTrace=0x09ce0a38 dM_RequestTrace=0x09ce0a2c dM_ResponseTrace=0x09ce0a20 diagnosisTrace=0x09ce0900 eTC_RequestTrace=0x09ce0a5c eTC_ResponseTrace=0x09ce0a50 lISP_RequestTrace=0x09ce09fc lISP_ResponseTrace=0x09ce09f0 lI_RequestTrace=0x09ce0a14 lI_ResponseTrace=0x09ce0a08 pOI_RequestTrace=0x09ce09e4 pOI_ResponseTrace=0x09ce09d8 processEventTrace=0x09ce0a80 rC_RequestTrace=0x09ce09cc rG_AlternativeRoutesTrace=0x09ce0930 rG_ManeuverKombiTrace=0x09ce09c0 rG_NaviRequestAudioTrace=0x09ce09b4 rG_RCCITrace=0x09ce0924 rG_RT2BlocksTrace=0x09ce0948 rG_RT2SegmentsTrace=0x09ce093c rG_RequestTrace=0x09ce09a8 rG_ResponseTrace=0x09ce099c rM_RequestTrace=0x09ce0990 rM_ResponseTrace=0x09ce0984 rRD_RequestTrace=0x09ce0978 rRD_ResponseTrace=0x09ce096c tR_RequestTrace=0x09ce0918 testCommandTrace=0x09ce0954 testRouteUpdateTrace=0x09ce0960 tmcReroutingCommand=0x09ce08e4 turnlistTrace=0x09ce090c valueParameter=0x09ce08d4 */
+#include "CHBTraceInfo.h"
+#include "CHBTraceCommand.h"
+
+extern const char processEventTraceName[] __asm__("s_09568720");
+extern const char aFA_RequestTraceName[] __asm__("s_09568764");
+extern const char aFA_ResponseTraceName[] __asm__("s_095687a8");
+extern const char eTC_RequestTraceName[] __asm__("s_095687ec");
+extern const char eTC_ResponseTraceName[] __asm__("s_09568830");
+extern const char dC_ResponseTraceName[] __asm__("s_09568874");
+extern const char dISK_ResponseTraceName[] __asm__("s_095688b8");
+extern const char dM_RequestTraceName[] __asm__("s_09568900");
+extern const char dM_ResponseTraceName[] __asm__("s_09568944");
+extern const char lI_RequestTraceName[] __asm__("s_09568988");
+extern const char lI_ResponseTraceName[] __asm__("s_095689cc");
+extern const char lISP_RequestTraceName[] __asm__("s_09568a10");
+extern const char lISP_ResponseTraceName[] __asm__("s_09568a54");
+extern const char pOI_RequestTraceName[] __asm__("s_09568a9c");
+extern const char pOI_ResponseTraceName[] __asm__("s_09568ae0");
+extern const char rC_RequestTraceName[] __asm__("s_09568b24");
+extern const char rG_ManeuverKombiTraceName[] __asm__("s_09568b68");
+extern const char rG_NaviRequestAudioTraceName[] __asm__("s_09568bb0");
+extern const char rG_RequestTraceName[] __asm__("s_09568bfc");
+extern const char rG_ResponseTraceName[] __asm__("s_09568c40");
+extern const char rM_RequestTraceName[] __asm__("s_09568c84");
+extern const char rM_ResponseTraceName[] __asm__("s_09568cc8");
+extern const char rRD_RequestTraceName[] __asm__("s_09568d0c");
+extern const char rRD_ResponseTraceName[] __asm__("s_09568d50");
+extern const char testRouteUpdateTraceName[] __asm__("s_09568d94");
+extern const char testCommandTraceName[] __asm__("s_09568ddc");
+extern const char rG_RT2BlocksTraceName[] __asm__("s_09568e20");
+extern const char rG_RT2SegmentsTraceName[] __asm__("s_09568e64");
+extern const char rG_AlternativeRoutesTraceName[] __asm__("s_09568eac");
+extern const char rG_RCCITraceName[] __asm__("s_09568ef8");
+extern const char tR_RequestTraceName[] __asm__("s_09568f38");
+extern const char turnlistTraceName[] __asm__("s_09568f7c");
+extern const char diagnosisTraceName[] __asm__("s_09568fbc");
+CHBTraceCommandHandler tmcReroutingHandler __asm__("FUN_08576fe8");
+extern const char tmcReroutingCommandName[] __asm__("s_09569000");
+extern const char tmcReroutingCommandHelp[] __asm__("s_09569034");
+extern const char valueName[] __asm__("s_095690ac");
+
+CHBTraceInfo processEventTrace(processEventTraceName);
+CHBTraceInfo aFA_RequestTrace(aFA_RequestTraceName);
+CHBTraceInfo aFA_ResponseTrace(aFA_ResponseTraceName);
+CHBTraceInfo eTC_RequestTrace(eTC_RequestTraceName);
+CHBTraceInfo eTC_ResponseTrace(eTC_ResponseTraceName);
+CHBTraceInfo dC_ResponseTrace(dC_ResponseTraceName);
+CHBTraceInfo dISK_ResponseTrace(dISK_ResponseTraceName);
+CHBTraceInfo dM_RequestTrace(dM_RequestTraceName);
+CHBTraceInfo dM_ResponseTrace(dM_ResponseTraceName);
+CHBTraceInfo lI_RequestTrace(lI_RequestTraceName);
+CHBTraceInfo lI_ResponseTrace(lI_ResponseTraceName);
+CHBTraceInfo lISP_RequestTrace(lISP_RequestTraceName);
+CHBTraceInfo lISP_ResponseTrace(lISP_ResponseTraceName);
+CHBTraceInfo pOI_RequestTrace(pOI_RequestTraceName);
+CHBTraceInfo pOI_ResponseTrace(pOI_ResponseTraceName);
+CHBTraceInfo rC_RequestTrace(rC_RequestTraceName);
+CHBTraceInfo rG_ManeuverKombiTrace(rG_ManeuverKombiTraceName);
+CHBTraceInfo rG_NaviRequestAudioTrace(rG_NaviRequestAudioTraceName);
+CHBTraceInfo rG_RequestTrace(rG_RequestTraceName);
+CHBTraceInfo rG_ResponseTrace(rG_ResponseTraceName);
+CHBTraceInfo rM_RequestTrace(rM_RequestTraceName);
+CHBTraceInfo rM_ResponseTrace(rM_ResponseTraceName);
+CHBTraceInfo rRD_RequestTrace(rRD_RequestTraceName);
+CHBTraceInfo rRD_ResponseTrace(rRD_ResponseTraceName);
+CHBTraceInfo testRouteUpdateTrace(testRouteUpdateTraceName);
+CHBTraceInfo testCommandTrace(testCommandTraceName);
+CHBTraceInfo rG_RT2BlocksTrace(rG_RT2BlocksTraceName);
+CHBTraceInfo rG_RT2SegmentsTrace(rG_RT2SegmentsTraceName);
+CHBTraceInfo rG_AlternativeRoutesTrace(rG_AlternativeRoutesTraceName);
+CHBTraceInfo rG_RCCITrace(rG_RCCITraceName);
+CHBTraceInfo tR_RequestTrace(tR_RequestTraceName);
+CHBTraceInfo turnlistTrace(turnlistTraceName);
+CHBTraceInfo diagnosisTrace(diagnosisTraceName);
+CHBTraceCommand tmcReroutingCommand(tmcReroutingHandler, tmcReroutingCommandName, tmcReroutingCommandHelp);
+CHBTraceCommandParameter valueParameter(tmcReroutingCommand, valueName, 1);

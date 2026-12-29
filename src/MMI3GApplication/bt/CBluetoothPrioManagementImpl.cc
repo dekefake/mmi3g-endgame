@@ -31,7 +31,7 @@ extern const CHBTraceInfo traceValidateSimState __asm__("d_09cfc168");
 extern const CHBTraceInfo traceConnectionChange __asm__("d_09cfc15c");
 extern const CHBTraceInfo traceConnectionEvaluated __asm__("d_09cfc150");
 extern const CHBTraceInfo traceConnectionChangeFinished __asm__("d_09cfc144");
-extern const CHBTraceInfo traceSetActiveTelDeviceAddr __asm__("d_09cfc138");
+
 extern const CHBTraceInfo traceUpdateTelephoneConnection __asm__("d_09cfc12c");
 extern const CHBTraceInfo traceProcessEventTimer __asm__("d_09cfc120");
 extern const CHBTraceInfo traceSetTelPower __asm__("d_09cfc114");
@@ -405,7 +405,7 @@ CBluetoothPrioManagementImpl::~CBluetoothPrioManagementImpl()
 }
 
 template void hbListCopy<int>(int *dst, const int *src, int n);
-template void CHBList<int>::reserve(int n);
+
 template void CHBList<int>::resize(int n, const int &fill);
 
 CBluetoothPrioManagementImpl::CBluetoothPrioManagementImpl(void *context)
@@ -420,8 +420,6 @@ CBluetoothPrioManagementImpl::CBluetoothPrioManagementImpl(void *context)
     trace.info(msgCtorSetAvailableSim);
     setAvailableSim(mSimState);
 }
-
-template int &CHBList<int>::operator[](int i);
 
 int CBluetoothPrioManagementImpl::evaluateTelDevice()
 {
@@ -473,117 +471,4 @@ void CBluetoothPrioManagementImpl::requestSimCardStatusChanged(const int &telDev
                 connectionEvaluated(mTelDevice);
         }
     }
-}
-
-typedef int (*CommandHandler)();
-
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void commandInit(CHBTraceCommand *cmd, CommandHandler handler, const char *name, const char *help) __asm__("FUN_0807c028");
-void commandFini(CHBTraceCommand *cmd) __asm__("FUN_0807c174");
-void argInit(const CHBTraceArg *arg, CHBTraceCommand *cmd, const char *name, int type) __asm__("FUN_0807b720");
-void argFini(const CHBTraceArg *arg) __asm__("FUN_0807b794");
-
-extern const char nameCBluetoothPrioManagementImpl[] __asm__("s_0965064c");
-extern const char nameCallback[] __asm__("s_096506ac");
-extern const char nameRequestSimCardStatusChanged[] __asm__("s_096506f8");
-extern const char nameEvaluateTelDevice[] __asm__("s_09650754");
-extern const char nameInvalidateSimState[] __asm__("s_096507a8");
-extern const char nameValidateSimState[] __asm__("s_096507fc");
-extern const char nameConnectionChange[] __asm__("s_09650850");
-extern const char nameConnectionEvaluated[] __asm__("s_096508a4");
-extern const char nameConnectionChangeFinished[] __asm__("s_096508f8");
-extern const char nameSetActiveTelDeviceAddr[] __asm__("s_09650954");
-extern const char nameUpdateTelephoneConnection[] __asm__("s_096509ac");
-extern const char nameProcessEventTimer[] __asm__("s_09650a08");
-extern const char nameSetTelPower[] __asm__("s_09650a5c");
-extern const char nameEnableSimStateReporting[] __asm__("s_09650aa8");
-extern const char nameRequestTelPower[] __asm__("s_09650b00");
-extern const char cmdNameRequestSimCardStatusChanged[] __asm__("s_09650b50");
-extern const char cmdHelpRequestSimCardStatusChanged[] __asm__("s_09650b90");
-extern const char argNameTelDevice[] __asm__("s_09650bd8");
-extern const char argNameSimState[] __asm__("s_09650be4");
-void staticInit(int initialize, int priority) __asm__("FUN_0880f334");
-
-void staticInit(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceCtor, nameCBluetoothPrioManagementImpl);
-    if (int c = g)
-        traceInfoInit(&traceCallback, nameCallback);
-    if (int c = g)
-        traceInfoInit(&traceRequestSimCardStatusChanged, nameRequestSimCardStatusChanged);
-    if (int c = g)
-        traceInfoInit(&traceEvaluateTelDevice, nameEvaluateTelDevice);
-    if (int c = g)
-        traceInfoInit(&traceInvalidateSimState, nameInvalidateSimState);
-    if (int c = g)
-        traceInfoInit(&traceValidateSimState, nameValidateSimState);
-    if (int c = g)
-        traceInfoInit(&traceConnectionChange, nameConnectionChange);
-    if (int c = g)
-        traceInfoInit(&traceConnectionEvaluated, nameConnectionEvaluated);
-    if (int c = g)
-        traceInfoInit(&traceConnectionChangeFinished, nameConnectionChangeFinished);
-    if (int c = g)
-        traceInfoInit(&traceSetActiveTelDeviceAddr, nameSetActiveTelDeviceAddr);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&traceUpdateTelephoneConnection, nameUpdateTelephoneConnection);
-    if (int c = g)
-        traceInfoInit(&traceProcessEventTimer, nameProcessEventTimer);
-    if (int c = g)
-        traceInfoInit(&traceSetTelPower, nameSetTelPower);
-    if (int c = g)
-        traceInfoInit(&traceEnableSimStateReporting, nameEnableSimStateReporting);
-    if (int c = g)
-        traceInfoInit(&traceRequestTelPower, nameRequestTelPower);
-    if (int c = g)
-        commandInit(&cmdRequestSimCardStatusChanged, (CommandHandler)cmdRequestSimCardStatusChangedHandler, cmdNameRequestSimCardStatusChanged, cmdHelpRequestSimCardStatusChanged);
-    if (int c = g)
-        argInit(&argTelDevice, &cmdRequestSimCardStatusChanged, argNameTelDevice, 2);
-    if (int c = g)
-        argInit(&argSimState, &cmdRequestSimCardStatusChanged, argNameSimState, 2);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        argFini(&argSimState);
-    if (int c = g)
-        argFini(&argTelDevice);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        commandFini(&cmdRequestSimCardStatusChanged);
-    if (int c = g)
-        traceInfoFini(&traceRequestTelPower);
-    if (int c = g)
-        traceInfoFini(&traceEnableSimStateReporting);
-    if (int c = g)
-        traceInfoFini(&traceSetTelPower);
-    if (int c = g)
-        traceInfoFini(&traceProcessEventTimer);
-    if (int c = g)
-        traceInfoFini(&traceUpdateTelephoneConnection);
-    if (int c = g)
-        traceInfoFini(&traceSetActiveTelDeviceAddr);
-    if (int c = g)
-        traceInfoFini(&traceConnectionChangeFinished);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceConnectionEvaluated);
-    if (int c = g)
-        traceInfoFini(&traceConnectionChange);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&traceValidateSimState);
-    if (int c = g)
-        traceInfoFini(&traceInvalidateSimState);
-    if (int c = g)
-        traceInfoFini(&traceEvaluateTelDevice);
-    if (int c = g)
-        traceInfoFini(&traceRequestSimCardStatusChanged);
-    if (int c = g)
-        traceInfoFini(&traceCallback);
-    if (int c = g)
-        traceInfoFini(&traceCtor);
 }

@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSPPersistenceEngineeringRequestEvent=0x08707824 _GLOBAL__I_typeOfCSPPersistenceEngineeringRequestEvent=0x08707808 _Z41__static_initialization_and_destruction_0ii=0x08707770 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSPPersistenceEngineeringRequestEvent=0x09cf6360 typeOfCSPPersistenceEngineeringRequestEvent=0x09cf636c */
+#include "CHBEventType.h"
+
+extern const char nameOfCSPPersistenceEngineeringRequestEvent[] __asm__("s_095d76dc");
+CHBEventCreator createCSPPersistenceEngineeringRequestEvent __asm__("FUN_08707738");
+
+CHBEventType typeOfCSPPersistenceEngineeringRequestEvent(nameOfCSPPersistenceEngineeringRequestEvent);
+CHBSerializationID idOfCSPPersistenceEngineeringRequestEvent(nameOfCSPPersistenceEngineeringRequestEvent, createCSPPersistenceEngineeringRequestEvent);

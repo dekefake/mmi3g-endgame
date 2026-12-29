@@ -1,0 +1,61 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_constructorTrace=0x08860a84 _GLOBAL__I_constructorTrace=0x08860a68 _Z41__static_initialization_and_destruction_0ii=0x0886059c _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 constructorTrace=0x09cfe590 processStatusBordComputerAnzeigeTrace=0x09cfe4ac processStatusBordComputerEinheitenTrace=0x09cfe488 processStatusBordComputerResetTrace=0x09cfe4a0 processStatusDatumTrace=0x09cfe47c processStatusGeschwindigkeitsWarnungTrace=0x09cfe494 processStatusOelstandTrace=0x09cfe44c processStatusSIADatenTrace=0x09cfe458 processStatusTrace=0x09cfe4b8 processStatusUhrConfigTrace=0x09cfe464 processStatusZeitTrace=0x09cfe470 sendInspectionResetTrace=0x09cfe584 sendResetBCDisplayDataTrace=0x09cfe548 sendSetBCDisplayDataTrace=0x09cfe554 sendSetClockDateTrace=0x09cfe578 sendSetClockFormatTrace=0x09cfe4d0 sendSetClockSourceTrace=0x09cfe560 sendSetClockTimeTrace=0x09cfe56c sendSetConsumptionUnitTrace=0x09cfe4dc sendSetDateFormatTrace=0x09cfe4c4 sendSetDistanceSpeedUnitTrace=0x09cfe4e8 sendSetDistanceUnitTrace=0x09cfe4f4 sendSetLanguageTrace=0x09cfe524 sendSetPressureUnitTrace=0x09cfe518 sendSetShiftUpIndicationTrace=0x09cfe530 sendSetTemperatureUnitTrace=0x09cfe500 sendSetVolumeUnitTrace=0x09cfe50c sendSetWarningVelocityDataTrace=0x09cfe53c */
+#include "CHBTraceInfo.h"
+
+extern const char constructorTraceName[] __asm__("s_09672fd4");
+extern const char sendInspectionResetTraceName[] __asm__("s_09673020");
+extern const char sendSetClockDateTraceName[] __asm__("s_09673074");
+extern const char sendSetClockTimeTraceName[] __asm__("s_096730c4");
+extern const char sendSetClockSourceTraceName[] __asm__("s_09673114");
+extern const char sendSetBCDisplayDataTraceName[] __asm__("s_09673168");
+extern const char sendResetBCDisplayDataTraceName[] __asm__("s_096731bc");
+extern const char sendSetWarningVelocityDataTraceName[] __asm__("s_09673214");
+extern const char sendSetShiftUpIndicationTraceName[] __asm__("s_09673270");
+extern const char sendSetLanguageTraceName[] __asm__("s_096732c8");
+extern const char sendSetPressureUnitTraceName[] __asm__("s_09673318");
+extern const char sendSetVolumeUnitTraceName[] __asm__("s_0967336c");
+extern const char sendSetTemperatureUnitTraceName[] __asm__("s_096733c0");
+extern const char sendSetDistanceUnitTraceName[] __asm__("s_09673418");
+extern const char sendSetDistanceSpeedUnitTraceName[] __asm__("s_0967346c");
+extern const char sendSetConsumptionUnitTraceName[] __asm__("s_096734c4");
+extern const char sendSetClockFormatTraceName[] __asm__("s_0967351c");
+extern const char sendSetDateFormatTraceName[] __asm__("s_09673570");
+extern const char processStatusTraceName[] __asm__("s_096735c4");
+extern const char processStatusBordComputerAnzeigeTraceName[] __asm__("s_09673614");
+extern const char processStatusBordComputerResetTraceName[] __asm__("s_09673674");
+extern const char processStatusGeschwindigkeitsWarnungTraceName[] __asm__("s_096736d4");
+extern const char processStatusBordComputerEinheitenTraceName[] __asm__("s_09673738");
+extern const char processStatusDatumTraceName[] __asm__("s_0967379c");
+extern const char processStatusZeitTraceName[] __asm__("s_096737f0");
+extern const char processStatusUhrConfigTraceName[] __asm__("s_09673844");
+extern const char processStatusSIADatenTraceName[] __asm__("s_0967389c");
+extern const char processStatusOelstandTraceName[] __asm__("s_096738f4");
+
+CHBTraceInfo constructorTrace(constructorTraceName);
+CHBTraceInfo sendInspectionResetTrace(sendInspectionResetTraceName);
+CHBTraceInfo sendSetClockDateTrace(sendSetClockDateTraceName);
+CHBTraceInfo sendSetClockTimeTrace(sendSetClockTimeTraceName);
+CHBTraceInfo sendSetClockSourceTrace(sendSetClockSourceTraceName);
+CHBTraceInfo sendSetBCDisplayDataTrace(sendSetBCDisplayDataTraceName);
+CHBTraceInfo sendResetBCDisplayDataTrace(sendResetBCDisplayDataTraceName);
+CHBTraceInfo sendSetWarningVelocityDataTrace(sendSetWarningVelocityDataTraceName);
+CHBTraceInfo sendSetShiftUpIndicationTrace(sendSetShiftUpIndicationTraceName);
+CHBTraceInfo sendSetLanguageTrace(sendSetLanguageTraceName);
+CHBTraceInfo sendSetPressureUnitTrace(sendSetPressureUnitTraceName);
+CHBTraceInfo sendSetVolumeUnitTrace(sendSetVolumeUnitTraceName);
+CHBTraceInfo sendSetTemperatureUnitTrace(sendSetTemperatureUnitTraceName);
+CHBTraceInfo sendSetDistanceUnitTrace(sendSetDistanceUnitTraceName);
+CHBTraceInfo sendSetDistanceSpeedUnitTrace(sendSetDistanceSpeedUnitTraceName);
+CHBTraceInfo sendSetConsumptionUnitTrace(sendSetConsumptionUnitTraceName);
+CHBTraceInfo sendSetClockFormatTrace(sendSetClockFormatTraceName);
+CHBTraceInfo sendSetDateFormatTrace(sendSetDateFormatTraceName);
+CHBTraceInfo processStatusTrace(processStatusTraceName);
+CHBTraceInfo processStatusBordComputerAnzeigeTrace(processStatusBordComputerAnzeigeTraceName);
+CHBTraceInfo processStatusBordComputerResetTrace(processStatusBordComputerResetTraceName);
+CHBTraceInfo processStatusGeschwindigkeitsWarnungTrace(processStatusGeschwindigkeitsWarnungTraceName);
+CHBTraceInfo processStatusBordComputerEinheitenTrace(processStatusBordComputerEinheitenTraceName);
+CHBTraceInfo processStatusDatumTrace(processStatusDatumTraceName);
+CHBTraceInfo processStatusZeitTrace(processStatusZeitTraceName);
+CHBTraceInfo processStatusUhrConfigTrace(processStatusUhrConfigTraceName);
+CHBTraceInfo processStatusSIADatenTrace(processStatusSIADatenTraceName);
+CHBTraceInfo processStatusOelstandTrace(processStatusOelstandTraceName);

@@ -1,46 +1,19 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_loadPersistentCommand=0x0807b618 _GLOBAL__I_loadPersistentCommand=0x0807b5fc _Z41__static_initialization_and_destruction_0ii=0x0807b500 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN17CInterfaceVersionC1Ettt=0x08084d2c _ZN17CInterfaceVersionD1Ev=0x08084da2 interfaceVersion=0x09a6b4dc killPersistentCommand=0x09a6b4e4 loadPersistentCommand=0x09a6b51c storePersistentCommand=0x09a6b500 */
+#include "CHBTraceCommand.h"
+#include "CInterfaceVersion.h"
 
-struct CEvTime;
-class CRequestInfo;
-typedef void (*RequestHandler)();
+CHBTraceCommandHandler loadPersistentHandler __asm__("FUN_0807ad54");
+extern const char loadPersistentCommandName[] __asm__("s_093d568c");
+extern const char loadPersistentCommandHelp[] __asm__("s_093d56ac");
+CHBTraceCommandHandler storePersistentHandler __asm__("FUN_0807ad7c");
+extern const char storePersistentCommandName[] __asm__("s_093d56d4");
+extern const char storePersistentCommandHelp[] __asm__("s_093d56f4");
+CHBTraceCommandHandler killPersistentHandler __asm__("FUN_0807ada4");
+extern const char killPersistentCommandName[] __asm__("s_093d5718");
+extern const char killPersistentCommandHelp[] __asm__("s_093d5738");
 
-void requestInfoInit(CRequestInfo *info, RequestHandler handler, const char *name, const char *help) __asm__("FUN_0807c028");
-void constructVersion(CEvTime *version, int major, int minor, int patch) __asm__("FUN_08084d2c");
-void evTimeFini(CEvTime *time) __asm__("FUN_08084da2");
-void requestInfoFini(CRequestInfo *info) __asm__("FUN_0807c174");
-
-extern CRequestInfo requestInfoCHBTraceHelperLoadPersistent __asm__("d_09a6b51c");
-void handleCHBTraceHelperLoadPersistent() __asm__("FUN_0807ad54");
-extern const char nameCHBTraceHelperLoadPersistent[] __asm__("s_093d568c");
-extern const char helpCHBTraceHelperLoadPersistent[] __asm__("s_093d56ac");
-extern CRequestInfo requestInfoCHBTraceHelperStorePersistent __asm__("d_09a6b500");
-void handleCHBTraceHelperStorePersistent() __asm__("FUN_0807ad7c");
-extern const char nameCHBTraceHelperStorePersistent[] __asm__("s_093d56d4");
-extern const char helpCHBTraceHelperStorePersistent[] __asm__("s_093d56f4");
-extern CRequestInfo requestInfoCHBTraceHelperKillPersistent __asm__("d_09a6b4e4");
-void handleCHBTraceHelperKillPersistent() __asm__("FUN_0807ada4");
-extern const char nameCHBTraceHelperKillPersistent[] __asm__("s_093d5718");
-extern const char helpCHBTraceHelperKillPersistent[] __asm__("s_093d5738");
-extern CEvTime evTime __asm__("d_09a6b4dc");
-
-void staticInitHBTraceHelper(int initialize, int priority) __asm__("FUN_0807b500");
-
-void staticInitHBTraceHelper(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        requestInfoInit(&requestInfoCHBTraceHelperLoadPersistent, handleCHBTraceHelperLoadPersistent, nameCHBTraceHelperLoadPersistent, helpCHBTraceHelperLoadPersistent);
-    if (int now = priority == 0xffff && initialize == 1)
-        requestInfoInit(&requestInfoCHBTraceHelperStorePersistent, handleCHBTraceHelperStorePersistent, nameCHBTraceHelperStorePersistent, helpCHBTraceHelperStorePersistent);
-    if (int now = priority == 0xffff && initialize == 1)
-        requestInfoInit(&requestInfoCHBTraceHelperKillPersistent, handleCHBTraceHelperKillPersistent, nameCHBTraceHelperKillPersistent, helpCHBTraceHelperKillPersistent);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructVersion(&evTime, 1, 0, 0);
-    if (int now = priority == 0xffff && initialize == 0)
-        evTimeFini(&evTime);
-    if (int now = priority == 0xffff && initialize == 0)
-        requestInfoFini(&requestInfoCHBTraceHelperKillPersistent);
-    if (int now = priority == 0xffff && initialize == 0)
-        requestInfoFini(&requestInfoCHBTraceHelperStorePersistent);
-    if (int now = priority == 0xffff && initialize == 0)
-        requestInfoFini(&requestInfoCHBTraceHelperLoadPersistent);
-}
+CHBTraceCommand loadPersistentCommand(loadPersistentHandler, loadPersistentCommandName, loadPersistentCommandHelp);
+CHBTraceCommand storePersistentCommand(storePersistentHandler, storePersistentCommandName, storePersistentCommandHelp);
+CHBTraceCommand killPersistentCommand(killPersistentHandler, killPersistentCommandName, killPersistentCommandHelp);
+CInterfaceVersion interfaceVersion(1, 0, 0);

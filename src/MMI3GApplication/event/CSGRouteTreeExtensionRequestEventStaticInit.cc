@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSGRouteTreeExtensionRequestEvent=0x08180e6c _GLOBAL__I_typeOfCSGRouteTreeExtensionRequestEvent=0x08180e50 _Z41__static_initialization_and_destruction_0ii=0x08180db8 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSGRouteTreeExtensionRequestEvent=0x09a6dd80 typeOfCSGRouteTreeExtensionRequestEvent=0x09a6dd8c */
+#include "CHBEventType.h"
+
+extern const char nameOfCSGRouteTreeExtensionRequestEvent[] __asm__("s_09401b4c");
+CHBEventCreator createCSGRouteTreeExtensionRequestEvent __asm__("FUN_08180d80");
+
+CHBEventType typeOfCSGRouteTreeExtensionRequestEvent(nameOfCSGRouteTreeExtensionRequestEvent);
+CHBSerializationID idOfCSGRouteTreeExtensionRequestEvent(nameOfCSGRouteTreeExtensionRequestEvent, createCSGRouteTreeExtensionRequestEvent);

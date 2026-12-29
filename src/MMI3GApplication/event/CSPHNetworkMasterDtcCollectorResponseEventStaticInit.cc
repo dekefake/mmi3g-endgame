@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSPHNetworkMasterDtcCollectorResponseEvent=0x091969cc _GLOBAL__I_typeOfCSPHNetworkMasterDtcCollectorResponseEvent=0x091969b0 _Z41__static_initialization_and_destruction_0ii=0x09196918 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSPHNetworkMasterDtcCollectorResponseEvent=0x09d80e8c typeOfCSPHNetworkMasterDtcCollectorResponseEvent=0x09d80e98 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSPHNetworkMasterDtcCollectorResponseEvent[] __asm__("s_099d80ec");
+CHBEventCreator createCSPHNetworkMasterDtcCollectorResponseEvent __asm__("FUN_091968a0");
+
+CHBEventType typeOfCSPHNetworkMasterDtcCollectorResponseEvent(nameOfCSPHNetworkMasterDtcCollectorResponseEvent);
+CHBSerializationID idOfCSPHNetworkMasterDtcCollectorResponseEvent(nameOfCSPHNetworkMasterDtcCollectorResponseEvent, createCSPHNetworkMasterDtcCollectorResponseEvent);

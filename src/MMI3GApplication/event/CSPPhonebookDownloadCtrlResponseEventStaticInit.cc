@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSPPhonebookDownloadCtrlResponseEvent=0x091cc364 _GLOBAL__I_typeOfCSPPhonebookDownloadCtrlResponseEvent=0x091cc348 _Z41__static_initialization_and_destruction_0ii=0x091cc2b0 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSPPhonebookDownloadCtrlResponseEvent=0x09d81540 typeOfCSPPhonebookDownloadCtrlResponseEvent=0x09d8154c */
+#include "CHBEventType.h"
+
+extern const char nameOfCSPPhonebookDownloadCtrlResponseEvent[] __asm__("s_099db6f0");
+CHBEventCreator createCSPPhonebookDownloadCtrlResponseEvent __asm__("FUN_091cc238");
+
+CHBEventType typeOfCSPPhonebookDownloadCtrlResponseEvent(nameOfCSPPhonebookDownloadCtrlResponseEvent);
+CHBSerializationID idOfCSPPhonebookDownloadCtrlResponseEvent(nameOfCSPPhonebookDownloadCtrlResponseEvent, createCSPPhonebookDownloadCtrlResponseEvent);

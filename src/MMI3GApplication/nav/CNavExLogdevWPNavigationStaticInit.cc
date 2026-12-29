@@ -1,0 +1,27 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_requestWP_TrackpointDataGetTrace=0x08e282d4 _GLOBAL__I_requestWP_TrackpointDataGetTrace=0x08e282b8 _Z41__static_initialization_and_destruction_0ii=0x08e280ac _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 requestWP_AddTrackTrace=0x09d10b00 requestWP_AddWaypointTrace=0x09d10af4 requestWP_TrackpointDataCleanTrace=0x09d10b0c requestWP_TrackpointDataGetTrace=0x09d10b24 requestWP_TrackpointNavigationDataGetTrace=0x09d10b18 responseWP_TrackpointDataGetTrace=0x09d10ae8 responseWP_TrackpointGuidanceDataGetTrace=0x09d10ac4 responseWP_TrackpointLatestTrace=0x09d10ab8 responseWP_TrackpointNavigationDataGetTrace=0x09d10ad0 responseWP_WayPointCreateTrace=0x09d10adc responseWP_WaypointInfoTrace=0x09d10aac */
+#include "CHBTraceInfo.h"
+
+extern const char requestWP_TrackpointDataGetTraceName[] __asm__("s_09865460");
+extern const char requestWP_TrackpointNavigationDataGetTraceName[] __asm__("s_098654b0");
+extern const char requestWP_TrackpointDataCleanTraceName[] __asm__("s_09865508");
+extern const char requestWP_AddTrackTraceName[] __asm__("s_09865558");
+extern const char requestWP_AddWaypointTraceName[] __asm__("s_0986559c");
+extern const char responseWP_TrackpointDataGetTraceName[] __asm__("s_098655e4");
+extern const char responseWP_WayPointCreateTraceName[] __asm__("s_09865634");
+extern const char responseWP_TrackpointNavigationDataGetTraceName[] __asm__("s_09865680");
+extern const char responseWP_TrackpointGuidanceDataGetTraceName[] __asm__("s_098656d8");
+extern const char responseWP_TrackpointLatestTraceName[] __asm__("s_09865730");
+extern const char responseWP_WaypointInfoTraceName[] __asm__("s_09865780");
+
+CHBTraceInfo requestWP_TrackpointDataGetTrace(requestWP_TrackpointDataGetTraceName);
+CHBTraceInfo requestWP_TrackpointNavigationDataGetTrace(requestWP_TrackpointNavigationDataGetTraceName);
+CHBTraceInfo requestWP_TrackpointDataCleanTrace(requestWP_TrackpointDataCleanTraceName);
+CHBTraceInfo requestWP_AddTrackTrace(requestWP_AddTrackTraceName);
+CHBTraceInfo requestWP_AddWaypointTrace(requestWP_AddWaypointTraceName);
+CHBTraceInfo responseWP_TrackpointDataGetTrace(responseWP_TrackpointDataGetTraceName);
+CHBTraceInfo responseWP_WayPointCreateTrace(responseWP_WayPointCreateTraceName);
+CHBTraceInfo responseWP_TrackpointNavigationDataGetTrace(responseWP_TrackpointNavigationDataGetTraceName);
+CHBTraceInfo responseWP_TrackpointGuidanceDataGetTrace(responseWP_TrackpointGuidanceDataGetTraceName);
+CHBTraceInfo responseWP_TrackpointLatestTrace(responseWP_TrackpointLatestTraceName);
+CHBTraceInfo responseWP_WaypointInfoTrace(responseWP_WaypointInfoTraceName);

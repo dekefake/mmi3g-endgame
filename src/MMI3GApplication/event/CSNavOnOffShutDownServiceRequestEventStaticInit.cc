@@ -1,0 +1,9 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_typeOfCSNavOnOffShutDownServiceRequestEvent=0x08e45eb0 _GLOBAL__I_typeOfCSNavOnOffShutDownServiceRequestEvent=0x08e45e94 _Z41__static_initialization_and_destruction_0ii=0x08e45dfc _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN18CHBSerializationIDC1EPKcPFPvR14CHBInputStreamE=0x0807c900 _ZN18CHBSerializationIDD1Ev=0x0807c94c idOfCSNavOnOffShutDownServiceRequestEvent=0x09d1120c typeOfCSNavOnOffShutDownServiceRequestEvent=0x09d11218 */
+#include "CHBEventType.h"
+
+extern const char nameOfCSNavOnOffShutDownServiceRequestEvent[] __asm__("s_0986bdf4");
+CHBEventCreator createCSNavOnOffShutDownServiceRequestEvent __asm__("FUN_08e45dc4");
+
+CHBEventType typeOfCSNavOnOffShutDownServiceRequestEvent(nameOfCSNavOnOffShutDownServiceRequestEvent);
+CHBSerializationID idOfCSNavOnOffShutDownServiceRequestEvent(nameOfCSNavOnOffShutDownServiceRequestEvent, createCSNavOnOffShutDownServiceRequestEvent);

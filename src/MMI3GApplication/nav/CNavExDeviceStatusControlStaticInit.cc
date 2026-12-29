@@ -1,0 +1,33 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_setNav_UserInterfaceLanguageTrace=0x08e223c4 _GLOBAL__I_setNav_UserInterfaceLanguageTrace=0x08e223a8 _Z41__static_initialization_and_destruction_0ii=0x08e22128 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 requestNav_PreloadDatabaseTrace=0x09d10844 responseNav_AvailableCharacterSetsTrace=0x09d10808 responseNav_AvailableMetricSystemsTrace=0x09d107fc responseNav_DatabaseAvailableLanguagesTrace=0x09d10820 responseNav_DatabaseLanguageTrace=0x09d10814 responseNav_DateTimeTrace=0x09d107e4 responseNav_DiskInfoTrace=0x09d107f0 responseNav_UserInterfaceAvailableLanguagesTrace=0x09d10838 responseNav_UserInterfaceLanguageTrace=0x09d1082c responseNav_VersionInfoTrace=0x09d107d8 setNav_DatabaseLanguageTrace=0x09d10868 setNav_DateTimeTrace=0x09d1085c setNav_UserInterfaceLanguageTrace=0x09d10874 setNav_VersionInfoTrace=0x09d10850 */
+#include "CHBTraceInfo.h"
+
+extern const char setNav_UserInterfaceLanguageTraceName[] __asm__("s_09863138");
+extern const char setNav_DatabaseLanguageTraceName[] __asm__("s_09863188");
+extern const char setNav_DateTimeTraceName[] __asm__("s_098631d4");
+extern const char setNav_VersionInfoTraceName[] __asm__("s_09863218");
+extern const char requestNav_PreloadDatabaseTraceName[] __asm__("s_09863260");
+extern const char responseNav_UserInterfaceAvailableLanguagesTraceName[] __asm__("s_098632b0");
+extern const char responseNav_UserInterfaceLanguageTraceName[] __asm__("s_09863310");
+extern const char responseNav_DatabaseAvailableLanguagesTraceName[] __asm__("s_09863364");
+extern const char responseNav_DatabaseLanguageTraceName[] __asm__("s_098633c0");
+extern const char responseNav_AvailableCharacterSetsTraceName[] __asm__("s_09863410");
+extern const char responseNav_AvailableMetricSystemsTraceName[] __asm__("s_09863468");
+extern const char responseNav_DiskInfoTraceName[] __asm__("s_098634c0");
+extern const char responseNav_DateTimeTraceName[] __asm__("s_09863508");
+extern const char responseNav_VersionInfoTraceName[] __asm__("s_09863550");
+
+CHBTraceInfo setNav_UserInterfaceLanguageTrace(setNav_UserInterfaceLanguageTraceName);
+CHBTraceInfo setNav_DatabaseLanguageTrace(setNav_DatabaseLanguageTraceName);
+CHBTraceInfo setNav_DateTimeTrace(setNav_DateTimeTraceName);
+CHBTraceInfo setNav_VersionInfoTrace(setNav_VersionInfoTraceName);
+CHBTraceInfo requestNav_PreloadDatabaseTrace(requestNav_PreloadDatabaseTraceName);
+CHBTraceInfo responseNav_UserInterfaceAvailableLanguagesTrace(responseNav_UserInterfaceAvailableLanguagesTraceName);
+CHBTraceInfo responseNav_UserInterfaceLanguageTrace(responseNav_UserInterfaceLanguageTraceName);
+CHBTraceInfo responseNav_DatabaseAvailableLanguagesTrace(responseNav_DatabaseAvailableLanguagesTraceName);
+CHBTraceInfo responseNav_DatabaseLanguageTrace(responseNav_DatabaseLanguageTraceName);
+CHBTraceInfo responseNav_AvailableCharacterSetsTrace(responseNav_AvailableCharacterSetsTraceName);
+CHBTraceInfo responseNav_AvailableMetricSystemsTrace(responseNav_AvailableMetricSystemsTraceName);
+CHBTraceInfo responseNav_DiskInfoTrace(responseNav_DiskInfoTraceName);
+CHBTraceInfo responseNav_DateTimeTrace(responseNav_DateTimeTraceName);
+CHBTraceInfo responseNav_VersionInfoTrace(responseNav_VersionInfoTraceName);

@@ -1,315 +1,138 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-struct STraceInfo;
-struct STestCommand;
-struct STestParameter;
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_callbacksTrace=0x084c4454 _GLOBAL__I_callbacksTrace=0x084c4438 _Z41__static_initialization_and_destruction_0ii=0x084c3b74 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN24CHBTraceCommandParameterC1ER15CHBTraceCommandPKci=0x0807b720 _ZN24CHBTraceCommandParameterD1Ev=0x0807b794 acceptCommand=0x09cde5ac acceptCommand2=0x09cde510 callTransferCommand=0x09cde43c callbacksTrace=0x09cde7c8 cb_actionParameter=0x09cde6d0 cb_barrTypeParameter=0x09cde6c0 cb_call_idParameter=0x09cde63c cb_call_idParameter2=0x09cde458 cb_codeParameter=0x09cde718 cb_codeParameter2=0x09cde5e4 cb_codetypeParameter=0x09cde5f4 cb_indexParameter=0x09cde580 cb_maxCountParameter=0x09cde770 cb_modeParameter=0x09cde728 cb_numberParameter=0x09cde668 cb_passwParameter=0x09cde6b0 cb_roleParameter=0x09cde79c conferenceCommand=0x09cde4bc dialCommand=0x09cde678 getPINCountCommand=0x09cde5c8 handsfreeModeParameter=0x09cde410 hangupAllCommand=0x09cde620 hangupCommand=0x09cde64c holdCommand=0x09cde564 holdCommand2=0x09cde52c iNITPROXYCommand=0x09cde7ac memoryDialCommand=0x09cde590 readOperatorListAbortCommand=0x09cde754 readOperatorListCommand=0x09cde780 rejectCommand=0x09cde4f4 rejectCommand2=0x09cde4a0 replaceCommand=0x09cde484 resumeCommand=0x09cde548 sSCallBarringAbortCommand=0x09cde694 sSCallBarringCommand=0x09cde6e0 sSUnlockCommand=0x09cde604 selectCommand=0x09cde468 selectNetworkOperatorAbortCommand=0x09cde6fc selectNetworkOperatorCommand=0x09cde738 setHandsfreeCommand=0x09cde420 swapCommand=0x09cde4d8 */
+#include "CHBTraceInfo.h"
+#include "CHBTraceCommand.h"
 
-void initTraceInfo(STraceInfo *trace, const char *name) __asm__("FUN_080795a8");
-void initTestCommand(STestCommand *command, void (*callback)(), const char *name, const char *description) __asm__("FUN_0807c028");
-void initTestParameter(STestParameter *parameter, STestCommand *command, const char *name, int type) __asm__("FUN_0807b720");
-void destroyTestParameter(STestParameter *object) __asm__("FUN_0807b794");
-void destroyTestCommand(STestCommand *object) __asm__("FUN_0807c174");
-void destroyTraceInfo(STraceInfo *object) __asm__("FUN_08079644");
+extern const char callbacksTraceName[] __asm__("s_0953ab58");
+CHBTraceCommandHandler iNITPROXYHandler __asm__("FUN_084c2fa0");
+extern const char iNITPROXYCommandName[] __asm__("s_0953ab84");
+extern const char iNITPROXYCommandHelp[] __asm__("s_0953abb8");
+extern const char cb_roleName[] __asm__("s_0953ac10");
+CHBTraceCommandHandler readOperatorListHandler __asm__("FUN_084c2464");
+extern const char readOperatorListCommandName[] __asm__("s_0953ac18");
+extern const char readOperatorListCommandHelp[] __asm__("s_0953ac54");
+extern const char cb_maxCountName[] __asm__("s_0953ac68");
+CHBTraceCommandHandler readOperatorListAbortHandler __asm__("FUN_084c24f0");
+extern const char readOperatorListAbortCommandName[] __asm__("s_0953ac74");
+extern const char readOperatorListAbortCommandHelp[] __asm__("s_0953acb4");
+CHBTraceCommandHandler selectNetworkOperatorHandler __asm__("FUN_084c2554");
+extern const char selectNetworkOperatorCommandName[] __asm__("s_0953accc");
+extern const char selectNetworkOperatorCommandHelp[] __asm__("s_0953ad0c");
+extern const char cb_modeName[] __asm__("s_0953ad5c");
+extern const char cb_codeName[] __asm__("s_0953ad64");
+CHBTraceCommandHandler selectNetworkOperatorAbortHandler __asm__("FUN_084c2648");
+extern const char selectNetworkOperatorAbortCommandName[] __asm__("s_0953ad6c");
+extern const char selectNetworkOperatorAbortCommandHelp[] __asm__("s_0953adb0");
+CHBTraceCommandHandler sSCallBarringHandler __asm__("FUN_084c39ec");
+extern const char sSCallBarringCommandName[] __asm__("s_0953adcc");
+extern const char sSCallBarringCommandHelp[] __asm__("s_0953ae04");
+extern const char cb_actionName[] __asm__("s_0953ae8c");
+extern const char cb_barrTypeName[] __asm__("s_0953ae98");
+extern const char cb_passwName[] __asm__("s_0953aea4");
+CHBTraceCommandHandler sSCallBarringAbortHandler __asm__("FUN_084c26ac");
+extern const char sSCallBarringAbortCommandName[] __asm__("s_0953aeb0");
+extern const char sSCallBarringAbortCommandHelp[] __asm__("s_0953aeec");
+CHBTraceCommandHandler dialHandler __asm__("FUN_084c2710");
+extern const char dialCommandName[] __asm__("s_0953af00");
+extern const char dialCommandHelp[] __asm__("s_0953af30");
+extern const char cb_numberName[] __asm__("s_0953af3c");
+CHBTraceCommandHandler hangupHandler __asm__("FUN_084c27a4");
+extern const char hangupCommandName[] __asm__("s_0953af48");
+extern const char hangupCommandHelp[] __asm__("s_0953af78");
+extern const char cb_call_idName[] __asm__("s_0953af84");
+CHBTraceCommandHandler hangupAllHandler __asm__("FUN_084c2824");
+extern const char hangupAllCommandName[] __asm__("s_0953af90");
+extern const char hangupAllCommandHelp[] __asm__("s_0953afc4");
+CHBTraceCommandHandler sSUnlockHandler __asm__("FUN_084c2888");
+extern const char sSUnlockCommandName[] __asm__("s_0953afd8");
+extern const char sSUnlockCommandHelp[] __asm__("s_0953b00c");
+extern const char cb_codetypeName[] __asm__("s_0953b048");
+CHBTraceCommandHandler getPINCountHandler __asm__("FUN_084c2950");
+extern const char getPINCountCommandName[] __asm__("s_0953b054");
+extern const char getPINCountCommandHelp[] __asm__("s_0953b088");
+CHBTraceCommandHandler acceptHandler __asm__("FUN_084c29b4");
+extern const char acceptCommandName[] __asm__("s_0953b0c8");
+extern const char acceptCommandHelp[] __asm__("s_0953b0f8");
+CHBTraceCommandHandler memoryDialHandler __asm__("FUN_084c2a18");
+extern const char memoryDialCommandName[] __asm__("s_0953b114");
+extern const char memoryDialCommandHelp[] __asm__("s_0953b148");
+extern const char cb_indexName[] __asm__("s_0953b174");
+CHBTraceCommandHandler holdHandler __asm__("FUN_084c2aa4");
+extern const char holdCommandName[] __asm__("s_0953b180");
+extern const char holdCommandHelp[] __asm__("s_0953b1b0");
+CHBTraceCommandHandler resumeHandler __asm__("FUN_084c2b08");
+extern const char resumeCommandName[] __asm__("s_0953b1e8");
+extern const char resumeCommandHelp[] __asm__("s_0953b218");
+CHBTraceCommandHandler holdHandler2 __asm__("FUN_084c2b6c");
+extern const char holdCommandName2[] __asm__("s_0953b244");
+extern const char holdCommandHelp2[] __asm__("s_0953b274");
+CHBTraceCommandHandler acceptHandler2 __asm__("FUN_084c2bd0");
+extern const char acceptCommandName2[] __asm__("s_0953b29c");
+extern const char acceptCommandHelp2[] __asm__("s_0953b2d0");
+CHBTraceCommandHandler rejectHandler __asm__("FUN_084c2c34");
+extern const char rejectCommandName[] __asm__("s_0953b300");
+extern const char rejectCommandHelp[] __asm__("s_0953b334");
+CHBTraceCommandHandler swapHandler __asm__("FUN_084c2c98");
+extern const char swapCommandName[] __asm__("s_0953b364");
+extern const char swapCommandHelp[] __asm__("s_0953b398");
+CHBTraceCommandHandler conferenceHandler __asm__("FUN_084c2cfc");
+extern const char conferenceCommandName[] __asm__("s_0953b3d8");
+extern const char conferenceCommandHelp[] __asm__("s_0953b410");
+CHBTraceCommandHandler rejectHandler2 __asm__("FUN_084c2d60");
+extern const char rejectCommandName2[] __asm__("s_0953b428");
+extern const char rejectCommandHelp2[] __asm__("s_0953b45c");
+CHBTraceCommandHandler replaceHandler __asm__("FUN_084c2dc4");
+extern const char replaceCommandName[] __asm__("s_0953b46c");
+extern const char replaceCommandHelp[] __asm__("s_0953b4a0");
+CHBTraceCommandHandler selectHandler __asm__("FUN_084c2e28");
+extern const char selectCommandName[] __asm__("s_0953b4cc");
+extern const char selectCommandHelp[] __asm__("s_0953b500");
+CHBTraceCommandHandler callTransferHandler __asm__("FUN_084c2eb4");
+extern const char callTransferCommandName[] __asm__("s_0953b530");
+extern const char callTransferCommandHelp[] __asm__("s_0953b56c");
+CHBTraceCommandHandler setHandsfreeHandler __asm__("FUN_084c2f18");
+extern const char setHandsfreeCommandName[] __asm__("s_0953b59c");
+extern const char setHandsfreeCommandHelp[] __asm__("s_0953b5d4");
+extern const char handsfreeModeName[] __asm__("s_0953b640");
 
-void callback1() __asm__("FUN_084c2fa0");
-void callback2() __asm__("FUN_084c2464");
-void callback3() __asm__("FUN_084c24f0");
-void callback4() __asm__("FUN_084c2554");
-void callback5() __asm__("FUN_084c2648");
-void callback6() __asm__("FUN_084c39ec");
-void callback7() __asm__("FUN_084c26ac");
-void callback8() __asm__("FUN_084c2710");
-void callback9() __asm__("FUN_084c27a4");
-void callback10() __asm__("FUN_084c2824");
-void callback11() __asm__("FUN_084c2888");
-void callback12() __asm__("FUN_084c2950");
-void callback13() __asm__("FUN_084c29b4");
-void callback14() __asm__("FUN_084c2a18");
-void callback15() __asm__("FUN_084c2aa4");
-void callback16() __asm__("FUN_084c2b08");
-void callback17() __asm__("FUN_084c2b6c");
-void callback18() __asm__("FUN_084c2bd0");
-void callback19() __asm__("FUN_084c2c34");
-void callback20() __asm__("FUN_084c2c98");
-void callback21() __asm__("FUN_084c2cfc");
-void callback22() __asm__("FUN_084c2d60");
-void callback23() __asm__("FUN_084c2dc4");
-void callback24() __asm__("FUN_084c2e28");
-void callback25() __asm__("FUN_084c2eb4");
-void callback26() __asm__("FUN_084c2f18");
-
-extern STraceInfo trace1 __asm__("d_09cde7c8");
-extern const char s_0953ab58[] __asm__("s_0953ab58");
-extern STestCommand command1 __asm__("d_09cde7ac");
-extern const char s_0953ab84[] __asm__("s_0953ab84");
-extern const char s_0953abb8[] __asm__("s_0953abb8");
-extern STestParameter parameter1 __asm__("d_09cde79c");
-extern const char s_0953ac10[] __asm__("s_0953ac10");
-extern STestCommand command2 __asm__("d_09cde780");
-extern const char s_0953ac18[] __asm__("s_0953ac18");
-extern const char s_0953ac54[] __asm__("s_0953ac54");
-extern STestParameter parameter2 __asm__("d_09cde770");
-extern const char s_0953ac68[] __asm__("s_0953ac68");
-extern STestCommand command3 __asm__("d_09cde754");
-extern const char s_0953ac74[] __asm__("s_0953ac74");
-extern const char s_0953acb4[] __asm__("s_0953acb4");
-extern STestCommand command4 __asm__("d_09cde738");
-extern const char s_0953accc[] __asm__("s_0953accc");
-extern const char s_0953ad0c[] __asm__("s_0953ad0c");
-extern STestParameter parameter3 __asm__("d_09cde728");
-extern const char s_0953ad5c[] __asm__("s_0953ad5c");
-extern STestParameter parameter4 __asm__("d_09cde718");
-extern const char s_0953ad64[] __asm__("s_0953ad64");
-extern STestCommand command5 __asm__("d_09cde6fc");
-extern const char s_0953ad6c[] __asm__("s_0953ad6c");
-extern const char s_0953adb0[] __asm__("s_0953adb0");
-extern STestCommand command6 __asm__("d_09cde6e0");
-extern const char s_0953adcc[] __asm__("s_0953adcc");
-extern const char s_0953ae04[] __asm__("s_0953ae04");
-extern STestParameter parameter5 __asm__("d_09cde6d0");
-extern const char s_0953ae8c[] __asm__("s_0953ae8c");
-extern STestParameter parameter6 __asm__("d_09cde6c0");
-extern const char s_0953ae98[] __asm__("s_0953ae98");
-extern STestParameter parameter7 __asm__("d_09cde6b0");
-extern const char s_0953aea4[] __asm__("s_0953aea4");
-extern STestCommand command7 __asm__("d_09cde694");
-extern const char s_0953aeb0[] __asm__("s_0953aeb0");
-extern const char s_0953aeec[] __asm__("s_0953aeec");
-extern STestCommand command8 __asm__("d_09cde678");
-extern const char s_0953af00[] __asm__("s_0953af00");
-extern const char s_0953af30[] __asm__("s_0953af30");
-extern STestParameter parameter8 __asm__("d_09cde668");
-extern const char s_0953af3c[] __asm__("s_0953af3c");
-extern STestCommand command9 __asm__("d_09cde64c");
-extern const char s_0953af48[] __asm__("s_0953af48");
-extern const char s_0953af78[] __asm__("s_0953af78");
-extern STestParameter parameter9 __asm__("d_09cde63c");
-extern const char s_0953af84[] __asm__("s_0953af84");
-extern STestCommand command10 __asm__("d_09cde620");
-extern const char s_0953af90[] __asm__("s_0953af90");
-extern const char s_0953afc4[] __asm__("s_0953afc4");
-extern STestCommand command11 __asm__("d_09cde604");
-extern const char s_0953afd8[] __asm__("s_0953afd8");
-extern const char s_0953b00c[] __asm__("s_0953b00c");
-extern STestParameter parameter10 __asm__("d_09cde5f4");
-extern const char s_0953b048[] __asm__("s_0953b048");
-extern STestParameter parameter11 __asm__("d_09cde5e4");
-extern STestCommand command12 __asm__("d_09cde5c8");
-extern const char s_0953b054[] __asm__("s_0953b054");
-extern const char s_0953b088[] __asm__("s_0953b088");
-extern STestCommand command13 __asm__("d_09cde5ac");
-extern const char s_0953b0c8[] __asm__("s_0953b0c8");
-extern const char s_0953b0f8[] __asm__("s_0953b0f8");
-extern STestCommand command14 __asm__("d_09cde590");
-extern const char s_0953b114[] __asm__("s_0953b114");
-extern const char s_0953b148[] __asm__("s_0953b148");
-extern STestParameter parameter12 __asm__("d_09cde580");
-extern const char s_0953b174[] __asm__("s_0953b174");
-extern STestCommand command15 __asm__("d_09cde564");
-extern const char s_0953b180[] __asm__("s_0953b180");
-extern const char s_0953b1b0[] __asm__("s_0953b1b0");
-extern STestCommand command16 __asm__("d_09cde548");
-extern const char s_0953b1e8[] __asm__("s_0953b1e8");
-extern const char s_0953b218[] __asm__("s_0953b218");
-extern STestCommand command17 __asm__("d_09cde52c");
-extern const char s_0953b244[] __asm__("s_0953b244");
-extern const char s_0953b274[] __asm__("s_0953b274");
-extern STestCommand command18 __asm__("d_09cde510");
-extern const char s_0953b29c[] __asm__("s_0953b29c");
-extern const char s_0953b2d0[] __asm__("s_0953b2d0");
-extern STestCommand command19 __asm__("d_09cde4f4");
-extern const char s_0953b300[] __asm__("s_0953b300");
-extern const char s_0953b334[] __asm__("s_0953b334");
-extern STestCommand command20 __asm__("d_09cde4d8");
-extern const char s_0953b364[] __asm__("s_0953b364");
-extern const char s_0953b398[] __asm__("s_0953b398");
-extern STestCommand command21 __asm__("d_09cde4bc");
-extern const char s_0953b3d8[] __asm__("s_0953b3d8");
-extern const char s_0953b410[] __asm__("s_0953b410");
-extern STestCommand command22 __asm__("d_09cde4a0");
-extern const char s_0953b428[] __asm__("s_0953b428");
-extern const char s_0953b45c[] __asm__("s_0953b45c");
-extern STestCommand command23 __asm__("d_09cde484");
-extern const char s_0953b46c[] __asm__("s_0953b46c");
-extern const char s_0953b4a0[] __asm__("s_0953b4a0");
-extern STestCommand command24 __asm__("d_09cde468");
-extern const char s_0953b4cc[] __asm__("s_0953b4cc");
-extern const char s_0953b500[] __asm__("s_0953b500");
-extern STestParameter parameter13 __asm__("d_09cde458");
-extern STestCommand command25 __asm__("d_09cde43c");
-extern const char s_0953b530[] __asm__("s_0953b530");
-extern const char s_0953b56c[] __asm__("s_0953b56c");
-extern STestCommand command26 __asm__("d_09cde420");
-extern const char s_0953b59c[] __asm__("s_0953b59c");
-extern const char s_0953b5d4[] __asm__("s_0953b5d4");
-extern STestParameter parameter14 __asm__("d_09cde410");
-extern const char s_0953b640[] __asm__("s_0953b640");
-
-void initializePhoneCallbacks(int initialize, int priority) __asm__("FUN_084c3b74");
-
-void initializePhoneCallbacks(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace1, s_0953ab58);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command1, callback1, s_0953ab84, s_0953abb8);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter1, &command1, s_0953ac10, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command2, callback2, s_0953ac18, s_0953ac54);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter2, &command2, s_0953ac68, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command3, callback3, s_0953ac74, s_0953acb4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command4, callback4, s_0953accc, s_0953ad0c);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter3, &command4, s_0953ad5c, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter4, &command4, s_0953ad64, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command5, callback5, s_0953ad6c, s_0953adb0);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command6, callback6, s_0953adcc, s_0953ae04);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter5, &command6, s_0953ae8c, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter6, &command6, s_0953ae98, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter7, &command6, s_0953aea4, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command7, callback7, s_0953aeb0, s_0953aeec);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command8, callback8, s_0953af00, s_0953af30);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter8, &command8, s_0953af3c, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command9, callback9, s_0953af48, s_0953af78);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter9, &command9, s_0953af84, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command10, callback10, s_0953af90, s_0953afc4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command11, callback11, s_0953afd8, s_0953b00c);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter10, &command11, s_0953b048, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter11, &command11, s_0953ad64, 2);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command12, callback12, s_0953b054, s_0953b088);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command13, callback13, s_0953b0c8, s_0953b0f8);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command14, callback14, s_0953b114, s_0953b148);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter12, &command14, s_0953b174, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command15, callback15, s_0953b180, s_0953b1b0);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command16, callback16, s_0953b1e8, s_0953b218);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command17, callback17, s_0953b244, s_0953b274);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command18, callback18, s_0953b29c, s_0953b2d0);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command19, callback19, s_0953b300, s_0953b334);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command20, callback20, s_0953b364, s_0953b398);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command21, callback21, s_0953b3d8, s_0953b410);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command22, callback22, s_0953b428, s_0953b45c);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command23, callback23, s_0953b46c, s_0953b4a0);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command24, callback24, s_0953b4cc, s_0953b500);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter13, &command24, s_0953af84, 1);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command25, callback25, s_0953b530, s_0953b56c);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestCommand(&command26, callback26, s_0953b59c, s_0953b5d4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTestParameter(&parameter14, &command26, s_0953b640, 1);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter14);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command26);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command25);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter13);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command24);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command23);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command22);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command21);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command20);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command19);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command18);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command17);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command16);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command15);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter12);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command14);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command13);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command12);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter11);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter10);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command11);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command10);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter9);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command9);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter8);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command8);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command7);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter7);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter6);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter5);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command6);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command5);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter4);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter3);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command4);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command3);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestParameter(&parameter1);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTestCommand(&command1);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace1);
-}
+CHBTraceInfo callbacksTrace(callbacksTraceName);
+CHBTraceCommand iNITPROXYCommand(iNITPROXYHandler, iNITPROXYCommandName, iNITPROXYCommandHelp);
+CHBTraceCommandParameter cb_roleParameter(iNITPROXYCommand, cb_roleName, 2);
+CHBTraceCommand readOperatorListCommand(readOperatorListHandler, readOperatorListCommandName, readOperatorListCommandHelp);
+CHBTraceCommandParameter cb_maxCountParameter(readOperatorListCommand, cb_maxCountName, 1);
+CHBTraceCommand readOperatorListAbortCommand(readOperatorListAbortHandler, readOperatorListAbortCommandName, readOperatorListAbortCommandHelp);
+CHBTraceCommand selectNetworkOperatorCommand(selectNetworkOperatorHandler, selectNetworkOperatorCommandName, selectNetworkOperatorCommandHelp);
+CHBTraceCommandParameter cb_modeParameter(selectNetworkOperatorCommand, cb_modeName, 1);
+CHBTraceCommandParameter cb_codeParameter(selectNetworkOperatorCommand, cb_codeName, 2);
+CHBTraceCommand selectNetworkOperatorAbortCommand(selectNetworkOperatorAbortHandler, selectNetworkOperatorAbortCommandName, selectNetworkOperatorAbortCommandHelp);
+CHBTraceCommand sSCallBarringCommand(sSCallBarringHandler, sSCallBarringCommandName, sSCallBarringCommandHelp);
+CHBTraceCommandParameter cb_actionParameter(sSCallBarringCommand, cb_actionName, 1);
+CHBTraceCommandParameter cb_barrTypeParameter(sSCallBarringCommand, cb_barrTypeName, 1);
+CHBTraceCommandParameter cb_passwParameter(sSCallBarringCommand, cb_passwName, 2);
+CHBTraceCommand sSCallBarringAbortCommand(sSCallBarringAbortHandler, sSCallBarringAbortCommandName, sSCallBarringAbortCommandHelp);
+CHBTraceCommand dialCommand(dialHandler, dialCommandName, dialCommandHelp);
+CHBTraceCommandParameter cb_numberParameter(dialCommand, cb_numberName, 2);
+CHBTraceCommand hangupCommand(hangupHandler, hangupCommandName, hangupCommandHelp);
+CHBTraceCommandParameter cb_call_idParameter(hangupCommand, cb_call_idName, 1);
+CHBTraceCommand hangupAllCommand(hangupAllHandler, hangupAllCommandName, hangupAllCommandHelp);
+CHBTraceCommand sSUnlockCommand(sSUnlockHandler, sSUnlockCommandName, sSUnlockCommandHelp);
+CHBTraceCommandParameter cb_codetypeParameter(sSUnlockCommand, cb_codetypeName, 1);
+CHBTraceCommandParameter cb_codeParameter2(sSUnlockCommand, cb_codeName, 2);
+CHBTraceCommand getPINCountCommand(getPINCountHandler, getPINCountCommandName, getPINCountCommandHelp);
+CHBTraceCommand acceptCommand(acceptHandler, acceptCommandName, acceptCommandHelp);
+CHBTraceCommand memoryDialCommand(memoryDialHandler, memoryDialCommandName, memoryDialCommandHelp);
+CHBTraceCommandParameter cb_indexParameter(memoryDialCommand, cb_indexName, 1);
+CHBTraceCommand holdCommand(holdHandler, holdCommandName, holdCommandHelp);
+CHBTraceCommand resumeCommand(resumeHandler, resumeCommandName, resumeCommandHelp);
+CHBTraceCommand holdCommand2(holdHandler2, holdCommandName2, holdCommandHelp2);
+CHBTraceCommand acceptCommand2(acceptHandler2, acceptCommandName2, acceptCommandHelp2);
+CHBTraceCommand rejectCommand(rejectHandler, rejectCommandName, rejectCommandHelp);
+CHBTraceCommand swapCommand(swapHandler, swapCommandName, swapCommandHelp);
+CHBTraceCommand conferenceCommand(conferenceHandler, conferenceCommandName, conferenceCommandHelp);
+CHBTraceCommand rejectCommand2(rejectHandler2, rejectCommandName2, rejectCommandHelp2);
+CHBTraceCommand replaceCommand(replaceHandler, replaceCommandName, replaceCommandHelp);
+CHBTraceCommand selectCommand(selectHandler, selectCommandName, selectCommandHelp);
+CHBTraceCommandParameter cb_call_idParameter2(selectCommand, cb_call_idName, 1);
+CHBTraceCommand callTransferCommand(callTransferHandler, callTransferCommandName, callTransferCommandHelp);
+CHBTraceCommand setHandsfreeCommand(setHandsfreeHandler, setHandsfreeCommandName, setHandsfreeCommandHelp);
+CHBTraceCommandParameter handsfreeModeParameter(setHandsfreeCommand, handsfreeModeName, 1);
