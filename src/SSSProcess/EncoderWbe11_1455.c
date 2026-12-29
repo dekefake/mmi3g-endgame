@@ -1,24 +1,18 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmres/gdmres.h"
 
 unsigned short gdmRes_emptyText[2] = { 0 };
 
-int FUN_080a6f78();
+struct GdmResValue *GdmRes_CreateEmpty(struct GdmRes *res) __asm__("FUN_080a7240");
 
-int EncoderWbe11_1455(int a0) __asm__("FUN_080a7240");
-
-int EncoderWbe11_1455(int a0)
+struct GdmResValue *GdmRes_CreateEmpty(struct GdmRes *res)
 {
-    int t1, t2, t4;
-    t1 = FUN_080a6f78(a0);
-    t2 = F(a0, 72, int);
-    if (F(a0, 72, int) != 0) {
-        t4 = 0;
-        return t4;
-    }
-    F(t1, 8, int) = t2;
-    F(t1, 4, int) = t2;
-    F(t1, 0, int) = (int)gdmRes_emptyText;
-    t4 = t1;
-    return t4;
+    struct GdmResValue *value = GdmRes_NewValue(res);
+
+    if (res->error != 0)
+        return 0;
+    value->type = 0;
+    value->len = 0;
+    value->u.str = gdmRes_emptyText;
+    return value;
 }

@@ -1,20 +1,12 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmres/gdmres.h"
 
-int FUN_080a7b6c();
-void FUN_080a7b6c_v() __asm__("FUN_080a7b6c");
+union GdmResSlot *GdmRes_PopSlots(struct GdmRes *res, int count) __asm__("FUN_080a7c74");
 
-int EncoderWbe11_1479(int a0, int a1) __asm__("FUN_080a7c74");
-
-int EncoderWbe11_1479(int a0, int a1)
+union GdmResSlot *GdmRes_PopSlots(struct GdmRes *res, int count)
 {
-    int t3, t5;
-    FUN_080a7b6c_v(a0, -a1);
-    if (F(a0, 72, int) != 0) {
-        t5 = 0;
-        return t5;
-    }
-    t3 = (F(a0, 76, int) + (F(a0, 80, int) << 2));
-    t5 = t3;
-    return t5;
+    GdmRes_MoveStack(res, -count);
+    if (res->error != 0)
+        return 0;
+    return res->stack + res->sp;
 }

@@ -1,18 +1,18 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "starrec/segment.h"
 
-void EncoderWbe11_1588(int a0, int a1, int a2, int a3) __asm__("FUN_080b265c");
+void seg_SetAdaptiveParams(struct Segmenter *seg, int f4, int f8, int f12) __asm__("FUN_080b265c");
 
-void EncoderWbe11_1588(int a0, int a1, int a2, int a3)
+void seg_SetAdaptiveParams(struct Segmenter *seg, int f4, int f8, int f12)
 {
-    F(a0, 24, int) = a3;
+    seg->f24 = f12;
 }
 
-void EncoderWbe11_1589(int a0, int a1, int a2, int a3) __asm__("FUN_080b266c");
+void seg_GetAdaptiveParams(struct Segmenter *seg, int *f4, int *f8, int *f12) __asm__("FUN_080b266c");
 
-void EncoderWbe11_1589(int a0, int a1, int a2, int a3)
+void seg_GetAdaptiveParams(struct Segmenter *seg, int *f4, int *f8, int *f12)
 {
-    F(a1, 0, int) = 0;
-    F(a2, 0, int) = 0;
-    F(a3, 0, int) = F(a0, 24, int);
+    *f4 = 0;
+    *f8 = 0;
+    *f12 = seg->f24;
 }

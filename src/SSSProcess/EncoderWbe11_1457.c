@@ -1,11 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmres/gdmres.h"
 
-void EncoderWbe11_1457(int a0) __asm__("FUN_080a72e4");
+void GdmRes_AddRef(struct GdmResValue *value) __asm__("FUN_080a72e4");
 
-void EncoderWbe11_1457(int a0)
+void GdmRes_AddRef(struct GdmResValue *value)
 {
-    if (a0 == 0)
+    if (value == 0)
         return;
-    F(a0, 12, int) = (F(a0, 12, int) + 1);
+    value->refs++;
 }

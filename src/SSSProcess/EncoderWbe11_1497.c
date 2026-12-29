@@ -1,11 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#define F(p, o, t) (*(t *)((char *)(p) + (o)))
+#include "gdmres/gdmres.h"
 
-int FUN_080a7110();
+struct GdmResValue *GdmRes_AllocArray(struct GdmRes *res, unsigned int n, int refs) __asm__("FUN_080a8028");
 
-void EncoderWbe11_1497(int a0, int a1, int a2) __asm__("FUN_080a8028");
-
-void EncoderWbe11_1497(int a0, int a1, int a2)
+struct GdmResValue *GdmRes_AllocArray(struct GdmRes *res, unsigned int n, int refs)
 {
-    FUN_080a7110(a0, a1, (a2 == 0));
+    return GdmRes_NewList(res, n, refs == 0);
 }
