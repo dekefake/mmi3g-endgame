@@ -3550,7 +3550,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   `volatile`: a `volatile T *b` parameter, with `a`'s field plain (io-media-nvidia `discplayer_volume.cc`).
 - **Infinite loop at `-O0`**: `while (1)` emits a `nop` after its label, `for (;;)` does not (dp_shutdown,
   discplayer_shutdown.cc).
-- **Lifting small GCC 3.4 `-Os` functions mechanically** (`tools/oslift.py`, SSSProcess): symbolic registers per
+- **Lifting small GCC 3.4 `-Os` functions mechanically** (`oslift.py`, SSSProcess; in the git history, last in ec0c795203): symbolic registers per
   basic block, one label per jump target and `if (c) goto L;` in address order, a variable per register that differs
   at a join (assigned on each incoming edge) and per register live into a loop header, match about one function in
   six up to 150 instructions without hand work. A constant set in a branch's delay slot and carried to the join is a
@@ -3606,7 +3606,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   later is a post-increment `*q = v++`; `add #8; mov.l @(4,rN)` is `*(int *)(x + 8 + 4)` on an `int` sum (a
   pointer-typed `x` folds both into `@(12,rN)`). `return c ? x : k;` writes the arms to a temp after the
   return-value slot (a constant arm through `r3`) and copies it over; `if (c) v = x; else v = k; return v;` puts
-  `v` among the locals. `tools/o0lift.py` does all of this but the `return c ? x : k` temp.
+  `v` among the locals.
 - **A byte loaded into a third register at 2.95 `-O0`** (`mov.b @r1,r3; mov r3,r2; mov r2,r1; add r3,r1` for a
   `short` table index): the source dereferences the array name, `isdigit(*ent->d_name)`; `ent->d_name[0]` loads into
   the address register (`mov.b @r2,r1; mov r1,r2; add r2,r1`, checkFreeMem).
@@ -5390,7 +5390,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   unit. `new` into a member with `hbAssertFailed(line, file)` on null is `m_x = new T; if (!m_x) ...` with a
   `throw()` `operator new`. Case bodies after a `braf` table are dumped as `.long` in `asm/seg0`: disassemble the
   firmware range instead.
-- **`tools/liftauto.py` on a whole binary**: run it on every remaining `FUN_` of a ndr-layout binary's asm tree
+- **`liftauto.py` on a whole binary** (in the git history, last in ec0c795203): run it on every remaining `FUN_` of a ndr-layout binary's asm tree
   (srv_drivehandler: 191 of 251 branch-free candidates). Its `calls.cc` and `calls_nosib.cc` compile each function in
   a separate chunk, so one file needs the alias names made unique per function (`V1_FUN_x_<fn>`, prototypes
   differ) and `cflags:` in place of `asmtree-cflags:`; decimal image addresses read better as `d_`/`FUN_` names.

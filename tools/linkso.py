@@ -287,8 +287,6 @@ def main():
     ap.add_argument("config")
     ap.add_argument("outdir")
     ap.add_argument("--objects", help="directory with <name>.o for the link description's objects")
-    ap.add_argument("--park", action="append", default=[], metavar="NAME:START:END",
-                    help="write <outdir>/park/NAME.s, the body at START-END for tools/splicefn.py")
     ap.add_argument("--from-image", action="store_true",
                     help="resolve the objects' other names from the firmware bytes under them and print them")
     args = ap.parse_args()
@@ -460,16 +458,6 @@ def main():
     for name, spans in objects:
         with open(os.path.join(args.outdir, "addsym-%s.txt" % name), "w") as f:
             f.write("".join(a + "\n" for a in sorted(set(addsyms.get(name, [])))))
-    if args.park:
-        os.makedirs(os.path.join(args.outdir, "park"), exist_ok=True)
-        back = {v: k for k, v in renames.items()}
-        oldslots = {k: back.get(v, v) for k, v in gotslots.items()}
-        for spec in args.park:
-            name, a, b = spec.split(":")
-            a, b = int(a, 16), int(b, 16)
-            pool, after = scan_pool(img, a, b, plt, oldslots)
-            with open(os.path.join(args.outdir, "park", name + ".s"), "w") as out:
-                emit_code(out, img, a, b, [], pool, after, exports, need)
     nrefs = 0
     late = dyn.strorder(late=True)
     for u, g in gaps.items():
