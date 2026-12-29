@@ -85,7 +85,8 @@ typedef struct {
     char unknown_f8[24];
     int *samples;
     int (*dequantize)();
-    char unknown_118[12];
+    char unknown_118[8];
+    int unknown_120;
     WmaTables *tables;
 } WmaCore;
 

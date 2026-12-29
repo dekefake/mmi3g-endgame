@@ -1,14 +1,3 @@
-char *wma_align(char *base, int size, int alignment)
-{
-    char *aligned = (char *)((int)(base + alignment) & -1 << 30 - _norm(alignment));
-
-    if (alignment < 4) {
-        return 0;
-    }
-    aligned[-1] = aligned - base;
-    return aligned;
-}
-
 unsigned wma_shift_right(unsigned value, int shift)
 {
     return value >> shift;

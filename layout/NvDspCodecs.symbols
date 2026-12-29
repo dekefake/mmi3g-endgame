@@ -190,6 +190,10 @@
 8074f288 set_revocation_list
 8074f300 next_content_block
 8074f5e4 verify_certificate
+8075046c fn_8075046c
+80750840 fn_80750840
+80751c6c wma_maximum
+80752174 fn_80752174
 80752e74 wma_dequantize_v1
 80753be0 wma_check_nonzero
 80753c54 wma_set_nonzero
@@ -245,6 +249,7 @@
 8075f810 wma_decode
 80760110 wma_shift_right
 8076011c wma_saturate
+8076014c wma_normalise_block
 80760dc0 wma_pack_stereo
 80760f60 wma_pack_mono
 80761080 wma_read_coefficients

@@ -223,6 +223,8 @@
 8074f3e4 5c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074f3e4 -o2 --symdebug:none
 8074f440 1a4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074f440 -o2 --symdebug:none
 8074f5e4 84 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_verify_certificate -o2 --symdebug:none
+80751c6c 94 src/NvDspCodecs/wma/wma_block.c .text:_wma_maximum 4.32 -o2 -ml3 -mt
+80752174 94 src/NvDspCodecs/wma/wma_buffers.c .text=_fn_80752174 4.32 -o2 -ml3 -mt
 80753be0 74 src/NvDspCodecs/wma/wma_core.c .text=_wma_check_nonzero 4.32 -o2 -ml3 -mt
 80753c54 7c src/NvDspCodecs/wma/wma_core.c .text=_wma_set_nonzero 4.32 -o2 -ml3 -mt
 80753cd0 b0 src/NvDspCodecs/wma/wma_core.c .text=_wma_band_gain 4.32 -o2 -ml3 -mt
@@ -230,7 +232,7 @@
 80753ea8 7c src/NvDspCodecs/wma/wma_core.c .text=_wma_first_subframe 4.32 -o2 -ml3 -mt
 807541f8 58 src/NvDspCodecs/wma/wma_channels.c .text:_wma_select_dequantizer 4.32 -o2 -ml3 -mt
 807545f0 c0 src/NvDspCodecs/wma/wma_init.c .text=_wma_start 4.32 -o2 -ml3 -mt
-807546b0 34 src/NvDspCodecs/wma/wma_math.c .text:_wma_align 4.32 -o2 -ml3 -mt
+807546b0 34 src/NvDspCodecs/wma/wma_buffers.c .text=_wma_align 4.32 -o2 -ml3 -mt
 8075492c b4 src/NvDspCodecs/wma/wma_channels.c .gap=_wma_next_offset 4.32 -o2 -ml3 -mt
 807549e0 54 src/NvDspCodecs/wma/wma_channels.c .text:_wma_pack_samples 4.32 -o2 -ml3 -mt
 80755440 6c src/NvDspCodecs/wma/wma_decoder.c .text:_wma_select_bit_reader 4.32 -o2 -ml3 -mt
@@ -274,6 +276,8 @@
 8075f760 b0 src/NvDspCodecs/wma/wma_init.c .text=_wma_tables_init 4.32 -o2 -ml3 -mt
 80760110 c src/NvDspCodecs/wma/wma_math.c .text:_wma_shift_right 4.32 -o2 -ml3 -mt
 8076011c 30 src/NvDspCodecs/wma/wma_math.c .text:_wma_saturate 4.32 -o2 -ml3 -mt
+8076014c 18c src/NvDspCodecs/wma/wma_block.c .text:_wma_normalise_block 4.32 -o2 -ml3 -mt
+80761560 dc src/NvDspCodecs/wma/wma_block.c .text:_wma_butterfly 4.32 -o2 -ml3 -mt
 80774440 ac src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_pin --symdebug:none -o3
 807744f0 e8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_capture_id --symdebug:none -o3
 807745d8 214 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_switch_sources --symdebug:none -o3
