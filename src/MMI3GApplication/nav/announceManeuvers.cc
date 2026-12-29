@@ -492,7 +492,7 @@ void announceManeuvers(int isQuiet)
             isFinished = true;
         }
         if (!isFinished) {
-        int isOther = 0;
+            int isOther = 0;
             switch (maneuvers.m_maneuver->m_phase) {
             case PHASE_NEW: {
                 int mode = FOLLOW_NONE;

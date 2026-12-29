@@ -942,12 +942,12 @@ int updateRoute()
                 }
                 scoutFailures = 0;
                 setOptimizerState(s_scoutStarted, 1);
-            if (scoutErrors <= 4)
-                setOffroadSymbol(s_scoutStarted, 0);
-        }
+                if (scoutErrors <= 4)
+                    setOffroadSymbol(s_scoutStarted, 0);
             }
         }
-        if (!isReady) {
+    }
+    if (!isReady) {
         if (optimizerState() == 1) {
             if (!isMultipleScout(activeScout()))
                 isTunnel = 1;
@@ -1048,7 +1048,7 @@ int updateRoute()
                 }
             }
         }
-        }
+    }
     if (isReady) {
 newRoute:
         if (hasTrace)

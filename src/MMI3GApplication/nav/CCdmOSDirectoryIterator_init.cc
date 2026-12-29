@@ -35,14 +35,14 @@ void CCdmOSDirectoryIterator::init(const char *path)
     m_directory = 0;
     m_entry = 0;
     if (length) {
-        if (strcmp(m_path + length - 1, separatorText) == 0)
-            goto initialized;
-        strcat(m_path, separatorText);
-        m_state = STATE_INITIALIZED;
+        if (strcmp(m_path + length - 1, separatorText) != 0) {
+            strcat(m_path, separatorText);
+            m_state = STATE_INITIALIZED;
+            return;
+        }
     } else {
         m_state = STATE_INVALID;
+        return;
     }
-    return;
-initialized:
     m_state = STATE_INITIALIZED;
 }

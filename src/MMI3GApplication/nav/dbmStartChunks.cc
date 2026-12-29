@@ -108,34 +108,37 @@ void findStartChunk(int isForced, int isTraced)
     int isUnknown = !NAV_BIT(flags, 1);
     if (isUnknown)
         clearPoint(&position);
+    bool isFound = false;
     if (NAV_BIT(flags, 0) && (!NAV_BIT(flags, 2) || isUnknown)) {
         chunk = categoryOfId((unsigned int)id >> 16);
         output = isTraced == 1 || startState.m_chunk != chunk ? &navInfo : 0;
         navTrace(*output, standortTwidFeNumText, id, chunk);
-        if (chunk >= 0)
-            goto found;
-        navTrace(xacTraceChannel, getFeNummerOfBlocknummerText, -1, 291);
+        if (chunk < 0)
+            navTrace(xacTraceChannel, getFeNummerOfBlocknummerText, -1, 291);
+        else
+            isFound = true;
     }
-    if (NAV_BIT(flags, 1)) {
-        initChunkList(&list);
-        chunk = findChunksOfPosition(position, &list, isRequired);
-        output = isTraced == 1 || !hasSameChunks(&list, &startState.m_chunks) ? &navInfo : 0;
-        navTrace(*output, standortKoordFeListText,
-            position.m_longitude, position.m_latitude, getChunkListText(&list, text, sizeof(text)));
-        navCoreLock();
-        startState.m_chunk = chunk;
-        startState.m_id = id;
-        startState.m_position = position;
-        startState.m_time = time;
-        copyChunkList(&startState.m_chunks, &list);
-        navCoreUnlock();
-        startChunkChanged(chunk);
-        return;
+    if (!isFound) {
+        if (NAV_BIT(flags, 1)) {
+            initChunkList(&list);
+            chunk = findChunksOfPosition(position, &list, isRequired);
+            output = isTraced == 1 || !hasSameChunks(&list, &startState.m_chunks) ? &navInfo : 0;
+            navTrace(*output, standortKoordFeListText,
+                position.m_longitude, position.m_latitude, getChunkListText(&list, text, sizeof(text)));
+            navCoreLock();
+            startState.m_chunk = chunk;
+            startState.m_id = id;
+            startState.m_position = position;
+            startState.m_time = time;
+            copyChunkList(&startState.m_chunks, &list);
+            navCoreUnlock();
+            startChunkChanged(chunk);
+            return;
+        }
+        chunk = -1;
+        output = isTraced == 1 || startState.m_chunk != -1 ? &navInfo : 0;
+        navTrace(*output, standortNotAvailableFeNumText, -1);
     }
-    chunk = -1;
-    output = isTraced == 1 || startState.m_chunk != -1 ? &navInfo : 0;
-    navTrace(*output, standortNotAvailableFeNumText, -1);
-found:
     navCoreLock();
     startState.m_chunk = chunk;
     startState.m_id = id;
