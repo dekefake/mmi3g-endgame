@@ -12550,6 +12550,12 @@ split src/MMI3GApplication/netfront/der_reader.c
 split src/MMI3GApplication/netfront/event_dispatch.c
 split src/MMI3GApplication/netfront/frame_measure.c
 split src/MMI3GApplication/netfront/url_caches.c
+split src/MMI3GApplication/netfront/box_images.c
+split src/MMI3GApplication/netfront/image_handles.c
+split src/MMI3GApplication/netfront/list_nodes.c
+split src/MMI3GApplication/netfront/request_state.c
+split src/MMI3GApplication/netfront/resource_info.c
+split src/MMI3GApplication/netfront/type_sniffer.c
 split src/MMI3GApplication/escrypt/sha_1.c
 split src/MMI3GApplication/escrypt/rsa.c
 split src/MMI3GApplication/escrypt/aes.c
