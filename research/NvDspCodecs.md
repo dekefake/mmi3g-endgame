@@ -28,14 +28,17 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 
 ## Which TI compiler
 
-No version tried matches yet. 6.0.7, 6.0.16 (2008), 6.0.31, 6.1.10, 6.1.23 and 7.4.24 were run; 5.1.x and 4.32 are still to be found.
+**nVidia's code: CGT 5.1.11 matches** (`cl6x -mv6400 -g --mem_model:data=far -mo`, no `-o`, at least for the functions tried). TI gives it out
+after a login and an export form, as `ti_cgt_c6000_5.1.11_setup_linux_x86.bin` (sha256
+`bbfc2ffe05c4f3da2ae5472678b8d87f190a278c91025a6840c88eabcb119fb6`).
 
-- CSL: 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image byte for byte. Its release note
-  gives CGT 4.32 or 5.1.0 with `-mo -al -k -qq -o3 -ml3`. The disc's C source, compiled with those flags by 6.0.7, 6.0.16, 6.0.31,
-  6.1.23 or 7.4.24, gives none of them.
-- nVidia's code (0x80778000-0x807c8000): part of it is `-mv6400 -g --mem_model:data=far -mo`, no `-o`. With 6.0.7, 6.0.16 and 6.0.31 the
-  functions at 0x807bca54 and 0x8078cd20 stay 6 of 27 and 5 of 28 words off in 78 C forms, and no other option comes closer.
-- The branch comes first in 65% of nVidia's execute packets that hold one other instruction or more, in 94% in the old CSL library, and in 15%
-  in our small 6.0.16 `-g` sample. That points to a compiler older than 6.0.7, probably 5.1.x (CCS 3.1), for nVidia's code too.
-- `rts6400.lib` 6.0.7, 6.0.16 and 6.0.31: the same 10 functions are in the image.
-- TI's sources and libraries are under TI's licence and stay out of the repo.
+- The functions at 0x807bca54 (27 words) and 0x8078cd20 (28 words) come out identical apart from the addresses the linker fills in. `if (c < n) n = c;`
+  matches where `if (n > c) n = c;` and `?:` do not: the operand order of a comparison shows in the code.
+- 6.0.7, 6.0.16, 6.0.31, 6.1.10, 6.1.23 and 7.4.24 do not match, in 78 C forms and with every option tried.
+- 39 functions of its `rts6400.lib` are in the image byte for byte, against 10 for 6.0.x. DSP/BIOS 5.33.05 has 12.
+
+**CSL needs an older one.** 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image. Its release note gives CGT
+4.32 or 5.1.0 with `-mo -al -k -qq -o3 -ml3`. 5.1.11 with those flags makes 70 of the library's 246 functions, and a search of the image
+finds none of those (it skips functions under 8 words). In `IRQ_disable` it takes the `.L` unit where the library has `.D`. The codec libraries prefer `.D` as well.
+
+TI's compiler, sources and libraries are under TI's licence and stay out of the repo.
