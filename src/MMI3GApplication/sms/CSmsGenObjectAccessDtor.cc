@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CHBListIiED1Ev=0x080728e0 _ZN14CSmsGenOAIfFSMD1Ev=0x08973de8 _ZN19CSmsGenObjectAccessD0Ev=0x0896c6fc _ZN31CSmsGenObjectAccessTertiaryBaseD2Ev=0x08fdb1a8 _ZN32CSmsGenObjectAccessSecondaryBaseD2Ev=0x08973b14 _ZTV19CSmsGenObjectAccess=0x096edf88 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN10CHBListIiED1Ev=0x080728e0 _ZN14CSmsGenOAIfFSMD1Ev=0x08973de8 _ZN19CSmsGenObjectAccessD0Ev=0x0896c6fc _ZN31CSmsGenObjectAccessTertiaryBaseD2Ev=0x08fdb1a8 _ZN32CSmsGenObjectAccessSecondaryBaseD2Ev=0x08973b14 _ZTV19CSmsGenObjectAccess=0x096edf88 _ZTV10CSmsResult=0x096f1850 _ZN10CSmsResultC1Ei=0x089727a4 _ZTV18CSmsMessageRequest=0x09931ff8 _ZN18CSmsMessageRequestC1Eiii=0x08f71ec0 _ZdlPv=0x0807e414 */
 #pragma interface
 class CSmsGenObjectAccessPrimaryBase {
 public:
@@ -228,4 +228,36 @@ CSmsGenObjectAccess::~CSmsGenObjectAccess()
 int CSmsGenObjectAccess::state() const
 {
     return m_state;
+}
+
+class CSmsIdHolder {
+public:
+    CSmsIdHolder(int id) : m_id(id) {}
+    int m_id;
+};
+
+class CSmsResult : public CSmsIdHolder {
+public:
+    CSmsResult(int id);
+    virtual ~CSmsResult();
+};
+
+class CSmsMessageRequest : public CSmsIdHolder {
+public:
+    CSmsMessageRequest(int id, int paramA, int paramB);
+    virtual ~CSmsMessageRequest();
+    int m_paramA;
+    int m_paramB;
+};
+
+CSmsResult::CSmsResult(int id)
+    : CSmsIdHolder(id)
+{
+}
+
+CSmsMessageRequest::CSmsMessageRequest(int id, int paramA, int paramB)
+    : CSmsIdHolder(id)
+    , m_paramA(paramA)
+    , m_paramB(paramB)
+{
 }
