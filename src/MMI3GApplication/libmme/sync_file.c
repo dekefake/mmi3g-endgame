@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O1 -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O1 */
 #include "mme_client.h"
 
 int mme_sync_file(mme_hdl_t *hdl, uint64_t msid, uint64_t fid, const char *path)

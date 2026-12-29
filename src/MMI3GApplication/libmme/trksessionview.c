@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O1 -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O1 */
 #include "mme_client.h"
 
 int mme_trksessionview_get_info(mme_hdl_t *hdl, int a, unsigned b, mme_trksessionview_info_t *info)

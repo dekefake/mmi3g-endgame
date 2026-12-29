@@ -1,4 +1,4 @@
-/* cflags: -gcc=2.95 -O1 -fno-delayed-branch */
+/* cflags: -gcc=2.95 -O1 */
 #include "mme_client.h"
 
 int mme_metadata_set(mme_hdl_t *hdl, uint64_t fid, mme_metadata_fields_t *fields, uint64_t flags)
