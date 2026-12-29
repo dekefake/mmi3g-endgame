@@ -7,16 +7,30 @@ import sys
 import tempfile
 
 
+def first_packet(lines):
+    head = []
+    for line in lines:
+        if line[:1] not in (" ", "\t", "|") or not line.strip() or line.lstrip().startswith((".", ";")):
+            continue
+        if head and not line.lstrip().startswith("||"):
+            break
+        head.append(line)
+    return head
+
+
 def gapped(text, sizes):
     found, size, missing = [], None, set(sizes)
-    for line in text.splitlines():
+    lines = text.splitlines()
+    for at, line in enumerate(lines):
         if line.startswith(";* FUNCTION NAME:"):
             size = None
         label = re.match(r"(\w+):", line)
         if label and label[1] in sizes:
             size = sizes[label[1]]
             missing.discard(label[1])
-            found += [line, "\t.space\t%d" % size]
+            found.append(line)
+            head = first_packet(lines[at + 1:])
+            found += head + ["\t.space\t%d" % (size - 4 * len(head))]
         elif size is None:
             found.append(line)
         else:
