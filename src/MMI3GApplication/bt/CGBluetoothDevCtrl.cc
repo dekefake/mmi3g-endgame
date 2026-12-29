@@ -745,103 +745,67 @@ void CGBluetoothDevCtrl::req6(const CBTDevice &a)
     }
 }
 
+#define VERIFY(condition, line) ((condition) || (hbAssertFailed(line, sourceFileDevCtrl), 0))
+
 void CGBluetoothDevCtrl::fwd27()
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgDevCtrlSink);
-    CGBluetoothDevNotifier *n = m_168;
-    if (n == 0) {
-        hbAssertFailed(891, sourceFileDevCtrl);
-        goto fail;
+    if (VERIFY(m_168, 891) && isActive()) {
+        proxy()->s53(m_168->m_8);
+    } else {
+        trace.error(msgDevCtrlSinkErr);
+        proxy()->notifyState(0x80000004);
     }
-    if (!isActive())
-        goto fail;
-    proxy()->s53(n->m_8);
-    goto done;
-fail:
-    trace.error(msgDevCtrlSinkErr);
-    proxy()->notifyState(0x80000004);
-done:;
 }
 
 void CGBluetoothDevCtrl::fwd28()
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgDevCtrl28A);
-    if (m_168 == 0) {
-        hbAssertFailed(1252, sourceFileDevCtrl);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-    {
+    if (VERIFY(m_168, 1252) && isActive()) {
         void *p = ctxMember3(m_160);
         ctxFn3(p);
         ctxRelease(p);
+    } else {
+        trace.error(msgDevCtrl28B);
+        proxy()->notifyState(0x80000011);
     }
-    goto done;
-fail:
-    trace.error(msgDevCtrl28B);
-    proxy()->notifyState(0x80000011);
-done:;
 }
 
 void CGBluetoothDevCtrl::fwd30(const CBTQuad &a, const CBTQuad &b)
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgDevCtrl30A, a.w0, a.w1, a.w3, a.w2, b.w0, b.w1, b.w3, b.w2);
-    CGBluetoothDevListener *l = m_164;
-    if (l == 0) {
-        hbAssertFailed(791, sourceFileDevCtrl);
-        goto fail;
+    if (VERIFY(m_164, 791) && isActive()) {
+        m_164->listen30(a, b);
+    } else {
+        trace.error(msgDevCtrl30B);
+        proxy()->notifyState(0xc0000006);
+        proxy()->notifyState(0xc0000005);
     }
-    if (!isActive())
-        goto fail;
-    l->listen30(a, b);
-    goto done;
-fail:
-    trace.error(msgDevCtrl30B);
-    proxy()->notifyState(0xc0000006);
-    proxy()->notifyState(0xc0000005);
-done:;
 }
 
 void CGBluetoothDevCtrl::fwd31(const int &a)
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgDevCtrl31A, reqName31(a));
-    if (m_160 == 0) {
-        hbAssertFailed(696, sourceFileDevCtrl);
-        goto fail;
+    if (VERIFY(m_160, 696) && VERIFY(m_168, 696) && isActive()) {
+        if (m_178) {
+            ctxFn6(ctxMember5(m_160));
+            ctxRelease(ctxMember5(m_160));
+        } else
+            trace.warning(msgDevCtrl31B);
+    } else {
+        trace.error(msgDevCtrl31C);
     }
-    if (m_168 == 0) {
-        hbAssertFailed(696, sourceFileDevCtrl);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-    if (m_178) {
-        ctxFn6(ctxMember5(m_160));
-        ctxRelease(ctxMember5(m_160));
-    } else
-        trace.warning(msgDevCtrl31B);
-    goto done;
-fail:
-    trace.error(msgDevCtrl31C);
-done:;
 }
 
 void CGBluetoothDevCtrl::fwd32(const CBTDevice &d)
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgDevCtrl32A, d.getAddress().c_str());
-    if (m_160 == 0) {
-        hbAssertFailed(1232, sourceFileDevCtrl);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-    {
+    if (VERIFY(m_160, 1232) && isActive()) {
         void *p = ctxMember6(m_160);
         {
             CBTHandle h = ((const CBTDeviceView &)d).handle();
@@ -849,25 +813,17 @@ void CGBluetoothDevCtrl::fwd32(const CBTDevice &d)
         }
         ctxFn7(ctxMember6(m_160));
         ctxRelease(ctxMember6(m_160));
+    } else {
+        trace.error(msgDevCtrl32B);
+        proxy()->notifyState(0x8000000f);
     }
-    goto done;
-fail:
-    trace.error(msgDevCtrl32B);
-    proxy()->notifyState(0x8000000f);
-done:;
 }
 
 void CGBluetoothDevCtrl::fwd33(const CBTDevice &d)
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgDevCtrl33A, d.getAddress().c_str());
-    if (m_160 == 0) {
-        hbAssertFailed(0x39e, sourceFileDevCtrl);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-    {
+    if (VERIFY(m_160, 926) && isActive()) {
         void *p = ctxMember33(m_160);
         {
             CBTHandle h = ((const CBTDeviceView &)d).handle();
@@ -875,25 +831,17 @@ void CGBluetoothDevCtrl::fwd33(const CBTDevice &d)
         }
         ctxFn33(ctxMember33(m_160));
         ctxRelease(ctxMember33(m_160));
+    } else {
+        trace.error(msgDevCtrl33B);
+        proxy()->notifyState(0x80000008);
     }
-    goto done;
-fail:
-    trace.error(msgDevCtrl33B);
-    proxy()->notifyState(0x80000008);
-done:;
 }
 
 void CGBluetoothDevCtrl::fwd34(const CBTDevice &d)
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgDevCtrl34A, d.getAddress().c_str());
-    if (m_160 == 0) {
-        hbAssertFailed(0x1db, sourceFileDevCtrl);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-    {
+    if (VERIFY(m_160, 475) && isActive()) {
         void *p = ctxMember34(m_160);
         {
             CBTHandle h = ((const CBTDeviceView &)d).handle();
@@ -902,25 +850,17 @@ void CGBluetoothDevCtrl::fwd34(const CBTDevice &d)
         ctxFn34(ctxMember34(m_160));
         ctxRelease(ctxMember34(m_160));
         *(CBTDevice *)((char *)this + 0x180) = d;
+    } else {
+        trace.error(msgDevCtrl34B);
+        proxy()->notifyState(0x80000009);
     }
-    goto done;
-fail:
-    trace.error(msgDevCtrl34B);
-    proxy()->notifyState(0x80000009);
-done:;
 }
 
 void CGBluetoothDevCtrl::fwd35(const CBTDevice &d, const int &b)
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgDevCtrl35A, d.getAddress().c_str(), b);
-    if (m_160 == 0) {
-        hbAssertFailed(645, sourceFileDevCtrl);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-    {
+    if (VERIFY(m_160, 645) && isActive()) {
         void *p = ctxMember35(m_160);
         {
             CBTHandle h = ((const CBTDeviceView &)d).handle();
@@ -929,25 +869,17 @@ void CGBluetoothDevCtrl::fwd35(const CBTDevice &d, const int &b)
         ctxCall35(ctxMember35(m_160), b);
         ctxFn35(ctxMember35(m_160));
         ctxRelease(ctxMember35(m_160));
+    } else {
+        trace.error(msgDevCtrl35B);
+        proxy()->notifyState(0x80000007);
     }
-    goto done;
-fail:
-    trace.error(msgDevCtrl35B);
-    proxy()->notifyState(0x80000007);
-done:;
 }
 
 void CGBluetoothDevCtrl::fwd36(const CBTDevice &d)
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgDevCtrl36A, d.getAddress().c_str());
-    if (m_160 == 0) {
-        hbAssertFailed(433, sourceFileDevCtrl);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-    {
+    if (VERIFY(m_160, 433) && isActive()) {
         {
             CHBString empty;
             ctxStr36(ctxMember36(m_160), empty);
@@ -961,34 +893,22 @@ void CGBluetoothDevCtrl::fwd36(const CBTDevice &d)
         ctxSet36b(ctxMember36(m_160), 0);
         ctxFn36(ctxMember36(m_160));
         ctxRelease(ctxMember36(m_160));
+    } else {
+        trace.error(msgDevCtrl36B);
+        proxy()->notifyState(0x80000002);
     }
-    goto done;
-fail:
-    trace.error(msgDevCtrl36B);
-    proxy()->notifyState(0x80000002);
-done:;
+}
+
+static inline bool isKind(int kind)
+{
+    return *(const int *)(devKindBlob + 17) == kind;
 }
 
 void CGBluetoothDevCtrl::fwd37(const CBTDevice &d, const CHBString &b)
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgDevCtrl37A, d.getAddress().c_str(), b.c_str());
-    if (m_160 == 0) {
-        hbAssertFailed(947, sourceFileDevCtrl);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-    int kind = ((const int *)&d)[1];
-    if (*(const int *)(devKindBlob + 17) != kind) {
-        hbAssertFailed(947, sourceFileDevCtrl);
-        goto fail;
-    }
-    if (b.isEmpty()) {
-        hbAssertFailed(947, sourceFileDevCtrl);
-        goto fail;
-    }
-    {
+    if (VERIFY(m_160, 947) && isActive() && VERIFY(isKind(((const int *)&d)[1]), 947) && VERIFY(!b.isEmpty(), 947)) {
         void *p = ctxMember37(m_160);
         {
             CBTHandle h = ((const CBTDeviceView &)d).handle();
@@ -997,25 +917,17 @@ void CGBluetoothDevCtrl::fwd37(const CBTDevice &d, const CHBString &b)
         ctxCall37(ctxMember37(m_160), b);
         ctxFn37(ctxMember37(m_160));
         ctxRelease(ctxMember37(m_160));
+    } else {
+        trace.error(msgDevCtrl37B);
+        proxy()->notifyState(0x8000000a);
     }
-    goto done;
-fail:
-    trace.error(msgDevCtrl37B);
-    proxy()->notifyState(0x8000000a);
-done:;
 }
 
 void CGBluetoothDevCtrl::fwd38(const CBTDevice &d, const CHBString &b, const int &c)
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgDevCtrl38A, d.getAddress().c_str(), b.c_str(), c);
-    if (m_160 == 0) {
-        hbAssertFailed(392, sourceFileDevCtrl);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-    {
+    if (VERIFY(m_160, 392) && isActive()) {
         ctxStr36(ctxMember36(m_160), b);
         void *p = ctxMember36(m_160);
         {
@@ -1026,12 +938,10 @@ void CGBluetoothDevCtrl::fwd38(const CBTDevice &d, const CHBString &b, const int
         ctxSet36b(ctxMember36(m_160), c);
         ctxFn36(ctxMember36(m_160));
         ctxRelease(ctxMember36(m_160));
+    } else {
+        trace.error(msgDevCtrl38B);
+        proxy()->notifyState(0x80000002);
     }
-    goto done;
-fail:
-    trace.error(msgDevCtrl38B);
-    proxy()->notifyState(0x80000002);
-done:;
 }
 
 extern const char msgReq7A[] __asm__("s_099395f8");
@@ -1047,25 +957,17 @@ void CGBluetoothDevCtrl::req7(const unsigned char &max, const unsigned short &ti
     CHBTrace trace(&traceDevCtrl);
     short secs = (short)((((int)time * 1000 >> 7) + 5) / 10);
     trace.info(msgReq7A, max, time, secs);
-    if (m_160 == 0 || m_168 == 0 || m_15c == 0) {
-        hbAssertFailed(669, sourceFileDevCtrl);
-        goto fail;
+    if (VERIFY(m_160 && m_168 && m_15c, 669) && isActive() && !m_178) {
+        ctxApply7(ctxMember7(m_160), (short)(secs << 7));
+        ctxApply7b(ctxMember7(m_160), max);
+        ctxFn7b(ctxMember7(m_160));
+        ctxRelease(ctxMember7(m_160));
+        m_178 = 1;
+        ctxStartInquiry(m_15c);
+    } else {
+        trace.error(msgReq7B, m_178);
+        proxy()->notifyState(0x80000001);
     }
-    if (!isActive())
-        goto fail;
-    if (m_178)
-        goto fail;
-    ctxApply7(ctxMember7(m_160), (short)(secs << 7));
-    ctxApply7b(ctxMember7(m_160), max);
-    ctxFn7b(ctxMember7(m_160));
-    ctxRelease(ctxMember7(m_160));
-    m_178 = 1;
-    ctxStartInquiry(m_15c);
-    goto done;
-fail:
-    trace.error(msgReq7B, m_178);
-    proxy()->notifyState(0x80000001);
-done:;
 }
 
 extern const char msgDevCtrl40A[] __asm__("s_09939160");
@@ -1078,13 +980,7 @@ void CGBluetoothDevCtrl::fwd40()
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgDevCtrl40A);
-    if (m_160 == 0) {
-        hbAssertFailed(455, sourceFileDevCtrl);
-        goto fail;
-    }
-    if (!isActive())
-        goto fail;
-    {
+    if (VERIFY(m_160, 455) && isActive()) {
         void *p = ctxMember36(m_160);
         register int ok __asm__("r8") = 0;
         if (ctxFn40(p)) {
@@ -1093,12 +989,10 @@ void CGBluetoothDevCtrl::fwd40()
         }
         if (!ok)
             hbCheckFailed(459, sourceFileDevCtrl, msgDevCtrl40B);
+    } else {
+        trace.error(msgDevCtrl40C);
+        proxy()->notifyState(23);
     }
-    goto done;
-fail:
-    trace.error(msgDevCtrl40C);
-    proxy()->notifyState(23);
-done:;
 }
 
 extern const char msgEnableBt[] __asm__("s_09939bf8");
@@ -1114,45 +1008,37 @@ void CGBluetoothDevCtrl::requestEnableBluetooth(const int &switchOn)
 {
     CHBTrace trace(&traceDevCtrl);
     trace.info(msgEnableBt, switchOn);
-    if (m_164 == 0) {
-        hbAssertFailed(0x33a, sourceFileDevCtrl);
-        goto fail;
-    }
-    if (m_16c == 0)
-        goto fail;
-    if (m_174) {
-        trace.warning(msgEnableBtBusy);
-        proxy()->notifyState(0x80000006);
-        goto done;
-    }
-    if (switchOn) {
-        if (proxy()->mode() == 2) {
-            trace.info(msgEnableBtOn);
-            m_174 = 1;
-            m_164->enableBluetooth(switchOn);
-        } else if (proxy()->mode() == 1) {
-            trace.warning(msgEnableBtAlreadyOn);
+    if (VERIFY(m_164, 826) && m_16c) {
+        if (m_174) {
+            trace.warning(msgEnableBtBusy);
             proxy()->notifyState(0x80000006);
+        } else if (switchOn) {
+            if (proxy()->mode() == 2) {
+                trace.info(msgEnableBtOn);
+                m_174 = 1;
+                m_164->enableBluetooth(switchOn);
+            } else if (proxy()->mode() == 1) {
+                trace.warning(msgEnableBtAlreadyOn);
+                proxy()->notifyState(0x80000006);
+            } else {
+                trace.warning(msgEnableBtUnknown);
+                proxy()->notifyState(0x80000006);
+            }
         } else {
-            trace.warning(msgEnableBtUnknown);
-            proxy()->notifyState(0x80000006);
+            if (proxy()->mode() == 1) {
+                trace.info(msgEnableBtOff);
+                m_174 = 1;
+                m_164->enableBluetooth(switchOn);
+            } else if (proxy()->mode() == 2) {
+                trace.warning(msgEnableBtAlreadyOff);
+                proxy()->notifyState(0x80000006);
+            } else {
+                trace.warning(msgEnableBtUnknown);
+                proxy()->notifyState(0x80000006);
+            }
         }
     } else {
-        if (proxy()->mode() == 1) {
-            trace.info(msgEnableBtOff);
-            m_174 = 1;
-            m_164->enableBluetooth(switchOn);
-        } else if (proxy()->mode() == 2) {
-            trace.warning(msgEnableBtAlreadyOff);
-            proxy()->notifyState(0x80000006);
-        } else {
-            trace.warning(msgEnableBtUnknown);
-            proxy()->notifyState(0x80000006);
-        }
+        trace.error(msgEnableBtFailed);
+        proxy()->notifyState(0x80000006);
     }
-    goto done;
-fail:
-    trace.error(msgEnableBtFailed);
-    proxy()->notifyState(0x80000006);
-done:;
 }
