@@ -18390,3 +18390,15 @@ split src/MMI3GApplication/usb/usbVirtualAccessors.cc
 split src/MMI3GApplication/vcardexchange/vcardexchangeVirtualAccessors.cc
 split src/MMI3GApplication/video/videoVirtualAccessors.cc
 split src/MMI3GApplication/waveplayer/waveplayerVirtualAccessors.cc
+split src/MMI3GApplication/audio/audioStringConstructors.cc
+split src/MMI3GApplication/bt/btStringConstructors.cc
+split src/MMI3GApplication/dms/dmsStringConstructors.cc
+split src/MMI3GApplication/dsi/dsiStringConstructors.cc
+split src/MMI3GApplication/hb/hbStringConstructors.cc
+split src/MMI3GApplication/mme/mmeStringConstructors.cc
+split src/MMI3GApplication/nav/navStringConstructors.cc
+split src/MMI3GApplication/persistence/persistenceStringConstructors.cc
+split src/MMI3GApplication/sa/saStringConstructors.cc
+split src/MMI3GApplication/swdl/swdlStringConstructors.cc
+split src/MMI3GApplication/tuner/tunerStringConstructors.cc
+split src/MMI3GApplication/vcardexchange/vcardexchangeStringConstructors.cc
