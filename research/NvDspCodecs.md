@@ -130,6 +130,9 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   `4.32 -o2 -ml3`, some files `-ms2`. A run of `nop 1` up to 32 bytes marks a new source file.
 - An inlined add function schedules differently from `_sadd` written directly. The base address is the array element the source mentions first. A value
   cached in a local before a `while` keeps its counters in registers. Recheck a caller once its callee matches.
+- H.264: Baseline `4.32 -o2 -ml3 -mt -mi10`, Main `4.32 -o2 -ml3 -mt`. Exp-Golomb reads use a local `position` and `data`, `position` read after the marking `if`.
+  Fields reached by `mvk offset; add base` are two-element arrays accessed as `[0]`. Stores in a call's delay slots stand before the call. Conditions joined
+  with `&` and `|` avoid conditional loads. An empty gap function is inlined into its callers: give it a body.
 - A function next to one with a 32-byte aligned loop gets `|| nop 1` pads: it matches only with that neighbour in the file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
@@ -185,6 +188,9 @@ Words that differ of the function's length, best draft:
 | `mpeg2_alg_alloc`, `mpeg2_start_picture`, `mpeg2_decode_frame`, `mpeg2_init_buffers` | 59 of 66 (16 bytes less stack), 283 of 322, 135 of 151, 142 of 170 the same |
 | `mpeg2_video_picture_end`, `mpeg2_init_state`, `mpeg2_start_sequence`, `mpeg2_sequence_extension`, `mpeg2_picture_header`, `mpeg2_get_frame`, `mpeg2_start_input`, `mpeg2_picture_coding_extension`, `mpeg2_set_dual_prime_vectors`, `mpeg2_init_tables`, `mpeg2_buffer_records`, `mpeg2_update_quantiser_matrices` | store order, `a10`/`a11` swaps, reloads; the loop of the last one is unrolled four times in the image |
 | MPEG-2 0x80774060, 0x80774160, 0x80774320 | not in the tree; the second came closest with `-o0 -ml3` |
+| `h264bp_i_slice_data`, `h264bp_p_slice_data`, `h264bp_finish_picture`, `h264bp_end_of_picture` | 261 of 265 (order of two zero stores), 359 of 420, 120 of 128 (`a13` or `a11`), 127 of 182 the same |
+| `h264bp_decode_intra_mb`, `h264bp_decode_i_mbs`, `h264bp_dec_ref_pic_marking`, `h264bp_update_qp`, `h264bp_skip_mb` | 254 of 304, 201 of 273, 159 of 209, 79 of 104, 71 of 113 the same |
+| `h264bp_ref_list_reordering`, `h264bp_error`, 0x8098d8a0, 0x8098fda0, 0x80990000 | drafts outside the tree, 113 of 293 to 95 of 144 |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
 | WMV9 0x80708e44, 0x80724e80, 0x80725744, 0x8070d194, 0x8070d434, 0x809132a0, 0x809147e0, 0x80701c0c, 0x80719c70, 0x807197d8, 0x8072db68, 0x80719e08, 0x8072f4cc, 0x8072dd68, 0x8071a050, 0x8070b708, 0x8070c18c, 0x8070c384, 0x8070c3f0, 0x80719af4 | registers, order or size; retry with the right compiler |
