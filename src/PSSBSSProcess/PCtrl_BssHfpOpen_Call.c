@@ -30,7 +30,7 @@ int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysC
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int PCtrl_BssHfpError_fromStr(const char *s, void *out) __asm__("FUN_081495a4");
-int sPCtrl_BssHfpOpen_respDataDecompFunc(void *gcf, struct HfpOpen_resp *resp) __asm__("FUN_08143fc8");
+int sPCtrl_BssHfpOpen_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08143fc8");
 int PCtrl_BssHfpOpen_Call(struct PCtrl *p, int *pSvcHandle) __asm__("FUN_08143ed8");
 
 int PCtrl_BssHfpOpen_Call(struct PCtrl *p, int *pSvcHandle)
@@ -76,16 +76,17 @@ int PCtrl_BssHfpOpen_Call(struct PCtrl *p, int *pSvcHandle)
     return ret;
 }
 
-int sPCtrl_BssHfpOpen_respDataDecompFunc(void *gcf, struct HfpOpen_resp *resp)
+int sPCtrl_BssHfpOpen_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct HfpOpen_resp *resp = pData;
     const char *ident;
     int *handle = 0;
     int ret = 0;
 
     ident = 0;
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -105,7 +106,6 @@ int sPCtrl_BssHfpOpen_respDataDecompFunc(void *gcf, struct HfpOpen_resp *resp)
             "sPCtrl_BssHfpOpen_respDataDecompFunc(), function call GCFStruct_GetInteger(handle) failed.");
     } else {
         resp->handle = *handle;
-        asm volatile ("" : : "r" (busy));
-    }
+}
     return ret;
 }

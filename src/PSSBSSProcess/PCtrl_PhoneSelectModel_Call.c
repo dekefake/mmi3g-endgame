@@ -50,8 +50,8 @@ int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysC
 int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendIdentFV");
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_GetPhoneResultID(const char *s, int *out) __asm__("FUN_08149588");
-int sPCtrl_PhoneSelectModel_callDataComposeFunc(void *gcf, struct PhoneSelectModel_req *req) __asm__("FUN_08144c70");
-int sPCtrl_PhoneSelectModel_respDataDecompFunc(void *gcf, struct PhoneSelectModel_resp *resp) __asm__("FUN_08144d20");
+int sPCtrl_PhoneSelectModel_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_08144c70");
+int sPCtrl_PhoneSelectModel_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08144d20");
 int PCtrl_PhoneSelectModel_Call(struct PCtrl *p, struct PCtrl_inst *pInstData,
                                 struct PCtrl_PhoneModelData *pPhoneModelData) __asm__("FUN_08144aec");
 
@@ -109,13 +109,14 @@ int PCtrl_PhoneSelectModel_Call(struct PCtrl *p, struct PCtrl_inst *pInstData,
     return ret;
 }
 
-int sPCtrl_PhoneSelectModel_callDataComposeFunc(void *gcf, struct PhoneSelectModel_req *req)
+int sPCtrl_PhoneSelectModel_callDataComposeFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct PhoneSelectModel_req *req = pData;
     register int ret asm ("r10") = 0;
 
-    asm ("" : "=r" (busy));
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -134,19 +135,19 @@ int sPCtrl_PhoneSelectModel_callDataComposeFunc(void *gcf, struct PhoneSelectMod
         CDispatcher_SendError2Router(req->owner,
             "sPCtrl_PhoneSelectModel_callDataComposeFunc(), function call GCFStruct_AppendIntFV(version) failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }
 
-int sPCtrl_PhoneSelectModel_respDataDecompFunc(void *gcf, struct PhoneSelectModel_resp *resp)
+int sPCtrl_PhoneSelectModel_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct PhoneSelectModel_resp *resp = pData;
     const char *ident;
     int ret = 0;
 
     ident = 0;
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -161,6 +162,5 @@ int sPCtrl_PhoneSelectModel_respDataDecompFunc(void *gcf, struct PhoneSelectMode
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_PhoneSelectModel_respDataDecompFunc(), function call PCtrl_GetPhoneResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

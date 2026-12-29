@@ -16,16 +16,15 @@ int DaResult_fromStr(const char *s, int *out) __asm__("FUN_0805c634");
 int GCFStruct_GetNextFV4Name(void *fields, const char *name, void **fv) __asm__("GCFStruct_GetNextFV4Name");
 int GCFStrArray_AddGcfFvStringList(void *list, void *fv) __asm__("GCFStrArray_AddGcfFvStringList");
 
-int sPB_DAGetPhonebookInfo_respDataDecompFunc(struct PB_gcf *gcf, struct PB_infoResp *resp) __asm__("FUN_0805b8a8");
+int sPB_DAGetPhonebookInfo_respDataDecompFunc(struct PB_gcf *gcf, void *pData) __asm__("FUN_0805b8a8");
 
-int sPB_DAGetPhonebookInfo_respDataDecompFunc(struct PB_gcf *gcf, struct PB_infoResp *resp)
+int sPB_DAGetPhonebookInfo_respDataDecompFunc(struct PB_gcf *gcf, void *pData)
 {
+    struct PB_infoResp *resp = pData;
     int ret = 0;
-    int busy;
     const char *ident = 0;
     void *fv = 0;
 
-    asm ("" : "=r" (busy));
     if (resp == 0)
         ret = 2;
     else if (gcf == 0) {
@@ -51,6 +50,5 @@ int sPB_DAGetPhonebookInfo_respDataDecompFunc(struct PB_gcf *gcf, struct PB_info
                 "sPB_DAGetPhonebookInfo_respDataDecompFunc(), function call GCFStrArray_AddGcfFvStringList() failed.");
         }
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

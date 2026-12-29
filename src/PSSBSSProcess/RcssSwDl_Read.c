@@ -66,7 +66,7 @@ void RcssSwDl_Read(struct RemoteCtrl *rc)
             s = &rc->swdl;
             b = rc->rxBuf;
             f = rc->swdl.process;
-            __asm__ ("" : "=r" (k) : "0" (0x92ec));
+            k = 0x92ec;
             {
                 register int z __asm__("r0");
 

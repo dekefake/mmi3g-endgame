@@ -120,10 +120,10 @@ void GPhoneSms_UrcCpms(struct GPhoneSms *s, char **line, int *status)
             } while (*status == 1 && !done);
             while (*status == 1 && GPhoneParse_Char(line, status, '(') == 0 && **line != 0)
                 ++*line;
-            __asm__ ("" : : "r"(i2)); i2++;
+            i2++;
             done = 0;
         } while (i2 < 3);
-        __asm__ ("" : : "r"(s)); __asm__ ("" : : "r"(line)); __asm__ ("" : : "r"(line)); if (*status != 1)
+        if (*status != 1)
             s->err = 1;
     }
 }

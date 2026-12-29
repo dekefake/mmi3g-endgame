@@ -19,6 +19,5 @@ int pmd_activate(pmd_attr_t *pmd, unsigned flags)
 		return EAGAIN;
 	if (MsgSendPulse_r(ev->sigev_coid, pmd->event.sigev_priority, pmd->event.sigev_code, ev->sigev_value.sival_int) != EOK)
 		return EAGAIN;
-	__asm__ volatile ("" : : "r" (mode));
 	return EINPROGRESS;
 }

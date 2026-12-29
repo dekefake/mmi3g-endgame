@@ -37,7 +37,7 @@ int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFS
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_GetBssDunResultID(const char *s, int *out) __asm__("FUN_0814980c");
 int sPCtrl_BssDunGWDisconnect_callDataComposeFunc(void *gcf, struct DunGWDisconnect_req *req) __asm__("FUN_08148ab8");
-int sPCtrl_BssDunGWDisconnect_respDataDecompFunc(void *gcf, struct DunGWDisconnect_resp *resp) __asm__("FUN_08148b20");
+int sPCtrl_BssDunGWDisconnect_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08148b20");
 int PCtrl_BssDunGWDisconnect_Call(struct PCtrl *p, int *pHandle) __asm__("FUN_081489c8");
 
 int PCtrl_BssDunGWDisconnect_Call(struct PCtrl *p, int *pHandle)
@@ -99,15 +99,16 @@ int sPCtrl_BssDunGWDisconnect_callDataComposeFunc(void *gcf, struct DunGWDisconn
     return ret;
 }
 
-int sPCtrl_BssDunGWDisconnect_respDataDecompFunc(void *gcf, struct DunGWDisconnect_resp *resp)
+int sPCtrl_BssDunGWDisconnect_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct DunGWDisconnect_resp *resp = pData;
     const char *ident;
     int ret = 0;
 
     ident = 0;
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -122,6 +123,5 @@ int sPCtrl_BssDunGWDisconnect_respDataDecompFunc(void *gcf, struct DunGWDisconne
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_BssHfpOpen_respDataDecompFunc(), function call PCtrl_GetBssHfpResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

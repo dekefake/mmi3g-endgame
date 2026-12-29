@@ -17,7 +17,6 @@ int sVCardDyn_DAFlowControl_CallDataComposeFunc(void *pCallGCFStruct0, void *pDa
     int ret = 0;
     register int busy asm ("r11");
 
-    asm ("" : "=r" (busy));
     const char *str = 0;
 
     if (pReq == 0)

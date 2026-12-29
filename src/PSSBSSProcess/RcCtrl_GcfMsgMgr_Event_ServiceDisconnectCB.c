@@ -41,7 +41,6 @@ static int sRcCtrl_GetRcDataPtrByGapHandle(struct RcCtrl *rc, int gapHandle, str
 
     if (rc != 0) {
         register int a __asm__("r1"), b __asm__("r2");
-        __asm__ ("" : "=r" (a), "=r" (b));
         *ppRcData = 0;
         __asm__ ("" : "=r" (i) : "0" (0), "r" (a), "r" (b), "r" (rc->nRcData));
         for (; i < rc->nRcData; i++) {

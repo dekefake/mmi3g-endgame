@@ -28,7 +28,7 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const ch
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_GetSimServiceResultID(const char *s, int *out) __asm__("FUN_08149844");
-int sPCtrl_SIMServiceClose_respDataDecompFunc(void *gcf, struct SimServiceClose_resp *resp) __asm__("FUN_081466dc");
+int sPCtrl_SIMServiceClose_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_081466dc");
 int PCtrl_SimServiceClose_Call(struct PCtrl *p, void *pInstData) __asm__("FUN_081465f8");
 
 int PCtrl_SimServiceClose_Call(struct PCtrl *p, void *pInstData)
@@ -72,14 +72,15 @@ int PCtrl_SimServiceClose_Call(struct PCtrl *p, void *pInstData)
     return ret;
 }
 
-int sPCtrl_SIMServiceClose_respDataDecompFunc(void *gcf, struct SimServiceClose_resp *resp)
+int sPCtrl_SIMServiceClose_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct SimServiceClose_resp *resp = pData;
     int ret = 0;
-    int busy;
     const char *ident = 0;
 
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -94,6 +95,5 @@ int sPCtrl_SIMServiceClose_respDataDecompFunc(void *gcf, struct SimServiceClose_
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_SIMServiceClose_respDataDecompFunc(), function call PCtrl_GetSIMServiceResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

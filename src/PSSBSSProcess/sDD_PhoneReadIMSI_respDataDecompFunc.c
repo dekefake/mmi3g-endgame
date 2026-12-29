@@ -11,14 +11,12 @@ struct DDResp {
     int result;
 };
 
-int sDD_PhoneReadIMSI_respDataDecompFunc(void *pRespGCFStruct, struct DDResp *pResp) __asm__("FUN_08087914");
+int sDD_PhoneReadIMSI_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_08087914");
 
-int sDD_PhoneReadIMSI_respDataDecompFunc(void *pRespGCFStruct, struct DDResp *pResp)
+int sDD_PhoneReadIMSI_respDataDecompFunc(void *pRespGCFStruct, void *pData)
 {
+    struct DDResp *pResp = pData;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     const char *result = 0;
     const char *value = 0;
 
@@ -39,8 +37,8 @@ int sDD_PhoneReadIMSI_respDataDecompFunc(void *pRespGCFStruct, struct DDResp *pR
         CDispatcher_SendError2Router(pResp->owner,
             "sDD_PhoneReadIMSI_respDataDecompFunc(), function call DD_PhoneResultID() failed.");
     } else if (pResp->result == 1) {
-        if (({ int r_ = GCFStruct_GetString(pRespGCFStruct, "imsi",
-            &value); asm volatile ("" : : "r" (busy)); r_; }) != 0) {
+        if (GCFStruct_GetString(pRespGCFStruct, "imsi",
+            &value) != 0) {
             ret = 1;
             CDispatcher_SendError2Router(pResp->owner,
                 "sDD_PhoneReadIMSI_respDataDecompFunc(), function call GCFStruct_GetString(imsi) failed.");

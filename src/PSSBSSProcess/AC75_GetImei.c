@@ -40,13 +40,13 @@ void AC75_GetImei(struct AC75 *d, struct GPhoneReq *req)
     if (GPhoneSrv_GetSimState(d->srv) != 5)
         GPhoneSrv_Dispatch(d->srv, req, 3, 0);
     else if (GPhoneSrv_IsImeiValid(d->srv) != 0) {
-        struct GPhoneReq *r = &d->req;
         struct AC75Buf *resp;
+        struct GPhoneReq *r;
 
         imei = GPhoneSrv_GetImei(d->srv);
         StarRec_PAL_strncpy(d->req.arg.buf, imei, a->len);
-        { register int k __asm__ ("r10"); __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (r) : "r" (k)); }
         resp = &d->resp;
+        r = &d->req;
         resp->buf = r->arg.buf;
         resp->len = 0;
         if (StarRec_PAL_strcmp(imei, "") == 0)

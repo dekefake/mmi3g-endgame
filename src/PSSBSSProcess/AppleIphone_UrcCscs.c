@@ -35,7 +35,6 @@ void AppleIphone_UrcCscs(struct AppleIphone *h, char **line, int *status)
     int more;
     register int *model __asm__ ("r10");
 
-    __asm__ ("" : "+r" (sep));
     cs[0] = empty[0];
     memset(&cs[1], 0, 9);
     model = GPhoneSrv_GetModel(h->srv);

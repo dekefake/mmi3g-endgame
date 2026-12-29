@@ -18,17 +18,16 @@ int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __as
 int GCFStruct_GetString(void *gcf, const char *key, const char **value) __asm__("GCFStruct_GetString");
 int MCtrl_GetBssA2dpResultID(const char *s, int *out) __asm__("FUN_081fb850");
 int MCtrl_GetBssA2dpReasonID(const char *s, int *out) __asm__("FUN_081fb86c");
-int sMCtrl_BssA2dpStartAccept_callDataComposeFunc(void *gcf, struct A2dpStartAccept_req *req) __asm__("FUN_0822bfb0");
-int sMCtrl_BssA2dpStartAccept_respDataDecompFunc(void *gcf, struct A2dpStartAccept_resp *resp) __asm__("FUN_0822c040");
+int sMCtrl_BssA2dpStartAccept_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_0822bfb0");
+int sMCtrl_BssA2dpStartAccept_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_0822c040");
 
-int sMCtrl_BssA2dpStartAccept_callDataComposeFunc(void *gcf, struct A2dpStartAccept_req *req)
+int sMCtrl_BssA2dpStartAccept_callDataComposeFunc(void *gcf, void *pData)
 {
+    struct A2dpStartAccept_req *req = pData;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
-
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -43,19 +42,19 @@ int sMCtrl_BssA2dpStartAccept_callDataComposeFunc(void *gcf, struct A2dpStartAcc
         CDispatcher_SendError2Router(req->owner,
             "sMCtrl_BssA2dpAccept_callDataComposeFunc(), function call GCFStruct_AppendIntFV(audioConf) failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }
 
-int sMCtrl_BssA2dpStartAccept_respDataDecompFunc(void *gcf, struct A2dpStartAccept_resp *resp)
+int sMCtrl_BssA2dpStartAccept_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct A2dpStartAccept_resp *resp = pData;
     int ret = 0;
-    int busy;
     const char *ident = 0;
     const char *reason = 0;
 
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -78,6 +77,5 @@ int sMCtrl_BssA2dpStartAccept_respDataDecompFunc(void *gcf, struct A2dpStartAcce
         CDispatcher_SendError2Router(resp->owner,
             "sMCtrl_BssA2dpStartAccept_respDataDecompFunc(), function call MCtrl_GetBssA2dpReasonID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

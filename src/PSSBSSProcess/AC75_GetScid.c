@@ -40,13 +40,13 @@ void AC75_GetScid(struct AC75 *d, struct GPhoneReq *req)
     if (GPhoneSrv_GetState(d->srv) == 0 || GPhoneSrv_GetState(d->srv) == 9)
         GPhoneSrv_Dispatch(d->srv, req, 3, 0);
     else if (GPhoneSrv_IsScidValid(d->srv) != 0) {
-        struct GPhoneReq *r = &d->req;
         struct AC75Buf *resp;
+        struct GPhoneReq *r;
 
         scid = GPhoneSrv_GetScid(d->srv);
         StarRec_PAL_strncpy(d->req.arg.buf, scid, a->len);
-        { register int k __asm__ ("r10"); __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (r) : "r" (k)); }
         resp = &d->resp;
+        r = &d->req;
         resp->buf = r->arg.buf;
         resp->len = 0;
         if (StarRec_PAL_strcmp(scid, "") == 0)

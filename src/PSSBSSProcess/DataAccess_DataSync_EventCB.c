@@ -62,11 +62,9 @@ void dsCallback(struct DSEvent *evt, struct DataAccess *m)
                 code = evt->code;
             else
                 code = 200;
-            __asm__ ("" : "+r"(code));
             ret = 1;
             StarRec_PAL_sprintf(buf, "dsCallback(), handle event: type=[%02d] StatusCode=[%d]", evt->type, code);
             CDispatcher_SendInfo2Router(m->owner, buf);
-            __asm__ ("" : "+r"(ret));
             str = "DA_RESULT_NOT_SUPPORTED";
             switch (evt->type) {
             case 0:

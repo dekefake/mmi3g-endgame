@@ -16,23 +16,23 @@ int DA_vcExport_Key_ORG(struct DA_Instance *self, struct DA_vcProp *pData, struc
     char *v3 = 0;
     char *v4 = 0;
 
-    ret = 1;
-    if (self != 0 && self->owner != 0) {
-        if (pData == 0) {
-            CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_ORG(), invalid Ptr [pData].");
-        } else if (pParserObject == 0) {
-            __asm__ ("" : "+r" (ret));
-            ret = 1;
-            CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_ORG(), invalid Ptr [pParserObject].");
-        } else if (GCFStrArray_GetNumOfItems(pData->values, (int *)&num) != 0) {
-            __asm__ ("" : "+r" (ret));
-            ret = 1;
-            CDispatcher_SendError2Router(self->owner,
-                "DA_vcExport_Key_ORG(): function call GCFStrArray_GetNumOfItems() failed.");
-        } else {
+    if (self == 0) {
+        ret = 1;
+    } else if (self->owner == 0) {
+        ret = 1;
+    } else if (pData == 0) {
+        ret = 1;
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_ORG(), invalid Ptr [pData].");
+    } else if (pParserObject == 0) {
+        ret = 1;
+        CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_ORG(), invalid Ptr [pParserObject].");
+    } else if (GCFStrArray_GetNumOfItems(pData->values, (int *)&num) != 0) {
+        ret = 1;
+        CDispatcher_SendError2Router(self->owner,
+            "DA_vcExport_Key_ORG(): function call GCFStrArray_GetNumOfItems() failed.");
+    } else {
             char *param;
             char *buf;
-            __asm__ ("" : "+r" (ret));
             if (num < 2)
                 CDispatcher_SendError2Router(self->owner, "DA_vcExport_Key_ORG(): invalid number of values");
             else {
@@ -93,7 +93,6 @@ int DA_vcExport_Key_ORG(struct DA_Instance *self, struct DA_vcProp *pData, struc
                         "DA_vcExport_Key_ORG(): function call DA_vcExport_Encode_strcat() failed.");
             }
             StarRec_PAL_strcat(buf, da_vcCrlf);
-        }
     }
     return ret;
 }

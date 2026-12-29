@@ -38,7 +38,7 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const ch
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_GetPhoneResultID(const char *s, int *out) __asm__("FUN_08149588");
-int sPCtrl_PhoneClose_respDataDecompFunc(void *gcf, struct PhoneClose_resp *resp) __asm__("FUN_08144a5c");
+int sPCtrl_PhoneClose_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08144a5c");
 int PCtrl_PhoneClose_Call(struct PCtrl *p, struct PCtrl_inst *pInstData) __asm__("FUN_08144900");
 
 int PCtrl_PhoneClose_Call(struct PCtrl *p, struct PCtrl_inst *pInstData)
@@ -89,15 +89,16 @@ int PCtrl_PhoneClose_Call(struct PCtrl *p, struct PCtrl_inst *pInstData)
     return ret;
 }
 
-int sPCtrl_PhoneClose_respDataDecompFunc(void *gcf, struct PhoneClose_resp *resp)
+int sPCtrl_PhoneClose_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct PhoneClose_resp *resp = pData;
     const char *ident;
     int ret = 0;
 
     ident = 0;
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -112,6 +113,5 @@ int sPCtrl_PhoneClose_respDataDecompFunc(void *gcf, struct PhoneClose_resp *resp
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_PhoneClose_respDataDecompFunc(), function call PCtrl_GetPhoneResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

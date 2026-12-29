@@ -37,7 +37,7 @@ int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __as
 int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int PCtrl_GetBssDunResultID(const char *s, int *out) __asm__("FUN_0814980c");
 int sPCtrl_BssDunGWAccept_callDataComposeFunc(void *gcf, struct BssDunGWAccept_req *req) __asm__("FUN_08148898");
-int sPCtrl_BssDunGWAccept_respDataDecompFunc(void *gcf, struct BssDunGWAccept_resp *resp) __asm__("FUN_08148900");
+int sPCtrl_BssDunGWAccept_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08148900");
 int PCtrl_BssDunGWAccept_Call(struct PCtrl *m, char *pAddress, int *pSvcHandle) __asm__("FUN_08148780");
 
 int PCtrl_BssDunGWAccept_Call(struct PCtrl *m, char *pAddress, int *pSvcHandle)
@@ -109,17 +109,18 @@ int sPCtrl_BssDunGWAccept_callDataComposeFunc(void *gcf, struct BssDunGWAccept_r
     return ret;
 }
 
-int sPCtrl_BssDunGWAccept_respDataDecompFunc(void *gcf, struct BssDunGWAccept_resp *resp)
+int sPCtrl_BssDunGWAccept_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct BssDunGWAccept_resp *resp = pData;
     int ret = 0;
     const char *ident;
     int *handle;
 
     ident = 0;
     handle = 0;
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -140,8 +141,7 @@ int sPCtrl_BssDunGWAccept_respDataDecompFunc(void *gcf, struct BssDunGWAccept_re
                 "sPCtrl_BssDunGWAccept_respDataDecompFunc(), function call GCFStruct_GetIdentifier(handle) failed.");
         } else {
             resp->handle = *handle;
-            asm volatile ("" : : "r" (busy));
-        }
+}
     }
     return ret;
 }

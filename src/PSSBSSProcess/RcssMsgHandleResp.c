@@ -125,7 +125,6 @@ int RcssMsgHandleResp(struct RcssSrv *s, struct RcMsg *msg)
                 GRemote_onSendResp(g->grc, 95, &val, 1);
             }
             rr = rok ? 3 : 0;
-            __asm__ ("" : "+r"(rr));
             if (rr != 3) {
                 ok = 1;
                 GRemote_onSendResp(s->g.grc, 96, 0, 1);

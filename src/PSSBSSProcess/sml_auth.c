@@ -419,7 +419,6 @@ int sml_SetCredData(struct sml_cred2 *c, char *nonce, unsigned short nlen)
 
                 out.size = n;
                 pos = &out.pos;
-                __asm__ ("");
                 *pos = 0;
                 *(unsigned char **)&out.data = p;
                 *(enum sml_count *)&out.len = 0;

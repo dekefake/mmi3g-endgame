@@ -15,7 +15,7 @@ void GRemoteCtrl_AbortCmd(struct GRemoteCtrl *grc)
     int abort = 0;
 
     if (grc->opened) {
-        { register int k __asm__ ("r8"); __asm__ ("" : "=r" (k)); __asm__ ("" : : "r" (k)); }
+        { register int k __asm__ ("r8"); __asm__ ("" : : "r" (k)); }
         if (RemoteCtrl_DownloadAbort(s) != 0)
             abort = 1;
         if (grc->cmd != 0) {

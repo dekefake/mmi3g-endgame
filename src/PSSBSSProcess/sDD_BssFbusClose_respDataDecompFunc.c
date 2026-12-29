@@ -8,14 +8,12 @@ struct DDResp {
     int result;
 };
 
-int sDD_BssFbusClose_respDataDecompFunc(void *pRespGCFStruct, struct DDResp *pResp) __asm__("FUN_08086514");
+int sDD_BssFbusClose_respDataDecompFunc(void *pRespGCFStruct, void *pData) __asm__("FUN_08086514");
 
-int sDD_BssFbusClose_respDataDecompFunc(void *pRespGCFStruct, struct DDResp *pResp)
+int sDD_BssFbusClose_respDataDecompFunc(void *pRespGCFStruct, void *pData)
 {
+    struct DDResp *pResp = pData;
     int ret = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
     const char *result = 0;
 
     if (pResp == 0)
@@ -33,6 +31,5 @@ int sDD_BssFbusClose_respDataDecompFunc(void *pRespGCFStruct, struct DDResp *pRe
         CDispatcher_SendError2Router(pResp->owner,
             "sDD_BssFbusClose_respDataDecompFunc(), DD_BssFbusResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

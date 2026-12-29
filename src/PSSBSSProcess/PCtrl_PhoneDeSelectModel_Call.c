@@ -36,7 +36,7 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const ch
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int GCFStruct_GetIdentifier(void *gcf, const char *ident, const char **out) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_GetPhoneResultID(const char *name, int *out) __asm__("FUN_08149588");
-int sPCtrl_PhoneDeSelectModel_respDataDecompFunc(void *gcf, struct PhoneDeSelectModel_resp *resp)
+int sPCtrl_PhoneDeSelectModel_respDataDecompFunc(void *gcf, void *pData)
     __asm__("FUN_081478a4");
 int PCtrl_PhoneDeSelectModel_Call(struct PCtrl *m, struct PCtrl_inst *pInstData) __asm__("FUN_0814774c");
 
@@ -90,15 +90,16 @@ int PCtrl_PhoneDeSelectModel_Call(struct PCtrl *m, struct PCtrl_inst *pInstData)
     return ret;
 }
 
-int sPCtrl_PhoneDeSelectModel_respDataDecompFunc(void *gcf, struct PhoneDeSelectModel_resp *resp)
+int sPCtrl_PhoneDeSelectModel_respDataDecompFunc(void *gcf, void *pData)
 {
-    int busy;
+    struct PhoneDeSelectModel_resp *resp = pData;
     const char *ident;
     int ret = 0;
 
     ident = 0;
-    asm ("" : "=r" (busy));
-    if (resp == 0 || resp->owner == 0)
+    if (resp == 0)
+        ret = 2;
+    else if (resp->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;
@@ -113,6 +114,5 @@ int sPCtrl_PhoneDeSelectModel_respDataDecompFunc(void *gcf, struct PhoneDeSelect
         CDispatcher_SendError2Router(resp->owner,
             "sPCtrl_PhoneDeSelectModel_respDataDecompFunc(), function call PCtrl_GetPhoneResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

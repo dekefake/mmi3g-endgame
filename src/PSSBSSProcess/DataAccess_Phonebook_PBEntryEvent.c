@@ -180,7 +180,6 @@ int DataAccess_Phonebook_PBEntryEvent(struct DataAccess *m, int status, struct D
                 ret = 1;
                 CDispatcher_SendError2Router(m->owner,
                     "DataAccess_Phonebook_PBEntryEvent(): function call GCFStruct_AppendStringFV(class) failed.");
-        __asm__ volatile ("" : : "r" (entry));
                 GCFStruct_FreeGCFStruct(gcf);
             }
             if ((status == 2) | (vc == 0))

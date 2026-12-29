@@ -39,11 +39,11 @@ int MediaRm_MediaPlayerCommandString(int cmd, const char **out) __asm__("FUN_082
 int MediaRm_MediaPlayerResultID(const char *s, int *out) __asm__("FUN_08231088");
 int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 int MediaRm_MediaPlayerSendCommand_Call(struct MediaRm *m, int command) __asm__("FUN_08230240");
-int sMediaRm_MediaPlayerSendCommand_callDataCompFunc(void *gcf, struct SendCommand_req *req) __asm__("FUN_0823035c");
-int sMediaRm_MediaPlayerSendCommand_respDataDecompFunc(void *gcf, struct SendCommand_resp *resp) __asm__("FUN_082303e4");
+int sMediaRm_MediaPlayerSendCommand_callDataCompFunc(void *gcf, void *pData) __asm__("FUN_0823035c");
+int sMediaRm_MediaPlayerSendCommand_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_082303e4");
 int MediaRm_MediaPlayerSetEventDestination_Call(struct MediaRm *m) __asm__("FUN_08230468");
 int sMediaRm_MediaPlayerSetEventDestination_callDataCompFunc(void *gcf, struct SetEventDestination_req *req) __asm__("FUN_08230584");
-int sMediaRm_MediaPlayerSetEventDestination_respDataDecompFunc(void *gcf, struct SendCommand_resp *resp) __asm__("FUN_082305e0");
+int sMediaRm_MediaPlayerSetEventDestination_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_082305e0");
 
 int MediaRm_MediaPlayerSendCommand_Call(struct MediaRm *m, int command)
 {
@@ -92,14 +92,11 @@ int MediaRm_MediaPlayerSendCommand_Call(struct MediaRm *m, int command)
     return failed;
 }
 
-int sMediaRm_MediaPlayerSendCommand_callDataCompFunc(void *gcf, struct SendCommand_req *req)
+int sMediaRm_MediaPlayerSendCommand_callDataCompFunc(void *gcf, void *pData)
 {
+    struct SendCommand_req *req = pData;
     int ret = 0;
     const char *s;
-    int busy;
-
-    asm ("" : "=r" (busy));
-
     if (req == 0)
         ret = 2;
     else if (gcf == 0) {
@@ -115,18 +112,14 @@ int sMediaRm_MediaPlayerSendCommand_callDataCompFunc(void *gcf, struct SendComma
         CDispatcher_SendError2Router(req->owner,
             "sMediaRm_MediaPlayerSendCommand_callDataCompFunc(), GCFStruct_AppendStringFV(media_command) failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }
 
-int sMediaRm_MediaPlayerSendCommand_respDataDecompFunc(void *gcf, struct SendCommand_resp *resp)
+int sMediaRm_MediaPlayerSendCommand_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct SendCommand_resp *resp = pData;
     int ret = 0;
     const char *ident = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
-
     if (resp == 0)
         ret = 2;
     else if (gcf == 0) {
@@ -142,8 +135,7 @@ int sMediaRm_MediaPlayerSendCommand_respDataDecompFunc(void *gcf, struct SendCom
         CDispatcher_SendError2Router(resp->owner,
             "sMediaRm_MediaPlayerSendCommand_respDataDecompFunc(), function call MediaRm_MediaPlayerResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }
 
 int MediaRm_MediaPlayerSetEventDestination_Call(struct MediaRm *m)
@@ -211,14 +203,11 @@ int sMediaRm_MediaPlayerSetEventDestination_callDataCompFunc(void *gcf, struct S
     return ret;
 }
 
-int sMediaRm_MediaPlayerSetEventDestination_respDataDecompFunc(void *gcf, struct SendCommand_resp *resp)
+int sMediaRm_MediaPlayerSetEventDestination_respDataDecompFunc(void *gcf, void *pData)
 {
+    struct SendCommand_resp *resp = pData;
     int ret = 0;
     const char *ident = 0;
-    int busy;
-
-    asm ("" : "=r" (busy));
-
     if (resp == 0)
         ret = 2;
     else if (gcf == 0) {
@@ -234,6 +223,5 @@ int sMediaRm_MediaPlayerSetEventDestination_respDataDecompFunc(void *gcf, struct
         CDispatcher_SendError2Router(resp->owner,
             "sMediaRm_MediaPlayerSetEventDestination_respDataDecompFunc(), function call MediaRm_MediaPlayerResultID() failed.");
     }
-    asm volatile ("" : : "r" (busy));
-    return ret;
+return ret;
 }

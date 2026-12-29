@@ -44,7 +44,7 @@ int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int RemoteCtrlResult_FromString(const char *s, int *value) __asm__("FUN_08102b24");
 int RcCtrl_RcOpen_Call(struct RcCtrl *rc, struct RcData *pRcData) __asm__("FUN_0811d26c");
-int sRcCtrl_RcOpen_callDataComposeFunc(void *gcf, struct RcOpen_req *req) __asm__("FUN_0811d364");
+int sRcCtrl_RcOpen_callDataComposeFunc(void *gcf, void *req) __asm__("FUN_0811d364");
 int sRcCtrl_RcOpen_respDataDecompFunc(void *gcf, int *result) __asm__("FUN_0811d3d8");
 
 int RcCtrl_RcOpen_Call(struct RcCtrl *rc, struct RcData *pRcData)
@@ -95,21 +95,20 @@ int RcCtrl_RcOpen_Call(struct RcCtrl *rc, struct RcData *pRcData)
     return ret;
 }
 
-int sRcCtrl_RcOpen_callDataComposeFunc(void *gcf, struct RcOpen_req *arg)
+int sRcCtrl_RcOpen_callDataComposeFunc(void *gcf, void *arg)
 {
-    register struct RcOpen_req *req asm ("r8") = arg;
+    struct RcOpen_req *req = arg;
     int ret = 0;
-    int busy;
 
-    asm ("" : "=r" (busy));
     if (gcf == 0)
         ret = 2;
     else if (req == 0)
         ret = 2;
-    else if (GCFStruct_AppendIntFV(gcf, "handle", req->handle) != 0
-             || GCFStruct_AppendStringFV(gcf, "write_call_name", req->writeCallName) != 0
-             || ({ int r_ = GCFStruct_AppendStringFV(gcf, "read_call_name",
-                 req->readCallName); asm volatile ("" : : "r" (busy)); r_; }))
+    else if (GCFStruct_AppendIntFV(gcf, "handle", req->handle) != 0)
+        ret = 1;
+    else if (GCFStruct_AppendStringFV(gcf, "write_call_name", req->writeCallName) != 0)
+        ret = 1;
+    else if (GCFStruct_AppendStringFV(gcf, "read_call_name", req->readCallName) != 0)
         ret = 1;
     return ret;
 }
