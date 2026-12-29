@@ -1,7 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _GLOBAL__D_profileServices=0x084864a0 _GLOBAL__I_profileServices=0x08486484 _Z41__static_initialization_and_destruction_0ii=0x0848609c _ZN16CBTProfileStringC1EPKc=0x08078040 _ZN17CBTProfileServiceC1ERK16CBTProfileStringRKt=0x08485f5c profileServices=0x09cdcd04 */
+#pragma interface
+
 class CBTProfileString {
 public:
-    void assign(const char *text) __asm__("FUN_08078040");
+    CBTProfileString(const char *text);
+    ~CBTProfileString() {}
 
 private:
     const char *m_text;
@@ -9,6 +13,7 @@ private:
 
 class CBTProfileService {
 public:
+    CBTProfileService(const CBTProfileString &name, const unsigned short &serviceClass);
     virtual ~CBTProfileService();
 
 private:
@@ -16,11 +21,6 @@ private:
     unsigned short m_serviceClass;
 };
 
-void initProfileService(CBTProfileService *service, const CBTProfileString &name, const unsigned short &serviceClass)
-    __asm__("FUN_08485f5c");
-
-extern CBTProfileService profileServices[35] __asm__("d_09cdcd04");
-extern const unsigned short serviceClasses[] __asm__("d_09521a20");
 extern const char s_09521a70[] __asm__("s_09521a70");
 extern const char s_09521a7c[] __asm__("s_09521a7c");
 extern const char s_09521a84[] __asm__("s_09521a84");
@@ -56,91 +56,42 @@ extern const char s_09521b7c[] __asm__("s_09521b7c");
 extern const char s_09521b80[] __asm__("s_09521b80");
 extern const char s_09521b88[] __asm__("s_09521b88");
 extern const char s_09521b90[] __asm__("s_09521b90");
+extern const unsigned short serviceClasses[] __asm__("d_09521a20");
 
-void initializeProfileServices(int initialize, int priority) __asm__("FUN_0848609c");
-
-void initializeProfileServices(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1) {
-        CBTProfileString name;
-        name.assign(s_09521a70);
-        initProfileService(&profileServices[0], name, serviceClasses[29]);
-        name.assign(s_09521a7c);
-        initProfileService(&profileServices[1], name, serviceClasses[28]);
-        name.assign(s_09521a84);
-        initProfileService(&profileServices[2], name, serviceClasses[28]);
-        name.assign(s_09521a88);
-        initProfileService(&profileServices[3], name, serviceClasses[27]);
-        name.assign(s_09521a90);
-        initProfileService(&profileServices[4], name, serviceClasses[26]);
-        name.assign(s_09521a98);
-        initProfileService(&profileServices[5], name, serviceClasses[26]);
-        name.assign(s_09521aa4);
-        initProfileService(&profileServices[6], name, serviceClasses[25]);
-        name.assign(s_09521aa8);
-        initProfileService(&profileServices[7], name, serviceClasses[24]);
-        name.assign(s_09521aac);
-        initProfileService(&profileServices[8], name, serviceClasses[23]);
-        name.assign(s_09521ab8);
-        initProfileService(&profileServices[9], name, serviceClasses[22]);
-        name.assign(s_09521abc);
-        initProfileService(&profileServices[10], name, serviceClasses[21]);
-        name.assign(s_09521ac0);
-        initProfileService(&profileServices[11], name, serviceClasses[20]);
-        name.assign(s_09521acc);
-        initProfileService(&profileServices[12], name, serviceClasses[19]);
-        name.assign(s_09521ad8);
-        initProfileService(&profileServices[13], name, serviceClasses[18]);
-        name.assign(s_09521ae8);
-        initProfileService(&profileServices[14], name, serviceClasses[17]);
-        name.assign(s_09521af0);
-        initProfileService(&profileServices[15], name, serviceClasses[16]);
-        name.assign(s_09521b04);
-        initProfileService(&profileServices[16], name, serviceClasses[15]);
-        name.assign(s_09521b08);
-        initProfileService(&profileServices[17], name, serviceClasses[14]);
-        name.assign(s_09521b0c);
-        initProfileService(&profileServices[18], name, serviceClasses[13]);
-        name.assign(s_09521b10);
-        initProfileService(&profileServices[19], name, serviceClasses[12]);
-        name.assign(s_09521b18);
-        initProfileService(&profileServices[20], name, serviceClasses[11]);
-        name.assign(s_09521b1c);
-        initProfileService(&profileServices[21], name, serviceClasses[10]);
-        name.assign(s_09521b28);
-        initProfileService(&profileServices[22], name, serviceClasses[9]);
-        name.assign(s_09521b2c);
-        initProfileService(&profileServices[23], name, serviceClasses[8]);
-        name.assign(s_09521b34);
-        initProfileService(&profileServices[24], name, serviceClasses[7]);
-        name.assign(s_09521b3c);
-        initProfileService(&profileServices[25], name, serviceClasses[6]);
-        name.assign(s_09521b48);
-        initProfileService(&profileServices[26], name, serviceClasses[5]);
-        name.assign(s_09521b54);
-        initProfileService(&profileServices[27], name, serviceClasses[4]);
-        name.assign(s_09521b60);
-        initProfileService(&profileServices[28], name, serviceClasses[3]);
-        name.assign(s_09521b6c);
-        initProfileService(&profileServices[29], name, serviceClasses[2]);
-        name.assign(s_09521b74);
-        initProfileService(&profileServices[30], name, serviceClasses[1]);
-        name.assign(s_09521b7c);
-        initProfileService(&profileServices[31], name, serviceClasses[1]);
-        name.assign(s_09521b80);
-        initProfileService(&profileServices[32], name, serviceClasses[0]);
-        name.assign(s_09521b88);
-        initProfileService(&profileServices[33], name, serviceClasses[0]);
-        name.assign(s_09521b90);
-        initProfileService(&profileServices[34], name, serviceClasses[0]);
-    }
-    if (int now = priority == 0xffff && initialize == 0) {
-        CBTProfileService *service = profileServices + 35;
-        for (;;) {
-            if (service == profileServices)
-                break;
-            service--;
-            service->~CBTProfileService();
-        }
-    }
-}
+CBTProfileService profileServices[] = {
+    CBTProfileService(s_09521a70, serviceClasses[29]),
+    CBTProfileService(s_09521a7c, serviceClasses[28]),
+    CBTProfileService(s_09521a84, serviceClasses[28]),
+    CBTProfileService(s_09521a88, serviceClasses[27]),
+    CBTProfileService(s_09521a90, serviceClasses[26]),
+    CBTProfileService(s_09521a98, serviceClasses[26]),
+    CBTProfileService(s_09521aa4, serviceClasses[25]),
+    CBTProfileService(s_09521aa8, serviceClasses[24]),
+    CBTProfileService(s_09521aac, serviceClasses[23]),
+    CBTProfileService(s_09521ab8, serviceClasses[22]),
+    CBTProfileService(s_09521abc, serviceClasses[21]),
+    CBTProfileService(s_09521ac0, serviceClasses[20]),
+    CBTProfileService(s_09521acc, serviceClasses[19]),
+    CBTProfileService(s_09521ad8, serviceClasses[18]),
+    CBTProfileService(s_09521ae8, serviceClasses[17]),
+    CBTProfileService(s_09521af0, serviceClasses[16]),
+    CBTProfileService(s_09521b04, serviceClasses[15]),
+    CBTProfileService(s_09521b08, serviceClasses[14]),
+    CBTProfileService(s_09521b0c, serviceClasses[13]),
+    CBTProfileService(s_09521b10, serviceClasses[12]),
+    CBTProfileService(s_09521b18, serviceClasses[11]),
+    CBTProfileService(s_09521b1c, serviceClasses[10]),
+    CBTProfileService(s_09521b28, serviceClasses[9]),
+    CBTProfileService(s_09521b2c, serviceClasses[8]),
+    CBTProfileService(s_09521b34, serviceClasses[7]),
+    CBTProfileService(s_09521b3c, serviceClasses[6]),
+    CBTProfileService(s_09521b48, serviceClasses[5]),
+    CBTProfileService(s_09521b54, serviceClasses[4]),
+    CBTProfileService(s_09521b60, serviceClasses[3]),
+    CBTProfileService(s_09521b6c, serviceClasses[2]),
+    CBTProfileService(s_09521b74, serviceClasses[1]),
+    CBTProfileService(s_09521b7c, serviceClasses[1]),
+    CBTProfileService(s_09521b80, serviceClasses[0]),
+    CBTProfileService(s_09521b88, serviceClasses[0]),
+    CBTProfileService(s_09521b90, serviceClasses[0]),
+};

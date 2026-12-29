@@ -39,6 +39,18 @@ public:
 };
 
 template <class T>
+class CGGlobeTexture {
+public:
+    CGGlobeTexture();
+    ~CGGlobeTexture() {}
+
+    static const CGGlobeTexture null;
+
+private:
+    T m_data[8];
+};
+
+template <class T>
 const CGNullPoint<T> CGNullPoint<T>::null;
 
 template <class T>
@@ -46,5 +58,8 @@ const CScreenPoint<T> CScreenPoint<T>::null;
 
 template <class T>
 const CScreenRect<T> CScreenRect<T>::null;
+
+template <class T>
+const CGGlobeTexture<T> CGGlobeTexture<T>::null;
 
 #endif

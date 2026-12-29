@@ -1,81 +1,49 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
-
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-
-class CHddMgrEntry {
-public:
-    void construct() __asm__("FUN_0853d0c4");
-
-    int m_data[2];
-};
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_cHddMgrConnection_openTrace=0x0853dc3c _GLOBAL__I_cHddMgrConnection_openTrace=0x0853dc20 _Z41__static_initialization_and_destruction_0ii=0x0853d9cc _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN12CHddMgrEntryC1Ev=0x0853d0c4 _ZN12CHddMgrGuardC1EP17CHddMgrConnection=0x0853d274 cConnectionHandler_connectTrace=0x09cdfc2c cConnectionHandler_fixConnectionTrace=0x09cdfc14 cConnectionHandler_freeConnectionTrace=0x09cdfc20 cConnectionHandler_getConnectionFDTrace=0x09cdfc38 cHddMgrConnection_callDevctlTrace=0x09cdfc50 cHddMgrConnection_devctlTrace=0x09cdfc44 cHddMgrConnection_openTrace=0x09cdfc5c hddMgrEntries=0x09cdfc04 hddMgrGuard=0x09cdfbfc */
+#include "CHBTraceInfo.h"
 
 class CHddMgrConnection;
 
-class CHddMgrGuard {
-public:
-    void construct(CHddMgrConnection *connection) __asm__("FUN_0853d274");
-};
-
 CHddMgrConnection *createConnection() __asm__("FUN_0853d0dc");
 
-extern CHddMgrEntry hddMgrEntries[2] __asm__("d_09cdfc04");
-extern CHddMgrGuard hddMgrGuard __asm__("d_09cdfbfc");
-extern const CHBTraceInfo traceCHddMgrConnectionOpen __asm__("d_09cdfc5c");
-extern const char textCHddMgrConnectionOpen[] __asm__("s_09553de8");
-extern const CHBTraceInfo traceCHddMgrConnectionCallDevctl __asm__("d_09cdfc50");
-extern const char textCHddMgrConnectionCallDevctl[] __asm__("s_09553e20");
-extern const CHBTraceInfo traceCHddMgrConnectionDevctl __asm__("d_09cdfc44");
-extern const char textCHddMgrConnectionDevctl[] __asm__("s_09553e60");
-extern const CHBTraceInfo traceCConnectionHandlerGetConnectionFD __asm__("d_09cdfc38");
-extern const char textCConnectionHandlerGetConnectionFD[] __asm__("s_09553e9c");
-extern const CHBTraceInfo traceCConnectionHandlerConnect __asm__("d_09cdfc2c");
-extern const char textCConnectionHandlerConnect[] __asm__("s_09553ee0");
-extern const CHBTraceInfo traceCConnectionHandlerFreeConnection __asm__("d_09cdfc20");
-extern const char textCConnectionHandlerFreeConnection[] __asm__("s_09553f1c");
-extern const CHBTraceInfo traceCConnectionHandlerFixConnection __asm__("d_09cdfc14");
-extern const char textCConnectionHandlerFixConnection[] __asm__("s_09553f60");
+class CHddMgrEntry {
+public:
+    CHddMgrEntry();
 
-void staticInitCHddMgrConnection(int initialize, int priority) __asm__("FUN_0853d9cc");
+private:
+    int m_data[2];
+};
 
-void staticInitCHddMgrConnection(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCHddMgrConnectionOpen, textCHddMgrConnectionOpen);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCHddMgrConnectionCallDevctl, textCHddMgrConnectionCallDevctl);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCHddMgrConnectionDevctl, textCHddMgrConnectionDevctl);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCConnectionHandlerGetConnectionFD, textCConnectionHandlerGetConnectionFD);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCConnectionHandlerConnect, textCConnectionHandlerConnect);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCConnectionHandlerFreeConnection, textCConnectionHandlerFreeConnection);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCConnectionHandlerFixConnection, textCConnectionHandlerFixConnection);
-    if (int now = priority == 0xffff && initialize == 1) {
-        CHddMgrEntry *entry = hddMgrEntries;
-        for (int i = 1; i != -1; --i) {
-            entry->construct();
-            ++entry;
-        }
-    }
-    if (int now = priority == 0xffff && initialize == 1)
-        hddMgrGuard.construct(createConnection());
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCConnectionHandlerFixConnection);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCConnectionHandlerFreeConnection);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCConnectionHandlerConnect);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCConnectionHandlerGetConnectionFD);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCHddMgrConnectionDevctl);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCHddMgrConnectionCallDevctl);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCHddMgrConnectionOpen);
-}
+class CHddMgrEntries {
+public:
+    CHddMgrEntries() {}
+
+private:
+    CHddMgrEntry m_entries[2];
+};
+
+class CHddMgrGuard {
+public:
+    CHddMgrGuard(CHddMgrConnection *connection);
+
+private:
+    int m_data[2];
+};
+
+extern const char cHddMgrConnection_openTraceName[] __asm__("s_09553de8");
+extern const char cHddMgrConnection_callDevctlTraceName[] __asm__("s_09553e20");
+extern const char cHddMgrConnection_devctlTraceName[] __asm__("s_09553e60");
+extern const char cConnectionHandler_getConnectionFDTraceName[] __asm__("s_09553e9c");
+extern const char cConnectionHandler_connectTraceName[] __asm__("s_09553ee0");
+extern const char cConnectionHandler_freeConnectionTraceName[] __asm__("s_09553f1c");
+extern const char cConnectionHandler_fixConnectionTraceName[] __asm__("s_09553f60");
+
+CHBTraceInfo cHddMgrConnection_openTrace(cHddMgrConnection_openTraceName);
+CHBTraceInfo cHddMgrConnection_callDevctlTrace(cHddMgrConnection_callDevctlTraceName);
+CHBTraceInfo cHddMgrConnection_devctlTrace(cHddMgrConnection_devctlTraceName);
+CHBTraceInfo cConnectionHandler_getConnectionFDTrace(cConnectionHandler_getConnectionFDTraceName);
+CHBTraceInfo cConnectionHandler_connectTrace(cConnectionHandler_connectTraceName);
+CHBTraceInfo cConnectionHandler_freeConnectionTrace(cConnectionHandler_freeConnectionTraceName);
+CHBTraceInfo cConnectionHandler_fixConnectionTrace(cConnectionHandler_fixConnectionTraceName);
+CHddMgrEntries hddMgrEntries;
+CHddMgrGuard hddMgrGuard(createConnection());

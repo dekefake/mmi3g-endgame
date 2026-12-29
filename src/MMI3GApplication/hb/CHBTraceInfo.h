@@ -4,6 +4,7 @@
 class CHBTraceInfo {
 public:
     CHBTraceInfo(const char *name);
+    CHBTraceInfo(const char *name, int level);
     ~CHBTraceInfo();
 
 private:

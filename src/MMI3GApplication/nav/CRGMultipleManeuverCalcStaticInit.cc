@@ -1,35 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _GLOBAL__D_maneuverCalcEntries=0x082c6e78 _GLOBAL__I_maneuverCalcEntries=0x082c6e5c _Z41__static_initialization_and_destruction_0ii=0x082c6dd0 _ZN20CRGManeuverCalcEntryC1Ev=0x0828b9c8 _ZN20CRGManeuverCalcEntryD1Ev=0x082c4844 maneuverCalcEntries=0x09cc7500 */
 class CRGManeuverCalcEntry {
 public:
-    void construct() __asm__("FUN_0828b9c8");
-    void destroy() __asm__("FUN_082c4844");
+    CRGManeuverCalcEntry();
+    ~CRGManeuverCalcEntry();
 
-    char m_data[3400];
+private:
+    int m_data[850];
 };
 
-extern CRGManeuverCalcEntry maneuverCalcEntries[8] __asm__("d_09cc7500");
-
-void staticInitRGMultipleManeuverCalc(int initialize, int priority) __asm__("FUN_082c6dd0");
-
-void staticInitRGMultipleManeuverCalc(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1) {
-        CRGManeuverCalcEntry *entry = maneuverCalcEntries;
-        for (int i = 7;; --i) {
-            if (i == -1)
-                break;
-            entry->construct();
-            ++entry;
-        }
-    }
-    if (int now = priority == 0xffff && initialize == 0) {
-        CRGManeuverCalcEntry *entry = maneuverCalcEntries + 8;
-        for (;;) {
-            if (entry == maneuverCalcEntries)
-                break;
-            --entry;
-            entry->destroy();
-        }
-    }
-}
+CRGManeuverCalcEntry maneuverCalcEntries[8];

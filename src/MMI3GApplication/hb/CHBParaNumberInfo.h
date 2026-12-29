@@ -23,6 +23,7 @@ union CHBParaNumberValue {
 
 class CHBParaNumberInfo {
 public:
+    CHBParaNumberInfo(int type);
     CHBParaNumberInfo(signed char min, signed char max);
     CHBParaNumberInfo(unsigned char min, unsigned char max);
     CHBParaNumberInfo(short min, short max);

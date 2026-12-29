@@ -1,18 +1,17 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _GLOBAL__D_invalidJobId=0x08c7801c _GLOBAL__I_invalidJobId=0x08c78000 _Z41__static_initialization_and_destruction_0ii=0x08c77fd0 invalidJobId=0x09d0ad54 */
+class CHBJobId {
+public:
+    CHBJobId()
+    {
+        m_thread = 0;
+        m_id = 0;
+    }
+    ~CHBJobId() {}
 
-struct SInvalidJobId {
+private:
     int m_thread;
     int m_id;
 };
 
-extern SInvalidJobId invalidJobId __asm__("d_09d0ad54");
-
-void initializeInvalidJobId(int initialize, int priority) __asm__("FUN_08c77fd0");
-
-void initializeInvalidJobId(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1) {
-        invalidJobId.m_thread = 0;
-        invalidJobId.m_id = 0;
-    }
-}
+CHBJobId invalidJobId;

@@ -1,8 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
-
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_invalidMeshIndex=0x09353828 _GLOBAL__I_invalidMeshIndex=0x0935380c _Z41__static_initialization_and_destruction_0ii=0x09353744 _ZN11CGMeshIndexC1ERK14CGMeshPositioni=0x09352406 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 dumpCellContentTrace=0x09d8adac invalidMeshIndex=0x09d8ada0 triangulateEdgeFlipTrace=0x09d8adb8 triangulateTrace=0x09d8adc4 */
+#include "CHBTraceInfo.h"
 
 class CGMeshPosition {
 public:
@@ -14,33 +12,17 @@ public:
 
 class CGMeshIndex {
 public:
-    void construct(const CGMeshPosition &position, int index) __asm__("FUN_09352406");
+    CGMeshIndex(const CGMeshPosition &position, int index);
+
+private:
+    int m_data[3];
 };
 
-extern CGMeshIndex invalidMeshIndex __asm__("d_09d8ada0");
-extern const CHBTraceInfo traceCGRegularMeshTriangulate __asm__("d_09d8adc4");
-extern const char textCGRegularMeshTriangulate[] __asm__("s_09a1470c");
-extern const CHBTraceInfo traceCGRegularMeshTriangulateEdgeFlip __asm__("d_09d8adb8");
-extern const char textCGRegularMeshTriangulateEdgeFlip[] __asm__("s_09a14740");
-extern const CHBTraceInfo traceCGRegularMeshDumpCellContent __asm__("d_09d8adac");
-extern const char textCGRegularMeshDumpCellContent[] __asm__("s_09a1477c");
+extern const char triangulateTraceName[] __asm__("s_09a1470c");
+extern const char triangulateEdgeFlipTraceName[] __asm__("s_09a14740");
+extern const char dumpCellContentTraceName[] __asm__("s_09a1477c");
 
-void staticInitCGRegularMesh(int initialize, int priority) __asm__("FUN_09353744");
-
-void staticInitCGRegularMesh(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        invalidMeshIndex.construct(CGMeshPosition(-1, -1), -1);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGRegularMeshTriangulate, textCGRegularMeshTriangulate);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGRegularMeshTriangulateEdgeFlip, textCGRegularMeshTriangulateEdgeFlip);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCGRegularMeshDumpCellContent, textCGRegularMeshDumpCellContent);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGRegularMeshDumpCellContent);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGRegularMeshTriangulateEdgeFlip);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCGRegularMeshTriangulate);
-}
+CGMeshIndex invalidMeshIndex(CGMeshPosition(-1, -1), -1);
+CHBTraceInfo triangulateTrace(triangulateTraceName);
+CHBTraceInfo triangulateEdgeFlipTrace(triangulateEdgeFlipTraceName);
+CHBTraceInfo dumpCellContentTrace(dumpCellContentTraceName);
