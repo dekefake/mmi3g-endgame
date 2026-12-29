@@ -113,7 +113,6 @@ split src/MMI3GApplication/nav/coordinateDistanceX.cc
 split src/MMI3GApplication/lwt/lwtLitHelpers.cc
 split src/MMI3GApplication/isdb/CISLitCheck.cc
 split src/MMI3GApplication/leaf/os/oslift_nosib.c
-split src/MMI3GApplication/leaf/os/oslift_nosib_cse.c
 split src/MMI3GApplication/leaf/os/oslift_nosib_nofp.c
 split src/MMI3GApplication/leaf/os/oslift_sib.c
 split src/MMI3GApplication/hb/CHBMOSTServiceBrokerClientBase.cc
@@ -19277,3 +19276,7 @@ split src/MMI3GApplication/hydra/CHeapAndBlockHelpers.cc
 split src/MMI3GApplication/hydra/CGHydraMessageHelpers.cc
 split src/MMI3GApplication/isdb/CGdbLitHelpers.cc
 split src/MMI3GApplication/xac/CXacAndOrionHelpers.cc
+split src/MMI3GApplication/hb/CHBDeviceAndStarterHelpers.cc
+split src/MMI3GApplication/nav/CNavWayAndSensorHelpers.cc
+split src/MMI3GApplication/car/CCarViewNormalChecks.cc
+split src/MMI3GApplication/most/CHBIpcAndNalHelpers.cc
