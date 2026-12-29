@@ -32,12 +32,11 @@ int C08429c48::f(int a)
     if (!m_8c) {
         if (d095d00b4) {
             if (fn08429858(m_54)) {
-                unsigned short *p90 = &m_90;
                 fn084298a8(this);
+                unsigned short *p90 = &m_90;
                 void *p4 = m_54;
                 int v8 = fn08429868(m_54);
                 int r = fn08429bf8(&p4, &v8, &d095d00ac, s08429c48_1);
-                __asm__("" : "+r"(p90) : "r"(r));
                 *p90 = r;
                 if (r != 0x7fff) {
                     m_8c = 1;

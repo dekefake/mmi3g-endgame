@@ -97,18 +97,22 @@ struct Item4618 {
     short s8;
     short sa;
 };
+struct List4618 {
+    int m_count;
+    int count() const { return m_count; }
+    E4618 &at(int i) const __asm__("FUN_08433a58");
+};
 struct C08434618 {
     void *m_0;
     unsigned char m_4;
     unsigned char m_5;
     char pad[2];
-    int m_list;
-    void f(const int *key) __asm__("FUN_08434618");
+    List4618 m_list;
+    void f(const int &key) __asm__("FUN_08434618");
 };
 
-extern const char *fn08426b00(const int *) __asm__("FUN_08426b00");
-extern E4618 *fn08433a58(void *, int) __asm__("FUN_08433a58");
-extern int fn08433274(void *, const int *) __asm__("FUN_08433274");
+extern const char *fn08426b00(const int &) __asm__("FUN_08426b00");
+extern int fn08433274(void *, const int &) __asm__("FUN_08433274");
 extern int fn084331e0(void *) __asm__("FUN_084331e0");
 extern R4618 fn08433564(void *) __asm__("FUN_08433564");
 extern L4618 fn08434560(void *) __asm__("FUN_08434560");
@@ -122,11 +126,11 @@ extern void fn0847bd7c(void *, unsigned char *, unsigned char *, const int &) __
 extern void fn0847bdcc(void *, unsigned char *, unsigned char *, short, short, short, short) __asm__("FUN_0847bdcc");
 extern void fn0847be48(void *, unsigned char *, unsigned char *, unsigned char, int, short, short) __asm__("FUN_0847be48");
 
-void C08434618::f(const int *key)
+void C08434618::f(const int &key)
 {
     CHBTrace t(&ti08434618);
     t.info(s08434618_1, m_4, m_5, fn08426b00(key));
-    switch (*key) {
+    switch (key) {
     case 0:
     case 1:
     case 2:
@@ -140,71 +144,49 @@ void C08434618::f(const int *key)
         t.error(s08434618_2, fn08426b00(key));
         break;
     }
-    int i = 0;
-    char *s0 = (char *)this;
-    int *lp0 = (int *)(s0 + 8);
-    if (i < m_list) {
-        do {
-            if (fn08433a58(lp0, i)->m_4) {
-                unsigned int k = *key;
-                if (k <= 8) {
-                    char *s1 = (char *)this;
-                    __asm__("" : "+r"(s1));
-                    int *lp = (int *)(s1 + 8);
-                    switch (k) {
-                    case 0:
-                        fn0847bc3c(fn08433a58(lp, i)->m_4, &m_4, &m_5, fn08433274(this, key));
-                        break;
-                    case 1:
-                        fn0847bc8c(fn08433a58(lp, i)->m_4, &m_4, &m_5, fn08433274(this, key));
-                        break;
-                    case 2:
-                        fn0847bcdc(fn08433a58(lp, i)->m_4, &m_4, &m_5, fn08433274(this, key));
-                        break;
-                    case 3:
-                        fn0847bd2c(fn08433a58(lp, i)->m_4, &m_4, &m_5, fn08433274(this, key));
-                        break;
-                    case 4:
-                        fn0847bd7c(fn08433a58(lp, i)->m_4, &m_4, &m_5, fn084331e0(this));
-                        break;
-                    case 5: {
-                        R4618 r = fn08433564(this);
-                        void *cb = fn08433a58(lp, i)->m_4;
-                        fn0847bdcc(cb, &m_4, &m_5, r.s0, r.s1, r.s2, r.s3);
-                        break;
-                    }
-                    case 8: {
-                        L4618 l = fn08434560(this);
-                        fn08433e18(this, &l);
-                        if (l.count) {
-                            for (int j = 0; j < l.count; j++) {
-                                char *s2 = (char *)this;
-                                __asm__("" : "+r"(s2));
-                                void *cb = fn08433a58(s2 + 8, i)->m_4;
-                                unsigned char b0 = fn0843184c(&l, j)->b0;
-                                Item4618 *p = fn0843184c(&l, j);
-                                short s8 = fn0843184c(&l, j)->s8;
-                                short sa = fn0843184c(&l, j)->sa;
-                                fn0847be48(cb, &m_4, &m_5, b0, p->w4, s8, sa);
-                            }
-                        }
-                        break;
-                    }
-                    default:
-                        break;
+    for (int i = 0; i < m_list.count(); i++) {
+        if (m_list.at(i).m_4) {
+            switch (key) {
+            case 0:
+                fn0847bc3c(m_list.at(i).m_4, &m_4, &m_5, fn08433274(this, key));
+                break;
+            case 1:
+                fn0847bc8c(m_list.at(i).m_4, &m_4, &m_5, fn08433274(this, key));
+                break;
+            case 2:
+                fn0847bcdc(m_list.at(i).m_4, &m_4, &m_5, fn08433274(this, key));
+                break;
+            case 3:
+                fn0847bd2c(m_list.at(i).m_4, &m_4, &m_5, fn08433274(this, key));
+                break;
+            case 4:
+                fn0847bd7c(m_list.at(i).m_4, &m_4, &m_5, fn084331e0(this));
+                break;
+            case 5: {
+                R4618 r = fn08433564(this);
+                void *cb = m_list.at(i).m_4;
+                fn0847bdcc(cb, &m_4, &m_5, r.s0, r.s1, r.s2, r.s3);
+                break;
+            }
+            case 8: {
+                L4618 l = fn08434560(this);
+                fn08433e18(this, &l);
+                if (l.count) {
+                    for (int j = 0; j < l.count; j++) {
+                        void *cb = m_list.at(i).m_4;
+                        unsigned char b0 = fn0843184c(&l, j)->b0;
+                        Item4618 *p = fn0843184c(&l, j);
+                        short s8 = fn0843184c(&l, j)->s8;
+                        short sa = fn0843184c(&l, j)->sa;
+                        fn0847be48(cb, &m_4, &m_5, b0, p->w4, s8, sa);
                     }
                 }
-            }
-            int ni = i;
-            char *s3 = (char *)this;
-            __asm__("" : "+r"(s3));
-            lp0 = (int *)(s3 + 8);
-            int n = m_list;
-            __asm__("" : "+r"(n), "+r"(ni) : "r"(lp0));
-            i = ni + 1;
-            if (i >= n)
                 break;
-        } while (1);
+            }
+            default:
+                break;
+            }
+        }
     }
 }
 

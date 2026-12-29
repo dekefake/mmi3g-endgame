@@ -70,48 +70,44 @@ int f08431fc4(char *self, const unsigned char *a, unsigned char *out)
 extern const char s1_2bcc[] __asm__("s_09515ec8");
 extern int f0842700c(int, int) __asm__("FUN_0842700c");
 extern int f084271bc_i(int *, int) __asm__("FUN_084271bc");
-extern unsigned char *at08432bcc(char *, int) __asm__("FUN_08085ef4");
-int f08432bcc(char *self, int a) __asm__("FUN_08432bcc");
-int f08432bcc(char *self, int a)
+struct ByteList {
+    int m_count;
+    int m_[2];
+    unsigned char &at(int i) const __asm__("FUN_08085ef4");
+    int count() const { return m_count; }
+};
+struct C2bcc {
+    char m_pad[24];
+    ByteList m_list;
+    int f(int a) __asm__("FUN_08432bcc");
+};
+int C2bcc::f(int a)
 {
-    int i = 0;
-    int conflict = 0;
+    bool conflict = false;
     CHBTrace t(&ti08431fc4);
     t.info(s1_2bcc, a);
-    do {
+    for (unsigned char i = 0; i < 10 && !conflict; i++) {
         int ch = f0842700c(a, i);
         if (ch != 0xff) {
-            char *list = self + 24;
-            int hit = 0;
-            int j = 0;
-            if (hit < *(int *)(self + 24)) {
-                do {
-                    int ch2 = f0842700c(*at08432bcc(list, j), i);
-                    if (ch2 != 0xff) {
-                        if (ch2 != ch) {
-                            hit = 1;
-                            conflict = 1;
-                        } else {
-                            int k = 9;
-                            if (f084271bc_i(&k, i) != 1) {
-                                hit = 1;
-                                conflict = 1;
-                            }
+            bool hit = false;
+            
+            for (int j = 0; j < m_list.count() && !hit; j++) {
+                int ch2 = f0842700c(m_list.at(j), i);
+                if (ch2 != 0xff) {
+                    if (ch2 != ch) {
+                        hit = true;
+                        conflict = true;
+                    } else {
+                        int k = 9;
+                        if (f084271bc_i(&k, i) != 1) {
+                            hit = true;
+                            conflict = true;
                         }
                     }
-                    j++;
-                    if (j >= *(int *)(self + 24))
-                        break;
-                } while (!hit);
+                }
             }
         }
-        int next = i;
-        __asm__("" : "+r"(next));
-        i = (unsigned char)(next + 1);
-        __asm__("" : "+r"(i));
-        if ((unsigned)i > 9)
-            break;
-    } while (!conflict);
+    }
     return !conflict;
 }
 
@@ -157,44 +153,35 @@ extern const char s08431994_a[] __asm__("s_0951519c");
 extern const char s08431994_b[] __asm__("s_095151f0");
 extern const char s08431994_c[] __asm__("s_09515258");
 extern void fn084317c8(void *) __asm__("FUN_084317c8");
-extern unsigned char *fn08085ef4(void *, int) __asm__("FUN_08085ef4");
-extern int fn08427138(int, unsigned char *, unsigned char *) __asm__("FUN_08427138");
+extern int fn08427138(int, unsigned char &, unsigned char &) __asm__("FUN_08427138");
 
-extern "C" int FUN_08431994(char *self, int a1, int a2, int *outIdx)
+struct C08431994 {
+    char m_pad[24];
+    ByteList m_list;
+    int f(int a1, int a2, int *outIdx) __asm__("FUN_08431994");
+};
+
+int C08431994::f(int a1, int a2, int *outIdx)
 {
-    register int i __asm__("r10") = 0;
-    int ret = 0;
     CHBTrace t(&ti08431fc4);
-    unsigned char b0;
-    unsigned char b1;
-    unsigned char *p_b1 = &b1;
-    t.info(s08431994_a, a1, a2, *(int *)(self + 24));
-    int found = ret;
-    b0 = ret;
-    *p_b1 = ret;
-    __asm__("" : "+r"(p_b1));
-    fn084317c8(self);
-    __asm__("" : "+r"(ret));
-    if (ret < *(int *)(self + 24)) {
-        do {
-            typedef unsigned char *(*AtFn)(void *, int);
-            register AtFn f_at __asm__("r12") = fn08085ef4;
-            unsigned char *p = f_at(self + 24, i);
-            if (fn08427138(*p, &b0, p_b1)) {
-                if (a2 == *p_b1) {
-                    *outIdx = i;
-                    found = 1;
-                }
-            } else {
-                t.info(s08431994_b, *f_at(self + 24, i));
+    t.info(s08431994_a, a1, a2, m_list.m_count);
+    bool ret = false;
+    bool found = false;
+    unsigned char b0 = 0;
+    unsigned char b1 = 0;
+    fn084317c8(this);
+    for (int i = 0; i < m_list.m_count && !found; i++) {
+        if (fn08427138(m_list.at(i), b0, b1)) {
+            if (a2 == b1) {
+                *outIdx = i;
+                found = true;
             }
-            i++;
-            if (i >= *(int *)(self + 24))
-                break;
-        } while (!found);
+        } else {
+            t.info(s08431994_b, m_list.at(i));
+        }
     }
     if (found) {
-        ret = 1;
+        ret = true;
     } else {
         *outIdx = -1;
         t.info(s08431994_c);
@@ -318,9 +305,9 @@ extern int fn08432e44(char *, int) __asm__("FUN_08432e44");
 
 extern "C" int FUN_08432eac(char *self, int a1, int *a2, unsigned int a3, const int s0)
 {
-    register int ret __asm__("r9") = 0;
     CHBTrace t(&ti08431fc4);
     t.info(s08432eac_a, a1, fn084297dc(a2), a3, s0);
+    int ret = 0;
     if (*a2 != 3) {
         if (*a2 != 2) {
             unsigned char i = 0;
