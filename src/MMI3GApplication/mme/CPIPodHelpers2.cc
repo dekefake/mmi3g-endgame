@@ -110,17 +110,10 @@ void CPIPodCountdown2::decrement()
     m_value = v;
 }
 
-void ipodReset(int a, int b) __asm__("FUN_087b13b8");
 void ipodTrace(const void *info, int x) __asm__("FUN_080765f8");
 extern char ipodTraceInfo[] __asm__("d_09cf9c20");
 
-void ipodResetDefault() __asm__("FUN_087b186c");
 void ipodTraceDefault(int x) __asm__("FUN_087b18c0");
-
-void ipodResetDefault()
-{
-    ipodReset(0, 0xffff);
-}
 
 void ipodTraceDefault(int x)
 {

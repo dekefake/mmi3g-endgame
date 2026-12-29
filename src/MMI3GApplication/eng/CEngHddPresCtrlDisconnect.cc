@@ -15,24 +15,3 @@ void CEngineeringAccessPresCtrlHdd::disconnectProxies()
     unregisterEngHddProxyA(*(char **)(p + 8), self + 100);
     unregisterEngHddProxyB(*(char **)(p + 12), self + 116);
 }
-
-void activateBthsPersistency(int a, int mask) __asm__("FUN_0882fb14");
-void triggerBthsPersistencyActivate() __asm__("FUN_0882fcd0");
-void triggerBthsPersistencyActivate()
-{
-    activateBthsPersistency(0, 0xffff);
-}
-
-void activateCarPersistency(int a, int mask) __asm__("FUN_0884d6fc");
-void triggerCarPersistencyActivate() __asm__("FUN_0884dbb0");
-void triggerCarPersistencyActivate()
-{
-    activateCarPersistency(0, 0xffff);
-}
-
-void activateTelPersistency(int a, int mask) __asm__("FUN_0899ce90");
-void triggerTelPersistencyActivate() __asm__("FUN_0899d0d8");
-void triggerTelPersistencyActivate()
-{
-    activateTelPersistency(0, 0xffff);
-}
