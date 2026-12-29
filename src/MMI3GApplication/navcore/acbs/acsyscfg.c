@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memcpy=0x08049910 memcmp=0x0804b44c memset=0x0804b7cc strncpy=0x0804b1ac */
 enum { ConfigVersion = 0x130e2d1, ConfigError = -1, MaxWaits = 20 };
 enum { MarketAmerica = 2 };

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN12CSegmentKindC1EPKi=0x082c2ecc _ZN13CSegmentFlagsC1Ev=0x08295d98 _ZN13CSegmentRangeC1Ev=0x0829130c _ZN13CSegmentRangeD1Ev=0x08290834 _ZN14CSegmentReaderC1ERK12CSegmentTest=0x0828cba2 */
 #pragma interface
 #include "CRGRouteList.h"

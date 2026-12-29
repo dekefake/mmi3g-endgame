@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN13SLwtAttributeC1Ev=0x08f1aa98 _ZN18CLwtPoiResultEntryC1Ev=0x08f1fddc _ZN18CLwtPoiResultEntryC1ERK12SLwtPositionRK14CISLitLocationPKcS7_iiis=0x08f2426c _ZN17CLwtPoiResultListC1EP18CLwtPoiResultEntryPS1_tt=0x08f2b7b4 _ZN17CLwtPoiResultListD1Ev=0x08f2b7e0 _ZN13CLwtTextQueryC1EPKciPv=0x08cce034 _ZN19CLwtTextQueryBufferD1Ev=0x0822c41c _ZN14SLwtNameResultC1Ev=0x08301d88 _ZN12CLwtNameListC1Ev=0x08f1f4cc _ZN12CLwtNameListD1Ev=0x08f1f56c sprintf=0x0804bf58 memcpy=0x08049910 */
 #include "CLwtLitAccess.h"
 #include "CLwtPoiDetailSearch.h"

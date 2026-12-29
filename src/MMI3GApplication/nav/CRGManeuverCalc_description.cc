@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-builtin -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
 /* asmtree-syms: _ZN16CRGManeuverTableC1Ev=0x082c469c _ZN16CRGManeuverTableD1Ev=0x082c46aa */
 #include "CRGManeuverCalc.h"
 

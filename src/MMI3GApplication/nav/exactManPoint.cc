@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: memcpy=0x08049910 _ZN12CSegmentKindC1EPKi=0x082c2ecc _ZN13CSegmentRangeC1Ev=0x0829130c _ZN13CSegmentRangeD1Ev=0x08290834 _ZN9CManPointC1Ev=0x08295bc0 _ZN9CManPointC1ERK9SNavPointii=0x08295be4 _ZN9CManPointD1Ev=0x08295c28 _ZN9CNavPointC1Ev=0x082c30d4 _ZN14CTurnPredicateC1Ev=0x0828f836 _ZN14CTurnPredicateD1Ev=0x0828f848 _ZN12CTurnElementC1ERK13CSegmentRangei=0x08295a64 _ZN12CTurnElementD1Ev=0x08295a76 _ZN14CSideCrossingsC1Ev=0x0828f856 _ZN14CSideCrossingsD1Ev=0x0828f868 _ZN12CSideElementC1ERK13CSegmentRangePK9SManeuver=0x082950e8 _ZN12CSideElementD1Ev=0x08294658 */
 #include "CRGRouteList.h"
 #include "rgTrace.h"

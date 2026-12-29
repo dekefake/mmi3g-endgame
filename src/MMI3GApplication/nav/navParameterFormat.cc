@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN13CShortPayloadC1Ev=0x08e9f4f0 _ZN12CEnumPayloadC1Ev=0x08e9f570 _ZN20CUnsignedLongPayloadC1Ev=0x08e9f870 _ZN18CSignedLongPayloadC1Ev=0x08e9f8f0 _ZN17CLongitudePayloadC1Ev=0x08e9f970 */
 #include "MOSTStream.h"
 

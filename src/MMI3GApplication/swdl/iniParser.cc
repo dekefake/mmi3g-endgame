@@ -1,4 +1,4 @@
-/* cflags: -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-optimize-sibling-calls */
+/* cflags: -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 /* asmtree-syms: _ZN13CSwdlIniTokenC1Ev=0x086ede50 _ZN11CSwdlStringC1EPKc=0x08609af8 _ZN11CSwdlStringC2EPKc=0x08609af8 _ZN11CSwdlStringD1Ev=0x08609ae0 _ZN11CSwdlStringD2Ev=0x08609ae0 memcpy=0x08049910 __stackavail=0x0804a080 */
 #include "CSwdlString.h"
 

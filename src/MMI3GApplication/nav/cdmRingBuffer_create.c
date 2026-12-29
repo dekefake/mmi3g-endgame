@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 #include "cdmRingBuffer.h"
 
 int createRing(SRingBuffer *ring, unsigned int count, unsigned int itemSize, unsigned int *lengths, int *tags, char *data,

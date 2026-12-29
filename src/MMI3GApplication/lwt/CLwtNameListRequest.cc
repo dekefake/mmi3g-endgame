@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fcheck-new -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN13CLwtListEntryC1EPKct=0x08f1aaf8 _ZN12CLwtNameListC1Ev=0x08f1f4cc _ZN12CLwtNameListD1Ev=0x08f1f56c _ZN14SLwtNameResultC1Ev=0x08301d88 sprintf=0x0804bf58 memcpy=0x08049910 */
 #include "CLwtLitAccess.h"
 #include "CLwtNameListRequest.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memset=0x0804b7cc _ZN18CNavLocationTracerC1EPv=0x08ea05ec _ZTV18CNavLocationTracer=0x0987ef44 _ZN8CGtmTextC1Ev=0x0821116c _ZN14CSecBufferTextC1EPcj=0x082f66a4 _ZN8CSecTextC1Ev=0x08e7cad4 _ZN13CSignPostTextC1Ev=0x0821127c _ZN13CSignPostTextD1Ev=0x082112d4 _ZN11CNavPayloadC1Ev=0x0820f0c0 */
 #pragma interface
 #include "CNavCriteriaList.h"

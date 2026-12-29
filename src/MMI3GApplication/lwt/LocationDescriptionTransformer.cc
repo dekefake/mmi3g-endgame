@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: strcmp=0x0804bcd4 strlen=0x0804cc08 strncmp=0x0804b0cc __movstrSI12_i4=0x0804d180 _ZN13CLocationTextC1Ev=0x08e7cad4 _ZN20SLocationDescriptionC1Eii=0x08f28a78 _ZN19CLocationItemReaderC1EP20SLocationDescriptioni=0x08f2877c _ZN12CLimItemTextC1Ev=0x0821116c _ZN16CLimItemPositionC1Ev=0x0820ec38 _ZN14CLimItemNumberC1Ev=0x08e9f870 */
 #include "LocationDescriptionTransformer.h"
 

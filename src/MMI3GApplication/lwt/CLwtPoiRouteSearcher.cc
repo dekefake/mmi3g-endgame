@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN18CLwtPoiResultEntryC1ERK12SLwtPositionRK14CISLitLocationiiis=0x08f2684c _ZN18CLwtPoiResultEntryC1ERK12SLwtPositionRK14CISLitLocationPKcS7_iiis=0x08f2426c _ZN17CLwtPoiSearchAreaC1Ev=0x08301d74 _ZN24CLwtPoiRouteSearcherBaseC1EP16CISLitSearchPoolP15CLwtPoiDatabaseP9CRouteWayRK14SLwtPoiRequest=0x08f26ebc _ZN19CLwtPoiSearcherBaseC2Ev=0x08f26dec _ZTV24CLwtPoiRouteSearcherBase=0x09922af4 _ZN14CISLitLocationC1Ev=0x0822c3c6 __movstrSI12_i4=0x0804d180 _ZThn888_N23CLwtPoiRouteGeoSearcher11addLocationERK14CISLitLocationiissiP22CISLitDatabaseIterator=0x08f26998 _ZThn888_N20CLwtPoiRouteSearcher6addPoiEPKcS1_iiiiP22CISLitDatabaseIterator=0x08f26c34 */
 #include "CLwtLitAccess.h"
 #include "CLwtPoiDatabase.h"

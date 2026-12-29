@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: memcpy=0x08049910 memset=0x0804b7cc strncpy=0x0804b1ac strncat=0x0804b52c slogf=0x0804b660 open=0x0804cc5c close=0x0804d12c select=0x08049f30 TraceEvent=0x0804b9c4 */
 enum { LogConsole = 10000, SeverityNotice = 4 };
 enum { TraceUserEvent = 0x30000020, TraceConsole = 2100, TextSize = 64, OpenLevelFlags = 0x80 };

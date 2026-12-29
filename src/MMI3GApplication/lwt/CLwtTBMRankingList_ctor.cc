@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fno-implicit-templates -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-implicit-templates -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN18CLwtTBMRankingListC1Ev=0x08f14328 _ZN15CLwtRankingListI18SLwtRankedLocationEC1Ev=0x08f142e4 */
 #include "CLwtBestMatchInstance.h"
 

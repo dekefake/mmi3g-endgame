@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN24CLwtSDSDataCollectorBaseC2Ev=0x08f20780 _ZN14CLwtSpellCharsC1Ev=0x08f1a1dc _ZN30CLwtSDSDataCollectorSpellcharsC1EP13CISLitColumnsii=0x08f20810 _ZTV30CLwtSDSDataCollectorSpellchars=0x099219ac memset=0x0804b7cc strncpy=0x0804b1ac strlen=0x0804cc08 memcpy=0x08049910 */
 #include "CLwtSDSDataCollectorSpellchars.h"
 #include "CLwtLitAccess.h"

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-optimize-sibling-calls -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-optimize-sibling-calls -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: memset=0x0804b7cc memcpy=0x08049910 _ZN12CManeuverJobC1ERKS_=0x082a6f1c _ZN14CManeuverRouteC1ERKS_=0x082a6f40 _ZN14CManeuverRouteC1Ev=0x08286ec0 _ZN14CManeuverTextsC1Ev=0x0828b29c _ZN14CManeuverTextsC1ERKS_=0x082a6e60 _ZN13CManeuverKindC1Ev=0x0828b2fa _ZN15tIZManeuverDataC1Ev=0x082be244 _ZN15tIZManeuverDataC1ERKS_=0x082a6fa8 */
 #include "tIZManeuverData.h"
 

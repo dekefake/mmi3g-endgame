@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: strlen=0x0804cc08 strnicmp=0x0804c2bc __movstrSI12_i4=0x0804d180 strrchr=0x0804a550 stricmp=0x0804a764 strtol=0x0804a400 strcmp=0x0804bcd4 */
 #include "dbmMemory.h"
 #include "navLists.h"

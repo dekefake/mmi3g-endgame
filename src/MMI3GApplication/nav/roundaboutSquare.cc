@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: memcpy=0x08049910 _ZN15CRoundaboutTestC1Ev=0x0828af44 _ZN13CCrossingDataC1Ev=0x082951a4 _ZN13CCrossingDataD1Ev=0x0829475c _ZN9CNavPointC1ERK9SNavPoint=0x082c30bc _ZN9CManPointC1ERK9SNavPointii=0x08295be4 _ZN9CManPointD1Ev=0x08295c28 */
 #include "navPoint.h"
 #include "rgTrace.h"

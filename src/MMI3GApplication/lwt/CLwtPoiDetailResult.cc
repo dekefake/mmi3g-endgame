@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN17CLwtPhonemeReaderC1EP22CISLitDatabaseIteratorRK14CISLitLocation=0x08f1a848 memcpy=0x08049910 __movstrSI12_i4=0x0804d180 */
 #include "CLwtPoiDetailResult.h"
 #include "CLwtLitAccess.h"

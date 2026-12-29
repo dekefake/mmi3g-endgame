@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -O3 -fno-regmove -fdelayed-branch -fno-strict-aliasing -falign-functions=2 -falign-jumps=1 -fno-exceptions -fno-rtti -fno-inline-functions -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZTV13CInfoXMessage=0x0992e528 _ZN13CInfoXMessageC1Ev=0x08f514c0 _ZN13CInfoXMessageC1Eii=0x08f514e8 _ZN13CInfoXMessageC1EiiRK6CValue=0x08f51510 _ZN13CInfoXMessageC1ERKS_=0x08f51850 _ZN13CInfoXMessageD1Ev=0x08f51538 _ZN13CInfoXMessageD0Ev=0x08f51558 _ZN6CValueC1Ev=0x08f53860 _ZN6CValueC1ERKS_=0x08f52770 _ZN6CValueD1Ev=0x08f51b00 _ZdlPv=0x0807e414 */
 #include "CInfoXMessage.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CHeapReferenceD1Ev=0x08cc48ec _ZN14CHeapReferenceD2Ev=0x08cc48ec _ZN7CHBListI13SGElementTextE6resizeEiRKS0_=0x08c9e6ac _ZN7CHBListI13SGElementTextE6insertEiiPKS0_=0x08c9e75c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN12CISLitParserC1EP21CISLitDirectoryReader=0x08ccea40 _ZN12CISLitParserD1Ev=0x0822c41c _ZN15SGLitElementKeyC1Eit=0x08c9e3b0 _ZN16CISLitNameReaderC1EPKciP21CISLitDirectoryReader=0x08cce034 _ZN7CHBListItEixEi=0x0806b67c sprintf=0x0804bf58 strcpy=0x08048cd0 strlen=0x0804cc08 _ZN9CHBString7releaseEv=0x0807770c _ZN9CHBString4growEij=0x08077a18 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #define CHBSTRING_INLINE_COMPARE_ASSIGN

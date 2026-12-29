@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 enum { DebugClasses = 26, MaxOffset = 3, MaxThreshold = 3 };
 
 extern signed char g_thresholdOffsets[] __asm__("d_09d1314c");

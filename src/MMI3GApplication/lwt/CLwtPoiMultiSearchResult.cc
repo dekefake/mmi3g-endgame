@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZTV24CLwtPoiMultiSearchResult=0x099229b8 _ZN23CLwtPoiSearchResultBaseC2EP13CNavDataQueue=0x08f2652c _ZN24CLwtPoiMultiSearchResultC1EP13CNavDataQueuePci=0x08f266b0 */
 #include "CLwtPoiMultiSearchResult.h"
 

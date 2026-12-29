@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -fcheck-new -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/isdb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/nav -Isrc/MMI3GApplication/isdb */
 /* asmtree-syms: _ZN20SLwtPoiResultMessageC1EP13CNavDataQueuett=0x08f07178 */
 #include "CLwtPoiSearchResultBase.h"
 #include "CNavDataQueue.h"

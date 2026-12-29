@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-builtin -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: __fpscr_values=0x09a61230 memset=0x0804b7cc acosf=0x0804be78 _Sin=0x080490c0 glBindTexture=0x0804c1a4 glColor4f=0x0804cf18 glDisable=0x08049ff4 glDrawArrays=0x08049e50 glEnable=0x0804c1f8 glMultMatrixf=0x08049ea4 glPopMatrix=0x0804b564 glPushMatrix=0x0804c0a8 glRotatef=0x08049590 glTexCoordPointer=0x08048c44 glTranslatef=0x0804cd58 glVertexPointer=0x0804b5b8 */
 #include "CGFaceRenderer.h"
 

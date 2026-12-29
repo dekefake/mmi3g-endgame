@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: strlen=0x0804cc08 __assert=0x0804cd20 */
 enum { MessageIncomplete = -4099, MessageOverflow = -4097 };
 enum { TextTag = 0, TagBits = 2, StepBits = 6, ByteBits = 8, UpEscape = 31, DownEscape = -32 };

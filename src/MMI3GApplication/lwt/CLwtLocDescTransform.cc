@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-builtin -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/isdb -Isrc/MMI3GApplication/hydra -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/profilemanager */
 /* asmtree-syms: _ZN17CISLitSearchMatchC1Ev=0x08301d88 _ZN11CLwtColumnsC1Ev=0x08ccdc4c _ZN10CNavVectorC2Ev=0x0820ec38 _ZN12CLimTextItemC1EPKc=0x08e9d280 _ZN12CLimTextItemC1ERK10CLimNumber=0x0822ceac _ZN10CLimNumberC1Ev=0x08e7cad4 _ZN17CLwtColumnsFillerC1EP13CISLitColumns=0x08f0ec08 _ZN8CLimListC1Ev=0x08ea0e10 _ZN8CLimListD1Ev=0x08203350 _ZN20CLocationTransformerC1Eii=0x08f28a78 memcpy=0x08049910 strcpy=0x08048cd0 sscanf=0x0804b4d8 strstr=0x0804ae2c */
 #include "CLwtLocDescTransform.h"
 #include "CLwtColumnsFiller.h"
