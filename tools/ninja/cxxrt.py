@@ -1,17 +1,16 @@
 from runtime import DEFINES
 
-LIBCPP = ("-m4 -ml -fno-builtin -fno-delayed-branch -nostdinc -nostdinc++ -isystem $QNX_INCLUDE/cpp/c "
+LIBCPP = ("-m4 -ml -fno-builtin -nostdinc -nostdinc++ -isystem $QNX_INCLUDE/cpp/c "
           "-isystem $QNX_INCLUDE/cpp -idirafter $QNX_INCLUDE -D__QNX__ -D__QNXNTO__ -D__NO_INLINE__ -D__unix__ -D__unix "
           "-D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -O2 ")
-CRTSTUFF = ("-Isrc/srv-drvflsh/crtstuff -I- -I$GCC_3_4_4_SJLJ/gcc/ginclude -O2 -fPIC -g0 -finhibit-size-directive "
-            "-fno-inline-functions -fno-exceptions -fno-zero-initialized-in-bss -fno-unit-at-a-time -fno-delayed-branch "
-            "-D_Bool=int -DCRT_%s -DCRTSTUFFS_O -w")
+CRTSTUFF = ("-Isrc/srv-drvflsh/crtstuff -I- -I$GCC_3_4_4_SJLJ/gcc/ginclude -O2 -fPIC -finhibit-size-directive "
+            "-fno-unit-at-a-time -fno-delayed-branch -D_Bool=int -DCRT_%s -DCRTSTUFFS_O -w")
 RUNTIME = ("-O2 -fno-delayed-branch -nostdinc -Isrc/srv-drvflsh/runtime -I$GCC_3_4_4_SRC/include -I$GCC_3_4_4_SRC/gcc "
            "-I$QNX_INCLUDE -I$GCC_3_4_4_SJLJ/gcc/ginclude %s " % DEFINES)
 KINDS = {
     "libsupc++": "-nostdinc++ -I$GCC_3_4_4_SRC/libstdc++-v3/libsupc++ -fPIC -DSUPPORTS_WEAK=1 -DGTHREAD_USE_WEAK=1",
     "libiberty": "-fPIC -DIN_GLIBCPP_V3 -DHAVE_CONFIG_H",
-    "gcc": "-fno-unit-at-a-time -DIN_GCC -DIN_LIBGCC2 -DHAVE_GTHR_DEFAULT",
+    "gcc": "-DIN_GCC -DIN_LIBGCC2 -DHAVE_GTHR_DEFAULT",
 }
 
 

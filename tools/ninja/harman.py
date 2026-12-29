@@ -39,5 +39,5 @@ class Harman:
 
     def pure(self):
         asm = self.harman(QNX_SRC + "/pure.cc", "pure.s", "-gcc=q3.3 -Isrc/ndr/supc++ -I%s -I$CC/include -O2 "
-                          "-fno-delayed-branch -fPIC" % QNX_SRC)
+                          "-fPIC" % QNX_SRC)
         return self.assemble(asm, "pure.o", "--isa=sh4", "-R .comment -R .ident -W __cxa_pure_virtual")
