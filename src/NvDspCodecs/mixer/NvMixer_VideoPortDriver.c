@@ -179,6 +179,8 @@ int video_port_channel_create(VideoPortChannel **channel, VideoPortChannel *devi
     }
     chan = device;
     if (!(chan->status & OPENED)) {
+        if (chan->unknown_40) {
+        }
         chan->status |= OPENED;
         chan->unknown_40 = 0;
         QUE_new(&chan->qIn);
@@ -199,6 +201,8 @@ int video_port_channel_create(VideoPortChannel **channel, VideoPortChannel *devi
         chan->unknown_3512 = -1;
         chan->running = 0;
         chan->dropping = 0;
+        if (chan->unknown_40) {
+        }
         chan->clock = clock;
         chan->paused = 0;
         for (i = 0; i < 3 && status == IOM_COMPLETED; i++) {
@@ -209,6 +213,7 @@ int video_port_channel_create(VideoPortChannel **channel, VideoPortChannel *devi
                 (chan->reload[i * 4 + 3] = EDMA_allocTable(-1)) == 0 ||
                 (chan->tcc[i] = EDMA_intAlloc(chan->edma_events[i])) == -1) {
                 status = IOM_EALLOC;
+                continue;
             }
         }
         if (status == IOM_COMPLETED && params != (VideoDisplayParams *)-1) {
@@ -251,6 +256,8 @@ int video_port_channel_delete(VideoPortChannel *channel)
         base = chan->base;
         base[VDCTL] |= 1 << 31;
         chan->status = 0;
+        if (!chan->sem) {
+        }
     }
     return IOM_COMPLETED;
 }

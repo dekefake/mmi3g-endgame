@@ -6,6 +6,12 @@
 #define TASK_PRIORITY 7
 #define SMALLEST_WRITE 4
 
+typedef struct FILE FILE;
+
+FILE *input_file;
+U8 encoded_block[TEST_DATA_SIZE];
+extern FILE *fopen(const char *path, const char *mode);
+extern U32 fread(void *data, U32 size, U32 count, FILE *file);
 extern int rand(void);
 
 int testenc_message_handler(CodecBase *base, HostMessage *message);
@@ -185,6 +191,18 @@ int testenc_encode(Codec *codec, U32 *consumed, U32 *produced)
     return 0;
 }
 
+int testenc_read_file(Codec *codec)
+{
+    TestEncoder *encoder = (TestEncoder *)codec;
+    int size;
+    register int result;
+
+    size = fread(encoder->file_buffer, 1, FILE_BUFFER_SIZE, input_file);
+    nv_cache_wbinv(encoder->file_buffer, FILE_BUFFER_SIZE);
+    result = 0;
+    return result;
+}
+
 U32 testenc_random_size(void)
 {
     U32 size = rand() % 128;
@@ -192,4 +210,74 @@ U32 testenc_random_size(void)
     if (size < SMALLEST_WRITE)
         size = SMALLEST_WRITE;
     return size;
+}
+
+void testenc_task(Codec *codec)
+{
+    CodecBase *base = (CodecBase *)codec;
+    U32 available = 0;
+    U32 written = 0;
+    U32 seed = 0;
+    U8 waiting = 1;
+    CodecCommand *command;
+    U32 id;
+    U32 i;
+    U32 *size;
+    U8 digest[TEST_DIGEST_SIZE];
+    U8 *data;
+    FILE *file;
+
+    file = fopen("C:\\audi\\out.test", "wb");
+    for (i = 0; i < TEST_BLOCK_SIZE; i++)
+        codec->output[i] = i + seed;
+    size = nv_mem_calloc(heap_video, sizeof(U32), 4);
+    *size = 0;
+
+    while (1) {
+        if (waiting && QUE_empty(base->commands)) {
+            CODEC_STEP(codec, STEP_WAIT_COMMAND);
+            SEM_pend(codec->base.semaphore, SYS_FOREVER);
+            CODEC_STEP(codec, STEP_COMMAND);
+        }
+        waiting = 0;
+
+        while (!QUE_empty(base->commands)) {
+            command = QUE_get(base->commands);
+            SEM_reset(codec->base.semaphore, 0);
+            id = command->id & 0xff;
+            QUE_put(base->free_commands, command);
+            if (id == COMMAND_START_ENCODER)
+                waiting = 0;
+        }
+
+        if (*size == 0)
+            *size = testenc_random_size();
+        if (*size + written > TEST_DATA_SIZE)
+            *size = TEST_DATA_SIZE - written;
+        transfer_channel_space_available(codec->channel, &available);
+
+        if (written != TEST_DATA_SIZE && available >= *size) {
+            nv_cache_wbinv(codec->output + written, *size);
+            transfer_channel_write(codec->channel, codec->output + written, *size);
+            data = codec->output + written;
+            for (i = 0; i < *size; i++, written++)
+                encoded_block[written] = *data++;
+            *size = 0;
+        } else if (written == TEST_DATA_SIZE && available >= TEST_DIGEST_SIZE) {
+            md5_digest(encoded_block, TEST_DATA_SIZE, digest);
+            nv_cache_wbinv(digest, TEST_DIGEST_SIZE);
+            transfer_channel_write(codec->channel, digest, TEST_DIGEST_SIZE);
+            written = 0;
+            seed++;
+            if (seed > 255)
+                seed = 0;
+            for (i = 0; i < TEST_BLOCK_SIZE; i++)
+                codec->output[i] = (i + seed) % 256;
+            SEM_pend(&var_8081cd84, 10);
+            *size = 0;
+        } else {
+            transfer_channel_request_space(codec->channel, *size + TEST_DIGEST_SIZE);
+            waiting = 1;
+        }
+    }
 }

@@ -134,7 +134,7 @@ typedef struct Codec {
     int (*create)(struct Codec *codec);
     int (*delete)(struct Codec *codec);
     int (*process)(struct Codec *codec, unsigned *consumed);
-    int (*encode)(struct Codec *codec, unsigned *produced, unsigned *consumed);
+    int (*encode)(struct Codec *codec, unsigned *consumed, unsigned *produced);
     int (*needs_data)(struct Codec *codec);
     CodecEvent *events;
     QUE_Handle free_events;
