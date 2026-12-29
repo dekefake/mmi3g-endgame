@@ -1,0 +1,18 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZTV87CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent=0x099b8aa4 _ZN44CSPHObexAuthenticationSARequestInternalEventD2Ev=0x090e8900 _ZN87CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEventD1Ev=0x090e9060 _ZN87CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEventD0Ev=0x090e9080 _ZdlPv=0x0807e414 */
+
+#pragma interface
+
+class CSPHObexAuthenticationSARequestInternalEvent {
+public:
+    virtual ~CSPHObexAuthenticationSARequestInternalEvent();
+};
+
+class CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent : public CSPHObexAuthenticationSARequestInternalEvent {
+public:
+    virtual ~CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent();
+};
+
+CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent::~CSPHObexAuthenticationSARequestEventReceiverSPHObexAuthenticationSARequestInternalEvent()
+{
+}

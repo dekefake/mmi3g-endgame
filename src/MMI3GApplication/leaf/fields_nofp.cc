@@ -10,8 +10,6 @@ int FUN_08c8413a(int a, int b) { int t1 = *(int *)(a + 16); int t2 = *(int *)(60
 int FUN_08c8414c(int a, int b) { int t1 = *(int *)(a + 16); int t2 = *(int *)(636 + t1); *(int *)b = t2; return (t1 + 804); }
 void FUN_08c873cc(int a) { *(int *)a = 33554432; }
 extern char R_d_09a31390[] __asm__("d_09a31390"); void FUN_08c89ae4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 24) = (int)R_d_09a31390; }
-void FUN_08c8a328(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
-void FUN_08c8a336(int a) { *(int *)a = 0; }
 int FUN_08c9024e(int a) { int t1 = *(int *)(a + 40); return t1; }
 int FUN_08c90256(int a) { int t1 = *(int *)(a + 884); return t1; }
 int FUN_08c93ae4(int a) { int t1 = *(int *)(a + 884); return t1; }

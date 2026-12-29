@@ -1,0 +1,60 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: _ZTV37CCtemicbluetoothserviceReaderObject22=0x099e8874 _ZN36CCtemicbluetoothserviceReaderObject2D2Ev=0x0922b658 _ZN37CCtemicbluetoothserviceReaderObject22D1Ev=0x0922b6e0 _ZN37CCtemicbluetoothserviceReaderObject22D0Ev=0x0922b6b4 _ZdlPv=0x0807e414 _ZTV71CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject4=0x099e889c _ZN36CCtemicbluetoothserviceReaderObject4D2Ev=0x0922b97c _ZN71CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject4D1Ev=0x0922ba04 _ZN71CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject4D0Ev=0x0922b9d8 _ZTV71CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject6=0x099e8904 _ZN36CCtemicbluetoothserviceReaderObject6D2Ev=0x0922be38 _ZN71CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject6D1Ev=0x0922bec0 _ZN71CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject6D0Ev=0x0922be94 _ZTV71CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject8=0x099e8964 _ZN36CCtemicbluetoothserviceReaderObject8D2Ev=0x0922c220 _ZN71CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject8D1Ev=0x0922c2a8 _ZN71CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject8D0Ev=0x0922c27c */
+
+#pragma interface
+
+class CCtemicbluetoothserviceReaderObject2 {
+public:
+    virtual ~CCtemicbluetoothserviceReaderObject2();
+};
+
+class CCtemicbluetoothserviceReaderObject22 : public CCtemicbluetoothserviceReaderObject2 {
+public:
+    virtual ~CCtemicbluetoothserviceReaderObject22();
+};
+
+class CCtemicbluetoothserviceReaderObject4 {
+public:
+    virtual ~CCtemicbluetoothserviceReaderObject4();
+};
+
+class CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject4 : public CCtemicbluetoothserviceReaderObject4 {
+public:
+    virtual ~CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject4();
+};
+
+class CCtemicbluetoothserviceReaderObject6 {
+public:
+    virtual ~CCtemicbluetoothserviceReaderObject6();
+};
+
+class CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject6 : public CCtemicbluetoothserviceReaderObject6 {
+public:
+    virtual ~CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject6();
+};
+
+class CCtemicbluetoothserviceReaderObject8 {
+public:
+    virtual ~CCtemicbluetoothserviceReaderObject8();
+};
+
+class CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject8 : public CCtemicbluetoothserviceReaderObject8 {
+public:
+    virtual ~CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject8();
+};
+
+CCtemicbluetoothserviceReaderObject22::~CCtemicbluetoothserviceReaderObject22()
+{
+}
+
+CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject4::~CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject4()
+{
+}
+
+CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject6::~CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject6()
+{
+}
+
+CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject8::~CCtemicbluetoothserviceReaderObject2CtemicbluetoothserviceReaderObject8()
+{
+}
