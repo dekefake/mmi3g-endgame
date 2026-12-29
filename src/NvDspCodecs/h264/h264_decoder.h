@@ -24,6 +24,15 @@ typedef struct {
     int frame_num;
 } PictureState;
 
+typedef struct {
+    int poc;
+    int buf_id;
+    int frame_num;
+#ifdef H264_MAIN
+    int unknown_c;
+#endif
+} PocBufferId;
+
 #ifdef H264_MAIN
 #include "../h264mp/h264mp_decoder.h"
 #else
@@ -35,7 +44,9 @@ struct H264Decoder {
     unsigned char unknown_1c[836];
     SeiState *sei;
     unsigned char pic_struct;
-    unsigned char unknown_365[235];
+    unsigned char unknown_365[147];
+    PocBufferId *poc_buf_id_map;
+    unsigned char unknown_3fc[84];
     PictureState *picture;
 };
 #endif
