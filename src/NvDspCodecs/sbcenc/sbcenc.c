@@ -258,15 +258,17 @@ void sbcenc_calculate_bits(const struct sbc_frame *frame, int (*bits)[8], uint8_
 
 int sbcenc_pack_frame(uint8_t *data, struct sbc_frame *frame, size_t len, int *written)
 {
-	int produced;
-	uint8_t crc_header[11];
-	int crc_pos;
+	int blocks, ch, sf4;
+	int32_t *in;
+	int n, produced, blk;
+	uint8_t *scale;
+	int sb, room;
 	uint8_t sf;
-	int ch, sb, blk;
+	uint8_t crc_header[11];
 	int bits[2][8];
-	int scalefactor[2][8];
-	int room, rest;
 	uint16_t audio_sample;
+	int crc_pos;
+	int scalefactor[2][8];
 
 	if (len < 4)
 		return SBC_ERROR_LENGTH;
@@ -337,10 +339,13 @@ int sbcenc_pack_frame(uint8_t *data, struct sbc_frame *frame, size_t len, int *w
 #pragma MUST_ITERATE(4,8)
 		for (sb = 0; sb < frame->subbands; sb++) {
 			frame->scale_factor[ch][sb] = 0;
+			blocks = frame->blocks;
 			scalefactor[ch][sb] = 2;
 #pragma MUST_ITERATE(4,16)
-			for (blk = 0; blk < frame->blocks; blk++) {
-				while (scalefactor[ch][sb] < _abs(frame->sb_sample_f[blk][ch][sb] >> 15)) {
+			for (blk = 0; blk < blocks; blk++) {
+				int sample = _abs(frame->sb_sample_f[blk][ch][sb] >> 15);
+
+				while (scalefactor[ch][sb] < sample) {
 					frame->scale_factor[ch][sb]++;
 					scalefactor[ch][sb] *= 2;
 				}
@@ -367,7 +372,9 @@ int sbcenc_pack_frame(uint8_t *data, struct sbc_frame *frame, size_t len, int *w
 				scalefactor_j[ch][sb] = 2;
 #pragma MUST_ITERATE(4,16)
 				for (blk = 0; blk < frame->blocks; blk++) {
-					while (scalefactor[ch][sb] < _abs(frame->sb_sample_f[blk][ch][sb] >> 15)) {
+					int sample = _abs(frame->sb_sample_f[blk][ch][sb] >> 15);
+
+					while (scalefactor[ch][sb] < sample) {
 						scale_factor_j[ch][sb]++;
 						scalefactor_j[ch][sb] *= 2;
 					}
@@ -413,10 +420,14 @@ int sbcenc_pack_frame(uint8_t *data, struct sbc_frame *frame, size_t len, int *w
 		return -1;
 
 	for (ch = 0; ch < frame->channels; ch++) {
+		scale = frame->scale_factor[ch];
+
 #pragma MUST_ITERATE(4,8)
 		for (sb = 0; sb < frame->subbands; sb++) {
-			data[produced >> 3] |= (frame->scale_factor[ch][sb] & 0x0F) << (4 - (produced & 7));
-			crc_header[crc_pos >> 3] |= (frame->scale_factor[ch][sb] & 0x0F) << (4 - (crc_pos & 7));
+			sf4 = _extu(*scale++, 28, 28);
+
+			data[produced >> 3] |= sf4 << (4 - (produced & 7));
+			crc_header[crc_pos >> 3] |= sf4 << (4 - (crc_pos & 7));
 
 			produced += 4;
 			crc_pos += 4;
@@ -430,12 +441,14 @@ int sbcenc_pack_frame(uint8_t *data, struct sbc_frame *frame, size_t len, int *w
 #pragma MUST_ITERATE(4,16)
 	for (blk = 0; blk < frame->blocks; blk++) {
 		for (ch = 0; ch < frame->channels; ch++) {
+			in = frame->sb_sample_f[blk][ch];
+
 #pragma MUST_ITERATE(4,8)
 			for (sb = 0; sb < frame->subbands; sb++) {
-				int n = bits[ch][sb];
+				n = bits[ch][sb];
 
 				if (n > 0) {
-					int32_t sample = frame->sb_sample_f[blk][ch][sb];
+					int32_t sample = *in++;
 					uint32_t frac = sample & 0x7fff;
 					int32_t whole = (sample >> 15) + scalefactor[ch][sb];
 					uint16_t shift = 32 - _lmbd(1, scalefactor[ch][sb]);
@@ -443,14 +456,13 @@ int sbcenc_pack_frame(uint8_t *data, struct sbc_frame *frame, size_t len, int *w
 					audio_sample = ((((frac << n) - frac) >> 15) + ((whole << n) - whole)) >> shift;
 					room = 8 - produced % 8;
 					if (n < room) {
-						data[produced / 8] |= _extur(audio_sample, (((32 - n) & 31) << 5) | ((32 - n) & 31)) << (room - n);
+						data[produced / 8] |= _extur(audio_sample, ((32 - n) & 31) | (((32 - n) & 31) << 5)) << (room - n);
 						produced += n;
 					} else {
 						data[produced / 8] |= _extur(audio_sample, (((32 - n) & 31) << 5) | ((32 - room) & 31));
 						produced += room;
-						rest = n - room;
-						data[produced / 8] |= _extur(audio_sample, (((32 - rest) & 31) << 5) | ((32 - rest) & 31)) << (8 - rest);
-						produced += rest;
+						data[produced / 8] |= _extur(audio_sample, ((32 - (n - room)) & 31) | (((32 - (n - room)) & 31) << 5)) << (8 - n + room);
+						produced += n - room;
 					}
 				} else {
 					frame->audio_sample[blk][ch][sb] = 0;
@@ -468,6 +480,11 @@ int sbcenc_pack_frame(uint8_t *data, struct sbc_frame *frame, size_t len, int *w
 }
 
 #define SUB(a, b)	_sadd(a, -(b))
+
+static inline int sbcenc_add(int a, int b)
+{
+	return _sadd(a, b);
+}
 
 static inline int32_t sbcenc_mul(int32_t a, int32_t b)
 {
@@ -540,34 +557,33 @@ void sbcenc_matrix_4_subbands(struct sbc_encoder_state *state)
 	int32_t *Y = state->Y;
 	int32_t *S = state->S;
 	int32_t a, b, c, d;
-	int32_t t0, t1, t2, t3, t4, t5;
 	int32_t even0, even1, odd0, odd1;
+	int32_t t0, t1, t2, t3, t4, t5;
 	int i;
 
-	a = _sadd(Y[0], Y[4]);
-	b = _sadd(Y[1], Y[3]);
+	a = sbcenc_add(Y[0], Y[4]);
+	b = sbcenc_add(Y[1], Y[3]);
 	c = Y[2];
 	d = SUB(Y[5], Y[7]);
-
 	t1 = sbcenc_mul(c, sbc_cos_matrix_4[0][2]);
-	t2 = sbcenc_mul(b, sbc_cos_matrix_4[0][1]);
-	t0 = sbcenc_mul(a, sbc_cos_matrix_4[0][0]);
-	t3 = sbcenc_mul(d, sbc_cos_matrix_4[0][5]);
-	t4 = sbcenc_mul(d, sbc_cos_matrix_4[0][1]);
-	t5 = sbcenc_mul(b, sbc_cos_matrix_4[0][5]);
-
-	even0 = _sadd(t1, t0);
-	even1 = SUB(t1, t0);
-	odd0 = _sadd(t2, t3);
-	odd1 = SUB(t5, t4);
 
 	for (i = 0; i < 8; i++)
 		Y[i] = 0;
 
-	S[0] = _sadd(even0, odd0);
-	S[1] = _sadd(even1, odd1);
-	S[2] = SUB(even1, odd1);
+	t2 = sbcenc_mul(b, sbc_cos_matrix_4[0][1]);
+	t3 = sbcenc_mul(d, sbc_cos_matrix_4[0][5]);
+	t0 = sbcenc_mul(a, sbc_cos_matrix_4[0][0]);
+	even0 = sbcenc_add(t1, t0);
+	even1 = SUB(t1, t0);
+	odd0 = sbcenc_add(t2, t3);
+	t4 = sbcenc_mul(d, sbc_cos_matrix_4[0][1]);
+	t5 = sbcenc_mul(b, sbc_cos_matrix_4[0][5]);
+	odd1 = SUB(t5, t4);
+
+	S[0] = sbcenc_add(even0, odd0);
 	S[3] = SUB(even0, odd0);
+	S[1] = sbcenc_add(even1, odd1);
+	S[2] = SUB(even1, odd1);
 }
 
 void sbcenc_analyze_4_subbands(struct sbc_encoder_state *state, struct sbc_frame *frame, int ch, int blk)

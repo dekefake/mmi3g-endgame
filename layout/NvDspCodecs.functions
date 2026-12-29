@@ -674,7 +674,7 @@
 809a2de0 ca0 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_calculate_bits -o2 --symdebug:none -mt -mh
 809a3a80 d40 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_pack_frame -o2 --symdebug:none -mt -mh
 809a47c0 680 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_matrix_8_subbands -o2 --symdebug:none -mt -mh
-809a4e40 19c src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_matrix_4_subbands -o2 --symdebug:none -mt -mh
+809a4e40 19c src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_matrix_4_subbands -o2 --symdebug:none -mt -mh
 809a4fdc 1a0 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_analyze_4_subbands -o2 --symdebug:none -mt -mh
 809a517c 1f4 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_analyze_8_subbands -o2 --symdebug:none -mt -mh
 809a5370 18c src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_analyze_frame -o2 --symdebug:none -mt -mh
