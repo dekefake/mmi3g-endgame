@@ -266,7 +266,7 @@ int StarRecFile_Read(int slot, void *data, int type, int type2, int (*read)(int 
     __asm__("FUN_08100150");
 int StarRecPhone_Parse(const char *text, int *len) __asm__("FUN_08100a00");
 const char *StarRecCode_GetName(const char *names, int code) __asm__("FUN_08103f58");
-void DsrPhase_2619(void *slot) __asm__("FUN_081103f4");
+void GrammarNames_Free(void *slot) __asm__("FUN_081103f4");
 void StarRecModel_Free(void *p) __asm__("FUN_08105690");
 int StarRecSearch_Free(void *p) __asm__("FUN_08107c88");
 void StarRecFeat_Free(void *p) __asm__("FUN_0810db54");

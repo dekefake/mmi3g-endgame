@@ -14,8 +14,6 @@ int SAIPDbgData_ClearRequests(struct SAIPDbgData *dbg)
     return ret;
 }
 
-int SAIPDbgData_ModeListReset(struct SAIPDbgData *dbg) __asm__("FUN_0809a16c");
-
 int SAIPDbgData_ModeListReset(struct SAIPDbgData *dbg)
 {
     int ret = 1;

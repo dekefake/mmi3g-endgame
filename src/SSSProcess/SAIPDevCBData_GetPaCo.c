@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saip.h"
 
-int SAIPDevCBData_GetPaCo(struct SAIPDevCBData *d, void * *v) __asm__("FUN_080f92da");
-
 int SAIPDevCBData_GetPaCo(struct SAIPDevCBData *d, void * *v)
 {
     int ret = 1;

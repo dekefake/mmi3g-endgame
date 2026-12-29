@@ -3,8 +3,6 @@
 
 union GdmResSlot *GdmRes_PopSlots(struct GdmRes *res, int count) __asm__("FUN_080a7c74");
 
-void GdmRes_SaveFrame(struct GdmRes *res) __asm__("FUN_080a7e88");
-
 void GdmRes_SaveFrame(struct GdmRes *res)
 {
     union GdmResSlot *frame = GdmRes_Reserve(res, 10);

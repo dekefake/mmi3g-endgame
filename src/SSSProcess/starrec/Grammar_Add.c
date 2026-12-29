@@ -17,8 +17,8 @@ int Grammar_Add(struct GrammarList *list, int source)
         internStarRec_PAL_free(grammar);
         return 0xce10;
     }
-    grammar->f16 = used;
-    grammar->f20 = used;
+    grammar->empty = used;
+    grammar->tooLong = used;
     grammar->maxScore = 2500000;
     grammar->maxTotal = 2500000;
     grammar->f36 = -1;

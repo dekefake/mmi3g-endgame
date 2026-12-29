@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spm/scl.h"
 
-int SCL_GetIndex(struct SCL *scl, int **index, int *count) __asm__("FUN_08084a00");
-
 int SCL_GetIndex(struct SCL *scl, int **index, int *count)
 {
     struct SCLData *buf;

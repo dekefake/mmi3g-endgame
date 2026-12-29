@@ -8,17 +8,6 @@ struct MeanInfo {
     const int *values;
 };
 
-struct MeanBlock {
-    int f0;
-    int f4;
-    int f8;
-    const int *values;
-    short *means;
-    int f20;
-    short *old;
-};
-
-int MeanBlock_Reset(struct MeanBlock *block) __asm__("FUN_0810d674");
 int MeanBlock_Create(struct MeanBlock **handle, void **extra, struct MeanInfo *info) __asm__("FUN_0810d6dc");
 
 int MeanBlock_Create(struct MeanBlock **handle, void **extra, struct MeanInfo *info)

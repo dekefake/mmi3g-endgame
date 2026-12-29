@@ -7,7 +7,7 @@ int sseSetParam(void *sse, int id, int value) __asm__("sseSetParam");
 int sseProcess(void *sse, struct SrecSignal *signal, const short **input, int f12,
                const short **input2) __asm__("sseProcess");
 void Srec_013(int profile, int id, int count) __asm__("FUN_080b5230");
-int DsrPhase_2549(struct SrecPcm *pcm) __asm__("FUN_0810cf84");
+int DataBuf_GetCount(struct SrecPcm *pcm) __asm__("FUN_0810cf84");
 int DataBuf_Skip(struct SrecPcm *pcm, int count) __asm__("FUN_0810cf58");
 int DataBuf_Write(struct SrecPcm *pcm, const short *samples, int count) __asm__("FUN_0810ce2e");
 void Srec_004(int f716, const short *samples, int count) __asm__("FUN_080b3560");
@@ -101,7 +101,7 @@ int Srec_ProcessInput(struct Srec *srec, int last)
             session->samples.print(session->samples.context, session->samples.user, input, size, 2);
         if (srec->f628) {
             int written;
-            int room = session->pcm->size - DsrPhase_2549(session->pcm);
+            int room = session->pcm->size - DataBuf_GetCount(session->pcm);
 
             if (room < size)
                 DataBuf_Skip(session->pcm, size);

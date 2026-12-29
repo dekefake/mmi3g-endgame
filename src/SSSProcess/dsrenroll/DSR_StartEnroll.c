@@ -7,7 +7,6 @@ char *StarRec_PAL_strcpy(char *dst, const char *src);
 const char *playerIsTep(const char *name) __asm__("FUN_080654d0");
 int playerIsVepFile(const char *name) __asm__("FUN_08065504");
 char *SSVERulePatternList_GetPatternfile4VERule(void *list, const char *rulename) __asm__("FUN_0806ff4c");
-int DSR_GetParam(void *handle, int id, ...) __asm__("FUN_080aacb0");
 int DsrF_StartEnroll(void *handle, const char *rulename, int pattern_nr) __asm__("FUN_080af564");
 int DSR_StartEnroll(void *data, struct GCFStruct *msg) __asm__("FUN_08067bc4");
 

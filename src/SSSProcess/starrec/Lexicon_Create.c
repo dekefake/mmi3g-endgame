@@ -1,56 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "lexfind.h"
-
-struct LexiconEntry {
-    int f0[18];
-};
-
-struct LexiconModel {
-    int f0[14];
-};
-
-struct LexiconData {
-    int size;
-    int f4[3];
-    struct LexiconModel *models;
-};
-
-struct Lexicon {
-    struct LexiconData *data;
-    int size;
-    int f8;
-    char *f12;
-    int f16;
-    int f20;
-    void *f24;
-    int f28[2];
-    void *f36;
-    int f40[2];
-    void *f48;
-    int f52;
-    int f56;
-    void *f60;
-    int f64;
-    int f68;
-    void *f72;
-    int f76[4];
-    void *f92;
-    int f96[2];
-    void *f104;
-    int f108[22];
-    int f196;
-    short f200;
-    double f204;
-    int f212[3];
-    int f224;
-    struct LexiconEntry *entries;
-    int entrySize;
-    int entryCount;
-    int f240;
-    unsigned short bits[10];
-    int f264[129];
-    int f780;
-};
+#include "lexicon.h"
 
 struct LexiconOwner {
     int f0[65];
@@ -70,9 +20,6 @@ const char *trace_file;
 
 int StarRec_PAL_printf(const char *format, ...);
 void *StarRec_PAL_fopen(const char *name, const char *mode);
-void LexiconEntry_Init(struct LexiconEntry *entry) __asm__("FUN_08112d22");
-int LexiconEntry_Load(struct LexiconModel *model, int size, struct LexiconEntry *entry) __asm__("FUN_08112d88");
-int Lexicon_Free(struct Lexicon **handle) __asm__("FUN_08107d98");
 int Lexicon_Create(struct LexiconOwner *owner, struct Lexicon **handle, int size) __asm__("FUN_08107ec0");
 
 int Lexicon_Create(struct LexiconOwner *owner, struct Lexicon **handle, int size)

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spm/msg.h"
 
-struct SPMMsgParam *SPMMsg_NewParam(void) __asm__("FUN_08081130");
-
 struct SPMMsgParam *SPMMsg_NewParam(void)
 {
     struct SPMMsgParam *param = internStarRec_PAL_malloc(sizeof(*param));

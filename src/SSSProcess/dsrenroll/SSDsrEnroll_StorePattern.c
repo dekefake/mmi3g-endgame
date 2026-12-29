@@ -15,8 +15,6 @@ int SSVERulePatternList_SetIncompleteEncodedVEPrompt(void *list, const char *nam
 int SSVERulePatternList_RemoveVEPrompt(void *list, const char *name) __asm__("FUN_08070c50");
 int StarRec_EncoderMgr_Abort(void *mgr, const char *name) __asm__("FUN_0809ee24");
 
-int SSDsrEnroll_StorePattern(struct SSDsrEnroll *enroll, int number, const char *rulename) __asm__("FUN_080655f4");
-
 int SSDsrEnroll_StorePattern(struct SSDsrEnroll *enroll, int number, const char *rulename)
 {
     int ret = 1;

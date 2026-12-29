@@ -44,7 +44,7 @@ struct Tag *Tag_JoinLists(struct Chart *chart, struct Tag *list, struct Tag *oth
             to = range & 0xff;
     }
     if (from != 1000 && to != -1) {
-        weight = &((int *)chart->f84)[from];
+        weight = &chart->weights[from];
         score = *weight++;
         for (i = from + 1; i < to; i++)
             score = (score * *weight++ + 500) / 1000;

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "signal.h"
 
-int DataBuf_Write(struct DataBuf *buf, const short *in, int count) __asm__("FUN_0810ce2e");
-
 int DataBuf_Write(struct DataBuf *buf, const short *in, int count)
 {
     int end;

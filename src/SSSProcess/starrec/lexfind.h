@@ -108,6 +108,8 @@ struct LexCols {
     int nlanguages;
 };
 
+struct StarRecCodeBook;
+
 struct Rps {
     void *items;
     int count;

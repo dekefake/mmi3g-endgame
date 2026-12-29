@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saop/saop.h"
 
-int SaopChain_GetName(struct SaopChain *chain, const char **name) __asm__("FUN_08090854");
-
 int SaopChain_GetName(struct SaopChain *chain, const char **name)
 {
     int ret = 0;

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
-struct Chart *Chart_Create(int count) __asm__("FUN_0810f8b8");
-
 struct Chart *Chart_Create(int count)
 {
     struct Chart *chart = internStarRec_PAL_calloc(sizeof(struct Chart), 1);
@@ -11,7 +9,7 @@ struct Chart *Chart_Create(int count)
         return 0;
     Agenda_Init(chart);
     if (chart->error != 0) {
-        Search_Free(chart);
+        Chart_Free(chart);
         return 0;
     }
     chart->scorePool = mempool_newpool(20, 5, 1, "results");
@@ -20,7 +18,7 @@ struct Chart *Chart_Create(int count)
     if (chart->scorePool != 0 && chart->valuePool != 0 && chart->results != 0)
         chart->nresults = count;
     else {
-        Search_Free(chart);
+        Chart_Free(chart);
         chart = 0;
     }
     return chart;

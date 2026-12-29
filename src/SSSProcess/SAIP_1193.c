@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saip/saipmodule.h"
 
-int SAIP_AddDbgRequest(struct Saip *saip, struct GCFStruct *gcf) __asm__("FUN_080982a8");
-
 int SAIP_AddDbgRequest(struct Saip *saip, struct GCFStruct *gcf)
 {
     int ret = 3;
@@ -15,8 +13,6 @@ int SAIP_AddDbgRequest(struct Saip *saip, struct GCFStruct *gcf)
     }
     return ret;
 }
-
-int SAIP_ResetDbgStatus(struct Saip *saip) __asm__("FUN_080982d0");
 
 int SAIP_ResetDbgStatus(struct Saip *saip)
 {

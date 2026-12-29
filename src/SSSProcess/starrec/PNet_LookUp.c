@@ -38,7 +38,6 @@ extern int trace_steps;
 int pnet_once = 1;
 extern char PNet_utf8[];
 
-int PNet_ToUtf8(const unsigned short *text, int begin, int end) __asm__("FUN_0810947c");
 int LexFind_Get(void *lexicon, const unsigned short *text, int len, int *found, unsigned short *mask,
                 unsigned short *right, int *whole, unsigned short *flags, void *options) __asm__("FUN_081075f8");
 int PNet_LookUp(struct Phonetizer *self, struct PNetText *net, struct PNetArc *first, struct PNetArc *last, int *result)

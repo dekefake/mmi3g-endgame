@@ -10,9 +10,9 @@ struct ChartEntry *Chart_NextBest(struct Chart *chart)
         while (chart->bestPos < chart->bestBlock->count) {
             chart->bestPos++;
             if (entry->score >= 0) {
-                if (entry->rule == 0 && entry->key == chart->bestKey)
+                if (entry->symbol == 0 && entry->key == chart->bestKey)
                     return entry;
-                if (entry->rule == 0 && entry->key == 0 && entry->f4 == 0)
+                if (entry->symbol == 0 && entry->key == 0 && entry->rule == 0)
                     return entry;
             }
             entry++;

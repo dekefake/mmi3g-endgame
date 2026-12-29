@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "scl.h"
 
-int SCL_Free(struct SCL **scl) __asm__("FUN_08083e00");
-
 int SCL_Free(struct SCL **scl)
 {
     int ret = 1;

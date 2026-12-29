@@ -9,9 +9,6 @@ int SS_GetFilePath(void *cdispatcher, const char *dirname, const char *filename,
 void SS_FreePath(char *path) __asm__("FUN_0806d7a0");
 
 int SSVERulePatternList_GetFileName4Rule(struct VERulePatternList *handle, int number, const char *rulename,
-                                         char **fileName) __asm__("FUN_080703f0");
-
-int SSVERulePatternList_GetFileName4Rule(struct VERulePatternList *handle, int number, const char *rulename,
                                          char **fileName)
 {
     struct VERulePatternList *list;

@@ -10,8 +10,6 @@ int GCFStruct_CreateRespHeader(struct GCFStruct *req, struct GCFStruct **resp);
 int GCFStruct_GetString(struct GCFStruct *gcf, const char *name, const char **value);
 int GCFStruct_AppendIdentFV(struct GCFStruct *gcf, const char *name, const char *value);
 int GCFStruct_FreeGCFStruct(struct GCFStruct *gcf);
-int VERulePatternList_SetVERulePatternInList(struct VERulePatternList *handle, struct GCFStruct *msg)
-    __asm__("FUN_08070ce8");
 
 int VERulePatternList_SetVERulePatternInList(struct VERulePatternList *handle, struct GCFStruct *msg)
 {

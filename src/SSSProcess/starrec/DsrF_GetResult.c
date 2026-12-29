@@ -127,7 +127,7 @@ int Srec_GetWordKind(void *srec, int word) __asm__("FUN_080c0034");
 int Srec_GetWordCount(void *srec) __asm__("FUN_080bf4e0");
 int Srec_FindWord(void *srec, const char *text) __asm__("FUN_080bf4ac");
 int DsrTiming_ResolveSpan(struct DsrTiming *timing, int span, int *value) __asm__("FUN_080ada44");
-int DsrResult_Build(void *search, unsigned int count, int *names, int *words, int *spans, int *confidences,
+int SearchTask_Run(void *search, unsigned int count, int *names, int *words, int *spans, int *confidences,
                     struct ResultNode **nodes, unsigned int index) __asm__("FUN_080b239c");
 int DsrF_ResolveResult(int handle, struct ResultNode *node, unsigned short last) __asm__("FUN_080b0728");
 int DsrF_GetResult(unsigned int handle, unsigned short index, struct ResultNode **result) __asm__("FUN_080b09b4");
@@ -431,7 +431,7 @@ int DsrF_GetResult(unsigned int handle, unsigned short index, struct ResultNode 
             if (n > 1 && StarRec_PAL_strcmp(rules->text + rules->offsets[total - n + 2], "%invoc") == 0)
                 ((struct DsrSearch *)DSR_handles[handle]->search)->info->invoked = 1;
             ((struct DsrSearch *)DSR_handles[handle]->search)->info->mode = DSR_handles[handle]->config->f2188;
-            ret = DsrResult_Build(DSR_handles[handle]->search, count, wordNames, wordIds, wordSpans, wordConfidences,
+            ret = SearchTask_Run(DSR_handles[handle]->search, count, wordNames, wordIds, wordSpans, wordConfidences,
                                   &nodes, index);
         }
         StarRec_PAL_sprintf(timing->text, "%d", score);

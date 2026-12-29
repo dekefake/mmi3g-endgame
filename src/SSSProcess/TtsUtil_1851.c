@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "spellm/spellm.h"
 
-int Spellm_IsLess(struct Spellm *spellm, int a, int b, int longer) __asm__("FUN_080d4b3c");
-
 int Spellm_IsLess(struct Spellm *spellm, int a, int b, int longer)
 {
     int cmp;

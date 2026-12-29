@@ -14,7 +14,7 @@ void SSDsr_RecogCallback(int handle, int type, struct DsrFrame *frame, struct SS
     } else if (dsr->vqv == 0) {
         CDispatcher_SendError2Router(dsr->router, "ERROR: DsrRecogCallback(), No VQV file instance.");
     } else {
-        if (SSDsr_WriteFrame(dsr->vqv, frame->type, frame->data) == 1)
+        if (RecogFile_Write(dsr->vqv, frame->type, frame->data) == 1)
             return;
         CDispatcher_SendError2Router(dsr->router, "ERROR: DsrRecogCallback(), SSDsrVqv_WriteFrame() failed.");
     }

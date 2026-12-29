@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "prompter/player.h"
 
-int playerPlayerDecoderDeInit(struct PlayDec **dec) __asm__("FUN_08061a4c");
-
 int playerPlayerDecoderDeInit(struct PlayDec **dec)
 {
     struct PlayDec *d;

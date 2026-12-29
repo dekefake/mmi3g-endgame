@@ -3,8 +3,6 @@
 
 int PaCo_Init(void **paco, int size, unsigned int channels, int a, int b);
 
-int SAIPDevCBData_InitPaCo(struct SAIPDevCBData *d) __asm__("FUN_080f90d0");
-
 int SAIPDevCBData_InitPaCo(struct SAIPDevCBData *d)
 {
     int ret = 1;

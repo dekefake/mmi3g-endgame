@@ -168,8 +168,6 @@ static inline int SAIP_SendVersionResponse(struct Saip *saip, struct GCFStruct *
     return ret;
 }
 
-int SAIP_GetVersionCB(struct Saip *saip, struct GCFStruct *gcf) __asm__("FUN_08093890");
-
 int SAIP_GetVersionCB(struct Saip *saip, struct GCFStruct *gcf)
 {
     int ret = 0;

@@ -1,8 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "saop/saop.h"
 
-int SaopCore_GetIdleName(void *configMgr, char **name) __asm__("FUN_08090ca8");
-
 int SaopCore_GetIdleName(void *configMgr, char **name)
 {
     int ret = 0;

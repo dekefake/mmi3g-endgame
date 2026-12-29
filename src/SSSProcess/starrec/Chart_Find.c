@@ -1,7 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "chart.h"
 
-struct ChartEntry *Chart_Find(struct Chart *chart, int from, int to, int f4, int *rule, int f24, int f28)
+struct ChartEntry *Chart_Find(struct Chart *chart, int from, int to, struct ChartRule *rule,
+                              unsigned int *symbol,
+                              struct ChartEntry *left, struct ChartEntry *right)
 {
     struct ChartBlock *block = chart->blocks[(chart->size - from) * (chart->size - from + 1) / 2 + to - from];
     struct ChartEntry *entry = block->entries;
@@ -10,7 +12,7 @@ struct ChartEntry *Chart_Find(struct Chart *chart, int from, int to, int f4, int
     while (block != 0) {
         while (i < block->count) {
             i++;
-            if (entry->f4 == f4 && entry->f24 == f24 && entry->f28 == f28 && entry->rule == rule)
+            if (entry->rule == rule && entry->left == left && entry->right == right && entry->symbol == symbol)
                 return entry;
             entry++;
         }

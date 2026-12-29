@@ -27,8 +27,6 @@ int SaopFormat_Create(struct SaopFormat **out)
     return ret;
 }
 
-int SaopFormat_Destroy(struct SaopFormat **format) __asm__("FUN_08091e88");
-
 int SaopFormat_Destroy(struct SaopFormat **format)
 {
     int ret = 0;

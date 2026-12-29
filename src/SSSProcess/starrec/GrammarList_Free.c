@@ -18,13 +18,13 @@ void GrammarList_Free(struct GrammarList **plist)
             grammar = next;
         }
         list->head = 0;
-        if (list->names != 0) {
-            for (i = 0; i < list->nnames; i++) {
-                internStarRec_PAL_free(list->names[i]);
-                list->names[i] = 0;
+        if (list->scores != 0) {
+            for (i = 0; i < list->done; i++) {
+                internStarRec_PAL_free(list->scores[i]);
+                list->scores[i] = 0;
             }
-            internStarRec_PAL_free(list->names);
-            list->names = 0;
+            internStarRec_PAL_free(list->scores);
+            list->scores = 0;
         }
         internStarRec_PAL_free(list);
         list = 0;

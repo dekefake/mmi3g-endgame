@@ -32,44 +32,6 @@ struct Triples {
     struct Triples *next;
 };
 
-struct Window {
-    int left;
-    int width;
-    int right;
-    int tail;
-    int f16[5];
-    int start;
-    int end;
-    int last;
-    int pos;
-    int limit;
-};
-
-struct RecordTable {
-    int f0[16];
-    int *records;
-};
-
-struct HashItem {
-    struct HashItem *next;
-    int f4[2];
-    void *data;
-};
-
-struct Search {
-    int f0[17];
-    u16 count;
-    u16 f70;
-    struct HashItem **table;
-    int f76[5];
-    struct RecordTable *records;
-    void *bits;
-    void *used;
-    int f108[4];
-    void *pool;
-    void *pool2;
-};
-
 struct Voice {
     void *f0;
     void *f4;
@@ -122,11 +84,6 @@ double StarRec_PAL_exp(double x);
 void bitarray_set(void *bits, int index);
 void mempool_clear(void *pool);
 void mempool_freepool(void *pool);
-void Search_FreeTables(struct Search *search) __asm__("FUN_0810f534");
-void Search_ResetScores(struct Search *search) __asm__("FUN_0810f76c");
-void Search_FreeScores(struct Search *search) __asm__("FUN_08110f44");
-void Search_FreeNodes(struct Search *search) __asm__("FUN_081131b8");
-void HashItem_FreeData(void *data) __asm__("FUN_08113e90");
 void TtsBuffers_Reset(struct TtsBuffers *buffers) __asm__("FUN_080d32d4");
 int Utf8_Read(u8 **text, int *code) __asm__("FUN_080d2340");
 extern const long long tts_memSize;
@@ -143,10 +100,6 @@ int Block_GetRow(struct Block *block, int *count, short *keys, int *values, int 
 void Triples_Free(struct Triples **triples) __asm__("FUN_0810f1a8");
 struct Triples *Triples_Create(int cap, int id, struct Triples *next) __asm__("FUN_0810f1e4");
 int Triples_Append(struct Triples *triples, int a, int b, int c) __asm__("FUN_0810f2a0");
-void Window_Init(struct Window *window) __asm__("FUN_0810f43c");
-void Search_MarkRecord(struct Search *search, int index) __asm__("FUN_0810f594");
-void Search_Clear(struct Search *search) __asm__("FUN_0810f7a8");
-void Search_Free(struct Search *search) __asm__("FUN_0810f81c");
 int Voice_Free(struct Voice **voice) __asm__("FUN_080cbb78");
 int Voice_FreeData(struct Voice **voice) __asm__("FUN_080cbbc4");
 struct Voice *TtsData_FindVoice(struct TtsData *data, int id) __asm__("FUN_080cc0cc");

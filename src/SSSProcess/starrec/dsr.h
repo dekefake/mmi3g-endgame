@@ -27,20 +27,6 @@ struct DsrSwitch {
     int value;
 };
 
-struct Search {
-    int f0[27];
-    int error;
-};
-
-struct SearchTask {
-    int f0[2];
-    struct Search *search;
-    void *buffer;
-    void *records;
-    int f20[703];
-    int pending;
-};
-
 extern struct Dsr *DSR_handles[];
 
 int DsrF_CheckState(int handle, int state, ...) __asm__("FUN_080a8f5c");

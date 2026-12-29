@@ -19,7 +19,7 @@ struct Srec {
 
 void *memset(void *p, int c, unsigned int size);
 int ident_get(void *ident, const char *name, void *value, int *size);
-int DsrParam_GetType(void *param, int no) __asm__("FUN_08105208");
+int Rps_GetType(void *param, int no) __asm__("FUN_08105208");
 void *Rps_GetValue(void *param, int no) __asm__("FUN_081045e4");
 int DsrParam_IsIndex(int index) __asm__("FUN_080a9b38");
 void DsrF_ReportParam(int handle, int param, const char *text) __asm__("FUN_080a9100");
@@ -177,7 +177,7 @@ int DsrParam_ScanValuesV(int handle, int no, va_list args)
     dsr = DSR_handles[handle];
     param = dsr->param;
     srec = dsr->srec;
-    type = DsrParam_GetType(param, no);
+    type = Rps_GetType(param, no);
     kind = type & 255;
     value = Rps_GetValue(param, no);
     if (type < 0) {

@@ -20,8 +20,6 @@ int SCL_SetIndex(struct SCL *scl, int *index, int count)
     return ret;
 }
 
-int SCL_GetInfo(struct SCL *scl, char **data, int *size) __asm__("FUN_08084854");
-
 int SCL_GetInfo(struct SCL *scl, char **data, int *size)
 {
     struct SCLData *buf;

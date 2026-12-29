@@ -1,3 +1,9 @@
+#include "models.h"
+
+struct UdpOwner;
+struct DecoderNet;
+struct DecoderHyps;
+
 struct NodeScores {
     int f0[11];
     double scores[1];
@@ -77,27 +83,11 @@ struct UdpList {
     struct UdpItem *items;
 };
 
-struct PartModel {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-    int *ids;
-};
-
 struct FeatInfo {
     int f0;
     int f4;
     int f8;
     int f12;
-};
-
-struct NoiseModel {
-    int size;
-    int count;
-    int *input;
-    int *mean;
-    int *sum;
 };
 
 struct MemBlock {
@@ -115,13 +105,6 @@ struct MelBank {
     int bands;
     void *data;
     int owned;
-};
-
-struct DataBuf {
-    int size;
-    int pos;
-    int end;
-    short *data;
 };
 
 struct PreFilter {
@@ -223,9 +206,6 @@ void *memcpy(void *dst, const void *src, unsigned int size);
 
 int DynBuf_AddItem(void *data, int *size, int *count, int itemSize, int step, const char *caller)
     __asm__("FUN_0810793c");
-void PartModel_Free(struct PartModel **handle, int **map) __asm__("FUN_0810b150");
-void DataBuf_Free(struct DataBuf **buf) __asm__("FUN_0810cfac");
-void RpsTable_Free(void *table) __asm__("FUN_0810e6a4");
 void Lex_Trace(const char *format, ...) __asm__("FUN_081078ac");
 int PNet_AddNode(struct PNet *net) __asm__("FUN_081080e4");
 struct PNetNode *PNet_GetLastChild(struct PNet *net, int index) __asm__("FUN_08108144");
@@ -241,18 +221,11 @@ char *UdpList_GetNames(struct UdpList *list, int width) __asm__("FUN_0810a148");
 int Udp_TraceActivated(struct UdpOwner *owner, int count) __asm__("FUN_0810a1e4");
 void Udp_FreeNames(void *names) __asm__("FUN_0810a218");
 int PartModel_Create(struct PartModel **handle, int **map, struct FeatInfo *info) __asm__("FUN_0810b19c");
-int PartModel_Reset(struct PartModel *model) __asm__("FUN_0810b438");
 int MemBlock_FreeAll(struct MemBlock **handle) __asm__("FUN_0810b4dc");
 int MemBlock_Free(void **handle) __asm__("FUN_0810c528");
 void NoiseModel_Free(struct NoiseModel **handle, void **extra) __asm__("FUN_0810c694");
-int NoiseModel_Subtract(struct NoiseModel *model, const int *in, int *out) __asm__("FUN_0810c858");
-int NoiseModel_Reset(struct NoiseModel *model) __asm__("FUN_0810c8a4");
-int NoiseModel_SetMean(struct NoiseModel *model, const int *values) __asm__("FUN_0810c8e4");
 void MelBank_Free(struct MelBank **handle) __asm__("FUN_0810c910");
 struct MelBank *MelBank_Create(void *data, int size, int owned) __asm__("FUN_0810c950");
-int DataBuf_Read(struct DataBuf *buf, short *out, int count) __asm__("FUN_0810ced0");
-int DataBuf_Skip(struct DataBuf *buf, int count) __asm__("FUN_0810cf58");
-int DataBuf_Alloc(int size, struct DataBuf **out) __asm__("FUN_0810cfdc");
 void PreFilter_Reset(struct PreFilter *filter) __asm__("FUN_0810d060");
 void FftWork_Free(struct FftWork **handle, void ***buffer) __asm__("FUN_0810d094");
 void MemBlock_FreePair(struct MemBlock **handle, void **extra) __asm__("FUN_0810d688");
@@ -267,11 +240,6 @@ int IntLog2(int value) __asm__("FUN_0810e410");
 struct RpsInfo {
     int f0[2];
     int count;
-};
-
-struct RpsTable {
-    int *values;
-    int f4;
 };
 
 int RpsTable_Create(struct RpsTable **handle, struct RpsInfo *info) __asm__("FUN_0810e6e0");

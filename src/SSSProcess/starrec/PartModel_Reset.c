@@ -1,23 +1,9 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "signal.h"
 
-struct PartTable {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-    int f16;
-    int f20;
-    int f24;
-    int f28[72];
-    int f316[72];
-    int f604[37];
-    int f752[17];
-};
-
 int PartModel_Reset(struct PartModel *model)
 {
-    struct PartTable *table = (struct PartTable *)model->ids;
+    struct PartTable *table = model->table;
     int none;
     int i;
 
