@@ -23,7 +23,7 @@ int sbcenc_init(Codec **codec)
     encoder = nv_mem_calloc(heap_audio, sizeof(AudioEncoder), 4);
     if (encoder == 0)
         return 1;
-    encoder->codec.task.message_handler = codec_message_handler;
+    encoder->codec.task.handler = codec_message_handler;
     encoder->codec.format = nv_mem_calloc(heap_shared, sizeof(AudioFormat), SHARED_ALIGN);
     encoder->codec.format_size = sizeof(AudioFormat);
     *codec = &encoder->codec;
@@ -91,7 +91,7 @@ int sbcenc_setup(Codec *codec)
     codec->buffer = nv_mem_calloc(heap_audio, 0x20000, 4);
     codec->read_pointer = codec->buffer;
     codec->buffer_size = 0x20000;
-    codec->bytes_left = 0;
+    codec->inBufRemaining = 0;
     codec->unknown_140 = 0;
     codec->end_of_stream = 0;
     codec->low_water_mark = AUDIO_LOW_WATER_MARK;

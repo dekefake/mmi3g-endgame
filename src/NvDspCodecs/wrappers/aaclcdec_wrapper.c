@@ -15,7 +15,7 @@ int aaclcdec_init(Codec **codec)
     decoder = nv_mem_calloc(heap_audio, sizeof(AudioDecoder), 4);
     if (decoder == 0)
         return 1;
-    decoder->codec.task.message_handler = codec_message_handler;
+    decoder->codec.task.handler = codec_message_handler;
     decoder->codec.format = nv_mem_calloc(heap_shared, sizeof(AudioFormat), SHARED_ALIGN);
     if (decoder->codec.format == 0)
         return 1;
@@ -163,12 +163,12 @@ int aaclcdec_process(Codec *codec, unsigned *consumed)
         dynamic_params.size = sizeof(dynamic_params);
         status.size = sizeof(status);
         decoder->in.bufs[0] = codec->read_pointer;
-        if (codec->bytes_left > decoder->in_size) {
+        if (codec->inBufRemaining > decoder->in_size) {
             decoder->in.bufSizes[0] = decoder->in_size;
             in_args.numBytes = decoder->in_size;
         } else {
-            decoder->in.bufSizes[0] = codec->bytes_left;
-            in_args.numBytes = codec->bytes_left;
+            decoder->in.bufSizes[0] = codec->inBufRemaining;
+            in_args.numBytes = codec->inBufRemaining;
         }
         decoder->out.bufs[0] = codec->output_buffer;
         codec_status_set(codec, 14);
@@ -191,11 +191,11 @@ int aaclcdec_process(Codec *codec, unsigned *consumed)
             decoder->first = 0;
         }
         *consumed = out_args.bytesConsumed;
-        if (*consumed > codec->bytes_left)
-            *consumed = codec->bytes_left;
+        if (*consumed > codec->inBufRemaining)
+            *consumed = codec->inBufRemaining;
         if (out_args.unknown_20 != 0 || out_args.extendedError != 0) {
             if (XDM_ISFATALERROR(out_args.extendedError))
-                *consumed = codec->bytes_left;
+                *consumed = codec->inBufRemaining;
         }
         fn_8079fd80(codec, *consumed);
         if (status.numSamples) {

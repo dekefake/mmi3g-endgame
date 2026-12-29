@@ -32,7 +32,7 @@ int dtsadec_init(Codec **codec)
     decoder = nv_mem_calloc(heap_audio, sizeof(DtsDecoder), 4);
     if (decoder == 0)
         return 1;
-    decoder->codec.task.message_handler = codec_message_handler;
+    decoder->codec.task.handler = codec_message_handler;
     decoder->codec.format = nv_mem_calloc(heap_shared, sizeof(AudioFormat), SHARED_ALIGN);
     decoder->codec.format_size = sizeof(AudioFormat);
     *codec = &decoder->codec;

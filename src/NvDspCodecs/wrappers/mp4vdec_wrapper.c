@@ -14,7 +14,7 @@ int mp4vdec_init(Codec **codec)
     decoder = nv_mem_calloc(heap_video, sizeof(Mpeg4Decoder), 4);
     if (decoder == 0)
         return 1;
-    decoder->codec.task.message_handler = codec_message_handler;
+    decoder->codec.task.handler = codec_message_handler;
     decoder->codec.format = nv_mem_calloc(heap_shared, sizeof(VideoFormat), SHARED_ALIGN);
     decoder->codec.format_size = sizeof(VideoFormat);
     *codec = &decoder->codec;
@@ -199,10 +199,10 @@ int mp4vdec_process(Codec *codec, unsigned *consumed)
         in = &decoder->in;
         in->bufs[0] = codec->read_pointer;
         in->numBufs = 1;
-        in->bufSizes[0] = codec->bytes_left;
+        in->bufSizes[0] = codec->inBufRemaining;
         in_args.flags = &flags;
         *in_args.flags = 128;
-        in_args.numBytes = codec->bytes_left;
+        in_args.numBytes = codec->inBufRemaining;
         out_args.flags = 0;
         out_args.size = 20;
         out_args.unknown_24[0] = 0;

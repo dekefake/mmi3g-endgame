@@ -14,7 +14,7 @@ int h264mpdec_init(Codec **codec)
     decoder = nv_mem_calloc(heap_video, sizeof(VideoDecoder), 4);
     if (decoder == 0)
         return 1;
-    decoder->codec.task.message_handler = codec_message_handler;
+    decoder->codec.task.handler = codec_message_handler;
     decoder->codec.format = nv_mem_calloc(heap_shared, sizeof(VideoFormat), SHARED_ALIGN);
     decoder->codec.format_size = sizeof(VideoFormat);
     *codec = &decoder->codec;
@@ -138,7 +138,7 @@ int h264mpdec_process(Codec *codec, unsigned *consumed)
         in = &decoder->in;
         in->bufs[0] = codec->read_pointer;
         in->numBufs = 1;
-        in->bufSizes[0] = codec->bytes_left;
+        in->bufSizes[0] = codec->inBufRemaining;
         out = &decoder->out;
         out->numBufs = 3;
         out->bufSizes[0] = decoder->height * decoder->width;
@@ -153,14 +153,14 @@ int h264mpdec_process(Codec *codec, unsigned *consumed)
         if (codec->end_of_stream == 1)
             *in_args.flags |= 1;
         in_args.inputID = pts;
-        in_args.numBytes = codec->bytes_left;
+        in_args.numBytes = codec->inBufRemaining;
         out_args.size = sizeof(out_args);
         result = handle->fxns->process(handle, in, out, &in_args, &out_args);
         *consumed = out_args.bytesConsumed;
         if (out_args.bytesConsumed) {
             *consumed = out_args.bytesConsumed;
         } else {
-            *consumed = codec->bytes_left;
+            *consumed = codec->inBufRemaining;
         }
         if (result)
             return 1;
