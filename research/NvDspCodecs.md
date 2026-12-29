@@ -108,6 +108,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   function can compile differently behind other functions: compare it in its real file.
 - WMA Pro (4.32) needs `-o2 -ml3 -mt`; `-o3` makes the same code but reorders the functions of a file. Unused parameters still reserve registers.
   Minimum is `a < b ? a : b`, not an `if`; `acc = acc << 8; acc |= *p++;` is two statements; sizes are `sizeof(type)`, not a literal.
+- MPEG-4 needs `4.32 -o2 -ml3 -mi10` and its files compiled whole. It uses `static inline` helpers that take a struct pointer. A callee defined
+  further down in the file counts too: `mpeg4_restore_vector_row` matches only with `mpeg4_copy_rows` after it.
+- Software-pipelined loops that save `csr`, clear its lowest bit and restore it are what 4.32 makes without `-mi`; with any `-mi` it does not. So `csr` alone
+  does not prove hand-written assembly: try the function without `-mi` first. A conditional restore inside the loop is a better sign.
 - A function next to one with a 32-byte aligned loop gets `|| nop 1` pads: it matches only with that neighbour in the file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
 
@@ -147,6 +151,9 @@ Words that differ of the function's length, best draft:
 | `fn_8074c080`, `fn_8074d000` | saved registers: retry once `fn_8074758c`, `fn_80745aa0` and `fn_8074cd10` match |
 | `next_content_block`, `init_slots`, `init_ctx_pool`, `fn_8074c9ac`, `fn_8074e8c0`, `fn_8074cd10`, `fn_8074ea68`, `BN_div_word` | not close |
 | `fn_8074b4ac`, `fn_8074c940`, `fn_8074d2e0`, `fn_8074ddec` | empty; the last two not started |
+| `mpeg4_parse_visual_object`, `mpeg4_parse_visual_sequence` | 15 and 2 words, two saved registers swapped; declaration order, control flow, `restrict` and options tried |
+| MPEG-4 0x80767044, 0x8076433c | only padding: need 0x807667a0, 0x80766c98 and 0x80766ed8 in the file |
+| MPEG-4 0x807692b4, 0x809bcfe0, 0x809bc2dc, 0x80980ea0, 0x80984800, 0x80766c98, 0x807699e0, 0x8076c4e0, 0x8096a300, 0x8096de60, 0x8076c0a0, 0x8076c6c0, 0x8076c8e0 | registers, load order or unrolling; 10 of 79 words at best |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
 | WMV9 0x80708e44, 0x80724e80, 0x80725744, 0x8070d194, 0x8070d434, 0x809132a0, 0x809147e0, 0x80701c0c, 0x80719c70, 0x807197d8, 0x8072db68, 0x80719e08, 0x8072f4cc, 0x8072dd68, 0x8071a050, 0x8070b708, 0x8070c18c, 0x8070c384, 0x8070c3f0, 0x80719af4 | registers, order or size; retry with the right compiler |
