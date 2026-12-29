@@ -190,3 +190,32 @@ int mp3enc_delete(Codec *codec)
     nv_mem_free(heap_bitstream, codec->output_buffer, codec->output_buffer_size);
     return 0;
 }
+
+int mp3enc_process(Codec *codec, unsigned *produced, unsigned *consumed)
+{
+    AudioEncoder *encoder = (AudioEncoder *)codec;
+    IAUDENC_Obj *handle = encoder->handle;
+    IAUDENC_Status status;
+    IAUDENC_InArgs in_args;
+    IAUDENC_OutArgs out_args;
+    IAUDENC_DynamicParams dynamic_params;
+
+    in_args.size = sizeof(in_args);
+    out_args.size = sizeof(out_args);
+    in_args.numInSamples = 0x1200;
+    dynamic_params.size = sizeof(dynamic_params);
+    status.size = sizeof(status);
+    if (codec->read_pointer == 0) {
+    }
+    encoder->in.bufs[0] = codec->read_pointer;
+    encoder->out.bufs[0] = codec->unknown_440;
+    handle->fxns->process(handle, &encoder->in, &encoder->out, &in_args, &out_args);
+    handle->fxns->control(handle, XDM_GETSTATUS, &dynamic_params, &status);
+    if (out_args.extendedError) {
+    }
+    *produced = out_args.bytesGenerated;
+    *consumed = out_args.bytesConsumed;
+    if (out_args.unknown_16)
+        return 1;
+    return 0;
+}
