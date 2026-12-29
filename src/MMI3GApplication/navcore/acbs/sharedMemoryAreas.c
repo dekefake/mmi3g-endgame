@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
 /* asmtree-syms: memset=0x0804b7cc printf=0x08048fc4 open=0x0804cc5c close=0x0804d12c lseek=0x0804a17c mmap=0x0804a240 mem_offset=0x0804bb14 devctl=0x0804acdc strerror=0x080491bc __get_errno_ptr=0x0804acc0 shm_open=0x080493d0 shm_unlink=0x0804bcb8 shm_ctl=0x0804b008 memalign=0x0804bf3c */
 enum { OpenReadOnly = 0, OpenReadWrite = 2, OpenCreate = 0x102, CreateMode = 0x1ff, SeekEnd = 2 };
 enum { ProtectReadWrite = 0x300, MapShared = 0x4001, ControlAnonymous = 0x11, AnyFile = -1 };

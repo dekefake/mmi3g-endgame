@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rerun-cse-after-loop -fno-cse-follow-jumps -fno-cse-skip-blocks */
+/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-rerun-cse-after-loop -fno-cse-follow-jumps -fno-cse-skip-blocks */
 typedef struct {
     short m_chunk;
     int m_offset;

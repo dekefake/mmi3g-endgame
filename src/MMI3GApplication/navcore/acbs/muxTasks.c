@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
+/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-omit-frame-pointer -fno-builtin */
 /* asmtree-syms: strcpy=0x08048cd0 strncpy=0x0804b1ac memset=0x0804b7cc pthread_key_create=0x0804ac50 pthread_getspecific=0x080491a0 pthread_setspecific=0x0804d244 pthread_self=0x0804c3f0 sem_init=0x0804acf8 sem_destroy=0x08049b24 sem_post=0x08049e34 ClockId_r=0x0804c914 atomic_add_value=0x0804b1c8 TimerTimeout_r=0x0804b484 SyncSemWait_r=0x0804b158 SchedYield=0x08049f14 */
 enum { NoTask = 0x7fff, TaskNameSize = 8, TraceTaskStarted = 2100, ClockMonotonic = 2, TimeoutSemaphore = 0x20000, TimedOut = 260, TickLength = 10000000 };
 

@@ -1,4 +1,4 @@
-/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
+/* cflags: -std=gnu99 -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 extern const unsigned long long g_nearDistance __asm__("d_099297dc");
 extern const unsigned long long g_middleDistance __asm__("d_099297e4");
 extern const unsigned long long g_farDistance __asm__("d_099297ec");
