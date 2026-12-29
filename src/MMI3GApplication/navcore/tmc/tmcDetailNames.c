@@ -51,7 +51,7 @@ static __inline__ int isListed(const TmcLocationName *names, unsigned index, uns
 unsigned tmcDetailNames(const TmcMessageData *message, TmcLocationName *names, unsigned capacity, const TmcLocationName *first,
                         TmcLocationName *second, unsigned options)
 {
-    unsigned count = 1;
+    unsigned count;
     unsigned firstCount;
     unsigned secondCount;
     TmcLocationName *firstLine;
@@ -61,6 +61,7 @@ unsigned tmcDetailNames(const TmcMessageData *message, TmcLocationName *names, u
     unsigned i;
 
     memcpy(names, first, sizeof(*names));
+    count = 1;
     mode = 1;
     if (hasOption(options, TMC_NAMES_LOCAL))
         mode = 5;
@@ -155,6 +156,5 @@ unsigned tmcDetailNames(const TmcMessageData *message, TmcLocationName *names, u
     tmcMarkSecondName(names, firstCount);
     if (second)
         tmcMarkSecondName(second, secondCount);
-    __asm__ ("" : : "r" (count));
     return count;
 }
