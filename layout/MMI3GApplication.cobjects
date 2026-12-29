@@ -63,6 +63,7 @@ split src/MMI3GApplication/hb/callHelpers.cc
 split src/MMI3GApplication/hb/streamMessageCtor.cc
 split src/MMI3GApplication/fuf/grammarLexiconCtor.cc
 split src/MMI3GApplication/mme/audioPresCtrlSubDtor.cc
+split src/MMI3GApplication/mme/mmeTraceNotify.cc
 split src/MMI3GApplication/leaf/ns2/s33_calls_nosib.c
 split src/MMI3GApplication/leaf/ns2/s34_calls.c
 split src/MMI3GApplication/leaf/ns2/s34_calls_nofp.c
@@ -4011,6 +4012,7 @@ split src/MMI3GApplication/most/CGRPMCtrl.cc
 split src/MMI3GApplication/most/CGRPMCtrlQuery.cc
 split src/MMI3GApplication/most/CPDTCPNvidiaDSPWorkerExecute.cc
 split src/MMI3GApplication/most/CPResourcePrioManagerDevImplDtor.cc
+split src/MMI3GApplication/most/mostTraceHelpers.cc
 split src/MMI3GApplication/most/CPSyncChannelSRMDeallocate.cc
 split src/MMI3GApplication/most/CGSyncSourceSRM.cc
 split src/MMI3GApplication/most/CSyncSourceResourceDescriptor.cc
@@ -7009,6 +7011,7 @@ split src/MMI3GApplication/diaghmi/CDiagHMIMethodImpl_requests.cc
 split src/MMI3GApplication/diaghmi/TDiagPersistenceAgent.cc
 split src/MMI3GApplication/diaghmi/TDiagPersistenceAgent_responses.cc
 split src/MMI3GApplication/diaghmi/SPersistenceResponse.cc
+split src/MMI3GApplication/diaghmi/diagHmiTraceDispatch.cc
 split src/MMI3GApplication/dialup/CDialUpClient_requestOpenConnectionGPRS.cc
 split src/MMI3GApplication/dialup/CDialupPresCtrl_connect.cc
 split src/MMI3GApplication/dialup/CConnectionOptions.cc
@@ -8937,6 +8940,7 @@ split src/MMI3GApplication/famhi2/famhi2_sw.cc
 split src/MMI3GApplication/famhi2/famhi2_gv.cc
 split src/MMI3GApplication/famhi2/famhi2_ev2.cc
 split src/MMI3GApplication/swdl/CSwdlFileOpen.cc
+split src/MMI3GApplication/swdl/swdlTraceDtor.cc
 split src/MMI3GApplication/car/carBitTest.cc
 split src/MMI3GApplication/famhi2/oslift_nd.c
 split src/MMI3GApplication/famhi2/oslift_nosib.c
