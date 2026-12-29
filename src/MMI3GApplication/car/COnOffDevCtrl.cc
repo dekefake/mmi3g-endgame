@@ -672,7 +672,7 @@ void COnOffDevCtrl::processKey(const SOnOffIPCData *d)
     m_lastKeyboardInput = d->keyboardInput;
 }
 
-void COnOffDevCtrl::processEvent(const SOnOffIPCEvent *ev)
+void COnOffDevCtrl::processEvent(const SOnOffIPCEvent * const ev)
 {
     CHBTrace trace(&traceProcessEvent);
     const SOnOffIPCData *d = &ev->data;
@@ -684,7 +684,6 @@ void COnOffDevCtrl::processEvent(const SOnOffIPCEvent *ev)
         m_id = d->id;
     if (!versionChecked() && d->interfaceVersion != 34 && d->id <= 4)
         trace.error(sUnknownVersion);
-    __asm__ ("" : : "r" (ev));
     if (m_hardwareHigh != d->hardwareHigh || m_hardwareLow != d->hardwareLow) {
         trace.info(sHardwareChange, d->id, m_hardwareHigh, m_hardwareLow, d->hardwareHigh, d->hardwareLow);
         setHardwareHigh(d->hardwareHigh);
