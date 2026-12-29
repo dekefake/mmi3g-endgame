@@ -1,7 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fomit-frame-pointer */
-
-void f08ce4a24(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4a24");
-void f08ce4a24(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc1(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4a24");
+void BitmapFormatFunc1(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -12,8 +11,8 @@ void f08ce4a24(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce4a5e(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4a5e");
-void f08ce4a5e(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc2(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4a5e");
+void BitmapFormatFunc2(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -24,8 +23,8 @@ void f08ce4a5e(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce4a98(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4a98");
-void f08ce4a98(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc3(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4a98");
+void BitmapFormatFunc3(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -36,8 +35,8 @@ void f08ce4a98(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce4ad2(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4ad2");
-void f08ce4ad2(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc4(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4ad2");
+void BitmapFormatFunc4(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -48,8 +47,8 @@ void f08ce4ad2(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce4b0c(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4b0c");
-void f08ce4b0c(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc5(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4b0c");
+void BitmapFormatFunc5(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -60,8 +59,8 @@ void f08ce4b0c(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce4b46(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4b46");
-void f08ce4b46(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc6(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4b46");
+void BitmapFormatFunc6(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -72,8 +71,8 @@ void f08ce4b46(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce4b80(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4b80");
-void f08ce4b80(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc7(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4b80");
+void BitmapFormatFunc7(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -84,8 +83,8 @@ void f08ce4b80(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce4d20(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4d20");
-void f08ce4d20(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc8(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4d20");
+void BitmapFormatFunc8(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -96,8 +95,8 @@ void f08ce4d20(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce4d5a(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4d5a");
-void f08ce4d5a(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc9(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4d5a");
+void BitmapFormatFunc9(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -108,8 +107,8 @@ void f08ce4d5a(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce4d94(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4d94");
-void f08ce4d94(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc10(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4d94");
+void BitmapFormatFunc10(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -120,8 +119,8 @@ void f08ce4d94(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce4dce(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4dce");
-void f08ce4dce(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc11(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4dce");
+void BitmapFormatFunc11(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -132,8 +131,8 @@ void f08ce4dce(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce4f6c(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4f6c");
-void f08ce4f6c(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc12(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce4f6c");
+void BitmapFormatFunc12(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -144,8 +143,8 @@ void f08ce4f6c(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce510c(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce510c");
-void f08ce510c(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc13(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce510c");
+void BitmapFormatFunc13(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -156,8 +155,8 @@ void f08ce510c(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce52ac(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce52ac");
-void f08ce52ac(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc14(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce52ac");
+void BitmapFormatFunc14(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -168,8 +167,8 @@ void f08ce52ac(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce544c(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce544c");
-void f08ce544c(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc15(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce544c");
+void BitmapFormatFunc15(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -180,8 +179,8 @@ void f08ce544c(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce55ec(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce55ec");
-void f08ce55ec(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc16(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce55ec");
+void BitmapFormatFunc16(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
@@ -192,8 +191,8 @@ void f08ce55ec(int *s, int fmt, int w, unsigned int c, int h)
     s[2] = h;
 }
 
-void f08ce578c(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce578c");
-void f08ce578c(int *s, int fmt, int w, unsigned int c, int h)
+void BitmapFormatFunc17(int *s, int fmt, int w, unsigned int c, int h) __asm__("FUN_08ce578c");
+void BitmapFormatFunc17(int *s, int fmt, int w, unsigned int c, int h)
 {
     int t = (fmt == 16) | ((unsigned)(fmt - 32) <= 2);
     if (t || (unsigned)(fmt - 48) <= 2)
