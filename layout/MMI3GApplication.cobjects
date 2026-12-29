@@ -3123,6 +3123,7 @@ split src/MMI3GApplication/hb/stubRequestInst.cc
 split src/MMI3GApplication/hb/stubRequestInst2.cc
 split src/MMI3GApplication/hb/stubRequestInstNoFp.cc
 split src/MMI3GApplication/hb/CStubRequestHandler_accept.cc
+split src/MMI3GApplication/hb/CHBStubClientMessages.cc
 split src/MMI3GApplication/hb/proxyCtorMembers.cc
 split src/MMI3GApplication/hb/proxyCtorEmptyMember.cc
 split src/MMI3GApplication/audio/proxyCtorVptrMembers.cc
@@ -3601,7 +3602,6 @@ split src/MMI3GApplication/av47/F33.cc
 split src/MMI3GApplication/av47/F35.cc
 split src/MMI3GApplication/av47/F36.cc
 split src/MMI3GApplication/av47/F37.cc
-split src/MMI3GApplication/av47/F38.cc
 split src/MMI3GApplication/av47/F39.cc
 split src/MMI3GApplication/av47/F40.cc
 split src/MMI3GApplication/av47/F41.cc
@@ -3622,7 +3622,6 @@ split src/MMI3GApplication/av47/F56.cc
 split src/MMI3GApplication/av47/F57.cc
 split src/MMI3GApplication/av47/F58.cc
 split src/MMI3GApplication/av47/F60.cc
-split src/MMI3GApplication/av47/F61.cc
 split src/MMI3GApplication/av47/F62.cc
 split src/MMI3GApplication/av47/F63.cc
 split src/MMI3GApplication/av47/F64.cc
