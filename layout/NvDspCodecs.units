@@ -235,7 +235,6 @@
 80859c80 40 src/NvDspCodecs/sbc/sbc_level_recip.c
 80859cc0 14 src/NvDspCodecs/sbc/sbc_synth_cos_4.c
 80859cd8 200 src/NvDspCodecs/sbc/sbc_synth_matrix_8.c
-80859ef8 46f src/NvDspCodecs/dtcp/dtcp_strings.c
 8085a368 100 src/NvDspCodecs/h264mp/cabac_range_lps.c
 8085a468 40 src/NvDspCodecs/h264mp/cabac_trans_idx_lps.c
 8085a4a8 40 src/NvDspCodecs/h264mp/cabac_trans_idx_mps.c
