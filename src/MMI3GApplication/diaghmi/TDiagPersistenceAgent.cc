@@ -36,3 +36,9 @@ void TDiagPersistenceAgent::readInt(const long long &nameSpace, const long long 
     notify(m_readInt, 0x80000001);
     m_broker->requestReadInt(nameSpace, key);
 }
+
+void TDiagPersistenceAgent::cancelWriteData()
+{
+    m_broker->cancel(0x80000002, this);
+    m_writeData = 0;
+}

@@ -185,3 +185,11 @@ void CGMmeDevCtrl::enterNotConnected()
     m_fsm.setRestartMode(CGMmeGlobalOnOffFSM::INITIALIZE);
     initialize();
 }
+
+void CGMmeDevCtrl::enterReadyForRestart()
+{
+    deinitialize(1);
+    m_fsm.setRestartMode(CGMmeGlobalOnOffFSM::RESTART);
+    m_state = READYSTATE_READY_FOR_RESTART;
+    m_global.setReadyState(m_state);
+}

@@ -58,6 +58,7 @@ struct SPersistenceResponse {
 class CSPHPersistenceClientBaseBroker {
 public:
     static CSPHPersistenceClientBaseBroker *attach(const char *name) __asm__("FUN_0871951c");
+    void cancel(int id, CHBClient_0871a370 *client) __asm__("FUN_08719604");
     void requestWriteInt(int nameSpace, long long key, int value) __asm__("FUN_08719684");
     void requestReadInt(int nameSpace, long long key) __asm__("FUN_087196d0");
     void requestReadData(int nameSpace, long long key) __asm__("FUN_08719718");

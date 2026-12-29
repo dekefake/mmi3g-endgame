@@ -276,6 +276,14 @@ private:
     int m_4[3];
 };
 
+class CPatternStateList {
+public:
+    ~CPatternStateList();
+
+private:
+    int m_0[4];
+};
+
 class CPatternStates {
 public:
     CPatternStates();
@@ -286,7 +294,7 @@ public:
     void removeLast() __asm__("FUN_08e678b0");
 
 private:
-    int m_0[4];
+    CPatternStateList m_states;
 
 public:
     CPatternSubset *m_row;

@@ -432,3 +432,9 @@ void CSWDLITClient::responseVersionList(const CSWVersionInfoList &versions)
         CASWDLClient::onStartApplication();
     }
 }
+
+void CSWDLITClient::onDownloadAborting()
+{
+    CASWDLClient::onDownloadAborting();
+    m_isOpening = 0;
+}

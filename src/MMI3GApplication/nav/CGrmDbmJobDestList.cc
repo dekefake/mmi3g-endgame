@@ -1,4 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* asmtree-syms: memset=0x0804b7cc _ZN18CGrmDbmJobDestListC1Ev=0x0820b9e0 _ZTV18CGrmDbmJobDestList=0x0941d5b0 _ZN10CGrmDbmJobC2Ev=0x0820c318 */
 #pragma interface
 #include "CGrmDbmJob.h"
 #include "STripInfo.h"
@@ -25,6 +26,7 @@ struct SStartDestination {
 
 class CGrmDbmJobDestList : public CGrmDbmJob {
 public:
+    CGrmDbmJobDestList();
     int initJob() __asm__("FUN_0820bc00");
     int setTrip(unsigned char trip, int changeCount, unsigned char first, unsigned char last) __asm__("FUN_0820ba40");
 
@@ -85,4 +87,10 @@ int CGrmDbmJobDestList::initJob()
         }
     }
     return isInitialised;
+}
+
+CGrmDbmJobDestList::CGrmDbmJobDestList()
+    : m_tour(), m_start(0), m_isTripSet(0), m_trip(0), m_changeCount(0), m_first(0), m_last(0)
+{
+    m_tour.init();
 }

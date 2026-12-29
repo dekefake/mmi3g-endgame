@@ -54,6 +54,7 @@ private:
 
 class CGraIZRouteExpander {
 public:
+    CGraIZRouteExpander(unsigned int capacity);
     int create() __asm__("FUN_08f32a80");
     int findWay(CGraIZRoute *route, int way) __asm__("FUN_08f32ae0");
     int expand(CGraIZRoute *route, unsigned int from, unsigned int to) __asm__("FUN_08f32b34");
