@@ -7,6 +7,9 @@ extern const char textConnected[] __asm__("s_096cb6e4");
 extern const char textDisconnected[] __asm__("s_096cb6f8");
 extern const char textStatus[] __asm__("s_096cb710");
 extern const char textWrongReason[] __asm__("s_096cb720");
+extern const CHBTraceInfo traceAnyError __asm__("d_09d03f4c");
+extern const CHBTraceInfo traceConnected __asm__("d_09d03f64");
+extern const char textProcessConnected[] __asm__("s_096cb580");
 
 void CIOCPresCtrlBootloaderIOC::processEvent(const CHBLogDevInfoEvent *event)
 {
@@ -29,4 +32,33 @@ void CIOCPresCtrlBootloaderIOC::processEvent(const CHBLogDevInfoEvent *event)
         processAnyError(event);
         break;
     }
+}
+
+void CIOCPresCtrlBootloaderIOC::processAnyError(const CHBLogDevInfoEvent *event)
+{
+    CHBTrace trace(&traceAnyError);
+    int error = 5;
+    switch (event->reason()) {
+    case 4:
+    case 14:
+        error = 4;
+        break;
+    case 8:
+    case 9:
+    case 10:
+        error = 8;
+        break;
+    default:
+        error = 5;
+        break;
+    }
+    processResponse(event, error);
+}
+
+void CIOCPresCtrlBootloaderIOC::processConnected()
+{
+    CHBTrace trace(&traceConnected);
+    trace.info(textProcessConnected);
+    m_device->access()->attach(this);
+    m_connected = 1;
 }

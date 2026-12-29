@@ -2520,10 +2520,6 @@ split src/MMI3GApplication/eng/ListStreamIn.cc
 split src/MMI3GApplication/eng/ListStreamOut.cc
 split src/MMI3GApplication/eng/NewFactoryCtx.cc
 split src/MMI3GApplication/eng/CIOCFieldReset.cc
-split src/MMI3GApplication/eng/CIOCInfoSet2.cc
-split src/MMI3GApplication/eng/CIOCInfoSet.cc
-split src/MMI3GApplication/eng/CIOCModeCall.cc
-split src/MMI3GApplication/eng/CIOCInfoCall.cc
 split src/MMI3GApplication/eng/FwdTwoSub.cc
 split src/MMI3GApplication/eng/hbListCtorCapacity.cc
 split src/MMI3GApplication/usb/CUsbSmall.cc
@@ -4266,7 +4262,6 @@ split src/MMI3GApplication/fam9/fam9_g_gensphsetterobj.cc
 split src/MMI3GApplication/hb/guardSetterObj.cc
 split src/MMI3GApplication/hb/stateGuardHandlers.cc
 split src/MMI3GApplication/eng/recordPair.cc
-split src/MMI3GApplication/eng/levelOffset.cc
 split src/MMI3GApplication/bt/smsLevelSend.cc
 split src/MMI3GApplication/hb/devCtrlForwards.cc
 split src/MMI3GApplication/hb/staticTraceDevCtrl.cc
@@ -4274,7 +4269,6 @@ split src/MMI3GApplication/hb/hbListReserveCtorInst.cc
 split src/MMI3GApplication/bt/bthsConverter.cc
 split src/MMI3GApplication/hb/devCtrlFileLoad.cc
 split src/MMI3GApplication/bt/smsSendCheck.cc
-split src/MMI3GApplication/eng/levelRequest.cc
 split src/MMI3GApplication/bt/smsResultCode.cc
 split src/MMI3GApplication/bt/smsSessionStop.cc
 split src/MMI3GApplication/bt/smsListDump.cc
@@ -4282,8 +4276,6 @@ split src/MMI3GApplication/usb/usbDeviceRecord.cc
 split src/MMI3GApplication/usb/usbInfoRefresh.cc
 split src/MMI3GApplication/eng/engDbWriteString.cc
 split src/MMI3GApplication/eng/engDbOpen.cc
-split src/MMI3GApplication/eng/levelSwitch.cc
-split src/MMI3GApplication/eng/levelReset.cc
 split src/MMI3GApplication/bt/smsRetryTimer.cc
 split src/MMI3GApplication/bt/bthsRecordCopy.cc
 split src/MMI3GApplication/fam11/fam11_listdtor_p2.cc

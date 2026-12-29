@@ -7,6 +7,7 @@ extern const char textConnected[] __asm__("s_096be840");
 extern const char textDisconnected[] __asm__("s_096be854");
 extern const char textStatus[] __asm__("s_096be86c");
 extern const char textWrongReason[] __asm__("s_096be87c");
+extern const CHBTraceInfo traceAnyError __asm__("d_09d03610");
 
 void CIOCPresCtrlSWVersionInfoIOC::processEvent(const CHBLogDevInfoEvent *event)
 {
@@ -29,4 +30,26 @@ void CIOCPresCtrlSWVersionInfoIOC::processEvent(const CHBLogDevInfoEvent *event)
         processAnyError(event);
         break;
     }
+}
+
+void CIOCPresCtrlSWVersionInfoIOC::processAnyError(const CHBLogDevInfoEvent *event)
+{
+    CHBTrace trace(&traceAnyError);
+    int error;
+    switch (event->reason()) {
+    case 14:
+        m_device->access()->detach();
+    case 4:
+        error = 4;
+        break;
+    case 8:
+    case 9:
+    case 10:
+        error = 8;
+        break;
+    default:
+        error = 5;
+        break;
+    }
+    processResponse(event, error);
 }

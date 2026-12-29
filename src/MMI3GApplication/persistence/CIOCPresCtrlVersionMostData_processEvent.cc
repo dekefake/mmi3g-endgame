@@ -7,6 +7,7 @@ extern const char textConnected[] __asm__("s_096cda84");
 extern const char textDisconnected[] __asm__("s_096cda98");
 extern const char textStatus[] __asm__("s_096cdab0");
 extern const char textWrongReason[] __asm__("s_096cdac0");
+extern const CHBTraceInfo traceAnyError __asm__("d_09d04144");
 
 void CIOCPresCtrlVersionMostData::processEvent(const CHBLogDevInfoEvent *event)
 {
@@ -29,4 +30,25 @@ void CIOCPresCtrlVersionMostData::processEvent(const CHBLogDevInfoEvent *event)
         processAnyError(event);
         break;
     }
+}
+
+void CIOCPresCtrlVersionMostData::processAnyError(const CHBLogDevInfoEvent *event)
+{
+    CHBTrace trace(&traceAnyError);
+    int error = 5;
+    switch (event->reason()) {
+    case 4:
+    case 14:
+        error = 4;
+        break;
+    case 8:
+    case 9:
+    case 10:
+        error = 8;
+        break;
+    default:
+        error = 5;
+        break;
+    }
+    processResponse(event, error);
 }

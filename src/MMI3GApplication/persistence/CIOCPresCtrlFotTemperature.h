@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CIOCPresCtrlDevices.h"
+#include "CIOCPresCtrlVersions.h"
 #include "CSGOnOffClientBase.h"
 
 class CSGOnOffBroker {
@@ -23,10 +24,15 @@ private:
     int m_state;
 };
 
-class CFotTemperatureAccess {
+class CFotTemperatureAccess : public CRemoteAccess {
 public:
+    int request() __asm__("FUN_08c5d65c");
+    const CByteAttribute &value() const { return m_value; }
     int stop() __asm__("FUN_08c5d4d0");
-    void detach(CLogDevClient *client) __asm__("FUN_08c6e32c");
+
+private:
+    int m_4[105];
+    CByteAttribute m_value;
 };
 
 class CFotTemperatureDevice {

@@ -7,6 +7,10 @@ extern const char textConnected[] __asm__("s_096bd42c");
 extern const char textDisconnected[] __asm__("s_096bd440");
 extern const char textStatus[] __asm__("s_096bd458");
 extern const char textWrongReason[] __asm__("s_096bd468");
+extern const CHBTraceInfo traceConnected __asm__("d_09d034fc");
+extern const char textProcessConnected[] __asm__("s_096bd420");
+extern const CHBTraceInfo traceStatus __asm__("d_09d034e4");
+extern const char textVoltage[] __asm__("s_096bd114");
 
 void CIOCPresCtrlBatteryVoltage::processEvent(const CHBLogDevInfoEvent *event)
 {
@@ -28,4 +32,20 @@ void CIOCPresCtrlBatteryVoltage::processEvent(const CHBLogDevInfoEvent *event)
         trace.warning(textWrongReason, event->reason());
         break;
     }
+}
+
+void CIOCPresCtrlBatteryVoltage::processConnected()
+{
+    CHBTrace trace(&traceConnected);
+    trace.info(textProcessConnected);
+    m_device->access()->request();
+    m_device->access()->attach(this);
+    m_connected = 1;
+}
+
+void CIOCPresCtrlBatteryVoltage::processStatus(const CHBLogDevInfoEvent *event)
+{
+    CHBTrace trace(&traceStatus);
+    m_voltage = m_device->access()->value().value();
+    trace.info(textVoltage, m_voltage);
 }

@@ -108,7 +108,7 @@ public:
     CPersistenceAccess *access() __asm__("FUN_08754e7c");
 };
 
-class CIOCPresCtrlFront : public CIOCPresCtrlDevice {
+class CIOCPresCtrlFront : public CIOCPresCtrlDevice, public CLogDevClient {
 public:
     void requestReadString(const long long &key) __asm__("FUN_08906a5c");
     void requestReadBuffer(const long long &key) __asm__("FUN_08906cc4");
@@ -138,7 +138,7 @@ private:
     void stopTimer() __asm__("FUN_08905b9c");
     void enqueue(const SIOCRequest &request) __asm__("FUN_0890686c");
 
-    int m_14[8];
+    int m_24[4];
     CSPHPersistenceStub *m_stub;
     CFrontDevice *m_device;
     long long m_key;
@@ -148,7 +148,7 @@ private:
     int m_connected;
 };
 
-class CIOCPresCtrlGW : public CIOCPresCtrlDevice {
+class CIOCPresCtrlGW : public CIOCPresCtrlDevice, public CLogDevClient {
 public:
     void requestReadBuffer(const long long &key) __asm__("FUN_08908afc");
     void requestReadInt(const long long &key) __asm__("FUN_08908d50");
@@ -177,7 +177,7 @@ private:
     void stopTimer() __asm__("FUN_089080fc");
     void enqueue(const SIOCRequest &request) __asm__("FUN_089088c8");
 
-    int m_14[8];
+    int m_24[4];
     CSPHPersistenceStub *m_stub;
     CGatewayDevice *m_device;
     long long m_key;
@@ -187,7 +187,7 @@ private:
     int m_connected;
 };
 
-class CIOCPresCtrlOnOff : public CIOCPresCtrlDevice {
+class CIOCPresCtrlOnOff : public CIOCPresCtrlDevice, public CLogDevClient {
 public:
     void requestReadBuffer(const long long &key) __asm__("FUN_0890abd4");
     void requestReadInt(const long long &key) __asm__("FUN_0890b084");
@@ -216,7 +216,7 @@ private:
     void stopTimer() __asm__("FUN_08909d88");
     void enqueue(const SIOCRequest &request) __asm__("FUN_0890a9cc");
 
-    int m_14[8];
+    int m_24[4];
     CSPHPersistenceStub *m_stub;
     COnOffDevice *m_device;
     long long m_key;

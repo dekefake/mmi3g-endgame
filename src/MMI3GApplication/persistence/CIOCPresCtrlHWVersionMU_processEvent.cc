@@ -7,6 +7,10 @@ extern const char textConnected[] __asm__("s_096ccbec");
 extern const char textDisconnected[] __asm__("s_096ccc00");
 extern const char textStatus[] __asm__("s_096ccc18");
 extern const char textWrongReason[] __asm__("s_096ccc28");
+extern const CHBTraceInfo traceAnyError __asm__("d_09d04090");
+extern const char textNotAvailable[] __asm__("s_096ccb94");
+extern const char textTimeout[] __asm__("s_096ccbb4");
+extern const char textCorrupt[] __asm__("s_096ccbd0");
 
 void CIOCPresCtrlHWVersionMU::processEvent(const CHBLogDevInfoEvent *event)
 {
@@ -29,4 +33,31 @@ void CIOCPresCtrlHWVersionMU::processEvent(const CHBLogDevInfoEvent *event)
         processAnyError(event);
         break;
     }
+}
+
+void CIOCPresCtrlHWVersionMU::processAnyError(const CHBLogDevInfoEvent *event)
+{
+    CHBTrace trace(&traceAnyError);
+    int error;
+    switch (event->reason()) {
+    case 4:
+    case 14:
+        if (trace.isEnabled(64))
+            trace.debug(textNotAvailable, event->reason());
+        error = 4;
+        break;
+    case 8:
+    case 9:
+    case 10:
+        if (trace.isEnabled(64))
+            trace.debug(textTimeout, event->reason());
+        error = 8;
+        break;
+    default:
+        if (trace.isEnabled(64))
+            trace.debug(textCorrupt, event->reason());
+        error = 5;
+        break;
+    }
+    processResponse(event, error);
 }

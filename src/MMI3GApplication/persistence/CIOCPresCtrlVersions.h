@@ -182,6 +182,21 @@ private:
     unsigned char m_bits;
 };
 
+class CVoltageAccess : public CRemoteAccess {
+public:
+    int request() __asm__("FUN_08c5d65c");
+    const CWordAttribute &value() const { return m_value; }
+
+private:
+    int m_4[105];
+    CWordAttribute m_value;
+};
+
+class CVoltageDevice {
+public:
+    CVoltageAccess *access() __asm__("FUN_08754f1c");
+};
+
 class CIOCPresCtrlBatteryVoltage : public CIOCPresCtrlVersion, public CLogDevClient {
 public:
     void requestReadInt(const long long &key) __asm__("FUN_089037a4");
@@ -199,9 +214,24 @@ public:
 
 private:
     CSPHPersistenceStub *m_stub;
-    void *m_device;
+    CVoltageDevice *m_device;
     int m_connected;
     int m_voltage;
+};
+
+class CCableAccess : public CRemoteAccess {
+public:
+    int request() __asm__("FUN_08c5d65c");
+    const CWordAttribute &value() const { return m_value; }
+
+private:
+    int m_4[105];
+    CWordAttribute m_value;
+};
+
+class CCableDevice {
+public:
+    CCableAccess *access() __asm__("FUN_08754f30");
 };
 
 class CIOCPresCtrlAmiCable : public CIOCPresCtrlVersion, public CLogDevClient {
@@ -221,7 +251,7 @@ public:
 
 private:
     CSPHPersistenceStub *m_stub;
-    void *m_device;
+    CCableDevice *m_device;
     int m_connected;
     int m_cable;
 };
@@ -248,7 +278,7 @@ private:
     int m_connected;
 };
 
-class CIOCPresCtrlSWApplication : public CIOCPresCtrlVersion {
+class CIOCPresCtrlSWApplication : public CIOCPresCtrlVersion, public CLogDevClient {
 public:
     void requestWriteInt(const long long &key, const int &value) __asm__("FUN_08919c14");
     void requestReadInt(const long long &key) __asm__("FUN_08919c9c");
@@ -263,15 +293,16 @@ public:
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_0891a3f4");
 
 private:
-    int m_14[8];
+    int m_24[4];
     CSPHPersistenceStub *m_stub;
     CApplicationVersionDevice *m_device;
     int m_3c;
     char m_40;
     CVersionRequests m_requests;
+    int m_connected;
 };
 
-class CIOCPresCtrlBootloaderIOC : public CIOCPresCtrlVersion {
+class CIOCPresCtrlBootloaderIOC : public CIOCPresCtrlVersion, public CLogDevClient {
 public:
     void requestWriteInt(const long long &key, const int &value) __asm__("FUN_0891af64");
     void requestReadInt(const long long &key) __asm__("FUN_0891afec");
@@ -288,7 +319,7 @@ public:
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_0891b814");
 
 private:
-    int m_14[8];
+    int m_24[4];
     int m_state;
     CSPHPersistenceStub *m_stub;
     CBootloaderVersionDevice *m_device;
