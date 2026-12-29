@@ -73,9 +73,7 @@ void S38J::f090f66f4(unsigned p)
         hbAssertFailed(1486, file090f66f4);
     char *vt = *(char **)this;
     int v = (*(Vf *)(vt + 72))(this, p);
-    register int n0 __asm__("r13") = op0();
-    int cnt = counter();
-    M38J *m = new M38J(25, n0, 0, 0, cnt, v);
+    M38J *m = new M38J(25, op0(), 0, 0, counter(), v);
     if (!m)
         hbAssertFailed(1495, file090f66f4);
     if (p == 0x80000000) {

@@ -99,9 +99,7 @@ void S39B::f090cfb80(unsigned p)
         hbAssertFailed(2566, file090cfb80);
     char *vt = *(char **)this;
     int v = (*(Vf *)(vt + 72))(this, p);
-    register int n0 __asm__("r13") = op0();
-    int cnt = counter();
-    M39B *m = new M39B(55, n0, 0, 0, cnt, v);
+    M39B *m = new M39B(55, op0(), 0, 0, counter(), v);
     if (!m)
         hbAssertFailed(2575, file090cfb80);
     if (p == 0x80000000) {

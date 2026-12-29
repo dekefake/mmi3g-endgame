@@ -75,9 +75,7 @@ void S38G::f09091e58(unsigned p)
         hbAssertFailed(1591, file09091e58);
     char *vt = *(char **)this;
     int v = (*(Vf *)(vt + 72))(this, p);
-    register int n0 __asm__("r13") = op0();
-    int cnt = counter();
-    M38G *m = new M38G(3, n0, 0, 0, cnt, v);
+    M38G *m = new M38G(3, op0(), 0, 0, counter(), v);
     if (!m)
         hbAssertFailed(1600, file09091e58);
     if (p == 0x80000003) {

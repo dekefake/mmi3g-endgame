@@ -53,9 +53,7 @@ void S36A::f(unsigned p)
         hbAssertFailed(465, file090ee748);
     char *vt = *(char **)this;
     int v = (*(Vf *)(vt + 72))(this, p);
-    register int n0 __asm__("r12") = op0();
-    int cnt = counter();
-    M36A *m = new M36A(9, n0, 0, 0, cnt, v);
+    M36A *m = new M36A(9, op0(), 0, 0, counter(), v);
     if (!m)
         hbAssertFailed(474, file090ee748);
     int t;
@@ -161,9 +159,7 @@ void S36A::f3(unsigned p)
         hbAssertFailed(445, file090e859c);
     char *vt = *(char **)this;
     int v = (*(Vf *)(vt + 72))(this, p);
-    register int n0 __asm__("r13") = op0();
-    int cnt = counter();
-    M36A *m = new M36A(62, n0, 0, 0, cnt, v);
+    M36A *m = new M36A(62, op0(), 0, 0, counter(), v);
     if (!m)
         hbAssertFailed(454, file090e859c);
     if (p == 0x80000000) {
@@ -227,9 +223,7 @@ void S36A::f5(unsigned p0)
         hbAssertFailed(951, file090ca150);
     char *vt = *(char **)this;
     int v = (*(Vf *)(vt + 72))(self, p);
-    register int n0 __asm__("r13") = self->op0();
-    int cnt = counter();
-    M36A *m = new M36A(56, n0, 0, 0, cnt, v);
+    M36A *m = new M36A(56, self->op0(), 0, 0, counter(), v);
     if (!m)
         hbAssertFailed(960, file090ca150);
     if (p == 0xc0000000) {
@@ -308,9 +302,7 @@ void S36A::f6(unsigned p)
         hbAssertFailed(492, file090fe7a0);
     char *vt = *(char **)this;
     int v = (*(Vf *)(vt + 72))(this, p);
-    register int n0 __asm__("r13") = op0();
-    int cnt = counter();
-    M36A *m = new M36A(19, n0, 0, 0, cnt, v);
+    M36A *m = new M36A(19, op0(), 0, 0, counter(), v);
     if (!m)
         hbAssertFailed(501, file090fe7a0);
     if (p == 0x80000000) {
@@ -406,9 +398,7 @@ void S36A::f7(unsigned p)
         hbAssertFailed(628, file090940a0);
     char *vt = *(char **)this;
     int v = (*(Vf *)(vt + 72))(this, p);
-    register int n0 __asm__("r13") = op0();
-    int cnt = counter();
-    M36A *m = new M36A(4, n0, 0, 0, cnt, v);
+    M36A *m = new M36A(4, op0(), 0, 0, counter(), v);
     if (!m)
         hbAssertFailed(637, file090940a0);
     if (p == 0x80000002) {

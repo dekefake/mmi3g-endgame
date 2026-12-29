@@ -54,9 +54,7 @@ void S38B::f(unsigned p)
         hbAssertFailed(1059, file090c289c);
     char *vt = *(char **)this;
     int v = (*(Vf *)(vt + 72))(this, p);
-    register int n0 __asm__("r13") = op0();
-    int cnt = counter();
-    M38B *m = new M38B(20, n0, 0, 0, cnt, v);
+    M38B *m = new M38B(20, op0(), 0, 0, counter(), v);
     if (!m)
         hbAssertFailed(1068, file090c289c);
     if (p == 0x80000000) {
