@@ -20745,3 +20745,8 @@ split src/MMI3GApplication/nav/SotWayPointRecordCopy.cc
 split src/MMI3GApplication/most/CNetworkMasterPropertyCtor.cc
 split src/MMI3GApplication/most/CRPMTimerListenerMapDestructor.cc
 split src/MMI3GApplication/dsi/CSPHIconrendererSADestructor.cc
+split src/MMI3GApplication/nav/CISPosHelpers.cc
+split src/MMI3GApplication/nav/CLimAndLwtHelpers.cc
+split src/MMI3GApplication/nav/dbmCorridorAndRelocationHelpers.cc
+split src/MMI3GApplication/navcore/kdv/icbAndKdvHelpers.cc
+split src/MMI3GApplication/navcore/names/wayNameAndSopHelpers.cc
