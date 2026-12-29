@@ -11,6 +11,7 @@
 800164c0 wmapro_alg_num_alloc
 8001b5ec wmapro_alg_alloc
 8001b6a8 wmapro_version
+80481400 var_80481400
 804815cc trc_mask
 80732580 wmv_version
 807354c8 wmv_dma_init
@@ -347,6 +348,8 @@
 807cf800 ts_time_get
 807cf81c ts_time_elapsed
 807cf86c ts_sleep
+807cf89c ts_timer_stop
+807cf908 ts_timer_start
 807cf9c0 _mcpy
 807cfb80 _divul
 807cfd40 _mpyd
@@ -562,6 +565,8 @@
 807d9c20 mpeg2_alg_num_alloc
 807d9c40 _trunc
 807d9c60 clamped_norm
+8081b4a4 var_8081b4a4
+8081cd84 var_8081cd84
 80894730 ac_low_motion_intra_vlc_stages
 80895560 ac_low_motion_inter_vlc_stages
 8089a4f0 ac_high_motion_intra_vlc_stages
@@ -740,6 +745,7 @@
 809729e4 mp3dec_codec_process
 80978020 MEM_alloc
 809786c0 MEM_free
+809788c0 fn_809788c0
 80979180 KNL_saveIsrFrame
 80979230 KNL_switch
 80979720 KNL_check
@@ -759,6 +765,7 @@
 8097aca0 HWI_disable
 8097acb8 HWI_enable
 8097accc HWI_restore
+8097aea0 fn_8097aea0
 8097c440 h264mp_cabac_bypass
 8097c540 h264mp_cabac_decode_bins
 8097c6e0 h264mp_cabac_residual

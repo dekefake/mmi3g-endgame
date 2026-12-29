@@ -344,10 +344,8 @@
 8085f001 14e src/NvDspCodecs/monitor/scom_strings.c
 8085f14f 15 src/NvDspCodecs/main/build_date_time.c
 8085f164 cd src/NvDspCodecs/main/main_strings.c
-8085f231 d5 src/NvDspCodecs/transfer/transfer_scheduler_sem_strings.c
 8085f3b2 76 src/NvDspCodecs/wrappers/wmvdec_wrapper_strings.c
 8085f428 6a src/NvDspCodecs/main/codec_device_names.c
-8085f492 51 src/NvDspCodecs/transfer/transfer_scheduler_timer_strings.c
 8085f4e3 47 src/NvDspCodecs/monitor/test_decoder_strings.c
 8085f52a 41 src/NvDspCodecs/dtcp/dtcp_task_names.c
 8085f56b 3f src/NvDspCodecs/mixer/av_mixer_strings.c
