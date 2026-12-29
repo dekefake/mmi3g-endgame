@@ -12420,6 +12420,7 @@ split src/MMI3GApplication/nav/CSNCNavRouteImpl_trip.cc
 split src/MMI3GApplication/nav/CSNCNavStatusControlImpl_languages.cc
 split src/MMI3GApplication/nav/CSNCNavTrailMgtImpl_trailStore.cc
 split src/MMI3GApplication/nav/CWPNavigationFromMMI_capabilities.cc
+split src/MMI3GApplication/nav/CNavAppTraceCallbacks_requests.cc
 split src/MMI3GApplication/isdb/CISLitSearch_restoreAddress.cc
 split src/MMI3GApplication/isdb/CGdbCoordinateRectSet_getBounds.cc
 split src/MMI3GApplication/isdb/TGdbElementInfo_setBounds.cc
