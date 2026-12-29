@@ -689,8 +689,10 @@
 807d9c40 _trunc
 807d9c60 clamped_norm
 8081b4a4 var_8081b4a4
+8081be40 mcasp_md_ports
 8081bf20 mcasp_md_fxns
 8081bf44 av_shared_clock
+8081c430 mcbsp_md_port
 8081c4f8 mcbsp_md_fxns
 8081ca38 pNVTIMon
 8081cc2c mcbsp_codec_md_fxns

@@ -74,6 +74,7 @@ struct McaspPort {
     McaspErrorCallback error_callback;
 };
 
+extern McaspPort mcasp_md_ports[MCASP_PORT_COUNT];
 extern IOM_Fxns mcasp_md_fxns;
 
 extern int mcasp_md_bind_dev(McaspPort **device, int id, McaspDevParams *params);

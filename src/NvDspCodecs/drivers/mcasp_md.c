@@ -20,7 +20,7 @@
 
 enum { FREE_NOTHING_ALLOCATED = 1, FREE_TCC, FREE_LOOP_TABLE, FREE_TABLES, FREE_ALL };
 
-static McaspPort mcasp_md_ports[MCASP_PORT_COUNT];
+McaspPort mcasp_md_ports[MCASP_PORT_COUNT];
 static int mcasp_md_edma_events[1][2] = {{37, 34}};
 IOM_Fxns mcasp_md_fxns = {
     mcasp_md_bind_dev,    mcasp_md_unbind_dev,  mcasp_md_control_chan,

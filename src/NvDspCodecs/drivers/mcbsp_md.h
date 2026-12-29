@@ -49,6 +49,7 @@ struct McbspPort {
     McbspChannel channels[2];
 };
 
+extern McbspPort mcbsp_md_port;
 extern IOM_Fxns mcbsp_md_fxns;
 
 extern int mcbsp_md_bind_dev(McbspPort **device, int id, McbspDevParams *dev_params);

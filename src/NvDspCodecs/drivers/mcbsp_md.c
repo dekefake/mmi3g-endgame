@@ -17,7 +17,7 @@
 
 enum { FREE_NOTHING_ALLOCATED = 1, FREE_TCC, FREE_LOOP_TABLE, FREE_TABLES, FREE_ALL };
 
-static McbspPort mcbsp_md_port;
+McbspPort mcbsp_md_port;
 static int mcbsp_md_edma_events[2][2] = {{13, 12}, {15, 14}};
 IOM_Fxns mcbsp_md_fxns = {
     mcbsp_md_bind_dev,    mcbsp_md_unbind_dev,  IOM_mdNotImpl,

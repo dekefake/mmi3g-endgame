@@ -278,7 +278,7 @@ def script(image):
     for name, address, blob, kind in sorted(image.sections, key=lambda s: s[1]):
         lines.append('  "%s" 0x%08x : SUBALIGN(1) { KEEP(*("%s")) }' % (name, address, name))
     lines.append("  __c6xabi_DSBT_BASE = 0x%08x;" % ticoff.STATIC_BASE)
-    lines += ["  %s = 0x%08x;" % (n, a) for a, n in sorted(image.names.items()) if image.kind(a) is None]
+    lines += ["  %s = 0x%08x;" % (n, a) for a, n in sorted([*image.names.items(), *image.first.items()]) if image.kind(a) is None]
     return "\n".join(lines + ["  /DISCARD/ : { *(*) }", "}"]) + "\n"
 
 
