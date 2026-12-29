@@ -2,26 +2,19 @@
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
 extern char d_09423988[];
 extern char d_09423b38[];
-extern char d_09c90930[];
 extern char d_09c90980[];
 extern char s_09426138[];
-extern char s_0942d200[];
 extern char s_09430ff4[];
-int FUN_08049718();
 int FUN_0807e414();
 int FUN_080beff8();
 int FUN_081225f8();
 int FUN_081fecb4();
 int FUN_081fed58();
 int FUN_081ffd9c();
-int FUN_0821b2d0();
 int FUN_08ccaefc();
 int FUN_08d2b620();
 int FUN_08d2bc10();
 int FUN_08d2bda0();
-int FUN_08d659a0();
-int FUN_08d659c8();
-int FUN_08e4bc3c();
 int FUN_08e832b0();
 int FUN_08e8ba78();
 void FUN_0820ffac_v() __asm__("FUN_0820ffac");
@@ -110,12 +103,6 @@ L2:
     ;
 }
 
-int f_081b53a4(void *a0, void *a1) __asm__("FUN_081b53a4");
-int f_081b53a4(void *a0, void *a1)
-{
-    return FUN_08e4bc3c(F(a0, 176, int), !(F(a1, 8, char) == 0));
-}
-
 int f_081fce1c(void *a0, void *a1) __asm__("FUN_081fce1c");
 int f_081fce1c(void *a0, void *a1)
 {
@@ -153,12 +140,6 @@ L2:
     ;
 }
 
-int f_0821b0fc(void *a0, int a1) __asm__("FUN_0821b0fc");
-int f_0821b0fc(void *a0, int a1)
-{
-    return FUN_08049718((((a1 * 28) + a0) + 2268), (F(a0, 1244, int) - a1), 28, FUN_0821b2d0);
-}
-
 int f_0822a7b8(void *a0) __asm__("FUN_0822a7b8");
 int f_0822a7b8(void *a0)
 {
@@ -191,19 +172,6 @@ void f_0823792c(void *a0)
     return;
 L2:
     FUN_0823777c_v(a0);
-}
-
-int f_082598f8(void *a0, void *a1, void *a2) __asm__("FUN_082598f8");
-int f_082598f8(void *a0, void *a1, void *a2)
-{
-    int t2;
-    FUN_08d659a0();
-    t2 = FUN_08d659c8(a0, a2);
-    if ((t2 == 0))
-        goto L2;
-    F(t2, 0, int) = (F(t2, 0, int) | 67108864);
-L2:
-    return FUN_08e832b0((int)d_09c90930, (int)s_0942d200, a1, a2);
 }
 
 void f_0825d524(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) __asm__("FUN_0825d524");
