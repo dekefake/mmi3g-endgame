@@ -1,11 +1,11 @@
-/* asmtree-cflags: -Os -fdelayed-branch -fno-reorder-blocks -fno-strict-aliasing -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "pss.h"
 
 int GCFStruct_AppendStringFV(void *resp, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
 
 struct msg {
     int type;
-    void *resp;
+    struct gcf *resp;
     int pad[4];
 };
 
@@ -13,13 +13,13 @@ int callA2dpRemoteCapabilitiesGetCb(struct a2dp *self, void *req) __asm__("FUN_0
 
 int callA2dpRemoteCapabilitiesGetCb(struct a2dp *self, void *req)
 {
-    _Bool fail = 0;
+    int fail = 0;
     struct msg msg;
     const char *reason = 0;
     const char *error = 0;
     int ret = 0;
-    int *handle = 0;
     void *resp = 0;
+    int *handle = 0;
     struct a2dp_stream *s;
 
     bss_lock();
