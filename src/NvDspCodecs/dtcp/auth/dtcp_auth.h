@@ -5,6 +5,7 @@
 
 #define HANDLES 2
 #define CONTENT_KEYS 4
+#define NAF_DIGITS 161
 #define SIGNATURE_SIZE 40
 #define CERTIFICATE_BODY 48
 
@@ -77,6 +78,8 @@ extern int (*var_807fe3b0[HANDLES])(int handle, Message *message);
 extern int ec_affine_dbl(int handle, ECAffinePoint *r, const ECAffinePoint *point, BN_CTX *ctx);
 extern void *var_807fd3e0[HANDLES];
 extern const void *var_807fd3d0[HANDLES];
+extern const signed char var_80859768[NAF_DIGITS];
+extern const signed char var_808598b8[NAF_DIGITS];
 extern Hash random_state[HANDLES];
 
 extern int fn_80747060(int handle, int timeout, int timer, Exchange *exchange);

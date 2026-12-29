@@ -121,13 +121,18 @@
 80746d44 fn_80746d44
 80747060 fn_80747060
 80747af4 ec_affine_dbl
+80747e70 fn_80747e70
+80748170 fn_80748170
 80748328 jacobian_get
 807483a0 affine_to_jacobian
 80748418 ec_jacobian_dbl
 80748868 affine_is_zero
+807488f4 ec_jacobian_add
 80748f4c jacobian_to_affine
+80749144 ec_jacobian_mul
 80749634 ec_mul_binary
 8074998c ec_affine_mul
+80749aa8 ec_affine_mul_naf
 80749f38 rotate_left
 8074a06c ecdsa_sign
 8074ba48 random_state_save
@@ -1011,6 +1016,8 @@
 8081d2a8 var_8081d2a8
 8081d2d0 SEM_ATTRS
 80859750 comb_weights
+80859768 var_80859768
+808598b8 var_808598b8
 80894730 ac_low_motion_intra_vlc_stages
 80895560 ac_low_motion_inter_vlc_stages
 8089a4f0 ac_high_motion_intra_vlc_stages
