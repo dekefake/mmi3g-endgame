@@ -1537,13 +1537,11 @@ void GyroKalman::UpdateBias(short temp)
                 m(this, k->mBias, k->mP[0][0], 1);
             } else {
                 mBias = k->mBias;
-                int one = 1;
-                mBiasUsed = one;
+                mBiasUsed = 1;
             }
         }
     }
-    register int z __asm__ ("r4") = 0;
-    mBiasReset = z;
+    mBiasReset = 0;
 }
 
 void GyroKalman::InitNoise()
