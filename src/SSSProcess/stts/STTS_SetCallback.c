@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-int STTS_SetBuffer(void *handle, struct Stts *stts, void *buffer, int size)
+int STTS_SetCallback(void *handle, struct Stts *stts, void (*callback)(char *text, void *arg), void *arg)
 {
     int ret = 0;
 
@@ -9,13 +9,13 @@ int STTS_SetBuffer(void *handle, struct Stts *stts, void *buffer, int size)
         ret = 3;
     } else if (STTS_CheckHandle(handle, stts) != 0) {
         ret = 4;
-    } else if (buffer == 0) {
+    } else if (callback == 0) {
         ret = 1;
-    } else if (size == 0) {
+    } else if (arg == 0) {
         ret = 1;
     } else {
-        stts->buffer = buffer;
-        stts->bufferSize = size;
+        stts->textCallback = callback;
+        stts->textCallbackArg = arg;
     }
     return ret;
 }

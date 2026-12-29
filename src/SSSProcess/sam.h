@@ -125,23 +125,6 @@ struct SpmCompCfg {
     int *options;
 };
 
-struct CodecConfig {
-    int queueSize;
-};
-
-struct WavCodecConfig {
-    int rate;
-    int f4;
-    int queueSize;
-    int frameSize;
-};
-
-struct EncoderWavConfig {
-    int rate;
-    int queueSize;
-    unsigned int frameSize;
-};
-
 struct EncoderOps {
     int (*create)();
     int (*start)();
@@ -179,13 +162,6 @@ struct DecoderDef {
     const char *name;
     struct DecoderOps *ops;
     void *config;
-};
-
-struct TtsCodecConfig {
-    const char *file;
-    const char *voice;
-    int queueSize;
-    struct DecoderDef *decoders;
 };
 
 struct RecognizerCompCfg {

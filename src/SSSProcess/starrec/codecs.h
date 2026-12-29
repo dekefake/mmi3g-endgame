@@ -19,7 +19,7 @@ struct CodecRates {
     int input;
     int output;
     int f12;
-    int f16;
+    unsigned int f16;
     int f20;
     int f24;
     short f28;
@@ -38,7 +38,7 @@ struct WavCodecConfig {
 };
 
 struct EncoderWavConfig {
-    int f0;
+    int rate;
     int queueSize;
     unsigned int frameSize;
 };
@@ -162,7 +162,7 @@ int MsgQueue_TrySendMsg(void *queue, void *msg, int type);
 int StarRec_PAL_MutexWait(void *mutex);
 int StarRec_PAL_MutexSignal(void *mutex);
 int StarRec_PAL_SemaSignal(void *sema);
-void *internStarRec_PAL_calloc(int count, int size);
+void *internStarRec_PAL_calloc(unsigned int count, unsigned int size);
 void internStarRec_PAL_free(void *p);
 int StarRec_IoWrite(void *io, const void *data, unsigned int size, unsigned int *written);
 int StarRec_ANS_Encoder_GetHeaderSize(void *encoder);

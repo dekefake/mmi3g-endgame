@@ -1,33 +1,28 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "stts.h"
 
-struct STTSData {
-    char pad0[16];
-    int f16;
-    int f20;
-};
+int STTS_GetSampleRate(struct Stts *stts, int *value) __asm__("FUN_080dde58");
 
-int STTS_GetSampleRate(struct STTSData *d, int *v) __asm__("FUN_080dde58");
-
-int STTS_GetSampleRate(struct STTSData *d, int *v)
+int STTS_GetSampleRate(struct Stts *stts, int *value)
 {
-    int r = 4;
+    int ret = 4;
 
-    if (d != 0) {
-        *v = d->f16;
-        r = 0;
+    if (stts != 0) {
+        *value = stts->sampleRate;
+        ret = 0;
     }
-    return r;
+    return ret;
 }
 
-int STTS_GetSampleSize(struct STTSData *d, int *v) __asm__("FUN_080dde72");
+int STTS_GetSampleSize(struct Stts *stts, int *value) __asm__("FUN_080dde72");
 
-int STTS_GetSampleSize(struct STTSData *d, int *v)
+int STTS_GetSampleSize(struct Stts *stts, int *value)
 {
-    int r = 4;
+    int ret = 4;
 
-    if (d != 0) {
-        *v = d->f20;
-        r = 0;
+    if (stts != 0) {
+        *value = stts->sampleSize;
+        ret = 0;
     }
-    return r;
+    return ret;
 }

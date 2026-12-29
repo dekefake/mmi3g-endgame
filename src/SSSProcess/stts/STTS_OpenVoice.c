@@ -2,7 +2,7 @@
 #include "stts.h"
 
 int StarRec_PAL_printf(const char *fmt, ...);
-int Svox_Open(void *engine, struct SttsConfig *config, struct DynString *voice, struct DynString *dir, void *open,
+int Svox_Open(struct SvoxEngine *engine, struct SttsConfig *config, struct DynString *voice, struct DynString *dir, void *open,
     void *write, void *close, void *data, struct Svox **out, void *channelData) __asm__("FUN_080e2530");
 int SttsText_Load(const char *path, void *map) __asm__("FUN_080dd7f0");
 int STTS_InitDecoders(struct Stts *stts) __asm__("FUN_080dcd74");

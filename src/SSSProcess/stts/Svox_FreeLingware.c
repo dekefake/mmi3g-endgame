@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-int Player_FreeItem(void *pool, struct PlayItem **item)
+int Svox_FreeLingware(void *pool, struct SvoxLingware **item)
 {
     int ret = 0;
     int status;

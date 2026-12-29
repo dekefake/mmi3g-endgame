@@ -24,7 +24,7 @@ void Stts_DecoderCallback(void *arg, void *io, unsigned int event)
     svox = stts->svox;
     switch (event) {
     case 0:
-        StarRec_PAL_SemaSignal((void *)svox->f52[1]);
+        StarRec_PAL_SemaSignal((void *)svox->consumedSema);
         break;
     case 1:
         if (output == 0)
@@ -55,7 +55,7 @@ void Stts_DecoderCallback(void *arg, void *io, unsigned int event)
                 buf = 0;
             }
         }
-        StarRec_PAL_SemaSignal((void *)svox->f52[0]);
+        StarRec_PAL_SemaSignal((void *)svox->finishedSema);
         break;
     case 5:
         if (output != 0)
@@ -65,8 +65,8 @@ void Stts_DecoderCallback(void *arg, void *io, unsigned int event)
     case 4:
         if (output != 0)
             SttsIo_Free(output);
-        StarRec_PAL_SemaSignal((void *)svox->f52[1]);
-        StarRec_PAL_SemaSignal((void *)svox->f52[0]);
+        StarRec_PAL_SemaSignal((void *)svox->consumedSema);
+        StarRec_PAL_SemaSignal((void *)svox->finishedSema);
         break;
     case 3:
         if (output != 0)

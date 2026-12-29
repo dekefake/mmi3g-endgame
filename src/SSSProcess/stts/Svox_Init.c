@@ -1,54 +1,44 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-struct SvoxLib {
-    void *f0[2];
-    void *mutex;
-    void *channels;
-    void *decoderMutex;
-    void *decoders;
-    int f24;
-    void *f28;
-};
-
 int StarRec_LL_init(void **list);
-int SVOX_Initialize(const char *dir, void *lib);
-int Svox_Init(struct DynString *dir, struct SttsConfig *config, struct SvoxLib **out) __asm__("FUN_080e2a38");
+int SVOX_Initialize(const char *dir, void *engine);
+int Svox_Init(struct DynString *dir, struct SttsConfig *config, struct SvoxEngine **out) __asm__("FUN_080e2a38");
 
-int Svox_Init(struct DynString *dir, struct SttsConfig *config, struct SvoxLib **out)
+int Svox_Init(struct DynString *dir, struct SttsConfig *config, struct SvoxEngine **out)
 {
     int ret = 0;
-    struct SvoxLib *lib = 0;
+    struct SvoxEngine *engine = 0;
 
     if (out == 0 || dir == 0 || config == 0) {
         ret = 1;
     } else {
         *out = 0;
-        lib = internStarRec_PAL_calloc(1, sizeof(*lib));
-        if (lib == 0) {
+        engine = internStarRec_PAL_calloc(1, sizeof(*engine));
+        if (engine == 0) {
             ret = 11;
         } else {
-            lib->f24 = 0;
-            if (StarRec_PAL_MutexInit(&lib->mutex) != 0)
+            engine->channelCount = 0;
+            if (StarRec_PAL_MutexInit(&engine->lingwareListMutex) != 0)
                 ret = 1;
-            else if (StarRec_PAL_MutexInit(&lib->decoderMutex) != 0)
+            else if (StarRec_PAL_MutexInit(&engine->mutex) != 0)
                 ret = 1;
-            else if (StarRec_PAL_MutexInit(&lib->f28) != 0)
+            else if (StarRec_PAL_MutexInit(&engine->lingwareMutex) != 0)
                 ret = 1;
-            else if (StarRec_LL_init(&lib->channels) != 0)
+            else if (StarRec_LL_init(&engine->lingwares) != 0)
                 ret = 1;
-            else if (StarRec_LL_init(&lib->decoders) != 0)
+            else if (StarRec_LL_init(&engine->channels) != 0)
                 ret = 1;
             if (ret == 0) {
                 if (SttsConfig_GetLicenseDir(config, dir) != 0)
                     ret = 1;
-                else if (SVOX_Initialize(dir->text, lib) != 0)
+                else if (SVOX_Initialize(dir->text, engine) != 0)
                     ret = 9;
             }
             if (ret != 0)
-                Svox_Free(config, &lib);
+                Svox_Free(config, &engine);
             else
-                *out = lib;
+                *out = engine;
         }
     }
     return ret;

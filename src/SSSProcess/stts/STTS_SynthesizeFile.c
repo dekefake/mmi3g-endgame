@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "stts.h"
 
-int STTS_SynthesizeFile(const char *path, void *config, void *handle, struct Stts *stts, void *callback, int unused,
+int STTS_SynthesizeFile(const char *path, int options, void *handle, struct Stts *stts, void *callback, void *unused,
                         void *arg)
 {
     char *text;
