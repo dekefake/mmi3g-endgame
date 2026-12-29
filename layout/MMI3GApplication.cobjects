@@ -21484,6 +21484,7 @@ split src/MMI3GApplication/hb/CHbFieldAccessors.cc
 split src/MMI3GApplication/lwt/CLwtFieldAccessors.cc
 split src/MMI3GApplication/mapviewer/CMapFieldAccessors.cc
 split src/MMI3GApplication/mapviewer/CMapPaletteReaders.cc
+split src/MMI3GApplication/mapviewer/mapRendererAndTileHelpers.cc
 split src/MMI3GApplication/media/CMediaFieldAccessors.cc
 split src/MMI3GApplication/mme/CMmeFieldAccessors.cc
 split src/MMI3GApplication/moip/CMoipFieldAccessors.cc
