@@ -15,6 +15,11 @@ typedef struct QUE_Elem {
 } QUE_Elem;
 
 #define QUE_new(elem) ((elem)->next = (elem)->prev = (elem))
+#define QUE_remove(elem) \
+    { \
+        ((QUE_Elem *)(elem))->prev->next = ((QUE_Elem *)(elem))->next; \
+        ((QUE_Elem *)(elem))->next->prev = ((QUE_Elem *)(elem))->prev; \
+    }
 
 typedef struct SEM_Obj {
     QUE_Elem link;
@@ -22,6 +27,7 @@ typedef struct SEM_Obj {
     void (*post)(void);
     Int count;
     QUE_Elem pending;
+    char *name;
 } SEM_Obj;
 
 #define SEM_new(sem, value) \

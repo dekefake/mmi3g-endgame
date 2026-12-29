@@ -10,10 +10,6 @@ extern U32 var_8081d240[];
 extern int pci_transfer_start(U32 local, U32 remote, U32 length, U32 to_remote);
 extern int pci_transfer_finish(void);
 
-extern int fn_807d22c8(NVTS_CHANNEL *sch);
-extern int fn_807d22f4(NVTS_CHANNEL *sch);
-extern int fn_807d2320(NVTS_CHANNEL *sch);
-
 #line 41
 U32 ts_buffer_level(NVTS_BUFFER *pBuffer)
 {
@@ -233,12 +229,12 @@ void ts_cache_channel_update(NVTS_CHANNEL *pChannel)
                 ts_buffer_level(&pChannel->consumer.local) >= pChannel->requested) {
                 pChannel->requested = 0;
                 if (pChannel->notify == 1)
-                    fn_807d22c8(pChannel);
+                    ts_channel_notify_ready(pChannel);
                 ts_semaphore_post(&pChannel->sem);
             }
         } else if (pChannel->notify == 1 && ts_time_elapsed(pChannel->request_start) >= pChannel->empty_timeout) {
             if (pChannel->notify == 1)
-                fn_807d22f4(pChannel);
+                ts_channel_notify_empty(pChannel);
             ts_semaphore_post(&pChannel->sem);
         }
     }
@@ -275,7 +271,7 @@ void ts_push_channel_update(NVTS_CHANNEL *pChannel)
                     ts_buffer_level(&pChannel->consumer.local) >= pChannel->requested) {
                     pChannel->requested = 0;
                     if (pChannel->notify == 1)
-                        fn_807d22c8(pChannel);
+                        ts_channel_notify_ready(pChannel);
                     ts_semaphore_post(&pChannel->sem);
                 }
             }
@@ -298,7 +294,7 @@ void ts_channel_update(NVTS_CHANNEL *pChannel)
     if (pChannel->idle_requested != 0 && ts_channel_empty(pChannel) != 0) {
         pChannel->idle_requested = 0;
         pChannel->idle = 1;
-        fn_807d2320(pChannel);
+        ts_channel_notify_idle(pChannel);
     }
 }
 
@@ -489,7 +485,7 @@ int ts_channel_transfer_finish(NVTS_CHANNEL *pChannel)
                         ts_buffer_level(&pChannel->consumer.local) >= pChannel->requested) {
                         pChannel->requested = 0;
                         if (pChannel->notify == 1)
-                            fn_807d22c8(pChannel);
+                            ts_channel_notify_ready(pChannel);
                         ts_semaphore_post(&pChannel->sem);
                     }
                 }
@@ -504,13 +500,13 @@ int ts_channel_transfer_finish(NVTS_CHANNEL *pChannel)
                         ts_buffer_level(&pChannel->consumer.local) >= pChannel->requested) {
                         pChannel->requested = 0;
                         if (pChannel->notify == 1)
-                            fn_807d22c8(pChannel);
+                            ts_channel_notify_ready(pChannel);
                         ts_semaphore_post(&pChannel->sem);
                     }
                 } else if (pChannel->notify == 1 &&
                            ts_time_elapsed(pChannel->request_start) >= pChannel->empty_timeout) {
                     if (pChannel->notify == 1)
-                        fn_807d22f4(pChannel);
+                        ts_channel_notify_empty(pChannel);
                     ts_semaphore_post(&pChannel->sem);
                 }
             }
@@ -601,7 +597,7 @@ int transfer_channel_request_space(NVTS_CHANNEL *sch, U32 length)
     if (sch->notify != 1)
         return TS_ERROR;
     if (ts_buffer_space(&sch->producer.local) >= length) {
-        fn_807d22c8(sch);
+        ts_channel_notify_ready(sch);
     } else {
         sch->request_timeout = 0x80000000;
         sch->request_start = ts_time_get();
@@ -618,7 +614,7 @@ int transfer_channel_request_space_timed(NVTS_CHANNEL *sch, U32 length, U32 time
     if (sch->notify != 1)
         return TS_ERROR;
     if (ts_buffer_space(&sch->producer.local) >= length) {
-        fn_807d22c8(sch);
+        ts_channel_notify_ready(sch);
     } else {
         sch->request_timeout = timeOut;
         sch->request_start = ts_time_get();
@@ -758,7 +754,7 @@ int transfer_channel_request_untimed(NVTS_CHANNEL *sch, U32 length)
     if (sch->notify != 1)
         return TS_ERROR;
     if (ts_buffer_level(&sch->consumer.local) >= length) {
-        fn_807d22c8(sch);
+        ts_channel_notify_ready(sch);
     } else {
         sch->request_timeout = 0x08000000;
         sch->empty_timeout = sch->request_timeout;
@@ -777,7 +773,7 @@ int transfer_channel_request(NVTS_CHANNEL *sch, U32 length, U32 timeOut)
     if (sch->notify != 1)
         return TS_ERROR;
     if (ts_buffer_level(&sch->consumer.local) >= length) {
-        fn_807d22c8(sch);
+        ts_channel_notify_ready(sch);
     } else {
         sch->request_timeout = timeOut;
         sch->empty_timeout = timeOut;
@@ -828,7 +824,7 @@ int transfer_channel_request_idle(NVTS_CHANNEL *sch)
         sch->idle = 1;
         sch->idle_requested = 0;
         ts_interrupts_restore(state);
-        fn_807d2320(sch);
+        ts_channel_notify_idle(sch);
     } else {
         sch->idle_requested = 1;
         ts_interrupts_restore(state);

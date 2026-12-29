@@ -15,7 +15,8 @@
 807c63a0 54c src/NvDspCodecs/drivers/mcasp_codec_md.c .text --mem_model:code=far
 807cf800 1bc src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .text
 807d0280 190 src/NvDspCodecs/transfer/NvTransferSchedulerSem.c .text
-807d2720 e8 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text
+807d2200 14c src/NvDspCodecs/transfer/NvTransferSchedulerNotify.c .text
+807d2720 138 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text
 8081be40 100 src/NvDspCodecs/drivers/mcasp_md.c .far --mem_model:code=far
 8081c430 e0 src/NvDspCodecs/drivers/mcbsp_md.c .far
 8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far

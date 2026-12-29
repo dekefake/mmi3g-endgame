@@ -451,9 +451,10 @@
 807d1de0 _buff_read
 807d1f40 _mpyf
 807d20a0 _divf
-807d22c8 fn_807d22c8
-807d22f4 fn_807d22f4
-807d2320 fn_807d2320
+807d2200 ts_channel_notify
+807d22c8 ts_channel_notify_ready
+807d22f4 ts_channel_notify_empty
+807d2320 ts_channel_notify_idle
 807d2360 fputc
 807d24a0 EDMA_intDispatcher
 807d25e0 MCASP_config
