@@ -120,77 +120,76 @@ void usb_device_insertion(struct usbd_connection *conn, usbd_device_instance_t *
                inst->ident.device);
         return;
     }
-    if ((rc = check_duplicate(inst)) == 0) {
-        do {
-            if ((rc = usbd_attach(conn, inst, 0, &device)) == 0) {
-                if ((dev = calloc(1, sizeof(*dev))) == NULL) {
-                    ml_log(0x8000, 1, 1, "%s: umass_insertion():calloc():<%s>", progname, strerror(errno));
-                    return;
-                }
-                memcpy(&dev->busno, inst, sizeof(*inst));
-                if ((ddesc = usbd_device_descriptor(device, NULL)) != NULL) {
-                    get_strings(device, ddesc, dev);
-                    get_topology(conn, inst, dev);
-                }
-                if (ml_attr.ctrl.dev_ign_off) {
-                    TAILQ_FOREACH(c, &clients, link) {
-                        if ((c->flags >> 12) & 1)
-                            c->flags |= 1;
-                    }
-                } else if (dev->hub_devno == 0) {
-                    TAILQ_FOREACH(c, &clients, link) {
-                        if ((c->flags >> 12) & 1)
-                            c->flags |= 1;
-                    }
-                }
-                ml_trigger_notify(1, 4, 0);
-                if (clock_gettime(CLOCK_REALTIME, &dev->inserted) == -1)
-                    ml_log(0x8000, 1, 4, "%s: clock_gettime() : %s", progname, strerror(errno));
-                ml_log(0x8000, 1, 4, "Detected: Device 0x%x ( %s ) - Vendor 0x%x (%s)\n", dev->vid,
-                       dev->manufacturer ? dev->manufacturer : "", dev->did, dev->product ? dev->product : "");
-                if ((pfs = is_pfs_device(inst, device)) == 1)
-                    ml_log(0x8000, 1, 4, "%s: MTP/PFS device detected! ", progname);
-                if (usbd_detach(device) != 0)
-                    ml_log(0x8000, 1, 0, "%s: Detaching from the USB device failed <%s>", progname, strerror(errno));
-                if ((rc = pthread_mutex_lock(&massctrl_mutex)) != 0)
-                    ml_log(0x8000, 1, 1, "%s: usb_device_insertion(): MassCtrl_mutex lock failed %d <%s>", progname,
-                           rc, strerror(rc));
-                TAILQ_INIT(&dev->mounts);
-                TAILQ_INSERT_TAIL(&ml_state.devs, dev, link);
-                if (ml_attr.ctrl.dev_ign_off == 0 && dev->hub_devno != 0) {
-                    report_event(16, 7, dev, 0, "ADD_USB_DEV_IGN_%d_BUS_%d_DEV_%d", 8, dev->busno, dev->devno);
-                } else if (pfs) {
-                    dev->type = 8;
-                    if (ml_attr.mtp_ignore)
-                        report_event(16, 8, dev, 0, "ADD_USB_MTP_IGN_%d_BUS_%d_DEV_%d", 2, dev->busno, dev->devno);
-                    else
-                        start_device(dev);
-                } else {
-                    if (inst->ident.dclass == 8)
-                        dev->type = 1;
-                    if (ml_attr.umass_free == 0) {
-                        ml_attr.umass_ignored++;
-                        report_event(16, 1, dev, 0, "ADD_USB_MSD_IGN_%d_BUS_%d_DEV_%d", 1, dev->busno, dev->devno);
-                        ml_log(0x8000, 1, 4, "%s: Device Ignored. maximum device limit reached! ", progname);
-                    } else {
-                        start_device(dev);
-                    }
-                }
-                if ((rc = pthread_mutex_unlock(&massctrl_mutex)) != 0)
-                    ml_log(0x8000, 1, 1, "%s: usb_device_insertion() : MassCtrl_mutex unlock failed %d <%s>",
-                           progname, rc, strerror(rc));
-                TAILQ_FOREACH(c, &clients, link) {
-                    if (c->flags & 0x1001)
-                        c->flags &= 0x1000;
-                }
-                ml_trigger_notify(1, 4, 0);
+    if ((rc = check_duplicate(inst)) != 0)
+        return;
+    do {
+        if ((rc = usbd_attach(conn, inst, 0, &device)) == 0) {
+            if ((dev = calloc(1, sizeof(*dev))) == NULL) {
+                ml_log(0x8000, 1, 1, "%s: umass_insertion():calloc():<%s>", progname, strerror(errno));
                 return;
             }
-            ml_log(0x8000, 1, 0, "%s:Unable to attach to device: <vid:0x%x>,<did:0x%x><errno:%d><%s> : <retry %d>",
-                   progname, inst->ident.vendor, inst->ident.device, rc, strerror(rc), ++retry);
-        } while (retry < 10);
-    }
-    __asm__("");
+            memcpy(&dev->busno, inst, sizeof(*inst));
+            if ((ddesc = usbd_device_descriptor(device, NULL)) != NULL) {
+                get_strings(device, ddesc, dev);
+                get_topology(conn, inst, dev);
+            }
+            if (ml_attr.ctrl.dev_ign_off) {
+                TAILQ_FOREACH(c, &clients, link) {
+                    if ((c->flags >> 12) & 1)
+                        c->flags |= 1;
+                }
+            } else if (dev->hub_devno == 0) {
+                TAILQ_FOREACH(c, &clients, link) {
+                    if ((c->flags >> 12) & 1)
+                        c->flags |= 1;
+                }
+            }
+            ml_trigger_notify(1, 4, 0);
+            if (clock_gettime(CLOCK_REALTIME, &dev->inserted) == -1)
+                ml_log(0x8000, 1, 4, "%s: clock_gettime() : %s", progname, strerror(errno));
+            ml_log(0x8000, 1, 4, "Detected: Device 0x%x ( %s ) - Vendor 0x%x (%s)\n", dev->vid,
+                   dev->manufacturer ? dev->manufacturer : "", dev->did, dev->product ? dev->product : "");
+            if ((pfs = is_pfs_device(inst, device)) == 1)
+                ml_log(0x8000, 1, 4, "%s: MTP/PFS device detected! ", progname);
+            if (usbd_detach(device) != 0)
+                ml_log(0x8000, 1, 0, "%s: Detaching from the USB device failed <%s>", progname, strerror(errno));
+            if ((rc = pthread_mutex_lock(&massctrl_mutex)) != 0)
+                ml_log(0x8000, 1, 1, "%s: usb_device_insertion(): MassCtrl_mutex lock failed %d <%s>", progname,
+                       rc, strerror(rc));
+            TAILQ_INIT(&dev->mounts);
+            TAILQ_INSERT_TAIL(&ml_state.devs, dev, link);
+            if (ml_attr.ctrl.dev_ign_off == 0 && dev->hub_devno != 0) {
+                report_event(16, 7, dev, 0, "ADD_USB_DEV_IGN_%d_BUS_%d_DEV_%d", 8, dev->busno, dev->devno);
+            } else if (pfs) {
+                dev->type = 8;
+                if (ml_attr.mtp_ignore)
+                    report_event(16, 8, dev, 0, "ADD_USB_MTP_IGN_%d_BUS_%d_DEV_%d", 2, dev->busno, dev->devno);
+                else
+                    start_device(dev);
+            } else {
+                if (inst->ident.dclass == 8)
+                    dev->type = 1;
+                if (ml_attr.umass_free == 0) {
+                    ml_attr.umass_ignored++;
+                    report_event(16, 1, dev, 0, "ADD_USB_MSD_IGN_%d_BUS_%d_DEV_%d", 1, dev->busno, dev->devno);
+                    ml_log(0x8000, 1, 4, "%s: Device Ignored. maximum device limit reached! ", progname);
+                } else {
+                    start_device(dev);
+                }
+            }
+            if ((rc = pthread_mutex_unlock(&massctrl_mutex)) != 0)
+                ml_log(0x8000, 1, 1, "%s: usb_device_insertion() : MassCtrl_mutex unlock failed %d <%s>",
+                       progname, rc, strerror(rc));
+            TAILQ_FOREACH(c, &clients, link) {
+                if (c->flags & 0x1001)
+                    c->flags &= 0x1000;
+            }
+            ml_trigger_notify(1, 4, 0);
+            return;
+        }
+        ml_log(0x8000, 1, 0, "%s:Unable to attach to device: <vid:0x%x>,<did:0x%x><errno:%d><%s> : <retry %d>",
+               progname, inst->ident.vendor, inst->ident.device, rc, strerror(rc), ++retry);
+    } while (retry < 10);
 }
 
 int start_device(struct ml_dev *dev)
