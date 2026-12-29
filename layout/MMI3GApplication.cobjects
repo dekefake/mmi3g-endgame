@@ -20674,3 +20674,14 @@ split src/MMI3GApplication/most/CMostMethodConstructors.cc
 split src/MMI3GApplication/nav/CNavigationMethodConstructors.cc
 split src/MMI3GApplication/telephony/CTelephoneFunctionConstructors.cc
 split src/MMI3GApplication/tuner/CTunerAndMediaMethodConstructors.cc
+split src/MMI3GApplication/audio/audioPayloadStreams.cc
+split src/MMI3GApplication/bt/btPayloadStreams.cc
+split src/MMI3GApplication/diag/diagPayloadStreams.cc
+split src/MMI3GApplication/hb/hbPayloadStreams.cc
+split src/MMI3GApplication/mapviewer/mapviewerPayloadStreams.cc
+split src/MMI3GApplication/media/mediaPayloadStreams.cc
+split src/MMI3GApplication/nav/navPayloadStreams.cc
+split src/MMI3GApplication/swdl/swdlPayloadStreams.cc
+split src/MMI3GApplication/telephony/telephonyPayloadStreams.cc
+split src/MMI3GApplication/tmc/tmcPayloadStreams.cc
+split src/MMI3GApplication/tuner/tunerPayloadStreams.cc
