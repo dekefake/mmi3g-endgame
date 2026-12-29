@@ -710,6 +710,8 @@
 809396e0 cal_codec_version
 8093bdc8 cal_idma2_fxns_for_type
 8093be54 cal_ialg_fxns_for_type
+8093e6c0 var_8093e6c0
+8093e6f4 var_8093e6f4
 80946b20 aac_get_bits
 80953740 mp3enc_codec_control
 80953df8 mp3enc_version

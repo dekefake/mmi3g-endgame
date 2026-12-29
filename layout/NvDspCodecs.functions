@@ -1,7 +1,16 @@
 # address size source section flags
 807bb914 6c src/NvDspCodecs/sbcenc/sbcenc_exit.c .text:_sbcenc_exit
 807bca54 6c src/NvDspCodecs/mp3enc/mp3enc_exit.c .text:_mp3enc_exit
+807bd9e0 178 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .text:_h264mpdec_init
+807bdb58 68 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .text:_h264mpdec_exit
+807bdbc0 1b4 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .text:_h264mpdec_setup
+807bdd74 18 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .text:_h264mpdec_create
+807bdd8c 1c4 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .text:_h264mpdec_delete
+807bdf50 128 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .text:_h264mpdec_find_start_code
+807be078 9e0 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .text:_h264mpdec_process
 807d2720 64 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_alloc
 807d2784 50 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_mem_free
 807d27d4 34 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text:_ts_memcpy
+8081b894 4 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .far
 8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const
+8085f691 a src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .const

@@ -355,7 +355,6 @@
 8085f5e0 7 src/NvDspCodecs/bios/printf_null_string.c
 8085f5e9 21 src/NvDspCodecs/bios/printf_digits.c
 8085f60a 87 src/NvDspCodecs/bios/sys_error_strings.c
-8085f691 a src/NvDspCodecs/wrappers/h264mpdec_name.c
 8085f69b 8 src/NvDspCodecs/wrappers/dtsadec_name.c
 8085f6a8 108 src/NvDspCodecs/dts/cinit_scale_factor_quant6.c
 8085f7b0 208 src/NvDspCodecs/dts/cinit_scale_factor_quant7.c
