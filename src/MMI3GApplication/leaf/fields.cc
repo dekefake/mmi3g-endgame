@@ -102,18 +102,14 @@ void FUN_080753b4(int a) { *(int *)a = 155013460; *(int *)(a + 12) = 0; *(int *)
 void FUN_0807547c(int a, int b) { *(int *)b = 2147450879; }
 void FUN_08075494(int a, int b) { *(int *)b = 2147450879; }
 void FUN_08075c94(int a) { *(int *)a = 0; *(int *)(a + 4) = 161682044; }
-void FUN_080766c0() {  }
 void FUN_08076d84(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08076d98(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_08076daa(int a, int b) { *(int *)a = b; *(int *)(a + 4) = 0; }
 void FUN_08079540(int a) { *(int *)a = 155014304; *(int *)(a + 4) = 0; }
 void FUN_0807955c(int a) { *(int *)a = 155014304; }
 void FUN_08079574(int a) { *(int *)a = 155014304; }
-void FUN_0807a1cc(int a) { *(int *)(a + 20) = 0; *(int *)(a + 16) = 0; }
 extern char R_d_09a313a4[] __asm__("d_09a313a4"); int FUN_0807a444() { int t1 = *(int *)(int)R_d_09a313a4; return t1; }
-int FUN_0807ad42(int a) { int t1 = *(int *)(a + 52); int t2 = *(int *)(t1 + 20); return t2; }
 void FUN_0807b710() {  }
-void FUN_0807c068(int a, int b) { *(short *)(a + 22) = b; }
 void FUN_0807c6f8(int a, int b) { *(short *)161682348 = b; }
 void FUN_0807c7a8() { *(short *)161682348 = 0; }
 int FUN_0807c85a() { return 0; }
@@ -125,7 +121,6 @@ void FUN_0807e7c4() {  }
 void FUN_0807ea74(int a) { *(int *)161682460 = a; }
 void FUN_0807ff34(int a) { *(int *)a = 0; *(int *)(a + 4) = -1; *(int *)(a + 8) = -1; }
 void FUN_08081150() {  }
-int FUN_080812dc(int a, int b) { return b; }
 void FUN_08081ef0() {  }
 void FUN_08082564(int a) { *(int *)a = 155017976; }
 void FUN_0808257c(int a) { *(int *)a = 155017976; }
@@ -137,14 +132,12 @@ void FUN_08082850() {  }
 void FUN_08082edc(int a) { *(int *)a = 155018008; *(int *)(a + 4) = 0; }
 void FUN_08082ef8(int a) { *(int *)a = 155018008; *(int *)(a + 4) = 0; }
 void FUN_08082fcc(int a) { *(int *)a = 155015432; }
-int FUN_080833dc(int a) { return (a + 4); }
 int FUN_08083fd8(int a) { int t1 = *(int *)((a + 64) + 44); return t1; }
 void FUN_08084a7e(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08084be0(int a) { *(int *)a = 155018620; }
 void FUN_08084bf8(int a) { *(int *)a = 155018620; }
 void FUN_08084c10(int a) { *(int *)a = 155018620; }
 void FUN_08084e42(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
-int FUN_080855e0(int a) { unsigned short t1 = *(unsigned short *)(a + 8); return t1; }
 void FUN_08085636(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(signed char *)(a + 12) = 0; }
 int FUN_080856bc(int a) { int t1 = *(int *)((a + 64) + 52); return t1; }
 void FUN_08088bb8(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
@@ -165,7 +158,6 @@ void FUN_0808df54() {  }
 void FUN_0808e734(int a, int b) { *(short *)(a + 4) = 0; *(short *)((a + 4) + 2) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)a = b; *(int *)(a + 16) = 65535; }
 int FUN_0808e864(int a) { unsigned short t1 = *(unsigned short *)(a + 16); return t1; }
 void FUN_0808e878(int a, int b) { *(int *)((a + 64) + 24) = b; }
-void FUN_0808e90a(int a, int b) { *(int *)((a + 124) + 28) = b; }
 void FUN_0808e93c(int a, int b, int c) { short t1 = *(short *)b; *(short *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_0808e960(int a, int b, int c) { short t1 = *(short *)b; *(short *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_0808ea1c(int a, int b, int c) { short t1 = *(short *)b; *(short *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
@@ -195,20 +187,16 @@ void FUN_0809664c(int a) { *(int *)a = 155025400; }
 void FUN_08096664(int a) { *(int *)a = 155025400; }
 void FUN_0809667c(int a) { *(int *)a = 155025400; }
 void FUN_080967ec(int a) { *(int *)(a + 4) = 0; }
-void FUN_08096a26(int a, int b) { *(short *)(a + 8) = b; }
 void FUN_08096ab0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08096b50(int a, int b, int c) { short t1 = *(short *)b; *(short *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_08096dd4(int a) { *(short *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08096f1c() {  }
 void FUN_080971d0() {  }
 void FUN_080985dc() {  }
-int FUN_0809940c(int a) { int t1 = *(int *)((a + 64) + 24); return t1; }
 void FUN_08099598() {  }
 void FUN_080997c4() {  }
 void FUN_08099828(int a) { *(int *)a = 0; *(short *)(a + 4) = 0; }
 void FUN_08099b5c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
-void FUN_08099c64(int a, int b) { *(int *)((a + 64) + 28) = 1; *(int *)((a + 64) + 32) = b; }
-void FUN_08099cfe(int a, int b, int c) { *(int *)((a + 64) + 48) = b; *(int *)((a + 64) + 44) = c; }
 void FUN_0809a928() {  }
 void FUN_0809b3e0(int a) { *(int *)a = 155026708; }
 void FUN_0809b3f8(int a) { *(int *)a = 155026708; }
@@ -218,7 +206,6 @@ void FUN_0809b45c(int a) { *(int *)a = 155026740; }
 void FUN_0809b474(int a) { *(int *)a = 155026740; }
 void FUN_0809b4a8(int a) { *(int *)a = 155026772; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 int FUN_0809be18() { return 161921360; }
-int FUN_0809be2c(int a) { int t1 = *(int *)((a + 64) + 0); return t1; }
 int FUN_0809be3e() { return 6; }
 void FUN_0809c4cc(int a) { *(int *)a = 155027288; }
 void FUN_0809e198(int a) { *(int *)a = 155028288; *(int *)(a + 4) = 0; *(signed char *)(a + 8) = 0; }
@@ -246,7 +233,6 @@ int FUN_080bbaf6() { return 0; }
 void FUN_080bedf8(int a, int b) { *(int *)(a + 4) = b; *(int *)a = 155062184; }
 void FUN_080bf118(int a, int b, int c) { *(int *)a = b; *(signed char *)(a + 4) = c; }
 void FUN_080c0750(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
-int FUN_080c0776(int a) { int t1 = *(int *)(a + 4); return t1; }
 int FUN_080c33a8(int a) { int t1 = *(int *)(a + 188); return t1; }
 void FUN_080c3484(int a) { *(int *)a = 155065248; }
 void FUN_080c3534() {  }
@@ -267,18 +253,13 @@ void FUN_080cd108() {  }
 void FUN_080cd148() {  }
 int FUN_080cd530(int a) { return (160 + a); }
 int FUN_080cd558(int a) { return (1920 + a); }
-int FUN_080cf574(int a) { unsigned char t1 = *(unsigned char *)(a + 20); return t1; }
 void FUN_080d2064(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
-int FUN_080d2bde(int a) { int t1 = *(int *)a; return t1; }
 void FUN_080d2f20(int a) { *(int *)a = 155067408; }
 void FUN_080d2f38(int a) { *(int *)a = 155067408; }
 void FUN_080d3000(int a) { *(int *)161924996 = a; }
 int FUN_080d36b8(int a, int b) { *(int *)(a + 216) = b; return 216; }
 void FUN_080d4288(int a) { *(short *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 int FUN_080d42a0(int a) { unsigned short t1 = *(unsigned short *)(a + 156); return t1; }
-void FUN_080d42b6(int a, int b) { *(int *)((a + 124) + 8) = b; }
-void FUN_080d42c8(int a, int b) { *(int *)((a + 124) + 36) = b; }
-void FUN_080d42da(int a, int b) { *(int *)((a + 124) + 40) = b; }
 void FUN_080d4348(int a) { *(int *)a = 155069636; }
 void FUN_080d4360(int a) { *(int *)a = 155069636; }
 void FUN_080d4378(int a) { *(int *)a = 155069636; }
@@ -291,9 +272,6 @@ void FUN_080d8eb4(int a, int b, int c) { *(int *)(a + 12) = b; *(int *)(a + 16) 
 void FUN_080d8f14(int a, int b, int c) { *(int *)(a + 12) = b; *(int *)(a + 16) = c; }
 void FUN_080d8f74(int a, int b, int c) { *(int *)(a + 12) = b; *(int *)(a + 16) = c; }
 int FUN_080d8fa6(int a) { int t1 = *(int *)(a + 24); return t1; }
-int FUN_080dcf22(int a) { int t1 = *(int *)(a + 36); return t1; }
-void FUN_080dd178(int a, int b) { *(int *)((a + 64) + 60) = b; }
-void FUN_080dd18a(int a, int b) { *(int *)((a + 124) + 60) = b; }
 void FUN_080debe0() {  }
 void FUN_080ded5c() {  }
 void FUN_080dee30() {  }
@@ -318,17 +296,8 @@ int FUN_080f4476(int a) { int t1 = *(int *)((a + 124) + 24); return t1; }
 int FUN_080f4488(int a) { int t1 = *(int *)((a + 124) + 16); return t1; }
 int FUN_080f449a(int a) { int t1 = *(int *)((a + 124) + 8); return t1; }
 int FUN_080f44ac(int a) { int t1 = *(int *)((a + 124) + 20); return t1; }
-int FUN_080f44be(int a) { int t1 = *(int *)((a + 124) + 36); return t1; }
-int FUN_080f44d0(int a) { int t1 = *(int *)((a + 124) + 40); return t1; }
 int FUN_080f44e2(int a) { int t1 = *(int *)((a + 124) + 28); return t1; }
 int FUN_080f44f4(int a) { int t1 = *(int *)((a + 124) + 12); return t1; }
-int FUN_080f58fc(int a) { int t1 = *(int *)((a + 64) + 40); return t1; }
-int FUN_080f590e(int a) { unsigned short t1 = *(unsigned short *)(a + 108); return t1; }
-int FUN_080f5922(int a) { unsigned short t1 = *(unsigned short *)(a + 110); return t1; }
-int FUN_080f5936(int a) { int t1 = *(int *)((a + 64) + 48); return t1; }
-int FUN_080f5948(int a) { int t1 = *(int *)((a + 64) + 52); return t1; }
-int FUN_080f595a(int a) { int t1 = *(int *)((a + 64) + 56); return t1; }
-int FUN_080f59d8(int a) { return (a + 64); }
 void FUN_080f7c6c(int a) { *(int *)(a + 4) = 161682320; *(signed char *)a = 0; *(signed char *)(a + 1) = 0; }
 void FUN_080f7d0c(int a) { *(int *)(a + 4) = 161682320; *(short *)a = 0; *(signed char *)(a + 2) = 0; }
 void FUN_080f7dac(int a) { *(short *)a = 0; *(short *)(a + 2) = 0; }
@@ -339,7 +308,6 @@ void FUN_080f7f98(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 void FUN_080f7fb2(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
 void FUN_080f7fcc(int a, int b, int c, int d) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = c; *(int *)(a + 12) = b; *(int *)(a + 16) = d; }
 void FUN_080f7fe6(int a, int b, int c, int d) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = c; *(int *)(a + 12) = b; *(int *)(a + 16) = d; }
-int FUN_080f813a(int a) { int t1 = *(int *)(a + 16); return t1; }
 int FUN_080f8278(int a) { int t1 = *(int *)(a + 4); *(int *)(a + 4) = (t1 + 1); return a; }
 int FUN_080f8e20() { return 100000; }
 int FUN_080f8e34() { return 1000; }
@@ -356,12 +324,10 @@ void FUN_080facc4(int a) { *(int *)a = 155089976; *(int *)(a + 12) = 0; }
 void FUN_080fad94(int a, int b) { *(int *)a = 155089976; *(int *)(a + 4) = 0; *(int *)(a + 12) = 0; *(int *)(a + 8) = b; *(int *)(a + 16) = -1; }
 void FUN_080fadb8(int a, int b) { *(int *)a = 155089976; *(int *)(a + 4) = 0; *(int *)(a + 12) = 0; *(int *)(a + 8) = b; *(int *)(a + 16) = -1; }
 void FUN_080fafb4(int a) { *(int *)a = 155090116; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; }
-int FUN_080fb6a2(int a, int b, int c) { *(short *)c = 0; return 1; }
 void FUN_080fb6c4() {  }
 void FUN_081089d4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_0810f460(int a) { *(signed char *)(a + 16) = -18; *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 20) = 0; *(int *)(a + 24) = 0; *(int *)(a + 28) = 0; }
 void FUN_0810f486(int a, int b) { *(signed char *)(a + 16) = -18; *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)(b + 4); *(int *)(a + 4) = t2; int t3 = *(int *)(b + 8); *(int *)(a + 8) = t3; int t4 = *(int *)(b + 12); *(int *)(a + 12) = t4; signed char t5 = *(signed char *)(b + 16); *(signed char *)(a + 16) = t5; int t6 = *(int *)(b + 24); *(int *)(a + 24) = t6; int t7 = *(int *)(b + 28); *(int *)(a + 28) = t7; int t8 = *(int *)(b + 20); *(int *)(a + 20) = t8; }
-int FUN_0810f588(int a) { unsigned char t1 = *(unsigned char *)(a + 21); return t1; }
 void FUN_0810f67c() {  }
 void FUN_0810f770(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_0810f7a8(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
@@ -374,10 +340,8 @@ void FUN_08110c60(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int
 void FUN_08112930(int a) { *(int *)a = 0; *(int *)(a + 4) = 161682320; }
 void FUN_081135f0() {  }
 void FUN_0811cb8c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
-int FUN_0811e53c(int a) { return (a + 32); }
 void FUN_0811e550(int a, int b, int c) { *(int *)a = 154972448; *(int *)(a + 8) = b; *(int *)(a + 4) = 0; *(signed char *)(a + 12) = c; }
 void FUN_08121244(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
-void FUN_08121294(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_08121c00(int a) { *(int *)a = 155106276; }
 void FUN_08121c34() {  }
 void FUN_08121da4(int a) { *(int *)a = 155106240; }
@@ -472,147 +436,51 @@ void FUN_081846ce(int a) { *(short *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08185174() {  }
 void FUN_081852b8() {  }
 extern char R_s_094036c8[] __asm__("s_094036c8"); int FUN_08186d60() { return (int)R_s_094036c8; }
-int FUN_08186e88(int a) { unsigned short t1 = *(unsigned short *)(a + 24); return t1; }
-void FUN_08186e9c(int a, int b) { *(int *)((a + 124) + 48) = b; }
 void FUN_08186ebc() {  }
 int FUN_08196898(int a) { *(int *)(a + 368) = 1; return 1; }
 int FUN_081a8a60(int a) { return (1044 + a); }
-int FUN_081a8a74(int a) { return (1536 + a); }
-int FUN_081a8a88(int a) { return (2056 + a); }
-int FUN_081a8a9c(int a) { return (2548 + a); }
 int FUN_081a8ab0(int a) { return (3068 + a); }
 int FUN_081a8ac4(int a) { return (3560 + a); }
 int FUN_081a8ad8(int a) { return (4008 + a); }
-int FUN_081a8aec(int a) { return (4500 + a); }
 int FUN_081a8b00(int a) { return (4948 + a); }
-int FUN_081a8b14(int a) { return (5468 + a); }
-int FUN_081a8b28(int a) { return (5916 + a); }
 int FUN_081a8b3c(int a) { return (6432 + a); }
-int FUN_081a8b50(int a) { return (6880 + a); }
-int FUN_081a8b64(int a) { return (7328 + a); }
-int FUN_081a8b78(int a) { return (7784 + a); }
-int FUN_081a8b8c(int a) { return (9568 + a); }
 int FUN_081a8ba0(int a) { return (10328 + a); }
 int FUN_081a8bb4(int a) { return (10848 + a); }
 int FUN_081a8bc8(int a) { return (11296 + a); }
 int FUN_081a8bdc(int a) { return (11984 + a); }
-int FUN_081a8bf0(int a) { return (12432 + a); }
 int FUN_081a8c04(int a) { return (12976 + a); }
-int FUN_081a8c18(int a) { return (13476 + a); }
 int FUN_081a8c2c(int a) { return (14044 + a); }
 int FUN_081a8c40(int a) { return (14748 + a); }
-int FUN_081a8c54(int a) { return (15196 + a); }
-int FUN_081a8c68(int a) { return (15724 + a); }
-int FUN_081a8c7c(int a) { return (16316 + a); }
-int FUN_081a8c90(int a) { return (16840 + a); }
-int FUN_081a8ca4(int a) { return (17408 + a); }
-int FUN_081a8cb8(int a) { return (18048 + a); }
-int FUN_081a8ccc(int a) { return (18688 + a); }
-int FUN_081a8ce0(int a) { return (19280 + a); }
-int FUN_081a8cf4(int a) { return (20248 + a); }
 int FUN_081a8d08(int a) { return (20836 + a); }
-int FUN_081a8d1c(int a) { return (21384 + a); }
-int FUN_081a8d30(int a) { return (23076 + a); }
-int FUN_081a8d44(int a) { return (23532 + a); }
-int FUN_081a8d58(int a) { return (24476 + a); }
-int FUN_081a8d6c(int a) { return (24956 + a); }
 int FUN_081a8d80(int a) { return (26004 + a); }
-int FUN_081a8d94(int a) { return (26548 + a); }
 int FUN_081a8da8(int a) { return (27092 + a); }
 int FUN_081a8dbc(int a) { return (27660 + a); }
 int FUN_081a8dd0(int a) { return (28204 + a); }
 int FUN_081a8de4(int a) { return (33104 + a); }
-int FUN_081a8dfc(int a) { return (33592 + a); }
-int FUN_081a8e14(int a) { return (34116 + a); }
-int FUN_081a8e2c(int a) { return (34596 + a); }
-int FUN_081a8e44(int a) { return (35928 + a); }
 int FUN_081a8e5c(int a) { return (36376 + a); }
 int FUN_081a8e74(int a) { return (36824 + a); }
-int FUN_081a8e8c(int a) { return (37272 + a); }
 int FUN_081a8ea4(int a) { return (37788 + a); }
-int FUN_081a8ebc(int a) { return (38280 + a); }
 int FUN_081a8ed4(int a) { return (38752 + a); }
-int FUN_081a8eec(int a) { return (39224 + a); }
-int FUN_081a8f04(int a) { return (39696 + a); }
-int FUN_081a8f1c(int a) { return (40168 + a); }
-int FUN_081a8f34(int a) { return (40660 + a); }
-int FUN_081a8f4c(int a) { return (41152 + a); }
-int FUN_081a8f64(int a) { return (42140 + a); }
-int FUN_081a8f7c(int a) { return (42660 + a); }
-int FUN_081a8f94(int a) { return (43152 + a); }
-int FUN_081a8fac(int a) { return (43672 + a); }
-int FUN_081a8fc4(int a) { return (44236 + a); }
-int FUN_081a8fdc(int a) { return (44708 + a); }
-int FUN_081a8ff4(int a) { return (45164 + a); }
 int FUN_081a900c(int a) { return (45612 + a); }
 int FUN_081a9024(int a) { return (46104 + a); }
 int FUN_081a903c(int a) { return (46596 + a); }
-int FUN_081a9054(int a) { return (47088 + a); }
-int FUN_081a906c(int a) { return (47728 + a); }
-int FUN_081a9084(int a) { return (49064 + a); }
-int FUN_081a909c(int a) { return (49556 + a); }
-int FUN_081a90b4(int a) { return (50912 + a); }
 int FUN_081a90cc(int a) { return (51700 + a); }
-int FUN_081a90e4(int a) { return (52192 + a); }
-int FUN_081a90fc(int a) { return (53280 + a); }
 int FUN_081a9114(int a) { return (53752 + a); }
 int FUN_081a912c(int a) { return (54244 + a); }
-int FUN_081a9144(int a) { return (54908 + a); }
-int FUN_081a915c(int a) { return (55408 + a); }
-int FUN_081a9174(int a) { return (56004 + a); }
-int FUN_081a918c(int a) { return (56532 + a); }
-int FUN_081a91a4(int a) { return (57636 + a); }
-int FUN_081a91bc(int a) { return (58324 + a); }
 int FUN_081a91d4(int a) { return (58920 + a); }
 int FUN_081a91ec(int a) { return (59416 + a); }
 int FUN_081a9204(int a) { return (59888 + a); }
 int FUN_081a921c(int a) { return (60380 + a); }
-int FUN_081a9234(int a) { return (60900 + a); }
 int FUN_081a924c(int a) { return (61420 + a); }
-int FUN_081a9264(int a) { return (61912 + a); }
-int FUN_081a927c(int a) { return (62404 + a); }
-int FUN_081a9294(int a) { return (62876 + a); }
 int FUN_081a92ac(int a) { return (63416 + a); }
 int FUN_081a92c4(int a) { return (63956 + a); }
 int FUN_081a92dc(int a) { return (64500 + a); }
-int FUN_081a92f4(int a) { return (66240 + a); }
-int FUN_081a930c(int a) { return (66812 + a); }
-int FUN_081a9324(int a) { return (67840 + a); }
-int FUN_081a933c(int a) { return (68320 + a); }
-int FUN_081a9354(int a) { return (68960 + a); }
-int FUN_081a936c(int a) { return (69528 + a); }
-int FUN_081a9384(int a) { return (70052 + a); }
-int FUN_081a939c(int a) { return (70552 + a); }
 int FUN_081a93b4(int a) { return (71112 + a); }
-int FUN_081a93cc(int a) { return (72352 + a); }
 int FUN_081a93e4(int a) { return (72800 + a); }
-int FUN_081a93fc(int a) { return (73764 + a); }
-int FUN_081a9414(int a) { return (74764 + a); }
 int FUN_081a942c(int a) { return (75452 + a); }
-int FUN_081a9444(int a) { return (75948 + a); }
-int FUN_081a945c(int a) { return (76488 + a); }
-int FUN_081a9474(int a) { return (77036 + a); }
-int FUN_081a948c(int a) { return (77516 + a); }
-int FUN_081a94a4(int a) { return (78084 + a); }
-int FUN_081a94bc(int a) { return (78652 + a); }
-int FUN_081a94d4(int a) { return (79408 + a); }
-int FUN_081a94ec(int a) { return (79900 + a); }
-int FUN_081a9504(int a) { return (80568 + a); }
-int FUN_081a951c(int a) { return (81208 + a); }
-int FUN_081a9534(int a) { return (81844 + a); }
-int FUN_081a954c(int a) { return (82384 + a); }
-int FUN_081a9564(int a) { return (86412 + a); }
-int FUN_081a957c(int a) { return (86904 + a); }
-int FUN_081a9594(int a) { return (87452 + a); }
-int FUN_081a95ac(int a) { return (87968 + a); }
-int FUN_081a95c4(int a) { return (88520 + a); }
-int FUN_081a95dc(int a) { return (89616 + a); }
-int FUN_081a95f4(int a) { return (90120 + a); }
-int FUN_081a960c(int a) { return (90688 + a); }
 int FUN_081a9624(int a) { return (91212 + a); }
 int FUN_081a963c(int a) { return (92320 + a); }
 int FUN_081a9654(int a) { return (93472 + a); }
-int FUN_081a966c(int a) { return (95172 + a); }
 void FUN_081a9884(int a, int b, int c) { short t1 = *(short *)b; *(short *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_081abdcc() {  }
 void FUN_081abf9c(int a) { *(short *)a = 0; *(int *)(a + 4) = 0; }
@@ -628,11 +496,6 @@ extern char R_s_0940a088[] __asm__("s_0940a088"); int FUN_081b6724() { return (i
 extern char R_d_09a328f4[] __asm__("d_09a328f4"); void FUN_081b6738(int a) { int t1 = *(int *)(int)R_d_09a328f4; *(int *)(int)R_d_09a328f4 = (t1 + 1); *(int *)a = (t1 + 1); }
 void FUN_081b6754() {  }
 extern char R_s_0940a39c[] __asm__("s_0940a39c"); int FUN_081b70cc() { return (int)R_s_0940a39c; }
-int FUN_081b8f80(int a) { return (632 + a); }
-int FUN_081b8f94(int a) { return (1076 + a); }
-int FUN_081b8fa8(int a) { return (1580 + a); }
-int FUN_081b8fbc(int a) { return (2116 + a); }
-int FUN_081b8fd0(int a) { return (2608 + a); }
 extern char R_s_0940cee8[] __asm__("s_0940cee8"); int FUN_081c3bb8() { return (int)R_s_0940cee8; }
 void FUN_081c415c() {  }
 void FUN_081c4324() {  }
@@ -644,7 +507,6 @@ void FUN_081c8494() {  }
 void FUN_081c9004() {  }
 void FUN_081c905c() {  }
 void FUN_081cbc8c(int a) { *(int *)a = 155242860; }
-int FUN_081cbcb4(int a) { unsigned char t1 = *(unsigned char *)(a + 4); return t1; }
 void FUN_081cbefe(int a) { *(short *)a = 0; *(int *)(a + 4) = 0; *(signed char *)(a + 8) = 0; }
 void FUN_081cbf40() {  }
 void FUN_081cd1c4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
@@ -681,7 +543,6 @@ extern char R_s_09411878[] __asm__("s_09411878"); int FUN_081e6b74() { return (i
 extern char R_s_094126e0[] __asm__("s_094126e0"); int FUN_081e9204() { return (int)R_s_094126e0; }
 void FUN_081ed8bc(int a, int b) { *(int *)(a + 4) = b; *(int *)a = 155271644; }
 void FUN_081ed8d4(int a) { *(int *)a = 155271644; }
-void FUN_081ede1c(int a) { *(int *)(a + 20) = 0; *(int *)(a + 16) = 0; }
 extern char R_s_094152d0[] __asm__("s_094152d0"); int FUN_081f0ecc() { return (int)R_s_094152d0; }
 extern char R_s_09416c4c[] __asm__("s_09416c4c"); int FUN_081f5080() { return (int)R_s_09416c4c; }
 extern char R_s_09417f2c[] __asm__("s_09417f2c"); int FUN_081f76f8() { return (int)R_s_09417f2c; }
@@ -689,12 +550,7 @@ int FUN_081f8bf0(int a) { return (5280 + a); }
 int FUN_081f8c04(int a) { return (5904 + a); }
 int FUN_081f8c18(int a) { return (6460 + a); }
 int FUN_081f8c2c(int a) { return (6992 + a); }
-int FUN_081fac7a(int a) { return (540 + a); }
-int FUN_081fac8e(int a) { return (1092 + a); }
 int FUN_081faca2(int a) { return (1664 + a); }
-int FUN_081facb6(int a) { return (2132 + a); }
-int FUN_081facca(int a) { return (2704 + a); }
-int FUN_081facde(int a) { return (4280 + a); }
 int FUN_081facf2() { return 68; }
 int FUN_081fc0e4() { return 161970500; }
 int FUN_081fc0f8() { return 161970440; }
@@ -704,19 +560,11 @@ int FUN_081fc134() { return 161967948; }
 int FUN_081fc148() { return 161967888; }
 int FUN_081fc15c() { return 161967828; }
 int FUN_081fc170() { return 161967768; }
-int FUN_081fd026(int a) { unsigned char t1 = *(unsigned char *)(a + 16); return t1; }
-void FUN_081fd0aa(int a, int b) { *(int *)(a + 24) = b; }
 void FUN_081fd1b4(int a) { *(int *)a = -1; *(int *)(a + 4) = -1; *(int *)(a + 8) = 0; *(int *)(a + 12) = -1; *(int *)(a + 16) = 0; }
 void FUN_081fd1d0(int a, int b) { *(int *)(a + 12) = -1; *(int *)(a + 16) = b; }
-int FUN_081fd302(int a) { int t1 = *(int *)((a + 64) + 8); return t1; }
-void FUN_081fd324(int a) { *(int *)(a + 24) = 0; *(int *)(a + 28) = 0; }
-int FUN_081fd358(int a) { return (a + 32); }
-int FUN_081fd6a8(int a) { unsigned short t1 = *(unsigned short *)a; return t1; }
 void FUN_081fd92c(int a, int b) { *(short *)a = b; }
 void FUN_081fd954(int a, int b) { *(short *)a = b; }
-void FUN_081fd97c(int a) { *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 16) = 0; }
 void FUN_081fdba0(int a) { *(short *)a = 0; }
-void FUN_081fdbb2(int a, int b) { short t1 = *(short *)b; *(short *)a = t1; }
 void FUN_081fe5e4(int a, int b) { *(signed char *)a = b; }
 void FUN_081ff2fc(int a) { *(int *)a = 155291560; }
 void FUN_081ff364(int a) { *(int *)a = 155291592; }
@@ -724,7 +572,6 @@ int FUN_081ffe3c(int a) { int t1 = *(int *)a; *(int *)a = 0; return t1; }
 extern char R_d_09a329b4[] __asm__("d_09a329b4"); int FUN_08201908() { short t1 = *(short *)(int)R_d_09a329b4; *(short *)(int)R_d_09a329b4 = (t1 + 1); return (unsigned short)(t1 + 1); }
 void FUN_082019a0(int a, int b) { *(short *)a = b; }
 int FUN_08201a80(int a) { return (unsigned char)(a + 1); }
-int FUN_08201afc(int a) { short t1 = *(short *)a; return t1; }
 void FUN_08202010(int a) { *(int *)a = 155291560; }
 void FUN_08202028(int a) { *(int *)a = 155291592; }
 void FUN_082026c4(int a, int b) { *(int *)a = -1; *(int *)(a + 4) = -1; *(int *)(a + 8) = b; }
@@ -733,7 +580,6 @@ int FUN_08204154(int a) { int t1 = *(int *)(a + 4); int t2 = *(int *)(t1 + 4); i
 void FUN_08204580(int a, int b) { int t1 = *(int *)b; *(int *)a = t1; }
 void FUN_08204764(int a, int b) { short t1 = *(short *)b; *(short *)a = t1; }
 void FUN_08204f5c(int a, int b, int c) { *(int *)(a + 8) = 0; *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 12) = 1; }
-int FUN_082050f4(int a) { short t1 = *(short *)(a + 4); return t1; }
 int FUN_08205106(int a) { int t1 = *(int *)((a + 64) + 8); return t1; }
 int FUN_0820512a(int a) { int t1 = *(int *)((a + 64) + 16); return t1; }
 int FUN_0820513c(int a) { return (1108 + a); }
@@ -744,7 +590,6 @@ void FUN_08207184(int a) { *(int *)a = 155303780; }
 void FUN_08207612(int a, int b) { *(int *)(a + 64) = b; }
 void FUN_08207834(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_082081d8(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-int FUN_08208408(int a) { return (a + 68); }
 void FUN_08208434(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08208720(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_08208732(int a, int b) { *(short *)a = b; }
@@ -764,7 +609,6 @@ void FUN_0820b724() {  }
 void FUN_0820bb30(int a) { *(int *)((a + 64) + 60) = 0; }
 int FUN_0820c0d0(int a, int b, int c, int d) { *(int *)(a + 56) = b; *(int *)(a + 52) = d; *(int *)(a + 60) = c; *(int *)((a + 124) + 24) = 1; return 1; }
 void FUN_0820c2ec(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
-void FUN_0820c302(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 void FUN_0820c350(int a) { *(int *)a = 155310260; *(int *)(a + 8) = 0; }
 int FUN_0820cb2c(int a) { unsigned short t1 = *(unsigned short *)a; return t1; }
 void FUN_0820cb3e(int a) { *(short *)a = 0; }
@@ -781,14 +625,9 @@ void FUN_0820e148(int a) { *(short *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_0820e17c(int a) { *(int *)a = 262143; *(int *)(a + 4) = -1; *(int *)(a + 8) = 0; }
 void FUN_0820e19c(int a) { *(int *)a = 262143; *(int *)(a + 4) = 0; }
 void FUN_0820e1b8(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-int FUN_0820e21a(int a) { return (136 + a); }
-int FUN_0820e22e(int a) { int t1 = *(int *)((a + 64) + 20); return t1; }
-int FUN_0820e240(int a) { return (800 + a); }
-int FUN_0820e254(int a) { return (1092 + a); }
 int FUN_0820e268(int a) { int t1 = *(int *)(a + 1080); return t1; }
 int FUN_0820e27c(int a) { int t1 = *(int *)(a + 1084); return t1; }
 int FUN_0820e290(int a) { int t1 = *(int *)(a + 1148); return t1; }
-int FUN_0820e2a4() { return 200; }
 void FUN_0820e568(int a) { *(int *)a = 155312372; }
 int FUN_0820e7f0(int a) { *(int *)(a + 524) = 0; return 524; }
 void FUN_0820eac8(int a) { *(int *)a = 155312308; }
@@ -799,7 +638,6 @@ void FUN_0820ecec(int a, int b) { short t1 = *(short *)b; *(short *)a = t1; }
 int FUN_0820ed24(int a) { int t1 = *(int *)(a + 4); *(int *)(a + 4) = (t1 + 1); return a; }
 void FUN_0820f25c(int a) { *(short *)a = 0; }
 void FUN_0821076c(int a) { *(int *)a = 155312276; }
-int FUN_082107d0(int a) { int t1 = *(int *)((a + 64) + 20); return t1; }
 void FUN_082109b0(int a, int b) { int t1 = *(int *)b; *(int *)a = t1; }
 void FUN_08210a20(int a, int b) { signed char t1 = *(signed char *)b; *(signed char *)a = t1; }
 void FUN_08210d28(int a) { *(int *)a = 155312372; }
@@ -816,16 +654,12 @@ void FUN_082126d8(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 int FUN_08212c44(int a) { int t1 = *(int *)(a + 300); return t1; }
 int FUN_08212c58(int a) { int t1 = *(int *)(a + 324); return t1; }
 void FUN_08214704(int a, int b) { *(int *)((a + 64) + 4) = b; }
-int FUN_08214716(int a) { int t1 = *(int *)((a + 64) + 4); return t1; }
-int FUN_08214880(int a) { return (a + 64); }
 int FUN_082148d8(int a) { int t1 = *(int *)(a + 272); return t1; }
 void FUN_08214c3c(int a) { int t1 = *(int *)((a + 64) + 0); *(int *)((a + 64) + 0) = (t1 + 1); }
-int FUN_08214c52(int a) { int t1 = *(int *)((a + 64) + 0); return t1; }
 void FUN_08214c64(int a, int b) { *(int *)(a + 4) = b; *(int *)a = 155315288; }
 void FUN_08214c7c(int a) { *(int *)a = 155315288; }
 void FUN_08214c94(int a) { *(int *)a = 155315288; }
 void FUN_08214d70() {  }
-void FUN_08215210() {  }
 int FUN_082157ae() { return 0; }
 void FUN_082157e0() {  }
 void FUN_082158f0() {  }
@@ -834,17 +668,13 @@ int FUN_08215dec(int a) { short t1 = *(short *)(a + 310); return t1; }
 int FUN_08215f40(int a) { int t1 = *(int *)(a + 1144); return t1; }
 void FUN_08216ad8(int a) { *(int *)161688072 = a; }
 int FUN_08217190(int a) { return (a + 68); }
-int FUN_08217378(int a) { return (348 + a); }
 void FUN_08217b1c(int a) { *(int *)a = 155318324; }
 void FUN_08217b34(int a) { *(int *)a = 155318324; }
-int FUN_08217baa(int a) { int t1 = *(int *)(a + 60); return t1; }
-int FUN_08217c2a() { return 0; }
 void FUN_08218df0() {  }
 extern char R_d_09a32a0c[] __asm__("d_09a32a0c"); int FUN_08218e98() { int t1 = *(int *)(int)R_d_09a32a0c; return t1; }
 void FUN_08218f4c(int a) { *(signed char *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 int FUN_08218fbe() { return 0; }
 void FUN_08219e50(int a, int b) { *(short *)(a + 48) = b; }
-int FUN_08219e62(int a) { unsigned short t1 = *(unsigned short *)(a + 48); return t1; }
 int FUN_0821a078(int a, int b) { *(int *)(a + 4100) = b; return 4100; }
 void FUN_0821a414(int a) { *(int *)((4092 + a) + 4) = 0; *(int *)((4092 + a) + 8) = 0; *(int *)((4092 + a) + 16) = 0; }
 int FUN_0821a430(int a, int b) { *(int *)(a + 4108) = b; return 4108; }
@@ -852,9 +682,6 @@ void FUN_0821a668(int a) { *(int *)a = -1; *(int *)(a + 4) = -1; *(int *)(a + 8)
 int FUN_0821a7ce(int a) { *(int *)(a + 3108) = 1; return 3108; }
 int FUN_0821a7e4(int a) { *(int *)(a + 3108) = 0; return 3108; }
 int FUN_0821af40(int a) { int t1 = *(int *)(a + 4108); return t1; }
-void FUN_0821bf68(int a, int b) { *(int *)((a + 124) + 36) = b; }
-void FUN_0821bf7a(int a, int b) { *(int *)((a + 124) + 40) = b; }
-void FUN_0821bf8c(int a, int b) { *(int *)((a + 124) + 44) = b; }
 int FUN_0821bff4(int a) { int t1 = *(int *)(a + 6476); return t1; }
 int FUN_0821c008(int a) { int t1 = *(int *)(a + 904); return t1; }
 int FUN_0821c16c(int a) { *(int *)(a + 41312) = 1; return 41312; }
@@ -862,7 +689,6 @@ int FUN_0821c184(int a) { *(int *)(a + 41312) = 0; return 41312; }
 int FUN_0821d0b0(int a) { *(int *)(a + 9980) = 1; return 9980; }
 int FUN_0821d0c6(int a) { *(int *)(a + 9980) = 0; return 9980; }
 int FUN_0821d484(int a, int b) { *(int *)(a + 220) = b; return 220; }
-void FUN_0821d498(int a, int b, int c, int d) { *(int *)((188 + a) + 40) = b; *(int *)((188 + a) + 44) = d; *(int *)((188 + a) + 48) = c; }
 int FUN_0821d6d4(int a) { int t1 = *(int *)(a + 228); return t1; }
 int FUN_0821d6e8(int a) { int t1 = *(int *)(a + 232); return t1; }
 int FUN_0821d6fc(int a) { int t1 = *(int *)(a + 236); return t1; }
@@ -873,40 +699,22 @@ void FUN_0821e4a4() { *(int *)162982704 = 1; }
 void FUN_0821e4bc() { *(int *)162982704 = 0; }
 void FUN_0821e4d4(int a) { *(int *)161688096 = a; }
 void FUN_0821e7c0(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-int FUN_0821e91c(int a) { return (244 + a); }
 int FUN_0821e948(int a) { return (288 + a); }
-int FUN_0821e95c(int a) { return (a + 48); }
 void FUN_0821e970(int a) { *(int *)a = 155330000; }
 void FUN_0821ed18(int a) { *(int *)a = 155330000; }
 void FUN_0821eff0() {  }
-int FUN_0821f4c0(int a) { return (a + 4); }
 void FUN_0821f5a0(int a) { *(int *)a = 155330540; }
 int FUN_0822033c(int a) { int t1 = *(int *)(a + 3240); return t1; }
 int FUN_08220792(int a) { short t1 = *(short *)(a + 8); return t1; }
-int FUN_082207a4(int a) { unsigned char t1 = *(unsigned char *)(a + 20); return t1; }
-int FUN_08220840(int a) { int t1 = *(int *)((a + 124) + 20); return t1; }
 int FUN_08220852(int a) { unsigned short t1 = *(unsigned short *)(a + 148); return t1; }
-int FUN_08220868(int a) { int t1 = *(int *)((a + 124) + 28); return t1; }
-int FUN_0822087a(int a) { int t1 = *(int *)((a + 124) + 32); return t1; }
-int FUN_0822088c(int a) { int t1 = *(int *)((a + 124) + 36); return t1; }
-int FUN_0822089e(int a) { int t1 = *(int *)((a + 124) + 40); return t1; }
-int FUN_082208b0(int a) { int t1 = *(int *)((a + 124) + 44); return t1; }
-int FUN_082208c2(int a) { return (172 + a); }
-int FUN_082208d6(int a) { return (196 + a); }
-int FUN_082208ea(int a) { return (212 + a); }
-int FUN_082208fe(int a) { return (224 + a); }
 int FUN_08220912(int a) { int t1 = *(int *)(a + 236); return t1; }
 int FUN_08220926(int a) { return a; }
-int FUN_08220958(int a) { int t1 = *(int *)((a + 64) + 0); return t1; }
 void FUN_08220aa8(int a) { *(short *)a = 0; }
 int FUN_08220ace(int a) { unsigned short t1 = *(unsigned short *)a; return t1; }
 void FUN_08220ae0(int a, int b) { *(short *)a = b; }
 int FUN_082229b0(int a) { int t1 = *(int *)(a + 240); return t1; }
 int FUN_08222bca() { return 0; }
-void FUN_08224068(int a, int b) { *(int *)((a + 124) + 20) = b; }
-int FUN_082240a2(int a) { int t1 = *(int *)(a + 56); return t1; }
 int FUN_08224122(int a) { *(int *)(a + 14044) = 1; return 14044; }
-void FUN_08225228(int a) { *(short *)a = 0; }
 int FUN_0822524e(int a) { unsigned short t1 = *(unsigned short *)a; return t1; }
 int FUN_0822605c(int a, int b) { *(int *)(a + 14080) = b; return 14080; }
 void FUN_0822655c(int a) { *(int *)a = 155333252; }
@@ -914,7 +722,6 @@ void FUN_08226574(int a) { *(int *)a = 155333268; }
 int FUN_08226658(int a) { int t1 = *(int *)(a + 272); return t1; }
 void FUN_08226730(int a) { *(int *)a = 155333252; }
 void FUN_08226748(int a) { *(int *)a = 155333268; }
-void FUN_082268e4(int a, int b, int c) { int t1 = *(int *)b; *(int *)(a + 12) = t1; *(short *)(a + 28) = c; }
 void FUN_082268fc(int a) { *(int *)a = 155333300; }
 int FUN_08226f56() { return 48; }
 void FUN_0822705c(int a) { *(int *)a = 155333300; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
@@ -922,39 +729,27 @@ void FUN_08227220(int a) { *(int *)a = 155333300; }
 void FUN_08227758(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_082277c0(int a) { *(int *)a = 155333436; }
 void FUN_082277d8(int a) { *(int *)a = 155333436; }
-void FUN_0822780c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 int FUN_08227846(int a) { return a; }
-int FUN_082278ae(int a) { int t1 = *(int *)(a + 4); return t1; }
 extern char R_s_0942351c[] __asm__("s_0942351c"); int FUN_0822826c() { return (int)R_s_0942351c; }
 extern char R_s_09423534[] __asm__("s_09423534"); int FUN_08228280() { return (int)R_s_09423534; }
 void FUN_08228294(int a) { *(int *)a = 0; *(int *)(a + 4) = -1; *(int *)(a + 8) = 0; }
-int FUN_0822843c(int a) { return (a + 40); }
-void FUN_082284f8(int a) { *(int *)(a + 52) = -1; *(int *)(a + 56) = -1; *(int *)(a + 60) = 0; }
-void FUN_08228510(int a, int b, int c) { *(int *)(a + 52) = b; *(int *)(a + 56) = c; *(int *)(a + 60) = 1; }
-void FUN_08228cf8(int a) { *(int *)((a + 64) + 0) = 1; }
-int FUN_0822949a(int a) { int t1 = *(int *)(a + 8); return t1; }
-void FUN_082295c8(int a) { *(int *)a = 0; }
 void FUN_08229710(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_0822973a(int a, int b, int c, int d) { *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 8) = d; *(int *)(a + 12) = 1; }
 void FUN_08229968(int a, int b, int c) { *(int *)a = c; *(int *)(a + 4) = b; }
 void FUN_08229afc(int a) { *(int *)a = 0; *(signed char *)(a + 4) = 0; }
-int FUN_08229d6c(int a) { return (a + 48); }
 void FUN_0822a534(int a) { *(int *)a = 155335032; }
 void FUN_0822a55c(int a) { *(int *)a = 155335032; }
 int FUN_0822a5c0(int a) { int t1 = *(int *)(a + 980); return t1; }
 void FUN_0822a6ac(int a) { *(int *)a = 155335032; }
 void FUN_0822a6e0(int a) { *(int *)a = 155338996; }
 void FUN_0822a72c(int a) { *(int *)a = 155338940; }
-int FUN_0822af3c(int a) { return (a + 20); }
 void FUN_0822b718(int a) { *(int *)a = 155336172; }
 void FUN_0822bc38(int a) { *(int *)a = 155336172; }
 void FUN_0822bd48(int a) { *(int *)a = 155336172; }
 int FUN_0822c264(int a) { return (4032 + a); }
 void FUN_0822c3c6(int a) { *(int *)a = -1; *(short *)(a + 4) = -1; }
-int FUN_0822c408(int a) { return (2100 + a); }
 void FUN_0822c488(int a) { *(int *)a = 155336344; }
 void FUN_0822c4a0(int a) { *(int *)a = 155336344; }
-int FUN_0822ed9e(int a) { int t1 = *(int *)(a + 12); return t1; }
 void FUN_0822f3f4(int a, int b) { *(int *)a = 155338796; *(int *)(a + 4) = b; *(int *)(a + 8) = 0; }
 void FUN_0822f410(int a) { *(int *)a = 155338796; }
 void FUN_0822f428(int a) { *(int *)a = 155338796; }
@@ -965,8 +760,6 @@ int FUN_0822fbb6() { return 0; }
 int FUN_0822fc1a(int a) { int t1 = *(int *)(a + 1068); return t1; }
 int FUN_0822fc2e(int a) { int t1 = *(int *)(a + 1072); return t1; }
 int FUN_0822fc42(int a) { int t1 = *(int *)(a + 1076); return t1; }
-int FUN_0822fc56(int a) { return (2136 + a); }
-int FUN_0822fc6a(int a) { return (1112 + a); }
 int FUN_0822fc7e(int a) { int t1 = *(int *)(a + 1100); return t1; }
 int FUN_0822fc92(int a) { int t1 = *(int *)(a + 1088); return t1; }
 void FUN_0822fcf8(int a) { *(int *)a = 155341104; *(int *)(a + 40) = 0; *(int *)(a + 56) = 0; *(int *)((a + 64) + 12) = 0; }
@@ -974,7 +767,6 @@ int FUN_0822fd48(int a) { *(int *)(a + 1068) = 0; return 1068; }
 int FUN_0822fd7a(int a) { return (27948 + a); }
 int FUN_0822fd8e() { return 1; }
 extern char R_d_09a32a68[] __asm__("d_09a32a68"); int FUN_08230324() { int t1 = *(int *)(int)R_d_09a32a68; return t1; }
-int FUN_08230f32(int a) { int t1 = *(int *)a; return t1; }
 int FUN_082313d0(int a) { int t1 = *(int *)((a + 64) + 20); return t1; }
 int FUN_082313e2(int a) { int t1 = *(int *)((a + 64) + 24); return t1; }
 int FUN_08231564(int a) { int t1 = *(int *)((a + 64) + 20); return t1; }
@@ -995,7 +787,6 @@ int FUN_082319f0(int a) { int t1 = *(int *)((a + 124) + 12); return t1; }
 int FUN_08231a02(int a) { int t1 = *(int *)((a + 124) + 8); return t1; }
 void FUN_08231b0c() {  }
 void FUN_0823246a(int a, int b) { *(int *)(a + 4) = b; }
-void FUN_082325d0(int a) { *(int *)a = 0; }
 void FUN_08232d52(int a, int b) { *(int *)a = 0; *(signed char *)(a + 4) = 0; *(int *)((1020 + a) + 12) = b; *(int *)((1020 + a) + 8) = 0; }
 void FUN_08232d74(int a) { *(int *)a = 0; }
 int FUN_08233e68(int a) { int t1 = *(int *)(a + 1068); return t1; }
@@ -1042,7 +833,6 @@ void FUN_0824d7d0() { *(int *)164154596 = 0; *(int *)164152032 = 0; }
 void FUN_0824fb40() {  }
 extern char R_d_09c8e0e8[] __asm__("d_09c8e0e8"); int FUN_0824fc64() { int t1 = *(int *)(int)R_d_09c8e0e8; return t1; }
 void FUN_082511d8() {  }
-void FUN_08258660(int a) { *(int *)a = 1; *(int *)(a + 4) = 1; }
 void FUN_0825bc9c(int a) { *(int *)a = 164169408; }
 void FUN_0825c3ec(int a, int b, int c, int d) { *(short *)a = d; *(int *)(a + 4) = b; *(int *)(a + 8) = c; }
 void FUN_0825dd44(int a) { *(int *)a = 155386396; }
@@ -1088,16 +878,13 @@ void FUN_082869c6(int a, int b, int c) { *(int *)((188 + a) + 28) = b; *(int *)(
 void FUN_082869de(int a, int b, int c) { *(int *)((188 + a) + 36) = b; *(int *)((188 + a) + 32) = c; }
 void FUN_08286da4(int a) { *(int *)a = 155564028; }
 void FUN_08286f2c(int a) { *(signed char *)a = 0; }
-int FUN_0828712c(int a) { unsigned char t1 = *(unsigned char *)a; return t1; }
 void FUN_08287214(int a) { *(signed char *)a = 0; }
 void FUN_08287284(int a) { *(signed char *)a = 0; }
 void FUN_08289ad2(int a) { *(signed char *)a = 0; }
 void FUN_08289ae4() {  }
 void FUN_08289b40(int a) { *(int *)a = 0; }
 void FUN_08289b7c(int a) { *(short *)a = 0; }
-void FUN_08289b8e(int a, int b) { short t1 = *(short *)b; *(short *)a = t1; }
 void FUN_0828a008(int a) { *(int *)a = 155564464; }
-void FUN_0828a580(int a) { *(signed char *)a = 0; }
 void FUN_0828a704(int a) { *(int *)a = 155564464; }
 void FUN_0828a744(int a) { *(int *)a = 155564464; }
 int FUN_0828b182(int a) { *(int *)(a + 324) = 0; return 324; }
@@ -1107,44 +894,32 @@ void FUN_0828b2fa(int a) { *(signed char *)a = 0; }
 int FUN_0828be68(int a, int b) { *(signed char *)(a + 1792) = b; return 1792; }
 void FUN_0828c454(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
 int FUN_0828c470(int a) { *(int *)(a + 32768) = a; return 32768; }
-int FUN_0828c546(int a) { unsigned short t1 = *(unsigned short *)a; return t1; }
-void FUN_0828c574(int a, int b) { short t1 = *(short *)b; *(short *)a = t1; }
-int FUN_0828c5e0(int a) { int t1 = *(int *)a; short t2 = *(short *)(t1 + 32); return t2; }
 void FUN_0828c5f4(int a) { *(int *)a = 155565220; }
-void FUN_0828cb90(int a) { *(short *)a = 0; }
 int FUN_0828e2f4(int a) { int t1 = *(int *)(a + 260); return t1; }
 void FUN_0828e320(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_0828e334(int a) { *(int *)a = 155333252; }
-void FUN_0828e404(int a) { *(int *)((a + 124) + 8) = 0; }
-int FUN_0828e418(int a) { int t1 = *(int *)((a + 124) + 8); return t1; }
 void FUN_0828f868() {  }
 void FUN_0828f878(int a) { *(int *)a = 155565220; }
 int FUN_0828f8ac(int a) { int t1 = *(int *)(a + 324); return t1; }
 void FUN_08290790(int a) { *(int *)a = 155565132; }
-int FUN_082908cc(int a) { int t1 = *(int *)((a + 64) + 60); return t1; }
 void FUN_08290be8(int a) { *(int *)a = 155565132; }
 void FUN_08290f44(int a) { *(int *)a = 155333252; }
 void FUN_082912a4(int a) { *(int *)a = 155565132; }
 void FUN_08294444(int a, int b) { *(short *)a = b; }
 void FUN_082944ac(int a) { *(short *)a = 0; }
 void FUN_08294504(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-int FUN_08294516(int a) { unsigned short t1 = *(unsigned short *)a; return t1; }
 int FUN_08294694(int a) { *(int *)(a + 444) = 0; return 444; }
 int FUN_082946aa(int a) { int t1 = *(int *)(a + 444); return t1; }
 void FUN_082946d8(int a) { *(int *)a = 155567096; }
 int FUN_082947be(int a) { int t1 = *(int *)(a + 676); return t1; }
-void FUN_08294b4c(int a) { *(short *)a = 0; }
 void FUN_0829502c(int a) { *(int *)a = 155567096; }
 void FUN_08295a64(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_08295c28() {  }
 void FUN_08295d84(int a) { *(short *)a = 0; }
-int FUN_08295e1c(int a, int b) { return b; }
 void FUN_08295e7c(int a) { *(int *)a = 155567384; }
-void FUN_082966cc(int a) { *(int *)((188 + a) + 56) = 0; *(int *)((188 + a) + 60) = -1; }
 void FUN_08296ac4() {  }
 int FUN_08297328(int a) { *(int *)(a + 81928) = 0; return 81928; }
 int FUN_082973d4(int a) { int t1 = *(int *)(a + 82076); return t1; }
-void FUN_082991a0(int a) { int t1 = *(int *)((764 + a) + 4); *(int *)((764 + a) + 8) = t1; }
 void FUN_0829ad10() {  }
 int FUN_0829b4a0() { return 164297988; }
 void FUN_0829b4b4(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
@@ -1152,15 +927,11 @@ void FUN_0829b534(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_0829b5b4(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_0829b634(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 extern char R_d_09a32d6c[] __asm__("d_09a32d6c"); int FUN_0829b6c8() { int t1 = *(int *)(int)R_d_09a32d6c; return t1; }
-void FUN_0829c480(int a) { *(int *)(a + 4) = 1; *(int *)a = 1; }
-void FUN_0829c494(int a) { *(int *)(a + 8) = 1; *(int *)a = 1; }
-void FUN_0829c4a8(int a) { *(int *)(a + 12) = 1; *(int *)a = 1; }
 void FUN_0829d52c(int a) { *(int *)(a + 20) = 1; *(int *)a = 1; }
 extern char R_d_09cb0564[] __asm__("d_09cb0564"); int FUN_0829d5f4() { int t1 = *(int *)(int)R_d_09cb0564; return t1; }
 extern char R_d_09cb0578[] __asm__("d_09cb0578"); int FUN_0829d60c() { signed char t1 = *(signed char *)(int)R_d_09cb0578; return t1; }
 extern char R_d_09cb0560[] __asm__("d_09cb0560"); int FUN_0829e538() { int t1 = *(int *)(int)R_d_09cb0560; return t1; }
 extern char R_d_09cb0558[] __asm__("d_09cb0558"); int FUN_0829e550() { int t1 = *(int *)(int)R_d_09cb0558; return t1; }
-int FUN_082a17f8(int a) { signed char t1 = *(signed char *)(a + 8); return t1; }
 extern char R_d_09a32dac[] __asm__("d_09a32dac"); int FUN_082a183c() { int t1 = *(int *)(int)R_d_09a32dac; return t1; }
 void FUN_082a1854() { *(int *)161689004 = 0; }
 void FUN_082a1e30(int a) { *(int *)161689136 = a; }
@@ -1232,19 +1003,15 @@ void FUN_082bb608(int a) { *(int *)a = 155609276; }
 void FUN_082bb944(int a, int b, int c) { *(int *)(a + 8) = b; *(int *)(a + 12) = c; }
 void FUN_082bb956(int a, int b, int c) { *(int *)(a + 16) = b; *(int *)(a + 20) = c; }
 void FUN_082bbb5c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; *(int *)(a + 24) = 0; *(int *)(a + 28) = 0; *(int *)(a + 32) = 0; *(int *)(a + 36) = 5; }
-void FUN_082bbb82(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; *(int *)(a + 24) = 0; *(int *)(a + 28) = 0; *(int *)(a + 32) = 0; *(int *)(a + 36) = 5; }
 int FUN_082bbe9c(int a) { return (1036 + a); }
 int FUN_082bbf04(int a) { int t1 = *(int *)(a + 1004); return t1; }
-void FUN_082bbfe8() {  }
 void FUN_082bc1f8(int a) { *(int *)a = 155609700; }
-void FUN_082bc2c8(int a) { *(int *)((a + 124) + 8) = 0; }
 int FUN_082bc3dc(int a) { int t1 = *(int *)((a + 124) + 8); return t1; }
 void FUN_082bc4dc(int a) { *(int *)a = 155609700; }
 void FUN_082bc618(int a) { *(int *)a = 0; }
 void FUN_082bc770(int a) { *(int *)a = 155609784; }
 void FUN_082bc788(int a) { *(int *)a = 155609784; }
 void FUN_082bc7a0(int a) { *(int *)a = 155609784; }
-int FUN_082bc7e6(int a) { short t1 = *(short *)(a + 4); return t1; }
 int FUN_082bc7f8(int a) { return (732 + a); }
 int FUN_082bc80c(int a) { int t1 = *(int *)(a + 1764); return t1; }
 int FUN_082bc830() { return 164336580; }
@@ -1305,8 +1072,6 @@ extern char R_d_09a32f44[] __asm__("d_09a32f44"); int FUN_082cbf00() { int t1 = 
 extern char R_d_09a32f40[] __asm__("d_09a32f40"); int FUN_082cbf18() { int t1 = *(int *)(int)R_d_09a32f40; return t1; }
 void FUN_082cbf78(int a, int b) { *(int *)a = b; *(int *)(a + 4) = 0; }
 void FUN_082cbfc8(int a) { *(int *)(a + 4) = 0; }
-void FUN_082cc3dc(int a, int b) { *(signed char *)(a + 8) = b; }
-int FUN_082cc410(int a) { return (a + 12); }
 int FUN_082cc458(int a) { int t1 = *(int *)a; int t2 = *(int *)t1; return t2; }
 void FUN_082cc680(int a) { *(int *)a = 155617632; }
 void FUN_082cc698(int a) { *(int *)a = 155617632; }
@@ -1391,7 +1156,6 @@ void FUN_082eb6a8(int a) { *(int *)a = 155695220; }
 void FUN_082eb814(int a) { *(int *)a = 155695220; }
 void FUN_082ec3c4() {  }
 int FUN_082ec454(int a, int b) { return ((a + b) + 4); }
-void FUN_082ec778(int a) { *(int *)(a + 20) = 0; }
 int FUN_082ed156(int a) { return (212 + a); }
 int FUN_082ed16a(int a) { return (220 + a); }
 int FUN_082ed194() { return 164436448; }
@@ -1426,7 +1190,6 @@ void FUN_082f1638(int a) { *(int *)a = 155698700; }
 void FUN_082f181c(int a, int b) { *(short *)(a + 52) = b; }
 void FUN_082f182e(int a, int b) { *(short *)(a + 54) = b; }
 void FUN_082f1840(int a, int b) { *(int *)((a + 64) + 36) = b; }
-void FUN_082f1852(int a, int b) { *(int *)((a + 64) + 40) = b; }
 void FUN_082f1864(int a, int b) { *(int *)((a + 64) + 52) = b; }
 void FUN_082f1876(int a, int b) { *(short *)(a + 120) = b; }
 void FUN_082f1888(int a, int b) { *(int *)((a + 64) + 60) = b; }
@@ -1435,10 +1198,7 @@ void FUN_082f18ac(int a, int b) { *(int *)((a + 124) + 8) = b; }
 void FUN_082f18be(int a, int b) { *(int *)((a + 124) + 12) = b; }
 void FUN_082f18d0(int a, int b) { *(int *)((a + 124) + 16) = b; }
 void FUN_082f1ec0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
-int FUN_082f1f16(int a) { int t1 = *(int *)(a + 4); return t1; }
 void FUN_082f2954(int a) { *(int *)a = 0; }
-int FUN_082f29c0(int a) { return (a + 4); }
-int FUN_082f29ec(int a) { return (a + 12); }
 extern char R_d_09a32fc8[] __asm__("d_09a32fc8"); int FUN_082f2a44() { int t1 = *(int *)(int)R_d_09a32fc8; return t1; }
 extern char R_d_09a32fc4[] __asm__("d_09a32fc4"); int FUN_082f2a5c() { int t1 = *(int *)(int)R_d_09a32fc4; return t1; }
 void FUN_082f2a74(int a) { *(int *)a = 155699880; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
@@ -1446,19 +1206,6 @@ void FUN_082f2a94(int a) { *(int *)a = 155699896; *(int *)(a + 4) = 0; *(int *)(
 void FUN_082f2fbc(int a) { *(int *)(a + 8) = 0; }
 void FUN_082f3458(int a) { *(int *)a = 155699880; }
 void FUN_082f348c(int a) { *(int *)a = 155699896; }
-int FUN_082f36ba(int a) { short t1 = *(short *)(a + 52); return t1; }
-int FUN_082f36cc(int a) { short t1 = *(short *)(a + 54); return t1; }
-int FUN_082f36f0(int a) { int t1 = *(int *)((a + 64) + 36); return t1; }
-int FUN_082f3702(int a) { int t1 = *(int *)((a + 64) + 40); return t1; }
-int FUN_082f3738(int a) { int t1 = *(int *)((a + 64) + 52); return t1; }
-int FUN_082f374a(int a) { short t1 = *(short *)(a + 120); return t1; }
-int FUN_082f375c(int a) { int t1 = *(int *)((a + 64) + 60); return t1; }
-int FUN_082f376e(int a) { int t1 = *(int *)((a + 124) + 4); return t1; }
-int FUN_082f3780(int a) { int t1 = *(int *)((a + 124) + 12); return t1; }
-int FUN_082f3792(int a) { int t1 = *(int *)((a + 124) + 16); return t1; }
-int FUN_082f37a4(int a) { return (144 + a); }
-int FUN_082f37b8(int a) { return (148 + a); }
-void FUN_082f6690(int a) { int t1 = *(int *)(a + 8); *(signed char *)t1 = 0; }
 extern char R_s_0947d868[] __asm__("s_0947d868"); int FUN_082f68f4() { return (int)R_s_0947d868; }
 extern char R_s_0947d87c[] __asm__("s_0947d87c"); int FUN_082f6908() { return (int)R_s_0947d87c; }
 int FUN_082f838c(int a, int b) { return b; }
@@ -1554,9 +1301,6 @@ extern char R_d_09a33444[] __asm__("d_09a33444"); int FUN_083002f0() { int t1 = 
 extern char R_d_09a3344c[] __asm__("d_09a3344c"); int FUN_08300404() { int t1 = *(int *)(int)R_d_09a3344c; return t1; }
 extern char R_d_09a33454[] __asm__("d_09a33454"); int FUN_083005c4() { int t1 = *(int *)(int)R_d_09a33454; return t1; }
 int FUN_083007d0(int a) { int t1 = *(int *)(a + 392); return t1; }
-int FUN_08301156(int a) { int t1 = *(int *)((a + 64) + 36); return t1; }
-void FUN_08301168(int a, int b) { *(int *)((a + 64) + 36) = b; }
-void FUN_08301d58(int a) { *(int *)(a + 20) = 0; *(int *)(a + 16) = 0; *(int *)(a + 12) = 0; *(int *)(a + 8) = 0; *(int *)(a + 4) = 0; *(int *)a = 0; }
 void FUN_08302d08(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_08302d1a(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_08303ca4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; *(int *)(a + 24) = 0; *(int *)(a + 28) = 0; *(int *)((a + 64) + 32) = 0; *(int *)((a + 64) + 36) = 0; *(signed char *)(a + 32) = 0; }
@@ -1587,7 +1331,6 @@ int FUN_08315b08(int a) { int t1 = *(int *)((a + 64) + 28); return t1; }
 void FUN_08315b1a(int a, int b) { *(int *)((a + 64) + 16) = b; }
 void FUN_08315b2c(int a, int b) { *(int *)((a + 64) + 20) = b; }
 void FUN_08315b3e(int a, int b) { *(int *)((a + 64) + 24) = b; }
-void FUN_08315b50(int a, int b) { *(int *)((a + 64) + 28) = b; }
 void FUN_08316670(int a) { *(int *)a = 155743772; }
 void FUN_08316688(int a) { *(int *)a = 155743772; }
 void FUN_083166a0(int a) { *(int *)a = 155743772; }
@@ -1604,10 +1347,7 @@ void FUN_083239dc(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_08324444(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 void FUN_0832445a(int a, int b, int c, int d) { *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 8) = d; }
 void FUN_0832446e(int a) { *(int *)(a + 4) = 3; *(int *)a = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = -1; *(int *)(a + 16) = 0; }
-int FUN_083244de(int a) { int t1 = *(int *)(a + 4); return t1; }
 int FUN_08324d18(int a) { int t1 = *(int *)((a + 64) + 12); return t1; }
-void FUN_08324dcc(int a, int b) { *(int *)((a + 64) + 16) = b; }
-int FUN_08324dde(int a) { int t1 = *(int *)((a + 64) + 16); return t1; }
 void FUN_083271b4(int a) { *(int *)a = 155751348; }
 void FUN_083271cc(int a) { *(int *)a = 155751348; }
 void FUN_08327254() {  }
@@ -1625,7 +1365,6 @@ void FUN_0832b27c(int a) { *(int *)a = 155752068; *(int *)(a + 4) = 0; }
 void FUN_0832b298(int a) { *(int *)a = 155752068; }
 void FUN_0832b2b0(int a) { *(int *)a = 155752068; }
 void FUN_0832b36c(int a) { *(int *)a = 0; *(signed char *)(a + 4) = 0; }
-int FUN_0832c0d6(int a) { int t1 = *(int *)(a + 8); return t1; }
 int FUN_0832c352(int a) { int t1 = *(int *)a; return t1; }
 int FUN_0832c3b4(int a) { int t1 = *(int *)a; *(int *)a = 0; return t1; }
 void FUN_0832cb94(int a) { *(int *)a = 155752548; }
@@ -1649,7 +1388,6 @@ void FUN_08335684(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 void FUN_08335b88(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08335cf4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08336658(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; *(int *)(a + 24) = 0; *(int *)(a + 28) = 0; *(int *)(a + 32) = 0; *(int *)(a + 36) = 0; *(int *)(a + 40) = 0; *(int *)(a + 44) = 0; *(int *)(a + 48) = 0; *(int *)(a + 52) = 0; *(int *)(a + 56) = 0; *(int *)(a + 60) = 0; }
-int FUN_08336a18(int a) { return (a + 8); }
 void FUN_08338af0(int a) { *(int *)a = 155758160; }
 void FUN_08338b08(int a) { *(int *)a = 155758160; }
 void FUN_08339182(int a) { *(signed char *)a = 0; *(signed char *)(a + 1) = 0; }
@@ -1661,15 +1399,11 @@ void FUN_08339e90(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 void FUN_0833a4a4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 161682320; }
 void FUN_0833a6d0(int a) { *(signed char *)a = 0; *(int *)(a + 4) = 161682320; *(int *)(a + 8) = 0; }
 void FUN_0833c740(int a) { *(int *)a = 255; *(int *)(a + 4) = 255; *(int *)(a + 8) = 255; *(int *)(a + 12) = 255; *(int *)(a + 16) = 255; *(int *)(a + 20) = 255; *(signed char *)(a + 24) = 0; }
-int FUN_0833c85e(int a) { int t1 = *(int *)(a + 16); return t1; }
 void FUN_0833d098(int a) { *(int *)a = 155762112; *(int *)(a + 8) = 0; *(int *)(a + 4) = 1; }
 void FUN_0833d48c(int a) { *(int *)a = 155762112; }
 void FUN_0833e950(int a, int b) { int t1 = *(int *)(a + 4); *(int *)b = t1; }
-void FUN_0833e962(int a, int b) { int t1 = *(int *)b; *(int *)(a + 4) = t1; }
 void FUN_0833e974(int a, int b) { int t1 = *(int *)(a + 8); *(int *)b = t1; }
 void FUN_0833e986(int a, int b) { int t1 = *(int *)b; *(int *)(a + 8) = t1; }
-int FUN_0833eaa4(int a) { int t1 = *(int *)((a + 124) + 8); return t1; }
-void FUN_0833eab6(int a, int b) { *(int *)((a + 124) + 8) = b; }
 void FUN_08340410(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08340b1c(int a) { *(int *)a = 0; *(int *)(a + 4) = 161682320; }
 void FUN_08345548(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
@@ -1688,7 +1422,6 @@ void FUN_08356244(int a) { *(int *)a = 155787276; }
 void FUN_08356f30(int a, int b) { *(int *)a = 155788016; *(int *)(a + 28) = 0; *(int *)(a + 4) = b; *(int *)(a + 24) = 3; *(int *)(a + 8) = 1; *(int *)(a + 12) = 3; *(int *)(a + 16) = 3; *(int *)(a + 20) = 3; }
 void FUN_08356f5c(int a) { *(int *)a = 155788016; }
 void FUN_08357ee0(int a) { *(int *)a = 155788716; }
-void FUN_08359444(int a) { *(int *)(a + 8) = -1; }
 void FUN_0835cd10(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(signed char *)(a + 12) = 0; }
 void FUN_08365104(int a) { *(int *)a = 155796624; }
 void FUN_0836511c(int a) { *(int *)a = 155796624; }
@@ -1715,10 +1448,6 @@ void FUN_08368a68(int a) { *(int *)a = 155805580; }
 void FUN_08368a80(int a) { *(int *)a = 155805580; }
 void FUN_08368a98(int a) { *(int *)a = 155805580; }
 void FUN_0836d6a0() {  }
-void FUN_0836dbf4(int a) { *(int *)(a + 60) = 0; }
-int FUN_0836f3d8(int a) { int t1 = *(int *)((a + 64) + 8); return t1; }
-void FUN_0836f4fc(int a, int b) { *(int *)((a + 64) + 4) = b; }
-int FUN_0836f54c(int a) { int t1 = *(int *)(a + 24); unsigned char t2 = *(unsigned char *)(t1 + 64); return t2; }
 void FUN_083703a0() {  }
 int FUN_0837450e(int a) { return (560 + a); }
 int FUN_08374522(int a) { return (1056 + a); }
@@ -1746,9 +1475,6 @@ extern char R_s_094990f0[] __asm__("s_094990f0"); int FUN_0837622c() { return (i
 extern char R_s_094990fc[] __asm__("s_094990fc"); int FUN_08376240() { return (int)R_s_094990fc; }
 extern char R_s_09499104[] __asm__("s_09499104"); int FUN_08376254() { return (int)R_s_09499104; }
 extern char R_s_0949911c[] __asm__("s_0949911c"); int FUN_08376268() { return (int)R_s_0949911c; }
-int FUN_0837dbfc(int a) { int t1 = *(int *)(a + 4); return (unsigned char)t1; }
-int FUN_0837dc0e(int a) { int t1 = *(int *)(a + 20); return (unsigned char)t1; }
-int FUN_08380620(int a) { int t1 = *(int *)(a + 28); int t2 = *(int *)(t1 + 52); return t2; }
 void FUN_083807d4() {  }
 void FUN_0838394c(int a) { *(int *)a = 156121636; }
 void FUN_08383964(int a) { *(int *)a = 156121636; }
@@ -1767,11 +1493,8 @@ extern char R_s_094e2dc0[] __asm__("s_094e2dc0"); int FUN_08383f8c() { return (i
 extern char R_s_094e2de4[] __asm__("s_094e2de4"); int FUN_08384010() { return (int)R_s_094e2de4; }
 extern char R_s_094e2db0[] __asm__("s_094e2db0"); int FUN_08384094() { return (int)R_s_094e2db0; }
 extern char R_s_094e2d9c[] __asm__("s_094e2d9c"); int FUN_08384118() { return (int)R_s_094e2d9c; }
-void FUN_083853dc(int a, int b, int c, int d) { int t1 = *(int *)(a + 12); *(int *)b = t1; int t2 = *(int *)(a + 16); *(int *)c = t2; short t3 = *(short *)(a + 20); *(short *)d = t3; }
-void FUN_083853f8(int a, int b, int c, int d) { int t1 = *(int *)(a + 24); *(int *)b = t1; int t2 = *(int *)(a + 28); *(int *)c = t2; short t3 = *(short *)(a + 32); *(short *)d = t3; }
 void FUN_083854fc(int a, int b, int c, int d) { *(int *)(a + 12) = b; *(int *)(a + 16) = c; *(short *)(a + 20) = d; }
 void FUN_08385512(int a, int b, int c, int d) { *(int *)(a + 24) = b; *(int *)(a + 28) = c; *(short *)(a + 32) = d; }
-void FUN_08385528(int a, int b) { *(short *)(a + 34) = b; }
 void FUN_08385efc() {  }
 int FUN_08389564(int a) { int t1 = *(int *)(a + 284); return t1; }
 int FUN_08389974(int a, int b) { *(int *)(a + 280) = b; return 280; }
@@ -1847,19 +1570,14 @@ int FUN_083c18a4(int a, int b, int c) { return c; }
 void FUN_083c19cc() {  }
 void FUN_083c1cc0() {  }
 void FUN_083c1f38(int a, int b) { *(int *)((a + 64) + 24) = b; }
-void FUN_083c20d4(int a, int b) { *(int *)((a + 64) + 28) = b; }
-void FUN_083c20e6(int a, int b) { *(int *)((a + 64) + 32) = b; }
 void FUN_083c3ea0(int a) { *(int *)(a + 4) = 161682320; }
-void FUN_083c4100() {  }
 void FUN_083c49b4(int a) { *(int *)a = 156188484; }
 void FUN_083c49cc(int a) { *(int *)a = 156188484; }
 void FUN_083c6398(int a) { *(int *)a = 156190892; }
 void FUN_083c63b0(int a) { *(int *)a = 156190892; }
 void FUN_083c7200(int a) { *(int *)a = 161682320; }
-int FUN_083c746a(int a) { int t1 = *(int *)(a + 12); int t2 = *(int *)t1; return t2; }
 void FUN_083cb494(int a) { *(int *)a = 156197608; }
 void FUN_083ccfe4(int a) { *(int *)a = -1; *(int *)(a + 4) = -1; *(int *)(a + 8) = -1; *(int *)(a + 12) = -1; *(int *)(a + 16) = -1; *(int *)(a + 20) = -1; *(int *)(a + 24) = -1; *(int *)(a + 28) = -1; }
-void FUN_083cd0d8(int a) { *(int *)a = -1; *(int *)(a + 4) = -1; *(int *)(a + 8) = -1; *(int *)(a + 12) = -1; *(int *)(a + 16) = -1; *(int *)(a + 20) = -1; *(int *)(a + 24) = -1; *(int *)(a + 28) = -1; }
 void FUN_083cd218() {  }
 void FUN_083cdee4(int a) { *(int *)a = 156200412; }
 void FUN_083cdefc(int a) { *(int *)a = 156200412; }
@@ -1878,9 +1596,6 @@ void FUN_083e23f4() {  }
 void FUN_083e30ec(int a) { *(int *)a = 156228388; }
 void FUN_083e33e8(int a) { *(int *)a = 156228428; }
 void FUN_083e648c() {  }
-void FUN_083e7624(int a, int b) { *(signed char *)(a + 84) = b; }
-void FUN_083e7636(int a, int b) { *(signed char *)(a + 85) = b; }
-void FUN_083e7688(int a, int b) { *(int *)((a + 64) + 28) = b; }
 void FUN_083e8064(int a, int b, int c) { *(int *)(a + 4) = b; *(int *)a = 156233600; *(int *)(a + 8) = c; }
 void FUN_083e8080(int a, int b) { int t1 = *(int *)(b + 8); *(int *)a = 156233600; int t2 = *(int *)(b + 4); *(int *)(a + 8) = t1; *(int *)(a + 4) = t2; }
 void FUN_083e80a0(int a) { *(int *)a = 156233600; }
@@ -1913,8 +1628,6 @@ void FUN_08400f14(int a) { *(int *)a = 156260120; *(int *)(a + 4) = 0; }
 void FUN_08400f30(int a) { *(int *)a = 156260120; *(int *)(a + 4) = 0; }
 void FUN_08402fd8(int a) { *(int *)a = 156261480; *(int *)(a + 4) = 0; }
 void FUN_08402ff4(int a) { *(int *)a = 156261480; *(int *)(a + 4) = 0; }
-int FUN_08407520(int a) { int t1 = *(int *)((a + 64) + 24); return t1; }
-int FUN_08407532(int a) { int t1 = *(int *)(a + 40); return t1; }
 void FUN_0840a510(int a, int b) { *(int *)(a + 4) = b; *(int *)a = 156268852; }
 void FUN_0840a528(int a) { *(int *)a = 156268852; }
 void FUN_0840a540(int a) { *(int *)a = 156268852; }
@@ -1943,12 +1656,6 @@ void FUN_0841a024(int a) { *(int *)a = 156289132; }
 void FUN_08427338(int a) { *(int *)a = 156305664; }
 void FUN_08427350(int a) { *(int *)a = 156305664; }
 void FUN_08427368(int a) { *(int *)a = 156305664; }
-int FUN_0842987a(int a) { int t1 = *(int *)((a + 124) + 16); return t1; }
-int FUN_0842e0d4(int a) { return (156 + a); }
-int FUN_0842e0e8(int a) { return (220 + a); }
-int FUN_0842e0fc(int a) { return (284 + a); }
-int FUN_0842e110(int a) { return (348 + a); }
-int FUN_0842e124(int a) { return (412 + a); }
 void FUN_08430550(int a, int b) { int t1 = *(int *)b; int t2 = *(int *)(b + 4); *(int *)a = t1; *(int *)(a + 4) = t2; }
 void FUN_08430566(int a, int b) { int t1 = *(int *)b; int t2 = *(int *)(b + 4); *(int *)a = t1; *(int *)(a + 4) = t2; }
 void FUN_0843057c() {  }
@@ -1966,7 +1673,6 @@ void FUN_084392a4(int a) { *(short *)a = 0; *(short *)(a + 2) = 0; }
 void FUN_08439344(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_0843d358(int a) { *(signed char *)a = 0; *(signed char *)(a + 1) = 0; }
 int FUN_0843eb64(int a) { *(int *)(a + 368) = 1; return 1; }
-int FUN_0843f382(int a) { return (572 + a); }
 void FUN_0843f64c(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_0843f670(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_0843f744(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
@@ -1974,7 +1680,6 @@ void FUN_0843f7d8() {  }
 void FUN_0843f83e(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_0843fc64() {  }
 void FUN_0843fd64() {  }
-int FUN_08440878(int a) { return (a + 28); }
 void FUN_0844088c(int a) { *(int *)a = 156346992; }
 void FUN_084408a4(int a) { *(int *)a = 156346992; }
 void FUN_084408bc(int a) { *(int *)a = 156346992; }
@@ -2076,151 +1781,23 @@ void FUN_084d9230(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 int FUN_084e06b0(int a) { return (40340 + a); }
 int FUN_084e06c8(int a) { return (40964 + a); }
 int FUN_084e5a74(int a) { *(int *)(a + 368) = 1; return 1; }
-int FUN_084ec218(int a) { return (1096 + a); }
-int FUN_084ec22c(int a) { return (1576 + a); }
-int FUN_084ec240(int a) { return (2076 + a); }
-int FUN_084ec254(int a) { return (2708 + a); }
-int FUN_084ec268(int a) { return (3156 + a); }
-int FUN_084ec27c(int a) { return (3628 + a); }
-int FUN_084ec290(int a) { return (4100 + a); }
-int FUN_084ec2a4(int a) { return (4544 + a); }
-int FUN_084ec2b8(int a) { return (4988 + a); }
-int FUN_084ec2cc(int a) { return (5436 + a); }
-int FUN_084ec2e0(int a) { return (5892 + a); }
-int FUN_084ec2f4(int a) { return (6348 + a); }
-int FUN_084ec308(int a) { return (6820 + a); }
-int FUN_084ec31c(int a) { return (7264 + a); }
-int FUN_084ec330(int a) { return (7708 + a); }
-int FUN_084ec344(int a) { return (8228 + a); }
-int FUN_084ec358(int a) { return (8700 + a); }
-int FUN_084ec36c(int a) { return (9252 + a); }
-int FUN_084ec380(int a) { return (9700 + a); }
-int FUN_084ec394(int a) { return (10440 + a); }
-int FUN_084ec3a8(int a) { return (10888 + a); }
-int FUN_084ec3bc(int a) { return (11336 + a); }
-int FUN_084ec3d0(int a) { return (11856 + a); }
-int FUN_084ec3e4(int a) { return (12304 + a); }
-int FUN_084ec3f8(int a) { return (12872 + a); }
-int FUN_084ec40c(int a) { return (13392 + a); }
-int FUN_084ec420(int a) { return (13932 + a); }
-int FUN_084ec434(int a) { return (14908 + a); }
-int FUN_084ec448(int a) { return (15352 + a); }
-int FUN_084ec45c(int a) { return (15808 + a); }
-int FUN_084ec470(int a) { return (16328 + a); }
-int FUN_084ec484(int a) { return (16896 + a); }
-int FUN_084ec498(int a) { return (17356 + a); }
-int FUN_084ec4ac(int a) { return (17804 + a); }
-int FUN_084ec4c0(int a) { return (18248 + a); }
-int FUN_084ec4d4(int a) { return (18696 + a); }
-int FUN_084ec4e8(int a) { return (19176 + a); }
-int FUN_084ec4fc(int a) { return (19624 + a); }
-int FUN_084ec510(int a) { return (20124 + a); }
-int FUN_084ec524(int a) { return (20572 + a); }
-int FUN_084ec538(int a) { return (21048 + a); }
-int FUN_084ec54c(int a) { return (21492 + a); }
-int FUN_084ec560(int a) { return (22040 + a); }
-int FUN_084ec574(int a) { return (22484 + a); }
-int FUN_084ec588(int a) { return (22944 + a); }
-int FUN_084ec59c(int a) { return (23404 + a); }
-int FUN_084ec5b0(int a) { return (23956 + a); }
-int FUN_084ec5c4(int a) { return (24508 + a); }
-int FUN_084ec5d8(int a) { return (25024 + a); }
-int FUN_084ec5ec(int a) { return (25712 + a); }
-int FUN_084ec600(int a) { return (26160 + a); }
-int FUN_084ec614(int a) { return (26712 + a); }
-int FUN_084ec628(int a) { return (27232 + a); }
-int FUN_084ec63c(int a) { return (27676 + a); }
-int FUN_084ec650(int a) { return (28148 + a); }
-int FUN_084ec664(int a) { return (28620 + a); }
-int FUN_084ec678(int a) { return (29632 + a); }
-int FUN_084ec68c(int a) { return (30148 + a); }
-int FUN_084ec6a0(int a) { return (30640 + a); }
-int FUN_084ec6b4(int a) { return (31680 + a); }
-int FUN_084ec6c8(int a) { return (32664 + a); }
-int FUN_084ec6dc(int a) { return (33288 + a); }
-int FUN_084ec6f4(int a) { return (34072 + a); }
-int FUN_084ec70c(int a) { return (34616 + a); }
-int FUN_084ec724(int a) { return (35064 + a); }
-int FUN_084ec73c(int a) { return (35508 + a); }
-int FUN_084ec754(int a) { return (35940 + a); }
-int FUN_084ec76c(int a) { return (36412 + a); }
-int FUN_084ec784(int a) { return (36860 + a); }
-int FUN_084ec79c(int a) { return (37428 + a); }
-int FUN_084ec7b4(int a) { return (37912 + a); }
-int FUN_084ec7cc(int a) { return (38360 + a); }
-int FUN_084ec7e4(int a) { return (38804 + a); }
-int FUN_084ec7fc(int a) { return (39248 + a); }
-int FUN_084ec814(int a) { return (39796 + a); }
 void FUN_084f8bf8() {  }
 void FUN_084f8e2c() {  }
 void FUN_084f9060() {  }
 void FUN_084faa54() {  }
 int FUN_084ff660(int a) { *(int *)(a + 368) = 1; return 1; }
-int FUN_08509db8(int a) { return (8716 + a); }
-int FUN_08509dcc(int a) { return (11496 + a); }
-int FUN_08509de0(int a) { return (12000 + a); }
-int FUN_08509df4(int a) { return (12552 + a); }
-int FUN_08509e08(int a) { return (13000 + a); }
-int FUN_08509e1c(int a) { return (13504 + a); }
-int FUN_08509e30(int a) { return (14432 + a); }
-int FUN_08509e44(int a) { return (14904 + a); }
-int FUN_08509e58(int a) { return (15552 + a); }
-int FUN_08509e6c(int a) { return (16008 + a); }
-int FUN_08509e80(int a) { return (16480 + a); }
-int FUN_08509e94(int a) { return (16936 + a); }
-int FUN_08509ea8(int a) { return (17392 + a); }
-int FUN_08509ebc(int a) { return (17988 + a); }
-int FUN_08509ed0(int a) { return (18468 + a); }
-int FUN_08509ee4(int a) { return (19944 + a); }
-int FUN_08509ef8(int a) { return (21828 + a); }
 int FUN_08509f0c(int a) { return (22804 + a); }
-int FUN_08509f20(int a) { return (23252 + a); }
-int FUN_08509f34(int a) { return (24224 + a); }
-int FUN_08509f48(int a) { return (24672 + a); }
-int FUN_08509f5c(int a) { return (25600 + a); }
-int FUN_08509f70(int a) { return (26072 + a); }
-int FUN_08509f84(int a) { return (26528 + a); }
-int FUN_08509f98(int a) { return (27008 + a); }
-int FUN_08509fac(int a) { return (27452 + a); }
 int FUN_08509fc0(int a) { return (27988 + a); }
-int FUN_08509fd4(int a) { return (38804 + a); }
-int FUN_08509fec(int a) { return (39260 + a); }
-int FUN_0850a004(int a) { return (39716 + a); }
-int FUN_0850a01c(int a) { return (40172 + a); }
 int FUN_0850a034(int a) { return (40628 + a); }
-int FUN_0850a04c(int a) { return (41084 + a); }
-int FUN_0850a064(int a) { return (41996 + a); }
-int FUN_0850a07c(int a) { return (42612 + a); }
-int FUN_0850a094(int a) { return (43068 + a); }
 int FUN_0850a0ac(int a) { return (47356 + a); }
-int FUN_0850a0c4(int a) { return (48252 + a); }
 int FUN_0850a0dc(int a) { return (48704 + a); }
-int FUN_0850a0f4(int a) { return (49656 + a); }
-int FUN_0850a10c(int a) { return (50136 + a); }
-int FUN_0850a124(int a) { return (50728 + a); }
-int FUN_0850a13c(int a) { return (51228 + a); }
-int FUN_0850a154(int a) { return (51708 + a); }
-int FUN_0850a16c(int a) { return (52228 + a); }
-int FUN_0850a184(int a) { return (52704 + a); }
 int FUN_0850a19c(int a) { return (53136 + a); }
-int FUN_0850a1b4(int a) { return (53624 + a); }
-int FUN_08513c70(int a) { unsigned short t1 = *(unsigned short *)(a + 38); return t1; }
 int FUN_08513d00() { return 161708416; }
-int FUN_08513dfc(int a) { unsigned char t1 = *(unsigned char *)(a + 4); return t1; }
-int FUN_08513e22(int a) { int t1 = *(int *)(a + 20); return t1; }
 void FUN_085165b4(int a) { *(int *)a = 0; }
 void FUN_0851666c(int a) { *(int *)(a + 8) = 161682320; }
-int FUN_08518200(int a) { int t1 = *(int *)((a + 64) + 32); return t1; }
-void FUN_08518db4(int a, int b) { *(int *)((a + 64) + 16) = b; }
 void FUN_08518f64(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
-int FUN_08519018(int a) { int t1 = *(int *)a; return (t1 + 8); }
 int FUN_0851956c(int a, int b) { *(int *)(a + 1092) = b; return 1092; }
-void FUN_0851fc3c(int a, int b) { *(int *)(a + 12) = 1; *(signed char *)(a + 16) = b; }
-int FUN_0851fc68(int a) { unsigned char t1 = *(unsigned char *)(a + 4); return t1; }
-int FUN_0851fc7c(int a) { unsigned short t1 = *(unsigned short *)(a + 6); return t1; }
-int FUN_0851fc90(int a) { unsigned short t1 = *(unsigned short *)(a + 8); return t1; }
 void FUN_0851fcf8(int a) { *(int *)(a + 8) = 161682320; }
-int FUN_08521f2c(int a) { int t1 = *(int *)((a + 64) + 16); return t1; }
 void FUN_08521fac(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 int FUN_08522024(int a) { int t1 = *(int *)(a + 8); int t2 = *(int *)(t1 + 8); return (t2 + 4); }
 void FUN_08522f18(int a) { *(int *)(a + 8) = 161682320; }
@@ -2247,7 +1824,6 @@ void FUN_08539728() {  }
 void FUN_08539918(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; }
 void FUN_08539974() {  }
 void FUN_08539a20(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
-void FUN_0853d0c4(int a) { *(int *)a = -1; *(int *)(a + 4) = 0; }
 int FUN_0853d0dc() { return 164494336; }
 void FUN_0853d218(int a, int b) { *(int *)a = b; *(int *)(a + 4) = -1; *(int *)(a + 8) = -1; }
 int FUN_0853d284() { return 164494332; }
@@ -2258,7 +1834,6 @@ int FUN_0853ec06() { return 247; }
 void FUN_0853efc4() {  }
 void FUN_0854025c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_08541410(int a) { *(int *)161708592 = a; }
-int FUN_08541514(int a) { return (a + 8); }
 int FUN_08541550(int a) { int t1 = *(int *)((a + 64) + 60); return t1; }
 void FUN_08542440(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_08543580(int a, int b, int c) { signed char t1 = *(signed char *)b; *(signed char *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
@@ -2283,7 +1858,6 @@ void FUN_08544e80() {  }
 void FUN_08544ed8() {  }
 void FUN_08544fec() {  }
 void FUN_08545700(int a) { *(signed char *)a = 0; *(int *)(a + 4) = 0; }
-int FUN_08546b3e(int a) { return a; }
 void FUN_08548828(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_0854884c(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)(b + 4); *(int *)(a + 4) = t2; signed char t3 = *(signed char *)c; *(signed char *)(a + 8) = t3; }
 void FUN_08548868() {  }
@@ -2314,13 +1888,11 @@ void FUN_08551a78() {  }
 void FUN_08552e0c(int a) { *(int *)a = 156609408; }
 void FUN_08552e24(int a) { *(int *)a = 156609408; }
 void FUN_08552e3c(int a) { *(int *)a = 156609408; }
-int FUN_08552ec4(int a) { return (a + 28); }
 void FUN_085541ac() {  }
 void FUN_08555020(int a) { *(int *)(a + 8) = 161682320; }
 void FUN_08555970(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08555988() {  }
 void FUN_08555d68(int a, int b) { *(short *)(a + 28) = b; }
-void FUN_08555d8a(int a, int b) { *(short *)(a + 44) = b; }
 int FUN_08556420() { return 1045; }
 int FUN_08556432() { return 1000; }
 int FUN_08556800() { return 65536; }
@@ -2347,15 +1919,11 @@ void FUN_08558b54(int a) { *(int *)a = 156614864; }
 void FUN_08558b6c(int a) { *(int *)a = 156614864; }
 int FUN_08558c6e() { return -1; }
 void FUN_08559afe(int a, int b, int c) { *(int *)(a + 12) = b; *(int *)(a + 16) = c; }
-void FUN_08560078(int a, int b) { int t1 = *(int *)b; *(int *)a = t1; }
-void FUN_0856008a(int a, int b) { int t1 = *(int *)b; *(int *)(a + 4) = t1; }
 void FUN_0856029c() {  }
 void FUN_08560a48(int a) { *(int *)(a + 4) = 0; *(int *)a = 5; }
 void FUN_08560a74(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08560a88(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_085647e4(int a) { *(int *)(a + 8) = 161682320; }
-int FUN_0856908c(int a) { return (140 + a); }
-int FUN_085690a0(int a) { return (168 + a); }
 void FUN_085690b4(int a) { *(int *)a = 156637180; }
 void FUN_085690cc(int a) { *(int *)a = 156637180; }
 void FUN_085690e4(int a) { *(int *)a = 156637180; }
@@ -2365,11 +1933,6 @@ int FUN_08569bc2(int a) { int t1 = *(int *)(a + 204); return (unsigned char)t1; 
 int FUN_08569bd8(int a) { int t1 = *(int *)(a + 476); return (unsigned char)t1; }
 void FUN_0856d64c(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_0856d65e(int a, int b, int c) { *(int *)a = b; *(int *)(a + 8) = c; }
-void FUN_0856d7e0(int a, int b) { *(short *)(a + 24) = b; }
-void FUN_0856d8e8(int a, int b) { *(short *)(a + 24) = b; }
-void FUN_0856d9f0(int a, int b) { *(short *)(a + 24) = b; }
-void FUN_0856daf8(int a, int b) { *(short *)(a + 24) = b; }
-void FUN_0856dc00(int a, int b) { *(short *)(a + 24) = b; }
 void FUN_08570000(int a) { *(int *)(a + 12) = 161682320; }
 void FUN_085710bc() {  }
 int FUN_08580158(int a) { *(int *)161708656 = a; return 1; }
@@ -2404,27 +1967,8 @@ void FUN_085aa274(int a) { *(int *)a = 156738276; }
 void FUN_085aa28c(int a) { *(int *)a = 156738276; }
 void FUN_085abf84() {  }
 void FUN_085b0150(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
-void FUN_085bd362(int a, int b) { int t1 = *(int *)b; *(int *)(a + 16) = t1; }
 void FUN_085bd384(int a, int b) { int t1 = *(int *)b; int t2 = *(int *)(b + 4); *(int *)(a + 4) = t1; *(int *)(a + 8) = t2; }
-void FUN_085bd39a(int a, int b) { int t1 = *(int *)b; *(int *)(a + 12) = t1; }
-void FUN_085bd3d6(int a, int b) { int t1 = *(int *)b; *(int *)(a + 20) = t1; }
-void FUN_085bd3f8(int a, int b) { int t1 = *(int *)b; *(int *)(a + 24) = t1; }
-int FUN_085bd40a(int a) { int t1 = *(int *)(a + 24); return t1; }
-int FUN_085bd462(int a) { int t1 = *(int *)(a + 12); return t1; }
-void FUN_085bf768(int a, int b) { int t1 = *(int *)b; *(int *)(a + 12) = t1; }
-int FUN_085bf77a(int a) { int t1 = *(int *)(a + 12); return t1; }
-int FUN_085bf7a4(int a) { return (a + 16); }
-int FUN_085bf7d0(int a) { return (a + 20); }
-int FUN_085bf7fc(int a) { return (a + 24); }
-int FUN_085bf828(int a) { return (a + 28); }
-int FUN_085bf854(int a) { return (a + 36); }
 void FUN_085bf8a4(int a) { *(int *)a = 156746476; *(int *)(a + 4) = 161682320; *(int *)(a + 8) = 161682320; *(int *)(a + 12) = 161682320; *(int *)(a + 16) = 161682320; *(int *)(a + 20) = 161682320; *(int *)(a + 24) = 161682320; }
-int FUN_085bfbdc(int a) { return (a + 20); }
-int FUN_085bfc08(int a) { return (a + 24); }
-void FUN_085bfcac(int a, int b) { int t1 = *(int *)b; *(int *)(a + 12) = t1; }
-void FUN_085bfcce(int a, int b) { int t1 = *(int *)b; *(int *)(a + 16) = t1; }
-int FUN_085c0290(int a) { return (a + 16); }
-int FUN_085c02bc(int a) { return (a + 20); }
 int FUN_085c0936(int a) { return (8640 + a); }
 int FUN_085c094a(int a) { return (8676 + a); }
 int FUN_085c097e(int a) { return (8820 + a); }
@@ -2436,10 +1980,6 @@ void FUN_085c9eec() {  }
 void FUN_085c9efc(int a) { *(int *)a = 161682320; *(int *)(a + 4) = 0; }
 void FUN_085ca0dc() {  }
 void FUN_085cba98(int a) { *(int *)a = 156806400; }
-int FUN_085ccd10(int a) { unsigned char t1 = *(unsigned char *)(a + 8); return t1; }
-int FUN_085ccd24(int a) { unsigned short t1 = *(unsigned short *)(a + 10); return t1; }
-int FUN_085ccd38(int a) { unsigned short t1 = *(unsigned short *)(a + 12); return t1; }
-int FUN_085ccd4c(int a) { unsigned short t1 = *(unsigned short *)(a + 14); return t1; }
 void FUN_085cce90(int a, int b) { int t1 = *(int *)a; *(int *)b = t1; }
 void FUN_085ccea2(int a, int b) { int t1 = *(int *)a; *(int *)b = t1; }
 void FUN_085cea44(int a) { *(int *)a = 156807768; }
@@ -2465,7 +2005,6 @@ void FUN_085e1ad2(int a, int b) { *(int *)a = 1; *(int *)(a + 4) = b; }
 void FUN_085e3c50() {  }
 void FUN_085e4af0(int a) { *(int *)(a + 20) = 2; *(int *)(a + 16) = 0; }
 void FUN_085e67f0(int a) { *(int *)a = 156848992; }
-void FUN_085e6b80(int a, int b) { *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = -1; *(int *)(a + 16) = -1; *(int *)(a + 20) = -1; *(int *)(a + 24) = 0; *(int *)(a + 28) = 0; *(int *)(a + 32) = 0; *(int *)(a + 36) = b; }
 void FUN_085e71cc(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_085e8064() {  }
 void FUN_085e83a0() {  }
@@ -2491,9 +2030,6 @@ void FUN_08600f94(int a) { *(int *)a = 156886532; }
 void FUN_08605df8() {  }
 void FUN_08608bfc(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_08609ac0(int a) { *(int *)a = 161682320; *(int *)(a + 4) = 1; *(int *)(a + 8) = 0; }
-int FUN_08609b70(int a) { int t1 = *(int *)a; int t2 = *(int *)(t1 + 12); return t2; }
-int FUN_08609c86(int a) { int t1 = *(int *)a; return (t1 + 17); }
-int FUN_08609dbc(int a, int b) { *(int *)(a + 4) = b; return a; }
 void FUN_0860b2f0() {  }
 void FUN_0860f560() {  }
 void FUN_0860f5f8() {  }
@@ -2513,13 +2049,11 @@ void FUN_08623868(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 int FUN_08624368(int a) { return (a + 4); }
 void FUN_086253f0() {  }
 void FUN_08625538() {  }
-int FUN_08634f64(int a) { int t1 = *(int *)((a + 124) + 16); return t1; }
 void FUN_08638d84(int a) { *(int *)a = 161682320; *(int *)(a + 4) = 161682320; *(int *)(a + 12) = 15; }
 void FUN_0863a4e8() {  }
 void FUN_08640ef0(int a, int b, int c, int d) { *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 8) = d; }
 void FUN_0864d08c() {  }
 void FUN_0864ecec() {  }
-void FUN_086515b4() {  }
 extern char R_d_09a38454[] __asm__("d_09a38454"); int FUN_0865551c() { int t1 = *(int *)(int)R_d_09a38454; return t1; }
 void FUN_08657e50(int a) { *(int *)a = 161682320; }
 void FUN_08659bd0(int a) { *(int *)161711208 = a; }
@@ -2626,8 +2160,6 @@ void FUN_086982f4(int a) { *(int *)a = 157017096; }
 void FUN_0869830c(int a) { *(int *)a = 157017096; }
 void FUN_08698c14(int a) { *(int *)a = 157017252; }
 void FUN_08698c2c(int a) { *(int *)a = 157017252; }
-void FUN_0869a72c() {  }
-int FUN_0869d9b4(int a) { return (a + 4); }
 int FUN_0869daf8(int a) { return (a + 4); }
 void FUN_086a0550(int a) { *(int *)a = 157023404; *(int *)(a + 12) = -1; *(int *)(a + 16) = -1; *(int *)(a + 20) = -1; *(int *)(a + 24) = 0; }
 void FUN_086a13c0(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
@@ -2640,12 +2172,9 @@ int FUN_086a5ab0(int a) { int t1 = *(int *)(a + 208); return t1; }
 int FUN_086a5ac4(int a) { int t1 = *(int *)(a + 212); return t1; }
 int FUN_086a5ad8(int a) { int t1 = *(int *)(a + 212); *(int *)(a + 212) = (t1 + 1); return 212; }
 int FUN_086a5af0(int a) { int t1 = *(int *)(a + 216); return t1; }
-int FUN_086a99f8(int a) { unsigned short t1 = *(unsigned short *)(a + 36); return t1; }
-void FUN_086af330() {  }
 void FUN_086b37a8(int a) { *(int *)a = 157046672; }
 void FUN_086b3878(int a, int b) { *(int *)(a + 4) = b; *(int *)a = 157046704; }
 void FUN_086b3890(int a) { *(int *)a = 157046704; }
-int FUN_086bcc0a(int a) { int t1 = *(int *)(a + 44); return t1; }
 void FUN_086bcde4() {  }
 void FUN_086bcfb0(int a) { *(int *)a = 161682320; *(int *)(a + 4) = 0; }
 void FUN_086bd13c() {  }
@@ -2721,16 +2250,12 @@ void FUN_086dad4c(int a) { *(int *)a = 157074832; }
 void FUN_086dad64(int a) { *(int *)a = 157074832; }
 void FUN_086dad7c(int a) { *(int *)a = 157074832; }
 void FUN_086ddb7c() {  }
-int FUN_086ddc28(int a) { unsigned short t1 = *(unsigned short *)(a + 18); return t1; }
-int FUN_086ddc3c(int a) { unsigned short t1 = *(unsigned short *)(a + 16); return t1; }
-int FUN_086dddfe(int a) { short t1 = *(short *)(a + 22); return t1; }
 int FUN_086dfa48(int a) { int t1 = *(int *)a; *(int *)a = 0; return t1; }
 void FUN_086e1b9c() {  }
 extern char R_d_09ce5850[] __asm__("d_09ce5850"); extern char R_d_09ce5854[] __asm__("d_09ce5854"); extern char R_d_09ce5858[] __asm__("d_09ce5858"); void FUN_086e1bac(int a, int b, int c) { *(int *)a = 0; *(int *)(int)R_d_09ce5854 = 0; *(int *)(int)R_d_09ce5858 = c; *(int *)(int)R_d_09ce5850 = b; }
 int FUN_086e1c50(int a) { int t1 = *(int *)a; *(int *)a = 0; return t1; }
 void FUN_086e2328() { int t1 = *(int *)161715468; int t2 = *(int *)(t1 + 16); *(int *)164517992 = t2; int t3 = *(int *)(t1 + 8); *(int *)161715472 = t3; *(int *)164517980 = t3; int t4 = *(int *)t1; *(int *)161715464 = t4; signed char t5 = *(signed char *)t3; *(signed char *)164517988 = t5; }
 void FUN_086e32a4(int a) { *(int *)a = 157083324; }
-void FUN_086e4280(int a) { *(int *)(a + 16) = 0; }
 void FUN_086e4458(int a) { *(int *)a = 157083464; }
 void FUN_086e4470(int a) { *(int *)a = 157083464; }
 void FUN_086e4488(int a) { *(int *)a = 157083464; }
@@ -2774,7 +2299,6 @@ void FUN_086f2b92(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_086f3000() {  }
 void FUN_086f4476(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_086f458c() {  }
-void FUN_086f4c48() {  }
 void FUN_086f5ef8(int a) { *(int *)a = 157099408; }
 void FUN_086f5f10(int a) { *(int *)a = 157099408; }
 extern char R_s_095d25a4[] __asm__("s_095d25a4"); int FUN_086f5f44() { return (int)R_s_095d25a4; }
@@ -2790,17 +2314,11 @@ void FUN_086f90c4(int a, int b) { *(int *)a = 157102052; *(int *)(a + 4) = b; *(
 int FUN_086f91e4(int a) { *(int *)(a + 8) = 1; return 1; }
 void FUN_086fc3a0(int a, int b) { *(int *)a = 0; *(int *)(a + 4) = b; }
 void FUN_086fc3b4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
-void FUN_086fc416(int a) { *(int *)(a + 4) = 0; *(int *)a = 0; }
 void FUN_086fc42a(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 void FUN_086fc440() {  }
-int FUN_086fc530(int a) { int t1 = *(int *)((a + 64) + 28); return t1; }
-int FUN_086fcf64(int a) { short t1 = *(short *)(a + 24); return t1; }
-int FUN_086fcf76(int a) { short t1 = *(short *)(a + 26); return t1; }
-int FUN_086fd076(int a) { int t1 = *(int *)(a + 20); return t1; }
 void FUN_086fd788() {  }
 void FUN_086fda28() {  }
 void FUN_086fe104() {  }
-void FUN_087005e4(int a) { *(int *)(a + 12) = 0; }
 void FUN_0870337c() {  }
 void FUN_087040c8(int a) { *(int *)(a + 8) = 161682320; }
 void FUN_08705e6c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
@@ -2831,7 +2349,6 @@ void FUN_08739454(int a) { *(signed char *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08739e14(int a) { *(int *)a = -1; *(int *)(a + 4) = 0; }
 void FUN_0873bddc(int a) { *(signed char *)a = 0; *(int *)(a + 4) = 161682320; }
 void FUN_0873be18() {  }
-void FUN_0873cc30() {  }
 void FUN_0873d964(int a, int b, int c) { short t1 = *(short *)b; *(short *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_0873da00(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_0873dc1c(int a) { *(short *)a = 0; *(int *)(a + 4) = 0; }
@@ -2840,7 +2357,6 @@ void FUN_0873dcdc(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_0873dd40() {  }
 void FUN_0873e044() {  }
 void FUN_0873f344() {  }
-void FUN_08741d84(int a) { *(int *)((a + 64) + 16) = 0; }
 int FUN_0874380c(int a) { return (a + 12); }
 void FUN_08744704(int a, int b, int c) { *(int *)(a + 4) = c; *(int *)a = 157152444; *(int *)(a + 8) = b; }
 void FUN_08744720(int a) { *(int *)a = 157152444; }
@@ -2867,41 +2383,15 @@ void FUN_0874bd2c() {  }
 void FUN_0874be2c(int a) { *(signed char *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_0874d418() {  }
 void FUN_0874d754() {  }
-int FUN_0874fdea(int a) { return (636 + a); }
-int FUN_0874fdfe(int a) { return (1132 + a); }
-int FUN_0874fe12(int a) { return (1632 + a); }
-int FUN_0874fe26(int a) { return (2152 + a); }
-int FUN_0874fe3a(int a) { return (2648 + a); }
-int FUN_0874fe4e(int a) { return (3136 + a); }
 int FUN_0874fe62(int a) { return (3640 + a); }
 int FUN_0874fe76(int a) { return (4136 + a); }
 int FUN_0874fe8a(int a) { return (4632 + a); }
 int FUN_0874fe9e(int a) { return (5128 + a); }
 int FUN_0874feb2(int a) { return (5624 + a); }
-int FUN_0874fec6(int a) { return (6120 + a); }
-int FUN_0874feda(int a) { return (7140 + a); }
-int FUN_0874feee(int a) { return (7740 + a); }
-int FUN_0874ff02(int a) { return (8304 + a); }
-int FUN_0874ff16(int a) { return (8868 + a); }
 int FUN_0874ff2a() { return 49; }
-int FUN_08754df0(int a) { return (608 + a); }
-int FUN_08754e04(int a) { return (1152 + a); }
-int FUN_08754e18(int a) { return (1696 + a); }
-int FUN_08754e2c(int a) { return (2192 + a); }
-int FUN_08754e40(int a) { return (2776 + a); }
-int FUN_08754e54(int a) { return (3248 + a); }
-int FUN_08754e68(int a) { return (3696 + a); }
-int FUN_08754e7c(int a) { return (4144 + a); }
-int FUN_08754e90(int a) { return (4660 + a); }
 int FUN_08754ea4(int a) { return (5152 + a); }
-int FUN_08754eb8(int a) { return (5600 + a); }
-int FUN_08754ecc(int a) { return (6208 + a); }
-int FUN_08754ee0(int a) { return (6792 + a); }
-int FUN_08754ef4(int a) { return (7308 + a); }
-int FUN_08754f08(int a) { return (7824 + a); }
 int FUN_08754f1c(int a) { return (8340 + a); }
 int FUN_08754f30(int a) { return (8788 + a); }
-int FUN_08754f44(int a) { return (9236 + a); }
 void FUN_087559cc() {  }
 void FUN_08755c7c() {  }
 void FUN_08757074() {  }
@@ -2917,21 +2407,9 @@ void FUN_0875f610() {  }
 void FUN_0875f994() {  }
 void FUN_087604c8() {  }
 void FUN_087609d4() {  }
-int FUN_0876651c(int a) { return (632 + a); }
-int FUN_08766530(int a) { return (1156 + a); }
-int FUN_08766544(int a) { return (1864 + a); }
-int FUN_08766558(int a) { return (2312 + a); }
-int FUN_0876656c(int a) { return (2880 + a); }
 int FUN_08766580(int a) { return (4416 + a); }
-int FUN_08766594(int a) { return (4920 + a); }
-int FUN_087665a8(int a) { return (5540 + a); }
-int FUN_087665bc(int a) { return (6616 + a); }
-int FUN_087665d0(int a) { return (8032 + a); }
-int FUN_087665e4(int a) { return (8728 + a); }
 void FUN_08768ef8(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_0876c168(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
-void FUN_0876d4a2(int a, int b) { *(int *)((a + 124) + 48) = b; }
-int FUN_0876d4b4(int a) { return (140 + a); }
 void FUN_0876f8a8() {  }
 void FUN_087719fc() {  }
 void FUN_08771b40() {  }
@@ -2946,7 +2424,6 @@ void FUN_0877d88c() {  }
 void FUN_0877e364() {  }
 void FUN_0877e3d4() {  }
 int FUN_08784124(int a) { int t1 = *(int *)(a + 400); return t1; }
-int FUN_08784160(int a) { return (1068 + a); }
 int FUN_08784190(int a) { return (916 + a); }
 int FUN_087841a4(int a) { return (164 + a); }
 void FUN_08784838() {  }
@@ -2956,21 +2433,16 @@ int FUN_08787e04() { return 161717520; }
 void FUN_0878a3f0(int a) { *(int *)a = 157285376; }
 void FUN_0878a408(int a) { *(int *)a = 157285376; }
 int FUN_0878a480(int a) { int t1 = *(int *)(a + 1064); return t1; }
-void FUN_0878ad24() {  }
 void FUN_0878bc60(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 int FUN_08793188(int a) { return (7748 + a); }
 int FUN_087931bc(int a) { return (7788 + a); }
 void FUN_08793602(int a, int b, int c, int d) { int t1 = *(int *)b; int t2 = *(int *)(b + 4); *(int *)(a + 4) = t1; *(int *)(a + 8) = t2; int t3 = *(int *)c; int t4 = *(int *)(c + 4); *(int *)(a + 12) = t3; *(int *)(a + 16) = t4; *(int *)(a + 20) = d; *(int *)a = 1; }
 void FUN_087936a0(int a, int b) { *(int *)a = 157439536; *(int *)(a + 4) = b; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_087936c0() {  }
-int FUN_08793882(int a) { int t1 = *(int *)(a + 28); return t1; }
-int FUN_08793940(int a) { return (a + 28); }
 void FUN_08793a40(int a, int b) { int t1 = *(int *)b; int t2 = *(int *)(b + 4); *(int *)(a + 24) = t1; *(int *)(a + 28) = t2; }
 void FUN_087974a8(int a) { *(int *)(a + 36) = 161682320; }
 void FUN_08797fa4() {  }
 void FUN_0879a8f8(int a) { *(int *)(a + 36) = 161682320; }
-void FUN_0879cae4(int a, int b) { int t1 = *(int *)b; *(int *)(a + 8) = t1; }
-void FUN_0879cb58() {  }
 void FUN_0879cd3c(int a) { *(int *)a = 157285376; }
 void FUN_087a0ba0(int a) { *(int *)a = 157294084; }
 void FUN_087a0bb8(int a) { *(int *)a = 157294084; }
@@ -2978,10 +2450,6 @@ void FUN_087a0bd0(int a) { *(int *)a = 157294084; }
 int FUN_087a0c58(int a) { return (a + 28); }
 void FUN_087a1048(int a, int b) { *(short *)(a + 24) = b; }
 void FUN_087a4b08(int a) { *(int *)a = 157301012; }
-void FUN_087a4b56(int a) { *(short *)(a + 8) = 2; }
-void FUN_087a4b98(int a) { *(short *)(a + 8) = 8; }
-void FUN_087a4bc6(int a) { *(short *)(a + 10) = 2; }
-void FUN_087a4c0a(int a) { *(short *)(a + 10) = 8; }
 void FUN_087ae694(int a) { *(int *)(a + 4) = 161682320; }
 void FUN_087aea00(int a) { *(int *)(a + 12) = 161682320; }
 int FUN_087b2b0a(int a) { return a; }
@@ -2989,7 +2457,6 @@ void FUN_087b3748() {  }
 void FUN_087b4464() {  }
 void FUN_087b45a8() {  }
 int FUN_087b59ee(int a) { return a; }
-void FUN_087b5ba8(int a) { *(int *)((a + 124) + 16) = 0; }
 void FUN_087b78d4(int a, int b, int c, int d) { *(int *)(a + 4) = b; *(int *)(a + 8) = c; *(int *)(a + 12) = d; }
 void FUN_087b7cf4() {  }
 void FUN_087b8a6c(int a) { *(int *)(a + 16) = 161682320; }
@@ -3003,8 +2470,6 @@ void FUN_087c2cb8(int a, int b, int c, int d) { *(int *)(a + 4) = b; *(int *)(a 
 void FUN_087c3900() {  }
 void FUN_087cb2e8() {  }
 void FUN_087cb4a0() {  }
-int FUN_087cbb82(int a) { int t1 = *(int *)((a + 64) + 4); return t1; }
-int FUN_087cbc00(int a) { int t1 = *(int *)((a + 64) + 28); return t1; }
 void FUN_087cbcd4() {  }
 void FUN_087cd19c(int a) { *(int *)(a + 16) = 0; }
 void FUN_087cdc48(int a) { *(int *)(a + 16) = 0; }
@@ -3013,7 +2478,6 @@ void FUN_087cf630(int a) { *(int *)(a + 16) = 161682320; }
 void FUN_087cff30() {  }
 void FUN_087d00a4() {  }
 void FUN_087d01bc() {  }
-int FUN_087d193e(int a) { int t1 = *(int *)a; return t1; }
 void FUN_087d2250() {  }
 void FUN_087d2d84() {  }
 void FUN_087d5cec() {  }
@@ -3031,13 +2495,11 @@ void FUN_087ed6bc(int a) { *(int *)a = -1; *(int *)(a + 4) = 1; *(int *)(a + 8) 
 void FUN_087eeec0(int a) { *(int *)a = 157506304; }
 void FUN_087f37e0(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_087f3818() {  }
-int FUN_087f40cc(int a) { int t1 = *(int *)((a + 124) + 48); return t1; }
 int FUN_087f4314(int a) { int t1 = *(int *)(a + 928); return t1; }
 void FUN_08802820(int a) { *(int *)a = 157589644; }
 void FUN_08802838(int a) { *(int *)a = 157589644; }
 void FUN_08802850(int a) { *(int *)a = 157589644; }
 void FUN_08802884(int a, int b, int c, int d) { *(int *)(a + 4) = b; *(int *)(a + 8) = c; *(int *)(a + 12) = d; }
-int FUN_088028e6() { return 1000; }
 int FUN_088029fc() { return 180000; }
 int FUN_08802a68() { return 70000; }
 int FUN_08802a8c() { return 10000; }
@@ -3051,13 +2513,10 @@ int FUN_08802c4c() { return 30000; }
 int FUN_08802c6e() { return 3000; }
 int FUN_08802d00(int a) { int t1 = *(int *)(a + 840); return t1; }
 void FUN_08802d14(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
-int FUN_08802d2c(int a) { int t1 = *(int *)(a + 16); *(int *)(a + 20) = 1; return t1; }
 void FUN_08809d7c(int a) { *(int *)a = 161682320; }
 int FUN_0880ea68(int a) { int t1 = *(int *)(a + 212); return t1; }
-int FUN_0880eab0(int a) { return (216 + a); }
 void FUN_0881a3f8(int a) { *(int *)a = 157639812; *(int *)(a + 4) = 0; }
 void FUN_0881a414(int a) { *(int *)a = 157639812; *(int *)(a + 4) = 0; }
-void FUN_0881ebf4() {  }
 void FUN_0881f9d8() {  }
 void FUN_0881f9e8(int a) { *(int *)a = 161682320; *(int *)(a + 4) = 0; }
 void FUN_0881fe4c() {  }
@@ -3068,12 +2527,10 @@ void FUN_0882c4a0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 void FUN_088302e0(int a) { *(int *)((a + 64) + 52) = 0; }
 void FUN_08832c80(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08836880(int a) { *(int *)(a + 12) = 161682320; }
-void FUN_088382c8() {  }
 void FUN_08838c78(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08847080() {  }
 void FUN_08850c30() {  }
 void FUN_08852214() {  }
-int FUN_08854a00(int a) { int t1 = *(int *)((a + 64) + 36); return t1; }
 void FUN_08859324(int a) { *(int *)(a + 56) = 1; }
 int FUN_0885a454(int a) { unsigned char t1 = *(unsigned char *)(a + 52); return t1; }
 void FUN_0886d238() {  }
@@ -3159,7 +2616,6 @@ void FUN_0889d2f0(int a, int b, int c) { *(int *)(a + 16) = b; *(int *)(a + 20) 
 void FUN_0889df10(int a, int b, int c) { *(int *)(a + 20) = b; *(int *)(a + 28) = c; }
 void FUN_0889ecb4(int a, int b, int c) { *(int *)(a + 16) = b; *(int *)(a + 20) = c; }
 int FUN_088a0700(int a) { int t1 = *(int *)(a + 280); return t1; }
-void FUN_088a16c8() {  }
 void FUN_088a20b0(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_088a20d4(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_088a2ae4(int a) { *(int *)a = 0; *(int *)(a + 4) = 161682320; }
@@ -3187,14 +2643,11 @@ void FUN_088a6038() {  }
 void FUN_088a92b4(int a, int b) { *(int *)a = b; *(int *)(a + 4) = 0; }
 void FUN_088a9488(int a, int b) { *(int *)a = b; *(int *)(a + 4) = 0; }
 int FUN_088a94c2(int a) { int t1 = *(int *)(a + 4); return t1; }
-void FUN_088a9968() {  }
-void FUN_088a9b64() {  }
 void FUN_088aa11c(int a, int b, int c, int d) { *(int *)(a + 20) = b; *(int *)(a + 24) = c; *(int *)(a + 32) = d; }
 void FUN_088aa8ec(int a, int b, int c) { *(int *)(a + 12) = b; *(int *)(a + 16) = c; }
 void FUN_088aacdc(int a, int b, int c) { *(int *)(a + 12) = b; *(int *)(a + 16) = c; }
 void FUN_088ab2fc(int a, int b, int c) { *(int *)((a + 64) + 32) = b; *(int *)((a + 64) + 36) = c; }
 void FUN_088adee4(int a, int b, int c, int d, int s0) { *(short *)(a + 4) = c; *(signed char *)((a + 4) + 2) = d; *(int *)a = b; *(int *)(a + 8) = s0; }
-void FUN_088ae43c() {  }
 void FUN_088bc64c(int a) { *(int *)a = 161682320; }
 void FUN_088bc9e0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_088bd8c4() {  }
@@ -3223,23 +2676,13 @@ void FUN_088ebc00(int a) { *(int *)a = 158009060; *(int *)(a + 4) = 0; }
 void FUN_088ebc1c(int a) { *(int *)a = 158009060; *(int *)(a + 4) = 0; }
 void FUN_088f3a14(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08902120(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
-void FUN_0891a120() {  }
-void FUN_0891b530() {  }
-void FUN_0891c948() {  }
 void FUN_08921974() {  }
 void FUN_08921ab0() {  }
 void FUN_08929eb0() {  }
 void FUN_0892b5e0() {  }
 void FUN_0892efd8() {  }
 void FUN_08931d44(int a) { *(int *)(a + 8) = 161682320; }
-void FUN_0893a344() {  }
-void FUN_0893dca8() {  }
-void FUN_08940378() {  }
-void FUN_08943654() {  }
 void FUN_08943e8c(int a, int b, int c, int d) { *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 8) = d; }
-void FUN_08945b04() {  }
-void FUN_08949f70() {  }
-void FUN_0894d820() {  }
 void FUN_08953ab8() {  }
 void FUN_0895419c(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 8) = 0; }
 void FUN_089541d2(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
@@ -3253,12 +2696,10 @@ void FUN_089560a4(int a) { *(int *)a = 0; *(signed char *)(a + 4) = -1; }
 void FUN_089560bc(int a) { *(int *)a = 0; *(signed char *)(a + 4) = 0; }
 void FUN_0895620e(int a, int b, int c) { *(int *)a = b; *(signed char *)(a + 4) = c; }
 void FUN_08956248() {  }
-void FUN_08956a26(int a) { *(int *)a = 0; *(signed char *)(a + 4) = -1; }
 void FUN_0895766c(int a, int b, int c) { *(int *)a = b; *(signed char *)(a + 4) = c; }
 void FUN_0895e138(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_0895ec8c(int a) { *(int *)(a + 4) = 161682320; }
 int FUN_089624e4(int a) { return (492 + a); }
-int FUN_08962bf0(int a) { return (640 + a); }
 int FUN_08962c04(int a) { int t1 = *(int *)(a + 488); return t1; }
 void FUN_08962e90(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_08963bf8() {  }
@@ -3270,9 +2711,7 @@ int FUN_08967930(int a) { int t1 = *(int *)(a + 328); return t1; }
 int FUN_08967a14(int a) { int t1 = *(int *)(a + 324); return t1; }
 void FUN_08967d3c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 void FUN_08967e40(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
-int FUN_08968066(int a) { return (332 + a); }
 int FUN_08969690(int a) { int t1 = *(int *)(a + 844); return t1; }
-int FUN_0896ca6e(int a) { int t1 = *(int *)(a + 24); return t1; }
 void FUN_0896e9e8(int a) { *(int *)a = 158268440; }
 void FUN_0896ea00(int a) { *(int *)a = 158268440; }
 void FUN_0896eacc() {  }
@@ -3318,22 +2757,12 @@ void FUN_0899b168(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 void FUN_0899b180(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_0899b198(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_0899ff50(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
-int FUN_089a0f84(int a) { return (a + 32); }
 int FUN_089a26dc(int a) { return (244 + a); }
-int FUN_089a26f0(int a) { return (260 + a); }
-int FUN_089a279c(int a) { int t1 = *(int *)((a + 64) + 60); return t1; }
-int FUN_089a27ae(int a) { return (508 + a); }
-int FUN_089a27c2(int a) { return (556 + a); }
 int FUN_089a27d6(int a) { return (704 + a); }
-int FUN_089a27ea(int a) { return (656 + a); }
-int FUN_089a27fe(int a) { return (672 + a); }
-int FUN_089a2812(int a) { return (728 + a); }
 void FUN_089a28c4() {  }
 void FUN_089a7570(int a) { *(int *)(a + 24) = 161682320; }
 void FUN_089af1ec() {  }
 void FUN_089b5c58(int a, int b, int c) { *(signed char *)a = b; *(signed char *)(a + 1) = c; }
-int FUN_089b7628(int a) { unsigned char t1 = *(unsigned char *)a; return t1; }
-int FUN_089b767e(int a) { int t1 = *(int *)(a + 12); return t1; }
 int FUN_089b7834(int a) { return (a + 28); }
 void FUN_089b7848(int a) { *(int *)a = 158437908; }
 void FUN_089b7860(int a) { *(int *)a = 158437908; }
@@ -3345,8 +2774,6 @@ void FUN_089c02f0() {  }
 void FUN_089c18d0(int a) { *(signed char *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_089c3468() {  }
 int FUN_089c5d44() { return 164662340; }
-int FUN_089c5d58() { return 180; }
-int FUN_089c5d6a() { return 180; }
 void FUN_089c85d4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_089c8cdc(int a) { *(int *)a = 158455932; }
 void FUN_089c9c64(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
@@ -3355,16 +2782,12 @@ void FUN_089ca3c8(int a) { *(int *)a = 161682320; }
 void FUN_089ca6f4(int a) { *(int *)a = 158456876; }
 void FUN_089d0848(int a) { *(int *)a = 158458564; }
 int FUN_089d0898(int a) { return (a + 32); }
-int FUN_089d5fa8(int a, int b) { *(int *)a = b; return a; }
-int FUN_089d5fba(int a) { int t1 = *(int *)a; return t1; }
 void FUN_089d7594(int a) { *(int *)a = 158478772; }
 void FUN_089d76ec() {  }
 void FUN_089d9e6c(int a) { *(int *)(a + 40) = 1; }
 int FUN_089d9f2a(int a) { int t1 = *(int *)(a + 36); unsigned char t2 = *(unsigned char *)(t1 + 4); return t2; }
 int FUN_089d9f40(int a) { int t1 = *(int *)(a + 36); unsigned char t2 = *(unsigned char *)(t1 + 5); return t2; }
 void FUN_089db47c(int a) { *(int *)a = 158482848; }
-int FUN_089db556(int a) { int t1 = *(int *)(a + 36); unsigned char t2 = *(unsigned char *)(t1 + 4); return t2; }
-int FUN_089db56c(int a) { int t1 = *(int *)(a + 36); unsigned char t2 = *(unsigned char *)(t1 + 5); return t2; }
 int FUN_089dfa38(int a) { return (a + 32); }
 void FUN_089e3544() {  }
 void FUN_089e3ab0() {  }
@@ -3380,7 +2803,6 @@ void FUN_089ed5b0(int a) { *(int *)a = 158497988; *(int *)(a + 4) = 0; }
 void FUN_089eeb08(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_089ef934() {  }
 void FUN_089efbe4() {  }
-int FUN_08c57118(int a) { return (a + 12); }
 int FUN_08c57b9c() { return 164669316; }
 int FUN_08c57d64(int a) { int t1 = *(int *)(a + 12); int t2 = *(int *)(t1 + 8); return (t2 + 1); }
 int FUN_08c58ea2() { return 3; }
@@ -3432,7 +2854,6 @@ void FUN_08c7717c() {  }
 void FUN_08c78064(int a) { *(int *)a = 159408932; *(int *)(a + 16) = 0; *(int *)(a + 12) = 0; *(int *)(a + 28) = 0; }
 void FUN_08c78bfc(int a, int b) { *(int *)a = 1; *(int *)(a + 4) = b; }
 void FUN_08c7a850(int a) { *(int *)a = 161842116; }
-int FUN_08c7aa4c(int a) { int t1 = *(int *)a; int t2 = *(int *)(t1 + 4); return t2; }
 void FUN_08c7ae24() {  }
 int FUN_08c7bdd4(int a, int b) { return b; }
 int FUN_08c7bde4(int a, int b) { return (b + 4); }
@@ -3467,11 +2888,7 @@ void FUN_08c82870() {  }
 void FUN_08c82b58() {  }
 void FUN_08c83900(int a) { *(int *)a = 159419824; }
 void FUN_08c83918(int a) { *(int *)a = 159419824; }
-void FUN_08c83986(int a, int b, int c, int d) { *(int *)(a + 32) = 8; *(int *)(a + 20) = b; *(int *)(a + 24) = c; *(int *)(a + 28) = d; }
 void FUN_08cfa254(int a) { *(short *)a = -1; *(int *)(a + 4) = 0; }
-void FUN_08cfb624(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
-void FUN_08cfb63c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
-void FUN_08cfb664(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 int FUN_08d01928(int a) { int t1 = *(int *)(a + 1800); return t1; }
 int FUN_08d0193c(int a) { int t1 = *(int *)(a + 1768); return t1; }
 int FUN_08d03bc0(int a) { unsigned short t1 = *(unsigned short *)(a + 46); return t1; }
@@ -3483,15 +2900,12 @@ void FUN_08d05044() {  }
 void FUN_08d055b6(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_08d06758(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08d0676c(int a) { *(int *)a = 2147483647; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
-int FUN_08d0687e(int a) { int t1 = *(int *)(a + 16); return t1; }
-int FUN_08d0829c(int a) { int t1 = *(int *)((a + 64) + 4); return t1; }
 void FUN_08d0b504(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08d0b56a(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08d0d4ca(int a, int b) { *(int *)a = b; }
 int FUN_08d0d4dc() { return 164678276; }
 void FUN_08d0e2bc(int a, int b, int c) { short t1 = *(short *)b; *(short *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_08d0e424(int a) { *(short *)a = 0; *(int *)(a + 4) = 0; }
-int FUN_08d0f2ae(int a) { int t1 = *(int *)(a + 28); return t1; }
 void FUN_08d0f59c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 int FUN_08d11306(int a) { int t1 = *(int *)(a + 4); return t1; }
 void FUN_08d1133c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
@@ -3520,7 +2934,6 @@ void FUN_08d2c070() {  }
 void FUN_08d2d02c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_08d2e414(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08d2f8f0(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = 0; *(int *)(a + 8) = c; }
-int FUN_08d30c90(int a) { return (a + 16); }
 void FUN_08d30d24(int a) { *(signed char *)(a + 16) = -18; *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 20) = -16777216; }
 void FUN_08d30f68(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08d30f92(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
@@ -3532,13 +2945,11 @@ int FUN_08d31848(int a) { return (a + 4); }
 void FUN_08d33668(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_08d336b8(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08d33c64(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
-int FUN_08d33c9a(int a) { return a; }
 int FUN_08d33d54(int a) { int t1 = *(int *)(a + 40632); return t1; }
 int FUN_08d34368(int a, int b) { *(int *)(a + 40188) = b; return 40188; }
 void FUN_08d35c90() {  }
 void FUN_08d36008(int a) { *(int *)a = 159594912; }
 void FUN_08d373ec(int a) { *(int *)a = 159594912; }
-int FUN_08d3c78a(int a) { int t1 = *(int *)(a + 24); return t1; }
 void FUN_08d4028c() {  }
 void FUN_08d4ffa8(int a, int b, int c, int d) { *(int *)b = 0; *(int *)c = 0; *(int *)d = 0; }
 void FUN_08d57978(int a) { *(short *)a = 0; *(int *)(a + 4) = 0; }
@@ -3546,7 +2957,6 @@ void FUN_08d5ba08(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int
 void FUN_08d5bdcc(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08d5c088() {  }
 void FUN_08d5c188() {  }
-int FUN_08d5d178(int a) { return (a + 40); }
 void FUN_08d5d298(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; *(int *)(a + 24) = c; }
 void FUN_08d5ddd0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08d5de98(int a, int b, int c, int d) { *(int *)a = 159627940; *(int *)(a + 4) = b; *(int *)(a + 8) = c; *(signed char *)(a + 12) = d; }
@@ -3558,13 +2968,10 @@ void FUN_08d5e2b4(int a) { *(int *)(a + 4) = 0; *(int *)a = 0; }
 void FUN_08d5f8e0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_08d5fe64() {  }
 void FUN_08d60c8c(int a, int b) { int t1 = *(int *)((a + 124) + 8); *(int *)b = t1; }
-int FUN_08d6177c(int a) { return (a + 12); }
 void FUN_08d6246c(int a, int b, int c) { *(int *)(a + 4) = b; *(int *)(a + 8) = c; *(int *)a = 0; }
 void FUN_08d62482(int a, int b, int c) { *(int *)(a + 4) = b; *(int *)(a + 8) = c; *(int *)a = 0; }
 void FUN_08d62498(int a) { *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)a = 1; }
 void FUN_08d624b0(int a) { *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)a = 1; }
-void FUN_08d64d64(int a, int b) { *(int *)b = 0; *(int *)(b + 4) = 0; }
-int FUN_08d65dd0(int a) { int t1 = *(int *)((a + 64) + 0); return t1; }
 void FUN_08d6633c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08d66366(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 void FUN_08d663f4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
@@ -3577,16 +2984,12 @@ void FUN_08d66f70(int a, int b, int c, int d) { *(int *)a = b; *(int *)(a + 4) =
 void FUN_08d671d4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
 void FUN_08d672ac(int a) { *(short *)a = 0; *(short *)(a + 2) = 0; }
 int FUN_08d6882c(int a) { short t1 = *(short *)(a + 16); return t1; }
-int FUN_08d6889c(int a) { int t1 = *(int *)(a + 12); int t2 = *(int *)(t1 + 36); return t2; }
 int FUN_08d72e2c(int a) { int t1 = *(int *)((a + 124) + 28); return t1; }
 void FUN_08d73384() {  }
-void FUN_08d7b97c(int a, int b) { *(int *)a = b; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
-int FUN_08d7b9d2(int a) { int t1 = *(int *)(a + 8); return t1; }
 void FUN_08d7b9e4(int a) { *(int *)a = 159652832; }
 void FUN_08d7b9fc(int a) { *(int *)a = 159652832; }
 void FUN_08d7ba14(int a) { *(int *)a = 159652832; }
 void FUN_08d847c8() {  }
-void FUN_08d848f8() {  }
 void FUN_08d84bcc() {  }
 void FUN_08d85de0(int a) { *(int *)a = 159667188; }
 void FUN_08d85df8(int a) { *(int *)a = 159667188; }
@@ -3597,13 +3000,10 @@ void FUN_08d86294(int a) { *(int *)a = 159667500; *(int *)(a + 4) = 0; *(int *)(
 void FUN_08d8632c(int a, int b) { *(int *)a = 159667552; *(int *)(a + 12) = b; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 void FUN_08d88174(int a) { *(int *)(a + 8) = 161682320; }
 int FUN_08d8d41c(int a) { int t1 = *(int *)(a + 452); return t1; }
-int FUN_08d8d430(int a) { int t1 = *(int *)((a + 64) + 4); return t1; }
 int FUN_08d8ddb8(int a) { int t1 = *(int *)(a + 420); return t1; }
 int FUN_08d8ddcc(int a, int b) { *(int *)(a + 420) = b; return 420; }
 int FUN_08d8e378(int a) { int t1 = *(int *)((a + 64) + 12); return t1; }
-void FUN_08d8e38a(int a, int b) { *(int *)((a + 64) + 12) = b; }
 void FUN_08d90d30() {  }
-void FUN_08d91af4(int a, int b) { *(signed char *)(a + 24) = b; }
 void FUN_08d96708() {  }
 void FUN_08d9795c() {  }
 void FUN_08d9cdd8() {  }
@@ -3612,15 +3012,12 @@ void FUN_08da19d6(int a) { int t1 = *(int *)((a + 64) + 20); *(int *)((a + 64) +
 int FUN_08da24f8(int a) { int t1 = *(int *)(a + 216); return t1; }
 int FUN_08da250c(int a, int b) { *(int *)(a + 216) = b; return 216; }
 int FUN_08da2c54(int a) { int t1 = *(int *)((a + 64) + 0); return t1; }
-void FUN_08da2c66(int a, int b) { *(int *)(a + 64) = b; }
 int FUN_08da2c78(int a) { return (a + 48); }
 int FUN_08da32c8(int a) { return (a + 48); }
 int FUN_08da3834(int a) { return (a + 48); }
 int FUN_08da3d7c(int a) { int t1 = *(int *)((a + 64) + 36); return t1; }
-void FUN_08da3d9e(int a, int b) { *(int *)((a + 64) + 36) = b; }
 int FUN_08da3db0(int a) { return (a + 60); }
 int FUN_08da4380(int a) { int t1 = *(int *)((a + 64) + 12); return t1; }
-void FUN_08da4392(int a, int b) { *(int *)((a + 64) + 12) = b; }
 void FUN_08da4fe4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_08da5d1c(int a) { *(int *)a = 159701364; }
 void FUN_08da5d34(int a) { *(int *)a = 159701364; }
@@ -3631,7 +3028,6 @@ int FUN_08dabe5c(int a) { return (4800 + a); }
 void FUN_08dad384(int a) { *(int *)a = 159707592; }
 void FUN_08dad39c(int a) { *(int *)a = 159707592; }
 void FUN_08dad3b4(int a) { *(int *)a = 159707592; }
-void FUN_08dad3e8(int a, int b) { *(int *)((a + 64) + 12) = b; }
 int FUN_08dad3fa(int a, int b) { *(int *)a = b; return b; }
 int FUN_08dad40c(int a, int b) { *(int *)a = b; return b; }
 void FUN_08dad472(int a, int b, int c, int d, int s0, int s1) { *(int *)((a + 64) + 24) = b; *(int *)((a + 64) + 28) = c; *(int *)((a + 64) + 32) = d; *(int *)((a + 64) + 20) = s0; *(int *)(a + 8) = s1; }
@@ -3639,33 +3035,6 @@ void FUN_08dad502(int a, int b, int c, int d, int s0, int s1) { *(int *)(a + 64)
 void FUN_08dad6e2(int a, int b, int c, int d, int s0, int s1) { *(int *)((a + 64) + 4) = b; *(int *)((a + 64) + 8) = c; *(int *)((a + 64) + 12) = d; *(int *)((a + 64) + 0) = s0; *(int *)(a + 8) = s1; }
 int FUN_08dad772(int a, int b) { *(int *)a = b; return b; }
 int FUN_08dad784(int a, int b) { *(int *)a = b; return b; }
-void FUN_08dad796(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad7a8(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad7ba(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad7cc(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad7de(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad7f0(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad802(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad814(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad826(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad838(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad84a(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad85c(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad86e(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad880(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad892(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad8a4(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad8b6(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad8c8(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad8da(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad8ec(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad8fe(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad910(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad922(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad934(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad946(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-void FUN_08dad958(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-int FUN_08dada0c(int a) { return (a + 36); }
 void FUN_08dae6fc(int a) { *(int *)a = 159707712; }
 void FUN_08dae784(int a) { *(int *)a = 159707712; }
 void FUN_08daeda0(int a) { *(int *)a = 159708092; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
@@ -3729,19 +3098,15 @@ void FUN_08decedc(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 void FUN_08def10c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_08def4d4(int a, int b) { int t1 = *(int *)b; *(int *)a = t1; }
 void FUN_08defd54(int a) { *(int *)a = 32767; }
-void FUN_08df0924(int a) { *(int *)(a + 20) = 0; *(int *)(a + 28) = 0; }
 void FUN_08df0cd0(int a, int b) { *(int *)a = 159752324; *(int *)(a + 4) = b; *(int *)(a + 8) = 0; }
 extern char R_s_0985a67c[] __asm__("s_0985a67c"); int FUN_08df175c() { return (int)R_s_0985a67c; }
 extern char R_s_0985a700[] __asm__("s_0985a700"); int FUN_08df1fc0() { return (int)R_s_0985a700; }
 void FUN_08df274c(int a, int b) { int t1 = *(int *)b; *(int *)a = t1; }
 extern char R_d_09a5b150[] __asm__("d_09a5b150"); int FUN_08df2c44() { unsigned char t1 = *(unsigned char *)(int)R_d_09a5b150; return t1; }
-void FUN_08df2d54(int a, int b) { *(int *)((a + 64) + 28) = b; }
-void FUN_08df2fa0(int a, int b) { *(int *)((a + 124) + 60) = b; }
 void FUN_08df57c8(int a, int b) { *(int *)a = 7; int t1 = *(int *)b; int t2 = *(int *)(b + 4); *(int *)(a + 4) = t1; *(int *)(a + 8) = t2; }
 void FUN_08df5c04(int a, int b) { *(int *)a = 159759772; *(short *)(a + 4) = b; }
 void FUN_08df5c20(int a) { *(int *)a = 159759772; }
 int FUN_08df5c54(int a) { unsigned short t1 = *(unsigned short *)(a + 4); return t1; }
-int FUN_08df5e98(int a) { unsigned short t1 = *(unsigned short *)(a + 8); return t1; }
 void FUN_08df6000(int a) { *(int *)a = 159760044; }
 void FUN_08df6018(int a) { *(int *)a = 159760044; }
 extern char R_s_0985bfd0[] __asm__("s_0985bfd0"); int FUN_08df6600() { return (int)R_s_0985bfd0; }
@@ -3820,11 +3185,8 @@ void FUN_08e3b6a0(int a) { *(int *)a = 159817340; }
 void FUN_08e3c004(int a) { *(int *)a = 159817528; }
 void FUN_08e3d170(int a) { *(int *)a = 159817720; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 void FUN_08e3d18c(int a) { *(int *)a = 159817720; }
-int FUN_08e3d718(int a) { unsigned char t1 = *(unsigned char *)(a + 4); return t1; }
 void FUN_08e3ddb4(int a) { *(int *)a = 159817964; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 void FUN_08e3ddd0(int a) { *(int *)a = 159817964; }
-void FUN_08e3de04(int a) { *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
-void FUN_08e3e0bc(int a) { *(int *)(a + 12) = 0; }
 int FUN_08e3f754() { return 159821480; }
 void FUN_08e3fe94() {  }
 void FUN_08e401d8() {  }
@@ -3849,7 +3211,6 @@ void FUN_08e4af70(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08e4afa0() {  }
 void FUN_08e4c2ac(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_08e4dae0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
-int FUN_08e59d2c(int a) { return (a + 8); }
 void FUN_08e59ee8(int a) { *(short *)(a + 2) = 0; *(signed char *)((a + 2) + 2) = 0; *(signed char *)(((a + 2) + 2) + 1) = 0; *(short *)a = 0; *(short *)((((a + 2) + 2) + 1) + 1) = 0; *(int *)(a + 8) = 0; *(signed char *)(a + 12) = 0; }
 void FUN_08e5a194(int a) { int t1 = *(int *)(a + 8); int t2 = *(int *)(t1 + 4); *(int *)(a + 8) = t2; }
 void FUN_08e5a760(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
@@ -3859,20 +3220,15 @@ void FUN_08e5b1d8(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 void FUN_08e5b2ac(int a, int b) { *(int *)a = b; *(int *)(a + 4) = 161682320; }
 void FUN_08e5b7b8() {  }
 void FUN_08e5b94c(int a) { *(int *)a = 159831732; }
-int FUN_08e5baf4(int a) { return (a + 4); }
 void FUN_08e5ccec() {  }
 int FUN_08e5cfd0(int a, int b) { return b; }
 int FUN_08e5d92c(int a, int b) { return b; }
 void FUN_08e5da00(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; *(int *)(a + 24) = 0; }
 int FUN_08e5db66(int a) { return a; }
-int FUN_08e5dbd4(int a) { int t1 = *(int *)((a + 64) + 4); return t1; }
 int FUN_08e5dbe6(int a) { int t1 = *(int *)(a + 28); return t1; }
 void FUN_08e5dc9c(int a, int b) { *(int *)a = (b + 56); *(int *)(a + 4) = 0; }
 void FUN_08e5dd2c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
-int FUN_08e5dd52(int a) { int t1 = *(int *)(a + 8); return t1; }
 void FUN_08e5dfb2(int a, int b) { *(int *)a = b; }
-int FUN_08e5e430(int a) { int t1 = *(int *)(a + 4); int t2 = *(int *)t1; return t2; }
-int FUN_08e5e480(int a) { return (a + 72); }
 void FUN_08e5ebd0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 void FUN_08e5ebe6(int a, int b, int c, int d) { *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 8) = d; }
 void FUN_08e5ebfa(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
@@ -3889,11 +3245,8 @@ void FUN_08e62f08(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 void FUN_08e6552c(int a, int b) { *(int *)a = b; *(int *)(a + 4) = b; }
 int FUN_08e6556c(int a) { int t1 = *(int *)(a + 4); return (t1 + 100); }
 void FUN_08e6557e(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
-int FUN_08e65596(int a) { int t1 = *(int *)(a + 8); return t1; }
 void FUN_08e65644(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_08e656b8(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
-int FUN_08e6573c(int a) { int t1 = *(int *)(a + 24); int t2 = *(int *)t1; return t2; }
-int FUN_08e6574e(int a) { int t1 = *(int *)(a + 24); int t2 = *(int *)(t1 + 4); return t2; }
 void FUN_08e663f8(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 extern char R_d_09d115a4[] __asm__("d_09d115a4"); int FUN_08e666ec() { int t1 = *(int *)(int)R_d_09d115a4; return t1; }
 void FUN_08e669a0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
@@ -3934,16 +3287,13 @@ int FUN_08e74bac() { return 164698012; }
 int FUN_08e74f98() { return 164698016; }
 int FUN_08e753cc() { return 164698020; }
 int FUN_08e75748() { return 164698024; }
-void FUN_08e75bcc(int a) { *(int *)(a + 28) = 0; *(int *)(a + 32) = 0; }
 void FUN_08e7637c(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-int FUN_08e7638e(int a) { int t1 = *(int *)a; return t1; }
 void FUN_08e76a04(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08e772c0(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_08e77314(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08e77b10() {  }
 void FUN_08e77bd8(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08e77f90(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
-void FUN_08e78828(int a) { *(int *)(a + 16) = 0; }
 void FUN_08e7892c(int a, int b, int c) { *(int *)(a + 4) = b; *(int *)a = 159838472; *(int *)(a + 8) = c; }
 void FUN_08e78948() {  }
 void FUN_08e78958(int a) { *(int *)a = 159838472; }
@@ -3957,8 +3307,6 @@ int FUN_08e78d9e(int a) { int t1 = *(int *)(a + 4); unsigned char t2 = *(unsigne
 int FUN_08e78db4(int a) { int t1 = *(int *)(a + 4); unsigned char t2 = *(unsigned char *)(t1 + 18); return t2; }
 int FUN_08e78dca(int a) { int t1 = *(int *)(a + 4); unsigned char t2 = *(unsigned char *)(t1 + 19); return t2; }
 int FUN_08e79008(int a) { int t1 = *(int *)(a + 4); unsigned char t2 = *(unsigned char *)(t1 + 4); return t2; }
-int FUN_08e79178(int a) { int t1 = *(int *)(a + 4); unsigned char t2 = *(unsigned char *)(t1 + 20); return t2; }
-int FUN_08e7918e(int a) { int t1 = *(int *)(a + 4); unsigned char t2 = *(unsigned char *)(t1 + 21); return t2; }
 void FUN_08e791a4(int a) { *(int *)161854044 = a; }
 void FUN_08e791bc(int a) { *(int *)161854040 = a; }
 extern char R_s_0986f458[] __asm__("s_0986f458"); int FUN_08e7be1c() { return (int)R_s_0986f458; }
@@ -3977,7 +3325,6 @@ void FUN_08e7e8c0(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = -1; *(
 int FUN_08e80710() { return 164698596; }
 void FUN_08e807cc() {  }
 extern char R_s_09874ab4[] __asm__("s_09874ab4"); int FUN_08e820d4() { return (int)R_s_09874ab4; }
-int FUN_08e82d30(int a) { int t1 = *(int *)((a + 64) + 36); return t1; }
 void FUN_08e83748(int a, int b) { *(int *)(a + 4) = b; *(int *)a = 159862644; }
 void FUN_08e83760(int a) { *(int *)a = 159862644; *(int *)(a + 4) = 0; }
 void FUN_08e837b8() {  }
@@ -3991,7 +3338,6 @@ void FUN_08e8c478(int a) { *(int *)a = 159872220; }
 void FUN_08e8c560(int a) { *(int *)a = 159872188; }
 void FUN_08e8c5b8(int a) { *(int *)a = 159872204; }
 void FUN_08e8cbe8() {  }
-void FUN_08e8d7c4(int a, int b) { *(int *)b = 0; *(int *)(b + 4) = 0; *(int *)(b + 8) = 0; *(int *)(b + 20) = 0; *(int *)(b + 32) = 0; *(int *)(b + 24) = 0; *(int *)(b + 28) = 0; *(int *)(b + 12) = 0; *(int *)(b + 16) = 0; *(int *)(b + 40) = -1; *(int *)(b + 36) = 0; }
 int FUN_08e8e4f8(int a) { int t1 = *(int *)(a + 12); int t2 = *(int *)(t1 + 8); return t2; }
 void FUN_08e8e50a(int a, int b) { int t1 = *(int *)(a + 12); *(int *)(t1 + 8) = b; }
 void FUN_08e8ea58(int a) { *(int *)a = 159877076; }
@@ -4004,7 +3350,6 @@ void FUN_08e910ac(int a) { *(int *)a = 159882496; *(int *)(a + 4) = -1; *(int *)
 void FUN_08e913c4(int a) { *(int *)a = 96; *(int *)(a + 4) = 2; }
 void FUN_08e91458(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 int FUN_08e9167c() { return 159883060; }
-void FUN_08e916a2(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; *(signed char *)(a + 20) = 0; }
 int FUN_08e93f58(int a) { int t1 = *(int *)(a + 10396); return t1; }
 void FUN_08e94b40(int a) { *(int *)a = 159888640; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
 void FUN_08e94d08(int a) { *(int *)a = 159888640; }
@@ -4014,7 +3359,6 @@ int FUN_08e99dcc() { return 159897612; }
 void FUN_08e9b34c() {  }
 void FUN_08e9c7fc() {  }
 void FUN_08e9cbc0(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
-int FUN_08e9cd90(int a) { unsigned short t1 = *(unsigned short *)(a + 12); return t1; }
 void FUN_08e9cdc8() {  }
 void FUN_08e9d26c(int a, int b, int c) { *(short *)a = c; *(int *)(a + 4) = b; }
 void FUN_08e9e0d0(int a) { *(int *)a = 159903436; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
@@ -4022,7 +3366,6 @@ void FUN_08e9e0ec(int a) { *(int *)a = 159903436; *(int *)(a + 4) = 0; *(int *)(
 void FUN_08e9e108(int a, int b, int c) { *(int *)(a + 4) = c; *(int *)a = 159903436; *(int *)(a + 8) = b; }
 void FUN_08e9e124(int a) { *(int *)a = 159903436; *(int *)(a + 8) = 0; *(int *)(a + 4) = 0; }
 void FUN_08e9e19c(int a, int b, int c) { *(int *)(a + 8) = b; *(int *)(a + 4) = c; }
-int FUN_08e9e1d2(int a) { int t1 = *(int *)(a + 4); return t1; }
 int FUN_08e9e2e4(int a) { int t1 = *(int *)(a + 500); return t1; }
 int FUN_08e9e338(int a) { int t1 = *(int *)(a + 484); return t1; }
 void FUN_08e9e928(int a, int b, int c) { *(int *)(a + 4) = b; *(int *)a = 159903504; *(int *)(a + 8) = c; }
@@ -4083,7 +3426,6 @@ extern char R_s_0989e7d8[] __asm__("s_0989e7d8"); int FUN_08ecad74() { return (i
 extern char R_s_0989e7ec[] __asm__("s_0989e7ec"); int FUN_08ecad88() { return (int)R_s_0989e7ec; }
 int FUN_08ecb9ec(int a, int b) { *(int *)a = b; return 0; }
 void FUN_08ecbf60() {  }
-int FUN_08ecc0c8(int a) { int t1 = *(int *)(a + 16); int t2 = *(int *)(t1 + 4); return t2; }
 int FUN_08ecd5f0(int a) { int t1 = *(int *)a; unsigned short t2 = *(unsigned short *)(t1 + 144); return t2; }
 int FUN_08ecd608(int a) { int t1 = *(int *)a; int t2 = *(int *)(t1 + 16); return t2; }
 int FUN_08ecda28(int a) { short t1 = *(short *)(a + 8); return t1; }
@@ -4100,23 +3442,18 @@ void FUN_08ed7124(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; *(i
 void FUN_08ed713a(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 8) = 1; }
 void FUN_08ed7150() {  }
 void FUN_08edcf18(int a, int b, int c) { *(int *)(a + 4) = c; *(int *)a = b; }
-int FUN_08ede53c(int a) { return (5696 + a); }
 int FUN_08ede550(int a) { int t1 = *(int *)(a + 5788); return t1; }
 int FUN_08edf334(int a) { return (5776 + a); }
 int FUN_08edf348(int a) { int t1 = *(int *)(a + 6240); return t1; }
 int FUN_08edf35c(int a) { int t1 = *(int *)(a + 6244); return t1; }
 void FUN_08edf5cc(int a) { *(int *)a = 160526700; }
-int FUN_08ee0cb0(int a) { return (5796 + a); }
 int FUN_08ee0cc4(int a) { int t1 = *(int *)(a + 6228); return t1; }
 int FUN_08ee0cd8(int a) { int t1 = *(int *)(a + 6236); return t1; }
 int FUN_08ee0cec(int a) { unsigned short t1 = *(unsigned short *)(a + 6248); return t1; }
 void FUN_08ee0df8() {  }
 void FUN_08ee211a(int a) { *(short *)a = 0; }
-void FUN_08ee212c(int a) { *(short *)a = -1; }
 void FUN_08ee22d8(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 int FUN_08ee24a8(int a) { int t1 = *(int *)(a + 13560); return t1; }
-void FUN_08ee2870(int a) { *(int *)((a + 64) + 16) = 0; *(int *)((a + 64) + 20) = 32768; *(int *)((a + 64) + 24) = 32768; *(int *)((a + 64) + 28) = 0; }
-int FUN_08ee39d8(int a) { signed char t1 = *(signed char *)(a + 4); return t1; }
 int FUN_08ee3bc8(int a) { int t1 = *(int *)(a + 5792); return t1; }
 void FUN_08ee60c6(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08ee615c() {  }
@@ -4128,8 +3465,6 @@ extern char R_s_09917cc8[] __asm__("s_09917cc8"); int FUN_08ee9330() { return (i
 void FUN_08ee9868(int a) { *(int *)a = 160529844; }
 void FUN_08ee9880(int a) { *(int *)a = 160529920; }
 void FUN_08ee9af8(int a, int b) { *(int *)(a + 4) = b; *(int *)a = 160529776; }
-int FUN_08ee9b48(int a) { return (a + 80); }
-int FUN_08ee9cea(int a) { short t1 = *(short *)(a + 48); return t1; }
 void FUN_08eea7b4(int a) { *(int *)a = 160529844; }
 void FUN_08eea7e8(int a) { *(int *)a = 160529920; }
 int FUN_08eea91c() { return 164816352; }
@@ -4138,7 +3473,6 @@ void FUN_08eeacb4(int a) { *(int *)a = 160530028; }
 void FUN_08eead78(int a) { *(int *)a = 160529960; }
 void FUN_08eeae10(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 300; *(int *)(a + 12) = 120; *(int *)(a + 16) = 500; *(int *)(a + 20) = 150; *(short *)(a + 24) = 10; }
 void FUN_08eeb49c(int a) { *(int *)a = 160530284; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
-void FUN_08eee304(int a) { *(int *)(a + 8) = 0; }
 void FUN_08eeebd8(int a) { *(int *)a = 160531672; *(int *)(a + 4) = 0; }
 void FUN_08eef348(int a, int b) { *(int *)b = 0; }
 void FUN_08eef414(int a, int b) { *(int *)a = 3; int t1 = *(int *)b; *(int *)(a + 4) = t1; }
@@ -4162,7 +3496,6 @@ void FUN_08ef0bc0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08ef0bd4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08ef0be8(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 int FUN_08ef0d78() { return 434668; }
-int FUN_08ef29d4(int a) { int t1 = *(int *)((a + 124) + 8); return t1; }
 void FUN_08ef5c90() { *(int *)161857592 = 0; }
 void FUN_08ef5ee8() { *(int *)161857588 = 0; }
 int FUN_08ef63f8() { int t1 = *(int *)164816372; return (t1 + 434644); }
@@ -4173,7 +3506,6 @@ extern char R_s_0991bbd0[] __asm__("s_0991bbd0"); int FUN_08efbf0c() { return (i
 extern char R_s_0991bbe0[] __asm__("s_0991bbe0"); int FUN_08efbf20() { return (int)R_s_0991bbe0; }
 int FUN_08efbf82() { return 0; }
 int FUN_08efbfec(int a) { int t1 = *(int *)(a + 3200); return t1; }
-int FUN_08efc000(int a) { return (1100 + a); }
 int FUN_08efc71c(int a) { int t1 = *(int *)(a + 5260); return t1; }
 void FUN_08efc76c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08efcea8(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
@@ -4205,7 +3537,6 @@ int FUN_08f068f0() { return 164916132; }
 int FUN_08f06938(int a) { unsigned short t1 = *(unsigned short *)(a + 1280); return t1; }
 int FUN_08f0694e(int a) { unsigned short t1 = *(unsigned short *)(a + 1596); return t1; }
 void FUN_08f06afc(int a) { *(int *)a = 160553164; }
-int FUN_08f07156(int a) { signed char t1 = *(signed char *)(a + 40); return t1; }
 void FUN_08f07178(int a, int b, int c, int d) { *(short *)(a + 4) = c; *(short *)((a + 4) + 2) = d; *(int *)a = b; *(int *)(a + 8) = 0; }
 int FUN_08f07196(int a) { int t1 = *(int *)(a + 9344); return t1; }
 void FUN_08f071aa(int a, int b, int c) { *(int *)(a + 8) = b; *(int *)(a + 4) = c; }
@@ -4216,27 +3547,20 @@ int FUN_08f09c70(int a) { int t1 = *(int *)(a + 1204); return t1; }
 int FUN_08f09cc8(int a) { int t1 = *(int *)(a + 1184); return t1; }
 void FUN_08f09d8a(int a) { *(int *)a = 0; *(int *)(a + 8) = -1; }
 void FUN_08f09f38(int a) { *(int *)a = 160555784; }
-void FUN_08f0a3a0(int a) { *(int *)(a + 36) = 0; }
 void FUN_08f0ae04(int a) { *(int *)a = 160555784; }
 void FUN_08f0b030(int a) { *(int *)a = 160555784; }
-int FUN_08f0ba94(int a) { return (1188 + a); }
-int FUN_08f0bac8(int a) { return (a + 48); }
 extern char R_s_0991e684[] __asm__("s_0991e684"); int FUN_08f0c674() { return (int)R_s_0991e684; }
 extern char R_s_0991e694[] __asm__("s_0991e694"); int FUN_08f0c688() { return (int)R_s_0991e694; }
 void FUN_08f0d868(int a) { *(int *)a = 160557396; }
 void FUN_08f0d880(int a) { *(int *)a = 160557396; }
 void FUN_08f0d898(int a) { *(int *)a = 160557396; }
 void FUN_08f0d8ec() {  }
-void FUN_08f0d928(int a) { *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_08f0dd64() {  }
 void FUN_08f0e550(int a) { *(int *)a = 160557876; }
 void FUN_08f0e568(int a) { *(int *)a = 160557876; }
-void FUN_08f0e59c(int a) { *(int *)(a + 4) = 1; }
 void FUN_08f0ec08(int a, int b) { *(int *)a = b; *(int *)(a + 4) = 36; *(int *)(a + 8) = 36; }
 void FUN_08f0ec1e(int a, int b) { *(int *)a = b; }
-int FUN_08f100c0(int a) { return (1124 + a); }
 void FUN_08f100e8(int a) { *(int *)a = 160558336; }
-void FUN_08f1011c(int a) { *(int *)a = 1; }
 int FUN_08f103e6(int a) { int t1 = *(int *)a; return t1; }
 int FUN_08f115c0(int a, int b) { return b; }
 void FUN_08f12cd4(int a) { *(int *)a = 0; }
@@ -4245,7 +3569,6 @@ void FUN_08f147da(int a) { *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a
 void FUN_08f16ec0(int a) { *(int *)a = 160563504; }
 void FUN_08f16ed8(int a) { *(int *)a = 160563504; }
 void FUN_08f16ef0(int a) { *(int *)a = 160563504; }
-int FUN_08f16fd8(int a) { unsigned short t1 = *(unsigned short *)(a + 10); return t1; }
 void FUN_08f1700c(int a) { *(int *)a = 160563408; }
 void FUN_08f17024(int a) { *(int *)a = 160563408; }
 void FUN_08f1703c(int a) { *(int *)a = 160563408; }
@@ -4257,7 +3580,6 @@ void FUN_08f1a848(int a, int b, int c) { *(int *)a = b; int t1 = *(int *)c; int 
 extern char R_d_09a5c170[] __asm__("d_09a5c170"); extern char R_d_09a5c174[] __asm__("d_09a5c174"); void FUN_08f1aa50(int a, int b) { *(int *)(int)R_d_09a5c174 = a; *(int *)(int)R_d_09a5c170 = b; }
 int FUN_08f1aa70(int a) { int t1 = *(int *)(a + 4456); return t1; }
 int FUN_08f1aa84(int a) { int t1 = *(int *)(a + 4452); return t1; }
-int FUN_08f1aad0(int a) { return (516 + a); }
 int FUN_08f1aae4(int a) { int t1 = *(int *)(a + 636); return t1; }
 void FUN_08f1b8b8(int a) { *(int *)a = 160566396; }
 void FUN_08f1b8d0(int a) { *(int *)a = 160566396; }
@@ -4265,23 +3587,17 @@ void FUN_08f1bcfc(int a) { *(int *)a = 160566324; }
 void FUN_08f1bd14(int a) { *(int *)a = 160566324; }
 void FUN_08f1bf24(int a) { *(int *)a = 160566396; }
 void FUN_08f1bf58(int a) { *(int *)a = 160566324; }
-int FUN_08f1c16a(int a) { short t1 = *(short *)(a + 8); return t1; }
 void FUN_08f1c19a(int a, int b) { *(int *)a = 0; *(int *)(a + 4) = b; *(int *)(a + 8) = 0; *(short *)(a + 12) = 0; }
 void FUN_08f1c1d0(int a) { *(int *)a = 160567072; }
-void FUN_08f1c2fc(int a) { *(int *)(a + 32) = 0; }
 void FUN_08f1c480(int a) { *(int *)a = 160567072; }
 void FUN_08f1c59c(int a) { *(int *)a = 160567072; }
 int FUN_08f1c62c(int a, int b) { *(int *)(a + 3176) = b; return 3176; }
-int FUN_08f1c6a0(int a) { int t1 = *(int *)((a + 64) + 28); return t1; }
-void FUN_08f1c6e6(int a, int b) { *(int *)((a + 64) + 28) = b; }
 int FUN_08f1c6f8(int a, int b) { *(int *)(a + 892) = b; return 892; }
-int FUN_08f1c70c(int a) { return (892 + a); }
 void FUN_08f1e4f0(int a) { *(int *)a = 160568688; }
 void FUN_08f1e508(int a) { *(int *)a = 160568688; }
 void FUN_08f1e5ec(int a, int b) { *(short *)a = b; *(short *)(a + 2) = 0; }
 int FUN_08f1e6f8(int a) { int t1 = *(int *)(a + 4480); return t1; }
 int FUN_08f1e70c(int a) { int t1 = *(int *)(a + 4484); return t1; }
-void FUN_08f1e740(int a, int b) { *(int *)((a + 64) + 56) = b; }
 void FUN_08f1f56c(int a) { *(int *)a = 160568844; }
 void FUN_08f2056c() {  }
 int FUN_08f206f8(int a) { int t1 = *(int *)(a + 1028); return t1; }
@@ -4300,54 +3616,29 @@ int FUN_08f23264(int a) { int t1 = *(int *)(a + 4216); return t1; }
 int FUN_08f2329e(int a) { int t1 = *(int *)(a + 4176); return t1; }
 int FUN_08f23978(int a) { *(int *)a = 0; *(int *)(a + 1804) = 0; return 1804; }
 void FUN_08f24b04() {  }
-int FUN_08f24fc8(int a) { return (140 + a); }
-int FUN_08f24ffc(int a) { return (4438 + a); }
-int FUN_08f25010(int a) { return (4558 + a); }
-int FUN_08f25038(int a) { unsigned short t1 = *(unsigned short *)(a + 12); return t1; }
-int FUN_08f25a4c(int a) { unsigned short t1 = *(unsigned short *)a; return t1; }
 void FUN_08f25a74(int a) { *(int *)161858200 = a; }
-int FUN_08f25c5e(int a) { int t1 = *(int *)(a + 16); return t1; }
-int FUN_08f264ac(int a) { unsigned short t1 = *(unsigned short *)(a + 2); return t1; }
-int FUN_08f2683a() { return 1; }
 void FUN_08f26dec(int a) { *(int *)a = 160574248; }
 void FUN_08f26e04(int a) { *(int *)a = 160574248; }
 void FUN_08f26e1c(int a) { *(int *)a = 160574248; }
-void FUN_08f27438(int a) { *(int *)((a + 64) + 4) = 1; }
-int FUN_08f27ed4(int a) { int t1 = *(int *)((a + 64) + 20); return t1; }
-int FUN_08f28194(int a) { int t1 = *(int *)((a + 64) + 32); return t1; }
 void FUN_08f28808(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
-void FUN_08f2881e(int a, int b) { *(int *)a = b; }
-void FUN_08f288f2(int a, int b) { *(int *)a = b; }
-void FUN_08f28a64(int a, int b) { int t1 = *(int *)b; *(int *)a = t1; }
 void FUN_08f2b774() { *(int *)161857912 = 0; }
 void FUN_08f2c3e0(int a) { *(int *)a = 160576252; }
 void FUN_08f2c3f8(int a) { *(int *)a = 160576252; }
 void FUN_08f2c410(int a) { *(int *)a = 160576252; }
 void FUN_08f2cffc(int a) { *(short *)a = 0; *(short *)(a + 2) = 0; }
 void FUN_08f2d012(int a, int b, int c) { *(short *)a = b; *(short *)(a + 2) = c; }
-int FUN_08f2d026(int a) { int t1 = *(int *)(a + 4); return t1; }
 void FUN_08f2d038(int a) { *(int *)161858212 = a; }
 void FUN_08f2d3cc(int a) { *(int *)a = 160576496; *(int *)(a + 4) = 3; }
 void FUN_08f2d3e8(int a) { *(int *)a = 160576496; }
 void FUN_08f2d400(int a) { *(int *)a = 160576496; }
-int FUN_08f2ede4(int a) { int t1 = *(int *)((a + 64) + 52); return t1; }
-int FUN_08f30414(int a) { unsigned short t1 = *(unsigned short *)(a + 20); return t1; }
 int FUN_08f321e8() { return 165046836; }
 void FUN_08f32738(int a, int b, int c) { *(int *)a = 0; *(int *)(a + 4) = b; *(int *)(a + 8) = 0; *(int *)(a + 12) = c; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; *(short *)(a + 24) = 0; }
-int FUN_08f32a00(int a, int b) { short t1 = *(short *)(a + 24); *(short *)b = t1; int t2 = *(int *)(a + 20); return t2; }
-int FUN_08f32acc(int a) { int t1 = *(int *)((a + 64) + 48); return t1; }
-void FUN_08f32f3c(int a) { *(int *)(a + 28) = 0; }
 void FUN_08f3300a(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
-int FUN_08f33262(int a) { int t1 = *(int *)a; return t1; }
 void FUN_08f332a0(int a, int b, int c, int d) { *(int *)a = 0; *(int *)(a + 4) = b; *(int *)(a + 8) = 0; *(int *)(a + 12) = c; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; *(int *)(a + 24) = d; *(int *)(a + 28) = 0; *(int *)(a + 32) = 0; }
 int FUN_08f33588() { return 165059824; }
 int FUN_08f335d0() { return 165060048; }
-void FUN_08f35a18(int a) { *(int *)(a + 8) = 0; *(int *)(a + 4) = 0; }
-void FUN_08f35b0c(int a, int b) { *(short *)(a + 18) = b; }
 int FUN_08f35b1e(int a) { unsigned short t1 = *(unsigned short *)(a + 18); return t1; }
-int FUN_08f35ba8(int a) { int t1 = *(int *)((a + 64) + 44); return t1; }
 void FUN_08f35bd4(int a) { *(int *)a = 160581400; }
-void FUN_08f35c60(int a) { *(int *)(a + 8) = 0; }
 void FUN_08f35d04(int a, int b) { *(int *)(a + 12) = 1000; *(int *)(a + 4) = b; *(int *)(a + 8) = 0; }
 void FUN_08f370d0(int a) { *(int *)a = 160581400; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
 void FUN_08f3723c(int a) { *(int *)a = 160581400; }
@@ -4356,57 +3647,29 @@ void FUN_08f37284(int a) { *(int *)a = 160587732; *(int *)(a + 4) = 0; }
 void FUN_08f372a0() {  }
 int FUN_08f372b0() { return 827936; }
 void FUN_08f372d4(int a, int b, int c) { *(int *)(a + 4) = b; *(int *)(a + 8) = c; }
-void FUN_08f372fc(int a, int b) { *(int *)((a + 64) + 32) = b; }
-void FUN_08f3730e(int a, int b) { *(int *)((a + 64) + 44) = b; }
-void FUN_08f37efc(int a) { *(int *)(a + 4) = 0; }
 void FUN_08f38044(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_08f38058(int a, int b) { *(int *)(a + 4) = 10; *(int *)a = b; }
-void FUN_08f38084() {  }
 void FUN_08f38128(int a) { *(int *)a = -1; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
-void FUN_08f38140(int a) { *(int *)a = -1; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 void FUN_08f38158(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 8) = 1; }
-void FUN_08f3816e(int a, int b) { *(int *)(a + 4) = b; *(int *)a = b; *(int *)(a + 8) = 0; }
-void FUN_08f38276(int a, int b) { *(int *)((a + 64) + 12) = b; }
-void FUN_08f38288(int a, int b) { *(int *)((a + 64) + 16) = b; }
-int FUN_08f39424(int a) { unsigned short t1 = *(unsigned short *)(a + 16); return t1; }
 void FUN_08f39438(int a, int b) { *(int *)(a + 4) = 20; *(int *)a = b; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = -1; *(int *)(a + 20) = -1; *(int *)(a + 24) = 0; }
 void FUN_08f3aac0(int a, int b) { *(int *)((a + 64) + 12) = b; }
 void FUN_08f3aad2(int a, int b) { *(int *)((a + 64) + 16) = b; }
 void FUN_08f3aae4(int a) { int t1 = *(int *)((a + 64) + 8); *(int *)((a + 64) + 8) = (t1 + 1); }
-int FUN_08f3aafa(int a) { int t1 = *(int *)((a + 64) + 8); return t1; }
 void FUN_08f3ab7c(int a) { *(int *)a = 0; }
 int FUN_08f3abea(int a) { *(int *)(a + 192) = 0; return 192; }
-int FUN_08f3ac12(int a) { return (496 + a); }
-int FUN_08f3b99c(int a) { int t1 = *(int *)((a + 64) + 12); return t1; }
 void FUN_08f3b9be(int a, int b) { *(int *)a = b; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = -1; *(int *)(a + 20) = -1; *(int *)(a + 24) = 0; *(int *)(a + 28) = 0; }
-void FUN_08f3ca54(int a, int b) { *(int *)((a + 64) + 36) = b; }
-void FUN_08f3ca66(int a, int b) { *(int *)((a + 64) + 44) = b; }
-int FUN_08f3ca78(int a) { int t1 = *(int *)((a + 64) + 36); return t1; }
-int FUN_08f3ca8a(int a) { int t1 = *(int *)((a + 64) + 44); return t1; }
-int FUN_08f3cad6(int a) { unsigned char t1 = *(unsigned char *)(a + 12); return t1; }
-int FUN_08f3caea(int a) { int t1 = *(int *)(a + 24); return t1; }
 void FUN_08f3cb68(int a, int b) { *(int *)(a + 20) = (6452 + b); }
-int FUN_08f3d014(int a) { unsigned short t1 = *(unsigned short *)(a + 8); return t1; }
 int FUN_08f3d058(int a) { int t1 = *(int *)(a + 316); return t1; }
 int FUN_08f3d06c(int a, int b) { *(int *)(316 + a) = b; return b; }
 int FUN_08f3d084(int a) { int t1 = *(int *)(a + 320); return t1; }
-int FUN_08f3d102(int a) { short t1 = *(short *)(a + 26); return t1; }
-int FUN_08f3d114(int a) { unsigned char t1 = *(unsigned char *)(a + 28); return t1; }
 void FUN_08f3d128(int a) { *(int *)a = -1; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
-int FUN_08f3e00c(int a) { return (608 + a); }
 void FUN_08f3e310(int a) { *(int *)a = 160588076; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 int FUN_08f3e544() { return 827936; }
 void FUN_08f3e620(int a) { *(int *)a = 160588168; }
 void FUN_08f3e638(int a) { *(int *)a = 160588168; }
 void FUN_08f3e66c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
-int FUN_08f411f4(int a) { int t1 = *(int *)((a + 64) + 52); return t1; }
 void FUN_08f41f80(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
-int FUN_08f42510(int a) { int t1 = *(int *)((a + 64) + 16); return t1; }
 int FUN_08f42890(int a) { return (2412 + a); }
-void FUN_08f43dc8(int a, int b) { *(signed char *)(a + 104) = b; }
-void FUN_08f43dda(int a, int b) { *(signed char *)(a + 105) = b; }
-int FUN_08f43dec(int a) { int t1 = *(int *)((a + 64) + 48); return t1; }
-int FUN_08f44394(int a) { *(int *)(a + 8) = 7; return 7; }
 extern char R_s_099290d8[] __asm__("s_099290d8"); int FUN_08f456b4() { return (int)R_s_099290d8; }
 extern char R_s_099290e8[] __asm__("s_099290e8"); int FUN_08f456c8() { return (int)R_s_099290e8; }
 void FUN_08f458ec(int a, int b) { *(short *)(a + 16) = b; }
@@ -4420,7 +3683,6 @@ int FUN_08f4ada0(int a) { int t1 = *(int *)a; short t2 = *(short *)(t1 + 14); re
 int FUN_08f4adb4(int a) { int t1 = *(int *)a; int t2 = *(int *)(t1 + 28); return t2; }
 int FUN_08f4badc(int a) { int t1 = *(int *)a; int t2 = *(int *)t1; return t2; }
 int FUN_08f4baee(int a) { int t1 = *(int *)a; int t2 = *(int *)(t1 + 20); return t2; }
-int FUN_08f4bb00(int a) { int t1 = *(int *)a; int t2 = *(int *)(t1 + 4); return t2; }
 void FUN_08f4bb38(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 extern char R_s_0992a7e0[] __asm__("s_0992a7e0"); int FUN_08f4bd18() { return (int)R_s_0992a7e0; }
 extern char R_d_0992a800[] __asm__("d_0992a800"); int FUN_08f4bd2c() { return (int)R_d_0992a800; }
@@ -4431,16 +3693,10 @@ void FUN_08f5394c(int a) { *(int *)a = 160622400; }
 void FUN_08f53964(int a) { *(int *)a = 160622400; }
 void FUN_08f56fcc(int a) { *(int *)a = 160625640; }
 void FUN_08f57148(int a, int b) { *(short *)161858672 = (b + a); }
-int FUN_08f575d0(int a) { int t1 = *(int *)((a + 64) + 36); return t1; }
-int FUN_08f575e2() { return 1; }
 void FUN_08f58814(int a) { *(int *)a = 160626508; }
 void FUN_08f5882c(int a) { *(int *)a = 160626508; }
 void FUN_08f58844(int a) { *(int *)a = 160626508; }
 void FUN_08f58878() {  }
-void FUN_08f588fc(int a) { *(int *)a = 0; }
-int FUN_08f58b60(int a) { return (a + 108); }
-int FUN_08f58c60(int a) { return (a + 84); }
-void FUN_08f59118(int a) { *(int *)((a + 64) + 40) = 1; }
 void FUN_08f5aba0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 int FUN_08f5af00(int a) { int t1 = *(int *)a; *(int *)a = 0; return t1; }
 void FUN_08f5b138(int a) { *(int *)a = 161682320; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
@@ -4462,7 +3718,6 @@ void FUN_08f5b36c(int a) { *(int *)a = 160629132; }
 void FUN_08f5b384(int a) { *(int *)a = 160629132; }
 void FUN_08f5b4cc(int a) { *(int *)a = 160629228; }
 void FUN_08f5b4e4(int a) { *(int *)a = 160629228; }
-int FUN_08f5b594(int a) { return (a + 4); }
 void FUN_08f5b638(int a) { *(int *)a = -1; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 void FUN_08f5b650(int a, int b, int c, int d) { *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 8) = d; }
 int FUN_08f5d834(int a) { int t1 = *(int *)((a + 64) + 32); return t1; }
@@ -4487,7 +3742,6 @@ void FUN_08f6ca14(int a) { *(int *)a = 1; *(signed char *)(a + 4) = 0; }
 void FUN_08f6d184(int a) { *(int *)a = 0; *(int *)(a + 4) = 43; *(signed char *)(a + 8) = -1; }
 void FUN_08f6d1a0() {  }
 void FUN_08f6ed80(int a, int b) { *(int *)a = 0; int t1 = *(int *)b; *(int *)a = t1; }
-int FUN_08f6ee72(int a) { int t1 = *(int *)a; return t1; }
 void FUN_08f6f8d8(int a) { *(int *)a = 160633944; }
 void FUN_08f6fb84(int a) { *(int *)a = 160633976; *(int *)(a + 24) = 0; *(int *)(a + 4) = 161682320; *(int *)(a + 8) = 161682320; *(int *)(a + 12) = 161682320; *(int *)(a + 16) = 161682320; *(int *)(a + 20) = 161682320; *(int *)(a + 28) = 161682320; *(int *)(a + 32) = 161682320; *(int *)(a + 36) = 161682320; *(int *)(a + 40) = 0; }
 void FUN_08f6ff28(int a) { *(int *)a = 160633992; *(int *)(a + 4) = -1; *(int *)(a + 8) = 0; }
@@ -4512,18 +3766,15 @@ void FUN_08f76c18() {  }
 void FUN_08f77094(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 void FUN_08f774e4(int a) { *(int *)a = 160648448; *(int *)(a + 4) = 0; }
 void FUN_08f77500(int a) { *(int *)a = 160648448; *(int *)(a + 4) = 0; }
-void FUN_08f77714(int a, int b) { *(int *)(a + 4) = 1; *(signed char *)(a + 8) = b; }
 int FUN_08f77f6e(int a, int b) { int t1 = *(int *)b; *(int *)(a + 324) = t1; return 0; }
 int FUN_08f783ac(int a, int b) { signed char t1 = *(signed char *)(a + 369); *(signed char *)b = t1; return 0; }
 int FUN_08f789e6(int a, int b) { *(int *)(a + 512) = b; return 512; }
 int FUN_08f78b30(int a) { return (a + 4); }
-void FUN_08f78b80(int a, int b) { int t1 = *(int *)b; *(int *)((a + 64) + 8) = t1; }
 int FUN_08f78b94(int a) { int t1 = *(int *)((a + 64) + 8); return t1; }
 void FUN_08f78ba6(int a, int b) { signed char t1 = *(signed char *)b; *(signed char *)(a + 76) = t1; }
 int FUN_08f78bba(int a) { unsigned char t1 = *(unsigned char *)(a + 76); return t1; }
 void FUN_08f78e58(int a) { *(int *)a = 160648880; *(int *)(a + 4) = 161682320; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 int FUN_08f79404(int a) { int t1 = *(int *)(a + 4); int t2 = *(int *)(t1 + 12); return t2; }
-int FUN_08f79416(int a) { int t1 = *(int *)(a + 12); return t1; }
 int FUN_08f7972e(int a, int b) { *(int *)b = 3; return 0; }
 int FUN_08f79742(int a, int b) { signed char t1 = *(signed char *)b; *(signed char *)(a + 16) = t1; return 0; }
 int FUN_08f79758(int a, int b) { signed char t1 = *(signed char *)(a + 16); *(signed char *)b = t1; return 0; }
@@ -4597,8 +3848,6 @@ void FUN_08f940b4(int a) { *(int *)(a + 8) = 161682320; }
 void FUN_08f94db4(int a) { *(int *)a = 160704460; *(int *)(a + 4) = 0; }
 void FUN_08f95724(int a) { *(int *)a = 160706768; *(int *)(a + 4) = 0; }
 void FUN_08f95818() {  }
-int FUN_08f95b3c(int a) { return (a + 4); }
-void FUN_08f9cd34(int a) { *(int *)(a + 8) = 0; *(int *)(a + 4) = 0; }
 int FUN_08f9ce98(int a) { return (a + 12); }
 void FUN_08f9ceac(int a) { *(int *)a = 160725692; *(int *)(a + 4) = 161682320; *(int *)(a + 12) = 100; *(int *)(a + 8) = 1; *(int *)(a + 20) = 10000; *(int *)(a + 24) = 10000; *(int *)(a + 16) = 0; *(int *)(a + 28) = 500; *(int *)(a + 32) = 0; *(int *)(a + 36) = 0; *(int *)(a + 40) = 0; *(int *)(a + 44) = 0; *(int *)(a + 48) = 0; *(int *)(a + 52) = 1; }
 void FUN_08f9d390() {  }
@@ -4644,8 +3893,6 @@ extern char R_d_09a5cbc4[] __asm__("d_09a5cbc4"); int FUN_08fd3bac() { int t1 = 
 extern char R_d_09a5cb88[] __asm__("d_09a5cb88"); extern char R_d_09a5cb8c[] __asm__("d_09a5cb8c"); void FUN_08fd5604() { *(int *)(int)R_d_09a5cb88 = 0; *(int *)(int)R_d_09a5cb8c = 0; }
 void FUN_08fd5624() { *(int *)161860488 = 1; }
 void FUN_08fd5958(int a, int b) { *(int *)(a + 4) = b; *(int *)a = 157093644; }
-int FUN_08fd5992(int a) { int t1 = *(int *)(a + 4); return (unsigned char)t1; }
-int FUN_08fd59b6(int a) { int t1 = *(int *)(a + 4); return (unsigned short)t1; }
 void FUN_08fd71ac(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(signed char *)(a + 12) = 0; }
 void FUN_08fd723e(int a, int b, int c) { *(short *)a = b; *(int *)(a + 4) = c; }
 void FUN_08fd72b0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
@@ -4670,20 +3917,9 @@ void FUN_08fdb044(int a) { *(int *)a = 160889964; }
 void FUN_08fdd7f4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_08fde608(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_08fe0920(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
-void FUN_08fe1780() {  }
 void FUN_08fe34fc(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 int FUN_08fe38bc() { return 161860608; }
 extern char R_s_0997098c[] __asm__("s_0997098c"); int FUN_08fe38d0() { return (int)R_s_0997098c; }
-int FUN_08fe595c(int a) { return (1044 + a); }
-int FUN_08fe5970(int a) { return (1640 + a); }
-int FUN_08fe5984(int a) { return (2236 + a); }
-void FUN_08fe5cf0(int a, int b) { *(signed char *)(a + 4) = b; }
-void FUN_08fe5d02(int a, int b) { *(signed char *)(a + 5) = b; }
-int FUN_08fe5d14(int a) { unsigned char t1 = *(unsigned char *)(a + 5); return t1; }
-int FUN_08fe5d3a(int a) { int t1 = *(int *)(a + 52); return (t1 + 17); }
-int FUN_08fe5d4c(int a) { int t1 = *(int *)(a + 56); return (t1 + 17); }
-void FUN_08fe5d6e(int a, int b) { *(int *)(a + 64) = b; }
-int FUN_08fe5d80(int a) { int t1 = *(int *)((a + 64) + 0); return t1; }
 void FUN_08fe9f04(int a, int b) { int t1 = *(int *)b; *(int *)a = t1; }
 void FUN_08fea9e0() {  }
 void FUN_08feac80() {  }
@@ -4706,43 +3942,14 @@ void FUN_08fef7f8() {  }
 void FUN_08fefa94() {  }
 int FUN_08ff3010(int a) { *(int *)(a + 368) = 1; return 1; }
 int FUN_08ff3c6c(int a) { *(int *)(a + 368) = 1; return 1; }
-int FUN_08ff928a(int a) { return (588 + a); }
-int FUN_08ff929e(int a) { return (1128 + a); }
-int FUN_08ff92b2(int a) { return (1680 + a); }
 int FUN_08ff92c6(int a) { return (2200 + a); }
 int FUN_08ff92da(int a) { return (2700 + a); }
-int FUN_08ff92ee(int a) { return (3248 + a); }
-int FUN_08ff9302(int a) { return (3884 + a); }
-int FUN_08ff9316(int a) { return (4424 + a); }
-int FUN_08ff932a(int a) { return (4896 + a); }
-int FUN_08ff933e(int a) { return (5504 + a); }
-int FUN_08ff9352(int a) { return (5952 + a); }
-int FUN_08ff9366(int a) { return (6568 + a); }
-int FUN_08ff937a(int a) { return (7048 + a); }
 int FUN_08ff938e(int a) { return (7584 + a); }
 int FUN_08ff93a2(int a) { return (8132 + a); }
-int FUN_08ff93b6(int a) { return (8680 + a); }
-int FUN_08ff93ca(int a) { return (9344 + a); }
-int FUN_08ff93de(int a) { return (9972 + a); }
-int FUN_08ff93f2(int a) { return (10492 + a); }
-int FUN_08ff9406(int a) { return (10948 + a); }
-int FUN_08ff941a(int a) { return (11444 + a); }
-int FUN_08ff942e(int a) { return (12028 + a); }
 int FUN_08ff9442(int a) { return (12524 + a); }
-int FUN_08ff9456(int a) { return (13668 + a); }
-int FUN_08ff946a(int a) { return (14240 + a); }
 int FUN_08ff947e(int a) { return (14744 + a); }
-int FUN_08ff9492(int a) { return (15312 + a); }
-int FUN_08ff94a6(int a) { return (16328 + a); }
-int FUN_08ff94ba(int a) { return (16896 + a); }
-int FUN_08ff94ce(int a) { return (18428 + a); }
 int FUN_08ff94e2() { return 84; }
-int FUN_090021e8(int a) { return (15792 + a); }
-int FUN_090021fc(int a) { return (16284 + a); }
-int FUN_09002210(int a) { return (16872 + a); }
-int FUN_09002224(int a) { return (17328 + a); }
 void FUN_0900370c() {  }
-int FUN_090046c2(int a) { return (560 + a); }
 int FUN_090046d6(int a) { return (1016 + a); }
 int FUN_090046ea() { return 38; }
 void FUN_09004dd4() {  }
@@ -4795,28 +4002,6 @@ void FUN_09016788() {  }
 void FUN_09016a10() {  }
 void FUN_09017784() {  }
 void FUN_09017e28() {  }
-int FUN_090243f6(int a) { return (568 + a); }
-int FUN_0902440a(int a) { return (1628 + a); }
-int FUN_0902441e(int a) { return (2076 + a); }
-int FUN_09024432(int a) { return (2532 + a); }
-int FUN_09024446(int a) { return (2980 + a); }
-int FUN_0902445a(int a) { return (3424 + a); }
-int FUN_0902446e(int a) { return (3872 + a); }
-int FUN_09024482(int a) { return (4364 + a); }
-int FUN_09024496(int a) { return (4868 + a); }
-int FUN_090244aa(int a) { return (5368 + a); }
-int FUN_090244be(int a) { return (6424 + a); }
-int FUN_090244d2(int a) { return (6896 + a); }
-int FUN_090244e6(int a) { return (7344 + a); }
-int FUN_090244fa(int a) { return (7792 + a); }
-int FUN_0902450e(int a) { return (8284 + a); }
-int FUN_09024522(int a) { return (8760 + a); }
-int FUN_09024536(int a) { return (9204 + a); }
-int FUN_0902454a(int a) { return (9652 + a); }
-int FUN_0902455e(int a) { return (10300 + a); }
-int FUN_09024572(int a) { return (11588 + a); }
-int FUN_09024586(int a) { return (12084 + a); }
-int FUN_0902459a(int a) { return (12532 + a); }
 void FUN_090281b8() {  }
 void FUN_09028fa0(int a) { *(int *)a = 160940336; *(int *)(a + 4) = (160940336 + 24); *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; }
 void FUN_0902977c(int a) { *(int *)a = 160941256; }
@@ -4829,18 +4014,12 @@ void FUN_0902f328(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 void FUN_09030d34(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_09031b44(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_09031e94(int a) { *(int *)a = 161682320; }
-void FUN_09033124() {  }
 int FUN_09033904() { return 32768; }
-int FUN_090339d0(int a) { unsigned char t1 = *(unsigned char *)(a + 8); return t1; }
 void FUN_090339f6(int a, int b, int c) { *(int *)(a + 8) = b; *(int *)(a + 12) = c; }
-void FUN_09033bac(int a, int b) { *(signed char *)(a + 24) = b; }
 void FUN_09033bc0(int a) { *(int *)a = 160946196; }
 void FUN_0903483c() {  }
 int FUN_090369f8(int a) { unsigned short t1 = *(unsigned short *)(a + 24); return t1; }
 int FUN_09036c90(int a) { unsigned short t1 = *(unsigned short *)(a + 8); return t1; }
-int FUN_09036f54(int a) { unsigned char t1 = *(unsigned char *)(a + 32); return t1; }
-int FUN_0903710a(int a) { unsigned char t1 = *(unsigned char *)(a + 24); return t1; }
-int FUN_0903712e(int a) { int t1 = *(int *)(a + 12); return t1; }
 void FUN_09037140(int a) { *(int *)a = 160952932; }
 void FUN_09037260(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_0903756c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
@@ -4870,12 +4049,9 @@ void FUN_090434c8(int a) { *(int *)a = 160966656; *(int *)(a + 4) = 1; }
 void FUN_090434e4(int a) { *(int *)a = 160966656; }
 void FUN_090434fc(int a) { *(int *)a = 160966656; }
 void FUN_090437f4() {  }
-int FUN_09043b86(int a) { int t1 = *(int *)(a + 20); return t1; }
 void FUN_090453e8(int a, int b) { *(int *)a = 160968292; *(short *)(a + 4) = b; }
 void FUN_09045404(int a) { *(int *)a = 160968292; }
 void FUN_0904541c(int a) { *(int *)a = 160968292; }
-int FUN_09045450(int a) { unsigned short t1 = *(unsigned short *)(a + 4); return t1; }
-void FUN_0904664e(int a, int b) { *(int *)((a + 124) + 32) = b; }
 void FUN_09046880(int a, int b, int c) { short t1 = *(short *)b; *(short *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_090468a4(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_09046f28(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
@@ -4885,7 +4061,6 @@ void FUN_090471ac() {  }
 void FUN_09047b18() {  }
 void FUN_09048594() {  }
 int FUN_0904a2e4() { return 32768; }
-void FUN_0904a4ea(int a, int b) { *(signed char *)(a + 24) = b; }
 int FUN_0904a4fc(int a) { unsigned char t1 = *(unsigned char *)(a + 24); return t1; }
 void FUN_0904ad2c(int a, int b) { *(int *)a = 160975560; *(int *)(a + 4) = b; *(int *)(a + 8) = 0; }
 void FUN_0904aec0(int a, int b, int c) { int t1 = *(int *)b; *(int *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
@@ -4902,8 +4077,6 @@ void FUN_0904e4c8() {  }
 void FUN_0904e98c(int a, int b) { *(int *)a = 160979088; *(int *)(a + 8) = 21; *(int *)(a + 4) = b; *(int *)(a + 12) = 0; }
 void FUN_0904e9cc(int a, int b) { *(int *)(a + 4) = b; *(int *)a = 160979104; }
 int FUN_0904ea5e() { return 1; }
-int FUN_0904fc84(int a) { return (7260 + a); }
-int FUN_0904fc98(int a) { return (7828 + a); }
 void FUN_090509b4(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_09053218(int a) { *(int *)a = 161682320; }
 void FUN_0905e100(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
@@ -4919,17 +4092,9 @@ void FUN_0906f418(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 void FUN_09070b8c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_0907248c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 void FUN_09073104(int a, int b) { int t1 = *(int *)b; int t2 = *(int *)(b + 4); *(int *)a = t1; *(int *)(a + 4) = t2; }
-void FUN_0907312c(int a, int b) { int t1 = *(int *)b; *(int *)(a + 8) = t1; }
 void FUN_0907316a(int a, int b) { int t1 = *(int *)b; *(int *)(a + 16) = t1; }
-void FUN_09073194(int a, int b) { int t1 = *(int *)b; *(int *)(a + 24) = t1; }
 int FUN_090731a6(int a) { int t1 = *(int *)(a + 24); return t1; }
 void FUN_09073300(int a, int b) { int t1 = *(int *)b; int t2 = *(int *)(b + 4); *(int *)a = t1; *(int *)(a + 4) = t2; }
-void FUN_09073328(int a, int b) { int t1 = *(int *)b; *(int *)(a + 8) = t1; }
-void FUN_0907334a(int a, int b) { int t1 = *(int *)b; *(int *)(a + 12) = t1; }
-void FUN_09073396(int a, int b) { int t1 = *(int *)b; *(int *)(a + 20) = t1; }
-void FUN_090733a8(int a, int b) { int t1 = *(int *)b; *(int *)(a + 24) = t1; }
-void FUN_090733ca(int a, int b) { int t1 = *(int *)b; *(int *)(a + 28) = t1; }
-void FUN_090733ec(int a, int b) { int t1 = *(int *)b; *(int *)(a + 32) = t1; }
 void FUN_090737d8(int a) { *(short *)a = 0; *(int *)(a + 4) = 161682320; }
 void FUN_09073888(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 1; }
 void FUN_09074668(int a) { *(short *)(a + 2) = 0; *(short *)((a + 2) + 2) = 0; *(signed char *)(((a + 2) + 2) + 2) = 0; *(signed char *)((((a + 2) + 2) + 2) + 1) = 0; *(signed char *)(((((a + 2) + 2) + 2) + 1) + 1) = 0; *(signed char *)((((((a + 2) + 2) + 2) + 1) + 1) + 1) = 0; *(signed char *)(((((((a + 2) + 2) + 2) + 1) + 1) + 1) + 1) = 0; *(signed char *)((((((((a + 2) + 2) + 2) + 1) + 1) + 1) + 1) + 1) = 0; *(signed char *)(((((((((a + 2) + 2) + 2) + 1) + 1) + 1) + 1) + 1) + 1) = 0; *(signed char *)((((((((((a + 2) + 2) + 2) + 1) + 1) + 1) + 1) + 1) + 1) + 1) = 0; *(signed char *)(((((((((((a + 2) + 2) + 2) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) = 0; *(signed char *)((((((((((((a + 2) + 2) + 2) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) = 0; *(signed char *)(((((((((((((a + 2) + 2) + 2) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) = 0; *(short *)a = 0; *(int *)(a + 20) = 0; *(int *)(a + 24) = 0; *(int *)(a + 28) = 0; *(int *)(a + 32) = 0; *(int *)(a + 36) = 0; }
@@ -5223,7 +4388,6 @@ int FUN_091e45ba(int a) { return (22892 + a); }
 int FUN_091e45ce(int a) { return (23892 + a); }
 int FUN_091e45e2(int a) { return (24580 + a); }
 int FUN_091e45f6(int a) { return (25868 + a); }
-int FUN_091e460a(int a) { return (27084 + a); }
 int FUN_091e461e(int a) { return (27868 + a); }
 int FUN_091e4632(int a) { return (28388 + a); }
 int FUN_091e4646(int a) { return (28868 + a); }
@@ -5240,156 +4404,20 @@ int FUN_091e4740(int a) { return (37260 + a); }
 int FUN_091e4758(int a) { return (38248 + a); }
 int FUN_091e4770(int a) { return (38960 + a); }
 int FUN_091e4788(int a) { return (39552 + a); }
-int FUN_091f361a(int a) { return (728 + a); }
-int FUN_091f362e(int a) { return (1248 + a); }
-int FUN_091f3642(int a) { return (1960 + a); }
-int FUN_091f3656(int a) { return (2536 + a); }
-int FUN_091f366a(int a) { return (3844 + a); }
-int FUN_091f367e(int a) { return (4352 + a); }
-int FUN_091f3692(int a) { return (4800 + a); }
-int FUN_091f36a6(int a) { return (5344 + a); }
-int FUN_091f36ba(int a) { return (5960 + a); }
-int FUN_091f36ce(int a) { return (6576 + a); }
-int FUN_091f36e2(int a) { return (7192 + a); }
-int FUN_091f36f6(int a) { return (7712 + a); }
-int FUN_091f370a(int a) { return (8232 + a); }
 int FUN_091f371e(int a) { return (8736 + a); }
 int FUN_091f3732(int a) { return (9204 + a); }
-int FUN_091f3746(int a) { return (9856 + a); }
-int FUN_091f375a(int a) { return (10304 + a); }
-int FUN_091f376e(int a) { return (11008 + a); }
-int FUN_091f3782(int a) { return (11580 + a); }
-int FUN_091f3796(int a) { return (12028 + a); }
-int FUN_091f37aa(int a) { return (12812 + a); }
-int FUN_091f37be(int a) { return (13356 + a); }
-int FUN_091f37d2(int a) { return (13900 + a); }
-int FUN_091f37e6(int a) { return (14444 + a); }
-int FUN_091f37fa(int a) { return (14892 + a); }
-int FUN_091f380e(int a) { return (15340 + a); }
-int FUN_091f3822(int a) { return (15908 + a); }
-int FUN_091f3836(int a) { return (16416 + a); }
 int FUN_091f384a(int a) { return (17004 + a); }
 int FUN_091f385e(int a) { return (17568 + a); }
 int FUN_091f3872(int a) { return (18092 + a); }
 int FUN_091f3886(int a) { return (18612 + a); }
 int FUN_091f389a(int a) { return (19132 + a); }
-int FUN_091f38ae(int a) { return (20068 + a); }
-int FUN_091f38c2(int a) { return (20552 + a); }
-int FUN_091f38d6(int a) { return (21104 + a); }
-int FUN_091f38ea(int a) { return (21748 + a); }
-int FUN_091f38fe(int a) { return (23920 + a); }
 int FUN_091f3912(int a) { return (24588 + a); }
-int FUN_091f3926(int a) { return (25260 + a); }
-int FUN_091f393a(int a) { return (25752 + a); }
-int FUN_091f394e(int a) { return (26344 + a); }
-int FUN_091f3962(int a) { return (26840 + a); }
-int FUN_091f3976(int a) { return (27380 + a); }
-int FUN_091f398a(int a) { return (27948 + a); }
-int FUN_091f399e(int a) { return (28492 + a); }
-int FUN_091f39b2(int a) { return (28940 + a); }
-int FUN_091f39c6(int a) { return (29428 + a); }
-int FUN_091f39da(int a) { return (29900 + a); }
-int FUN_091f39ee(int a) { return (30484 + a); }
-int FUN_091f3a02(int a) { return (30948 + a); }
-int FUN_091f3a16(int a) { return (31472 + a); }
-int FUN_091f3a2a(int a) { return (32004 + a); }
 int FUN_091f3a3e() { return 217; }
-int FUN_091f79fe(int a) { return (732 + a); }
-int FUN_091f7a12(int a) { return (1224 + a); }
-int FUN_091f7a26(int a) { return (1720 + a); }
-int FUN_091f7a3a(int a) { return (2192 + a); }
-int FUN_091f7a4e(int a) { return (2712 + a); }
-int FUN_091f7a62(int a) { return (3256 + a); }
-int FUN_091f7a76(int a) { return (3704 + a); }
 int FUN_091f7a8a(int a) { return (5420 + a); }
 int FUN_091f7a9e() { return 218; }
 int FUN_091f815c(int a) { return (15068 + a); }
 int FUN_091f8170(int a) { return (15692 + a); }
-int FUN_091fcebe(int a) { return (644 + a); }
-int FUN_091fced2(int a) { return (1244 + a); }
-int FUN_091fcee6(int a) { return (1868 + a); }
-int FUN_091fcefa(int a) { return (2416 + a); }
-int FUN_091fcf0e(int a) { return (2964 + a); }
-int FUN_091fcf22(int a) { return (3512 + a); }
-int FUN_091fcf36(int a) { return (4060 + a); }
-int FUN_091fcf4a(int a) { return (4556 + a); }
-int FUN_091fcf5e(int a) { return (5104 + a); }
-int FUN_091fcf72(int a) { return (5552 + a); }
-int FUN_091fcf86(int a) { return (6000 + a); }
-int FUN_091fcf9a(int a) { return (6548 + a); }
-int FUN_091fcfae(int a) { return (6996 + a); }
-int FUN_091fcfc2(int a) { return (7544 + a); }
-int FUN_091fcfd6(int a) { return (8092 + a); }
-int FUN_091fcfea(int a) { return (8640 + a); }
-int FUN_091fcffe(int a) { return (9192 + a); }
-int FUN_091fd012(int a) { return (9640 + a); }
-int FUN_091fd026(int a) { return (10088 + a); }
-int FUN_091fd03a(int a) { return (10708 + a); }
-int FUN_091fd04e(int a) { return (11256 + a); }
-int FUN_091fd062(int a) { return (11852 + a); }
-int FUN_091fd076(int a) { return (12484 + a); }
-int FUN_091fd08a(int a) { return (13032 + a); }
-int FUN_091fd09e(int a) { return (13632 + a); }
-int FUN_091fd0b2(int a) { return (14080 + a); }
-int FUN_091fd0c6(int a) { return (14524 + a); }
-int FUN_091fd0da() { return 67; }
-int FUN_09203e82(int a) { return (612 + a); }
-int FUN_09203e96(int a) { return (1324 + a); }
-int FUN_09203eaa(int a) { return (1820 + a); }
-int FUN_09203ebe(int a) { return (2316 + a); }
-int FUN_09203ed2(int a) { return (2764 + a); }
-int FUN_09203ee6(int a) { return (3280 + a); }
-int FUN_09203efa(int a) { return (3728 + a); }
-int FUN_09203f0e(int a) { return (4152 + a); }
-int FUN_09203f22(int a) { return (4692 + a); }
-int FUN_09203f36(int a) { return (5140 + a); }
-int FUN_09203f4a(int a) { return (5612 + a); }
-int FUN_09203f5e(int a) { return (6172 + a); }
-int FUN_09203f72(int a) { return (6668 + a); }
 int FUN_09203f86() { return 221; }
-int FUN_0920a556(int a) { return (540 + a); }
-int FUN_0920a56a(int a) { return (1012 + a); }
-int FUN_0920a57e(int a) { return (1500 + a); }
-int FUN_0920a592(int a) { return (2000 + a); }
-int FUN_0920a5a6(int a) { return (2536 + a); }
-int FUN_0920a5ba(int a) { return (3156 + a); }
-int FUN_0920a5ce(int a) { return (3944 + a); }
-int FUN_0920a5e2(int a) { return (4416 + a); }
-int FUN_0920a5f6(int a) { return (4920 + a); }
-int FUN_0920a60a(int a) { return (5540 + a); }
-int FUN_0920a61e(int a) { return (6068 + a); }
-int FUN_0920a632(int a) { return (6540 + a); }
-int FUN_0920a646(int a) { return (7012 + a); }
-int FUN_0920a65a() { return 68; }
-int FUN_0920cd36(int a) { return (568 + a); }
-int FUN_0920cd4a(int a) { return (1152 + a); }
-int FUN_0920cd5e(int a) { return (1656 + a); }
-int FUN_0920cd72(int a) { return (2228 + a); }
-int FUN_0920cd86(int a) { return (2716 + a); }
-int FUN_0920cd9a(int a) { return (3192 + a); }
-int FUN_0920cdae(int a) { return (3664 + a); }
-int FUN_0920cdc2(int a) { return (4112 + a); }
-int FUN_0920cdd6() { return 196; }
-int FUN_0920f5d4(int a) { return (2220 + a); }
-int FUN_0920f5e8(int a) { return (2692 + a); }
-int FUN_092168ba(int a) { return (6772 + a); }
-int FUN_092168ce(int a) { return (7792 + a); }
-int FUN_092168e2(int a) { return (8288 + a); }
-int FUN_092168f6(int a) { return (8736 + a); }
-int FUN_0921690a(int a) { return (9184 + a); }
-int FUN_0921691e(int a) { return (9632 + a); }
-int FUN_09216932(int a) { return (10080 + a); }
-int FUN_09216946(int a) { return (10528 + a); }
-int FUN_0921695a(int a) { return (10976 + a); }
-int FUN_0921696e(int a) { return (11424 + a); }
-int FUN_09216982(int a) { return (11872 + a); }
-int FUN_09216996(int a) { return (12320 + a); }
-int FUN_092169aa(int a) { return (12768 + a); }
-int FUN_092169be(int a) { return (13216 + a); }
-int FUN_092169d2(int a) { return (13708 + a); }
-int FUN_092169e6(int a) { return (14200 + a); }
-int FUN_092169fa(int a) { return (14696 + a); }
-int FUN_09216a0e(int a) { return (15192 + a); }
 int FUN_09216a22() { return 227; }
 extern char R_s_099e3b00[] __asm__("s_099e3b00"); int FUN_092176c4() { return (int)R_s_099e3b00; }
 int FUN_0921770c() { return 161861892; }
@@ -5409,8 +4437,6 @@ int FUN_092296dc() { return 161861996; }
 extern char R_s_099e7e68[] __asm__("s_099e7e68"); int FUN_092296f0() { return (int)R_s_099e7e68; }
 int FUN_0922c87c() { return 161862008; }
 extern char R_s_099e8b28[] __asm__("s_099e8b28"); int FUN_0922c890() { return (int)R_s_099e8b28; }
-void FUN_0922cf0c(int a) { *(int *)((a + 124) + 16) = 1; }
-int FUN_0922cf20(int a) { int t1 = *(int *)((a + 124) + 16); return t1; }
 void FUN_0922dd54(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
 int FUN_0922e2f8() { return 161862032; }
 extern char R_s_099e95a4[] __asm__("s_099e95a4"); int FUN_0922e30c() { return (int)R_s_099e95a4; }
@@ -5447,7 +4473,6 @@ void FUN_0925d70c(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 void FUN_092627d8(int a) { *(int *)a = 161452316; }
 void FUN_092627f0(int a) { *(int *)a = 161452316; }
 void FUN_09262808(int a) { *(int *)a = 161452316; }
-void FUN_09262cee(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_09263778(int a, int b, int c, int d) { *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 8) = d; }
 void FUN_092638d4(int a, int b, int c) { *(int *)(a + 4) = b; *(int *)a = 161453508; *(int *)(a + 8) = c; }
 void FUN_0926450c(int a, int b) { int t1 = *(int *)b; *(int *)(a + 368) = t1; }
@@ -5459,7 +4484,6 @@ int FUN_0926472e(int a) { int t1 = *(int *)(a + 8); int t2 = *(int *)((t1 + 64) 
 int FUN_09264784(int a) { *(int *)(a + 360) = 1; return 360; }
 void FUN_09267318() {  }
 extern char R_s_099fa734[] __asm__("s_099fa734"); void FUN_09267b44(int a) { *(int *)a = (int)R_s_099fa734; }
-void FUN_09267b5c(int a) { *(int *)(a + 32) = 0; }
 int FUN_0926833c() { return 20080427; }
 void FUN_09268350(int a) { *(int *)a = 161458492; }
 void FUN_09268368(int a) { *(int *)a = 161458492; }
@@ -5471,7 +4495,6 @@ void FUN_09268418(int a) { *(int *)a = 161458632; }
 void FUN_09268430(int a) { *(int *)a = 161458632; }
 void FUN_09268448(int a) { *(int *)a = 161458632; }
 void FUN_092693bc(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
-void FUN_0926a272(int a) { *(int *)((a + 64) + 24) = 0; }
 int FUN_0926b992() { return 0; }
 void FUN_0926b9c8(int a, int b) { *(int *)a = 161459952; *(int *)(a + 4) = b; *(int *)(a + 8) = 1; }
 void FUN_0926b9e4(int a) { *(int *)a = 161459952; }
@@ -5490,7 +4513,6 @@ void FUN_0927def0(int a) { *(int *)a = 161470396; *(int *)(a + 4) = 0; }
 void FUN_0927e0a4(int a) { *(int *)a = 161470420; }
 void FUN_0927e0bc(int a) { *(int *)a = 161470420; }
 void FUN_0927e0d4(int a) { *(int *)a = 161470420; }
-void FUN_0928079c(int a) { *(int *)(a + 4) = 0; }
 void FUN_0928668a(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_0928669e(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 int FUN_09286770(int a, int b) { *(int *)(a + 1292) = b; return 1292; }
@@ -5506,11 +4528,8 @@ int FUN_0929a5d4(int a) { int t1 = *(int *)(a + 208); return t1; }
 int FUN_0929bf3c(int a) { *(int *)(a + 188) = 1; return 188; }
 int FUN_0929bf52(int a) { *(int *)(a + 188) = 0; return 188; }
 int FUN_0929bf68(int a) { int t1 = *(int *)(a + 188); return t1; }
-int FUN_0929c050(int a) { int t1 = *(int *)((a + 124) + 60); return t1; }
-void FUN_0929c0d0(int a, int b) { *(int *)((a + 64) + 40) = b; }
 void FUN_0929fb34(int a) { *(int *)a = 161484428; *(int *)(a + 4) = 0; }
 void FUN_0929fecc() {  }
-void FUN_092a0b74(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; }
 void FUN_092a187c(int a) { *(int *)a = 161485228; }
 void FUN_092a1894(int a) { *(int *)a = 161485228; }
 void FUN_092a1b68(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 13; *(int *)(a + 20) = 0; }
@@ -5544,7 +4563,6 @@ void FUN_092d49b0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) =
 void FUN_092d4a68(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_092d6938(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_092d9620(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
-void FUN_092d9990(int a) { int t1 = *(int *)a; *(int *)(a + 4) = t1; *(int *)(a + 12) = 0; }
 int FUN_092e03c4(int a, int b) { *(int *)(a + 472) = b; return 472; }
 int FUN_092e03d8(int a) { int t1 = *(int *)(a + 472); return t1; }
 void FUN_092e0e54() {  }
@@ -5561,7 +4579,6 @@ void FUN_092f0e64(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_092f0e78(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; }
 void FUN_092f19e4(int a, int b, int c) { *(int *)a = b; *(int *)(a + 4) = c; }
 int FUN_092f2bf0(int a) { int t1 = *(int *)(a + 40); return (t1 + 52); }
-void FUN_092f30d4(int a) { *(int *)(a + 20) = 0; *(int *)(a + 16) = 0; }
 void FUN_092f65f4() {  }
 int FUN_092f687c(int a) { return (3896 + a); }
 void FUN_092f68a0(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
@@ -5608,12 +4625,9 @@ void FUN_09332790(int a) { *(int *)a = 161543284; }
 void FUN_093327a8(int a) { *(int *)a = 161543284; }
 void FUN_093327ec() {  }
 int FUN_09334d38(int a) { return (a + 64); }
-int FUN_09335774(int a) { return (152 + a); }
-int FUN_09335896(int a) { return (176 + a); }
 int FUN_09336770(int a, int b) { return b; }
 void FUN_09336ac8(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 int FUN_09336d96(int a, int b) { *(int *)(a + 580) = b; return 580; }
-void FUN_09336dc8(int a) { *(int *)((700 + a) + 12) = 0; *(int *)((700 + a) + 16) = 0; }
 void FUN_0933e39c(int a) { *(int *)a = 161550088; }
 void FUN_0933e3b4(int a) { *(int *)a = 161550088; }
 void FUN_09346d24(int a) { *(int *)(a + 4) = 3; *(int *)(a + 8) = 1; *(int *)(a + 12) = 0; *(int *)a = 0; }
@@ -5652,16 +4666,11 @@ int FUN_09355a7e(int a, int b, int c) { unsigned char t1 = *(unsigned char *)(a 
 int FUN_09355b52(int a, int b, int c) { unsigned short t1 = *(unsigned short *)(a + (b + b)); unsigned char t2 = *(unsigned char *)(c + t1); return t2; }
 int FUN_09355bc2(int a, int b, int c) { unsigned short t1 = *(unsigned short *)(a + (b + b)); signed char t2 = *(signed char *)(c + t1); return (unsigned short)t2; }
 void FUN_09355d6c(int a, int b, int c, int d) { *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 8) = d; *(int *)(a + 12) = 0; }
-void FUN_09359250() {  }
-int FUN_09359e88(int a) { int t1 = *(int *)(a + 8); return (t1 + 17); }
-int FUN_0935a42e() { return 0; }
 void FUN_0935ab0c(int a) { *(int *)a = 161570808; }
 void FUN_0935ab24(int a) { *(int *)a = 161570808; }
-int FUN_0935af34(int a) { unsigned short t1 = *(unsigned short *)(a + 20); return t1; }
 void FUN_0935b460(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
 void FUN_0935d1d0(int a) { *(int *)a = 161573056; }
 void FUN_0935d1e8(int a) { *(int *)a = 161573056; }
-void FUN_0935d420() {  }
 void FUN_0935f0a8(int a) { *(int *)a = 161574776; }
 void FUN_0935f0c0(int a) { *(int *)a = 161574776; }
 void FUN_0935f0d8(int a) { *(int *)a = 161574776; }
@@ -5687,13 +4696,11 @@ void FUN_093745a4(int a) { *(int *)a = 161588972; }
 void FUN_093747c0() {  }
 void FUN_09374a6c() {  }
 int FUN_09374bac(int a, int b) { *(int *)(a + 592) = b; return 592; }
-void FUN_09374e78(int a) { *(short *)(a + 30) = 0; *(short *)((a + 30) + 2) = 0; *(short *)(((a + 30) + 2) + 2) = 0; *(short *)((((a + 30) + 2) + 2) + 2) = 0; *(int *)(a + 56) = 0; *(int *)((a + 64) + 0) = 0; }
 void FUN_09375b24(int a) { *(int *)a = 161590344; }
 int FUN_09375e9c(int a) { unsigned short t1 = *(unsigned short *)(a + 452); return t1; }
 int FUN_09375eb2(int a) { unsigned short t1 = *(unsigned short *)(a + 40); return t1; }
 int FUN_09375f20(int a) { int t1 = *(int *)(a + 588); return t1; }
 int FUN_09375f34(int a) { unsigned short t1 = *(unsigned short *)(a + 20); return t1; }
-void FUN_09376136(int a, int b) { *(short *)(a + 4) = b; }
 int FUN_09378668(int a) { int t1 = *(int *)(a + 4292); return t1; }
 extern char R_s_09a1b600[] __asm__("s_09a1b600"); int FUN_0937a3fc() { return (int)R_s_09a1b600; }
 extern char R_s_09a1b610[] __asm__("s_09a1b610"); int FUN_0937a410() { return (int)R_s_09a1b610; }
@@ -5706,8 +4713,6 @@ void FUN_09381260(int a) { *(int *)a = 161595596; *(int *)(a + 4) = 0; *(int *)(
 void FUN_0938134c(int a) { *(int *)a = 161595596; }
 void FUN_09381474(int a) { *(int *)a = 161595596; }
 void FUN_0938183c(int a) { *(int *)a = 0; }
-void FUN_09381e14(int a) { *(int *)(a + 24) = 0; *(int *)(a + 20) = 0; }
-void FUN_09381f14() {  }
 void FUN_09382db8() { *(int *)161872412 = 161872416; }
 extern char R_s_09a1c8d8[] __asm__("s_09a1c8d8"); int FUN_09383660() { return (int)R_s_09a1c8d8; }
 void FUN_0938369c() {  }
@@ -5715,8 +4720,6 @@ void FUN_09383fc8(int a) { *(int *)a = 161597856; }
 void FUN_09383fe0(int a) { *(int *)a = 161597856; }
 void FUN_09384014(int a) { *(int *)a = 161598000; }
 void FUN_0938404c(int a) { *(int *)a = 161598020; }
-int FUN_093840e4(int a) { int t1 = *(int *)((a + 64) + 20); return t1; }
-void FUN_09384116(int a, int b) { *(int *)(a + 12) = b; }
 int FUN_093850e4(int a) { *(int *)(a + 4) = 0; *(int *)(a + 1040) = 0; return 1040; }
 int FUN_09385164(int a) { int t1 = *(int *)(a + 1036); return t1; }
 void FUN_09387aac(int a, int b, int c, int d) { *(int *)(a + 8) = 0; *(int *)a = b; *(int *)(a + 4) = c; *(int *)(a + 12) = -1; *(int *)(a + 16) = d; }
@@ -5745,23 +4748,18 @@ extern char R_s_09a1e310[] __asm__("s_09a1e310"); int FUN_0938971c() { return (i
 void FUN_09389740(int a, int b) { int t1 = *(int *)b; *(int *)a = t1; }
 int FUN_09389752(int a) { int t1 = *(int *)a; int t2 = *(int *)((t1 + -64) + 60); return t2; }
 int FUN_09389786(int a) { int t1 = *(int *)a; int t2 = *(int *)((t1 + -64) + 60); return t2; }
-int FUN_0938979a(int a) { int t1 = *(int *)a; return t1; }
 int FUN_0938a8d0(int a) { unsigned short t1 = *(unsigned short *)a; return t1; }
-int FUN_0938ad78(int a) { int t1 = *(int *)((a + 124) + 12); return t1; }
 int FUN_0938b314(int a, int b) { short t1 = *(short *)(a + 44); *(short *)b = t1; return a; }
 void FUN_0938b3b0(int a, int b, int c, int d) { *(short *)(a + 4) = c; *(short *)((a + 4) + 2) = d; *(int *)a = b; *(int *)(a + 8) = 0; }
 void FUN_0938b3ce(int a, int b) { *(int *)((a + 64) + 60) = b; }
 void FUN_0938bcd4(int a) { *(int *)a = -1; }
-void FUN_0938bd9c(int a) { *(int *)(a + 52) = 1; }
 void FUN_0938bff4(int a) { *(int *)a = 12; *(short *)(a + 4) = 0; *(short *)((a + 4) + 2) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; *(int *)(a + 16) = 0; *(int *)(a + 20) = 0; }
 extern char R_s_09a1e660[] __asm__("s_09a1e660"); int FUN_0938c7e4() { return (int)R_s_09a1e660; }
 extern char R_s_09a1e674[] __asm__("s_09a1e674"); int FUN_0938c7f8() { return (int)R_s_09a1e674; }
 void FUN_0938ce9c(int a, int b, int c) { *(int *)(a + 8) = b; *(int *)a = c; *(int *)(a + 4) = 0; }
 int FUN_0938cfa4(int a, int b) { *(int *)(a + 31372) = b; return 31372; }
-int FUN_0938e77c(int a) { return (a + 4); }
 int FUN_09390be8() { *(int *)161872484 = 0; return 0; }
 void FUN_09391208(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
-void FUN_0939131c(int a, int b, int c) { *(int *)(a + 4) = b; *(int *)a = b; *(int *)(a + 8) = c; }
 extern char R_s_09a1f4b8[] __asm__("s_09a1f4b8"); int FUN_0939259c() { return (int)R_s_09a1f4b8; }
 extern char R_s_09a1f4c0[] __asm__("s_09a1f4c0"); int FUN_093925b0() { return (int)R_s_09a1f4c0; }
 extern char R_s_09a1f4cc[] __asm__("s_09a1f4cc"); int FUN_093925c4() { return (int)R_s_09a1f4cc; }
@@ -5814,7 +4812,6 @@ void FUN_093a55f4(int a) { *(int *)a = 161630484; }
 void FUN_093a560c(int a) { *(int *)a = 161630484; }
 void FUN_093a5640(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; *(int *)(a + 12) = 0; }
 void FUN_093a5658(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = 0; }
-int FUN_093a5eac(int a) { unsigned short t1 = *(unsigned short *)(a + 8); return t1; }
 void FUN_093a5ee0() {  }
 void FUN_093a5f66(int a, int b, int c) { signed char t1 = *(signed char *)b; *(signed char *)a = t1; int t2 = *(int *)c; *(int *)(a + 4) = t2; }
 void FUN_093a5f7c() {  }
@@ -5856,7 +4853,6 @@ void FUN_093b43b8() {  }
 void FUN_093b45e4() {  }
 int FUN_093b5594() { return 161638276; }
 void FUN_093b6408(int a) { *(int *)a = 161635304; }
-int FUN_093b6658(int a) { int t1 = *(int *)(a + 4); return (t1 + 17); }
 int FUN_093b666c() { return 161638500; }
 void FUN_093bc97c() { int t1 = *(int *)165325084; *(int *)(t1 + 4) = 1; }
 void FUN_093bcd44(int a) { *(int *)a = 0; *(int *)(a + 4) = 0; *(int *)(a + 8) = -1; *(int *)(a + 12) = 0; }
