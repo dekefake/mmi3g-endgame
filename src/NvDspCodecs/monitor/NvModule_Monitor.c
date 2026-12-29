@@ -39,7 +39,7 @@ extern int heap_internal;
 extern int heap_shared;
 extern int heap_bitstream;
 extern Ptr MEM_alloc(int segment, unsigned size, unsigned align);
-extern Ptr fn_8097a740(int segment, unsigned size, unsigned align, char value);
+extern Ptr MEM_valloc(int segment, unsigned size, unsigned align, char value);
 extern int MEM_free(int segment, Ptr address, unsigned size);
 extern void fn_8097a6c0(Ptr semaphore);
 extern void *memset(void *to, int value, unsigned size);
@@ -152,7 +152,7 @@ Ptr nv_mem_calloc(unsigned segment, unsigned size, unsigned align)
         }
     }
 
-    ptr = fn_8097a740(segment, size, align, 0);
+    ptr = MEM_valloc(segment, size, align, 0);
 
 #line 446
     assert(ptr != ((Ptr)0));

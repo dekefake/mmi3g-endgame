@@ -66,7 +66,7 @@ int sbcenc_setup(Codec *codec)
     task->stack_size = ENCODER_TASK_STACK;
     task->status.index = fn_807c0cfc(codec->type);
     attrs.name = var_8081c1a0[task->status.index];
-    task->semaphore = fn_8097a260(0, &attrs);
+    task->semaphore = SEM_create(0, &attrs);
     if (!task->semaphore)
         return 1;
     params.size = sizeof(params);
@@ -79,8 +79,8 @@ int sbcenc_setup(Codec *codec)
     result = memtab_alloc(memtab, count, heap_audio);
     if (result)
         return 1;
-    task->pending_commands = fn_8097ad80(0);
-    task->free_commands = fn_8097ad80(0);
+    task->pending_commands = QUE_create(0);
+    task->free_commands = QUE_create(0);
     command = task->commands = nv_mem_calloc(heap_audio, COMMANDS * sizeof(CodecCommand), 4);
     codec->output_buffer = nv_mem_calloc(heap_bitstream, ENCODED_BUFFER_SIZE, 128);
     codec->unknown_440 = codec->output_buffer;

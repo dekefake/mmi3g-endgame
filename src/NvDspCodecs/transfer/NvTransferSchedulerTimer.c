@@ -5,11 +5,11 @@
 extern SEM_Obj var_8081cd84;
 extern PRD_Obj var_80481400;
 extern unsigned var_8081b4a4;
-extern unsigned fn_8097aea0(void);
+extern unsigned CLK_getltime(void);
 
 unsigned ts_time_get(void)
 {
-    return fn_8097aea0();
+    return CLK_getltime();
 }
 
 unsigned ts_time_elapsed(unsigned start)

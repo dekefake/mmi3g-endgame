@@ -87,8 +87,8 @@ extern char *var_8081c1a0[];
 
 extern void *memcpy(void *to, const void *from, unsigned size);
 extern void QUE_put(QUE_Handle queue, void *element);
-extern QUE_Handle fn_8097ad80(void *attrs);
-extern SEM_Handle fn_8097a260(int count, SEM_Attrs *attrs);
+extern QUE_Handle QUE_create(void *attrs);
+extern SEM_Handle SEM_create(int count, SEM_Attrs *attrs);
 extern unsigned fn_807c0cfc(unsigned type);
 extern int fn_8077ae50(unsigned unknown_392, SEM_Handle semaphore, QUE_Handle free_commands, QUE_Handle pending_commands);
 extern void fn_80774800(unsigned unknown_392, int unknown_1);

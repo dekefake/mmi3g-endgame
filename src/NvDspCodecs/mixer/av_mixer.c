@@ -54,12 +54,12 @@ extern Semaphore var_8081cd84;
 
 extern int SEM_pend(Semaphore *semaphore, unsigned timeout);
 extern void SEM_post(Semaphore *semaphore);
-extern Semaphore *fn_8097a260(int count, SEM_Attrs *attrs);
+extern Semaphore *SEM_create(int count, SEM_Attrs *attrs);
 extern void fn_8097aee0(Semaphore *semaphore);
-extern Ptr fn_80977260(void (*function)(AvMixer *), TSK_Attrs *attrs, ...);
-extern int fn_80978604(Ptr task, int priority);
+extern Ptr TSK_create(void (*function)(AvMixer *), TSK_Attrs *attrs, ...);
+extern int TSK_setpri(Ptr task, int priority);
 extern void fn_80978c60(Ptr task);
-extern unsigned fn_8097aea0(void);
+extern unsigned CLK_getltime(void);
 extern unsigned ATM_setu(unsigned *target, unsigned value);
 extern Ptr QUE_get(QueueElement *queue);
 extern void QUE_put(QueueElement *queue, Ptr element);
@@ -116,11 +116,11 @@ int av_mixer_init(AvMixer **out)
     mixer->unknown_252 = 0;
 
     semaphoreAttrs.name = "AUDIORENDERER_SEM";
-    mixer->audioSemaphore = fn_8097a260(0, &semaphoreAttrs);
+    mixer->audioSemaphore = SEM_create(0, &semaphoreAttrs);
     semaphoreAttrs.name = "VIDEORENDERER_SEM";
-    mixer->videoSemaphore = fn_8097a260(0, &semaphoreAttrs);
+    mixer->videoSemaphore = SEM_create(0, &semaphoreAttrs);
     semaphoreAttrs.name = "CODEC2CLOCK_SEM";
-    mixer->clockSemaphore = fn_8097a260(0, &semaphoreAttrs);
+    mixer->clockSemaphore = SEM_create(0, &semaphoreAttrs);
 
     fn_807a0adc(mixer, AUDIO);
     fn_807a0adc(mixer, VIDEO);
@@ -128,8 +128,8 @@ int av_mixer_init(AvMixer **out)
     taskAttrs.stacksize = 1024;
     taskAttrs.stackseg = heap_system;
     taskAttrs.name = "TSK_AVSYNC";
-    mixer->handler.task = fn_80977260(av_mixer_task, &taskAttrs, mixer);
-    fn_80978604(mixer->handler.task, 11);
+    mixer->handler.task = TSK_create(av_mixer_task, &taskAttrs, mixer);
+    TSK_setpri(mixer->handler.task, 11);
 
     mixer->handler.semaphore = mixer->clockSemaphore;
     codec_command_queue_create(mixer, COMMAND_QUEUE_LENGTH, heap_audio);
@@ -301,7 +301,7 @@ void fn_8079f6e4(AvCodec *codec)
 void av_clock_set(AvMixer *mixer, long long clock)
 {
     mixer->clock = clock;
-    mixer->lastTick = fn_8097aea0();
+    mixer->lastTick = CLK_getltime();
 }
 
 long long av_clock_get(AvMixer *mixer)
@@ -309,7 +309,7 @@ long long av_clock_get(AvMixer *mixer)
     unsigned now, elapsed;
     float rate = 1.0f;
 
-    now = fn_8097aea0();
+    now = CLK_getltime();
     elapsed = now - mixer->lastTick;
     mixer->lastTick = now;
     if (mixer->clock >= 0) {
