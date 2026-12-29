@@ -46,4 +46,15 @@ inline void registerStaticEvent(int initialize, int priority, CHBEventType &type
         destroy(type);
 }
 
+struct CDSIServiceDescriptor {
+    int m_requestCount;
+    int m_responseCount;
+    int m_notificationCount;
+    int m_attributeCount;
+    int m_field4;
+    int m_field5;
+    const void *m_attributeIds;
+    const void *m_responseIds;
+};
+
 #endif

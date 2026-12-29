@@ -1,9 +1,0 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-
-extern char o0873cbac[] __asm__("d_09cf6b50");
-void g0873cbac(char *, char *) __asm__("FUN_08076648");
-void f0873cbac(char *p) __asm__("FUN_0873cbac");
-void f0873cbac(char *p)
-{
-    g0873cbac(o0873cbac, p);
-}
