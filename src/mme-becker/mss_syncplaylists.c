@@ -63,10 +63,8 @@ int mss_syncplaylists(struct sync_ctx *c, uint64_t folderid)
     plss_inaccuratize_playlists(c->db, c->msid, ms, id);
     if ((rc = playlists_sync(c, id, ms)) != 0)
         return rc;
-    if (ms && mmpl_folders_set_synced(c->db, id, 1, 4, ((struct sync_thread *)c->thread)->start) < 0) {
-    fail:
+    if (ms && mmpl_folders_set_synced(c->db, id, 1, 4, ((struct sync_thread *)c->thread)->start) < 0)
         return 6;
-    }
     if (0) {
     out:
         qdb_freeresult(res);
@@ -101,7 +99,7 @@ int mss_syncplaylists(struct sync_ctx *c, uint64_t folderid)
             args[1].len = 8;
             args[1].data = &args[1].value;
             if (sql_exec(c->db, fsel, sel, args, 3, pres) == -1)
-                goto fail;
+                return 6;
             n = qdb_rows(*pres);
             if (n == 0)
                 done = one;

@@ -55,38 +55,40 @@ int mm_resolve(struct mm_resolve *r)
         dir = 0;
         goto done;
     }
-    goto check;
-denied:
-    iofunc_attr_unlock(dir);
-    return e;
-noent:
-    iofunc_attr_unlock(dir);
-    return 2;
-notdir:
-    iofunc_attr_unlock(o);
-    return 20;
-check:
-    e = iofunc_check_access(r->ctp, dir, 64, &r->info);
-    if (e)
-        goto denied;
-    do { do { p = memchr(path, '/', len); } while (0); } while (0);
-    if (p) {
+    for (;;) {
+        e = iofunc_check_access(r->ctp, dir, 64, &r->info);
+        if (e) {
+            iofunc_attr_unlock(dir);
+            return e;
+        }
+        do {
+            do
+                p = memchr(path, '/', len);
+            while (0);
+        } while (0);
+        if (!p)
+            break;
         n = p - path;
-        do { o = obj_lookup(dir, path, n); } while (0);
-        if (!o)
-            goto noent;
+        do
+            o = obj_lookup(dir, path, n);
+        while (0);
+        if (!o) {
+            iofunc_attr_unlock(dir);
+            return 2;
+        }
         iofunc_attr_lock(o);
         iofunc_attr_unlock(dir);
         {
-        register unsigned m __asm__("r2") = o->mode;
-        if ((m & 0xf000) != 0x4000)
-            goto notdir;
+            register unsigned m __asm__("r2") = o->mode;
+            if ((m & 0xf000) != 0x4000) {
+                iofunc_attr_unlock(o);
+                return 20;
+            }
         }
         dir = o;
         path = p;
         path++;
         len -= n + 1;
-        goto check;
     }
     o = obj_lookup(dir, path, len);
     if (o)

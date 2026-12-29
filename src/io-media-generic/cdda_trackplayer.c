@@ -305,7 +305,7 @@ static void error_event(void *mm, int event, const struct mmf_event *ev, unsigne
                 break;
             }
         } else {
-            if (ev->type == 2 && ev->unit == 1 && (ev->pos == 0x80000001LL || ev->pos == 0x80000002LL)) {
+            if (ev->type == 2 && ev->unit == 1 && ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((ev->pos == 0x80000001LL || ev->pos == 0x80000002LL))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) {
                 iom_error_info_t e;
 
                 e = (iom_error_info_t) { IOM_ERROR_DISC, ev->unit, ev->pos };
@@ -502,25 +502,24 @@ invalid:
                    t->length / 60000, t->length / 1000 % 60);
             t++;
         }
-        if (!count) {
+        if (!count)
             cdda_error(g, IOM_ERROR_DISC, bad_toc);
-            goto close;
+        else {
+            if (track > count)
+                cdda_error(g, IOM_ERROR_URL, "No such track");
+            else {
+                disc->refs = 1;
+                disc->ntracks = count;
+                if (!(disc->mm = MmCreateGraph(module_name)))
+                    cdda_error(g, IOM_ERROR_NO_MEMORY, "Can't allocate memory for graph");
+                else {
+                    if (disc_build(disc) == 0)
+                        return disc;
+                    MmDestroyGraph(disc->mm);
+                }
+            }
         }
-        if (track > count) {
-            cdda_error(g, IOM_ERROR_URL, "No such track");
-            goto close;
-        }
-        disc->refs = 1;
-        disc->ntracks = count;
-        if (!(disc->mm = MmCreateGraph(module_name))) {
-            cdda_error(g, IOM_ERROR_NO_MEMORY, "Can't allocate memory for graph");
-            goto close;
-        }
-        if (disc_build(disc) == 0)
-            return disc;
-        MmDestroyGraph(disc->mm);
     }
-close:
     streamer->Close(stream);
 free_disc:
     free(disc);
@@ -824,7 +823,7 @@ static void *status_thread(void *arg)
                 }
             }
             pthread_mutex_unlock(&g->event_mutex);
-            if (state > MM_STATUS_IDLE_MAX && ((int64_t)g->end <= 0 || t <= (int64_t)g->end)) {
+            if (state > MM_STATUS_IDLE_MAX && (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((int64_t)g->end <= 0 || t <= (int64_t)g->end))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) {
                 uint64_t interval;
 
                 if (t > in->track.length || t < 0) {

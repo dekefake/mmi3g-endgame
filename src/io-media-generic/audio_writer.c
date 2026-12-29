@@ -459,10 +459,8 @@ static int streamer_write(struct media_filter *f, const void *buffer, int size)
                 AoLog(3, "snd_pcm_plugin_setup failed: %s aborting", snd_strerror(err));
                 return err;
             }
-            if (written < size) {
-                if ((written = snd_pcm_plugin_write(s->pcm, buffer, size)) < size)
-                    return 0;
-            }
+            if (written < size && (written = snd_pcm_plugin_write(s->pcm, buffer, size)) < size)
+                return 0;
         }
     }
     return written;
@@ -492,29 +490,25 @@ static struct media_filter *audio_create(const AOICtrl_t *ctrl)
     priv->prio_base = param.sched_priority;
     pthread_mutex_init(&priv->mutex, 0);
     pthread_cond_init(&priv->cond, 0);
-    if (!(f->in = calloc(1, sizeof(*f->in))))
-        goto fail;
-    if (!(priv->resources = malloc(sizeof(audio_resources))))
-        goto fail;
-    memcpy(priv->resources, audio_resources, sizeof(audio_resources));
-    for (r = priv->resources; r->name; r++)
-        r->value = (char *)f->priv + (int)r->value;
-    if (!(f->in->name = strdup("RawAudioIn")))
-        goto fail;
-    priv->volume = 50;
-    priv->balance = 50;
-    priv->frags_min = 1;
-    priv->frags_max = 2;
-    priv->accuracy = 100000;
-    priv->prio_inc = 11;
-    priv->status = STATUS_IDLE;
-    f->in->type = 4;
-    f->in->direction = 1;
-    f->in->format.type = MEDIA_AUDIO;
-    f->in->filter = f;
-    return f;
-
-fail:
+    if (!(!(f->in = calloc(1, sizeof(*f->in)))) && !(!(priv->resources = malloc(sizeof(audio_resources))))) {
+        memcpy(priv->resources, audio_resources, sizeof(audio_resources));
+        for (r = priv->resources; r->name; r++)
+            r->value = (char *)f->priv + (int)r->value;
+        if (!(!(f->in->name = strdup("RawAudioIn")))) {
+            priv->volume = 50;
+            priv->balance = 50;
+            priv->frags_min = 1;
+            priv->frags_max = 2;
+            priv->accuracy = 100000;
+            priv->prio_inc = 11;
+            priv->status = STATUS_IDLE;
+            f->in->type = 4;
+            f->in->direction = 1;
+            f->in->format.type = MEDIA_AUDIO;
+            f->in->filter = f;
+            return f;
+        }
+    }
     audio_destroy(f);
     return 0;
 }
@@ -706,14 +700,12 @@ static void *audio_thread(void *arg)
                             if (f->priv->flush)
                                 break;
                         }
-                    } else if (type == 3) {
-                        if (MmfGetMraPropertyElement(mra, i, &type, &low, &high) == 0) {
-                            uint64_t value = PROPERTY_VALUE(low, high);
+                    } else if (type == 3 && MmfGetMraPropertyElement(mra, i, &type, &low, &high) == 0) {
+                        uint64_t value = PROPERTY_VALUE(low, high);
 
-                            pthread_mutex_lock(&f->priv->mutex);
-                            f->priv->written = (int64_t)(value * f->priv->byterate) / 1000000;
-                            pthread_mutex_unlock(&f->priv->mutex);
-                        }
+                        pthread_mutex_lock(&f->priv->mutex);
+                        f->priv->written = (int64_t)(value * f->priv->byterate) / 1000000;
+                        pthread_mutex_unlock(&f->priv->mutex);
                     }
                 }
                 MmfReleaseMra(mra, f->priv->pool);

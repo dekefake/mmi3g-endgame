@@ -62,40 +62,29 @@ struct mpega_filter *mpega_create(void)
     if ((o = calloc(1, sizeof *o)) == NULL)
         return NULL;
     sprintf(name, "MPEGAParser%d", mpega_count++);
-    if ((o->name = strdup(name)) == NULL)
-        goto fail;
-    o->type = 2;
-    if ((o->priv = calloc(1, sizeof *o->priv)) == NULL)
-        goto fail;
-    if ((o->priv->params = malloc(sizeof(struct mpega_params))) == NULL)
-        goto fail;
-    *(struct mpega_params *)o->priv->params = mpega_params_template;
-    for (p = o->priv->params; p->name; p++)
-        p->off = (int)o->priv + p->off;
-    if ((o->pad2 = calloc(1, sizeof *o->pad2)) == NULL)
-        goto fail;
-    if ((o->pad2->name = strdup("MPEGAudioIn")) == NULL)
-        goto fail;
-    o->pad2->type = 4;
-    o->pad2->filter = o;
-    o->pad2->flags |= 0x10;
-    o->pad2->dir = 1;
-    o->pad2->f10 = 0x80000004;
-    if ((o->pad = calloc(1, sizeof *o->pad)) == NULL)
-        goto fail;
-    if ((o->pad->name = strdup("MPEGAudioPacketsOut")) == NULL)
-        goto fail;
-    if (pthread_mutex_init(&o->priv->m18, NULL) != 0)
-        goto fail;
-    if (pthread_mutex_init(&o->priv->m10, NULL) != 0)
-        goto fail;
-    o->pad->type = 4;
-    o->pad->filter = o;
-    o->pad->dir = 2;
-    o->pad->f10 = 4;
-    o->priv->fa8 = 400;
-    return o;
-fail:
+    if (!((o->name = strdup(name)) == NULL)) {
+        o->type = 2;
+        if (!((o->priv = calloc(1, sizeof *o->priv)) == NULL) && !((o->priv->params = malloc(sizeof(struct mpega_params))) == NULL)) {
+            *(struct mpega_params *)o->priv->params = mpega_params_template;
+            for (p = o->priv->params; p->name; p++)
+                p->off = (int)o->priv + p->off;
+            if (!((o->pad2 = calloc(1, sizeof *o->pad2)) == NULL) && !((o->pad2->name = strdup("MPEGAudioIn")) == NULL)) {
+                o->pad2->type = 4;
+                o->pad2->filter = o;
+                o->pad2->flags |= 0x10;
+                o->pad2->dir = 1;
+                o->pad2->f10 = 0x80000004;
+                if (!((o->pad = calloc(1, sizeof *o->pad)) == NULL) && !((o->pad->name = strdup("MPEGAudioPacketsOut")) == NULL) && pthread_mutex_init(&o->priv->m18, NULL) == 0 && pthread_mutex_init(&o->priv->m10, NULL) == 0) {
+                    o->pad->type = 4;
+                    o->pad->filter = o;
+                    o->pad->dir = 2;
+                    o->pad->f10 = 4;
+                    o->priv->fa8 = 400;
+                    return o;
+                }
+            }
+        }
+    }
     mpega_destroy(o);
     return NULL;
 }

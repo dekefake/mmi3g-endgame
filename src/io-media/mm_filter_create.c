@@ -28,32 +28,31 @@ struct mm_filter *MmCreateFilter(struct mm_graph *g, void *aoi)
     int r, e;
 
     if (g) {
-        if (aoi == 0) {
+        if (aoi == 0)
             g->err = 22;
-            goto out;
-        }
-        ops = AoGetInterface(aoi, "AODeConstructor", 100, 0);
-        if (ops == 0) {
-            e = 0xfa0;
-            goto err;
-        }
-        f = ops->create(aoi);
-        if (f == 0) {
-            e = 0xfcd;
-        err:
-            g->err = e;
-            goto out;
-        }
-        f->aoi = aoi;
-        f->graph = g;
-        r = ev_graph_add(g, f);
-        if (r) {
-            ops->destroy(f);
-            g->err = r;
-            f = 0;
+        else {
+            ops = AoGetInterface(aoi, "AODeConstructor", 100, 0);
+            if (ops == 0) {
+                e = 0xfa0;
+                goto err;
+            }
+            f = ops->create(aoi);
+            if (f == 0) {
+                e = 0xfcd;
+            err:
+                g->err = e;
+            } else {
+                f->aoi = aoi;
+                f->graph = g;
+                r = ev_graph_add(g, f);
+                if (r) {
+                    ops->destroy(f);
+                    g->err = r;
+                    f = 0;
+                }
+            }
         }
     }
-out:
     return f;
 }
 

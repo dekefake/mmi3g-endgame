@@ -47,7 +47,7 @@ static const char *setting(const struct options *global, const struct settings *
 {
     const char *v;
 
-    if (!(v = option_get(s->options, name)) && (!global || !(v = option_get(global, name))))
+    if (!(v = option_get(s->options, name)) && ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((!global || !(v = option_get(global, name)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
         io_log(NAME, LOG_ERROR, "Couldn't find the '%s' setting", name);
     return v;
 }
@@ -77,15 +77,12 @@ static void *a2dp_init(struct module *m)
     if (!(gc = malloc(sizeof(*gc))))
         return 0;
     gc->last_id = gc->ngraphs = 0;
-    if (!(gc->audio_writer = setting(global, s, "audio_writer")))
-        goto fail;
-    if ((gc->hi_prio = numeric_setting(s, "audio-hi-prio")) < 0)
-        goto fail;
-    if ((gc->mid_prio = numeric_setting(s, "audio-mid-prio")) < 0)
-        goto fail;
-    if (pthread_mutex_init(&gc->mutex, 0) == 0)
-        return gc;
-fail:
+    if (!(!(gc->audio_writer = setting(global, s, "audio_writer")))) {
+        if (!((gc->hi_prio = numeric_setting(s, "audio-hi-prio")) < 0)) {
+            if (!((gc->mid_prio = numeric_setting(s, "audio-mid-prio")) < 0) && pthread_mutex_init(&gc->mutex, 0) == 0)
+                return gc;
+        }
+    }
     free(gc);
     return 0;
 }
@@ -165,10 +162,8 @@ static int finalize(struct a2dp *g, const char *output)
         }
         MmSetOutputStream(g->writer, s);
         io_log(NAME, LOG_DEBUG1, "Writing to %s", output);
-    } else {
-        if ((err = MmSetResourceValue(g->writer, "AudioDevice", output)))
-            io_log(NAME, LOG_ERROR, "Couldn't set audio device to '%s' (%d), carrying on anyway", output, err);
-    }
+    } else if ((err = MmSetResourceValue(g->writer, "AudioDevice", output)))
+        io_log(NAME, LOG_ERROR, "Couldn't set audio device to '%s' (%d), carrying on anyway", output, err);
     if ((err = MmFinalizeGraph(g->mm))) {
         io_log(NAME, LOG_ERROR, "Couldn't finalize the graph (%d)", err);
         return EIO;
@@ -200,18 +195,15 @@ static MmChannel_t *attach_queue(MmGraph_t *mm, MmChannel_t *out, int size, int 
     prio = 0;
     set_resource(q, "MM_QUEUE_THREAD_PRIORITY_INCREMENT", &prio);
     set_resource(q, "MM_QUEUE_SIZE", &size);
-    if (!(in = MmAcquireInputChannel(q, 0))) {
+    if (!(in = MmAcquireInputChannel(q, 0)))
         io_log(NAME, LOG_ERROR, "Couldn't get queue input channel");
-        goto fail;
-    }
-    if (MmAttachChannels(out, in)) {
+    else if (MmAttachChannels(out, in))
         io_log(NAME, LOG_ERROR, "Couldn't attach to queue input channel");
-        goto fail;
+    else {
+        if ((out = MmAcquireOutputChannel(q, 0)))
+            return out;
+        io_log(NAME, LOG_ERROR, "Couldn't acquire queue output channel");
     }
-    if ((out = MmAcquireOutputChannel(q, 0)))
-        return out;
-    io_log(NAME, LOG_ERROR, "Couldn't acquire queue output channel");
-fail:
     MmDestroyFilter(q);
     return 0;
 }
@@ -329,49 +321,43 @@ static int a2dp_set_device(struct a2dp *g, const char *device)
 
     if (g->mm) {
         err = EBUSY;
-        goto done;
+        return err;
     }
     len = strlen(device) + sizeof(scheme);
     if (!(url = malloc(len))) {
         err = ENOMEM;
-        goto done;
+        return err;
     }
     if (!(g->mm = MmCreateGraph(NAME))) {
         io_log(NAME, LOG_ERROR, "Can't allocate memory for graph");
         err = ENOMEM;
-        goto free_url;
+    } else {
+        memcpy(url, scheme, sizeof(scheme) - 1);
+        strcpy(url + sizeof(scheme) - 1, device);
+        if (!(s = AoOpenFilespec(url, "rb"))) {
+            err = errno;
+            io_log(NAME, LOG_ERROR, "Couldn't open '%s'", url);
+        } else {
+            strcpy(url, device);
+            if (!(err = build(g, s, url)) && ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((!g->output || !(err = finalize(g, g->output))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) {
+                pthread_mutex_lock(&g->mutex);
+                if ((err = pthread_create(&g->thread, 0, status_thread, g)))
+                    pthread_mutex_unlock(&g->mutex);
+                else {
+                    send_status(g, IOM_STOPPED);
+                    g->stream = s;
+                    g->url = url;
+                    pthread_mutex_unlock(&g->mutex);
+                    mmf_audio_info(g->mm, &g->audio);
+                    return 0;
+                }
+            }
+            s->streamer->Close(s);
+        }
+        MmDestroyGraph(g->mm);
+        g->mm = 0;
     }
-    memcpy(url, scheme, sizeof(scheme) - 1);
-    strcpy(url + sizeof(scheme) - 1, device);
-    if (!(s = AoOpenFilespec(url, "rb"))) {
-        err = errno;
-        io_log(NAME, LOG_ERROR, "Couldn't open '%s'", url);
-        goto destroy;
-    }
-    strcpy(url, device);
-    if ((err = build(g, s, url)))
-        goto close;
-    if (g->output && (err = finalize(g, g->output)))
-        goto close;
-    pthread_mutex_lock(&g->mutex);
-    if ((err = pthread_create(&g->thread, 0, status_thread, g))) {
-        pthread_mutex_unlock(&g->mutex);
-        goto close;
-    }
-    send_status(g, IOM_STOPPED);
-    g->stream = s;
-    g->url = url;
-    pthread_mutex_unlock(&g->mutex);
-    mmf_audio_info(g->mm, &g->audio);
-    return 0;
-close:
-    s->streamer->Close(s);
-destroy:
-    MmDestroyGraph(g->mm);
-    g->mm = 0;
-free_url:
     free(url);
-done:
     return err;
 }
 
@@ -395,7 +381,7 @@ static int a2dp_play(struct a2dp *g)
             if (!g->output)
                 err = EINVAL;
             else if (!(err = MmStart(g->mm, 0))
-                     && (!g->status.speed || !(err = set_speed(g->mm, g->status.speed)))) {
+                     && (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((!g->status.speed || !(err = set_speed(g->mm, g->status.speed)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) {
                 send_status(g, g->status.speed ? IOM_PLAYING : IOM_PAUSED);
                 pthread_cond_signal(&g->cond);
             }

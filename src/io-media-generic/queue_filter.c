@@ -105,42 +105,40 @@ static struct media_filter *queue_create(const AOICtrl_t *ctrl)
     f->priv->prio_inc = 1;
     pthread_mutex_init(&f->priv->mutex, 0);
     pthread_cond_init(&f->priv->cond, 0);
-    if (!(f->in = calloc(1, sizeof(*f->in))) || !(f->out = calloc(1, sizeof(*f->out))))
-        goto fail;
-    f->priv->size = 5;
-    f->priv->thread = -1;
-    if (!(f->priv->resources = calloc(1, sizeof(queue_resources))))
-        goto fail;
-    memcpy(f->priv->resources, queue_resources, sizeof(queue_resources));
-    for (r = f->priv->resources; r->name; r++)
-        r->value = (char *)f->priv + (int)r->value;
-    f->in->name = strdup("QueueIn");
-    if (!f->in->name)
-        goto fail;
-    f->in->type = 4;
-    f->in->filter = f;
-    f->in->direction = 1;
-    f->in->flags = CHANNEL_SINGLE;
-    f->in->format.ready = 2;
-    f->out->name = strdup("QueueOut");
-    if (!f->out->name)
-        goto fail;
-    f->out->type = 4;
-    f->out->filter = f;
-    f->out->direction = 2;
-    f->out->flags = CHANNEL_SINGLE;
-    f->out->format.state = 2;
-    f->priv->status = STATUS_IDLE;
-    f->priv->high_water = -1;
-    f->priv->low_water = 0;
-    f->priv->level = 0;
-    f->priv->max_bytes = -1;
-    f->priv->lwm_mode = 0;
-    f->priv->hwm_mode = 0;
-    f->priv->state = LEVEL_LOW;
-    return f;
-
-fail:
+    if (!(!(f->in = calloc(1, sizeof(*f->in)))) && !(!(f->out = calloc(1, sizeof(*f->out))))) {
+        f->priv->size = 5;
+        f->priv->thread = -1;
+        if (!(!(f->priv->resources = calloc(1, sizeof(queue_resources))))) {
+            memcpy(f->priv->resources, queue_resources, sizeof(queue_resources));
+            for (r = f->priv->resources; r->name; r++)
+                r->value = (char *)f->priv + (int)r->value;
+            f->in->name = strdup("QueueIn");
+            if (f->in->name) {
+                f->in->type = 4;
+                f->in->filter = f;
+                f->in->direction = 1;
+                f->in->flags = CHANNEL_SINGLE;
+                f->in->format.ready = 2;
+                f->out->name = strdup("QueueOut");
+                if (f->out->name) {
+                    f->out->type = 4;
+                    f->out->filter = f;
+                    f->out->direction = 2;
+                    f->out->flags = CHANNEL_SINGLE;
+                    f->out->format.state = 2;
+                    f->priv->status = STATUS_IDLE;
+                    f->priv->high_water = -1;
+                    f->priv->low_water = 0;
+                    f->priv->level = 0;
+                    f->priv->max_bytes = -1;
+                    f->priv->lwm_mode = 0;
+                    f->priv->hwm_mode = 0;
+                    f->priv->state = LEVEL_LOW;
+                    return f;
+                }
+            }
+        }
+    }
     queue_destroy(f);
     return 0;
 }
@@ -251,10 +249,8 @@ static unsigned queue_get_buffer(struct media_channel *c, void **mra)
                     f->priv->state = LEVEL_LOW;
                 }
             }
-            if (--f->priv->count) {
-                if (++f->priv->head == f->priv->size)
-                    f->priv->head = 0;
-            }
+            if (--f->priv->count && ++f->priv->head == f->priv->size)
+                f->priv->head = 0;
             status = STATUS_PLAYING;
             if (f->priv->level < f->priv->max_bytes)
                 f->priv->fill = 1;
@@ -307,8 +303,8 @@ static void *queue_thread(void *arg)
             }
             if (++f->priv->count == f->priv->size || f->priv->level >= f->priv->max_bytes)
                 f->priv->fill = 0;
-            if ((f->priv->level >= f->priv->low_water || f->priv->count == f->priv->size)
-                && f->priv->state <= LEVEL_LOW) {
+            if (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((f->priv->level >= f->priv->low_water || f->priv->count == f->priv->size)
+               ))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) && f->priv->state <= LEVEL_LOW) {
                 f->priv->state = LEVEL_NORMAL;
                 if (f->priv->lwm_mode & LWM_LEAVE) {
                     int event = LWM_LEAVE;

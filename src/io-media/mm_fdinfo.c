@@ -58,74 +58,73 @@ int mm_fdinfo(struct ctp *ctp, struct fdinfo_msg *msg, struct ocb *ocb)
     const char *s;
 
     r = iofunc_fdinfo(ctp, ocb, 0, (char *)msg + 8);
-    if (r)
-        goto out;
-    path = msg->path;
-    flags = msg->flags & 1;
-    max = msg->path_len;
-    len = resmgr_pathname(a->mount->id, flags, path, 0x400);
-    if (len < 0) {
-        r = *__get_errno_ptr();
-        goto out;
-    }
-    if (a->parent == 0) {
-        ctp->iov[0].base = msg;
-        ctp->iov[0].len = len + 72;
-        r = -1;
-    } else {
-        ctp->iov[0].base = msg;
-        ctp->iov[0].len = len + 71;
-        r = -1;
-        memset(path + len - 1, '?', 10);
-        do {
-            if (a->namelen)
-                len += 1 + a->namelen;
-            else
-                len += 12;
-            a = a->parent;
-        } while (a->parent);
-        a = ocb->attr;
-        if ((a->mode & 0xf000) != 0x4000)
-            len--;
-    }
-    if (len > max) {
-        r = 0xf0;
-        goto out;
-    }
-    if (a->parent == 0)
-        goto out;
-    first = 0;
-    len += 72;
-    for (;;) {
-        int n = a->namelen;
-
-        if (n)
-            s = a->name;
-        else {
-            s = "(unlinked)";
-            n = 10;
+    if (!r) {
+        path = msg->path;
+        flags = msg->flags & 1;
+        max = msg->path_len;
+        len = resmgr_pathname(a->mount->id, flags, path, 0x400);
+        if (len < 0) {
+            r = *__get_errno_ptr();
+            return r;
         }
-        iov[0].base = s;
-        iov[0].len = n;
-        s = "/";
-        if (first == 0) {
-            if ((a->mode & 0xf000) == 0x4000)
-                first = 2;
-            else {
+        if (a->parent == 0) {
+            ctp->iov[0].base = msg;
+            ctp->iov[0].len = len + 72;
+            r = -1;
+        } else {
+            ctp->iov[0].base = msg;
+            ctp->iov[0].len = len + 71;
+            r = -1;
+            memset(path + len - 1, '?', 10);
+            do {
+                if (a->namelen)
+                    len += 1 + a->namelen;
+                else
+                    len += 12;
+                a = a->parent;
+            } while (a->parent);
+            a = ocb->attr;
+            if ((a->mode & 0xf000) != 0x4000)
+                len--;
+        }
+        if (len > max) {
+            r = 0xf0;
+            return r;
+        }
+        if (a->parent != 0) {
+            first = 0;
+            len += 72;
+            for (;;) {
+                int n = a->namelen;
+
+                if (n)
+                    s = a->name;
+                else {
+                    s = "(unlinked)";
+                    n = 10;
+                }
+                iov[0].base = s;
+                iov[0].len = n;
+                s = "/";
+                if (first == 0) {
+                    if ((a->mode & 0xf000) == 0x4000)
+                        first = 2;
+                    else {
+                        first = 1;
+                        s++;
+                    }
+                }
+                iov[1].base = s;
+                iov[1].len = first;
+                len -= first + n;
+                if (resmgr_msgwritev(ctp, iov, 2, len) < 0)
+                    return *__get_errno_ptr();
+                if (a->parent == 0)
+                    break;
+                a = a->parent;
                 first = 1;
-                s++;
             }
         }
-        iov[1].base = s;
-        iov[1].len = first;
-        len -= first + n;
-        if (resmgr_msgwritev(ctp, iov, 2, len) < 0)
-            return *__get_errno_ptr();
-        if (a->parent == 0)
-            break;
-        a = a->parent;
-        first = 1;
     }
-out:
     return r;
 }

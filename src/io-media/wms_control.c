@@ -259,20 +259,17 @@ struct wms_filter *wms_create(void)
         return (struct wms_filter *)wms_destroy(h);
     h->type = 2;
     h->dev = calloc(1, sizeof *h->dev);
-    if (!h->dev)
-        goto fail;
-    if (!(h->dev->res = calloc(1, sizeof(struct wms_attrs))))
-        goto fail;
-    *(struct wms_attrs *)h->dev->res = wms_resources;
-    for (a = h->dev->res; a->name; a++)
-        a->offset = (int)h->dev + a->offset;
-    h->dev->fd = -1;
-    h->dev->skip = 0;
-    h->dev->skip_group = 0;
-    h->dev->flags = 16;
-    if (pthread_mutex_init(&h->dev->mutex, 0) == 0)
-        return h;
-fail:
+    if (h->dev && !(!(h->dev->res = calloc(1, sizeof(struct wms_attrs))))) {
+        *(struct wms_attrs *)h->dev->res = wms_resources;
+        for (a = h->dev->res; a->name; a++)
+            a->offset = (int)h->dev + a->offset;
+        h->dev->fd = -1;
+        h->dev->skip = 0;
+        h->dev->skip_group = 0;
+        h->dev->flags = 16;
+        if (pthread_mutex_init(&h->dev->mutex, 0) == 0)
+            return h;
+    }
     wms_destroy(h);
     return 0;
 }
@@ -397,11 +394,9 @@ int wms_resume(struct wms_filter *h)
             pthread_mutex_unlock(&h->dev->mutex);
             return -1;
         }
-    } else {
-        if (wms_dcmd(h->dev, 0x50d, 0, 0) != 0) {
-            pthread_mutex_unlock(&h->dev->mutex);
-            return -1;
-        }
+    } else if (wms_dcmd(h->dev, 0x50d, 0, 0) != 0) {
+        pthread_mutex_unlock(&h->dev->mutex);
+        return -1;
     }
     h->dev->state = 1;
     h->dev->flags = 0x100;
@@ -570,41 +565,40 @@ void *wms_get_resources(struct wms_filter *f)
     int tp[2];
     int type;
 
-    if (f == 0 || (type = f->type) != 2)
-        goto fail;
-    s.id = 1;
-    s.value = 0;
-    if (f->dev->fd > 0) {
-        if (wms_dcmd(f->dev, 0x4008056e, tp, 8) == 0) {
-            f->dev->len = tp[0];
-            f->dev->pos = tp[1];
-        } else
-            AoLog(type, "wms_control: DCMD_HBWMS_GET_TRACK_POSITION error");
-        if (wms_dcmd(f->dev, 0xc0080579, &s, 8) == 0)
-            f->dev->repeat = s.value;
-        else
-            AoLog(2, "wms_control: DCMD_HBWMS_GET_PLAYER_SETTING error");
+    if (f != 0 && !((type = f->type) != 2)) {
+        s.id = 1;
         s.value = 0;
-        s.id = 2;
-        if (wms_dcmd(f->dev, 0xc0080579, &s, 8) == 0)
-            f->dev->shuffle = s.value;
-        else
-            AoLog(2, "wms_control: DCMD_HBWMS_GET_PLAYER_SETTING error");
-        s.id = 3;
-        s.value = 0;
-        if (wms_dcmd(f->dev, 0xc0080579, &s, 8) == 0)
-            f->dev->scan = s.value;
-        else
-            AoLog(2, "wms_control: DCMD_HBWMS_GET_PLAYER_SETTING error");
-        s.id = 4;
-        s.value = 0;
-        if (wms_dcmd(f->dev, 0xc0080579, &s, 8) == 0)
-            f->dev->eq = s.value;
-        else
-            AoLog(2, "wms_control: DCMD_HBWMS_GET_PLAYER_SETTING error");
+        if (f->dev->fd > 0) {
+            if (wms_dcmd(f->dev, 0x4008056e, tp, 8) == 0) {
+                f->dev->len = tp[0];
+                f->dev->pos = tp[1];
+            } else
+                AoLog(type, "wms_control: DCMD_HBWMS_GET_TRACK_POSITION error");
+            if (wms_dcmd(f->dev, 0xc0080579, &s, 8) == 0)
+                f->dev->repeat = s.value;
+            else
+                AoLog(2, "wms_control: DCMD_HBWMS_GET_PLAYER_SETTING error");
+            s.value = 0;
+            s.id = 2;
+            if (wms_dcmd(f->dev, 0xc0080579, &s, 8) == 0)
+                f->dev->shuffle = s.value;
+            else
+                AoLog(2, "wms_control: DCMD_HBWMS_GET_PLAYER_SETTING error");
+            s.id = 3;
+            s.value = 0;
+            if (wms_dcmd(f->dev, 0xc0080579, &s, 8) == 0)
+                f->dev->scan = s.value;
+            else
+                AoLog(2, "wms_control: DCMD_HBWMS_GET_PLAYER_SETTING error");
+            s.id = 4;
+            s.value = 0;
+            if (wms_dcmd(f->dev, 0xc0080579, &s, 8) == 0)
+                f->dev->eq = s.value;
+            else
+                AoLog(2, "wms_control: DCMD_HBWMS_GET_PLAYER_SETTING error");
+        }
+        return f->dev->res;
     }
-    return f->dev->res;
-fail:
     return 0;
 }
 
@@ -619,69 +613,68 @@ int wms_set_resource(struct wms_filter *f, const char *name, void *value)
     const int *r;
     struct ao_resource *res;
 
-    if (name == 0 || f == 0 || f->type != 2)
-        goto fail;
-    res = f->dev->res;
-    for (i = 0; i < 15; i++) {
-        if (strcmp(wms_resources.a[i].name, name) != 0 || !(wms_resources.a[i].type & 0x20000000))
-            continue;
-        if (strcmp("MM_WMS_PATH", name) == 0 && f->dev->fd != -1)
-            return 22;
-        if (strcmp("MM_WMS_NEXT", name) == 0)
-            return wms_next_track(f->dev);
-        if (strcmp("MM_WMS_PREV", name) == 0)
-            return wms_prev_track(f->dev);
-        if (strcmp("MM_WMS_SCAN_FWD", name) == 0)
-            return wms_scan_forward(f, 0, 0);
-        if (strcmp("MM_WMS_SCAN_RWD", name) == 0)
-            return wms_scan_backward(f, 0, 0);
-        if (strcmp("MM_WMS_NEXT_GROUP", name) == 0)
-            return wms_next_group(f->dev);
-        if (strcmp("MM_WMS_PREV_GROUP", name) == 0)
-            return wms_prev_group(f->dev);
-        if (strcmp("EqualizerState", name) == 0) {
-            eq.id = 1;
-            eq.value = *(int *)value;
-            if (wms_wait_event(f, (struct wms_event *) &eq))
+    if (name != 0 && f != 0 && f->type == 2) {
+        res = f->dev->res;
+        for (i = 0; i < 15; i++) {
+            if (strcmp(wms_resources.a[i].name, name) != 0 || !(wms_resources.a[i].type & 0x20000000))
+                continue;
+            if (strcmp("MM_WMS_PATH", name) == 0 && f->dev->fd != -1)
                 return 22;
+            if (strcmp("MM_WMS_NEXT", name) == 0)
+                return wms_next_track(f->dev);
+            if (strcmp("MM_WMS_PREV", name) == 0)
+                return wms_prev_track(f->dev);
+            if (strcmp("MM_WMS_SCAN_FWD", name) == 0)
+                return wms_scan_forward(f, 0, 0);
+            if (strcmp("MM_WMS_SCAN_RWD", name) == 0)
+                return wms_scan_backward(f, 0, 0);
+            if (strcmp("MM_WMS_NEXT_GROUP", name) == 0)
+                return wms_next_group(f->dev);
+            if (strcmp("MM_WMS_PREV_GROUP", name) == 0)
+                return wms_prev_group(f->dev);
+            if (strcmp("EqualizerState", name) == 0) {
+                eq.id = 1;
+                eq.value = *(int *)value;
+                if (wms_wait_event(f, (struct wms_event *) &eq))
+                    return 22;
+            }
+            if (strcmp("RepeatState", name) == 0) {
+                rep.id = 2;
+                rep.value = *(int *)value;
+                if (wms_wait_event(f, (struct wms_event *) &rep))
+                    return 22;
+            }
+            if (strcmp("ShuffleState", name) == 0) {
+                shuf.id = 3;
+                shuf.value = *(int *)value;
+                if (wms_wait_event(f, (struct wms_event *) &shuf))
+                    return 22;
+            }
+            if (strcmp("ScanState", name) == 0) {
+                scan.id = 4;
+                scan.value = *(int *)value;
+                if (wms_wait_event(f, (struct wms_event *) &scan))
+                    return 22;
+            }
+            switch (wms_resources.a[i].type & 0xff) {
+            case 1:
+                r = (const int *)wms_resources.a[i].range;
+                v = *(int *)value;
+                if (v < r[0])
+                    v = r[0];
+                if (v > r[1])
+                    v = r[1];
+                *(int *)res[i].offset = v;
+                break;
+            case 4:
+                if (strlen(value) > 0x7ff)
+                    return 22;
+                strcpy((char *)res[i].offset, value);
+                break;
+            }
+            return 0;
         }
-        if (strcmp("RepeatState", name) == 0) {
-            rep.id = 2;
-            rep.value = *(int *)value;
-            if (wms_wait_event(f, (struct wms_event *) &rep))
-                return 22;
-        }
-        if (strcmp("ShuffleState", name) == 0) {
-            shuf.id = 3;
-            shuf.value = *(int *)value;
-            if (wms_wait_event(f, (struct wms_event *) &shuf))
-                return 22;
-        }
-        if (strcmp("ScanState", name) == 0) {
-            scan.id = 4;
-            scan.value = *(int *)value;
-            if (wms_wait_event(f, (struct wms_event *) &scan))
-                return 22;
-        }
-        switch (wms_resources.a[i].type & 0xff) {
-        case 1:
-            r = (const int *)wms_resources.a[i].range;
-            v = *(int *)value;
-            if (v < r[0])
-                v = r[0];
-            if (v > r[1])
-                v = r[1];
-            *(int *)res[i].offset = v;
-            break;
-        case 4:
-            if (strlen(value) > 0x7ff)
-                goto fail;
-            strcpy((char *)res[i].offset, value);
-            break;
-        }
-        return 0;
     }
-fail:
     return 22;
 }
 

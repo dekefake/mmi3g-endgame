@@ -232,9 +232,7 @@ int _trkcache_update(struct cc *cc)
             memset(&((struct cc_trkcache *)cc->trkcache)[i], 0, sizeof(struct cc_trkcache));
         changed = 1;
         cc->trkcache_index = 10;
-    } else {
-        if ((unsigned)cc->trkcache_index > 2)
-            goto out;
+    } else if ((unsigned)cc->trkcache_index <= 2) {
         if (((struct cc_trkcache *)cc->trkcache)[0].valid && ((struct cc_trkcache *)cc->trkcache)[0].offset == 0)
             return 0;
         n = 10 - cc->trkcache_index;
@@ -245,7 +243,6 @@ int _trkcache_update(struct cc *cc)
         changed = 1;
         cc->trkcache_index = 10;
     }
-out:
     if (changed)
         return _trkcache_fill(cc);
     return 0;
@@ -317,12 +314,10 @@ int _trkcache_fill(struct cc *cc)
             rc = sql_exec(&cc->db, 0xa2, "SELECT library.fid, library.msid,library.ftype,library.folderid,library.tracknum,       library.titlenum,library.audio_index,library.accurate,       mediastores.mountpath,        mediastores.mountpath || '/' || folders.basepath || '/' || library.filename AS filename,       mediastores.mssname, mediastores.storage_type, slots.slottype, library.accurate,       library.num_channels, library_extra.playable  FROM trksessionview, library, mediastores, folders, slots, library_extra WHERE trksessionview.trksessionid = ?3   AND library.fid = trksessionview.fid   AND library.folderid = folders.folderid   AND library.msid = mediastores.msid   AND library.msid = slots.msid   AND library_extra.fid = library.fid ORDER BY trksessionview.sequentialid  LIMIT ?2 OFFSET ?1", args, 3, &res);
         else
             rc = sql_exec(&cc->db, 0xa1, "SELECT library.fid, library.msid,library.ftype,library.folderid,library.tracknum,       library.titlenum,library.audio_index,library.accurate,       mediastores.mountpath,       mediastores.mountpath || '/' || folders.basepath || '/' || library.filename AS filename,       mediastores.mssname, mediastores.storage_type, slots.slottype, library.accurate,       library.num_channels, library_extra.playable  FROM trksessionview, library, mediastores, folders, slots, library_extra WHERE trksessionview.trksessionid = ?3   AND library.fid = trksessionview.fid   AND library.folderid = folders.folderid   AND library.msid = mediastores.msid   AND library.msid = slots.msid   AND library_extra.fid = library.fid ORDER BY trksessionview.randomid  LIMIT ?2 OFFSET ?1", args, 3, &res);
-    } else {
-        if (cc->randommode == 0)
-            sql_exec(&cc->db, 0xa0, "SELECT browse.bid, browse.msid, NULL AS ftype, NULL AS folderid, NULL AS tracknum,       NULL AS titlenum, NULL AS audio_index, 0 AS accurate,       mediastores.mountpath,        NULL AS filename,       mediastores.mssname, mediastores.storage_type, slots.slottype, 0 AS accurate,       0 AS num_channels, 1 AS playable  FROM trksessionview, browse, mediastores, slots WHERE trksessionview.trksessionid = ?3   AND browse.bid = trksessionview.fid   AND browse.msid = mediastores.msid   AND browse.msid = slots.msid ORDER BY trksessionview.sequentialid  LIMIT ?2 OFFSET ?1", args, 3, &res);
-        else
-            sql_exec(&cc->db, 0x9f, "SELECT browse.bid, browse.msid, NULL AS ftype, NULL AS folderid, NULL AS tracknum,       NULL AS titlenum, NULL AS audio_index, 0 AS accurate,       mediastores.mountpath,        NULL AS filename,       mediastores.mssname, mediastores.storage_type, slots.slottype, 0 AS accurate,       0 AS num_channels, 1 AS playable  FROM trksessionview, browse, mediastores, slots WHERE trksessionview.trksessionid = ?3   AND browse.bid = trksessionview.fid   AND browse.msid = mediastores.msid   AND browse.msid = slots.msid ORDER BY trksessionview.randomid  LIMIT ?2OFFSET ?1", args, 3, &res);
-    }
+    } else if (cc->randommode == 0)
+        sql_exec(&cc->db, 0xa0, "SELECT browse.bid, browse.msid, NULL AS ftype, NULL AS folderid, NULL AS tracknum,       NULL AS titlenum, NULL AS audio_index, 0 AS accurate,       mediastores.mountpath,        NULL AS filename,       mediastores.mssname, mediastores.storage_type, slots.slottype, 0 AS accurate,       0 AS num_channels, 1 AS playable  FROM trksessionview, browse, mediastores, slots WHERE trksessionview.trksessionid = ?3   AND browse.bid = trksessionview.fid   AND browse.msid = mediastores.msid   AND browse.msid = slots.msid ORDER BY trksessionview.sequentialid  LIMIT ?2 OFFSET ?1", args, 3, &res);
+    else
+        sql_exec(&cc->db, 0x9f, "SELECT browse.bid, browse.msid, NULL AS ftype, NULL AS folderid, NULL AS tracknum,       NULL AS titlenum, NULL AS audio_index, 0 AS accurate,       mediastores.mountpath,        NULL AS filename,       mediastores.mssname, mediastores.storage_type, slots.slottype, 0 AS accurate,       0 AS num_channels, 1 AS playable  FROM trksessionview, browse, mediastores, slots WHERE trksessionview.trksessionid = ?3   AND browse.bid = trksessionview.fid   AND browse.msid = mediastores.msid   AND browse.msid = slots.msid ORDER BY trksessionview.randomid  LIMIT ?2OFFSET ?1", args, 3, &res);
     if (rc == -1) {
         MME_LOG(2, "_trkcache_update_invalid", 5863, 0, "Unable to get information for updating the trkview for trksessionid %lld trkoffset %lld", cc->trksid, offset);
         return -1;
@@ -426,9 +421,8 @@ int _setparams(struct cc *cc, struct cc_track *trk, void *res, int row)
             trk->state = 0;
         else
             trk->state = mme_util_decodeextension(ext);
-    } else {
+    } else
         trk->state = *(unsigned *)qdb_cell(res, row, 2);
-    }
     if (qdb_cell(res, row, 4))
         trk->track = *(unsigned *)qdb_cell(res, row, 4);
     if (qdb_cell(res, row, 5))
@@ -474,7 +468,7 @@ int _setparams(struct cc *cc, struct cc_track *trk, void *res, int row)
         trk->playflags |= 4;
     else if (trk->mediatype == 3 && trk->state == 5)
         trk->playflags |= 3;
-    else if ((trk->mediatype == 4 || trk->mediatype == 5) && trk->state == 5)
+    else if ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((trk->mediatype == 4 || trk->mediatype == 5))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) && trk->state == 5)
         trk->playflags |= 7;
     else if (((trk->mediatype == 4 || trk->mediatype == 5) && trk->state != 5) || trk->state == 2)
         trk->playflags |= 4;

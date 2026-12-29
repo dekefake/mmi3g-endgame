@@ -873,32 +873,31 @@ void *mmf_add_queue(void *graph, void *out, int size, int prio, void **pflt)
     if (pflt)
         *pflt = 0;
     f = MmFindFilter(graph, "queue_filter");
-    if (f == 0)
-        goto nofilter;
-    if (MmSetResourceValue(f, "MM_QUEUE_THREAD_PRIORITY_BASE", &prio))
-        io_log(mmf_name, 7, "Queue didn't support setting base priority.");
-    prio = 0;
-    if (MmSetResourceValue(f, "MM_QUEUE_THREAD_PRIORITY_INCREMENT", &prio))
-        io_log(mmf_name, 7, "Queue didn't support setting priority increment.");
-    ch = MmAcquireInputChannel(f, 0);
-    if (ch) {
-        if (MmAttachChannels(out, ch)) {
-            io_log(mmf_name, 2, "Couldn't attach to queue input channel");
-            MmDestroyFilter(f);
-            return 0;
+    if (f != 0) {
+        if (MmSetResourceValue(f, "MM_QUEUE_THREAD_PRIORITY_BASE", &prio))
+            io_log(mmf_name, 7, "Queue didn't support setting base priority.");
+        prio = 0;
+        if (MmSetResourceValue(f, "MM_QUEUE_THREAD_PRIORITY_INCREMENT", &prio))
+            io_log(mmf_name, 7, "Queue didn't support setting priority increment.");
+        ch = MmAcquireInputChannel(f, 0);
+        if (ch) {
+            if (MmAttachChannels(out, ch)) {
+                io_log(mmf_name, 2, "Couldn't attach to queue input channel");
+                MmDestroyFilter(f);
+                return 0;
+            }
+            if ((out = MmAcquireOutputChannel(f, 0)) == 0) {
+                io_log(mmf_name, 2, "Couldn't acquire queue output channel");
+                MmDestroyFilter(f);
+                return 0;
+            }
+            MmSetResourceValue(f, "MM_QUEUE_SIZE", &size);
+            goto done;
         }
-        if ((out = MmAcquireOutputChannel(f, 0)) == 0) {
-            io_log(mmf_name, 2, "Couldn't acquire queue output channel");
-            MmDestroyFilter(f);
-            return 0;
-        }
-        MmSetResourceValue(f, "MM_QUEUE_SIZE", &size);
-        goto done;
+        io_log(mmf_name, 2, "Couldn't get queue input channel");
+        MmDestroyFilter(f);
+        return 0;
     }
-    io_log(mmf_name, 2, "Couldn't get queue input channel");
-    MmDestroyFilter(f);
-    return 0;
-nofilter:
     io_log(mmf_name, 2, "Couldn't create queue filter");
     return 0;
 done:

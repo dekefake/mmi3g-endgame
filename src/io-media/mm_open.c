@@ -70,57 +70,56 @@ int mm_open(void *ctp, struct mm_connect_msg *msg, char *handle)
     r.msg = msg;
     io_log(0, 7, "open('%s')", msg->path);
     err = mm_resolve(&r);
-    if (err)
-        goto out;
-    dattr = r.dattr;
-    attr = r.attr;
-    if (attr) {
-        if ((msg->eflag & 1) && (attr->mode & 0xf000) != 0x4000)
-            err = 20;
-        else
-            err = iofunc_open(ctp, msg, attr, 0, &r.info);
-    } else {
-        err = iofunc_open(ctp, msg, 0, dattr, &r.info);
-        if (err) {
-            io_log(0, 7, "open('%s', subtype=%d): errno=%d", msg->path, msg->subtype, err);
-            iofunc_attr_unlock(dattr);
-            return err;
+    if (!err) {
+        dattr = r.dattr;
+        attr = r.attr;
+        if (attr) {
+            if ((msg->eflag & 1) && (attr->mode & 0xf000) != 0x4000)
+                err = 20;
+            else
+                err = iofunc_open(ctp, msg, attr, 0, &r.info);
+        } else {
+            err = iofunc_open(ctp, msg, 0, dattr, &r.info);
+            if (err) {
+                io_log(0, 7, "open('%s', subtype=%d): errno=%d", msg->path, msg->subtype, err);
+                iofunc_attr_unlock(dattr);
+                return err;
+            }
+            if (dattr->cls->create == 0) {
+                iofunc_attr_unlock(dattr);
+                io_log(0, 7, "open('%s', subtype=%d): ENOTSUP", msg->path, msg->subtype);
+                return 48;
+            }
+            err = dattr->cls->create(&r, msg);
+            if (err == 0) {
+                attr = r.attr;
+                iofunc_attr_lock(attr);
+            }
         }
-        if (dattr->cls->create == 0) {
-            iofunc_attr_unlock(dattr);
-            io_log(0, 7, "open('%s', subtype=%d): ENOTSUP", msg->path, msg->subtype);
-            return 48;
-        }
-        err = dattr->cls->create(&r, msg);
         if (err == 0) {
-            attr = r.attr;
-            iofunc_attr_lock(attr);
+            ocb = ocb_calloc(ctp, attr);
+            if (ocb == 0)
+                err = 12;
+            else {
+                err = iofunc_ocb_attach(ctp, msg, ocb, attr, handle + 0xc0);
+                if (err)
+                    ocb_free(ocb);
+                else if (attr->cls->flags & 1)
+                    reader_init(ocb, msg->ioflag);
+            }
         }
-    }
-    if (err == 0) {
-        ocb = ocb_calloc(ctp, attr);
-        if (ocb == 0)
-            err = 12;
-        else {
-            err = iofunc_ocb_attach(ctp, msg, ocb, attr, handle + 0xc0);
-            if (err)
-                ocb_free(ocb);
-            else if (attr->cls->flags & 1)
-                reader_init(ocb, msg->ioflag);
+        if (attr) {
+            if (err == 0 || r.attr)
+                iofunc_attr_unlock(attr);
+            else {
+                iofunc_attr_unlock(attr);
+                obj_unlink(attr);
+                dattr = 0;
+            }
         }
+        if (dattr)
+            iofunc_attr_unlock(dattr);
     }
-    if (attr) {
-        if (err == 0 || r.attr)
-            iofunc_attr_unlock(attr);
-        else {
-            iofunc_attr_unlock(attr);
-            obj_unlink(attr);
-            dattr = 0;
-        }
-    }
-    if (dattr)
-        iofunc_attr_unlock(dattr);
-out:
     io_log(0, 6, "open( '%s' ): %s", msg->path, err ? strerror(err) : "success");
     return err;
 }

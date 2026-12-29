@@ -1101,7 +1101,7 @@ void _msgbookmarkcreate(struct cc *cc, int rcvid, unsigned flags, void *m)
             MME_LOG(3, "_msgbookmarkcreate", 1643, 1, "Cannot create bookmarks on iPods");
         return;
     }
-    if (state == 5 && (type == 6 || type == 3 || type == 4 || type == 5)) {
+    if (state == 5 && ((((((((((((((((((((((((((((((type == 6 || type == 3 || type == 4 || type == 5))))))))))))))))))))))))))))))) {
         size = iom_save_state(cc->graph, 0, 0);
         if (size > 0) {
             if ((buf = calloc(1, size)) == 0) {
@@ -1309,7 +1309,7 @@ void _msgplaybookmark(struct cc *cc, int rcvid, unsigned flags, void *m)
         if (!(flags & 0x20))
             MsgReply(rcvid, 0, 0, 0);
         mode = 0;
-        if (ftype == 5 && (stype == 6 || stype == 3 || stype == 4 || stype == 5))
+        if (ftype == 5 && ((((((((((((((((((((((((((((((((((stype == 6 || stype == 3 || stype == 4 || stype == 5)))))))))))))))))))))))))))))))))))
             mode = 1;
         mode |= 2;
         if (_resumefid(cc, fid, mode, data, len) >= 0)
@@ -1344,17 +1344,16 @@ void _msgcmd(struct cc *cc, int rcvid, unsigned flags, void *m)
     }
     if (!(flags & 0x20))
         MsgReply(rcvid, 0, 0, 0);
-    if (iom_send_command(cc->graph, msg->a) != -1)
-        goto done;
-    iom_error(cc, ioerr);
-    _mapiomerror(cc, &cc->trk.fid, ioerr, &e);
-    e.d.cmd.type = 2;
-    e.d.cmd.value = msg->a;
-    ntfy_add_event(cc->id, 1, 0x16, &e, 0x18);
-    if (flags & 0x20)
-        MsgError(rcvid, errno);
-    return;
-done:
+    if (iom_send_command(cc->graph, msg->a) == -1) {
+        iom_error(cc, ioerr);
+        _mapiomerror(cc, &cc->trk.fid, ioerr, &e);
+        e.d.cmd.type = 2;
+        e.d.cmd.value = msg->a;
+        ntfy_add_event(cc->id, 1, 0x16, &e, 0x18);
+        if (flags & 0x20)
+            MsgError(rcvid, errno);
+        return;
+    }
     if (flags & 0x20)
         MsgReply(rcvid, 0, 0, 0);
 }
@@ -2147,8 +2146,8 @@ int _getgraph(struct cc *cc, struct cc_track *t)
 
 int _samegraph(struct cc *cc, struct cc_track *t)
 {
-    if (cc->graph != -1 && (cc->trk.state != 5 || strcmp(t->mstype, "mediafs_2wire") == 0)
-        && cc->trk.msid == t->msid && strcmp(cc->trk.mstype, t->mstype) == 0)
+    if (cc->graph != -1 && ((((((((((((((((((((((((((((((((((((cc->trk.state != 5 || strcmp(t->mstype, "mediafs_2wire") == 0)
+       ))))))))))))))))))))))))))))))))))) && cc->trk.msid == t->msid && strcmp(cc->trk.mstype, t->mstype) == 0)
         return 1;
     return 0;
 }
@@ -2259,7 +2258,7 @@ int _attachinput(struct cc *cc, struct cc_track *t, char retry)
             if (verbose > 2)
                 MME_LOG(5, "_attachinput", 3276, 3, "Attached input url (%s)", url);
             free(url);
-            if ((t->mediatype == 6 || t->mediatype == 3) && iom_set_audio(cc->graph, t->audio1, t->audio2) == -1)
+            if (((((((((((((((((((((((((((((((((((((t->mediatype == 6 || t->mediatype == 3)))))))))))))))))))))))))))))))))))) && iom_set_audio(cc->graph, t->audio1, t->audio2) == -1)
                 MME_LOG(2, "_attachinput", 3291, 0, "Unable to set audio: %s (%d);  continuing anyway.", strerror(errno), errno);
         }
     }
