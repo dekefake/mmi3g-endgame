@@ -5802,10 +5802,26 @@ source src/MMI3GApplication/hb/retCtorAV9.cc
 defines 0860a170
 source src/MMI3GApplication/hb/smallAV10b.cc
 defines 0860aac4
-source src/MMI3GApplication/hb/staticInitEventAll.cc
+source src/MMI3GApplication/event/CHBProxyEventStaticInit.cc
 defines 08072568
 source src/MMI3GApplication/hb/staticInitHelpers.cc
-defines 08556a50 080820cc 08060144 0809a7a0 086d1850 080d8cc4
+defines 08556a50 080d8cc4
+08609ae0 0805e158
+08609af8 0805e55c
+source src/MMI3GApplication/hb/CHBAsserterStaticInit.cc
+defines 080820cc
+08609ae0 0805e158
+08609af8 0805e55c
+source src/MMI3GApplication/most/CHBMOSTServiceBrokerImplStaticInit.cc
+defines 08060144
+08609ae0 0805e158
+08609af8 0805e55c
+source src/MMI3GApplication/most/CHBFunctionBaseStaticInit.cc
+defines 0809a7a0
+08609ae0 0805e158
+08609af8 0805e55c
+source src/MMI3GApplication/swdl/CSWDLMuINICClientStaticInit.cc
+defines 086d1850
 08609ae0 0805e158
 08609af8 0805e55c
 source src/MMI3GApplication/hb/switchNameAll.cc
