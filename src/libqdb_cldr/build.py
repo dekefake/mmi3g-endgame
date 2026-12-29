@@ -6,7 +6,7 @@ def build(b):
     b.gcc, b.ld = "2.95", "2.15"
     start, end = b.crt("crti", "crtbegin", old=True)
     libsqlite3, libc = (b.stub(name, "sdk1.sizes") for name in ("libsqlite3.so.1", "libc.so.2"))
-    unit = b.cc("cldr.c", "-O -fPIC -fno-delayed-branch", "sh3e")
+    unit = b.cc("cldr.c", "-O -fPIC", "sh3e")
 
     library = b.link_shared("libqdb_cldr.elf", "libqdb_cldr.so.1", *start, unit, libsqlite3, libc, *end)
     b.qnx_info(library, "libqdb_cldr.so.1", "--usemsg", "--no-trim", NAME="libqdb_cldr.so",

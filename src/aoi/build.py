@@ -3,7 +3,7 @@ out = "libaoi.so.1"
 orig = "ifs-root_41/mnt/ifs-root/usr/lib/libaoi.so.1"
 
 FLAGS = ("-nostdinc -I$QNX_INCLUDE -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ "
-         "-D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -O2 -fPIC -fno-delayed-branch")
+         "-D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -O2 -fPIC")
 
 
 def build(b):

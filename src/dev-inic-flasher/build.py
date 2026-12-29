@@ -11,7 +11,7 @@ def build(b):
                        b.sdk("libgcc1", "--isa=sh3e", abs=True))
     slog = b.slog("sh3e", "qnx/slog/slog-nopic.s", "--no-pad-sections")
     libc, = b.stubs("libc.so.2", sizes="layout/dev-inic-flasher.imports")
-    units = [b.cc(name + ".c", "-Isrc/libi2c-hbfpga -O2 -fno-delayed-branch -fomit-frame-pointer", "sh4")
+    units = [b.cc(name + ".c", "-Isrc/libi2c-hbfpga -O2 -fomit-frame-pointer", "sh4")
              for name in UNITS]
 
     program = b.link("dev-inic-flasher.ld", *start, *units, libgcc, libc, slog, *end)

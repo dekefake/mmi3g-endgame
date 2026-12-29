@@ -9,7 +9,7 @@ def build(b):
     start, end = b.crt("crti", "crtbegin", old=True)
     libgcc = b.archive("libgcc.a", b.lib1func("udivsi3_i4", "sh4", strip=True))
     libc = b.stub("libc.so.2", "sdk1.sizes")
-    units = [b.cc(name + ".c", "-O -fPIC -fno-delayed-branch -Isrc/iofs-ipod", "sh4") for name in UNITS]
+    units = [b.cc(name + ".c", "-O -fPIC -Isrc/iofs-ipod", "sh4") for name in UNITS]
 
     exports = b.write("exports.ver",
                       "{ global: ipod_dev_timer; ipod_notify; ipod_device_add; iofs_module; local: *; };\n")

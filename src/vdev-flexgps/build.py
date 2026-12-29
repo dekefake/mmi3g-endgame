@@ -6,7 +6,7 @@ orig = "ifs-root_41/mnt/ifs-root/usr/bin/vdev-flexgps"
 DEFINES = "-D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__"
 CXX = "-O3 -fno-regmove -fno-crossjumping -fdelayed-branch -fomit-frame-pointer -Isrc/vdev-flexgps"
 C = "-fno-unit-at-a-time " + CXX
-LIBC = "-O2 -fno-delayed-branch -msmallpools"
+LIBC = "-O2 -msmallpools"
 LIBGCC2 = ("-nostdinc -Isrc/ndr/libgcc -I$GCC_3_4_4_SRC/gcc -I$GCC_3_4_4_SRC/gcc/config -I$GCC_3_4_4_SRC/include "
            "-isystem $GCC_3_4_4_SJLJ/gcc/ginclude -I$QNX_INCLUDE %s -DIN_GCC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED "
            "-Dinhibit_libc -O2 -fno-delayed-branch -fno-regmove -w -DL_" % DEFINES)

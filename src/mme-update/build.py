@@ -10,12 +10,12 @@ def build(b):
     bssorder = b.run("bssorder.txt", "$python tools/gotorder.py $in > $out", b.source("mme-update.bssorder"))
     units = [b.cc(name + ".c", "-Isrc/mme-update -O0 -fomit-frame-pointer", "sh4", names=[bssorder],
                   objcopy="%s $$(cat %s)" % (STRIP, bssorder)) for name in UNITS]
-    units += [b.cc("src/qdb/%s.c" % name, "-Isrc/qdb -O1 -fno-function-cse -fno-delayed-branch", "sh4", gcc="2.95",
+    units += [b.cc("src/qdb/%s.c" % name, "-Isrc/qdb -O1 -fno-function-cse", "sh4", gcc="2.95",
                    objcopy=STRIP) for name in ("qdb_connect", "qdb", "printf")]
     units += [b.lib1func(name, "sh4", "--no-pad-sections") for name in ("sdivsi3_i4", "set_fpscr")]
     units += [b.libgcc2(name, "sh4") for name in ("divdi", "udivmoddi4", "clz")]
     units.append(b.lib1func("udivsi3_i4", "sh4", "--no-pad-sections"))
-    slog = b.cc("$QNX_SLOG/slog.c", "-O2 -fno-delayed-branch -msmallpools", "sh4", gcc="2.95",
+    slog = b.cc("$QNX_SLOG/slog.c", "-O2 -msmallpools", "sh4", gcc="2.95",
                 asflags="--no-pad-sections")
     libc, = b.stubs("libc.so.2", sizes="sdk14.sizes")
 

@@ -6,7 +6,7 @@ def build(b):
     b.gcc, b.ld = "2.95", "2.15"
     start, end = b.crt("crti", "crtbegin", old=True)
     libusbdi, libc = (b.stub(name, "sdk1.sizes") for name in ("libusbdi.so.2", "libc.so.2"))
-    unit = b.cc("usb_ipod.c", "-O -fPIC -fno-delayed-branch -Isrc/iofs-usb-ipod")
+    unit = b.cc("usb_ipod.c", "-O -fPIC -Isrc/iofs-usb-ipod")
 
     exports = b.write("exports.ver", "{ global: iofs_module; local: *; };\n")
     library = b.link_shared("iofs-usb-ipod.elf", "iofs-usb-ipod.so", *start, unit, libusbdi, libc, *end, exports=exports)

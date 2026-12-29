@@ -11,7 +11,7 @@ def build(b):
     libc, libusbdi = (b.stub(name, "sdk1.sizes") for name in ("libc.so.2", "libusbdi.so.2"))
     slog = b.slog("sh3e", "$QNX_SLOG/slog.s", "--no-pad-sections")
     gotorder = b.run("gotorder.txt", "$python tools/gotorder.py $in > $out", b.source("iofs-pfs.gotorder"))
-    units = [b.cc(name + ".c", "-O -fPIC -fno-delayed-branch -Isrc/iofs-pfs", "sh3e", names=[gotorder],
+    units = [b.cc(name + ".c", "-O -fPIC -Isrc/iofs-pfs", "sh3e", names=[gotorder],
                   objcopy="$$(cat %s)" % gotorder, program="$BINUTILS_2_16_1/binutils/objcopy") for name in UNITS]
 
     exports = b.write("exports.ver", "{ global: iofs_module; local: *; };\n")

@@ -7,7 +7,7 @@ def build(b):
     start, end = b.crt("crti", "crtbegin", old=True)
     libgcc = b.archive("libgcc.a", *[b.lib1func(name, "sh4", strip=True) for name in ("sdivsi3_i4", "udivsi3_i4")])
     libc = b.stub("libc.so.2", "sdk1.sizes")
-    unit = b.cc("ser_ipod.c", "-O -fPIC -fno-delayed-branch -Isrc/iofs-ser-ipod -Isrc/iofs-usb-ipod")
+    unit = b.cc("ser_ipod.c", "-O -fPIC -Isrc/iofs-ser-ipod -Isrc/iofs-usb-ipod")
 
     exports = b.write("exports.ver", "{ global: iofs_module; local: *; };\n")
     library = b.link_shared("iofs-ser-ipod.elf", "iofs-ser-ipod.so", *start, unit, libgcc, libc, *end, exports=exports)
