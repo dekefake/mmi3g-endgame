@@ -121,7 +121,7 @@ extern const char s_go_rlbn[] __asm__("s_082bbed0");
 
 int go_ats::Seek(int lbn)
 {
-    if (__builtin_expect(x120 != 0, 0)) {
+    if (x120 != 0) {
         x120 = 0;
         int pos = go_disc_pos(dvd()->disc());
         void *title = go_title_info(dvd()->info());
@@ -129,7 +129,6 @@ int go_ats::Seek(int lbn)
     }
     void *s = dvd()->stream();
     int r = go_stream_play(s, lbn, lbn, x88 == 0 ? Flag() : 0);
-    __asm__ ("" : : "r" ((go_base *)this));
     if (r != 0) {
         if (__builtin_expect(x92 != 0, 0))
             return 0x8000000a;

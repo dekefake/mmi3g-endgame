@@ -10,12 +10,11 @@ int STTS_1904(int a0)
 {
     int t1, t4;
     t1 = StarRec_PAL_fopen(a0, "r");
-    if ((t1 == 0)) {
+    if (t1 == 0) {
         t4 = 7;
-        goto L2;
+        return t4;
     }
     StarRec_PAL_fclose(t1);
     t4 = 0;
-L2:
     return t4;
 }

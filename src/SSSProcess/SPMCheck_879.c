@@ -9,18 +9,17 @@ int SPMCheck_879(int a0) __asm__("FUN_08079a20");
 int SPMCheck_879(int a0)
 {
     int t1, t2, t3, t4;
-    if ((a0 == 0)) {
+    if (a0 == 0) {
         t4 = 0;
-        goto L3;
+        return t4;
     }
     t1 = StarRecSML_SetStreamPos();
-    if (!(t1 == 0)) {
+    if (t1 != 0) {
         t4 = 0;
-        goto L3;
+        return t4;
     }
     t2 = StarRecSML_CheckNextLine(a0);
     t3 = (t2 == 0);
     t4 = t3;
-L3:
     return t4;
 }

@@ -121,14 +121,14 @@ bool nv_aud_src_read(NvAud *s)
         r = s->o.sink->vt->deliver(s->o.sink, s->ptr.get());
         if (r == (int)0x80000012) {
             ret = false;
-            goto out;
+            return ret;
         }
         if (NV_FAILED(r)) {
             s->o.sink->vt->fail(s->o.sink, r);
             nv_src_notify(s, 0);
             s->ptr.release();
             ret = true;
-            goto out;
+            return ret;
         }
         s->ptr.release();
     }
@@ -138,13 +138,13 @@ bool nv_aud_src_read(NvAud *s)
             s->o.sink->vt->done(s->o.sink);
             nv_src_notify(s, 0);
             ret = true;
-            goto out;
+            return ret;
         }
         if (NV_FAILED(r)) {
             s->o.sink->vt->fail(s->o.sink, r);
             nv_src_notify(s, 0);
             ret = true;
-            goto out;
+            return ret;
         }
         s->blk.synced = 1;
     }
@@ -154,18 +154,18 @@ bool nv_aud_src_read(NvAud *s)
         s->o.sink->vt->fail(s->o.sink, r);
         nv_src_notify(s, 0);
         ret = true;
-        goto out;
+        return ret;
     }
     r = nv_queue_get(s->queue, &s->ptr, s->blk.hdr.size);
     if (r == (int)0x80000012) {
         ret = false;
-        goto out;
+        return ret;
     }
     if (NV_FAILED(r)) {
         s->o.sink->vt->fail(s->o.sink, r);
         nv_src_notify(s, 0);
         ret = true;
-        goto out;
+        return ret;
     }
     memcpy(s->ptr->data, s->blk.hdr.raw, 11);
     s->blk.synced = 0;
@@ -176,20 +176,19 @@ bool nv_aud_src_read(NvAud *s)
         nv_src_notify(s, 0);
         s->ptr.release();
         ret = true;
-        goto out;
+        return ret;
     }
     if (NV_FAILED(r)) {
         s->o.sink->vt->fail(s->o.sink, r);
         nv_src_notify(s, 0);
         s->ptr.release();
         ret = true;
-        goto out;
+        return ret;
     }
     s->ptr->len = got + 11;
     s->ptr->t0 = s->base + s->blk.frames_time(s->count);
     s->count++;
     s->ptr->t1 = pos - 11;
     ret = true;
-out:
     return ret;
 }

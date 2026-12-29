@@ -11,31 +11,25 @@ void DsrPhase_2693(int a0)
 {
     int t5, t7, t10, t13, t15;
     t5 = a0;
-L1:
-    if ((t5 == 0))
-        goto L10;
-    if (!((unsigned)F(t5, 24, short) > (unsigned)1))
-        goto L7;
-    t7 = F(t5, 36, int);
-    if ((F(t5, 36, int) == 0))
-        goto L5;
-    FUN_08049454_v(t7);
-    F(t5, 36, int) = 0;
-L5:
-    t10 = F(t5, 12, int);
-    if ((F(t5, 12, int) == 0))
-        goto L7;
-    FUN_08049454_v(t10);
-    F(t5, 12, int) = 0;
-L7:
-    t13 = F(t5, 4, int);
-    if ((F(t5, 4, int) == 0))
-        goto L9;
-    FUN_08113e90_v(t13);
-L9:
-    t15 = F(t5, 0, int);
-    t5 = t15;
-    goto L1;
-L10:
-    ;
+    for (;;) {
+        if (t5 == 0)
+            return;
+        if ((unsigned)F(t5, 24, short) > (unsigned)1) {
+            t7 = F(t5, 36, int);
+            if (F(t5, 36, int) != 0) {
+                FUN_08049454_v(t7);
+                F(t5, 36, int) = 0;
+            }
+            t10 = F(t5, 12, int);
+            if (F(t5, 12, int) != 0) {
+                FUN_08049454_v(t10);
+                F(t5, 12, int) = 0;
+            }
+        }
+        t13 = F(t5, 4, int);
+        if (F(t5, 4, int) != 0)
+            FUN_08113e90_v(t13);
+        t15 = F(t5, 0, int);
+        t5 = t15;
+    }
 }

@@ -9,20 +9,16 @@ int SAIPDevCBData_2357(int a0, int a1)
     int t3;
     if (!(a0 >= 0)) {
         t3 = 5;
-        goto L5;
+        return t3;
     }
-    if ((a0 > 63)) {
+    if (a0 > 63) {
         t3 = 5;
-        goto L5;
+        return t3;
     }
-    if ((a1 == 0))
-        goto L4;
-    if ((F(((int)StarRecFile_slots + (a0 << 2)), 0, int) == 0)) {
+    if (a1 != 0 && F(((int)StarRecFile_slots + (a0 << 2)), 0, int) == 0) {
         t3 = 5;
-        goto L5;
+        return t3;
     }
-L4:
     t3 = 0;
-L5:
     return t3;
 }

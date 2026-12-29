@@ -150,11 +150,11 @@ int NvMpegPsStreamParser:: Sync()
             cur = start;
         while (cur + 4 <= end && NV_FAILED(r = Find()))
             cur++;
-        register unsigned c __asm__("r7") = cnt;
+        unsigned c = cnt;
         if ((unsigned)(cur - start) >= c) {
+            end = buf + size;
             unsigned d = cur - start - c;
             start = buf;
-            end = buf + size;
             cur = buf + d;
             cnt = 0;
         }
@@ -168,16 +168,15 @@ int NvMpegPsStreamParser:: Sync()
     }
     while (cur + 4 <= end && NV_FAILED(r = Find()) && r != (int)0x80000013)
         cur++;
-    if (!NV_FAILED(r) && __builtin_expect(cur + 4 <= end, 0)) {
+    if (!NV_FAILED(r) && __builtin_expect(cur + 4 <= end, 0))
         misses = 0;
-        goto out;
+    else {
+        if (cur < end)
+            SaveTail();
+        if (__builtin_expect(++misses * size > limit, 0)) {
+            owner->vt->error(owner, 0x8000001b);
+            return 0x8000000a;
+        }
     }
-    if (cur < end)
-        SaveTail();
-    if (__builtin_expect(++misses * size > limit, 0)) {
-        owner->vt->error(owner, 0x8000001b);
-        return 0x8000000a;
-    }
-out:
     return r;
 }

@@ -41,49 +41,44 @@ int Srec_054(int v0, int v4)
     v16 = 0;
     FUN_08102262(((struct o40_l *)((struct o248_l *)v0)->f)->f, 1);
     v16 = FUN_080c6284((v0 + 272), ((struct o248_l *)v0)->f);
-    if (v16 == 0) {
+    if (v16 == 0)
         v16 = FUN_080c645c(((struct o248_l *)v0)->f, 2);
-    }
     FUN_080b2742(((struct o216_l *)v0)->f);
-    if (v16 == 0) {
+    if (v16 == 0)
         v16 = FUN_080b7958(v0, 4);
-    }
     if (v16 == 0) {
         v20 = 0;
-L80ba4c8:
-        if (((struct o80_l *)((struct o248_l *)v0)->f)->f <= v20) goto L80ba6d8;
-        v24 = 0;
-        v28 = 1;
-L80ba4e6:
-        if ((v28 == 1) && (*(int *)(int)((int *)((struct o84_l *)((struct o248_l *)v0)->f)->f + v20) > v24)) {
-            v28 = FUN_080bffd8(v0, *(int *)(int)((int *)(*(int *)(int)((int *)((struct o96_l *)((struct o248_l *)v0)->f)->f + v20)) + v24));
-            v24 = (v24 + 1);
-            goto L80ba4e6;
-        }
-        v24 = (v24 + -1);
-        if (v28 == 1) {
-            if (*(int *)(int)((int *)((struct o120_l *)((struct o248_l *)v0)->f)->f + v20) < ((struct o40_l *)(*(int *)((struct o528_l *)v0)->f))->f) {
-                ((struct o40_l *)(*(int *)((struct o528_l *)v0)->f))->f = *(int *)(int)((int *)((struct o120_l *)((struct o248_l *)v0)->f)->f + v20);
+        for (;;) {
+            if (((struct o80_l *)((struct o248_l *)v0)->f)->f <= v20)
+                break;
+            v24 = 0;
+            v28 = 1;
+            while ((v28 == 1) && (*(int *)(int)((int *)((struct o84_l *)((struct o248_l *)v0)->f)->f + v20) > v24)) {
+                v28 = FUN_080bffd8(v0, *(int *)(int)((int *)(*(int *)(int)((int *)((struct o96_l *)((struct o248_l *)v0)->f)->f + v20)) + v24));
+                v24 = (v24 + 1);
             }
-        } else {
-            v32 = 0;
-            v40 = FUN_080bedf0(v0, *(int *)(int)((int *)(*(int *)(int)((int *)((struct o96_l *)((struct o248_l *)v0)->f)->f + v20)) + v24));
-            if ((StarRec_PAL_strncmp(v40, (int)"@voice", 6) == 0) && (v12 == -1)) {
-                v48 = FUN_0810430a(((struct o40_l *)((struct o248_l *)v0)->f)->f, v4);
-                v36 = StarRec_PAL_strlen(v48);
-                if (StarRec_PAL_strncmp(v40, v48, v36) == 0) {
-                    v44 = ((v40 + v36) + 1);
-                    v12 = atoi(v44);
+            v24 = (v24 + -1);
+            if (v28 == 1) {
+                if (*(int *)(int)((int *)((struct o120_l *)((struct o248_l *)v0)->f)->f + v20) < ((struct o40_l *)(*(int *)((struct o528_l *)v0)->f))->f)
+                    ((struct o40_l *)(*(int *)((struct o528_l *)v0)->f))->f = *(int *)(int)((int *)((struct o120_l *)((struct o248_l *)v0)->f)->f + v20);
+            } else {
+                v32 = 0;
+                v40 = FUN_080bedf0(v0, *(int *)(int)((int *)(*(int *)(int)((int *)((struct o96_l *)((struct o248_l *)v0)->f)->f + v20)) + v24));
+                if ((StarRec_PAL_strncmp(v40, (int)"@voice", 6) == 0) && (v12 == -1)) {
+                    v48 = FUN_0810430a(((struct o40_l *)((struct o248_l *)v0)->f)->f, v4);
+                    v36 = StarRec_PAL_strlen(v48);
+                    if (StarRec_PAL_strncmp(v40, v48, v36) == 0) {
+                        v44 = ((v40 + v36) + 1);
+                        v12 = atoi(v44);
+                    }
+                }
+                if ((((struct o32_l *)(*(int *)v8))->f == 2500000) && (*(int *)(int)((int *)((struct o120_l *)((struct o248_l *)v0)->f)->f + v20) < ((struct o32_l *)(*(int *)v8))->f)) {
+                    ((struct o32_l *)(*(int *)v8))->f = *(int *)(int)((int *)((struct o120_l *)((struct o248_l *)v0)->f)->f + v20);
+                    ((struct o36_l *)(*(int *)v8))->f = v12;
                 }
             }
-            if ((((struct o32_l *)(*(int *)v8))->f == 2500000) && (*(int *)(int)((int *)((struct o120_l *)((struct o248_l *)v0)->f)->f + v20) < ((struct o32_l *)(*(int *)v8))->f)) {
-                ((struct o32_l *)(*(int *)v8))->f = *(int *)(int)((int *)((struct o120_l *)((struct o248_l *)v0)->f)->f + v20);
-                ((struct o36_l *)(*(int *)v8))->f = v12;
-            }
+            v20 = (v20 + 1);
         }
-        v20 = (v20 + 1);
-        goto L80ba4c8;
     }
-L80ba6d8:
     return v16;
 }

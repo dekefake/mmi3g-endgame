@@ -66,14 +66,13 @@ struct stream *FUN_0808a3e0(const char *path, const char *mode)
         c = (unsigned char)*p++;
         q++;
     }
-    if (c == ':' && *q == 0)
-        goto doit;
-    while ((_Ctype[c] & 0x232) || c == '+' || c == '-' || c == '.')
-        c = (unsigned char)*p++;
-    if (c == ':')
-        goto fail;
-    p = path;
-doit:
+    if (c != ':' || *q != 0) {
+        while ((_Ctype[c] & 0x232) || c == '+' || c == '-' || c == '.')
+            c = (unsigned char)*p++;
+        if (c == ':')
+            return 0;
+        p = path;
+    }
     strncpy(m, mode, 3);
     if (m[2] == ',')
         m[2] = 0;
@@ -81,35 +80,34 @@ doit:
         fd = open(p, 0);
     else if (strcmp(m, "wb") == 0)
         fd = open(p, 0x301, 0666);
-    if (fd < 0) {
+    if (fd < 0)
         AoLog(2, "filedes Couldn't open '%s' for '%s'.\n", p, m);
-        goto fail;
-    }
-    while ((ctrl = AoIterateHoldGet("AOStreamerFdOpen", 100, &cookie, &s)) != 0) {
-        st = s->open(p, mode, fd);
-        if (st) {
-            if (st->ctrl == 0)
-                st->ctrl = ctrl;
-            else
-                AoRelease(ctrl);
-            return st;
+    else {
+        while ((ctrl = AoIterateHoldGet("AOStreamerFdOpen", 100, &cookie, &s)) != 0) {
+            st = s->open(p, mode, fd);
+            if (st) {
+                if (st->ctrl == 0)
+                    st->ctrl = ctrl;
+                else
+                    AoRelease(ctrl);
+                return st;
+            }
+            AoRelease(ctrl);
         }
-        AoRelease(ctrl);
-    }
-    o = calloc(1, sizeof(*o));
-    if (o == 0) {
+        o = calloc(1, sizeof(*o));
+        if (o == 0) {
+            close(fd);
+            return 0;
+        }
+        o->fd = fd;
+        o->st.ops = fd_ops;
+        o->st.handle = o;
+        o->st.name = strdup(path);
+        if (o->st.name)
+            return &o->st;
         close(fd);
-        goto fail;
+        free(o);
     }
-    o->fd = fd;
-    o->st.ops = fd_ops;
-    o->st.handle = o;
-    o->st.name = strdup(path);
-    if (o->st.name)
-        return &o->st;
-    close(fd);
-    free(o);
-fail:
     return 0;
 }
 

@@ -837,6 +837,7 @@
 08107300 src/io-media-nvidia/cbuffers_dtors.cc
 08107480 src/io-media-nvidia/cbuffers_heap_dtor.cc
 08107640 src/io-media-nvidia/cbuffers_ref_dtor.cc
+081076a0 src/io-media-nvidia/cbuffers_ref_queue.cc
 08107940 src/io-media-nvidia/cbuffers_queue.cc
 08107bc0 src/io-media-nvidia/nv_cdda_ctor.cc .gcc_except_table=0837c1c6
 08108cc0 src/io-media-nvidia/nv_cdda_dtor.cc
@@ -2881,7 +2882,7 @@ v_082ba4d4 src/io-media-nvidia/h264dec_parser_class.cc .gnu.linkonce.r=082ba4d4 
 v_082ba50c src/io-media-nvidia/h264dec_parser_class.cc .gnu.linkonce.r=082ba50c -gcc=q3.3 -O2 -linkonce=_ZTS16INvH264decParser
 v_082bb058 src/io-media-nvidia/h264dec_dpb_class.cc .gnu.linkonce.r=082bb058
 v_082bb0f4 src/io-media-nvidia/h264dec_dpb_class2.cc .gnu.linkonce.r=082bb0f4
-v_082bb18c src/io-media-nvidia/decode_c_class.cc .gnu.linkonce.r=082bb18c
+v_082bb18c src/io-media-nvidia/decode_c_class.cc .gnu.linkonce.r=082bb18c -gcc=q3.3 -O2 -linkonce=_ZTV8decode_c,_ZTI8decode_c,_ZTS8decode_c,_ZTI26INvH264decDeblockCallbacks,_ZTS26INvH264decDeblockCallbacks
 v_082bb1e8 src/io-media-nvidia/h264deblock_class.cc .gnu.linkonce.r=082bb1e8 -gcc=q3.3 -O2 -linkonce=_ZTV12CH264deblock
 v_082bb23c src/io-media-nvidia/h264deblock_class.cc .gnu.linkonce.r=082bb23c -gcc=q3.3 -O2 -linkonce=_ZTI12CH264deblock,_ZTS12CH264deblock
 v_082bb270 src/io-media-nvidia/uop_decoder_class.cc .gnu.linkonce.r=082bb270

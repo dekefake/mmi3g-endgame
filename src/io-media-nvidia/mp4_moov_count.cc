@@ -147,9 +147,16 @@ int gr_moov_serialize(Mp4Atom *s, char *buffer) __asm__("FUN_08220100");
 int gr_moov_calc_size(Mp4Atom *s) __asm__("FUN_082201c0");
 int gr_moov_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is) __asm__("FUN_08220280");
 int gr_moov_is_track_id_available(Mp4MoovAtom *self, u32 id, int *out) __asm__("FUN_08220300");
-#define TRACK_COUNT(self) ({ u32 c_ = 0; u32 r_; if (mp4_list_count((self)->track_list, &c_)) r_ = 0; else r_ = c_; r_; })
+
+static inline u32 track_count(Mp4MoovAtom *self)
+{
+    u32 count = 0;
+    if (mp4_list_count(self->track_list, &count))
+        return 0;
+    return count;
+}
 
 u32 gr_moov_get_track_count(Mp4MoovAtom *self)
 {
-    return TRACK_COUNT(self);
+    return track_count(self);
 }

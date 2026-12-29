@@ -126,8 +126,7 @@ int cbuffers_heap_get(CBuffersHeap *p, CBuffer **out, unsigned n)
     CBuffer *b = *out;
     b->size = n;
     b->len = n;
-    __asm__ volatile ("");
-    b->pos = d;
     b->data = d;
+    b->pos = d;
     return 0;
 }

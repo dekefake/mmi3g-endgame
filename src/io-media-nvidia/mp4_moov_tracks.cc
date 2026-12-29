@@ -147,7 +147,14 @@ int gr_moov_serialize(Mp4Atom *s, char *buffer) __asm__("FUN_08220100");
 int gr_moov_calc_size(Mp4Atom *s) __asm__("FUN_082201c0");
 int gr_moov_read(Mp4Atom *s, Mp4Atom *proto, Mp4Stream *is) __asm__("FUN_08220280");
 int gr_moov_is_track_id_available(Mp4MoovAtom *self, u32 id, int *out) __asm__("FUN_08220300");
-#define TRACK_COUNT(self) ({ u32 c_ = 0; u32 r_; if (mp4_list_count((self)->track_list, &c_)) r_ = 0; else r_ = c_; r_; })
+
+static inline u32 track_count(Mp4MoovAtom *self)
+{
+    u32 count = 0;
+    if (mp4_list_count(self->track_list, &count))
+        return 0;
+    return count;
+}
 
 int gr_moov_setup_tracks(Mp4MoovAtom *self, void *moov)
 {
@@ -156,7 +163,7 @@ int gr_moov_setup_tracks(Mp4MoovAtom *self, void *moov)
     u32 count;
     err = 0;
     self->moov = moov;
-    count = TRACK_COUNT(self);
+    count = track_count(self);
     for (i = 0; i < count; i++) {
         Mp4TrakAtom *trak;
         err = mp4_list_entry(self->track_list, i, (void **)&trak);
@@ -172,7 +179,7 @@ int gr_moov_get_ind_track(Mp4MoovAtom *self, u32 n, Mp4Atom **out)
 {
     int err;
     err = 0;
-    if (n == 0 || out == 0 || n > TRACK_COUNT(self)) {
+    if (n == 0 || out == 0 || n > track_count(self)) {
         err = -2;
         goto bail;
     }
@@ -197,7 +204,7 @@ int gr_moov_calculate_duration(Mp4MoovAtom *self)
         goto bail;
     }
     time_scale = mvhd->time_scale;
-    count = TRACK_COUNT(self);
+    count = track_count(self);
     for (i = 0; i < count; i++) {
         Mp4TrakAtom *trak;
         u32 duration;
@@ -228,7 +235,7 @@ int gr_moov_mdat_moved(Mp4MoovAtom *self, u32 offset)
     u32 count;
     int err;
     err = 0;
-    count = TRACK_COUNT(self);
+    count = track_count(self);
     for (i = 0; i < count; i++) {
         Mp4TrakAtom *trak;
         err = mp4_list_entry(self->track_list, i, (void **)&trak);

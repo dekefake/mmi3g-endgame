@@ -73,27 +73,26 @@ nomem:
     if (err)
         goto fail;
     err = pthread_cond_init(&q->cond, 0);
-    if (err)
-        goto destroy;
-    q->count = count;
-    q->size = size;
-    q->slots = s;
-    q->nodes = n;
-    q->free = n;
-    for (i = 0; i < count; i = j) {
-        n->slots = s;
-        n->size = size;
-        j = i + 1;
-        if (j < count)
-            n->next = n + 1;
-        if (i)
-            n->prev = n - 1;
-        n++;
-        s += size;
+    if (!err) {
+        q->count = count;
+        q->size = size;
+        q->slots = s;
+        q->nodes = n;
+        q->free = n;
+        for (i = 0; i < count; i = j) {
+            n->slots = s;
+            n->size = size;
+            j = i + 1;
+            if (j < count)
+                n->next = n + 1;
+            if (i)
+                n->prev = n - 1;
+            n++;
+            s += size;
+        }
+        *out = q;
+        return 0;
     }
-    *out = q;
-    return 0;
-destroy:
     pthread_mutex_destroy(&q->mutex);
 fail:
     *out = 0;

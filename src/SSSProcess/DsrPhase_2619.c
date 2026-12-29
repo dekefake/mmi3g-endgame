@@ -8,10 +8,8 @@ void DsrPhase_2619(int a0) __asm__("FUN_081103f4");
 
 void DsrPhase_2619(int a0)
 {
-    if ((a0 == 0))
-        goto L2;
+    if (a0 == 0)
+        return;
     FUN_08110188_v((a0 + 4));
     F(a0, 0, char) = 0;
-L2:
-    ;
 }

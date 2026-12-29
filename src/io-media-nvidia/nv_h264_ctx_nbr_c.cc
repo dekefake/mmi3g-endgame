@@ -68,9 +68,7 @@ int gc_ctx_ctop_avail(gc_ctx *c, int blk)
         b = &c->b;
         n = b->mb->top;
     }
-    if (n >= 0 && (a->x228 != 1 || (b->flags[n].flags & 0x100)))
-        goto yes;
-    return 0;
-yes:
+    if (n < 0 || a->x228 == 1 && !(b->flags[n].flags & 0x100))
+        return 0;
     return 1;
 }

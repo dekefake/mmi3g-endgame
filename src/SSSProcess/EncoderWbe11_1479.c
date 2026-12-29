@@ -10,12 +10,11 @@ int EncoderWbe11_1479(int a0, int a1)
 {
     int t3, t5;
     FUN_080a7b6c_v(a0, -a1);
-    if (!(F(a0, 72, int) == 0)) {
+    if (F(a0, 72, int) != 0) {
         t5 = 0;
-        goto L2;
+        return t5;
     }
     t3 = (F(a0, 76, int) + (F(a0, 80, int) << 2));
     t5 = t3;
-L2:
     return t5;
 }

@@ -12,10 +12,9 @@ int DsrParam_2498(void)
     t1 = readcstringp();
     if (!(t1 >= 0)) {
         t2 = 54021;
-        goto L2;
+        return t2;
     }
     t2 = 0;
-L2:
     return t2;
 }
 

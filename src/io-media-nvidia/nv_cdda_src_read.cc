@@ -104,27 +104,27 @@ bool nv_cd_src_read(NvCdSrc *s)
         r = s->o.sink->vt->deliver(s->o.sink, s->ptr.get());
         if (r == (int)0x80000012) {
             ret = false;
-            goto out;
+            return ret;
         }
         if (NV_FAILED(r)) {
             s->o.sink->vt->fail(s->o.sink, r);
             nv_src_notify(s, 0);
             s->ptr.release();
             ret = true;
-            goto out;
+            return ret;
         }
         s->ptr.release();
     }
     r = nv_bq_get(s->queue, &s->ptr);
     if (r == (int)0x80000012) {
         ret = false;
-        goto out;
+        return ret;
     }
     if (__builtin_expect(NV_FAILED(r), 1)) {
         s->o.sink->vt->fail(s->o.sink, r);
         nv_src_notify(s, 0);
         ret = true;
-        goto out;
+        return ret;
     }
     unsigned long long pos;
     long long v;
@@ -135,18 +135,18 @@ bool nv_cd_src_read(NvCdSrc *s)
         nv_src_notify(s, 0);
         s->ptr.release();
         ret = true;
-        goto out;
+        return ret;
     }
     if (s->play.skip != 0) {
-        if (s->speed > 0.0) {
+        if (s->speed > 0.0)
             pos += s->play.skip * 0x930;
-        } else {
+        else {
             if (pos < s->play.skip * 0x930) {
                 s->o.sink->vt->done(s->o.sink);
                 nv_src_notify(s, 0);
                 s->ptr.release();
                 ret = true;
-                goto out;
+                return ret;
             }
             pos -= s->play.skip * 0x930;
         }
@@ -157,7 +157,7 @@ bool nv_cd_src_read(NvCdSrc *s)
             nv_src_notify(s, 0);
             s->ptr.release();
             ret = true;
-            goto out;
+            return ret;
         }
     }
     if (--s->play.count == 0) {
@@ -168,14 +168,14 @@ bool nv_cd_src_read(NvCdSrc *s)
     s->ptr->t0 = v * 90000 / 44100;
     s->ptr->t1 = pos;
     n = s->size - pos;
-    if (n > 0x930) {
+    if (n > 0x930)
         n = 0x930;
-    } else if (n == 0) {
+    else if (n == 0) {
         s->o.sink->vt->done(s->o.sink);
         nv_src_notify(s, 0);
         s->ptr.release();
         ret = true;
-        goto out;
+        return ret;
     }
     unsigned long long got;
     r = nv_cd_read(s->ev, n, s->ptr->data, &got);
@@ -184,17 +184,16 @@ bool nv_cd_src_read(NvCdSrc *s)
         nv_src_notify(s, 0);
         s->ptr.release();
         ret = true;
-        goto out;
+        return ret;
     }
     if (__builtin_expect(NV_FAILED(r) && r != (int)0x8000001c, 1)) {
         s->o.sink->vt->fail(s->o.sink, r);
         nv_src_notify(s, 0);
         s->ptr.release();
         ret = true;
-        goto out;
+        return ret;
     }
     s->ptr->len = got;
     ret = true;
-out:
     return ret;
 }

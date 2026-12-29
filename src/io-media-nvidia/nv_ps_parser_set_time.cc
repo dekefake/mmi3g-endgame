@@ -147,12 +147,12 @@ int CNvMpegPsParser::SetTime(long long t)
         return 0;
     }
     if (time > last && state == 4) {
-        register int z __asm__("r5");
-        __asm__ ("" : "=r" (z));
-        register long long t1 __asm__("r10") = t0;
         last = time;
+        int z;
+        __asm__ ("" : "=r" (z));
+        long long t1 = t0;
         if (time > t1 + 200000) {
-            register long long ps __asm__("r6") = pos;
+            long long ps = pos;
             if (ps > p0) {
                 long long d = ps - p0;
                 long long e = time - t1;

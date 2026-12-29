@@ -109,11 +109,10 @@ int GDM_ParseRanges(struct Gdm *g, struct GcfNode *msg, struct GdmRangeList **ou
                 }
             } else {
                 GDM_AppendError(g, " (list error)");
-                ret = 18;
                 GDM_SetLastError(g, 21, 0);
+                ret = 18;
             }
         }
     }
-    __asm__("" : "+r" (ret));
     return ret;
 }

@@ -81,7 +81,6 @@ struct CNvAsfParser {
     int SkipObject(NvAsfObjX *o) __asm__("FUN_0811fa20");
     int Alloc(unsigned n) __asm__("FUN_0811fa80");
     int Need(unsigned n, int f) __asm__("FUN_0811fae0");
-    int Need(unsigned n, int f, int z) __asm__("FUN_0811fae0");
     int Skip(unsigned n, unsigned *got) __asm__("FUN_0811fc20");
     int ReadVar(unsigned type, unsigned *v) __asm__("FUN_0811fce0");
     int ReadBytes(unsigned n, unsigned char **p) __asm__("FUN_0811fd80");
@@ -97,9 +96,7 @@ struct CNvAsfParser {
 
     template <class T> int Read(T &v)
     {
-        register int z __asm__("r7");
-        __asm__ volatile ("" : "=r" (z));
-        int r = Need(sizeof(T), 0, z);
+        int r = Need(sizeof(T), 0);
         if (NV_FAILED(r) || r == 1)
             return r;
         NvRead(sizeof(T), cur, v);

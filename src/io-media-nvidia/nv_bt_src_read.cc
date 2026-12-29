@@ -134,27 +134,27 @@ bool nv_bt_src_read(NvBtSrc *s)
         r = s->o.sink->vt->deliver(s->o.sink, s->ptr.get());
         if (r == (int)0x80000012) {
             ret = false;
-            goto out;
+            return ret;
         }
         if (NV_FAILED(r)) {
             s->o.sink->vt->fail(s->o.sink, r);
             nv_src_notify(s, 0);
             s->ptr.release();
             ret = true;
-            goto out;
+            return ret;
         }
         s->ptr.release();
     }
     r = nv_bq_get(s->queue, &s->ptr);
     if (r == (int)0x80000012) {
         ret = false;
-        goto out;
+        return ret;
     }
     if (NV_FAILED(r)) {
         s->o.sink->vt->fail(s->o.sink, r);
         nv_src_notify(s, 0);
         ret = true;
-        goto out;
+        return ret;
     }
     s->ptr->t0 = 0;
     s->ptr->t1 = 0;
@@ -165,17 +165,16 @@ bool nv_bt_src_read(NvBtSrc *s)
         s->ptr.release();
         nv_src_notify(s, 0);
         ret = true;
-        goto out;
+        return ret;
     }
     if (s->ptr->len != 0) {
         ret = true;
-        goto out;
+        return ret;
     }
     nv_trace_print(nv_trace_get(), 3, s_bt_stopped);
     s->ptr.release();
     s->o.sink->vt->done(s->o.sink);
     nv_src_notify(s, 0);
     ret = true;
-out:
     return ret;
 }

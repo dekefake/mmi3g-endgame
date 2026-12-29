@@ -60,13 +60,14 @@ struct CNvH264PredVP1 {
 int CNvH264PredVP1::get(int f, int n, int idx, unsigned char **pp, int *pn)
 {
     hd_ring *r = &ring[idx];
-    unsigned need = 0x480;
-    unsigned lim = 0x400;
-    if (!f) {
+    unsigned need, lim;
+    if (f) {
+        need = 0x480;
+        lim = 0x400;
+    } else {
         need = n * 36;
         lim = 0x200;
     }
-    __asm__ ("" : "+r" (r));
     if (r->avail && (r->wr + need > r->avail || r->pos * 2 + lim > r->size)) {
         if (idx > 1)
             flush2();

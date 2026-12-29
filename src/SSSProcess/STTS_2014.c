@@ -7,15 +7,9 @@ int STTS_2014(int a0) __asm__("FUN_080e2db0");
 
 int STTS_2014(int a0)
 {
-    int t3, t4;
+    int t4;
     t4 = 0;
-    if ((a0 == 0))
-        goto L2;
-    t3 = SVOX_ResetAbort(F(a0, 0, int), F(a0, 4, int));
-    if ((t3 == 0))
-        goto L3;
-L2:
-    t4 = 1;
-L3:
+    if (a0 == 0 || SVOX_ResetAbort(F(a0, 0, int), F(a0, 4, int)) != 0)
+        t4 = 1;
     return t4;
 }

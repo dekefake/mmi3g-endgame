@@ -423,15 +423,15 @@ int mss_bfsrecurse(struct sync_ctx *c, char *path, int size, void *ent, uint64_t
     char *p;
 
     {
-        register void *z0 __asm__("r2") = 0;
+        void *z0 = 0;
         res = z0;
     }
     {
-        register uint64_t z1 __asm__("r2") = 0;
+        uint64_t z1 = 0;
         flags = z1;
         changed = 1;
         {
-            register int z __asm__("r7") = 0;
+            int z = 0;
             sigdone = z;
             count = z;
         }

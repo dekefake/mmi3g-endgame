@@ -11,15 +11,14 @@ int SAIPDevCBData_2425(int a0, int a1, int a2)
 {
     int t2, t3, t5;
     t2 = internStarRec_PAL_realloc(F(a0, 0, int), (a2 + 1));
-    if ((t2 == 0)) {
+    if (t2 == 0) {
         t5 = -5;
-        goto L2;
+        return t5;
     }
     t3 = StarRec_PAL_strncpy(t2, a1, a2);
     F(a0, 0, int) = t3;
     F((a2 + t3), 0, char) = 0;
     t5 = 0;
-L2:
     return t5;
 }
 
@@ -29,12 +28,11 @@ int SAIPDevCBData_2426(int a0, int a1)
 {
     int t1, t2, t3;
     t1 = FUN_081043d8(a0, 0, a1);
-    if ((t1 == 0)) {
+    if (t1 == 0) {
         t3 = 0;
-        goto L2;
+        return t3;
     }
     t2 = F(t1, 12, int);
     t3 = t2;
-L2:
     return t3;
 }

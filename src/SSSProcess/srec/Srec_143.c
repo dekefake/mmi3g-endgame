@@ -33,28 +33,28 @@ int Srec_143(int v0, int v4)
     ((struct o80_l *)(*(int *)v8))->f = 50;
     FUN_081036d0(v8);
     v12 = FUN_0810df30(v0, v8, ((struct o44_l *)v4)->f, ((struct o36_l *)v4)->f);
-    if (v12 != 0) goto L80c6430;
-    ((struct o20_l *)((struct o48_l *)v4)->f)->f = ((struct o80_l *)(*(int *)v8))->f;
-    FUN_080c61a0(v4);
-    v16 = *(int *)((struct o4_l *)v8)->f;
-    ((struct o64_l *)v4)->f = internStarRec_PAL_calloc(v16, 12);
-    ((struct o68_l *)v4)->f = internStarRec_PAL_calloc(v16, 12);
-    ((struct o72_l *)v4)->f = internStarRec_PAL_calloc(v16, 4);
-    ((struct o76_l *)v4)->f = internStarRec_PAL_calloc(v16, 4);
-    v20 = (*(int *)(((struct o4_l *)((struct o4_l *)v8)->f)->f + 20) + 1);
-    ((struct o4632_l *)v4)->f = internStarRec_PAL_calloc(v20, 1);
-    ((struct o4636_l *)v4)->f = internStarRec_PAL_calloc(v20, 1);
-    ((struct o4640_l *)v4)->f = internStarRec_PAL_calloc(v20, 4);
-    ((struct o4644_l *)v4)->f = internStarRec_PAL_calloc(v20, 4);
-    if ((((((((((struct o4632_l *)v4)->f == 0) || (((struct o68_l *)v4)->f == 0)) || (((struct o72_l *)v4)->f == 0)) || (((struct o76_l *)v4)->f == 0)) || (((struct o4636_l *)v4)->f == 0)) || (((struct o4640_l *)v4)->f == 0)) || (((struct o4644_l *)v4)->f == 0)) || (((struct o64_l *)v4)->f == 0)) {
-        v12 = 50448;
-    } else {
-        if (FUN_081041ec(v8, 10) != 0) {
-            ((struct o4656_l *)v4)->f = 1;
-            goto L80c6430;
+    if (v12 == 0) {
+        ((struct o20_l *)((struct o48_l *)v4)->f)->f = ((struct o80_l *)(*(int *)v8))->f;
+        FUN_080c61a0(v4);
+        v16 = *(int *)((struct o4_l *)v8)->f;
+        ((struct o64_l *)v4)->f = internStarRec_PAL_calloc(v16, 12);
+        ((struct o68_l *)v4)->f = internStarRec_PAL_calloc(v16, 12);
+        ((struct o72_l *)v4)->f = internStarRec_PAL_calloc(v16, 4);
+        ((struct o76_l *)v4)->f = internStarRec_PAL_calloc(v16, 4);
+        v20 = (*(int *)(((struct o4_l *)((struct o4_l *)v8)->f)->f + 20) + 1);
+        ((struct o4632_l *)v4)->f = internStarRec_PAL_calloc(v20, 1);
+        ((struct o4636_l *)v4)->f = internStarRec_PAL_calloc(v20, 1);
+        ((struct o4640_l *)v4)->f = internStarRec_PAL_calloc(v20, 4);
+        ((struct o4644_l *)v4)->f = internStarRec_PAL_calloc(v20, 4);
+        if ((((((((((struct o4632_l *)v4)->f == 0) || (((struct o68_l *)v4)->f == 0)) || (((struct o72_l *)v4)->f == 0)) || (((struct o76_l *)v4)->f == 0)) || (((struct o4636_l *)v4)->f == 0)) || (((struct o4640_l *)v4)->f == 0)) || (((struct o4644_l *)v4)->f == 0)) || (((struct o64_l *)v4)->f == 0)) {
+            v12 = 50448;
+        } else {
+            if (FUN_081041ec(v8, 10) != 0) {
+                ((struct o4656_l *)v4)->f = 1;
+            } else {
+                ((struct o4656_l *)v4)->f = 0;
+            }
         }
-        ((struct o4656_l *)v4)->f = 0;
     }
-L80c6430:
     return v12;
 }

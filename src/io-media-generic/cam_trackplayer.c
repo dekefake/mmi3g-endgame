@@ -240,69 +240,66 @@ static struct cam_disc *disc_open(struct cam_graph *g, const char *url, unsigned
         disc->refs++;
         return disc;
     }
-    if (!(disc = graph_malloc(g, sizeof(*disc))))
-        goto fail;
-    disc->device = device;
-    disc->graph = g;
-    if ((disc->fd = open(device, O_RDONLY)) == -1) {
-        cam_error(g, IOM_ERROR_URL, "Couldn't open URL '%s'", name);
-        goto close;
-    }
-    {
-        static const char bad_toc[] = "Bad TOC";
-
-        io_log(module_name, LOG_DEBUG2, "Opened real URL '%s'", device);
-        if (devctl(disc->fd, DCMD_CAM_CDROMREADTOC, &toc, sizeof(toc), 0) || toc.last_track > 99) {
-            cam_error(g, IOM_ERROR_DISC, bad_toc);
-            close(disc->fd);
+    if (!(!(disc = graph_malloc(g, sizeof(*disc))))) {
+        disc->device = device;
+        disc->graph = g;
+        if ((disc->fd = open(device, O_RDONLY)) == -1) {
+            cam_error(g, IOM_ERROR_URL, "Couldn't open URL '%s'", name);
             goto close;
         }
-        t = disc->tracks;
-        first = 0;
-        count = 0;
-        for (i = 0; i < toc.last_track - toc.first_track + 1; i++) {
-            cdrom_tocentry_t *e = &toc.toc_entry[i];
-            unsigned end;
+        {
+            static const char bad_toc[] = "Bad TOC";
 
-            if ((e->control_adr & CDROM_CTRL_DATA_TRACK) || e->addr.lba >= e[1].addr.lba)
-                continue;
-            end = e[1].addr.lba;
-            if (e[1].control_adr & CDROM_CTRL_DATA_TRACK)
-                end -= SESSION_GAP;
+            io_log(module_name, LOG_DEBUG2, "Opened real URL '%s'", device);
+            if (devctl(disc->fd, DCMD_CAM_CDROMREADTOC, &toc, sizeof(toc), 0) || toc.last_track > 99) {
+                cam_error(g, IOM_ERROR_DISC, bad_toc);
+                close(disc->fd);
+                goto close;
+            }
+            t = disc->tracks;
+            first = 0;
+            count = 0;
+            for (i = 0; i < toc.last_track - toc.first_track + 1; i++) {
+                cdrom_tocentry_t *e = &toc.toc_entry[i];
+                unsigned end;
+
+                if ((e->control_adr & CDROM_CTRL_DATA_TRACK) || e->addr.lba >= e[1].addr.lba)
+                    continue;
+                end = e[1].addr.lba;
+                if (e[1].control_adr & CDROM_CTRL_DATA_TRACK)
+                    end -= SESSION_GAP;
+                if (!count)
+                    t->start = lba_to_ms(first = e->addr.lba);
+                else
+                    t->start = lba_to_ms(e->addr.lba);
+                count++;
+                t->end = lba_to_ms(end);
+                t->length = t->end - t->start;
+                t->index = i;
+                io_log(module_name, LOG_DEBUG2, "TRK%d(#%d): LBA-%u=%ld..%ld %u ms (%u..%u %d:%02u)", count,
+                       t - disc->tracks + 1, first, e->addr.lba, end, t->length, t->start, t->end, t->length / 60000,
+                       t->length / 1000 % 60);
+                t++;
+            }
             if (!count)
-                t->start = lba_to_ms(first = e->addr.lba);
-            else
-                t->start = lba_to_ms(e->addr.lba);
-            count++;
-            t->end = lba_to_ms(end);
-            t->length = t->end - t->start;
-            t->index = i;
-            io_log(module_name, LOG_DEBUG2, "TRK%d(#%d): LBA-%u=%ld..%ld %u ms (%u..%u %d:%02u)", count,
-                   t - disc->tracks + 1, first, e->addr.lba, end, t->length, t->start, t->end, t->length / 60000,
-                   t->length / 1000 % 60);
-            t++;
+                cam_error(g, IOM_ERROR_DISC, bad_toc);
+            else if (track > count)
+                cam_error(g, IOM_ERROR_URL, "No such track");
+            else {
+                memset(&control, 0, sizeof(control));
+                control.page = 1;
+                control.spare1 = 8;
+                control.spare2[0] = 24;
+                if (devctl(disc->fd, DCMD_CDDA_AUDIO_CONTROL, &control, sizeof(control), 0))
+                    io_log(module_name, LOG_DEBUG2, "Request to disable autopause **failed**. No gapless playback possible");
+                disc->refs = 1;
+                disc->ntracks = count;
+                return disc;
+            }
         }
-        if (!count) {
-            cam_error(g, IOM_ERROR_DISC, bad_toc);
-            goto close;
-        }
-        if (track > count) {
-            cam_error(g, IOM_ERROR_URL, "No such track");
-            goto close;
-        }
-        memset(&control, 0, sizeof(control));
-        control.page = 1;
-        control.spare1 = 8;
-        control.spare2[0] = 24;
-        if (devctl(disc->fd, DCMD_CDDA_AUDIO_CONTROL, &control, sizeof(control), 0))
-            io_log(module_name, LOG_DEBUG2, "Request to disable autopause **failed**. No gapless playback possible");
-        disc->refs = 1;
-        disc->ntracks = count;
-        return disc;
-    }
 close:
-    close(disc->fd);
-fail:
+        close(disc->fd);
+    }
     free(disc);
     free(device);
 out:
@@ -399,7 +396,7 @@ static void *status_thread(void *arg)
                 else
                     left = rest;
             }
-            if ((state == CD_COMPLETED || left < 3000) && !(g->flags & EOF_PENDING) && in == g->next) {
+            if (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((state == CD_COMPLETED || left < 3000)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) && !(g->flags & EOF_PENDING) && in == g->next) {
                 g->flags |= EOF_PENDING;
                 iom_event_send(iom, IOM_EVENT_INPUT_EOF, &g->status.trkid, sizeof(g->status.trkid));
             }

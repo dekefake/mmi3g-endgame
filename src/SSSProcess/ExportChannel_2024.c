@@ -7,22 +7,19 @@ int ExportChannel_2024(int a0, int a1)
 {
     int t1, t6;
     t6 = 0;
-    if ((a0 == 0))
-        goto L2;
-    t1 = F(a0, 16, int);
-    if ((((F(a0, 16, int) == 0) | (a1 == 0)) == 0))
-        goto L3;
-L2:
+    if (a0 != 0) {
+        t1 = F(a0, 16, int);
+        if (((F(a0, 16, int) == 0) | (a1 == 0)) == 0)
+            goto L3;
+    }
     t6 = 2;
-    goto L6;
+    return t6;
 L3:
-    if ((F(t1, 16, int) == 0))
-        goto L5;
-    t6 = 4;
-    goto L6;
-L5:
-    F(t1, 4, int) = a1;
-    F(t1, 16, int) = 1;
-L6:
+    if (F(t1, 16, int) != 0)
+        t6 = 4;
+    else {
+        F(t1, 4, int) = a1;
+        F(t1, 16, int) = 1;
+    }
     return t6;
 }

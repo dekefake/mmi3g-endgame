@@ -56,13 +56,23 @@ int playlists_check_accurate(struct sync_ctx *c, uint64_t id, char ms)
     do {
         if (sync_thread_is_cancelled(c->thread)) {
             rc = 0x85;
-            goto out;
+            break;
         }
         args[0].idx = 1;
         args[0].type = 1;
         args[0].len = 8;
         args[0].data = &id;
-args[1].idx = 2; a->type = 1; a->value = limit; a->len = 8; a->data = &args[1].value; b = &args[2]; args[2].idx = 3; b->type = 1; b->value = offset; b->len = 8; b->data = &args[2].value;
+        args[1].idx = 2;
+        a->type = 1;
+        a->value = limit;
+        a->len = 8;
+        a->data = &args[1].value;
+        b = &args[2];
+        args[2].idx = 3;
+        b->type = 1;
+        b->value = offset;
+        b->len = 8;
+        b->data = &args[2].value;
         if (ms)
             e = sql_exec(c->db, 0x11e, "SELECT playlists.plid,       playlists.filename,       playlists.signature,       folders.basepath  FROM playlists,folders WHERE playlists.folderid=folders.folderid   AND folders.msid=?1 ORDER BY playlists.plid LIMIT ?2 OFFSET ?3", args, 3, &res2);
         else
@@ -72,7 +82,7 @@ args[1].idx = 2; a->type = 1; a->value = limit; a->len = 8; a->data = &args[1].v
                 err = qdb_geterrmsg(hdl);
                 mme_log(171, "playlists_check_accurate", 288, 0, "Unable to get playlists for accuracy check for %s %llu: (qdb error: %s)", ms ? "media store" : "folder", id, err ? err : "null");
             } while (0);
-            goto out;
+            break;
         }
         n = qdb_rows(res2);
         for (i = 0; i < n; i++) {
@@ -117,7 +127,6 @@ args[1].idx = 2; a->type = 1; a->value = limit; a->len = 8; a->data = &args[1].v
         } else
             offset += limit;
     } while (!done);
-out:
     if (res2)
         qdb_freeresult(res2);
     if (res)

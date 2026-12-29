@@ -10,12 +10,11 @@ int DsrPhase_2616(int a0)
 {
     int t1, t5;
     t1 = F(a0, 0, int);
-    if (!(F(F(a0, 0, int), 44, int) == 2500000)) {
+    if (F(F(a0, 0, int), 44, int) != 2500000) {
         t5 = 0;
-        goto L2;
+        return t5;
     }
     FUN_08048440_v(F(t1, 12, int), 1);
     t5 = 52867;
-L2:
     return t5;
 }

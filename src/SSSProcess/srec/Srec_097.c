@@ -28,22 +28,18 @@ int Srec_097(int v0, int v4)
     v20 = ((struct o80_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f;
     v16 = ((struct o64_l *)((struct o40_l *)((struct o248_l *)v0)->f)->f)->f;
     FUN_08103eb8(((struct o40_l *)((struct o248_l *)v0)->f)->f, v4, (int)&v12, (int)&v8);
-    if (v12 < 0) {
+    if (v12 < 0)
         return -1;
-    }
     v24 = ((struct o12_l *)((v12 * 16) + v20))->f;
     v28 = (*(int *)((v12 * 16) + v20) + v24);
     v32 = ((struct o8_l *)((v12 * 16) + v16))->f;
-L80bfe2c:
-    if (v24 < v28) {
+    while (v24 < v28) {
         if (FUN_080c118c(*(unsigned char *)(v40 + v24)) == 0) {
             v36 = 1;
-            goto L80bfe62;
+            break;
         }
         v24 = (v24 + 1);
         v32 = (v32 + 1);
-        goto L80bfe2c;
     }
-L80bfe62:
     return v36 == 1 ? v32 : -2;
 }

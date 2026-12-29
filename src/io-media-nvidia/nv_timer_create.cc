@@ -140,16 +140,14 @@ int CNvThreadingQnx::nv_timer_create(NvTimer **pt, int (*cb)(void *), void *arg,
     NvTimer *t = new NvTimer;
 
     if (!t) {
-        __asm__ volatile ("" : : "r" (cb));
-        __asm__ volatile ("" : : "r" (arg));
         *pt = t;
         return 0x80000015;
     }
     *pt = t;
     t->next = nv_get_ms() + delay;
     t->cb = cb;
-    t->period = period;
     t->arg = arg;
+    t->period = period;
     t->stop = 0;
     nv_pthread_mutex_init(t->mutex, 0);
     nv_pthread_cond_init(t->cond, 0);

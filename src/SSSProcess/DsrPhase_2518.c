@@ -8,10 +8,8 @@ int DsrPhase_2518(int a0)
     int t1, t2;
     t1 = F(a0, 16, int);
     t2 = F(F(a0, 16, int), 0, int);
-    if (!(F(F(a0, 16, int), 0, int) > 0))
-        goto L2;
-    F(t1, 4, int) = t2;
-L2:
+    if (F(F(a0, 16, int), 0, int) > 0)
+        F(t1, 4, int) = t2;
     F(t1, 0, int) = 0;
     return 0;
 }

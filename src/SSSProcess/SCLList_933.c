@@ -9,10 +9,9 @@ int SCLList_933(void)
 {
     int t1;
     t1 = internStarRec_PAL_malloc(8);
-    if ((t1 == 0))
-        goto L2;
-    F(t1, 4, int) = 0;
-    F(t1, 0, int) = 0;
-L2:
+    if (t1 != 0) {
+        F(t1, 4, int) = 0;
+        F(t1, 0, int) = 0;
+    }
     return t1;
 }

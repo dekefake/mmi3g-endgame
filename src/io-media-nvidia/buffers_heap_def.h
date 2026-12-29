@@ -7,8 +7,7 @@
 
 struct CBuffersHeap : private CBuffers {
     struct ICallback;
-    virtual void ClientDtor() __asm__("FUN_08107480");
-    virtual void ClientDdtor() __asm__("FUN_08107540");
+    virtual ~CBuffersHeap();
     virtual void ClientNotify() __asm__("FUN_081070a0");
     virtual void ClientFree() __asm__("FUN_081070c0");
 };

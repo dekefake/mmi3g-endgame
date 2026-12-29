@@ -89,7 +89,7 @@ int FUN_0808f8c0(struct xing *x, const unsigned char *h, int size)
         m25 = (h[1] & 0xf0) == 0xe0;
     x->flags = 0;
     if (size <= 149)
-        goto fail;
+        return 0;
     x->id = (h[1] >> 3) & 1;
     x->layer = 3 - ((h[1] & 6) >> 1);
     x->mode = (h[3] & 0xc0) >> 6;
@@ -98,14 +98,11 @@ int FUN_0808f8c0(struct xing *x, const unsigned char *h, int size)
         h += x->mode != 3 ? 36 : 21;
     else
         h += x->mode != 3 ? 21 : 13;
-    if (h[0] == 'X' && h[1] == 'i' && h[2] == 'n' && h[3] == 'g')
-        goto found;
-    if (h[0] != 'I' || h[1] != 'n' || h[2] != 'f' || h[3] != 'o') {
-fail:
-        return 0;
+    if (h[0] != 'X' || h[1] != 'i' || h[2] != 'n' || h[3] != 'g') {
+        if (h[0] != 'I' || h[1] != 'n' || h[2] != 'f' || h[3] != 'o')
+            return 0;
+        x->info = 1;
     }
-    x->info = 1;
-found:
     h += 4;
     sr = mpa_rates[sri];
     x->rate = sr;

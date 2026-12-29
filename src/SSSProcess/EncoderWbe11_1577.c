@@ -17,18 +17,14 @@ void EncoderWbe11_1577(int a0)
 {
     int t1, t3;
     t1 = F(a0, 0, int);
-    if ((F(a0, 0, int) == 0))
-        goto L4;
+    if (F(a0, 0, int) == 0)
+        return;
     FUN_080b2090_v(t1);
     t3 = F(t1, 8, int);
-    if ((F(t1, 8, int) == 0))
-        goto L3;
-    FUN_0810f81c_v(t3);
-L3:
+    if (F(t1, 8, int) != 0)
+        FUN_0810f81c_v(t3);
     FUN_08049454_v(F(a0, 0, int));
     F(a0, 0, int) = 0;
-L4:
-    ;
 }
 
 int EncoderWbe11_1578(int a0, int a1) __asm__("FUN_080b2140");
@@ -38,24 +34,22 @@ int EncoderWbe11_1578(int a0, int a1)
     int t1, t2, t4;
     t1 = internStarRec_PAL_calloc(2836, 1);
     F(a0, 0, int) = t1;
-    if ((t1 == 0)) {
+    if (t1 == 0) {
         t4 = 50704;
-        goto L4;
+        return t4;
     }
     t2 = FUN_0810f8b8(a1);
     F(t1, 8, int) = t2;
-    if (!(t2 == 0))
-        goto L3;
-    FUN_080b20f8_v(a0);
-    t4 = 50817;
-    goto L4;
-L3:
+    if (t2 == 0) {
+        FUN_080b20f8_v(a0);
+        t4 = 50817;
+        return t4;
+    }
     F(t1, 12, int) = 0;
     F(t1, 16, int) = 0;
     F(t1, 20, int) = 0;
     F(t1, 24, int) = 0;
     F(t1, 2832, int) = 0;
     t4 = 0;
-L4:
     return t4;
 }

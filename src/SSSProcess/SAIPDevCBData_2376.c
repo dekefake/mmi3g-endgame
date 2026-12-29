@@ -9,9 +9,9 @@ int SAIPDevCBData_2376(int a0)
 {
     int t1, t2;
     t1 = internStarRec_PAL_calloc(1, 68);
-    if ((t1 == 0)) {
+    if (t1 == 0) {
         t2 = 0;
-        goto L2;
+        return t2;
     }
     F(t1, 0, int) = F(a0, 0, int);
     F(t1, 4, int) = F(a0, 4, int);
@@ -31,6 +31,5 @@ int SAIPDevCBData_2376(int a0)
     F(t1, 40, int) = F(a0, 44, int);
     F(t1, 60, int) = F(a0, 64, int);
     t2 = t1;
-L2:
     return t2;
 }

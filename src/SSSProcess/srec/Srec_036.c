@@ -71,19 +71,17 @@ int Srec_040(int v0, int v4)
     if (FUN_080b8854(v0) == 0) {
         v8 = -30;
     } else {
-        if (((((struct o652_l *)v0)->f != 0) && (((struct o656_l *)v0)->f != 0)) && (((struct o664_l *)v0)->f != 0)) {
-            if (*(int *)((struct o652_l *)v0)->f == *(int *)((struct o656_l *)v0)->f) goto L80b8b0c;
+        if (((struct o652_l *)v0)->f == 0 || ((struct o656_l *)v0)->f == 0 || ((struct o664_l *)v0)->f == 0
+            || *(int *)((struct o652_l *)v0)->f != *(int *)((struct o656_l *)v0)->f)
+            v8 = -31;
+        else {
+            FUN_080cb2a0(((struct o248_l *)v0)->f, ((struct o664_l *)v0)->f, v4);
+            FUN_080b5230(((struct o1144_l *)v0)->f, 1, 0);
+            FUN_0810c554(((struct o588_l *)v0)->f, ((struct o248_l *)v0)->f, ((struct o656_l *)v0)->f, ((struct o664_l *)v0)->f, v0, FUN_080b8a60);
+            FUN_080b5230(((struct o1144_l *)v0)->f, 1, 0);
+            ((struct o268_l *)v0)->f = (((struct o268_l *)v0)->f | 8);
+            v8 = 0;
         }
-        v8 = -31;
-        goto L80b8ba6;
-L80b8b0c:
-        FUN_080cb2a0(((struct o248_l *)v0)->f, ((struct o664_l *)v0)->f, v4);
-        FUN_080b5230(((struct o1144_l *)v0)->f, 1, 0);
-        FUN_0810c554(((struct o588_l *)v0)->f, ((struct o248_l *)v0)->f, ((struct o656_l *)v0)->f, ((struct o664_l *)v0)->f, v0, FUN_080b8a60);
-        FUN_080b5230(((struct o1144_l *)v0)->f, 1, 0);
-        ((struct o268_l *)v0)->f = (((struct o268_l *)v0)->f | 8);
-        v8 = 0;
     }
-L80b8ba6:
     return v8;
 }

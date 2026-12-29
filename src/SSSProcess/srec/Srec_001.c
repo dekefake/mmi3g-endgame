@@ -9,13 +9,11 @@ int Srec_001(int v0)
     int v12;
     v8 = 0;
     v4 = 4;
-L80b331a:
-    if (v4 > 0) {
+    while (v4 > 0) {
         v12 = *(unsigned char *)((char *)(v0 + v4) - 1);
         v8 = (v8 << 8);
         v8 = (v8 | v12);
         v4 = (v4 + -1);
-        goto L80b331a;
     }
     return v8;
 }

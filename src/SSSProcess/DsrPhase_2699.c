@@ -10,10 +10,8 @@ void DsrPhase_2699(int a0)
 {
     int t1;
     t1 = F(a0, 64, int);
-    if ((F(a0, 64, int) == 0))
-        goto L2;
+    if (F(a0, 64, int) == 0)
+        return;
     FUN_08049a90_v(t1);
     F(a0, 64, int) = 0;
-L2:
-    ;
 }

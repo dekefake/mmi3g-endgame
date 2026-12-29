@@ -230,39 +230,38 @@ int pm_receive(struct _pulse *msg)
     rc = -4;
     timeout = 2000000000;
     if (pm_chid == 0)
-        goto out;
-    if (msg == NULL)
-        goto out;
-    goto test;
-    for (;;) {
-        TimerTimeout(CLOCK_REALTIME, _NTO_TIMEOUT_RECEIVE, NULL, &timeout, NULL);
-        rc = MsgReceive(pm_chid, msg, sizeof *msg, &info);
-        if (rc < 0) {
-            if (errno == ETIMEDOUT) {
-                rc = -2;
-                goto out;
+        return rc;
+    if (msg != NULL) {
+        goto test;
+        for (;;) {
+            TimerTimeout(CLOCK_REALTIME, _NTO_TIMEOUT_RECEIVE, NULL, &timeout, NULL);
+            rc = MsgReceive(pm_chid, msg, sizeof *msg, &info);
+            if (rc < 0) {
+                if (errno == ETIMEDOUT) {
+                    rc = -2;
+                    return rc;
+                }
+                MME_LOG(2, "pathmonitor_receive_message", 616, 0, "MsgReceive error: %d", errno);
+            } else if (rc == 0) {
+                if (msg->code == 1) {
+                    rc = -1;
+                    return rc;
+                }
+                if (msg->code == 4) {
+                    rc = -3;
+                    return rc;
+                }
+            } else {
+                if (info.pid == getpid())
+                    return rc;
+                MsgError(rc, EBADMSG);
             }
-            MME_LOG(2, "pathmonitor_receive_message", 616, 0, "MsgReceive error: %d", errno);
-        } else if (rc == 0) {
-            if (msg->code == 1) {
-                rc = -1;
-                goto out;
-            }
-            if (msg->code == 4) {
-                rc = -3;
-                goto out;
-            }
-        } else {
-            if (info.pid == getpid())
-                goto out;
-            MsgError(rc, EBADMSG);
-        }
 test:
-        if (shutdownFlag)
-            break;
+            if (shutdownFlag)
+                break;
+        }
+        rc = -3;
     }
-    rc = -3;
-out:
     return rc;
 }
 
