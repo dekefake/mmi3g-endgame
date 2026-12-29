@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -lsda=_ZN4gp_XC2Ei=0837e518,_ZN4gp_XC1Ei=0837e520 */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -nopad -linkonce= -lsda=_ZN4gp_XC2Ei=0837e518,_ZN4gp_XC1Ei=0837e520,_ZN8gp_X_subD1Ev=0837e528,_ZN8gp_X_subD0Ev=0837e52e */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 __asm__(".set _ZTV4gp_A, _ZTV11CControlCmd");
 __asm__(".set _ZTV4gp_B, _ZTV7INavCmd");
@@ -8,6 +8,8 @@ __asm__(".set _ZTV5gp_B1, _ZTV14CNavCmdDecoder");
 __asm__(".set _ZTV4gp_X, _ZTV8CControl");
 __asm__(".set _ZN4gp_DC2Eii, FUN_08165e60");
 __asm__(".set _ZN4gp_DD2Ev, FUN_08165fe0");
+__asm__(".global FUN_0820c660\n.set FUN_0820c660, _ZN4gp_XC2Ei\n"
+        ".global FUN_0820c7a0\n.set FUN_0820c7a0, _ZN4gp_XC1Ei");
 
 struct gp_shuffle {
     unsigned seed;
@@ -124,5 +126,12 @@ gp_X::gp_X(int c) : gp_C(c)
 {
 }
 
-__asm__(".global FUN_0820c660\n.set FUN_0820c660, _ZN4gp_XC2Ei\n"
-        ".global FUN_0820c7a0\n.set FUN_0820c7a0, _ZN4gp_XC1Ei");
+inline void *operator new(unsigned, void *p) throw() { return p; }
+struct gp_X_sub : gp_X {
+    gp_X_sub() : gp_X(0) {}
+    void x32() {}
+};
+template <int> struct gp_X_dtor_use {
+    static void g(void *p) { new (p) gp_X_sub; }
+};
+template struct gp_X_dtor_use<0>;

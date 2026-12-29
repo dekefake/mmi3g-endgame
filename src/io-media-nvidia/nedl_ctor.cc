@@ -1,6 +1,5 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=_ZNSbItSt11char_traitsItESaItEE4_Rep10_M_destroyERKS1_=0837a88c,_ZNSbItSt11char_traitsItESaItEE12_S_constructIPKtEEPtT_S7_RKS1_St20forward_iterator_tag=0837a89c,_ZN4NedlC2Ev=0837a8ac:4,_ZN4NedlC1Ev=0837a8c0 -nostdinc -D__GNUC__=3 -D__GNUC_MINOR__=3 -D__LANGUAGE_C -D_LANGUAGE_C -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ -D__LITTLEENDIAN__ -I.cache/qnx-target/usr/include/c++/3.3.5 -I.cache/qnx-target/usr/include/c++/3.3.5/sh-unknown-nto-qnx6.3.0 -I.cache/qnx-target/usr/include */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
-#pragma interface
 __asm__(".set _ZTV4Nedl, 0x082a4b78 - 8");
 __asm__(".set _ZTV7nedl_i0, _ZTV8INvVideo");
 __asm__(".set _ZTV7nedl_i1, _ZTV9INvRender");
@@ -63,6 +62,8 @@ __asm__(".set _ZN4Nedl3h38EPv, 0x0809d240");
 __asm__(".set _ZN4Nedl3h39EPv, 0x0809d260");
 __asm__(".global FUN_08096800\n.set FUN_08096800, _ZN4NedlC2Ev\n"
         ".global FUN_080970a0\n.set FUN_080970a0, _ZN4NedlC1Ev");
+#include "nv_ustr_lsda.h"
+#pragma interface
 
 #define V4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 #define V16(p) V4(p##a) V4(p##b) V4(p##c) V4(p##d)

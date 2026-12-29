@@ -23,6 +23,9 @@ struct DAudioEncoder : private INvmEncodeAudio::ICallback {
     virtual ~DAudioEncoder() {}
 };
 
+struct DAudioEncoderSub : DAudioEncoder {
+};
+
 inline void *operator new(unsigned, void *p) throw()
 {
     return p;
@@ -32,6 +35,7 @@ template <int> struct Use {
     static void g(void *p)
     {
         new (p) DAudioEncoder;
+        new (p) DAudioEncoderSub;
     }
 };
 

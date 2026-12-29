@@ -37,7 +37,9 @@ template<> inline unsigned short *char_traits<unsigned short>::move(unsigned sho
 
 typedef std::basic_string<unsigned short> nv_ustr_lsda_t;
 template nv_ustr_lsda_t &nv_ustr_lsda_t::_M_replace(nv_ustr_lsda_t::iterator, nv_ustr_lsda_t::iterator, const unsigned short *, const unsigned short *, std::input_iterator_tag);
+#ifndef NV_USTR_NO_DESTROY
 template void nv_ustr_lsda_t::_Rep::_M_destroy(const std::allocator<unsigned short> &) throw();
+#endif
 template void nv_ustr_lsda_t::_M_mutate(nv_ustr_lsda_t::size_type, nv_ustr_lsda_t::size_type, nv_ustr_lsda_t::size_type);
 template nv_ustr_lsda_t::_Rep *nv_ustr_lsda_t::_Rep::_S_create(nv_ustr_lsda_t::size_type, const std::allocator<unsigned short> &);
 template void nv_ustr_lsda_t::reserve(nv_ustr_lsda_t::size_type);

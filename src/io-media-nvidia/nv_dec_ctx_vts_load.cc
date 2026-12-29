@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
+/* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers -linkonce= -lsda=FUN_08204060=0837e3e8,_ZN12vl_ctx_timerD1Ev=0837e3f8,_ZN12vl_ctx_timerD0Ev=0837e3fe */
 /* asmtree-syms: __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 __cxa_begin_catch=0x08045bb8 __cxa_end_catch=0x08045480 */
 __asm__(".set _ZTIi, _ZTI8NvResult");
 
@@ -96,3 +96,19 @@ int vl_ctx::load(int a, int b, int c, int d)
     vl_notify(this, 1, 0);
     return 0;
 }
+
+void vl_ctx_timer_f();
+
+struct vl_ctx_timer_base {
+    virtual ~vl_ctx_timer_base() {}
+};
+
+struct vl_ctx_timer : virtual vl_ctx_timer_base {
+    virtual ~vl_ctx_timer() { vl_ctx_timer_f(); }
+};
+
+inline void *operator new(unsigned, void *p) throw() { return p; }
+template <int> struct vl_ctx_timer_use {
+    static void g(void *p) { new (p) vl_ctx_timer; }
+};
+template struct vl_ctx_timer_use<0>;
