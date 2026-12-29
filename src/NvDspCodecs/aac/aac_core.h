@@ -39,6 +39,7 @@ typedef struct {
     short unknown_8;
     short unknown_10;
     AacChannelMemory *channel_memory;
+    int unknown_16[10];
 } AacFrameState;
 
 typedef struct {
