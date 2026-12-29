@@ -216,180 +216,15 @@ void cb08079644(const void *) __asm__("FUN_08079644");
 void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
 void cb08079644(const void *) __asm__("FUN_08079644");
 
-extern char x08535fd8_0[] __asm__("d_09cdfa48");
-extern char x08535fd8_1[] __asm__("s_09552914");
-extern char x08535fd8_2[] __asm__("d_09cdfa44");
-extern char x08535fd8_3[] __asm__("s_09552928");
-extern char x08535fd8_4[] __asm__("d_09cdfa40");
-extern char x08535fd8_5[] __asm__("s_09552948");
-extern char x08535fd8_6[] __asm__("d_09cdfa3c");
-extern char x08535fd8_7[] __asm__("s_09552964");
-extern char x08535fd8_8[] __asm__("d_09cdfadc");
-extern char x08535fd8_9[] __asm__("s_09552984");
-extern char x08535fd8_10[] __asm__("d_09cdfad0");
-extern char x08535fd8_11[] __asm__("s_095529c0");
-extern char x08535fd8_12[] __asm__("d_09cdfac4");
-extern char x08535fd8_13[] __asm__("s_095529f8");
-extern char x08535fd8_14[] __asm__("d_09cdfab8");
-extern char x08535fd8_15[] __asm__("s_09552a3c");
-extern char x08535fd8_16[] __asm__("d_09cdfaac");
-extern char x08535fd8_17[] __asm__("s_09552a84");
-extern char x08535fd8_18[] __asm__("d_09cdfaa0");
-extern char x08535fd8_19[] __asm__("s_09552acc");
-extern char x08535fd8_20[] __asm__("d_09cdfa94");
-extern char x08535fd8_21[] __asm__("s_09552b0c");
-extern char x08535fd8_22[] __asm__("d_09cdfa88");
-extern char x08535fd8_23[] __asm__("s_09552b54");
-extern char x08535fd8_24[] __asm__("d_09cdfa7c");
-extern char x08535fd8_25[] __asm__("s_09552b98");
-extern char x08535fd8_26[] __asm__("d_09cdfa70");
-extern char x08535fd8_27[] __asm__("s_09552be0");
-extern char x08535fd8_28[] __asm__("d_09cdfa64");
-extern char x08535fd8_29[] __asm__("s_09552c2c");
-extern char x08535fd8_30[] __asm__("d_09cdfa58");
-extern char x08535fd8_31[] __asm__("s_09552c80");
-extern char x08535fd8_32[] __asm__("d_09cdfa4c");
-extern char x08535fd8_33[] __asm__("s_09552cc4");
 void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
 void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
 void cb08079644(const void *) __asm__("FUN_08079644");
 void cb08084e30(const void *) __asm__("FUN_08084e30");
-void staticInit08535fd8(int initialize, int priority) __asm__("FUN_08535fd8");
 
-void staticInit08535fd8(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        cb08084e20(x08535fd8_0, x08535fd8_1);
-    if (int c = g)
-        cb08084e20(x08535fd8_2, x08535fd8_3);
-    if (int c = g)
-        cb08084e20(x08535fd8_4, x08535fd8_5);
-    if (int c = g)
-        cb08084e20(x08535fd8_6, x08535fd8_7);
-    if (int c = g)
-        cb080795a8(x08535fd8_8, x08535fd8_9);
-    if (int c = g)
-        cb080795a8(x08535fd8_10, x08535fd8_11);
-    if (int c = g)
-        cb080795a8(x08535fd8_12, x08535fd8_13);
-    if (int c = g)
-        cb080795a8(x08535fd8_14, x08535fd8_15);
-    if (int c = g)
-        cb080795a8(x08535fd8_16, x08535fd8_17);
-    if (int c = g)
-        cb080795a8(x08535fd8_18, x08535fd8_19);
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        cb080795a8(x08535fd8_20, x08535fd8_21);
-    if (int c = g)
-        cb080795a8(x08535fd8_22, x08535fd8_23);
-    if (int c = g)
-        cb080795a8(x08535fd8_24, x08535fd8_25);
-    if (int c = g)
-        cb080795a8(x08535fd8_26, x08535fd8_27);
-    if (int c = g)
-        cb080795a8(x08535fd8_28, x08535fd8_29);
-    if (int c = g)
-        cb080795a8(x08535fd8_30, x08535fd8_31);
-    if (int c = g)
-        cb080795a8(x08535fd8_32, x08535fd8_33);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        cb08079644(x08535fd8_32);
-    if (int c = g)
-        cb08079644(x08535fd8_30);
-    if (int c = g)
-        cb08079644(x08535fd8_28);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        cb08079644(x08535fd8_26);
-    if (int c = g)
-        cb08079644(x08535fd8_24);
-    if (int c = g)
-        cb08079644(x08535fd8_22);
-    if (int c = g)
-        cb08079644(x08535fd8_20);
-    if (int c = g)
-        cb08079644(x08535fd8_18);
-    if (int c = g)
-        cb08079644(x08535fd8_16);
-    if (int c = g)
-        cb08079644(x08535fd8_14);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        cb08079644(x08535fd8_12);
-    if (int c = g)
-        cb08079644(x08535fd8_10);
-    if (int c = g)
-        cb08079644(x08535fd8_8);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        cb08084e30(x08535fd8_6);
-    if (int c = g)
-        cb08084e30(x08535fd8_4);
-    if (int c = g)
-        cb08084e30(x08535fd8_2);
-    if (int c = g)
-        cb08084e30(x08535fd8_0);
-}
-
-extern char x08537098_0[] __asm__("d_09cdfafc");
-extern char x08537098_1[] __asm__("s_0955311c");
-extern char x08537098_2[] __asm__("d_09cdfaf8");
-extern char x08537098_3[] __asm__("s_09553130");
-extern char x08537098_4[] __asm__("d_09cdfaf4");
-extern char x08537098_5[] __asm__("s_09553148");
-extern char x08537098_6[] __asm__("d_09cdfb24");
-extern char x08537098_7[] __asm__("s_09553160");
-extern char x08537098_8[] __asm__("d_09cdfb18");
-extern char x08537098_9[] __asm__("s_095531a0");
-extern char x08537098_10[] __asm__("d_09cdfb0c");
-extern char x08537098_11[] __asm__("s_095531e4");
-extern char x08537098_12[] __asm__("d_09cdfb00");
-extern char x08537098_13[] __asm__("s_09553228");
 void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
 void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
 void cb08079644(const void *) __asm__("FUN_08079644");
 void cb08084e30(const void *) __asm__("FUN_08084e30");
-void staticInit08537098(int initialize, int priority) __asm__("FUN_08537098");
-
-void staticInit08537098(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        cb08084e20(x08537098_0, x08537098_1);
-    if (int c = g)
-        cb08084e20(x08537098_2, x08537098_3);
-    if (int c = g)
-        cb08084e20(x08537098_4, x08537098_5);
-    if (int c = g)
-        cb080795a8(x08537098_6, x08537098_7);
-    if (int c = g)
-        cb080795a8(x08537098_8, x08537098_9);
-    if (int c = g)
-        cb080795a8(x08537098_10, x08537098_11);
-    if (int c = g)
-        cb080795a8(x08537098_12, x08537098_13);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        cb08079644(x08537098_12);
-    if (int c = g)
-        cb08079644(x08537098_10);
-    if (int c = g)
-        cb08079644(x08537098_8);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        cb08079644(x08537098_6);
-    if (int c = g)
-        cb08084e30(x08537098_4);
-    if (int c = g)
-        cb08084e30(x08537098_2);
-    if (int c = g)
-        cb08084e30(x08537098_0);
-}
 
 void cb08084e20(const void *, const void *) __asm__("FUN_08084e20");
 void cb0807c900(const void *, const void *, const void *) __asm__("FUN_0807c900");
@@ -453,34 +288,8 @@ void cb08084e30(const void *) __asm__("FUN_08084e30");
 void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
 void cb08079644(const void *) __asm__("FUN_08079644");
 
-extern char x08824acc_0[] __asm__("d_09cfca1c");
-extern char x08824acc_1[] __asm__("s_09658eec");
-extern char x08824acc_2[] __asm__("d_09cfca10");
-extern char x08824acc_3[] __asm__("s_09658f2c");
-extern char x08824acc_4[] __asm__("d_09cfca04");
-extern char x08824acc_5[] __asm__("s_09658f6c");
 void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
 void cb08079644(const void *) __asm__("FUN_08079644");
-void staticInit08824acc(int initialize, int priority) __asm__("FUN_08824acc");
-
-void staticInit08824acc(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g = priority == k && initialize == 1;
-    if (int c = g)
-        cb080795a8(x08824acc_0, x08824acc_1);
-    if (int c = g)
-        cb080795a8(x08824acc_2, x08824acc_3);
-    if (int c = g)
-        cb080795a8(x08824acc_4, x08824acc_5);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        cb08079644(x08824acc_4);
-    if (int c = g)
-        cb08079644(x08824acc_2);
-    if (int c = g)
-        cb08079644(x08824acc_0);
-}
 
 void cb080795a8(const void *, const void *) __asm__("FUN_080795a8");
 void cb08079644(const void *) __asm__("FUN_08079644");

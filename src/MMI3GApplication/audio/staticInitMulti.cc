@@ -1,27 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_executeTrace=0x08fa6744 _GLOBAL__I_executeTrace=0x08fa6728 _Z41__static_initialization_and_destruction_0ii=0x08fa65d4 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 executeTrace=0x09d77ffc initTrace=0x09d77ff0 */
+#include "CHBTraceInfo.h"
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
+extern const char executeTraceName[] __asm__("s_0994d9f4");
+extern const char initTraceName[] __asm__("s_0994da2c");
 
-extern const CHBTraceInfo t08fa65d4_0 __asm__("d_09d77ffc");
-extern const char n08fa65d4_0[] __asm__("s_0994d9f4");
-extern const CHBTraceInfo t08fa65d4_1 __asm__("d_09d77ff0");
-extern const char n08fa65d4_1[] __asm__("s_0994da2c");
-void f08fa65d4(int initialize, int priority) __asm__("FUN_08fa65d4");
-
-void f08fa65d4(int initialize, int priority)
-{
-    int k = 0xffff;
-    int g;
-    g = priority == k && initialize == 1;
-    if (int c = g)
-        traceInfoInit(&t08fa65d4_0, n08fa65d4_0);
-    if (int c = g)
-        traceInfoInit(&t08fa65d4_1, n08fa65d4_1);
-    g = priority == k && initialize == 0;
-    if (int c = g)
-        traceInfoFini(&t08fa65d4_1);
-    if (int c = g)
-        traceInfoFini(&t08fa65d4_0);
-}
+CHBTraceInfo executeTrace(executeTraceName);
+CHBTraceInfo initTrace(initTraceName);

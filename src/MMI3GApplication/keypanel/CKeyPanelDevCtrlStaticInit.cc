@@ -1,0 +1,62 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_cKeyPanelDevCtrl__torTrace=0x085fbfd8 _GLOBAL__I_cKeyPanelDevCtrl__torTrace=0x085fbfbc _Z41__static_initialization_and_destruction_0ii=0x085fbaac _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 _ZN15CHBTraceCommandC1EPFvvEPKcS3_=0x0807c028 _ZN15CHBTraceCommandD1Ev=0x0807c174 _ZN24CHBTraceCommandParameterC1ER15CHBTraceCommandPKci=0x0807b720 _ZN24CHBTraceCommandParameterD1Ev=0x0807b794 cKeyPanelDevCtrl_CallBackTrace=0x09ce2a14 cKeyPanelDevCtrl__torTrace=0x09ce2a98 cKeyPanelDevCtrl_processIPCEventTrace=0x09ce2a8c cKeyPanelDevCtrl_processKeyboardDataTrace=0x09ce2a68 cKeyPanelDevCtrl_processTimerEventTrace=0x09ce2a80 cKeyPanelDevCtrl_requestJoystickInputAvailableTrace=0x09ce2a20 cKeyPanelDevCtrl_requestKeyInputAvailableTrace=0x09ce2a5c cKeyPanelDevCtrl_requestMFLInputAvailableTrace=0x09ce2a38 cKeyPanelDevCtrl_requestRollerInputAvailableTrace=0x09ce2a2c cKeyPanelDevCtrl_requestSetIlluminationTrace=0x09ce2a74 cKeyPanelDevCtrl_requestSlider1InputAvailableTrace=0x09ce2a50 cKeyPanelDevCtrl_requestSlider2InputAvailableTrace=0x09ce2a44 cKeyPanelNotificationConsumer_processEventTrace=0x09ce29d0 dsi_keyEventParameter=0x09ce2968 dsi_keyEventTypeParameter=0x09ce2958 dsi_keyIndexParameter=0x09ce2938 dsi_keyboardIDParameter=0x09ce2948 dsi_keyboardIDParameter2=0x09ce2928 incCounterParameter=0x09ce2918 keyInputCommand=0x09ce29f8 paramValueParameter=0x09ce29a4 paramValueParameter2=0x09ce2978 setEncoderNotificationCommand=0x09ce2988 setKeyNotificationCommand=0x09ce29b4 sliderInputCommand=0x09ce29dc */
+#include "CHBTraceInfo.h"
+#include "CHBTraceCommand.h"
+
+extern const char cKeyPanelDevCtrl__torTraceName[] __asm__("s_0959b00c");
+extern const char cKeyPanelDevCtrl_processIPCEventTraceName[] __asm__("s_0959b03c");
+extern const char cKeyPanelDevCtrl_processTimerEventTraceName[] __asm__("s_0959b078");
+extern const char cKeyPanelDevCtrl_requestSetIlluminationTraceName[] __asm__("s_0959b0b4");
+extern const char cKeyPanelDevCtrl_processKeyboardDataTraceName[] __asm__("s_0959b0f8");
+extern const char cKeyPanelDevCtrl_requestKeyInputAvailableTraceName[] __asm__("s_0959b138");
+extern const char cKeyPanelDevCtrl_requestSlider1InputAvailableTraceName[] __asm__("s_0959b17c");
+extern const char cKeyPanelDevCtrl_requestSlider2InputAvailableTraceName[] __asm__("s_0959b1c4");
+extern const char cKeyPanelDevCtrl_requestMFLInputAvailableTraceName[] __asm__("s_0959b20c");
+extern const char cKeyPanelDevCtrl_requestRollerInputAvailableTraceName[] __asm__("s_0959b250");
+extern const char cKeyPanelDevCtrl_requestJoystickInputAvailableTraceName[] __asm__("s_0959b298");
+extern const char cKeyPanelDevCtrl_CallBackTraceName[] __asm__("s_0959b2e0");
+CHBTraceCommandHandler keyInputHandler __asm__("FUN_085fb564");
+extern const char keyInputCommandName[] __asm__("s_0959b314");
+extern const char keyInputCommandHelp[] __asm__("s_0959b340");
+CHBTraceCommandHandler sliderInputHandler __asm__("FUN_085fb61c");
+extern const char sliderInputCommandName[] __asm__("s_0959b354");
+extern const char sliderInputCommandHelp[] __asm__("s_0959b384");
+extern const char cKeyPanelNotificationConsumer_processEventTraceName[] __asm__("s_0959b39c");
+CHBTraceCommandHandler setKeyNotificationHandler __asm__("FUN_085fb454");
+extern const char setKeyNotificationCommandName[] __asm__("s_0959b3e0");
+extern const char setKeyNotificationCommandHelp[] __asm__("s_0959b418");
+extern const char paramValueName[] __asm__("s_0959b434");
+CHBTraceCommandHandler setEncoderNotificationHandler __asm__("FUN_085fb4dc");
+extern const char setEncoderNotificationCommandName[] __asm__("s_0959b440");
+extern const char setEncoderNotificationCommandHelp[] __asm__("s_0959b47c");
+extern const char dsi_keyEventName[] __asm__("s_0959b49c");
+extern const char dsi_keyEventTypeName[] __asm__("s_0959b4ac");
+extern const char dsi_keyboardIDName[] __asm__("s_0959b4c0");
+extern const char dsi_keyIndexName[] __asm__("s_0959b4d0");
+extern const char incCounterName[] __asm__("s_0959b4e0");
+
+CHBTraceInfo cKeyPanelDevCtrl__torTrace(cKeyPanelDevCtrl__torTraceName);
+CHBTraceInfo cKeyPanelDevCtrl_processIPCEventTrace(cKeyPanelDevCtrl_processIPCEventTraceName);
+CHBTraceInfo cKeyPanelDevCtrl_processTimerEventTrace(cKeyPanelDevCtrl_processTimerEventTraceName);
+CHBTraceInfo cKeyPanelDevCtrl_requestSetIlluminationTrace(cKeyPanelDevCtrl_requestSetIlluminationTraceName);
+CHBTraceInfo cKeyPanelDevCtrl_processKeyboardDataTrace(cKeyPanelDevCtrl_processKeyboardDataTraceName);
+CHBTraceInfo cKeyPanelDevCtrl_requestKeyInputAvailableTrace(cKeyPanelDevCtrl_requestKeyInputAvailableTraceName);
+CHBTraceInfo cKeyPanelDevCtrl_requestSlider1InputAvailableTrace(cKeyPanelDevCtrl_requestSlider1InputAvailableTraceName);
+CHBTraceInfo cKeyPanelDevCtrl_requestSlider2InputAvailableTrace(cKeyPanelDevCtrl_requestSlider2InputAvailableTraceName);
+CHBTraceInfo cKeyPanelDevCtrl_requestMFLInputAvailableTrace(cKeyPanelDevCtrl_requestMFLInputAvailableTraceName);
+CHBTraceInfo cKeyPanelDevCtrl_requestRollerInputAvailableTrace(cKeyPanelDevCtrl_requestRollerInputAvailableTraceName);
+CHBTraceInfo cKeyPanelDevCtrl_requestJoystickInputAvailableTrace(cKeyPanelDevCtrl_requestJoystickInputAvailableTraceName);
+CHBTraceInfo cKeyPanelDevCtrl_CallBackTrace(cKeyPanelDevCtrl_CallBackTraceName);
+CHBTraceCommand keyInputCommand(keyInputHandler, keyInputCommandName, keyInputCommandHelp);
+CHBTraceCommand sliderInputCommand(sliderInputHandler, sliderInputCommandName, sliderInputCommandHelp);
+CHBTraceInfo cKeyPanelNotificationConsumer_processEventTrace(cKeyPanelNotificationConsumer_processEventTraceName);
+CHBTraceCommand setKeyNotificationCommand(setKeyNotificationHandler, setKeyNotificationCommandName, setKeyNotificationCommandHelp);
+CHBTraceCommandParameter paramValueParameter(setKeyNotificationCommand, paramValueName, 1);
+CHBTraceCommand setEncoderNotificationCommand(setEncoderNotificationHandler, setEncoderNotificationCommandName, setEncoderNotificationCommandHelp);
+CHBTraceCommandParameter paramValueParameter2(setEncoderNotificationCommand, paramValueName, 1);
+CHBTraceCommandParameter dsi_keyEventParameter(keyInputCommand, dsi_keyEventName, 1);
+CHBTraceCommandParameter dsi_keyEventTypeParameter(keyInputCommand, dsi_keyEventTypeName, 1);
+CHBTraceCommandParameter dsi_keyboardIDParameter(keyInputCommand, dsi_keyboardIDName, 1);
+CHBTraceCommandParameter dsi_keyIndexParameter(sliderInputCommand, dsi_keyIndexName, 1);
+CHBTraceCommandParameter dsi_keyboardIDParameter2(sliderInputCommand, dsi_keyboardIDName, 1);
+CHBTraceCommandParameter incCounterParameter(sliderInputCommand, incCounterName, 1);

@@ -1,186 +1,63 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-struct STraceInfo;
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_call_SetDevGroupTrace=0x084a6360 _GLOBAL__I_call_SetDevGroupTrace=0x084a6344 _Z41__static_initialization_and_destruction_0ii=0x084a4a64 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 call_DeleteEntryTrace=0x09cddb90 call_DownloadTrace=0x09cddbf0 call_GetAvailableStoragesTrace=0x09cddc50 call_GetMemStateTrace=0x09cddb48 call_GetStoragePropertiesTrace=0x09cddc20 call_GetSupportedStoragesTrace=0x09cddc38 call_ReadSCATrace=0x09cddb78 call_ReadTrace=0x09cddba8 call_SendTrace=0x09cddbd8 call_SetDevGroupTrace=0x09cddc68 call_SwitchTrace=0x09cddc08 call_WriteSCATrace=0x09cddb60 call_WriteTrace=0x09cddbc0 handleEvnt_SmsAvailabilityTrace=0x09cddb30 handleEvnt_SmsMemstateTrace=0x09cddb18 handleEvnt_SmsReceivedTrace=0x09cddb24 handleResp_DeleteEntryTrace=0x09cddb84 handleResp_DownloadTrace=0x09cddbe4 handleResp_GetAvailableStoragesTrace=0x09cddc44 handleResp_GetMemStateTrace=0x09cddb3c handleResp_GetStoragePropertiesTrace=0x09cddc14 handleResp_GetSupportedStoragesTrace=0x09cddc2c handleResp_ReadSCATrace=0x09cddb6c handleResp_ReadTrace=0x09cddb9c handleResp_SendTrace=0x09cddbcc handleResp_SetDevGroupTrace=0x09cddc5c handleResp_SwitchTrace=0x09cddbfc handleResp_WriteSCATrace=0x09cddb54 handleResp_WriteTrace=0x09cddbb4 */
+#include "CHBTraceInfo.h"
 
-void initTraceInfo(STraceInfo *trace, const char *name) __asm__("FUN_080795a8");
-void destroyTraceInfo(STraceInfo *object) __asm__("FUN_08079644");
+extern const char call_SetDevGroupTraceName[] __asm__("s_0952d590");
+extern const char handleResp_SetDevGroupTraceName[] __asm__("s_0952d5d4");
+extern const char call_GetAvailableStoragesTraceName[] __asm__("s_0952d620");
+extern const char handleResp_GetAvailableStoragesTraceName[] __asm__("s_0952d66c");
+extern const char call_GetSupportedStoragesTraceName[] __asm__("s_0952d6c0");
+extern const char handleResp_GetSupportedStoragesTraceName[] __asm__("s_0952d70c");
+extern const char call_GetStoragePropertiesTraceName[] __asm__("s_0952d760");
+extern const char handleResp_GetStoragePropertiesTraceName[] __asm__("s_0952d7ac");
+extern const char call_SwitchTraceName[] __asm__("s_0952d800");
+extern const char handleResp_SwitchTraceName[] __asm__("s_0952d840");
+extern const char call_DownloadTraceName[] __asm__("s_0952d884");
+extern const char handleResp_DownloadTraceName[] __asm__("s_0952d8c4");
+extern const char call_SendTraceName[] __asm__("s_0952d90c");
+extern const char handleResp_SendTraceName[] __asm__("s_0952d948");
+extern const char call_WriteTraceName[] __asm__("s_0952d98c");
+extern const char handleResp_WriteTraceName[] __asm__("s_0952d9cc");
+extern const char call_ReadTraceName[] __asm__("s_0952da10");
+extern const char handleResp_ReadTraceName[] __asm__("s_0952da4c");
+extern const char call_DeleteEntryTraceName[] __asm__("s_0952da90");
+extern const char handleResp_DeleteEntryTraceName[] __asm__("s_0952dad4");
+extern const char call_ReadSCATraceName[] __asm__("s_0952db20");
+extern const char handleResp_ReadSCATraceName[] __asm__("s_0952db60");
+extern const char call_WriteSCATraceName[] __asm__("s_0952dba8");
+extern const char handleResp_WriteSCATraceName[] __asm__("s_0952dbe8");
+extern const char call_GetMemStateTraceName[] __asm__("s_0952dc30");
+extern const char handleResp_GetMemStateTraceName[] __asm__("s_0952dc74");
+extern const char handleEvnt_SmsAvailabilityTraceName[] __asm__("s_0952dcc0");
+extern const char handleEvnt_SmsReceivedTraceName[] __asm__("s_0952dd10");
+extern const char handleEvnt_SmsMemstateTraceName[] __asm__("s_0952dd5c");
 
-extern STraceInfo trace1 __asm__("d_09cddc68");
-extern const char s_0952d590[] __asm__("s_0952d590");
-extern STraceInfo trace2 __asm__("d_09cddc5c");
-extern const char s_0952d5d4[] __asm__("s_0952d5d4");
-extern STraceInfo trace3 __asm__("d_09cddc50");
-extern const char s_0952d620[] __asm__("s_0952d620");
-extern STraceInfo trace4 __asm__("d_09cddc44");
-extern const char s_0952d66c[] __asm__("s_0952d66c");
-extern STraceInfo trace5 __asm__("d_09cddc38");
-extern const char s_0952d6c0[] __asm__("s_0952d6c0");
-extern STraceInfo trace6 __asm__("d_09cddc2c");
-extern const char s_0952d70c[] __asm__("s_0952d70c");
-extern STraceInfo trace7 __asm__("d_09cddc20");
-extern const char s_0952d760[] __asm__("s_0952d760");
-extern STraceInfo trace8 __asm__("d_09cddc14");
-extern const char s_0952d7ac[] __asm__("s_0952d7ac");
-extern STraceInfo trace9 __asm__("d_09cddc08");
-extern const char s_0952d800[] __asm__("s_0952d800");
-extern STraceInfo trace10 __asm__("d_09cddbfc");
-extern const char s_0952d840[] __asm__("s_0952d840");
-extern STraceInfo trace11 __asm__("d_09cddbf0");
-extern const char s_0952d884[] __asm__("s_0952d884");
-extern STraceInfo trace12 __asm__("d_09cddbe4");
-extern const char s_0952d8c4[] __asm__("s_0952d8c4");
-extern STraceInfo trace13 __asm__("d_09cddbd8");
-extern const char s_0952d90c[] __asm__("s_0952d90c");
-extern STraceInfo trace14 __asm__("d_09cddbcc");
-extern const char s_0952d948[] __asm__("s_0952d948");
-extern STraceInfo trace15 __asm__("d_09cddbc0");
-extern const char s_0952d98c[] __asm__("s_0952d98c");
-extern STraceInfo trace16 __asm__("d_09cddbb4");
-extern const char s_0952d9cc[] __asm__("s_0952d9cc");
-extern STraceInfo trace17 __asm__("d_09cddba8");
-extern const char s_0952da10[] __asm__("s_0952da10");
-extern STraceInfo trace18 __asm__("d_09cddb9c");
-extern const char s_0952da4c[] __asm__("s_0952da4c");
-extern STraceInfo trace19 __asm__("d_09cddb90");
-extern const char s_0952da90[] __asm__("s_0952da90");
-extern STraceInfo trace20 __asm__("d_09cddb84");
-extern const char s_0952dad4[] __asm__("s_0952dad4");
-extern STraceInfo trace21 __asm__("d_09cddb78");
-extern const char s_0952db20[] __asm__("s_0952db20");
-extern STraceInfo trace22 __asm__("d_09cddb6c");
-extern const char s_0952db60[] __asm__("s_0952db60");
-extern STraceInfo trace23 __asm__("d_09cddb60");
-extern const char s_0952dba8[] __asm__("s_0952dba8");
-extern STraceInfo trace24 __asm__("d_09cddb54");
-extern const char s_0952dbe8[] __asm__("s_0952dbe8");
-extern STraceInfo trace25 __asm__("d_09cddb48");
-extern const char s_0952dc30[] __asm__("s_0952dc30");
-extern STraceInfo trace26 __asm__("d_09cddb3c");
-extern const char s_0952dc74[] __asm__("s_0952dc74");
-extern STraceInfo trace27 __asm__("d_09cddb30");
-extern const char s_0952dcc0[] __asm__("s_0952dcc0");
-extern STraceInfo trace28 __asm__("d_09cddb24");
-extern const char s_0952dd10[] __asm__("s_0952dd10");
-extern STraceInfo trace29 __asm__("d_09cddb18");
-extern const char s_0952dd5c[] __asm__("s_0952dd5c");
-
-void initializeSMSApiTraces(int initialize, int priority) __asm__("FUN_084a4a64");
-
-void initializeSMSApiTraces(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace1, s_0952d590);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace2, s_0952d5d4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace3, s_0952d620);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace4, s_0952d66c);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace5, s_0952d6c0);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace6, s_0952d70c);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace7, s_0952d760);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace8, s_0952d7ac);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace9, s_0952d800);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace10, s_0952d840);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace11, s_0952d884);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace12, s_0952d8c4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace13, s_0952d90c);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace14, s_0952d948);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace15, s_0952d98c);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace16, s_0952d9cc);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace17, s_0952da10);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace18, s_0952da4c);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace19, s_0952da90);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace20, s_0952dad4);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace21, s_0952db20);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace22, s_0952db60);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace23, s_0952dba8);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace24, s_0952dbe8);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace25, s_0952dc30);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace26, s_0952dc74);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace27, s_0952dcc0);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace28, s_0952dd10);
-    if (int now = priority == 0xffff && initialize == 1)
-        initTraceInfo(&trace29, s_0952dd5c);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace29);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace28);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace27);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace26);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace25);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace24);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace23);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace22);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace21);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace20);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace19);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace18);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace17);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace16);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace15);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace14);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace13);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace12);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace11);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace10);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace9);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace8);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace7);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace6);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace5);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace4);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace3);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace2);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyTraceInfo(&trace1);
-}
+CHBTraceInfo call_SetDevGroupTrace(call_SetDevGroupTraceName);
+CHBTraceInfo handleResp_SetDevGroupTrace(handleResp_SetDevGroupTraceName);
+CHBTraceInfo call_GetAvailableStoragesTrace(call_GetAvailableStoragesTraceName);
+CHBTraceInfo handleResp_GetAvailableStoragesTrace(handleResp_GetAvailableStoragesTraceName);
+CHBTraceInfo call_GetSupportedStoragesTrace(call_GetSupportedStoragesTraceName);
+CHBTraceInfo handleResp_GetSupportedStoragesTrace(handleResp_GetSupportedStoragesTraceName);
+CHBTraceInfo call_GetStoragePropertiesTrace(call_GetStoragePropertiesTraceName);
+CHBTraceInfo handleResp_GetStoragePropertiesTrace(handleResp_GetStoragePropertiesTraceName);
+CHBTraceInfo call_SwitchTrace(call_SwitchTraceName);
+CHBTraceInfo handleResp_SwitchTrace(handleResp_SwitchTraceName);
+CHBTraceInfo call_DownloadTrace(call_DownloadTraceName);
+CHBTraceInfo handleResp_DownloadTrace(handleResp_DownloadTraceName);
+CHBTraceInfo call_SendTrace(call_SendTraceName);
+CHBTraceInfo handleResp_SendTrace(handleResp_SendTraceName);
+CHBTraceInfo call_WriteTrace(call_WriteTraceName);
+CHBTraceInfo handleResp_WriteTrace(handleResp_WriteTraceName);
+CHBTraceInfo call_ReadTrace(call_ReadTraceName);
+CHBTraceInfo handleResp_ReadTrace(handleResp_ReadTraceName);
+CHBTraceInfo call_DeleteEntryTrace(call_DeleteEntryTraceName);
+CHBTraceInfo handleResp_DeleteEntryTrace(handleResp_DeleteEntryTraceName);
+CHBTraceInfo call_ReadSCATrace(call_ReadSCATraceName);
+CHBTraceInfo handleResp_ReadSCATrace(handleResp_ReadSCATraceName);
+CHBTraceInfo call_WriteSCATrace(call_WriteSCATraceName);
+CHBTraceInfo handleResp_WriteSCATrace(handleResp_WriteSCATraceName);
+CHBTraceInfo call_GetMemStateTrace(call_GetMemStateTraceName);
+CHBTraceInfo handleResp_GetMemStateTrace(handleResp_GetMemStateTraceName);
+CHBTraceInfo handleEvnt_SmsAvailabilityTrace(handleEvnt_SmsAvailabilityTraceName);
+CHBTraceInfo handleEvnt_SmsReceivedTrace(handleEvnt_SmsReceivedTraceName);
+CHBTraceInfo handleEvnt_SmsMemstateTrace(handleEvnt_SmsMemstateTraceName);

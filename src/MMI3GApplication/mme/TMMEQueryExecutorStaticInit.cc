@@ -1,0 +1,21 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_tMMEQueryExecutor_selectTrace=0x087a0f80 _GLOBAL__I_tMMEQueryExecutor_selectTrace=0x087a0f64 _Z41__static_initialization_and_destruction_0ii=0x087a0de4 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cPMMERecPersistencyManager_onDataSetGeneralLastImportStatus_1_0ChangedTrace=0x09cf94a0 tMMEQueryExecutor_releaseAllTrace=0x09cf94d0 tMMEQueryExecutor_releaseTrace=0x09cf94dc tMMEQueryExecutor_selectTrace=0x09cf94f4 tMMEQueryExecutor_valuesChangedTrace=0x09cf94e8 tPMMEDMSListener_selectTrace=0x09cf94b8 tPMMEDMSListener_stateChangedTrace=0x09cf94c4 tPMMEDMSListener_valuesChangedTrace=0x09cf94ac */
+#include "CHBTraceInfo.h"
+
+extern const char tMMEQueryExecutor_selectTraceName[] __asm__("s_09601e54");
+extern const char tMMEQueryExecutor_valuesChangedTraceName[] __asm__("s_09601e8c");
+extern const char tMMEQueryExecutor_releaseTraceName[] __asm__("s_09601ecc");
+extern const char tMMEQueryExecutor_releaseAllTraceName[] __asm__("s_09601f04");
+extern const char tPMMEDMSListener_stateChangedTraceName[] __asm__("s_09601f40");
+extern const char tPMMEDMSListener_selectTraceName[] __asm__("s_09601f8c");
+extern const char tPMMEDMSListener_valuesChangedTraceName[] __asm__("s_09601fd0");
+extern const char cPMMERecPersistencyManager_onDataSetGeneralLastImportStatus_1_0ChangedTraceName[] __asm__("s_0960201c");
+
+CHBTraceInfo tMMEQueryExecutor_selectTrace(tMMEQueryExecutor_selectTraceName);
+CHBTraceInfo tMMEQueryExecutor_valuesChangedTrace(tMMEQueryExecutor_valuesChangedTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseTrace(tMMEQueryExecutor_releaseTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseAllTrace(tMMEQueryExecutor_releaseAllTraceName);
+CHBTraceInfo tPMMEDMSListener_stateChangedTrace(tPMMEDMSListener_stateChangedTraceName);
+CHBTraceInfo tPMMEDMSListener_selectTrace(tPMMEDMSListener_selectTraceName);
+CHBTraceInfo tPMMEDMSListener_valuesChangedTrace(tPMMEDMSListener_valuesChangedTraceName);
+CHBTraceInfo cPMMERecPersistencyManager_onDataSetGeneralLastImportStatus_1_0ChangedTrace(cPMMERecPersistencyManager_onDataSetGeneralLastImportStatus_1_0ChangedTraceName);

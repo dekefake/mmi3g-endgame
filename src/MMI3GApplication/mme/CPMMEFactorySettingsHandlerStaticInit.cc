@@ -1,99 +1,33 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBTrace.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_tMMEQueryExecutor_selectTrace=0x087ae620 _GLOBAL__I_tMMEQueryExecutor_selectTrace=0x087ae604 _Z41__static_initialization_and_destruction_0ii=0x087ae380 _ZN12CHBMutexPairC1Eii=0x080847d8 _ZN12CHBMutexPairD1Ev=0x080847ec _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 cPMMEFactorySettingsHandler_DeleteThisTrace=0x09cf99ec cPMMEFactorySettingsHandler_ctorTrace=0x09cf9a28 cPMMEFactorySettingsHandler_dtorTrace=0x09cf9a1c cPMMEFactorySettingsHandler_getInstanceTrace=0x09cf9a10 cPMMEFactorySettingsHandler_processEventTrace=0x09cf99f8 cPMMEFactorySettingsHandler_registerFactorySettingsHandlerListenerTrace=0x09cf9a04 mutex=0x09cf99e4 tMMEQueryExecutor_releaseAllTrace=0x09cf9a58 tMMEQueryExecutor_releaseTrace=0x09cf9a64 tMMEQueryExecutor_selectTrace=0x09cf9a7c tMMEQueryExecutor_valuesChangedTrace=0x09cf9a70 tPMMEDMSListener_selectTrace=0x09cf9a40 tPMMEDMSListener_stateChangedTrace=0x09cf9a4c tPMMEDMSListener_valuesChangedTrace=0x09cf9a34 */
+#include "CHBTraceInfo.h"
+#include "CHBMutex.h"
 
-class CHBMutex;
+extern const char tMMEQueryExecutor_selectTraceName[] __asm__("s_09608ae4");
+extern const char tMMEQueryExecutor_valuesChangedTraceName[] __asm__("s_09608b1c");
+extern const char tMMEQueryExecutor_releaseTraceName[] __asm__("s_09608b5c");
+extern const char tMMEQueryExecutor_releaseAllTraceName[] __asm__("s_09608b94");
+extern const char tPMMEDMSListener_stateChangedTraceName[] __asm__("s_09608bd0");
+extern const char tPMMEDMSListener_selectTraceName[] __asm__("s_09608c1c");
+extern const char tPMMEDMSListener_valuesChangedTraceName[] __asm__("s_09608c60");
+extern const char cPMMEFactorySettingsHandler_ctorTraceName[] __asm__("s_09608cac");
+extern const char cPMMEFactorySettingsHandler_dtorTraceName[] __asm__("s_09608cec");
+extern const char cPMMEFactorySettingsHandler_getInstanceTraceName[] __asm__("s_09608d2c");
+extern const char cPMMEFactorySettingsHandler_registerFactorySettingsHandlerListenerTraceName[] __asm__("s_09608d74");
+extern const char cPMMEFactorySettingsHandler_processEventTraceName[] __asm__("s_09608dd4");
+extern const char cPMMEFactorySettingsHandler_DeleteThisTraceName[] __asm__("s_09608e1c");
 
-void traceInfoInit(const CHBTraceInfo *info, const char *name) __asm__("FUN_080795a8");
-void constructMutex(CHBMutex *mutex, int recursive, int shared) __asm__("FUN_080847d8");
-void traceInfoFini(const CHBTraceInfo *info) __asm__("FUN_08079644");
-void destroyMutex(CHBMutex *mutex) __asm__("FUN_080847ec");
-
-extern const CHBTraceInfo traceTMMEQueryExecutorSelect __asm__("d_09cf9a7c");
-extern const char textTMMEQueryExecutorSelect[] __asm__("s_09608ae4");
-extern const CHBTraceInfo traceTMMEQueryExecutorValuesChanged __asm__("d_09cf9a70");
-extern const char textTMMEQueryExecutorValuesChanged[] __asm__("s_09608b1c");
-extern const CHBTraceInfo traceTMMEQueryExecutorRelease __asm__("d_09cf9a64");
-extern const char textTMMEQueryExecutorRelease[] __asm__("s_09608b5c");
-extern const CHBTraceInfo traceTMMEQueryExecutorReleaseAll __asm__("d_09cf9a58");
-extern const char textTMMEQueryExecutorReleaseAll[] __asm__("s_09608b94");
-extern const CHBTraceInfo traceTPMMEDMSListenerStateChanged __asm__("d_09cf9a4c");
-extern const char textTPMMEDMSListenerStateChanged[] __asm__("s_09608bd0");
-extern const CHBTraceInfo traceTPMMEDMSListenerSelect __asm__("d_09cf9a40");
-extern const char textTPMMEDMSListenerSelect[] __asm__("s_09608c1c");
-extern const CHBTraceInfo traceTPMMEDMSListenerValuesChanged __asm__("d_09cf9a34");
-extern const char textTPMMEDMSListenerValuesChanged[] __asm__("s_09608c60");
-extern CHBMutex mutex __asm__("d_09cf99e4");
-extern const CHBTraceInfo traceCtor __asm__("d_09cf9a28");
-extern const char textCtor[] __asm__("s_09608cac");
-extern const CHBTraceInfo traceDtor __asm__("d_09cf9a1c");
-extern const char textDtor[] __asm__("s_09608cec");
-extern const CHBTraceInfo traceGetInstance __asm__("d_09cf9a10");
-extern const char textGetInstance[] __asm__("s_09608d2c");
-extern const CHBTraceInfo traceRegisterFactorySettingsHandlerListener __asm__("d_09cf9a04");
-extern const char textRegisterFactorySettingsHandlerListener[] __asm__("s_09608d74");
-extern const CHBTraceInfo traceProcessEvent __asm__("d_09cf99f8");
-extern const char textProcessEvent[] __asm__("s_09608dd4");
-extern const CHBTraceInfo traceDeleteThis __asm__("d_09cf99ec");
-extern const char textDeleteThis[] __asm__("s_09608e1c");
-
-void staticInitPMMEFactorySettingsHandler(int initialize, int priority) __asm__("FUN_087ae380");
-
-void staticInitPMMEFactorySettingsHandler(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceTMMEQueryExecutorSelect, textTMMEQueryExecutorSelect);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceTMMEQueryExecutorValuesChanged, textTMMEQueryExecutorValuesChanged);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceTMMEQueryExecutorRelease, textTMMEQueryExecutorRelease);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceTMMEQueryExecutorReleaseAll, textTMMEQueryExecutorReleaseAll);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceTPMMEDMSListenerStateChanged, textTPMMEDMSListenerStateChanged);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceTPMMEDMSListenerSelect, textTPMMEDMSListenerSelect);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceTPMMEDMSListenerValuesChanged, textTPMMEDMSListenerValuesChanged);
-    if (int now = priority == 0xffff && initialize == 1)
-        constructMutex(&mutex, 1, 0);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceCtor, textCtor);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceDtor, textDtor);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceGetInstance, textGetInstance);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceRegisterFactorySettingsHandlerListener, textRegisterFactorySettingsHandlerListener);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceProcessEvent, textProcessEvent);
-    if (int now = priority == 0xffff && initialize == 1)
-        traceInfoInit(&traceDeleteThis, textDeleteThis);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceDeleteThis);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceProcessEvent);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceRegisterFactorySettingsHandlerListener);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceGetInstance);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceDtor);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceCtor);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroyMutex(&mutex);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceTPMMEDMSListenerValuesChanged);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceTPMMEDMSListenerSelect);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceTPMMEDMSListenerStateChanged);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceTMMEQueryExecutorReleaseAll);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceTMMEQueryExecutorRelease);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceTMMEQueryExecutorValuesChanged);
-    if (int now = priority == 0xffff && initialize == 0)
-        traceInfoFini(&traceTMMEQueryExecutorSelect);
-}
+CHBTraceInfo tMMEQueryExecutor_selectTrace(tMMEQueryExecutor_selectTraceName);
+CHBTraceInfo tMMEQueryExecutor_valuesChangedTrace(tMMEQueryExecutor_valuesChangedTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseTrace(tMMEQueryExecutor_releaseTraceName);
+CHBTraceInfo tMMEQueryExecutor_releaseAllTrace(tMMEQueryExecutor_releaseAllTraceName);
+CHBTraceInfo tPMMEDMSListener_stateChangedTrace(tPMMEDMSListener_stateChangedTraceName);
+CHBTraceInfo tPMMEDMSListener_selectTrace(tPMMEDMSListener_selectTraceName);
+CHBTraceInfo tPMMEDMSListener_valuesChangedTrace(tPMMEDMSListener_valuesChangedTraceName);
+CHBMutexPair mutex(1, 0);
+CHBTraceInfo cPMMEFactorySettingsHandler_ctorTrace(cPMMEFactorySettingsHandler_ctorTraceName);
+CHBTraceInfo cPMMEFactorySettingsHandler_dtorTrace(cPMMEFactorySettingsHandler_dtorTraceName);
+CHBTraceInfo cPMMEFactorySettingsHandler_getInstanceTrace(cPMMEFactorySettingsHandler_getInstanceTraceName);
+CHBTraceInfo cPMMEFactorySettingsHandler_registerFactorySettingsHandlerListenerTrace(cPMMEFactorySettingsHandler_registerFactorySettingsHandlerListenerTraceName);
+CHBTraceInfo cPMMEFactorySettingsHandler_processEventTrace(cPMMEFactorySettingsHandler_processEventTraceName);
+CHBTraceInfo cPMMEFactorySettingsHandler_DeleteThisTrace(cPMMEFactorySettingsHandler_DeleteThisTraceName);

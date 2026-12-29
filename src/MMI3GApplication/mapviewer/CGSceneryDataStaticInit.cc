@@ -1,0 +1,78 @@
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_responseCreateTrace=0x08d1c1ac _GLOBAL__I_responseCreateTrace=0x08d1c190 _Z41__static_initialization_and_destruction_0ii=0x08d1b750 _ZN12CHBEventTypeC1EPKc=0x08084e20 _ZN12CHBEventTypeD1Ev=0x08084e30 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 addImageReferenceTrace=0x09d0ccec cancelRequestsTrace=0x09d0cc14 checkTileLimitTrace=0x09d0cc44 collectReferencedImageDataTrace=0x09d0cce0 discardImageTileTrace=0x09d0cc68 discardSceneryTileTrace=0x09d0cc74 dumpTrace=0x09d0cbd8 enqueueRequestsTrace=0x09d0cc2c freeUnreferencedAccessorsTrace=0x09d0cd1c freeUnreferencedImageHandlesTrace=0x09d0cd28 getNextImageTileTrace=0x09d0cc8c getNextSceneryTileTrace=0x09d0cc98 getTilesTrace=0x09d0cca4 getVisibleTilesTrace=0x09d0cc80 popRequestedContainerTrace=0x09d0cc38 processAccessorEventTrace=0x09d0cc08 processContainerUpdateTrace=0x09d0ccd4 processContainersInAreaTrace=0x09d0ccc8 processEventTrace=0x09d0cc5c processImageAccessorRequestEventTrace=0x09d0cbfc processLayerUpdateTrace=0x09d0ccbc referencesFreedTrace=0x09d0cbe4 requestContainersInAreaTrace=0x09d0ccb0 requestImageDataTrace=0x09d0ccf8 requestNextContainerTrace=0x09d0cc50 responseCreateTrace=0x09d0cd34 setAreaTrace=0x09d0cd10 setAreasTrace=0x09d0cd04 typeOfCGImageAccessorRequestEvent=0x09d0cbcc typeOfCGImageTileLoadedEvent=0x09d0cbc4 typeOfCGSceneryAccessorUpdateEvent=0x09d0cbd0 typeOfCGSceneryDataUpdateEvent=0x09d0cbd4 typeOfCGSceneryTileInvisibleEvent=0x09d0cbc0 typeOfCGSceneryTileLoadedEvent=0x09d0cbc8 updateNewTilesTrace=0x09d0cbf0 updatePendingRequestsTrace=0x09d0cc20 */
+#include "CHBTraceInfo.h"
+#include "CHBEventType.h"
+
+extern const char responseCreateTraceName[] __asm__("s_09831458");
+extern const char freeUnreferencedImageHandlesTraceName[] __asm__("s_09831494");
+extern const char freeUnreferencedAccessorsTraceName[] __asm__("s_098314dc");
+extern const char setAreaTraceName[] __asm__("s_09831524");
+extern const char setAreasTraceName[] __asm__("s_09831558");
+extern const char requestImageDataTraceName[] __asm__("s_0983158c");
+extern const char addImageReferenceTraceName[] __asm__("s_098315c8");
+extern const char collectReferencedImageDataTraceName[] __asm__("s_09831608");
+extern const char processContainerUpdateTraceName[] __asm__("s_09831650");
+extern const char processContainersInAreaTraceName[] __asm__("s_09831694");
+extern const char processLayerUpdateTraceName[] __asm__("s_098316d8");
+extern const char requestContainersInAreaTraceName[] __asm__("s_09831718");
+extern const char getTilesTraceName[] __asm__("s_0983175c");
+extern const char getNextSceneryTileTraceName[] __asm__("s_09831790");
+extern const char getNextImageTileTraceName[] __asm__("s_098317d0");
+extern const char getVisibleTilesTraceName[] __asm__("s_0983180c");
+extern const char discardSceneryTileTraceName[] __asm__("s_09831848");
+extern const char discardImageTileTraceName[] __asm__("s_09831888");
+extern const char processEventTraceName[] __asm__("s_098318c4");
+extern const char requestNextContainerTraceName[] __asm__("s_098318fc");
+extern const char checkTileLimitTraceName[] __asm__("s_0983193c");
+extern const char popRequestedContainerTraceName[] __asm__("s_09831978");
+extern const char enqueueRequestsTraceName[] __asm__("s_098319bc");
+extern const char updatePendingRequestsTraceName[] __asm__("s_098319f8");
+extern const char cancelRequestsTraceName[] __asm__("s_09831a3c");
+extern const char processAccessorEventTraceName[] __asm__("s_09831a78");
+extern const char processImageAccessorRequestEventTraceName[] __asm__("s_09831ab8");
+extern const char updateNewTilesTraceName[] __asm__("s_09831b04");
+extern const char referencesFreedTraceName[] __asm__("s_09831b40");
+extern const char dumpTraceName[] __asm__("s_09831b7c");
+extern const char nameOfCGSceneryDataUpdateEvent[] __asm__("s_09831bac");
+extern const char nameOfCGSceneryAccessorUpdateEvent[] __asm__("s_09831bc8");
+extern const char nameOfCGImageAccessorRequestEvent[] __asm__("s_09831be8");
+extern const char nameOfCGSceneryTileLoadedEvent[] __asm__("s_09831c04");
+extern const char nameOfCGImageTileLoadedEvent[] __asm__("s_09831c20");
+extern const char nameOfCGSceneryTileInvisibleEvent[] __asm__("s_09831c38");
+
+CHBTraceInfo responseCreateTrace(responseCreateTraceName);
+CHBTraceInfo freeUnreferencedImageHandlesTrace(freeUnreferencedImageHandlesTraceName);
+CHBTraceInfo freeUnreferencedAccessorsTrace(freeUnreferencedAccessorsTraceName);
+CHBTraceInfo setAreaTrace(setAreaTraceName);
+CHBTraceInfo setAreasTrace(setAreasTraceName);
+CHBTraceInfo requestImageDataTrace(requestImageDataTraceName);
+CHBTraceInfo addImageReferenceTrace(addImageReferenceTraceName);
+CHBTraceInfo collectReferencedImageDataTrace(collectReferencedImageDataTraceName);
+CHBTraceInfo processContainerUpdateTrace(processContainerUpdateTraceName);
+CHBTraceInfo processContainersInAreaTrace(processContainersInAreaTraceName);
+CHBTraceInfo processLayerUpdateTrace(processLayerUpdateTraceName);
+CHBTraceInfo requestContainersInAreaTrace(requestContainersInAreaTraceName);
+CHBTraceInfo getTilesTrace(getTilesTraceName);
+CHBTraceInfo getNextSceneryTileTrace(getNextSceneryTileTraceName);
+CHBTraceInfo getNextImageTileTrace(getNextImageTileTraceName);
+CHBTraceInfo getVisibleTilesTrace(getVisibleTilesTraceName);
+CHBTraceInfo discardSceneryTileTrace(discardSceneryTileTraceName);
+CHBTraceInfo discardImageTileTrace(discardImageTileTraceName);
+CHBTraceInfo processEventTrace(processEventTraceName);
+CHBTraceInfo requestNextContainerTrace(requestNextContainerTraceName);
+CHBTraceInfo checkTileLimitTrace(checkTileLimitTraceName);
+CHBTraceInfo popRequestedContainerTrace(popRequestedContainerTraceName);
+CHBTraceInfo enqueueRequestsTrace(enqueueRequestsTraceName);
+CHBTraceInfo updatePendingRequestsTrace(updatePendingRequestsTraceName);
+CHBTraceInfo cancelRequestsTrace(cancelRequestsTraceName);
+CHBTraceInfo processAccessorEventTrace(processAccessorEventTraceName);
+CHBTraceInfo processImageAccessorRequestEventTrace(processImageAccessorRequestEventTraceName);
+CHBTraceInfo updateNewTilesTrace(updateNewTilesTraceName);
+CHBTraceInfo referencesFreedTrace(referencesFreedTraceName);
+CHBTraceInfo dumpTrace(dumpTraceName);
+CHBEventType typeOfCGSceneryDataUpdateEvent(nameOfCGSceneryDataUpdateEvent);
+CHBEventType typeOfCGSceneryAccessorUpdateEvent(nameOfCGSceneryAccessorUpdateEvent);
+CHBEventType typeOfCGImageAccessorRequestEvent(nameOfCGImageAccessorRequestEvent);
+CHBEventType typeOfCGSceneryTileLoadedEvent(nameOfCGSceneryTileLoadedEvent);
+CHBEventType typeOfCGImageTileLoadedEvent(nameOfCGImageTileLoadedEvent);
+CHBEventType typeOfCGSceneryTileInvisibleEvent(nameOfCGSceneryTileInvisibleEvent);

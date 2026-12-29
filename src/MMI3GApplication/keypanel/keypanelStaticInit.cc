@@ -1,21 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-#include "CHBStaticInit.h"
+/* cflags: -gcc=sjlj -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _GLOBAL__D_torTrace=0x085fc5d0 _GLOBAL__I_torTrace=0x085fc5b4 _Z41__static_initialization_and_destruction_0ii=0x085fc460 _ZN12CHBTraceInfoC1EPKc=0x080795a8 _ZN12CHBTraceInfoD1Ev=0x08079644 executeTrace=0x09ce2aa4 torTrace=0x09ce2ab0 */
+#include "CHBTraceInfo.h"
 
-extern CHBTraceInfo cKeyPanelWorkerTorTrace __asm__("d_09ce2ab0");
-extern const char cKeyPanelWorkerTorName[] __asm__("s_0959b640");
-extern CHBTraceInfo cKeyPanelWorkerExecuteTrace __asm__("d_09ce2aa4");
-extern const char cKeyPanelWorkerExecuteName[] __asm__("s_0959b674");
+extern const char torTraceName[] __asm__("s_0959b640");
+extern const char executeTraceName[] __asm__("s_0959b674");
 
-void initializeCKeyPanelWorkerTor(int initialize, int priority) __asm__("FUN_085fc460");
-
-void initializeCKeyPanelWorkerTor(int initialize, int priority)
-{
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cKeyPanelWorkerTorTrace, cKeyPanelWorkerTorName);
-    if (int now = priority == 0xffff && initialize == 1)
-        construct(cKeyPanelWorkerExecuteTrace, cKeyPanelWorkerExecuteName);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cKeyPanelWorkerExecuteTrace);
-    if (int now = priority == 0xffff && initialize == 0)
-        destroy(cKeyPanelWorkerTorTrace);
-}
+CHBTraceInfo torTrace(torTraceName);
+CHBTraceInfo executeTrace(executeTraceName);

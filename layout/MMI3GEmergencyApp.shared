@@ -5804,8 +5804,10 @@ source src/MMI3GApplication/hb/smallAV10b.cc
 defines 0860aac4
 source src/MMI3GApplication/event/CHBProxyEventStaticInit.cc
 defines 08072568
+source src/MMI3GApplication/tmc/CGTmcShm2SGTmcDevCtrlStaticInit.cc
+defines 080d8cc4
 source src/MMI3GApplication/hb/staticInitHelpers.cc
-defines 08556a50 080d8cc4
+defines 08556a50
 08609ae0 0805e158
 08609af8 0805e55c
 source src/MMI3GApplication/hb/CHBAsserterStaticInit.cc
