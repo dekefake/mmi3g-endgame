@@ -2396,6 +2396,8 @@ split src/MMI3GApplication/persistence/CIOCPresCtrlFotTemperature_processEvent.c
 split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_responseDeviceList.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_responseWriteInt.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_sendResponseError.cc
+split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_masks.cc
+split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_request.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_queue.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_readString.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlPersistence_writeString.cc
@@ -2422,6 +2424,7 @@ split src/MMI3GApplication/persistence/CIOCPresCtrlBatteryVoltage_unsupported.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlBatteryVoltage_processEvent.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlBatteryVoltage_request.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlSWApplication_response.cc
+split src/MMI3GApplication/persistence/CIOCPresCtrlSWApplication_request.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlSWApplication_unsupported.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlSWApplication_processEvent.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlBootloaderIOC_response.cc
@@ -2435,6 +2438,7 @@ split src/MMI3GApplication/persistence/CIOCPresCtrlHWVersionMU_ctor.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlHWVersionMU_unsupported.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlHWVersionMU_processEvent.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlVersionMostData_response.cc
+split src/MMI3GApplication/persistence/CIOCPresCtrlVersionMostData_request.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlVersionMostData_unsupported.cc
 split src/MMI3GApplication/persistence/CIOCPresCtrlVersionMostData_processEvent.cc
 split src/MMI3GApplication/persistence/CPersistencePresCtrl_diagBus.cc
@@ -3039,18 +3043,10 @@ split src/MMI3GApplication/eng/mediaInfoList.cc
 split src/MMI3GApplication/eng/CEngBt31D.cc
 split src/MMI3GApplication/eng/CEngBt31E.cc
 split src/MMI3GApplication/eng/CEngBt34A.cc
-split src/MMI3GApplication/eng/CEngBt34B.cc
-split src/MMI3GApplication/eng/CEngBt34C.cc
 split src/MMI3GApplication/eng/CEngBt34D.cc
 split src/MMI3GApplication/eng/CEngBt34E.cc
-split src/MMI3GApplication/eng/CEngBt34F.cc
-split src/MMI3GApplication/eng/CEngBt34G.cc
-split src/MMI3GApplication/eng/CEngBt34H.cc
 split src/MMI3GApplication/eng/CEngBt34I.cc
-split src/MMI3GApplication/eng/CEngBt35A.cc
-split src/MMI3GApplication/eng/CEngBt35B.cc
 split src/MMI3GApplication/eng/CEngBt35D.cc
-split src/MMI3GApplication/eng/CEngBt35E.cc
 split src/MMI3GApplication/eng/CEngBt35G.cc
 split src/MMI3GApplication/bt/CSmsBt28A.cc
 split src/MMI3GApplication/audio/FsmAV14A.cc
@@ -3578,11 +3574,6 @@ split src/MMI3GApplication/bt/CSmsBt39A.cc
 split src/MMI3GApplication/bt/CSmsBt39B.cc
 split src/MMI3GApplication/bt/CSmsBt39C.cc
 split src/MMI3GApplication/bt/CBthsBt39A.cc
-split src/MMI3GApplication/eng/CEngBt39B.cc
-split src/MMI3GApplication/eng/CEngBt39C.cc
-split src/MMI3GApplication/eng/CEngBt39D.cc
-split src/MMI3GApplication/eng/CEngBt39E.cc
-split src/MMI3GApplication/eng/CEngBt39F.cc
 split src/MMI3GApplication/hb/CSPHAddressbookNames.cc
 split src/MMI3GApplication/eng/CEngBt41C.cc
 split src/MMI3GApplication/eng/CEngBt41D.cc

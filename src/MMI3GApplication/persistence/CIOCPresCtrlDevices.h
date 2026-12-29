@@ -298,6 +298,11 @@ public:
     void processStatus(const CHBLogDevInfoEvent *event) __asm__("FUN_08916a34");
     void processConnected() __asm__("FUN_08915580");
     void requestReadString(const long long &key) __asm__("FUN_08912e2c");
+    void requestWriteInt(const long long &key, const int &value) __asm__("FUN_08915640");
+    void requestReadInt(const long long &key) __asm__("FUN_0891541c");
+    void requestWriteBuffer(const long long &key, const CPersistenceData &data) __asm__("FUN_08913fac");
+    void requestReadBuffer(const long long &key) __asm__("FUN_08914768");
+    void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_089132b4");
     void processAnyError(const CHBLogDevInfoEvent *event) __asm__("FUN_08916864");
     void processResponse(const CHBLogDevInfoEvent *event, int error) __asm__("FUN_089157b4");
     void processWriteInt(const long long &key, const int &value, const int queued) __asm__("FUN_08910d9c");

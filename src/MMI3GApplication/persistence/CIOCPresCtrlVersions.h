@@ -58,6 +58,7 @@ public:
     const CByteAttribute &day() const { return m_day; }
     const CByteAttribute &month() const { return m_month; }
     const CByteAttribute &year() const { return m_year; }
+    int send(int mode) __asm__("FUN_08c5ae20");
 
 private:
     int m_4[105];
@@ -104,6 +105,7 @@ private:
 class CMostVersionAccess : public CRemoteAccess {
 public:
     const CStreamAttribute &data() const { return m_data; }
+    int send(int mode) __asm__("FUN_08c5ae20");
 
 private:
     int m_4[105];
@@ -176,6 +178,11 @@ public:
     int table() const { return m_bits >> 1 & 1; }
     int configString() const { return m_bits >> 2 & 1; }
     int firmware() const { return m_bits >> 3 & 1; }
+    bool isEmpty() const { return m_bits == 0; }
+    void addVector() { m_bits |= 1; }
+    void addTable() { m_bits |= 2; }
+    void addConfigString() { m_bits |= 4; }
+    void addFirmware() { m_bits |= 8; }
     void clear() { m_bits = 0; }
 
 private:
@@ -286,6 +293,8 @@ public:
     void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_08919d9c");
     void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_08919fe0");
     void requestReadArray(const long long &key) __asm__("FUN_0891a14c");
+    void requestReadString(const long long &key) __asm__("FUN_08919e14");
+    void requestReadBuffer(const long long &key) __asm__("FUN_0891aa8c");
     void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_0891a9c4");
     void processConnected() __asm__("FUN_0891a0b4");
     void processDisconnected() __asm__("FUN_0891a058");
@@ -296,7 +305,7 @@ private:
     int m_24[4];
     CSPHPersistenceStub *m_stub;
     CApplicationVersionDevice *m_device;
-    int m_3c;
+    CBootloaderStatus *m_status;
     char m_40;
     CVersionRequests m_requests;
     int m_connected;
@@ -369,6 +378,8 @@ public:
     void requestWriteString(const long long &key, const CHBString &text) __asm__("FUN_0891e044");
     void requestWriteArray(const long long &key, const CPersistenceIntArray &data) __asm__("FUN_0891e288");
     void requestReadArray(const long long &key) __asm__("FUN_0891e598");
+    void requestReadString(const long long &key) __asm__("FUN_0891e0bc");
+    void requestReadBuffer(const long long &key) __asm__("FUN_0891e3b8");
     void processEvent(const CHBLogDevInfoEvent *event) __asm__("FUN_0891f018");
     void processConnected() __asm__("FUN_0891e358");
     void processDisconnected() __asm__("FUN_0891e300");
@@ -380,6 +391,7 @@ private:
     CSPHPersistenceStub *m_stub;
     CMostVersionDevice *m_device;
     CMostVersionRequests m_requests;
+    int m_connected;
 };
 
 #endif
