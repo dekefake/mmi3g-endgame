@@ -15,7 +15,9 @@ int DA_vcExport_Type_TERMINATE(struct DA_Instance *self, struct DA_vcProp *pData
     int ret = 0;
     void *gcf;
 
-    if (self == 0 || self->owner == 0) {
+    if (self == 0) {
+        ret = 1;
+    } else if (self->owner == 0) {
         ret = 1;
     } else if (pData == 0) {
         ret = 1;
@@ -45,6 +47,5 @@ int DA_vcExport_Type_TERMINATE(struct DA_Instance *self, struct DA_vcProp *pData
                 "DA_vcExport_Type_TERMINATE(), send GCF ABORT [BSS_OPPCLIENT_Push] to router failed.");
         }
     }
-    __asm__ volatile ("" : : "r"(ret));
     return ret;
 }

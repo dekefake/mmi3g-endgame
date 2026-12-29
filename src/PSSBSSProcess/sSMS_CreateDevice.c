@@ -34,7 +34,7 @@ int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatc
 
 int sSMS_CreateDevice(struct SMS *sms, unsigned int storage, unsigned int sw, int *id) __asm__("FUN_0809148c");
 
-int sSMS_CreateDevice(struct SMS *sms, unsigned int storage, unsigned int sw, int *id)
+int sSMS_CreateDevice(struct SMS *sms, const unsigned int storage, unsigned int sw, int *id)
 {
     int ret = 1;
     const char *storageStr = 0;
@@ -82,7 +82,6 @@ int sSMS_CreateDevice(struct SMS *sms, unsigned int storage, unsigned int sw, in
                     }
                 }
                 if (ret == 1) {
-                __asm__ ("" : : "X" (storage == 1));
                     if (sSMS_GetSwitchStatePropertyString(sw, &swStr) != 1) {
                         ret = 5;
                         CDispatcher_SendError2Router(sms->owner,

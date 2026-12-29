@@ -34,7 +34,7 @@ int sdp_reqValid(unsigned char pdu, unsigned char *p, unsigned short len, unsign
         if (t <= 6)
             goto gy_0;
         { register int r __asm__("r5") = len; if (mode == 0xff) r -= 7; else r = len - 6; n = r; }
-        { register unsigned char *b __asm__("r4") = p; if (__builtin_expect(!sdp_attrListValid(b + 6, n), 0)) goto gy_0; }
+        { unsigned char *b = p; if (__builtin_expect(!sdp_attrListValid(b + 6, n), 0)) goto gy_0; }
         { register unsigned char *b __asm__("r4") = p; off = sdp_deLen(b + 6, &t); }
         off += t;
         off += 6;
@@ -54,7 +54,7 @@ int sdp_reqValid(unsigned char pdu, unsigned char *p, unsigned short len, unsign
         { register int r __asm__("r5") = len; if (mode == 0xff) { r -= off; r -= 3; } else { r -= off; r -= 2; } n = r; }
         if (__builtin_expect(!sdp_attrListValid(q + 2, n), 0))
             goto gy_0;
-        { register unsigned char *b __asm__("r4") = p + off; off += sdp_deLen(b + 2, &t); }
+        { unsigned char *b = p + off; off += sdp_deLen(b + 2, &t); }
         off += t;
         off += 2;
         break;

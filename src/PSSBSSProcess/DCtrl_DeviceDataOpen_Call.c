@@ -37,13 +37,12 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, co
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sDCtrl_DeviceDataOpen_callDataComposeFunc(void *gcf, void *req) __asm__("FUN_080b6bac");
 int sDCtrl_DeviceDataOpen_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_080b6c18");
-int DCtrl_DeviceDataOpen_Call(struct DCtrl *d, struct DCtrl_comp *pComp, const char *pAddress,
+int DCtrl_DeviceDataOpen_Call(struct DCtrl *const d, struct DCtrl_comp *const comp, const char *pAddress,
                              const char *pService) __asm__("FUN_080b6a60");
 
-int DCtrl_DeviceDataOpen_Call(struct DCtrl *d, struct DCtrl_comp *pComp, const char *pAddress,
+int DCtrl_DeviceDataOpen_Call(struct DCtrl *const d, struct DCtrl_comp *const comp, const char *pAddress,
                              const char *pService)
 {
-    register struct DCtrl_comp *comp asm("r11") = pComp;
     int ret = 0;
     struct DeviceDataOpen_req req;
     struct SysCallResp sc;
@@ -87,7 +86,6 @@ int DCtrl_DeviceDataOpen_Call(struct DCtrl *d, struct DCtrl_comp *pComp, const c
                 ret = SysCallMgr_Send(d->sysCallMgr, &sc, 10);
         }
     }
-    asm ("" : "+r" (ret) : "r" (d));
     return ret;
 }
 

@@ -156,6 +156,7 @@ static inline int sPhone_ProcessEvent(void *handle, struct sPhoneMsg *msg)
     ComposeFunc compose;
     int r;
     struct sPhone *p;
+    const char *ls;
 
     err = 0;
     compose = 0;
@@ -307,21 +308,19 @@ static inline int sPhone_ProcessEvent(void *handle, struct sPhoneMsg *msg)
         break;
     case 2:
         hf = (msg->data >> 20) & 1;
-        {
-            const char *ls = "PHONE_LINESTATE_FREE";
-            if (msg->data & 0x2070)
-                ls = "PHONE_LINESTATE_CONNECTED";
-            if (StarRec_PAL_strcmp(p->lineState, ls) != 0 || p->callActive != 0) {
-                p->lineState = ls;
-                p->lineCause = "PHONE_LINESTATE_CAUSE_DEVICE";
-                if (p->callActive != 0 || p->callHeld != 0)
-                    p->lineCause = "PHONE_LINESTATE_CAUSE_NORMAL";
-                if (((msg->data >> 4) & 7) == 0 || (p->flags.handsfree) == 1) {
-                    r = EventMgr_Send(p->eventMgr, "PHONE_EV_LINESTATE", p, sPhone_LineStateCompose);
-                    if (r != 0 && r != 3) {
-                        CDispatcher_SendError2Router(p->owner, "sPhone_ProcessEvent(): EventMgr_Send() failed.");
-                        err = 1;
-                    }
+        ls = "PHONE_LINESTATE_FREE";
+        if (msg->data & 0x2070)
+            ls = "PHONE_LINESTATE_CONNECTED";
+        if (StarRec_PAL_strcmp(p->lineState, ls) != 0 || p->callActive != 0) {
+            p->lineState = ls;
+            p->lineCause = "PHONE_LINESTATE_CAUSE_DEVICE";
+            if (p->callActive != 0 || p->callHeld != 0)
+                p->lineCause = "PHONE_LINESTATE_CAUSE_NORMAL";
+            if (((msg->data >> 4) & 7) == 0 || (p->flags.handsfree) == 1) {
+                r = EventMgr_Send(p->eventMgr, "PHONE_EV_LINESTATE", p, sPhone_LineStateCompose);
+                if (r != 0 && r != 3) {
+                    CDispatcher_SendError2Router(p->owner, "sPhone_ProcessEvent(): EventMgr_Send() failed.");
+                    err = 1;
                 }
             }
         }

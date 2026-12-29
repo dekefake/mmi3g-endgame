@@ -40,12 +40,16 @@ void PB_GcfMsgMgr_Call_SetProfileCB(void *arg, int status)
             if (profile == 0) {
                 ret = 5;
                 CDispatcher_SendError2Router(m->owner, "sPhonebook_SetProfile(), invalid parameter \"pProfile\".");
-            } else if (StarRec_PAL_strcmp(profile, "EUROPE") == 0 || StarRec_PAL_strcmp(profile, "JAPAN") == 0
-                       || StarRec_PAL_strcmp(profile, "CHINA") == 0 || StarRec_PAL_strcmp(profile, "KOREA") == 0)
+            } else if (StarRec_PAL_strcmp(profile, "EUROPE") == 0) {
                 StarRec_PAL_strcpy(m->profile, profile);
-            else
+            } else if (StarRec_PAL_strcmp(profile, "JAPAN") == 0) {
+                StarRec_PAL_strcpy(m->profile, profile);
+            } else if (StarRec_PAL_strcmp(profile, "CHINA") == 0) {
+                StarRec_PAL_strcpy(m->profile, profile);
+            } else if (StarRec_PAL_strcmp(profile, "KOREA") == 0) {
+                StarRec_PAL_strcpy(m->profile, profile);
+            } else
                 ret = 4;
-            __asm__ ("" : : "r" (m), "r" (profile));
             if (PbResult_toStr(ret, &result) == 1) {
                 result = "PB_RESULT_SYSTEM_ERROR";
                 CDispatcher_SendError2Router(ctx->m->owner,

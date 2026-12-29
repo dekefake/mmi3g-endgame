@@ -66,18 +66,21 @@ void BssGap_SDAPEventCB(struct SdapEvent *ev, struct BssGap *g)
             unsigned int type;
             const char *addr;
             struct BtDev *dev;
-            register const char *what __asm__("r6");
-
+            const char *what;
             buf[0] = s_empty[0];
             memset(&buf[1], 0, 127);
             type = ev->type;
             addr = ev->addr;
-            if (type == 2)
+            if (type == 2) {
                 what = "SDAPDRV_ET_QUERY_BT_PROF_DESC_LIST_ERROR";
-            else
+                StarRec_PAL_sprintf(buf, "SDAPEventCB(): received %s (%s).", what, addr != 0 ? addr : "<unknown device>");
+                CDispatcher_SendInfo2Router(bssgap.owner, buf);
+            }
+            else {
                 what = "SDAPDRV_ET_QUERY_BT_PROF_DESC_LIST_CANCELED";
-            StarRec_PAL_sprintf(buf, "SDAPEventCB(): received %s (%s).", what, addr != 0 ? addr : "<unknown device>");
-            CDispatcher_SendInfo2Router(bssgap.owner, buf);
+                StarRec_PAL_sprintf(buf, "SDAPEventCB(): received %s (%s).", what, addr != 0 ? addr : "<unknown device>");
+                CDispatcher_SendInfo2Router(bssgap.owner, buf);
+            }
             dev = bt_devGet(bt_devIndex(addr));
             if (dev == 0 || (dev->f130 == 0 && dev->f138 == 0))
                 BssGap_SetServiceList(addr, (void *)bssgap_noName, bssgap_noList);

@@ -33,7 +33,7 @@ void AppleIphone_UrcCscs(struct AppleIphone *h, char **line, int *status)
     char cs[10];
     register int sep __asm__ ("r12") = 0;
     int more;
-    register int *model __asm__ ("r10");
+    int *model;
 
     cs[0] = empty[0];
     memset(&cs[1], 0, 9);

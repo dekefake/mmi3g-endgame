@@ -5,7 +5,7 @@ struct MCtrl_inst {
     char pad160[0x170 - 0x160];
     int avrcpHandle;
     char pad174[0x188 - 0x174];
-    int f188;
+    long f188;
     char pad18c[0x1a0 - 0x18c];
 };
 
@@ -30,16 +30,14 @@ void MCtrl_GcfMsgMgr_Event_AvrcpDisconnectedCB(void *arg, int status) __asm__("F
 static int sMCtrl_GetInstByAvrcpHandle(struct MCtrl *m, int handle, struct MCtrl_inst **out)
 {
     int ret = 1;
-    unsigned int i;
+    unsigned int i = 0;
 
     if (m != 0) {
         if (out == 0)
             CDispatcher_SendError2Router(m->owner, "sMCtrl_GetInstBySvcHandle(), invalid parameter \"ppInstData\".");
         else {
-            register int a __asm__("r1"), b __asm__("r2");
-            __asm__ ("" : "=r" (a), "=r" (b));
             *out = 0;
-            __asm__ ("" : "=r" (i) : "0" (0), "r" (a), "r" (b), "r" (m->count));
+            i = 0;
             for (; i < m->count; i++) {
                 if (m->inst[i].avrcpHandle == handle) {
                     *out = &m->inst[i];
@@ -65,11 +63,9 @@ void MCtrl_GcfMsgMgr_Event_AvrcpDisconnectedCB(void *arg, int status)
                 CDispatcher_SendError2Router(d->m->owner,
                     "MCtrl_GcfMsgMgr_Event_AvrcpDisconnectedCB(), function call sMCtrl_GetInstBySvcHandle() failed. Possible invalid service handle to identify instance.");
             else {
-                register int m1 __asm__("r1");
-                inst->f188 = 1;
-                m1 = -1;
                 inst->f15c = 0;
-                inst->avrcpHandle = m1;
+                inst->f188 = 1;
+                inst->avrcpHandle = -1;
                 if (sMCtrl_Disconnect(d->m, inst, 1) != 0)
                     CDispatcher_SendError2Router(d->m->owner,
                         "MCtrl_GcfMsgMgr_Event_AvrcpDisconnectedCB(), function call sMCtrl_Disconnect() failed.");

@@ -11,14 +11,12 @@ int bt_muxSendFc(unsigned char m, int cmd, unsigned char type)
 {
     struct bt_muxTx *t;
     int ret;
+    struct dl *q;
 
-    {
-        struct dl *q = &bt_glob.mux[m].txFree;
-
-        if (q->next == q)
-            return 12;
-        t = dl_pop(q);
-    }
+    q = &bt_glob.mux[m].txFree;
+    if (q->next == q)
+        return 12;
+    t = dl_pop(q);
     t->len = 2;
     if (cmd)
         t->buf[0] = type | 0xa1;

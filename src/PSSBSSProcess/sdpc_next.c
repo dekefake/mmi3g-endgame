@@ -21,7 +21,9 @@ void sdpc_next(struct bt_sdpSrv *s)
         switch (r) {
         default:
             st = 4;
-            goto fail;
+            bt_glob.sdpEv.status = st;
+            sdpc_finish(s, 52);
+            break;
         case 0:
             if (s->fe6 == 2) {
                 bt_l2Disconnect(s->cid9c);
@@ -33,7 +35,6 @@ void sdpc_next(struct bt_sdpSrv *s)
         case 12:
             st = 3;
         case 17:
-        fail:
             bt_glob.sdpEv.status = st;
             sdpc_finish(s, 52);
             break;

@@ -24,10 +24,9 @@ int DeviceData_GetAvailableStorages_SysCallResp(struct DeviceData *m, void *pCal
                                                 const int result) __asm__("FUN_0808aca4");
 
 int DeviceData_GetAvailableStorages_SysCallResp(struct DeviceData *m, void *pCallGCFStruct,
-                                                struct DD_storageDevice *pStorageDeviceID, unsigned int count0,
+                                                struct DD_storageDevice *pStorageDeviceID, unsigned int count,
                                                 const int result)
 {
-    register unsigned int count __asm__("r13") = count0;
     int ret = 0;
     const char *str = 0;
     const char *resultStr = "DD_RESULT_SYSTEM_ERROR";
@@ -100,8 +99,9 @@ int DeviceData_GetAvailableStorages_SysCallResp(struct DeviceData *m, void *pCal
         if (GCFStruct_AppendIdentFV(pCallGCFStruct, "result", resultStr) != 0)
             CDispatcher_SendError2Router(m->owner,
                 "DeviceData_GetAvailableStorages_SysCallResp(), function call GCFStruct_AppendIdentFV(result) failed.");
-        ret = 0;
-        if (CDispatcher_SendGCFStruct2Router(m->owner, pCallGCFStruct) != 0) {
+        if (CDispatcher_SendGCFStruct2Router(m->owner, pCallGCFStruct) == 0) {
+            ret = 0;
+        } else {
             ret = 1;
             CDispatcher_SendError2Router(m->owner,
                 "DeviceData_GetAvailableStorages_SysCallResp(), function call CDispatcher_SendGCFStruct2Router() failed.");

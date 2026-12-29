@@ -80,7 +80,7 @@ int bths_connEvent(struct bths_serEv *ev, unsigned int idx)
         break;
     case 8:
     case 11: {
-        register int sh __asm__("r1") = 5;
+        int sh = 5;
         __asm__ ("" : "+r"(sh));
         idx <<= sh;
     notify:

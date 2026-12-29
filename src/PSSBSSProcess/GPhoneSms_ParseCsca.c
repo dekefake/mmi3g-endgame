@@ -32,14 +32,16 @@ int GPhoneParse_QuotedString(char **p, int *status, char *buf, int max, char sep
 
 void GPhoneSms_ParseCsca(struct GPhoneSms *s, char **line, int *status) __asm__("FUN_081a7220");
 
-void GPhoneSms_ParseCsca(struct GPhoneSms *s, char **line, int *status0)
+void GPhoneSms_ParseCsca(struct GPhoneSms *s, char **line, int *status)
 {
-    register int *status __asm__("r9") = status0;
     struct GPhoneSmsReq *req = s->req;
     struct GPhoneSmsCenter *c;
     char buf[81] = "";
 
-    if (req == 0 || (c = req->center, req->code != 60)) {
+    if (req == 0) {
+        s->unexpected = 1;
+        *status = 2;
+    } else if (c = req->center, req->code != 60) {
         s->unexpected = 1;
         *status = 2;
     } else {

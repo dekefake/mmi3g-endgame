@@ -110,61 +110,60 @@ int sppch_init(struct sppch_cfg *cfg)
         return 18;
     if (sppch.f0 == 1) {
         ret = 11;
-        goto out;
-    }
-    sppch.f0 = 0;
-    sppch.fab = 0;
-    dl_init(&sppch.pool);
-    for (i = 0; i < 5; i++) {
-        sppch.buf[i].data = sppch.data[i];
-        dl_insertTail(&sppch.pool, &sppch.buf[i].dl);
-    }
-    sppch.f46a = 0;
-    for (i = 0; i < 2; i++) {
-        sppch.ch[i].cb = cfg->cb;
-        sppch.ch[i].inuse = 0;
-        sppch.ch[i].state = 0;
-        q = sppch.ch[i].req.dl;
-        q[0] = 0;
-        q[1] = 0;
-        sppch.ch[i].req.cb = sppch_chEvent;
-        sppch.ch[i].f129 = 0;
-        sppch.ch[i].rf.mtu = 0x29b;
-        sppch.ch[i].rf.f8 = sppch_rfEvent;
-        sppch.ch[i].rf.f0e = 0;
-        sppch.ch[i].rf2.mtu = 0x29b;
-        sppch.ch[i].rf2.f8 = sppch_rfEvent;
-        sppch.ch[i].rf2.f0e = 0;
-        ret = bt_chOpen(&sppch.ch[i].rf, &sppch.fab, 1);
-        if (ret != 0)
-            goto fail;
-        sppch.ch[i].f5 = 0x11;
-        sppch.ch[i].f1a0 = 0;
-        sppch.ch[i].f13c = sppch.name;
-        sppch.ch[i].f140 = 0x1b;
-        sppch.ch[i].f138 = 6;
-        sppch.ch[i].f144 = sppch_chEvent;
-        sppch.ch[i].f156 = 4;
-    }
-    bt_memcpy(sppch.cls, sppch_cls, 14);
-    sppch.cls[13] = sppch.fab;
-    bt_memcpy(sppch.proto, sppch_proto, 3);
-    be16_put(sppch.proto + 1, cfg->psm);
-    bt_memcpy(sppch.attrs, sppch_attrInit, 84);
-    sppch.attrs[1].val = sppch.cls;
-    sppch.attrs[6].val = sppch.proto;
-    sppch.rec.nattr = 7;
-    sppch.rec.attrs = sppch.attrs;
-    sppch.rec.f10 = 0x200408;
-    ret = sppch_sdpAdd(&sppch.rec);
-    if (ret != 0) {
-fail:
-        ret = 1;
     } else {
-        bt_memcpy(sppch.name, sppch_name, 0x1b);
-        sppch.f46c = 0xe0;
-        sppch.f0 = 1;
+        sppch.f0 = 0;
+        sppch.fab = 0;
+        dl_init(&sppch.pool);
+        for (i = 0; i < 5; i++) {
+            sppch.buf[i].data = sppch.data[i];
+            dl_insertTail(&sppch.pool, &sppch.buf[i].dl);
+        }
+        sppch.f46a = 0;
+        for (i = 0; i < 2; i++) {
+            sppch.ch[i].cb = cfg->cb;
+            sppch.ch[i].inuse = 0;
+            sppch.ch[i].state = 0;
+            q = sppch.ch[i].req.dl;
+            q[0] = 0;
+            q[1] = 0;
+            sppch.ch[i].req.cb = sppch_chEvent;
+            sppch.ch[i].f129 = 0;
+            sppch.ch[i].rf.mtu = 0x29b;
+            sppch.ch[i].rf.f8 = sppch_rfEvent;
+            sppch.ch[i].rf.f0e = 0;
+            sppch.ch[i].rf2.mtu = 0x29b;
+            sppch.ch[i].rf2.f8 = sppch_rfEvent;
+            sppch.ch[i].rf2.f0e = 0;
+            ret = bt_chOpen(&sppch.ch[i].rf, &sppch.fab, 1);
+            if (ret != 0)
+                goto fail;
+            sppch.ch[i].f5 = 0x11;
+            sppch.ch[i].f1a0 = 0;
+            sppch.ch[i].f13c = sppch.name;
+            sppch.ch[i].f140 = 0x1b;
+            sppch.ch[i].f138 = 6;
+            sppch.ch[i].f144 = sppch_chEvent;
+            sppch.ch[i].f156 = 4;
+        }
+        bt_memcpy(sppch.cls, sppch_cls, 14);
+        sppch.cls[13] = sppch.fab;
+        bt_memcpy(sppch.proto, sppch_proto, 3);
+        be16_put(sppch.proto + 1, cfg->psm);
+        bt_memcpy(sppch.attrs, sppch_attrInit, 84);
+        sppch.attrs[1].val = sppch.cls;
+        sppch.attrs[6].val = sppch.proto;
+        sppch.rec.nattr = 7;
+        sppch.rec.attrs = sppch.attrs;
+        sppch.rec.f10 = 0x200408;
+        ret = sppch_sdpAdd(&sppch.rec);
+        if (ret != 0) {
+fail:
+            ret = 1;
+        } else {
+            bt_memcpy(sppch.name, sppch_name, 0x1b);
+            sppch.f46c = 0xe0;
+            sppch.f0 = 1;
+        }
     }
-out:
     return ret;
 }

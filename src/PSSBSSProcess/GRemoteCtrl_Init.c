@@ -14,17 +14,16 @@ int GRemoteCtrl_Init(struct GRemoteCtrl *grc, void *owner)
     int ret = -100;
 
     if (grc != 0) {
-        if (grc->init)
-            goto out;
-        StarRec_PAL_memset(grc, 0, sizeof(*grc));
-        grc->owner = owner;
-        StarRec_PAL_memset(&grc->cfg, 0, sizeof(grc->cfg));
-        grc->self = grc;
-        ret = GRemoteCtrl_LinkInit(grc->link, &grc->cfg);
-        if (ret == 0)
-            grc->init = 1;
+        if (grc->init == 0) {
+            StarRec_PAL_memset(grc, 0, sizeof(*grc));
+            grc->owner = owner;
+            StarRec_PAL_memset(&grc->cfg, 0, sizeof(grc->cfg));
+            grc->self = grc;
+            ret = GRemoteCtrl_LinkInit(grc->link, &grc->cfg);
+            if (ret == 0)
+                grc->init = 1;
+        }
     }
-out:
     return ret;
 }
 

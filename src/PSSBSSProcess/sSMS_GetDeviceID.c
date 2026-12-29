@@ -26,7 +26,7 @@ void *memset(void *s, int c, unsigned int n);
 
 int sSMS_GetDeviceID(struct SMS *sms, unsigned int storage, int create, int *id) __asm__("FUN_08091120");
 
-int sSMS_GetDeviceID(struct SMS *sms, unsigned int storage, int create, int *id)
+int sSMS_GetDeviceID(struct SMS *sms, const unsigned int storage, int create, int *id)
 {
     int ret = 1;
     void *names = 0;
@@ -90,7 +90,6 @@ int sSMS_GetDeviceID(struct SMS *sms, unsigned int storage, int create, int *id)
                     }
                 }
                 if (ret == 1 && storage - 1 < 2) {
-                    __asm__ volatile ("" : : "r" (storage));
                     if (GCFStrArray_Add(names, "BTADDR") != 0) {
                         ret = 5;
                         CDispatcher_SendError2Router(sms->owner,

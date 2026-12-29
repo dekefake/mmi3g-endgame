@@ -95,9 +95,9 @@ int tto(struct TTYdevDev *dev, int action, int arg)
     case 1:
     case 2:
     case 3:
-        goto out;
+        pthread_mutex_unlock(&dev->mutex);
+        return status;
     }
-out:
     pthread_mutex_unlock(&dev->mutex);
     return status;
 }

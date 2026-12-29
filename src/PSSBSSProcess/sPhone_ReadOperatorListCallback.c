@@ -82,7 +82,6 @@ int sPhone_ReadOperatorListCallback(void *handle, struct GcfMsg *msg)
                 result = "PHONE_RESULT_PARAMETER_ERROR";
             } else if (p->notOpen != 0) {
                 CDispatcher_SendError2Router(p->owner, "sPhone_ReadOperatorListCallback(): phone not opened.");
-{ register int k __asm__ ("r10"); __asm__ ("" : "=r" (k)); __asm__ ("" : "+r" (err) : "r" (k)); }
                 result = "PHONE_RESULT_NOT_OPEN";
             } else if (p->paused != 0) {
                 CDispatcher_SendError2Router(p->owner, "sPhone_ReadOperatorListCallback(): driver paused.");
@@ -112,10 +111,19 @@ int sPhone_ReadOperatorListCallback(void *handle, struct GcfMsg *msg)
                 if (resp != 0)
                     GCFStruct_FreeGCFStruct(resp);
             } else if (StarRec_PAL_strcmp(result, "PHONE_RESULT_OK") != 0) {
-                if (GCFStruct_InitListFV(&stateList, "state_list") != 0
-                    || GCFStruct_InitListFV(&codeList, "code_list") != 0
-                    || GCFStruct_InitListFV(&nameList, "name_list") != 0
-                    || GCFStruct_InitListFV(&shortNameList, "short_name_list") != 0) {
+                if (GCFStruct_InitListFV(&stateList, "state_list") != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ReadOperatorListCallback(): GCFStruct_InitListFV() failed.");
+                    err = 1;
+                } else if (GCFStruct_InitListFV(&codeList, "code_list") != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ReadOperatorListCallback(): GCFStruct_InitListFV() failed.");
+                    err = 1;
+                } else if (GCFStruct_InitListFV(&nameList, "name_list") != 0) {
+                    CDispatcher_SendError2Router(p->owner,
+                        "sPhone_ReadOperatorListCallback(): GCFStruct_InitListFV() failed.");
+                    err = 1;
+                } else if (GCFStruct_InitListFV(&shortNameList, "short_name_list") != 0) {
                     CDispatcher_SendError2Router(p->owner,
                         "sPhone_ReadOperatorListCallback(): GCFStruct_InitListFV() failed.");
                     err = 1;

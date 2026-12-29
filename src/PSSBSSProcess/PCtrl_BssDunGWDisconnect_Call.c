@@ -36,7 +36,7 @@ int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysC
 int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFStruct_AppendIntFV");
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int PCtrl_GetBssDunResultID(const char *s, int *out) __asm__("FUN_0814980c");
-int sPCtrl_BssDunGWDisconnect_callDataComposeFunc(void *gcf, struct DunGWDisconnect_req *req) __asm__("FUN_08148ab8");
+int sPCtrl_BssDunGWDisconnect_callDataComposeFunc(void *gcf, void *pData) __asm__("FUN_08148ab8");
 int sPCtrl_BssDunGWDisconnect_respDataDecompFunc(void *gcf, void *pData) __asm__("FUN_08148b20");
 int PCtrl_BssDunGWDisconnect_Call(struct PCtrl *p, int *pHandle) __asm__("FUN_081489c8");
 
@@ -81,11 +81,14 @@ int PCtrl_BssDunGWDisconnect_Call(struct PCtrl *p, int *pHandle)
     return ret;
 }
 
-int sPCtrl_BssDunGWDisconnect_callDataComposeFunc(void *gcf, struct DunGWDisconnect_req *req)
+int sPCtrl_BssDunGWDisconnect_callDataComposeFunc(void *gcf, void *pData)
 {
-    register int ret asm ("r8") = 0;
+    struct DunGWDisconnect_req *req = pData;
+    int ret = 0;
 
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;

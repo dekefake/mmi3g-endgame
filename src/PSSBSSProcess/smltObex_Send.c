@@ -37,8 +37,8 @@ int smltObex_Send(struct smltObex_srv *t)
     struct smltObex_req *r;
 
     if (t->active != 0 && t->conn->state == 1) {
-        register struct smltObex_srv *s __asm__("r10") = t;
-        register char *ob __asm__("r8");
+        struct smltObex_srv *s = t;
+        char *ob;
         if (t->conn->flags & 3)
             t->req->type = "application/vnd.syncml+wbxml";
         else

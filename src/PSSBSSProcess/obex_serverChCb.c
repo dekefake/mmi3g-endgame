@@ -98,29 +98,27 @@ void obex_serverChCb(struct obex *s, unsigned char ev)
             break;
         if (c != 0xcb)
             goto ok;
-        {
-            cur = o->f294;
-            if (cur != -1) {
-                if (o->f294 == (unsigned char)obex_chConnId(&o->ch))
-                    fail = 0;
-                else {
-                    obex_serverReset(o);
-                    obex_chClose(&o->ch);
-                    fail = 1;
-                }
+        cur = o->f294;
+        if (cur != -1) {
+            if (o->f294 == (unsigned char)obex_chConnId(&o->ch))
+                fail = 0;
+            else {
+                obex_serverReset(o);
+                obex_chClose(&o->ch);
+                fail = 1;
+            }
+        } else {
+            id = obex_chConnId(&o->ch);
+            o->f294 = id;
+            if (id != 0 || (&o->f298)[id] == 0) {
+                obex_serverReset(o);
+                o->f294 = cur;
+                o->f235 = 0xd3;
+                fail = 1;
             } else {
-                id = obex_chConnId(&o->ch);
-                o->f294 = id;
-                if (id != 0 || (&o->f298)[id] == 0) {
-                    obex_serverReset(o);
-                    o->f294 = cur;
-                    o->f235 = 0xd3;
-                    fail = 1;
-                } else {
-                    ((struct obex_req *)(&o->f298)[id])->f8 = id;
-                ok:
-                    fail = 0;
-                }
+                ((struct obex_req *)(&o->f298)[id])->f8 = id;
+            ok:
+                fail = 0;
             }
         }
         if (!fail)

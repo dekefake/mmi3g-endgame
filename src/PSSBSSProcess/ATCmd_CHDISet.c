@@ -36,22 +36,21 @@ int ATCmd_CHDISet(struct ATCtx *at, void *args)
     int rc;
 
     rc = AT_ParamInt(args, 0, &n);
-    if (rc != 0)
-        goto out;
-    if (n > 6) {
-        rc = 5;
-        goto out;
+    if (rc == 0) {
+        if (n > 6) {
+            rc = 5;
+        } else {
+            at->cfg->slot[n].id = n;
+            rc = AT_ParamString(args, 1, at->cfg->slot[n].name, 8, &len);
+            if (rc == 0) {
+                rc = AT_ParamInt(args, 3, &at->cfg->slot[n].value);
+                if (rc == 0) {
+                    AT_Ok(at);
+                    if (--at->cfg->f168 == 0)
+                        GRemoteCtrl_SendCmd(at->grc, 89, at->cfg->fa8, 0);
+                }
+            }
+        }
     }
-    at->cfg->slot[n].id = n;
-    rc = AT_ParamString(args, 1, at->cfg->slot[n].name, 8, &len);
-    if (rc != 0)
-        goto out;
-    rc = AT_ParamInt(args, 3, &at->cfg->slot[n].value);
-    if (rc != 0)
-        goto out;
-    AT_Ok(at);
-    if (--at->cfg->f168 == 0)
-        GRemoteCtrl_SendCmd(at->grc, 89, at->cfg->fa8, 0);
-out:
     return AT_Result(at, rc);
 }

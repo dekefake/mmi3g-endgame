@@ -64,7 +64,7 @@ void avdt_rejected(struct avdt_conn *c, struct avdt_msg *m)
             ev.err = 25;
         ev.p = ev.b;
         ev.len = 20;
-        goto out;
+        break;
     case 6:
         ev.sep->f80 = m->p[0];
         avdt_connSend(c, 10, ev.sep, ev.sep->fb);
@@ -93,9 +93,8 @@ void avdt_rejected(struct avdt_conn *c, struct avdt_msg *m)
         ev.type = 20;
         break;
     default:
-        goto out;
+        break;
     }
-out:
     c->cb(c, (struct avdt_cev *)&ev);
 }
 
@@ -130,7 +129,7 @@ void avdt_timeout(struct avdt_conn *c, struct avdt_msg *m)
         ev.type = 18;
         ev.p = ev.b;
         ev.len = 20;
-        goto out;
+        break;
     case 6:
         ev.sep->f80 = m->p[0];
         avdt_connSend(ev.sep->conn, 10, ev.sep, ev.sep->fb);
@@ -152,8 +151,7 @@ void avdt_timeout(struct avdt_conn *c, struct avdt_msg *m)
         ev.type = 20;
         break;
     default:
-        goto out;
+        break;
     }
-out:
     c->cb(c, (struct avdt_cev *)&ev);
 }

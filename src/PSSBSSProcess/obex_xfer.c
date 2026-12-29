@@ -36,13 +36,10 @@ int obex_xfer(struct obex *self, unsigned char op)
     if (k == 0) {
         m = n << 2;
         m = m < 0xff ? 0xff : m;
-        {
-            register int v __asm__("r1") = 0x10;
-            buf[3] = v;
-        }
+        buf[3] = 0x10;
         buf[4] = k;
-        hl = 7;
         be16_put(buf + 5, m);
+        hl = 7;
     } else {
         hl = 3;
         if (c->flags & 1)

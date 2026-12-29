@@ -196,7 +196,7 @@ int MediaRm_RingCreate(struct MediaRm_ring **out, int idx, void (*notify)(void *
 int MediaRm_RingPush(struct MediaRm_ring *r, char *data, unsigned int len, void (*cb)(void *arg, void *data), void *arg)
 {
     int ret = 0;
-    register int rc asm ("r10");
+    int rc;
     struct MediaRm_ringEntry e;
     unsigned int head, next;
 
@@ -214,8 +214,8 @@ int MediaRm_RingPush(struct MediaRm_ring *r, char *data, unsigned int len, void 
         head = r->head;
         e.pos = ret;
         next = head + 1;
-        next %= r->size;
         e.len = len;
+        next %= r->size;
         e.data = data;
         e.cb = cb;
         e.arg = arg;

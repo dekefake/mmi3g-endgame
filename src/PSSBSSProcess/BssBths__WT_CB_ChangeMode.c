@@ -60,11 +60,8 @@ void BssBths__WT_CB_ChangeMode(struct bssbths_wt *wt)
             __asm__ ("" : "+r"(b) : "r"(arr));
             msg.b = b;
         }
-        {
-            void *a = inst->modeA;
-            fn = _io_write;
-            msg.a = a;
-        }
+        fn = _io_write;
+        msg.a = inst->modeA;
         io = arr[id - 1].io;
         if (fn(io, &msg, 0) != 1) {
             if (BssBths_SendGCFResp(m, inst->modeResp, "error", "BSS_BTHS_ERROR_DEFAULT") != 0) {

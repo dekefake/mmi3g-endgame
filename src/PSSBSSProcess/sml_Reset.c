@@ -101,8 +101,9 @@ int sml_Reset(struct sml *s, struct sml_auth *cli, struct sml_auth *srv)
     if (srv != 0 && srv->type != 0 && srv->f4 == 0)
         return 18;
     st = &s->state;
-    ret = 19;
-    if (s->state >= 1 && s->state <= 3) {
+    if (s->state < 1 || s->state > 3) {
+        ret = 19;
+    } else {
         s->cliAuth = cli;
         s->srvAuth = srv;
         if (s->state != 2) {
@@ -166,8 +167,6 @@ int sml_Reset(struct sml *s, struct sml_auth *cli, struct sml_auth *srv)
 out:
     if (ret != 0)
         smlc_Suspend();
-    __asm__ volatile ("" : : "X" (ret));
-    __asm__ volatile ("" : : "X" (ret));
     __asm__ volatile ("" : : "X" (ret));
     return ret;
 }

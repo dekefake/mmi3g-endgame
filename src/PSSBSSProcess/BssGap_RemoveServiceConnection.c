@@ -76,32 +76,33 @@ int BssGap_DeInit(struct BssGap **h)
 {
     int ret = 0;
     int i;
+
     StarRec_LL_deInit(&bssgap_list);
     if (h == 0) {
         ret = 1;
-        goto out;
-    }
-    if (*h != &bssgap || bssgap_running != 1) {
-        ret = 1;
     } else {
-        bssgap_running = 0;
-        for (i = 1; i <= bssgap.numConns; i++)
-            BssGap_RemoveServiceConnection(i);
-        internStarRec_PAL_free(bssgap.conns);
-        bssgap.conns = 0;
-        bssgap.numConns = 0;
-        for (i = 0; i < bssgap.numEntries; i++)
-            internStarRec_PAL_free(bssgap.entries[i].data);
-        internStarRec_PAL_free(bssgap.entries);
-        bssgap.entries = 0;
-        bssgap.numEntries = 0;
-        BSS_DeInit();
-        if (bssgap.codec)
-            StarRec_StrCodecMgrDeInit(&bssgap.codec);
+        if (*h != &bssgap) {
+            ret = 1;
+        } else if (bssgap_running != 1) {
+            ret = 1;
+        } else {
+            bssgap_running = 0;
+            for (i = 1; i <= bssgap.numConns; i++)
+                BssGap_RemoveServiceConnection(i);
+            internStarRec_PAL_free(bssgap.conns);
+            bssgap.conns = 0;
+            bssgap.numConns = 0;
+            for (i = 0; i < bssgap.numEntries; i++)
+                internStarRec_PAL_free(bssgap.entries[i].data);
+            internStarRec_PAL_free(bssgap.entries);
+            bssgap.entries = 0;
+            bssgap.numEntries = 0;
+            BSS_DeInit();
+            if (bssgap.codec)
+                StarRec_StrCodecMgrDeInit(&bssgap.codec);
+        }
+        if (ret == 0)
+            *h = (struct BssGap *)ret;
     }
-    if (ret == 0)
-        *h = (struct BssGap *)ret;
-    __asm__ volatile ("" : : "r" (ret));
-out:
     return ret;
 }

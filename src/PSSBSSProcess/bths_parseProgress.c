@@ -28,7 +28,7 @@ int bths_parseProgress(struct bths *ctx, const char *s) __asm__("FUN_08101ae0");
 
 int bths_parseProgress(struct bths *ctx, const char *s)
 {
-    int n;
+    int n = 0;
 
     if (StarRec_PAL_strncmp(s, "BTHS>", 5) == 0)
         return 0;
@@ -37,7 +37,6 @@ int bths_parseProgress(struct bths *ctx, const char *s)
     if (StarRec_PAL_strncmp(s, "ERROR", 5) == 0)
         return 2;
     n = bths_atoi(s);
-    __asm__ volatile ("" : : "r" (n));
     if ((unsigned int)(n - 1) > 99)
         return 10;
     ctx->progress = n;

@@ -120,29 +120,27 @@ int FUN_081012cc(struct bths *ctx, struct bths_info *info)
 
     if (info == 0)
         return 1;
-    {
-        ctx->info = info;
-        ctx->rxhandler = FUN_081018d4;
-        FUN_0810114c(ctx);
-        do {
-            ret = bths_send(ctx, "chvi\n", 5);
-            if (ret != 0)
-                goto out;
+    ctx->info = info;
+    ctx->rxhandler = FUN_081018d4;
+    FUN_0810114c(ctx);
+    do {
+        ret = bths_send(ctx, "chvi\n", 5);
+        if (ret != 0)
+            goto out;
+        ret = bths_wait(ctx, 8, 30000);
+    } while (ret != 0 && ret != 5);
+    if (ret == 0) {
+        ctx->rxhandler = FUN_081019e8;
+        for (i = 0; i < ctx->info->count; i++) {
+            StarRec_PAL_sprintf(buf, "chdi %d\n", i);
+            bths_send(ctx, buf, strlen(buf));
             ret = bths_wait(ctx, 8, 30000);
-        } while (ret != 0 && ret != 5);
-        if (ret == 0) {
-            ctx->rxhandler = FUN_081019e8;
-            for (i = 0; i < ctx->info->count; i++) {
-                StarRec_PAL_sprintf(buf, "chdi %d\n", i);
-                bths_send(ctx, buf, strlen(buf));
-                ret = bths_wait(ctx, 8, 30000);
-                if (ret != 0)
-                    break;
-            }
+            if (ret != 0)
+                break;
         }
-out:
-        ctx->rxhandler = FUN_08101ae0;
     }
+out:
+    ctx->rxhandler = FUN_08101ae0;
     return ret;
 }
 

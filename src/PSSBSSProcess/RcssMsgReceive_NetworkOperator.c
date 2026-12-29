@@ -27,9 +27,9 @@ int RcssMsgReceive_NetworkOperator(struct RcssSrv *s, void *msg)
     const char *mode = 0;
     int ok = 1;
 
-    if (s == 0)
+    if (s == 0) {
         ok = 0;
-    else if (msg == 0) {
+    } else if (msg == 0) {
         CDispatcher_SendError2Router(s->owner, "RcssMsgReceive_NetworkOperator(): invalid message.");
         ok = 0;
     } else {
@@ -50,21 +50,20 @@ int RcssMsgReceive_NetworkOperator(struct RcssSrv *s, void *msg)
                 "RcssMsgReceive_NetworkOperator(): GCFStruct_GetIdentifier(NETWORK_SELECT_MODE) failed.");
             ok = 0;
         }
-        if (ok == 0)
-            goto out;
-        StarRec_PAL_memset(&s->grc->data.oper, 0, sizeof(s->grc->data.oper));
-        StarRec_PAL_strncpy(s->grc->data.oper.code, code, 7);
-        StarRec_PAL_strncpy(s->grc->data.oper.name, name, 26);
-        StarRec_PAL_strncpy(s->grc->data.oper.shortName, shortName, 8);
-        s->grc->data.selectMode = RcssEnum_ToValue(Rcss_selectModeEnum, mode);
-        if (GRemote_onSendResp(s->grc, 108, 0, 0) == 0) {
-            if (s != 0)
-                CDispatcher_SendError2Router(s->owner,
-                    "RcssMsgReceive_NetworkOperator(): GRemote_onSendResp (GREMOTE_CMD_PropertyNetworkOperator) failed.");
-            ok = 0;
+        if (ok != 0) {
+            StarRec_PAL_memset(&s->grc->data.oper, 0, sizeof(s->grc->data.oper));
+            StarRec_PAL_strncpy(s->grc->data.oper.code, code, 7);
+            StarRec_PAL_strncpy(s->grc->data.oper.name, name, 26);
+            StarRec_PAL_strncpy(s->grc->data.oper.shortName, shortName, 8);
+            s->grc->data.selectMode = RcssEnum_ToValue(Rcss_selectModeEnum, mode);
+            if (GRemote_onSendResp(s->grc, 108, 0, 0) == 0) {
+                if (s != 0)
+                    CDispatcher_SendError2Router(s->owner,
+                        "RcssMsgReceive_NetworkOperator(): GRemote_onSendResp (GREMOTE_CMD_PropertyNetworkOperator) failed.");
+                ok = 0;
+            }
         }
     }
-out:
     if (ok != 0)
         return 3;
     return 0;

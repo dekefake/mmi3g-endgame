@@ -16,16 +16,19 @@ int GCFStruct_AppendIntFV(void *gcf, const char *ident, int value) __asm__("GCFS
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int GCFStruct_GetInteger(void *gcf, const char *key, int **value) __asm__("GCFStruct_GetInteger");
 int PCtrl_BssHfpError_fromStr(const char *s, void *out) __asm__("FUN_081495a4");
-int sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc(void *gcf, struct HfpRemoteFeaturesGet_req *req)
+int sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc(void *gcf, void *pData)
     __asm__("FUN_0814922c");
 int sPCtrl_BssHfpRemoteFeaturesGet_respDataDecompFunc(void *gcf, void *pData)
     __asm__("FUN_08149294");
 
-int sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc(void *gcf, struct HfpRemoteFeaturesGet_req *req)
+int sPCtrl_BssHfpRemoteFeaturesGet_callDataComposeFunc(void *gcf, void *pData)
 {
-    register int ret asm ("r8") = 0;
+    struct HfpRemoteFeaturesGet_req *req = pData;
+    int ret = 0;
 
-    if (req == 0 || req->owner == 0)
+    if (req == 0)
+        ret = 2;
+    else if (req->owner == 0)
         ret = 2;
     else if (gcf == 0) {
         ret = 2;

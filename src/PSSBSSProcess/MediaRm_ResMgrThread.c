@@ -18,20 +18,19 @@ void *MediaRm_ResMgrThread(struct MediaRm_resMgr *rm)
     int err = 0;
     void *ctp;
 
-    if (rm == 0)
-        goto out;
-    if (StarRec_PAL_SemaSignal(rm->sema) != 0)
-        return 0;
-    while (rm->stop == 0) {
-        ctp = dispatch_block(rm->ctp);
-        rm->ctp = ctp;
-        if (ctp == 0)
-            err = 5;
-        else if (rm->stop != 1 && dispatch_handler(ctp) != 0)
-            err = 5;
-        if (err != 0)
+    if (rm != 0) {
+        if (StarRec_PAL_SemaSignal(rm->sema) != 0)
             return 0;
+        while (rm->stop == 0) {
+            ctp = dispatch_block(rm->ctp);
+            rm->ctp = ctp;
+            if (ctp == 0)
+                err = 5;
+            else if (rm->stop != 1 && dispatch_handler(ctp) != 0)
+                err = 5;
+            if (err != 0)
+                return 0;
+        }
     }
-out:
     return 0;
 }

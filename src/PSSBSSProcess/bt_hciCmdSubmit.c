@@ -27,29 +27,28 @@ int bt_hciCmdSubmit(struct bt_hciCmdReq *r)
     int ret = 1;
     unsigned char len;
 
-    if (r == 0 || r->cb == 0)
-        goto out;
-    if (dl_contains(&bt_glob.hq[1], &r->dl) || dl_contains(&bt_glob.hq[3], &r->dl) || dl_contains(&bt_glob.hq[4], &r->dl))
-        goto out;
-    if (bt_glob.hciState > 1) {
-        ret = 22;
-        goto out;
+    if (r != 0 && r->cb != 0) {
+        if (dl_contains(&bt_glob.hq[1], &r->dl) == 0 && dl_contains(&bt_glob.hq[3], &r->dl) == 0 && dl_contains(&bt_glob.hq[4], &r->dl) == 0) {
+            if (bt_glob.hciState > 1) {
+                ret = 22;
+            } else {
+                len = r->len;
+                if (len > 248 || (len != 0 && r->param == 0)) {
+                    ret = 18;
+                } else {
+                    ret = 2;
+                    bt_hciReqConn(r);
+                    r->busy = 26;
+                    r->type = 23;
+                    if ((r->flags & 2) && (bt_hciReqFind(r, &bt_glob.hq[1]) || bt_hciReqFind(r, &bt_glob.hq[3]))) {
+                        dl_insertTail(&bt_glob.hq[4], &r->dl);
+                    } else {
+                        dl_insertTail(&bt_glob.hq[1], &r->dl);
+                        bt_hciKick();
+                    }
+                }
+            }
+        }
     }
-    len = r->len;
-    if (len > 248 || (len != 0 && r->param == 0)) {
-        ret = 18;
-        goto out;
-    }
-    ret = 2;
-    bt_hciReqConn(r);
-    r->busy = 26;
-    r->type = 23;
-    if ((r->flags & 2) && (bt_hciReqFind(r, &bt_glob.hq[1]) || bt_hciReqFind(r, &bt_glob.hq[3]))) {
-        dl_insertTail(&bt_glob.hq[4], &r->dl);
-        goto out;
-    }
-    dl_insertTail(&bt_glob.hq[1], &r->dl);
-    bt_hciKick();
-out:
     return ret;
 }

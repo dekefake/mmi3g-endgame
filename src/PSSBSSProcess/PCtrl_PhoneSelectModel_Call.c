@@ -112,7 +112,7 @@ int PCtrl_PhoneSelectModel_Call(struct PCtrl *p, struct PCtrl_inst *pInstData,
 int sPCtrl_PhoneSelectModel_callDataComposeFunc(void *gcf, void *pData)
 {
     struct PhoneSelectModel_req *req = pData;
-    register int ret asm ("r10") = 0;
+    int ret = 0;
 
     if (req == 0)
         ret = 2;

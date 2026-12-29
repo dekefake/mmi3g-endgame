@@ -425,28 +425,26 @@ static void Mds_ReadLines(struct Mds *d)
         } else if (d->req3.id == 0)
             rc = 0;
         else {
-            {
-                rc = GPhoneSrv_ReadLine(d->srv, &line, &len, d->ch);
-                if (line != 0) {
-                    n = r->u.buf.pos;
-                    while (line[n] != 0) {
-                        r->u.buf.data[n] = line[n];
-                        n++;
-                        if (n + 2 > (int)r->arg)
-                            break;
-                    }
-                    r->u.buf.data[n++] = 13;
-                    r->u.buf.data[n++] = 10;
-                    r->u.buf.data[n] = 0;
-                    r->u.buf.pos = n;
-                    if (StarRec_PAL_strncmp(line, "OK", 3) == 0)
-                        Mds_UrcOk(d, &line, &st);
-                    else if (StarRec_PAL_strncmp(line, "ERROR", 6) == 0
-                             || StarRec_PAL_strncmp(line, "+CME ERROR", 11) == 0
-                             || StarRec_PAL_strncmp(line, "+CMS ERROR", 11) == 0)
-                        Mds_UrcError(d, &line, &st);
-                    GPhoneSrv_Complete(d->srv, r, data);
+            rc = GPhoneSrv_ReadLine(d->srv, &line, &len, d->ch);
+            if (line != 0) {
+                n = r->u.buf.pos;
+                while (line[n] != 0) {
+                    r->u.buf.data[n] = line[n];
+                    n++;
+                    if (n + 2 > (int)r->arg)
+                        break;
                 }
+                r->u.buf.data[n++] = 13;
+                r->u.buf.data[n++] = 10;
+                r->u.buf.data[n] = 0;
+                r->u.buf.pos = n;
+                if (StarRec_PAL_strncmp(line, "OK", 3) == 0)
+                    Mds_UrcOk(d, &line, &st);
+                else if (StarRec_PAL_strncmp(line, "ERROR", 6) == 0
+                         || StarRec_PAL_strncmp(line, "+CME ERROR", 11) == 0
+                         || StarRec_PAL_strncmp(line, "+CMS ERROR", 11) == 0)
+                    Mds_UrcError(d, &line, &st);
+                GPhoneSrv_Complete(d->srv, r, data);
             }
         }
         if (d->req3.id != 0 && r->u.buf.pos == 0) {

@@ -22,10 +22,10 @@ int bt_dlcAlloc(unsigned char m, unsigned char dlci, struct bt_ch *c, unsigned c
             j = i - 1;
             ret = 0;
         } else if (dlci == ((struct bt_ch *)bt_glob.dlc[m][i - 1].ch)->f53) {
-            goto dup;
+            ret = 5;
+            break;
         }
     }
-chk:
     if (ret == 0) {
         if (c->f54 & 2) {
             bt_timerStop(c->tmr, 1);
@@ -55,11 +55,6 @@ chk:
             }
         } else
             q = f;
-        if (0) {
-dup:
-            ret = 5;
-            goto chk;
-        }
         dl_insertHead(q, &bt_glob.dlc[m][j].dl);
     }
     return ret;

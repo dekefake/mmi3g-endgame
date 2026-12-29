@@ -49,10 +49,13 @@ void AC75_UrcCMSError(struct AC75 *d, char **line, int *status, int idx)
     unsigned int c;
 
     GPhoneParse_UInt(line, status, &code, 0);
-    __asm__ ("" : "+r" (d));
     c = 0;
-    if (*status == 1)
+    if (*status == 1) {
         c = code;
-    d->cms = c;
-    AC75_UrcError(d, line, status, idx);
+        d->cms = c;
+        AC75_UrcError(d, line, status, idx);
+    } else {
+        d->cms = c;
+        AC75_UrcError(d, line, status, idx);
+    }
 }

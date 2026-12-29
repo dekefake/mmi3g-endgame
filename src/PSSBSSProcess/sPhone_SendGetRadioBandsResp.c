@@ -12,7 +12,7 @@ int GCFStruct_AppendIdentFV(void *gcf, const char *ident, const char *value) __a
 int GCFStruct_FreeFV(void *list) __asm__("GCFStruct_FreeFV");
 int sPhone_SendGetRadioBandsResp(struct sPhone *p, void *resp, unsigned int bands, const char *result) __asm__("FUN_0812a470");
 
-int sPhone_SendGetRadioBandsResp(struct sPhone *p, void *resp, unsigned int bands, const char *result)
+int sPhone_SendGetRadioBandsResp(struct sPhone *p, void *resp, const unsigned int bands, const char *result)
 {
     int err = 0;
     void *list = 0;
@@ -43,7 +43,6 @@ int sPhone_SendGetRadioBandsResp(struct sPhone *p, void *resp, unsigned int band
                     "sPhone_SendGetRadioBandsResp(): GCFStruct_AppendIdentListFV() failed.");
             }
             if ((bands & 4) && GCFStruct_AppendIdentListFV(list, "PHONE_RADIO_BAND_GSM_1900") != 0) {
-                __asm__ volatile ("" : : "r" (bands));
                 err = 1;
                 CDispatcher_SendError2Router(p->owner,
                     "sPhone_SendGetRadioBandsResp(): GCFStruct_AppendIdentListFV() failed.");

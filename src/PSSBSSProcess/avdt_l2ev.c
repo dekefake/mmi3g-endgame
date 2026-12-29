@@ -55,8 +55,10 @@ void avdt_l2Event(unsigned short cid, struct avdt_l2ev *e)
                 return;
         } else {
             l = avdt_lnkFind(c, 0);
-            if (l == 0)
-                goto reject;
+            if (l == 0) {
+                bt_l2ConnectRsp(cid, 4, 0);
+                return;
+            }
             l->cid = cid;
         }
     } else if (e->type == 1) {
@@ -65,7 +67,6 @@ void avdt_l2Event(unsigned short cid, struct avdt_l2ev *e)
             l = &c->lnk;
             l->cid = cid;
         } else {
-reject:
             bt_l2ConnectRsp(cid, 4, 0);
             return;
         }

@@ -47,7 +47,6 @@ int sDmlMgr_IdentifyDevice(struct DmlMgr *m, const char *addr, const char *servi
 
     x.syscall = 0;
     x.model = 0;
-
     if (m == 0)
         ;
     else if (addr == 0) {
@@ -116,11 +115,10 @@ int sDmlMgr_IdentifyDevice(struct DmlMgr *m, const char *addr, const char *servi
         }
     }
     {
-        int r;
         unsigned int za, zb;
-        __asm__ ("" : "=r" (r) : "0" (ret));
+        err = ret;
         za = zb + i;
         zb = za;
-        return r;
+        return err;
     }
 }

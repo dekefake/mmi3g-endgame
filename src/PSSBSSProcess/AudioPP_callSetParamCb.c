@@ -19,7 +19,6 @@ int AudioPP_callSetParamCb(struct audiopp_module *m, struct gcf_header *req)
     bss_lock();
     if (audiopp_checkParams(m, req) != 0 || audiopp_checkGcfHeaderContent(m, req, 1) != 0
         || GCFStruct_CreateRespHeader(req, &resp) != 0) {
-        __asm__ volatile ("" : : "r" (ret));
         ret = 1;
     } else if (GCFStruct_GetString(req, "param_id", &param_id) == 0
                && GCFStruct_GetString(req, "param", &param) == 0) {
@@ -54,9 +53,11 @@ int AudioPP_callSetParamCb(struct audiopp_module *m, struct gcf_header *req)
             ret = audiopp_sendGCFResp(m, resp, "result", value);
             resp = 0;
         }
+        bss_unlock();
+        return ret;
     } else {
         audioppBusyCommon(m, req);
+        bss_unlock();
+        return ret;
     }
-    bss_unlock();
-    return ret;
 }

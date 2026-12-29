@@ -27,29 +27,28 @@ int ATCmd_CPBW3(struct ATCtx *at, void *args)
 
     rc = AT_ParamString(args, 0, name, 3, &len);
     end = 0;
-    if (rc != 0)
-        goto out;
-    e = GRemoteCtrl_Elem(at->grc, GRemoteCtrl_NameToId(name));
-    rc = 3;
-    if (e == 0)
-        goto out;
-    rc = AT_ParamString(args, 1, buf, 51, &len);
-    if (rc != 0)
-        goto out;
-    AT_HexDecode(buf);
-    id = AT_strtoul(buf, &end, 16);
-    if (*end != 0) {
+    if (rc == 0) {
+        e = GRemoteCtrl_Elem(at->grc, GRemoteCtrl_NameToId(name));
         rc = 3;
-        goto out;
+        if (e != 0) {
+            rc = AT_ParamString(args, 1, buf, 51, &len);
+            if (rc == 0) {
+                AT_HexDecode(buf);
+                id = AT_strtoul(buf, &end, 16);
+                if (*end != 0) {
+                    rc = 3;
+                } else {
+                    e->mode = 3;
+                    if (id != e->ident) {
+                        rc = 3;
+                    } else {
+                        e->pb.prevIdent = id;
+                        if (GRemoteCtrl_SendCmd(at->grc, 70, e, sizeof(*e)) == 0)
+                            rc = 2;
+                    }
+                }
+            }
+        }
     }
-    e->mode = 3;
-    if (id != e->ident) {
-        rc = 3;
-        goto out;
-    }
-    e->pb.prevIdent = id;
-    if (GRemoteCtrl_SendCmd(at->grc, 70, e, sizeof(*e)) == 0)
-        rc = 2;
-out:
     return AT_Result(at, rc);
 }

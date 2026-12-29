@@ -26,11 +26,11 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const ch
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sRcCtrl_BSSHFPDisconnectSCO_callDataComposeFunc(void *gcf, int *req) __asm__("FUN_0811e960");
 int sRcCtrl_BSSHFPDisconnectSCO_respDataDecompFunc(void *gcf, int *resp) __asm__("FUN_0811e99c");
-int RcCtrl_BSSHFPDisconnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData, const char **ppResultOfReceiver) __asm__("FUN_0811e84c");
+int RcCtrl_BSSHFPDisconnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *const pRcData, const char **ppResultOfReceiver) __asm__("FUN_0811e84c");
 
 extern const char *const RcCtrl_ResultNames[] __asm__("d_083b0c3c");
 
-int RcCtrl_BSSHFPDisconnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcData, const char **ppResultOfReceiver)
+int RcCtrl_BSSHFPDisconnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *const pRcData, const char **ppResultOfReceiver)
 {
     int ret = 1;
     struct SysCallResp sc = {0};
@@ -78,6 +78,5 @@ int RcCtrl_BSSHFPDisconnectSCO_Call(struct RcCtrl *rc, struct RcCtrl_inst *pRcDa
             }
         }
     }
-    asm volatile ("" : : "r" (pRcData));
     return ret;
 }

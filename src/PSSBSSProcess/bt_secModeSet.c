@@ -27,6 +27,7 @@ int bt_secModeSet(void *cb, unsigned char mode, void *arg) __asm__("FUN_081f3744
 int bt_secModeSet(void *cb, unsigned char mode, void *arg)
 {
     struct bt_secOp *op;
+    struct bt_glob *g;
 
     if (cb == 0)
         return 18;
@@ -37,14 +38,11 @@ int bt_secModeSet(void *cb, unsigned char mode, void *arg)
     op->arg = arg;
     op->mode = mode;
     bt_hciTmrA.f30 = cb;
-    {
-        struct bt_glob *g = &bt_glob;
-
-        if (mode == 4)
-            g->f20d8 = 1;
-        else
-            g->f20d8 = 3;
-    }
+    g = &bt_glob;
+    if (mode == 4)
+        g->f20d8 = 1;
+    else
+        g->f20d8 = 3;
     dl_append(&bt_hq1, &op->dl);
     __asm__ volatile ("" : : "r" (mode));
     bt_hciKick();

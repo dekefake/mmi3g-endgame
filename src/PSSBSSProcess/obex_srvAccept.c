@@ -61,29 +61,28 @@ int obex_srvAccept(struct obapp_h *p)
     struct obapp_ent1 *e;
 
     obex_lock();
-    if (p == 0)
-        goto out;
-    e = &obapp_pool1.e[p->slot];
-    if (p->idx > 6 || p->slot != 0 || e->h[p->idx] != p) {
-        ret = 18;
-        goto out;
+    if (p != 0) {
+        e = &obapp_pool1.e[p->slot];
+        if (p->idx > 6 || p->slot != 0 || e->h[p->idx] != p) {
+            ret = 18;
+        } else {
+            __asm__ ("" : : "r" (p));
+            if (e->owner != p || e->pending == 0
+                    || (e->state != 2 && (unsigned short)*(unsigned int *)&e->state != 0x701)) {
+                ret = 1;
+            } else {
+                ret = obex_putHdrs(e);
+                if (ret == 0) {
+                    obex_resetF124(e);
+                    ret = 1;
+                } else {
+                    e->pending = 0;
+                    obex_serverFinish(e);
+                    ret = 0;
+                }
+            }
+        }
     }
-    __asm__ ("" : : "r" (p));
-    if (e->owner != p || e->pending == 0
-        || (e->state != 2 && (unsigned short)*(unsigned int *)&e->state != 0x701)) {
-        ret = 1;
-        goto out;
-    }
-    ret = obex_putHdrs(e);
-    if (ret == 0) {
-        obex_resetF124(e);
-        ret = 1;
-    } else {
-        e->pending = 0;
-        obex_serverFinish(e);
-        ret = 0;
-    }
-out:
     obex_unlock();
     return ret;
 }

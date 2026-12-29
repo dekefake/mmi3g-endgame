@@ -28,35 +28,34 @@ int MediaPlayer_DeInit(struct MediaPlayer **pp)
 
     if (pp == 0 || (m = *pp) == 0) {
         ret = 1;
-        goto out;
-    }
-    if (m->sysCallMgr != 0) {
-        if (SysCallMgr_AbortAll(m->sysCallMgr) != 0) {
-            ret = 1;
-            CDispatcher_SendError2Router(m->owner, "MediaPlayer_DeInit(), function call SysCallMgr_AbortAll() failed.");
+    } else {
+        if (m->sysCallMgr != 0) {
+            if (SysCallMgr_AbortAll(m->sysCallMgr) != 0) {
+                ret = 1;
+                CDispatcher_SendError2Router(m->owner, "MediaPlayer_DeInit(), function call SysCallMgr_AbortAll() failed.");
+            }
+            if (SysCallMgr_DeInit(&m->sysCallMgr) != 0) {
+                ret = 1;
+                CDispatcher_SendError2Router(m->owner, "MediaPlayer_DeInit(), de-init system call manager failed");
+            }
         }
-        if (SysCallMgr_DeInit(&m->sysCallMgr) != 0) {
+        if (m->eventMgr != 0 && EventMgr_DeInit(&m->eventMgr) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, "MediaPlayer_DeInit(), de-init system call manager failed");
+            CDispatcher_SendError2Router(m->owner, "MediaPlayer_DeInit(), function call EventMgr_DeInit() failed.");
         }
-    }
-    if (m->eventMgr != 0 && EventMgr_DeInit(&m->eventMgr) != 0) {
-        ret = 1;
-        CDispatcher_SendError2Router(m->owner, "MediaPlayer_DeInit(), function call EventMgr_DeInit() failed.");
-    }
-    if (m->gcfMsgMgr != 0) {
-        GCFMsgMgr_DiscardAll(m->gcfMsgMgr);
-        if (GCFMsgMgr_DeInit(&m->gcfMsgMgr) != 0) {
+        if (m->gcfMsgMgr != 0) {
+            GCFMsgMgr_DiscardAll(m->gcfMsgMgr);
+            if (GCFMsgMgr_DeInit(&m->gcfMsgMgr) != 0) {
+                ret = 1;
+                CDispatcher_SendError2Router(m->owner,
+                    "MediaPlayer_DeInit(), function call StarRec_PAL_MutexSignal() failed.");
+            }
+        }
+        if (m->strArray != 0 && GCFStrArray_DeInit(&m->strArray) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner,
-                "MediaPlayer_DeInit(), function call StarRec_PAL_MutexSignal() failed.");
+            CDispatcher_SendError2Router(m->owner, "Phonebook_DeInit(), function call GCFStrArray_DeInit() failed.");
         }
+        internStarRec_PAL_free(m);
     }
-    if (m->strArray != 0 && GCFStrArray_DeInit(&m->strArray) != 0) {
-        ret = 1;
-        CDispatcher_SendError2Router(m->owner, "Phonebook_DeInit(), function call GCFStrArray_DeInit() failed.");
-    }
-    internStarRec_PAL_free(m);
-out:
     return ret;
 }

@@ -5,20 +5,21 @@ struct DmlMgrGetDeviceProperties_req {
 };
 
 int GCFStruct_AppendStringFV(void *gcf, const char *ident, const char *value) __asm__("GCFStruct_AppendStringFV");
-int sRcCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc(void *gcf, struct DmlMgrGetDeviceProperties_req *arg)
+int sRcCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc(void *gcf, void *pData)
     __asm__("FUN_0812008c");
 
-int sRcCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc(void *gcf, struct DmlMgrGetDeviceProperties_req *arg)
+int sRcCtrl_DmlMgrGetDeviceProperties_callDataComposeFunc(void *gcf, void *pData)
 {
-    register struct DmlMgrGetDeviceProperties_req *req asm("r11") = arg;
+    struct DmlMgrGetDeviceProperties_req *req = pData;
     int ret = 0;
 
     if (gcf == 0)
         ret = 2;
     else if (req == 0)
         ret = 2;
-    else if (GCFStruct_AppendStringFV(gcf, "address", arg->pBTAddress) != 0
-             || GCFStruct_AppendStringFV(gcf, "service", req->pService) != 0)
+    else if (GCFStruct_AppendStringFV(gcf, "address", req->pBTAddress) != 0)
+        ret = 1;
+    else if (GCFStruct_AppendStringFV(gcf, "service", req->pService) != 0)
         ret = 1;
     return ret;
 }

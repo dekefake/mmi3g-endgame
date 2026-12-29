@@ -18,15 +18,19 @@ void obcli_l2Conf(struct obcli *c, unsigned char *ev)
             c->f290 |= 2;
             break;
         }
-        if ((*(unsigned int *)&ev[0x120] & 0xffff00) != 0x20200)
-            goto drop;
+        if ((*(unsigned int *)&ev[0x120] & 0xffff00) != 0x20200) {
+            bt_l2Disconnect(c->fc);
+            break;
+        }
         be16_put(mtu, *(unsigned short *)&ev[4]);
         c->f28a = *(unsigned short *)&ev[4];
         obcli_l2Connect(c->f120, c->fc, 0, 0, 2, mtu, 0, 0, 0);
         break;
     case 0x11:
-        if (!(c->f290 & 2))
-            goto drop;
+        if (!(c->f290 & 2)) {
+            bt_l2Disconnect(c->fc);
+            break;
+        }
         c->f290 &= ~2;
         if (ev[4] != 1) {
             c->f292 = 1;
@@ -37,8 +41,10 @@ void obcli_l2Conf(struct obcli *c, unsigned char *ev)
         c->f290 |= 4;
         break;
     case 8:
-        if (!(c->f290 & 4))
-            goto drop;
+        if (!(c->f290 & 4)) {
+            bt_l2Disconnect(c->fc);
+            break;
+        }
         obcli_report(c, 0x85, 0, ev, 0x124);
         c->f290 &= ~4;
         c->f292 = 1;
@@ -52,7 +58,6 @@ void obcli_l2Conf(struct obcli *c, unsigned char *ev)
         c->f12e = 0;
         break;
     default:
-    drop:
         bt_l2Disconnect(c->fc);
         break;
     }

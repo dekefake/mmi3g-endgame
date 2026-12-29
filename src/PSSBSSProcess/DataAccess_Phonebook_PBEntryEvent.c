@@ -28,17 +28,17 @@ int GCFStruct_AppendIntFV(void *gcf, const char *key, int value) __asm__("GCFStr
 int EvStatus_toStr(int v, const char **out) __asm__("FUN_08062638");
 int PbCat_toStr(int v, const char **out) __asm__("FUN_080625e4");
 
-int DataAccess_Phonebook_PBEntryEvent(struct DataAccess *m, int status, struct DA_pbEntry *entry, int index,
+int DataAccess_Phonebook_PBEntryEvent(struct DataAccess *m, int status, void *pData, int index,
                                       struct DA_vcEntry *vc) __asm__("FUN_08062c1c");
 
-int DataAccess_Phonebook_PBEntryEvent(struct DataAccess *m, int status, struct DA_pbEntry *entry, int index,
-                                      struct DA_vcEntry *vc)
+int DataAccess_Phonebook_PBEntryEvent(struct DataAccess *m, int status, void *pData, int index, struct DA_vcEntry *vc)
 {
     int ret = 0;
     void *gcf = 0;
     const char *str = 0;
     int idx = 0;
     int cat;
+    struct DA_pbEntry *entry = pData;
 
     if (m == 0 || m->owner == 0)
         ret = 1;
@@ -104,8 +104,6 @@ int DataAccess_Phonebook_PBEntryEvent(struct DataAccess *m, int status, struct D
                 ;
             else {
                 unsigned int c = entry->category;
-
-                __asm__ ("" : "+r" (c) : : "r2", "r3", "r7");
                 switch (c) {
                 case 0:
                     cat = 26;

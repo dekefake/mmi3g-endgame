@@ -29,13 +29,14 @@ int smlp_ReadCb(struct smlp_ev *ev, void *ctx)
     if (ev->type == 4) {
         char *d = (char *)h->len;
 
-        if ((int)d > 0)
+        if ((int)d > 0) {
             d += (int)h;
-        else
+            StarRec_PAL_memcpy(((struct smlp *)d)->buf, ev->data, ev->len);
+        } else {
             d = (char *)h;
-
-        StarRec_PAL_memcpy(((struct smlp *)d)->buf, ev->data, ev->len);
-        { register int n __asm__ ("r2") = h->len + ev->len; h->len = n; }
+            StarRec_PAL_memcpy(((struct smlp *)d)->buf, ev->data, ev->len);
+        }
+        h->len = h->len + ev->len;
     } else
         MsgQ_Put(((struct smlp *)ctx)->queue, ev);
     return 0;

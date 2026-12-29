@@ -17,7 +17,7 @@ struct RcssResp {
 int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
 int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
 
-int RcssMsgHandleEvent(struct RcssSrv *s, struct RcMsg *msg) __asm__("FUN_08107d0c");
+int RcssMsgHandleEvent(void *pData, struct RcMsg *msg) __asm__("FUN_08107d0c");
 
 void RcssMsgReceive_SignalQuality() __asm__("FUN_0810850c");
 void RcssMsgReceive_RegisterState() __asm__("FUN_081085e4");
@@ -148,15 +148,15 @@ struct RcssResp rcssResps[] __asm__("d_083b0208") = {
     { 0 },
 };
 
-int RcssMsgHandleEvent(struct RcssSrv *s, struct RcMsg *msg)
+int RcssMsgHandleEvent(void *pData, struct RcMsg *msg)
 {
     int ret = 3;
     int ok = 0;
     const struct RcssResp *t;
+    struct RcssSrv *s = pData;
 
     if (s == 0)
         return 1;
-    __asm__ ("" : : "r" (s));
     if (msg == 0) {
         CDispatcher_SendError2Router(s->owner, "RcssMsgHandleEvent(): Parameter NULL.");
         return 1;

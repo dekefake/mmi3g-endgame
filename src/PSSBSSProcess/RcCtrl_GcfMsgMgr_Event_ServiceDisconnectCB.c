@@ -37,12 +37,11 @@ void RcCtrl_GcfMsgMgr_Event_ServiceDisconnectCB(void *pEvt, int cmd) __asm__("FU
 static int sRcCtrl_GetRcDataPtrByGapHandle(struct RcCtrl *rc, int gapHandle, struct RcData **ppRcData)
 {
     int ret = 1;
-    unsigned int i;
+    unsigned int i = 0;
 
     if (rc != 0) {
-        register int a __asm__("r1"), b __asm__("r2");
         *ppRcData = 0;
-        __asm__ ("" : "=r" (i) : "0" (0), "r" (a), "r" (b), "r" (rc->nRcData));
+        i = 0;
         for (; i < rc->nRcData; i++) {
             if (rc->rcData[i].gapHandle == gapHandle) {
                 *ppRcData = &rc->rcData[i];

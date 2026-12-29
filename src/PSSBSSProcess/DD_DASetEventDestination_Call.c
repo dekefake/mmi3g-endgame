@@ -43,18 +43,16 @@ int DD_DASetEventDestination_Call(struct DD *m)
     struct DDResp resp;
 
     if (m != 0) {
-        register char *nm __asm__ ("r13") = name;
-
         StarRec_PAL_memset(&req, 0, sizeof(req));
         StarRec_PAL_memset(&resp, 0, sizeof(resp));
         req.owner = m->owner;
         resp.owner = m->owner;
-        resp.result = 0;
         req.dest = m->router;
-        if (sDeviceData_CreateSysCallName(m, m->prefix, "_SetEventDestination", nm) != 0)
+        resp.result = 0;
+        if (sDeviceData_CreateSysCallName(m, m->prefix, "_SetEventDestination", name) != 0)
             CDispatcher_SendError2Router(m->owner,
                 "DD_DASetEventDestination_Call(), function call sDeviceData_CreateSysCallName() failed.");
-        else if (SysCallMgr_InitSysCallRespData(&sc, m->router, nm, &req, sDD_DASetEventDest_callDataComposeFunc,
+        else if (SysCallMgr_InitSysCallRespData(&sc, m->router, name, &req, sDD_DASetEventDest_callDataComposeFunc,
                                                 &resp, sDD_DASetEventDest_respDataDecompFunc) != 0)
             CDispatcher_SendError2Router(m->owner,
                 "DD_DASetEventDestination_Call(), function call SysCallMgr_InitSysCallRespData() failed.");
@@ -74,6 +72,5 @@ int DD_DASetEventDestination_Call(struct DD *m)
         }
     }
     return ret;
-
 }
 

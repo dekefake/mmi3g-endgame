@@ -86,7 +86,7 @@ int sMCtrl_BssAvrcpAccept_respDataDecompFunc(void *gcf, void *pData)
         ret = 1;
         CDispatcher_SendError2Router(resp->owner,
             "sMCtrl_BssAvrcpAccept_respDataDecompFunc(), function call MCtrl_GetBssAvrcpReasonID() failed.");
-    } else if (({resp->result; }) == 0) {
+    } else if (resp->result == 0) {
         if (GCFStruct_GetInteger(gcf, "handle", &handle) != 0) {
             ret = 1;
             CDispatcher_SendError2Router(resp->owner,

@@ -26,10 +26,10 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, void *router, const ch
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int GCFStruct_GetIdentifier(void *gcf, const char *key, const char **ident) __asm__("GCFStruct_GetIdentifier");
 int RemoteCtrlResult_FromString(const char *s, int *value) __asm__("FUN_08102b24");
-int RcCtrl_RcClose_Call(struct RcCtrl *rc, struct RcData *pRcData) __asm__("FUN_0811d42c");
+int RcCtrl_RcClose_Call(struct RcCtrl *rc, struct RcData *const pRcData) __asm__("FUN_0811d42c");
 int sRcCtrl_RcClose_respDataDecompFunc(void *gcf, int *result) __asm__("FUN_0811d4fc");
 
-int RcCtrl_RcClose_Call(struct RcCtrl *rc, struct RcData *pRcData)
+int RcCtrl_RcClose_Call(struct RcCtrl *rc, struct RcData *const pRcData)
 {
     int ret = 1;
     struct SysCallResp sc = {0};
@@ -66,7 +66,6 @@ int RcCtrl_RcClose_Call(struct RcCtrl *rc, struct RcData *pRcData)
             }
         }
     }
-    asm volatile ("" : : "r" (pRcData));
     return ret;
 }
 

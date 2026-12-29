@@ -5,7 +5,7 @@ struct MCtrl_inst {
     char pad158[0x16c - 0x158];
     int handle;
     char pad170[0x188 - 0x170];
-    int f188;
+    unsigned long f188;
 };
 
 struct MCtrl {
@@ -37,10 +37,9 @@ void MCtrl_GcfMsgMgr_Event_A2dpDisconnectedCB(void *arg, int status)
                 CDispatcher_SendError2Router(d->m->owner,
                     "MCtrl_GcfMsgMgr_Event_A2dpDisconnectedCB(), function call sMCtrl_GetInstBySvcHandle() failed. Possible invalid service handle to identify instance.");
             else {
-                register int m1 __asm__("r1") = -1;
                 inst->f154 = 0;
-                inst->handle = m1;
                 inst->f188 = 1;
+                inst->handle = -1;
                 if (sMCtrl_Disconnect(d->m, inst, 0) != 0)
                     CDispatcher_SendError2Router(d->m->owner,
                         "MCtrl_GcfMsgMgr_Event_A2dpDisconnectedCB(), function call sMCtrl_Disconnect() failed.");

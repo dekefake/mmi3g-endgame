@@ -23,17 +23,16 @@ int ATCmd_CPBIDEdit(struct ATCtx *at, void *args)
     int rc;
 
     rc = AT_ParamString(args, 0, name, 3, &len);
-    if (rc != 0)
-        goto out;
-    rc = AT_ParamInt(args, 1, &n);
-    if (rc != 0)
-        goto out;
-    if (n > 1 || (e = GRemoteCtrl_Elem(at->grc, GRemoteCtrl_NameToId(name))) == 0) {
-        rc = 3;
-        goto out;
+    if (rc == 0) {
+        rc = AT_ParamInt(args, 1, &n);
+        if (rc == 0) {
+            if (n > 1 || (e = GRemoteCtrl_Elem(at->grc, GRemoteCtrl_NameToId(name))) == 0) {
+                rc = 3;
+            } else {
+                AT_Ok(at);
+                e->editable = n == 1;
+            }
+        }
     }
-    AT_Ok(at);
-    e->editable = n == 1;
-out:
     return AT_Result(at, rc);
 }

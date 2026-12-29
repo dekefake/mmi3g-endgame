@@ -12,7 +12,7 @@ int EventMgr_Send(void *mgr, const char *name, void *data, void *cb) __asm__("Ev
 
 int sOA_Ready_Event(struct OA *m) __asm__("FUN_0806c1a0");
 
-int sOA_Ready_Event(struct OA *m)
+int sOA_Ready_Event(struct OA *const m)
 {
     int ret = 0;
     int r;
@@ -31,7 +31,6 @@ int sOA_Ready_Event(struct OA *m)
             ret = 1;
             CDispatcher_SendError2Router(m->owner, "sOA_Ready_Event(), function call EventMgr_Send() failed.");
         }
-        __asm__ volatile ("" : : "r" (m));
     }
     return ret;
 }

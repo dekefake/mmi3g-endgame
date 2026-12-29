@@ -33,14 +33,15 @@ void MotHfp15_UrcCnum(struct MotHfp15 *h, char **line, int *status)
     unsigned short *count = &h->count;
     struct MotHfp15Num *num = 0;
 
-    if (GPhoneJob_GetState(h->job) != 3 || req->code != 47)
-        goto fail;
+    if (GPhoneJob_GetState(h->job) != 3 || req->code != 47) {
+        *status = 2;
+        return;
+    }
     if (*count < req->max) {
         num = &req->arg[*count];
         FUN_081a6158(h->cnum, line, status, &num, 0);
     }
     if (num == 0) {
-fail:
         *status = 2;
         return;
     }

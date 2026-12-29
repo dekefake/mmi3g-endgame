@@ -35,11 +35,12 @@ void GPhoneCpin_Start(struct GPhoneCpin *c, struct GPhoneReq *req, void *job, un
 {
     char pin[21];
     int *a = req->arg;
-    register int mode __asm__("r11") = *a++;
+    int mode = *a++;
     char *p = (char *)a;
     int status = 1;
     register int z __asm__("r10") = 0;
     char *cmd;
+
     if (GPhoneJob_GetState(job) != 0 || c->busy)
         return;
     cmd = c->cmd;

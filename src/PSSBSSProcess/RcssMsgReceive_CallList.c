@@ -253,69 +253,67 @@ int RcssMsgReceive_CallList(struct RcssSrv *s, struct RcssMsgIn *msg)
                         goto end;
                     }
                 }
-                {
-                    StarRec_PAL_memset(s->grc->data.call, 0, sizeof s->grc->data.call);
-                    s->grc->data.fd44 = 0;
-                    if (n != 0) {
-                        idL = idL->value;
-                        stateL = stateL->value;
-                        if (typeL != 0)
-                            typeL = typeL->value;
-                        if (numberL != 0)
-                            numberL = numberL->value;
-                        if (numTypeL != 0)
-                            numTypeL = numTypeL->value;
-                        if (nameL != 0)
-                            nameL = nameL->value;
-                        if (confL != 0)
-                            confL = confL->value;
-                        if (causeL != 0)
-                            causeL = causeL->value;
-                        if (durL != 0)
-                            durL = durL->value;
-                        while (idL != 0) {
-                            i = (int)idL->value - 1;
-                            if ((unsigned int)i > 6) {
-                                if (s != 0)
-                                    CDispatcher_SendError2Router(s->owner,
-                                        "RcssMsgReceive_CallList(): CallId out of range!");
-                                ok = 0;
-                                break;
-                            }
-                            s->grc->data.call[i].state = RcssEnum_ToValue(Rcss_callStateEnum, stateL->value);
-                            s->grc->data.fd44 |= 1 << s->grc->data.call[i].state;
-                            if (typeL != 0)
-                                s->grc->data.call[i].callType = RcssEnum_ToValue(Rcss_callTypeEnum, typeL->value);
-                            if (numberL != 0)
-                                StarRec_PAL_strncpy(s->grc->data.call[i].number, numberL->value, 0xa0);
-                            if (numTypeL != 0)
-                                s->grc->data.call[i].type = (int)numTypeL->value;
-                            if (nameL != 0)
-                                StarRec_PAL_strncpy(s->grc->data.call[i].name, nameL->value, 0xa0);
-                            if (confL != 0)
-                                s->grc->data.call[i].mpty = (int)confL->value;
-                            if (causeL != 0)
-                                s->grc->data.call[i].cause = RcssEnum_ToValue(Rcss_releaseCauseEnum, causeL->value);
-                            if (durL != 0)
-                                s->grc->data.call[i].prio = (int)durL->value;
-                            s->grc->data.call[i].used = 1;
-                            idL = idL->next;
-                            stateL = stateL->next;
-                            if (typeL != 0)
-                                typeL = typeL->next;
-                            if (numberL != 0)
-                                numberL = numberL->next;
-                            if (numTypeL != 0)
-                                numTypeL = numTypeL->next;
-                            if (nameL != 0)
-                                nameL = nameL->next;
-                            if (confL != 0)
-                                confL = confL->next;
-                            if (causeL != 0)
-                                causeL = causeL->next;
-                            if (durL != 0)
-                                durL = durL->next;
+                StarRec_PAL_memset(s->grc->data.call, 0, sizeof s->grc->data.call);
+                s->grc->data.fd44 = 0;
+                if (n != 0) {
+                    idL = idL->value;
+                    stateL = stateL->value;
+                    if (typeL != 0)
+                        typeL = typeL->value;
+                    if (numberL != 0)
+                        numberL = numberL->value;
+                    if (numTypeL != 0)
+                        numTypeL = numTypeL->value;
+                    if (nameL != 0)
+                        nameL = nameL->value;
+                    if (confL != 0)
+                        confL = confL->value;
+                    if (causeL != 0)
+                        causeL = causeL->value;
+                    if (durL != 0)
+                        durL = durL->value;
+                    while (idL != 0) {
+                        i = (int)idL->value - 1;
+                        if ((unsigned int)i > 6) {
+                            if (s != 0)
+                                CDispatcher_SendError2Router(s->owner,
+                                    "RcssMsgReceive_CallList(): CallId out of range!");
+                            ok = 0;
+                            break;
                         }
+                        s->grc->data.call[i].state = RcssEnum_ToValue(Rcss_callStateEnum, stateL->value);
+                        s->grc->data.fd44 |= 1 << s->grc->data.call[i].state;
+                        if (typeL != 0)
+                            s->grc->data.call[i].callType = RcssEnum_ToValue(Rcss_callTypeEnum, typeL->value);
+                        if (numberL != 0)
+                            StarRec_PAL_strncpy(s->grc->data.call[i].number, numberL->value, 0xa0);
+                        if (numTypeL != 0)
+                            s->grc->data.call[i].type = (int)numTypeL->value;
+                        if (nameL != 0)
+                            StarRec_PAL_strncpy(s->grc->data.call[i].name, nameL->value, 0xa0);
+                        if (confL != 0)
+                            s->grc->data.call[i].mpty = (int)confL->value;
+                        if (causeL != 0)
+                            s->grc->data.call[i].cause = RcssEnum_ToValue(Rcss_releaseCauseEnum, causeL->value);
+                        if (durL != 0)
+                            s->grc->data.call[i].prio = (int)durL->value;
+                        s->grc->data.call[i].used = 1;
+                        idL = idL->next;
+                        stateL = stateL->next;
+                        if (typeL != 0)
+                            typeL = typeL->next;
+                        if (numberL != 0)
+                            numberL = numberL->next;
+                        if (numTypeL != 0)
+                            numTypeL = numTypeL->next;
+                        if (nameL != 0)
+                            nameL = nameL->next;
+                        if (confL != 0)
+                            confL = confL->next;
+                        if (causeL != 0)
+                            causeL = causeL->next;
+                        if (durL != 0)
+                            durL = durL->next;
                     }
                 }
             }

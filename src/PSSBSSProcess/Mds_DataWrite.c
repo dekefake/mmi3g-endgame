@@ -75,7 +75,8 @@ void Mds_DataWrite(struct Mds *d, struct GPhoneReq *r)
                 break;
         }
         d->lineLen = 0;
-        goto fail;
+        GPhoneSrv_Dispatch(d->srv, r, 5, 0);
+        break;
     }
     case 3:
         b = r->buf;
@@ -87,7 +88,6 @@ void Mds_DataWrite(struct Mds *d, struct GPhoneReq *r)
             break;
         }
     default:
-    fail:
         GPhoneSrv_Dispatch(d->srv, r, 5, 0);
         break;
     }

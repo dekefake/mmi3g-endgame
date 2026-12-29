@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse -fno-optimize-sibling-calls */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 struct GPhoneClcc {
     char pad00[0x0c];
     char at[0x48 - 0x0c];
@@ -10,5 +10,6 @@ void GPhoneClcc_Query(struct GPhoneClcc *c, int queue, int a, int b, const char 
 
 void GPhoneClcc_Query(struct GPhoneClcc *c, int queue, int a, int b, const char *cmd)
 {
-    ({ GPhoneAtReq_Set(c->at, queue, a, b, cmd ? cmd : "AT+CLCC\r"); });
+    if (GPhoneAtReq_Set(c->at, queue, a, b, cmd ? cmd : "AT+CLCC\r") != 0)
+        return;
 }

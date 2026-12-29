@@ -33,15 +33,15 @@ void Iphone_UrcCnum(struct Iphone *h, char **line, int *status)
     unsigned short *count = &h->count;
     struct IphoneNum *num = 0;
 
-    if (GPhoneJob_GetState(h->job) != 3 || req->code != 47)
-        goto fail;
-    if (*count < req->max) {
-        num = &req->arg[*count];
-        FUN_081a6158(h->cnum, line, status, &num, 0);
-    }
-    (*count)++;
-    if (num == 0) {
-fail:
+    if (GPhoneJob_GetState(h->job) != 3 || req->code != 47) {
         *status = 2;
+    } else {
+        if (*count < req->max) {
+            num = &req->arg[*count];
+            FUN_081a6158(h->cnum, line, status, &num, 0);
+        }
+        (*count)++;
+        if (num == 0)
+            *status = 2;
     }
 }

@@ -175,10 +175,12 @@ void obapp_srvChEvent(struct sv_ev *ev)
                     return;
                 obex_serverRespond(e, 0x41);
             }
+            obapp_setState(ev->e, 2);
+            break;
+        } else {
+            obapp_setState(ev->e, 2);
+            break;
         }
-        __asm__ volatile ("" : : "r" (ev));
-        obapp_setState(ev->e, 2);
-        break;
     case 14:
         obapp_setState(ev->e, 6);
         break;

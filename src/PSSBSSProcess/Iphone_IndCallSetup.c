@@ -30,10 +30,11 @@ int GPhoneSrv_SetLineState(struct GPhoneSrv *s, unsigned int line, unsigned int 
 int GPhoneSrv_SetLine(struct GPhoneSrv *d, int idx, const char *number, unsigned int type, const char *name) __asm__("FUN_0815c270");
 int Timer_Start(void *timer, unsigned short ms) __asm__("FUN_08104e08");
 
-void Iphone_IndCallSetup(struct Iphone *h, unsigned int n, int a, int v) __asm__("FUN_08199860");
+void Iphone_IndCallSetup(void *pData, unsigned int n, int a, int v) __asm__("FUN_08199860");
 
-void Iphone_IndCallSetup(struct Iphone *h, unsigned int n, int a, int v)
+void Iphone_IndCallSetup(void *pData, unsigned int n, int a, int v)
 {
+    struct Iphone *h = pData;
     struct GPhoneSrvLine *lines;
     int call;
     int st;
@@ -56,7 +57,7 @@ void Iphone_IndCallSetup(struct Iphone *h, unsigned int n, int a, int v)
             else if ((st == 3 || st == 1) && h->code == 15 && h->sub == 2)
                 ;
             else
-                { register const char *u __asm__ ("r6") = "?"; GPhoneSrv_SetLine(h->srv, 1, u, 0, ""); }
+                GPhoneSrv_SetLine(h->srv, 1, "?", 0, "");
             GPhoneSrv_SetLineState(h->srv, 2, 0);
         }
         break;

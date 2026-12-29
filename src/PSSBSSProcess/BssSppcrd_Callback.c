@@ -91,10 +91,8 @@ int StarRec_StrCodecMgrEncode(void *mgr, const char *codec, const void *data, in
 
 int BssSppcrd_Callback(struct BssSppcrdEvent *ev, void *p) __asm__("FUN_081c34bc");
 
-int BssSppcrd_Callback(struct BssSppcrdEvent *ev0, void *p)
+int BssSppcrd_Callback(struct BssSppcrdEvent *ev, void *p)
 {
-    register struct BssSppcrdEvent *ev __asm__("r13") = ev0;
-    register void *p4 __asm__("r4") = p;
     struct BssSppcrdInst *inst;
     int fail = 0;
     struct BssSppcrd *self = 0;
@@ -399,24 +397,12 @@ int BssSppcrd_Callback(struct BssSppcrdEvent *ev0, void *p)
                     } else
                         CDispatcher_SendError2Router(self->owner, "BssSppcrd__WT_CB_Read(): data in queue invalid.");
                 }
-                {
-                    register unsigned long pbc __asm__("r8") = 0xbc;
-                    void (*fn)(void *);
-                    fn = internStarRec_PAL_free;
-                    pbc += (unsigned long)inst;
-                    fn(*(char **)(pbc + 40));
-                    {
-                        register int o120 __asm__("r0") = 0x120;
-                        register int z __asm__("r2");
-                        z = 0;
-                        *(char **)(pbc + 40) = (char *)z;
-                        *(int *)((char *)inst + o120) = z;
-                    }
-                }
-
+                internStarRec_PAL_free(inst->readCodec);
+                inst->readCodec = 0;
+                inst->readPending = 0;
                 break;
             case 14:
-                if (inst->modeResp != 0 && p4 != inst->modeResp) {
+                if (inst->modeResp != 0 && inst != inst->modeResp) {
                     if (BssSppcrd_SendGCFResp(self, inst->modeResp, "error", "BSS_SPPCRD_ERROR_NONE") != 0) {
                         CDispatcher_SendError2Router(self->owner,
                             "BssSppcrd__Callback(): SPPCRD_ET_MODE_CHANGED : BssSppcrd__SendGCFResp() failed.");
@@ -430,10 +416,7 @@ int BssSppcrd_Callback(struct BssSppcrdEvent *ev0, void *p)
                     inst->modeLen = 0;
                     break;
                 }
-                {
-                    register unsigned int mode_v __asm__("r4") = ev->u.mode;
-                    __asm__ ("" : "+r"(mode_v));
-                    switch (mode_v) {
+                switch (ev->u.mode) {
                 case 0:
                     mode = "BSS_SPPCRD_MODE_ACTIVE";
                     break;
@@ -449,7 +432,6 @@ int BssSppcrd_Callback(struct BssSppcrdEvent *ev0, void *p)
                 default:
                     CDispatcher_SendError2Router(self->owner, "BssSppcrd__Callback(): invalid mode.");
                     break;
-                }
                 }
                 if (GCFStruct_CreateEvnt(inst->name, "BSS_SPPCRD_MODE_CHANGED", &evt) != 0)
                     CDispatcher_SendError2Router(self->owner, "BssSppcrd__Callback(): GCFStruct_CreateEvnt() failed.");
@@ -473,7 +455,7 @@ int BssSppcrd_Callback(struct BssSppcrdEvent *ev0, void *p)
                 }
                 break;
             case 13:
-                if (inst->modeResp != 0 && p != inst->modeResp) {
+                if (inst->modeResp != 0 && inst != inst->modeResp) {
                     CDispatcher_SendInfo2Router(self->owner, "received event SPPCRD_ET_MODE_CHANGE_ERROR");
                     if (BssSppcrd_SendGCFResp(self, inst->modeResp, "error", "BSS_SPPCRD_ERROR_DEFAULT") != 0) {
                         CDispatcher_SendError2Router(self->owner,

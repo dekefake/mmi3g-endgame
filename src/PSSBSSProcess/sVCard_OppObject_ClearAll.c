@@ -31,29 +31,24 @@ int sVCard_OppObject_ClearAll(struct VCard *vc)
 {
     int ret = 1;
     struct OppObject *obj = 0;
-    struct OppQueue *q;
-    int r;
 
     if (vc == 0)
         ret = 5;
-    else if ((r = StarRec_PAL_MutexWait((q = &vc->opp)->mutex)) != 0) {
+    else if (StarRec_PAL_MutexWait(vc->opp.mutex) != 0) {
         ret = 5;
         CDispatcher_SendError2Router(vc->owner,
             "sVCard_OppObject_ClearAll(), function call StarRec_PAL_MutexWait() failed.");
     } else {
-        __asm__ ("" : : "r" (q));
-        for (;;) {
-            if (StarRec_LL_getLast(q->list, &obj) != 0)
-                obj = (struct OppObject *)r;
-            if (*(struct OppObject *volatile *)&obj == 0)
-                break;
+        if (StarRec_LL_getLast(vc->opp.list, &obj) != 0)
+            obj = 0;
+        while (obj != 0) {
             if (obj->ring != 0)
                 RingBuf_Destroy(&obj->ring);
-            q = &vc->opp;
-            StarRec_LL_removeLast(q->list);
+            StarRec_LL_removeLast(vc->opp.list);
             StarRec_PAL_MemFree(obj);
-            r = 0;
-            obj = (struct OppObject *)r;
+            obj = 0;
+            if (StarRec_LL_getLast(vc->opp.list, &obj) != 0)
+                obj = 0;
         }
         if (StarRec_PAL_MutexSignal(vc->opp.mutex) != 0) {
             ret = 5;

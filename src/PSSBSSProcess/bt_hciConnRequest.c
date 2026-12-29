@@ -22,32 +22,31 @@ void bt_hciConnRequest(unsigned char ev, unsigned char *p)
     if ((p[9] == 0) | (p[9] == 2)) {
         if (bt_scoConnRequest(ev, p) == 1)
             return;
-        goto reject;
+    } else {
+        l = bt_lnkAlloc();
+        if (l != 0) {
+            bt_memcpy(l->addr, p, 6);
+            l->cod = p[6] | p[7] << 8 | p[8] << 16;
+            l->used = 2;
+            bt_glob.f2018[0]++;
+            if (bt_glob.f174 != 0) {
+                bt_glob.req = l;
+                bt_glob.f30 = 20;
+                bt_hciLock();
+                ((struct bt_reg *)bt_glob.f174)->cb(&bt_glob.f30);
+                return;
+            }
+            l->busy = 6;
+            l->f73 = 0;
+            if (bt_glob.f178 == 0)
+                l->acceptRole = l->role = 0;
+            else
+                l->acceptRole = l->role = 1;
+            dl_insertHead(&bt_glob.hq[1], &l->dl);
+            bt_hciKick();
+            return;
+        }
     }
-    l = bt_lnkAlloc();
-    if (l == 0)
-        goto reject;
-    bt_memcpy(l->addr, p, 6);
-    l->cod = p[6] | p[7] << 8 | p[8] << 16;
-    l->used = 2;
-    bt_glob.f2018[0]++;
-    if (bt_glob.f174 != 0) {
-        bt_glob.req = l;
-        bt_glob.f30 = 20;
-        bt_hciLock();
-        ((struct bt_reg *)bt_glob.f174)->cb(&bt_glob.f30);
-        return;
-    }
-    l->busy = 6;
-    l->f73 = 0;
-    if (bt_glob.f178 == 0)
-        l->acceptRole = l->role = 0;
-    else
-        l->acceptRole = l->role = 1;
-    dl_insertHead(&bt_glob.hq[1], &l->dl);
-    bt_hciKick();
-    return;
-reject:
     {
         int v = 13;
         __asm__ ("" : "+r" (v));

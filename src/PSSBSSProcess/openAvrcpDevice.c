@@ -55,29 +55,28 @@ struct avrcp_stream *openAvrcpDevice(struct avrcp *self, struct avrcp_req *req, 
         ;
     if (self->streams[i].active == 1) {
         CDispatcher_SendInfo2Router(self->owner, "WARNING openAvrcpDevice() no free instance available.");
-        goto out;
-    }
-    s = &self->streams[i];
-    addr = *req->addr;
-    len = StarRec_PAL_strlen(addr);
-    s->dest = internStarRec_PAL_calloc(len + 1, 1);
-    if (s->dest == 0) {
-        avrcp_SendError(self, "openAvrcpDevice(): StarRec_PAL_calloc(GCFString) failed.");
-        s = 0;
     } else {
-        StarRec_PAL_strncpy(s->dest, addr, len);
-        config.callback = avrcp_ioCallback;
-        config.stream = s;
-        config.target = target;
-        s->io = _io_open("/dev/bt/avrcpdev/", &config);
-        if (s->io == 0) {
-            avrcp_SendError(self, "openAvrcpDevice(): _io_open() failed.");
-            internStarRec_PAL_free(s->dest);
-            s->dest = 0;
+        s = &self->streams[i];
+        addr = *req->addr;
+        len = StarRec_PAL_strlen(addr);
+        s->dest = internStarRec_PAL_calloc(len + 1, 1);
+        if (s->dest == 0) {
+            avrcp_SendError(self, "openAvrcpDevice(): StarRec_PAL_calloc(GCFString) failed.");
             s = 0;
-        } else
-            s->active = 1;
+        } else {
+            StarRec_PAL_strncpy(s->dest, addr, len);
+            config.callback = avrcp_ioCallback;
+            config.stream = s;
+            config.target = target;
+            s->io = _io_open("/dev/bt/avrcpdev/", &config);
+            if (s->io == 0) {
+                avrcp_SendError(self, "openAvrcpDevice(): _io_open() failed.");
+                internStarRec_PAL_free(s->dest);
+                s->dest = 0;
+                s = 0;
+            } else
+                s->active = 1;
+        }
     }
-out:
     return s;
 }

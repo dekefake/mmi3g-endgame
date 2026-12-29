@@ -29,11 +29,10 @@ int SysCallMgr_InitSysCallRespData(struct SysCallResp *r, const char *router, co
 int SysCallMgr_Send(void *mgr, struct SysCallResp *r, int timeout) __asm__("SysCallMgr_Send");
 int sDCtrl_SendData_callDataComposeFunc(void *gcf, void *req) __asm__("FUN_080b5d9c");
 int sDCtrl_SendData_respDataDecompFunc(void *gcf, void *resp) __asm__("FUN_080b5dd0");
-int DCtrl_SendData_Call(struct DCtrl *d, void *pFeatureValue, char **pResult) __asm__("FUN_080b5c9c");
+int DCtrl_SendData_Call(struct DCtrl *const d, void *pFeatureValue, char **pResult) __asm__("FUN_080b5c9c");
 
-int DCtrl_SendData_Call(struct DCtrl *d, void *pFV, char **pResult)
+int DCtrl_SendData_Call(struct DCtrl *const d, void *pFeatureValue, char **pResult)
 {
-    register void *pFeatureValue asm("r9") = pFV;
     int ret = 0;
     struct SendData_req req;
     struct SysCallResp sc;
@@ -68,6 +67,5 @@ int DCtrl_SendData_Call(struct DCtrl *d, void *pFV, char **pResult)
                 *pResult = resp.p;
         }
     }
-    asm ("" : "+r" (ret) : "r" (d));
     return ret;
 }

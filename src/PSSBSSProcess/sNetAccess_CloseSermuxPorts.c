@@ -32,12 +32,11 @@ void sNetAccess_CloseSermuxPorts(struct NetAccess *n, int wait) __asm__("FUN_081
 
 void sNetAccess_CloseSermuxPorts(struct NetAccess *n, int wait)
 {
-    register int zero asm ("r8") = 0;
-    int written = zero;
+    int count = 0;
+    int written = count;
     struct Sermux *sm = &n->sermux;
     unsigned char frame[8] = { 0xf9, 3, 0xef, 5, 0xc3, 1, 0, 0xf9 };
     int state;
-    int count;
 
     if (n->nports != 0) {
         if (wait == 1) {
