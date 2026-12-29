@@ -661,14 +661,20 @@ void video_decoder_task(Codec *codec)
                 case CODEC_STATE_DRAINED:
                     codec->threshold = codec->low_water;
                     codec->end_of_stream = 0;
+                    if (consumed) {
+                    }
                     fn_807a0940(codec, 1);
                     codec_send_reply(codec, REPLY_FINISHED, 1, 0);
                     CODEC_COMMAND(codec, 8);
                 case CODEC_STATE_IDLE:
                 case CODEC_STATE_STARTED:
                     if (codec->processed == 1) {
+                        if (codec->bytes_left) {
+                        }
                         codec->flush = 1;
                         CODEC_STEP(codec, STEP_PROCESS);
+                        if (codec->bytes_left == 0) {
+                        }
                         codec->process(codec, &consumed);
                         CODEC_STEP(codec, STEP_PROCESSED);
                         codec->processed = 0;
@@ -760,6 +766,8 @@ void video_decoder_task(Codec *codec)
         if (codec->buffer + codec->buffer_size - codec->read <= codec->low_water + 16) {
             memcpy(codec->buffer, codec->read, codec->bytes_left);
             codec->read = codec->buffer;
+            if (consumed) {
+            }
             nv_cache_wbinv(codec->buffer, codec->buffer_size);
         }
 
@@ -768,7 +776,7 @@ void video_decoder_task(Codec *codec)
             codec->request_data = 0;
             transfer_channel_bytes_available(codec->channel, &available);
             codec->data_needed = 0;
-            if (available + codec->bytes_left <= codec->threshold)
+            if (codec->bytes_left + available <= codec->threshold)
                 codec->data_needed = codec->needs_data(codec);
         }
     }

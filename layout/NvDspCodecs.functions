@@ -65,15 +65,7 @@
 8077d874 968 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_process
 8077e1dc 1764 src/NvDspCodecs/dtcp/dtcp_task.c .gap=_dtcp_task
 8077f940 46f0 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text
-80784040 d28 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_audio_decoder_task
-80784d68 81c src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_codec_fetch_bitstream
-80785584 6c src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_fn_80785584
-807855f0 114 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_codec_stream_reset
-80785704 120 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_audio_decoder_flush
-80785824 328 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_audio_encoder_collect_input
-80785b4c 990 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_audio_encoder_task
-807864dc 9e8 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text=_codec_output_audio
-80786ec4 fdc src/NvDspCodecs/monitor/NvModule_CodecTasks.c .gap=_video_decoder_task
+80784040 3e58 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text
 80787ea0 3b34 src/NvDspCodecs/sbc/sbc.c .text
 8078b9e0 3638 src/NvDspCodecs/transfer/NvTransferSchedulerChannel.c .text
 80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
