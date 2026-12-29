@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: strncpy=0x0804b1ac __movstrSI12_i4=0x0804d180 */
 #include "xacEndian.h"
 #include "xacTrace.h"

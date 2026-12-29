@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZTV10CValueBase=0x09a31388 _ZN9T0913f994C1Ev=0x0913f994 _ZN9T0913b1a4C1Ev=0x0913b1a4 _ZN9S0914105cC1ERKS_=0x0914105c _ZN9S0913c810C1ERKS_=0x0913c810 */
 
 struct CValueBase {

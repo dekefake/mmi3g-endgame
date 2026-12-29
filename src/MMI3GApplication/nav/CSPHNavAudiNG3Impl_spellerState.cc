@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CLocationC1Ev=0x08343ed8 _ZN9CLocationC1ERKS_=0x08343194 _ZN9CLocationD1Ev=0x080ff20c _ZN18CNavStateContainerC1Ev=0x0807dd08 _ZN18CNavStateContainerC1ERKS_=0x0807d454 _ZN18CNavStateContainerD1Ev=0x0807d524 _ZN20CNavStateTextEncoderC1Ev=0x085cea44 _ZN20CNavStateTextEncoderD1Ev=0x085cea5c _ZN14CNavStateBytesC1Ev=0x0870920c _ZN14CNavStateBytesD1Ev=0x087091f4 */
 #include "CSPHNavAudiNG3Impl.h"
 #include "CNavStateContainer.h"

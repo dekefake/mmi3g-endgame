@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CPhoneViewManagerC1Eiiiii=0x08761474 _ZTV17CPhoneViewManager=0x095e45a8 _ZN21CPhoneViewManagerBaseC2Eiiiii=0x0808fc4c _ZN11CPhoneView1C1Ev=0x0875d548 _ZN11CPhoneView2C1Ev=0x0875d72c _ZN11CPhoneView3C1Ev=0x0875da74 _ZN11CPhoneView4C1Ev=0x0875df10 _ZN11CPhoneView5C1Ev=0x0875e0f8 _ZN11CPhoneView6C1Ev=0x0875e48c _ZN11CPhoneView7C1Ev=0x0875e76c _ZN11CPhoneView8C1Ev=0x0875e9dc _ZN11CPhoneView9C1Ev=0x0875ebb0 _ZN12CPhoneView10C1Ev=0x0875eebc _ZN12CPhoneView11C1Ev=0x0875f2fc _ZN12CPhoneView12C1Ev=0x0875f760 _ZN12CPhoneView13C1Ev=0x0875f9a4 _ZN12CPhoneView14C1Ev=0x0875fdf8 _ZN12CPhoneView15C1Ev=0x087600d0 _ZN12CPhoneView16C1Ev=0x087605f8 _ZN12CPhoneView17C1Ev=0x08760b04 _ZN12CPhoneView18C1Ev=0x08760cfc _ZN12CPhoneView19C1Ev=0x08761014 */
 
 class CPhoneView1 {

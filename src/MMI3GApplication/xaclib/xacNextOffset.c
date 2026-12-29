@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-rerun-cse-after-loop -fno-cse-follow-jumps -fno-cse-skip-blocks -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-rerun-cse-after-loop -fno-cse-follow-jumps -fno-cse-skip-blocks */
 
 #include "xacVectors.h"
 

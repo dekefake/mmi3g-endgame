@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CASWDLFileCopyC1ERiS0_S0_=0x0864d49c _ZN17CSwdlStringVectorD1Ev=0x0860caa4 _ZN18CAGetFFSDataTargetC1Ev=0x086e6200 _ZN18CAGetFFSDataTargetD1Ev=0x086e6554 _ZN18CASWDLFileCopyInfoC1Ev=0x08640b4c _ZN18CASWDLFileCopyInfoD1Ev=0x0861fbf0 _ZN24CASWDLFileCopyInfoVectorC1Ev=0x08640d80 _ZN24CASWDLFileCopyInfoVectorD1Ev=0x08640ccc _ZN7CHBListI9CHBStringE5clearEv=0x0806e1c4 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _Znwj=0x0807e738 */
 #include "CASWDLFileCopyManager.h"
 #include "CASWDLFileCopyEvent.h"

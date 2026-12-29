@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV20CRemoteAccessDevImpl=0x095dde78 _ZN24CRemoteAccessDevImplBaseD2Ev=0x080753b4 _ZN26CRemoteAccessDevImplBase20D2Ev=0x08c55ed0 _ZN27CRemoteAccessDevImplBase128D2Ev=0x08182f1c _ZN27CRemoteAccessDevImplBase144D2Ev=0x080b43a4 _ZN18CRemoteAccessQueueD1Ev=0x0874386c _ZN20CRemoteAccessDevImplD0Ev=0x08742f00 _ZN20CRemoteAccessDevImplD1Ev=0x08743014 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 
 struct CHBTraceInfo;

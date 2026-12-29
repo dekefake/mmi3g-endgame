@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CSGMmeDVDStubC1Ev=0x08457790 _ZTV13CSGMmeDVDStub=0x0951c55c _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN12CDvdLanguageC1Ev=0x083f2cd0 _ZN12CDvdPositionC1Ev=0x084572a8 _ZN15CDvdAudioStreamC1Ev=0x08457418 _ZN18CDvdSubtitleStreamC1Ev=0x08457438 */
 #pragma interface
 

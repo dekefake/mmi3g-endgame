@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-optimize-sibling-calls -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znaj=0x0807e760 _ZTV14CNavTrailPoint=0x09868ae0 _ZN14CNavTrailPointC1Ev=0x08e310a8 _ZTV14CNavListColumn=0x09869e74 _ZN14CNavListColumnC1Ev=0x08e3b674 _ZN7CHBListI14CNavTrailPointEC1ERKS1_=0x081df798 _ZN7CHBListI14CNavListColumnEC1ERKS1_=0x081d89b8 _Z10hbListCopyI14CNavTrailPointEvPT_PKS1_i=0x081df71c _Z10hbListCopyI14CNavListColumnEvPT_PKS1_i=0x081d8954 */
 #pragma interface
 

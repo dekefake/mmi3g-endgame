@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fcheck-new -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CCarServicePresCtrlC1Ev=0x08874414 _ZTV19CCarServicePresCtrl=0x0967c628 _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CCarPresCtrlC2Ev=0x08075388 _ZN15CCarServiceBaseC2Ev=0x09160b68 _ZN19CSPHOnOffClientBaseC2EPKc=0x0871d7c4 _ZN20CPersistenceListenerC2Ev=0x0871a370 _ZN17CCarModelListenerC2Ev=0x080b44a4 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN17CCarSpeedListenerC2Ev=0x087087dc _ZN16CCarServiceStateC2Ev=0x091b780c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #pragma interface
 #include "CHBTrace.h"

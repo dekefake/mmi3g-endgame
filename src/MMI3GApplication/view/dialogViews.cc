@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CDialog276C1Ev=0x08757698 _ZTV10CDialog276=0x095e2944 _ZN11CDialogBaseC2Ev=0x08098884 _ZN8CDialog2C1Ev=0x0875da74 _ZTV8CDialog2=0x095e3cf0 _ZN8CDialog3C1Ev=0x0875e0f8 _ZTV8CDialog3=0x095e3de0 _ZN8CDialog4C1Ev=0x0875e48c _ZTV8CDialog4=0x095e3e58 _ZN8CDialog5C1Ev=0x0875e76c _ZTV8CDialog5=0x095e3ed0 _ZN9CDialog16C1Ev=0x0875f9a4 _ZTV9CDialog16=0x095e4220 _ZN8CDialog1C1Ev=0x0875fdf8 _ZTV8CDialog1=0x095e4298 _ZN9CDialog48C1Ev=0x08760cfc _ZTV9CDialog48=0x095e44b8 _ZN9CHBStringD1Ev=0x08077774 _ZN9CTextItemC1Ev=0x0809b87c _ZN10CStateListC1EiPK10CStateInfo=0x0809ca50 _ZN12CCommandListC1EiPK10CStateInfo=0x0809cc98 _ZN11CInputFieldC1ERK9CHBStringiiPFvvEii=0x08c57028 */
 
 #include "CHBString.h"

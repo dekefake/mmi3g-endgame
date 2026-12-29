@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CSwdlTimerC1EP17CSwdlTimerHandlerRK9CHBString=0x086ed008 _ZN12CASWDLTestMDC1Ev=0x08636664 _ZN17CSwdlStringVectorC1Eii=0x0860f394 _ZN17CSwdlTimerHandlerC2Ev=0x0808581c _ZN18CSGOnOffClientBaseC2EPv=0x08769b10 _ZN24CSPSwdlDevCtrlClientBaseC2EPv=0x086c070c _ZN26CSGMediaDetectorClientBaseC2EPv=0x08fb6ff0 _ZN7CHBListI11CSwdlMediumEC1Ev=0x083d0758 _ZN7CHBListI9CHBStringEC1Ev=0x080642b0 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZTV12CASWDLTestMD=0x095ae620 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CASWDLTestMD.h"

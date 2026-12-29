@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CVideoFocusStateC1Ev=0x084334ac _ZN15CVideoClientIdsC1Ev=0x08085636 _ZN10CVideoRectD1Ev=0x0842f0da _ZN19CVideoWatchdogTableD1Ev=0x08431658 _ZN16CVideoConnectionC1EP17CVideoPersistencyRK18CVideoConnectionId=0x08434f2c */
 #include "CVideoConnection.h"
 

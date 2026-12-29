@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/xaclib */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -Isrc/MMI3GApplication/xaclib */
 
 #include "xacTrace.h"
 

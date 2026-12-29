@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZNK7CHBListI15CSwdlLameClientEixEi=0x0860eaf8 _ZNK7CHBListI9CHBStringEixEi=0x0806c590 _ZNK7CHBListIcEixEi=0x0832be04 _ZNK7CHBListIhEixEi=0x08085ec0 _ZNK7CHBListIiEixEi=0x080a0610 */
 #include "CSPHSwdlSelectionStubDebug.h"
 

@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-optimize-sibling-calls -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 /* asmtree-syms: _ZN8CHBProxyC2EiiiPKvPvS2_=0x080936c8 _ZN9C0906b7f8C1Eii=0x0906b7f8 _ZTV9C0906b7f8=0x0998bc08 _ZTV9V0906b7f8=0x09a31388 _ZN9T0906b7f8C1Ev=0x085ad950 */
 
 struct CHBProxy {

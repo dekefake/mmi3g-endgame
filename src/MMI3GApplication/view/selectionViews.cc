@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CSelection263C1Ev=0x08758538 _ZTV13CSelection263=0x095e2ab0 _ZN14CSelectionBaseC2Ev=0x08c7231c _ZN13CSelection279C1Ev=0x0875873c _ZTV13CSelection279=0x095e2a34 _ZN10CEntry1249C1Ev=0x0875a9f0 _ZTV10CEntry1249=0x095e32a8 _ZN10CEntryBaseC2Ev=0x08758df0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CItemListC1Ev=0x08098974 _ZN10CStateListC1EiPK10CStateInfo=0x0809ca50 _ZN11CInputFieldC1ERK9CHBStringiiPFvvEii=0x08c57028 */
 
 #include "CHBString.h"
