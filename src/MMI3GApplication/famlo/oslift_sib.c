@@ -1,15 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-strict-aliasing -fno-rerun-cse-after-loop */
 #define F(p, o, t) (*(t *)((char *)(p) + (o)))
-extern char d_09423988[];
-extern char d_09423b38[];
 extern char s_09426138[];
-int FUN_0807e414();
 int FUN_081225f8();
 int FUN_08d2b620();
 int FUN_08d2bc10();
 int FUN_08d2bda0();
 int FUN_08e8ba78();
-void FUN_08235cfc_v() __asm__("FUN_08235cfc");
 void FUN_0823777c_v() __asm__("FUN_0823777c");
 void FUN_08d2bc6c_v() __asm__("FUN_08d2bc6c");
 
@@ -50,18 +46,6 @@ void f_08123018(void *a0, void *a1)
     return;
 L2:
     ;
-}
-
-int f_0822a7b8(void *a0) __asm__("FUN_0822a7b8");
-int f_0822a7b8(void *a0)
-{
-    F(a0, 0, int) = (int)d_09423988;
-    if (!(F(a0, 6464, int) > 0))
-        goto L2;
-    FUN_08235cfc_v((int)d_09423b38, 88);
-L2:
-    F(a0, 900, int) = 0;
-    return FUN_0807e414(a0);
 }
 
 void f_0823792c(void *a0) __asm__("FUN_0823792c");
