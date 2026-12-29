@@ -286,9 +286,8 @@ int most_unpack_frames(Format *format, unsigned char *frames, short *samples, in
         for (i = 0; i < 512; i++) {
             short left = ((short *)frames)[i * 16 + 11];
             short right = ((short *)frames)[i * 16 + 10];
-            samples[0] = left;
-            samples[1] = right;
-            samples += 2;
+            samples[i * 2] = left;
+            samples[i * 2 + 1] = right;
         }
         format->channels = 5;
         break;
