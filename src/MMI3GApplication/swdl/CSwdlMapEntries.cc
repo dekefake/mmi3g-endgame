@@ -1,0 +1,73 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN11CHBMapEntryIiP10CSwdlItem2EaSERKS2_=0x0865bd6c _ZN11CHBMapEntryIiP16CSwdlInflateDataEaSERKS2_=0x0865beee _ZN11CHBMapEntryIiP17CSwdlInflateData2EaSERKS2_=0x0865bf0a _ZN11CHBMapEntryIiP17CSwdlInflateData3EaSERKS2_=0x0865bf26 _ZN11CHBMapEntryIiP17CSwdlInflateData4EaSERKS2_=0x0865bf42 _ZN11CHBMapEntryIiP17CSwdlInflateData5EaSERKS2_=0x0865bf5e _ZN11CHBMapEntryIiP17CSwdlInflateData6EaSERKS2_=0x0865bf7a _ZN11CHBMapEntryIiP17CSwdlInflateData7EaSERKS2_=0x0865bf96 _ZN11CHBMapEntryIiP17CSwdlInflateData8EaSERKS2_=0x0865bfb2 _ZN11CHBMapEntryIiP17CSwdlInflateData9EaSERKS2_=0x0865bff2 _ZN11CHBMapEntryIiP19CASWDLManagerStatesEaSERKS2_=0x086cc636 _ZN11CHBMapEntryIiP7CSwdlIdEaSERKS2_=0x0866c97c _ZN11CHBMapEntryIiP9CSwdlItemEaSERKS2_=0x0865bd2c _ZNK11CHBMapOrderIiP10CSwdlInt10EclERKiS4_=0x0865f16c _ZNK11CHBMapOrderIiP19CASWDLManagerStatesEclERKiS4_=0x086ccae8 _ZNK11CHBMapOrderIiP20CASWDLCurrentDevicesEclERKiS4_=0x0865e7d4 _ZNK11CHBMapOrderIiP21CASWDLCurrentDevices2EclERKiS4_=0x0865e868 _ZNK11CHBMapOrderIiP21CASWDLCurrentDevices3EclERKiS4_=0x0865e8f8 _ZNK11CHBMapOrderIiP21CASWDLCurrentDevices4EclERKiS4_=0x0865e988 _ZNK11CHBMapOrderIiP21CASWDLCurrentDevices5EclERKiS4_=0x0865ea18 _ZNK11CHBMapOrderIiP21CASWDLCurrentDevices6EclERKiS4_=0x0865eaa8 _ZNK11CHBMapOrderIiP21CASWDLCurrentDevices7EclERKiS4_=0x0865eb38 _ZNK11CHBMapOrderIiP21CASWDLCurrentDevices8EclERKiS4_=0x0865ebc8 _ZNK11CHBMapOrderIiP23CASWDLProcessTimerEventEclERKiS4_=0x086a1d10 _ZNK11CHBMapOrderIiP8CSwdlIntEclERKiS4_=0x0865ec58 _ZNK11CHBMapOrderIiP9CSwdlCodeEclERKiS4_=0x0866e020 _ZNK11CHBMapOrderIiP9CSwdlInt2EclERKiS4_=0x0865ece8 _ZNK11CHBMapOrderIiP9CSwdlInt3EclERKiS4_=0x0865ed78 _ZNK11CHBMapOrderIiP9CSwdlInt4EclERKiS4_=0x0865ee08 _ZNK11CHBMapOrderIiP9CSwdlInt5EclERKiS4_=0x0865ee98 _ZNK11CHBMapOrderIiP9CSwdlInt6EclERKiS4_=0x0865ef28 _ZNK11CHBMapOrderIiP9CSwdlInt7EclERKiS4_=0x0865efb8 _ZNK11CHBMapOrderIiP9CSwdlInt8EclERKiS4_=0x0865f048 _ZNK11CHBMapOrderIiP9CSwdlInt9EclERKiS4_=0x0865f0d8 */
+#include "CHBSortedList.h"
+#include "CHBMapOrder.h"
+
+class CASWDLCurrentDevices;
+class CASWDLCurrentDevices2;
+class CASWDLCurrentDevices3;
+class CASWDLCurrentDevices4;
+class CASWDLCurrentDevices5;
+class CASWDLCurrentDevices6;
+class CASWDLCurrentDevices7;
+class CASWDLCurrentDevices8;
+class CASWDLManagerStates;
+class CASWDLProcessTimerEvent;
+class CSwdlCode;
+class CSwdlId;
+class CSwdlInflateData;
+class CSwdlInflateData2;
+class CSwdlInflateData3;
+class CSwdlInflateData4;
+class CSwdlInflateData5;
+class CSwdlInflateData6;
+class CSwdlInflateData7;
+class CSwdlInflateData8;
+class CSwdlInflateData9;
+class CSwdlInt;
+class CSwdlInt10;
+class CSwdlInt2;
+class CSwdlInt3;
+class CSwdlInt4;
+class CSwdlInt5;
+class CSwdlInt6;
+class CSwdlInt7;
+class CSwdlInt8;
+class CSwdlInt9;
+class CSwdlItem;
+class CSwdlItem2;
+
+template CHBMapEntry<int, CSwdlItem *> &CHBMapEntry<int, CSwdlItem *>::operator=(const CHBMapEntry<int, CSwdlItem *> &);
+template CHBMapEntry<int, CSwdlItem2 *> &CHBMapEntry<int, CSwdlItem2 *>::operator=(const CHBMapEntry<int, CSwdlItem2 *> &);
+template CHBMapEntry<int, CSwdlInflateData *> &CHBMapEntry<int, CSwdlInflateData *>::operator=(const CHBMapEntry<int, CSwdlInflateData *> &);
+template CHBMapEntry<int, CSwdlInflateData2 *> &CHBMapEntry<int, CSwdlInflateData2 *>::operator=(const CHBMapEntry<int, CSwdlInflateData2 *> &);
+template CHBMapEntry<int, CSwdlInflateData3 *> &CHBMapEntry<int, CSwdlInflateData3 *>::operator=(const CHBMapEntry<int, CSwdlInflateData3 *> &);
+template CHBMapEntry<int, CSwdlInflateData4 *> &CHBMapEntry<int, CSwdlInflateData4 *>::operator=(const CHBMapEntry<int, CSwdlInflateData4 *> &);
+template CHBMapEntry<int, CSwdlInflateData5 *> &CHBMapEntry<int, CSwdlInflateData5 *>::operator=(const CHBMapEntry<int, CSwdlInflateData5 *> &);
+template CHBMapEntry<int, CSwdlInflateData6 *> &CHBMapEntry<int, CSwdlInflateData6 *>::operator=(const CHBMapEntry<int, CSwdlInflateData6 *> &);
+template CHBMapEntry<int, CSwdlInflateData7 *> &CHBMapEntry<int, CSwdlInflateData7 *>::operator=(const CHBMapEntry<int, CSwdlInflateData7 *> &);
+template CHBMapEntry<int, CSwdlInflateData8 *> &CHBMapEntry<int, CSwdlInflateData8 *>::operator=(const CHBMapEntry<int, CSwdlInflateData8 *> &);
+template CHBMapEntry<int, CSwdlInflateData9 *> &CHBMapEntry<int, CSwdlInflateData9 *>::operator=(const CHBMapEntry<int, CSwdlInflateData9 *> &);
+template int CHBMapOrder<int, CASWDLCurrentDevices *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CASWDLCurrentDevices2 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CASWDLCurrentDevices3 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CASWDLCurrentDevices4 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CASWDLCurrentDevices5 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CASWDLCurrentDevices6 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CASWDLCurrentDevices7 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CASWDLCurrentDevices8 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CSwdlInt *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CSwdlInt2 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CSwdlInt3 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CSwdlInt4 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CSwdlInt5 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CSwdlInt6 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CSwdlInt7 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CSwdlInt8 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CSwdlInt9 *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CSwdlInt10 *>::operator()(const int &, const int &) const;
+template CHBMapEntry<int, CSwdlId *> &CHBMapEntry<int, CSwdlId *>::operator=(const CHBMapEntry<int, CSwdlId *> &);
+template int CHBMapOrder<int, CSwdlCode *>::operator()(const int &, const int &) const;
+template int CHBMapOrder<int, CASWDLProcessTimerEvent *>::operator()(const int &, const int &) const;
+template CHBMapEntry<int, CASWDLManagerStates *> &CHBMapEntry<int, CASWDLManagerStates *>::operator=(const CHBMapEntry<int, CASWDLManagerStates *> &);
+template int CHBMapOrder<int, CASWDLManagerStates *>::operator()(const int &, const int &) const;
