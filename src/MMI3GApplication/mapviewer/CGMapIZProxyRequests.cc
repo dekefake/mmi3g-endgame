@@ -1,64 +1,65 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16SGMapIZArgument1aSERKS_=0x08340234 _ZN12CGMapIZProxy10newRequestEi=0x08d25c74 _ZN12CGMapIZProxy8request3Ev=0x08d25d08 _ZN12CGMapIZProxy8request4ERK16SGMapIZArgument1=0x08d25d30 _ZN12CGMapIZProxy8request8EPKvi=0x08d25dec */
+/* asmtree-syms: _ZN16SGGlobePixelRectaSERKS_=0x080bbd40 _ZN12CGMapIZProxy10newRequestEi=0x08d26e70 _ZN12CGMapIZProxy8request4Ev=0x08d26f00 _ZN12CGMapIZProxy9request11EPKvi=0x08d26fcc _ZN12CGMapIZProxy8request1ERK16SGGlobePixelRect=0x08d270d8 */
 #include "CHBRequestProxy.h"
 
-class SGMapIZArgument1 {
+class SGGlobePixelRect {
 public:
-    SGMapIZArgument1 &operator=(const SGMapIZArgument1 &other);
+    SGGlobePixelRect &operator=(const SGGlobePixelRect &other);
 
 private:
     int m_0;
 };
 
-struct SGMapIZParams4 {
-    int m_0[7];
-    SGMapIZArgument1 m_28;
+struct SGMapIZParams11 {
+    int m_0[6];
+    int m_24;
 
-    void set28(const SGMapIZArgument1 &value) { m_28 = value; }
+    void set24(const int &value) { m_24 = value; }
 };
 
-struct SGMapIZRequest4 : public CHBRequestMessage {
-    SGMapIZParams4 m_data;
+struct SGMapIZRequest11 : public CHBRequestMessage {
+    SGMapIZParams11 m_data;
 };
 
-struct SGMapIZParams8 {
-    int m_0;
+struct SGMapIZParams1 {
+    int m_0[2];
+    SGGlobePixelRect m_8;
 
-    void set0(const int &value) { m_0 = value; }
+    void set8(const SGGlobePixelRect &value) { m_8 = value; }
 };
 
-struct SGMapIZRequest8 : public CHBRequestMessage {
-    SGMapIZParams8 m_data;
+struct SGMapIZRequest1 : public CHBRequestMessage {
+    SGMapIZParams1 m_data;
 };
 
 class CGMapIZProxy : public CHBRequestProxy {
 public:
-    void request3();
-    void request4(const SGMapIZArgument1 &value);
-    int request8(const void *owner, int value);
+    void request4();
+    int request11(const void *owner, int value);
+    void request1(const SGGlobePixelRect &value);
 
 private:
     CHBRequestMessage *newRequest(int kind);
 };
 
-void CGMapIZProxy::request3()
+void CGMapIZProxy::request4()
 {
-    post(newRequest(3));
+    post(newRequest(4));
 }
 
-void CGMapIZProxy::request4(const SGMapIZArgument1 &value)
+int CGMapIZProxy::request11(const void *owner, int value)
 {
-    SGMapIZRequest4 *request = static_cast<SGMapIZRequest4 *>(newRequest(4));
-    request->m_data.set28(value);
-    post(request);
-}
-
-int CGMapIZProxy::request8(const void *owner, int value)
-{
-    attach(0x80000000, ++m_sequence, owner);
-    SGMapIZRequest8 *request = static_cast<SGMapIZRequest8 *>(newRequest(8));
-    request->m_data.set0(value);
+    attach(0x80000003, ++m_sequence, owner);
+    SGMapIZRequest11 *request = static_cast<SGMapIZRequest11 *>(newRequest(11));
+    request->m_data.set24(value);
     request->m_sequence = m_sequence;
     post(request);
     return m_sequence;
+}
+
+void CGMapIZProxy::request1(const SGGlobePixelRect &value)
+{
+    SGMapIZRequest1 *request = static_cast<SGMapIZRequest1 *>(newRequest(1));
+    request->m_data.set8(value);
+    post(request);
 }

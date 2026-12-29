@@ -1,0 +1,24 @@
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN18CSGMmeExploreProxy8getProxyEPKc=0x08454168 _ZN18CSGMmeExploreProxy11s_interfaceE=0x0951c1c8 _ZN18CSGMmeExploreProxy6createEPKcRK10CHBChannel=0x0845463c _ZN18CSGMmeExploreProxy7releaseEv=0x08454194 */
+#include "CHBProxyBase.h"
+
+class CSGMmeExploreProxy : public CHBProxyBase {
+public:
+    CSGMmeExploreProxy(const char *key, const CHBChannel &channel);
+    static CSGMmeExploreProxy *getProxy(const char *name);
+    void release();
+
+private:
+    static const char s_interface[];
+    static CHBProxyBase *create(const char *key, const CHBChannel &channel);
+};
+
+CSGMmeExploreProxy *CSGMmeExploreProxy::getProxy(const char *name)
+{
+    return static_cast<CSGMmeExploreProxy *>(hbGetProxy(s_interface, name, create, 1, 1));
+}
+
+void CSGMmeExploreProxy::release()
+{
+    CHBProxyBase::release(0, 0);
+}

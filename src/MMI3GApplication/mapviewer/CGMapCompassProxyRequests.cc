@@ -1,56 +1,34 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN21SGMapCompassArgument1aSERKS_=0x08d31550 _ZN17CGMapCompassProxy10newRequestEi=0x08d2238c _ZN17CGMapCompassProxy8request1Ei=0x08d223dc _ZN17CGMapCompassProxy8request3ERK21SGMapCompassArgument1=0x08d2247c */
+/* asmtree-syms: _ZN17CGMapCompassProxy10newRequestEi=0x08d22dd8 _ZN17CGMapCompassProxy8request0Ei=0x08d22e28 _ZN17CGMapCompassProxy8request2Ev=0x08d22e9c */
 #include "CHBRequestProxy.h"
 
-class SGMapCompassArgument1 {
-public:
-    SGMapCompassArgument1 &operator=(const SGMapCompassArgument1 &other);
-
-private:
+struct SGMapCompassParams0 {
     int m_0;
+
+    void set0(const int &value) { m_0 = value; }
 };
 
-struct SGMapCompassParams1 {
-    int m_0[4];
-    int m_16;
-
-    void set16(const int &value) { m_16 = value; }
-};
-
-struct SGMapCompassRequest1 : public CHBRequestMessage {
-    SGMapCompassParams1 m_data;
-};
-
-struct SGMapCompassParams3 {
-    int m_0[9];
-    SGMapCompassArgument1 m_36;
-
-    void set36(const SGMapCompassArgument1 &value) { m_36 = value; }
-};
-
-struct SGMapCompassRequest3 : public CHBRequestMessage {
-    SGMapCompassParams3 m_data;
+struct SGMapCompassRequest0 : public CHBRequestMessage {
+    SGMapCompassParams0 m_data;
 };
 
 class CGMapCompassProxy : public CHBRequestProxy {
 public:
-    void request1(int value);
-    void request3(const SGMapCompassArgument1 &value);
+    void request0(int value);
+    void request2();
 
 private:
     CHBRequestMessage *newRequest(int kind);
 };
 
-void CGMapCompassProxy::request1(int value)
+void CGMapCompassProxy::request0(int value)
 {
-    SGMapCompassRequest1 *request = static_cast<SGMapCompassRequest1 *>(newRequest(1));
-    request->m_data.set16(value);
+    SGMapCompassRequest0 *request = static_cast<SGMapCompassRequest0 *>(newRequest(0));
+    request->m_data.set0(value);
     post(request);
 }
 
-void CGMapCompassProxy::request3(const SGMapCompassArgument1 &value)
+void CGMapCompassProxy::request2()
 {
-    SGMapCompassRequest3 *request = static_cast<SGMapCompassRequest3 *>(newRequest(3));
-    request->m_data.set36(value);
-    post(request);
+    post(newRequest(2));
 }
