@@ -4,8 +4,8 @@ orig = "ifs-root_41/mnt/ifs-root/usr/lib/libthirdparty_qdb_icu_3_5.so"
 FLAGS = ("-nostdinc -I$QNX_INCLUDE -D__QNX__ -D__QNXNTO__ -D__unix__ -D__unix -D__ELF__ -D__SH__ -D__SH4__ -D__sh__ "
          "-D__LITTLEENDIAN__ -D__EXT_QNX -D__EXT_POSIX1_198808 -D__EXT_POSIX1_199009 -D__EXT_POSIX1_199309 "
          "-D__EXT_POSIX1_199506 -D__EXT_POSIX1_200112 -D__EXT_POSIX2 -D__EXT_XOPEN_EX -O2 -fPIC "
-         "-fno-omit-frame-pointer -fno-builtin-strlen -fno-unit-at-a-time -falign-functions=1 -falign-jumps=1 "
-         "-falign-loops=1 -falign-labels=1 -fno-regmove -frename-registers -fno-gcse -fno-rerun-cse-after-loop "
+         "-fno-builtin-strlen -fno-unit-at-a-time -falign-functions=1 -falign-jumps=1 "
+         "-fno-regmove -frename-registers -fno-gcse -fno-rerun-cse-after-loop "
          "-fno-strict-aliasing")
 CXX = "-x c++ -fno-exceptions -fno-rtti " + FLAGS + " -fno-if-conversion2"
 

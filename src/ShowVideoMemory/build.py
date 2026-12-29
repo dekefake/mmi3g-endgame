@@ -10,7 +10,7 @@ def build(b):
     libgcc = b.archive("libgcc.a", *(b.lib1func(name, "sh4", strip=True, abs=True)
                                      for name in ("movstr_i4", "udivsi3_i4", "set_fpscr")))
     libc = b.stub("libc.so.2", "sdk1.sizes")
-    unit = b.cc("ShowVideoMemory.c", "-O -fno-omit-frame-pointer -fno-delayed-branch -Isrc/libgf", "sh4",
+    unit = b.cc("ShowVideoMemory.c", "-O -fno-delayed-branch -Isrc/libgf", "sh4",
                 headers="none", objcopy=b.ABS)
     libgf = [b.cc("src/libgf/%s.c" % name, "-O -fno-delayed-branch -fno-function-cse", "sh4", headers="none",
                   asflags="--no-pad-sections", gcc="nto2.95", objcopy=b.ABS) for name in LIBGF]

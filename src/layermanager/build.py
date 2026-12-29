@@ -9,7 +9,7 @@ UNITS = """
     blendbgra8888 blendargb8888 blendrgba5551 blendargb8888alpha snapshot displaysnapshot
     imageformat synchronizer surfacecache hblog globals
 """.split()
-FLAGS = ("-Os -fno-omit-frame-pointer -fno-strict-aliasing -fno-unit-at-a-time -fno-crossjumping "
+FLAGS = ("-Os -fno-strict-aliasing -fno-unit-at-a-time -fno-crossjumping "
          "-fno-rerun-cse-after-loop -ffunction-sections -fdata-sections")
 
 
