@@ -128,7 +128,6 @@ static int readAreaNames(const SXacFormat *format, int isById, unsigned id, int 
                     goto found;
             }
         }
-        __asm__("" : "+g"(nameBits));
         length = length - size * count - 8;
         data += size * count + 8;
     }

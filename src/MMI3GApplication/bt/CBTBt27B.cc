@@ -47,8 +47,7 @@ void CBthsPhonebook27B::f0883717c(const unsigned *a)
     char *proxy = ((Link27B *)((char *)m_hmi + 0x114))->listener;
     if (proxy)
         (*(int (**)(char *, int, int, int))(*(char **)proxy + 0x1b0))(proxy, 0, c->count, 1);
-    __asm__("" ::: "memory");
-    proxy = ((Link27B *)((char *)m_hmi + 0x114))->listener;
-    if (proxy)
-        (*(int (**)(char *, int, int, int, unsigned, int))(*(char **)proxy + 0x1b8))(proxy, 0, c->count, 1, c->val, 20);
+    char *listener = ((Link27B *)((char *)m_hmi + 0x114))->listener;
+    if (listener)
+        (*(int (**)(char *, int, int, int, unsigned, int))(*(char **)listener + 0x1b8))(listener, 0, c->count, 1, c->val, 20);
 }

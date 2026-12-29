@@ -41,9 +41,7 @@ void h089c6588(char *self, int *a)
     if (ok != 1)
         EMIT(l4)
     else {
-        register int sel __asm__("r6") = *a;
-        __asm__("" : "+r"(sel));
-        switch (sel) {
+        switch (*a) {
     case 0:
         k = 0;
         break;
@@ -111,7 +109,7 @@ void h089c6588(char *self, int *a)
         k = 21;
         break;
         default:
-            t.warning(m089c6588);
+            t.warning(m089c6588, *a);
             break;
         }
         if (k != d089c6588(r + 0x1b0)) {

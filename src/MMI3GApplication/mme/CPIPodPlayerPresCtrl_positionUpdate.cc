@@ -11,9 +11,7 @@ extern const char ignoredText[] __asm__("s_095f0a30");
 
 void CPIPodPlayerPresCtrl::onPositionUpdate(const CMmePlaybackUpdate &update)
 {
-    int active = isActive();
-    __asm__("" : "+r"(active));
-    if (!active)
+    if (!isActive())
         return;
     CHBTrace trace(&positionTrace);
     if (update.id() == 0xc0000000 && m_player->m_118 == 2) {
@@ -44,7 +42,7 @@ void CPIPodPlayerPresCtrl::onPositionUpdate(const CMmePlaybackUpdate &update)
             trace.info(positionText, entryID, m_position, position.m_index, position.m_count);
             m_model->setPlayPosition(playPosition);
         } else {
-            trace.info(ignoredText, m_isSkipping, entryID, position.m_time, position.m_count);
+            trace.info(ignoredText, m_isSkipping, entryID, position.time(), position.m_count);
         }
     }
 }
