@@ -203,7 +203,7 @@ int h264mpdec_process(Codec *codec, unsigned *consumed)
             out->bufs[1] = h264mpdec_frame->u;
             out->bufs[2] = h264mpdec_frame->v;
             result = handle->fxns->process(handle, 0, out, &in_args, &out_args);
-            if (!(out_args.flags & 256))
+            if (!(out_args.flags & OUT_FLUSHED))
                 break;
             h264mpdec_frame->unknown_8 = 0;
             h264mpdec_frame->scan = SCAN_BY_FIELD_ORDER;

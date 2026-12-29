@@ -315,9 +315,6 @@
 8085c984 18 src/NvDspCodecs/wrappers/h264bpdec_dynamic_params.c
 8085c99c 3c src/NvDspCodecs/wrappers/h264bpdec_dma_functions.c
 8085c9d8 a src/NvDspCodecs/wrappers/h264bpdec_name.c
-8085c9e4 18 src/NvDspCodecs/wrappers/divxvdec_dynamic_params.c
-8085c9fc 3c src/NvDspCodecs/wrappers/divxvdec_dma_functions.c
-8085ca38 9 src/NvDspCodecs/wrappers/divxvdec_name.c
 8085ca48 8 src/NvDspCodecs/mixer/video_display_fill_luma.c
 8085ca50 8 src/NvDspCodecs/mixer/video_display_fill_chroma.c
 8085ca58 4d src/NvDspCodecs/mixer/video_display_strings.c

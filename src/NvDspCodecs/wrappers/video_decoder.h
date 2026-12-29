@@ -13,13 +13,13 @@
 #define VIDEO_LOW_WATER_MARK 0x20000
 #define VIDEO_HIGH_WATER_MARK 0xc0000
 #define VIDEO_PLANES 3
+#define FRAME_PIXELS (720 * 576)
+#define OUT_FLUSHED 256
 #define SCAN_BY_FIELD_ORDER 3
 
 typedef struct {
-    unsigned short width;
-    unsigned short unknown_2;
-    unsigned short height;
-    unsigned short unknown_6;
+    unsigned width;
+    unsigned height;
     int frame_rate;
     int unknown_12[2];
 } VideoFormat;
@@ -28,8 +28,8 @@ typedef struct {
     int unknown_0[2];
     short unknown_8;
     short scan;
-    short field_order;
-    short repeat;
+    unsigned short field_order;
+    unsigned short repeat;
     long long pts;
     int unknown_24[2];
     short pts_valid;
@@ -63,7 +63,7 @@ typedef struct {
     int displayWidth;
     int frameSkipMode;
     int unknown_16;
-    int unknown_20;
+    void *functions;
 } IVIDDEC_DynamicParams;
 
 typedef struct {
@@ -124,6 +124,16 @@ typedef struct IVIDDEC_Obj {
 typedef struct IDMA2_Fxns IDMA2_Fxns;
 
 typedef struct {
+    int size;
+    void (*cache_op)(void *address, unsigned length, int op);
+} CacheFunctions;
+
+typedef struct {
+    int size;
+    void (*functions[14])(void);
+} DmaFunctions;
+
+typedef struct {
     Codec codec;
     IVIDDEC_Obj *handle;
     int unknown_508;
@@ -142,6 +152,44 @@ typedef struct {
     int need_frame;
 } VideoDecoder;
 
+typedef struct {
+    Codec codec;
+    IVIDDEC_Obj *handle;
+    int unknown_508;
+    short unknown_512;
+    unsigned short width;
+    unsigned short height;
+    int unknown_520[2];
+    IVIDDEC_Params params;
+    unsigned char *in_pointers[VIDEO_PLANES];
+    int in_sizes[VIDEO_PLANES];
+    unsigned char *out_pointers[VIDEO_PLANES];
+    int out_sizes[VIDEO_PLANES];
+    XDM_BufDesc in;
+    XDM_BufDesc out;
+    int unknown_840[3];
+    int first;
+    int need_frame;
+} Mpeg4Decoder;
+
+#define CODEC_SET_DMA_FUNCTIONS 1026
+#define CODEC_SET_CACHE_FUNCTIONS 1027
+
+extern void decoder_dma_configure(void);
+extern void decoder_dma_start(void);
+extern void fn_807d9b44(void);
+extern void decoder_dma_wait(void);
+extern void fn_807d9b40(void);
+extern void decoder_dma_done(void);
+extern void fn_807d9b58(void);
+extern void fn_807d9a60(void);
+extern void fn_807d9a20(void);
+extern void fn_807d9a00(void);
+extern void fn_807d9b50(void);
+extern void fn_807d9b48(void);
+extern void fn_807d9b54(void);
+extern void fn_807d9b4c(void);
+
 extern IVIDDEC_Fxns var_8093e6c0;
 extern IDMA2_Fxns var_8093e6f4;
 
@@ -153,7 +201,7 @@ extern int dman_grant_channels(IDMA2_Fxns *fxns, IVIDDEC_Obj *handle, DmaChannel
 extern int dman_release_channels(IDMA2_Fxns *fxns, IVIDDEC_Obj *handle, DmaChannels *channels);
 
 extern void av_stream_get_pts(Codec *codec, unsigned offset, short *valid, long long *pts);
-extern void video_display_open(Codec *codec, int frame_rate, int height, int width);
+extern void video_display_open(Codec *codec, int frame_rate, unsigned short height, unsigned short width);
 extern void video_display_close(Codec *codec);
 extern void video_display_get_frame(Codec *codec, VideoFrame **frame);
 extern void video_display_queue_picture(Codec *codec, VideoFrame *frame);
